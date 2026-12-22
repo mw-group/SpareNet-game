@@ -32,7 +32,10 @@ const SIZES: Record<string, [number, number]> = {
   shiki: [36, 40], stoneLantern: [108, 120], peach: [36, 36], paving: [128, 64], grass: [32, 28], 'sky-night': [540, 960], 'sky-day': [540, 960],
 };
 const ICON: [number, number] = [84, 84];
-const READY: string[] = [];
+const READY: string[] = [
+  'hero', 'boss', 'umbrella', 'wall', 'crow', 'ink', 'stoneLantern', 'sky-night', 'sky-day',
+  'icon-ofuda', 'icon-haste', 'icon-power', 'icon-pierce', 'icon-barrier', 'icon-shiki', 'icon-thunder', 'icon-sandal', 'icon-sake', 'icon-peach',
+];
 const IMAGES: Record<string, string> = Object.fromEntries(READY.map((name) => [name, `img/${name}.png`]));
 function picture(name: string): { image: string; size: { width: number; height: number } } {
   const [width, height] = SIZES[name] ?? ICON;
