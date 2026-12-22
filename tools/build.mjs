@@ -51,6 +51,10 @@ function cocos(cliArgs, label) {
   mkdirSync(work, { recursive: true });
   writeFileSync(join(work, label + '.log'), log);
   if (r.error) fail(`${label}: ${r.error.message}`);
+  // The Cocos tools hold parts built for one Node version; another Node cannot load them.
+  if (r.status !== 0 && /compiled against a different Node\.js version|NODE_MODULE_VERSION/.test(log)) {
+    fail(`${label}: the Cocos tools were installed with another Node version than this one (${process.version}). Run the build with the Node that ran tools/setup-cocos.mjs (for example "nvm use 24"), or run the setup again with this Node.`);
+  }
   if (r.status !== 0) fail(`${label} failed (exit ${r.status}). Log: ${join(work, label + '.log')}`);
   return Date.now() - started;
 }
