@@ -1,6 +1,6 @@
 // The site's name in one place. A build can set another one: VITE_SITE_NAME="..." npm run build.
 
-export const SITE_NAME = ((import.meta.env.VITE_SITE_NAME as string | undefined) ?? '').trim() || 'SpareNets Game';
+export const SITE_NAME = ((import.meta.env.VITE_SITE_NAME as string | undefined) ?? '').trim() || 'Nendory';
 
 /** The name split for the logo: the last word is shown in the accent colour. */
 export const SITE_NAME_PARTS: [string, string] = (() => {
