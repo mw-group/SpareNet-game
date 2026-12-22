@@ -106,6 +106,7 @@ function enterTitle(ctx: Ctx, raw?: unknown): void {
   ctx.audio.music('dusk', { volume: 0.32 });
   const size = lang === 'en' ? 74 : 88;
   const title = label(ctx, 0, 192, TEXT.title[lang], size, PAL.white, 60, {
+    font: 'sign',
     gradient: ['#ffffff', '#ffd98a'], outline: { color: '#b93027', width: 10 }, shadow: { color: '#4e1214', dy: -7, blur: 2 },
   });
   label(ctx, 0, 122, TEXT.tagline[lang], 20, PAL.text);
@@ -176,7 +177,7 @@ function enterResult(ctx: Ctx, raw?: unknown): void {
   const head = label(ctx, 0, 196, TEXT.won[lang], 40, PAL.gold);
   head.scaleX = head.scaleY = 0.4;
   void head.tween({ scaleX: 1, scaleY: 1 }, 0.4, 'back');
-  const count = label(ctx, 0, 140, '0', 54, PAL.text);
+  const count = label(ctx, 0, 140, '0', 54, PAL.text, 60, { font: 'num' });
   for (let k = 0; k < level.mochi; k++) {
     const x = (k - (level.mochi - 1) / 2) * 46;
     bead(ctx, x, 84, 53, false, 1.6);
@@ -476,9 +477,13 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   wall(0);
 }
 
+/** Cut by tools/fonts.mjs to the characters used here; see fonts.json. */
+/** `num`: the 0 of the Chinese font looks like a box. */
+const FONTS = { num: 'fonts/sign.ttf', sign: { ja: 'fonts/sign.ttf', en: 'fonts/sign-en.ttf', zh: 'fonts/sign-zh.ttf' } };
+
 export default defineGame({
   screen: { width: W, height: H, orientation: 'landscape' },
-  assets: { images: IMAGES, sounds: SOUNDS, music: MUSIC },
+  assets: { fonts: FONTS, images: IMAGES, sounds: SOUNDS, music: MUSIC },
   actions: {
     aim: { kind: 'stick', label: 'Aim', keys: 'both' },
     toss: { kind: 'button', label: 'Throw', keys: ['Space'] },

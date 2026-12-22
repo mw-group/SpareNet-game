@@ -30,8 +30,8 @@ export function put(ctx: Ctx, x: number, y: number, layer: number, shape: ShapeD
   return a;
 }
 /** Every text has a dark rim and a small shadow, so it reads well on sky, wood and paper alike. */
-export function inked(size: number): Pick<TextDef, 'outline' | 'shadow' | 'bold'> {
-  return { bold: true, outline: { color: '#4a2320', width: Math.max(2, Math.round(size * 0.11)) }, shadow: { color: '#2a0f1080', dy: -Math.max(1, Math.round(size * 0.07)) } };
+export function inked(size: number): Pick<TextDef, 'outline' | 'shadow' | 'font'> {
+  return { font: 'sign', outline: { color: '#4a2320', width: Math.max(2, Math.round(size * 0.11)) }, shadow: { color: '#2a0f1080', dy: -Math.max(1, Math.round(size * 0.07)) } };
 }
 export function label(ctx: Ctx, x: number, y: number, text: string, size: number, color: string, layer = 60, more: Partial<TextDef> = {}): Actor {
   return ctx.world.spawn({ x, y, text: { text, size, color, align: 'center', ...inked(size), ...more }, layer });
@@ -53,6 +53,7 @@ const FACES: Record<string, Face> = {
   choice: { edge: 0, color: '#ffe06640', color2: '#ffe06640', radius: 24, border: { color: '#ffe066', width: 4 }, shadow: { color: '#ffe066b0', dy: 0, blur: 12 } },
 };
 const SWEETS: SkinStyle = {
+  font: 'sign',
   panels: FACES, panel: FACES.panel,
   button: { ...FACES.side, text: { size: 25, color: '#fffaf0', ...inked(25) } },
   buttons: { primary: { ...FACES.main } },
