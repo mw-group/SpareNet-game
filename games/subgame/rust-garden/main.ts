@@ -209,8 +209,8 @@ function put(ctx: Ctx, x: number, y: number, layer: number, shape: ShapeDef, ang
 }
 
 /** Every text has a dark rim and a small shadow, so it reads well on bright glass and on dark steel alike. */
-function inked(size: number): Pick<TextDef, 'outline' | 'shadow' | 'bold'> {
-  return { bold: true, outline: { color: '#12302a', width: Math.max(2, Math.round(size * 0.11)) }, shadow: { color: '#06181480', dy: -Math.max(1, Math.round(size * 0.07)) } };
+function inked(size: number): Pick<TextDef, 'outline' | 'shadow' | 'font'> {
+  return { font: 'sign', outline: { color: '#12302a', width: Math.max(2, Math.round(size * 0.11)) }, shadow: { color: '#06181480', dy: -Math.max(1, Math.round(size * 0.07)) } };
 }
 
 function label(ctx: Ctx, x: number, y: number, text: string, size: number, color: string, layer = 60, more: Partial<TextDef> = {}): Actor {
@@ -233,6 +233,7 @@ const ENAMEL_FACES: Record<string, Face> = {
 };
 /** The same faces for the engine's own windows (pause). */
 const ENAMEL: SkinStyle = {
+  font: 'sign',
   panels: ENAMEL_FACES, panel: ENAMEL_FACES.panel,
   button: { ...ENAMEL_FACES.side, text: { size: 25, color: '#fffbe0', ...inked(25) } },
   buttons: { primary: { ...ENAMEL_FACES.main } },
@@ -262,7 +263,7 @@ const SIZE: Record<string, [number, number]> = {
   gun: [64, 32], turret: [64, 64], pod: [64, 48], boss1: [240, 170], boss1_saw: [72, 72], boss2: [260, 150], boss2_pod: [72, 72],
   seed_pollen: [44, 44], seed_walnut: [44, 44], seed_vine: [44, 44], heart: [40, 40],
   plant: [120, 190], pot: [64, 72], pipe: [72, 200], flag_off: [48, 100], flag_on: [48, 100],
-  sky1: [1000, 580], sky2: [1000, 580], far1: [1560, 420], far2: [1600, 420], near1: [1710, 330], near2: [1820, 330],
+  sky1: [1000, 580], sky2: [1000, 580], far1: [1560, 420], far2: [1600, 420], near1: [1710, 330], near2: [1820, 330], soil1: [48, 152], soil2: [48, 152], deck1: [144, 30], deck2: [144, 30],
   shot_pea: [28, 28], shot_pollen: [28, 28], shot_walnut: [32, 32], shot_vine: [76, 26], shot_enemy: [36, 36], shot_drop: [34, 34],
 };
 
@@ -272,6 +273,8 @@ const SHEET_SCALE = 2;
 const cell = (name: string): { frameWidth: number; frameHeight: number } => ({ frameWidth: SIZE[name][0] * SHEET_SCALE, frameHeight: SIZE[name][1] * SHEET_SCALE });
 const once = (...frames: number[]): { frames: number[]; fps: number } => ({ frames, fps: 1 });
 const ALL_SHEETS: Record<string, SheetDef> = {
+  // 16 columns of ground in three rows: middle, left end, right end. cut-ground.py makes them from ground1.png and ground2.png.
+  ...Object.fromEntries(['soil1', 'soil2'].map((n) => [n, { file: n + '.png', ...cell(n), anims: Object.fromEntries(Array.from({ length: 48 }, (_, i) => ['g' + i, once(i)])) }])),
   hero: {
     file: 'hero.png', ...cell('hero'),
     anims: { idle: once(0), lie: once(2), hurt: once(3), jump: once(12), fall: once(13), win: { frames: [14, 15], fps: 3 },
@@ -289,6 +292,26 @@ const IMAGES: Record<string, string> = Object.fromEntries(Object.keys(SIZE).filt
 function picture(ctx: Ctx, name: string, x: number, y: number, layer: number, tags: string[] = []): Actor {
   const [width, height] = SIZE[name];
   return ctx.world.spawn({ x, y, layer, tags, size: { width, height }, ...(SHEETS[name] ? { sheet: { name } } : { image: name }) });
+}
+
+/** The surface lies this far under the upper edge of a ground tile. */
+const TILE_ABOVE = 20;
+/** The flat colours in which the ground tiles of the two stages end. */
+const SOIL_END = ['#000001', '#000002'];
+
+/** One column of ground, 48 wide, with its surface at `top`. `end`: 1 the left end of a piece, 2 the right end. */
+function groundTile(ctx: Ctx, stage: number, x: number, top: number, column: number, end = 0): Actor {
+  const name = 'soil' + (stage + 1), a = picture(ctx, name, x, top + TILE_ABOVE - SIZE[name][1] / 2, 1);
+  a.play('g' + (end * 16 + (((column % 16) + 16) % 16)));
+  return a;
+}
+
+/** Ground across the whole screen, for the title and the result. */
+function groundFloor(ctx: Ctx, stage: number): void {
+  if (!SHEETS['soil' + (stage + 1)]) {
+    put(ctx, 0, -245, 0, rect(W + 20, 60, THEMES[stage].soil));
+    put(ctx, 0, -218, 1, rect(W + 20, 12, THEMES[stage].top));
+  } else for (let i = -10; i <= 10; i++) groundTile(ctx, stage, i * T, -212, i);
 }
 
 /** The feet stand this far above the bottom edge of a sheet frame. */
@@ -626,10 +649,10 @@ function enterTitle(ctx: Ctx, raw?: unknown): void {
   const lang = langOf(ctx), progress = loadProgress(ctx), sky = backdrop(ctx, 0), hero = new Hero(ctx);
   warmSounds(ctx);
   ctx.audio.music('garden', { volume: 0.35 });
-  put(ctx, 0, -245, 0, rect(W + 20, 60, THEMES[0].soil));
-  put(ctx, 0, -218, 1, rect(W + 20, 12, THEMES[0].top));
+  groundFloor(ctx, 0);
   const size = lang === 'en' ? 78 : 92;
   const title = label(ctx, 0, 184, TEXT.title[lang], size, PAL.text, 60, {
+    font: 'sign',
     gradient: ['#fffbe0', '#ffc44d'], outline: { color: '#8d3a22', width: 10 }, shadow: { color: '#4a1c10', dy: -7, blur: 2 },
   });
   label(ctx, 0, 116, TEXT.tagline[lang], 22, PAL.text);
@@ -691,8 +714,7 @@ function enterResult(ctx: Ctx, raw?: unknown): void {
   if (r.won) ctx.audio.music('garden', { volume: 0.3 });
 
   const th = THEMES[r.stage];
-  put(ctx, 0, -245, 0, rect(W + 20, 60, th.soil));
-  put(ctx, 0, -218, 1, rect(W + 20, 12, th.top));
+  groundFloor(ctx, r.stage);
   enamel(ctx, 'panel', 0, 122, 636, 250, 49);
   const head = label(ctx, 0, 202, r.won ? TEXT.won[lang] : TEXT.lost[lang], 40, r.won ? PAL.gold : PAL.dim);
   head.scaleX = head.scaleY = 0.4;
@@ -832,6 +854,19 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     const depth = b.top + 60, cx = b.x + b.w / 2, a = still(cx, b.top - depth / 2, 0, rect(b.w, depth, th.soil));
     pf.wall(a);
     tops.push({ l: b.x, r: b.x + b.w, y: b.top, solid: true, a });
+    if (SHEETS['soil' + (data.stage + 1)]) {
+      const i = map.blocks.indexOf(b), before = map.blocks[i - 1], after = map.blocks[i + 1], deep = SIZE.soil1[1] - TILE_ABOVE;
+      // An end is rounded where nothing at least as high stands next to it.
+      const open = [!(before && before.x + before.w >= b.x - 1 && before.top >= b.top), !(after && after.x <= b.x + b.w + 1 && after.top >= b.top)];
+      const n = Math.round(b.w / T), first = Math.round(b.x / T);
+      a.alpha = 0;
+      still(cx, b.top - deep + 3 - 260, 0.9, rect(b.w, 520, SOIL_END[data.stage]));
+      for (let c = 0; c < n; c++) {
+        const x = b.x + (c + 0.5) * T;
+        keep(groundTile(ctx, data.stage, x, b.top, first + c, c === 0 && open[0] ? 1 : c === n - 1 && open[1] ? 2 : 0), x, T / 2);
+      }
+      continue;
+    }
     still(cx, b.top - 52 - depth / 2, 0.1, rect(b.w - 20, depth, th.soilDeep, 12));
     still(cx, b.top - 8, 1, rect(b.w, 16, th.lip));
     still(cx, b.top - 3, 1.1, rect(b.w + 6, 9, th.top, 4));
@@ -855,8 +890,12 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     foes.push(f);
     return f;
   };
+  /** Drawn boards that follow the walkways, which also move as lifts. */
+  const boards: { a: Actor; on: Actor }[] = [];
   const deck = (x: number, y: number, w: number): Actor => {
+    const name = 'deck' + (data.stage + 1), drawn = Boolean(IMAGES[name]);
     const a = put(ctx, x, y - 6, 2, rect(w, 12, th.deck, 3), 0, ['deck']);
+    if (drawn) { a.alpha = 0; boards.push({ a: skin(ctx, ENAMEL).panel({ x, y: y - 12, width: w + 6, height: 28, layer: 2.05, style: { image: name, scale: 1 / 3, inset: [48, 42, 48, 42] } }), on: a }); }
     pf.wall(a, { oneWay: true });
     tops.push({ l: x - w / 2, r: x + w / 2, y, solid: false, a });
     return a;
@@ -1611,6 +1650,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       touchThings(dt);
       moveCamera(dt);
       showSigns(dt);
+      for (const b of boards) { b.a.x = b.on.x; b.a.y = b.on.y - 6; b.a.visible = b.on.visible; }
       sky(dt);
       if (mode === 'dead' || mode === 'won') {
         modeTime += dt;
@@ -1625,9 +1665,12 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
 
 // ───────── Entry ─────────
 
+/** Cut by tools/fonts.mjs to the characters used here; see fonts.json. */
+const FONTS = { sign: { ja: 'fonts/sign.ttf', en: 'fonts/sign.ttf', zh: 'fonts/sign-zh.ttf' } };
+
 export default defineGame({
   screen: { width: W, height: H, orientation: 'landscape' },
-  assets: { images: IMAGES, sheets: SHEETS, sounds: SOUNDS, music: MUSIC },
+  assets: { fonts: FONTS, images: IMAGES, sheets: SHEETS, sounds: SOUNDS, music: MUSIC },
   actions: {
     move: { kind: 'stick', label: 'Move', keys: 'both' },
     fire: { kind: 'button', label: 'Fire', keys: ['KeyJ', 'KeyX', 'Enter'] },

@@ -1,0 +1,4 @@
+{
+  "sign": { "from": "rocknroll", "to": "fonts/sign.ttf" },
+  "sign-zh": { "from": "zcoolhuangyou", "to": "fonts/sign-zh.ttf" }
+}
