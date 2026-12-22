@@ -22,6 +22,7 @@ const LAUNCH = [
   { id: 'snowball-run', title: 'Snowball Run', blurb: 'Grow big or stay small?', category: 'arcade', orientation: 'portrait', a: '#3f8fe6', b: '#e4593f', minutes: 5 },
   { id: 'tide-cards', title: 'Tide Solitaire', blurb: 'Black cards bring the tide, red cards send it back.', category: 'puzzle', orientation: 'portrait', a: '#1f8fc4', b: '#f6e2b5', minutes: 5 },
   { id: 'six-sided-town', title: 'Six-Sided Town', blurb: 'Over the edge, down is a new way.', category: 'puzzle', orientation: 'portrait', a: '#5a4a9c', b: '#8fd45f', minutes: 5 },
+  { id: 'train-yard', title: 'Toy Train Yard', blurb: 'Every waggon makes the train longer.', category: 'puzzle', orientation: 'portrait', a: '#e5484d', b: '#cfe8c9', minutes: 5 },
 ];
 
 export async function seed(db: Db, opts: { demo?: boolean } = {}): Promise<void> {
