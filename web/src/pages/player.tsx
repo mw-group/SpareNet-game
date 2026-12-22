@@ -1,7 +1,7 @@
 // Player site: home, browse, rankings and the game page.
 
 import {
-  Bookmark, ChevronLeft, ChevronRight, Clock, GitFork, Heart, Maximize, Minimize, Play, RotateCcw, Share2, SlidersHorizontal, Star, Trophy, Users,
+  Bookmark, ChevronLeft, ChevronRight, Clock, Gamepad2, GitFork, Heart, Home, Maximize, Minimize, Play, RotateCcw, Settings, Share2, SlidersHorizontal, Star, Trophy, Users,
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useSession } from '../account';
@@ -9,7 +9,7 @@ import { api, errorText, useApi, type ApiError } from '../api';
 import { CATEGORIES, categoryName, type Category, type Game } from '../data';
 import { compact, useT } from '../i18n';
 import { Link, navigate } from '../router';
-import { Button, Card, Cover, Empty, IconButton, Pill, Select, cx, toast } from '../ui';
+import { Button, Card, Cover, Empty, IconButton, Modal, Pill, Select, cx, toast } from '../ui';
 
 function GameCard({ game, rank }: { game: Game; rank?: number }) {
   const t = useT();
@@ -96,8 +96,8 @@ function FeaturedRow({ games }: { games: Game[] }) {
     const cards = el.querySelectorAll<HTMLElement>('[data-card]');
     const w = cards[0]?.offsetWidth ?? 0;
     const flat = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    // The radius that puts neighbouring cards edge to edge on the ring.
-    const radius = (w / 2 / Math.tan((step * Math.PI) / 360)) * 0.94;
+    // The radius that puts neighbouring cards side by side on the ring with a small gap between them.
+    const radius = (w / 2 / Math.tan((step * Math.PI) / 360)) * 1.08;
     let best = 0, bestGap = Infinity;
     cards.forEach((card, i) => {
       // The shorter way round to this card.
@@ -444,23 +444,41 @@ function Player({ game, onScore }: { game: Game; onScore: () => void }) {
     setArranging(on);
   };
   useEffect(() => { setArranging(false); }, [round, started, game.id]);
-  // Full screen is the player's choice: the button fills the window, the button or Esc brings the page back.
+  // Full screen is the player's choice. It shows the game and nothing else: no bar, no buttons.
+  // Esc, the phone's back button, or a touch on the top edge of the screen brings a small strip with the way out.
   const [full, setFull] = useState(false);
+  const [strip, setStrip] = useState(false);
+  const [settings, setSettings] = useState(false);
+  const stripTimer = useRef(0);
+  const showStrip = (ms = 3000) => { setStrip(true); window.clearTimeout(stripTimer.current); stripTimer.current = window.setTimeout(() => setStrip(false), ms); };
+  const enterFull = () => {
+    setFull(true);
+    showStrip(2500);
+    // Where the browser can also hide its own bars, ask it to. Phones that cannot (iPhone) still get the whole window.
+    document.documentElement.requestFullscreen?.().catch(() => {});
+  };
+  const leaveFull = () => {
+    setFull(false);
+    if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+  };
   useEffect(() => {
     if (!full) return;
     const before = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') setFull(false); };
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape' && !settings) leaveFull(); };
+    // Leaving the browser's full screen with its own key or gesture leaves ours too.
+    const change = () => { if (!document.fullscreenElement) setFull(false); };
     window.addEventListener('keydown', key);
-    return () => { document.body.style.overflow = before; window.removeEventListener('keydown', key); };
-  }, [full]);
+    document.addEventListener('fullscreenchange', change);
+    return () => { document.body.style.overflow = before; window.removeEventListener('keydown', key); document.removeEventListener('fullscreenchange', change); window.clearTimeout(stripTimer.current); };
+  }, [full, settings]);
   // Inside the phone app the shell around the site turns the screen and hides the system bars (see app/lib/bridge.dart).
   // The phone's back button comes here as an event, so leaving full screen stays this page's own doing.
   useEffect(() => {
     const shell = (window as { NendoryShell?: { postMessage(text: string): void } }).NendoryShell;
     if (!shell) return;
     shell.postMessage(JSON.stringify({ type: 'screen', full, orientation: game.orientation }));
-    const back = () => setFull(false);
+    const back = () => leaveFull();
     window.addEventListener('nendory-back', back);
     return () => {
       window.removeEventListener('nendory-back', back);
@@ -468,9 +486,21 @@ function Player({ game, onScore }: { game: Game; onScore: () => void }) {
     };
   }, [full, game.orientation]);
 
+  // The game stands still while its settings are open.
+  const openSettings = () => {
+    if (!playing) { toast(t('Start the game first, then open its settings.', '先にゲームを始めてから、設定を開いてください。', '请先开始游戏，再打开设置。')); return; }
+    tell({ mw: 'pause', on: true });
+    setSettings(true);
+  };
+  const closeSettings = () => { setSettings(false); tell({ mw: 'pause', on: false }); frame.current?.focus(); };
+  useEffect(() => { setSettings(false); }, [round, started, game.id]);
+
+  const home = <IconButton label={t('Back to home', 'ホームへ戻る', '返回主页')} onClick={() => { leaveFull(); navigate('/'); }}><Home size={19} /></IconButton>;
+  const gear = <IconButton label={t('Settings', '設定', '设置')} onClick={openSettings}><Settings size={19} /></IconButton>;
+
   // In full screen the game stays clear of the camera cut-out and the rounded corners.
   return (
-    <div ref={box} className={full ? 'fixed inset-0 z-50 flex flex-col bg-black pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] pt-[env(safe-area-inset-top)]' : 'overflow-hidden rounded-3xl border border-line bg-black'}>
+    <div ref={box} className={full ? 'fixed inset-0 z-50 flex flex-col bg-black pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] pt-[env(safe-area-inset-top)]' : 'overflow-hidden rounded-3xl border border-line bg-black'}>
       <div className={cx('relative mx-auto w-full', full ? 'min-h-0 flex-1' : portrait ? 'aspect-[9/16] max-h-[74vh] lg:aspect-auto lg:h-[74vh]' : 'aspect-video max-h-[74vh]')}>
         {playing
           ? <iframe key={round} ref={frame} src={src} title={game.title} allow="fullscreen; gamepad; autoplay" sandbox="allow-scripts allow-same-origin allow-pointer-lock" className="absolute inset-0 h-full w-full border-0" />
@@ -491,24 +521,147 @@ function Player({ game, onScore }: { game: Game; onScore: () => void }) {
               </div>
             </>
           )}
+        {full && (
+          <>
+            {/* A thin unseen edge above the game: touching it or moving the mouse onto it shows the strip. */}
+            <div className="absolute inset-x-0 top-0 z-10 h-3" onPointerEnter={() => showStrip()} onPointerDown={() => showStrip()} />
+            <div className={cx('absolute left-1/2 top-2 z-20 flex -translate-x-1/2 items-center gap-1 rounded-full border border-white/15 bg-black/75 p-1 text-white backdrop-blur transition-opacity duration-200', strip || arranging ? 'opacity-100' : 'pointer-events-none opacity-0')}
+              onPointerEnter={() => showStrip()}>
+              {home}
+              <IconButton label={t('Restart', 'リスタート', '重新开始')} disabled={!started} onClick={() => setRound(round + 1)}><RotateCcw size={19} /></IconButton>
+              {gear}
+              {arranging && <Button size="sm" kind="primary" onClick={() => arrange(false)}>{t('Done', '完了', '完成')}</Button>}
+              <IconButton label={t('Exit full screen', '全画面を終了', '退出全屏')} onClick={leaveFull}><Minimize size={19} /></IconButton>
+            </div>
+          </>
+        )}
       </div>
-      <div className={cx('flex items-center justify-between gap-2 border-t border-white/10 bg-panel px-2 py-1', full && 'pb-[max(0.25rem,env(safe-area-inset-bottom))]')}>
-        <div className="flex items-center">
-          <IconButton label={t('Restart', 'リスタート', '重新开始')} disabled={!started} onClick={() => setRound(round + 1)}><RotateCcw size={19} /></IconButton>
-          <IconButton label={t('Arrange the on-screen buttons', '画面上のボタンを配置', '摆放虚拟按键')} className={cx(arranging && 'bg-pri-s text-pri')} aria-pressed={arranging} onClick={() => arrange(!arranging)}><SlidersHorizontal size={19} /></IconButton>
+      {!full && (
+        <div className="flex items-center justify-between gap-2 border-t border-white/10 bg-panel px-2 py-1">
+          <div className="flex items-center">
+            {home}
+            <IconButton label={t('Restart', 'リスタート', '重新开始')} disabled={!started} onClick={() => setRound(round + 1)}><RotateCcw size={19} /></IconButton>
+            {gear}
+          </div>
+          {arranging ? (
+            <span className="flex min-w-0 items-center gap-2">
+              <span className="truncate text-[13px] text-ink">{t('Drag each button to where your thumbs rest. The game is paused.', '各ボタンを親指の位置までドラッグしてください。ゲームは一時停止中です。', '把每个按键拖到拇指顺手的位置。游戏已暂停。')}</span>
+              <Button size="sm" onClick={() => tell({ mw: 'controls_reset' })}>{t('Reset', 'リセット', '恢复默认')}</Button>
+              <Button size="sm" kind="primary" onClick={() => arrange(false)}>{t('Done', '完了', '完成')}</Button>
+            </span>
+          ) : <span className="truncate text-[13px] text-mute">{portrait ? t('Portrait', '縦向き', '竖屏') : t('Landscape', '横向き', '横屏')} · {t('keyboard, mouse, touch and gamepad', 'キーボード・マウス・タッチ・ゲームパッド対応', '支持键盘、鼠标、触屏和手柄')}</span>}
+          <IconButton label={t('Full screen', '全画面', '全屏')} onClick={enterFull}><Maximize size={19} /></IconButton>
         </div>
-        {arranging ? (
-          <span className="flex min-w-0 items-center gap-2">
-            <span className="truncate text-[13px] text-ink">{t('Drag each button to where your thumbs rest. The game is paused.', '各ボタンを親指の位置までドラッグしてください。ゲームは一時停止中です。', '把每个按键拖到拇指顺手的位置。游戏已暂停。')}</span>
-            <Button size="sm" onClick={() => tell({ mw: 'controls_reset' })}>{t('Reset', 'リセット', '恢复默认')}</Button>
-            <Button size="sm" kind="primary" onClick={() => arrange(false)}>{t('Done', '完了', '完成')}</Button>
-          </span>
-        ) : <span className="truncate text-[13px] text-mute">{portrait ? t('Portrait', '縦向き', '竖屏') : t('Landscape', '横向き', '横屏')} · {t('keyboard, mouse and touch', 'キーボード・マウス・タッチ対応', '支持键盘、鼠标和触屏')}</span>}
-        {full
-          ? <IconButton label={t('Exit full screen', '全画面を終了', '退出全屏')} onClick={() => setFull(false)}><Minimize size={19} /></IconButton>
-          : <IconButton label={t('Full screen', '全画面', '全屏')} onClick={() => setFull(true)}><Maximize size={19} /></IconButton>}
-      </div>
+      )}
+      {settings && <GameSettings frame={frame} tell={tell} onClose={closeSettings} onArrange={() => { closeSettings(); arrange(true); if (full) showStrip(600000); }} />}
     </div>
+  );
+}
+
+interface ActionInfo { name: string; label: string; kind: 'button' | 'stick'; keys: string[] | string; pad: number; changed: boolean }
+const PAD_NAMES = ['A', 'B', 'X', 'Y', 'LB', 'RB', 'LT', 'RT', 'Back', 'Start', 'L3', 'R3', '↑', '↓', '←', '→', 'Home'];
+/** A key as people know it: "KeyZ" is Z, "ArrowLeft" is ←. */
+function keyName(code: string): string {
+  if (/^Key[A-Z]$/.test(code)) return code.slice(3);
+  if (/^Digit\d$/.test(code)) return code.slice(5);
+  return ({ ArrowLeft: '←', ArrowRight: '→', ArrowUp: '↑', ArrowDown: '↓', Space: 'Space', Enter: 'Enter', ShiftLeft: 'Shift', ShiftRight: 'Shift', ControlLeft: 'Ctrl', ControlRight: 'Ctrl', Escape: 'Esc' } as Record<string, string>)[code] ?? code;
+}
+
+/** The game's own settings: sound, its table of keys and gamepad buttons, and the touch buttons. The game itself keeps them. */
+function GameSettings({ frame, tell, onClose, onArrange }: { frame: React.RefObject<HTMLIFrameElement | null>; tell: (m: object) => void; onClose: () => void; onArrange: () => void }) {
+  const t = useT();
+  const [info, setInfo] = useState<{ actions: ActionInfo[]; volume: number; pad: string | null } | null>(null);
+  // Which action waits for a key or a gamepad button.
+  const [wait, setWait] = useState<{ action: string; what: 'key' | 'pad' } | null>(null);
+  const waiting = useRef(wait);
+  waiting.current = wait;
+
+  useEffect(() => {
+    const on = (e: MessageEvent) => {
+      if (e.source !== frame.current?.contentWindow || typeof e.data !== 'object' || !e.data) return;
+      if (e.data.mw === 'settings') setInfo(e.data.data);
+      else if (e.data.mw === 'pad_pressed' && waiting.current?.what === 'pad') {
+        tell({ mw: 'pad_set', action: waiting.current.action, button: Number(e.data.data?.button) });
+        setWait(null);
+      }
+    };
+    window.addEventListener('message', on);
+    tell({ mw: 'settings_get' });
+    return () => { window.removeEventListener('message', on); tell({ mw: 'pad_listen', on: false }); };
+  }, []);
+  useEffect(() => {
+    tell({ mw: 'pad_listen', on: wait?.what === 'pad' });
+    if (wait?.what !== 'key') return;
+    const key = (e: KeyboardEvent) => {
+      e.preventDefault(); e.stopPropagation();
+      if (e.code !== 'Escape') tell({ mw: 'keys_set', action: wait.action, keys: [e.code] });
+      setWait(null);
+    };
+    window.addEventListener('keydown', key, true);
+    return () => window.removeEventListener('keydown', key, true);
+  }, [wait]);
+
+  const volume = info?.volume ?? 1;
+  const chip = 'num inline-flex h-8 min-w-8 items-center justify-center rounded-lg border border-line bg-soft px-2 text-[13px]';
+  return (
+    <Modal title={t('Game settings', 'ゲーム設定', '游戏设置')} onClose={onClose} wide
+      footer={<><Button onClick={() => tell({ mw: 'keys_reset' })}>{t('Back to the game\'s own keys', 'キーを初期設定に戻す', '按键恢复默认')}</Button><Button kind="primary" onClick={onClose}>{t('Done', '完了', '完成')}</Button></>}>
+      {!info ? <div className="py-8 text-center text-dim">{t('Loading…', '読み込み中…', '加载中…')}</div> : (
+        <div className="space-y-6">
+          <section>
+            <h3 className="mb-2 font-semibold">{t('Sound', 'サウンド', '声音')}</h3>
+            <div className="inline-flex rounded-full border border-line bg-card p-1">
+              {[0, 0.25, 0.5, 0.75, 1].map((v) => (
+                <button key={v} type="button" onClick={() => { tell({ mw: 'volume_set', value: v }); setInfo({ ...info, volume: v }); }}
+                  className={cx('num rounded-full px-3.5 py-1.5 text-[14px] font-medium', Math.abs(volume - v) < 0.01 ? 'bg-pri text-pri-ink' : 'text-dim hover:text-ink')}>{v === 0 ? t('Off', 'オフ', '静音') : `${v * 100}%`}</button>
+              ))}
+            </div>
+          </section>
+          <section>
+            <h3 className="mb-1 font-semibold">{t('Keys and gamepad', 'キーとゲームパッド', '按键表')}</h3>
+            <p className="mb-2 text-[13px] text-dim">{info.pad
+              ? t(`Gamepad found: ${info.pad}`, `ゲームパッド接続中：${info.pad}`, `已连接手柄：${info.pad}`)
+              : t('No gamepad found. Connect one and press any of its buttons.', 'ゲームパッドが見つかりません。接続してボタンをどれか押してください。', '没有找到手柄。接上以后按一下手柄上的任意键。')}</p>
+            {info.actions.length ? (
+              <div className="divide-y divide-line rounded-2xl border border-line">
+                {info.actions.map((a) => (
+                  <div key={a.name} className="flex flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2.5">
+                    <span className="min-w-24 flex-1 truncate font-medium">{a.label}</span>
+                    {a.kind === 'stick' ? (
+                      <span className="flex flex-wrap items-center gap-1.5 text-[13px] text-dim">
+                        {a.keys !== 'wasd' && <span className={chip}>← ↑ ↓ →</span>}
+                        {a.keys !== 'arrows' && <span className={chip}>W A S D</span>}
+                        <span className={chip}>{a.pad === 0 ? t('Left stick', '左スティック', '左摇杆') : a.pad === 1 ? t('Right stick', '右スティック', '右摇杆') : '—'}</span>
+                      </span>
+                    ) : (
+                      <span className="flex flex-wrap items-center gap-1.5">
+                        <button type="button" onClick={() => setWait(wait?.action === a.name && wait.what === 'key' ? null : { action: a.name, what: 'key' })}
+                          className={cx(chip, 'hover:border-pri', wait?.action === a.name && wait.what === 'key' && 'border-pri text-pri')}>
+                          {wait?.action === a.name && wait.what === 'key' ? t('Press a key…', 'キーを押す…', '请按一个键…') : (a.keys as string[]).length ? (a.keys as string[]).map(keyName).join(' / ') : '—'}
+                        </button>
+                        <button type="button" onClick={() => setWait(wait?.action === a.name && wait.what === 'pad' ? null : { action: a.name, what: 'pad' })}
+                          className={cx(chip, 'hover:border-pri', wait?.action === a.name && wait.what === 'pad' && 'border-pri text-pri')}>
+                          <Gamepad2 size={14} className="mr-1.5" />
+                          {wait?.action === a.name && wait.what === 'pad' ? t('Press a button…', 'ボタンを押す…', '请按手柄键…') : a.pad >= 0 ? PAD_NAMES[a.pad] ?? String(a.pad) : '—'}
+                        </button>
+                      </span>
+                    )}
+                  </div>
+                ))}
+              </div>
+            ) : <div className="rounded-2xl border border-line px-3 py-4 text-[14px] text-dim">{t('This game is played by pointing and tapping only; it has no keys to set.', 'このゲームはタップやクリックだけで遊びます。設定するキーはありません。', '这个游戏只用点击或触摸来玩，没有可设置的按键。')}</div>}
+            <p className="mt-2 text-[13px] text-mute">{t('Tap a key or a button in the table, then press the one you want.', '表のキーまたはボタンを選んでから、使いたいものを押してください。', '点一下表里的按键，再按下你想用的那个键。')}</p>
+          </section>
+          <section>
+            <h3 className="mb-2 font-semibold">{t('Touch buttons', 'タッチボタン', '触屏按键')}</h3>
+            <div className="flex flex-wrap gap-2">
+              <Button onClick={onArrange}><SlidersHorizontal size={16} />{t('Arrange on screen', '画面上で配置する', '在屏幕上摆放')}</Button>
+              <Button onClick={() => { tell({ mw: 'controls_reset' }); toast(t('Touch buttons are back in their places', 'タッチボタンを初期位置に戻しました', '触屏按键已恢复默认位置')); }}>{t('Reset positions', '位置をリセット', '恢复默认位置')}</Button>
+            </div>
+          </section>
+        </div>
+      )}
+    </Modal>
   );
 }
 
