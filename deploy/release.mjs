@@ -1,0 +1,106 @@
+// Puts the website and the launch games online. Changes Cloudflare. Safe to run again.
+//
+//   node release.mjs            everything: storage, database, website, games
+//   node release.mjs --site     without the games
+//
+// Uses the Cloudflare login of wrangler on this computer. The website stays closed (503) until
+// its user name and password are set, which this script asks for; wrangler sends them straight
+// to Cloudflare, they are never stored here. The build service (builder/) is not part of this.
+
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const root = resolve(here, '..');
+const siteDir = join(here, 'site');
+const SITE = 'https://game.sparenets.com';
+const GAMES = [['meteor', 'games/meteor'], ['hyakki', 'games/subgame/hyakki'], ['midnight-yatai', 'games/subgame/midnight-yatai'], ['kitsunebi', 'games/subgame/kitsunebi']];
+
+const say = (text) => console.log(`\nrelease: ${text}`);
+function fail(message) { console.error(`\nrelease: stopped. ${message}`); process.exit(1); }
+
+/** Run a program; its output is shown only when it fails, unless show is set. */
+function run(cmd, args, { cwd = here, env = {}, show = false, may = false } = {}) {
+  const r = spawnSync(cmd, args, { cwd, env: { ...process.env, WRANGLER_SEND_METRICS: 'false', WRANGLER_HIDE_BANNER: 'true', ...env }, encoding: 'utf8', stdio: show ? 'inherit' : 'pipe', maxBuffer: 64 * 1024 * 1024 });
+  if (r.error) fail(`${cmd}: ${r.error.message}`);
+  const out = (r.stdout ?? '') + (r.stderr ?? '');
+  if (r.status !== 0 && !may) fail(`"${[cmd.split('/').pop(), ...args].join(' ')}" failed:\n${out}`);
+  return { ok: r.status === 0, out, text: r.stdout ?? '' };
+}
+const wrangler = (args, options) => run(join(here, 'node_modules', '.bin', 'wrangler'), args, options);
+
+const [major, minor] = process.versions.node.split('.').map(Number);
+if (major < 22 || (major === 22 && minor < 18)) fail(`Node.js 22.18 or newer is needed; this is ${process.versions.node}.`);
+if (!existsSync(join(here, 'node_modules', '.bin', 'wrangler'))) fail('Run "npm install" in deploy/ first.');
+if (!existsSync(join(root, 'web', 'node_modules'))) fail('Run "npm install" in web/ first.');
+
+say('checking the Cloudflare login');
+const who = wrangler(['whoami', '--json'], { may: true });
+if (!who.ok) fail('wrangler is not signed in. Run "npx wrangler login" in deploy/ and start again.');
+const accounts = JSON.parse(who.text.slice(who.text.indexOf('{'))).accounts ?? [];
+if (accounts.length !== 1 && !process.env.CLOUDFLARE_ACCOUNT_ID) {
+  fail(`this login has ${accounts.length} accounts. Choose one and start again with CLOUDFLARE_ACCOUNT_ID=<id> in front:\n${accounts.map((a) => `  ${a.id}  ${a.name}`).join('\n')}`);
+}
+console.log(`account: ${accounts.find((a) => a.id === process.env.CLOUDFLARE_ACCOUNT_ID)?.name ?? accounts[0]?.name}`);
+
+say('storage for the games (R2 bucket game-builds)');
+const bucket = wrangler(['r2', 'bucket', 'create', 'game-builds'], { may: true });
+if (!bucket.ok && !/already exists|10004/i.test(bucket.out)) fail(`the bucket was not created:\n${bucket.out}`);
+
+say('database (D1 game-db)');
+const findDb = () => { const t = wrangler(['d1', 'list', '--json']).text; return JSON.parse(t.slice(t.indexOf('['))).find((d) => d.name === 'game-db')?.uuid; };
+if (!findDb()) wrangler(['d1', 'create', 'game-db', '--location', 'apac']);
+const id = findDb() ?? fail('the database was created but is not in the list. Start again in a minute.');
+const configFile = join(siteDir, 'wrangler.jsonc');
+const config = readFileSync(configFile, 'utf8');
+if (!config.includes(id)) {
+  if (config.includes('"database_id"')) fail('site/wrangler.jsonc names a different database_id. Check it by hand.');
+  writeFileSync(configFile, config.replace('"database_name": "game-db"', `"database_name": "game-db", "database_id": "${id}"`));
+}
+const temp = mkdtempSync(join(tmpdir(), 'game-release-'));
+const seedFile = join(temp, 'seed.sql');
+writeFileSync(seedFile, run(process.execPath, [join(here, 'seed-sql.mjs')]).text);
+for (const file of [join(root, 'server', 'schema.sql'), seedFile]) wrangler(['d1', 'execute', 'game-db', '--remote', '--yes', '--file', file], { cwd: siteDir });
+rmSync(temp, { recursive: true });
+
+say('address for playing games');
+const play = /https:\/\/sparenets-game-play\.[a-z0-9.-]+\.workers\.dev/.exec(wrangler(['deploy'], { cwd: join(here, 'play') }).out)?.[0];
+if (!play) fail('wrangler did not print the workers.dev address of sparenets-game-play.');
+console.log(play);
+
+say('website');
+run('npm', ['run', 'build'], { cwd: join(root, 'web'), env: { VITE_PLAY_ORIGIN: play } });
+wrangler(['deploy'], { cwd: siteDir });
+
+const listed = wrangler(['secret', 'list', '--format', 'json'], { cwd: siteDir }).text;
+const secrets = JSON.parse(listed.slice(listed.indexOf('['))).map((s) => s.name);
+for (const [name, what] of [['GATE_USER', 'user name'], ['GATE_PASS', 'password']]) {
+  if (secrets.includes(name)) continue;
+  say(`choose the ${what} visitors must enter, type it and press Enter`);
+  wrangler(['secret', 'put', name], { cwd: siteDir, show: true });
+}
+
+say(`checking ${SITE}`);
+let status = 0;
+for (let i = 0; i < 36 && status !== 401; i++) {
+  status = await fetch(SITE, { signal: AbortSignal.timeout(10_000) }).then((r) => r.status, () => 0);
+  if (status === 200) fail(`${SITE} answers without a password. Take it offline: npx wrangler delete --name sparenets-game-site`);
+  if (status !== 401) await new Promise((r) => setTimeout(r, 5000));
+}
+console.log(status === 401 ? 'online, and it asks for the password' : `not reachable yet (last answer: ${status || 'none'}). A new address can take some minutes; try it in the browser later.`);
+
+const problems = [];
+if (!process.argv.includes('--site')) {
+  for (const [game, dir] of GAMES) {
+    say(`game ${game}: building, then uploading (one to three minutes)`);
+    const built = run(process.execPath, [join(root, 'tools', 'build.mjs'), join(root, dir, 'main.ts')], { cwd: root, may: true });
+    const sent = built.ok && run(process.execPath, [join(here, 'upload.mjs'), game], { may: true });
+    if (sent?.ok) { console.log('done'); continue; }
+    console.log((built.ok ? sent.out : built.out).trim().slice(-1500));
+    problems.push(game);
+  }
+}
+say(`finished. Website: ${SITE}${problems.length ? `\nNot online: ${problems.join(', ')} (reason above). The other parts are fine.` : ''}`);

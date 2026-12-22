@@ -15,17 +15,10 @@
     // Every request passes the Worker first, so the password gate covers the pages too.
     "run_worker_first": true
   },
+  // release.mjs adds the database_id after it has created the database.
   "d1_databases": [{ "binding": "DB", "database_name": "game-db" }],
-  "r2_buckets": [
-    { "binding": "PROJECTS", "bucket_name": "game-projects" },
-    { "binding": "BUILDS", "bucket_name": "game-builds" }
-  ],
-  "queues": { "producers": [{ "binding": "JOBS", "queue": "game-jobs" }] },
   "vars": {
     // "on": visitors must enter GATE_USER / GATE_PASS (both are secrets). "off": the site is public.
-    "GATE": "on",
-    // Public values of the shared SpareNets account system; empty = sign-in is not set up yet.
-    "MW_ACCOUNTS_URL": "",
-    "MW_ACCOUNTS_KEY": ""
+    "GATE": "on"
   }
 }

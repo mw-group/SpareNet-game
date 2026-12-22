@@ -6,7 +6,7 @@
 // The folder defaults to ../dist/<game>. The version defaults to the current time.
 // Extra options after -- go to wrangler, for example: -- --local --persist-to <dir>
 
-import { spawnSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
@@ -28,21 +28,43 @@ if (!valid(game) || !valid(version)) fail('usage: node upload.mjs <game> [--vers
 const source = resolve(dir ?? join(here, '..', 'dist', game));
 if (!existsSync(join(source, 'index.html'))) fail(`${source} has no index.html. Build the game first.`);
 
-function put(key, file, type) {
-  const r = spawnSync(join(here, 'node_modules', '.bin', 'wrangler'), ['r2', 'object', 'put', `game-builds/${key}`, '--file', file, '--content-type', type, ...target], { cwd: join(here, 'play'), encoding: 'utf8' });
-  if (r.status !== 0) fail(`${key} was not stored. The published version is unchanged.\n${r.stdout}${r.stderr}`);
+// The local stand-in of R2 is one database file, which takes only one writer at a time.
+const PARALLEL = target.includes('--remote') ? 4 : 1;
+const ATTEMPTS = 3;
+
+function store(key, file, type) {
+  return new Promise((done) => {
+    const child = spawn(join(here, 'node_modules', '.bin', 'wrangler'), ['r2', 'object', 'put', `game-builds/${key}`, '--file', file, '--content-type', type, ...target], { cwd: join(here, 'play') });
+    let out = '';
+    child.stdout.on('data', (d) => { out += d; });
+    child.stderr.on('data', (d) => { out += d; });
+    child.on('error', (e) => fail(e.message));
+    child.on('close', (code) => done({ ok: code === 0, out }));
+  });
+}
+
+async function put(key, file, type) {
+  let result;
+  for (let i = 0; i < ATTEMPTS; i++) {
+    result = await store(key, file, type);
+    if (result.ok) return;
+  }
+  fail(`${key} was not stored. The published version is unchanged.\n${result.out}`);
 }
 
 const files = readdirSync(source, { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => join(e.parentPath, e.name));
-files.forEach((file, i) => {
-  const path = file.slice(source.length + 1).replaceAll('\\', '/');
-  console.log(`upload: ${i + 1}/${files.length} ${path}`);
-  put(`${game}/${version}/${path}`, file, contentType(path));
-});
+const rest = [...files];
+await Promise.all(Array.from({ length: PARALLEL }, async () => {
+  for (let file = rest.shift(); file; file = rest.shift()) {
+    const path = file.slice(source.length + 1).replaceAll('\\', '/');
+    console.log(`upload: ${path}`);
+    await put(`${game}/${version}/${path}`, file, contentType(path));
+  }
+}));
 
 // Last step, so visitors never see a half-uploaded version.
 const temp = mkdtempSync(join(tmpdir(), 'game-upload-'));
 writeFileSync(join(temp, 'current'), version);
-put(`${game}/current`, join(temp, 'current'), 'text/plain');
+await put(`${game}/current`, join(temp, 'current'), 'text/plain');
 rmSync(temp, { recursive: true });
 console.log(`upload: ${game} ${version} is published`);

@@ -29,53 +29,34 @@ npm test               # 网站和游戏运行；要先在 web/ 里 npm run buil
 npm run test:builder   # 编译服务；要先启动 Docker
 ```
 
-## 第一次开通
+## 发布网站和游戏
 
-需要 Workers Paid。以下命令在 `deploy/` 里执行，会改动 Cloudflare：
-
-```
-npx wrangler r2 bucket create game-projects
-npx wrangler r2 bucket create game-builds
-npx wrangler queues create game-jobs
-npx wrangler d1 create game-db --location apac
-```
-
-最后一条会打印 `database_id`，填进 `site/wrangler.jsonc` 的 `d1_databases`（不是密钥，可以提交）。然后建表并写入首发游戏：
+一条命令，重复运行也安全。它会建好桶 `game-builds` 和数据库 `game-db`、写入首发游戏、发布 `play/` 和 `site/`、让你输入访问用的用户名和密码，再编译并上传游戏：
 
 ```
-node seed-sql.mjs > seed.sql
-cd site
-npx wrangler d1 execute game-db --remote --file ../../server/schema.sql
-npx wrangler d1 execute game-db --remote --file ../seed.sql
+cd deploy && npm install && node release.mjs
 ```
 
-`seed.sql` 只有我们自己的首发游戏，没有演示账号。
-
-## 发布
-
-```
-(cd play && npx wrangler deploy)      # 会打印游戏运行地址，填到下一行
-(cd ../web && VITE_PLAY_ORIGIN=https://<游戏运行地址> npm run build)
-(cd site && npx wrangler deploy)
-(cd builder && npx wrangler deploy)   # 要先启动 Docker
-```
-
-第一次发布网站后设密码，两条命令都会等你输入，内容不显示：
-
-```
-cd site
-npx wrangler secret put GATE_USER
-npx wrangler secret put GATE_PASS
-```
+只更新网站用 `node release.mjs --site`。它会把 `database_id` 写进 `site/wrangler.jsonc`（不是密钥，要提交）。
 
 没设密码时网站一律回答 503，不会意外公开。正式开放时把 `site/wrangler.jsonc` 的 `GATE` 改成 `off` 再发布。
 
 本机编译好的游戏（`dist/<游戏>`）用 `node upload.mjs <游戏>` 上线，全部传完才切换到新版本。
+
+## 发布编译服务
+
+需要 Workers Paid 和 Docker，网站接上生成功能之前用不到：
+
+```
+npx wrangler r2 bucket create game-projects
+npx wrangler queues create game-jobs
+(cd builder && npx wrangler deploy)
+```
 
 引擎（`engine/`）或 `tools/build.mjs` 改了以后，要重新发布 `builder/`，线上编译才会用新版本。
 
 ## 还没定或没做的
 
 - 游戏运行域名：买好以后在 `play/wrangler.jsonc` 加 `routes`，把 `workers_dev` 改成 `false`。
-- 登录：`site/wrangler.jsonc` 里的 `MW_ACCOUNTS_URL` 和 `MW_ACCOUNTS_KEY` 还是空的，填了才能登录。
+- 网站还不能发起编译：接上生成功能时，在 `site/wrangler.jsonc` 加上桶 `game-projects` 和队列 `game-jobs`。
 - 游戏运行地址没有密码：浏览器不允许在内嵌页面里弹密码框。不能被搜索引擎收录，也只能嵌在我们的网站里，但知道地址的人可以直接打开。
