@@ -1,23 +1,35 @@
 // On-screen touch controls: one virtual stick per stick action, one round button per button action.
-// Shown on touch devices only. Positions come from a layout the player can change in the settings
-// (saved on the device); the game never sees them.
+// Shown on touch devices only. The player can drag each one to where it suits them (the page around
+// the game switches that mode on); the layout is saved on the device per game. The game never sees any of it.
 
 import { Graphics, Label, Node, UITransform, sys } from 'cc';
 import type { GameDef, Vec2 } from '../api/core';
+import { GAME_ID } from './gameid';
 import { applyText, parseColor } from './runtime';
 
-interface Pad { name: string; kind: 'stick' | 'button'; x: number; y: number; r: number; node: Node; knob?: Node; touch: number | null; value: Vec2; down: boolean; pressed: boolean; released: boolean }
+interface Pad {
+  name: string; kind: 'stick' | 'button'; x: number; y: number; r: number; node: Node; knob?: Node;
+  /** Where the pad sits when the player has not moved it. */
+  home: Vec2;
+  /** False while the current scene does not use this control. */
+  shown: boolean;
+  touch: number | null; value: Vec2; down: boolean; pressed: boolean; released: boolean;
+}
 
-const LAYOUT_KEY = 'mw.controls';
+const LAYOUT_KEY = 'mw.controls.' + GAME_ID;
 
 export class Controls {
+  /** True on devices with a touch screen. Without one the controls exist but stay hidden. */
   readonly enabled: boolean;
+  /** True while the player is arranging the controls. */
+  editing = false;
   private pads: Pad[] = [];
+  private drag: { pad: Pad; touch: number; dx: number; dy: number } | null = null;
+  private hint: Node | null = null;
 
   constructor(private root: Node, def: GameDef, private screen: { width: number; height: number }) {
     const forced = (globalThis as { __mwTouch?: boolean }).__mwTouch;
     this.enabled = forced ?? (sys.isMobile || (typeof navigator !== 'undefined' && navigator.maxTouchPoints > 0));
-    if (!this.enabled) return;
     let saved: Record<string, { x: number; y: number }> = {};
     try { saved = JSON.parse(sys.localStorage.getItem(LAYOUT_KEY) || '{}'); } catch { /* keep defaults */ }
     const { width: w, height: h } = screen;
@@ -26,16 +38,17 @@ export class Controls {
       const a = def.actions[name];
       const r = a.kind === 'stick' ? 84 : 52;
       // Defaults: sticks from the bottom-left corner, buttons from the bottom-right corner going left and up.
-      const d = a.kind === 'stick'
+      const home = a.kind === 'stick'
         ? { x: -w / 2 + 130 + sticks++ * 200, y: -h / 2 + 130 }
         : { x: w / 2 - 90 - (buttons % 2) * 124, y: -h / 2 + 100 + Math.floor(buttons / 2) * 124 };
       if (a.kind === 'button') buttons++;
-      const pos = saved[name] ?? d;
-      this.pads.push(this.build(name, a.kind, pos.x, pos.y, r, a.label));
+      const pos = saved[name] ?? home;
+      this.pads.push(this.build(name, a.kind, pos.x, pos.y, r, a.label, home));
     }
+    this.refresh();
   }
 
-  private build(name: string, kind: 'stick' | 'button', x: number, y: number, r: number, label: string): Pad {
+  private build(name: string, kind: 'stick' | 'button', x: number, y: number, r: number, label: string, home: Vec2): Pad {
     const node = new Node('pad-' + name);
     node.layer = this.root.layer;
     node.addComponent(UITransform).setContentSize(r * 2, r * 2);
@@ -62,16 +75,44 @@ export class Controls {
       applyText(t.addComponent(Label), { text: label, size: 22, color: '#ffffffcc' });
       node.addChild(t);
     }
-    return { name, kind, x, y, r, node, knob, touch: null, value: { x: 0, y: 0 }, down: false, pressed: false, released: false };
+    return { name, kind, x, y, r, node, knob, home, shown: true, touch: null, value: { x: 0, y: 0 }, down: false, pressed: false, released: false };
+  }
+
+  /** A pad is on screen when the device has touch and the scene uses it, and always while arranging. */
+  private refresh() {
+    for (const p of this.pads) p.node.active = this.editing || (this.enabled && p.shown);
+  }
+
+  private let(pad: Pad) {
+    pad.touch = null; pad.down = false; pad.value = { x: 0, y: 0 };
+    pad.knob?.setPosition(0, 0, 0);
+  }
+
+  /** Choose the controls of the current scene: all of them, none, or the named actions. */
+  show(which: 'all' | 'none' | string[]): void {
+    for (const p of this.pads) {
+      p.shown = which === 'all' || (which !== 'none' && which.includes(p.name));
+      // A finger still resting on a control that goes away must not keep it pressed.
+      if (!p.shown) this.let(p);
+    }
+    this.refresh();
   }
 
   /** Each returns true when the touch belongs to a control, so the game does not see it as a pointer. */
   touchStart(id: number, p: Vec2): boolean {
+    if (this.editing) {
+      if (!this.drag) {
+        // The nearest pad under the finger is picked up.
+        const pad = this.pads.filter((q) => Math.hypot(p.x - q.x, p.y - q.y) <= q.r * 1.35).sort((a, b) => Math.hypot(p.x - a.x, p.y - a.y) - Math.hypot(p.x - b.x, p.y - b.y))[0];
+        if (pad) this.drag = { pad, touch: id, dx: pad.x - p.x, dy: pad.y - p.y };
+      }
+      return true;
+    }
     if (!this.enabled) return false;
     for (const pad of this.pads) {
       // A little slack around the drawn circle makes the controls easier to hit.
       const reach = pad.r * 1.35;
-      if (pad.touch !== null || Math.hypot(p.x - pad.x, p.y - pad.y) > reach) continue;
+      if (!pad.shown || pad.touch !== null || Math.hypot(p.x - pad.x, p.y - pad.y) > reach) continue;
       pad.touch = id;
       if (pad.kind === 'button') { pad.down = true; pad.pressed = true; }
       else this.moveStick(pad, p);
@@ -81,6 +122,10 @@ export class Controls {
   }
 
   touchMove(id: number, p: Vec2): boolean {
+    if (this.editing) {
+      if (this.drag?.touch === id) this.move(this.drag.pad, p.x + this.drag.dx, p.y + this.drag.dy);
+      return true;
+    }
     const pad = this.pads.find((q) => q.touch === id);
     if (!pad) return false;
     if (pad.kind === 'stick') this.moveStick(pad, p);
@@ -88,6 +133,10 @@ export class Controls {
   }
 
   touchEnd(id: number): boolean {
+    if (this.editing) {
+      if (this.drag?.touch === id) { this.drag = null; this.store(); }
+      return true;
+    }
     const pad = this.pads.find((q) => q.touch === id);
     if (!pad) return false;
     pad.touch = null;
@@ -116,22 +165,56 @@ export class Controls {
     for (const p of this.pads) { p.pressed = false; p.released = false; }
   }
 
-  /** Current layout, for the settings screen. */
-  layout(): Record<string, { x: number; y: number; r: number; kind: string }> {
-    const out: Record<string, { x: number; y: number; r: number; kind: string }> = {};
-    for (const p of this.pads) out[p.name] = { x: p.x, y: p.y, r: p.r, kind: p.kind };
+  // ───── arranging ─────
+
+  /** Current layout, for the page around the game and for tests. */
+  layout(): Record<string, { x: number; y: number; r: number; kind: string; visible: boolean }> {
+    const out: Record<string, { x: number; y: number; r: number; kind: string; visible: boolean }> = {};
+    for (const p of this.pads) out[p.name] = { x: p.x, y: p.y, r: p.r, kind: p.kind, visible: p.node.active };
     return out;
+  }
+
+  /** Put a pad somewhere inside the screen. */
+  private move(pad: Pad, x: number, y: number) {
+    const hw = this.screen.width / 2 - pad.r, hh = this.screen.height / 2 - pad.r;
+    pad.x = Math.max(-hw, Math.min(hw, x)); pad.y = Math.max(-hh, Math.min(hh, y));
+    pad.node.setPosition(pad.x, pad.y, 0);
+  }
+
+  private store() {
+    const saved: Record<string, { x: number; y: number }> = {};
+    for (const p of this.pads) saved[p.name] = { x: Math.round(p.x), y: Math.round(p.y) };
+    sys.localStorage.setItem(LAYOUT_KEY, JSON.stringify(saved));
   }
 
   /** Move one control and remember it on this device. */
   place(name: string, x: number, y: number): void {
     const pad = this.pad(name);
     if (!pad) return;
-    const hw = this.screen.width / 2 - pad.r, hh = this.screen.height / 2 - pad.r;
-    pad.x = Math.max(-hw, Math.min(hw, x)); pad.y = Math.max(-hh, Math.min(hh, y));
-    pad.node.setPosition(pad.x, pad.y, 0);
-    const saved: Record<string, { x: number; y: number }> = {};
-    for (const p of this.pads) saved[p.name] = { x: p.x, y: p.y };
-    sys.localStorage.setItem(LAYOUT_KEY, JSON.stringify(saved));
+    this.move(pad, x, y);
+    this.store();
+  }
+
+  /** Switch arranging on or off. While it is on every control shows and can be dragged; none of them acts. */
+  edit(on: boolean): void {
+    this.editing = on;
+    this.drag = null;
+    for (const p of this.pads) this.let(p);
+    if (on && !this.hint && this.pads.length === 0) {
+      // A game without actions has nothing to arrange; say so instead of showing an empty screen.
+      this.hint = new Node('hint');
+      this.hint.layer = this.root.layer;
+      this.hint.addComponent(UITransform);
+      applyText(this.hint.addComponent(Label), { text: '—', size: 28, color: '#ffffff99' });
+      this.root.addChild(this.hint);
+    }
+    if (this.hint) this.hint.active = on;
+    this.refresh();
+  }
+
+  /** Put every control back where it was made, and forget the saved layout. */
+  reset(): void {
+    for (const p of this.pads) this.move(p, p.home.x, p.home.y);
+    sys.localStorage.removeItem(LAYOUT_KEY);
   }
 }

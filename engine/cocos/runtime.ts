@@ -11,6 +11,7 @@ import type {
   UIBar, UIItem, UIText, Vec2,
 } from '../api/core';
 import { Controls } from './controls';
+import { GAME_ID } from './gameid';
 import { createPlatform } from './platform';
 
 /** A type module instance living for one scene. */
@@ -73,6 +74,8 @@ export class ActorImpl implements Actor {
   /** Sprite sheet shown by this actor and the animation running on it. */
   private sheet: string | null = null;
   private anim: { frames: number[]; fps: number; loop: boolean; at: number } | null = null;
+  /** Display size asked for by the game; null shows pictures at their own size. */
+  private fit: { width: number; height: number } | null = null;
 
   constructor(private rt: Runtime, def: ActorDef) {
     this.node = new Node('actor');
@@ -82,6 +85,7 @@ export class ActorImpl implements Actor {
     this._tags = def.tags ? [...def.tags] : [];
     this._layer = def.layer ?? 0;
     this.updateFn = def.update;
+    this.fit = def.size ?? null;
     if (def.shape) this.drawShape(def.shape);
     else if (def.text) this.makeText(def.text);
     else if (def.image) this.setImage(def.image);
@@ -187,11 +191,22 @@ export class ActorImpl implements Actor {
       holder = new Node('image');
       holder.layer = this.node.layer;
       holder.addComponent(UITransform);
-      holder.addComponent(Sprite).sizeMode = Sprite.SizeMode.RAW;
+      const sprite = holder.addComponent(Sprite);
+      sprite.sizeMode = Sprite.SizeMode.RAW;
+      // The importer cuts the empty margin off a picture. Drawing the whole picture, margin included,
+      // keeps it the size and place the artist made it; otherwise the visible part is stretched over it.
+      sprite.trim = false;
       this.node.addChild(holder);
     }
     holder.getComponent(Sprite)!.spriteFrame = frame;
-    this.setSize(frame.originalSize.width, frame.originalSize.height);
+    const w = frame.originalSize.width, h = frame.originalSize.height;
+    if (this.fit && w > 0 && h > 0) {
+      holder.setScale(this.fit.width / w, this.fit.height / h, 1);
+      this.setSize(this.fit.width, this.fit.height);
+    } else {
+      holder.setScale(1, 1, 1);
+      this.setSize(w, h);
+    }
   }
 
   private placeholder(name: string) {
@@ -320,7 +335,9 @@ export class Runtime {
     this.music = root.addComponent(AudioSource);
     this.music.loop = true;
     this.controls = new Controls(this.child(root, 'controls'), def, def.screen);
+    this.frameBars();
     this.bindInput();
+    this.bindHost();
     this.ctx = this.makeCtx();
     this.loadAssets(() => { this.pending = { name: def.start }; });
   }
@@ -381,6 +398,38 @@ export class Runtime {
       left--;
       this.loaded = 1 - left / jobs.length;
       if (left === 0) done();
+    });
+  }
+
+  /**
+   * On a window wider or taller than the design screen the canvas shows more than the game was made for.
+   * Black bars on top of everything hide that extra area, so nothing outside the design screen is ever seen.
+   */
+  private frameBars() {
+    const g = this.child(this.root, 'bars').addComponent(Graphics);
+    const w = this.def.screen.width / 2, h = this.def.screen.height / 2, far = 8000;
+    g.fillColor = parseColor('#000000');
+    g.rect(-far, -far, far - w, far * 2);
+    g.rect(w, -far, far - w, far * 2);
+    g.rect(-w, h, w * 2, far - h);
+    g.rect(-w, -far, w * 2, far - h);
+    g.fill();
+  }
+
+  /** Requests from the page around the game: arranging the on-screen controls. */
+  private bindHost() {
+    if (typeof window === 'undefined') return;
+    let pausedBefore = false;
+    window.addEventListener('message', (e: MessageEvent) => {
+      if (e.source !== window.parent || typeof e.data !== 'object' || !e.data) return;
+      const type = (e.data as { mw?: unknown }).mw;
+      if (type === 'controls_edit') {
+        const on = !!(e.data as { on?: unknown }).on;
+        if (on === this.controls.editing) return;
+        // The game stands still while the player arranges the controls.
+        if (on) { pausedBefore = this.paused; this.paused = true; } else this.paused = pausedBefore;
+        this.controls.edit(on);
+      } else if (type === 'controls_reset') this.controls.reset();
     });
   }
 
@@ -460,11 +509,11 @@ export class Runtime {
     const platform = createPlatform(this);
     const save = {
       get<T>(key: string, fallback: T): T {
-        const raw = sys.localStorage.getItem('mw.save.' + key);
+        const raw = sys.localStorage.getItem(saveKey(key));
         if (raw == null) return fallback;
         try { return JSON.parse(raw) as T; } catch { return fallback; }
       },
-      set(key: string, value: unknown) { sys.localStorage.setItem('mw.save.' + key, JSON.stringify(value)); },
+      set(key: string, value: unknown) { sys.localStorage.setItem(saveKey(key), JSON.stringify(value)); },
     };
     const camera: Camera = {
       get x() { return rt.cam.x; }, set x(v) { rt.cam.x = v; },
@@ -673,6 +722,7 @@ export class Runtime {
     if (!scene) throw new Error(`Scene "${next.name}" does not exist`);
     this.scene = scene;
     this.sceneName = next.name;
+    this.controls.show(scene.controls ?? 'all');
     const r = scene.enter(this.ctx, next.data);
     if (r instanceof Promise) r.catch((e) => console.error('[mw] scene enter failed', e));
   }
@@ -771,6 +821,11 @@ export class Runtime {
       rule.live = now;
     }
   }
+}
+
+/** Saves of every game share one browser storage, so each key carries the game's name. */
+function saveKey(key: string): string {
+  return `mw.save.${GAME_ID}.${key}`;
 }
 
 function toKeyCode(code: string): number {

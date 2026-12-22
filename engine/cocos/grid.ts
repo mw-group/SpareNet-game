@@ -105,7 +105,8 @@ function create(rt: Runtime, opts: GridOpts) {
           if (to) for (const fn of [...drags.list]) fn(from, to);
         }
       }
-      if (start && wasDown && !p.down) {
+      // A quick tap can go down and up inside one frame, so a fresh press counts as having been down.
+      if (start && (wasDown || p.pressed) && !p.down) {
         const dx = p.x - start.x, dy = p.y - start.y;
         if (Math.hypot(dx, dy) >= SWIPE_MIN) { for (const fn of [...swipes.list]) fn(dirOf(dx, dy)); }
         else if (!dragged) { const c = toCell(start.x, start.y); if (c) for (const fn of [...taps.list]) fn(c); }

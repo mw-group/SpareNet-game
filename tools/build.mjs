@@ -11,7 +11,7 @@
 // (default: .tools/cocos-cli next to this repo's root files).
 
 import { spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -73,12 +73,51 @@ for (const dir of ['engine', 'game']) {
 cpSync(join(root, 'engine', 'api'), join(assets, 'engine', 'api'), { recursive: true });
 cpSync(join(root, 'engine', 'cocos'), join(assets, 'engine', 'cocos'), { recursive: true });
 
-// The game imports the engine by a path relative to where it lives in this repo.
-// Inside the project it always sits at assets/game/main.ts, next to assets/engine.
-const source = readFileSync(gameFile, 'utf8').replace(/from\s+(['"])(?:\.\.?\/)+engine\/api\//g, 'from $1../engine/api/');
-const foreign = [...source.matchAll(/(?:from|import)\s+['"]([^'"]+)['"]/g)].map((m) => m[1]).filter((p) => !p.startsWith('../engine/api/'));
-if (foreign.length) fail(`a game may import only from engine/api, but imports: ${foreign.join(', ')}`);
-writeFileSync(join(assets, 'game', 'main.ts'), source);
+// The game's own code. A game in a folder may split itself into several files: main.ts may import
+// other .ts files of its folder ("./levels", "./enemies/boss"). Nothing else can be imported:
+// only the engine's api, never the base engine or a package.
+const gameDir = dirname(gameFile);
+const sources = new Map(); // path relative to the game folder → absolute path
+if (isMain) {
+  const walk = (dir, rel) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      if (entry.name.startsWith('.') || (rel === '' && entry.name === 'assets')) continue;
+      const path = rel ? rel + '/' + entry.name : entry.name;
+      if (entry.isDirectory()) walk(join(dir, entry.name), path);
+      else if (entry.name.endsWith('.ts') && !entry.name.endsWith('.d.ts') && !entry.name.endsWith('.test.ts')) sources.set(path, join(dir, entry.name));
+    }
+  };
+  walk(gameDir, '');
+} else sources.set('main.ts', gameFile);
+
+const target = join(assets, 'game');
+for (const [rel, file] of sources) {
+  const depth = rel.split('/').length;
+  // Inside the project the game sits at assets/game, next to assets/engine, however deep it is in this repo.
+  const source = readFileSync(file, 'utf8').replace(/(from\s+|import\s+)(['"])(?:\.\.?\/)+engine\/api\//g, `$1$2${'../'.repeat(depth)}engine/api/`);
+  if (/\bimport\s*\(|\brequire\s*\(/.test(source)) fail(`${rel}: import(...) and require(...) are not allowed in a game`);
+  for (const m of source.matchAll(/(?:from|import)\s+['"]([^'"]+)['"]/g)) {
+    const spec = m[1];
+    if (/^(\.\.\/)+engine\/api\//.test(spec)) continue;
+    const local = spec.startsWith('.') ? join(dirname(rel), spec).replace(/\\/g, '/') : null;
+    const known = local && !local.startsWith('..') && (sources.has(local + '.ts') || sources.has(local + '/index.ts'));
+    if (!known) fail(`${rel}: a game may import only from engine/api and from its own folder, but imports "${spec}"`);
+  }
+  mkdirSync(dirname(join(target, rel)), { recursive: true });
+  writeFileSync(join(target, rel), source);
+}
+// Files that are no longer part of the game must not stay in the project from an earlier build.
+const stale = (dir, rel) => {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const path = rel ? rel + '/' + entry.name : entry.name;
+    if (entry.isDirectory()) stale(join(dir, entry.name), path);
+    else if (entry.name.endsWith('.ts') && !sources.has(path)) { rmSync(join(dir, entry.name)); rmSync(join(dir, entry.name + '.meta'), { force: true }); }
+  }
+};
+stale(target, '');
+
+// The engine learns the game's name here, so saves and control layouts of different games never mix.
+writeFileSync(join(assets, 'engine', 'cocos', 'gameid.ts'), `export const GAME_ID = ${JSON.stringify(name)};\n`);
 
 // Asset files (images, sounds) go where the engine loads them from.
 const gameAssets = assetsArg ? resolve(assetsArg) : join(dirname(gameFile), isMain ? 'assets' : name + '.assets');

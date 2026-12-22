@@ -60,6 +60,11 @@ export interface SceneDef {
   update?(ctx: Ctx, dt: number): void;
   /** Called on leaving the scene. The engine removes the scene's actors and timers itself. */
   leave?(ctx: Ctx): void;
+  /**
+   * On-screen touch controls shown in this scene: all of them (the default), none, or only the named
+   * actions. A menu or a result screen usually wants 'none'.
+   */
+  controls?: 'all' | 'none' | string[];
 }
 
 /** Everything a game can use comes from here. */
@@ -99,6 +104,8 @@ export interface ActorDef {
   /** Appearance, one of four. With none the actor is invisible (a trigger zone, for example). */
   image?: string;
   sheet?: { name: string; anim?: string };
+  /** Display size of the image or sheet frame in pixels. Without it the picture shows at its own size. */
+  size?: { width: number; height: number };
   shape?: ShapeDef;
   text?: TextDef;
   /** Tags, used for lookup and collision groups. */
