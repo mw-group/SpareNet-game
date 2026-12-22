@@ -404,10 +404,10 @@ const ALL_SHEETS: Record<string, SheetDef> = {
     file: 'moth.png', ...cell('moth'),
     anims: { fly: { frames: [0, 1, 2, 1], fps: 11 }, flat: { frames: [3], fps: 1 } },
   },
-  // 16 columns of ground in three rows: middle, left end, right end. cut-ground.py makes them from ground.png.
+  // 16 columns of ground in five rows: middle, left ends, right ends. cut-ground.py makes them from ground.png.
   ground_tiles: {
     file: 'ground_tiles.png', ...cell('ground_tiles'),
-    anims: Object.fromEntries(Array.from({ length: 48 }, (_, i) => ['g' + i, { frames: [i], fps: 1 }])),
+    anims: Object.fromEntries(Array.from({ length: 80 }, (_, i) => ['g' + i, { frames: [i], fps: 1 }])),
   },
 };
 const SHEETS: Record<string, SheetDef> = Object.fromEntries(Object.entries(ALL_SHEETS).filter(([n]) => READY.includes(n)));
@@ -434,7 +434,7 @@ const SOIL = '#221536';
 /** One column of ground, 48 wide, with its surface at `top`. `end`: 1 the left end of a piece, 2 the right end. */
 function groundTile(ctx: Ctx, x: number, top: number, column: number, end = 0): Actor {
   const a = picture(ctx, 'ground_tiles', x, top + TILE_ABOVE - SIZE.ground_tiles[1] / 2, 1);
-  animate(a, 'g' + (end * 16 + (((column % 16) + 16) % 16)));
+  animate(a, 'g' + ((end && end * 2 - 1 + (Math.abs(column) % 2)) * 16 + (((column % 16) + 16) % 16)));
   return a;
 }
 

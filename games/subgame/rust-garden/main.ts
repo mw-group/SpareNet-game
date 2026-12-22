@@ -237,6 +237,14 @@ const ENAMEL: SkinStyle = {
   panels: ENAMEL_FACES, panel: ENAMEL_FACES.panel,
   button: { ...ENAMEL_FACES.side, text: { size: 25, color: '#fffbe0', ...inked(25) } },
   buttons: { primary: { ...ENAMEL_FACES.main } },
+  controls: {
+    button: { text: { size: 20, ...inked(20) } },
+    buttons: {
+      fire: { label: { ja: 'うつ', en: 'Fire', zh: '射击' } },
+      jump: { label: { ja: 'ジャンプ', en: 'Jump', zh: '跳跃' } },
+      lock: { label: { ja: 'ねらう', en: 'Aim', zh: '瞄准' } },
+    },
+  },
   dialog: { title: { size: 38, color: '#fffbe0', ...inked(38) }, text: { size: 20, color: '#cfe6d6', ...inked(20) } },
 };
 
@@ -254,8 +262,7 @@ const READY: string[] = [
   'hero', 'roller', 'walker', 'drone', 'gun', 'turret', 'pod', 'boss1', 'boss1_saw', 'boss2',
   'boss2_pod', 'seed_pollen', 'seed_walnut', 'seed_vine', 'heart', 'plant', 'pot', 'pipe', 'flag_off', 'flag_on',
   'sky1', 'sky2', 'far1', 'far2', 'near1', 'near2',
-  'shot_pea', 'shot_pollen', 'shot_walnut', 'shot_vine', 'shot_enemy', 'shot_drop',
-];
+  'shot_pea', 'shot_pollen', 'shot_walnut', 'shot_vine', 'shot_enemy', 'shot_drop', 'soil1', 'soil2', 'deck1', 'deck2'];
 
 /** Display size of every picture (of one frame for a sheet). The files may be larger, for sharp screens. */
 const SIZE: Record<string, [number, number]> = {
@@ -263,7 +270,7 @@ const SIZE: Record<string, [number, number]> = {
   gun: [64, 32], turret: [64, 64], pod: [64, 48], boss1: [240, 170], boss1_saw: [72, 72], boss2: [260, 150], boss2_pod: [72, 72],
   seed_pollen: [44, 44], seed_walnut: [44, 44], seed_vine: [44, 44], heart: [40, 40],
   plant: [120, 190], pot: [64, 72], pipe: [72, 200], flag_off: [48, 100], flag_on: [48, 100],
-  sky1: [1000, 580], sky2: [1000, 580], far1: [1560, 420], far2: [1600, 420], near1: [1710, 330], near2: [1820, 330], soil1: [48, 152], soil2: [48, 152], deck1: [144, 30], deck2: [144, 30],
+  sky1: [1000, 580], sky2: [1000, 580], far1: [1560, 420], far2: [1600, 420], near1: [1710, 330], near2: [1820, 330], soil1: [48, 130], soil2: [48, 162], deck1: [144, 30], deck2: [144, 30],
   shot_pea: [28, 28], shot_pollen: [28, 28], shot_walnut: [32, 32], shot_vine: [76, 26], shot_enemy: [36, 36], shot_drop: [34, 34],
 };
 
@@ -273,8 +280,8 @@ const SHEET_SCALE = 2;
 const cell = (name: string): { frameWidth: number; frameHeight: number } => ({ frameWidth: SIZE[name][0] * SHEET_SCALE, frameHeight: SIZE[name][1] * SHEET_SCALE });
 const once = (...frames: number[]): { frames: number[]; fps: number } => ({ frames, fps: 1 });
 const ALL_SHEETS: Record<string, SheetDef> = {
-  // 16 columns of ground in three rows: middle, left end, right end. cut-ground.py makes them from ground1.png and ground2.png.
-  ...Object.fromEntries(['soil1', 'soil2'].map((n) => [n, { file: n + '.png', ...cell(n), anims: Object.fromEntries(Array.from({ length: 48 }, (_, i) => ['g' + i, once(i)])) }])),
+  // 16 columns of ground in five rows: middle, left ends, right ends. cut-ground.py makes them from ground1.png and ground2.png.
+  ...Object.fromEntries(['soil1', 'soil2'].map((n) => [n, { file: n + '.png', ...cell(n), anims: Object.fromEntries(Array.from({ length: 80 }, (_, i) => ['g' + i, once(i)])) }])),
   hero: {
     file: 'hero.png', ...cell('hero'),
     anims: { idle: once(0), lie: once(2), hurt: once(3), jump: once(12), fall: once(13), win: { frames: [14, 15], fps: 3 },
@@ -297,12 +304,12 @@ function picture(ctx: Ctx, name: string, x: number, y: number, layer: number, ta
 /** The surface lies this far under the upper edge of a ground tile. */
 const TILE_ABOVE = 20;
 /** The flat colours in which the ground tiles of the two stages end. */
-const SOIL_END = ['#000001', '#000002'];
+const SOIL_END = ['#422716', '#35262c'];
 
 /** One column of ground, 48 wide, with its surface at `top`. `end`: 1 the left end of a piece, 2 the right end. */
 function groundTile(ctx: Ctx, stage: number, x: number, top: number, column: number, end = 0): Actor {
   const name = 'soil' + (stage + 1), a = picture(ctx, name, x, top + TILE_ABOVE - SIZE[name][1] / 2, 1);
-  a.play('g' + (end * 16 + (((column % 16) + 16) % 16)));
+  a.play('g' + ((end && end * 2 - 1 + (Math.abs(column) % 2)) * 16 + (((column % 16) + 16) % 16)));
   return a;
 }
 
@@ -652,7 +659,7 @@ function enterTitle(ctx: Ctx, raw?: unknown): void {
   groundFloor(ctx, 0);
   const size = lang === 'en' ? 78 : 92;
   const title = label(ctx, 0, 184, TEXT.title[lang], size, PAL.text, 60, {
-    font: 'sign',
+    font: 'title',
     gradient: ['#fffbe0', '#ffc44d'], outline: { color: '#8d3a22', width: 10 }, shadow: { color: '#4a1c10', dy: -7, blur: 2 },
   });
   label(ctx, 0, 116, TEXT.tagline[lang], 22, PAL.text);
@@ -719,7 +726,7 @@ function enterResult(ctx: Ctx, raw?: unknown): void {
   const head = label(ctx, 0, 202, r.won ? TEXT.won[lang] : TEXT.lost[lang], 40, r.won ? PAL.gold : PAL.dim);
   head.scaleX = head.scaleY = 0.4;
   void head.tween({ scaleX: 1, scaleY: 1 }, 0.4, 'back');
-  const count = label(ctx, 0, 144, '0', 56, PAL.text);
+  const count = label(ctx, 0, 144, '0', 56, PAL.text, 60, { font: 'num' });
   label(ctx, 0, 94, `${TEXT.kills[lang]} ${r.kills}    ${TEXT.hits[lang]} ${r.hits}    ${TEXT.time[lang]} ${Math.round(r.time)}${TEXT.sec[lang]}`, 19, PAL.dim);
   const note = !r.won ? TEXT.lostTip : last ? TEXT.ending : newBest ? TEXT.newBest : null;
   if (note) label(ctx, 0, 44, note[lang], 19, PAL.gold);
@@ -855,7 +862,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     pf.wall(a);
     tops.push({ l: b.x, r: b.x + b.w, y: b.top, solid: true, a });
     if (SHEETS['soil' + (data.stage + 1)]) {
-      const i = map.blocks.indexOf(b), before = map.blocks[i - 1], after = map.blocks[i + 1], deep = SIZE.soil1[1] - TILE_ABOVE;
+      const i = map.blocks.indexOf(b), before = map.blocks[i - 1], after = map.blocks[i + 1], deep = SIZE['soil' + (data.stage + 1)][1] - TILE_ABOVE;
       // An end is rounded where nothing at least as high stands next to it.
       const open = [!(before && before.x + before.w >= b.x - 1 && before.top >= b.top), !(after && after.x <= b.x + b.w + 1 && after.top >= b.top)];
       const n = Math.round(b.w / T), first = Math.round(b.x / T);
@@ -1016,7 +1023,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   const weaponText = pinText(LEFT + 306, TOP, WEAPON_NAMES[weapon][lang], 18, PAL.text);
   const pips = [0, 1].map((i) => pin(LEFT + 352 + i * 13, TOP, 42, circle(5, PAL.gold)));
   plate('plate', 0, TOP, 154, 48, 40);
-  const scoreText = ctx.ui.text({ anchor: 'top', dy: -11, text: String(score), size: 32, color: PAL.text, ...inked(32) });
+  const scoreText = ctx.ui.text({ anchor: 'top', dy: -11, text: String(score), size: 32, color: PAL.text, ...inked(32), font: 'num' });
   const showHud = (): void => {
     heartIcons.forEach((h, i) => { for (const a of h) a.visible = i < hearts; });
     seedDots.forEach((d, i) => { d.visible = i === weapon; });
@@ -1666,7 +1673,12 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
 // ───────── Entry ─────────
 
 /** Cut by tools/fonts.mjs to the characters used here; see fonts.json. */
-const FONTS = { sign: { ja: 'fonts/sign.ttf', en: 'fonts/sign.ttf', zh: 'fonts/sign-zh.ttf' } };
+/** `num`: the 0 of the Chinese font looks like a box. */
+const FONTS = {
+  num: 'fonts/sign.ttf',
+  sign: { ja: 'fonts/sign.ttf', en: 'fonts/sign.ttf', zh: 'fonts/sign-zh.ttf' },
+  title: { ja: 'fonts/sign.ttf', en: 'fonts/sign.ttf', zh: 'fonts/title-zh.ttf' },
+};
 
 export default defineGame({
   screen: { width: W, height: H, orientation: 'landscape' },
