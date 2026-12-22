@@ -71,6 +71,13 @@ void main() {
         '<key>NSAppTransportSecurity</key>\n\t<dict>\n\t\t<key>NSAllowsLocalNetworking</key>\n\t\t<true/>\n\t</dict>\n\t<key>CFBundleDisplayName</key>');
   });
 
+  // Older Flutter versions make the project for iOS 13, which a newer Xcode refuses to build (its lowest is 15).
+  edit('ios/Runner.xcodeproj/project.pbxproj', (s) => s.replaceAllMapped(RegExp(r'IPHONEOS_DEPLOYMENT_TARGET = (\d+)\.(\d+);'), (m) => int.parse(m[1]!) < 15 ? 'IPHONEOS_DEPLOYMENT_TARGET = 15.0;' : m[0]!));
+  final pods = File('ios/Podfile');
+  if (pods.existsSync()) {
+    edit(pods.path, (s) => s.replaceFirstMapped(RegExp(r"^#? *platform :ios, '(\d+)[^']*'", multiLine: true), (m) => int.parse(m[1]!) < 15 ? "platform :ios, '15.0'" : m[0]!));
+  }
+
   const launch = 'ios/Runner/Base.lproj/LaunchScreen.storyboard';
   edit(launch, (s) => s.replaceFirst('<color key="backgroundColor" red="1" green="1" blue="1" alpha="1"', '<color key="backgroundColor" red="0.043" green="0.051" blue="0.071" alpha="1"'));
 
