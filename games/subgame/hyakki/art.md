@@ -1,0 +1,69 @@
+# 《百鬼夜行》图片清单
+
+全部放在 `assets/img/`，PNG，按下面的像素尺寸直接输出（引擎按原始像素显示，不缩放）。
+图片到了以后，在 `main.ts` 的 `IMAGES` 里加一行 `名字: 'img/名字.png'`，这一个就从色块换成图片，其余照旧，可以一张一张换。
+动作（跳、压扁、倾斜、挨打放大）由程序做，所以每个角色只要一张静态图，不用精灵表。
+
+## 所有图共用的画风（加在每条提示词前面）
+
+> Original 2D mobile game sprite, flat vector-like shapes with soft cel shading, thick dark navy outline (#141a33), rounded cute-but-eerie proportions, Japanese summer-night festival mood, soft moonlight from the upper left, readable at small size on a dark blue-green ground. Single subject, centred, facing right, full body, no text, no letters, no watermark, no border, no ground shadow. Entirely original design, not resembling any existing game, anime or brand character.
+
+## 角色（透明背景）
+
+| 名字 | 尺寸 | 提示词（接在共用画风后面） |
+| --- | --- | --- |
+| `hero` | 64×80 | A small young talisman apprentice in a loose cream robe with wide sleeves and red trousers, tall black court cap, determined round face, one hand holding a blank paper slip. |
+| `lantern` | 48×56 | A floating orange paper lantern spirit with one big round eye, a small pink tongue hanging from a tear in the paper, dark wooden rims at top and bottom. |
+| `wisp` | 44×44 | A tiny pale-blue ghost flame with two dot eyes and a curled tail, glowing softly. |
+| `umbrella` | 60×64 | A purple oiled-paper umbrella spirit with a single eye on the canopy, hopping on its bamboo handle. |
+| `wall` | 80×88 | A stubborn slab of old grey plaster wall with a heavy brow, two dim yellow eyes, a crack across one corner and a bit of moss. |
+| `crow` | 60×44 | A blue-violet night crow in a fast dive, wings swept back, golden beak pointing right, side view. |
+| `ink` | 52×52 | A teal ceramic ink pot spirit with glowing yellow eyes under its rim, a blob of black ink bubbling out of the top. |
+| `boss` | 230×230 | The Lord of the Night: a huge round body of dark violet cloud, two curved bone-coloured horns, one giant central eye with a red iris, many small yellow eyes around it, a wide mouth with two fangs. Front view. |
+| `shiki` | 36×40 | A folded white paper doll spirit with outstretched arms and a small red dot on its head, faint pink glow. |
+
+## 场景小物（透明背景）
+
+| 名字 | 尺寸 | 提示词 |
+| --- | --- | --- |
+| `stoneLantern` | 108×120 | A weathered stone shrine lantern with a warm candle light inside, soft round glow around it, seen slightly from above. |
+| `paving` | 128×64 | Two old flat paving stones, dark blue-grey, low contrast, seen from above, no outline. |
+| `grass` | 32×28 | A small tuft of dark green-blue grass, low contrast, no outline. |
+| `peach` | 36×36 | A plump pink charm peach with one green leaf, soft glow. |
+
+`shot`（符纸）、`bullet`（墨弹）、`gem`、`gemBig`（魂）保持用形状画：很小，形状更清楚。
+
+## 背景（不透明）
+
+| 名字 | 尺寸 | 提示词 |
+| --- | --- | --- |
+| `sky-night` | 540×1400 | Portrait background, no characters: deep indigo night sky, large pale-gold full moon at the upper right about one third from the top, layered dark hills, flat empty dark path across the bottom 30 percent. Calm centre with low detail for menu text. |
+| `sky-day` | 540×1400 | The same place and composition at sunrise: warm peach and orange sky, pale sun where the moon was, brown hills, empty path across the bottom 30 percent. Calm centre. |
+
+## 能力图标（透明背景，圆形印章，84×84）
+
+共同提示词：`Round seal-shaped ability icon, solid coloured disc with a slightly rough stamped edge, one simple cream-coloured pictogram in the middle, no text.`
+
+| 名字 | 底色 | 图案 |
+| --- | --- | --- |
+| `icon-ofuda` | #d8433b | three fanned paper slips |
+| `icon-haste` | #3f8fd8 | a writing brush with speed lines |
+| `icon-power` | #c96a2b | a large ink drop |
+| `icon-pierce` | #7a55c7 | a paper slip passing through a ring |
+| `icon-barrier` | #2f9e94 | a circle of rope with zigzag paper streamers |
+| `icon-shiki` | #b34a86 | a paper doll |
+| `icon-thunder` | #b8932a | a lightning bolt |
+| `icon-bell` | #5a8f3c | a round bell with a ribbon |
+| `icon-sandal` | #4d6fb5 | a straw sandal |
+| `icon-sake` | #a8573f | a small sake bottle and cup |
+| `icon-peach` | #d67a94 | a peach |
+
+## 网站封面
+
+| 名字 | 尺寸 | 提示词 |
+| --- | --- | --- |
+| `cover`（不进游戏包） | 1280×720 | Key art: the small talisman apprentice in the centre foreground seen from behind, throwing glowing paper slips, surrounded by a crowd of lantern, umbrella, wall and ink pot spirits, the huge one-eyed Lord of the Night looming in front of a golden moon. No text. |
+
+## 先后顺序
+
+先出 `hero`、`lantern`、`boss` 三张定画风，满意后再出其余的。合计 27 张（9 个角色、4 个小物、2 张背景、11 个图标、1 张封面）。
