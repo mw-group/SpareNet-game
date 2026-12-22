@@ -97,7 +97,7 @@ function FeaturedRow({ games }: { games: Game[] }) {
     const w = cards[0]?.offsetWidth ?? 0;
     const flat = matchMedia('(prefers-reduced-motion: reduce)').matches;
     // The radius that puts neighbouring cards side by side on the ring with a small gap between them.
-    const radius = (w / 2 / Math.tan((step * Math.PI) / 360)) * 1.08;
+    const radius = (w / 2 / Math.tan((step * Math.PI) / 360)) * 1.064;
     let best = 0, bestGap = Infinity;
     cards.forEach((card, i) => {
       // The shorter way round to this card.
@@ -145,13 +145,21 @@ function FeaturedRow({ games }: { games: Game[] }) {
     return () => { window.removeEventListener('resize', draw); cancelAnimationFrame(s.current.raf); window.clearTimeout(s.current.wheel); };
   }, [n]);
 
-  // Sideways wheel or trackpad movement turns the ring; up and down is left to the page.
+  const lastNotch = useRef(0);
+  // The wheel turns the ring while the pointer is on it: a mouse wheel one card per notch, sideways
+  // trackpad movement smoothly.
   useEffect(() => {
     const el = box.current;
     if (!el || n < 2) return;
     const wheel = (e: WheelEvent) => {
-      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
       e.preventDefault();
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) {
+        // A trackpad sends many small steps for one stroke; one card per stroke is enough.
+        if (Math.abs(e.deltaY) < 4 || e.timeStamp - lastNotch.current < 260) return;
+        lastNotch.current = e.timeStamp;
+        by(e.deltaY > 0 ? 1 : -1);
+        return;
+      }
       cancelAnimationFrame(s.current.raf);
       s.current.pos += e.deltaX / ((el.querySelector<HTMLElement>('[data-card]')?.offsetWidth ?? 600) * 0.7);
       draw();
