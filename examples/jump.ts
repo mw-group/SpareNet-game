@@ -1,6 +1,7 @@
-// Example: a minimal platformer written against the middle engine API only.
+// Example: a minimal platformer written against the middle engine API only (core + platformer module).
 // It exists to check that the API is sufficient and pleasant to write; it is not a real game.
-import { defineGame, type Actor, type Ctx } from '../engine/api';
+import { defineGame, type Actor, type Ctx } from '../engine/api/core';
+import { platformer } from '../engine/api/platformer';
 
 export default defineGame({
   screen: { width: 960, height: 540, orientation: 'landscape' },
@@ -16,11 +17,11 @@ export default defineGame({
   scenes: {
     play: {
       enter(ctx: Ctx) {
-        ctx.world.gravity = { x: 0, y: -1800 };
+        const pf = platformer(ctx, { gravity: { x: 0, y: -1800 } });
         let score = 0;
         const label = ctx.ui.text({ anchor: 'top-left', dx: 16, dy: -16, text: '0', size: 32 });
 
-        ctx.world.tilemap({
+        const map = pf.tilemap({
           tile: 48,
           rows: [
             '                    ',
@@ -31,18 +32,16 @@ export default defineGame({
             '####################',
           ],
           legend: {
-            '#': { shape: { kind: 'rect', width: 48, height: 48, color: '#3a3f55' }, tags: ['ground'], body: { kind: 'solid', fixed: true } },
-            'o': { image: 'coin', tags: ['coin'], body: { kind: 'sensor', fixed: true } },
+            '#': { shape: { kind: 'rect', width: 48, height: 48, color: '#3a3f55' }, tags: ['ground'], role: 'wall' },
+            'o': { image: 'coin', tags: ['coin'], hit: true },
             '@': {
               image: 'hero',
               tags: ['hero'],
-              body: { kind: 'solid' },
+              hit: true,
+              role: 'mover',
               update(self: Actor) {
                 self.vx = ctx.input.stick('move').x * 260;
-                if (ctx.input.pressed('jump') && self.grounded) {
-                  self.vy = 720;
-                  ctx.audio.play('jump');
-                }
+                if (ctx.input.pressed('jump') && map.mover('@')?.jump(720)) ctx.audio.play('jump');
                 if (self.y < -ctx.screen.height) ctx.goto('over', { score });
               },
             },

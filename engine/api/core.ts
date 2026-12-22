@@ -1,9 +1,13 @@
-// Middle engine API (version 0, under review)
+// Middle engine API: core (version 0, under review)
+//
+// The core is what every game uses. Features that belong to one kind of game live in
+// type modules next to this file (platformer.ts, grid.ts, ...). A module depends on the
+// core only, never on another module. A game may use several modules.
 //
 // Rules:
-// 1. Game code may import only from this file. It never touches the base engine (Cocos etc.).
-// 2. This file holds only types and the entry function. No base-engine types appear here,
-//    so it stays unchanged when the base engine is swapped.
+// 1. Game code may import only from engine/api. It never touches the base engine (Cocos etc.).
+// 2. These files hold only types and entry functions. No base-engine types appear here,
+//    so they stay unchanged when the base engine is swapped.
 // 3. Coordinates: pixels at the design resolution, origin at the screen centre, x right, y up.
 //    Angles are in degrees, counter-clockwise positive.
 // 4. Time is in seconds.
@@ -81,12 +85,8 @@ export interface World {
   spawn(def: ActorDef): Actor;
   /** Find actors by tag. */
   find(tag: string): Actor[];
-  /** Called when actors of the two tags touch. The returned function cancels it. */
+  /** Called when the hit areas of actors with the two tags start to overlap. The returned function cancels it. */
   onHit(tagA: string, tagB: string, fn: (a: Actor, b: Actor) => void): Off;
-  /** Gravity in pixels per second squared. Default {x: 0, y: 0}. */
-  gravity: Vec2;
-  /** Lay out a tile map from character rows. */
-  tilemap(def: TilemapDef): Tilemap;
 }
 
 export interface ActorDef {
@@ -99,8 +99,8 @@ export interface ActorDef {
   text?: TextDef;
   /** Tags, used for lookup and collision groups. */
   tags?: string[];
-  /** Collision body. Without one the actor takes no part in collisions. */
-  body?: BodyDef;
+  /** Hit area for overlap checks (onHit). `true` uses the size of the appearance. Without one the actor is never hit. */
+  hit?: true | HitShape;
   /** Draw order, higher is on top. Default 0. */
   layer?: number;
   /** Called every frame. */
@@ -116,13 +116,11 @@ export interface Actor {
   alpha: number;
   visible: boolean;
   layer: number;
-  /** Velocity in pixels per second. With a body the engine moves the actor by velocity and gravity and resolves blocking. */
+  /** Velocity in pixels per second. The core moves the actor by it every frame. Blocking and gravity come from type modules. */
   vx: number;
   vy: number;
   readonly tags: readonly string[];
   readonly alive: boolean;
-  /** Whether the actor stands on something solid (for platformers). */
-  readonly grounded: boolean;
   /** Data the game attaches itself (health, score value etc.). */
   state: Record<string, unknown>;
   play(anim: string): void;
@@ -149,39 +147,7 @@ export interface TextDef {
   align?: 'left' | 'center' | 'right';
 }
 
-export interface BodyDef {
-  /** solid: blocks others and is blocked (walls, ground, player). sensor: only reports contact, never blocks (coins, bullets). */
-  kind: 'solid' | 'sensor';
-  /** Collision shape. Defaults to the size of the appearance. */
-  shape?: { kind: 'rect'; width: number; height: number } | { kind: 'circle'; radius: number };
-  /** Never moves (ground, walls). Default false. */
-  fixed?: boolean;
-  /** Multiplier for gravity. Default 1. */
-  gravityScale?: number;
-  /** Bounce, 0 to 1. Default 0. */
-  bounce?: number;
-}
-
-export interface TilemapDef {
-  /** Size of one cell in pixels. */
-  tile: number;
-  /** One string per row, one character per cell. */
-  rows: string[];
-  /** Character → the actor created in that cell (the engine fills in the position). A space means empty. */
-  legend: Record<string, Omit<ActorDef, 'x' | 'y'>>;
-  /** Position of the map's top-left corner. By default the map is centred. */
-  x?: number;
-  y?: number;
-}
-
-export interface Tilemap {
-  readonly cols: number;
-  readonly rows: number;
-  /** Cell coordinates → world coordinates (cell centre). */
-  toWorld(col: number, row: number): Vec2;
-  /** World coordinates → cell coordinates. */
-  toCell(x: number, y: number): { col: number; row: number };
-}
+export type HitShape = { kind: 'rect'; width: number; height: number } | { kind: 'circle'; radius: number };
 
 // ───────── Input ─────────
 // A game declares actions; the engine connects keyboard, mouse, gamepad and on-screen
@@ -208,8 +174,6 @@ export interface Input {
   stick(action: string): Vec2;
   /** Pointer (mouse or first finger) position and state in world coordinates. For tap games. */
   readonly pointer: { readonly x: number; readonly y: number; readonly down: boolean; readonly pressed: boolean };
-  /** Swipe gesture (match games, 2048 and the like). */
-  onSwipe(fn: (dir: 'up' | 'down' | 'left' | 'right') => void): Off;
 }
 
 // ───────── Audio ─────────
