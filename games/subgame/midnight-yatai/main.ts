@@ -585,13 +585,10 @@ const DISHES: Line[] = [
 /** Name → file in assets/. A name that is missing here is drawn from shapes. See art.md. */
 const IMAGES: Record<string, string> = {
   food0: 'food0.png', food1: 'food1.png', food2: 'food2.png', food3: 'food3.png', food4: 'food4.png', food5: 'food5.png',
-  pot: 'pot.png',
-  guest1: 'guest1.png', guest2: 'guest2.png', guest4: 'guest4.png', happy1: 'happy1.png', happy2: 'happy2.png', happy4: 'happy4.png',
+  pot: 'pot.png', ice1: 'ice1.png', ice2: 'ice2.png', crate1: 'crate1.png', crate2: 'crate2.png',
+  guest0: 'guest0.png', guest1: 'guest1.png', guest2: 'guest2.png', guest3: 'guest3.png', guest4: 'guest4.png',
+  happy0: 'happy0.png', happy1: 'happy1.png', happy2: 'happy2.png', happy3: 'happy3.png', happy4: 'happy4.png',
 };
-
-/** Guests without a good picture yet, and who comes in their place until they have one. */
-const STAND_IN: Record<number, number> = { 0: 4, 3: 2 };
-const visitor = (guest: number): number => STAND_IN[guest] ?? guest;
 
 /** Size on screen of every picture, as listed in art.md. The files themselves may be larger. */
 function sizeOf(name: string): { width: number; height: number } {
@@ -923,7 +920,7 @@ function titleScene(ctx: Ctx): void {
   s.box(0, 40, 640, 330, '#4a2c22', L.stall, 10);
   s.dot(0, 90, 150, '#8a4a2a', L.stall).alpha = 0.5;
   awning(s, 236, L.front + 1);
-  const guests = [0, 3, 1].map((g, i) => new Group(ctx, look('happy' + visitor(g)), -200 + i * 200, 70, L.guest));
+  const guests = [0, 3, 1].map((g, i) => new Group(ctx, look('happy' + g), -200 + i * 200, 70, L.guest));
   guests.forEach((g, i) => { s.each(() => g.at(g.x, 66 + 5 * Math.sin(ctx.time.now * 2 + i * 1.7))); });
   s.box(0, -86, 700, 84, '#7a4a2c', L.front, 10);
   s.box(0, -52, 720, 20, '#a8693e', L.front, 6);
@@ -1061,7 +1058,7 @@ function playScene(ctx: Ctx, data?: unknown): void {
   const showOrder = async (): Promise<void> => {
     const order = night.order;
     if (guest) guest.kill();
-    guest = new Group(ctx, look('guest' + visitor(order.guest)), -W / 2 - 120, GUEST.y, L.guest);
+    guest = new Group(ctx, look('guest' + order.guest), -W / 2 - 120, GUEST.y, L.guest);
     const g = guest;
     void s.run(0.35, (k) => { g.at(mix(-W / 2 - 120, GUEST.x, easeOut(k)), g.y); });
     clearCard();
@@ -1442,7 +1439,7 @@ function playScene(ctx: Ctx, data?: unknown): void {
   const serve = async (): Promise<void> => {
     await landed();
     const g = guest!;
-    guest = new Group(ctx, look('happy' + visitor(night.order.guest)), g.x, g.y, L.guest);
+    guest = new Group(ctx, look('happy' + night.order.guest), g.x, g.y, L.guest);
     g.kill();
     guestHop = 1;
     sound('serve');
