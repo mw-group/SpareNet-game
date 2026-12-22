@@ -1,0 +1,57 @@
+# 《深夜屋台》图片清单
+
+现在画面全部由程序用形状画出来，没有图片也能玩。图片做好后放进 `assets/`，再在 `main.ts` 的 `IMAGES` 里加一行（例如 `food0: 'food0.png'`），那一样东西就换成图片，其余的不受影响。
+
+引擎按图片原始像素显示，所以文件要直接做成表里的尺寸。Codex 出图一般比这个大，要先缩小再放进来。画布四边留 2 像素空白，主体居中。
+
+## 共同的画风（每条提示词前面都加上这一段）
+
+> Flat, rounded, hand-painted mobile game icon. Soft warm light from the upper left, thick simple shapes, clean edges, no outline, no text, no logo, no border, no shadow on the ground. Cosy Japanese late-night food stall mood. Original design, not resembling any existing character or brand.
+
+## 第一批：食材和特殊食材（最影响手感，先做）
+
+六种食材靠轮廓和颜色两样来区分，所以轮廓不能画得相近。
+
+| 名字 / 文件 | 尺寸 | 透明 | 提示词 |
+| --- | --- | --- | --- |
+| `food0` / food0.png | 80×80 | 是 | A single ripe red tomato, perfectly round, small green leaf crown on top. |
+| `food1` / food1.png | 80×80 | 是 | A single fried egg seen from above, wide soft white shape, big glossy yellow yolk. |
+| `food2` / food2.png | 80×80 | 是 | A single white rice ball with softly rounded corners and a dark seaweed strip at the bottom. |
+| `food3` / food3.png | 80×80 | 是 | A bundle of three upright green leeks tied with a pale straw band, tall narrow silhouette. |
+| `food4` / food4.png | 80×80 | 是 | A single golden-orange fried shrimp lying diagonally, tail at the upper right. |
+| `food5` / food5.png | 80×80 | 是 | A single glossy purple aubergine lying diagonally, green cap at the upper left, tip at the lower right. |
+| `pot` / pot.png | 86×86 | 是 | A round black iron cooking pot seen from the front, golden glowing stew, two small puffs of steam. |
+| `skewer-row` / skewer-row.png | 90×90 | 是 | One horizontal bamboo skewer across the full width with a soft golden glow, nothing else, middle kept thin so an ingredient behind it stays visible. |
+| `skewer-col` / skewer-col.png | 90×90 | 是 | 不用单独出图：把 skewer-row.png 转 90 度。 |
+| `ember` / ember.png | 92×92 | 是 | A ring of glowing orange charcoal embers with small sparks, empty transparent centre. 画在食材后面。 |
+
+## 第二批：障碍
+
+| 名字 / 文件 | 尺寸 | 透明 | 提示词 |
+| --- | --- | --- | --- |
+| `ice1` / ice1.png | 88×88 | 是（半透明） | A thin rounded square sheet of clear ice, very transparent, a few white highlights and one small crack. |
+| `ice2` / ice2.png | 90×90 | 是（半透明） | A thick rounded square block of blue ice, half transparent, strong white highlights. |
+| `crate1` / crate1.png | 88×88 | 是 | A small square wooden market crate seen from the front, light brown planks, one diagonal brace. |
+| `crate2` / crate2.png | 90×90 | 是 | The same wooden crate, darker, reinforced with two grey metal bands. |
+
+## 第三批：客人
+
+每位客人两张：等菜的表情（`guest`）和吃到菜的表情（`happy`）。两张的姿势、位置、大小要完全一样，只换表情，所以第二张用第一张当参考图来改。半身，正面，底边是平的，因为下半截会被柜台挡住。
+
+| 名字 / 文件 | 尺寸 | 透明 | 提示词 |
+| --- | --- | --- | --- |
+| `guest0` `happy0` | 200×270 | 是 | Bust portrait of a tired young office worker in a navy suit and red tie, short black hair. |
+| `guest1` `happy1` | 200×270 | 是 | Bust portrait of an adult woman in a teal knitted sweater, shoulder-length brown hair, small pink hair clip. |
+| `guest2` `happy2` | 200×270 | 是 | Bust portrait of a kind grandfather, white hair at the sides, blue headband, brown work jacket. |
+| `guest3` `happy3` | 200×270 | 是 | Bust portrait of a black cat sitting upright like a customer, golden eyes, red scarf. |
+| `guest4` `happy4` | 200×270 | 是 | Bust portrait of a festival drummer, blue happi coat with a plain white collar, red and white twisted headband. |
+
+表情写法：`guest` 用 calm, waiting, small closed mouth；`happy` 用 delighted, eyes bright, open smiling mouth。
+
+## 第四批：封面（给网站用，不进游戏）
+
+| 文件 | 尺寸 | 透明 | 提示词 |
+| --- | --- | --- | --- |
+| cover.png | 1200×675 | 否 | A tiny Japanese food stall glowing at night, red and cream striped awning, two paper lanterns, a black cat with a red scarf at the counter, tomato, fried egg, rice ball, leek, fried shrimp and aubergine floating in a row above the counter with small sparks, deep purple night behind, empty space at the upper left for a title. |
+
+卡片颜色：`#d8432f`（灯笼红）和 `#241a3f`（夜空紫）。
