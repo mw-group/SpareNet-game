@@ -483,6 +483,24 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     return json({ games: rows.map((g) => publicGame(g)) });
   }
 
+  // What the player played: one line per game, the last one played first.
+  if (is('GET', '/api/history')) {
+    const u = signedIn();
+    const rows = await db.all(`select ${GAME_COLUMNS}, h.last_at, h.times, (select max(score) from scores s where s.game_id = g.id and s.user_id = ?) as best
+      from (select game_id, max(at) as last_at, count(*) as times from plays where user_id = ? group by game_id) h
+      join games g on g.id = h.game_id join users u on u.id = g.owner_id where g.status = 'listed' order by h.last_at desc limit 200`, u.id, u.id);
+    return json({ games: rows.map((g) => publicGame(g, { lastPlayed: g.last_at, timesPlayed: g.times, best: g.best ?? null })) });
+  }
+  // Forgetting keeps the rows, because a game's play count stands on them; they only stop belonging to the player.
+  if (is('DELETE', '/api/history')) {
+    const u = signedIn();
+    return json({ ok: true, removed: await db.run(`update plays set user_id = null where user_id = ?`, u.id) });
+  }
+  if ((m = match('DELETE', /^\/api\/history\/([a-z0-9-]+)$/))) {
+    const u = signedIn();
+    return json({ ok: true, removed: await db.run(`update plays set user_id = null where user_id = ? and game_id = ?`, u.id, m[1]) });
+  }
+
   // ───── studio, for creators ─────
 
   if (is('GET', '/api/studio/games')) {

@@ -81,6 +81,30 @@ test('play count, like, favorite, score and rank', async () => {
   assert.deepEqual((await call('GET', '/api/games/meteor/rank')).body.rank.map((r: any) => [r.name, r.score]), [['nova', 300], ['player', 120]]);
 });
 
+test('history: what a player played, newest first, and forgetting it', async () => {
+  const { call, login } = await world();
+  const c = await login('player@dev.local');
+  assert.equal((await call('GET', '/api/history')).status, 401);
+  assert.deepEqual((await call('GET', '/api/history', undefined, c)).body.games, []);
+  await call('POST', '/api/games/meteor/play', {}, c);
+  await call('POST', '/api/games/hyakki/play', {}, c);
+  await new Promise((r) => setTimeout(r, 5));
+  await call('POST', '/api/games/meteor/play', {}, c);
+  await call('POST', '/api/games/meteor/play', {});
+  await call('POST', '/api/games/meteor/score', { score: 120 }, c);
+  const h = (await call('GET', '/api/history', undefined, c)).body.games;
+  assert.deepEqual(h.map((g: any) => [g.id, g.timesPlayed, g.best]), [['meteor', 2, 120], ['hyakki', 1, null]]);
+  assert.ok(h[0].lastPlayed >= h[1].lastPlayed);
+  // Another player sees none of it.
+  assert.deepEqual((await call('GET', '/api/history', undefined, await login('nova@dev.local'))).body.games, []);
+  assert.equal((await call('DELETE', '/api/history/hyakki', undefined, c)).body.removed, 1);
+  assert.deepEqual((await call('GET', '/api/history', undefined, c)).body.games.map((g: any) => g.id), ['meteor']);
+  assert.equal((await call('DELETE', '/api/history', undefined, c)).body.removed, 2);
+  assert.deepEqual((await call('GET', '/api/history', undefined, c)).body.games, []);
+  // The game's own count is untouched by forgetting.
+  assert.equal((await call('GET', '/api/games/meteor')).body.game.plays, 3);
+});
+
 test('invitation: one use, makes a creator, grants 50 dollars', async () => {
   const { call, login } = await world();
   const admin = await login('admin@dev.local');

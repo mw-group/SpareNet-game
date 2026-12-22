@@ -38,7 +38,7 @@ function TopList({ games }: { games: Game[] }) {
       {games.map((g, i) => (
         <li key={g.id}>
           <Link to={'/g/' + g.id} className="group flex items-center gap-3 rounded-2xl p-2 transition hover:bg-soft">
-            <Place n={i + 1} size={36} className="shrink-0 text-3xl font-bold italic leading-none" />
+            <Place n={i + 1} size={56} className="shrink-0 text-3xl font-bold italic leading-none" />
             <Cover id={g.id} colors={g.cover} title="" className="h-16 w-24 shrink-0 rounded-xl" />
             <span className="min-w-0 flex-1">
               <span className="block truncate font-semibold group-hover:text-pri">{g.title}</span>
@@ -73,23 +73,24 @@ function WideStrip({ games }: { games: Game[] }) {
   );
 }
 
-/** One large card and four small ones beside it. */
+/** One large card and up to eight small ones beside it, two rows high. Kept low: it is one shelf among many. */
 function Mosaic({ games }: { games: Game[] }) {
   const t = useT();
   const [lead, ...rest] = games;
-  const tile = (g: Game, big: boolean) => (
-    <Link key={g.id} to={'/g/' + g.id} className={cx('group relative block overflow-hidden rounded-3xl border border-line transition hover:border-pri', big && 'col-span-2 row-span-2')}>
-      <Cover id={g.id} colors={g.cover} title="" className={cx('h-full w-full transition duration-300 group-hover:scale-[1.03]', big ? 'min-h-[220px]' : 'aspect-[5/4]')} />
+  const tile = (g: Game, big: boolean, late = false) => (
+    <Link key={g.id} to={'/g/' + g.id} className={cx('group relative block overflow-hidden rounded-2xl border border-line transition hover:border-pri', big && 'col-span-2 row-span-2', late && 'hidden xl:block')}>
+      <Cover id={g.id} colors={g.cover} title="" className={cx('h-full w-full transition duration-300 group-hover:scale-[1.03]', big ? 'min-h-[180px]' : 'aspect-[16/10]')} />
       <RatingMark game={g} className="absolute right-2 top-2" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-      <div className={cx('absolute inset-x-0 bottom-0 text-white', big ? 'p-5' : 'p-3')}>
-        <div className={cx('truncate font-semibold', big ? 'text-2xl' : 'text-[15px]')}>{g.title}</div>
+      <div className={cx('absolute inset-x-0 bottom-0 text-white', big ? 'p-4' : 'p-2.5')}>
+        <div className={cx('truncate font-semibold', big ? 'text-xl' : 'text-[14px]')}>{g.title}</div>
         {big && <p className="mt-1 line-clamp-2 max-w-md text-[14px] text-white/80">{g.blurb}</p>}
         <div className="num mt-1 flex items-center gap-3 text-[12px] text-white/75"><span className="flex items-center gap-1"><Clock size={12} />{minutes(g, t)}</span><span className="flex items-center gap-1"><Users size={12} />{compact(g.plays)}</span></div>
       </div>
     </Link>
   );
-  return <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">{tile(lead, true)}{rest.slice(0, 4).map((g) => tile(g, false))}</div>;
+  // Four columns hold the large card and four small ones; six columns (wide screens) hold eight small ones.
+  return <div data-mosaic-grid className="grid grid-cols-2 gap-3 lg:grid-cols-4 xl:grid-cols-6">{tile(lead, true)}{rest.slice(0, 8).map((g, i) => tile(g, false, i >= 4))}</div>;
 }
 
 /** Small tiles for a quick choice: picture, name and one fact. */
@@ -157,7 +158,7 @@ export function HomeShelves() {
         <Shelf key={x.c} title={categoryName(x.c, t)} to={'/browse?c=' + x.c}>
           {i % 2 === 0
             ? <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">{x.games.slice(0, 6).map((g) => <GameCard key={g.id} game={g} />)}</div>
-            : <Mosaic games={x.games} />}
+            : <WideStrip games={x.games.slice(0, 8)} />}
         </Shelf>
       ))}
     </>

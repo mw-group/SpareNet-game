@@ -9,7 +9,7 @@ import { LogPage, SettingsPage, UsagePage } from './pages/admin-ops';
 import { PromptsPage } from './pages/prompts';
 import { SearchPage } from './pages/discover';
 import { CommentsAdminPage, FriendsPage } from './pages/social';
-import { FavoritesPage, GamePage, HomePage, RankPage } from './pages/player';
+import { FavoritesPage, GamePage, HistoryPage, HomePage, RankPage } from './pages/player';
 import { AssetsPage, CreatePage, EarningsPage, MyGamesPage } from './pages/studio';
 import { PlayerPage, ProfilePage } from './pages/profile';
 import { Link, Router, match, useLocationKey, usePath } from './router';
@@ -36,7 +36,7 @@ function Routes() {
   }
   const game = match('/g/:id', path);
   const person = match('/u/:id', path);
-  const page = path === '/' ? <HomePage /> : path === '/browse' ? <SearchPage key={key} /> : path === '/rank' ? <RankPage /> : path === '/favorites' ? <FavoritesPage /> : path === '/friends' ? <FriendsPage /> : path === '/profile' ? <ProfilePage /> : person ? <PlayerPage id={person.id} /> : game ? <GamePage id={game.id} /> : <NotFound />;
+  const page = path === '/' ? <HomePage /> : path === '/browse' ? <SearchPage key={key} /> : path === '/rank' ? <RankPage /> : path === '/favorites' ? <FavoritesPage /> : path === '/history' ? <HistoryPage /> : path === '/friends' ? <FriendsPage /> : path === '/profile' ? <ProfilePage /> : person ? <PlayerPage id={person.id} /> : game ? <GamePage id={game.id} /> : <NotFound />;
   return <PlayerShell>{page}</PlayerShell>;
 }
 

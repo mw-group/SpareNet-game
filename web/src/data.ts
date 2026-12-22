@@ -11,6 +11,10 @@ export const ratingName = (r: Rating, t: T) => (r === 'all' ? t('All ages', '全
 export type GameStatus = 'draft' | 'review' | 'listed' | 'rejected' | 'unlisted';
 
 export interface Game {
+  /** Only in a player's history: when they last played it, how often, and their best score if they have one. */
+  lastPlayed?: string;
+  timesPlayed?: number;
+  best?: number | null;
   id: string;
   title: string;
   blurb: string;

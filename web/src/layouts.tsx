@@ -149,6 +149,7 @@ function SiteFooter() {
       ['/browse?s=new', t('New arrivals', '新着', '最新上架')],
       ['/rank', t('Rankings', 'ランキング', '排行榜')],
       ['/favorites', t('Saved games', '保存したゲーム', '我的收藏')],
+      ['/history', t('Play history', 'プレイ履歴', '游玩历史')],
       ['/friends', t('Friends', 'フレンド', '好友')],
     ] },
     { title: t('Genres', 'ジャンル', '类型'), wide: true, links: CATEGORIES.map((c) => ['/browse?c=' + c, categoryName(c, t)]) },

@@ -134,6 +134,7 @@ create table if not exists plays (
   at      text not null
 );
 create index if not exists plays_game on plays(game_id, at);
+create index if not exists plays_user on plays(user_id, at);
 
 -- One row per player, game and board: the best score.
 create table if not exists scores (

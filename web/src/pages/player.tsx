@@ -1,7 +1,7 @@
 // Player site: home, browse, rankings and the game page.
 
 import {
-  Bookmark, BookOpen, ChevronLeft, ChevronRight, Clock, Gamepad2, GitFork, Heart, Home, Maximize, Minimize, Play, RotateCcw, Settings, Share2, SlidersHorizontal, Sparkles, Star, Trophy, Users,
+  Bookmark, BookOpen, ChevronLeft, ChevronRight, Clock, Gamepad2, GitFork, Heart, History, Home, Maximize, Minimize, Play, RotateCcw, Settings, Share2, SlidersHorizontal, Sparkles, Star, Trash2, Trophy, Users, X,
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useSession } from '../account';
@@ -387,6 +387,70 @@ export function FavoritesPage() {
   );
 }
 
+/** How long ago, in the words of the reader's language: "3 hours ago", "yesterday". */
+function ago(iso: string, lang: string): string {
+  const seconds = (new Date(iso).getTime() - Date.now()) / 1000;
+  if (Number.isNaN(seconds)) return iso;
+  const f = new Intl.RelativeTimeFormat(lang, { numeric: 'auto' });
+  const steps: [number, Intl.RelativeTimeFormatUnit][] = [[60, 'second'], [60, 'minute'], [24, 'hour'], [30, 'day'], [12, 'month'], [Infinity, 'year']];
+  let v = seconds;
+  for (const [size, unit] of steps) { if (Math.abs(v) < size) return f.format(Math.round(v), unit); v /= size; }
+  return iso;
+}
+
+export function HistoryPage() {
+  const t = useT();
+  const { me, signIn } = useSession();
+  const list = useApi<GameList>(me ? '/history' : null);
+  const [clearing, setClearing] = useState(false);
+  const lang = t('en', 'ja', 'zh');
+  const forget = async (id?: string) => {
+    try { await api('/history' + (id ? '/' + id : ''), undefined, 'DELETE'); list.reload(); if (!id) toast(t('History cleared', '履歴を消去しました', '历史已清空')); } catch (e) { toast(errorText(e, t), true); }
+    setClearing(false);
+  };
+  const games = list.data?.games ?? [];
+  return (
+    <>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="flex items-center gap-2 text-2xl font-semibold tracking-tight"><History size={24} className="text-pri" />{t('Play history', 'プレイ履歴', '游玩历史')}</h1>
+        {games.length > 0 && <Button size="sm" onClick={() => setClearing(true)} data-history-clear><Trash2 size={15} />{t('Clear history', '履歴を消去', '清空历史')}</Button>}
+      </div>
+      <p className="mt-1 text-dim">{t('The games you played while signed in, the last one first. Only you can see this.', 'ログイン中に遊んだゲームを新しい順に表示します。自分だけが見られます。', '你登录后玩过的游戏，最近玩的排在前面。只有你自己能看到。')}</p>
+      <div className="mt-5">
+        {me === null
+          ? <Empty>{t('Sign in to keep a history of what you play.', 'ログインすると遊んだゲームの履歴が残ります。', '登录后会记下你玩过的游戏。')} <button type="button" className="text-pri" onClick={signIn}>{t('Sign in', 'ログイン', '登录')}</button></Empty>
+          : <Loaded from={list} empty={t('Nothing played yet. Games you play show up here.', 'まだ遊んだゲームはありません。遊ぶとここに表示されます。', '还没有玩过游戏。玩过的游戏会出现在这里。')}>
+              {(rows) => (
+                <Card className="divide-y divide-line">
+                  {rows.map((g) => (
+                    <div key={g.id} data-history={g.id} className="flex items-center gap-3 p-3 sm:gap-4 sm:p-4">
+                      <Link to={'/g/' + g.id} className="block w-24 shrink-0 overflow-hidden rounded-lg sm:w-32"><Cover id={g.id} colors={g.cover} title="" className="aspect-[16/10]" /></Link>
+                      <div className="min-w-0 flex-1">
+                        <Link to={'/g/' + g.id} className="block truncate text-lg font-medium hover:text-pri">{g.title}</Link>
+                        <div className="mt-0.5 flex flex-wrap items-center gap-x-4 gap-y-0.5 text-[13px] text-dim">
+                          <span className="inline-flex items-center gap-1"><Clock size={14} />{g.lastPlayed ? ago(g.lastPlayed, lang) : ''}</span>
+                          <span className="inline-flex items-center gap-1"><Gamepad2 size={14} />{t(g.timesPlayed === 1 ? 'Once' : `${g.timesPlayed} times`, `${g.timesPlayed} 回`, `玩了 ${g.timesPlayed} 次`)}</span>
+                          {g.best != null && <span className="inline-flex items-center gap-1"><Trophy size={14} />{t('Best', '自己ベスト', '最高分')} <span className="num text-ink">{g.best.toLocaleString()}</span></span>}
+                        </div>
+                      </div>
+                      <Button kind="primary" size="sm" className="shrink-0" onClick={() => navigate('/g/' + g.id)}><Play size={15} /><span className="hidden sm:inline">{t('Play again', 'もう一度', '再玩')}</span></Button>
+                      <IconButton label={t('Remove from history', '履歴から削除', '从历史中移除')} onClick={() => forget(g.id)}><X size={18} /></IconButton>
+                    </div>
+                  ))}
+                </Card>
+              )}
+            </Loaded>}
+      </div>
+      {clearing && (
+        <Modal title={t('Clear history', '履歴を消去', '清空历史')} onClose={() => setClearing(false)} onSubmit={() => forget()}
+          footer={<><Button onClick={() => setClearing(false)}>{t('Cancel', 'キャンセル', '取消')}</Button><Button kind="primary" type="submit" data-history-yes>{t('Clear', '消去する', '清空')}</Button></>}>
+          <p>{t('Your whole play history will be forgotten. Your scores and saved games stay.', 'プレイ履歴がすべて消えます。スコアと保存したゲームは残ります。', '全部游玩历史都会被清除。你的分数和收藏会保留。')}</p>
+        </Modal>
+      )}
+    </>
+  );
+}
+
 export function RankPage() {
   const t = useT();
   const [by, setBy] = useState<'popular' | 'liked'>('popular');
@@ -409,7 +473,7 @@ export function RankPage() {
             <Card className="divide-y divide-line/60">
               {games.map((x, i) => (
                 <Link key={x.id} to={'/g/' + x.id} className="flex items-center gap-3 p-3 transition hover:bg-soft sm:gap-4 sm:p-4">
-                  <Place n={i + 1} size={32} className="text-lg" />
+                  <Place n={i + 1} size={44} className="text-lg" />
                   <Cover id={x.id} colors={x.cover} title="" className="h-14 w-20 shrink-0 rounded-xl" />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-medium">{x.title}</span>

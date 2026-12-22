@@ -44,7 +44,7 @@ export function RankCard({ gameId, turn }: { gameId: string; turn: number }) {
         <ol className="p-2">
           {rows.slice(0, 10).map((x, i) => (
             <li key={x.name + i} className={cx('flex items-center gap-3 rounded-xl px-2 py-1.5', x.me && 'bg-pri-s')}>
-              <Place n={i + 1} size={24} />
+              <Place n={i + 1} size={32} />
               <Link to={'/u/' + x.user} className="shrink-0"><Avatar id={x.user} name={x.name} avatar={x.avatar} size={26} /></Link>
               <span className="flex-1 truncate"><Link to={'/u/' + x.user} className="hover:underline">{x.name}</Link>{x.me && <span className="ml-1.5 text-[13px] text-dim">{t('(you)', '（あなた）', '（你）')}</span>}</span>
               <span className="num text-dim">{x.score.toLocaleString()}</span>
