@@ -40,7 +40,7 @@ export class Figure {
   /** Where the near hand and the tip of the pole are, for light and sparks. */
   hand: P2 = [0, 0]; tip: P2 = [0, 0];
 
-  constructor(ctx: Ctx, readonly id: FighterId, private floor: number, layer: number, readonly size = 1) {
+  constructor(ctx: Ctx, readonly id: FighterId, private floor: number, layer: number, readonly size = 1, dark = false) {
     this.set = posesOf(id);
     this.pose = this.set.rest.stand;
     this.shadow = ctx.world.spawn({ x: 0, y: floor, shape: { kind: 'circle', radius: 40, color: '#1a0d1455' }, layer: layer - 1 });
@@ -49,8 +49,9 @@ export class Figure {
     ORDER.forEach((name, i) => {
       const q = parts[name];
       if (!q) return;
+      const image = dark ? `${q.image}_x` : q.image;
       const size = { width: q.w * this.k, height: q.h * this.k }, at = { x: 0, y: 0, layer: layer + i * 0.01 };
-      this.parts.set(name, ctx.world.spawn(PICTURES[q.image] ? { ...at, image: q.image, size } : { ...at, shape: { kind: 'rect', ...size, color: q.color, radius: Math.min(size.width, size.height) * (q.round ?? 0.45) } }));
+      this.parts.set(name, ctx.world.spawn(PICTURES[image] ? { ...at, image, size } : { ...at, shape: { kind: 'rect', ...size, color: q.color, radius: Math.min(size.width, size.height) * (q.round ?? 0.45) } }));
     });
     this.now = this.was = this.build(0, 0, 1, this.pose);
   }

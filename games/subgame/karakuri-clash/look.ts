@@ -2,10 +2,12 @@
 
 import type { SkinStyle } from '../../../engine/api/skin';
 import type { FighterId } from './fighters';
+import { CUTS } from './parts';
 import { BUTTONS } from './words';
 
 /** Pictures by name. A name that is missing is drawn from plain shapes. */
-export const PICTURES: Record<string, string> = {};
+const DRAWN: string[] = [];
+export const PICTURES: Record<string, string> = Object.fromEntries([...DRAWN, ...Object.keys(CUTS).flatMap((n) => [n, `${n}_x`])].map((n) => [n, `${n}.png`]));
 export const IMAGES = PICTURES;
 
 export const COLORS = { paper: '#fbf0d8', ink: '#2a1018', gold: '#ffcf5a' };
@@ -30,6 +32,7 @@ export const LACQUER: SkinStyle = {
   button: { color: '#5b2a3c', color2: '#3a1626', edge: 6, edgeColor: '#210a16', radius: 12, gloss: 0.22, border: { color: '#d9a441', width: 2 }, shadow: { color: '#00000066', dy: 5, blur: 7 }, text: { size: 25, color: '#fdf1d8', outline: { color: '#210a16', width: 3 } }, sound: 'tap' },
   buttons: {
     primary: { color: '#e0452f', color2: '#a31f22', edgeColor: '#5d0f18', border: { color: '#ffd36a', width: 3 }, text: { size: 28, color: '#fff8e2', outline: { color: '#5d0f18', width: 4 } } },
+    side: { text: { size: 21, color: '#fdf1d8', outline: { color: '#210a16', width: 3 } } },
     small: { edge: 4, radius: 10, text: { size: 17, color: '#fdf1d8', outline: { color: '#210a16', width: 3 } } },
   },
   panel: { color: '#3a1b2bee', color2: '#1f0d18ee', radius: 14, border: { color: '#d9a441', width: 3 }, shadow: { color: '#00000077', dy: 6, blur: 10 } },
@@ -76,17 +79,30 @@ export interface Build {
   parts: Partial<Record<PartName, Part>>;
 }
 
-const part = (image: string, w: number, h: number, at: [number, number], color: string, x: Partial<Part> = {}): Part => ({ image, w, h, at, rest: 0, color, ...x });
+/** A piece with its height given; a drawn one brings its own width. */
+const part = (image: string, w: number, h: number, at: [number, number], color: string, x: Partial<Part> = {}): Part => {
+  const c = CUTS[image];
+  return { image, w: c ? (h * c.w) / c.h : w, h, at, rest: 0, color, ...x };
+};
+
+/** A limb: its two joints lie `length` apart, whatever the picture looks like. */
+function limb(image: string, w: number, length: number, color: string): Part {
+  const c = CUTS[image], a = 6;
+  if (!c) return { image, w, h: length + a * 2, at: [0.5, a / (length + a * 2)], rest: 0, color };
+  const dx = (c.b[0] - c.a[0]) * c.w, dy = (c.b[1] - c.a[1]) * c.h, k = length / Math.hypot(dx, dy);
+  return { image, w: c.w * k, h: c.h * k, at: c.a, rest: (Math.atan2(dx, dy) * 180) / Math.PI, color };
+}
 
 /** The parts every puppet has. Far limbs use the same pictures, a little darker ones when there are any. */
 function limbs(id: FighterId, c: { arm: string; fore: string; thigh: string; shin: string; foot: string }, k: { arm: number; leg: number; foot: [number, number] }, arm: [number, number], leg: [number, number]): Partial<Record<PartName, Part>> {
-  const a = 6, out: Partial<Record<PartName, Part>> = {};
+  const out: Partial<Record<PartName, Part>> = {}, shin = CUTS[`${id}_shin`], foot = CUTS[`${id}_foot`];
   for (const s of ['F', 'B'] as const) {
-    out[`arm${s}`] = part(`${id}_arm`, k.arm, arm[0] + a * 2, [0.5, a / (arm[0] + a * 2)], c.arm);
-    out[`fore${s}`] = part(`${id}_fore`, k.arm, arm[1] + a * 2 + 4, [0.5, a / (arm[1] + a * 2 + 4)], c.fore);
-    out[`thigh${s}`] = part(`${id}_thigh`, k.leg, leg[0] + a * 2, [0.5, a / (leg[0] + a * 2)], c.thigh);
-    out[`shin${s}`] = part(`${id}_shin`, k.leg * 0.86, leg[1] + a * 2, [0.5, a / (leg[1] + a * 2)], c.shin);
-    out[`foot${s}`] = part(`${id}_foot`, k.foot[0], k.foot[1], [0.32, 0.12], c.foot);
+    out[`arm${s}`] = limb(`${id}_arm`, k.arm, arm[0], c.arm);
+    out[`fore${s}`] = limb(`${id}_fore`, k.arm, arm[1], c.fore);
+    out[`thigh${s}`] = limb(`${id}_thigh`, k.leg, leg[0], c.thigh);
+    const low = out[`shin${s}`] = limb(`${id}_shin`, k.leg * 0.86, leg[1], c.shin);
+    // The foot was cut off the lower leg, so it keeps that scale.
+    out[`foot${s}`] = part(`${id}_foot`, k.foot[0], shin && foot ? (low.h * foot.h) / shin.h : k.foot[1], foot ? foot.a : [0.32, 0.12], c.foot);
   }
   return out;
 }

@@ -45,7 +45,7 @@ export const TEXT = {
   guard: w('ふせぐ', 'blocks', '防守'),
   jump: w('とぶ', 'jumps', '跳'),
   spar: w('たたかう', 'fights', '对打'),
-  keys: w('キーボードがいります', 'Needs a keyboard', '需要键盘'),
+  keys: w('キーボードかコントローラーで', 'With a keyboard or gamepads', '需要键盘或手柄'),
 };
 
 export const LEVELS: Words[] = [w('入門', 'Beginner', '入门'), w('やさしい', 'Easy', '简单'), w('ふつう', 'Normal', '普通'), w('むずかしい', 'Hard', '困难'), w('達人', 'Master', '大师')];
@@ -80,5 +80,5 @@ export const HOW: Words[] = [
   w('相手と反対へ押しているあいだ、ふせぐ。足もとの技はしゃがんでふせぐ。', 'Hold away from the other one to block. Block low blows crouching.', '按住远离对手的方向就是防守，扫腿要蹲着防。'),
   w('打 → 蹴 → 強 → 技 とつながる。近くで → ＋ 強 は投げ。', 'Hit, Kick, Heavy, Art run into each other. Close up, → + Heavy throws.', '打 → 踢 → 重 → 技 可以连起来。靠近时 → ＋ 重 是投技。'),
   w('技だけ、→ ＋ 技、たまったら ↓ ＋ 技 で奥義。', 'Art, → + Art, and with a full gauge ↓ + Art for the finale.', '技、→ ＋ 技，气满后 ↓ ＋ 技 放绝招。'),
-  w('1P：WASD と F G H T　　2P：矢印 と J K L I', 'Player 1: WASD and F G H T.  Player 2: arrows and J K L I.', '1P：WASD 和 F G H T　　2P：方向键和 J K L I'),
+  w('1P：WASD と F G H T　2P：矢印 と J K L I　コントローラー2台でも。', 'Player 1: WASD and F G H T. Player 2: arrows and J K L I. Two gamepads work too.', '1P：WASD 和 F G H T　2P：方向键和 J K L I　也可以接两个手柄。'),
 ];

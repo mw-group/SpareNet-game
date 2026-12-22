@@ -27,7 +27,7 @@ const langOf = (ctx: Ctx): Lang => (ctx.platform.lang.startsWith('ja') ? 'ja' : 
 const FONTS = {
   num: 'fonts/sign.ttf',
   sign: { ja: 'fonts/sign.ttf', en: 'fonts/sign.ttf', zh: 'fonts/sign-zh.ttf' },
-  title: { ja: 'fonts/title.ttf', en: 'fonts/title.ttf', zh: 'fonts/title-zh.ttf' },
+  title: { ja: 'fonts/title.ttf', en: 'fonts/sign.ttf', zh: 'fonts/title-zh.ttf' },
 };
 
 const SOUNDS = ['light', 'heavy', 'big', 'guard', 'swing', 'whoosh', 'jump', 'land', 'dash', 'grab', 'slam', 'shot', 'burst', 'super', 'ko', 'gong', 'clap', 'tap', 'win', 'lose'] as const;
@@ -95,7 +95,7 @@ class Show {
 
   constructor(private ctx: Ctx, readonly fight: Fight, private quiet = false) {
     this.light = fx(ctx, { layer: 40 });
-    this.figures = [new Figure(ctx, fight.figs[0].def.id, FLOOR, 10), new Figure(ctx, fight.figs[1].def.id, FLOOR, 13)];
+    this.figures = [new Figure(ctx, fight.figs[0].def.id, FLOOR, 10), new Figure(ctx, fight.figs[1].def.id, FLOOR, 13, 1, fight.figs[0].def.id === fight.figs[1].def.id)];
     this.night = rect(ctx, 0, 0, 1500, 900, '#0a0614', 6);
     this.night.alpha = 0;
     this.after();
@@ -301,8 +301,8 @@ const title = {
     const go = (mode: Mode) => (): void => ctx.goto('select', { mode });
     choice(ctx, items, left, 42, 330, 66, TEXT.ladder[lang], go('ladder'), 'primary');
     choice(ctx, items, left, -36, 330, 58, TEXT.duo[lang], go('duo'));
-    choice(ctx, items, left - 86, -110, 158, 54, TEXT.train[lang], go('train'));
-    choice(ctx, items, left + 86, -110, 158, 54, TEXT.help[lang], () => ctx.goto('help'));
+    choice(ctx, items, left - 86, -110, 158, 54, TEXT.train[lang], go('train'), 'side');
+    choice(ctx, items, left + 86, -110, 158, 54, TEXT.help[lang], () => ctx.goto('help'), 'side');
     const best = ctx.save.get<number>('karakuri.best', 0);
     if (best > 0) {
       s.panel({ x: left, y: -186, width: 300, height: 42, style: 'plate', layer: 109 });
@@ -382,6 +382,7 @@ const select = {
       choice(ctx, items, -130, -212, 56, 50, '‹', turn(-1));
       choice(ctx, items, 170, -212, 56, 50, '›', turn(1));
     }
+    if (mode === 'duo') write(ctx, -120, -212, TEXT.keys[lang], 20);
     choice(ctx, items, 372, -224, 170, 48, TEXT.back[lang], () => (first ? ctx.goto('select', { mode }) : ctx.goto('title')));
     focus = new Focus(ctx, items);
   },
@@ -470,7 +471,7 @@ class Hud {
       pin.add(s.panel({ x: d * 438, y: 218, width: 64, height: 64, style: 'seal', layer: 103 }));
       if (IMAGES[id + '_face']) pin.add(ctx.world.spawn({ x: d * 438, y: 219, image: id + '_face', size: { width: 54, height: 54 }, layer: 104 })).scaleX = i ? -1 : 1;
       else pin.add(write(ctx, d * 438, 218, ROLES[id].name.ja.slice(0, 1), 30, { color: TINT[id], font: 'title', outline: undefined }));
-      pin.add(write(ctx, d * 372, 253, (data.mode === 'duo' ? `${i + 1}P ` : '') + ROLES[id].name[lang], 19, { color: '#fff' }));
+      pin.add(write(ctx, d * 346, 253, (data.mode === 'duo' ? `${i + 1}P ` : '') + ROLES[id].name[lang], 19, { color: '#fff' }));
       const lamps = [0, 1].map((n) => pin.add(ctx.world.spawn({ x: d * (96 + n * 24), y: 253, shape: { kind: 'circle', radius: 8, color: '#ffb52e' }, layer: 104 })));
       [0, 1].forEach((n) => pin.add(ctx.world.spawn({ x: d * (96 + n * 24), y: 253, shape: { kind: 'circle', radius: 10, color: '#2a1420' }, layer: 103 })));
       const combo = pin.add(write(ctx, d * 372, 88, '', 54, { font: 'num', color: '#ffc247' })), small = pin.add(write(ctx, d * 372, 46, TEXT.hits[lang], 22, { color: COLORS.paper }));
@@ -589,11 +590,12 @@ function tell(l: Live, e: Happening, lang: Lang): void {
 /** The moves of a puppet, on a board that can be put away. */
 function moveList(ctx: Ctx, id: FighterId, lang: Lang, pins: Pins): Actor[] {
   const s = skin(ctx, LACQUER), r = ROLES[id], b = (k: keyof typeof BUTTONS): string => BUTTONS[k][lang], x = -322;
-  const rows: [string, string][] = [[b('special'), r.special[lang]], [`→ ＋ ${b('special')}`, r.special2[lang]], [`↓ ＋ ${b('special')}`, r.super[lang]], [`→ ＋ ${b('heavy')}`, { ja: '投げ', en: 'Throw', zh: '投' }[lang]], [`↓ ＋ ${b('heavy')}`, { ja: '足ばらい', en: 'Sweep', zh: '扫腿' }[lang]], [`${b('light')} ${b('kick')} ${b('heavy')} ${b('special')}`, { ja: 'つなげる', en: 'Run together', zh: '连招' }[lang]]];
-  const out = [pins.add(s.panel({ x, y: 22, width: 300, height: 220, style: 'card', layer: 100 }))];
+  const rows: [string, string][] = [[b('special'), r.special[lang]], [`→ ＋ ${b('special')}`, r.special2[lang]], [`↓ ＋ ${b('special')}`, r.super[lang]], [`→ ＋ ${b('heavy')}`, { ja: '投げ', en: 'Throw', zh: '投' }[lang]], [`↓ ＋ ${b('heavy')}`, { ja: '足ばらい', en: 'Sweep', zh: '扫腿' }[lang]], [[b('light'), b('kick'), b('heavy'), b('special')].join(' → '), '']];
+  const out = [pins.add(s.panel({ x, y: 62, width: 292, height: 190, style: 'card', layer: 100 }))];
   rows.forEach(([keys, name], i) => {
-    const y = 108 - i * 34;
-    out.push(pins.add(write(ctx, x - 76, y, keys, 16, { color: COLORS.gold })), pins.add(write(ctx, x + 62, y, name, 17)));
+    const y = 136 - i * 29.5;
+    out.push(pins.add(write(ctx, name ? x - 76 : x, y, keys, 16, { color: COLORS.gold })));
+    if (name) out.push(pins.add(write(ctx, x + 62, y, name, 16)));
   });
   return out;
 }
@@ -673,11 +675,11 @@ export default defineGame({
     kick: { kind: 'button', label: BUTTONS.kick.en, keys: ['KeyG'] },
     heavy: { kind: 'button', label: BUTTONS.heavy.en, keys: ['KeyH'] },
     special: { kind: 'button', label: BUTTONS.special.en, keys: ['KeyT'] },
-    move2: { kind: 'stick', label: 'Move (2P)', keys: 'arrows' },
-    light2: { kind: 'button', label: `${BUTTONS.light.en} (2P)`, keys: ['KeyJ', 'Numpad1'] },
-    kick2: { kind: 'button', label: `${BUTTONS.kick.en} (2P)`, keys: ['KeyK', 'Numpad2'] },
-    heavy2: { kind: 'button', label: `${BUTTONS.heavy.en} (2P)`, keys: ['KeyL', 'Numpad3'] },
-    special2: { kind: 'button', label: `${BUTTONS.special.en} (2P)`, keys: ['KeyI', 'Numpad0'] },
+    move2: { kind: 'stick', player: 2, label: 'Move (2P)', keys: 'arrows' },
+    light2: { kind: 'button', player: 2, label: `${BUTTONS.light.en} (2P)`, keys: ['KeyJ', 'Numpad1'] },
+    kick2: { kind: 'button', player: 2, label: `${BUTTONS.kick.en} (2P)`, keys: ['KeyK', 'Numpad2'] },
+    heavy2: { kind: 'button', player: 2, label: `${BUTTONS.heavy.en} (2P)`, keys: ['KeyL', 'Numpad3'] },
+    special2: { kind: 'button', player: 2, label: `${BUTTONS.special.en} (2P)`, keys: ['KeyI', 'Numpad0'] },
     ok: { kind: 'button', label: 'OK', keys: ['Enter', 'Space'] },
     pause: { kind: 'button', label: 'Pause', keys: ['Escape', 'KeyP'] },
   },
