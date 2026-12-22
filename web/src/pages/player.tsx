@@ -79,7 +79,7 @@ function Row({ title, to, games }: { title: string; to: string; games: Game[] })
 
 /**
  * Editors' picks on a big ring seen from outside: the middle card faces the visitor, its neighbours turn
- * away to both sides and fade. The ring is turned by dragging with the mouse or a finger, by the wheel,
+ * away to both sides and fade. The ring is turned by dragging with the mouse or a finger, by a sideways trackpad stroke,
  * the arrow keys, the two arrow buttons or the dots, and always comes to rest with one card in the middle.
  */
 function FeaturedRow({ games }: { games: Game[] }) {
@@ -147,21 +147,13 @@ function FeaturedRow({ games }: { games: Game[] }) {
     return () => { window.removeEventListener('resize', draw); cancelAnimationFrame(s.current.raf); window.clearTimeout(s.current.wheel); };
   }, [n]);
 
-  const lastNotch = useRef(0);
-  // The wheel turns the ring while the pointer is on it: a mouse wheel one card per notch, sideways
-  // trackpad movement smoothly.
+  // Sideways trackpad movement turns the ring; the mouse wheel (up and down) is left to the page.
   useEffect(() => {
     const el = box.current;
     if (!el || n < 2) return;
     const wheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
       e.preventDefault();
-      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) {
-        // A trackpad sends many small steps for one stroke; one card per stroke is enough.
-        if (Math.abs(e.deltaY) < 4 || e.timeStamp - lastNotch.current < 260) return;
-        lastNotch.current = e.timeStamp;
-        by(e.deltaY > 0 ? 1 : -1);
-        return;
-      }
       cancelAnimationFrame(s.current.raf);
       s.current.pos += e.deltaX / ((el.querySelector<HTMLElement>('[data-card]')?.offsetWidth ?? 600) * 0.7);
       draw();
