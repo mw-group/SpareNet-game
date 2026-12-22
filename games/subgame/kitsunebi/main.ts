@@ -336,8 +336,8 @@ function part(ctx: Ctx, ox: number, oy: number, layer: number, shape: ShapeDef, 
 }
 
 /** Every text has a dark rim and a small shadow, so it reads well on sky, lanterns and lacquer alike. */
-function inked(size: number): Pick<TextDef, 'outline' | 'shadow' | 'bold'> {
-  return { bold: true, outline: { color: '#1a1030', width: Math.max(2, Math.round(size * 0.11)) }, shadow: { color: '#0b0620a0', dy: -Math.max(1, Math.round(size * 0.07)) } };
+function inked(size: number): Pick<TextDef, 'outline' | 'shadow' | 'font'> {
+  return { font: 'sign', outline: { color: '#1a1030', width: Math.max(2, Math.round(size * 0.11)) }, shadow: { color: '#0b0620a0', dy: -Math.max(1, Math.round(size * 0.07)) } };
 }
 
 function label(ctx: Ctx, x: number, y: number, text: string, size: number, color: string, layer = 60, more: Partial<TextDef> = {}): Actor {
@@ -360,7 +360,8 @@ function floorNear(blocks: Block[], x: number): number {
 // its file in assets/; the others keep their shapes. art.md lists size and content of each file.
 
 const READY: string[] = ['fox', 'umbrella', 'moth', 'stall_red', 'stall_orange', 'stall_green', 'stall_blue', 'lamp_off', 'lamp_on', 'torii_lantern_on', 'mask', 'lift', 'sky',
-  'moon', 'hills', 'town', 'torii', 'pine', 'bamboo', 'drum', 'spikes', 'firefly', 'lantern_a', 'lantern_b', 'light', 'ground_tiles'];
+  'moon', 'hills', 'town', 'torii', 'pine', 'bamboo', 'drum', 'spikes', 'firefly', 'lantern_a', 'lantern_b', 'light', 'ground_tiles',
+  'awning_red', 'awning_blue', 'awning_orange', 'awning_green', 'post', 'torii_on', 'tuft', 'hydrangea', 'rocks', 'reeds', 'sign', 'ui_panel', 'ui_btn_main', 'ui_btn_side', 'ui_plate', 'ui_round', 'ui_bar', 'ic_lantern', 'ic_lock', 'fx_flame', 'fx_petal'];
 
 /** Display size of every picture. The files may be larger, for sharp screens. */
 const SIZE: Record<string, [number, number]> = {
@@ -369,6 +370,10 @@ const SIZE: Record<string, [number, number]> = {
   torii: [250, 205], torii_lantern_on: [54, 64], mask: [48, 48], firefly: [40, 40],
   pine: [130, 180], bamboo: [110, 290], lantern_a: [28, 34], lantern_b: [28, 34],
   sky: [1400, 900], moon: [240, 240], hills: [1890, 320], town: [2160, 360],
+  awning_red: [192, 34], awning_blue: [192, 34], awning_orange: [192, 34], awning_green: [192, 34], post: [16, 200], torii_on: [250, 205],
+  tuft: [44, 26], hydrangea: [64, 48], rocks: [64, 32], reeds: [300, 170],
+  sign: [240, 66], ui_panel: [300, 200], ui_btn_main: [220, 68], ui_btn_side: [220, 68], ui_plate: [200, 48], ui_round: [56, 56], ui_bar: [220, 30],
+  ic_lantern: [36, 46], ic_lock: [36, 42], fx_flame: [48, 64], fx_petal: [24, 20],
   fox: [128, 96], umbrella: [72, 80], moth: [72, 56], light: [128, 128], ground_tiles: [48, 152],
 };
 
@@ -487,19 +492,32 @@ const LACQUER_FACES: Record<string, Face> = {
     : { color: '#4a4594', color2: '#2c2860', radius: 15, edge: 6, edgeColor: '#171338', gloss: 0.25, border: { color: '#c9a25a', width: 2 }, shadow: { color: '#00000070', dy: 5, blur: 10 } },
   plate: IMAGES.ui_plate ? cut('ui_plate', 24, 20, 24, 20)
     : { color: '#2b2440', color2: '#120d22', radius: 21, gloss: 0.2, border: { color: '#c9a25a', width: 2 }, shadow: { color: '#00000060', dy: 3, blur: 6 } },
-  round: { color: '#2b2440', color2: '#120d22', radius: 27, gloss: 0.25, border: { color: '#e8bf6a', width: 2 }, shadow: { color: '#00000060', dy: 3, blur: 6 } },
+  round: IMAGES.ui_round ? { image: 'ui_round', scale: 1 / 3, inset: [0, 0, 0, 0] }
+    : { color: '#2b2440', color2: '#120d22', radius: 27, gloss: 0.25, border: { color: '#e8bf6a', width: 2 }, shadow: { color: '#00000060', dy: 3, blur: 6 } },
   sign: IMAGES.sign ? cut('sign', 26, 18, 26, 18)
     : { color: '#6b4630', color2: '#4a2e22', radius: 10, edge: 4, edgeColor: '#2a1812', border: { color: '#c9a25a', width: 2 }, shadow: { color: '#00000060', dy: 4, blur: 8 } },
-  groove: { color: '#0c0818', color2: '#1d1636', radius: 9, border: { color: '#c9a25a', width: 2 } },
+  groove: IMAGES.ui_bar ? cut('ui_bar', 16, 12, 16, 12)
+    : { color: '#0c0818', color2: '#1d1636', radius: 9, border: { color: '#c9a25a', width: 2 } },
   fill: { border: { color: '#ffffff40', width: 1 }, shadow: { color: '#00000000' }, color: '#ffe29a', color2: '#f08a2c', radius: 6, gloss: 0.4 },
   fillLow: { border: { color: '#ffffff40', width: 1 }, shadow: { color: '#00000000' }, color: '#ff8f8a', color2: '#c81f35', radius: 6, gloss: 0.4 },
   choice: { color: '#ffd98a30', color2: '#ffb84d30', radius: 20, border: { color: '#ffe6a8', width: 3 }, shadow: { color: '#ffb84d90', dy: 0, blur: 14 } },
 };
+// A face without a picture of its own must not take over the one of `panel`.
+for (const f of Object.values(LACQUER_FACES)) if (!f.image) f.image = undefined;
 /** The same faces for the engine's own windows (pause). */
 const LACQUER: SkinStyle = {
+  font: 'sign',
   panels: LACQUER_FACES, panel: LACQUER_FACES.panel,
   button: { ...LACQUER_FACES.side, text: { size: 25, color: '#fffdf2', ...inked(25) } },
   buttons: { primary: { ...LACQUER_FACES.main } },
+  controls: {
+    button: { ...(IMAGES.ui_round ? LACQUER_FACES.round : { ...LACQUER_FACES.round, border: { color: '#e8bf6a', width: 3 } }), text: { size: 21, color: '#fff3d0', ...inked(21) } },
+    buttons: { jump: { label: { ja: 'ジャンプ', en: 'Jump', zh: '跳跃' } } },
+    stick: {
+      base: { color: '#120d2299', color2: '#2b244099', image: undefined, border: { color: '#e8bf6a99', width: 3 }, shadow: { color: '#00000050', dy: 3, blur: 8 } },
+      knob: { color: '#e8505a', color2: '#a81f2c', image: undefined, gloss: 0.3, border: { color: '#ffd98a', width: 3 }, shadow: { color: '#00000070', dy: 4, blur: 8 } },
+    },
+  },
   dialog: { title: { size: 38, color: '#fffdf2', ...inked(38) }, text: { size: 20, color: '#c9bfe6', ...inked(20) } },
 };
 
@@ -539,8 +557,12 @@ const EFFECT = {
     { look: 'soft', count: [12, 16], life: [0.5, 1], speed: [40, 170], angle: 90, spread: 150, drag: 2, gravity: -110, area: 12, size: [24, 3], color: LAMPFIRE, glow: true },
     { look: 'star', count: 5, life: [0.6, 1], speed: [60, 160], drag: 2, gravity: -60, size: [20, 0], color: '#ffe6a8', spin: [20, 90], glow: true },
   ],
+  /** Drawn foxfire that rises from a lantern as it catches. */
+  flame: { image: 'fx_flame', count: 1, life: 0.7, speed: 34, angle: 90, spread: 0, size: [26, 62], grow: 'out', sizeVary: 0, alpha: [0, 1, 0.8, 0], glow: true },
   ember: { look: 'soft', count: 1, life: [0.4, 0.75], speed: [20, 55], angle: 90, spread: 50, area: 5, gravity: -40, size: [11, 1], color: LAMPFIRE, alpha: [0.9, 0], glow: true },
   step: { look: 'smoke', count: 1, life: [0.3, 0.5], speed: [15, 45], angle: 90, spread: 80, drag: 2, area: 4, size: [10, 24], color: '#b8a9d6', alpha: [0.22, 0.13, 0], spin: [10, 40] },
+  /** A petal on the wind. */
+  petal: { image: 'fx_petal', count: 1, life: [5, 7], speed: [25, 45], angle: 250, spread: 30, gravity: 3, size: [17, 15], alpha: [0, 1, 1, 0], spin: [30, 90] },
   drift: { look: 'soft', count: 1, life: [2, 3.2], speed: [12, 40], angle: 90, spread: 60, size: [15, 2], color: ['#fff3a8', '#ffd84a'], alpha: [0, 0.85, 0], glow: true },
 } satisfies Record<string, ParticleDef | ParticleDef[]>;
 const DUST = '#b8a9d6';
@@ -904,12 +926,15 @@ function enterTitle(ctx: Ctx, raw?: unknown): void {
   const sky = backdrop(ctx, 0);
   const sparks = fx(ctx, { layer: 20 });
   const fox = new Fox(ctx);
+  // Reeds close to the viewer frame the screen.
+  if (IMAGES.reeds) for (const s of [-1, 1]) { const a = stand(ctx, 'reeds', s * 400, -300, 30); a.scaleX = -s; }
   warmSounds(ctx);
   ctx.audio.music('festival', { volume: 0.35 });
 
   groundFloor(ctx, -214);
   const size = lang === 'en' ? 68 : 80;
   const title = label(ctx, 0, 196, TEXT.title[lang], size, PAL.text, 60, {
+    font: 'title',
     gradient: ['#fffdf2', '#ffc766'], outline: { color: '#8e1628', width: 9 }, shadow: { color: '#2a0716', dy: -7, blur: 3 },
   });
   label(ctx, 0, 130, TEXT.tagline[lang], 22, PAL.lantern);
@@ -917,7 +942,7 @@ function enterTitle(ctx: Ctx, raw?: unknown): void {
 
   const asked = (raw as { level?: number } | undefined)?.level;
   const menu = new Menu(ctx, LEVELS.map((_, i) => ({
-    x: (i - 1) * 236, y: 32, w: 212, h: 118, text: '',
+    x: (i - 1) * 236, y: 32, w: 212, h: 134, text: '',
     enabled: i <= progress.cleared,
     onPick: () => ctx.goto('play', { level: i } satisfies PlayData),
   })), clamp(asked ?? progress.cleared, 0, LEVELS.length - 1));
@@ -925,11 +950,12 @@ function enterTitle(ctx: Ctx, raw?: unknown): void {
     const x = (i - 1) * 236, open = i <= progress.cleared;
     label(ctx, x, 68, LEVEL_NAMES[i][lang], 25, open ? PAL.text : PAL.dim);
     if (!open) {
-      label(ctx, x, 20, TEXT.locked[lang], 18, PAL.dim);
+      if (IMAGES.ic_lock) picture(ctx, 'ic_lock', x, 27, 60);
+      label(ctx, x, IMAGES.ic_lock ? -8 : 20, TEXT.locked[lang], IMAGES.ic_lock ? 16 : 18, PAL.dim);
       return;
     }
-    for (let m = 0; m < 3; m++) mask(ctx, x + (m - 1) * 42, 29, 0.85, 60, progress.masks[i][m]);
-    label(ctx, x, -8, `${TEXT.best[lang]} ${progress.best[i]}`, 17, PAL.lantern);
+    for (let m = 0; m < 3; m++) mask(ctx, x + (m - 1) * 42, progress.best[i] ? 29 : 16, 0.85, 60, progress.masks[i][m]);
+    if (progress.best[i]) label(ctx, x, -6, `${TEXT.best[lang]} ${progress.best[i]}`, 17, PAL.lantern);
   });
 
   // The fox strolls along the bottom while the player decides.
@@ -948,6 +974,7 @@ function enterTitle(ctx: Ctx, raw?: unknown): void {
       p.x += p.vx * dt;
       fox.step(p, dt);
       title.y = 196 + Math.sin(t * 1.4) * 4;
+      if (IMAGES.fx_petal && ctx.random.chance(dt * 1.6)) sparks.burst(EFFECT.petal, ctx.random.range(-W / 3, W / 2 + 80), H / 2 + 20);
       if (ctx.random.chance(dt * 5)) {
         sparks.burst(EFFECT.drift, ctx.random.range(-W / 2, W / 2), ctx.random.range(-200, 40));
       }
@@ -990,7 +1017,7 @@ function enterResult(ctx: Ctx, raw?: unknown): void {
   const head = label(ctx, cx, 204, r.won ? TEXT.cleared[lang] : TEXT.failed[lang], 40, r.won ? PAL.lantern : PAL.dim);
   head.scaleX = head.scaleY = 0.4;
   void head.tween({ scaleX: 1, scaleY: 1 }, 0.4, 'back');
-  const count = label(ctx, cx, 148, '0', 56, PAL.text);
+  const count = label(ctx, cx, 148, '0', 56, PAL.text, 60, { font: 'num' });
   label(ctx, cx, 102, [
     `${TEXT.flies[lang]} ${r.flies}`,
     `${TEXT.time[lang]} ${Math.round(r.time)}${TEXT.sec[lang]}`,
@@ -1161,7 +1188,8 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     const near = signs.reduce<(typeof signs)[number] | null>((best, s) => (Math.abs(s.x - body.x) < 270 && (!best || Math.abs(s.x - body.x) < Math.abs(best.x - body.x)) ? s : best), null);
     for (const s of signs) {
       s.k = clamp(s.k + (s === near ? dt : -dt) * 4, 0, 1);
-      for (const a of s.parts) { a.visible = s.k > 0; a.alpha = s.k; a.x = ctx.camera.x; a.y = ctx.camera.y + 172 + (1 - s.k) * 14; }
+      // The drawn board hangs from hooks, so its middle is a little lower than the picture's.
+      s.parts.forEach((a, i) => { a.visible = s.k > 0; a.alpha = s.k; a.x = ctx.camera.x; a.y = ctx.camera.y + 172 + (1 - s.k) * 14 - (i && IMAGES.sign ? 5 : 0); });
     }
   };
   /** One builder per thing kind; `behind` marks things the player already passed before a continue. */
@@ -1189,10 +1217,20 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       const a = still(cx, y - 7, 2, rect(w, 14, color, 6));
       pf.wall(a, { oneWay: true });
       tops.push({ l: cx - w / 2, r: cx + w / 2, y, solid: false, a });
-      for (let i = 0; i < k.extra * 2; i++) {
+      const cloth = 'awning_' + ['red', 'blue', 'orange', 'green'][(awnings - 1) % 4];
+      if (IMAGES[cloth]) {
+        a.alpha = 0;
+        const b = picture(ctx, cloth, cx, y - 15, 2);
+        b.scaleX = (w + 8) / SIZE[cloth][0];
+        keep(b, cx, w / 2);
+      } else for (let i = 0; i < k.extra * 2; i++) {
         still(cx - w / 2 + (i + 0.5) * (T / 2), y - 18, 1.9, rect(T / 2, 18, i % 2 ? PAL.cream : color, 7));
       }
-      for (const s of [-1, 1]) still(cx + s * (w / 2 - 8), y - 14 - 210, -2, rect(7, 420, PAL.woodDark));
+      for (const s of [-1, 1]) {
+        const px = cx + s * (w / 2 - 8);
+        if (!IMAGES.post) still(px, y - 14 - 210, -2, rect(7, 420, PAL.woodDark));
+        else for (const n of [0, 1]) keep(picture(ctx, 'post', px, y - 112 - n * 196, -2 - n * 0.01), px, 16);
+      }
     },
     x: (x, y, k) => addLift(x, y, k.extra, false),
     y: (x, y, k) => addLift(x, y, k.extra, true),
@@ -1346,7 +1384,8 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       const ly = drawn ? y + 70 : y + 98;
       goalLights.push(
         glowAt(ctx, x, ly, 250, -0.6),
-        drawn ? put(ctx, x - 1, ly, -0.4, rect(78, 70, '#ffab2e96', 32))
+        IMAGES.torii_on ? stand(ctx, 'torii_on', x, y, -0.9)
+          : drawn ? put(ctx, x - 1, ly, -0.4, rect(78, 70, '#ffab2e96', 32))
           : IMAGES.torii_lantern_on ? picture(ctx, 'torii_lantern_on', x, ly, -0.4)
             : put(ctx, x, ly, -0.4, rect(54, 64, PAL.lantern, 20)),
       );
@@ -1373,6 +1412,18 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     lifts.push({ a, deck, x, y: y - 8, reach: reach * T, vertical, phase: 0 });
   }
   for (const k of map.things) build[k.kind]?.(k.x, k.y, k, data.from !== undefined && k.x < data.from);
+
+  // Plants and stones along the ground, away from everything the player has to read. The same on every visit.
+  const busy = map.things.filter((k) => !'tbl'.includes(k.kind));
+  for (const [i, b] of map.blocks.entries()) {
+    for (let x = b.x + 40, n = i * 7; x < b.x + b.w - 40; x += 90 + ((n * 53) % 7) * 22, n++) {
+      const name = ['tuft', 'hydrangea', 'tuft', 'rocks', 'tuft'][(n * 3 + i) % 5];
+      if (!IMAGES[name] || busy.some((k) => Math.abs(k.x - x) < 80 && Math.abs(k.y - b.top) < 90)) continue;
+      const a = stand(ctx, name, x, b.top - 3, 0.5);
+      if (n % 2) a.scaleX = -1;
+      keep(a, x, a.width / 2);
+    }
+  }
 
   // ── Player ──
   /** Top of the highest floor at x that is not above `below`. */
@@ -1433,9 +1484,9 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   const LEFT = -W / 2, TOP = H / 2 - 38, BAR = 190, BAR_X = LEFT + 172;
   const night = pin(0, 0, 9, rect(FULL_W, FULL_H, PAL.dark));
   plate('plate', LEFT + 154, TOP, 264, 46, 40);
-  const hudLamp = pin(LEFT + 48, TOP, 41, rect(20, 24, PAL.lantern, 8));
-  pin(LEFT + 48, TOP + 13, 42, rect(13, 4, PAL.red, 1));
-  pin(LEFT + 48, TOP - 13, 42, rect(13, 4, PAL.red, 1));
+  const hudLamp = IMAGES.ic_lantern ? picture(ctx, 'ic_lantern', 0, 0, 42) : put(ctx, 0, 0, 41, rect(20, 24, PAL.lantern, 8));
+  hud.push({ a: hudLamp, x: LEFT + 48, y: TOP });
+  if (!IMAGES.ic_lantern) for (const s of [-1, 1]) pin(LEFT + 48, TOP + s * 13, 42, rect(13, 4, PAL.red, 1));
   plate('groove', BAR_X, TOP, BAR + 8, 22, 41);
   const barLag = pin(BAR_X, TOP, 41.5, rect(BAR, 14, PAL.cream, 7));
   const bar = plate('fill', BAR_X, TOP, BAR, 14, 42);
@@ -1443,7 +1494,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   let lag = flame;
   plate('plate', 0, TOP, 144, 46, 40);
   plate('plate', W / 2 - 158, TOP, 132, 46, 40);
-  const scoreText = ctx.ui.text({ anchor: 'top', dy: -12, text: String(score), size: 32, color: PAL.text, ...inked(32) });
+  const scoreText = ctx.ui.text({ anchor: 'top', dy: -12, text: String(score), size: 32, color: PAL.text, ...inked(32), font: 'num' });
   const slots = [0, 1, 2].map((i) => {
     const slot = (on: boolean): Actor[] => mask(ctx, 0, 0, 0.8, on ? 42 : 41, on).map((a) => {
       hud.push({ a, x: W / 2 - 196 + i * 38 + (a.state.ox as number), y: TOP + (a.state.oy as number) });
@@ -1757,6 +1808,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       }
       ctx.audio.play('lamp');
       sparks.burst(EFFECT.kindle, l.x, l.y + 61);
+      if (IMAGES.fx_flame) sparks.burst(EFFECT.flame, l.x, l.y + 74);
     }
     for (const s of spikes) if (near(s.x, s.y + 14, BODY_W / 2 + 17, BODY_H / 2 + 12)) hurt(s.x);
     if (mode === 'play' && Math.abs(body.x - goal.x) < 40 && body.y > goal.y) win();
@@ -1907,9 +1959,17 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
 
 // ───────── Entry ─────────
 
+/** Cut by tools/fonts.mjs to the characters used here; see fonts.json. */
+const FONTS = {
+  sign: { ja: 'fonts/sign.ttf', en: 'fonts/sign.ttf', zh: 'fonts/sign-zh.ttf' },
+  /** Figures: the 0 of the Chinese font looks like a box. */
+  num: 'fonts/sign.ttf',
+  title: { ja: 'fonts/sign.ttf', en: 'fonts/sign.ttf', zh: 'fonts/title-zh.ttf' },
+};
+
 export default defineGame({
   screen: { width: W, height: H, orientation: 'landscape' },
-  assets: { images: IMAGES, sheets: SHEETS, sounds: SOUNDS, music: { festival: 'festival.wav' } },
+  assets: { fonts: FONTS, images: IMAGES, sheets: SHEETS, sounds: SOUNDS, music: { festival: 'festival.wav' } },
   actions: {
     move: { kind: 'stick', label: 'Move', keys: 'both', axes: 'horizontal' },
     jump: { kind: 'button', label: 'Jump', keys: ['Space', 'KeyZ', 'ArrowUp', 'KeyW', 'Enter'] },

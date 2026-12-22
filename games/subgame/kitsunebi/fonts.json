@@ -1,0 +1,5 @@
+{
+  "sign": { "from": "pottaone", "to": "fonts/sign.ttf" },
+  "sign-zh": { "from": "zcoolkuaile", "to": "fonts/sign-zh.ttf" },
+  "title-zh": { "from": "mashanzheng", "to": "fonts/title-zh.ttf" }
+}
