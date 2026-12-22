@@ -2,8 +2,10 @@
 //
 // Jump-and-stomp platformer in seven short levels. Three moves: jump, glide (hold jump while falling),
 // and a ground pound that goes through wooden crates and turns spiky beetles on their backs.
-import { defineGame, type Actor, type Ctx, type ShapeDef } from '../../../engine/api/core';
+import { defineGame, type Actor, type Ctx, type ShapeDef, type TextDef } from '../../../engine/api/core';
+import { fx, type ParticleDef } from '../../../engine/api/fx';
 import { platformer } from '../../../engine/api/platformer';
+import { skin, type Face, type SkinStyle } from '../../../engine/api/skin';
 
 const W = 960;
 const H = 540;
@@ -305,8 +307,38 @@ function put(ctx: Ctx, x: number, y: number, layer: number, shape: ShapeDef, ang
   return a;
 }
 
-function label(ctx: Ctx, x: number, y: number, text: string, size: number, color: string, layer = 60): Actor {
-  return ctx.world.spawn({ x, y, text: { text, size, color, align: 'center' }, layer });
+/** Every text has a dark rim and a small shadow, so it reads well on every wall. */
+function inked(size: number): Pick<TextDef, 'outline' | 'shadow' | 'bold'> {
+  return { bold: true, outline: { color: '#16264f', width: Math.max(2, Math.round(size * 0.11)) }, shadow: { color: '#070d2280', dy: -Math.max(1, Math.round(size * 0.07)) } };
+}
+
+function label(ctx: Ctx, x: number, y: number, text: string, size: number, color: string, layer = 60, more: Partial<TextDef> = {}): Actor {
+  return ctx.world.spawn({ x, y, text: { text, size, color, align: 'center', ...inked(size), ...more }, layer });
+}
+
+/** Printed tin, like old wind-up toys: glossy blue, red and yellow with white rims. */
+const RIM = { color: '#fff6dc', width: 3 };
+const TIN_FACES: Record<string, Face> = {
+  panel: { color: '#4270bf', color2: '#253f80', radius: 26, border: { color: '#fff6dc', width: 5 }, edge: 8, edgeColor: '#142650', gloss: 0.12, shadow: { color: '#050a1e80', dy: 8, blur: 16 } },
+  main: { color: '#ff7f68', color2: '#dd3b45', radius: 22, edge: 7, edgeColor: '#8c1c30', gloss: 0.4, border: RIM, shadow: { color: '#050a1e70', dy: 5, blur: 9 } },
+  side: { color: '#5f97e8', color2: '#3565bd', radius: 22, edge: 7, edgeColor: '#1d3b7a', gloss: 0.35, border: RIM, shadow: { color: '#050a1e70', dy: 5, blur: 9 } },
+  plate: { edge: 0, color: '#3d66b0', color2: '#233c78', radius: 22, gloss: 0.25, border: { color: '#fff6dc', width: 2 }, shadow: { color: '#050a1e60', dy: 3, blur: 6 } },
+  round: { edge: 0, color: '#ff7f68', color2: '#dd3b45', radius: 26, gloss: 0.4, border: { color: '#fff6dc', width: 2 }, shadow: { color: '#050a1e60', dy: 3, blur: 6 } },
+  inset: { edge: 0, color: '#16285a', color2: '#1f3670', radius: 15, highlight: 0, gloss: 0, border: { color: '#0f1d44', width: 2 }, shadow: { color: '#00000000' } },
+  /** A paper price tag for the hints. */
+  sign: { color: '#fff3d0', color2: '#f4d99a', radius: 12, edge: 4, edgeColor: '#b98a4a', gloss: 0, border: { color: '#a8703a', width: 2 }, shadow: { color: '#050a1e60', dy: 4, blur: 8 } },
+  choice: { edge: 0, color: '#ffe06640', color2: '#ffe06640', radius: 28, border: { color: '#ffe066', width: 4 }, shadow: { color: '#ffe066b0', dy: 0, blur: 12 } },
+};
+const TIN: SkinStyle = {
+  panels: TIN_FACES, panel: TIN_FACES.panel,
+  button: { ...TIN_FACES.side, text: { size: 25, color: '#fffdf2', ...inked(25) } },
+  buttons: { primary: { ...TIN_FACES.main } },
+  dialog: { title: { size: 38, color: '#ffe066', ...inked(38) }, text: { size: 20, color: '#e4edff', ...inked(20) } },
+};
+
+/** One piece of the tin set at a place. */
+function tin(ctx: Ctx, style: string, x: number, y: number, width: number, height: number, layer: number): Actor {
+  return skin(ctx, TIN).panel({ x, y, width, height, style, layer });
 }
 
 // ───────── Pictures ─────────
@@ -392,53 +424,33 @@ function loadProgress(ctx: Ctx): Progress {
   return { cleared: 0, best: LEVELS.map(() => 0), keys: LEVELS.map(() => [false, false, false]) };
 }
 
-// ───────── Particles ─────────
-// Reused actors: creating and destroying a node per spark would cost more than the spark is worth.
+// ───────── Effects ─────────
 
-interface Bit { a: Actor; size: number; vx: number; vy: number; g: number; life: number; max: number; grow: number }
-
-class Sparks {
-  private pools: Record<string, Bit[]> = {};
-  constructor(private ctx: Ctx, private layer: number) {}
-
-  /** `grow` 0 makes the bit shrink to nothing; above 0 it swells by that factor instead. */
-  emit(color: string, x: number, y: number, vx: number, vy: number, life: number, size: number, g = 0, grow = 0): void {
-    const pool = this.pools[color] ?? (this.pools[color] = []);
-    let bit = pool.find((b) => b.life <= 0);
-    if (!bit) {
-      if (pool.length >= 44) return;
-      bit = { a: put(this.ctx, x, y, this.layer, circle(10, color)), size: 1, vx, vy, g, life, max: life, grow };
-      pool.push(bit);
-    }
-    Object.assign(bit, { size: size / 10, vx, vy, g, life, max: life, grow });
-    bit.a.x = x;
-    bit.a.y = y;
-    bit.a.scaleX = bit.a.scaleY = bit.size;
-    bit.a.visible = true;
-  }
-
-  burst(color: string, x: number, y: number, n: number, speed: number, size: number, g = 900, from = 0, to = 360): void {
-    const r = this.ctx.random;
-    for (let i = 0; i < n; i++) {
-      const a = (r.range(from, to) * Math.PI) / 180, s = speed * r.range(0.35, 1);
-      this.emit(color, x, y, Math.cos(a) * s, Math.sin(a) * s, r.range(0.3, 0.7), size * r.range(0.6, 1.2), g);
-    }
-  }
-
-  step(dt: number): void {
-    for (const color of Object.keys(this.pools)) for (const b of this.pools[color]) {
-      if (b.life <= 0) continue;
-      b.life -= dt;
-      if (b.life <= 0) { b.a.visible = false; continue; }
-      b.vy -= b.g * dt;
-      b.a.x += b.vx * dt;
-      b.a.y += b.vy * dt;
-      const k = b.life / b.max, size = b.size * (b.grow ? 1 + (1 - k) * b.grow : k);
-      b.a.scaleX = b.a.scaleY = size;
-      b.a.alpha = Math.min(1, k * 1.6);
-    }
-  }
-}
+/** The effects of this game, on top of the engine's ready-made ones. */
+const EFFECT = {
+  /** A crate breaking: planks and splinters. */
+  crate: [
+    { look: 'shard', count: [9, 12], life: [0.5, 0.9], speed: [160, 420], angle: 90, spread: 240, gravity: 1200, size: [26, 16], color: ['#c98a4b', '#e6b271', '#8a5a2e'], pickColor: true, alpha: [1, 1, 0], spin: [200, 700] },
+    { look: 'smoke', count: [4, 5], life: [0.4, 0.7], speed: [30, 110], drag: 3, area: 14, size: [26, 62], color: '#e8d3b0', alpha: [0.5, 0.3, 0], spin: [10, 50] },
+  ],
+  /** A wind-up toy falling apart: screws, springs and a flash. */
+  toy: [
+    { look: 'soft', count: 1, life: 0.16, size: [46, 84], color: '#ffffff', alpha: [0.9, 0], glow: true },
+    { look: 'star', count: [5, 7], life: [0.35, 0.6], speed: [120, 280], drag: 2.5, size: [24, 0], color: ['#ffffff', '#ffe066'], spin: [60, 200], glow: true },
+    { look: 'shard', count: [5, 7], life: [0.5, 0.8], speed: [140, 340], angle: 90, spread: 200, gravity: 1100, size: [13, 10], color: ['#d5dde4', '#8f9ba8', '#e7b04b'], pickColor: true, alpha: [1, 1, 0], spin: [200, 700] },
+  ],
+  /** A gear picked up: a small blink that does not cover the chick. */
+  glint: [
+    { look: 'soft', count: 1, life: 0.25, size: [24, 62], color: '#ffe066', alpha: [0.5, 0], glow: true },
+    { look: 'star', count: [3, 5], life: [0.3, 0.55], speed: [50, 150], drag: 3, gravity: -80, size: [17, 0], color: ['#ffffff', '#ffe066'], spin: [40, 140], glow: true },
+  ],
+  puff: { look: 'smoke', count: [4, 6], life: [0.3, 0.5], speed: [30, 130], drag: 3, size: [16, 40], color: '#ffffff', alpha: [0.5, 0.3, 0], spin: [10, 50] },
+  /** The floor shaken by a pound: dust to both sides. */
+  thud: { look: 'smoke', count: [8, 10], life: [0.4, 0.7], speed: [90, 260], angle: 90, spread: 176, drag: 3.5, area: 14, size: [24, 60], color: '#e8dcc4', alpha: [0.6, 0.35, 0], spin: [10, 50] },
+  feather: { look: 'leaf', count: 1, life: [0.4, 0.7], speed: [20, 70], angle: 270, spread: 100, drag: 1, size: [11, 8], color: ['#fff0a0', '#ffd84a'], pickColor: true, alpha: [0.9, 0.7, 0], spin: [60, 200] },
+  cloud: { look: 'smoke', count: [12, 14], life: [0.8, 1.3], speed: [20, 110], drag: 1, area: 150, size: [50, 130], color: '#cbbfa8', alpha: [0, 0.5, 0.3, 0], spin: [10, 40] },
+  sucked: { look: 'smoke', count: 1, life: [0.3, 0.45], speed: [300, 460], angle: 180, spread: 14, area: 30, size: [12, 26], color: '#d9cdb6', alpha: [0, 0.5, 0] },
+} satisfies Record<string, ParticleDef | ParticleDef[]>;
 
 // ───────── The chick ─────────
 
@@ -613,8 +625,8 @@ class Menu {
   constructor(private ctx: Ctx, defs: MenuItem[], private index = 0) {
     this.items = defs.map((def, i) => {
       const on = def.enabled !== false;
-      const ring = put(ctx, def.x, def.y, 50, rect(def.w + 8, def.h + 8, PAL.gold, 18));
-      const back = put(ctx, def.x, def.y, 51, rect(def.w, def.h, def.primary ? PAL.accent : PAL.panelLit, 15));
+      const ring = tin(ctx, 'choice', def.x, def.y, def.w + 12, def.h + 12, 50);
+      const back = tin(ctx, def.primary ? 'main' : 'side', def.x, def.y, def.w, def.h, 51);
       if (def.text) label(ctx, def.x, def.y, def.text, 23, on ? PAL.text : PAL.dim, 52);
       if (!on) back.alpha = 0.5;
       back.onTap(() => { if (on) { this.index = i; this.pick(); } });
@@ -678,9 +690,11 @@ function enterTitle(ctx: Ctx, raw?: unknown): void {
   put(ctx, 0, -245, 0, rect(W + 20, 60, THEMES[0].soil));
   put(ctx, 0, -218, 1, rect(W + 20, 12, THEMES[0].top));
   const size = lang === 'en' ? 76 : 90;
-  const shadow = label(ctx, 5, 174, TEXT.title[lang], size, PAL.keyDark, 59), title = label(ctx, 0, 180, TEXT.title[lang], size, PAL.gold);
+  const title = label(ctx, 0, 180, TEXT.title[lang], size, PAL.gold, 60, {
+    gradient: ['#fff7c2', '#ffb42e'], outline: { color: '#b92a38', width: 10 }, shadow: { color: '#4e0f22', dy: -7, blur: 2 },
+  });
   label(ctx, 0, 110, TEXT.tagline[lang], 22, PAL.text);
-  label(ctx, 0, -132, TEXT.keys[lang], 16, PAL.dim);
+  label(ctx, 0, -246, TEXT.keys[lang], 18, PAL.text);
 
   const asked = (raw as { level?: number } | undefined)?.level, x = (i: number): number => (i - (LEVELS.length - 1) / 2) * 130;
   const menu = new Menu(ctx, LEVELS.map((_, i) => ({
@@ -690,7 +704,7 @@ function enterTitle(ctx: Ctx, raw?: unknown): void {
   LEVELS.forEach((_, i) => {
     const open = i <= progress.cleared;
     label(ctx, x(i), 34, String(i + 1), 42, open ? PAL.text : PAL.dim);
-    put(ctx, x(i), -18, 52, rect(98, 30, PAL.panel, 15));
+    tin(ctx, 'inset', x(i), -18, 98, 30, 52);
     [0, 1, 2].forEach((k) => keyIcon(ctx, x(i) + (k - 1) * 30, -18, 53, progress.keys[i][k], 0.78));
   });
   const name = label(ctx, 0, -74, '', 26, PAL.gold);
@@ -716,7 +730,6 @@ function enterTitle(ctx: Ctx, raw?: unknown): void {
       }
       chick.step(p, dt);
       title.y = 180 + Math.sin(t * 1.5) * 4;
-      shadow.y = title.y - 6;
       if (menu.current !== shown) {
         shown = menu.current;
         name.setText(`${LEVEL_NAMES[shown][lang]}    ${TEXT.best[lang]} ${progress.best[shown]}`);
@@ -731,7 +744,7 @@ function enterTitle(ctx: Ctx, raw?: unknown): void {
 // ───────── Result ─────────
 
 function enterResult(ctx: Ctx, raw?: unknown): void {
-  const r = raw as ResultData, lang = langOf(ctx), theme = LEVELS[r.level].theme, wall = backdrop(ctx, theme), sparks = new Sparks(ctx, 24), chick = new Chick(ctx);
+  const r = raw as ResultData, lang = langOf(ctx), theme = LEVELS[r.level].theme, wall = backdrop(ctx, theme), sparks = fx(ctx, { layer: 24 }), chick = new Chick(ctx);
   const last = r.level === LEVELS.length - 1, progress = loadProgress(ctx);
   const bonus = r.won ? r.hearts * 200 + Math.max(0, Math.round((LEVELS[r.level].par - r.time) * 20)) : 0;
   const total = r.score + bonus, newBest = r.won && total > progress.best[r.level];
@@ -749,7 +762,7 @@ function enterResult(ctx: Ctx, raw?: unknown): void {
   const th = THEMES[theme];
   put(ctx, 0, -245, 0, rect(W + 20, 60, th.soil));
   put(ctx, 0, -218, 1, rect(W + 20, 12, th.top));
-  put(ctx, 0, 122, 49, rect(620, 240, PAL.panel, 24));
+  tin(ctx, 'panel', 0, 122, 636, 256, 49);
   const head = label(ctx, 0, 206, r.won ? TEXT.won[lang] : TEXT.lost[lang], 38, r.won ? PAL.gold : PAL.dim);
   head.scaleX = head.scaleY = 0.4;
   void head.tween({ scaleX: 1, scaleY: 1 }, 0.4, 'back');
@@ -791,7 +804,7 @@ function enterResult(ctx: Ctx, raw?: unknown): void {
       t += dt;
       count.setText(String(Math.round(total * clamp((t - 0.2) / 0.9, 0, 1))));
       if (r.won) {
-        if (ctx.random.chance(dt * 3)) sparks.burst(ctx.random.pick([PAL.gold, PAL.heart, PAL.marbleLight, PAL.white]), ctx.random.range(-440, 440), ctx.random.range(-60, 230), 14, 220, 8, 220);
+        if (ctx.random.chance(dt * 3)) sparks.burst('confetti', ctx.random.range(-440, 440), ctx.random.range(-60, 200), { amount: 0.5, scale: 0.8 });
         const beat = (t * 1.3) % 1;
         p.foot = -212 + (beat < 0.6 ? Math.sin((beat / 0.6) * Math.PI) * 46 : 0);
         p.grounded = beat >= 0.6;
@@ -799,7 +812,6 @@ function enterResult(ctx: Ctx, raw?: unknown): void {
         p.face = Math.floor(t * 0.65) % 2 ? -1 : 1;
       }
       chick.step(p, dt);
-      sparks.step(dt);
       wall(dt);
       menu.step(dt);
     },
@@ -859,7 +871,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   const data = (raw as PlayData | undefined) ?? { level: 0 };
   const level = LEVELS[data.level], th = THEMES[level.theme], lang = langOf(ctx), map = layout(level), r = ctx.random;
   const pf = platformer(ctx, { gravity: { x: 0, y: -GRAVITY } });
-  const wall = backdrop(ctx, level.theme), sparks = new Sparks(ctx, 24);
+  const wall = backdrop(ctx, level.theme), sparks = fx(ctx, { layer: 24 });
   const startX = data.from ?? map.things.find((k) => k.kind === '@')!.x;
   const passed = (x: number): boolean => data.from !== undefined && x < data.from + 40;
   ctx.platform.event('level_start', { level: data.level + 1, from: data.from === undefined ? 'start' : 'clock' });
@@ -1028,7 +1040,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     E: (x) => { sweeper.to = x; },
     h: (x, _y, k) => {
       const text = HINTS[k.extra][lang], w = text.length * (lang === 'en' ? 10 : 20) + 44;
-      signs.push({ x, k: 0, parts: [put(ctx, 0, 0, 38, rect(w, 44, PAL.panel, 14)), label(ctx, 0, 0, text, 19, PAL.text, 38.1)] });
+      signs.push({ x, k: 0, parts: [tin(ctx, 'sign', 0, 0, w + 16, 48, 38), label(ctx, 0, 0, text, 19, '#6b3f1c', 38.1, { outline: undefined, shadow: undefined })] });
     },
     l: (x, y) => {
       if (IMAGES.lamp) { keep(picture(ctx, 'lamp', x, y + SIZE.lamp[1] / 2, -5), x, 60); return; }
@@ -1068,7 +1080,8 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   const hud: { a: Actor; x: number; y: number }[] = [];
   const pin = (x: number, y: number, layer: number, shape: ShapeDef, angle = 0): Actor => { const a = put(ctx, x, y, layer, shape, angle); hud.push({ a, x, y }); return a; };
   const LEFT = -W / 2, TOP = H / 2 - 36;
-  pin(LEFT + 100, TOP, 40, rect(168, 44, PAL.panel, 22));
+  const plate = (style: string, x: number, y: number, w: number, h: number, layer: number): Actor => { const a = tin(ctx, style, x, y, w, h, layer); hud.push({ a, x, y }); return a; };
+  plate('plate', LEFT + 100, TOP, 172, 48, 40);
   const heartIcons = Array.from({ length: HEARTS }, (_, i) => {
     const x = LEFT + 44 + i * 37;
     const make = (color: string, layer: number): Actor[] => (color === PAL.heart && IMAGES.heart
@@ -1077,14 +1090,14 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     make(PAL.heartOff, 41);
     return make(PAL.heart, 42);
   });
-  pin(LEFT + 262, TOP, 40, rect(140, 44, PAL.panel, 22));
+  plate('plate', LEFT + 262, TOP, 144, 48, 40);
   for (const q of [0, 45]) pin(LEFT + 216, TOP, 41, rect(19, 19, q ? PAL.gold : PAL.brass, 4), q);
   pin(LEFT + 216, TOP, 42, circle(4, PAL.panel));
   const gearText = label(ctx, 0, 0, '', 22, PAL.text, 43);
   hud.push({ a: gearText, x: LEFT + 276, y: TOP });
-  pin(0, TOP + 2, 40, rect(150, 44, PAL.panel, 22));
-  const scoreText = ctx.ui.text({ anchor: 'top', dy: -11, text: String(score), size: 34, color: PAL.text });
-  pin(W / 2 - 146, TOP, 40, rect(128, 44, PAL.panel, 22));
+  plate('plate', 0, TOP, 154, 48, 40);
+  const scoreText = ctx.ui.text({ anchor: 'top', dy: -11, text: String(score), size: 32, color: PAL.text, ...inked(32) });
+  plate('plate', W / 2 - 146, TOP, 132, 48, 40);
   const keySlots = [0, 1, 2].map((i) => {
     const make = (on: boolean): Actor[] => keyIcon(ctx, 0, 0, on ? 42 : 41, on).map((a) => { hud.push({ a, x: W / 2 - 184 + i * 38 + Number(a.state.ox ?? 0), y: TOP + Number(a.state.oy ?? 0) }); return a; });
     make(false);
@@ -1096,7 +1109,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     gearText.setText(`${taken} / ${gears.length}`);
     scoreText.set(String(score));
   };
-  const pauseButton = pin(W / 2 - 44, TOP, 41, circle(26, PAL.panel));
+  const pauseButton = plate('round', W / 2 - 44, TOP, 52, 52, 41);
   pin(W / 2 - 51, TOP, 42, rect(6, 20, PAL.text, 2));
   pin(W / 2 - 37, TOP, 42, rect(6, 20, PAL.text, 2));
   pauseButton.onTap(() => {
@@ -1106,7 +1119,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       if (i === 2) ctx.goto('title', { level: data.level });
     });
   });
-  const banner = ctx.ui.text({ anchor: 'center', dy: 120, text: LEVEL_NAMES[data.level][lang], size: 46, color: PAL.text });
+  const banner = ctx.ui.text({ anchor: 'center', dy: 120, text: LEVEL_NAMES[data.level][lang], size: 54, gradient: ['#fff7c2', '#ffb42e'], ...inked(54) });
   let bannerRun = 0;
   const announce = (text: string): void => {
     const run = ++bannerRun;
@@ -1130,8 +1143,8 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     pound = 0;
     combo = 0;
     ctx.audio.play('hurt');
-    ctx.camera.shake(8, 0.22);
-    sparks.burst(PAL.steelLight, body.x, body.y, 10, 280, 7);
+    ctx.camera.shake(4, 0.15);
+    sparks.burst('hit', body.x, body.y);
     if (!falling) {
       stun = 0.28;
       body.vx = body.x < fromX ? -240 : 240;
@@ -1148,15 +1161,14 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     s.crate?.kill();
     ctx.audio.play('crate', { volume: 0.6 });
     const x = (s.l + s.r) / 2, y = (s.b + s.y) / 2;
-    sparks.burst(PAL.crate, x, y, 6, 300, 12, 1200);
-    sparks.burst(PAL.crateLight, x, y, 5, 240, 9, 1200);
+    sparks.burst(EFFECT.crate, x, y);
     if (reward) { score += 20; showHud(); }
   };
 
   const topple = (f: Foe, points = true): void => {
     f.dead = true;
     ctx.audio.play('stomp');
-    sparks.burst(f.kind === 'marble' ? PAL.marbleLight : PAL.steelLight, f.x, f.y + 14, 9, 260, 7);
+    sparks.burst(EFFECT.toy, f.x, f.y + 14);
     if (points) {
       const worth = SCORE[f.kind] * Math.min(8, 2 ** combo);
       combo++;
@@ -1181,8 +1193,9 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   /** The floor shakes: beetles close by land on their backs. */
   const quake = (x: number, y: number): void => {
     ctx.audio.play('pound');
-    ctx.camera.shake(7, 0.2);
-    for (const s of [-1, 1]) for (let i = 0; i < 4; i++) sparks.emit(PAL.dust, x + s * 16, y + 5, s * r.range(90, 240), r.range(10, 70), 0.45, r.range(8, 13), 0, 0.7);
+    ctx.camera.shake(4, 0.15);
+    sparks.burst(EFFECT.thud, x, y + 4);
+    sparks.burst('shockwave', x, y + 6, { scale: 0.45, color: '#ffe9b0' });
     for (const f of foes) {
       if (f.dead || f.kind !== 'beetle' || Math.abs(f.x - x) > 150 || Math.abs(f.y - y) > 60) continue;
       f.flipped = 5;
@@ -1242,7 +1255,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       if (glide === GLIDE_TIME) ctx.audio.play('wings', { volume: 0.4 });
       glide -= dt;
       body.vy = -GLIDE_FALL;
-      if (r.chance(dt * 22)) sparks.emit(PAL.chickLight, body.x - pose.face * 16, body.y - 14, r.range(-40, 40), r.range(-90, -30), 0.35, 5);
+      if (r.chance(dt * 22)) sparks.burst(EFFECT.feather, body.x - pose.face * 16, body.y - 10);
     }
     if (!pound && body.vy < -FALL_MAX) body.vy = -FALL_MAX;
   };
@@ -1330,7 +1343,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       p.dip = 26;
       bounce(620, 800);
       ctx.audio.play('paper');
-      sparks.burst(PAL.white, x, y, 5, 160, 6, 400);
+      sparks.burst(EFFECT.puff, x, y);
       if (!p.scored) { p.scored = true; score += 30; say(x, y + 30, '+30', PAL.gold); showHud(); }
     }
 
@@ -1351,7 +1364,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       j.shut.visible = false;
       j.out.visible = true;
       ctx.audio.play('boing', { rate: hard ? 1.2 : 1 });
-      sparks.burst(PAL.gold, j.x, j.y + 40, hard ? 14 : 7, 260, 7, 600);
+      sparks.burst('confetti', j.x, j.y + 40, { amount: hard ? 0.6 : 0.3, scale: 0.7 });
     }
   };
 
@@ -1369,7 +1382,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       ctx.audio.play('gear', { volume: 0.4, rate: 2 ** ([0, 2, 4, 7, 9, 12, 14, 16][Math.min(7, chime)] / 12) });
       chime++;
       chimeTime = 0.6;
-      sparks.burst(PAL.gold, g.x, g.y, 4, 130, 5, 200);
+      sparks.burst(EFFECT.glint, g.x, g.y);
       showHud();
     }
     for (const p of [...prizes, ...hearts0]) {
@@ -1378,7 +1391,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       if (!playing || !touches(p.x, p.y, 38, 42)) continue;
       p.taken = true;
       for (const q of p.parts) q.a.visible = false;
-      if (p.index >= 0) { keys[p.index] = true; score += 300; ctx.audio.play('key'); say(p.x, p.y + 34, '+300', PAL.gold, 28); sparks.burst(PAL.gold, p.x, p.y, 18, 280, 8, 300); }
+      if (p.index >= 0) { keys[p.index] = true; score += 300; ctx.audio.play('key'); say(p.x, p.y + 34, '+300', PAL.gold, 28); sparks.burst('pickup', p.x, p.y, { scale: 1.6, amount: 1.6 }); }
       else if (hearts < HEARTS) { hearts++; ctx.audio.play('heart'); say(p.x, p.y + 34, '+1', PAL.heart, 28); }
       else { score += 100; ctx.audio.play('heart'); say(p.x, p.y + 34, '+100', PAL.gold); }
       showHud();
@@ -1395,7 +1408,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       hearts = HEARTS;
       ctx.audio.play('clock');
       say(c.x, c.y + 96, TEXT.clock[lang], PAL.text, 22);
-      sparks.burst(PAL.gold, c.x, c.y + 60, 16, 260, 7, 300);
+      sparks.burst('pickup', c.x, c.y + 60, { scale: 1.4 });
       showHud();
     }
     if (playing && goal.look && Math.abs(body.x - goal.x) < 84 && foot < goal.y + 130 && foot > goal.y - 10) {
@@ -1434,8 +1447,8 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       s.look!.place(px, s.y - 20, 1, 8);
       ctx.audio.play('crate');
       ctx.audio.play('spin');
-      ctx.camera.shake(10, 0.5);
-      for (let i = 0; i < 14; i++) sparks.emit(PAL.dust, s.x + r.range(-160, 60), s.y + r.range(40, 340), r.range(-60, 60), r.range(20, 120), 0.9, 18, 0, 0.9);
+      ctx.camera.shake(5, 0.3);
+      sparks.burst(EFFECT.cloud, s.x - 50, s.y + 180);
       announce(TEXT.safe[lang]);
       ctx.audio.music(th.song, { volume: 0.4 });
       score += 500;
@@ -1449,11 +1462,11 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       s.x += speed * dt;
       const g = floorAt(s.x + 40, Infinity, true);
       if (g > 0) s.y += (g - s.y) * ease(4, dt);
-      if (Math.floor(s.t / 0.42) !== Math.floor((s.t - dt) / 0.42)) { ctx.camera.shake(2, 0.12); ctx.audio.play('sweeper', { volume: clamp(1 - gap / 900, 0.1, 0.5) }); }
+      if (Math.floor(s.t / 0.42) !== Math.floor((s.t - dt) / 0.42)) { ctx.audio.play('sweeper', { volume: clamp(1 - gap / 900, 0.1, 0.5) }); }
       if (mode === 'play' && gap < 6) { hurt(front - 100); body.vx = 420; s.back = 0.7; }
       for (const q of [...tops]) if (q.crate && q.l < front - 6) smash(q, false);
       for (const f of foes) if (!f.dead && f.x < front) { f.dead = true; f.parts = -1; f.look.visible = false; }
-      if (r.chance(dt * 40)) { const x = front + r.range(60, 300); sparks.emit(PAL.dust, x, s.y + r.range(5, 200), -420, r.range(-60, 40), 0.35, r.range(4, 9)); }
+      if (r.chance(dt * 40)) { const x = front + r.range(60, 300); sparks.burst(EFFECT.sucked, x, s.y + r.range(5, 200)); }
     }
     s.look!.place(px, s.y + Math.abs(Math.sin(s.t * 9)) * 4, 1, Math.sin(s.t * 9) * 0.8, 1, 1, (role) => (role === 'brush' ? [0, 0, -s.t * 620] : null));
   };
@@ -1527,7 +1540,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       falling(dt);
 
       const foot = body.y - BODY_H / 2, grounded = mover.grounded && body.vy <= 0 && !pound;
-      if (grounded && !wasGrounded) { chick.sx = 1.18; chick.sy = 0.82; ctx.audio.play('land', { volume: 0.3 }); sparks.burst(PAL.dust, body.x, foot + 3, 4, 110, 6, 200, 20, 160); }
+      if (grounded && !wasGrounded) { chick.sx = 1.18; chick.sy = 0.82; ctx.audio.play('land', { volume: 0.3 }); sparks.burst('dust', body.x, foot + 3, { scale: 0.7, amount: 0.7 }); }
       wasGrounded = grounded;
       Object.assign(pose, { x: body.x, foot, vx: body.vx, vy: body.vy, grounded, hurt: stun > 0, pound: pound > 0 });
       if (mode === 'won') {
@@ -1542,7 +1555,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
         if (spin) {
           pose.foot += Math.abs(Math.sin((modeTime - 0.7) * 7)) * 12;
           pose.face = Math.floor((modeTime - 0.7) / 0.28) % 2 ? -1 : 1;
-          if (r.chance(dt * 26)) sparks.burst(r.pick([PAL.gold, PAL.heart, PAL.marbleLight]), goal.x + r.range(-70, 70), goal.y + 96, 3, 300, 7, 300, 60, 120);
+          if (r.chance(dt * 4)) sparks.burst('confetti', goal.x + r.range(-60, 60), goal.y + 96, { amount: 0.4, scale: 0.8 });
         }
         if (modeTime > 2.7) finish(true);
       }
@@ -1558,7 +1571,6 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       moveFoes(dt);
       chase(dt);
       touchThings(dt);
-      sparks.step(dt);
       moveCamera(dt);
       showSigns(dt);
       wall(dt);
