@@ -29,7 +29,7 @@ class Fail extends Error {
   code: string;
   constructor(status: number, code: string, message: string) { super(message); this.status = status; this.code = code; }
 }
-const need = (ok: unknown, status: number, code: string, message: string): asserts ok => { if (!ok) throw new Fail(status, code, message); };
+function need(ok: unknown, status: number, code: string, message: string): asserts ok { if (!ok) throw new Fail(status, code, message); }
 
 const json = (body: unknown, status = 200, headers: Record<string, string> = {}) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...headers } });
@@ -55,7 +55,7 @@ async function body(req: Request): Promise<Record<string, unknown>> {
 const str = (v: unknown, max: number): string => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 
 /** What the site shows of a game. */
-function publicGame(g: Row, extra: Row = {}) {
+function publicGame(g: Row, extra: Record<string, unknown> = {}) {
   return {
     id: g.id, title: g.title, blurb: g.blurb, category: g.category, orientation: g.orientation,
     cover: [g.cover_a, g.cover_b], status: g.status, featured: Number(g.featured) > 0, playable: g.playable === 1,

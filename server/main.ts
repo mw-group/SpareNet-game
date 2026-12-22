@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { handle, type Deps } from './app.ts';
 import { supabaseAccounts } from './accounts.ts';
 import { ACCOUNTS } from './config.ts';
-import { openLocal } from './db.ts';
+import { openLocal } from './local.ts';
 import { seed } from './seed.ts';
 
 const args = process.argv.slice(2);

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { handle, INVITE_CREDIT_MICRO, type Deps } from './app.ts';
 import { supabaseAccounts } from './accounts.ts';
-import { openLocal } from './db.ts';
+import { openLocal } from './local.ts';
 import { seed } from './seed.ts';
 
 async function world(extra: Partial<Deps> = {}) {
