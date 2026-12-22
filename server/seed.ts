@@ -19,6 +19,7 @@ const LAUNCH = [
   { id: 'here-comes-the-rain', title: 'Here Comes the Rain', blurb: 'Guard the roofs, keep the town dry.', category: 'strategy', orientation: 'landscape', a: '#3a5480', b: '#e8604c', minutes: 10 },
   { id: 'clockwork-chick', title: 'Clockwork Chick', blurb: 'A wind-up tin chick hurries home across the toy workshop before cleaning time. Stomp, glide and pound through crates in seven short levels, with a giant sweeper on your heels.', category: 'platformer', orientation: 'landscape', a: '#2a6778', b: '#ffd23f', minutes: 10 },
   { id: 'toybox-golf', title: 'Toybox Golf', blurb: 'The ball carries what it rolls through.', category: 'casual', orientation: 'portrait', a: '#2f86e0', b: '#ffc42e', minutes: 10 },
+  { id: 'snowball-run', title: 'Snowball Run', blurb: 'Grow big or stay small?', category: 'arcade', orientation: 'portrait', a: '#3f8fe6', b: '#e4593f', minutes: 5 },
 ];
 
 export async function seed(db: Db, opts: { demo?: boolean } = {}): Promise<void> {
