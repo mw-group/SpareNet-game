@@ -8,10 +8,7 @@
       "sheet": {
         "cols": 4,
         "rows": 4,
-        "cell": [
-          128,
-          96
-        ],
+        "cell": [128, 96],
         "baseline": 4
       }
     },
@@ -22,10 +19,7 @@
       "sheet": {
         "cols": 4,
         "rows": 1,
-        "cell": [
-          72,
-          80
-        ],
+        "cell": [72, 80],
         "baseline": 4
       }
     },
@@ -36,10 +30,7 @@
       "sheet": {
         "cols": 4,
         "rows": 1,
-        "cell": [
-          72,
-          56
-        ],
+        "cell": [72, 56],
         "baseline": 4,
         "align": "line"
       }
@@ -47,10 +38,7 @@
     {
       "name": "stall_red",
       "file": "assets/stall_red.png",
-      "size": [
-        150,
-        140
-      ],
+      "size": [150, 140],
       "prompt": "A small wooden festival food stall, front view, striped cloth roof in red and cream, flat top edge, one glowing paper lantern, sweets on the counter. Almost square, slightly wider than tall, the flat roof is the highest part. No people, no animals, no scenery, no other objects.",
       "align": "bottom",
       "fill": true
@@ -58,10 +46,7 @@
     {
       "name": "stall_blue",
       "file": "assets/stall_blue.png",
-      "size": [
-        150,
-        140
-      ],
+      "size": [150, 140],
       "prompt": "A small wooden festival food stall, front view, striped cloth roof in blue and cream, flat top edge, one glowing paper lantern, sweets on the counter. Almost square, slightly wider than tall, the flat roof is the highest part. No people, no animals, no scenery, no other objects.",
       "align": "bottom",
       "ref": "stall_red",
@@ -72,10 +57,7 @@
     {
       "name": "stall_orange",
       "file": "assets/stall_orange.png",
-      "size": [
-        150,
-        140
-      ],
+      "size": [150, 140],
       "prompt": "A small wooden festival food stall, front view, striped cloth roof in orange and cream, flat top edge, one glowing paper lantern, sweets on the counter. Almost square, slightly wider than tall, the flat roof is the highest part. No people, no animals, no scenery, no other objects.",
       "align": "bottom",
       "ref": "stall_red",
@@ -86,10 +68,7 @@
     {
       "name": "stall_green",
       "file": "assets/stall_green.png",
-      "size": [
-        150,
-        140
-      ],
+      "size": [150, 140],
       "prompt": "A small wooden festival food stall, front view, striped cloth roof in green and cream, flat top edge, one glowing paper lantern, sweets on the counter. Almost square, slightly wider than tall, the flat roof is the highest part. No people, no animals, no scenery, no other objects.",
       "align": "bottom",
       "ref": "stall_red",
@@ -100,20 +79,14 @@
     {
       "name": "lamp_off",
       "file": "assets/lamp_off.png",
-      "size": [
-        60,
-        96
-      ],
+      "size": [60, 96],
       "prompt": "A Japanese stone lantern, front view, dark unlit window. No people, no animals, no scenery, no other objects.",
       "align": "bottom"
     },
     {
       "name": "lamp_on",
       "file": "assets/lamp_on.png",
-      "size": [
-        60,
-        96
-      ],
+      "size": [60, 96],
       "prompt": "A Japanese stone lantern, front view, warm glowing window. The light stays inside the window. No people, no animals, no scenery, no other objects.",
       "align": "bottom",
       "ref": "lamp_off",
@@ -123,50 +96,35 @@
     {
       "name": "drum",
       "file": "assets/drum.png",
-      "size": [
-        72,
-        44
-      ],
+      "size": [72, 44],
       "prompt": "A low red festival drum seen from the side, cream drum skin on top. No people, no animals, no scenery, no other objects.",
       "align": "bottom"
     },
     {
       "name": "spikes",
       "file": "assets/spikes.png",
-      "size": [
-        48,
-        44
-      ],
+      "size": [48, 44],
       "prompt": "Three short sharpened bamboo stakes standing in the ground. No people, no animals, no scenery, no other objects.",
       "align": "bottom"
     },
     {
       "name": "lift",
       "file": "assets/lift.png",
-      "size": [
-        144,
-        48
-      ],
+      "size": [144, 48],
       "prompt": "A wooden plank seen from the side with three paper lanterns hanging below, middle one red. The plank is the highest and the widest part: nothing sticks out above it or beside it. No people, no animals, no scenery, no other objects.",
       "align": "top"
     },
     {
       "name": "torii",
       "file": "assets/torii.png",
-      "size": [
-        250,
-        205
-      ],
+      "size": [250, 205],
       "prompt": "A vermilion torii gate with a large unlit paper lantern hanging in the middle. No people, no animals, no scenery, no other objects.",
       "align": "bottom"
     },
     {
       "name": "torii_lantern_on",
       "file": "assets/torii_lantern_on.png",
-      "size": [
-        54,
-        64
-      ],
+      "size": [54, 64],
       "prompt": "One large round paper lantern alone, brightly lit, the same kind as the one hanging in the gate of the reference image. No gate. No people, no animals, no scenery, no other objects.",
       "ref": "torii",
       "refUse": "part"
@@ -174,57 +132,39 @@
     {
       "name": "mask",
       "file": "assets/mask.png",
-      "size": [
-        48,
-        48
-      ],
+      "size": [48, 48],
       "prompt": "A white fox festival mask with red markings, front view. No people, no animals, no scenery, no other objects."
     },
     {
       "name": "firefly",
       "file": "assets/firefly.png",
-      "size": [
-        40,
-        40
-      ],
+      "size": [40, 40],
       "prompt": "A single yellow-green glowing firefly light (#d8ff7a), soft small halo. No people, no animals, no scenery, no other objects."
     },
     {
       "name": "pine",
       "file": "assets/pine.png",
-      "size": [
-        130,
-        180
-      ],
+      "size": [130, 180],
       "prompt": "A small stylised pine tree with three rounded layers, dark teal green. No people, no animals, no scenery, no other objects.",
       "align": "bottom"
     },
     {
       "name": "bamboo",
       "file": "assets/bamboo.png",
-      "size": [
-        110,
-        290
-      ],
+      "size": [110, 290],
       "prompt": "A group of three tall bamboo stems with a few leaves, dark green. No people, no animals, no scenery, no other objects.",
       "align": "bottom"
     },
     {
       "name": "lantern_a",
       "file": "assets/lantern_a.png",
-      "size": [
-        28,
-        34
-      ],
+      "size": [28, 34],
       "prompt": "A small round paper lantern, amber, glowing. No people, no animals, no scenery, no other objects."
     },
     {
       "name": "lantern_b",
       "file": "assets/lantern_b.png",
-      "size": [
-        28,
-        34
-      ],
+      "size": [28, 34],
       "prompt": "A small round paper lantern, red, glowing. No people, no animals, no scenery, no other objects.",
       "ref": "lantern_a",
       "refUse": "same",
@@ -233,50 +173,35 @@
     {
       "name": "sky",
       "file": "assets/sky.png",
-      "size": [
-        1400,
-        900
-      ],
+      "size": [1400, 900],
       "prompt": "Indigo to violet night sky (#0d1030 at the top to #472d6b at the bottom) with a few stars, no moon, empty lower half. Background only, no characters, no buildings.",
       "transparent": false
     },
     {
       "name": "moon",
       "file": "assets/moon.png",
-      "size": [
-        240,
-        240
-      ],
+      "size": [240, 240],
       "prompt": "A large pale yellow full moon with a soft halo. The disc itself takes up only 40% of the picture width, the rest is halo, which fades to nothing before the edges. No people, no animals, no scenery, no other objects.",
       "core": 0.4
     },
     {
       "name": "hills",
       "file": "assets/hills.png",
-      "size": [
-        1890,
-        320
-      ],
+      "size": [1890, 320],
       "prompt": "A long row of rounded dark blue hills, left and right edges match so it repeats. No people, no animals, no lantern strings.",
       "tile": true
     },
     {
       "name": "town",
       "file": "assets/town.png",
-      "size": [
-        2160,
-        360
-      ],
+      "size": [2160, 360],
       "prompt": "Silhouettes of old Japanese town roofs with a few small warm windows, edges match so it repeats. No people, no animals, no lantern strings.",
       "tile": true
     },
     {
       "name": "cover",
       "file": "cover.png",
-      "size": [
-        1280,
-        720
-      ],
+      "size": [1280, 720],
       "prompt": "The orange fox of the reference image with the red scarf leaping to the right across festival stall roofs, its paper lantern trailing blue foxfire (#6fe7ff), big full moon, strings of lanterns, fireflies, empty calm sky in the upper left for a title. One fox only.",
       "transparent": false,
       "ref": "fox",
@@ -285,30 +210,21 @@
     {
       "name": "ground",
       "file": "assets/ground.png",
-      "size": [
-        768,
-        240
-      ],
+      "size": [768, 240],
       "prompt": "A cross-section of festival ground at night: a lush edge of short moss-green grass (#6f9a5c) with small tufts and a few tiny white flowers on top, below it dark violet-brown earth (#3a2a4a) with half-buried rounded stones, roots and small clay shards lit softly from above, becoming darker downwards until the lowest quarter is plain dark violet (#1f1734). The upper edge of the earth is level from end to end. No people, no animals, no buildings, no sky.",
       "tile": true
     },
     {
       "name": "awning_red",
       "file": "assets/awning_red.png",
-      "size": [
-        144,
-        46
-      ],
+      "size": [192, 34],
       "prompt": "A straight festival awning seen from the front: a flat wooden rail along the whole top edge, below it a strip of thick woven cloth in broad stripes of vermilion red (#d9463f) and cream with a scalloped lower hem, soft folds and stitching, one row of small brass nails. It reaches from the left edge to the right edge. Only this object, no people, no scenery.",
       "fill": true
     },
     {
       "name": "awning_blue",
       "file": "assets/awning_blue.png",
-      "size": [
-        144,
-        46
-      ],
+      "size": [192, 34],
       "prompt": "A straight festival awning seen from the front: a flat wooden rail along the whole top edge, below it a strip of thick woven cloth in broad stripes of indigo blue (#3574ad) and cream with a scalloped lower hem, soft folds and stitching, one row of small brass nails. It reaches from the left edge to the right edge. Only this object, no people, no scenery.",
       "fill": true,
       "ref": "awning_red",
@@ -317,10 +233,7 @@
     {
       "name": "awning_orange",
       "file": "assets/awning_orange.png",
-      "size": [
-        144,
-        46
-      ],
+      "size": [192, 34],
       "prompt": "A straight festival awning seen from the front: a flat wooden rail along the whole top edge, below it a strip of thick woven cloth in broad stripes of warm orange (#df8a2f) and cream with a scalloped lower hem, soft folds and stitching, one row of small brass nails. It reaches from the left edge to the right edge. Only this object, no people, no scenery.",
       "fill": true,
       "ref": "awning_red",
@@ -329,10 +242,7 @@
     {
       "name": "awning_green",
       "file": "assets/awning_green.png",
-      "size": [
-        144,
-        46
-      ],
+      "size": [192, 34],
       "prompt": "A straight festival awning seen from the front: a flat wooden rail along the whole top edge, below it a strip of thick woven cloth in broad stripes of leaf green (#4c9460) and cream with a scalloped lower hem, soft folds and stitching, one row of small brass nails. It reaches from the left edge to the right edge. Only this object, no people, no scenery.",
       "fill": true,
       "ref": "awning_red",
@@ -341,20 +251,14 @@
     {
       "name": "post",
       "file": "assets/post.png",
-      "size": [
-        16,
-        200
-      ],
+      "size": [16, 200],
       "prompt": "One tall slender round wooden post, weathered dark brown with visible grain, a rope of straw tied round it near the top. Only this object, no people, no scenery.",
       "thin": true
     },
     {
       "name": "torii_on",
       "file": "assets/torii_on.png",
-      "size": [
-        250,
-        205
-      ],
+      "size": [250, 205],
       "prompt": "A vermilion torii gate with a large paper lantern hanging in the middle; the lantern now glows brightly from inside in warm yellow, the beams next to it catch its light. Only this object, no people, no scenery.",
       "ref": "torii",
       "refUse": "same",
@@ -363,149 +267,104 @@
     {
       "name": "tuft",
       "file": "assets/tuft.png",
-      "size": [
-        44,
-        26
-      ],
+      "size": [44, 26],
       "prompt": "A small tuft of moss-green grass blades with two tiny white flowers, growing upwards from the bottom edge. Only this object, no people, no scenery.",
       "align": "bottom"
     },
     {
       "name": "hydrangea",
       "file": "assets/hydrangea.png",
-      "size": [
-        64,
-        48
-      ],
+      "size": [64, 48],
       "prompt": "A low round hydrangea bush with blue-violet flower balls and broad dark leaves, growing upwards from the bottom edge. Only this object, no people, no scenery.",
       "align": "bottom"
     },
     {
       "name": "rocks",
       "file": "assets/rocks.png",
-      "size": [
-        64,
-        32
-      ],
+      "size": [64, 32],
       "prompt": "Two rounded mossy garden stones side by side, one large and one small, resting on the bottom edge. Only this object, no people, no scenery.",
       "align": "bottom"
     },
     {
       "name": "reeds",
       "file": "assets/reeds.png",
-      "size": [
-        300,
-        170
-      ],
+      "size": [300, 170],
       "prompt": "A wide clump of tall pampas grass with feathery plumes, all in very dark indigo (#120f2e) with a thin warm rim of light on the plumes, growing upwards from the bottom edge. Only this object, no people, no scenery.",
       "align": "bottom"
     },
     {
       "name": "sign",
       "file": "assets/sign.png",
-      "size": [
-        240,
-        66
-      ],
+      "size": [240, 66],
       "prompt": "A wide low wooden notice board of dark brown planks with visible grain, a thin brass rim, a small brass nail in every corner and a short twisted straw rope loop at both upper corners. Straight front view, flat to the viewer, perfectly symmetrical, corners and edges ornamented but the whole middle plain and empty, so that it can be stretched. Only this object, no people, no scenery.",
-      "fill": true
+      "skin": [26, 18, 26, 18]
     },
     {
       "name": "ui_panel",
       "file": "assets/ui_panel.png",
-      "size": [
-        300,
-        200
-      ],
+      "size": [300, 200],
       "prompt": "A framed panel: a border of black lacquered wood with a thin gold inlay line and small gold cloud ornaments in the four corners, around a middle of dark indigo (#1d1840) handmade paper with faint fibres. Straight front view, flat to the viewer, perfectly symmetrical, corners and edges ornamented but the whole middle plain and empty, so that it can be stretched. Only this object, no people, no scenery.",
-      "fill": true
+      "skin": [54, 34, 54, 34]
     },
     {
       "name": "ui_btn_main",
       "file": "assets/ui_btn_main.png",
-      "size": [
-        220,
-        68
-      ],
+      "size": [220, 68],
       "prompt": "A wide game button like a polished block of vermilion lacquer (#d9343f), rounded corners, thin gold rim, soft highlight along the upper edge, darker lower edge that gives it thickness. Straight front view, flat to the viewer, perfectly symmetrical, corners and edges ornamented but the whole middle plain and empty, so that it can be stretched. Only this object, no people, no scenery.",
-      "fill": true
+      "skin": [30, 24, 30, 24]
     },
     {
       "name": "ui_btn_side",
       "file": "assets/ui_btn_side.png",
-      "size": [
-        220,
-        68
-      ],
+      "size": [220, 68],
       "prompt": "A wide game button like a polished block of deep indigo lacquer (#33307a), rounded corners, thin brass rim, soft highlight along the upper edge, darker lower edge that gives it thickness. Straight front view, flat to the viewer, perfectly symmetrical, corners and edges ornamented but the whole middle plain and empty, so that it can be stretched. Only this object, no people, no scenery.",
-      "fill": true,
       "ref": "ui_btn_main",
-      "refUse": "same"
+      "refUse": "same",
+      "skin": [30, 24, 30, 24]
     },
     {
       "name": "ui_plate",
       "file": "assets/ui_plate.png",
-      "size": [
-        200,
-        48
-      ],
+      "size": [200, 48],
       "prompt": "A low plate of black lacquered wood with fully round ends and a thin gold rim, soft highlight along the upper edge. Straight front view, flat to the viewer, perfectly symmetrical, corners and edges ornamented but the whole middle plain and empty, so that it can be stretched. Only this object, no people, no scenery.",
-      "fill": true
+      "skin": [24, 20, 24, 20]
     },
     {
       "name": "ui_round",
       "file": "assets/ui_round.png",
-      "size": [
-        56,
-        56
-      ],
+      "size": [56, 56],
       "prompt": "A round button of black lacquered wood with a thin gold rim and a soft highlight at the top, plain empty middle, seen exactly from the front. Only this object, no people, no scenery.",
       "fill": true
     },
     {
       "name": "ui_bar",
       "file": "assets/ui_bar.png",
-      "size": [
-        220,
-        30
-      ],
+      "size": [220, 30],
       "prompt": "A long thin empty tube-shaped frame of gold and black lacquer with fully round ends, a dark empty groove along its whole middle. Straight front view, flat to the viewer, perfectly symmetrical, corners and edges ornamented but the whole middle plain and empty, so that it can be stretched. Only this object, no people, no scenery.",
-      "fill": true
+      "skin": [16, 12, 16, 12]
     },
     {
       "name": "ic_lantern",
       "file": "assets/ic_lantern.png",
-      "size": [
-        36,
-        46
-      ],
+      "size": [36, 46],
       "prompt": "One small round paper lantern, glowing warm yellow, red caps at top and bottom, a red tassel below. Only this object, no people, no scenery."
     },
     {
       "name": "ic_lock",
       "file": "assets/ic_lock.png",
-      "size": [
-        36,
-        42
-      ],
+      "size": [36, 42],
       "prompt": "One small old brass padlock with a keyhole, closed, seen from the front. Only this object, no people, no scenery."
     },
     {
       "name": "fx_flame",
       "file": "assets/fx_flame.png",
-      "size": [
-        48,
-        64
-      ],
+      "size": [48, 64],
       "prompt": "One single slender flame shaped like a fox tail, white at its core, pale cyan (#9ff0ff) around it, blue (#3aa8ff) at its curling tip, pointing upwards. Only this object, no people, no scenery."
     },
     {
       "name": "fx_petal",
       "file": "assets/fx_petal.png",
-      "size": [
-        24,
-        20
-      ],
+      "size": [24, 20],
       "prompt": "One single pale pink cherry petal, slightly curled. Only this object, no people, no scenery."
     }
   ]
