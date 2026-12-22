@@ -2,6 +2,7 @@
 //
 // A side-scrolling run-and-gun: run, jump, lie down, aim in eight directions, pick up seed weapons,
 // beat the machine at the end of each stage. Being hit costs a heart and one level of the weapon.
+import { fx, type ParticleDef } from '../../../engine/api/fx';
 import { defineGame, type Actor, type Ctx, type ShapeDef, type SheetDef } from '../../../engine/api/core';
 import { platformer } from '../../../engine/api/platformer';
 
@@ -215,7 +216,12 @@ function label(ctx: Ctx, x: number, y: number, text: string, size: number, color
 // Everything has a look made of shapes. Naming a picture in READY switches that one thing to
 // its file in assets/; the others keep their shapes. art.md lists size and content of each file.
 
-const READY: string[] = [];
+const READY: string[] = [
+  'hero', 'roller', 'walker', 'drone', 'gun', 'turret', 'pod', 'boss1', 'boss1_saw', 'boss2',
+  'boss2_pod', 'seed_pollen', 'seed_walnut', 'seed_vine', 'heart', 'plant', 'pot', 'pipe', 'flag_off', 'flag_on',
+  'sky1', 'sky2', 'far1', 'far2', 'near1', 'near2',
+  'shot_pea', 'shot_pollen', 'shot_walnut', 'shot_vine', 'shot_enemy', 'shot_drop',
+];
 
 /** Display size of every picture (of one frame for a sheet). The files may be larger, for sharp screens. */
 const SIZE: Record<string, [number, number]> = {
@@ -224,6 +230,7 @@ const SIZE: Record<string, [number, number]> = {
   seed_pollen: [44, 44], seed_walnut: [44, 44], seed_vine: [44, 44], heart: [40, 40],
   plant: [120, 190], pot: [64, 72], pipe: [72, 200], flag_off: [48, 100], flag_on: [48, 100],
   sky1: [1000, 580], sky2: [1000, 580], far1: [1560, 420], far2: [1600, 420], near1: [1710, 330], near2: [1820, 330],
+  shot_pea: [28, 28], shot_pollen: [28, 28], shot_walnut: [32, 32], shot_vine: [76, 26], shot_enemy: [36, 36], shot_drop: [34, 34],
 };
 
 /** Sheet files are drawn this many times larger than they show. */
@@ -316,53 +323,33 @@ function loadProgress(ctx: Ctx): Progress {
   return { cleared: 0, best: STAGES.map(() => 0), medals: STAGES.map(() => '') };
 }
 
-// ───────── Particles ─────────
-// Reused actors: creating and destroying a node per spark would cost more than the spark is worth.
+// ───────── Effects ─────────
 
-interface Bit { a: Actor; size: number; vx: number; vy: number; g: number; life: number; max: number; grow: number }
-
-class Sparks {
-  private pools: Record<string, Bit[]> = {};
-  constructor(private ctx: Ctx, private layer: number) {}
-
-  /** `grow` 0 makes the bit shrink to nothing; above 0 it swells by that factor instead. */
-  emit(color: string, x: number, y: number, vx: number, vy: number, life: number, size: number, g = 0, grow = 0): void {
-    const pool = this.pools[color] ?? (this.pools[color] = []);
-    let bit = pool.find((b) => b.life <= 0);
-    if (!bit) {
-      if (pool.length >= 44) return;
-      bit = { a: put(this.ctx, x, y, this.layer, circle(10, color)), size: 1, vx, vy, g, life, max: life, grow };
-      pool.push(bit);
-    }
-    Object.assign(bit, { size: size / 10, vx, vy, g, life, max: life, grow });
-    bit.a.x = x;
-    bit.a.y = y;
-    bit.a.scaleX = bit.a.scaleY = bit.size;
-    bit.a.visible = true;
-  }
-
-  burst(color: string, x: number, y: number, n: number, speed: number, size: number, g = 900, from = 0, to = 360): void {
-    const r = this.ctx.random;
-    for (let i = 0; i < n; i++) {
-      const a = (r.range(from, to) * Math.PI) / 180, s = speed * r.range(0.35, 1);
-      this.emit(color, x, y, Math.cos(a) * s, Math.sin(a) * s, r.range(0.3, 0.7), size * r.range(0.6, 1.2), g);
-    }
-  }
-
-  step(dt: number): void {
-    for (const color of Object.keys(this.pools)) for (const b of this.pools[color]) {
-      if (b.life <= 0) continue;
-      b.life -= dt;
-      if (b.life <= 0) { b.a.visible = false; continue; }
-      b.vy -= b.g * dt;
-      b.a.x += b.vx * dt;
-      b.a.y += b.vy * dt;
-      const k = b.life / b.max, size = b.size * (b.grow ? 1 + (1 - k) * b.grow : k);
-      b.a.scaleX = b.a.scaleY = size;
-      b.a.alpha = Math.min(1, k * 1.6);
-    }
-  }
-}
+/** The effects of this game, on top of the engine's ready-made ones. */
+const EFFECT = {
+  /** A machine bursting: flash and fire, then scraps of rust and steel falling, smoke last. */
+  wreck: [
+    { look: 'soft', count: 1, life: 0.18, size: [70, 130], color: '#ffffff', alpha: [0.95, 0] },
+    { look: 'soft', count: [12, 15], life: [0.3, 0.6], speed: [50, 230], drag: 3, area: 12, size: [48, 8], color: ['#fff3b0', '#ffc23a', '#ff7a2e', '#b8391e'], alpha: [1, 0.9, 0] },
+    { look: 'shard', count: [7, 9], life: [0.6, 1], speed: [180, 430], angle: 90, spread: 220, gravity: 900, size: [17, 12], color: ['#cf5a2e', '#8d3a22', '#a9b9c2', '#5b6b78'], pickColor: true, alpha: [1, 1, 0], spin: [200, 600] },
+    { look: 'smoke', count: [4, 6], life: [0.7, 1.2], speed: [20, 80], drag: 1.5, gravity: -60, area: 16, size: [36, 96], color: ['#7b6f6a', '#4f4a4c'], alpha: [0, 0.5, 0.3, 0], spin: [10, 40], delay: 0.06 },
+  ],
+  /** A seed striking metal. */
+  strike: [
+    { look: 'soft', count: 1, life: 0.1, size: [26, 40], color: '#ffffff', alpha: [0.9, 0] },
+    { look: 'spark', count: [3, 5], life: [0.12, 0.26], speed: [140, 340], drag: 3, size: [28, 8], color: ['#fff6c8', '#ffc23a'], face: 'flight' },
+  ],
+  muzzle: { look: 'soft', count: 1, life: 0.09, size: [34, 14], sizeVary: 0.2, color: '#ffffff', alpha: [0.9, 0] },
+  /** Leaves and petals for good moments. */
+  bloom: [
+    { look: 'soft', count: 1, life: 0.35, size: [50, 150], color: '#fff3b0', alpha: [0.6, 0] },
+    { look: 'leaf', count: [14, 18], life: [0.9, 1.6], speed: [120, 330], angle: 90, spread: 220, drag: 1.8, gravity: 220, size: [22, 16], color: ['#ff9ec4', '#ff5f9a', '#8ed04e', '#ffe066'], pickColor: true, alpha: [1, 1, 0], spin: [80, 260] },
+  ],
+  splat: { look: 'drop', count: [4, 6], life: [0.2, 0.4], speed: [80, 220], angle: 90, spread: 140, gravity: 700, size: [12, 5], color: '#8ed04e', face: 'flight' },
+  steam: { look: 'smoke', count: 1, life: [0.45, 0.75], speed: [60, 170], angle: 90, spread: 50, drag: 1, area: 10, size: [24, 62], color: '#f2f7f4', alpha: [0, 0.55, 0.3, 0], spin: [10, 50] },
+  exhaust: { look: 'smoke', count: 1, life: [0.5, 0.9], speed: [20, 80], angle: 90, spread: 70, drag: 1, size: [22, 64], color: ['#8a7f7a', '#57504f'], alpha: [0, 0.5, 0], spin: [10, 50] },
+  spray: { look: 'drop', count: [2, 3], life: [0.3, 0.6], speed: [120, 290], angle: 90, spread: 150, gravity: 900, size: [15, 7], color: ['#e8f8ff', '#7cc8f0'], face: 'flight' },
+} satisfies Record<string, ParticleDef | ParticleDef[]>;
 
 // ───────── The gardener ─────────
 
@@ -653,7 +640,7 @@ function enterTitle(ctx: Ctx, raw?: unknown): void {
 // ───────── Result ─────────
 
 function enterResult(ctx: Ctx, raw?: unknown): void {
-  const r = raw as ResultData, lang = langOf(ctx), sky = backdrop(ctx, r.stage), sparks = new Sparks(ctx, 24), hero = new Hero(ctx);
+  const r = raw as ResultData, lang = langOf(ctx), sky = backdrop(ctx, r.stage), sparks = fx(ctx, { layer: 24 }), hero = new Hero(ctx);
   const last = r.stage === STAGES.length - 1, progress = loadProgress(ctx), medal = r.won ? medalOf(r) : '';
   const bonus = r.won ? r.hearts * 300 + Math.max(0, Math.round((STAGES[r.stage].par - r.time) * 20)) : 0;
   const total = r.score + bonus, newBest = r.won && total > progress.best[r.stage];
@@ -722,10 +709,9 @@ function enterResult(ctx: Ctx, raw?: unknown): void {
     update(_self: Actor, dt: number) {
       t += dt;
       count.setText(String(Math.round(total * clamp((t - 0.2) / 0.9, 0, 1))));
-      if (r.won && ctx.random.chance(dt * 3)) sparks.burst(ctx.random.pick([PAL.flower, PAL.gold, PAL.leaf, PAL.white]), ctx.random.range(-440, 440), ctx.random.range(-60, 230), 14, 220, 8, 220);
+      if (r.won && ctx.random.chance(dt * 3)) sparks.burst(EFFECT.bloom, ctx.random.range(-440, 440), ctx.random.range(-60, 230));
       if (r.won) { const beat = (t * 1.2) % 1; p.foot = -212 + (beat < 0.5 ? Math.sin(beat * 2 * Math.PI) * 34 : 0); p.grounded = beat >= 0.5; }
       hero.step(p, dt);
-      sparks.step(dt);
       sky(dt);
       menu.step(dt);
     },
@@ -788,7 +774,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   const data = (raw as PlayData | undefined) ?? { stage: 0 };
   const stage = STAGES[data.stage], th = THEMES[data.stage], lang = langOf(ctx), map = layout(stage), r = ctx.random;
   const pf = platformer(ctx, { gravity: { x: 0, y: -GRAVITY } });
-  const sky = backdrop(ctx, data.stage), sparks = new Sparks(ctx, 24);
+  const sky = backdrop(ctx, data.stage), sparks = fx(ctx, { layer: 24 });
   const startX = data.from ?? map.things.find((k) => k.kind === '@')!.x;
   const song = data.stage ? 'boiler' : 'garden';
   ctx.platform.event('level_start', { level: data.stage + 1, from: data.from === undefined ? 'start' : 'flag' });
@@ -987,10 +973,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   };
   const boom = (x: number, y: number, size = 1): void => {
     ctx.audio.play(size > 1.4 ? 'bigboom' : 'boom', { volume: 0.7 });
-    sparks.burst(PAL.accent, x, y, Math.round(9 * size), 260 * size, 12, 200);
-    sparks.burst(PAL.gold, x, y, Math.round(6 * size), 190 * size, 9, 100);
-    sparks.burst(PAL.steelDark, x, y, Math.round(6 * size), 330 * size, 7, 1100);
-    for (let i = 0; i < 3; i++) sparks.emit('#5d6b66', x + r.range(-14, 14) * size, y, r.range(-30, 30), r.range(20, 70), 0.8, 14 * size, 0, 0.8);
+    sparks.burst(EFFECT.wreck, x, y, { scale: 0.6 + 0.4 * size });
   };
   const setMode = (m: typeof mode): void => { mode = m; modeTime = 0; };
 
@@ -1001,8 +984,8 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     invuln = SAFE_TIME;
     if (level > 1) level = 1; else weapon = 0;
     ctx.audio.play('hurt');
-    ctx.camera.shake(8, 0.22);
-    sparks.burst(PAL.heart, body.x, body.y, 12, 280, 7);
+    ctx.camera.shake(4, 0.15);
+    sparks.burst('hit', body.x, body.y, { color: ['#ffffff', '#ff9ab0', PAL.heart], glow: false });
     if (!falling) {
       stun = 0.24;
       body.vx = body.x < fromX ? -230 : 230;
@@ -1014,14 +997,9 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   };
 
   // ── Shots ──
-  const SHAPES: Record<string, ShapeDef[]> = {
-    pea: [circle(8, PAL.leafDark), circle(5.5, PAL.pea)], pollen: [circle(7, PAL.accent), circle(5, PAL.fan)],
-    walnut: [circle(12, PAL.boot), circle(8, PAL.nut)], vine: [rect(58, 12, PAL.gunDark, 6), rect(52, 6, PAL.beam, 3)],
-    enemy: [circle(9, PAL.shot), circle(4.5, PAL.shotCore)], drop: [circle(9, '#1f6fd0'), circle(5, '#9fe0ff')],
-  };
   const fire = (kind: string, x: number, y: number, angle: number, speed: number, more: Partial<Shot> = {}): void => {
     const pool = idle[kind] ?? (idle[kind] = []), a = (angle * Math.PI) / 180, mine = kind !== 'enemy' && kind !== 'drop';
-    const s: Shot = pool.pop() ?? { parts: SHAPES[kind].map((shape, i) => put(ctx, x, y, (mine ? 11 : 12) + i * 0.1, shape, 0, i ? [] : [mine ? 'seed' : 'shot'])), kind } as unknown as Shot;
+    const s: Shot = pool.pop() ?? { parts: [picture(ctx, 'shot_' + kind, x, y, mine ? 11 : 12, [mine ? 'seed' : 'shot'])], kind } as unknown as Shot;
     Object.assign(s, { x, y, vx: Math.cos(a) * speed, vy: Math.sin(a) * speed, g: 0, life: 2.6, r: 7, dmg: 1, bounces: 0, pierce: false, done: new Set(), mine }, more);
     for (const q of s.parts) { q.visible = true; q.angle = kind === 'vine' ? angle : 0; q.x = x; q.y = y; }
     shots.push(s);
@@ -1039,14 +1017,14 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     if (weapon === 3) { reload = up ? 0.2 : 0.28; fire('vine', m.x, m.y, ang, 1080, { dmg: 2, pierce: true, r: 9, life: 0.9 }); }
     hero.recoil();
     ctx.audio.play(['pea', 'pollen', 'walnut', 'vine'][weapon], { volume: 0.35 });
-    sparks.emit(SEED_COLORS[weapon], m.x, m.y, 0, 0, 0.09, 13);
+    sparks.burst(EFFECT.muzzle, m.x, m.y);
   };
 
   const giveUp = (f: Foe): void => { f.dead = true; f.look.kill(); f.barrel?.kill(); };
   const damage = (f: Foe, dmg: number, x: number, y: number): void => {
     f.hp -= dmg;
     f.flash = 0.07;
-    sparks.burst(PAL.gold, x, y, 3, 170, 5, 500);
+    sparks.burst(EFFECT.strike, x, y);
     if (f.hp > 0) { ctx.audio.play('clank', { volume: 0.35 }); return; }
     const cy = FOES[f.kind].air ? f.y : f.y + FOES[f.kind].h / 2;
     giveUp(f);
@@ -1121,7 +1099,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   };
   const hitBoss = (w: Weak, dmg: number, x: number, y: number): void => {
     boss.flash = 0.06;
-    sparks.burst(w.soak >= 1 ? PAL.gold : PAL.steelLight, x, y, 3, 180, 6, 500);
+    sparks.burst(EFFECT.strike, x, y, w.soak >= 1 ? {} : { color: PAL.steelLight });
     ctx.audio.play('clank', { volume: w.soak >= 1 ? 0.5 : 0.25 });
     if (w.pod !== undefined) {
       boss.pods[w.pod] -= dmg;
@@ -1193,8 +1171,8 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       if (boss.actTime < 1) { boss.vx = 0; return; }
       if (boss.count === 0) { boss.count = 1; boss.vx = boss.dir * 540; ctx.audio.play('saw'); }
       boss.x += boss.vx * dt;
-      sparks.emit('#5d6b66', boss.x - boss.dir * 100, boss.y + 8, -boss.dir * 60, r.range(20, 90), 0.5, 12, 0, 0.6);
-      if (boss.x < arena + 130 || boss.x > arena + W - 130) { boss.x = clamp(boss.x, arena + 130, arena + W - 130); boss.vx = 0; ctx.camera.shake(12, 0.35); ctx.audio.play('boom'); rest(1.5); }
+      if (r.chance(dt * 26)) sparks.burst(EFFECT.exhaust, boss.x - boss.dir * 100, boss.y + 12);
+      if (boss.x < arena + 130 || boss.x > arena + W - 130) { boss.x = clamp(boss.x, arena + 130, arena + W - 130); boss.vx = 0; ctx.camera.shake(6, 0.25); sparks.burst('dust', boss.x + boss.dir * 110, boss.y + 10, { scale: 2 }); ctx.audio.play('boom'); rest(1.5); }
     }
   };
 
@@ -1231,12 +1209,12 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     } else if (boss.act === 'beam') {
       const [aim, wide, core] = boss.beam, on = boss.actTime > 1.1 && boss.actTime < 2.1;
       if (boss.actTime < 0.75) boss.x += clamp(body.x - boss.x, -330 * dt, 330 * dt);
-      if (!wide.visible && on) { ctx.audio.play('steam'); ctx.camera.shake(6, 0.8); }
+      if (!wide.visible && on) { ctx.audio.play('steam'); }
       aim.visible = boss.actTime < 1.1 && Math.floor(boss.actTime * 14) % 2 === 0;
       wide.visible = core.visible = on;
       for (const a of boss.beam) { a.x = boss.x; a.y = boss.y - 50 - 350; }
       wide.scaleX = 1 + Math.sin(boss.t * 50) * 0.08;
-      if (on) { if (Math.abs(body.x - boss.x) < 42) hurt(boss.x); sparks.burst('#9fe0ff', boss.x + r.range(-30, 30), arenaY + 4, 2, 260, 7, 900, 20, 160); }
+      if (on) { if (Math.abs(body.x - boss.x) < 42) hurt(boss.x); if (r.chance(dt * 40)) sparks.burst(EFFECT.spray, boss.x + r.range(-30, 30), arenaY + 6); }
       if (boss.actTime > 2.2) { for (const a of boss.beam) a.visible = false; rest(1); }
     } else if (boss.act === 'drones') {
       for (const s of [-1, 1]) { const f = addFoe('drone', arenaMid() + s * (W / 2 + 40), arenaY + 190, true); f.dir = -s; }
@@ -1262,7 +1240,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       if (boss.end < 2 && r.chance(dt * 11)) boom(boss.x + r.range(-100, 100), boss.y + (data.stage ? r.range(-40, 40) : r.range(10, 120)), 1.2);
       if (boss.end >= 2 && boss.look) {
         for (let i = 0; i < 4; i++) boom(boss.x + (i - 1.5) * 55, boss.y + 40, 2);
-        ctx.camera.shake(16, 0.6);
+        ctx.camera.shake(8, 0.4);
         boss.look.kill();
         boss.look = null;
         for (const [i, p] of boss.podLooks.entries()) if (boss.pods[i] > 0) p.kill();
@@ -1288,7 +1266,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       if (s.x < arena + 34 || s.x > arena + W - 34) { s.vx = -s.vx; s.x = clamp(s.x, arena + 34, arena + W - 34); }
       s.look.place(s.x, boss.y + 30, 1, -Math.sign(s.vx) * s.t * 720);
       if (Math.abs(body.x - s.x) < 38 && pose.foot < boss.y + 54) hurt(s.x);
-      if (r.chance(dt * 30)) sparks.burst(PAL.gold, s.x, boss.y + 4, 1, 260, 5, 700, 30, 150);
+      if (r.chance(dt * 30)) sparks.burst('sparks', s.x, boss.y + 4, { amount: 0.15, scale: 0.7 });
       if (s.t > 0.5 && Math.sign(s.vx) !== boss.dir && Math.abs(s.x - boss.x) < 120) { s.look.kill(); boss.saw = null; }
     }
     if (data.stage === 0 && Math.abs(body.x - boss.x) < 98 && pose.foot < boss.y + 98) hurt(boss.x);
@@ -1447,7 +1425,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       const ground = groundAt(s.x);
       if (s.y < ground) {
         if (s.bounces > 0 && s.y > ground - 40) { s.bounces--; s.y = ground + 2; s.vy = Math.abs(s.vy) * 0.72; ctx.audio.play('land', { volume: 0.25 }); }
-        else { s.life = 0; sparks.burst(s.mine ? PAL.leaf : PAL.shot, s.x, s.y, 3, 120, 5, 400); }
+        else { s.life = 0; sparks.burst(EFFECT.splat, s.x, s.y, s.mine ? {} : { color: PAL.shot }); }
       }
       if (Math.abs(s.x - ctx.camera.x) > W / 2 + 40 || Math.abs(s.y - ctx.camera.y) > H / 2 + 60) s.life = 0;
       if (s.life > 0 && s.mine) {
@@ -1493,7 +1471,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
         weapon = p.kind;
         ctx.audio.play('pickup');
         say(p.x, p.y + 34, WEAPON_NAMES[weapon][lang] + (level > 1 ? ' +' : ''), PAL.text, 26);
-        sparks.burst(SEED_COLORS[weapon], p.x, p.y, 14, 260, 8, 300);
+        sparks.burst('pickup', p.x, p.y, { scale: 1.2, color: ['#ffffff', SEED_COLORS[weapon]], glow: false });
       }
       showHud();
     }
@@ -1504,8 +1482,8 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       if (on && !j.on && near) ctx.audio.play('steam', { volume: 0.3 });
       j.on = on;
       j.column.visible = on && near;
-      if (on && near) { j.column.scaleX = 0.8 + 0.2 * Math.sin(j.t * 40); if (r.chance(dt * 26)) sparks.emit(PAL.steam, j.x, j.y + r.range(20, 130), r.range(-50, 50), r.range(60, 160), 0.5, 11, 0, 0.9); }
-      if (!on && beat > 1.05 && near && r.chance(dt * 16)) sparks.emit(PAL.steam, j.x, j.y + 14, r.range(-16, 16), r.range(50, 100), 0.4, 6, 0, 0.6);
+      if (on && near) { j.column.scaleX = 0.8 + 0.2 * Math.sin(j.t * 40); if (r.chance(dt * 26)) sparks.burst(EFFECT.steam, j.x, j.y + r.range(20, 130)); }
+      if (!on && beat > 1.05 && near && r.chance(dt * 16)) sparks.burst(EFFECT.steam, j.x, j.y + 14, { scale: 0.45 });
       if (on && mode === 'play' && touches(j.x, j.y + 70, 24, 128)) hurt(j.x);
     }
     for (const c of flags) {
@@ -1517,7 +1495,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       hearts = HEARTS;
       ctx.audio.play('flag');
       say(c.x, c.y + 120, TEXT.flag[lang], PAL.text, 22);
-      sparks.burst(PAL.flower, c.x, c.y + 90, 18, 260, 8, 300);
+      sparks.burst(EFFECT.bloom, c.x, c.y + 90);
       showHud();
     }
   };
@@ -1582,7 +1560,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       if (!boss.on && body.x > arena + 170) { startBoss(); act('enter'); }
 
       const grounded = mover.grounded && body.vy <= 0;
-      if (grounded && !wasGrounded) { hero.sx = 1.15; hero.sy = 0.85; ctx.audio.play('land', { volume: 0.35 }); sparks.burst(PAL.dim, body.x, body.y - BODY_H / 2 + 3, 4, 110, 6, 200, 20, 160); }
+      if (grounded && !wasGrounded) { hero.sx = 1.15; hero.sy = 0.85; ctx.audio.play('land', { volume: 0.35 }); sparks.burst('dust', body.x, body.y - BODY_H / 2 + 3, { scale: 0.7, amount: 0.7 }); }
       wasGrounded = grounded;
       Object.assign(pose, { x: body.x, foot: body.y - BODY_H / 2, vx: body.vx, vy: body.vy, grounded, hurt: stun > 0 });
       if (mode === 'dead') { pose.lying = true; pose.hurt = false; body.vx = 0; }
@@ -1596,7 +1574,6 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       bossStep(dt);
       moveShots(dt);
       touchThings(dt);
-      sparks.step(dt);
       moveCamera(dt);
       showSigns(dt);
       sky(dt);
