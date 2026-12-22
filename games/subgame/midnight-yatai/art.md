@@ -62,3 +62,22 @@
 - 图片没问题，但不用：`ember`。炭火圈会被食材挡住，几乎看不见，改用程序画的亮橙色圆盘。
 - 内容不对、要重画：`skewer-row` `skewer-col` `ice1` `ice2` `crate1` `crate2` `guest0` `happy0` `guest3` `happy3`。
 - 0 号和 3 号客人没有图片时，由 4 号和 2 号代替（`main.ts` 的 `STAND_IN`）；重画好以后，在 `IMAGES` 里加上，再把 `STAND_IN` 清空。
+
+## 第四批：界面、背景、菜、粒子（打磨）
+
+画风见 `style.md`。这一批的画风写在每条提示词里，不用上面那段共同画风。完整提示词在 `../art-tool/manifests/midnight-yatai.json`。
+
+| 名字 | 是什么 | 显示尺寸 |
+| --- | --- | --- |
+| `bg-street` | 夜巷背景，三个画面共用 | 760×1400 |
+| `stall-back`、`awning`、`counter` | 摊子的后墙、遮阳棚、柜台 | 760×320、780×130、780×64 |
+| `title-stall` | 标题画面的整辆摊车 | 700×600 |
+| `frame`、`cell`、`pick` | 棋盘托盘（九宫格）、格子、选中框 | 240×240、92×92、104×104 |
+| `lantern`、`lantern-off` | 亮的和灭的灯笼 | 120×150 |
+| `order`、`dish-plate` | 订单纸、食材下面的碟子 | 352×226、92×92 |
+| `panel`、`sign` | 面板（九宫格）、标题招牌（九宫格） | 360×360、460×112 |
+| `btn-red`、`btn-gold`、`btn-indigo`、`btn-green`、`btn-pause` | 按钮（前四个九宫格） | 270×92、76×76 |
+| `star`、`star-off`、`hand` | 星星、没得到的星星、教学的手 | 120×120、100×120 |
+| `stick-row`、`stick-col` | 串（粗一些，代替 skewer-row/col） | 104×104 |
+| `dish0`～`dish9` | 十道做好的菜 | 170×130 |
+| `p-ice`、`p-wood`、`p-steam`、`p-petal` | 粒子：冰碴、木屑、蒸汽、花瓣 | 44、44、96、40 |

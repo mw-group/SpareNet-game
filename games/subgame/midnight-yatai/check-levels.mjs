@@ -9,7 +9,7 @@
 import { registerHooks } from 'node:module';
 
 registerHooks({
-  resolve: (name, context, next) => next(/engine\/api\/\w+$/.test(name) ? name + '.ts' : name, context),
+  resolve: (name, context, next) => next(/^\.\.?\/(.*\/)?\w+$/.test(name) ? name + '.ts' : name, context),
 });
 const { ICE, KINDS, LEVELS, Night } = await import('./main.ts');
 

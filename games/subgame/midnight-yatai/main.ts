@@ -1,10 +1,13 @@
 // Midnight Yatai: a match-3 about a late-night food stall.
 //
 // The file has three parts: the rules (no drawing, also used by check-levels.mjs), the
-// look of everything, and the scenes. Pictures replace the shapes one by one: a name
-// listed in IMAGES is drawn from its file, every other name from shapes.
+// look of everything, and the scenes. Everything is a picture (see art.md and style.md);
+// particles are described in effects.ts.
 import { defineGame, type Actor, type Ctx } from '../../../engine/api/core';
+import { fx, type Emitter, type Fx } from '../../../engine/api/fx';
 import { grid, type Cell } from '../../../engine/api/grid';
+import { skin, type Skin } from '../../../engine/api/skin';
+import * as FX from './effects';
 
 // ───────── Rules ─────────
 
@@ -582,21 +585,24 @@ const DISHES: Line[] = [
 
 // ───────── Look ─────────
 
-/** Name → file in assets/. A name that is missing here is drawn from shapes. See art.md. */
-const IMAGES: Record<string, string> = {
-  food0: 'food0.png', food1: 'food1.png', food2: 'food2.png', food3: 'food3.png', food4: 'food4.png', food5: 'food5.png',
-  pot: 'pot.png', ice1: 'ice1.png', ice2: 'ice2.png', crate1: 'crate1.png', crate2: 'crate2.png',
-  guest0: 'guest0.png', guest1: 'guest1.png', guest2: 'guest2.png', guest3: 'guest3.png', guest4: 'guest4.png',
-  happy0: 'happy0.png', happy1: 'happy1.png', happy2: 'happy2.png', happy3: 'happy3.png', happy4: 'happy4.png',
+/** Every picture with its size on screen, as listed in art.md. The files are up to three times larger. */
+const PICTURES: Record<string, [width: number, height: number]> = {
+  pot: [86, 86], ember: [92, 92], ice1: [88, 88], ice2: [90, 90], crate1: [88, 88], crate2: [90, 90], 'stick-row': [124, 124], 'stick-col': [124, 124],
+  'bg-street': [760, 1400], 'stall-back': [760, 320], 'title-stall': [700, 600], awning: [780, 130], counter: [780, 64],
+  frame: [240, 240], cell: [92, 92], pick: [104, 104], lantern: [120, 150], 'lantern-off': [120, 150], order: [352, 226], 'dish-plate': [92, 92],
+  panel: [360, 360], sign: [460, 112], 'btn-red': [270, 92], 'btn-gold': [270, 92], 'btn-indigo': [270, 92], 'btn-green': [270, 92], 'btn-pause': [76, 76],
+  star: [120, 120], 'star-off': [120, 120], hand: [100, 120],
+  'p-ice': [44, 44], 'p-wood': [44, 44], 'p-steam': [128, 128], 'p-petal': [40, 40],
 };
+for (let k = 0; k < KINDS; k++) PICTURES['food' + k] = [80, 80];
+for (let g = 0; g < 5; g++) PICTURES['guest' + g] = PICTURES['happy' + g] = [200, 270];
+for (let d = 0; d < DISHES.length; d++) PICTURES['dish' + d] = [170, 130];
 
-/** Size on screen of every picture, as listed in art.md. The files themselves may be larger. */
-function sizeOf(name: string): { width: number; height: number } {
-  if (name.indexOf('food') === 0) return { width: 80, height: 80 };
-  if (name.indexOf('guest') === 0 || name.indexOf('happy') === 0) return { width: 200, height: 270 };
-  const side = ({ pot: 86, ember: 92, ice1: 88, crate1: 88 } as Record<string, number>)[name] ?? 90;
-  return { width: side, height: side };
-}
+/** How much of each edge stays as it is when a picture is stretched: left, top, right, bottom. */
+const EDGES: Record<string, [number, number, number, number]> = { btn: [46, 44, 46, 44], panel: [58, 58, 58, 58], frame: [60, 60, 60, 60], sign: [70, 50, 70, 50] };
+
+const IMAGES: Record<string, string> = {};
+for (const name of Object.keys(PICTURES)) IMAGES[name] = name + '.png';
 
 const W = 720;
 const H = 1360;
@@ -607,69 +613,18 @@ const GUEST = { x: -252, y: 392 };
 const CARD = { x: 30, y: 404, w: 336, h: 210 };
 const LAMP = { x: 286, y: 402 };
 
-const INK = '#2a1a18';
-const CREAM = '#fff3dc';
-const RED = '#d8432f';
-const GOLD = '#ffc24a';
+const INK = '#3a2016';
+const CREAM = '#fff0d2';
+const RED = '#c8342a';
+const GOLD = '#ffb648';
+const EDGE = '#4a1a12';
 const KIND_COLORS = ['#ff6a52', '#ffc24a', '#f4f1ea', '#7fd067', '#ff9a4d', '#a57bf0'];
 
 /** Draw order. Falling pieces start above the board, so the stall front has to cover them. */
 const L = { back: -20, board: 0, mark: 3, piece: 10, ice: 14, effect: 20, stall: 30, guest: 32, front: 36, card: 40, fly: 60, shade: 100, panel: 104 };
 
-/** One shape: circle [x, y, radius, colour] or box [x, y, width, height, colour, corner radius, angle]. */
-type Part =
-  | ['c', number, number, number, string]
-  | ['r', number, number, number, number, string, number?, number?]
-  | ['i', string];
-
-const FOOD: Part[][] = [
-  [['c', 0, -4, 33, '#e8402f'], ['c', -12, 8, 8, '#ff9a86'], ['r', 0, 27, 34, 9, '#3f9b4b', 4], ['r', 0, 31, 9, 16, '#2f7f3c', 4]],
-  [['r', 0, 0, 74, 60, '#fff6e6', 29], ['c', 5, 1, 20, '#ffb02a'], ['c', -1, 8, 6, '#ffe3a3']],
-  [['r', 0, 2, 64, 62, '#f7f4ee', 22], ['r', 0, -15, 34, 30, '#22342f', 5], ['r', -14, 18, 16, 6, '#ffffff', 3]],
-  [['r', -17, 0, 16, 68, '#3f9b4b', 8, 8], ['r', 17, 0, 16, 68, '#3f9b4b', 8, -8], ['r', 0, 2, 18, 74, '#86d86c', 8], ['r', 0, -18, 52, 13, '#f4e4b4', 5]],
-  [['r', 25, 23, 22, 26, '#e0402c', 7, 42], ['r', -2, -2, 70, 36, '#ff8b3d', 18, 42], ['r', -11, -11, 7, 32, '#ffd9b0', 3, 42], ['r', 5, 4, 7, 32, '#ffd9b0', 3, 42]],
-  [['r', 4, -5, 68, 42, '#7d4fd0', 21, -42], ['r', 8, 1, 30, 8, '#b79af0', 4, -42], ['r', -21, 18, 20, 38, '#3f9b4b', 7, -42]],
-];
-const POT: Part[] = [['r', 0, 0, 84, 16, '#6b6f85', 8], ['c', 0, -4, 33, '#3a3d52'], ['r', 0, 12, 66, 18, '#565a72', 8], ['r', 0, 13, 52, 10, GOLD, 5], ['c', -12, 28, 5, '#ffffffaa'], ['c', 8, 32, 7, '#ffffffaa']];
-const SKEWER_H: Part[] = [['r', 0, 0, 90, 38, '#ffe08a88', 19], ['r', 0, 0, 90, 13, '#5a3018', 6], ['r', 0, 0, 86, 8, '#ffe9b8', 4], ['c', -39, 0, 10, '#ffffff'], ['c', 39, 0, 10, '#ffffff']];
-const SKEWER_V: Part[] = [['r', 0, 0, 38, 90, '#ffe08a88', 19], ['r', 0, 0, 13, 90, '#5a3018', 6], ['r', 0, 0, 8, 86, '#ffe9b8', 4], ['c', 0, -39, 10, '#ffffff'], ['c', 0, 39, 10, '#ffffff']];
-const EMBER: Part[] = [['c', 0, 0, 46, '#ff4a1c'], ['c', 0, 0, 41, '#ffb04a'], ['c', -33, -25, 6, '#ffe3a3'], ['c', 34, -20, 5, '#ffe3a3'], ['c', 22, 34, 5, '#ffe3a3'], ['c', -27, 30, 4, '#ffe3a3']];
-
-const person = (skin: string, cloth: string, before: Part[], hair: Part[], after: Part[]): Part[] => [
-  ...before,
-  ['r', 0, -84, 146, 104, cloth, 34], ['r', 0, -34, 34, 30, skin, 8], ['c', 0, 10, 50, skin],
-  ...hair,
-  ['c', -18, 6, 6, INK], ['c', 18, 6, 6, INK], ['c', -31, -10, 8, '#ff8a7366'], ['c', 31, -10, 8, '#ff8a7366'],
-  ...after,
-];
-const GUESTS: Part[][] = [
-  person('#f6cfa8', '#3c4a73', [], [['r', 0, 48, 96, 34, '#2b2430', 16], ['r', -40, 28, 16, 34, '#2b2430', 7]], [['r', 0, -62, 34, 30, '#ffffff', 6], ['r', 0, -76, 14, 50, RED, 4]]),
-  person('#fbdcc0', '#2f7a78', [['r', 0, 0, 122, 118, '#7a4630', 48]], [['r', 0, 44, 98, 30, '#7a4630', 14]], [['r', 38, 48, 34, 16, '#ff7aa0', 7, 28], ['r', 0, -52, 70, 14, '#ffffff', 6]]),
-  person('#efc39a', '#8a6a4a', [['c', -46, 14, 18, '#f1f1f1'], ['c', 46, 14, 18, '#f1f1f1']], [['r', 0, 40, 100, 18, '#3b6fc4', 7], ['r', -18, 20, 22, 7, '#f1f1f1', 3], ['r', 18, 20, 22, 7, '#f1f1f1', 3]], []),
-  [['r', -32, 48, 36, 36, '#3a3548', 6, 20], ['r', 32, 48, 36, 36, '#3a3548', 6, -20], ['r', 0, -84, 128, 104, '#3a3548', 40], ['c', 0, 8, 54, '#3a3548'], ['c', -20, 12, 13, GOLD], ['c', 20, 12, 13, GOLD], ['r', -20, 12, 6, 20, INK, 3], ['r', 20, 12, 6, 20, INK, 3], ['c', 0, -5, 5, '#ff8a9a'], ['r', -44, -8, 34, 3, '#c9c2dd', 1, -6], ['r', 44, -8, 34, 3, '#c9c2dd', 1, 6], ['r', 0, -46, 88, 20, RED, 9]],
-  person('#e9b98c', '#2c4fa0', [], [['r', 0, 52, 86, 26, '#2b2430', 12], ['r', 0, 36, 104, 18, '#ffffff', 7], ['r', -22, 36, 14, 18, RED, 2], ['r', 22, 36, 14, 18, RED, 2]], [['r', 0, -84, 20, 100, '#ffffff', 3], ['r', 50, 44, 26, 12, '#ffffff', 5, 40]]),
-];
-
-function look(name: string): Part[] {
-  // The dark pot needs a light behind it on the dark board.
-  if (name === 'pot' && IMAGES.pot) return [['c', 0, 0, 45, '#ff9a2e'], ['c', 0, 0, 40, '#ffd06a'], ['i', name]];
-  if (IMAGES[name]) return [['i', name]];
-  const n = Number(name.slice(-1));
-  if (name.indexOf('food') === 0) return FOOD[n];
-  if (name.indexOf('guest') === 0) return [...GUESTS[n], ['r', 0, -22, 18, 5, INK, 2]];
-  if (name.indexOf('happy') === 0) return [...GUESTS[n], ['c', 0, -22, 11, '#8a2a22'], ['r', 0, -14, 26, 8, n === 3 ? '#3a3548' : ['#f6cfa8', '#fbdcc0', '#efc39a', '', '#e9b98c'][n], 2]];
-  switch (name) {
-    case 'pot': return POT;
-    case 'skewer-row': return SKEWER_H;
-    case 'skewer-col': return SKEWER_V;
-    case 'ember': return EMBER;
-    case 'ice1': return [['r', 0, 0, 84, 84, '#9fdcff58', 16], ['r', -20, 22, 30, 7, '#ffffffbb', 3, 40], ['r', -10, 8, 16, 6, '#ffffff99', 3, 40]];
-    case 'ice2': return [['r', 0, 0, 88, 88, '#7cc8ffaa', 16], ['r', 0, 0, 72, 72, '#d5f1ff66', 12], ['r', -20, 22, 34, 8, '#ffffffdd', 4, 40], ['r', 22, -20, 34, 8, '#ffffffbb', 4, 40]];
-    case 'crate1': return [['r', 0, 0, 86, 86, '#8a5a30', 8], ['r', 0, 0, 72, 72, '#b07a45', 5], ['r', 0, 0, 90, 12, '#8a5a30', 4, 45], ['r', 0, 20, 70, 4, '#8a5a30'], ['r', 0, -20, 70, 4, '#8a5a30']];
-    case 'crate2': return [['r', 0, 0, 86, 86, '#6e4526', 8], ['r', 0, 0, 70, 70, '#99663a', 5], ['r', 0, 0, 90, 12, '#6e4526', 4, 45], ['r', 0, 0, 90, 12, '#6e4526', 4, -45], ['r', 0, 34, 88, 12, '#a9adbd', 4], ['r', 0, -34, 88, 12, '#a9adbd', 4]];
-    default: return [];
-  }
-}
+/** The pictures an ingredient, cover or guest is made of, back to front. */
+const look = (name: string): string[] => [name];
 
 /** Several actors that move, turn and scale as one. */
 class Group {
@@ -681,12 +636,10 @@ class Group {
   alpha = 1;
   parts: { a: Actor; x: number; y: number; angle: number }[] = [];
 
-  constructor(ctx: Ctx, parts: Part[], x: number, y: number, layer: number, tags: string[] = []) {
-    parts.forEach((p, n) => {
-      const def = { x: x, y: y, layer: layer, tags: n === 0 ? tags : [] };
-      if (p[0] === 'i') this.parts.push({ a: ctx.world.spawn({ ...def, image: p[1], size: sizeOf(p[1]) }), x: 0, y: 0, angle: 0 });
-      else if (p[0] === 'c') this.parts.push({ a: ctx.world.spawn({ ...def, shape: { kind: 'circle', radius: p[3], color: p[4] } }), x: p[1], y: p[2], angle: 0 });
-      else this.parts.push({ a: ctx.world.spawn({ ...def, shape: { kind: 'rect', width: p[3], height: p[4], color: p[5], radius: p[6] ?? 0 } }), x: p[1], y: p[2], angle: p[7] ?? 0 });
+  constructor(ctx: Ctx, pictures: string[], x: number, y: number, layer: number, tags: string[] = []) {
+    pictures.forEach((name, n) => {
+      const [width, height] = PICTURES[name];
+      this.parts.push({ a: ctx.world.spawn({ x: x, y: y, layer: layer, tags: n === 0 ? tags : [], image: name, size: { width: width, height: height } }), x: 0, y: 0, angle: 0 });
     });
     this.at(x, y);
   }
@@ -736,19 +689,21 @@ const easeOut = (k: number): number => 1 - (1 - k) * (1 - k);
 const easeIn = (k: number): number => k * k;
 const easeBack = (k: number): number => 1 + 2.7 * Math.pow(k - 1, 3) + 1.7 * Math.pow(k - 1, 2);
 
-interface Spark { a: Actor; color: string; life: number; span: number; gravity: number }
+type Paint = 'red' | 'gold' | 'indigo' | 'green';
 
-/** Animation clock, sparks, buttons and words shared by all scenes. */
+/** Animation clock, pictures, buttons and words shared by all scenes. */
 class Stage {
   ctx: Ctx;
   lang: Lang;
   private anims: { t: number; wait: number; span: number; fn: (k: number) => void; done: () => void }[] = [];
   private tickers: ((dt: number) => void)[] = [];
-  private sparks: Spark[] = [];
-  private idle: Spark[] = [];
+  fx: Fx;
+  private sk: Skin;
 
   constructor(ctx: Ctx) {
     this.ctx = ctx;
+    this.fx = fx(ctx, { layer: L.effect, limit: 420 });
+    this.sk = skin(ctx);
     const l = ctx.platform.lang.slice(0, 2);
     this.lang = l === 'ja' || l === 'zh' ? l : 'en';
     ctx.world.spawn({ x: 0, y: 0, update: (_self, dt) => this.tick(dt) });
@@ -781,37 +736,38 @@ class Stage {
       }
       if (a.t >= 1) a.done(); else this.anims.push(a);
     }
-    this.sparks = this.sparks.filter((s) => {
-      s.life -= dt;
-      if (s.life <= 0) {
-        s.a.vx = 0; s.a.vy = 0; s.a.x = 5000;
-        this.idle.push(s);
-        return false;
-      }
-      s.a.vy -= s.gravity * dt;
-      const k = s.life / s.span;
-      s.a.alpha = Math.min(1, k * 2);
-      s.a.scaleX = s.a.scaleY = 0.3 + 0.7 * k;
-      return true;
-    });
   }
 
-  spark(x: number, y: number, color: string, count: number, speed: number, gravity = 900): void {
-    const r = this.ctx.random;
-    for (let i = 0; i < count && this.sparks.length < 160; i++) {
-      const n = this.idle.findIndex((s) => s.color === color);
-      const s = n >= 0 ? this.idle.splice(n, 1)[0] : { a: this.ctx.world.spawn({ x: 0, y: 0, shape: { kind: 'circle', radius: 8, color: color }, layer: L.effect + 2 }), color: color, life: 0, span: 0, gravity: 0 };
-      const turn = r.range(0, Math.PI * 2);
-      const v = speed * r.range(0.3, 1);
-      s.a.x = x; s.a.y = y; s.a.vx = Math.cos(turn) * v; s.a.vy = Math.sin(turn) * v;
-      s.life = s.span = r.range(0.3, 0.6);
-      s.gravity = gravity;
-      this.sparks.push(s);
-    }
+  /** A picture at its listed size times `scale`. */
+  pic(name: string, x: number, y: number, layer: number, scale = 1): Actor {
+    const [width, height] = PICTURES[name];
+    return this.ctx.world.spawn({ x: x, y: y, image: name, size: { width: width * scale, height: height * scale }, layer: layer });
   }
 
+  /** A picture stretched to any size; its edges keep their thickness. */
+  skin(name: string, x: number, y: number, w: number, h: number, layer: number): Actor {
+    // The files hold three pixels for every pixel on screen.
+    const inset = EDGES[name.split('-')[0]].map((v) => v * 3) as [number, number, number, number];
+    return this.sk.panel({ x: x, y: y, width: w, height: h, layer: layer, style: { image: name, inset: inset, scale: 1 / 3 } });
+  }
+
+  /** Quiet words: hints, names, small print. */
   text(x: number, y: number, text: string, size: number, color: string, layer: number, tags: string[] = []): Actor {
-    return this.ctx.world.spawn({ x: x, y: y, text: { text: text, size: size, color: color, align: 'center' }, layer: layer, tags: tags });
+    return this.ctx.world.spawn({ x: x, y: y, text: { text: text, size: size, color: color, font: 'body', align: 'center', ...(color === CREAM || color === GOLD ? { outline: { color: '#24121a', width: 2 } } : {}) }, layer: layer, tags: tags });
+  }
+
+  /** Words painted on the stall: titles, buttons, numbers. Light letters get a dark brown edge and a short shadow. */
+  sign(x: number, y: number, text: string, size: number, color: string, layer: number, font = this.signFont(text)): Actor {
+    const dark = color === INK;
+    return this.ctx.world.spawn({ x: x, y: y, layer: layer, text: {
+      text: text, size: size, color: color, font: font, align: 'center',
+      ...(dark ? {} : { outline: { color: EDGE, width: Math.max(2, Math.round(size / 11)) }, shadow: { color: '#1a0a08aa', dy: -Math.max(2, Math.round(size / 14)), blur: 2 } }),
+    } });
+  }
+
+  /** The brush letters exist for Japanese and Latin; Chinese signs have their own. */
+  private signFont(text: string): string {
+    return this.lang === 'zh' && /[^\x20-\x7e]/.test(text) ? 'sign-zh' : 'sign';
   }
 
   box(x: number, y: number, w: number, h: number, color: string, layer: number, radius = 0, angle = 0): Actor {
@@ -826,19 +782,21 @@ class Stage {
 
   /** Big words that pop up over the board and drift away. */
   shout(x: number, y: number, text: string, size: number, color: string, hold = 0.45): void {
-    // Four dark copies make an outline, so the words read on any ingredient.
-    const edge = Math.max(2, size / 18);
-    const both = [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([dx, dy]) => this.text(x + dx * edge, y + dy * edge - 1, text, size, '#1a0f14', L.fly + 4));
-    both.push(this.text(x, y, text, size, color, L.fly + 5));
-    void this.run(0.2, (k) => { for (const a of both) a.scaleX = a.scaleY = Math.max(0.01, easeBack(k)); })
-      .then(() => this.run(0.35, (k) => { for (const a of both) { a.y += 1.2; a.alpha = 1 - k; } }, hold))
-      .then(() => { for (const a of both) a.kill(); });
+    // Long cries shrink to the screen. Latin letters are about 0.62 as wide as they are high.
+    let wide = 0;
+    for (const c of text) wide += c < '\u2000' ? 0.62 : 1.02;
+    const a = this.sign(x, y, text, Math.min(size, (W - 60) / wide), color, L.fly + 5);
+    void this.run(0.2, (k) => { a.scaleX = a.scaleY = Math.max(0.01, easeBack(k)); })
+      .then(() => this.run(0.35, (k) => { a.y += 1; a.alpha = 1 - k; }, hold))
+      .then(() => a.kill());
   }
 
-  button(x: number, y: number, w: number, h: number, label: string, color: string, layer: number, tag: string, fn: () => void): Actor[] {
-    const edge = this.box(x, y - 7, w, h, INK, layer, h / 3);
-    const face = this.box(x, y, w, h, color, layer, h / 3);
-    const text = this.text(x, y, label, Math.min(34, h * 0.42), color === CREAM || color === GOLD ? INK : '#ffffff', layer);
+  button(x: number, y: number, w: number, h: number, label: string, paint: Paint, layer: number, tag: string, fn: () => void): Actor[] {
+    const face = this.skin('btn-' + paint, x, y, w, h, layer);
+    // Letters are about 0.62 as wide as they are high, kana and characters about 1.
+    let wide = 0;
+    for (const c of label) wide += c < '\u2000' ? 0.62 : 1.02;
+    const text = this.sign(x, y + h * 0.04, label, Math.min(46, h * 0.46, (w - 56) / wide), paint === 'gold' ? INK : CREAM, layer);
     // The marker only tells an automatic playtest where the button is.
     const mark = this.ctx.world.spawn({ x: x, y: y, tags: ['button', tag] });
     let used = false;
@@ -846,49 +804,27 @@ class Stage {
       if (used) return;
       used = true;
       this.ctx.audio.play('tap');
-      void this.run(0.07, (k) => { face.y = text.y = y - 6 * k; })
-        .then(() => this.run(0.07, (k) => { face.y = text.y = y - 6 * (1 - k); }))
+      const press = (k: number): void => { face.scaleX = face.scaleY = text.scaleX = text.scaleY = 1 - 0.06 * k; };
+      void this.run(0.07, press).then(() => this.run(0.09, (k) => press(1 - k)))
         .then(() => { used = false; if (face.alive) fn(); });
     });
-    return [edge, face, text, mark];
+    return [face, text, mark];
   }
 }
 
 // ───────── Shared scenery ─────────
 
-function nightSky(s: Stage): void {
-  s.box(0, 0, W + 40, H + 40, '#17122b', L.back);
-  s.box(0, 80, W + 40, 1200, '#1d1636', L.back);
-  s.box(0, -240, W + 40, 880, '#241a3f', L.back);
-  s.box(0, -480, W + 40, 440, '#2d1d42', L.back);
-  const glow = ['#ff8a4d', '#ffc24a', '#ff6a7a'];
-  for (let i = 0; i < 14; i++) {
-    const a = s.dot(s.ctx.random.range(-W / 2, W / 2), s.ctx.random.range(-H / 2, H / 2), s.ctx.random.range(14, 46), glow[i % 3], L.back + 1);
-    const phase = s.ctx.random.range(0, 6);
-    s.each(() => { a.alpha = 0.07 + 0.05 * Math.sin(s.ctx.time.now * 0.8 + phase); });
-  }
+/** The alley behind everything. `dim` darkens it where a board or a list needs quiet. */
+function street(s: Stage, dim: number): void {
+  s.pic('bg-street', 0, 0, L.back);
+  if (dim) s.box(0, 0, W + 40, H + 40, '#140d20', L.back + 1).alpha = dim;
 }
 
-function awning(s: Stage, y: number, layer: number): void {
-  for (let i = 0; i < 9; i++) {
-    const color = i % 2 ? CREAM : RED;
-    s.box(-320 + i * 80, y, 80, 60, color, layer);
-    s.box(-320 + i * 80, y - 28, 80, 44, color, layer, 20);
-  }
-  s.box(0, y + 30, W, 10, '#8f2a20', layer);
-}
-
-function lantern(s: Stage, x: number, y: number, size: number, layer: number): Actor[] {
-  const glow = s.dot(x, y, size * 0.95, '#ff9a4d', layer);
-  const parts = [
-    glow,
-    s.box(x, y, size * 1.16, size * 1.3, '#f0573c', layer, size * 0.42),
-    s.box(x, y, size * 0.72, size * 1.3, '#ff7a55', layer, size * 0.3),
-    s.box(x, y + size * 0.66, size * 0.62, size * 0.16, INK, layer, 4),
-    s.box(x, y - size * 0.66, size * 0.62, size * 0.16, INK, layer, 4),
-  ];
-  s.each(() => { if (glow.alive) glow.alpha = 0.2 + 0.07 * Math.sin(s.ctx.time.now * 2 + x); });
-  return parts;
+/** A paper lantern whose light swells very slowly. */
+function lantern(s: Stage, x: number, y: number, scale: number, layer: number): Actor {
+  const paper = s.pic('lantern', x, y, layer, scale);
+  s.fx.emitter(FX.lamplight, { follow: paper, rate: 0.6, scale: scale, layer: layer + 1 });
+  return paper;
 }
 
 let musicOn = false;
@@ -913,61 +849,55 @@ function total(p: Progress): number {
 function titleScene(ctx: Ctx): void {
   const s = new Stage(ctx);
   startMusic(ctx);
-  nightSky(s);
+  street(s, 0);
   const saved = progress(ctx);
 
-  // The stall: roof, guests in the warm light, counter.
-  s.box(0, 40, 640, 330, '#4a2c22', L.stall, 10);
-  s.dot(0, 90, 150, '#8a4a2a', L.stall).alpha = 0.5;
-  awning(s, 236, L.front + 1);
-  const guests = [0, 3, 1].map((g, i) => new Group(ctx, look('happy' + g), -200 + i * 200, 70, L.guest));
-  guests.forEach((g, i) => { s.each(() => g.at(g.x, 66 + 3 * Math.sin(ctx.time.now * 1.2 + i * 1.7))); });
-  s.box(0, -86, 700, 84, '#7a4a2c', L.front, 10);
-  s.box(0, -52, 720, 20, '#a8693e', L.front, 6);
-  lantern(s, -290, 150, 62, L.front + 2);
-  lantern(s, 290, 150, 62, L.front + 2);
-  for (let k = 0; k < KINDS; k++) {
-    const g = new Group(ctx, look('food' + k), -260 + k * 104, -88, L.front + 1);
-    g.scale = 0.92;
-    s.each(() => { g.angle = 3 * Math.sin(ctx.time.now + k); g.at(g.x, -88); });
-  }
+  s.pic('title-stall', 0, 24, L.stall);
+  const guests = [0, 3, 1].map((g, i) => new Group(ctx, look('happy' + g), -170 + i * 170, 30, L.guest));
+  guests.forEach((g, i) => { g.scale = 0.72; s.each(() => g.at(g.x, 24 + 2 * Math.sin(ctx.time.now * 1.1 + i * 1.7))); });
+  s.pic('counter', 0, -86, L.front, 0.86);
+  for (let k = 0; k < KINDS; k++) s.pic('food' + k, -230 + k * 92, -56, L.front + 1, 0.86);
+  s.fx.emitter(FX.steam(1, 120), { x: 40, y: 10, rate: 1.4, layer: L.front });
+  s.fx.emitter(FX.petals, { x: 60, y: H / 2, rate: 0.7, layer: L.panel - 2 });
 
-  const size = s.lang === 'en' ? 88 : 128;
-  const back = s.text(5, 440, s.say('title'), size, '#8f2a20', L.panel);
-  const name = s.text(0, 447, s.say('title'), size, CREAM, L.panel);
+  const size = s.lang === 'en' ? 78 : 128;
+  // The name of the stall is written the same way in Chinese and Japanese.
+  const name = s.sign(0, 446, s.say('title'), size, CREAM, L.panel, 'sign');
   s.text(0, 340, s.say('subtitle'), 32, GOLD, L.panel);
-  void s.run(0.5, (k) => { for (const a of [back, name]) a.scaleX = a.scaleY = Math.max(0.01, easeBack(k)); });
+  void s.run(0.5, (k) => { name.scaleX = name.scaleY = Math.max(0.01, easeBack(k)); });
 
   const next = clamp(saved.open, 1, LEVELS.length);
-  s.button(0, -260, 420, 104, s.say('open'), RED, L.panel, 'open', () => ctx.goto('play', { level: next }));
-  s.button(-112, -392, 200, 80, s.say('nights'), '#5a4a8a', L.panel, 'nights', () => ctx.goto('nights'));
-  s.button(112, -392, 200, 80, s.say('ranking'), '#5a4a8a', L.panel, 'ranking', () => ctx.platform.rank.show());
-  s.text(0, -500, s.say('night', next) + '   ' + saved.stars.reduce((sum, v) => sum + (v || 0), 0) + ' / ' + LEVELS.length * 3 + ' ★', 30, '#cfc4ea', L.panel);
+  s.button(0, -290, 420, 104, s.say('open'), 'red', L.panel, 'open', () => ctx.goto('play', { level: next }));
+  s.button(-112, -412, 206, 84, s.say('nights'), 'indigo', L.panel, 'nights', () => ctx.goto('nights'));
+  s.button(112, -412, 206, 84, s.say('ranking'), 'indigo', L.panel, 'ranking', () => ctx.platform.rank.show());
+  s.text(-14, -520, s.say('night', next) + '   ' + saved.stars.reduce((sum, v) => sum + (v || 0), 0) + ' / ' + LEVELS.length * 3, 30, CREAM, L.panel);
+  s.pic('star', 146, -518, L.panel, 0.34);
 }
 
 function nightsScene(ctx: Ctx): void {
   const s = new Stage(ctx);
-  nightSky(s);
-  awning(s, 640, L.stall);
+  street(s, 0.35);
+  s.pic('awning', 0, 616, L.stall, 1.14);
+  s.skin('sign', 0, 530, 420, 100, L.panel - 1);
   const saved = progress(ctx);
-  s.text(0, 530, s.say('nights'), 56, CREAM, L.panel);
+  s.sign(0, 533, s.say('nights'), 44, CREAM, L.panel);
   LEVELS.forEach((_, n) => {
     const x = -249 + (n % 4) * 166;
-    const y = 396 - Math.floor(n / 4) * 178;
+    const y = 392 - Math.floor(n / 4) * 178;
     const open = n < saved.open;
-    const parts = open ? lantern(s, x, y, 68, L.front) : [s.box(x, y, 80, 88, '#3a3052', L.front, 28)];
-    const label = s.text(x, y, String(n + 1), 40, open ? CREAM : '#6d6190', L.panel);
+    const lamp = open ? lantern(s, x, y, 0.86, L.front) : s.pic('lantern-off', x, y, L.front, 0.86);
+    const label = s.sign(x, y - 5, String(n + 1), 40, open ? '#ffffff' : '#8d82a8', L.panel);
     if (!open) return;
     const stars = saved.stars[n] || 0;
-    for (let i = 0; i < 3; i++) s.text(x - 30 + i * 30, y - 72, '★', 28, i < stars ? GOLD : '#4b3f6b', L.panel);
+    for (let i = 0; i < 3; i++) s.pic(i < stars ? 'star' : 'star-off', x - 32 + i * 32, y - 78, L.panel, 0.26);
     ctx.world.spawn({ x: x, y: y, tags: ['button', 'night-' + (n + 1)] });
-    parts[1].onTap(() => {
+    lamp.onTap(() => {
       ctx.audio.play('tap');
-      for (const a of [parts[1], parts[2], label]) void a.tween({ scaleX: 1.12, scaleY: 1.12 }, 0.09);
+      for (const a of [lamp, label]) void a.tween({ scaleX: 1.12, scaleY: 1.12 }, 0.09);
       ctx.time.after(0.12, () => ctx.goto('play', { level: n + 1 }));
     });
   });
-  s.button(0, -560, 260, 84, s.say('back'), '#5a4a8a', L.panel, 'back', () => ctx.goto('title'));
+  s.button(0, -560, 260, 84, s.say('back'), 'indigo', L.panel, 'back', () => ctx.goto('title'));
 }
 
 interface PieceView { body: Group; mark: Group | null; sp: Special; kind: number; cell: number }
@@ -995,43 +925,36 @@ function playScene(ctx: Ctx, data?: unknown): void {
   ctx.platform.event('level_start', { level: levelNo });
 
   // ── scenery ──
-  nightSky(s);
-  s.box(0, BOARD_Y, COLS * CELL + 28, ROWS * CELL + 28, '#1a0f14', L.board, 24);
-  s.box(0, BOARD_Y, COLS * CELL + 14, ROWS * CELL + 14, '#4a2f26', L.board, 20);
-  for (let i = 0; i < COLS * ROWS; i++) {
-    const p = spot(i);
-    if (night.kitchen.hole[i]) s.box(p.x, p.y, CELL + 1, CELL + 1, '#1a0f14', L.board + 1);
-    else if ((colOf(i) + rowOf(i)) % 2) s.box(p.x, p.y, CELL, CELL, '#58392d', L.board + 1);
-  }
-  s.box(0, 400, W + 40, 300, '#4a2c22', L.stall);
-  s.dot(GUEST.x, GUEST.y, 130, '#8a4a2a', L.stall).alpha = 0.55;
-  s.box(0, 640, W + 40, 120, '#1a1226', L.stall);
-  awning(s, 560, L.front);
-  s.box(0, 262, W + 40, 34, '#7a4a2c', L.front);
-  s.box(0, 276, W + 40, 10, '#a8693e', L.front);
+  street(s, 0.3);
+  s.skin('frame', 0, BOARD_Y, COLS * CELL + 60, ROWS * CELL + 60, L.board);
+  for (let i = 0; i < COLS * ROWS; i++) if (!night.kitchen.hole[i]) s.pic('cell', spot(i).x, spot(i).y, L.board + 1);
+  s.pic('stall-back', 0, 404, L.stall);
+  s.pic('awning', 0, 594, L.front, 1.14);
+  s.pic('counter', 0, 274, L.front, 1.34);
+  s.skin('sign', 0, 634, 250, 74, L.card);
 
-  s.text(-268, 632, s.say('night', levelNo), 32, CREAM, L.card);
-  const scoreText = s.text(0, 632, '0', 46, GOLD, L.card);
+  s.sign(-262, 636, s.say('night', levelNo), 32, CREAM, L.card);
+  const scoreText = s.sign(0, 636, '0', 42, GOLD, L.card);
 
   // ── moves lantern ──
-  const lampParts = lantern(s, LAMP.x, LAMP.y, 78, L.card);
-  const movesText = s.text(LAMP.x, LAMP.y + 4, String(night.moves), 58, '#ffffff', L.card);
-  s.text(LAMP.x, LAMP.y - 84, s.say('moves'), 22, CREAM, L.card);
+  const lamp = lantern(s, LAMP.x, LAMP.y, 0.98, L.card);
+  const movesText = s.sign(LAMP.x, LAMP.y - 4, String(night.moves), 56, '#ffffff', L.card);
+  s.sign(LAMP.x, LAMP.y - 88, s.say('moves'), 21, CREAM, L.card);
   s.each(() => {
     const low = night.moves <= 5 && !ended;
     const k = low ? 1.04 + 0.03 * Math.sin(ctx.time.now * 2.5) : 1;
-    for (const a of [...lampParts, movesText]) a.scaleX = a.scaleY = k;
+    for (const a of [lamp, movesText]) a.scaleX = a.scaleY = k;
   });
 
   // ── stars and hints under the board ──
-  const starTexts = [0, 1, 2].map((i) => s.text(-56 + i * 56, -544, '★', 50, GOLD, L.card));
-  const tipText = s.text(0, -624, level.tip ? s.say('tip_' + level.tip) : s.say('goal'), 28, '#e6dcf7', L.card);
+  const starPics = [0, 1, 2].map((i) => { s.pic('star-off', -60 + i * 60, -552, L.card, 0.42); return s.pic('star', -60 + i * 60, -552, L.card + 1, 0.42); });
+  const tipText = s.text(0, -624, level.tip ? s.say('tip_' + level.tip) : s.say('goal'), 28, CREAM, L.card);
   let shownStars = 3;
   const showMoves = (): void => {
     movesText.setText(String(night.moves));
     const stars = night.stars;
     if (stars === shownStars) return;
-    for (let i = 0; i < 3; i++) starTexts[i].alpha = i < stars ? 1 : 0.2;
+    for (let i = 0; i < 3; i++) starPics[i].alpha = i < stars ? 1 : 0;
     shownStars = stars;
   };
   showMoves();
@@ -1053,8 +976,6 @@ function playScene(ctx: Ctx, data?: unknown): void {
     goals = [];
   };
 
-  const goalLabel = (n: number): string => (n > 0 ? String(n) : '✓');
-
   const showOrder = async (): Promise<void> => {
     const order = night.order;
     if (guest) guest.kill();
@@ -1063,22 +984,21 @@ function playScene(ctx: Ctx, data?: unknown): void {
     void s.run(0.35, (k) => { g.at(mix(-W / 2 - 120, GUEST.x, easeOut(k)), g.y); });
     clearCard();
     card = [
-      s.box(CARD.x + 4, CARD.y - 6, CARD.w, CARD.h, '#1a0f1488', L.card, 18),
-      s.box(CARD.x, CARD.y, CARD.w, CARD.h, CREAM, L.card, 18),
-      s.box(CARD.x, CARD.y + 58, CARD.w - 40, 3, '#d9c3a0', L.card),
-      s.text(CARD.x, CARD.y + 80, s.pick(DISHES[order.dish]), 28, INK, L.card),
+      s.pic('order', CARD.x, CARD.y, L.card),
+      s.box(CARD.x, CARD.y + 52, CARD.w - 60, 2, '#cdb083', L.card),
+      s.sign(CARD.x, CARD.y + 76, s.pick(DISHES[order.dish]), 28, INK, L.card),
     ];
     for (let i = 0; i < level.orders.length; i++) {
-      if (level.orders.length > 1) card.push(s.dot(CARD.x + (i - (level.orders.length - 1) / 2) * 22, CARD.y - 90, 6, i < night.served ? '#4fae54' : i === night.served ? RED : '#d9c3a0', L.card));
+      if (level.orders.length > 1) card.push(s.dot(CARD.x + (i - (level.orders.length - 1) / 2) * 22, CARD.y - 88, 5, i < night.served ? '#5f8f3a' : i === night.served ? RED : '#d9c3a0', L.card));
     }
     goals = order.need.map(([item], n) => {
       const x = CARD.x + (n - (order.need.length - 1) / 2) * 140;
-      const y = CARD.y + 10;
-      card.push(s.dot(x, y, 40, '#ecd0a0', L.card));
+      const y = CARD.y + 2;
+      card.push(s.pic('dish-plate', x, y, L.card, 0.96));
       const icon = new Group(ctx, look(item === ICE ? 'ice2' : item === CRATE ? 'crate1' : 'food' + item), x, y, L.card + 1);
       icon.scale = 0.74;
       icon.refresh();
-      return { icon: icon, count: s.text(x, y - 64, goalLabel(night.left[n]), 36, night.left[n] ? INK : '#3f9b4b', L.card + 1), item: item, shown: night.left[n], x: x, y: y };
+      return { icon: icon, count: s.sign(x, y - 62, String(night.left[n]), 34, INK, L.card + 1), item: item, shown: night.left[n], x: x, y: y };
     });
     await s.run(0.25, (k) => {
       const v = Math.max(0.01, easeBack(k));
@@ -1091,8 +1011,11 @@ function playScene(ctx: Ctx, data?: unknown): void {
     const g = goals.find((x) => x.item === item);
     if (!g || g.shown <= 0) return;
     g.shown--;
-    g.count.setText(goalLabel(g.shown));
-    if (g.shown === 0) { sound('goal'); s.spark(g.x, g.y, GOLD, 10, 300); }
+    g.count.setText(g.shown ? String(g.shown) : '');
+    if (g.shown === 0) {
+      card.push(s.pic('star', g.x, g.y - 60, L.card + 1, 0.32));
+      sound('goal'); s.fx.burst(FX.bloom, g.x, g.y, { layer: L.fly + 1 });
+    }
     guestHop = Math.max(guestHop, 0.6);
     void s.run(0.16, (k) => {
       const v = 1 + 0.25 * Math.sin(k * Math.PI);
@@ -1107,7 +1030,13 @@ function playScene(ctx: Ctx, data?: unknown): void {
 
   const dress = (v: PieceView, sp: Special): void => {
     if (v.mark) v.mark.kill();
-    v.mark = sp === 1 || sp === 2 || sp === 3 ? new Group(ctx, look(sp === 1 ? 'skewer-row' : sp === 2 ? 'skewer-col' : 'ember'), v.body.x, v.body.y, sp === 3 ? L.piece - 1 : L.piece + 1) : null;
+    v.mark = sp === 1 || sp === 2 || sp === 3 ? new Group(ctx, look(sp === 1 ? 'stick-row' : sp === 2 ? 'stick-col' : 'ember'), v.body.x, v.body.y, sp === 3 ? L.piece - 1 : L.piece + 1) : null;
+    if (v.mark) {
+      // A warm bed of light under the food says at a glance that this piece can do more.
+      const bed = s.box(v.body.x, v.body.y, 82, 82, GOLD, L.piece - 2, 18);
+      bed.alpha = 0.42;
+      v.mark.parts.push({ a: bed, x: 0, y: 0, angle: 0 });
+    }
     v.sp = sp;
   };
   const makePiece = (id: number, kind: number, sp: Special, cell: number, x: number, y: number): PieceView => {
@@ -1135,7 +1064,7 @@ function playScene(ctx: Ctx, data?: unknown): void {
   s.each(() => {
     for (const v of views.values()) {
       if (!v.sp || !v.mark) continue;
-      v.mark.fade(0.93 + 0.07 * Math.sin(ctx.time.now * 1.5));
+      v.mark.parts[0].a.alpha = (0.93 + 0.07 * Math.sin(ctx.time.now * 1.5));
     }
   });
 
@@ -1145,7 +1074,14 @@ function playScene(ctx: Ctx, data?: unknown): void {
     covers.delete(cell);
     if (!name) return;
     const p = spot(cell);
-    covers.set(cell, new Group(ctx, look(name), p.x, p.y, L.ice, ['cover', name]));
+    const g = new Group(ctx, look(name), p.x, p.y, L.ice, ['cover', name]);
+    // The ice picture is almost clear, so a cold veil makes frozen food stand out at a glance.
+    if (name.startsWith('ice')) {
+      const veil = s.box(p.x, p.y, 80, 80, '#9fdcff', L.ice - 1, 16);
+      veil.alpha = name === 'ice2' ? 0.46 : 0.32;
+      g.parts.push({ a: veil, x: 0, y: 0, angle: 0 });
+    }
+    covers.set(cell, g);
   };
 
   night.kitchen.pieces.forEach((p, i) => {
@@ -1158,7 +1094,7 @@ function playScene(ctx: Ctx, data?: unknown): void {
   });
 
   // ── selection and hint ──
-  const ring = s.box(5000, 0, CELL - 4, CELL - 4, '#fff3dcaa', L.mark, 18);
+  const ring = s.pic('pick', 5000, 0, L.effect - 1);
   const select = (i: number): void => {
     selected = i;
     if (i < 0) { ring.x = 5000; return; }
@@ -1167,7 +1103,7 @@ function playScene(ctx: Ctx, data?: unknown): void {
     ring.y = p.y;
     sound('tap', 0.6);
   };
-  const hand = [s.dot(5000, 0, 30, '#ffffff', L.effect + 5), s.dot(5000, 0, 20, GOLD, L.effect + 5)];
+  const hand = s.pic('hand', 5000, 0, L.effect + 5, 0.9);
   let hint: [number, number] | null = null;
   const lessonSwap = level.lesson ? LESSONS[level.lesson].swap.map(([c, r]) => cellOf(c, r)) as [number, number] : null;
   const viewAt = (cell: number): PieceView | undefined => {
@@ -1178,7 +1114,7 @@ function playScene(ctx: Ctx, data?: unknown): void {
     if (hint) for (const i of hint) { const v = viewAt(i); if (v) { v.body.angle = 0; v.body.refresh(); } }
     hint = null;
     idleFor = 0;
-    for (const a of hand) a.x = 5000;
+    hand.x = 5000;
   };
   /** The move that lines up the most, so a hint is worth taking. */
   const bestMove = (): [number, number] | null => {
@@ -1201,60 +1137,43 @@ function playScene(ctx: Ctx, data?: unknown): void {
     const a = spot(hint[0]);
     const b = spot(hint[1]);
     if (teach) {
-      const t = (ctx.time.now % 1.5) / 1.5;
+      const t = (ctx.time.now % 1.9) / 1.9;
       const k = clamp((t - 0.2) / 0.45, 0, 1);
-      for (const h of hand) {
-        h.x = mix(a.x, b.x, easeOut(k));
-        h.y = mix(a.y, b.y, easeOut(k)) - 14;
-        h.alpha = t < 0.85 ? 0.85 : 0;
-      }
+      // The finger tip is at the top of the picture, so the hand hangs below the cell it points at.
+      hand.x = mix(a.x, b.x, easeOut(k)) + 8;
+      hand.y = mix(a.y, b.y, easeOut(k)) - 52;
+      hand.alpha = clamp((0.92 - t) * 12, 0, 1);
     }
     for (const i of hint) {
       const v = viewAt(i);
-      if (v) { v.body.angle = 5 * Math.sin(ctx.time.now * 3); v.body.refresh(); }
+      if (v) { v.body.angle = 4 * Math.sin(ctx.time.now * 2.4); v.body.refresh(); }
     }
   });
 
   // ── showing a step ──
-  const beamLine = (cell: number, horizontal: boolean): void => {
-    const p = spot(cell);
-    const mid = horizontal ? { x: 0, y: p.y } : { x: p.x, y: BOARD_Y };
-    const long = horizontal ? COLS * CELL : ROWS * CELL;
-    const outer = horizontal ? s.box(mid.x, mid.y, long, 64, GOLD, L.effect, 32) : s.box(mid.x, mid.y, 64, long, GOLD, L.effect, 32);
-    const inner = horizontal ? s.box(mid.x, mid.y, long, 24, '#ffffff', L.effect, 12) : s.box(mid.x, mid.y, 24, long, '#ffffff', L.effect, 12);
-    void s.run(0.32, (k) => {
-      for (const a of [outer, inner]) {
-        const grow = Math.max(0.05, easeOut(Math.min(1, k * 2)));
-        a.x = mix(p.x, mid.x, grow);
-        a.y = mix(p.y, mid.y, grow);
-        if (horizontal) { a.scaleX = grow; a.scaleY = 1 - k * 0.8; } else { a.scaleY = grow; a.scaleX = 1 - k * 0.8; }
-        a.alpha = 1 - k * k;
-      }
-    }).then(() => { outer.kill(); inner.kill(); });
+  /** A light that travels in a straight line or an arc and leaves particles behind. */
+  const runner = (effect: Parameters<Fx['emitter']>[0], from: { x: number; y: number }, to: { x: number; y: number }, span: number, rate: number, bend = 0): void => {
+    const e: Emitter = s.fx.emitter(effect, { x: from.x, y: from.y, rate: rate, layer: L.effect + 1 });
+    void s.run(span, (k) => { e.x = mix(from.x, to.x, k); e.y = mix(from.y, to.y, k) + bend * Math.sin(k * Math.PI); }).then(() => e.stop());
   };
 
   const showBeam = (b: Beam): void => {
     const p = spot(b.cell);
     if (b.type === 'row' || b.type === 'col') {
-      beamLine(b.cell, b.type === 'row');
+      const across = b.type === 'row';
+      const half = ((across ? COLS : ROWS) * CELL) / 2;
+      const ends = across ? [{ x: -half, y: p.y }, { x: half, y: p.y }] : [{ x: p.x, y: BOARD_Y - half }, { x: p.x, y: BOARD_Y + half }];
+      s.fx.burst(FX.streak(half * 2, across), across ? 0 : p.x, across ? p.y : BOARD_Y);
+      for (const end of ends) runner(FX.afterglow, p, end, 0.24, 90);
       sound('skewer');
-      ctx.camera.shake(2, 0.1);
     } else if (b.type === 'ember') {
-      const reach = (b.size + 0.6) * CELL;
-      const blast = [s.dot(p.x, p.y, reach, '#ff7a3d', L.effect), s.dot(p.x, p.y, reach * 0.7, '#ffd27a', L.effect)];
-      void s.run(0.34, (k) => { for (const a of blast) { a.scaleX = a.scaleY = Math.max(0.05, easeOut(k)); a.alpha = 0.85 * (1 - k); } }).then(() => { for (const a of blast) a.kill(); });
-      s.spark(p.x, p.y, '#ffc24a', 14, 620);
+      s.fx.burst(FX.coals((b.size + 0.6) * CELL), p.x, p.y);
       sound('ember');
-      ctx.camera.shake(4, 0.16);
+      ctx.camera.shake(2, 0.12);
     } else {
       sound('pot');
-      ctx.camera.shake(4, 0.16);
-      for (const t of b.targets.slice(0, 30)) {
-        const q = spot(t);
-        const length = Math.max(1, Math.hypot(q.x - p.x, q.y - p.y));
-        const ray = s.box((p.x + q.x) / 2, (p.y + q.y) / 2, length, 9, '#ffe9b0', L.effect, 4, (Math.atan2(q.y - p.y, q.x - p.x) * 180) / Math.PI);
-        void s.run(0.3, (k) => { ray.alpha = 1 - k; ray.scaleY = 1 - 0.7 * k; }).then(() => ray.kill());
-      }
+      s.fx.burst(FX.lid, p.x, p.y);
+      b.targets.slice(0, 14).forEach((t, n) => runner(FX.thread, p, spot(t), 0.26, 55, n % 2 ? 40 : -40));
     }
   };
 
@@ -1264,12 +1183,15 @@ function playScene(ctx: Ctx, data?: unknown): void {
     const from = { x: v.body.x, y: v.body.y };
     const bend = from.x < to.x ? -90 : 90;
     v.body.layer = L.fly;
+    const light = s.fx.trail(v.body.parts[0].a, { effect: FX.wake, rate: 40, layer: L.fly - 1 });
     void s.run(0.42, (k) => {
       const e = easeIn(k) * 0.6 + k * 0.4;
       v.body.scale = mix(1.1, 0.6, k);
       v.body.at(mix(from.x, to.x, e) + bend * Math.sin(k * Math.PI), mix(from.y, to.y, e));
     }, wait).then(() => {
+      light.stop();
       v.body.kill();
+      s.fx.burst(FX.arrive, to.x, to.y, { layer: L.fly + 1 });
       flying--;
       sound('collect', 0.5);
       tickGoal(v.kind);
@@ -1295,17 +1217,18 @@ function playScene(ctx: Ctx, data?: unknown): void {
     if (step.ice.length) sound('ice');
     for (const x of step.ice) {
       const p = spot(x.cell);
-      s.spark(p.x, p.y, '#bfe8ff', 6, 260);
+      s.fx.burst(FX.iceBreak, p.x, p.y);
       cover(x.cell, x.left ? 'ice' + x.left : null);
       if (!x.left) tickGoal(ICE);
     }
     for (const x of step.crate) {
       const p = spot(x.cell);
-      s.spark(p.x, p.y, '#b07a45', 7, 320);
+      s.fx.burst(FX.crateBreak, p.x, p.y);
       cover(x.cell, x.left ? 'crate' + x.left : null);
       if (!x.left) tickGoal(CRATE);
     }
 
+    if (step.chain >= 3 && step.cleared.length) s.fx.burst(FX.warmth, 0, BOARD_Y);
     const wanted = new Map<number, number>();
     for (const g of goals) wanted.set(g.item, night.left[goals.indexOf(g)]);
     let sumX = 0;
@@ -1318,7 +1241,11 @@ function playScene(ctx: Ctx, data?: unknown): void {
       if (!v) return;
       views.delete(c.id);
       const goal = goals.find((g) => g.item === c.kind);
-      if (c.kind >= 0) s.spark(p.x, p.y, KIND_COLORS[c.kind], step.cleared.length > 14 ? 2 : 4, 260);
+      if (c.kind >= 0) {
+        s.fx.burst(FX.juice(KIND_COLORS[c.kind], step.cleared.length > 14 ? 3 : 6), p.x, p.y);
+        if (n % 2 === 0 && step.cleared.length < 15) s.fx.burst(FX.steam(1, 80), p.x, p.y);
+        if (step.chain > 1 && step.cleared.length < 25) s.fx.burst(FX.chain(step.chain), p.x, p.y);
+      }
       if (goal && (wanted.get(c.kind) ?? 0) > 0) {
         wanted.set(c.kind, wanted.get(c.kind)! - 1);
         flyToOrder(v, goal, Math.min(n * 0.02, 0.3));
@@ -1345,7 +1272,7 @@ function playScene(ctx: Ctx, data?: unknown): void {
       size(v, 0.01);
       void s.run(0.26, (k) => size(v, easeBack(k)), 0.1);
       sound('special');
-      s.spark(p.x, p.y, GOLD, 8, 340);
+      s.fx.burst(FX.bloom, p.x, p.y);
     }
     await s.run(step.born.length ? 0.24 : 0.16, () => undefined);
     await fall(step);
@@ -1399,7 +1326,7 @@ function playScene(ctx: Ctx, data?: unknown): void {
     if (!va || !vb || !night.kitchen.canMove(a) || !night.kitchen.canMove(b)) {
       sound('nope');
       const v = va && night.kitchen.canMove(a) ? va : undefined;
-      if (v) { const x = v.body.x; await s.run(0.2, (k) => place(v, x + 7 * Math.sin(k * Math.PI * 4), v.body.y)); }
+      if (v) { const x = v.body.x; await s.run(0.2, (k) => place(v, x + 5 * Math.sin(k * Math.PI), v.body.y)); }
       busy = false;
       return;
     }
@@ -1443,11 +1370,16 @@ function playScene(ctx: Ctx, data?: unknown): void {
     g.kill();
     guestHop = 1;
     sound('serve');
-    s.shout(CARD.x, CARD.y + 6, s.say('yum'), 60, RED, 0.5);
-    s.spark(GUEST.x, GUEST.y + 40, GOLD, 16, 480, 500);
+    // The finished dish rises out of the order and stays a moment, steaming.
+    const dish = s.pic('dish' + night.order.dish, CARD.x, CARD.y, L.fly + 2, 1.5);
+    s.fx.burst(FX.bloom, CARD.x, CARD.y, { scale: 1.8, layer: L.fly + 1 });
+    s.fx.burst(FX.steam(4, 150), CARD.x, CARD.y + 40, { layer: L.fly + 3 });
+    void s.run(0.3, (k) => { dish.scaleX = dish.scaleY = Math.max(0.01, easeBack(k)); })
+      .then(() => s.run(0.32, (k) => { dish.x = mix(CARD.x, GUEST.x + 20, easeIn(k)); dish.y = mix(CARD.y, GUEST.y - 90, easeIn(k)); dish.scaleX = dish.scaleY = 1 - 0.45 * k; }, 0.45))
+      .then(() => { dish.kill(); s.fx.burst(FX.arrive, GUEST.x + 20, GUEST.y - 80, { amount: 2, layer: L.fly + 1 }); s.shout(GUEST.x + 30, GUEST.y + 110, s.say('yum'), 50, GOLD, 0.35); });
     night.serve();
     scoreText.setText(String(night.score));
-    await s.run(0.75, () => undefined);
+    await s.run(1.5, () => undefined);
     if (night.won) return;
     const leaving = guest;
     guest = null;
@@ -1476,7 +1408,7 @@ function playScene(ctx: Ctx, data?: unknown): void {
   };
 
   // ── panels ──
-  const panel = (h: number, title: string, color: string): Actor[] => {
+  const panel = (h: number, title: string): Actor[] => {
     const shade = s.box(0, 0, W + 60, H + 60, '#0b0714', L.shade);
     shade.alpha = 0;
     // The shade takes the taps, so nothing behind the panel can be pressed.
@@ -1484,10 +1416,9 @@ function playScene(ctx: Ctx, data?: unknown): void {
     void s.run(0.2, (k) => { shade.alpha = 0.72 * k; });
     return [
       shade,
-      s.box(0, -10, 580, h, '#1a0f14', L.panel - 1, 36),
-      s.box(0, 0, 580, h, CREAM, L.panel - 1, 36),
-      s.box(0, h / 2, 440, 92, color, L.panel - 1, 30),
-      s.text(0, h / 2, title, 42, '#ffffff', L.panel),
+      s.skin('panel', 0, 0, 620, h + 40, L.panel - 1),
+      s.skin('sign', 0, h / 2 + 6, 480, 112, L.panel - 1),
+      s.sign(0, h / 2 + 8, title, 42, CREAM, L.panel),
     ];
   };
   const pop = (parts: Actor[]): void => {
@@ -1505,16 +1436,14 @@ function playScene(ctx: Ctx, data?: unknown): void {
     menuOpen = true;
     dropHint();
     select(-1);
-    const parts = panel(470, s.say('paused'), '#5a4a8a');
+    const parts = panel(470, s.say('paused'));
     const close = (): void => { for (const a of parts) a.kill(); menuOpen = false; };
-    parts.push(...s.button(0, 100, 400, 88, s.say('resume'), RED, L.panel, 'resume', close));
-    parts.push(...s.button(0, -20, 400, 88, s.say('retry'), GOLD, L.panel, 'retry', () => ctx.goto('play', { level: levelNo })));
-    parts.push(...s.button(0, -140, 400, 88, s.say('nights'), '#5a4a8a', L.panel, 'nights', () => ctx.goto('nights')));
+    parts.push(...s.button(0, 100, 400, 88, s.say('resume'), 'red', L.panel, 'resume', close));
+    parts.push(...s.button(0, -20, 400, 88, s.say('retry'), 'gold', L.panel, 'retry', () => ctx.goto('play', { level: levelNo })));
+    parts.push(...s.button(0, -140, 400, 88, s.say('nights'), 'indigo', L.panel, 'nights', () => ctx.goto('nights')));
     pop(parts);
   };
-  const pauseFace = s.box(312, 634, 68, 68, '#5a4a8a', L.card, 20);
-  s.box(302, 634, 9, 30, CREAM, L.card, 3);
-  s.box(322, 634, 9, 30, CREAM, L.card, 3);
+  const pauseFace = s.pic('btn-pause', 310, 634, L.card);
   ctx.world.spawn({ x: 312, y: 634, tags: ['button', 'pause'] });
   pauseFace.onTap(() => { sound('tap'); pauseMenu(); });
 
@@ -1546,23 +1475,24 @@ function playScene(ctx: Ctx, data?: unknown): void {
     ctx.platform.event('game_over', { level: levelNo, score: night.score });
 
     sound('win');
+    s.fx.emitter(FX.petals, { x: 60, y: H / 2, rate: 5, layer: L.panel - 2 });
     const last = levelNo === LEVELS.length;
-    const parts = panel(640, s.say('served'), RED);
-    const pale = [0, 1, 2].map((i) => s.text(-130 + i * 130, 170 + (i === 1 ? 20 : 0), '★', 120, '#e3d2b4', L.panel));
-    const scoreLine = s.text(0, 40, s.say('score') + ' 0', 48, INK, L.panel);
+    const parts = panel(640, s.say('served'));
+    const pale = [0, 1, 2].map((i) => s.pic('star-off', -140 + i * 140, 170 + (i === 1 ? 20 : 0), L.panel));
+    const scoreLine = s.sign(0, 40, s.say('score') + ' 0', 46, INK, L.panel);
     parts.push(...pale, scoreLine);
     parts.push(s.text(0, -16, night.score > old ? s.say('record') : s.say('best', old), 30, night.score > old ? RED : '#8a7460', L.panel));
-    parts.push(...s.button(0, -110, 420, 96, s.say(last ? 'finish' : 'next'), RED, L.panel, 'next', () => { void (last ? leave('nights') : leave('play', { level: levelNo + 1 })); }));
-    parts.push(...s.button(-108, -228, 204, 80, s.say('retry'), GOLD, L.panel, 'retry', () => { void leave('play', { level: levelNo }); }));
-    parts.push(...s.button(108, -228, 204, 80, s.say('ranking'), '#5a4a8a', L.panel, 'ranking', () => ctx.platform.rank.show()));
+    parts.push(...s.button(0, -110, 420, 96, s.say(last ? 'finish' : 'next'), 'red', L.panel, 'next', () => { void (last ? leave('nights') : leave('play', { level: levelNo + 1 })); }));
+    parts.push(...s.button(-108, -228, 204, 80, s.say('retry'), 'gold', L.panel, 'retry', () => { void leave('play', { level: levelNo }); }));
+    parts.push(...s.button(108, -228, 204, 80, s.say('ranking'), 'indigo', L.panel, 'ranking', () => ctx.platform.rank.show()));
     pop(parts);
     void s.run(0.8, (k) => scoreLine.setText(s.say('score') + ' ' + Math.round(night.score * easeOut(k))), 0.3);
     for (let i = 0; i < stars; i++) {
       await s.run(0.3, () => undefined);
       const y = 170 + (i === 1 ? 20 : 0);
-      const star = s.text(-130 + i * 130, y, '★', 120, '#f5a623', L.panel + 1);
+      const star = s.pic('star', -140 + i * 140, y, L.panel + 1, 1.12);
       sound('star' + (i + 1));
-      void s.run(0.25, (k) => { star.scaleX = star.scaleY = mix(2.2, 1, easeOut(k)); star.alpha = Math.min(1, k * 2); });
+      void s.run(0.25, (k) => { star.scaleX = star.scaleY = mix(2.2, 1, easeOut(k)); star.alpha = Math.min(1, k * 2); }).then(() => s.fx.burst(FX.starLands, star.x, star.y, { layer: L.panel + 2 }));
     }
   };
 
@@ -1570,28 +1500,31 @@ function playScene(ctx: Ctx, data?: unknown): void {
     ended = true;
     await landed();
     sound('lose');
+    // The light goes out.
+    lamp.setImage('lantern-off');
     ctx.platform.rank.submit(total(progress(ctx)));
     ctx.platform.event('level_end', { level: levelNo, won: false, score: night.score, stars: 0, moves_left: 0 });
     ctx.platform.event('game_over', { level: levelNo, score: night.score });
     const offer = !continued && ctx.platform.ads.rewardReady;
-    const parts = panel(offer ? 650 : 540, s.say('over'), '#5a4a8a');
+    const parts = panel(offer ? 650 : 540, s.say('over'));
     const top = offer ? 50 : 0;
     parts.push(s.text(0, top + 180, s.say('nearly'), 30, '#8a7460', L.panel));
     const open = night.order.need.map(([item], n) => ({ item: item, left: night.left[n] })).filter((x) => x.left > 0);
     const icons = open.map((x, n) => {
       const px = (n - (open.length - 1) / 2) * 170;
-      parts.push(s.text(px + 48, top + 100, '×' + x.left, 40, INK, L.panel));
-      parts.push(s.dot(px - 30, top + 100, 46, '#ecd0a0', L.panel - 1));
+      parts.push(s.sign(px + 48, top + 100, '×' + x.left, 40, INK, L.panel));
+      parts.push(s.pic('dish-plate', px - 30, top + 100, L.panel - 1, 1.1));
       return new Group(ctx, look(x.item === ICE ? 'ice2' : x.item === CRATE ? 'crate1' : 'food' + x.item), px - 30, top + 100, L.panel);
     });
     if (offer) {
-      parts.push(...s.button(0, 40, 460, 92, s.say('more'), '#3f9b4b', L.panel, 'more', () => {
+      parts.push(...s.button(0, 40, 460, 92, s.say('more'), 'green', L.panel, 'more', () => {
         void ctx.platform.ads.reward().then((seen) => {
           if (!seen) return;
           for (const a of parts) a.kill();
           for (const g of icons) g.kill();
           continued = true;
           ended = false;
+          lamp.setImage('lantern');
           night.moves += 5;
           night.helped = true;
           showMoves();
@@ -1600,8 +1533,8 @@ function playScene(ctx: Ctx, data?: unknown): void {
       }));
     }
     const low = offer ? -80 : -20;
-    parts.push(...s.button(0, low, 420, 92, s.say('retry'), RED, L.panel, 'retry', () => { void leave('play', { level: levelNo }); }));
-    parts.push(...s.button(0, low - 118, 420, 80, s.say('nights'), '#5a4a8a', L.panel, 'nights', () => { void leave('nights'); }));
+    parts.push(...s.button(0, low, 420, 92, s.say('retry'), 'red', L.panel, 'retry', () => { void leave('play', { level: levelNo }); }));
+    parts.push(...s.button(0, low - 118, 420, 80, s.say('nights'), 'indigo', L.panel, 'nights', () => { void leave('nights'); }));
     pop(parts);
   };
 
@@ -1628,6 +1561,7 @@ export default defineGame({
   screen: { width: W, height: H, orientation: 'portrait' },
   assets: {
     images: IMAGES,
+    fonts: { sign: 'sign.ttf', 'sign-zh': 'sign-zh.ttf', body: 'body.ttf' },
     sounds: {
       tap: 'tap.wav', swap: 'swap.wav', nope: 'nope.wav', land: 'land.wav', collect: 'collect.wav', goal: 'goal.wav',
       match1: 'match1.wav', match2: 'match2.wav', match3: 'match3.wav', match4: 'match4.wav', match5: 'match5.wav', match6: 'match6.wav',

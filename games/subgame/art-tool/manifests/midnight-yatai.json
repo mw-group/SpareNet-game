@@ -261,6 +261,451 @@
       "prompt": "Original game key art, flat rounded hand-painted shapes, soft warm light, no text, no logo, no border. A tiny Japanese food stall glowing at night, red and cream striped awning, two paper lanterns, a black cat with a red scarf at the counter, tomato, fried egg, rice ball, leek, fried shrimp and aubergine floating in a row above the counter with small sparks, deep purple night behind, empty space at the upper left for a title.",
       "transparent": false,
       "plain": true
+    },
+    {
+      "name": "bg-street",
+      "file": "assets/bg-street.png",
+      "size": [
+        760,
+        1400
+      ],
+      "prompt": "A narrow old Japanese alley at night, seen straight ahead, out of focus. Deep indigo sky with a few soft stars at the top, dark wooden shop fronts and tiled roofs on both sides, small warm paper lantern lights in the distance, stone pavement at the bottom with faint amber reflections. Low contrast, dark and calm, a quiet backdrop behind a game board. Nobody in the street, no signs. Style: polished hand-painted casual mobile game art, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no logo.",
+      "plain": true,
+      "transparent": false
+    },
+    {
+      "name": "stall-back",
+      "file": "assets/stall-back.png",
+      "size": [
+        760,
+        320
+      ],
+      "prompt": "The inside back wall of a small Japanese street food stall, seen straight from the front: dark cedar planks, one long wooden shelf along the top with stacked ceramic bowls and brown sake bottles without labels, warm amber light spreading from the middle. The lower two thirds are plain planks. Nobody there. Style: polished hand-painted casual mobile game art, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no logo.",
+      "plain": true,
+      "transparent": false
+    },
+    {
+      "name": "title-stall",
+      "file": "assets/title-stall.png",
+      "size": [
+        700,
+        600
+      ],
+      "prompt": "A small wooden Japanese street food stall seen straight from the front: dark tiled roof, short red and cream striped cloth awning, one round red paper lantern hanging on each side, a wide open inside with warm amber light, a thick wooden counter across the whole front, two wooden wheels at the bottom. The inside is empty. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no logo.",
+      "plain": true
+    },
+    {
+      "name": "awning",
+      "file": "assets/awning.png",
+      "size": [
+        780,
+        130
+      ],
+      "prompt": "A very wide, low cloth awning with broad red and cream stripes and a scalloped lower edge, hanging from a thick dark wooden beam along the top, seen straight from the front. Soft folds in the cloth. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no logo.",
+      "plain": true,
+      "thin": true,
+      "align": "top"
+    },
+    {
+      "name": "counter",
+      "file": "assets/counter.png",
+      "size": [
+        780,
+        64
+      ],
+      "prompt": "A very long, thick wooden counter plank seen from the front, honey-coloured cedar with visible grain, lighter polished upper face, darker front edge. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no logo.",
+      "plain": true,
+      "thin": true
+    },
+    {
+      "name": "frame",
+      "file": "assets/frame.png",
+      "size": [
+        240,
+        240
+      ],
+      "prompt": "A square wooden serving tray seen from directly above: thick raised rim of dark lacquered cedar with rounded corners, a thin brass line running along the rim, small brass plates on the four corners, completely plain flat dark brown inside. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no logo.",
+      "plain": true,
+      "skin": [
+        60,
+        60,
+        60,
+        60
+      ]
+    },
+    {
+      "name": "cell",
+      "file": "assets/cell.png",
+      "size": [
+        92,
+        92
+      ],
+      "prompt": "One square shallow recess carved in dark walnut wood, seen from directly above, rounded corners, soft inner shadow at the top, faint grain, nothing in it. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no logo.",
+      "plain": true,
+      "fill": true
+    },
+    {
+      "name": "pick",
+      "file": "assets/pick.png",
+      "size": [
+        104,
+        104
+      ],
+      "prompt": "A square frame with rounded corners made of a glowing golden cord, the inside completely empty and transparent. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no logo.",
+      "plain": true,
+      "fill": true,
+      "hole": true
+    },
+    {
+      "name": "lantern",
+      "file": "assets/lantern.png",
+      "size": [
+        120,
+        150
+      ],
+      "prompt": "A round red Japanese paper lantern lit warmly from inside, thin horizontal bamboo ribs, short black wooden caps at the top and the bottom, blank paper. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no logo.",
+      "plain": true
+    },
+    {
+      "name": "lantern-off",
+      "file": "assets/lantern-off.png",
+      "size": [
+        120,
+        150
+      ],
+      "prompt": "The same lantern not lit: dull dark violet-grey paper, no light inside. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no logo.",
+      "plain": true,
+      "ref": "lantern",
+      "refUse": "same",
+      "twin": "lantern"
+    },
+    {
+      "name": "order",
+      "file": "assets/order.png",
+      "size": [
+        352,
+        226
+      ],
+      "prompt": "A wide sheet of cream Japanese washi paper with soft fibres, lying on a slightly larger thin dark cedar board with rounded corners, completely blank, seen straight from the front. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no logo.",
+      "plain": true,
+      "fill": true
+    },
+    {
+      "name": "dish-plate",
+      "file": "assets/dish-plate.png",
+      "size": [
+        92,
+        92
+      ],
+      "prompt": "A small round empty ceramic dish seen from directly above, deep indigo glaze, pale unglazed rim, soft reflection. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no logo.",
+      "plain": true
+    },
+    {
+      "name": "panel",
+      "file": "assets/panel.png",
+      "size": [
+        360,
+        360
+      ],
+      "prompt": "A square signboard seen straight from the front: thick dark cedar frame with rounded corners and small brass plates on the four corners, inside it one large blank sheet of cream washi paper with soft fibres. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no logo.",
+      "plain": true,
+      "skin": [
+        58,
+        58,
+        58,
+        58
+      ]
+    },
+    {
+      "name": "sign",
+      "file": "assets/sign.png",
+      "size": [
+        460,
+        112
+      ],
+      "prompt": "A wide low wooden shop sign seen straight from the front: glossy red lacquer face, dark cedar rim, one round brass stud at the left end and one at the right end, completely blank. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no logo.",
+      "plain": true,
+      "skin": [
+        70,
+        50,
+        70,
+        50
+      ]
+    },
+    {
+      "name": "btn-red",
+      "file": "assets/btn-red.png",
+      "size": [
+        270,
+        92
+      ],
+      "prompt": "A wide rounded rectangular game button seen straight from the front, about three times as wide as high: glossy red lacquer with a thin brass rim, a soft light reflection along the upper edge and a thick darker lower edge that gives it depth, completely blank. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no logo.",
+      "plain": true,
+      "skin": [
+        46,
+        44,
+        46,
+        44
+      ]
+    },
+    {
+      "name": "btn-gold",
+      "file": "assets/btn-gold.png",
+      "size": [
+        270,
+        92
+      ],
+      "prompt": "The same button in honey-yellow glaze instead of red lacquer, brass rim unchanged, completely blank. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no logo.",
+      "plain": true,
+      "ref": "btn-red",
+      "refUse": "same",
+      "skin": [
+        46,
+        44,
+        46,
+        44
+      ]
+    },
+    {
+      "name": "btn-indigo",
+      "file": "assets/btn-indigo.png",
+      "size": [
+        270,
+        92
+      ],
+      "prompt": "The same button in deep indigo blue glaze instead of red lacquer, brass rim unchanged, completely blank. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no logo.",
+      "plain": true,
+      "ref": "btn-red",
+      "refUse": "same",
+      "skin": [
+        46,
+        44,
+        46,
+        44
+      ]
+    },
+    {
+      "name": "btn-green",
+      "file": "assets/btn-green.png",
+      "size": [
+        270,
+        92
+      ],
+      "prompt": "The same button in moss-green glaze instead of red lacquer, brass rim unchanged, completely blank. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no logo.",
+      "plain": true,
+      "ref": "btn-red",
+      "refUse": "same",
+      "skin": [
+        46,
+        44,
+        46,
+        44
+      ]
+    },
+    {
+      "name": "btn-pause",
+      "file": "assets/btn-pause.png",
+      "size": [
+        76,
+        76
+      ],
+      "prompt": "A square game button with strongly rounded corners seen straight from the front: glossy deep indigo glaze, thin brass rim, two upright cream-coloured bars side by side in the middle. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no logo.",
+      "plain": true
+    },
+    {
+      "name": "star",
+      "file": "assets/star.png",
+      "size": [
+        120,
+        120
+      ],
+      "prompt": "A chubby five-pointed star with rounded tips, polished golden brass, bright highlight at the upper left. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no logo.",
+      "plain": true
+    },
+    {
+      "name": "star-off",
+      "file": "assets/star-off.png",
+      "size": [
+        120,
+        120
+      ],
+      "prompt": "The same star carved from dull dark brown wood, no shine. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no logo.",
+      "plain": true,
+      "ref": "star",
+      "refUse": "same",
+      "twin": "star"
+    },
+    {
+      "name": "hand",
+      "file": "assets/hand.png",
+      "size": [
+        100,
+        120
+      ],
+      "prompt": "A chubby cream-coloured cartoon glove pointing upwards with its index finger, the other fingers folded, thin dark brown outline. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no logo.",
+      "plain": true
+    },
+    {
+      "name": "stick-row",
+      "file": "assets/stick-row.png",
+      "size": [
+        108,
+        34
+      ],
+      "prompt": "One very short, very thick bamboo skewer lying horizontally, stubby like a fat pencil: the stick is one fifth as thick as it is long. Glossy golden bamboo with one bamboo joint, a big round red lacquer bead on the left end, a cut sharp point on the right end. It fills the picture from edge to edge. The bare stick without any food. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no logo.",
+      "plain": true
+    },
+    {
+      "name": "stick-col",
+      "file": "assets/stick-col.png",
+      "size": [
+        34,
+        108
+      ],
+      "rotate": "stick-row",
+      "prompt": ""
+    },
+    {
+      "name": "dish0",
+      "file": "assets/dish0.png",
+      "size": [
+        170,
+        130
+      ],
+      "prompt": "Chilled tomato wedges in a small blue ceramic bowl, seen slightly from above. Only this one dish, no chopsticks, no table, no people, no scenery. Style: polished hand-painted casual mobile game art, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no logo.",
+      "plain": true
+    },
+    {
+      "name": "dish1",
+      "file": "assets/dish1.png",
+      "size": [
+        170,
+        130
+      ],
+      "prompt": "A bowl of white rice with a raw egg yolk on top, seen slightly from above. Only this one dish, no chopsticks, no table, no people, no scenery. Style: polished hand-painted casual mobile game art, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no logo.",
+      "plain": true
+    },
+    {
+      "name": "dish2",
+      "file": "assets/dish2.png",
+      "size": [
+        170,
+        130
+      ],
+      "prompt": "Grilled leek pieces with dark sear marks on a long brown plate, seen slightly from above. Only this one dish, no chopsticks, no table, no people, no scenery. Style: polished hand-painted casual mobile game art, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no logo.",
+      "plain": true
+    },
+    {
+      "name": "dish3",
+      "file": "assets/dish3.png",
+      "size": [
+        170,
+        130
+      ],
+      "prompt": "Three golden fried shrimp on a white plate with a lemon wedge, seen slightly from above. Only this one dish, no chopsticks, no table, no people, no scenery. Style: polished hand-painted casual mobile game art, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no logo.",
+      "plain": true
+    },
+    {
+      "name": "dish4",
+      "file": "assets/dish4.png",
+      "size": [
+        170,
+        130
+      ],
+      "prompt": "A red lacquer bowl of rice topped with orange shrimp, seen slightly from above. Only this one dish, no chopsticks, no table, no people, no scenery. Style: polished hand-painted casual mobile game art, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no logo.",
+      "plain": true
+    },
+    {
+      "name": "dish5",
+      "file": "assets/dish5.png",
+      "size": [
+        170,
+        130
+      ],
+      "prompt": "A yellow rolled omelette with red tomato pieces on a green plate, seen slightly from above. Only this one dish, no chopsticks, no table, no people, no scenery. Style: polished hand-painted casual mobile game art, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no logo.",
+      "plain": true
+    },
+    {
+      "name": "dish6",
+      "file": "assets/dish6.png",
+      "size": [
+        170,
+        130
+      ],
+      "prompt": "Two white rice balls sprinkled with chopped green leek on a wooden board, seen slightly from above. Only this one dish, no chopsticks, no table, no people, no scenery. Style: polished hand-painted casual mobile game art, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no logo.",
+      "plain": true
+    },
+    {
+      "name": "dish7",
+      "file": "assets/dish7.png",
+      "size": [
+        170,
+        130
+      ],
+      "prompt": "A glass bowl of clear chilled broth with egg, white radish and ice cubes, seen slightly from above. Only this one dish, no chopsticks, no table, no people, no scenery. Style: polished hand-painted casual mobile game art, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no logo.",
+      "plain": true
+    },
+    {
+      "name": "dish8",
+      "file": "assets/dish8.png",
+      "size": [
+        170,
+        130
+      ],
+      "prompt": "Glossy braised purple aubergine halves in a dark bowl, seen slightly from above. Only this one dish, no chopsticks, no table, no people, no scenery. Style: polished hand-painted casual mobile game art, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no logo.",
+      "plain": true
+    },
+    {
+      "name": "dish9",
+      "file": "assets/dish9.png",
+      "size": [
+        170,
+        130
+      ],
+      "prompt": "A round tray with small portions of shrimp, egg, tomato and rice, seen slightly from above. Only this one dish, no chopsticks, no table, no people, no scenery. Style: polished hand-painted casual mobile game art, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no logo.",
+      "plain": true
+    },
+    {
+      "name": "p-ice",
+      "file": "assets/p-ice.png",
+      "size": [
+        44,
+        44
+      ],
+      "prompt": "One small angular splinter of pale blue ice with a bright white edge. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no logo.",
+      "plain": true
+    },
+    {
+      "name": "p-wood",
+      "file": "assets/p-wood.png",
+      "size": [
+        44,
+        44
+      ],
+      "prompt": "One small rough splinter of light brown wood. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no logo.",
+      "plain": true
+    },
+    {
+      "name": "p-steam",
+      "file": "assets/p-steam.png",
+      "size": [
+        128,
+        128
+      ],
+      "prompt": "One soft round puff of white steam, thick in the middle and fading out to nothing at the edges. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no logo.",
+      "plain": true,
+      "white": true,
+      "density": 1
+    },
+    {
+      "name": "p-petal",
+      "file": "assets/p-petal.png",
+      "size": [
+        40,
+        40
+      ],
+      "prompt": "One single pale pink cherry blossom petal, slightly curled. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no logo.",
+      "plain": true
     }
   ]
 }
