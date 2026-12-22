@@ -7,7 +7,7 @@ import { STREAMS, build, rivals, starsFor } from './streams';
 import { TEXT, langOf, type Words } from './text';
 import { Water } from './water';
 
-const STEP = 1 / 60;
+const STEP = 1 / 60; // longest step of the rules, seconds
 const TRACK = { x: 0, y: H / 2 - 104, w: 420 };
 
 export interface Saved { stars: number[]; best: number[] }
@@ -32,7 +32,6 @@ export class Play {
   private want: number;
   private from: number | null = null;
   private keyed = false;
-  private rest = 0;
   /** Seconds until the start. */
   private count = 3.4;
   private said = 4;
@@ -102,11 +101,11 @@ export class Play {
       this.big.scaleX = this.big.scaleY = n > 0 ? 0.8 + (this.count - n + 1) * 0.4 : 0.75;
     }
     if (this.count <= 0) {
-      this.rest = Math.min(this.rest + dt, 0.1);
-      while (this.rest >= STEP) {
-        this.rest -= STEP;
-        const wants = [this.want, ...this.pilots.map((q, i) => q.think(race, i + 1, STEP))];
-        for (const n of race.step(STEP, wants)) { this.hear(n); if (n.what === 'finish' && this.rows.length) this.list(); }
+      // As many steps as the frame needs, all alike and none left over: a rest carried to the next frame shows as a jerk.
+      const time = Math.min(dt, 0.1), steps = Math.max(1, Math.ceil(time / STEP - 0.1)), step = time / steps;
+      for (let k = 0; k < steps; k++) {
+        const wants = [this.want, ...this.pilots.map((q, i) => q.think(race, i + 1, step))];
+        for (const n of race.step(step, wants)) { this.hear(n); if (n.what === 'finish' && this.rows.length) this.list(); }
       }
     }
     if (me.time) this.after += dt;
@@ -132,10 +131,10 @@ export class Play {
     const loud = mine ? 0.8 : Math.max(0.05, 0.3 - far * 0.01);
     if (n.what === 'bump' || n.what === 'bank') {
       audio.play('bump', { volume: loud }); this.water.splash(b.s, b.x, mine ? 14 : 8, 1);
-      if (mine) this.water.stage.view.shake(0.2, 0.25);
+      if (mine) this.water.stage.view.shake(0.07, 0.2);
       const duck = this.race.stream.bars.some((o) => o.kind === 'duck' && Math.abs(o.s - b.s) < 2.5);
       if (duck) audio.play('quack', { volume: loud });
-    } else if (n.what === 'splash') { audio.play('splash', { volume: loud }); this.water.splash(b.s, b.x, 14, 1); if (mine) this.water.stage.view.shake(0.18, 0.3); }
+    } else if (n.what === 'splash') { audio.play('splash', { volume: loud }); this.water.splash(b.s, b.x, 14, 1); }
     else if (n.what === 'glide') audio.play('glide', { volume: loud });
     else if (n.what === 'pad') audio.play('pad', { volume: loud });
     else if (n.what === 'knock') audio.play('knock', { volume: loud });
