@@ -413,7 +413,11 @@ const WORDS: Record<string, Line> = {
 // ───────── Look ─────────
 
 /** Pictures by name. A name that is missing here is drawn from shapes. */
-const IMAGES: Record<string, string> = {};
+const IMAGES: Record<string, string> = {
+  star0: 'star0.png', star1: 'star1.png', star2: 'star2.png', star3: 'star3.png',
+  moonstone: 'moonstone.png', cloud: 'cloud.png',
+  weaver: 'weaver.png', herder: 'herder.png', magpie: 'magpie.png',
+};
 /** Size on screen of every picture, as listed in art.md. The files themselves may be larger. */
 const SIZES: Record<string, { width: number; height: number }> = {
   star0: { width: 74, height: 74 }, star1: { width: 74, height: 74 }, star2: { width: 74, height: 74 }, star3: { width: 74, height: 74 },
@@ -675,7 +679,7 @@ function sky(s: Stage): void {
   for (let i = 0; i < 44; i++) {
     const a = s.dot(r.range(-W / 2, W / 2), r.range(-H / 2, H / 2), r.range(1.5, 4), i % 4 ? '#cdd6ff' : '#ffe9a8', L.back + 1);
     const phase = r.range(0, 6), speed = r.range(0.6, 2);
-    s.each(() => { a.alpha = 0.45 + 0.35 * Math.sin(s.ctx.time.now * speed + phase); });
+    s.each(() => { a.alpha = 0.5 + 0.12 * Math.sin(s.ctx.time.now * speed * 0.5 + phase); });
   }
 }
 
@@ -745,12 +749,12 @@ function titleScene(ctx: Ctx): void {
   weaver.scale = herder.scale = 1.35;
   s.each(() => {
     const t = ctx.time.now;
-    weaver.at(-275, 118 + 4 * Math.sin(t * 2));
-    herder.at(275, 118 + 4 * Math.sin(t * 2 + 1.5));
+    weaver.at(-275, 118 + 3 * Math.sin(t));
+    herder.at(275, 118 + 3 * Math.sin(t + 1.5));
   });
   for (let i = 0; i < 7; i++) {
     const b = new Bird(s, 0, 0, 0.9, L.stone + 1);
-    s.each(() => { b.at(-198 + i * 66, 62 + 46 * Math.sin((Math.PI * (i + 0.5)) / 7) + 5 * Math.sin(ctx.time.now * 2.4 + i), ctx.time.now * 0.7); });
+    s.each(() => { b.at(-198 + i * 66, 62 + 46 * Math.sin((Math.PI * (i + 0.5)) / 7) + 3 * Math.sin(ctx.time.now * 1.2 + i), ctx.time.now * 0.7); });
   }
 
   const size = s.lang === 'en' ? 88 : s.lang === 'ja' ? 98 : 150;
@@ -811,7 +815,7 @@ function playScene(ctx: Ctx, data?: unknown): void {
   for (let c = 0; c < COLS; c++) s.box(cellX(c), midY, CELL - 3, high, c % 2 ? '#161848' : '#191c52', L.river + 1);
   for (let i = 0; i < 16; i++) {
     const a = s.box(ctx.random.range(LEFT + 20, -LEFT - 20), 0, 4, ctx.random.range(30, 90), '#8f9cff', L.river + 2, 2);
-    const speed = ctx.random.range(30, 80), from = ctx.random.range(0, high);
+    const speed = ctx.random.range(6, 16), from = ctx.random.range(0, high);
     a.alpha = 0.16;
     s.each(() => { a.y = TOP - 50 - ((from + ctx.time.now * speed) % (high - 100)); });
   }
@@ -845,9 +849,8 @@ function playScene(ctx: Ctx, data?: unknown): void {
   s.each((dt) => {
     near += (nearTo - near) * Math.min(1, dt * 3);
     const x = mix(285, 34, near);
-    const hop = Math.abs(nearTo - near) > 0.02 ? Math.abs(Math.sin(ctx.time.now * 11)) * 7 : 0;
-    weaver.at(-x, 456 + hop);
-    herder.at(x, 456 + hop);
+    weaver.at(-x, 456);
+    herder.at(x, 456);
   });
 
   // ── stones ──
@@ -862,9 +865,9 @@ function playScene(ctx: Ctx, data?: unknown): void {
   let lit = new Set<number>();
   river.cells.forEach((c, i) => { if (c) views.set(c.id, makeStone(c.kind, cellX(i % COLS), cellY(Math.floor(i / COLS)), ['stone', 'k' + c.kind])); });
   s.each(() => {
-    const glow = 0.3 + 0.12 * Math.sin(ctx.time.now * 4);
+    const glow = 0.34 + 0.05 * Math.sin(ctx.time.now * 1.5);
     views.forEach((v, id) => { v.halo.alpha = lit.has(id) ? glow : 0; });
-    for (const b of banks) b.alpha = 0.4 + 0.2 * Math.sin(ctx.time.now * 3);
+    for (const b of banks) b.alpha = 0.4 + 0.06 * Math.sin(ctx.time.now * 1.5);
   });
 
   // ── the falling piece ──
@@ -905,9 +908,9 @@ function playScene(ctx: Ctx, data?: unknown): void {
     pose.x -= pose.x * Math.min(1, dt * 26);
     pose.y -= pose.y * Math.min(1, dt * 20);
     hand.forEach((v, i) => place(v, cellX(spots[i].col) + pose.x, cellY(spots[i].row) + pose.y));
-    const beat = 0.5 + 0.5 * Math.sin(ctx.time.now * 9);
-    for (const g of ghosts) { g.alpha = hot ? 0.55 + 0.4 * beat : 0.42; g.scaleX = g.scaleY = hot ? 1 + 0.1 * beat : 1; }
-    for (const v of hand) v.halo.alpha = hot ? 0.25 + 0.3 * beat : 0;
+    // A steady light, no blinking: the player looks here all the time.
+    for (const g of ghosts) { g.alpha = hot ? 0.8 : 0.42; g.scaleX = g.scaleY = hot ? 1.08 : 1; }
+    for (const v of hand) v.halo.alpha = hot ? 0.42 : 0;
   });
 
   let queue: Group[] = [];
@@ -963,7 +966,7 @@ function playScene(ctx: Ctx, data?: unknown): void {
     // The shade slides off as the moon fills.
     moonK += (river.flock / FLOCK - moonK) * Math.min(1, dt * 6);
     const full = river.ready;
-    moonFace.scaleX = moonFace.scaleY = full ? 1.05 + 0.08 * Math.sin(ctx.time.now * 7) : 1;
+    moonFace.scaleX = moonFace.scaleY = full ? 1.05 + 0.02 * Math.sin(ctx.time.now * 2) : 1;
     moonShade.scaleX = moonShade.scaleY = Math.max(0.01, 1 - moonK);
     moonShade.x = -moonK * 24;
     moonShade.y = PADS_Y + moonK * 10;
@@ -1042,7 +1045,7 @@ function playScene(ctx: Ctx, data?: unknown): void {
       const words = chain > 1 ? s.say('chain', chain) : b.bridges.length > 1 ? s.say('double') : s.say('bridge');
       s.shout(0, clamp(mid, FLOOR + 160, TOP - 160), words, s.lang === 'en' ? 72 : 64, chain > 1 ? GOLD : CREAM);
       s.shout(0, clamp(mid, FLOOR + 160, TOP - 160) - 74, '+' + b.score, 44, GOLD);
-      ctx.camera.shake(4 + chain * 3, 0.2);
+      if (chain >= 3) ctx.camera.shake(3, 0.15);
       refresh();
       await s.run(0.16, () => undefined);
       if (b.falls.length) {
