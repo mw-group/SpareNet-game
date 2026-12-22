@@ -370,7 +370,7 @@ const SIZE: Record<string, [number, number]> = {
   torii: [250, 205], torii_lantern_on: [54, 64], mask: [48, 48], firefly: [40, 40],
   pine: [130, 180], bamboo: [110, 290], lantern_a: [28, 34], lantern_b: [28, 34],
   sky: [1400, 900], moon: [240, 240], hills: [1890, 320], town: [2160, 360],
-  awning_red: [192, 34], awning_blue: [192, 34], awning_orange: [192, 34], awning_green: [192, 34], post: [16, 200], torii_on: [250, 205],
+  awning_red: [192, 34], awning_blue: [192, 34], awning_orange: [192, 34], awning_green: [192, 34], post: [12, 83], torii_on: [250, 205],
   tuft: [44, 26], hydrangea: [64, 48], rocks: [64, 32], reeds: [300, 170],
   sign: [240, 66], ui_panel: [300, 200], ui_btn_main: [220, 68], ui_btn_side: [220, 68], ui_plate: [200, 48], ui_round: [56, 56], ui_bar: [220, 30],
   ic_lantern: [36, 46], ic_lock: [36, 42], fx_flame: [48, 64], fx_petal: [24, 20],
@@ -1229,7 +1229,11 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       for (const s of [-1, 1]) {
         const px = cx + s * (w / 2 - 8);
         if (!IMAGES.post) still(px, y - 14 - 210, -2, rect(7, 420, PAL.woodDark));
-        else for (const n of [0, 1]) keep(picture(ctx, 'post', px, y - 112 - n * 196, -2 - n * 0.01), px, 16);
+        else {
+          // Posts stand one on another down to the ground, or out of the picture over a pit.
+          const base = map.blocks.find((b) => px >= b.x && px <= b.x + b.w)?.top ?? y - 420, step = SIZE.post[1] - 5;
+          for (let n = 0; y - 14 - n * step > base; n++) keep(picture(ctx, 'post', px, y - 14 - SIZE.post[1] / 2 - n * step, -2 - n * 0.01), px, 16);
+        }
       }
     },
     x: (x, y, k) => addLift(x, y, k.extra, false),
