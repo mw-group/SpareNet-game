@@ -14,7 +14,7 @@ export const PAL = {
 export const LAYER = { roof: -20, pipe: -10, floor: 0, water: 4, tool: 8, over: 14, fx: 16, rain: 18, hud: 30, menu: 50 };
 
 export const SIZES: Record<string, [number, number]> = { umbrella: [58, 58], sponge: [54, 54], stove: [54, 54], fan: [58, 58], mist: [26, 26], drop: [32, 36], big: [46, 50], hail: [34, 34], mud: [40, 36], storm: [70, 72], wheel: [64, 64], house: [76, 84], cloud: [92, 66], cat: [50, 50], chimney: [50, 50], skylight: [50, 50], plant: [50, 50] };
-export const READY: string[] = [];
+export const READY: string[] = Object.keys(SIZES);
 export const IMAGES: Record<string, string> = Object.fromEntries(READY.map((n) => [n, `img/${n}.png`]));
 
 // ───────── parts that move together ─────────
