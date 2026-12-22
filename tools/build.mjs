@@ -62,6 +62,22 @@ if (!existsSync(join(project, 'package.json'))) {
   cocos(['create', '--project', project, '--type', '2d'], 'create');
 }
 
+// Only the parts of the base engine the middle engine uses go into a game. With everything on
+// (3D, physics, spine, video, ...) a game is about 29 MB; with this list about 12 MB.
+// The first build after this list changes recompiles the engine and takes about a minute longer.
+const MODULES = ['base', 'gfx-webgl', '2d', 'ui', 'graphics', 'audio'];
+const settingsFile = join(project, 'settings', 'cocos.config.json');
+// A new project has no settings file yet. Without the version the tool takes ours for an old one and resets it.
+const settings = existsSync(settingsFile) ? JSON.parse(readFileSync(settingsFile, 'utf8')) : { version: '1.0.0' };
+settings.engine ??= {};
+settings.engine.configs ??= {};
+const engineConfig = settings.engine.configs[settings.engine.globalConfigKey ??= 'defaultConfig'] ??= {};
+if (JSON.stringify(engineConfig.includeModules) !== JSON.stringify(MODULES)) {
+  engineConfig.includeModules = MODULES;
+  mkdirSync(dirname(settingsFile), { recursive: true });
+  writeFileSync(settingsFile, JSON.stringify(settings, null, 4) + '\n');
+}
+
 // 2. Fixed scene, middle engine, the game and its asset files.
 const assets = join(project, 'assets');
 const scene = join(cliDir, 'packages', 'engine', 'editor', 'assets', 'default_file_content', 'scene', 'scene-2d.scene');
