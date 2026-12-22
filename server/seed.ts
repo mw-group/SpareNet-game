@@ -11,6 +11,7 @@ const LAUNCH = [
   { id: 'hyakki', title: 'Hyakki: Night Parade', blurb: 'Your talismans fly on their own. You just have to move. Dodge the parade, collect souls, pick new powers, and last five minutes until dawn, or banish the Lord of the Night.', category: 'action', orientation: 'portrait', a: '#141a33', b: '#f07a3c', minutes: 5 },
   { id: 'midnight-yatai', title: 'Midnight Yatai', blurb: 'Match ingredients to cook for the guests of a tiny late-night food stall. 20 nights of orders, skewers, embers and one very big pot.', category: 'puzzle', orientation: 'portrait', a: '#d8432f', b: '#241a3f', minutes: 5 },
   { id: 'kitsunebi', title: 'Foxfire Festival', blurb: 'A small fox carries a lantern through a night festival. Follow the fireflies, stomp the ghosts and reach the shrine before the light goes out.', category: 'platformer', orientation: 'landscape', a: '#1f1c52', b: '#ffb84d', minutes: 5 },
+  { id: 'magpie-bridge', title: 'Magpie Bridge', blurb: 'Star stones sink into the Milky Way. Join the two banks with one colour and the stones fly off as a bridge of magpies.', category: 'puzzle', orientation: 'portrait', a: '#e8557f', b: '#181945', minutes: 5 },
 ];
 
 export async function seed(db: Db, opts: { demo?: boolean } = {}): Promise<void> {
