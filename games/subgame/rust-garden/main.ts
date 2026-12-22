@@ -1,0 +1,1607 @@
+// Rust Garden: a gardener with a seed cannon takes a glasshouse back from runaway pruning machines.
+//
+// A side-scrolling run-and-gun: run, jump, lie down, aim in eight directions, pick up seed weapons,
+// beat the machine at the end of each stage. Being hit costs a heart and one level of the weapon.
+import { defineGame, type Actor, type Ctx, type ShapeDef, type SheetDef } from '../../../engine/api/core';
+import { platformer } from '../../../engine/api/platformer';
+
+const W = 960;
+const H = 540;
+const T = 48;
+
+// ───────── Tuning ─────────
+
+const RUN = 235;
+const JUMP = 730;
+const GRAVITY = 2000;
+const FALL_MAX = 780;
+const BODY_W = 26;
+const BODY_H = 52;
+const HEARTS = 5;
+const SAFE_TIME = 1.8;
+const COYOTE = 0.1;
+const BUFFER = 0.12;
+
+const PAL = {
+  ink: '#1d2a2b', text: '#fdfbea', dim: '#b9cbbd', panel: '#17302bdd', panelLit: '#2c5a4c', accent: '#ff8a3d', gold: '#ffe066',
+  heart: '#ff5470', heartOff: '#3c4f49',
+  straw: '#f6d57e', strawDark: '#d9a944', skin: '#f5c39b', hair: '#4a2a22', shirt: '#fffaf0', denim: '#2f6fe0', denimDark: '#214fa8',
+  boot: '#5b3a29', gun: '#3fae5a', gunDark: '#23753b', brass: '#e7b04b',
+  rust: '#cf5a2e', rustDark: '#8d3a22', rustLight: '#ee8a50', steel: '#5b6b78', steelDark: '#37444f', steelLight: '#a9b9c2',
+  lamp: '#ffe25c', lampHot: '#ff4d4d',
+  pea: '#d9ff5e', fan: '#ffd84a', nut: '#b8743a', beam: '#7dffb0', white: '#ffffff',
+  shot: '#ff2f6d', shotCore: '#ffffff', steam: '#f2f7f4',
+  leaf: '#6fbf4a', leafDark: '#3f8a3c', flower: '#ff9ec4',
+};
+
+/** Colours of one stage. */
+interface Theme { sky: string[]; frame: string; far: string; near: string; soil: string; soilDeep: string; top: string; lip: string; deck: string; deckDark: string }
+
+const THEMES: Theme[] = [
+  { sky: ['#8fd3d6', '#a5dfd6', '#bdeada', '#d6f3df', '#ecfae6'], frame: '#f7fffb', far: '#86c9ae', near: '#55a68a', soil: '#6b4a35', soilDeep: '#523626', top: '#8ed04e', lip: '#5f9c3a', deck: '#e9efe9', deckDark: '#8aa39a' },
+  { sky: ['#2c2136', '#432a3f', '#5e3444', '#824245', '#a85a45'], frame: '#c98a5a', far: '#5b3340', near: '#3b2433', soil: '#57494f', soilDeep: '#40343b', top: '#a89a94', lip: '#75686a', deck: '#d79a56', deckDark: '#7b4c33' },
+];
+
+// ───────── Text ─────────
+
+type Lang = 'ja' | 'en' | 'zh';
+type Words = Record<Lang, string>;
+
+const TEXT = {
+  title: { ja: 'サビの庭', en: 'Rust Garden', zh: '铁锈花园' },
+  tagline: { ja: '暴走した剪定機械から、温室をとりもどせ。', en: 'Take the glasshouse back from the runaway machines.', zh: '从失控的修剪机器手里，夺回温室。' },
+  pick: { ja: 'ステージをえらんでスタート', en: 'Choose a stage', zh: '选择关卡开始' },
+  keys: { ja: '移動：矢印 / WASD　ジャンプ：Space　うつ：J / X　止まってねらう：K / C', en: 'Move: arrows / WASD   Jump: Space   Fire: J / X   Stand and aim: K / C', zh: '移动：方向键 / WASD　跳跃：空格　射击：J / X　站定瞄准：K / C' },
+  locked: { ja: 'まだ行けない', en: 'Locked', zh: '尚未开放' },
+  best: { ja: '最高', en: 'Best', zh: '最高' },
+  paused: { ja: 'ひとやすみ', en: 'Paused', zh: '暂停' },
+  resume: { ja: 'つづける', en: 'Resume', zh: '继续' },
+  restart: { ja: '最初から', en: 'Restart', zh: '重新开始' },
+  toTitle: { ja: 'タイトルへ', en: 'Title', zh: '回标题' },
+  next: { ja: 'つぎへ', en: 'Next', zh: '下一关' },
+  again: { ja: 'もう一度', en: 'Play again', zh: '再来一次' },
+  goOn: { ja: '芽の旗から', en: 'Continue', zh: '从旗子继续' },
+  revive: { ja: '広告で復活', en: 'Ad: revive', zh: '看广告复活' },
+  rank: { ja: 'ランキング', en: 'Ranking', zh: '排行榜' },
+  won: { ja: '花がもどった', en: 'The flowers are back', zh: '花又开了' },
+  lost: { ja: '倒れてしまった', en: 'Knocked down', zh: '倒下了' },
+  lostTip: { ja: '弾は、伏せるかジャンプでよけられる。', en: 'Lie down or jump to let shots pass.', zh: '趴下或跳起来，都能躲开子弹。' },
+  ending: { ja: '機械は止まり、庭はまた静かに育ちはじめた。', en: 'The machines fell silent, and the garden began to grow again.', zh: '机器停了下来，花园又安静地生长起来。' },
+  newBest: { ja: '新記録', en: 'New best', zh: '新纪录' },
+  kills: { ja: 'たおした数', en: 'Machines', zh: '击倒' },
+  time: { ja: 'タイム', en: 'Time', zh: '用时' },
+  hits: { ja: '受けたダメージ', en: 'Hits taken', zh: '被击中' },
+  sec: { ja: '秒', en: 's', zh: '秒' },
+  warning: { ja: '大型機械 接近', en: 'BIG MACHINE AHEAD', zh: '大型机器接近' },
+  flag: { ja: 'ここから再開できる', en: 'Checkpoint', zh: '已记录位置' },
+} as const;
+
+const STAGE_NAMES: Words[] = [
+  { ja: '朝の温室', en: 'Morning Glasshouse', zh: '清晨温室' },
+  { ja: 'ボイラー棟', en: 'Boiler House', zh: '锅炉房' },
+];
+const BOSS_NAMES: Words[] = [
+  { ja: '刈込機 ガリガリ', en: 'Hedge Crusher', zh: '绿篱粉碎机' },
+  { ja: '総管理機 ミズマキ', en: 'The Overwaterer', zh: '浇水总机' },
+];
+const WEAPON_NAMES: Words[] = [
+  { ja: 'マメ', en: 'Pea', zh: '豌豆' },
+  { ja: '花粉', en: 'Pollen', zh: '花粉' },
+  { ja: 'クルミ', en: 'Walnut', zh: '核桃' },
+  { ja: 'つる', en: 'Vine', zh: '藤光' },
+];
+
+const HINTS: Words[] = [
+  { ja: 'うちっぱなしでOK　上下でねらいを変える', en: 'Hold fire. Up and down change your aim', zh: '按住就能连射，上下改变瞄准方向' },
+  { ja: 'ジャンプ中は真下にもうてる', en: 'In the air you can also shoot straight down', zh: '跳在空中可以向正下方射击' },
+  { ja: '空とぶサヤをうつと、種の武器が出る', en: 'Shoot flying pods for seed weapons', zh: '打掉飞行豆荚，会掉出种子武器' },
+  { ja: '止まって下をおすと伏せる', en: 'Stand still and press down to lie flat', zh: '站住按下，可以趴下' },
+  { ja: '下＋ジャンプで足場からおりる', en: 'Down + jump drops through walkways', zh: '下 + 跳跃，可以从走道落下' },
+  { ja: '蒸気は止まったすきに通りぬける', en: 'Pass the steam while it is off', zh: '趁蒸汽停下时通过' },
+];
+
+function langOf(ctx: Ctx): Lang {
+  const l = ctx.platform.lang.slice(0, 2);
+  return l === 'ja' || l === 'zh' ? l : 'en';
+}
+
+// ───────── Stages ─────────
+//
+// A stage is a list of segments from left to right: [width, ground height, things], in tiles.
+// Ground height 0 is a pit. A thing is "<kind><column>,<height>,<extra>,<extra2>"; the column counts
+// from the segment's left edge, the height from its ground (in a pit, from the ground before it).
+//   @ start   C checkpoint   B boss arena (20 tiles from here)   h hint, extra is the index
+//   = walkway, extra is its length   x / y moving walkway, extra is the reach   j steam jet, extra is its delay
+//   r roller   w shear walker   t sprinkler turret   d watering drone
+//   c flying pod, extra is what it drops (1 pollen, 2 walnut, 3 vine, 0 heart)
+//   W wave: extra is the kind (0 roller, 1 walker, 2 drone), extra2 the number
+//   p tall plant   q flower pot   v pipe
+
+type Segment = [number, number, string];
+interface Stage { par: number; segments: Segment[] }
+
+const STAGES: Stage[] = [
+  {
+    par: 130,
+    segments: [
+      [16, 3, '@3 p1 h7,4,0 q9 r12 r14'],
+      [8, 4, 'd5,4 p6 h3,4,1'],
+      [13, 3, 'c5,4,1 h5,5.6,2 p1 r9 r11 q7'],
+      [3, 0, ''],
+      [15, 3, '=3,2.2,4 t9 p13 w12'],
+      [5, 0, '=1,1,3 d3,4.5'],
+      [12, 4, 'w6 t9 q2 p4 h2,4,3'],
+      [10, 3, 'C3 p6 q8'],
+      [18, 3, 'W2,0,0,6 =5,2.2,4 =10,4.2,4 t12,4.2 p1 p15'],
+      [7, 0, 'x3,0.6,1.6'],
+      [13, 5, 'w5 t9 c6,3.8,2 w11 p2'],
+      [11, 3, 'r3 r5 r7 q9 d8,4.4'],
+      [4, 0, '=1,1,2'],
+      [18, 3, 'W3,0,1,3 =4,2.2,3 =9,2.2,3 =13,4.2,3 c12,6,3 q2'],
+      [8, 3, 'C3 c5,4,0 p6'],
+      [22, 3, 'B1 =4,2.3,4 =12,2.3,4'],
+    ],
+  },
+  {
+    par: 160,
+    segments: [
+      [14, 3, '@3 v1 c8,4,1 r11 v12'],
+      [10, 3, 'j3,0,0 j6,0,0.8 h4,4.4,5 t9'],
+      [6, 0, '=0.5,1,2 =3.5,2.4,2 d3,5'],
+      [12, 5, 'w5 w9 v3 d7,4.2'],
+      [9, 8, '=-5,-0.9,3 t6 v2 c4,3.6,2'],
+      [8, 0, 'x2,0,1.5 x6,-1.6,1.5 d4,3.4'],
+      [12, 5, 'C2 v4 j7,0,0 j9,0,0.6 r11'],
+      [18, 3, 'W2,0,2,4 =3,2.2,4 =8,4.2,4 =13,2.2,3 t9,4.2 v1 v16 h4,4.6,4'],
+      [6, 0, 'y1.5,1,1.6 y4.5,2.6,1.6'],
+      [12, 7, 'w4 w7 t10 v2 c6,3.6,3'],
+      [7, 4, 'j2,0,0 j5,0,0.9 r4'],
+      [16, 3, 'W2,0,1,4 =4,2.2,4 =10,2.2,4 d8,4.4 v7'],
+      [5, 0, 'x2,0.8,1.2 d2,4.8'],
+      [10, 5, 't4 t8 w6 q2 =3,2.2,4'],
+      [9, 3, 'C3 c6,4,0 c8,4.4,1 v1'],
+      [22, 3, 'B1 =3,2.3,4 =13,2.3,4'],
+    ],
+  },
+];
+
+interface Thing { kind: string; x: number; y: number; extra: number; more: number }
+interface Block { x: number; w: number; top: number }
+
+/** Turn a stage into world pixels. It starts at x = 0 and y = 0 is its lowest line. */
+function layout(stage: Stage): { blocks: Block[]; things: Thing[]; width: number } {
+  const blocks: Block[] = [], things: Thing[] = [];
+  let col = 0, base = 3;
+  for (const [w, g, text] of stage.segments) {
+    if (g > 0) {
+      base = g;
+      const last = blocks[blocks.length - 1];
+      // Neighbouring segments of one height become one block, so there is no seam to trip on.
+      if (last && last.top === g * T && last.x + last.w === col * T) last.w += w * T;
+      else blocks.push({ x: col * T, w: w * T, top: g * T });
+    }
+    for (const word of text.split(' ')) {
+      const m = /^([^\d.,-])(-?[\d.]+)(?:,(-?[\d.]+))?(?:,(-?[\d.]+))?(?:,(-?[\d.]+))?$/.exec(word);
+      if (m) things.push({ kind: m[1], x: (col + Number(m[2]) + 0.5) * T, y: (base + Number(m[3] ?? 0)) * T, extra: Number(m[4] ?? 0), more: Number(m[5] ?? 0) });
+    }
+    col += w;
+  }
+  return { blocks, things, width: col * T };
+}
+
+// ───────── Helpers ─────────
+
+const clamp = (v: number, lo: number, hi: number): number => Math.max(lo, Math.min(hi, v));
+const approach = (v: number, to: number, step: number): number => (v < to ? Math.min(to, v + step) : Math.max(to, v - step));
+/** Frame-rate independent smoothing factor. */
+const ease = (rate: number, dt: number): number => 1 - Math.exp(-rate * dt);
+const rect = (width: number, height: number, color: string, radius = 0): ShapeDef => ({ kind: 'rect', width, height, color, radius });
+const circle = (radius: number, color: string): ShapeDef => ({ kind: 'circle', radius, color });
+
+function put(ctx: Ctx, x: number, y: number, layer: number, shape: ShapeDef, angle = 0, tags: string[] = []): Actor {
+  const a = ctx.world.spawn({ x, y, shape, layer, tags });
+  if (angle) a.angle = angle;
+  return a;
+}
+
+function label(ctx: Ctx, x: number, y: number, text: string, size: number, color: string, layer = 60): Actor {
+  return ctx.world.spawn({ x, y, text: { text, size, color, align: 'center' }, layer });
+}
+
+// ───────── Pictures ─────────
+//
+// Everything has a look made of shapes. Naming a picture in READY switches that one thing to
+// its file in assets/; the others keep their shapes. art.md lists size and content of each file.
+
+const READY: string[] = [];
+
+/** Display size of every picture (of one frame for a sheet). The files may be larger, for sharp screens. */
+const SIZE: Record<string, [number, number]> = {
+  hero: [96, 96], roller: [72, 60], walker: [80, 88], drone: [80, 64],
+  gun: [64, 32], turret: [64, 64], pod: [64, 48], boss1: [240, 170], boss1_saw: [72, 72], boss2: [260, 150], boss2_pod: [72, 72],
+  seed_pollen: [44, 44], seed_walnut: [44, 44], seed_vine: [44, 44], heart: [40, 40],
+  plant: [120, 190], pot: [64, 72], pipe: [72, 200], flag_off: [48, 100], flag_on: [48, 100],
+  sky1: [1000, 580], sky2: [1000, 580], far1: [1560, 420], far2: [1600, 420], near1: [1710, 330], near2: [1820, 330],
+};
+
+/** Sheet files are drawn this many times larger than they show. */
+const SHEET_SCALE = 2;
+
+const cell = (name: string): { frameWidth: number; frameHeight: number } => ({ frameWidth: SIZE[name][0] * SHEET_SCALE, frameHeight: SIZE[name][1] * SHEET_SCALE });
+const once = (...frames: number[]): { frames: number[]; fps: number } => ({ frames, fps: 1 });
+const ALL_SHEETS: Record<string, SheetDef> = {
+  hero: {
+    file: 'hero.png', ...cell('hero'),
+    anims: { idle: { frames: [0, 1], fps: 2 }, lie: once(2), hurt: once(3), run: { frames: [4, 5, 6, 7, 8, 9, 10, 11], fps: 14 }, jump: once(12), fall: once(13), win: { frames: [14, 15], fps: 3 } },
+  },
+  roller: { file: 'roller.png', ...cell('roller'), anims: { move: { frames: [0, 1, 2, 3], fps: 12 } } },
+  walker: { file: 'walker.png', ...cell('walker'), anims: { move: { frames: [0, 1, 2, 3], fps: 8 } } },
+  drone: { file: 'drone.png', ...cell('drone'), anims: { move: { frames: [0, 1], fps: 14 } } },
+};
+const SHEETS: Record<string, SheetDef> = Object.fromEntries(Object.entries(ALL_SHEETS).filter(([n]) => READY.includes(n)));
+const IMAGES: Record<string, string> = Object.fromEntries(Object.keys(SIZE).filter((n) => READY.includes(n) && !ALL_SHEETS[n]).map((n) => [n, n + '.png']));
+
+/** A picture, or the first frame of a sheet, at its display size. */
+function picture(ctx: Ctx, name: string, x: number, y: number, layer: number, tags: string[] = []): Actor {
+  const [width, height] = SIZE[name];
+  return ctx.world.spawn({ x, y, layer, tags, size: { width, height }, ...(SHEETS[name] ? { sheet: { name } } : { image: name }) });
+}
+
+/** The feet stand this far above the bottom edge of a sheet frame. */
+const FEET_LINE = 4;
+
+/** One piece of a look: offset from the thing's origin (feet or centre), shape, angle and a role for motion. */
+type Piece = [number, number, ShapeDef, number?, string?];
+
+/** Something drawn either as a set of shapes or, once its picture exists, as that picture. */
+class Look {
+  readonly parts: { a: Actor; ox: number; oy: number; rot: number; role: string }[] = [];
+  readonly drawn: boolean;
+  private anim = '';
+  /** `foot` tells that the origin is at the feet, so a picture is lifted by half its height. */
+  constructor(ctx: Ctx, name: string, layer: number, pieces: Piece[], foot: boolean, tags: string[] = []) {
+    const sheet = SHEETS[name];
+    this.drawn = Boolean(sheet || IMAGES[name]);
+    if (this.drawn) {
+      const a = picture(ctx, name, 0, 0, layer, tags);
+      this.parts.push({ a, ox: 0, oy: foot ? a.height / 2 - (sheet ? FEET_LINE : 0) : 0, rot: 0, role: 'picture' });
+      if (sheet) this.play(Object.keys(sheet.anims!)[0]);
+    } else pieces.forEach(([ox, oy, shape, rot = 0, role = ''], i) => {
+      this.parts.push({ a: put(ctx, 0, 0, layer + i * 0.001, shape, rot, i ? [] : tags), ox, oy, rot, role });
+    });
+  }
+  play(anim: string): void {
+    if (!this.drawn || anim === this.anim) return;
+    this.anim = anim;
+    this.parts[0].a.play(anim);
+  }
+  /** Put the whole thing somewhere; `move` may shift single pieces by their role. */
+  place(x: number, y: number, face = 1, angle = 0, sx = 1, sy = 1, move?: (role: string) => [number, number, number] | null): void {
+    const c = Math.cos((angle * Math.PI) / 180), s = Math.sin((angle * Math.PI) / 180);
+    for (const p of this.parts) {
+      const m = p.role && move ? move(p.role) : null;
+      const ox = (p.ox + (m ? m[0] : 0)) * sx, oy = (p.oy + (m ? m[1] : 0)) * sy;
+      p.a.x = x + face * (ox * c - oy * s);
+      p.a.y = y + ox * s + oy * c;
+      p.a.angle = face * (p.rot + (m ? m[2] : 0) + angle);
+      p.a.scaleX = sx * (this.drawn ? face : 1);
+      p.a.scaleY = sy;
+    }
+  }
+  set alpha(v: number) { for (const p of this.parts) p.a.alpha = v; }
+  set visible(v: boolean) { for (const p of this.parts) p.a.visible = v; }
+  kill(): void { for (const p of this.parts) p.a.kill(); }
+}
+
+const SOUNDS: Record<string, string> = Object.fromEntries([
+  'pea', 'pollen', 'walnut', 'vine', 'jump', 'land', 'clank', 'boom', 'bigboom', 'hurt', 'pickup', 'heart', 'flag', 'enemyshot', 'steam', 'alarm', 'saw', 'win', 'fail', 'select',
+].map((n) => [n, n + '.wav']));
+const MUSIC: Record<string, string> = { garden: 'garden.wav', boiler: 'boiler.wav', boss: 'boss.wav' };
+
+/** Load every sound early, silently, so the first shot is not late. */
+function warmSounds(ctx: Ctx): void {
+  for (const name of Object.keys(SOUNDS)) ctx.audio.play(name, { volume: 0 });
+}
+
+const SAVE = 'progress';
+interface Progress { cleared: number; best: number[]; medals: string[] }
+
+function loadProgress(ctx: Ctx): Progress {
+  const p = ctx.save.get<Progress | null>(SAVE, null);
+  if (p && Array.isArray(p.best) && Array.isArray(p.medals)) return p;
+  return { cleared: 0, best: STAGES.map(() => 0), medals: STAGES.map(() => '') };
+}
+
+// ───────── Particles ─────────
+// Reused actors: creating and destroying a node per spark would cost more than the spark is worth.
+
+interface Bit { a: Actor; size: number; vx: number; vy: number; g: number; life: number; max: number; grow: number }
+
+class Sparks {
+  private pools: Record<string, Bit[]> = {};
+  constructor(private ctx: Ctx, private layer: number) {}
+
+  /** `grow` 0 makes the bit shrink to nothing; above 0 it swells by that factor instead. */
+  emit(color: string, x: number, y: number, vx: number, vy: number, life: number, size: number, g = 0, grow = 0): void {
+    const pool = this.pools[color] ?? (this.pools[color] = []);
+    let bit = pool.find((b) => b.life <= 0);
+    if (!bit) {
+      if (pool.length >= 44) return;
+      bit = { a: put(this.ctx, x, y, this.layer, circle(10, color)), size: 1, vx, vy, g, life, max: life, grow };
+      pool.push(bit);
+    }
+    Object.assign(bit, { size: size / 10, vx, vy, g, life, max: life, grow });
+    bit.a.x = x;
+    bit.a.y = y;
+    bit.a.scaleX = bit.a.scaleY = bit.size;
+    bit.a.visible = true;
+  }
+
+  burst(color: string, x: number, y: number, n: number, speed: number, size: number, g = 900, from = 0, to = 360): void {
+    const r = this.ctx.random;
+    for (let i = 0; i < n; i++) {
+      const a = (r.range(from, to) * Math.PI) / 180, s = speed * r.range(0.35, 1);
+      this.emit(color, x, y, Math.cos(a) * s, Math.sin(a) * s, r.range(0.3, 0.7), size * r.range(0.6, 1.2), g);
+    }
+  }
+
+  step(dt: number): void {
+    for (const color of Object.keys(this.pools)) for (const b of this.pools[color]) {
+      if (b.life <= 0) continue;
+      b.life -= dt;
+      if (b.life <= 0) { b.a.visible = false; continue; }
+      b.vy -= b.g * dt;
+      b.a.x += b.vx * dt;
+      b.a.y += b.vy * dt;
+      const k = b.life / b.max, size = b.size * (b.grow ? 1 + (1 - k) * b.grow : k);
+      b.a.scaleX = b.a.scaleY = size;
+      b.a.alpha = Math.min(1, k * 1.6);
+    }
+  }
+}
+
+// ───────── The gardener ─────────
+
+interface HeroPose { x: number; foot: number; face: number; vx: number; vy: number; grounded: boolean; lying: boolean; aim: number; hurt: boolean; win?: boolean }
+
+class Hero {
+  private body: Look;
+  private gun: Look;
+  private t = 0;
+  private run = 0;
+  private kick = 0;
+  private aim = 0;
+  sx = 1;
+  sy = 1;
+
+  constructor(ctx: Ctx) {
+    this.body = new Look(ctx, 'hero', 10, [
+      [-7, 9, rect(11, 18, PAL.denimDark, 4), 0, 'legB'], [-5, 2, rect(15, 7, PAL.boot, 3), 0, 'legB'],
+      [6, 9, rect(11, 18, PAL.denim, 4), 0, 'legA'], [8, 2, rect(15, 7, PAL.boot, 3), 0, 'legA'],
+      [-13, 30, rect(10, 20, PAL.leafDark, 4), 0, 'top'],
+      [0, 27, rect(24, 24, PAL.shirt, 7), 0, 'top'], [0, 21, rect(25, 16, PAL.denim, 5), 0, 'top'],
+      [5, 32, rect(4, 13, PAL.denim, 1), 0, 'top'], [-5, 32, rect(4, 13, PAL.denim, 1), 0, 'top'],
+      [-10, 46, rect(12, 18, PAL.hair, 6), 0, 'head'], [1, 48, rect(24, 22, PAL.skin, 9), 0, 'head'],
+      [8, 48, rect(4, 7, PAL.ink, 2), 0, 'head'], [5, 42, rect(6, 3, '#ef9d86', 1), 0, 'head'],
+      [-3, 55, rect(18, 6, PAL.hair, 3), 0, 'head'],
+      [0, 59, rect(44, 6, PAL.strawDark, 3), 4, 'head'], [-1, 60, rect(44, 5, PAL.straw, 2), 4, 'head'],
+      [-2, 66, rect(24, 13, PAL.straw, 6), 4, 'head'], [-2, 62, rect(25, 4, PAL.accent, 1), 4, 'head'],
+    ], true, []);
+    this.gun = new Look(ctx, 'gun', 10.5, [
+      [4, 0, rect(26, 12, PAL.gunDark, 4)], [6, 1, rect(24, 8, PAL.gun, 3)], [26, 0, rect(22, 9, PAL.gun, 3)],
+      [37, 0, rect(8, 15, PAL.brass, 3)], [0, 9, circle(8, PAL.lamp)], [0, 9, circle(5, PAL.leaf)],
+      [10, -5, circle(5, PAL.skin)], [-6, -3, circle(5, PAL.skin)],
+    ], false);
+  }
+
+  /** Where shots leave the cannon. */
+  muzzle(p: HeroPose): { x: number; y: number } {
+    const a = (p.aim * Math.PI) / 180;
+    return { x: p.x + Math.cos(a) * p.face * 40, y: p.foot + (p.lying ? 13 : 31) + Math.sin(a) * 40 };
+  }
+
+  recoil(): void { this.kick = 1; }
+
+  set alpha(v: number) { this.body.alpha = v; this.gun.alpha = v; }
+
+  step(p: HeroPose, dt: number): void {
+    this.t += dt;
+    const speed = Math.min(1, Math.abs(p.vx) / RUN);
+    this.run += dt * speed * 17;
+    this.kick *= Math.exp(-18 * dt);
+    this.sx += (1 - this.sx) * ease(14, dt);
+    this.sy += (1 - this.sy) * ease(14, dt);
+    this.aim += (p.aim - this.aim) * ease(30, dt);
+    const breath = Math.sin(this.t * 3) * 0.8, bob = p.grounded && speed > 0.1 ? Math.abs(Math.sin(this.run)) * 3 : breath;
+    if (this.body.drawn) {
+      this.body.play(p.win ? 'win' : p.hurt ? 'hurt' : p.lying ? 'lie' : !p.grounded ? (p.vy > 0 ? 'jump' : 'fall') : speed > 0.1 ? 'run' : 'idle');
+      this.body.place(p.x, p.foot, p.face, 0, this.sx, this.sy);
+    } else this.body.place(p.x, p.foot, p.face, p.hurt ? 14 : 0, this.sx, this.sy, (role) => {
+      if (p.lying) {
+        // Flat on the ground: legs stretched back, head low.
+        if (role === 'legA' || role === 'legB') return [-26, 1, -84];
+        return role === 'head' ? [6, -33, 0] : [-6, -17, -62];
+      }
+      if (role === 'legA' || role === 'legB') {
+        const phase = this.run + (role === 'legA' ? 0 : Math.PI);
+        if (!p.grounded) return role === 'legA' ? [3, 6, 24] : [-4, 3, -30];
+        return speed > 0.1 ? [Math.sin(phase) * 9, Math.max(0, Math.cos(phase)) * 6, Math.sin(phase) * 28] : null;
+      }
+      return role === 'head' ? [this.aim * 0.03, bob * 1.2, this.aim * 0.12] : [0, bob, p.grounded ? -speed * 4 : 0];
+    });
+    const a = (this.aim * Math.PI) / 180, back = this.kick * 7;
+    this.gun.place(p.x + p.face * (4 - Math.cos(a) * back), p.foot + (p.lying ? 13 : 28 + bob) - Math.sin(a) * back, p.face, this.aim);
+  }
+}
+
+// ───────── Backdrop ─────────
+
+/** Layers that move slower than the camera. Call the result after moving the camera. */
+function backdrop(ctx: Ctx, stage: number): (dt: number) => void {
+  const th = THEMES[stage], n = stage + 1;
+  const fixed: { a: Actor; x: number; y: number }[] = [];
+  const far: { a: Actor; x: number; y: number; k: number; span: number; spin: number }[] = [];
+  const motes: { a: Actor; x: number; y: number; v: number; p: number }[] = [];
+  const r = ctx.random;
+  const pin = (x: number, y: number, layer: number, shape: ShapeDef, angle = 0): void => { fixed.push({ a: put(ctx, x, y, layer, shape, angle), x, y }); };
+  const drift = (x: number, y: number, layer: number, shape: ShapeDef, k: number, span: number, angle = 0, spin = 0): void => {
+    far.push({ a: put(ctx, x, y, layer, shape, angle), x, y, k, span, spin });
+  };
+  const strip = (name: string, y: number, layer: number, k: number): boolean => {
+    if (!IMAGES[name]) return false;
+    // Two copies of a wide repeating picture take turns, so there is never a gap.
+    for (const i of [0, 1]) {
+      const a = picture(ctx, name, 0, y, layer);
+      far.push({ a, x: i * a.width, y, k, span: a.width * 2, spin: 0 });
+    }
+    return true;
+  };
+
+  if (IMAGES['sky' + n]) fixed.push({ a: picture(ctx, 'sky' + n, 0, 0, -100), x: 0, y: 0 });
+  else th.sky.forEach((c, i) => { const top = H / 2 + 20 - i * 105, h = top + H / 2 + 20; pin(0, top - h / 2, -100 + i, rect(W + 40, h, c)); });
+
+  if (stage === 0) {
+    // Morning light, the ribs of the glass roof, rows of hedges and palms.
+    if (!strip('far1', -60, -90, 0.12)) {
+      drift(250, 150, -91, circle(74, '#fffbe0'), 0, 1300);
+      for (let i = 0; i < 6; i++) {
+        const x = i * 260;
+        drift(x, 0, -88, rect(9, 620, th.frame), 0.16, 1560);
+        drift(x + 65, 205, -88, rect(180, 7, th.frame), 0.16, 1560, 38);
+        drift(x + 195, 205, -88, rect(180, 7, th.frame), 0.16, 1560, -38);
+        drift(x + 130, 100, -88, rect(262, 5, th.frame), 0.16, 1560);
+      }
+      for (let i = 0; i < 9; i++) drift(i * 170, -210 + ((i * 37) % 60), -80, circle(100 + ((i * 29) % 40), th.far), 0.3, 1530);
+    }
+    if (!strip('near1', -200, -70, 0.5)) for (let i = 0; i < 9; i++) {
+      const x = i * 190, h = 150 + ((i * 53) % 110);
+      drift(x, -300 + h / 2, -70, rect(10, h, th.near, 4), 0.5, 1710);
+      for (const q of [-62, -28, 28, 62]) drift(x + q * 0.6, -300 + h - Math.abs(q) * 0.25, -69.9, rect(74, 17, th.near, 8), 0.5, 1710, -q * 0.62);
+      drift(x + 95, -290, -69.8, circle(78, th.near), 0.5, 1710);
+    }
+  } else {
+    // Boilers, pipes and slow flywheels in the dark.
+    if (!strip('far2', -60, -90, 0.12)) {
+      for (let i = 0; i < 5; i++) {
+        const x = i * 320;
+        drift(x, -10, -88, rect(150, 330, th.far, 60), 0.18, 1600);
+        drift(x, 60, -87.9, rect(164, 14, th.frame, 4), 0.18, 1600);
+        drift(x, -90, -87.9, rect(164, 14, th.frame, 4), 0.18, 1600);
+        drift(x, -20, -87.8, circle(30, '#ffb25a'), 0.18, 1600);
+        drift(x, -20, -87.7, circle(20, '#ffe08a'), 0.18, 1600);
+        drift(x + 160, 210, -87, rect(330, 22, th.far), 0.18, 1600);
+        drift(x + 160, 0, -86, circle(62, th.near), 0.25, 1600);
+        for (let q = 0; q < 3; q++) drift(x + 160, 0, -85.9, rect(150, 12, th.near, 4), 0.25, 1600, q * 60, 16);
+      }
+    }
+    if (!strip('near2', -200, -70, 0.5)) for (let i = 0; i < 7; i++) {
+      const x = i * 260;
+      drift(x, -60, -70, rect(24, 560, th.near), 0.5, 1820);
+      drift(x + 130, -190, -70, rect(262, 20, th.near), 0.5, 1820);
+      drift(x, -190, -69.9, rect(40, 36, th.near, 6), 0.5, 1820);
+      drift(x + 130, -286, -69.9, rect(120, 170, th.near, 12), 0.5, 1820);
+    }
+  }
+  for (let i = 0; i < 14; i++) motes.push({ a: put(ctx, 0, 0, -60, circle(r.range(1.5, 3.5), stage ? '#ffb86a' : '#ffffff')), x: r.range(0, W), y: r.range(0, H), v: r.range(8, 26), p: r.range(0, 6) });
+
+  let t = 0;
+  return (dt) => {
+    t += dt;
+    const cx = ctx.camera.x, cy = ctx.camera.y;
+    for (const f of fixed) { f.a.x = cx + f.x; f.a.y = cy + f.y; }
+    for (const f of far) {
+      // Wrap each piece around the screen, so a short set of shapes covers any stage length.
+      const x = (((f.x - cx * f.k) % f.span) + f.span) % f.span - f.span / 2;
+      f.a.visible = Math.abs(x) < W / 2 + (f.span > 2000 ? f.span : 340);
+      f.a.x = cx + x;
+      f.a.y = cy + f.y - Math.max(0, cy - H / 2) * f.k * 0.35;
+      if (f.spin) f.a.angle += f.spin * dt;
+    }
+    for (const m of motes) {
+      m.y = (m.y + m.v * dt * (stage ? 1 : 0.6)) % H;
+      m.a.x = cx - W / 2 + (((m.x + Math.sin(t * 0.7 + m.p) * 26 - cx * 0.4) % W) + W) % W;
+      m.a.y = cy - H / 2 + m.y;
+      m.a.alpha = 0.35 + 0.35 * Math.sin(t * 2 + m.p);
+    }
+  };
+}
+
+// ───────── Menus ─────────
+
+interface MenuItem { x: number; y: number; w: number; h: number; text: string; primary?: boolean; enabled?: boolean; onPick: () => void }
+
+/** Buttons that work by touch, by mouse and by keyboard (left / right plus jump or fire). */
+class Menu {
+  private items: { def: MenuItem; back: Actor; ring: Actor }[];
+  /** Direction held last frame; null until the first frame, so a key held from the stage does not move the choice. */
+  private held: number | null = null;
+  private age = 0;
+  private done = false;
+
+  constructor(private ctx: Ctx, defs: MenuItem[], private index = 0) {
+    this.items = defs.map((def, i) => {
+      const on = def.enabled !== false;
+      const ring = put(ctx, def.x, def.y, 50, rect(def.w + 8, def.h + 8, PAL.gold, 18));
+      const back = put(ctx, def.x, def.y, 51, rect(def.w, def.h, def.primary ? PAL.accent : PAL.panelLit, 15));
+      if (def.text) label(ctx, def.x, def.y, def.text, 23, on ? PAL.text : PAL.dim, 52);
+      if (!on) back.alpha = 0.5;
+      back.onTap(() => { if (on) { this.index = i; this.pick(); } });
+      return { def, back, ring };
+    });
+  }
+
+  private pick(): void {
+    const it = this.items[this.index];
+    // The short wait keeps a shot fired at the end of a stage from choosing a button.
+    if (this.done || this.age < 0.7) return;
+    this.done = true;
+    this.ctx.audio.play('select');
+    void it.back.tween({ scaleX: 0.92, scaleY: 0.86 }, 0.07);
+    this.ctx.time.after(0.13, () => it.def.onPick());
+  }
+
+  /** Allow another choice, for items that do not leave the scene. */
+  again(): void {
+    this.done = false;
+    for (const it of this.items) void it.back.tween({ scaleX: 1, scaleY: 1 }, 0.1);
+  }
+
+  step(dt: number): void {
+    this.age += dt;
+    const x = this.ctx.input.stick('move').x, dir = x > 0.5 ? 1 : x < -0.5 ? -1 : 0;
+    if (dir !== this.held) {
+      const fresh = this.held !== null;
+      this.held = dir;
+      if (dir && fresh && !this.done) {
+        let i = this.index + dir;
+        while (this.items[i]?.def.enabled === false) i += dir;
+        if (this.items[i]) { this.index = i; this.ctx.audio.play('land', { volume: 0.6 }); }
+      }
+    }
+    this.items.forEach((it, i) => { it.ring.visible = i === this.index; it.ring.alpha = 0.75 + 0.25 * Math.sin(this.age * 6); });
+    if (this.ctx.input.pressed('jump') || this.ctx.input.pressed('fire')) this.pick();
+  }
+}
+
+// ───────── Scene data ─────────
+
+interface PlayData { stage: number; from?: number; score?: number; kills?: number; hits?: number; time?: number; weapon?: number; level?: number; retries?: number }
+interface ResultData { won: boolean; stage: number; score: number; kills: number; hits: number; time: number; hearts: number; retries: number; from?: number }
+
+/** Medal of a cleared stage: S for hardly a scratch, C after using a checkpoint. */
+const medalOf = (r: ResultData): string => (r.retries > 0 ? 'C' : r.hits <= 2 ? 'S' : r.hits <= 5 ? 'A' : 'B');
+
+// ───────── Title ─────────
+
+function enterTitle(ctx: Ctx, raw?: unknown): void {
+  const lang = langOf(ctx), progress = loadProgress(ctx), sky = backdrop(ctx, 0), hero = new Hero(ctx);
+  warmSounds(ctx);
+  ctx.audio.music('garden', { volume: 0.35 });
+  put(ctx, 0, -245, 0, rect(W + 20, 60, THEMES[0].soil));
+  put(ctx, 0, -218, 1, rect(W + 20, 12, THEMES[0].top));
+  const size = lang === 'en' ? 78 : 92;
+  const shadow = label(ctx, 5, 178, TEXT.title[lang], size, PAL.rustDark, 59), title = label(ctx, 0, 184, TEXT.title[lang], size, PAL.text);
+  label(ctx, 0, 116, TEXT.tagline[lang], 22, PAL.rustDark);
+  label(ctx, 0, 84, TEXT.pick[lang], 18, PAL.panelLit);
+  label(ctx, 0, -120, TEXT.keys[lang], 16, PAL.panelLit);
+
+  const asked = (raw as { stage?: number } | undefined)?.stage;
+  const menu = new Menu(ctx, STAGES.map((_, i) => ({
+    x: (i - 0.5) * 300, y: -8, w: 272, h: 124, text: '', enabled: i <= progress.cleared,
+    onPick: () => ctx.goto('play', { stage: i } satisfies PlayData),
+  })), clamp(asked ?? progress.cleared, 0, STAGES.length - 1));
+  STAGES.forEach((_, i) => {
+    const x = (i - 0.5) * 300, open = i <= progress.cleared;
+    label(ctx, x, 26, STAGE_NAMES[i][lang], 25, open ? PAL.text : PAL.dim);
+    label(ctx, x, -16, open ? `${TEXT.best[lang]} ${progress.best[i]}` : TEXT.locked[lang], 18, open ? PAL.gold : PAL.dim);
+    if (progress.medals[i]) label(ctx, x + 104, -42, progress.medals[i], 32, PAL.accent);
+  });
+
+  // The gardener patrols the bottom of the screen and waters nothing in particular.
+  const p: HeroPose = { x: -260, foot: -212, face: 1, vx: 0, vy: 0, grounded: true, lying: false, aim: 0, hurt: false };
+  let t = 0, next = 1, want = 1;
+  ctx.world.spawn({
+    x: 0, y: 0,
+    update(_self: Actor, dt: number) {
+      t += dt;
+      next -= dt;
+      if (next <= 0) { next = ctx.random.range(0.8, 2.2); want = ctx.random.pick([-1, 0, 1]); p.aim = want ? 0 : ctx.random.pick([0, 45, 90]); }
+      if (p.x > 380) want = -1;
+      if (p.x < -380) want = 1;
+      p.vx = approach(p.vx, want * 170, 900 * dt);
+      if (want) p.face = want;
+      p.x += p.vx * dt;
+      hero.step(p, dt);
+      title.y = 184 + Math.sin(t * 1.5) * 4;
+      shadow.y = title.y - 6;
+      sky(dt);
+      menu.step(dt);
+    },
+  });
+  sky(0);
+}
+
+// ───────── Result ─────────
+
+function enterResult(ctx: Ctx, raw?: unknown): void {
+  const r = raw as ResultData, lang = langOf(ctx), sky = backdrop(ctx, r.stage), sparks = new Sparks(ctx, 24), hero = new Hero(ctx);
+  const last = r.stage === STAGES.length - 1, progress = loadProgress(ctx), medal = r.won ? medalOf(r) : '';
+  const bonus = r.won ? r.hearts * 300 + Math.max(0, Math.round((STAGES[r.stage].par - r.time) * 20)) : 0;
+  const total = r.score + bonus, newBest = r.won && total > progress.best[r.stage];
+  if (r.won) {
+    progress.cleared = Math.max(progress.cleared, r.stage + 1);
+    progress.best[r.stage] = Math.max(progress.best[r.stage], total);
+    const order = 'SABC', old = progress.medals[r.stage];
+    if (!old || order.indexOf(medal) < order.indexOf(old)) progress.medals[r.stage] = medal;
+    ctx.save.set(SAVE, progress);
+  }
+  ctx.platform.event(r.won ? 'level_end' : 'game_over', { level: r.stage + 1, score: total, time: Math.round(r.time) });
+  // The ranking counts the sum of the best result of every stage.
+  ctx.platform.rank.submit(Math.max(progress.best.reduce((a, b) => a + b, 0), total));
+  if (r.won) ctx.audio.music('garden', { volume: 0.3 });
+
+  const th = THEMES[r.stage];
+  put(ctx, 0, -245, 0, rect(W + 20, 60, th.soil));
+  put(ctx, 0, -218, 1, rect(W + 20, 12, th.top));
+  put(ctx, 0, 122, 49, rect(620, 232, PAL.panel, 24));
+  const head = label(ctx, 0, 202, r.won ? TEXT.won[lang] : TEXT.lost[lang], 40, r.won ? PAL.gold : PAL.dim);
+  head.scaleX = head.scaleY = 0.4;
+  void head.tween({ scaleX: 1, scaleY: 1 }, 0.4, 'back');
+  const count = label(ctx, 0, 144, '0', 56, PAL.text);
+  label(ctx, 0, 94, `${TEXT.kills[lang]} ${r.kills}    ${TEXT.hits[lang]} ${r.hits}    ${TEXT.time[lang]} ${Math.round(r.time)}${TEXT.sec[lang]}`, 19, PAL.dim);
+  const note = !r.won ? TEXT.lostTip : last ? TEXT.ending : newBest ? TEXT.newBest : null;
+  if (note) label(ctx, 0, 44, note[lang], 19, PAL.gold);
+  if (medal) {
+    const m = label(ctx, 236, 150, medal, 96, PAL.accent);
+    m.alpha = 0;
+    ctx.time.after(1.1, () => {
+      m.alpha = 1;
+      m.scaleX = m.scaleY = 2.4;
+      void m.tween({ scaleX: 1, scaleY: 1 }, 0.22, 'in');
+      ctx.audio.play('flag');
+      ctx.camera.shake(5, 0.2);
+    });
+  }
+
+  let leaving = false;
+  /** Leave through the platform's ad break: this is the natural pause of the game. */
+  const leave = (scene: string, data: unknown): void => {
+    if (leaving) return;
+    leaving = true;
+    void ctx.platform.ads.break().then(() => ctx.goto(scene, data));
+  };
+  const back: PlayData = { stage: r.stage, from: r.from, kills: r.kills, hits: r.hits, time: r.time, score: Math.floor(r.score / 2), retries: r.retries + 1, weapon: 1 };
+  const saved = !r.won && r.from !== undefined;
+  const items: Pick<MenuItem, 'text' | 'primary' | 'onPick'>[] = [];
+  if (r.won && !last) items.push({ text: TEXT.next[lang], primary: true, onPick: () => leave('play', { stage: r.stage + 1 }) });
+  if (saved) items.push({ text: TEXT.goOn[lang], primary: true, onPick: () => leave('play', back) });
+  items.push({ text: r.won ? TEXT.again[lang] : TEXT.restart[lang], primary: items.length === 0, onPick: () => leave('play', { stage: r.stage }) });
+  if (saved && ctx.platform.ads.rewardReady) items.push({
+    text: TEXT.revive[lang],
+    onPick: () => {
+      void ctx.platform.ads.reward().then((seen) => { if (seen) ctx.goto('play', { ...back, score: r.score, retries: r.retries, weapon: 1, level: 2 }); else menu.again(); });
+    },
+  });
+  else items.push({ text: TEXT.rank[lang], onPick: () => { ctx.platform.rank.show(); menu.again(); } });
+  items.push({ text: TEXT.toTitle[lang], onPick: () => leave('title', { stage: r.stage }) });
+  const menu: Menu = new Menu(ctx, items.map((it, i) => ({ ...it, x: (i - (items.length - 1) / 2) * 186, y: -46, w: 170, h: 62 })));
+
+  const p: HeroPose = { x: 0, foot: -212, face: 1, vx: 0, vy: 0, grounded: true, lying: !r.won, aim: r.won ? 90 : 0, hurt: false, win: r.won };
+  let t = 0;
+  ctx.world.spawn({
+    x: 0, y: 0,
+    update(_self: Actor, dt: number) {
+      t += dt;
+      count.setText(String(Math.round(total * clamp((t - 0.2) / 0.9, 0, 1))));
+      if (r.won && ctx.random.chance(dt * 3)) sparks.burst(ctx.random.pick([PAL.flower, PAL.gold, PAL.leaf, PAL.white]), ctx.random.range(-440, 440), ctx.random.range(-60, 230), 14, 220, 8, 220);
+      if (r.won) { const beat = (t * 1.2) % 1; p.foot = -212 + (beat < 0.5 ? Math.sin(beat * 2 * Math.PI) * 34 : 0); p.grounded = beat >= 0.5; }
+      hero.step(p, dt);
+      sparks.step(dt);
+      sky(dt);
+      menu.step(dt);
+    },
+  });
+  sky(0);
+}
+
+// ───────── Play: things ─────────
+
+interface Top { l: number; r: number; y: number; solid: boolean; a: Actor }
+type FoeKind = 'roller' | 'walker' | 'turret' | 'drone' | 'pod';
+interface Foe {
+  kind: FoeKind; look: Look; x: number; y: number; vy: number; dir: number; hp: number; t: number; cool: number; flash: number;
+  home: number; wave: boolean; dead: boolean; gift: number; aim: number;
+  /** Turning barrel of a turret. */
+  barrel?: Actor;
+}
+/** Size of the hit box, health and points. Ground kinds stand on y, flying kinds have y at their centre. */
+const FOES: Record<FoeKind, { w: number; h: number; hp: number; score: number; air: boolean }> = {
+  roller: { w: 56, h: 40, hp: 2, score: 50, air: false },
+  walker: { w: 40, h: 68, hp: 4, score: 100, air: false },
+  turret: { w: 48, h: 46, hp: 6, score: 150, air: false },
+  drone: { w: 54, h: 36, hp: 2, score: 80, air: true },
+  pod: { w: 48, h: 40, hp: 2, score: 50, air: true },
+};
+
+interface Shot { parts: Actor[]; kind: string; x: number; y: number; vx: number; vy: number; g: number; life: number; r: number; dmg: number; bounces: number; pierce: boolean; done: Set<unknown>; mine: boolean }
+interface Pickup { kind: number; x: number; y: number; vy: number; look: Look; t: number; taken: boolean }
+interface Lift { a: Actor; x: number; y: number; reach: number; vertical: boolean; phase: number }
+interface Jet { x: number; y: number; t: number; column: Actor; on: boolean }
+interface Flag { x: number; y: number; on: boolean; off: Look; lit: Look }
+interface Wave { x: number; kind: FoeKind; left: number; cool: number; side: number }
+/** Part of a boss that can be shot. `soak` is the share of the damage that gets through. */
+interface Weak { x: number; y: number; w: number; h: number; soak: number; pod?: number }
+
+const PIECES: Record<FoeKind, Piece[]> = {
+  roller: [
+    [-17, 9, circle(9, PAL.steelDark), 0], [17, 9, circle(9, PAL.steelDark), 0], [0, 22, rect(52, 22, PAL.rust, 9)], [0, 31, rect(36, 12, PAL.rustLight, 6)],
+    [14, 25, circle(7, PAL.ink)], [15, 25, circle(4, PAL.lamp)], [30, 12, rect(22, 7, PAL.steelLight, 1), 24, 'blade'], [30, 12, rect(22, 7, PAL.steelLight, 1), -24, 'blade'],
+  ],
+  walker: [
+    [-8, 11, rect(9, 24, PAL.steelDark, 3), 0, 'legA'], [8, 11, rect(9, 24, PAL.steelDark, 3), 0, 'legB'], [0, 38, rect(34, 34, PAL.rust, 8)], [0, 30, rect(34, 8, PAL.rustDark, 2)],
+    [0, 60, rect(28, 18, PAL.steel, 7)], [6, 61, rect(15, 7, PAL.ink, 3)], [8, 61, circle(3.5, PAL.lamp)],
+    [24, 42, rect(34, 7, PAL.steelLight, 2), 16, 'shearA'], [24, 38, rect(34, 7, PAL.steelLight, 2), -16, 'shearB'], [12, 40, circle(6, PAL.brass)],
+  ],
+  turret: [
+    [0, 8, rect(50, 16, PAL.steelDark, 5)], [0, 20, rect(34, 18, PAL.steel, 6)], [0, 32, circle(17, PAL.rust)], [0, 32, circle(9, PAL.ink)], [0, 32, circle(5, PAL.lampHot)],
+  ],
+  drone: [
+    [0, 0, rect(40, 28, PAL.rust, 11)], [0, 4, rect(30, 10, PAL.rustLight, 5)], [12, 0, circle(7, PAL.ink)], [13, 0, circle(4, PAL.lamp)], [0, -17, rect(12, 9, PAL.brass, 2)],
+    [0, 17, rect(5, 10, PAL.steelDark, 1)], [0, 23, rect(58, 5, PAL.steelLight, 2), 0, 'rotor'],
+  ],
+  pod: [
+    [0, 0, rect(44, 28, PAL.leaf, 14)], [-10, 0, circle(8, PAL.pea)], [6, 0, circle(8, PAL.pea)], [-16, 17, rect(26, 7, PAL.white, 3), 22, 'wing'], [16, 17, rect(26, 7, PAL.white, 3), -22, 'wing'],
+  ],
+};
+const SEED_COLORS = [PAL.pea, PAL.fan, PAL.nut, PAL.beam];
+
+function enterPlay(ctx: Ctx, raw?: unknown): void {
+  const data = (raw as PlayData | undefined) ?? { stage: 0 };
+  const stage = STAGES[data.stage], th = THEMES[data.stage], lang = langOf(ctx), map = layout(stage), r = ctx.random;
+  const pf = platformer(ctx, { gravity: { x: 0, y: -GRAVITY } });
+  const sky = backdrop(ctx, data.stage), sparks = new Sparks(ctx, 24);
+  const startX = data.from ?? map.things.find((k) => k.kind === '@')!.x;
+  const song = data.stage ? 'boiler' : 'garden';
+  ctx.platform.event('level_start', { level: data.stage + 1, from: data.from === undefined ? 'start' : 'flag' });
+  ctx.audio.music(song, { volume: 0.4 });
+
+  // Static scenery is hidden while far from the camera, which keeps long stages cheap to draw.
+  const scenery: { a: Actor; x: number; r: number; on: boolean }[] = [];
+  const keep = (a: Actor, x: number, radius: number): Actor => { scenery.push({ a, x, r: radius, on: true }); return a; };
+  const still = (x: number, y: number, layer: number, shape: ShapeDef, angle = 0): Actor =>
+    keep(put(ctx, x, y, layer, shape, angle), x, shape.kind === 'rect' ? Math.max(shape.width, shape.height) / 2 : shape.radius);
+  /** A picture standing on y, if it exists. */
+  const drawn = (name: string, x: number, y: number, layer: number): boolean => {
+    if (!IMAGES[name]) return false;
+    keep(picture(ctx, name, x, y + SIZE[name][1] / 2, layer), x, SIZE[name][0] / 2);
+    return true;
+  };
+
+  // ── Ground ──
+  const tops: Top[] = [];
+  for (const b of map.blocks) {
+    const depth = b.top + 60, cx = b.x + b.w / 2, a = still(cx, b.top - depth / 2, 0, rect(b.w, depth, th.soil));
+    pf.wall(a);
+    tops.push({ l: b.x, r: b.x + b.w, y: b.top, solid: true, a });
+    still(cx, b.top - 52 - depth / 2, 0.1, rect(b.w - 20, depth, th.soilDeep, 12));
+    still(cx, b.top - 8, 1, rect(b.w, 16, th.lip));
+    still(cx, b.top - 3, 1.1, rect(b.w + 6, 9, th.top, 4));
+    for (let x = b.x + 26; x < b.x + b.w - 26; x += r.range(70, 150)) {
+      if (data.stage === 0) still(x, b.top + 5, 1.05, rect(5, 14, th.top, 2), r.range(-25, 25));
+      else still(x, b.top - 26, 0.2, circle(5, th.lip));
+    }
+  }
+  for (const x of [-20, map.width + 20]) pf.wall(ctx.world.spawn({ x, y: 1000, hit: { kind: 'rect', width: 40, height: 4000 } }));
+
+  // ── Things ──
+  const foes: Foe[] = [], shots: Shot[] = [], pickups: Pickup[] = [], lifts: Lift[] = [], jets: Jet[] = [], flags: Flag[] = [], waves: Wave[] = [];
+  const idle: Record<string, Shot[]> = {};
+  let arena = Infinity, arenaY = 0;
+
+  const addFoe = (kind: FoeKind, x: number, y: number, wave = false, gift = -1): Foe => {
+    const look = new Look(ctx, kind, 6 + (foes.length % 50) * 0.02, PIECES[kind], !FOES[kind].air, ['foe', kind]);
+    const f: Foe = { kind, look, x, y, vy: 0, dir: -1, hp: FOES[kind].hp, t: r.range(0, 2), cool: r.range(0.7, 1.6), flash: 0, home: y, wave, dead: false, gift, aim: 180 };
+    look.place(x, y);
+    look.visible = false;
+    foes.push(f);
+    return f;
+  };
+  const deck = (x: number, y: number, w: number): Actor => {
+    const a = put(ctx, x, y - 6, 2, rect(w, 12, th.deck, 3), 0, ['deck']);
+    pf.wall(a, { oneWay: true });
+    tops.push({ l: x - w / 2, r: x + w / 2, y, solid: false, a });
+    return a;
+  };
+
+  /** One builder per thing kind; `behind` marks things the player already passed before a continue. */
+  const build: Record<string, (x: number, y: number, k: Thing, behind: boolean) => void> = {
+    r: (x, y, _k, behind) => { if (!behind) addFoe('roller', x, y); },
+    w: (x, y, _k, behind) => { if (!behind) addFoe('walker', x, y); },
+    t: (x, y, _k, behind) => { if (!behind) addFoe('turret', x, y); },
+    d: (x, y, _k, behind) => { if (!behind) addFoe('drone', x, y); },
+    c: (x, y, k, behind) => { if (!behind) addFoe('pod', x, y, false, k.extra); },
+    W: (x, _y, k, behind) => { if (!behind) waves.push({ x, kind: (['roller', 'walker', 'drone'] as const)[k.extra], left: k.more, cool: 0, side: 1 }); },
+    '=': (x, y, k) => {
+      const w = k.extra * T, cx = x - T / 2 + w / 2;
+      keep(deck(cx, y, w), cx, w / 2);
+      still(cx, y - 15, 1.9, rect(w - 10, 6, th.deckDark, 2));
+      for (let i = 0; i < k.extra; i++) still(cx - w / 2 + (i + 0.5) * T, y - 16, 1.85, rect(4, 24, th.deckDark), i % 2 ? 40 : -40);
+      for (const s of [-1, 1]) still(cx + s * (w / 2 - 6), y - 200, -2, rect(7, 390, th.deckDark));
+    },
+    x: (x, y, k) => { lifts.push({ a: deck(x, y, 2.6 * T), x, y: y - 6, reach: k.extra * T, vertical: false, phase: 0 }); },
+    y: (x, y, k) => { lifts.push({ a: deck(x, y, 2.6 * T), x, y: y - 6, reach: k.extra * T, vertical: true, phase: x }); },
+    j: (x, y, k) => {
+      still(x, y + 4, 1.2, rect(40, 10, PAL.steelDark, 3));
+      still(x, y + 9, 1.3, rect(24, 7, PAL.brass, 2));
+      const column = put(ctx, x, y + 74, 7, rect(34, 134, '#f2f7f4b0', 15), 0, ['jet']);
+      column.visible = false;
+      jets.push({ x, y, t: k.more, column, on: false });
+    },
+    C: (x, y) => {
+      const on = data.from !== undefined && x <= data.from + 1;
+      const pole: Piece[] = [[0, 44, rect(7, 88, PAL.boot, 3)], [0, 5, rect(34, 12, '#c9704a', 4)]];
+      const off = new Look(ctx, 'flag_off', 3, [...pole, [9, 74, rect(20, 10, PAL.steel, 5), -40]], true);
+      const lit = new Look(ctx, 'flag_on', 3.1, [...pole, [18, 78, rect(36, 18, PAL.leaf, 9), 18], [-15, 70, rect(30, 15, PAL.leafDark, 7), -20], [0, 94, circle(11, PAL.flower)], [0, 94, circle(5, PAL.gold)]], true);
+      off.place(x, y);
+      lit.place(x, y);
+      off.visible = !on;
+      lit.visible = on;
+      flags.push({ x, y, on, off, lit });
+    },
+    B: (x, y) => { arena = x - T / 2; arenaY = y; },
+    h: (x, y, k) => {
+      const text = HINTS[k.extra][lang], w = text.length * (lang === 'en' ? 10 : 20) + 44;
+      still(x, y, 1.5, rect(w, 44, PAL.panel, 14));
+      keep(label(ctx, x, y, text, 19, PAL.text, 1.6), x, w / 2);
+    },
+    p: (x, y) => {
+      if (drawn('plant', x, y, -5)) return;
+      still(x, y + 60, -5, rect(8, 120, PAL.leafDark, 3));
+      for (let i = 0; i < 5; i++) still(x + (i % 2 ? 24 : -24), y + 40 + i * 24, -4.9, rect(54, 18, i % 2 ? PAL.leaf : PAL.leafDark, 9), i % 2 ? 26 : -26);
+      still(x, y + 142, -4.8, circle(17, PAL.flower));
+      still(x, y + 142, -4.7, circle(8, PAL.gold));
+    },
+    q: (x, y) => {
+      if (drawn('pot', x, y, -4)) return;
+      still(x, y + 16, -4, rect(36, 32, '#c9704a', 6));
+      still(x, y + 32, -3.9, rect(46, 9, '#dd8a5e', 3));
+      for (const q of [-1, 0, 1]) still(x + q * 13, y + 50, -4.1, rect(12, 34, PAL.leaf, 6), -q * 24);
+    },
+    v: (x, y) => {
+      if (drawn('pipe', x, y, -5)) return;
+      still(x, y + 95, -5, rect(34, 190, '#7d5146', 6));
+      still(x - 8, y + 95, -4.9, rect(6, 180, '#9c6a5a', 3));
+      for (const q of [24, 160]) still(x, y + q, -4.8, rect(48, 14, '#94604f', 4));
+      still(x, y + 100, -4.7, circle(19, PAL.lampHot));
+      still(x, y + 100, -4.6, circle(8, '#7d5146'));
+    },
+  };
+  for (const k of map.things) build[k.kind]?.(k.x, k.y, k, data.from !== undefined && k.x < data.from + 40);
+
+  /** Top of the highest floor at x that is not above `below`; `solid` leaves out walkways. */
+  const floorAt = (x: number, below: number, solid = false, slack = 0): number => {
+    let best = -Infinity;
+    for (const s of tops) if (x > s.l - slack && x < s.r + slack && s.y <= below + 2 && s.y > best && (!solid || s.solid)) best = s.y;
+    return best;
+  };
+  /** Height of the solid ground at x, or -Infinity over a pit. */
+  const groundAt = (x: number): number => floorAt(x, Infinity, true);
+
+  // ── Player ──
+  const startY = Math.max(0, groundAt(startX));
+  const body = ctx.world.spawn({ x: startX, y: startY + BODY_H / 2 + 1, tags: ['hero'], hit: { kind: 'rect', width: BODY_W, height: BODY_H } });
+  const mover = pf.mover(body, { coyoteTime: COYOTE }), hero = new Hero(ctx);
+  const pose: HeroPose = { x: body.x, foot: startY, face: 1, vx: 0, vy: 0, grounded: true, lying: false, aim: 0, hurt: false };
+
+  let hearts = HEARTS, score = data.score ?? 0, kills = data.kills ?? 0, hits = data.hits ?? 0, elapsed = data.time ?? 0, from = data.from;
+  let weapon = data.weapon ?? 0, level = data.level ?? 1;
+  let mode: 'play' | 'fallen' | 'dead' | 'won' = 'play', modeTime = 0, finished = false;
+  let buffer = 0, rising = false, invuln = 0, stun = 0, reload = 0, wasGrounded = true, camX = 0, camY = 0, look = 90, t = 0;
+  let safe = { x: startX, y: startY };
+
+  // ── HUD ──
+  // The camera is moved by hand (no follow), so world actors placed from it stay fixed on screen.
+  const hud: { a: Actor; x: number; y: number }[] = [];
+  const pin = (x: number, y: number, layer: number, shape: ShapeDef, angle = 0): Actor => { const a = put(ctx, x, y, layer, shape, angle); hud.push({ a, x, y }); return a; };
+  const pinText = (x: number, y: number, text: string, size: number, color: string): Actor => { const a = label(ctx, x, y, text, size, color, 43); hud.push({ a, x, y }); return a; };
+  const LEFT = -W / 2, TOP = H / 2 - 36;
+  pin(LEFT + 118, TOP, 40, rect(204, 44, PAL.panel, 22));
+  const heartIcons = Array.from({ length: HEARTS }, (_, i) => {
+    const x = LEFT + 44 + i * 37;
+    const make = (color: string, layer: number): Actor[] => (color === PAL.heart && IMAGES.heart
+      ? [picture(ctx, 'heart', 0, 0, layer)].map((a) => { a.scaleX = a.scaleY = 0.75; hud.push({ a, x, y: TOP }); return a; })
+      : [pin(x - 5.5, TOP + 3, layer, circle(7.5, color)), pin(x + 5.5, TOP + 3, layer, circle(7.5, color)), pin(x, TOP - 2, layer, rect(15, 15, color, 2), 45)]);
+    make(PAL.heartOff, 41);
+    return make(PAL.heart, 42);
+  });
+  pin(LEFT + 306, TOP, 40, rect(152, 44, PAL.panel, 22));
+  const seedDots = SEED_COLORS.map((c) => pin(LEFT + 254, TOP, 42, circle(11, c)));
+  const weaponText = pinText(LEFT + 306, TOP, WEAPON_NAMES[weapon][lang], 18, PAL.text);
+  const pips = [0, 1].map((i) => pin(LEFT + 352 + i * 13, TOP, 42, circle(5, PAL.gold)));
+  pin(0, TOP + 2, 40, rect(150, 44, PAL.panel, 22));
+  const scoreText = ctx.ui.text({ anchor: 'top', dy: -11, text: String(score), size: 34, color: PAL.text });
+  const showHud = (): void => {
+    heartIcons.forEach((h, i) => { for (const a of h) a.visible = i < hearts; });
+    seedDots.forEach((d, i) => { d.visible = i === weapon; });
+    weaponText.setText(WEAPON_NAMES[weapon][lang]);
+    pips.forEach((p, i) => { p.visible = weapon > 0 && i < level; });
+    scoreText.set(String(score));
+  };
+  const bossBar = [pin(0, 26 - H / 2, 40, rect(424, 24, PAL.panel, 12)), pin(0, 26 - H / 2, 41, rect(400, 12, PAL.lampHot, 6))];
+  const bossName = pinText(0, 52 - H / 2, BOSS_NAMES[data.stage][lang], 17, PAL.text);
+  for (const a of [...bossBar, bossName]) a.visible = false;
+  const pauseButton = pin(W / 2 - 44, TOP, 41, circle(26, PAL.panel));
+  pin(W / 2 - 51, TOP, 42, rect(6, 20, PAL.text, 2));
+  pin(W / 2 - 37, TOP, 42, rect(6, 20, PAL.text, 2));
+  pauseButton.onTap(() => {
+    if (mode !== 'play') return;
+    void ctx.ui.dialog({ title: TEXT.paused[lang], text: STAGE_NAMES[data.stage][lang], buttons: [TEXT.resume[lang], TEXT.restart[lang], TEXT.toTitle[lang]] }).then((i) => {
+      if (i === 1) ctx.goto('play', { stage: data.stage } satisfies PlayData);
+      if (i === 2) ctx.goto('title', { stage: data.stage });
+    });
+  });
+  const banner = ctx.ui.text({ anchor: 'center', dy: 120, text: STAGE_NAMES[data.stage][lang], size: 46, color: PAL.text });
+  ctx.time.after(1.6, () => { banner.visible = false; });
+
+  // ── Small actions ──
+  const say = (x: number, y: number, text: string, color: string, size = 22): void => {
+    const a = label(ctx, x, y, text, size, color, 26);
+    void a.tween({ y: y + 48, alpha: 0 }, 0.8, 'out').then(() => a.kill());
+  };
+  const boom = (x: number, y: number, size = 1): void => {
+    ctx.audio.play(size > 1.4 ? 'bigboom' : 'boom', { volume: 0.7 });
+    sparks.burst(PAL.accent, x, y, Math.round(9 * size), 260 * size, 12, 200);
+    sparks.burst(PAL.gold, x, y, Math.round(6 * size), 190 * size, 9, 100);
+    sparks.burst(PAL.steelDark, x, y, Math.round(6 * size), 330 * size, 7, 1100);
+    for (let i = 0; i < 3; i++) sparks.emit('#5d6b66', x + r.range(-14, 14) * size, y, r.range(-30, 30), r.range(20, 70), 0.8, 14 * size, 0, 0.8);
+  };
+  const setMode = (m: typeof mode): void => { mode = m; modeTime = 0; };
+
+  const hurt = (fromX: number, falling = false): void => {
+    if ((invuln > 0 && !falling) || mode === 'dead' || mode === 'won') return;
+    hearts--;
+    hits++;
+    invuln = SAFE_TIME;
+    if (level > 1) level = 1; else weapon = 0;
+    ctx.audio.play('hurt');
+    ctx.camera.shake(8, 0.22);
+    sparks.burst(PAL.heart, body.x, body.y, 12, 280, 7);
+    if (!falling) {
+      stun = 0.24;
+      body.vx = body.x < fromX ? -230 : 230;
+      body.vy = 330;
+      rising = false;
+    }
+    if (hearts <= 0) { setMode('dead'); ctx.audio.music(null); ctx.audio.play('fail'); }
+    showHud();
+  };
+
+  // ── Shots ──
+  const SHAPES: Record<string, ShapeDef[]> = {
+    pea: [circle(8, PAL.leafDark), circle(5.5, PAL.pea)], pollen: [circle(7, PAL.accent), circle(5, PAL.fan)],
+    walnut: [circle(12, PAL.boot), circle(8, PAL.nut)], vine: [rect(58, 12, PAL.gunDark, 6), rect(52, 6, PAL.beam, 3)],
+    enemy: [circle(9, PAL.shot), circle(4.5, PAL.shotCore)], drop: [circle(9, '#1f6fd0'), circle(5, '#9fe0ff')],
+  };
+  const fire = (kind: string, x: number, y: number, angle: number, speed: number, more: Partial<Shot> = {}): void => {
+    const pool = idle[kind] ?? (idle[kind] = []), a = (angle * Math.PI) / 180, mine = kind !== 'enemy' && kind !== 'drop';
+    const s: Shot = pool.pop() ?? { parts: SHAPES[kind].map((shape, i) => put(ctx, x, y, (mine ? 11 : 12) + i * 0.1, shape, 0, i ? [] : [mine ? 'seed' : 'shot'])), kind } as unknown as Shot;
+    Object.assign(s, { x, y, vx: Math.cos(a) * speed, vy: Math.sin(a) * speed, g: 0, life: 2.6, r: 7, dmg: 1, bounces: 0, pierce: false, done: new Set(), mine }, more);
+    for (const q of s.parts) { q.visible = true; q.angle = kind === 'vine' ? angle : 0; q.x = x; q.y = y; }
+    shots.push(s);
+  };
+  const enemyFire = (x: number, y: number, angle: number, speed: number): void => { fire('enemy', x, y, angle, speed * 0.85, { life: 4.5 }); };
+  const angleTo = (x: number, y: number): number => (Math.atan2(body.y - y, body.x - x) * 180) / Math.PI;
+
+  const shoot = (dt: number): void => {
+    reload -= dt;
+    if (mode !== 'play' || stun > 0 || reload > 0 || !ctx.input.down('fire')) return;
+    const m = hero.muzzle(pose), ang = pose.face > 0 ? pose.aim : 180 - pose.aim, up = level > 1;
+    if (weapon === 0) { reload = 0.14; fire('pea', m.x, m.y, ang + r.range(-1.2, 1.2), 780); }
+    if (weapon === 1) { reload = 0.25; const n = up ? 5 : 3; for (let i = 0; i < n; i++) fire('pollen', m.x, m.y, ang + (i - (n - 1) / 2) * 11, 680, { life: 0.62 }); }
+    if (weapon === 2) { reload = 0.34; fire('walnut', m.x, m.y, ang + (pose.aim === 0 ? pose.face * 8 : 0), 560, { g: 900, dmg: up ? 5 : 3.4, bounces: up ? 4 : 2, r: 12, life: 2 }); }
+    if (weapon === 3) { reload = up ? 0.2 : 0.28; fire('vine', m.x, m.y, ang, 1080, { dmg: 2, pierce: true, r: 9, life: 0.9 }); }
+    hero.recoil();
+    ctx.audio.play(['pea', 'pollen', 'walnut', 'vine'][weapon], { volume: 0.35 });
+    sparks.emit(SEED_COLORS[weapon], m.x, m.y, 0, 0, 0.09, 13);
+  };
+
+  const giveUp = (f: Foe): void => { f.dead = true; f.look.kill(); f.barrel?.kill(); };
+  const damage = (f: Foe, dmg: number, x: number, y: number): void => {
+    f.hp -= dmg;
+    f.flash = 0.07;
+    sparks.burst(PAL.gold, x, y, 3, 170, 5, 500);
+    if (f.hp > 0) { ctx.audio.play('clank', { volume: 0.35 }); return; }
+    const cy = FOES[f.kind].air ? f.y : f.y + FOES[f.kind].h / 2;
+    giveUp(f);
+    boom(f.x, cy);
+    if (f.gift < 0) kills++;
+    score += FOES[f.kind].score;
+    say(f.x, cy + 20, '+' + FOES[f.kind].score, PAL.gold);
+    if (f.gift >= 0) dropPickup(f.gift, f.x, f.y);
+    showHud();
+  };
+  function dropPickup(kind: number, x: number, y: number): void {
+    const color = SEED_COLORS[kind], look = kind === 0
+      ? new Look(ctx, 'heart', 7, [[0, 0, circle(20, '#ffffff66')], [-6, 3, circle(8.5, PAL.heart)], [6, 3, circle(8.5, PAL.heart)], [0, -2, rect(17, 17, PAL.heart, 2), 45]], false, ['pickup'])
+      : new Look(ctx, ['', 'seed_pollen', 'seed_walnut', 'seed_vine'][kind], 7, [[0, 0, circle(21, PAL.white)], [0, 0, circle(18, PAL.panelLit)], [0, 0, circle(11, color)], [5, 12, rect(15, 7, PAL.leaf, 3), 35]], false, ['pickup']);
+    pickups.push({ kind, x, y, vy: 220, look, t: 0, taken: false });
+  }
+
+  // ── The two big machines ──
+  const boss = {
+    on: false, dead: false, x: 0, y: 0, vx: 0, dir: -1, hp: 1, max: 1, t: 0, step: 0, wait: 1.6, act: '', actTime: 0, count: 0, flash: 0, end: 0,
+    pods: [22, 22], look: null as Look | null, podLooks: [] as Look[], saw: null as null | { look: Look; x: number; vx: number; t: number }, beam: [] as Actor[], beamX: 0,
+  };
+  const arenaMid = (): number => arena + W / 2;
+
+  const startBoss = (): void => {
+    boss.on = true;
+    // Every retry makes the machine a little weaker, so nobody stays stuck here. The score already pays for it.
+    const mercy = Math.max(0.55, 1 - 0.12 * (data.retries ?? 0));
+    boss.max = boss.hp = (data.stage === 0 ? 100 : 115) * mercy;
+    boss.pods = boss.pods.map((hp) => hp * mercy);
+    for (const x of [arena - 20, arena + W + 20]) pf.wall(ctx.world.spawn({ x, y: arenaY + 600, hit: { kind: 'rect', width: 40, height: 2400 } }));
+    for (const f of foes) if (!f.dead) giveUp(f);
+    foes.length = 0;
+    waves.length = 0;
+    ctx.audio.music('boss', { volume: 0.45 });
+    ctx.audio.play('alarm');
+    banner.set(TEXT.warning[lang]);
+    banner.visible = true;
+    ctx.time.after(1.7, () => { banner.visible = false; });
+    for (const a of [...bossBar, bossName]) a.visible = true;
+    if (data.stage === 0) {
+      boss.x = arena + W + 150;
+      boss.y = arenaY;
+      boss.look = new Look(ctx, 'boss1', 5, [
+        [0, 17, rect(206, 34, PAL.steelDark, 17)], ...[-78, -39, 0, 39, 78].map((x): Piece => [x, 17, circle(12, PAL.steel)]),
+        [-8, 64, rect(180, 70, PAL.rust, 14)], [-8, 92, rect(180, 12, PAL.rustLight, 5)], [-60, 122, rect(20, 52, PAL.steelDark, 4)], [-60, 150, rect(30, 9, PAL.steel, 3)],
+        [-52, 60, rect(56, 34, PAL.rustDark, 5)], [-52, 68, rect(46, 5, PAL.ink, 2)], [-52, 58, rect(46, 5, PAL.ink, 2)],
+        [38, 112, rect(56, 30, PAL.steel, 8)], [72, 116, rect(34, 13, PAL.steelDark, 3), 12], [80, 58, circle(29, PAL.steelDark)], [80, 58, circle(22, PAL.ink)], [80, 58, circle(15, PAL.lampHot), 0, 'core'], [84, 63, circle(5, PAL.white), 0, 'core'],
+      ], true, ['boss']);
+    } else {
+      boss.x = arenaMid();
+      boss.y = arenaY + 620;
+      boss.look = new Look(ctx, 'boss2', 5, [
+        [0, 78, rect(16, 330, PAL.steelDark)], [0, 0, rect(236, 84, PAL.steel, 34)], [0, 24, rect(200, 14, PAL.steelLight, 6)], [0, -30, rect(150, 40, PAL.steelDark, 18)],
+        [-84, 0, circle(13, PAL.brass)], [84, 0, circle(13, PAL.brass)], [0, -12, circle(37, PAL.rustDark)], [0, -12, circle(29, PAL.ink)], [0, -12, circle(20, PAL.lampHot), 0, 'core'], [6, -5, circle(6, PAL.white), 0, 'core'],
+      ], false, ['boss']);
+      boss.podLooks = [-1, 1].map(() => new Look(ctx, 'boss2_pod', 5.5, [
+        [0, 22, rect(12, 40, PAL.steelDark, 3)], [0, 0, circle(30, PAL.rust)], [0, 0, circle(22, PAL.rustLight)], [0, 0, circle(13, PAL.ink)], [0, 0, circle(8, PAL.lamp)], [0, -28, rect(22, 14, PAL.brass, 4)],
+      ], false, ['bosspod']));
+      boss.beam = [put(ctx, 0, 0, 4, rect(6, 700, '#ff4d4d88')), put(ctx, 0, 0, 7, rect(64, 700, '#9fe0ffb0', 10), 0, ['beam']), put(ctx, 0, 0, 7.1, rect(28, 700, PAL.white, 10))];
+      for (const a of boss.beam) a.visible = false;
+    }
+  };
+
+  const podAt = (i: number): { x: number; y: number } => ({ x: boss.x + (i ? 172 : -172), y: boss.y - 6 + Math.sin(boss.t * 2 + i * 2) * 12 });
+  const weakSpots = (): Weak[] => {
+    if (!boss.on || boss.dead) return [];
+    if (data.stage === 0) return [{ x: boss.x + boss.dir * 80, y: boss.y + 58, w: 52, h: 60, soak: 1 }, { x: boss.x, y: boss.y + 74, w: 176, h: 146, soak: 0.5 }];
+    const list: Weak[] = boss.pods.map((hp, i) => ({ ...podAt(i), w: 62, h: 66, soak: 1, pod: i, hp })).filter((p) => p.hp > 0);
+    const open = boss.pods.every((hp) => hp <= 0);
+    return [...list, { x: boss.x, y: boss.y - 12, w: 80, h: 84, soak: open ? 1 : 0.6 }, { x: boss.x, y: boss.y, w: 230, h: 80, soak: open ? 0.6 : 0.3 }];
+  };
+  const hitBoss = (w: Weak, dmg: number, x: number, y: number): void => {
+    boss.flash = 0.06;
+    sparks.burst(w.soak >= 1 ? PAL.gold : PAL.steelLight, x, y, 3, 180, 6, 500);
+    ctx.audio.play('clank', { volume: w.soak >= 1 ? 0.5 : 0.25 });
+    if (w.pod !== undefined) {
+      boss.pods[w.pod] -= dmg;
+      if (boss.pods[w.pod] > 0) return;
+      const p = podAt(w.pod);
+      boom(p.x, p.y, 1.6);
+      boss.podLooks[w.pod].kill();
+      score += 500;
+      say(p.x, p.y, '+500', PAL.gold, 28);
+      dropPickup(w.pod ? r.int(1, 3) : 0, p.x, p.y);
+      showHud();
+      return;
+    }
+    boss.hp -= dmg * w.soak;
+    if (boss.hp > 0) return;
+    boss.dead = true;
+    boss.end = 0;
+    setMode('won');
+    score += 2000;
+    kills++;
+    showHud();
+    ctx.audio.music(null);
+    for (const s of shots) if (!s.mine) s.life = 0;
+    for (const f of foes) if (!f.dead) { boom(f.x, f.y + 20); giveUp(f); }
+    boss.saw?.look.kill();
+    boss.saw = null;
+    for (const a of boss.beam) a.visible = false;
+  };
+  const act = (name: string): void => { boss.act = name; boss.actTime = 0; boss.count = 0; };
+
+  const crusher = (dt: number): void => {
+    const angry = boss.hp < boss.max * 0.55, front = boss.x + boss.dir * 40;
+    if (boss.act === 'enter') { boss.x = approach(boss.x, arena + W - 130, 190 * dt); if (boss.x <= arena + W - 130) act(''); return; }
+    if (boss.act === '') {
+      boss.wait -= dt;
+      boss.dir = body.x < boss.x ? -1 : 1;
+      if (boss.wait > 0) return;
+      const plan = angry ? ['charge', 'fan', 'saw', 'charge', 'rollers', 'fan'] : ['fan', 'saw', 'rollers'];
+      const next = plan[boss.step++ % plan.length];
+      act(next);
+      if (next === 'charge') ctx.audio.play('alarm', { volume: 0.7 });
+    }
+    boss.actTime += dt;
+    const rest = (s: number): void => { act(''); boss.wait = angry ? s * 0.7 : s; };
+    if (boss.act === 'fan') {
+      if (boss.actTime > 0.35 + boss.count * 0.6) {
+        boss.count++;
+        const a = angleTo(front + boss.dir * 40, boss.y + 118);
+        for (let i = -1; i <= 1; i++) enemyFire(front + boss.dir * 40, boss.y + 118, a + i * 17, 215);
+        ctx.audio.play('enemyshot', { volume: 0.6 });
+      }
+      if (boss.count >= (angry ? 3 : 2)) rest(1.2);
+    } else if (boss.act === 'saw') {
+      if (!boss.saw && boss.count === 0) {
+        boss.count = 1;
+        boss.saw = { x: boss.x + boss.dir * 120, vx: boss.dir * 350, t: 0, look: new Look(ctx, 'boss1_saw', 5.8, [[0, 0, circle(31, PAL.steelLight)], ...[0, 30, 60].map((a): Piece => [0, 0, rect(54, 54, PAL.steelLight, 2), a]), [0, 0, circle(20, PAL.steel)], [0, 0, circle(8, PAL.lampHot)], [0, 12, rect(5, 14, PAL.steelDark, 2)]], false, ['saw']) };
+        ctx.audio.play('saw', { volume: 0.7 });
+      }
+      if (!boss.saw) rest(0.9);
+    } else if (boss.act === 'rollers') {
+      if (boss.actTime > 0.3 + boss.count * 0.7) {
+        boss.count++;
+        const f = addFoe('roller', clamp(boss.x + boss.dir * 130, arena + 40, arena + W - 40), boss.y, true);
+        f.dir = boss.dir;
+        ctx.audio.play('clank');
+      }
+      if (boss.count >= 2) rest(1.4);
+    } else if (boss.act === 'charge') {
+      if (boss.actTime < 1) { boss.vx = 0; return; }
+      if (boss.count === 0) { boss.count = 1; boss.vx = boss.dir * 540; ctx.audio.play('saw'); }
+      boss.x += boss.vx * dt;
+      sparks.emit('#5d6b66', boss.x - boss.dir * 100, boss.y + 8, -boss.dir * 60, r.range(20, 90), 0.5, 12, 0, 0.6);
+      if (boss.x < arena + 130 || boss.x > arena + W - 130) { boss.x = clamp(boss.x, arena + 130, arena + W - 130); boss.vx = 0; ctx.camera.shake(12, 0.35); ctx.audio.play('boom'); rest(1.5); }
+    }
+  };
+
+  const waterer = (dt: number): void => {
+    const angry = boss.hp < boss.max * 0.45;
+    if (boss.act === 'enter') { boss.y = approach(boss.y, arenaY + 272, 190 * dt); if (boss.y <= arenaY + 272) act(''); return; }
+    // It slides along its ceiling rail all the time, except while the water beam is on.
+    const lane = arenaMid() + Math.sin(boss.count + boss.t * (angry ? 0.75 : 0.5)) * 230;
+    if (boss.act !== 'beam') boss.x += (lane - boss.x) * ease(2.2, dt);
+    boss.pods.forEach((hp, i) => {
+      if (hp <= 0 || boss.act === 'beam') return;
+      const p = podAt(i), before = boss.t - dt, every = 1.9;
+      if (Math.floor((boss.t + i * 0.95) / every) !== Math.floor((before + i * 0.95) / every)) { enemyFire(p.x, p.y - 34, angleTo(p.x, p.y - 34), 230); ctx.audio.play('enemyshot', { volume: 0.5 }); }
+    });
+    if (boss.act === '') {
+      boss.wait -= dt;
+      if (boss.wait > 0) return;
+      const plan = angry ? ['ring', 'beam', 'rain', 'ring', 'drones'] : ['rain', 'beam', 'drones'];
+      act(plan[boss.step++ % plan.length]);
+      boss.beamX = 0;
+    }
+    boss.actTime += dt;
+    const rest = (s: number): void => { act(''); boss.wait = s; };
+    if (boss.act === 'rain') {
+      // Falling drops leave one gap to stand in; the gap moves with every row.
+      const row = Math.floor(boss.actTime / 0.75);
+      if (row > boss.beamX && row <= 4) {
+        boss.beamX = row;
+        const gap = r.int(1, 7);
+        for (let i = 0; i < 9; i++) if (Math.abs(i - gap) > 1) fire('drop', arena + 60 + i * 105, boss.y - 60 + (i % 2) * 24, -90, 90, { g: 260, life: 4 });
+        ctx.audio.play('steam', { volume: 0.4 });
+      }
+      if (boss.actTime > 4.2) rest(0.9);
+    } else if (boss.act === 'beam') {
+      const [aim, wide, core] = boss.beam, on = boss.actTime > 1.1 && boss.actTime < 2.1;
+      if (boss.actTime < 0.75) boss.x += clamp(body.x - boss.x, -330 * dt, 330 * dt);
+      if (!wide.visible && on) { ctx.audio.play('steam'); ctx.camera.shake(6, 0.8); }
+      aim.visible = boss.actTime < 1.1 && Math.floor(boss.actTime * 14) % 2 === 0;
+      wide.visible = core.visible = on;
+      for (const a of boss.beam) { a.x = boss.x; a.y = boss.y - 50 - 350; }
+      wide.scaleX = 1 + Math.sin(boss.t * 50) * 0.08;
+      if (on) { if (Math.abs(body.x - boss.x) < 42) hurt(boss.x); sparks.burst('#9fe0ff', boss.x + r.range(-30, 30), arenaY + 4, 2, 260, 7, 900, 20, 160); }
+      if (boss.actTime > 2.2) { for (const a of boss.beam) a.visible = false; rest(1); }
+    } else if (boss.act === 'drones') {
+      for (const s of [-1, 1]) { const f = addFoe('drone', arenaMid() + s * (W / 2 + 40), arenaY + 190, true); f.dir = -s; }
+      rest(2.6);
+    } else if (boss.act === 'ring') {
+      const n = Math.floor(boss.actTime / 0.8);
+      if (n > boss.beamX && n <= 3) {
+        boss.beamX = n;
+        for (let i = 0; i < 11; i++) enemyFire(boss.x, boss.y - 20, 180 + (i + (n % 2) / 2) * 18, 175);
+        ctx.audio.play('enemyshot');
+      }
+      if (boss.actTime > 3) rest(1);
+    }
+  };
+
+  const bossStep = (dt: number): void => {
+    if (!boss.on) return;
+    boss.t += dt;
+    boss.flash -= dt;
+    if (boss.dead) {
+      // It shakes, bursts in several places and then falls apart.
+      boss.end += dt;
+      if (boss.end < 2 && r.chance(dt * 11)) boom(boss.x + r.range(-100, 100), boss.y + (data.stage ? r.range(-40, 40) : r.range(10, 120)), 1.2);
+      if (boss.end >= 2 && boss.look) {
+        for (let i = 0; i < 4; i++) boom(boss.x + (i - 1.5) * 55, boss.y + 40, 2);
+        ctx.camera.shake(16, 0.6);
+        boss.look.kill();
+        boss.look = null;
+        for (const [i, p] of boss.podLooks.entries()) if (boss.pods[i] > 0) p.kill();
+        boss.podLooks = [];
+        for (const a of [...bossBar, bossName]) a.visible = false;
+        ctx.audio.play('win');
+      }
+      if (boss.look) boss.look.place(boss.x + r.range(-4, 4), boss.y + r.range(-3, 3), data.stage ? 1 : boss.dir);
+      return;
+    }
+    // A pod drifts by now and then: a heart when the gardener is weak, otherwise the next seed weapon.
+    if (Math.floor(boss.t / 11) !== Math.floor((boss.t - dt) / 11)) addFoe('pod', arenaMid() + r.range(-160, 160), arenaY + 190, false, hearts <= 2 ? 0 : 1 + (Math.floor(boss.t / 11) % 3));
+    if (mode !== 'dead') { if (data.stage === 0) crusher(dt); else waterer(dt); }
+    const shake = boss.act === 'charge' && boss.actTime < 1 ? r.range(-5, 5) : 0;
+    const pulse = 1 + Math.sin(boss.t * 6) * 0.03;
+    boss.look!.place(boss.x + shake, boss.y, data.stage ? 1 : boss.dir, 0, 1, data.stage ? 1 : pulse);
+    boss.look!.alpha = boss.flash > 0 ? 0.55 : 1;
+    boss.podLooks.forEach((p, i) => { if (boss.pods[i] > 0) { const q = podAt(i); p.place(q.x, q.y); } });
+    if (boss.saw) {
+      const s = boss.saw;
+      s.t += dt;
+      s.x += s.vx * dt;
+      if (s.x < arena + 34 || s.x > arena + W - 34) { s.vx = -s.vx; s.x = clamp(s.x, arena + 34, arena + W - 34); }
+      s.look.place(s.x, boss.y + 30, 1, -Math.sign(s.vx) * s.t * 720);
+      if (Math.abs(body.x - s.x) < 38 && pose.foot < boss.y + 54) hurt(s.x);
+      if (r.chance(dt * 30)) sparks.burst(PAL.gold, s.x, boss.y + 4, 1, 260, 5, 700, 30, 150);
+      if (s.t > 0.5 && Math.sign(s.vx) !== boss.dir && Math.abs(s.x - boss.x) < 120) { s.look.kill(); boss.saw = null; }
+    }
+    if (data.stage === 0 && Math.abs(body.x - boss.x) < 98 && pose.foot < boss.y + 98) hurt(boss.x);
+    const share = Math.max(0, boss.hp / boss.max);
+    bossBar[1].scaleX = Math.max(0.001, share);
+    hud.find((h) => h.a === bossBar[1])!.x = -200 * (1 - share);
+  };
+
+  // ── Frame steps ──
+  const steer = (dt: number): void => {
+    const s = mode === 'play' && stun <= 0 ? ctx.input.stick('move') : { x: 0, y: 0 };
+    const sx = s.x > 0.35 ? 1 : s.x < -0.35 ? -1 : 0, sy = s.y > 0.45 ? 1 : s.y < -0.45 ? -1 : 0;
+    const ground = mover.grounded && body.vy <= 0, lock = ctx.input.down('lock') && ground;
+    if (sx) pose.face = sx;
+    pose.lying = ground && sy < 0 && sx === 0 && !lock && mode === 'play' && stun <= 0;
+    pose.aim = sy > 0 ? (sx ? 45 : 90) : sy < 0 && !pose.lying ? (sx || lock ? -45 : -90) : 0;
+    if (stun <= 0) body.vx = approach(body.vx, lock || pose.lying ? 0 : sx * RUN, (ground ? 2600 : 1900) * dt);
+
+    const pressed = mode === 'play' && ctx.input.pressed('jump');
+    buffer = pressed ? BUFFER : buffer - dt;
+    const foot = body.y - BODY_H / 2;
+    if (buffer > 0 && stun <= 0 && mode === 'play') {
+      if (sy < 0 && !sx && ground && floorAt(body.x, foot + 4, false, BODY_W / 2) > floorAt(body.x, foot + 4, true, BODY_W / 2)) {
+        // Down and jump on a walkway: slip below its top, so it no longer holds.
+        body.y -= 5;
+        body.vy = -120;
+        buffer = 0;
+      } else if (mover.jump(JUMP)) {
+        buffer = 0;
+        rising = true;
+        hero.sx = 0.82;
+        hero.sy = 1.2;
+        ctx.audio.play('jump', { volume: 0.5 });
+      }
+    }
+    // Letting go early makes a short hop.
+    if (rising && body.vy > 0 && !ctx.input.down('jump')) { body.vy *= 0.5; rising = false; }
+    if (body.vy <= 0) rising = false;
+    if (body.vy < -FALL_MAX) body.vy = -FALL_MAX;
+  };
+
+  const moveLifts = (dt: number): void => {
+    for (const l of lifts) {
+      l.phase += dt * 1.05;
+      const s = Math.sin(l.phase) * l.reach, x = l.vertical ? l.x : l.x + s, y = l.vertical ? l.y + s : l.y, dx = x - l.a.x, dy = y - l.a.y;
+      const riding = mover.grounded && body.vy <= 0 && Math.abs(body.y - BODY_H / 2 - l.a.y - 6) < 3 && Math.abs(body.x - l.a.x) < (l.a.width + BODY_W) / 2;
+      l.a.x = x;
+      l.a.y = y;
+      const top = tops.find((q) => q.a === l.a)!;
+      top.l = x - l.a.width / 2;
+      top.r = x + l.a.width / 2;
+      top.y = y + 6;
+      if (riding) { body.x += dx; body.y += dy; }
+    }
+  };
+
+  /** The player's hit box is flat while lying down. */
+  const touches = (x: number, y: number, w: number, h: number): boolean => {
+    const cy = pose.lying ? pose.foot + 11 : pose.foot + 27, hh = pose.lying ? 9 : 22, hw = pose.lying ? 20 : 10;
+    return Math.abs(body.x - x) < hw + w / 2 && Math.abs(cy - y) < hh + h / 2;
+  };
+
+  const moveFoes = (dt: number): void => {
+    const playing = mode === 'play';
+    for (const f of foes) {
+      if (f.dead) continue;
+      const spec = FOES[f.kind], gap = Math.abs(f.x - ctx.camera.x), seen = gap < W / 2 + 90;
+      f.look.visible = seen;
+      if (f.barrel) f.barrel.visible = seen;
+      if (!seen) { if (f.wave && gap > W) giveUp(f); continue; }
+      f.t += dt;
+      f.flash -= dt;
+      f.cool -= dt;
+      const dist = body.x - f.x, near = Math.abs(dist) < W / 2;
+      if (!spec.air) {
+        // Ground machines: walk, turn at edges and steps; those of a wave jump over them.
+        let vx = 0;
+        if (f.kind === 'roller') vx = f.dir * (f.wave ? 165 : 95);
+        if (f.kind === 'walker') {
+          if (f.t % 0.6 < dt) f.dir = dist > 0 ? 1 : -1;
+          vx = Math.abs(dist) < 190 || f.cool < 0.45 ? 0 : f.dir * (f.wave ? 85 : 55);
+          if (f.cool <= 0 && near && playing) { f.cool = r.range(2.3, 3.2); enemyFire(f.x + f.dir * 38, f.y + 42, f.dir > 0 ? 0 : 180, 235); ctx.audio.play('enemyshot', { volume: 0.4 }); }
+        }
+        const floor = floorAt(f.x, f.y + 4), ahead = f.x + f.dir * 30, step = groundAt(ahead), landed = f.y <= floor + 0.5 && f.vy <= 0;
+        if (vx && landed && (step > f.y + 6 || floorAt(ahead, f.y + 4) < f.y - 8)) {
+          if (f.wave && step > -Infinity) { if (step > f.y + 6) f.vy = Math.sqrt(2 * GRAVITY * (step - f.y + 26)); } else if (f.wave) f.vy = 700;
+          else { f.dir = -f.dir; vx = 0; }
+        }
+        if (!(groundAt(f.x + Math.sign(vx) * 24) > f.y + 6)) f.x += vx * dt;
+        f.vy -= GRAVITY * dt;
+        f.y += f.vy * dt;
+        if (f.vy <= 0 && f.y <= floor) { f.y = floor; f.vy = 0; }
+        if (f.y < -120) { giveUp(f); continue; }
+      }
+      if (f.kind === 'turret') {
+        const want = angleTo(f.x, f.y + 32);
+        f.aim += (((want - f.aim + 540) % 360) - 180) * ease(5, dt);
+        if (f.cool <= 0 && near && playing) {
+          f.cool = r.range(1.7, 2.3);
+          const a = (f.aim * Math.PI) / 180;
+          enemyFire(f.x + Math.cos(a) * 30, f.y + 32 + Math.sin(a) * 30, f.aim, 225);
+          ctx.audio.play('enemyshot', { volume: 0.4 });
+        }
+      }
+      if (f.kind === 'drone') {
+        if (!f.wave) f.dir = dist > 20 ? 1 : dist < -20 ? -1 : f.dir;
+        f.x += f.dir * (f.wave ? 125 : 60) * dt;
+        f.y = f.home + Math.sin(f.t * 2.4) * 24;
+        if (f.cool <= 0 && Math.abs(dist) < 200 && playing) { f.cool = r.range(1.6, 2.3); fire('drop', f.x, f.y - 26, -90, 60, { g: 480, life: 3 }); }
+      }
+      if (f.kind === 'pod') { f.x += Math.sin(f.t * 1.1) * 40 * dt; f.y = f.home + Math.sin(f.t * 2) * 16; }
+
+      const beat = Math.sin(f.t * 13);
+      f.look.play('move');
+      f.look.place(f.x, f.y, f.kind === 'turret' ? 1 : f.dir, f.kind === 'drone' ? -7 : 0, 1, 1, (role) =>
+        role === 'blade' ? [0, 0, f.t * 700] : role === 'rotor' ? [0, 0, beat * 5] : role === 'wing' ? [0, 0, beat * 22]
+          : role === 'legA' ? [Math.sin(f.t * 8) * 7, Math.max(0, Math.cos(f.t * 8)) * 5, 0] : role === 'legB' ? [-Math.sin(f.t * 8) * 7, Math.max(0, -Math.cos(f.t * 8)) * 5, 0]
+            : role === 'shearA' ? [0, 0, f.cool < 0.45 ? 16 : beat * 9] : role === 'shearB' ? [0, 0, f.cool < 0.45 ? -16 : -beat * 9] : null);
+      if (f.kind === 'turret') {
+        const barrel = (f.barrel ??= put(ctx, 0, 0, 5.9, rect(34, 13, PAL.brass, 3)));
+        const a = (f.aim * Math.PI) / 180;
+        barrel.x = f.x + Math.cos(a) * 22;
+        barrel.y = f.y + 32 + Math.sin(a) * 22;
+        barrel.angle = f.aim;
+        barrel.visible = true;
+      }
+      f.look.alpha = f.flash > 0 ? 0.45 : 1;
+      if (f.kind !== 'pod' && playing && touches(f.x, spec.air ? f.y : f.y + spec.h / 2, spec.w - 14, spec.h - 10)) hurt(f.x);
+    }
+  };
+
+  const runWaves = (dt: number): void => {
+    for (const w of waves) {
+      if (w.left <= 0 || body.x < w.x || mode !== 'play') continue;
+      w.cool -= dt;
+      if (w.cool > 0) continue;
+      w.cool = 0.85;
+      const x = ctx.camera.x + w.side * (W / 2 + 50), floor = groundAt(x);
+      if (w.kind !== 'drone' && floor === -Infinity) { w.side = -w.side; continue; }
+      const f = addFoe(w.kind, x, w.kind === 'drone' ? ctx.camera.y + r.range(40, 130) : floor, true);
+      f.dir = -w.side;
+      w.left--;
+      // Two from ahead, then one from behind.
+      w.side = w.left % 3 === 1 ? -1 : 1;
+    }
+  };
+
+  const moveShots = (dt: number): void => {
+    const weak = weakSpots();
+    for (let i = shots.length - 1; i >= 0; i--) {
+      const s = shots[i];
+      s.life -= dt;
+      s.vy -= s.g * dt;
+      s.x += s.vx * dt;
+      s.y += s.vy * dt;
+      const ground = groundAt(s.x);
+      if (s.y < ground) {
+        if (s.bounces > 0 && s.y > ground - 40) { s.bounces--; s.y = ground + 2; s.vy = Math.abs(s.vy) * 0.72; ctx.audio.play('land', { volume: 0.25 }); }
+        else { s.life = 0; sparks.burst(s.mine ? PAL.leaf : PAL.shot, s.x, s.y, 3, 120, 5, 400); }
+      }
+      if (Math.abs(s.x - ctx.camera.x) > W / 2 + 40 || Math.abs(s.y - ctx.camera.y) > H / 2 + 60) s.life = 0;
+      if (s.life > 0 && s.mine) {
+        for (const f of foes) {
+          const spec = FOES[f.kind], cy = spec.air ? f.y : f.y + spec.h / 2;
+          if (f.dead || s.done.has(f) || Math.abs(s.x - f.x) > spec.w / 2 + s.r || Math.abs(s.y - cy) > spec.h / 2 + s.r) continue;
+          s.done.add(f);
+          damage(f, s.dmg, s.x, s.y);
+          if (!s.pierce) { s.life = 0; break; }
+        }
+        if (s.life > 0 && !s.done.has(boss)) for (const w of weak) {
+          if (Math.abs(s.x - w.x) > w.w / 2 + s.r || Math.abs(s.y - w.y) > w.h / 2 + s.r) continue;
+          // One hit per shot on the machine, the best spot first; a vine passes on without hitting again.
+          s.done.add(boss);
+          hitBoss(w, s.dmg, s.x, s.y);
+          if (!s.pierce) s.life = 0;
+          break;
+        }
+      } else if (s.life > 0 && mode === 'play' && touches(s.x, s.y, 9, 9)) { hurt(s.x); s.life = 0; }
+      for (const q of s.parts) { q.x = s.x; q.y = s.y; q.visible = s.life > 0; }
+      if (s.life <= 0) { shots.splice(i, 1); idle[s.kind].push(s); }
+    }
+  };
+
+  const touchThings = (dt: number): void => {
+    for (const p of pickups) {
+      if (p.taken) continue;
+      p.t += dt;
+      p.vy -= 700 * dt;
+      p.y += p.vy * dt;
+      const floor = floorAt(p.x, p.y + 10) + 26;
+      if (p.y < floor) { p.y = floor; p.vy = 0; }
+      if (p.y < -60) p.taken = true;
+      p.look.place(p.x, p.y + Math.sin(p.t * 4) * 3, 1, 0, 1 + Math.sin(p.t * 5) * 0.06, 1 + Math.sin(p.t * 5) * 0.06);
+      if (mode !== 'play' || !touches(p.x, p.y, 40, 44)) continue;
+      p.taken = true;
+      p.look.kill();
+      if (p.kind === 0) {
+        ctx.audio.play('heart');
+        if (hearts < HEARTS) { hearts++; say(p.x, p.y + 30, '+1', PAL.heart, 28); } else { score += 200; say(p.x, p.y + 30, '+200', PAL.gold); }
+      } else {
+        level = weapon === p.kind ? 2 : Math.max(1, weapon ? level : 1);
+        weapon = p.kind;
+        ctx.audio.play('pickup');
+        say(p.x, p.y + 34, WEAPON_NAMES[weapon][lang] + (level > 1 ? ' +' : ''), PAL.text, 26);
+        sparks.burst(SEED_COLORS[weapon], p.x, p.y, 14, 260, 8, 300);
+      }
+      showHud();
+    }
+    for (const j of jets) {
+      j.t += dt;
+      // Two puffs announce the jet, then it blows for a second.
+      const beat = j.t % 2.7, on = beat > 1.55, near = Math.abs(j.x - ctx.camera.x) < W / 2 + 40;
+      if (on && !j.on && near) ctx.audio.play('steam', { volume: 0.3 });
+      j.on = on;
+      j.column.visible = on && near;
+      if (on && near) { j.column.scaleX = 0.8 + 0.2 * Math.sin(j.t * 40); if (r.chance(dt * 26)) sparks.emit(PAL.steam, j.x, j.y + r.range(20, 130), r.range(-50, 50), r.range(60, 160), 0.5, 11, 0, 0.9); }
+      if (!on && beat > 1.05 && near && r.chance(dt * 16)) sparks.emit(PAL.steam, j.x, j.y + 14, r.range(-16, 16), r.range(50, 100), 0.4, 6, 0, 0.6);
+      if (on && mode === 'play' && touches(j.x, j.y + 70, 24, 128)) hurt(j.x);
+    }
+    for (const c of flags) {
+      if (c.on || mode !== 'play' || Math.abs(body.x - c.x) > 34 || Math.abs(pose.foot - c.y) > 90) continue;
+      c.on = true;
+      from = c.x;
+      c.off.visible = false;
+      c.lit.visible = true;
+      hearts = HEARTS;
+      ctx.audio.play('flag');
+      say(c.x, c.y + 120, TEXT.flag[lang], PAL.text, 22);
+      sparks.burst(PAL.flower, c.x, c.y + 90, 18, 260, 8, 300);
+      showHud();
+    }
+  };
+
+  const falling = (dt: number): void => {
+    const foot = body.y - BODY_H / 2;
+    if (mode === 'play' && foot < -90) {
+      ctx.audio.play('land');
+      hurt(body.x, true);
+      if (hearts > 0) setMode('fallen');
+    }
+    if (mode === 'fallen' && (modeTime += dt) > 0.55) {
+      setMode('play');
+      body.x = safe.x;
+      body.y = safe.y + BODY_H / 2 + 60;
+      body.vx = body.vy = 0;
+      invuln = SAFE_TIME;
+    } else if (mode === 'fallen') { body.vy = 0; body.y = -200; }
+    // Remember solid ground well inside its edges as the place to come back to.
+    if (mode === 'play' && mover.grounded && body.vy <= 0) {
+      const s = tops.find((q) => q.solid && body.x > q.l + 40 && body.x < q.r - 40 && Math.abs(q.y - foot) < 3);
+      if (s && !jets.some((j) => Math.abs(j.x - body.x) < 60)) safe = { x: body.x, y: s.y };
+    }
+  };
+
+  const moveCamera = (dt: number, snap = false): void => {
+    look += (pose.face * 90 - look) * (snap ? 1 : ease(2.4, dt));
+    const locked = boss.on, k = (rate: number): number => (snap ? 1 : ease(rate, dt));
+    const wantX = locked ? arenaMid() : clamp(body.x + look, W / 2, map.width - W / 2);
+    const under = Math.max(0, floorAt(body.x, pose.foot + 30, true)), wantY = locked ? arenaY + 126 : Math.max(H / 2, (Number.isFinite(under) && under > 0 ? under : safe.y) + 126 + Math.max(0, pose.foot - under - 170));
+    camX += (wantX - camX) * k(locked ? 3 : 7);
+    camY += (wantY - camY) * k(3.5);
+    ctx.camera.x = camX;
+    ctx.camera.y = camY;
+    for (const h of hud) { h.a.x = camX + h.x; h.a.y = camY + h.y; }
+    for (const s of scenery) { const on = Math.abs(s.x - camX) < W / 2 + s.r + 30; if (on !== s.on) { s.on = on; s.a.visible = on; } }
+  };
+
+  const finish = (won: boolean): void => {
+    if (finished) return;
+    finished = true;
+    ctx.goto('result', { won, stage: data.stage, score, kills, hits, time: elapsed, hearts, retries: data.retries ?? 0, from } satisfies ResultData);
+  };
+
+  ctx.world.spawn({
+    x: 0, y: 0,
+    update(_self: Actor, dt: number) {
+      t += dt;
+      if (mode === 'play') elapsed += dt;
+      invuln -= dt;
+      stun -= dt;
+      moveLifts(dt);
+      steer(dt);
+      falling(dt);
+      if (!boss.on && body.x > arena + 170) { startBoss(); act('enter'); }
+
+      const grounded = mover.grounded && body.vy <= 0;
+      if (grounded && !wasGrounded) { hero.sx = 1.15; hero.sy = 0.85; ctx.audio.play('land', { volume: 0.35 }); sparks.burst(PAL.dim, body.x, body.y - BODY_H / 2 + 3, 4, 110, 6, 200, 20, 160); }
+      wasGrounded = grounded;
+      Object.assign(pose, { x: body.x, foot: body.y - BODY_H / 2, vx: body.vx, vy: body.vy, grounded, hurt: stun > 0 });
+      if (mode === 'dead') { pose.lying = true; pose.hurt = false; body.vx = 0; }
+      if (mode === 'won' && boss.end > 2.2) { pose.win = true; pose.aim = 90; }
+      hero.step(pose, dt);
+      hero.alpha = mode === 'fallen' ? 0 : invuln > 0 && mode === 'play' && Math.floor(t * 14) % 2 ? 0.35 : 1;
+
+      shoot(dt);
+      runWaves(dt);
+      moveFoes(dt);
+      bossStep(dt);
+      moveShots(dt);
+      touchThings(dt);
+      sparks.step(dt);
+      moveCamera(dt);
+      sky(dt);
+      if (mode === 'dead' || mode === 'won') {
+        modeTime += dt;
+        if (modeTime > (mode === 'dead' ? 1.6 : 4.6)) finish(mode === 'won');
+      }
+    },
+  });
+  showHud();
+  moveCamera(0, true);
+  sky(0);
+}
+
+// ───────── Entry ─────────
+
+export default defineGame({
+  screen: { width: W, height: H, orientation: 'landscape' },
+  assets: { images: IMAGES, sheets: SHEETS, sounds: SOUNDS, music: MUSIC },
+  actions: {
+    move: { kind: 'stick', label: 'Move', keys: 'both' },
+    fire: { kind: 'button', label: 'Fire', keys: ['KeyJ', 'KeyX', 'Enter'] },
+    jump: { kind: 'button', label: 'Jump', keys: ['Space', 'KeyZ'] },
+    lock: { kind: 'button', label: 'Aim', keys: ['KeyK', 'KeyC', 'ShiftLeft'] },
+  },
+  start: 'title',
+  scenes: {
+    // Menus are tapped directly, so the touch pads would only cover them.
+    title: { enter: enterTitle, controls: 'none' },
+    play: { enter: enterPlay },
+    result: { enter: enterResult, controls: 'none' },
+  },
+});
