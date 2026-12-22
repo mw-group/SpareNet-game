@@ -1,0 +1,61 @@
+# 狐火夜祭：图片清单
+
+现在的画面全部用形状画，图片到位后逐项替换。文件放在 `assets/`，按显示尺寸出图（引擎按图片原始像素显示）。
+
+## 共同画风（每条提示词前面都加上）
+
+> Flat vector game art, soft rounded shapes, no outlines, gentle two-tone shading, warm lantern light against a deep indigo summer night, Japanese village festival mood, side view, clean silhouette readable at small size, original character design, no text, no letters, no watermark.
+
+主要颜色：夜空 `#0d1030` 到 `#472d6b`，狐狸 `#ff9140`，奶白 `#fff4e0`，朱红 `#e0344b`，灯火 `#ffb84d`，狐火 `#6fe7ff`，萤火 `#d8ff7a`，草地 `#6f9a5c`。
+
+## 第一批：主角和妖怪（透明背景）
+
+精灵表：每格同样大小，从左到右、从上到下排列，角色朝右，脚底贴在每格底边往上 4 像素的同一条线上，各格角色大小一致。
+
+| 文件 | 单格尺寸 | 格数（列×行） | 内容 |
+| --- | --- | --- | --- |
+| `fox.png` | 128×96 | 4×4 | 第 1 行：站立 2 格、眨眼、坐下。第 2、3 行：跑步 8 格循环。第 4 行：起跳、最高点、下落、受伤 |
+| `umbrella.png` | 72×80 | 4×1 | 伞妖：蹲、跳起、空中、被踩扁 |
+| `moth.png` | 72×56 | 4×1 | 飞蛾：翅膀上、中、下、被踩扁 |
+
+- `fox.png`：A small orange fox on four short legs, cream belly, muzzle and tail tip, short red scarf, holding a thin wooden stick in its mouth with a small round paper lantern hanging in front. Same fox in every frame.
+- `umbrella.png`：A mischievous paper umbrella spirit, purple canopy, one big round eye, small red tongue, single wooden leg.
+- `moth.png`：A pale blue-grey night moth with one red eye spot on each wing, seen from the front, slightly grumpy.
+
+狐狸的灯笼亮度随剩余灯火变化，这一层由程序叠加，图里的灯笼画成中等亮度即可。
+
+## 第二批：场景物件（透明背景）
+
+| 文件 | 尺寸 | 提示词 |
+| --- | --- | --- |
+| `stall_red.png` `stall_blue.png` `stall_orange.png` `stall_green.png` | 150×140 | A small wooden festival food stall, front view, striped cloth roof in (red / blue / orange / green) and cream, flat top edge, one glowing paper lantern, sweets on the counter |
+| `lamp_off.png` `lamp_on.png` | 60×96 | A Japanese stone lantern, front view, (dark window / warm glowing window) |
+| `drum.png` | 72×44 | A low red festival drum seen from the side, cream drum skin on top |
+| `spikes.png` | 48×44 | Three short sharpened bamboo stakes standing in the ground |
+| `lift.png` | 144×48 | A wooden plank seen from the side with three paper lanterns hanging below, middle one red |
+| `torii.png` | 250×205 | A vermilion torii gate with a large unlit paper lantern hanging in the middle |
+| `torii_lantern_on.png` | 54×64 | The same large paper lantern, brightly lit |
+| `mask.png` | 48×48 | A white fox festival mask with red markings, front view |
+| `firefly.png` | 40×40 | A single yellow-green glowing firefly light, soft halo |
+| `pine.png` | 130×180 | A small stylised pine tree with three rounded layers, dark teal green |
+| `bamboo.png` | 110×290 | A group of three tall bamboo stems with a few leaves, dark green |
+| `lantern_a.png` `lantern_b.png` | 28×34 | A small round paper lantern, (amber / red), glowing |
+
+## 第三批：背景
+
+| 文件 | 尺寸 | 背景 | 提示词 |
+| --- | --- | --- | --- |
+| `sky.png` | 1400×900 | 不透明 | Indigo to violet night sky with a few stars, no moon, empty lower half |
+| `moon.png` | 240×240 | 透明 | A large pale yellow full moon with a soft halo |
+| `hills.png` | 1890×320 | 透明 | A long row of rounded dark blue hills, left and right edges match so it repeats |
+| `town.png` | 2160×360 | 透明 | Silhouettes of old Japanese town roofs with a few small warm windows, edges match so it repeats |
+
+地面、草边和布棚平台长度不固定，继续用形状画。
+
+## 封面
+
+| 文件 | 尺寸 | 提示词 |
+| --- | --- | --- |
+| `cover.png` | 1280×720 | The orange fox with the red scarf leaping to the right across festival stall roofs, its paper lantern trailing blue foxfire, big full moon, strings of lanterns, fireflies, empty calm sky in the upper left for a title |
+
+封面里不要出现文字，标题由网站叠加。

@@ -1,0 +1,1683 @@
+// Foxfire Festival: a small fox carries a lantern through a night festival.
+//
+// One resource drives everything: the lantern flame. It burns down with time, being hurt
+// costs flame, and the mid-air "foxfire leap" is paid with flame. Fireflies feed it.
+// When it goes out, the run ends at the last stone lantern the fox lit.
+import { defineGame, type Actor, type Ctx, type ShapeDef } from '../../../engine/api/core';
+import { platformer } from '../../../engine/api/platformer';
+
+const W = 960;
+const H = 540;
+const T = 48;
+// Screens of another shape than 16:9 show more of the world around the design area,
+// so everything that fills the screen is drawn this large.
+const FULL_W = 1400;
+const FULL_H = 900;
+
+// ───────── Tuning ─────────
+
+const RUN_SPEED = 280;
+const ACCEL_GROUND = 2400;
+const ACCEL_AIR = 1700;
+const BRAKE_GROUND = 2900;
+const BRAKE_AIR = 900;
+const JUMP_SPEED = 760;
+const LEAP_SPEED = 660;
+const DRUM_SPEED = 1100;
+const STOMP_SPEED = 620;
+const GRAVITY_RISE = 1900;
+const GRAVITY_APEX = 1100;
+const GRAVITY_FALL = 2500;
+const MAX_FALL = 820;
+const JUMP_BUFFER = 0.13;
+const COYOTE = 0.1;
+
+const FLAME_FIREFLY = 0.04;
+const FLAME_STOMP = 0.05;
+const FLAME_CHECKPOINT = 0.3;
+const COST_LEAP = 0.05;
+const COST_HURT = 0.18;
+const COST_FALL = 0.15;
+
+const BODY_W = 30;
+const BODY_H = 46;
+
+const PAL = {
+  sky: ['#0d1030', '#141640', '#1f1c52', '#2f2462', '#472d6b'],
+  moon: '#fff1c9',
+  moonHalo: '#fff1c918',
+  star: '#d9d4ff',
+  hillFar: '#1a1a48',
+  hillNear: '#151438',
+  roof: '#110f2c',
+  roofLit: '#ffb85c',
+  ground: '#33274f',
+  groundDeep: '#261d3e',
+  groundTop: '#6f9a5c',
+  groundLip: '#4c7348',
+  stone: '#8d88a8',
+  stoneDark: '#5f5a7c',
+  wood: '#8a5a3c',
+  woodDark: '#5c3a2a',
+  awning: ['#e8504f', '#3f8fc9', '#e79a3a', '#5aa56b'],
+  cream: '#fff4e0',
+  fox: '#ff9140',
+  foxLight: '#ffb36b',
+  foxDark: '#d96a24',
+  ink: '#1a1430',
+  lantern: '#ffd27a',
+  lanternOff: '#5a4a5c',
+  warm: '#ffb84d',
+  glow: '#ffbe5c12',
+  foxfire: '#6fe7ff',
+  foxfireDeep: '#3aa8ff',
+  firefly: '#d8ff7a',
+  fireflyGlow: '#d8ff7a30',
+  red: '#e0344b',
+  danger: '#ff5a5a',
+  ghost: '#8c5bd6',
+  ghostDark: '#6a3fb0',
+  moth: '#9fb4d8',
+  mothDark: '#6d82ad',
+  bambooDark: '#7f9c4e',
+  gold: '#ffd84a',
+  text: '#fff6e6',
+  dim: '#b9b2d6',
+  panel: '#1c1838e6',
+  panelLit: '#3a2f6b',
+  dark: '#05040f',
+};
+
+// ───────── Text ─────────
+
+type Lang = 'ja' | 'en' | 'zh';
+
+const TEXT = {
+  title: { ja: '狐火夜祭', en: 'Foxfire Festival', zh: '狐火夜祭' },
+  tagline: {
+    ja: '灯りが消えるまえに、神社へ。',
+    en: 'Reach the shrine before the light goes out.',
+    zh: '在灯火熄灭之前，赶到神社。',
+  },
+  pick: {
+    ja: '左右でえらんで、ジャンプで開始',
+    en: 'Choose with left / right, start with jump',
+    zh: '左右选择，按跳跃开始',
+  },
+  locked: { ja: 'まだ行けない', en: 'Locked', zh: '尚未开放' },
+  best: { ja: '最高', en: 'Best', zh: '最高' },
+  paused: { ja: 'ひとやすみ', en: 'Paused', zh: '暂停' },
+  resume: { ja: 'つづける', en: 'Resume', zh: '继续' },
+  restart: { ja: '最初から', en: 'Restart', zh: '重新开始' },
+  toTitle: { ja: 'タイトルへ', en: 'Title', zh: '回标题' },
+  next: { ja: 'つぎへ', en: 'Next', zh: '下一关' },
+  again: { ja: 'もう一度', en: 'Play again', zh: '再来一次' },
+  goOn: { ja: '灯籠から', en: 'Continue', zh: '从灯笼继续' },
+  relight: { ja: '広告で全回復', en: 'Ad: full flame', zh: '看广告满血' },
+  rank: { ja: 'ランキング', en: 'Ranking', zh: '排行榜' },
+  cleared: { ja: '灯りがとどいた', en: 'The light arrived', zh: '灯火送到了' },
+  failed: { ja: '灯りが消えた', en: 'The light went out', zh: '灯火熄灭了' },
+  failedTip: {
+    ja: 'ホタルをつなぐと、灯りは長もちする。',
+    en: 'Follow the fireflies to keep the flame alive.',
+    zh: '沿着萤火虫走，灯火能烧得更久。',
+  },
+  ending: {
+    ja: 'その夜、祭りの灯りは朝まで消えなかった。',
+    en: 'That night, the festival lights burned until morning.',
+    zh: '那一夜，祭典的灯火一直亮到了天明。',
+  },
+  newBest: { ja: '新記録', en: 'New best', zh: '新纪录' },
+  flies: { ja: 'ホタル', en: 'Fireflies', zh: '萤火虫' },
+  flameLeft: { ja: '残りの灯り', en: 'Flame left', zh: '剩余灯火' },
+  time: { ja: 'タイム', en: 'Time', zh: '用时' },
+  sec: { ja: '秒', en: 's', zh: '秒' },
+  leapPoor: { ja: '灯りが足りない', en: 'Not enough flame', zh: '灯火不够' },
+} as const;
+
+const LEVEL_NAMES: Record<Lang, string>[] = [
+  { ja: '参道', en: 'Lantern Road', zh: '参道' },
+  { ja: '屋台通り', en: 'Stall Street', zh: '摊贩街' },
+  { ja: '石段', en: 'Stone Stairs', zh: '石阶' },
+];
+
+const HINTS: Record<Lang, string>[] = [
+  { ja: '左右でうごく', en: 'Move left and right', zh: '左右移动' },
+  { ja: 'ジャンプ　長く押すと高くとぶ', en: 'Jump: hold to go higher', zh: '跳跃：按得越久跳得越高' },
+  { ja: '灯りは少しずつ消える　ホタルで元気に', en: 'The flame burns down. Fireflies feed it', zh: '灯火会慢慢变小，萤火虫能补充' },
+  { ja: 'おばけは上からふめる', en: 'Stomp ghosts from above', zh: '可以从上面踩妖怪' },
+  { ja: '空中でもう一度ジャンプ　灯りを使って大ジャンプ', en: 'Jump again in mid-air: a leap that uses flame', zh: '空中再跳一次：狐火跳，消耗灯火' },
+  { ja: '太鼓にのると高くはねる', en: 'Drums bounce you high', zh: '踩上太鼓会高高弹起' },
+  { ja: '石灯籠に火がつくと、ここから再開できる', en: 'Lit stone lanterns save your place', zh: '点亮石灯笼，失败后可从这里继续' },
+];
+
+function langOf(ctx: Ctx): Lang {
+  const l = ctx.platform.lang.slice(0, 2);
+  return l === 'ja' || l === 'zh' ? l : 'en';
+}
+
+// ───────── Levels ─────────
+//
+// A level is a list of segments from left to right: [width, ground height, things].
+// Units are tiles. Ground height 0 is a pit. A thing is "<kind><column>,<height>,<extra>";
+// column counts from the segment's left edge, height from its ground (in a pit, from the
+// ground before it). Kinds:
+//   @ start   G goal   C stone lantern (checkpoint)   * firefly   M fox mask
+//   = awning, extra is its length   x / y platform moving sideways / up and down, extra is the reach
+//   U umbrella ghost   W moth   ^ bamboo spikes   D drum   h hint, extra is the index
+//   t pine tree   b bamboo   s festival stall   l lantern string, extra is its length
+
+type Segment = [number, number, string];
+
+interface Level {
+  /** Flame lost per second. */
+  drain: number;
+  /** Seconds under which the clear earns a time bonus. */
+  par: number;
+  segments: Segment[];
+}
+
+const LEVELS: Level[] = [
+  {
+    drain: 0.017,
+    par: 75,
+    segments: [
+      [15, 3, '@3 t1 h7,3.4,0 l5,5,8 *9,0.7 *10,0.7 *11,0.7 s13'],
+      [5, 4, 'h2,3.4,1 *1,1.2 *2,1.6 *3,1.2'],
+      [4, 5, '*1,0.8 *2,0.8 t3'],
+      [9, 3, 's3 l1,5,7 *4,0.7 *5,0.7 *6,0.7'],
+      [2, 0, '*0,1.8 *1,1.8'],
+      [10, 3, 'h5,3.4,2 *3,0.7 *5,0.7 *7,0.7 t8'],
+      [3, 0, '*0,1.7 *1,2.2 *2,1.7'],
+      [14, 3, 'h5,3.4,3 U8 b1 l3,5,9 *10,0.7 *11,0.7'],
+      [15, 3, '=2,2,4 *3,2.7 *4,2.7 =7,4,4 M8.5,4.8 *7,4.7 *10,4.7 b0 U11'],
+      [11, 3, 'C5 h5,3.4,6 t8'],
+      [10, 3, 'h5,3.4,4 *4,0.7 *7,0.7'],
+      [5, 0, '*0,1.8 *1,2.6 *2,3 *3,2.6 *4,1.8'],
+      [9, 3, 'b2 ^5 ^6 *5,2 *6,2 l1,5,6'],
+      [8, 3, 'U4 *3,0.7 *6,0.7'],
+      [7, 3, 'D4 h3,3.4,5 *4,2.4 *4,3.4 *4,4.4'],
+      [8, 7, 'M1,3.2 *3,0.7 *4,0.7 *5,0.7 t6'],
+      [4, 5, '*1,0.7 *2,0.7'],
+      [3, 0, '*1,1.8'],
+      [10, 3, 'U4 U7 b1 *5,2.2'],
+      [4, 0, '=1,1,2 *1,1.8 *2,1.8'],
+      [6, 3, '=1,3,3 M2,3.8 *4,0.7'],
+      [14, 3, 'l1,5,9 s2 s5 *3,0.7 *4,0.7 *5,0.7 G9'],
+    ],
+  },
+  {
+    drain: 0.019,
+    par: 85,
+    segments: [
+      [12, 3, '@3 s2 s6 l1,5,10 *7,0.7 *8,0.7 *9,0.7'],
+      [6, 0, '=1,1,2 =4,2,2 *1,1.8 *2,1.8 *4,2.8 *5,2.8'],
+      [9, 4, 'U5 s2 *3,0.7 *7,0.7'],
+      [8, 0, 'x4,0.4,2 *2,2 *4,2 *6,2'],
+      [10, 3, 'b1 W5,1.6 *4,0.7 *5,0.7 *6,0.7 t8'],
+      [16, 3, '=1,2,4 =6,4,4 =11,2,4 *2,2.7 *3,2.7 *7,4.7 *8,4.7 *12,2.7 *13,2.7 M8,6 ^6 ^7 ^8 ^9 b0 t15'],
+      [7, 3, 'C3 t5'],
+      [7, 0, 'x3,0.2,2 W3,3.2 *1,1.8 *5,1.8'],
+      [8, 3, 'D4 s1 *4,2.4 *4,3.6 *4,4.8'],
+      [9, 8, 'U5 *2,0.7 *3,0.7 *7,0.7 l1,4,7'],
+      [6, 0, 'M3,1.7 *1,1.6 *5,1.2 =2,-3,3'],
+      [10, 4, 'U3 U7 b8 *5,2.2'],
+      [5, 0, 'y2,1,2 *2,3'],
+      [8, 7, 'W4,1.7 *2,0.7 *5,0.7 t7'],
+      [7, 3, 'C2 *4,0.7 *5,0.7'],
+      [5, 0, '*0,1.8 *1,2.6 *2,3 *3,2.6 *4,1.8'],
+      [12, 3, '^3 ^4 U8 *3,2 *4,2 =6,3,3 M7,3.8 t10'],
+      [9, 0, '=1,1,2 x5,1,1.5 *1,1.8 *2,1.8 *5,2.4'],
+      [16, 3, 'l1,5,12 s2 s5 s8 *3,0.7 *4,0.7 *5,0.7 *6,0.7 G12'],
+    ],
+  },
+  {
+    drain: 0.021,
+    par: 95,
+    segments: [
+      [10, 3, '@3 b1 b5 *6,0.7 *7,0.7'],
+      [3, 4, '*1,0.7'],
+      [3, 5, '*1,0.7'],
+      [7, 6, 'U4 b2 *5,2.2'],
+      [4, 0, '*0,1.8 *1,2.2 *2,2.2 *3,1.8'],
+      [9, 6, '^4 W6,2 *4,2 b8'],
+      [4, 0, 'y1.5,1,2 *1.5,3.4'],
+      [7, 9, 'C3 t5 *5,0.7'],
+      [7, 0, 'x3,0,2 W3,2.8 *1,1.8 *3,1.8 *5,1.8'],
+      [8, 8, 'U3 U6 b1 =2,3,3 M3,3.8 *5,2.2'],
+      [5, 0, '*0,1.8 *1,2.6 *2,3 *3,2.6 *4,1.8'],
+      [7, 8, 'D4 ^5 *4,2.4 *4,3.6 *4,4.8'],
+      [8, 13, 'U4 b2 *2,0.7 *6,0.7 t7'],
+      [9, 0, '=1,-1,2 =4,-3,2 =7,-1,1 W5,0.5 *1,-0.2 *4,-2.2 *5,-2.2 M5,-1'],
+      [8, 11, 'C3 *5,0.7 *6,0.7 b7'],
+      [3, 12, '^1 *1,2'],
+      [4, 13, 'U2 *2,2.2'],
+      [10, 0, 'x2,0,1.5 x7,1,1.5 W5,3 *2,1.8 *5,2.2 *7,2.6'],
+      [6, 14, '^3 *3,2 b1'],
+      [6, 0, '=2,1,2 *2,1.8 *3,1.8 M3,4'],
+      [16, 14, 'l1,5,12 s2 s5 *3,0.7 *4,0.7 *5,0.7 *6,0.7 G11'],
+    ],
+  },
+];
+
+interface Thing { kind: string; x: number; y: number; extra: number; segL: number; segR: number }
+interface Block { x: number; w: number; top: number }
+
+/** Turn a level into world pixels. The level starts at x = 0 and y = 0 is its lowest line. */
+function layout(level: Level): { blocks: Block[]; things: Thing[]; width: number } {
+  const blocks: Block[] = [];
+  const things: Thing[] = [];
+  let col = 0;
+  let base = 3;
+  for (const [w, g, text] of level.segments) {
+    if (g > 0) {
+      base = g;
+      const last = blocks[blocks.length - 1];
+      // Neighbouring segments of one height become one block, so there is no seam to trip on.
+      if (last && last.top === g * T && last.x + last.w === col * T) last.w += w * T;
+      else blocks.push({ x: col * T, w: w * T, top: g * T });
+    }
+    for (const word of text.split(' ')) {
+      const m = /^([^\d.,-])(-?[\d.]+)?(?:,(-?[\d.]+))?(?:,(-?[\d.]+))?$/.exec(word);
+      if (!m) continue;
+      things.push({
+        kind: m[1],
+        x: (col + Number(m[2] ?? 0) + 0.5) * T,
+        y: (base + Number(m[3] ?? 0)) * T,
+        extra: Number(m[4] ?? 0),
+        segL: col * T,
+        segR: (col + w) * T,
+      });
+    }
+    col += w;
+  }
+  return { blocks, things, width: col * T };
+}
+
+// ───────── Helpers ─────────
+
+function clamp(v: number, lo: number, hi: number): number {
+  return Math.max(lo, Math.min(hi, v));
+}
+
+function approach(v: number, target: number, step: number): number {
+  return v < target ? Math.min(target, v + step) : Math.max(target, v - step);
+}
+
+/** Frame-rate independent smoothing factor. */
+function ease(rate: number, dt: number): number {
+  return 1 - Math.exp(-rate * dt);
+}
+
+function rect(width: number, height: number, color: string, radius = 0): ShapeDef {
+  return { kind: 'rect', width, height, color, radius };
+}
+
+function circle(radius: number, color: string): ShapeDef {
+  return { kind: 'circle', radius, color };
+}
+
+function put(ctx: Ctx, x: number, y: number, layer: number, shape: ShapeDef, angle = 0, tags: string[] = []): Actor {
+  const a = ctx.world.spawn({ x, y, shape, layer, tags });
+  if (angle) a.angle = angle;
+  return a;
+}
+
+/** An actor that remembers its offset from the thing it belongs to. */
+function part(ctx: Ctx, ox: number, oy: number, layer: number, shape: ShapeDef, angle = 0, tags: string[] = []): Actor {
+  const a = put(ctx, ox, oy, layer, shape, angle, tags);
+  a.state.ox = ox;
+  a.state.oy = oy;
+  return a;
+}
+
+function label(ctx: Ctx, x: number, y: number, text: string, size: number, color: string, layer = 60): Actor {
+  return ctx.world.spawn({ x, y, text: { text, size, color, align: 'center' }, layer });
+}
+
+/** Ground height at x, or of the closest block when x is over a pit. */
+function floorNear(blocks: Block[], x: number): number {
+  let best = 0, dist = Infinity;
+  for (const b of blocks) {
+    const d = Math.max(b.x - x, x - b.x - b.w, 0);
+    if (d < dist) { dist = d; best = b.top; }
+  }
+  return best;
+}
+
+const SOUNDS: Record<string, string> = {
+  jump: 'jump.wav', leap: 'leap.wav', land: 'land.wav', stomp: 'stomp.wav', hurt: 'hurt.wav',
+  drum: 'drum.wav', lamp: 'lamp.wav', mask: 'mask.wav', goal: 'goal.wav', fail: 'fail.wav',
+  select: 'select.wav', fly1: 'fly1.wav', fly2: 'fly2.wav', fly3: 'fly3.wav', fly4: 'fly4.wav', fly5: 'fly5.wav',
+};
+
+/** Load every sound early, silently, so the first jump is not late. */
+function warmSounds(ctx: Ctx): void {
+  for (const name of Object.keys(SOUNDS)) ctx.audio.play(name, { volume: 0 });
+}
+
+// Prefixed: games served from one address share the same device storage.
+const SAVE = 'kitsunebi.progress';
+
+interface Progress { cleared: number; best: number[]; masks: boolean[][] }
+
+function loadProgress(ctx: Ctx): Progress {
+  const p = ctx.save.get<Progress | null>(SAVE, null);
+  if (p && Array.isArray(p.best) && Array.isArray(p.masks)) return p;
+  return { cleared: 0, best: LEVELS.map(() => 0), masks: LEVELS.map(() => [false, false, false]) };
+}
+
+// ───────── Particles ─────────
+// Reused actors: creating and destroying a node per spark would cost more than the spark is worth.
+
+interface Bit { a: Actor; size: number; vx: number; vy: number; g: number; life: number; max: number; grow: number }
+
+class Sparks {
+  private pools: Record<string, Bit[]> = {};
+  constructor(private ctx: Ctx, private layer: number) {}
+
+  /** `grow` 0 makes the bit shrink to nothing; above 0 it swells by that factor instead. */
+  emit(color: string, x: number, y: number, vx: number, vy: number, life: number, size: number, g = 0, grow = 0): void {
+    const pool = this.pools[color] ?? (this.pools[color] = []);
+    let bit = pool.find((b) => b.life <= 0);
+    if (!bit) {
+      if (pool.length >= 48) return;
+      bit = { a: put(this.ctx, x, y, this.layer, circle(10, color)), size: 1, vx, vy, g, life, max: life, grow };
+      pool.push(bit);
+    }
+    Object.assign(bit, { size: size / 10, vx, vy, g, life, max: life, grow });
+    bit.a.x = x;
+    bit.a.y = y;
+    bit.a.scaleX = bit.size;
+    bit.a.scaleY = bit.size;
+    bit.a.visible = true;
+  }
+
+  burst(color: string, x: number, y: number, n: number, speed: number, size: number, g = 900, from = 0, to = 360): void {
+    const r = this.ctx.random;
+    for (let i = 0; i < n; i++) {
+      const a = (r.range(from, to) * Math.PI) / 180;
+      const s = speed * r.range(0.35, 1);
+      this.emit(color, x, y, Math.cos(a) * s, Math.sin(a) * s, r.range(0.35, 0.75), size * r.range(0.6, 1.2), g);
+    }
+  }
+
+  step(dt: number): void {
+    for (const color of Object.keys(this.pools)) {
+      for (const b of this.pools[color]) {
+        if (b.life <= 0) continue;
+        b.life -= dt;
+        if (b.life <= 0) { b.a.visible = false; continue; }
+        b.vy -= b.g * dt;
+        b.a.x += b.vx * dt;
+        b.a.y += b.vy * dt;
+        const k = b.life / b.max;
+        const size = b.size * (b.grow ? 1 + (1 - k) * b.grow : k);
+        b.a.scaleX = size;
+        b.a.scaleY = size;
+        b.a.alpha = Math.min(1, k * 1.6);
+      }
+    }
+  }
+}
+
+// ───────── The fox ─────────
+
+interface FoxPose { x: number; foot: number; face: number; vx: number; vy: number; grounded: boolean; flame: number }
+
+class Fox {
+  private parts: { a: Actor; ox: number; oy: number; rot: number; role: string }[] = [];
+  private tail: { a: Actor; x: number; y: number }[];
+  private glow: Actor[];
+  private lit: Actor;
+  private t = 0;
+  private run = 0;
+  private tilt = 0;
+  private swing = 0;
+  private turn = 1;
+  /** Squash and stretch; set them on impact, they ease back to 1. */
+  sx = 1;
+  sy = 1;
+
+  constructor(private ctx: Ctx) {
+    this.glow = [180, 142, 106, 74, 46].map((r) => put(ctx, 0, 0, 9.5, circle(r, PAL.glow)));
+    const look: [number, string][] = [[10, PAL.foxDark], [12, PAL.fox], [10, PAL.foxLight], [7, PAL.cream]];
+    this.tail = look.map(([r, c], i) => ({ a: put(ctx, 0, 0, 10.1 + i * 0.01, circle(r, c)), x: 0, y: 0 }));
+    this.add(rect(8, 16, PAL.foxDark, 4), -10, 7, 0, 'legB', 10.2);
+    this.add(rect(8, 16, PAL.foxDark, 4), 7, 7, 0, 'legA', 10.2);
+    this.add(rect(38, 24, PAL.fox, 12), -2, 22, 0, '', 10.3);
+    this.add(rect(8, 15, PAL.fox, 4), -6, 7, 0, 'legA', 10.35);
+    this.add(rect(8, 15, PAL.fox, 4), 11, 7, 0, 'legB', 10.35);
+    this.add(rect(22, 11, PAL.cream, 5), 4, 16, 0, '', 10.4);
+    this.add(rect(13, 13, PAL.fox, 2), 3, 52, 38, 'ear', 10.45);
+    this.add(rect(13, 13, PAL.fox, 2), 20, 53, 52, 'ear', 10.45);
+    this.add(rect(7, 7, PAL.ink, 1), 20, 53, 52, 'ear', 10.46);
+    this.add(rect(32, 26, PAL.fox, 12), 12, 40, 0, '', 10.5);
+    this.add(rect(20, 11, PAL.cream, 5), 19, 33, 0, '', 10.55);
+    this.add(circle(3, PAL.ink), 29, 36, 0, '', 10.6);
+    this.add(rect(5, 8, PAL.ink, 2.5), 18, 43, 0, 'eye', 10.6);
+    this.add(rect(26, 7, PAL.red, 3), 6, 28, -6, '', 10.6);
+    this.add(rect(16, 6, PAL.red, 3), -10, 29, 14, '', 10.58);
+    this.add(rect(26, 3, PAL.wood, 1), 26, 31, 24, '', 10.7);
+    this.add(rect(16, 20, PAL.lanternOff, 6), 38, 24, 0, 'lamp', 10.75);
+    this.lit = this.add(rect(16, 20, PAL.lantern, 6), 38, 24, 0, 'lamp', 10.8);
+    this.add(rect(12, 3, PAL.red, 1), 38, 34, 0, 'lamp', 10.85);
+    this.add(rect(12, 3, PAL.red, 1), 38, 14, 0, 'lamp', 10.85);
+  }
+
+  private add(shape: ShapeDef, ox: number, oy: number, rot: number, role: string, layer: number): Actor {
+    const a = put(this.ctx, 0, 0, layer, shape);
+    this.parts.push({ a, ox, oy, rot, role });
+    return a;
+  }
+
+  /** Where the lantern hangs, for sparks. */
+  lamp(p: FoxPose): { x: number; y: number } {
+    return { x: p.x + this.turn * 38, y: p.foot + 24 };
+  }
+
+  setAlpha(v: number): void {
+    for (const p of this.parts) if (p.a !== this.lit) p.a.alpha = v;
+    for (const t of this.tail) t.a.alpha = v;
+    this.lit.alpha *= v;
+  }
+
+  step(p: FoxPose, dt: number): void {
+    this.t += dt;
+    const speed = Math.abs(p.vx) / RUN_SPEED;
+    this.run += dt * (6 + speed * 14);
+    this.sx += (1 - this.sx) * ease(14, dt);
+    this.sy += (1 - this.sy) * ease(14, dt);
+    this.turn += (p.face - this.turn) * ease(26, dt);
+    const wantTilt = p.grounded ? -speed * 4 : clamp(p.vy * 0.022, -16, 14);
+    this.tilt += (wantTilt - this.tilt) * ease(12, dt);
+    this.swing += (clamp(-p.vx * p.face * 0.07 + p.vy * 0.03, -28, 28) - this.swing) * ease(8, dt);
+
+    const theta = (this.tilt * Math.PI) / 180;
+    const cos = Math.cos(theta), sin = Math.sin(theta);
+    const sway = (this.swing * Math.PI) / 180;
+    const bob = p.grounded ? (speed > 0.1 ? Math.abs(Math.sin(this.run)) * 3 : Math.sin(this.t * 2.6) * 1.2) : 0;
+    const world = (ox: number, oy: number): [number, number] => {
+      const x = ox * this.sx, y = oy * this.sy;
+      return [p.x + this.turn * (x * cos - y * sin), p.foot + (x * sin + y * cos)];
+    };
+    const blink = this.t % 3.4 < 0.1 ? 0.15 : 1;
+    const side = this.turn < 0 ? -1 : 1;
+
+    for (const q of this.parts) {
+      let { ox, oy, rot } = q;
+      if (q.role === 'legA' || q.role === 'legB') {
+        const phase = this.run + (q.role === 'legA' ? 0 : Math.PI);
+        if (!p.grounded) { rot = q.role === 'legA' ? 38 : -38; oy += 3; }
+        else if (speed > 0.1) {
+          rot = Math.sin(phase) * 34;
+          ox += Math.sin(phase) * 5;
+          oy += Math.max(0, Math.cos(phase)) * 4;
+        }
+      } else oy += bob;
+      if (q.role === 'lamp') {
+        // The lantern swings around the tip of its stick.
+        const drop = 36 - q.oy;
+        rot = this.swing;
+        ox += Math.sin(sway) * drop;
+        oy += (1 - Math.cos(sway)) * drop;
+      }
+      if (q.role === 'ear') rot += Math.sin(this.t * 1.7) * 3 - speed * 6;
+      const [x, y] = world(ox, oy);
+      q.a.x = x;
+      q.a.y = y;
+      q.a.angle = (rot + this.tilt) * side;
+      q.a.scaleX = Math.max(0.2, Math.abs(this.turn)) * this.sx;
+      q.a.scaleY = this.sy * (q.role === 'eye' ? blink : 1);
+    }
+
+    // The tail trails behind, its tip slower than its root.
+    const rest: [number, number][] = [[-19, 22], [-28, 28], [-36, 37], [-40, 48]];
+    this.tail.forEach((s, i) => {
+      const wave = Math.sin(this.t * 4 - i * 0.7) * (1.5 + i * 1.6);
+      const [x, y] = world(rest[i][0] - speed * i * 3, rest[i][1] - speed * i * 5 + wave + bob);
+      const k = Math.abs(s.x - x) + Math.abs(s.y - y) > 120 ? 1 : ease(48 - i * 8, dt);
+      s.x += (x - s.x) * k;
+      s.y += (y - s.y) * k;
+      s.a.x = s.x;
+      s.a.y = s.y;
+    });
+
+    const l = this.lamp(p);
+    const flicker = 1 + Math.sin(this.t * 17) * 0.02 + Math.sin(this.t * 7.3) * 0.03;
+    for (const g of this.glow) {
+      g.x = l.x;
+      g.y = l.y;
+      g.scaleX = g.scaleY = (0.25 + 0.95 * p.flame) * flicker;
+      g.visible = p.flame > 0;
+    }
+    this.lit.alpha = p.flame > 0 ? 0.35 + 0.65 * p.flame : 0;
+  }
+}
+
+// ───────── Backdrop ─────────
+
+/** Night sky with layers that move slower than the camera. Call the result after moving the camera. */
+function backdrop(ctx: Ctx, variant: number): (dt: number) => void {
+  const fixed: { a: Actor; x: number; y: number }[] = [];
+  const far: { a: Actor; x: number; y: number; k: number; span: number }[] = [];
+  const stars: { a: Actor; rate: number; phase: number }[] = [];
+  const r = ctx.random;
+  const pin = (x: number, y: number, layer: number, shape: ShapeDef): Actor => {
+    const a = put(ctx, x, y, layer, shape);
+    fixed.push({ a, x, y });
+    return a;
+  };
+  const drift = (x: number, y: number, layer: number, shape: ShapeDef, k: number, span: number): void => {
+    far.push({ a: put(ctx, x, y, layer, shape), x, y, k, span });
+  };
+
+  // Each band reaches from its top edge down past the bottom of the screen.
+  PAL.sky.forEach((c, i) => {
+    const top = i ? H / 2 + 30 - i * 105 : FULL_H / 2, h = top + FULL_H / 2;
+    pin(0, top - h / 2, -100 + i, rect(FULL_W, h, c));
+  });
+  for (let i = 0; i < 44; i++) {
+    const a = pin(r.range(-FULL_W / 2, FULL_W / 2), r.range(-20, FULL_H / 2), -90, circle(r.range(0.9, 2.2), PAL.star));
+    stars.push({ a, rate: r.range(0.8, 2.4), phase: r.range(0, 6) });
+  }
+  const mx = variant === 1 ? -290 : 290;
+  pin(mx, 130, -89, circle(110, PAL.moonHalo));
+  pin(mx, 130, -88, circle(78, PAL.moonHalo));
+  pin(mx, 130, -87, circle(48, PAL.moon));
+
+  // Far hills, then the roofs of the town with a few lit windows.
+  for (let i = 0; i < 7; i++) drift(i * 270, -330 + (i % 3) * 34, -80, circle(230, PAL.hillFar), 0.08, 1890);
+  for (let i = 0; i < 9; i++) drift(i * 230, -400 + ((i * 2) % 3) * 30, -75, circle(210, PAL.hillNear), 0.16, 2070);
+  for (let i = 0; i < 8; i++) {
+    const x = i * 270, h = 150 + ((i * 53) % 90), w = 130 + ((i * 37) % 60), top = -300 + h;
+    drift(x, top - 200, -70, rect(w, 400, PAL.roof), 0.3, 2160);
+    drift(x, top, -69, rect(w + 56, 18, PAL.roof, 9), 0.3, 2160);
+    drift(x, top + 15, -69, rect(w - 10, 22, PAL.roof, 9), 0.3, 2160);
+    drift(x - w / 4, top - 36, -68, rect(16, 22, PAL.roofLit, 3), 0.3, 2160);
+    if (i % 2) drift(x + w / 4, top - 36, -68, rect(16, 22, PAL.roofLit, 3), 0.3, 2160);
+  }
+
+  let t = 0;
+  return (dt) => {
+    t += dt;
+    const cx = ctx.camera.x, cy = ctx.camera.y;
+    for (const f of fixed) { f.a.x = cx + f.x; f.a.y = cy + f.y; }
+    for (const s of stars) s.a.alpha = 0.35 + 0.65 * Math.abs(Math.sin(t * s.rate + s.phase));
+    for (const f of far) {
+      // Wrap each piece around the screen, so a short set of shapes covers any level length.
+      const x = (((f.x - cx * f.k) % f.span) + f.span) % f.span;
+      f.a.x = cx + x - f.span / 2;
+      f.a.y = cy + f.y - Math.max(0, cy - H / 2) * f.k * 0.3;
+    }
+  };
+}
+
+// ───────── Fox mask (the collectible) ─────────
+
+function mask(ctx: Ctx, x: number, y: number, k: number, layer: number, got: boolean): Actor[] {
+  const face = got ? PAL.cream : '#4a4370', mark = got ? PAL.red : '#393260';
+  const pieces: [number, number, ShapeDef, number][] = [
+    [-8, 11, rect(11 * k, 11 * k, face, 2), 45],
+    [8, 11, rect(11 * k, 11 * k, face, 2), 45],
+    [0, 0, rect(28 * k, 24 * k, face, 10 * k), 0],
+    [0, -9, rect(14 * k, 10 * k, face, 5 * k), 0],
+    [-6, 1, rect(8 * k, 3 * k, mark, 1), -18],
+    [6, 1, rect(8 * k, 3 * k, mark, 1), 18],
+    [0, 8, rect(3 * k, 7 * k, mark, 1), 0],
+  ];
+  return pieces.map(([ox, oy, shape, angle], i) => {
+    const a = part(ctx, ox * k, oy * k, layer + i * 0.01, shape, angle);
+    a.x += x;
+    a.y += y;
+    return a;
+  });
+}
+
+// ───────── Menus ─────────
+
+interface MenuItem { x: number; y: number; w: number; h: number; text: string; primary?: boolean; enabled?: boolean; onPick: () => void }
+
+/** Buttons that work by touch, by mouse and by keyboard (left / right plus jump). */
+class Menu {
+  private items: { def: MenuItem; back: Actor; ring: Actor }[];
+  /** Direction held last frame; null until the first frame, so a key held from the level does not move the choice. */
+  private held: number | null = null;
+  private age = 0;
+  private done = false;
+
+  constructor(private ctx: Ctx, defs: MenuItem[], private index = 0) {
+    this.items = defs.map((def, i) => {
+      const on = def.enabled !== false;
+      const ring = put(ctx, def.x, def.y, 50, rect(def.w + 8, def.h + 8, PAL.warm, 18));
+      const back = put(ctx, def.x, def.y, 51, rect(def.w, def.h, def.primary ? PAL.red : PAL.panelLit, 15));
+      if (def.text) label(ctx, def.x, def.y, def.text, 24, on ? PAL.text : PAL.dim, 52);
+      if (!on) back.alpha = 0.45;
+      back.onTap(() => {
+        if (!on) return;
+        this.index = i;
+        this.pick();
+      });
+      return { def, back, ring };
+    });
+  }
+
+  private pick(): void {
+    const it = this.items[this.index];
+    // The short wait keeps a jump pressed at the end of a level from choosing a button.
+    if (this.done || this.age < 0.5) return;
+    this.done = true;
+    this.ctx.audio.play('select');
+    void it.back.tween({ scaleX: 0.92, scaleY: 0.86 }, 0.07);
+    this.ctx.time.after(0.13, () => it.def.onPick());
+  }
+
+  /** Allow another choice, for items that do not leave the scene. */
+  again(): void {
+    this.done = false;
+    for (const it of this.items) void it.back.tween({ scaleX: 1, scaleY: 1 }, 0.1);
+  }
+
+  step(dt: number): void {
+    this.age += dt;
+    const x = this.ctx.input.stick('move').x;
+    const dir = x > 0.5 ? 1 : x < -0.5 ? -1 : 0;
+    if (dir !== this.held) {
+      const fresh = this.held !== null;
+      this.held = dir;
+      if (dir && fresh && !this.done) {
+        let i = this.index + dir;
+        while (this.items[i]?.def.enabled === false) i += dir;
+        if (this.items[i]) {
+          this.index = i;
+          this.ctx.audio.play('land', { volume: 0.6 });
+        }
+      }
+    }
+    this.items.forEach((it, i) => {
+      it.ring.visible = i === this.index;
+      it.ring.alpha = 0.75 + 0.25 * Math.sin(this.age * 6);
+    });
+    if (this.ctx.input.pressed('jump')) this.pick();
+  }
+}
+
+// ───────── Scene data ─────────
+
+interface PlayData {
+  level: number;
+  /** World x of the stone lantern to start from; absent at the start of a level. */
+  from?: number;
+  score?: number;
+  flies?: number;
+  masks?: boolean[];
+  time?: number;
+  flame?: number;
+}
+
+interface ResultData {
+  won: boolean;
+  level: number;
+  score: number;
+  flies: number;
+  flame: number;
+  time: number;
+  masks: boolean[];
+  from?: number;
+}
+
+// ───────── Title ─────────
+
+function enterTitle(ctx: Ctx, raw?: unknown): void {
+  const lang = langOf(ctx);
+  const progress = loadProgress(ctx);
+  const sky = backdrop(ctx, 0);
+  const sparks = new Sparks(ctx, 20);
+  const fox = new Fox(ctx);
+  warmSounds(ctx);
+  ctx.audio.music('festival', { volume: 0.35 });
+
+  put(ctx, 0, -337, 0, rect(FULL_W, 240, PAL.ground));
+  put(ctx, 0, -219, 1, rect(FULL_W, 10, PAL.groundTop));
+  const size = lang === 'en' ? 68 : 80;
+  const shadow = label(ctx, 4, 191, TEXT.title[lang], size, PAL.red, 59);
+  const title = label(ctx, 0, 196, TEXT.title[lang], size, PAL.text);
+  label(ctx, 0, 130, TEXT.tagline[lang], 22, PAL.lantern);
+  label(ctx, 30, -84, TEXT.pick[lang], 19, PAL.dim);
+
+  const asked = (raw as { level?: number } | undefined)?.level;
+  const menu = new Menu(ctx, LEVELS.map((_, i) => ({
+    x: (i - 1) * 236, y: 32, w: 212, h: 118, text: '',
+    enabled: i <= progress.cleared,
+    onPick: () => ctx.goto('play', { level: i } satisfies PlayData),
+  })), clamp(asked ?? progress.cleared, 0, LEVELS.length - 1));
+  LEVELS.forEach((_, i) => {
+    const x = (i - 1) * 236, open = i <= progress.cleared;
+    label(ctx, x, 68, LEVEL_NAMES[i][lang], 25, open ? PAL.text : PAL.dim);
+    if (!open) {
+      label(ctx, x, 20, TEXT.locked[lang], 18, PAL.dim);
+      return;
+    }
+    for (let m = 0; m < 3; m++) mask(ctx, x + (m - 1) * 42, 29, 0.85, 60, progress.masks[i][m]);
+    label(ctx, x, -8, `${TEXT.best[lang]} ${progress.best[i]}`, 17, PAL.lantern);
+  });
+
+  // The fox strolls along the bottom while the player decides.
+  const p: FoxPose = { x: -40, foot: -214, face: 1, vx: 0, vy: 0, grounded: true, flame: 1 };
+  let next = 1.5, want = 0, t = 0;
+  ctx.world.spawn({
+    x: 0, y: 0,
+    update(_self: Actor, dt: number) {
+      t += dt;
+      next -= dt;
+      if (next <= 0) { next = ctx.random.range(1.2, 2.6); want = ctx.random.pick([-1, 0, 1]); }
+      if (p.x > 200) want = -1;
+      if (p.x < -200) want = 1;
+      p.vx = approach(p.vx, want * 120, 500 * dt);
+      if (want) p.face = want;
+      p.x += p.vx * dt;
+      fox.step(p, dt);
+      title.y = 196 + Math.sin(t * 1.4) * 5;
+      shadow.y = title.y - 5;
+      if (ctx.random.chance(dt * 5)) {
+        sparks.emit(PAL.firefly, ctx.random.range(-W / 2, W / 2), ctx.random.range(-200, 40), ctx.random.range(-20, 20), ctx.random.range(12, 40), 2.4, 4);
+      }
+      sparks.step(dt);
+      sky(dt);
+      menu.step(dt);
+    },
+  });
+  sky(0);
+}
+
+// ───────── Result ─────────
+
+function enterResult(ctx: Ctx, raw?: unknown): void {
+  const r = raw as ResultData;
+  const lang = langOf(ctx);
+  const sky = backdrop(ctx, r.won ? 0 : 1);
+  const sparks = new Sparks(ctx, 24);
+  const fox = new Fox(ctx);
+  const last = r.level === LEVELS.length - 1;
+  const progress = loadProgress(ctx);
+  const flameBonus = r.won ? Math.round(r.flame * 500) : 0;
+  const timeBonus = r.won ? Math.max(0, Math.round((LEVELS[r.level].par - r.time) * 10)) : 0;
+  const total = r.score + flameBonus + timeBonus;
+  const newBest = r.won && total > progress.best[r.level];
+
+  if (r.won) {
+    progress.cleared = Math.max(progress.cleared, r.level + 1);
+    progress.best[r.level] = Math.max(progress.best[r.level], total);
+    progress.masks[r.level] = progress.masks[r.level].map((m, i) => m || r.masks[i]);
+    ctx.save.set(SAVE, progress);
+  }
+  ctx.platform.event(r.won ? 'level_end' : 'game_over', { level: r.level + 1, score: total, time: Math.round(r.time) });
+  // The ranking counts the sum of the best result of every level.
+  ctx.platform.rank.submit(Math.max(progress.best.reduce((a, b) => a + b, 0), total));
+  if (r.won) ctx.audio.music('festival', { volume: 0.3 });
+
+  const cx = 30;
+  put(ctx, 0, -337, 0, rect(FULL_W, 240, PAL.ground));
+  put(ctx, 0, -219, 1, rect(FULL_W, 10, r.won ? PAL.groundTop : PAL.groundLip));
+  put(ctx, cx, 120, 49, rect(600, 236, PAL.panel, 24));
+  const head = label(ctx, cx, 204, r.won ? TEXT.cleared[lang] : TEXT.failed[lang], 40, r.won ? PAL.lantern : PAL.dim);
+  head.scaleX = head.scaleY = 0.4;
+  void head.tween({ scaleX: 1, scaleY: 1 }, 0.4, 'back');
+  const count = label(ctx, cx, 148, '0', 56, PAL.text);
+  label(ctx, cx, 102, [
+    `${TEXT.flies[lang]} ${r.flies}`,
+    `${TEXT.time[lang]} ${Math.round(r.time)}${TEXT.sec[lang]}`,
+    ...(r.won ? [`${TEXT.flameLeft[lang]} ${Math.round(r.flame * 100)}%`] : []),
+  ].join('    '), 19, PAL.dim);
+  const note = !r.won ? TEXT.failedTip : last ? TEXT.ending : newBest ? TEXT.newBest : null;
+  if (note) label(ctx, cx, 22, note[lang], 18, PAL.gold);
+  for (let m = 0; m < 3; m++) {
+    const x = cx + (m - 1) * 48;
+    mask(ctx, x, 62, 0.9, 58, false);
+    if (!r.masks[m]) continue;
+    const on = mask(ctx, x, 62, 0.9, 59, true);
+    for (const a of on) a.visible = false;
+    ctx.time.after(0.7 + m * 0.25, () => {
+      for (const a of on) a.visible = true;
+      ctx.audio.play('fly' + (m + 2));
+      sparks.burst(PAL.gold, x, 62, 10, 220, 5, 300);
+    });
+  }
+
+  let leaving = false;
+  /** Leave through the platform's ad break: this is the natural pause of the game. */
+  const leave = (scene: string, data: unknown): void => {
+    if (leaving) return;
+    leaving = true;
+    void ctx.platform.ads.break().then(() => ctx.goto(scene, data));
+  };
+  const back: PlayData = {
+    level: r.level, from: r.from, flies: r.flies, masks: r.masks, time: r.time, score: Math.floor(r.score / 2), flame: 0.8,
+  };
+  const saved = !r.won && r.from !== undefined;
+  const items: Pick<MenuItem, 'text' | 'primary' | 'onPick'>[] = [];
+  if (r.won && !last) items.push({ text: TEXT.next[lang], primary: true, onPick: () => leave('play', { level: r.level + 1 }) });
+  if (saved) items.push({ text: TEXT.goOn[lang], primary: true, onPick: () => leave('play', back) });
+  items.push({
+    text: r.won ? TEXT.again[lang] : TEXT.restart[lang],
+    primary: items.length === 0,
+    onPick: () => leave('play', { level: r.level }),
+  });
+  if (saved && ctx.platform.ads.rewardReady) {
+    items.push({
+      text: TEXT.relight[lang],
+      onPick: () => {
+        void ctx.platform.ads.reward().then((seen) => {
+          if (seen) ctx.goto('play', { ...back, score: r.score, flame: 1 });
+          else menu.again();
+        });
+      },
+    });
+  } else {
+    items.push({ text: TEXT.rank[lang], onPick: () => { ctx.platform.rank.show(); menu.again(); } });
+  }
+  items.push({ text: TEXT.toTitle[lang], onPick: () => leave('title', { level: r.level }) });
+  const menu: Menu = new Menu(ctx, items.map((it, i) => ({
+    ...it, x: 40 + (i - (items.length - 1) / 2) * 164, y: -46, w: 150, h: 60,
+  })));
+
+  const p: FoxPose = { x: cx, foot: -214, face: 1, vx: 0, vy: 0, grounded: true, flame: r.won ? 1 : 0 };
+  let t = 0;
+  ctx.world.spawn({
+    x: 0, y: 0,
+    update(_self: Actor, dt: number) {
+      t += dt;
+      count.setText(String(Math.round(total * clamp((t - 0.2) / 0.9, 0, 1))));
+      if (r.won) {
+        // Happy hops and fireworks.
+        const beat = (t * 1.3) % 1;
+        p.foot = -214 + (beat < 0.5 ? Math.sin(beat * 2 * Math.PI) * 46 : 0);
+        p.vy = beat < 0.25 ? 300 : beat < 0.5 ? -300 : 0;
+        p.grounded = beat >= 0.5;
+        if (ctx.random.chance(dt * (last ? 5 : 2))) {
+          sparks.burst(ctx.random.pick([PAL.gold, PAL.foxfire, PAL.danger, PAL.firefly]), ctx.random.range(-440, 440), ctx.random.range(60, 230), 20, 260, 6, 160);
+        }
+      }
+      fox.step(p, dt);
+      sparks.step(dt);
+      sky(dt);
+      menu.step(dt);
+    },
+  });
+  sky(0);
+}
+
+// ───────── Play ─────────
+
+interface Top { l: number; r: number; y: number; solid: boolean; a: Actor }
+interface Fly { x: number; y: number; phase: number; parts: Actor[]; taken: boolean }
+interface Foe { kind: 'U' | 'W'; x: number; y: number; home: number; l: number; r: number; dir: number; phase: number; parts: Actor[]; dead: boolean }
+interface Lift { a: Actor; deck: Actor[]; x: number; y: number; reach: number; vertical: boolean; phase: number }
+interface Lamp { x: number; y: number; lit: boolean; light: Actor[] }
+interface Drum { x: number; y: number; skin: Actor; body: Actor; squash: number }
+interface MaskItem { x: number; y: number; parts: Actor[]; index: number; taken: boolean }
+
+/** 'fallen' is the short wait before the fox is put back after a pit, 'out' means the flame died. */
+type Mode = 'play' | 'won' | 'out' | 'fallen';
+
+function enterPlay(ctx: Ctx, raw?: unknown): void {
+  const data = (raw as PlayData | undefined) ?? { level: 0 };
+  const level = LEVELS[data.level];
+  const lang = langOf(ctx);
+  const map = layout(level);
+  const pf = platformer(ctx, { gravity: { x: 0, y: -GRAVITY_FALL } });
+  const sky = backdrop(ctx, data.level);
+  const sparks = new Sparks(ctx, 24);
+  const startX = data.from ?? map.things.find((k) => k.kind === '@')!.x;
+
+  ctx.platform.event('level_start', { level: data.level + 1, from: data.from === undefined ? 'start' : 'lantern' });
+  ctx.audio.music('festival', { volume: 0.4 });
+
+  // Static scenery is hidden while far from the camera, which keeps long levels cheap to draw.
+  const scenery: { a: Actor; x: number; r: number; on: boolean }[] = [];
+  const still = (x: number, y: number, layer: number, shape: ShapeDef, angle = 0): Actor => {
+    const a = put(ctx, x, y, layer, shape, angle);
+    scenery.push({ a, x, r: shape.kind === 'rect' ? Math.max(shape.width, shape.height) / 2 : shape.radius, on: true });
+    return a;
+  };
+
+  // ── Ground ──
+  // The outer blocks go on past the level's ends, for wide screens.
+  const ends = [map.blocks[0], map.blocks[map.blocks.length - 1]];
+  ends[0].x -= 300;
+  for (const b of ends) b.w += 300;
+  const tops: Top[] = [];
+  for (const b of map.blocks) {
+    const depth = b.top + 420, cx = b.x + b.w / 2;
+    const a = still(cx, b.top - depth / 2, 0, rect(b.w, depth, PAL.ground));
+    pf.wall(a);
+    tops.push({ l: b.x, r: b.x + b.w, y: b.top, solid: true, a });
+    still(cx, b.top - 70 - depth / 2, 0.1, rect(b.w - 24, depth, PAL.groundDeep, 14));
+    still(cx, b.top - 8, 1, rect(b.w, 16, PAL.groundLip));
+    still(cx, b.top - 3, 1.1, rect(b.w + 6, 8, PAL.groundTop, 4));
+    for (let x = b.x + 20; x < b.x + b.w - 20; x += ctx.random.range(60, 150)) {
+      still(x, b.top + 4, 1.05, rect(4, 12, PAL.groundTop, 2), ctx.random.range(-25, 25));
+    }
+  }
+  // Invisible walls at both ends of the level.
+  for (const x of [-20, map.width + 20]) {
+    pf.wall(ctx.world.spawn({ x, y: 1000, hit: { kind: 'rect', width: 40, height: 4000 } }));
+  }
+
+  // ── Things ──
+  const flies: Fly[] = [];
+  const foes: Foe[] = [];
+  const lifts: Lift[] = [];
+  const lamps: Lamp[] = [];
+  const spikes: { x: number; y: number }[] = [];
+  const drums: Drum[] = [];
+  const masks: MaskItem[] = [];
+  const swayers: { a: Actor; phase: number }[] = [];
+  const goal = { x: map.width - 100, y: 0 };
+  const goalLights: Actor[] = [];
+  let awnings = 0;
+  let maskIndex = 0;
+
+  /** One builder per thing kind; `behind` marks things the player already passed before a continue. */
+  const build: Record<string, (x: number, y: number, k: Thing, behind: boolean) => void> = {
+    '*': (x, y, _k, behind) => {
+      if (behind) return;
+      flies.push({
+        x, y, phase: ctx.random.range(0, 6), taken: false,
+        parts: [put(ctx, x, y, 5, circle(17, PAL.fireflyGlow)), put(ctx, x, y, 5.1, circle(6, PAL.firefly))],
+      });
+    },
+    M: (x, y) => {
+      const index = maskIndex++;
+      if (data.masks?.[index]) return;
+      const halo = part(ctx, 0, 0, 5, circle(30, '#ffd84a26'));
+      masks.push({ x, y, index, taken: false, parts: [halo, ...mask(ctx, x, y, 1.1, 5.2, true)] });
+    },
+    // Cloth awning on two posts; the fox jumps up through it.
+    '=': (x, y, k) => {
+      const w = k.extra * T, cx = x - T / 2 + w / 2;
+      const color = PAL.awning[awnings++ % PAL.awning.length];
+      const a = still(cx, y - 7, 2, rect(w, 14, color, 6));
+      pf.wall(a, { oneWay: true });
+      tops.push({ l: cx - w / 2, r: cx + w / 2, y, solid: false, a });
+      for (let i = 0; i < k.extra * 2; i++) {
+        still(cx - w / 2 + (i + 0.5) * (T / 2), y - 18, 1.9, rect(T / 2, 18, i % 2 ? PAL.cream : color, 7));
+      }
+      for (const s of [-1, 1]) still(cx + s * (w / 2 - 8), y - 14 - 210, -2, rect(7, 420, PAL.woodDark));
+    },
+    x: (x, y, k) => addLift(x, y, k.extra, false),
+    y: (x, y, k) => addLift(x, y, k.extra, true),
+    U: (x, y, k, behind) => {
+      if (behind) return;
+      const l = Math.max(k.segL + 26, x - 3 * T), r = Math.min(k.segR - 26, x + 3 * T);
+      foes.push({
+        kind: 'U', x, y: y + 24, home: y + 24, l, r, dir: -1, phase: ctx.random.range(0, 3), dead: false,
+        parts: [
+          part(ctx, 0, -14, 7.9, rect(7, 20, PAL.wood, 3)),
+          part(ctx, 0, -22, 7.9, rect(16, 6, PAL.woodDark, 3)),
+          part(ctx, 0, 6, 8, rect(48, 24, PAL.ghost, 12), 0, ['ghost']),
+          part(ctx, 0, 17, 8.1, rect(28, 16, PAL.ghost, 8)),
+          part(ctx, 0, 27, 7.95, rect(5, 10, PAL.ghostDark, 2)),
+          part(ctx, -14, 2, 8.2, rect(4, 18, PAL.ghostDark, 2), -14),
+          part(ctx, 14, 2, 8.2, rect(4, 18, PAL.ghostDark, 2), 14),
+          part(ctx, 0, 7, 8.3, circle(8, PAL.cream)),
+          part(ctx, 2, 7, 8.4, circle(4, PAL.ink)),
+          part(ctx, 3, -8, 8.3, rect(8, 12, PAL.danger, 4)),
+        ],
+      });
+    },
+    W: (x, y, _k, behind) => {
+      if (behind) return;
+      foes.push({
+        kind: 'W', x, y, home: y, l: x - 1.6 * T, r: x + 1.6 * T, dir: -1, phase: ctx.random.range(0, 6), dead: false,
+        parts: [
+          part(ctx, -15, 5, 8, rect(26, 18, PAL.moth, 9), 20),
+          part(ctx, 15, 5, 8, rect(26, 18, PAL.moth, 9), -20),
+          part(ctx, -15, 5, 8.05, circle(5, PAL.danger)),
+          part(ctx, 15, 5, 8.05, circle(5, PAL.danger)),
+          part(ctx, 0, 0, 8.1, rect(12, 26, PAL.mothDark, 6), 0, ['ghost']),
+          part(ctx, -3, 6, 8.2, circle(2.4, PAL.cream)),
+          part(ctx, 3, 6, 8.2, circle(2.4, PAL.cream)),
+        ],
+      });
+    },
+    '^': (x, y) => {
+      spikes.push({ x, y });
+      for (let i = -1; i <= 1; i++) {
+        still(x + i * 15, y + 14, 4, rect(9, 32, PAL.bambooDark, 2), i * -5);
+        still(x + i * 16, y + 30, 4.1, rect(9, 9, PAL.cream, 1), 45);
+      }
+    },
+    D: (x, y) => {
+      still(x, y + 5, 3.9, rect(66, 10, PAL.woodDark, 3));
+      drums.push({
+        x, y, squash: 0,
+        body: put(ctx, x, y + 18, 4, rect(54, 28, PAL.red, 10)),
+        skin: put(ctx, x, y + 33, 4.1, rect(60, 9, PAL.cream, 4)),
+      });
+    },
+    C: (x, y) => {
+      const stones: [number, number, number, string, number][] = [
+        [6, 44, 12, PAL.stoneDark, 3], [26, 16, 34, PAL.stone, 3], [46, 38, 8, PAL.stoneDark, 3],
+        [61, 30, 24, PAL.stone, 4], [77, 52, 11, PAL.stoneDark, 5], [86, 12, 10, PAL.stone, 4],
+      ];
+      for (const [dy, w, h, c, r] of stones) still(x, y + dy, 3, rect(w, h, c, r));
+      const light = [
+        put(ctx, x, y + 61, 2.9, circle(95, '#ffbe5c16')),
+        put(ctx, x, y + 61, 2.95, circle(52, '#ffbe5c26')),
+        put(ctx, x, y + 61, 3.1, rect(18, 16, PAL.warm, 4)),
+      ];
+      const lit = data.from !== undefined && x <= data.from + 1;
+      for (const a of light) a.visible = lit;
+      lamps.push({ x, y, lit, light });
+    },
+    h: (x, y, k) => {
+      const text = HINTS[k.extra][lang];
+      // Rough width from the character count; wide characters take a full em.
+      const w = text.length * (lang === 'en' ? 10.5 : 20) + 44;
+      still(x, y, 1.5, rect(w, 46, PAL.panel, 14));
+      scenery.push({ a: label(ctx, x, y, text, 20, PAL.text, 1.6), x, r: w / 2, on: true });
+    },
+    t: (x, y) => {
+      still(x, y + 50, -5, rect(14, 100, PAL.woodDark, 4));
+      still(x, y + 100, -4.9, rect(120, 40, '#1f3d3a', 20));
+      still(x - 6, y + 128, -4.8, rect(92, 38, '#264a44', 19));
+      still(x + 4, y + 154, -4.7, rect(58, 34, '#2d574e', 17));
+    },
+    b: (x, y) => {
+      for (let i = 0; i < 3; i++) {
+        const bx = x - 24 + i * 24, h = 210 + ((i * 47) % 70);
+        still(bx, y + h / 2, -6, rect(9, h, i === 1 ? '#3f6b4c' : '#335a45', 4), i * 2 - 2);
+        for (let j = 1; j < 5; j++) still(bx, y + (h * j) / 5, -5.9, rect(12, 3, '#274536', 1));
+        still(bx + 14, y + h - 18, -5.8, rect(34, 9, '#4d7d55', 4), -24);
+      }
+    },
+    // A stall behind the path: counter, posts, a lamp and a striped roof the fox can stand on.
+    s: (x, y) => {
+      const c = PAL.awning[Math.floor(x / T) % PAL.awning.length];
+      still(x, y + 82, -4.2, rect(104, 70, '#4a2f2c'));
+      still(x, y + 22, -4, rect(116, 44, PAL.woodDark, 4));
+      still(x, y + 46, -3.9, rect(126, 8, PAL.wood, 3));
+      for (const s of [-1, 1]) still(x + s * 54, y + 80, -3.9, rect(7, 80, PAL.woodDark));
+      for (let i = 0; i < 6; i++) still(x - 60 + i * 24, y + 118, -3.8, rect(24, 30, i % 2 ? PAL.cream : c, 8));
+      const roof = still(x, y + 134, -3.7, rect(150, 10, c, 5));
+      pf.wall(roof, { oneWay: true });
+      tops.push({ l: x - 75, r: x + 75, y: y + 139, solid: false, a: roof });
+      still(x - 26, y + 84, -3.6, circle(26, '#ffbe5c22'));
+      swayers.push({ a: still(x - 26, y + 84, -3.5, rect(17, 22, PAL.lantern, 7)), phase: x });
+      still(x + 18, y + 60, -3.6, circle(9, '#ff8f7a'));
+      still(x + 38, y + 60, -3.6, circle(9, '#ffd27a'));
+    },
+    l: (x, y, k) => {
+      const n = Math.round(k.extra / 1.5), step = (k.extra * T) / n;
+      const hang = (i: number): number => y - Math.sin((i / n) * Math.PI) * 30;
+      for (let i = 0; i <= n; i++) {
+        const lx = x + i * step, ly = hang(i);
+        if (i < n) {
+          const dy = hang(i + 1) - ly;
+          still(lx + step / 2, ly + dy / 2 + 13, -7, rect(Math.hypot(step, dy) + 2, 2, '#5b4f86'), (Math.atan2(dy, step) * 180) / Math.PI);
+        }
+        still(lx, ly, -6.9, circle(24, '#ff8f4d1c'));
+        swayers.push({ a: still(lx, ly, -6.8, rect(20, 24, i % 2 ? '#f6b25a' : '#e8604f', 9)), phase: i });
+      }
+    },
+    // A torii gate with a great lantern waiting for the flame.
+    G: (x, y) => {
+      goal.x = x;
+      goal.y = y;
+      for (const s of [-1, 1]) {
+        still(x + s * 74, y + 92, -1, rect(18, 184, PAL.red, 5));
+        still(x + s * 74, y + 8, -0.9, rect(26, 16, PAL.ink, 4));
+      }
+      still(x, y + 146, -0.9, rect(178, 13, PAL.red, 3));
+      still(x, y + 184, -0.8, rect(226, 18, PAL.red, 7));
+      still(x, y + 196, -0.7, rect(240, 10, PAL.ink, 5));
+      still(x, y + 164, -0.8, rect(12, 26, PAL.red));
+      still(x, y + 98, -0.5, rect(54, 64, PAL.lanternOff, 20));
+      goalLights.push(
+        put(ctx, x, y + 98, -0.6, circle(190, '#ffbe5c1e')),
+        put(ctx, x, y + 98, -0.6, circle(110, '#ffbe5c30')),
+        put(ctx, x, y + 98, -0.4, rect(54, 64, PAL.lantern, 20)),
+      );
+      for (const a of goalLights) a.visible = false;
+      still(x, y + 131, -0.3, rect(34, 7, PAL.ink, 3));
+      still(x, y + 65, -0.3, rect(34, 7, PAL.ink, 3));
+    },
+  };
+  function addLift(x: number, y: number, reach: number, vertical: boolean): void {
+    const w = 3 * T;
+    const a = put(ctx, x, y - 8, 3, rect(w, 16, PAL.wood, 6), 0, ['lift']);
+    pf.wall(a, { oneWay: true });
+    tops.push({ l: x - w / 2, r: x + w / 2, y, solid: false, a });
+    const deck = [-1, 0, 1].map((i) => part(ctx, i * T, y - 26, 2.9, rect(20, 22, i ? PAL.lantern : PAL.red, 8)));
+    lifts.push({ a, deck, x, y: y - 8, reach: reach * T, vertical, phase: 0 });
+  }
+  for (const k of map.things) build[k.kind]?.(k.x, k.y, k, data.from !== undefined && k.x < data.from);
+
+  // ── Player ──
+  /** Top of the highest floor at x that is not above `below`. */
+  const floorAt = (x: number, below: number): number => {
+    let best = -Infinity;
+    for (const s of tops) if (x > s.l - 12 && x < s.r + 12 && s.y <= below + 2 && s.y > best) best = s.y;
+    return best;
+  };
+  const startY = floorNear(map.blocks, startX);
+  const body = ctx.world.spawn({
+    x: startX, y: startY + BODY_H / 2 + 1, tags: ['fox'],
+    hit: { kind: 'rect', width: BODY_W, height: BODY_H },
+  });
+  const mover = pf.mover(body, { coyoteTime: COYOTE });
+  const fox = new Fox(ctx);
+  const pose: FoxPose = { x: body.x, foot: startY, face: 1, vx: 0, vy: 0, grounded: true, flame: 1 };
+
+  let flame = data.flame ?? 1;
+  let score = data.score ?? 0;
+  let caught = data.flies ?? 0;
+  let elapsed = data.time ?? 0;
+  let from = data.from;
+  const got = data.masks ? [...data.masks] : [false, false, false];
+  let mode: Mode = 'play';
+  let modeTime = 0;
+  let finished = false;
+  let buffer = 0;
+  let rising = false;
+  let leaps = 1;
+  let bounceLock = 0;
+  let invuln = 0;
+  let stun = 0;
+  let combo = 0;
+  let comboTime = 0;
+  let wasGrounded = true;
+  let fallSpeed = 0;
+  let prevFoot = startY;
+  let stepDust = 0;
+  let emberTime = 0;
+  let look = 60;
+  let camY = 0;
+  let t = 0;
+  let safe = { x: startX, y: startY };
+
+  // ── HUD ──
+  // The camera is moved by hand (no follow), so world actors placed from it stay fixed on screen.
+  const hud: { a: Actor; x: number; y: number }[] = [];
+  const pin = (x: number, y: number, layer: number, shape: ShapeDef): Actor => {
+    const a = put(ctx, x, y, layer, shape);
+    hud.push({ a, x, y });
+    return a;
+  };
+  const LEFT = -W / 2, TOP = H / 2 - 38, BAR = 190, BAR_X = LEFT + 172;
+  const night = pin(0, 0, 9, rect(FULL_W, FULL_H, PAL.dark));
+  pin(LEFT + 154, TOP, 40, rect(260, 42, PAL.panel, 21));
+  const hudLamp = pin(LEFT + 48, TOP, 41, rect(20, 24, PAL.lantern, 8));
+  pin(LEFT + 48, TOP + 13, 42, rect(13, 4, PAL.red, 1));
+  pin(LEFT + 48, TOP - 13, 42, rect(13, 4, PAL.red, 1));
+  pin(BAR_X, TOP, 41, rect(BAR, 14, '#00000066', 7));
+  const barLag = pin(BAR_X, TOP, 41.5, rect(BAR, 14, PAL.cream, 7));
+  const bar = pin(BAR_X, TOP, 42, rect(BAR, 14, PAL.warm, 7));
+  const barLow = pin(BAR_X, TOP, 42, rect(BAR, 14, PAL.danger, 7));
+  let lag = flame;
+  const scoreText = ctx.ui.text({ anchor: 'top', dy: -18, text: String(score), size: 34, color: PAL.text });
+  const slots = [0, 1, 2].map((i) => {
+    const slot = (on: boolean): Actor[] => mask(ctx, 0, 0, 0.8, on ? 42 : 41, on).map((a) => {
+      hud.push({ a, x: W / 2 - 196 + i * 38 + (a.state.ox as number), y: TOP + (a.state.oy as number) });
+      return a;
+    });
+    slot(false);
+    return slot(true);
+  });
+  const showSlots = (): void => slots.forEach((s, i) => { for (const a of s) a.visible = got[i]; });
+  showSlots();
+  const pauseButton = pin(W / 2 - 44, TOP, 41, circle(27, PAL.panel));
+  pin(W / 2 - 51, TOP, 42, rect(6, 20, PAL.text, 2));
+  pin(W / 2 - 37, TOP, 42, rect(6, 20, PAL.text, 2));
+  pauseButton.onTap(() => {
+    if (mode !== 'play') return;
+    void ctx.ui.dialog({
+      title: TEXT.paused[lang],
+      text: LEVEL_NAMES[data.level][lang],
+      buttons: [TEXT.resume[lang], TEXT.restart[lang], TEXT.toTitle[lang]],
+    }).then((i) => {
+      if (i === 1) ctx.goto('play', { level: data.level } satisfies PlayData);
+      if (i === 2) ctx.goto('title', { level: data.level });
+    });
+  });
+  const banner = ctx.ui.text({ anchor: 'center', dy: 120, text: LEVEL_NAMES[data.level][lang], size: 46, color: PAL.text });
+  ctx.time.after(1.6, () => { banner.visible = false; });
+
+  // ── Actions ──
+  const say = (x: number, y: number, text: string, color: string, size = 24): void => {
+    const a = label(ctx, x, y, text, size, color, 26);
+    void a.tween({ y: y + 54, alpha: 0 }, 0.8, 'out').then(() => a.kill());
+  };
+  const addScore = (n: number): void => {
+    score += n;
+    scoreText.set(String(score));
+  };
+  const near = (x: number, y: number, rx: number, ry: number): boolean => Math.abs(body.x - x) < rx && Math.abs(body.y - y) < ry;
+  const setMode = (m: Mode): void => {
+    mode = m;
+    modeTime = 0;
+  };
+
+  /** A tiny freeze on impact. Scene time runs at the slowed rate, hence the short timer. */
+  const freeze = (): void => {
+    ctx.time.scale = 0.1;
+    ctx.time.after(0.006, () => { ctx.time.scale = 1; });
+  };
+
+  const goOut = (): void => {
+    flame = 0;
+    setMode('out');
+    ctx.audio.music(null);
+    ctx.audio.play('fail');
+    const l = fox.lamp(pose);
+    for (let i = 0; i < 10; i++) sparks.emit(PAL.dim, l.x, l.y, ctx.random.range(-20, 20), ctx.random.range(30, 90), 1.1, 9, 0, 0.8);
+  };
+  const spend = (cost: number): void => {
+    flame = Math.max(0, flame - cost);
+    if (flame <= 0) goOut();
+  };
+
+  const hurt = (fromX: number): void => {
+    if (invuln > 0 || mode !== 'play') return;
+    invuln = 1.5;
+    stun = 0.22;
+    body.vx = body.x < fromX ? -300 : 300;
+    body.vy = 420;
+    rising = false;
+    combo = 0;
+    ctx.audio.play('hurt');
+    ctx.camera.shake(9, 0.25);
+    sparks.burst(PAL.warm, body.x, body.y, 14, 330, 7);
+    freeze();
+    spend(COST_HURT);
+  };
+
+  const squashFoe = (f: Foe): void => {
+    f.dead = true;
+    body.vy = ctx.input.down('jump') ? STOMP_SPEED * 1.22 : STOMP_SPEED;
+    rising = false;
+    leaps = 1;
+    bounceLock = 0.1;
+    fox.sx = 0.8;
+    fox.sy = 1.25;
+    flame = Math.min(1, flame + FLAME_STOMP);
+    addScore(50);
+    say(f.x, f.y + 40, '+50', PAL.gold);
+    ctx.audio.play('stomp');
+    ctx.camera.shake(5, 0.12);
+    sparks.burst(f.kind === 'U' ? PAL.ghost : PAL.moth, f.x, f.y, 14, 300, 8);
+    freeze();
+    for (const a of f.parts) void a.tween({ alpha: 0, scaleY: 0.1, y: f.y - 20 }, 0.18).then(() => a.kill());
+  };
+
+  const win = (): void => {
+    setMode('won');
+    ctx.audio.music(null);
+    ctx.audio.play('goal');
+    for (const a of goalLights) {
+      a.visible = true;
+      a.alpha = 0;
+      void a.tween({ alpha: 1 }, 0.5);
+    }
+    sparks.burst(PAL.warm, goal.x, goal.y + 98, 26, 420, 8, 300);
+    ctx.camera.shake(4, 0.2);
+  };
+
+  const finish = (won: boolean): void => {
+    if (finished) return;
+    finished = true;
+    ctx.goto('result', { won, level: data.level, score, flies: caught, flame, time: elapsed, masks: got, from } satisfies ResultData);
+  };
+
+  // ── Frame steps ──
+  const steer = (dt: number): void => {
+    const want = mode === 'play' && stun <= 0 ? ctx.input.stick('move').x : 0;
+    const ground = mover.grounded;
+    if (Math.abs(want) > 0.1) {
+      pose.face = want > 0 ? 1 : -1;
+      const reverse = want * body.vx < 0 ? 1.5 : 1;
+      body.vx = approach(body.vx, want * RUN_SPEED, (ground ? ACCEL_GROUND : ACCEL_AIR) * reverse * dt);
+    } else if (stun <= 0) {
+      body.vx = approach(body.vx, 0, (ground ? BRAKE_GROUND : BRAKE_AIR) * dt);
+    }
+  };
+
+  const leap = (foot: number): void => {
+    if (flame <= COST_LEAP + 0.02) {
+      say(body.x, body.y + 50, TEXT.leapPoor[lang], PAL.danger, 18);
+      return;
+    }
+    leaps = 0;
+    buffer = 0;
+    rising = true;
+    body.vy = LEAP_SPEED;
+    flame -= COST_LEAP;
+    fox.sx = 0.75;
+    fox.sy = 1.3;
+    ctx.audio.play('leap', { volume: 0.8 });
+    sparks.burst(PAL.foxfire, body.x, foot, 14, 260, 9, 500, 190, 350);
+    sparks.burst(PAL.foxfireDeep, body.x, foot, 8, 180, 11, 300, 190, 350);
+  };
+
+  const jumping = (dt: number): void => {
+    const foot = body.y - BODY_H / 2;
+    const pressed = mode === 'play' && ctx.input.pressed('jump');
+    const held = ctx.input.down('jump');
+    buffer = pressed ? JUMP_BUFFER : buffer - dt;
+    if (mover.grounded && body.vy <= 0) leaps = 1;
+
+    if (stun <= 0 && bounceLock <= 0) {
+      if (buffer > 0 && mover.jump(JUMP_SPEED)) {
+        buffer = 0;
+        rising = true;
+        fox.sx = 0.78;
+        fox.sy = 1.28;
+        ctx.audio.play('jump', { volume: 0.7 });
+        sparks.burst(PAL.dim, body.x, foot + 3, 5, 120, 6, 200, 20, 160);
+      } else if (pressed && !mover.grounded && leaps > 0) {
+        // Just above the ground the press is meant for the landing, not for a leap.
+        const gap = foot - floorAt(body.x, foot);
+        if (!(body.vy < 0 && gap < -body.vy * JUMP_BUFFER)) leap(foot);
+      }
+    }
+
+    // Letting go early makes a short hop.
+    if (rising && body.vy > 0 && !held) { body.vy *= 0.5; rising = false; }
+    if (body.vy <= 0) rising = false;
+    const floaty = held && Math.abs(body.vy) < 100 && !mover.grounded;
+    pf.gravity = { x: 0, y: -(floaty ? GRAVITY_APEX : body.vy > 0 ? GRAVITY_RISE : GRAVITY_FALL) };
+    if (body.vy < -MAX_FALL) body.vy = -MAX_FALL;
+  };
+
+  const moveLifts = (dt: number): void => {
+    for (const l of lifts) {
+      l.phase += dt * 1.1;
+      const s = Math.sin(l.phase) * l.reach;
+      const x = l.vertical ? l.x : l.x + s, y = l.vertical ? l.y + s : l.y;
+      const dx = x - l.a.x, dy = y - l.a.y;
+      const riding = mover.grounded && body.vy <= 0
+        && Math.abs(body.y - BODY_H / 2 - l.a.y - 8) < 3 && Math.abs(body.x - l.a.x) < (l.a.width + BODY_W) / 2;
+      l.a.x = x;
+      l.a.y = y;
+      for (const d of l.deck) {
+        d.x = x + (d.state.ox as number);
+        d.y = y - 18;
+        d.angle = Math.sin(t * 2 + (d.state.ox as number)) * 6;
+      }
+      const top = tops.find((s2) => s2.a === l.a)!;
+      top.l = x - l.a.width / 2;
+      top.r = x + l.a.width / 2;
+      top.y = y + 8;
+      if (riding) { body.x += dx; body.y += dy; }
+    }
+  };
+
+  const moveFoes = (dt: number, foot: number): void => {
+    for (const f of foes) {
+      if (f.dead) continue;
+      const seen = Math.abs(f.x - ctx.camera.x) < FULL_W * 0.55;
+      for (const a of f.parts) a.visible = seen;
+      if (!seen) continue;
+      f.phase += dt;
+      let squash = 1;
+      if (f.kind === 'U') {
+        // Hops along: moves only while in the air, so its rhythm can be read.
+        const beat = (f.phase * 1.5) % 1;
+        const air = beat < 0.6 ? Math.sin((beat / 0.6) * Math.PI) : 0;
+        if (beat < 0.6) f.x += f.dir * 105 * dt;
+        f.y = f.home + air * 20;
+        squash = beat >= 0.6 ? 0.88 : 1.04;
+      } else {
+        f.x += f.dir * 62 * dt;
+        f.y = f.home + Math.sin(f.phase * 2.2) * 26;
+      }
+      if (f.x < f.l) f.dir = 1;
+      if (f.x > f.r) f.dir = -1;
+      f.parts.forEach((a, i) => {
+        a.x = f.x + (a.state.ox as number) * f.dir;
+        a.y = f.y + (a.state.oy as number) * squash - (1 - squash) * 24;
+        if (f.kind === 'W' && i < 2) a.scaleY = 0.55 + 0.45 * Math.abs(Math.sin(f.phase * 13));
+      });
+      if (mode !== 'play' || !near(f.x, f.y, BODY_W / 2 + 19, BODY_H / 2 + 20)) continue;
+      if (body.vy < 0 && Math.max(prevFoot, foot) > f.y - 2) squashFoe(f);
+      else hurt(f.x);
+    }
+  };
+
+  const touchFlies = (dt: number): void => {
+    comboTime -= dt;
+    if (comboTime <= 0) combo = 0;
+    for (const f of flies) {
+      if (f.taken) continue;
+      f.phase += dt;
+      const seen = Math.abs(f.x - ctx.camera.x) < FULL_W * 0.55;
+      for (const a of f.parts) a.visible = seen;
+      if (!seen) continue;
+      // Close fireflies drift towards the lantern.
+      const dx = body.x - f.x, dy = body.y - f.y, d = Math.hypot(dx, dy) || 1;
+      if (d < 90 && mode === 'play') { f.x += (dx / d) * 260 * dt; f.y += (dy / d) * 260 * dt; }
+      const x = f.x + Math.sin(f.phase * 1.7) * 4, y = f.y + Math.sin(f.phase * 2.3) * 5;
+      for (const a of f.parts) { a.x = x; a.y = y; }
+      f.parts[0].scaleX = f.parts[0].scaleY = 1 + Math.sin(f.phase * 4) * 0.18;
+      if (mode !== 'play' || !near(x, y, 34, 40)) continue;
+      f.taken = true;
+      for (const a of f.parts) a.kill();
+      combo = Math.min(5, combo + 1);
+      comboTime = 1.1;
+      caught++;
+      flame = Math.min(1, flame + FLAME_FIREFLY);
+      addScore(10 * combo);
+      ctx.audio.play('fly' + combo, { volume: 0.55 });
+      sparks.burst(PAL.firefly, x, y, 6, 170, 5, 100);
+      if (combo > 1) say(x, y + 16, '+' + 10 * combo, PAL.firefly, 18);
+    }
+  };
+
+  const touchThings = (dt: number): void => {
+    for (const m of masks) {
+      if (m.taken) continue;
+      const bob = Math.sin(t * 2.4 + m.index) * 6;
+      for (const a of m.parts) { a.x = m.x + (a.state.ox as number); a.y = m.y + (a.state.oy as number) + bob; }
+      if (mode !== 'play' || !near(m.x, m.y, 40, 46)) continue;
+      m.taken = true;
+      got[m.index] = true;
+      showSlots();
+      for (const a of m.parts) a.kill();
+      addScore(200);
+      say(m.x, m.y + 30, '+200', PAL.gold, 28);
+      ctx.audio.play('mask');
+      sparks.burst(PAL.gold, m.x, m.y, 20, 340, 7, 500);
+    }
+    for (const d of drums) {
+      d.squash = Math.max(0, d.squash - dt * 5);
+      const q = 1 - Math.sin(d.squash * Math.PI) * 0.4;
+      d.body.scaleY = q;
+      d.body.y = d.y + 4 + 14 * q;
+      d.skin.y = d.y + 5 + 28 * q;
+      if (mode !== 'play' || body.vy > 60 || !near(d.x, d.y + 28, 38, BODY_H / 2 + 12)) continue;
+      d.squash = 1;
+      body.vy = DRUM_SPEED;
+      body.y = Math.max(body.y, d.y + 38 + BODY_H / 2);
+      rising = false;
+      bounceLock = 0.18;
+      leaps = 1;
+      fox.sx = 0.7;
+      fox.sy = 1.4;
+      ctx.audio.play('drum');
+      ctx.camera.shake(5, 0.15);
+      sparks.burst(PAL.cream, d.x, d.y + 38, 12, 260, 6, 500, 10, 170);
+    }
+    for (const l of lamps) {
+      if (l.lit || mode !== 'play' || body.x < l.x - 10 || Math.abs(body.y - l.y) > 220) continue;
+      l.lit = true;
+      from = l.x;
+      flame = Math.min(1, flame + FLAME_CHECKPOINT);
+      for (const a of l.light) {
+        a.visible = true;
+        a.alpha = 0;
+        void a.tween({ alpha: 1 }, 0.35);
+      }
+      ctx.audio.play('lamp');
+      sparks.burst(PAL.warm, l.x, l.y + 61, 16, 260, 6, 200);
+    }
+    for (const s of spikes) if (near(s.x, s.y + 14, BODY_W / 2 + 17, BODY_H / 2 + 12)) hurt(s.x);
+    if (mode === 'play' && Math.abs(body.x - goal.x) < 40 && body.y > goal.y) win();
+  };
+
+  /** Pits: pay some flame and go back to the last firm ground. */
+  const checkFall = (foot: number, onGround: boolean): void => {
+    if (mode === 'play' && onGround && invuln <= 0) {
+      // Firm means well inside a block and away from spikes.
+      const on = tops.find((s) => s.solid && Math.abs(s.y - foot) < 3 && body.x > s.l + 40 && body.x < s.r - 40);
+      if (on && !spikes.some((s) => Math.abs(s.x - body.x) < 90 && Math.abs(s.y - on.y) < 60)) safe = { x: body.x, y: on.y };
+    }
+    if (mode === 'play' && foot < Math.max(-130, floorNear(map.blocks, body.x) - 480)) {
+      ctx.audio.play('hurt');
+      setMode('fallen');
+      spend(COST_FALL);
+    }
+    if (mode === 'fallen' || mode === 'out') {
+      // Hold the body so it does not keep falling out of the world.
+      if (foot < safe.y - 200) { body.vx = 0; body.vy = 0; }
+      if (mode === 'fallen' && modeTime > 0.4) {
+        body.x = safe.x;
+        body.y = safe.y + BODY_H / 2 + 1;
+        body.vx = body.vy = 0;
+        invuln = 1.6;
+        leaps = 1;
+        setMode('play');
+        sparks.burst(PAL.foxfire, safe.x, safe.y + 20, 18, 240, 8, 100);
+        ctx.audio.play('leap', { volume: 0.4 });
+      }
+    }
+  };
+
+  /** Dust, embers and the squash of a landing, in proportion to the drop. */
+  const effects = (dt: number, foot: number, onGround: boolean): void => {
+    if (onGround && !wasGrounded && fallSpeed < -250) {
+      const k = clamp(-fallSpeed / MAX_FALL, 0, 1);
+      fox.sx = 1 + 0.32 * k;
+      fox.sy = 1 - 0.34 * k;
+      ctx.audio.play('land', { volume: 0.35 + 0.4 * k });
+      sparks.burst(PAL.dim, body.x - 12, foot + 3, 4, 170 * k, 6, 100, 120, 180);
+      sparks.burst(PAL.dim, body.x + 12, foot + 3, 4, 170 * k, 6, 100, 0, 60);
+    }
+    wasGrounded = onGround;
+    if (!onGround) fallSpeed = body.vy;
+    stepDust -= dt;
+    if (onGround && Math.abs(body.vx) > 200 && stepDust <= 0) {
+      stepDust = 0.16;
+      sparks.emit(PAL.dim, body.x - pose.face * 14, foot + 4, -body.vx * 0.12, 26, 0.35, 5);
+    }
+    emberTime -= dt;
+    if (flame > 0 && emberTime <= 0) {
+      emberTime = 0.12;
+      const l = fox.lamp(pose);
+      sparks.emit(leaps ? PAL.warm : PAL.foxfire, l.x + ctx.random.range(-5, 5), l.y + 6, ctx.random.range(-12, 12), ctx.random.range(30, 70), 0.5, 3.5);
+    }
+    if (mode === 'won' && modeTime > 0.4 && ctx.random.chance(dt * 5)) {
+      sparks.burst(ctx.random.pick([PAL.gold, PAL.foxfire, PAL.danger, PAL.firefly]), goal.x + ctx.random.range(-360, 360), goal.y + ctx.random.range(170, 330), 20, 260, 6, 160);
+    }
+    for (const s of swayers) s.a.angle = Math.sin(t * 1.6 + s.phase) * 5;
+  };
+
+  const moveCamera = (dt: number, snap = false): void => {
+    look += (pose.face * 90 + body.vx * 0.12 - look) * ease(2.2, dt);
+    const wantX = clamp(mode === 'won' ? goal.x : body.x + look, W / 2, map.width - W / 2);
+    // Vertical moves follow the floor under the fox, so small hops do not swing the view.
+    const foot = body.y - BODY_H / 2, floor = floorAt(body.x, foot);
+    const base = mode === 'fallen' || mode === 'out' ? camY - 105 : Math.max(floor, foot - 170);
+    const wantY = Math.max(H / 2 - 10, base + 105);
+    ctx.camera.x += (wantX - ctx.camera.x) * (snap ? 1 : ease(7, dt));
+    camY += (wantY - camY) * (snap ? 1 : ease(foot < camY - 190 ? 12 : 4.5, dt));
+    ctx.camera.y = camY;
+  };
+
+  const drawHud = (dt: number): void => {
+    const cx = ctx.camera.x, cy = ctx.camera.y;
+    for (const h of hud) { h.a.x = cx + h.x; h.a.y = cy + h.y; }
+    lag = lag > flame ? Math.max(flame, lag - dt * 0.5) : flame;
+    const low = flame < 0.25;
+    const fill = (a: Actor, v: number): void => {
+      a.scaleX = Math.max(0.001, v);
+      a.x = cx + BAR_X - (BAR * (1 - v)) / 2;
+    };
+    fill(bar, flame);
+    fill(barLow, flame);
+    fill(barLag, lag);
+    bar.visible = !low;
+    barLow.visible = low && flame > 0;
+    barLow.alpha = 0.65 + 0.35 * Math.sin(t * 12);
+    hudLamp.alpha = 0.35 + 0.65 * flame;
+    hudLamp.angle = low ? Math.sin(t * 22) * 7 : 0;
+    // The night closes in as the flame gets small.
+    night.alpha = mode === 'won' ? 0 : mode === 'out' ? Math.min(0.8, 0.5 + modeTime * 0.4) : clamp((0.55 - flame) * 0.9, 0, 0.5);
+  };
+
+  const cull = (): void => {
+    for (const s of scenery) {
+      const on = Math.abs(s.x - ctx.camera.x) < FULL_W / 2 + s.r + 60;
+      if (on !== s.on) { s.on = on; s.a.visible = on; }
+    }
+  };
+
+  ctx.world.spawn({
+    x: 0, y: 0,
+    update(_self: Actor, dt: number) {
+      t += dt;
+      modeTime += dt;
+      invuln -= dt;
+      stun -= dt;
+      bounceLock -= dt;
+      const foot = body.y - BODY_H / 2;
+      if (mode === 'play') {
+        elapsed += dt;
+        spend(level.drain * dt);
+      }
+      moveLifts(dt);
+      steer(dt);
+      jumping(dt);
+      moveFoes(dt, foot);
+      touchFlies(dt);
+      touchThings(dt);
+      const onGround = mover.grounded && body.vy <= 0;
+      effects(dt, foot, onGround);
+      checkFall(foot, onGround);
+      if (mode === 'won' && modeTime > 1.9) finish(true);
+      if (mode === 'out' && modeTime > 1.5) finish(false);
+
+      prevFoot = foot;
+      Object.assign(pose, { x: body.x, foot: body.y - BODY_H / 2, vx: body.vx, vy: body.vy, grounded: onGround, flame });
+      fox.step(pose, dt);
+      fox.setAlpha(mode === 'fallen' ? 0 : invuln > 0 && Math.floor(invuln * 16) % 2 ? 0.35 : 1);
+      sparks.step(dt);
+      moveCamera(dt);
+      drawHud(dt);
+      cull();
+      sky(dt);
+    },
+  });
+
+  moveCamera(0, true);
+  drawHud(0);
+  cull();
+  sky(0);
+}
+
+// ───────── Entry ─────────
+
+export default defineGame({
+  screen: { width: W, height: H, orientation: 'landscape' },
+  assets: { sounds: SOUNDS, music: { festival: 'festival.wav' } },
+  actions: {
+    move: { kind: 'stick', label: 'Move', keys: 'both', axes: 'horizontal' },
+    jump: { kind: 'button', label: 'Jump', keys: ['Space', 'KeyZ', 'ArrowUp', 'KeyW', 'Enter'] },
+  },
+  start: 'title',
+  scenes: {
+    title: { enter: enterTitle },
+    play: { enter: enterPlay },
+    result: { enter: enterResult },
+  },
+});
