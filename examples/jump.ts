@@ -1,5 +1,5 @@
-// 示例：最小的平台跳跃游戏，只用中间引擎接口写成。
-// 用来检查接口够不够用、好不好写，不是正式游戏。
+// Example: a minimal platformer written against the middle engine API only.
+// It exists to check that the API is sufficient and pleasant to write; it is not a real game.
 import { defineGame, type Actor, type Ctx } from '../engine/api';
 
 export default defineGame({
@@ -9,8 +9,8 @@ export default defineGame({
     sounds: { jump: 'jump.wav', coin: 'coin.wav' },
   },
   actions: {
-    move: { kind: 'stick', label: '移动', keys: 'both', axes: 'horizontal' },
-    jump: { kind: 'button', label: '跳', keys: ['Space', 'KeyZ'] },
+    move: { kind: 'stick', label: 'Move', keys: 'both', axes: 'horizontal' },
+    jump: { kind: 'button', label: 'Jump', keys: ['Space', 'KeyZ'] },
   },
   start: 'play',
   scenes: {
@@ -68,7 +68,7 @@ export default defineGame({
         ctx.platform.rank.submit(score);
         ctx.platform.event('game_over', { score });
         await ctx.platform.ads.break();
-        const pick = await ctx.ui.dialog({ title: `得分 ${score}`, text: `最高 ${best}`, buttons: ['再来一次', '排行榜'] });
+        const pick = await ctx.ui.dialog({ title: `Score ${score}`, text: `Best ${best}`, buttons: ['Play again', 'Ranking'] });
         if (pick === 1) ctx.platform.rank.show();
         ctx.goto('play');
       },
