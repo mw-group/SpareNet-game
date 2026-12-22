@@ -16,6 +16,7 @@ const LAUNCH = [
   { id: 'paper-duel', title: 'Paper Duel', blurb: 'Fold small animals and face what paper fears: turn-based card battles.', category: 'strategy', orientation: 'portrait', a: '#d9483b', b: '#5c3d22', minutes: 10 },
   { id: 'rust-garden', title: 'Rust Garden', blurb: 'The hedge-cutters have gone wild. Take the glasshouse back with a seed cannon: two stages, three seed weapons, two giant machines.', category: 'action', orientation: 'landscape', a: '#2c5a4c', b: '#ff8a3d', minutes: 10 },
   { id: 'dew-dye', title: 'Dew & Dye', blurb: 'Free the ladybugs asleep in the dew. Every shot dyes the drops it touches.', category: 'puzzle', orientation: 'portrait', a: '#57bd68', b: '#f0605f', minutes: 5 },
+  { id: 'here-comes-the-rain', title: 'Here Comes the Rain', blurb: 'Guard the roofs, keep the town dry.', category: 'strategy', orientation: 'landscape', a: '#3a5480', b: '#e8604c', minutes: 10 },
 ];
 
 export async function seed(db: Db, opts: { demo?: boolean } = {}): Promise<void> {
