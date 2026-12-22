@@ -85,7 +85,10 @@ const gameAssets = assetsArg ? resolve(assetsArg) : join(dirname(gameFile), isMa
 if (existsSync(gameAssets)) cpSync(gameAssets, join(assets, 'resources'), { recursive: true });
 
 // 3. Build and collect.
-const ms = cocos(['build', '--project', project, '--platform', 'web-mobile'], 'build');
+// Build options. No engine splash screen: the site shows its own loading screen around the game.
+const config = join(work, 'build-config.json');
+writeFileSync(config, JSON.stringify({ useSplashScreen: false }, null, 2) + '\n');
+const ms = cocos(['build', '--project', project, '--platform', 'web-mobile', '--build-config', config], 'build');
 const built = join(project, 'build', 'web-mobile');
 if (!existsSync(join(built, 'index.html'))) fail('build finished but produced no index.html');
 rmSync(out, { recursive: true, force: true });
