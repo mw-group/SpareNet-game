@@ -9,8 +9,15 @@
 
 现在的阶段：核心和平台跳跃模块的 Cocos 实现已写完，用 `examples/jump.ts` 在无界面浏览器里跑通（键盘和手机触屏）。格子模块的实现用 `examples/slide.ts`（2048 玩法）跑通（键盘和触屏滑动）。
 
-## 怎么构建一个游戏（目前是手工步骤）
+## 怎么构建一个游戏
 
-1. 用 cocos-cli 建一个 2D 工程，把引擎自带的空 2D 场景放到 `assets/main.scene`。
-2. 把 `engine/api`、`engine/cocos` 拷到工程的 `assets/engine/`，游戏文件拷成 `assets/game/main.ts`。
-3. `cocos build --platform web-mobile`。Linux 上要套一层 `xvfb-run`。
+```
+COCOS_CLI=<cocos-cli 目录> node tools/build.mjs examples/jump.ts
+```
+
+结果在 `dist/jump/`，是可以直接放到网上的网页版。第一次约 20 秒，之后约 16 秒。
+
+- 需要从源码装好的 cocos-cli（默认找 `.tools/cocos-cli`）。Linux 上没有显示器时脚本自动套 `xvfb-run`。
+- 游戏只能 import `engine/api`，import 别的东西脚本会拒绝构建。
+- 图片和声音放在游戏文件旁边的 `<名字>.assets/` 目录里，或用 `--assets` 指定。
+- 中间文件在 `.work/`，不进仓库。
