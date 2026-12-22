@@ -1,0 +1,5 @@
+{
+  "title": { "from": "kaiseitokumin", "to": "fonts/title.ttf" },
+  "title-zh": { "from": "zhimangxing", "to": "fonts/title-zh.ttf" },
+  "text": { "from": "lxgwwenkai", "to": "fonts/text.ttf" }
+}

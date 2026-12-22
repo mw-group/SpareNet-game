@@ -1,0 +1,12 @@
+
+## 打磨：整个游戏的样子
+
+- 傍晚的海和灯笼光。颜色：深海蓝 #14213d、帆布蓝 #1a2a4c、奶白 #fffaf0、灯光金 #ffd98a、珊瑚红 #e2624a、海玻璃青 #1d5a72、潮水 #58cfe2。
+- 字：标题用行书（中文 Zhi Mang Xing）和粗明体（日文、英文 Kaisei Tokumin），数字用 Kaisei Tokumin，按钮和说明用霞鹜文楷。文字改了以后运行 `node tools/fonts.mjs games/subgame/tidelight`。
+- 按钮是镶铜边的海玻璃，成绩板和目标板是缝线的帆布配绳结，上方的数字放在珐琅小牌里，提示写在一条帆布上，前面带小图标。
+- 特效都在 `effects.ts`：拿到光像点亮一盏小灯；落水是一圈水花；撞到是珊瑚色的光和木屑；泡泡破开；拿到道具有它自己的颜色；灯塔点亮时光铺开整个海湾；潮水近了，画面下边溅起水沫；新纪录时飘下光点。
+- 不震动画面，不快速闪烁，每个特效都短。
+- 样子写在 `look.ts`，按钮、面板和得分显示在 `panels.ts`。
+
+图片（提示词在 `../art-tool/manifests/tidelight.json`）：
+`btn-main`、`btn-side`、`panel`、`plaque`、`bar`、`banner`（九宫格）；`ic-light`、`ic-tide`、`ic-lamp`、`ic-shell`、`ic-bubble`、`ic-kite` 是小图标；`w-splash`、`w-foam`、`w-glint`、`w-drop` 是白色特效图，颜色由游戏上。

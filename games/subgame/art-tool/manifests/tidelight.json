@@ -1,13 +1,221 @@
 {
   "style": "",
   "items": [
-      {
-          "name": "cover",
-          "file": "cover.png",
-          "size": [1280, 720],
-          "prompt": "Original 3D game key art, clean low-poly toy look with soft bevelled edges and bright flat colours, no text, no letters, no logo, no watermark, no border. A lighthouse keeper's child runs towards the right along a narrow old stone causeway in the sea at dusk, seen from the side and a little behind: teal coat, coral scarf, knitted red and white striped cap with a white bobble, yellow boots, a small wooden lantern glowing on the back. Behind on the left a tall foaming wave of turquoise water rolls after the child. Small golden crystals of light float in a row ahead. In the distance on the right a red and white lighthouse sends out a warm beam. Pink to indigo evening sky, small rocky islands, empty calm sky in the upper left for a title. One person only. Original character, not resembling any existing game.",
-          "transparent": false,
-          "plain": true
-      }
+    {
+      "name": "cover",
+      "file": "cover.png",
+      "size": [
+        1280,
+        720
+      ],
+      "prompt": "Original 3D game key art, clean low-poly toy look with soft bevelled edges and bright flat colours, no text, no letters, no logo, no watermark, no border. A lighthouse keeper's child runs towards the right along a narrow old stone causeway in the sea at dusk, seen from the side and a little behind: teal coat, coral scarf, knitted red and white striped cap with a white bobble, yellow boots, a small wooden lantern glowing on the back. Behind on the left a tall foaming wave of turquoise water rolls after the child. Small golden crystals of light float in a row ahead. In the distance on the right a red and white lighthouse sends out a warm beam. Pink to indigo evening sky, small rocky islands, empty calm sky in the upper left for a title. One person only. Original character, not resembling any existing game.",
+      "transparent": false,
+      "plain": true
+    },
+    {
+      "name": "btn-main",
+      "file": "assets/img/btn-main.png",
+      "size": [
+        340,
+        76
+      ],
+      "plain": true,
+      "prompt": "A long low button plate of polished amber-coral sea glass (#e2624a, lighter towards the top, deep red-orange below), softly translucent with a warm glow inside, set in a rounded rim of worn ship brass with one small round rivet at each corner, a long soft reflection along the upper edge. Hand-painted storybook game interface art, real material with fine brush texture, warm evening light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+      "skin": [
+        34,
+        26,
+        34,
+        26
+      ]
+    },
+    {
+      "name": "btn-side",
+      "file": "assets/img/btn-side.png",
+      "size": [
+        340,
+        76
+      ],
+      "plain": true,
+      "prompt": "A long low button plate of polished deep teal sea glass (#1d5a72, darker towards the bottom), softly translucent, set in a rounded rim of worn ship brass with one small round rivet at each corner, a long soft reflection along the upper edge. Hand-painted storybook game interface art, real material with fine brush texture, warm evening light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+      "skin": [
+        34,
+        26,
+        34,
+        26
+      ]
+    },
+    {
+      "name": "panel",
+      "file": "assets/img/panel.png",
+      "size": [
+        480,
+        480
+      ],
+      "plain": true,
+      "prompt": "A square panel of dark navy sailcloth (#1a2a4c) with a visible soft weave, very calm and plain in the middle, a line of cream stitching near the edge, framed all round by a twisted cream rope with one neat sailor's knot at each corner. Hand-painted storybook game interface art, real material with fine brush texture, warm evening light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+      "skin": [
+        52,
+        52,
+        52,
+        52
+      ],
+      "density": 2
+    },
+    {
+      "name": "plaque",
+      "file": "assets/img/plaque.png",
+      "size": [
+        200,
+        64
+      ],
+      "plain": true,
+      "prompt": "A small long name plate of dark navy enamel (#16244a), rounded corners, a thin worn brass rim, very calm and plain in the middle. Hand-painted storybook game interface art, real material with fine brush texture, warm evening light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+      "skin": [
+        22,
+        20,
+        22,
+        20
+      ]
+    },
+    {
+      "name": "bar",
+      "file": "assets/img/bar.png",
+      "size": [
+        240,
+        24
+      ],
+      "plain": true,
+      "prompt": "A long thin horizontal frame for a gauge: a tube of dark glass in a thin worn brass rim with a small round brass cap at each end, the inside of the tube plain and very dark (#0d1730). Hand-painted storybook game interface art, real material with fine brush texture, warm evening light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+      "skin": [
+        16,
+        8,
+        16,
+        8
+      ]
+    },
+    {
+      "name": "banner",
+      "file": "assets/img/banner.png",
+      "size": [
+        480,
+        60
+      ],
+      "plain": true,
+      "prompt": "A long low strip of dark navy sailcloth (#1a2a4c), plain and calm in the middle, slightly frayed ends, a thin line of cream stitching along the upper and the lower edge. Hand-painted storybook game interface art, real material with fine brush texture, warm evening light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+      "skin": [
+        60,
+        20,
+        60,
+        20
+      ]
+    },
+    {
+      "name": "ic-light",
+      "file": "assets/img/ic-light.png",
+      "size": [
+        48,
+        48
+      ],
+      "plain": true,
+      "prompt": "One crystal of light: a plump golden diamond-shaped crystal, bright cream core, warm amber edges, a soft glow close around it. Hand-painted storybook game icon, rounded friendly shape, fine brush texture, thin dark navy outline (#14213d), clear at small size. Original design. Only this object on a transparent background, no text, no letters, no people, no scenery, no frame."
+    },
+    {
+      "name": "ic-tide",
+      "file": "assets/img/ic-tide.png",
+      "size": [
+        48,
+        48
+      ],
+      "plain": true,
+      "prompt": "One curling turquoise sea wave with a round white foam crest, seen from the side, curling to the right. Hand-painted storybook game icon, rounded friendly shape, fine brush texture, thin dark navy outline (#14213d), clear at small size. Original design. Only this object on a transparent background, no text, no letters, no people, no scenery, no frame."
+    },
+    {
+      "name": "ic-lamp",
+      "file": "assets/img/ic-lamp.png",
+      "size": [
+        48,
+        48
+      ],
+      "plain": true,
+      "prompt": "One small lighthouse with red and white stripes, a glowing warm lamp room on top and a little grey rock below. Hand-painted storybook game icon, rounded friendly shape, fine brush texture, thin dark navy outline (#14213d), clear at small size. Original design. Only this object on a transparent background, no text, no letters, no people, no scenery, no frame."
+    },
+    {
+      "name": "ic-shell",
+      "file": "assets/img/ic-shell.png",
+      "size": [
+        48,
+        48
+      ],
+      "plain": true,
+      "prompt": "One pink scallop shell, seen from the front, with cream ribs and a tiny golden light in its middle. Hand-painted storybook game icon, rounded friendly shape, fine brush texture, thin dark navy outline (#14213d), clear at small size. Original design. Only this object on a transparent background, no text, no letters, no people, no scenery, no frame."
+    },
+    {
+      "name": "ic-bubble",
+      "file": "assets/img/ic-bubble.png",
+      "size": [
+        48,
+        48
+      ],
+      "plain": true,
+      "prompt": "One big round soap bubble, pale blue with thin rainbow edges and a bright round highlight. Hand-painted storybook game icon, rounded friendly shape, fine brush texture, thin dark navy outline (#14213d), clear at small size. Original design. Only this object on a transparent background, no text, no letters, no people, no scenery, no frame."
+    },
+    {
+      "name": "ic-kite",
+      "file": "assets/img/ic-kite.png",
+      "size": [
+        48,
+        48
+      ],
+      "plain": true,
+      "prompt": "One diamond-shaped green paper kite with a cream cross of sticks and a short tail with two bows, red and yellow. Hand-painted storybook game icon, rounded friendly shape, fine brush texture, thin dark navy outline (#14213d), clear at small size. Original design. Only this object on a transparent background, no text, no letters, no people, no scenery, no frame."
+    },
+    {
+      "name": "w-splash",
+      "file": "assets/img/w-splash.png",
+      "size": [
+        192,
+        192
+      ],
+      "plain": true,
+      "prompt": "Pure white on a transparent background. One crown-shaped splash of water seen from the side: a ring of thin sheets and fingers of water flying up and outwards, with some round drops, soft grey shading inside. Original design. Only this shape, no text, no letters, no people, no animals, no other objects.",
+      "white": true,
+      "density": 1
+    },
+    {
+      "name": "w-foam",
+      "file": "assets/img/w-foam.png",
+      "size": [
+        192,
+        192
+      ],
+      "plain": true,
+      "prompt": "Pure white on a transparent background. One ring of sea foam seen from above: many small soft bubbles of different sizes along a circle, uneven, empty in the middle. Original design. Only this shape, no text, no letters, no people, no animals, no other objects.",
+      "white": true,
+      "density": 1
+    },
+    {
+      "name": "w-glint",
+      "file": "assets/img/w-glint.png",
+      "size": [
+        96,
+        96
+      ],
+      "plain": true,
+      "prompt": "Pure white on a transparent background. One soft four-pointed star of light with a round bright core and long thin rays that fade out. Original design. Only this shape, no text, no letters, no people, no animals, no other objects.",
+      "white": true,
+      "density": 1
+    },
+    {
+      "name": "w-drop",
+      "file": "assets/img/w-drop.png",
+      "size": [
+        48,
+        48
+      ],
+      "plain": true,
+      "prompt": "Pure white on a transparent background. One single water drop, pointed at the top and round at the bottom, with a soft grey shade on one side. Original design. Only this shape, no text, no letters, no people, no animals, no other objects.",
+      "white": true,
+      "density": 1
+    }
   ]
 }

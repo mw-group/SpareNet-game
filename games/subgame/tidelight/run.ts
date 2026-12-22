@@ -1,7 +1,10 @@
 // One run: the sea, the road, the rules. The 2D parts around it (score, menus) are in main.ts.
 import type { Ctx } from '../../../engine/api/core';
 import { stage3d, type Mood, type Stage3D, type Thing } from '../../../engine/api/stage3d';
+import type { Effect, Emitter, Fx, Tune } from '../../../engine/api/fx';
 import { Course, GRAVITY, JUMP, type Gift, type Obstacle } from './course';
+import { DROWN, HIT, LAMP, LAND, POP, SLIDE, SPRAY, TAKE, WIND, gift, splash } from './effects';
+import { GIFT } from './look';
 import { LANE, TILE, makeModels } from './models';
 import { Runner, type Pose } from './runner';
 
@@ -34,7 +37,6 @@ export interface Listener {
 
 interface Placed extends Obstacle { thing: Thing | null; gone: number; vx: number; vy: number; ridden: boolean }
 interface Shown { x: number; y: number; z: number; thing: Thing; pulled: boolean }
-interface Bit { model: string; thing: Thing; x: number; y: number; z: number; vx: number; vy: number; vz: number; life: number }
 
 /** Things of one model that are used again and again. */
 class Shelf {
@@ -68,7 +70,7 @@ export class Shore {
     makeModels(this.stage);
     this.shelf = new Shelf(this.stage);
     this.sea = this.stage.add('sea', { y: -1.15 });
-    for (let i = 0; i < 26; i++) this.glints.push({ thing: this.stage.add('glint', { y: -1 }), x: 0, z: -99, t: 0 });
+    for (let i = 0; i < 48; i++) this.glints.push({ thing: this.stage.add(i % 3 ? 'glint' : 'gleam', { y: -1 }), x: 0, z: -99, t: 0 });
   }
 
   nextMood(seconds: number): void { this.mood = (this.mood + 1) % MOODS.length; this.stage.mood(MOODS[this.mood], seconds); }
@@ -133,7 +135,9 @@ export class Run {
   private things: Placed[] = [];
   private lights: Shown[] = [];
   private presents: { kind: Gift; thing: Thing; halo: Thing; x: number; z: number }[] = [];
-  private bits: Bit[] = [];
+  private spray: Emitter;
+  private wind: Emitter;
+  private grit: Emitter;
   private wave: Thing;
   private beam: Thing;
   private bulb: Thing;
@@ -163,7 +167,7 @@ export class Run {
   private waveBack = 0;
   private darkFrom = 0;
 
-  constructor(private ctx: Ctx, private on: Listener) {
+  constructor(private ctx: Ctx, private on: Listener, private fire: Fx) {
     this.shore = new Shore(ctx);
     this.stage = this.shore.stage;
     this.kid = new Runner(this.stage);
@@ -172,7 +176,17 @@ export class Run {
     this.house = this.stage.add('lighthouse', { visible: false });
     this.bulb = this.stage.add('lamp', { visible: false });
     this.beam = this.stage.add('beam', { visible: false });
+    this.spray = fire.emitter(SPRAY, { x: 0, y: -500, rate: 0 });
+    this.wind = fire.emitter(WIND, { x: 0, y: 420, rate: 16 });
+    this.grit = fire.emitter(SLIDE, { rate: 34 });
+    this.wind.on = this.grit.on = this.spray.on = false;
     this.view(1);
+  }
+
+  /** Play an effect where a point of the stage is seen. */
+  private show(effect: Effect, x: number, y: number, z: number, tune?: Tune): void {
+    const p = this.stage.toScreen(x, y, z);
+    if (p) this.fire.burst(effect, p.x, p.y, tune);
   }
 
   /** Seconds of run needed for full difficulty. */
@@ -198,6 +212,7 @@ export class Run {
     this.moveThings(dt);
     this.shore.update(dt, this.z);
     this.view(dt);
+    this.weather();
   }
 
   // ───── the runner ─────
@@ -231,7 +246,7 @@ export class Run {
       const floor = this.floor();
       if (floor !== null && this.y < floor && this.vy <= 0) { if (this.vy < -6) this.dust(); this.y = floor; this.vy = 0; }
       // Under the edge of the road there is only water.
-      if (this.y < -0.7) { this.splash(14); this.strike(null); this.sweep(this.z, this.z + v * 0.8); this.y = 0.1; this.vy = JUMP; }
+      if (this.y < -0.7) { this.show(splash(2), this.x, -0.6, this.z + 0.2); this.strike(null); this.sweep(this.z, this.z + v * 0.8); this.y = 0.1; this.vy = JUMP; }
     }
 
     this.contacts();
@@ -277,13 +292,13 @@ export class Run {
   /** The runner was hit: slower for a moment, and the tide gains. A bubble takes it instead. */
   private strike(o: Obstacle | null): void {
     this.hurt = 1.4;
-    if (this.gifts.bubble > 0) { this.gifts.bubble = 0; this.on.sound('pop', 0.9); this.burst('drop', 12); return; }
+    if (this.gifts.bubble > 0) { this.gifts.bubble = 0; this.on.sound('pop', 0.9); this.show(POP, this.x, this.y + 0.8, this.z); return; }
     this.slow = 0.9;
     this.tide += 0.36;
     this.chain = 0;
     this.on.sound(o ? 'hit' : 'splash', 0.9);
     this.on.say('hit');
-    this.burst('chip', 6);
+    if (o) this.show(HIT, this.x, this.y + 0.8, this.z + 0.4);
     if (this.tide >= 1) { this.tide = 1; this.over = true; this.ending = 0; this.on.sound('wave', 1); }
     else if (!this.warned && this.tide > 0.5) { this.warned = true; this.on.say('near'); }
   }
@@ -294,7 +309,7 @@ export class Run {
     this.z += dt * 3 * Math.max(0, 1 - this.ending);
     const floor = this.floor() ?? 0;
     this.vy -= GRAVITY * dt; this.y = Math.max(floor, this.y + this.vy * dt);
-    if (before < 0.9 && this.ending >= 0.9) this.splash(30);
+    if (before < 0.9 && this.ending >= 0.9) this.show(DROWN, this.x, this.y + 0.4, this.z);
     if (before < 1.9 && this.ending >= 1.9) this.on.over();
   }
 
@@ -317,7 +332,7 @@ export class Run {
         const k = Math.min(1, dt * 9);
         l.x += (this.x - l.x) * k; l.y += (chest - l.y) * k; l.z += (this.z + 0.6 - l.z) * k + this.speed * dt * 0.6;
       }
-      if (Math.abs(l.z - this.z) < 0.75 && Math.abs(l.x - this.x) < 0.95 && Math.abs(l.y - chest) < 1.05) { this.got(); this.drop(i); }
+      if (Math.abs(l.z - this.z) < 0.75 && Math.abs(l.x - this.x) < 0.95 && Math.abs(l.y - chest) < 1.05) { this.got(); this.show(TAKE, l.x, l.y, l.z, { scale: 1 + this.chain * 0.04 }); this.drop(i); }
     }
     for (let i = this.presents.length - 1; i >= 0; i--) {
       const p = this.presents[i], dz = p.z - this.z;
@@ -325,7 +340,7 @@ export class Run {
       if (hit) {
         this.gifts[p.kind] = this.giftTime[p.kind];
         this.tally.gift++;
-        this.on.sound('gift', 0.9); this.on.say(p.kind); this.burst('chip', 10);
+        this.on.sound('gift', 0.9); this.on.say(p.kind); this.show(gift(GIFT[p.kind]), p.x, 1.05, p.z);
         if (p.kind === 'kite') this.airLights();
       }
       if (hit || dz < -4) { this.shelf.put(p.kind, p.thing); this.shelf.put('halo', p.halo); this.presents.splice(i, 1); }
@@ -368,6 +383,7 @@ export class Run {
     this.tally.score += 300 * this.factor;
     this.tide = Math.max(0, this.tide - 0.7);
     this.lamp = 0;
+    this.show(LAMP, this.bulb.x, this.bulb.y, this.houseZ);
     this.shore.nextMood(3.5);
     this.on.sound('lamp', 1);
     this.on.say('lamp');
@@ -444,27 +460,21 @@ export class Run {
       if (this.houseLit) { this.houseLit += dt; const k = Math.min(1, this.houseLit * 2.5); this.bulb.scale(HOUSE * k * (1 + Math.sin(t * 9) * 0.05)); this.beam.ry = this.houseLit * 70 * -this.houseSide + 40; }
       if (this.z > this.houseZ + 16) { this.houseZ = -1; this.house.visible = this.bulb.visible = this.beam.visible = false; }
     }
-    this.bits = this.bits.filter((b) => {
-      b.life -= dt; b.vy -= 16 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.z += b.vz * dt;
-      b.thing.x = b.x; b.thing.y = b.y; b.thing.z = b.z; b.thing.rx += 400 * dt;
-      if (b.life > 0) return true;
-      this.shelf.put(b.model, b.thing);
-      return false;
-    });
   }
 
-  private burst(model: string, n: number, y = 0.8): void {
-    const r = this.ctx.random;
-    for (let i = 0; i < n; i++) {
-      const b: Bit = { model, thing: this.shelf.take(model), x: this.x, y: this.y + y, z: this.z, vx: r.range(-5, 5), vy: r.range(2, 7), vz: this.speed + r.range(-3, 4), life: r.range(0.4, 0.8) };
-      b.thing.scale(r.range(0.6, 1.4));
-      this.bits.push(b);
-    }
-  }
-  private splash(n: number): void { this.burst('drop', n, 0); }
-  private dust(): void { this.burst('drop', 3, 0.1); }
+  private dust(): void { this.show(LAND, this.x, this.ground ?? 0, this.z); }
 
   // ───── the picture ─────
+
+  /** Water, wind and sand that last as long as what causes them. */
+  private weather(): void {
+    const near = this.over ? 0 : (this.tide - 0.45) / 0.55, feet = this.stage.toScreen(this.x, this.y, this.z);
+    this.spray.on = near > 0;
+    this.spray.rate = 3 + near * 9;
+    this.wind.on = this.flying && !this.over;
+    this.grit.on = this.sliding > 0 && !this.over && !!feet;
+    if (feet) { this.grit.x = feet.x; this.grit.y = feet.y; }
+  }
 
   private view(dt: number): void {
     const pose: Pose = this.over ? 'caught' : this.flying ? 'fly' : this.y > (this.ground ?? -9) + 0.08 ? 'jump' : this.sliding > 0 ? 'slide' : 'run';

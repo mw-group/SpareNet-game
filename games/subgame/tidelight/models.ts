@@ -124,7 +124,7 @@ export function makeModels(s: Stage3D): void {
 
   // Things to take.
   s.model('light', [
-    rod(0.27, 0.36, [0, 0.18, 0], '#ffe873', { top: 0, sides: 6, bright: true }), rod(0, 0.3, [0, -0.15, 0], '#ffb92e', { top: 0.27, sides: 6, bright: true }),
+    rod(0.27, 0.36, [0, 0.18, 0], '#ffd23a', { top: 0, sides: 6, bright: true }), rod(0, 0.3, [0, -0.15, 0], '#ff9a22', { top: 0.27, sides: 6, bright: true }),
   ], 'shine');
   s.model('shell', [
     { kind: 'plate', points: [[0, -0.5], [0.3, -0.42], [0.62, 0.05], [0.5, 0.42], [0.2, 0.6], [-0.2, 0.6], [-0.5, 0.42], [-0.62, 0.05], [-0.3, -0.42]], depth: 0.26, color: '#ff9ecb' },
@@ -169,16 +169,17 @@ export function makeModels(s: Stage3D): void {
 
   // The sea and the tide that follows the runner.
   // Haze is worked out at the corners of a part, so the water is a patchwork: one big sheet would be all haze.
+  // Light over the shallows beside the road, deeper further out.
+  const SEA = ['#37aebc', '#2c9cb4', '#2388a8', '#1c7498', '#186688'];
   const sea: Part[] = [], edges = [-200, -90, -45, -24, -12, 0, 12, 24, 45, 90, 200];
-  for (let i = 0; i + 1 < edges.length; i++) for (let z = -10; z < 130; z += 10) sea.push(box([edges[i + 1] - edges[i], 0.2, 10], [(edges[i] + edges[i + 1]) / 2, 0, z + 5], '#2fa3b8'));
+  for (let i = 0; i + 1 < edges.length; i++) for (let z = -10; z < 130; z += 10) sea.push(box([edges[i + 1] - edges[i], 0.2, 10], [(edges[i] + edges[i + 1]) / 2, 0, z + 5], SEA[Math.min(4, Math.abs(i - 4.5) - 0.5)]));
   s.model('sea', sea);
   s.model('glint', [box([1.7, 0.02, 0.16], [0, 0, 0], '#c9f6f1aa', { bright: true }), box([1, 0.02, 0.12], [0.7, 0, 0.5], '#c9f6f177', { bright: true })], 'clear');
+  s.model('gleam', [box([2.4, 0.02, 0.14], [0, 0, 0], '#ffe3a8b0', { bright: true }), box([1.3, 0.02, 0.1], [-0.8, 0, 0.6], '#ffe3a880', { bright: true })], 'clear');
   s.model('foam', [box([0.55, 0.06, TILE], [0, 0, 0], '#ffffffb0', { bright: true })], 'clear');
   const crest: Part[] = [{ kind: 'cylinder', radius: 1.5, height: 26, sides: 14, at: [0, 0.1, -0.7], turn: [0, 0, 90], color: '#2f9db4e6' }];
   for (let i = 0; i < 22; i++) crest.push(ball(0.5 + ((i * 7) % 5) * 0.09, [-11.6 + i * 1.1, 1.35 + ((i * 3) % 4) * 0.12, 0.25 + ((i * 5) % 3) * 0.16], '#f4feffee', { detail: 5 }));
   s.model('tide', crest, 'clear');
-  s.model('drop', [ball(0.16, [0, 0, 0], '#e9fbffdd', { detail: 4 })], 'clear');
-  s.model('chip', [box([0.24, 0.24, 0.24], [0, 0, 0], '#ffe27a', { bevel: 0.05 })], 'shine');
 
   s.model('shadow', shadow(0.55), 'clear');
   s.model('shadowBig', shadow(1.1), 'clear');
