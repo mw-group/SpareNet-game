@@ -8,9 +8,9 @@ const SEEN = 24; // alpha above this counts as part of the picture
 const MARGIN = 2;
 
 /** Bounding box of what is visible inside the given area. Lines with a single stray pixel are ignored. */
-export function bounds(img, area = { x: 0, y: 0, w: img.w, h: img.h }) {
+export function bounds(img, area = { x: 0, y: 0, w: img.w, h: img.h }, seen = SEEN) {
   const cols = new Uint32Array(area.w), rows = new Uint32Array(area.h);
-  for (let y = 0; y < area.h; y++) for (let x = 0; x < area.w; x++) if (img.data[((area.y + y) * img.w + area.x + x) * 4 + 3] > SEEN) { cols[x]++; rows[y]++; }
+  for (let y = 0; y < area.h; y++) for (let x = 0; x < area.w; x++) if (img.data[((area.y + y) * img.w + area.x + x) * 4 + 3] > seen) { cols[x]++; rows[y]++; }
   const edge = (list) => [list.findIndex((n) => n > 1), list.findLastIndex((n) => n > 1)];
   const [x0, x1] = edge(cols), [y0, y1] = edge(rows);
   return x0 < 0 || y0 < 0 ? null : { x: area.x + x0, y: area.y + y0, w: x1 - x0 + 1, h: y1 - y0 + 1 };
@@ -50,6 +50,7 @@ export function fit(img, item, twin = null) {
   const own = bounds(img);
   if (!own) throw new Reject('图是空的');
   if (item.tile) return fitTile(img, own, item);
+  if (item.core) return fitGlow(img, item);
   const notes = [];
   let box = own;
   if (twin) {
@@ -63,14 +64,33 @@ export function fit(img, item, twin = null) {
     const x = Math.round(box.x + box.w / 2), y = Math.round(box.y + box.h / 2);
     if (img.data[(y * img.w + x) * 4 + 3] > SEEN) throw new Reject('中间应该是空的，但是有东西');
   }
-  const scale = Math.min((W - MARGIN * 2) / box.w, (H - MARGIN * 2) / box.h);
+  if (item.fill) {
+    // The game relies on every edge of this one, so it is stretched a little rather than left short.
+    const off = (box.w / box.h) / (W / H);
+    if (off > 1.2 || off < 1 / 1.2) throw new Reject(`长宽比不对：原图 ${(box.w / box.h).toFixed(2)}，清单要 ${(W / H).toFixed(2)}`);
+    return { img: resample(img, box, W, H), notes: [...notes, ...soft(H / box.h)] };
+  }
+  const margin = item.align === 'top' ? 0 : MARGIN, scale = Math.min((W - margin * 2) / box.w, (H - margin * 2) / box.h);
   const w = Math.max(1, Math.round(box.w * scale)), h = Math.max(1, Math.round(box.h * scale)), out = blank(W, H);
-  const y = item.align === 'bottom' ? H - h : Math.round((H - h) / 2);
+  const y = item.align === 'bottom' ? H - h : item.align === 'top' ? 0 : Math.round((H - h) / 2);
   paste(out, resample(img, box, w, h), Math.round((W - w) / 2), y);
   const fill = Math.max(w / W, h / H), thin = Math.min(w / W, h / H);
   if (fill > 0 && thin < 0.35 && !item.thin) notes.push('长宽比和清单差得多，画面里会显得小');
   if (item.maxAlpha) notes.push(...thinOut(out, item.maxAlpha));
   return { img: out, notes: [...notes, ...soft(scale)] };
+}
+
+/** A solid disc with a halo: the disc gets its share of the width, the halo fades out before the edge. */
+function fitGlow(img, item) {
+  const [W, H] = item.size, disc = bounds(img, undefined, 230);
+  if (!disc || Math.abs(disc.w / disc.h - 1) > 0.1) throw new Reject('找不到完整的圆');
+  const w = disc.w / item.core, h = (w * H) / W;
+  const out = resample(img, { x: disc.x + disc.w / 2 - w / 2, y: disc.y + disc.h / 2 - h / 2, w, h }, W, H);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const far = Math.hypot((x + 0.5) / W - 0.5, (y + 0.5) / H - 0.5) * 2, k = Math.min(1, Math.max(0, (1 - far) / 0.35)), o = (y * W + x) * 4 + 3;
+    out.data[o] = Math.round(out.data[o] * k);
+  }
+  return { img: out, notes: soft(W / w) };
 }
 
 /** Makes something that lies on top of other things see-through, however solid it was drawn. */

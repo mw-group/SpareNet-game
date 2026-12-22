@@ -8,6 +8,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { Reject, bounds, fit } from '../fit.mjs';
 import { blank, readPng, resample, writePng } from '../png.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -37,6 +38,21 @@ test('PNG files survive writing and reading, and an unchanged resample is exact'
   assert.deepEqual(readPng(writePng(img)).data, img.data);
   assert.deepEqual(readPng(writePng(img, true)).data, img.data);
   assert.deepEqual(resample(img, { x: 0, y: 0, w: 37, h: 23 }, 37, 23).data, img.data);
+});
+
+test('edges the games stand on: roof, plank and moon disc end where they should', () => {
+  const part = (w, h, x, y, bw, bh) => { const img = blank(w, h); for (let j = y; j < y + bh; j++) for (let i = x; i < x + bw; i++) img.data.fill(255, (j * w + i) * 4, (j * w + i) * 4 + 4); return img; };
+  const stall = { transparent: true, size: [150, 140], align: 'bottom', fill: true };
+  const roof = bounds(fit(part(600, 600, 50, 80, 500, 440), stall).img);
+  assert.deepEqual([roof.y, roof.h, roof.w], [0, 140, 150]);
+  assert.throws(() => fit(part(600, 600, 50, 200, 500, 250), stall), Reject);
+  const plank = bounds(fit(part(600, 400, 50, 100, 500, 120), { transparent: true, size: [144, 48], align: 'top' }).img);
+  assert.deepEqual([plank.x, plank.y, plank.w], [0, 0, 144]);
+  const sky = blank(500, 500);
+  for (let y = 0; y < 500; y++) for (let x = 0; x < 500; x++) { const d = Math.hypot(x - 240, y - 260); sky.data.set([255, 240, 200, d < 150 ? 255 : Math.max(0, 200 - (d - 150) * 2.5)], (y * 500 + x) * 4); }
+  const moon = fit(sky, { transparent: true, size: [240, 240], core: 0.4 }).img, disc = bounds(moon, undefined, 230);
+  assert.ok(Math.abs(disc.w - 96) <= 2 && Math.abs(disc.x + disc.w / 2 - 120) <= 1, JSON.stringify(disc));
+  for (let i = 0; i < 240; i++) assert.ok(moon.data[i * 4 + 3] < 8);
 });
 
 test('the lists are complete and every reference is drawn earlier', () => {

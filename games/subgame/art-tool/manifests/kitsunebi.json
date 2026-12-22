@@ -4,7 +4,7 @@
     {
       "name": "fox",
       "file": "assets/fox.png",
-      "prompt": "A small orange fox (#ff9140) on four short legs, cream belly, muzzle and tail tip (#fff4e0), short red scarf (#e0344b), holding a thin wooden stick in its mouth with a small round paper lantern of medium brightness hanging in front. Same fox in every frame, facing right. Frames in reading order. Row 1: standing, standing with the chest slightly raised, standing with eyes closed, sitting. Row 2: running, first four frames of an eight-frame gallop. Row 3: running, last four frames of the same gallop. Row 4: taking off for a jump, top of the jump, falling, hurt.",
+      "prompt": "A small orange fox (#ff9140) on four short legs, cream belly, muzzle and tail tip (#fff4e0), short red scarf (#e0344b), holding a thin wooden stick in its mouth with a small round paper lantern of medium brightness hanging in front. Same fox in every frame, facing right. Frames in reading order. Row 1: standing, standing with the chest slightly raised, standing with eyes closed, sitting. Row 2: running, first four frames of an eight-frame gallop. Row 3: running, last four frames of the same gallop. Row 4: taking off for a jump, top of the jump, falling, hurt. The lantern keeps the same distance from the head in every frame.",
       "sheet": {
         "cols": 4,
         "rows": 4,
@@ -51,8 +51,9 @@
         150,
         140
       ],
-      "prompt": "A small wooden festival food stall, front view, striped cloth roof in red and cream, flat top edge, one glowing paper lantern, sweets on the counter",
-      "align": "bottom"
+      "prompt": "A small wooden festival food stall, front view, striped cloth roof in red and cream, flat top edge, one glowing paper lantern, sweets on the counter. Almost square, slightly wider than tall, the flat roof is the highest part.",
+      "align": "bottom",
+      "fill": true
     },
     {
       "name": "stall_blue",
@@ -61,11 +62,12 @@
         150,
         140
       ],
-      "prompt": "A small wooden festival food stall, front view, striped cloth roof in blue and cream, flat top edge, one glowing paper lantern, sweets on the counter",
+      "prompt": "A small wooden festival food stall, front view, striped cloth roof in blue and cream, flat top edge, one glowing paper lantern, sweets on the counter. Almost square, slightly wider than tall, the flat roof is the highest part.",
       "align": "bottom",
       "ref": "stall_red",
       "refUse": "same",
-      "twin": "stall_red"
+      "twin": "stall_red",
+      "fill": true
     },
     {
       "name": "stall_orange",
@@ -74,11 +76,12 @@
         150,
         140
       ],
-      "prompt": "A small wooden festival food stall, front view, striped cloth roof in orange and cream, flat top edge, one glowing paper lantern, sweets on the counter",
+      "prompt": "A small wooden festival food stall, front view, striped cloth roof in orange and cream, flat top edge, one glowing paper lantern, sweets on the counter. Almost square, slightly wider than tall, the flat roof is the highest part.",
       "align": "bottom",
       "ref": "stall_red",
       "refUse": "same",
-      "twin": "stall_red"
+      "twin": "stall_red",
+      "fill": true
     },
     {
       "name": "stall_green",
@@ -87,11 +90,12 @@
         150,
         140
       ],
-      "prompt": "A small wooden festival food stall, front view, striped cloth roof in green and cream, flat top edge, one glowing paper lantern, sweets on the counter",
+      "prompt": "A small wooden festival food stall, front view, striped cloth roof in green and cream, flat top edge, one glowing paper lantern, sweets on the counter. Almost square, slightly wider than tall, the flat roof is the highest part.",
       "align": "bottom",
       "ref": "stall_red",
       "refUse": "same",
-      "twin": "stall_red"
+      "twin": "stall_red",
+      "fill": true
     },
     {
       "name": "lamp_off",
@@ -143,7 +147,8 @@
         144,
         48
       ],
-      "prompt": "A wooden plank seen from the side with three paper lanterns hanging below, middle one red"
+      "prompt": "A wooden plank seen from the side with three paper lanterns hanging below, middle one red. The plank is the highest and the widest part: nothing sticks out above it or beside it.",
+      "align": "top"
     },
     {
       "name": "torii",
@@ -242,7 +247,8 @@
         240,
         240
       ],
-      "prompt": "A large pale yellow full moon with a soft halo"
+      "prompt": "A large pale yellow full moon with a soft halo. The disc itself takes up only 40% of the picture width, the rest is halo, which fades to nothing before the edges.",
+      "core": 0.4
     },
     {
       "name": "hills",
