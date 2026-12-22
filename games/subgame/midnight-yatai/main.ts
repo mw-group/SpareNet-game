@@ -921,7 +921,7 @@ function titleScene(ctx: Ctx): void {
   s.dot(0, 90, 150, '#8a4a2a', L.stall).alpha = 0.5;
   awning(s, 236, L.front + 1);
   const guests = [0, 3, 1].map((g, i) => new Group(ctx, look('happy' + g), -200 + i * 200, 70, L.guest));
-  guests.forEach((g, i) => { s.each(() => g.at(g.x, 66 + 5 * Math.sin(ctx.time.now * 2 + i * 1.7))); });
+  guests.forEach((g, i) => { s.each(() => g.at(g.x, 66 + 3 * Math.sin(ctx.time.now * 1.2 + i * 1.7))); });
   s.box(0, -86, 700, 84, '#7a4a2c', L.front, 10);
   s.box(0, -52, 720, 20, '#a8693e', L.front, 6);
   lantern(s, -290, 150, 62, L.front + 2);
@@ -929,7 +929,7 @@ function titleScene(ctx: Ctx): void {
   for (let k = 0; k < KINDS; k++) {
     const g = new Group(ctx, look('food' + k), -260 + k * 104, -88, L.front + 1);
     g.scale = 0.92;
-    s.each(() => { g.angle = 5 * Math.sin(ctx.time.now * 1.6 + k); g.at(g.x, -88 + 4 * Math.sin(ctx.time.now * 2.2 + k)); });
+    s.each(() => { g.angle = 3 * Math.sin(ctx.time.now + k); g.at(g.x, -88); });
   }
 
   const size = s.lang === 'en' ? 88 : 128;
@@ -1019,7 +1019,7 @@ function playScene(ctx: Ctx, data?: unknown): void {
   s.text(LAMP.x, LAMP.y - 84, s.say('moves'), 22, CREAM, L.card);
   s.each(() => {
     const low = night.moves <= 5 && !ended;
-    const k = low ? 1 + 0.06 * Math.sin(ctx.time.now * 9) : 1;
+    const k = low ? 1.04 + 0.03 * Math.sin(ctx.time.now * 2.5) : 1;
     for (const a of [...lampParts, movesText]) a.scaleX = a.scaleY = k;
   });
 
@@ -1043,7 +1043,7 @@ function playScene(ctx: Ctx, data?: unknown): void {
   let goals: { icon: Group; count: Actor; item: number; shown: number; x: number; y: number }[] = [];
   s.each((dt) => {
     guestHop = Math.max(0, guestHop - dt * 3);
-    if (guest) guest.at(guest.x, GUEST.y + 4 * Math.sin(ctx.time.now * 2.2) + 26 * Math.sin(guestHop * Math.PI));
+    if (guest) guest.at(guest.x, GUEST.y + 2 * Math.sin(ctx.time.now * 1.2) + 26 * Math.sin(guestHop * Math.PI));
   });
 
   const clearCard = (): void => {
@@ -1135,7 +1135,7 @@ function playScene(ctx: Ctx, data?: unknown): void {
   s.each(() => {
     for (const v of views.values()) {
       if (!v.sp || !v.mark) continue;
-      v.mark.fade(0.86 + 0.14 * Math.sin(ctx.time.now * 5));
+      v.mark.fade(0.93 + 0.07 * Math.sin(ctx.time.now * 1.5));
     }
   });
 
@@ -1211,7 +1211,7 @@ function playScene(ctx: Ctx, data?: unknown): void {
     }
     for (const i of hint) {
       const v = viewAt(i);
-      if (v) { v.body.angle = 8 * Math.sin(ctx.time.now * 12); v.body.refresh(); }
+      if (v) { v.body.angle = 5 * Math.sin(ctx.time.now * 3); v.body.refresh(); }
     }
   });
 
@@ -1238,17 +1238,17 @@ function playScene(ctx: Ctx, data?: unknown): void {
     if (b.type === 'row' || b.type === 'col') {
       beamLine(b.cell, b.type === 'row');
       sound('skewer');
-      ctx.camera.shake(4, 0.12);
+      ctx.camera.shake(2, 0.1);
     } else if (b.type === 'ember') {
       const reach = (b.size + 0.6) * CELL;
       const blast = [s.dot(p.x, p.y, reach, '#ff7a3d', L.effect), s.dot(p.x, p.y, reach * 0.7, '#ffd27a', L.effect)];
       void s.run(0.34, (k) => { for (const a of blast) { a.scaleX = a.scaleY = Math.max(0.05, easeOut(k)); a.alpha = 0.85 * (1 - k); } }).then(() => { for (const a of blast) a.kill(); });
       s.spark(p.x, p.y, '#ffc24a', 14, 620);
       sound('ember');
-      ctx.camera.shake(9, 0.22);
+      ctx.camera.shake(4, 0.16);
     } else {
       sound('pot');
-      ctx.camera.shake(8, 0.3);
+      ctx.camera.shake(4, 0.16);
       for (const t of b.targets.slice(0, 30)) {
         const q = spot(t);
         const length = Math.max(1, Math.hypot(q.x - p.x, q.y - p.y));
