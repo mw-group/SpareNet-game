@@ -9,7 +9,7 @@ import { api, errorText, useApi, type ApiError } from '../api';
 import { CATEGORIES, categoryName, type Category, type Game } from '../data';
 import { compact, useT } from '../i18n';
 import { Link, navigate } from '../router';
-import { Button, Card, Cover, Empty, IconButton, Modal, Pill, Select, cx, toast } from '../ui';
+import { Button, Card, Cover, Empty, IconButton, Pill, Select, cx, toast } from '../ui';
 
 function GameCard({ game, rank }: { game: Game; rank?: number }) {
   const t = useT();
@@ -310,6 +310,10 @@ export function RankPage() {
 
 type BuildState = 'checking' | 'ready' | 'missing';
 
+// Where built games are served. On this computer the development server serves them under /play;
+// online they live on their own domain, given at build time as VITE_PLAY_ORIGIN.
+const PLAY = ((import.meta.env.VITE_PLAY_ORIGIN as string | undefined) ?? '/play').replace(/\/+$/, '');
+
 function Player({ game, onScore }: { game: Game; onScore: () => void }) {
   const t = useT();
   const { me } = useSession();
@@ -318,7 +322,7 @@ function Player({ game, onScore }: { game: Game; onScore: () => void }) {
   const [state, setState] = useState<BuildState>('checking');
   const [started, setStarted] = useState(false);
   const [round, setRound] = useState(0);
-  const src = `/play/${game.id}/`;
+  const src = `${PLAY}/${game.id}/`;
 
   useEffect(() => {
     setStarted(false);
@@ -356,6 +360,16 @@ function Player({ game, onScore }: { game: Game; onScore: () => void }) {
 
   const portrait = game.orientation === 'portrait';
   const playing = started && state === 'ready';
+
+  // Arranging the on-screen controls happens inside the game itself: this page only switches the mode.
+  const [arranging, setArranging] = useState(false);
+  const tell = (message: object) => frame.current?.contentWindow?.postMessage(message, '*');
+  const arrange = (on: boolean) => {
+    if (on && !playing) { toast(t('Start the game first, then arrange the buttons.', '先にゲームを始めてから、ボタンを配置してください。', '请先开始游戏，再摆放按键。')); return; }
+    tell({ mw: 'controls_edit', on });
+    setArranging(on);
+  };
+  useEffect(() => { setArranging(false); }, [round, started, game.id]);
   // Full screen is the player's choice: the button fills the window, the button or Esc brings the page back.
   const [full, setFull] = useState(false);
   useEffect(() => {
@@ -393,30 +407,20 @@ function Player({ game, onScore }: { game: Game; onScore: () => void }) {
       <div className={cx('flex items-center justify-between gap-2 border-t border-white/10 bg-panel px-2 py-1', full && 'pb-[max(0.25rem,env(safe-area-inset-bottom))]')}>
         <div className="flex items-center">
           <IconButton label={t('Restart', 'リスタート', '重新开始')} disabled={!started} onClick={() => setRound(round + 1)}><RotateCcw size={19} /></IconButton>
-          <IconButton label={t('Controls', '操作設定', '按键设置')} onClick={() => navigate('/g/' + game.id + '?controls=1')}><SlidersHorizontal size={19} /></IconButton>
+          <IconButton label={t('Arrange the on-screen buttons', '画面上のボタンを配置', '摆放虚拟按键')} className={cx(arranging && 'bg-pri-s text-pri')} aria-pressed={arranging} onClick={() => arrange(!arranging)}><SlidersHorizontal size={19} /></IconButton>
         </div>
-        <span className="truncate text-[13px] text-mute">{portrait ? t('Portrait', '縦向き', '竖屏') : t('Landscape', '横向き', '横屏')} · {t('keyboard, mouse and touch', 'キーボード・マウス・タッチ対応', '支持键盘、鼠标和触屏')}</span>
+        {arranging ? (
+          <span className="flex min-w-0 items-center gap-2">
+            <span className="truncate text-[13px] text-ink">{t('Drag each button to where your thumbs rest. The game is paused.', '各ボタンを親指の位置までドラッグしてください。ゲームは一時停止中です。', '把每个按键拖到拇指顺手的位置。游戏已暂停。')}</span>
+            <Button size="sm" onClick={() => tell({ mw: 'controls_reset' })}>{t('Reset', 'リセット', '恢复默认')}</Button>
+            <Button size="sm" kind="primary" onClick={() => arrange(false)}>{t('Done', '完了', '完成')}</Button>
+          </span>
+        ) : <span className="truncate text-[13px] text-mute">{portrait ? t('Portrait', '縦向き', '竖屏') : t('Landscape', '横向き', '横屏')} · {t('keyboard, mouse and touch', 'キーボード・マウス・タッチ対応', '支持键盘、鼠标和触屏')}</span>}
         {full
           ? <IconButton label={t('Exit full screen', '全画面を終了', '退出全屏')} onClick={() => setFull(false)}><Minimize size={19} /></IconButton>
           : <IconButton label={t('Full screen', '全画面', '全屏')} onClick={() => setFull(true)}><Maximize size={19} /></IconButton>}
       </div>
     </div>
-  );
-}
-
-function ControlsModal({ onClose }: { onClose: () => void }) {
-  const t = useT();
-  return (
-    <Modal title={t('On-screen controls', '画面上のボタン', '虚拟按键')} onClose={onClose}
-      footer={<><Button onClick={() => { localStorage.removeItem('mw.controls'); toast(t('Controls reset', 'ボタン配置を初期化しました', '已恢复默认位置')); onClose(); }}>{t('Reset positions', '配置をリセット', '恢复默认位置')}</Button><Button kind="primary" onClick={onClose}>{t('Done', '完了', '完成')}</Button></>}>
-      <p className="text-dim">{t('On a phone or tablet the game shows a stick and buttons. You can move each one to where your thumbs rest. The layout is saved on this device.', 'スマホやタブレットではスティックとボタンが表示されます。親指の位置に合わせて動かせます。配置はこの端末に保存されます。', '在手机或平板上，游戏会显示摇杆和按键。你可以把每个按键拖到拇指顺手的位置，布局保存在这台设备上。')}</p>
-      <div className="relative mt-4 aspect-video rounded-2xl border border-dashed border-line bg-soft">
-        <span className="absolute bottom-4 left-5 inline-flex h-20 w-20 items-center justify-center rounded-full border-2 border-mute/60 text-xs text-dim">{t('Stick', 'スティック', '摇杆')}</span>
-        <span className="absolute bottom-6 right-6 inline-flex h-14 w-14 items-center justify-center rounded-full border-2 border-pri/70 text-xs text-pri">A</span>
-        <span className="absolute bottom-16 right-20 inline-flex h-12 w-12 items-center justify-center rounded-full border-2 border-mute/60 text-xs text-dim">B</span>
-      </div>
-      <p className="mt-3 text-[13px] text-mute">{t('Dragging the buttons in this preview comes in a later version.', 'このプレビューでのドラッグ配置は今後のバージョンで対応します。', '在这个预览里直接拖动按键的功能在后续版本提供。')}</p>
-    </Modal>
   );
 }
 
@@ -429,7 +433,6 @@ export function GamePage({ id }: { id: string }) {
   // What the buttons show changes at once; the answer from the server then confirms or corrects it.
   const [mine, setMine] = useState<{ liked: boolean; favorite: boolean; likes: number } | null>(null);
   useEffect(() => { if (page.data) setMine({ liked: !!page.data.game.liked, favorite: !!page.data.game.favorite, likes: page.data.game.likes }); }, [page.data]);
-  const controls = new URLSearchParams(location.search).has('controls');
 
   if (!page.data) return page.error ? <Empty>{page.error.status === 404 ? t('This game was not found.', 'このゲームは見つかりませんでした。', '没有找到这个游戏。') : errorText(page.error, t)}</Empty> : <div className="py-16 text-center text-dim">{t('Loading…', '読み込み中…', '加载中…')}</div>;
   const game = page.data.game;
@@ -495,7 +498,6 @@ export function GamePage({ id }: { id: string }) {
           </div>
         )}
       </aside>
-      {controls && <ControlsModal onClose={() => navigate('/g/' + game.id)} />}
     </div>
   );
 }
