@@ -3,8 +3,9 @@
 // One resource drives everything: the lantern flame. It burns down with time, being hurt
 // costs flame, and the mid-air "foxfire leap" is paid with flame. Fireflies feed it.
 // When it goes out, the run ends at the last stone lantern the fox lit.
-import { defineGame, type Actor, type Ctx, type ShapeDef, type SheetDef } from '../../../engine/api/core';
+import { defineGame, type Actor, type Ctx, type ShapeDef, type SheetDef, type TextDef } from '../../../engine/api/core';
 import { fx, type ParticleDef } from '../../../engine/api/fx';
+import { skin, type Face, type SkinStyle } from '../../../engine/api/skin';
 import { platformer } from '../../../engine/api/platformer';
 
 const W = 960;
@@ -334,8 +335,13 @@ function part(ctx: Ctx, ox: number, oy: number, layer: number, shape: ShapeDef, 
   return a;
 }
 
-function label(ctx: Ctx, x: number, y: number, text: string, size: number, color: string, layer = 60): Actor {
-  return ctx.world.spawn({ x, y, text: { text, size, color, align: 'center' }, layer });
+/** Every text has a dark rim and a small shadow, so it reads well on sky, lanterns and lacquer alike. */
+function inked(size: number): Pick<TextDef, 'outline' | 'shadow' | 'bold'> {
+  return { bold: true, outline: { color: '#1a1030', width: Math.max(2, Math.round(size * 0.11)) }, shadow: { color: '#0b0620a0', dy: -Math.max(1, Math.round(size * 0.07)) } };
+}
+
+function label(ctx: Ctx, x: number, y: number, text: string, size: number, color: string, layer = 60, more: Partial<TextDef> = {}): Actor {
+  return ctx.world.spawn({ x, y, text: { text, size, color, align: 'center', ...inked(size), ...more }, layer });
 }
 
 /** Ground height at x, or of the closest block when x is over a pit. */
@@ -468,6 +474,35 @@ function loadProgress(ctx: Ctx): Progress {
 
 interface Bit { a: Actor; size: number; vx: number; vy: number; g: number; life: number; max: number; grow: number }
 
+/** A face from a picture, cut in nine parts. `edge` is how far its corners reach in, in shown pixels: left, top, right, bottom. */
+const cut = (image: string, ...edge: [number, number, number, number]): Face => ({ image, scale: 1 / 3, inset: edge.map((v) => v * 3) as [number, number, number, number] });
+
+/** Black, red and indigo lacquer with gold: each piece is a picture once it is in READY, a drawn face before. */
+const LACQUER: SkinStyle = {
+  panels: {
+    panel: IMAGES.ui_panel ? cut('ui_panel', 54, 34, 54, 34)
+      : { color: '#2a2358', color2: '#161033', radius: 18, border: { color: '#e8bf6a', width: 3 }, gloss: 0.06, shadow: { color: '#00000080', dy: 8, blur: 18 } },
+    main: IMAGES.ui_btn_main ? cut('ui_btn_main', 30, 24, 30, 24)
+      : { color: '#e8505a', color2: '#b3222f', radius: 15, edge: 6, edgeColor: '#6d1020', gloss: 0.3, border: { color: '#ffd98a', width: 2 }, shadow: { color: '#00000070', dy: 5, blur: 10 } },
+    side: IMAGES.ui_btn_side ? cut('ui_btn_side', 30, 24, 30, 24)
+      : { color: '#4a4594', color2: '#2c2860', radius: 15, edge: 6, edgeColor: '#171338', gloss: 0.25, border: { color: '#c9a25a', width: 2 }, shadow: { color: '#00000070', dy: 5, blur: 10 } },
+    plate: IMAGES.ui_plate ? cut('ui_plate', 24, 20, 24, 20)
+      : { color: '#2b2440', color2: '#120d22', radius: 21, gloss: 0.2, border: { color: '#c9a25a', width: 2 }, shadow: { color: '#00000060', dy: 3, blur: 6 } },
+    round: { color: '#2b2440', color2: '#120d22', radius: 27, gloss: 0.25, border: { color: '#e8bf6a', width: 2 }, shadow: { color: '#00000060', dy: 3, blur: 6 } },
+    sign: IMAGES.sign ? cut('sign', 26, 18, 26, 18)
+      : { color: '#6b4630', color2: '#4a2e22', radius: 10, edge: 4, edgeColor: '#2a1812', border: { color: '#c9a25a', width: 2 }, shadow: { color: '#00000060', dy: 4, blur: 8 } },
+    groove: { color: '#0c0818', color2: '#1d1636', radius: 9, border: { color: '#c9a25a', width: 2 } },
+    fill: { color: '#ffe29a', color2: '#f08a2c', radius: 6, gloss: 0.4 },
+    fillLow: { color: '#ff8f8a', color2: '#c81f35', radius: 6, gloss: 0.4 },
+    choice: { color: '#ffd98a30', color2: '#ffb84d30', radius: 20, border: { color: '#ffe6a8', width: 3 }, shadow: { color: '#ffb84d90', dy: 0, blur: 14 } },
+  },
+};
+
+/** One piece of the lacquer set at a place. */
+function lacquer(ctx: Ctx, style: string, x: number, y: number, width: number, height: number, layer: number): Actor {
+  return skin(ctx, LACQUER).panel({ x, y, width, height, style, layer });
+}
+
 /** A light with a soft edge, for lanterns and the foxfire. */
 function glowAt(ctx: Ctx, x: number, y: number, radius: number, layer: number): Actor {
   return ctx.world.spawn({ x, y, layer, size: { width: radius * 2, height: radius * 2 }, image: 'light' });
@@ -487,6 +522,11 @@ const EFFECT = {
   leap: [
     { look: 'ring', count: 1, life: 0.35, size: [24, 130], grow: 'out', color: '#6fe7ff', alpha: [0.75, 0], sizeVary: 0, glow: true },
     { look: 'soft', count: [12, 15], life: [0.3, 0.6], speed: [70, 290], angle: 270, spread: 120, drag: 2.5, gravity: -120, size: [32, 4], color: FOXFIRE, alpha: [0.95, 0.7, 0], glow: true },
+  ],
+  /** A firefly caught: a warm blink and a few stars, without covering the fox. */
+  glint: [
+    { look: 'soft', count: 1, life: 0.28, size: [26, 70], color: '#ffe46a', alpha: [0.55, 0], glow: true },
+    { look: 'star', count: [4, 6], life: [0.35, 0.6], speed: [50, 150], drag: 3, gravity: -90, size: [17, 0], color: ['#ffffff', '#ffe46a'], spin: [40, 140], glow: true },
   ],
   /** A lantern catching fire. */
   kindle: [
@@ -775,8 +815,8 @@ class Menu {
   constructor(private ctx: Ctx, defs: MenuItem[], private index = 0) {
     this.items = defs.map((def, i) => {
       const on = def.enabled !== false;
-      const ring = put(ctx, def.x, def.y, 50, rect(def.w + 8, def.h + 8, PAL.warm, 18));
-      const back = put(ctx, def.x, def.y, 51, rect(def.w, def.h, def.primary ? PAL.red : PAL.panelLit, 15));
+      const ring = lacquer(ctx, 'choice', def.x, def.y, def.w + 12, def.h + 12, 50);
+      const back = lacquer(ctx, def.primary ? 'main' : 'side', def.x, def.y, def.w, def.h, 51);
       if (def.text) label(ctx, def.x, def.y, def.text, 24, on ? PAL.text : PAL.dim, 52);
       if (!on) back.alpha = 0.45;
       back.onTap(() => {
@@ -822,7 +862,6 @@ class Menu {
     }
     this.items.forEach((it, i) => {
       it.ring.visible = i === this.index;
-      it.ring.alpha = 0.75 + 0.25 * Math.sin(this.age * 6);
     });
     if (this.ctx.input.pressed('jump')) this.pick();
   }
@@ -865,8 +904,9 @@ function enterTitle(ctx: Ctx, raw?: unknown): void {
 
   groundFloor(ctx, -214);
   const size = lang === 'en' ? 68 : 80;
-  const shadow = label(ctx, 4, 191, TEXT.title[lang], size, PAL.red, 59);
-  const title = label(ctx, 0, 196, TEXT.title[lang], size, PAL.text);
+  const title = label(ctx, 0, 196, TEXT.title[lang], size, PAL.text, 60, {
+    gradient: ['#fffdf2', '#ffc766'], outline: { color: '#8e1628', width: 9 }, shadow: { color: '#2a0716', dy: -7, blur: 3 },
+  });
   label(ctx, 0, 130, TEXT.tagline[lang], 22, PAL.lantern);
   label(ctx, 30, -84, TEXT.pick[lang], 19, PAL.dim);
 
@@ -902,8 +942,7 @@ function enterTitle(ctx: Ctx, raw?: unknown): void {
       if (want) p.face = want;
       p.x += p.vx * dt;
       fox.step(p, dt);
-      title.y = 196 + Math.sin(t * 1.4) * 5;
-      shadow.y = title.y - 5;
+      title.y = 196 + Math.sin(t * 1.4) * 4;
       if (ctx.random.chance(dt * 5)) {
         sparks.burst(EFFECT.drift, ctx.random.range(-W / 2, W / 2), ctx.random.range(-200, 40));
       }
@@ -942,7 +981,7 @@ function enterResult(ctx: Ctx, raw?: unknown): void {
 
   const cx = 30;
   groundFloor(ctx, -214);
-  put(ctx, cx, 120, 49, rect(600, 236, PAL.panel, 24));
+  lacquer(ctx, 'panel', cx, 120, 624, 256, 49);
   const head = label(ctx, cx, 204, r.won ? TEXT.cleared[lang] : TEXT.failed[lang], 40, r.won ? PAL.lantern : PAL.dim);
   head.scaleX = head.scaleY = 0.4;
   void head.tween({ scaleX: 1, scaleY: 1 }, 0.4, 'back');
@@ -1224,7 +1263,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     },
     h: (x, _y, k) => {
       const text = HINTS[k.extra][lang], w = text.length * (lang === 'en' ? 10 : 20) + 44;
-      signs.push({ x, k: 0, parts: [put(ctx, 0, 0, 38, rect(w, 44, PAL.panel, 14)), label(ctx, 0, 0, text, 20, PAL.text, 38.1)] });
+      signs.push({ x, k: 0, parts: [lacquer(ctx, 'sign', 0, 0, w + 24, 50, 38), label(ctx, 0, 0, text, 20, PAL.cream, 38.1)] });
     },
     t: (x, y) => {
       if (IMAGES.pine) { stillPicture('pine', x, y, -5); return; }
@@ -1381,20 +1420,25 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     hud.push({ a, x, y });
     return a;
   };
+  const plate = (style: string, x: number, y: number, w: number, h: number, layer: number): Actor => {
+    const a = lacquer(ctx, style, x, y, w, h, layer);
+    hud.push({ a, x, y });
+    return a;
+  };
   const LEFT = -W / 2, TOP = H / 2 - 38, BAR = 190, BAR_X = LEFT + 172;
   const night = pin(0, 0, 9, rect(FULL_W, FULL_H, PAL.dark));
-  pin(LEFT + 154, TOP, 40, rect(260, 42, PAL.panel, 21));
+  plate('plate', LEFT + 154, TOP, 264, 46, 40);
   const hudLamp = pin(LEFT + 48, TOP, 41, rect(20, 24, PAL.lantern, 8));
   pin(LEFT + 48, TOP + 13, 42, rect(13, 4, PAL.red, 1));
   pin(LEFT + 48, TOP - 13, 42, rect(13, 4, PAL.red, 1));
-  pin(BAR_X, TOP, 41, rect(BAR, 14, '#00000066', 7));
+  plate('groove', BAR_X, TOP, BAR + 8, 22, 41);
   const barLag = pin(BAR_X, TOP, 41.5, rect(BAR, 14, PAL.cream, 7));
-  const bar = pin(BAR_X, TOP, 42, rect(BAR, 14, PAL.warm, 7));
-  const barLow = pin(BAR_X, TOP, 42, rect(BAR, 14, PAL.danger, 7));
+  const bar = plate('fill', BAR_X, TOP, BAR, 14, 42);
+  const barLow = plate('fillLow', BAR_X, TOP, BAR, 14, 42);
   let lag = flame;
-  pin(0, TOP, 40, rect(130, 38, PAL.panel, 19));
-  pin(W / 2 - 158, TOP, 40, rect(124, 38, PAL.panel, 19));
-  const scoreText = ctx.ui.text({ anchor: 'top', dy: -12, text: String(score), size: 34, color: PAL.text });
+  plate('plate', 0, TOP, 144, 46, 40);
+  plate('plate', W / 2 - 158, TOP, 132, 46, 40);
+  const scoreText = ctx.ui.text({ anchor: 'top', dy: -12, text: String(score), size: 32, color: PAL.text, ...inked(32) });
   const slots = [0, 1, 2].map((i) => {
     const slot = (on: boolean): Actor[] => mask(ctx, 0, 0, 0.8, on ? 42 : 41, on).map((a) => {
       hud.push({ a, x: W / 2 - 196 + i * 38 + (a.state.ox as number), y: TOP + (a.state.oy as number) });
@@ -1405,7 +1449,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   });
   const showSlots = (): void => slots.forEach((s, i) => { for (const a of s) a.visible = got[i]; });
   showSlots();
-  const pauseButton = pin(W / 2 - 44, TOP, 41, circle(27, PAL.panel));
+  const pauseButton = plate('round', W / 2 - 44, TOP, 54, 54, 41);
   pin(W / 2 - 51, TOP, 42, rect(6, 20, PAL.text, 2));
   pin(W / 2 - 37, TOP, 42, rect(6, 20, PAL.text, 2));
   pauseButton.onTap(() => {
@@ -1419,7 +1463,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       if (i === 2) ctx.goto('title', { level: data.level });
     });
   });
-  const banner = ctx.ui.text({ anchor: 'center', dy: 120, text: LEVEL_NAMES[data.level][lang], size: 46, color: PAL.text });
+  const banner = ctx.ui.text({ anchor: 'center', dy: 120, text: LEVEL_NAMES[data.level][lang], size: 52, gradient: ['#fffdf2', '#ffc766'], ...inked(52) });
   ctx.time.after(1.6, () => { banner.visible = false; });
 
   // ── Actions ──
@@ -1657,7 +1701,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       flame = Math.min(1, flame + FLAME_FIREFLY);
       addScore(10 * combo);
       ctx.audio.play('fly' + combo, { volume: 0.55 });
-      sparks.burst('pickup', x, y, { scale: 0.7 });
+      sparks.burst(EFFECT.glint, x, y);
       if (combo > 1) say(x, y + 16, '+' + 10 * combo, PAL.firefly, 18);
     }
   };
@@ -1799,9 +1843,9 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     fill(barLag, lag);
     bar.visible = !low;
     barLow.visible = low && flame > 0;
-    barLow.alpha = 0.65 + 0.35 * Math.sin(t * 12);
+    barLow.alpha = 0.85 + 0.15 * Math.sin(t * 5);
     hudLamp.alpha = 0.35 + 0.65 * flame;
-    hudLamp.angle = low ? Math.sin(t * 22) * 7 : 0;
+    hudLamp.angle = low ? Math.sin(t * 5) * 5 : 0;
     // The night closes in as the flame gets small.
     night.alpha = mode === 'won' ? 0 : mode === 'out' ? Math.min(0.8, 0.5 + modeTime * 0.4) : clamp((0.55 - flame) * 0.9, 0, 0.5);
   };
