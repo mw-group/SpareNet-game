@@ -1,0 +1,436 @@
+{
+  "style": "Style: polished hand-painted casual mobile game art, autumn forest colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+  "items": [
+    {
+      "name": "bg-moss",
+      "file": "assets/bg-moss.png",
+      "size": [
+        760,
+        1400
+      ],
+      "prompt": "The floor of a quiet autumn forest seen from directly above, filling the whole picture: deep green moss and short grass, a few small fallen leaves, twigs and tiny white flowers only near the four edges, soft dappled morning light. The middle is plain moss, dark, calm and low in contrast, a quiet backdrop behind a game board. No mushrooms, no animals, nobody. Style: polished hand-painted casual mobile game art, autumn forest colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "transparent": false
+    },
+    {
+      "name": "bg-title",
+      "file": "assets/bg-title.png",
+      "size": [
+        760,
+        1400
+      ],
+      "prompt": "A small clearing in an autumn forest in the early morning, seen straight ahead at the eye level of a small animal. Tall trunks and golden orange leaves out of focus above, soft rays of light through light mist, in the middle a mossy path that is empty, dark moss and ferns at the bottom. The upper third is calm and simple. No animals, nobody, no mushrooms. Style: polished hand-painted casual mobile game art, autumn forest colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "transparent": false
+    },
+    {
+      "name": "leaf0",
+      "file": "assets/leaf0.png",
+      "size": [
+        90,
+        90
+      ],
+      "prompt": "One single broad autumn leaf pressed into the shape of a rounded square tile, filling the picture, warm orange with lighter raised veins, softly curled thick edges, seen straight from above. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, autumn forest colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "fill": true
+    },
+    {
+      "name": "leaf1",
+      "file": "assets/leaf1.png",
+      "size": [
+        90,
+        90
+      ],
+      "prompt": "One single broad autumn leaf pressed into the shape of a rounded square tile, filling the picture, brick red with lighter raised veins, softly curled thick edges, seen straight from above. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, autumn forest colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "fill": true
+    },
+    {
+      "name": "leaf2",
+      "file": "assets/leaf2.png",
+      "size": [
+        90,
+        90
+      ],
+      "prompt": "One single broad autumn leaf pressed into the shape of a rounded square tile, filling the picture, golden yellow with lighter raised veins, softly curled thick edges, seen straight from above. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, autumn forest colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "fill": true
+    },
+    {
+      "name": "leaf3",
+      "file": "assets/leaf3.png",
+      "size": [
+        90,
+        90
+      ],
+      "prompt": "One single broad autumn leaf pressed into the shape of a rounded square tile, filling the picture, olive green with lighter raised veins, softly curled thick edges, seen straight from above. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, autumn forest colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "fill": true
+    },
+    {
+      "name": "good",
+      "file": "assets/good.png",
+      "size": [
+        68,
+        66
+      ],
+      "prompt": "A wide round mushroom with a smooth plain orange brown cap and a short thick cream stem, front view. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, autumn forest colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+      "plain": true
+    },
+    {
+      "name": "bad",
+      "file": "assets/bad.png",
+      "size": [
+        68,
+        72
+      ],
+      "prompt": "A tall pointed cone mushroom with a deep purple cap, four large white round spots and a thin pale lilac stem, front view. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, autumn forest colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+      "plain": true
+    },
+    {
+      "name": "stone",
+      "file": "assets/stone.png",
+      "size": [
+        82,
+        66
+      ],
+      "prompt": "A smooth rounded grey pebble with a little green moss on its top and one pale highlight. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, autumn forest colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+      "plain": true
+    },
+    {
+      "name": "sign",
+      "file": "assets/sign.png",
+      "size": [
+        66,
+        82
+      ],
+      "prompt": "A purple diamond shaped wooden warning board with a white rim and one large white exclamation mark, on a short brown wooden post, front view. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, autumn forest colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+      "plain": true
+    },
+    {
+      "name": "soil",
+      "file": "assets/soil.png",
+      "size": [
+        94,
+        94
+      ],
+      "prompt": "One square patch of loose dark brown earth with rounded corners, seen from directly above, fine crumbs, a soft inner shadow at the top, nothing in it. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, autumn forest colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "fill": true
+    },
+    {
+      "name": "open",
+      "file": "assets/open.png",
+      "size": [
+        94,
+        94
+      ],
+      "prompt": "One square slice of pale smooth birch wood with rounded corners, seen from directly above, very faint fine grain, almost white cream colour, a thin darker rim, completely blank. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, autumn forest colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "fill": true
+    },
+    {
+      "name": "chip-good",
+      "file": "assets/chip-good.png",
+      "size": [
+        46,
+        46
+      ],
+      "prompt": "One round flat button of glossy orange brown painted wood, seen straight from the front, a slightly raised rim, a plain smooth middle, completely blank. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, autumn forest colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+      "plain": true
+    },
+    {
+      "name": "chip-bad",
+      "file": "assets/chip-bad.png",
+      "size": [
+        50,
+        50
+      ],
+      "prompt": "One flat button of glossy deep purple painted wood in the shape of a square standing on its corner, rounded corners, seen straight from the front, a slightly raised rim, a plain smooth middle, completely blank. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, autumn forest colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+      "plain": true
+    },
+    {
+      "name": "chip-secret",
+      "file": "assets/chip-secret.png",
+      "size": [
+        46,
+        46
+      ],
+      "prompt": "One round flat button of matt grey brown stone, seen straight from the front, a slightly raised rim, a plain smooth middle, completely blank. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, autumn forest colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+      "plain": true
+    },
+    {
+      "name": "cross",
+      "file": "assets/cross.png",
+      "size": [
+        70,
+        70
+      ],
+      "prompt": "One bold red cross mark of two thick painted brush strokes with a thin white rim, seen straight from the front. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, autumn forest colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+      "plain": true
+    },
+    {
+      "name": "hedgehog",
+      "file": "assets/hedgehog.png",
+      "size": [
+        281,
+        245
+      ],
+      "prompt": "A round friendly hedgehog in side view facing right, dark brown spines on its back, cream face, small black nose, one shiny black eye, short feet, nothing on its back. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, autumn forest colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+      "plain": true
+    },
+    {
+      "name": "basket",
+      "file": "assets/basket.png",
+      "size": [
+        66,
+        66
+      ],
+      "prompt": "A small woven brown basket with a high round handle, empty, front view. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, autumn forest colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+      "plain": true
+    },
+    {
+      "name": "heart",
+      "file": "assets/heart.png",
+      "size": [
+        40,
+        36
+      ],
+      "prompt": "A plump glossy red heart with one pale highlight. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, autumn forest colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+      "plain": true
+    },
+    {
+      "name": "noheart",
+      "file": "assets/noheart.png",
+      "size": [
+        40,
+        36
+      ],
+      "prompt": "A plump dark brown wooden heart, matt, without highlight. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, autumn forest colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+      "plain": true
+    },
+    {
+      "name": "star",
+      "file": "assets/star.png",
+      "size": [
+        100,
+        100
+      ],
+      "prompt": "A plump golden five pointed star, polished metal, soft highlight. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, autumn forest colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+      "plain": true
+    },
+    {
+      "name": "nostar",
+      "file": "assets/nostar.png",
+      "size": [
+        100,
+        100
+      ],
+      "prompt": "A plump five pointed star carved from dark brown wood, matt. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, autumn forest colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+      "plain": true
+    },
+    {
+      "name": "frame",
+      "file": "assets/frame.png",
+      "size": [
+        240,
+        240
+      ],
+      "prompt": "A square picture frame seen straight from directly above, made of thick brown branches with bark, small green moss tufts and one small leaf at each corner, inside it one plain area of very dark brown earth. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, autumn forest colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "skin": [
+        40,
+        40,
+        40,
+        40
+      ]
+    },
+    {
+      "name": "plank",
+      "file": "assets/plank.png",
+      "size": [
+        760,
+        140
+      ],
+      "prompt": "One very long wide plank of dark brown wood with bark along its lower edge, lying from left to right, seen straight from the front, calm fine grain, two small green moss tufts at the far left and far right end, completely blank. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, autumn forest colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "transparent": false
+    },
+    {
+      "name": "tray",
+      "file": "assets/tray.png",
+      "size": [
+        760,
+        360
+      ],
+      "prompt": "The flat top of a wide old tree stump used as a table, seen from slightly above, honey coloured smooth wood with very faint rings, a strip of dark bark and a little moss along the upper edge, warm light, completely empty, calm and low in contrast. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, autumn forest colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "transparent": false
+    },
+    {
+      "name": "bubble",
+      "file": "assets/bubble.png",
+      "size": [
+        366,
+        122
+      ],
+      "prompt": "A wide speech bubble cut from thick cream paper with rounded corners, seen straight from the front, a short pointed tail at the left edge in the middle, a soft shadow, completely blank. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, autumn forest colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "fill": true
+    },
+    {
+      "name": "panel",
+      "file": "assets/panel.png",
+      "size": [
+        360,
+        360
+      ],
+      "prompt": "A square sheet of cream birch bark seen straight from the front, mounted in a frame of thin brown branches tied with string at the four corners, one small orange leaf at the upper left corner and the lower right corner of the frame. The cream area is large, plain and completely blank. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, autumn forest colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "skin": [
+        54,
+        54,
+        54,
+        54
+      ]
+    },
+    {
+      "name": "banner",
+      "file": "assets/banner.png",
+      "size": [
+        460,
+        104
+      ],
+      "prompt": "A wide low wooden sign seen straight from the front: a polished reddish brown board with rounded ends and a lighter carved rim, two small orange autumn leaves at each end, the middle plain and completely blank. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, autumn forest colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "skin": [
+        84,
+        46,
+        84,
+        46
+      ]
+    },
+    {
+      "name": "btn-red",
+      "file": "assets/btn-red.png",
+      "size": [
+        270,
+        92
+      ],
+      "prompt": "A wide rounded rectangular game button seen straight from the front, about three times as wide as high: a smooth slab of polished wood painted glossy warm red, a thin rim of light natural wood all round, a soft light reflection along the upper edge and a thick darker lower edge that gives it depth, completely blank. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, autumn forest colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "skin": [
+        46,
+        44,
+        46,
+        44
+      ]
+    },
+    {
+      "name": "btn-green",
+      "file": "assets/btn-green.png",
+      "size": [
+        270,
+        92
+      ],
+      "prompt": "A wide rounded rectangular game button seen straight from the front, about three times as wide as high: a smooth slab of polished wood painted glossy moss green, a thin rim of light natural wood all round, a soft light reflection along the upper edge and a thick darker lower edge that gives it depth, completely blank. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, autumn forest colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "skin": [
+        46,
+        44,
+        46,
+        44
+      ]
+    },
+    {
+      "name": "btn-brown",
+      "file": "assets/btn-brown.png",
+      "size": [
+        270,
+        92
+      ],
+      "prompt": "A wide rounded rectangular game button seen straight from the front, about three times as wide as high: a smooth slab of polished wood painted glossy chestnut brown, a thin rim of light natural wood all round, a soft light reflection along the upper edge and a thick darker lower edge that gives it depth, completely blank. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, autumn forest colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "skin": [
+        46,
+        44,
+        46,
+        44
+      ]
+    },
+    {
+      "name": "btn-plum",
+      "file": "assets/btn-plum.png",
+      "size": [
+        270,
+        92
+      ],
+      "prompt": "A wide rounded rectangular game button seen straight from the front, about three times as wide as high: a smooth slab of polished wood painted glossy deep purple, a thin rim of light natural wood all round, a soft light reflection along the upper edge and a thick darker lower edge that gives it depth, completely blank. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, autumn forest colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "skin": [
+        46,
+        44,
+        46,
+        44
+      ]
+    },
+    {
+      "name": "btn-gold",
+      "file": "assets/btn-gold.png",
+      "size": [
+        270,
+        92
+      ],
+      "prompt": "A wide rounded rectangular game button seen straight from the front, about three times as wide as high: a smooth slab of polished wood painted glossy golden yellow, a thin rim of light natural wood all round, a soft light reflection along the upper edge and a thick darker lower edge that gives it depth, completely blank. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, autumn forest colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "skin": [
+        46,
+        44,
+        46,
+        44
+      ]
+    },
+    {
+      "name": "btn-menu",
+      "file": "assets/btn-menu.png",
+      "size": [
+        76,
+        76
+      ],
+      "prompt": "A square game button with rounded corners seen straight from the front: polished chestnut brown wood with a thin light wooden rim, three short thick cream bars one above the other in its middle, the menu symbol. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, autumn forest colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+      "plain": true
+    },
+    {
+      "name": "tile",
+      "file": "assets/tile.png",
+      "size": [
+        122,
+        116
+      ],
+      "prompt": "One rounded square slice of light birch wood with a rim of brown bark, seen straight from the front, a thick lower edge that gives it depth, the middle plain cream coloured and completely blank. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, autumn forest colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "fill": true
+    },
+    {
+      "name": "p-leaf",
+      "file": "assets/p-leaf.png",
+      "size": [
+        40,
+        40
+      ],
+      "prompt": "One small curled orange autumn leaf. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, autumn forest colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+      "plain": true
+    },
+    {
+      "name": "cover",
+      "file": "cover.png",
+      "size": [
+        1200,
+        675
+      ],
+      "prompt": "A cheerful round hedgehog carrying orange brown mushrooms on its spines walks through a moss covered autumn forest floor, broad leaves in orange, red and yellow around it, two purple pointed mushrooms with white spots on the right side, warm morning light, a wide picture. No people. Style: polished hand-painted casual mobile game art, autumn forest colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "transparent": false
+    }
+  ]
+}
