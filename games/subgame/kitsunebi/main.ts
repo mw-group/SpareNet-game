@@ -100,9 +100,9 @@ const TEXT = {
     zh: '在灯火熄灭之前，赶到神社。',
   },
   pick: {
-    ja: '左右でえらんで、ジャンプで開始',
-    en: 'Choose with left / right, start with jump',
-    zh: '左右选择，按跳跃开始',
+    ja: 'タップ、または左右とジャンプでえらぶ',
+    en: 'Tap a stage, or use left / right and jump',
+    zh: '点一下关卡，或用左右和跳跃选择',
   },
   locked: { ja: 'まだ行けない', en: 'Locked', zh: '尚未开放' },
   best: { ja: '最高', en: 'Best', zh: '最高' },
@@ -352,15 +352,28 @@ function floorNear(blocks: Block[], x: number): number {
 
 const READY: string[] = [];
 
-const IMAGES: Record<string, string> = Object.fromEntries([
-  'stall_red', 'stall_blue', 'stall_orange', 'stall_green', 'lamp_off', 'lamp_on', 'drum', 'spikes', 'lift',
-  'torii', 'torii_lantern_on', 'mask', 'firefly', 'pine', 'bamboo', 'lantern_a', 'lantern_b',
-  'sky', 'moon', 'hills', 'town',
-].filter((n) => READY.includes(n)).map((n) => [n, n + '.png']));
+/** Display size of every picture. The files may be larger, for sharp screens. */
+const SIZE: Record<string, [number, number]> = {
+  stall_red: [150, 140], stall_blue: [150, 140], stall_orange: [150, 140], stall_green: [150, 140],
+  lamp_off: [60, 96], lamp_on: [60, 96], drum: [72, 44], spikes: [48, 44], lift: [144, 48],
+  torii: [250, 205], torii_lantern_on: [54, 64], mask: [48, 48], firefly: [40, 40],
+  pine: [130, 180], bamboo: [110, 290], lantern_a: [28, 34], lantern_b: [28, 34],
+  sky: [1400, 900], moon: [240, 240], hills: [1890, 320], town: [2160, 360],
+  fox: [128, 96], umbrella: [72, 80], moth: [72, 56],
+};
+
+/** Sheet files are drawn this many times larger than they show. */
+const SHEET_SCALE = 2;
+
+const IMAGES: Record<string, string> = Object.fromEntries(
+  Object.keys(SIZE).filter((n) => READY.includes(n) && !['fox', 'umbrella', 'moth'].includes(n)).map((n) => [n, n + '.png']),
+);
+
+const cell = (name: string): { frameWidth: number; frameHeight: number } => ({ frameWidth: SIZE[name][0] * SHEET_SCALE, frameHeight: SIZE[name][1] * SHEET_SCALE });
 
 const ALL_SHEETS: Record<string, SheetDef> = {
   fox: {
-    file: 'fox.png', frameWidth: 128, frameHeight: 96,
+    file: 'fox.png', ...cell('fox'),
     anims: {
       idle: { frames: [0, 1], fps: 2 }, blink: { frames: [2], fps: 1 }, sit: { frames: [3], fps: 1 },
       run: { frames: [4, 5, 6, 7, 8, 9, 10, 11], fps: 16 },
@@ -368,11 +381,11 @@ const ALL_SHEETS: Record<string, SheetDef> = {
     },
   },
   umbrella: {
-    file: 'umbrella.png', frameWidth: 72, frameHeight: 80,
+    file: 'umbrella.png', ...cell('umbrella'),
     anims: { crouch: { frames: [0], fps: 1 }, spring: { frames: [1], fps: 1 }, air: { frames: [2], fps: 1 }, flat: { frames: [3], fps: 1 } },
   },
   moth: {
-    file: 'moth.png', frameWidth: 72, frameHeight: 56,
+    file: 'moth.png', ...cell('moth'),
     anims: { fly: { frames: [0, 1, 2, 1], fps: 16 }, flat: { frames: [3], fps: 1 } },
   },
 };
@@ -381,11 +394,15 @@ const SHEETS: Record<string, SheetDef> = Object.fromEntries(Object.entries(ALL_S
 /** The feet stand this far above the bottom edge of a sheet frame. */
 const FEET_LINE = 4;
 
+/** A picture, or the first frame of a sheet, at its display size. */
+function picture(ctx: Ctx, name: string, x: number, y: number, layer: number, tags: string[] = []): Actor {
+  const [width, height] = SIZE[name];
+  return ctx.world.spawn({ x, y, layer, tags, size: { width, height }, ...(SHEETS[name] ? { sheet: { name } } : { image: name }) });
+}
+
 /** A picture standing on y (its bottom edge). */
 function stand(ctx: Ctx, name: string, x: number, y: number, layer: number): Actor {
-  const a = ctx.world.spawn({ x, y, image: name, layer });
-  a.y = y + a.height / 2;
-  return a;
+  return picture(ctx, name, x, y + SIZE[name][1] / 2, layer);
 }
 
 /** Start an animation unless it is already running. */
@@ -496,7 +513,7 @@ class Fox {
     this.glow = [180, 142, 106, 74, 46].map((r) => put(ctx, 0, 0, 9.5, circle(r, PAL.glow)));
     this.tail = [];
     if (SHEETS.fox) {
-      this.picture = ctx.world.spawn({ x: 0, y: 0, sheet: { name: 'fox', anim: 'idle' }, layer: 10.5 });
+      this.picture = picture(ctx, 'fox', 0, 0, 10.5);
       return;
     }
     const look: [number, string][] = [[10, PAL.foxDark], [12, PAL.fox], [10, PAL.foxLight], [7, PAL.cream]];
@@ -646,7 +663,7 @@ function backdrop(ctx: Ctx, variant: number): (dt: number) => void {
   };
 
   // Each band reaches from its top edge down past the bottom of the screen.
-  if (IMAGES.sky) fixed.push({ a: ctx.world.spawn({ x: 0, y: 0, image: 'sky', layer: -100 }), x: 0, y: 0 });
+  if (IMAGES.sky) fixed.push({ a: picture(ctx, 'sky', 0, 0, -100), x: 0, y: 0 });
   else PAL.sky.forEach((c, i) => {
     const top = i ? H / 2 + 30 - i * 105 : FULL_H / 2, h = top + FULL_H / 2;
     pin(0, top - h / 2, -100 + i, rect(FULL_W, h, c));
@@ -656,7 +673,7 @@ function backdrop(ctx: Ctx, variant: number): (dt: number) => void {
     stars.push({ a, rate: r.range(0.8, 2.4), phase: r.range(0, 6) });
   }
   const mx = variant === 1 ? -290 : 290;
-  if (IMAGES.moon) fixed.push({ a: ctx.world.spawn({ x: mx, y: 130, image: 'moon', layer: -88 }), x: mx, y: 130 });
+  if (IMAGES.moon) fixed.push({ a: picture(ctx, 'moon', mx, 130, -88), x: mx, y: 130 });
   else {
     pin(mx, 130, -89, circle(110, PAL.moonHalo));
     pin(mx, 130, -88, circle(78, PAL.moonHalo));
@@ -665,7 +682,7 @@ function backdrop(ctx: Ctx, variant: number): (dt: number) => void {
   /** Two copies of a wide repeating picture take turns, so there is never a gap. */
   const strip = (name: string, y: number, layer: number, k: number): void => {
     for (const i of [0, 1]) {
-      const a = ctx.world.spawn({ x: 0, y, image: name, layer });
+      const a = picture(ctx, name, 0, y, layer);
       far.push({ a, x: i * a.width, y, k, span: a.width * 2 });
     }
   };
@@ -703,7 +720,7 @@ function backdrop(ctx: Ctx, variant: number): (dt: number) => void {
 
 function mask(ctx: Ctx, x: number, y: number, k: number, layer: number, got: boolean): Actor[] {
   if (IMAGES.mask) {
-    const a = ctx.world.spawn({ x, y, image: 'mask', layer });
+    const a = picture(ctx, 'mask', x, y, layer);
     a.scaleX = a.scaleY = k * 0.75;
     a.alpha = got ? 1 : 0.25;
     a.state.ox = 0;
@@ -1086,7 +1103,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       flies.push({
         x, y, phase: ctx.random.range(0, 6), taken: false,
         parts: IMAGES.firefly
-          ? [ctx.world.spawn({ x, y, image: 'firefly', layer: 5 })]
+          ? [picture(ctx, 'firefly', x, y, 5)]
           : [put(ctx, x, y, 5, circle(17, PAL.fireflyGlow)), put(ctx, x, y, 5.1, circle(6, PAL.firefly))],
       });
     },
@@ -1207,9 +1224,9 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     // A stall behind the path: counter, posts, a lamp and a striped roof the fox can stand on.
     s: (x, y) => {
       const pick = Math.floor(x / T) % PAL.awning.length, c = PAL.awning[pick];
-      const picture = ['stall_red', 'stall_blue', 'stall_orange', 'stall_green'][pick];
-      if (IMAGES[picture]) {
-        stillPicture(picture, x, y, -4);
+      const stall = ['stall_red', 'stall_blue', 'stall_orange', 'stall_green'][pick];
+      if (IMAGES[stall]) {
+        stillPicture(stall, x, y, -4);
         const top = ctx.world.spawn({ x, y: y + 134, hit: { kind: 'rect', width: 150, height: 10 } });
         pf.wall(top, { oneWay: true });
         tops.push({ l: x - 75, r: x + 75, y: y + 139, solid: false, a: top });
@@ -1238,8 +1255,8 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
           still(lx + step / 2, ly + dy / 2 + 13, -7, rect(Math.hypot(step, dy) + 2, 2, '#5b4f86'), (Math.atan2(dy, step) * 180) / Math.PI);
         }
         still(lx, ly, -6.9, circle(24, '#ff8f4d1c'));
-        const picture = i % 2 ? 'lantern_a' : 'lantern_b';
-        const a = IMAGES[picture] ? stillPicture(picture, lx, ly - 17, -6.8) : still(lx, ly, -6.8, rect(20, 24, i % 2 ? '#f6b25a' : '#e8604f', 9));
+        const lantern = i % 2 ? 'lantern_a' : 'lantern_b';
+        const a = IMAGES[lantern] ? stillPicture(lantern, lx, ly - 17, -6.8) : still(lx, ly, -6.8, rect(20, 24, i % 2 ? '#f6b25a' : '#e8604f', 9));
         swayers.push({ a, phase: i });
       }
     },
@@ -1264,7 +1281,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
         put(ctx, x, y + 98, -0.6, circle(190, '#ffbe5c1e')),
         put(ctx, x, y + 98, -0.6, circle(110, '#ffbe5c30')),
         IMAGES.torii_lantern_on
-          ? ctx.world.spawn({ x, y: y + 98, image: 'torii_lantern_on', layer: -0.4 })
+          ? picture(ctx, 'torii_lantern_on', x, y + 98, -0.4)
           : put(ctx, x, y + 98, -0.4, rect(54, 64, PAL.lantern, 20)),
       );
       for (const a of goalLights) a.visible = false;
@@ -1272,7 +1289,8 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     },
   };
   function creature(sheet: string, anim: string, oy: number): Actor {
-    const a = ctx.world.spawn({ x: 0, y: 0, sheet: { name: sheet, anim }, layer: 8, tags: ['ghost'] });
+    const a = picture(ctx, sheet, 0, 0, 8, ['ghost']);
+    animate(a, anim);
     a.state.oy = oy;
     a.state.ox = 0;
     return a;
@@ -1823,8 +1841,9 @@ export default defineGame({
   },
   start: 'title',
   scenes: {
-    title: { enter: enterTitle },
+    // Menus are tapped directly, so the touch pads would only cover them.
+    title: { enter: enterTitle, controls: 'none' },
     play: { enter: enterPlay },
-    result: { enter: enterResult },
+    result: { enter: enterResult, controls: 'none' },
   },
 });
