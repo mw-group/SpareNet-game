@@ -1,0 +1,47 @@
+// Tide Solitaire, every word on the screen in English, Japanese and Chinese.
+
+export type Lang = 'en' | 'ja' | 'zh';
+export type Line = [string, string, string];
+export const pick = (line: Line, lang: Lang): string => line[lang === 'en' ? 0 : lang === 'ja' ? 1 : 2];
+
+export const WORDS: Record<string, Line> = {
+  title: ['Tide Solitaire', 'しおどきソリティア', '潮汐接龙'],
+  subtitle: ['Black cards bring the tide, red cards send it back', '黒で満ちて、赤で引く', '黑牌涨潮，红牌退潮'],
+  play: ['Play level #', 'レベル # へ', '开始第 # 关'],
+  levels: ['All levels', 'レベル一覧', '全部关卡'],
+  help: ['How to play', '遊び方', '玩法'],
+  ranking: ['Ranking', 'ランキング', '排行榜'],
+  total: ['Total score #', '合計スコア #', '总得分 #'],
+  level: ['Level #', 'レベル #', '第 # 关'],
+  left: ['# cards left', 'のこり # 枚', '还剩 # 张'],
+  help1: ['Take a card one higher or one lower\nthan the open card. A and K are neighbours.', 'めくったカードより1つ大きいか\n1つ小さいカードを取る。AとKはとなり。', '拿走比翻开那张大一或小一的牌。\nA 和 K 也算相邻。'],
+  help2: ['A black card lifts the water by one row,\na red card lowers it by one row.', '黒いカードを取ると水が1段上がり、\n赤いカードを取ると1段下がる。', '拿黑牌，水涨一行；\n拿红牌，水退一行。'],
+  help3: ['Wet cards cannot be taken.', 'ぬれたカードは取れない。', '泡到水的牌不能拿。'],
+  help4: ['No card fits? Turn one from the stock.\nIt also lowers the water by one row.', '取れないときは山札をめくる。\n水も1段下がる。', '没有牌可拿就翻牌堆，\n水也会退一行。'],
+  help5: ['5 cards in a row give a bucket.\nIt lowers the water when you want.', '続けて5枚取るとバケツが1つ。\n好きなときに水を1段下げる。', '连续拿 5 张送一个水桶，\n随时可以让水退一行。'],
+  tipA: ['Take a card one higher or one lower', '1つ大きいか小さいカードを取ろう', '拿大一或小一的牌'],
+  tipB: ['Black: water up. Red: water down', '黒は水が上がる、赤は下がる', '黑牌涨潮，红牌退潮'],
+  tipC: ['The shell card goes with every card', '貝のカードはどれとでもつながる', '贝壳牌可以接任何牌'],
+  tipD: ['Cards left in the stock give more stars', '山札を残すと星がふえる', '牌堆剩得越多，星星越多'],
+  up: ['water up', '水が上がる', '涨潮'],
+  down: ['water down', '水が下がる', '退潮'],
+  undo: ['Undo #', '戻す #', '撤销 #'],
+  bucket: ['Bucket', 'バケツ', '水桶'],
+  inRow: ['In a row', '続けて取る', '连续拿牌'],
+  wet: ['Wet!', 'ぬれてる！', '泡水了！'],
+  gotBucket: ['Bucket!', 'バケツ！', '水桶！'],
+  ok: ['Got it', 'わかった', '知道了'],
+  paused: ['Paused', '一時停止', '暂停'],
+  goOn: ['Continue', 'つづける', '继续'],
+  again: ['Try again', 'やりなおす', '再来一次'],
+  toLevels: ['Levels', '一覧へ', '选关'],
+  toTitle: ['Title', 'タイトルへ', '回到标题'],
+  won: ['The beach is clear!', 'ビーチがきれいに！', '沙滩清空了！'],
+  lost: ['No more cards', 'もう取れない', '没有牌可拿了'],
+  more: ['Watch an ad: # more cards', '広告を見て山札 # 枚', '看广告加 # 张牌'],
+  next: ['Next level', '次のレベル', '下一关'],
+  score: ['Score #', 'スコア #', '得分 #'],
+  saved: ['# left in the stock', '山札のこり # 枚', '牌堆剩 # 张'],
+  record: ['New best!', '新記録！', '新纪录！'],
+  all: ['All levels are done!', '全レベルクリア！', '全部关卡都完成了！'],
+};
