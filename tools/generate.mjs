@@ -130,9 +130,14 @@ function check(code) {
   writeFileSync(file, code);
   const tsc = join(root, 'node_modules', '.bin', 'tsc');
   if (!existsSync(tsc)) fail('TypeScript is not installed here. Run `npm install` in the game folder first.');
-  const flags = ['--noEmit', '--strict', '--target', 'ES2020', '--module', 'ESNext', '--moduleResolution', 'Bundler', '--skipLibCheck', '--lib', 'ES2020'];
+  const flags = ['--noEmit', '--strict', '--target', 'ES2020', '--module', 'ESNext', '--moduleResolution', 'Bundler', '--skipLibCheck', '--lib', 'ES2020', '--ignoreConfig'];
   const r = spawnSync(tsc, [...flags, file], { cwd: root, encoding: 'utf8' });
-  return r.status === 0 ? '' : ('TypeScript errors:\n' + (r.stdout + r.stderr).trim()).slice(0, 6000);
+  if (r.status === 0) return '';
+  const output = (r.stdout + r.stderr).trim();
+  // An error that names no source file comes from the compiler setup, not from the game.
+  // Stop instead of paying the model to fix something it cannot fix.
+  if (r.error || !/\.ts[(:]/.test(output)) fail('the type check itself could not run:\n' + (r.error?.message ?? output));
+  return ('TypeScript errors:\n' + output).slice(0, 6000);
 }
 
 mkdirSync(dir, { recursive: true });
