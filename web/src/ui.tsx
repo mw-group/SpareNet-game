@@ -323,3 +323,47 @@ export function Field({ label, hint, children }: { label: string; hint?: string;
 }
 
 export const inputClass = 'h-10 w-full rounded-[10px] border border-line bg-panel px-3 outline-none placeholder:text-mute focus:border-pri';
+
+// ───────── DragRow ─────────
+
+/**
+ * A row that scrolls sideways. Fingers and trackpads scroll it by themselves; this adds the mouse:
+ * hold the left button and pull. A pull is not a click, so the card under the pointer does not open.
+ */
+export function DragRow({ className, children }: { className?: string; children: ReactNode }) {
+  const box = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
+  const pulled = useRef(false);
+  const [grabbing, setGrabbing] = useState(false);
+  useEffect(() => {
+    const move = (e: MouseEvent) => {
+      const d = drag.current, el = box.current;
+      if (!d || !el) return;
+      const dx = e.clientX - d.x;
+      if (!d.moved && Math.abs(dx) < 6) return;
+      if (!d.moved) { d.moved = true; setGrabbing(true); }
+      el.scrollLeft = d.left - dx;
+    };
+    const up = () => {
+      if (!drag.current) return;
+      pulled.current = drag.current.moved;
+      drag.current = null;
+      setGrabbing(false);
+      // The click that ends a pull comes right after this; forget the pull once it has passed.
+      setTimeout(() => { pulled.current = false; }, 0);
+    };
+    window.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', up);
+    return () => { window.removeEventListener('mousemove', move); window.removeEventListener('mouseup', up); };
+  }, []);
+  return (
+    <div ref={box} data-drag-row className={cx(className, grabbing ? 'cursor-grabbing select-none' : 'cursor-grab')}
+      // Snapping would pull the row back under the hand while it is held.
+      style={grabbing ? { scrollSnapType: 'none', scrollBehavior: 'auto' } : undefined}
+      onMouseDown={(e) => { if (e.button === 0 && box.current) drag.current = { x: e.clientX, left: box.current.scrollLeft, moved: false }; }}
+      onDragStart={(e) => e.preventDefault()}
+      onClickCapture={(e) => { if (pulled.current) { e.preventDefault(); e.stopPropagation(); } }}>
+      {children}
+    </div>
+  );
+}

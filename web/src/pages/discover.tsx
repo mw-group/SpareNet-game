@@ -7,7 +7,7 @@ import { errorText, useApi } from '../api';
 import { CATEGORIES, categoryName, day, type Category, type Game } from '../data';
 import { compact, useT, type T } from '../i18n';
 import { Link } from '../router';
-import { Button, Cover, Empty, Select, cx, inputClass } from '../ui';
+import { Button, Cover, DragRow, Empty, Select, cx, inputClass } from '../ui';
 import { GameCard } from './player';
 
 type GameList = { games: Game[] };
@@ -56,7 +56,7 @@ function TopList({ games }: { games: Game[] }) {
 function WideStrip({ games }: { games: Game[] }) {
   const t = useT();
   return (
-    <div className="row-scroll -mx-4 flex snap-x gap-4 overflow-x-auto px-4 pb-1 lg:-mx-8 lg:px-8">
+    <DragRow className="row-scroll -mx-4 flex snap-x gap-4 overflow-x-auto px-4 pb-1 lg:-mx-8 lg:px-8">
       {games.map((g) => (
         <Link key={g.id} to={'/g/' + g.id} className="group relative block w-[78vw] max-w-[440px] shrink-0 snap-start overflow-hidden rounded-3xl border border-line transition hover:border-pri sm:w-[420px]">
           <Cover id={g.id} colors={g.cover} title="" className="aspect-[16/9] w-full transition duration-300 group-hover:scale-[1.03]" />
@@ -68,7 +68,7 @@ function WideStrip({ games }: { games: Game[] }) {
           </div>
         </Link>
       ))}
-    </div>
+    </DragRow>
   );
 }
 
@@ -109,7 +109,7 @@ function Tiles({ games, fact }: { games: Game[]; fact: (g: Game) => ReactNode })
 function Posters({ games }: { games: Game[] }) {
   const t = useT();
   return (
-    <div className="row-scroll -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-1 lg:-mx-8 lg:px-8">
+    <DragRow className="row-scroll -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-1 lg:-mx-8 lg:px-8">
       {games.map((g) => (
         <Link key={g.id} to={'/g/' + g.id} className="group relative block w-36 shrink-0 snap-start overflow-hidden rounded-2xl border border-line transition hover:border-pri sm:w-44">
           <Cover id={g.id} colors={g.cover} title="" className="aspect-[3/4] w-full transition duration-300 group-hover:scale-[1.04]" />
@@ -117,7 +117,7 @@ function Posters({ games }: { games: Game[] }) {
           <div className="absolute inset-x-0 bottom-0 p-3 text-white"><div className="truncate text-[15px] font-semibold">{g.title}</div><div className="truncate text-[12px] text-white/75">{categoryName(g.category, t)}</div></div>
         </Link>
       ))}
-    </div>
+    </DragRow>
   );
 }
 
