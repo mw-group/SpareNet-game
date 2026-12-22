@@ -1,6 +1,146 @@
 {
   "style": "",
   "items": [
-    {"name":"cover","file":"cover.png","size":[1280,720],"prompt":"Four small folded white paper boats racing down a bright blue garden stream towards the viewer, seen from low above the water, each boat with a coloured rim and a tiny flag: in front the red one with a round red ladybird as its sailor, behind it a blue one with a snail, a yellow one with a bee and a green one with a caterpillar. White foam and drops fly up, a grey pebble and a green lily pad with a pink flower lie in the water, giant grass blades, daisies and red mushrooms with white dots stand on both banks, a warm ray of sunlight falls on the water. Calm clear sky in the upper left for a title. Soft rounded toy-like 3D shapes, clear bright light, no people, no text, no letters, no logo, no border. Original design.","transparent":false,"plain":true}
+    {
+      "name": "cover",
+      "file": "cover.png",
+      "size": [
+        1280,
+        720
+      ],
+      "prompt": "Four small folded white paper boats racing down a bright blue garden stream towards the viewer, seen from low above the water, each boat with a coloured rim and a tiny flag: in front the red one with a round red ladybird as its sailor, behind it a blue one with a snail, a yellow one with a bee and a green one with a caterpillar. White foam and drops fly up, a grey pebble and a green lily pad with a pink flower lie in the water, giant grass blades, daisies and red mushrooms with white dots stand on both banks, a warm ray of sunlight falls on the water. Calm clear sky in the upper left for a title. Soft rounded toy-like 3D shapes, clear bright light, no people, no text, no letters, no logo, no border. Original design.",
+      "transparent": false,
+      "plain": true
+    },
+    {
+      "name": "btn-main",
+      "file": "assets/img/btn-main.png",
+      "size": [
+        340,
+        76
+      ],
+      "plain": true,
+      "prompt": "A long low button plate folded from thick vermilion red origami paper (#e2503c, a little deeper below), visible paper fibres, the four corners folded over like small neat triangles showing the cream back of the paper, a fine cream line along the edge, soft shadow inside the folds. Hand-painted storybook game interface art, real material with fine brush texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+      "skin": [
+        34,
+        26,
+        34,
+        26
+      ]
+    },
+    {
+      "name": "btn-side",
+      "file": "assets/img/btn-side.png",
+      "size": [
+        340,
+        76
+      ],
+      "plain": true,
+      "prompt": "A long low button plate folded from thick indigo blue origami paper (#2c6488), visible paper fibres, the four corners folded over like small neat triangles showing the pale back of the paper, a fine pale line along the edge, soft shadow inside the folds. Hand-painted storybook game interface art, real material with fine brush texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+      "skin": [
+        34,
+        26,
+        34,
+        26
+      ]
+    },
+    {
+      "name": "tile",
+      "file": "assets/img/tile.png",
+      "size": [
+        220,
+        156
+      ],
+      "plain": true,
+      "prompt": "A small card of thick cream washi paper with a deckled soft edge, a wide border of pale turquoise watercolour wash around it and a plain empty cream middle, a thin indigo line inside the border. Hand-painted storybook game interface art, real material with fine brush texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+      "skin": [
+        34,
+        34,
+        34,
+        34
+      ],
+      "density": 2
+    },
+    {
+      "name": "panel",
+      "file": "assets/img/panel.png",
+      "size": [
+        480,
+        480
+      ],
+      "plain": true,
+      "prompt": "A square panel of dark indigo washi paper (#1d4660) with visible fibres, very calm and plain in the middle, framed all round by a slim pale bamboo cane, the canes tied at each corner with red cord. Hand-painted storybook game interface art, real material with fine brush texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+      "skin": [
+        54,
+        54,
+        54,
+        54
+      ],
+      "density": 2
+    },
+    {
+      "name": "plaque",
+      "file": "assets/img/plaque.png",
+      "size": [
+        200,
+        64
+      ],
+      "plain": true,
+      "prompt": "A small long name plate of dark indigo lacquered paper (#173f56), rounded corners, a thin pale bamboo rim, very calm and plain in the middle. Hand-painted storybook game interface art, real material with fine brush texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+      "skin": [
+        22,
+        20,
+        22,
+        20
+      ]
+    },
+    {
+      "name": "bar",
+      "file": "assets/img/bar.png",
+      "size": [
+        240,
+        24
+      ],
+      "plain": true,
+      "prompt": "A long thin horizontal frame for a gauge: a slim piece of pale bamboo with a long dark slot cut into it (#0f2c3b), a bamboo knot at each end, the slot plain and very dark. Hand-painted storybook game interface art, real material with fine brush texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+      "skin": [
+        16,
+        8,
+        16,
+        8
+      ]
+    },
+    {
+      "name": "star",
+      "file": "assets/img/star.png",
+      "size": [
+        56,
+        56
+      ],
+      "plain": true,
+      "prompt": "One folded paper star with five rounded puffy points, golden yellow paper with soft fold lines and a light upper left side. Hand-painted storybook game icon, rounded friendly shape, fine brush texture, clear at small size. Original design. Only this object on a transparent background, no text, no letters, no people, no scenery, no frame."
+    },
+    {
+      "name": "ic-drop",
+      "file": "assets/img/ic-drop.png",
+      "size": [
+        56,
+        56
+      ],
+      "plain": true,
+      "prompt": "One plump water drop, light blue with a bright round highlight. Hand-painted storybook game icon, rounded friendly shape, fine brush texture, clear at small size. Original design. Only this object on a transparent background, no text, no letters, no people, no scenery, no frame."
+    },
+    {
+      "name": "map-bg",
+      "file": "assets/img/map-bg.png",
+      "size": [
+        540,
+        960
+      ],
+      "transparent": false,
+      "plain": true,
+      "density": 2,
+      "prompt": "A garden stream seen from straight above, winding in slow wide curves from the top to the bottom of a portrait picture, pale turquoise water with soft light lines, on both sides fresh green moss and grass with small round stones and some tiny white and pink flowers near the edges. Hand-painted storybook game background, soft brushwork, calm and low in contrast so that buttons on top stay readable. Original design. No text, no letters, no people, no animals, no logo."
+    }
   ]
 }

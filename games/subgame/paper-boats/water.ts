@@ -1,13 +1,16 @@
 // The stream on the screen: grows ahead of the camera, moves boats, ducks, foam and light.
 import type { Ctx } from '../../../engine/api/core';
+import type { Effect, Fx, Tune } from '../../../engine/api/fx';
 import { stage3d, type Stage3D, type Thing } from '../../../engine/api/stage3d';
+import { SPRAY, STEAM, splash } from './effects';
 import { LIGHT, MOODS, fallModel, makeModels, reach, spotModel } from './look';
 import { duckAt, flowAt, markAt, type Bar, type Race, type Stream } from './rules';
 
 const DEG = 180 / Math.PI;
 const FAR = 78;
 interface Held { thing: Thing; end: number; bar?: Bar; model?: string; more?: Thing[] }
-interface Bit { thing: Thing; model: string; x: number; y: number; z: number; vx: number; vy: number; vz: number; life: number; long: number; grow: number }
+/** A patch of foam left behind a boat. */
+interface Bit { thing: Thing; life: number; long: number; grow: number }
 interface Hull { joint: Thing; paper: Thing; dream: Thing; tilt: number; dip: number; hop: number; y: number; foam: number; stage: number }
 
 export class Water {
@@ -17,12 +20,12 @@ export class Water {
   private hulls: Hull[] = [];
   private arrow: Thing;
   private bits: Bit[] = [];
-  private free: Record<string, Thing[]> = {};
+  private free: Thing[] = [];
   private streaks: { thing: Thing; s: number; x: number }[] = [];
   private time = 0;
   private cam: { x: number; turn: number; y: number } | null = null;
 
-  constructor(private ctx: Ctx, private t: Stream, mood: number, private race: Race) {
+  constructor(private ctx: Ctx, private t: Stream, mood: number, private race: Race, private fire: Fx) {
     const s = (this.stage = stage3d(ctx, { ...MOODS[mood], light: LIGHT }));
     makeModels(s);
     // Lengths of ten metres, cut where the stream falls.
@@ -79,7 +82,7 @@ export class Water {
       const h = this.hulls[i], s = Math.min(b.s, limit), m = markAt(t, s);
       if (h.y === 0) h.y = m.y;
       // A boat drops over the edge of a fall in an arc.
-      if (h.y > m.y + 0.02) { h.hop += 16 * dt; h.y = Math.max(m.y, h.y - h.hop * dt); } else { if (h.hop > 2) this.splash(b.s, b.x, 8, 0.7); h.hop = 0; h.y = m.y; }
+      if (h.y > m.y + 0.02) { h.hop += 16 * dt; h.y = Math.max(m.y, h.y - h.hop * dt); } else { if (h.hop > 2) this.show(splash(i === eye ? 1.2 : 0.6), i, 0.1); h.hop = 0; h.y = m.y; }
       h.dip += (b.wet * 0.2 - h.dip) * Math.min(1, dt * 3);
       h.tilt += (b.vx * 5 - h.tilt) * Math.min(1, dt * 8);
       const rough = b.on === 'white' ? 3 : 1;
@@ -92,9 +95,9 @@ export class Water {
       h.foam -= dt * b.v;
       if (h.foam < 0 && Math.abs(b.s - me.s) < 45) {
         h.foam = 1.1;
-        this.bit('foam', b.s - 0.9, b.x + random.range(-0.25, 0.25), 0.03, 0.9, b.wake || b.on === 'white' ? 1.4 : 1);
-        if (b.on === 'white') this.splash(b.s + 0.6, b.x, 2, 0.4);
-        if (b.on === 'sun' && b.wet > 0.05) this.bit('steam', b.s, b.x + random.range(-0.3, 0.3), 0.7, 0.8, 1.2, 1.8);
+        this.foam(b.s - 0.9, b.x + random.range(-0.25, 0.25), b.wake || b.on === 'white' ? 1.4 : 1);
+        if (b.on === 'white') this.show(SPRAY, i, 0.2, { scale: i === eye ? 1 : 0.6 });
+        if (b.on === 'sun' && b.wet > 0.05) this.show(STEAM, i, 0.6, { scale: i === eye ? 1 : 0.6 });
       }
     });
     const mine = this.hulls[eye].joint;
@@ -115,13 +118,10 @@ export class Water {
     }
     this.bits = this.bits.filter((b) => {
       b.life -= dt;
-      if (b.model === 'drop') b.vy -= 13 * dt;
-      b.x += b.vx * dt; b.y += b.vy * dt; b.z += b.vz * dt;
-      b.thing.x = b.x; b.thing.y = b.y; b.thing.z = b.z;
       const f = b.life / b.long;
-      if (b.model !== 'drop') b.thing.scale(b.grow * (b.model === 'foam' ? (1.6 - f) * Math.min(1, f * 2.5) : Math.sin(f * Math.PI)) + 0.01);
+      b.thing.scale(b.grow * (1.6 - f) * Math.min(1, f * 2.5) + 0.01);
       if (b.life > 0) return true;
-      b.thing.visible = false; (this.free[b.model] ??= []).push(b.thing);
+      b.thing.visible = false; this.free.push(b.thing);
       return false;
     });
 
@@ -135,17 +135,16 @@ export class Water {
     this.stage.view.look({ x: px - sin * back, y: c.y + up, z: pz - cos * back }, { x: px + sin * to, y: c.y + 0.6 - wide * 1.4, z: pz + cos * to });
   }
 
-  private bit(model: string, s: number, x: number, y: number, life: number, grow: number, vy = 0): Bit {
-    const m = markAt(this.t, Math.max(0, s)), thing = this.free[model]?.pop() ?? this.stage.add(model);
-    thing.visible = true; thing.scale(model === 'drop' ? 1 : 0.01);
-    const b: Bit = { thing, model, x: m.x + Math.cos(m.turn) * x, y: m.y + y, z: m.z - Math.sin(m.turn) * x, vx: 0, vy, vz: 0, life, long: life, grow };
-    thing.x = b.x; thing.y = b.y; thing.z = b.z;
-    this.bits.push(b);
-    return b;
+  private foam(s: number, x: number, grow: number): void {
+    const m = markAt(this.t, Math.max(0, s)), thing = this.free.pop() ?? this.stage.add('foam');
+    thing.visible = true; thing.scale(0.01);
+    thing.x = m.x + Math.cos(m.turn) * x; thing.y = m.y + 0.03; thing.z = m.z - Math.sin(m.turn) * x;
+    this.bits.push({ thing, life: 0.9, long: 0.9, grow });
   }
-  splash(s: number, x: number, n: number, wide: number): void {
-    const { random: q } = this.ctx, turn = markAt(this.t, s).turn;
-    for (let i = 0; i < n; i++) { const b = this.bit('drop', s, x + q.range(-0.4, 0.4), 0.2, q.range(0.35, 0.7), 1, q.range(2, 5.5) * Math.max(0.6, wide)), go = q.range(3, 8), a = q.range(-3, 3) * wide; b.vx = Math.sin(turn) * go + Math.cos(turn) * a; b.vz = Math.cos(turn) * go - Math.sin(turn) * a; b.thing.scale(q.range(0.6, 1.5)); }
+  /** Play an effect at a boat, smaller the further away it is. */
+  show(effect: Effect, i: number, up = 0.4, tune: Tune = {}): void {
+    const p = this.screen(i, up), far = Math.max(0, this.race.boats[i].s - this.race.boats[0].s);
+    if (p && far < 40) this.fire.burst(effect, p.x, p.y, { ...tune, scale: (tune.scale ?? 1) * Math.min(1, 9 / (8 + far)) });
   }
   /** Where a boat is on the screen. */
   screen(i: number, up = 1): { x: number; y: number } | null { const j = this.hulls[i].joint; return this.stage.toScreen(j.x, j.y + up, j.z); }

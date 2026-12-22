@@ -6,9 +6,11 @@
 // words. check-streams.mjs races every stream by itself.
 import { defineGame, type Ctx } from '../../../engine/api/core';
 import { H, PAL, W } from './look';
-import { Panel } from './panel';
+import { PETALS } from './effects';
+import { Panel, dress } from './panel';
 import { Play, clock, loadSaved } from './play';
 import { Pilot, Race } from './rules';
+import { FONTS, IMAGES } from './skin';
 import { STREAMS, build, rivals } from './streams';
 import { TEXT, langOf } from './text';
 import { Water } from './water';
@@ -34,7 +36,7 @@ function menuStep(ctx: Ctx, dt: number): void {
 
 export default defineGame({
   screen: { width: W, height: H, orientation: 'portrait' },
-  assets: { sounds: Object.fromEntries(sfx.map((n) => [n, `sfx/${n}.wav`])), music: { stream: 'sfx/stream.wav' } },
+  assets: { images: IMAGES, fonts: FONTS, sounds: Object.fromEntries(sfx.map((n) => [n, `sfx/${n}.wav`])), music: { stream: 'sfx/stream.wav' } },
   actions: {
     left: { kind: 'button', label: '←', keys: ['ArrowLeft', 'KeyA'] }, right: { kind: 'button', label: '→', keys: ['ArrowRight', 'KeyD'] },
     up: { kind: 'button', label: '↑', keys: ['ArrowUp'] }, down: { kind: 'button', label: '↓', keys: ['ArrowDown'] },
@@ -45,14 +47,14 @@ export default defineGame({
     title: {
       controls: 'none',
       enter(ctx: Ctx) {
-        const lang = langOf(ctx), w = TEXT[lang], size = lang === 'zh' ? 104 : lang === 'ja' ? 78 : 84, { random } = ctx, race = new Race(build(1));
+        const lang = langOf(ctx), w = TEXT[lang], size = lang === 'zh' ? 124 : lang === 'ja' ? 76 : 74, { random } = ctx, race = new Race(build(1)), fire = dress(ctx);
         ctx.audio.music('stream', { volume: 0.4 });
-        show = { race, water: new Water(ctx, race.stream, 0, race), pilots: [{ ...rivals(1)[0], slip: 99 }, ...rivals(0.6)].map((n) => new Pilot(n, () => random.next())) };
+        show = { race, water: new Water(ctx, race.stream, 0, race, fire), pilots: [{ ...rivals(1)[0], slip: 99 }, ...rivals(0.6)].map((n) => new Pilot(n, () => random.next())) };
         const m = (menu = new Panel(ctx));
-        m.text(4, 336, w.title, size, PAL.ink); m.text(0, 340, w.title, size);
-        m.plate(0, 252, 440, 46, PAL.bar, 20); m.text(0, 252, w.subtitle, 24, PAL.gold);
-        m.button(0, -322, 330, 74, PAL.main, () => { ctx.audio.play('tap'); ctx.goto('map'); }, w.start, 34);
-        m.button(0, -408, 330, 66, PAL.side, () => { ctx.audio.play('tap'); ctx.platform.rank.show(); }, w.rank);
+        m.title(0, 342, w.title, size, { outline: { color: PAL.ink, width: 9 }, spacing: lang === 'zh' ? 4 : 0 });
+        m.board(0, 246, 400, 52, 'plaque'); m.text(0, 247, w.subtitle, 25, PAL.gold);
+        m.button(0, -322, 340, 80, 'main', () => { ctx.audio.play('tap'); ctx.goto('map'); }, w.start, 36);
+        m.button(0, -408, 340, 74, 'side', () => { ctx.audio.play('tap'); ctx.platform.rank.show(); }, w.rank);
       },
       update: menuStep,
       leave() { show = null; menu = null; },
@@ -60,24 +62,27 @@ export default defineGame({
     map: {
       controls: 'none',
       enter(ctx: Ctx) {
-        const w = TEXT[langOf(ctx)], { stars, best } = loadSaved(ctx), colors = ['#3f9fd0', '#3fa06a', '#c9704f', '#4d5aa8'];
+        const w = TEXT[langOf(ctx)], { stars, best } = loadSaved(ctx), fire = dress(ctx, 20);
         ctx.audio.music('stream', { volume: 0.4 });
-        ctx.world.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: W * 4, height: H * 1.5, color: '#8fcf74' }, layer: -5 });
-        // The stream winds past all the plates.
-        for (let i = 0; i < 90; i++) ctx.world.spawn({ x: Math.sin(i * 0.105) * 165, y: 360 - i * 8.6, shape: { kind: 'circle', radius: 44, color: '#5bbde6' }, layer: -4 });
+        ctx.world.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: W * 4, height: H * 1.5, color: '#86b865' }, layer: -6 });
+        ctx.world.spawn({ x: 0, y: 0, image: 'map-bg', size: { width: W, height: H }, layer: -5 });
+        fire.emitter(PETALS, { x: 60, y: H / 2, rate: 1.6 });
         const m = (menu = new Panel(ctx));
-        m.plate(40, H / 2 - 62, 396, 72, PAL.bar, 22); m.text(40, H / 2 - 62, w.map, 30);
-        m.button(-W / 2 + 60, H / 2 - 62, 84, 72, PAL.side, () => { ctx.audio.play('tap'); ctx.goto('title'); }, '←', 34);
+        m.board(42, H / 2 - 62, 396, 74, 'plaque'); m.title(42, H / 2 - 61, w.map, 34);
+        m.button(-W / 2 + 60, H / 2 - 62, 88, 74, 'side', () => { ctx.audio.play('tap'); ctx.goto('title'); }, '←', 34);
         STREAMS.forEach((_, i) => {
           const x = i % 2 ? 128 : -128, y = 280 - Math.floor(i / 2) * 186, open = i === 0 || !!stars[i - 1];
-          m.button(x, y, 232, 162, open ? colors[Math.floor(i / 2)] : '#8aa3ab', () => { ctx.audio.play('tap'); ctx.goto('play', { level: i }); }).on = open;
-          m.text(x, y + 38, String(i + 1), 52, open ? PAL.paper : '#b9cbd1');
-          if (!open) return;
-          m.text(x, y - 12, best[i] ? clock(best[i]) : '–', 22, PAL.paper);
-          for (let k = 0; k < 3; k++) m.star(x + (k - 1) * 46, y - 52, 14, (stars[i] ?? 0) > k);
+          const b = m.button(x, y, 236, 168, 'tile', () => { ctx.audio.play('tap'); ctx.goto('play', { level: i }); }), flat = { shadow: undefined };
+          b.on = open;
+          b.parts.push(m.text(x, y + 34, String(i + 1), 54, open ? PAL.main : '#8fa9ad', 'center', undefined, { font: 'number', ...flat }));
+          if (!open) { b.parts[0].alpha = 0.62; return; }
+          m.text(x, y - 12, best[i] ? clock(best[i]) : '–', 23, PAL.side, 'center', undefined, flat);
+          for (let k = 0; k < 3; k++) m.star(x + (k - 1) * 44, y - 46, 16, (stars[i] ?? 0) > k);
         });
-        m.plate(0, -H / 2 + 46, 300, 50, PAL.bar, 20);
-        m.text(0, -H / 2 + 46, `${w.total} ${stars.reduce((a, b) => a + (b ?? 0), 0)} / ${STREAMS.length * 3}`, 24, PAL.gold);
+        // Keys begin at the newest open card; the first button is the way back.
+        m.first = m.buttons.filter((b) => b.on).length - 1;
+        m.board(0, -H / 2 + 46, 300, 56, 'plaque');
+        m.text(0, -H / 2 + 46, `${w.total} ${stars.reduce((a, b) => a + (b ?? 0), 0)} / ${STREAMS.length * 3}`, 25, PAL.gold);
       },
       update: menuStep,
       leave() { menu = null; },

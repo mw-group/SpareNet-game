@@ -5,7 +5,7 @@ import { FALL, markAt, type Stream } from './rules';
 
 export const W = 540;
 export const H = 960;
-export const PAL = { ink: '#173a4a', paper: '#ffffff', gold: '#ffd257', dim: '#bfe0e6', main: '#ef5b45', side: '#2b6f86', bar: '#173a4ad9', wet: '#5ac3f0' };
+export const PAL = { ink: '#173a4a', paper: '#ffffff', gold: '#ffd257', dim: '#bfe0e6', main: '#ef5b45', mainInk: '#7c1f14', side: '#2b6f86', bar: '#173a4ad9', wet: '#5ac3f0' };
 /** Flag and mark of the four: ladybird (the player), snail, bee, caterpillar. */
 export const TEAM = ['#ee4035', '#3f7fe0', '#f5b301', '#3fae5a'];
 
@@ -73,8 +73,8 @@ export function spotModel(stage: Stage3D, name: string, t: Stream, k: number): v
     list.push(strip(t, p.s, end, at(-p.hw), at(p.hw), 0.03, '#ffe98a', true), strip(t, p.s + 0.6, end - 0.6, at(-p.hw + 0.5), at(p.hw - 0.5), 0.05, '#fff6c4', true));
     stage.model(name, list);
     const rays: Part[] = [];
-    for (let i = 0; i < 3; i++) { const [x, z] = place(p.s + 2.5 + i * 4, p.x + (r() - 0.5) * 0.8); rays.push(rod(0.95, 3.6, [x, 1.8, z], '#1a1505', { top: 0.6, sides: 9, bright: true })); }
-    stage.model(name + 'rays', rays, 'glow');
+    for (let i = 0; i < 3; i++) { const [x, z] = place(p.s + 2.5 + i * 4, p.x + (r() - 0.5) * 0.8); rays.push(rod(0.95, 3.6, [x, 1.8, z], '#fff0a81c', { top: 0.6, sides: 14, bright: true })); }
+    stage.model(name + 'rays', rays, 'clear');
     return;
   }
   list.push(strip(t, p.s, end, at(-p.hw), at(p.hw), 0.02, '#a5dff5', true));
@@ -134,9 +134,7 @@ export function makeModels(s: Stage3D): void {
   s.model('padFlower', [...[0, 1, 2, 3, 4, 5].map((i) => ball(0.26, [Math.cos(i * 1.047) * 0.24, 0.24, Math.sin(i * 1.047) * 0.24], '#ffb3d4', { scale: [0.8, 1.1, 0.8], detail: 5 })), ball(0.16, [0, 0.36, 0], '#ffe07a', { bright: true })]);
   s.model('duck', [ball(0.72, [0, 0.35, 0], '#ffd84a', { scale: [0.85, 0.7, 1.15], detail: 9 }), ball(0.42, [0, 1.05, 0.5], '#ffd84a', { detail: 9 }), box([0.3, 0.12, 0.34], [0, 1, 0.95], '#ff8a2b', { bevel: 0.04 }), ball(0.07, [-0.2, 1.15, 0.83], '#22222e', { detail: 5 }), ball(0.07, [0.2, 1.15, 0.83], '#22222e', { detail: 5 }), ...[-1, 1].map((d) => ball(0.4, [d * 0.52, 0.42, -0.1], '#f5c22f', { scale: [0.35, 0.6, 1.2], detail: 6 })), rod(0.95, 0.02, [0, 0.02, 0], '#d8f3fc', { sides: 16, bright: true })]);
   s.model('streak', [box([0.07, 0.01, 1.1], [0, 0, 0], '#e2f7ff', { bright: true })]);
-  s.model('foam', [rod(0.3, 0.01, [0, 0, 0], '#ffffff', { sides: 9, bright: true })]);
-  s.model('drop', [ball(0.1, [0, 0, 0], '#dff5ff', { detail: 4, bright: true })]);
-  s.model('steam', [ball(0.22, [0, 0, 0], '#ffffff66', { detail: 5, bright: true })], 'clear');
+  s.model('foam', [rod(0.3, 0.01, [0, 0, 0], '#ffffff66', { sides: 14, bright: true }), rod(0.2, 0.012, [0.05, 0.004, 0.04], '#ffffff55', { sides: 12, bright: true })], 'clear');
   const flags: Part[] = [];
   for (let i = 0; i < 15; i++) { const x = (i - 7) * 0.86, y = 4.1 - Math.cos(((i - 7) / 7) * 1.4) * 0.8; flags.push({ kind: 'plate', points: [[-0.36, 0.35], [0.36, 0.35], [0, -0.4]], depth: 0.05, at: [x, y, 0], color: ['#ee4035', '#ffffff', '#3f7fe0', '#ffd257', '#3fae5a'][i % 5], bright: true }); }
   s.model('goal', [...[-1, 1].map((d) => rod(0.16, 5, [d * 6.3, 2.3, 0], '#a8794c', { sides: 7 })), box([12.6, 0.06, 0.06], [0, 4.3, 0], '#ffffff'), ...flags, ...Array.from({ length: 12 }, (_, i) => box([0.86, 0.02, 0.45], [(i - 5.5) * 0.86, 0.04, i % 2 ? 0.23 : -0.23], '#ffffff', { bright: true })), ...Array.from({ length: 12 }, (_, i) => box([0.86, 0.02, 0.45], [(i - 5.5) * 0.86, 0.04, i % 2 ? -0.23 : 0.23], '#173a4a', { bright: true }))]);

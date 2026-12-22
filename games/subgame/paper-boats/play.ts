@@ -1,7 +1,10 @@
 // One race: the finger steers, pilots steer the others, the water shows what the rules did.
 import type { Actor, Ctx } from '../../../engine/api/core';
+import type { Fx } from '../../../engine/api/fx';
+import type { Bar } from '../../../engine/api/skin';
+import { FINISH, LIFT, STAR, splash } from './effects';
 import { H, PAL, TEAM, W } from './look';
-import { Panel } from './panel';
+import { Panel, dress } from './panel';
 import { Pilot, Race, type News } from './rules';
 import { STREAMS, build, rivals, starsFor } from './streams';
 import { TEXT, langOf, type Words } from './text';
@@ -22,7 +25,9 @@ export class Play {
   private bar: Panel;
   private place: Actor;
   private dots: Actor[] = [];
-  private gauge: Actor;
+  private fire: Fx;
+  private gauge: Bar;
+  private soaked = -1;
   private drop: Actor;
   private big: Actor;
   private note: Actor;
@@ -48,27 +53,27 @@ export class Play {
     this.race = new Race(stream);
     this.race.boats[0].wax = wax;
     this.pilots = rivals(STREAMS[level].skill).map((n) => new Pilot(n, () => random.next()));
-    this.water = new Water(ctx, stream, Math.floor(level / 2), this.race);
+    this.fire = dress(ctx);
+    this.water = new Water(ctx, stream, Math.floor(level / 2), this.race, this.fire);
     this.want = this.race.boats[0].x;
     this.hints = [...(wax ? [w.waxed] : []), ...(w.hints[level + 1] ?? [])];
     ctx.audio.music('stream', { volume: 0.42 });
     ctx.platform.event('level_start', { level: level + 1 });
 
     const b = (this.bar = new Panel(ctx, 38, 0)), top = H / 2 - 48;
-    b.plate(-50, top, 400, 68, PAL.bar, 22);
-    b.dot(-210, top, 25, PAL.side, 1); b.text(-210, top, String(level + 1), 26);
-    this.place = b.text(-100, top, w.place[3], 28);
+    b.board(-50, top, 404, 72, 'plaque');
+    b.dot(-212, top, 23, PAL.main, 1); b.text(-212, top, String(level + 1), 27, PAL.paper, 'center', undefined, { font: 'number' });
+    this.place = b.text(-108, top + 1, w.place[3], w.place[3].length > 4 ? 23 : 32, PAL.paper, 'center', undefined, { font: 'title', gradient: ['#ffffff', '#ffe2a0'] });
     // The gauge: how wet the paper is.
-    b.plate(76, top, 126, 20, '#0d2733', 10, 2);
-    this.gauge = b.plate(76, top, 122, 16, PAL.wet, 8, 3);
-    this.drop = b.dot(-8, top - 4, 11, PAL.wet, 4); b.plate(-8, top + 6, 12, 12, PAL.wet, 2, 4).angle = 45;
-    b.button(W / 2 - 50, top, 80, 68, PAL.bar, () => this.pause());
-    for (const d of [-9, 9]) b.plate(W / 2 - 50 + d, top, 8, 26, PAL.paper, 3, 5);
-    b.plate(TRACK.x, TRACK.y, TRACK.w + 40, 26, PAL.bar, 13); b.plate(TRACK.x, TRACK.y, TRACK.w, 5, '#6fa3b3', 2, 1);
+    this.gauge = b.gauge(70, top, 128, PAL.wet);
+    this.drop = b.picture(-16, top, 'ic-drop', 38);
+    b.button(W / 2 - 50, top, 78, 72, 'plaque', () => this.pause());
+    for (const d of [-9, 9]) b.plate(W / 2 - 50 + d, top, 8, 26, '#ffe9b8', 3, 5);
+    b.board(TRACK.x, TRACK.y, TRACK.w + 56, 26, 'frame');
     [3, 2, 1, 0].forEach((i) => { this.dots[i] = b.dot(0, TRACK.y, i ? 8 : 11, TEAM[i], i ? 3 : 5); });
     this.dots.push(b.dot(0, TRACK.y, 13, PAL.paper, 4));
-    this.big = b.text(0, 150, ' ', 110);
-    this.plate = b.plate(0, H / 2 - 156, 516, 52, PAL.bar, 18);
+    this.big = b.title(0, 150, ' ', 120, { outline: { color: PAL.ink, width: 9 } });
+    this.plate = b.board(0, H / 2 - 156, 516, 56, 'plaque');
     this.note = b.text(0, H / 2 - 156, ' ', 24, PAL.gold);
     this.say(this.hints.shift() ?? '', 4.5);
     this.show();
@@ -76,8 +81,9 @@ export class Play {
 
   private say(text: string, seconds: number): void {
     this.noteLeft = text ? seconds : 0;
-    this.plate.visible = this.note.visible = !!text;
-    if (text) this.note.setText(text);
+    this.plate.visible = !!text;
+    this.note = this.bar.swap(this.note, 0, H / 2 - 155, text || ' ', 24, PAL.gold, 470);
+    this.note.visible = !!text;
   }
   private tap(): void { this.ctx.audio.play('tap', { volume: 0.7 }); }
 
@@ -130,27 +136,27 @@ export class Play {
     if (far > 40) return;
     const loud = mine ? 0.8 : Math.max(0.05, 0.3 - far * 0.01);
     if (n.what === 'bump' || n.what === 'bank') {
-      audio.play('bump', { volume: loud }); this.water.splash(b.s, b.x, mine ? 14 : 8, 1);
-      if (mine) this.water.stage.view.shake(0.07, 0.2);
+      audio.play('bump', { volume: loud }); this.water.show(splash(mine ? 1 : 0.6), n.boat, 0.2);
       const duck = this.race.stream.bars.some((o) => o.kind === 'duck' && Math.abs(o.s - b.s) < 2.5);
       if (duck) audio.play('quack', { volume: loud });
-    } else if (n.what === 'splash') { audio.play('splash', { volume: loud }); this.water.splash(b.s, b.x, 14, 1); }
-    else if (n.what === 'glide') audio.play('glide', { volume: loud });
+    } else if (n.what === 'splash') { audio.play('splash', { volume: loud }); this.water.show(splash(1.1), n.boat, 0.1); }
+    else if (n.what === 'glide') { audio.play('glide', { volume: loud }); if (mine) this.water.show(LIFT, 0, 0.5, { scale: 0.7 }); }
     else if (n.what === 'pad') audio.play('pad', { volume: loud });
     else if (n.what === 'knock') audio.play('knock', { volume: loud });
-    else if (mine) { audio.play(this.race.order[0] === 0 ? 'win' : 'end', { volume: 0.85 }); for (const a of this.bar.all) a.visible = false; this.bar.open = false; this.noteLeft = 0; }
+    else if (mine) { this.water.show(FINISH, 0, 1); audio.play(this.race.order[0] === 0 ? 'win' : 'end', { volume: 0.85 }); for (const a of this.bar.all) a.visible = false; this.bar.open = false; this.noteLeft = 0; }
   }
 
   private show(): void {
     const { race, words: w } = this, me = race.boats[0], at = race.order.indexOf(0) + 1, { audio } = this.ctx;
     if (at !== this.shown) {
-      if (this.shown && !me.time && race.time > 1.5) audio.play(at < this.shown ? 'up' : 'down', { volume: 0.4 });
+      if (this.shown && !me.time && race.time > 1.5) { audio.play(at < this.shown ? 'up' : 'down', { volume: 0.4 }); if (at < this.shown) this.water.show(LIFT, 0, 0.6); this.place.scaleX = this.place.scaleY = 1.25; void this.place.tween({ scaleX: 1, scaleY: 1 }, 0.3, 'out'); }
       this.shown = at; this.place.setText(w.place[at - 1]);
     }
-    if (me.wet > 0.3) this.damp = true; else if (this.damp && me.wet < 0.05) { this.damp = false; audio.play('dry', { volume: 0.5 }); }
-    const wide = Math.max(0.02, me.wet);
-    this.gauge.scaleX = wide; this.gauge.x = 76 - 61 + 61 * wide;
-    this.drop.scaleX = this.drop.scaleY = 1 + (me.wet > 0.6 ? Math.sin(race.time * 9) * 0.15 : 0);
+    if (me.wet > 0.3) this.damp = true; else if (this.damp && me.wet < 0.05) { this.damp = false; audio.play('dry', { volume: 0.5 }); this.water.show(LIFT, 0, 0.5); }
+    // The gauge is drawn again only when it has moved by a pixel or so.
+    const wet = Math.round(me.wet * 100);
+    if (wet !== this.soaked) { this.soaked = wet; this.gauge.value = me.wet; }
+    this.drop.scaleX = this.drop.scaleY = 0.85 + me.wet * 0.35;
     race.boats.forEach((b, i) => { this.dots[i].x = TRACK.x - TRACK.w / 2 + Math.min(1, b.s / race.stream.finish) * TRACK.w; });
     this.dots[4].x = this.dots[0].x;
   }
@@ -158,11 +164,12 @@ export class Play {
   pause(): void {
     const { ctx, words: w, level } = this, m = (this.menu = new Panel(ctx));
     this.tap();
-    m.plate(0, 0, W * 3, H * 2, '#173a4ab8', 0);
-    m.text(0, 190, w.pause, 46);
-    m.button(0, 80, 340, 76, PAL.main, () => { this.tap(); m.close(); this.menu = null; this.from = null; }, w.resume, 30);
-    m.button(0, -14, 340, 68, PAL.side, () => { this.tap(); ctx.goto('play', { level }); }, w.retry);
-    m.button(0, -102, 340, 68, PAL.side, () => { this.tap(); ctx.goto('map'); }, w.home);
+    m.plate(0, 0, W * 3, H * 2, '#0c2a38b0', 0);
+    m.board(0, 60, 470, 440);
+    m.title(0, 212, w.pause, 50);
+    m.button(0, 112, 350, 80, 'main', () => { this.tap(); m.close(); this.menu = null; this.from = null; }, w.resume, 30);
+    m.button(0, 20, 350, 74, 'side', () => { this.tap(); ctx.goto('play', { level }); }, w.retry);
+    m.button(0, -68, 350, 74, 'side', () => { this.tap(); ctx.goto('map'); }, w.home);
   }
 
   private list(): void {
@@ -184,25 +191,28 @@ export class Play {
     ctx.platform.event(stars ? 'level_complete' : 'level_fail', { level: level + 1, score: place });
     await ctx.platform.ads.break();
     const m = (this.menu = new Panel(ctx, 50, 0.35)), last = level + 1 >= STREAMS.length, next = !last && (saved.stars[level] ?? 0) > 0, y = 90;
-    m.plate(0, y + 80, 480, 470, PAL.bar, 30);
-    m.text(0, y + 270, last && stars ? w.end : w.place[place - 1], last && stars ? 32 : 44, place === 1 ? PAL.gold : PAL.paper);
-    for (let i = 0; i < 3; i++) m.star(-84 + i * 84, y + 205, i === 1 ? 30 : 24, i < stars);
+    m.board(0, y + 86, 510, 520);
+    m.title(0, y + 282, last && stars ? w.end : w.place[place - 1], last && stars ? 34 : 52);
+    for (let i = 0; i < 3; i++) {
+      const x = -84 + i * 84, a = m.star(x, y + 208, i === 1 ? 31 : 25, false);
+      if (i < stars) ctx.time.after(0.3 + i * 0.28, () => { if (!a.alive) return; a.alpha = 1; a.scaleX = a.scaleY = 1.7; void a.tween({ scaleX: 1, scaleY: 1 }, 0.25, 'out'); this.fire.burst(STAR, x, y + 208, { layer: 58 }); });
+    }
     // Those who are still on the way get their time, and perhaps another place, when they arrive.
-    m.plate(0, y + 140 - (place - 1) * 44, 440, 42, PAL.side, 12, 1);
-    for (let k = 0; k < 4; k++) m.text(-200, y + 140 - k * 44, String(k + 1), 24, PAL.dim, 'left');
+    m.plate(0, y + 140 - (place - 1) * 44, 420, 42, '#ffffff26', 12, 1);
+    for (let k = 0; k < 4; k++) m.text(-192, y + 140 - k * 44, String(k + 1), 24, PAL.dim, 'left');
     this.rows = race.boats.map((_, i) => ({ all: [m.dot(-160, 0, 10, TEAM[i], 4), m.text(-136, 0, w.crew[i], 24, PAL.paper, 'left')], time: m.text(150, 0, w.racing, 24) }));
     this.top = y + 140;
     this.list();
     m.text(0, y - 58, better && before ? w.newBest : before ? `${w.record} ${clock(before)}` : '', 22, PAL.gold);
     m.text(0, y - 110, stars || next ? '' : w.again, 22, PAL.gold);
-    if (next) m.button(0, -226, 360, 76, PAL.main, () => { this.tap(); ctx.goto('play', { level: level + 1 }); }, w.next, 30);
-    else if (place > 1 && ctx.platform.ads.rewardReady) m.button(0, -226, 420, 72, '#c98a1c', async () => {
+    if (next) m.button(0, -236, 360, 80, 'main', () => { this.tap(); ctx.goto('play', { level: level + 1 }); }, w.next, 30);
+    else if (place > 1 && ctx.platform.ads.rewardReady) m.button(0, -236, 440, 80, 'main', async () => {
       m.open = false;
       const seen = await ctx.platform.ads.reward();
       m.open = true;
       if (seen) ctx.goto('play', { level, wax: true });
     }, w.wax, 24);
-    m.button(-94, -318, 172, 66, next ? PAL.side : PAL.main, () => { this.tap(); ctx.goto('play', { level }); }, w.retry, 23);
-    m.button(94, -318, 172, 66, PAL.side, () => { this.tap(); ctx.goto('map'); }, w.home, 23);
+    m.button(-98, -326, 184, 74, next ? 'side' : 'main', () => { this.tap(); ctx.goto('play', { level }); }, w.retry, 23);
+    m.button(98, -326, 184, 74, 'side', () => { this.tap(); ctx.goto('map'); }, w.home, 23);
   }
 }
