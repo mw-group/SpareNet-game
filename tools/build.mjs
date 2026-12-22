@@ -62,10 +62,28 @@ if (!existsSync(join(project, 'package.json'))) {
   cocos(['create', '--project', project, '--type', '2d'], 'create');
 }
 
+// The files of the game. Collected first, because what the game imports decides what is built in.
+const gameDir = dirname(gameFile);
+const sources = new Map(); // path relative to the game folder → absolute path
+if (isMain) {
+  const walk = (dir, rel) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      if (entry.name.startsWith('.') || (rel === '' && entry.name === 'assets')) continue;
+      const path = rel ? rel + '/' + entry.name : entry.name;
+      if (entry.isDirectory()) walk(join(dir, entry.name), path);
+      else if (entry.name.endsWith('.ts') && !entry.name.endsWith('.d.ts') && !entry.name.endsWith('.test.ts')) sources.set(path, join(dir, entry.name));
+    }
+  };
+  walk(gameDir, '');
+} else sources.set('main.ts', gameFile);
+// The 3D stage needs the 3D part of the base engine, so it is only built in for games that ask for it.
+const uses3d = [...sources.values()].some((file) => /engine\/api\/stage3d['"]/.test(readFileSync(file, 'utf8')));
+
 // Only the parts of the base engine the middle engine uses go into a game. With everything on
 // (3D, physics, spine, video, ...) a game is about 29 MB; with this list about 12 MB.
 // The first build after this list changes recompiles the engine and takes about a minute longer.
-const MODULES = ['base', 'gfx-webgl', '2d', 'ui', 'graphics', 'audio'];
+// With the 3D stage a game is about 1 MB bigger.
+const MODULES = ['base', 'gfx-webgl', '2d', ...(uses3d ? ['3d'] : []), 'ui', 'graphics', 'audio'];
 const settingsFile = join(project, 'settings', 'cocos.config.json');
 // A new project has no settings file yet. Without the version the tool takes ours for an old one and resets it.
 const settings = existsSync(settingsFile) ? JSON.parse(readFileSync(settingsFile, 'utf8')) : { version: '1.0.0' };
@@ -88,24 +106,14 @@ for (const dir of ['engine', 'game']) {
 }
 cpSync(join(root, 'engine', 'api'), join(assets, 'engine', 'api'), { recursive: true });
 cpSync(join(root, 'engine', 'cocos'), join(assets, 'engine', 'cocos'), { recursive: true });
+// Modules that need more of the base engine than the list above: left out of games that do not use them,
+// because Cocos compiles every script of a project, imported or not.
+if (!uses3d) for (const f of ['stage3d.ts', 'stage3d.ts.meta']) rmSync(join(assets, 'engine', 'cocos', f), { force: true });
+writeFileSync(join(assets, 'engine', 'cocos', 'extras.ts'), uses3d ? "import './stage3d';\n" : 'export {};\n');
 
 // The game's own code. A game in a folder may split itself into several files: main.ts may import
 // other .ts files of its folder ("./levels", "./enemies/boss"). Nothing else can be imported:
 // only the engine's api, never the base engine or a package.
-const gameDir = dirname(gameFile);
-const sources = new Map(); // path relative to the game folder → absolute path
-if (isMain) {
-  const walk = (dir, rel) => {
-    for (const entry of readdirSync(dir, { withFileTypes: true })) {
-      if (entry.name.startsWith('.') || (rel === '' && entry.name === 'assets')) continue;
-      const path = rel ? rel + '/' + entry.name : entry.name;
-      if (entry.isDirectory()) walk(join(dir, entry.name), path);
-      else if (entry.name.endsWith('.ts') && !entry.name.endsWith('.d.ts') && !entry.name.endsWith('.test.ts')) sources.set(path, join(dir, entry.name));
-    }
-  };
-  walk(gameDir, '');
-} else sources.set('main.ts', gameFile);
-
 const target = join(assets, 'game');
 for (const [rel, file] of sources) {
   const depth = rel.split('/').length;
