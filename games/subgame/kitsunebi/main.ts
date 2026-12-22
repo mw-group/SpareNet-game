@@ -1105,6 +1105,15 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   let awnings = 0;
   let maskIndex = 0;
 
+  /** Hints stand still on the screen, so they can always be read whole; only the nearest one shows. */
+  const signs: { x: number; parts: Actor[]; k: number }[] = [];
+  const showSigns = (dt: number): void => {
+    const near = signs.reduce<(typeof signs)[number] | null>((best, s) => (Math.abs(s.x - body.x) < 270 && (!best || Math.abs(s.x - body.x) < Math.abs(best.x - body.x)) ? s : best), null);
+    for (const s of signs) {
+      s.k = clamp(s.k + (s === near ? dt : -dt) * 4, 0, 1);
+      for (const a of s.parts) { a.visible = s.k > 0; a.alpha = s.k; a.x = ctx.camera.x; a.y = ctx.camera.y + 172 + (1 - s.k) * 14; }
+    }
+  };
   /** One builder per thing kind; `behind` marks things the player already passed before a continue. */
   const build: Record<string, (x: number, y: number, k: Thing, behind: boolean) => void> = {
     '*': (x, y, _k, behind) => {
@@ -1207,12 +1216,9 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       for (const a of light) a.visible = lit;
       lamps.push({ x, y, lit, light });
     },
-    h: (x, y, k) => {
-      const text = HINTS[k.extra][lang];
-      // Rough width from the character count; wide characters take a full em.
-      const w = text.length * (lang === 'en' ? 10.5 : 20) + 44;
-      still(x, y, 1.5, rect(w, 46, PAL.panel, 14));
-      scenery.push({ a: label(ctx, x, y, text, 20, PAL.text, 1.6), x, r: w / 2, on: true });
+    h: (x, _y, k) => {
+      const text = HINTS[k.extra][lang], w = text.length * (lang === 'en' ? 10 : 20) + 44;
+      signs.push({ x, k: 0, parts: [put(ctx, 0, 0, 38, rect(w, 44, PAL.panel, 14)), label(ctx, 0, 0, text, 20, PAL.text, 38.1)] });
     },
     t: (x, y) => {
       if (IMAGES.pine) { stillPicture('pine', x, y, -5); return; }
@@ -1835,6 +1841,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       fox.setAlpha(mode === 'fallen' ? 0 : invuln > 0 && Math.floor(invuln * 16) % 2 ? 0.35 : 1);
       sparks.step(dt);
       moveCamera(dt);
+      showSigns(dt);
       drawHud(dt);
       cull();
       sky(dt);

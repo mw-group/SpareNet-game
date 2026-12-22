@@ -2,6 +2,26 @@
 
 现在的画面全部用形状画，图片到位后逐项替换。换图方法：图片放进 `assets/`，再把文件名（不带 .png）加进 `main.ts` 的 `READY`，没加的继续用形状。文件放在 `assets/`，表里是显示尺寸；文件可以更大（普通图片任意倍数，精灵表固定 2 倍，见 `main.ts` 的 `SIZE` 和 `SHEET_SCALE`）。
 
+## 这个游戏该有的样子（打磨时按这一页检查）
+
+**一句话**：夏夜庙会，所有东西都像拿在手里的庙会物件：漆器、和纸、麻绳、旧木头、灯笼光。
+
+- **材质**：按钮是朱漆或靛蓝漆的漆块，金边，有厚度；面板是黑漆木框夹深蓝和纸；提示牌是挂麻绳的旧木板；计数牌是两头圆的黑漆小牌。没有纯色圆角方块。
+- **颜色**：夜靛 `#1d1840`、朱红 `#d9343f`、灯火 `#ffb84d`、金 `#e8bf6a`、狐火青 `#6fe7ff`。绿色只属于草和萤火，青色只属于狐火，玩家一眼能认出来。
+- **字**：标题像毛笔写在灯笼上的字，圆头、有粗细变化，奶白字、深色描边、下面压一层朱红影；按钮和数字用同一种圆润手写感的粗体；长句子用清楚的正文字。
+- **光**：灯笼光是一整片柔和的光，没有一圈一圈的边，随灯火变小，只缓慢呼吸。
+
+| 时刻 | 感觉 | 画面 |
+| --- | --- | --- |
+| 狐火跳 | 轻、冷、往上提 | 脚下一圈青色光环张开，五六片火苗向下散开再往上飘，身后拖一条渐细的青色尾迹 |
+| 落地 | 软 | 两侧贴地的一小撮尘土和两三根草叶，落得越高越多 |
+| 踩妖怪 | 脆、有弹性 | 一次白光、几道向外的光丝，妖怪化成一团紫烟和纸片 |
+| 点亮石灯笼 | 暖、慢慢铺开 | 光从灯窗涨满，火星往上飘两秒，地面也亮一下 |
+| 吃到萤火虫 | 小而清楚 | 一点黄绿光飞进灯笼，灯笼亮一下 |
+| 拿到面具 | 珍贵 | 金色光环加慢慢落下的金粉 |
+| 受伤 | 看得懂、不吓人 | 灯火抖出几点火星，屏幕轻轻一震 |
+| 到达鸟居 | 盛大 | 大灯笼亮起、光浪扫过画面，花瓣雨和远处的烟花 |
+
 ## 共同画风（每条提示词前面都加上）
 
 > Flat vector game art, soft rounded shapes, no outlines, gentle two-tone shading, warm lantern light against a deep indigo summer night, Japanese village festival mood, side view, clean silhouette readable at small size, original character design, no text, no letters, no watermark.
@@ -50,7 +70,15 @@
 | `hills.png` | 1890×320 | 透明 | A long row of rounded dark blue hills, left and right edges match so it repeats |
 | `town.png` | 2160×360 | 透明 | Silhouettes of old Japanese town roofs with a few small warm windows, edges match so it repeats |
 
-地面、草边和布棚平台长度不固定，继续用形状画。
+## 第四批：打磨用的地面、界面和特效图
+
+清单和提示词在 `../art-tool/manifests/kitsunebi.json`，从 `ground` 起。
+
+- 地面 `ground`：左右相接的长条，草边和泥土画在一起，按 48 像素一格取用，底部渐变到 `#1f1734`，再往下由代码接同一种颜色。
+- 布棚 `awning_*`、木牌 `sign`、界面 `ui_*`：四边贴满，中间留空，可以拉长。
+- 鸟居 `torii_on` 和 `torii` 同一位置，点亮时换图。
+- 前景 `reeds`，草丛 `tuft`、绣球 `hydrangea`、石头 `rocks` 只做装饰。
+- 特效 `fx_flame`、`fx_petal`；光、烟、火星用引擎自带的。
 
 ## 封面
 
