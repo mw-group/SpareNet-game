@@ -12,7 +12,7 @@ import { Reject, bounds, fit } from '../fit.mjs';
 import { blank, readPng, resample, writePng } from '../png.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const lists = ['hyakki', 'kitsunebi', 'midnight-yatai'];
+const lists = ['hyakki', 'kitsunebi', 'midnight-yatai', 'magpie-bridge', 'tidelight'];
 const read = (game) => JSON.parse(readFileSync(join(here, '..', 'manifests', game + '.json'), 'utf8')).items;
 
 function scratch(t) {
@@ -64,6 +64,7 @@ test('the lists are complete and every reference is drawn earlier', () => {
       assert.ok(it.sheet || it.size?.length === 2, it.name);
       for (const need of [it.ref, it.twin, it.rotate]) if (need) assert.ok(names.indexOf(need) >= 0 && names.indexOf(need) < i, `${game}/${it.name} needs ${need}`);
       if (it.twin) assert.equal(it.twin, it.ref);
+      if (it.ref) assert.ok(['same', 'cast', 'part'].includes(it.refUse), it.name);
     });
   }
 });
@@ -71,8 +72,8 @@ test('the lists are complete and every reference is drawn earlier', () => {
 test('the default run draws one picture, keeps keys away, and a second run draws nothing', opts, async (t) => {
   const s = scratch(t), a = await s.run([]);
   assert.equal(a.code, 0, a.text);
-  assert.match(a.text, /完成，\d+ 秒，64×80/);
-  assert.deepEqual([s.pic('hyakki', 'assets/img/hero.png').w, s.pic('hyakki', 'assets/img/hero.png').h], [64, 80]);
+  assert.match(a.text, /完成，\d+ 秒\n[\s\S]*成品 192×240，游戏里显示 64×80/);
+  assert.deepEqual([s.pic('hyakki', 'assets/img/hero.png').w, s.pic('hyakki', 'assets/img/hero.png').h], [192, 240]);
   const [call] = s.calls();
   assert.equal(s.calls().length, 1);
   assert.deepEqual(call.env.filter((k) => /KEY|OPENAI/.test(k)), []);
@@ -88,7 +89,9 @@ for (const game of lists) test(`all of ${game}: exact sizes, alpha where wanted,
   assert.equal(s.calls().length, items.filter((i) => !i.rotate).length);
   for (const it of items) {
     const p = s.pic(game, it.file), want = it.sheet ? [it.sheet.cell[0] * it.sheet.cols, it.sheet.cell[1] * it.sheet.rows] : it.size;
-    assert.deepEqual([p.w, p.h], want, it.name);
+    const k = p.w / want[0], most = it.sheet || it.tile || it.transparent === false ? 2 : 3;
+    assert.ok(k >= 1 && k <= most && Math.abs(p.h - want[1] * k) <= 1 + k, `${it.name}: ${p.w}×${p.h}`);
+    if (it.sheet) assert.equal(k, 2, it.name);
     let clear = 0;
     for (let i = 3; i < p.data.length; i += 4) if (p.data[i] < 8) clear++;
     assert.equal(clear > 0, it.transparent !== false, it.name);

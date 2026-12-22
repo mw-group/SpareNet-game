@@ -1,5 +1,5 @@
 {
-  "style": "Flat, rounded, hand-painted mobile game icon. Soft warm light from the upper left, thick simple shapes, clean edges, no outline, no text, no logo, no border, no shadow on the ground. Cosy Japanese late-night food stall mood. Original design, not resembling any existing character or brand.",
+  "style": "Flat, rounded, hand-painted mobile game icon. Soft warm light from the upper left, thick simple shapes, clean edges, no outline, no text, no logo, no border, no shadow on the ground. One single isolated object or portrait only, no scenery, no extra people or objects. Original design, not resembling any existing character or brand.",
   "items": [
     {
       "name": "food0",
@@ -8,7 +8,7 @@
         80,
         80
       ],
-      "prompt": "A single ripe red tomato, perfectly round, small green leaf crown on top."
+      "prompt": "A single ripe red tomato, perfectly round, small green leaf crown on top. Only this one object, no people, no animals, no scenery, no other objects."
     },
     {
       "name": "food1",
@@ -17,7 +17,7 @@
         80,
         80
       ],
-      "prompt": "A single fried egg seen from above, wide soft white shape, big glossy yellow yolk."
+      "prompt": "A single fried egg seen from above, wide soft white shape, big glossy yellow yolk. Only this one object, no people, no animals, no scenery, no other objects."
     },
     {
       "name": "food2",
@@ -26,7 +26,7 @@
         80,
         80
       ],
-      "prompt": "A single white rice ball with softly rounded corners and a dark seaweed strip at the bottom."
+      "prompt": "A single white rice ball with softly rounded corners and a dark seaweed strip at the bottom. Only this one object, no people, no animals, no scenery, no other objects."
     },
     {
       "name": "food3",
@@ -35,7 +35,7 @@
         80,
         80
       ],
-      "prompt": "A bundle of three upright green leeks tied with a pale straw band, tall narrow silhouette.",
+      "prompt": "A bundle of three upright green leeks tied with a pale straw band, tall narrow silhouette. Only this one object, no people, no animals, no scenery, no other objects.",
       "thin": true
     },
     {
@@ -45,7 +45,7 @@
         80,
         80
       ],
-      "prompt": "A single golden-orange fried shrimp lying diagonally, tail at the upper right."
+      "prompt": "A single golden-orange fried shrimp lying diagonally, tail at the upper right. Only this one object, no people, no animals, no scenery, no other objects."
     },
     {
       "name": "food5",
@@ -54,7 +54,7 @@
         80,
         80
       ],
-      "prompt": "A single glossy purple aubergine lying diagonally, green cap at the upper left, tip at the lower right."
+      "prompt": "A single glossy purple aubergine lying diagonally, green cap at the upper left, tip at the lower right. Only this one object, no people, no animals, no scenery, no other objects."
     },
     {
       "name": "pot",
@@ -63,7 +63,7 @@
         86,
         86
       ],
-      "prompt": "A round black iron cooking pot seen from the front, golden glowing stew, two small puffs of steam."
+      "prompt": "A round black iron cooking pot seen from the front, golden glowing stew, two small puffs of steam. Only this one object, no people, no animals, no scenery, no other objects."
     },
     {
       "name": "skewer-row",
@@ -72,7 +72,7 @@
         90,
         90
       ],
-      "prompt": "One horizontal bamboo skewer across the full width with a soft golden glow, nothing else, middle kept thin so an ingredient behind it stays visible.",
+      "prompt": "One horizontal bamboo skewer across the full width with a soft golden glow, nothing else, middle kept thin so an ingredient behind it stays visible. Only the bare stick: no food on it, no stall, no people, no other objects.",
       "thin": true
     },
     {
@@ -92,7 +92,7 @@
         92,
         92
       ],
-      "prompt": "A ring of glowing orange charcoal embers with small sparks, empty transparent centre.",
+      "prompt": "A ring of glowing orange charcoal embers with small sparks, empty transparent centre. Only this one object, no people, no animals, no scenery, no other objects.",
       "hole": true
     },
     {
@@ -102,7 +102,7 @@
         200,
         270
       ],
-      "prompt": "Bust portrait of a tired young office worker in a navy suit and red tie, short black hair. Front view, straight flat bottom edge. Expression: calm, waiting, small closed mouth.",
+      "prompt": "Bust portrait of a tired young office worker in a navy suit and red tie, short black hair. Front view, straight flat bottom edge. Expression: calm, waiting, small closed mouth. Only this one person from the chest up, on an empty transparent background: no furniture, no lantern, no food, no cup, nothing in front or behind.",
       "align": "bottom"
     },
     {
@@ -112,7 +112,7 @@
         88,
         88
       ],
-      "prompt": "A thin rounded square sheet of clear ice, very transparent, a few white highlights and one small crack. The ice itself is see-through, real partial alpha, so an object behind it stays clearly visible.",
+      "prompt": "A thin rounded square sheet of clear ice, very transparent, a few white highlights and one small crack. The ice itself is see-through, real partial alpha, so an object behind it stays clearly visible. Only this one object, no people, no animals, no scenery, no other objects.",
       "maxAlpha": 0.45
     },
     {
@@ -122,7 +122,7 @@
         90,
         90
       ],
-      "prompt": "A thick rounded square block of blue ice, half transparent, strong white highlights. The ice itself is see-through, real partial alpha, so an object behind it stays clearly visible.",
+      "prompt": "A thick rounded square block of blue ice, half transparent, strong white highlights. The ice itself is see-through, real partial alpha, so an object behind it stays clearly visible. Only this one object, no people, no animals, no scenery, no other objects.",
       "maxAlpha": 0.65
     },
     {
@@ -132,7 +132,7 @@
         88,
         88
       ],
-      "prompt": "A small square wooden market crate seen from the front, light brown planks, one diagonal brace."
+      "prompt": "A small square wooden market crate seen from the front, light brown planks, one diagonal brace. Only this one object, no people, no animals, no scenery, no other objects."
     },
     {
       "name": "crate2",
@@ -141,7 +141,7 @@
         90,
         90
       ],
-      "prompt": "The same wooden crate, darker, reinforced with two grey metal bands.",
+      "prompt": "The same wooden crate, darker, reinforced with two grey metal bands. Only this one object, no people, no animals, no scenery, no other objects.",
       "ref": "crate1",
       "refUse": "same",
       "twin": "crate1"
@@ -153,7 +153,7 @@
         200,
         270
       ],
-      "prompt": "Bust portrait of a tired young office worker in a navy suit and red tie, short black hair. Front view, straight flat bottom edge. Expression: delighted, eyes bright, open smiling mouth.",
+      "prompt": "Bust portrait of a tired young office worker in a navy suit and red tie, short black hair. Front view, straight flat bottom edge. Expression: delighted, eyes bright, open smiling mouth. Only this one person from the chest up, on an empty transparent background: no furniture, no lantern, no food, no cup, nothing in front or behind.",
       "align": "bottom",
       "ref": "guest0",
       "refUse": "same",
@@ -166,10 +166,8 @@
         200,
         270
       ],
-      "prompt": "Bust portrait of an adult woman in a teal knitted sweater, shoulder-length brown hair, small pink hair clip. Front view, straight flat bottom edge. Expression: calm, waiting, small closed mouth.",
-      "align": "bottom",
-      "ref": "guest0",
-      "refUse": "style"
+      "prompt": "Bust portrait of an adult woman in a teal knitted sweater, shoulder-length brown hair, small pink hair clip. Front view, straight flat bottom edge. Expression: calm, waiting, small closed mouth. Only this one person from the chest up, on an empty transparent background: no furniture, no lantern, no food, no cup, nothing in front or behind.",
+      "align": "bottom"
     },
     {
       "name": "happy1",
@@ -178,7 +176,7 @@
         200,
         270
       ],
-      "prompt": "Bust portrait of an adult woman in a teal knitted sweater, shoulder-length brown hair, small pink hair clip. Front view, straight flat bottom edge. Expression: delighted, eyes bright, open smiling mouth.",
+      "prompt": "Bust portrait of an adult woman in a teal knitted sweater, shoulder-length brown hair, small pink hair clip. Front view, straight flat bottom edge. Expression: delighted, eyes bright, open smiling mouth. Only this one person from the chest up, on an empty transparent background: no furniture, no lantern, no food, no cup, nothing in front or behind.",
       "align": "bottom",
       "ref": "guest1",
       "refUse": "same",
@@ -191,10 +189,8 @@
         200,
         270
       ],
-      "prompt": "Bust portrait of a kind grandfather, white hair at the sides, blue headband, brown work jacket. Front view, straight flat bottom edge. Expression: calm, waiting, small closed mouth.",
-      "align": "bottom",
-      "ref": "guest0",
-      "refUse": "style"
+      "prompt": "Bust portrait of a kind grandfather, white hair at the sides, blue headband, brown work jacket. Front view, straight flat bottom edge. Expression: calm, waiting, small closed mouth. Only this one person from the chest up, on an empty transparent background: no furniture, no lantern, no food, no cup, nothing in front or behind.",
+      "align": "bottom"
     },
     {
       "name": "happy2",
@@ -203,7 +199,7 @@
         200,
         270
       ],
-      "prompt": "Bust portrait of a kind grandfather, white hair at the sides, blue headband, brown work jacket. Front view, straight flat bottom edge. Expression: delighted, eyes bright, open smiling mouth.",
+      "prompt": "Bust portrait of a kind grandfather, white hair at the sides, blue headband, brown work jacket. Front view, straight flat bottom edge. Expression: delighted, eyes bright, open smiling mouth. Only this one person from the chest up, on an empty transparent background: no furniture, no lantern, no food, no cup, nothing in front or behind.",
       "align": "bottom",
       "ref": "guest2",
       "refUse": "same",
@@ -216,10 +212,8 @@
         200,
         270
       ],
-      "prompt": "Bust portrait of a black cat sitting upright like a customer, golden eyes, red scarf. Front view, straight flat bottom edge. Expression: calm, waiting, small closed mouth.",
-      "align": "bottom",
-      "ref": "guest0",
-      "refUse": "style"
+      "prompt": "Bust portrait of a black cat sitting upright like a customer, golden eyes, red scarf. Front view, straight flat bottom edge. Expression: calm, waiting, small closed mouth. Only this one cat, on an empty transparent background: no people, no furniture, no lantern, no food, nothing in front or behind.",
+      "align": "bottom"
     },
     {
       "name": "happy3",
@@ -228,7 +222,7 @@
         200,
         270
       ],
-      "prompt": "Bust portrait of a black cat sitting upright like a customer, golden eyes, red scarf. Front view, straight flat bottom edge. Expression: delighted, eyes bright, open smiling mouth.",
+      "prompt": "Bust portrait of a black cat sitting upright like a customer, golden eyes, red scarf. Front view, straight flat bottom edge. Expression: delighted, eyes bright, open smiling mouth. Only this one cat, on an empty transparent background: no people, no furniture, no lantern, no food, nothing in front or behind.",
       "align": "bottom",
       "ref": "guest3",
       "refUse": "same",
@@ -241,10 +235,8 @@
         200,
         270
       ],
-      "prompt": "Bust portrait of a festival drummer, blue happi coat with a plain white collar, red and white twisted headband. Front view, straight flat bottom edge. Expression: calm, waiting, small closed mouth.",
-      "align": "bottom",
-      "ref": "guest0",
-      "refUse": "style"
+      "prompt": "Bust portrait of a festival drummer, blue happi coat with a plain white collar, red and white twisted headband. Front view, straight flat bottom edge. Expression: calm, waiting, small closed mouth. Only this one person from the chest up, on an empty transparent background: no furniture, no lantern, no food, no cup, nothing in front or behind.",
+      "align": "bottom"
     },
     {
       "name": "happy4",
@@ -253,7 +245,7 @@
         200,
         270
       ],
-      "prompt": "Bust portrait of a festival drummer, blue happi coat with a plain white collar, red and white twisted headband. Front view, straight flat bottom edge. Expression: delighted, eyes bright, open smiling mouth.",
+      "prompt": "Bust portrait of a festival drummer, blue happi coat with a plain white collar, red and white twisted headband. Front view, straight flat bottom edge. Expression: delighted, eyes bright, open smiling mouth. Only this one person from the chest up, on an empty transparent background: no furniture, no lantern, no food, no cup, nothing in front or behind.",
       "align": "bottom",
       "ref": "guest4",
       "refUse": "same",

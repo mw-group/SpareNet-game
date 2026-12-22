@@ -1,0 +1,67 @@
+{
+  "style": "Flat, rounded, hand-painted mobile game icon, soft pale light from the upper left, thick simple shapes, clean edges, no outline, no text, no logo, no border, no shadow on the ground. Original design, not resembling any existing character or brand.",
+  "items": [
+      {
+          "name": "star0",
+          "file": "assets/star0.png",
+          "size": [74, 74],
+          "prompt": "A perfectly round polished rose-pink gemstone with one pale ring in the centre. Only this one object, no people, no animals, no scenery, no other objects."
+      },
+      {
+          "name": "star1",
+          "file": "assets/star1.png",
+          "size": [74, 74],
+          "prompt": "A diamond-shaped (square standing on its corner) golden-yellow gemstone with a small pale diamond in the centre. Only this one object, no people, no animals, no scenery, no other objects."
+      },
+      {
+          "name": "star2",
+          "file": "assets/star2.png",
+          "size": [74, 74],
+          "prompt": "A square turquoise gemstone with softly rounded corners and two pale horizontal bars across the middle. Only this one object, no people, no animals, no scenery, no other objects."
+      },
+      {
+          "name": "star3",
+          "file": "assets/star3.png",
+          "size": [74, 74],
+          "prompt": "A six-pointed violet gemstone, short blunt points, with a pale plus sign in the centre. Only this one object, no people, no animals, no scenery, no other objects."
+      },
+      {
+          "name": "moonstone",
+          "file": "assets/moonstone.png",
+          "size": [74, 74],
+          "prompt": "A round creamy-white glowing full moon with three soft pale craters. Only this one object, no people, no animals, no scenery, no other objects."
+      },
+      {
+          "name": "cloud",
+          "file": "assets/cloud.png",
+          "size": [78, 74],
+          "prompt": "A small puffy blue-grey night cloud, three round lobes, dull and heavy, clearly not a gemstone. Only this one object, no people, no animals, no scenery, no other objects."
+      },
+      {
+          "name": "weaver",
+          "file": "assets/weaver.png",
+          "size": [90, 110],
+          "prompt": "Full figure of a small round-faced weaver princess standing, pink flowing robe with a golden sash, black hair in two loops, gentle smile, facing the viewer. Only this one person, nothing in the hands, no animals, no scenery, no other objects."
+      },
+      {
+          "name": "herder",
+          "file": "assets/herder.png",
+          "size": [90, 110],
+          "prompt": "Full figure of a small round-faced young cowherd standing, blue robe with a white sash, black topknot with a green ribbon, gentle smile, facing the viewer. Only this one person, nothing in the hands, no animals, no scenery, no other objects."
+      },
+      {
+          "name": "magpie",
+          "file": "assets/magpie.png",
+          "size": [84, 60],
+          "prompt": "One small magpie flying to the right, wings raised, deep blue back and wings, white belly, long tail pointing left, golden beak. Only this one bird, no people, no scenery, no other objects."
+      },
+      {
+          "name": "cover",
+          "file": "cover.png",
+          "size": [1200, 675],
+          "prompt": "Original game key art, flat rounded hand-painted shapes, no text, no logo, no border. A huge pale full moon over the Milky Way at night, a curved bridge made of flying magpies from the left bank to the right bank, a round-faced weaver princess in a pink robe with a golden sash on the left, a round-faced young cowherd in a blue robe with a white sash on the right, a row of rose, gold, turquoise and violet gemstones glowing in the river below, deep indigo sky, empty space at the top for a title.",
+          "transparent": false,
+          "plain": true
+      }
+  ]
+}

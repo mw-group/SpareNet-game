@@ -1,5 +1,5 @@
 {
-  "style": "Original 2D mobile game sprite, flat vector-like shapes with soft cel shading, thick dark navy outline (#141a33), rounded cute-but-eerie proportions, Japanese summer-night festival mood, soft moonlight from the upper left, readable at small size on a dark blue-green ground. Single subject, centred, facing right, full body, no text, no letters, no watermark, no border, no ground shadow. Entirely original design, not resembling any existing game, anime or brand character.",
+  "style": "Original 2D mobile game sprite, flat vector-like shapes with soft cel shading, thick dark navy outline (#141a33), rounded cute-but-eerie proportions, soft moonlight from the upper left, readable at small size on a dark blue-green ground. Single subject, centred, facing right, only what is described below and nothing else, no text, no letters, no watermark, no border, no ground shadow. Entirely original design, not resembling any existing game, anime or brand character.",
   "items": [
     {
       "name": "hero",
@@ -17,9 +17,7 @@
         48,
         56
       ],
-      "prompt": "A floating orange paper lantern spirit with one big round eye, a small pink tongue hanging from a tear in the paper, dark wooden rims at top and bottom.",
-      "ref": "hero",
-      "refUse": "style"
+      "prompt": "A floating orange paper lantern spirit with one big round eye, a small pink tongue hanging from a tear in the paper, dark wooden rims at top and bottom. The lantern itself is the creature: no person, no body, no clothes, nobody holding it."
     },
     {
       "name": "boss",
@@ -28,9 +26,7 @@
         230,
         230
       ],
-      "prompt": "The Lord of the Night: a huge round body of dark violet cloud, two curved bone-coloured horns, one giant central eye with a red iris, many small yellow eyes around it, a wide mouth with two fangs. Front view.",
-      "ref": "hero",
-      "refUse": "style"
+      "prompt": "The Lord of the Night: a huge round body of dark violet cloud, two curved bone-coloured horns, one giant central eye with a red iris, many small yellow eyes around it, a wide mouth with two fangs. Front view."
     },
     {
       "name": "wisp",
@@ -39,9 +35,7 @@
         44,
         44
       ],
-      "prompt": "A tiny pale-blue ghost flame with two dot eyes and a curled tail, glowing softly.",
-      "ref": "hero",
-      "refUse": "style"
+      "prompt": "A tiny pale-blue ghost flame with two dot eyes and a curled tail, glowing softly. Only the flame: no person, no body, no clothes, no lantern."
     },
     {
       "name": "umbrella",
@@ -50,9 +44,7 @@
         60,
         64
       ],
-      "prompt": "A purple oiled-paper umbrella spirit with a single eye on the canopy, hopping on its bamboo handle.",
-      "ref": "hero",
-      "refUse": "style"
+      "prompt": "A purple oiled-paper umbrella spirit with a single eye on the canopy, hopping on its bamboo handle."
     },
     {
       "name": "wall",
@@ -61,9 +53,7 @@
         80,
         88
       ],
-      "prompt": "A stubborn slab of old grey plaster wall with a heavy brow, two dim yellow eyes, a crack across one corner and a bit of moss.",
-      "ref": "hero",
-      "refUse": "style"
+      "prompt": "A stubborn slab of old grey plaster wall with a heavy brow, two dim yellow eyes, a crack across one corner and a bit of moss."
     },
     {
       "name": "crow",
@@ -72,9 +62,7 @@
         60,
         44
       ],
-      "prompt": "A blue-violet night crow in a fast dive, wings swept back, golden beak pointing right, side view.",
-      "ref": "hero",
-      "refUse": "style"
+      "prompt": "A blue-violet night crow in a fast dive, wings swept back, golden beak pointing right, side view."
     },
     {
       "name": "ink",
@@ -83,9 +71,7 @@
         52,
         52
       ],
-      "prompt": "A teal ceramic ink pot spirit with glowing yellow eyes under its rim, a blob of black ink bubbling out of the top.",
-      "ref": "hero",
-      "refUse": "style"
+      "prompt": "A teal ceramic ink pot spirit with glowing yellow eyes under its rim, a blob of black ink bubbling out of the top."
     },
     {
       "name": "shiki",
@@ -94,9 +80,7 @@
         36,
         40
       ],
-      "prompt": "A folded white paper doll spirit with outstretched arms and a small red dot on its head, faint pink glow.",
-      "ref": "hero",
-      "refUse": "style"
+      "prompt": "A folded white paper doll spirit with outstretched arms and a small red dot on its head, faint pink glow. Only the paper figure, as large as the canvas allows: no person, no hands, nobody next to it."
     },
     {
       "name": "stoneLantern",
@@ -105,7 +89,7 @@
         108,
         120
       ],
-      "prompt": "A weathered stone shrine lantern with a warm candle light inside, soft round glow around it, seen slightly from above. This one is scenery: it does not face any direction."
+      "prompt": "A weathered stone shrine lantern with a warm candle light inside, soft round glow around it, seen slightly from above. This one is scenery: it does not face any direction. One single isolated thing only: no people, no animals, no scenery, no other objects."
     },
     {
       "name": "peach",
@@ -114,7 +98,7 @@
         36,
         36
       ],
-      "prompt": "A plump pink charm peach with one green leaf, soft glow."
+      "prompt": "A plump pink charm peach with one green leaf, soft glow. A plain pick-up item: a single fruit without face, arms, legs or clothes. One single isolated thing only: no people, no animals, no scenery, no other objects."
     },
     {
       "name": "paving",
@@ -123,7 +107,7 @@
         128,
         64
       ],
-      "prompt": "Two old flat paving stones, dark blue-grey, low contrast, seen from above, no outline. This one is scenery: it does not face any direction."
+      "prompt": "Two old flat paving stones, dark blue-grey, low contrast, seen from above, no outline. This one is scenery: it does not face any direction. One single isolated thing only: no people, no animals, no scenery, no other objects."
     },
     {
       "name": "grass",
@@ -132,7 +116,7 @@
         32,
         28
       ],
-      "prompt": "A small tuft of dark green-blue grass, low contrast, no outline. This one is scenery: it does not face any direction."
+      "prompt": "A small tuft of dark green-blue grass, low contrast, no outline. This one is scenery: it does not face any direction. One single isolated thing only: no people, no animals, no scenery, no other objects."
     },
     {
       "name": "icon-ofuda",
@@ -152,9 +136,7 @@
         84
       ],
       "plain": true,
-      "prompt": "Original 2D mobile game icon. Round seal-shaped ability icon, solid coloured disc with a slightly rough stamped edge, one simple cream-coloured pictogram in the middle, no text. Disc colour #3f8fd8. Pictogram: a writing brush with speed lines. Front view, fills the canvas, no shadow, no letters. Not resembling any existing game or brand.",
-      "ref": "icon-ofuda",
-      "refUse": "style"
+      "prompt": "Original 2D mobile game icon. Round seal-shaped ability icon, solid coloured disc with a slightly rough stamped edge, one simple cream-coloured pictogram in the middle, no text. Disc colour #3f8fd8. Pictogram: a writing brush with speed lines. Front view, fills the canvas, no shadow, no letters. Not resembling any existing game or brand."
     },
     {
       "name": "icon-power",
@@ -164,9 +146,7 @@
         84
       ],
       "plain": true,
-      "prompt": "Original 2D mobile game icon. Round seal-shaped ability icon, solid coloured disc with a slightly rough stamped edge, one simple cream-coloured pictogram in the middle, no text. Disc colour #c96a2b. Pictogram: a large ink drop. Front view, fills the canvas, no shadow, no letters. Not resembling any existing game or brand.",
-      "ref": "icon-ofuda",
-      "refUse": "style"
+      "prompt": "Original 2D mobile game icon. Round seal-shaped ability icon, solid coloured disc with a slightly rough stamped edge, one simple cream-coloured pictogram in the middle, no text. Disc colour #c96a2b. Pictogram: a large ink drop. Front view, fills the canvas, no shadow, no letters. Not resembling any existing game or brand."
     },
     {
       "name": "icon-pierce",
@@ -176,9 +156,7 @@
         84
       ],
       "plain": true,
-      "prompt": "Original 2D mobile game icon. Round seal-shaped ability icon, solid coloured disc with a slightly rough stamped edge, one simple cream-coloured pictogram in the middle, no text. Disc colour #7a55c7. Pictogram: a paper slip passing through a ring. Front view, fills the canvas, no shadow, no letters. Not resembling any existing game or brand.",
-      "ref": "icon-ofuda",
-      "refUse": "style"
+      "prompt": "Original 2D mobile game icon. Round seal-shaped ability icon, solid coloured disc with a slightly rough stamped edge, one simple cream-coloured pictogram in the middle, no text. Disc colour #7a55c7. Pictogram: a paper slip passing through a ring. Front view, fills the canvas, no shadow, no letters. Not resembling any existing game or brand."
     },
     {
       "name": "icon-barrier",
@@ -188,9 +166,7 @@
         84
       ],
       "plain": true,
-      "prompt": "Original 2D mobile game icon. Round seal-shaped ability icon, solid coloured disc with a slightly rough stamped edge, one simple cream-coloured pictogram in the middle, no text. Disc colour #2f9e94. Pictogram: a circle of rope with zigzag paper streamers. Front view, fills the canvas, no shadow, no letters. Not resembling any existing game or brand.",
-      "ref": "icon-ofuda",
-      "refUse": "style"
+      "prompt": "Original 2D mobile game icon. Round seal-shaped ability icon, solid coloured disc with a slightly rough stamped edge, one simple cream-coloured pictogram in the middle, no text. Disc colour #2f9e94. Pictogram: a circle of rope with zigzag paper streamers. Front view, fills the canvas, no shadow, no letters. Not resembling any existing game or brand."
     },
     {
       "name": "icon-shiki",
@@ -200,9 +176,7 @@
         84
       ],
       "plain": true,
-      "prompt": "Original 2D mobile game icon. Round seal-shaped ability icon, solid coloured disc with a slightly rough stamped edge, one simple cream-coloured pictogram in the middle, no text. Disc colour #b34a86. Pictogram: a paper doll. Front view, fills the canvas, no shadow, no letters. Not resembling any existing game or brand.",
-      "ref": "icon-ofuda",
-      "refUse": "style"
+      "prompt": "Original 2D mobile game icon. Round seal-shaped ability icon, solid coloured disc with a slightly rough stamped edge, one simple cream-coloured pictogram in the middle, no text. Disc colour #b34a86. Pictogram: a paper doll. Front view, fills the canvas, no shadow, no letters. Not resembling any existing game or brand."
     },
     {
       "name": "icon-thunder",
@@ -212,9 +186,7 @@
         84
       ],
       "plain": true,
-      "prompt": "Original 2D mobile game icon. Round seal-shaped ability icon, solid coloured disc with a slightly rough stamped edge, one simple cream-coloured pictogram in the middle, no text. Disc colour #b8932a. Pictogram: a lightning bolt. Front view, fills the canvas, no shadow, no letters. Not resembling any existing game or brand.",
-      "ref": "icon-ofuda",
-      "refUse": "style"
+      "prompt": "Original 2D mobile game icon. Round seal-shaped ability icon, solid coloured disc with a slightly rough stamped edge, one simple cream-coloured pictogram in the middle, no text. Disc colour #b8932a. Pictogram: a lightning bolt. Front view, fills the canvas, no shadow, no letters. Not resembling any existing game or brand."
     },
     {
       "name": "icon-bell",
@@ -224,9 +196,7 @@
         84
       ],
       "plain": true,
-      "prompt": "Original 2D mobile game icon. Round seal-shaped ability icon, solid coloured disc with a slightly rough stamped edge, one simple cream-coloured pictogram in the middle, no text. Disc colour #5a8f3c. Pictogram: a round bell with a ribbon. Front view, fills the canvas, no shadow, no letters. Not resembling any existing game or brand.",
-      "ref": "icon-ofuda",
-      "refUse": "style"
+      "prompt": "Original 2D mobile game icon. Round seal-shaped ability icon, solid coloured disc with a slightly rough stamped edge, one simple cream-coloured pictogram in the middle, no text. Disc colour #5a8f3c. Pictogram: a round bell with a ribbon. Front view, fills the canvas, no shadow, no letters. Not resembling any existing game or brand."
     },
     {
       "name": "icon-sandal",
@@ -236,9 +206,7 @@
         84
       ],
       "plain": true,
-      "prompt": "Original 2D mobile game icon. Round seal-shaped ability icon, solid coloured disc with a slightly rough stamped edge, one simple cream-coloured pictogram in the middle, no text. Disc colour #4d6fb5. Pictogram: a straw sandal. Front view, fills the canvas, no shadow, no letters. Not resembling any existing game or brand.",
-      "ref": "icon-ofuda",
-      "refUse": "style"
+      "prompt": "Original 2D mobile game icon. Round seal-shaped ability icon, solid coloured disc with a slightly rough stamped edge, one simple cream-coloured pictogram in the middle, no text. Disc colour #4d6fb5. Pictogram: a straw sandal. Front view, fills the canvas, no shadow, no letters. Not resembling any existing game or brand."
     },
     {
       "name": "icon-sake",
@@ -248,9 +216,7 @@
         84
       ],
       "plain": true,
-      "prompt": "Original 2D mobile game icon. Round seal-shaped ability icon, solid coloured disc with a slightly rough stamped edge, one simple cream-coloured pictogram in the middle, no text. Disc colour #a8573f. Pictogram: a small sake bottle and cup. Front view, fills the canvas, no shadow, no letters. Not resembling any existing game or brand.",
-      "ref": "icon-ofuda",
-      "refUse": "style"
+      "prompt": "Original 2D mobile game icon. Round seal-shaped ability icon, solid coloured disc with a slightly rough stamped edge, one simple cream-coloured pictogram in the middle, no text. Disc colour #a8573f. Pictogram: a small sake bottle and cup. Front view, fills the canvas, no shadow, no letters. Not resembling any existing game or brand."
     },
     {
       "name": "icon-peach",
@@ -260,16 +226,14 @@
         84
       ],
       "plain": true,
-      "prompt": "Original 2D mobile game icon. Round seal-shaped ability icon, solid coloured disc with a slightly rough stamped edge, one simple cream-coloured pictogram in the middle, no text. Disc colour #d67a94. Pictogram: a peach. Front view, fills the canvas, no shadow, no letters. Not resembling any existing game or brand.",
-      "ref": "icon-ofuda",
-      "refUse": "style"
+      "prompt": "Original 2D mobile game icon. Round seal-shaped ability icon, solid coloured disc with a slightly rough stamped edge, one simple cream-coloured pictogram in the middle, no text. Disc colour #d67a94. Pictogram: a peach. Front view, fills the canvas, no shadow, no letters. Not resembling any existing game or brand."
     },
     {
       "name": "sky-night",
       "file": "assets/img/sky-night.png",
       "size": [
         540,
-        1400
+        960
       ],
       "transparent": false,
       "plain": true,
@@ -280,7 +244,7 @@
       "file": "assets/img/sky-day.png",
       "size": [
         540,
-        1400
+        960
       ],
       "transparent": false,
       "plain": true,
@@ -298,7 +262,7 @@
       "transparent": false,
       "plain": true,
       "ref": "hero",
-      "refUse": "style",
+      "refUse": "cast",
       "prompt": "Original 2D game key art, flat vector-like shapes with soft cel shading, thick dark navy outlines, Japanese summer-night festival mood. No text, no letters, no logo, no watermark, no border. Key art: the small talisman apprentice (loose cream robe, red trousers, tall black court cap) in the centre foreground seen from behind, throwing glowing paper slips, surrounded by a crowd of lantern, umbrella, wall and ink pot spirits, the huge one-eyed Lord of the Night looming in front of a golden moon. No text."
     }
   ]

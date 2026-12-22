@@ -1,0 +1,13 @@
+{
+  "style": "",
+  "items": [
+      {
+          "name": "cover",
+          "file": "cover.png",
+          "size": [1280, 720],
+          "prompt": "Original 3D game key art, clean low-poly toy look with soft bevelled edges and bright flat colours, no text, no letters, no logo, no watermark, no border. A lighthouse keeper's child runs towards the right along a narrow old stone causeway in the sea at dusk, seen from the side and a little behind: teal coat, coral scarf, knitted red and white striped cap with a white bobble, yellow boots, a small wooden lantern glowing on the back. Behind on the left a tall foaming wave of turquoise water rolls after the child. Small golden crystals of light float in a row ahead. In the distance on the right a red and white lighthouse sends out a warm beam. Pink to indigo evening sky, small rocky islands, empty calm sky in the upper left for a title. One person only. Original character, not resembling any existing game.",
+          "transparent": false,
+          "plain": true
+      }
+  ]
+}

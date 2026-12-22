@@ -46,8 +46,8 @@ if (opt.game && !wantsMany && !opt.list) stop('要写明画多少：--all、--li
 function load(game) {
   const m = JSON.parse(readFileSync(join(here, 'manifests', game + '.json'), 'utf8'));
   return m.items.map((it) => ({
-    ...it, game, text: [it.plain ? '' : m.style, it.prompt].filter(Boolean).join('\n'),
-    transparent: it.transparent ?? true,
+    ...it, game, text: [it.prompt, it.plain ? '' : 'Style: ' + m.style].filter(Boolean).join('\n'), // the thing itself first: what comes first decides the subject
+    transparent: it.transparent ?? true, density: it.density ?? (it.sheet || it.tile || it.transparent === false ? 2 : 3),
     size: it.sheet ? [it.sheet.cell[0] * it.sheet.cols, it.sheet.cell[1] * it.sheet.rows] : it.size,
     out: join(gamesDir, game, it.file), raw: join(buildDir, game, it.name + '.png'), log: join(buildDir, game, it.name + '.log'),
   }));
@@ -72,16 +72,23 @@ function finish(it, all) {
     made.notes.unshift(`原图 ${img.w}×${img.h}`);
   }
   const bytes = writePng(made.img, !it.transparent), back = readPng(bytes);
-  if (back.w !== it.size[0] || back.h !== it.size[1]) throw new Reject(`成品是 ${back.w}×${back.h}，清单要 ${it.size.join('×')}`);
+  if (!fits(it, back)) throw new Reject(`成品是 ${back.w}×${back.h}，和清单的 ${it.size.join('×')} 对不上`);
+  made.notes.unshift(`成品 ${back.w}×${back.h}，游戏里显示 ${it.size.join('×')}`);
   mkdirSync(dirname(it.out), { recursive: true });
   writeFileSync(it.out + '.tmp', bytes);
   renameSync(it.out + '.tmp', it.out);
   return made.notes;
 }
 
+/** Whether a finished file has the shape of the list, at the listed size or up to `density` times larger. */
+function fits(it, p) {
+  const k = p.w / it.size[0];
+  return k >= 1 && k <= it.density + 0.05 && Math.abs(p.h - it.size[1] * k) <= 1 + k;
+}
+
 function state(it) {
   if (!existsSync(it.out)) return existsSync(it.raw) ? 'original' : 'missing';
-  try { const p = readPng(readFileSync(it.out)); return p.w === it.size[0] && p.h === it.size[1] ? 'done' : 'wrong'; } catch { return 'wrong'; }
+  try { const p = readPng(readFileSync(it.out)); return fits(it, p) ? 'done' : 'wrong'; } catch { return 'wrong'; }
 }
 
 // ───────── Codex ─────────
@@ -109,6 +116,14 @@ function loginStore() {
   try { return /^\s*cli_auth_credentials_store\s*=\s*"(\w+)"/m.exec(readFileSync(join(codexHome, 'config.toml'), 'utf8'))?.[1]; } catch { return undefined; }
 }
 
+// A reference is copied, subject and all, even when the text says it is there for style only. So one is
+// passed only when the new picture really shows the same thing.
+const REF = {
+  same: 'this is the same thing in another state. Keep its position, size, outline, colours and drawing style exactly; change only what is described above.',
+  cast: 'the main character as it looks in the game. Draw this character in the new picture described above, in the pose described there.',
+  part: 'it contains the thing to draw. Draw only that thing, as described above, in the same shape and colours, and leave everything else out.',
+};
+
 function brief(it, refs) {
   const [w, h] = it.size, ratio = w / h, shape = ratio > 1.15 ? 'landscape' : ratio < 0.87 ? 'portrait' : 'square';
   const lines = [it.text, ''];
@@ -119,9 +134,7 @@ function brief(it, refs) {
   else if (it.transparent) lines.push(`Layout: ${shape} canvas, the complete subject centred with a small empty space on all sides, proportions about ${w}:${h} wide to high.`);
   else lines.push(`Layout: ${shape} canvas, as close to ${w}:${h} as possible. The picture will be cropped to exactly ${w}:${h} around its centre, so keep everything important well inside that area.`);
   if (it.transparent) lines.push('Background: fully transparent, real alpha. No backdrop, no checkerboard pattern, no glow filling the canvas.');
-  if (refs.length) lines.push(it.refUse === 'same'
-    ? 'Reference image: this is the same thing in another state. Keep its position, size, outline, colours and drawing style exactly; change only what is described above.'
-    : 'Reference image: only for drawing style, colours and line quality. Do not copy its subject.');
+  if (refs.length) lines.push('Reference image: ' + REF[it.refUse]);
   return `Create one image with the built-in image generation tool (image_gen). Rules:
 - Call the tool exactly once. Use the text between the lines as its prompt, unchanged.
 - transparent_background: ${it.transparent}
@@ -284,7 +297,7 @@ for (const [n, it] of list.entries()) {
   } else result = await draw(it, all, wantsMany ? 2 : 1);
   if (result.ok) {
     made++; inRow = 0;
-    console.log(`  完成，${result.seconds} 秒，${it.size.join('×')}\n    成品 ${it.out}`);
+    console.log(`  完成，${result.seconds} 秒\n    成品 ${it.out}`);
     if (!it.rotate) console.log(`    原图 ${it.raw}`);
     for (const note of result.notes) console.log('    ' + note);
     continue;

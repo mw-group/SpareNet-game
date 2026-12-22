@@ -5,6 +5,7 @@ import { blank, paste, resample } from './png.mjs';
 export class Reject extends Error {}
 
 const SEEN = 24; // alpha above this counts as part of the picture
+const HAZE = 20; // alpha up to this is background that was not removed completely
 const MARGIN = 2;
 
 /** Bounding box of what is visible inside the given area. Lines with a single stray pixel are ignored. */
@@ -35,7 +36,31 @@ function checkCutOut(img, item) {
 
 const soft = (scale) => (scale > 1.3 ? [`原图偏小，放大了 ${scale.toFixed(1)} 倍，会发虚`] : []);
 
+/**
+ * The finished picture. Games show it at `item.size`; the file itself holds up to `item.density` times
+ * as many pixels in each direction, so it stays sharp on phones, but never more than the original has.
+ */
 export function fit(img, item, twin = null) {
+  if (item.transparent && !item.maxAlpha) img = clearHaze(img);
+  const most = item.density ?? 1;
+  let made = fitAt(img, item, twin, most);
+  // A sheet keeps the full factor: the game cuts it by a fixed cell size.
+  if (made.scale > 1 && most > 1 && !item.sheet) made = fitAt(img, item, twin, Math.max(1, most / made.scale));
+  return { img: made.img, notes: [...made.notes, ...soft(made.scale)] };
+}
+
+/** Originals often have a barely visible haze over the empty part. It goes; what is above it stays as it was, without a step. */
+function clearHaze(img) {
+  const data = new Uint8Array(img.data);
+  for (let i = 3; i < data.length; i += 4) if (data[i] < 2 * HAZE) data[i] = Math.max(0, 2 * (data[i] - HAZE));
+  return { ...img, data };
+}
+
+const times = ([w, h], k) => [Math.round(w * k), Math.round(h * k)];
+
+function fitAt(img, plain, twin, k) {
+  const item = { ...plain, size: times(plain.size ?? [0, 0], k), margin: Math.round(MARGIN * k) };
+  if (plain.sheet) item.sheet = { ...plain.sheet, cell: times(plain.sheet.cell, k), baseline: Math.round((plain.sheet.baseline ?? 4) * k) };
   const [W, H] = item.size;
   if (item.transparent) checkCutOut(img, item);
   else {
@@ -43,7 +68,7 @@ export function fit(img, item, twin = null) {
     for (let i = 3; i < img.data.length; i += 4) if (img.data[i] < 250) holes++;
     if (holes > img.w * img.h * 0.002) throw new Reject('应该是不透明的背景图，但是有透明的地方');
     const scale = Math.max(W / img.w, H / img.h), w = W / scale, h = H / scale;
-    return { img: resample(img, { x: (img.w - w) / 2, y: (img.h - h) / 2, w, h }, W, H, true), notes: soft(scale) };
+    return { img: resample(img, { x: (img.w - w) / 2, y: (img.h - h) / 2, w, h }, W, H, true), notes: [], scale };
   }
   if (item.sheet) return fitSheet(img, item);
 
@@ -68,16 +93,16 @@ export function fit(img, item, twin = null) {
     // The game relies on every edge of this one, so it is stretched a little rather than left short.
     const off = (box.w / box.h) / (W / H);
     if (off > 1.2 || off < 1 / 1.2) throw new Reject(`长宽比不对：原图 ${(box.w / box.h).toFixed(2)}，清单要 ${(W / H).toFixed(2)}`);
-    return { img: resample(img, box, W, H), notes: [...notes, ...soft(H / box.h)] };
+    return { img: resample(img, box, W, H), notes, scale: Math.max(W / box.w, H / box.h) };
   }
-  const margin = item.align === 'top' ? 0 : MARGIN, scale = Math.min((W - margin * 2) / box.w, (H - margin * 2) / box.h);
+  const margin = item.align === 'top' ? 0 : item.margin, scale = Math.min((W - margin * 2) / box.w, (H - margin * 2) / box.h);
   const w = Math.max(1, Math.round(box.w * scale)), h = Math.max(1, Math.round(box.h * scale)), out = blank(W, H);
   const y = item.align === 'bottom' ? H - h : item.align === 'top' ? 0 : Math.round((H - h) / 2);
   paste(out, resample(img, box, w, h), Math.round((W - w) / 2), y);
   const fill = Math.max(w / W, h / H), thin = Math.min(w / W, h / H);
   if (fill > 0 && thin < 0.35 && !item.thin) notes.push('长宽比和清单差得多，画面里会显得小');
   if (item.maxAlpha) notes.push(...thinOut(out, item.maxAlpha));
-  return { img: out, notes: [...notes, ...soft(scale)] };
+  return { img: out, notes, scale };
 }
 
 /** A solid disc with a halo: the disc gets its share of the width, the halo fades out before the edge. */
@@ -90,7 +115,7 @@ function fitGlow(img, item) {
     const far = Math.hypot((x + 0.5) / W - 0.5, (y + 0.5) / H - 0.5) * 2, k = Math.min(1, Math.max(0, (1 - far) / 0.35)), o = (y * W + x) * 4 + 3;
     out.data[o] = Math.round(out.data[o] * k);
   }
-  return { img: out, notes: soft(W / w) };
+  return { img: out, notes: [], scale: W / w };
 }
 
 /** Makes something that lies on top of other things see-through, however solid it was drawn. */
@@ -117,9 +142,9 @@ function fitTile(img, box, item) {
     for (let c = 0; c < 3; c++) out.data[o + c] = sum ? Math.round((strip.data[a + c] * pa + strip.data[b + c] * pb) / sum) : 0;
     out.data[o + 3] = Math.round(sum);
   }
-  const notes = ['左右接缝是程序混合的，要看一眼', ...soft(scale)];
+  const notes = ['左右接缝是程序混合的，要看一眼'];
   if (h < H * 0.6) notes.push(`内容只有 ${h} 像素高，清单要 ${H}`);
-  return { img: out, notes };
+  return { img: out, notes, scale };
 }
 
 /** Splits a line of occupied/empty counts into exactly `n` groups, or returns null. */
@@ -136,7 +161,7 @@ function groups(counts, n) {
 }
 
 function fitSheet(img, item) {
-  const { cols, rows, cell: [cw, ch], baseline = 4, align = 'feet' } = item.sheet;
+  const { cols, rows, cell: [cw, ch], baseline, align = 'feet' } = item.sheet;
   const occupied = (length, other, at) => { const list = new Uint32Array(length); for (let i = 0; i < length; i++) for (let k = other[0]; k <= other[1]; k++) if (img.data[at(i, k) * 4 + 3] > SEEN) list[i]++; return list; };
   // A group must also lie where the grid says, otherwise frames were joined or left out.
   const inPlace = (list, size, n) => list.every(([a, b], i) => Math.abs((a + b + 1) / 2 / (size / n) - (i + 0.5)) < 0.42);
@@ -153,8 +178,8 @@ function fitSheet(img, item) {
 
   // One scale for all frames, so the character never changes size.
   const tall = Math.max(...frames.map((f) => (align === 'line' ? f.line[1] - f.line[0] + 1 : f.box.h))), broad = Math.max(...frames.map((f) => f.box.w));
-  const scale = Math.min((cw - MARGIN * 2) / broad, (ch - baseline - MARGIN) / tall);
-  const out = blank(cw * cols, ch * rows), notes = soft(scale), small = [];
+  const scale = Math.min((cw - item.margin * 2) / broad, (ch - baseline - item.margin) / tall);
+  const out = blank(cw * cols, ch * rows), notes = [], small = [];
   frames.forEach(({ box, line }, i) => {
     const w = Math.max(1, Math.round(box.w * scale)), h = Math.max(1, Math.round(box.h * scale)), pic = resample(img, box, w, h);
     const floor = ch - baseline - (align === 'line' ? Math.round((line[1] + 1 - box.y - box.h) * scale) : 0);
@@ -169,5 +194,5 @@ function fitSheet(img, item) {
   });
   const areas = frames.map((f) => f.box.w * f.box.h).sort((a, b) => a - b), middle = areas[areas.length >> 1];
   if (areas[0] < middle * 0.4 || areas.at(-1) > middle * 2.2) notes.push('各格大小差得多，角色大小可能不一致，要看一眼');
-  return { img: out, notes };
+  return { img: out, notes, scale };
 }
