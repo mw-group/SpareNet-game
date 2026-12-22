@@ -14,6 +14,7 @@ const LAUNCH = [
   { id: 'magpie-bridge', title: 'Magpie Bridge', blurb: 'Star stones sink into the Milky Way. Join the two banks with one colour and the stones fly off as a bridge of magpies.', category: 'puzzle', orientation: 'portrait', a: '#e8557f', b: '#181945', minutes: 5 },
   { id: 'tidelight', title: 'Tidelight', blurb: 'Run the old causeway ahead of the tide, gather light and wake the lighthouses.', category: 'arcade', orientation: 'portrait', a: '#2b2a6b', b: '#ffc79a', minutes: 5 },
   { id: 'paper-duel', title: 'Paper Duel', blurb: 'Fold small animals and face what paper fears: turn-based card battles.', category: 'strategy', orientation: 'portrait', a: '#d9483b', b: '#5c3d22', minutes: 10 },
+  { id: 'rust-garden', title: 'Rust Garden', blurb: 'The hedge-cutters have gone wild. Take the glasshouse back with a seed cannon: two stages, three seed weapons, two giant machines.', category: 'action', orientation: 'landscape', a: '#2c5a4c', b: '#ff8a3d', minutes: 10 },
 ];
 
 export async function seed(db: Db, opts: { demo?: boolean } = {}): Promise<void> {
