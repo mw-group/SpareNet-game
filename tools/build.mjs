@@ -172,6 +172,18 @@ const built = join(project, 'build', 'web-mobile');
 if (!existsSync(join(built, 'index.html'))) fail('build finished but produced no index.html');
 rmSync(out, { recursive: true, force: true });
 cpSync(built, out, { recursive: true });
+// Pictures leave the build as large PNG files; in dist they become much smaller WebP files that look the same.
+// MW_KEEP_PNG=1 switches that off. If the picture library is missing, the build still stands, with its PNG files.
+if (process.env.MW_KEEP_PNG !== '1') {
+  try {
+    const { shrink } = await import('./shrink.mjs');
+    const t = await shrink(out, { cli: cliDir });
+    const mb = (n) => (n / 1048576).toFixed(1) + ' MB';
+    if (t.changed) console.log(`build: pictures ${mb(t.before)} → ${mb(t.after)}`);
+  } catch (e) {
+    console.warn(`build: WARNING, the pictures were not made smaller (${e.message.split('\n')[0]})`);
+  }
+}
 // The game's cover picture, if it has one, sits next to the built game; the site's lists show it.
 const cover = join(dirname(gameFile), 'cover.png');
 if (isMain && existsSync(cover)) {
