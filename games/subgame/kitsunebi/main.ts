@@ -1771,6 +1771,8 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     const wantY = Math.max(H / 2 - 10, base + 105);
     ctx.camera.x += (wantX - ctx.camera.x) * (snap ? 1 : ease(7, dt));
     camY += (wantY - camY) * (snap ? 1 : ease(foot < camY - 190 ? 12 : 4.5, dt));
+    // Whatever happens, the fox stays inside the picture; only a fall into a pit leaves it.
+    if (mode === 'play') camY = Math.max(H / 2 - 10, clamp(camY, foot - 110, foot + 180));
     ctx.camera.y = camY;
   };
 
