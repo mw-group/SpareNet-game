@@ -12,12 +12,16 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'no
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { seed } from '../server/seed.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '..');
 const siteDir = join(here, 'site');
 const SITE = 'https://game.sparenets.com';
-const GAMES = [['meteor', 'games/meteor'], ['hyakki', 'games/subgame/hyakki'], ['midnight-yatai', 'games/subgame/midnight-yatai'], ['kitsunebi', 'games/subgame/kitsunebi']];
+// The launch games are the ones the seed puts into the database.
+const GAMES = [];
+await seed({ run: async (sql, id) => { if (/into games\b/.test(sql)) GAMES.push(id); return 1; } });
+const folder = (game) => ['games', 'games/subgame'].map((d) => join(root, d, game)).find((d) => existsSync(join(d, 'main.ts')));
 
 const say = (text) => console.log(`\nrelease: ${text}`);
 function fail(message) { console.error(`\nrelease: stopped. ${message}`); process.exit(1); }
@@ -94,9 +98,11 @@ console.log(status === 401 ? 'online, and it asks for the password' : `not reach
 
 const problems = [];
 if (!process.argv.includes('--site')) {
-  for (const [game, dir] of GAMES) {
+  for (const game of GAMES) {
     say(`game ${game}: building, then uploading (one to three minutes)`);
-    const built = run(process.execPath, [join(root, 'tools', 'build.mjs'), join(root, dir, 'main.ts')], { cwd: root, may: true });
+    const dir = folder(game);
+    if (!dir) { console.log(`no games/${game} or games/subgame/${game}`); problems.push(game); continue; }
+    const built = run(process.execPath, [join(root, 'tools', 'build.mjs'), join(dir, 'main.ts')], { cwd: root, may: true });
     const sent = built.ok && run(process.execPath, [join(here, 'upload.mjs'), game], { may: true });
     if (sent?.ok) { console.log('done'); continue; }
     console.log((built.ok ? sent.out : built.out).trim().slice(-1500));
