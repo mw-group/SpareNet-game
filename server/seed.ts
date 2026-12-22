@@ -24,6 +24,7 @@ const LAUNCH = [
   { id: 'six-sided-town', title: 'Six-Sided Town', blurb: 'Over the edge, down is a new way.', category: 'puzzle', orientation: 'portrait', a: '#5a4a9c', b: '#8fd45f', minutes: 5 },
   { id: 'train-yard', title: 'Toy Train Yard', blurb: 'Every waggon makes the train longer.', category: 'puzzle', orientation: 'portrait', a: '#e5484d', b: '#cfe8c9', minutes: 5 },
   { id: 'paper-boats', title: 'Paper Boats', blurb: 'Fast water, thirsty paper.', category: 'arcade', orientation: 'portrait', a: '#2b6f86', b: '#ef5b45', minutes: 5 },
+  { id: 'hedgehog-basket', title: "Hedgehog's Basket", blurb: 'Two numbers tell what lies under the leaves.', category: 'puzzle', orientation: 'portrait', a: '#5d7d4a', b: '#ffd27a', minutes: 5 },
 ];
 
 export async function seed(db: Db, opts: { demo?: boolean } = {}): Promise<void> {
