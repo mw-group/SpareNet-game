@@ -117,7 +117,11 @@ export interface Physics {
   /** Four walls around an area, so nothing leaves it. */
   fence(area: Rect, def?: Pick<BodyDef, 'friction' | 'bounce' | 'group'>): Body[];
 
-  /** Pin two bodies together at a point of the world so they turn around it: wheels, doors, pendulums, chains. `b` null pins to the world. */
+  /**
+   * Pin two bodies together at a point of the world so they turn around it: wheels, doors, pendulums, chains. `b` null pins to the world.
+   * `min` and `max` limit how far `a` may turn against `b`, in degrees counter-clockwise, counted from the pose at the moment of pinning.
+   * A motor's `speed` is the turning of `b` seen from `a`, in degrees per second counter-clockwise.
+   */
   pin(a: Body, b: Body | null, at: Vec2, opts?: { min?: number; max?: number; motor?: { speed: number; power: number } }): Pin;
   /** Keep two bodies at most `length` apart (default: as far as they are now), like a rope. */
   rope(a: Body, b: Body, opts?: { length?: number }): Joint;

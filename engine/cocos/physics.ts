@@ -6,7 +6,7 @@
 // in line. The world is stepped from here, with the game's time, so pause and slow motion apply to physics too.
 
 import {
-  BoxCollider2D, CircleCollider2D, Collider2D, Contact2DType, DistanceJoint2D, ERaycast2DType, ERigidBody2DType, FixedJoint2D,
+  BoxCollider2D, CircleCollider2D, Collider2D, Contact2DType, DistanceJoint2D, ERaycast2DType, ERigidBody2DType,
   HingeJoint2D, Joint2D, Node, PhysicsSystem2D, PolygonCollider2D, Rect as CcRect, RigidBody2D, Size, SpringJoint2D, Vec2 as V2, director,
   type IPhysics2DContact,
 } from 'cc';
@@ -16,8 +16,18 @@ import { registerModule, type ActorImpl, type Runtime } from './runtime';
 
 /** Pixels per Box2D metre, fixed by the base engine. Velocities go through Box2D in metres. */
 const PTM = 32;
-const STEP = 1 / 60;
-const MAX_STEPS = 8;
+// Small parts: with the strong gravity games use here, parts of 1/60 s let piles creep and towers fall (measured:
+// ten stacked boxes fell at 1/60, drifted at 1/120 and slept in place at 1/240). 16 parts cover frames up to 66 ms.
+/**
+ * How far a node is turned, in degrees from -180 to 180. Read from the rotation itself: `node.angle` goes through
+ * three-axis angles after physics has written the node, and came back mirrored past a quarter turn (measured).
+ */
+function turnOf(node: Node): number {
+  const q = node.rotation, d = (2 * Math.atan2(q.z, q.w) * 180) / Math.PI;
+  return d > 180 ? d - 360 : d <= -180 ? d + 360 : d;
+}
+const STEP = 1 / 240;
+const MAX_STEPS = 16;
 const KIND = { moving: ERigidBody2DType.Dynamic, fixed: ERigidBody2DType.Static, driven: ERigidBody2DType.Kinematic };
 const RAD = Math.PI / 180;
 
@@ -106,7 +116,7 @@ class BodyImpl implements Body {
     if (this._kind === 'driven') {
       // The speed the game moved it with carries whatever stands on it.
       this.rb.linearVelocity = new V2((a.x - this.node.position.x) / dt / PTM, (a.y - this.node.position.y) / dt / PTM);
-      this.rb.angularVelocity = ((a.angle - this.node.angle) * RAD) / dt;
+      this.rb.angularVelocity = ((((a.angle - turnOf(this.node)) % 360) + 540) % 360 - 180) * RAD / dt;
     } else if (moved || turned) {
       this.node.setPosition(a.x, a.y, 0);
       this.node.angle = a.angle;
@@ -120,7 +130,7 @@ class BodyImpl implements Body {
     this.ax = this.ay = 0;
     const a = this.actor, p = this.node.position;
     if (this._kind === 'driven') { this.node.setPosition(a.x, a.y, 0); this.node.angle = a.angle; }
-    else { a.x = p.x; a.y = p.y; a.angle = this.node.angle; }
+    else { a.x = p.x; a.y = p.y; a.angle = turnOf(this.node); }
     this.lastX = a.x; this.lastY = a.y; this.lastAngle = a.angle;
   }
 }
@@ -207,7 +217,7 @@ class World implements Physics {
   }
   /** A point of the world, seen from a body. */
   private local(b: Body | null, p: Vec2): Vec2 {
-    const n = ((b ?? this.anchor()) as BodyImpl).node, dx = p.x - n.position.x, dy = p.y - n.position.y, r = -n.angle * RAD;
+    const n = ((b ?? this.anchor()) as BodyImpl).node, dx = p.x - n.position.x, dy = p.y - n.position.y, r = -turnOf(n) * RAD;
     return { x: dx * Math.cos(r) - dy * Math.sin(r), y: dx * Math.sin(r) + dy * Math.cos(r) };
   }
   private gap(a: Body, b: Body): number { return Math.hypot(a.actor.x - b.actor.x, a.actor.y - b.actor.y); }
@@ -216,7 +226,12 @@ class World implements Physics {
     let hinge: HingeJoint2D | null = null;
     const made = this.joint(HingeJoint2D, a, b, this.local(a, at), this.local(b, at), (j) => {
       hinge = j;
-      if (opts.min !== undefined || opts.max !== undefined) { j.enableLimit = true; j.lowerAngle = opts.min ?? -360; j.upperAngle = opts.max ?? 360; }
+      if (opts.min !== undefined || opts.max !== undefined) {
+        // Box2D measures the angle of the second body against the first, from zero. The limits here are for the
+        // first body, counted from the pose at the moment of pinning, so they are mirrored and shifted.
+        const start = turnOf((a as BodyImpl).node) - turnOf(((b ?? this.anchor()) as BodyImpl).node);
+        j.enableLimit = true; j.lowerAngle = -(opts.max ?? 360) - start; j.upperAngle = -(opts.min ?? -360) - start;
+      }
       if (opts.motor) { j.enableMotor = true; j.motorSpeed = opts.motor.speed; j.maxMotorTorque = opts.motor.power; }
     });
     const j = hinge as HingeJoint2D | null, A = a as BodyImpl;
@@ -237,8 +252,13 @@ class World implements Physics {
     });
   }
   weld(a: Body, b: Body): Joint {
-    const mid = { x: (a.actor.x + b.actor.x) / 2, y: (a.actor.y + b.actor.y) / 2 };
-    return this.joint(FixedJoint2D, a, b, this.local(a, mid), this.local(b, mid), () => {});
+    // Two pins some way apart make a stiff joint that keeps the angle the bodies have now. The base engine's own
+    // fixed joint is a soft spring by default and turns both bodies to the same angle.
+    const ax = a.actor.x, ay = a.actor.y, d = Math.hypot(b.actor.x - ax, b.actor.y - ay);
+    const ux = d > 1 ? (b.actor.x - ax) / d : 1, uy = d > 1 ? (b.actor.y - ay) / d : 0, half = Math.max(d / 2, 16);
+    const mx = (ax + b.actor.x) / 2, my = (ay + b.actor.y) / 2;
+    const one = this.pin(a, b, { x: mx - ux * half, y: my - uy * half }), two = this.pin(a, b, { x: mx + ux * half, y: my + uy * half });
+    return { remove() { one.remove(); two.remove(); } };
   }
 
   ray(from: Vec2, to: Vec2, opts: { groups?: string[]; skip?: Body } = {}): RayHit | null {
@@ -296,7 +316,7 @@ class World implements Physics {
     for (const b of this.bodies) if (!b.alive) { b.remove(); this.byCollider.delete(b.collider); if (this.byActor.get(b.actor) === b) this.byActor.delete(b.actor); }
     this.bodies = this.bodies.filter((b) => b.alive);
 
-    // The whole frame is simulated, in equal parts of at most 1/60 s, so physics never runs ahead of or behind the game.
+    // The whole frame is simulated, in equal parts of at most 1/240 s, so physics never runs ahead of or behind the game.
     const steps = Math.min(MAX_STEPS, Math.ceil(dt / STEP - 1e-6)), h = dt / steps;
     const world = this.sys.physicsWorld;
     for (const b of this.bodies) b.before(dt);
