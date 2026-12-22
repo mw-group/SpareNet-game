@@ -1,0 +1,6 @@
+{
+  "sign": { "from": "pottaone", "to": "fonts/sign.ttf" },
+  "zh": { "from": "zcoolkuaile", "to": "fonts/zh.ttf" },
+  "hand": { "from": "lxgwwenkai", "to": "fonts/hand.ttf" },
+  "body": { "from": "notosanssc", "to": "fonts/body.ttf", "weight": 700 }
+}

@@ -527,7 +527,10 @@ export class Runtime {
         });
       });
     }
-    for (const [name, file] of Object.entries(a.fonts ?? {})) jobs.push((next) => {
+    const lang = typeof navigator !== 'undefined' ? navigator.language.slice(0, 2) : 'en';
+    for (const [name, entry] of Object.entries(a.fonts ?? {})) jobs.push((next) => {
+      const file = typeof entry === 'string' ? entry : entry[lang] ?? entry.en ?? Object.values(entry)[0];
+      if (!file) { next(); return; }
       resources.load(bare(file), TTFFont, (err, font) => {
         if (err) failed('font', name, file); else fonts[name] = font;
         next();

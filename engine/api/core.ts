@@ -39,7 +39,13 @@ export interface AssetList {
   sheets?: Record<string, SheetDef>;               // sprite sheets for frame animation
   sounds?: Record<string, string>;                 // short sound effects
   music?: Record<string, string>;                  // background music
-  fonts?: Record<string, string>;                  // .ttf files; a text uses one through TextDef.font
+  /**
+   * .ttf files; a text uses one through TextDef.font. One name may stand for a different file per language,
+   * since no display font holds Japanese, Chinese and Latin letters alike:
+   * `title: { ja: 'fonts/title-ja.ttf', zh: 'fonts/title-zh.ttf', en: 'fonts/title-ja.ttf' }`.
+   * The file of the player's language is loaded; without one for it, `en`, then the first.
+   */
+  fonts?: Record<string, string | Record<string, string>>;
   data?: Record<string, string>;                   // JSON data (levels etc.)
 }
 

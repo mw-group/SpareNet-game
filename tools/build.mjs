@@ -156,6 +156,13 @@ writeFileSync(join(assets, 'engine', 'cocos', 'gameid.ts'), `export const GAME_I
 const gameAssets = assetsArg ? resolve(assetsArg) : join(dirname(gameFile), isMain ? 'assets' : name + '.assets');
 if (existsSync(gameAssets)) cpSync(gameAssets, join(assets, 'resources'), { recursive: true });
 
+// Cut fonts must hold every character the game shows; texts may have changed since they were cut.
+{
+  const { staleReason } = await import('./fonts.mjs');
+  const why = staleReason(dirname(gameFile));
+  if (why) console.warn(`build: WARNING, the game's fonts are out of date (${why}). Such characters show in the device's own font. Run: node tools/fonts.mjs ${dirname(gameFile)}`);
+}
+
 // 3. Build and collect.
 // Build options. No engine splash screen: the site shows its own loading screen around the game.
 const config = join(work, 'build-config.json');

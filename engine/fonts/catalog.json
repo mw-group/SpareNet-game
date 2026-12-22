@@ -1,0 +1,27 @@
+{
+  "about": "Display fonts a game may use. All are under the SIL Open Font License and come from github.com/google/fonts (folder ofl/). A game names one in its fonts.json; tools/fonts.mjs fetches it, cuts it down to the characters the game uses and puts the licence beside it. Any other path under ofl/ may be used directly as \"from\". An entry with \"url\" and \"licence\" comes from its author's own releases instead.",
+  "fonts": {
+    "pottaone":     { "path": "ofl/pottaone/PottaOne-Regular.ttf", "for": "ja en", "look": "fat brush signs, festival titles, numbers" },
+    "mochiypop":    { "path": "ofl/mochiypopone/MochiyPopOne-Regular.ttf", "for": "ja en", "look": "round and bouncy, casual and puzzle" },
+    "delagothic":   { "path": "ofl/delagothicone/DelaGothicOne-Regular.ttf", "for": "ja en", "look": "very heavy poster letters, action titles" },
+    "rampart":      { "path": "ofl/rampartone/RampartOne-Regular.ttf", "for": "ja en", "look": "hollow letters with a 3D shadow, big titles only" },
+    "dotgothic":    { "path": "ofl/dotgothic16/DotGothic16-Regular.ttf", "for": "ja en", "look": "pixel letters, retro arcade" },
+    "yujiboku":     { "path": "ofl/yujiboku/YujiBoku-Regular.ttf", "for": "ja en", "look": "ink brush, spirits and old Japan" },
+    "kaiseitokumin":{ "path": "ofl/kaiseitokumin/KaiseiTokumin-ExtraBold.ttf", "for": "ja en", "look": "strong serif, readable text and numbers" },
+    "notosansjp":   { "path": "ofl/notosansjp/NotoSansJP[wght].ttf", "for": "ja en", "look": "plain and clear, small text; give a weight (100 to 900)" },
+    "zcoolkuaile":  { "path": "ofl/zcoolkuaile/ZCOOLKuaiLe-Regular.ttf", "for": "zh en", "look": "round and cheerful, signs and buttons" },
+    "zcoolhuangyou":{ "path": "ofl/zcoolqingkehuangyou/ZCOOLQingKeHuangYou-Regular.ttf", "for": "zh en", "look": "tall and tight, headlines and scores" },
+    "mashanzheng":  { "path": "ofl/mashanzheng/MaShanZheng-Regular.ttf", "for": "zh en", "look": "bold brush, titles" },
+    "zhimangxing":  { "path": "ofl/zhimangxing/ZhiMangXing-Regular.ttf", "for": "zh en", "look": "running hand brush, story and poetry" },
+    "lxgwwenkai":   { "url": "https://github.com/lxgw/LxgwWenKai/releases/download/v1.522/LXGWWenKai-Medium.ttf", "licence": "https://raw.githubusercontent.com/lxgw/LxgwWenKai/main/OFL.txt", "for": "zh ja en", "look": "warm handwritten regular script, small text in all three languages" },
+    "rocknroll":    { "path": "ofl/rocknrollone/RocknRollOne-Regular.ttf", "for": "ja en", "look": "bold with a swing, action and rock" },
+    "cherrybomb":   { "path": "ofl/cherrybombone/CherryBombOne-Regular.ttf", "for": "ja en", "look": "puffy bubble letters, cute games" },
+    "notoserifsc":  { "path": "ofl/notoserifsc/NotoSerifSC[wght].ttf", "for": "zh en", "look": "serif text; give a weight (200 to 900)" },
+    "notosanssc":   { "path": "ofl/notosanssc/NotoSansSC[wght].ttf", "for": "zh en", "look": "plain and clear, small text; give a weight (100 to 900)" },
+    "lilita":       { "path": "ofl/lilitaone/LilitaOne-Regular.ttf", "for": "en", "look": "fat friendly letters, casual titles and buttons" },
+    "titan":        { "path": "ofl/titanone/TitanOne-Regular.ttf", "for": "en", "look": "round and heavy, cartoon titles" },
+    "bangers":      { "path": "ofl/bangers/Bangers-Regular.ttf", "for": "en", "look": "comic book shout, hits and combos" },
+    "pressstart":   { "path": "ofl/pressstart2p/PressStart2P-Regular.ttf", "for": "en", "look": "8-bit arcade" },
+    "fredoka":      { "path": "ofl/fredoka/Fredoka[wdth,wght].ttf", "for": "en", "look": "soft rounded text; give a weight (300 to 700)" }
+  }
+}
