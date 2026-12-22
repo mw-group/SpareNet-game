@@ -61,3 +61,19 @@ COCOS_CLI=<cocos-cli 目录> node tools/build.mjs examples/jump.ts
 - 游戏只能 import `engine/api`，import 别的东西脚本会拒绝构建。
 - 图片和声音放在游戏文件旁边的 `<名字>.assets/` 目录里，或用 `--assets` 指定。
 - 中间文件在 `.work/`，不进仓库。
+
+## 网站（第一版，数据是示例）
+
+```
+cd web
+npm install
+npm run dev
+```
+
+浏览器打开 http://127.0.0.1:37820/ 。只在本机能访问，按 Ctrl+C 停止。
+
+- 玩家前台 `/`、`/browse`、`/rank`、`/g/游戏名`；创作台 `/studio`；公司管理台 `/admin`。
+- React 19 + Tailwind 4 + lucide 图标，Vite 开发服务器。默认黑色主题，中日英三种语言。
+- 列表里的数据都在 `web/src/data.ts`，是示例。只有 meteor 是真游戏：先在上一级目录构建好 `dist/meteor`，游戏页里就能玩。
+- 登录、生成、扣额度、审核还没有接后端。
+

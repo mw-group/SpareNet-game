@@ -1,0 +1,305 @@
+// Shared interface parts: buttons, pills, cards, the searchable select, the modal,
+// the pager and toasts. No browser-native select, confirm or alert is used anywhere.
+
+import { Check, ChevronDown, ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
+import { useT } from './i18n';
+
+export function cx(...parts: (string | false | null | undefined)[]): string {
+  return parts.filter(Boolean).join(' ');
+}
+
+// ───────── Buttons ─────────
+
+type ButtonKind = 'primary' | 'soft' | 'ghost' | 'danger';
+const BUTTON: Record<ButtonKind, string> = {
+  primary: 'bg-pri text-pri-ink hover:brightness-110',
+  soft: 'bg-soft text-ink hover:bg-line',
+  ghost: 'text-dim hover:text-ink hover:bg-soft',
+  danger: 'bg-err/15 text-err hover:bg-err/25',
+};
+
+export function Button({ kind = 'soft', size = 'md', className, children, ...rest }: {
+  kind?: ButtonKind; size?: 'sm' | 'md' | 'lg'; className?: string; children: ReactNode;
+} & React.ButtonHTMLAttributes<HTMLButtonElement>) {
+  const pad = size === 'sm' ? 'h-8 px-3 text-[13px]' : size === 'lg' ? 'h-12 px-6 text-base' : 'h-10 px-4';
+  return (
+    <button type="button" {...rest}
+      className={cx('inline-flex items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap transition disabled:opacity-50 disabled:cursor-not-allowed', pad, BUTTON[kind], className)}>
+      {children}
+    </button>
+  );
+}
+
+/** A 44 px round button that holds one icon. */
+export function IconButton({ label, className, children, ...rest }: {
+  label: string; className?: string; children: ReactNode;
+} & React.ButtonHTMLAttributes<HTMLButtonElement>) {
+  return (
+    <button type="button" aria-label={label} title={label} {...rest}
+      className={cx('inline-flex h-11 w-11 items-center justify-center rounded-full text-dim transition hover:bg-soft hover:text-ink', className)}>
+      {children}
+    </button>
+  );
+}
+
+// ───────── Small pieces ─────────
+
+type Tone = 'neutral' | 'pri' | 'ok' | 'warn' | 'err';
+const TONE: Record<Tone, string> = {
+  neutral: 'bg-soft text-dim',
+  pri: 'bg-pri-s text-pri',
+  ok: 'bg-ok/15 text-ok',
+  warn: 'bg-warn/15 text-warn',
+  err: 'bg-err/15 text-err',
+};
+
+export function Pill({ tone = 'neutral', children }: { tone?: Tone; children: ReactNode }) {
+  return <span className={cx('inline-flex h-6 items-center gap-1 rounded-full px-2.5 text-xs font-medium whitespace-nowrap', TONE[tone])}>{children}</span>;
+}
+
+export function Card({ className, children }: { className?: string; children: ReactNode }) {
+  return <div className={cx('rounded-2xl border border-line bg-card', className)}>{children}</div>;
+}
+
+export function PageHead({ title, sub, children }: { title: string; sub?: string; children?: ReactNode }) {
+  return (
+    <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+      <div className="min-w-0">
+        <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
+        {sub && <p className="mt-1 text-dim">{sub}</p>}
+      </div>
+      {children && <div className="flex flex-wrap items-center gap-2">{children}</div>}
+    </div>
+  );
+}
+
+export function Empty({ children }: { children: ReactNode }) {
+  return <div className="rounded-2xl border border-dashed border-line px-6 py-12 text-center text-dim">{children}</div>;
+}
+
+export function Stat({ label, value, hint }: { label: string; value: string; hint?: string }) {
+  return (
+    <Card className="p-4">
+      <div className="text-[13px] text-dim">{label}</div>
+      <div className="num mt-1 text-2xl font-semibold">{value}</div>
+      {hint && <div className="mt-1 text-xs text-mute">{hint}</div>}
+    </Card>
+  );
+}
+
+/** A generated cover: two colours and the title. Stands in until games have real cover art. */
+export function Cover({ colors, title, className, big }: { colors: [string, string]; title: string; className?: string; big?: boolean }) {
+  return (
+    <div className={cx('relative overflow-hidden', className)}
+      style={{ background: `radial-gradient(120% 120% at 20% 10%, ${colors[0]} 0%, ${colors[1]} 70%)` }}>
+      <div className="absolute inset-0 opacity-30" style={{ background: 'radial-gradient(60% 60% at 80% 90%, #ffffff55 0%, transparent 70%)' }} />
+      <div className={cx('absolute inset-x-0 bottom-0 p-3 font-semibold leading-tight text-white drop-shadow', big ? 'text-3xl sm:text-4xl p-6' : 'text-sm')}>{!big && title}</div>
+    </div>
+  );
+}
+
+/** A table that scrolls sideways inside its card instead of stretching the page on phones. */
+export function Table({ head, children }: { head: ReactNode; children: ReactNode }) {
+  return (
+    <div className="overflow-x-auto">
+      <table className="w-full min-w-[640px] border-collapse text-left">
+        <thead className="text-[13px] text-dim [&_th]:border-b [&_th]:border-line [&_th]:px-4 [&_th]:py-3 [&_th]:font-medium">{head}</thead>
+        <tbody className="[&_td]:border-b [&_td]:border-line/60 [&_td]:px-4 [&_td]:py-3 [&_tr:last-child_td]:border-0">{children}</tbody>
+      </table>
+    </div>
+  );
+}
+
+// ───────── Select ─────────
+
+export interface Option { value: string; label: string }
+
+/** A dropdown with a search box. Arrow keys move, Enter picks, Esc closes. */
+export function Select({ value, options, onChange, label, up, className }: {
+  value: string; options: Option[]; onChange: (value: string) => void; label?: string; up?: boolean; className?: string;
+}) {
+  const t = useT();
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState('');
+  const [cursor, setCursor] = useState(0);
+  const box = useRef<HTMLDivElement>(null);
+  const current = options.find((o) => o.value === value);
+  const shown = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return (q ? options.filter((o) => o.label.toLowerCase().includes(q)) : options).slice(0, 50);
+  }, [options, query]);
+
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); };
+    document.addEventListener('pointerdown', away);
+    return () => document.removeEventListener('pointerdown', away);
+  }, [open]);
+
+  const pick = (o: Option) => { onChange(o.value); setOpen(false); };
+  const toggle = () => { setQuery(''); setCursor(Math.max(0, options.findIndex((o) => o.value === value))); setOpen(!open); };
+  const key = (e: React.KeyboardEvent) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); setCursor((c) => Math.min(shown.length - 1, c + 1)); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setCursor((c) => Math.max(0, c - 1)); }
+    else if (e.key === 'Enter') { e.preventDefault(); if (shown[cursor]) pick(shown[cursor]); }
+    else if (e.key === 'Escape') setOpen(false);
+  };
+
+  return (
+    <div ref={box} className={cx('relative inline-block', className)}>
+      <button type="button" onClick={toggle} aria-haspopup="listbox" aria-expanded={open}
+        className="inline-flex h-10 w-full items-center justify-between gap-2 rounded-[10px] border border-line bg-panel px-3 text-left hover:border-mute">
+        <span className="truncate">{label && <span className="mr-1.5 text-mute">{label}</span>}{current?.label ?? ''}</span>
+        <ChevronDown size={16} className={cx('text-mute transition', open && 'rotate-180')} />
+      </button>
+      {open && (
+        <div className={cx('absolute z-40 min-w-full w-max max-w-[80vw] overflow-hidden rounded-xl border border-line bg-panel shadow-[0_16px_48px_rgba(0,0,0,.45)]', up ? 'bottom-full mb-1' : 'top-full mt-1')}>
+          <div className="flex items-center gap-2 border-b border-line px-3">
+            <Search size={15} className="text-mute" />
+            <input autoFocus value={query} onChange={(e) => { setQuery(e.target.value); setCursor(0); }} onKeyDown={key}
+              placeholder={t('Search', '検索', '搜索')} className="h-10 w-full min-w-28 bg-transparent outline-none placeholder:text-mute" />
+          </div>
+          <ul role="listbox" className="max-h-64 overflow-y-auto p-1">
+            {shown.map((o, i) => (
+              <li key={o.value} role="option" aria-selected={o.value === value}
+                onPointerEnter={() => setCursor(i)} onClick={() => pick(o)}
+                className={cx('flex cursor-pointer items-center justify-between gap-6 rounded-lg px-3 py-2', i === cursor && 'bg-soft')}>
+                <span className="truncate">{o.label}</span>
+                {o.value === value && <Check size={16} className="text-pri" />}
+              </li>
+            ))}
+            {!shown.length && <li className="px-3 py-3 text-mute">{t('Nothing found', '見つかりません', '没有找到')}</li>}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ───────── Modal ─────────
+
+/** A dialog that is also a form: Enter submits, Esc or a click on the backdrop closes. */
+export function Modal({ title, onClose, onSubmit, children, footer, wide }: {
+  title: string; onClose: () => void; onSubmit?: () => void; children: ReactNode; footer?: ReactNode; wide?: boolean;
+}) {
+  const t = useT();
+  const downOnBackdrop = useRef(false);
+  useEffect(() => {
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    document.addEventListener('keydown', esc);
+    return () => document.removeEventListener('keydown', esc);
+  }, [onClose]);
+  const submit = (e: FormEvent) => { e.preventDefault(); onSubmit?.(); };
+  return createPortal(
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-0 backdrop-blur-[2px] sm:items-center sm:p-6"
+      // Close only when both press and release happen on the backdrop, so a drag out of a field does not close it.
+      onPointerDown={(e) => { downOnBackdrop.current = e.target === e.currentTarget; }}
+      onPointerUp={(e) => { if (downOnBackdrop.current && e.target === e.currentTarget) onClose(); }}>
+      <form onSubmit={submit} role="dialog" aria-modal="true" aria-label={title}
+        className={cx('flex max-h-[92vh] w-full flex-col rounded-t-2xl border border-line bg-panel shadow-[0_24px_70px_rgba(0,0,0,.6)] sm:rounded-2xl', wide ? 'sm:max-w-2xl' : 'sm:max-w-md')}>
+        <div className="flex items-center justify-between gap-3 border-b border-line py-2 pl-5 pr-2">
+          <h2 className="truncate text-lg font-semibold">{title}</h2>
+          <IconButton label={t('Close', '閉じる', '关闭')} onClick={onClose}><X size={20} /></IconButton>
+        </div>
+        <div className="overflow-y-auto p-5">{children}</div>
+        {footer && <div className="flex flex-wrap justify-end gap-2 border-t border-line p-4">{footer}</div>}
+      </form>
+    </div>,
+    document.body,
+  );
+}
+
+// ───────── Pager ─────────
+
+const SIZES = [10, 20, 50, 100];
+
+/** Page state shared by every list: the chosen page size is remembered across lists. */
+export function usePaged<R>(rows: R[]) {
+  const [size, setSizeState] = useState(() => Number(localStorage.getItem('mw.pageSize')) || 10);
+  const [page, setPage] = useState(1);
+  const pages = Math.max(1, Math.ceil(rows.length / size));
+  const at = Math.min(page, pages);
+  const setSize = (n: number) => { localStorage.setItem('mw.pageSize', String(n)); setSizeState(n); setPage(1); };
+  return { rows: rows.slice((at - 1) * size, at * size), total: rows.length, page: at, pages, size, setPage, setSize };
+}
+
+export function Pager({ total, page, pages, size, setPage, setSize }: {
+  total: number; page: number; pages: number; size: number; setPage: (p: number) => void; setSize: (n: number) => void;
+}) {
+  const t = useT();
+  // At most seven page buttons; the rest collapse into gaps.
+  const list: (number | null)[] = [];
+  for (let p = 1; p <= pages; p++) {
+    if (p === 1 || p === pages || Math.abs(p - page) <= 1 || pages <= 7) list.push(p);
+    else if (list[list.length - 1] !== null) list.push(null);
+  }
+  const cell = 'inline-flex h-8 min-w-8 items-center justify-center rounded-lg px-2 text-[13px]';
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-[13px] text-dim">
+      <div className="flex items-center gap-2">
+        <span>{t(`${total} in total`, `全 ${total} 件`, `共 ${total} 条`)}</span>
+        <span className="flex overflow-hidden rounded-lg border border-line">
+          {SIZES.map((n) => (
+            <button key={n} type="button" onClick={() => setSize(n)} className={cx('h-8 px-2.5', n === size ? 'bg-soft text-ink' : 'hover:bg-soft')}>{n}</button>
+          ))}
+        </span>
+      </div>
+      <div className="flex items-center gap-1">
+        <button type="button" disabled={page <= 1} onClick={() => setPage(page - 1)} aria-label={t('Previous', '前へ', '上一页')} className={cx(cell, 'hover:bg-soft disabled:opacity-40')}><ChevronLeft size={16} /></button>
+        {list.map((p, i) => p === null
+          ? <span key={'gap' + i} className={cx(cell, 'text-mute')}>…</span>
+          : <button key={p} type="button" onClick={() => setPage(p)} className={cx(cell, 'num', p === page ? 'bg-pri text-pri-ink' : 'hover:bg-soft')}>{p}</button>)}
+        <button type="button" disabled={page >= pages} onClick={() => setPage(page + 1)} aria-label={t('Next', '次へ', '下一页')} className={cx(cell, 'hover:bg-soft disabled:opacity-40')}><ChevronRight size={16} /></button>
+      </div>
+    </div>
+  );
+}
+
+// ───────── Toast ─────────
+
+type ToastItem = { id: number; text: string; bad: boolean };
+let pushToast: (item: ToastItem) => void = () => {};
+let nextToast = 1;
+
+/** Show a short floating notice. Errors stay longer. */
+export function toast(text: string, bad = false) {
+  pushToast({ id: nextToast++, text, bad });
+}
+
+export function ToastHost() {
+  const [items, setItems] = useState<ToastItem[]>([]);
+  useEffect(() => {
+    pushToast = (item) => {
+      setItems((list) => [...list, item]);
+      setTimeout(() => setItems((list) => list.filter((x) => x.id !== item.id)), item.bad ? 7000 : 3000);
+    };
+    return () => { pushToast = () => {}; };
+  }, []);
+  return createPortal(
+    <div className="pointer-events-none fixed inset-x-0 top-4 z-[60] flex flex-col items-center gap-2 px-4">
+      {items.map((x) => (
+        <button key={x.id} type="button" onClick={() => setItems((list) => list.filter((y) => y.id !== x.id))}
+          className={cx('pointer-events-auto max-w-md rounded-full border px-4 py-2 text-sm shadow-[0_12px_32px_rgba(0,0,0,.45)]', x.bad ? 'border-err/40 bg-err/15 text-err' : 'border-line bg-panel text-ink')}>
+          {x.text}
+        </button>
+      ))}
+    </div>,
+    document.body,
+  );
+}
+
+// ───────── Fields ─────────
+
+export function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
+  return (
+    <label className="mb-4 block last:mb-0">
+      <span className="mb-1.5 block text-[13px] text-dim">{label}</span>
+      {children}
+      {hint && <span className="mt-1.5 block text-xs text-mute">{hint}</span>}
+    </label>
+  );
+}
+
+export const inputClass = 'h-10 w-full rounded-[10px] border border-line bg-panel px-3 outline-none placeholder:text-mute focus:border-pri';

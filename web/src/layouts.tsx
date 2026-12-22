@@ -1,0 +1,217 @@
+// The two frames of the site: the player frame (top bar, bottom tabs on phones) and the
+// console frame (side menu) shared by the creator studio and the company admin.
+
+import {
+  ChevronRight, Compass, Gamepad2, Home, Images, Languages, LayoutGrid, Menu, Moon, Search, ShieldCheck,
+  Sparkles, Sun, Trophy, Users, Wallet, X, type LucideIcon,
+} from 'lucide-react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { ME, REVIEW_QUEUE } from './data';
+import { LANGS, useLang, useT, type Lang } from './i18n';
+import { Link, navigate, usePath } from './router';
+import { Button, IconButton, Select, cx } from './ui';
+
+function useTheme() {
+  const [theme, set] = useState(() => localStorage.getItem('mw.theme') ?? 'dark');
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem('mw.theme', theme);
+  }, [theme]);
+  return { theme, toggle: () => set(theme === 'dark' ? 'light' : 'dark') };
+}
+
+function Brand({ to, tag }: { to: string; tag?: string }) {
+  return (
+    <Link to={to} className="flex shrink-0 items-center gap-2 whitespace-nowrap font-semibold tracking-tight">
+      <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-pri text-pri-ink"><Gamepad2 size={18} /></span>
+      <span className="text-[17px]">SpareNets <span className="text-pri">Game</span></span>
+      {tag && <span className="rounded-full bg-soft px-2 py-0.5 text-xs font-medium text-dim">{tag}</span>}
+    </Link>
+  );
+}
+
+function Tools() {
+  const t = useT();
+  const { lang, setLang } = useLang();
+  const { theme, toggle } = useTheme();
+  return (
+    <>
+      {/* Phones get a one-tap language button instead of the dropdown. */}
+      <div className="hidden sm:block"><Select value={lang} options={LANGS.map((l) => ({ value: l.id, label: l.label }))} onChange={(v) => setLang(v as Lang)} className="w-32" /></div>
+      <IconButton label={t('Language', '言語', '语言')} className="sm:hidden" onClick={() => setLang(LANGS[(LANGS.findIndex((l) => l.id === lang) + 1) % LANGS.length].id)}><Languages size={20} /></IconButton>
+      <IconButton label={theme === 'dark' ? t('Light theme', 'ライトテーマ', '浅色主题') : t('Dark theme', 'ダークテーマ', '深色主题')} onClick={toggle}>
+        {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
+      </IconButton>
+    </>
+  );
+}
+
+// ───────── Player frame ─────────
+
+export function PlayerShell({ children }: { children: ReactNode }) {
+  const t = useT();
+  const path = usePath();
+  const [query, setQuery] = useState('');
+  const tabs: { to: string; label: string; icon: LucideIcon }[] = [
+    { to: '/', label: t('Home', 'ホーム', '首页'), icon: Home },
+    { to: '/browse', label: t('Browse', 'さがす', '分类'), icon: Compass },
+    { to: '/rank', label: t('Rankings', 'ランキング', '排行'), icon: Trophy },
+  ];
+  const on = (to: string) => (to === '/' ? path === '/' : path.startsWith(to));
+  const search = (e: React.FormEvent) => { e.preventDefault(); navigate('/browse' + (query.trim() ? '?q=' + encodeURIComponent(query.trim()) : '')); };
+  return (
+    <div className="flex min-h-full flex-col">
+      <header className="sticky top-0 z-30 border-b border-line bg-bg/85 backdrop-blur">
+        <div className="mx-auto flex h-16 max-w-[1280px] items-center gap-3 px-4 lg:px-6">
+          <Brand to="/" />
+          <nav className="ml-4 hidden items-center gap-1 md:flex">
+            {tabs.map((x) => (
+              <Link key={x.to} to={x.to} className={cx('rounded-full px-3.5 py-2 text-[15px] font-medium transition', on(x.to) ? 'bg-soft text-ink' : 'text-dim hover:text-ink')}>{x.label}</Link>
+            ))}
+          </nav>
+          <form onSubmit={search} className="ml-auto hidden h-10 w-64 items-center gap-2 rounded-full border border-line bg-panel px-3.5 focus-within:border-pri lg:flex">
+            <Search size={16} className="text-mute" />
+            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('Search games', 'ゲームを検索', '搜索游戏')} className="w-full bg-transparent outline-none placeholder:text-mute" />
+          </form>
+          <div className="ml-auto flex items-center gap-1 lg:ml-0">
+            <Tools />
+            <Button kind="primary" className="ml-1" onClick={() => navigate('/studio')}><Sparkles size={17} /><span className="hidden sm:inline">{t('Create', 'つくる', '创作')}</span></Button>
+          </div>
+        </div>
+      </header>
+      <main className="mx-auto w-full max-w-[1280px] flex-1 px-4 pb-24 pt-5 md:pb-10 lg:px-6">{children}</main>
+      <footer className="hidden border-t border-line py-6 text-center text-[13px] text-mute md:block">
+        {t('Games here are made by their creators, who own them.', 'ここのゲームは作者がつくり、権利は作者にあります。', '这里的游戏由创作者创作，版权归创作者所有。')}
+        <span className="mx-2">·</span>
+        <Link to="/admin" className="hover:text-ink">{t('Company console', '管理コンソール', '公司管理台')}</Link>
+      </footer>
+      {/* Phones get bottom tabs within thumb reach. */}
+      <nav className="fixed inset-x-0 bottom-0 z-30 flex border-t border-line bg-bg/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
+        {[...tabs, { to: '/studio', label: t('Create', 'つくる', '创作'), icon: Sparkles }].map((x) => (
+          <Link key={x.to} to={x.to} className={cx('flex h-16 flex-1 flex-col items-center justify-center gap-1 text-[11px] font-medium', on(x.to) ? 'text-pri' : 'text-dim')}>
+            <x.icon size={22} />{x.label}
+          </Link>
+        ))}
+      </nav>
+    </div>
+  );
+}
+
+// ───────── Console frame ─────────
+
+interface MenuGroup { key: string; icon: LucideIcon; label: string; items: { to: string; label: string; count?: number }[] }
+
+function SideMenu({ groups, onPick }: { groups: MenuGroup[]; onPick?: () => void }) {
+  const path = usePath();
+  const holds = (g: MenuGroup) => g.items.some((i) => i.to === path);
+  const [open, setOpen] = useState<Record<string, boolean>>({});
+  // The group of the current page is always open; others stay as the person left them.
+  const isOpen = (g: MenuGroup) => open[g.key] ?? holds(g);
+  return (
+    <nav className="flex flex-col gap-1 p-3">
+      {groups.map((g) => (
+        <div key={g.key}>
+          <button type="button" onClick={() => setOpen({ ...open, [g.key]: !isOpen(g) })}
+            className="flex h-11 w-full items-center gap-3 rounded-xl px-3 text-left font-medium text-dim hover:bg-soft hover:text-ink">
+            <g.icon size={20} /><span className="flex-1 truncate">{g.label}</span>
+            <ChevronRight size={16} className={cx('text-mute transition', isOpen(g) && 'rotate-90')} />
+          </button>
+          {isOpen(g) && (
+            <div className="mb-1 mt-0.5 flex flex-col gap-0.5">
+              {g.items.map((i) => (
+                <Link key={i.to} to={i.to} onClick={onPick}
+                  className={cx('flex h-10 items-center justify-between rounded-xl pl-11 pr-3', i.to === path ? 'bg-pri text-pri-ink' : 'text-dim hover:bg-soft hover:text-ink')}>
+                  <span className="truncate">{i.label}</span>
+                  {i.count !== undefined && <span className={cx('num rounded-full px-2 text-xs', i.to === path ? 'bg-white/20' : 'bg-soft')}>{i.count}</span>}
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
+      ))}
+    </nav>
+  );
+}
+
+function ConsoleShell({ tag, home, groups, side, children }: { tag: string; home: string; groups: MenuGroup[]; side?: ReactNode; children: ReactNode }) {
+  const t = useT();
+  const path = usePath();
+  const [drawer, setDrawer] = useState(false);
+  useEffect(() => setDrawer(false), [path]);
+  const crumb = groups.flatMap((g) => g.items.map((i) => ({ g, i }))).find((x) => x.i.to === path);
+  return (
+    <div className="flex min-h-full">
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-line bg-panel lg:flex">
+        <div className="flex h-16 items-center px-4"><Brand to={home} tag={tag} /></div>
+        <div className="flex-1 overflow-y-auto"><SideMenu groups={groups} /></div>
+        {side && <div className="border-t border-line p-3">{side}</div>}
+      </aside>
+      {drawer && (
+        <div className="fixed inset-0 z-40 lg:hidden">
+          <div className="absolute inset-0 bg-black/60" onClick={() => setDrawer(false)} />
+          <aside className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col border-r border-line bg-panel">
+            <div className="flex h-16 items-center justify-between pl-4 pr-2">
+              <Brand to={home} tag={tag} />
+              <IconButton label={t('Close', '閉じる', '关闭')} onClick={() => setDrawer(false)}><X size={20} /></IconButton>
+            </div>
+            <div className="flex-1 overflow-y-auto"><SideMenu groups={groups} onPick={() => setDrawer(false)} /></div>
+            {side && <div className="border-t border-line p-3">{side}</div>}
+          </aside>
+        </div>
+      )}
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="sticky top-0 z-30 flex h-16 items-center gap-2 border-b border-line bg-bg/85 px-3 backdrop-blur lg:px-6">
+          <IconButton label={t('Menu', 'メニュー', '菜单')} className="lg:hidden" onClick={() => setDrawer(true)}><Menu size={20} /></IconButton>
+          <div className="min-w-0 truncate text-dim">
+            {crumb && <><span className="hidden sm:inline">{crumb.g.label}<span className="mx-2 text-mute">/</span></span><span className="text-ink">{crumb.i.label}</span></>}
+          </div>
+          <div className="ml-auto flex items-center gap-1">
+            <Tools />
+            <Button kind="ghost" onClick={() => navigate('/')}><Home size={17} /><span className="hidden sm:inline">{t('Player site', 'プレイヤーサイト', '玩家前台')}</span></Button>
+          </div>
+        </header>
+        <main className="mx-auto w-full max-w-[1180px] flex-1 px-4 py-6 lg:px-8">{children}</main>
+      </div>
+    </div>
+  );
+}
+
+export function StudioShell({ children }: { children: ReactNode }) {
+  const t = useT();
+  const groups: MenuGroup[] = [
+    { key: 'make', icon: Sparkles, label: t('Create', 'つくる', '创作'), items: [
+      { to: '/studio', label: t('New game', '新しいゲーム', '新游戏') },
+      { to: '/studio/games', label: t('My games', 'マイゲーム', '我的游戏') },
+    ] },
+    { key: 'assets', icon: Images, label: t('Assets', '素材', '素材'), items: [
+      { to: '/studio/assets', label: t('Asset library', '素材ライブラリ', '素材管理器') },
+    ] },
+    { key: 'money', icon: Wallet, label: t('Earnings', '収益', '收益'), items: [
+      { to: '/studio/earnings', label: t('Credit and payouts', 'クレジットと支払い', '额度与结算') },
+    ] },
+  ];
+  const side = (
+    <div className="rounded-xl bg-soft p-3">
+      <div className="text-xs text-dim">{t('Creation credit', '制作クレジット', '创作额度')}</div>
+      <div className="num text-xl font-semibold">${ME.credit.toFixed(2)}</div>
+      <div className="mt-1 text-xs text-mute">{t('Invited creators start with $50.', '招待クリエイターは $50 から始まります。', '受邀创作者初始赠送 50 美元。')}</div>
+    </div>
+  );
+  return <ConsoleShell tag={t('Studio', 'スタジオ', '创作台')} home="/studio" groups={groups} side={side}>{children}</ConsoleShell>;
+}
+
+export function AdminShell({ children }: { children: ReactNode }) {
+  const t = useT();
+  const groups: MenuGroup[] = [
+    { key: 'games', icon: LayoutGrid, label: t('Games', 'ゲーム', '游戏'), items: [
+      { to: '/admin', label: t('Review queue', '審査待ち', '待审核'), count: REVIEW_QUEUE.length },
+      { to: '/admin/games', label: t('All games', 'すべてのゲーム', '全部游戏') },
+      { to: '/admin/featured', label: t('Featured', 'おすすめ', '推荐位') },
+    ] },
+    { key: 'people', icon: Users, label: t('Creators', 'クリエイター', '创作者'), items: [
+      { to: '/admin/creators', label: t('Creators and invites', 'クリエイターと招待', '创作者与邀请') },
+    ] },
+  ];
+  const side = <div className="flex items-center gap-2 px-1 text-[13px] text-dim"><ShieldCheck size={16} />{t('Company staff only', '社内スタッフ専用', '仅限公司员工')}</div>;
+  return <ConsoleShell tag={t('Admin', '管理', '管理台')} home="/admin" groups={groups} side={side}>{children}</ConsoleShell>;
+}
