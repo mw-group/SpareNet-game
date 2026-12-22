@@ -1,0 +1,294 @@
+// How everything looks. Every thing is made of shapes; naming its picture in READY switches that one thing to
+// its file in assets/. art.md lists size and content of each file. Boards, roads and posts have many
+// lengths, so they are always drawn here.
+import type { Actor, Ctx, ShapeDef } from '../../../engine/api/core';
+import { BALL_R, GRASS, MOCHI_R, type Thing } from './rules';
+
+export const W = 960;
+export const H = 540;
+
+export const PAL = {
+  ink: '#3a2b3f', text: '#fff8ec', dim: '#d8c4b8', panel: '#4a3348', panelLit: '#7a5468', accent: '#e4572e', gold: '#ffd166', white: '#ffffff',
+  mochi: '#fffaf0', mochiShade: '#eadccb', blush: '#f7b7a8',
+  wood: '#b9793f', woodDark: '#8d5628', woodLight: '#dca566', board: '#f0bd72', boardDark: '#c98a45', boardLight: '#ffdb9c',
+  post: '#7d5136', postDark: '#5f3b28', box: '#d9734e', boxDark: '#a94d33', boxLight: '#f19a72',
+  stone: '#8b8fa3', stoneDark: '#6a6d82', stoneLight: '#b4b8c9', iron: '#51495e', ironLight: '#8a8099',
+  lantern: '#ef4b3f', lanternDark: '#b9302d', lanternLight: '#ffb35c', rope: '#6b4a35',
+  lacquer: '#2f2437', lacquerRed: '#c93a3a', rice: '#fffdf6', nori: '#2c3a35',
+  rabbit: '#fff6ec', rabbitShade: '#ecd9cd', scarf: '#3e8fb0', bamboo: '#8fae4f', bambooDark: '#678235',
+};
+
+export const clamp = (v: number, lo: number, hi: number): number => Math.max(lo, Math.min(hi, v));
+export const rect = (width: number, height: number, color: string, radius = 0): ShapeDef => ({ kind: 'rect', width, height, color, radius });
+export const circle = (radius: number, color: string): ShapeDef => ({ kind: 'circle', radius, color });
+
+export function put(ctx: Ctx, x: number, y: number, layer: number, shape: ShapeDef, angle = 0): Actor {
+  const a = ctx.world.spawn({ x, y, shape, layer });
+  if (angle) a.angle = angle;
+  return a;
+}
+export function label(ctx: Ctx, x: number, y: number, text: string, size: number, color: string, layer = 60): Actor {
+  return ctx.world.spawn({ x, y, text: { text, size, color, align: 'center' }, layer });
+}
+
+// ───────── Pictures ─────────
+
+const READY: string[] = [];
+
+/** Display size of every picture. The files may be larger, for sharp screens. */
+export const SIZE: Record<string, [number, number]> = {
+  ball: [36, 36], mochi: [48, 26], mochi_side: [40, 34], mochi_air: [32, 32], stone: [48, 48], lantern: [52, 62], box: [40, 40], lunchbox: [96, 66],
+  rabbit: [60, 84], arm: [84, 24], tower: [96, 200],
+  sky1: [1000, 580], sky2: [1000, 580], sky3: [1000, 580], hills1: [1000, 260], hills2: [1000, 260], hills3: [1000, 260], moon: [220, 220], grass: [1000, 60],
+};
+export const IMAGES: Record<string, string> = Object.fromEntries(Object.keys(SIZE).filter((n) => READY.includes(n)).map((n) => [n, n + '.png']));
+
+/** One shape of a look: offset from the middle of the thing, shape, own angle, name for motion. */
+type Part = [number, number, ShapeDef, number?, string?];
+
+/** Something drawn as a set of shapes that turn together or, once its picture exists, as that picture. */
+export class Look {
+  readonly drawn: boolean;
+  private parts: { a: Actor; ox: number; oy: number; rot: number; role: string }[] = [];
+  constructor(private ctx: Ctx, name: string, private layer: number, parts: Part[], size?: [number, number], oy = 0) {
+    this.drawn = Boolean(IMAGES[name]);
+    if (this.drawn) {
+      const [width, height] = size ?? SIZE[name];
+      this.parts.push({ a: ctx.world.spawn({ x: 0, y: 0, layer, image: name, size: { width, height } }), ox: 0, oy, rot: 0, role: 'picture' });
+    } else for (const p of parts) this.add(p);
+  }
+  add([ox, oy, shape, rot = 0, role = '']: Part): void {
+    this.parts.push({ a: put(this.ctx, 0, 0, this.layer + this.parts.length * 0.001, shape), ox, oy, rot, role });
+  }
+  place(x: number, y: number, angle = 0, sx = 1, sy = 1): void {
+    const c = Math.cos((angle * Math.PI) / 180), s = Math.sin((angle * Math.PI) / 180);
+    for (const p of this.parts) {
+      const ox = p.ox * sx, oy = p.oy * sy;
+      p.a.x = x + ox * c - oy * s;
+      p.a.y = y + ox * s + oy * c;
+      p.a.angle = angle + p.rot;
+      p.a.scaleX = sx;
+      p.a.scaleY = sy;
+    }
+  }
+  /** Show or hide the shapes with one name, for blinking eyes and the like. */
+  show(role: string, on: boolean): void { for (const p of this.parts) if (p.role === role) p.a.visible = on; }
+  set visible(v: boolean) { for (const p of this.parts) p.a.visible = v; }
+  set alpha(v: number) { for (const p of this.parts) p.a.alpha = v; }
+  kill(): void { for (const p of this.parts) p.a.kill(); }
+}
+
+// ───────── Things ─────────
+
+function boardParts(w: number, h: number, base: string, dark: string, light: string): Part[] {
+  const parts: Part[] = [[0, 0, rect(w, h, dark, 4)], [0, 1.5, rect(w - 3, h - 5, base, 3)], [0, h / 2 - 2.5, rect(w - 8, 3, light, 1.5)]];
+  for (let i = 1; i < Math.floor(w / 46); i++) parts.push([(i - w / 92) * 46, -0.5, rect(2, h - 7, dark, 1)]);
+  return parts;
+}
+
+const RICE: Part[] = [
+  [0, 0, circle(BALL_R + 1, PAL.mochiShade)], [0, 1, circle(BALL_R, PAL.rice)], [0, -9, rect(18, 12, PAL.nori, 3)],
+  [-5, 3, circle(1.9, PAL.ink), 0, 'eye'], [5, 3, circle(1.9, PAL.ink), 0, 'eye'], [-9, -1, circle(2.4, PAL.blush)], [9, -1, circle(2.4, PAL.blush)],
+];
+
+export function riceBall(ctx: Ctx, layer: number): Look { return new Look(ctx, 'ball', layer, RICE); }
+
+/** The look of a thing of the rules, placed on it every frame. */
+export function lookOf(ctx: Ctx, th: Thing): Look {
+  const { w, h, r } = th;
+  switch (th.look) {
+    case 'road': return new Look(ctx, 'road', 10, boardParts(w, h, PAL.wood, PAL.woodDark, PAL.woodLight));
+    case 'post': return new Look(ctx, 'post', 8, [
+      [0, 0, rect(w, h, PAL.postDark, 3)], [-1.5, 0, rect(w - 6, h, PAL.post, 2)], [0, h / 2 - 5, rect(w + 6, 10, PAL.postDark, 3)],
+      ...Array.from({ length: Math.floor(h / 70) }, (_, i): Part => [0, h / 2 - 50 - i * 70, rect(w, 4, PAL.postDark)]),
+    ]);
+    case 'plank': return new Look(ctx, 'plank', 12, boardParts(w, h, PAL.board, PAL.boardDark, PAL.boardLight));
+    case 'peg': return new Look(ctx, 'peg', 13, [[0, 0, circle(r, PAL.iron)], [-r * 0.25, r * 0.25, circle(r * 0.4, PAL.ironLight)]]);
+    case 'box': {
+      const k = Math.min(w, h);
+      return new Look(ctx, 'box', 11, [
+        [0, 0, rect(w, h, PAL.boxDark, 4)], [0, 0, rect(w - 6, h - 6, PAL.box, 2)], [0, 0, rect(k * 0.42, k * 0.42, PAL.boxLight, k * 0.21)], [0, 0, rect(k * 0.2, k * 0.2, PAL.boxDark, k * 0.1)],
+        [0, h / 2 - 3, rect(w, 5, PAL.boxLight, 2)],
+      ], [w, h]);
+    }
+    case 'stone': return new Look(ctx, 'stone', 12, [
+      [0, 0, circle(r, PAL.stoneDark)], [-1, 1.5, circle(r - 2.5, PAL.stone)], [-r * 0.35, r * 0.4, circle(r * 0.28, PAL.stoneLight)],
+      [-r * 0.25, 0, rect(r * 0.32, 2.5, PAL.ink, 1), -14], [r * 0.3, 0, rect(r * 0.32, 2.5, PAL.ink, 1), 14], [0, -r * 0.4, rect(r * 0.4, 2.5, PAL.ink, 1)],
+    ], [r * 2 + 2, r * 2 + 2]);
+    case 'lantern': return new Look(ctx, 'lantern', 14, [
+      [0, 0, circle(r * 2.1, PAL.lanternLight + '1c')], [0, 0, rect(r * 2, r * 1.8, PAL.lantern, r * 0.85)], [0, 0, rect(r * 1.1, r * 1.8, PAL.lanternLight, r * 0.5)],
+      ...[-0.5, 0, 0.5].map((k): Part => [0, k * r, rect(r * (k ? 1.8 : 2), 2, PAL.lanternDark)]),
+      [0, r * 0.92, rect(r * 0.9, 6, PAL.lacquer, 2)], [0, -r * 0.92, rect(r * 0.9, 6, PAL.lacquer, 2)],
+    ], [r * 2.3, r * 2.6]);
+    case 'mochi': {
+      const look = th.flat
+        ? new Look(ctx, 'mochi', 20, [
+          [0, 5, rect(46, 13, PAL.mochiShade, 6)], [0, 7, rect(44, 12, PAL.mochi, 6)], [0, 9, rect(28, 12, PAL.mochi, 6)], [-16, 0, rect(9, 14, PAL.mochi, 4)], [15, 1, rect(8, 11, PAL.mochi, 4)],
+          [-5, 10, circle(1.6, PAL.ink)], [5, 10, circle(1.6, PAL.ink)], [-10, 7, circle(2, PAL.blush)], [10, 7, circle(2, PAL.blush)],
+        ], undefined, 4)
+        : new Look(ctx, 'mochi_side', 20, [
+          [0, -1, circle(MOCHI_R + 1, PAL.mochiShade)], [0, 0, circle(MOCHI_R, PAL.mochi)], [0, -11, rect(34, 11, PAL.mochi, 5)],
+          [-4, 4, circle(1.6, PAL.ink)], [4, 4, circle(1.6, PAL.ink)], [-9, 1, circle(2, PAL.blush)], [9, 1, circle(2, PAL.blush)],
+        ], undefined, 0);
+      return look;
+    }
+    default: return new Look(ctx, '', 5, []);
+  }
+}
+
+/** The lunch box is one thing to look at but three to bump into, so it is drawn apart. */
+export function lunchBox(ctx: Ctx, x: number, y: number): { lid(open: number): void } {
+  put(ctx, x, (y - 2 + GRASS) / 2, 7, rect(56, y - 2 - GRASS, PAL.post, 4));
+  put(ctx, x + 18, (y - 2 + GRASS) / 2, 7.1, rect(20, y - 2 - GRASS, PAL.postDark, 4));
+  if (IMAGES.lunchbox) {
+    const a = ctx.world.spawn({ x, y: y + 22, layer: 15, image: 'lunchbox', size: { width: 96, height: 66 } });
+    return { lid: (k) => { a.scaleY = 1 + Math.sin(k * Math.PI) * 0.12; } };
+  }
+  put(ctx, x, y + 14, 9, rect(76, 30, PAL.lacquer, 3));
+  put(ctx, x + 38, y + 26, 15, rect(8, 54, PAL.lacquerRed, 3));
+  put(ctx, x - 38, y + 13, 15, rect(8, 28, PAL.lacquerRed, 3));
+  put(ctx, x, y + 3, 15, rect(84, 10, PAL.lacquerRed, 4));
+  put(ctx, x - 22, y + 14, 9.1, circle(8, '#f2c14e'));
+  put(ctx, x + 24, y + 15, 9.1, circle(9, '#7fae5a'));
+  put(ctx, x + 38, y + 68, 14, rect(3, 34, PAL.ink));
+  const cloth = put(ctx, x + 50, y + 77, 14, rect(24, 15, PAL.accent, 3));
+  const dot = put(ctx, x + 50, y + 77, 14.1, circle(4, PAL.white));
+  return { lid: (k) => { const s = 1 + Math.sin(k * Math.PI) * 0.4; cloth.scaleY = s; dot.scaleX = dot.scaleY = s; } };
+}
+
+// ───────── The rabbit and its catapult ─────────
+
+export const PIVOT = { x: -444, y: -16 };
+const ARM = 46;
+
+export class Thrower {
+  private body: Look;
+  private arm: Look;
+  private cup: Look;
+  private swing = 1;
+  private t = 0;
+  cheer = false;
+  constructor(ctx: Ctx, private x = -442, private foot = -40) {
+    if (IMAGES.tower) ctx.world.spawn({ x: x + 2, y: foot - 100, layer: 6, image: 'tower', size: { width: 96, height: 200 } });
+    else {
+      for (const s of [-1, 1]) put(ctx, x + s * 26, (foot + GRASS) / 2, 6, rect(12, foot - GRASS, PAL.postDark, 2));
+      for (const [y, a] of [[foot - 60, 32], [foot - 60, -32], [foot - 140, 32], [foot - 140, -32]]) put(ctx, x, y, 5.9, rect(74, 7, PAL.post, 2), a);
+      put(ctx, x, foot - 6, 6.2, rect(84, 13, PAL.woodDark, 3));
+      put(ctx, x, foot - 3, 6.3, rect(82, 6, PAL.woodLight, 2));
+    }
+    this.arm = new Look(ctx, 'arm', 7, [
+      [ARM / 2 - 6, 0, rect(ARM + 12, 8, PAL.bambooDark, 4)], [ARM / 2 - 6, 1, rect(ARM + 10, 5, PAL.bamboo, 2)], [6, 0, rect(3, 9, PAL.bambooDark, 1)], [24, 0, rect(3, 9, PAL.bambooDark, 1)],
+      [ARM, 4, rect(26, 8, PAL.woodDark, 4)],
+    ]);
+    this.cup = new Look(ctx, '', 7.2, [[0, 0, circle(6, PAL.iron)], [0, -14, rect(8, 22, PAL.woodDark, 2)]]);
+    this.body = new Look(ctx, 'rabbit', 7.5, [
+      [-7, 66, rect(9, 32, PAL.rabbitShade, 4), 10], [5, 67, rect(9, 32, PAL.rabbit, 4), -6], [5, 66, rect(4, 22, PAL.blush, 2), -6],
+      [-13, 14, circle(6, PAL.white)], [0, 15, rect(28, 30, PAL.rabbit, 13)], [-6, 3, rect(13, 7, PAL.rabbitShade, 3)], [8, 3, rect(13, 7, PAL.rabbitShade, 3)],
+      [1, 40, rect(34, 28, PAL.rabbit, 13)], [1, 27, rect(28, 7, PAL.scarf, 3)], [-12, 21, rect(7, 14, PAL.scarf, 3), 12],
+      [6, 42, circle(2.6, PAL.ink)], [15, 42, circle(2.2, PAL.ink)], [11, 37, circle(1.8, PAL.accent)], [1, 37, circle(3, PAL.blush)],
+    ], undefined, 42);
+    this.step(0);
+  }
+  throwNow(): void { this.swing = 0; }
+  /** Where the mochi waits in the cup. */
+  get rest(): { x: number; y: number } { const a = (this.angle * Math.PI) / 180; return { x: PIVOT.x + Math.cos(a) * ARM - Math.sin(a) * 14, y: PIVOT.y + Math.sin(a) * ARM + Math.cos(a) * 14 }; }
+  private get angle(): number {
+    const k = this.swing;
+    return k < 0.12 ? 12 + (k / 0.12) * 96 : k < 0.45 ? 108 : 108 - Math.min(1, (k - 0.45) / 0.4) * 96;
+  }
+  step(dt: number): void {
+    this.t += dt;
+    this.swing += dt;
+    this.arm.place(PIVOT.x, PIVOT.y, this.angle);
+    this.cup.place(PIVOT.x, PIVOT.y);
+    const hop = this.cheer ? Math.abs(Math.sin(this.t * 7)) * 14 : 0, breathe = Math.sin(this.t * 2.6) * 0.015, kick = this.swing < 0.3 ? -0.1 * (1 - this.swing / 0.3) : 0;
+    this.body.place(this.x - 16, this.foot + hop, this.swing < 0.3 ? -8 : 0, 0.82 * (1 - breathe), 0.82 * (1 + breathe + kick));
+  }
+}
+
+// ───────── Backdrop ─────────
+
+interface Theme { sky: string[]; moon: string; halo: string; hills: string[]; grass: string; grassDark: string; reed: string; song: string }
+export const THEMES: Theme[] = [
+  { sky: ['#f6a25e', '#f7b06a', '#f9bf7b', '#fbce90', '#fddcaa'], moon: '#fff3d0', halo: '#fff3d033', hills: ['#dd8456', '#b9644e', '#8c4c4d'], grass: '#7c8f45', grassDark: '#5c7038', reed: '#ffe0a3', song: 'dusk' },
+  { sky: ['#5b4a86', '#6f5492', '#87609b', '#a26fa1', '#c084a4'], moon: '#fff6dc', halo: '#fff6dc2c', hills: ['#6d5088', '#54427a', '#3f3566'], grass: '#4f7a5c', grassDark: '#3a5f4c', reed: '#e6cfe0', song: 'moon' },
+  { sky: ['#5f9fb5', '#79b0ba', '#97c1bd', '#b8d1be', '#d9dfbd'], moon: '#fffdf0', halo: '#fffdf03a', hills: ['#7fae9f', '#5b9088', '#417471'], grass: '#7fa04f', grassDark: '#5d8040', reed: '#fff0c4', song: 'dusk' },
+];
+export const themeOf = (level: number): number => Math.min(2, Math.floor(level / 5));
+
+/** Sky, moon, hills and grass; the result moves the reeds and clouds. */
+export function backdrop(ctx: Ctx, index: number): (dt: number) => void {
+  const th = THEMES[index], r = ctx.random, n = index + 1;
+  if (IMAGES['sky' + n]) ctx.world.spawn({ x: 0, y: 0, layer: -100, image: 'sky' + n, size: { width: 1000, height: 580 } });
+  else th.sky.forEach((c, i) => { const top = 290 - i * 92, h = top + 290; put(ctx, 0, top - h / 2, -100 + i, rect(1000, h, c)); });
+  if (IMAGES.moon) ctx.world.spawn({ x: 250, y: 120, layer: -90, image: 'moon', size: { width: 220, height: 220 } });
+  else {
+    put(ctx, 250, 120, -90, circle(118, th.halo));
+    put(ctx, 250, 120, -89, circle(92, th.halo));
+    put(ctx, 250, 120, -88, circle(70, th.moon));
+  }
+  const clouds = IMAGES['sky' + n] ? [] : [0, 1, 2, 3].map((i) => {
+    const y = 210 - i * 46, k = r.range(0.7, 1.2), parts = [[0, 0, 120, 16], [-34, 8, 60, 16], [26, 9, 74, 18]].map(([ox, oy, w, h]) => ({ ox: ox * k, a: put(ctx, 0, y + oy * k, -84, rect(w * k, h * k, '#ffffff38', 8 * k)) }));
+    return { x: -420 + i * 270, v: r.range(4, 9), parts };
+  });
+  if (IMAGES['hills' + n]) ctx.world.spawn({ x: 0, y: -130, layer: -70, image: 'hills' + n, size: { width: 1000, height: 260 } });
+  else {
+    for (const [x, y, k] of [[-360, -260, 260], [60, -300, 300], [420, -250, 250]]) put(ctx, x, y, -70, circle(k, th.hills[0]));
+    for (const [x, y, k] of [[-180, -330, 230], [250, -360, 270], [-470, -330, 220]]) put(ctx, x, y, -69, circle(k, th.hills[1]));
+    for (const [x, y, k] of [[-330, -420, 240], [80, -450, 270], [470, -410, 240]]) put(ctx, x, y, -68, circle(k, th.hills[2]));
+  }
+  const reeds: { a: Actor; b: Actor; x: number; h: number; p: number }[] = [];
+  for (let i = 0; i < 16; i++) {
+    const x = -470 + i * 63 + r.range(-20, 20), h = r.range(34, 66);
+    reeds.push({ a: put(ctx, x, GRASS + h / 2 - 4, 3, rect(2.5, h, th.grassDark, 1)), b: put(ctx, x, GRASS + h, 3.1, rect(7, 24, th.reed, 3)), x, h, p: r.range(0, 6) });
+  }
+  if (IMAGES.grass) ctx.world.spawn({ x: 0, y: GRASS - 20, layer: 4, image: 'grass', size: { width: 1000, height: 60 } });
+  else {
+    put(ctx, 0, GRASS - 30, 4, rect(1000, 60, th.grassDark));
+    put(ctx, 0, GRASS - 5, 4.1, rect(1000, 12, th.grass, 4));
+  }
+  let t = 0;
+  return (dt) => {
+    t += dt;
+    for (const c of clouds) { c.x += c.v * dt; if (c.x > 600) c.x = -600; for (const p of c.parts) p.a.x = c.x + p.ox; }
+    for (const k of reeds) {
+      const lean = Math.sin(t * 1.3 + k.p + k.x * 0.01) * 7, s = Math.sin((lean * Math.PI) / 180);
+      k.a.angle = -lean; k.a.x = k.x + (s * k.h) / 2;
+      k.b.angle = -lean * 1.6; k.b.x = k.x + s * k.h * 1.1;
+    }
+  };
+}
+
+// ───────── Particles ─────────
+// Reused actors: creating and destroying a node per spark would cost more than the spark is worth.
+
+interface Bit { a: Actor; size: number; vx: number; vy: number; g: number; life: number; max: number }
+
+export class Sparks {
+  private pools: Record<string, Bit[]> = {};
+  constructor(private ctx: Ctx, private layer: number) {}
+  burst(color: string, x: number, y: number, n: number, speed: number, size: number, g = 900): void {
+    const r = this.ctx.random, pool = this.pools[color] ?? (this.pools[color] = []);
+    for (let i = 0; i < n; i++) {
+      let bit = pool.find((b) => b.life <= 0);
+      if (!bit) {
+        if (pool.length >= 40) return;
+        pool.push(bit = { a: put(this.ctx, x, y, this.layer, circle(10, color)), size: 1, vx: 0, vy: 0, g, life: 0, max: 1 });
+      }
+      const a = r.range(0, Math.PI * 2), s = speed * r.range(0.35, 1), life = r.range(0.3, 0.7);
+      Object.assign(bit, { size: (size / 10) * r.range(0.6, 1.2), vx: Math.cos(a) * s, vy: Math.sin(a) * s, g, life, max: life });
+      bit.a.x = x; bit.a.y = y; bit.a.visible = true;
+    }
+  }
+  step(dt: number): void {
+    for (const color of Object.keys(this.pools)) for (const b of this.pools[color]) {
+      if (b.life <= 0) continue;
+      b.life -= dt;
+      if (b.life <= 0) { b.a.visible = false; continue; }
+      b.vy -= b.g * dt;
+      b.a.x += b.vx * dt;
+      b.a.y += b.vy * dt;
+      b.a.scaleX = b.a.scaleY = (b.size * b.life) / b.max;
+    }
+  }
+}
