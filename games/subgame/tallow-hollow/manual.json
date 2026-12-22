@@ -1,0 +1,158 @@
+{
+  "en": {
+    "goal": "Go through the town, the wax works and the bell tower and light the great candle before dawn.",
+    "steps": [
+      "Follow the goal at the top left. Ada tells you over the radio what comes next.",
+      "Walk over ammunition, honey, keys and guns to take them. Open doors, read papers and turn valves with the use button.",
+      "Aim at the head: it does more than twice the harm. The one with the burning head bursts, so keep away from it. The thick white one wears hard wax in front; go round it or melt it with the arc lamp.",
+      "Light the candle stands you find. They heal you, and you go on from there when you fall."
+    ],
+    "controls": [
+      {
+        "input": "W A S D or arrow keys, left stick",
+        "does": "Walk"
+      },
+      {
+        "input": "Mouse, right stick",
+        "does": "Look around"
+      },
+      {
+        "input": "Left mouse button or Space",
+        "does": "Fire"
+      },
+      {
+        "input": "R",
+        "does": "Reload"
+      },
+      {
+        "input": "E or F",
+        "does": "Use"
+      },
+      {
+        "input": "Mouse wheel, Q or 1 2 3",
+        "does": "Change gun"
+      },
+      {
+        "input": "Shift",
+        "does": "Run"
+      },
+      {
+        "input": "Esc or P",
+        "does": "Pause"
+      },
+      {
+        "input": "Touch screen",
+        "does": "Left thumb walks, right thumb looks around, buttons at the lower right"
+      }
+    ],
+    "tips": [
+      "Shots wake the dead nearby.",
+      "Shoot the one with the burning head while it stands among the others.",
+      "Turning speed, sway and aim help can be changed in the settings."
+    ]
+  },
+  "ja": {
+    "goal": "町、蝋工場、鐘の塔を抜けて、夜明けまでに大蝋燭を灯します。",
+    "steps": [
+      "左上の目標に従って進みます。次に何をするかは、エイダが無線で教えてくれます。",
+      "弾、蜂蜜、鍵、銃は、上を歩けば手に入ります。扉、紙、バルブは「使う」ボタンです。",
+      "頭をねらうと2倍以上効きます。頭が燃えている敵は破裂するので離れましょう。白くて厚い敵は前が硬い蝋なので、後ろに回るかアーク灯で溶かします。",
+      "見つけた燭台に灯をともしましょう。体力が戻り、倒れてもそこから続けられます。"
+    ],
+    "controls": [
+      {
+        "input": "W A S D、矢印キー、左スティック",
+        "does": "歩く"
+      },
+      {
+        "input": "マウス、右スティック",
+        "does": "見まわす"
+      },
+      {
+        "input": "左クリック、スペース",
+        "does": "撃つ"
+      },
+      {
+        "input": "R",
+        "does": "装填"
+      },
+      {
+        "input": "E、F",
+        "does": "使う"
+      },
+      {
+        "input": "ホイール、Q、1 2 3",
+        "does": "銃を持ちかえる"
+      },
+      {
+        "input": "Shift",
+        "does": "走る"
+      },
+      {
+        "input": "Esc、P",
+        "does": "ひと休み"
+      },
+      {
+        "input": "タッチ画面",
+        "does": "左の親指で歩き、右の親指で見まわす。ボタンは右下"
+      }
+    ],
+    "tips": [
+      "銃声は近くの死者を起こします。",
+      "頭が燃えている敵は、ほかの敵のそばにいる時に撃ちましょう。",
+      "視点の速さ、歩く時の揺れ、ねらいの補助は設定で変えられます。"
+    ]
+  },
+  "zh": {
+    "goal": "穿过小镇、蜡烛工厂和钟楼，在天亮前点燃大蜡烛。",
+    "steps": [
+      "跟着左上角的目标走，艾达会在无线电里告诉你接下来做什么。",
+      "子弹、蜂蜜、钥匙和枪走过去就能拿到。开门、看纸条、转阀门用“使用”。",
+      "瞄准头部，伤害超过两倍。头上着大火的会爆炸，要离远。又白又厚的正面有硬蜡，绕到背后或用弧光灯融掉。",
+      "遇到烛台就点亮，它会恢复体力，倒下后也从那里继续。"
+    ],
+    "controls": [
+      {
+        "input": "W A S D 或方向键，左摇杆",
+        "does": "走路"
+      },
+      {
+        "input": "鼠标，右摇杆",
+        "does": "转动视角"
+      },
+      {
+        "input": "鼠标左键或空格",
+        "does": "射击"
+      },
+      {
+        "input": "R",
+        "does": "装弹"
+      },
+      {
+        "input": "E 或 F",
+        "does": "使用"
+      },
+      {
+        "input": "滚轮、Q 或 1 2 3",
+        "does": "换枪"
+      },
+      {
+        "input": "Shift",
+        "does": "跑"
+      },
+      {
+        "input": "Esc 或 P",
+        "does": "暂停"
+      },
+      {
+        "input": "触屏",
+        "does": "左手拇指走路，右手拇指转视角，按钮在右下角"
+      }
+    ],
+    "tips": [
+      "枪声会惊醒附近的僵尸。",
+      "趁头上着火的站在同伴中间时打爆它。",
+      "视角速度、走路晃动和瞄准辅助可以在设置里调整。"
+    ]
+  }
+}

@@ -1,0 +1,118 @@
+// The Last Night of Tallow Hollow, every word on the screen in English, Japanese and Chinese.
+
+export type Lang = 'en' | 'ja' | 'zh';
+export type Line = [en: string, ja: string, zh: string];
+export const pick = (line: Line, lang: Lang): string => line[lang === 'en' ? 0 : lang === 'ja' ? 1 : 2];
+
+export const WORDS: Record<string, Line> = {
+  title: ['Tallow Hollow', '蝋燭の町', '蜡烛镇'],
+  subtitle: ['The last night', '最後の夜', '最后一夜'],
+  start: ['New night', 'はじめから', '新的一夜'],
+  resume: ['Continue', 'つづきから', '继续上次'],
+  easy: ['Gentle', 'やさしい', '轻松'],
+  normal: ['Normal', 'ふつう', '普通'],
+  hard: ['Dark', 'むずかしい', '困难'],
+  easyText: ['For the story. Half the harm, more ammunition.', '物語を楽しむ。受ける傷は半分、弾は多め。', '想看故事选这个。受伤减半，子弹更多。'],
+  normalText: ['As it was meant to be.', 'いちばんのおすすめ。', '推荐的难度。'],
+  hardText: ['The dead are tougher and hit harder.', '死者はしぶとく、一撃も重い。', '僵尸更耐打，下手也更重。'],
+  choose: ['How dark is the night?', '夜の暗さは？', '今晚有多黑？'],
+  back: ['Back', '戻る', '返回'],
+  settings: ['Settings', '設定', '设置'],
+  turnSpeed: ['Turning speed', '視点の速さ', '视角速度'],
+  bob: ['Sway while walking', '歩く時の揺れ', '走路时晃动'],
+  help: ['Aim help', 'ねらいの補助', '瞄准辅助'],
+  on: ['On', 'オン', '开'],
+  off: ['Off', 'オフ', '关'],
+  paused: ['Paused', 'ひと休み', '暂停'],
+  go: ['Go on', '続ける', '继续'],
+  again: ['From the last candle', '最後の燭台から', '从上一支蜡烛开始'],
+  leave: ['To the title', 'タイトルへ', '回到标题'],
+  dead: ['The light went out', '灯が消えた', '烛光熄灭了'],
+  deadText: ['Go back to the last candle you lit.', '最後に灯した燭台からやり直せます。', '可以从最后点亮的蜡烛重新开始。'],
+  won: ['Dawn over Tallow Hollow', '蝋燭の町に朝が来た', '蜡烛镇天亮了'],
+  wonText: ['The great candle burns again, and the dead lie still.', '大蝋燭がふたたび灯り、死者は眠りについた。', '大蜡烛重新点着，死者都安息了。'],
+  tally: ['Time #   Dead laid to rest $   Fell %', '時間 #   鎮めた死者 $   倒れた回数 %', '用时 #   安息的死者 $   倒下 %'],
+  click: ['Click to look around', '画面を押すと視点が動きます', '点一下画面，用鼠标转动视角'],
+  use: ['Open', '開ける', '打开'],
+  read: ['Read', '読む', '阅读'],
+  light: ['Light the candle', '燭台に灯をともす', '点亮蜡烛'],
+  turn: ['Turn the valve', 'バルブを回す', '转动阀门'],
+  close: ['Close', '閉じる', '合上'],
+  needKey: ['Locked. It needs a key.', '鍵がかかっている。', '锁着，需要钥匙。'],
+  needFlag: ['It does not move.', 'びくともしない。', '推不动。'],
+  needWax: ['Hard wax blocks the way.', '固まった蝋が道をふさいでいる。', '硬蜡堵住了去路。'],
+  saved: ['The candle keeps your place', '燭台がここを覚えている', '蜡烛记住了这里'],
+  empty: ['No ammunition', '弾切れ', '没有子弹'],
+  move: ['WASD move, mouse looks, left button fires\nR reload, E use, Shift run, wheel or 1 2 3 change gun', 'WASDで移動、マウスで視点、左ボタンで撃つ\nRで装填、Eで使う、Shiftで走る、ホイールか1 2 3で持ちかえ', 'WASD 移动，鼠标转视角，左键射击\nR 装弹，E 使用，Shift 跑，滚轮或 1 2 3 换枪'],
+  touch: ['Left thumb walks, right thumb looks around', '左の親指で歩き、右の親指で見まわす', '左手拇指走路，右手拇指转视角'],
+  town: ['Candle Row', '蝋燭通り', '蜡烛街'],
+  works: ['The wax works', '蝋工場', '蜡烛工厂'],
+  tower: ['The bell tower', '鐘の塔', '钟楼'],
+  ada: ['Ada, the bell tower', 'エイダ（鐘の塔）', '艾达（钟楼）'],
+  'gun-pistol': ['Signal pistol', '信号拳銃', '信号枪'],
+  'gun-coach': ['Coach gun', '馬車銃', '马车枪'],
+  'gun-arc': ['Arc lamp', 'アーク灯', '弧光灯'],
+  'ammo-pistol': ['Pistol rounds +#', '拳銃の弾 +#', '信号枪子弹 +#'],
+  'ammo-coach': ['Shells +#', '散弾 +#', '霰弹 +#'],
+  'ammo-arc': ['Lamp oil +#', '灯油 +#', '灯油 +#'],
+  heal: ['Honey +#', '蜂蜜 +#', '蜂蜜 +#'],
+  'key-inn': ['Key of the inn', '宿屋の鍵', '旅店钥匙'],
+  'key-gate': ['Key of the works gate', '工場門の鍵', '工厂大门钥匙'],
+  'key-iron': ['Iron key', '鉄の鍵', '铁钥匙'],
+  chandler: ['The Chandler', '蝋燭師', '蜡烛匠'],
+};
+
+/** What to do now, shown at the top left. */
+export const GOALS: Record<string, Line> = {
+  station: ['Look around the station', '駅の中を調べる', '查看车站'],
+  office: ['Find the key in the ticket office', '切符売り場で鍵を探す', '去售票处找钥匙'],
+  inn: ['Find the gate key in the inn', '宿屋で門の鍵を探す', '去旅店找大门钥匙'],
+  gate: ['Go through the north gate', '北の門を抜ける', '穿过北边的大门'],
+  key: ['Find the iron key in the works office', '工場の事務所で鉄の鍵を探す', '在工厂办公室找铁钥匙'],
+  valves: ['Open both steam valves', '蒸気バルブを二つとも開ける', '打开两个蒸汽阀门'],
+  passage: ['Leave through the melted passage', '蝋の溶けた通路を進む', '从融开的通道离开'],
+  seals: ['Light the three watch candles in the crypt', '地下墓所の見張り蝋燭を三本灯す', '点亮地窖里的三支守夜烛'],
+  boss: ['Face the Chandler', '蝋燭師と戦う', '迎战蜡烛匠'],
+  great: ['Light the great candle', '大蝋燭に灯をともす', '点燃大蜡烛'],
+};
+
+/** Ada on the radio. */
+export const RADIO: Record<string, Line[]> = {
+  hello: [
+    ['This is Ada, up in the bell tower. So the last car still runs. Good.', 'こちら鐘の塔のエイダ。最終のケーブルカーは動いたのね。よかった。', '我是钟楼的艾达。最后一班缆车还能开，太好了。'],
+    ['Our great candle went out, and the dead got up in their wax. We must light it before dawn.', '大蝋燭が消えて、死者が蝋をまとって起き上がった。夜明けまでに灯さなければ。', '镇上的大蜡烛灭了，死者裹着蜡爬了起来。天亮前必须重新点着它。'],
+  ],
+  pistol: [['That signal pistol will do. Aim at the little flame on their heads.', 'その信号拳銃で足りる。頭の小さな炎をねらって。', '那把信号枪够用了。瞄准他们头上的小火苗。']],
+  street: [['The north gate leads to the wax works. The inn has its key, and the ticket office has the key of the inn.', '北の門は蝋工場へ続く。門の鍵は宿屋、宿屋の鍵は切符売り場にある。', '北边的大门通往蜡烛工厂。大门钥匙在旅店，旅店钥匙在售票处。']],
+  dead: [['Quietly now. They hear shots.', '静かにね。銃声で気づかれる。', '轻一点，他们听得见枪声。']],
+  inkey: [['You have it. The inn is east of the station, on the street.', 'それよ。宿屋は通りの東側、駅のとなり。', '就是它。旅店在街道东边，车站旁边。']],
+  inn: [['One with a burning head: keep away from him, he bursts. Better still, let him burst among the others.', '頭が燃えている奴は破裂する。離れて。仲間のそばで撃てば一石二鳥。', '头上着火的会炸开，离他远点。在同伴身边打爆他更好。']],
+  coach: [['A coach gun! Strong up close, useless far away.', '馬車銃ね。近くでは強いけど、遠くはだめ。', '马车枪！近处很厉害，远了没用。']],
+  gatekey: [['The street has woken up. Get to the north gate.', '通りの死者が起きた。北の門へ急いで。', '街上的都醒了，快去北门。']],
+  works: [['The way to the tower is blocked with wax. Two steam valves will melt it.', '塔への道は蝋でふさがっている。蒸気バルブを二つ開ければ溶ける。', '去钟楼的路被蜡堵住了。打开两个蒸汽阀门就能融掉。']],
+  vats: [['The thick white ones wear hard wax in front. Go round them, or melt it.', '白くて分厚い奴は、前が硬い蝋の鎧。後ろに回るか、溶かして。', '又白又厚的，正面是硬蜡。绕到背后，或者把蜡融掉。']],
+  ironkey: [['The iron key opens the press room, on the east side.', '鉄の鍵は東のプレス室のもの。', '铁钥匙能开东边的压制车间。']],
+  arc: [['My husband built that lamp. It eats wax, but it drinks oil quickly.', 'それは夫が作った灯り。蝋をよく溶かすけど、油の減りも早い。', '那盏灯是我丈夫做的。融蜡很快，灯油也用得快。']],
+  valve: [['Steam is up. Something heard it.', '蒸気が通った。何かが聞きつけたわ。', '蒸汽通了。有东西听见了。']],
+  melted: [['The passage is open. Run!', '通路が開いた。走って！', '通道开了，快跑！']],
+  nave: [['You are under my feet now. The tower door opens when three watch candles burn in the crypt, two west and one east.', 'もう私の足もとよ。地下墓所の見張り蝋燭を三本灯せば扉が開く。西に二本、東に一本。', '你就在我脚下了。地窖里三支守夜烛都点亮，塔门才会开。西边两支，东边一支。']],
+  seal: [['One more light. I can see it from here.', 'またひとつ灯った。ここから見える。', '又亮了一支，我在上面看得见。']],
+  open: [['The door is open. Take all the ammunition you can.', '扉が開いた。弾を集めてから入って。', '门开了。先把子弹都带上。']],
+  chandler: [
+    ['That is the Chandler. He made the great candle, and he put it out.', 'あれが蝋燭師。大蝋燭を作り、そして消した男。', '那就是蜡烛匠。大蜡烛是他做的，也是他吹灭的。'],
+    ['Break his shell and he stands dazed. That is your moment.', '殻を割れば、しばらくよろめく。そこをねらって。', '打碎他的蜡壳，他会发愣，那就是机会。'],
+  ],
+  fallen: [['He is still. Now, the great candle.', '静かになった。さあ、大蝋燭を。', '他不动了。去点大蜡烛吧。']],
+};
+
+/** Papers that lie about. */
+export const NOTES: Record<string, Line> = {
+  'note-1': ['To whoever comes on the last car:\ndo not walk toward a light that walks toward you.\n\nThe station master', '最終便で来た方へ。\nこちらへ歩いてくる灯りに、近づいてはいけません。\n\n駅長', '致搭末班车来的人：\n看见朝你走来的火光，不要迎上去。\n\n站长'],
+  'note-2': ['Lost and found, tonight:\none glove, one hat, nine candles still warm.\nNobody has come for the candles.', '今夜の忘れ物。\n手袋ひとつ、帽子ひとつ、まだ温かい蝋燭が九本。\n蝋燭を取りに来た人はいない。', '今晚的失物：\n一只手套，一顶帽子，九支还温着的蜡烛。\n没有人来领蜡烛。'],
+  'note-3': ['Baker: no more tallow in the ovens, please.\nThe bread has begun to hum.', 'パン屋より。かまどに獣脂を入れないで。\nパンが鼻歌を歌いはじめた。', '面包师：别再往炉子里放蜡油了。\n面包开始哼歌了。'],
+  'note-4': ['Room 3 asked for a candle that never burns down.\nThe Chandler smiled and wrote down the name.', '三号室のお客が、燃え尽きない蝋燭を頼んだ。\n蝋燭師は笑って、その名前を書きとめた。', '三号房的客人想要一支永远烧不完的蜡烛。\n蜡烛匠笑了笑，记下了他的名字。'],
+  'note-5': ['Shift book:\nvat 2 full. vat 3 full.\nvat 4 is full too, and we have not filled it.', '作業日誌。\n二番槽、満杯。三番槽、満杯。\n四番槽も満杯。だれも入れていないのに。', '值班记录：\n二号槽满。三号槽满。\n四号槽也满了，可是没有人往里加过。'],
+  'note-6': ['The lamp works. Light alone melts them in a few breaths.\nAda will laugh when I show her.\n\nTobias', '灯りは成功だ。光だけで、数えるほどの間に溶ける。\nエイダに見せたら笑うだろう。\n\nトビアス', '灯做成了。单靠光，几口气的工夫就能把他们融掉。\n拿给艾达看，她一定会笑。\n\n托比亚斯'],
+  'note-7': ['Three watch candles for three watches of the night.\nWhile they burn, the tower lets its keeper in.', '夜の三つの刻に、見張りの蝋燭を三本。\n灯っているあいだ、塔は番人を通す。', '夜有三更，守夜烛有三支。\n烛火燃着的时候，塔会放守塔人进去。'],
+  'note-8': ['I made a candle so tall that nobody would have to die in the dark.\nThen I thought: why should anybody die at all?', '暗闇で死ぬ者がないように、高い高い蝋燭を作った。\nそして考えた。そもそも、なぜ死なねばならないのか。', '我做了一支很高很高的蜡烛，好让谁也不必死在黑暗里。\n后来我想：人为什么非死不可呢？'],
+};

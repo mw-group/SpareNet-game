@@ -1,0 +1,597 @@
+// The Last Night of Tallow Hollow, the rules without any drawing: walking, shooting, the wax dead, doors, keys.
+// Everything that changes is plain data in one object, so a checkpoint is a copy of it.
+// check-areas.mjs plays all areas with these rules alone.
+//
+// Metres; x is right (east), z is forward (north). A yaw of 0 looks north and grows to the right, a pitch grows upwards.
+
+export const CELL = 2;
+export const EYE = 1.6;
+export const WALL = 3.4;
+export const RADIUS = 0.36;
+
+export type Gun = 'pistol' | 'coach' | 'arc';
+export type Kind = 'walker' | 'drip' | 'wick' | 'crust' | 'chandler';
+export type Level = 0 | 1 | 2;
+
+/** What a cell is: solid up to `high` metres (0 is free) on a floor of some stuff. */
+export interface Cell { floor: string; high: number; prop?: string }
+export interface Door { x: number; z: number; /** The way through it runs north and south. */ along: boolean; look: 'wood' | 'iron' | 'gate' | 'wax'; key?: string; flags?: string[]; goal?: string; say?: string; wake?: string }
+export interface Item { x: number; z: number; what: string; amount?: number; goal?: string; say?: string; wake?: string; /** Only works once this flag is set. */ need?: string }
+export interface FoeDef { x: number; z: number; kind: Kind; yaw?: number; /** Lies as a puddle of wax until something wakes this group. */ group?: string }
+export interface Zone { x: number; z: number; w: number; h: number; say?: string; goal?: string; wake?: string; exit?: boolean; need?: string }
+export interface Lamp { x: number; y: number; z: number; color: [number, number, number]; radius: number }
+export interface Prop { x: number; z: number; what: string; yaw?: number }
+export interface Area {
+  id: string; w: number; h: number; cells: Cell[]; doors: Door[]; items: Item[]; foes: FoeDef[]; zones: Zone[]; lamps: Lamp[]; props: Prop[];
+  start: { x: number; z: number; yaw: number };
+  /** Where each goal is, for the pointer on the screen. Several places: the nearest that is still open. */
+  goals: Record<string, [number, number][]>;
+  first: string;
+}
+
+export interface GunDef { damage: number; pellets: number; spread: number; clip: number; wait: number; reload: number; range: number; most: number }
+export const GUNS: Record<Gun, GunDef> = {
+  pistol: { damage: 24, pellets: 1, spread: 0.004, clip: 10, wait: 0.26, reload: 1.15, range: 60, most: 80 },
+  coach: { damage: 12, pellets: 9, spread: 0.055, clip: 4, wait: 0.75, reload: 1.7, range: 22, most: 32 },
+  // The arc lamp has no clip: it drinks from one tank, `damage` per second.
+  arc: { damage: 85, pellets: 1, spread: 0, clip: 0, wait: 0, reload: 0, range: 10, most: 200 },
+};
+export const ORDER: Gun[] = ['pistol', 'coach', 'arc'];
+const DRINK = 12;
+
+export interface FoeKind { hp: number; speed: number; hurt: number; reach: number; radius: number; height: number; wind: number; rest: number; wax: number }
+export const FOES: Record<Kind, FoeKind> = {
+  walker: { hp: 62, speed: 1.35, hurt: 12, reach: 1.25, radius: 0.36, height: 1.8, wind: 0.5, rest: 0.9, wax: 0 },
+  drip: { hp: 40, speed: 3.5, hurt: 8, reach: 1.2, radius: 0.32, height: 1.6, wind: 0.32, rest: 0.8, wax: 0 },
+  wick: { hp: 46, speed: 2, hurt: 34, reach: 1.9, radius: 0.36, height: 1.8, wind: 0.95, rest: 1, wax: 0 },
+  crust: { hp: 120, speed: 1.05, hurt: 22, reach: 1.45, radius: 0.5, height: 2, wind: 0.65, rest: 1.1, wax: 90 },
+  chandler: { hp: 1150, speed: 1.6, hurt: 28, reach: 2.4, radius: 0.95, height: 3.6, wind: 0.8, rest: 1.2, wax: 260 },
+};
+export const BURST = 3.2;
+
+export interface Foe {
+  id: number; kind: Kind; x: number; z: number; yaw: number; hp: number; wax: number; group?: string;
+  /** puddle: not risen yet. */
+  state: 'puddle' | 'rise' | 'idle' | 'chase' | 'wind' | 'rest' | 'stun' | 'dead' | 'throw' | 'charge';
+  t: number; walked: number; vx: number; vz: number; next: number; phase: number;
+}
+export interface Ball { x: number; y: number; z: number; vx: number; vy: number; vz: number; to: [number, number]; t: number }
+export interface Player {
+  x: number; z: number; yaw: number; pitch: number; hp: number;
+  guns: Gun[]; gun: Gun; clip: Record<Gun, number>; ammo: Record<Gun, number>; keys: string[]; wait: number; reload: number;
+}
+export interface State {
+  area: string; level: Level; time: number; player: Player; foes: Foe[]; balls: Ball[]; taken: number[]; opened: number[]; swing: number[]; zones: number[]; flags: string[]; goal: string; said: string[]; notes: string[];
+  kills: number; shots: number; hits: number; deaths: number; over: '' | 'dead' | 'exit' | 'won';
+}
+
+export type Event =
+  | { t: 'shot'; gun: Gun } | { t: 'strike' } | { t: 'reload'; gun: Gun } | { t: 'loaded' } | { t: 'swap'; gun: Gun }
+  | { t: 'wall'; x: number; y: number; z: number; nx: number; nz: number }
+  | { t: 'hit'; foe: number; x: number; y: number; z: number; head: boolean; wax: boolean; damage: number }
+  | { t: 'dead'; foe: number } | { t: 'burst'; x: number; z: number } | { t: 'crack'; foe: number }
+  | { t: 'wake'; foe: number } | { t: 'rise'; foe: number } | { t: 'swing'; foe: number }
+  | { t: 'hurt'; amount: number; x: number; z: number } | { t: 'take'; what: string; amount: number; item: number } | { t: 'full'; what: string }
+  | { t: 'door'; door: number } | { t: 'locked'; door: number } | { t: 'flag'; what: string; item: number } | { t: 'say'; line: string } | { t: 'note'; id: string } | { t: 'goal'; goal: string }
+  | { t: 'candle'; item: number } | { t: 'throw'; x: number; z: number } | { t: 'splash'; x: number; z: number } | { t: 'phase'; phase: number };
+
+export interface Wish { x: number; z: number; run: boolean; fire: boolean; /** The button went down now. */ pull: boolean; reload: boolean; use: boolean; gun?: Gun; /** Degrees to turn. */ yaw: number; pitch: number }
+export const still = (): Wish => ({ x: 0, z: 0, run: false, fire: false, pull: false, reload: false, use: false, yaw: 0, pitch: 0 });
+
+/** How the three levels differ: harm to the player, strength of the dead, ammunition found. */
+export const LEVELS: { harm: number; foe: number; ammo: number }[] = [{ harm: 0.5, foe: 0.75, ammo: 1.5 }, { harm: 1, foe: 1, ammo: 1 }, { harm: 1.4, foe: 1.15, ammo: 1 }];
+
+const RAD = Math.PI / 180;
+const clamp = (v: number, a: number, b: number): number => Math.max(a, Math.min(b, v));
+export const mid = (cell: number): number => (cell + 0.5) * CELL;
+export const cellOf = (v: number): number => Math.floor(v / CELL);
+const turnTo = (from: number, to: number, most: number): number => { const d = ((to - from + 540) % 360 + 360) % 360 - 180; return from + clamp(d, -most, most); };
+/** Things the player has to reach out for; the rest is taken by walking over it. */
+export const byHand = (what: string): boolean => /^(note|valve|seal|candle|great)/.test(what);
+
+export function fresh(area: Area, level: Level, from?: Player): State {
+  const start: Player = from ? { ...from, guns: [...from.guns], clip: { ...from.clip }, ammo: { ...from.ammo }, keys: [], hp: Math.max(60, from.hp), wait: 0, reload: 0 }
+    : { x: 0, z: 0, yaw: 0, pitch: 0, hp: 100, guns: [], gun: 'pistol', clip: { pistol: 0, coach: 0, arc: 0 }, ammo: { pistol: 0, coach: 0, arc: 0 }, keys: [], wait: 0, reload: 0 };
+  Object.assign(start, { x: mid(area.start.x), z: mid(area.start.z), yaw: area.start.yaw, pitch: 0 });
+  const foes = area.foes.map((f, i): Foe => ({
+    id: i, kind: f.kind, x: mid(f.x), z: mid(f.z), yaw: f.yaw ?? (i * 77) % 360, hp: FOES[f.kind].hp * LEVELS[level].foe, wax: FOES[f.kind].wax * LEVELS[level].foe, group: f.group,
+    state: f.group ? 'puddle' : 'idle', t: 0, walked: 0, vx: 0, vz: 0, next: 2, phase: 0,
+  }));
+  return { area: area.id, level: level, time: 0, player: start, foes: foes, balls: [], taken: [], opened: [], swing: area.doors.map(() => 0), zones: [], flags: [], goal: area.first, said: [], notes: [], kills: 0, shots: 0, hits: 0, deaths: 0, over: '' };
+}
+
+export class World {
+  events: Event[] = [];
+  /** Steps to the player from every cell, for the dead to follow; 9999 where there is no way. */
+  private way: Int16Array<ArrayBufferLike>;
+  private wayFrom = -1;
+  private wayDoors = -1;
+
+  readonly area: Area;
+  s: State;
+  private random: () => number;
+
+  constructor(area: Area, s: State, random: () => number) {
+    this.area = area; this.s = s; this.random = random;
+    this.way = new Int16Array(area.w * area.h).fill(9999);
+  }
+
+  copy(): State { return JSON.parse(JSON.stringify(this.s)) as State; }
+
+  // ── the place ──
+  cell(cx: number, cz: number): Cell | null { return cx < 0 || cz < 0 || cx >= this.area.w || cz >= this.area.h ? null : this.area.cells[cz * this.area.w + cx]; }
+  doorAt(cx: number, cz: number): number { return this.area.doors.findIndex((d) => d.x === cx && d.z === cz); }
+  /** How high something solid stands in a cell. */
+  high(cx: number, cz: number): number {
+    const c = this.cell(cx, cz);
+    if (!c) return WALL;
+    if (c.high) return c.high;
+    const d = this.doorAt(cx, cz);
+    return d >= 0 && this.s.swing[d] < 0.6 ? WALL : 0;
+  }
+
+  /** Move a circle and slide it along whatever is solid. */
+  private slide(o: { x: number; z: number }, dx: number, dz: number, r: number): void {
+    const steps = Math.max(1, Math.ceil(Math.hypot(dx, dz) / 0.3));
+    for (let i = 0; i < steps; i++) {
+      o.x += dx / steps; o.z += dz / steps;
+      const a = cellOf(o.x), b = cellOf(o.z);
+      for (let cz = b - 1; cz <= b + 1; cz++) for (let cx = a - 1; cx <= a + 1; cx++) {
+        if (!this.high(cx, cz)) continue;
+        const nx = clamp(o.x, cx * CELL, (cx + 1) * CELL), nz = clamp(o.z, cz * CELL, (cz + 1) * CELL);
+        const ex = o.x - nx, ez = o.z - nz, d = Math.hypot(ex, ez);
+        if (d >= r) continue;
+        if (d > 1e-6) { o.x += (ex / d) * (r - d); o.z += (ez / d) * (r - d); continue; }
+        // The middle is inside: out by the nearest side.
+        const w = o.x - cx * CELL, e = (cx + 1) * CELL - o.x, s = o.z - cz * CELL, n = (cz + 1) * CELL - o.z, m = Math.min(w, e, s, n);
+        if (m === w) o.x = cx * CELL - r; else if (m === e) o.x = (cx + 1) * CELL + r; else if (m === s) o.z = cz * CELL - r; else o.z = (cz + 1) * CELL + r;
+      }
+    }
+  }
+
+  /** How far a straight line gets before something solid, and the side it meets. */
+  ray(x: number, y: number, z: number, dx: number, dy: number, dz: number, far: number): { d: number; nx: number; nz: number; hit: boolean } {
+    let cx = cellOf(x), cz = cellOf(z);
+    const sx = Math.sign(dx), sz = Math.sign(dz);
+    const ax = sx ? CELL / Math.abs(dx) : Infinity, az = sz ? CELL / Math.abs(dz) : Infinity;
+    let tx = sx ? ((sx > 0 ? (cx + 1) * CELL - x : x - cx * CELL) / Math.abs(dx)) : Infinity;
+    let tz = sz ? ((sz > 0 ? (cz + 1) * CELL - z : z - cz * CELL) / Math.abs(dz)) : Infinity;
+    if (dy < 0) far = Math.min(far, y / -dy);
+    for (;;) {
+      const byX = tx < tz, t = Math.min(tx, tz);
+      if (t >= far) return { d: far, nx: 0, nz: 0, hit: dy < 0 && far < 60 };
+      if (byX) { cx += sx; tx += ax; } else { cz += sz; tz += az; }
+      const h = this.high(cx, cz);
+      if (!h) continue;
+      if (y + dy * t < h) return { d: t, nx: byX ? -sx : 0, nz: byX ? 0 : -sz, hit: true };
+      // Flying over something low: it may still come down on its top.
+      const out = Math.min(tx, tz, far);
+      if (y + dy * out < h) return { d: (h - y) / dy, nx: 0, nz: 0, hit: true };
+    }
+  }
+
+  sees(ax: number, az: number, bx: number, bz: number, y = 1.5): boolean {
+    const d = Math.hypot(bx - ax, bz - az);
+    return d < 0.01 || this.ray(ax, y, az, (bx - ax) / d, 0, (bz - az) / d, d).d >= d - 0.01;
+  }
+  /** A body of this width can walk straight from one point to the other. */
+  private straight(ax: number, az: number, bx: number, bz: number, r: number): boolean {
+    const d = Math.hypot(bx - ax, bz - az) || 1, px = (-(bz - az) / d) * r, pz = ((bx - ax) / d) * r;
+    return this.sees(ax + px, az + pz, bx + px, bz + pz, 0.3) && this.sees(ax - px, az - pz, bx - px, bz - pz, 0.3);
+  }
+
+  /** Steps from one cell to all others. */
+  steps(fx: number, fz: number, out: Int16Array<ArrayBufferLike> = new Int16Array(this.area.w * this.area.h), through?: (door: number) => boolean): Int16Array<ArrayBufferLike> {
+    const { w, h } = this.area;
+    out.fill(9999);
+    const queue = [fz * w + fx];
+    out[queue[0]] = 0;
+    for (let i = 0; i < queue.length; i++) {
+      const at = queue[i], cx = at % w, cz = (at - cx) / w;
+      for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const x = cx + dx, z = cz + dz;
+        if (x < 0 || z < 0 || x >= w || z >= h || out[z * w + x] !== 9999) continue;
+        if (this.high(x, z)) { const d = this.doorAt(x, z); if (d < 0 || !through?.(d)) continue; }
+        out[z * w + x] = out[at] + 1;
+        queue.push(z * w + x);
+      }
+    }
+    return out;
+  }
+  private findWay(): void {
+    const { player: p } = this.s, at = cellOf(p.z) * this.area.w + cellOf(p.x);
+    const doors = this.s.swing.filter((v) => v >= 0.6).length;
+    if (at === this.wayFrom && doors === this.wayDoors) return;
+    this.wayFrom = at; this.wayDoors = doors;
+    this.steps(cellOf(p.x), cellOf(p.z), this.way);
+  }
+  /** The next point on the way from here to the player, or null when there is none. */
+  private toward(x: number, z: number, r: number): [number, number] | null {
+    const { player: p } = this.s, w = this.area.w;
+    if (this.straight(x, z, p.x, p.z, r)) return [p.x, p.z];
+    let cx = cellOf(x), cz = cellOf(z), at = this.way[cz * w + cx];
+    if (at >= 9999) return null;
+    // Look some cells ahead, so that nobody walks in stairs.
+    let best: [number, number] | null = null;
+    for (let i = 0; i < 6 && at > 0; i++) {
+      let found = false;
+      for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const v = this.way[(cz + dz) * w + cx + dx];
+        if (v === undefined || v >= at) continue;
+        cx += dx; cz += dz; at = v; found = true;
+        break;
+      }
+      if (!found) break;
+      if (best && !this.straight(x, z, mid(cx), mid(cz), r)) break;
+      best = [mid(cx), mid(cz)];
+    }
+    return best;
+  }
+
+  // ── what the player does ──
+  /** What the use button would do now: a door or an item by hand. */
+  reach(): { door?: number; item?: number } | null {
+    const { player: p } = this.s, fx = Math.sin(p.yaw * RAD), fz = Math.cos(p.yaw * RAD);
+    let best: { door?: number; item?: number } | null = null, near = 2.6;
+    const look = (x: number, z: number, what: { door?: number; item?: number }): void => {
+      const dx = x - p.x, dz = z - p.z, d = Math.hypot(dx, dz);
+      if (d < near && (d < 0.8 || (dx * fx + dz * fz) / d > 0.55)) { near = d; best = what; }
+    };
+    this.area.items.forEach((it, i) => { if (byHand(it.what) && (!it.need || this.s.flags.includes(it.need)) && !this.s.taken.includes(i) && this.sees(p.x, p.z, mid(it.x), mid(it.z), 2.4)) look(mid(it.x), mid(it.z), { item: i }); });
+    this.area.doors.forEach((d, i) => { if (!this.s.opened.includes(i)) look(mid(d.x), mid(d.z), { door: i }); });
+    return best;
+  }
+
+  private tell(o: { say?: string; goal?: string; wake?: string }): void {
+    if (o.say && !this.s.said.includes(o.say)) { this.s.said.push(o.say); this.events.push({ t: 'say', line: o.say }); }
+    if (o.goal && o.goal !== this.s.goal) { this.s.goal = o.goal; this.events.push({ t: 'goal', goal: o.goal }); }
+    if (o.wake) this.wakeGroup(o.wake);
+  }
+  wakeGroup(group: string): void {
+    for (const f of this.s.foes) if (f.group === group && f.state === 'puddle') { f.state = 'rise'; f.t = 1.3 + (f.id % 4) * 0.35; this.events.push({ t: 'rise', foe: f.id }); }
+  }
+  /** Doors held by flags open by themselves when the last flag is set. */
+  private flag(what: string, item: number): void {
+    this.s.flags.push(what);
+    this.events.push({ t: 'flag', what: what, item: item });
+    this.area.doors.forEach((d, i) => { if (d.flags && !this.s.opened.includes(i) && d.flags.every((f) => this.s.flags.includes(f))) this.open(i); });
+  }
+  private open(i: number): void { this.s.opened.push(i); this.events.push({ t: 'door', door: i }); this.tell(this.area.doors[i]); }
+
+  private use(): void {
+    const at = this.reach(), { player: p } = this.s;
+    if (!at) return;
+    if (at.door !== undefined) {
+      const d = this.area.doors[at.door];
+      if (d.flags || (d.key && !p.keys.includes(d.key))) this.events.push({ t: 'locked', door: at.door });
+      else this.open(at.door);
+      return;
+    }
+    const i = at.item!, it = this.area.items[i];
+    this.s.taken.push(i);
+    if (it.what.startsWith('note')) { this.s.notes.push(it.what); this.events.push({ t: 'note', id: it.what }); }
+    else if (it.what === 'candle') { p.hp = Math.max(p.hp, 70); this.events.push({ t: 'candle', item: i }); }
+    else this.flag(it.what, i);
+    this.tell(it);
+    if (it.what === 'great') this.s.over = 'won';
+  }
+
+  private pick(): void {
+    const { player: p, taken } = this.s, more = LEVELS[this.s.level].ammo;
+    this.area.items.forEach((it, i) => {
+      if (byHand(it.what) || taken.includes(i) || Math.hypot(mid(it.x) - p.x, mid(it.z) - p.z) > 1.05) return;
+      let amount = it.amount ?? 1;
+      if (it.what === 'heal') {
+        if (p.hp >= 100) return;
+        p.hp = Math.min(100, p.hp + amount);
+      } else if (it.what.startsWith('ammo-')) {
+        const g = it.what.slice(5) as Gun;
+        if (p.ammo[g] >= GUNS[g].most) return;
+        amount = Math.round(amount * more);
+        p.ammo[g] = Math.min(GUNS[g].most, p.ammo[g] + amount);
+      } else if (it.what.startsWith('gun-')) {
+        const g = it.what.slice(4) as Gun;
+        if (!p.guns.includes(g)) p.guns.push(g);
+        p.clip[g] = GUNS[g].clip;
+        p.ammo[g] = Math.min(GUNS[g].most, p.ammo[g] + Math.round(amount * more));
+        p.gun = g; p.reload = 0; p.wait = 0.5;
+      } else p.keys.push(it.what);
+      taken.push(i);
+      this.events.push({ t: 'take', what: it.what, amount: amount, item: i });
+      this.tell(it);
+    });
+  }
+
+  private shoot(dt: number, w: Wish): void {
+    const { player: p } = this.s;
+    p.wait = Math.max(0, p.wait - dt);
+    if (!p.guns.length) return;
+    if (w.gun && w.gun !== p.gun && p.guns.includes(w.gun)) { p.gun = w.gun; p.reload = 0; p.wait = 0.3; this.events.push({ t: 'swap', gun: w.gun }); }
+    const g = GUNS[p.gun];
+    if (p.reload > 0) {
+      p.reload -= dt;
+      if (p.reload > 0) return;
+      const n = Math.min(g.clip - p.clip[p.gun], p.ammo[p.gun]);
+      p.clip[p.gun] += n; p.ammo[p.gun] -= n; p.reload = 0;
+      this.events.push({ t: 'loaded' });
+    }
+    if (p.gun === 'arc') {
+      if (!w.fire || p.wait > 0) return;
+      if (p.ammo.arc <= 0) { if (w.pull) this.strike(); return; }
+      p.ammo.arc = Math.max(0, p.ammo.arc - DRINK * dt);
+      this.beam(dt);
+      return;
+    }
+    const load = (): void => { if (p.clip[p.gun] < g.clip && p.ammo[p.gun] > 0) { p.reload = g.reload; this.events.push({ t: 'reload', gun: p.gun }); } };
+    if (w.reload) { load(); return; }
+    if (!w.fire || p.wait > 0) return;
+    if (p.clip[p.gun] <= 0) { if (p.ammo[p.gun] > 0) load(); else if (w.pull) this.strike(); return; }
+    p.clip[p.gun]--; p.wait = g.wait; this.s.shots++;
+    this.events.push({ t: 'shot', gun: p.gun });
+    this.noise(p.x, p.z, 18);
+    let any = false;
+    const sum = new Map<Foe, { damage: number; head: boolean; wax: boolean; x: number; y: number; z: number }>();
+    for (let i = 0; i < g.pellets; i++) {
+      const a = this.random() * Math.PI * 2, r = Math.sqrt(this.random()) * g.spread;
+      const dir = this.aim(Math.cos(a) * r, Math.sin(a) * r), hit = this.meet(dir, g.range);
+      if (!hit.foe) { if (hit.wall) this.events.push({ t: 'wall', x: hit.x, y: hit.y, z: hit.z, nx: hit.nx, nz: hit.nz }); continue; }
+      any = true;
+      const v = this.strength(hit.foe, g.damage * (hit.head ? 2.2 : 1) * (p.gun === 'coach' ? clamp(1.25 - hit.d / 18, 0.3, 1) : 1), hit.head);
+      const old = sum.get(hit.foe);
+      if (old) { old.damage += v.damage; old.head ||= hit.head; } else sum.set(hit.foe, { damage: v.damage, head: hit.head, wax: v.wax, x: hit.x, y: hit.y, z: hit.z });
+    }
+    if (any) this.s.hits++;
+    for (const [f, v] of sum) this.harm(f, v.damage, v, p.gun === 'coach' ? 5 : 1.6);
+    if (p.clip[p.gun] <= 0 && p.ammo[p.gun] > 0) p.wait = Math.max(p.wait, 0.3);
+  }
+
+  /** With nothing left to shoot, the gun itself has to do. */
+  private strike(): void {
+    const { player: p } = this.s, dir = this.aim(), at = this.meet(dir, 1.9);
+    p.wait = 0.55;
+    this.events.push({ t: 'strike' });
+    if (at.foe) this.harm(at.foe, this.strength(at.foe, 24, false).damage, { damage: 24, head: false, wax: at.foe.wax > 0, x: at.x, y: at.y, z: at.z }, 4);
+  }
+
+  /** The direction of view, moved by two small angles in radians. */
+  aim(ax = 0, ay = 0): [number, number, number] {
+    const { player: p } = this.s, yaw = p.yaw * RAD + ax, pitch = p.pitch * RAD + ay;
+    return [Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)];
+  }
+
+  /** What a line from the eye meets first. */
+  meet([dx, dy, dz]: [number, number, number], range: number): { foe: Foe | null; head: boolean; wall: boolean; d: number; x: number; y: number; z: number; nx: number; nz: number } {
+    const { player: p } = this.s, wall = this.ray(p.x, EYE, p.z, dx, dy, dz, range);
+    let d = wall.d, foe: Foe | null = null, head = false;
+    for (const f of this.s.foes) {
+      if (!alive(f)) continue;
+      const k = FOES[f.kind], ox = p.x - f.x, oz = p.z - f.z;
+      // The head is a ball, a little generous; the body an upright cylinder.
+      const hr = k.radius * (f.kind === 'chandler' ? 0.55 : 0.62), hy = k.height - hr, oy = EYE - hy;
+      const b = ox * dx + oy * dy + oz * dz, q = b * b - (ox * ox + oy * oy + oz * oz - hr * hr);
+      if (q > 0) { const t = -b - Math.sqrt(q); if (t > 0 && t < d) { d = t; foe = f; head = true; } }
+      const a = dx * dx + dz * dz, bb = ox * dx + oz * dz, qq = bb * bb - a * (ox * ox + oz * oz - k.radius * k.radius);
+      if (qq > 0 && a > 1e-6) { const t = Math.max(0.01, (-bb - Math.sqrt(qq)) / a), y = EYE + dy * t; if (t < d && y > 0 && y < k.height - hr * 1.7) { d = t; foe = f; head = false; } }
+    }
+    return { foe: foe, head: head, wall: !foe && wall.hit, d: d, x: p.x + dx * d, y: EYE + dy * d, z: p.z + dz * d, nx: wall.nx, nz: wall.nz };
+  }
+
+  /** What a hit is worth on this one: hard wax in front keeps most of it off. */
+  private strength(f: Foe, damage: number, head: boolean): { damage: number; wax: boolean } {
+    if (f.wax <= 0) return { damage: f.kind === 'chandler' && f.state === 'stun' ? damage * 1.6 : damage, wax: false };
+    const { player: p } = this.s, to = Math.atan2(p.x - f.x, p.z - f.z) / RAD, off = Math.abs(((to - f.yaw + 540) % 360 + 360) % 360 - 180);
+    if (f.kind === 'crust' && off > 100) return { damage: damage, wax: false };
+    f.wax -= damage * 0.5;
+    if (f.wax <= 0) this.crack(f);
+    return { damage: damage * (head ? 0.5 : 0.25), wax: true };
+  }
+  private crack(f: Foe): void {
+    f.wax = 0;
+    this.events.push({ t: 'crack', foe: f.id });
+    if (f.kind === 'chandler') { f.state = 'stun'; f.t = 4.5; }
+  }
+
+  private beam(dt: number): void {
+    const { player: p } = this.s, dir = this.aim(), wall = this.ray(p.x, EYE, p.z, dir[0], dir[1], dir[2], GUNS.arc.range).d;
+    this.noise(p.x, p.z, 8);
+    for (const f of this.s.foes) {
+      if (!alive(f)) continue;
+      const k = FOES[f.kind], dx = f.x - p.x, dz = f.z - p.z, d = Math.hypot(dx, dz);
+      if (d > GUNS.arc.range || d - k.radius > wall) continue;
+      const along = (dx * dir[0] + dz * dir[2]) / (Math.hypot(dir[0], dir[2]) || 1), side = Math.sqrt(Math.max(0, d * d - along * along));
+      if (along < 0 || side > k.radius + 0.12 + d * 0.05) continue;
+      if (f.wax > 0) { f.wax -= GUNS.arc.damage * 1.7 * dt; if (f.wax <= 0) this.crack(f); this.harm(f, GUNS.arc.damage * 0.15 * dt, null, 0); }
+      else this.harm(f, GUNS.arc.damage * (f.kind === 'chandler' && f.state === 'stun' ? 1.4 : 1) * dt, null, 0);
+    }
+  }
+
+  /** A sound brings the dead that can walk here. */
+  private noise(x: number, z: number, far: number): void {
+    for (const f of this.s.foes) if (f.state === 'idle' && Math.hypot(f.x - x, f.z - z) < far && this.way[cellOf(f.z) * this.area.w + cellOf(f.x)] * CELL < far * 1.4) this.wake(f);
+  }
+  private wake(f: Foe): void { f.state = 'chase'; f.t = 0; this.events.push({ t: 'wake', foe: f.id }); }
+
+  private harm(f: Foe, damage: number, at: { damage: number; head: boolean; wax: boolean; x: number; y: number; z: number } | null, push: number): void {
+    if (!alive(f)) return;
+    f.hp -= damage;
+    if (at) this.events.push({ t: 'hit', foe: f.id, x: at.x, y: at.y, z: at.z, head: at.head, wax: at.wax, damage: damage });
+    if (f.state === 'idle') this.wake(f);
+    if (f.hp > 0) {
+      const k = FOES[f.kind], d = Math.hypot(f.x - this.s.player.x, f.z - this.s.player.z) || 1;
+      if (push && f.kind !== 'chandler') { f.vx += ((f.x - this.s.player.x) / d) * push; f.vz += ((f.z - this.s.player.z) / d) * push; }
+      if (at && f.kind !== 'chandler' && f.state !== 'rise' && damage > k.hp * 0.3) { f.state = 'stun'; f.t = 0.35; }
+      return;
+    }
+    f.state = 'dead'; f.t = 0; this.s.kills++;
+    this.events.push({ t: 'dead', foe: f.id });
+    if (f.kind === 'wick') this.burst(f.x, f.z);
+    if (f.kind === 'chandler') { for (const o of this.s.foes) if (o !== f && alive(o)) this.harm(o, 9999, null, 0); this.flag('chandler', -1); this.tell({ goal: 'great', say: 'fallen' }); }
+  }
+  private burst(x: number, z: number): void {
+    this.events.push({ t: 'burst', x: x, z: z });
+    const { player: p } = this.s, d = Math.hypot(p.x - x, p.z - z);
+    if (d < BURST && this.sees(x, z, p.x, p.z)) this.wound(FOES.wick.hurt * (1.1 - d / BURST), x, z);
+    for (const f of this.s.foes) {
+      const k = Math.hypot(f.x - x, f.z - z);
+      if (!alive(f) || k >= BURST || !this.sees(x, z, f.x, f.z)) continue;
+      if (f.wax > 0) { f.wax -= 90; if (f.wax <= 0) this.crack(f); } else this.harm(f, 95 * (1.1 - k / BURST), null, 3);
+    }
+  }
+  private wound(amount: number, x: number, z: number): void {
+    const { player: p } = this.s;
+    if (this.s.over) return;
+    amount *= LEVELS[this.s.level].harm;
+    p.hp -= amount;
+    this.events.push({ t: 'hurt', amount: amount, x: x, z: z });
+    if (p.hp <= 0) { p.hp = 0; this.s.over = 'dead'; }
+  }
+
+  // ── the dead ──
+  private walk(f: Foe, speed: number, dt: number): void {
+    const to = this.toward(f.x, f.z, Math.min(0.6, FOES[f.kind].radius));
+    if (!to) return;
+    const dx = to[0] - f.x, dz = to[1] - f.z, d = Math.hypot(dx, dz) || 1;
+    f.yaw = turnTo(f.yaw, Math.atan2(dx, dz) / RAD, 260 * dt);
+    this.slide(f, (dx / d) * speed * dt, (dz / d) * speed * dt, Math.min(0.8, FOES[f.kind].radius));
+    f.walked += speed * dt;
+  }
+
+  private foe(f: Foe, dt: number): void {
+    const { player: p } = this.s, k = FOES[f.kind], dx = p.x - f.x, dz = p.z - f.z, d = Math.hypot(dx, dz);
+    f.t -= dt;
+    if (f.vx || f.vz) {
+      this.slide(f, f.vx * dt, f.vz * dt, Math.min(0.8, k.radius));
+      const keep = Math.exp(-7 * dt);
+      f.vx = Math.abs(f.vx) < 0.05 ? 0 : f.vx * keep; f.vz = Math.abs(f.vz) < 0.05 ? 0 : f.vz * keep;
+    }
+    if (f.state === 'rise') { if (f.t <= 0) f.state = 'chase'; return; }
+    if (f.state === 'idle') {
+      const off = Math.abs(((Math.atan2(dx, dz) / RAD - f.yaw + 540) % 360 + 360) % 360 - 180);
+      if (d < (off < 80 ? 15 : 5) && this.sees(f.x, f.z, p.x, p.z)) this.wake(f);
+      return;
+    }
+    if (f.state === 'stun') { if (f.t <= 0) f.state = 'chase'; return; }
+    if (f.kind === 'chandler') { this.boss(f, dt, d); return; }
+    if (f.state === 'wind') {
+      f.yaw = turnTo(f.yaw, Math.atan2(dx, dz) / RAD, 120 * dt);
+      if (f.t > 0) return;
+      if (f.kind === 'wick') { this.harm(f, 9999, null, 0); return; }
+      this.events.push({ t: 'swing', foe: f.id });
+      if (d < k.reach + RADIUS + 0.25 && this.sees(f.x, f.z, p.x, p.z)) this.wound(k.hurt, f.x, f.z);
+      f.state = 'rest'; f.t = k.rest;
+      return;
+    }
+    if (f.state === 'rest') { if (f.t <= 0) f.state = 'chase'; else if (f.kind === 'drip' && d < 4) this.slide(f, (-dx / d) * 2 * dt, (-dz / d) * 2 * dt, k.radius); return; }
+    if (d < k.reach + 0.2 && this.sees(f.x, f.z, p.x, p.z)) { f.state = 'wind'; f.t = k.wind; return; }
+    this.walk(f, k.speed * (f.kind === 'wick' && d < 7 ? 1.5 : 1), dt);
+  }
+
+  /** The Chandler: throws hot wax from afar, charges, and calls the dead when his shell grows back. */
+  private boss(f: Foe, dt: number, d: number): void {
+    const { player: p } = this.s, k = FOES.chandler, dx = p.x - f.x, dz = p.z - f.z;
+    const full = k.hp * LEVELS[this.s.level].foe;
+    if (f.phase < 2 && f.hp < full * (f.phase ? 0.33 : 0.67)) {
+      f.phase++;
+      f.wax = k.wax * LEVELS[this.s.level].foe * 0.8;
+      f.state = 'rest'; f.t = 1.6;
+      this.events.push({ t: 'phase', phase: f.phase });
+      this.wakeGroup('boss' + f.phase);
+      return;
+    }
+    const face = (speed: number): void => { f.yaw = turnTo(f.yaw, Math.atan2(dx, dz) / RAD, speed * dt); };
+    if (f.state === 'wind') {
+      face(70);
+      if (f.t > 0) return;
+      this.events.push({ t: 'swing', foe: f.id });
+      if (d < k.reach + RADIUS + 0.4) this.wound(k.hurt, f.x, f.z);
+      f.state = 'rest'; f.t = k.rest;
+    } else if (f.state === 'throw') {
+      face(140);
+      if (f.t > 0) return;
+      const n = 1 + f.phase;
+      for (let i = 0; i < n; i++) {
+        const a = (i - (n - 1) / 2) * 2.4, tx = p.x + (dz / d) * a, tz = p.z - (dx / d) * a, time = clamp(d / 11, 0.7, 1.4);
+        this.s.balls.push({ x: f.x, y: 3, z: f.z, vx: (tx - f.x) / time, vy: (-3 + 0.5 * 14 * time * time) / time, vz: (tz - f.z) / time, to: [tx, tz], t: time });
+      }
+      this.events.push({ t: 'throw', x: f.x, z: f.z });
+      f.state = 'rest'; f.t = 1.3 - f.phase * 0.25;
+    } else if (f.state === 'charge') {
+      if (f.t > 1.6) { face(200); return; }
+      const a = f.yaw * RAD, ox = f.x, oz = f.z, speed = 9.5;
+      this.slide(f, Math.sin(a) * speed * dt, Math.cos(a) * speed * dt, 0.8);
+      f.walked += speed * dt;
+      if (d < 1.9) { this.wound(k.hurt * 1.2, f.x, f.z); f.state = 'rest'; f.t = 1.4; }
+      // Running into a wall leaves him dazed for a while.
+      else if (Math.hypot(f.x - ox, f.z - oz) < speed * dt * 0.4) { f.state = 'stun'; f.t = 2.6; this.events.push({ t: 'burst', x: f.x + Math.sin(a), z: f.z + Math.cos(a) }); }
+      else if (f.t <= 0) { f.state = 'rest'; f.t = 0.8; }
+    } else if (f.state === 'rest') { face(90); if (f.t <= 0) f.state = 'chase'; } else {
+      f.next -= dt;
+      if (d < k.reach) { f.state = 'wind'; f.t = k.wind; return; }
+      if (f.next <= 0 && this.sees(f.x, f.z, p.x, p.z)) {
+        f.next = 2.6 - f.phase * 0.4;
+        if (d > 5 && this.random() < 0.4) { f.state = 'charge'; f.t = 2.5; } else { f.state = 'throw'; f.t = 0.7; }
+        return;
+      }
+      this.walk(f, k.speed + f.phase * 0.35, dt);
+    }
+  }
+
+  private balls(dt: number): void {
+    const { player: p } = this.s;
+    this.s.balls = this.s.balls.filter((b) => {
+      b.t -= dt; b.vy -= 14 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.z += b.vz * dt;
+      if (b.y > 0.15 && !(this.high(cellOf(b.x), cellOf(b.z)) > b.y)) return true;
+      this.events.push({ t: 'splash', x: b.x, z: b.z });
+      const d = Math.hypot(p.x - b.x, p.z - b.z);
+      if (d < 1.7) this.wound(18 * (1.2 - d / 1.7), b.x, b.z);
+      return false;
+    });
+  }
+
+  // ── one step of time ──
+  step(dt: number, w: Wish): void {
+    const { s } = this, p = s.player;
+    if (s.over) return;
+    s.time += dt;
+    p.yaw = (p.yaw + w.yaw + 360) % 360;
+    p.pitch = clamp(p.pitch + w.pitch, -80, 80);
+    const len = Math.hypot(w.x, w.z), sin = Math.sin(p.yaw * RAD), cos = Math.cos(p.yaw * RAD);
+    if (len > 0.01) {
+      const v = ((w.run && w.z > 0.3 ? 5.8 : 4.1) * Math.min(1, len) * dt) / len;
+      this.slide(p, (w.x * cos + w.z * sin) * v, (w.z * cos - w.x * sin) * v, RADIUS);
+    }
+    this.findWay();
+    s.opened.forEach((d) => { s.swing[d] = Math.min(1, s.swing[d] + dt * 1.6); });
+    if (w.use) this.use();
+    this.pick();
+    this.shoot(dt, w);
+    for (const f of s.foes) if (f.state !== 'puddle' && f.state !== 'dead') this.foe(f, dt);
+    this.apart();
+    this.balls(dt);
+    const cx = cellOf(p.x), cz = cellOf(p.z);
+    this.area.zones.forEach((z, i) => {
+      if (s.zones.includes(i) || cx < z.x || cz < z.z || cx >= z.x + z.w || cz >= z.z + z.h || (z.need && !s.flags.includes(z.need))) return;
+      s.zones.push(i);
+      this.tell(z);
+      if (z.exit && !s.over) s.over = 'exit';
+    });
+  }
+
+  /** Nobody stands inside another. */
+  private apart(): void {
+    const list = this.s.foes.filter((f) => alive(f)), { player: p } = this.s;
+    list.forEach((a, i) => {
+      for (let j = i + 1; j < list.length; j++) {
+        const b = list[j], dx = b.x - a.x, dz = b.z - a.z, d = Math.hypot(dx, dz), need = (FOES[a.kind].radius + FOES[b.kind].radius) * 1.15;
+        if (d >= need || d < 1e-4) continue;
+        const k = (need - d) / d / 2;
+        this.slide(a, -dx * k, -dz * k, 0.3); this.slide(b, dx * k, dz * k, 0.3);
+      }
+      const dx = a.x - p.x, dz = a.z - p.z, d = Math.hypot(dx, dz), need = FOES[a.kind].radius + RADIUS;
+      if (d < need && d > 1e-4) this.slide(a, (dx / d) * (need - d), (dz / d) * (need - d), 0.3);
+    });
+  }
+}
+
+/** Up and able to be hit. */
+export function alive(f: Foe): boolean { return f.state !== 'dead' && f.state !== 'puddle'; }

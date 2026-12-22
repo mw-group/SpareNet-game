@@ -1,0 +1,450 @@
+{
+  "game": "tallow-hollow",
+  "style": "Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
+  "items": [
+    {
+      "name": "t-cobble",
+      "file": "assets/t-cobble.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt": "A street of rounded grey blue cobblestones with a little moss and drops of pale candle wax in the gaps, about eight stones across. Medium brightness and low contrast, the light is even everywhere, no shadows cast from outside. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "wrap": true,
+      "transparent": false
+    },
+    {
+      "name": "t-planks",
+      "file": "assets/t-planks.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt": "Worn wooden floor boards lying from left to right, warm brown, about six boards from top to bottom, small nails, fine grain, faint scratches. Medium brightness and low contrast, the light is even everywhere, no shadows cast from outside. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "wrap": true,
+      "transparent": false
+    },
+    {
+      "name": "t-stone",
+      "file": "assets/t-stone.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt": "Large pale grey violet stone slabs laid in a regular floor pattern, four slabs across, worn smooth edges, thin dark joints. Medium brightness and low contrast, the light is even everywhere, no shadows cast from outside. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "wrap": true,
+      "transparent": false
+    },
+    {
+      "name": "t-tile",
+      "file": "assets/t-tile.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt": "Small square glazed floor tiles in cream and dull teal like a chess board, eight tiles across, a few hairline cracks, thin grey joints. Medium brightness and low contrast, the light is even everywhere, no shadows cast from outside. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "wrap": true,
+      "transparent": false
+    },
+    {
+      "name": "t-dirt",
+      "file": "assets/t-dirt.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt": "Packed dark brown earth with short dull grass, small pebbles and a few dry leaves. Medium brightness and low contrast, the light is even everywhere, no shadows cast from outside. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "wrap": true,
+      "transparent": false
+    },
+    {
+      "name": "t-iron",
+      "file": "assets/t-iron.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt": "Dark steel floor plates with a small raised diamond pattern, four plates across, rivets along the seams, a little rust and wax stains. Medium brightness and low contrast, the light is even everywhere, no shadows cast from outside. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "wrap": true,
+      "transparent": false
+    },
+    {
+      "name": "t-concrete",
+      "file": "assets/t-concrete.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt": "Old smooth factory floor of grey cement with hairline cracks, faint oil stains and spots of spilled pale wax. Medium brightness and low contrast, the light is even everywhere, no shadows cast from outside. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "wrap": true,
+      "transparent": false
+    },
+    {
+      "name": "w-brick",
+      "file": "assets/w-brick.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt": "A wall of old dark red and plum bricks in regular rows, about eight rows from top to bottom, pale mortar, some bricks lighter and chipped. Medium brightness and low contrast, the light is even everywhere, no shadows cast from outside. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "wrap": true,
+      "transparent": false
+    },
+    {
+      "name": "w-plaster",
+      "file": "assets/w-plaster.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt": "An indoor wall with faded olive green wallpaper with a very small pale leaf pattern in regular rows, a few faint stains. Medium brightness and low contrast, the light is even everywhere, no shadows cast from outside. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "wrap": true,
+      "transparent": false
+    },
+    {
+      "name": "w-stone",
+      "file": "assets/w-stone.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt": "A wall of large square cut grey violet stone blocks in regular rows, about five rows from top to bottom, dark thin joints, a little moss. Medium brightness and low contrast, the light is even everywhere, no shadows cast from outside. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "wrap": true,
+      "transparent": false
+    },
+    {
+      "name": "w-metal",
+      "file": "assets/w-metal.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt": "A factory wall of vertical corrugated steel sheets painted dull teal, the paint a little worn, rust along the screws in two regular rows. Medium brightness and low contrast, the light is even everywhere, no shadows cast from outside. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "wrap": true,
+      "transparent": false
+    },
+    {
+      "name": "w-timber",
+      "file": "assets/w-timber.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt": "An outer house wall of horizontal overlapping weathered wooden boards painted faded slate blue, about seven boards from top to bottom, paint a little chipped. Medium brightness and low contrast, the light is even everywhere, no shadows cast from outside. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "wrap": true,
+      "transparent": false
+    },
+    {
+      "name": "t-roof",
+      "file": "assets/t-roof.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt": "A ceiling of dark old wooden planks lying from left to right, about six planks from top to bottom, fine grain, soft and quiet. Medium brightness and low contrast, the light is even everywhere, no shadows cast from outside. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "wrap": true,
+      "transparent": false
+    },
+    {
+      "name": "door-wood",
+      "file": "assets/door-wood.png",
+      "size": [
+        200,
+        330
+      ],
+      "prompt": "One closed heavy wooden house door seen straight from the front, lit evenly, upright, vertical dark brown planks, two black iron bands, a brass handle on the right, a narrow stone frame. The door fills the picture. Only this object, no people, no scenery. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "fill": true
+    },
+    {
+      "name": "door-iron",
+      "file": "assets/door-iron.png",
+      "size": [
+        200,
+        330
+      ],
+      "prompt": "One closed heavy riveted iron door seen straight from the front, lit evenly, upright, dull blue grey steel, a round handle in the middle, a little rust, a narrow frame. The door fills the picture. Only this object, no people, no scenery. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "fill": true
+    },
+    {
+      "name": "door-gate",
+      "file": "assets/door-gate.png",
+      "size": [
+        200,
+        330
+      ],
+      "prompt": "One closed wrought iron gate leaf seen straight from the front, lit evenly, upright, black vertical bars with a curled ornament and a small brass candle emblem in the middle. The gaps between the bars are empty and see-through. The gate fills the picture. Only this object, no people, no scenery. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "fill": true
+    },
+    {
+      "name": "door-wax",
+      "file": "assets/door-wax.png",
+      "size": [
+        200,
+        330
+      ],
+      "prompt": "One doorway completely blocked by a thick mass of hardened pale yellow candle wax seen straight from the front, lit evenly, upright, long drips running down, folds and drops, faint warm glow inside. The wax fills the picture. Only this object, no people, no scenery. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "fill": true
+    },
+    {
+      "name": "window-lit",
+      "file": "assets/window-lit.png",
+      "size": [
+        120,
+        184
+      ],
+      "prompt": "One tall old house window seen straight from the front, lit evenly, upright, dark wooden frame with four panes, warm yellow candle light behind thin curtains, a narrow stone sill. Only this object, no people, no scenery. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "fill": true
+    },
+    {
+      "name": "window-dark",
+      "file": "assets/window-dark.png",
+      "size": [
+        120,
+        184
+      ],
+      "prompt": "One tall old house window seen straight from the front, lit evenly, upright, dark wooden frame with four panes, the glass dark blue with a faint shine of the moon, one pane cracked and boarded, a narrow stone sill. Only this object, no people, no scenery. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "fill": true
+    },
+    {
+      "name": "window-church",
+      "file": "assets/window-church.png",
+      "size": [
+        150,
+        300
+      ],
+      "prompt": "One tall narrow church window with a pointed top seen straight from the front, lit evenly, coloured glass in deep blue, plum and amber showing a simple burning candle, dark lead lines, a stone frame. Only this object, no people, no scenery. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "fill": true
+    },
+    {
+      "name": "poster-candle",
+      "file": "assets/poster-candle.png",
+      "size": [
+        120,
+        160
+      ],
+      "prompt": "One old faded paper poster seen straight from the front, lit evenly, upright, a painting of a big smiling yellow moon above a tall lit candle, torn corners, completely without writing. Only this object, no people, no scenery. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "fill": true
+    },
+    {
+      "name": "flame",
+      "file": "assets/flame.png",
+      "size": [
+        80,
+        120
+      ],
+      "prompt": "One single calm upright candle flame, white gold core, soft orange edge, a teardrop shape. Only this object, no people, no scenery. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
+      "plain": true
+    },
+    {
+      "name": "ada",
+      "file": "assets/ada.png",
+      "size": [
+        200,
+        200
+      ],
+      "prompt": "A round portrait of a grown woman bell tower keeper in her sixties, silver hair in a loose bun, round brass glasses, a dark blue coat with a high collar, holding an old radio microphone, calm and kind eyes, head and shoulders, a plain dark blue round background. Only this object, no people, no scenery. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "fill": true
+    },
+    {
+      "name": "icon-heart",
+      "file": "assets/icon-heart.png",
+      "size": [
+        64,
+        64
+      ],
+      "prompt": "One glossy round glass jar of golden honey with a small red heart on its label. Only this object, no people, no scenery. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
+      "plain": true
+    },
+    {
+      "name": "icon-pistol",
+      "file": "assets/icon-pistol.png",
+      "size": [
+        150,
+        80
+      ],
+      "prompt": "One old brass and wood signal pistol seen exactly from the side, the barrel to the left. Only this object, no people, no scenery. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
+      "plain": true
+    },
+    {
+      "name": "icon-coach",
+      "file": "assets/icon-coach.png",
+      "size": [
+        190,
+        70
+      ],
+      "prompt": "One short old double barrelled hunting gun with a wooden stock and brass fittings seen exactly from the side, the barrel to the left. Only this object, no people, no scenery. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
+      "plain": true
+    },
+    {
+      "name": "icon-arc",
+      "file": "assets/icon-arc.png",
+      "size": [
+        160,
+        90
+      ],
+      "prompt": "One invented hand lamp shaped like a gun, brass body, a glowing pale blue glass tube, a wide round lens at its front, seen exactly from the side, the lens to the left. Only this object, no people, no scenery. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
+      "plain": true
+    },
+    {
+      "name": "icon-key",
+      "file": "assets/icon-key.png",
+      "size": [
+        60,
+        60
+      ],
+      "prompt": "One old golden key with a small candle shape in its round handle, lying diagonally. Only this object, no people, no scenery. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
+      "plain": true
+    },
+    {
+      "name": "panel",
+      "file": "assets/panel.png",
+      "size": [
+        360,
+        360
+      ],
+      "prompt": "A square plate seen straight from the front, lit evenly: dark plum brown leather with a fine grain, a narrow rim of aged brass, a small brass candle ornament at every corner. The middle is large, plain and dark. Only this object, no people, no scenery. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "skin": [
+        52,
+        52,
+        52,
+        52
+      ]
+    },
+    {
+      "name": "paper",
+      "file": "assets/paper.png",
+      "size": [
+        360,
+        360
+      ],
+      "prompt": "A square sheet of old cream letter paper seen straight from the front, lit evenly, soft folds, slightly uneven darker edges, a drop of red sealing wax at every corner. The middle is large, plain and completely blank. Only this object, no people, no scenery. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "skin": [
+        46,
+        46,
+        46,
+        46
+      ]
+    },
+    {
+      "name": "bar",
+      "file": "assets/bar.png",
+      "size": [
+        300,
+        60
+      ],
+      "prompt": "One long low plate seen straight from the front, lit evenly: dark blue black lacquer with a thin rim of aged brass, rounded ends, plain and completely blank. Only this object, no people, no scenery. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "skin": [
+        30,
+        28,
+        30,
+        28
+      ],
+      "fill": true
+    },
+    {
+      "name": "btn-red",
+      "file": "assets/btn-red.png",
+      "size": [
+        270,
+        92
+      ],
+      "prompt": "A wide rounded rectangular game button seen straight from the front, lit evenly, about three times as wide as high: a smooth thick slab of deep red sealing wax with softly melted edges, a thin aged brass rim, a soft light reflection along the upper edge and a thick darker lower edge that gives it depth, completely blank. Only this object, no people, no scenery. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "skin": [
+        46,
+        42,
+        46,
+        44
+      ]
+    },
+    {
+      "name": "btn-gold",
+      "file": "assets/btn-gold.png",
+      "size": [
+        270,
+        92
+      ],
+      "prompt": "A wide rounded rectangular game button seen straight from the front, lit evenly, about three times as wide as high: a smooth thick slab of warm honey yellow beeswax with softly melted edges, a thin aged brass rim, a soft light reflection along the upper edge and a thick darker lower edge that gives it depth, completely blank. Only this object, no people, no scenery. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "skin": [
+        46,
+        42,
+        46,
+        44
+      ]
+    },
+    {
+      "name": "btn-blue",
+      "file": "assets/btn-blue.png",
+      "size": [
+        270,
+        92
+      ],
+      "prompt": "A wide rounded rectangular game button seen straight from the front, lit evenly, about three times as wide as high: a smooth thick slab of dull midnight blue wax with softly melted edges, a thin aged brass rim, a soft light reflection along the upper edge and a thick darker lower edge that gives it depth, completely blank. Only this object, no people, no scenery. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "skin": [
+        46,
+        42,
+        46,
+        44
+      ]
+    },
+    {
+      "name": "btn-menu",
+      "file": "assets/btn-menu.png",
+      "size": [
+        76,
+        76
+      ],
+      "prompt": "A square game button with rounded corners seen straight from the front, lit evenly: dark blue black lacquer with a thin aged brass rim, three short thick cream bars one above the other in its middle, the menu symbol. Only this object, no people, no scenery. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
+      "plain": true
+    },
+    {
+      "name": "bg-title",
+      "file": "assets/bg-title.png",
+      "size": [
+        1280,
+        720
+      ],
+      "prompt": "A small old candle makers' town in a mountain valley at night, a wide picture: on the right a cobbled street with a few lit lamps leads up to a very tall narrow stone bell tower whose top is dark, a huge pale moon behind it, low fog, a small red cable car hanging on its wire at the far left. The left half is dark, calm sky and hill. Nobody. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "transparent": false
+    },
+    {
+      "name": "cover",
+      "file": "cover.png",
+      "size": [
+        1200,
+        675
+      ],
+      "prompt": "Seen through the eyes of a traveller holding an old brass signal pistol at the lower right: a foggy cobbled street of an old candle makers' town at night, three shuffling figures made of pale dripping candle wax in old coats, each with a small lit candle on its head and tiny glowing amber eyes, coming closer from a distance, warm street lamps, a very tall bell tower with a dark top against a huge moon. Eerie but not cruel, no blood, no wounds. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
+      "plain": true,
+      "transparent": false
+    }
+  ]
+}

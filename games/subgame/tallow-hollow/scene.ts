@@ -1,0 +1,164 @@
+// The Last Night of Tallow Hollow, what is seen of the rules: doors, things that lie about, the dead, hot wax, the gun
+// in the hand and the particles. It only looks at the state and never changes it.
+
+import type { Ctx } from '../../../engine/api/core';
+import type { ParticleDef } from '../../../engine/api/fx';
+import { stage3d, type Stage3D, type Thing } from '../../../engine/api/stage3d';
+import * as E from './effects';
+import { Figure3D } from './figures';
+import type { Screen } from './kit';
+import { buildModels, GUN_MODELS } from './models';
+import { buildPlace, MOODS } from './place';
+import { byHand, CELL, EYE, FOES, GUNS, mid, ORDER, type Area, type Event, type Gun, type World } from './rules';
+
+const RAD = Math.PI / 180;
+/** Where the flame sits on a thing that can be lit. */
+const FLAMES: Record<string, [y: number, size: number]> = { candle: [1.16, 1.5], seal: [1.36, 2.4], great: [2.5, 3.4] };
+const HAND = { x: 0.2, y: -0.2, z: 0.44 };
+
+export class View {
+  readonly stage: Stage3D;
+  private s: Screen;
+  private world: World;
+  private figures: Figure3D[];
+  private doors: { hinge: Thing; leaf: Thing; side: number; wax: boolean; turn: number }[];
+  private items: { thing: Thing; halo: Thing | null; flames: Thing[]; lies: boolean; what: string }[] = [];
+  private balls: { ball: Thing; ring: Thing }[] = [];
+  private hand: Thing;
+  private guns = {} as Record<Gun, { root: Thing; muzzle: Thing }>;
+  private beam: Thing;
+  private glow: Thing;
+  private kick = 0;
+  private flash = 0;
+  private lower = 1;
+  private shown: Gun | null = null;
+  private jab = 0;
+  private walked = 0;
+  private lastX: number;
+  private lastZ: number;
+  private melting = 0;
+
+  constructor(ctx: Ctx, s: Screen, area: Area, world: World) {
+    this.s = s; this.world = world;
+    const mood = MOODS[area.id];
+    const stage = (this.stage = stage3d(ctx, { sky: mood.sky, tint: mood.tint, fog: mood.fog, light: { dir: [-0.45, -0.8, 0.5], sun: 0.26, ambient: mood.ambient } }));
+    stage.view.fov = 72;
+    buildModels(stage);
+    for (const [name, high, wide] of [['window-lit', 1.9, 1.24], ['window-dark', 1.9, 1.24], ['window-church', 2.4, 1.2], ['poster-candle', 1.3, 0.98]] as const) stage.card(name, { image: name, height: high, width: wide, paint: 'cut' });
+    stage.card('flame', { image: 'flame', height: 0.24, paint: 'clear' });
+    stage.card('halo', { image: 'glow', height: 0.7, width: 0.7, origin: 'middle', paint: 'glow', color: '#ffb45a' });
+    stage.card('halo-cold', { image: 'glow', height: 0.7, width: 0.7, origin: 'middle', paint: 'glow', color: '#7fdcff' });
+    for (const look of ['wood', 'iron', 'gate', 'wax']) stage.card('door-' + look, { image: 'door-' + look, height: 3.14, width: CELL, paint: 'cut' });
+    buildPlace(stage, area);
+
+    this.doors = area.doors.map((d) => {
+      // Two doors side by side open away from each other.
+      const twin = area.doors.some((o) => (d.along ? o.x === d.x - 1 && o.z === d.z : o.z === d.z - 1 && o.x === d.x)), side = twin ? -1 : 1;
+      const hinge = stage.add(null, { x: mid(d.x) - (d.along ? side : 0), z: mid(d.z) + (d.along ? 0 : side), ry: d.along ? 0 : 90 });
+      return { hinge: hinge, leaf: stage.add('door-' + d.look, { parent: hinge, x: side }), side: side, wax: d.look === 'wax', turn: d.along ? 0 : 90 };
+    });
+
+    area.items.forEach((it, i) => {
+      const kind = it.what.startsWith('note') ? 'note' : it.what.startsWith('valve') ? 'valve' : it.what.startsWith('seal') ? 'seal' : it.what.startsWith('key') ? 'key' : it.what;
+      const thing = stage.add('item-' + kind, { x: mid(it.x), z: mid(it.z), scale: byHand(it.what) ? 1 : 1.25 }), f = FLAMES[kind];
+      const flames = f ? [stage.add('flame', { face: 'upright', x: mid(it.x), y: f[0], z: mid(it.z), scale: f[1], visible: false }), stage.add('halo', { face: 'viewer', x: mid(it.x), y: f[0] + 0.1, z: mid(it.z), scale: f[1] * 1.6, visible: false })] : [];
+      const halo = f ? null : stage.add(it.what === 'ammo-arc' || it.what === 'gun-arc' ? 'halo-cold' : 'halo', { face: 'viewer', x: mid(it.x), y: kind === 'note' ? 0.62 : kind === 'valve' ? 1.2 : 0.4, z: mid(it.z), scale: 2 });
+      this.items[i] = { thing: thing, halo: halo, flames: flames, lies: !byHand(it.what), what: it.what };
+    });
+    this.figures = world.s.foes.map((f) => new Figure3D(stage, f));
+    for (let i = 0; i < 6; i++) this.balls.push({ ball: stage.add('ball', { visible: false }), ring: stage.add('ring', { visible: false, y: 0.06 }) });
+
+    this.hand = stage.add(null, { held: true, ...HAND });
+    for (const g of ORDER) {
+      const root = stage.add('hold-' + g, { parent: this.hand, visible: false, ry: -3, ...(g === 'arc' ? { scale: 0.7, y: -0.05 } : {}) }), [x, y, z] = GUN_MODELS[g].muzzle;
+      stage.add('hold-hand', { parent: root });
+      if (g !== 'pistol') stage.add('hold-hand', { parent: root, x: -0.05, y: 0.07, z: g === 'coach' ? 0.36 : 0.12 });
+      this.guns[g] = { root: root, muzzle: stage.add(g === 'arc' ? 'halo-cold' : 'halo', { face: 'viewer', parent: root, x: x, y: y, z: z + 0.05, visible: false }) };
+    }
+    this.beam = stage.add('beam', { held: true, visible: false });
+    this.glow = stage.add('halo-cold', { face: 'viewer', visible: false });
+    this.lastX = world.s.player.x; this.lastZ = world.s.player.z;
+  }
+
+  /** Particles where something happens in the stage, smaller far away. */
+  private spark(effect: ParticleDef[], x: number, y: number, z: number): void {
+    const p = this.world.s.player, at = this.stage.toScreen(x, y, z), d = Math.hypot(x - p.x, y - EYE, z - p.z);
+    if (at && d < 45) this.s.fx.burst(effect, at.x, at.y, { scale: Math.min(2.2, Math.max(0.16, 4 / d)) });
+  }
+
+  on(e: Event): void {
+    const foe = 'foe' in e ? this.world.s.foes[e.foe] : null, tall = foe ? FOES[foe.kind].height : 0;
+    if (e.t === 'shot') { this.kick = 1; this.flash = 0.09; }
+    else if (e.t === 'strike') this.jab = 1;
+    else if (e.t === 'swap') this.lower = 1;
+    else if (e.t === 'wall') this.spark(E.wall, e.x + e.nx * 0.1, e.y, e.z + e.nz * 0.1);
+    else if (e.t === 'hit') this.spark(e.wax ? E.clink : e.head ? E.snuffed : E.chips, e.x, e.y, e.z);
+    else if (e.t === 'crack') this.spark(E.crack, foe!.x, tall * 0.65, foe!.z);
+    else if (e.t === 'dead') this.spark(E.rest, foe!.x, tall * 0.7, foe!.z);
+    else if (e.t === 'burst') this.spark(E.burst, e.x, 1.2, e.z);
+    else if (e.t === 'splash') this.spark(E.splash, e.x, 0.15, e.z);
+    else if (e.t === 'take' || e.t === 'candle' || e.t === 'flag') {
+      const it = e.item >= 0 ? this.world.area.items[e.item] : null;
+      if (it) this.spark(e.t === 'take' ? E.taken : /^(candle|seal|great)/.test(it.what) ? E.kindled : E.taken, mid(it.x), e.t === 'take' ? 0.6 : 1.2, mid(it.z));
+    }
+  }
+
+  update(dt: number, bob: boolean, firing: boolean): void {
+    const { s } = this.world, p = s.player, time = s.time;
+    const [dx, dy, dz] = this.world.aim();
+    const step = Math.hypot(p.x - this.lastX, p.z - this.lastZ);
+    this.lastX = p.x; this.lastZ = p.z; this.walked += step;
+    const moving = Math.min(1, step / Math.max(dt, 0.001) / 5), eye = EYE + (bob ? Math.sin(this.walked * 2.4) * 0.03 * moving : 0);
+    this.stage.view.look({ x: p.x, y: eye, z: p.z }, { x: p.x + dx, y: eye + dy, z: p.z + dz });
+
+    this.doors.forEach((d, i) => {
+      const k = s.swing[i], e = k * k * (3 - 2 * k);
+      if (d.wax) { d.leaf.scale(1 + 0.1 * e, Math.max(0.02, 1 - e), 1); d.leaf.visible = k < 0.99; } else d.hinge.ry = d.turn - d.side * 86 * e;
+    });
+    this.items.forEach((it, i) => {
+      const taken = s.taken.includes(i);
+      if (it.lies) { it.thing.visible = !taken; it.thing.ry = (time * 34 + i * 50) % 360; it.thing.y = 0.06 + 0.03 * Math.sin(time * 1.4 + i); }
+      if (it.halo) { it.halo.visible = !taken; }
+      if (it.what.startsWith('valve') && taken) it.thing.ry = Math.min(180, it.thing.ry + dt * 160);
+      for (const f of it.flames) f.visible = taken;
+    });
+    for (const f of this.figures) f.update(dt, time, Math.hypot(f.foe.x - p.x, f.foe.z - p.z));
+    this.balls.forEach((b, i) => {
+      const at = s.balls[i];
+      b.ball.visible = b.ring.visible = !!at;
+      if (!at) return;
+      b.ball.x = at.x; b.ball.y = at.y; b.ball.z = at.z;
+      b.ring.x = at.to[0]; b.ring.z = at.to[1]; b.ring.scale(1.5, 1, 1.5);
+    });
+
+    // The gun: down while it is loaded or changed, back a little with every shot.
+    const has = p.guns.length > 0, g = p.gun;
+    if (has && this.shown !== g && this.lower > 0.85) { for (const k of ORDER) this.guns[k].root.visible = k === g; this.shown = g; }
+    if (has && this.shown !== g) this.lower = Math.min(1, this.lower + dt * 8);
+    else {
+      const load = p.reload > 0 ? Math.sin(Math.PI * Math.min(1, Math.max(0, 1 - p.reload / GUNS[g].reload))) * 0.75 : 0;
+      this.lower += Math.max(-dt * 4, Math.min(dt * 5, load - this.lower));
+    }
+    this.kick = Math.max(0, this.kick - dt * (g === 'coach' ? 3 : 6));
+    this.jab = Math.max(0, this.jab - dt * 3);
+    this.flash = Math.max(0, this.flash - dt);
+    const far = Math.sin(this.jab * Math.PI) * 0.22, power = g === 'coach' ? 0.11 : 0.05;
+    this.hand.x = HAND.x + (bob ? Math.sin(this.walked * 1.2) * 0.008 * moving : 0);
+    this.hand.y = HAND.y - this.lower * 0.3 + this.kick * this.kick * power * 0.2;
+    this.hand.z = HAND.z - this.kick * this.kick * power + far;
+    this.hand.rx = this.lower * 28 - this.kick * this.kick * (g === 'coach' ? 9 : 5);
+    this.hand.ry = this.jab ? -Math.sin(this.jab * Math.PI) * 30 : 0;
+    const arc = has && g === 'arc' && this.shown === 'arc' && firing && p.ammo.arc > 0 && p.wait <= 0;
+    for (const k of ORDER) { const m = this.guns[k].muzzle; m.visible = k === g && (k === 'arc' ? arc : this.flash > 0); m.scale(k === 'arc' ? 0.55 : k === 'coach' ? 0.9 : 0.5); }
+    this.beam.visible = this.glow.visible = arc;
+    if (arc) {
+      const hit = this.world.meet([dx, dy, dz], GUNS.arc.range), [mx, my, mz] = [this.hand.x, this.hand.y + 0.06, this.hand.z + 0.5], z = Math.max(0.3, hit.d - mz);
+      this.beam.x = mx; this.beam.y = my; this.beam.z = mz;
+      this.beam.ry = -Math.atan2(mx, z) / RAD; this.beam.rx = Math.atan2(my, Math.hypot(mx, z)) / RAD;
+      this.beam.scale(1, 1, Math.hypot(mx, my, z));
+      this.glow.x = hit.x - dx * 0.1; this.glow.y = hit.y - dy * 0.1; this.glow.z = hit.z - dz * 0.1; this.glow.scale(1.3);
+      this.melting -= dt;
+      if (hit.foe && this.melting <= 0) { this.melting = 0.07; this.spark(E.melt, hit.x, hit.y, hit.z); }
+    }
+  }
+}
