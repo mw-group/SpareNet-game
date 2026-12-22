@@ -1,0 +1,95 @@
+{
+  "en": {
+    "goal": "Bring the little fox through the festival to the shrine gate before the flame in its lantern goes out.",
+    "steps": [
+      "Run to the right through three levels, jumping over pits and bamboo spikes.",
+      "The flame burns down slowly and is also your health: being hurt or falling costs some of it. Fireflies feed it.",
+      "Jump on ghosts from above. That gives a little flame back, too.",
+      "Lit stone lanterns refill part of the flame and save your place. When the flame is out you can go on from the last one."
+    ],
+    "controls": [
+      {
+        "input": "A / D or the arrow keys, left stick",
+        "does": "Move"
+      },
+      {
+        "input": "Space, Z, W, Up or Enter",
+        "does": "Jump; hold it to go higher"
+      },
+      {
+        "input": "Jump again in mid-air",
+        "does": "Foxfire leap, which uses a little flame"
+      },
+      {
+        "input": "Touch screen",
+        "does": "The stick on the left moves, the button on the right jumps"
+      }
+    ],
+    "tips": [
+      "Drums bounce you much higher than a jump.",
+      "Three fox masks are hidden in every level."
+    ]
+  },
+  "ja": {
+    "goal": "提灯の灯りが消える前に、小さなきつねをお祭りの先の鳥居まで連れていきます。",
+    "steps": [
+      "右へ進み、穴や竹のトゲを跳びこえます。全部で3面です。",
+      "灯りは少しずつ小さくなり、体力も兼ねています。けがをしたり落ちたりすると減り、ホタルを取ると増えます。",
+      "おばけは上からふめます。灯りも少し戻ります。",
+      "石灯籠に火がつくと灯りが少し戻り、そこから再開できるようになります。"
+    ],
+    "controls": [
+      {
+        "input": "A / D・矢印キー・左スティック",
+        "does": "移動"
+      },
+      {
+        "input": "Space・Z・W・↑・Enter",
+        "does": "ジャンプ（長く押すと高く跳ぶ）"
+      },
+      {
+        "input": "空中でもう一度ジャンプ",
+        "does": "狐火の大ジャンプ（灯りを少し使う）"
+      },
+      {
+        "input": "タッチ操作",
+        "does": "左のスティックで移動、右のボタンでジャンプ"
+      }
+    ],
+    "tips": [
+      "太鼓に乗ると、ふつうのジャンプよりずっと高く跳べます。",
+      "どの面にも狐のお面が3つかくれています。"
+    ]
+  },
+  "zh": {
+    "goal": "在灯笼熄灭之前，带小狐狸穿过祭典，走到鸟居。",
+    "steps": [
+      "一路向右，跳过深坑和竹刺，共三关。",
+      "灯火会慢慢变小，它也是体力：受伤或掉下去都会减少，吃到萤火虫会增加。",
+      "可以从上面踩妖怪，还能补回一点灯火。",
+      "点亮石灯笼会补一些灯火，并记住位置；失败后从最后一盏继续。"
+    ],
+    "controls": [
+      {
+        "input": "A / D、方向键或左摇杆",
+        "does": "移动"
+      },
+      {
+        "input": "空格、Z、W、↑ 或回车",
+        "does": "跳跃，按得越久跳得越高"
+      },
+      {
+        "input": "空中再按一次跳跃",
+        "does": "狐火跳，消耗一点灯火"
+      },
+      {
+        "input": "触屏",
+        "does": "左边摇杆移动，右边按钮跳跃"
+      }
+    ],
+    "tips": [
+      "踩上太鼓会弹得比普通跳跃高很多。",
+      "每一关藏着三个狐狸面具。"
+    ]
+  }
+}

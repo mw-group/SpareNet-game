@@ -1,0 +1,134 @@
+{
+  "en": {
+    "goal": "Fight through the glasshouse and beat the big machine at the end of each stage.",
+    "steps": [
+      "Run to the right and shoot the runaway garden machines. There are two stages.",
+      "You have five hearts. A hit costs one heart and weakens your weapon.",
+      "Shoot flying pods: they drop seed weapons (pollen, walnut, vine) or a heart. Taking the same weapon again makes it stronger.",
+      "Checkpoints fill all your hearts, and you start again from the last one."
+    ],
+    "controls": [
+      {
+        "input": "WASD or the arrow keys, left stick",
+        "does": "Move; up and down change your aim"
+      },
+      {
+        "input": "J, X or Enter",
+        "does": "Fire; hold it to keep shooting"
+      },
+      {
+        "input": "Space or Z",
+        "does": "Jump"
+      },
+      {
+        "input": "K, C or left Shift",
+        "does": "Stand still and aim in any direction"
+      },
+      {
+        "input": "Stand still and press down",
+        "does": "Lie flat"
+      },
+      {
+        "input": "Down + jump",
+        "does": "Drop through a walkway"
+      },
+      {
+        "input": "Touch screen",
+        "does": "Stick on the left; fire, jump and aim buttons on the right"
+      }
+    ],
+    "tips": [
+      "In mid-air you can also shoot straight down.",
+      "Steam comes in turns. Pass while it is off.",
+      "Clear a stage without starting again from a checkpoint and with at most two hits for an S."
+    ]
+  },
+  "ja": {
+    "goal": "温室を進み、各面の最後にいる大きな機械をたおします。",
+    "steps": [
+      "右へ進みながら、暴走した園芸ロボットを撃ちます。全部で2面です。",
+      "ハートは5つ。当たると1つ減り、武器も弱くなります。",
+      "空飛ぶサヤを撃つと、種の武器（花粉・クルミ・つる）かハートが出ます。同じ武器をもう一度取ると強くなります。",
+      "チェックポイントでハートが全部戻り、たおれてもそこから再開できます。"
+    ],
+    "controls": [
+      {
+        "input": "WASD・矢印キー・左スティック",
+        "does": "移動。上下でねらいを変える"
+      },
+      {
+        "input": "J・X・Enter",
+        "does": "撃つ（押し続けると連射）"
+      },
+      {
+        "input": "Space・Z",
+        "does": "ジャンプ"
+      },
+      {
+        "input": "K・C・左Shift",
+        "does": "止まったまま好きな方向をねらう"
+      },
+      {
+        "input": "止まって下",
+        "does": "伏せる"
+      },
+      {
+        "input": "下＋ジャンプ",
+        "does": "足場から下りる"
+      },
+      {
+        "input": "タッチ操作",
+        "does": "左にスティック、右に「うつ」「ジャンプ」「ねらう」のボタン"
+      }
+    ],
+    "tips": [
+      "ジャンプ中は真下にも撃てます。",
+      "蒸気は出たり止まったりします。止まったすきに通りましょう。",
+      "チェックポイントから再開せず、被弾2回以内でクリアするとSです。"
+    ]
+  },
+  "zh": {
+    "goal": "冲过温室，打倒每一关最后的大机器。",
+    "steps": [
+      "一路向右，射击失控的园艺机器，共两关。",
+      "你有五颗心。被打中会少一颗，武器也会变弱。",
+      "打掉飞行豆荚，会掉出种子武器（花粉、核桃、藤光）或一颗心。再拿到同一种武器会变强。",
+      "检查点会补满所有的心，倒下后从最后一个检查点继续。"
+    ],
+    "controls": [
+      {
+        "input": "WASD、方向键或左摇杆",
+        "does": "移动，上下改变瞄准方向"
+      },
+      {
+        "input": "J、X 或回车",
+        "does": "射击，按住就连射"
+      },
+      {
+        "input": "空格或 Z",
+        "does": "跳跃"
+      },
+      {
+        "input": "K、C 或左 Shift",
+        "does": "站住不动，向任意方向瞄准"
+      },
+      {
+        "input": "站住按下",
+        "does": "趴下"
+      },
+      {
+        "input": "下 + 跳跃",
+        "does": "从走道落下"
+      },
+      {
+        "input": "触屏",
+        "does": "左边摇杆，右边是射击、跳跃、瞄准按钮"
+      }
+    ],
+    "tips": [
+      "跳在空中可以向正下方射击。",
+      "蒸汽一阵一阵地喷，趁停下时通过。",
+      "不从检查点重来、最多被打中两次就过关，可以拿到 S。"
+    ]
+  }
+}

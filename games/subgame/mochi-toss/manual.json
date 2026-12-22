@@ -1,0 +1,122 @@
+{
+  "en": {
+    "goal": "Throw sticky mochi to hold the road together, so that the rice ball rolls into its lunch box.",
+    "steps": [
+      "Look at the road: boards, seesaws and lanterns may move or fall.",
+      "Aim and throw mochi. A mochi glues together what it touches, and it is heavy, too.",
+      "Press Roll. The rice ball must reach the lunch box by itself.",
+      "If it does not work, your mochi stay where they are. Change your plan and roll again. There are 15 levels."
+    ],
+    "controls": [
+      {
+        "input": "Click or drag, arrow keys or WASD",
+        "does": "Aim"
+      },
+      {
+        "input": "Space, or tap the cross",
+        "does": "Throw"
+      },
+      {
+        "input": "X or Q",
+        "does": "Change between a high and a low throw"
+      },
+      {
+        "input": "Z or Backspace",
+        "does": "Take the last mochi back"
+      },
+      {
+        "input": "Enter",
+        "does": "Let the rice ball roll"
+      },
+      {
+        "input": "Touch screen",
+        "does": "Touch to aim, then use the buttons on the screen"
+      }
+    ],
+    "tips": [
+      "Aim at the place where two things meet.",
+      "After two rolls the Hint button shows one throw of a plan that works.",
+      "Fewer mochi and fewer rolls give a better score."
+    ]
+  },
+  "ja": {
+    "goal": "もちを投げて道をくっつけ、おむすびをお弁当箱まで転がします。",
+    "steps": [
+      "まず道をよく見ます。板やシーソーやちょうちんは、動いたり落ちたりします。",
+      "ねらいを決めてもちを投げます。もちはふれた物どうしをくっつけます。重さもあります。",
+      "「ころがす」を押します。おむすびが自分でお弁当箱に入れば成功です。",
+      "失敗しても、もちはそのままです。考え直してもう一度転がします。全部で15面です。"
+    ],
+    "controls": [
+      {
+        "input": "クリックかドラッグ・矢印キー・WASD",
+        "does": "ねらう"
+      },
+      {
+        "input": "Space、または照準をタップ",
+        "does": "投げる"
+      },
+      {
+        "input": "X・Q",
+        "does": "高く投げる／低く投げるの切りかえ"
+      },
+      {
+        "input": "Z・Backspace",
+        "does": "最後のもちを取りもどす"
+      },
+      {
+        "input": "Enter",
+        "does": "おむすびを転がす"
+      },
+      {
+        "input": "タッチ操作",
+        "does": "画面にふれてねらい、画面のボタンを使う"
+      }
+    ],
+    "tips": [
+      "物と物のさかいめをねらいましょう。",
+      "2回転がしたあとは「ヒント」で、うまくいく投げ方が1つずつ見られます。",
+      "使うもちと転がす回数が少ないほど高得点です。"
+    ]
+  },
+  "zh": {
+    "goal": "投出年糕把路粘牢，让饭团滚进便当盒。",
+    "steps": [
+      "先看清楚路：木板、跷跷板和灯笼会动，也会掉下来。",
+      "瞄准后投年糕。年糕会粘住碰到的东西，它也有重量。",
+      "按“放饭团”，饭团自己滚进便当盒就成功。",
+      "失败了年糕还在原处，改一改再滚一次。共 15 关。"
+    ],
+    "controls": [
+      {
+        "input": "点击或拖动、方向键或 WASD",
+        "does": "瞄准"
+      },
+      {
+        "input": "空格，或点一下准星",
+        "does": "投"
+      },
+      {
+        "input": "X 或 Q",
+        "does": "切换高抛和低抛"
+      },
+      {
+        "input": "Z 或退格键",
+        "does": "撤回最后一个年糕"
+      },
+      {
+        "input": "回车",
+        "does": "放饭团"
+      },
+      {
+        "input": "触屏",
+        "does": "碰屏幕瞄准，再用画面上的按钮"
+      }
+    ],
+    "tips": [
+      "瞄准两样东西相接的地方。",
+      "滚过两次以后可以按“提示”，每次告诉你一个可行的投法。",
+      "年糕用得少、滚的次数少，分数更高。"
+    ]
+  }
+}

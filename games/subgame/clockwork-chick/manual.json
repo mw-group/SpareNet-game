@@ -1,0 +1,95 @@
+{
+  "en": {
+    "goal": "Help the wind-up chick reach the music box at the end of each level.",
+    "steps": [
+      "Run and jump through seven levels in a toy workshop.",
+      "You have four hearts. Land on mice to stop them; spiky beetles must be flipped over first.",
+      "Pound in mid-air to break wooden crates, or close to a beetle to flip it.",
+      "Alarm clocks save your place. Every level has three winding keys to find."
+    ],
+    "controls": [
+      {
+        "input": "A / D or the arrow keys, left stick",
+        "does": "Move"
+      },
+      {
+        "input": "Space or Z",
+        "does": "Jump; hold it to go higher, keep holding to glide down slowly"
+      },
+      {
+        "input": "J, X, Enter or down, in mid-air",
+        "does": "Pound"
+      },
+      {
+        "input": "Touch screen",
+        "does": "The stick on the left moves; jump and pound are on the right"
+      }
+    ],
+    "tips": [
+      "A jack-in-the-box bounces you high. Pound it to go even higher.",
+      "Paper planes can be used as stepping stones."
+    ]
+  },
+  "ja": {
+    "goal": "ぜんまいのひよこを、各面の最後にあるオルゴールまで連れていきます。",
+    "steps": [
+      "おもちゃの作業場を走って跳んで進みます。全部で7面です。",
+      "ハートは4つ。ネズミは上からふめます。トゲ虫は先にひっくり返します。",
+      "空中で「ドスン」すると木箱をこわせます。トゲ虫の近くなら、ひっくり返せます。",
+      "目ざまし時計で場所が記録されます。どの面にもぜんまいのカギが3つあります。"
+    ],
+    "controls": [
+      {
+        "input": "A / D・矢印キー・左スティック",
+        "does": "移動"
+      },
+      {
+        "input": "Space・Z",
+        "does": "ジャンプ（長く押すと高く、押し続けるとゆっくり落ちる）"
+      },
+      {
+        "input": "空中で J・X・Enter・下",
+        "does": "ドスン"
+      },
+      {
+        "input": "タッチ操作",
+        "does": "左のスティックで移動、右のボタンでジャンプとドスン"
+      }
+    ],
+    "tips": [
+      "びっくり箱に乗ると高くはねます。ドスンすると、もっと高くはねます。",
+      "紙ひこうきは足場になります。"
+    ]
+  },
+  "zh": {
+    "goal": "帮发条小鸡走到每一关最后的八音盒。",
+    "steps": [
+      "在玩具工坊里跑跳前进，共七关。",
+      "你有四颗心。老鼠可以从上面踩；刺甲虫要先震翻。",
+      "在空中重踏，可以砸碎木箱；在刺甲虫旁边重踏，会把它震翻。",
+      "闹钟会记住位置。每一关有三把发条钥匙。"
+    ],
+    "controls": [
+      {
+        "input": "A / D、方向键或左摇杆",
+        "does": "移动"
+      },
+      {
+        "input": "空格或 Z",
+        "does": "跳跃，按得久跳得高；一直按住会慢慢飘下来"
+      },
+      {
+        "input": "在空中按 J、X、回车或下",
+        "does": "重踏"
+      },
+      {
+        "input": "触屏",
+        "does": "左边摇杆移动，右边是跳跃和重踏按钮"
+      }
+    ],
+    "tips": [
+      "跳到惊吓盒上会弹得很高，对着它重踏会弹得更高。",
+      "纸飞机可以踩着走。"
+    ]
+  }
+}

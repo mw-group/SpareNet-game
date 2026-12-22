@@ -1,0 +1,158 @@
+{
+  "en": {
+    "goal": "Win two rounds against the other puppet and climb to the top of the board.",
+    "steps": [
+      "Choose one of four puppets: Sao reaches far with a pole, Tsubame is the fastest, Iwao grabs, Hibana throws balls of sparks.",
+      "Empty the health bar of the other puppet, or have more health left when the 60 seconds are over.",
+      "Climb the board alone: three opponents, then your own shadow, on five levels. Or play with two players, or practise.",
+      "Hits and blocks fill your gauge. When it is full you can do the finale."
+    ],
+    "controls": [
+      {
+        "input": "WASD or the arrow keys, left stick",
+        "does": "Walk, jump, crouch; push twice quickly to dash"
+      },
+      {
+        "input": "Hold away from the other puppet",
+        "does": "Block; crouch to block low blows"
+      },
+      {
+        "input": "F or J",
+        "does": "Hit"
+      },
+      {
+        "input": "G or K",
+        "does": "Kick"
+      },
+      {
+        "input": "H or L",
+        "does": "Heavy blow; with left or right close up, a throw"
+      },
+      {
+        "input": "T or I",
+        "does": "Art; with left or right, the second art"
+      },
+      {
+        "input": "Down + Art with a full gauge",
+        "does": "Finale"
+      },
+      {
+        "input": "Two players",
+        "does": "Player 1: WASD and F G H T. Player 2: arrows and J K L I. Two gamepads work too"
+      },
+      {
+        "input": "Touch screen",
+        "does": "Stick on the left, four buttons on the right, one player"
+      }
+    ],
+    "tips": [
+      "Hit, Kick, Heavy and Art run into each other when they touch.",
+      "A throw cannot be blocked. When you are thrown, press Heavy at once to break free.",
+      "Block low blows crouching and blows from a jump standing."
+    ]
+  },
+  "ja": {
+    "goal": "相手の人形から2本取り、番付のいちばん上を目指します。",
+    "steps": [
+      "4体の人形から選びます。竿は遠くまで届き、燕はいちばん速く、岩はつかみ、火花は火の玉を投げます。",
+      "相手の体力をなくすか、60秒たったときに体力が多く残っていれば勝ちです。",
+      "「ひとりで番付」では3体と、最後に自分の影と戦います。強さは5段階です。ふたりでの対戦と、けいこもあります。",
+      "当てたり、ふせいだりするとゲージがたまります。いっぱいになると奥義が出せます。"
+    ],
+    "controls": [
+      {
+        "input": "WASD・矢印キー・左スティック",
+        "does": "歩く、跳ぶ、しゃがむ。横に二度すばやく押すと走る"
+      },
+      {
+        "input": "相手と反対に押し続ける",
+        "does": "ふせぐ。足もとの技はしゃがんでふせぐ"
+      },
+      {
+        "input": "F・J",
+        "does": "打"
+      },
+      {
+        "input": "G・K",
+        "does": "蹴"
+      },
+      {
+        "input": "H・L",
+        "does": "強。近くで左右と一緒に押すと投げ"
+      },
+      {
+        "input": "T・I",
+        "does": "技。左右と一緒に押すと二つめの技"
+      },
+      {
+        "input": "ゲージがいっぱいで 下＋技",
+        "does": "奥義"
+      },
+      {
+        "input": "ふたりのとき",
+        "does": "1P は WASD と F G H T、2P は矢印と J K L I。コントローラー2台でも遊べます"
+      },
+      {
+        "input": "タッチ操作",
+        "does": "左にスティック、右に4つのボタン（ひとり用）"
+      }
+    ],
+    "tips": [
+      "打・蹴・強・技は、当たると続けて出せます。",
+      "投げはふせげません。投げられそうになったら、すぐに「強」を押すとふりほどけます。",
+      "足もとの技はしゃがんで、跳んでからの技は立ってふせぎます。"
+    ]
+  },
+  "zh": {
+    "goal": "先赢两回合，打败对面的木偶，一路登上榜首。",
+    "steps": [
+      "从四个木偶里选一个：竿用长竿打得远，燕最快，岩会抓人，火花放火球。",
+      "把对方的体力打光，或者 60 秒结束时剩的体力更多，就赢这一回合。",
+      "“一个人闯榜”要打三个对手，最后打自己的影子，难度有五级。也可以两个人对打，或者练习。",
+      "打中和防住都会涨气，气满后可以放绝招。"
+    ],
+    "controls": [
+      {
+        "input": "WASD、方向键或左摇杆",
+        "does": "走、跳、蹲；快速按两下左或右是冲刺"
+      },
+      {
+        "input": "按住远离对手的方向",
+        "does": "防守；扫腿要蹲着防"
+      },
+      {
+        "input": "F 或 J",
+        "does": "打"
+      },
+      {
+        "input": "G 或 K",
+        "does": "踢"
+      },
+      {
+        "input": "H 或 L",
+        "does": "重击；靠近时同时按左或右是投技"
+      },
+      {
+        "input": "T 或 I",
+        "does": "技；同时按左或右是第二招"
+      },
+      {
+        "input": "气满时按 下 + 技",
+        "does": "绝招"
+      },
+      {
+        "input": "两个人玩",
+        "does": "1P 用 WASD 和 F G H T，2P 用方向键和 J K L I，也可以接两个手柄"
+      },
+      {
+        "input": "触屏",
+        "does": "左边摇杆，右边四个按钮，一个人玩"
+      }
+    ],
+    "tips": [
+      "打、踢、重、技，打中后可以连着出。",
+      "投技防不住。被投时马上按“重”可以挣脱。",
+      "扫腿要蹲着防，跳起来的攻击要站着防。"
+    ]
+  }
+}
