@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useSession } from '../account';
+import { AdSlot } from '../ads';
 import { api, errorText, useApi, type ApiError } from '../api';
 import { CATEGORIES, categoryName, type Category, type Game } from '../data';
 import { compact, useT } from '../i18n';
@@ -554,13 +555,17 @@ function Player({ game, onScore }: { game: Game; onScore: () => void }) {
   const closeSettings = () => { setSettings(false); tell({ mw: 'pause', on: false }); frame.current?.focus(); };
   useEffect(() => { setSettings(false); }, [round, started, game.id]);
 
+  const sideAds = portrait && !full;
   const home = <IconButton label={t('Back to home', 'ホームへ戻る', '返回主页')} onClick={() => { leaveFull(); navigate('/'); }}><Home size={19} /></IconButton>;
   const gear = <IconButton label={t('Settings', '設定', '设置')} onClick={openSettings}><Settings size={19} /></IconButton>;
 
   // In full screen the game stays clear of the camera cut-out and the rounded corners.
   return (
     <div ref={box} className={full ? 'fixed inset-0 z-50 flex flex-col bg-black pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] pt-[env(safe-area-inset-top)]' : 'overflow-hidden rounded-3xl border border-line bg-black'}>
-      <div className={cx('relative mx-auto w-full', full ? 'min-h-0 flex-1' : portrait ? 'aspect-[9/16] max-h-[74vh] lg:aspect-auto lg:h-[74vh]' : 'aspect-video max-h-[74vh]')}>
+      <div className={cx('mx-auto flex w-full items-stretch justify-center', full ? 'min-h-0 flex-1' : portrait ? 'aspect-[9/16] max-h-[74vh] lg:aspect-auto lg:h-[74vh]' : 'aspect-video max-h-[74vh]')}>
+      {/* An upright game leaves room on both sides of a wide screen; that room is for advertising, never the game itself. */}
+      {sideAds && <div className="hidden min-w-0 flex-1 items-center justify-center overflow-hidden p-3 lg:flex"><AdSlot place="game-left" size="160x600" className="max-h-full" /></div>}
+      <div className={cx('relative h-full', sideAds ? 'w-full lg:aspect-[9/16] lg:w-auto' : 'w-full')}>
         {playing
           ? <iframe key={round} ref={frame} src={src} title={game.title} allow="fullscreen; gamepad; autoplay" sandbox="allow-scripts allow-same-origin allow-pointer-lock" className="absolute inset-0 h-full w-full border-0" />
           : (
@@ -594,6 +599,8 @@ function Player({ game, onScore }: { game: Game; onScore: () => void }) {
             </div>
           </>
         )}
+      </div>
+      {sideAds && <div className="hidden min-w-0 flex-1 items-center justify-center overflow-hidden p-3 lg:flex"><AdSlot place="game-right" size="160x600" className="max-h-full" /></div>}
       </div>
       {!full && (
         <div className="flex items-center justify-between gap-2 border-t border-white/10 bg-panel px-2 py-1">
@@ -757,6 +764,8 @@ export function GamePage({ id }: { id: string }) {
       <div className="min-w-0">
         {!listed && <div className="mb-3 rounded-2xl border border-warn/40 bg-warn/10 px-4 py-3 text-[14px] text-warn">{t('Only you and the company can see this page: the game is not listed.', 'このページはあなたと運営だけが見られます。ゲームはまだ公開されていません。', '这个页面只有你和公司能看到：游戏还没有上架。')}</div>}
         <Player game={game} onScore={rank.reload} />
+        <div className="mt-3 hidden sm:block"><AdSlot place="game-below" size="728x90" /></div>
+        <div className="mt-3 sm:hidden"><AdSlot place="game-below" size="320x50" /></div>
         <div className="mt-4 flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <h1 className="text-2xl font-semibold tracking-tight">{game.title}</h1>
@@ -791,6 +800,7 @@ export function GamePage({ id }: { id: string }) {
             </ol>
           ) : <div className="px-4 py-6 text-center text-[14px] text-dim">{rank.data ? t('No scores yet. Be the first.', 'まだスコアがありません。最初の一人になりましょう。', '还没有人上榜，来当第一个。') : t('Loading…', '読み込み中…', '加载中…')}</div>}
         </Card>
+        <AdSlot place="game-aside" size="300x250" />
         {!!more.length && (
           <div>
             <h2 className="mb-3 font-semibold">{t('More games', 'ほかのゲーム', '更多游戏')}</h2>
