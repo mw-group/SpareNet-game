@@ -68,14 +68,14 @@ export function playScene(ctx: Ctx, data?: unknown): void {
   }
   new Group(ctx, look('cup'), hole.cup[0], hole.cup[1], L.low, ['cup']);
   const flag = new Group(ctx, look('flag'), hole.cup[0], hole.cup[1], L.wall + 3);
-  s.each(() => { flag.angle = 3 * Math.sin(ctx.time.now * 2); flag.refresh(); });
+  s.each(() => { flag.angle = 2 * Math.sin(ctx.time.now); flag.refresh(); });
   (hole.pipes ?? []).forEach(([x, y, ox, oy, angle]) => {
     new Group(ctx, look('pipe'), x, y, L.low);
     const a = (angle * Math.PI) / 180;
     new Group(ctx, look('mouth'), ox, oy, L.low);
     const arrow = new Group(ctx, [['r', 0, 8, 28, 8, '#187a48', 3, -40], ['r', 0, -8, 28, 8, '#187a48', 3, 40]], 0, 0, L.low);
     arrow.angle = angle;
-    s.each(() => { const k = 46 + 6 * Math.sin(ctx.time.now * 5); arrow.at(ox + Math.cos(a) * k, oy + Math.sin(a) * k); });
+    s.each(() => { const k = 46 + 3 * Math.sin(ctx.time.now * 2); arrow.at(ox + Math.cos(a) * k, oy + Math.sin(a) * k); });
   });
   const buttons = (hole.buttons ?? []).map(([x, y]) => new Group(ctx, look('button'), x, y, L.low));
   lay(hole.walls, (w, h, i) => brick(w, h, i + index), L.wall);
