@@ -11,7 +11,7 @@ import {
   type IPhysics2DContact,
 } from 'cc';
 import type { Actor, Off, Rect, Vec2 } from '../api/core';
-import type { Body, BodyDef, BodyShape, Joint, Physics, PhysicsOpts, RayHit, Touch } from '../api/physics';
+import type { Body, BodyDef, BodyShape, Joint, Physics, PhysicsOpts, Pin, RayHit, Touch } from '../api/physics';
 import { registerModule, type ActorImpl, type Runtime } from './runtime';
 
 /** Pixels per Box2D metre, fixed by the base engine. Velocities go through Box2D in metres. */
@@ -212,11 +212,21 @@ class World implements Physics {
   }
   private gap(a: Body, b: Body): number { return Math.hypot(a.actor.x - b.actor.x, a.actor.y - b.actor.y); }
 
-  pin(a: Body, b: Body | null, at: Vec2, opts: { min?: number; max?: number; motor?: { speed: number; power: number } } = {}): Joint {
-    return this.joint(HingeJoint2D, a, b, this.local(a, at), this.local(b, at), (j) => {
+  pin(a: Body, b: Body | null, at: Vec2, opts: { min?: number; max?: number; motor?: { speed: number; power: number } } = {}): Pin {
+    let hinge: HingeJoint2D | null = null;
+    const made = this.joint(HingeJoint2D, a, b, this.local(a, at), this.local(b, at), (j) => {
+      hinge = j;
       if (opts.min !== undefined || opts.max !== undefined) { j.enableLimit = true; j.lowerAngle = opts.min ?? -360; j.upperAngle = opts.max ?? 360; }
       if (opts.motor) { j.enableMotor = true; j.motorSpeed = opts.motor.speed; j.maxMotorTorque = opts.motor.power; }
     });
+    const j = hinge as HingeJoint2D | null, A = a as BodyImpl;
+    return {
+      remove: made.remove,
+      get speed() { return j?.motorSpeed ?? 0; },
+      // The base engine converts degrees only when it builds the joint; a speed set later goes to Box2D as it is
+      // (measured: a car ran about 57 times too fast). So the joint is built again with the new speed.
+      set speed(v: number) { if (j && j.isValid && j.motorSpeed !== v) { j.motorSpeed = v; j.apply(); A.rb.wakeUp(); } },
+    };
   }
   rope(a: Body, b: Body, opts: { length?: number } = {}): Joint {
     return this.joint(DistanceJoint2D, a, b, { x: 0, y: 0 }, { x: 0, y: 0 }, (j) => { j.autoCalcDistance = false; j.maxLength = opts.length ?? this.gap(a, b); });

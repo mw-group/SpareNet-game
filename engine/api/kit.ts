@@ -76,6 +76,32 @@ export interface Platform {
   paused: boolean;
 }
 
+/** A character that walks by itself. */
+export interface Walker {
+  readonly character: Character;
+  /** What it is doing: 'patrol' walking its beat, 'chase' going after its target, 'wait' standing. */
+  readonly state: 'patrol' | 'chase' | 'wait';
+  /** Stop and go. */
+  paused: boolean;
+}
+
+/** A map of where a top-down character can walk, in square cells. */
+export interface Paths {
+  /** The way from one point to another around fixed bodies, as points to walk to in order; null when there is none. */
+  find(from: Vec2, to: Vec2): Vec2[] | null;
+  /** Whether a point is free to stand on. */
+  free(x: number, y: number): boolean;
+  /** Look at the fixed bodies again, after walls were added or removed. */
+  refresh(): void;
+}
+
+export interface Car {
+  readonly body: Body;
+  readonly wheels: [Body, Body];
+  /** -1 full speed backward to 1 full speed forward; call when it changes. */
+  drive(power: number): void;
+}
+
 export interface Kit {
   readonly physics: Physics;
 
@@ -120,6 +146,22 @@ export interface Kit {
 
   /** Push every moving body near a point away from it: `power` pixels per second at the centre, fading to 0 at `radius`. Returns the bodies reached, with how strongly (0 to 1). */
   blast(x: number, y: number, radius: number, power: number, opts?: { skip?: Body; groups?: string[] }): { body: Body; strength: number }[];
+
+  /**
+   * Let a side-view character walk a beat by itself: it turns round at walls, at edges it would fall off, and at
+   * the ends of `range` (x from, x to) when one is given. With `chase`, it goes after that actor while it sees it
+   * within `sight` pixels (nothing fixed in between) and returns to its beat when it lost it for `forget` seconds.
+   */
+  patrol(character: Character, opts?: { range?: [number, number]; chase?: Actor; sight?: number; forget?: number; onSee?(): void; onLose?(): void }): Walker;
+
+  /** Work out where a top-down character can walk: cells of `cell` pixels inside `area` that no fixed body covers. */
+  paths(area: Rect, cell: number): Paths;
+
+  /** A hanging bridge of planks between two points; it sags and swings under what walks on it. Returns the planks. */
+  bridge(from: Vec2, to: Vec2, opts: { planks: number; thickness?: number; color: string; sag?: number }): Body[];
+
+  /** A small car: a body on two motor wheels. `x`, `y` is the middle of the body. */
+  car(x: number, y: number, opts: { width: number; height: number; wheel: number; color: string; wheelColor: string; /** Top turning speed of the wheels in degrees per second, default 720. */ speed?: number; /** Strength of the motors; by default enough for a steep slope. */ power?: number; group?: string }): Car;
 
   /** Let the player grab moving bodies with the pointer and drag or fling them. Returns a function that turns it off. */
   drag(opts?: { groups?: string[]; /** How hard the body follows the finger, default 12. */ pull?: number; onGrab?(body: Body): void; onRelease?(body: Body): void }): () => void;

@@ -95,6 +95,8 @@ export interface Body {
 }
 
 export interface Joint { remove(): void }
+/** A pin with a motor: change how fast it turns, in degrees per second. */
+export interface Pin extends Joint { speed: number }
 
 export interface RayHit {
   body: Body;
@@ -116,7 +118,7 @@ export interface Physics {
   fence(area: Rect, def?: Pick<BodyDef, 'friction' | 'bounce' | 'group'>): Body[];
 
   /** Pin two bodies together at a point of the world so they turn around it: wheels, doors, pendulums, chains. `b` null pins to the world. */
-  pin(a: Body, b: Body | null, at: Vec2, opts?: { min?: number; max?: number; motor?: { speed: number; power: number } }): Joint;
+  pin(a: Body, b: Body | null, at: Vec2, opts?: { min?: number; max?: number; motor?: { speed: number; power: number } }): Pin;
   /** Keep two bodies at most `length` apart (default: as far as they are now), like a rope. */
   rope(a: Body, b: Body, opts?: { length?: number }): Joint;
   /** Pull two bodies toward a distance like a spring. `stiffness` in swings per second (default 4), `damping` 0 to 1 (default 0.5). */

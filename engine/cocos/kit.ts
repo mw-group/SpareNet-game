@@ -2,7 +2,7 @@
 // so it runs unchanged on any base engine that has a physics layer.
 
 import type { Actor, Rect, Vec2 } from '../api/core';
-import type { Breakable, Character, CharacterOpts, Kit, Platform, Zone } from '../api/kit';
+import type { Breakable, Car, Character, CharacterOpts, Kit, Paths, Platform, Walker, Zone } from '../api/kit';
 import type { Body, Physics, PhysicsOpts } from '../api/physics';
 import { registerModule, type ActorImpl, type Runtime } from './runtime';
 
@@ -218,7 +218,131 @@ function create(rt: Runtime, opts: PhysicsOpts | undefined) {
     return () => { off = true; held = null; };
   }
 
-  const api: Kit = { physics: phys, character, zone, pickup, breakable, platform, launch, blast, drag };
+  function patrol(c: Character, o: { range?: [number, number]; chase?: Actor; sight?: number; forget?: number; onSee?(): void; onLose?(): void } = {}): Walker {
+    const { w, h } = sizeOf(c.actor, undefined);
+    let dir: -1 | 1 = 1, state: 'patrol' | 'chase' | 'wait' = 'patrol', unseen = 0;
+    const walker = { character: c, paused: false, get state() { return walker.paused ? 'wait' as const : state; } };
+    const fixedAhead = (d: number) => {
+      const a = c.actor, hit = phys.ray({ x: a.x, y: a.y }, { x: a.x + d * (w / 2 + 6), y: a.y }, { skip: c.body });
+      return !!hit && !hit.body.sensor && hit.body.kind !== 'moving';
+    };
+    const floorAhead = (d: number) => {
+      const a = c.actor, x = a.x + d * (w / 2 + 8), hit = phys.ray({ x, y: a.y - h / 2 + 4 }, { x, y: a.y - h / 2 - 24 }, { skip: c.body });
+      return !!hit && !hit.body.sensor;
+    };
+    ticks.push((dt) => {
+      const a = c.actor;
+      if (!a.alive || walker.paused || c.stunned) return;
+      const t = o.chase;
+      if (t && t.alive) {
+        const d = Math.hypot(t.x - a.x, t.y - a.y);
+        let sees = d <= (o.sight ?? 300);
+        if (sees) { const hit = phys.ray({ x: a.x, y: a.y }, { x: t.x, y: t.y }, { skip: c.body }); sees = !hit || hit.body.actor === t || hit.body.kind === 'moving' || hit.body.sensor; }
+        if (sees) { unseen = 0; if (state !== 'chase') { state = 'chase'; o.onSee?.(); } }
+        else if (state === 'chase') { unseen += dt; if (unseen >= (o.forget ?? 1.5)) { state = 'patrol'; o.onLose?.(); } }
+      } else if (state === 'chase') { state = 'patrol'; o.onLose?.(); }
+
+      if (state === 'chase' && t) {
+        const want = t.x < a.x - 4 ? -1 : t.x > a.x + 4 ? 1 : 0;
+        // It never walks off an edge after its target; it waits there.
+        if (want !== 0 && (!c.grounded || floorAhead(want)) && !fixedAhead(want)) { dir = want; c.move(want); }
+        return;
+      }
+      if (c.grounded && (fixedAhead(dir) || !floorAhead(dir))) dir = dir === 1 ? -1 : 1;
+      if (o.range) { if (a.x <= o.range[0]) dir = 1; else if (a.x >= o.range[1]) dir = -1; }
+      c.move(dir);
+    });
+    return walker;
+  }
+
+  function paths(area: Rect, cell: number): Paths {
+    const cols = Math.max(1, Math.ceil(area.width / cell)), rows = Math.max(1, Math.ceil(area.height / cell));
+    let blocked = new Uint8Array(cols * rows);
+    const col = (x: number) => Math.floor((x - area.x) / cell), row = (y: number) => Math.floor((y - area.y) / cell);
+    const inside = (c: number, r: number) => c >= 0 && r >= 0 && c < cols && r < rows;
+    const centre = (c: number, r: number): Vec2 => ({ x: area.x + (c + 0.5) * cell, y: area.y + (r + 0.5) * cell });
+    function refresh() {
+      blocked = new Uint8Array(cols * rows);
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        // A little smaller than the cell, so a wall that only touches a cell's edge does not close it.
+        const hit = phys.inRect({ x: area.x + c * cell + 1, y: area.y + r * cell + 1, width: cell - 2, height: cell - 2 });
+        if (hit.some((b) => b.kind === 'fixed' && !b.sensor)) blocked[r * cols + c] = 1;
+      }
+    }
+    refresh();
+    const open = (c: number, r: number) => inside(c, r) && !blocked[r * cols + c];
+    return {
+      refresh,
+      free: (x, y) => open(col(x), row(y)),
+      find(from, to) {
+        const sc = col(from.x), sr = row(from.y), ec = col(to.x), er = row(to.y);
+        if (!open(sc, sr) || !open(ec, er)) return null;
+        const start = sr * cols + sc, end = er * cols + ec;
+        // A* over the cells, eight directions, never cutting a corner of a blocked cell.
+        const cost = new Float32Array(cols * rows).fill(Infinity), came = new Int32Array(cols * rows).fill(-1), done = new Uint8Array(cols * rows);
+        const queue: number[] = [start];
+        cost[start] = 0;
+        const guess = (i: number) => Math.hypot((i % cols) - ec, Math.floor(i / cols) - er);
+        while (queue.length > 0) {
+          let at = 0;
+          for (let i = 1; i < queue.length; i++) if (cost[queue[i]] + guess(queue[i]) < cost[queue[at]] + guess(queue[at])) at = i;
+          const cur = queue.splice(at, 1)[0];
+          if (cur === end) break;
+          if (done[cur]) continue;
+          done[cur] = 1;
+          const c = cur % cols, r = Math.floor(cur / cols);
+          for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+            if ((!dr && !dc) || !open(c + dc, r + dr)) continue;
+            if (dr && dc && (!open(c + dc, r) || !open(c, r + dr))) continue;
+            const next = (r + dr) * cols + c + dc, g = cost[cur] + (dr && dc ? Math.SQRT2 : 1);
+            if (g < cost[next]) { cost[next] = g; came[next] = cur; queue.push(next); }
+          }
+        }
+        if (came[end] < 0 && end !== start) return null;
+        const out: Vec2[] = [{ x: to.x, y: to.y }];
+        for (let i = came[end]; i >= 0 && i !== start; i = came[i]) out.unshift(centre(i % cols, Math.floor(i / cols)));
+        return out;
+      },
+    };
+  }
+
+  function bridge(from: Vec2, to: Vec2, o: { planks: number; thickness?: number; color: string; sag?: number }): Body[] {
+    const n = Math.max(2, Math.floor(o.planks)), dx = (to.x - from.x) / n, dy = (to.y - from.y) / n, len = Math.hypot(dx, dy), thick = o.thickness ?? 10;
+    const angle = (Math.atan2(dy, dx) * 180) / Math.PI;
+    const planks: Body[] = [];
+    for (let i = 0; i < n; i++) {
+      const a = ctx.world.spawn({ x: from.x + dx * (i + 0.5), y: from.y + dy * (i + 0.5), shape: { kind: 'rect', width: len * (1 + (o.sag ?? 0.04)), height: thick, color: o.color } });
+      a.angle = angle;
+      const b = phys.body(a, { shape: { kind: 'rect', width: len, height: thick }, density: 2, friction: 0.9, group: 'bridge' });
+      phys.pin(b, i === 0 ? null : planks[i - 1], { x: from.x + dx * i, y: from.y + dy * i });
+      planks.push(b);
+    }
+    phys.pin(planks[n - 1], null, { x: to.x, y: to.y });
+    return planks;
+  }
+
+  function car(x: number, y: number, o: { width: number; height: number; wheel: number; color: string; wheelColor: string; speed?: number; power?: number; group?: string }): Car {
+    const body = phys.body(ctx.world.spawn({ x, y, shape: { kind: 'rect', width: o.width, height: o.height, color: o.color, radius: 6 } }), { density: 1, group: o.group });
+    const top = o.speed ?? 720;
+    const wheel = (side: number) => {
+      const wx = x + side * (o.width / 2 - o.wheel), wy = y - o.height / 2;
+      const w = phys.body(ctx.world.spawn({ x: wx, y: wy, shape: { kind: 'circle', radius: o.wheel, color: o.wheelColor }, layer: 1 }), { shape: { kind: 'circle', radius: o.wheel }, friction: 1, density: 1.5, group: o.group });
+      return { w, wx, wy };
+    };
+    const made = [wheel(-1), wheel(1)];
+    // Turning force in the base engine's own units (it counts 32 pixels as a metre). By default enough to push the
+    // car up a steep slope, and no more: a much stronger motor spins the wheels through the ground.
+    const metre = 32, weight = (body.mass + made[0].w.mass + made[1].w.mass) * (Math.hypot(phys.gravity.x, phys.gravity.y) / metre);
+    const power = o.power ?? weight * (o.wheel / metre) * 1.5;
+    const [back, front] = made.map((m) => ({ w: m.w, pin: phys.pin(m.w, body, { x: m.wx, y: m.wy }, { motor: { speed: 0, power } }) }));
+    return {
+      body, wheels: [back.w, front.w],
+      // The motor's speed is that of the car body seen from the wheel, so a positive one rolls the car to the right (measured).
+      drive(p: number) { const v = Math.max(-1, Math.min(1, p)) * top; back.pin.speed = v; front.pin.speed = v; },
+    };
+  }
+
+  const api: Kit = { physics: phys, character, zone, pickup, breakable, platform, launch, blast, drag, patrol, paths, bridge, car };
   return { api, update(dt: number) { if (dt > 0) for (const t of ticks) t(dt); } };
 }
 
