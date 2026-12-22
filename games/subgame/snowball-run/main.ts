@@ -58,7 +58,7 @@ export default defineGame({
         hill = new Hill(ctx, 0, meadow());
         snowfall(ctx);
         const m = (menu = new Panel(ctx));
-        m.text(4, 296, w.title, size, PAL.ink); m.text(0, 300, w.title, size);
+        m.text(4, 295, w.title, size, PAL.ink); m.text(-3, 302, w.title, size, PAL.side); m.text(0, 300, w.title, size);
         m.plate(0, 212, 420, 46, PAL.bar, 20); m.text(0, 212, w.subtitle, 24, PAL.gold);
         m.button(0, -250, 330, 78, PAL.main, () => { ctx.audio.play('tap'); ctx.goto('map'); }, w.start, 34);
         m.button(0, -345, 330, 68, PAL.side, () => { ctx.audio.play('tap'); ctx.platform.rank.show(); }, w.rank);

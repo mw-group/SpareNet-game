@@ -26,7 +26,7 @@ const box = (size: V, at: V, color: string, more: Partial<Extract<Part, { kind: 
 const rod = (radius: number, height: number, at: V, color: string, more: Partial<Extract<Part, { kind: 'cylinder' }>> = {}): Part => ({ kind: 'cylinder', radius, height, at, color, ...more });
 const ball = (radius: number, at: V, color: string, more: Partial<Extract<Part, { kind: 'sphere' }>> = {}): Part => ({ kind: 'sphere', radius, at, color, ...more });
 
-const C = { snow: '#c9dcf6', shade: '#b4cbee', wood: '#b9793f', woodDark: '#80502c', stone: '#8b90a6', stoneDark: '#666b84', red: '#e4593f', pine: '#2f7d68', pineDark: '#256655', gold: '#ffc93c', coal: '#2c3048', carrot: '#ff8a3c', go: '#5fe08a', no: '#ff5d5d' };
+const C = { snow: '#82aeec', shade: '#7099dc', wood: '#b9793f', woodDark: '#80502c', stone: '#8b90a6', stoneDark: '#666b84', red: '#e4593f', pine: '#2f7d68', pineDark: '#256655', gold: '#ffc93c', coal: '#2c3048', carrot: '#ff8a3c', go: '#5fe08a', no: '#ff5d5d' };
 
 /** The same row of numbers every time, for scattering small things. */
 function dice(seed: number): () => number { let k = seed; return () => { k = (k * 1103515245 + 12345) % 2147483648; return k / 2147483648; }; }
@@ -131,10 +131,10 @@ export function makeModels(s: Stage3D): void {
   const spots: Part[] = [ball(0.985, [0, 0, 0], '#ffffff', { detail: 14, bright: true })], r = dice(23);
   for (let i = 0; i < 30; i++) {
     const y = 1 - ((i + 0.5) / 30) * 2, a = i * 2.39996, q = Math.sqrt(1 - y * y), size = 0.1 + r() * 0.13;
-    spots.push(ball(size, [Math.cos(a) * q * (1.0 - size * 0.62), y * (1.0 - size * 0.62), Math.sin(a) * q * (1.0 - size * 0.62)], i % 3 ? '#d7e5fb' : '#bcd2f6', { detail: 5, bright: true }));
+    spots.push(ball(size, [Math.cos(a) * q * (1.0 - size * 0.62), y * (1.0 - size * 0.62), Math.sin(a) * q * (1.0 - size * 0.62)], i % 3 ? '#c3d8fa' : '#9dbcf0', { detail: 5, bright: true }));
   }
   s.model('ball', spots);
-  s.model('ballShade', [{ kind: 'sphere', radius: 1.03, detail: 14, color: '#a9c2ee4a' }], 'clear');
+  s.model('ballShade', [{ kind: 'sphere', radius: 1.03, detail: 14, color: '#8fb0ea30' }], 'clear');
   s.model('bit', [ball(0.2, [0, 0, 0], '#ffffff', { detail: 4 })]);
   s.model('chip', [box([0.5, 0.12, 0.16], [0, 0, 0], C.wood)]);
   s.model('shard', [box([0.3, 0.34, 0.16], [0, 0, 0], '#a8dcfd', { bevel: 0.04 })]);
