@@ -1,7 +1,7 @@
 // Player site: home, browse, rankings and the game page.
 
 import {
-  ChevronRight, Clock, Flag, GitFork, Heart, Maximize, Play, RotateCcw, Share2, SlidersHorizontal, Star, Trophy, Users,
+  ChevronRight, Clock, Flag, GitFork, Heart, Maximize, Play, RotateCcw, Share2, SlidersHorizontal, Star, Trophy, Users, X,
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { CATEGORIES, GAMES, LEADERBOARD, categoryName, gameById, type Category, type Game } from '../data';
@@ -205,10 +205,19 @@ function Player({ game }: { game: Game }) {
   }, [t]);
 
   const portrait = game.orientation === 'portrait';
+  // While a game runs it takes the whole window; the page comes back when it is closed.
+  const playing = started && state === 'ready';
+  useEffect(() => {
+    if (!playing) return;
+    const before = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = before; };
+  }, [playing]);
+
   return (
-    <div ref={box} className="overflow-hidden rounded-3xl border border-line bg-black">
-      <div className={cx('relative mx-auto w-full', portrait ? 'aspect-[9/16] max-h-[78vh] max-w-[calc(78vh*9/16)]' : 'aspect-video')}>
-        {started && state === 'ready'
+    <div ref={box} className={playing ? 'fixed inset-0 z-50 flex flex-col bg-black' : 'overflow-hidden rounded-3xl border border-line bg-black'}>
+      <div className={cx('relative mx-auto w-full', playing ? 'min-h-0 flex-1' : portrait ? 'aspect-[9/16] max-h-[78vh] max-w-[calc(78vh*9/16)]' : 'aspect-video')}>
+        {playing
           ? <iframe key={round} ref={frame} src={src} title={game.title} allow="fullscreen; gamepad; autoplay" sandbox="allow-scripts allow-same-origin allow-pointer-lock" className="absolute inset-0 h-full w-full border-0" />
           : (
             <>
@@ -228,8 +237,9 @@ function Player({ game }: { game: Game }) {
             </>
           )}
       </div>
-      <div className="flex items-center justify-between gap-2 border-t border-white/10 bg-panel px-2 py-1">
+      <div className={cx('flex items-center justify-between gap-2 border-t border-white/10 bg-panel px-2 py-1', playing && 'pb-[max(0.25rem,env(safe-area-inset-bottom))]')}>
         <div className="flex items-center">
+          {playing && <IconButton label={t('Close', '閉じる', '关闭')} onClick={() => setStarted(false)}><X size={20} /></IconButton>}
           <IconButton label={t('Restart', 'リスタート', '重新开始')} disabled={!started} onClick={() => setRound(round + 1)}><RotateCcw size={19} /></IconButton>
           <IconButton label={t('Controls', '操作設定', '按键设置')} onClick={() => navigate('/g/' + game.id + '?controls=1')}><SlidersHorizontal size={19} /></IconButton>
         </div>
