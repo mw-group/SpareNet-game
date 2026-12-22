@@ -1,6 +1,6 @@
 # 狐火夜祭：图片清单
 
-现在的画面全部用形状画，图片到位后逐项替换。文件放在 `assets/`，按显示尺寸出图（引擎按图片原始像素显示）。
+现在的画面全部用形状画，图片到位后逐项替换。换图方法：图片放进 `assets/`，再把文件名（不带 .png）加进 `main.ts` 的 `READY`，没加的继续用形状。文件放在 `assets/`，按显示尺寸出图（引擎按图片原始像素显示）。
 
 ## 共同画风（每条提示词前面都加上）
 
@@ -46,7 +46,7 @@
 | 文件 | 尺寸 | 背景 | 提示词 |
 | --- | --- | --- | --- |
 | `sky.png` | 1400×900 | 不透明 | Indigo to violet night sky with a few stars, no moon, empty lower half |
-| `moon.png` | 240×240 | 透明 | A large pale yellow full moon with a soft halo |
+| `moon.png` | 240×240 | 透明 | A large pale yellow full moon with a soft halo, the disc itself takes up only 40% of the picture width |
 | `hills.png` | 1890×320 | 透明 | A long row of rounded dark blue hills, left and right edges match so it repeats |
 | `town.png` | 2160×360 | 透明 | Silhouettes of old Japanese town roofs with a few small warm windows, edges match so it repeats |
 

@@ -3,7 +3,7 @@
 // One resource drives everything: the lantern flame. It burns down with time, being hurt
 // costs flame, and the mid-air "foxfire leap" is paid with flame. Fireflies feed it.
 // When it goes out, the run ends at the last stone lantern the fox lit.
-import { defineGame, type Actor, type Ctx, type ShapeDef } from '../../../engine/api/core';
+import { defineGame, type Actor, type Ctx, type ShapeDef, type SheetDef } from '../../../engine/api/core';
 import { platformer } from '../../../engine/api/platformer';
 
 const W = 960;
@@ -345,6 +345,56 @@ function floorNear(blocks: Block[], x: number): number {
   return best;
 }
 
+// ───────── Pictures ─────────
+//
+// Everything has a look made of shapes. Naming a picture in READY switches that one thing to
+// its file in assets/; the others keep their shapes. art.md lists size and content of each file.
+
+const READY: string[] = [];
+
+const IMAGES: Record<string, string> = Object.fromEntries([
+  'stall_red', 'stall_blue', 'stall_orange', 'stall_green', 'lamp_off', 'lamp_on', 'drum', 'spikes', 'lift',
+  'torii', 'torii_lantern_on', 'mask', 'firefly', 'pine', 'bamboo', 'lantern_a', 'lantern_b',
+  'sky', 'moon', 'hills', 'town',
+].filter((n) => READY.includes(n)).map((n) => [n, n + '.png']));
+
+const ALL_SHEETS: Record<string, SheetDef> = {
+  fox: {
+    file: 'fox.png', frameWidth: 128, frameHeight: 96,
+    anims: {
+      idle: { frames: [0, 1], fps: 2 }, blink: { frames: [2], fps: 1 }, sit: { frames: [3], fps: 1 },
+      run: { frames: [4, 5, 6, 7, 8, 9, 10, 11], fps: 16 },
+      jump: { frames: [12], fps: 1 }, top: { frames: [13], fps: 1 }, fall: { frames: [14], fps: 1 }, hurt: { frames: [15], fps: 1 },
+    },
+  },
+  umbrella: {
+    file: 'umbrella.png', frameWidth: 72, frameHeight: 80,
+    anims: { crouch: { frames: [0], fps: 1 }, spring: { frames: [1], fps: 1 }, air: { frames: [2], fps: 1 }, flat: { frames: [3], fps: 1 } },
+  },
+  moth: {
+    file: 'moth.png', frameWidth: 72, frameHeight: 56,
+    anims: { fly: { frames: [0, 1, 2, 1], fps: 16 }, flat: { frames: [3], fps: 1 } },
+  },
+};
+const SHEETS: Record<string, SheetDef> = Object.fromEntries(Object.entries(ALL_SHEETS).filter(([n]) => READY.includes(n)));
+
+/** The feet stand this far above the bottom edge of a sheet frame. */
+const FEET_LINE = 4;
+
+/** A picture standing on y (its bottom edge). */
+function stand(ctx: Ctx, name: string, x: number, y: number, layer: number): Actor {
+  const a = ctx.world.spawn({ x, y, image: name, layer });
+  a.y = y + a.height / 2;
+  return a;
+}
+
+/** Start an animation unless it is already running. */
+function animate(a: Actor, anim: string): void {
+  if (a.state.anim === anim) return;
+  a.state.anim = anim;
+  a.play(anim);
+}
+
 const SOUNDS: Record<string, string> = {
   jump: 'jump.wav', leap: 'leap.wav', land: 'land.wav', stomp: 'stomp.wav', hurt: 'hurt.wav',
   drum: 'drum.wav', lamp: 'lamp.wav', mask: 'mask.wav', goal: 'goal.wav', fail: 'fail.wav',
@@ -423,13 +473,16 @@ class Sparks {
 
 // ───────── The fox ─────────
 
-interface FoxPose { x: number; foot: number; face: number; vx: number; vy: number; grounded: boolean; flame: number }
+interface FoxPose { x: number; foot: number; face: number; vx: number; vy: number; grounded: boolean; flame: number; hurt?: boolean }
 
 class Fox {
   private parts: { a: Actor; ox: number; oy: number; rot: number; role: string }[] = [];
   private tail: { a: Actor; x: number; y: number }[];
   private glow: Actor[];
-  private lit: Actor;
+  /** Lit lantern of the shape look. */
+  private lit: Actor | null = null;
+  /** The fox as one picture, once its sheet exists. */
+  private picture: Actor | null = null;
   private t = 0;
   private run = 0;
   private tilt = 0;
@@ -441,6 +494,11 @@ class Fox {
 
   constructor(private ctx: Ctx) {
     this.glow = [180, 142, 106, 74, 46].map((r) => put(ctx, 0, 0, 9.5, circle(r, PAL.glow)));
+    this.tail = [];
+    if (SHEETS.fox) {
+      this.picture = ctx.world.spawn({ x: 0, y: 0, sheet: { name: 'fox', anim: 'idle' }, layer: 10.5 });
+      return;
+    }
     const look: [number, string][] = [[10, PAL.foxDark], [12, PAL.fox], [10, PAL.foxLight], [7, PAL.cream]];
     this.tail = look.map(([r, c], i) => ({ a: put(ctx, 0, 0, 10.1 + i * 0.01, circle(r, c)), x: 0, y: 0 }));
     this.add(rect(8, 16, PAL.foxDark, 4), -10, 7, 0, 'legB', 10.2);
@@ -479,7 +537,8 @@ class Fox {
   setAlpha(v: number): void {
     for (const p of this.parts) if (p.a !== this.lit) p.a.alpha = v;
     for (const t of this.tail) t.a.alpha = v;
-    this.lit.alpha *= v;
+    if (this.lit) this.lit.alpha *= v;
+    if (this.picture) this.picture.alpha = v;
   }
 
   step(p: FoxPose, dt: number): void {
@@ -551,7 +610,21 @@ class Fox {
       g.scaleX = g.scaleY = (0.25 + 0.95 * p.flame) * flicker;
       g.visible = p.flame > 0;
     }
-    this.lit.alpha = p.flame > 0 ? 0.35 + 0.65 * p.flame : 0;
+    if (this.lit) this.lit.alpha = p.flame > 0 ? 0.35 + 0.65 * p.flame : 0;
+    if (this.picture) this.pose(this.picture, p, speed, side);
+  }
+
+  private pose(a: Actor, p: FoxPose, speed: number, side: number): void {
+    animate(a, p.hurt ? 'hurt'
+      : !p.grounded ? (p.vy > 140 ? 'jump' : p.vy < -140 ? 'fall' : 'top')
+      : speed > 0.1 ? 'run'
+      : p.flame <= 0 ? 'sit'
+      : this.t % 3.4 < 0.12 ? 'blink' : 'idle');
+    a.scaleX = side * Math.max(0.2, Math.abs(this.turn)) * this.sx;
+    a.scaleY = this.sy;
+    a.angle = this.tilt * side * 0.6;
+    a.x = p.x;
+    a.y = p.foot + (a.height / 2 - FEET_LINE) * this.sy;
   }
 }
 
@@ -573,7 +646,8 @@ function backdrop(ctx: Ctx, variant: number): (dt: number) => void {
   };
 
   // Each band reaches from its top edge down past the bottom of the screen.
-  PAL.sky.forEach((c, i) => {
+  if (IMAGES.sky) fixed.push({ a: ctx.world.spawn({ x: 0, y: 0, image: 'sky', layer: -100 }), x: 0, y: 0 });
+  else PAL.sky.forEach((c, i) => {
     const top = i ? H / 2 + 30 - i * 105 : FULL_H / 2, h = top + FULL_H / 2;
     pin(0, top - h / 2, -100 + i, rect(FULL_W, h, c));
   });
@@ -582,14 +656,26 @@ function backdrop(ctx: Ctx, variant: number): (dt: number) => void {
     stars.push({ a, rate: r.range(0.8, 2.4), phase: r.range(0, 6) });
   }
   const mx = variant === 1 ? -290 : 290;
-  pin(mx, 130, -89, circle(110, PAL.moonHalo));
-  pin(mx, 130, -88, circle(78, PAL.moonHalo));
-  pin(mx, 130, -87, circle(48, PAL.moon));
+  if (IMAGES.moon) fixed.push({ a: ctx.world.spawn({ x: mx, y: 130, image: 'moon', layer: -88 }), x: mx, y: 130 });
+  else {
+    pin(mx, 130, -89, circle(110, PAL.moonHalo));
+    pin(mx, 130, -88, circle(78, PAL.moonHalo));
+    pin(mx, 130, -87, circle(48, PAL.moon));
+  }
+  /** Two copies of a wide repeating picture take turns, so there is never a gap. */
+  const strip = (name: string, y: number, layer: number, k: number): void => {
+    for (const i of [0, 1]) {
+      const a = ctx.world.spawn({ x: 0, y, image: name, layer });
+      far.push({ a, x: i * a.width, y, k, span: a.width * 2 });
+    }
+  };
 
   // Far hills, then the roofs of the town with a few lit windows.
-  for (let i = 0; i < 7; i++) drift(i * 270, -330 + (i % 3) * 34, -80, circle(230, PAL.hillFar), 0.08, 1890);
-  for (let i = 0; i < 9; i++) drift(i * 230, -400 + ((i * 2) % 3) * 30, -75, circle(210, PAL.hillNear), 0.16, 2070);
-  for (let i = 0; i < 8; i++) {
+  if (IMAGES.hills) strip('hills', -190, -80, 0.12);
+  else for (let i = 0; i < 7; i++) drift(i * 270, -330 + (i % 3) * 34, -80, circle(230, PAL.hillFar), 0.08, 1890);
+  if (!IMAGES.hills) for (let i = 0; i < 9; i++) drift(i * 230, -400 + ((i * 2) % 3) * 30, -75, circle(210, PAL.hillNear), 0.16, 2070);
+  if (IMAGES.town) strip('town', -250, -70, 0.3);
+  else for (let i = 0; i < 8; i++) {
     const x = i * 270, h = 150 + ((i * 53) % 90), w = 130 + ((i * 37) % 60), top = -300 + h;
     drift(x, top - 200, -70, rect(w, 400, PAL.roof), 0.3, 2160);
     drift(x, top, -69, rect(w + 56, 18, PAL.roof, 9), 0.3, 2160);
@@ -616,6 +702,14 @@ function backdrop(ctx: Ctx, variant: number): (dt: number) => void {
 // ───────── Fox mask (the collectible) ─────────
 
 function mask(ctx: Ctx, x: number, y: number, k: number, layer: number, got: boolean): Actor[] {
+  if (IMAGES.mask) {
+    const a = ctx.world.spawn({ x, y, image: 'mask', layer });
+    a.scaleX = a.scaleY = k * 0.75;
+    a.alpha = got ? 1 : 0.25;
+    a.state.ox = 0;
+    a.state.oy = 0;
+    return [a];
+  }
   const face = got ? PAL.cream : '#4a4370', mark = got ? PAL.red : '#393260';
   const pieces: [number, number, ShapeDef, number][] = [
     [-8, 11, rect(11 * k, 11 * k, face, 2), 45],
@@ -914,7 +1008,7 @@ interface Fly { x: number; y: number; phase: number; parts: Actor[]; taken: bool
 interface Foe { kind: 'U' | 'W'; x: number; y: number; home: number; l: number; r: number; dir: number; phase: number; parts: Actor[]; dead: boolean }
 interface Lift { a: Actor; deck: Actor[]; x: number; y: number; reach: number; vertical: boolean; phase: number }
 interface Lamp { x: number; y: number; lit: boolean; light: Actor[] }
-interface Drum { x: number; y: number; skin: Actor; body: Actor; squash: number }
+interface Drum { x: number; y: number; skin: Actor | null; body: Actor; squash: number }
 interface MaskItem { x: number; y: number; parts: Actor[]; index: number; taken: boolean }
 
 /** 'fallen' is the short wait before the fox is put back after a pit, 'out' means the flame died. */
@@ -938,6 +1032,13 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   const still = (x: number, y: number, layer: number, shape: ShapeDef, angle = 0): Actor => {
     const a = put(ctx, x, y, layer, shape, angle);
     scenery.push({ a, x, r: shape.kind === 'rect' ? Math.max(shape.width, shape.height) / 2 : shape.radius, on: true });
+    return a;
+  };
+
+  /** The same for a picture standing on y. */
+  const stillPicture = (name: string, x: number, y: number, layer: number): Actor => {
+    const a = stand(ctx, name, x, y, layer);
+    scenery.push({ a, x, r: a.width / 2, on: true });
     return a;
   };
 
@@ -984,7 +1085,9 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       if (behind) return;
       flies.push({
         x, y, phase: ctx.random.range(0, 6), taken: false,
-        parts: [put(ctx, x, y, 5, circle(17, PAL.fireflyGlow)), put(ctx, x, y, 5.1, circle(6, PAL.firefly))],
+        parts: IMAGES.firefly
+          ? [ctx.world.spawn({ x, y, image: 'firefly', layer: 5 })]
+          : [put(ctx, x, y, 5, circle(17, PAL.fireflyGlow)), put(ctx, x, y, 5.1, circle(6, PAL.firefly))],
       });
     },
     M: (x, y) => {
@@ -1012,7 +1115,8 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       const l = Math.max(k.segL + 26, x - 3 * T), r = Math.min(k.segR - 26, x + 3 * T);
       foes.push({
         kind: 'U', x, y: y + 24, home: y + 24, l, r, dir: -1, phase: ctx.random.range(0, 3), dead: false,
-        parts: [
+        // The sheet frame is taller than the hit area: its feet line goes to the ground, 24 below the centre.
+        parts: SHEETS.umbrella ? [creature('umbrella', 'crouch', 80 / 2 - FEET_LINE - 24)] : [
           part(ctx, 0, -14, 7.9, rect(7, 20, PAL.wood, 3)),
           part(ctx, 0, -22, 7.9, rect(16, 6, PAL.woodDark, 3)),
           part(ctx, 0, 6, 8, rect(48, 24, PAL.ghost, 12), 0, ['ghost']),
@@ -1030,7 +1134,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       if (behind) return;
       foes.push({
         kind: 'W', x, y, home: y, l: x - 1.6 * T, r: x + 1.6 * T, dir: -1, phase: ctx.random.range(0, 6), dead: false,
-        parts: [
+        parts: SHEETS.moth ? [creature('moth', 'fly', 0)] : [
           part(ctx, -15, 5, 8, rect(26, 18, PAL.moth, 9), 20),
           part(ctx, 15, 5, 8, rect(26, 18, PAL.moth, 9), -20),
           part(ctx, -15, 5, 8.05, circle(5, PAL.danger)),
@@ -1043,12 +1147,17 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     },
     '^': (x, y) => {
       spikes.push({ x, y });
+      if (IMAGES.spikes) { stillPicture('spikes', x, y - 2, 4); return; }
       for (let i = -1; i <= 1; i++) {
         still(x + i * 15, y + 14, 4, rect(9, 32, PAL.bambooDark, 2), i * -5);
         still(x + i * 16, y + 30, 4.1, rect(9, 9, PAL.cream, 1), 45);
       }
     },
     D: (x, y) => {
+      if (IMAGES.drum) {
+        drums.push({ x, y, squash: 0, skin: null, body: stand(ctx, 'drum', x, y, 4) });
+        return;
+      }
       still(x, y + 5, 3.9, rect(66, 10, PAL.woodDark, 3));
       drums.push({
         x, y, squash: 0,
@@ -1061,11 +1170,12 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
         [6, 44, 12, PAL.stoneDark, 3], [26, 16, 34, PAL.stone, 3], [46, 38, 8, PAL.stoneDark, 3],
         [61, 30, 24, PAL.stone, 4], [77, 52, 11, PAL.stoneDark, 5], [86, 12, 10, PAL.stone, 4],
       ];
-      for (const [dy, w, h, c, r] of stones) still(x, y + dy, 3, rect(w, h, c, r));
+      if (IMAGES.lamp_off) stillPicture('lamp_off', x, y, 3);
+      else for (const [dy, w, h, c, r] of stones) still(x, y + dy, 3, rect(w, h, c, r));
       const light = [
         put(ctx, x, y + 61, 2.9, circle(95, '#ffbe5c16')),
         put(ctx, x, y + 61, 2.95, circle(52, '#ffbe5c26')),
-        put(ctx, x, y + 61, 3.1, rect(18, 16, PAL.warm, 4)),
+        IMAGES.lamp_on ? stand(ctx, 'lamp_on', x, y, 3.1) : put(ctx, x, y + 61, 3.1, rect(18, 16, PAL.warm, 4)),
       ];
       const lit = data.from !== undefined && x <= data.from + 1;
       for (const a of light) a.visible = lit;
@@ -1079,12 +1189,14 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       scenery.push({ a: label(ctx, x, y, text, 20, PAL.text, 1.6), x, r: w / 2, on: true });
     },
     t: (x, y) => {
+      if (IMAGES.pine) { stillPicture('pine', x, y, -5); return; }
       still(x, y + 50, -5, rect(14, 100, PAL.woodDark, 4));
       still(x, y + 100, -4.9, rect(120, 40, '#1f3d3a', 20));
       still(x - 6, y + 128, -4.8, rect(92, 38, '#264a44', 19));
       still(x + 4, y + 154, -4.7, rect(58, 34, '#2d574e', 17));
     },
     b: (x, y) => {
+      if (IMAGES.bamboo) { stillPicture('bamboo', x, y, -6); return; }
       for (let i = 0; i < 3; i++) {
         const bx = x - 24 + i * 24, h = 210 + ((i * 47) % 70);
         still(bx, y + h / 2, -6, rect(9, h, i === 1 ? '#3f6b4c' : '#335a45', 4), i * 2 - 2);
@@ -1094,7 +1206,15 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     },
     // A stall behind the path: counter, posts, a lamp and a striped roof the fox can stand on.
     s: (x, y) => {
-      const c = PAL.awning[Math.floor(x / T) % PAL.awning.length];
+      const pick = Math.floor(x / T) % PAL.awning.length, c = PAL.awning[pick];
+      const picture = ['stall_red', 'stall_blue', 'stall_orange', 'stall_green'][pick];
+      if (IMAGES[picture]) {
+        stillPicture(picture, x, y, -4);
+        const top = ctx.world.spawn({ x, y: y + 134, hit: { kind: 'rect', width: 150, height: 10 } });
+        pf.wall(top, { oneWay: true });
+        tops.push({ l: x - 75, r: x + 75, y: y + 139, solid: false, a: top });
+        return;
+      }
       still(x, y + 82, -4.2, rect(104, 70, '#4a2f2c'));
       still(x, y + 22, -4, rect(116, 44, PAL.woodDark, 4));
       still(x, y + 46, -3.9, rect(126, 8, PAL.wood, 3));
@@ -1118,38 +1238,54 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
           still(lx + step / 2, ly + dy / 2 + 13, -7, rect(Math.hypot(step, dy) + 2, 2, '#5b4f86'), (Math.atan2(dy, step) * 180) / Math.PI);
         }
         still(lx, ly, -6.9, circle(24, '#ff8f4d1c'));
-        swayers.push({ a: still(lx, ly, -6.8, rect(20, 24, i % 2 ? '#f6b25a' : '#e8604f', 9)), phase: i });
+        const picture = i % 2 ? 'lantern_a' : 'lantern_b';
+        const a = IMAGES[picture] ? stillPicture(picture, lx, ly - 17, -6.8) : still(lx, ly, -6.8, rect(20, 24, i % 2 ? '#f6b25a' : '#e8604f', 9));
+        swayers.push({ a, phase: i });
       }
     },
     // A torii gate with a great lantern waiting for the flame.
     G: (x, y) => {
       goal.x = x;
       goal.y = y;
-      for (const s of [-1, 1]) {
+      const drawn = Boolean(IMAGES.torii);
+      if (drawn) stillPicture('torii', x, y, -1);
+      else for (const s of [-1, 1]) {
         still(x + s * 74, y + 92, -1, rect(18, 184, PAL.red, 5));
         still(x + s * 74, y + 8, -0.9, rect(26, 16, PAL.ink, 4));
       }
-      still(x, y + 146, -0.9, rect(178, 13, PAL.red, 3));
-      still(x, y + 184, -0.8, rect(226, 18, PAL.red, 7));
-      still(x, y + 196, -0.7, rect(240, 10, PAL.ink, 5));
-      still(x, y + 164, -0.8, rect(12, 26, PAL.red));
-      still(x, y + 98, -0.5, rect(54, 64, PAL.lanternOff, 20));
+      if (!drawn) {
+        still(x, y + 146, -0.9, rect(178, 13, PAL.red, 3));
+        still(x, y + 184, -0.8, rect(226, 18, PAL.red, 7));
+        still(x, y + 196, -0.7, rect(240, 10, PAL.ink, 5));
+        still(x, y + 164, -0.8, rect(12, 26, PAL.red));
+        still(x, y + 98, -0.5, rect(54, 64, PAL.lanternOff, 20));
+      }
       goalLights.push(
         put(ctx, x, y + 98, -0.6, circle(190, '#ffbe5c1e')),
         put(ctx, x, y + 98, -0.6, circle(110, '#ffbe5c30')),
-        put(ctx, x, y + 98, -0.4, rect(54, 64, PAL.lantern, 20)),
+        IMAGES.torii_lantern_on
+          ? ctx.world.spawn({ x, y: y + 98, image: 'torii_lantern_on', layer: -0.4 })
+          : put(ctx, x, y + 98, -0.4, rect(54, 64, PAL.lantern, 20)),
       );
       for (const a of goalLights) a.visible = false;
-      still(x, y + 131, -0.3, rect(34, 7, PAL.ink, 3));
-      still(x, y + 65, -0.3, rect(34, 7, PAL.ink, 3));
+      if (!drawn) for (const dy of [65, 131]) still(x, y + dy, -0.3, rect(34, 7, PAL.ink, 3));
     },
   };
+  function creature(sheet: string, anim: string, oy: number): Actor {
+    const a = ctx.world.spawn({ x: 0, y: 0, sheet: { name: sheet, anim }, layer: 8, tags: ['ghost'] });
+    a.state.oy = oy;
+    a.state.ox = 0;
+    return a;
+  }
   function addLift(x: number, y: number, reach: number, vertical: boolean): void {
     const w = 3 * T;
-    const a = put(ctx, x, y - 8, 3, rect(w, 16, PAL.wood, 6), 0, ['lift']);
+    const a = IMAGES.lift
+      ? ctx.world.spawn({ x, y: y - 8, tags: ['lift'], hit: { kind: 'rect', width: w, height: 16 } })
+      : put(ctx, x, y - 8, 3, rect(w, 16, PAL.wood, 6), 0, ['lift']);
     pf.wall(a, { oneWay: true });
     tops.push({ l: x - w / 2, r: x + w / 2, y, solid: false, a });
-    const deck = [-1, 0, 1].map((i) => part(ctx, i * T, y - 26, 2.9, rect(20, 22, i ? PAL.lantern : PAL.red, 8)));
+    const deck = IMAGES.lift ? [stand(ctx, 'lift', x, y - 48, 2.9)]
+      : [-1, 0, 1].map((i) => part(ctx, i * T, y - 26, 2.9, rect(20, 22, i ? PAL.lantern : PAL.red, 8)));
     lifts.push({ a, deck, x, y: y - 8, reach: reach * T, vertical, phase: 0 });
   }
   for (const k of map.things) build[k.kind]?.(k.x, k.y, k, data.from !== undefined && k.x < data.from);
@@ -1308,7 +1444,11 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     ctx.camera.shake(5, 0.12);
     sparks.burst(f.kind === 'U' ? PAL.ghost : PAL.moth, f.x, f.y, 14, 300, 8);
     freeze();
-    for (const a of f.parts) void a.tween({ alpha: 0, scaleY: 0.1, y: f.y - 20 }, 0.18).then(() => a.kill());
+    if (f.kind === 'U' ? SHEETS.umbrella : SHEETS.moth) {
+      const a = f.parts[0];
+      animate(a, 'flat');
+      void a.tween({ alpha: 0, y: a.y - 12 }, 0.35, 'in').then(() => a.kill());
+    } else for (const a of f.parts) void a.tween({ alpha: 0, scaleY: 0.1, y: f.y - 20 }, 0.18).then(() => a.kill());
   };
 
   const win = (): void => {
@@ -1400,7 +1540,11 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
         && Math.abs(body.y - BODY_H / 2 - l.a.y - 8) < 3 && Math.abs(body.x - l.a.x) < (l.a.width + BODY_W) / 2;
       l.a.x = x;
       l.a.y = y;
-      for (const d of l.deck) {
+      if (IMAGES.lift) {
+        // One picture, its upper edge level with the plank's.
+        l.deck[0].x = x;
+        l.deck[0].y = y + 8 - l.deck[0].height / 2;
+      } else for (const d of l.deck) {
         d.x = x + (d.state.ox as number);
         d.y = y - 18;
         d.angle = Math.sin(t * 2 + (d.state.ox as number)) * 6;
@@ -1421,13 +1565,16 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       if (!seen) continue;
       f.phase += dt;
       let squash = 1;
+      const drawn = f.kind === 'U' ? SHEETS.umbrella : SHEETS.moth;
+      if (drawn) f.parts[0].scaleX = f.dir;
       if (f.kind === 'U') {
         // Hops along: moves only while in the air, so its rhythm can be read.
         const beat = (f.phase * 1.5) % 1;
         const air = beat < 0.6 ? Math.sin((beat / 0.6) * Math.PI) : 0;
         if (beat < 0.6) f.x += f.dir * 105 * dt;
         f.y = f.home + air * 20;
-        squash = beat >= 0.6 ? 0.88 : 1.04;
+        if (drawn) animate(f.parts[0], beat >= 0.6 ? 'crouch' : beat < 0.12 ? 'spring' : 'air');
+        else squash = beat >= 0.6 ? 0.88 : 1.04;
       } else {
         f.x += f.dir * 62 * dt;
         f.y = f.home + Math.sin(f.phase * 2.2) * 26;
@@ -1437,7 +1584,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       f.parts.forEach((a, i) => {
         a.x = f.x + (a.state.ox as number) * f.dir;
         a.y = f.y + (a.state.oy as number) * squash - (1 - squash) * 24;
-        if (f.kind === 'W' && i < 2) a.scaleY = 0.55 + 0.45 * Math.abs(Math.sin(f.phase * 13));
+        if (f.kind === 'W' && !drawn && i < 2) a.scaleY = 0.55 + 0.45 * Math.abs(Math.sin(f.phase * 13));
       });
       if (mode !== 'play' || !near(f.x, f.y, BODY_W / 2 + 19, BODY_H / 2 + 20)) continue;
       if (body.vy < 0 && Math.max(prevFoot, foot) > f.y - 2) squashFoe(f);
@@ -1493,8 +1640,8 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       d.squash = Math.max(0, d.squash - dt * 5);
       const q = 1 - Math.sin(d.squash * Math.PI) * 0.4;
       d.body.scaleY = q;
-      d.body.y = d.y + 4 + 14 * q;
-      d.skin.y = d.y + 5 + 28 * q;
+      d.body.y = d.skin ? d.y + 4 + 14 * q : d.y + (d.body.height / 2) * q;
+      if (d.skin) d.skin.y = d.y + 5 + 28 * q;
       if (mode !== 'play' || body.vy > 60 || !near(d.x, d.y + 28, 38, BODY_H / 2 + 12)) continue;
       d.squash = 1;
       body.vy = DRUM_SPEED;
@@ -1648,7 +1795,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       if (mode === 'out' && modeTime > 1.5) finish(false);
 
       prevFoot = foot;
-      Object.assign(pose, { x: body.x, foot: body.y - BODY_H / 2, vx: body.vx, vy: body.vy, grounded: onGround, flame });
+      Object.assign(pose, { x: body.x, foot: body.y - BODY_H / 2, vx: body.vx, vy: body.vy, grounded: onGround, flame, hurt: stun > 0 });
       fox.step(pose, dt);
       fox.setAlpha(mode === 'fallen' ? 0 : invuln > 0 && Math.floor(invuln * 16) % 2 ? 0.35 : 1);
       sparks.step(dt);
@@ -1669,7 +1816,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
 
 export default defineGame({
   screen: { width: W, height: H, orientation: 'landscape' },
-  assets: { sounds: SOUNDS, music: { festival: 'festival.wav' } },
+  assets: { images: IMAGES, sheets: SHEETS, sounds: SOUNDS, music: { festival: 'festival.wav' } },
   actions: {
     move: { kind: 'stick', label: 'Move', keys: 'both', axes: 'horizontal' },
     jump: { kind: 'button', label: 'Jump', keys: ['Space', 'KeyZ', 'ArrowUp', 'KeyW', 'Enter'] },
