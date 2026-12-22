@@ -88,7 +88,20 @@ button { cursor: pointer; }
 a { color: inherit; text-decoration: none; }
 svg { stroke-width: 1.7; flex-shrink: 0; }
 :focus-visible { outline: 2px solid var(--pri); outline-offset: 2px; }
+/* Text boxes show the caret and their border; a second frame would be too much. */
+input:focus-visible, textarea:focus-visible { outline: none; }
 .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 /* Horizontal game rows scroll by touch or wheel without showing a bar. */
 .row-scroll { scrollbar-width: none; }
 .row-scroll::-webkit-scrollbar { display: none; }
+
+/* Game covers behind the idea box: clear in the middle, where the words are, and fading out below. */
+.idea-back {
+  opacity: .34;
+  mask-image: radial-gradient(ellipse 34rem 130% at 50% 45%, transparent 62%, #000 118%), linear-gradient(#000 60%, transparent);
+  mask-composite: intersect;
+}
+.idea-band { animation: idea-band 160s linear infinite; }
+.idea-band-back { animation-direction: reverse; }
+@keyframes idea-band { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .idea-band { animation: none; } }

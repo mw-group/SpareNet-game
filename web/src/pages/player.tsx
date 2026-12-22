@@ -11,7 +11,7 @@ import { CATEGORIES, categoryName, type Category, type Game } from '../data';
 import { compact, useT } from '../i18n';
 import { Link, navigate } from '../router';
 import { Comments, RankCard } from './social';
-import { Button, Card, Cover, Empty, IconButton, Modal, Pill, Select, cx, toast } from '../ui';
+import { Button, Card, Cover, coverUrl, Empty, IconButton, Modal, Pill, Select, cx, toast } from '../ui';
 
 function GameCard({ game, rank }: { game: Game; rank?: number }) {
   const t = useT();
@@ -254,11 +254,36 @@ function Loaded({ from, empty, children }: { from: { data?: GameList; error?: Ap
 /** Where the studio picks up the sentence typed on the home page. */
 export const IDEA_KEY = 'mw.idea';
 
+/** Covers of the games here, faint and slowly passing, in the empty space on both sides of the idea box. */
+function Backdrop({ games }: { games: Game[] }) {
+  // A game without a cover picture yet is left out: an empty card says nothing here.
+  const [missing, setMissing] = useState<string[]>([]);
+  const miss = (id: string) => setMissing((all) => (all.includes(id) ? all : [...all, id]));
+  const shown = games.filter((x) => !missing.includes(x.id));
+  if (shown.length < 3) return null;
+  const rows = [0, 1, 2].map((r) => shown.filter((_, i) => i % 3 === r)).map((row) => {
+    // Long enough to cover a wide screen twice over, so that the band can run on without a gap.
+    const long = Array.from({ length: Math.ceil(12 / row.length) }, () => row).flat();
+    return [...long, ...long];
+  });
+  return (
+    <div aria-hidden className="idea-back pointer-events-none absolute inset-0 hidden overflow-hidden md:block">
+      <div className="absolute -inset-x-16 top-1/2 flex -translate-y-1/2 -rotate-6 flex-col gap-4">
+        {rows.map((row, r) => (
+          <div key={r} className={cx('idea-band flex w-max', r === 1 && 'idea-band-back')}>
+            {row.map((x, i) => <img key={i} src={coverUrl(x.id)} alt="" decoding="async" draggable={false} onError={() => miss(x.id)} className="mr-4 h-36 w-56 shrink-0 rounded-2xl object-cover" />)}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /**
  * The first thing on the home page: say what game you want. Someone who is not signed in is asked to sign in
  * or register first; what they typed is kept and waits for them in the studio.
  */
-function IdeaBox() {
+function IdeaBox({ games }: { games: Game[] }) {
   const t = useT();
   const { me, signIn } = useSession();
   const [idea, setIdea] = useState('');
@@ -273,42 +298,59 @@ function IdeaBox() {
   };
   // Signed in after being asked: carry on to the studio.
   useEffect(() => { if (waiting && me) { setWaiting(false); navigate('/studio'); } }, [waiting, me]);
-  const samples = [
+  // One idea at a time stands in the empty box as a hint; Tab writes it in.
+  const hints = [
+    t('A little fox carries a lantern through a night festival', '小さな狐が提灯を持って夜祭りを進むゲーム', '一只小狐狸提着灯笼穿过夜晚庙会的游戏'),
     t('A cat that jumps across rooftops collecting fish', '屋根の上を跳んで魚を集める猫', '一只在屋顶上跳跃收集小鱼的猫'),
     t('A puzzle where you connect pipes before the water arrives', '水が来る前にパイプをつなぐパズル', '在水流到之前接好水管的解谜游戏'),
     t('A space shooter with three kinds of weapons', '武器が3種類ある宇宙シューティング', '有三种武器的太空射击游戏'),
   ];
+  const [at, setAt] = useState(0);
+  useEffect(() => {
+    if (idea) return;
+    const timer = window.setInterval(() => setAt((i) => (i + 1) % hints.length), 6000);
+    return () => window.clearInterval(timer);
+  }, [idea === '', hints.length]);
   return (
-    <section className="mx-auto mb-6 max-w-3xl pt-2 text-center sm:pt-6">
+    <section className="relative -mx-4 -mt-5 mb-6 px-4 pt-7 text-center sm:pb-4 sm:pt-12 lg:-mx-8 lg:px-8">
+      <Backdrop games={games} />
+      <div className="relative mx-auto max-w-3xl">
       <h1 className="text-2xl font-semibold tracking-tight sm:text-4xl">{t('What game shall we make today?', '今日はどんなゲームをつくりますか？', '今天想做一个什么游戏？')}</h1>
       <p className="mt-2 text-dim">{t('Describe it in one sentence. The game you make is yours.', '一文で説明するだけ。つくったゲームはあなたのものです。', '用一句话描述就行。你做的游戏版权归你。')}</p>
       <form onSubmit={(e) => { e.preventDefault(); send(); }}
-        className="mt-5 flex items-end gap-2 rounded-3xl border border-line bg-card p-2 pl-4 text-left shadow-[0_18px_60px_-24px_color-mix(in_srgb,var(--pri)_55%,transparent)] focus-within:border-pri">
-        <textarea value={idea} onChange={(e) => setIdea(e.target.value)} rows={2} maxLength={2000}
-          onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); send(); } }}
+        className="mt-6 rounded-3xl border border-line bg-card p-3 text-left shadow-[0_18px_60px_-24px_color-mix(in_srgb,var(--pri)_55%,transparent)]">
+        <textarea value={idea} onChange={(e) => setIdea(e.target.value)} rows={4} maxLength={2000}
+          onKeyDown={(e) => {
+            if (e.nativeEvent.isComposing) return;
+            if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); }
+            // Only in the empty box; otherwise Tab moves on as everywhere.
+            if (e.key === 'Tab' && !e.shiftKey && !idea) { e.preventDefault(); setIdea(hints[at]); }
+          }}
           aria-label={t('Your game idea', 'ゲームのアイデア', '你的游戏想法')}
-          placeholder={t('For example: a fox carries a lantern through a night festival…', '例：小さな狐が提灯を持って夜祭りを進む…', '例如：一只小狐狸提着灯笼穿过夜晚的庙会……')}
-          className="min-h-[3.25rem] flex-1 resize-none bg-transparent py-2 outline-none placeholder:text-mute" />
-        <Button kind="primary" size="lg" type="submit"><Sparkles size={18} /><span className="hidden sm:inline">{t('Create', 'つくる', '开始创作')}</span></Button>
+          placeholder={hints[at]}
+          className="block min-h-[7rem] w-full resize-none bg-transparent px-2 py-1.5 text-[17px] leading-relaxed outline-none placeholder:text-mute" />
+        <div className="flex items-center justify-between gap-3 pl-2">
+          <span className={cx('hidden items-center gap-1.5 text-[13px] text-mute transition-opacity md:flex', idea && 'opacity-0')}>
+            <kbd className="rounded-md border border-line bg-soft px-1.5 py-0.5 font-sans text-xs text-dim">Tab</kbd>{t('to use this idea', 'でこの例を入力', '键输入这句')}
+          </span>
+          <Button kind="primary" size="lg" type="submit" className="ml-auto"><Sparkles size={18} />{t('Create', 'つくる', '开始创作')}</Button>
+        </div>
       </form>
-      <div className="mt-3 flex flex-wrap justify-center gap-2">
-        {samples.map((x) => (
-          <button key={x} type="button" onClick={() => setIdea(x)} className="rounded-full border border-line bg-card px-3 py-1.5 text-[13px] text-dim transition hover:border-pri hover:text-ink">{x}</button>
-        ))}
-      </div>
       {!me && <p className="mt-3 text-[13px] text-mute">{t('You will be asked to sign in or register before creating. Playing needs no account.', 'つくる前にログインまたは登録をお願いします。遊ぶだけならアカウントは不要です。', '创作前需要登录或注册。只玩游戏不需要账号。')}</p>}
+      </div>
     </section>
   );
 }
 
 export function HomePage() {
   const t = useT();
+  const all = useApi<GameList>('/games?sort=popular&limit=24');
   const featured = useApi<GameList>('/games?featured=1');
   const popular = useApi<GameList>('/games?sort=popular&limit=8');
   const fresh = useApi<GameList>('/games?sort=new&limit=8');
   return (
     <>
-      <IdeaBox />
+      <IdeaBox games={all.data?.games ?? []} />
       {!!featured.data?.games.length && <FeaturedRow games={featured.data.games} />}
 
       <section className="row-scroll -mx-4 mt-6 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0">

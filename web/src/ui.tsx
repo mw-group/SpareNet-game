@@ -92,6 +92,9 @@ export function Stat({ label, value, hint }: { label: string; value: string; hin
 // Built games live under /play on this machine; online they have their own domain (VITE_PLAY_ORIGIN).
 const PLAY = ((import.meta.env.VITE_PLAY_ORIGIN as string | undefined) ?? '/play').replace(/\/+$/, '');
 
+/** Where a game's cover picture lives; not every game has one. */
+export const coverUrl = (id: string) => `${PLAY}/${id}/cover.png`;
+
 /**
  * A game's cover. The two colours always draw first; when the built game has a cover picture (cover.png next to it),
  * the picture is laid over them, and a game without one simply keeps the colours.
@@ -103,7 +106,7 @@ export function Cover({ id, colors, title, className, big }: { id?: string; colo
       style={{ background: `radial-gradient(120% 120% at 20% 10%, ${colors[0]} 0%, ${colors[1]} 70%)` }}>
       <div className="absolute inset-0 opacity-30" style={{ background: 'radial-gradient(60% 60% at 80% 90%, #ffffff55 0%, transparent 70%)' }} />
       {id && picture !== 'none' && (
-        <img src={`${PLAY}/${id}/cover.png`} alt="" loading="lazy" decoding="async" draggable={false}
+        <img src={coverUrl(id)} alt="" loading="lazy" decoding="async" draggable={false}
           onLoad={() => setPicture('ok')} onError={() => setPicture('none')}
           className={cx('absolute inset-0 h-full w-full object-cover transition-opacity duration-300', picture === 'ok' ? 'opacity-100' : 'opacity-0')} />
       )}
