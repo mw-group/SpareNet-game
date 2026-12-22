@@ -1,0 +1,95 @@
+{
+  "en": {
+    "goal": "Find and pick every good mushroom and leave the poisonous ones alone.",
+    "steps": [
+      "The numbers count the mushrooms on the 8 places around: the round one good mushrooms, the diamond poisonous ones.",
+      "Turn a leaf when you are sure that nothing is under it.",
+      "Pick when you are sure that a good mushroom is there. Put a sign on a poisonous one.",
+      "A mistake costs a heart. When all good mushrooms are picked, the level is done."
+    ],
+    "controls": [
+      {
+        "input": "Choose a tool below, then tap a leaf",
+        "does": "Turn, pick or sign"
+      },
+      {
+        "input": "Arrow keys or W A S D",
+        "does": "Move over the board"
+      },
+      {
+        "input": "1 / 2 / 3",
+        "does": "Choose turn, pick or sign"
+      },
+      {
+        "input": "Enter or Space",
+        "does": "Use the tool"
+      }
+    ],
+    "tips": [
+      "You never have to guess: every board can be solved by thinking.",
+      "When everything around a number is picked and signed, tap the number to turn the rest."
+    ]
+  },
+  "ja": {
+    "goal": "食べられるきのこを全部採り、毒きのこには手を出しません。",
+    "steps": [
+      "数字はまわり8マスのきのこの数です。丸は食べられるきのこ、ひし形は毒きのこです。",
+      "下に何もないとわかった葉っぱをめくります。",
+      "食べられるきのこがあるとわかったら採ります。毒きのこには印を立てます。",
+      "まちがえるとハートが減ります。食べられるきのこを全部採ればクリアです。"
+    ],
+    "controls": [
+      {
+        "input": "下の道具をえらんで、葉っぱを押す",
+        "does": "めくる・採る・印"
+      },
+      {
+        "input": "矢印キー、W A S D",
+        "does": "マスを移動"
+      },
+      {
+        "input": "1 / 2 / 3",
+        "does": "めくる・採る・印をえらぶ"
+      },
+      {
+        "input": "Enter、スペース",
+        "does": "道具を使う"
+      }
+    ],
+    "tips": [
+      "運だのみはいりません。どの盤も考えれば解けます。",
+      "数字のまわりを採って印も立てたら、数字を押すと残りをめくれます。"
+    ]
+  },
+  "zh": {
+    "goal": "找出并采下所有好蘑菇，别碰毒蘑菇。",
+    "steps": [
+      "数字是周围 8 格里的蘑菇数：圆形是好蘑菇，菱形是毒蘑菇。",
+      "确定下面什么都没有的叶子，就把它翻开。",
+      "确定是好蘑菇就采下来，毒蘑菇上插牌子。",
+      "弄错一次少一颗心。好蘑菇全部采齐就过关。"
+    ],
+    "controls": [
+      {
+        "input": "先选下面的工具，再点叶子",
+        "does": "翻开、采摘或插牌"
+      },
+      {
+        "input": "方向键或 W A S D",
+        "does": "在格子间移动"
+      },
+      {
+        "input": "1 / 2 / 3",
+        "does": "选择翻开、采摘、插牌"
+      },
+      {
+        "input": "回车或空格",
+        "does": "使用工具"
+      }
+    ],
+    "tips": [
+      "每一关都能想出来，不用碰运气。",
+      "数字周围都采了、插了牌，点一下数字，其余叶子会一起翻开。"
+    ]
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "en": {
+    "goal": "Wake every ladybug before you run out of dew.",
+    "steps": [
+      "Aim and shoot a dewdrop. Three or more drops of the same colour pop.",
+      "A shot dyes the drops it touches: two colours make a third. A mixed drop does not change again, and mixed colours pop in threes too.",
+      "Clear dew takes the colour of the shot. Pebbles never pop, but fall when they are cut loose.",
+      "A ladybug wakes when a drop beside it pops or when it falls."
+    ],
+    "controls": [
+      {
+        "input": "Slide below or point above, then let go",
+        "does": "Aim and shoot"
+      },
+      {
+        "input": "Left / right arrow or A / D",
+        "does": "Aim"
+      },
+      {
+        "input": "Space or Enter",
+        "does": "Shoot"
+      },
+      {
+        "input": "Up arrow or W",
+        "does": "Swap with the next drop"
+      }
+    ],
+    "tips": [
+      "Shots left over give more stars.",
+      "Pop high up: everything that hangs below falls down."
+    ]
+  },
+  "ja": {
+    "goal": "しずくがなくなる前に、てんとう虫をみんな起こします。",
+    "steps": [
+      "ねらってしずくを飛ばします。同じ色が3つ以上そろうとはじけます。",
+      "当たったしずくは色がまざり、2色で新しい色になります。まざった色はもう変わりません。まざった色も3つではじけます。",
+      "透明なしずくは当たった色になります。小石ははじけませんが、切りはなすと落ちます。",
+      "となりのしずくがはじけるか、落ちると、てんとう虫は目をさまします。"
+    ],
+    "controls": [
+      {
+        "input": "下をすべらせるか上を指して、はなす",
+        "does": "ねらって発射"
+      },
+      {
+        "input": "左右の矢印キー、A / D",
+        "does": "ねらう"
+      },
+      {
+        "input": "スペース、Enter",
+        "does": "発射"
+      },
+      {
+        "input": "上矢印、W",
+        "does": "次のしずくと交換"
+      }
+    ],
+    "tips": [
+      "しずくをのこすほど星が増えます。",
+      "高いところをはじけば、ぶら下がっている分も落ちます。"
+    ]
+  },
+  "zh": {
+    "goal": "在露珠用完之前，叫醒所有瓢虫。",
+    "steps": [
+      "瞄准后射出露珠，三颗以上同色的会弹开。",
+      "射出的露珠会给碰到的露珠染色，两种颜色混成第三种。混合过的不会再变，混合色满三颗同样会弹开。",
+      "透明露珠会变成射来的颜色。小石子不会弹开，断开上面的连接就会掉下。",
+      "旁边的露珠弹开，或者自己掉下来，瓢虫就会醒。"
+    ],
+    "controls": [
+      {
+        "input": "在下方滑动或指向上方，再松手",
+        "does": "瞄准并发射"
+      },
+      {
+        "input": "左右方向键或 A / D",
+        "does": "瞄准"
+      },
+      {
+        "input": "空格或回车",
+        "does": "发射"
+      },
+      {
+        "input": "上方向键或 W",
+        "does": "和下一颗交换"
+      }
+    ],
+    "tips": [
+      "剩下的露珠越多，星星越多。",
+      "从高处弹开，挂在下面的都会掉下来。"
+    ]
+  }
+}

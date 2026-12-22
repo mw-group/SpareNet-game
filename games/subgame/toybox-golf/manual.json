@@ -1,0 +1,95 @@
+{
+  "en": {
+    "goal": "Get the ball into the hole with as few strokes as you can.",
+    "steps": [
+      "Pull back, then let go. The further you pull, the harder the shot.",
+      "The ball carries what it rolls through. Water makes it slide three times as far. Honey makes it slow, sticks it to walls and holds it on belts. Magnetic tape lets magnets pull it.",
+      "A towel wipes the ball clean.",
+      "Buttons open doors, pipes lead behind walls, and trains move only while the ball rolls. Mind the pits."
+    ],
+    "controls": [
+      {
+        "input": "Pull anywhere with mouse or finger",
+        "does": "Aim and shoot"
+      },
+      {
+        "input": "Left / right arrow or A / D",
+        "does": "Turn the aim"
+      },
+      {
+        "input": "Up / down arrow or W / S",
+        "does": "Harder or softer"
+      },
+      {
+        "input": "Space or Enter",
+        "does": "Shoot"
+      }
+    ],
+    "tips": [
+      "Fewer strokes than par give three stars, par gives two.",
+      "Use the walls to go round corners."
+    ]
+  },
+  "ja": {
+    "goal": "できるだけ少ない打数で、ボールをカップに入れます。",
+    "steps": [
+      "引っぱってはなすと打てます。長く引くほど強くなります。",
+      "ボールは通ったものを身につけます。水で3倍遠くまですべり、はちみつでゆっくりになって壁にくっつき、ベルトにも流されません。磁石テープは磁石に引きよせられます。",
+      "タオルでふくと元にもどります。",
+      "ボタンでとびらが開き、土管は壁の向こうへ続きます。列車はボールが転がる間だけ動きます。穴に注意しましょう。"
+    ],
+    "controls": [
+      {
+        "input": "画面のどこでもマウスか指で引っぱる",
+        "does": "ねらって打つ"
+      },
+      {
+        "input": "左右の矢印キー、A / D",
+        "does": "向きを変える"
+      },
+      {
+        "input": "上下の矢印キー、W / S",
+        "does": "強く、弱く"
+      },
+      {
+        "input": "スペース、Enter",
+        "does": "打つ"
+      }
+    ],
+    "tips": [
+      "パーより少ないと星3つ、パーなら星2つです。",
+      "壁ではね返して角を曲がりましょう。"
+    ]
+  },
+  "zh": {
+    "goal": "用尽量少的杆数把球打进洞。",
+    "steps": [
+      "往后拉再松手就能击球，拉得越远打得越重。",
+      "球会带上滚过的东西：水让它滑出三倍远；蜂蜜让它变慢、碰墙粘住，传送带也推不动；磁带让它被磁铁吸过去。",
+      "毛巾能把球擦干净。",
+      "按钮能开门，管子通到墙后，火车只在球滚动时才动。小心别掉进坑里。"
+    ],
+    "controls": [
+      {
+        "input": "用鼠标或手指在任何地方往后拉",
+        "does": "瞄准并击球"
+      },
+      {
+        "input": "左右方向键或 A / D",
+        "does": "调整方向"
+      },
+      {
+        "input": "上下方向键或 W / S",
+        "does": "加力、减力"
+      },
+      {
+        "input": "空格或回车",
+        "does": "击球"
+      }
+    ],
+    "tips": [
+      "低于标准杆得三星，等于标准杆得两星。",
+      "利用墙壁反弹绕过拐角。"
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "en": {
+    "goal": "Serve every guest of the night before your moves run out.",
+    "steps": [
+      "Swap two neighbouring ingredients so that three or more of the same kind stand in a line. They go into the pot.",
+      "The orders at the top show which ingredients the guests still need.",
+      "Four in a line make a skewer that clears a whole line. An L or T shape makes an ember that clears everything around it. Five in a line make the big pot, which takes every piece of the ingredient you swap it with.",
+      "Frozen pieces do not move: match them, or right beside them. Crates break when you match beside them."
+    ],
+    "controls": [
+      {
+        "input": "Drag a piece with mouse or finger",
+        "does": "Swap it with its neighbour"
+      }
+    ],
+    "tips": [
+      "Swap two special pieces with each other for a bigger effect.",
+      "Moves left over give more stars."
+    ]
+  },
+  "ja": {
+    "goal": "手数がなくなる前に、その夜のお客さん全員に料理を出します。",
+    "steps": [
+      "となり同士の食材を入れかえて、同じ食材を3つ以上並べます。並んだ食材は鍋に入ります。",
+      "上の注文に、お客さんが待っている食材が出ています。",
+      "4つ並べると一列を消す「串」、L字かT字でまわりを消す「炭火」、5つで「大鍋」ができます。大鍋は入れかえた食材をぜんぶ集めます。",
+      "凍った食材は動きません。そろえるか、となりでそろえると溶けます。木箱はとなりでそろえると壊れます。"
+    ],
+    "controls": [
+      {
+        "input": "食材をマウスか指でドラッグ",
+        "does": "となりと入れかえる"
+      }
+    ],
+    "tips": [
+      "特別なもの同士を入れかえると、効果がもっと大きくなります。",
+      "手数をのこすほど星が増えます。"
+    ]
+  },
+  "zh": {
+    "goal": "在步数用完之前，做好当晚所有客人点的菜。",
+    "steps": [
+      "交换相邻的两个食材，把三个以上相同的连成一线，它们就会下锅。",
+      "上方的订单写着客人还需要哪些食材。",
+      "连成四个得到“串”，清掉一整行或一整列；连成 L 形或 T 形得到“炭火”，清掉周围一圈；连成五个得到“大锅”，和哪种食材交换就收走全部那种食材。",
+      "冻住的食材不能移动，连到它或在旁边连线就能化开。在木箱旁边连线，就能打开木箱。"
+    ],
+    "controls": [
+      {
+        "input": "用鼠标或手指拖动食材",
+        "does": "和旁边的交换"
+      }
+    ],
+    "tips": [
+      "把两个特殊食材互相交换，效果更大。",
+      "剩下的步数越多，星星越多。"
+    ]
+  }
+}

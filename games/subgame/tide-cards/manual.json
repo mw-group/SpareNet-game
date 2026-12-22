@@ -1,0 +1,119 @@
+{
+  "en": {
+    "goal": "Take every card from the beach while the tide comes and goes.",
+    "steps": [
+      "Take a card one higher or one lower than the open card. A and K are neighbours.",
+      "A black card lifts the water by one row, a red card lowers it by one row. Wet cards cannot be taken.",
+      "When no card fits, turn one from the stock. That also lowers the water by one row.",
+      "Five cards in a row give a bucket, which lowers the water when you want."
+    ],
+    "controls": [
+      {
+        "input": "Click or tap a card",
+        "does": "Take it"
+      },
+      {
+        "input": "Click or tap the stock",
+        "does": "Turn a card"
+      },
+      {
+        "input": "Left / right arrow or A / D, then Enter",
+        "does": "Choose and take a card"
+      },
+      {
+        "input": "Space",
+        "does": "Turn a card from the stock"
+      },
+      {
+        "input": "B",
+        "does": "Use a bucket"
+      },
+      {
+        "input": "Z or U",
+        "does": "Undo"
+      }
+    ],
+    "tips": [
+      "The shell card goes with every card.",
+      "Cards left in the stock give more stars."
+    ]
+  },
+  "ja": {
+    "goal": "潮の満ち引きを読みながら、浜のカードを全部取ります。",
+    "steps": [
+      "めくったカードより1つ大きいか、1つ小さいカードを取ります。AとKはとなりです。",
+      "黒いカードを取ると水が1段上がり、赤いカードを取ると1段下がります。ぬれたカードは取れません。",
+      "取れるカードがないときは山札をめくります。水も1段下がります。",
+      "続けて5枚取るとバケツが1つもらえ、好きなときに水を1段下げられます。"
+    ],
+    "controls": [
+      {
+        "input": "カードを押す",
+        "does": "取る"
+      },
+      {
+        "input": "山札を押す",
+        "does": "めくる"
+      },
+      {
+        "input": "左右の矢印キーか A / D、そのあと Enter",
+        "does": "カードをえらんで取る"
+      },
+      {
+        "input": "スペース",
+        "does": "山札をめくる"
+      },
+      {
+        "input": "B",
+        "does": "バケツを使う"
+      },
+      {
+        "input": "Z、U",
+        "does": "一手戻す"
+      }
+    ],
+    "tips": [
+      "貝のカードはどれとでもつながります。",
+      "山札をのこすほど星が増えます。"
+    ]
+  },
+  "zh": {
+    "goal": "看准潮水涨落，把沙滩上的牌全部拿走。",
+    "steps": [
+      "拿走比翻开那张大一或小一的牌，A 和 K 也算相邻。",
+      "拿黑牌水涨一行，拿红牌水退一行。泡到水的牌不能拿。",
+      "没有牌可拿就翻牌堆，水也会退一行。",
+      "连续拿 5 张送一个水桶，随时可以让水退一行。"
+    ],
+    "controls": [
+      {
+        "input": "点一下牌",
+        "does": "拿走"
+      },
+      {
+        "input": "点一下牌堆",
+        "does": "翻牌"
+      },
+      {
+        "input": "左右方向键或 A / D，再按回车",
+        "does": "选牌并拿走"
+      },
+      {
+        "input": "空格",
+        "does": "翻牌堆"
+      },
+      {
+        "input": "B",
+        "does": "用水桶"
+      },
+      {
+        "input": "Z 或 U",
+        "does": "撤销"
+      }
+    ],
+    "tips": [
+      "贝壳牌可以接任何牌。",
+      "牌堆剩得越多，星星越多。"
+    ]
+  }
+}

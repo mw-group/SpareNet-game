@@ -1,0 +1,107 @@
+{
+  "en": {
+    "goal": "Win a row of battles with folded paper animals and beat the last enemy.",
+    "steps": [
+      "Cards cost folds. You have 3 folds in a turn.",
+      "Animals stay on the three places of the desk and act every time you end your turn.",
+      "Red marks show where the enemy will hit. An animal there takes the blow for you.",
+      "Fold a new animal over an old one: it gains a crease, and every crease makes its work stronger by 1.",
+      "After a battle you may take a new card. On a quiet desk you can rest, improve a card or throw one away. The run ends when your heart is used up."
+    ],
+    "controls": [
+      {
+        "input": "Click or tap a card, then a place",
+        "does": "Play the card"
+      },
+      {
+        "input": "1 to 8",
+        "does": "Choose a card"
+      },
+      {
+        "input": "Q / W / E",
+        "does": "Choose the left, middle or right place"
+      },
+      {
+        "input": "Enter",
+        "does": "Use the chosen card"
+      },
+      {
+        "input": "Space",
+        "does": "End the turn"
+      }
+    ],
+    "tips": [
+      "Tap an animal or the enemy to read what it does."
+    ]
+  },
+  "ja": {
+    "goal": "折り紙の動物で戦いを勝ち抜き、最後の敵を倒します。",
+    "steps": [
+      "カードを使うには「折り」が必要です。1ターンに3折り使えます。",
+      "動物は机の3つの場所に残り、ターンの終わりに毎回はたらきます。",
+      "赤い印は敵がねらう場所です。そこにいる動物が身代わりになります。",
+      "動物の上に新しい動物を重ねると折り目が付き、折り目1つではたらきが1強くなります。",
+      "勝つと新しいカードを1枚えらべます。「しずかな机」では、休む、カードを強化する、カードをすてる、のどれかができます。心がなくなると終わりです。"
+    ],
+    "controls": [
+      {
+        "input": "カードを押してから場所を押す",
+        "does": "カードを使う"
+      },
+      {
+        "input": "1〜8",
+        "does": "カードをえらぶ"
+      },
+      {
+        "input": "Q / W / E",
+        "does": "左・中・右の場所をえらぶ"
+      },
+      {
+        "input": "Enter",
+        "does": "えらんだカードを使う"
+      },
+      {
+        "input": "スペース",
+        "does": "ターン終了"
+      }
+    ],
+    "tips": [
+      "動物や敵をタップすると説明が出ます。"
+    ]
+  },
+  "zh": {
+    "goal": "用折纸小动物一场场打下去，战胜最后的敌人。",
+    "steps": [
+      "出牌要用折数，每回合有 3 折。",
+      "小动物会留在桌上的三个位置，每次结束回合都会行动。",
+      "红色标记是敌人要打的位置，那里的动物会替你挡下。",
+      "把新动物折在旧动物上会多一道折痕，每道折痕让它的行动加 1。",
+      "打赢后可以选一张新牌。到了“安静的书桌”，可以休息、强化一张牌或扔掉一张牌。心用完就结束。"
+    ],
+    "controls": [
+      {
+        "input": "点卡牌，再点位置",
+        "does": "出牌"
+      },
+      {
+        "input": "1 到 8",
+        "does": "选牌"
+      },
+      {
+        "input": "Q / W / E",
+        "does": "选左、中、右的位置"
+      },
+      {
+        "input": "回车",
+        "does": "使用选中的牌"
+      },
+      {
+        "input": "空格",
+        "does": "结束回合"
+      }
+    ],
+    "tips": [
+      "点一下动物或敌人，可以看它的说明。"
+    ]
+  }
+}

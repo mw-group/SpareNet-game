@@ -1,0 +1,122 @@
+{
+  "en": {
+    "goal": "Join star stones of one colour from the left bank to the right bank to build bridges of magpies.",
+    "steps": [
+      "Pieces of star stones sink onto the river. Move and turn them while they fall.",
+      "When stones of one colour touch all the way from bank to bank, they become a bridge and fly off. Corners count as touching.",
+      "Every stone sinks on its own after landing. The pale marks show where they will land.",
+      "Clouds join nothing. A bridge beside them blows them away.",
+      "Build the number of bridges the stage asks for. The game ends when the river is full."
+    ],
+    "controls": [
+      {
+        "input": "Left / right arrow or A / D",
+        "does": "Move"
+      },
+      {
+        "input": "Up arrow, W or X",
+        "does": "Turn"
+      },
+      {
+        "input": "Down arrow or S",
+        "does": "Sink faster"
+      },
+      {
+        "input": "Space",
+        "does": "Drop at once"
+      },
+      {
+        "input": "C or left Shift",
+        "does": "Use the full moon"
+      },
+      {
+        "input": "Touch screen",
+        "does": "Slide to move, tap to turn, flick down to drop"
+      }
+    ],
+    "tips": [
+      "When the moon is full, use it: your piece turns into moon stones, which join every colour.",
+      "Keep one side of the river for each colour."
+    ]
+  },
+  "ja": {
+    "goal": "同じ色の星を左岸から右岸までつないで、かささぎの橋をかけます。",
+    "steps": [
+      "星の組が川へ沈んでいきます。落ちる間に動かしたり回したりします。",
+      "同じ色の星が岸から岸までつながると橋になって飛び立ちます。ななめにふれていてもつながります。",
+      "着いた星は一つずつ下まで沈みます。うすい印が落ちる場所です。",
+      "雲はつながりません。となりに橋をかけると消えます。",
+      "ステージごとに決められた数の橋をかけます。川がいっぱいになると終わりです。"
+    ],
+    "controls": [
+      {
+        "input": "左右の矢印キー、A / D",
+        "does": "移動"
+      },
+      {
+        "input": "上矢印、W、X",
+        "does": "回転"
+      },
+      {
+        "input": "下矢印、S",
+        "does": "はやく沈める"
+      },
+      {
+        "input": "スペース",
+        "does": "一気に落とす"
+      },
+      {
+        "input": "C、左Shift",
+        "does": "満月を使う"
+      },
+      {
+        "input": "タッチ画面",
+        "does": "スライドで移動、タップで回転、下にはじいて落とす"
+      }
+    ],
+    "tips": [
+      "月が満ちたら使いましょう。落ちている星が、どの色ともつながる月の石になります。",
+      "色ごとに置く側を決めておきましょう。"
+    ]
+  },
+  "zh": {
+    "goal": "把同色的星石从左岸连到右岸，搭成鹊桥。",
+    "steps": [
+      "一组组星石沉向银河，下落时可以移动和旋转。",
+      "同色星石从一岸连到另一岸就变成桥飞走，斜着碰到也算相连。",
+      "落地后每颗星石会各自沉到底，淡色印记就是落点。",
+      "云不能连接，在它旁边搭成桥就会散开。",
+      "搭够本关要求的桥数就过关。银河被填满就结束。"
+    ],
+    "controls": [
+      {
+        "input": "左右方向键或 A / D",
+        "does": "移动"
+      },
+      {
+        "input": "上方向键、W 或 X",
+        "does": "旋转"
+      },
+      {
+        "input": "下方向键或 S",
+        "does": "加快下沉"
+      },
+      {
+        "input": "空格",
+        "does": "直接落下"
+      },
+      {
+        "input": "C 或左 Shift",
+        "does": "使用满月"
+      },
+      {
+        "input": "触屏",
+        "does": "左右滑动移动，点一下旋转，向下一划直接落下"
+      }
+    ],
+    "tips": [
+      "月亮圆了就用它，正在落下的星石会变成能连接任何颜色的月石。",
+      "给每种颜色留好固定的位置。"
+    ]
+  }
+}

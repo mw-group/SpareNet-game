@@ -1,0 +1,95 @@
+{
+  "en": {
+    "goal": "Bring every train to the station with its colour and mark.",
+    "steps": [
+      "Tap a switch to turn it. The golden rail shows the way. A switch is locked while a train stands on it.",
+      "Tap a signal to stop trains there, and once more to let them go.",
+      "A train takes along the waggons it meets. Long trains block a crossing for longer.",
+      "A crash or a wrong station costs a heart. Without hearts the yard is closed."
+    ],
+    "controls": [
+      {
+        "input": "Click or tap a switch or signal",
+        "does": "Turn it"
+      },
+      {
+        "input": "Left / right arrow or A / D",
+        "does": "Choose a switch or signal"
+      },
+      {
+        "input": "Enter, up arrow or W",
+        "does": "Turn the chosen one"
+      },
+      {
+        "input": "Space",
+        "does": "Stop the clock and go on"
+      }
+    ],
+    "tips": [
+      "Stop the clock at any time to look around. Switches still work.",
+      "Stars: all trains done, no mistake, and enough waggons brought home."
+    ]
+  },
+  "ja": {
+    "goal": "すべての列車を、同じ色と印の駅へ送りとどけます。",
+    "steps": [
+      "ポイントを押すと切りかわります。金色のレールが進む道です。列車が乗っている間は動きません。",
+      "信号を押すと列車が止まり、もう一度押すと進みます。",
+      "列車は通り道の貨車をつないで走ります。長い列車は交差点を長くふさぎます。",
+      "ぶつかったり、ちがう駅に入ったりするとハートが減ります。なくなると終わりです。"
+    ],
+    "controls": [
+      {
+        "input": "ポイントや信号を押す",
+        "does": "切りかえる"
+      },
+      {
+        "input": "左右の矢印キー、A / D",
+        "does": "ポイントか信号をえらぶ"
+      },
+      {
+        "input": "Enter、上矢印、W",
+        "does": "えらんだものを切りかえる"
+      },
+      {
+        "input": "スペース",
+        "does": "時計を止める、動かす"
+      }
+    ],
+    "tips": [
+      "いつでも時計を止めて考えられます。止めている間も切りかえできます。",
+      "星は、全列車おわり、ミスなし、目標の数の貨車、でもらえます。"
+    ]
+  },
+  "zh": {
+    "goal": "把每列火车送到颜色和记号相同的车站。",
+    "steps": [
+      "点一下道岔就能扳动，金色是要走的路。火车压在上面时扳不动。",
+      "点一下信号灯，火车就停在那里，再点一下放行。",
+      "火车会带上路过的车厢，越长的火车占住路口越久。",
+      "撞车或进错站会少一颗心，心用完就结束。"
+    ],
+    "controls": [
+      {
+        "input": "点道岔或信号灯",
+        "does": "扳动或切换"
+      },
+      {
+        "input": "左右方向键或 A / D",
+        "does": "选择道岔或信号灯"
+      },
+      {
+        "input": "回车、上方向键或 W",
+        "does": "扳动选中的"
+      },
+      {
+        "input": "空格",
+        "does": "停下或开动时钟"
+      }
+    ],
+    "tips": [
+      "随时可以停下时钟慢慢看，停着的时候也能扳道岔。",
+      "三颗星分别是：开完所有火车、没有失误、带回足够的车厢。"
+    ]
+  }
+}
