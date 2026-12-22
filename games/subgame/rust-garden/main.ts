@@ -12,6 +12,8 @@ const T = 48;
 // ───────── Tuning ─────────
 
 const RUN = 235;
+/** Way covered in one step of the drawn hero, whose legs follow the way and not the clock. */
+const STEP = 100;
 const JUMP = 730;
 const GRAVITY = 2000;
 const FALL_MAX = 780;
@@ -232,7 +234,9 @@ const once = (...frames: number[]): { frames: number[]; fps: number } => ({ fram
 const ALL_SHEETS: Record<string, SheetDef> = {
   hero: {
     file: 'hero.png', ...cell('hero'),
-    anims: { idle: { frames: [0, 1], fps: 2 }, lie: once(2), hurt: once(3), run: { frames: [4, 5, 6, 7, 8, 9, 10, 11], fps: 14 }, jump: once(12), fall: once(13), win: { frames: [14, 15], fps: 3 } },
+    anims: { idle: once(0), lie: once(2), hurt: once(3), jump: once(12), fall: once(13), win: { frames: [14, 15], fps: 3 },
+      // One step: foot down, standing on it, passing, push off, flight. steady-run.py keeps head and hands in place.
+      ...Object.fromEntries([4, 10, 5, 6, 7].map((n, i) => ['run' + i, once(n)])) },
   },
   roller: { file: 'roller.png', ...cell('roller'), anims: { move: { frames: [0, 1, 2, 3], fps: 12 } } },
   walker: { file: 'walker.png', ...cell('walker'), anims: { move: { frames: [0, 1, 2, 3], fps: 8 } } },
@@ -368,7 +372,10 @@ class Hero {
   private body: Look;
   private gun: Look;
   private t = 0;
+  /** Height of the cannon above the feet; the drawn hero holds the hands higher. */
+  private get grip(): number { return this.body.drawn ? 35 : 28; }
   private run = 0;
+  private stride = 0;
   private kick = 0;
   private aim = 0;
   sx = 1;
@@ -397,7 +404,7 @@ class Hero {
   /** Where shots leave the cannon. */
   muzzle(p: HeroPose): { x: number; y: number } {
     const a = (p.aim * Math.PI) / 180;
-    return { x: p.x + Math.cos(a) * p.face * 40, y: p.foot + (p.lying ? 13 : 31) + Math.sin(a) * 40 };
+    return { x: p.x + Math.cos(a) * p.face * 40, y: p.foot + (p.lying ? 13 : this.grip + 3) + Math.sin(a) * 40 };
   }
 
   recoil(): void { this.kick = 1; }
@@ -408,14 +415,16 @@ class Hero {
     this.t += dt;
     const speed = Math.min(1, Math.abs(p.vx) / RUN);
     this.run += dt * speed * 17;
+    this.stride = speed > 0.1 ? (this.stride + (Math.abs(p.vx) * dt) / STEP) % 1 : 0;
     this.kick *= Math.exp(-18 * dt);
     this.sx += (1 - this.sx) * ease(14, dt);
     this.sy += (1 - this.sy) * ease(14, dt);
     this.aim += (p.aim - this.aim) * ease(30, dt);
-    const breath = Math.sin(this.t * 3) * 0.8, bob = p.grounded && speed > 0.1 ? Math.abs(Math.sin(this.run)) * 3 : breath;
+    const breath = Math.sin(this.t * 3) * 0.8, moving = p.grounded && speed > 0.1;
+    const bob = !moving ? breath : this.body.drawn ? 0.7 - 0.7 * Math.cos(this.stride * 2 * Math.PI) : Math.sin(this.run) ** 2 * 1.4;
     if (this.body.drawn) {
-      this.body.play(p.win ? 'win' : p.hurt ? 'hurt' : p.lying ? 'lie' : !p.grounded ? (p.vy > 0 ? 'jump' : 'fall') : speed > 0.1 ? 'run' : 'idle');
-      this.body.place(p.x, p.foot, p.face, 0, this.sx, this.sy);
+      this.body.play(p.win ? 'win' : p.hurt ? 'hurt' : p.lying ? 'lie' : !p.grounded ? (p.vy > 0 ? 'jump' : 'fall') : speed > 0.1 ? 'run' + Math.floor(this.stride * 5) : 'idle');
+      this.body.place(p.x, p.foot + (moving && !p.lying ? bob : 0), p.face, 0, this.sx, this.sy);
     } else this.body.place(p.x, p.foot, p.face, p.hurt ? 14 : 0, this.sx, this.sy, (role) => {
       if (p.lying) {
         // Flat on the ground: legs stretched back, head low.
@@ -430,7 +439,7 @@ class Hero {
       return role === 'head' ? [this.aim * 0.03, bob * 1.2, this.aim * 0.12] : [0, bob, p.grounded ? -speed * 4 : 0];
     });
     const a = (this.aim * Math.PI) / 180, back = this.kick * 7;
-    this.gun.place(p.x + p.face * (4 - Math.cos(a) * back), p.foot + (p.lying ? 13 : 28 + bob) - Math.sin(a) * back, p.face, this.aim);
+    this.gun.place(p.x + p.face * (4 - Math.cos(a) * back), p.foot + (p.lying ? 13 : this.grip + bob) - Math.sin(a) * back, p.face, this.aim);
   }
 }
 
@@ -916,7 +925,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   let hearts = HEARTS, score = data.score ?? 0, kills = data.kills ?? 0, hits = data.hits ?? 0, elapsed = data.time ?? 0, from = data.from;
   let weapon = data.weapon ?? 0, level = data.level ?? 1;
   let mode: 'play' | 'fallen' | 'dead' | 'won' = 'play', modeTime = 0, finished = false;
-  let buffer = 0, rising = false, invuln = 0, stun = 0, reload = 0, wasGrounded = true, camX = 0, camY = 0, look = 90, t = 0;
+  let buffer = 0, rising = false, invuln = 0, stun = 0, reload = 0, wasGrounded = true, camX = 0, camY = 0, look = 80, lead = 80, t = 0;
   let safe = { x: startX, y: startY };
 
   // ── HUD ──
@@ -1527,7 +1536,9 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   };
 
   const moveCamera = (dt: number, snap = false): void => {
-    look += (pose.face * 90 - look) * (snap ? 1 : ease(2.4, dt));
+    // Smoothed twice, so the view starts moving softly after a turn instead of being thrown to the other side.
+    lead += (pose.face * 80 - lead) * (snap ? 1 : ease(3, dt));
+    look += (lead - look) * (snap ? 1 : ease(3, dt));
     const locked = boss.on, k = (rate: number): number => (snap ? 1 : ease(rate, dt));
     const wantX = locked ? arenaMid() : clamp(body.x + look, W / 2, map.width - W / 2);
     const under = Math.max(0, floorAt(body.x, pose.foot + 30, true)), wantY = locked ? arenaY + 126 : Math.max(H / 2, (Number.isFinite(under) && under > 0 ? under : safe.y) + 126 + Math.max(0, pose.foot - under - 170));

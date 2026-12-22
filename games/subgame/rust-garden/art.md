@@ -67,3 +67,7 @@
 | 文件 | 尺寸 | 提示词 |
 | --- | --- | --- |
 | `cover.png` | 1280×720 | The gardener with the straw hat leaping to the right inside a bright overgrown glasshouse, firing glowing green peas from a green seed cannon at a huge rusty hedge-cutting tractor with one red lamp eye, petals and gears flying, calm empty space in the upper left for a title |
+
+## 跑步动作怎么保持稳定
+
+`hero.png` 重新画过之后要运行一次 `python3 steady-run.py`：把跑步各格按头和胸对齐，再换成同一个上半身，只有腿在动，手一直握在种子炮上。跑步用第 4、10、5、6、7 格（从 0 数起），换帧跟着走过的距离，不跟时间。
