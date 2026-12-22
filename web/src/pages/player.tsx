@@ -1,7 +1,7 @@
 // Player site: home, browse, rankings and the game page.
 
 import {
-  ChevronRight, Clock, Flag, GitFork, Heart, Maximize, Play, RotateCcw, Share2, SlidersHorizontal, Star, Trophy, Users, X,
+  ChevronRight, Clock, Flag, GitFork, Heart, Maximize, Minimize, Play, RotateCcw, Share2, SlidersHorizontal, Star, Trophy, Users,
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { CATEGORIES, GAMES, LEADERBOARD, categoryName, gameById, type Category, type Game } from '../data';
@@ -35,7 +35,7 @@ function Row({ title, to, games }: { title: string; to: string; games: Game[] })
         <Link to={to} className="flex items-center gap-0.5 text-[13px] text-dim hover:text-ink">{t('See all', 'すべて見る', '查看全部')}<ChevronRight size={15} /></Link>
       </div>
       {/* Phones scroll the row sideways; wider screens show a grid. */}
-      <div className="row-scroll -mx-4 flex gap-3 overflow-x-auto px-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-4 xl:grid-cols-6">
+      <div className="row-scroll -mx-4 flex gap-3 overflow-x-auto px-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-4 xl:grid-cols-6 2xl:grid-cols-8">
         {games.map((x) => <div key={x.id} className="w-40 shrink-0 sm:w-auto"><GameCard game={x} /></div>)}
       </div>
     </section>
@@ -51,9 +51,9 @@ export function HomePage() {
   const fresh = [...GAMES].sort((a, b) => b.created.localeCompare(a.created)).slice(0, 6);
   return (
     <>
-      <section className="grid gap-3 lg:grid-cols-[1fr_300px]">
+      <section className="grid gap-3 lg:grid-cols-[1fr_300px] 2xl:grid-cols-[1fr_380px]">
         <Link to={'/g/' + hero.id} className="group relative block overflow-hidden rounded-3xl border border-line">
-          <Cover colors={hero.cover} title={hero.title} big className="aspect-[16/10] w-full sm:aspect-[16/7]" />
+          <Cover colors={hero.cover} title={hero.title} big className="aspect-[16/10] w-full sm:aspect-auto sm:h-[clamp(280px,48vh,620px)]" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
             <Pill tone="pri"><Star size={12} />{t("Editors' pick", '編集部おすすめ', '编辑推荐')}</Pill>
@@ -127,7 +127,7 @@ export function BrowsePage() {
         ))}
       </div>
       {list.length
-        ? <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">{list.map((x) => <GameCard key={x.id} game={x} />)}</div>
+        ? <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-7">{list.map((x) => <GameCard key={x.id} game={x} />)}</div>
         : <div className="mt-5"><Empty>{t('No games match yet.', '該当するゲームはまだありません。', '还没有符合条件的游戏。')}</Empty></div>}
     </>
   );
@@ -205,18 +205,21 @@ function Player({ game }: { game: Game }) {
   }, [t]);
 
   const portrait = game.orientation === 'portrait';
-  // While a game runs it takes the whole window; the page comes back when it is closed.
   const playing = started && state === 'ready';
+  // Full screen is the player's choice: the button fills the window, the button or Esc brings the page back.
+  const [full, setFull] = useState(false);
   useEffect(() => {
-    if (!playing) return;
+    if (!full) return;
     const before = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    return () => { document.body.style.overflow = before; };
-  }, [playing]);
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') setFull(false); };
+    window.addEventListener('keydown', key);
+    return () => { document.body.style.overflow = before; window.removeEventListener('keydown', key); };
+  }, [full]);
 
   return (
-    <div ref={box} className={playing ? 'fixed inset-0 z-50 flex flex-col bg-black' : 'overflow-hidden rounded-3xl border border-line bg-black'}>
-      <div className={cx('relative mx-auto w-full', playing ? 'min-h-0 flex-1' : portrait ? 'aspect-[9/16] max-h-[78vh] max-w-[calc(78vh*9/16)]' : 'aspect-video')}>
+    <div ref={box} className={full ? 'fixed inset-0 z-50 flex flex-col bg-black' : 'overflow-hidden rounded-3xl border border-line bg-black'}>
+      <div className={cx('relative mx-auto w-full', full ? 'min-h-0 flex-1' : portrait ? 'aspect-[9/16] max-h-[74vh] lg:aspect-auto lg:h-[74vh]' : 'aspect-video max-h-[74vh]')}>
         {playing
           ? <iframe key={round} ref={frame} src={src} title={game.title} allow="fullscreen; gamepad; autoplay" sandbox="allow-scripts allow-same-origin allow-pointer-lock" className="absolute inset-0 h-full w-full border-0" />
           : (
@@ -237,14 +240,15 @@ function Player({ game }: { game: Game }) {
             </>
           )}
       </div>
-      <div className={cx('flex items-center justify-between gap-2 border-t border-white/10 bg-panel px-2 py-1', playing && 'pb-[max(0.25rem,env(safe-area-inset-bottom))]')}>
+      <div className={cx('flex items-center justify-between gap-2 border-t border-white/10 bg-panel px-2 py-1', full && 'pb-[max(0.25rem,env(safe-area-inset-bottom))]')}>
         <div className="flex items-center">
-          {playing && <IconButton label={t('Close', '閉じる', '关闭')} onClick={() => setStarted(false)}><X size={20} /></IconButton>}
           <IconButton label={t('Restart', 'リスタート', '重新开始')} disabled={!started} onClick={() => setRound(round + 1)}><RotateCcw size={19} /></IconButton>
           <IconButton label={t('Controls', '操作設定', '按键设置')} onClick={() => navigate('/g/' + game.id + '?controls=1')}><SlidersHorizontal size={19} /></IconButton>
         </div>
         <span className="truncate text-[13px] text-mute">{portrait ? t('Portrait', '縦向き', '竖屏') : t('Landscape', '横向き', '横屏')} · {t('keyboard, mouse and touch', 'キーボード・マウス・タッチ対応', '支持键盘、鼠标和触屏')}</span>
-        <IconButton label={t('Full screen', '全画面', '全屏')} onClick={() => box.current?.requestFullscreen?.()}><Maximize size={19} /></IconButton>
+        {full
+          ? <IconButton label={t('Exit full screen', '全画面を終了', '退出全屏')} onClick={() => setFull(false)}><Minimize size={19} /></IconButton>
+          : <IconButton label={t('Full screen', '全画面', '全屏')} onClick={() => setFull(true)}><Maximize size={19} /></IconButton>}
       </div>
     </div>
   );

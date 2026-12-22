@@ -2,14 +2,57 @@
 // console frame (side menu) shared by the creator studio and the company admin.
 
 import {
-  ChevronRight, Compass, Gamepad2, Home, Images, Languages, LayoutGrid, Menu, Moon, Search, ShieldCheck,
+  ChevronRight, Compass, Gamepad2, Home, Images, LayoutGrid, Menu, Moon, Search, ShieldCheck,
   Sparkles, Sun, Trophy, Users, Wallet, X, type LucideIcon,
 } from 'lucide-react';
-import { useEffect, useState, type ReactNode } from 'react';
+import { CN, JP, US } from 'country-flag-icons/react/1x1';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ME, REVIEW_QUEUE } from './data';
 import { LANGS, useLang, useT, type Lang } from './i18n';
 import { Link, navigate, usePath } from './router';
-import { Button, IconButton, Select, cx } from './ui';
+import { Button, IconButton, cx } from './ui';
+
+// Flags appear only on the language switch.
+const FLAGS = { en: US, ja: JP, zh: CN } as const;
+
+/** Round flag of the current language; a click opens the list of languages. */
+function LangMenu() {
+  const t = useT();
+  const { lang, setLang } = useLang();
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); };
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    document.addEventListener('pointerdown', away);
+    document.addEventListener('keydown', key);
+    return () => { document.removeEventListener('pointerdown', away); document.removeEventListener('keydown', key); };
+  }, [open]);
+  const Now = FLAGS[lang];
+  return (
+    <div ref={box} className="relative shrink-0">
+      <button type="button" onClick={() => setOpen(!open)} aria-label={t('Language', '言語', '语言')} title={t('Language', '言語', '语言')} aria-haspopup="menu" aria-expanded={open}
+        className="flex h-10 w-10 items-center justify-center rounded-full">
+        <span className="block h-[30px] w-[30px] overflow-hidden rounded-full shadow-[0_0_0_1px_rgba(255,255,255,.18)] transition hover:scale-[1.08]"><Now className="h-full w-full" /></span>
+      </button>
+      {open && (
+        <ul role="menu" className="absolute right-0 top-full z-40 mt-1 min-w-40 rounded-xl border border-line bg-panel p-1 shadow-[0_16px_48px_rgba(0,0,0,.45)]">
+          {LANGS.map((l) => {
+            const Dot = FLAGS[l.id];
+            return (
+              <li key={l.id} role="menuitemradio" aria-checked={l.id === lang} onClick={() => { setLang(l.id as Lang); setOpen(false); }}
+                className={cx('flex cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 hover:bg-soft', l.id === lang && 'bg-soft font-medium text-pri')}>
+                <span className="block h-5 w-5 shrink-0 overflow-hidden rounded-full shadow-[0_0_0_1px_rgba(255,255,255,.18)]"><Dot className="h-full w-full" /></span>
+                {l.label}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
+  );
+}
 
 function useTheme() {
   const [theme, set] = useState(() => localStorage.getItem('mw.theme') ?? 'dark');
@@ -32,13 +75,10 @@ function Brand({ to, tag }: { to: string; tag?: string }) {
 
 function Tools() {
   const t = useT();
-  const { lang, setLang } = useLang();
   const { theme, toggle } = useTheme();
   return (
     <>
-      {/* Phones get a one-tap language button instead of the dropdown. */}
-      <div className="hidden sm:block"><Select value={lang} options={LANGS.map((l) => ({ value: l.id, label: l.label }))} onChange={(v) => setLang(v as Lang)} className="w-32" /></div>
-      <IconButton label={t('Language', '言語', '语言')} className="sm:hidden" onClick={() => setLang(LANGS[(LANGS.findIndex((l) => l.id === lang) + 1) % LANGS.length].id)}><Languages size={20} /></IconButton>
+      <LangMenu />
       <IconButton label={theme === 'dark' ? t('Light theme', 'ライトテーマ', '浅色主题') : t('Dark theme', 'ダークテーマ', '深色主题')} onClick={toggle}>
         {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
       </IconButton>
@@ -62,7 +102,7 @@ export function PlayerShell({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-full flex-col">
       <header className="sticky top-0 z-30 border-b border-line bg-bg/85 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-[1280px] items-center gap-3 px-4 lg:px-6">
+        <div className="flex h-16 w-full items-center gap-3 px-4 lg:px-8">
           <Brand to="/" />
           <nav className="ml-4 hidden items-center gap-1 md:flex">
             {tabs.map((x) => (
@@ -79,7 +119,7 @@ export function PlayerShell({ children }: { children: ReactNode }) {
           </div>
         </div>
       </header>
-      <main className="mx-auto w-full max-w-[1280px] flex-1 px-4 pb-24 pt-5 md:pb-10 lg:px-6">{children}</main>
+      <main className="w-full flex-1 px-4 pb-24 pt-5 md:pb-10 lg:px-8">{children}</main>
       <footer className="hidden border-t border-line py-6 text-center text-[13px] text-mute md:block">
         {t('Games here are made by their creators, who own them.', 'ここのゲームは作者がつくり、権利は作者にあります。', '这里的游戏由创作者创作，版权归创作者所有。')}
         <span className="mx-2">·</span>
@@ -170,7 +210,7 @@ function ConsoleShell({ tag, home, groups, side, children }: { tag: string; home
             <Button kind="ghost" onClick={() => navigate('/')}><Home size={17} /><span className="hidden sm:inline">{t('Player site', 'プレイヤーサイト', '玩家前台')}</span></Button>
           </div>
         </header>
-        <main className="mx-auto w-full max-w-[1180px] flex-1 px-4 py-6 lg:px-8">{children}</main>
+        <main className="w-full flex-1 px-4 py-6 lg:px-8">{children}</main>
       </div>
     </div>
   );
