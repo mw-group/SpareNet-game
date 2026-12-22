@@ -350,7 +350,7 @@ function floorNear(blocks: Block[], x: number): number {
 // Everything has a look made of shapes. Naming a picture in READY switches that one thing to
 // its file in assets/; the others keep their shapes. art.md lists size and content of each file.
 
-const READY: string[] = [];
+const READY: string[] = ['fox', 'umbrella', 'moth', 'stall_red', 'stall_orange', 'stall_green', 'stall_blue', 'lamp_off', 'lamp_on', 'torii_lantern_on', 'mask', 'lift', 'sky'];
 
 /** Display size of every picture. The files may be larger, for sharp screens. */
 const SIZE: Record<string, [number, number]> = {
@@ -663,7 +663,8 @@ function backdrop(ctx: Ctx, variant: number): (dt: number) => void {
   };
 
   // Each band reaches from its top edge down past the bottom of the screen.
-  if (IMAGES.sky) fixed.push({ a: picture(ctx, 'sky', 0, 0, -100), x: 0, y: 0 });
+  // Raised, so the lanterns painted along its top stay above the score.
+  if (IMAGES.sky) fixed.push({ a: picture(ctx, 'sky', 0, 40, -100), x: 0, y: 40 });
   else PAL.sky.forEach((c, i) => {
     const top = i ? H / 2 + 30 - i * 105 : FULL_H / 2, h = top + FULL_H / 2;
     pin(0, top - h / 2, -100 + i, rect(FULL_W, h, c));
@@ -1370,7 +1371,9 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   const bar = pin(BAR_X, TOP, 42, rect(BAR, 14, PAL.warm, 7));
   const barLow = pin(BAR_X, TOP, 42, rect(BAR, 14, PAL.danger, 7));
   let lag = flame;
-  const scoreText = ctx.ui.text({ anchor: 'top', dy: -18, text: String(score), size: 34, color: PAL.text });
+  pin(0, TOP, 40, rect(130, 38, PAL.panel, 19));
+  pin(W / 2 - 158, TOP, 40, rect(124, 38, PAL.panel, 19));
+  const scoreText = ctx.ui.text({ anchor: 'top', dy: -12, text: String(score), size: 34, color: PAL.text });
   const slots = [0, 1, 2].map((i) => {
     const slot = (on: boolean): Actor[] => mask(ctx, 0, 0, 0.8, on ? 42 : 41, on).map((a) => {
       hud.push({ a, x: W / 2 - 196 + i * 38 + (a.state.ox as number), y: TOP + (a.state.oy as number) });
