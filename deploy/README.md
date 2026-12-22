@@ -40,17 +40,22 @@ npx wrangler queues create game-jobs
 npx wrangler d1 create game-db --location apac
 ```
 
-最后一条会打印 `database_id`，填进 `site/wrangler.jsonc` 的 `d1_databases`（不是密钥，可以提交）。然后建表：
+最后一条会打印 `database_id`，填进 `site/wrangler.jsonc` 的 `d1_databases`（不是密钥，可以提交）。然后建表并写入首发游戏：
 
 ```
-cd site && npx wrangler d1 execute game-db --remote --file ../../server/schema.sql
+node seed-sql.mjs > seed.sql
+cd site
+npx wrangler d1 execute game-db --remote --file ../../server/schema.sql
+npx wrangler d1 execute game-db --remote --file ../seed.sql
 ```
+
+`seed.sql` 只有我们自己的首发游戏，没有演示账号。
 
 ## 发布
 
 ```
-(cd ../web && npm run build)
-(cd play && npx wrangler deploy)
+(cd play && npx wrangler deploy)      # 会打印游戏运行地址，填到下一行
+(cd ../web && VITE_PLAY_ORIGIN=https://<游戏运行地址> npm run build)
 (cd site && npx wrangler deploy)
 (cd builder && npx wrangler deploy)   # 要先启动 Docker
 ```
