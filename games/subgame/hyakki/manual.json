@@ -1,0 +1,83 @@
+{
+  "en": {
+    "goal": "Survive the night parade for five minutes until dawn, or defeat the Lord of the Night, who comes after four.",
+    "steps": [
+      "Move the young talisman master. The talismans fly at the yokai on their own.",
+      "Collect the souls that banished yokai leave behind. They raise your level.",
+      "At each new level choose one of three: a new talisman or skill, or a stronger one that you already have.",
+      "A touch by a yokai costs health. The run ends when none is left."
+    ],
+    "controls": [
+      {
+        "input": "Drag anywhere",
+        "does": "Move"
+      },
+      {
+        "input": "W A S D or the arrow keys, left stick",
+        "does": "Move"
+      },
+      {
+        "input": "Esc, P or Enter, or the pause button",
+        "does": "Pause"
+      }
+    ],
+    "tips": [
+      "Keep moving in wide circles, so that the crowd stays on one side of you.",
+      "When health is low, the Charm Peach gives half of it back."
+    ]
+  },
+  "ja": {
+    "goal": "夜明けまでの5分間を生きのびるか、4分後に現れる夜の主をたおします。",
+    "steps": [
+      "見習いの札使いを動かします。お札は妖怪に向かって自動で飛びます。",
+      "はらった妖怪が落とす魂を集めると、レベルが上がります。",
+      "レベルが上がるたびに、3つの中から1つを選びます。新しい札や技をふやすことも、今あるものを強くすることもできます。",
+      "妖怪にふれると体力がへります。体力がなくなると終わりです。"
+    ],
+    "controls": [
+      {
+        "input": "画面のどこでもドラッグ",
+        "does": "移動"
+      },
+      {
+        "input": "W A S D または矢印キー、左スティック",
+        "does": "移動"
+      },
+      {
+        "input": "Esc、P、Enter、または一時停止ボタン",
+        "does": "一時停止"
+      }
+    ],
+    "tips": [
+      "大きく円をえがくように動くと、妖怪の群れを片側にまとめられます。",
+      "体力が少ないときは「魔除けの桃」で半分回復できます。"
+    ]
+  },
+  "zh": {
+    "goal": "撑过五分钟等到天亮，或者打败四分钟后出现的夜之主。",
+    "steps": [
+      "控制年轻的符师走动，符纸会自己飞向妖怪。",
+      "捡起被驱散的妖怪留下的魂，等级就会上升。",
+      "每升一级，从三个里选一个：新的符或本领，或者把已有的变强。",
+      "碰到妖怪会掉体力，体力没有了就结束。"
+    ],
+    "controls": [
+      {
+        "input": "在画面任意处拖动",
+        "does": "移动"
+      },
+      {
+        "input": "W A S D 或方向键，左摇杆",
+        "does": "移动"
+      },
+      {
+        "input": "Esc、P、回车，或暂停按钮",
+        "does": "暂停"
+      }
+    ],
+    "tips": [
+      "绕大圈走，让妖怪都聚在一边。",
+      "体力低的时候选“辟邪桃”，能恢复一半。"
+    ]
+  }
+}

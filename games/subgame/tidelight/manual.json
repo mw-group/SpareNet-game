@@ -1,0 +1,95 @@
+{
+  "en": {
+    "goal": "Run along the causeway ahead of the rising tide as far as you can, and collect lights.",
+    "steps": [
+      "You run by yourself on three lanes. Change lanes, jump and duck to get past what is in the way.",
+      "Each hit lets the tide come closer. Three hits in quick succession and it catches you; run clean and it falls back.",
+      "Collect lights for points. Lighting a lighthouse gives many points and drives the tide back.",
+      "Three goals are open at a time. Every three goals you complete raise your score multiplier by one, up to ten."
+    ],
+    "controls": [
+      {
+        "input": "Swipe left or right, ← → or A D",
+        "does": "Change lanes"
+      },
+      {
+        "input": "Swipe up, ↑, W or Space",
+        "does": "Jump"
+      },
+      {
+        "input": "Swipe down, ↓ or S",
+        "does": "Duck"
+      },
+      {
+        "input": "Esc or P, or the pause button",
+        "does": "Pause"
+      }
+    ],
+    "tips": [
+      "The shell draws in lights, the bubble takes one hit for you, and the kite carries you through the air.",
+      "You run faster as time goes on, so look far ahead."
+    ]
+  },
+  "ja": {
+    "goal": "満ちてくる潮から逃げて、海の道をできるだけ遠くまで走り、あかりを集めます。",
+    "steps": [
+      "3つのレーンを自動で走ります。レーンを変え、ジャンプし、くぐって、じゃまな物をよけます。",
+      "ぶつかるたびに潮が近づきます。続けて3回ぶつかると追いつかれます。うまく走れば潮は引いていきます。",
+      "あかりを取ると得点です。灯台をともすと大きな得点になり、潮も引きます。",
+      "めあては同時に3つ。3つ達成するごとにスコア倍率が1上がります（最大10倍）。"
+    ],
+    "controls": [
+      {
+        "input": "左右にスワイプ、← → または A D",
+        "does": "レーンを変える"
+      },
+      {
+        "input": "上にスワイプ、↑、W、スペース",
+        "does": "ジャンプ"
+      },
+      {
+        "input": "下にスワイプ、↓、S",
+        "does": "くぐる"
+      },
+      {
+        "input": "Esc、P、または一時停止ボタン",
+        "does": "一時停止"
+      }
+    ],
+    "tips": [
+      "貝がらはあかりを引きよせ、泡は一度だけ守ってくれ、凧は空へ運んでくれます。",
+      "だんだん速くなるので、先のほうを見て走りましょう。"
+    ]
+  },
+  "zh": {
+    "goal": "赶在涨潮前面，沿着海上的路跑得越远越好，一路收集光。",
+    "steps": [
+      "人会自己往前跑，路分三条道。换道、跳跃、下滑，避开挡路的东西。",
+      "每撞一次，潮水就近一步。短时间里撞三次就会被追上，跑稳了潮水会退回去。",
+      "拿到光就得分。点亮灯塔得很多分，还能把潮水赶退。",
+      "同时有三个目标。每完成三个，得分倍率加一，最高十倍。"
+    ],
+    "controls": [
+      {
+        "input": "左右滑，← → 或 A D",
+        "does": "换道"
+      },
+      {
+        "input": "上滑，↑、W 或空格",
+        "does": "跳跃"
+      },
+      {
+        "input": "下滑，↓ 或 S",
+        "does": "下滑钻过去"
+      },
+      {
+        "input": "Esc、P，或暂停按钮",
+        "does": "暂停"
+      }
+    ],
+    "tips": [
+      "贝壳会把光吸过来，泡泡替你挡一次，风筝带你飞一段。",
+      "越跑越快，眼睛要看远一点。"
+    ]
+  }
+}
