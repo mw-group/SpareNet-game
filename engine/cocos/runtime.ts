@@ -466,16 +466,16 @@ export class Runtime {
     };
     input.on(Input.EventType.TOUCH_START, (e: EventTouch) => {
       const p = ui(e);
-      if (this.controls.touchStart(e.getID(), p)) return;
+      if (this.controls.touchStart(e.getID() ?? 0, p)) return;
       this.pointer.raw = p; this.pointer.down = true; this.pointer.justDown = true;
     });
     input.on(Input.EventType.TOUCH_MOVE, (e: EventTouch) => {
       const p = ui(e);
-      if (this.controls.touchMove(e.getID(), p)) return;
+      if (this.controls.touchMove(e.getID() ?? 0, p)) return;
       this.pointer.raw = p;
     });
     const end = (e: EventTouch) => {
-      if (this.controls.touchEnd(e.getID())) return;
+      if (this.controls.touchEnd(e.getID() ?? 0)) return;
       this.pointer.down = false;
     };
     input.on(Input.EventType.TOUCH_END, end);
