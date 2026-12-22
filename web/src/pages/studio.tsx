@@ -166,7 +166,7 @@ export function MyGamesPage() {
                 <tr key={x.id}>
                   <td>
                     <div className="flex items-center gap-3">
-                      <Cover colors={x.cover} title="" className="h-11 w-16 shrink-0 rounded-lg" />
+                      <Cover id={x.id} colors={x.cover} title="" className="h-11 w-16 shrink-0 rounded-lg" />
                       <div className="min-w-0"><div className="truncate font-medium">{x.title}</div><div className="truncate text-[13px] text-dim">{categoryName(x.category, t)}</div></div>
                     </div>
                   </td>

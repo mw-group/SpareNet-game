@@ -160,4 +160,16 @@ const built = join(project, 'build', 'web-mobile');
 if (!existsSync(join(built, 'index.html'))) fail('build finished but produced no index.html');
 rmSync(out, { recursive: true, force: true });
 cpSync(built, out, { recursive: true });
+// The game's cover picture, if it has one, sits next to the built game; the site's lists show it.
+const cover = join(dirname(gameFile), 'cover.png');
+if (isMain && existsSync(cover)) {
+  // Lists show covers small, so a copy of at most 800 pixels is enough and loads much faster than the original.
+  // macOS has sips, Linux images usually have Python with Pillow; with neither, the original is used as it is.
+  const target = join(out, 'cover.png');
+  const tries = [
+    ['sips', ['-Z', '800', cover, '--out', target]],
+    ['python3', ['-c', 'import sys\nfrom PIL import Image\nim = Image.open(sys.argv[1])\nim.thumbnail((800, 800))\nim.save(sys.argv[2], optimize=True)', cover, target]],
+  ];
+  if (!tries.some(([cmd, args]) => spawnSync(cmd, args, { stdio: 'ignore' }).status === 0 && existsSync(target))) cpSync(cover, target);
+}
 console.log(`build: ${name} → ${out} (${(ms / 1000).toFixed(1)} s)`);

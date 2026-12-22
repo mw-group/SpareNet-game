@@ -89,12 +89,26 @@ export function Stat({ label, value, hint }: { label: string; value: string; hin
   );
 }
 
-/** A generated cover: two colours and the title. Stands in until games have real cover art. */
-export function Cover({ colors, title, className, big }: { colors: [string, string]; title: string; className?: string; big?: boolean }) {
+// Built games live under /play on this machine; online they have their own domain (VITE_PLAY_ORIGIN).
+const PLAY = ((import.meta.env.VITE_PLAY_ORIGIN as string | undefined) ?? '/play').replace(/\/+$/, '');
+
+/**
+ * A game's cover. The two colours always draw first; when the built game has a cover picture (cover.png next to it),
+ * the picture is laid over them, and a game without one simply keeps the colours.
+ */
+export function Cover({ id, colors, title, className, big }: { id?: string; colors: [string, string]; title: string; className?: string; big?: boolean }) {
+  const [picture, setPicture] = useState<'wait' | 'ok' | 'none'>('wait');
   return (
     <div className={cx('relative overflow-hidden', className)}
       style={{ background: `radial-gradient(120% 120% at 20% 10%, ${colors[0]} 0%, ${colors[1]} 70%)` }}>
       <div className="absolute inset-0 opacity-30" style={{ background: 'radial-gradient(60% 60% at 80% 90%, #ffffff55 0%, transparent 70%)' }} />
+      {id && picture !== 'none' && (
+        <img src={`${PLAY}/${id}/cover.png`} alt="" loading="lazy" decoding="async" draggable={false}
+          onLoad={() => setPicture('ok')} onError={() => setPicture('none')}
+          className={cx('absolute inset-0 h-full w-full object-cover transition-opacity duration-300', picture === 'ok' ? 'opacity-100' : 'opacity-0')} />
+      )}
+      {/* Words lie over the lower part of a cover; a picture gets a shade there so they stay readable. */}
+      {picture === 'ok' && <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />}
       <div className={cx('absolute inset-x-0 bottom-0 p-3 font-semibold leading-tight text-white drop-shadow', big ? 'text-3xl sm:text-4xl p-6' : 'text-sm')}>{!big && title}</div>
     </div>
   );

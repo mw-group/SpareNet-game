@@ -37,7 +37,7 @@ function GameCard({ game, rank }: { game: Game; rank?: number }) {
       <div ref={card} onPointerMove={lean} onPointerLeave={rest}
         className="relative rounded-3xl border border-line bg-panel p-1.5 transition-[transform,box-shadow,border-color] duration-200 ease-out will-change-transform group-hover:border-pri group-hover:shadow-[0_0_0_2px_var(--pri),0_24px_60px_-12px_color-mix(in_srgb,var(--pri)_55%,transparent)]">
         <div className="relative overflow-hidden rounded-[18px]">
-          <Cover colors={game.cover} title="" className="aspect-[5/4] w-full" />
+          <Cover id={game.id} colors={game.cover} title="" className="aspect-[5/4] w-full" />
           {/* A soft highlight that follows the pointer. */}
           <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
             style={{ background: 'radial-gradient(45% 45% at var(--shine-x, 50%) var(--shine-y, 50%), rgba(255,255,255,.22), transparent 70%)' }} />
@@ -139,7 +139,7 @@ function FeaturedRow({ games }: { games: Game[] }) {
                 if (i === at) navigate('/g/' + x.id); else go(i);
               }}
               className={cx('relative block overflow-hidden rounded-3xl border transition-[border-color,box-shadow] duration-200', i === at ? 'border-pri shadow-[0_24px_70px_-18px_color-mix(in_srgb,var(--pri)_60%,transparent)]' : 'border-line')}>
-              <Cover colors={x.cover} title="" className="aspect-[16/10] w-full sm:aspect-[16/8]" />
+              <Cover id={x.id} colors={x.cover} title="" className="aspect-[16/10] w-full sm:aspect-[16/8]" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-4 sm:p-7">
                 <Pill tone="pri"><Star size={12} />{t("Editors' pick", '編集部おすすめ', '编辑推荐')}</Pill>
@@ -289,7 +289,7 @@ export function RankPage() {
               {games.map((x, i) => (
                 <Link key={x.id} to={'/g/' + x.id} className="flex items-center gap-3 p-3 transition hover:bg-soft sm:gap-4 sm:p-4">
                   <span className={cx('num w-7 text-center text-lg font-semibold', i < 3 ? 'text-pri' : 'text-mute')}>{i + 1}</span>
-                  <Cover colors={x.cover} title="" className="h-14 w-20 shrink-0 rounded-xl" />
+                  <Cover id={x.id} colors={x.cover} title="" className="h-14 w-20 shrink-0 rounded-xl" />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-medium">{x.title}</span>
                     <span className="block truncate text-[13px] text-dim">{categoryName(x.category, t)} · {x.creator}</span>
@@ -388,7 +388,7 @@ function Player({ game, onScore }: { game: Game; onScore: () => void }) {
           ? <iframe key={round} ref={frame} src={src} title={game.title} allow="fullscreen; gamepad; autoplay" sandbox="allow-scripts allow-same-origin allow-pointer-lock" className="absolute inset-0 h-full w-full border-0" />
           : (
             <>
-              <div className="absolute inset-0"><Cover colors={game.cover} title="" className="h-full w-full" /></div>
+              <div className="absolute inset-0"><Cover id={game.id} colors={game.cover} title="" className="h-full w-full" /></div>
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-black/45 p-6 text-center">
                 <div className="text-2xl font-semibold text-white sm:text-3xl">{game.title}</div>
                 {state === 'ready' && <Button kind="primary" size="lg" onClick={start}><Play size={18} />{t('Play', 'プレイ', '开始游戏')}</Button>}

@@ -24,7 +24,7 @@ function reasons(t: T) {
 function GameCell({ game, t }: { game: Game; t: T }) {
   return (
     <div className="flex items-center gap-3">
-      <Cover colors={game.cover} title="" className="h-11 w-16 shrink-0 rounded-lg" />
+      <Cover id={game.id} colors={game.cover} title="" className="h-11 w-16 shrink-0 rounded-lg" />
       <div className="min-w-0"><div className="truncate font-medium">{game.title}</div><div className="truncate text-[13px] text-dim">{categoryName(game.category, t)} · {game.creator}</div></div>
     </div>
   );
@@ -98,7 +98,7 @@ export function ReviewPage() {
             ? <><Button onClick={() => setReject(false)}>{t('Back', '戻る', '返回')}</Button><Button kind="danger" disabled={busy} onClick={() => decide(false)}><X size={16} />{t('Send back', '差し戻す', '退回')}</Button></>
             : <><Button kind="danger" onClick={() => setReject(true)}><X size={16} />{t('Reject', '却下', '不通过')}</Button><Button kind="primary" disabled={busy} onClick={() => decide(true)}><Check size={16} />{t('Approve and list', '承認して公開', '通过并上架')}</Button></>}>
           <div className="flex gap-4">
-            <Cover colors={open.cover} title="" className="h-24 w-32 shrink-0 rounded-xl" />
+            <Cover id={open.id} colors={open.cover} title="" className="h-24 w-32 shrink-0 rounded-xl" />
             <div className="min-w-0">
               <div className="text-[13px] text-dim">{categoryName(open.category, t)} · {open.creator} · {day(open.updated)}</div>
               <p className="mt-1">{open.blurb || t('No description yet.', '説明はまだありません。', '还没有简介。')}</p>
