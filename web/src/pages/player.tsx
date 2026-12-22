@@ -545,10 +545,17 @@ function Player({ game, onScore }: { game: Game; onScore: () => void }) {
   // In full screen the game stays clear of the camera cut-out and the rounded corners.
   return (
     <div ref={box} className={full ? 'fixed inset-0 z-50 flex flex-col bg-black pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] pt-[env(safe-area-inset-top)]' : 'overflow-hidden rounded-3xl border border-line bg-black'}>
-      <div className={cx('mx-auto flex w-full items-stretch justify-center', full ? 'min-h-0 flex-1' : portrait ? 'aspect-[9/16] max-h-[74vh] lg:aspect-auto lg:h-[74vh]' : 'aspect-video max-h-[74vh]')}>
+      <div data-game-stage className={cx('relative mx-auto flex w-full items-stretch justify-center overflow-hidden [container-type:size]', full ? 'min-h-0 flex-1' : portrait ? 'aspect-[9/16] max-h-[74vh] lg:aspect-auto lg:h-[74vh]' : 'aspect-video max-h-[74vh]')}>
+      {/* Where the screen is wider or taller than the game, its own cover lies there, blurred and dark, in place of plain black. */}
+      <div aria-hidden className="pointer-events-none absolute inset-0" data-game-backdrop>
+        <div className="absolute -inset-[12%] opacity-70 blur-3xl saturate-150"><Cover id={game.id} colors={game.cover} title="" className="h-full w-full" /></div>
+        <div className="absolute inset-0 bg-black/45" />
+      </div>
       {/* An upright game leaves room on both sides of a wide screen; that room is for advertising, never the game itself. */}
-      {sideAds && <div className="hidden min-w-0 flex-1 items-center justify-center overflow-hidden p-3 lg:flex"><AdSlot place="game-left" size="160x600" className="max-h-full" /></div>}
-      <div className={cx('relative h-full', sideAds ? 'w-full lg:aspect-[9/16] lg:w-auto' : 'w-full')}>
+      {sideAds && <div className="relative hidden min-w-0 flex-1 items-center justify-center overflow-hidden p-3 lg:flex"><AdSlot place="game-left" size="160x600" className="max-h-full" /></div>}
+      {/* A wide game keeps 16:9, the standard for wide games, and stands in the middle with a soft shadow around it. */}
+      <div data-game-frame className={cx('relative bg-black shadow-[0_0_48px_rgba(0,0,0,.55)] ring-1 ring-white/10', portrait ? 'h-full' : 'self-center', portrait && (sideAds ? 'w-full lg:aspect-[9/16] lg:w-auto' : 'w-full'))}
+        style={portrait ? undefined : { width: 'min(100cqw, 100cqh * 16 / 9)', height: 'min(100cqh, 100cqw * 9 / 16)' }}>
         {playing
           ? <iframe key={round} ref={frame} src={src} title={game.title} allow="fullscreen; gamepad; autoplay" sandbox="allow-scripts allow-same-origin allow-pointer-lock" className="absolute inset-0 h-full w-full border-0" />
           : (
@@ -584,7 +591,7 @@ function Player({ game, onScore }: { game: Game; onScore: () => void }) {
           </>
         )}
       </div>
-      {sideAds && <div className="hidden min-w-0 flex-1 items-center justify-center overflow-hidden p-3 lg:flex"><AdSlot place="game-right" size="160x600" className="max-h-full" /></div>}
+      {sideAds && <div className="relative hidden min-w-0 flex-1 items-center justify-center overflow-hidden p-3 lg:flex"><AdSlot place="game-right" size="160x600" className="max-h-full" /></div>}
       </div>
       {!full && (
         <div className="flex items-center justify-between gap-2 border-t border-white/10 bg-panel px-2 py-1">
