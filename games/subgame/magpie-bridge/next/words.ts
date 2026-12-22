@@ -1,0 +1,52 @@
+// Magpie Bridge, every word on the screen in English, Japanese and Chinese.
+
+export type Lang = 'en' | 'ja' | 'zh';
+export type Line = [en: string, ja: string, zh: string];
+
+export const pick = (line: Line, lang: Lang): string => line[lang === 'en' ? 0 : lang === 'ja' ? 1 : 2];
+
+export const WORDS: Record<string, Line> = {
+  title: ['Magpie Bridge', 'かささぎの橋', '鹊桥'],
+  subtitle: ['Join the two banks of the Milky Way', '天の川の両岸をつなごう', '把银河的两岸连起来'],
+  start: ['Play', 'はじめる', '开始'],
+  stages: ['Stages', 'ステージ', '选关'],
+  endless: ['Endless', 'エンドレス', '无尽模式'],
+  ranking: ['Ranking', 'ランキング', '排行榜'],
+  stage: ['Stage #', 'ステージ #', '第 # 关'],
+  back: ['Back', 'もどる', '返回'],
+  bridges: ['Bridges', '橋', '桥'],
+  clouds: ['Clouds', '雲', '云'],
+  next: ['Next', 'つぎ', '下一个'],
+  go: ['Start', 'スタート', '开始'],
+  goal: ['Build # bridges', '橋を # 本かけよう', '搭 # 座桥'],
+  goalClouds: ['Build # bridges and clear the clouds', '橋を # 本かけて、雲もぜんぶ消そう', '搭 # 座桥，并清掉所有的云'],
+  goalEndless: ['Build as many bridges as you can', '橋をどこまでかけられる？', '看你能搭多少座桥'],
+  tip1: ['Touching stones of one colour, from the\nleft bank to the right, become a bridge.', '同じ色の星が左岸から右岸まで\nつながると、橋になる。', '同色的星石从左岸一直连到\n右岸，就变成一座桥。'],
+  tip2: ['Corners count too: stones may\ntouch diagonally.', 'ななめでもつながる。\n角がふれていれば大丈夫。', '斜着碰到也算相连，\n角对角就可以。'],
+  tip3: ['Every stone sinks on its own.\nThe pale marks show where they land.', '星は一つずつ沈む。\nうすい印が落ちる場所。', '每颗星石都会各自沉到底，\n淡色的印记就是落点。'],
+  tip4: ['Clouds join nothing. A bridge\nbeside them blows them away.', '雲はつながらない。\nとなりに橋をかけると消える。', '云不能连接。在它旁边\n搭成桥，云就会散开。'],
+  tip5: ['When the moon is full, tap it: your\npiece turns into moon stones,\nwhich join every colour.', '月が満ちたらタップ。落ちている\n星が、どの色ともつながる\n月の石になる。', '月亮圆了就点它：正在落下的\n星石会变成月石，\n能和任何颜色相连。'],
+  tip6: ['Some pieces have two colours. Stones\nthat sink after a bridge can make\nanother one: that is a chain.', '2色の星も流れてくる。橋が消えて\n沈んだ星がまた橋になれば、\n連鎖で高得点。', '有的星石是双色的。桥飞走后\n下沉的星石又连成桥，\n就是连锁，得分更高。'],
+  tip7: ['A fourth colour appears.\nKeep one side for each colour.', '4つ目の色が登場。\n色ごとに場所を決めよう。', '出现第四种颜色。\n给每种颜色留好位置。'],
+  tipEndless: ['The river flows faster\nafter every four bridges.', '橋を4本かけるたびに\n流れが速くなる。', '每搭四座桥，\n水流就会变快。'],
+  bridge: ['Bridge!', '橋がかかった！', '搭成了！'],
+  chain: ['Chain ×#', '#連鎖！', '连锁 ×#'],
+  double: ['Double!', '同時に2本！', '双桥！'],
+  faster: ['Faster!', 'はやくなる！', '加速！'],
+  moon: ['The moon is full!', '月が満ちた！', '月亮圆了！'],
+  won: ['They met!', '会えた！', '相会了！'],
+  lost: ['The river is full', '川がいっぱい…', '银河被填满了'],
+  score: ['Score #', 'スコア #', '得分 #'],
+  best: ['Best #', 'ベスト #', '最高 #'],
+  record: ['New best!', '新記録！', '新纪录！'],
+  pieces: ['# pieces used', '使った星 # 組', '用了 # 组星石'],
+  par: ['3 stars: # pieces or fewer', '# 組以内で星3つ', '# 组以内得三星'],
+  built: ['# bridges', '橋 # 本', '# 座桥'],
+  onward: ['Next stage', 'つぎのステージ', '下一关'],
+  retry: ['Try again', 'もう一度', '再来一次'],
+  more: ['Watch an ad: clear the top', '広告を見て上の星を消す', '看广告，清掉上面的星石'],
+  paused: ['Paused', 'ひとやすみ', '暂停'],
+  resume: ['Continue', 'つづける', '继续'],
+  keys: ['Arrow keys move and turn, Space drops,\nC calls the moon', '矢印キーで移動と回転、スペースで落とす、\nCで月', '方向键移动和旋转，空格直接落下，\nC 键使用月亮'],
+  touch: ['Slide to move, tap to turn,\nflick down to drop', 'スライドで移動、タップで回転、\n下にはじいて落とす', '左右滑动移动，点一下旋转，\n向下一划直接落下'],
+};

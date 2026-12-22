@@ -1,0 +1,5 @@
+{
+  "sign": { "from": "kaiseitokumin", "to": "sign.ttf" },
+  "sign-zh": { "from": "mashanzheng", "to": "sign-zh.ttf" },
+  "body": { "from": "lxgwwenkai", "to": "body.ttf" }
+}
