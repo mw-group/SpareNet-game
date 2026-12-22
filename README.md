@@ -1,6 +1,6 @@
 # SpareNets Game
 
-一句话生成游戏的服务（game.sparenets.com）。
+一句话生成游戏的服务（nendory.com）。
 
 - `engine/api/`：中间引擎的接口定义，一个核心（core.ts）加按游戏类型分的模块。游戏代码只依赖这里。
 - `engine/cocos/`：接口在 Cocos 4 上的实现（底座）。只有这里会 import 引擎。类型检查和构建都要在 Cocos 工程里做。
