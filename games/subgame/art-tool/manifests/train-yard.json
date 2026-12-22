@@ -1,28 +1,606 @@
 {
-  "style": "Glossy painted wooden toy, 3D game icon seen straight from above, soft light from the upper left, bright flat colours, clean edges, no outline, no text, no letters, no logo, no border, no shadow on the ground. Original design.",
-  "items": [
-    {"name":"cover","file":"cover.png","size":[1280,720],"prompt":"Curving wooden toy railway tracks on a pale green felt mat, seen from above at a slight angle, a long red toy train with many waggons rolling over a crossing, a short blue toy train waiting at a small red signal, three square toy stations in red, blue and yellow, round toy trees, soft daylight, empty space on the left for a title, no people, no text. Soft rounded toy-like 3D shapes, clear light, no letters, no logo, no watermark, no border. Original design, not resembling any existing game.","transparent":false,"plain":true},
-    {"name":"engine0","file":"assets/engine0.png","size":[52,44],"prompt":"A short toy steam engine in red pointing to the right, seen straight from above, a dark cab roof at the left end, a small round dark chimney near the right end, a flat plain area in the middle. No rails. No people, no animals, no scenery, no other objects."},
-    {"name":"engine1","file":"assets/engine1.png","size":[52,44],"prompt":"A short toy steam engine in blue pointing to the right, seen straight from above, a dark cab roof at the left end, a small round dark chimney near the right end, a flat plain area in the middle. No rails. No people, no animals, no scenery, no other objects.","ref":"engine0","refUse":"same","twin":"engine0"},
-    {"name":"engine2","file":"assets/engine2.png","size":[52,44],"prompt":"A short toy steam engine in yellow pointing to the right, seen straight from above, a dark cab roof at the left end, a small round dark chimney near the right end, a flat plain area in the middle. No rails. No people, no animals, no scenery, no other objects.","ref":"engine0","refUse":"same","twin":"engine0"},
-    {"name":"engine3","file":"assets/engine3.png","size":[52,44],"prompt":"A short toy steam engine in green pointing to the right, seen straight from above, a dark cab roof at the left end, a small round dark chimney near the right end, a flat plain area in the middle. No rails. No people, no animals, no scenery, no other objects.","ref":"engine0","refUse":"same","twin":"engine0"},
-    {"name":"engine4","file":"assets/engine4.png","size":[52,44],"prompt":"A short toy steam engine in purple pointing to the right, seen straight from above, a dark cab roof at the left end, a small round dark chimney near the right end, a flat plain area in the middle. No rails. No people, no animals, no scenery, no other objects.","ref":"engine0","refUse":"same","twin":"engine0"},
-    {"name":"car0","file":"assets/car0.png","size":[46,40],"prompt":"A short open toy goods waggon in red, seen straight from above, longer than wide, filled with round light brown wooden balls. No rails. No people, no animals, no scenery, no other objects."},
-    {"name":"car1","file":"assets/car1.png","size":[46,40],"prompt":"A short open toy goods waggon in blue, seen straight from above, longer than wide, filled with round light brown wooden balls. No rails. No people, no animals, no scenery, no other objects.","ref":"car0","refUse":"same","twin":"car0"},
-    {"name":"car2","file":"assets/car2.png","size":[46,40],"prompt":"A short open toy goods waggon in yellow, seen straight from above, longer than wide, filled with round light brown wooden balls. No rails. No people, no animals, no scenery, no other objects.","ref":"car0","refUse":"same","twin":"car0"},
-    {"name":"car3","file":"assets/car3.png","size":[46,40],"prompt":"A short open toy goods waggon in green, seen straight from above, longer than wide, filled with round light brown wooden balls. No rails. No people, no animals, no scenery, no other objects.","ref":"car0","refUse":"same","twin":"car0"},
-    {"name":"car4","file":"assets/car4.png","size":[46,40],"prompt":"A short open toy goods waggon in purple, seen straight from above, longer than wide, filled with round light brown wooden balls. No rails. No people, no animals, no scenery, no other objects.","ref":"car0","refUse":"same","twin":"car0"},
-    {"name":"waggon","file":"assets/waggon.png","size":[46,40],"prompt":"A short open toy goods waggon in plain light grey, seen straight from above, longer than wide, filled with round light brown wooden balls. No rails. No people, no animals, no scenery, no other objects.","ref":"car0","refUse":"same","twin":"car0"},
-    {"name":"station0","file":"assets/station0.png","size":[98,104],"prompt":"The square flat roof of a red toy station seen straight from above, a white square frame on it, one large white dot in the middle. No people, no animals, no scenery, no other objects."},
-    {"name":"station1","file":"assets/station1.png","size":[98,104],"prompt":"The square flat roof of a blue toy station seen straight from above, a white square frame on it, one large white ring in the middle. No people, no animals, no scenery, no other objects.","ref":"station0","refUse":"same","twin":"station0"},
-    {"name":"station2","file":"assets/station2.png","size":[98,104],"prompt":"The square flat roof of a yellow toy station seen straight from above, a white square frame on it, one large white plus sign in the middle. No people, no animals, no scenery, no other objects.","ref":"station0","refUse":"same","twin":"station0"},
-    {"name":"station3","file":"assets/station3.png","size":[98,104],"prompt":"The square flat roof of a green toy station seen straight from above, a white square frame on it, two white dots side by side in the middle. No people, no animals, no scenery, no other objects.","ref":"station0","refUse":"same","twin":"station0"},
-    {"name":"station4","file":"assets/station4.png","size":[98,104],"prompt":"The square flat roof of a purple toy station seen straight from above, a white square frame on it, one large white horizontal bar in the middle. No people, no animals, no scenery, no other objects.","ref":"station0","refUse":"same","twin":"station0"},
-    {"name":"tunnel","file":"assets/tunnel.png","size":[98,104],"prompt":"A rounded square green toy hill seen straight from above, a few pale green round spots, a flat top. No people, no animals, no scenery, no other objects."},
-    {"name":"tree","file":"assets/tree.png","size":[54,56],"prompt":"A round green toy tree seen straight from above, only the leafy ball. No people, no animals, no scenery, no other objects."},
-    {"name":"heart","file":"assets/heart.png","size":[40,36],"prompt":"A plump glossy red heart. No people, no animals, no scenery, no other objects."},
-    {"name":"noheart","file":"assets/noheart.png","size":[40,36],"prompt":"A flat dark blue heart, the same shape as the red one. No people, no animals, no scenery, no other objects.","ref":"heart","refUse":"same","twin":"heart"},
-    {"name":"star","file":"assets/star.png","size":[50,50],"prompt":"A plump golden eight-pointed star. No people, no animals, no scenery, no other objects."},
-    {"name":"nostar","file":"assets/nostar.png","size":[50,50],"prompt":"A flat pale grey eight-pointed star, the same shape as the golden one. No people, no animals, no scenery, no other objects.","ref":"star","refUse":"same","twin":"star"}
-  ]
+ "style": "Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+ "items": [
+  {
+   "name": "bg-yard",
+   "file": "assets/bg-yard.png",
+   "size": [
+    760,
+    1400
+   ],
+   "prompt": "A large play mat of soft pale green felt seen from directly above, filling the whole picture, very fine felt fibres, a thin stitched seam and a few small wooden toy trees, a toy cow and a wooden block only at the very edges. The middle is plain felt, light, even and low in contrast, a quiet backdrop behind a toy railway. Nobody. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "bg-title",
+   "file": "assets/bg-title.png",
+   "size": [
+    760,
+    1400
+   ],
+   "prompt": "A cosy playroom in the late afternoon, filling the whole tall picture: at the top a warm teal green wall with softly blurred wooden shelves of toys, large and calm, in the middle and below a wide play mat of soft green felt seen from above at an angle, a few wooden toy trees and blocks at the left and right edges. The middle column of the picture is plain and calm. No trains, no rails, nobody. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "bar",
+   "file": "assets/bar.png",
+   "size": [
+    760,
+    150
+   ],
+   "prompt": "One very long wide board of teal blue lacquered wood lying from left to right, seen straight from the front, filling the whole picture, fine grain, a light bevel along the top, a thin golden line near the lower edge, the middle smooth and completely blank. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "tray",
+   "file": "assets/tray.png",
+   "size": [
+    760,
+    344
+   ],
+   "prompt": "The lid of a wooden toy box lying from left to right, seen from directly above, filling the whole picture: warm mid brown polished wood with fine calm grain, a lighter rounded edge along the top, small brass screws in the two upper corners, the middle plain and completely blank. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "wood",
+   "file": "assets/wood.png",
+   "size": [
+    98,
+    46
+   ],
+   "prompt": "A short piece of smooth light beech wood board seen from directly above, filling the whole picture from edge to edge, fine straight grain running from left to right, a slightly lighter bevel along the upper edge and a slightly darker bevel along the lower edge. No grooves, no holes, no ends visible. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "gold",
+   "file": "assets/gold.png",
+   "size": [
+    98,
+    46
+   ],
+   "prompt": "A short piece of polished golden metal board seen from directly above, filling the whole picture from edge to edge, warm yellow gold, fine brushed lines running from left to right, a lighter bevel along the upper edge and a darker bevel along the lower edge. No grooves, no holes, no ends visible. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "waggon",
+   "file": "assets/waggon.png",
+   "size": [
+    46,
+    40
+   ],
+   "prompt": "One short open toy goods waggon of natural pale grey lacquered wood seen from directly above, pointing to the right, longer than wide, filled with round light brown wooden balls. No rails. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "tunnel",
+   "file": "assets/tunnel.png",
+   "size": [
+    100,
+    104
+   ],
+   "prompt": "One rounded square toy hill of green lacquered wood seen from directly above, a few pale green round spots near its edge, a flat round plain top in the middle. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "tree",
+   "file": "assets/tree.png",
+   "size": [
+    58,
+    60
+   ],
+   "prompt": "One round green wooden toy tree seen from directly above, only the leafy ball, a few lighter leaf clusters. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "turntable",
+   "file": "assets/turntable.png",
+   "size": [
+    112,
+    112
+   ],
+   "prompt": "One flat round toy turntable plate seen from directly above, a perfect circle: pale sky blue lacquered wood, a raised cream rim with eight small brass screws, the middle plain. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "locked",
+   "file": "assets/locked.png",
+   "size": [
+    112,
+    112
+   ],
+   "prompt": "One flat round toy turntable plate seen from directly above, a perfect circle: dull dark grey lacquered wood, a raised grey rim with eight small dark screws, the middle plain. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "arrow",
+   "file": "assets/arrow.png",
+   "size": [
+    34,
+    34
+   ],
+   "prompt": "One thick rounded arrow head pointing to the right, shaped like a greater-than sign, glossy bright red with a thick white edge. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "signal-red",
+   "file": "assets/signal-red.png",
+   "size": [
+    50,
+    50
+   ],
+   "prompt": "One round toy railway signal lamp seen straight from the front, a perfect circle, a thick dark navy wooden ring, inside it a glowing bright red glass with one white highlight. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "signal-green",
+   "file": "assets/signal-green.png",
+   "size": [
+    50,
+    50
+   ],
+   "prompt": "One round toy railway signal lamp seen straight from the front, a perfect circle, a thick dark navy wooden ring, inside it a glowing bright green glass with one white highlight. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "gate",
+   "file": "assets/gate.png",
+   "size": [
+    64,
+    14
+   ],
+   "prompt": "One thin short barrier bar lying exactly from left to right, painted in red and white stripes, rounded ends. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "fill": true
+  },
+  {
+   "name": "clock",
+   "file": "assets/clock.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "One round toy alarm clock face seen straight from the front, a thick dark navy rim, a plain cream white dial without any numbers, two dark hands pointing up and to the right, a red dot in the middle. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "heart",
+   "file": "assets/heart.png",
+   "size": [
+    40,
+    36
+   ],
+   "prompt": "One plump glossy red heart, one white highlight. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "noheart",
+   "file": "assets/noheart.png",
+   "size": [
+    40,
+    36
+   ],
+   "prompt": "One flat dull dark teal heart, no shine. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "star",
+   "file": "assets/star.png",
+   "size": [
+    54,
+    54
+   ],
+   "prompt": "One plump five-pointed star with softly rounded points, made of polished golden wood, one bright highlight. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "nostar",
+   "file": "assets/nostar.png",
+   "size": [
+    54,
+    54
+   ],
+   "prompt": "One plump five-pointed star with softly rounded points, made of dull pale grey wood, no shine. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "panel",
+   "file": "assets/panel.png",
+   "size": [
+    360,
+    360
+   ],
+   "prompt": "A square board of thick cream coloured wood seen straight from the front, in a rounded frame of polished teal blue lacquered wood, one small brass screw at every corner. The cream area is large, plain and completely blank. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    54,
+    54,
+    54,
+    54
+   ]
+  },
+  {
+   "name": "banner",
+   "file": "assets/banner.png",
+   "size": [
+    460,
+    104
+   ],
+   "prompt": "A wide low station sign seen straight from the front: a red lacquered wooden board with rounded ends and a thin cream rim, one small brass screw at each end, a thick darker lower edge, the middle plain and completely blank. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    84,
+    46,
+    84,
+    46
+   ]
+  },
+  {
+   "name": "tile",
+   "file": "assets/tile.png",
+   "size": [
+    150,
+    140
+   ],
+   "prompt": "One rounded square building block of light beech wood seen straight from the front, a teal blue painted rim, a thick darker lower edge that gives it depth, the middle plain, cream coloured and completely blank. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "fill": true
+  },
+  {
+   "name": "btn-menu",
+   "file": "assets/btn-menu.png",
+   "size": [
+    76,
+    76
+   ],
+   "prompt": "A square game button with rounded corners seen straight from the front: golden yellow lacquered wood with a darker lower edge, three short thick dark navy bars one above the other in its middle, the menu symbol. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "engine0",
+   "file": "assets/engine0.png",
+   "size": [
+    54,
+    44
+   ],
+   "prompt": "One short toy steam engine of glossy bright red lacquered wood seen from directly above, pointing to the right, a dark navy cab roof at the left end, a small round dark chimney near the right end, a flat plain area in the middle. No rails. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "car0",
+   "file": "assets/car0.png",
+   "size": [
+    46,
+    40
+   ],
+   "prompt": "One short open toy goods waggon of glossy bright red lacquered wood seen from directly above, pointing to the right, longer than wide, filled with round light brown wooden balls. No rails. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "station0",
+   "file": "assets/station0.png",
+   "size": [
+    98,
+    104
+   ],
+   "prompt": "The square flat roof of a small toy station of glossy bright red lacquered wood seen from directly above, rounded corners, a raised lighter rim all round, a thick darker lower edge that gives it height, the middle a large plain smooth bright red area, completely blank. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "disc0",
+   "file": "assets/disc0.png",
+   "size": [
+    62,
+    62
+   ],
+   "prompt": "One round flat badge of glossy bright red lacquered wood seen straight from the front, a perfect circle, a thin white rim, the middle plain and completely blank. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "mark0",
+   "file": "assets/mark0.png",
+   "size": [
+    26,
+    26
+   ],
+   "prompt": "A simple sign made of thick glossy white wood seen straight from the front: one solid white disc, a perfect circle. Nothing else. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "engine1",
+   "file": "assets/engine1.png",
+   "size": [
+    54,
+    44
+   ],
+   "prompt": "One short toy steam engine of glossy bright blue lacquered wood seen from directly above, pointing to the right, a dark navy cab roof at the left end, a small round dark chimney near the right end, a flat plain area in the middle. No rails. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "car1",
+   "file": "assets/car1.png",
+   "size": [
+    46,
+    40
+   ],
+   "prompt": "One short open toy goods waggon of glossy bright blue lacquered wood seen from directly above, pointing to the right, longer than wide, filled with round light brown wooden balls. No rails. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "station1",
+   "file": "assets/station1.png",
+   "size": [
+    98,
+    104
+   ],
+   "prompt": "The square flat roof of a small toy station of glossy bright blue lacquered wood seen from directly above, rounded corners, a raised lighter rim all round, a thick darker lower edge that gives it height, the middle a large plain smooth bright blue area, completely blank. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "disc1",
+   "file": "assets/disc1.png",
+   "size": [
+    62,
+    62
+   ],
+   "prompt": "One round flat badge of glossy bright blue lacquered wood seen straight from the front, a perfect circle, a thin white rim, the middle plain and completely blank. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "mark1",
+   "file": "assets/mark1.png",
+   "size": [
+    26,
+    26
+   ],
+   "prompt": "A simple sign made of thick glossy white wood seen straight from the front: one thick white ring, a perfect circle with a round hole in the middle. Nothing else. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "engine2",
+   "file": "assets/engine2.png",
+   "size": [
+    54,
+    44
+   ],
+   "prompt": "One short toy steam engine of glossy sunny yellow lacquered wood seen from directly above, pointing to the right, a dark navy cab roof at the left end, a small round dark chimney near the right end, a flat plain area in the middle. No rails. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "car2",
+   "file": "assets/car2.png",
+   "size": [
+    46,
+    40
+   ],
+   "prompt": "One short open toy goods waggon of glossy sunny yellow lacquered wood seen from directly above, pointing to the right, longer than wide, filled with round light brown wooden balls. No rails. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "station2",
+   "file": "assets/station2.png",
+   "size": [
+    98,
+    104
+   ],
+   "prompt": "The square flat roof of a small toy station of glossy sunny yellow lacquered wood seen from directly above, rounded corners, a raised lighter rim all round, a thick darker lower edge that gives it height, the middle a large plain smooth sunny yellow area, completely blank. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "disc2",
+   "file": "assets/disc2.png",
+   "size": [
+    62,
+    62
+   ],
+   "prompt": "One round flat badge of glossy sunny yellow lacquered wood seen straight from the front, a perfect circle, a thin white rim, the middle plain and completely blank. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "mark2",
+   "file": "assets/mark2.png",
+   "size": [
+    26,
+    26
+   ],
+   "prompt": "A simple sign made of thick glossy white wood seen straight from the front: one thick white plus sign with four equally long arms. Nothing else. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "engine3",
+   "file": "assets/engine3.png",
+   "size": [
+    54,
+    44
+   ],
+   "prompt": "One short toy steam engine of glossy fresh green lacquered wood seen from directly above, pointing to the right, a dark navy cab roof at the left end, a small round dark chimney near the right end, a flat plain area in the middle. No rails. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "car3",
+   "file": "assets/car3.png",
+   "size": [
+    46,
+    40
+   ],
+   "prompt": "One short open toy goods waggon of glossy fresh green lacquered wood seen from directly above, pointing to the right, longer than wide, filled with round light brown wooden balls. No rails. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "station3",
+   "file": "assets/station3.png",
+   "size": [
+    98,
+    104
+   ],
+   "prompt": "The square flat roof of a small toy station of glossy fresh green lacquered wood seen from directly above, rounded corners, a raised lighter rim all round, a thick darker lower edge that gives it height, the middle a large plain smooth fresh green area, completely blank. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "disc3",
+   "file": "assets/disc3.png",
+   "size": [
+    62,
+    62
+   ],
+   "prompt": "One round flat badge of glossy fresh green lacquered wood seen straight from the front, a perfect circle, a thin white rim, the middle plain and completely blank. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "mark3",
+   "file": "assets/mark3.png",
+   "size": [
+    26,
+    26
+   ],
+   "prompt": "A simple sign made of thick glossy white wood seen straight from the front: two solid white discs of the same size side by side with a small gap. Nothing else. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "engine4",
+   "file": "assets/engine4.png",
+   "size": [
+    54,
+    44
+   ],
+   "prompt": "One short toy steam engine of glossy purple lacquered wood seen from directly above, pointing to the right, a dark navy cab roof at the left end, a small round dark chimney near the right end, a flat plain area in the middle. No rails. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "car4",
+   "file": "assets/car4.png",
+   "size": [
+    46,
+    40
+   ],
+   "prompt": "One short open toy goods waggon of glossy purple lacquered wood seen from directly above, pointing to the right, longer than wide, filled with round light brown wooden balls. No rails. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "station4",
+   "file": "assets/station4.png",
+   "size": [
+    98,
+    104
+   ],
+   "prompt": "The square flat roof of a small toy station of glossy purple lacquered wood seen from directly above, rounded corners, a raised lighter rim all round, a thick darker lower edge that gives it height, the middle a large plain smooth purple area, completely blank. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "disc4",
+   "file": "assets/disc4.png",
+   "size": [
+    62,
+    62
+   ],
+   "prompt": "One round flat badge of glossy purple lacquered wood seen straight from the front, a perfect circle, a thin white rim, the middle plain and completely blank. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "mark4",
+   "file": "assets/mark4.png",
+   "size": [
+    26,
+    26
+   ],
+   "prompt": "A simple sign made of thick glossy white wood seen straight from the front: one short thick white bar lying from left to right with rounded ends. Nothing else. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "btn-red",
+   "file": "assets/btn-red.png",
+   "size": [
+    270,
+    92
+   ],
+   "prompt": "A wide rounded rectangular game button seen straight from the front, about three times as wide as high: a smooth thick building block of glossy bright red lacquered wood, a thin lighter bevel all round, a soft light reflection along the upper edge and a thick darker lower edge that gives it depth, completely blank. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    46,
+    44,
+    46,
+    44
+   ]
+  },
+  {
+   "name": "btn-green",
+   "file": "assets/btn-green.png",
+   "size": [
+    270,
+    92
+   ],
+   "prompt": "A wide rounded rectangular game button seen straight from the front, about three times as wide as high: a smooth thick building block of glossy fresh green lacquered wood, a thin lighter bevel all round, a soft light reflection along the upper edge and a thick darker lower edge that gives it depth, completely blank. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    46,
+    44,
+    46,
+    44
+   ]
+  },
+  {
+   "name": "btn-blue",
+   "file": "assets/btn-blue.png",
+   "size": [
+    270,
+    92
+   ],
+   "prompt": "A wide rounded rectangular game button seen straight from the front, about three times as wide as high: a smooth thick building block of glossy teal blue lacquered wood, a thin lighter bevel all round, a soft light reflection along the upper edge and a thick darker lower edge that gives it depth, completely blank. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    46,
+    44,
+    46,
+    44
+   ]
+  },
+  {
+   "name": "btn-plum",
+   "file": "assets/btn-plum.png",
+   "size": [
+    270,
+    92
+   ],
+   "prompt": "A wide rounded rectangular game button seen straight from the front, about three times as wide as high: a smooth thick building block of glossy soft purple lacquered wood, a thin lighter bevel all round, a soft light reflection along the upper edge and a thick darker lower edge that gives it depth, completely blank. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    46,
+    44,
+    46,
+    44
+   ]
+  },
+  {
+   "name": "btn-gold",
+   "file": "assets/btn-gold.png",
+   "size": [
+    270,
+    92
+   ],
+   "prompt": "A wide rounded rectangular game button seen straight from the front, about three times as wide as high: a smooth thick building block of glossy golden yellow lacquered wood, a thin lighter bevel all round, a soft light reflection along the upper edge and a thick darker lower edge that gives it depth, completely blank. Only this object, no people, no scenery. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    46,
+    44,
+    46,
+    44
+   ]
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1200,
+    675
+   ],
+   "prompt": "Curving light wooden toy railway tracks on a pale green felt mat, seen from above at a slight angle, a long red wooden toy train with many waggons rolling over a crossing, a short blue toy train waiting at a small red signal lamp, small coloured toy stations and round green toy trees, soft daylight in a playroom, a wide picture. No people. Style: polished 3D render of painted wooden toys for a casual mobile game, smooth lacquered wood and soft felt, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  }
+ ]
 }
