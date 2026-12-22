@@ -4,6 +4,7 @@
 // costs flame, and the mid-air "foxfire leap" is paid with flame. Fireflies feed it.
 // When it goes out, the run ends at the last stone lantern the fox lit.
 import { defineGame, type Actor, type Ctx, type ShapeDef, type SheetDef } from '../../../engine/api/core';
+import { fx, type ParticleDef } from '../../../engine/api/fx';
 import { platformer } from '../../../engine/api/platformer';
 
 const W = 960;
@@ -353,7 +354,7 @@ function floorNear(blocks: Block[], x: number): number {
 // its file in assets/; the others keep their shapes. art.md lists size and content of each file.
 
 const READY: string[] = ['fox', 'umbrella', 'moth', 'stall_red', 'stall_orange', 'stall_green', 'stall_blue', 'lamp_off', 'lamp_on', 'torii_lantern_on', 'mask', 'lift', 'sky',
-  'moon', 'hills', 'town', 'torii', 'pine', 'bamboo', 'drum', 'spikes', 'firefly', 'lantern_a', 'lantern_b'];
+  'moon', 'hills', 'town', 'torii', 'pine', 'bamboo', 'drum', 'spikes', 'firefly', 'lantern_a', 'lantern_b', 'light'];
 
 /** Display size of every picture. The files may be larger, for sharp screens. */
 const SIZE: Record<string, [number, number]> = {
@@ -362,7 +363,7 @@ const SIZE: Record<string, [number, number]> = {
   torii: [250, 205], torii_lantern_on: [54, 64], mask: [48, 48], firefly: [40, 40],
   pine: [130, 180], bamboo: [110, 290], lantern_a: [28, 34], lantern_b: [28, 34],
   sky: [1400, 900], moon: [240, 240], hills: [1890, 320], town: [2160, 360],
-  fox: [128, 96], umbrella: [72, 80], moth: [72, 56],
+  fox: [128, 96], umbrella: [72, 80], moth: [72, 56], light: [128, 128],
 };
 
 /** Sheet files are drawn this many times larger than they show. */
@@ -443,54 +444,37 @@ function loadProgress(ctx: Ctx): Progress {
 
 interface Bit { a: Actor; size: number; vx: number; vy: number; g: number; life: number; max: number; grow: number }
 
-class Sparks {
-  private pools: Record<string, Bit[]> = {};
-  constructor(private ctx: Ctx, private layer: number) {}
-
-  /** `grow` 0 makes the bit shrink to nothing; above 0 it swells by that factor instead. */
-  emit(color: string, x: number, y: number, vx: number, vy: number, life: number, size: number, g = 0, grow = 0): void {
-    const pool = this.pools[color] ?? (this.pools[color] = []);
-    let bit = pool.find((b) => b.life <= 0);
-    if (!bit) {
-      if (pool.length >= 48) return;
-      bit = { a: put(this.ctx, x, y, this.layer, circle(10, color)), size: 1, vx, vy, g, life, max: life, grow };
-      pool.push(bit);
-    }
-    Object.assign(bit, { size: size / 10, vx, vy, g, life, max: life, grow });
-    bit.a.x = x;
-    bit.a.y = y;
-    bit.a.scaleX = bit.size;
-    bit.a.scaleY = bit.size;
-    bit.a.visible = true;
-  }
-
-  burst(color: string, x: number, y: number, n: number, speed: number, size: number, g = 900, from = 0, to = 360): void {
-    const r = this.ctx.random;
-    for (let i = 0; i < n; i++) {
-      const a = (r.range(from, to) * Math.PI) / 180;
-      const s = speed * r.range(0.35, 1);
-      this.emit(color, x, y, Math.cos(a) * s, Math.sin(a) * s, r.range(0.35, 0.75), size * r.range(0.6, 1.2), g);
-    }
-  }
-
-  step(dt: number): void {
-    for (const color of Object.keys(this.pools)) {
-      for (const b of this.pools[color]) {
-        if (b.life <= 0) continue;
-        b.life -= dt;
-        if (b.life <= 0) { b.a.visible = false; continue; }
-        b.vy -= b.g * dt;
-        b.a.x += b.vx * dt;
-        b.a.y += b.vy * dt;
-        const k = b.life / b.max;
-        const size = b.size * (b.grow ? 1 + (1 - k) * b.grow : k);
-        b.a.scaleX = size;
-        b.a.scaleY = size;
-        b.a.alpha = Math.min(1, k * 1.6);
-      }
-    }
-  }
+/** A light with a soft edge, for lanterns and the foxfire. */
+function glowAt(ctx: Ctx, x: number, y: number, radius: number, layer: number): Actor {
+  return ctx.world.spawn({ x, y, layer, size: { width: radius * 2, height: radius * 2 }, image: 'light' });
 }
+
+/** The effects of this game, on top of the engine's ready-made ones. */
+const FOXFIRE = ['#ffffff', '#6fe7ff', '#2f7bff'];
+const LAMPFIRE = ['#fff6d8', '#ffb84d', '#ff6a2e'];
+const EFFECT = {
+  /** Festival fireworks: a bright core, long streaks that fall, a few slow twinkles. */
+  firework: [
+    { look: 'soft', count: 1, life: 0.35, size: [70, 190], color: '#ffffff', alpha: [0.45, 0], glow: true },
+    { look: 'spark', count: 26, life: [0.7, 1.15], speed: [150, 330], drag: 1.8, gravity: 130, size: [32, 8], color: '#ffb84d', face: 'flight', glow: true, alpha: [1, 0.9, 0] },
+    { look: 'star', count: 9, life: [0.9, 1.4], speed: [50, 210], drag: 1.6, gravity: 60, size: [20, 0], color: '#ffd84a', spin: [20, 90], glow: true },
+  ],
+  /** The second jump: a ring of foxfire and flames thrown down. */
+  leap: [
+    { look: 'ring', count: 1, life: 0.35, size: [24, 130], grow: 'out', color: '#6fe7ff', alpha: [0.75, 0], sizeVary: 0, glow: true },
+    { look: 'soft', count: [12, 15], life: [0.3, 0.6], speed: [70, 290], angle: 270, spread: 120, drag: 2.5, gravity: -120, size: [32, 4], color: FOXFIRE, alpha: [0.95, 0.7, 0], glow: true },
+  ],
+  /** A lantern catching fire. */
+  kindle: [
+    { look: 'soft', count: 1, life: 0.5, size: [40, 170], color: '#ffb84d', alpha: [0.6, 0], glow: true },
+    { look: 'soft', count: [12, 16], life: [0.5, 1], speed: [40, 170], angle: 90, spread: 150, drag: 2, gravity: -110, area: 12, size: [24, 3], color: LAMPFIRE, glow: true },
+    { look: 'star', count: 5, life: [0.6, 1], speed: [60, 160], drag: 2, gravity: -60, size: [20, 0], color: '#ffe6a8', spin: [20, 90], glow: true },
+  ],
+  ember: { look: 'soft', count: 1, life: [0.4, 0.75], speed: [20, 55], angle: 90, spread: 50, area: 5, gravity: -40, size: [11, 1], color: LAMPFIRE, alpha: [0.9, 0], glow: true },
+  step: { look: 'smoke', count: 1, life: [0.3, 0.5], speed: [15, 45], angle: 90, spread: 80, drag: 2, area: 4, size: [10, 24], color: '#b8a9d6', alpha: [0.22, 0.13, 0], spin: [10, 40] },
+  drift: { look: 'soft', count: 1, life: [2, 3.2], speed: [12, 40], angle: 90, spread: 60, size: [15, 2], color: ['#fff3a8', '#ffd84a'], alpha: [0, 0.85, 0], glow: true },
+} satisfies Record<string, ParticleDef | ParticleDef[]>;
+const DUST = '#b8a9d6';
 
 // ───────── The fox ─────────
 
@@ -499,7 +483,7 @@ interface FoxPose { x: number; foot: number; face: number; vx: number; vy: numbe
 class Fox {
   private parts: { a: Actor; ox: number; oy: number; rot: number; role: string }[] = [];
   private tail: { a: Actor; x: number; y: number }[];
-  private glow: Actor[];
+  private glow: Actor;
   /** Lit lantern of the shape look. */
   private lit: Actor | null = null;
   /** The fox as one picture, once its sheet exists. */
@@ -515,7 +499,7 @@ class Fox {
   sy = 1;
 
   constructor(private ctx: Ctx) {
-    this.glow = [180, 142, 106, 74, 46].map((r) => put(ctx, 0, 0, 9.5, circle(r, PAL.glow)));
+    this.glow = glowAt(ctx, 0, 0, 230, 9.5);
     this.tail = [];
     if (SHEETS.fox) {
       this.picture = picture(ctx, 'fox', 0, 0, 10.5);
@@ -627,12 +611,10 @@ class Fox {
 
     const l = this.lamp(p);
     const flicker = 1 + Math.sin(this.t * 1.9) * 0.015 + Math.sin(this.t * 3.1) * 0.01;
-    for (const g of this.glow) {
-      g.x = l.x;
-      g.y = l.y;
-      g.scaleX = g.scaleY = (0.25 + 0.95 * p.flame) * flicker;
-      g.visible = p.flame > 0;
-    }
+    this.glow.x = l.x;
+    this.glow.y = l.y;
+    this.glow.scaleX = this.glow.scaleY = (0.25 + 0.95 * p.flame) * flicker;
+    this.glow.visible = p.flame > 0;
     if (this.lit) this.lit.alpha = p.flame > 0 ? 0.35 + 0.65 * p.flame : 0;
     if (this.picture) this.pose(this.picture, p, speed, side);
   }
@@ -852,7 +834,7 @@ function enterTitle(ctx: Ctx, raw?: unknown): void {
   const lang = langOf(ctx);
   const progress = loadProgress(ctx);
   const sky = backdrop(ctx, 0);
-  const sparks = new Sparks(ctx, 20);
+  const sparks = fx(ctx, { layer: 20 });
   const fox = new Fox(ctx);
   warmSounds(ctx);
   ctx.audio.music('festival', { volume: 0.35 });
@@ -900,9 +882,8 @@ function enterTitle(ctx: Ctx, raw?: unknown): void {
       title.y = 196 + Math.sin(t * 1.4) * 5;
       shadow.y = title.y - 5;
       if (ctx.random.chance(dt * 5)) {
-        sparks.emit(PAL.firefly, ctx.random.range(-W / 2, W / 2), ctx.random.range(-200, 40), ctx.random.range(-20, 20), ctx.random.range(12, 40), 2.4, 4);
+        sparks.burst(EFFECT.drift, ctx.random.range(-W / 2, W / 2), ctx.random.range(-200, 40));
       }
-      sparks.step(dt);
       sky(dt);
       menu.step(dt);
     },
@@ -916,7 +897,7 @@ function enterResult(ctx: Ctx, raw?: unknown): void {
   const r = raw as ResultData;
   const lang = langOf(ctx);
   const sky = backdrop(ctx, r.won ? 0 : 1);
-  const sparks = new Sparks(ctx, 24);
+  const sparks = fx(ctx, { layer: 24 });
   const fox = new Fox(ctx);
   const last = r.level === LEVELS.length - 1;
   const progress = loadProgress(ctx);
@@ -960,7 +941,7 @@ function enterResult(ctx: Ctx, raw?: unknown): void {
     ctx.time.after(0.7 + m * 0.25, () => {
       for (const a of on) a.visible = true;
       ctx.audio.play('fly' + (m + 2));
-      sparks.burst(PAL.gold, x, 62, 10, 220, 5, 300);
+      sparks.burst('pickup', x, 62, { scale: 1.2 });
     });
   }
 
@@ -1015,11 +996,10 @@ function enterResult(ctx: Ctx, raw?: unknown): void {
         p.vy = beat < 0.25 ? 300 : beat < 0.5 ? -300 : 0;
         p.grounded = beat >= 0.5;
         if (ctx.random.chance(dt * (last ? 5 : 2))) {
-          sparks.burst(ctx.random.pick([PAL.gold, PAL.foxfire, PAL.danger, PAL.firefly]), ctx.random.range(-440, 440), ctx.random.range(60, 230), 20, 260, 6, 160);
+          sparks.burst(EFFECT.firework, ctx.random.range(-440, 440), ctx.random.range(60, 230), { color: ctx.random.pick([PAL.gold, PAL.foxfire, PAL.danger, PAL.firefly]) });
         }
       }
       fox.step(p, dt);
-      sparks.step(dt);
       sky(dt);
       menu.step(dt);
     },
@@ -1047,7 +1027,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   const map = layout(level);
   const pf = platformer(ctx, { gravity: { x: 0, y: -GRAVITY_FALL } });
   const sky = backdrop(ctx, data.level);
-  const sparks = new Sparks(ctx, 24);
+  const sparks = fx(ctx, { layer: 24 });
   const startX = data.from ?? map.things.find((k) => k.kind === '@')!.x;
 
   ctx.platform.event('level_start', { level: data.level + 1, from: data.from === undefined ? 'start' : 'lantern' });
@@ -1055,6 +1035,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
 
   // Static scenery is hidden while far from the camera, which keeps long levels cheap to draw.
   const scenery: { a: Actor; x: number; r: number; on: boolean }[] = [];
+  const keep = (a: Actor, x: number, r: number): void => { scenery.push({ a, x, r, on: true }); };
   const still = (x: number, y: number, layer: number, shape: ShapeDef, angle = 0): Actor => {
     const a = put(ctx, x, y, layer, shape, angle);
     scenery.push({ a, x, r: shape.kind === 'rect' ? Math.max(shape.width, shape.height) / 2 : shape.radius, on: true });
@@ -1128,7 +1109,8 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     M: (x, y) => {
       const index = maskIndex++;
       if (data.masks?.[index]) return;
-      const halo = part(ctx, 0, 0, 5, circle(30, '#ffd84a26'));
+      const halo = glowAt(ctx, x, y, 56, 5);
+      halo.state.ox = halo.state.oy = 0;
       masks.push({ x, y, index, taken: false, parts: [halo, ...mask(ctx, x, y, 1.1, 5.2, true)] });
     },
     // Cloth awning on two posts; the fox jumps up through it.
@@ -1208,8 +1190,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       if (IMAGES.lamp_off) stillPicture('lamp_off', x, y, 3);
       else for (const [dy, w, h, c, r] of stones) still(x, y + dy, 3, rect(w, h, c, r));
       const light = [
-        put(ctx, x, y + 61, 2.9, circle(95, '#ffbe5c16')),
-        put(ctx, x, y + 61, 2.95, circle(52, '#ffbe5c26')),
+        glowAt(ctx, x, y + 61, 120, 2.9),
         IMAGES.lamp_on ? stand(ctx, 'lamp_on', x, y, 3.1) : put(ctx, x, y + 61, 3.1, rect(18, 16, PAL.warm, 4)),
       ];
       const lit = data.from !== undefined && x <= data.from + 1;
@@ -1255,7 +1236,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       const roof = still(x, y + 134, -3.7, rect(150, 10, c, 5));
       pf.wall(roof, { oneWay: true });
       tops.push({ l: x - 75, r: x + 75, y: y + 139, solid: false, a: roof });
-      still(x - 26, y + 84, -3.6, circle(26, '#ffbe5c22'));
+      keep(glowAt(ctx, x - 26, y + 84, 60, -3.6), x, 90);
       swayers.push({ a: still(x - 26, y + 84, -3.5, rect(17, 22, PAL.lantern, 7)), phase: x });
       still(x + 18, y + 60, -3.6, circle(9, '#ff8f7a'));
       still(x + 38, y + 60, -3.6, circle(9, '#ffd27a'));
@@ -1269,7 +1250,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
           const dy = hang(i + 1) - ly;
           still(lx + step / 2, ly + dy / 2 + 13, -7, rect(Math.hypot(step, dy) + 2, 2, '#5b4f86'), (Math.atan2(dy, step) * 180) / Math.PI);
         }
-        still(lx, ly, -6.9, circle(24, '#ff8f4d1c'));
+        keep(glowAt(ctx, lx, ly, 46, -6.9), lx, 46);
         const lantern = i % 2 ? 'lantern_a' : 'lantern_b';
         const a = IMAGES[lantern] ? stillPicture(lantern, lx, ly - 17, -6.8) : still(lx, ly, -6.8, rect(20, 24, i % 2 ? '#f6b25a' : '#e8604f', 9));
         swayers.push({ a, phase: i });
@@ -1295,8 +1276,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       // The drawn gate has its own unlit lantern, lower and larger than the one made of shapes: a warm light over it is enough.
       const ly = drawn ? y + 70 : y + 98;
       goalLights.push(
-        put(ctx, x, ly, -0.6, circle(190, '#ffbe5c1e')),
-        put(ctx, x, ly, -0.6, circle(110, '#ffbe5c30')),
+        glowAt(ctx, x, ly, 250, -0.6),
         drawn ? put(ctx, x - 1, ly, -0.4, rect(78, 70, '#ffab2e96', 32))
           : IMAGES.torii_lantern_on ? picture(ctx, 'torii_lantern_on', x, ly, -0.4)
             : put(ctx, x, ly, -0.4, rect(54, 64, PAL.lantern, 20)),
@@ -1444,7 +1424,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     ctx.audio.music(null);
     ctx.audio.play('fail');
     const l = fox.lamp(pose);
-    for (let i = 0; i < 10; i++) sparks.emit(PAL.dim, l.x, l.y, ctx.random.range(-20, 20), ctx.random.range(30, 90), 1.1, 9, 0, 0.8);
+    sparks.burst('smoke', l.x, l.y, { color: ['#9a90b8', '#5a5078'], scale: 0.8 });
   };
   const spend = (cost: number): void => {
     flame = Math.max(0, flame - cost);
@@ -1460,8 +1440,9 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     rising = false;
     combo = 0;
     ctx.audio.play('hurt');
-    ctx.camera.shake(9, 0.25);
-    sparks.burst(PAL.warm, body.x, body.y, 14, 330, 7);
+    ctx.camera.shake(4, 0.15);
+    sparks.burst('hit', body.x, body.y, { scale: 1.2 });
+    sparks.burst('sparks', body.x, body.y, { amount: 0.7 });
     freeze();
     spend(COST_HURT);
   };
@@ -1478,8 +1459,8 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     addScore(50);
     say(f.x, f.y + 40, '+50', PAL.gold);
     ctx.audio.play('stomp');
-    ctx.camera.shake(5, 0.12);
-    sparks.burst(f.kind === 'U' ? PAL.ghost : PAL.moth, f.x, f.y, 14, 300, 8);
+    sparks.burst('hit', f.x, f.y);
+    sparks.burst('magic', f.x, f.y, { color: f.kind === 'U' ? ['#ffffff', '#ff8a7a'] : ['#ffffff', '#c9a8ff'] });
     freeze();
     if (f.kind === 'U' ? SHEETS.umbrella : SHEETS.moth) {
       const a = f.parts[0];
@@ -1497,8 +1478,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       a.alpha = 0;
       void a.tween({ alpha: 1 }, 0.5);
     }
-    sparks.burst(PAL.warm, goal.x, goal.y + 98, 26, 420, 8, 300);
-    ctx.camera.shake(4, 0.2);
+    sparks.burst(EFFECT.kindle, goal.x, goal.y + 80, { scale: 1.8 });
   };
 
   const finish = (won: boolean): void => {
@@ -1533,8 +1513,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     fox.sx = 0.75;
     fox.sy = 1.3;
     ctx.audio.play('leap', { volume: 0.8 });
-    sparks.burst(PAL.foxfire, body.x, foot, 14, 260, 9, 500, 190, 350);
-    sparks.burst(PAL.foxfireDeep, body.x, foot, 8, 180, 11, 300, 190, 350);
+    sparks.burst(EFFECT.leap, body.x, foot);
   };
 
   const jumping = (dt: number): void => {
@@ -1551,7 +1530,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
         fox.sx = 0.78;
         fox.sy = 1.28;
         ctx.audio.play('jump', { volume: 0.7 });
-        sparks.burst(PAL.dim, body.x, foot + 3, 5, 120, 6, 200, 20, 160);
+        sparks.burst('dust', body.x, foot + 3, { color: DUST, scale: 0.7, amount: 0.7 });
       } else if (pressed && !mover.grounded && leaps > 0) {
         // Just above the ground the press is meant for the landing, not for a leap.
         const gap = foot - floorAt(body.x, foot);
@@ -1653,7 +1632,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       flame = Math.min(1, flame + FLAME_FIREFLY);
       addScore(10 * combo);
       ctx.audio.play('fly' + combo, { volume: 0.55 });
-      sparks.burst(PAL.firefly, x, y, 6, 170, 5, 100);
+      sparks.burst('pickup', x, y, { scale: 0.7 });
       if (combo > 1) say(x, y + 16, '+' + 10 * combo, PAL.firefly, 18);
     }
   };
@@ -1671,7 +1650,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       addScore(200);
       say(m.x, m.y + 30, '+200', PAL.gold, 28);
       ctx.audio.play('mask');
-      sparks.burst(PAL.gold, m.x, m.y, 20, 340, 7, 500);
+      sparks.burst('pickup', m.x, m.y, { scale: 1.6, amount: 1.6 });
     }
     for (const d of drums) {
       d.squash = Math.max(0, d.squash - dt * 5);
@@ -1689,8 +1668,8 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       fox.sx = 0.7;
       fox.sy = 1.4;
       ctx.audio.play('drum');
-      ctx.camera.shake(5, 0.15);
-      sparks.burst(PAL.cream, d.x, d.y + 38, 12, 260, 6, 500, 10, 170);
+      sparks.burst('shockwave', d.x, d.y + 38, { scale: 0.45, color: '#ffe6a8' });
+      sparks.burst('dust', d.x, d.y + 38, { color: '#ffe6c8' });
     }
     for (const l of lamps) {
       if (l.lit || mode !== 'play' || body.x < l.x - 10 || Math.abs(body.y - l.y) > 220) continue;
@@ -1703,7 +1682,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
         void a.tween({ alpha: 1 }, 0.35);
       }
       ctx.audio.play('lamp');
-      sparks.burst(PAL.warm, l.x, l.y + 61, 16, 260, 6, 200);
+      sparks.burst(EFFECT.kindle, l.x, l.y + 61);
     }
     for (const s of spikes) if (near(s.x, s.y + 14, BODY_W / 2 + 17, BODY_H / 2 + 12)) hurt(s.x);
     if (mode === 'play' && Math.abs(body.x - goal.x) < 40 && body.y > goal.y) win();
@@ -1731,7 +1710,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
         invuln = 1.6;
         leaps = 1;
         setMode('play');
-        sparks.burst(PAL.foxfire, safe.x, safe.y + 20, 18, 240, 8, 100);
+        sparks.burst('magic', safe.x, safe.y + 20, { color: FOXFIRE });
         ctx.audio.play('leap', { volume: 0.4 });
       }
     }
@@ -1744,24 +1723,23 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       fox.sx = 1 + 0.32 * k;
       fox.sy = 1 - 0.34 * k;
       ctx.audio.play('land', { volume: 0.35 + 0.4 * k });
-      sparks.burst(PAL.dim, body.x - 12, foot + 3, 4, 170 * k, 6, 100, 120, 180);
-      sparks.burst(PAL.dim, body.x + 12, foot + 3, 4, 170 * k, 6, 100, 0, 60);
+      sparks.burst('dust', body.x, foot + 3, { color: DUST, scale: 0.6 + 0.6 * k });
     }
     wasGrounded = onGround;
     if (!onGround) fallSpeed = body.vy;
     stepDust -= dt;
     if (onGround && Math.abs(body.vx) > 200 && stepDust <= 0) {
       stepDust = 0.16;
-      sparks.emit(PAL.dim, body.x - pose.face * 14, foot + 4, -body.vx * 0.12, 26, 0.35, 5);
+      sparks.burst(EFFECT.step, body.x - pose.face * 14, foot + 4);
     }
     emberTime -= dt;
     if (flame > 0 && emberTime <= 0) {
       emberTime = 0.12;
       const l = fox.lamp(pose);
-      sparks.emit(leaps ? PAL.warm : PAL.foxfire, l.x + ctx.random.range(-5, 5), l.y + 6, ctx.random.range(-12, 12), ctx.random.range(30, 70), 0.5, 3.5);
+      sparks.burst(EFFECT.ember, l.x, l.y + 6, leaps ? {} : { color: FOXFIRE });
     }
     if (mode === 'won' && modeTime > 0.4 && ctx.random.chance(dt * 5)) {
-      sparks.burst(ctx.random.pick([PAL.gold, PAL.foxfire, PAL.danger, PAL.firefly]), goal.x + ctx.random.range(-360, 360), goal.y + ctx.random.range(170, 330), 20, 260, 6, 160);
+      sparks.burst(EFFECT.firework, goal.x + ctx.random.range(-360, 360), goal.y + ctx.random.range(170, 330), { color: ctx.random.pick([PAL.gold, PAL.foxfire, PAL.danger, PAL.firefly]) });
     }
     for (const s of swayers) s.a.angle = Math.sin(t * 1.1 + s.phase) * 2.5;
   };
@@ -1839,7 +1817,6 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       Object.assign(pose, { x: body.x, foot: body.y - BODY_H / 2, vx: body.vx, vy: body.vy, grounded: onGround, flame, hurt: stun > 0 });
       fox.step(pose, dt);
       fox.setAlpha(mode === 'fallen' ? 0 : invuln > 0 && Math.floor(invuln * 16) % 2 ? 0.35 : 1);
-      sparks.step(dt);
       moveCamera(dt);
       showSigns(dt);
       drawHud(dt);
