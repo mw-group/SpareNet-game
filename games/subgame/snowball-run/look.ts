@@ -4,7 +4,7 @@ import type { Mood, Part, Stage3D } from '../../../engine/api/stage3d';
 
 export const W = 540;
 export const H = 960;
-export const PAL = { ink: '#1d2b4f', paper: '#ffffff', gold: '#ffd257', dim: '#c4d3ee', main: '#e4593f', side: '#33538c', bar: '#1d2b4fd9', small: '#56c8b4', wood: '#d39a5b', ice: '#7cc4f5' };
+export const PAL = { ink: '#1d2b4f', paper: '#ffffff', gold: '#ffd257', dim: '#c4d3ee', main: '#e4593f', mainInk: '#741d14', side: '#33538c', bar: '#1d2b4fd9', small: '#56c8b4', wood: '#d39a5b', ice: '#7cc4f5' };
 
 /** The slope drops this much per metre. Things on the ground are tipped by LEAN degrees. */
 export const DROP = 0.2;
@@ -135,9 +135,6 @@ export function makeModels(s: Stage3D): void {
   }
   s.model('ball', spots);
   s.model('ballShade', [{ kind: 'sphere', radius: 1.03, detail: 14, color: '#8fb0ea30' }], 'clear');
-  s.model('bit', [ball(0.2, [0, 0, 0], '#ffffff', { detail: 4 })]);
-  s.model('chip', [box([0.5, 0.12, 0.16], [0, 0, 0], C.wood)]);
-  s.model('shard', [box([0.3, 0.34, 0.16], [0, 0, 0], '#a8dcfd', { bevel: 0.04 })]);
   s.model('puff', [ball(0.5, [0, 0, 0], '#ffffff55', { detail: 6, bright: true })], 'clear');
 
   // Along the way and at the bottom.

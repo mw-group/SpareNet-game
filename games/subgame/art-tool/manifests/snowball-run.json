@@ -1,6 +1,210 @@
 {
   "style": "",
   "items": [
-    {"name":"cover","file":"cover.png","size":[1280,720],"prompt":"A huge white snowball rolling down a snowy slope towards the viewer's right, smashing through a wooden fence, planks flying; behind it a smaller snowball slips through a narrow stone gate with golden bells; pine trees with snow on both sides, a small village with red and blue roofs at the bottom of the slope where a snowman's head with a black top hat, carrot nose and red scarf waits on a post; clear blue morning sky, calm empty space in the upper left for a title. Soft rounded toy-like 3D shapes, clear bright light, no people, no text, no letters, no logo, no border. Original design.","transparent":false,"plain":true}
+    {
+      "name": "cover",
+      "file": "cover.png",
+      "size": [
+        1280,
+        720
+      ],
+      "prompt": "A huge white snowball rolling down a snowy slope towards the viewer's right, smashing through a wooden fence, planks flying; behind it a smaller snowball slips through a narrow stone gate with golden bells; pine trees with snow on both sides, a small village with red and blue roofs at the bottom of the slope where a snowman's head with a black top hat, carrot nose and red scarf waits on a post; clear blue morning sky, calm empty space in the upper left for a title. Soft rounded toy-like 3D shapes, clear bright light, no people, no text, no letters, no logo, no border. Original design.",
+      "transparent": false,
+      "plain": true
+    },
+    {
+      "name": "btn-main",
+      "file": "assets/img/btn-main.png",
+      "size": [
+        340,
+        76
+      ],
+      "plain": true,
+      "prompt": "A long low button plate of thick red knitted wool (#d64a3a) with clear neat stitches, slightly puffed, a rim of twisted cream wool cord around it, a thin soft cap of fresh snow along the upper edge. Hand-painted storybook game interface art, real material with fine brush texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+      "skin": [
+        34,
+        26,
+        34,
+        26
+      ]
+    },
+    {
+      "name": "btn-side",
+      "file": "assets/img/btn-side.png",
+      "size": [
+        340,
+        76
+      ],
+      "plain": true,
+      "prompt": "A long low button plate of clear blue ice (#3d72b8, deeper below), softly translucent with fine frost patterns near the edge, rounded bevelled rim with a bright line, a thin soft cap of fresh snow along the upper edge. Hand-painted storybook game interface art, real material with fine brush texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+      "skin": [
+        34,
+        26,
+        34,
+        26
+      ]
+    },
+    {
+      "name": "tile",
+      "file": "assets/img/tile.png",
+      "size": [
+        152,
+        164
+      ],
+      "plain": true,
+      "prompt": "A small upright plate of warm brown wooden boards, rounded corners, a rim of light wood, plain in the middle, a soft cap of fresh snow lying on the upper edge. Hand-painted storybook game interface art, real material with fine brush texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+      "skin": [
+        30,
+        34,
+        30,
+        30
+      ],
+      "density": 2
+    },
+    {
+      "name": "panel",
+      "file": "assets/img/panel.png",
+      "size": [
+        480,
+        480
+      ],
+      "plain": true,
+      "prompt": "A square panel of dark blue painted wooden boards (#22376b), very calm and plain in the middle, framed all round by a round light birch branch frame tied at the corners with red wool, a soft cap of fresh snow lying along the upper branch. Hand-painted storybook game interface art, real material with fine brush texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+      "skin": [
+        54,
+        58,
+        54,
+        54
+      ],
+      "density": 2
+    },
+    {
+      "name": "plaque",
+      "file": "assets/img/plaque.png",
+      "size": [
+        200,
+        64
+      ],
+      "plain": true,
+      "prompt": "A small long name plate of dark blue enamel (#1f3364), rounded corners, a thin rim of frosted silver, very calm and plain in the middle. Hand-painted storybook game interface art, real material with fine brush texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+      "skin": [
+        22,
+        20,
+        22,
+        20
+      ]
+    },
+    {
+      "name": "bar",
+      "file": "assets/img/bar.png",
+      "size": [
+        240,
+        24
+      ],
+      "plain": true,
+      "prompt": "A long thin horizontal frame for a gauge: a tube of dark blue glass in a thin frosted silver rim with a small round silver cap at each end, the inside of the tube plain and very dark (#101c3d). Hand-painted storybook game interface art, real material with fine brush texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+      "skin": [
+        16,
+        8,
+        16,
+        8
+      ]
+    },
+    {
+      "name": "star",
+      "file": "assets/img/star.png",
+      "size": [
+        56,
+        56
+      ],
+      "plain": true,
+      "prompt": "One gingerbread star cookie with five rounded points, golden icing sugar glaze on top, a thin white icing line along its edge. Hand-painted storybook game icon, rounded friendly shape, fine brush texture, clear at small size. Original design. Only this object on a transparent background, no text, no letters, no people, no scenery, no frame."
+    },
+    {
+      "name": "ic-snowman",
+      "file": "assets/img/ic-snowman.png",
+      "size": [
+        56,
+        56
+      ],
+      "plain": true,
+      "prompt": "One friendly round snowman head with coal eyes, a short carrot nose and a small dark blue hat. Hand-painted storybook game icon, rounded friendly shape, fine brush texture, clear at small size. Original design. Only this object on a transparent background, no text, no letters, no people, no scenery, no frame."
+    },
+    {
+      "name": "ic-bell",
+      "file": "assets/img/ic-bell.png",
+      "size": [
+        56,
+        56
+      ],
+      "plain": true,
+      "prompt": "One small round golden sleigh bell with a red ribbon bow. Hand-painted storybook game icon, rounded friendly shape, fine brush texture, clear at small size. Original design. Only this object on a transparent background, no text, no letters, no people, no scenery, no frame."
+    },
+    {
+      "name": "ic-gate",
+      "file": "assets/img/ic-gate.png",
+      "size": [
+        56,
+        56
+      ],
+      "plain": true,
+      "prompt": "One narrow gate of two short stone posts with a small green lantern above the gap. Hand-painted storybook game icon, rounded friendly shape, fine brush texture, clear at small size. Original design. Only this object on a transparent background, no text, no letters, no people, no scenery, no frame."
+    },
+    {
+      "name": "ic-fence",
+      "file": "assets/img/ic-fence.png",
+      "size": [
+        56,
+        56
+      ],
+      "plain": true,
+      "prompt": "One short piece of wooden picket fence with three pickets, snow on the tips. Hand-painted storybook game icon, rounded friendly shape, fine brush texture, clear at small size. Original design. Only this object on a transparent background, no text, no letters, no people, no scenery, no frame."
+    },
+    {
+      "name": "ic-ice",
+      "file": "assets/img/ic-ice.png",
+      "size": [
+        56,
+        56
+      ],
+      "plain": true,
+      "prompt": "One chunky block of light blue ice with a crack and a bright edge. Hand-painted storybook game icon, rounded friendly shape, fine brush texture, clear at small size. Original design. Only this object on a transparent background, no text, no letters, no people, no scenery, no frame."
+    },
+    {
+      "name": "map-bg",
+      "file": "assets/img/map-bg.png",
+      "size": [
+        540,
+        960
+      ],
+      "transparent": false,
+      "plain": true,
+      "density": 2,
+      "prompt": "A wide snowy hillside in a portrait picture: at the top a pale blue morning sky with soft far mountains, below it smooth snow slopes with gentle blue shadows, small snowy pine trees only near the left and right edges, at the very bottom a few tiny village roofs with warm windows. Hand-painted storybook game background, soft brushwork, calm and low in contrast so that buttons on top stay readable. Original design. No text, no letters, no people, no animals, no logo."
+    },
+    {
+      "name": "w-flake",
+      "file": "assets/img/w-flake.png",
+      "size": [
+        64,
+        64
+      ],
+      "plain": true,
+      "prompt": "Pure white on a transparent background. One simple snow crystal with six short thick arms, soft and rounded. Original design. Only this shape, no text, no letters, no people, no animals, no other objects.",
+      "white": true,
+      "density": 1
+    },
+    {
+      "name": "w-powder",
+      "file": "assets/img/w-powder.png",
+      "size": [
+        160,
+        160
+      ],
+      "plain": true,
+      "prompt": "Pure white on a transparent background. One burst of powder snow seen from the side: a loose round cloud of fine snow with small clumps and grains flying outwards, soft uneven edge, soft grey shading inside. Original design. Only this shape, no text, no letters, no people, no animals, no other objects.",
+      "white": true,
+      "density": 1
+    }
   ]
 }

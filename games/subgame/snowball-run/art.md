@@ -8,3 +8,14 @@ Only the cover for the site is still to be drawn. It does not go into the game.
 | cover.png | 1280×720 | no | A huge white snowball rolling down a snowy slope towards the viewer's right, smashing through a wooden fence, planks flying; behind it a smaller snowball slips through a narrow stone gate with golden bells; pine trees with snow on both sides, a small village with red and blue roofs at the bottom of the slope where a snowman's head with a black top hat, carrot nose and red scarf waits on a post; clear blue morning sky, calm empty space in the upper left for a title. Soft rounded toy-like 3D shapes, clear bright light, no people, no text, no letters, no logo, no border. Original design. |
 
 Card colours: `#3f8fe6` (morning sky) and `#e4593f` (village red).
+
+## 打磨：整个游戏的样子
+
+- 晴天的雪坡和山村。颜色：雪白、冰蓝、毛线红、铃铛金。
+- 字：标题和大数字用 Cherry Bomb One（中文标题站酷快乐体，日文标题 Mochiy Pop One，因为 Cherry Bomb One 没有汉字），按钮和说明用霞鹜文楷。文字改了以后运行 `node tools/fonts.mjs games/subgame/snowball-run`。
+- 按钮是毛线织的（红）和冰做的（蓝），成绩板和小牌是积着雪的木板，数字前面有雪人、铃铛、门、栅栏、冰面的小图标。
+- 特效：撞碎栅栏飞出木屑和雪粉，穿过石门铃铛撒金光，长大时一圈雪粉，热气处冒白气，滚进大门时撒彩点，标题和选关下着小雪。原来的镜头震动去掉了。
+- 不震动画面，不快速闪烁，每个特效都短。
+- 样子写在 `skin.ts`，特效在 `effects.ts`，按钮和面板在 `panel.ts`。
+
+图片（提示词在 `../art-tool/manifests/snowball-run.json`）：`btn-main`、`btn-side`、`tile`、`panel`、`plaque`、`bar`、`star`、`ic-snowman`、`ic-bell`、`ic-gate`、`ic-fence`、`ic-ice`、`map-bg`、`w-flake`、`w-powder`。`w-splash`、`w-foam`、`w-glint`、`w-drop` 与《潮光》相同，是白色特效图，颜色由游戏上。

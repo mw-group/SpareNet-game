@@ -1,0 +1,83 @@
+{
+  "en": {
+    "goal": "Roll the snowball down the slope and bring it to the snowman in just the size he wants.",
+    "steps": [
+      "The ball rolls by itself. Steer it left and right.",
+      "Fluffy snow makes it grow, warm stones make it shrink.",
+      "A big ball smashes crates, fences and ice walls for points; only a small one fits through the stone gates, where bells hang. Bumping into something too strong makes the ball smaller, and a bump at the smallest size breaks it.",
+      "At the finish a body of the right size gives extra points. Your points decide the stars on each of the twelve slopes."
+    ],
+    "controls": [
+      {
+        "input": "Drag left and right",
+        "does": "Steer"
+      },
+      {
+        "input": "← → or A D",
+        "does": "Steer"
+      },
+      {
+        "input": "Esc or P, or the pause button",
+        "does": "Pause"
+      }
+    ],
+    "tips": [
+      "The bar on top shows the size of the ball; the gold frame is the size that the snowman wants.",
+      "Green flags mean that you can smash it now, red flags mean that you cannot."
+    ]
+  },
+  "ja": {
+    "goal": "雪だまを坂の下までころがし、雪だるまがほしがる大きさにしてとどけます。",
+    "steps": [
+      "雪だまは自動でころがります。左右に動かします。",
+      "ふかふかの雪で大きくなり、あたたかい石で小さくなります。",
+      "大きければ木箱、さく、氷のかべをこわして得点になります。鈴のある石の門は、小さくないと通れません。こわせない物にぶつかると小さくなり、いちばん小さいときにぶつかるとくだけます。",
+      "ゴールで大きさがぴったりだと得点がふえます。12の坂それぞれで、得点によって星が決まります。"
+    ],
+    "controls": [
+      {
+        "input": "左右にドラッグ",
+        "does": "動かす"
+      },
+      {
+        "input": "← → または A D",
+        "does": "動かす"
+      },
+      {
+        "input": "Esc、P、または一時停止ボタン",
+        "does": "一時停止"
+      }
+    ],
+    "tips": [
+      "上の目もりが今の大きさ、金のわくが雪だるまのほしい大きさです。",
+      "緑の旗は今こわせるしるし、赤い旗はこわせないしるしです。"
+    ]
+  },
+  "zh": {
+    "goal": "把雪球滚下山坡，以雪人想要的大小送到它面前。",
+    "steps": [
+      "雪球会自己往下滚，你来控制左右。",
+      "滚过松软的雪会变大，滚过暖石会变小。",
+      "够大就能撞碎木箱、栅栏和冰墙得分；有铃铛的石门只有小雪球能钻过去。撞上撞不动的东西会变小，最小的时候再撞就碎了。",
+      "到终点时大小正合适有额外的分。一共十二条雪坡，每条按得分给星星。"
+    ],
+    "controls": [
+      {
+        "input": "左右拖动",
+        "does": "控制方向"
+      },
+      {
+        "input": "← → 或 A D",
+        "does": "控制方向"
+      },
+      {
+        "input": "Esc、P，或暂停按钮",
+        "does": "暂停"
+      }
+    ],
+    "tips": [
+      "上面的条是雪球现在的大小，金框是雪人想要的大小。",
+      "绿旗表示现在能撞碎，红旗表示撞不动。"
+    ]
+  }
+}

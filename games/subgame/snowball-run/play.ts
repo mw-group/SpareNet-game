@@ -1,9 +1,11 @@
 // One slope on the screen: the rules run in rules.ts, this file shows them and passes on the finger.
 import type { Actor, Color, Ctx } from '../../../engine/api/core';
+import type { Effect, Fx, Tune } from '../../../engine/api/fx';
 import { stage3d, type Stage3D, type Thing } from '../../../engine/api/stage3d';
+import { CHEER, ICE, PLOUGH, STAR, STEAM, WOOD, powder, ring } from './effects';
 import { PLANS, build, marks, starsFor } from './levels';
 import { DROP, H, LEAN, LIGHT, MOODS, PAL, TILE, W, groundY, makeModels } from './look';
-import { Panel } from './panel';
+import { Panel, dress } from './panel';
 import { BIGGEST, NEED, Roll, SLIM, SMALLEST, type Bell, type Block, type Sign, type Slope } from './rules';
 import { TEXT, langOf, type Words } from './text';
 
@@ -26,14 +28,14 @@ class Shelf {
 }
 
 interface Held { model: string; thing: Thing; z: number; block?: Block; bell?: Bell; lamp?: boolean }
-interface Bit { model: string; thing: Thing; x: number; y: number; z: number; vx: number; vy: number; vz: number; life: number; grow: number }
+interface Puff { thing: Thing; y: number; life: number; long: number }
 
 /** Slope, ball and everything beside them. Also used behind the title. */
 export class Hill {
   readonly stage: Stage3D;
   private shelf: Shelf;
   private held: Held[] = [];
-  private bits: Bit[] = [];
+  private puffs: Puff[] = [];
   private ball: Thing;
   private shade: Thing;
   private shadow: Thing;
@@ -49,7 +51,7 @@ export class Hill {
   private snowman: Thing[] = [];
   private ended = 0;
 
-  constructor(private ctx: Ctx, mood: number, private slope: Slope) {
+  constructor(private ctx: Ctx, mood: number, private slope: Slope, private fire: Fx) {
     this.stage = stage3d(ctx, { ...MOODS[mood], light: LIGHT });
     makeModels(this.stage);
     this.shelf = new Shelf(this.stage);
@@ -104,7 +106,7 @@ export class Hill {
       this.nextTrack += 0.75;
       thing.x = g.x - (g.vx / Math.max(8, moving)) * (z - at); thing.z = at; thing.y = groundY(at); thing.rx = LEAN; thing.scale(r * 1.05, 1, 1);
       this.held.push({ model: 'track', thing, z: at });
-      if (g.on === 'powder') this.burst('bit', 2, g.x, y - r * 0.7, z, moving * 0.6, 0.6);
+      if (g.on === 'powder') this.show(PLOUGH, g.x, y - r * 0.7, z, { scale: 0.7 + r * 0.4 });
     }
     const slim = g.r <= g.slim;
     this.held = this.held.filter((h) => {
@@ -124,16 +126,13 @@ export class Hill {
       this.steam = 0.09;
       const p = this.slope.patches.find((q) => q.warm && q.z1 > z + 2 && q.z0 < z + 40);
       if (p) { const at = Math.max(p.z0, z) + random.next() * Math.min(25, p.z1 - Math.max(p.z0, z)); this.puff(p.x + random.range(-2.3, 2.3), at); }
-      if (g.on === 'warm' && !hidden) this.puff(g.x + random.range(-r, r), z);
+      if (g.on === 'warm' && !hidden) this.show(STEAM, g.x, y, z);
     }
-    this.bits = this.bits.filter((b) => {
-      b.life -= dt;
-      if (!b.grow) { b.vy -= 17 * dt; b.thing.rx += 380 * dt; b.thing.rz += 200 * dt; }
-      b.x += b.vx * dt; b.y += b.vy * dt; b.z += b.vz * dt;
-      b.thing.x = b.x; b.thing.y = b.y; b.thing.z = b.z;
-      if (b.grow) b.thing.scale(Math.sin(Math.min(1, b.life / b.grow) * Math.PI) * 1.1 + 0.02);
+    this.puffs = this.puffs.filter((b) => {
+      b.life -= dt; b.y += 1.7 * dt; b.thing.y = b.y;
+      b.thing.scale(Math.sin(Math.min(1, b.life / b.long) * Math.PI) * 1.1 + 0.02);
       if (b.life > 0) return true;
-      this.shelf.put(b.model, b.thing);
+      this.shelf.put('puff', b.thing);
       return false;
     });
     this.camX += (g.x * 0.72 - this.camX) * Math.min(1, dt * 6);
@@ -145,21 +144,18 @@ export class Hill {
   }
 
   private puff(x: number, z: number): void {
-    const thing = this.shelf.take('puff'), life = 1.1;
-    thing.scale(0.02);
-    this.bits.push({ model: 'puff', thing, x, y: groundY(z) + 0.3, z, vx: 0, vy: 1.7, vz: 0, life, grow: life });
+    const thing = this.shelf.take('puff'), y = groundY(z) + 0.3;
+    thing.scale(0.02); thing.x = x; thing.y = y; thing.z = z;
+    this.puffs.push({ thing, y, life: 1.1, long: 1.1 });
   }
-  burst(model: string, n: number, x: number, y: number, z: number, vz: number, wide = 1): void {
-    const { random: q } = this.ctx;
-    for (let i = 0; i < n; i++) {
-      const b: Bit = { model, thing: this.shelf.take(model), x: x + q.range(-0.6, 0.6) * wide, y, z, vx: q.range(-6, 6) * wide, vy: q.range(2, 8) * Math.max(0.5, wide), vz: vz + q.range(-4, 5) * wide, life: q.range(0.4, 0.9), grow: 0 };
-      b.thing.scale(q.range(0.5, 1.4));
-      this.bits.push(b);
-    }
+  /** Play an effect where a point of the slope is seen. */
+  show(effect: Effect, x: number, y: number, z: number, tune?: Tune): void {
+    const p = this.stage.toScreen(x, y, z);
+    if (p) this.fire.burst(effect, p.x, p.y, tune);
   }
-  break(b: Block, vz: number): void {
-    const model = b.kind === 'ice' ? 'shard' : b.kind === 'rock' ? 'bit' : 'chip', n = b.kind === 'crate' || b.kind === 'rock' ? 8 : 20;
-    for (let i = 0; i < n; i++) this.burst(model, 1, b.x + (n > 8 ? (i / n - 0.5) * 2 * b.hw : 0), groundY(b.z) + 0.8, b.z, vz * 0.8);
+  break(b: Block): void {
+    const effect = b.kind === 'ice' ? ICE : b.kind === 'rock' ? powder(0.7) : WOOD, wide = b.kind === 'fence' || b.kind === 'ice';
+    for (const d of wide ? [-0.6, 0, 0.6] : [0]) this.show(effect, b.x + d * b.hw, groundY(b.z) + 0.8, b.z, { scale: wide ? 0.8 : 1 });
   }
 
   /** The ball has come to rest and becomes the body: head and arms arrive. Returns true once, when the head lands. */
@@ -183,50 +179,43 @@ const along = (r: number): number => BAR.x - BAR.w / 2 + ((r - SMALLEST) / (BIGG
 
 /** Points, the size of the ball between small and big, and what the snowman asks for. */
 class Hud {
-  private all: Actor[] = [];
+  private panel: Panel;
+  private all: Actor[];
   private score: Actor;
   private dot: Actor;
-  private stars: Actor[][] = [];
+  private stars: Actor[] = [];
   private shown = '';
   private note: Actor;
   private plate: Actor;
   private left = 0;
   private lit = 0;
-  constructor(private ctx: Ctx, private level: number, body: [number, number]) {
-    const rect = (x: number, y: number, width: number, height: number, color: Color, layer = 40, radius = 8): Actor => { const a = ctx.world.spawn({ x, y, shape: { kind: 'rect', width, height, color, radius }, layer }); this.all.push(a); return a; };
-    const disc = (x: number, y: number, radius: number, color: Color, layer = 43): Actor => { const a = ctx.world.spawn({ x, y, shape: { kind: 'circle', radius, color }, layer }); this.all.push(a); return a; };
-    rect(-52, H / 2 - 52, 392, 72, PAL.bar, 40, 20);
-    this.score = ctx.world.spawn({ x: -160, y: H / 2 - 52, text: { text: '0', size: 40, color: PAL.paper }, layer: 44 });
-    this.all.push(this.score);
-    marks(level).forEach((m, i) => {
-      const x = 0 + i * 100, y = H / 2 - 40;
-      for (const angle of [0, 45]) rect(x, y, 20, 20, '#5a6a92', 41, 3).angle = angle;
-      this.stars.push([0, 45].map((angle) => { const a = rect(x, y, 20, 20, PAL.gold, 42, 3); a.angle = angle; a.visible = false; return a; }));
-      const t = ctx.world.spawn({ x, y: H / 2 - 70, text: { text: String(m), size: 18, color: PAL.dim }, layer: 44 });
-      this.all.push(t);
-    });
+  constructor(ctx: Ctx, private level: number, body: [number, number], private fire: Fx) {
+    const b = (this.panel = new Panel(ctx, 40, 0)), top = H / 2 - 52;
+    this.all = b.all;
+    b.board(-46, top, 414, 76, 'plaque');
+    this.score = b.title(-170, top, '0', 42, { font: 'number' });
+    marks(level).forEach((m, i) => { this.stars.push(b.star(-24 + i * 88, top + 10, 16, false)); b.text(-24 + i * 88, top - 21, String(m), 18, PAL.dim); });
     // The gauge: up to here a gate lets the ball through, from there on fences and ice break.
-    rect(0, BAR.y - 4, 480, 62, PAL.bar, 40, 20);
-    const zone = (a: number, b: number, color: Color): void => { rect((along(a) + along(b)) / 2, BAR.y, along(b) - along(a) - 3, BAR.h, color, 41, 5); };
+    b.board(0, BAR.y - 5, 500, 70, 'plaque');
+    b.board(0, BAR.y, BAR.w + 30, BAR.h + 12, 'frame', 1);
+    const zone = (from: number, to: number, color: Color): void => { b.plate((along(from) + along(to)) / 2, BAR.y, along(to) - along(from) - 3, BAR.h - 6, color, 4, 2); };
     zone(SMALLEST, SLIM, PAL.small); zone(SLIM, NEED.fence, '#8b98bb'); zone(NEED.fence, NEED.ice, PAL.wood); zone(NEED.ice, BIGGEST, PAL.ice);
-    // Small pictures under the zones: gate, fence, ice.
-    const g = along((SMALLEST + SLIM) / 2), f = along((NEED.fence + NEED.ice) / 2), c = along((NEED.ice + BIGGEST) / 2), y = BAR.y - 22;
-    for (const d of [-9, 9]) rect(g + d, y, 7, 14, PAL.dim, 42, 2);
-    for (const d of [-10, 0, 10]) rect(f + d, y, 4, 14, PAL.wood, 42, 1);
-    rect(f, y, 28, 4, PAL.wood, 42, 1); rect(c - 6, y, 10, 14, PAL.ice, 42, 2); rect(c + 6, y, 10, 14, '#a8dcfd', 42, 2);
-    // What the snowman asks for: a gold bracket with a small head on it.
+    // What a ball of this size can do.
+    ([['ic-gate', SMALLEST, SLIM], ['ic-fence', NEED.fence, NEED.ice], ['ic-ice', NEED.ice, BIGGEST]] as [string, number, number][]).forEach(([name, from, to]) => b.picture((along(from) + along(to)) / 2, BAR.y - 24, name, 30, 4));
+    // What the snowman asks for: a gold bracket with his head on it.
     const from = along(body[0]), to = along(body[1]), mid = (from + to) / 2;
-    rect(mid, BAR.y + 15, to - from, 5, PAL.gold, 43, 2); for (const x of [from + 2, to - 2]) rect(x, BAR.y + 9, 5, 14, PAL.gold, 43, 2);
-    disc(mid, BAR.y + 24, 11, '#ffffff', 45); rect(mid, BAR.y + 35, 16, 7, '#2c3048', 46, 1); disc(mid - 4, BAR.y + 26, 2, '#2c3048', 47); disc(mid + 4, BAR.y + 26, 2, '#2c3048', 47); disc(mid, BAR.y + 22, 2.5, '#ff8a3c', 47);
-    this.dot = disc(0, BAR.y, 13, '#ffffff', 45);
-    this.plate = rect(0, H / 2 - 212, 500, 54, PAL.bar, 40, 18);
-    this.note = ctx.world.spawn({ x: 0, y: H / 2 - 212, text: { text: ' ', size: 25, color: PAL.gold }, layer: 44 });
+    b.plate(mid, BAR.y + 14, to - from, 5, PAL.gold, 2, 3); for (const x of [from + 2, to - 2]) b.plate(x, BAR.y + 7, 5, 15, PAL.gold, 2, 3);
+    b.picture(mid, BAR.y + 30, 'ic-snowman', 42, 6);
+    this.dot = b.dot(0, BAR.y, 13, '#ffffff', 5);
+    this.plate = b.board(0, H / 2 - 212, 510, 56, 'plaque');
+    this.note = b.text(0, H / 2 - 211, ' ', 25, PAL.gold);
     this.say('', 0);
   }
   say(text: string, seconds = 2.3): void {
     this.left = seconds;
-    this.plate.visible = this.note.visible = seconds > 0;
-    if (seconds > 0) this.note.setText(text);
+    this.plate.visible = seconds > 0;
+    this.note = this.panel.swap(this.note, 0, H / 2 - 211, text || ' ', 25, PAL.gold, 464);
+    this.note.visible = seconds > 0;
   }
   /** True when a star has just been reached. */
   update(dt: number, g: Roll): boolean {
@@ -239,7 +228,7 @@ class Hud {
     const n = marks(this.level).filter((m) => g.points >= m).length;
     if (n <= this.lit) return false;
     this.lit = n;
-    this.stars.forEach((pair, i) => { if (i < n) for (const a of pair) a.visible = true; });
+    this.stars.forEach((a, i) => { if (i >= n || a.alpha === 1) return; a.alpha = 1; a.scaleX = a.scaleY = 1.6; void a.tween({ scaleX: 1, scaleY: 1 }, 0.25, 'out'); this.fire.burst(STAR, a.x, a.y, { layer: 48, scale: 0.8 }); });
     return true;
   }
   show(on: boolean): void { for (const a of this.all) a.visible = on; if (!on) this.say('', 0); }
@@ -249,6 +238,7 @@ class Hud {
 
 export class Play {
   private roll: Roll;
+  private fire: Fx;
   private hill: Hill;
   private hud: Hud;
   private words: Words;
@@ -268,11 +258,12 @@ export class Play {
     this.words = TEXT[langOf(ctx)];
     const slope = build(level);
     this.roll = new Roll(slope);
-    this.hill = new Hill(ctx, Math.floor(level / 3), slope);
-    this.hud = new Hud(ctx, level, slope.body);
+    const fire = (this.fire = dress(ctx));
+    this.hill = new Hill(ctx, Math.floor(level / 3), slope, fire);
+    this.hud = new Hud(ctx, level, slope.body, fire);
     this.pauseKey = new Panel(ctx, 38, 0);
-    this.pauseKey.button(W / 2 - 46, H / 2 - 52, 76, 72, PAL.bar, () => this.pause());
-    for (const d of [-9, 9]) this.pauseKey.plate(W / 2 - 46 + d, H / 2 - 52, 8, 28, PAL.paper, 3, 5);
+    this.pauseKey.button(W / 2 - 50, H / 2 - 52, 76, 76, 'plaque', () => this.pause());
+    for (const d of [-9, 9]) this.pauseKey.plate(W / 2 - 50 + d, H / 2 - 52, 8, 28, '#e6f0ff', 3, 5);
     ctx.audio.music('slope', { volume: 0.45 });
     ctx.platform.event('level_start', { level: level + 1 });
     const size = slope.body[1] < 1 ? 0 : slope.body[1] < 1.6 ? 1 : 2, w = this.words;
@@ -320,17 +311,16 @@ export class Play {
       this.chain = this.time - this.chainAt < 0.8 ? Math.min(5, this.chain + 1) : 0;
       this.chainAt = this.time;
       audio.play(s.bell.gold ? 'gold' : 'bell' + (this.chain + 1), { volume: 0.6 });
+      this.hill.show(ring(s.bell.gold), s.bell.x, groundY(s.bell.z) + 0.8, s.bell.z);
       this.float(s.points, s.bell.x, s.bell.z, s.bell.gold);
     } else if (s.what === 'break') {
       audio.play(s.block.kind === 'ice' ? 'ice' : 'wood', { volume: s.block.kind === 'crate' ? 0.6 : 0.9 });
-      this.hill.break(s.block, g.speed);
-      this.hill.stage.view.shake(s.block.kind === 'crate' ? 0.03 : 0.09, 0.2);
+      this.hill.break(s.block);
       this.float(s.points, g.x, s.block.z, s.points >= 50);
     } else if (s.what === 'dent' || s.what === 'burst') {
       audio.play(s.what === 'dent' ? 'dent' : 'burst', { volume: 0.9 });
-      this.hill.stage.view.shake(0.1, 0.25);
-      this.hill.burst('bit', s.what === 'dent' ? 14 : 34, g.x, groundY(g.z) + g.r, g.z, 6);
-      if (s.block.kind !== 'wall') this.hill.break(s.block, 5);
+      this.hill.show(powder(s.what === 'dent' ? 1 : 1.6), g.x, groundY(g.z) + g.r, g.z);
+      if (s.block.kind !== 'wall') this.hill.break(s.block);
       this.after = 0;
     } else audio.play('arrive', { volume: 0.8 });
   }
@@ -338,7 +328,7 @@ export class Play {
   private float(points: number, x: number, z: number, big: boolean): void {
     const at = this.hill.stage.toScreen(x, groundY(z) + 1.6, Math.max(z, this.roll.z - 2));
     if (!at) return;
-    const a = this.ctx.world.spawn({ x: at.x, y: at.y + 20, text: { text: '+' + points, size: big ? 40 : 26, color: big ? PAL.gold : PAL.paper }, layer: 35 });
+    const a = this.ctx.world.spawn({ x: at.x, y: at.y + 20, text: { text: '+' + points, size: big ? 44 : 29, font: 'number', color: big ? PAL.gold : PAL.paper, outline: { color: PAL.ink, width: 4 } }, layer: 35 });
     void a.tween({ y: a.y + 90, alpha: 0 }, big ? 1 : 0.7).then(() => a.kill());
   }
 
@@ -353,7 +343,7 @@ export class Play {
     }
     if (this.hill.dress(dt, g.x, g.z, g.r, g.fits)) {
       this.ctx.audio.play(g.fits ? 'win' : 'odd', { volume: 0.9 });
-      this.hill.burst(g.fits ? 'chip' : 'bit', 18, g.x, groundY(g.z) + g.r * 2, g.z, 0);
+      this.hill.show(g.fits ? CHEER : powder(0.8), g.x, groundY(g.z) + g.r * 2, g.z);
       this.hud.say(g.fits ? this.words.fits : g.r < g.slope.body[0] ? this.words.tooSmall : this.words.tooBig, 9);
     }
     this.after += dt;
@@ -365,11 +355,12 @@ export class Play {
     if (this.menu || this.roll.state !== 'roll') return;
     const w = this.words, m = (this.menu = new Panel(this.ctx));
     this.tap();
-    m.plate(0, 0, W * 3, H * 2, '#1d2b4fb0', 0);
-    m.text(0, 170, w.pause, 48);
-    m.button(0, 60, 320, 74, PAL.main, () => { this.tap(); m.close(); this.menu = null; this.from = null; }, w.resume, 30);
-    m.button(0, -34, 320, 68, PAL.side, () => { this.tap(); this.ctx.goto('play', this.level); }, w.retry);
-    m.button(0, -122, 320, 68, PAL.side, () => { this.tap(); this.ctx.goto('map'); }, w.home);
+    m.plate(0, 0, W * 3, H * 2, '#101a38b0', 0);
+    m.board(0, 52, 470, 440);
+    m.title(0, 196, w.pause, 50);
+    m.button(0, 100, 350, 80, 'main', () => { this.tap(); m.close(); this.menu = null; this.from = null; }, w.resume, 30);
+    m.button(0, 10, 350, 74, 'side', () => { this.tap(); this.ctx.goto('play', this.level); }, w.retry);
+    m.button(0, -76, 350, 74, 'side', () => { this.tap(); this.ctx.goto('map'); }, w.home);
   }
   private tap(): void { this.ctx.audio.play('tap', { volume: 0.7 }); }
 
@@ -378,15 +369,16 @@ export class Play {
     if (this.revived || !ctx.platform.ads.rewardReady) { this.shownResult = true; void this.result(false); return; }
     this.revived = true;
     const m = (this.menu = new Panel(ctx));
-    m.plate(0, 0, W * 3, H * 2, '#1d2b4fb0', 0);
-    m.text(0, 120, w.reviveTitle, 42);
-    m.button(0, 10, 360, 74, PAL.main, async () => {
+    m.plate(0, 0, W * 3, H * 2, '#101a38b0', 0);
+    m.board(0, 30, 490, 380);
+    m.title(0, 142, w.reviveTitle, 42);
+    m.button(0, 40, 380, 80, 'main', async () => {
       m.open = false;
       const seen = await ctx.platform.ads.reward();
       m.close(); this.menu = null; this.after = 0;
       if (seen) { this.roll.revive(); this.want = this.roll.x; } else { this.shownResult = true; void this.result(false); }
     }, w.revive);
-    m.button(0, -84, 360, 68, PAL.side, () => { this.tap(); m.close(); this.menu = null; this.shownResult = true; void this.result(false); }, w.giveUp);
+    m.button(0, -54, 380, 74, 'side', () => { this.tap(); m.close(); this.menu = null; this.shownResult = true; void this.result(false); }, w.giveUp);
   }
 
   private async result(done: boolean): Promise<void> {
@@ -403,16 +395,19 @@ export class Play {
     this.pauseKey.open = false;
     await ctx.platform.ads.break();
     const m = (this.menu = new Panel(ctx, 50, 0.35)), last = level + 1 >= PLANS.length, y = -165;
-    m.plate(0, y - 47, 470, 516, PAL.bar, 30);
+    m.board(0, y - 32, 500, 548);
     const title = !done ? w.burst : last && stars ? w.end : g.fits ? w.fits : g.r < g.slope.body[0] ? w.tooSmall : w.tooBig;
-    m.text(0, y + 165, title, 31, done ? PAL.gold : PAL.dim);
-    if (done) for (let i = 0; i < 3; i++) m.star(-90 + i * 90, y + 98, i === 1 ? 32 : 26, i < stars);
-    m.text(0, y + (done ? 25 : 80), String(g.points), 62);
+    m.title(0, y + 160, title, 36);
+    if (done) for (let i = 0; i < 3; i++) {
+      const x = -90 + i * 90, a = m.star(x, y + 92, i === 1 ? 32 : 26, false);
+      if (i < stars) ctx.time.after(0.3 + i * 0.28, () => { if (!a.alive) return; a.alpha = 1; a.scaleX = a.scaleY = 1.7; void a.tween({ scaleX: 1, scaleY: 1 }, 0.25, 'out'); this.fire.burst(STAR, x, y + 92, { layer: 58 }); });
+    }
+    m.title(0, y + (done ? 25 : 80), String(g.points), 62, { font: 'number', gradient: ['#ffffff', '#ffe08a'] });
     m.text(0, y + (done ? -23 : 32), done && g.points > before ? w.newBest : `${w.best} ${before}`, 21, done && g.points > before ? PAL.gold : PAL.dim);
-    m.text(0, y - 56, `${w.bells} ${g.bells}    ${w.broken} ${g.broken}`, 22, PAL.paper);
+    m.picture(-92, y - 58, 'ic-bell', 34); m.text(-66, y - 58, `${w.bells} ${g.bells}`, 22, PAL.paper, 'left'); m.picture(28, y - 58, 'ic-fence', 34); m.text(54, y - 58, `${w.broken} ${g.broken}`, 22, PAL.paper, 'left');
     const next = done && !last;
-    if (next) m.button(0, y - 118, 340, 70, PAL.main, () => { this.tap(); ctx.goto('play', level + 1); }, w.next, 30);
-    m.button(0, next ? y - 196 : y - 130, 340, next ? 64 : 74, next ? PAL.side : PAL.main, () => { this.tap(); ctx.goto('play', level); }, w.retry, next ? 26 : 30);
-    m.button(0, next ? y - 270 : y - 220, 340, 66, PAL.side, () => { this.tap(); ctx.goto('map'); }, w.home);
+    if (next) m.button(0, y - 122, 350, 78, 'main', () => { this.tap(); ctx.goto('play', level + 1); }, w.next, 30);
+    m.button(next ? -90 : 0, next ? y - 212 : y - 130, next ? 172 : 350, next ? 72 : 78, next ? 'side' : 'main', () => { this.tap(); ctx.goto('play', level); }, w.retry, next ? 23 : 30);
+    m.button(next ? 90 : 0, next ? y - 212 : y - 218, next ? 172 : 350, 72, 'side', () => { this.tap(); ctx.goto('map'); }, w.home, next ? 23 : 28);
   }
 }
