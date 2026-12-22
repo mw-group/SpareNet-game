@@ -8,7 +8,7 @@ import { api, errorText, useApi } from '../api';
 import { day } from '../data';
 import { useT } from '../i18n';
 import { Link } from '../router';
-import { Button, Card, Empty, IconButton, Modal, PageHead, Pager, Pill, Table, cx, inputClass, toast, usePaged } from '../ui';
+import { Button, Card, Empty, IconButton, Modal, PageHead, Pager, Pill, Place, Table, cx, inputClass, toast, usePaged } from '../ui';
 
 const tabClass = (on: boolean) => cx('rounded-full px-3 py-1 text-[13px] font-medium', on ? 'bg-pri text-pri-ink' : 'text-dim hover:text-ink');
 
@@ -43,7 +43,7 @@ export function RankCard({ gameId, turn }: { gameId: string; turn: number }) {
         <ol className="p-2">
           {rows.slice(0, 10).map((x, i) => (
             <li key={x.name + i} className={cx('flex items-center gap-3 rounded-xl px-2 py-1.5', x.me && 'bg-pri-s')}>
-              <span className={cx('num w-5 text-center font-semibold', i < 3 ? 'text-pri' : 'text-mute')}>{i + 1}</span>
+              <Place n={i + 1} size={24} />
               <span className="flex-1 truncate">{x.name}{x.me && <span className="ml-1.5 text-[13px] text-dim">{t('(you)', '（あなた）', '（你）')}</span>}</span>
               <span className="num text-dim">{x.score.toLocaleString()}</span>
             </li>

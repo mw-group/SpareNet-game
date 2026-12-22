@@ -13,7 +13,7 @@ import { Link, navigate } from '../router';
 import { HomeShelves } from './discover';
 import { ManualCard, ManualDialog } from './manual';
 import { Comments, RankCard } from './social';
-import { Button, Card, Cover, coverUrl, Empty, IconButton, Modal, Pill, Select, cx, toast } from '../ui';
+import { Button, Card, Cover, coverUrl, Empty, IconButton, Modal, Pill, Place, Select, cx, toast } from '../ui';
 
 export function GameCard({ game, rank }: { game: Game; rank?: number }) {
   const t = useT();
@@ -400,7 +400,7 @@ export function RankPage() {
             <Card className="divide-y divide-line/60">
               {games.map((x, i) => (
                 <Link key={x.id} to={'/g/' + x.id} className="flex items-center gap-3 p-3 transition hover:bg-soft sm:gap-4 sm:p-4">
-                  <span className={cx('num w-7 text-center text-lg font-semibold', i < 3 ? 'text-pri' : 'text-mute')}>{i + 1}</span>
+                  <Place n={i + 1} size={32} className="text-lg" />
                   <Cover id={x.id} colors={x.cover} title="" className="h-14 w-20 shrink-0 rounded-xl" />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-medium">{x.title}</span>

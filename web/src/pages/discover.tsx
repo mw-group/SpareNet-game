@@ -7,7 +7,7 @@ import { errorText, useApi } from '../api';
 import { CATEGORIES, categoryName, day, type Category, type Game } from '../data';
 import { compact, useT, type T } from '../i18n';
 import { Link } from '../router';
-import { Button, Cover, DragRow, Empty, Select, cx, inputClass } from '../ui';
+import { Button, Cover, DragRow, Place, Empty, Select, cx, inputClass } from '../ui';
 import { GameCard } from './player';
 
 type GameList = { games: Game[] };
@@ -38,7 +38,7 @@ function TopList({ games }: { games: Game[] }) {
       {games.map((g, i) => (
         <li key={g.id}>
           <Link to={'/g/' + g.id} className="group flex items-center gap-3 rounded-2xl p-2 transition hover:bg-soft">
-            <span className={cx('num w-9 shrink-0 text-center text-3xl font-bold italic leading-none', i < 3 ? 'text-pri' : 'text-mute')}>{i + 1}</span>
+            <Place n={i + 1} size={36} className="shrink-0 text-3xl font-bold italic leading-none" />
             <Cover id={g.id} colors={g.cover} title="" className="h-16 w-24 shrink-0 rounded-xl" />
             <span className="min-w-0 flex-1">
               <span className="block truncate font-semibold group-hover:text-pri">{g.title}</span>
