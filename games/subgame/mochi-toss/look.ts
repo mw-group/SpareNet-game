@@ -1,7 +1,9 @@
 // How everything looks. Every thing is made of shapes; naming its picture in READY switches that one thing to
 // its file in assets/. art.md lists size and content of each file. Boards, roads and posts have many
 // lengths, so they are always drawn here.
-import type { Actor, Ctx, ShapeDef } from '../../../engine/api/core';
+import type { Actor, Ctx, ShapeDef, TextDef } from '../../../engine/api/core';
+import type { ParticleDef } from '../../../engine/api/fx';
+import { skin, type Face, type SkinStyle } from '../../../engine/api/skin';
 import { BALL_R, GRASS, MOCHI_R, type Thing } from './rules';
 
 export const W = 960;
@@ -27,8 +29,38 @@ export function put(ctx: Ctx, x: number, y: number, layer: number, shape: ShapeD
   if (angle) a.angle = angle;
   return a;
 }
-export function label(ctx: Ctx, x: number, y: number, text: string, size: number, color: string, layer = 60): Actor {
-  return ctx.world.spawn({ x, y, text: { text, size, color, align: 'center' }, layer });
+/** Every text has a dark rim and a small shadow, so it reads well on sky, wood and paper alike. */
+export function inked(size: number): Pick<TextDef, 'outline' | 'shadow' | 'bold'> {
+  return { bold: true, outline: { color: '#4a2320', width: Math.max(2, Math.round(size * 0.11)) }, shadow: { color: '#2a0f1080', dy: -Math.max(1, Math.round(size * 0.07)) } };
+}
+export function label(ctx: Ctx, x: number, y: number, text: string, size: number, color: string, layer = 60, more: Partial<TextDef> = {}): Actor {
+  return ctx.world.spawn({ x, y, text: { text, size, color, align: 'center', ...inked(size), ...more }, layer });
+}
+
+// ───────── Buttons and panels ─────────
+
+/** Sweets on a tray: glossy red bean, matcha and caramel buttons, wooden plates with a cream rim. */
+const CREAM = { color: '#fff3dc', width: 3 };
+const FACES: Record<string, Face> = {
+  panel: { color: '#b8704a', color2: '#8a4a35', radius: 26, border: { color: '#fff3dc', width: 5 }, edge: 8, edgeColor: '#552a22', gloss: 0.1, shadow: { color: '#2a0f1080', dy: 8, blur: 16 } },
+  main: { color: '#ff8a5c', color2: '#dd4630', radius: 18, edge: 7, edgeColor: '#8c2620', gloss: 0.4, border: CREAM, shadow: { color: '#2a0f1070', dy: 5, blur: 8 } },
+  side: { color: '#c98a5a', color2: '#9c5c3e', radius: 18, edge: 7, edgeColor: '#5e3226', gloss: 0.3, border: CREAM, shadow: { color: '#2a0f1070', dy: 5, blur: 8 } },
+  go: { color: '#9cc65a', color2: '#5f9440', radius: 18, edge: 7, edgeColor: '#355c28', gloss: 0.4, border: CREAM, shadow: { color: '#2a0f1070', dy: 5, blur: 8 } },
+  hint: { color: '#ffd166', color2: '#e29a32', radius: 18, edge: 7, edgeColor: '#8f5a18', gloss: 0.4, border: CREAM, shadow: { color: '#2a0f1070', dy: 5, blur: 8 } },
+  plate: { edge: 0, color: '#8a4f3a', color2: '#643327', radius: 19, gloss: 0.2, border: { color: '#fff3dc', width: 2 }, shadow: { color: '#2a0f1060', dy: 3, blur: 6 } },
+  round: { edge: 0, color: '#ff8a5c', color2: '#dd4630', radius: 21, gloss: 0.4, border: { color: '#fff3dc', width: 2 }, shadow: { color: '#2a0f1060', dy: 3, blur: 6 } },
+  inset: { edge: 0, color: '#5a2d24', color2: '#74402f', radius: 12, gloss: 0, highlight: 0, border: { color: '#4a2320', width: 2 }, shadow: { color: '#00000000' } },
+  choice: { edge: 0, color: '#ffe06640', color2: '#ffe06640', radius: 24, border: { color: '#ffe066', width: 4 }, shadow: { color: '#ffe066b0', dy: 0, blur: 12 } },
+};
+const SWEETS: SkinStyle = {
+  panels: FACES, panel: FACES.panel,
+  button: { ...FACES.side, text: { size: 25, color: '#fffaf0', ...inked(25) } },
+  buttons: { primary: { ...FACES.main } },
+  dialog: { title: { size: 38, color: '#ffe08a', ...inked(38) }, text: { size: 20, color: '#fff0dc', ...inked(20) } },
+};
+/** One piece of the set at a place. */
+export function sweet(ctx: Ctx, style: string, x: number, y: number, width: number, height: number, layer: number): Actor {
+  return skin(ctx, SWEETS).panel({ x, y, width, height, style, layer });
 }
 
 // ───────── Pictures ─────────
@@ -259,36 +291,18 @@ export function backdrop(ctx: Ctx, index: number): (dt: number) => void {
   };
 }
 
-// ───────── Particles ─────────
-// Reused actors: creating and destroying a node per spark would cost more than the spark is worth.
+// ───────── Effects ─────────
 
-interface Bit { a: Actor; size: number; vx: number; vy: number; g: number; life: number; max: number }
-
-export class Sparks {
-  private pools: Record<string, Bit[]> = {};
-  constructor(private ctx: Ctx, private layer: number) {}
-  burst(color: string, x: number, y: number, n: number, speed: number, size: number, g = 900): void {
-    const r = this.ctx.random, pool = this.pools[color] ?? (this.pools[color] = []);
-    for (let i = 0; i < n; i++) {
-      let bit = pool.find((b) => b.life <= 0);
-      if (!bit) {
-        if (pool.length >= 40) return;
-        pool.push(bit = { a: put(this.ctx, x, y, this.layer, circle(10, color)), size: 1, vx: 0, vy: 0, g, life: 0, max: 1 });
-      }
-      const a = r.range(0, Math.PI * 2), s = speed * r.range(0.35, 1), life = r.range(0.3, 0.7);
-      Object.assign(bit, { size: (size / 10) * r.range(0.6, 1.2), vx: Math.cos(a) * s, vy: Math.sin(a) * s, g, life, max: life });
-      bit.a.x = x; bit.a.y = y; bit.a.visible = true;
-    }
-  }
-  step(dt: number): void {
-    for (const color of Object.keys(this.pools)) for (const b of this.pools[color]) {
-      if (b.life <= 0) continue;
-      b.life -= dt;
-      if (b.life <= 0) { b.a.visible = false; continue; }
-      b.vy -= b.g * dt;
-      b.a.x += b.vx * dt;
-      b.a.y += b.vy * dt;
-      b.a.scaleX = b.a.scaleY = (b.size * b.life) / b.max;
-    }
-  }
-}
+export const EFFECT = {
+  /** A mochi landing: a soft puff of rice flour. */
+  flour: [
+    { look: 'smoke', count: [6, 8], life: [0.35, 0.65], speed: [40, 150], drag: 3.5, area: 8, size: [16, 46], color: '#fffaf0', alpha: [0.75, 0.45, 0], spin: [10, 50] },
+    { look: 'dot', count: [5, 7], life: [0.3, 0.5], speed: [80, 220], gravity: 600, size: [7, 2], color: '#ffffff' },
+  ],
+  /** A mochi that holds two things together. */
+  glue: [
+    { look: 'soft', count: 1, life: 0.3, size: [40, 100], color: '#ffe08a', alpha: [0.6, 0] },
+    { look: 'smoke', count: [7, 9], life: [0.4, 0.7], speed: [50, 170], drag: 3.5, area: 8, size: [18, 50], color: '#fffaf0', alpha: [0.75, 0.45, 0], spin: [10, 50] },
+    { look: 'star', count: [6, 8], life: [0.4, 0.7], speed: [80, 200], drag: 2.5, size: [22, 0], color: ['#ffffff', '#ffd166'], spin: [40, 160] },
+  ],
+} satisfies Record<string, ParticleDef[]>;

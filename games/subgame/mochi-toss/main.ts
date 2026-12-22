@@ -7,9 +7,10 @@
 // look.ts    everything drawn from shapes, replaced one by one by pictures
 // words.ts   every word in Japanese, English and Chinese
 import { defineGame, type Actor, type Ctx } from '../../../engine/api/core';
+import { fx } from '../../../engine/api/fx';
 import { physics } from '../../../engine/api/physics';
 import { LEVELS } from './levels';
-import { IMAGES, Look, PAL, Sparks, THEMES, Thrower, W, H, backdrop, circle, clamp, label, lookOf, lunchBox, put, rect, riceBall, themeOf } from './look';
+import { EFFECT, IMAGES, Look, PAL, THEMES, Thrower, W, H, backdrop, circle, clamp, label, lookOf, lunchBox, put, rect, riceBall, sweet, themeOf } from './look';
 import { Field, GRASS, GRAVITY, HAND, flight, launch, surface, type Aim, type Landing, type Thing } from './rules';
 import { NAMES, TEXT, TIPS, langOf } from './words';
 
@@ -55,8 +56,8 @@ class Menu {
   constructor(private ctx: Ctx, defs: MenuItem[], private index: number, private row: number) {
     this.items = defs.map((def, i) => {
       const on = def.enabled !== false;
-      const ring = put(ctx, def.x, def.y, 50, rect(def.w + 8, def.h + 8, PAL.gold, 18));
-      const back = put(ctx, def.x, def.y, 51, rect(def.w, def.h, def.primary ? PAL.accent : PAL.panelLit, 15));
+      const ring = sweet(ctx, 'choice', def.x, def.y, def.w + 12, def.h + 12, 50);
+      const back = sweet(ctx, def.primary ? 'main' : 'side', def.x, def.y, def.w, def.h, 51);
       if (def.text) label(ctx, def.x, def.y, def.text, def.size ?? 23, on ? PAL.text : PAL.dim, 52);
       if (!on) back.alpha = 0.45;
       back.onTap(() => { if (on) { this.index = i; this.pick(); } });
@@ -85,7 +86,7 @@ class Menu {
       this.held = now;
       if (fresh && !this.done && i !== this.index && this.items[i] && this.items[i].def.enabled !== false) { this.index = i; this.ctx.audio.play('move', { volume: 0.6 }); }
     }
-    this.items.forEach((it, i) => { it.ring.visible = i === this.index; it.ring.alpha = 0.75 + 0.25 * Math.sin(this.age * 6); });
+    this.items.forEach((it, i) => { it.ring.visible = i === this.index; });
     if (this.ctx.input.pressed('toss') || this.ctx.input.pressed('go')) this.pick();
   }
 }
@@ -104,11 +105,11 @@ function enterTitle(ctx: Ctx, raw?: unknown): void {
   warmSounds(ctx);
   ctx.audio.music('dusk', { volume: 0.32 });
   const size = lang === 'en' ? 74 : 88;
-  const shadow = label(ctx, 4, 186, TEXT.title[lang], size, PAL.lacquerRed, 59), title = label(ctx, 0, 192, TEXT.title[lang], size, PAL.white);
-  put(ctx, 0, 122, 40, rect(640, 34, PAL.panel + 'cc', 17));
+  const title = label(ctx, 0, 192, TEXT.title[lang], size, PAL.white, 60, {
+    gradient: ['#ffffff', '#ffd98a'], outline: { color: '#b93027', width: 10 }, shadow: { color: '#4e1214', dy: -7, blur: 2 },
+  });
   label(ctx, 0, 122, TEXT.tagline[lang], 20, PAL.text);
-  put(ctx, 0, GRASS - 16, 40, rect(640, 28, PAL.panel + 'cc', 14));
-  label(ctx, 0, GRASS - 16, TEXT.keys[lang], 15, PAL.text);
+  label(ctx, 0, GRASS - 16, TEXT.keys[lang], 17, PAL.text);
 
   const next = progress.used.findIndex((u) => !u), asked = (raw as { level?: number } | undefined)?.level;
   const at = (i: number): { x: number; y: number } => ({ x: -178 + (i % 5) * 104, y: 58 - Math.floor(i / 5) * 86 });
@@ -118,16 +119,16 @@ function enterTitle(ctx: Ctx, raw?: unknown): void {
   LEVELS.forEach((level, i) => {
     const { x, y } = at(i), used = progress.used[i];
     label(ctx, x, y + 13, String(i + 1), 32, i < open ? PAL.text : PAL.dim);
-    put(ctx, x, y - 20, 52, rect(82, 24, PAL.panel, 12));
+    sweet(ctx, 'inset', x, y - 20, 82, 25, 52);
     // Beads show the mochi of the level; those saved in the best try stay white.
     for (let k = 0; k < level.mochi; k++) bead(ctx, x + (k - (level.mochi - 1) / 2) * 15, y - 20, 53, used > 0 && k < level.mochi - used + 1, 0.62);
   });
   const name = label(ctx, 30, -176, '', 24, PAL.text);
-  put(ctx, 30, -176, 40, rect(420, 36, PAL.panel + 'cc', 18));
+  sweet(ctx, 'plate', 30, -176, 420, 40, 40);
 
   // The rabbit throws a mochi over the menu now and then.
   const air = new Look(ctx, 'mochi_air', 30, [[0, 0, circle(13, PAL.mochiShade)], [0, 1, circle(12, PAL.mochi)], [-4, 2, circle(1.6, PAL.ink)], [4, 2, circle(1.6, PAL.ink)]]);
-  const sparks = new Sparks(ctx, 31);
+  const sparks = fx(ctx, { layer: 31 });
   let t = 0, fly = -1, wait = 1.5, v = { x: 300, y: 500 }, shown = -1;
   ctx.world.spawn({
     x: 0, y: 0,
@@ -137,7 +138,7 @@ function enterTitle(ctx: Ctx, raw?: unknown): void {
         fly += dt;
         const p = flight(v, fly);
         air.place(p.x, p.y, -fly * 400);
-        if (p.y < GRASS + 8) { sparks.burst(PAL.white, p.x, p.y, 8, 160, 7); fly = -1; wait = ctx.random.range(1.6, 3.6); }
+        if (p.y < GRASS + 8) { sparks.burst(EFFECT.flour, p.x, p.y); fly = -1; wait = ctx.random.range(1.6, 3.6); }
       } else {
         const r = thrower.rest;
         air.place(r.x, r.y);
@@ -146,13 +147,11 @@ function enterTitle(ctx: Ctx, raw?: unknown): void {
       }
       thrower.step(dt);
       title.y = 192 + Math.sin(t * 1.5) * 4;
-      shadow.y = title.y - 6;
       if (menu.current !== shown) {
         shown = menu.current;
         name.setText(`${NAMES[shown][lang]}    ${TEXT.best[lang]} ${progress.best[shown]}`);
       }
       wall(dt);
-      sparks.step(dt);
       menu.step(dt);
     },
   });
@@ -162,7 +161,7 @@ function enterTitle(ctx: Ctx, raw?: unknown): void {
 // ───────── Result ─────────
 
 function enterResult(ctx: Ctx, raw?: unknown): void {
-  const r = raw as ResultData, lang = langOf(ctx), theme = themeOf(r.level), wall = backdrop(ctx, theme), sparks = new Sparks(ctx, 24), thrower = new Thrower(ctx);
+  const r = raw as ResultData, lang = langOf(ctx), theme = themeOf(r.level), wall = backdrop(ctx, theme), sparks = fx(ctx, { layer: 24 }), thrower = new Thrower(ctx);
   const last = r.level === LEVELS.length - 1, level = LEVELS[r.level], progress = loadProgress(ctx), newBest = r.score > progress.best[r.level];
   thrower.cheer = true;
   progress.best[r.level] = Math.max(progress.best[r.level], r.score);
@@ -173,7 +172,7 @@ function enterResult(ctx: Ctx, raw?: unknown): void {
   ctx.platform.rank.submit(progress.best.reduce((a, b) => a + b, 0));
   ctx.audio.music(THEMES[theme].song, { volume: 0.28 });
 
-  put(ctx, 0, 108, 49, rect(600, 250, PAL.panel, 26));
+  sweet(ctx, 'panel', 0, 108, 620, 266, 49);
   const head = label(ctx, 0, 196, TEXT.won[lang], 40, PAL.gold);
   head.scaleX = head.scaleY = 0.4;
   void head.tween({ scaleX: 1, scaleY: 1 }, 0.4, 'back');
@@ -208,10 +207,9 @@ function enterResult(ctx: Ctx, raw?: unknown): void {
     update(_self: Actor, dt: number) {
       t += dt;
       count.setText(String(Math.round(r.score * clamp((t - 0.2) / 0.9, 0, 1))));
-      if (ctx.random.chance(dt * 3)) sparks.burst(ctx.random.pick([PAL.gold, PAL.blush, PAL.white, PAL.accent]), ctx.random.range(-440, 440), ctx.random.range(-60, 230), 14, 220, 8, 220);
+      if (ctx.random.chance(dt * 3)) sparks.burst('confetti', ctx.random.range(-440, 440), ctx.random.range(-60, 200), { amount: 0.5, scale: 0.8 });
       ball.place(Math.sin(t * 0.8) * 300, GRASS + 14 + Math.abs(Math.sin(t * 5)) * 22, (-Math.sin(t * 0.8) * 300 * 180) / Math.PI / 15);
       thrower.step(dt);
-      sparks.step(dt);
       wall(dt);
       menu.step(dt);
     },
@@ -225,7 +223,7 @@ const DOTS = 26;
 
 function enterPlay(ctx: Ctx, raw?: unknown): void {
   const data = raw as PlayData, lang = langOf(ctx), level = LEVELS[data.level], theme = themeOf(data.level);
-  const wall = backdrop(ctx, theme), thrower = new Thrower(ctx), sparks = new Sparks(ctx, 30), box = lunchBox(ctx, level.goal.x, level.goal.y);
+  const wall = backdrop(ctx, theme), thrower = new Thrower(ctx), sparks = fx(ctx, { layer: 30 }), box = lunchBox(ctx, level.goal.x, level.goal.y);
   const fresh = !data.aims;
   let rolls = data.rolls ?? 0, hints = data.hints ?? 0, quiet = true, over = 0, lid = 0, wobble = 0;
   if (fresh) ctx.audio.music(THEMES[theme].song, { volume: 0.3 });
@@ -313,8 +311,8 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   // ── Buttons and counters ──
   interface Btn { back: Actor; text: Actor; on: () => boolean }
   const buttons: Btn[] = [];
-  const button = (x: number, w: number, text: string, color: string, on: () => boolean, act: () => void, y = GRASS - 9): Btn => {
-    const b: Btn = { back: put(ctx, x, y, 41, rect(w, 42, color, 14)), text: label(ctx, x, y, text, 20, PAL.text, 42), on };
+  const button = (x: number, w: number, text: string, style: string, on: () => boolean, act: () => void, y = GRASS - 9): Btn => {
+    const b: Btn = { back: sweet(ctx, style, x, y, w, 46, 41), text: label(ctx, x, y + 2, text, 20, PAL.text, 42), on };
     b.back.onTap(() => { if (!on()) return; act(); b.back.scaleX = 0.94; b.back.scaleY = 0.88; void b.back.tween({ scaleX: 1, scaleY: 1 }, 0.12); });
     buttons.push(b);
     return b;
@@ -339,13 +337,13 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   /** Asked for while a mochi is still in the air, it starts when that one has landed. */
   const doGo = (): void => { hurry = field.flying !== null; if (field.go()) { rolls++; roll.text.setText(TEXT.stop[lang]); } };
   const back = (): void => ctx.goto('play', { level: data.level, aims: field.aims.map((a) => ({ ...a })), rolls, hints } satisfies PlayData);
-  button(-396, 128, TEXT.toss[lang], PAL.accent, () => planning() && field.left > 0, doToss);
-  const arc = button(-272, 100, aim.high ? TEXT.high[lang] : TEXT.low[lang], PAL.panelLit, () => planning() && field.left > 0, doArc);
-  button(-164, 100, TEXT.undo[lang], PAL.panelLit, () => planning() && field.aims.length > 0, doUndo);
+  button(-396, 128, TEXT.toss[lang], 'main', () => planning() && field.left > 0, doToss);
+  const arc = button(-272, 100, aim.high ? TEXT.high[lang] : TEXT.low[lang], 'side', () => planning() && field.left > 0, doArc);
+  button(-164, 100, TEXT.undo[lang], 'side', () => planning() && field.aims.length > 0, doUndo);
   // One button for both, since a hidden button would still take the taps of the one behind it.
-  const roll = button(388, 150, TEXT.go[lang], '#3f8f63', () => field.phase === 'plan' || field.phase === 'roll', () => (field.phase === 'roll' ? back() : doGo()));
+  const roll = button(388, 150, TEXT.go[lang], 'go', () => field.phase === 'plan' || field.phase === 'roll', () => (field.phase === 'roll' ? back() : doGo()));
   // After two failed rolls a hint may be asked for; each one shows the next throw of a plan that works.
-  const hintButton = button(-56, 100, TEXT.hint[lang], '#b9853a', () => planning() && rolls >= 2 && hints < level.aims.length, () => { hints++; ctx.audio.play('hint'); showHints(); });
+  const hintButton = button(-56, 100, TEXT.hint[lang], 'hint', () => planning() && rolls >= 2 && hints < level.aims.length, () => { hints++; ctx.audio.play('hint'); showHints(); });
   const marks: Actor[] = [];
   const showHints = (): void => {
     for (const a of marks) a.kill();
@@ -357,12 +355,12 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   showHints();
 
   const TOP = H / 2 - 28;
-  put(ctx, -W / 2 + 92, TOP, 40, rect(160, 38, PAL.panel, 19));
+  sweet(ctx, 'plate', -W / 2 + 92, TOP, 164, 42, 40);
   const slots = Array.from({ length: level.mochi }, (_, i) => { const x = -W / 2 + 34 + i * 28; bead(ctx, x, TOP, 41, false, 1.1); return bead(ctx, x, TOP, 41.5, true, 1.1); });
   const name = `${data.level + 1}  ${NAMES[data.level][lang]}`;
-  put(ctx, 296, TOP, 40, rect(244, 38, PAL.panel, 19));
+  sweet(ctx, 'plate', 296, TOP, 248, 42, 40);
   label(ctx, 296, TOP, name, 20, PAL.text, 41);
-  const pause = put(ctx, W / 2 - 34, TOP, 41, circle(21, PAL.panel));
+  const pause = sweet(ctx, 'round', W / 2 - 34, TOP, 44, 44, 41);
   put(ctx, W / 2 - 40, TOP, 42, rect(5, 16, PAL.text, 2));
   put(ctx, W / 2 - 28, TOP, 42, rect(5, 16, PAL.text, 2));
   pause.onTap(() => {
@@ -372,10 +370,10 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     });
   });
   const tip = TIPS[data.level];
-  const tipActors = tip && fresh ? [put(ctx, 0, GRASS + 32, 40, rect(Math.min(900, 60 + tip[lang].length * (lang === 'en' ? 9.4 : 19)), 34, PAL.panel + 'cc', 17)), label(ctx, 0, GRASS + 32, tip[lang], 18, PAL.text, 41)] : [];
+  const tipActors = tip && fresh ? [sweet(ctx, 'plate', 0, GRASS + 34, Math.min(920, 60 + tip[lang].length * (lang === 'en' ? 10.4 : 19.5)), 38, 40), label(ctx, 0, GRASS + 34, tip[lang], 18, PAL.text, 41)] : [];
 
   const say = (x: number, y: number, text: string, color: string, size = 24): void => {
-    const a = label(ctx, x, y, text, size, color, 46), plate = put(ctx, x, y, 45.9, rect(text.length * size * (lang === 'en' ? 0.56 : 1) + 40, size + 18, PAL.panel + 'dd', 18));
+    const a = label(ctx, x, y, text, size, color, 46), plate = sweet(ctx, 'plate', x, y, text.length * size * (lang === 'en' ? 0.6 : 1) + 48, size + 22, 45.9);
     ctx.time.after(1.3, () => { void a.tween({ alpha: 0 }, 0.3).then(() => a.kill()); void plate.tween({ alpha: 0 }, 0.3).then(() => plate.kill()); });
   };
 
@@ -384,8 +382,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     if (what === 'throw') ctx.audio.play('throw');
     else if (what === 'stick' || what === 'glue') {
       ctx.audio.play(what);
-      sparks.burst(PAL.white, x, y, what === 'glue' ? 14 : 8, 190, 8);
-      if (what === 'glue') sparks.burst(PAL.gold, x, y, 6, 150, 6, 300);
+      sparks.burst(what === 'glue' ? EFFECT.glue : EFFECT.flour, x, y);
       dirty = true;
     } else if (what === 'gone') dirty = true;
     else if (what === 'go') { ctx.audio.play('go'); ctx.audio.play('creak', { volume: 0.5 }); for (const a of tipActors) a.visible = false; }
@@ -394,11 +391,10 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       over = 1.5; lid = 0.01; thrower.cheer = true;
       ctx.audio.music(null);
       ctx.audio.play('win');
-      for (const c of [PAL.gold, PAL.blush, PAL.white]) sparks.burst(c, x, y, 16, 340, 9, 500);
+      sparks.burst('win', x, y);
     } else if (what === 'lost') {
       over = 1.5;
       ctx.audio.play('fail');
-      ctx.camera.shake(4, 0.2);
       say(0, 60, TEXT.lost[lang], PAL.gold);
       ctx.platform.event('game_over', { level: data.level + 1, mochi: field.aims.length });
     }
@@ -472,7 +468,6 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
           } else back();
         }
       }
-      sparks.step(dt);
       wall(dt);
     },
   });
