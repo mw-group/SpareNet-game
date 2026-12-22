@@ -11,16 +11,47 @@ import { Button, Card, Cover, Empty, IconButton, Modal, Pill, Select, cx, toast 
 
 function GameCard({ game, rank }: { game: Game; rank?: number }) {
   const t = useT();
+  const card = useRef<HTMLDivElement>(null);
+  // With a mouse the card leans toward the pointer and lifts off the page. Touch gets no tilt.
+  const lean = (e: React.PointerEvent) => {
+    const el = card.current;
+    if (!el || e.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    el.style.transform = `perspective(900px) rotateX(${(-y * 9).toFixed(2)}deg) rotateY(${(x * 11).toFixed(2)}deg) scale(1.05)`;
+    el.style.setProperty('--shine-x', `${((x + 0.5) * 100).toFixed(1)}%`);
+    el.style.setProperty('--shine-y', `${((y + 0.5) * 100).toFixed(1)}%`);
+  };
+  const rest = () => { if (card.current) card.current.style.transform = ''; };
+  const share = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    navigator.clipboard?.writeText(location.origin + '/g/' + game.id).catch(() => {});
+    toast(t('Link copied', 'リンクをコピーしました', '链接已复制'));
+  };
   return (
-    <Link to={'/g/' + game.id} className="group block min-w-0">
-      <div className="relative overflow-hidden rounded-2xl border border-line transition group-hover:border-pri">
-        <Cover colors={game.cover} title={game.title} className="aspect-[4/3] w-full" />
-        {rank !== undefined && <span className="num absolute left-2 top-2 inline-flex h-7 min-w-7 items-center justify-center rounded-full bg-black/60 px-2 text-sm font-semibold text-white">{rank}</span>}
-        <span className="absolute right-2 top-2 inline-flex h-9 w-9 items-center justify-center rounded-full bg-pri text-pri-ink opacity-0 transition group-hover:opacity-100"><Play size={17} /></span>
-      </div>
-      <div className="mt-2 flex items-center justify-between gap-2 px-0.5 text-[13px] text-dim">
-        <span className="truncate">{categoryName(game.category, t)} · {game.creator}</span>
-        <span className="num flex shrink-0 items-center gap-1"><Users size={13} />{compact(game.plays)}</span>
+    <Link to={'/g/' + game.id} className="group relative block min-w-0 hover:z-10">
+      <div ref={card} onPointerMove={lean} onPointerLeave={rest}
+        className="relative rounded-3xl border border-line bg-panel p-1.5 transition-[transform,box-shadow,border-color] duration-200 ease-out will-change-transform group-hover:border-pri group-hover:shadow-[0_0_0_2px_var(--pri),0_24px_60px_-12px_color-mix(in_srgb,var(--pri)_55%,transparent)]">
+        <div className="relative overflow-hidden rounded-[18px]">
+          <Cover colors={game.cover} title="" className="aspect-[5/4] w-full" />
+          {/* A soft highlight that follows the pointer. */}
+          <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+            style={{ background: 'radial-gradient(45% 45% at var(--shine-x, 50%) var(--shine-y, 50%), rgba(255,255,255,.22), transparent 70%)' }} />
+          {rank !== undefined && <span className="num absolute left-2 top-2 inline-flex h-7 min-w-7 items-center justify-center rounded-full bg-black/60 px-2 text-sm font-semibold text-white">{rank}</span>}
+          <button type="button" onClick={share} aria-label={t('Share', 'シェア', '分享')} title={t('Share', 'シェア', '分享')}
+            className="absolute right-2 top-2 hidden h-9 w-9 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/80 group-hover:inline-flex"><Share2 size={17} /></button>
+          <span className="absolute bottom-2 left-2 inline-flex max-w-[calc(100%-1rem)] items-center gap-1.5 truncate rounded-full bg-black/55 px-2.5 py-1 text-xs text-white/90 backdrop-blur-sm">{categoryName(game.category, t)}</span>
+        </div>
+        <div className="px-2 pb-2 pt-2.5">
+          <div className="truncate font-semibold">{game.title}</div>
+          <p className="mt-0.5 line-clamp-2 min-h-[2.6em] text-[13px] leading-[1.3] text-dim">{game.blurb}</p>
+          <div className="mt-2 flex items-center justify-between gap-2 text-[13px] text-dim">
+            <span className="truncate rounded-full bg-soft px-2 py-0.5">{game.creator}</span>
+            <span className="num flex shrink-0 items-center gap-2.5"><span className="flex items-center gap-1"><Users size={13} />{compact(game.plays)}</span><span className="flex items-center gap-1"><Heart size={13} />{compact(game.likes)}</span></span>
+          </div>
+        </div>
       </div>
     </Link>
   );
