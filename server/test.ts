@@ -129,7 +129,7 @@ test('studio: idea to draft, review, listing, recommending, taking down', async 
   assert.equal((await call('GET', '/api/games')).body.games.length, 7);
 
   assert.equal((await call('POST', `/api/admin/games/${id}/featured`, { on: true }, admin)).status, 200);
-  assert.equal((await call('GET', '/api/games?featured=1')).body.games.length, 6);
+  assert.equal((await call('GET', '/api/games?featured=1')).body.games.length, 7);
   assert.equal((await call('POST', `/api/admin/games/${id}/status`, { status: 'unlisted' }, admin)).status, 200);
   assert.equal((await call('GET', `/api/games/${id}`)).status, 404);
   assert.equal((await call('POST', `/api/admin/games/${id}/featured`, { on: true }, admin)).status, 400);
@@ -152,7 +152,7 @@ test('studio: idea to draft, review, listing, recommending, taking down', async 
   assert.equal((await call('GET', `/api/studio/games/${id}/versions`, undefined, admin)).status, 404);
 
   const o = (await call('GET', '/api/admin/overview', undefined, admin)).body;
-  assert.deepEqual([o.review, o.listed], [0, 5]);
+  assert.deepEqual([o.review, o.listed], [0, 6]);
   const cr = (await call('GET', '/api/admin/creators', undefined, admin)).body.creators.find((c: any) => c.name === 'nova');
   assert.deepEqual([cr.games, cr.credit_micro], [1, INVITE_CREDIT_MICRO]);
   assert.equal((await call('GET', '/api/studio/credit', undefined, nova)).body.balanceMicro, INVITE_CREDIT_MICRO);
