@@ -5,12 +5,12 @@ import {
   ChevronRight, Compass, Gamepad2, Home, Images, LayoutGrid, Menu, Palette, Search, ShieldCheck, SlidersHorizontal,
   Sparkles, Trophy, Users, Wallet, X, type LucideIcon,
 } from 'lucide-react';
-import { SITE_NAME_PARTS } from './brand';
+import { SITE_NAME, SITE_NAME_PARTS } from './brand';
 import { CN, JP, US } from 'country-flag-icons/react/1x1';
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { AccountMenu, useSession } from './account';
 import { api, errorText, useApi } from './api';
-import { usd } from './data';
+import { CATEGORIES, categoryName, usd } from './data';
 import { LANGS, useLang, useT, type Lang } from './i18n';
 import { Link, navigate, usePath } from './router';
 import { Button, Card, IconButton, cx, inputClass, toast } from './ui';
@@ -133,11 +133,58 @@ function Tools() {
 
 // ───────── Player frame ─────────
 
+/** The foot of every player page: what the site is, and a way to each part of it. Only pages that exist are listed. */
+function SiteFooter() {
+  const t = useT();
+  const { me } = useSession();
+  const columns: { title: string; links: [to: string, label: string][]; wide?: boolean }[] = [
+    { title: t('Create', 'つくる', '创作'), links: [
+      ['/studio', t('Studio', 'スタジオ', '创作台')],
+      ['/studio/games', t('My games', 'マイゲーム', '我的游戏')],
+      ['/studio/assets', t('Assets', '素材', '素材')],
+      ['/studio/earnings', t('Earnings', '収益', '收益')],
+    ] },
+    { title: t('Play', 'あそぶ', '玩游戏'), links: [
+      ['/browse', t('All games', 'すべてのゲーム', '全部游戏')],
+      ['/browse?s=new', t('New arrivals', '新着', '最新上架')],
+      ['/rank', t('Rankings', 'ランキング', '排行榜')],
+      ['/favorites', t('Saved games', '保存したゲーム', '我的收藏')],
+      ['/friends', t('Friends', 'フレンド', '好友')],
+    ] },
+    { title: t('Genres', 'ジャンル', '类型'), wide: true, links: CATEGORIES.map((c) => ['/browse?c=' + c, categoryName(c, t)]) },
+  ];
+  return (
+    // On phones the bottom tabs lie over the page, so the foot ends above them.
+    <footer className="mt-6 border-t border-line bg-panel/50 px-4 pb-28 pt-10 md:pb-8 lg:px-8">
+      <div className="mx-auto max-w-7xl">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-9 md:grid-cols-[minmax(0,2.2fr)_1fr_1fr_1.6fr]">
+          <div className="col-span-2 md:col-span-1">
+            <Brand to="/" />
+            <p className="mt-4 max-w-sm leading-relaxed text-dim">{t('Create, play and share browser games. One sentence is enough to start.', 'ブラウザゲームをつくって、あそんで、シェア。はじまりは一文だけ。', '创作、游玩、分享浏览器游戏。一句话就能开始。')}</p>
+          </div>
+          {columns.map((c) => (
+            <nav key={c.title} aria-label={c.title} className={cx(c.wide && 'col-span-2 md:col-span-1')}>
+              <h2 className="text-[13px] font-semibold tracking-[.12em] text-ink">{c.title}</h2>
+              <ul className={cx('mt-4 gap-x-6 gap-y-3', c.wide ? 'grid grid-cols-2' : 'flex flex-col')}>
+                {c.links.map(([to, label]) => <li key={to} className="text-dim transition hover:text-ink"><Link to={to}>{label}</Link></li>)}
+              </ul>
+            </nav>
+          ))}
+        </div>
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-line pt-6 text-[13px] text-mute">
+          <span>© {new Date().getFullYear()} {SITE_NAME}</span>
+          <span>{t('Games here are made by their creators, who own them.', 'ここのゲームは作者がつくり、権利は作者にあります。', '这里的游戏由创作者创作，版权归创作者所有。')}</span>
+          {me?.role === 'admin' && <Link to="/admin" className="hover:text-ink">{t('Company console', '管理コンソール', '公司管理台')}</Link>}
+        </div>
+      </div>
+    </footer>
+  );
+}
+
 export function PlayerShell({ children }: { children: ReactNode }) {
   const t = useT();
   const path = usePath();
   const [query, setQuery] = useState('');
-  const { me } = useSession();
   const tabs: { to: string; label: string; icon: LucideIcon }[] = [
     { to: '/', label: t('Home', 'ホーム', '首页'), icon: Home },
     { to: '/browse', label: t('Browse', 'さがす', '分类'), icon: Compass },
@@ -165,11 +212,8 @@ export function PlayerShell({ children }: { children: ReactNode }) {
           </div>
         </div>
       </header>
-      <main className="w-full flex-1 px-4 pb-24 pt-5 md:pb-10 lg:px-8">{children}</main>
-      <footer className="hidden border-t border-line py-6 text-center text-[13px] text-mute md:block">
-        {t('Games here are made by their creators, who own them.', 'ここのゲームは作者がつくり、権利は作者にあります。', '这里的游戏由创作者创作，版权归创作者所有。')}
-        {me?.role === 'admin' && <><span className="mx-2">·</span><Link to="/admin" className="hover:text-ink">{t('Company console', '管理コンソール', '公司管理台')}</Link></>}
-      </footer>
+      <main className="w-full flex-1 px-4 pb-10 pt-5 lg:px-8">{children}</main>
+      <SiteFooter />
       {/* Phones get bottom tabs within thumb reach. */}
       <nav className="fixed inset-x-0 bottom-0 z-30 flex border-t border-line bg-bg/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
         {[...tabs, { to: '/studio', label: t('Create', 'つくる', '创作'), icon: Sparkles }].map((x) => (
