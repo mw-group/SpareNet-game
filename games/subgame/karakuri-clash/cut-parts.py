@@ -21,8 +21,21 @@ NAMES = {
     'tsubame': ['head', 'body', 'arm', 'fore', 'thigh', 'shin', 'wing', 'tail'],
     'hibana': ['head', 'body', 'arm', 'fore', 'thigh', 'shin', 'belt', 'ball'],
 }
-# Files are three times the size on the screen; a puppet of 200 units is drawn 200 high.
-TALL = 3
+# Joints read off the drawn sheets, as shares of each piece: the one it hangs from, then the next one.
+JOINTS = {
+    'sao_arm': (.48, .145, .48, .90), 'sao_fore': (.41, .09, .56, .87), 'sao_thigh': (.62, .085, .48, .92), 'sao_shin': (.59, .08, .435, .87),
+    'sao_foot': (.36, .10, .5, .9), 'sao_head': (.615, .875, .5, .1), 'sao_body': (.50, .62, .5, .03), 'sao_tail': (.85, .08, .3, .95),
+    'tsubame_arm': (.50, .16, .46, .885), 'tsubame_fore': (.19, .07, .75, .87), 'tsubame_thigh': (.30, .10, .42, .91), 'tsubame_shin': (.45, .08, .37, .83),
+    'tsubame_foot': (.36, .10, .5, .9), 'tsubame_head': (.725, .91, .5, .1), 'tsubame_body': (.52, .92, .45, .03), 'tsubame_wing': (.84, .07, .28, .97),
+    'hibana_arm': (.52, .10, .51, .91), 'hibana_fore': (.42, .10, .5, .85), 'hibana_thigh': (.50, .10, .41, .91), 'hibana_shin': (.45, .10, .33, .83),
+    'hibana_foot': (.40, .10, .5, .9), 'hibana_head': (.61, .93, .5, .1), 'hibana_body': (.50, .93, .5, .03), 'hibana_belt': (.35, .15, .3, .9), 'hibana_ball': (.45, .13, .5, .9),
+    'iwao_arm': (.77, .18, .43, .89), 'iwao_fore': (.445, .095, .55, .80), 'iwao_thigh': (.54, .10, .50, .90), 'iwao_shin': (.47, .12, .40, .87),
+    'iwao_foot': (.36, .10, .5, .9), 'iwao_head': (.497, .89, .5, .1), 'iwao_body': (.51, .915, .5, .03), 'iwao_belt': (.45, .20, .7, .9),
+}
+# Parts of a piece that are drawn separately and must not show twice.
+ERASE = {'sao_head': [(0, 0), (.43, 0), (.40, .10), (.345, .20), (.285, .30), (.265, .42), (.25, .75), (0, .75)]}
+# Limbs of the far side are a little darker.
+FAR = ('arm', 'fore', 'thigh', 'shin', 'foot', 'wing')
 
 
 def pieces(alpha):
@@ -115,7 +128,15 @@ def main():
             if name == 'pole' and p.width > p.height:
                 todo = [(name, p.rotate(90, expand=True))]
             for n, q in todo:
+                key = f'{who}_{n}'
+                if key in ERASE:
+                    hole = Image.new('L', q.size, 0)
+                    ImageDraw.Draw(hole).polygon([(x * q.width, y * q.height) for x, y in ERASE[key]], fill=255)
+                    q.paste((0, 0, 0, 0), (0, 0), hole)
                 a, bb = joint(q, 0), joint(q, 1)
+                if key in JOINTS:
+                    j = JOINTS[key]
+                    a, bb = (j[0] * q.width, j[1] * q.height), (j[2] * q.width, j[3] * q.height)
                 q.save(HERE / 'assets' / f'{who}_{n}.png')
                 # The same piece in dusk colours, for a puppet that meets its own kind.
                 px = np.array(q).astype('float32')
@@ -123,6 +144,10 @@ def main():
                 px[:, :, :3] = np.stack([grey * 0.42 + px[:, :, 0] * 0.16 + 14, grey * 0.4 + px[:, :, 1] * 0.14 + 10, grey * 0.62 + px[:, :, 2] * 0.2 + 34], 2)
                 Image.fromarray(px.clip(0, 255).astype('uint8')).save(HERE / 'assets' / f'{who}_{n}_x.png')
                 lines.append(f"  {who}_{n}: {{ w: {q.width}, h: {q.height}, a: [{a[0] / q.width:.3f}, {a[1] / q.height:.3f}], b: [{bb[0] / q.width:.3f}, {bb[1] / q.height:.3f}] }},")
+                if n in FAR:
+                    px = np.array(q).astype('float32')
+                    px[:, :, :3] *= np.array([0.68, 0.66, 0.74], 'float32')
+                    Image.fromarray(px.astype('uint8')).save(HERE / 'assets' / f'{who}_{n}_b.png')
                 if '--look' in sys.argv:
                     c = Image.new('RGBA', q.size, '#7f8fa0')
                     c.alpha_composite(q)
@@ -135,3 +160,15 @@ def main():
 
 
 main()
+
+# Portraits for the health bars, cut from the full figures: how much of the height the head takes.
+for who, share in {'sao': .22, 'tsubame': .17, 'iwao': .20, 'hibana': .25}.items():
+    whole = HERE / 'assets' / f'{who}.png'
+    if whole.exists():
+        im = Image.open(whole).convert('RGBA')
+        l, t, r, b = im.getbbox()
+        size = round((b - t) * share)
+        xs = np.where(np.array(im)[t:t + size, :, 3] > 60)[1]
+        # The face looks to the right, so the front of the head decides.
+        x = int(xs.max()) - round(size * .93)
+        im.crop((x, t - round(size * .03), x + size, t - round(size * .03) + size)).resize((162, 162), Image.LANCZOS).save(HERE / 'assets' / f'{who}_face.png')

@@ -49,7 +49,7 @@ export class Figure {
     ORDER.forEach((name, i) => {
       const q = parts[name];
       if (!q) return;
-      const image = dark ? `${q.image}_x` : q.image;
+      const image = dark ? `${q.image}_x` : /[a-z]B$/.test(name) && PICTURES[`${q.image}_b`] ? `${q.image}_b` : q.image;
       const size = { width: q.w * this.k, height: q.h * this.k }, at = { x: 0, y: 0, layer: layer + i * 0.01 };
       this.parts.set(name, ctx.world.spawn(PICTURES[image] ? { ...at, image, size } : { ...at, shape: { kind: 'rect', ...size, color: q.color, radius: Math.min(size.width, size.height) * (q.round ?? 0.45) } }));
     });
@@ -147,14 +147,18 @@ export class Figure {
       hand = joint(nearS, q.a, B.arm[0], B.arm[1], -1)[1];
       // The far hand holds the pole too, except when the near one lifts it in triumph.
       far = q.b[1] ? q.b : [hand[0] + c * 40, hand[1] + s * 40];
-      put('pole', [hand[0] + c * q.o, hand[1] + s * q.o], q.w - 180);
-      this.tip = [hand[0] + c * (q.o + parts.pole.h / 2), hand[1] + s * (q.o + parts.pole.h / 2)];
+      // It slides through the hands rather than into the floor.
+      const half = parts.pole.h / 2, under = 3 - y / this.k - (hand[1] + s * q.o - Math.abs(s) * half);
+      const o = q.s || under <= 0 || Math.abs(s) < 0.05 ? q.o : Math.max(-half + 14, Math.min(half - 14, q.o + under / s));
+      put('pole', [hand[0] + c * o, hand[1] + s * o], q.w - 180);
+      this.tip = [hand[0] + c * (o + half), hand[1] + s * (o + half)];
     }
     for (const [n, from, to] of [['F', nearS, hand], ['B', farS, far]] as const) {
       const [elbow, end] = joint(from, to, B.arm[0], B.arm[1], -1);
       line(`arm${n}`, from, elbow); line(`fore${n}`, elbow, end);
       if (n === 'F') { this.hand = end; put('ball', end, -90); }
-      put(`wing${n}`, end, Math.atan2(end[1] - elbow[1], end[0] - elbow[0]) / RAD - 180 + 62 - this.tail * 0.5);
+      // Paper sleeves hang from the elbow and trail behind the arm.
+      put(`wing${n}`, elbow, Math.atan2(end[1] - elbow[1], end[0] - elbow[0]) / RAD - 52 - this.tail * 0.5);
     }
     for (const [n, dx, to] of [['F', -B.hips, q.f], ['B', B.hips, q.g]] as const) {
       const from: P2 = [q.h[0] + dx, q.h[1]], [knee, ankle] = joint(from, [to[0], to[1] + B.ankle], B.leg[0], B.leg[1], 1);

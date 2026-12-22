@@ -523,6 +523,8 @@ const play = {
     ctx.camera.x = 0;
     ctx.audio.music('battle', { volume: 0.45 });
     scenery(ctx, d.stage);
+    // A little darker than drawn, so that the puppets stand out.
+    if (IMAGES[stageOf(d.stage).image]) rect(ctx, 0, 0, 1300, 600, '#140a20', -45).alpha = 0.2;
     const fight = new Fight(d.a, d.b, { practice: d.mode === 'train' });
     const level = d.mode === 'ladder' ? Math.min(4, d.level + (d.run && d.run.at >= 2 ? 1 : 0)) : 2;
     const show = new Show(ctx, fight), hud = new Hud(ctx, fight, d, lang);

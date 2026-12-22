@@ -57,15 +57,15 @@ export interface Role { name: Words; what: Words; special: Words; special2: Word
 
 export const ROLES: Record<FighterId, Role> = {
   sao: {
-    name: w('竿', 'Sao', '竿'), what: w('長い竿で遠くから。ふところは弱い。', 'A long pole reaches far. Weak up close.', '长竿打得远，被贴身就吃亏。'),
+    name: w('竿', 'Sao', '竿'), what: w('長い竿は届くが、近いと弱い。', 'A long pole reaches far. Weak up close.', '长竿打得远，怕贴身。'),
     special: w('節ぬき', 'Bamboo Thrust', '穿节刺'), special2: w('水車', 'Water Wheel', '大水车'), super: w('千本竹', 'Thousand Canes', '千竿林'), stage: w('月夜の竹やぶ', 'Moonlit Bamboo', '月下竹林'),
   },
   tsubame: {
-    name: w('燕', 'Tsubame', '燕'), what: w('いちばん速い。手数で押す。', 'The fastest. Wins with many blows.', '速度最快，靠连打取胜。'),
+    name: w('燕', 'Tsubame', '燕'), what: w('速さと手数で押す。', 'The fastest. Wins with many blows.', '速度最快，靠连打取胜。'),
     special: w('紙つむじ', 'Paper Whirl', '纸旋风'), special2: w('軒すべり', 'Eave Skim', '掠檐'), super: w('紙吹雪', 'Paper Blizzard', '漫天纸雪'), stage: w('瓦の屋根', 'Tiled Roofs', '瓦屋顶'),
   },
   iwao: {
-    name: w('岩', 'Iwao', '岩'), what: w('重くて遅い。つかめば強い。', 'Heavy and slow. Do not let him grab you.', '又重又慢，被他抓住就惨了。'),
+    name: w('岩', 'Iwao', '岩'), what: w('遅いが、つかめば強い。', 'Heavy and slow. Do not let him grab you.', '又重又慢，抓人厉害。'),
     special: w('歯車がかえ', 'Gear Hug', '齿轮抱'), special2: w('荷車おし', 'Cart Rush', '推大车'), super: w('大木だおし', 'Timber Drop', '倒大树'), stage: w('木どりの作業場', 'Timber Workshop', '木工作坊'),
   },
   hibana: {
