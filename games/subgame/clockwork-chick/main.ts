@@ -334,6 +334,13 @@ const TIN: SkinStyle = {
   panels: TIN_FACES, panel: TIN_FACES.panel,
   button: { ...TIN_FACES.side, text: { size: 25, color: '#fffdf2', ...inked(25) } },
   buttons: { primary: { ...TIN_FACES.main } },
+  controls: {
+    button: { text: { size: 20, ...inked(20) } },
+    buttons: {
+      pound: { label: { ja: 'ドスン', en: 'Pound', zh: '重踏' } },
+      jump: { label: { ja: 'ジャンプ', en: 'Jump', zh: '跳跃' } },
+    },
+  },
   dialog: { title: { size: 38, color: '#ffe066', ...inked(38) }, text: { size: 20, color: '#e4edff', ...inked(20) } },
 };
 
@@ -360,10 +367,10 @@ const SIZE: Record<string, [number, number]> = {
 
 const IMAGES: Record<string, string> = Object.fromEntries(Object.keys(SIZE).filter((n) => READY.includes(n) && !n.startsWith('soil')).map((n) => [n, n + '.png']));
 
-/** Ground: 16 columns in three rows: middle, left end, right end. cut-ground.py makes them from ground1.png. */
+/** Ground: 16 columns in five rows: middle, left ends, right ends. cut-ground.py makes them from ground1.png. */
 const SHEETS: Record<string, SheetDef> = Object.fromEntries(['soil1'].filter((n) => READY.includes(n)).map((n) => [n, {
   file: n + '.png', frameWidth: SIZE[n][0] * 2, frameHeight: SIZE[n][1] * 2,
-  anims: Object.fromEntries(Array.from({ length: 48 }, (_, i) => ['g' + i, { frames: [i], fps: 1 }])),
+  anims: Object.fromEntries(Array.from({ length: 80 }, (_, i) => ['g' + i, { frames: [i], fps: 1 }])),
 }]));
 /** The surface lies this far under the upper edge of a ground tile. */
 const TILE_ABOVE = 20;
@@ -374,7 +381,7 @@ const SOIL_END = ['#000001'];
 function groundTile(ctx: Ctx, theme: number, x: number, top: number, column: number, end = 0): Actor {
   const name = 'soil' + (theme + 1), [width, height] = SIZE[name];
   const a = ctx.world.spawn({ x, y: top + TILE_ABOVE - height / 2, layer: 1, size: { width, height }, sheet: { name } });
-  a.play('g' + (end * 16 + (((column % 16) + 16) % 16)));
+  a.play('g' + ((end && end * 2 - 1 + (Math.abs(column) % 2)) * 16 + (((column % 16) + 16) % 16)));
   return a;
 }
 

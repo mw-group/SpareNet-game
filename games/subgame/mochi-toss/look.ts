@@ -57,6 +57,15 @@ const SWEETS: SkinStyle = {
   panels: FACES, panel: FACES.panel,
   button: { ...FACES.side, text: { size: 25, color: '#fffaf0', ...inked(25) } },
   buttons: { primary: { ...FACES.main } },
+  controls: {
+    button: { text: { size: 18, ...inked(18) } },
+    buttons: {
+      toss: { label: { ja: 'なげる', en: 'Throw', zh: '投掷' } },
+      arc: { label: { ja: '高さ', en: 'Arc', zh: '高低' } },
+      undo: { label: { ja: 'もどす', en: 'Undo', zh: '撤回' } },
+      go: { label: { ja: 'ころがす', en: 'Roll', zh: '滚动' } },
+    },
+  },
   dialog: { title: { size: 38, color: '#ffe08a', ...inked(38) }, text: { size: 20, color: '#fff0dc', ...inked(20) } },
 };
 /** One piece of the set at a place. */

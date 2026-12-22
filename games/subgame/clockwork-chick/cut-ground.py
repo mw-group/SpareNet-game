@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Cut the drawn grounds into the tiles of the game: python3 cut-ground.py   (needs Pillow and NumPy)
 
-ground1.png becomes soil1.png and so on. A tile picture holds 16 columns of 48 shown pixels in three rows: middle, left end and right end of a
-piece of ground. The ends have a round shoulder and fall into shade. The surface lies ABOVE shown pixels
+ground1.png becomes soil1.png and so on. A tile picture holds 16 columns of 48 shown pixels in five rows: middle, left end (cut in the
+even columns, then in the odd ones) and right end (the same) of a piece of ground. The ends have a round shoulder and fall into shade. The surface lies ABOVE shown pixels
 under the upper edge of a tile. Run it again after a ground has been drawn anew.
 """
 import os
@@ -43,11 +43,13 @@ for n in (1,):
     shade = shade + (1 - shade) * k[:, :, 0]
 
     rows = []
-    for kind in range(3):
+    # An end is cut in every other column only: its neighbours in the picture stay whole, so nothing of them shows as a hairline.
+    for kind, odd in ((0, 0), (1, 0), (1, 1), (2, 0), (2, 1)):
         row = im.copy()
+        row[-2:, :, 3] = 0
         for c in range(COLS):
             cell = row[:, c * cw:(c + 1) * cw]
-            if kind:
+            if kind and c % 2 == odd:
                 m, s = (cap, shade) if kind == 1 else (cap[:, ::-1], shade[:, ::-1])
                 cell[..., 3] *= m
                 cell[..., :3] *= s[..., None]
