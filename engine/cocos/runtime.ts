@@ -3,7 +3,7 @@
 
 import {
   AudioClip, AudioSource, Color, Component, Graphics, HorizontalTextAlignment, Input, JsonAsset, KeyCode, Label, Node,
-  Rect as CcRect, ResolutionPolicy, Size, Sprite, SpriteFrame, TTFFont, UIOpacity, UITransform, input, resources, sys, view,
+  Rect as CcRect, ResolutionPolicy, Size, ImageAsset, Sprite, SpriteFrame, TTFFont, Texture2D, UIOpacity, UITransform, input, resources, sys, view,
   type EventKeyboard, type EventTouch,
 } from 'cc';
 import type {
@@ -198,15 +198,15 @@ export class ActorImpl implements Actor {
       sprite.trim = false;
       this.node.addChild(holder);
     }
-    holder.getComponent(Sprite)!.spriteFrame = frame;
     const w = frame.originalSize.width, h = frame.originalSize.height;
-    if (this.fit && w > 0 && h > 0) {
-      holder.setScale(this.fit.width / w, this.fit.height / h, 1);
-      this.setSize(this.fit.width, this.fit.height);
-    } else {
-      holder.setScale(1, 1, 1);
-      this.setSize(w, h);
-    }
+    const fw = this.fit && w > 0 && h > 0 ? this.fit.width : w, fh = this.fit && w > 0 && h > 0 ? this.fit.height : h;
+    // How many screen pixels one pixel of the picture gets; below a half, a smaller copy looks better.
+    const shown = w > 0 ? (fw / w) * view.getScaleX() : 1;
+    const use = halved(frame, shown > 0 && shown <= 0.5 ? Math.floor(Math.log2(1 / shown)) : 0);
+    holder.getComponent(Sprite)!.spriteFrame = use.frame;
+    const uw = use.frame.originalSize.width, uh = use.frame.originalSize.height;
+    holder.setScale(uw > 0 ? fw / uw : 1, uh > 0 ? fh / uh : 1, 1);
+    this.setSize(fw, fh);
   }
 
   private placeholder(name: string) {
@@ -278,6 +278,51 @@ export function applyText(label: Label, t: TextDef): void {
     tr.setContentSize(t.width, tr.contentSize.height);
   }
   label.horizontalAlign = t.align === 'left' ? HorizontalTextAlignment.LEFT : t.align === 'right' ? HorizontalTextAlignment.RIGHT : HorizontalTextAlignment.CENTER;
+}
+
+/**
+ * Pictures are stored larger than they are shown (three times, for sharp phone screens). Shrunk in one go by the
+ * graphics card they look jagged on an ordinary screen, and this build targets WebGL 1, which cannot prepare smaller
+ * copies of pictures of any size by itself. So the copies are made here: each is half the one before, and a picture
+ * is drawn from the smallest copy that still has at least as many pixels as the screen shows.
+ * Only whole pictures: in the small copies of a sprite sheet neighbouring frames would run into each other.
+ */
+const wholePictures = new WeakSet<SpriteFrame>();
+const smaller = new WeakMap<SpriteFrame, (SpriteFrame | null)[]>();
+const MAX_HALVINGS = 3;
+
+/** `frame` halved `times` times, or the nearest copy that could be made. */
+function halved(frame: SpriteFrame, times: number): { frame: SpriteFrame; times: number } {
+  if (times <= 0 || !wholePictures.has(frame) || typeof document === 'undefined') return { frame, times: 0 };
+  let list = smaller.get(frame);
+  if (!list) smaller.set(frame, (list = []));
+  let last = frame, done = 0;
+  for (let i = 0; i < Math.min(times, MAX_HALVINGS); i++) {
+    if (list[i] === undefined) {
+      list[i] = null;
+      try {
+        const source = (last.texture as Texture2D).image?.data as CanvasImageSource | null | undefined;
+        const w = Math.round(last.originalSize.width / 2), h = Math.round(last.originalSize.height / 2);
+        if (source && w >= 8 && h >= 8) {
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          const pen = canvas.getContext('2d')!;
+          pen.imageSmoothingEnabled = true;
+          pen.imageSmoothingQuality = 'high';
+          pen.drawImage(source, 0, 0, w, h);
+          const texture = new Texture2D();
+          texture.image = new ImageAsset(canvas);
+          const copy = new SpriteFrame();
+          copy.texture = texture;
+          list[i] = copy;
+        }
+      } catch { /* A picture that cannot be read back is simply drawn from the original. */ }
+    }
+    const copy = list[i];
+    if (!copy) break;
+    last = copy; done = i + 1;
+  }
+  return { frame: last, times: done };
 }
 
 /** Whether the hit areas of two actors overlap. Both must have one. */
@@ -366,7 +411,7 @@ export class Runtime {
 
     for (const [name, file] of Object.entries(a.images ?? {})) jobs.push((next) => {
       resources.load(bare(file) + '/spriteFrame', SpriteFrame, (err, frame) => {
-        if (err) failed('image', name, file); else this.images[name] = frame;
+        if (err) failed('image', name, file); else { wholePictures.add(frame); this.images[name] = frame; }
         next();
       });
     });
