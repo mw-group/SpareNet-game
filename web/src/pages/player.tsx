@@ -394,8 +394,9 @@ function Player({ game, onScore }: { game: Game; onScore: () => void }) {
     };
   }, [full, game.orientation]);
 
+  // In full screen the game stays clear of the camera cut-out and the rounded corners.
   return (
-    <div ref={box} className={full ? 'fixed inset-0 z-50 flex flex-col bg-black' : 'overflow-hidden rounded-3xl border border-line bg-black'}>
+    <div ref={box} className={full ? 'fixed inset-0 z-50 flex flex-col bg-black pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] pt-[env(safe-area-inset-top)]' : 'overflow-hidden rounded-3xl border border-line bg-black'}>
       <div className={cx('relative mx-auto w-full', full ? 'min-h-0 flex-1' : portrait ? 'aspect-[9/16] max-h-[74vh] lg:aspect-auto lg:h-[74vh]' : 'aspect-video max-h-[74vh]')}>
         {playing
           ? <iframe key={round} ref={frame} src={src} title={game.title} allow="fullscreen; gamepad; autoplay" sandbox="allow-scripts allow-same-origin allow-pointer-lock" className="absolute inset-0 h-full w-full border-0" />
