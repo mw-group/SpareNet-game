@@ -2,7 +2,7 @@
 //
 // Jump-and-stomp platformer in seven short levels. Three moves: jump, glide (hold jump while falling),
 // and a ground pound that goes through wooden crates and turns spiky beetles on their backs.
-import { defineGame, type Actor, type Ctx, type ShapeDef, type SheetDef } from '../../../engine/api/core';
+import { defineGame, type Actor, type Ctx, type ShapeDef } from '../../../engine/api/core';
 import { platformer } from '../../../engine/api/platformer';
 
 const W = 960;
@@ -318,64 +318,45 @@ const READY: string[] = [];
 
 /** Display size of every picture. The files may be larger, for sharp screens. */
 const SIZE: Record<string, [number, number]> = {
-  chick: [80, 72], mouse: [72, 52], beetle: [68, 52],
+  chick_body: [48, 50], chick_foot: [18, 16], chick_wing: [22, 15], chick_key: [28, 42], mouse_body: [68, 34], beetle_body: [58, 42],
   marble: [40, 40], plane: [96, 40], crate: [48, 48], jack_shut: [58, 40], jack_open: [64, 104],
   clock_off: [60, 76], clock_on: [60, 76], music_box: [220, 100], sweeper: [300, 400], gear: [30, 30], key: [44, 44], heart: [40, 40], lamp: [120, 170],
   wall1: [1000, 580], wall2: [1000, 580], wall3: [1000, 580], far1: [1680, 460], far2: [1680, 460], far3: [1620, 460], near1: [1680, 330], near2: [1680, 330], near3: [1680, 330],
 };
 
-/** Sheet files are drawn this many times larger than they show. */
-const SHEET_SCALE = 2;
+const IMAGES: Record<string, string> = Object.fromEntries(Object.keys(SIZE).filter((n) => READY.includes(n)).map((n) => [n, n + '.png']));
 
-const cell = (name: string): { frameWidth: number; frameHeight: number } => ({ frameWidth: SIZE[name][0] * SHEET_SCALE, frameHeight: SIZE[name][1] * SHEET_SCALE });
-const once = (...frames: number[]): { frames: number[]; fps: number } => ({ frames, fps: 1 });
-const ALL_SHEETS: Record<string, SheetDef> = {
-  chick: {
-    file: 'chick.png', ...cell('chick'),
-    anims: { idle: { frames: [0, 1], fps: 2 }, pound: once(2), hurt: once(3), run: { frames: [4, 5, 6, 7, 8, 9, 10, 11], fps: 16 }, jump: once(12), fall: once(13), glide: { frames: [14, 15], fps: 14 } },
-  },
-  mouse: { file: 'mouse.png', ...cell('mouse'), anims: { walk: { frames: [0, 1, 2, 3], fps: 9 } } },
-  beetle: { file: 'beetle.png', ...cell('beetle'), anims: { walk: { frames: [0, 1, 2], fps: 7 }, flat: once(3) } },
-};
-const SHEETS: Record<string, SheetDef> = Object.fromEntries(Object.entries(ALL_SHEETS).filter(([n]) => READY.includes(n)));
-const IMAGES: Record<string, string> = Object.fromEntries(Object.keys(SIZE).filter((n) => READY.includes(n) && !ALL_SHEETS[n]).map((n) => [n, n + '.png']));
-
-/** A picture, or the first frame of a sheet, at its display size. */
+/** A picture at its display size. */
 function picture(ctx: Ctx, name: string, x: number, y: number, layer: number, tags: string[] = []): Actor {
   const [width, height] = SIZE[name];
-  return ctx.world.spawn({ x, y, layer, tags, size: { width, height }, ...(SHEETS[name] ? { sheet: { name } } : { image: name }) });
+  return ctx.world.spawn({ x, y, layer, tags, size: { width, height }, image: name });
 }
 
-/** The feet stand this far above the bottom edge of a sheet frame. */
-const FEET_LINE = 4;
+/** One piece of a look: offset from the thing's origin (feet or centre), shape or name of a picture, angle and a role for motion. */
+type Piece = [number, number, ShapeDef | string, number?, string?];
+/** Where a piece goes for a moment: shift, turn, and height for pieces that turn away from the viewer. */
+type Move = [number, number, number, number?];
 
-/** One piece of a look: offset from the thing's origin (feet or centre), shape, angle and a role for motion. */
-type Piece = [number, number, ShapeDef, number?, string?];
-
-/** Something drawn either as a set of shapes or, once its picture exists, as that picture. */
+/**
+ * Something drawn as a set of pieces or, once its own picture exists, as that picture. The toys that walk are
+ * always put together from pieces, so their bodies stay the same picture and cannot tremble.
+ */
 class Look {
-  readonly parts: { a: Actor; ox: number; oy: number; rot: number; role: string }[] = [];
+  readonly parts: { a: Actor; ox: number; oy: number; rot: number; role: string; flip: boolean; size: number }[] = [];
   readonly drawn: boolean;
-  private anim = '';
   /** `foot` tells that the origin is at the feet, so a picture is lifted by half its height. */
   constructor(ctx: Ctx, name: string, layer: number, pieces: Piece[], foot: boolean, tags: string[] = []) {
-    const sheet = SHEETS[name];
-    this.drawn = Boolean(sheet || IMAGES[name]);
+    this.drawn = Boolean(IMAGES[name]);
     if (this.drawn) {
       const a = picture(ctx, name, 0, 0, layer, tags);
-      this.parts.push({ a, ox: 0, oy: foot ? a.height / 2 - (sheet ? FEET_LINE : 0) : 0, rot: 0, role: 'picture' });
-      if (sheet) this.play(Object.keys(sheet.anims!)[0]);
+      this.parts.push({ a, ox: 0, oy: foot ? a.height / 2 : 0, rot: 0, role: 'picture', flip: true, size: 1 });
     } else pieces.forEach(([ox, oy, shape, rot = 0, role = ''], i) => {
-      this.parts.push({ a: put(ctx, 0, 0, layer + i * 0.001, shape, rot, i ? [] : tags), ox, oy, rot, role });
+      const flip = typeof shape === 'string', at = layer + i * 0.001, own = i ? [] : tags;
+      this.parts.push({ a: flip ? picture(ctx, shape, 0, 0, at, own) : put(ctx, 0, 0, at, shape, rot, own), ox, oy, rot, role, flip, size: role === 'smallkey' ? 0.55 : 1 });
     });
   }
-  play(anim: string): void {
-    if (!this.drawn || anim === this.anim) return;
-    this.anim = anim;
-    this.parts[0].a.play(anim);
-  }
   /** Put the whole thing somewhere; `move` may shift single pieces by their role. */
-  place(x: number, y: number, face = 1, angle = 0, sx = 1, sy = 1, move?: (role: string) => [number, number, number] | null): void {
+  place(x: number, y: number, face = 1, angle = 0, sx = 1, sy = 1, move?: (role: string) => Move | null): void {
     const c = Math.cos((angle * Math.PI) / 180), s = Math.sin((angle * Math.PI) / 180);
     for (const p of this.parts) {
       const m = p.role && move ? move(p.role) : null;
@@ -383,8 +364,8 @@ class Look {
       p.a.x = x + face * (ox * c - oy * s);
       p.a.y = y + ox * s + oy * c;
       p.a.angle = face * (p.rot + (m ? m[2] : 0) + angle);
-      p.a.scaleX = sx * (this.drawn ? face : 1);
-      p.a.scaleY = sy;
+      p.a.scaleX = sx * p.size * (p.flip ? face : 1);
+      p.a.scaleY = sy * p.size * (m?.[3] ?? 1);
     }
   }
   set alpha(v: number) { for (const p of this.parts) p.a.alpha = v; }
@@ -473,7 +454,9 @@ class Chick {
   sy = 1;
 
   constructor(ctx: Ctx) {
-    this.body = new Look(ctx, 'chick', 10, [
+    this.body = new Look(ctx, 'chick', 10, IMAGES.chick_body ? [
+      [-31, 25, 'chick_key', 0, 'key'], [-5, 8, 'chick_foot', 0, 'legB'], [9, 8, 'chick_foot', 0, 'legA'], [3, 32, 'chick_body', 0, 'body'], [-4, 28, 'chick_wing', 0, 'wing'],
+    ] : [
       // The key in its back turns while it moves; its two loops swap places to look like a rotation.
       [-22, 25, rect(18, 6, PAL.steelLight, 2), 0, 'body'], [-33, 34, circle(9, PAL.key), 0, 'keyA'], [-33, 16, circle(9, PAL.keyDark), 0, 'keyB'],
       [-33, 34, circle(4, PAL.steelLight), 0, 'keyA'], [-33, 16, circle(4, PAL.steelLight), 0, 'keyB'],
@@ -502,15 +485,11 @@ class Chick {
     this.spin = approach(this.spin, 0, 1500 * dt);
     this.sx += (1 - this.sx) * ease(13, dt);
     this.sy += (1 - this.sy) * ease(13, dt);
-    const bob = p.grounded ? (speed > 0.1 ? Math.abs(Math.sin(this.run)) * 3 : Math.sin(this.t * 3) * 0.8) : 0;
-    if (this.body.drawn) {
-      this.body.play(p.hurt ? 'hurt' : p.pound ? 'pound' : p.glide ? 'glide' : !p.grounded ? (p.vy > 0 ? 'jump' : 'fall') : speed > 0.1 ? 'run' : 'idle');
-      this.body.place(p.x, p.foot, p.face, -this.spin, this.sx, this.sy);
-      return;
-    }
+    const bob = p.grounded ? (speed > 0.1 ? Math.sin(this.run) ** 2 * 1.4 : Math.sin(this.t * 3) * 0.8) : 0;
     const tilt = p.hurt ? 16 : p.asleep ? -8 : p.pound ? -this.spin : p.grounded ? -speed * 6 : clamp(p.vy * 0.02, -10, 10);
     this.body.place(p.x, p.foot, p.face, tilt, this.sx, this.sy, (role) => {
       const c = Math.cos(this.turn);
+      if (role === 'key') return [0, bob, 0, Math.sign(c) * Math.max(0.12, Math.abs(c))];
       if (role === 'keyA') return [0, (c - 1) * 9 + bob, 0];
       if (role === 'keyB') return [0, (1 - c) * 9 + bob, 0];
       if (role === 'wing') return p.glide ? [-3, 8 + Math.sin(this.t * 48) * 6, 40 + Math.sin(this.t * 48) * 45] : !p.grounded ? [-2, 5, p.vy > 0 ? -20 : 45] : [0, bob, 0];
@@ -846,15 +825,22 @@ interface Pins { l: number; r: number; y: number }
 
 const SCORE: Record<FoeKind, number> = { mouse: 100, beetle: 150, marble: 50 };
 
+/** The turning wheels of the mouse, and its key, which is the chick's at half size. */
+const MOUSE_PARTS: Piece[] = [
+  [-13, 6, circle(6, PAL.ink)], [-13, 6, rect(3, 9, PAL.steelLight, 1), 0, 'wheel'], [12, 6, circle(6, PAL.ink)], [12, 6, rect(3, 9, PAL.steelLight, 1), 0, 'wheel'],
+  [-10, 41, 'chick_key', -90, 'smallkey'], [2, 21, 'mouse_body'],
+];
+const BEETLE_LEGS: Piece[] = [[-14, 4, rect(6, 10, PAL.ink, 2), 0, 'legB'], [0, 4, rect(6, 10, PAL.ink, 2), 0, 'legA'], [14, 4, rect(6, 10, PAL.ink, 2), 0, 'legB']];
+
 const FOE_PIECES: Record<FoeKind, Piece[]> = {
-  mouse: [
+  mouse: IMAGES.mouse_body && IMAGES.chick_key ? MOUSE_PARTS : [
     [-26, 12, rect(20, 4, PAL.mousePink, 2), -14, 'tail'], [-10, 6, circle(6, PAL.ink)], [11, 6, circle(6, PAL.ink)],
     [0, 17, rect(42, 23, PAL.mouse, 11)], [15, 14, rect(22, 16, PAL.mouse, 8)], [-4, 13, rect(28, 9, PAL.mouseDark, 4)],
     [4, 31, circle(8, PAL.mouseDark)], [4, 31, circle(4.5, PAL.mousePink)], [27, 14, circle(3.5, PAL.mousePink)], [16, 20, circle(3, PAL.ink)],
     [-10, 33, rect(4, 10, PAL.steelLight)], [-10, 40, rect(16, 6, PAL.key, 3), 0, 'key'],
   ],
-  beetle: [
-    [-14, 4, rect(6, 10, PAL.ink, 2), 0, 'legB'], [0, 4, rect(6, 10, PAL.ink, 2), 0, 'legA'], [14, 4, rect(6, 10, PAL.ink, 2), 0, 'legB'],
+  beetle: IMAGES.beetle_body ? [...BEETLE_LEGS, [1, 25, 'beetle_body']] : [
+    ...BEETLE_LEGS,
     [-15, 33, rect(5, 17, PAL.pin, 1), 28], [-2, 37, rect(5, 19, PAL.pin, 1)], [11, 34, rect(5, 17, PAL.pin, 1), -26],
     [0, 19, rect(48, 26, PAL.beetle, 13)], [0, 11, rect(46, 9, PAL.beetleDark, 4)], [23, 16, circle(9, PAL.beetleDark)], [26, 18, circle(3, PAL.gold)],
     [-10, 22, circle(4, PAL.beetleDark)], [4, 24, circle(4, PAL.beetleDark)],
@@ -1064,7 +1050,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
 
   let hearts = HEARTS, score = data.score ?? 0, taken = data.gears ?? 0, elapsed = data.time ?? 0, from = data.from, kept = taken;
   let mode: 'play' | 'fallen' | 'dead' | 'won' = 'play', modeTime = 0, finished = false;
-  let buffer = 0, rising = false, glide = GLIDE_TIME, invuln = 0, stun = 0, pound = 0, combo = 0, chime = 0, chimeTime = 0, wasGrounded = true, wasDown = false, camX = 0, camY = 0, look = 90, t = 0;
+  let buffer = 0, rising = false, glide = GLIDE_TIME, invuln = 0, stun = 0, pound = 0, combo = 0, chime = 0, chimeTime = 0, wasGrounded = true, wasDown = false, camX = 0, camY = 0, look = 80, lead = 80, t = 0;
   let safe = { x: startX, y: startY };
   // Gears behind a checkpoint were counted before the continue.
   if (data.from !== undefined) for (const g of gears) if (g.x < data.from) { g.taken = true; for (const a of g.parts) a.visible = false; }
@@ -1311,10 +1297,9 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       }
       const face = f.vx > 0 ? 1 : -1;
       if (ball) f.look.place(f.x, f.y, 1, (f.t * 480) % 360);
-      else if (f.flipped > 0) { f.look.play('flat'); f.look.place(f.x, f.y + 38 + (f.flipped < 1 ? Math.sin(f.t * 40) * 2 : 0), face, f.look.drawn ? 0 : 180); }
+      else if (f.flipped > 0) f.look.place(f.x, f.y + 38 + (f.flipped < 1 ? Math.sin(f.t * 40) * 2 : 0), face, 180);
       else {
-        f.look.play('walk');
-        f.look.place(f.x, f.y, face, 0, 1, 1, (role) => (role === 'key' ? [0, 0, f.t * 200] : role === 'tail' ? [0, 0, Math.sin(f.t * 9) * 12] : [Math.sin(f.t * 11 + (role === 'legA' ? 0 : 3)) * 3, 0, Math.sin(f.t * 11 + (role === 'legA' ? 0 : 3)) * 18]));
+        f.look.place(f.x, f.y, face, 0, 1, 1, (role) => (role === 'smallkey' ? [0, 0, 0, Math.cos(f.t * 5)] : role === 'wheel' ? [0, 0, -f.t * 500] : role === 'key' ? [0, 0, f.t * 200] : role === 'tail' ? [0, 0, Math.sin(f.t * 9) * 12] : [Math.sin(f.t * 11 + (role === 'legA' ? 0 : 3)) * 3, 0, Math.sin(f.t * 11 + (role === 'legA' ? 0 : 3)) * 18]));
       }
 
       const cy = f.y + (ball ? 0 : 17);
@@ -1493,7 +1478,9 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
 
   const moveCamera = (dt: number, snap = false): void => {
     const running = sweeper.on && !sweeper.done;
-    look += ((running ? 60 : pose.face * 90) - look) * (snap ? 1 : ease(2.4, dt));
+    // Smoothed twice, so the view starts moving softly after a turn instead of being thrown to the other side.
+    lead += ((running ? 60 : pose.face * 80) - lead) * (snap ? 1 : ease(3, dt));
+    look += (lead - look) * (snap ? 1 : ease(3, dt));
     const k = (rate: number): number => (snap ? 1 : ease(rate, dt)), foot = body.y - BODY_H / 2;
     const wantX = clamp(body.x + look, W / 2, map.width - W / 2);
     const under = Math.max(0, floorAt(body.x, foot + 30, true)), floor = Number.isFinite(under) && under > 0 ? under : safe.y;
@@ -1573,7 +1560,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
 
 export default defineGame({
   screen: { width: W, height: H, orientation: 'landscape' },
-  assets: { images: IMAGES, sheets: SHEETS, sounds: SOUNDS, music: MUSIC },
+  assets: { images: IMAGES, sounds: SOUNDS, music: MUSIC },
   actions: {
     move: { kind: 'stick', label: 'Move', keys: 'both' },
     pound: { kind: 'button', label: 'Pound', keys: ['KeyJ', 'KeyX', 'Enter'] },

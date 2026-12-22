@@ -1,6 +1,6 @@
 # 发条小鸡：图片清单
 
-现在的画面全部用形状画，图片到位后逐项替换。换图方法：图片放进 `assets/`，再把文件名（不带 .png）加进 `main.ts` 的 `READY`，没加的继续用形状。表里是显示尺寸；普通图片画成 3 倍，精灵表和背景固定 2 倍（精灵表按像素切格，必须正好 2 倍）。
+现在的画面全部用形状画，图片到位后逐项替换。换图方法：图片放进 `assets/`，再把文件名（不带 .png）加进 `main.ts` 的 `READY`，没加的继续用形状。表里是显示尺寸；普通图片画成 3 倍，背景 2 倍。
 
 ## 共同画风（每条提示词前面都加上）
 
@@ -8,19 +8,20 @@
 
 主要颜色：墙 `#1d4b57` 到 `#478f93`，木架 `#a8683a`，架面 `#efc07c`，小鸡黄 `#ffd23f`，嘴和脚 `#ff8a3d`，发条红 `#d94b57`，齿轮金 `#ffd84a`，惊吓盒 `#3aa7a0`，刺甲虫紫 `#7b4fb3`。
 
-## 第一批：主角和小怪（透明背景）
+## 第一批：会走动的玩具（透明背景，只画零件）
 
-精灵表：每格同样大小，从左到右、从上到下排列，脚底贴在每格底边往上 4 像素（2 倍图里是 8 像素）的同一条线上，各格角色大小一致、水平位置一致，全部朝右。
+走动的角色不画动作表：每次重画的身体都会差一点，连起来会抖。身体只有一张图，脚、翅膀、发条、轮子由代码来动，受伤、下砸、翻倒也由代码转动。全部朝右，内容贴满图片四边。
 
-| 文件 | 单格显示尺寸 | 格数（列×行） | 整张像素 | 内容 |
-| --- | --- | --- | --- | --- |
-| `chick.png` | 80×72 | 4×4 | 640×576 | 第 1 行：站立 2 格、下砸（缩成一团脚朝下）、受伤。第 2、3 行：跑步 8 格循环。第 4 行：上升、下落、滑翔 2 格（翅膀张开，上、下） |
-| `mouse.png` | 72×52 | 4×1 | 576×104 | 发条老鼠走路 4 格 |
-| `beetle.png` | 68×52 | 4×1 | 544×104 | 刺甲虫走路 3 格、第 4 格仰面朝天 |
+| 文件 | 显示尺寸 | 提示词 |
+| --- | --- | --- |
+| `chick_body.png` | 48×50 | A round yellow tin body of a wind-up chick with a riveted seam down its middle, small orange beak on the right, one open eye, two small tufts on top. No key, no wing, no feet |
+| `chick_foot.png` | 18×16 | One orange tin foot with a short leg, toes to the right, flat sole on the bottom edge, leg reaching the top edge |
+| `chick_wing.png` | 22×15 | One small darker yellow tin wing, root at the right end, tip to the left |
+| `chick_key.png` | 28×42 | A red winding key seen from the side, two round loops one above the other at the left, a short grey steel stem pointing to the right at half height |
+| `mouse_body.png` | 68×34 | A grey tin mouse body with round ears, pink nose at the right and a thin pink tail at the left, flat underside. No wheels, no key |
+| `beetle_body.png` | 58×42 | A purple tin beetle with three shiny steel pins standing up on its shell, gold eye at the right, flat underside. No legs |
 
-- `chick.png`：A round yellow tin wind-up chick with a riveted seam down its middle, small orange beak and feet, tiny wings, and a large red winding key with two round loops in its back. Same chick in every frame.
-- `mouse.png`：A grey tin wind-up mouse on small wheels, round ears, pink nose, thin pink tail, small red winding key on its back.
-- `beetle.png`：A purple tin beetle with three shiny steel pins standing up on its shell, gold eye, short black legs.
+老鼠背上的发条用 `chick_key.png` 缩小，轮子和甲虫的腿由代码画。`mouse_body` 和 `chick_key` 要一起加进 `READY`。
 
 ## 第二批：场景物件（透明背景）
 
