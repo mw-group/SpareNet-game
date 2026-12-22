@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Dark is the default theme. A light theme only swaps these variables. */
+/* Dark is the default theme. Every other theme only swaps these variables. */
 :root {
   --bg: #0b0c10;
   --panel: #12141b;
@@ -34,6 +34,24 @@
   --warn: #b45309;
   --err: #dc2626;
   color-scheme: light;
+}
+
+/* Colour themes: dark surfaces tinted with the theme colour, which also becomes the accent. */
+[data-theme="red"]    { --pri: #f2545b; --pri-ink: #ffffff; }
+[data-theme="blue"]   { --pri: #4b8dff; --pri-ink: #ffffff; }
+[data-theme="green"]  { --pri: #34c77b; --pri-ink: #05200f; }
+[data-theme="orange"] { --pri: #ff8a3d; --pri-ink: #2a1200; }
+[data-theme="yellow"] { --pri: #f5c542; --pri-ink: #2a2000; }
+[data-theme="pink"]   { --pri: #ff6fae; --pri-ink: #2b0a1a; }
+[data-theme="purple"] { --pri: #a36bff; --pri-ink: #ffffff; }
+[data-theme="red"], [data-theme="blue"], [data-theme="green"], [data-theme="orange"],
+[data-theme="yellow"], [data-theme="pink"], [data-theme="purple"] {
+  --bg: color-mix(in srgb, var(--pri) 5%, #0a0b0e);
+  --panel: color-mix(in srgb, var(--pri) 8%, #111318);
+  --card: color-mix(in srgb, var(--pri) 10%, #16181f);
+  --soft: color-mix(in srgb, var(--pri) 14%, #1d2029);
+  --line: color-mix(in srgb, var(--pri) 22%, #282c38);
+  --pri-s: color-mix(in srgb, var(--pri) 16%, transparent);
 }
 
 @theme inline {

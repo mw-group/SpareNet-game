@@ -1,7 +1,7 @@
 // Player site: home, browse, rankings and the game page.
 
 import {
-  ChevronRight, Clock, Flag, GitFork, Heart, Maximize, Minimize, Play, RotateCcw, Share2, SlidersHorizontal, Star, Trophy, Users,
+  ChevronLeft, ChevronRight, Clock, Flag, GitFork, Heart, Maximize, Minimize, Play, RotateCcw, Share2, SlidersHorizontal, Star, Trophy, Users,
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { CATEGORIES, GAMES, LEADERBOARD, categoryName, gameById, type Category, type Game } from '../data';
@@ -73,36 +73,102 @@ function Row({ title, to, games }: { title: string; to: string; games: Game[] })
   );
 }
 
+/** Editors' picks as a row of cards that scrolls sideways. The nearer a card is to the middle, the larger it is. */
+function FeaturedRow({ games }: { games: Game[] }) {
+  const t = useT();
+  const row = useRef<HTMLDivElement>(null);
+  const n = games.length;
+  // The list is laid out three times so there is always a neighbour on both sides; the row quietly
+  // jumps back to the middle copy whenever it comes to rest in an outer one.
+  const cards = useMemo(() => [...games, ...games, ...games], [games]);
+  const [at, setAt] = useState(n);
+  const rest = useRef(0);
+
+  // Size and brightness follow the scroll position continuously.
+  const shape = () => {
+    const el = row.current;
+    if (!el) return;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const mid = el.scrollLeft + el.clientWidth / 2;
+    let best = 0, bestGap = Infinity;
+    el.querySelectorAll<HTMLElement>('[data-card]').forEach((card, i) => {
+      const gap = Math.abs(card.offsetLeft + card.offsetWidth / 2 - mid);
+      const near = Math.max(0, 1 - gap / (card.offsetWidth * 1.7));
+      card.style.transform = still ? '' : `scale(${(0.62 + 0.38 * near).toFixed(3)})`;
+      card.style.opacity = (0.3 + 0.7 * near * near).toFixed(3);
+      card.style.zIndex = String(Math.round(near * 10));
+      if (gap < bestGap) { bestGap = gap; best = i; }
+    });
+    setAt(best);
+    window.clearTimeout(rest.current);
+    rest.current = window.setTimeout(() => { if (best < n || best >= 2 * n) go(n + (best % n), false); }, 160);
+  };
+  const go = (i: number, smooth = true) => {
+    const el = row.current;
+    const card = el?.querySelectorAll<HTMLElement>('[data-card]')[i];
+    if (!el || !card) return;
+    const left = card.offsetLeft + card.offsetWidth / 2 - el.clientWidth / 2;
+    if (smooth) el.scrollTo({ left, behavior: 'smooth' });
+    else { el.style.scrollSnapType = 'none'; el.scrollLeft = left; el.style.scrollSnapType = ''; }
+  };
+  useEffect(() => {
+    go(n, false);
+    shape();
+    window.addEventListener('resize', shape);
+    return () => { window.removeEventListener('resize', shape); window.clearTimeout(rest.current); };
+  }, [n]);
+
+  return (
+    <section className="relative -mx-4 lg:-mx-8" aria-label={t("Editors' picks", '編集部おすすめ', '编辑推荐')}>
+      <div ref={row} onScroll={shape} tabIndex={0}
+        onKeyDown={(e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(at + 1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(at - 1); } }}
+        className="row-scroll flex snap-x snap-mandatory items-center overflow-x-auto py-3 outline-none">
+        {/* Spacers let the first and the last card reach the middle. */}
+        <div className="w-[calc(50%-min(41vw,380px))] shrink-0" />
+        {cards.map((x, i) => (
+          <div key={i} data-card className="relative -mx-[min(4vw,40px)] w-[min(82vw,760px)] shrink-0 snap-center will-change-transform">
+            <a href={'/g/' + x.id}
+              onClick={(e) => {
+                // A card at the side comes to the middle first; the middle card opens the game.
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                e.preventDefault();
+                if (i === at) navigate('/g/' + x.id); else go(i);
+              }}
+              className={cx('relative block overflow-hidden rounded-3xl border transition-[border-color,box-shadow] duration-200', i === at ? 'border-pri shadow-[0_24px_70px_-18px_color-mix(in_srgb,var(--pri)_60%,transparent)]' : 'border-line')}>
+              <Cover colors={x.cover} title="" className="aspect-[16/10] w-full sm:aspect-[16/8]" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-4 sm:p-7">
+                <Pill tone="pri"><Star size={12} />{t("Editors' pick", '編集部おすすめ', '编辑推荐')}</Pill>
+                <h2 className="mt-2 truncate text-2xl font-semibold tracking-tight text-white sm:text-4xl">{x.title}</h2>
+                <p className="mt-1 line-clamp-2 max-w-xl text-sm text-white/80 sm:text-base">{x.blurb}</p>
+                <span className={cx('mt-3 inline-flex h-11 items-center gap-2 rounded-full bg-pri px-5 font-medium text-pri-ink transition-opacity', i === at ? 'opacity-100' : 'opacity-0')}><Play size={17} />{t('Play now', '今すぐプレイ', '立即开玩')}</span>
+              </div>
+            </a>
+          </div>
+        ))}
+        <div className="w-[calc(50%-min(41vw,380px))] shrink-0" />
+      </div>
+      <div className="pointer-events-none absolute inset-y-0 left-3 right-3 z-20 hidden items-center justify-between sm:flex">
+        <IconButton label={t('Previous', '前へ', '上一个')} className="pointer-events-auto bg-black/55 text-white hover:bg-black/75" onClick={() => go(at - 1)}><ChevronLeft size={22} /></IconButton>
+        <IconButton label={t('Next', '次へ', '下一个')} className="pointer-events-auto bg-black/55 text-white hover:bg-black/75" onClick={() => go(at + 1)}><ChevronRight size={22} /></IconButton>
+      </div>
+      <div className="mt-1 flex justify-center gap-1.5">
+        {games.map((x, i) => (
+          <button key={x.id} type="button" aria-label={x.title} onClick={() => go(n + i)} className={cx('h-1.5 rounded-full transition-all', i === at % n ? 'w-6 bg-pri' : 'w-1.5 bg-line hover:bg-mute')} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export function HomePage() {
   const t = useT();
   const featured = GAMES.filter((x) => x.featured);
-  const [at, setAt] = useState(0);
-  const hero = featured[at % featured.length];
   const popular = [...GAMES].sort((a, b) => b.plays - a.plays).slice(0, 6);
   const fresh = [...GAMES].sort((a, b) => b.created.localeCompare(a.created)).slice(0, 6);
   return (
     <>
-      <section className="grid gap-3 lg:grid-cols-[1fr_300px] 2xl:grid-cols-[1fr_380px]">
-        <Link to={'/g/' + hero.id} className="group relative block overflow-hidden rounded-3xl border border-line">
-          <Cover colors={hero.cover} title={hero.title} big className="aspect-[16/10] w-full sm:aspect-auto sm:h-[clamp(280px,48vh,620px)]" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
-            <Pill tone="pri"><Star size={12} />{t("Editors' pick", '編集部おすすめ', '编辑推荐')}</Pill>
-            <h1 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">{hero.title}</h1>
-            <p className="mt-1 max-w-xl text-white/80">{hero.blurb}</p>
-            <span className="mt-4 inline-flex h-11 items-center gap-2 rounded-full bg-pri px-5 font-medium text-pri-ink"><Play size={17} />{t('Play now', '今すぐプレイ', '立即开玩')}</span>
-          </div>
-        </Link>
-        <div className="row-scroll -mx-4 flex gap-3 overflow-x-auto px-4 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0">
-          {featured.map((x, i) => (
-            <button key={x.id} type="button" onClick={() => setAt(i)}
-              className={cx('flex w-56 shrink-0 items-center gap-3 rounded-2xl border p-2 text-left transition lg:w-auto', i === at % featured.length ? 'border-pri bg-pri-s' : 'border-line bg-card hover:border-mute')}>
-              <Cover colors={x.cover} title="" className="h-14 w-20 shrink-0 rounded-xl" />
-              <span className="min-w-0"><span className="block truncate font-medium">{x.title}</span><span className="block truncate text-[13px] text-dim">{categoryName(x.category, t)}</span></span>
-            </button>
-          ))}
-        </div>
-      </section>
+      <FeaturedRow games={featured} />
 
       <section className="row-scroll -mx-4 mt-6 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0">
         {CATEGORIES.map((c) => (

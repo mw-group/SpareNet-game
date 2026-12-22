@@ -2,8 +2,8 @@
 // console frame (side menu) shared by the creator studio and the company admin.
 
 import {
-  ChevronRight, Compass, Gamepad2, Home, Images, LayoutGrid, Menu, Moon, Search, ShieldCheck,
-  Sparkles, Sun, Trophy, Users, Wallet, X, type LucideIcon,
+  ChevronRight, Compass, Gamepad2, Home, Images, LayoutGrid, Menu, Palette, Search, ShieldCheck,
+  Sparkles, Trophy, Users, Wallet, X, type LucideIcon,
 } from 'lucide-react';
 import { CN, JP, US } from 'country-flag-icons/react/1x1';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
@@ -54,13 +54,58 @@ function LangMenu() {
   );
 }
 
-function useTheme() {
-  const [theme, set] = useState(() => localStorage.getItem('mw.theme') ?? 'dark');
+// The swatch is what the menu shows; the real colours of each theme live in app.css.
+const THEMES = [
+  { id: 'dark', swatch: '#0b0c10', en: 'Dark', ja: 'ダーク', zh: '深色' },
+  { id: 'light', swatch: '#f5f6fa', en: 'Light', ja: 'ライト', zh: '浅色' },
+  { id: 'red', swatch: '#f2545b', en: 'Red', ja: 'レッド', zh: '红色' },
+  { id: 'orange', swatch: '#ff8a3d', en: 'Orange', ja: 'オレンジ', zh: '橙色' },
+  { id: 'yellow', swatch: '#f5c542', en: 'Yellow', ja: 'イエロー', zh: '黄色' },
+  { id: 'green', swatch: '#34c77b', en: 'Green', ja: 'グリーン', zh: '绿色' },
+  { id: 'blue', swatch: '#4b8dff', en: 'Blue', ja: 'ブルー', zh: '蓝色' },
+  { id: 'purple', swatch: '#a36bff', en: 'Purple', ja: 'パープル', zh: '紫色' },
+  { id: 'pink', swatch: '#ff6fae', en: 'Pink', ja: 'ピンク', zh: '粉色' },
+] as const;
+
+function savedTheme(): string {
+  const saved = localStorage.getItem('mw.theme');
+  return THEMES.some((x) => x.id === saved) ? saved! : 'dark';
+}
+
+/** Palette button; a click opens the list of themes. The choice is kept on this device. */
+function ThemeMenu() {
+  const t = useT();
+  const [theme, setTheme] = useState(savedTheme);
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     localStorage.setItem('mw.theme', theme);
   }, [theme]);
-  return { theme, toggle: () => set(theme === 'dark' ? 'light' : 'dark') };
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); };
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    document.addEventListener('pointerdown', away);
+    document.addEventListener('keydown', key);
+    return () => { document.removeEventListener('pointerdown', away); document.removeEventListener('keydown', key); };
+  }, [open]);
+  return (
+    <div ref={box} className="relative shrink-0">
+      <IconButton label={t('Theme', 'テーマ', '主题')} onClick={() => setOpen(!open)}><Palette size={20} /></IconButton>
+      {open && (
+        <ul role="menu" className="absolute right-0 top-full z-40 mt-1 min-w-40 rounded-xl border border-line bg-panel p-1 shadow-[0_16px_48px_rgba(0,0,0,.45)]">
+          {THEMES.map((x) => (
+            <li key={x.id} role="menuitemradio" aria-checked={x.id === theme} onClick={() => { setTheme(x.id); setOpen(false); }}
+              className={cx('flex cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 hover:bg-soft', x.id === theme && 'bg-soft font-medium text-pri')}>
+              <span className="block h-5 w-5 shrink-0 rounded-full border border-mute/50" style={{ background: x.swatch }} />
+              {t(x.en, x.ja, x.zh)}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
 }
 
 function Brand({ to, tag }: { to: string; tag?: string }) {
@@ -74,14 +119,10 @@ function Brand({ to, tag }: { to: string; tag?: string }) {
 }
 
 function Tools() {
-  const t = useT();
-  const { theme, toggle } = useTheme();
   return (
     <>
       <LangMenu />
-      <IconButton label={theme === 'dark' ? t('Light theme', 'ライトテーマ', '浅色主题') : t('Dark theme', 'ダークテーマ', '深色主题')} onClick={toggle}>
-        {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
-      </IconButton>
+      <ThemeMenu />
     </>
   );
 }
