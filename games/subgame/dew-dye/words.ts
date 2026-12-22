@@ -1,0 +1,45 @@
+// Dew & Dye, every word on the screen in English, Japanese and Chinese.
+
+export type Lang = 'en' | 'ja' | 'zh';
+export type Line = [string, string, string];
+export const pick = (line: Line, lang: Lang): string => line[lang === 'en' ? 0 : lang === 'ja' ? 1 : 2];
+
+export const WORDS: Record<string, Line> = {
+  title: ['Dew & Dye', 'しずく染め', '染露珠'],
+  subtitle: ['Free the ladybugs asleep in the dew', '朝露に眠るてんとう虫を起こそう', '唤醒睡在露珠里的瓢虫'],
+  play: ['Play level #', 'ステージ # へ', '开始第 # 关'],
+  levels: ['All levels', 'ステージ一覧', '全部关卡'],
+  help: ['How to play', '遊び方', '玩法'],
+  ranking: ['Ranking', 'ランキング', '排行榜'],
+  best: ['Total score #', '合計スコア #', '总得分 #'],
+  level: ['Level #', 'ステージ #', '第 # 关'],
+  shots: ['shots', 'のこり', '剩余'],
+  next: ['swap', '交換', '交换'],
+  slide: ['slide to aim, let go to shoot', 'すべらせて狙い、はなして発射', '滑动瞄准，松手发射'],
+  cancel: ['let go here to cancel', 'ここではなすと中止', '在这里松手则取消'],
+  help1: ['Slide below, or point above, and let go.\nThree or more drops alike pop.', '下をすべらせるか上を指して、はなすと発射。\n同じ色が3つそろうとはじける。', '在下方滑动，或直接指向上方，松手发射。\n三颗以上同色露珠会弹开。'],
+  help2: ['Every shot dyes the drops it touches.\nMixed colours pop in threes too.', '当たったしずくは色がまざる。\nまざった色も3つではじける。', '露珠碰到就会染色混合。\n混合色满三颗同样会弹开。'],
+  help3: ['Ladybugs wake when a drop beside them pops,\nor when they fall. Wake them all.', 'となりがはじけるか、落ちると目をさます。\nみんな起こせばクリア。', '旁边的露珠弹开，或者掉下来，\n瓢虫就会醒。全部唤醒就过关。'],
+  hintDye: ['Shots dye what they touch', '当たると色がまざる', '碰到就会染色'],
+  hintDyeText: ['Two colours make a third.\nMixed drops do not change again.', '2色で新しい色になる。\nまざった色はもう変わらない。', '两种颜色混成第三种。\n混合过的不会再变。'],
+  hintClear: ['Clear dew', '透明なしずく', '透明露珠'],
+  hintClearText: ['It takes the colour of the shot\nthat touches it.', '当たったしずくと\n同じ色になる。', '被碰到就变成\n射出的那种颜色。'],
+  hintStone: ['Pebbles', '小石', '小石子'],
+  hintStoneText: ['They never pop.\nCut them loose and they fall.', 'はじけない。\nまわりを切りはなすと落ちる。', '不会弹开。\n断开上面的连接就会掉下。'],
+  ok: ['Got it', 'わかった', '知道了'],
+  paused: ['Paused', '一時停止', '暂停'],
+  goOn: ['Continue', 'つづける', '继续'],
+  again: ['Start over', 'やりなおす', '重新开始'],
+  toLevels: ['Levels', '一覧へ', '选关'],
+  toTitle: ['Title', 'タイトルへ', '回到标题'],
+  won: ['Good morning!', 'おはよう！', '早上好！'],
+  lost: ['Out of dew', 'しずくがなくなった', '露珠用完了'],
+  left: ['Still asleep: #', 'まだ寝ている：#', '还在睡：#'],
+  more: ['Watch an ad: # more shots', '広告を見て # 発ふやす', '看广告加 # 发'],
+  nextLevel: ['Next level', '次のステージ', '下一关'],
+  score: ['Score #', 'スコア #', '得分 #'],
+  record: ['New best!', '新記録！', '新纪录！'],
+  noRoom: ['No room there', 'そこには入らない', '那里放不下'],
+  awake: ['Awake!', '起きた！', '醒了！'],
+  all: ['Every garden is awake!', '庭じゅうが目をさました！', '整座花园都醒了！'],
+};
