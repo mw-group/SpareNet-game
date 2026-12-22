@@ -491,8 +491,8 @@ const LACQUER_FACES: Record<string, Face> = {
   sign: IMAGES.sign ? cut('sign', 26, 18, 26, 18)
     : { color: '#6b4630', color2: '#4a2e22', radius: 10, edge: 4, edgeColor: '#2a1812', border: { color: '#c9a25a', width: 2 }, shadow: { color: '#00000060', dy: 4, blur: 8 } },
   groove: { color: '#0c0818', color2: '#1d1636', radius: 9, border: { color: '#c9a25a', width: 2 } },
-  fill: { color: '#ffe29a', color2: '#f08a2c', radius: 6, gloss: 0.4 },
-  fillLow: { color: '#ff8f8a', color2: '#c81f35', radius: 6, gloss: 0.4 },
+  fill: { border: { color: '#ffffff40', width: 1 }, shadow: { color: '#00000000' }, color: '#ffe29a', color2: '#f08a2c', radius: 6, gloss: 0.4 },
+  fillLow: { border: { color: '#ffffff40', width: 1 }, shadow: { color: '#00000000' }, color: '#ff8f8a', color2: '#c81f35', radius: 6, gloss: 0.4 },
   choice: { color: '#ffd98a30', color2: '#ffb84d30', radius: 20, border: { color: '#ffe6a8', width: 3 }, shadow: { color: '#ffb84d90', dy: 0, blur: 14 } },
 };
 /** The same faces for the engine's own windows (pause). */
