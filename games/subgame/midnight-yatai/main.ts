@@ -585,6 +585,14 @@ const DISHES: Line[] = [
 /** Name → file in assets/. A name that is missing here is drawn from shapes. See art.md. */
 const IMAGES: Record<string, string> = {};
 
+/** Size on screen of every picture, as listed in art.md. The files themselves may be larger. */
+function sizeOf(name: string): { width: number; height: number } {
+  if (name.indexOf('food') === 0) return { width: 80, height: 80 };
+  if (name.indexOf('guest') === 0 || name.indexOf('happy') === 0) return { width: 200, height: 270 };
+  const side = ({ pot: 86, ember: 92, ice1: 88, crate1: 88 } as Record<string, number>)[name] ?? 90;
+  return { width: side, height: side };
+}
+
 const W = 720;
 const H = 1360;
 const CELL = 92;
@@ -669,7 +677,7 @@ class Group {
   constructor(ctx: Ctx, parts: Part[], x: number, y: number, layer: number, tags: string[] = []) {
     parts.forEach((p, n) => {
       const def = { x: x, y: y, layer: layer, tags: n === 0 ? tags : [] };
-      if (p[0] === 'i') this.parts.push({ a: ctx.world.spawn({ ...def, image: p[1] }), x: 0, y: 0, angle: 0 });
+      if (p[0] === 'i') this.parts.push({ a: ctx.world.spawn({ ...def, image: p[1], size: sizeOf(p[1]) }), x: 0, y: 0, angle: 0 });
       else if (p[0] === 'c') this.parts.push({ a: ctx.world.spawn({ ...def, shape: { kind: 'circle', radius: p[3], color: p[4] } }), x: p[1], y: p[2], angle: 0 });
       else this.parts.push({ a: ctx.world.spawn({ ...def, shape: { kind: 'rect', width: p[3], height: p[4], color: p[5], radius: p[6] ?? 0 } }), x: p[1], y: p[2], angle: p[7] ?? 0 });
     });
@@ -886,7 +894,7 @@ function startMusic(ctx: Ctx): void {
 interface Progress { best: number[]; stars: number[]; open: number }
 
 function progress(ctx: Ctx): Progress {
-  return ctx.save.get<Progress>('midnight-yatai.progress', { best: [], stars: [], open: 1 });
+  return ctx.save.get<Progress>('progress', { best: [], stars: [], open: 1 });
 }
 
 function total(p: Progress): number {
@@ -1525,7 +1533,7 @@ function playScene(ctx: Ctx, data?: unknown): void {
     saved.best[levelNo - 1] = Math.max(old, night.score);
     saved.stars[levelNo - 1] = Math.max(saved.stars[levelNo - 1], stars);
     saved.open = clamp(Math.max(saved.open, levelNo + 1), 1, LEVELS.length);
-    ctx.save.set('midnight-yatai.progress', saved);
+    ctx.save.set('progress', saved);
     ctx.platform.rank.submit(total(saved));
     ctx.platform.event('level_end', { level: levelNo, won: true, score: night.score, stars: stars, moves_left: kept });
     ctx.platform.event('game_over', { level: levelNo, score: night.score });
