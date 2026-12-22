@@ -70,8 +70,32 @@ export interface SkinStyle {
    * the other buttons ordinary, all in `font`. Here the title and the message get their text style.
    */
   dialog?: { title?: Partial<Omit<TextDef, 'text'>>; text?: Partial<Omit<TextDef, 'text'>> };
+  /**
+   * The on-screen touch controls of phones (the stick and the round buttons the engine draws for the game's actions).
+   * With a skin they are dressed by themselves from the ordinary button; here they get a look of their own.
+   */
+  controls?: TouchStyle;
   /** A progress or health bar: the trough and what fills it. */
   bar?: { back?: Face; fill?: Face; padding?: number };
+}
+
+/** One round touch button. Drawn as a circle from the numbers of `Face` (`radius` is not used), or from `image`, stretched to the circle's square. */
+export interface TouchButtonStyle extends ButtonStyle {
+  /** A picture (a name in assets.images) in the middle instead of the label. `iconSize` is its height in pixels; default 55% of the button. */
+  icon?: string;
+  iconSize?: number;
+  /** The word on the button instead of the action's own label: one text, or one per language ({ ja, en, zh }; falls back to en, then the first). */
+  label?: string | Record<string, string>;
+}
+
+export interface TouchStyle {
+  /** Every round button, and changes per action name ('jump', 'fire' ...). */
+  button?: TouchButtonStyle;
+  buttons?: Record<string, TouchButtonStyle>;
+  /** The stick: the ring it moves in and the knob under the thumb. */
+  stick?: { base?: Face; knob?: Face };
+  /** How solid the controls are, 0 to 1. Default 0.9. */
+  alpha?: number;
 }
 
 export interface ButtonDef {

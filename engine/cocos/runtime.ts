@@ -900,7 +900,7 @@ export class Runtime {
     this.pending = null;
     if (this.scene?.leave) this.scene.leave(this.ctx);
     for (const a of this.actors) a.kill();
-    this.actors = []; this.tweens = []; this.timers = []; this.hits = []; this.modules = []; this.hudTaps = []; this.look = null; this.dialogText = null;
+    this.actors = []; this.tweens = []; this.timers = []; this.hits = []; this.modules = []; this.hudTaps = []; this.look = null; this.dialogText = null; this.controls.dress(null);
     this.hud.destroyAllChildren();
     this.clock = 0; this.timeScale = 1;
     this.cam.x = 0; this.cam.y = 0; this.cam.zoom = 1; this.cam.target = null; this.cam.shakeLeft = 0;

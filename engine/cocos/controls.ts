@@ -2,12 +2,22 @@
 // Shown on touch devices only. The player can drag each one to where it suits them (the page around
 // the game switches that mode on); the layout is saved on the device per game. The game never sees any of it.
 
-import { Graphics, Label, Node, UITransform, sys } from 'cc';
+import { Graphics, Label, Node, UIOpacity, UITransform, sys } from 'cc';
 import type { GameDef, Vec2 } from '../api/core';
 import { GAME_ID } from './gameid';
 import { applyText, parseColor } from './runtime';
 
+/** How a skin dresses the controls. Each function fills a node whose middle is the control's middle. */
+export interface PadLook {
+  base(n: Node, r: number): void;
+  knob(n: Node, r: number): void;
+  /** Returns what to call when the button goes down or up. */
+  button(n: Node, name: string, label: string, r: number): (down: boolean) => void;
+  alpha: number;
+}
+
 interface Pad {
+  label: string; press?: (down: boolean) => void;
   name: string; kind: 'stick' | 'button'; x: number; y: number; r: number; node: Node; knob?: Node;
   /** Where the pad sits when the player has not moved it. */
   home: Vec2;
@@ -53,30 +63,52 @@ export class Controls {
     node.layer = this.root.layer;
     node.addComponent(UITransform).setContentSize(r * 2, r * 2);
     node.setPosition(x, y, 0);
-    const g = node.addComponent(Graphics);
+    node.addComponent(UIOpacity);
+    this.root.addChild(node);
+    const pad: Pad = { name, label, kind, x, y, r, node, home, shown: true, touch: null, value: { x: 0, y: 0 }, down: false, pressed: false, released: false };
+    this.draw(pad, null);
+    return pad;
+  }
+
+  /** Make the picture of one control: the plain grey one, or the skin's. */
+  private draw(pad: Pad, look: PadLook | null) {
+    const { node, r } = pad;
+    node.destroyAllChildren();
+    node.getComponent(UIOpacity)!.opacity = look ? Math.round(255 * look.alpha) : 255;
+    pad.press = undefined;
+    pad.knob = undefined;
+    const part = (name: string) => {
+      const n = new Node(name);
+      n.layer = node.layer;
+      n.addComponent(UITransform);
+      node.addChild(n);
+      return n;
+    };
+    if (look) {
+      if (pad.kind === 'stick') { look.base(part('base'), r); pad.knob = part('knob'); look.knob(pad.knob, r * 0.42); }
+      else pad.press = look.button(part('face'), pad.name, pad.label, r);
+      return;
+    }
+    const g = part('plain').addComponent(Graphics);
     g.fillColor = parseColor('#ffffff26');
     g.strokeColor = parseColor('#ffffff66');
     g.lineWidth = 3;
     g.circle(0, 0, r); g.fill(); g.stroke();
-    this.root.addChild(node);
-    let knob: Node | undefined;
-    if (kind === 'stick') {
-      knob = new Node('knob');
-      knob.layer = node.layer;
-      knob.addComponent(UITransform);
-      const kg = knob.addComponent(Graphics);
+    if (pad.kind === 'stick') {
+      pad.knob = part('knob');
+      const kg = pad.knob.addComponent(Graphics);
       kg.fillColor = parseColor('#ffffff80');
       kg.circle(0, 0, r * 0.42); kg.fill();
-      node.addChild(knob);
-    } else {
-      const t = new Node('label');
-      t.layer = node.layer;
-      t.addComponent(UITransform);
-      applyText(t.addComponent(Label), { text: label, size: 22, color: '#ffffffcc' });
-      node.addChild(t);
-    }
-    return { name, kind, x, y, r, node, knob, home, shown: true, touch: null, value: { x: 0, y: 0 }, down: false, pressed: false, released: false };
+    } else applyText(part('label').addComponent(Label), { text: pad.label, size: 22, color: '#ffffffcc' });
   }
+
+  /** Dress every control in a skin's look, or back in the plain one with null. */
+  dress(look: PadLook | null): void {
+    if (look === this.look) return;
+    this.look = look;
+    for (const p of this.pads) { this.let(p); this.draw(p, look); }
+  }
+  private look: PadLook | null = null;
 
   /** A pad is on screen when the device has touch and the scene uses it, and always while arranging. */
   private refresh() {
@@ -84,6 +116,7 @@ export class Controls {
   }
 
   private let(pad: Pad) {
+    if (pad.down) pad.press?.(false);
     pad.touch = null; pad.down = false; pad.value = { x: 0, y: 0 };
     pad.knob?.setPosition(0, 0, 0);
   }
@@ -114,7 +147,7 @@ export class Controls {
       const reach = pad.r * 1.35;
       if (!pad.shown || pad.touch !== null || Math.hypot(p.x - pad.x, p.y - pad.y) > reach) continue;
       pad.touch = id;
-      if (pad.kind === 'button') { pad.down = true; pad.pressed = true; }
+      if (pad.kind === 'button') { pad.down = true; pad.pressed = true; pad.press?.(true); }
       else this.moveStick(pad, p);
       return true;
     }
@@ -140,7 +173,7 @@ export class Controls {
     const pad = this.pads.find((q) => q.touch === id);
     if (!pad) return false;
     pad.touch = null;
-    if (pad.kind === 'button') { pad.down = false; pad.released = true; }
+    if (pad.kind === 'button') { pad.down = false; pad.released = true; pad.press?.(false); }
     else { pad.value = { x: 0, y: 0 }; pad.knob!.setPosition(0, 0, 0); }
     return true;
   }

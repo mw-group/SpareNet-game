@@ -4,7 +4,7 @@
 
 import { Color, ImageAsset, Label, Node, Sprite, SpriteFrame, Texture2D, UIOpacity, UITransform } from 'cc';
 import type { Actor, TextDef } from '../api/core';
-import type { Bar, Button, ButtonDef, ButtonStyle, Face, Skin, SkinStyle } from '../api/skin';
+import type { Bar, Button, ButtonDef, ButtonStyle, Face, Skin, SkinStyle, TouchButtonStyle } from '../api/skin';
 import { ActorImpl, applyText, registerModule, type Runtime } from './runtime';
 
 type Rgba = [number, number, number, number];
@@ -343,6 +343,51 @@ function create(rt: Runtime, given: SkinStyle | undefined): { api: Skin; frame()
     },
   };
   rt.dialogText = { title: style.dialog?.title, text: style.dialog?.text };
+
+  // The touch controls wear it as well: round buttons from the ordinary button, the stick's knob too.
+  const touch = style.controls ?? {};
+  const lang = typeof navigator !== 'undefined' ? navigator.language.slice(0, 2) : 'en';
+  rt.controls.dress({
+    alpha: touch.alpha ?? 0.9,
+    base(n, r) {
+      const d = r * 2;
+      new FaceView(rt, n, { color: '#00000059', color2: '#00000073', border: { color: '#ffffff40', width: 3 }, gloss: 0, highlight: 0, edge: 0, ...touch.stick?.base, radius: r }, d, d, false);
+    },
+    knob(n, r) {
+      const d = r * 2, b = buttonStyle(undefined);
+      new FaceView(rt, n, { color: b.color, color2: b.color2, border: b.border, gloss: b.gloss, shadow: { color: '#00000060', dy: 3, blur: 6 }, edge: 0, ...touch.stick?.knob, radius: r }, d, d, false);
+    },
+    button(n, name, label, r) {
+      const d = r * 2;
+      const bs: TouchButtonStyle = { ...buttonStyle(undefined), ...touch.button, ...touch.buttons?.[name], radius: r };
+      const face = new FaceView(rt, n, bs, d, d, true, { pressed: bs.pressedImage });
+      const edge = bs.image ? 0 : Math.max(0, bs.edge ?? 6);
+      const sink = (bs.press ?? (edge > 0 ? 'sink' : 'shrink')) === 'sink' ? edge : 0;
+      const content = new Node('content');
+      content.layer = n.layer;
+      content.addComponent(UITransform);
+      content.setPosition(0, edge / 2, 0);
+      n.addChild(content);
+      const picture = bs.icon ? rt.images[bs.icon] : undefined;
+      if (picture) {
+        const sprite = content.addComponent(Sprite);
+        sprite.sizeMode = Sprite.SizeMode.CUSTOM;
+        sprite.spriteFrame = picture;
+        const h = bs.iconSize ?? d * 0.55;
+        content.getComponent(UITransform)!.setContentSize((h * picture.originalSize.width) / picture.originalSize.height, h);
+      } else {
+        const words = bs.label === undefined ? label : typeof bs.label === 'string' ? bs.label : bs.label[lang] ?? bs.label.en ?? Object.values(bs.label)[0] ?? label;
+        // A long word is made smaller so that it stays inside the circle.
+        const size = Math.min(bs.text?.size ?? 26, (d * 0.8) / Math.max(1, [...words].reduce((w, c) => w + (c.charCodeAt(0) > 0x2e7f ? 1 : 0.58), 0)));
+        applyText(content.addComponent(Label), { color: '#ffffff', font: style.font, ...bs.text, size, text: words });
+      }
+      return (down) => {
+        face.show(down ? 'pressed' : 'normal');
+        content.setPosition(0, edge / 2 - (down ? sink : 0), 0);
+        if (!sink && bs.press !== 'none') n.setScale(down ? 0.94 : 1, down ? 0.94 : 1, 1);
+      };
+    },
+  });
 
   return {
     api,
