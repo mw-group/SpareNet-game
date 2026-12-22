@@ -74,6 +74,7 @@ const system = [
   fenced('engine/api/grid.ts', read('engine/api/grid.ts')),
   fenced('engine/api/shooter.ts', read('engine/api/shooter.ts')),
   fenced('engine/api/cards.ts', read('engine/api/cards.ts')),
+  fenced('engine/api/story.ts', read('engine/api/story.ts')),
   '## Examples (for the shape of the code only; do not copy their gameplay)',
   '',
   fenced('examples/jump.ts (imports use ../engine because of where it lives)', read('examples/jump.ts')),

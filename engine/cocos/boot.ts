@@ -7,6 +7,7 @@ import './platformer';
 import './grid';
 import './shooter';
 import './cards';
+import './story';
 
 _decorator.ccclass('MwRuntimeDriver')(RuntimeDriver);
 

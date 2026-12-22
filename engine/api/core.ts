@@ -160,6 +160,8 @@ export interface TextDef {
   /** Name of an entry in assets.fonts. Without it the device's own font is used. */
   font?: string;
   align?: 'left' | 'center' | 'right';
+  /** Break lines so the text is never wider than this many pixels. Without it the text stays on the lines it was given. */
+  width?: number;
 }
 
 export type HitShape = { kind: 'rect'; width: number; height: number } | { kind: 'circle'; radius: number };

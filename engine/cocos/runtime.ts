@@ -270,6 +270,13 @@ export function applyText(label: Label, t: TextDef): void {
   label.fontSize = t.size;
   label.lineHeight = Math.round(t.size * 1.2);
   label.color = parseColor(t.color);
+  if (t.width) {
+    // Wrapped text keeps the given width and grows in height.
+    label.overflow = Label.Overflow.RESIZE_HEIGHT;
+    label.enableWrapText = true;
+    const tr = label.node.getComponent(UITransform)!;
+    tr.setContentSize(t.width, tr.contentSize.height);
+  }
   label.horizontalAlign = t.align === 'left' ? HorizontalTextAlignment.LEFT : t.align === 'right' ? HorizontalTextAlignment.RIGHT : HorizontalTextAlignment.CENTER;
 }
 
