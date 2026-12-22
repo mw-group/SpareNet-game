@@ -76,6 +76,8 @@ for (const game of lists) test(`all of ${game}: exact sizes, alpha where wanted,
     let clear = 0;
     for (let i = 3; i < p.data.length; i += 4) if (p.data[i] < 8) clear++;
     assert.equal(clear > 0, it.transparent !== false, it.name);
+    // The fake draws solid shapes, so these are at their limit exactly.
+    if (it.maxAlpha) assert.equal(p.data.reduce((m, v, i) => (i % 4 === 3 && v > m ? v : m), 0), Math.floor(it.maxAlpha * 255), it.name);
   }
   assert.ok(s.calls().every((c) => c.refs.every((r) => r.there)));
   assert.equal(s.calls().filter((c) => c.refs.length).length, items.filter((i) => i.ref).length);

@@ -112,7 +112,8 @@
         88,
         88
       ],
-      "prompt": "A thin rounded square sheet of clear ice, very transparent, a few white highlights and one small crack."
+      "prompt": "A thin rounded square sheet of clear ice, very transparent, a few white highlights and one small crack. The ice itself is see-through, real partial alpha, so an object behind it stays clearly visible.",
+      "maxAlpha": 0.45
     },
     {
       "name": "ice2",
@@ -121,7 +122,8 @@
         90,
         90
       ],
-      "prompt": "A thick rounded square block of blue ice, half transparent, strong white highlights."
+      "prompt": "A thick rounded square block of blue ice, half transparent, strong white highlights. The ice itself is see-through, real partial alpha, so an object behind it stays clearly visible.",
+      "maxAlpha": 0.65
     },
     {
       "name": "crate1",

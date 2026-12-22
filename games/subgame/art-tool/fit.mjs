@@ -69,7 +69,19 @@ export function fit(img, item, twin = null) {
   paste(out, resample(img, box, w, h), Math.round((W - w) / 2), y);
   const fill = Math.max(w / W, h / H), thin = Math.min(w / W, h / H);
   if (fill > 0 && thin < 0.35 && !item.thin) notes.push('长宽比和清单差得多，画面里会显得小');
+  if (item.maxAlpha) notes.push(...thinOut(out, item.maxAlpha));
   return { img: out, notes: [...notes, ...soft(scale)] };
+}
+
+/** Makes something that lies on top of other things see-through, however solid it was drawn. */
+function thinOut(img, share) {
+  const cap = Math.floor(share * 255);
+  let top = 0;
+  for (let i = 3; i < img.data.length; i += 4) top = Math.max(top, img.data[i]);
+  if (top <= cap) return [];
+  // Everything is scaled alike, so differences between clear and cloudy parts remain.
+  for (let i = 3; i < img.data.length; i += 4) img.data[i] = Math.floor((img.data[i] * cap) / top);
+  return [`透明度由程序压到最多 ${Math.round(share * 100)}%`];
 }
 
 /** A strip that repeats sideways: the part past the right end is blended into the left end. */
