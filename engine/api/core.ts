@@ -6,7 +6,7 @@
 //
 // Rules:
 // 1. Game code may import only from engine/api. It never touches the base engine (Cocos etc.).
-// 2. These files hold only types and entry functions. No base-engine types appear here,
+// 2. These files hold only types and thin entry functions. No base-engine types appear here,
 //    so they stay unchanged when the base engine is swapped.
 // 3. Coordinates: pixels at the design resolution, origin at the screen centre, x right, y up.
 //    Angles are in degrees, counter-clockwise positive.
@@ -28,7 +28,9 @@ export interface GameDef {
   start: string;
 }
 
-export declare function defineGame(def: GameDef): GameDef;
+export function defineGame(def: GameDef): GameDef {
+  return def;
+}
 
 // ───────── Assets ─────────
 
@@ -53,7 +55,7 @@ export interface SheetDef {
 
 export interface SceneDef {
   /** Called once on entering the scene; create actors and UI here. `data` is what goto passed. */
-  enter(ctx: Ctx, data?: unknown): void;
+  enter(ctx: Ctx, data?: unknown): void | Promise<void>;
   /** Called every frame. `dt` is the frame time in seconds (already clamped by the engine). */
   update?(ctx: Ctx, dt: number): void;
   /** Called on leaving the scene. The engine removes the scene's actors and timers itself. */
@@ -76,6 +78,8 @@ export interface Ctx {
   goto(scene: string, data?: unknown): void;
   /** Read a JSON entry of assets.data. */
   data<T = unknown>(name: string): T;
+  /** Start a type module for the current scene. Games call the module's own entry function instead (platformer(ctx), grid(ctx, ...)). */
+  use<T>(module: string, opts?: unknown): T;
 }
 
 // ───────── Actors ─────────
@@ -119,6 +123,9 @@ export interface Actor {
   /** Velocity in pixels per second. The core moves the actor by it every frame. Blocking and gravity come from type modules. */
   vx: number;
   vy: number;
+  /** Size of the appearance (or of the hit area when there is no appearance), in pixels. */
+  readonly width: number;
+  readonly height: number;
   readonly tags: readonly string[];
   readonly alive: boolean;
   /** Data the game attaches itself (health, score value etc.). */

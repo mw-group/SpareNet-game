@@ -6,7 +6,9 @@
 import type { Actor, Ctx, Off, Vec2 } from './core';
 
 /** Start the module for the current scene. Call it in the scene's `enter`. */
-export declare function grid<T>(ctx: Ctx, opts: GridOpts): Board<T>;
+export function grid<T>(ctx: Ctx, opts: GridOpts): Board<T> {
+  return ctx.use<Board<T>>('grid', opts);
+}
 
 export interface GridOpts {
   cols: number;

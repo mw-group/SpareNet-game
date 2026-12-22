@@ -8,5 +8,5 @@
     "skipLibCheck": true,
     "lib": ["ES2020"]
   },
-  "include": ["engine", "examples"]
+  "include": ["engine/api", "examples"]
 }

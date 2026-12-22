@@ -6,7 +6,9 @@
 import type { Actor, ActorDef, Ctx, Vec2 } from './core';
 
 /** Start the module for the current scene. Call it in the scene's `enter`. */
-export declare function platformer(ctx: Ctx, opts?: PlatformerOpts): Platformer;
+export function platformer(ctx: Ctx, opts?: PlatformerOpts): Platformer {
+  return ctx.use<Platformer>('platformer', opts);
+}
 
 export interface PlatformerOpts {
   /** Gravity in pixels per second squared. Default {x: 0, y: -1800}. */

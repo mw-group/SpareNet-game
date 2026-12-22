@@ -1,0 +1,694 @@
+// Cocos implementation of the middle engine core.
+// Everything that touches the base engine lives under engine/cocos. Games never import this.
+
+import {
+  AudioClip, AudioSource, Color, Component, Graphics, HorizontalTextAlignment, Input, KeyCode, Label, Node,
+  ResolutionPolicy, Sprite, SpriteFrame, UIOpacity, UITransform, input, resources, sys, view,
+  type EventKeyboard, type EventTouch,
+} from 'cc';
+import type {
+  ActionDef, Actor, ActorDef, Anchor, Camera, Ctx, Ease, GameDef, HitShape, Off, Rect, SceneDef, TextDef,
+  UIBar, UIItem, UIText, Vec2,
+} from '../api/core';
+import { Controls } from './controls';
+import { createPlatform } from './platform';
+
+/** A type module instance living for one scene. */
+export interface ModuleInstance {
+  api: unknown;
+  /** Runs after the game's own updates and before the core moves actors. */
+  update?(dt: number): void;
+}
+export type ModuleFactory = (rt: Runtime, opts: unknown) => ModuleInstance;
+
+const moduleFactories: Record<string, ModuleFactory> = {};
+export function registerModule(name: string, factory: ModuleFactory): void {
+  moduleFactories[name] = factory;
+}
+
+const MAX_DT = 1 / 30;
+
+export function parseColor(c: string | undefined, fallback = '#ffffff'): Color {
+  return new Color().fromHEX(c ?? fallback);
+}
+
+const EASES: Record<Ease, (t: number) => number> = {
+  linear: (t) => t,
+  in: (t) => t * t,
+  out: (t) => 1 - (1 - t) * (1 - t),
+  'in-out': (t) => (t < 0.5 ? 2 * t * t : 1 - 2 * (1 - t) * (1 - t)),
+  back: (t) => 1 + 2.70158 * Math.pow(t - 1, 3) + 1.70158 * Math.pow(t - 1, 2),
+  bounce: (t) => {
+    const n = 7.5625, d = 2.75;
+    if (t < 1 / d) return n * t * t;
+    if (t < 2 / d) return n * (t -= 1.5 / d) * t + 0.75;
+    if (t < 2.5 / d) return n * (t -= 2.25 / d) * t + 0.9375;
+    return n * (t -= 2.625 / d) * t + 0.984375;
+  },
+};
+
+type TweenProp = 'x' | 'y' | 'angle' | 'scaleX' | 'scaleY' | 'alpha';
+interface Tween { actor: ActorImpl; from: Partial<Record<TweenProp, number>>; to: Partial<Record<TweenProp, number>>; t: number; dur: number; ease: (t: number) => number; done: () => void }
+interface Timer { at: number; every: number; fn: () => void; dead: boolean }
+interface HitRule { a: string; b: string; fn: (a: Actor, b: Actor) => void; live: Set<string>; dead: boolean }
+
+let nextActorId = 1;
+
+export class ActorImpl implements Actor {
+  readonly id = nextActorId++;
+  readonly node: Node;
+  vx = 0;
+  vy = 0;
+  state: Record<string, unknown> = {};
+  alive = true;
+  /** Set by a module that moves this actor itself; the core then skips its own velocity step. */
+  external = false;
+  hit: HitShape | null = null;
+  updateFn?: (self: Actor, dt: number) => void;
+  private _tags: string[];
+  private _layer = 0;
+  private _w = 0;
+  private _h = 0;
+  private taps: (() => void)[] = [];
+
+  constructor(private rt: Runtime, def: ActorDef) {
+    this.node = new Node('actor');
+    this.node.layer = rt.root.layer;
+    this.node.addComponent(UITransform);
+    this.node.setPosition(def.x, def.y, 0);
+    this._tags = def.tags ? [...def.tags] : [];
+    this._layer = def.layer ?? 0;
+    this.updateFn = def.update;
+    if (def.shape) this.drawShape(def.shape);
+    else if (def.text) this.makeText(def.text);
+    else if (def.image) this.setImage(def.image);
+    else if (def.sheet) this.setImage(def.sheet.name);
+    if (def.hit === true) this.hit = { kind: 'rect', width: this._w, height: this._h };
+    else if (def.hit) {
+      this.hit = def.hit;
+      if (!this._w) { this._w = def.hit.kind === 'rect' ? def.hit.width : def.hit.radius * 2; this._h = def.hit.kind === 'rect' ? def.hit.height : def.hit.radius * 2; }
+    }
+  }
+
+  private setSize(w: number, h: number) {
+    this._w = w; this._h = h;
+    this.node.getComponent(UITransform)!.setContentSize(w, h);
+    if (this.hit && this.hit.kind === 'rect' && this.hit.width === 0) this.hit = { kind: 'rect', width: w, height: h };
+  }
+
+  private drawShape(s: NonNullable<ActorDef['shape']>) {
+    const g = this.node.addComponent(Graphics);
+    g.fillColor = parseColor(s.color);
+    if (s.kind === 'rect') {
+      if (s.radius) g.roundRect(-s.width / 2, -s.height / 2, s.width, s.height, s.radius);
+      else g.rect(-s.width / 2, -s.height / 2, s.width, s.height);
+      this.setSize(s.width, s.height);
+    } else {
+      g.circle(0, 0, s.radius);
+      this.setSize(s.radius * 2, s.radius * 2);
+    }
+    g.fill();
+  }
+
+  private makeText(t: TextDef) {
+    const label = this.node.addComponent(Label);
+    applyText(label, t);
+    label.updateRenderData(true);
+    const size = this.node.getComponent(UITransform)!.contentSize;
+    this._w = size.width; this._h = size.height;
+  }
+
+  get x() { return this.node.position.x; }
+  set x(v: number) { this.node.setPosition(v, this.node.position.y, 0); }
+  get y() { return this.node.position.y; }
+  set y(v: number) { this.node.setPosition(this.node.position.x, v, 0); }
+  get angle() { return this.node.angle; }
+  set angle(v: number) { this.node.angle = v; }
+  get scaleX() { return this.node.scale.x; }
+  set scaleX(v: number) { this.node.setScale(v, this.node.scale.y, 1); }
+  get scaleY() { return this.node.scale.y; }
+  set scaleY(v: number) { this.node.setScale(this.node.scale.x, v, 1); }
+  get alpha() { return (this.node.getComponent(UIOpacity)?.opacity ?? 255) / 255; }
+  set alpha(v: number) { (this.node.getComponent(UIOpacity) ?? this.node.addComponent(UIOpacity)).opacity = Math.round(Math.max(0, Math.min(1, v)) * 255); }
+  get visible() { return this.node.active; }
+  set visible(v: boolean) { this.node.active = v; }
+  get layer() { return this._layer; }
+  set layer(v: number) { this._layer = v; this.rt.orderDirty = true; }
+  get width() { return this._w; }
+  get height() { return this._h; }
+  get tags(): readonly string[] { return this._tags; }
+
+  play(_anim: string): void { /* sprite sheet animation: not implemented yet */ }
+
+  setImage(name: string): void {
+    const file = this.rt.def.assets.images?.[name] ?? this.rt.def.assets.sheets?.[name]?.file;
+    const path = (file ?? name).replace(/\.[a-z0-9]+$/i, '') + '/spriteFrame';
+    // Until the image arrives (or when it is missing) the actor shows as a placeholder box.
+    if (!this._w) this.placeholder(name);
+    resources.load(path, SpriteFrame, (err, frame) => {
+      if (err || !this.alive) return;
+      this.node.getComponent(Graphics)?.clear();
+      // A node can hold one renderer only, and the placeholder already took it, so the image goes on a child.
+      let holder = this.node.getChildByName('image');
+      if (!holder) {
+        holder = new Node('image');
+        holder.layer = this.node.layer;
+        holder.addComponent(UITransform);
+        holder.addComponent(Sprite).sizeMode = Sprite.SizeMode.RAW;
+        this.node.addChild(holder);
+      }
+      holder.getComponent(Sprite)!.spriteFrame = frame;
+      this.setSize(frame.originalSize.width, frame.originalSize.height);
+    });
+  }
+
+  private placeholder(name: string) {
+    const g = this.node.getComponent(Graphics) ?? this.node.addComponent(Graphics);
+    let hue = 0;
+    for (let i = 0; i < name.length; i++) hue = (hue * 31 + name.charCodeAt(i)) % 360;
+    // A fixed colour per name, so the same missing image always looks the same.
+    const k = (n: number) => { const t = (n + hue / 60) % 6; return Math.round(255 * (0.95 - 0.57 * Math.max(0, Math.min(t, 4 - t, 1)))); };
+    g.fillColor = new Color(k(5), k(3), k(1), 255);
+    g.roundRect(-20, -20, 40, 40, 6);
+    g.fill();
+    this.setSize(40, 40);
+  }
+
+  setText(text: string): void {
+    const label = this.node.getComponent(Label);
+    if (label) label.string = text;
+  }
+
+  has(tag: string): boolean { return this._tags.indexOf(tag) >= 0; }
+
+  kill(): void {
+    if (!this.alive) return;
+    this.alive = false;
+    this.node.destroy();
+  }
+
+  onTap(fn: () => void): Off {
+    this.taps.push(fn);
+    return () => { const i = this.taps.indexOf(fn); if (i >= 0) this.taps.splice(i, 1); };
+  }
+
+  fireTap(): boolean {
+    if (!this.taps.length) return false;
+    for (const fn of [...this.taps]) fn();
+    return true;
+  }
+
+  contains(x: number, y: number): boolean {
+    return Math.abs(x - this.x) <= (this._w * Math.abs(this.scaleX)) / 2 && Math.abs(y - this.y) <= (this._h * Math.abs(this.scaleY)) / 2;
+  }
+
+  tween(to: Partial<Record<TweenProp, number>>, seconds: number, ease: Ease = 'out'): Promise<void> {
+    return new Promise((done) => {
+      const from: Partial<Record<TweenProp, number>> = {};
+      for (const k of Object.keys(to) as TweenProp[]) from[k] = this[k];
+      this.rt.tweens.push({ actor: this, from, to, t: 0, dur: Math.max(seconds, 0.0001), ease: EASES[ease], done });
+    });
+  }
+}
+
+export function applyText(label: Label, t: TextDef): void {
+  label.string = t.text;
+  label.fontSize = t.size;
+  label.lineHeight = Math.round(t.size * 1.2);
+  label.color = parseColor(t.color);
+  label.horizontalAlign = t.align === 'left' ? HorizontalTextAlignment.LEFT : t.align === 'right' ? HorizontalTextAlignment.RIGHT : HorizontalTextAlignment.CENTER;
+}
+
+function overlap(a: ActorImpl, b: ActorImpl): boolean {
+  const ha = a.hit!, hb = b.hit!;
+  const aw = (ha.kind === 'rect' ? ha.width : ha.radius * 2) * Math.abs(a.scaleX), ah = (ha.kind === 'rect' ? ha.height : ha.radius * 2) * Math.abs(a.scaleY);
+  const bw = (hb.kind === 'rect' ? hb.width : hb.radius * 2) * Math.abs(b.scaleX), bh = (hb.kind === 'rect' ? hb.height : hb.radius * 2) * Math.abs(b.scaleY);
+  if (ha.kind === 'circle' && hb.kind === 'circle') {
+    const dx = a.x - b.x, dy = a.y - b.y, r = aw / 2 + bw / 2;
+    return dx * dx + dy * dy < r * r;
+  }
+  return Math.abs(a.x - b.x) * 2 < aw + bw && Math.abs(a.y - b.y) * 2 < ah + bh;
+}
+
+function mulberry32(seed: number) {
+  let s = seed >>> 0;
+  return () => {
+    s = (s + 0x6d2b79f5) >>> 0;
+    let t = s;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const ANCHORS: Record<Anchor, [number, number]> = {
+  'top-left': [-1, 1], top: [0, 1], 'top-right': [1, 1],
+  left: [-1, 0], center: [0, 0], right: [1, 0],
+  'bottom-left': [-1, -1], bottom: [0, -1], 'bottom-right': [1, -1],
+};
+
+export class Runtime {
+  readonly world: Node;
+  readonly hud: Node;
+  readonly controls: Controls;
+  readonly ctx: Ctx;
+  actors: ActorImpl[] = [];
+  tweens: Tween[] = [];
+  orderDirty = false;
+  paused = false;
+
+  private scene: SceneDef | null = null;
+  private pending: { name: string; data?: unknown } | null = null;
+  private modules: ModuleInstance[] = [];
+  private timers: Timer[] = [];
+  private hits: HitRule[] = [];
+  private clock = 0;
+  private timeScale = 1;
+  private cam = { x: 0, y: 0, zoom: 1, target: null as ActorImpl | null, lerp: 1, bounds: null as Rect | null, shake: 0, shakeLeft: 0 };
+  private rand = mulberry32(Date.now());
+  private audio: AudioSource;
+  private music: AudioSource;
+  private clips: Record<string, AudioClip | null> = {};
+  private pointer = { x: 0, y: 0, down: false, pressed: false, raw: null as Vec2 | null, justDown: false };
+  private keysDown = new Set<number>();
+  private keysPressed = new Set<number>();
+  private keysReleased = new Set<number>();
+
+  constructor(readonly root: Node, readonly def: GameDef) {
+    view.setDesignResolutionSize(def.screen.width, def.screen.height, ResolutionPolicy.SHOW_ALL);
+    this.world = this.child(root, 'world');
+    this.hud = this.child(root, 'hud');
+    this.audio = root.addComponent(AudioSource);
+    this.music = root.addComponent(AudioSource);
+    this.music.loop = true;
+    this.controls = new Controls(this.child(root, 'controls'), def, def.screen);
+    this.bindInput();
+    this.ctx = this.makeCtx();
+    this.pending = { name: def.start };
+  }
+
+  child(parent: Node, name: string): Node {
+    const n = new Node(name);
+    n.layer = parent.layer;
+    n.addComponent(UITransform);
+    parent.addChild(n);
+    return n;
+  }
+
+  // ───── input ─────
+
+  private bindInput() {
+    input.on(Input.EventType.KEY_DOWN, (e: EventKeyboard) => { if (!this.keysDown.has(e.keyCode)) this.keysPressed.add(e.keyCode); this.keysDown.add(e.keyCode); });
+    input.on(Input.EventType.KEY_UP, (e: EventKeyboard) => { this.keysDown.delete(e.keyCode); this.keysReleased.add(e.keyCode); });
+    const ui = (e: EventTouch): Vec2 => {
+      const p = e.getUILocation();
+      return { x: p.x - this.def.screen.width / 2, y: p.y - this.def.screen.height / 2 };
+    };
+    input.on(Input.EventType.TOUCH_START, (e: EventTouch) => {
+      const p = ui(e);
+      if (this.controls.touchStart(e.getID(), p)) return;
+      this.pointer.raw = p; this.pointer.down = true; this.pointer.justDown = true;
+    });
+    input.on(Input.EventType.TOUCH_MOVE, (e: EventTouch) => {
+      const p = ui(e);
+      if (this.controls.touchMove(e.getID(), p)) return;
+      this.pointer.raw = p;
+    });
+    const end = (e: EventTouch) => {
+      if (this.controls.touchEnd(e.getID())) return;
+      this.pointer.down = false;
+    };
+    input.on(Input.EventType.TOUCH_END, end);
+    input.on(Input.EventType.TOUCH_CANCEL, end);
+  }
+
+  private keyCodes(def: ActionDef): number[] {
+    if (def.kind !== 'button') return [];
+    return (def.keys ?? []).map(toKeyCode).filter((k) => k >= 0);
+  }
+
+  private anyKey(codes: number[], set: Set<number>): boolean {
+    for (const c of codes) if (set.has(c)) return true;
+    return false;
+  }
+
+  private stick(name: string): Vec2 {
+    const def = this.def.actions[name];
+    if (!def || def.kind !== 'stick') return { x: 0, y: 0 };
+    const keys = def.keys ?? 'both', axes = def.axes ?? 'both';
+    const k = this.keysDown;
+    const arrows = keys !== 'wasd', wasd = keys !== 'arrows';
+    let x = 0, y = 0;
+    if ((arrows && k.has(KeyCode.ARROW_LEFT)) || (wasd && k.has(KeyCode.KEY_A))) x -= 1;
+    if ((arrows && k.has(KeyCode.ARROW_RIGHT)) || (wasd && k.has(KeyCode.KEY_D))) x += 1;
+    if ((arrows && k.has(KeyCode.ARROW_DOWN)) || (wasd && k.has(KeyCode.KEY_S))) y -= 1;
+    if ((arrows && k.has(KeyCode.ARROW_UP)) || (wasd && k.has(KeyCode.KEY_W))) y += 1;
+    const v = this.controls.stick(name);
+    if (v.x || v.y) { x = v.x; y = v.y; }
+    if (axes === 'horizontal') y = 0;
+    if (axes === 'vertical') x = 0;
+    return { x, y };
+  }
+
+  // ───── ctx ─────
+
+  private makeCtx(): Ctx {
+    const rt = this;
+    const def = this.def;
+    const platform = createPlatform(this);
+    const save = {
+      get<T>(key: string, fallback: T): T {
+        const raw = sys.localStorage.getItem('mw.save.' + key);
+        if (raw == null) return fallback;
+        try { return JSON.parse(raw) as T; } catch { return fallback; }
+      },
+      set(key: string, value: unknown) { sys.localStorage.setItem('mw.save.' + key, JSON.stringify(value)); },
+    };
+    const camera: Camera = {
+      get x() { return rt.cam.x; }, set x(v) { rt.cam.x = v; },
+      get y() { return rt.cam.y; }, set y(v) { rt.cam.y = v; },
+      get zoom() { return rt.cam.zoom; }, set zoom(v) { rt.cam.zoom = v; },
+      follow(actor, opts) { rt.cam.target = actor as ActorImpl | null; rt.cam.lerp = opts?.lerp ?? 1; rt.cam.bounds = opts?.bounds ?? null; },
+      shake(strength, seconds) { rt.cam.shake = strength; rt.cam.shakeLeft = seconds; },
+    };
+    return {
+      screen: { width: def.screen.width, height: def.screen.height },
+      world: {
+        spawn: (d) => rt.spawn(d),
+        find: (tag) => rt.actors.filter((a) => a.alive && a.has(tag)),
+        onHit: (a, b, fn) => {
+          const rule: HitRule = { a, b, fn, live: new Set(), dead: false };
+          rt.hits.push(rule);
+          return () => { rule.dead = true; };
+        },
+      },
+      input: {
+        down: (n) => rt.controls.down(n) || rt.anyKey(rt.keyCodes(def.actions[n]), rt.keysDown),
+        pressed: (n) => rt.controls.pressed(n) || rt.anyKey(rt.keyCodes(def.actions[n]), rt.keysPressed),
+        released: (n) => rt.controls.released(n) || rt.anyKey(rt.keyCodes(def.actions[n]), rt.keysReleased),
+        stick: (n) => rt.stick(n),
+        get pointer() { return rt.pointer; },
+      },
+      audio: {
+        play: (name, opts) => rt.clip('sounds', name, (c) => rt.audio.playOneShot(c, opts?.volume ?? 1)),
+        music: (name, opts) => {
+          rt.music.stop();
+          if (name) rt.clip('music', name, (c) => { rt.music.clip = c; rt.music.volume = opts?.volume ?? 1; rt.music.play(); });
+        },
+      },
+      ui: {
+        text: (d) => rt.uiText(d),
+        button: (d) => rt.uiButton(d),
+        bar: (d) => rt.uiBar(d),
+        dialog: (d) => rt.dialog(d),
+      },
+      save,
+      platform,
+      camera,
+      time: {
+        get now() { return rt.clock; },
+        after: (s, fn) => rt.timer(s, 0, fn),
+        every: (s, fn) => rt.timer(s, s, fn),
+        wait: (s) => new Promise<void>((done) => { rt.timer(s, 0, done); }),
+        get scale() { return rt.timeScale; }, set scale(v) { rt.timeScale = Math.max(0, v); },
+      },
+      random: {
+        next: () => rt.rand(),
+        int: (min, max) => min + Math.floor(rt.rand() * (max - min + 1)),
+        range: (min, max) => min + rt.rand() * (max - min),
+        pick: (list) => list[Math.floor(rt.rand() * list.length)],
+        shuffle: (list) => { for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(rt.rand() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; } return list; },
+        chance: (p) => rt.rand() < p,
+      },
+      goto: (scene, data) => { rt.pending = { name: scene, data }; },
+      data: <T>(_name: string) => { throw new Error('assets.data is not implemented yet'); return undefined as T; },
+      use: <T>(name: string, opts?: unknown) => {
+        const factory = moduleFactories[name];
+        if (!factory) throw new Error(`Module "${name}" is not part of this build`);
+        const inst = factory(rt, opts);
+        rt.modules.push(inst);
+        return inst.api as T;
+      },
+    };
+  }
+
+  spawn(def: ActorDef): ActorImpl {
+    const a = new ActorImpl(this, def);
+    this.world.addChild(a.node);
+    this.actors.push(a);
+    this.orderDirty = true;
+    return a;
+  }
+
+  private timer(at: number, every: number, fn: () => void): Off {
+    const t: Timer = { at: this.clock + at, every, fn, dead: false };
+    this.timers.push(t);
+    return () => { t.dead = true; };
+  }
+
+  private clip(kind: 'sounds' | 'music', name: string, use: (c: AudioClip) => void) {
+    const key = kind + ':' + name;
+    const cached = this.clips[key];
+    if (cached) { use(cached); return; }
+    if (cached === null) return;
+    const file = this.def.assets[kind]?.[name];
+    if (!file) { this.clips[key] = null; return; }
+    resources.load(file.replace(/\.[a-z0-9]+$/i, ''), AudioClip, (err, c) => {
+      this.clips[key] = err ? null : c;
+      if (!err) use(c);
+    });
+  }
+
+  // ───── UI ─────
+
+  private uiNode(anchor: Anchor, dx = 0, dy = 0): Node {
+    const n = this.child(this.hud, 'ui');
+    const [ax, ay] = ANCHORS[anchor];
+    n.setPosition((ax * this.def.screen.width) / 2 + dx, (ay * this.def.screen.height) / 2 + dy, 0);
+    // The item grows away from the screen edge it is anchored to.
+    n.getComponent(UITransform)!.setAnchorPoint((ax + 1) / 2, (ay + 1) / 2);
+    return n;
+  }
+
+  private uiItem(n: Node): UIItem {
+    return { get visible() { return n.active; }, set visible(v) { n.active = v; }, remove() { n.destroy(); } };
+  }
+
+  private uiText(d: { anchor: Anchor; dx?: number; dy?: number } & TextDef): UIText {
+    const n = this.uiNode(d.anchor, d.dx, d.dy);
+    const label = n.addComponent(Label);
+    applyText(label, d);
+    return Object.assign(this.uiItem(n), { set(text: string) { label.string = text; } });
+  }
+
+  private uiButton(d: { anchor: Anchor; dx?: number; dy?: number; label: string; onTap: () => void }): UIItem {
+    const n = this.uiNode(d.anchor, d.dx, d.dy);
+    this.buttonLook(n, d.label, 200, 64);
+    this.hudTaps.push({ node: n, fn: d.onTap });
+    return this.uiItem(n);
+  }
+
+  private buttonLook(n: Node, text: string, w: number, h: number) {
+    const tr = n.getComponent(UITransform)!;
+    tr.setContentSize(w, h);
+    const g = n.addComponent(Graphics);
+    g.fillColor = parseColor('#4f5bd5');
+    g.roundRect(-w * tr.anchorX, -h * tr.anchorY, w, h, 12);
+    g.fill();
+    const t = this.child(n, 'label');
+    t.setPosition(w * (0.5 - tr.anchorX), h * (0.5 - tr.anchorY), 0);
+    applyText(t.addComponent(Label), { text, size: 26 });
+  }
+
+  private uiBar(d: { anchor: Anchor; dx?: number; dy?: number; width: number; height: number; color: string; value: number }): UIBar {
+    const n = this.uiNode(d.anchor, d.dx, d.dy);
+    const tr = n.getComponent(UITransform)!;
+    tr.setContentSize(d.width, d.height);
+    const g = n.addComponent(Graphics);
+    const draw = (v: number) => {
+      const x = -d.width * tr.anchorX, y = -d.height * tr.anchorY, r = Math.min(d.height / 2, 6);
+      g.clear();
+      g.fillColor = parseColor('#00000066');
+      g.roundRect(x, y, d.width, d.height, r); g.fill();
+      const w = d.width * Math.max(0, Math.min(1, v));
+      if (w > 0) { g.fillColor = parseColor(d.color); g.roundRect(x, y, w, d.height, Math.min(r, w / 2)); g.fill(); }
+    };
+    draw(d.value);
+    return Object.assign(this.uiItem(n), { set: draw });
+  }
+
+  private hudTaps: { node: Node; fn: () => void }[] = [];
+
+  private dialog(d: { title: string; text?: string; buttons: string[] }): Promise<number> {
+    return new Promise((done) => {
+      const { width, height } = this.def.screen;
+      const wasPaused = this.paused;
+      this.paused = true;
+      const shade = this.child(this.hud, 'dialog');
+      const g = shade.addComponent(Graphics);
+      g.fillColor = parseColor('#000000b0');
+      g.rect(-width / 2, -height / 2, width, height); g.fill();
+      const w = Math.min(width - 48, 440), h = 150 + (d.text ? 44 : 0) + d.buttons.length * 76;
+      g.fillColor = parseColor('#1d2030');
+      g.roundRect(-w / 2, -h / 2, w, h, 18); g.fill();
+      let y = h / 2 - 60;
+      const title = this.child(shade, 'title'); title.setPosition(0, y, 0);
+      applyText(title.addComponent(Label), { text: d.title, size: 36 });
+      if (d.text) { y -= 52; const t = this.child(shade, 'text'); t.setPosition(0, y, 0); applyText(t.addComponent(Label), { text: d.text, size: 24, color: '#b8bdd0' }); }
+      y -= 30;
+      const taps: { node: Node; fn: () => void }[] = [];
+      d.buttons.forEach((text, i) => {
+        y -= 76;
+        const b = this.child(shade, 'button'); b.setPosition(0, y + 12, 0);
+        this.buttonLook(b, text, w - 64, 60);
+        taps.push({ node: b, fn: () => { this.modal = null; shade.destroy(); this.paused = wasPaused; done(i); } });
+      });
+      this.modal = taps;
+    });
+  }
+
+  private modal: { node: Node; fn: () => void }[] | null = null;
+
+  private tapHud(list: { node: Node; fn: () => void }[], p: Vec2): boolean {
+    for (const t of list) {
+      if (!t.node.isValid || !t.node.activeInHierarchy) continue;
+      const tr = t.node.getComponent(UITransform)!;
+      const wp = t.node.worldPosition, rp = this.root.worldPosition;
+      const x = wp.x - rp.x, y = wp.y - rp.y;
+      const left = x - tr.width * tr.anchorX, bottom = y - tr.height * tr.anchorY;
+      if (p.x >= left && p.x <= left + tr.width && p.y >= bottom && p.y <= bottom + tr.height) { t.fn(); return true; }
+    }
+    return false;
+  }
+
+  // ───── frame ─────
+
+  private enterPending() {
+    const next = this.pending!;
+    this.pending = null;
+    if (this.scene?.leave) this.scene.leave(this.ctx);
+    for (const a of this.actors) a.kill();
+    this.actors = []; this.tweens = []; this.timers = []; this.hits = []; this.modules = []; this.hudTaps = [];
+    this.hud.destroyAllChildren();
+    this.clock = 0; this.timeScale = 1;
+    this.cam.x = 0; this.cam.y = 0; this.cam.zoom = 1; this.cam.target = null; this.cam.shakeLeft = 0;
+    const scene = this.def.scenes[next.name];
+    if (!scene) throw new Error(`Scene "${next.name}" does not exist`);
+    this.scene = scene;
+    this.sceneName = next.name;
+    const r = scene.enter(this.ctx, next.data);
+    if (r instanceof Promise) r.catch((e) => console.error('[mw] scene enter failed', e));
+  }
+
+  sceneName = '';
+
+  update(rawDt: number): void {
+    if (this.pending) this.enterPending();
+
+    // Pointer: taps go to dialogs first, then HUD buttons, then actors, then the game.
+    const p = this.pointer;
+    p.pressed = false;
+    if (p.raw) { p.x = p.raw.x / this.cam.zoom + this.cam.x; p.y = p.raw.y / this.cam.zoom + this.cam.y; }
+    if (p.justDown && p.raw) {
+      p.justDown = false;
+      if (this.modal) this.tapHud(this.modal, p.raw);
+      else if (!this.tapHud(this.hudTaps, p.raw)) {
+        let taken = false;
+        for (let i = this.actors.length - 1; i >= 0 && !taken; i--) {
+          const a = this.actors[i];
+          if (a.alive && a.visible && a.contains(p.x, p.y)) taken = a.fireTap();
+        }
+        p.pressed = true;
+      }
+    }
+
+    const dt = this.paused ? 0 : Math.min(rawDt, MAX_DT) * this.timeScale;
+    if (dt > 0) {
+      this.clock += dt;
+      for (const t of this.timers) {
+        if (t.dead || t.at > this.clock) continue;
+        t.fn();
+        if (t.every > 0) t.at += t.every; else t.dead = true;
+      }
+      this.timers = this.timers.filter((t) => !t.dead);
+
+      this.scene?.update?.(this.ctx, dt);
+      for (const a of this.actors) if (a.alive && a.updateFn) a.updateFn(a, dt);
+      for (const m of this.modules) m.update?.(dt);
+      for (const a of this.actors) if (a.alive && !a.external && (a.vx || a.vy)) { a.x += a.vx * dt; a.y += a.vy * dt; }
+
+      for (const tw of this.tweens) {
+        tw.t = Math.min(1, tw.t + dt / tw.dur);
+        if (tw.actor.alive) {
+          const e = tw.ease(tw.t);
+          for (const k of Object.keys(tw.to) as TweenProp[]) tw.actor[k] = tw.from[k]! + (tw.to[k]! - tw.from[k]!) * e;
+        }
+        if (tw.t >= 1) tw.done();
+      }
+      this.tweens = this.tweens.filter((tw) => tw.t < 1);
+
+      this.checkHits();
+    }
+    if (this.actors.some((a) => !a.alive)) this.actors = this.actors.filter((a) => a.alive);
+
+    if (this.orderDirty) {
+      this.orderDirty = false;
+      const sorted = [...this.actors].sort((a, b) => a.layer - b.layer || a.id - b.id);
+      sorted.forEach((a, i) => a.node.setSiblingIndex(i));
+    }
+
+    // Camera: the world node moves opposite to the camera.
+    const c = this.cam;
+    if (c.target?.alive) {
+      const k = c.lerp >= 1 ? 1 : 1 - Math.pow(1 - c.lerp, rawDt * 60);
+      c.x += (c.target.x - c.x) * k; c.y += (c.target.y - c.y) * k;
+    }
+    if (c.bounds) {
+      const hw = this.def.screen.width / 2 / c.zoom, hh = this.def.screen.height / 2 / c.zoom;
+      c.x = Math.max(c.bounds.x + hw, Math.min(c.bounds.x + c.bounds.width - hw, c.x));
+      c.y = Math.max(c.bounds.y + hh, Math.min(c.bounds.y + c.bounds.height - hh, c.y));
+    }
+    let sx = 0, sy = 0;
+    if (c.shakeLeft > 0) { c.shakeLeft -= rawDt; sx = (Math.random() * 2 - 1) * c.shake; sy = (Math.random() * 2 - 1) * c.shake; }
+    this.world.setScale(c.zoom, c.zoom, 1);
+    this.world.setPosition((-c.x + sx) * c.zoom, (-c.y + sy) * c.zoom, 0);
+
+    this.keysPressed.clear();
+    this.keysReleased.clear();
+    this.controls.endFrame();
+  }
+
+  private checkHits() {
+    this.hits = this.hits.filter((h) => !h.dead);
+    for (const rule of this.hits) {
+      const as = this.actors.filter((a) => a.alive && a.hit && a.has(rule.a));
+      const bs = this.actors.filter((a) => a.alive && a.hit && a.has(rule.b));
+      const now = new Set<string>();
+      for (const a of as) for (const b of bs) {
+        if (a === b || !a.alive || !b.alive || !overlap(a, b)) continue;
+        const key = a.id + ':' + b.id;
+        now.add(key);
+        if (!rule.live.has(key)) rule.fn(a, b);
+      }
+      rule.live = now;
+    }
+  }
+}
+
+function toKeyCode(code: string): number {
+  const K = KeyCode as unknown as Record<string, number>;
+  let name = code;
+  if (/^Key[A-Z]$/.test(code)) name = 'KEY_' + code.slice(3);
+  else if (/^Digit\d$/.test(code)) name = 'DIGIT_' + code.slice(5);
+  else if (/^Arrow/.test(code)) name = 'ARROW_' + code.slice(5).toUpperCase();
+  else name = code.replace(/([a-z])([A-Z])/g, '$1_$2').toUpperCase();
+  return typeof K[name] === 'number' ? K[name] : -1;
+}
+
+/** Drives the runtime once per frame. Added to the canvas by boot.ts. */
+export class RuntimeDriver extends Component {
+  rt: Runtime | null = null;
+  update(dt: number) {
+    try { this.rt?.update(dt); } catch (e) { console.error('[mw] frame failed', e); }
+  }
+}
