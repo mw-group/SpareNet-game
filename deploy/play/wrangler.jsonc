@@ -1,0 +1,14 @@
+// Serves built games from R2, on a domain of its own: games never share a domain with login or payment.
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "sparenets-game-play",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  // Until a play domain is bought, games run on the free workers.dev address, which is already a separate site.
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "r2_buckets": [{ "binding": "BUILDS", "bucket_name": "game-builds" }],
+  // The only pages allowed to show a game in a frame. Separate several with a space.
+  "vars": { "SITE_ORIGINS": "https://game.sparenets.com" }
+}

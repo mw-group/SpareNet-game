@@ -1,0 +1,44 @@
+# Image of the game build service: Cocos CLI + middle engine + a small HTTP server.
+# Build context = the root of the game repo:
+#   docker build --platform linux/amd64 -f deploy/builder/Dockerfile -t sparenets-game-builder .
+# What is sent to Docker is limited by Dockerfile.dockerignore next to this file.
+
+FROM node:22-bookworm-slim AS node
+
+FROM ubuntu:24.04 AS base
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends ca-certificates xauth xvfb libgl1 libgl1-mesa-dri libglx-mesa0 libegl1 \
+ && rm -rf /var/lib/apt/lists/*
+COPY --from=node /usr/local/bin/node /usr/local/bin/node
+COPY --from=node /usr/local/lib/node_modules /usr/local/lib/node_modules
+RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
+ && ln -s ../lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx
+
+# The Cocos CLI, compiled from source. Slow, but cached until setup-cocos.mjs changes.
+FROM base AS cocos
+RUN apt-get update && apt-get install -y --no-install-recommends git python3 make g++ && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+COPY tools/setup-cocos.mjs tools/
+RUN node tools/setup-cocos.mjs \
+ && find .tools -name .git -prune -exec rm -rf {} + \
+ && rm -rf /root/.npm
+# Cocos remembers file times to the millisecond, image layers keep whole seconds only. Without
+# this the caches made below look out of date and every build compiles the engine again.
+RUN find .tools -exec touch --no-dereference --date=2026-01-01T00:00:00Z {} +
+
+FROM base AS builder
+RUN useradd --create-home builder && mkdir /app && chown builder /app
+USER builder
+WORKDIR /app
+COPY --from=cocos --chown=builder /app/.tools .tools
+COPY --chown=builder tools/build.mjs tools/
+COPY --chown=builder engine engine
+COPY --chown=builder examples/jump.ts examples/
+# Build one example now and keep its project: every real build starts from this copy,
+# which saves the one-time compile of the engine scripts.
+RUN node tools/build.mjs examples/jump.ts --work /app/work --out /tmp/first \
+ || { cat /app/work/*.log; exit 1; }
+RUN rm -rf /tmp/first work/project/build work/project/assets/game work/project/assets/resources work/*.log && mv work warm
+COPY --chown=builder deploy/builder/container/server.mjs ./
+EXPOSE 8080
+CMD ["node", "server.mjs"]

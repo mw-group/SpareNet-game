@@ -1,0 +1,29 @@
+// Game build service: takes jobs from a queue, builds in a container, writes the result to R2.
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "sparenets-game-builder",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "containers": [
+    {
+      "class_name": "Builder",
+      "image": "./Dockerfile",
+      "image_build_context": "../..",
+      "instance_type": "standard-2",
+      // Upper limit on containers running (and costing money) at the same time.
+      "max_instances": 3
+    }
+  ],
+  "durable_objects": { "bindings": [{ "name": "BUILDER", "class_name": "Builder" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Builder"] }],
+  "r2_buckets": [
+    { "binding": "PROJECTS", "bucket_name": "game-projects" },
+    { "binding": "BUILDS", "bucket_name": "game-builds" }
+  ],
+  "queues": {
+    "consumers": [{ "queue": "game-jobs", "max_batch_size": 1, "max_batch_timeout": 0, "max_retries": 2, "max_concurrency": 3 }]
+  }
+}

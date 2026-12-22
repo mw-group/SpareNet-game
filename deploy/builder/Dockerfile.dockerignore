@@ -1,0 +1,6 @@
+*
+!tools/setup-cocos.mjs
+!tools/build.mjs
+!engine
+!examples/jump.ts
+!deploy/builder/container/server.mjs

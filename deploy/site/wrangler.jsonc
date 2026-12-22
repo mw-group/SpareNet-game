@@ -1,0 +1,31 @@
+// The website game.sparenets.com: pages from web/dist, API from server/app.ts.
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "sparenets-game-site",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "routes": [{ "pattern": "game.sparenets.com", "custom_domain": true }],
+  "assets": {
+    "directory": "../../web/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    // Every request passes the Worker first, so the password gate covers the pages too.
+    "run_worker_first": true
+  },
+  "d1_databases": [{ "binding": "DB", "database_name": "game-db" }],
+  "r2_buckets": [
+    { "binding": "PROJECTS", "bucket_name": "game-projects" },
+    { "binding": "BUILDS", "bucket_name": "game-builds" }
+  ],
+  "queues": { "producers": [{ "binding": "JOBS", "queue": "game-jobs" }] },
+  "vars": {
+    // "on": visitors must enter GATE_USER / GATE_PASS (both are secrets). "off": the site is public.
+    "GATE": "on",
+    // Public values of the shared SpareNets account system; empty = sign-in is not set up yet.
+    "MW_ACCOUNTS_URL": "",
+    "MW_ACCOUNTS_KEY": ""
+  }
+}
