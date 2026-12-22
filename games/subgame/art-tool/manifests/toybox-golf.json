@@ -1,0 +1,18 @@
+{
+  "style": "Smooth glossy plastic toy, 3D game icon seen straight from above, soft light from the upper left, bright flat colours, clean edges, no outline, no text, no letters, no logo, no border, no shadow on the ground. Original design.",
+  "items": [
+    {"name":"cover","file":"cover.png","size":[1280,720],"prompt":"A miniature golf course built from bright red, blue, yellow and green plastic toy bricks on a cream floor, seen from above at a slight angle, a honey covered golf ball rolling towards a hole with a small red flag, a blue water puddle, an amber honey puddle, a small orange toy train, a pink toy drum, soft daylight, empty space on the left for a title, no people, no text. Soft rounded toy-like 3D shapes, clear light, no letters, no logo, no watermark, no border. Original design, not resembling any existing game.","transparent":false,"plain":true},
+    {"name":"ball-dry","file":"assets/ball-dry.png","size":[34,34],"prompt":"A plain white golf ball, perfectly round, with a few large shallow dimples. No people, no animals, no scenery, no other objects."},
+    {"name":"ball-wet","file":"assets/ball-wet.png","size":[42,42],"prompt":"A perfectly round golf ball completely covered in shiny bright blue water, one large white highlight, a thin even pale blue film of water around it. No people, no animals, no scenery, no other objects."},
+    {"name":"ball-honey","file":"assets/ball-honey.png","size":[42,42],"prompt":"A round golf ball completely covered in thick amber honey, three fat drips bulging out at its lower edge. No people, no animals, no scenery, no other objects."},
+    {"name":"ball-magnet","file":"assets/ball-magnet.png","size":[36,36],"prompt":"A perfectly round ball with a bright red upper half and a bright blue lower half, a white band between the halves. No people, no animals, no scenery, no other objects."},
+    {"name":"cup","file":"assets/cup.png","size":[56,56],"prompt":"A round golf hole seen straight from above, a perfect circle, dark navy inside, a thin silver grey rim. Only the hole and its rim, no grass, no flag. No people, no animals, no scenery, no other objects."},
+    {"name":"magnet","file":"assets/magnet.png","size":[56,60],"prompt":"A red horseshoe magnet with white tips pointing down, lying on a round dark blue disc. No people, no animals, no scenery, no other objects."},
+    {"name":"pipe","file":"assets/pipe.png","size":[70,70],"prompt":"The round open end of a thick green toy pipe seen straight into the opening, a perfect circle, dark green inside. No people, no animals, no scenery, no other objects."},
+    {"name":"mouth","file":"assets/mouth.png","size":[62,62],"prompt":"The round open end of a pale mint green toy pipe seen straight into the opening, a perfect circle, green inside. No people, no animals, no scenery, no other objects."},
+    {"name":"button","file":"assets/button.png","size":[70,70],"prompt":"A round purple push button standing up from a round light grey base, seen straight from above. No people, no animals, no scenery, no other objects."},
+    {"name":"pressed","file":"assets/pressed.png","size":[70,70],"prompt":"A round dark purple push button pressed flat into a round light grey base, seen straight from above. No people, no animals, no scenery, no other objects.","ref":"button","refUse":"same","twin":"button"},
+    {"name":"star","file":"assets/star.png","size":[50,50],"prompt":"A plump golden eight-pointed star. No people, no animals, no scenery, no other objects."},
+    {"name":"nostar","file":"assets/nostar.png","size":[50,50],"prompt":"A flat pale grey eight-pointed star, the same shape as the golden one. No people, no animals, no scenery, no other objects.","ref":"star","refUse":"same","twin":"star"}
+  ]
+}

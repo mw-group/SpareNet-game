@@ -12,7 +12,8 @@ import { Reject, bounds, fit } from '../fit.mjs';
 import { blank, readPng, resample, writePng } from '../png.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const lists = ['hyakki', 'kitsunebi', 'midnight-yatai', 'magpie-bridge', 'tidelight', 'rust-garden', 'paper-duel', 'dew-dye', 'here-comes-the-rain'];
+const lists = ['hyakki', 'kitsunebi', 'midnight-yatai', 'magpie-bridge', 'tidelight', 'rust-garden', 'paper-duel', 'dew-dye', 'here-comes-the-rain',
+  'snowball-run', 'six-sided-town', 'paper-boats', 'toybox-golf', 'tide-cards', 'train-yard', 'clockwork-chick'];
 const read = (game) => JSON.parse(readFileSync(join(here, '..', 'manifests', game + '.json'), 'utf8')).items;
 
 function scratch(t) {

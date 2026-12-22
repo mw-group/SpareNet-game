@@ -1,0 +1,13 @@
+{
+  "style": "Smooth glossy 3D game icon, soft light from the upper left, bright flat colours, clean edges, no outline, no text, no letters, no logo, no border, no shadow on the ground. Original design.",
+  "items": [
+    {"name":"cover","file":"cover.png","size":[1280,720],"prompt":"Seven plain white playing cards with simple red hearts and black spades standing in golden beach sand, a gentle blue wave with white foam washing over the lower cards, a small red crab and an orange starfish next to them, a red toy bucket, warm morning light, empty space on the left for a title, no people, no text, no numbers. Soft rounded toy-like 3D shapes, clear light, no letters, no logo, no watermark, no border. Original design, not resembling any existing game.","transparent":false,"plain":true},
+    {"name":"back","file":"assets/back.png","size":[100,144],"prompt":"The back of one playing card seen straight from the front, upright, rounded corners, a thin white edge, deep sea blue with one large pale blue crescent moon in the middle and four small pale dots near the corners. The card fills the picture and is not tilted. No people, no animals, no scenery, no other objects."},
+    {"name":"shell","file":"assets/shell.png","size":[78,70],"prompt":"A single deep coral pink scallop shell seen from the front, five clear ribs, the narrow end at the bottom. No people, no animals, no scenery, no other objects."},
+    {"name":"bucket","file":"assets/bucket.png","size":[96,92],"prompt":"A small red toy beach bucket seen from the front, full of clear blue water, a grey handle standing up. No people, no animals, no scenery, no other objects."},
+    {"name":"starfish","file":"assets/starfish.png","size":[66,66],"prompt":"An orange starfish with five round arms seen from above, a few pale dots on it. No face. Only this one starfish, no people, no scenery, no other objects."},
+    {"name":"crab","file":"assets/crab.png","size":[106,76],"prompt":"A small round red crab seen from the front, two big claws held up, two eyes with black pupils. Only this one crab, no people, no scenery, no other objects."},
+    {"name":"star","file":"assets/star.png","size":[50,50],"prompt":"A plump golden eight-pointed star. No people, no animals, no scenery, no other objects."},
+    {"name":"nostar","file":"assets/nostar.png","size":[50,50],"prompt":"A flat pale grey-blue eight-pointed star, the same shape as the golden one. No people, no animals, no scenery, no other objects.","ref":"star","refUse":"same","twin":"star"}
+  ]
+}
