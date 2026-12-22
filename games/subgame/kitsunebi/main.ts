@@ -1463,7 +1463,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       if (i === 2) ctx.goto('title', { level: data.level });
     });
   });
-  const banner = ctx.ui.text({ anchor: 'center', dy: 120, text: LEVEL_NAMES[data.level][lang], size: 52, gradient: ['#fffdf2', '#ffc766'], ...inked(52) });
+  const banner = ctx.ui.text({ anchor: 'center', dy: 80, text: LEVEL_NAMES[data.level][lang], size: 52, gradient: ['#fffdf2', '#ffc766'], ...inked(52) });
   ctx.time.after(1.6, () => { banner.visible = false; });
 
   // ── Actions ──
