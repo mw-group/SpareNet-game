@@ -223,13 +223,13 @@ const ENAMEL_FACES: Record<string, Face> = {
   panel: { color: '#2d7159', color2: '#173f35', radius: 20, border: { color: '#e7b04b', width: 4 }, edge: 7, edgeColor: '#0c2620', gloss: 0.08, shadow: { color: '#0a201a80', dy: 8, blur: 16 } },
   main: { color: '#ffa04e', color2: '#e2602a', radius: 16, edge: 7, edgeColor: '#8d3a22', gloss: 0.3, border: { color: '#ffe3a8', width: 3 }, shadow: { color: '#0a201a70', dy: 5, blur: 9 } },
   side: { color: '#4f9a78', color2: '#2b6650', radius: 16, edge: 7, edgeColor: '#133a2e', gloss: 0.25, border: BRASS, shadow: { color: '#0a201a70', dy: 5, blur: 9 } },
-  plate: { color: '#2f6b57', color2: '#16382f', radius: 22, gloss: 0.18, border: { color: '#e7b04b', width: 2 }, shadow: { color: '#0a201a60', dy: 3, blur: 6 } },
-  round: { color: '#2f6b57', color2: '#16382f', radius: 26, gloss: 0.25, border: { color: '#e7b04b', width: 2 }, shadow: { color: '#0a201a60', dy: 3, blur: 6 } },
+  plate: { edge: 0, color: '#2f6b57', color2: '#16382f', radius: 22, gloss: 0.18, border: { color: '#e7b04b', width: 2 }, shadow: { color: '#0a201a60', dy: 3, blur: 6 } },
+  round: { edge: 0, color: '#2f6b57', color2: '#16382f', radius: 26, gloss: 0.25, border: { color: '#e7b04b', width: 2 }, shadow: { color: '#0a201a60', dy: 3, blur: 6 } },
   /** A wooden plant label for the hints. */
   sign: { color: '#c98f56', color2: '#a06a38', radius: 9, edge: 4, edgeColor: '#5b3a29', gloss: 0.08, border: { color: '#6e4527', width: 2 }, shadow: { color: '#0a201a60', dy: 4, blur: 8 } },
-  groove: { color: '#0b1f1a', color2: '#1b3d34', radius: 12, border: { color: '#e7b04b', width: 2 } },
-  fill: { color: '#ff8f7a', color2: '#d42a3c', radius: 6, gloss: 0.4 },
-  choice: { color: '#ffe06640', color2: '#ffe06640', radius: 22, border: { color: '#fff3c0', width: 4 }, shadow: { color: '#ffe066b0', dy: 0, blur: 12 } },
+  groove: { edge: 0, color: '#0b1f1a', color2: '#1b3d34', radius: 12, border: { color: '#e7b04b', width: 2 } },
+  fill: { edge: 0, border: { color: '#ffffff40', width: 1 }, color: '#ff8f7a', color2: '#d42a3c', radius: 6, gloss: 0.4 },
+  choice: { edge: 0, color: '#ffe06640', color2: '#ffe06640', radius: 22, border: { color: '#fff3c0', width: 4 }, shadow: { color: '#ffe066b0', dy: 0, blur: 12 } },
 };
 /** The same faces for the engine's own windows (pause). */
 const ENAMEL: SkinStyle = {
@@ -634,7 +634,7 @@ function enterTitle(ctx: Ctx, raw?: unknown): void {
   });
   label(ctx, 0, 116, TEXT.tagline[lang], 22, PAL.text);
   label(ctx, 0, 84, TEXT.pick[lang], 19, PAL.gold);
-  label(ctx, 0, -120, TEXT.keys[lang], 18, PAL.text);
+  label(ctx, 0, -246, TEXT.keys[lang], 18, PAL.text);
 
   const asked = (raw as { stage?: number } | undefined)?.stage;
   const menu = new Menu(ctx, STAGES.map((_, i) => ({
