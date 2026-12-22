@@ -24,7 +24,7 @@ async function world(extra: Partial<Deps> = {}) {
 test('seed lists only real games, with no invented numbers', async () => {
   const { call } = await world();
   const r = await call('GET', '/api/games');
-  assert.deepEqual(r.body.games.map((g: any) => g.id).sort(), ['hyakki', 'kitsunebi', 'magpie-bridge', 'meteor', 'midnight-yatai']);
+  assert.deepEqual(r.body.games.map((g: any) => g.id).sort(), ['hyakki', 'kitsunebi', 'magpie-bridge', 'meteor', 'midnight-yatai', 'tidelight']);
   for (const g of r.body.games) { assert.equal(g.plays, 0); assert.equal(g.likes, 0); }
 });
 
@@ -33,7 +33,7 @@ test('filters: category, search, featured', async () => {
   assert.equal((await call('GET', '/api/games?category=action')).body.games.length, 1);
   assert.equal((await call('GET', '/api/games?q=meteors')).body.games[0].id, 'meteor');
   assert.equal((await call('GET', '/api/games?q=%25')).body.games.length, 0);
-  assert.equal((await call('GET', '/api/games?featured=1')).body.games.length, 5);
+  assert.equal((await call('GET', '/api/games?featured=1')).body.games.length, 6);
   assert.equal((await call('GET', '/api/games/nope')).status, 404);
 });
 
@@ -112,7 +112,7 @@ test('studio: idea to draft, review, listing, recommending, taking down', async 
   // A draft is invisible to everyone but its owner and the company.
   assert.equal((await call('GET', `/api/games/${id}`)).status, 404);
   assert.equal((await call('GET', `/api/games/${id}`, undefined, nova)).status, 200);
-  assert.equal((await call('GET', '/api/games')).body.games.length, 5);
+  assert.equal((await call('GET', '/api/games')).body.games.length, 6);
   // Not built yet, so it cannot be sent to review.
   assert.equal((await call('POST', `/api/studio/games/${id}/submit`, {}, nova)).status, 400);
   await db.run(`update games set playable = 1 where id = ?`, id);
