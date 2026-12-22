@@ -1,0 +1,80 @@
+// Talking to the API. Every call goes to /api/ on the site's own address and carries the session cookie.
+
+import { useCallback, useEffect, useState } from 'react';
+import type { T } from './i18n';
+
+export class ApiError extends Error {
+  status: number;
+  code: string;
+  constructor(status: number, code: string, message: string) { super(message); this.status = status; this.code = code; }
+}
+
+/** GET when there is no body, POST when there is one, unless a method is given. */
+export async function api<R = unknown>(path: string, body?: unknown, method?: 'GET' | 'POST' | 'DELETE'): Promise<R> {
+  let res: Response;
+  try {
+    res = await fetch('/api' + path, {
+      method: method ?? (body === undefined ? 'GET' : 'POST'),
+      credentials: 'same-origin',
+      headers: body === undefined ? undefined : { 'content-type': 'application/json' },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+  } catch {
+    throw new ApiError(0, 'offline', 'The server cannot be reached.');
+  }
+  let data: unknown = null;
+  try { data = await res.json(); } catch { /* an empty or non-JSON answer is handled below */ }
+  if (!res.ok) {
+    const e = (data ?? {}) as { error?: string; message?: string };
+    throw new ApiError(res.status, e.error ?? 'http_' + res.status, e.message ?? 'The request failed.');
+  }
+  return data as R;
+}
+
+/** What to show a person when a call fails, in their language where we have the words. */
+export function errorText(e: unknown, t: T): string {
+  if (!(e instanceof ApiError)) return t('Something went wrong.', '問題が発生しました。', '出了点问题。');
+  switch (e.code) {
+    case 'offline': return t('The server cannot be reached. Check your connection and try again.', 'サーバーに接続できません。接続を確認してもう一度お試しください。', '连不上服务器，请检查网络后重试。');
+    case 'sign_in': return t('Please sign in first.', '先にログインしてください。', '请先登录。');
+    case 'not_creator': return t('Creating games is by invitation for now.', 'ゲームの制作は現在招待制です。', '目前创作采用邀请制。');
+    case 'not_admin': return t('This page is for the company only.', 'このページは社内専用です。', '这个页面仅限公司内部使用。');
+    case 'banned': return t('This account has been suspended.', 'このアカウントは停止されています。', '这个账号已被停用。');
+    case 'region': return t('Sign-up is not available in your region yet. You can still play every game.', 'お住まいの地域ではまだ登録できません。ゲームはすべて遊べます。', '你所在的地区暂时不能注册，但所有游戏都可以玩。');
+    case 'bad_invite': return t('This invitation code is not valid or was already used.', 'この招待コードは無効か、すでに使われています。', '这个邀请码无效或已经被使用。');
+    case 'no_credit': return t('Your creation credit is used up.', '制作クレジットを使い切りました。', '创作额度已经用完。');
+    case 'not_built': return t('The game has to be built before it can be reviewed.', '審査の前にゲームのビルドが必要です。', '游戏要先构建出来才能提交审核。');
+    case 'bad_token': return t('The sign-in has expired. Please sign in again.', 'ログインの有効期限が切れました。もう一度ログインしてください。', '登录已过期，请重新登录。');
+    case 'internal': return t('Something went wrong on our side. Please try again.', 'こちら側で問題が発生しました。もう一度お試しください。', '我们这边出了问题，请再试一次。');
+    default: return e.message;
+  }
+}
+
+const CHANGED = 'mw-data-changed';
+/** Tell every list on the page to load again, for example after signing in or out. */
+export function refreshAll() {
+  window.dispatchEvent(new Event(CHANGED));
+}
+
+/** Load a path and keep it. Pass null to load nothing. */
+export function useApi<R>(path: string | null) {
+  const [state, set] = useState<{ data?: R; error?: ApiError; loading: boolean }>({ loading: !!path });
+  const [turn, setTurn] = useState(0);
+  const reload = useCallback(() => setTurn((n) => n + 1), []);
+  useEffect(() => {
+    window.addEventListener(CHANGED, reload);
+    return () => window.removeEventListener(CHANGED, reload);
+  }, [reload]);
+  useEffect(() => {
+    if (!path) { set({ loading: false }); return; }
+    let alive = true;
+    // What is already on screen stays there while the new answer is on its way.
+    set((s) => ({ ...s, loading: true }));
+    api<R>(path).then(
+      (data) => { if (alive) set({ data, loading: false }); },
+      (error: ApiError) => { if (alive) set({ error, loading: false }); },
+    );
+    return () => { alive = false; };
+  }, [path, turn]);
+  return { ...state, reload };
+}

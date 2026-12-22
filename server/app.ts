@@ -7,6 +7,8 @@ export interface Deps {
   db: Db;
   /** Checks a sign-in token of the shared SpareNets account system. Null when the token is not valid. */
   verifyAccount?: (token: string) => Promise<{ id: string; email: string; name: string } | null>;
+  /** Address and publishable key of the account system, handed to the browser so it can show the sign-in form. */
+  accounts?: { url: string; key: string };
   /** Development only: sign in by e-mail alone, without the account system. Never set in production. */
   devLogin?: boolean;
   /** Two-letter country of the caller, when the platform knows it. */
@@ -56,12 +58,12 @@ const str = (v: unknown, max: number): string => (typeof v === 'string' ? v.trim
 function publicGame(g: Row, extra: Row = {}) {
   return {
     id: g.id, title: g.title, blurb: g.blurb, category: g.category, orientation: g.orientation,
-    cover: [g.cover_a, g.cover_b], status: g.status, featured: g.featured === 1, playable: g.playable === 1,
-    minutes: g.minutes, plays: g.plays, likes: g.likes ?? 0, creator: g.creator ?? '', created: g.created_at,
+    cover: [g.cover_a, g.cover_b], status: g.status, featured: Number(g.featured) > 0, playable: g.playable === 1,
+    minutes: g.minutes, plays: g.plays, likes: g.likes ?? 0, creator: g.creator ?? '', created: g.created_at, updated: g.updated_at,
     reviewNote: g.review_note ?? null, ...extra,
   };
 }
-const GAME_COLUMNS = `g.*, u.name as creator, (select count(*) from likes l where l.game_id = g.id) as likes`;
+const GAME_COLUMNS = `g.*, u.name as creator, u.email as owner_email, (select count(*) from likes l where l.game_id = g.id) as likes`;
 
 export async function handle(req: Request, deps: Deps): Promise<Response> {
   try {
@@ -119,8 +121,9 @@ async function route(req: Request, deps: Deps): Promise<Response> {
   // ───── account ─────
 
   if (is('GET', '/api/me')) {
-    if (!user) return json({ user: null, devLogin: !!deps.devLogin });
-    return json({ user: { id: user.id, email: user.email, name: user.name, role: user.role, creditMicro: user.role === 'player' ? 0 : await balance(user.id) }, devLogin: !!deps.devLogin });
+    const site = { devLogin: !!deps.devLogin, accounts: deps.verifyAccount && deps.accounts ? deps.accounts : null };
+    if (!user) return json({ user: null, ...site });
+    return json({ user: { id: user.id, email: user.email, name: user.name, role: user.role, creditMicro: user.role === 'player' ? 0 : await balance(user.id) }, ...site });
   }
   if (is('POST', '/api/auth/session')) {
     need(deps.verifyAccount, 501, 'no_accounts', 'Account sign-in is not set up on this server.');
@@ -164,8 +167,9 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     if (category && CATEGORIES.includes(category)) { where.push('g.category = ?'); params.push(category); }
     const q = (url.searchParams.get('q') ?? '').trim().slice(0, 60);
     if (q) { where.push(`(g.title like ? escape '\\' or g.blurb like ? escape '\\')`); const like = '%' + q.replace(/[\\%_]/g, '\\$&') + '%'; params.push(like, like); }
-    if (url.searchParams.get('featured') === '1') where.push('g.featured = 1');
-    const order = { popular: 'g.plays desc, g.created_at desc', new: 'g.created_at desc', liked: 'likes desc, g.plays desc' }[url.searchParams.get('sort') ?? 'popular'] ?? 'g.plays desc';
+    const featured = url.searchParams.get('featured') === '1';
+    if (featured) where.push('g.featured > 0');
+    const order = featured ? 'g.featured asc' : { popular: 'g.plays desc, g.created_at desc', new: 'g.created_at desc', liked: 'likes desc, g.plays desc' }[url.searchParams.get('sort') ?? 'popular'] ?? 'g.plays desc';
     const limit = Math.min(100, Math.max(1, Number(url.searchParams.get('limit')) || 60));
     const rows = await db.all(`select ${GAME_COLUMNS} from games g join users u on u.id = g.owner_id where ${where.join(' and ')} order by ${order} limit ${limit}`, ...params);
     return json({ games: rows.map((g) => publicGame(g)) });
@@ -222,8 +226,9 @@ async function route(req: Request, deps: Deps): Promise<Response> {
 
   if (is('GET', '/api/studio/games')) {
     const u = creator();
-    const rows = await db.all(`select ${GAME_COLUMNS} from games g join users u on u.id = g.owner_id where g.owner_id = ? order by g.updated_at desc`, u.id);
-    return json({ games: rows.map((g) => publicGame(g)) });
+    const rows = await db.all(`select ${GAME_COLUMNS}, (select coalesce(sum(share_micro), 0) from earnings_ledger e where e.game_id = g.id and e.user_id = g.owner_id and e.source != 'payout') as earned_micro
+      from games g join users u on u.id = g.owner_id where g.owner_id = ? order by g.updated_at desc`, u.id);
+    return json({ games: rows.map((g) => publicGame(g, { earnedMicro: g.earned_micro })) });
   }
   if (is('POST', '/api/studio/games')) {
     const u = creator();
@@ -258,6 +263,25 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     need(g.status === 'draft' || g.status === 'rejected' || g.status === 'unlisted', 400, 'bad_status', 'This game is already in review or listed.');
     await db.run(`update games set status = 'review', review_note = null, updated_at = ? where id = ?`, now, m[1]);
     return json({ ok: true });
+  }
+  if ((m = match('POST', /^\/api\/studio\/games\/([a-z0-9-]+)\/edit$/))) {
+    const u = creator();
+    const ask = str((await body(req)).ask, 2000);
+    need(ask.length >= 4, 400, 'no_ask', 'Say what should change first.');
+    need(await db.get(`select 1 as x from games where id = ? and owner_id = ?`, m[1], u.id), 404, 'no_game', 'This game does not exist.');
+    need(await balance(u.id) > 0, 402, 'no_credit', 'Your creation credit is used up.');
+    const n = Number((await db.get(`select coalesce(max(n), 0) as n from versions where game_id = ?`, m[1]))!.n) + 1;
+    await db.run(`insert into versions(game_id, n, prompt, created_at) values (?, ?, ?, ?)`, m[1], n, ask, now);
+    await db.run(`insert into jobs(user_id, game_id, kind, created_at, updated_at) values (?, ?, 'edit', ?, ?)`, u.id, m[1], now, now);
+    const job = await db.get(`select id from jobs where game_id = ? order by id desc limit 1`, m[1]);
+    return json({ ok: true, job: job!.id, version: n }, 201);
+  }
+  if ((m = match('GET', /^\/api\/studio\/games\/([a-z0-9-]+)\/versions$/))) {
+    const u = creator();
+    need(await db.get(`select 1 as x from games where id = ? and owner_id = ?`, m[1], u.id), 404, 'no_game', 'This game does not exist.');
+    const versions = await db.all(`select n, prompt, cost_micro, created_at from versions where game_id = ? order by n desc`, m[1]);
+    const job = await db.get(`select id, kind, status, step, error from jobs where game_id = ? order by id desc limit 1`, m[1]);
+    return json({ versions, job: job ?? null });
   }
   if ((m = match('POST', /^\/api\/studio\/games\/([a-z0-9-]+)\/unlist$/))) {
     const u = creator();
@@ -301,7 +325,12 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     const rows = status
       ? await db.all(`select ${GAME_COLUMNS} from games g join users u on u.id = g.owner_id where g.status = ? order by g.updated_at desc`, status)
       : await db.all(`select ${GAME_COLUMNS} from games g join users u on u.id = g.owner_id order by g.updated_at desc`);
-    return json({ games: rows.map((g) => publicGame(g)) });
+    const out = [];
+    for (const g of rows) {
+      const auto = await db.get(`select verdict, note from reviews where game_id = ? and by_kind = 'ai' order by id desc limit 1`, g.id);
+      out.push(publicGame(g, { email: g.owner_email, auto: auto ? { verdict: auto.verdict, note: auto.note } : null }));
+    }
+    return json({ games: out });
   }
   if ((m = match('POST', /^\/api\/admin\/games\/([a-z0-9-]+)\/review$/))) {
     const a = admin();
@@ -327,15 +356,41 @@ async function route(req: Request, deps: Deps): Promise<Response> {
   if ((m = match('POST', /^\/api\/admin\/games\/([a-z0-9-]+)\/featured$/))) {
     admin();
     const on = (await body(req)).on === true;
-    const hit = await db.run(`update games set featured = ?, updated_at = ? where id = ? and status = 'listed'`, on ? 1 : 0, now, m[1]);
-    need(hit === 1, 400, 'bad_status', 'Only a listed game can be recommended.');
+    // A newly recommended game goes to the end of the row.
+    const last = Number((await db.get(`select coalesce(max(featured), 0) as n from games`))!.n);
+    const hit = on
+      ? await db.run(`update games set featured = ? where id = ? and status = 'listed' and featured = 0`, last + 1, m[1])
+      : await db.run(`update games set featured = 0 where id = ? and status = 'listed'`, m[1]);
+    need(hit === 1 || on, 400, 'bad_status', 'Only a listed game can be recommended.');
+    if (on && hit === 0) need(await db.get(`select 1 as x from games where id = ? and status = 'listed'`, m[1]), 400, 'bad_status', 'Only a listed game can be recommended.');
+    return json({ ok: true });
+  }
+  if (is('POST', '/api/admin/featured')) {
+    admin();
+    // The whole row at once, in the order given. Games left out are no longer recommended.
+    const ids = (await body(req)).ids;
+    need(Array.isArray(ids) && ids.length <= 50 && ids.every((x) => typeof x === 'string'), 400, 'bad_list', 'Send the list of game ids.');
+    await db.run(`update games set featured = 0 where featured > 0`);
+    let n = 0;
+    for (const id of new Set(ids as string[])) n += await db.run(`update games set featured = ? where id = ? and status = 'listed'`, n + 1, id);
+    return json({ ok: true, count: n });
+  }
+  if ((m = match('POST', /^\/api\/admin\/creators\/([A-Za-z0-9_-]+)\/suspend$/))) {
+    const a = admin();
+    const on = (await body(req)).on === true;
+    need(m[1] !== a.id, 400, 'self', 'You cannot suspend yourself.');
+    // Only this service's own record changes. The shared account system is never written to.
+    const hit = await db.run(`update users set banned_at = ? where id = ? and role != 'admin'`, on ? now : null, m[1]);
+    need(hit === 1, 404, 'no_user', 'This creator does not exist.');
+    if (on) await db.run(`delete from sessions where user_id = ?`, m[1]);
     return json({ ok: true });
   }
   if (is('GET', '/api/admin/creators')) {
     admin();
     const creators = await db.all(`select u.id, u.email, u.name, u.created_at, u.banned_at,
       (select count(*) from games g where g.owner_id = u.id) as games,
-      (select coalesce(sum(delta_micro), 0) from credit_ledger c where c.user_id = u.id) as credit_micro
+      (select coalesce(sum(delta_micro), 0) from credit_ledger c where c.user_id = u.id) as credit_micro,
+      (select coalesce(sum(share_micro), 0) from earnings_ledger e where e.user_id = u.id and e.source != 'payout') as earned_micro
       from users u where u.role = 'creator' order by u.created_at desc`);
     const invites = await db.all(`select code, email, credit_micro, created_at, used_at from invites order by created_at desc limit 200`);
     return json({ creators, invites });

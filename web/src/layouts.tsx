@@ -6,11 +6,13 @@ import {
   Sparkles, Trophy, Users, Wallet, X, type LucideIcon,
 } from 'lucide-react';
 import { CN, JP, US } from 'country-flag-icons/react/1x1';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { ME, REVIEW_QUEUE } from './data';
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { AccountMenu, useSession } from './account';
+import { api, errorText, useApi } from './api';
+import { usd } from './data';
 import { LANGS, useLang, useT, type Lang } from './i18n';
 import { Link, navigate, usePath } from './router';
-import { Button, IconButton, cx } from './ui';
+import { Button, Card, IconButton, cx, inputClass, toast } from './ui';
 
 // Flags appear only on the language switch.
 const FLAGS = { en: US, ja: JP, zh: CN } as const;
@@ -123,6 +125,7 @@ function Tools() {
     <>
       <LangMenu />
       <ThemeMenu />
+      <AccountMenu />
     </>
   );
 }
@@ -133,6 +136,7 @@ export function PlayerShell({ children }: { children: ReactNode }) {
   const t = useT();
   const path = usePath();
   const [query, setQuery] = useState('');
+  const { me } = useSession();
   const tabs: { to: string; label: string; icon: LucideIcon }[] = [
     { to: '/', label: t('Home', 'ホーム', '首页'), icon: Home },
     { to: '/browse', label: t('Browse', 'さがす', '分类'), icon: Compass },
@@ -156,15 +160,15 @@ export function PlayerShell({ children }: { children: ReactNode }) {
           </form>
           <div className="ml-auto flex items-center gap-1 lg:ml-0">
             <Tools />
-            <Button kind="primary" className="ml-1" onClick={() => navigate('/studio')}><Sparkles size={17} /><span className="hidden sm:inline">{t('Create', 'つくる', '创作')}</span></Button>
+            {/* Phones have Create in the bottom tabs, so the top bar keeps its room for the account button. */}
+            <span className="ml-1 hidden md:block"><Button kind="primary" onClick={() => navigate('/studio')}><Sparkles size={17} />{t('Create', 'つくる', '创作')}</Button></span>
           </div>
         </div>
       </header>
       <main className="w-full flex-1 px-4 pb-24 pt-5 md:pb-10 lg:px-8">{children}</main>
       <footer className="hidden border-t border-line py-6 text-center text-[13px] text-mute md:block">
         {t('Games here are made by their creators, who own them.', 'ここのゲームは作者がつくり、権利は作者にあります。', '这里的游戏由创作者创作，版权归创作者所有。')}
-        <span className="mx-2">·</span>
-        <Link to="/admin" className="hover:text-ink">{t('Company console', '管理コンソール', '公司管理台')}</Link>
+        {me?.role === 'admin' && <><span className="mx-2">·</span><Link to="/admin" className="hover:text-ink">{t('Company console', '管理コンソール', '公司管理台')}</Link></>}
       </footer>
       {/* Phones get bottom tabs within thumb reach. */}
       <nav className="fixed inset-x-0 bottom-0 z-30 flex border-t border-line bg-bg/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
@@ -257,8 +261,56 @@ function ConsoleShell({ tag, home, groups, side, children }: { tag: string; home
   );
 }
 
+/** Lets the page through only for the right kind of account, and says what to do otherwise. */
+function Gate({ need, children }: { need: 'creator' | 'admin'; children: ReactNode }) {
+  const t = useT();
+  const { me, signIn, reload } = useSession();
+  const [code, setCode] = useState('');
+  const [busy, setBusy] = useState(false);
+  if (me === undefined) return <div className="py-16 text-center text-dim">{t('Loading…', '読み込み中…', '加载中…')}</div>;
+  if (me && (me.role === 'admin' || (need === 'creator' && me.role === 'creator'))) return <>{children}</>;
+
+  const redeem = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!code.trim()) return;
+    setBusy(true);
+    try {
+      await api('/invites/redeem', { code: code.trim() });
+      await reload();
+      toast(t('Welcome. Your $50 of creation credit is ready.', 'ようこそ。$50 の制作クレジットをご用意しました。', '欢迎加入。50 美元创作额度已到账。'));
+    } catch (err) { toast(errorText(err, t), true); } finally { setBusy(false); }
+  };
+
+  return (
+    <Card className="mx-auto mt-6 max-w-lg p-6 text-center sm:p-8">
+      {!me ? (
+        <>
+          <h1 className="text-xl font-semibold">{need === 'admin' ? t('Company staff only', '社内スタッフ専用', '仅限公司员工') : t('Sign in to open the studio', 'スタジオを開くにはログインしてください', '登录后进入创作台')}</h1>
+          <p className="mt-2 text-dim">{need === 'admin' ? t('Sign in with a company account.', '社内アカウントでログインしてください。', '请用公司账号登录。') : t('Creating games is by invitation for now. Sign in, then enter your invitation code.', 'ゲームの制作は現在招待制です。ログイン後、招待コードを入力してください。', '目前创作采用邀请制。登录后输入你的邀请码。')}</p>
+          <Button kind="primary" size="lg" className="mt-5" onClick={signIn}>{t('Sign in', 'ログイン', '登录')}</Button>
+        </>
+      ) : need === 'admin' ? (
+        <>
+          <h1 className="text-xl font-semibold">{t('Company staff only', '社内スタッフ専用', '仅限公司员工')}</h1>
+          <p className="mt-2 text-dim">{t('This account cannot open the company console.', 'このアカウントでは管理コンソールを開けません。', '这个账号不能进入公司管理台。')}</p>
+          <Button className="mt-5" onClick={() => navigate('/')}>{t('Back to the games', 'ゲーム一覧へ戻る', '回到游戏首页')}</Button>
+        </>
+      ) : (
+        <form onSubmit={redeem}>
+          <h1 className="text-xl font-semibold">{t('Enter your invitation code', '招待コードを入力', '输入邀请码')}</h1>
+          <p className="mt-2 text-dim">{t('Creating games is by invitation for now. Invited creators start with $50 of credit.', 'ゲームの制作は現在招待制です。招待されたクリエイターには $50 のクレジットが付きます。', '目前创作采用邀请制。受邀创作者初始赠送 50 美元额度。')}</p>
+          <input value={code} onChange={(e) => setCode(e.target.value)} autoFocus spellCheck={false} placeholder={t('Invitation code', '招待コード', '邀请码')} className={cx(inputClass, 'num mt-5 text-center')} />
+          <Button kind="primary" size="lg" type="submit" disabled={busy || !code.trim()} className="mt-3 w-full">{t('Join as a creator', 'クリエイターとして参加', '成为创作者')}</Button>
+        </form>
+      )}
+    </Card>
+  );
+}
+
 export function StudioShell({ children }: { children: ReactNode }) {
   const t = useT();
+  const { me } = useSession();
+  const creator = !!me && me.role !== 'player';
   const groups: MenuGroup[] = [
     { key: 'make', icon: Sparkles, label: t('Create', 'つくる', '创作'), items: [
       { to: '/studio', label: t('New game', '新しいゲーム', '新游戏') },
@@ -271,21 +323,23 @@ export function StudioShell({ children }: { children: ReactNode }) {
       { to: '/studio/earnings', label: t('Credit and payouts', 'クレジットと支払い', '额度与结算') },
     ] },
   ];
-  const side = (
+  const side = creator && (
     <div className="rounded-xl bg-soft p-3">
       <div className="text-xs text-dim">{t('Creation credit', '制作クレジット', '创作额度')}</div>
-      <div className="num text-xl font-semibold">${ME.credit.toFixed(2)}</div>
+      <div className="num text-xl font-semibold">{usd(me.creditMicro)}</div>
       <div className="mt-1 text-xs text-mute">{t('Invited creators start with $50.', '招待クリエイターは $50 から始まります。', '受邀创作者初始赠送 50 美元。')}</div>
     </div>
   );
-  return <ConsoleShell tag={t('Studio', 'スタジオ', '创作台')} home="/studio" groups={groups} side={side}>{children}</ConsoleShell>;
+  return <ConsoleShell tag={t('Studio', 'スタジオ', '创作台')} home="/studio" groups={groups} side={side}><Gate need="creator">{children}</Gate></ConsoleShell>;
 }
 
 export function AdminShell({ children }: { children: ReactNode }) {
   const t = useT();
+  const { me } = useSession();
+  const waiting = useApi<{ review: number }>(me?.role === 'admin' ? '/admin/overview' : null).data?.review;
   const groups: MenuGroup[] = [
     { key: 'games', icon: LayoutGrid, label: t('Games', 'ゲーム', '游戏'), items: [
-      { to: '/admin', label: t('Review queue', '審査待ち', '待审核'), count: REVIEW_QUEUE.length },
+      { to: '/admin', label: t('Review queue', '審査待ち', '待审核'), count: waiting },
       { to: '/admin/games', label: t('All games', 'すべてのゲーム', '全部游戏') },
       { to: '/admin/featured', label: t('Featured', 'おすすめ', '推荐位') },
     ] },
@@ -294,5 +348,5 @@ export function AdminShell({ children }: { children: ReactNode }) {
     ] },
   ];
   const side = <div className="flex items-center gap-2 px-1 text-[13px] text-dim"><ShieldCheck size={16} />{t('Company staff only', '社内スタッフ専用', '仅限公司员工')}</div>;
-  return <ConsoleShell tag={t('Admin', '管理', '管理台')} home="/admin" groups={groups} side={side}>{children}</ConsoleShell>;
+  return <ConsoleShell tag={t('Admin', '管理', '管理台')} home="/admin" groups={groups} side={side}><Gate need="admin">{children}</Gate></ConsoleShell>;
 }

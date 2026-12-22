@@ -1,10 +1,11 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import './app.css';
+import { SessionProvider } from './account';
 import { LangProvider, useT } from './i18n';
 import { AdminShell, PlayerShell, StudioShell } from './layouts';
 import { AllGamesPage, CreatorsPage, FeaturedPage, ReviewPage } from './pages/admin';
-import { BrowsePage, GamePage, HomePage, RankPage } from './pages/player';
+import { BrowsePage, FavoritesPage, GamePage, HomePage, RankPage } from './pages/player';
 import { AssetsPage, CreatePage, EarningsPage, MyGamesPage } from './pages/studio';
 import { Link, Router, match, useLocationKey, usePath } from './router';
 import { Empty, ToastHost } from './ui';
@@ -26,7 +27,7 @@ function Routes() {
     return <AdminShell>{page}</AdminShell>;
   }
   const game = match('/g/:id', path);
-  const page = path === '/' ? <HomePage /> : path === '/browse' ? <BrowsePage key={key} /> : path === '/rank' ? <RankPage /> : game ? <GamePage id={game.id} /> : <NotFound />;
+  const page = path === '/' ? <HomePage /> : path === '/browse' ? <BrowsePage key={key} /> : path === '/rank' ? <RankPage /> : path === '/favorites' ? <FavoritesPage /> : game ? <GamePage id={game.id} /> : <NotFound />;
   return <PlayerShell>{page}</PlayerShell>;
 }
 
@@ -34,7 +35,9 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <LangProvider>
       <Router>
-        <Routes />
+        <SessionProvider>
+          <Routes />
+        </SessionProvider>
         <ToastHost />
       </Router>
     </LangProvider>

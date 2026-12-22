@@ -1,10 +1,12 @@
 // Player site: home, browse, rankings and the game page.
 
 import {
-  ChevronLeft, ChevronRight, Clock, Flag, GitFork, Heart, Maximize, Minimize, Play, RotateCcw, Share2, SlidersHorizontal, Star, Trophy, Users,
+  Bookmark, ChevronLeft, ChevronRight, Clock, GitFork, Heart, Maximize, Minimize, Play, RotateCcw, Share2, SlidersHorizontal, Star, Trophy, Users,
 } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { CATEGORIES, GAMES, LEADERBOARD, categoryName, gameById, type Category, type Game } from '../data';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useSession } from '../account';
+import { api, errorText, useApi, type ApiError } from '../api';
+import { CATEGORIES, categoryName, type Category, type Game } from '../data';
 import { compact, useT } from '../i18n';
 import { Link, navigate } from '../router';
 import { Button, Card, Cover, Empty, IconButton, Modal, Pill, Select, cx, toast } from '../ui';
@@ -80,8 +82,10 @@ function FeaturedRow({ games }: { games: Game[] }) {
   const n = games.length;
   // The list is laid out three times so there is always a neighbour on both sides; the row quietly
   // jumps back to the middle copy whenever it comes to rest in an outer one.
-  const cards = useMemo(() => [...games, ...games, ...games], [games]);
-  const [at, setAt] = useState(n);
+  // A single game stands alone: it would only be its own neighbour.
+  const loop = n > 1;
+  const cards = useMemo(() => (loop ? [...games, ...games, ...games] : games), [games, loop]);
+  const [at, setAt] = useState(loop ? n : 0);
   const rest = useRef(0);
 
   // Size and brightness follow the scroll position continuously.
@@ -101,7 +105,7 @@ function FeaturedRow({ games }: { games: Game[] }) {
     });
     setAt(best);
     window.clearTimeout(rest.current);
-    rest.current = window.setTimeout(() => { if (best < n || best >= 2 * n) go(n + (best % n), false); }, 160);
+    if (loop) rest.current = window.setTimeout(() => { if (best < n || best >= 2 * n) go(n + (best % n), false); }, 160);
   };
   const go = (i: number, smooth = true) => {
     const el = row.current;
@@ -112,7 +116,7 @@ function FeaturedRow({ games }: { games: Game[] }) {
     else { el.style.scrollSnapType = 'none'; el.scrollLeft = left; el.style.scrollSnapType = ''; }
   };
   useEffect(() => {
-    go(n, false);
+    go(loop ? n : 0, false);
     shape();
     window.addEventListener('resize', shape);
     return () => { window.removeEventListener('resize', shape); window.clearTimeout(rest.current); };
@@ -122,9 +126,9 @@ function FeaturedRow({ games }: { games: Game[] }) {
     <section className="relative -mx-4 lg:-mx-8" aria-label={t("Editors' picks", '編集部おすすめ', '编辑推荐')}>
       <div ref={row} onScroll={shape} tabIndex={0}
         onKeyDown={(e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(at + 1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(at - 1); } }}
-        className="row-scroll flex snap-x snap-mandatory items-center overflow-x-auto py-3 outline-none">
+        className={cx('row-scroll flex snap-x snap-mandatory items-center overflow-x-auto py-3 outline-none', !loop && 'justify-center')}>
         {/* Spacers let the first and the last card reach the middle. */}
-        <div className="w-[calc(50%-min(41vw,380px))] shrink-0" />
+        {loop && <div className="w-[calc(50%-min(41vw,380px))] shrink-0" />}
         {cards.map((x, i) => (
           <div key={i} data-card className="relative -mx-[min(4vw,40px)] w-[min(82vw,760px)] shrink-0 snap-center will-change-transform">
             <a href={'/g/' + x.id}
@@ -146,13 +150,13 @@ function FeaturedRow({ games }: { games: Game[] }) {
             </a>
           </div>
         ))}
-        <div className="w-[calc(50%-min(41vw,380px))] shrink-0" />
+        {loop && <div className="w-[calc(50%-min(41vw,380px))] shrink-0" />}
       </div>
-      <div className="pointer-events-none absolute inset-y-0 left-3 right-3 z-20 hidden items-center justify-between sm:flex">
+      <div className={cx('pointer-events-none absolute inset-y-0 left-3 right-3 z-20 hidden items-center justify-between', loop && 'sm:flex')}>
         <IconButton label={t('Previous', '前へ', '上一个')} className="pointer-events-auto bg-black/55 text-white hover:bg-black/75" onClick={() => go(at - 1)}><ChevronLeft size={22} /></IconButton>
         <IconButton label={t('Next', '次へ', '下一个')} className="pointer-events-auto bg-black/55 text-white hover:bg-black/75" onClick={() => go(at + 1)}><ChevronRight size={22} /></IconButton>
       </div>
-      <div className="mt-1 flex justify-center gap-1.5">
+      <div className={cx('mt-1 justify-center gap-1.5', loop ? 'flex' : 'hidden')}>
         {games.map((x, i) => (
           <button key={x.id} type="button" aria-label={x.title} onClick={() => go(n + i)} className={cx('h-1.5 rounded-full transition-all', i === at % n ? 'w-6 bg-pri' : 'w-1.5 bg-line hover:bg-mute')} />
         ))}
@@ -161,14 +165,24 @@ function FeaturedRow({ games }: { games: Game[] }) {
   );
 }
 
+type GameList = { games: Game[] };
+
+/** Shows a list once it has arrived; says so plainly when it is loading, failed or empty. */
+function Loaded({ from, empty, children }: { from: { data?: GameList; error?: ApiError; loading: boolean }; empty?: ReactNode; children: (games: Game[]) => ReactNode }) {
+  const t = useT();
+  if (from.data) return <>{from.data.games.length || !empty ? children(from.data.games) : <Empty>{empty}</Empty>}</>;
+  if (from.error) return <Empty>{errorText(from.error, t)}</Empty>;
+  return <div className="py-10 text-center text-dim">{t('Loading…', '読み込み中…', '加载中…')}</div>;
+}
+
 export function HomePage() {
   const t = useT();
-  const featured = GAMES.filter((x) => x.featured);
-  const popular = [...GAMES].sort((a, b) => b.plays - a.plays).slice(0, 6);
-  const fresh = [...GAMES].sort((a, b) => b.created.localeCompare(a.created)).slice(0, 6);
+  const featured = useApi<GameList>('/games?featured=1');
+  const popular = useApi<GameList>('/games?sort=popular&limit=8');
+  const fresh = useApi<GameList>('/games?sort=new&limit=8');
   return (
     <>
-      <FeaturedRow games={featured} />
+      {!!featured.data?.games.length && <FeaturedRow games={featured.data.games} />}
 
       <section className="row-scroll -mx-4 mt-6 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0">
         {CATEGORIES.map((c) => (
@@ -176,8 +190,10 @@ export function HomePage() {
         ))}
       </section>
 
-      <Row title={t('Popular now', 'いま人気', '当前热门')} to="/rank" games={popular} />
-      <Row title={t('New arrivals', '新着', '最新上架')} to="/browse?s=new" games={fresh} />
+      <Loaded from={popular} empty={t('No games are listed yet.', 'まだゲームが公開されていません。', '还没有上架的游戏。')}>
+        {(games) => <Row title={t('Popular now', 'いま人気', '当前热门')} to="/rank" games={games} />}
+      </Loaded>
+      {!!fresh.data?.games.length && <Row title={t('New arrivals', '新着', '最新上架')} to="/browse?s=new" games={fresh.data.games} />}
 
       <section className="mt-10 overflow-hidden rounded-3xl border border-line bg-card">
         <div className="flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
@@ -192,19 +208,19 @@ export function HomePage() {
   );
 }
 
+const GRID = 'mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-7';
+
 export function BrowsePage() {
   const t = useT();
   const params = new URLSearchParams(location.search);
-  const [cat, setCat] = useState<Category | 'all'>((params.get('c') as Category) ?? 'all');
-  const [sort, setSort] = useState(params.get('s') ?? 'popular');
-  const query = (params.get('q') ?? '').toLowerCase();
-  const list = useMemo(() => {
-    const rows = GAMES.filter((x) => (cat === 'all' || x.category === cat) && (!query || (x.title + ' ' + x.blurb).toLowerCase().includes(query)));
-    if (sort === 'new') rows.sort((a, b) => b.created.localeCompare(a.created));
-    else if (sort === 'rating') rows.sort((a, b) => b.rating - a.rating);
-    else rows.sort((a, b) => b.plays - a.plays);
-    return rows;
-  }, [cat, sort, query]);
+  const first = params.get('c');
+  const [cat, setCat] = useState<Category | 'all'>(CATEGORIES.includes(first as Category) ? (first as Category) : 'all');
+  const [sort, setSort] = useState(params.get('s') === 'new' ? 'new' : 'popular');
+  const query = (params.get('q') ?? '').trim();
+  const ask = new URLSearchParams({ sort, limit: '100' });
+  if (cat !== 'all') ask.set('category', cat);
+  if (query) ask.set('q', query);
+  const list = useApi<GameList>('/games?' + ask);
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -212,7 +228,7 @@ export function BrowsePage() {
         <Select value={sort} onChange={setSort} label={t('Sort', '並び順', '排序')} className="w-52" options={[
           { value: 'popular', label: t('Most played', 'プレイ数', '最多人玩') },
           { value: 'new', label: t('Newest', '新着順', '最新') },
-          { value: 'rating', label: t('Top rated', '評価順', '评分最高') },
+          { value: 'liked', label: t('Most liked', 'いいね数', '最多点赞') },
         ]} />
       </div>
       <div className="row-scroll -mx-4 mt-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0">
@@ -223,21 +239,40 @@ export function BrowsePage() {
           </button>
         ))}
       </div>
-      {list.length
-        ? <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-7">{list.map((x) => <GameCard key={x.id} game={x} />)}</div>
-        : <div className="mt-5"><Empty>{t('No games match yet.', '該当するゲームはまだありません。', '还没有符合条件的游戏。')}</Empty></div>}
+      <div className="mt-5">
+        <Loaded from={list} empty={t('No games match yet.', '該当するゲームはまだありません。', '还没有符合条件的游戏。')}>
+          {(games) => <div className={GRID.replace('mt-5 ', '')}>{games.map((x) => <GameCard key={x.id} game={x} />)}</div>}
+        </Loaded>
+      </div>
+    </>
+  );
+}
+
+export function FavoritesPage() {
+  const t = useT();
+  const { me, signIn } = useSession();
+  const list = useApi<GameList>(me ? '/favorites' : null);
+  return (
+    <>
+      <h1 className="flex items-center gap-2 text-2xl font-semibold tracking-tight"><Bookmark size={24} className="text-pri" />{t('Saved games', '保存したゲーム', '我的收藏')}</h1>
+      <div className="mt-5">
+        {me === null
+          ? <Empty>{t('Sign in to see the games you saved.', 'ログインすると保存したゲームが表示されます。', '登录后可以看到你收藏的游戏。')} <button type="button" className="text-pri" onClick={signIn}>{t('Sign in', 'ログイン', '登录')}</button></Empty>
+          : <Loaded from={list} empty={t('Nothing saved yet. Use the bookmark on a game page.', 'まだ保存したゲームはありません。ゲームページのブックマークから保存できます。', '还没有收藏。在游戏页面点书签就能收藏。')}>
+              {(games) => <div className={GRID.replace('mt-5 ', '')}>{games.map((x) => <GameCard key={x.id} game={x} />)}</div>}
+            </Loaded>}
+      </div>
     </>
   );
 }
 
 export function RankPage() {
   const t = useT();
-  const [by, setBy] = useState<'plays' | 'likes' | 'rating'>('plays');
-  const list = [...GAMES].sort((a, b) => b[by] - a[by]);
+  const [by, setBy] = useState<'popular' | 'liked'>('popular');
+  const list = useApi<GameList>(`/games?sort=${by}&limit=50`);
   const tabs = [
-    { id: 'plays' as const, label: t('Most played', 'プレイ数', '最多人玩') },
-    { id: 'likes' as const, label: t('Most liked', 'いいね数', '最多点赞') },
-    { id: 'rating' as const, label: t('Top rated', '評価', '评分最高') },
+    { id: 'popular' as const, label: t('Most played', 'プレイ数', '最多人玩') },
+    { id: 'liked' as const, label: t('Most liked', 'いいね数', '最多点赞') },
   ];
   return (
     <>
@@ -247,21 +282,26 @@ export function RankPage() {
           <button key={x.id} type="button" onClick={() => setBy(x.id)} className={cx('rounded-full px-4 py-1.5 text-[14px] font-medium', by === x.id ? 'bg-pri text-pri-ink' : 'text-dim hover:text-ink')}>{x.label}</button>
         ))}
       </div>
-      <Card className="mt-4 divide-y divide-line/60">
-        {list.map((x, i) => (
-          <Link key={x.id} to={'/g/' + x.id} className="flex items-center gap-3 p-3 transition hover:bg-soft sm:gap-4 sm:p-4">
-            <span className={cx('num w-7 text-center text-lg font-semibold', i < 3 ? 'text-pri' : 'text-mute')}>{i + 1}</span>
-            <Cover colors={x.cover} title="" className="h-14 w-20 shrink-0 rounded-xl" />
-            <span className="min-w-0 flex-1">
-              <span className="block truncate font-medium">{x.title}</span>
-              <span className="block truncate text-[13px] text-dim">{categoryName(x.category, t)} · {x.creator}</span>
-            </span>
-            <span className="num hidden items-center gap-1 text-dim sm:flex"><Star size={14} />{x.rating.toFixed(1)}</span>
-            <span className="num flex w-16 items-center justify-end gap-1 text-dim"><Heart size={14} />{compact(x.likes)}</span>
-            <span className="num flex w-16 items-center justify-end gap-1"><Users size={14} className="text-dim" />{compact(x.plays)}</span>
-          </Link>
-        ))}
-      </Card>
+      <div className="mt-4">
+        <Loaded from={list} empty={t('No games are listed yet.', 'まだゲームが公開されていません。', '还没有上架的游戏。')}>
+          {(games) => (
+            <Card className="divide-y divide-line/60">
+              {games.map((x, i) => (
+                <Link key={x.id} to={'/g/' + x.id} className="flex items-center gap-3 p-3 transition hover:bg-soft sm:gap-4 sm:p-4">
+                  <span className={cx('num w-7 text-center text-lg font-semibold', i < 3 ? 'text-pri' : 'text-mute')}>{i + 1}</span>
+                  <Cover colors={x.cover} title="" className="h-14 w-20 shrink-0 rounded-xl" />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate font-medium">{x.title}</span>
+                    <span className="block truncate text-[13px] text-dim">{categoryName(x.category, t)} · {x.creator}</span>
+                  </span>
+                  <span className="num flex w-16 items-center justify-end gap-1 text-dim"><Heart size={14} />{compact(x.likes)}</span>
+                  <span className="num flex w-16 items-center justify-end gap-1"><Users size={14} className="text-dim" />{compact(x.plays)}</span>
+                </Link>
+              ))}
+            </Card>
+          )}
+        </Loaded>
+      </div>
     </>
   );
 }
@@ -270,8 +310,9 @@ export function RankPage() {
 
 type BuildState = 'checking' | 'ready' | 'missing';
 
-function Player({ game }: { game: Game }) {
+function Player({ game, onScore }: { game: Game; onScore: () => void }) {
   const t = useT();
+  const { me } = useSession();
   const frame = useRef<HTMLIFrameElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<BuildState>('checking');
@@ -288,18 +329,30 @@ function Player({ game }: { game: Game }) {
     return () => { alive = false; };
   }, [game.id]);
 
+  const start = () => {
+    setStarted(true);
+    // One play is counted each time someone presses Play. A failure here must never stop the game.
+    api(`/games/${game.id}/play`, {}).catch(() => {});
+  };
+
   // The game runs in its own frame and talks to the site only through messages.
   useEffect(() => {
     const on = (e: MessageEvent) => {
       if (e.source !== frame.current?.contentWindow || typeof e.data !== 'object' || !e.data) return;
-      // Messages look like { mw: 'rank_submit', data: { score } }. See engine/cocos/platform.ts.
+      // Messages look like { mw: 'rank_submit', data: { score, board } }. See engine/cocos/platform.ts.
       if (e.data.mw !== 'rank_submit') return;
       const score = Number(e.data.data?.score);
-      if (Number.isFinite(score)) toast(t(`Score ${score} sent to the ranking`, `スコア ${score} を送信しました`, `得分 ${score} 已提交排行榜`));
+      if (!Number.isFinite(score)) return;
+      if (!me) { toast(t(`Score ${score}. Sign in to put it on the leaderboard.`, `スコア ${score}。ログインするとランキングに登録できます。`, `得分 ${score}。登录后可以上排行榜。`)); return; }
+      const board = typeof e.data.data?.board === 'string' ? e.data.data.board : undefined;
+      api<{ best: number }>(`/games/${game.id}/score`, { score, board }).then(
+        (r) => { toast(r.best > score ? t(`Score ${score}. Your best is ${r.best}.`, `スコア ${score}。自己ベストは ${r.best}。`, `得分 ${score}。你的最高分是 ${r.best}。`) : t(`Score ${score} is on the leaderboard`, `スコア ${score} をランキングに登録しました`, `得分 ${score} 已上排行榜`)); onScore(); },
+        (err) => toast(errorText(err, t), true),
+      );
     };
     window.addEventListener('message', on);
     return () => window.removeEventListener('message', on);
-  }, [t]);
+  }, [t, me, game.id]);
 
   const portrait = game.orientation === 'portrait';
   const playing = started && state === 'ready';
@@ -324,13 +377,13 @@ function Player({ game }: { game: Game }) {
               <div className="absolute inset-0"><Cover colors={game.cover} title="" className="h-full w-full" /></div>
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-black/45 p-6 text-center">
                 <div className="text-2xl font-semibold text-white sm:text-3xl">{game.title}</div>
-                {state === 'ready' && <Button kind="primary" size="lg" onClick={() => setStarted(true)}><Play size={18} />{t('Play', 'プレイ', '开始游戏')}</Button>}
+                {state === 'ready' && <Button kind="primary" size="lg" onClick={start}><Play size={18} />{t('Play', 'プレイ', '开始游戏')}</Button>}
                 {state === 'checking' && <div className="text-white/70">{t('Loading…', '読み込み中…', '加载中…')}</div>}
                 {state === 'missing' && (
                   <div className="max-w-sm rounded-2xl bg-black/60 px-4 py-3 text-sm text-white/85">
                     {game.playable
-                      ? t('This game has not been built on this computer yet. Run: node tools/build.mjs games/' + game.id + '/main.ts', 'このゲームはまだこのコンピューターでビルドされていません。node tools/build.mjs games/' + game.id + '/main.ts を実行してください。', '这个游戏还没有在这台电脑上构建。请运行：node tools/build.mjs games/' + game.id + '/main.ts')
-                      : t('Sample entry. This game does not exist yet.', 'サンプルの項目です。このゲームはまだありません。', '示例条目，这个游戏还不存在。')}
+                      ? t('This game has not been built on this computer yet. Build it with tools/build.mjs, then reload.', 'このゲームはまだこのコンピューターでビルドされていません。tools/build.mjs でビルドしてから再読み込みしてください。', '这个游戏还没有在这台电脑上构建。请用 tools/build.mjs 构建后刷新。')
+                      : t('This game is still being made and cannot be played yet.', 'このゲームはまだ制作中で、遊べません。', '这个游戏还在制作中，暂时不能玩。')}
                   </div>
                 )}
               </div>
@@ -369,15 +422,38 @@ function ControlsModal({ onClose }: { onClose: () => void }) {
 
 export function GamePage({ id }: { id: string }) {
   const t = useT();
-  const game = gameById(id);
-  const [liked, setLiked] = useState(false);
+  const { me, signIn } = useSession();
+  const page = useApi<{ game: Game }>('/games/' + encodeURIComponent(id));
+  const rank = useApi<{ rank: { name: string; score: number }[] }>(`/games/${encodeURIComponent(id)}/rank`);
+  const others = useApi<GameList>('/games?sort=popular&limit=24');
+  // What the buttons show changes at once; the answer from the server then confirms or corrects it.
+  const [mine, setMine] = useState<{ liked: boolean; favorite: boolean; likes: number } | null>(null);
+  useEffect(() => { if (page.data) setMine({ liked: !!page.data.game.liked, favorite: !!page.data.game.favorite, likes: page.data.game.likes }); }, [page.data]);
   const controls = new URLSearchParams(location.search).has('controls');
-  if (!game) return <Empty>{t('This game was not found.', 'このゲームは見つかりませんでした。', '没有找到这个游戏。')}</Empty>;
-  const more = GAMES.filter((x) => x.id !== game.id && x.category === game.category).concat(GAMES.filter((x) => x.id !== game.id && x.category !== game.category)).slice(0, 4);
+
+  if (!page.data) return page.error ? <Empty>{page.error.status === 404 ? t('This game was not found.', 'このゲームは見つかりませんでした。', '没有找到这个游戏。') : errorText(page.error, t)}</Empty> : <div className="py-16 text-center text-dim">{t('Loading…', '読み込み中…', '加载中…')}</div>;
+  const game = page.data.game;
+  const state = mine ?? { liked: false, favorite: false, likes: game.likes };
+  const listed = game.status === 'listed';
+
+  const toggle = async (what: 'like' | 'favorite') => {
+    if (!me) { signIn(); return; }
+    const on = what === 'like' ? !state.liked : !state.favorite;
+    setMine(what === 'like' ? { ...state, liked: on, likes: state.likes + (on ? 1 : -1) } : { ...state, favorite: on });
+    try {
+      const r = await api<{ likes: number }>(`/games/${game.id}/${what}`, on ? {} : undefined, on ? 'POST' : 'DELETE');
+      setMine((m) => (m ? { ...m, likes: r.likes } : m));
+      if (what === 'favorite') toast(on ? t('Saved', '保存しました', '已收藏') : t('Removed from saved games', '保存から外しました', '已取消收藏'));
+    } catch (e) { setMine(state); toast(errorText(e, t), true); }
+  };
+
+  const rest = (others.data?.games ?? []).filter((x) => x.id !== game.id);
+  const more = rest.filter((x) => x.category === game.category).concat(rest.filter((x) => x.category !== game.category)).slice(0, 4);
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
       <div className="min-w-0">
-        <Player game={game} />
+        {!listed && <div className="mb-3 rounded-2xl border border-warn/40 bg-warn/10 px-4 py-3 text-[14px] text-warn">{t('Only you and the company can see this page: the game is not listed.', 'このページはあなたと運営だけが見られます。ゲームはまだ公開されていません。', '这个页面只有你和公司能看到：游戏还没有上架。')}</div>}
+        <Player game={game} onScore={rank.reload} />
         <div className="mt-4 flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <h1 className="text-2xl font-semibold tracking-tight">{game.title}</h1>
@@ -385,15 +461,14 @@ export function GamePage({ id }: { id: string }) {
               <span>{t('by', '作者', '作者')} <span className="text-ink">{game.creator}</span></span>
               <Pill>{categoryName(game.category, t)}</Pill>
               <span className="num flex items-center gap-1"><Users size={14} />{compact(game.plays)}</span>
-              <span className="num flex items-center gap-1"><Star size={14} />{game.rating.toFixed(1)}</span>
               <span className="num flex items-center gap-1"><Clock size={14} />{t(`${game.minutes} min`, `${game.minutes} 分`, `${game.minutes} 分钟`)}</span>
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <Button kind={liked ? 'primary' : 'soft'} onClick={() => setLiked(!liked)}><Heart size={17} /><span className="num">{compact(game.likes + (liked ? 1 : 0))}</span></Button>
-            <Button onClick={() => { navigator.clipboard?.writeText(location.href); toast(t('Link copied', 'リンクをコピーしました', '链接已复制')); }}><Share2 size={17} />{t('Share', '共有', '分享')}</Button>
-            {game.forkable && <Button onClick={() => toast(t('Forking opens in a later phase', 'フォークは今後のフェーズで公開します', 'Fork 功能在后续阶段开放'))}><GitFork size={17} />Fork</Button>}
-            <IconButton label={t('Report', '報告', '举报')} onClick={() => toast(t('Thanks. Our team will take a look.', 'ありがとうございます。確認します。', '谢谢，我们会查看。'))}><Flag size={18} /></IconButton>
+            <Button kind={state.liked ? 'primary' : 'soft'} disabled={!listed} aria-pressed={state.liked} onClick={() => toggle('like')}><Heart size={17} fill={state.liked ? 'currentColor' : 'none'} /><span className="num">{compact(state.likes)}</span></Button>
+            <Button kind={state.favorite ? 'primary' : 'soft'} disabled={!listed} aria-pressed={state.favorite} onClick={() => toggle('favorite')}><Bookmark size={17} fill={state.favorite ? 'currentColor' : 'none'} />{state.favorite ? t('Saved', '保存済み', '已收藏') : t('Save', '保存', '收藏')}</Button>
+            <Button onClick={() => { navigator.clipboard?.writeText(location.origin + '/g/' + game.id).catch(() => {}); toast(t('Link copied', 'リンクをコピーしました', '链接已复制')); }}><Share2 size={17} />{t('Share', '共有', '分享')}</Button>
+            <Button onClick={() => toast(t('Forking opens in a later phase', 'フォークは今後のフェーズで公開します', 'Fork 功能在后续阶段开放'))}><GitFork size={17} />Fork</Button>
           </div>
         </div>
         <p className="mt-4 text-dim">{game.blurb}</p>
@@ -401,20 +476,24 @@ export function GamePage({ id }: { id: string }) {
       <aside className="min-w-0 space-y-6">
         <Card>
           <div className="flex items-center gap-2 border-b border-line px-4 py-3 font-semibold"><Trophy size={18} className="text-pri" />{t('Leaderboard', 'リーダーボード', '排行榜')}</div>
-          <ol className="p-2">
-            {LEADERBOARD.map((x, i) => (
-              <li key={x.name} className="flex items-center gap-3 rounded-xl px-2 py-1.5">
-                <span className={cx('num w-5 text-center font-semibold', i < 3 ? 'text-pri' : 'text-mute')}>{i + 1}</span>
-                <span className="flex-1 truncate">{x.name}</span>
-                <span className="num text-dim">{x.score.toLocaleString()}</span>
-              </li>
-            ))}
-          </ol>
+          {rank.data?.rank.length ? (
+            <ol className="p-2">
+              {rank.data.rank.slice(0, 10).map((x, i) => (
+                <li key={x.name + i} className="flex items-center gap-3 rounded-xl px-2 py-1.5">
+                  <span className={cx('num w-5 text-center font-semibold', i < 3 ? 'text-pri' : 'text-mute')}>{i + 1}</span>
+                  <span className="flex-1 truncate">{x.name}</span>
+                  <span className="num text-dim">{x.score.toLocaleString()}</span>
+                </li>
+              ))}
+            </ol>
+          ) : <div className="px-4 py-6 text-center text-[14px] text-dim">{rank.data ? t('No scores yet. Be the first.', 'まだスコアがありません。最初の一人になりましょう。', '还没有人上榜，来当第一个。') : t('Loading…', '読み込み中…', '加载中…')}</div>}
         </Card>
-        <div>
-          <h2 className="mb-3 font-semibold">{t('More like this', 'こちらもおすすめ', '相似游戏')}</h2>
-          <div className="grid grid-cols-2 gap-3">{more.map((x) => <GameCard key={x.id} game={x} />)}</div>
-        </div>
+        {!!more.length && (
+          <div>
+            <h2 className="mb-3 font-semibold">{t('More games', 'ほかのゲーム', '更多游戏')}</h2>
+            <div className="grid grid-cols-2 gap-3">{more.map((x) => <GameCard key={x.id} game={x} />)}</div>
+          </div>
+        )}
       </aside>
       {controls && <ControlsModal onClose={() => navigate('/g/' + game.id)} />}
     </div>

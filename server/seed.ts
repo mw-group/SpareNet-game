@@ -9,6 +9,7 @@ const STUDIO = 'metaware-studio';
 const LAUNCH = [
   { id: 'meteor', title: 'Star Catcher', blurb: 'Dodge the falling meteors and catch the stars. Dash through danger to keep your combo.', category: 'arcade', orientation: 'portrait', a: '#3b2a8f', b: '#0b0e2a', minutes: 3 },
   { id: 'hyakki', title: 'Hyakki: Night Parade', blurb: 'Your talismans fly on their own. You just have to move. Dodge the parade, collect souls, pick new powers, and last five minutes until dawn, or banish the Lord of the Night.', category: 'action', orientation: 'portrait', a: '#141a33', b: '#f07a3c', minutes: 5 },
+  { id: 'midnight-yatai', title: 'Midnight Yatai', blurb: 'Match ingredients to cook for the guests of a tiny late-night food stall. 20 nights of orders, skewers, embers and one very big pot.', category: 'puzzle', orientation: 'portrait', a: '#d8432f', b: '#241a3f', minutes: 5 },
 ];
 
 export async function seed(db: Db, opts: { demo?: boolean } = {}): Promise<void> {
@@ -19,7 +20,7 @@ export async function seed(db: Db, opts: { demo?: boolean } = {}): Promise<void>
   await user(STUDIO, 'studio@metaware.local', 'Metaware Studio', 'creator');
   for (const g of LAUNCH) {
     await db.run(`insert or ignore into games(id, owner_id, title, blurb, category, orientation, cover_a, cover_b, status, featured, playable, minutes, created_at, updated_at)
-      values (?, ?, ?, ?, ?, ?, ?, ?, 'listed', 1, 1, ?, ?, ?)`, g.id, STUDIO, g.title, g.blurb, g.category, g.orientation, g.a, g.b, g.minutes, now, now);
+      values (?, ?, ?, ?, ?, ?, ?, ?, 'listed', ?, 1, ?, ?, ?)`, g.id, STUDIO, g.title, g.blurb, g.category, g.orientation, g.a, g.b, LAUNCH.indexOf(g) + 1, g.minutes, now, now);
   }
 
   if (!opts.demo) return;

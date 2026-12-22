@@ -7,6 +7,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { handle, type Deps } from './app.ts';
 import { supabaseAccounts } from './accounts.ts';
+import { ACCOUNTS } from './config.ts';
 import { openLocal } from './db.ts';
 import { seed } from './seed.ts';
 
@@ -20,14 +21,11 @@ mkdirSync(dirname(file), { recursive: true });
 const db = openLocal(file);
 await seed(db, { demo: flag('--demo') });
 
-// Public values of the shared account system. Both may be read by any browser; neither is a secret.
-const accountsUrl = process.env.MW_ACCOUNTS_URL ?? '';
-const accountsKey = process.env.MW_ACCOUNTS_KEY ?? '';
-
 const deps: Deps = {
   db,
   devLogin: flag('--demo'),
-  verifyAccount: accountsUrl && accountsKey ? supabaseAccounts(accountsUrl, accountsKey) : undefined,
+  accounts: ACCOUNTS,
+  verifyAccount: supabaseAccounts(ACCOUNTS.url, ACCOUNTS.key),
 };
 
 const port = Number(value('--port', '37821'));

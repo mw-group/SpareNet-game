@@ -1,15 +1,15 @@
-// Company admin: review queue, listing, featured slots, creators and invites.
+// Company admin: review queue, listing, featured row, creators and invitations.
 
-import { ArrowDown, ArrowUp, Ban, Bot, Check, Eye, EyeOff, MailPlus, Search, ShieldAlert, ShieldCheck, Star, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, Ban, Bot, Check, Copy, Eye, EyeOff, MailPlus, Search, ShieldAlert, ShieldCheck, Star, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { CREATORS, GAMES, MY_GAMES, REVIEW_QUEUE, categoryName, statusName, type Creator, type Game, type GameStatus, type ReviewItem } from '../data';
+import { api, errorText, refreshAll, useApi } from '../api';
+import { STATUS_TONE, categoryName, day, statusName, usd, type Game, type GameStatus } from '../data';
 import { compact, useT, type T } from '../i18n';
 import { navigate } from '../router';
 import { Button, Card, Cover, Empty, Field, IconButton, Modal, PageHead, Pager, Pill, Select, Stat, Table, cx, inputClass, toast, usePaged } from '../ui';
 
-const STATUS_TONE: Record<GameStatus, 'neutral' | 'pri' | 'ok' | 'warn' | 'err'> = {
-  draft: 'neutral', review: 'warn', live: 'ok', rejected: 'err', unlisted: 'neutral',
-};
+type GameList = { games: Game[] };
+interface Overview { review: number; listed: number; creators: number; players: number; plays: number }
 
 function reasons(t: T) {
   return [
@@ -30,72 +30,92 @@ function GameCell({ game, t }: { game: Game; t: T }) {
   );
 }
 
+function Waiting({ from, empty }: { from: { error?: unknown; loading: boolean }; empty: string }) {
+  const t = useT();
+  return <div className="p-4"><Empty>{from.error ? errorText(from.error, t) : from.loading ? t('Loading…', '読み込み中…', '加载中…') : empty}</Empty></div>;
+}
+
+/** The automatic check comes before a person looks. Until it is connected, the row says so instead of guessing. */
+function AutoCheck({ game, t }: { game: Game; t: T }) {
+  if (!game.auto) return <Pill><Bot size={13} />{t('Not checked', '未チェック', '未检查')}</Pill>;
+  const ok = game.auto.verdict === 'approve';
+  return <Pill tone={ok ? 'ok' : 'err'}>{ok ? <ShieldCheck size={13} /> : <ShieldAlert size={13} />}{ok ? t('Passed', '問題なし', '通过') : t('Flagged', '要確認', '有问题')}</Pill>;
+}
+
 // ───────── Review queue ─────────
 
 export function ReviewPage() {
   const t = useT();
-  const [queue, setQueue] = useState<ReviewItem[]>(REVIEW_QUEUE);
-  const [open, setOpen] = useState<ReviewItem | null>(null);
+  const queue = useApi<GameList>('/admin/games?status=review');
+  const overview = useApi<Overview>('/admin/overview');
+  const [open, setOpen] = useState<Game | null>(null);
   const [reject, setReject] = useState(false);
   const [reason, setReason] = useState('offtopic');
   const [note, setNote] = useState('');
-  const flagged = queue.filter((x) => x.auto === 'flag').length;
+  const [busy, setBusy] = useState(false);
+  const rows = queue.data?.games ?? [];
+  const flagged = rows.filter((x) => x.auto && x.auto.verdict !== 'approve').length;
 
   const close = () => { setOpen(null); setReject(false); setNote(''); };
-  const decide = (ok: boolean) => {
+  const decide = async (ok: boolean) => {
     if (!open) return;
-    setQueue(queue.filter((x) => x !== open));
-    toast(ok ? t(`"${open.game.title}" is now live`, `「${open.game.title}」を公開しました`, `“${open.game.title}”已上架`) : t(`"${open.game.title}" was sent back`, `「${open.game.title}」を差し戻しました`, `“${open.game.title}”已退回`));
-    close();
+    setBusy(true);
+    try {
+      const why = reasons(t).find((r) => r.value === reason)?.label ?? '';
+      await api(`/admin/games/${open.id}/review`, ok ? { verdict: 'approve' } : { verdict: 'reject', note: note.trim() ? `${why}: ${note.trim()}` : why });
+      toast(ok ? t(`"${open.title}" is now live`, `「${open.title}」を公開しました`, `“${open.title}”已上架`) : t(`"${open.title}" was sent back`, `「${open.title}」を差し戻しました`, `“${open.title}”已退回`));
+      close();
+      refreshAll();
+    } catch (e) { toast(errorText(e, t), true); } finally { setBusy(false); }
   };
 
   return (
     <>
       <PageHead title={t('Review queue', '審査待ち', '待审核')} sub={t('The AI checks every game first. A person makes the final call.', 'まず AI がすべてのゲームを確認し、最終判断は人が行います。', '每个游戏先由 AI 检查，最后由人决定。')} />
       <div className="grid gap-3 sm:grid-cols-3">
-        <Stat label={t('Waiting', '審査待ち', '等待审核')} value={String(queue.length)} />
+        <Stat label={t('Waiting', '審査待ち', '等待审核')} value={String(rows.length)} />
         <Stat label={t('Flagged by AI', 'AI が指摘', 'AI 标记有问题')} value={String(flagged)} hint={t('Look at these first', '先に確認してください', '请优先查看')} />
-        <Stat label={t('Live games', '公開中', '已上架游戏')} value={String(GAMES.length)} />
+        <Stat label={t('Live games', '公開中', '已上架游戏')} value={overview.data ? String(overview.data.listed) : '—'} />
       </div>
       <Card className="mt-5">
-        {queue.length ? (
+        {rows.length ? (
           <Table head={<tr><th>{t('Game', 'ゲーム', '游戏')}</th><th>{t('AI check', 'AI チェック', 'AI 检查')}</th><th>{t('Submitted', '提出', '提交时间')}</th><th /></tr>}>
-            {queue.map((x) => (
-              <tr key={x.game.id}>
-                <td><GameCell game={x.game} t={t} /></td>
-                <td>
-                  <Pill tone={x.auto === 'pass' ? 'ok' : 'err'}>{x.auto === 'pass' ? <ShieldCheck size={13} /> : <ShieldAlert size={13} />}{x.auto === 'pass' ? t('Passed', '問題なし', '通过') : t('Flagged', '要確認', '有问题')}</Pill>
-                  <div className="mt-1 max-w-xs truncate text-[13px] text-dim">{x.note}</div>
-                </td>
-                <td className="num text-dim">{x.submitted}</td>
+            {rows.map((x) => (
+              <tr key={x.id}>
+                <td><GameCell game={x} t={t} /></td>
+                <td><AutoCheck game={x} t={t} />{x.auto?.note && <div className="mt-1 max-w-xs truncate text-[13px] text-dim">{x.auto.note}</div>}</td>
+                <td className="num text-dim">{day(x.updated)}</td>
                 <td><div className="flex justify-end"><Button size="sm" kind="primary" onClick={() => setOpen(x)}>{t('Review', '審査する', '审核')}</Button></div></td>
               </tr>
             ))}
           </Table>
-        ) : <div className="p-4"><Empty>{t('Nothing is waiting for review.', '審査待ちはありません。', '没有待审核的游戏。')}</Empty></div>}
+        ) : <Waiting from={queue} empty={t('Nothing is waiting for review.', '審査待ちはありません。', '没有待审核的游戏。')} />}
       </Card>
 
       {open && (
-        <Modal title={open.game.title} onClose={close} wide
+        <Modal title={open.title} onClose={close} wide
           footer={reject
-            ? <><Button onClick={() => setReject(false)}>{t('Back', '戻る', '返回')}</Button><Button kind="danger" onClick={() => decide(false)}><X size={16} />{t('Send back', '差し戻す', '退回')}</Button></>
-            : <><Button kind="danger" onClick={() => setReject(true)}><X size={16} />{t('Reject', '却下', '不通过')}</Button><Button kind="primary" onClick={() => decide(true)}><Check size={16} />{t('Approve and list', '承認して公開', '通过并上架')}</Button></>}>
+            ? <><Button onClick={() => setReject(false)}>{t('Back', '戻る', '返回')}</Button><Button kind="danger" disabled={busy} onClick={() => decide(false)}><X size={16} />{t('Send back', '差し戻す', '退回')}</Button></>
+            : <><Button kind="danger" onClick={() => setReject(true)}><X size={16} />{t('Reject', '却下', '不通过')}</Button><Button kind="primary" disabled={busy} onClick={() => decide(true)}><Check size={16} />{t('Approve and list', '承認して公開', '通过并上架')}</Button></>}>
           <div className="flex gap-4">
-            <Cover colors={open.game.cover} title="" className="h-24 w-32 shrink-0 rounded-xl" />
+            <Cover colors={open.cover} title="" className="h-24 w-32 shrink-0 rounded-xl" />
             <div className="min-w-0">
-              <div className="text-[13px] text-dim">{categoryName(open.game.category, t)} · {open.game.creator} · {open.submitted}</div>
-              <p className="mt-1">{open.game.blurb}</p>
-              <Button size="sm" className="mt-2" onClick={() => navigate('/g/' + open.game.id)}><Eye size={15} />{t('Play it', 'プレイする', '试玩')}</Button>
+              <div className="text-[13px] text-dim">{categoryName(open.category, t)} · {open.creator} · {day(open.updated)}</div>
+              <p className="mt-1">{open.blurb || t('No description yet.', '説明はまだありません。', '还没有简介。')}</p>
+              <Button size="sm" className="mt-2" onClick={() => navigate('/g/' + open.id)}><Eye size={15} />{t('Play it', 'プレイする', '试玩')}</Button>
             </div>
           </div>
-          <div className={cx('mt-4 flex gap-3 rounded-xl border p-3', open.auto === 'pass' ? 'border-ok/40 bg-ok/10' : 'border-err/40 bg-err/10')}>
-            <Bot size={20} className={open.auto === 'pass' ? 'text-ok' : 'text-err'} />
-            <div><div className="font-medium">{t('AI check', 'AI チェック', 'AI 检查')}: {open.auto === 'pass' ? t('Passed', '問題なし', '通过') : t('Flagged', '要確認', '有问题')}</div><div className="text-[14px] text-dim">{open.note}</div></div>
+          <div className={cx('mt-4 flex gap-3 rounded-xl border p-3', !open.auto ? 'border-line bg-soft' : open.auto.verdict === 'approve' ? 'border-ok/40 bg-ok/10' : 'border-err/40 bg-err/10')}>
+            <Bot size={20} className={!open.auto ? 'text-dim' : open.auto.verdict === 'approve' ? 'text-ok' : 'text-err'} />
+            <div>
+              <div className="font-medium">{t('AI check', 'AI チェック', 'AI 检查')}: {!open.auto ? t('not run', '未実行', '未运行') : open.auto.verdict === 'approve' ? t('Passed', '問題なし', '通过') : t('Flagged', '要確認', '有问题')}</div>
+              <div className="text-[14px] text-dim">{open.auto ? open.auto.note : t('The automatic check is not connected yet. Please play the game before deciding.', '自動チェックはまだつながっていません。判断の前に実際に遊んでください。', '自动检查还没有接通，请先亲自试玩再决定。')}</div>
+            </div>
           </div>
           {reject && (
             <div className="mt-4">
               <Field label={t('Reason', '理由', '原因')}><Select value={reason} onChange={setReason} options={reasons(t)} className="w-full" /></Field>
-              <Field label={t('Note to the creator', '作者へのメッセージ', '给创作者的说明')}><textarea value={note} onChange={(e) => setNote(e.target.value)} rows={3} className={cx(inputClass, 'h-auto py-3')} /></Field>
+              <Field label={t('Note to the creator', '作者へのメッセージ', '给创作者的说明')}><textarea value={note} onChange={(e) => setNote(e.target.value)} rows={3} maxLength={400} className={cx(inputClass, 'h-auto py-3')} /></Field>
             </div>
           )}
         </Modal>
@@ -108,13 +128,15 @@ export function ReviewPage() {
 
 export function AllGamesPage() {
   const t = useT();
-  const [games, setGames] = useState<Game[]>(() => [...GAMES, ...MY_GAMES.slice(1)]);
+  const games = useApi<GameList>('/admin/games');
   const [status, setStatus] = useState('all');
   const [query, setQuery] = useState('');
   const [confirm, setConfirm] = useState<Game | null>(null);
-  const rows = useMemo(() => games.filter((x) => (status === 'all' || x.status === status) && (x.title + x.creator).toLowerCase().includes(query.toLowerCase())), [games, status, query]);
+  const rows = useMemo(() => (games.data?.games ?? []).filter((x) => (status === 'all' || x.status === status) && (x.title + ' ' + x.creator).toLowerCase().includes(query.toLowerCase())), [games.data, status, query]);
   const paged = usePaged(rows);
-  const patch = (id: string, change: Partial<Game>) => setGames(games.map((x) => (x.id === id ? { ...x, ...change } : x)));
+  const act = async (path: string, body: unknown, done?: string) => {
+    try { await api(path, body); if (done) toast(done); refreshAll(); } catch (e) { toast(errorText(e, t), true); }
+  };
 
   return (
     <>
@@ -126,29 +148,30 @@ export function AllGamesPage() {
         </div>
         <Select value={status} onChange={setStatus} label={t('Status', '状態', '状态')} className="w-48" options={[
           { value: 'all', label: t('All', 'すべて', '全部') },
-          ...(['live', 'review', 'unlisted', 'rejected', 'draft'] as GameStatus[]).map((s) => ({ value: s, label: statusName(s, t) })),
+          ...(['listed', 'review', 'unlisted', 'rejected', 'draft'] as GameStatus[]).map((s) => ({ value: s, label: statusName(s, t) })),
         ]} />
       </div>
       <Card>
         {rows.length ? (
           <>
-            <Table head={<tr><th>{t('Game', 'ゲーム', '游戏')}</th><th>{t('Status', '状態', '状态')}</th><th className="text-right">{t('Plays', 'プレイ数', '游玩次数')}</th><th className="text-right">{t('Rating', '評価', '评分')}</th><th>{t('Featured', 'おすすめ', '推荐')}</th><th /></tr>}>
+            <Table head={<tr><th>{t('Game', 'ゲーム', '游戏')}</th><th>{t('Status', '状態', '状态')}</th><th className="text-right">{t('Plays', 'プレイ数', '游玩次数')}</th><th className="text-right">{t('Likes', 'いいね', '点赞')}</th><th>{t('Featured', 'おすすめ', '推荐')}</th><th /></tr>}>
               {paged.rows.map((x) => (
                 <tr key={x.id}>
                   <td><GameCell game={x} t={t} /></td>
                   <td><Pill tone={STATUS_TONE[x.status]}>{statusName(x.status, t)}</Pill></td>
                   <td className="num text-right">{compact(x.plays)}</td>
-                  <td className="num text-right">{x.rating ? x.rating.toFixed(1) : '—'}</td>
+                  <td className="num text-right">{compact(x.likes)}</td>
                   <td>
-                    <IconButton label={x.featured ? t('Remove from featured', 'おすすめから外す', '取消推荐') : t('Feature', 'おすすめにする', '设为推荐')} disabled={x.status !== 'live'}
-                      className={cx(x.featured && 'text-warn', x.status !== 'live' && 'opacity-30')} onClick={() => patch(x.id, { featured: !x.featured })}>
-                      <Star size={19} fill={x.featured ? "currentColor" : "none"} />
+                    <IconButton label={x.featured ? t('Remove from featured', 'おすすめから外す', '取消推荐') : t('Feature', 'おすすめにする', '设为推荐')} disabled={x.status !== 'listed'}
+                      className={cx(x.featured && 'text-warn', x.status !== 'listed' && 'opacity-30')} onClick={() => act(`/admin/games/${x.id}/featured`, { on: !x.featured })}>
+                      <Star size={19} fill={x.featured ? 'currentColor' : 'none'} />
                     </IconButton>
                   </td>
                   <td>
-                    <div className="flex justify-end">
-                      {x.status === 'live' && <Button size="sm" kind="danger" onClick={() => setConfirm(x)}><EyeOff size={15} />{t('Unlist', '非公開にする', '下架')}</Button>}
-                      {x.status === 'unlisted' && <Button size="sm" onClick={() => { patch(x.id, { status: 'live' }); toast(t('Listed again', '再公開しました', '已重新上架')); }}><Eye size={15} />{t('List', '公開する', '上架')}</Button>}
+                    <div className="flex justify-end gap-1">
+                      <Button size="sm" kind="ghost" onClick={() => navigate('/g/' + x.id)}><Eye size={15} />{t('Open', '開く', '打开')}</Button>
+                      {x.status === 'listed' && <Button size="sm" kind="danger" onClick={() => setConfirm(x)}><EyeOff size={15} />{t('Unlist', '非公開にする', '下架')}</Button>}
+                      {x.status === 'unlisted' && <Button size="sm" onClick={() => act(`/admin/games/${x.id}/status`, { status: 'listed' }, t('Listed again', '再公開しました', '已重新上架'))}>{t('List', '公開する', '上架')}</Button>}
                     </div>
                   </td>
                 </tr>
@@ -156,11 +179,11 @@ export function AllGamesPage() {
             </Table>
             <Pager {...paged} />
           </>
-        ) : <div className="p-4"><Empty>{t('No games match.', '該当するゲームはありません。', '没有符合条件的游戏。')}</Empty></div>}
+        ) : <Waiting from={games} empty={t('No games match.', '該当するゲームはありません。', '没有符合条件的游戏。')} />}
       </Card>
       {confirm && (
         <Modal title={t('Unlist this game?', 'このゲームを非公開にしますか？', '下架这个游戏？')} onClose={() => setConfirm(null)}
-          onSubmit={() => { patch(confirm.id, { status: 'unlisted', featured: false }); toast(t('Unlisted', '非公開にしました', '已下架')); setConfirm(null); }}
+          onSubmit={() => { act(`/admin/games/${confirm.id}/status`, { status: 'unlisted' }, t('Unlisted', '非公開にしました', '已下架')); setConfirm(null); }}
           footer={<><Button onClick={() => setConfirm(null)}>{t('Cancel', 'キャンセル', '取消')}</Button><Button kind="danger" type="submit">{t('Unlist', '非公開にする', '下架')}</Button></>}>
           <p className="text-dim">{t(`Players will no longer find "${confirm.title}". The creator keeps the game and can ask for a new review.`, `「${confirm.title}」はプレイヤーから見えなくなります。ゲームは作者の手元に残り、再審査を依頼できます。`, `玩家将不再能找到“${confirm.title}”。游戏仍归创作者所有，可以重新申请审核。`)}</p>
         </Modal>
@@ -173,19 +196,22 @@ export function AllGamesPage() {
 
 export function FeaturedPage() {
   const t = useT();
-  const [list, setList] = useState<Game[]>(() => GAMES.filter((x) => x.featured));
-  const [add, setAdd] = useState('');
-  const rest = GAMES.filter((x) => !list.includes(x));
+  const featured = useApi<GameList>('/games?featured=1');
+  const all = useApi<GameList>('/games?limit=100');
+  const list = featured.data?.games ?? [];
+  const rest = (all.data?.games ?? []).filter((x) => !list.some((y) => y.id === x.id));
+  const save = async (ids: string[]) => {
+    try { await api('/admin/featured', { ids }); refreshAll(); } catch (e) { toast(errorText(e, t), true); }
+  };
   const move = (i: number, d: number) => {
-    const next = [...list];
-    [next[i], next[i + d]] = [next[i + d], next[i]];
-    setList(next);
+    const ids = list.map((x) => x.id);
+    [ids[i], ids[i + d]] = [ids[i + d], ids[i]];
+    save(ids);
   };
   return (
     <>
       <PageHead title={t('Featured', 'おすすめ', '推荐位')} sub={t('These games appear at the top of the home page, in this order.', 'ここのゲームがこの順番でホームの一番上に表示されます。', '这些游戏按这个顺序显示在首页最上方。')}>
-        <Select value={add} onChange={(v) => { const g = GAMES.find((x) => x.id === v); if (g) { setList([...list, g]); setAdd(''); } }}
-          label={t('Add', '追加', '添加')} className="w-64" options={rest.map((x) => ({ value: x.id, label: x.title }))} />
+        <Select value="" onChange={(v) => save([...list.map((x) => x.id), v])} label={t('Add', '追加', '添加')} className="w-64" options={rest.map((x) => ({ value: x.id, label: x.title }))} />
       </PageHead>
       <Card className="divide-y divide-line/60">
         {list.map((x, i) => (
@@ -195,10 +221,10 @@ export function FeaturedPage() {
             <span className="num hidden text-dim sm:block">{compact(x.plays)}</span>
             <IconButton label={t('Move up', '上へ', '上移')} disabled={i === 0} className="disabled:opacity-30" onClick={() => move(i, -1)}><ArrowUp size={18} /></IconButton>
             <IconButton label={t('Move down', '下へ', '下移')} disabled={i === list.length - 1} className="disabled:opacity-30" onClick={() => move(i, 1)}><ArrowDown size={18} /></IconButton>
-            <IconButton label={t('Remove', '外す', '移除')} onClick={() => setList(list.filter((y) => y !== x))}><X size={18} /></IconButton>
+            <IconButton label={t('Remove', '外す', '移除')} onClick={() => save(list.filter((y) => y !== x).map((y) => y.id))}><X size={18} /></IconButton>
           </div>
         ))}
-        {!list.length && <div className="p-4"><Empty>{t('No featured games. The home page then shows the most played game.', 'おすすめがありません。ホームには最もプレイされたゲームが表示されます。', '没有推荐游戏时，首页显示最多人玩的游戏。')}</Empty></div>}
+        {!list.length && <Waiting from={featured} empty={t('No featured games. The home page then starts with the categories.', 'おすすめがありません。ホームはカテゴリから始まります。', '没有推荐游戏时，首页从分类开始显示。')} />}
       </Card>
     </>
   );
@@ -206,25 +232,28 @@ export function FeaturedPage() {
 
 // ───────── Creators ─────────
 
-function creatorTone(s: Creator['status']) {
-  return s === 'active' ? 'ok' as const : s === 'invited' ? 'pri' as const : 'err' as const;
-}
-
-function creatorStatus(s: Creator['status'], t: T) {
-  return s === 'active' ? t('Active', '利用中', '使用中') : s === 'invited' ? t('Invited', '招待済み', '已邀请') : t('Suspended', '停止中', '已停用');
-}
+interface Creator { id: string; email: string; name: string; created_at: string; banned_at: string | null; games: number; credit_micro: number; earned_micro: number }
+interface Invite { code: string; email: string | null; credit_micro: number; created_at: string; used_at: string | null }
 
 export function CreatorsPage() {
   const t = useT();
-  const [people, setPeople] = useState<Creator[]>(CREATORS);
+  const data = useApi<{ creators: Creator[]; invites: Invite[] }>('/admin/creators');
   const [inviting, setInviting] = useState(false);
   const [email, setEmail] = useState('');
+  const [made, setMade] = useState<string | null>(null);
+  const people = data.data?.creators ?? [];
+  const open = (data.data?.invites ?? []).filter((x) => !x.used_at);
   const paged = usePaged(people);
-  const invite = () => {
-    if (!/^\S+@\S+\.\S+$/.test(email)) { toast(t('Enter an email address', 'メールアドレスを入力してください', '请输入邮箱地址'), true); return; }
-    setPeople([{ name: email.split('@')[0], email: email[0] + '•••@' + email.split('@')[1], status: 'invited', games: 0, credit: 50, earned: 0, joined: '2026-12-23' }, ...people]);
-    toast(t('Invitation recorded. Sending mail is connected in the next version.', '招待を記録しました。メール送信は次のバージョンでつながります。', '邀请已记录。发送邮件在下一版接通。'));
-    setEmail(''); setInviting(false);
+  const copy = (code: string) => { navigator.clipboard?.writeText(code).catch(() => {}); toast(t('Code copied', 'コードをコピーしました', '邀请码已复制')); };
+  const invite = async () => {
+    if (email.trim() && !/^\S+@\S+\.\S+$/.test(email.trim())) { toast(t('That is not an email address', 'メールアドレスの形式が正しくありません', '邮箱地址格式不对'), true); return; }
+    try {
+      const r = await api<{ code: string }>('/admin/invites', { email: email.trim() });
+      setMade(r.code); setEmail(''); setInviting(false); data.reload();
+    } catch (e) { toast(errorText(e, t), true); }
+  };
+  const suspend = async (p: Creator, on: boolean) => {
+    try { await api(`/admin/creators/${p.id}/suspend`, { on }); toast(on ? t('Suspended', '停止しました', '已停用') : t('Restored', '再開しました', '已恢复')); data.reload(); } catch (e) { toast(errorText(e, t), true); }
   };
   return (
     <>
@@ -232,38 +261,68 @@ export function CreatorsPage() {
         <Button kind="primary" onClick={() => setInviting(true)}><MailPlus size={17} />{t('Invite a creator', 'クリエイターを招待', '邀请创作者')}</Button>
       </PageHead>
       <div className="grid gap-3 sm:grid-cols-3">
-        <Stat label={t('Active', '利用中', '使用中')} value={String(people.filter((p) => p.status === 'active').length)} />
-        <Stat label={t('Invited, not joined yet', '招待済み・未登録', '已邀请未加入')} value={String(people.filter((p) => p.status === 'invited').length)} />
-        <Stat label={t('Paid to creators', 'クリエイターへの支払い', '已分给创作者')} value={'$' + people.reduce((s, p) => s + p.earned, 0).toFixed(2)} hint={t('85% of revenue', '収益の 85%', '收益的 85%')} />
+        <Stat label={t('Creators', 'クリエイター', '创作者')} value={String(people.filter((p) => !p.banned_at).length)} />
+        <Stat label={t('Invitations not used yet', '未使用の招待', '尚未使用的邀请')} value={String(open.length)} />
+        <Stat label={t('Earned by creators', 'クリエイターの収益', '创作者累计收益')} value={usd(people.reduce((s, p) => s + p.earned_micro, 0))} hint={t('85% of revenue', '収益の 85%', '收益的 85%')} />
       </div>
       <Card className="mt-5">
-        <Table head={<tr><th>{t('Creator', 'クリエイター', '创作者')}</th><th>{t('Status', '状態', '状态')}</th><th className="text-right">{t('Games', 'ゲーム数', '游戏数')}</th><th className="text-right">{t('Credit left', '残りクレジット', '剩余额度')}</th><th className="text-right">{t('Earned', '収益', '收益')}</th><th>{t('Since', '登録日', '加入日期')}</th><th /></tr>}>
-          {paged.rows.map((p) => (
-            <tr key={p.name + p.joined}>
-              <td><div className="font-medium">{p.name}</div><div className="text-[13px] text-dim">{p.email}</div></td>
-              <td><Pill tone={creatorTone(p.status)}>{creatorStatus(p.status, t)}</Pill></td>
-              <td className="num text-right">{p.games}</td>
-              <td className="num text-right">${p.credit.toFixed(2)}</td>
-              <td className="num text-right">${p.earned.toFixed(2)}</td>
-              <td className="num text-dim">{p.joined}</td>
-              <td>
-                <div className="flex justify-end">
-                  {p.status === 'active' && <Button size="sm" kind="ghost" onClick={() => { setPeople(people.map((x) => (x === p ? { ...x, status: 'suspended' } : x))); toast(t('Suspended', '停止しました', '已停用')); }}><Ban size={15} />{t('Suspend', '停止', '停用')}</Button>}
-                  {p.status === 'suspended' && <Button size="sm" onClick={() => { setPeople(people.map((x) => (x === p ? { ...x, status: 'active' } : x))); toast(t('Restored', '再開しました', '已恢复')); }}>{t('Restore', '再開', '恢复')}</Button>}
-                </div>
-              </td>
-            </tr>
-          ))}
-        </Table>
-        <Pager {...paged} />
+        {people.length ? (
+          <>
+            <Table head={<tr><th>{t('Creator', 'クリエイター', '创作者')}</th><th>{t('Status', '状態', '状态')}</th><th className="text-right">{t('Games', 'ゲーム数', '游戏数')}</th><th className="text-right">{t('Credit left', '残りクレジット', '剩余额度')}</th><th className="text-right">{t('Earned', '収益', '收益')}</th><th>{t('Since', '登録日', '加入日期')}</th><th /></tr>}>
+              {paged.rows.map((p) => (
+                <tr key={p.id}>
+                  <td><div className="font-medium">{p.name}</div><div className="text-[13px] text-dim">{p.email}</div></td>
+                  <td><Pill tone={p.banned_at ? 'err' : 'ok'}>{p.banned_at ? t('Suspended', '停止中', '已停用') : t('Active', '利用中', '使用中')}</Pill></td>
+                  <td className="num text-right">{p.games}</td>
+                  <td className="num text-right">{usd(p.credit_micro)}</td>
+                  <td className="num text-right">{usd(p.earned_micro)}</td>
+                  <td className="num text-dim">{day(p.created_at)}</td>
+                  <td>
+                    <div className="flex justify-end">
+                      {p.banned_at
+                        ? <Button size="sm" onClick={() => suspend(p, false)}>{t('Restore', '再開', '恢复')}</Button>
+                        : <Button size="sm" kind="ghost" onClick={() => suspend(p, true)}><Ban size={15} />{t('Suspend', '停止', '停用')}</Button>}
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </Table>
+            <Pager {...paged} />
+          </>
+        ) : <Waiting from={data} empty={t('No creators yet.', 'まだクリエイターがいません。', '还没有创作者。')} />}
       </Card>
+
+      <h2 className="mb-3 mt-8 text-lg font-semibold">{t('Invitations not used yet', '未使用の招待', '尚未使用的邀请')}</h2>
+      <Card>
+        {open.length ? (
+          <Table head={<tr><th>{t('Code', 'コード', '邀请码')}</th><th>{t('For', '宛先', '指定邮箱')}</th><th className="text-right">{t('Credit', 'クレジット', '额度')}</th><th>{t('Made', '作成日', '创建日期')}</th><th /></tr>}>
+            {open.map((x) => (
+              <tr key={x.code}>
+                <td className="num font-medium">{x.code}</td>
+                <td className="text-dim">{x.email ?? t('Anyone with the code', 'コードを持つ人なら誰でも', '任何拿到邀请码的人')}</td>
+                <td className="num text-right">{usd(x.credit_micro)}</td>
+                <td className="num text-dim">{day(x.created_at)}</td>
+                <td><div className="flex justify-end"><Button size="sm" onClick={() => copy(x.code)}><Copy size={15} />{t('Copy', 'コピー', '复制')}</Button></div></td>
+              </tr>
+            ))}
+          </Table>
+        ) : <div className="p-4"><Empty>{t('Every invitation has been used.', '未使用の招待はありません。', '没有尚未使用的邀请。')}</Empty></div>}
+      </Card>
+
       {inviting && (
         <Modal title={t('Invite a creator', 'クリエイターを招待', '邀请创作者')} onClose={() => setInviting(false)} onSubmit={invite}
-          footer={<><Button onClick={() => setInviting(false)}>{t('Cancel', 'キャンセル', '取消')}</Button><Button kind="primary" type="submit">{t('Invite', '招待する', '邀请')}</Button></>}>
-          <Field label={t('Email', 'メール', '邮箱')} hint={t('Registrations from mainland China are not accepted.', '中国本土からの登録は受け付けていません。', '不接受来自中国大陆的注册。')}>
+          footer={<><Button onClick={() => setInviting(false)}>{t('Cancel', 'キャンセル', '取消')}</Button><Button kind="primary" type="submit">{t('Make the code', 'コードを作る', '生成邀请码')}</Button></>}>
+          <Field label={t('Email (optional)', 'メール（任意）', '邮箱（可不填）')} hint={t('With an address, only that account can use the code. You send the code to the person yourself. Registrations from mainland China are not accepted.', 'アドレスを入れると、そのアカウントだけがコードを使えます。コードはご自身で相手に送ってください。中国本土からの登録は受け付けていません。', '填了邮箱，就只有那个账号能用这个邀请码。邀请码需要你自己发给对方。不接受来自中国大陆的注册。')}>
             <input value={email} onChange={(e) => setEmail(e.target.value)} autoFocus type="email" placeholder="name@example.com" className={inputClass} />
           </Field>
           <Field label={t('Starting credit', '初期クレジット', '初始额度')}><div className="num flex h-10 items-center">$50.00</div></Field>
+        </Modal>
+      )}
+      {made && (
+        <Modal title={t('Invitation code', '招待コード', '邀请码')} onClose={() => setMade(null)}
+          footer={<><Button onClick={() => copy(made)}><Copy size={16} />{t('Copy', 'コピー', '复制')}</Button><Button kind="primary" onClick={() => setMade(null)}>{t('Done', '完了', '完成')}</Button></>}>
+          <div className="num rounded-xl bg-soft px-4 py-4 text-center text-2xl font-semibold tracking-wider">{made}</div>
+          <p className="mt-3 text-dim">{t('Send this code to the person. They sign in, open the studio and enter it. It works once.', 'このコードを相手に送ってください。相手はログインしてスタジオを開き、コードを入力します。使えるのは一度だけです。', '把这个邀请码发给对方。对方登录后打开创作台输入即可，只能用一次。')}</p>
         </Modal>
       )}
     </>
