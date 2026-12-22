@@ -12,7 +12,7 @@ import { Reject, bounds, fit } from '../fit.mjs';
 import { blank, readPng, resample, writePng } from '../png.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const lists = ['hyakki', 'kitsunebi', 'midnight-yatai', 'magpie-bridge', 'tidelight'];
+const lists = ['hyakki', 'kitsunebi', 'midnight-yatai', 'magpie-bridge', 'tidelight', 'rust-garden', 'paper-duel', 'dew-dye', 'here-comes-the-rain'];
 const read = (game) => JSON.parse(readFileSync(join(here, '..', 'manifests', game + '.json'), 'utf8')).items;
 
 function scratch(t) {
@@ -53,6 +53,16 @@ test('edges the games stand on: roof, plank and moon disc end where they should'
   const moon = fit(sky, { transparent: true, size: [240, 240], core: 0.4 }).img, disc = bounds(moon, undefined, 230);
   assert.ok(Math.abs(disc.w - 96) <= 2 && Math.abs(disc.x + disc.w / 2 - 120) <= 1, JSON.stringify(disc));
   for (let i = 0; i < 240; i++) assert.ok(moon.data[i * 4 + 3] < 8);
+});
+
+test('a flower that turns has the middle of its petals in the middle, whatever the spout does', () => {
+  const img = blank(600, 700), item = { transparent: true, size: [150, 170], hub: true };
+  const dot = (x, y) => img.data.set([255, 0, 0, 255], (y * 600 + x) * 4);
+  for (let y = 0; y < 700; y++) for (let x = 0; x < 600; x++) if (Math.hypot(x - 290, y - 400) < 200 || (Math.abs(x - 290) < 30 && y > 160 && y < 400)) dot(x, y);
+  const b = bounds(fit(img, item).img);
+  assert.ok(Math.abs(b.x + b.w / 2 - 75) <= 1 && Math.abs(b.y + b.h - b.w / 2 - 85) <= 1.5 && b.y >= 1, JSON.stringify(b));
+  for (let y = 0; y < 120; y++) for (let x = 260; x < 320; x++) dot(x, y + 60);
+  assert.throws(() => fit(img, item), Reject);
 });
 
 test('the lists are complete and every reference is drawn earlier', () => {

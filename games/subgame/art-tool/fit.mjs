@@ -76,6 +76,7 @@ function fitAt(img, plain, twin, k) {
   if (!own) throw new Reject('图是空的');
   if (item.tile) return fitTile(img, own, item);
   if (item.core) return fitGlow(img, item);
+  if (item.hub) return fitHub(img, own, item);
   const notes = [];
   let box = own;
   if (twin) {
@@ -116,6 +117,16 @@ function fitGlow(img, item) {
     out.data[o] = Math.round(out.data[o] * k);
   }
   return { img: out, notes: [], scale: W / w };
+}
+
+/** Something round with a part that sticks out at the top. It turns in the game, so the round part's middle goes to the middle. */
+function fitHub(img, box, item) {
+  const [W, H] = item.size, up = box.h - box.w / 2; // from the middle of the round part to the highest point
+  if (up < box.w * 0.45 || up > box.w * 0.8) throw new Reject('圆的部分和伸出的部分比例不对，找不到转动中心');
+  const scale = Math.min((W / 2 - item.margin) / (box.w / 2), (H / 2 - item.margin) / Math.max(up, box.w / 2));
+  const w = Math.max(1, Math.round(box.w * scale)), h = Math.max(1, Math.round(box.h * scale)), out = blank(W, H);
+  paste(out, resample(img, box, w, h), Math.round((W - w) / 2), Math.round(H / 2 - up * scale));
+  return { img: out, notes: ['转动中心按花瓣的圆算出来，要看一眼'], scale };
 }
 
 /** Makes something that lies on top of other things see-through, however solid it was drawn. */
