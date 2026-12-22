@@ -41,8 +41,8 @@ export function fightScene(ctx: Ctx, data?: unknown): void {
   let foeDx = 0, foeDy = 0, foeHurt = 0;
   s.each((dt) => {
     foeHurt = Math.max(0, foeHurt - dt * 5);
-    foe.angle = foeHurt * 9 * Math.sin(ctx.time.now * 60);
-    foe.at(FOE.x + foeDx, FOE.y + foeDy + 5 * Math.sin(ctx.time.now * 1.8));
+    foe.angle = foeHurt * 5 * Math.sin(ctx.time.now * 25);
+    foe.at(FOE.x + foeDx, FOE.y + foeDy + 3 * Math.sin(ctx.time.now * 1.2));
   });
 
   const bar = (x: number, y: number, w: number, h: number, color: string): ((k: number) => void) => {
@@ -126,7 +126,7 @@ export function fightScene(ctx: Ctx, data?: unknown): void {
       aims.push(g);
     }
   };
-  s.each(() => { for (const g of aims) { g.scale = 1 + 0.06 * Math.sin(ctx.time.now * 5); g.refresh(); } });
+  s.each(() => { for (const g of aims) { g.scale = 1.02 + 0.02 * Math.sin(ctx.time.now * 2); g.refresh(); } });
 
   // ── animals ──
   const beasts: (BeastView | null)[] = [null, null, null];
@@ -199,7 +199,7 @@ export function fightScene(ctx: Ctx, data?: unknown): void {
       v.group.at(v.x, v.y);
     }
     const need = chosen ? cardOf(chosen.card.id).need : 'none';
-    const pulse = 0.65 + 0.3 * Math.sin(ctx.time.now * 7);
+    const pulse = 0.8 + 0.1 * Math.sin(ctx.time.now * 2);
     glow.forEach((a, i) => { a.alpha = !busy && chosen && costOf(chosen.card) <= table.folds && (need === 'place' || (need === 'animal' && table.desk[i])) ? pulse : 0; });
     endParts[1].alpha = busy ? 0.55 : 1;
   });
@@ -277,7 +277,7 @@ export function fightScene(ctx: Ctx, data?: unknown): void {
         sound('hit', clamp(0.5 + n / 14, 0.5, 1));
         s.spark(FOE.x, FOE.y, '#ffffff', 8, 420);
         pop(FOE.x + ctx.random.range(-60, 60), FOE.y + ctx.random.range(10, 70), String(n), '#ffffff', clamp(40 + n * 1.6, 42, 84));
-        if (n >= 10) ctx.camera.shake(6, 0.15);
+        if (n >= 10) ctx.camera.shake(3, 0.12);
         await wait(0.1);
         break;
       case 'block': sound('block'); armour.bump(); pop(FOE.x, FOE.y + 40, s.say('blocked'), SKY, 38); await wait(0.1); break;
@@ -299,7 +299,7 @@ export function fightScene(ctx: Ctx, data?: unknown): void {
       }
       case 'hitHeart':
         guard.bump();
-        if (n) { ctx.camera.shake(clamp(n, 5, 16), 0.25); pop(px, -30, '-' + n, '#ff8a7a', 62); s.spark(px, -60, RED, 12, 420); }
+        if (n) { ctx.camera.shake(clamp(n / 3, 2, 5), 0.18); pop(px, -30, '-' + n, '#ff8a7a', 62); s.spark(px, -60, RED, 12, 420); }
         else pop(px, -30, s.say('blocked'), SKY, 40);
         await wait(0.22);
         break;

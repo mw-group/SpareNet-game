@@ -33,7 +33,7 @@ function titleScene(ctx: Ctx): void {
   cast.forEach(([name, x, y, scale], i) => {
     const g = new Group(ctx, look(name), x, y, L.beast);
     g.scale = scale;
-    s.each(() => { g.angle = 3 * Math.sin(ctx.time.now * 1.7 + i); g.at(x, y + 6 * Math.sin(ctx.time.now * 2 + i * 1.3)); });
+    s.each(() => { g.angle = 2 * Math.sin(ctx.time.now + i); g.at(x, y + 4 * Math.sin(ctx.time.now * 1.2 + i * 1.3)); });
   });
   const size = s.lang === 'en' ? 96 : s.lang === 'ja' ? 86 : 122;
   const back = s.text(4, 402, s.say('title'), size, '#e7b7a8', L.panel);

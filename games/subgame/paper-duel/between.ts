@@ -35,7 +35,7 @@ export function offerScene(ctx: Ctx, data?: unknown): void {
     views.forEach((g, i) => {
       g.scale += ((i === chosen ? 1.45 : 1.25) - g.scale) * Math.min(1, dt * 12);
       g.at(-226 + i * 226, 145 + (i === chosen ? 5 : 0));
-      rings[i].alpha = i === chosen ? 0.75 + 0.2 * Math.sin(ctx.time.now * 4) : 0;
+      rings[i].alpha = i === chosen ? 0.85 + 0.08 * Math.sin(ctx.time.now * 1.5) : 0;
     });
   });
   mark();
