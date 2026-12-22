@@ -10,6 +10,9 @@ import { BrowsePage, FavoritesPage, GamePage, HomePage, RankPage } from './pages
 import { AssetsPage, CreatePage, EarningsPage, MyGamesPage } from './pages/studio';
 import { Link, Router, match, useLocationKey, usePath } from './router';
 import { Empty, ToastHost } from './ui';
+import { SITE_NAME } from './brand';
+
+document.title = SITE_NAME;
 
 function NotFound() {
   const t = useT();

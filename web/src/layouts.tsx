@@ -5,6 +5,7 @@ import {
   ChevronRight, Compass, Gamepad2, Home, Images, LayoutGrid, Menu, Palette, Search, ShieldCheck, SlidersHorizontal,
   Sparkles, Trophy, Users, Wallet, X, type LucideIcon,
 } from 'lucide-react';
+import { SITE_NAME_PARTS } from './brand';
 import { CN, JP, US } from 'country-flag-icons/react/1x1';
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { AccountMenu, useSession } from './account';
@@ -114,7 +115,7 @@ function Brand({ to, tag }: { to: string; tag?: string }) {
   return (
     <Link to={to} className="flex shrink-0 items-center gap-2 whitespace-nowrap font-semibold tracking-tight">
       <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-pri text-pri-ink"><Gamepad2 size={18} /></span>
-      <span className="text-[17px]">SpareNets <span className="text-pri">Game</span></span>
+      <span className="text-[17px]">{SITE_NAME_PARTS[0]} <span className="text-pri">{SITE_NAME_PARTS[1]}</span></span>
       {tag && <span className="rounded-full bg-soft px-2 py-0.5 text-xs font-medium text-dim">{tag}</span>}
     </Link>
   );
