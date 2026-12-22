@@ -17,6 +17,8 @@ const FULL_H = 900;
 // ───────── Tuning ─────────
 
 const RUN_SPEED = 280;
+/** Way covered in one stride of the drawn fox, whose legs follow the way and not the clock. */
+const STRIDE = 150;
 const ACCEL_GROUND = 2400;
 const ACCEL_AIR = 1700;
 const BRAKE_GROUND = 2900;
@@ -376,8 +378,9 @@ const ALL_SHEETS: Record<string, SheetDef> = {
   fox: {
     file: 'fox.png', ...cell('fox'),
     anims: {
-      idle: { frames: [0, 1], fps: 2 }, blink: { frames: [2], fps: 1 }, sit: { frames: [3], fps: 1 },
-      run: { frames: [4, 5, 6, 7, 8, 9, 10, 11], fps: 16 },
+      idle: { frames: [0], fps: 1 }, blink: { frames: [2], fps: 1 }, sit: { frames: [3], fps: 1 },
+      // One stride: stretched, front feet down, passing, gathered, push off. steady-run.py keeps the head in place.
+      ...Object.fromEntries([9, 4, 6, 8, 7, 5].map((n, i) => ['run' + i, { frames: [n], fps: 1 }])),
       jump: { frames: [12], fps: 1 }, top: { frames: [13], fps: 1 }, fall: { frames: [14], fps: 1 }, hurt: { frames: [15], fps: 1 },
     },
   },
@@ -387,7 +390,7 @@ const ALL_SHEETS: Record<string, SheetDef> = {
   },
   moth: {
     file: 'moth.png', ...cell('moth'),
-    anims: { fly: { frames: [0, 1, 2, 1], fps: 16 }, flat: { frames: [3], fps: 1 } },
+    anims: { fly: { frames: [0, 1, 2, 1], fps: 11 }, flat: { frames: [3], fps: 1 } },
   },
 };
 const SHEETS: Record<string, SheetDef> = Object.fromEntries(Object.entries(ALL_SHEETS).filter(([n]) => READY.includes(n)));
@@ -503,6 +506,7 @@ class Fox {
   private picture: Actor | null = null;
   private t = 0;
   private run = 0;
+  private stride = 0;
   private tilt = 0;
   private swing = 0;
   private turn = 1;
@@ -563,6 +567,7 @@ class Fox {
     this.t += dt;
     const speed = Math.abs(p.vx) / RUN_SPEED;
     this.run += dt * (6 + speed * 14);
+    this.stride = speed > 0.1 ? (this.stride + (Math.abs(p.vx) * dt) / STRIDE) % 1 : 0;
     this.sx += (1 - this.sx) * ease(14, dt);
     this.sy += (1 - this.sy) * ease(14, dt);
     this.turn += (p.face - this.turn) * ease(26, dt);
@@ -573,7 +578,7 @@ class Fox {
     const theta = (this.tilt * Math.PI) / 180;
     const cos = Math.cos(theta), sin = Math.sin(theta);
     const sway = (this.swing * Math.PI) / 180;
-    const bob = p.grounded ? (speed > 0.1 ? Math.abs(Math.sin(this.run)) * 3 : Math.sin(this.t * 2.6) * 1.2) : 0;
+    const bob = p.grounded ? (speed > 0.1 ? Math.sin(this.run) ** 2 * 1.4 : Math.sin(this.t * 2.6) * 1.2) : 0;
     const world = (ox: number, oy: number): [number, number] => {
       const x = ox * this.sx, y = oy * this.sy;
       return [p.x + this.turn * (x * cos - y * sin), p.foot + (x * sin + y * cos)];
@@ -621,7 +626,7 @@ class Fox {
     });
 
     const l = this.lamp(p);
-    const flicker = 1 + Math.sin(this.t * 17) * 0.02 + Math.sin(this.t * 7.3) * 0.03;
+    const flicker = 1 + Math.sin(this.t * 1.9) * 0.015 + Math.sin(this.t * 3.1) * 0.01;
     for (const g of this.glow) {
       g.x = l.x;
       g.y = l.y;
@@ -635,14 +640,16 @@ class Fox {
   private pose(a: Actor, p: FoxPose, speed: number, side: number): void {
     animate(a, p.hurt ? 'hurt'
       : !p.grounded ? (p.vy > 140 ? 'jump' : p.vy < -140 ? 'fall' : 'top')
-      : speed > 0.1 ? 'run'
+      : speed > 0.1 ? 'run' + Math.floor(this.stride * 6)
       : p.flame <= 0 ? 'sit'
       : this.t % 3.4 < 0.12 ? 'blink' : 'idle');
     a.scaleX = side * Math.max(0.2, Math.abs(this.turn)) * this.sx;
-    a.scaleY = this.sy;
+    // Breathing and the lift of a stride are one slow, even wave each; more would make head and body tremble.
+    const still = p.grounded && speed <= 0.1;
+    a.scaleY = this.sy * (still ? 1 + Math.sin(this.t * 2.6) * 0.008 : 1);
     a.angle = this.tilt * side * 0.6;
     a.x = p.x;
-    a.y = p.foot + (a.height / 2 - FEET_LINE) * this.sy;
+    a.y = p.foot + (a.height / 2 - FEET_LINE) * a.scaleY + (p.grounded ? 0.7 - 0.7 * Math.cos(this.stride * 2 * Math.PI) : 0);
   }
 }
 
@@ -1350,7 +1357,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   let prevFoot = startY;
   let stepDust = 0;
   let emberTime = 0;
-  let look = 60;
+  let look = 60, lead = 60;
   let camY = 0;
   let t = 0;
   let safe = { x: startX, y: startY };
@@ -1750,11 +1757,13 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     if (mode === 'won' && modeTime > 0.4 && ctx.random.chance(dt * 5)) {
       sparks.burst(ctx.random.pick([PAL.gold, PAL.foxfire, PAL.danger, PAL.firefly]), goal.x + ctx.random.range(-360, 360), goal.y + ctx.random.range(170, 330), 20, 260, 6, 160);
     }
-    for (const s of swayers) s.a.angle = Math.sin(t * 1.6 + s.phase) * 5;
+    for (const s of swayers) s.a.angle = Math.sin(t * 1.1 + s.phase) * 2.5;
   };
 
   const moveCamera = (dt: number, snap = false): void => {
-    look += (pose.face * 90 + body.vx * 0.12 - look) * ease(2.2, dt);
+    // Smoothed twice, so the view starts moving softly after a turn instead of being thrown to the other side.
+    lead += (pose.face * 80 - lead) * ease(3, dt);
+    look += (lead - look) * ease(3, dt);
     const wantX = clamp(mode === 'won' ? goal.x : body.x + look, W / 2, map.width - W / 2);
     // Vertical moves follow the floor under the fox, so small hops do not swing the view.
     const foot = body.y - BODY_H / 2, floor = floorAt(body.x, foot);

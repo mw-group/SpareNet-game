@@ -59,3 +59,7 @@
 | `cover.png` | 1280×720 | The orange fox with the red scarf leaping to the right across festival stall roofs, its paper lantern trailing blue foxfire, big full moon, strings of lanterns, fireflies, empty calm sky in the upper left for a title |
 
 封面里不要出现文字，标题由网站叠加。
+
+## 跑步动作怎么保持稳定
+
+画图工具每一格都是重新画的，头和尾巴的位置各不相同，连起来看会抖。`fox.png` 重新画过之后要运行一次 `python3 steady-run.py`：把跑步各格按头对齐，再换成同一个上半身，只有腿在动。跑步各格的先后顺序在 `main.ts` 的 `run0` 到 `run5`，换帧跟着走过的距离，不跟时间。
