@@ -38,7 +38,8 @@ const IDEAS = [
 export function CreatePage() {
   const t = useT();
   const { reload } = useSession();
-  const [idea, setIdea] = useState('');
+  // A sentence typed on the home page waits here, once.
+  const [idea, setIdea] = useState(() => { try { const kept = sessionStorage.getItem('mw.idea') ?? ''; sessionStorage.removeItem('mw.idea'); return kept; } catch { return ''; } });
   const [category, setCategory] = useState('casual');
   const [orientation, setOrientation] = useState('portrait');
   const [busy, setBusy] = useState(false);

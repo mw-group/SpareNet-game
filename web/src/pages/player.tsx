@@ -1,7 +1,7 @@
 // Player site: home, browse, rankings and the game page.
 
 import {
-  Bookmark, ChevronLeft, ChevronRight, Clock, Gamepad2, GitFork, Heart, Home, Maximize, Minimize, Play, RotateCcw, Settings, Share2, SlidersHorizontal, Star, Trophy, Users,
+  Bookmark, ChevronLeft, ChevronRight, Clock, Gamepad2, GitFork, Heart, Home, Maximize, Minimize, Play, RotateCcw, Settings, Share2, SlidersHorizontal, Sparkles, Star, Trophy, Users,
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useSession } from '../account';
@@ -257,6 +257,56 @@ function Loaded({ from, empty, children }: { from: { data?: GameList; error?: Ap
   return <div className="py-10 text-center text-dim">{t('Loading…', '読み込み中…', '加载中…')}</div>;
 }
 
+/** Where the studio picks up the sentence typed on the home page. */
+export const IDEA_KEY = 'mw.idea';
+
+/**
+ * The first thing on the home page: say what game you want. Someone who is not signed in is asked to sign in
+ * or register first; what they typed is kept and waits for them in the studio.
+ */
+function IdeaBox() {
+  const t = useT();
+  const { me, signIn } = useSession();
+  const [idea, setIdea] = useState('');
+  const [waiting, setWaiting] = useState(false);
+  const send = (text = idea) => {
+    const say = text.trim();
+    if (!say) { toast(t('Type what game you would like first.', 'まず、つくりたいゲームを書いてください。', '请先写下你想做的游戏。')); return; }
+    try { sessionStorage.setItem(IDEA_KEY, say); } catch { /* private mode: the studio simply starts empty */ }
+    if (me) { navigate('/studio'); return; }
+    setWaiting(true);
+    signIn();
+  };
+  // Signed in after being asked: carry on to the studio.
+  useEffect(() => { if (waiting && me) { setWaiting(false); navigate('/studio'); } }, [waiting, me]);
+  const samples = [
+    t('A cat that jumps across rooftops collecting fish', '屋根の上を跳んで魚を集める猫', '一只在屋顶上跳跃收集小鱼的猫'),
+    t('A puzzle where you connect pipes before the water arrives', '水が来る前にパイプをつなぐパズル', '在水流到之前接好水管的解谜游戏'),
+    t('A space shooter with three kinds of weapons', '武器が3種類ある宇宙シューティング', '有三种武器的太空射击游戏'),
+  ];
+  return (
+    <section className="mx-auto mb-6 max-w-3xl pt-2 text-center sm:pt-6">
+      <h1 className="text-2xl font-semibold tracking-tight sm:text-4xl">{t('What game shall we make today?', '今日はどんなゲームをつくりますか？', '今天想做一个什么游戏？')}</h1>
+      <p className="mt-2 text-dim">{t('Describe it in one sentence. The game you make is yours.', '一文で説明するだけ。つくったゲームはあなたのものです。', '用一句话描述就行。你做的游戏版权归你。')}</p>
+      <form onSubmit={(e) => { e.preventDefault(); send(); }}
+        className="mt-5 flex items-end gap-2 rounded-3xl border border-line bg-card p-2 pl-4 text-left shadow-[0_18px_60px_-24px_color-mix(in_srgb,var(--pri)_55%,transparent)] focus-within:border-pri">
+        <textarea value={idea} onChange={(e) => setIdea(e.target.value)} rows={2} maxLength={2000}
+          onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); send(); } }}
+          aria-label={t('Your game idea', 'ゲームのアイデア', '你的游戏想法')}
+          placeholder={t('For example: a fox carries a lantern through a night festival…', '例：小さな狐が提灯を持って夜祭りを進む…', '例如：一只小狐狸提着灯笼穿过夜晚的庙会……')}
+          className="min-h-[3.25rem] flex-1 resize-none bg-transparent py-2 outline-none placeholder:text-mute" />
+        <Button kind="primary" size="lg" type="submit"><Sparkles size={18} /><span className="hidden sm:inline">{t('Create', 'つくる', '开始创作')}</span></Button>
+      </form>
+      <div className="mt-3 flex flex-wrap justify-center gap-2">
+        {samples.map((x) => (
+          <button key={x} type="button" onClick={() => setIdea(x)} className="rounded-full border border-line bg-card px-3 py-1.5 text-[13px] text-dim transition hover:border-pri hover:text-ink">{x}</button>
+        ))}
+      </div>
+      {!me && <p className="mt-3 text-[13px] text-mute">{t('You will be asked to sign in or register before creating. Playing needs no account.', 'つくる前にログインまたは登録をお願いします。遊ぶだけならアカウントは不要です。', '创作前需要登录或注册。只玩游戏不需要账号。')}</p>}
+    </section>
+  );
+}
+
 export function HomePage() {
   const t = useT();
   const featured = useApi<GameList>('/games?featured=1');
@@ -264,6 +314,7 @@ export function HomePage() {
   const fresh = useApi<GameList>('/games?sort=new&limit=8');
   return (
     <>
+      <IdeaBox />
       {!!featured.data?.games.length && <FeaturedRow games={featured.data.games} />}
 
       <section className="row-scroll -mx-4 mt-6 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0">
