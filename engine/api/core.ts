@@ -162,6 +162,16 @@ export interface TextDef {
   align?: 'left' | 'center' | 'right';
   /** Break lines so the text is never wider than this many pixels. Without it the text stays on the lines it was given. */
   width?: number;
+  /** A line round every letter, in pixels. Makes text readable on any background and gives titles weight. */
+  outline?: { color: Color; width: number };
+  /** A shadow under the text. `dy` is positive upwards, so a shadow below has a negative dy. Default 0, -3, no blur. */
+  shadow?: { color: Color; dx?: number; dy?: number; blur?: number };
+  /** Two colours running from the top of the letters to the bottom. Replaces `color`. For titles and big numbers. */
+  gradient?: [Color, Color];
+  bold?: boolean;
+  italic?: boolean;
+  /** Extra space between letters in pixels. */
+  spacing?: number;
 }
 
 export type HitShape = { kind: 'rect'; width: number; height: number } | { kind: 'circle'; radius: number };

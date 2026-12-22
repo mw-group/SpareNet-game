@@ -3,13 +3,14 @@
 
 import {
   AudioClip, AudioSource, Color, Component, Graphics, HorizontalTextAlignment, Input, JsonAsset, KeyCode, Label, Node,
-  Rect as CcRect, ResolutionPolicy, Size, ImageAsset, Sprite, SpriteFrame, TTFFont, Texture2D, UIOpacity, UITransform, input, resources, sys, view,
+  Rect as CcRect, ResolutionPolicy, Size, ImageAsset, Sprite, SpriteFrame, TTFFont, Texture2D, UIOpacity, UITransform, Vec2 as CcVec2, input, resources, sys, view,
   type EventKeyboard, type EventTouch,
 } from 'cc';
 import type {
   ActionDef, Actor, ActorDef, Anchor, Camera, Ctx, Ease, GameDef, HitShape, Off, Rect, SceneDef, TextDef,
   UIBar, UIItem, UIText, Vec2,
 } from '../api/core';
+import { Bindings } from './bindings';
 import { Controls } from './controls';
 import { GAME_ID } from './gameid';
 import { createPlatform } from './platform';
@@ -294,6 +295,37 @@ export class ActorImpl implements Actor {
 /** Fonts the game listed in assets.fonts, by name. Filled while the game loads. */
 const fonts: Record<string, TTFFont> = {};
 
+/**
+ * Two-colour text. The engine draws a text white onto a picture of its own and shows that picture on one
+ * rectangle; giving the rectangle's upper and lower corners different colours makes the letters run from one
+ * colour to the other. The engine sets the corners white whenever it rebuilds the text, so they are painted
+ * again after each rebuild.
+ */
+type Toned = Label & { mwTone?: [Color, Color] | null; mwToned?: boolean };
+function tone(label: Toned, colors: [Color, Color] | null): void {
+  label.mwTone = colors;
+  if (colors && !label.mwToned) {
+    label.mwToned = true;
+    label.updateRenderData = function (this: Toned, force?: boolean) {
+      Label.prototype.updateRenderData.call(this, force);
+      paintTone(this);
+    };
+  }
+  if (label.mwToned) paintTone(label);
+}
+function paintTone(label: Toned): void {
+  const data = label.renderData;
+  const vb = data?.chunk?.vb;
+  if (!data || !vb || data.dataLength < 4) return;
+  const stride = data.floatStride;
+  const [top, bottom] = label.mwTone ?? [Color.WHITE, Color.WHITE];
+  // Corners 0 and 1 are the lower ones, 2 and 3 the upper ones; the colour starts at the sixth number of a corner.
+  for (let i = 0; i < 4; i++) {
+    const c = i < 2 ? bottom : top, at = i * stride + 5;
+    vb[at] = c.r / 255; vb[at + 1] = c.g / 255; vb[at + 2] = c.b / 255; vb[at + 3] = c.a / 255;
+  }
+}
+
 export function applyText(label: Label, t: TextDef): void {
   // A font name the game did not list (or whose file failed to load) falls back to the device's own font.
   const font = t.font ? fonts[t.font] : undefined;
@@ -302,7 +334,19 @@ export function applyText(label: Label, t: TextDef): void {
   label.string = t.text;
   label.fontSize = t.size;
   label.lineHeight = Math.round(t.size * 1.2);
-  label.color = parseColor(t.color);
+  label.color = t.gradient ? Color.WHITE : parseColor(t.color);
+  label.isBold = !!t.bold;
+  label.isItalic = !!t.italic;
+  label.spacingX = t.spacing ?? 0;
+  label.enableOutline = !!t.outline && t.outline.width > 0;
+  if (t.outline) { label.outlineColor = parseColor(t.outline.color); label.outlineWidth = t.outline.width; }
+  label.enableShadow = !!t.shadow;
+  if (t.shadow) {
+    label.shadowColor = parseColor(t.shadow.color);
+    label.shadowOffset = new CcVec2(t.shadow.dx ?? 0, t.shadow.dy ?? -3);
+    label.shadowBlur = t.shadow.blur ?? 0;
+  }
+  tone(label, t.gradient ? [parseColor(t.gradient[0]), parseColor(t.gradient[1])] : null);
   if (t.width) {
     // Wrapped text keeps the given width and grows in height.
     label.overflow = Label.Overflow.RESIZE_HEIGHT;
@@ -391,6 +435,7 @@ export class Runtime {
   readonly world: Node;
   readonly hud: Node;
   readonly controls: Controls;
+  readonly bindings: Bindings;
   readonly ctx: Ctx;
   actors: ActorImpl[] = [];
   tweens: Tween[] = [];
@@ -408,6 +453,7 @@ export class Runtime {
   private rand = mulberry32(Date.now());
   private audio: AudioSource;
   private music: AudioSource;
+  private musicVolume = 1;
   private clips: Record<string, AudioClip | null> = {};
   /** Loaded assets by the names the game gave them. Filled before the first scene starts. */
   images: Record<string, SpriteFrame> = {};
@@ -427,6 +473,7 @@ export class Runtime {
     this.audio = root.addComponent(AudioSource);
     this.music = root.addComponent(AudioSource);
     this.music.loop = true;
+    this.bindings = new Bindings(def);
     this.controls = new Controls(this.child(root, 'controls'), def, def.screen);
     this.frameBars();
     this.bindInput();
@@ -529,6 +576,14 @@ export class Runtime {
         if (on) { pausedBefore = this.paused; this.paused = true; } else this.paused = pausedBefore;
         this.controls.edit(on);
       } else if (type === 'controls_reset') this.controls.reset();
+      // The page's settings panel: it asks what the game's actions are and changes keys, gamepad buttons and volume.
+      else if (type === 'settings_get') this.tellSettings();
+      else if (type === 'pause') { const on = !!(e.data as { on?: unknown }).on; if (on !== this.hostPaused) { this.hostPaused = on; if (on) { pausedBefore = this.paused; this.paused = true; } else this.paused = pausedBefore; } }
+      else if (type === 'keys_set') { const d = e.data as { action?: unknown; keys?: unknown }; if (typeof d.action === 'string' && Array.isArray(d.keys)) this.bindings.setKeys(d.action, d.keys as string[]); this.tellSettings(); }
+      else if (type === 'pad_set') { const d = e.data as { action?: unknown; button?: unknown }; if (typeof d.action === 'string' && typeof d.button === 'number') this.bindings.setPad(d.action, d.button); this.tellSettings(); }
+      else if (type === 'pad_listen') this.padListen = !!(e.data as { on?: unknown }).on;
+      else if (type === 'keys_reset') { this.bindings.reset(); this.tellSettings(); }
+      else if (type === 'volume_set') { const v = Number((e.data as { value?: unknown }).value); if (Number.isFinite(v)) { this.bindings.setVolume(v); this.music.volume = this.musicVolume * this.bindings.volume; } }
     });
   }
 
@@ -567,9 +622,18 @@ export class Runtime {
     input.on(Input.EventType.TOUCH_CANCEL, end);
   }
 
+  /** While the settings panel waits for "press the button you want", newly pressed gamepad buttons are reported to it. */
+  private padListen = false;
+  private hostPaused = false;
+  private padSeen: string | null = null;
+  private tellSettings() {
+    try { if (window.parent !== window) window.parent.postMessage({ mw: 'settings', data: this.bindings.describe() }, '*'); } catch { /* not embedded */ }
+  }
+
   private keyCodes(def: ActionDef): number[] {
-    if (def.kind !== 'button') return [];
-    return (def.keys ?? []).map(toKeyCode).filter((k) => k >= 0);
+    if (!def || def.kind !== 'button') return [];
+    const name = Object.keys(this.def.actions).find((n) => this.def.actions[n] === def);
+    return (name ? this.bindings.keys(name) : def.keys ?? []).map(toKeyCode).filter((k) => k >= 0);
   }
 
   private anyKey(codes: number[], set: Set<number>): boolean {
@@ -593,6 +657,8 @@ export class Runtime {
     if ((arrows && k.has(KeyCode.ARROW_RIGHT)) || (wasd && k.has(KeyCode.KEY_D))) x += 1;
     if ((arrows && k.has(KeyCode.ARROW_DOWN)) || (wasd && k.has(KeyCode.KEY_S))) y -= 1;
     if ((arrows && k.has(KeyCode.ARROW_UP)) || (wasd && k.has(KeyCode.KEY_W))) y += 1;
+    const pad = this.bindings.padStick(name);
+    if (pad.x || pad.y) { x = pad.x; y = pad.y; }
     const v = this.controls.stick(name);
     if (v.x || v.y) { x = v.x; y = v.y; }
     if (axes === 'horizontal') y = 0;
@@ -633,17 +699,17 @@ export class Runtime {
         },
       },
       input: {
-        down: (n) => rt.controls.down(n) || rt.anyKey(rt.keyCodes(def.actions[n]), rt.keysDown),
-        pressed: (n) => rt.controls.pressed(n) || rt.anyKey(rt.keyCodes(def.actions[n]), rt.keysPressed),
-        released: (n) => rt.controls.released(n) || rt.anyKey(rt.keyCodes(def.actions[n]), rt.keysReleased),
+        down: (n) => rt.controls.down(n) || rt.bindings.padDown(n) || rt.anyKey(rt.keyCodes(def.actions[n]), rt.keysDown),
+        pressed: (n) => rt.controls.pressed(n) || rt.bindings.padPressed(n) || rt.anyKey(rt.keyCodes(def.actions[n]), rt.keysPressed),
+        released: (n) => rt.controls.released(n) || rt.bindings.padReleased(n) || rt.anyKey(rt.keyCodes(def.actions[n]), rt.keysReleased),
         stick: (n) => rt.stick(n),
         get pointer() { return rt.pointer; },
       },
       audio: {
-        play: (name, opts) => rt.clip('sounds', name, (c) => rt.audio.playOneShot(c, opts?.volume ?? 1)),
+        play: (name, opts) => rt.clip('sounds', name, (c) => rt.audio.playOneShot(c, (opts?.volume ?? 1) * rt.bindings.volume)),
         music: (name, opts) => {
           rt.music.stop();
-          if (name) rt.clip('music', name, (c) => { rt.music.clip = c; rt.music.volume = opts?.volume ?? 1; rt.music.play(); });
+          if (name) rt.clip('music', name, (c) => { rt.music.clip = c; rt.musicVolume = opts?.volume ?? 1; rt.music.volume = rt.musicVolume * rt.bindings.volume; rt.music.play(); });
         },
       },
       ui: {
@@ -832,6 +898,13 @@ export class Runtime {
   update(measured: number): void {
     if (this.pending) this.enterPending();
     const rawDt = this.frames.step(measured);
+
+    this.bindings.poll();
+    if (this.bindings.padName !== this.padSeen) { this.padSeen = this.bindings.padName; this.tellSettings(); }
+    if (this.padListen) {
+      const b = this.bindings.padAnyPressed();
+      if (b >= 0) { try { window.parent.postMessage({ mw: 'pad_pressed', data: { button: b } }, '*'); } catch { /* not embedded */ } }
+    }
 
     // Pointer: taps go to dialogs first, then HUD buttons, then actors, then the game.
     const p = this.pointer;
