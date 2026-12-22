@@ -2,8 +2,8 @@
 // Everything that touches the base engine lives under engine/cocos. Games never import this.
 
 import {
-  AudioClip, AudioSource, Color, Component, Graphics, HorizontalTextAlignment, Input, KeyCode, Label, Node,
-  ResolutionPolicy, Sprite, SpriteFrame, UIOpacity, UITransform, input, resources, sys, view,
+  AudioClip, AudioSource, Color, Component, Graphics, HorizontalTextAlignment, Input, JsonAsset, KeyCode, Label, Node,
+  Rect as CcRect, ResolutionPolicy, Size, Sprite, SpriteFrame, UIOpacity, UITransform, input, resources, sys, view,
   type EventKeyboard, type EventTouch,
 } from 'cc';
 import type {
@@ -70,6 +70,9 @@ export class ActorImpl implements Actor {
   private _w = 0;
   private _h = 0;
   private taps: (() => void)[] = [];
+  /** Sprite sheet shown by this actor and the animation running on it. */
+  private sheet: string | null = null;
+  private anim: { frames: number[]; fps: number; loop: boolean; at: number } | null = null;
 
   constructor(private rt: Runtime, def: ActorDef) {
     this.node = new Node('actor');
@@ -82,7 +85,7 @@ export class ActorImpl implements Actor {
     if (def.shape) this.drawShape(def.shape);
     else if (def.text) this.makeText(def.text);
     else if (def.image) this.setImage(def.image);
-    else if (def.sheet) this.setImage(def.sheet.name);
+    else if (def.sheet) { this.setImage(def.sheet.name); if (def.sheet.anim) this.play(def.sheet.anim); }
     if (def.hit === true) this.hit = { kind: 'rect', width: this._w, height: this._h };
     else if (def.hit) {
       this.hit = def.hit;
@@ -138,28 +141,57 @@ export class ActorImpl implements Actor {
   get height() { return this._h; }
   get tags(): readonly string[] { return this._tags; }
 
-  play(_anim: string): void { /* sprite sheet animation: not implemented yet */ }
+  play(anim: string): void {
+    const def = this.sheet ? this.rt.def.assets.sheets?.[this.sheet]?.anims?.[anim] : undefined;
+    if (!def || def.frames.length === 0) { this.anim = null; return; }
+    this.anim = { frames: def.frames, fps: def.fps, loop: def.loop ?? true, at: 0 };
+    this.showFrame(def.frames[0]);
+  }
+
+  /** Advance the running animation. Called by the runtime every frame. */
+  animate(dt: number): void {
+    const a = this.anim;
+    if (!a) return;
+    const before = Math.floor(a.at * a.fps);
+    a.at += dt;
+    let i = Math.floor(a.at * a.fps);
+    if (i === before) return;
+    if (i >= a.frames.length) {
+      if (a.loop) i %= a.frames.length;
+      else { i = a.frames.length - 1; this.anim = null; }
+    }
+    this.showFrame(a.frames[i]);
+  }
+
+  private showFrame(index: number) {
+    const frames = this.sheet ? this.rt.sheets[this.sheet] : undefined;
+    const frame = frames?.[index];
+    if (frame) this.show(frame);
+  }
 
   setImage(name: string): void {
-    const file = this.rt.def.assets.images?.[name] ?? this.rt.def.assets.sheets?.[name]?.file;
-    const path = (file ?? name).replace(/\.[a-z0-9]+$/i, '') + '/spriteFrame';
-    // Until the image arrives (or when it is missing) the actor shows as a placeholder box.
-    if (!this._w) this.placeholder(name);
-    resources.load(path, SpriteFrame, (err, frame) => {
-      if (err || !this.alive) return;
-      this.node.getComponent(Graphics)?.clear();
-      // A node can hold one renderer only, and the placeholder already took it, so the image goes on a child.
-      let holder = this.node.getChildByName('image');
-      if (!holder) {
-        holder = new Node('image');
-        holder.layer = this.node.layer;
-        holder.addComponent(UITransform);
-        holder.addComponent(Sprite).sizeMode = Sprite.SizeMode.RAW;
-        this.node.addChild(holder);
-      }
-      holder.getComponent(Sprite)!.spriteFrame = frame;
-      this.setSize(frame.originalSize.width, frame.originalSize.height);
-    });
+    this.anim = null;
+    const frames = this.rt.sheets[name];
+    const frame = frames ? frames[0] : this.rt.images[name];
+    this.sheet = frames ? name : null;
+    // All assets are loaded before the first scene, so a missing entry means a missing or misspelt file.
+    if (frame) this.show(frame);
+    else if (!this._w) this.placeholder(name);
+  }
+
+  private show(frame: SpriteFrame) {
+    this.node.getComponent(Graphics)?.clear();
+    // A node can hold one renderer only, and a placeholder may already have taken it, so the image goes on a child.
+    let holder = this.node.getChildByName('image');
+    if (!holder) {
+      holder = new Node('image');
+      holder.layer = this.node.layer;
+      holder.addComponent(UITransform);
+      holder.addComponent(Sprite).sizeMode = Sprite.SizeMode.RAW;
+      this.node.addChild(holder);
+    }
+    holder.getComponent(Sprite)!.spriteFrame = frame;
+    this.setSize(frame.originalSize.width, frame.originalSize.height);
   }
 
   private placeholder(name: string) {
@@ -269,6 +301,12 @@ export class Runtime {
   private audio: AudioSource;
   private music: AudioSource;
   private clips: Record<string, AudioClip | null> = {};
+  /** Loaded assets by the names the game gave them. Filled before the first scene starts. */
+  images: Record<string, SpriteFrame> = {};
+  sheets: Record<string, SpriteFrame[]> = {};
+  private json: Record<string, unknown> = {};
+  /** 0 to 1 while assets load, 1 when the game runs. */
+  loaded = 0;
   private pointer = { x: 0, y: 0, down: false, pressed: false, raw: null as Vec2 | null, justDown: false };
   private keysDown = new Set<number>();
   private keysPressed = new Set<number>();
@@ -284,7 +322,66 @@ export class Runtime {
     this.controls = new Controls(this.child(root, 'controls'), def, def.screen);
     this.bindInput();
     this.ctx = this.makeCtx();
-    this.pending = { name: def.start };
+    this.loadAssets(() => { this.pending = { name: def.start }; });
+  }
+
+  /** Load everything the game listed, then call `done`. A file that fails is reported and skipped. */
+  private loadAssets(done: () => void) {
+    const a = this.def.assets;
+    const bare = (file: string) => file.replace(/\.[a-z0-9]+$/i, '');
+    const jobs: ((next: () => void) => void)[] = [];
+    const failed = (kind: string, name: string, file: string) => console.error(`[mw] ${kind} "${name}" could not be loaded from ${file}`);
+
+    for (const [name, file] of Object.entries(a.images ?? {})) jobs.push((next) => {
+      resources.load(bare(file) + '/spriteFrame', SpriteFrame, (err, frame) => {
+        if (err) failed('image', name, file); else this.images[name] = frame;
+        next();
+      });
+    });
+    for (const [name, sheet] of Object.entries(a.sheets ?? {})) jobs.push((next) => {
+      resources.load(bare(sheet.file) + '/spriteFrame', SpriteFrame, (err, whole) => {
+        if (err) failed('sheet', name, sheet.file);
+        else {
+          // Cut the sheet into frames, left to right and top to bottom.
+          const tex = whole.texture;
+          const cols = Math.max(1, Math.floor(tex.width / sheet.frameWidth));
+          const rows = Math.max(1, Math.floor(tex.height / sheet.frameHeight));
+          const frames: SpriteFrame[] = [];
+          for (let i = 0; i < cols * rows; i++) {
+            const f = new SpriteFrame();
+            f.texture = tex;
+            f.rect = new CcRect((i % cols) * sheet.frameWidth, Math.floor(i / cols) * sheet.frameHeight, sheet.frameWidth, sheet.frameHeight);
+            f.originalSize = new Size(sheet.frameWidth, sheet.frameHeight);
+            frames.push(f);
+          }
+          this.sheets[name] = frames;
+        }
+        next();
+      });
+    });
+    for (const kind of ['sounds', 'music'] as const) {
+      for (const [name, file] of Object.entries(a[kind] ?? {})) jobs.push((next) => {
+        resources.load(bare(file), AudioClip, (err, clip) => {
+          if (err) failed(kind, name, file);
+          this.clips[kind + ':' + name] = err ? null : clip;
+          next();
+        });
+      });
+    }
+    for (const [name, file] of Object.entries(a.data ?? {})) jobs.push((next) => {
+      resources.load(bare(file), JsonAsset, (err, asset) => {
+        if (err) failed('data', name, file); else this.json[name] = asset.json;
+        next();
+      });
+    });
+
+    if (jobs.length === 0) { this.loaded = 1; done(); return; }
+    let left = jobs.length;
+    for (const job of jobs) job(() => {
+      left--;
+      this.loaded = 1 - left / jobs.length;
+      if (left === 0) done();
+    });
   }
 
   child(parent: Node, name: string): Node {
@@ -426,7 +523,10 @@ export class Runtime {
         chance: (p) => rt.rand() < p,
       },
       goto: (scene, data) => { rt.pending = { name: scene, data }; },
-      data: <T>(_name: string) => { throw new Error('assets.data is not implemented yet'); return undefined as T; },
+      data: <T>(name: string) => {
+        if (!(name in rt.json)) throw new Error(`assets.data has no entry "${name}" (or its file failed to load)`);
+        return rt.json[name] as T;
+      },
       use: <T>(name: string, opts?: unknown) => {
         const factory = moduleFactories[name];
         if (!factory) throw new Error(`Module "${name}" is not part of this build`);
@@ -452,16 +552,8 @@ export class Runtime {
   }
 
   private clip(kind: 'sounds' | 'music', name: string, use: (c: AudioClip) => void) {
-    const key = kind + ':' + name;
-    const cached = this.clips[key];
-    if (cached) { use(cached); return; }
-    if (cached === null) return;
-    const file = this.def.assets[kind]?.[name];
-    if (!file) { this.clips[key] = null; return; }
-    resources.load(file.replace(/\.[a-z0-9]+$/i, ''), AudioClip, (err, c) => {
-      this.clips[key] = err ? null : c;
-      if (!err) use(c);
-    });
+    const c = this.clips[kind + ':' + name];
+    if (c) use(c);
   }
 
   // ───── UI ─────
@@ -619,6 +711,7 @@ export class Runtime {
 
       this.scene?.update?.(this.ctx, dt);
       for (const a of this.actors) if (a.alive && a.updateFn) a.updateFn(a, dt);
+      for (const a of this.actors) if (a.alive) a.animate(dt);
       for (const m of this.modules) m.update?.(dt);
       for (const a of this.actors) if (a.alive && !a.external && (a.vx || a.vy)) { a.x += a.vx * dt; a.y += a.vy * dt; }
 

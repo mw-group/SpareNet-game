@@ -17,8 +17,9 @@ export function createPlatform(rt: Runtime): Platform {
   (globalThis as { __mw?: unknown }).__mw = {
     log,
     get scene() { return rt.sceneName; },
-    get actors() { return rt.actors.filter((a) => a.alive).map((a) => ({ tags: a.tags, x: Math.round(a.x), y: Math.round(a.y) })); },
+    get actors() { return rt.actors.filter((a) => a.alive).map((a) => ({ tags: a.tags, x: Math.round(a.x), y: Math.round(a.y), width: a.width, height: a.height })); },
     controls: rt.controls,
+    get loaded() { return rt.loaded; },
   };
   return {
     ads: {
