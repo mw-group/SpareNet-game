@@ -55,7 +55,8 @@ export class Race {
 
   constructor(stream: Stream) {
     this.stream = stream;
-    for (let i = 0; i < 4; i++) this.boats.push({ s: 4 - (i % 2) * 2.2, x: (i - 1.5) * 1.7, v: 0, vx: 0, wet: 0, safe: 0, on: 'water', wake: false, time: 0, wax: false });
+    // The player (0) starts in front and next to the middle, where the current runs.
+    for (const slot of [2, 1, 0, 3]) this.boats.push({ s: 4 - (slot % 2) * 2.2, x: (slot - 1.5) * 1.7, v: 0, vx: 0, wet: 0, safe: 0, on: 'water', wake: false, time: 0, wax: false });
   }
 
   /** Boats in the order of the race. */

@@ -51,8 +51,8 @@ export default defineGame({
         const m = (menu = new Panel(ctx));
         m.text(4, 336, w.title, size, PAL.ink); m.text(0, 340, w.title, size);
         m.plate(0, 252, 440, 46, PAL.bar, 20); m.text(0, 252, w.subtitle, 24, PAL.gold);
-        m.button(0, -290, 330, 78, PAL.main, () => { ctx.audio.play('tap'); ctx.goto('map'); }, w.start, 34);
-        m.button(0, -384, 330, 68, PAL.side, () => { ctx.audio.play('tap'); ctx.platform.rank.show(); }, w.rank);
+        m.button(0, -322, 330, 74, PAL.main, () => { ctx.audio.play('tap'); ctx.goto('map'); }, w.start, 34);
+        m.button(0, -408, 330, 66, PAL.side, () => { ctx.audio.play('tap'); ctx.platform.rank.show(); }, w.rank);
       },
       update: menuStep,
       leave() { show = null; menu = null; },

@@ -169,7 +169,7 @@ export class Play {
     this.race.order.forEach((i, k) => {
       const row = this.rows[i], b = this.race.boats[i];
       for (const a of [...row.all, row.time]) a.y = this.top - k * 44;
-      row.time.setText(b.time ? clock(b.time) : '…');
+      row.time.setText(b.time ? clock(b.time) : this.words.racing);
     });
   }
 
@@ -190,7 +190,7 @@ export class Play {
     // Those who are still on the way get their time, and perhaps another place, when they arrive.
     m.plate(0, y + 140 - (place - 1) * 44, 440, 42, PAL.side, 12, 1);
     for (let k = 0; k < 4; k++) m.text(-200, y + 140 - k * 44, String(k + 1), 24, PAL.dim, 'left');
-    this.rows = race.boats.map((_, i) => ({ all: [m.dot(-160, 0, 10, TEAM[i], 4), m.text(-136, 0, w.crew[i], 24, PAL.paper, 'left')], time: m.text(150, 0, '…', 24) }));
+    this.rows = race.boats.map((_, i) => ({ all: [m.dot(-160, 0, 10, TEAM[i], 4), m.text(-136, 0, w.crew[i], 24, PAL.paper, 'left')], time: m.text(150, 0, w.racing, 24) }));
     this.top = y + 140;
     this.list();
     m.text(0, y - 58, better && before ? w.newBest : before ? `${w.record} ${clock(before)}` : '', 22, PAL.gold);
