@@ -3,7 +3,8 @@
 // A side-scrolling run-and-gun: run, jump, lie down, aim in eight directions, pick up seed weapons,
 // beat the machine at the end of each stage. Being hit costs a heart and one level of the weapon.
 import { fx, type ParticleDef } from '../../../engine/api/fx';
-import { defineGame, type Actor, type Ctx, type ShapeDef, type SheetDef } from '../../../engine/api/core';
+import { skin, type Face, type SkinStyle } from '../../../engine/api/skin';
+import { defineGame, type Actor, type Ctx, type ShapeDef, type SheetDef, type TextDef } from '../../../engine/api/core';
 import { platformer } from '../../../engine/api/platformer';
 
 const W = 960;
@@ -207,8 +208,40 @@ function put(ctx: Ctx, x: number, y: number, layer: number, shape: ShapeDef, ang
   return a;
 }
 
-function label(ctx: Ctx, x: number, y: number, text: string, size: number, color: string, layer = 60): Actor {
-  return ctx.world.spawn({ x, y, text: { text, size, color, align: 'center' }, layer });
+/** Every text has a dark rim and a small shadow, so it reads well on bright glass and on dark steel alike. */
+function inked(size: number): Pick<TextDef, 'outline' | 'shadow' | 'bold'> {
+  return { bold: true, outline: { color: '#12302a', width: Math.max(2, Math.round(size * 0.11)) }, shadow: { color: '#06181480', dy: -Math.max(1, Math.round(size * 0.07)) } };
+}
+
+function label(ctx: Ctx, x: number, y: number, text: string, size: number, color: string, layer = 60, more: Partial<TextDef> = {}): Actor {
+  return ctx.world.spawn({ x, y, text: { text, size, color, align: 'center', ...inked(size), ...more }, layer });
+}
+
+/** Green enamel, brass rims and rust orange, like the fittings of the greenhouse. */
+const BRASS = { color: '#e7b04b', width: 3 };
+const ENAMEL_FACES: Record<string, Face> = {
+  panel: { color: '#2d7159', color2: '#173f35', radius: 20, border: { color: '#e7b04b', width: 4 }, edge: 7, edgeColor: '#0c2620', gloss: 0.08, shadow: { color: '#0a201a80', dy: 8, blur: 16 } },
+  main: { color: '#ffa04e', color2: '#e2602a', radius: 16, edge: 7, edgeColor: '#8d3a22', gloss: 0.3, border: { color: '#ffe3a8', width: 3 }, shadow: { color: '#0a201a70', dy: 5, blur: 9 } },
+  side: { color: '#4f9a78', color2: '#2b6650', radius: 16, edge: 7, edgeColor: '#133a2e', gloss: 0.25, border: BRASS, shadow: { color: '#0a201a70', dy: 5, blur: 9 } },
+  plate: { color: '#2f6b57', color2: '#16382f', radius: 22, gloss: 0.18, border: { color: '#e7b04b', width: 2 }, shadow: { color: '#0a201a60', dy: 3, blur: 6 } },
+  round: { color: '#2f6b57', color2: '#16382f', radius: 26, gloss: 0.25, border: { color: '#e7b04b', width: 2 }, shadow: { color: '#0a201a60', dy: 3, blur: 6 } },
+  /** A wooden plant label for the hints. */
+  sign: { color: '#c98f56', color2: '#a06a38', radius: 9, edge: 4, edgeColor: '#5b3a29', gloss: 0.08, border: { color: '#6e4527', width: 2 }, shadow: { color: '#0a201a60', dy: 4, blur: 8 } },
+  groove: { color: '#0b1f1a', color2: '#1b3d34', radius: 12, border: { color: '#e7b04b', width: 2 } },
+  fill: { color: '#ff8f7a', color2: '#d42a3c', radius: 6, gloss: 0.4 },
+  choice: { color: '#ffe06640', color2: '#ffe06640', radius: 22, border: { color: '#fff3c0', width: 4 }, shadow: { color: '#ffe066b0', dy: 0, blur: 12 } },
+};
+/** The same faces for the engine's own windows (pause). */
+const ENAMEL: SkinStyle = {
+  panels: ENAMEL_FACES, panel: ENAMEL_FACES.panel,
+  button: { ...ENAMEL_FACES.side, text: { size: 25, color: '#fffbe0', ...inked(25) } },
+  buttons: { primary: { ...ENAMEL_FACES.main } },
+  dialog: { title: { size: 38, color: '#fffbe0', ...inked(38) }, text: { size: 20, color: '#cfe6d6', ...inked(20) } },
+};
+
+/** One piece of the enamel set at a place. */
+function enamel(ctx: Ctx, style: string, x: number, y: number, width: number, height: number, layer: number): Actor {
+  return skin(ctx, ENAMEL).panel({ x, y, width, height, style, layer });
 }
 
 // ───────── Pictures ─────────
@@ -537,8 +570,8 @@ class Menu {
   constructor(private ctx: Ctx, defs: MenuItem[], private index = 0) {
     this.items = defs.map((def, i) => {
       const on = def.enabled !== false;
-      const ring = put(ctx, def.x, def.y, 50, rect(def.w + 8, def.h + 8, PAL.gold, 18));
-      const back = put(ctx, def.x, def.y, 51, rect(def.w, def.h, def.primary ? PAL.accent : PAL.panelLit, 15));
+      const ring = enamel(ctx, 'choice', def.x, def.y, def.w + 12, def.h + 12, 50);
+      const back = enamel(ctx, def.primary ? 'main' : 'side', def.x, def.y, def.w, def.h, 51);
       if (def.text) label(ctx, def.x, def.y, def.text, 23, on ? PAL.text : PAL.dim, 52);
       if (!on) back.alpha = 0.5;
       back.onTap(() => { if (on) { this.index = i; this.pick(); } });
@@ -596,10 +629,12 @@ function enterTitle(ctx: Ctx, raw?: unknown): void {
   put(ctx, 0, -245, 0, rect(W + 20, 60, THEMES[0].soil));
   put(ctx, 0, -218, 1, rect(W + 20, 12, THEMES[0].top));
   const size = lang === 'en' ? 78 : 92;
-  const shadow = label(ctx, 5, 178, TEXT.title[lang], size, PAL.rustDark, 59), title = label(ctx, 0, 184, TEXT.title[lang], size, PAL.text);
-  label(ctx, 0, 116, TEXT.tagline[lang], 22, PAL.rustDark);
-  label(ctx, 0, 84, TEXT.pick[lang], 18, PAL.panelLit);
-  label(ctx, 0, -120, TEXT.keys[lang], 16, PAL.panelLit);
+  const title = label(ctx, 0, 184, TEXT.title[lang], size, PAL.text, 60, {
+    gradient: ['#fffbe0', '#ffc44d'], outline: { color: '#8d3a22', width: 10 }, shadow: { color: '#4a1c10', dy: -7, blur: 2 },
+  });
+  label(ctx, 0, 116, TEXT.tagline[lang], 22, PAL.text);
+  label(ctx, 0, 84, TEXT.pick[lang], 19, PAL.gold);
+  label(ctx, 0, -120, TEXT.keys[lang], 18, PAL.text);
 
   const asked = (raw as { stage?: number } | undefined)?.stage;
   const menu = new Menu(ctx, STAGES.map((_, i) => ({
@@ -629,7 +664,6 @@ function enterTitle(ctx: Ctx, raw?: unknown): void {
       p.x += p.vx * dt;
       hero.step(p, dt);
       title.y = 184 + Math.sin(t * 1.5) * 4;
-      shadow.y = title.y - 6;
       sky(dt);
       menu.step(dt);
     },
@@ -659,7 +693,7 @@ function enterResult(ctx: Ctx, raw?: unknown): void {
   const th = THEMES[r.stage];
   put(ctx, 0, -245, 0, rect(W + 20, 60, th.soil));
   put(ctx, 0, -218, 1, rect(W + 20, 12, th.top));
-  put(ctx, 0, 122, 49, rect(620, 232, PAL.panel, 24));
+  enamel(ctx, 'panel', 0, 122, 636, 250, 49);
   const head = label(ctx, 0, 202, r.won ? TEXT.won[lang] : TEXT.lost[lang], 40, r.won ? PAL.gold : PAL.dim);
   head.scaleX = head.scaleY = 0.4;
   void head.tween({ scaleX: 1, scaleY: 1 }, 0.4, 'back');
@@ -875,7 +909,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     B: (x, y) => { arena = x - T / 2; arenaY = y; },
     h: (x, _y, k) => {
       const text = HINTS[k.extra][lang], w = text.length * (lang === 'en' ? 10 : 20) + 44;
-      signs.push({ x, k: 0, parts: [put(ctx, 0, 0, 38, rect(w, 44, PAL.panel, 14)), label(ctx, 0, 0, text, 19, PAL.text, 38.1)] });
+      signs.push({ x, k: 0, parts: [enamel(ctx, 'sign', 0, 0, w + 16, 48, 38), label(ctx, 0, 0, text, 19, PAL.text, 38.1)] });
     },
     p: (x, y) => {
       if (drawn('plant', x, y, -5)) return;
@@ -927,8 +961,9 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   const hud: { a: Actor; x: number; y: number }[] = [];
   const pin = (x: number, y: number, layer: number, shape: ShapeDef, angle = 0): Actor => { const a = put(ctx, x, y, layer, shape, angle); hud.push({ a, x, y }); return a; };
   const pinText = (x: number, y: number, text: string, size: number, color: string): Actor => { const a = label(ctx, x, y, text, size, color, 43); hud.push({ a, x, y }); return a; };
+  const plate = (style: string, x: number, y: number, w: number, h: number, layer: number): Actor => { const a = enamel(ctx, style, x, y, w, h, layer); hud.push({ a, x, y }); return a; };
   const LEFT = -W / 2, TOP = H / 2 - 36;
-  pin(LEFT + 118, TOP, 40, rect(204, 44, PAL.panel, 22));
+  plate('plate', LEFT + 118, TOP, 208, 48, 40);
   const heartIcons = Array.from({ length: HEARTS }, (_, i) => {
     const x = LEFT + 44 + i * 37;
     const make = (color: string, layer: number): Actor[] => (color === PAL.heart && IMAGES.heart
@@ -937,12 +972,12 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     make(PAL.heartOff, 41);
     return make(PAL.heart, 42);
   });
-  pin(LEFT + 306, TOP, 40, rect(152, 44, PAL.panel, 22));
+  plate('plate', LEFT + 306, TOP, 156, 48, 40);
   const seedDots = SEED_COLORS.map((c) => pin(LEFT + 254, TOP, 42, circle(11, c)));
   const weaponText = pinText(LEFT + 306, TOP, WEAPON_NAMES[weapon][lang], 18, PAL.text);
   const pips = [0, 1].map((i) => pin(LEFT + 352 + i * 13, TOP, 42, circle(5, PAL.gold)));
-  pin(0, TOP + 2, 40, rect(150, 44, PAL.panel, 22));
-  const scoreText = ctx.ui.text({ anchor: 'top', dy: -11, text: String(score), size: 34, color: PAL.text });
+  plate('plate', 0, TOP, 154, 48, 40);
+  const scoreText = ctx.ui.text({ anchor: 'top', dy: -11, text: String(score), size: 32, color: PAL.text, ...inked(32) });
   const showHud = (): void => {
     heartIcons.forEach((h, i) => { for (const a of h) a.visible = i < hearts; });
     seedDots.forEach((d, i) => { d.visible = i === weapon; });
@@ -950,10 +985,10 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     pips.forEach((p, i) => { p.visible = weapon > 0 && i < level; });
     scoreText.set(String(score));
   };
-  const bossBar = [pin(0, 26 - H / 2, 40, rect(424, 24, PAL.panel, 12)), pin(0, 26 - H / 2, 41, rect(400, 12, PAL.lampHot, 6))];
+  const bossBar = [plate('groove', 0, 26 - H / 2, 416, 26, 40), plate('fill', 0, 26 - H / 2, 400, 14, 41)];
   const bossName = pinText(0, 52 - H / 2, BOSS_NAMES[data.stage][lang], 17, PAL.text);
   for (const a of [...bossBar, bossName]) a.visible = false;
-  const pauseButton = pin(W / 2 - 44, TOP, 41, circle(26, PAL.panel));
+  const pauseButton = plate('round', W / 2 - 44, TOP, 52, 52, 41);
   pin(W / 2 - 51, TOP, 42, rect(6, 20, PAL.text, 2));
   pin(W / 2 - 37, TOP, 42, rect(6, 20, PAL.text, 2));
   pauseButton.onTap(() => {
@@ -963,7 +998,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       if (i === 2) ctx.goto('title', { stage: data.stage });
     });
   });
-  const banner = ctx.ui.text({ anchor: 'center', dy: 120, text: STAGE_NAMES[data.stage][lang], size: 46, color: PAL.text });
+  const banner = ctx.ui.text({ anchor: 'center', dy: 120, text: STAGE_NAMES[data.stage][lang], size: 54, gradient: ['#fffbe0', '#ffc44d'], ...inked(54) });
   ctx.time.after(1.6, () => { banner.visible = false; });
 
   // ── Small actions ──
