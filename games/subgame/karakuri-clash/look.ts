@@ -52,7 +52,7 @@ export const LACQUER: SkinStyle = {
     button: { color: '#7a2f3f', color2: '#451727', border: { color: '#ffd36a', width: 3 }, text: { size: 30, color: '#fff3d6', outline: { color: '#210a16', width: 4 } } },
     buttons: { ...icons, special: { ...icons.special, color: '#e0452f', color2: '#a31f22', ...board('btn_main', [20, 18, 20, 22]) } },
     stick: { base: { color: '#2a101a88', color2: '#1a0a1288', border: { color: '#ffd36a99', width: 3 } }, knob: { color: '#a5394a', color2: '#5b1f30', border: { color: '#ffd36a', width: 3 } } },
-    alpha: 0.86,
+    alpha: 0.72,
   },
 };
 

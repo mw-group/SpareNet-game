@@ -471,7 +471,7 @@ class Hud {
       pin.add(s.panel({ x: d * 438, y: 218, width: 64, height: 64, style: 'seal', layer: 103 }));
       if (IMAGES[id + '_face']) pin.add(ctx.world.spawn({ x: d * 438, y: 219, image: id + '_face', size: { width: 54, height: 54 }, layer: 104 })).scaleX = i ? -1 : 1;
       else pin.add(write(ctx, d * 438, 218, ROLES[id].name.ja.slice(0, 1), 30, { color: TINT[id], font: 'title', outline: undefined }));
-      pin.add(write(ctx, d * 346, 253, (data.mode === 'duo' ? `${i + 1}P ` : '') + ROLES[id].name[lang], 19, { color: '#fff' }));
+      pin.add(write(ctx, d * 346, 253, (data.mode === 'duo' ? `${i + 1}P ` : i && data.run && data.run.at === data.run.foes.length - 1 ? TEXT.shadow[lang] : '') + ROLES[id].name[lang], 19, { color: '#fff' }));
       const lamps = [0, 1].map((n) => pin.add(ctx.world.spawn({ x: d * (96 + n * 24), y: 253, shape: { kind: 'circle', radius: 8, color: '#ffb52e' }, layer: 104 })));
       [0, 1].forEach((n) => pin.add(ctx.world.spawn({ x: d * (96 + n * 24), y: 253, shape: { kind: 'circle', radius: 10, color: '#2a1420' }, layer: 103 })));
       const combo = pin.add(write(ctx, d * 372, 88, '', 54, { font: 'num', color: '#ffc247' })), small = pin.add(write(ctx, d * 372, 46, TEXT.hits[lang], 22, { color: COLORS.paper }));
@@ -501,11 +501,11 @@ class Hud {
       const b = this.bars[i], d = i ? 1 : -1, out = d * (246 + this.WIDE / 2), meterOut = d * (266 + 115);
       const fill = (a: Actor, v: number, edge: number, wide: number): void => { const k = Math.max(0.0001, v); a.scaleX = k; a.visible = v > 0.002; this.pins.move(a, edge - d * (wide * k) / 2); };
       fill(b.now, g.hp / FULL_HP, out, this.WIDE); fill(b.shown, g.shown / FULL_HP, out, this.WIDE); fill(b.meter, g.meter / FULL_METER, meterOut, 230);
-      b.full.visible = g.meter >= FULL_METER;
+      b.full.visible = g.meter >= FULL_METER && f.phase !== 'over';
       b.lamps.forEach((l, n) => { l.visible = g.wins > n; });
       // Hits are counted on the side of the one who strikes.
       const foe = f.figs[i ? 0 : 1];
-      if (foe.combo >= 2) { b.combo.setText(String(foe.combo)); b.hold = 1; } else b.hold -= dt;
+      if (foe.combo >= 2) { b.combo.setText(String(foe.combo)); b.hold = f.phase === 'over' ? 0 : 1; } else b.hold -= dt;
       b.combo.visible = b.small.visible = b.hold > 0;
       b.combo.alpha = b.small.alpha = Math.min(1, Math.max(0, b.hold * 3));
     });
@@ -620,7 +620,7 @@ function finish(ctx: Ctx, l: Live, lang: Lang): void {
   let head = f.winner === 2 ? TEXT.draw[lang] : ROLES[f.figs[f.winner as 0 | 1].def.id].name[lang] + TEXT.wins[lang];
   let line = '', score = 0;
   const again = (): void => ctx.goto('play', d);
-  pin.add(s.panel({ x: 0, y: 72, width: 520, height: 204, style: 'card', layer: 125 }));
+  pin.add(s.panel({ x: 0, y: 86, width: 560, height: 184, style: 'card', layer: 125 }));
   if (d.mode === 'ladder' && d.run) {
     const run = d.run;
     ctx.platform.event('level_end', { level: run.at + 1, won, score: run.score });
@@ -635,26 +635,26 @@ function finish(ctx: Ctx, l: Live, lang: Lang): void {
         if (total > ctx.save.get<number>('karakuri.best', 0)) ctx.save.set('karakuri.best', total);
         ctx.platform.rank.submit(total);
         ctx.platform.event('game_over', { score: total, level: d.level + 1 });
-        add(-120, 14, 220, TEXT.other[lang], () => ctx.goto('select', { mode: 'ladder' }), 'primary');
-        add(120, 14, 220, TEXT.toTitle[lang], () => ctx.goto('title'));
-      } else add(0, 14, 260, TEXT.next[lang], () => void ctx.platform.ads.break().then(() => ctx.goto('board', { ...run, at: run.at + 1, score: total })), 'primary');
+        add(-130, 30, 240, TEXT.other[lang], () => ctx.goto('select', { mode: 'ladder' }), 'primary');
+        add(130, 30, 230, TEXT.toTitle[lang], () => ctx.goto('title'));
+      } else add(0, 30, 260, TEXT.next[lang], () => void ctx.platform.ads.break().then(() => ctx.goto('board', { ...run, at: run.at + 1, score: total })), 'primary');
     } else {
       line = f.winner === 2 ? '' : TEXT.lost[lang];
       ctx.audio.play('lose', { volume: 0.6 });
       if (run.score > ctx.save.get<number>('karakuri.best', 0)) ctx.save.set('karakuri.best', run.score);
-      add(-120, 14, 220, TEXT.again[lang], again, 'primary');
-      add(120, 14, 220, TEXT.toTitle[lang], () => { ctx.platform.event('game_over', { score: run.score, level: d.level + 1 }); if (run.score) ctx.platform.rank.submit(run.score); ctx.goto('title'); });
+      add(-130, 30, 240, TEXT.again[lang], again, 'primary');
+      add(130, 30, 230, TEXT.toTitle[lang], () => { ctx.platform.event('game_over', { score: run.score, level: d.level + 1 }); if (run.score) ctx.platform.rank.submit(run.score); ctx.goto('title'); });
     }
   } else {
     ctx.audio.play('win', { volume: 0.7 });
     l.show.confetti(ctx.camera.x);
-    add(-166, 14, 160, TEXT.again[lang], again, 'primary');
-    add(6, 14, 170, TEXT.other[lang], () => ctx.goto('select', { mode: d.mode }));
-    add(174, 14, 150, TEXT.toTitle[lang], () => ctx.goto('title'));
+    add(-166, 30, 160, TEXT.again[lang], again, 'primary');
+    add(6, 30, 170, TEXT.other[lang], () => ctx.goto('select', { mode: d.mode }));
+    add(174, 30, 150, TEXT.toTitle[lang], () => ctx.goto('title'));
   }
-  pin.add(write(ctx, 0, 134, head, 44, { font: 'title', gradient: ['#fff6cf', '#f3a02e'], width: 500, layer: 136 }));
-  if (line) pin.add(write(ctx, score ? -52 : 0, 80, line, 24, { layer: 136 }));
-  if (score) pin.add(write(ctx, 44, 80, String(score), 28, { font: 'num', color: COLORS.gold, layer: 136 }));
+  pin.add(write(ctx, 0, 144, head, 44, { font: 'title', gradient: ['#fff6cf', '#f3a02e'], width: 500, layer: 136 }));
+  if (line) pin.add(write(ctx, score ? -52 : 0, 94, line, 24, { layer: 136 }));
+  if (score) pin.add(write(ctx, 44, 94, String(score), 28, { font: 'num', color: COLORS.gold, layer: 136 }));
   pin.follow(ctx.camera.x);
   focus = new Focus(ctx, items);
 }
