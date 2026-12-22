@@ -7,9 +7,10 @@
 import { defineGame, type Ctx } from '../../../engine/api/core';
 import { LEVELS } from './levels';
 import { Figure, IMAGES, PAL, Rain, W, roof, toolFigure, waterFigure } from './look';
-import { Panel } from './panel';
+import { Panel, dress } from './panel';
 import { Play, loadStars } from './play';
 import { TOOL_KINDS, type WaterKind } from './rules';
+import { FONTS } from './skin';
 import { TEXT, langOf } from './text';
 
 let menu: Panel | null = null;
@@ -31,6 +32,7 @@ export default defineGame({
   screen: { width: W, height: 540, orientation: 'landscape' },
   assets: {
     images: IMAGES,
+    fonts: FONTS,
     sounds: Object.fromEntries(sfx.map((n) => [n, `sfx/${n}.wav`])),
     music: { roof: 'sfx/roof.wav' },
   },
@@ -47,18 +49,19 @@ export default defineGame({
     title: {
       controls: 'none',
       enter(ctx: Ctx) {
-        const lang = langOf(ctx), w = TEXT[lang], size = lang === 'en' ? 70 : lang === 'ja' ? 104 : 116;
+        const lang = langOf(ctx), w = TEXT[lang], size = lang === 'en' ? 66 : lang === 'ja' ? 104 : 136;
+        dress(ctx);
         ctx.audio.music('roof', { volume: 0.45 });
         roof(ctx, 3);
         falling = (['drop', 'mist', 'big', 'mud', 'hail', 'mist', 'drop', 'big'] as WaterKind[]).map((k, i) => ({ fig: waterFigure(ctx, k, -420 + i * 120, ctx.random.range(-250, 300)), v: ctx.random.range(60, 120) }));
         rain = new Rain(ctx);
         const m = (menu = new Panel(ctx));
-        m.plate(0, 120, 860, 200, '#1b2540c8', 30);
-        m.text(4, 142, w.title, size, PAL.ink); m.text(0, 146, w.title, size);
-        m.text(0, 56, w.subtitle, 24, PAL.gold);
-        TOOL_KINDS.forEach((k, i) => toolFigure(ctx, k, -135 + i * 90, -20, 51));
-        m.button(0, -110, 320, 76, PAL.main, () => { ctx.audio.play('tap'); ctx.goto('map'); }, w.start, 32);
-        m.button(0, -200, 320, 66, PAL.side, () => { ctx.audio.play('tap'); ctx.platform.rank.show(); }, w.rank);
+        m.board(0, 122, 840, 230);
+        m.title(0, 150, w.title, size, { outline: { color: PAL.ink, width: 8 }, spacing: lang === 'zh' ? 8 : 0 });
+        m.text(0, 58, w.subtitle, 25, PAL.gold);
+        TOOL_KINDS.forEach((k, i) => toolFigure(ctx, k, -135 + i * 90, -36, 51));
+        m.button(0, -122, 340, 80, 'main', () => { ctx.audio.play('tap'); ctx.goto('map'); }, w.start, 34);
+        m.button(0, -210, 340, 74, 'side', () => { ctx.audio.play('tap'); ctx.platform.rank.show(); }, w.rank);
       },
       update: menuStep,
     },
@@ -67,22 +70,26 @@ export default defineGame({
       controls: 'none',
       enter(ctx: Ctx) {
         const lang = langOf(ctx), w = TEXT[lang], { stars } = loadStars(ctx);
+        dress(ctx);
         ctx.audio.music('roof', { volume: 0.45 });
         falling = [];
         roof(ctx, 1);
         rain = new Rain(ctx);
         const m = (menu = new Panel(ctx));
-        m.plate(0, 224, 420, 58, PAL.bar, 20);
-        m.text(0, 224, w.map, 30);
-        m.button(-410, 224, 100, 62, PAL.side, () => { ctx.audio.play('tap'); ctx.goto('title'); }, '←', 32);
+        m.board(0, 224, 420, 62, 'plaque');
+        m.title(0, 225, w.map, 32);
+        m.button(-410, 224, 100, 64, 'side', () => { ctx.audio.play('tap'); ctx.goto('title'); }, '←', 32);
         LEVELS.forEach((_, i) => {
           const x = -390 + (i % 6) * 156, y = 90 - Math.floor(i / 6) * 200, open = i === 0 || stars[i - 1] !== undefined;
-          const b = m.button(x, y, 144, 180, open ? PAL.side : '#2a3650', () => { ctx.audio.play('tap'); ctx.goto('play', i); });
+          const b = m.button(x, y, 148, 186, 'tile', () => { ctx.audio.play('tap'); ctx.goto('play', i); });
           b.on = open;
-          m.text(x, y + 44, String(i + 1), 46, open ? PAL.paper : '#66759a');
-          m.text(x, y - 14, w.roofs[i], 17, open ? PAL.dim : '#66759a', 'center', 130);
-          if (open) for (let k = 0; k < 3; k++) m.star(x + (k - 1) * 36, y - 62, 11, (stars[i] ?? 0) > k);
+          b.parts.push(m.title(x, y + 44, String(i + 1), 46, { font: 'number', ...(open ? {} : { gradient: ['#aab6cf', '#7685a6'] }) }));
+          if (!open) b.parts[0].alpha = 0.7;
+          m.text(x, y - 14, w.roofs[i], 18, open ? PAL.paper : '#93a1c0', 'center', 130);
+          if (open) for (let k = 0; k < 3; k++) m.star(x + (k - 1) * 36, y - 60, 14, (stars[i] ?? 0) > k);
         });
+        // Keys begin at the newest open roof; the first button is the way back.
+        m.first = m.buttons.filter((b) => b.on).length - 1;
       },
       update: menuStep,
     },

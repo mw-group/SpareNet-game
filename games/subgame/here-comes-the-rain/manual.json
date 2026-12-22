@@ -1,0 +1,131 @@
+{
+  "en": {
+    "goal": "Dry up the rainwater in the gutters before it reaches the town, on twelve roofs.",
+    "steps": [
+      "Put tools next to the gutters. Each costs coins; water that you dry up pays coins.",
+      "Tap a tool on the roof to upgrade it or to sell it.",
+      "From the third roof on there are gates that send the water another way. Water that runs over a wheel pays extra coins, but comes out faster.",
+      "Water that reaches the house makes the town wetter. When it is soaked you have lost; when the last shower is over you have won. The drier the town, the more stars."
+    ],
+    "controls": [
+      {
+        "input": "Tap a tool in the bar, then a free place; or drag it there",
+        "does": "Place a tool"
+      },
+      {
+        "input": "Tap a tool or a gate on the roof",
+        "does": "Upgrade or sell; turn the gate"
+      },
+      {
+        "input": "1 2 3 4",
+        "does": "Pick a tool"
+      },
+      {
+        "input": "Space, or the red button",
+        "does": "Bring the next shower at once"
+      },
+      {
+        "input": "G and H",
+        "does": "Turn all gates; turn the second gate"
+      },
+      {
+        "input": "F, or the ×1 button",
+        "does": "Change the speed"
+      },
+      {
+        "input": "Esc or P",
+        "does": "Pause"
+      }
+    ],
+    "tips": [
+      "Umbrella: quick, but weak against ice and mud. Sponge: slows water and soaks up mud. Stove: dries everything near it and melts ice. Fan: blows the first drops back.",
+      "Bringing a shower early pays a few coins for the seconds you give up."
+    ]
+  },
+  "ja": {
+    "goal": "といを流れる雨水が町に着く前にかわかします。屋根は全部で12あります。",
+    "steps": [
+      "といのそばに道具を置きます。道具にはコインがかかり、水をかわかすとコインがもらえます。",
+      "屋根の道具をタップすると、強化したり売ったりできます。",
+      "3つ目の屋根からは、水の道を変える門があります。水車を通った水はコインを多くくれますが、流れが速くなります。",
+      "水が家に着くと町がぬれます。びしょぬれになると負け、最後の雨を乗りきると勝ちです。町がかわいているほど星がふえます。"
+    ],
+    "controls": [
+      {
+        "input": "下の道具をタップしてから空いた場所をタップ、またはドラッグ",
+        "does": "道具を置く"
+      },
+      {
+        "input": "屋根の道具や門をタップ",
+        "does": "強化・売却、門の切りかえ"
+      },
+      {
+        "input": "1 2 3 4",
+        "does": "道具をえらぶ"
+      },
+      {
+        "input": "スペース、または赤いボタン",
+        "does": "つぎの雨をすぐによぶ"
+      },
+      {
+        "input": "G と H",
+        "does": "G で全部の門、H で2つ目の門を切りかえる"
+      },
+      {
+        "input": "F、または ×1 ボタン",
+        "does": "速さを変える"
+      },
+      {
+        "input": "Esc または P",
+        "does": "一時停止"
+      }
+    ],
+    "tips": [
+      "かさは速いけれど氷と泥が苦手。スポンジは水をおそくして泥を吸う。ストーブはまわりをまとめてかわかし、氷に強い。せんぷうきは先頭の水を吹きもどします。",
+      "雨を早くよぶと、ちぢめた秒数だけコインが少しもらえます。"
+    ]
+  },
+  "zh": {
+    "goal": "在雨水顺着水槽流到小镇之前把它弄干，一共十二个屋顶。",
+    "steps": [
+      "把工具放在水槽旁边。放工具要花金币，弄干水会得到金币。",
+      "点一下屋顶上的工具，可以升级或卖掉。",
+      "从第三个屋顶起有闸门，可以让水换一条路。水冲过水车会多给金币，但是水会流得更快。",
+      "水流到房子，小镇就会变湿。湿透了就输，撑过最后一场雨就赢。小镇越干，星星越多。"
+    ],
+    "controls": [
+      {
+        "input": "点下面的工具再点空位，或直接拖过去",
+        "does": "放工具"
+      },
+      {
+        "input": "点屋顶上的工具或闸门",
+        "does": "升级、卖掉；切换闸门"
+      },
+      {
+        "input": "1 2 3 4",
+        "does": "选工具"
+      },
+      {
+        "input": "空格，或红色按钮",
+        "does": "让下一场雨马上来"
+      },
+      {
+        "input": "G 和 H",
+        "does": "G 切换全部闸门，H 切换第二个闸门"
+      },
+      {
+        "input": "F，或 ×1 按钮",
+        "does": "改变速度"
+      },
+      {
+        "input": "Esc 或 P",
+        "does": "暂停"
+      }
+    ],
+    "tips": [
+      "雨伞快，但怕冰和泥；海绵让水变慢，会吸泥水；暖炉把周围一起烤干，专治冰雹；风扇把最前面的水吹回去。",
+      "提前叫雨，会按省下的秒数给一点金币。"
+    ]
+  }
+}

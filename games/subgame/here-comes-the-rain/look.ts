@@ -1,5 +1,6 @@
 // Everything that is seen on the roof, put together from circles and rectangles. A name listed in READY is
 // drawn with its picture from assets/img instead; see art.md.
+import { PLATES } from './skin';
 import type { Actor, Color, Ctx, ShapeDef } from '../../../engine/api/core';
 import { CELL, COLS, ROWS, cellX, cellY, type Game, type Gate, type ToolKind, type WaterKind } from './rules';
 
@@ -8,14 +9,16 @@ export const H = 540;
 /** The roof sits a little above the middle, because the tool bar is taller than the line on top. */
 export const UP = 16;
 export const PAL = {
-  ink: '#1d2740', paper: '#fffaf0', gold: '#ffce4a', dim: '#b9c6de', main: '#e8604c', side: '#3a5480', bar: '#1b2540', ok: '#7fe0a0', no: '#ff7b6b',
+  ink: '#1d2740', paper: '#fffaf0', gold: '#ffce4a', dim: '#b9c6de', main: '#e8604c', mainInk: '#7a2413', side: '#3a5480', bar: '#1b2540', ok: '#7fe0a0', no: '#ff7b6b',
   pipe: '#5d6d86', pipeIn: '#39465e', pipeLip: '#8496b2', water: '#4fb4ea',
 };
 export const LAYER = { roof: -20, pipe: -10, floor: 0, water: 4, tool: 8, over: 14, fx: 16, rain: 18, hud: 30, menu: 50 };
 
 export const SIZES: Record<string, [number, number]> = { umbrella: [58, 58], sponge: [54, 54], stove: [54, 54], fan: [58, 58], mist: [26, 26], drop: [32, 36], big: [46, 50], hail: [34, 34], mud: [40, 36], storm: [70, 72], wheel: [64, 64], house: [76, 84], cloud: [92, 66], cat: [50, 50], chimney: [50, 50], skylight: [50, 50], plant: [50, 50] };
 export const READY: string[] = Object.keys(SIZES);
-export const IMAGES: Record<string, string> = Object.fromEntries(READY.map((n) => [n, `img/${n}.png`]));
+/** Four roofs: red tiles, slate, moss, late evening. */
+export const ROOF_PICTURES = ['roof-red', 'roof-slate', 'roof-moss', 'roof-night'];
+export const IMAGES: Record<string, string> = { ...PLATES, ...Object.fromEntries([...READY, ...ROOF_PICTURES].map((n) => [n, `img/${n}.png`])) };
 
 // ───────── parts that move together ─────────
 
@@ -89,11 +92,11 @@ export const waterColor: Record<WaterKind, Color> = { mist: '#d8effa', drop: '#5
 
 // ───────── the roof ─────────
 
-const ROOFS: { back: Color; a: Color; b: Color; edge: Color }[] = [
-  { back: '#5f3a3a', a: '#a8594a', b: '#9c5044', edge: '#8a443b' }, // red tiles
-  { back: '#33485f', a: '#5a7a96', b: '#53718c', edge: '#48637b' }, // slate
-  { back: '#36523f', a: '#668c62', b: '#5e8259', edge: '#51724e' }, // moss
-  { back: '#33305a', a: '#605a92', b: '#585286', edge: '#4b4675' }, // late evening
+const ROOFS: { back: Color; edge: Color }[] = [
+  { back: '#5f3a3a', edge: '#8a443b' }, // red tiles
+  { back: '#33485f', edge: '#48637b' }, // slate
+  { back: '#36523f', edge: '#51724e' }, // moss
+  { back: '#33305a', edge: '#4b4675' }, // late evening
 ];
 export const themeOf = (level: number): number => Math.min(3, Math.floor(level / 3));
 
@@ -101,11 +104,11 @@ export function roof(ctx: Ctx, theme: number): void {
   const p = ROOFS[theme], put = (x: number, y: number, width: number, height: number, color: Color, radius = 0): void => { ctx.world.spawn({ x, y, shape: { kind: 'rect', width, height, color, radius }, layer: LAYER.roof }); };
   put(0, 0, W, H, p.back);
   put(0, UP, COLS * CELL + 16, ROWS * CELL + 12, p.edge, 10);
-  // Few large pieces instead of one per tile, because every piece is drawn again in every frame.
-  put(0, UP, COLS * CELL, ROWS * CELL, p.a, 7);
-  for (let r = 0; r < ROWS; r++) for (let c = r % 2; c < COLS; c += 2) put(cellX(c), cellY(r) + UP, CELL, CELL, p.b);
-  for (let r = 0; r < ROWS; r++) put(0, cellY(r) + UP - 28, COLS * CELL, 4, p.edge);
-  for (let c = 1; c < COLS; c++) put(cellX(c) - CELL / 2, UP, 2, ROWS * CELL, p.edge);
+  ctx.world.spawn({ x: 0, y: UP, image: ROOF_PICTURES[theme], size: { width: COLS * CELL, height: ROWS * CELL }, layer: LAYER.roof });
+  // Fine lines between the places where a tool can stand.
+  const fine = (x: number, y: number, width: number, height: number): void => { ctx.world.spawn({ x, y, shape: { kind: 'rect', width, height, color: p.edge }, layer: LAYER.roof }).alpha = 0.35; };
+  for (let r = 1; r < ROWS; r++) fine(0, cellY(r) + UP + CELL / 2, COLS * CELL, 2);
+  for (let c = 1; c < COLS; c++) fine(cellX(c) - CELL / 2, UP, 2, ROWS * CELL);
 }
 
 /** Things that stand on the roof and take up a cell. */
@@ -197,37 +200,5 @@ export class Rain {
       a.y -= v * dt; a.x -= v * 0.17 * dt;
       if (a.y < -H / 2 - 20) { a.y += H + 40; a.x += H * 0.17; if (a.x > W / 2) a.x -= W; }
     });
-  }
-}
-
-/** Short-lived bits: splashes, steam, coins, words. At most 130 at a time. */
-export class Sparks {
-  private live: { a: Actor; vx: number; vy: number; g: number; life: number; full: number; grow: number; alpha: number }[] = [];
-  constructor(private ctx: Ctx) {}
-  private add(a: Actor, vx: number, vy: number, life: number, g = 0, grow = 0, alpha = 1): void { a.alpha = alpha; this.live.push({ a, vx, vy, g, life, full: life, grow, alpha }); }
-  splash(x: number, y: number, color: Color, n: number, force = 90): void {
-    if (this.live.length > 130) return;
-    for (let i = 0; i < n; i++) { const t = (i / n) * Math.PI * 2 + this.ctx.random.next(), v = force * this.ctx.random.range(0.5, 1); this.add(this.ctx.world.spawn({ x, y, shape: { kind: 'circle', radius: this.ctx.random.range(2, 4.5), color }, layer: LAYER.fx }), Math.cos(t) * v, Math.sin(t) * v + 40, 0.45, 260); }
-  }
-  ring(x: number, y: number, radius: number, color: Color, life = 0.4, alpha = 0.35): void { const a = this.ctx.world.spawn({ x, y, shape: { kind: 'circle', radius, color }, layer: LAYER.floor + 1 }); a.scaleX = a.scaleY = 0.35; this.add(a, 0, 0, life, 0, 0.65 / life, alpha); }
-  streak(x: number, y: number, x1: number, y1: number, color: Color): void {
-    const d = Math.hypot(x1 - x, y1 - y), a = this.ctx.world.spawn({ x: (x + x1) / 2, y: (y + y1) / 2, shape: { kind: 'rect', width: Math.max(6, d - 30), height: 4, color, radius: 2 }, layer: LAYER.fx });
-    a.angle = (Math.atan2(y1 - y, x1 - x) * 180) / Math.PI;
-    this.add(a, 0, 0, 0.13, 0, 0, 0.85);
-  }
-  puff(x: number, y: number): void { if (this.live.length < 130) this.add(this.ctx.world.spawn({ x: x + this.ctx.random.range(-14, 14), y, shape: { kind: 'circle', radius: this.ctx.random.range(5, 9), color: '#ffffff' }, layer: LAYER.fx }), this.ctx.random.range(-10, 10), 46, 0.7, 0, 0.8, 0.4); }
-  gust(x: number, y: number, angle: number): void {
-    for (let i = -1; i <= 1; i++) { const nx = -Math.sin(angle) * i * 13, ny = Math.cos(angle) * i * 13, a = this.ctx.world.spawn({ x: x + nx + Math.cos(angle) * 30, y: y + ny + Math.sin(angle) * 30, shape: { kind: 'rect', width: 30, height: 4, color: '#e9ffff', radius: 2 }, layer: LAYER.fx }); a.angle = (angle * 180) / Math.PI; this.add(a, Math.cos(angle) * 330, Math.sin(angle) * 330, 0.32, 0, 0, 0.8); }
-  }
-  word(x: number, y: number, text: string, color: Color, size = 22): void { this.add(this.ctx.world.spawn({ x, y, text: { text, size, color }, layer: LAYER.fx + 1 }), 0, 46, 0.9); }
-  update(dt: number): void {
-    for (let i = this.live.length - 1; i >= 0; i--) {
-      const s = this.live[i];
-      s.life -= dt;
-      if (s.life <= 0) { s.a.kill(); this.live.splice(i, 1); continue; }
-      s.vy -= s.g * dt; s.a.x += s.vx * dt; s.a.y += s.vy * dt;
-      if (s.grow) s.a.scaleX = s.a.scaleY = s.a.scaleX + s.grow * dt;
-      s.a.alpha = s.alpha * Math.min(1, (s.life / s.full) * 2);
-    }
   }
 }

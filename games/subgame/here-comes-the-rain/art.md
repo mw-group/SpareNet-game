@@ -31,3 +31,14 @@ End of every prompt: "Only this one object, no people, no animals, no scenery, n
 Cover, 1280×720 (`cover.png`): a rooftop at dusk in the rain, a big red and cream umbrella, a yellow sponge, a small glowing
 stove and a teal fan standing beside a blue-grey gutter; round blue water drops with faces slide along the gutter towards a
 small lit house; a wooden water wheel in the middle; calm evening sky at the top for a title. No people, no text, no logo.
+
+## 打磨：整个游戏的样子
+
+- 雨中的屋顶。颜色：瓦红、铜管橙、釉蓝、灯光金。
+- 字：标题和大数字用 Potta One（中文标题 Ma Shan Zheng），按钮和说明用霞鹜文楷。文字改了以后运行 `node tools/fonts.mjs games/subgame/here-comes-the-rain`。
+- 按钮是上釉的瓦片（红、蓝），成绩板是铜水管围的框，屋顶选择是带铜饰的蓝瓦，下方工具栏是一条檐板，金币和小镇干燥度有图标。四种屋顶的底图是画的，格子线很淡。
+- 特效：水滴按自己的颜色溅开，炉子冒热圈和白汽，风扇吹出风线，水车转动时跳出金币，放工具有一圈轻尘，小镇被淋湿时一片水花，得星时有光。房子被淋湿时不再左右抖，只轻轻缩一下。
+- 不震动画面，不快速闪烁，每个特效都短。
+- 样子写在 `skin.ts`，特效在 `effects.ts`，按钮和面板在 `panel.ts`。
+
+图片（提示词在 `../art-tool/manifests/here-comes-the-rain.json`）：`btn-main`、`btn-side`、`tile`、`panel`、`plaque`、`strip`、`bar`、`star`、`ic-coin`、`ic-house`、`w-gust`、`w-steam`、`roof-red`、`roof-slate`、`roof-moss`、`roof-night`。`w-splash`、`w-foam`、`w-glint`、`w-drop` 与《潮光》相同，是白色特效图，颜色由游戏上。

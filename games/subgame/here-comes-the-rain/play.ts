@@ -1,8 +1,11 @@
 // One level on the screen: shows what rules.ts does and turns fingers, mouse and keys into moves.
 import type { Actor, Ctx } from '../../../engine/api/core';
+import type { Fx } from '../../../engine/api/fx';
+import type { Bar } from '../../../engine/api/skin';
+import { COIN, FLOOD, GAIN, PLACE, STAR, STEAM, TOUCH, WIN, burst, gust, heat, strike } from './effects';
 import { LEVELS } from './levels';
-import { Figure, GateView, H, LAYER, PAL, Rain, Sparks, UP, W, obstacle, plumbing, roof, themeOf, toolFigure, waterColor, waterFigure } from './look';
-import { Panel, type Button } from './panel';
+import { Figure, GateView, H, LAYER, PAL, Rain, UP, W, obstacle, plumbing, roof, themeOf, toolFigure, waterColor, waterFigure } from './look';
+import { Panel, dress, type Button } from './panel';
 import { CELL, COLS, DRY, Game, ROWS, TOOLS, cellOf, cellX, cellY, starsFor, type Tool, type ToolKind, type Water } from './rules';
 import { TEXT, langOf, type Words } from './text';
 
@@ -14,7 +17,7 @@ export const loadStars = (ctx: Ctx): Stars => ctx.save.get<Stars>('roofs', { sta
 
 interface ToolView { fig: Figure; pips: Actor[]; bump: number; spin: number; turn: number }
 interface WaterView { fig: Figure; wobble: number }
-interface Card { kind: ToolKind; button: Button; price: Actor; rich: boolean | null; fig: Figure }
+interface Card { kind: ToolKind; button: Button; price: Actor; rich: boolean | null; lit: boolean; fig: Figure }
 
 export class Play {
   readonly game: Game;
@@ -34,7 +37,7 @@ export class Play {
   private clouds: Figure[];
   private house: Figure;
   private rain: Rain;
-  private sparks: Sparks;
+  private fire: Fx;
   private ring: Actor | null = null;
   private ghost: Figure | null = null;
   private mark: Actor;
@@ -48,12 +51,13 @@ export class Play {
   private told = new Set<ToolKind>();
   private revived = false;
   private ending = 0;
-  private coin!: Actor; private dryText!: Actor; private dryBar!: Actor; private showerText!: Actor; private callText!: Actor; private call!: Button; private callParts: (Actor | Figure)[] = []; private speedText!: Actor;
+  private coin!: Actor; private dryText!: Actor; private dryBar!: Bar; private dryColor = ''; private showerText!: Actor; private callText!: Actor; private call!: Button; private callParts: (Actor | Figure)[] = []; private speedText!: Actor;
   private shown = { money: -1, dry: -1, shower: -1, call: '' };
 
   constructor(private ctx: Ctx, private n: number) {
     this.w = TEXT[langOf(ctx)];
     const g = (this.game = new Game(LEVELS[n]));
+    this.fire = dress(ctx);
     roof(ctx, themeOf(n));
     (LEVELS[n].blocked ?? []).forEach((b, i) => obstacle(ctx, ...cellOf(b), n === 1 && i === 0 ? 'cat' : n === 3 ? 'chimney' : undefined));
     const p = plumbing(ctx, g);
@@ -61,7 +65,6 @@ export class Play {
     for (const k of p.wheels.keys()) this.wheelTurn.set(k, { angle: 0, speed: 0 });
     this.gates = g.gates.map((q) => new GateView(ctx, g, q));
     this.rain = new Rain(ctx);
-    this.sparks = new Sparks(ctx);
     this.mark = ctx.world.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: CELL - 4, height: CELL - 4, color: '#ffffff', radius: 9 }, layer: LAYER.floor });
     this.mark.visible = false;
     this.hud = new Panel(ctx, LAYER.hud, 0);
@@ -76,27 +79,26 @@ export class Play {
 
   private buildHud(): void {
     const { hud, w } = this, top = H / 2 - 21;
-    hud.plate(0, top, W, 42, PAL.bar, 0); hud.plate(0, BAR, W, 76, PAL.bar, 0);
+    hud.board(0, BAR - 2, W + 90, 88, 'strip');
     // How dry the town is.
-    hud.plate(-452, top - 3, 18, 15, '#f6dcae', 2, 3); hud.plate(-452, top + 6, 15, 15, PAL.main, 2, 2).angle = 45;
-    hud.plate(-352, top, 156, 16, '#0f1626', 8, 1);
-    this.dryBar = hud.plate(-352, top, 152, 12, PAL.ok, 6, 2);
-    this.dryText = hud.text(-250, top, '20', 22);
-    hud.dot(-190, top, 11, '#c98f1f'); hud.dot(-190, top, 8.5, PAL.gold, 4);
-    this.coin = hud.text(-140, top, '0', 24, PAL.gold);
-    this.showerText = hud.text(20, top, '', 21);
+    hud.board(-362, top - 1, 222, 42, 'plaque'); hud.picture(-452, top, 'ic-house', 36); hud.board(-366, top - 1, 132, 24, 'frame', 1);
+    this.dryText = hud.text(-280, top, '20', 22, PAL.paper, 'center', undefined, { font: 'number' });
+    hud.board(-172, top - 1, 140, 42, 'plaque'); hud.picture(-216, top, 'ic-coin', 32);
+    this.coin = hud.text(-156, top, '0', 24, PAL.gold, 'center', undefined, { font: 'number' });
+    hud.board(22, top - 1, 230, 42, 'plaque');
+    this.showerText = hud.text(22, top, '', 21);
     // Tools.
     this.game.level.tools.forEach((kind, i) => {
-      const x = -W / 2 + 66 + i * 122, button = hud.button(x, BAR, 114, 64, PAL.side, () => this.pick(kind));
+      const x = -W / 2 + 66 + i * 122, button = hud.button(x, BAR, 118, 66, 'side', () => this.pick(kind));
       const fig = toolFigure(this.ctx, kind, x - 28, BAR, LAYER.hud + 4);
-      hud.dot(x + 8, BAR, 6, PAL.gold, 4);
-      this.cards.push({ kind, button, price: hud.text(x + 17, BAR, String(TOOLS[kind][0].cost), 21, PAL.paper, 'left'), rich: null, fig });
+      hud.picture(x + 11, BAR, 'ic-coin', 20);
+      this.cards.push({ kind, button, price: hud.text(x + 22, BAR, String(TOOLS[kind][0].cost), 21, PAL.paper, 'left', undefined, { font: 'number' }), rich: null, lit: false, fig });
     });
-    this.call = hud.button(136, BAR, 232, 64, PAL.main, () => this.callRain());
+    this.call = hud.button(136, BAR, 236, 68, 'main', () => this.callRain());
     this.callText = hud.text(136, BAR + 15, '', 20);
-    hud.button(312, BAR, 96, 64, PAL.side, () => this.faster());
-    this.speedText = hud.text(312, BAR, '×1', 26);
-    hud.button(420, BAR, 96, 64, PAL.side, () => this.pause());
+    hud.button(312, BAR, 98, 66, 'side', () => this.faster());
+    this.speedText = hud.text(312, BAR, '×1', 27, PAL.paper, 'center', undefined, { font: 'number' });
+    hud.button(420, BAR, 98, 66, 'side', () => this.pause());
     for (const d of [-8, 8]) hud.plate(420 + d, BAR, 7, 26, PAL.paper, 3, 4);
   }
 
@@ -113,9 +115,8 @@ export class Play {
     const dry = Math.max(0, g.dry);
     if (dry !== s.dry) {
       s.dry = dry; this.dryText.setText(String(dry));
-      const k = Math.max(0.02, dry / DRY), top = H / 2 - 21;
-      this.dryBar.kill();
-      this.dryBar = this.hud.plate(-428 + 76 * k, top, 152 * k, 12, k > 0.6 ? PAL.ok : k > 0.3 ? PAL.gold : PAL.no, 6, 2);
+      const k = dry / DRY, color = k > 0.6 ? PAL.ok : k > 0.3 ? PAL.gold : PAL.no;
+      if (color !== this.dryColor) { this.dryColor = color; this.dryBar?.remove(); this.dryBar = this.hud.fill(-366, H / 2 - 22, 132, color, k); } else this.dryBar.value = k;
     }
     if (g.shower !== s.shower) {
       s.shower = g.shower;
@@ -135,7 +136,7 @@ export class Play {
         this.callParts.push(fig, this.hud.text(x + 13, BAR - 14, String(f.n), 17));
       });
       this.call.on = ready;
-      this.call.box.alpha = ready ? 1 : 0.35;
+      this.call.parts[0].alpha = ready ? 1 : 0.45;
     }
   }
 
@@ -144,7 +145,7 @@ export class Play {
     const t = (this.tip = new Panel(this.ctx, LAYER.hud + 8, 0)), rows = text.split('\n').length, a = t.text(0, 0, text, 22);
     const y = -H / 2 + 76 + 14 + rows * 15;
     a.y = y;
-    t.plate(0, y, a.width + 44, a.height + 18, '#1b2540e6', 14);
+    t.board(0, y, a.width + 60, Math.max(44, a.height + 26), 'plaque');
     this.ctx.time.after(seconds, () => { if (this.tip === t) { t.close(); this.tip = null; } });
   }
 
@@ -162,9 +163,12 @@ export class Play {
     this.picked = off ? null : kind;
     this.sound('tap', 0.6);
     for (const c of this.cards) {
-      const box = c.button.box, on = c.kind === this.picked;
-      box.kill();
-      c.button.box = this.hud.plate(c.button.x, c.button.y, 114, 64, on ? '#c58a1e' : PAL.side, 16, 2);
+      const on = c.kind === this.picked, { parts } = c.button;
+      if (on === c.lit) continue;
+      c.lit = on;
+      this.hud.all.splice(this.hud.all.indexOf(parts[0]), 1);
+      parts[0].kill();
+      parts[0] = this.hud.board(c.button.x, c.button.y, 118, 66, on ? 'main' : 'side', 2);
     }
     for (const s of this.spots) s.kill();
     this.spots = [];
@@ -202,7 +206,7 @@ export class Play {
     if (!t) { this.sound('no', 0.6, 0.2); return; }
     this.tools.set(t, { fig: toolFigure(this.ctx, kind, t.x, t.y + UP), pips: [], bump: 0.3, spin: 0, turn: 0 });
     this.sound('build');
-    this.sparks.splash(t.x, t.y + UP, PAL.paper, 6, 70);
+    this.fire.burst(PLACE, t.x, t.y + UP);
     // Stay with the same tool only while there is money for another one.
     this.pick(this.game.money >= TOOLS[kind][0].cost ? null : kind);
   }
@@ -214,12 +218,13 @@ export class Play {
     this.ring = this.circle(t.x, t.y + UP, TOOLS[t.kind][t.level].range);
     if (cost !== null) p.keep(this.circle(t.x, t.y + UP, TOOLS[t.kind][t.level + 1].range)).alpha = 0.08;
     const x = Math.max(-W / 2 + 142, Math.min(W / 2 - 142, t.x)), y = t.y > 40 ? t.y + UP - 72 : t.y + UP + 72, can = cost !== null && g.money >= cost;
-    p.plate(x, y, 272, 72, '#1b2540f0', 16);
-    const up = p.button(x - 67, y, 126, 58, can ? '#3f8f5a' : '#46536e', () => { if (g.upgrade(t)) { this.sound('upgrade'); this.tools.get(t)!.bump = 0.35; this.pips(t); this.sparks.splash(t.x, t.y + UP, PAL.gold, 9); this.openTool(t); } else this.sound('no', 0.6, 0.2); });
+    p.board(x, y, 288, 84, 'plaque');
+    const up = p.button(x - 67, y, 130, 62, 'main', () => { if (g.upgrade(t)) { this.sound('upgrade'); this.tools.get(t)!.bump = 0.35; this.pips(t); this.fire.burst(GAIN, t.x, t.y + UP); this.openTool(t); } else this.sound('no', 0.6, 0.2); });
+    if (!can) up.parts[0].alpha = 0.5;
     p.text(up.x, cost === null ? y : y + 13, cost === null ? this.w.full : this.w.upgrade, 19);
-    if (cost !== null) { p.dot(up.x - 22, y - 12, 7, PAL.gold); p.text(up.x + 8, y - 12, String(cost), 20, can ? PAL.gold : PAL.no); }
-    const sell = p.button(x + 67, y, 126, 58, '#8a4a45', () => { const pay = g.worth(t); g.sell(t); this.sound('sell'); this.sparks.word(t.x, t.y + UP, `+${pay}`, PAL.gold); const v = this.tools.get(t)!; v.fig.kill(); for (const a of v.pips) a.kill(); this.tools.delete(t); this.closeTool(); });
-    p.text(sell.x, y + 13, this.w.sell, 19); p.dot(sell.x - 22, y - 12, 7, PAL.gold); p.text(sell.x + 8, y - 12, String(g.worth(t)), 20, PAL.gold);
+    if (cost !== null) { p.picture(up.x - 22, y - 12, 'ic-coin', 20); p.text(up.x + 8, y - 12, String(cost), 20, can ? PAL.gold : PAL.no, 'center', undefined, { font: 'number' }); }
+    const sell = p.button(x + 67, y, 130, 62, 'side', () => { const pay = g.worth(t); g.sell(t); this.sound('sell'); this.word(t.x, t.y + UP, `+${pay}`, PAL.gold); const v = this.tools.get(t)!; v.fig.kill(); for (const a of v.pips) a.kill(); this.tools.delete(t); this.closeTool(); });
+    p.text(sell.x, y + 13, this.w.sell, 19); p.picture(sell.x - 22, y - 12, 'ic-coin', 20); p.text(sell.x + 8, y - 12, String(g.worth(t)), 20, PAL.gold, 'center', undefined, { font: 'number' });
   }
   private closeTool(): void { if (!this.chosen) return; this.popup?.close(); this.popup = null; this.chosen = null; this.ring?.kill(); this.ring = null; }
   private pips(t: Tool): void {
@@ -232,11 +237,11 @@ export class Play {
   private callRain(): void {
     const g = this.game, before = g.shower, bonus = g.call();
     if (g.shower === before) return;
-    if (bonus > 0) { this.sparks.word(136, BAR + 56, `+${bonus}`, PAL.gold); this.sound('coin'); }
+    if (bonus > 0) { this.word(136, BAR + 56, `+${bonus}`, PAL.gold); this.sound('coin'); }
     this.onEvents();
   }
   private faster(): void { this.speed = this.speed === 1 ? 2 : this.speed === 2 ? 3 : 1; this.speedText.setText('×' + this.speed); this.sound('tap', 0.6); }
-  private turn(v: GateView): void { if (this.game.turn(v.gate)) { this.sound('gate'); this.sparks.splash(v.gate.x, v.gate.y + UP, PAL.gold, 5, 60); } }
+  private turn(v: GateView): void { if (this.game.turn(v.gate)) { this.sound('gate'); this.fire.burst(PLACE, v.gate.x, v.gate.y + UP); } }
 
   private touch(): void {
     const p = this.ctx.input.pointer, { x, y } = p, released = !p.down && (this.wasDown || p.pressed); // a very quick tap goes down and up within one frame
@@ -285,20 +290,25 @@ export class Play {
   }
 
   private onEvents(): void {
-    const { sparks } = this;
+    const { fire } = this;
     for (const e of this.game.events) {
-      if (e.what === 'hit') { sparks.streak(e.tool.x, e.tool.y + UP, e.water.x, e.water.y + UP, '#fff1e4'); this.bump(e.tool, 0.16); this.sound('hit', 0.35, 0.09); }
-      else if (e.what === 'heat') { sparks.ring(e.tool.x, e.tool.y + UP, TOOLS.stove[e.tool.level].range, '#ff9a4a'); this.bump(e.tool, 0.2); this.sound('heat', 0.4, 0.16); for (const w of this.game.near(e.tool)) sparks.puff(w.x, w.y + UP); }
+      if (e.what === 'hit') { const dx = e.water.x - e.tool.x, dy = e.water.y - e.tool.y; fire.burst(strike((Math.atan2(dy, dx) * 180) / Math.PI, Math.hypot(dx, dy)), e.tool.x, e.tool.y + UP); fire.burst(TOUCH, e.water.x, e.water.y + UP); this.bump(e.tool, 0.16); this.sound('hit', 0.35, 0.09); }
+      else if (e.what === 'heat') { fire.burst(heat(TOOLS.stove[e.tool.level].range), e.tool.x, e.tool.y + UP); this.bump(e.tool, 0.2); this.sound('heat', 0.4, 0.16); for (const w of this.game.near(e.tool)) fire.burst(STEAM, w.x, w.y + UP); }
       else if (e.what === 'soak') this.bump(e.tool, 0.12);
-      else if (e.what === 'blow') { sparks.gust(e.tool.x, e.tool.y + UP, e.tool.aim); const v = this.tools.get(e.tool); if (v) v.spin = 1100; this.sound('blow', 0.5, 0.15); }
-      else if (e.what === 'dry') { sparks.splash(e.water.x, e.water.y + UP, waterColor[e.water.kind], e.water.kind === 'storm' ? 22 : 6); this.sound(e.water.kind === 'storm' ? 'thunder' : 'dry', 0.5, 0.06); }
-      else if (e.what === 'wheel') { const k = [...this.wheels].find(([, f]) => f.x === e.x)?.[0]; if (k) this.wheelTurn.get(k)!.speed = Math.min(620, this.wheelTurn.get(k)!.speed + 260); sparks.word(e.x, e.y + UP + 26, `+${e.pay}`, PAL.gold); this.sound('coin', 0.5, 0.1); }
-      else if (e.what === 'wet') { sparks.splash(this.house.x, this.house.y, waterColor[e.water.kind], 12, 130); sparks.word(this.house.x - 10, this.house.y + 40, `-${e.water.def.wet}`, PAL.no, 26); this.shake = 0.35; this.sound('wet', 0.8, 0.12); }
+      else if (e.what === 'blow') { fire.burst(gust((e.tool.aim * 180) / Math.PI), e.tool.x, e.tool.y + UP); const v = this.tools.get(e.tool); if (v) v.spin = 1100; this.sound('blow', 0.5, 0.15); }
+      else if (e.what === 'dry') { fire.burst(burst(waterColor[e.water.kind], e.water.kind === 'storm' ? 2.4 : e.water.kind === 'big' ? 1.4 : 1), e.water.x, e.water.y + UP); this.sound(e.water.kind === 'storm' ? 'thunder' : 'dry', 0.5, 0.06); }
+      else if (e.what === 'wheel') { const k = [...this.wheels].find(([, f]) => f.x === e.x)?.[0]; if (k) this.wheelTurn.get(k)!.speed = Math.min(620, this.wheelTurn.get(k)!.speed + 260); fire.burst(COIN, e.x, e.y + UP); this.word(e.x, e.y + UP + 26, `+${e.pay}`, PAL.gold); this.sound('coin', 0.5, 0.1); }
+      else if (e.what === 'wet') { fire.burst(FLOOD, this.house.x, this.house.y); this.word(this.house.x - 10, this.house.y + 40, `-${e.water.def.wet}`, PAL.no, 26); this.shake = 0.35; this.sound('wet', 0.8, 0.12); }
       else if (e.what === 'shower') { this.sound('shower', 0.8); }
-      else if (e.what === 'win') { this.sound('win'); for (let i = 0; i < 5; i++) sparks.splash(this.house.x + (i - 2) * 26, this.house.y + 30, [PAL.gold, PAL.ok, PAL.main][i % 3], 10, 160); }
+      else if (e.what === 'win') { this.sound('win'); fire.burst(WIN, this.house.x, this.house.y + 10); }
       else if (e.what === 'lose') this.sound('lose');
     }
     this.game.events = [];
+  }
+  /** A number that rises and fades. */
+  private word(x: number, y: number, text: string, color: string, size = 24): void {
+    const a = this.ctx.world.spawn({ x, y, text: { text, size, color, font: 'number', outline: { color: PAL.ink, width: 4 } }, layer: LAYER.fx + 1 });
+    void a.tween({ y: y + 42, alpha: 0 }, 0.95).then(() => a.kill());
   }
   private bump(t: Tool, by: number): void { const v = this.tools.get(t); if (v) v.bump = Math.max(v.bump, by); }
 
@@ -321,9 +331,8 @@ export class Play {
     for (const v of this.gates) v.update(dt, this.time);
     this.clouds.forEach((c, i) => c.set(c.x, c.y, 1 + 0.03 * Math.sin(this.time * 2 + i)));
     this.shake = Math.max(0, this.shake - dt);
-    this.house.set(this.house.x, this.house.y, 1, Math.sin(this.time * 22) * this.shake * 8);
+    this.house.set(this.house.x, this.house.y, 1 - Math.sin((this.shake / 0.35) * Math.PI) * 0.08);
     this.rain.update(dt, g.water.length ? Math.min(1, 0.4 + g.water.length / 24) : 0.15);
-    this.sparks.update(dt);
     this.refresh();
   }
 
@@ -333,15 +342,16 @@ export class Play {
     this.closeTool(); if (this.picked) this.pick(null);
     this.tip?.close(); this.tip = null;
     const m = (this.menu = new Panel(this.ctx, LAYER.menu));
-    m.plate(0, 0, W, H, '#0d1424c8', 0);
+    m.plate(0, 0, W * 1.5, H * 1.5, '#0a1020b8', 0);
     return m;
   }
   private pause(): void {
     const m = this.cover(), w = this.w;
-    m.text(0, 150, w.pause, 46); m.text(0, 100, `${this.n + 1}. ${w.roofs[this.n]}`, 24, PAL.gold);
-    m.button(0, 30, 320, 66, PAL.main, () => { m.close(); this.menu = null; }, w.resume);
-    m.button(0, -52, 320, 66, PAL.side, () => this.ctx.goto('play', this.n), w.retry);
-    m.button(0, -134, 320, 66, PAL.side, () => this.ctx.goto('map'), w.map);
+    m.board(0, 14, 500, 420);
+    m.title(0, 162, w.pause, 46); m.text(0, 114, `${this.n + 1}. ${w.roofs[this.n]}`, 24, PAL.gold);
+    m.button(0, 56, 350, 74, 'main', () => { m.close(); this.menu = null; }, w.resume);
+    m.button(0, -30, 350, 74, 'side', () => this.ctx.goto('play', this.n), w.retry);
+    m.button(0, -116, 350, 74, 'side', () => this.ctx.goto('map'), w.map);
   }
 
   private finish(): void {
@@ -349,9 +359,10 @@ export class Play {
     if (g.over === 'lose' && !this.revived && ctx.platform.ads.rewardReady) {
       const m = this.cover();
       this.revived = true;
-      m.text(0, 110, w.reviveTitle, 44);
-      m.button(0, 10, 380, 70, PAL.main, async () => { const seen = await ctx.platform.ads.reward(); m.close(); this.menu = null; if (seen) { g.again(DRY / 2); this.ending = 0; } }, w.revive);
-      m.button(0, -80, 380, 70, PAL.side, () => { m.close(); this.menu = null; }, w.giveUp);
+      m.board(0, 20, 520, 350);
+      m.title(0, 124, w.reviveTitle, 42);
+      m.button(0, 24, 390, 76, 'main', async () => { const seen = await ctx.platform.ads.reward(); m.close(); this.menu = null; if (seen) { g.again(DRY / 2); this.ending = 0; } }, w.revive);
+      m.button(0, -68, 390, 74, 'side', () => { m.close(); this.menu = null; }, w.giveUp);
       return;
     }
     void this.result();
@@ -370,13 +381,16 @@ export class Play {
     m.open = false;
     await ctx.platform.ads.break();
     m.open = true;
-    m.plate(0, 20, 560, 400, PAL.bar, 26, 1);
-    m.text(0, 165, won ? (last ? w.allDone : w.win) : w.lose, 38, won ? PAL.gold : '#8fc4ea');
-    m.text(0, 118, `${n + 1}. ${w.roofs[n]}`, 22, PAL.dim);
-    for (let i = 0; i < 3; i++) m.star((i - 1) * 92, 52, i === 1 ? 32 : 26, i < stars);
-    if (won && !last) m.button(0, -40, 340, 68, PAL.main, () => ctx.goto('play', n + 1), w.next);
-    else m.button(0, -40, 340, 68, PAL.main, () => ctx.goto(won ? 'map' : 'play', n), won ? w.map : w.retry);
-    m.button(-90, -124, 160, 62, PAL.side, () => ctx.goto(won ? 'play' : 'map', n), won ? w.retry : w.map, 20);
-    m.button(90, -124, 160, 62, PAL.side, () => ctx.platform.rank.show(), w.rank, 20);
+    m.board(0, 14, 600, 450, 'panel', 1);
+    m.title(0, 176, won ? (last ? w.allDone : w.win) : w.lose, 42, won ? {} : { gradient: ['#eaf6ff', '#8fc4ea'] });
+    m.text(0, 124, `${n + 1}. ${w.roofs[n]}`, 22, PAL.dim);
+    for (let i = 0; i < 3; i++) {
+      const x = (i - 1) * 92, a = m.star(x, 62, i === 1 ? 31 : 25, false);
+      if (i < stars) ctx.time.after(0.3 + i * 0.28, () => { if (!a.alive) return; a.alpha = 1; a.scaleX = a.scaleY = 1.7; void a.tween({ scaleX: 1, scaleY: 1 }, 0.25, 'out'); this.fire.burst(STAR, x, 62, { layer: LAYER.menu + 8 }); });
+    }
+    if (won && !last) m.button(0, -34, 360, 76, 'main', () => ctx.goto('play', n + 1), w.next);
+    else m.button(0, -34, 360, 76, 'main', () => ctx.goto(won ? 'map' : 'play', n), won ? w.map : w.retry);
+    m.button(-94, -124, 180, 72, 'side', () => ctx.goto(won ? 'play' : 'map', n), won ? w.retry : w.map, 20);
+    m.button(94, -124, 180, 72, 'side', () => ctx.platform.rank.show(), w.rank, 20);
   }
 }
