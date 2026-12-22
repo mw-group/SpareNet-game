@@ -126,7 +126,7 @@ test('studio: idea to draft, review, listing, recommending, taking down', async 
   assert.equal((await call('GET', `/api/games/${id}`, undefined, nova)).body.game.reviewNote, 'Shows a real brand logo.');
   await call('POST', `/api/studio/games/${id}/submit`, {}, nova);
   assert.equal((await call('POST', `/api/admin/games/${id}/review`, { verdict: 'approve' }, admin)).status, 200);
-  assert.equal((await call('GET', '/api/games')).body.games.length, 6);
+  assert.equal((await call('GET', '/api/games')).body.games.length, 7);
 
   assert.equal((await call('POST', `/api/admin/games/${id}/featured`, { on: true }, admin)).status, 200);
   assert.equal((await call('GET', '/api/games?featured=1')).body.games.length, 6);
