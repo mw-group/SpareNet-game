@@ -65,7 +65,7 @@ const GILT: Letters = { gradient: ['#fff6cf', '#e2a63c'], outline: { color: '#2a
 const plate = (image: string, edges: [number, number, number, number], file = 3): Face => ({ image, inset: edges.map((n) => n * file) as [number, number, number, number], scale: 1 / file });
 const PLATES: Record<string, Face> = {
   main: plate('btn-main', [44, 24, 44, 24]), side: plate('btn-side', [44, 24, 44, 24]), card: plate('card', [40, 34, 40, 34], 2), panel: plate('panel', [46, 50, 46, 50], 2), plaque: plate('plaque', [22, 18, 22, 18]), frame: plate('bar', [22, 10, 22, 10]),
-  mark: { color: '#ffd77722', radius: 22, border: { color: '#ffd777', width: 4 } },
+  mark: { color: '#ffe9a6', color2: '#f0b545', radius: 20 },
 };
 const STYLE: SkinStyle = { panels: PLATES, bar: { back: { color: '#0a0c18', radius: 4 }, fill: { color: '#a5f5df', color2: '#36a894', radius: 4, gloss: 0.4 }, padding: 1 },
   controls: { alpha: 0.75, button: { color: '#1b2140', color2: '#0a0c1c', border: { color: '#e0b054', width: 3 }, edge: 0, gloss: 0.2, text: { font: 'text', color: '#ffe3a0' } } } };
@@ -234,7 +234,7 @@ class Menu {
   private wait = 0.3;
   private done = false;
   constructor(private ctx: Ctx, private cx: number, private cy: number, w: number, h: number, private direct = true) {
-    this.cursor = sk.panel({ x: HIDDEN, y: 0, width: w + 16, height: h + 16, style: 'mark', layer: LAYER.label + 1 });
+    this.cursor = sk.panel({ x: HIDDEN, y: 0, width: w + 16, height: h + 16, style: 'mark', layer: LAYER.box - 1 });
     this.cursor.visible = false;
   }
   shade(color: Color): void { this.add(this.ctx.world.spawn({ x: this.cx, y: this.cy, shape: { kind: 'rect', width: W * 1.4, height: H * 1.2, color }, layer: LAYER.shade })); }
