@@ -15,12 +15,8 @@ const H = 960;
 const RUN_SECONDS = 300;
 const BOSS_AT = 240;
 const HIDDEN = 99999;
-// The engine fits the 540 x 960 design area into the window and keeps drawing beyond it. Phones
-// taller than 9:16 therefore see more above and below, so the field covers TALL. On wide windows
-// the sides are covered instead, so that nobody sees yokai before they enter.
-const TALL = 1400;
 
-const LAYER = { ground: -30, decor: -20, aura: -5, gem: 2, warn: 4, foe: 10, hero: 20, shot: 25, spark: 30, shade: 60, box: 64, label: 66, frame: 90 };
+const LAYER = { ground: -30, decor: -20, aura: -5, gem: 2, warn: 4, foe: 10, hero: 20, shot: 25, spark: 30, shade: 60, box: 64, label: 66 };
 
 const PAL = {
   ground: '#1b2738', paving: '#263449', grass: '#2c4a48', stone: '#5a6880', glow: '#ffc76a22', flame: '#ffd68a',
@@ -28,9 +24,20 @@ const PAL = {
   hp: '#ff5d5d', xp: '#6fe0c8', panel: '#232c48', panelHi: '#33406a', bolt: '#fff3a0',
 };
 
-// Finished pictures, name → file under assets/. A figure whose name is listed here is drawn
-// with the picture; every other figure is drawn with the coloured shapes below. See art.md.
-const IMAGES: Record<string, string> = {};
+// Pictures and the size they are shown at. The files (assets/img/<name>.png) hold more pixels than
+// that, so they stay sharp on phones. A figure whose name is in READY is drawn with its picture,
+// every other one with the coloured shapes below. See art.md.
+const SIZES: Record<string, [number, number]> = {
+  hero: [64, 80], lantern: [48, 56], boss: [230, 230], wisp: [44, 44], umbrella: [60, 64], wall: [80, 88], crow: [60, 44], ink: [52, 52],
+  shiki: [36, 40], stoneLantern: [108, 120], peach: [36, 36], paving: [128, 64], grass: [32, 28], 'sky-night': [540, 960], 'sky-day': [540, 960],
+};
+const ICON: [number, number] = [84, 84];
+const READY: string[] = [];
+const IMAGES: Record<string, string> = Object.fromEntries(READY.map((name) => [name, `img/${name}.png`]));
+function picture(name: string): { image: string; size: { width: number; height: number } } {
+  const [width, height] = SIZES[name] ?? ICON;
+  return { image: name, size: { width, height } };
+}
 
 // ───────── Text ─────────
 
@@ -129,7 +136,7 @@ class Figure {
     const list: (Part | null)[] = IMAGES[name] ? [null] : FIGURES[name];
     this.parts = list.map((p, i) => ({
       p: p ?? { shape: { kind: 'circle', radius: 1, color: '#ffffff' } },
-      actor: ctx.world.spawn({ x: HIDDEN, y: 0, ...(p ? { shape: p.shape } : { image: name }), layer: layer + i * 0.01, tags: tag && i === 0 ? [tag] : undefined }),
+      actor: ctx.world.spawn({ x: HIDDEN, y: 0, ...(p ? { shape: p.shape } : picture(name)), layer: layer + i * 0.01, tags: tag && i === 0 ? [tag] : undefined }),
     }));
   }
   /** `flip` is 1 or -1 and mirrors the figure left to right. */
@@ -189,7 +196,7 @@ class Menu {
     this.cursor = ctx.world.spawn({ x: HIDDEN, y: 0, shape: { kind: 'rect', width: w + 12, height: h + 12, color: PAL.gold, radius: 20 }, layer: LAYER.box - 1 });
     this.cursor.visible = false;
   }
-  shade(color: Color): void { this.add(this.ctx.world.spawn({ x: this.cx, y: this.cy, shape: { kind: 'rect', width: W * 1.4, height: TALL, color }, layer: LAYER.shade })); }
+  shade(color: Color): void { this.add(this.ctx.world.spawn({ x: this.cx, y: this.cy, shape: { kind: 'rect', width: W * 1.4, height: H * 1.2, color }, layer: LAYER.shade })); }
   text(y: number, text: string, size: number, color: Color = PAL.text, x = 0): Actor {
     const a = this.ctx.world.spawn({ x: this.cx + x, y: this.cy + y, text: { text, size, color, align: 'center' }, layer: LAYER.label });
     this.add(a);
@@ -322,7 +329,7 @@ const clock = (s: number): string => { const n = Math.max(0, Math.ceil(s)); retu
 const wrap = (v: number, mid: number, span: number): number => v - Math.round((v - mid) / span) * span;
 
 const DECOR_W = 900;
-const DECOR_H = TALL;
+const DECOR_H = H + 200;
 function makeDecor(ctx: Ctx): Decor[] {
   const list: Decor[] = [];
   const put = (name: string, n: number, layer: number): void => {
@@ -337,15 +344,6 @@ function makeDecor(ctx: Ctx): Decor[] {
 }
 function placeDecor(list: Decor[], cx: number, cy: number): void {
   for (const d of list) { d.x = wrap(d.x, cx, DECOR_W); d.y = wrap(d.y, cy, DECOR_H); d.fig.put(d.x, d.y, d.flip); }
-}
-
-/** Covers everything left and right of the design area. */
-class SideCover {
-  private sides: Actor[];
-  constructor(ctx: Ctx) {
-    this.sides = [-1, 1].map((d) => ctx.world.spawn({ x: d * (W / 2 + 1000), y: 0, shape: { kind: 'rect', width: 2000, height: TALL * 1.2, color: '#080b15' }, layer: LAYER.frame }));
-  }
-  follow(x: number, y: number): void { this.sides.forEach((a, i) => { a.x = x + (i ? 1 : -1) * (W / 2 + 1000); a.y = y; }); }
 }
 
 // ───────── The run ─────────
@@ -388,7 +386,6 @@ class Run {
   private auraRim: Actor;
   private ground: Actor;
   private decor: Decor[];
-  private cover: SideCover;
   private hpBack: Actor;
   private hpFill: Actor;
   private padRing: Actor;
@@ -420,9 +417,8 @@ class Run {
     this.lang = langOf(ctx);
     this.t = TEXT[this.lang];
     const w = ctx.world;
-    this.ground = w.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: W * 1.4, height: TALL, color: PAL.ground }, layer: LAYER.ground });
+    this.ground = w.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: W * 1.4, height: H * 1.2, color: PAL.ground }, layer: LAYER.ground });
     this.decor = makeDecor(ctx);
-    this.cover = new SideCover(ctx);
     // Drawn at radius 100 and scaled to the real size.
     this.auraRim = w.spawn({ x: 0, y: 0, shape: { kind: 'circle', radius: 100, color: '#7fe8dc2a' }, layer: LAYER.aura });
     this.aura = w.spawn({ x: 0, y: 0, shape: { kind: 'circle', radius: 94, color: '#7fe8dc1c' }, layer: LAYER.aura + 0.1 });
@@ -578,7 +574,7 @@ class Run {
 
   /** A point just outside the screen, more often on the side the player is heading to. */
   private edge(): { x: number; y: number } {
-    const r = this.ctx.random, hw = W / 2 + 50, hh = TALL / 2 - 50;
+    const r = this.ctx.random, hw = W / 2 + 50, hh = H / 2 + 50;
     let a = r.range(0, Math.PI * 2);
     if (Math.hypot(this.vx, this.vy) > 60 && r.chance(0.35)) a = Math.atan2(this.vy, this.vx) + r.range(-0.7, 0.7);
     const c = Math.cos(a), s = Math.sin(a), k = Math.min(hw / Math.max(0.001, Math.abs(c)), hh / Math.max(0.001, Math.abs(s)));
@@ -638,7 +634,7 @@ class Run {
       if (Math.abs(f.vx) > 4) f.flip = f.vx > 0 ? 1 : -1;
 
       // Yokai left far behind come back in from the edge; a crow that has passed is gone.
-      if (f.kind !== 'boss' && (Math.abs(dx) > 520 || Math.abs(dy) > 860)) {
+      if (f.kind !== 'boss' && (Math.abs(dx) > 520 || Math.abs(dy) > 720)) {
         if (f.kind === 'crow') this.drop(f);
         else { const p = this.edge(); f.x = p.x; f.y = p.y; }
       }
@@ -948,7 +944,6 @@ class Run {
     cam.y += (this.y - cam.y) * k;
     this.ground.x = cam.x; this.ground.y = cam.y;
     placeDecor(this.decor, cam.x, cam.y);
-    this.cover.follow(cam.x, cam.y);
 
     const moving = Math.min(1, Math.hypot(this.vx, this.vy) / 120), hop = Math.abs(Math.sin(this.walk));
     if (this.mode === 'play') this.hero.put(this.x, this.y + hop * 6 * moving, this.flip, 1 + (1 - hop) * 0.05 * moving, 1 - (1 - hop) * 0.07 * moving + Math.sin(this.time * 3) * 0.02, -this.vx * 0.025);
@@ -1047,7 +1042,7 @@ class Run {
       const u = UPGRADES[id], y = 160 - i * 146, w = this.ctx.world, cx = this.ctx.camera.x, cy = this.ctx.camera.y + y;
       const label = (x: number, dy: number, text: string, size: number, color: Color): Actor => w.spawn({ x: cx + x, y: cy + dy, text: { text, size, color, align: 'center' }, layer: LAYER.label });
       const icon = IMAGES['icon-' + id]
-        ? [w.spawn({ x: cx - 178, y: cy, image: 'icon-' + id, layer: LAYER.box + 1 })]
+        ? [w.spawn({ x: cx - 178, y: cy, ...picture('icon-' + id), layer: LAYER.box + 1 })]
         : [w.spawn({ x: cx - 178, y: cy, shape: { kind: 'circle', radius: 42, color: u.color }, layer: LAYER.box + 1 }), label(-178, 0, u.seal, 44, PAL.paper)];
       const extras = [
         ...icon,
@@ -1121,7 +1116,7 @@ class Run {
     // Daylight washes over the field and the remaining yokai fade.
     for (const f of this.live) if (f.on) f.fig.alpha(0.35);
     const cam = this.ctx.camera;
-    const light = this.ctx.world.spawn({ x: cam.x, y: cam.y, shape: { kind: 'rect', width: W * 1.4, height: TALL, color: '#ffd9a0' }, layer: LAYER.shade });
+    const light = this.ctx.world.spawn({ x: cam.x, y: cam.y, shape: { kind: 'rect', width: W * 1.4, height: H * 1.2, color: '#ffd9a0' }, layer: LAYER.shade });
     light.alpha = 0;
     void light.tween({ alpha: 1 }, 1.6, 'in');
     this.ctx.time.after(1.8, () => this.leave(win));
@@ -1143,9 +1138,8 @@ class Backdrop {
   constructor(ctx: Ctx, day: boolean) {
     const rect = (y: number, h: number, color: Color, layer: number): void => { ctx.world.spawn({ x: 0, y, shape: { kind: 'rect', width: W * 1.1, height: h, color }, layer }); };
     const disc = (x: number, y: number, radius: number, color: Color, layer: number): void => { ctx.world.spawn({ x, y, shape: { kind: 'circle', radius, color }, layer }); };
-    new SideCover(ctx);
-    const picture = day ? 'sky-day' : 'sky-night';
-    if (IMAGES[picture]) ctx.world.spawn({ x: 0, y: 0, image: picture, layer: -30 });
+    const sky = day ? 'sky-day' : 'sky-night';
+    if (IMAGES[sky]) ctx.world.spawn({ x: 0, y: 0, ...picture(sky), layer: -30 });
     else this.drawSky(rect, disc, day);
     const kinds = ['lantern', 'umbrella', 'wisp', 'ink', 'wall', 'crow'];
     if (!day) kinds.forEach((kind, i) => this.walkers.push({ fig: new Figure(ctx, kind, -20 + i), x: -320 + i * 125, y: -282 + (kind === 'crow' ? 110 : kind === 'wisp' ? 40 : 0), kind, s: kind === 'wall' ? 1.1 : 1.35 }));
@@ -1155,7 +1149,7 @@ class Backdrop {
     disc: (x: number, y: number, radius: number, color: Color, layer: number) => void,
     day: boolean,
   ): void {
-    rect(0, TALL, day ? '#f0a878' : '#141a33', -30);
+    rect(0, H, day ? '#f0a878' : '#141a33', -30);
     rect(-290, 820, day ? '#f6c08a' : '#1c2547', -29);
     disc(120, 300, 98, day ? '#fff0c022' : '#ffe9b01c', -28);
     disc(120, 300, 72, day ? '#fff3cf' : '#ffe9b0', -27);
@@ -1199,6 +1193,7 @@ export default defineGame({
   start: 'title',
   scenes: {
     title: {
+      controls: 'none',
       enter(ctx: Ctx) {
         const t = TEXT[langOf(ctx)];
         ctx.audio.music(null);
@@ -1208,7 +1203,7 @@ export default defineGame({
         title.scaleX = title.scaleY = 0.7;
         void title.tween({ scaleX: 1, scaleY: 1 }, 0.5, 'back');
         m.text(92, t.subtitle, 26, PAL.gold);
-        const best = ctx.save.get<number>('hyakki.best', 0);
+        const best = ctx.save.get<number>('best', 0);
         if (best > 0) m.text(48, t.best + ' ' + best, 22, PAL.dim);
         m.button(-40, t.start, () => ctx.goto('play'), true, 0.15);
         m.button(-125, t.rank, () => ctx.platform.rank.show(), false, 0.2, true);
@@ -1223,14 +1218,15 @@ export default defineGame({
     },
 
     result: {
+      controls: 'none',
       async enter(ctx: Ctx, data?: unknown) {
         const t = TEXT[langOf(ctx)];
         const o = (data as Outcome | undefined) ?? { win: false, bossDown: false, time: 0, kills: 0, level: 1, score: 0 };
         ctx.audio.music(null);
         screenMenu = null;
         backdrop = new Backdrop(ctx, o.win);
-        const before = ctx.save.get<number>('hyakki.best', 0);
-        if (o.score > before) ctx.save.set('hyakki.best', o.score);
+        const before = ctx.save.get<number>('best', 0);
+        if (o.score > before) ctx.save.set('best', o.score);
         ctx.platform.rank.submit(o.score);
         ctx.platform.event('game_over', { win: o.win, boss: o.bossDown, score: o.score, time: Math.floor(o.time), kills: o.kills, level: o.level });
         await ctx.platform.ads.break();
