@@ -55,3 +55,10 @@
 | cover.png | 1200×675 | 否 | A tiny Japanese food stall glowing at night, red and cream striped awning, two paper lanterns, a black cat with a red scarf at the counter, tomato, fried egg, rice ball, leek, fried shrimp and aubergine floating in a row above the counter with small sparks, deep purple night behind, empty space at the upper left for a title. |
 
 卡片颜色：`#d8432f`（灯笼红）和 `#241a3f`（夜空紫）。
+
+## 现在用上了哪些（12-23）
+
+- 已换成图片：`food0`～`food5`、`pot`、`guest1` `guest2` `guest4`、`happy1` `happy2` `happy4`，还有封面 cover.png。
+- 图片没问题，但不用：`ember`。炭火圈会被食材挡住，几乎看不见，改用程序画的亮橙色圆盘。
+- 内容不对、要重画：`skewer-row` `skewer-col` `ice1` `ice2` `crate1` `crate2` `guest0` `happy0` `guest3` `happy3`。
+- 0 号和 3 号客人没有图片时，由 4 号和 2 号代替（`main.ts` 的 `STAND_IN`）；重画好以后，在 `IMAGES` 里加上，再把 `STAND_IN` 清空。

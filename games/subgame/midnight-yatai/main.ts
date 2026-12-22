@@ -583,7 +583,15 @@ const DISHES: Line[] = [
 // ───────── Look ─────────
 
 /** Name → file in assets/. A name that is missing here is drawn from shapes. See art.md. */
-const IMAGES: Record<string, string> = {};
+const IMAGES: Record<string, string> = {
+  food0: 'food0.png', food1: 'food1.png', food2: 'food2.png', food3: 'food3.png', food4: 'food4.png', food5: 'food5.png',
+  pot: 'pot.png',
+  guest1: 'guest1.png', guest2: 'guest2.png', guest4: 'guest4.png', happy1: 'happy1.png', happy2: 'happy2.png', happy4: 'happy4.png',
+};
+
+/** Guests without a good picture yet, and who comes in their place until they have one. */
+const STAND_IN: Record<number, number> = { 0: 4, 3: 2 };
+const visitor = (guest: number): number => STAND_IN[guest] ?? guest;
 
 /** Size on screen of every picture, as listed in art.md. The files themselves may be larger. */
 function sizeOf(name: string): { width: number; height: number } {
@@ -628,7 +636,7 @@ const FOOD: Part[][] = [
 const POT: Part[] = [['r', 0, 0, 84, 16, '#6b6f85', 8], ['c', 0, -4, 33, '#3a3d52'], ['r', 0, 12, 66, 18, '#565a72', 8], ['r', 0, 13, 52, 10, GOLD, 5], ['c', -12, 28, 5, '#ffffffaa'], ['c', 8, 32, 7, '#ffffffaa']];
 const SKEWER_H: Part[] = [['r', 0, 0, 90, 38, '#ffe08a88', 19], ['r', 0, 0, 90, 13, '#5a3018', 6], ['r', 0, 0, 86, 8, '#ffe9b8', 4], ['c', -39, 0, 10, '#ffffff'], ['c', 39, 0, 10, '#ffffff']];
 const SKEWER_V: Part[] = [['r', 0, 0, 38, 90, '#ffe08a88', 19], ['r', 0, 0, 13, 90, '#5a3018', 6], ['r', 0, 0, 8, 86, '#ffe9b8', 4], ['c', 0, -39, 10, '#ffffff'], ['c', 0, 39, 10, '#ffffff']];
-const EMBER: Part[] = [['c', 0, 0, 44, '#ff5a2a66'], ['c', 0, 0, 39, '#ffb04a66'], ['c', -33, -25, 6, '#ffe3a3'], ['c', 34, -20, 5, '#ffe3a3'], ['c', 22, 34, 5, '#ffe3a3'], ['c', -27, 30, 4, '#ffe3a3']];
+const EMBER: Part[] = [['c', 0, 0, 46, '#ff4a1c'], ['c', 0, 0, 41, '#ffb04a'], ['c', -33, -25, 6, '#ffe3a3'], ['c', 34, -20, 5, '#ffe3a3'], ['c', 22, 34, 5, '#ffe3a3'], ['c', -27, 30, 4, '#ffe3a3']];
 
 const person = (skin: string, cloth: string, before: Part[], hair: Part[], after: Part[]): Part[] => [
   ...before,
@@ -646,6 +654,8 @@ const GUESTS: Part[][] = [
 ];
 
 function look(name: string): Part[] {
+  // The dark pot needs a light behind it on the dark board.
+  if (name === 'pot' && IMAGES.pot) return [['c', 0, 0, 45, '#ff9a2e'], ['c', 0, 0, 40, '#ffd06a'], ['i', name]];
   if (IMAGES[name]) return [['i', name]];
   const n = Number(name.slice(-1));
   if (name.indexOf('food') === 0) return FOOD[n];
@@ -913,7 +923,7 @@ function titleScene(ctx: Ctx): void {
   s.box(0, 40, 640, 330, '#4a2c22', L.stall, 10);
   s.dot(0, 90, 150, '#8a4a2a', L.stall).alpha = 0.5;
   awning(s, 236, L.front + 1);
-  const guests = [0, 3, 1].map((g, i) => new Group(ctx, look('happy' + g), -200 + i * 200, 70, L.guest));
+  const guests = [0, 3, 1].map((g, i) => new Group(ctx, look('happy' + visitor(g)), -200 + i * 200, 70, L.guest));
   guests.forEach((g, i) => { s.each(() => g.at(g.x, 66 + 5 * Math.sin(ctx.time.now * 2 + i * 1.7))); });
   s.box(0, -86, 700, 84, '#7a4a2c', L.front, 10);
   s.box(0, -52, 720, 20, '#a8693e', L.front, 6);
@@ -1051,7 +1061,7 @@ function playScene(ctx: Ctx, data?: unknown): void {
   const showOrder = async (): Promise<void> => {
     const order = night.order;
     if (guest) guest.kill();
-    guest = new Group(ctx, look('guest' + order.guest), -W / 2 - 120, GUEST.y, L.guest);
+    guest = new Group(ctx, look('guest' + visitor(order.guest)), -W / 2 - 120, GUEST.y, L.guest);
     const g = guest;
     void s.run(0.35, (k) => { g.at(mix(-W / 2 - 120, GUEST.x, easeOut(k)), g.y); });
     clearCard();
@@ -1432,7 +1442,7 @@ function playScene(ctx: Ctx, data?: unknown): void {
   const serve = async (): Promise<void> => {
     await landed();
     const g = guest!;
-    guest = new Group(ctx, look('happy' + night.order.guest), g.x, g.y, L.guest);
+    guest = new Group(ctx, look('happy' + visitor(night.order.guest)), g.x, g.y, L.guest);
     g.kill();
     guestHop = 1;
     sound('serve');
