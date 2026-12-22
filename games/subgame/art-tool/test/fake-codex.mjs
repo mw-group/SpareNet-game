@@ -21,7 +21,7 @@ const answer = (text) => { say({ type: 'item.completed', item: { id: 'm', type: 
 say({ type: 'thread.started', thread_id: id });
 say({ type: 'turn.started' });
 
-const clear = !prompt.includes('transparent_background: false'), layout = /exactly (\d+) columns and (\d+) row/.exec(prompt);
+const clear = !prompt.includes('transparent_background: false'), layout = /exactly (\d+) columns and (\d+) row/.exec(prompt), plate = /flat plate .*?(\d+):(\d+) wide to high/.exec(prompt);
 function save(w, h, spots, solid = false) {
   const img = blank(w, h);
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
@@ -42,9 +42,10 @@ if (act === 'ok') {
   if (!clear) save(768, 512, [{ x: 380, y: 200, rx: 90, ry: 90 }], true);
   else if (layout) good(+layout[1], +layout[2]);
   else if (/horizontal strip/.test(prompt)) save(768, 512, [{ x: 380, y: 500, rx: 700, ry: 180 }]);
+  else if (plate) save(768, 700, [{ x: 384, y: 350, rx: Math.min(370, (330 * plate[1]) / plate[2]), ry: Math.min(330, (370 * plate[2]) / plate[1]) }]);
   else if (/slightly wider than tall/.test(prompt)) save(512, 512, [{ x: 250, y: 260, rx: 200, ry: 180 }]);
   else if (/rest is halo/.test(prompt)) save(512, 512, [{ x: 250, y: 260, rx: 190, ry: 190 }]);
-  else save(512, 512, [{ x: 250, y: 260, rx: 180, ry: 200, ring: /empty transparent centre/.test(prompt) }]);
+  else { const [, w, h] = /proportions about (\d+):(\d+)/.exec(prompt), k = Math.min(360 / w, 330 / h); save(768, 700, [{ x: 380, y: 356, rx: w * k, ry: h * k, ring: /empty transparent centre|completely empty/.test(prompt) }]); }
   answer('done');
 } else if (act === 'opaque') { save(512, 512, [{ x: 250, y: 260, rx: 180, ry: 200 }], true); answer('done'); }
 else if (act === 'empty') { save(512, 512, []); answer('done'); }

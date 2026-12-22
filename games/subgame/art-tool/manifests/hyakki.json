@@ -253,6 +253,291 @@
       "prompt": "Original 2D mobile game background, flat vector-like shapes with soft shading, Japanese summer-night festival mood. No text, no letters, no watermark, no border. Entirely original design. The same place and composition at sunrise: warm peach and orange sky, pale sun where the moon was, brown hills, empty path across the bottom 30 percent. Calm centre."
     },
     {
+      "name": "btn-main",
+      "file": "assets/img/btn-main.png",
+      "size": [
+        330,
+        72
+      ],
+      "plain": true,
+      "prompt": "A long low button plate of glossy vermilion red urushi lacquer (#b92f25), slightly rounded corners, a thin raised rim of worn gold, a small engraved gold cloud in each corner, a soft light reflection along the upper edge, darker red towards the bottom. Hand-painted Japanese game interface art, rich real material with fine brush texture, soft light from above.  Original design. No text, no letters, no writing, no people, no animals, no logo.",
+      "skin": [
+        44,
+        24,
+        44,
+        24
+      ]
+    },
+    {
+      "name": "btn-side",
+      "file": "assets/img/btn-side.png",
+      "size": [
+        330,
+        72
+      ],
+      "plain": true,
+      "prompt": "A long low button plate of glossy black-indigo urushi lacquer (#1d2440), slightly rounded corners, a thin raised rim of worn gold, a small engraved gold cloud in each corner, a soft light reflection along the upper edge. Hand-painted Japanese game interface art, rich real material with fine brush texture, soft light from above.  Original design. No text, no letters, no writing, no people, no animals, no logo.",
+      "skin": [
+        44,
+        24,
+        44,
+        24
+      ]
+    },
+    {
+      "name": "card",
+      "file": "assets/img/card.png",
+      "size": [
+        470,
+        126
+      ],
+      "plain": true,
+      "prompt": "A wide card of thick handmade cream washi paper (#f0e2c2) with visible long fibres and faintly torn deckle edges, a thin inner frame line in dark ink, small gold leaf flecks near the corners only. Hand-painted Japanese game interface art, rich real material with fine brush texture, soft light from above.  Original design. No text, no letters, no writing, no people, no animals, no logo.",
+      "skin": [
+        40,
+        34,
+        40,
+        34
+      ]
+    },
+    {
+      "name": "panel",
+      "file": "assets/img/panel.png",
+      "size": [
+        460,
+        430
+      ],
+      "plain": true,
+      "prompt": "A nearly square panel like an unrolled hanging scroll: a field of dark indigo washi paper (#1a2342) with faint fibres, framed by a narrow border of gold and indigo brocade, small gold corner fittings. Hand-painted Japanese game interface art, rich real material with fine brush texture, soft light from above.  Original design. No text, no letters, no writing, no people, no animals, no logo.",
+      "skin": [
+        46,
+        50,
+        46,
+        50
+      ]
+    },
+    {
+      "name": "plaque",
+      "file": "assets/img/plaque.png",
+      "size": [
+        176,
+        44
+      ],
+      "plain": true,
+      "prompt": "A small long dark lacquer name plate, almost black indigo (#141a30), rounded ends, a hair-thin worn gold rim, very calm. Hand-painted Japanese game interface art, rich real material with fine brush texture, soft light from above.  Original design. No text, no letters, no writing, no people, no animals, no logo.",
+      "skin": [
+        22,
+        18,
+        22,
+        18
+      ]
+    },
+    {
+      "name": "bar",
+      "file": "assets/img/bar.png",
+      "size": [
+        380,
+        26
+      ],
+      "plain": true,
+      "prompt": "A long thin horizontal frame for a gauge: a groove of black lacquer with a thin worn gold rim and a small round gold cap at each end, the groove itself plain and very dark (#0d1122). Hand-painted Japanese game interface art, rich real material with fine brush texture, soft light from above.  Original design. No text, no letters, no writing, no people, no animals, no logo.",
+      "skin": [
+        22,
+        10,
+        22,
+        10
+      ]
+    },
+    {
+      "name": "ground",
+      "file": "assets/img/ground.png",
+      "size": [
+        512,
+        512
+      ],
+      "plain": true,
+      "prompt": "Old packed earth of a shrine yard at night: dark blue-green soil (#26384a) with patches of short moss, a few small flat pebbles, thin fallen pine needles and very faint worn cracks. Medium-low contrast, clearly visible texture, not black. Hand-painted, seen from straight above at night in soft blue moonlight.  Original design. No text, no letters, no writing, no people, no animals, no logo.",
+      "wrap": true,
+      "transparent": false,
+      "density": 1
+    },
+    {
+      "name": "lily",
+      "file": "assets/img/lily.png",
+      "size": [
+        58,
+        62
+      ],
+      "plain": true,
+      "prompt": "A small clump of three red spider lilies with thin curled petals on bare green stems. Original 2D mobile game sprite, soft cel shading with painted detail, thick dark navy outline (#141a33), readable at small size.  Original design. No text, no letters, no writing, no people, no animals, no logo."
+    },
+    {
+      "name": "jizo",
+      "file": "assets/img/jizo.png",
+      "size": [
+        56,
+        72
+      ],
+      "plain": true,
+      "prompt": "A small weathered stone roadside statue with a round smooth head and a faded red cloth bib, moss at its foot, seen slightly from above. Original 2D mobile game sprite, soft cel shading with painted detail, thick dark navy outline (#141a33), readable at small size.  Original design. No text, no letters, no writing, no people, no animals, no logo."
+    },
+    {
+      "name": "mossrock",
+      "file": "assets/img/mossrock.png",
+      "size": [
+        76,
+        56
+      ],
+      "plain": true,
+      "prompt": "Two round grey-blue garden rocks close together with moss on top and a little grass at the foot, seen slightly from above. Original 2D mobile game sprite, soft cel shading with painted detail, thick dark navy outline (#141a33), readable at small size.  Original design. No text, no letters, no writing, no people, no animals, no logo."
+    },
+    {
+      "name": "stump",
+      "file": "assets/img/stump.png",
+      "size": [
+        70,
+        60
+      ],
+      "plain": true,
+      "prompt": "An old cut tree stump with clear year rings, tied with a thick straw rope with two white zigzag paper strips, seen slightly from above. Original 2D mobile game sprite, soft cel shading with painted detail, thick dark navy outline (#141a33), readable at small size.  Original design. No text, no letters, no writing, no people, no animals, no logo."
+    },
+    {
+      "name": "shot",
+      "file": "assets/img/shot.png",
+      "size": [
+        46,
+        22
+      ],
+      "plain": true,
+      "prompt": "A long narrow paper charm lying exactly horizontal, cream paper with a red frame line and one abstract red ink swirl in the middle, the right end slightly bent as if flying to the right, thin warm gold edge light. Original 2D mobile game sprite, soft cel shading with painted detail, thick dark navy outline (#141a33), readable at small size.  Original design. No text, no letters, no writing, no people, no animals, no logo."
+    },
+    {
+      "name": "bullet",
+      "file": "assets/img/bullet.png",
+      "size": [
+        30,
+        30
+      ],
+      "plain": true,
+      "prompt": "A small round cursed flame ball, hot pink core, violet flame licking around it evenly on all sides. Original 2D mobile game sprite, soft cel shading with painted detail, thick dark navy outline (#141a33), readable at small size.  Original design. No text, no letters, no writing, no people, no animals, no logo."
+    },
+    {
+      "name": "gem",
+      "file": "assets/img/gem.png",
+      "size": [
+        26,
+        28
+      ],
+      "plain": true,
+      "prompt": "One comma-shaped jade bead with a hole in its round head, bright sea-green (#6fe0c8), glassy with a white highlight. Original 2D mobile game sprite, soft cel shading with painted detail, thick dark navy outline (#141a33), readable at small size.  Original design. No text, no letters, no writing, no people, no animals, no logo."
+    },
+    {
+      "name": "gem-big",
+      "file": "assets/img/gem-big.png",
+      "size": [
+        40,
+        42
+      ],
+      "plain": true,
+      "prompt": "One comma-shaped amber gold bead with a hole in its round head, bright gold (#f3c04b), glassy with a white highlight, a thin red cord through the hole. Original 2D mobile game sprite, soft cel shading with painted detail, thick dark navy outline (#141a33), readable at small size.  Original design. No text, no letters, no writing, no people, no animals, no logo."
+    },
+    {
+      "name": "w-enso",
+      "file": "assets/img/w-enso.png",
+      "size": [
+        256,
+        256
+      ],
+      "plain": true,
+      "prompt": "Pure white on a transparent background. One circle painted with a single dry brush stroke, thick at the start and thin with visible bristle streaks at the end, open centre. Original design. No text, no letters, no writing, no people, no animals, no logo.",
+      "white": true,
+      "density": 1
+    },
+    {
+      "name": "w-sigil",
+      "file": "assets/img/w-sigil.png",
+      "size": [
+        256,
+        256
+      ],
+      "plain": true,
+      "prompt": "Pure white on a transparent background. A round magic circle: two thin concentric rings, a twisted straw rope between them, eight small zigzag paper strips hanging evenly around the outside, open centre, perfectly regular. Original design. No text, no letters, no writing, no people, no animals, no logo.",
+      "white": true,
+      "density": 1
+    },
+    {
+      "name": "w-bolt",
+      "file": "assets/img/w-bolt.png",
+      "size": [
+        130,
+        520
+      ],
+      "plain": true,
+      "prompt": "Pure white on a transparent background. One tall lightning bolt from the top edge to the bottom edge, sharp bright core, a few thin side branches, soft glow close to the core. Original design. No text, no letters, no writing, no people, no animals, no logo.",
+      "white": true,
+      "density": 1
+    },
+    {
+      "name": "w-blot",
+      "file": "assets/img/w-blot.png",
+      "size": [
+        128,
+        128
+      ],
+      "plain": true,
+      "prompt": "Pure white on a transparent background. One round ink splash with uneven edge, a few drops flying off around it, solid in the middle. Original design. No text, no letters, no writing, no people, no animals, no logo.",
+      "white": true,
+      "density": 1
+    },
+    {
+      "name": "w-smoke",
+      "file": "assets/img/w-smoke.png",
+      "size": [
+        128,
+        128
+      ],
+      "plain": true,
+      "prompt": "Pure white on a transparent background. One curling wisp of ink dissolving in water, soft and feathery, round overall shape. Original design. No text, no letters, no writing, no people, no animals, no logo.",
+      "white": true,
+      "density": 1
+    },
+    {
+      "name": "w-stroke",
+      "file": "assets/img/w-stroke.png",
+      "size": [
+        512,
+        96
+      ],
+      "plain": true,
+      "prompt": "Pure white on a transparent background. One long horizontal ink brush stroke, solid in the middle, with dry bristle streaks at the left and right end. Original design. No text, no letters, no writing, no people, no animals, no logo.",
+      "white": true,
+      "density": 1
+    },
+    {
+      "name": "w-petal",
+      "file": "assets/img/w-petal.png",
+      "size": [
+        64,
+        64
+      ],
+      "plain": true,
+      "prompt": "Pure white on a transparent background. One single cherry blossom petal with a small notch at its tip, faint grey shading at its base. Original design. No text, no letters, no writing, no people, no animals, no logo.",
+      "white": true,
+      "density": 1
+    },
+    {
+      "name": "w-scrap",
+      "file": "assets/img/w-scrap.png",
+      "size": [
+        64,
+        64
+      ],
+      "plain": true,
+      "prompt": "Pure white on a transparent background. One small torn scrap of paper with ragged edges, faint grey fold in the middle. Original design. No text, no letters, no writing, no people, no animals, no logo.",
+      "white": true,
+      "density": 1
+    },
+    {
       "name": "cover",
       "file": "cover.png",
       "size": [

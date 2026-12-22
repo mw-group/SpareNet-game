@@ -6,6 +6,11 @@
 //   node games/subgame/art-tool/draw.mjs --game hyakki --only lantern,boss [--redo]
 //   node games/subgame/art-tool/draw.mjs --list                   what exists and what is missing, free
 //   node games/subgame/art-tool/draw.mjs --game hyakki --refit    finished files again from the originals, free
+//   ... --wait   when another run is going, wait for its end instead of stopping
+//
+// Besides plain pictures and sheets a list may ask for: "skin": [left, top, right, bottom] (button, panel or bar
+// whose edges stay and whose middle is stretched), "white": true (particle or mark, tinted by the game) and
+// "wrap": true with "transparent": false (ground that repeats in both directions).
 //
 // Uses the ChatGPT login of Codex only. API keys are never read and never passed on. Originals and
 // logs stay in art-tool/build (ignored by git); finished files go into the game's own folder.
@@ -32,7 +37,7 @@ const stop = (text) => { console.error('\n停止：' + text); process.exit(1); }
 
 let opt;
 try {
-  opt = parseArgs({ options: { game: { type: 'string' }, only: { type: 'string' }, limit: { type: 'string' }, all: { type: 'boolean' }, redo: { type: 'boolean' }, refit: { type: 'boolean' }, list: { type: 'boolean' } } }).values;
+  opt = parseArgs({ options: { game: { type: 'string' }, only: { type: 'string' }, limit: { type: 'string' }, all: { type: 'boolean' }, redo: { type: 'boolean' }, refit: { type: 'boolean' }, wait: { type: 'boolean' }, list: { type: 'boolean' } } }).values;
 } catch (e) { stop('参数不对：' + e.message); }
 
 const games = readdirSync(join(here, 'manifests')).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5));
@@ -127,7 +132,10 @@ const REF = {
 function brief(it, refs) {
   const [w, h] = it.size, ratio = w / h, shape = ratio > 1.15 ? 'landscape' : ratio < 0.87 ? 'portrait' : 'square';
   const lines = [it.text, ''];
-  if (it.sheet) {
+  if (it.white) lines.push(`Layout: ${shape} canvas, the shape centred with a small empty space on all sides, proportions about ${w}:${h} wide to high. Pure white and light grey only: brightness is used as opacity, so soft parts are darker grey. No colour, no outline, no frame.`);
+  else if (it.skin) lines.push(`Layout: one single flat plate for a game interface, seen exactly from the front, ${w}:${h} wide to high, filling the canvas from edge to edge with only a thin empty margin. Left and right half mirror each other, all four corners alike. Ornament only at the corners and along the thin rim; the whole middle is calm, even material without any mark, because it will be stretched and text will be printed on it. No text, no letters, no icon, no symbol, no shadow outside the plate.`);
+  else if (it.wrap) lines.push('Layout: square canvas filled completely, seen exactly from above, lit evenly, an all-over texture for tiling: no centre, no border, no single striking object, no light or dark corner, details of similar size everywhere.');
+  else if (it.sheet) {
     const { cols, rows, cell } = it.sheet;
     lines.push(`Layout: one sprite sheet with exactly ${cols} columns and ${rows} row${rows > 1 ? 's' : ''}, ${cols * rows} frames, every cell the same size, each cell ${cell[0]}:${cell[1]} wide to high. One pose in the middle of each cell with wide empty space around it; nothing touches or crosses into a neighbouring cell. Same character, same size, same colours and same direction in every frame, feet at the same height within a row. No grid lines, no frame numbers.`);
   } else if (it.tile) lines.push(`Layout: one very wide low horizontal strip, about ${ratio.toFixed(1)}:1, reaching from the left edge to the right edge of a landscape canvas, straight bottom, transparent above. The left and right ends match in height and colour.`);
@@ -274,12 +282,23 @@ if (!list.length) { console.log('没有要画的图。'); process.exit(0); }
 mkdirSync(buildDir, { recursive: true });
 const lock = join(buildDir, 'running.pid');
 if (existsSync(lock)) {
-  const pid = Number(readFileSync(lock, 'utf8'));
-  let alive = false;
-  try { process.kill(pid, 0); alive = pid > 0; } catch { /* that run is gone */ }
-  if (alive) stop('另一个窗口正在画图，等它结束再运行。');
+  // First line: the process. Second line: what it draws, for whoever has to wait.
+  for (let told = false; ; ) {
+    let text = '';
+    try { text = readFileSync(lock, 'utf8'); } catch { break; }
+    const pid = parseInt(text, 10);
+    let alive = false;
+    try { process.kill(pid, 0); alive = pid > 0; } catch (e) { alive = e.code === 'EPERM'; }
+    if (!alive) { rmSync(lock, { force: true }); break; }
+    const who = text.split('\n')[1] || '（没有写是哪个游戏）';
+    if (!opt.wait) stop(`已经有一次画图在进行：${who}，进程 ${pid}。\n这次什么都没有画，也没有花额度。等它结束再运行，或者加上 --wait 排队。不要删 running.pid，也不要结束那个进程。`);
+    if (!told) console.log(`排队：等这一次画完：${who}，进程 ${pid}`);
+    told = true;
+    await new Promise((r) => setTimeout(r, Number(process.env.ART_WAIT_MS) || 15_000));
+  }
 }
-writeFileSync(lock, String(process.pid));
+// 'wx' fails when another run was faster by a moment.
+try { writeFileSync(lock, `${process.pid}\n${opt.game ?? TRIAL.game}，${list.length} 张，${new Date().toLocaleTimeString('sv')} 开始\n`, { flag: 'wx' }); } catch { stop('另一次画图刚好先开始了。这次什么都没有画，请再运行一次。'); }
 process.on('exit', () => rmSync(lock, { force: true }));
 for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { running?.kill('SIGTERM'); console.error('\n已中断。画好的图都保留，再运行同一条命令会接着画。'); process.exit(130); });
 

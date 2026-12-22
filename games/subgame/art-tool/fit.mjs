@@ -62,6 +62,8 @@ function fitAt(img, plain, twin, k) {
   const item = { ...plain, size: times(plain.size ?? [0, 0], k), margin: Math.round(MARGIN * k) };
   if (plain.sheet) item.sheet = { ...plain.sheet, cell: times(plain.sheet.cell, k), baseline: Math.round((plain.sheet.baseline ?? 4) * k) };
   const [W, H] = item.size;
+  if (item.white) return fitWhite(img, item);
+  if (item.wrap) return fitWrap(img, W, H);
   if (item.transparent) checkCutOut(img, item);
   else {
     let holes = 0;
@@ -75,6 +77,7 @@ function fitAt(img, plain, twin, k) {
   const own = bounds(img);
   if (!own) throw new Reject('图是空的');
   if (item.tile) return fitTile(img, own, item);
+  if (item.skin) return fitSkin(img, own, item, k);
   if (item.core) return fitGlow(img, item);
   if (item.hub) return fitHub(img, own, item);
   const notes = [];
@@ -140,6 +143,76 @@ function thinOut(img, share) {
   return [`透明度由程序压到最多 ${Math.round(share * 100)}%`];
 }
 
+/**
+ * A skin for buttons, panels and bars. The game keeps the four corners and stretches what lies between them;
+ * `item.skin` is how wide the kept edges are: [left, top, right, bottom], in the pixels it is shown at.
+ * The left half is mirrored to the right, so all corners match, unless `item.uneven` is set.
+ */
+function fitSkin(img, box, item, k) {
+  const [W, H] = item.size, [left, top, right, bottom] = item.skin.map((n) => Math.round(n * k));
+  if (left + right >= W || top + bottom >= H) throw new Reject('清单写错：保留的边比整张图还宽');
+  // The original is scaled evenly until its height fits. Left and right edge keep that shape, only the middle takes up the difference in width.
+  const scale = H / box.h, a = left / scale, b = right / scale, inner = W - left - right;
+  if (box.w - a - b < box.w * 0.08) throw new Reject(`长宽比不对：原图 ${(box.w / box.h).toFixed(2)}，清单要 ${(W / H).toFixed(2)}`);
+  const out = blank(W, H), notes = [];
+  paste(out, resample(img, { x: box.x, y: box.y, w: a, h: box.h }, left, H), 0, 0);
+  paste(out, resample(img, { x: box.x + a, y: box.y, w: box.w - a - b, h: box.h }, inner, H), left, 0);
+  paste(out, resample(img, { x: box.x + box.w - b, y: box.y, w: b, h: box.h }, right, H), W - right, 0);
+  if (!item.uneven) for (let y = 0; y < H; y++) for (let x = 0; x < W >> 1; x++) { const a = (y * W + x) * 4; out.data.set(out.data.subarray(a, a + 4), (y * W + W - 1 - x) * 4); }
+  // Anything with a shape of its own between the corners would be pulled long.
+  const rough = (from, to, at) => { let sum = 0, n = 0; for (let i = from + 1; i < to; i++) for (let c = 0; c < 4; c++) { sum += Math.abs(out.data[at(i) + c] - out.data[at(i - 1) + c]); n++; } return n ? sum / n : 0; };
+  let across = 0, down = 0;
+  for (let y = 0; y < H; y++) across = Math.max(across, rough(left, W - right, (x) => (y * W + x) * 4));
+  for (let x = 0; x < W; x++) down = Math.max(down, rough(top, H - bottom, (y) => (y * W + x) * 4));
+  if (across > 6) notes.push('中间横向有花纹，拉宽后会变形，要看一眼');
+  if (down > 6) notes.push('中间竖向有花纹，拉高后会变形，要看一眼');
+  if (img.data[((box.y + (box.h >> 1)) * img.w + box.x + (box.w >> 1)) * 4 + 3] < 200 && !item.hollow) throw new Reject('中间是空的，做不了底板');
+  return { img: out, notes: [`四边保留 ${item.skin.join('、')}`, ...notes], scale };
+}
+
+/** A particle or a mark that the game tints: brightness becomes opacity and every pixel turns white. A black background is as good as none. */
+function fitWhite(img, item) {
+  const [W, H] = item.size, data = new Uint8Array(img.data);
+  for (let i = 0; i < data.length; i += 4) {
+    const light = Math.max(data[i], data[i + 1], data[i + 2]) * (data[i + 3] / 255);
+    data[i] = data[i + 1] = data[i + 2] = 255;
+    data[i + 3] = Math.max(0, Math.min(255, Math.round((light - 14) * 1.08)));
+  }
+  const pic = { ...img, data }, box = bounds(pic);
+  if (!box) throw new Reject('图是空的');
+  if (box.w > img.w * 0.995 && box.h > img.h * 0.995) throw new Reject('整张都是亮的，没有分出图案');
+  const scale = Math.min((W - item.margin * 2) / box.w, (H - item.margin * 2) / box.h), w = Math.max(1, Math.round(box.w * scale)), h = Math.max(1, Math.round(box.h * scale)), out = blank(W, H);
+  paste(out, resample(pic, box, w, h), Math.round((W - w) / 2), Math.round((H - h) / 2));
+  for (let i = 0; i < out.data.length; i += 4) out.data[i] = out.data[i + 1] = out.data[i + 2] = 255;
+  return { img: out, notes: ['白色，颜色由游戏上'], scale };
+}
+
+/** Ground that repeats in both directions: large light and dark areas are evened out, then opposite edges are blended. */
+function fitWrap(img, W, H) {
+  const over = Math.round(Math.min(W, H) * 0.14), scale = Math.max((W + over) / img.w, (H + over) / img.h), w = (W + over) / scale, h = (H + over) / scale;
+  const big = resample(img, { x: (img.w - w) / 2, y: (img.h - h) / 2, w, h }, W + over, H + over, true), bw = big.w, bh = big.h;
+  const N = 6, mean = [0, 0, 0], grid = Array.from({ length: N * N }, () => [0, 0, 0, 0]);
+  for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) { const g = grid[Math.floor((y * N) / bh) * N + Math.floor((x * N) / bw)], a = (y * bw + x) * 4; for (let c = 0; c < 3; c++) { g[c] += big.data[a + c]; mean[c] += big.data[a + c]; } g[3]++; }
+  for (let c = 0; c < 3; c++) mean[c] /= bw * bh;
+  const at = (x, y, c) => { const g = grid[Math.max(0, Math.min(N - 1, y)) * N + Math.max(0, Math.min(N - 1, x))]; return g[c] / g[3]; };
+  const flat = new Float32Array(bw * bh * 3);
+  for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) {
+    const gx = ((x + 0.5) * N) / bw - 0.5, gy = ((y + 0.5) * N) / bh - 0.5, ix = Math.floor(gx), iy = Math.floor(gy), fx = gx - ix, fy = gy - iy;
+    for (let c = 0; c < 3; c++) { const low = (at(ix, iy, c) * (1 - fx) + at(ix + 1, iy, c) * fx) * (1 - fy) + (at(ix, iy + 1, c) * (1 - fx) + at(ix + 1, iy + 1, c) * fx) * fy; flat[(y * bw + x) * 3 + c] = big.data[(y * bw + x) * 4 + c] - (low - mean[c]) * 0.85; }
+  }
+  const out = blank(W, H), ease = (v) => v * v * (3 - 2 * v);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const tx = x < over ? ease(x / over) : 1, ty = y < over ? ease(y / over) : 1, o = (y * W + x) * 4;
+    for (let c = 0; c < 3; c++) {
+      const p = (px, py) => flat[(py * bw + px) * 3 + c];
+      const row = (py) => p(x, py) * tx + (tx < 1 ? p(x + W, py) * (1 - tx) : 0);
+      out.data[o + c] = Math.max(0, Math.min(255, Math.round(row(y) * ty + (ty < 1 ? row(y + H) * (1 - ty) : 0))));
+    }
+    out.data[o + 3] = 255;
+  }
+  return { img: out, notes: ['上下左右都能接上，接缝是程序混合的，要看一眼'], scale };
+}
+
 /** A strip that repeats sideways: the part past the right end is blended into the left end. */
 function fitTile(img, box, item) {
   const [W, H] = item.size, over = Math.round(W * 0.08), scale = (W + over) / box.w, h = Math.max(1, Math.round(box.h * scale));
@@ -171,6 +244,63 @@ function groups(counts, n) {
   return runs.length === n ? runs : null;
 }
 
+/** Every pose is painted anew, so standing on its lowest pixel makes the head jump. This moves the frames of one
+ * movement until head and trunk cover those of the first, then all together until the lowest foot is on the floor.
+ * Returns how much smaller they must be to fit into their cells, 1 when they do. */
+function steady(set, [from, to], cw, floor, margin) {
+  const group = set.slice(from, to + 1), first = group[0], deep = Math.round(first.pic.h * 0.5), at = (p, x, y, c) => (x < 0 || y < 0 || x >= p.w || y >= p.h ? 0 : (p.data[(y * p.w + x) * 4 + c] * (c < 3 ? p.data[(y * p.w + x) * 4 + 3] : 255)) / 255);
+  for (const f of group.slice(1)) {
+    const off = (dx, dy) => {
+      let sum = 0;
+      for (let y = 0; y < deep; y += 2) for (let x = 0; x < first.pic.w; x += 2) for (let c = 0; c < 4; c++) sum += Math.abs(at(first.pic, x, y, c) - at(f.pic, x - dx, y - dy, c));
+      return sum;
+    };
+    // The search starts where both heads have the same top, and gets finer.
+    const wide = Math.ceil(first.pic.w * 0.3);
+    let best = [Infinity, 0, 0];
+    for (const [step, reach] of [[4, wide], [1, 4]]) {
+      const [, cx, cy] = best;
+      for (let dy = cy - (step > 1 ? 12 : reach); dy <= cy + (step > 1 ? 12 : reach); dy += step) for (let dx = cx - reach; dx <= cx + reach; dx += step) { const e = off(dx, dy); if (e < best[0]) best = [e, dx, dy]; }
+    }
+    f.x = first.x + best[1]; f.y = first.y + best[2];
+  }
+  const left = Math.min(...group.map((f) => f.x)), right = Math.max(...group.map((f) => f.x + f.pic.w)), top = Math.min(...group.map((f) => f.y)), low = Math.max(...group.map((f) => f.y + f.pic.h));
+  const sx = Math.round((cw - left - right) / 2), sy = floor - low;
+  for (const f of group) { f.x += sx; f.y += sy; }
+  return Math.min(1, (cw - margin * 2) / (right - left), (floor - margin) / (low - top));
+}
+
+/** Gives every frame of a movement the upper body of its first frame, down to `share` of the height; only the legs still differ. */
+function oneTrunk(set, [from, to], share) {
+  const first = set[from], cut = Math.round(first.pic.h * share), soft = Math.max(2, Math.round(first.pic.h * 0.04));
+  for (const f of set.slice(from + 1, to + 1)) {
+    const x0 = Math.min(first.x, f.x), y0 = Math.min(first.y, f.y), w = Math.max(first.x + first.pic.w, f.x + f.pic.w) - x0, h = Math.max(first.y + first.pic.h, f.y + f.pic.h) - y0, made = blank(w, h);
+    const at = (q, x, y) => { x -= q.x; y -= q.y; return x < 0 || y < 0 || x >= q.pic.w || y >= q.pic.h ? [0, 0, 0, 0] : q.pic.data.subarray((y * q.pic.w + x) * 4, (y * q.pic.w + x) * 4 + 4); };
+    for (let y = 0; y < h; y++) {
+      const t = Math.min(1, Math.max(0, (y0 + y - first.y - cut) / soft + 0.5)); // 0 trunk of the first, 1 own legs
+      for (let x = 0; x < w; x++) {
+        const a = at(first, x0 + x, y0 + y), b = at(f, x0 + x, y0 + y), pa = a[3] * (1 - t), pb = b[3] * t, sum = pa + pb, o = (y * w + x) * 4;
+        for (let c = 0; c < 3; c++) made.data[o + c] = sum ? Math.round((a[c] * pa + b[c] * pb) / sum) : 0;
+        made.data[o + 3] = Math.round(sum);
+      }
+    }
+    const box = bounds(made);
+    f.pic = blank(box.w, box.h); f.x = x0 + box.x; f.y = y0 + box.y;
+    for (let y = 0; y < box.h; y++) { const from = ((box.y + y) * w + box.x) * 4; f.pic.data.set(made.data.subarray(from, from + box.w * 4), y * box.w * 4); }
+  }
+}
+
+/** How far the top of the head moves from each frame to the next, the last one back to the first. */
+function headWay(set, [from, to]) {
+  const tops = set.slice(from, to + 1).map((f) => {
+    // The middle of the highest part, a tenth of the height.
+    let sum = 0, n = 0;
+    for (let y = 0; y < f.pic.h * 0.1; y++) for (let x = 0; x < f.pic.w; x++) if (f.pic.data[(y * f.pic.w + x) * 4 + 3] > 128) { sum += x; n++; }
+    return [f.x + sum / Math.max(1, n), f.y];
+  });
+  return tops.map((p, i) => { const q = tops[(i + 1) % tops.length]; return Math.hypot(q[0] - p[0], q[1] - p[1]); });
+}
+
 function fitSheet(img, item) {
   const { cols, rows, cell: [cw, ch], baseline, align = 'feet' } = item.sheet;
   const occupied = (length, other, at) => { const list = new Uint32Array(length); for (let i = 0; i < length; i++) for (let k = other[0]; k <= other[1]; k++) if (img.data[at(i, k) * 4 + 3] > SEEN) list[i]++; return list; };
@@ -189,12 +319,30 @@ function fitSheet(img, item) {
 
   // One scale for all frames, so the character never changes size.
   const tall = Math.max(...frames.map((f) => (align === 'line' ? f.line[1] - f.line[0] + 1 : f.box.h))), broad = Math.max(...frames.map((f) => f.box.w));
-  const scale = Math.min((cw - item.margin * 2) / broad, (ch - baseline - item.margin) / tall);
+  let scale = Math.min((cw - item.margin * 2) / broad, (ch - baseline - item.margin) / tall);
   const out = blank(cw * cols, ch * rows), notes = [], small = [];
-  frames.forEach(({ box, line }, i) => {
-    const w = Math.max(1, Math.round(box.w * scale)), h = Math.max(1, Math.round(box.h * scale)), pic = resample(img, box, w, h);
+  const place = () => frames.map(({ box, line }) => {
+    const w = Math.max(1, Math.round(box.w * scale)), h = Math.max(1, Math.round(box.h * scale));
     const floor = ch - baseline - (align === 'line' ? Math.round((line[1] + 1 - box.y - box.h) * scale) : 0);
-    paste(out, pic, (i % cols) * cw + Math.round((cw - w) / 2), Math.floor(i / cols) * ch + floor - h);
+    return { pic: resample(img, box, w, h), x: Math.round((cw - w) / 2), y: floor - h };
+  });
+  const ranges = item.sheet.steady ?? [], before = ranges.map((r) => headWay(place(), r));
+  const lineUp = (set) => Math.min(1, ...ranges.map((r) => steady(set, r, cw, ch - baseline, item.margin)));
+  let set = place();
+  const fits = lineUp(set);
+  // Lined up they may need more room. Everything shrinks alike, so the character keeps one size.
+  if (fits < 1) { scale *= fits; set = place(); lineUp(set); }
+  ranges.forEach((range, n) => {
+    if (item.sheet.trunk) oneTrunk(set, range, item.sheet.trunk);
+    const after = headWay(set, range), k = item.density ?? 1, text = (way) => way.map((v) => (v / k).toFixed(1)).join('、');
+    notes.push(`第 ${range[0] + 1} 到 ${range[1] + 1} 格按头和身体对齐。头顶每格移动（显示像素）：原来 ${text(before[n])}；现在 ${text(after)}`);
+    if (Math.max(...after) > 1.5 * k) notes.push('头还在跳，这几格不适合连着播放，要看一眼');
+    const up = set.slice(range[0], range[1] + 1).map((f, i) => [range[0] + i + 1, (ch - baseline - f.y - f.pic.h) / k]).filter(([, v]) => v > 3);
+    if (up.length) notes.push('脚离地：' + up.map(([n, v]) => `第 ${n} 格 ${v.toFixed(0)}`).join('、') + '（显示像素），离地多的格不要用在走路里');
+  });
+  frames.forEach((_, i) => {
+    const { pic, x, y } = set[i], { w, h } = pic;
+    paste(out, pic, (i % cols) * cw + x, Math.floor(i / cols) * ch + y);
     const mini = resample(pic, { x: 0, y: 0, w, h }, 16, 16);
     for (let k = 0; k < small.length; k++) {
       let diff = 0;

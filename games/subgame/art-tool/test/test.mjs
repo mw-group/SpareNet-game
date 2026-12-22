@@ -66,6 +66,44 @@ test('a flower that turns has the middle of its petals in the middle, whatever t
   assert.throws(() => fit(img, item), Reject);
 });
 
+test('walking frames are lined up by head and trunk, and can share one upper body', () => {
+  // Four painted poses: the same head, but legs of different length, so the lowest pixel says nothing about the head.
+  const img = blank(800, 260), legs = [70, 50, 62, 44], put = (x0, y0, w, h, c) => { for (let y = y0; y < y0 + h; y++) for (let x = x0; x < x0 + w; x++) img.data.set([...c, 255], (y * 800 + x) * 4); };
+  legs.forEach((long, i) => { const x = i * 200 + 70 + i * 3; put(x, 30, 60, 50, [240, 200, 60]); put(x + 10, 80, 40, 60, [40, 90, 220]); put(x + 10 + i * 6, 140, 14, long, [120, 70, 40]); });
+  const base = { transparent: true, density: 2, size: [288, 96] }, sheet = { cols: 4, rows: 1, cell: [72, 96], baseline: 4 };
+  const tops = (made) => [0, 1, 2, 3].map((i) => bounds(made, { x: i * 144, y: 0, w: 144, h: 192 }).y), spread = (l) => Math.max(...l) - Math.min(...l);
+  assert.ok(spread(tops(fit(img, { ...base, sheet }).img)) > 10);
+  for (const more of [{}, { trunk: 0.6 }]) {
+    const { img: made, notes } = fit(img, { ...base, sheet: { ...sheet, steady: [[0, 3]], ...more } });
+    assert.ok(spread(tops(made)) <= 1, tops(made).join());
+    assert.equal(bounds(made).y + bounds(made).h, 192 - 8);
+    assert.match(notes.join('\n'), /头顶每格移动（显示像素）：原来 .*现在 0\.\d、0\.\d、0\.\d、0\.\d/);
+  }
+});
+
+test('skins keep their corners, particles become white, ground repeats without a seam', () => {
+  // A plate with a 20 pixel rim, drawn at another proportion than the list asks for.
+  const plate = blank(800, 400);
+  for (let y = 50; y < 350; y++) for (let x = 40; x < 760; x++) plate.data.set(x < 60 || x >= 740 || y < 70 || y >= 330 ? [220, 180, 60, 255] : [150, 40, 30, 255], (y * 800 + x) * 4);
+  const skin = { transparent: true, size: [360, 60], skin: [20, 20, 20, 20] }, made = fit(plate, skin).img, gold = (x, y) => made.data[(y * 360 + x) * 4 + 1] > 110;
+  assert.deepEqual([made.w, made.h], [360, 60]);
+  assert.ok(gold(1, 30) && gold(358, 30) && gold(180, 1) && gold(180, 58) && !gold(7, 30) && !gold(352, 30) && !gold(180, 30));
+  assert.throws(() => fit(plate, { ...skin, skin: [200, 10, 200, 10] }), Reject);
+
+  const glow = blank(300, 300);
+  for (let y = 0; y < 300; y++) for (let x = 0; x < 300; x++) { const v = Math.max(0, 255 - Math.hypot(x - 150, y - 150) * 2.4); glow.data.set([v, v * 0.9, v, 255], (y * 300 + x) * 4); }
+  const white = fit(glow, { transparent: true, white: true, size: [64, 64] }).img;
+  for (let i = 0; i < white.data.length; i += 4) assert.equal(white.data[i + 1], 255);
+  assert.ok(white.data[3] < 8 && white.data[(32 * 64 + 32) * 4 + 3] > 240);
+
+  const earth = blank(600, 600);
+  for (let y = 0; y < 600; y++) for (let x = 0; x < 600; x++) { const v = 60 + x * 0.12 + y * 0.06 + ((x * 7 + y * 13) % 11); earth.data.set([v, v, v + 20, 255], (y * 600 + x) * 4); }
+  const tile = fit(earth, { transparent: false, wrap: true, size: [256, 256] }).img, px = (x, y) => tile.data[(y * 256 + x) * 4];
+  let seam = 0, inside = 0;
+  for (let i = 0; i < 256; i++) { seam += Math.abs(px(255, i) - px(0, i)) + Math.abs(px(i, 255) - px(i, 0)); inside += Math.abs(px(128, i) - px(129, i)) + Math.abs(px(i, 128) - px(i, 129)); }
+  assert.ok(seam < inside * 1.6 + 256, `${seam} ${inside}`);
+});
+
 test('the lists are complete and every reference is drawn earlier', () => {
   for (const game of lists) {
     const items = read(game), names = items.map((i) => i.name);
@@ -169,6 +207,16 @@ test('a run that hangs is ended', opts, async (t) => {
   assert.match(a.text, /没有画完/);
 });
 
+test('a run that waits its turn starts when the other one has ended', opts, async (t) => {
+  const s = scratch(t), other = spawn(process.execPath, ['-e', 'setTimeout(() => {}, 1500)']);
+  mkdirSync(join(s.dir, 'build'));
+  writeFileSync(join(s.dir, 'build/running.pid'), `${other.pid}\nrust-garden，24 张，07:00:00 开始\n`);
+  const a = await s.run(['--game', 'hyakki', '--only', 'boss', '--wait'], { ART_WAIT_MS: '200' });
+  assert.equal(a.code, 0, a.text);
+  assert.match(a.text, /排队：等这一次画完：rust-garden，24 张/);
+  assert.equal(s.calls().length, 1);
+});
+
 test('files made by hand, a second window and wrong options are left alone', opts, async (t) => {
   const s = scratch(t), hero = join(s.dir, 'games/hyakki/assets/img/hero.png');
   mkdirSync(dirname(hero), { recursive: true });
@@ -176,7 +224,7 @@ test('files made by hand, a second window and wrong options are left alone', opt
   assert.match((await s.run([])).text, /尺寸不对。没有动它/);
   mkdirSync(join(s.dir, 'build'));
   writeFileSync(join(s.dir, 'build/running.pid'), String(process.pid));
-  assert.match((await s.run(['--game', 'hyakki', '--only', 'boss'])).text, /另一个窗口/);
+  assert.match((await s.run(['--game', 'hyakki', '--only', 'boss'])).text, /已经有一次画图在进行/);
   for (const bad of [['--all'], ['--game', 'nope'], ['--game', 'hyakki'], ['--game', 'hyakki', '--limit', '0'], ['--game', 'hyakki', '--all', '--redo'], ['--what'], ['--game', 'hyakki', '--only', 'typo']]) assert.equal((await s.run(bad)).code, 1, bad.join(' '));
   assert.equal(s.calls().length, 0);
 });
