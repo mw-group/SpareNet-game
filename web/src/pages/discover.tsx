@@ -154,11 +154,9 @@ export function HomeShelves() {
       </Shelf>
       {by.quick.length >= 3 && <Shelf title={t('A quick round', 'さくっと一回', '来一局快的')} sub={t('One round takes three minutes or less', '1 回 3 分以内', '一局不超过 3 分钟')} to="/browse?len=short"><Tiles games={by.quick.slice(0, 8)} fact={(g) => <><Clock size={12} />{minutes(g, t)}</>} /></Shelf>}
       {by.upright.length >= 3 && <Shelf title={t('One hand, upright', '片手でたて持ち', '竖屏单手玩')} sub={t('Made for a phone held upright', 'スマホをたてに持って遊ぶゲーム', '适合竖着拿手机玩')} to="/browse?o=portrait"><Posters games={by.upright.slice(0, 12)} /></Shelf>}
-      {by.genres.slice(0, 4).map((x, i) => (
+      {by.genres.slice(0, 4).map((x) => (
         <Shelf key={x.c} title={categoryName(x.c, t)} to={'/browse?c=' + x.c}>
-          {i % 2 === 0
-            ? <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">{x.games.slice(0, 6).map((g) => <GameCard key={g.id} game={g} />)}</div>
-            : <WideStrip games={x.games.slice(0, 8)} />}
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">{x.games.slice(0, 6).map((g) => <GameCard key={g.id} game={g} />)}</div>
         </Shelf>
       ))}
     </>
