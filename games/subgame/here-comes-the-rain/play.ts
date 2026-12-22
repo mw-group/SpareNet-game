@@ -7,7 +7,7 @@ import { CELL, COLS, DRY, Game, ROWS, TOOLS, cellOf, cellX, cellY, starsFor, typ
 import { TEXT, langOf, type Words } from './text';
 
 const BAR = -H / 2 + 38;
-const STEP = 1 / 60;
+const STEP = 1 / 60; // longest step of the rules, seconds
 
 export interface Stars { stars: number[]; dry: number[] }
 export const loadStars = (ctx: Ctx): Stars => ctx.save.get<Stars>('roofs', { stars: [], dry: [] });
@@ -42,7 +42,6 @@ export class Play {
   private holding = false;
   private wasDown = false;
   private time = 0;
-  private left = 0;
   private speed = 1;
   private shake = 0;
   private quiet: Record<string, number> = {};
@@ -278,8 +277,9 @@ export class Play {
     if (this.menu) { this.menu.update(dt); const p = this.ctx.input.pointer; if (p.pressed) this.menu.press(p.x, p.y); else this.menu.keys(); this.wasDown = p.down; return; }
     this.hud.update(dt); this.popup?.update(dt);
     if (!this.game.over) { this.keys(); if (this.menu) return; this.touch(); }
-    this.left = Math.min(0.2, this.left + dt * this.speed);
-    while (this.left >= STEP) { this.left -= STEP; this.game.step(STEP); this.onEvents(); if (this.game.over) break; }
+    // As many steps as the frame needs, all alike and none left over: a rest carried to the next frame shows as a jerk.
+    const time = Math.min(0.2, dt * this.speed), steps = Math.max(1, Math.ceil(time / STEP - 0.1));
+    for (let k = 0; k < steps && !this.game.over; k++) { this.game.step(time / steps); this.onEvents(); }
     this.draw(dt);
     if (this.game.over && (this.ending += dt) > 1.1) this.finish();
   }
@@ -321,7 +321,7 @@ export class Play {
     for (const v of this.gates) v.update(dt, this.time);
     this.clouds.forEach((c, i) => c.set(c.x, c.y, 1 + 0.03 * Math.sin(this.time * 2 + i)));
     this.shake = Math.max(0, this.shake - dt);
-    this.house.set(this.house.x, this.house.y, 1, Math.sin(this.time * 50) * this.shake * 14);
+    this.house.set(this.house.x, this.house.y, 1, Math.sin(this.time * 22) * this.shake * 8);
     this.rain.update(dt, g.water.length ? Math.min(1, 0.4 + g.water.length / 24) : 0.15);
     this.sparks.update(dt);
     this.refresh();
