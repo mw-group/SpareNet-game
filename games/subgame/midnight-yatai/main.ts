@@ -587,7 +587,7 @@ const DISHES: Line[] = [
 
 /** Every picture with its size on screen, as listed in art.md. The files are up to three times larger. */
 const PICTURES: Record<string, [width: number, height: number]> = {
-  pot: [86, 86], ember: [92, 92], ice1: [88, 88], ice2: [90, 90], crate1: [88, 88], crate2: [90, 90], 'stick-row': [124, 124], 'stick-col': [124, 124],
+  pot: [86, 86], ember: [92, 92], ice1: [88, 88], ice2: [90, 90], crate1: [88, 88], crate2: [90, 90], 'stick-row': [108, 34], 'stick-col': [34, 108],
   'bg-street': [760, 1400], 'stall-back': [760, 320], 'title-stall': [700, 600], awning: [780, 130], counter: [780, 64],
   frame: [240, 240], cell: [92, 92], pick: [104, 104], lantern: [120, 150], 'lantern-off': [120, 150], order: [352, 226], 'dish-plate': [92, 92],
   panel: [360, 360], sign: [460, 112], 'btn-red': [270, 92], 'btn-gold': [270, 92], 'btn-indigo': [270, 92], 'btn-green': [270, 92], 'btn-pause': [76, 76],
