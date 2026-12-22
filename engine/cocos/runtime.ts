@@ -20,6 +20,8 @@ export interface ModuleInstance {
   api: unknown;
   /** Runs after the game's own updates and before the core moves actors. */
   update?(dt: number): void;
+  /** Runs every frame with real time, also while the game is paused or its clock stands still. */
+  frame?(rawDt: number): void;
 }
 export type ModuleFactory = (rt: Runtime, opts: unknown) => ModuleInstance;
 
@@ -951,6 +953,7 @@ export class Runtime {
 
       this.checkHits();
     }
+    if (!this.modal) for (const m of this.modules) m.frame?.(rawDt);
     if (this.actors.some((a) => !a.alive)) this.actors = this.actors.filter((a) => a.alive);
 
     if (this.orderDirty) {

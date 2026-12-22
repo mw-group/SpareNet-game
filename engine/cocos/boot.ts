@@ -10,6 +10,7 @@ import './cards';
 import './story';
 import './defense';
 import './fx';
+import './skin';
 import './extras';
 
 _decorator.ccclass('MwRuntimeDriver')(RuntimeDriver);
