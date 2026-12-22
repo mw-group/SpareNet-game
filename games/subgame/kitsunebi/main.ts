@@ -354,7 +354,7 @@ function floorNear(blocks: Block[], x: number): number {
 // its file in assets/; the others keep their shapes. art.md lists size and content of each file.
 
 const READY: string[] = ['fox', 'umbrella', 'moth', 'stall_red', 'stall_orange', 'stall_green', 'stall_blue', 'lamp_off', 'lamp_on', 'torii_lantern_on', 'mask', 'lift', 'sky',
-  'moon', 'hills', 'town', 'torii', 'pine', 'bamboo', 'drum', 'spikes', 'firefly', 'lantern_a', 'lantern_b', 'light'];
+  'moon', 'hills', 'town', 'torii', 'pine', 'bamboo', 'drum', 'spikes', 'firefly', 'lantern_a', 'lantern_b', 'light', 'ground_tiles'];
 
 /** Display size of every picture. The files may be larger, for sharp screens. */
 const SIZE: Record<string, [number, number]> = {
@@ -363,14 +363,14 @@ const SIZE: Record<string, [number, number]> = {
   torii: [250, 205], torii_lantern_on: [54, 64], mask: [48, 48], firefly: [40, 40],
   pine: [130, 180], bamboo: [110, 290], lantern_a: [28, 34], lantern_b: [28, 34],
   sky: [1400, 900], moon: [240, 240], hills: [1890, 320], town: [2160, 360],
-  fox: [128, 96], umbrella: [72, 80], moth: [72, 56], light: [128, 128],
+  fox: [128, 96], umbrella: [72, 80], moth: [72, 56], light: [128, 128], ground_tiles: [48, 152],
 };
 
 /** Sheet files are drawn this many times larger than they show. */
 const SHEET_SCALE = 2;
 
 const IMAGES: Record<string, string> = Object.fromEntries(
-  Object.keys(SIZE).filter((n) => READY.includes(n) && !['fox', 'umbrella', 'moth'].includes(n)).map((n) => [n, n + '.png']),
+  Object.keys(SIZE).filter((n) => READY.includes(n) && !['fox', 'umbrella', 'moth', 'ground_tiles'].includes(n)).map((n) => [n, n + '.png']),
 );
 
 const cell = (name: string): { frameWidth: number; frameHeight: number } => ({ frameWidth: SIZE[name][0] * SHEET_SCALE, frameHeight: SIZE[name][1] * SHEET_SCALE });
@@ -393,6 +393,11 @@ const ALL_SHEETS: Record<string, SheetDef> = {
     file: 'moth.png', ...cell('moth'),
     anims: { fly: { frames: [0, 1, 2, 1], fps: 11 }, flat: { frames: [3], fps: 1 } },
   },
+  // 16 columns of ground in three rows: middle, left end, right end. cut-ground.py makes them from ground.png.
+  ground_tiles: {
+    file: 'ground_tiles.png', ...cell('ground_tiles'),
+    anims: Object.fromEntries(Array.from({ length: 48 }, (_, i) => ['g' + i, { frames: [i], fps: 1 }])),
+  },
 };
 const SHEETS: Record<string, SheetDef> = Object.fromEntries(Object.entries(ALL_SHEETS).filter(([n]) => READY.includes(n)));
 
@@ -408,6 +413,25 @@ function picture(ctx: Ctx, name: string, x: number, y: number, layer: number, ta
 /** A picture standing on y (its bottom edge). */
 function stand(ctx: Ctx, name: string, x: number, y: number, layer: number): Actor {
   return picture(ctx, name, x, y + SIZE[name][1] / 2, layer);
+}
+
+/** The surface lies this far under the upper edge of a ground tile. */
+const TILE_ABOVE = 20;
+/** The flat colour in which the ground tiles end. */
+const SOIL = '#221536';
+
+/** One column of ground, 48 wide, with its surface at `top`. `end`: 1 the left end of a piece, 2 the right end. */
+function groundTile(ctx: Ctx, x: number, top: number, column: number, end = 0): Actor {
+  const a = picture(ctx, 'ground_tiles', x, top + TILE_ABOVE - SIZE.ground_tiles[1] / 2, 1);
+  animate(a, 'g' + (end * 16 + (((column % 16) + 16) % 16)));
+  return a;
+}
+
+/** Ground across the whole screen, for the title and the result. */
+function groundFloor(ctx: Ctx, top: number): void {
+  const n = Math.ceil(FULL_W / 2 / T);
+  for (let i = -n; i <= n; i++) groundTile(ctx, i * T, top, i);
+  put(ctx, 0, top - 330, 0.9, rect(FULL_W, 420, SOIL));
 }
 
 /** Start an animation unless it is already running. */
@@ -839,8 +863,7 @@ function enterTitle(ctx: Ctx, raw?: unknown): void {
   warmSounds(ctx);
   ctx.audio.music('festival', { volume: 0.35 });
 
-  put(ctx, 0, -337, 0, rect(FULL_W, 240, PAL.ground));
-  put(ctx, 0, -219, 1, rect(FULL_W, 10, PAL.groundTop));
+  groundFloor(ctx, -214);
   const size = lang === 'en' ? 68 : 80;
   const shadow = label(ctx, 4, 191, TEXT.title[lang], size, PAL.red, 59);
   const title = label(ctx, 0, 196, TEXT.title[lang], size, PAL.text);
@@ -918,8 +941,7 @@ function enterResult(ctx: Ctx, raw?: unknown): void {
   if (r.won) ctx.audio.music('festival', { volume: 0.3 });
 
   const cx = 30;
-  put(ctx, 0, -337, 0, rect(FULL_W, 240, PAL.ground));
-  put(ctx, 0, -219, 1, rect(FULL_W, 10, r.won ? PAL.groundTop : PAL.groundLip));
+  groundFloor(ctx, -214);
   put(ctx, cx, 120, 49, rect(600, 236, PAL.panel, 24));
   const head = label(ctx, cx, 204, r.won ? TEXT.cleared[lang] : TEXT.failed[lang], 40, r.won ? PAL.lantern : PAL.dim);
   head.scaleX = head.scaleY = 0.4;
@@ -1052,19 +1074,22 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   // ── Ground ──
   // The outer blocks go on past the level's ends, for wide screens.
   const ends = [map.blocks[0], map.blocks[map.blocks.length - 1]];
-  ends[0].x -= 300;
-  for (const b of ends) b.w += 300;
+  ends[0].x -= 6 * T;
+  for (const b of ends) b.w += 6 * T;
   const tops: Top[] = [];
-  for (const b of map.blocks) {
-    const depth = b.top + 420, cx = b.x + b.w / 2;
-    const a = still(cx, b.top - depth / 2, 0, rect(b.w, depth, PAL.ground));
+  for (const [i, b] of map.blocks.entries()) {
+    const deep = SIZE.ground_tiles[1] - TILE_ABOVE, depth = b.top + 420, cx = b.x + b.w / 2;
+    const a = ctx.world.spawn({ x: cx, y: b.top - depth / 2, hit: { kind: 'rect', width: b.w, height: depth } });
     pf.wall(a);
     tops.push({ l: b.x, r: b.x + b.w, y: b.top, solid: true, a });
-    still(cx, b.top - 70 - depth / 2, 0.1, rect(b.w - 24, depth, PAL.groundDeep, 14));
-    still(cx, b.top - 8, 1, rect(b.w, 16, PAL.groundLip));
-    still(cx, b.top - 3, 1.1, rect(b.w + 6, 8, PAL.groundTop, 4));
-    for (let x = b.x + 20; x < b.x + b.w - 20; x += ctx.random.range(60, 150)) {
-      still(x, b.top + 4, 1.05, rect(4, 12, PAL.groundTop, 2), ctx.random.range(-25, 25));
+    still(cx, b.top - deep + 3 - 260, 0.9, rect(b.w, 520, SOIL));
+    // An end is rounded where nothing at least as high stands next to it.
+    const before = map.blocks[i - 1], after = map.blocks[i + 1];
+    const open = [!(before && before.x + before.w >= b.x - 1 && before.top >= b.top), !(after && after.x <= b.x + b.w + 1 && after.top >= b.top)];
+    const n = Math.round(b.w / T), first = Math.round(b.x / T);
+    for (let c = 0; c < n; c++) {
+      const x = b.x + (c + 0.5) * T;
+      keep(groundTile(ctx, x, b.top, first + c, c === 0 && open[0] ? 1 : c === n - 1 && open[1] ? 2 : 0), x, T / 2);
     }
   }
   // Invisible walls at both ends of the level.
