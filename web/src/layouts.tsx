@@ -162,7 +162,6 @@ export function PlayerShell({ children }: { children: ReactNode }) {
           <div className="ml-auto flex items-center gap-1 lg:ml-0">
             <Tools />
             {/* Phones have Create in the bottom tabs, so the top bar keeps its room for the account button. */}
-            <span className="ml-1 hidden md:block"><Button kind="primary" onClick={() => navigate('/studio')}><Sparkles size={17} />{t('Create', 'つくる', '创作')}</Button></span>
           </div>
         </div>
       </header>
