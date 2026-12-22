@@ -478,24 +478,29 @@ interface Bit { a: Actor; size: number; vx: number; vy: number; g: number; life:
 const cut = (image: string, ...edge: [number, number, number, number]): Face => ({ image, scale: 1 / 3, inset: edge.map((v) => v * 3) as [number, number, number, number] });
 
 /** Black, red and indigo lacquer with gold: each piece is a picture once it is in READY, a drawn face before. */
+const LACQUER_FACES: Record<string, Face> = {
+  panel: IMAGES.ui_panel ? cut('ui_panel', 54, 34, 54, 34)
+    : { color: '#2a2358', color2: '#161033', radius: 18, border: { color: '#e8bf6a', width: 3 }, gloss: 0.06, shadow: { color: '#00000080', dy: 8, blur: 18 } },
+  main: IMAGES.ui_btn_main ? cut('ui_btn_main', 30, 24, 30, 24)
+    : { color: '#e8505a', color2: '#b3222f', radius: 15, edge: 6, edgeColor: '#6d1020', gloss: 0.3, border: { color: '#ffd98a', width: 2 }, shadow: { color: '#00000070', dy: 5, blur: 10 } },
+  side: IMAGES.ui_btn_side ? cut('ui_btn_side', 30, 24, 30, 24)
+    : { color: '#4a4594', color2: '#2c2860', radius: 15, edge: 6, edgeColor: '#171338', gloss: 0.25, border: { color: '#c9a25a', width: 2 }, shadow: { color: '#00000070', dy: 5, blur: 10 } },
+  plate: IMAGES.ui_plate ? cut('ui_plate', 24, 20, 24, 20)
+    : { color: '#2b2440', color2: '#120d22', radius: 21, gloss: 0.2, border: { color: '#c9a25a', width: 2 }, shadow: { color: '#00000060', dy: 3, blur: 6 } },
+  round: { color: '#2b2440', color2: '#120d22', radius: 27, gloss: 0.25, border: { color: '#e8bf6a', width: 2 }, shadow: { color: '#00000060', dy: 3, blur: 6 } },
+  sign: IMAGES.sign ? cut('sign', 26, 18, 26, 18)
+    : { color: '#6b4630', color2: '#4a2e22', radius: 10, edge: 4, edgeColor: '#2a1812', border: { color: '#c9a25a', width: 2 }, shadow: { color: '#00000060', dy: 4, blur: 8 } },
+  groove: { color: '#0c0818', color2: '#1d1636', radius: 9, border: { color: '#c9a25a', width: 2 } },
+  fill: { color: '#ffe29a', color2: '#f08a2c', radius: 6, gloss: 0.4 },
+  fillLow: { color: '#ff8f8a', color2: '#c81f35', radius: 6, gloss: 0.4 },
+  choice: { color: '#ffd98a30', color2: '#ffb84d30', radius: 20, border: { color: '#ffe6a8', width: 3 }, shadow: { color: '#ffb84d90', dy: 0, blur: 14 } },
+};
+/** The same faces for the engine's own windows (pause). */
 const LACQUER: SkinStyle = {
-  panels: {
-    panel: IMAGES.ui_panel ? cut('ui_panel', 54, 34, 54, 34)
-      : { color: '#2a2358', color2: '#161033', radius: 18, border: { color: '#e8bf6a', width: 3 }, gloss: 0.06, shadow: { color: '#00000080', dy: 8, blur: 18 } },
-    main: IMAGES.ui_btn_main ? cut('ui_btn_main', 30, 24, 30, 24)
-      : { color: '#e8505a', color2: '#b3222f', radius: 15, edge: 6, edgeColor: '#6d1020', gloss: 0.3, border: { color: '#ffd98a', width: 2 }, shadow: { color: '#00000070', dy: 5, blur: 10 } },
-    side: IMAGES.ui_btn_side ? cut('ui_btn_side', 30, 24, 30, 24)
-      : { color: '#4a4594', color2: '#2c2860', radius: 15, edge: 6, edgeColor: '#171338', gloss: 0.25, border: { color: '#c9a25a', width: 2 }, shadow: { color: '#00000070', dy: 5, blur: 10 } },
-    plate: IMAGES.ui_plate ? cut('ui_plate', 24, 20, 24, 20)
-      : { color: '#2b2440', color2: '#120d22', radius: 21, gloss: 0.2, border: { color: '#c9a25a', width: 2 }, shadow: { color: '#00000060', dy: 3, blur: 6 } },
-    round: { color: '#2b2440', color2: '#120d22', radius: 27, gloss: 0.25, border: { color: '#e8bf6a', width: 2 }, shadow: { color: '#00000060', dy: 3, blur: 6 } },
-    sign: IMAGES.sign ? cut('sign', 26, 18, 26, 18)
-      : { color: '#6b4630', color2: '#4a2e22', radius: 10, edge: 4, edgeColor: '#2a1812', border: { color: '#c9a25a', width: 2 }, shadow: { color: '#00000060', dy: 4, blur: 8 } },
-    groove: { color: '#0c0818', color2: '#1d1636', radius: 9, border: { color: '#c9a25a', width: 2 } },
-    fill: { color: '#ffe29a', color2: '#f08a2c', radius: 6, gloss: 0.4 },
-    fillLow: { color: '#ff8f8a', color2: '#c81f35', radius: 6, gloss: 0.4 },
-    choice: { color: '#ffd98a30', color2: '#ffb84d30', radius: 20, border: { color: '#ffe6a8', width: 3 }, shadow: { color: '#ffb84d90', dy: 0, blur: 14 } },
-  },
+  panels: LACQUER_FACES, panel: LACQUER_FACES.panel,
+  button: { ...LACQUER_FACES.side, text: { size: 25, color: '#fffdf2', ...inked(25) } },
+  buttons: { primary: { ...LACQUER_FACES.main } },
+  dialog: { title: { size: 38, color: '#fffdf2', ...inked(38) }, text: { size: 20, color: '#c9bfe6', ...inked(20) } },
 };
 
 /** One piece of the lacquer set at a place. */
