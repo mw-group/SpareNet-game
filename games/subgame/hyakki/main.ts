@@ -556,7 +556,7 @@ class Run {
         this.hint(this.t.bossWarn, 3);
         this.ctx.platform.event('boss_start');
         sfx(this.ctx, 'boss', 1);
-        this.ctx.camera.shake(8, 0.6);
+        this.ctx.camera.shake(4, 0.4);
         this.addFoe('boss', this.x, this.y + 720);
         this.bossBar.visible = true;
         this.bossBar.set(1);
@@ -687,7 +687,7 @@ class Run {
     } else if (f.step === 1) {
       this.charge.alpha = 0.5 + 0.5 * Math.sin(this.time * 22);
       f.punch = 0.5;
-      if (f.act <= 0) { f.step = 2; f.act = 0.75; this.charge.visible = false; this.charge.x = HIDDEN; this.ctx.camera.shake(6, 0.4); }
+      if (f.act <= 0) { f.step = 2; f.act = 0.75; this.charge.visible = false; this.charge.x = HIDDEN; this.ctx.camera.shake(3, 0.3); }
     } else if (f.step === 2) {
       f.vx = Math.cos(this.bossAim) * 760; f.vy = Math.sin(this.bossAim) * 760;
       if (f.act <= 0) { f.step = 0; f.act = angry ? 1.6 : 2.4; }
@@ -708,7 +708,7 @@ class Run {
     this.safe = 0.7;
     this.vx += ux * 260; this.vy += uy * 260;
     this.burst(this.x, this.y, PAL.hp, 6, 220);
-    this.ctx.camera.shake(9, 0.22);
+    this.ctx.camera.shake(4, 0.18);
     this.freeze = 0.05;
     sfx(this.ctx, 'hurt', 0.9);
     if (this.hp <= 0) this.fall();
@@ -807,7 +807,6 @@ class Run {
     const { x, y } = f;
     b.life = 0.2; b.a.visible = true; b.a.x = x; b.a.y = y + 300; b.a.alpha = 1; b.a.scaleX = 1.4;
     this.burst(x, y, PAL.bolt, 7, 280);
-    this.ctx.camera.shake(3, 0.1);
     sfx(this.ctx, 'thunder', 0.5, 0.1);
     for (const g of this.live) if (g.on && Math.hypot(g.x - x, g.y - y) < 62 + g.r) this.strike(g, (24 + this.up.thunder * 9) * this.power, 60);
   }
@@ -832,7 +831,7 @@ class Run {
       this.finish(true);
       return;
     }
-    if (f.elite) { this.freeze = 0.08; this.ctx.camera.shake(8, 0.25); this.addGem('gemBig', f.x, f.y, this.need); this.addGem('peach', f.x + 34, f.y, 0); }
+    if (f.elite) { this.freeze = 0.08; this.ctx.camera.shake(3, 0.2); this.addGem('gemBig', f.x, f.y, this.need); this.addGem('peach', f.x + 34, f.y, 0); }
     else {
       this.addGem('gem', f.x, f.y, KINDS[f.kind].soul);
       if (this.ctx.random.chance(0.008)) this.addGem('peach', f.x + 20, f.y, 0);
@@ -948,9 +947,9 @@ class Run {
     this.ground.x = cam.x; this.ground.y = cam.y;
     placeDecor(this.decor, cam.x, cam.y);
 
-    const moving = Math.min(1, Math.hypot(this.vx, this.vy) / 120), hop = Math.abs(Math.sin(this.walk));
-    if (this.mode === 'play') this.hero.put(this.x, this.y + hop * 6 * moving, this.flip, 1 + (1 - hop) * 0.05 * moving, 1 - (1 - hop) * 0.07 * moving + Math.sin(this.time * 3) * 0.02, -this.vx * 0.025);
-    this.hero.alpha(this.safe > 0 && Math.floor(this.time * 16) % 2 ? 0.35 : 1);
+    const moving = Math.min(1, Math.hypot(this.vx, this.vy) / 120), hop = Math.sin(this.walk) ** 2; // one soft low wave a step, no kink
+    if (this.mode === 'play') this.hero.put(this.x, this.y + hop * 2.5 * moving, this.flip, 1, 1 + Math.sin(this.time * 2.6) * 0.01 * (1 - moving), -this.vx * 0.02);
+    this.hero.alpha(this.safe > 0 ? 0.7 + 0.25 * Math.sin(this.time * 20) : 1);
     const v = clamp(this.hp / this.maxHp, 0, 1);
     this.hpBack.x = this.x; this.hpBack.y = this.hpFill.y = this.y - 38;
     this.hpFill.scaleX = Math.max(0.001, v); this.hpFill.x = this.x - 25 * (1 - v);
@@ -964,7 +963,7 @@ class Run {
 
     for (const f of this.live) {
       if (!f.on) continue;
-      const bob = f.kind === 'umbrella' ? (f.step ? 0.14 : -0.1) : Math.sin(f.age * (f.kind === 'boss' ? 2 : 7)) * 0.05;
+      const bob = f.kind === 'umbrella' ? (f.step ? 0.14 : -0.1) : Math.sin(f.age * (f.kind === 'boss' ? 2 : 4)) * 0.03;
       const p = 1 + f.punch * (f.kind === 'boss' ? 0.04 : 0.2);
       const lift = f.kind === 'umbrella' && f.step ? Math.sin((1 - f.act / 0.42) * Math.PI) * 20 : 0;
       const turn = f.kind === 'crow' ? (Math.atan2(f.vy, f.vx) * 180) / Math.PI - (f.flip < 0 ? 180 : 0) : 0;
@@ -1079,7 +1078,7 @@ class Run {
     this.hpBack.visible = this.hpFill.visible = false;
     this.freeze = 0.12;
     this.burst(this.x, this.y, PAL.paper, 14, 420);
-    this.ctx.camera.shake(16, 0.5);
+    this.ctx.camera.shake(6, 0.4);
     sfx(this.ctx, 'over', 0.9);
     this.ctx.time.after(1.2, () => {
       if (!this.revived && this.ctx.platform.ads.rewardReady) this.openRevive();
@@ -1115,7 +1114,7 @@ class Run {
     this.bossBar.visible = false; this.showBanner(false); this.charge.visible = false;
     this.pad = null; this.padRing.visible = this.padKnob.visible = false;
     sfx(this.ctx, 'dawn', 0.9);
-    this.ctx.camera.shake(10, 0.5);
+    this.ctx.camera.shake(5, 0.4);
     // Daylight washes over the field and the remaining yokai fade.
     for (const f of this.live) if (f.on) f.fig.alpha(0.35);
     const cam = this.ctx.camera;
@@ -1165,8 +1164,8 @@ class Backdrop {
     this.walkers.forEach((w, i) => {
       w.x += dt * 32;
       if (w.x > 370) w.x -= 750;
-      const hop = Math.abs(Math.sin(this.time * 3.2 + i));
-      w.fig.put(w.x, w.y + hop * 12, 1, w.s * (1.04 - hop * 0.05), w.s * (0.96 + hop * 0.05));
+      const hop = Math.sin(this.time * 2.4 + i) ** 2;
+      w.fig.put(w.x, w.y + hop * 7, 1, w.s, w.s);
     });
   }
 }
