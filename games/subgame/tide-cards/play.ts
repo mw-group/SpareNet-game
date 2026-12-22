@@ -81,7 +81,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
   const stockText = s.text(STOCK.x, STOCK.y - 124, '', 32, '#ffffff', L.tray + 1);
   const pail = new Group(ctx, look('bucket'), PAIL.x, PAIL.y + 6, L.tray + 1);
   const pailText = s.text(PAIL.x, PAIL.y - 90, '', 30, '#ffffff', L.tray + 1);
-  s.each(() => { pail.scale = state.buckets && state.water ? 1.5 + 0.05 * Math.sin(ctx.time.now * 5) : 1.4; pail.refresh(); });
+  s.each(() => { pail.scale = state.buckets && state.water ? 1.5 + 0.02 * Math.sin(ctx.time.now * 2) : 1.4; pail.refresh(); });
   ctx.world.spawn({ x: STOCK.x, y: STOCK.y, tags: ['button', 'stock'] });
   ctx.world.spawn({ x: PAIL.x, y: PAIL.y, tags: ['button', 'pail'] });
   s.button(0, -520, 250, 72, '', PLUM, L.tray + 1, 'undo', () => undo());

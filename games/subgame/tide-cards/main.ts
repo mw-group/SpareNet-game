@@ -41,7 +41,7 @@ function titleScene(ctx: Ctx): void {
   sea(s, L.water, -720, edge);
   s.each(() => cards.forEach((c) => c.mark(false, edge() > c.y - 80)));
   const crab = new Group(ctx, look('crab'), 0, 316, L.card);
-  s.each(() => { const t = ctx.time.now; crab.at(230 * Math.sin(t * 0.4), 300 + 4 * Math.abs(Math.sin(t * 6))); });
+  s.each(() => { const t = ctx.time.now; crab.at(230 * Math.sin(t * 0.4), 300 + 2 * Math.sin(t * 2)); });
   new Group(ctx, look('starfish'), -300, 330, L.floor);
 
   const size = s.lang === 'en' ? 92 : s.lang === 'ja' ? 74 : 124;
