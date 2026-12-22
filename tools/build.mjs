@@ -31,12 +31,14 @@ const outArg = opt('out'), workArg = opt('work'), assetsArg = opt('assets');
 const gameFile = args[0] && resolve(args[0]);
 if (!gameFile || !existsSync(gameFile)) fail('usage: node tools/build.mjs <game.ts> [--out <dir>] [--work <dir>] [--assets <dir>]');
 
-const name = basename(gameFile).replace(/\.ts$/, '');
+// games/<name>/main.ts is named after its folder; examples/<name>.ts after the file.
+const isMain = basename(gameFile) === 'main.ts';
+const name = isMain ? basename(dirname(resolve(gameFile))) : basename(gameFile).replace(/\.ts$/, '');
 const out = resolve(outArg ?? join(root, 'dist', name));
 const work = resolve(workArg ?? join(root, '.work', name));
 const cliDir = resolve(process.env.COCOS_CLI ?? join(root, '.tools', 'cocos-cli'));
 const cli = join(cliDir, 'dist', 'entry', 'cli.js');
-if (!existsSync(cli)) fail(`Cocos CLI not found at ${cli}. Set COCOS_CLI to the cocos-cli folder.`);
+if (!existsSync(cli)) fail(`Cocos CLI not found at ${cli}. Run "node tools/setup-cocos.mjs" first, or set COCOS_CLI to a cocos-cli folder.`);
 
 // On Linux the Cocos shader compiler needs a display; use a virtual one when none exists.
 const needXvfb = process.platform === 'linux' && !process.env.DISPLAY;
@@ -79,7 +81,7 @@ if (foreign.length) fail(`a game may import only from engine/api, but imports: $
 writeFileSync(join(assets, 'game', 'main.ts'), source);
 
 // Asset files (images, sounds) go where the engine loads them from.
-const gameAssets = assetsArg ? resolve(assetsArg) : join(dirname(gameFile), name + '.assets');
+const gameAssets = assetsArg ? resolve(assetsArg) : join(dirname(gameFile), isMain ? 'assets' : name + '.assets');
 if (existsSync(gameAssets)) cpSync(gameAssets, join(assets, 'resources'), { recursive: true });
 
 // 3. Build and collect.

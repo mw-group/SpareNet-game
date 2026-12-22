@@ -29,6 +29,26 @@ node tools/generate.mjs "一句话描述游戏" --name 名字
 - 生成后自动检查：只能 import 引擎接口、不能用浏览器全局对象、TypeScript 类型检查。不通过会把错误发回给模型改，最多改两轮。
 - 现在不生成图片和声音，游戏用形状和文字来画。
 
+## 在本机装构建工具（只需一次）
+
+```
+node tools/setup-cocos.mjs
+```
+
+- 从 GitHub 下载固定版本的 Cocos 命令行工具、Cocos 4 引擎和网页模块，安装它们的 npm 包并编译。
+- 全部装在本目录的 `.tools/` 里（不进 git），约 2.2 GB。Linux 上实测 4 分 37 秒。
+- 需要 Node.js 22 以上、git、npm。中途失败可以重新运行，已完成的步骤会跳过。
+- 卸载：删掉 `.tools` 文件夹。
+
+装好后构建和试玩：
+
+```
+node tools/build.mjs games/名字/main.ts
+node tools/play.mjs 名字
+```
+
+`play` 只在本机 127.0.0.1 上开一个网页服务，浏览器打开它打印的地址即可，按 Ctrl+C 停止。
+
 ## 怎么构建一个游戏
 
 ```
