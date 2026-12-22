@@ -154,3 +154,29 @@ create table if not exists jobs (
   created_at text not null,
   updated_at text not null
 );
+
+-- Request counters for rate limits: one row per caller, kind of request and time window.
+create table if not exists rate (
+  key  text not null,
+  slot integer not null,
+  n    integer not null,
+  primary key (key, slot)
+);
+
+-- What staff and the system did, kept for looking back.
+create table if not exists audit (
+  id      integer primary key autoincrement,
+  at      text not null,
+  user_id text,
+  action  text not null,
+  target  text,
+  detail  text
+);
+
+-- Settings the company can change without a release. A missing row means the default in app.ts.
+create table if not exists settings (
+  key        text primary key,
+  value      text not null,
+  updated_by text,
+  updated_at text not null
+);

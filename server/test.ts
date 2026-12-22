@@ -210,3 +210,56 @@ test('account system sign-in: good token, bad token, suspended profile', async (
   const { call: call2 } = await world({ devLogin: false, verifyAccount: supabaseAccounts('https://x.test', 'k', fake(true)) });
   assert.equal((await call2('POST', '/api/auth/session', { token: 'good' })).status, 401);
 });
+
+test('rate limits: per caller, per window, and only when the caller is known', async () => {
+  let at = Date.parse('2026-12-01T00:00:10Z');
+  const { call, login } = await world({ now: () => new Date(at), verifyAccount: async () => null });
+  const from = (ip: string) => ({ 'cf-connecting-ip': ip });
+  for (let i = 0; i < 10; i++) assert.equal((await call('POST', '/api/auth/session', { token: 'x' }, undefined, from('1.1.1.1'))).status, 401);
+  assert.equal((await call('POST', '/api/auth/session', { token: 'x' }, undefined, from('1.1.1.1'))).status, 429);
+  // Another address is not affected, and the next minute starts clean.
+  assert.equal((await call('POST', '/api/auth/session', { token: 'x' }, undefined, from('2.2.2.2'))).status, 401);
+  at += 60_000;
+  assert.equal((await call('POST', '/api/auth/session', { token: 'x' }, undefined, from('1.1.1.1'))).status, 401);
+  // Signed-in callers are counted by account: 120 writes a minute.
+  const c = await login('player@dev.local');
+  for (let i = 0; i < 120; i++) assert.equal((await call('POST', '/api/games/meteor/play', {}, c)).status, 200);
+  assert.equal((await call('POST', '/api/games/meteor/play', {}, c)).status, 429);
+  assert.equal((await call('GET', '/api/games', undefined, c)).status, 200);
+});
+
+test('settings: defaults, validation, saving, and the invite credit follows', async () => {
+  const { call, login } = await world();
+  const admin = await login('admin@dev.local');
+  assert.equal((await call('GET', '/api/admin/settings', undefined, await login('player@dev.local'))).status, 403);
+  const first = (await call('GET', '/api/admin/settings', undefined, admin)).body.settings;
+  assert.equal(first.find((s: any) => s.key === 'invite_credit_usd').value, '50');
+  assert.equal((await call('POST', '/api/admin/settings', { values: { nope: '1' } }, admin)).status, 400);
+  assert.equal((await call('POST', '/api/admin/settings', { values: { model_code: 'claude-opus-5-6', markup_percent: 'lots' } }, admin)).status, 400);
+  // The bad form above saved nothing.
+  assert.equal((await call('GET', '/api/admin/settings', undefined, admin)).body.settings.find((s: any) => s.key === 'model_code').value, 'claude-opus-5-5');
+  assert.equal((await call('POST', '/api/admin/settings', { values: { model_code: 'claude-opus-5-6', invite_credit_usd: '20' } }, admin)).status, 200);
+  const now = (await call('GET', '/api/admin/settings', undefined, admin)).body.settings;
+  assert.equal(now.find((s: any) => s.key === 'model_code').value, 'claude-opus-5-6');
+  const code = (await call('POST', '/api/admin/invites', {}, admin)).body.code;
+  const r = await call('POST', '/api/invites/redeem', { code }, await login('player@dev.local'));
+  assert.equal(r.body.creditMicro, 20_000_000);
+});
+
+test('log and usage: staff actions are kept, spending is summed', async () => {
+  const { db, call, login } = await world();
+  const admin = await login('admin@dev.local');
+  await call('POST', '/api/admin/games/meteor/status', { status: 'unlisted' }, admin);
+  await call('POST', '/api/admin/creators/dev-nova/suspend', { on: true }, admin);
+  await call('POST', '/api/admin/settings', { values: { markup_percent: '20' } }, admin);
+  const log = (await call('GET', '/api/admin/log', undefined, admin)).body.log;
+  assert.deepEqual(log.map((l: any) => [l.action, l.target]).slice(0, 3), [['setting', 'markup_percent'], ['suspend', 'dev-nova'], ['unlist', 'meteor']]);
+  assert.equal(log[0].by_email, 'admin@dev.local');
+  const at = new Date().toISOString();
+  await db.run(`insert into credit_ledger(user_id, delta_micro, reason, at) values ('dev-nova', -1500000, 'generate', ?)`, at);
+  await db.run(`insert into credit_ledger(user_id, delta_micro, reason, at) values ('dev-nova', -40000, 'build', ?)`, at);
+  const u = (await call('GET', '/api/admin/usage', undefined, admin)).body;
+  assert.deepEqual(u.spent.map((s: any) => [s.reason, s.micro]), [['generate', 1500000], ['build', 40000]]);
+  assert.equal(u.top[0].micro, 1540000);
+  assert.equal((await call('GET', '/api/admin/usage', undefined, await login('player@dev.local'))).status, 403);
+});

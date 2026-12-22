@@ -13,6 +13,8 @@ export interface Deps {
   devLogin?: boolean;
   /** Two-letter country of the caller, when the platform knows it. */
   country?: (req: Request) => string | null;
+  /** Network address of the caller, for rate limits. Defaults to the header Cloudflare sets. */
+  ip?: (req: Request) => string | null;
   now?: () => Date;
 }
 
@@ -20,6 +22,22 @@ export const INVITE_CREDIT_MICRO = 50_000_000;
 /** Countries where sign-up is closed. Playing stays open everywhere. */
 export const SIGNUP_BLOCKED = new Set(['CN']);
 const SESSION_DAYS = 30;
+
+/** What the company can change without a release. Values are stored as text; these are the defaults. */
+export const SETTINGS: Record<string, { kind: 'text' | 'number'; value: string; min?: number; max?: number }> = {
+  model_plan: { kind: 'text', value: 'claude-opus-5-5' },
+  model_code: { kind: 'text', value: 'claude-opus-5-5' },
+  model_review: { kind: 'text', value: 'claude-opus-5-5' },
+  model_image: { kind: 'text', value: 'gpt-image-2.6' },
+  model_sound: { kind: 'text', value: '' },
+  // Charged to creators on top of what the model or the build costs us, in percent.
+  markup_percent: { kind: 'number', value: '0', min: 0, max: 500 },
+  // One second of the build container, in millionths of a US dollar.
+  build_micro_per_second: { kind: 'number', value: '36', min: 0, max: 100000 },
+  // A single generation stops when it has cost this much, in US dollars.
+  run_limit_usd: { kind: 'number', value: '10', min: 1, max: 1000 },
+  invite_credit_usd: { kind: 'number', value: '50', min: 0, max: 10000 },
+};
 const CATEGORIES = ['action', 'puzzle', 'arcade', 'platformer', 'shooter', 'casual', 'strategy', 'story'];
 
 interface User { id: string; email: string; name: string; role: 'player' | 'creator' | 'admin'; banned_at: string | null }
@@ -114,8 +132,26 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     const country = deps.country?.(req) ?? null;
     need(!country || !SIGNUP_BLOCKED.has(country), 403, 'region', 'Sign-up is not available in your region yet. You can still play every game.');
     await db.run(`insert into users(id, email, name, role, country, created_at) values (?, ?, ?, 'player', ?, ?)`, account.id, account.email, account.name || account.email.split('@')[0], country, now);
+    await record('sign_up', account.id, country ?? '', account.id);
     return (await db.get<User>(`select id, email, name, role, banned_at from users where id = ?`, account.id))!;
   };
+  const ip = deps.ip ? deps.ip(req) : req.headers.get('cf-connecting-ip');
+  /** Allow `max` calls of one kind per caller in each window. Callers we cannot tell apart are not limited. */
+  const limit = async (name: string, max: number, seconds: number, who: string | null = user?.id ?? ip) => {
+    if (!who) return;
+    const slot = Math.floor(Date.parse(now) / (seconds * 1000));
+    const key = `${name}:${who}`;
+    await db.run(`insert into rate(key, slot, n) values (?, ?, 1) on conflict(key, slot) do update set n = n + 1`, key, slot);
+    const n = Number((await db.get(`select n from rate where key = ? and slot = ?`, key, slot))!.n);
+    if (n === 1) await db.run(`delete from rate where key = ? and slot < ?`, key, slot);
+    need(n <= max, 429, 'slow_down', 'Too many requests. Please wait a moment and try again.');
+  };
+  /** Keep a line about something worth looking back at: who did what to which thing. */
+  const record = (action: string, target: string | null, detail = '', by: string | null = user?.id ?? null) =>
+    db.run(`insert into audit(at, user_id, action, target, detail) values (?, ?, ?, ?, ?)`, now, by, action, target, detail.slice(0, 500));
+  const setting = async (key: string) => String((await db.get(`select value from settings where key = ?`, key))?.value ?? SETTINGS[key].value);
+  if (method !== 'GET' && method !== 'HEAD') await limit('write', 120, 60);
+
   const balance = async (userId: string) => Number((await db.get(`select coalesce(sum(delta_micro), 0) as n from credit_ledger where user_id = ?`, userId))!.n);
 
   // ───── account ─────
@@ -127,6 +163,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
   }
   if (is('POST', '/api/auth/session')) {
     need(deps.verifyAccount, 501, 'no_accounts', 'Account sign-in is not set up on this server.');
+    await limit('sign_in', 10, 60, ip);
     const account = await deps.verifyAccount(str((await body(req)).token, 4096));
     need(account, 401, 'bad_token', 'The sign-in has expired. Please sign in again.');
     const u = await enter(account);
@@ -146,6 +183,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
   }
   if (is('POST', '/api/invites/redeem')) {
     const u = signedIn();
+    await limit('invite', 10, 3600);
     const code = str((await body(req)).code, 64);
     const inv = await db.get<Row>(`select * from invites where code = ?`, code);
     need(inv && !inv.used_by, 400, 'bad_invite', 'This invitation code is not valid or was already used.');
@@ -155,6 +193,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     need(won === 1, 400, 'bad_invite', 'This invitation code was already used.');
     if (u.role === 'player') await db.run(`update users set role = 'creator' where id = ?`, u.id);
     await db.run(`insert into credit_ledger(user_id, delta_micro, reason, ref, at) values (?, ?, 'invite', ?, ?)`, u.id, Number(inv.credit_micro), code, now);
+    await record('invite_used', u.id, code);
     return json({ ok: true, creditMicro: await balance(u.id) });
   }
 
@@ -232,6 +271,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
   }
   if (is('POST', '/api/studio/games')) {
     const u = creator();
+    await limit('create', 20, 3600);
     const b = await body(req);
     const idea = str(b.idea, 2000);
     need(idea.length >= 4, 400, 'no_idea', 'Describe the game in a sentence first.');
@@ -342,6 +382,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     const hit = await db.run(`update games set status = ?, review_note = ?, updated_at = ? where id = ? and status = 'review'`, verdict === 'approve' ? 'listed' : 'rejected', note || null, now, m[1]);
     need(hit === 1, 400, 'bad_status', 'This game is not waiting for review.');
     await db.run(`insert into reviews(game_id, verdict, by_kind, by_id, note, at) values (?, ?, 'admin', ?, ?, ?)`, m[1], verdict, a.id, note || null, now);
+    await record('review_' + verdict, m[1], note);
     return json({ ok: true });
   }
   if ((m = match('POST', /^\/api\/admin\/games\/([a-z0-9-]+)\/status$/))) {
@@ -351,6 +392,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     const from = to === 'listed' ? 'unlisted' : 'listed';
     const hit = await db.run(`update games set status = ?, featured = case when ? = 'unlisted' then 0 else featured end, updated_at = ? where id = ? and status = ?`, to, to, now, m[1], from);
     need(hit === 1, 400, 'bad_status', `Only a game that is ${from} can be changed this way.`);
+    await record(to === 'listed' ? 'list' : 'unlist', m[1]);
     return json({ ok: true });
   }
   if ((m = match('POST', /^\/api\/admin\/games\/([a-z0-9-]+)\/featured$/))) {
@@ -363,6 +405,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
       : await db.run(`update games set featured = 0 where id = ? and status = 'listed'`, m[1]);
     need(hit === 1 || on, 400, 'bad_status', 'Only a listed game can be recommended.');
     if (on && hit === 0) need(await db.get(`select 1 as x from games where id = ? and status = 'listed'`, m[1]), 400, 'bad_status', 'Only a listed game can be recommended.');
+    await record(on ? 'feature' : 'unfeature', m[1]);
     return json({ ok: true });
   }
   if (is('POST', '/api/admin/featured')) {
@@ -373,6 +416,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     await db.run(`update games set featured = 0 where featured > 0`);
     let n = 0;
     for (const id of new Set(ids as string[])) n += await db.run(`update games set featured = ? where id = ? and status = 'listed'`, n + 1, id);
+    await record('feature_order', null, [...new Set(ids as string[])].join(' '));
     return json({ ok: true, count: n });
   }
   if ((m = match('POST', /^\/api\/admin\/creators\/([A-Za-z0-9_-]+)\/suspend$/))) {
@@ -383,6 +427,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     const hit = await db.run(`update users set banned_at = ? where id = ? and role != 'admin'`, on ? now : null, m[1]);
     need(hit === 1, 404, 'no_user', 'This creator does not exist.');
     if (on) await db.run(`delete from sessions where user_id = ?`, m[1]);
+    await record(on ? 'suspend' : 'restore', m[1]);
     return json({ ok: true });
   }
   if (is('GET', '/api/admin/creators')) {
@@ -400,8 +445,57 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     const email = str((await body(req)).email, 200).toLowerCase();
     need(!email || /^[^@\s]+@[^@\s]+$/.test(email), 400, 'bad_email', 'That is not an e-mail address.');
     const code = token().slice(0, 16);
-    await db.run(`insert into invites(code, email, credit_micro, created_by, created_at) values (?, ?, ?, ?, ?)`, code, email || null, INVITE_CREDIT_MICRO, a.id, now);
+    const credit = Math.round(Number(await setting('invite_credit_usd')) * 1_000_000);
+    await db.run(`insert into invites(code, email, credit_micro, created_by, created_at) values (?, ?, ?, ?, ?)`, code, email || null, credit, a.id, now);
+    await record('invite_made', email || null, `${credit / 1_000_000} USD`);
     return json({ ok: true, code }, 201);
+  }
+  if (is('GET', '/api/admin/settings')) {
+    admin();
+    const saved = new Map((await db.all(`select key, value from settings`)).map((r) => [String(r.key), String(r.value)]));
+    return json({ settings: Object.entries(SETTINGS).map(([key, d]) => ({ key, kind: d.kind, value: saved.get(key) ?? d.value, standard: d.value, min: d.min ?? null, max: d.max ?? null })) });
+  }
+  if (is('POST', '/api/admin/settings')) {
+    admin();
+    const values = (await body(req)).values;
+    need(values && typeof values === 'object' && !Array.isArray(values), 400, 'bad_settings', 'Send the settings to change.');
+    const changes: [string, string][] = [];
+    for (const [key, raw] of Object.entries(values as Record<string, unknown>)) {
+      const d = SETTINGS[key];
+      need(d, 400, 'bad_settings', `There is no setting called ${key}.`);
+      const value = str(String(raw ?? ''), 100);
+      if (d.kind === 'number') {
+        const n = Number(value);
+        need(value !== '' && Number.isFinite(n) && n >= (d.min ?? -Infinity) && n <= (d.max ?? Infinity), 400, 'bad_settings', `${key} must be a number between ${d.min} and ${d.max}.`);
+      } else {
+        need(/^[A-Za-z0-9._:\/-]*$/.test(value), 400, 'bad_settings', `${key} may only hold letters, digits and . _ : / -`);
+      }
+      changes.push([key, value]);
+    }
+    // Checked as a whole first, so a bad value never leaves half of the form saved.
+    for (const [key, value] of changes) {
+      if (value === await setting(key)) continue;
+      await db.run(`insert into settings(key, value, updated_by, updated_at) values (?, ?, ?, ?) on conflict(key) do update set value = excluded.value, updated_by = excluded.updated_by, updated_at = excluded.updated_at`, key, value, user!.id, now);
+      await record('setting', key, value);
+    }
+    return json({ ok: true });
+  }
+  if (is('GET', '/api/admin/usage')) {
+    admin();
+    const since = new Date(Date.parse(now) - 30 * 86_400_000).toISOString();
+    return json({
+      since,
+      // Credit that left accounts, by what it paid for. Gifts and top-ups are shown apart.
+      spent: await db.all(`select reason, count(*) as n, -sum(delta_micro) as micro from credit_ledger where delta_micro < 0 and at >= ? group by reason order by micro desc`, since),
+      granted: await db.all(`select reason, count(*) as n, sum(delta_micro) as micro from credit_ledger where delta_micro > 0 and at >= ? group by reason order by micro desc`, since),
+      jobs: await db.all(`select kind, status, count(*) as n from jobs where created_at >= ? group by kind, status order by kind, status`, since),
+      top: await db.all(`select u.name, u.email, -sum(c.delta_micro) as micro from credit_ledger c join users u on u.id = c.user_id where c.delta_micro < 0 and c.at >= ? group by c.user_id order by micro desc limit 10`, since),
+    });
+  }
+  if (is('GET', '/api/admin/log')) {
+    admin();
+    const rows = await db.all(`select a.id, a.at, a.action, a.target, a.detail, u.name as by_name, u.email as by_email from audit a left join users u on u.id = a.user_id order by a.id desc limit 500`);
+    return json({ log: rows });
   }
 
   throw new Fail(404, 'not_found', 'Not found.');
