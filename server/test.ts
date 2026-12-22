@@ -24,7 +24,7 @@ async function world(extra: Partial<Deps> = {}) {
 test('seed lists only real games, with no invented numbers', async () => {
   const { call } = await world();
   const r = await call('GET', '/api/games');
-  assert.deepEqual(r.body.games.map((g: any) => g.id).sort(), ['clockwork-chick', 'dew-dye', 'hedgehog-basket', 'here-comes-the-rain', 'hyakki', 'kitsunebi', 'magpie-bridge', 'meteor', 'midnight-yatai', 'mochi-toss', 'paper-boats', 'paper-duel', 'rust-garden', 'six-sided-town', 'snowball-run', 'tide-cards', 'tidelight', 'toybox-golf', 'train-yard']);
+  assert.deepEqual(r.body.games.map((g: any) => g.id).sort(), ['clockwork-chick', 'dew-dye', 'hedgehog-basket', 'here-comes-the-rain', 'hyakki', 'karakuri-clash', 'kitsunebi', 'magpie-bridge', 'meteor', 'midnight-yatai', 'mochi-toss', 'paper-boats', 'paper-duel', 'rust-garden', 'six-sided-town', 'snowball-run', 'tide-cards', 'tidelight', 'toybox-golf', 'train-yard']);
   for (const g of r.body.games) { assert.equal(g.plays, 0); assert.equal(g.likes, 0); }
 });
 
@@ -33,7 +33,7 @@ test('filters: category, search, featured', async () => {
   assert.equal((await call('GET', '/api/games?category=action')).body.games.length, 2);
   assert.equal((await call('GET', '/api/games?q=meteors')).body.games[0].id, 'meteor');
   assert.equal((await call('GET', '/api/games?q=%25')).body.games.length, 0);
-  assert.equal((await call('GET', '/api/games?featured=1')).body.games.length, 19);
+  assert.equal((await call('GET', '/api/games?featured=1')).body.games.length, 20);
   assert.equal((await call('GET', '/api/games/nope')).status, 404);
 });
 
@@ -112,7 +112,7 @@ test('studio: idea to draft, review, listing, recommending, taking down', async 
   // A draft is invisible to everyone but its owner and the company.
   assert.equal((await call('GET', `/api/games/${id}`)).status, 404);
   assert.equal((await call('GET', `/api/games/${id}`, undefined, nova)).status, 200);
-  assert.equal((await call('GET', '/api/games')).body.games.length, 19);
+  assert.equal((await call('GET', '/api/games')).body.games.length, 20);
   // Not built yet, so it cannot be sent to review.
   assert.equal((await call('POST', `/api/studio/games/${id}/submit`, {}, nova)).status, 400);
   await db.run(`update games set playable = 1 where id = ?`, id);
@@ -126,10 +126,10 @@ test('studio: idea to draft, review, listing, recommending, taking down', async 
   assert.equal((await call('GET', `/api/games/${id}`, undefined, nova)).body.game.reviewNote, 'Shows a real brand logo.');
   await call('POST', `/api/studio/games/${id}/submit`, {}, nova);
   assert.equal((await call('POST', `/api/admin/games/${id}/review`, { verdict: 'approve' }, admin)).status, 200);
-  assert.equal((await call('GET', '/api/games')).body.games.length, 20);
+  assert.equal((await call('GET', '/api/games')).body.games.length, 21);
 
   assert.equal((await call('POST', `/api/admin/games/${id}/featured`, { on: true }, admin)).status, 200);
-  assert.equal((await call('GET', '/api/games?featured=1')).body.games.length, 20);
+  assert.equal((await call('GET', '/api/games?featured=1')).body.games.length, 21);
   assert.equal((await call('POST', `/api/admin/games/${id}/status`, { status: 'unlisted' }, admin)).status, 200);
   assert.equal((await call('GET', `/api/games/${id}`)).status, 404);
   assert.equal((await call('POST', `/api/admin/games/${id}/featured`, { on: true }, admin)).status, 400);
@@ -152,7 +152,7 @@ test('studio: idea to draft, review, listing, recommending, taking down', async 
   assert.equal((await call('GET', `/api/studio/games/${id}/versions`, undefined, admin)).status, 404);
 
   const o = (await call('GET', '/api/admin/overview', undefined, admin)).body;
-  assert.deepEqual([o.review, o.listed], [0, 19]);
+  assert.deepEqual([o.review, o.listed], [0, 20]);
   const cr = (await call('GET', '/api/admin/creators', undefined, admin)).body.creators.find((c: any) => c.name === 'nova');
   assert.deepEqual([cr.games, cr.credit_micro], [1, INVITE_CREDIT_MICRO]);
   assert.equal((await call('GET', '/api/studio/credit', undefined, nova)).body.balanceMicro, INVITE_CREDIT_MICRO);
