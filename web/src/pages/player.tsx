@@ -380,6 +380,19 @@ function Player({ game, onScore }: { game: Game; onScore: () => void }) {
     window.addEventListener('keydown', key);
     return () => { document.body.style.overflow = before; window.removeEventListener('keydown', key); };
   }, [full]);
+  // Inside the phone app the shell around the site turns the screen and hides the system bars (see app/lib/bridge.dart).
+  // The phone's back button comes here as an event, so leaving full screen stays this page's own doing.
+  useEffect(() => {
+    const shell = (window as { NendoryShell?: { postMessage(text: string): void } }).NendoryShell;
+    if (!shell) return;
+    shell.postMessage(JSON.stringify({ type: 'screen', full, orientation: game.orientation }));
+    const back = () => setFull(false);
+    window.addEventListener('nendory-back', back);
+    return () => {
+      window.removeEventListener('nendory-back', back);
+      if (full) shell.postMessage(JSON.stringify({ type: 'screen', full: false }));
+    };
+  }, [full, game.orientation]);
 
   return (
     <div ref={box} className={full ? 'fixed inset-0 z-50 flex flex-col bg-black' : 'overflow-hidden rounded-3xl border border-line bg-black'}>
