@@ -135,8 +135,8 @@ const LEVELS: Level[] = [
       [3, 0, 'g0,1.6,3,0.8'],
       [13, 3, 'b4,0,1,1 b7,0,2,2 g7,2.6,2 m11 k7.5,4.2'],
       [8, 5, 'h5,3.4,2 g1,0.6,4 d2'],
-      [5, 0, 'g0,1.6,5,1.2'],
-      [12, 5, 'C2 m6 m9 =4,2.4,4 g4,3,4 l11'],
+      [4, 0, 'g0,1.6,4,1.2'],
+      [12, 5, 'C3 m10 =4,2.4,4 g4,3,4 l11'],
       [4, 3, 'k1.5,0.8'],
       [10, 5, 't4,0,2 g3.4,2.2,3,0.5 m8 d1'],
       [5, 0, 'g0,1.6,5,1.2 k2,4'],
@@ -915,6 +915,15 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     return a;
   };
 
+  /** Hints stand still on the screen, so they can always be read whole; only the nearest one shows. */
+  const signs: { x: number; parts: Actor[]; k: number }[] = [];
+  const showSigns = (dt: number): void => {
+    const near = signs.reduce<(typeof signs)[number] | null>((best, s) => (Math.abs(s.x - body.x) < 270 && (!best || Math.abs(s.x - body.x) < Math.abs(best.x - body.x)) ? s : best), null);
+    for (const s of signs) {
+      s.k = clamp(s.k + (s === near ? dt : -dt) * 4, 0, 1);
+      for (const a of s.parts) { a.visible = s.k > 0; a.alpha = s.k; a.x = ctx.camera.x; a.y = ctx.camera.y + 172 + (1 - s.k) * 14; }
+    }
+  };
   const build: Record<string, (x: number, y: number, k: Thing) => void> = {
     m: (x, y) => { if (!passed(x)) addFoe('mouse', x, y, -62); },
     s: (x, y) => { if (!passed(x)) addFoe('beetle', x, y, -42); },
@@ -1017,10 +1026,9 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     },
     V: (x) => { sweeper.from = x; },
     E: (x) => { sweeper.to = x; },
-    h: (x, y, k) => {
+    h: (x, _y, k) => {
       const text = HINTS[k.extra][lang], w = text.length * (lang === 'en' ? 10 : 20) + 44;
-      still(x, y, 1.5, rect(w, 44, PAL.panel, 14));
-      keep(label(ctx, x, y, text, 19, PAL.text, 1.6), x, w / 2);
+      signs.push({ x, k: 0, parts: [put(ctx, 0, 0, 38, rect(w, 44, PAL.panel, 14)), label(ctx, 0, 0, text, 19, PAL.text, 38.1)] });
     },
     l: (x, y) => {
       if (IMAGES.lamp) { keep(picture(ctx, 'lamp', x, y + SIZE.lamp[1] / 2, -5), x, 60); return; }
@@ -1552,6 +1560,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       touchThings(dt);
       sparks.step(dt);
       moveCamera(dt);
+      showSigns(dt);
       wall(dt);
     },
   });
