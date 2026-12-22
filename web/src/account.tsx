@@ -1,4 +1,4 @@
-// Who is signed in, and the sign-in dialog. Accounts are the shared SpareNets accounts: the password
+// Who is signed in, and the sign-in dialog. Accounts live in a separate account system: the password
 // goes straight from the browser to the account system, and this site's server only ever sees the
 // short-lived token it gets back.
 
@@ -103,14 +103,13 @@ function SignInModal({ site, onClose, onDone }: { site: Site; onClose: () => voi
       footer={accounts ? <><Button onClick={onClose}>{t('Cancel', 'キャンセル', '取消')}</Button><Button kind="primary" type="submit" disabled={busy}><LogIn size={17} />{t('Sign in', 'ログイン', '登录')}</Button></> : undefined}>
       {accounts ? (
         <>
-          <p className="mb-4 text-dim">{t('Use your SpareNets account. Playing needs no account; liking, saving and rankings do.', 'SpareNets のアカウントでログインします。遊ぶだけならアカウントは不要です。いいね、保存、ランキングにはログインが必要です。', '使用你的 SpareNets 账号登录。只是玩游戏不需要账号；点赞、收藏和上排行榜需要登录。')}</p>
+          <p className="mb-4 text-dim">{t('Playing needs no account; liking, saving and rankings do.', '遊ぶだけならアカウントは不要です。いいね、保存、ランキングにはログインが必要です。', '只是玩游戏不需要账号；点赞、收藏和上排行榜需要登录。')}</p>
           <Field label={t('Email', 'メール', '邮箱')}><input value={email} onChange={(e) => setEmail(e.target.value)} type="email" autoComplete="username" autoFocus className={inputClass} /></Field>
           <Field label={t('Password', 'パスワード', '密码')}><input value={password} onChange={(e) => setPassword(e.target.value)} type="password" autoComplete="current-password" className={inputClass} /></Field>
           <div className="mt-4 grid gap-2 sm:grid-cols-2">
             <Button onClick={() => withProvider('google')} disabled={busy}>{t('Continue with Google', 'Google で続ける', '用 Google 继续')}</Button>
             <Button onClick={() => withProvider('custom:line')} disabled={busy}>{t('Continue with LINE', 'LINE で続ける', '用 LINE 继续')}</Button>
           </div>
-          <p className="mt-4 text-[13px] text-mute">{t('No account yet? Create one at', 'アカウントをお持ちでない方は', '还没有账号？请到')} <a href="https://sparenets.com" target="_blank" rel="noreferrer" className="text-pri">sparenets.com</a>{t('.', ' で作成できます。', ' 注册。')}</p>
         </>
       ) : <p className="text-dim">{t('Account sign-in is not set up on this server.', 'このサーバーではアカウントログインが設定されていません。', '这台服务器还没有配置账号登录。')}</p>}
       {site.devLogin && (
