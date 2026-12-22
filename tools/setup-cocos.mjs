@@ -93,7 +93,7 @@ step('3-external', 'download the engine web modules', () => {
   run('git', ['sparse-checkout', 'set', 'emscripten'], external);
 });
 
-step('4-registry', 'point npm at the official registry', () => {
+step('4-registry-v2', 'point npm at the official registry', () => {
   // The sources are pinned to mirrors in China. Use registry.npmjs.org everywhere instead.
   let changed = 0;
   for (const file of findFiles(cli)) {
@@ -110,6 +110,9 @@ step('4-registry', 'point npm at the official registry', () => {
           .replace('/download/', '/-/')
           .replace(/\?cache=[^"]*/, ''),
       );
+      // Some mirror entries repeat the scope in the file name (/-/@scope/name-1.0.0.tgz).
+      // The official registry only serves /-/name-1.0.0.tgz.
+      after = after.replace(/("resolved": "https:\/\/registry\.npmjs\.org\/[^"]*\/-\/)@[^"/]+\//g, '$1');
     }
     if (after !== before) {
       writeFileSync(file, after);
