@@ -188,7 +188,7 @@ function triangles(outline: [number, number][]): [number, number][][] {
   return out;
 }
 
-class ThingImpl implements Thing {
+export class ThingImpl implements Thing {
   private p = { x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0 };
   constructor(private stage: StageImpl, readonly node: Node, private renderer: MeshRenderer | null, def: ThingDef) {
     Object.assign(this.p, { x: def.x ?? 0, y: def.y ?? 0, z: def.z ?? 0, rx: def.rx ?? 0, ry: def.ry ?? 0, rz: def.rz ?? 0 });
@@ -197,6 +197,12 @@ class ThingImpl implements Thing {
     if (def.visible === false) node.active = false;
   }
   private move(): void { this.node.setPosition(this.p.x, this.p.y, -this.p.z); }
+  /** Take over where the node is now. For the physics layer, which moves the node itself. */
+  readNode(): void {
+    const at = this.node.position, e = this.node.eulerAngles;
+    this.p.x = at.x; this.p.y = at.y; this.p.z = -at.z;
+    this.p.rx = -e.x; this.p.ry = -e.y; this.p.rz = e.z;
+  }
   private spin(): void { this.node.setRotationFromEuler(-this.p.rx, -this.p.ry, this.p.rz); }
   get x() { return this.p.x; } set x(v) { this.p.x = v; this.move(); }
   get y() { return this.p.y; } set y(v) { this.p.y = v; this.move(); }

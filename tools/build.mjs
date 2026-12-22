@@ -77,7 +77,8 @@ if (isMain) {
   walk(gameDir, '');
 } else sources.set('main.ts', gameFile);
 // The 3D stage needs the 3D part of the base engine, so it is only built in for games that ask for it.
-const uses3d = [...sources.values()].some((file) => /engine\/api\/stage3d['"]/.test(readFileSync(file, 'utf8')));
+const usesPhysics3d = [...sources.values()].some((file) => /engine\/api\/physics3d['"]/.test(readFileSync(file, 'utf8')));
+const uses3d = usesPhysics3d || [...sources.values()].some((file) => /engine\/api\/stage3d['"]/.test(readFileSync(file, 'utf8')));
 // The same for real physics (Box2D). The general layer stands on it, so a game that imports the kit gets it too.
 const usesPhysics = [...sources.values()].some((file) => /engine\/api\/(physics|kit)['"]/.test(readFileSync(file, 'utf8')));
 
@@ -85,7 +86,7 @@ const usesPhysics = [...sources.values()].some((file) => /engine\/api\/(physics|
 // (3D, physics, spine, video, ...) a game is about 29 MB; with this list about 12 MB.
 // The first build after this list changes recompiles the engine and takes about a minute longer.
 // With the 3D stage a game is about 1 MB bigger.
-const MODULES = ['base', 'gfx-webgl', '2d', ...(uses3d ? ['3d'] : []), 'ui', 'graphics', 'audio', ...(usesPhysics ? ['physics-2d-box2d'] : [])];
+const MODULES = ['base', 'gfx-webgl', '2d', ...(uses3d ? ['3d'] : []), 'ui', 'graphics', 'audio', ...(usesPhysics ? ['physics-2d-box2d'] : []), ...(usesPhysics3d ? ['physics-cannon'] : [])];
 const settingsFile = join(project, 'settings', 'cocos.config.json');
 // A new project has no settings file yet. Without the version the tool takes ours for an old one and resets it.
 const settings = existsSync(settingsFile) ? JSON.parse(readFileSync(settingsFile, 'utf8')) : { version: '1.0.0' };
@@ -110,7 +111,7 @@ cpSync(join(root, 'engine', 'api'), join(assets, 'engine', 'api'), { recursive: 
 cpSync(join(root, 'engine', 'cocos'), join(assets, 'engine', 'cocos'), { recursive: true });
 // Modules that need more of the base engine than the list above: left out of games that do not use them,
 // because Cocos compiles every script of a project, imported or not.
-const extras = { stage3d: uses3d, physics: usesPhysics, kit: usesPhysics && existsSync(join(root, 'engine', 'cocos', 'kit.ts')) };
+const extras = { stage3d: uses3d, physics: usesPhysics, kit: usesPhysics, physics3d: usesPhysics3d };
 for (const [file, used] of Object.entries(extras)) if (!used) for (const f of [file + '.ts', file + '.ts.meta']) rmSync(join(assets, 'engine', 'cocos', f), { force: true });
 const imports = Object.entries(extras).filter(([, used]) => used).map(([file]) => `import './${file}';\n`).join('');
 writeFileSync(join(assets, 'engine', 'cocos', 'extras.ts'), imports || 'export {};\n');
