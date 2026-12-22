@@ -1483,11 +1483,15 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     look += (lead - look) * (snap ? 1 : ease(3, dt));
     const k = (rate: number): number => (snap ? 1 : ease(rate, dt)), foot = body.y - BODY_H / 2;
     const wantX = clamp(body.x + look, W / 2, map.width - W / 2);
-    const under = Math.max(0, floorAt(body.x, foot + 30, true)), floor = Number.isFinite(under) && under > 0 ? under : safe.y;
+    // One base for the height: the floor, walkway or lift under the chick, over a pit the last safe place.
+    const under = floorAt(body.x, foot + 30), floor = under > 0 ? under : safe.y;
     if (mode !== 'fallen') {
       const wantY = Math.max(H / 2, Math.min(floor, foot + 60) + 120 + Math.max(0, foot - floor - 170));
       camX += (wantX - camX) * k(7);
       camY += (wantY - camY) * k(foot < camY - H / 2 + 90 ? 9 : 4);
+      // Whatever happens, the chick stays inside the picture; only a fall into a pit leaves it.
+      camX = clamp(camX, body.x - W / 2 + 10, body.x + W / 2 - 10);
+      camY = Math.max(H / 2, clamp(camY, foot - 110, foot + 180));
     }
     ctx.camera.x = camX;
     ctx.camera.y = camY;
