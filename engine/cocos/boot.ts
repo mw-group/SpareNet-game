@@ -5,6 +5,7 @@ import game from '../../game/main';
 import { Runtime, RuntimeDriver } from './runtime';
 import './platformer';
 import './grid';
+import './shooter';
 
 _decorator.ccclass('MwRuntimeDriver')(RuntimeDriver);
 

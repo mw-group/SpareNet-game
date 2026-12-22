@@ -72,6 +72,7 @@ const system = [
   fenced('engine/api/core.ts', read('engine/api/core.ts')),
   fenced('engine/api/platformer.ts', read('engine/api/platformer.ts')),
   fenced('engine/api/grid.ts', read('engine/api/grid.ts')),
+  fenced('engine/api/shooter.ts', read('engine/api/shooter.ts')),
   '## Examples (for the shape of the code only; do not copy their gameplay)',
   '',
   fenced('examples/jump.ts (imports use ../engine because of where it lives)', read('examples/jump.ts')),

@@ -266,7 +266,8 @@ export function applyText(label: Label, t: TextDef): void {
   label.horizontalAlign = t.align === 'left' ? HorizontalTextAlignment.LEFT : t.align === 'right' ? HorizontalTextAlignment.RIGHT : HorizontalTextAlignment.CENTER;
 }
 
-function overlap(a: ActorImpl, b: ActorImpl): boolean {
+/** Whether the hit areas of two actors overlap. Both must have one. */
+export function overlap(a: ActorImpl, b: ActorImpl): boolean {
   const ha = a.hit!, hb = b.hit!;
   const aw = (ha.kind === 'rect' ? ha.width : ha.radius * 2) * Math.abs(a.scaleX), ah = (ha.kind === 'rect' ? ha.height : ha.radius * 2) * Math.abs(a.scaleY);
   const bw = (hb.kind === 'rect' ? hb.width : hb.radius * 2) * Math.abs(b.scaleX), bh = (hb.kind === 'rect' ? hb.height : hb.radius * 2) * Math.abs(b.scaleY);
