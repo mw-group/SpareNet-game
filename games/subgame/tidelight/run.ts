@@ -159,6 +159,7 @@ export class Run {
   private ending = 0;
   private camX = 0;
   private camY = 0;
+  private fov = 60;
   private waveBack = 0;
   private darkFrom = 0;
 
@@ -280,7 +281,7 @@ export class Run {
     this.slow = 0.9;
     this.tide += 0.36;
     this.chain = 0;
-    this.stage.view.shake(0.22, 0.3);
+    this.stage.view.shake(0.08, 0.2);
     this.on.sound(o ? 'hit' : 'splash', 0.9);
     this.on.say('hit');
     this.burst('chip', 6);
@@ -429,7 +430,7 @@ export class Run {
       } else if (o.move && o.thing) {
         // Back and forth between its own lane and the middle one.
         const k = (Math.sin(t * 2.4 + o.z) + 1) / 2;
-        o.x = -o.move * LANE * k; o.thing.x = o.x; o.thing.y = Math.abs(Math.sin(t * 11)) * 0.08; o.thing.rz = Math.sin(t * 11) * 5;
+        o.x = -o.move * LANE * k; o.thing.x = o.x; o.thing.y = Math.sin(t * 6) ** 2 * 0.07; o.thing.rz = Math.sin(t * 6) * 4;
       }
       if (o.z + o.hl > this.z - 9 && o.gone < 1.2) return true;
       if (o.thing) this.shelf.put(o.model, o.thing);
@@ -470,12 +471,14 @@ export class Run {
     const pose: Pose = this.over ? 'caught' : this.flying ? 'fly' : this.y > (this.ground ?? -9) + 0.08 ? 'jump' : this.sliding > 0 ? 'slide' : 'run';
     this.kid.pose(dt, {
       x: this.x, y: this.y, z: this.z, pose, speed: this.speed, lean: this.lean, lamp: this.lamp, ground: this.flying ? 0 : this.ground,
-      bubble: this.gifts.bubble > 0, blink: !this.over && this.hurt > 0 && this.hurt < 1.4 && Math.floor(this.hurt * 14) % 2 === 0,
+      bubble: this.gifts.bubble > 0, blink: !this.over && this.hurt > 0 && this.hurt < 1.4 && Math.floor(this.hurt * 6) % 2 === 0,
     });
     const k = Math.min(1, dt * 7);
     this.camX += (this.x * 0.72 - this.camX) * k;
     this.camY += (this.y * 0.55 - this.camY) * Math.min(1, dt * 5);
-    this.stage.view.fov = 60 + (this.speed - START_SPEED) * 0.5;
+    // Eased, because the speed jumps when something slows the runner down.
+    this.fov += (60 + (this.speed - START_SPEED) * 0.5 - this.fov) * Math.min(1, dt * 1.5);
+    this.stage.view.fov = this.fov;
     this.stage.view.look({ x: this.camX, y: 4.9 + this.camY, z: this.z - CAMERA }, { x: this.camX * 0.9, y: 1.1 + this.camY * 0.9, z: this.z + 6.5 });
     // The tide shows behind the runner's heels once it has gained half of the way.
     const behind = this.over ? 4 - Math.min(1, this.ending / 0.9) * 5.5 : CAMERA + 3.5 - this.tide * 7.4;

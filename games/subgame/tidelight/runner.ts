@@ -37,12 +37,12 @@ export class Runner {
   pose(dt: number, p: { x: number; y: number; z: number; pose: Pose; speed: number; lean: number; lamp: number; ground: number | null; bubble: boolean; blink: boolean }): void {
     const { pose } = p, r = this.root;
     this.step += dt * (pose === 'run' ? 5 + p.speed * 0.62 : pose === 'fly' ? 3 : 0);
-    const swing = Math.sin(this.step), bounce = Math.abs(Math.cos(this.step));
+    const swing = Math.sin(this.step), bounce = Math.cos(this.step) ** 2; // a soft wave without a kink at every step
     r.x = p.x; r.y = p.y; r.z = p.z;
     r.rz = -p.lean * 14; r.ry = p.lean * 20;
     this.crouch += ((pose === 'slide' ? 1 : 0) - this.crouch) * Math.min(1, dt * 18);
     const c = this.crouch;
-    this.body.y = 0.5 - c * 0.3 + (pose === 'run' ? bounce * 0.07 : 0);
+    this.body.y = 0.5 - c * 0.3 + (pose === 'run' ? bounce * 0.05 : 0);
     this.body.rx = (pose === 'run' ? 10 : pose === 'jump' ? 6 : pose === 'fly' ? 24 : 0) * (1 - c) - c * 62;
     this.head.rx = -this.body.rx * 0.8;
     const limb = (t: Thing, to: number): void => { t.rx += (to - t.rx) * Math.min(1, dt * 22); };
