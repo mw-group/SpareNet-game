@@ -193,7 +193,10 @@ export type ActionDef =
   /** A direction, such as movement. Arrow keys / WASD on desktop, a virtual stick on phones. */
   | { kind: 'stick'; label: string; keys?: 'arrows' | 'wasd' | 'both'; axes?: 'both' | 'horizontal' | 'vertical' };
 
-/** A KeyboardEvent.code value, for example 'Space', 'KeyZ', 'Enter'. */
+/**
+ * A KeyboardEvent.code value, for example 'Space', 'KeyZ', 'Enter'. Also the mouse: 'Mouse0' (left button),
+ * 'Mouse1' (middle), 'Mouse2' (right), and 'WheelUp' / 'WheelDown', which are pressed for one frame per notch.
+ */
 export type Key = string;
 
 export interface Input {
@@ -205,6 +208,17 @@ export interface Input {
   released(action: string): boolean;
   /** Direction; x and y are each between -1 and 1. */
   stick(action: string): Vec2;
+  /**
+   * Looking around in first person. `capture(true)` asks for it: on a computer the mouse is then caught at the
+   * player's next click (the cursor hides and can move without end; Esc frees it), on a phone a finger dragged
+   * anywhere outside the touch controls turns the view, and a gamepad's right stick always does unless the game
+   * has a second stick action. The engine frees the mouse by itself in dialogs, on pause and when the scene ends.
+   */
+  capture(on: boolean): void;
+  /** True while the mouse is caught. It turns false when the player presses Esc: a good moment to pause. Always false on phones. */
+  readonly captured: boolean;
+  /** How far to turn the view in this frame, in degrees: x to the right, y upward. Zero while nothing is captured and no stick is pushed. */
+  readonly look: Vec2;
   /** Pointer (mouse or first finger) position and state in world coordinates. For tap games. */
   readonly pointer: { readonly x: number; readonly y: number; readonly down: boolean; readonly pressed: boolean };
 }

@@ -105,6 +105,13 @@ export class Bindings {
     return { x, y };
   }
 
+  /** The right stick when no stick action owns it, for looking around. y is up. */
+  padLook(): Vec2 {
+    if (this.sticks.length > 1 || !this.padName) return { x: 0, y: 0 };
+    const x = this.axes[2] ?? 0, y = -(this.axes[3] ?? 0);
+    return Math.hypot(x, y) < DEAD ? { x: 0, y: 0 } : { x, y };
+  }
+
   /** Any button newly pressed, for "press the button you want" in the settings. -1 when none. */
   padAnyPressed(): number {
     for (let b = 0; b < this.now.length; b++) if (this.now[b] && !this.before[b]) return b;

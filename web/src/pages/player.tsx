@@ -665,7 +665,7 @@ const PAD_NAMES = ['A', 'B', 'X', 'Y', 'LB', 'RB', 'LT', 'RT', 'Back', 'Start', 
 function keyName(code: string): string {
   if (/^Key[A-Z]$/.test(code)) return code.slice(3);
   if (/^Digit\d$/.test(code)) return code.slice(5);
-  return ({ ArrowLeft: '←', ArrowRight: '→', ArrowUp: '↑', ArrowDown: '↓', Space: 'Space', Enter: 'Enter', ShiftLeft: 'Shift', ShiftRight: 'Shift', ControlLeft: 'Ctrl', ControlRight: 'Ctrl', Escape: 'Esc' } as Record<string, string>)[code] ?? code;
+  return ({ ArrowLeft: '←', ArrowRight: '→', ArrowUp: '↑', ArrowDown: '↓', Space: 'Space', Enter: 'Enter', ShiftLeft: 'Shift', ShiftRight: 'Shift', ControlLeft: 'Ctrl', ControlRight: 'Ctrl', Escape: 'Esc', Mouse0: 'Mouse L', Mouse1: 'Mouse M', Mouse2: 'Mouse R', WheelUp: 'Wheel ↑', WheelDown: 'Wheel ↓' } as Record<string, string>)[code] ?? code;
 }
 
 /** The game's own settings: sound, its table of keys and gamepad buttons, and the touch buttons. The game itself keeps them. */

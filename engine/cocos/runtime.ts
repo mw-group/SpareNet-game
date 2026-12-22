@@ -3,7 +3,7 @@
 
 import {
   AudioClip, AudioSource, Color, Component, Graphics, HorizontalTextAlignment, Input, JsonAsset, KeyCode, Label, Node,
-  Rect as CcRect, ResolutionPolicy, Size, ImageAsset, Sprite, SpriteFrame, TTFFont, Texture2D, UIOpacity, UITransform, Vec2 as CcVec2, input, resources, sys, view,
+  Rect as CcRect, ResolutionPolicy, Size, ImageAsset, Sprite, SpriteFrame, TTFFont, Texture2D, UIOpacity, UITransform, Vec2 as CcVec2, game, input, resources, sys, view,
   type EventKeyboard, type EventTouch,
 } from 'cc';
 import type {
@@ -31,6 +31,12 @@ export function registerModule(name: string, factory: ModuleFactory): void {
 }
 
 const MAX_DT = 1 / 30;
+/** Degrees of turning per pixel of mouse travel, per screen unit of finger travel, and per second of a fully pushed stick. */
+const MOUSE_DEGREES = 0.12;
+const TOUCH_DEGREES = 0.22;
+const STICK_DEGREES = { x: 170, y: 110 };
+/** Mouse buttons and the wheel count as keys: 'Mouse0' (left), 'Mouse1' (middle), 'Mouse2' (right), 'WheelUp', 'WheelDown'. */
+const MOUSE_KEYS: Record<string, number> = { Mouse0: 900000, Mouse1: 900001, Mouse2: 900002, WheelUp: 900010, WheelDown: 900011 };
 
 /**
  * Evens out the time between frames. The screen shows frames at an even pace, but the time measured between them
@@ -609,22 +615,65 @@ export class Runtime {
       const p = e.getUILocation();
       return { x: p.x - this.def.screen.width / 2, y: p.y - this.def.screen.height / 2 };
     };
+    // Looking around. A caught mouse reports movement only; fingers turn the view by how far they travel.
+    if (typeof document !== 'undefined') {
+      document.addEventListener('mousemove', (e) => {
+        if (document.pointerLockElement !== game.canvas) return;
+        this.lookSum.x += e.movementX * MOUSE_DEGREES; this.lookSum.y -= e.movementY * MOUSE_DEGREES;
+      });
+      // The browser hands the mouse over only in answer to a click.
+      game.canvas?.addEventListener('mousedown', () => { if (this.wantLook && !this.paused && !this.modal && !document.pointerLockElement) this.lockMouse(true); });
+      const press = (k: number) => { if (!this.keysDown.has(k)) this.keysPressed.add(k); this.keysDown.add(k); };
+      const lift = (k: number) => { if (this.keysDown.delete(k)) this.keysReleased.add(k); };
+      game.canvas?.addEventListener('mousedown', (e) => { if (e.button <= 2) press(900000 + e.button); });
+      // Let go anywhere counts, also outside the picture.
+      window.addEventListener('mouseup', (e) => { if (e.button <= 2) lift(900000 + e.button); });
+      // The right button is a key of the game here, not a menu.
+      game.canvas?.addEventListener('contextmenu', (e) => e.preventDefault());
+      // One notch of the wheel is a key that goes down and up within the frame.
+      game.canvas?.addEventListener('wheel', (e) => { const k = e.deltaY < 0 ? MOUSE_KEYS.WheelUp : MOUSE_KEYS.WheelDown; this.keysPressed.add(k); this.keysReleased.add(k); if (this.captured) e.preventDefault(); }, { passive: false });
+      document.addEventListener('pointerlockchange', () => { this.captured = document.pointerLockElement === game.canvas; });
+    }
     input.on(Input.EventType.TOUCH_START, (e: EventTouch) => {
       const p = ui(e);
       if (this.controls.touchStart(e.getID() ?? 0, p)) return;
+      this.lookTouch.set(e.getID() ?? 0, p);
       this.pointer.raw = p; this.pointer.down = true; this.pointer.justDown = true;
     });
     input.on(Input.EventType.TOUCH_MOVE, (e: EventTouch) => {
       const p = ui(e);
       if (this.controls.touchMove(e.getID() ?? 0, p)) return;
+      const was = this.lookTouch.get(e.getID() ?? 0);
+      // A finger turns the view; a mouse dragged with its button down does not (it is caught instead).
+      if (was && this.wantLook && this.controls.enabled && !this.paused) { this.lookSum.x += (p.x - was.x) * TOUCH_DEGREES; this.lookSum.y += (p.y - was.y) * TOUCH_DEGREES; }
+      if (was) this.lookTouch.set(e.getID() ?? 0, p);
       this.pointer.raw = p;
     });
     const end = (e: EventTouch) => {
+      this.lookTouch.delete(e.getID() ?? 0);
       if (this.controls.touchEnd(e.getID() ?? 0)) return;
       this.pointer.down = false;
     };
     input.on(Input.EventType.TOUCH_END, end);
     input.on(Input.EventType.TOUCH_CANCEL, end);
+  }
+
+  // ───── looking around ─────
+  private wantLook = false;
+  captured = false;
+  private lookSum = { x: 0, y: 0 };
+  private lookNow = { x: 0, y: 0 };
+  private lookTouch = new Map<number, Vec2>();
+  private lockMouse(on: boolean) {
+    if (typeof document === 'undefined') return;
+    try {
+      if (on) (game.canvas?.requestPointerLock() as unknown as Promise<void> | undefined)?.catch?.(() => { /* refused: the next click asks again */ });
+      else if (document.pointerLockElement) document.exitPointerLock();
+    } catch { /* a browser without it: fingers and the gamepad still work */ }
+  }
+  setCapture(on: boolean) {
+    this.wantLook = on;
+    if (!on) this.lockMouse(false);
   }
 
   /** While the settings panel waits for "press the button you want", newly pressed gamepad buttons are reported to it. */
@@ -709,6 +758,9 @@ export class Runtime {
         released: (n) => rt.controls.released(n) || rt.bindings.padReleased(n) || rt.anyKey(rt.keyCodes(def.actions[n]), rt.keysReleased),
         stick: (n) => rt.stick(n),
         get pointer() { return rt.pointer; },
+        capture: (on) => rt.setCapture(on),
+        get captured() { return rt.captured; },
+        get look() { return rt.lookNow; },
       },
       audio: {
         play: (name, opts) => rt.clip('sounds', name, (c) => rt.audio.playOneShot(c, (opts?.volume ?? 1) * rt.bindings.volume)),
@@ -900,7 +952,7 @@ export class Runtime {
     this.pending = null;
     if (this.scene?.leave) this.scene.leave(this.ctx);
     for (const a of this.actors) a.kill();
-    this.actors = []; this.tweens = []; this.timers = []; this.hits = []; this.modules = []; this.hudTaps = []; this.look = null; this.dialogText = null; this.controls.dress(null);
+    this.actors = []; this.tweens = []; this.timers = []; this.hits = []; this.modules = []; this.hudTaps = []; this.look = null; this.dialogText = null; this.setCapture(false); this.controls.dress(null);
     this.hud.destroyAllChildren();
     this.clock = 0; this.timeScale = 1;
     this.cam.x = 0; this.cam.y = 0; this.cam.zoom = 1; this.cam.target = null; this.cam.shakeLeft = 0;
@@ -921,6 +973,10 @@ export class Runtime {
     const rawDt = this.frames.step(measured);
 
     this.bindings.poll();
+    // What turned the view since the last frame: mouse and fingers as they came, the stick by time.
+    const stick = this.bindings.padLook();
+    this.lookNow = this.paused ? { x: 0, y: 0 } : { x: this.lookSum.x + stick.x * STICK_DEGREES.x * rawDt, y: this.lookSum.y + stick.y * STICK_DEGREES.y * rawDt };
+    this.lookSum = { x: 0, y: 0 };
     if (this.bindings.padName !== this.padSeen) { this.padSeen = this.bindings.padName; this.tellSettings(); }
     if (this.padListen) {
       const b = this.bindings.padAnyPressed();
@@ -999,6 +1055,8 @@ export class Runtime {
 
     this.keysPressed.clear();
     this.keysReleased.clear();
+    // A dialog or a pause gives the mouse back; the player's next click on the game takes it again.
+    if (this.captured && (this.paused || this.modal)) this.lockMouse(false);
     this.controls.endFrame();
   }
 
@@ -1025,6 +1083,7 @@ function saveKey(key: string): string {
 }
 
 function toKeyCode(code: string): number {
+  if (code in MOUSE_KEYS) return MOUSE_KEYS[code];
   const K = KeyCode as unknown as Record<string, number>;
   let name = code;
   if (/^Key[A-Z]$/.test(code)) name = 'KEY_' + code.slice(3);
