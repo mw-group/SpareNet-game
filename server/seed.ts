@@ -1,0 +1,32 @@
+// First rows for a new local database. Only real games are listed: nothing here invents plays or likes.
+// Run with --demo to add the accounts used for trying the studio and the admin pages by hand.
+
+import type { Db } from './db.ts';
+import { INVITE_CREDIT_MICRO } from './app.ts';
+
+const STUDIO = 'metaware-studio';
+
+const LAUNCH = [
+  { id: 'meteor', title: 'Star Catcher', blurb: 'Dodge the falling meteors and catch the stars. Dash through danger to keep your combo.', category: 'arcade', orientation: 'portrait', a: '#3b2a8f', b: '#0b0e2a', minutes: 3 },
+  { id: 'hyakki', title: 'Hyakki: Night Parade', blurb: 'Your talismans fly on their own. You just have to move. Dodge the parade, collect souls, pick new powers, and last five minutes until dawn, or banish the Lord of the Night.', category: 'action', orientation: 'portrait', a: '#141a33', b: '#f07a3c', minutes: 5 },
+];
+
+export async function seed(db: Db, opts: { demo?: boolean } = {}): Promise<void> {
+  const now = new Date().toISOString();
+  const user = (id: string, email: string, name: string, role: string) =>
+    db.run(`insert or ignore into users(id, email, name, role, created_at) values (?, ?, ?, ?, ?)`, id, email, name, role, now);
+
+  await user(STUDIO, 'studio@metaware.local', 'Metaware Studio', 'creator');
+  for (const g of LAUNCH) {
+    await db.run(`insert or ignore into games(id, owner_id, title, blurb, category, orientation, cover_a, cover_b, status, featured, playable, minutes, created_at, updated_at)
+      values (?, ?, ?, ?, ?, ?, ?, ?, 'listed', 1, 1, ?, ?, ?)`, g.id, STUDIO, g.title, g.blurb, g.category, g.orientation, g.a, g.b, g.minutes, now, now);
+  }
+
+  if (!opts.demo) return;
+  await user('dev-admin', 'admin@dev.local', 'admin', 'admin');
+  await user('dev-nova', 'nova@dev.local', 'nova', 'creator');
+  await user('dev-player', 'player@dev.local', 'player', 'player');
+  if (!(await db.get(`select 1 as x from credit_ledger where user_id = 'dev-nova'`))) {
+    await db.run(`insert into credit_ledger(user_id, delta_micro, reason, ref, at) values ('dev-nova', ?, 'invite', 'seed', ?)`, INVITE_CREDIT_MICRO, now);
+  }
+}

@@ -1,0 +1,156 @@
+-- Game service database. SQLite dialect, so the same file runs on Cloudflare D1 and on the local dev server.
+-- Money is stored as whole micro-dollars (1 USD = 1,000,000). Times are ISO 8601 UTC text.
+
+create table if not exists users (
+  id          text primary key,
+  email       text not null unique,
+  name        text not null,
+  role        text not null default 'player' check (role in ('player', 'creator', 'admin')),
+  country     text,
+  banned_at   text,
+  created_at  text not null
+);
+
+create table if not exists sessions (
+  token       text primary key,
+  user_id     text not null references users(id),
+  created_at  text not null,
+  expires_at  text not null
+);
+
+-- Creation is by invitation. Redeeming a code makes the user a creator and grants the credit.
+create table if not exists invites (
+  code         text primary key,
+  email        text,
+  credit_micro integer not null,
+  created_by   text not null references users(id),
+  created_at   text not null,
+  used_by      text references users(id),
+  used_at      text
+);
+
+create table if not exists games (
+  id           text primary key,
+  owner_id     text not null references users(id),
+  title        text not null,
+  blurb        text not null default '',
+  category     text not null,
+  orientation  text not null check (orientation in ('portrait', 'landscape')),
+  cover_a      text not null,
+  cover_b      text not null,
+  status       text not null default 'draft' check (status in ('draft', 'review', 'listed', 'unlisted', 'rejected')),
+  featured     integer not null default 0,
+  playable     integer not null default 0,
+  minutes      integer not null default 3,
+  plays        integer not null default 0,
+  review_note  text,
+  created_at   text not null,
+  updated_at   text not null
+);
+create index if not exists games_status on games(status, created_at);
+create index if not exists games_owner on games(owner_id);
+
+-- Every generation or edit of a game is one version.
+create table if not exists versions (
+  id          integer primary key autoincrement,
+  game_id     text not null references games(id),
+  n           integer not null,
+  prompt      text not null,
+  model       text,
+  cost_micro  integer not null default 0,
+  created_at  text not null,
+  unique (game_id, n)
+);
+
+-- A creator's asset library. One asset can be used by many games.
+create table if not exists assets (
+  id          integer primary key autoincrement,
+  owner_id    text not null references users(id),
+  name        text not null,
+  kind        text not null check (kind in ('image', 'sheet', 'sound', 'music', 'data')),
+  path        text not null,
+  bytes       integer not null default 0,
+  created_at  text not null
+);
+create table if not exists game_assets (
+  game_id   text not null references games(id),
+  asset_id  integer not null references assets(id),
+  primary key (game_id, asset_id)
+);
+
+create table if not exists likes (
+  user_id text not null references users(id),
+  game_id text not null references games(id),
+  at      text not null,
+  primary key (user_id, game_id)
+);
+create table if not exists favorites (
+  user_id text not null references users(id),
+  game_id text not null references games(id),
+  at      text not null,
+  primary key (user_id, game_id)
+);
+create table if not exists plays (
+  id      integer primary key autoincrement,
+  game_id text not null references games(id),
+  user_id text references users(id),
+  at      text not null
+);
+create index if not exists plays_game on plays(game_id, at);
+
+-- One row per player, game and board: the best score.
+create table if not exists scores (
+  game_id text not null references games(id),
+  user_id text not null references users(id),
+  board   text not null default 'main',
+  score   integer not null,
+  at      text not null,
+  primary key (game_id, user_id, board)
+);
+create index if not exists scores_rank on scores(game_id, board, score desc);
+
+-- Creation credit. The balance is the sum of delta_micro. Rows are never changed or deleted.
+create table if not exists credit_ledger (
+  id          integer primary key autoincrement,
+  user_id     text not null references users(id),
+  delta_micro integer not null,
+  reason      text not null check (reason in ('invite', 'topup', 'generate', 'edit', 'build', 'export', 'refund', 'adjust')),
+  ref         text,
+  at          text not null
+);
+create index if not exists credit_user on credit_ledger(user_id, at);
+
+-- Creator income, kept apart from creation credit. share_micro is the creator's part of gross_micro.
+create table if not exists earnings_ledger (
+  id          integer primary key autoincrement,
+  user_id     text not null references users(id),
+  game_id     text not null references games(id),
+  source      text not null check (source in ('ad', 'pay', 'payout')),
+  gross_micro integer not null,
+  share_micro integer not null,
+  at          text not null
+);
+create index if not exists earnings_user on earnings_ledger(user_id, at);
+
+create table if not exists reviews (
+  id       integer primary key autoincrement,
+  game_id  text not null references games(id),
+  verdict  text not null check (verdict in ('approve', 'reject', 'flag')),
+  by_kind  text not null check (by_kind in ('ai', 'admin')),
+  by_id    text,
+  note     text,
+  at       text not null
+);
+
+-- Long work (generate, edit, build, export). The site polls a job for its step.
+create table if not exists jobs (
+  id         integer primary key autoincrement,
+  user_id    text not null references users(id),
+  game_id    text references games(id),
+  kind       text not null check (kind in ('generate', 'edit', 'build', 'export')),
+  status     text not null default 'queued' check (status in ('queued', 'running', 'done', 'failed')),
+  step       text,
+  error      text,
+  created_at text not null,
+  updated_at text not null
+);
