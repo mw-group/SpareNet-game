@@ -350,7 +350,8 @@ function floorNear(blocks: Block[], x: number): number {
 // Everything has a look made of shapes. Naming a picture in READY switches that one thing to
 // its file in assets/; the others keep their shapes. art.md lists size and content of each file.
 
-const READY: string[] = ['fox', 'umbrella', 'moth', 'stall_red', 'stall_orange', 'stall_green', 'stall_blue', 'lamp_off', 'lamp_on', 'torii_lantern_on', 'mask', 'lift', 'sky'];
+const READY: string[] = ['fox', 'umbrella', 'moth', 'stall_red', 'stall_orange', 'stall_green', 'stall_blue', 'lamp_off', 'lamp_on', 'torii_lantern_on', 'mask', 'lift', 'sky',
+  'moon', 'hills', 'town', 'torii', 'pine', 'bamboo', 'drum', 'spikes', 'firefly', 'lantern_a', 'lantern_b'];
 
 /** Display size of every picture. The files may be larger, for sharp screens. */
 const SIZE: Record<string, [number, number]> = {
@@ -689,10 +690,10 @@ function backdrop(ctx: Ctx, variant: number): (dt: number) => void {
   };
 
   // Far hills, then the roofs of the town with a few lit windows.
-  if (IMAGES.hills) strip('hills', -190, -80, 0.12);
+  if (IMAGES.hills) strip('hills', -115, -80, 0.12);
   else for (let i = 0; i < 7; i++) drift(i * 270, -330 + (i % 3) * 34, -80, circle(230, PAL.hillFar), 0.08, 1890);
   if (!IMAGES.hills) for (let i = 0; i < 9; i++) drift(i * 230, -400 + ((i * 2) % 3) * 30, -75, circle(210, PAL.hillNear), 0.16, 2070);
-  if (IMAGES.town) strip('town', -250, -70, 0.3);
+  if (IMAGES.town) strip('town', -188, -70, 0.3);
   else for (let i = 0; i < 8; i++) {
     const x = i * 270, h = 150 + ((i * 53) % 90), w = 130 + ((i * 37) % 60), top = -300 + h;
     drift(x, top - 200, -70, rect(w, 400, PAL.roof), 0.3, 2160);
@@ -1278,12 +1279,14 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
         still(x, y + 164, -0.8, rect(12, 26, PAL.red));
         still(x, y + 98, -0.5, rect(54, 64, PAL.lanternOff, 20));
       }
+      // The drawn gate has its own unlit lantern, lower and larger than the one made of shapes: a warm light over it is enough.
+      const ly = drawn ? y + 70 : y + 98;
       goalLights.push(
-        put(ctx, x, y + 98, -0.6, circle(190, '#ffbe5c1e')),
-        put(ctx, x, y + 98, -0.6, circle(110, '#ffbe5c30')),
-        IMAGES.torii_lantern_on
-          ? picture(ctx, 'torii_lantern_on', x, y + 98, -0.4)
-          : put(ctx, x, y + 98, -0.4, rect(54, 64, PAL.lantern, 20)),
+        put(ctx, x, ly, -0.6, circle(190, '#ffbe5c1e')),
+        put(ctx, x, ly, -0.6, circle(110, '#ffbe5c30')),
+        drawn ? put(ctx, x - 1, ly, -0.4, rect(78, 70, '#ffab2e96', 32))
+          : IMAGES.torii_lantern_on ? picture(ctx, 'torii_lantern_on', x, ly, -0.4)
+            : put(ctx, x, ly, -0.4, rect(54, 64, PAL.lantern, 20)),
       );
       for (const a of goalLights) a.visible = false;
       if (!drawn) for (const dy of [65, 131]) still(x, y + dy, -0.3, rect(34, 7, PAL.ink, 3));
