@@ -1,0 +1,272 @@
+{
+  "style": "Flat, rounded, hand-painted mobile game icon. Soft warm light from the upper left, thick simple shapes, clean edges, no outline, no text, no logo, no border, no shadow on the ground. Cosy Japanese late-night food stall mood. Original design, not resembling any existing character or brand.",
+  "items": [
+    {
+      "name": "food0",
+      "file": "assets/food0.png",
+      "size": [
+        80,
+        80
+      ],
+      "prompt": "A single ripe red tomato, perfectly round, small green leaf crown on top."
+    },
+    {
+      "name": "food1",
+      "file": "assets/food1.png",
+      "size": [
+        80,
+        80
+      ],
+      "prompt": "A single fried egg seen from above, wide soft white shape, big glossy yellow yolk."
+    },
+    {
+      "name": "food2",
+      "file": "assets/food2.png",
+      "size": [
+        80,
+        80
+      ],
+      "prompt": "A single white rice ball with softly rounded corners and a dark seaweed strip at the bottom."
+    },
+    {
+      "name": "food3",
+      "file": "assets/food3.png",
+      "size": [
+        80,
+        80
+      ],
+      "prompt": "A bundle of three upright green leeks tied with a pale straw band, tall narrow silhouette.",
+      "thin": true
+    },
+    {
+      "name": "food4",
+      "file": "assets/food4.png",
+      "size": [
+        80,
+        80
+      ],
+      "prompt": "A single golden-orange fried shrimp lying diagonally, tail at the upper right."
+    },
+    {
+      "name": "food5",
+      "file": "assets/food5.png",
+      "size": [
+        80,
+        80
+      ],
+      "prompt": "A single glossy purple aubergine lying diagonally, green cap at the upper left, tip at the lower right."
+    },
+    {
+      "name": "pot",
+      "file": "assets/pot.png",
+      "size": [
+        86,
+        86
+      ],
+      "prompt": "A round black iron cooking pot seen from the front, golden glowing stew, two small puffs of steam."
+    },
+    {
+      "name": "skewer-row",
+      "file": "assets/skewer-row.png",
+      "size": [
+        90,
+        90
+      ],
+      "prompt": "One horizontal bamboo skewer across the full width with a soft golden glow, nothing else, middle kept thin so an ingredient behind it stays visible.",
+      "thin": true
+    },
+    {
+      "name": "skewer-col",
+      "file": "assets/skewer-col.png",
+      "size": [
+        90,
+        90
+      ],
+      "rotate": "skewer-row",
+      "prompt": ""
+    },
+    {
+      "name": "ember",
+      "file": "assets/ember.png",
+      "size": [
+        92,
+        92
+      ],
+      "prompt": "A ring of glowing orange charcoal embers with small sparks, empty transparent centre.",
+      "hole": true
+    },
+    {
+      "name": "guest0",
+      "file": "assets/guest0.png",
+      "size": [
+        200,
+        270
+      ],
+      "prompt": "Bust portrait of a tired young office worker in a navy suit and red tie, short black hair. Front view, straight flat bottom edge. Expression: calm, waiting, small closed mouth.",
+      "align": "bottom"
+    },
+    {
+      "name": "ice1",
+      "file": "assets/ice1.png",
+      "size": [
+        88,
+        88
+      ],
+      "prompt": "A thin rounded square sheet of clear ice, very transparent, a few white highlights and one small crack."
+    },
+    {
+      "name": "ice2",
+      "file": "assets/ice2.png",
+      "size": [
+        90,
+        90
+      ],
+      "prompt": "A thick rounded square block of blue ice, half transparent, strong white highlights."
+    },
+    {
+      "name": "crate1",
+      "file": "assets/crate1.png",
+      "size": [
+        88,
+        88
+      ],
+      "prompt": "A small square wooden market crate seen from the front, light brown planks, one diagonal brace."
+    },
+    {
+      "name": "crate2",
+      "file": "assets/crate2.png",
+      "size": [
+        90,
+        90
+      ],
+      "prompt": "The same wooden crate, darker, reinforced with two grey metal bands.",
+      "ref": "crate1",
+      "refUse": "same",
+      "twin": "crate1"
+    },
+    {
+      "name": "happy0",
+      "file": "assets/happy0.png",
+      "size": [
+        200,
+        270
+      ],
+      "prompt": "Bust portrait of a tired young office worker in a navy suit and red tie, short black hair. Front view, straight flat bottom edge. Expression: delighted, eyes bright, open smiling mouth.",
+      "align": "bottom",
+      "ref": "guest0",
+      "refUse": "same",
+      "twin": "guest0"
+    },
+    {
+      "name": "guest1",
+      "file": "assets/guest1.png",
+      "size": [
+        200,
+        270
+      ],
+      "prompt": "Bust portrait of an adult woman in a teal knitted sweater, shoulder-length brown hair, small pink hair clip. Front view, straight flat bottom edge. Expression: calm, waiting, small closed mouth.",
+      "align": "bottom",
+      "ref": "guest0",
+      "refUse": "style"
+    },
+    {
+      "name": "happy1",
+      "file": "assets/happy1.png",
+      "size": [
+        200,
+        270
+      ],
+      "prompt": "Bust portrait of an adult woman in a teal knitted sweater, shoulder-length brown hair, small pink hair clip. Front view, straight flat bottom edge. Expression: delighted, eyes bright, open smiling mouth.",
+      "align": "bottom",
+      "ref": "guest1",
+      "refUse": "same",
+      "twin": "guest1"
+    },
+    {
+      "name": "guest2",
+      "file": "assets/guest2.png",
+      "size": [
+        200,
+        270
+      ],
+      "prompt": "Bust portrait of a kind grandfather, white hair at the sides, blue headband, brown work jacket. Front view, straight flat bottom edge. Expression: calm, waiting, small closed mouth.",
+      "align": "bottom",
+      "ref": "guest0",
+      "refUse": "style"
+    },
+    {
+      "name": "happy2",
+      "file": "assets/happy2.png",
+      "size": [
+        200,
+        270
+      ],
+      "prompt": "Bust portrait of a kind grandfather, white hair at the sides, blue headband, brown work jacket. Front view, straight flat bottom edge. Expression: delighted, eyes bright, open smiling mouth.",
+      "align": "bottom",
+      "ref": "guest2",
+      "refUse": "same",
+      "twin": "guest2"
+    },
+    {
+      "name": "guest3",
+      "file": "assets/guest3.png",
+      "size": [
+        200,
+        270
+      ],
+      "prompt": "Bust portrait of a black cat sitting upright like a customer, golden eyes, red scarf. Front view, straight flat bottom edge. Expression: calm, waiting, small closed mouth.",
+      "align": "bottom",
+      "ref": "guest0",
+      "refUse": "style"
+    },
+    {
+      "name": "happy3",
+      "file": "assets/happy3.png",
+      "size": [
+        200,
+        270
+      ],
+      "prompt": "Bust portrait of a black cat sitting upright like a customer, golden eyes, red scarf. Front view, straight flat bottom edge. Expression: delighted, eyes bright, open smiling mouth.",
+      "align": "bottom",
+      "ref": "guest3",
+      "refUse": "same",
+      "twin": "guest3"
+    },
+    {
+      "name": "guest4",
+      "file": "assets/guest4.png",
+      "size": [
+        200,
+        270
+      ],
+      "prompt": "Bust portrait of a festival drummer, blue happi coat with a plain white collar, red and white twisted headband. Front view, straight flat bottom edge. Expression: calm, waiting, small closed mouth.",
+      "align": "bottom",
+      "ref": "guest0",
+      "refUse": "style"
+    },
+    {
+      "name": "happy4",
+      "file": "assets/happy4.png",
+      "size": [
+        200,
+        270
+      ],
+      "prompt": "Bust portrait of a festival drummer, blue happi coat with a plain white collar, red and white twisted headband. Front view, straight flat bottom edge. Expression: delighted, eyes bright, open smiling mouth.",
+      "align": "bottom",
+      "ref": "guest4",
+      "refUse": "same",
+      "twin": "guest4"
+    },
+    {
+      "name": "cover",
+      "file": "cover.png",
+      "size": [
+        1200,
+        675
+      ],
+      "prompt": "Original game key art, flat rounded hand-painted shapes, soft warm light, no text, no logo, no border. A tiny Japanese food stall glowing at night, red and cream striped awning, two paper lanterns, a black cat with a red scarf at the counter, tomato, fried egg, rice ball, leek, fried shrimp and aubergine floating in a row above the counter with small sparks, deep purple night behind, empty space at the upper left for a title.",
+      "transparent": false,
+      "plain": true
+    }
+  ]
+}

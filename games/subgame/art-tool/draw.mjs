@@ -1,0 +1,299 @@
+// Draws the pictures of the launch games with the installed Codex CLI and its built-in image tool.
+//
+//   node games/subgame/art-tool/draw.mjs                          one trial picture (hyakki/hero), then stop
+//   node games/subgame/art-tool/draw.mjs --game hyakki --all      every missing picture of one game
+//   node games/subgame/art-tool/draw.mjs --game hyakki --limit 3  only the next 3 missing pictures
+//   node games/subgame/art-tool/draw.mjs --game hyakki --only lantern,boss [--redo]
+//   node games/subgame/art-tool/draw.mjs --list                   what exists and what is missing, free
+//   node games/subgame/art-tool/draw.mjs --game hyakki --refit    finished files again from the originals, free
+//
+// Uses the ChatGPT login of Codex only. API keys are never read and never passed on. Originals and
+// logs stay in art-tool/build (ignored by git); finished files go into the game's own folder.
+import { spawn, spawnSync } from 'node:child_process';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { homedir, tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
+import { Reject, fit } from './fit.mjs';
+import { readPng, rotate90, writePng } from './png.mjs';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const TESTED = '0.179.0';
+const TRIAL = { game: 'hyakki', name: 'hero' };
+const TIMEOUT = Number(process.env.ART_TIMEOUT_MS) || 10 * 60_000;
+// The tests point these two at a scratch folder.
+const gamesDir = resolve(process.env.ART_GAMES ?? join(here, '..'));
+const buildDir = resolve(process.env.ART_BUILD ?? join(here, 'build'));
+
+const stop = (text) => { console.error('\n停止：' + text); process.exit(1); };
+
+// ───────── options and lists ─────────
+
+let opt;
+try {
+  opt = parseArgs({ options: { game: { type: 'string' }, only: { type: 'string' }, limit: { type: 'string' }, all: { type: 'boolean' }, redo: { type: 'boolean' }, refit: { type: 'boolean' }, list: { type: 'boolean' } } }).values;
+} catch (e) { stop('参数不对：' + e.message); }
+
+const games = readdirSync(join(here, 'manifests')).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5));
+if (opt.game && !games.includes(opt.game)) stop(`没有这个游戏：${opt.game}。可以用：${games.join('、')}`);
+if (opt.limit && !/^[1-9]\d*$/.test(opt.limit)) stop('--limit 后面要写一个正整数');
+if (opt.redo && !opt.only) stop('--redo 要和 --only 一起用，避免把全部图重画一遍');
+const wantsMany = opt.all || opt.limit || opt.only || opt.refit;
+if (wantsMany && !opt.game) stop('要写明是哪个游戏，例如 --game hyakki');
+if (opt.game && !wantsMany && !opt.list) stop('要写明画多少：--all、--limit 数量，或者 --only 名字');
+
+function load(game) {
+  const m = JSON.parse(readFileSync(join(here, 'manifests', game + '.json'), 'utf8'));
+  return m.items.map((it) => ({
+    ...it, game, text: [it.plain ? '' : m.style, it.prompt].filter(Boolean).join('\n'),
+    transparent: it.transparent ?? true,
+    size: it.sheet ? [it.sheet.cell[0] * it.sheet.cols, it.sheet.cell[1] * it.sheet.rows] : it.size,
+    out: join(gamesDir, game, it.file), raw: join(buildDir, game, it.name + '.png'), log: join(buildDir, game, it.name + '.log'),
+  }));
+}
+const label = (it) => `${it.game}/${it.name}`;
+
+// ───────── finished files ─────────
+
+/** Makes the finished file from the original and reads it back. Throws Reject when unusable. */
+function finish(it, all) {
+  const peer = (name) => all.find((q) => q.name === name);
+  let made;
+  if (it.rotate) {
+    const from = peer(it.rotate);
+    if (!existsSync(from.out)) throw new Reject(`要先有 ${it.rotate}`);
+    made = { img: rotate90(readPng(readFileSync(from.out))), notes: [] };
+  } else {
+    let img;
+    try { img = readPng(readFileSync(it.raw)); } catch (e) { throw new Reject('图片文件读不出来：' + e.message); }
+    const twin = it.twin && existsSync(peer(it.twin).raw) ? readPng(readFileSync(peer(it.twin).raw)) : null;
+    made = fit(img, it, twin);
+    made.notes.unshift(`原图 ${img.w}×${img.h}`);
+  }
+  const bytes = writePng(made.img, !it.transparent), back = readPng(bytes);
+  if (back.w !== it.size[0] || back.h !== it.size[1]) throw new Reject(`成品是 ${back.w}×${back.h}，清单要 ${it.size.join('×')}`);
+  mkdirSync(dirname(it.out), { recursive: true });
+  writeFileSync(it.out + '.tmp', bytes);
+  renameSync(it.out + '.tmp', it.out);
+  return made.notes;
+}
+
+function state(it) {
+  if (!existsSync(it.out)) return existsSync(it.raw) ? 'original' : 'missing';
+  try { const p = readPng(readFileSync(it.out)); return p.w === it.size[0] && p.h === it.size[1] ? 'done' : 'wrong'; } catch { return 'wrong'; }
+}
+
+// ───────── Codex ─────────
+
+/** Only what a program needs to run. Everything else, API keys above all, is left out. */
+const childEnv = Object.fromEntries(Object.entries(process.env).filter(([k]) =>
+  /^(HOME|PATH|USER|LOGNAME|SHELL|LANG|LC_\w+|TERM|TMPDIR|CODEX_HOME|https?_proxy|no_proxy|all_proxy|SSL_CERT_FILE|SSL_CERT_DIR|FAKE_\w+)$/i.test(k)));
+const codexHome = process.env.CODEX_HOME || join(homedir(), '.codex');
+let codex = '';
+let running = null;
+
+function checkCodex() {
+  const run = (...args) => spawnSync(codex, args, { env: childEnv, encoding: 'utf8', timeout: 30_000 });
+  for (codex of [process.env.ART_CODEX, 'codex', join(homedir(), '.local', 'bin', 'codex')].filter(Boolean)) if (!run('--version').error) break;
+  const version = run('--version');
+  if (version.error || version.status) stop('找不到 codex 命令，或者它启动不了。');
+  const number = /\d+\.\d+\.\d+\S*/.exec(version.stdout)?.[0];
+  if (number !== TESTED) console.log(`注意：codex 是 ${number}，这个工具按 ${TESTED} 写的。`);
+  const login = run('login', 'status'), said = (login.stdout + login.stderr).trim();
+  if (!/Logged in using ChatGPT/i.test(said)) stop(`codex 不是用 ChatGPT 登录的，没有画图。它的回答：${said || '（空）'}`);
+}
+
+/** Where Codex keeps its login is the one personal setting still needed when the rest is ignored. */
+function loginStore() {
+  try { return /^\s*cli_auth_credentials_store\s*=\s*"(\w+)"/m.exec(readFileSync(join(codexHome, 'config.toml'), 'utf8'))?.[1]; } catch { return undefined; }
+}
+
+function brief(it, refs) {
+  const [w, h] = it.size, ratio = w / h, shape = ratio > 1.15 ? 'landscape' : ratio < 0.87 ? 'portrait' : 'square';
+  const lines = [it.text, ''];
+  if (it.sheet) {
+    const { cols, rows, cell } = it.sheet;
+    lines.push(`Layout: one sprite sheet with exactly ${cols} columns and ${rows} row${rows > 1 ? 's' : ''}, ${cols * rows} frames, every cell the same size, each cell ${cell[0]}:${cell[1]} wide to high. One pose in the middle of each cell with wide empty space around it; nothing touches or crosses into a neighbouring cell. Same character, same size, same colours and same direction in every frame, feet at the same height within a row. No grid lines, no frame numbers.`);
+  } else if (it.tile) lines.push(`Layout: one very wide low horizontal strip, about ${ratio.toFixed(1)}:1, reaching from the left edge to the right edge of a landscape canvas, straight bottom, transparent above. The left and right ends match in height and colour.`);
+  else if (it.transparent) lines.push(`Layout: ${shape} canvas, the complete subject centred with a small empty space on all sides, proportions about ${w}:${h} wide to high.`);
+  else lines.push(`Layout: ${shape} canvas, as close to ${w}:${h} as possible. The picture will be cropped to exactly ${w}:${h} around its centre, so keep everything important well inside that area.`);
+  if (it.transparent) lines.push('Background: fully transparent, real alpha. No backdrop, no checkerboard pattern, no glow filling the canvas.');
+  if (refs.length) lines.push(it.refUse === 'same'
+    ? 'Reference image: this is the same thing in another state. Keep its position, size, outline, colours and drawing style exactly; change only what is described above.'
+    : 'Reference image: only for drawing style, colours and line quality. Do not copy its subject.');
+  return `Create one image with the built-in image generation tool (image_gen). Rules:
+- Call the tool exactly once. Use the text between the lines as its prompt, unchanged.
+- transparent_background: ${it.transparent}
+- ${refs.length ? `referenced_image_paths: ${JSON.stringify(refs)}` : 'No reference images: leave out referenced_image_paths and num_last_images_to_include.'}
+- Use no other tool. Write no files, run no commands, never use an API key or a command line image script.
+- If the call fails, do not try again. Answer with the error text.
+- When it has worked, answer only: done
+----------
+${lines.join('\n').trim()}
+----------
+`;
+}
+
+/** One Codex run. Resolves to { file } or { error, fatal, hopeless }. */
+function generate(it, all) {
+  const cwd = mkdtempSync(join(tmpdir(), 'art-'));
+  const refs = (it.ref ? [it.ref] : []).map((name, i) => { const to = join(cwd, `reference${i + 1}.png`); copyFileSync(all.find((q) => q.name === name).raw, to); return to; });
+  const store = loginStore();
+  const off = ['shell_tool', 'unified_exec', 'apps', 'plugins', 'remote_plugin', 'hooks', 'browser_use', 'computer_use', 'goals', 'tool_suggest'];
+  const args = ['exec', '--json', '--ephemeral', '--ignore-user-config', '--ignore-rules', '--skip-git-repo-check', '--no-subagents',
+    '--sandbox', 'read-only', '--cd', cwd, ...refs.flatMap((r) => ['--image', r]), '--enable', 'image_generation', ...off.flatMap((f) => ['--disable', f]),
+    '-c', 'approval_policy="never"', '-c', 'web_search="disabled"', '-c', 'project_doc_max_bytes=0', ...(store ? ['-c', `cli_auth_credentials_store="${store}"`] : []), '-'];
+  const prompt = brief(it, refs);
+  return new Promise((done) => {
+    const child = spawn(codex, args, { env: childEnv, cwd, stdio: ['pipe', 'pipe', 'pipe'] });
+    running = child;
+    let out = '', err = '', late = false;
+    const timer = setTimeout(() => { late = true; child.kill('SIGTERM'); setTimeout(() => child.kill('SIGKILL'), 5000).unref(); }, TIMEOUT);
+    child.stdout.setEncoding('utf8').on('data', (d) => { out += d; });
+    child.stderr.setEncoding('utf8').on('data', (d) => { err += d; });
+    child.stdin.on('error', () => {});
+    child.stdin.end(prompt);
+    let over = false;
+    const end = (code, problem) => {
+      if (over) return;
+      over = true;
+      clearTimeout(timer);
+      rmSync(cwd, { recursive: true, force: true });
+      mkdirSync(dirname(it.log), { recursive: true });
+      writeFileSync(it.log, `$ codex ${args.join(' ')}\n\n${prompt}\n--- stdout\n${out}\n--- stderr\n${err}\n--- exit ${code}\n`);
+      done(judge(code, problem ?? (late ? `超过 ${Math.round(TIMEOUT / 60_000)} 分钟没有画完` : null), out, err));
+    };
+    child.on('error', (e) => end(null, e.message));
+    child.on('close', (code) => end(code));
+  });
+}
+
+const QUOTA = /usage_limit|usage limit|out of credits|spend cap|rate.?limit|too many requests|\b429\b|insufficient_quota/i;
+const LOGIN = /not logged in|unauthorized|\b401\b|refresh token|oauth\/token|log ?in again|sign in again|token (is|has) (expired|revoked)/i;
+
+function judge(code, problem, out, err) {
+  const events = out.split('\n').flatMap((l) => { try { return [JSON.parse(l)]; } catch { return []; } });
+  const id = events.find((e) => e.type === 'thread.started')?.thread_id;
+  const dir = id && join(codexHome, 'generated_images', id);
+  const files = dir && existsSync(dir) ? readdirSync(dir).filter((f) => /\.(png|gif)$/.test(f)).map((f) => join(dir, f)).sort((a, b) => statSync(a).mtimeMs - statSync(b).mtimeMs) : [];
+  if (files.length) return { file: files.at(-1), count: files.length };
+  // A failed image call still ends with exit code 0; only stderr and the answer tell why.
+  const failed = events.find((e) => e.type === 'turn.failed')?.error?.message;
+  const tool = err.split('\n').filter((l) => /image generation|imagegen|ERROR codex_core::tools|^Error|not logged in/i.test(l)).join('\n');
+  const answer = events.filter((e) => e.item?.type === 'agent_message').at(-1)?.item.text;
+  const why = [problem, failed, tool, answer].filter(Boolean).join('\n') || `codex 没有给出图片（退出码 ${code}）`;
+  const short = why.replace(/\s+/g, ' ').slice(0, 400);
+  if (QUOTA.test(why)) return { error: '额度用完或请求太多：' + short, fatal: true };
+  if (LOGIN.test(why)) return { error: '登录有问题：' + short, fatal: true };
+  return { error: '没有出图：' + short, hopeless: /moderation|safety system|content policy/i.test(why) };
+}
+
+// ───────── one picture ─────────
+
+/** Draws and finishes one picture. `tries` is 1 for the trial and 2 otherwise. */
+async function draw(it, all, tries) {
+  for (let n = 1; ; n++) {
+    const from = Date.now();
+    const got = await generate(it, all);
+    const seconds = Math.round((Date.now() - from) / 1000);
+    let error = got.error;
+    if (got.file) {
+      mkdirSync(dirname(it.raw), { recursive: true });
+      copyFileSync(got.file, it.raw);
+      try {
+        const notes = finish(it, all);
+        if (got.count > 1) notes.push(`codex 这次画了 ${got.count} 张，用了最后一张`);
+        return { ok: true, seconds, notes };
+      } catch (e) {
+        if (!(e instanceof Reject)) throw e;
+        // Kept for looking at, but out of the way, so the next run draws again.
+        const bad = it.raw.replace(/\.png$/, `.rejected-${Date.now()}.png`);
+        renameSync(it.raw, bad);
+        error = `画出来了但不能用：${e.message}\n    原图留在 ${bad}`;
+      }
+    }
+    console.log(`  第 ${n} 次失败（${seconds} 秒）：${error}`);
+    if (got.fatal) return { fatal: true };
+    if (n >= tries || got.hopeless) return {};
+    console.log('  再试一次');
+  }
+}
+
+// ───────── main ─────────
+
+if (opt.list) {
+  for (const g of opt.game ? [opt.game] : games) {
+    const items = load(g), word = { done: '完成', original: '有原图，没有成品', missing: '没有', wrong: '尺寸不对' };
+    console.log(`\n${g}：${items.filter((i) => state(i) === 'done').length} / ${items.length}`);
+    for (const it of items) console.log(`  ${word[state(it)]}  ${it.name}  ${it.size.join('×')}  ${it.file}`);
+  }
+  process.exit(0);
+}
+
+const all = load(opt.game ?? TRIAL.game);
+if (opt.refit) {
+  let bad = 0;
+  for (const it of all) {
+    if (!it.rotate && !existsSync(it.raw)) continue;
+    try { console.log(`${label(it)}  ${finish(it, all).join('；')}`); } catch (e) { if (!(e instanceof Reject)) throw e; bad++; console.log(`${label(it)}  不能用：${e.message}`); }
+  }
+  process.exit(bad ? 1 : 0);
+}
+
+let list = all;
+if (!wantsMany) list = all.filter((i) => i.name === TRIAL.name);
+if (opt.only) {
+  const names = opt.only.split(',').map((s) => s.trim()).filter(Boolean), odd = names.filter((n) => !all.some((i) => i.name === n));
+  if (odd.length) stop('清单里没有：' + odd.join('、'));
+  list = all.filter((i) => names.includes(i.name));
+}
+if (!opt.redo) {
+  const before = list.length;
+  for (const it of list) if (state(it) === 'wrong') stop(`${it.out} 已经存在，但尺寸不对。没有动它。要重画请用 --only ${it.name} --redo`);
+  list = list.filter((i) => state(i) !== 'done');
+  if (before > list.length) console.log(`跳过已经完成的 ${before - list.length} 张。`);
+}
+if (opt.limit) list = list.slice(0, Number(opt.limit));
+if (!list.length) { console.log('没有要画的图。'); process.exit(0); }
+
+// Two runs at once would draw, and pay for, the same pictures twice.
+mkdirSync(buildDir, { recursive: true });
+const lock = join(buildDir, 'running.pid');
+if (existsSync(lock)) {
+  const pid = Number(readFileSync(lock, 'utf8'));
+  let alive = false;
+  try { process.kill(pid, 0); alive = pid > 0; } catch { /* that run is gone */ }
+  if (alive) stop('另一个窗口正在画图，等它结束再运行。');
+}
+writeFileSync(lock, String(process.pid));
+process.on('exit', () => rmSync(lock, { force: true }));
+for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { running?.kill('SIGTERM'); console.error('\n已中断。画好的图都保留，再运行同一条命令会接着画。'); process.exit(130); });
+
+if (list.some((i) => !i.rotate && (opt.redo || !existsSync(i.raw)))) checkCodex();
+console.log(`要做 ${list.length} 张，一张一张来。`);
+const begun = Date.now(), failed = [];
+let made = 0, inRow = 0, quit = '';
+for (const [n, it] of list.entries()) {
+  console.log(`\n[${n + 1}/${list.length}] ${label(it)}`);
+  const need = it.ref ?? it.twin;
+  let result;
+  if (need && !existsSync(all.find((q) => q.name === need).raw)) { console.log(`  跳过：要先画好 ${need}`); failed.push(it.name); continue; }
+  if (it.rotate || (!opt.redo && existsSync(it.raw))) {
+    try { result = { ok: true, seconds: 0, notes: finish(it, all) }; } catch (e) { if (!(e instanceof Reject)) throw e; console.log('  不能用：' + e.message); result = {}; }
+  } else result = await draw(it, all, wantsMany ? 2 : 1);
+  if (result.ok) {
+    made++; inRow = 0;
+    console.log(`  完成，${result.seconds} 秒，${it.size.join('×')}\n    成品 ${it.out}`);
+    if (!it.rotate) console.log(`    原图 ${it.raw}`);
+    for (const note of result.notes) console.log('    ' + note);
+    continue;
+  }
+  failed.push(it.name);
+  if (result.fatal) { quit = '额度或登录的问题，不再往下画。解决后运行同一条命令会接着画。'; break; }
+  if (++inRow >= 2) { quit = '连续两张都失败，不再往下画。'; break; }
+}
+console.log(`\n画好 ${made} 张，失败 ${failed.length} 张${failed.length ? `（${failed.join('、')}）` : ''}，用时 ${Math.round((Date.now() - begun) / 1000)} 秒。`);
+if (quit) stop(quit);
+if (failed.length) process.exit(1);
+if (!wantsMany) console.log('这是试画，只画一张。请看一下成品，再决定要不要画其余的。');
