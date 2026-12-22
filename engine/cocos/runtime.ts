@@ -332,6 +332,11 @@ export class Runtime {
     return false;
   }
 
+  /** Whether a key (KeyboardEvent.code) went down in this frame. For modules. */
+  keyPressed(code: string): boolean {
+    return this.keysPressed.has(toKeyCode(code));
+  }
+
   private stick(name: string): Vec2 {
     const def = this.def.actions[name];
     if (!def || def.kind !== 'stick') return { x: 0, y: 0 };
