@@ -2,9 +2,9 @@
 // site: same address, same port, no second program to start. Used by web/vite.config.ts only.
 
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, statSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { handle, type Deps } from './app.ts';
 import { supabaseAccounts } from './accounts.ts';
 import { ACCOUNTS } from './config.ts';
@@ -19,7 +19,23 @@ export async function devApi(file?: string) {
   await seed(db, { demo: true });
   const deps: Deps = { db, devLogin: true, accounts: ACCOUNTS, verifyAccount: supabaseAccounts(ACCOUNTS.url, ACCOUNTS.key) };
 
+  // A game added to seed.ts shows up at the next request, without starting the development server again.
+  const seedFile = resolve(here, 'seed.ts');
+  let seedAt = statSync(seedFile).mtimeMs;
+  const reseed = async () => {
+    const at = statSync(seedFile).mtimeMs;
+    if (at === seedAt) return;
+    seedAt = at;
+    try {
+      const fresh = await import(/* @vite-ignore */ `${pathToFileURL(seedFile).href}?at=${at}`) as { seed: typeof seed };
+      await fresh.seed(db, { demo: true });
+    } catch (e) {
+      console.error('seed.ts could not be read again:', e);
+    }
+  };
+
   return async (req: IncomingMessage, res: ServerResponse, url: string) => {
+    await reseed();
     const chunks: Buffer[] = [];
     for await (const c of req) chunks.push(c as Buffer);
     const headers = new Headers();
