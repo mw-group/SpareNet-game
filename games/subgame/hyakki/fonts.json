@@ -1,0 +1,6 @@
+{
+  "brush": { "from": "yujiboku", "to": "fonts/brush.ttf" },
+  "text": { "from": "kaiseitokumin", "weight": 800, "to": "fonts/text.ttf" },
+  "brush-zh": { "from": "mashanzheng", "to": "fonts/brush-zh.ttf" },
+  "text-zh": { "from": "notoserifsc", "weight": 800, "to": "fonts/text-zh.ttf" }
+}

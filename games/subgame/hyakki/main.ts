@@ -6,9 +6,10 @@
 // Everything on the field is pooled: actors are created once, then hidden and reused, and
 // every kind has a hard cap. The game moves all actors and checks all contacts itself, so
 // a level-up or pause menu freezes the field simply by not stepping it.
-import {
-  defineGame, type Actor, type Color, type Ctx, type ShapeDef, type UIBar, type UIText,
-} from '../../../engine/api/core';
+import { defineGame, type Actor, type Color, type Ctx, type ShapeDef, type TextDef } from '../../../engine/api/core';
+import { fx, type Emitter, type Fx } from '../../../engine/api/fx';
+import { skin, type Bar, type Face, type Skin, type SkinStyle } from '../../../engine/api/skin';
+import * as E from './effects';
 
 const W = 540;
 const H = 960;
@@ -16,12 +17,12 @@ const RUN_SECONDS = 300;
 const BOSS_AT = 240;
 const HIDDEN = 99999;
 
-const LAYER = { ground: -30, decor: -20, aura: -5, gem: 2, warn: 4, foe: 10, hero: 20, shot: 25, spark: 30, shade: 60, box: 64, label: 66 };
+const LAYER = { ground: -30, decor: -20, aura: -5, gem: 2, warn: 4, foe: 10, hero: 20, shot: 25, dark: 28, spark: 30, hud: 50, shade: 60, box: 64, label: 66 };
 
 const PAL = {
   ground: '#1b2738', paving: '#263449', grass: '#2c4a48', stone: '#5a6880', glow: '#ffc76a22', flame: '#ffd68a',
   ink: '#10131f', paper: '#fff6df', red: '#d8433b', gold: '#f3c04b', text: '#fdf6e3', dim: '#aab4cc',
-  hp: '#ff5d5d', xp: '#6fe0c8', panel: '#232c48', panelHi: '#33406a', bolt: '#fff3a0',
+  hp: '#ff6a5a', xp: '#6fe0c8', soot: '#3b3226',
 };
 
 // Pictures and the size they are shown at. The files (assets/img/<name>.png) hold more pixels than
@@ -29,17 +30,54 @@ const PAL = {
 // every other one with the coloured shapes below. See art.md.
 const SIZES: Record<string, [number, number]> = {
   hero: [64, 80], lantern: [48, 56], boss: [230, 230], wisp: [44, 44], umbrella: [60, 64], wall: [80, 88], crow: [60, 44], ink: [52, 52],
-  shiki: [36, 40], stoneLantern: [108, 120], peach: [36, 36], paving: [128, 64], grass: [32, 28], 'sky-night': [540, 960], 'sky-day': [540, 960],
+  shiki: [36, 40], stoneLantern: [108, 120], peach: [36, 36], paving: [128, 64], grass: [32, 28],
+  shot: [46, 22], bullet: [30, 30], gem: [26, 28], gemBig: [40, 42], lily: [58, 62], jizo: [56, 72], mossrock: [76, 56], stump: [70, 60], ground: [512, 512],
+  sigil: [200, 200], 'w-enso': [124, 124], 'stroke-ink': [540, 92], 'stroke-red': [760, 150], light: [250, 250], dark: [W * 1.4, H * 1.2], red: [W * 1.4, H * 1.2], 'sky-night': [540, 960], 'sky-day': [540, 960],
 };
 const ICON: [number, number] = [84, 84];
 const READY: string[] = [
   'hero', 'boss', 'lantern', 'wisp', 'umbrella', 'wall', 'crow', 'ink', 'shiki', 'stoneLantern', 'peach', 'paving', 'grass', 'sky-night', 'sky-day',
   'icon-ofuda', 'icon-haste', 'icon-power', 'icon-pierce', 'icon-barrier', 'icon-shiki', 'icon-thunder', 'icon-sandal', 'icon-bell', 'icon-sake', 'icon-peach',
 ];
+READY.push(
+  'shot', 'bullet', 'gem', 'gemBig', 'lily', 'jizo', 'mossrock', 'stump', 'ground', 'btn-main', 'btn-side', 'card', 'panel', 'plaque', 'bar',
+  'w-enso', 'w-bolt', 'w-blot', 'w-smoke', 'w-petal', 'w-scrap', 'sigil', 'stroke-ink', 'stroke-red', 'light', 'dark', 'red',
+);
 const IMAGES: Record<string, string> = Object.fromEntries(READY.map((name) => [name, `img/${name}.png`]));
-function picture(name: string): { image: string; size: { width: number; height: number } } {
+function picture(name: string, scale = 1): { image: string; size: { width: number; height: number } } {
   const [width, height] = SIZES[name] ?? ICON;
-  return { image: name, size: { width, height } };
+  return { image: name, size: { width: width * scale, height: height * scale } };
+}
+
+// ───────── Look: letters, lacquer, paper ─────────
+
+// Brush letters for titles and names, a firm book face for everything that must be read quickly.
+// Chinese has its own pair, because the Japanese faces lack its simplified characters. Its brush also has the bolder Latin letters.
+const FONTS: Record<string, Record<string, string>> = {
+  brush: { ja: 'fonts/brush.ttf', en: 'fonts/brush-zh.ttf', zh: 'fonts/brush-zh.ttf' },
+  text: { ja: 'fonts/text.ttf', en: 'fonts/text.ttf', zh: 'fonts/text-zh.ttf' },
+};
+const SHADE = { color: '#080a16', dy: -2, blur: 3 };
+type Letters = Partial<Omit<TextDef, 'text' | 'size'>>;
+const GILT: Letters = { gradient: ['#fff6cf', '#e2a63c'], outline: { color: '#2a1408', width: 4 }, shadow: SHADE };
+
+/** Nine-part pictures. `file` is how many picture pixels make one shown pixel. */
+const plate = (image: string, edges: [number, number, number, number], file = 3): Face => ({ image, inset: edges.map((n) => n * file) as [number, number, number, number], scale: 1 / file });
+const PLATES: Record<string, Face> = {
+  main: plate('btn-main', [44, 24, 44, 24]), side: plate('btn-side', [44, 24, 44, 24]), card: plate('card', [40, 34, 40, 34], 2), panel: plate('panel', [46, 50, 46, 50], 2), plaque: plate('plaque', [22, 18, 22, 18]), frame: plate('bar', [22, 10, 22, 10]),
+  mark: { color: '#ffd77722', radius: 22, border: { color: '#ffd777', width: 4 } },
+};
+const STYLE: SkinStyle = { panels: PLATES, bar: { back: { color: '#0a0c18', radius: 4 }, fill: { color: '#a5f5df', color2: '#36a894', radius: 4, gloss: 0.4 }, padding: 1 },
+  controls: { alpha: 0.75, button: { color: '#1b2140', color2: '#0a0c1c', border: { color: '#e0b054', width: 3 }, edge: 0, gloss: 0.2, text: { font: 'text', color: '#ffe3a0' } } } };
+// The bar over the hero is too low for a picture frame.
+const SMALL_BAR: SkinStyle = { bar: { back: { color: '#12141fd8', radius: 5, border: { color: '#e0b054', width: 1.5 } }, fill: { radius: 3, gloss: 0.4 }, padding: 2.5 } };
+let sk: Skin;
+let small: Skin;
+let fire: Fx;
+/** Every scene starts with its own set of plates and effects. */
+function dress(ctx: Ctx): void {
+  // The last skin of a scene also dresses the touch buttons, so the main one comes last.
+  small = skin(ctx, SMALL_BAR); sk = skin(ctx, STYLE); fire = fx(ctx, { layer: LAYER.spark, limit: 420 });
 }
 
 // ───────── Text ─────────
@@ -49,7 +87,7 @@ const TEXT = {
     title: '百鬼夜行', subtitle: '夜明けまで、生きのびろ', start: 'はじめる', best: 'ベスト', rank: 'ランキング',
     hintMove: '指でドラッグ / 矢印キーで移動', hintAttack: 'お札は自動で飛ぶ。よけて生きのびよう', hintGem: '魂を集めると強くなる',
     level: 'Lv', choose: 'ひとつ選ぶ', isNew: 'NEW', pause: 'ひと休み', resume: 'つづける', retry: 'もう一度', home: 'タイトルへ',
-    dawnIn: '夜明けまで', bossWarn: '夜の主が来る', swarm: '妖の群れ', elite: '大妖怪', win: '夜明け', winBoss: '夜の主を祓った',
+    dawnIn: '夜明けまで', bossWarn: '夜の主が来る', bossName: '夜の主', swarm: '妖の群れ', elite: '大妖怪', win: '夜明け', winBoss: '夜の主を祓った',
     lose: '力尽きた', revive: '広告を見て復活', giveUp: 'あきらめる', reviveTitle: 'まだ戦える？',
     kills: '祓った数', time: '生存', score: 'スコア', newBest: '新記録',
   },
@@ -57,7 +95,7 @@ const TEXT = {
     title: '百鬼夜行', subtitle: '活到天亮', start: '开始', best: '最高分', rank: '排行榜',
     hintMove: '手指拖动 / 方向键移动', hintAttack: '符咒会自动飞出，躲开妖怪活下去', hintGem: '收集魂魄会变强',
     level: 'Lv', choose: '选择一项', isNew: 'NEW', pause: '歇一会儿', resume: '继续', retry: '再来一次', home: '回到标题',
-    dawnIn: '距离天亮', bossWarn: '夜之主来了', swarm: '妖怪成群', elite: '大妖怪', win: '天亮了', winBoss: '祓除了夜之主',
+    dawnIn: '距离天亮', bossWarn: '夜之主来了', bossName: '夜之主', swarm: '妖怪成群', elite: '大妖怪', win: '天亮了', winBoss: '祓除了夜之主',
     lose: '力竭倒下', revive: '看广告复活', giveUp: '放弃', reviveTitle: '还能再战？',
     kills: '祓除', time: '存活', score: '得分', newBest: '新纪录',
   },
@@ -65,7 +103,7 @@ const TEXT = {
     title: 'HYAKKI', subtitle: 'Survive the night parade', start: 'Start', best: 'Best', rank: 'Ranking',
     hintMove: 'Drag, or use the arrow keys, to move', hintAttack: 'Talismans fly on their own. Stay alive', hintGem: 'Collect souls to grow stronger',
     level: 'Lv', choose: 'Choose one', isNew: 'NEW', pause: 'Paused', resume: 'Resume', retry: 'Try again', home: 'Title',
-    dawnIn: 'Until dawn', bossWarn: 'The Lord of the Night comes', swarm: 'A swarm gathers', elite: 'A great yokai', win: 'Dawn breaks', winBoss: 'The Lord is banished',
+    dawnIn: 'Until dawn', bossWarn: 'The Lord of the Night comes', bossName: 'Lord of the Night', swarm: 'A swarm gathers', elite: 'A great yokai', win: 'Dawn breaks', winBoss: 'The Lord is banished',
     lose: 'You fell', revive: 'Watch an ad to revive', giveUp: 'Give up', reviveTitle: 'Fight on?',
     kills: 'Banished', time: 'Survived', score: 'Score', newBest: 'New best',
   },
@@ -196,23 +234,20 @@ class Menu {
   private wait = 0.3;
   private done = false;
   constructor(private ctx: Ctx, private cx: number, private cy: number, w: number, h: number, private direct = true) {
-    this.cursor = ctx.world.spawn({ x: HIDDEN, y: 0, shape: { kind: 'rect', width: w + 12, height: h + 12, color: PAL.gold, radius: 20 }, layer: LAYER.box - 1 });
+    this.cursor = sk.panel({ x: HIDDEN, y: 0, width: w + 16, height: h + 16, style: 'mark', layer: LAYER.label + 1 });
     this.cursor.visible = false;
   }
   shade(color: Color): void { this.add(this.ctx.world.spawn({ x: this.cx, y: this.cy, shape: { kind: 'rect', width: W * 1.4, height: H * 1.2, color }, layer: LAYER.shade })); }
-  text(y: number, text: string, size: number, color: Color = PAL.text, x = 0): Actor {
-    const a = this.ctx.world.spawn({ x: this.cx + x, y: this.cy + y, text: { text, size, color, align: 'center' }, layer: LAYER.label });
+  text(y: number, text: string, size: number, color: Color = PAL.text, x = 0, more: Letters = {}): Actor {
+    const a = this.ctx.world.spawn({ x: this.cx + x, y: this.cy + y, text: { text, size, color, align: 'center', font: 'text', shadow: SHADE, ...more }, layer: LAYER.label });
     this.add(a);
     return a;
   }
-  shape(x: number, y: number, shape: ShapeDef, layer = LAYER.box): Actor {
-    const a = this.ctx.world.spawn({ x: this.cx + x, y: this.cy + y, shape, layer });
-    this.add(a);
-    return a;
-  }
+  panel(y: number, width: number, height: number): void { this.add(sk.panel({ x: this.cx, y: this.cy + y, width, height, style: 'panel', layer: LAYER.box - 2 })); }
+  picture(x: number, y: number, name: string, scale: number): void { this.add(this.ctx.world.spawn({ x: this.cx + x, y: this.cy + y, ...picture(name, scale), layer: LAYER.box })); }
   add(a: Actor): void { this.others.push(a); }
-  item(y: number, w: number, h: number, color: Color, fn: () => void, extras: Actor[], delay = 0, keep = false): void {
-    const a = this.ctx.world.spawn({ x: this.cx, y: this.cy + y, shape: { kind: 'rect', width: w, height: h, color, radius: 16 }, layer: LAYER.box });
+  item(y: number, w: number, h: number, style: string, fn: () => void, extras: Actor[], delay = 0, keep = false): void {
+    const a = sk.panel({ x: this.cx, y: this.cy + y, width: w, height: h, style, layer: LAYER.box });
     const it = { box: a, extras, x: this.cx, y: this.cy + y, fn, keep };
     const index = this.boxes.length;
     this.boxes.push(it);
@@ -225,8 +260,8 @@ class Menu {
     }
   }
   button(y: number, label: string, fn: () => void, primary = false, delay = 0, keep = false): void {
-    const t = this.ctx.world.spawn({ x: this.cx, y: this.cy + y, text: { text: label, size: 28, color: PAL.text, align: 'center' }, layer: LAYER.label });
-    this.item(y, 320, 66, primary ? PAL.red : PAL.panelHi, fn, [t], delay, keep);
+    const t = this.ctx.world.spawn({ x: this.cx, y: this.cy + y, text: { text: label, size: 31, align: 'center', font: 'brush', ...GILT, outline: { color: primary ? '#5a1410' : '#0c1024', width: 4 } }, layer: LAYER.label });
+    this.item(y, 330, 72, primary ? 'main' : 'side', fn, [t], delay, keep);
   }
   update(dt: number): void {
     if (this.done) return;
@@ -321,8 +356,7 @@ interface Foe {
 interface Shot { on: boolean; fig: Figure; x: number; y: number; vx: number; vy: number; angle: number; life: number; pierce: number; hit: number[] }
 interface Bullet { on: boolean; fig: Figure; x: number; y: number; vx: number; vy: number; life: number }
 interface Gem { on: boolean; fig: Figure; kind: 'gem' | 'gemBig' | 'peach'; x: number; y: number; value: number; pull: number; age: number }
-interface Spark { on: boolean; a: Actor; color: Color; vx: number; vy: number; life: number; full: number }
-interface Decor { fig: Figure; x: number; y: number; flip: number }
+interface Decor { fig: Figure; x: number; y: number; flip: number; light?: Actor }
 
 interface Outcome { win: boolean; bossDown: boolean; time: number; kills: number; level: number; score: number }
 
@@ -337,16 +371,23 @@ function makeDecor(ctx: Ctx): Decor[] {
   const list: Decor[] = [];
   const put = (name: string, n: number, layer: number): void => {
     for (let i = 0; i < n; i++) {
-      list.push({ fig: new Figure(ctx, name, layer), x: ctx.random.range(-DECOR_W / 2, DECOR_W / 2), y: ((i + ctx.random.range(0.1, 0.9)) / n - 0.5) * DECOR_H, flip: ctx.random.chance(0.5) ? 1 : -1 });
+      list.push({ fig: new Figure(ctx, name, layer), x: ctx.random.range(-DECOR_W / 2, DECOR_W / 2), y: ((i + ctx.random.range(0.1, 0.9)) / n - 0.5) * DECOR_H, flip: ctx.random.chance(0.5) ? 1 : -1,
+        light: name === 'stoneLantern' ? ctx.world.spawn({ x: HIDDEN, y: 0, ...picture('light'), layer: LAYER.decor - 1 }) : undefined });
     }
   };
-  put('paving', 9, LAYER.decor);
-  put('grass', 14, LAYER.decor + 1);
+  put('paving', 7, LAYER.decor);
+  put('grass', 9, LAYER.decor + 1);
+  put('lily', 7, LAYER.decor + 1.2);
+  put('mossrock', 4, LAYER.decor + 1.4);
+  put('stump', 2, LAYER.decor + 1.6);
+  put('jizo', 2, LAYER.decor + 1.8);
   put('stoneLantern', 4, LAYER.decor + 2);
+  // Dimmed, so that souls and yokai stand out against the scenery.
+  for (const d of list) if (!d.light) d.fig.alpha(0.78);
   return list;
 }
 function placeDecor(list: Decor[], cx: number, cy: number): void {
-  for (const d of list) { d.x = wrap(d.x, cx, DECOR_W); d.y = wrap(d.y, cy, DECOR_H); d.fig.put(d.x, d.y, d.flip); }
+  for (const d of list) { d.x = wrap(d.x, cx, DECOR_W); d.y = wrap(d.y, cy, DECOR_H); d.fig.put(d.x, d.y, d.flip); if (d.light) { d.light.x = d.x; d.light.y = d.y + 6; } }
 }
 
 // ───────── The run ─────────
@@ -382,15 +423,17 @@ class Run {
   private shots: Pool<Shot>;
   private bullets: Pool<Bullet>;
   private gems: Record<'gem' | 'gemBig' | 'peach', Pool<Gem>>;
-  private sparks: Record<string, Pool<Spark>> = {};
   private shikis: Figure[] = [];
-  private bolts: { a: Actor; life: number }[] = [];
   private aura: Actor;
-  private auraRim: Actor;
-  private ground: Actor;
+  private ground: { a: Actor; x: number; y: number }[] = [];
+  private dark: Actor;
+  private red: Actor;
+  private flies: Emitter;
+  private gloom: Emitter | null = null;
+  private bellTimer = 1;
+  private tailTimer = 0;
   private decor: Decor[];
-  private hpBack: Actor;
-  private hpFill: Actor;
+  private hpBar: Bar;
   private padRing: Actor;
   private padKnob: Actor;
   private charge: Actor;
@@ -406,32 +449,39 @@ class Run {
   private hintTime = 0;
   private moved = 0;
 
-  private timeText: UIText;
-  private levelText: UIText;
-  private killText: UIText;
-  private banner: UIText;
-  private bannerPlate: UIBar;
+  /** Everything fixed to the screen, with its place measured from the middle. */
+  private hud: { a: Actor; dx: number; dy: number }[] = [];
+  private timeText: Actor;
+  private levelText: Actor;
+  private killText: Actor;
+  private banner: Actor;
+  private bannerPlate: Actor;
   private bannerLeft = 0;
-  private xpBar: UIBar;
-  private bossBar: UIBar;
+  private xpBar: Bar;
+  private bossBar: Bar;
+  private bossFrame: Actor;
+  private bossName: Actor;
   private shownSecond = -1;
 
   constructor(private ctx: Ctx) {
     this.lang = langOf(ctx);
     this.t = TEXT[this.lang];
     const w = ctx.world;
-    this.ground = w.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: W * 1.4, height: H * 1.2, color: PAL.ground }, layer: LAYER.ground });
+    for (let i = 0; i < 12; i++) this.ground.push({ a: w.spawn({ x: 0, y: 0, ...picture('ground', 1.004), layer: LAYER.ground }), x: (i % 3) * 512, y: Math.floor(i / 3) * 512 });
     this.decor = makeDecor(ctx);
     // Drawn at radius 100 and scaled to the real size.
-    this.auraRim = w.spawn({ x: 0, y: 0, shape: { kind: 'circle', radius: 100, color: '#7fe8dc2a' }, layer: LAYER.aura });
-    this.aura = w.spawn({ x: 0, y: 0, shape: { kind: 'circle', radius: 94, color: '#7fe8dc1c' }, layer: LAYER.aura + 0.1 });
-    this.aura.visible = this.auraRim.visible = false;
+    this.aura = w.spawn({ x: 0, y: 0, ...picture('sigil'), layer: LAYER.aura });
+    this.aura.visible = false;
+    this.dark = w.spawn({ x: 0, y: 0, ...picture('dark'), layer: LAYER.dark });
+    this.red = w.spawn({ x: 0, y: 0, ...picture('red'), layer: LAYER.dark + 0.1 });
+    this.red.alpha = 0;
+    this.flies = fire.emitter(E.FIREFLIES, { x: 0, y: 0, rate: 5, layer: LAYER.dark + 0.5 });
     this.hero = new Figure(ctx, 'hero', LAYER.hero, 'hero');
-    this.hpBack = w.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: 54, height: 9, color: '#0b0f1ccc', radius: 4 }, layer: LAYER.hero + 1 });
-    this.hpFill = w.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: 50, height: 5, color: PAL.hp, radius: 2 }, layer: LAYER.hero + 1.1 });
-    this.padRing = w.spawn({ x: HIDDEN, y: 0, shape: { kind: 'circle', radius: 62, color: '#ffffff1c' }, layer: LAYER.shade - 2 });
-    this.padKnob = w.spawn({ x: HIDDEN, y: 0, shape: { kind: 'circle', radius: 25, color: '#ffffff55' }, layer: LAYER.shade - 1 });
-    this.charge = w.spawn({ x: HIDDEN, y: 0, shape: { kind: 'rect', width: 700, height: 130, color: '#ff5ca833', radius: 20 }, layer: LAYER.warn });
+    this.hpBar = small.bar({ x: 0, y: 0, width: 62, height: 11, value: 1, color: PAL.hp, layer: LAYER.hero + 1 });
+    this.padRing = w.spawn({ x: HIDDEN, y: 0, ...picture('w-enso'), layer: LAYER.hud - 2 });
+    this.padKnob = w.spawn({ x: HIDDEN, y: 0, shape: { kind: 'circle', radius: 22, color: '#fff2d266' }, layer: LAYER.hud - 1 });
+    this.padRing.alpha = 0.35;
+    this.charge = w.spawn({ x: HIDDEN, y: 0, ...picture('stroke-red'), layer: LAYER.warn });
     this.charge.visible = false;
 
     const foe = (kind: Kind) => new Pool<Foe>(KINDS[kind].cap, () => ({
@@ -444,20 +494,30 @@ class Run {
     const gem = (kind: Gem['kind'], cap: number) => new Pool<Gem>(cap, () => ({ on: false, fig: new Figure(ctx, kind, LAYER.gem, 'gem'), kind, x: 0, y: 0, value: 1, pull: 0, age: 0 }));
     this.gems = { gem: gem('gem', 50), gemBig: gem('gemBig', 8), peach: gem('peach', 4) };
 
-    const ui = ctx.ui;
-    this.xpBar = ui.bar({ anchor: 'top', dy: -10, width: W - 24, height: 12, color: PAL.xp, value: 0 });
-    // Empty bars serve as dark plates, so the numbers stay readable over a crowd.
-    ui.bar({ anchor: 'top-left', dx: 8, dy: -28, width: 100, height: 38, color: PAL.ink, value: 0 });
-    ui.bar({ anchor: 'top-right', dx: -8, dy: -28, width: 176, height: 38, color: PAL.ink, value: 0 });
-    ui.bar({ anchor: 'top', dy: -28, width: 136, height: 72, color: PAL.ink, value: 0 });
-    this.levelText = ui.text({ anchor: 'top-left', dx: 16, dy: -30, text: this.t.level + ' 1', size: 26, color: PAL.text, align: 'left' });
-    this.killText = ui.text({ anchor: 'top-right', dx: -16, dy: -30, text: this.t.kills + ' 0', size: 24, color: PAL.text, align: 'right' });
-    this.timeText = ui.text({ anchor: 'top', dy: -28, text: clock(RUN_SECONDS), size: 38, color: PAL.text });
-    ui.text({ anchor: 'top', dy: -74, text: this.t.dawnIn, size: 17, color: PAL.dim });
-    this.bossBar = ui.bar({ anchor: 'top', dy: -104, width: 380, height: 14, color: '#c07aff', value: 1 });
-    this.bossBar.visible = false;
-    this.bannerPlate = ui.bar({ anchor: 'center', dy: 285, width: 520, height: 50, color: PAL.ink, value: 0 });
-    this.banner = ui.text({ anchor: 'center', dy: 285, text: '', size: 27, color: PAL.gold });
+    const pin = (a: Actor, dx: number, dy: number): Actor => { this.hud.push({ a, dx, dy }); return a; };
+    const board = (dx: number, dy: number, width: number, height: number): void => { pin(sk.panel({ x: 0, y: 0, width, height, style: 'plaque', layer: LAYER.hud }), dx, dy); };
+    const word = (dx: number, dy: number, text: string, size: number, color: Color, more: Letters = {}): Actor => pin(w.spawn({ x: 0, y: 0, text: { text, size, color, align: 'center', font: 'text', shadow: SHADE, ...more }, layer: LAYER.hud + 2 }), dx, dy);
+    const top = Math.min(ctx.screen.height, H * 1.2) / 2;
+    // A bar lies inside its gold frame, clear of the ornaments at both ends.
+    const frame = (dy: number, width: number, height: number): Actor => pin(sk.panel({ x: 0, y: 0, width, height, style: 'frame', layer: LAYER.hud }), 0, dy);
+    frame(top - 17, W - 16, 24);
+    this.xpBar = sk.bar({ x: 0, y: 0, width: W - 58, height: 13, value: 0, layer: LAYER.hud + 1 });
+    pin(this.xpBar.actor, 0, top - 17);
+    board(-W / 2 + 66, top - 56, 116, 46);
+    board(W / 2 - 92, top - 56, 168, 46);
+    board(0, top - 72, 158, 78);
+    this.levelText = word(-W / 2 + 66, top - 56, this.t.level + ' 1', 25, PAL.gold);
+    this.killText = word(W / 2 - 92, top - 56, this.t.kills + ' 0', 24, PAL.text);
+    this.timeText = word(0, top - 60, clock(RUN_SECONDS), 40, PAL.text, { gradient: ['#ffffff', '#ffdf9a'] });
+    word(0, top - 93, this.t.dawnIn, 19, '#e6d9b8');
+    this.bossFrame = frame(top - 156, 440, 28);
+    this.bossBar = sk.bar({ x: 0, y: 0, width: 394, height: 16, value: 1, color: '#b06cf0', layer: LAYER.hud + 1 });
+    pin(this.bossBar.actor, 0, top - 156);
+    this.bossName = word(0, top - 130, this.t.bossName, 25, PAL.text, { font: 'brush', gradient: ['#ffffff', '#cda6ff'], outline: { color: '#180c30', width: 4 } });
+    this.showBoss(false);
+    this.bannerPlate = pin(w.spawn({ x: 0, y: 0, ...picture('stroke-ink'), layer: LAYER.hud }), 0, 268);
+    this.bannerPlate.alpha = 0.9;
+    this.banner = word(0, 268, ' ', 27, PAL.gold, { gradient: ['#fff6cf', '#f0bf5c'] });
     ctx.platform.event('level_start');
     ctx.audio.music('night', { volume: 0.45 });
     this.hint(this.t.hintMove, 60);
@@ -468,11 +528,12 @@ class Run {
   private get maxHp(): number { return 100 + this.up.sake * 20; }
   private get power(): number { return 1 + this.up.power * 0.22; }
   private get speed(): number { return 185 * (1 + this.up.sandal * 0.1); }
+  private get reach(): number { return 78 + this.up.bell * 48; }
   private get auraSize(): number { return 82 + this.up.barrier * 13; }
   private get need(): number { return 3 + Math.floor(this.level * 2.2 + this.level * this.level * 0.18); }
   private get score(): number { return this.kills * 10 + Math.floor(this.time) * 10 + (this.bossDown ? 3000 : 0); }
 
-  private hint(text: string, seconds: number): void { this.banner.set(text); this.showBanner(true); this.bannerLeft = seconds; }
+  private hint(text: string, seconds: number): void { this.banner.setText(text); this.banner.scaleX = this.banner.scaleY = Math.min(1, 425 / Math.max(1, this.banner.width)); this.showBanner(true); this.bannerLeft = seconds; }
   private showBanner(on: boolean): void { this.banner.visible = this.bannerPlate.visible = on; }
 
   // ───── frame ─────
@@ -482,7 +543,7 @@ class Run {
     if (this.mode === 'menu') { this.menu?.update(dt); return; }
     if (this.mode === 'over') return;
     if (this.freeze > 0) { this.freeze -= dt; return; }
-    if (this.mode === 'dying') { this.moveSparks(dt); return; }
+    if (this.mode === 'dying') return;
     if (this.ctx.input.pressed('menu')) { this.openPause(); return; }
 
     this.time += dt;
@@ -493,7 +554,6 @@ class Run {
     this.moveShots(dt);
     this.moveBullets(dt);
     this.moveGems(dt);
-    this.moveSparks(dt);
     this.draw(dt);
     if (this.mode !== 'play') return;
     if (this.time >= RUN_SECONDS) this.finish(true);
@@ -556,10 +616,12 @@ class Run {
         this.hint(this.t.bossWarn, 3);
         this.ctx.platform.event('boss_start');
         sfx(this.ctx, 'boss', 1);
-        this.ctx.camera.shake(4, 0.4);
-        this.addFoe('boss', this.x, this.y + 720);
-        this.bossBar.visible = true;
-        this.bossBar.set(1);
+        // Ink rises where he comes in, and goes with him for a moment.
+        this.addFoe('boss', this.x, this.y + 640);
+        this.gloom = fire.emitter(E.GLOOM, { x: this.x, y: this.y + 640, rate: 16, layer: LAYER.foe - 1 });
+        this.gloomLeft = 6;
+        this.showBoss(true);
+        this.bossBar.value = 1;
       }
     }
     this.spawnTimer -= dt;
@@ -685,9 +747,9 @@ class Run {
         f.punch = 1; f.act = angry ? 2 : 2.8;
       }
     } else if (f.step === 1) {
-      this.charge.alpha = 0.5 + 0.5 * Math.sin(this.time * 22);
+      this.charge.alpha = 0.55 + 0.2 * Math.sin(this.time * 9);
       f.punch = 0.5;
-      if (f.act <= 0) { f.step = 2; f.act = 0.75; this.charge.visible = false; this.charge.x = HIDDEN; this.ctx.camera.shake(3, 0.3); }
+      if (f.act <= 0) { f.step = 2; f.act = 0.75; this.charge.visible = false; this.charge.x = HIDDEN; }
     } else if (f.step === 2) {
       f.vx = Math.cos(this.bossAim) * 760; f.vy = Math.sin(this.bossAim) * 760;
       if (f.act <= 0) { f.step = 0; f.act = angry ? 1.6 : 2.4; }
@@ -701,15 +763,16 @@ class Run {
     }
   }
   private bossAim = 0;
+  private gloomLeft = 0;
 
   private hurt(amount: number, ux: number, uy: number): void {
     if (this.safe > 0 || this.mode !== 'play') return;
     this.hp -= amount;
     this.safe = 0.7;
     this.vx += ux * 260; this.vy += uy * 260;
-    this.burst(this.x, this.y, PAL.hp, 6, 220);
-    this.ctx.camera.shake(4, 0.18);
-    this.freeze = 0.05;
+    fire.burst(E.HURT, this.x, this.y);
+    this.red.alpha = 0.7;
+    this.freeze = 0.04;
     sfx(this.ctx, 'hurt', 0.9);
     if (this.hp <= 0) this.fall();
   }
@@ -737,12 +800,14 @@ class Run {
       const size = this.auraSize;
       this.auraTimer -= dt;
       const tick = this.auraTimer <= 0;
+      let burnt = false;
       if (tick) this.auraTimer = 0.45;
       for (const f of this.live) {
         if (!f.on || Math.hypot(f.x - this.x, f.y - this.y) > size + f.r) continue;
         f.slow = true;
-        if (tick) this.strike(f, (4 + this.up.barrier * 3) * this.power, 0);
+        if (tick) { burnt = true; this.strike(f, (4 + this.up.barrier * 3) * this.power, 0); }
       }
+      if (burnt) fire.burst(E.rim(size), this.x, this.y, { layer: LAYER.aura + 0.1 });
     }
 
     if (this.up.shiki) {
@@ -756,6 +821,11 @@ class Run {
           else if (f.on && f.kind === 'boss' && random.chance(dt * 2.2) && Math.hypot(f.x - x, f.y - y) < f.r + 17) this.strike(f, (11 + n * 2) * this.power, 0);
         }
       }
+    }
+
+    if (this.up.bell) {
+      this.bellTimer -= dt;
+      if (this.bellTimer <= 0) { this.bellTimer = 3.2; fire.burst(E.wave(this.reach), this.x, this.y, { layer: LAYER.aura + 0.2 }); }
     }
 
     if (this.up.thunder) {
@@ -784,6 +854,10 @@ class Run {
   }
 
   private moveShots(dt: number): void {
+    // A little light stays behind every flying charm.
+    this.tailTimer -= dt;
+    const tail = this.tailTimer <= 0;
+    if (tail) this.tailTimer = 0.045;
     for (const s of this.shots.items) {
       if (!s.on) continue;
       s.life -= dt; s.x += s.vx * dt; s.y += s.vy * dt;
@@ -794,19 +868,18 @@ class Run {
         if (!f.on || Math.abs(f.x - s.x) > r || Math.abs(f.y - s.y) > r || s.hit.indexOf(f.id) >= 0) continue;
         s.hit.push(f.id);
         this.strike(f, 10 * this.power, 120, s.vx / 540, s.vy / 540);
+        fire.burst(E.HIT, s.x + s.vx * 0.012, s.y + s.vy * 0.012);
         sfx(this.ctx, 'hit', 0.3, 0.06);
         if (s.pierce-- <= 0) gone = true;
       }
-      if (gone) { s.on = false; s.fig.show(false); } else s.fig.put(s.x, s.y, 1, 1, 1, s.angle);
+      if (gone) { s.on = false; s.fig.show(false); } else { s.fig.put(s.x, s.y, 1, 1, 1, s.angle); if (tail) fire.burst(E.TAIL, s.x - s.vx * 0.03, s.y - s.vy * 0.03, { layer: LAYER.shot - 0.5 }); }
     }
   }
 
   private bolt(f: Foe): void {
-    let b = this.bolts.find((q) => q.life <= 0);
-    if (!b) { b = { a: this.ctx.world.spawn({ x: HIDDEN, y: 0, shape: { kind: 'rect', width: 12, height: 620, color: PAL.bolt, radius: 6 }, layer: LAYER.spark + 1 }), life: 0 }; this.bolts.push(b); }
     const { x, y } = f;
-    b.life = 0.2; b.a.visible = true; b.a.x = x; b.a.y = y + 300; b.a.alpha = 1; b.a.scaleX = 1.4;
-    this.burst(x, y, PAL.bolt, 7, 280);
+    fire.burst(E.BOLT, x, y + 268);
+    fire.burst(E.THUNDER, x, y);
     sfx(this.ctx, 'thunder', 0.5, 0.1);
     for (const g of this.live) if (g.on && Math.hypot(g.x - x, g.y - y) < 62 + g.r) this.strike(g, (24 + this.up.thunder * 9) * this.power, 60);
   }
@@ -819,11 +892,11 @@ class Run {
       const dx = ux ?? (f.x - this.x), dy = uy ?? (f.y - this.y), l = Math.hypot(dx, dy) || 1, k = knock / (f.elite ? 6 : f.kind === 'wall' ? 3 : 1);
       f.kx += (dx / l) * k; f.ky += (dy / l) * k;
     }
-    if (f.kind === 'boss') this.bossBar.set(f.hp / f.full);
+    if (f.kind === 'boss') this.bossBar.value = Math.max(0, f.hp / f.full);
     if (f.hp > 0) return;
     this.kills++;
-    this.killText.set(this.t.kills + ' ' + this.kills);
-    this.burst(f.x, f.y, KINDS[f.kind].color, f.kind === 'boss' ? 26 : f.elite ? 14 : 5, f.kind === 'boss' ? 520 : 230);
+    this.killText.setText(this.t.kills + ' ' + this.kills);
+    fire.burst(f.kind === 'boss' ? E.BANISH : E.dissolve(KINDS[f.kind].color, f.r * 2), f.x, f.y);
     sfx(this.ctx, 'kill', 0.4, 0.07);
     this.drop(f);
     if (f.kind === 'boss') {
@@ -831,7 +904,7 @@ class Run {
       this.finish(true);
       return;
     }
-    if (f.elite) { this.freeze = 0.08; this.ctx.camera.shake(3, 0.2); this.addGem('gemBig', f.x, f.y, this.need); this.addGem('peach', f.x + 34, f.y, 0); }
+    if (f.elite) { this.freeze = 0.06; this.addGem('gemBig', f.x, f.y, this.need); this.addGem('peach', f.x + 34, f.y, 0); }
     else {
       this.addGem('gem', f.x, f.y, KINDS[f.kind].soul);
       if (this.ctx.random.chance(0.008)) this.addGem('peach', f.x + 20, f.y, 0);
@@ -869,7 +942,7 @@ class Run {
   }
 
   private moveGems(dt: number): void {
-    const reach = 78 + this.up.bell * 48;
+    const reach = this.reach;
     for (const pool of [this.gems.gem, this.gems.gemBig, this.gems.peach]) for (const g of pool.items) {
       if (!g.on) continue;
       g.age += dt;
@@ -882,6 +955,7 @@ class Run {
       if (d < 24) {
         g.on = false; g.fig.show(false);
         if (g.kind === 'peach') { this.heal(30); continue; }
+        fire.burst(E.SOUL, this.x, this.y, { scale: g.kind === 'gemBig' ? 1.7 : 1 });
         this.gain(g.value);
         sfx(this.ctx, 'soul' + (1 + (this.xp % 3)), 0.35, 0.04);
         continue;
@@ -893,48 +967,15 @@ class Run {
 
   private heal(n: number): void {
     this.hp = Math.min(this.maxHp, this.hp + n);
-    this.burst(this.x, this.y, '#ff9ab0', 8, 160);
+    fire.burst(E.HEAL, this.x, this.y);
     sfx(this.ctx, 'heal', 0.7);
   }
 
   private gain(n: number): void {
     this.xp += n;
     while (this.xp >= this.need) { this.xp -= this.need; this.level++; this.queued++; }
-    this.xpBar.set(this.xp / this.need);
-    this.levelText.set(this.t.level + ' ' + this.level);
-  }
-
-  // ───── sparks ─────
-
-  private burst(x: number, y: number, color: Color, n: number, speed: number): void {
-    const pool = this.sparks[color] ?? (this.sparks[color] = new Pool<Spark>(color === KINDS.boss.color ? 26 : 14, () => ({
-      on: false, a: this.ctx.world.spawn({ x: HIDDEN, y: 0, shape: { kind: 'circle', radius: 6, color }, layer: LAYER.spark }), color, vx: 0, vy: 0, life: 0, full: 1,
-    })));
-    for (let i = 0; i < n; i++) {
-      const s = pool.take();
-      if (!s) return;
-      const a = this.ctx.random.range(0, Math.PI * 2), v = speed * this.ctx.random.range(0.35, 1);
-      s.a.x = x; s.a.y = y; s.a.visible = true;
-      s.vx = Math.cos(a) * v; s.vy = Math.sin(a) * v;
-      s.life = s.full = this.ctx.random.range(0.25, 0.5);
-    }
-  }
-
-  private moveSparks(dt: number): void {
-    for (const key of Object.keys(this.sparks)) for (const s of this.sparks[key].items) {
-      if (!s.on) continue;
-      s.life -= dt;
-      if (s.life <= 0) { s.on = false; s.a.visible = false; s.a.x = HIDDEN; continue; }
-      const k = s.life / s.full;
-      s.a.x += s.vx * k * dt; s.a.y += s.vy * k * dt;
-      s.a.scaleX = s.a.scaleY = k;
-    }
-    for (const b of this.bolts) {
-      if (b.life <= 0) continue;
-      b.life -= dt;
-      b.a.alpha = clamp(b.life / 0.2, 0, 1); b.a.scaleX = b.a.alpha * 1.4;
-      if (b.life <= 0) { b.a.visible = false; b.a.x = HIDDEN; }
-    }
+    this.xpBar.value = this.xp / this.need;
+    this.levelText.setText(this.t.level + ' ' + this.level);
   }
 
   // ───── drawing ─────
@@ -944,21 +985,25 @@ class Run {
     const k = 1 - Math.exp(-dt * 9);
     cam.x += (this.x - cam.x) * k;
     cam.y += (this.y - cam.y) * k;
-    this.ground.x = cam.x; this.ground.y = cam.y;
+    for (const g of this.ground) { g.a.x = g.x = wrap(g.x, cam.x, 1536); g.a.y = g.y = wrap(g.y, cam.y, 2048); }
+    this.dark.x = this.red.x = this.flies.x = cam.x; this.dark.y = this.red.y = this.flies.y = cam.y;
+    if (this.red.alpha > 0) this.red.alpha = Math.max(0, this.red.alpha - dt * 1.6);
+    for (const h of this.hud) { h.a.x = cam.x + h.dx; h.a.y = cam.y + h.dy; }
     placeDecor(this.decor, cam.x, cam.y);
 
     const moving = Math.min(1, Math.hypot(this.vx, this.vy) / 120), hop = Math.sin(this.walk) ** 2; // one soft low wave a step, no kink
     if (this.mode === 'play') this.hero.put(this.x, this.y + hop * 2.5 * moving, this.flip, 1, 1 + Math.sin(this.time * 2.6) * 0.01 * (1 - moving), -this.vx * 0.02);
-    this.hero.alpha(this.safe > 0 ? 0.7 + 0.25 * Math.sin(this.time * 20) : 1);
+    this.hero.alpha(this.safe > 0 ? 0.75 + 0.2 * Math.sin(this.time * 12) : 1);
     const v = clamp(this.hp / this.maxHp, 0, 1);
-    this.hpBack.x = this.x; this.hpBack.y = this.hpFill.y = this.y - 38;
-    this.hpFill.scaleX = Math.max(0.001, v); this.hpFill.x = this.x - 25 * (1 - v);
+    this.hpBar.actor.x = this.x; this.hpBar.actor.y = this.y - 50;
+    this.hpBar.value = v;
 
     if (this.up.barrier) {
-      const s = (this.auraSize / 100) * (1 + 0.02 * Math.sin(this.time * 5));
-      this.aura.visible = this.auraRim.visible = true;
-      this.aura.x = this.auraRim.x = this.x; this.aura.y = this.auraRim.y = this.y;
-      this.aura.scaleX = this.aura.scaleY = this.auraRim.scaleX = this.auraRim.scaleY = s;
+      this.aura.visible = true;
+      this.aura.x = this.x; this.aura.y = this.y;
+      this.aura.scaleX = this.aura.scaleY = this.auraSize / 92;
+      this.aura.angle = this.time * 9;
+      this.aura.alpha = 0.5;
     }
 
     for (const f of this.live) {
@@ -968,6 +1013,12 @@ class Run {
       const lift = f.kind === 'umbrella' && f.step ? Math.sin((1 - f.act / 0.42) * Math.PI) * 20 : 0;
       const turn = f.kind === 'crow' ? (Math.atan2(f.vy, f.vx) * 180) / Math.PI - (f.flip < 0 ? 180 : 0) : 0;
       f.fig.put(f.x, f.y + lift, f.flip, f.size * p * (1 - bob), f.size * p * (1 + bob), turn);
+    }
+
+    if (this.gloom) {
+      const boss = this.live.find((f) => f.kind === 'boss');
+      if (boss) { this.gloom.x = boss.x; this.gloom.y = boss.y - 30; }
+      if ((this.gloomLeft -= dt) <= 0 || !boss) { this.gloom.stop(); this.gloom = null; }
     }
 
     const showPad = !!this.pad;
@@ -982,7 +1033,7 @@ class Run {
     }
 
     const left = Math.ceil(RUN_SECONDS - this.time);
-    if (left !== this.shownSecond) { this.shownSecond = left; this.timeText.set(clock(left)); }
+    if (left !== this.shownSecond) { this.shownSecond = left; this.timeText.setText(clock(left)); }
   }
   private lastPointer = { x: 0, y: 0 };
   /** Pointer in screen coordinates. Must be read before the camera moves in this frame. */
@@ -993,24 +1044,28 @@ class Run {
 
   // ───── menus ─────
 
+  private showBoss(on: boolean): void { this.bossFrame.visible = this.bossBar.actor.visible = this.bossName.visible = on; }
+
   private openMenu(w: number, h: number, direct: boolean): Menu {
     this.mode = 'menu';
     this.pad = null;
     this.padRing.visible = this.padKnob.visible = false;
     this.showBanner(false);
+    this.showBoss(false);
     this.menu = new Menu(this.ctx, this.ctx.camera.x, this.ctx.camera.y, w, h, direct);
-    this.menu.shade('#0a0e1cb8');
+    this.menu.shade('#080a18c4');
     return this.menu;
   }
   private resume(): void {
     this.menu = null; this.mode = 'play';
+    this.showBoss(this.live.some((f) => f.on && f.kind === 'boss'));
     if (this.bannerLeft > 0) this.showBanner(true);
   }
 
   private openPause(): void {
     sfx(this.ctx, 'tap');
-    const m = this.openMenu(320, 66, true);
-    m.text(150, this.t.pause, 48);
+    const m = this.openMenu(330, 72, true);
+    m.text(155, this.t.pause, 54, PAL.text, 0, { font: 'brush', ...GILT });
     m.button(55, this.t.resume, () => this.resume(), true);
     m.button(-32, this.t.retry, () => this.ctx.goto('play'), false, 0.04);
     m.button(-119, this.t.home, () => this.ctx.goto('title'), false, 0.08);
@@ -1018,9 +1073,8 @@ class Run {
     const got = (Object.keys(this.up) as UpId[]).filter((id) => id !== 'peach' && this.up[id] > 0);
     got.forEach((id, i) => {
       const x = ((i % 5) - (Math.min(5, got.length - Math.floor(i / 5) * 5) - 1) / 2) * 76, y = 325 - Math.floor(i / 5) * 80;
-      m.shape(x, y, { kind: 'circle', radius: 26, color: UPGRADES[id].color });
-      m.text(y, UPGRADES[id].seal, 28, PAL.paper, x);
-      m.text(y - 40, String(this.up[id]), 18, PAL.dim, x);
+      m.picture(x, y, 'icon-' + id, 0.68);
+      m.text(y - 42, String(this.up[id]), 21, PAL.gold, x);
     });
   }
 
@@ -1035,24 +1089,24 @@ class Run {
     if (this.level <= 4 && fresh.length && !picks.some((id) => fresh.indexOf(id) >= 0)) picks[random.int(0, 2)] = fresh[0];
     if (picks.length < 3) picks.push('peach');
 
-    const m = this.openMenu(470, 122, false);
-    const title = m.text(312, this.t.level + ' ' + this.level, 52, PAL.gold);
+    const m = this.openMenu(486, 132, false);
+    const title = m.text(322, this.t.level + ' ' + this.level, 58, PAL.gold, 0, { font: 'brush', ...GILT });
     title.scaleX = title.scaleY = 0.4;
     void title.tween({ scaleX: 1, scaleY: 1 }, 0.3, 'back');
-    m.text(262, this.t.choose, 24, PAL.dim);
+    m.text(266, this.t.choose, 25, '#e6d9b8');
     picks.forEach((id, i) => {
-      const u = UPGRADES[id], y = 160 - i * 146, w = this.ctx.world, cx = this.ctx.camera.x, cy = this.ctx.camera.y + y;
-      const label = (x: number, dy: number, text: string, size: number, color: Color): Actor => w.spawn({ x: cx + x, y: cy + dy, text: { text, size, color, align: 'center' }, layer: LAYER.label });
+      const u = UPGRADES[id], y = 158 - i * 150, w = this.ctx.world, cx = this.ctx.camera.x, cy = this.ctx.camera.y + y;
+      const label = (x: number, dy: number, text: string, size: number, color: Color): Actor => w.spawn({ x: cx + x, y: cy + dy, text: { text, size, color, align: 'center', font: size > 26 ? 'brush' : 'text' }, layer: LAYER.label });
       const icon = IMAGES['icon-' + id]
         ? [w.spawn({ x: cx - 178, y: cy, ...picture('icon-' + id), layer: LAYER.box + 1 })]
         : [w.spawn({ x: cx - 178, y: cy, shape: { kind: 'circle', radius: 42, color: u.color }, layer: LAYER.box + 1 }), label(-178, 0, u.seal, 44, PAL.paper)];
       const extras = [
         ...icon,
-        label(38, 24, u.name[this.lang], 28, PAL.text),
-        label(38, -20, u.desc[this.lang], 19, PAL.dim),
+        label(42, 22, u.name[this.lang], 34, '#241a12'),
+        label(42, -24, u.desc[this.lang], 21, PAL.soot),
       ];
-      if (id !== 'peach') extras.push(label(200, 44, this.up[id] ? this.t.level + ' ' + (this.up[id] + 1) : this.t.isNew, 17, this.up[id] ? PAL.xp : PAL.gold));
-      m.item(y, 470, 122, PAL.panel, () => this.take(id), extras, i * 0.05);
+      if (id !== 'peach') extras.push(label(178, 34, this.up[id] ? this.t.level + ' ' + (this.up[id] + 1) : this.t.isNew, 20, this.up[id] ? '#1d7566' : '#b5301f'));
+      m.item(y, 486, 132, 'card', () => this.take(id), extras, i * 0.05);
     });
   }
 
@@ -1067,7 +1121,7 @@ class Run {
       const dx = f.x - this.x, dy = f.y - this.y, d = Math.hypot(dx, dy) || 1;
       if (f.kind !== 'boss' && d < 170) { f.kx += (dx / d) * 420; f.ky += (dy / d) * 420; }
     }
-    this.burst(this.x, this.y, PAL.gold, 12, 340);
+    fire.burst(E.RISE, this.x, this.y);
   }
 
   // ───── ending ─────
@@ -1075,10 +1129,9 @@ class Run {
   private fall(): void {
     this.mode = 'dying';
     this.hero.show(false);
-    this.hpBack.visible = this.hpFill.visible = false;
+    this.hpBar.actor.visible = false;
     this.freeze = 0.12;
-    this.burst(this.x, this.y, PAL.paper, 14, 420);
-    this.ctx.camera.shake(6, 0.4);
+    fire.burst(E.FALL, this.x, this.y);
     sfx(this.ctx, 'over', 0.9);
     this.ctx.time.after(1.2, () => {
       if (!this.revived && this.ctx.platform.ads.rewardReady) this.openRevive();
@@ -1087,8 +1140,8 @@ class Run {
   }
 
   private openRevive(): void {
-    const m = this.openMenu(320, 66, false);
-    m.text(150, this.t.reviveTitle, 44);
+    const m = this.openMenu(330, 72, false);
+    m.text(155, this.t.reviveTitle, 48, PAL.text, 0, { font: 'brush', ...GILT });
     m.text(95, this.t.dawnIn + ' ' + clock(RUN_SECONDS - this.time), 26, PAL.gold);
     m.button(0, this.t.revive, () => {
       void this.ctx.platform.ads.reward().then((ok) => { if (ok) this.revive(); else this.leave(false); });
@@ -1099,8 +1152,8 @@ class Run {
   private revive(): void {
     this.revived = true;
     this.hp = this.maxHp * 0.6;
-    this.hpBack.visible = this.hpFill.visible = true;
-    for (const f of this.live) if (f.kind !== 'boss' && !f.elite) { this.burst(f.x, f.y, KINDS[f.kind].color, 2, 200); this.drop(f); }
+    this.hpBar.actor.visible = true;
+    for (const f of this.live) if (f.kind !== 'boss' && !f.elite) { fire.burst(E.dissolve(KINDS[f.kind].color, f.r * 2), f.x, f.y); this.drop(f); }
     this.live = this.live.filter((f) => f.on);
     for (const b of this.bullets.items) if (b.on) { b.on = false; b.fig.show(false); }
     this.safe = 2.5;
@@ -1111,10 +1164,10 @@ class Run {
   private finish(win: boolean): void {
     if (this.mode === 'over') return;
     this.mode = 'over';
-    this.bossBar.visible = false; this.showBanner(false); this.charge.visible = false;
+    this.showBoss(false); this.showBanner(false); this.charge.visible = false;
     this.pad = null; this.padRing.visible = this.padKnob.visible = false;
     sfx(this.ctx, 'dawn', 0.9);
-    this.ctx.camera.shake(5, 0.4);
+    fire.emitter(E.PETALS, { x: this.ctx.camera.x + 120, y: this.ctx.camera.y + 200, rate: 26, layer: LAYER.label });
     // Daylight washes over the field and the remaining yokai fade.
     for (const f of this.live) if (f.on) f.fig.alpha(0.35);
     const cam = this.ctx.camera;
@@ -1138,6 +1191,7 @@ class Backdrop {
   private walkers: { fig: Figure; x: number; y: number; kind: string; s: number }[] = [];
   private time = 0;
   constructor(ctx: Ctx, day: boolean) {
+    fire.emitter(day ? E.PETALS : E.EMBERS, { x: day ? 130 : 0, y: day ? 240 : -300, rate: day ? 9 : 7, layer: -10 });
     const rect = (y: number, h: number, color: Color, layer: number): void => { ctx.world.spawn({ x: 0, y, shape: { kind: 'rect', width: W * 1.1, height: h, color }, layer }); };
     const disc = (x: number, y: number, radius: number, color: Color, layer: number): void => { ctx.world.spawn({ x, y, shape: { kind: 'circle', radius, color }, layer }); };
     const sky = day ? 'sky-day' : 'sky-night';
@@ -1180,6 +1234,7 @@ export default defineGame({
   screen: { width: W, height: H, orientation: 'portrait' },
   assets: {
     images: IMAGES,
+    fonts: FONTS,
     sounds: {
       shot: 'sfx/shot.wav', hit: 'sfx/hit.wav', kill: 'sfx/kill.wav', soul1: 'sfx/soul1.wav', soul2: 'sfx/soul2.wav', soul3: 'sfx/soul3.wav',
       level: 'sfx/level.wav', pick: 'sfx/pick.wav', tap: 'sfx/tap.wav', hurt: 'sfx/hurt.wav', heal: 'sfx/heal.wav', thunder: 'sfx/thunder.wav',
@@ -1199,14 +1254,15 @@ export default defineGame({
       enter(ctx: Ctx) {
         const t = TEXT[langOf(ctx)];
         ctx.audio.music(null);
+        dress(ctx);
         backdrop = new Backdrop(ctx, false);
-        const m = (screenMenu = new Menu(ctx, 0, 0, 320, 66));
-        const title = m.text(170, t.title, 92, PAL.paper);
+        const m = (screenMenu = new Menu(ctx, 0, 0, 330, 72));
+        const title = m.text(180, t.title, 118, PAL.paper, 0, { font: 'brush', gradient: ['#fffbe8', '#f2b45a'], outline: { color: '#3a0f12', width: 7 }, shadow: { color: '#060812', dy: -5, blur: 10 } });
         title.scaleX = title.scaleY = 0.7;
         void title.tween({ scaleX: 1, scaleY: 1 }, 0.5, 'back');
-        m.text(92, t.subtitle, 26, PAL.gold);
+        m.text(90, t.subtitle, 28, PAL.gold);
         const best = ctx.save.get<number>('best', 0);
-        if (best > 0) m.text(48, t.best + ' ' + best, 22, PAL.dim);
+        if (best > 0) m.text(46, t.best + ' ' + best, 24, '#d9dff0');
         m.button(-40, t.start, () => ctx.goto('play'), true, 0.15);
         m.button(-125, t.rank, () => ctx.platform.rank.show(), false, 0.2, true);
       },
@@ -1214,7 +1270,9 @@ export default defineGame({
     },
 
     play: {
-      enter(ctx: Ctx) { run = new Run(ctx); },
+      // A finger anywhere steers, so only the pause button is drawn.
+      controls: ['menu'],
+      enter(ctx: Ctx) { dress(ctx); run = new Run(ctx); },
       update(_ctx: Ctx, dt: number) { run?.readPointer(); run?.update(dt); },
       leave() { run = null; },
     },
@@ -1226,6 +1284,7 @@ export default defineGame({
         const o = (data as Outcome | undefined) ?? { win: false, bossDown: false, time: 0, kills: 0, level: 1, score: 0 };
         ctx.audio.music(null);
         screenMenu = null;
+        dress(ctx);
         backdrop = new Backdrop(ctx, o.win);
         const before = ctx.save.get<number>('best', 0);
         if (o.score > before) ctx.save.set('best', o.score);
@@ -1233,19 +1292,19 @@ export default defineGame({
         ctx.platform.event('game_over', { win: o.win, boss: o.bossDown, score: o.score, time: Math.floor(o.time), kills: o.kills, level: o.level });
         await ctx.platform.ads.break();
 
-        const m = (screenMenu = new Menu(ctx, 0, 0, 320, 66));
+        const m = (screenMenu = new Menu(ctx, 0, 0, 330, 72));
         const ink = PAL.text;
-        m.shape(0, 145, { kind: 'rect', width: 460, height: 430, color: '#141a33e6', radius: 24 }, LAYER.box - 2);
-        const head = m.text(312, o.win ? t.win : t.lose, 54, o.win ? PAL.gold : PAL.hp);
+        m.panel(145, 480, 450);
+        const head = m.text(306, o.win ? t.win : t.lose, 62, PAL.gold, 0, { font: 'brush', ...GILT, ...(o.win ? {} : { gradient: ['#ffd9cc', '#e2483a'] as [Color, Color] }) });
         head.scaleX = head.scaleY = 0.5;
         void head.tween({ scaleX: 1, scaleY: 1 }, 0.4, 'back');
         if (o.bossDown) m.text(258, t.winBoss, 24, PAL.gold);
-        m.text(200, t.score, 22, PAL.dim);
-        const score = m.text(148, '0', 64, ink);
-        if (o.score > before) m.text(96, t.newBest, 26, PAL.gold); else m.text(96, t.best + ' ' + before, 22, PAL.dim);
+        m.text(206, t.score, 23, '#e6d9b8');
+        const score = m.text(152, '0', 68, ink, 0, { gradient: ['#ffffff', '#ffdf9a'] });
+        if (o.score > before) m.text(96, t.newBest, 26, PAL.gold); else m.text(96, t.best + ' ' + before, 23, '#e6d9b8');
         [[t.time, clock(o.time)], [t.kills, String(o.kills)], [t.level, String(o.level)]].forEach(([name, value], i) => {
-          m.text(38, name, 20, PAL.dim, (i - 1) * 140);
-          m.text(0, value, 34, ink, (i - 1) * 140);
+          m.text(42, name, 21, '#e6d9b8', (i - 1) * 134);
+          m.text(4, value, 34, ink, (i - 1) * 134);
         });
         // The score counts up.
         let shown = 0;
@@ -1254,8 +1313,8 @@ export default defineGame({
           if (score.alive) score.setText(String(shown));
           if (shown >= o.score) stop();
         });
-        m.button(-124, t.retry, () => ctx.goto('play'), true, 0.2);
-        m.button(-202, t.rank, () => ctx.platform.rank.show(), false, 0.25, true);
+        m.button(-130, t.retry, () => ctx.goto('play'), true, 0.2);
+        m.button(-214, t.rank, () => ctx.platform.rank.show(), false, 0.25, true);
       },
       update(_ctx: Ctx, dt: number) { updateScreen(dt); },
     },

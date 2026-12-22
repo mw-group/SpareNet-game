@@ -298,7 +298,8 @@
         34,
         40,
         34
-      ]
+      ],
+      "density": 2
     },
     {
       "name": "panel",
@@ -314,7 +315,8 @@
         50,
         46,
         50
-      ]
+      ],
+      "density": 2
     },
     {
       "name": "plaque",
@@ -432,8 +434,8 @@
       "prompt": "One comma-shaped jade bead with a hole in its round head, bright sea-green (#6fe0c8), glassy with a white highlight. Original 2D mobile game sprite, soft cel shading with painted detail, thick dark navy outline (#141a33), readable at small size.  Original design. No text, no letters, no writing, no people, no animals, no logo."
     },
     {
-      "name": "gem-big",
-      "file": "assets/img/gem-big.png",
+      "name": "gemBig",
+      "file": "assets/img/gemBig.png",
       "size": [
         40,
         42

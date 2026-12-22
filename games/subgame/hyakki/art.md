@@ -31,7 +31,7 @@
 | `grass` | 32×28 | A small tuft of dark green-blue grass, low contrast, no outline. |
 | `peach` | 36×36 | A plump pink charm peach with one green leaf, soft glow. |
 
-`shot`（符纸）、`bullet`（墨弹）、`gem`、`gemBig`（魂）保持用形状画：很小，形状更清楚。
+`shot`（符纸）、`bullet`（墨弹）、`gem`、`gemBig`（魂）也用图片，见最后的“打磨”一节。
 
 ## 背景（不透明）
 
@@ -67,3 +67,16 @@
 ## 先后顺序
 
 先出 `hero`、`lantern`、`boss` 三张定画风，满意后再出其余的。合计 27 张（9 个角色、4 个小物、2 张背景、11 个图标、1 张封面）。
+
+## 打磨：整个游戏的样子
+
+- 颜色只用六种：墨 #12141f、夜靛 #1d2b4a、和纸 #f3e6c8、朱漆 #c8372d、金 #e0b054，魂用青玉 #7fe6cf。
+- 字：标题、按钮、能力名用毛笔字（日文 Yuji Boku，中文和英文 Ma Shan Zheng），要快读的字用粗明体（Kaisei Tokumin、Noto Serif SC）。文字改了以后运行 `node tools/fonts.mjs games/subgame/hyakki`。
+- 按钮是朱漆和墨漆描金，能力卡是和纸，成绩板是藏蓝纸配金框，上面的数字放在小漆牌里。
+- 特效都在 `effects.ts`：符纸打中飞纸屑；妖怪化成墨散开；雷落下一道分叉的光和一圈余波；铃是一圈玉色波纹；结界是注连绳圆环；捡魂有青玉光点；升级是一笔圆相；首领从紫墨里浮出来；天亮飘花瓣。
+- 不震动画面，不快速闪烁，每个特效都短。
+- 地上的小物调暗一些，让魂和妖怪跳出来。
+
+新图片（提示词在 `../art-tool/manifests/hyakki.json`）：
+`btn-main`、`btn-side`、`card`、`panel`、`plaque`、`bar`（九宫格）；`ground`（可拼接）；`lily`、`jizo`、`mossrock`、`stump`；`shot`、`bullet`、`gem`、`gemBig`；`w-` 开头的九张是白色特效图，颜色由游戏上。
+`light`、`dark`、`red` 和上了色的 `sigil`、`stroke-ink`、`stroke-red` 由 `make-light.mjs` 生成。
