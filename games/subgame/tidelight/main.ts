@@ -98,7 +98,7 @@ class Hud {
     this.pauseParts = [hit, ...[-8, 8].map((d) => ctx.world.spawn({ x: px + d, y: py, shape: { kind: 'rect', width: 7, height: 26, color: PAL.paper, radius: 3 }, layer: 41 }))];
     for (const a of this.pauseParts) a.onTap(onPause);
     this.toastPlate = ctx.world.spawn({ x: 0, y: H / 2 - 160, shape: { kind: 'rect', width: 460, height: 58, color: PAL.ink, radius: 18 }, layer: 40 });
-    this.toastText = ui.text({ anchor: 'top', dy: -143, text: '', size: 26, color: PAL.gold });
+    this.toastText = ui.text({ anchor: 'top', dy: -145, text: '', size: 23, color: PAL.gold });
     this.toast('', 0);
   }
   show(on: boolean): void {
@@ -138,6 +138,8 @@ class Play {
   private goals: Goals;
   private told = new Set<number>();
   private revived = false;
+  /** The first hit of a run says what the tide does. */
+  private toldTide = false;
   private from: { x: number; y: number } | null = null;
   private flash: Actor;
 
@@ -149,7 +151,7 @@ class Play {
       sound: (name, volume = 1, rate = 1) => ctx.audio.play(name === 'light' ? 'light' + (1 + Math.min(5, Math.floor((rate - 1) / 0.12))) : name, { volume }),
       say: (what) => {
         const w = this.words;
-        if (what === 'hit') { this.flash.alpha = 0.45; void this.flash.tween({ alpha: 0 }, 0.45); return; }
+        if (what === 'hit') { this.flash.alpha = 0.45; void this.flash.tween({ alpha: 0 }, 0.45); if (!this.toldTide) { this.toldTide = true; this.hud.toast(w.why, 3.2); } return; }
         this.hud.toast(what === 'lamp' ? w.lit : w[what]);
       },
       over: () => void this.finish(),

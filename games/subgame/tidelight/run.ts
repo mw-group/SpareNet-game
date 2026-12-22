@@ -281,7 +281,6 @@ export class Run {
     this.slow = 0.9;
     this.tide += 0.36;
     this.chain = 0;
-    this.stage.view.shake(0.08, 0.2);
     this.on.sound(o ? 'hit' : 'splash', 0.9);
     this.on.say('hit');
     this.burst('chip', 6);
@@ -471,7 +470,7 @@ export class Run {
     const pose: Pose = this.over ? 'caught' : this.flying ? 'fly' : this.y > (this.ground ?? -9) + 0.08 ? 'jump' : this.sliding > 0 ? 'slide' : 'run';
     this.kid.pose(dt, {
       x: this.x, y: this.y, z: this.z, pose, speed: this.speed, lean: this.lean, lamp: this.lamp, ground: this.flying ? 0 : this.ground,
-      bubble: this.gifts.bubble > 0, blink: !this.over && this.hurt > 0 && this.hurt < 1.4 && Math.floor(this.hurt * 6) % 2 === 0,
+      bubble: this.gifts.bubble > 0, blink: false,
     });
     const k = Math.min(1, dt * 7);
     this.camX += (this.x * 0.72 - this.camX) * k;
