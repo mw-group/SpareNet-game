@@ -17,7 +17,7 @@ import { seed } from '../server/seed.ts';
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '..');
 const siteDir = join(here, 'site');
-const SITE = 'https://game.sparenets.com';
+const SITE = 'https://nendory.com';
 // The launch games are the ones the seed puts into the database.
 const GAMES = [];
 await seed({ run: async (sql, id) => { if (/into games\b/.test(sql)) GAMES.push(id); return 1; } });
@@ -76,7 +76,7 @@ if (!play) fail('wrangler did not print the workers.dev address of sparenets-gam
 console.log(play);
 
 say('website');
-run('npm', ['run', 'build'], { cwd: join(root, 'web'), env: { VITE_PLAY_ORIGIN: play } });
+run('npm', ['run', 'build'], { cwd: join(root, 'web'), env: { VITE_PLAY_ORIGIN: play, VITE_SITE_NAME: 'Nendory' } });
 wrangler(['deploy'], { cwd: siteDir });
 
 const listed = wrangler(['secret', 'list', '--format', 'json'], { cwd: siteDir }).text;

@@ -4,7 +4,7 @@
 
 | 目录 | 名字 | 做什么 | 地址 |
 |---|---|---|---|
-| `site/` | sparenets-game-site | 网站页面（`web/dist`）和接口（`server/app.ts`），上线前要输密码 | game.sparenets.com |
+| `site/` | sparenets-game-site | 网站页面（`web/dist`）和接口（`server/app.ts`），上线前要输密码 | nendory.com |
 | `play/` | sparenets-game-play | 只负责运行游戏，不带登录和付款 | 买域名之前用免费的 workers.dev 地址 |
 | `builder/` | sparenets-game-builder | 从队列取任务，在容器里编译游戏 | 没有对外地址 |
 

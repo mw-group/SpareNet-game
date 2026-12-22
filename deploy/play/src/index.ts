@@ -1,6 +1,7 @@
 // Serves games from the bucket game-builds.
 //
 //   /<game>/               → redirects to the published version
+//   /<game>/cover.png      → redirects to that file of the published version
 //   /<game>/<version>/...  → one file of one build; a build never changes, so browsers may keep it
 //
 // The published version is the text in the object <game>/current. Publishing and rolling back
@@ -23,7 +24,7 @@ async function serve(req: Request, env: Env): Promise<Response> {
   if (!version) {
     const current = await env.BUILDS.get(`${game}/current`);
     if (!current) return plain(404, 'not built');
-    return plain(302, '', { location: `/${game}/${(await current.text()).trim()}/${url.search}`, 'cache-control': 'no-store' });
+    return plain(302, '', { location: `/${game}/${(await current.text()).trim()}/${rest ?? ''}${url.search}`, 'cache-control': 'no-store' });
   }
   // Relative links inside the game need the closing slash.
   if (rest === undefined) return plain(301, '', { location: `${url.pathname}/${url.search}` });

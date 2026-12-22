@@ -10,5 +10,5 @@
   "observability": { "enabled": true },
   "r2_buckets": [{ "binding": "BUILDS", "bucket_name": "game-builds" }],
   // The only pages allowed to show a game in a frame. Separate several with a space.
-  "vars": { "SITE_ORIGINS": "https://game.sparenets.com" }
+  "vars": { "SITE_ORIGINS": "https://nendory.com" }
 }

@@ -61,13 +61,14 @@ try {
     const r = await get(`${play}/demo/`);
     assert.equal(r.status, 302);
     assert.equal(r.headers.get('location'), '/demo/v2/');
+    assert.equal((await get(`${play}/demo/cover.png`)).headers.get('location'), '/demo/v2/cover.png');
   });
   await test('play: serves the page, only our site may frame it', async () => {
-    const r = await get(`${play}/demo/v1/`, { origin: 'https://game.sparenets.com' });
+    const r = await get(`${play}/demo/v1/`, { origin: 'https://nendory.com' });
     assert.equal(r.status, 200);
     assert.match(r.headers.get('content-type'), /text\/html/);
-    assert.equal(r.headers.get('content-security-policy'), 'frame-ancestors https://game.sparenets.com');
-    assert.equal(r.headers.get('access-control-allow-origin'), 'https://game.sparenets.com');
+    assert.equal(r.headers.get('content-security-policy'), 'frame-ancestors https://nendory.com');
+    assert.equal(r.headers.get('access-control-allow-origin'), 'https://nendory.com');
     assert.match(await r.text(), /<title>game/);
     assert.equal((await get(`${play}/demo/v1/`, { 'if-none-match': r.headers.get('etag') })).status, 304);
     assert.equal((await get(`${play}/demo/v1/`, {}, 'HEAD')).status, 200);
