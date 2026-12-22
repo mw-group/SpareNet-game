@@ -181,10 +181,11 @@ export class Globe {
       [this.man.x, this.man.y, this.man.z] = p;
     } else if (this.cheer >= 0) {
       this.cheer += dt;
-      const hop = Math.abs(Math.sin(this.cheer * 6)) * 0.35;
+      // It comes to rest while the result is read.
+      const calm = 1 - smooth(cap((this.cheer - 1.4) / 1.8)), hop = Math.abs(Math.sin(this.cheer * 6)) * 0.35 * calm;
       this.pose(this.man, { at: add(this.spot(town.man), up, hop), turn: turnOf(frame(up, minus(this.face[2]))) });
-      town.things.forEach((q, i) => { if (!q.sunk) { const n = town.surface.at[q.at].n; [this.things[i].x, this.things[i].y, this.things[i].z] = add(this.spot(q.at), n, Math.abs(Math.sin(this.cheer * 6 + 1 + i)) * 0.15); } });
-      if (this.cheer > 1) this.seen = times(about([0, 1, 0], dt * 0.5), this.seen);
+      town.things.forEach((q, i) => { if (!q.sunk) { const n = town.surface.at[q.at].n; [this.things[i].x, this.things[i].y, this.things[i].z] = add(this.spot(q.at), n, Math.abs(Math.sin(this.cheer * 6 + 1 + i)) * 0.15 * calm); } });
+      if (this.cheer > 1) this.seen = times(about([0, 1, 0], dt * 0.5 * calm), this.seen);
     }
     if (this.turning < 1) { this.turning = Math.min(1, this.turning + dt / this.turnTime); this.seen = between(this.from, this.to, smooth(this.turning)); }
     const e = angles(this.seen);
