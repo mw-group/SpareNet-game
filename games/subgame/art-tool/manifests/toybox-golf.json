@@ -1,18 +1,619 @@
 {
-  "style": "Smooth glossy plastic toy, 3D game icon seen straight from above, soft light from the upper left, bright flat colours, clean edges, no outline, no text, no letters, no logo, no border, no shadow on the ground. Original design.",
-  "items": [
-    {"name":"cover","file":"cover.png","size":[1280,720],"prompt":"A miniature golf course built from bright red, blue, yellow and green plastic toy bricks on a cream floor, seen from above at a slight angle, a honey covered golf ball rolling towards a hole with a small red flag, a blue water puddle, an amber honey puddle, a small orange toy train, a pink toy drum, soft daylight, empty space on the left for a title, no people, no text. Soft rounded toy-like 3D shapes, clear light, no letters, no logo, no watermark, no border. Original design, not resembling any existing game.","transparent":false,"plain":true},
-    {"name":"ball-dry","file":"assets/ball-dry.png","size":[34,34],"prompt":"A plain white golf ball, perfectly round, with a few large shallow dimples. No people, no animals, no scenery, no other objects."},
-    {"name":"ball-wet","file":"assets/ball-wet.png","size":[42,42],"prompt":"A perfectly round golf ball completely covered in shiny bright blue water, one large white highlight, a thin even pale blue film of water around it. No people, no animals, no scenery, no other objects."},
-    {"name":"ball-honey","file":"assets/ball-honey.png","size":[42,42],"prompt":"A round golf ball completely covered in thick amber honey, three fat drips bulging out at its lower edge. No people, no animals, no scenery, no other objects."},
-    {"name":"ball-magnet","file":"assets/ball-magnet.png","size":[36,36],"prompt":"A perfectly round ball with a bright red upper half and a bright blue lower half, a white band between the halves. No people, no animals, no scenery, no other objects."},
-    {"name":"cup","file":"assets/cup.png","size":[56,56],"prompt":"A round golf hole seen straight from above, a perfect circle, dark navy inside, a thin silver grey rim. Only the hole and its rim, no grass, no flag. No people, no animals, no scenery, no other objects."},
-    {"name":"magnet","file":"assets/magnet.png","size":[56,60],"prompt":"A red horseshoe magnet with white tips pointing down, lying on a round dark blue disc. No people, no animals, no scenery, no other objects."},
-    {"name":"pipe","file":"assets/pipe.png","size":[70,70],"prompt":"The round open end of a thick green toy pipe seen straight into the opening, a perfect circle, dark green inside. No people, no animals, no scenery, no other objects."},
-    {"name":"mouth","file":"assets/mouth.png","size":[62,62],"prompt":"The round open end of a pale mint green toy pipe seen straight into the opening, a perfect circle, green inside. No people, no animals, no scenery, no other objects."},
-    {"name":"button","file":"assets/button.png","size":[70,70],"prompt":"A round purple push button standing up from a round light grey base, seen straight from above. No people, no animals, no scenery, no other objects."},
-    {"name":"pressed","file":"assets/pressed.png","size":[70,70],"prompt":"A round dark purple push button pressed flat into a round light grey base, seen straight from above. No people, no animals, no scenery, no other objects.","ref":"button","refUse":"same","twin":"button"},
-    {"name":"star","file":"assets/star.png","size":[50,50],"prompt":"A plump golden eight-pointed star. No people, no animals, no scenery, no other objects."},
-    {"name":"nostar","file":"assets/nostar.png","size":[50,50],"prompt":"A flat pale grey eight-pointed star, the same shape as the golden one. No people, no animals, no scenery, no other objects.","ref":"star","refUse":"same","twin":"star"}
-  ]
+ "style": "Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+ "items": [
+  {
+   "name": "bg-room",
+   "file": "assets/bg-room.png",
+   "size": [
+    760,
+    1400
+   ],
+   "prompt": "The floor of a playroom seen from directly above, filling the whole picture: a soft deep teal blue carpet with a calm fine weave, a few small toy bricks, a wooden block and a crayon only at the very edges of the picture, soft window light falling across it. The middle is plain carpet, calm and low in contrast, a quiet backdrop behind a game board. Nobody. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "bg-title",
+   "file": "assets/bg-title.png",
+   "size": [
+    760,
+    1400
+   ],
+   "prompt": "A cosy playroom in the late afternoon, filling the whole tall picture: at the top a deep blue wall with softly blurred shelves of toys and warm fairy lights, large and calm, in the middle and below a soft deep teal blue carpet, a few toy bricks lying at the left and right edges. The middle column of the picture is plain and calm. Nobody. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "floor",
+   "file": "assets/floor.png",
+   "size": [
+    640,
+    920
+   ],
+   "prompt": "A large flat cream coloured plastic building plate seen from directly above, filling the whole picture edge to edge, covered with an even grid of very low, barely visible round studs in the same cream colour, very low in contrast, soft even light, no border. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "lawn",
+   "file": "assets/lawn.png",
+   "size": [
+    580,
+    350
+   ],
+   "prompt": "A flat cream coloured plastic building plate seen from directly above, filling the whole picture edge to edge, covered with an even grid of very low, barely visible round studs in the same cream colour, very low in contrast, soft even light, no border. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "bar",
+   "file": "assets/bar.png",
+   "size": [
+    760,
+    150
+   ],
+   "prompt": "One very long wide beam of glossy deep blue plastic lying from left to right, seen straight from the front, filling the whole picture, a light bevel along the top, a thick darker lower edge, the middle smooth and completely blank. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "ball-dry",
+   "file": "assets/ball-dry.png",
+   "size": [
+    34,
+    34
+   ],
+   "prompt": "One plain white golf ball, perfectly round, seen from directly above, with a few large shallow dimples and a soft grey shade at the lower right. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "ball-wet",
+   "file": "assets/ball-wet.png",
+   "size": [
+    42,
+    42
+   ],
+   "prompt": "One perfectly round golf ball completely covered in shiny bright blue water, one large white highlight, a thin even pale blue film of water around it. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "ball-honey",
+   "file": "assets/ball-honey.png",
+   "size": [
+    42,
+    42
+   ],
+   "prompt": "One round golf ball completely covered in thick glossy amber honey, three fat drips bulging out at its lower edge, one bright highlight. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "ball-magnet",
+   "file": "assets/ball-magnet.png",
+   "size": [
+    36,
+    36
+   ],
+   "prompt": "One perfectly round glossy ball, the upper half bright red, the lower half bright blue, a white band between the halves, one bright highlight. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cup",
+   "file": "assets/cup.png",
+   "size": [
+    58,
+    58
+   ],
+   "prompt": "One round golf hole seen from directly above, a perfect circle, very dark navy inside getting lighter towards the lower edge, a polished silver rim. Only the hole and its rim, no grass, no flag. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "flag",
+   "file": "assets/flag.png",
+   "size": [
+    66,
+    116
+   ],
+   "prompt": "One small golf flag on a thin white pole seen straight from the front, the pole upright at the left edge of the picture, a bright red triangular cloth flag waving to the right at the top. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "magnet",
+   "file": "assets/magnet.png",
+   "size": [
+    58,
+    62
+   ],
+   "prompt": "One thick glossy red horseshoe magnet with silver tips pointing down, lying on a round dark blue plastic disc, seen from directly above. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "pipe",
+   "file": "assets/pipe.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "The round open end of a thick glossy green toy pipe seen straight into the opening, a perfect circle, a fat rim, very dark green inside. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "mouth",
+   "file": "assets/mouth.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "The round open end of a pale mint green toy pipe seen straight into the opening, a perfect circle, a fat rim, green inside. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "button",
+   "file": "assets/button.png",
+   "size": [
+    70,
+    70
+   ],
+   "prompt": "One round glossy purple push button standing up from a round light grey plastic base, seen from directly above, a bright highlight on the button. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "pressed",
+   "file": "assets/pressed.png",
+   "size": [
+    70,
+    70
+   ],
+   "prompt": "One round dull dark purple push button pressed flat into a round light grey plastic base, seen from directly above. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "drum",
+   "file": "assets/drum.png",
+   "size": [
+    104,
+    104
+   ],
+   "prompt": "One round toy drum seen from directly above, a perfect circle: a taut cream coloured skin in the middle, a thick glossy pink rim with six small golden pegs. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "towel",
+   "file": "assets/towel.png",
+   "size": [
+    150,
+    100
+   ],
+   "prompt": "One small thick fluffy white towel with three pink stripes from left to right, lying flat and straight, seen from directly above, short pink fringes along the upper and the lower edge. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "fill": true
+  },
+  {
+   "name": "train",
+   "file": "assets/train.png",
+   "size": [
+    190,
+    58
+   ],
+   "prompt": "One small orange toy train engine with one wagon, seen from directly above, driving to the right, lying exactly from left to right, long and narrow, a dark blue cabin roof, a cream wagon roof, small dark wheels just visible at both sides. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "fill": true
+  },
+  {
+   "name": "arrow",
+   "file": "assets/arrow.png",
+   "size": [
+    34,
+    34
+   ],
+   "prompt": "One thick rounded arrow head pointing to the right, shaped like a greater-than sign, glossy white plastic with a soft edge. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "brick-red",
+   "file": "assets/brick-red.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "One square block of glossy bright red plastic with softly rounded corners, seen from directly above, the top completely flat and smooth without any studs, a light bevel along the upper and left edge, a thick darker red lower edge that gives it height. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    15,
+    15,
+    15,
+    18
+   ]
+  },
+  {
+   "name": "stud-red",
+   "file": "assets/stud-red.png",
+   "size": [
+    28,
+    28
+   ],
+   "prompt": "One single round low stud of glossy bright red plastic, seen from directly above, a perfect circle, a light rim at the upper left, a soft darker red shade at the lower right, a flat plain top. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "brick-blue",
+   "file": "assets/brick-blue.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "One square block of glossy bright blue plastic with softly rounded corners, seen from directly above, the top completely flat and smooth without any studs, a light bevel along the upper and left edge, a thick darker blue lower edge that gives it height. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    15,
+    15,
+    15,
+    18
+   ]
+  },
+  {
+   "name": "stud-blue",
+   "file": "assets/stud-blue.png",
+   "size": [
+    28,
+    28
+   ],
+   "prompt": "One single round low stud of glossy bright blue plastic, seen from directly above, a perfect circle, a light rim at the upper left, a soft darker blue shade at the lower right, a flat plain top. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "brick-yellow",
+   "file": "assets/brick-yellow.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "One square block of glossy sunny yellow plastic with softly rounded corners, seen from directly above, the top completely flat and smooth without any studs, a light bevel along the upper and left edge, a thick darker yellow lower edge that gives it height. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    15,
+    15,
+    15,
+    18
+   ]
+  },
+  {
+   "name": "stud-yellow",
+   "file": "assets/stud-yellow.png",
+   "size": [
+    28,
+    28
+   ],
+   "prompt": "One single round low stud of glossy sunny yellow plastic, seen from directly above, a perfect circle, a light rim at the upper left, a soft darker yellow shade at the lower right, a flat plain top. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "brick-green",
+   "file": "assets/brick-green.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "One square block of glossy fresh green plastic with softly rounded corners, seen from directly above, the top completely flat and smooth without any studs, a light bevel along the upper and left edge, a thick darker green lower edge that gives it height. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    15,
+    15,
+    15,
+    18
+   ]
+  },
+  {
+   "name": "stud-green",
+   "file": "assets/stud-green.png",
+   "size": [
+    28,
+    28
+   ],
+   "prompt": "One single round low stud of glossy fresh green plastic, seen from directly above, a perfect circle, a light rim at the upper left, a soft darker green shade at the lower right, a flat plain top. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "water",
+   "file": "assets/water.png",
+   "size": [
+    160,
+    110
+   ],
+   "prompt": "A puddle of clear bright blue water shaped like a rectangle with large rounded corners, seen from directly above, its edge thick and shiny like a big flat drop, a few soft white reflections close to the edge, the middle plain and calm. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    34,
+    34,
+    34,
+    34
+   ]
+  },
+  {
+   "name": "honey",
+   "file": "assets/honey.png",
+   "size": [
+    160,
+    110
+   ],
+   "prompt": "A puddle of thick glossy amber honey shaped like a rectangle with large rounded corners, seen from directly above, its edge thick and shiny, a few small bubbles and soft highlights close to the edge, the middle plain and calm. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    34,
+    34,
+    34,
+    34
+   ]
+  },
+  {
+   "name": "tape",
+   "file": "assets/tape.png",
+   "size": [
+    160,
+    90
+   ],
+   "prompt": "One flat strip of dark navy rubber shaped like a rectangle with rounded corners, seen from directly above, a thin silver metal edge all round, the middle plain and completely blank. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    18,
+    18,
+    18,
+    18
+   ]
+  },
+  {
+   "name": "poles",
+   "file": "assets/poles.png",
+   "size": [
+    36,
+    50
+   ],
+   "prompt": "One upright small rounded bar of glossy plastic seen from directly above, a bit higher than wide, its upper half bright red, its lower half bright blue, a thin silver line between the halves. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "fill": true
+  },
+  {
+   "name": "pit",
+   "file": "assets/pit.png",
+   "size": [
+    180,
+    120
+   ],
+   "prompt": "One rectangular opening with large rounded corners in a cream coloured plastic floor, seen from directly above: a thin cream rim, steep dark blue inner walls, a very dark navy plain bottom, a deep shadow along the upper edge. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    28,
+    28,
+    28,
+    28
+   ]
+  },
+  {
+   "name": "belt",
+   "file": "assets/belt.png",
+   "size": [
+    180,
+    130
+   ],
+   "prompt": "One toy conveyor belt seen from directly above, a rectangle lying from left to right: a plain smooth grey blue rubber surface in the middle, a glossy light grey plastic rail with rounded corners along the upper and the lower edge, completely blank, no arrows. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    14,
+    22,
+    14,
+    22
+   ]
+  },
+  {
+   "name": "door",
+   "file": "assets/door.png",
+   "size": [
+    180,
+    34
+   ],
+   "prompt": "One long low sliding gate of glossy purple plastic lying from left to right, seen from directly above, smooth and plain in the middle, a short light lilac cap with a small silver screw at each end. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    22,
+    14,
+    22,
+    14
+   ]
+  },
+  {
+   "name": "frame",
+   "file": "assets/frame.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "A square picture frame seen straight from directly above, made of thick glossy sunny yellow plastic building beams with small round studs in one row along every side and softly rounded corners, inside it one plain cream coloured area. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    42,
+    42,
+    42,
+    42
+   ]
+  },
+  {
+   "name": "star",
+   "file": "assets/star.png",
+   "size": [
+    54,
+    54
+   ],
+   "prompt": "One plump glossy golden five-pointed star with softly rounded points, made of plastic, one bright highlight. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "nostar",
+   "file": "assets/nostar.png",
+   "size": [
+    54,
+    54
+   ],
+   "prompt": "One plump five-pointed star with softly rounded points, made of dull pale blue grey plastic, no shine. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "panel",
+   "file": "assets/panel.png",
+   "size": [
+    360,
+    360
+   ],
+   "prompt": "A square card of thick cream coloured plastic seen straight from the front, in a glossy bright blue rounded frame with one small round yellow stud at every corner. The cream area is large, plain and completely blank. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    50,
+    50,
+    50,
+    50
+   ]
+  },
+  {
+   "name": "banner",
+   "file": "assets/banner.png",
+   "size": [
+    460,
+    104
+   ],
+   "prompt": "A wide low sign seen straight from the front: a glossy red plastic board with rounded ends and a thin cream rim, two small yellow studs one above the other at each end, a thick darker lower edge, the middle plain and completely blank. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    80,
+    46,
+    80,
+    46
+   ]
+  },
+  {
+   "name": "tile",
+   "file": "assets/tile.png",
+   "size": [
+    200,
+    140
+   ],
+   "prompt": "One wide rounded rectangular toy card of thick cream coloured plastic seen straight from the front, a glossy blue rim, a thick darker blue lower edge that gives it depth, the middle plain and completely blank. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "fill": true
+  },
+  {
+   "name": "chip",
+   "file": "assets/chip.png",
+   "size": [
+    300,
+    60
+   ],
+   "prompt": "One long low pill of glossy cream coloured plastic seen straight from the front, fully rounded ends, a thin blue rim, a soft thick lower edge, completely blank. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    30,
+    28,
+    30,
+    28
+   ]
+  },
+  {
+   "name": "btn-red",
+   "file": "assets/btn-red.png",
+   "size": [
+    270,
+    92
+   ],
+   "prompt": "A wide rounded rectangular game button seen straight from the front, about three times as wide as high: thick glossy bright red plastic like a toy brick, a thin lighter bevel all round, a soft white reflection along the upper edge and a thick darker lower edge that gives it depth, completely blank. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    44,
+    42,
+    44,
+    42
+   ]
+  },
+  {
+   "name": "btn-green",
+   "file": "assets/btn-green.png",
+   "size": [
+    270,
+    92
+   ],
+   "prompt": "A wide rounded rectangular game button seen straight from the front, about three times as wide as high: thick glossy fresh green plastic like a toy brick, a thin lighter bevel all round, a soft white reflection along the upper edge and a thick darker lower edge that gives it depth, completely blank. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    44,
+    42,
+    44,
+    42
+   ]
+  },
+  {
+   "name": "btn-blue",
+   "file": "assets/btn-blue.png",
+   "size": [
+    270,
+    92
+   ],
+   "prompt": "A wide rounded rectangular game button seen straight from the front, about three times as wide as high: thick glossy bright blue plastic like a toy brick, a thin lighter bevel all round, a soft white reflection along the upper edge and a thick darker lower edge that gives it depth, completely blank. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    44,
+    42,
+    44,
+    42
+   ]
+  },
+  {
+   "name": "btn-plum",
+   "file": "assets/btn-plum.png",
+   "size": [
+    270,
+    92
+   ],
+   "prompt": "A wide rounded rectangular game button seen straight from the front, about three times as wide as high: thick glossy purple plastic like a toy brick, a thin lighter bevel all round, a soft white reflection along the upper edge and a thick darker lower edge that gives it depth, completely blank. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    44,
+    42,
+    44,
+    42
+   ]
+  },
+  {
+   "name": "btn-yellow",
+   "file": "assets/btn-yellow.png",
+   "size": [
+    270,
+    92
+   ],
+   "prompt": "A wide rounded rectangular game button seen straight from the front, about three times as wide as high: thick glossy sunny yellow plastic like a toy brick, a thin lighter bevel all round, a soft white reflection along the upper edge and a thick darker lower edge that gives it depth, completely blank. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    44,
+    42,
+    44,
+    42
+   ]
+  },
+  {
+   "name": "btn-menu",
+   "file": "assets/btn-menu.png",
+   "size": [
+    76,
+    76
+   ],
+   "prompt": "A square game button with rounded corners seen straight from the front: thick glossy yellow plastic with a darker lower edge, three short thick dark blue bars one above the other in its middle, the menu symbol. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1200,
+    675
+   ],
+   "prompt": "A miniature golf course built from bright red, blue, yellow and green plastic toy bricks on a cream building plate, seen from above at a slight angle, a golf ball covered in golden honey rolling towards a hole with a small red flag, a blue water puddle, a small orange toy train, a pink toy drum, soft daylight in a playroom, a wide picture. No people. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  }
+ ]
 }
