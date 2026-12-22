@@ -2,7 +2,7 @@
 //
 // Jump-and-stomp platformer in seven short levels. Three moves: jump, glide (hold jump while falling),
 // and a ground pound that goes through wooden crates and turns spiky beetles on their backs.
-import { defineGame, type Actor, type Ctx, type ShapeDef, type TextDef } from '../../../engine/api/core';
+import { defineGame, type Actor, type Ctx, type ShapeDef, type SheetDef, type TextDef } from '../../../engine/api/core';
 import { fx, type ParticleDef } from '../../../engine/api/fx';
 import { platformer } from '../../../engine/api/platformer';
 import { skin, type Face, type SkinStyle } from '../../../engine/api/skin';
@@ -308,8 +308,8 @@ function put(ctx: Ctx, x: number, y: number, layer: number, shape: ShapeDef, ang
 }
 
 /** Every text has a dark rim and a small shadow, so it reads well on every wall. */
-function inked(size: number): Pick<TextDef, 'outline' | 'shadow' | 'bold'> {
-  return { bold: true, outline: { color: '#16264f', width: Math.max(2, Math.round(size * 0.11)) }, shadow: { color: '#070d2280', dy: -Math.max(1, Math.round(size * 0.07)) } };
+function inked(size: number): Pick<TextDef, 'outline' | 'shadow' | 'font'> {
+  return { font: 'sign', outline: { color: '#16264f', width: Math.max(2, Math.round(size * 0.11)) }, shadow: { color: '#070d2280', dy: -Math.max(1, Math.round(size * 0.07)) } };
 }
 
 function label(ctx: Ctx, x: number, y: number, text: string, size: number, color: string, layer = 60, more: Partial<TextDef> = {}): Actor {
@@ -330,6 +330,7 @@ const TIN_FACES: Record<string, Face> = {
   choice: { edge: 0, color: '#ffe06640', color2: '#ffe06640', radius: 28, border: { color: '#ffe066', width: 4 }, shadow: { color: '#ffe066b0', dy: 0, blur: 12 } },
 };
 const TIN: SkinStyle = {
+  font: 'sign',
   panels: TIN_FACES, panel: TIN_FACES.panel,
   button: { ...TIN_FACES.side, text: { size: 25, color: '#fffdf2', ...inked(25) } },
   buttons: { primary: { ...TIN_FACES.main } },
@@ -354,9 +355,37 @@ const SIZE: Record<string, [number, number]> = {
   marble: [40, 40], plane: [96, 40], crate: [48, 48], jack_shut: [58, 40], jack_open: [64, 104],
   clock_off: [60, 76], clock_on: [60, 76], music_box: [220, 100], sweeper: [300, 400], gear: [30, 30], key: [44, 44], heart: [40, 40], lamp: [120, 170],
   wall1: [1000, 580], wall2: [1000, 580], wall3: [1000, 580], far1: [1680, 460], far2: [1680, 460], far3: [1620, 460], near1: [1680, 330], near2: [1680, 330], near3: [1680, 330],
+  soil1: [48, 152], block: [192, 96],
 };
 
-const IMAGES: Record<string, string> = Object.fromEntries(Object.keys(SIZE).filter((n) => READY.includes(n)).map((n) => [n, n + '.png']));
+const IMAGES: Record<string, string> = Object.fromEntries(Object.keys(SIZE).filter((n) => READY.includes(n) && !n.startsWith('soil')).map((n) => [n, n + '.png']));
+
+/** Ground: 16 columns in three rows: middle, left end, right end. cut-ground.py makes them from ground1.png. */
+const SHEETS: Record<string, SheetDef> = Object.fromEntries(['soil1'].filter((n) => READY.includes(n)).map((n) => [n, {
+  file: n + '.png', frameWidth: SIZE[n][0] * 2, frameHeight: SIZE[n][1] * 2,
+  anims: Object.fromEntries(Array.from({ length: 48 }, (_, i) => ['g' + i, { frames: [i], fps: 1 }])),
+}]));
+/** The surface lies this far under the upper edge of a ground tile. */
+const TILE_ABOVE = 20;
+/** The flat colours in which the ground tiles of the levels end. */
+const SOIL_END = ['#000001'];
+
+/** One column of ground, 48 wide, with its surface at `top`. `end`: 1 the left end of a piece, 2 the right end. */
+function groundTile(ctx: Ctx, theme: number, x: number, top: number, column: number, end = 0): Actor {
+  const name = 'soil' + (theme + 1), [width, height] = SIZE[name];
+  const a = ctx.world.spawn({ x, y: top + TILE_ABOVE - height / 2, layer: 1, size: { width, height }, sheet: { name } });
+  a.play('g' + (end * 16 + (((column % 16) + 16) % 16)));
+  return a;
+}
+
+/** Ground across the whole screen, for the title and the result. */
+function groundFloor(ctx: Ctx, theme: number): void {
+  if (SHEETS['soil' + (theme + 1)]) for (let i = -10; i <= 10; i++) groundTile(ctx, theme, i * T, -212, i);
+  else {
+    put(ctx, 0, -245, 0, rect(W + 20, 60, THEMES[theme].soil));
+    put(ctx, 0, -218, 1, rect(W + 20, 12, THEMES[theme].top));
+  }
+}
 
 /** A picture at its display size. */
 function picture(ctx: Ctx, name: string, x: number, y: number, layer: number, tags: string[] = []): Actor {
@@ -687,10 +716,10 @@ function enterTitle(ctx: Ctx, raw?: unknown): void {
   const lang = langOf(ctx), progress = loadProgress(ctx), wall = backdrop(ctx, 0), chick = new Chick(ctx);
   warmSounds(ctx);
   ctx.audio.music('shelf', { volume: 0.35 });
-  put(ctx, 0, -245, 0, rect(W + 20, 60, THEMES[0].soil));
-  put(ctx, 0, -218, 1, rect(W + 20, 12, THEMES[0].top));
+  groundFloor(ctx, 0);
   const size = lang === 'en' ? 76 : 90;
   const title = label(ctx, 0, 180, TEXT.title[lang], size, PAL.gold, 60, {
+    font: 'sign',
     gradient: ['#fff7c2', '#ffb42e'], outline: { color: '#b92a38', width: 10 }, shadow: { color: '#4e0f22', dy: -7, blur: 2 },
   });
   label(ctx, 0, 110, TEXT.tagline[lang], 22, PAL.text);
@@ -760,13 +789,12 @@ function enterResult(ctx: Ctx, raw?: unknown): void {
   if (r.won) ctx.audio.music(THEMES[theme].song, { volume: 0.3 });
 
   const th = THEMES[theme];
-  put(ctx, 0, -245, 0, rect(W + 20, 60, th.soil));
-  put(ctx, 0, -218, 1, rect(W + 20, 12, th.top));
+  groundFloor(ctx, theme);
   tin(ctx, 'panel', 0, 122, 636, 256, 49);
   const head = label(ctx, 0, 206, r.won ? TEXT.won[lang] : TEXT.lost[lang], 38, r.won ? PAL.gold : PAL.dim);
   head.scaleX = head.scaleY = 0.4;
   void head.tween({ scaleX: 1, scaleY: 1 }, 0.4, 'back');
-  const count = label(ctx, 0, 150, '0', 54, PAL.text);
+  const count = label(ctx, 0, 150, '0', 54, PAL.text, 60, { font: 'num' });
   r.keys.forEach((on, i) => {
     keyIcon(ctx, (i - 1) * 58, 96, 53, false, 1.25);
     if (on) ctx.time.after(0.9 + i * 0.25, () => { for (const a of keyIcon(ctx, (i - 1) * 58, 96, 54, true, 1.25)) { const s = a.scaleX; a.scaleX = a.scaleY = s * 1.8; void a.tween({ scaleX: s, scaleY: s }, 0.2, 'in'); } ctx.audio.play('key', { volume: 0.5 }); });
@@ -890,6 +918,25 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     const w = right - l, h = y - b, cx = l + w / 2, a = still(cx, y - h / 2, 0, rect(w, h, th.soil));
     pf.wall(a);
     tops.push({ l, r: right, y, b, solid: true, a });
+    const name = 'soil' + (data.level + 1);
+    if (b < 0 && SHEETS[name]) {
+      const i = map.blocks.findIndex((k) => k.x === l), before = map.blocks[i - 1], after = map.blocks[i + 1], deep = SIZE[name][1] - TILE_ABOVE;
+      // An end is rounded where nothing at least as high stands next to it.
+      const open = [!(before && before.x + before.w >= l - 1 && before.top >= y), !(after && after.x <= right + 1 && after.top >= y)];
+      const n = Math.round(w / T), first = Math.round(l / T);
+      a.alpha = 0;
+      still(cx, y - deep + 3 - 260, 0.9, rect(w, 520, SOIL_END[data.level]));
+      for (let c = 0; c < n; c++) {
+        const x = l + (c + 0.5) * T;
+        keep(groundTile(ctx, data.level, x, y, first + c, c === 0 && open[0] ? 1 : c === n - 1 && open[1] ? 2 : 0), x, T / 2);
+      }
+      return;
+    }
+    if (b >= 0 && IMAGES.block) {
+      a.alpha = 0;
+      keep(skin(ctx, TIN).panel({ x: cx, y: y - h / 2, width: w, height: h, layer: 1, style: { image: 'block', scale: 1 / 3, inset: [60, 60, 60, 60] } }), cx, w / 2);
+      return;
+    }
     still(cx, y - h / 2 - 9, 0.1, rect(w - 18, h - 34, th.soilDeep, 8));
     still(cx, y - 8, 1, rect(w, 16, th.lip));
     still(cx, y - 3, 1.1, rect(w + 6, 9, th.top, 4));
@@ -1096,7 +1143,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   const gearText = label(ctx, 0, 0, '', 22, PAL.text, 43);
   hud.push({ a: gearText, x: LEFT + 276, y: TOP });
   plate('plate', 0, TOP, 154, 48, 40);
-  const scoreText = ctx.ui.text({ anchor: 'top', dy: -11, text: String(score), size: 32, color: PAL.text, ...inked(32) });
+  const scoreText = ctx.ui.text({ anchor: 'top', dy: -11, text: String(score), size: 32, color: PAL.text, ...inked(32), font: 'num' });
   plate('plate', W / 2 - 146, TOP, 132, 48, 40);
   const keySlots = [0, 1, 2].map((i) => {
     const make = (on: boolean): Actor[] => keyIcon(ctx, 0, 0, on ? 42 : 41, on).map((a) => { hud.push({ a, x: W / 2 - 184 + i * 38 + Number(a.state.ox ?? 0), y: TOP + Number(a.state.oy ?? 0) }); return a; });
@@ -1583,9 +1630,13 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
 
 // ───────── Entry ─────────
 
+/** Cut by tools/fonts.mjs to the characters used here; see fonts.json. */
+/** `num`: the 0 of the Chinese font looks like a box. */
+const FONTS = { num: 'fonts/sign.ttf', sign: { ja: 'fonts/sign.ttf', en: 'fonts/sign.ttf', zh: 'fonts/sign-zh.ttf' } };
+
 export default defineGame({
   screen: { width: W, height: H, orientation: 'landscape' },
-  assets: { images: IMAGES, sounds: SOUNDS, music: MUSIC },
+  assets: { fonts: FONTS, images: IMAGES, sheets: SHEETS, sounds: SOUNDS, music: MUSIC },
   actions: {
     move: { kind: 'stick', label: 'Move', keys: 'both' },
     pound: { kind: 'button', label: 'Pound', keys: ['KeyJ', 'KeyX', 'Enter'] },
