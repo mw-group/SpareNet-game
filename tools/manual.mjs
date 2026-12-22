@@ -5,7 +5,7 @@
 // "en" with a goal and at least one step is required; "controls" and "tips" may be left out.
 //   node tools/manual.mjs            checks and copies the manual of every built game
 //   node tools/manual.mjs <id> ...   only these games
-import { cpSync, existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -35,7 +35,7 @@ export function copyManual(gameDir, out) {
   let faults;
   try { faults = manualFaults(JSON.parse(readFileSync(file, 'utf8'))); } catch (e) { faults = [e.message]; }
   if (faults.length) { console.warn(`manual: ${file} was not copied:\n  ${faults.join('\n  ')}`); return 'faulty'; }
-  cpSync(file, join(out, 'manual.json'));
+  writeFileSync(join(out, 'manual.json'), readFileSync(file));
   return 'copied';
 }
 

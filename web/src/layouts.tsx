@@ -181,6 +181,12 @@ function SiteFooter() {
   );
 }
 
+/** Every change of page comes in with a short, calm fade and rise. A change of the search part alone does not replay it. */
+function PageIn({ children }: { children: ReactNode }) {
+  const path = usePath();
+  return <div key={path} className="page-in" data-page-in>{children}</div>;
+}
+
 export function PlayerShell({ children }: { children: ReactNode }) {
   const t = useT();
   const path = usePath();
@@ -212,7 +218,7 @@ export function PlayerShell({ children }: { children: ReactNode }) {
           </div>
         </div>
       </header>
-      <main className="w-full flex-1 px-4 pb-10 pt-5 lg:px-8">{children}</main>
+      <main className="w-full flex-1 px-4 pb-10 pt-5 lg:px-8"><PageIn>{children}</PageIn></main>
       <SiteFooter />
       {/* Phones get bottom tabs within thumb reach. */}
       <nav className="fixed inset-x-0 bottom-0 z-30 flex border-t border-line bg-bg/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
@@ -299,7 +305,7 @@ function ConsoleShell({ tag, home, groups, side, children }: { tag: string; home
             <Button kind="ghost" onClick={() => navigate('/')}><Home size={17} /><span className="hidden sm:inline">{t('Player site', 'プレイヤーサイト', '玩家前台')}</span></Button>
           </div>
         </header>
-        <main className="w-full flex-1 px-4 py-6 lg:px-8">{children}</main>
+        <main className="w-full flex-1 px-4 py-6 lg:px-8"><PageIn>{children}</PageIn></main>
       </div>
     </div>
   );

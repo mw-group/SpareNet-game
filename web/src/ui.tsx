@@ -213,12 +213,12 @@ export function Modal({ title, onClose, onSubmit, children, footer, wide }: {
   }, [onClose]);
   const submit = (e: FormEvent) => { e.preventDefault(); onSubmit?.(); };
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-0 backdrop-blur-[2px] sm:items-center sm:p-6"
+    <div className="fade-in fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-0 backdrop-blur-[2px] sm:items-center sm:p-6"
       // Close only when both press and release happen on the backdrop, so a drag out of a field does not close it.
       onPointerDown={(e) => { downOnBackdrop.current = e.target === e.currentTarget; }}
       onPointerUp={(e) => { if (downOnBackdrop.current && e.target === e.currentTarget) onClose(); }}>
       <form onSubmit={submit} role="dialog" aria-modal="true" aria-label={title}
-        className={cx('flex max-h-[92vh] w-full flex-col rounded-t-2xl border border-line bg-panel shadow-[0_24px_70px_rgba(0,0,0,.6)] sm:rounded-2xl', wide ? 'sm:max-w-2xl' : 'sm:max-w-md')}>
+        className={cx('pop-in flex max-h-[92vh] w-full flex-col rounded-t-2xl border border-line bg-panel shadow-[0_24px_70px_rgba(0,0,0,.6)] sm:rounded-2xl', wide ? 'sm:max-w-2xl' : 'sm:max-w-md')}>
         <div className="flex items-center justify-between gap-3 border-b border-line py-2 pl-5 pr-2">
           <h2 className="truncate text-lg font-semibold">{title}</h2>
           <IconButton label={t('Close', '閉じる', '关闭')} onClick={onClose}><X size={20} /></IconButton>
