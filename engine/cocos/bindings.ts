@@ -28,19 +28,24 @@ export interface ActionInfo {
 
 export class Bindings {
   private saved: Saved = {};
-  private buttons: string[];
-  private sticks: string[];
-  private now: boolean[] = [];
-  private before: boolean[] = [];
-  private axes: number[] = [];
+  /** Button and stick actions per player (index 0 and 1), in the order the game declares them. */
+  private buttons: string[][];
+  private sticks: string[][];
+  /** State of the first two gamepads; the plain fields below are the first one's. */
+  private pads: { now: boolean[]; before: boolean[]; axes: number[] }[] = [{ now: [], before: [], axes: [] }, { now: [], before: [], axes: [] }];
+  private get now() { return this.pads[0].now; }
+  private get before() { return this.pads[0].before; }
   padName: string | null = null;
 
   constructor(private def: GameDef) {
     try { this.saved = JSON.parse(sys.localStorage.getItem(STORE) ?? '{}') as Saved; } catch { this.saved = {}; }
     const names = Object.keys(def.actions);
-    this.buttons = names.filter((n) => def.actions[n].kind === 'button');
-    this.sticks = names.filter((n) => def.actions[n].kind === 'stick');
+    const of = (kind: string, player: number) => names.filter((n) => def.actions[n].kind === kind && (def.actions[n].player ?? 1) === player);
+    this.buttons = [of('button', 1), of('button', 2)];
+    this.sticks = [of('stick', 1), of('stick', 2)];
   }
+  /** 0 for the first player's actions, 1 for the second's. */
+  private side(name: string): number { return (this.def.actions[name]?.player ?? 1) - 1; }
 
   private keep() { sys.localStorage.setItem(STORE, JSON.stringify(this.saved)); }
 
@@ -62,7 +67,7 @@ export class Bindings {
   padButton(name: string): number {
     const own = this.saved.pad?.[name];
     if (typeof own === 'number') return own;
-    const i = this.buttons.indexOf(name);
+    const i = this.buttons[this.side(name)].indexOf(name);
     return i >= 0 && i < PAD_ORDER.length ? PAD_ORDER[i] : -1;
   }
   setPad(name: string, button: number) {
@@ -75,40 +80,42 @@ export class Bindings {
 
   /** Read the first connected gamepad. Called once a frame. */
   poll() {
-    this.before = this.now;
-    this.now = []; this.axes = []; this.padName = null;
+    this.pads = this.pads.map((p) => ({ now: [], before: p.now, axes: [] }));
+    this.padName = null;
     if (typeof navigator === 'undefined' || !navigator.getGamepads) return;
-    let pads: (Gamepad | null)[] = [];
-    try { pads = Array.from(navigator.getGamepads()); } catch { return; }
-    const pad = pads.find((p) => p && p.connected);
-    if (!pad) return;
-    this.padName = pad.id;
-    this.now = pad.buttons.map((b) => b.pressed || b.value > 0.5);
-    this.axes = [...pad.axes];
+    let found: (Gamepad | null)[] = [];
+    try { found = Array.from(navigator.getGamepads()); } catch { return; }
+    // The first connected gamepad is player 1's, the next one player 2's.
+    const live = found.filter((p): p is Gamepad => !!p && p.connected).slice(0, 2);
+    live.forEach((pad, i) => {
+      this.pads[i].now = pad.buttons.map((b) => b.pressed || b.value > 0.5);
+      this.pads[i].axes = [...pad.axes];
+    });
+    if (live[0]) this.padName = live[0].id;
   }
 
-  padDown(name: string): boolean { const b = this.padButton(name); return b >= 0 && !!this.now[b]; }
-  padPressed(name: string): boolean { const b = this.padButton(name); return b >= 0 && !!this.now[b] && !this.before[b]; }
-  padReleased(name: string): boolean { const b = this.padButton(name); return b >= 0 && !this.now[b] && !!this.before[b]; }
+  padDown(name: string): boolean { const b = this.padButton(name), p = this.pads[this.side(name)]; return b >= 0 && !!p.now[b]; }
+  padPressed(name: string): boolean { const b = this.padButton(name), p = this.pads[this.side(name)]; return b >= 0 && !!p.now[b] && !p.before[b]; }
+  padReleased(name: string): boolean { const b = this.padButton(name), p = this.pads[this.side(name)]; return b >= 0 && !p.now[b] && !!p.before[b]; }
 
   /** The first stick action gets the left stick and the cross, the second the right stick. y is up. */
   padStick(name: string): Vec2 {
-    const i = this.sticks.indexOf(name);
-    if (i < 0 || i > 1 || !this.padName) return { x: 0, y: 0 };
-    let x = this.axes[i * 2] ?? 0, y = -(this.axes[i * 2 + 1] ?? 0);
+    const pad = this.pads[this.side(name)], i = this.sticks[this.side(name)].indexOf(name);
+    if (i < 0 || i > 1 || !pad.now.length) return { x: 0, y: 0 };
+    let x = pad.axes[i * 2] ?? 0, y = -(pad.axes[i * 2 + 1] ?? 0);
     const far = Math.hypot(x, y);
     if (far < DEAD) { x = 0; y = 0; } else if (far > 1) { x /= far; y /= far; }
     if (i === 0) {
-      if (this.now[14]) x = -1; else if (this.now[15]) x = 1;
-      if (this.now[13]) y = -1; else if (this.now[12]) y = 1;
+      if (pad.now[14]) x = -1; else if (pad.now[15]) x = 1;
+      if (pad.now[13]) y = -1; else if (pad.now[12]) y = 1;
     }
     return { x, y };
   }
 
   /** The right stick when no stick action owns it, for looking around. y is up. */
   padLook(): Vec2 {
-    if (this.sticks.length > 1 || !this.padName) return { x: 0, y: 0 };
-    const x = this.axes[2] ?? 0, y = -(this.axes[3] ?? 0);
+    if (this.sticks[0].length > 1 || !this.padName) return { x: 0, y: 0 };
+    const x = this.pads[0].axes[2] ?? 0, y = -(this.pads[0].axes[3] ?? 0);
     return Math.hypot(x, y) < DEAD ? { x: 0, y: 0 } : { x, y };
   }
 
@@ -121,7 +128,7 @@ export class Bindings {
   describe(): { actions: ActionInfo[]; volume: number; pad: string | null } {
     const actions = Object.entries(this.def.actions).map(([name, d]): ActionInfo => d.kind === 'button'
       ? { name, label: d.label, kind: 'button', keys: this.keys(name), pad: this.padButton(name), changed: !!this.saved.keys?.[name] || typeof this.saved.pad?.[name] === 'number' }
-      : { name, label: d.label, kind: 'stick', keys: d.keys ?? 'both', pad: this.sticks.indexOf(name), changed: false });
+      : { name, label: d.label, kind: 'stick', keys: d.keys ?? 'both', pad: this.sticks[this.side(name)].indexOf(name), changed: false });
     return { actions, volume: this.volume, pad: this.padName };
   }
 }

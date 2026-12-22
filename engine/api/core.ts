@@ -189,9 +189,12 @@ export type HitShape = { kind: 'rect'; width: number; height: number } | { kind:
 
 export type ActionDef =
   /** A button, such as jump or fire. */
-  | { kind: 'button'; label: string; keys?: Key[] }
+  | { kind: 'button'; label: string; keys?: Key[]; player?: 1 | 2 }
   /** A direction, such as movement. Arrow keys / WASD on desktop, a virtual stick on phones. */
-  | { kind: 'stick'; label: string; keys?: 'arrows' | 'wasd' | 'both'; axes?: 'both' | 'horizontal' | 'vertical' };
+  | { kind: 'stick'; label: string; keys?: 'arrows' | 'wasd' | 'both'; axes?: 'both' | 'horizontal' | 'vertical'; player?: 1 | 2 };
+// Two players at one screen: give the second player's actions `player: 2`. They then read the second gamepad
+// (the first player's read the first), and on the keyboard each side has its own keys, for example 'wasd' against
+// 'arrows'. Touch controls are drawn for player 1 only: on a phone the second fighter is the game's own.
 
 /**
  * A KeyboardEvent.code value, for example 'Space', 'KeyZ', 'Enter'. Also the mouse: 'Mouse0' (left button),
