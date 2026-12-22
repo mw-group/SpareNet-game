@@ -168,6 +168,9 @@ function actionName(action: string, t: T): string {
     case 'suspend': return t('Creator suspended', 'クリエイターを停止', '停用创作者');
     case 'restore': return t('Creator restored', 'クリエイターを再開', '恢复创作者');
     case 'setting': return t('Setting changed', '設定を変更', '修改设置');
+    case 'prompt_flagged': return t('Prompt flagged', 'プロンプトを問題ありに', '提示词标为有问题');
+    case 'prompt_ok': return t('Prompt read, fine', 'プロンプトを確認済みに', '提示词标为已看');
+    case 'prompt_unmarked': return t('Prompt mark removed', 'プロンプトの印を外す', '取消提示词标记');
     default: return action;
   }
 }

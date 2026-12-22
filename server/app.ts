@@ -58,6 +58,22 @@ interface User { id: string; email: string; name: string; role: 'player' | 'crea
 /** Age ratings: for everyone, or from 12, 15 or 18 years. */
 export const RATINGS = ['all', '12', '15', '18'];
 /** Full years of age for a birth month 'YYYY-MM'. Within the birth month the birthday counts as still to come. */
+/** One prompt to keep. `source` says who wrote the text: the creator, or the pipeline on its way to a model. */
+export interface PromptEntry { gameId: string; userId: string; version: number; jobId?: number | null; source: 'creator' | 'pipeline'; step: string; model?: string | null; body: string }
+
+/** The longest prompt text kept in one row. Longer text is cut and says so. */
+const PROMPT_MAX = 100_000;
+
+/**
+ * Keeps one prompt of a studio project for later review. The studio routes call it for the creator's words;
+ * the generation worker calls it for every prompt it sends to a model, before it sends it.
+ */
+export async function logPrompt(db: Db, p: PromptEntry, now = new Date().toISOString()): Promise<void> {
+  const body = p.body.length > PROMPT_MAX ? p.body.slice(0, PROMPT_MAX) + `\n[cut: ${p.body.length} characters in all]` : p.body;
+  await db.run(`insert into prompts(game_id, user_id, version, job_id, source, step, model, body, at) values (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    p.gameId, p.userId, p.version, p.jobId ?? null, p.source, p.step.slice(0, 40), p.model ?? null, body, now);
+}
+
 export function ageOf(birth: string | null, now: string): number | null {
   const m = /^(\d{4})-(\d{2})$/.exec(birth ?? '');
   if (!m) return null;
@@ -493,6 +509,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     // The job is only queued here. A worker with model access picks it up; this server never calls a model itself.
     await db.run(`insert into jobs(user_id, game_id, kind, created_at, updated_at) values (?, ?, 'generate', ?, ?)`, u.id, id, now, now);
     const job = await db.get(`select id from jobs where game_id = ? order by id desc limit 1`, id);
+    await logPrompt(db, { gameId: id, userId: u.id, version: 1, jobId: Number(job!.id), source: 'creator', step: 'idea', body: idea }, now);
     return json({ ok: true, id, job: job!.id }, 201);
   }
   if ((m = match('GET', /^\/api\/studio\/jobs\/(\d+)$/))) {
@@ -520,6 +537,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     await db.run(`insert into versions(game_id, n, prompt, created_at) values (?, ?, ?, ?)`, m[1], n, ask, now);
     await db.run(`insert into jobs(user_id, game_id, kind, created_at, updated_at) values (?, ?, 'edit', ?, ?)`, u.id, m[1], now, now);
     const job = await db.get(`select id from jobs where game_id = ? order by id desc limit 1`, m[1]);
+    await logPrompt(db, { gameId: m[1], userId: u.id, version: n, jobId: Number(job!.id), source: 'creator', step: 'edit', body: ask }, now);
     return json({ ok: true, job: job!.id, version: n }, 201);
   }
   if ((m = match('GET', /^\/api\/studio\/games\/([a-z0-9-]+)\/versions$/))) {
@@ -728,6 +746,48 @@ async function route(req: Request, deps: Deps): Promise<Response> {
       jobs: await db.all(`select kind, status, count(*) as n from jobs where created_at >= ? group by kind, status order by kind, status`, since),
       top: await db.all(`select u.name, u.email, -sum(c.delta_micro) as micro from credit_ledger c join users u on u.id = c.user_id where c.delta_micro < 0 and c.at >= ? group by c.user_id order by micro desc limit 10`, since),
     });
+  }
+  if (is('GET', '/api/admin/prompts')) {
+    admin();
+    const where: string[] = [];
+    const params: Value[] = [];
+    const game = str(url.searchParams.get('game'), 80);
+    if (game) { where.push('p.game_id = ?'); params.push(game); }
+    const source = url.searchParams.get('source');
+    if (source === 'creator' || source === 'pipeline') { where.push('p.source = ?'); params.push(source); }
+    const mark = url.searchParams.get('mark');
+    if (mark === 'flagged' || mark === 'ok') { where.push('p.mark = ?'); params.push(mark); }
+    else if (mark === 'open') where.push(`p.mark = ''`);
+    for (const word of str(url.searchParams.get('q'), 100).toLowerCase().split(/\s+/).filter(Boolean).slice(0, 5)) {
+      where.push(`(lower(p.body) like ? or lower(g.title) like ? or lower(u.name) like ? or lower(u.email) like ? or p.game_id like ?)`);
+      const like = `%${word}%`;
+      params.push(like, like, like, like, like);
+    }
+    // The list carries the start of each text only; the whole text is fetched one prompt at a time.
+    const rows = await db.all(`select p.id, p.game_id, g.title as game, g.status as game_status, p.user_id, u.name, u.email, p.version, p.job_id, p.source, p.step, p.model,
+      substr(p.body, 1, 240) as head, length(p.body) as size, p.mark, p.note, p.at
+      from prompts p join games g on g.id = p.game_id join users u on u.id = p.user_id ${where.length ? 'where ' + where.join(' and ') : ''} order by p.id desc limit 1000`, ...params);
+    const count = await db.get(`select count(*) as n, coalesce(sum(mark = 'flagged'), 0) as flagged from prompts`);
+    return json({ prompts: rows, total: count!.n, flagged: count!.flagged });
+  }
+  if ((m = match('GET', /^\/api\/admin\/prompts\/(\d+)$/))) {
+    admin();
+    const row = await db.get(`select p.id, p.game_id, g.title as game, g.status as game_status, p.user_id, u.name, u.email, p.version, p.job_id, p.source, p.step, p.model, p.body, p.mark, p.note, p.marked_at, p.at,
+      (select name from users where id = p.marked_by) as marked_name
+      from prompts p join games g on g.id = p.game_id join users u on u.id = p.user_id where p.id = ?`, Number(m[1]));
+    need(row, 404, 'no_prompt', 'This prompt does not exist.');
+    return json({ prompt: row });
+  }
+  if ((m = match('POST', /^\/api\/admin\/prompts\/(\d+)\/mark$/))) {
+    const a = admin();
+    const b = await body(req);
+    const mark = b.mark === 'flagged' || b.mark === 'ok' ? b.mark : '';
+    const note = str(b.note, 500);
+    // Only the mark and its note can change. The text of a prompt is never edited or removed.
+    const hit = await db.run(`update prompts set mark = ?, note = ?, marked_by = ?, marked_at = ? where id = ?`, mark, note || null, a.id, now, Number(m[1]));
+    need(hit === 1, 404, 'no_prompt', 'This prompt does not exist.');
+    await record(mark === 'flagged' ? 'prompt_flagged' : mark === 'ok' ? 'prompt_ok' : 'prompt_unmarked', m[1], note);
+    return json({ ok: true });
   }
   if (is('GET', '/api/admin/log')) {
     admin();

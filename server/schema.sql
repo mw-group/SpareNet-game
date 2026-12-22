@@ -78,6 +78,27 @@ create table if not exists versions (
   unique (game_id, n)
 );
 
+-- Every prompt of a project made in the studio, kept for review by the company. Rows are only ever added:
+-- the creator's own words (the idea, each change request) and each prompt the pipeline sent to a model.
+create table if not exists prompts (
+  id         integer primary key autoincrement,
+  game_id    text not null references games(id),
+  user_id    text not null references users(id),
+  version    integer not null,
+  job_id     integer,
+  source     text not null check (source in ('creator', 'pipeline')),
+  step       text not null,
+  model      text,
+  body       text not null,
+  mark       text not null default '' check (mark in ('', 'ok', 'flagged')),
+  note       text,
+  marked_by  text,
+  marked_at  text,
+  at         text not null
+);
+create index if not exists prompts_game on prompts(game_id, id);
+create index if not exists prompts_mark on prompts(mark, id);
+
 -- A creator's asset library. One asset can be used by many games.
 create table if not exists assets (
   id          integer primary key autoincrement,

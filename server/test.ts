@@ -1,7 +1,7 @@
 // node --test server/test.ts
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { handle, INVITE_CREDIT_MICRO, type Deps } from './app.ts';
+import { handle, INVITE_CREDIT_MICRO, logPrompt, type Deps } from './app.ts';
 import { supabaseAccounts } from './accounts.ts';
 import { openLocal } from './local.ts';
 import { seed } from './seed.ts';
@@ -150,6 +150,22 @@ test('studio: idea to draft, review, listing, recommending, taking down', async 
   const hist = (await call('GET', `/api/studio/games/${id}/versions`, undefined, nova)).body;
   assert.deepEqual([hist.versions.length, hist.job.kind, hist.job.status], [2, 'edit', 'queued']);
   assert.equal((await call('GET', `/api/studio/games/${id}/versions`, undefined, admin)).status, 404);
+
+  // Every prompt of the project is kept for the company: the creator's words, and what the pipeline sends to a model.
+  await logPrompt(db, { gameId: id, userId: String((await db.get(`select owner_id from games where id = ?`, id))!.owner_id), version: 2, source: 'pipeline', step: 'planner', model: 'test-model', body: 'x'.repeat(100_050) });
+  assert.equal((await call('GET', '/api/admin/prompts', undefined, nova)).status, 403);
+  const kept = (await call('GET', `/api/admin/prompts?game=${id}`, undefined, admin)).body;
+  assert.deepEqual(kept.prompts.map((p: any) => [p.source, p.step, p.version]), [['pipeline', 'planner', 2], ['creator', 'edit', 2], ['creator', 'idea', 1]]);
+  assert.equal(kept.prompts[1].head, 'Make the cat faster.');
+  assert.equal(kept.prompts[0].head.length, 240);
+  assert.equal((await call('GET', '/api/admin/prompts?q=faster+nova', undefined, admin)).body.prompts.length, 1);
+  assert.equal((await call('GET', '/api/admin/prompts?source=pipeline', undefined, admin)).body.prompts.length, 1);
+  const whole = (await call('GET', `/api/admin/prompts/${kept.prompts[0].id}`, undefined, admin)).body.prompt;
+  assert.match(whole.body, /\[cut: 100050 characters in all\]$/);
+  assert.equal((await call('POST', `/api/admin/prompts/${kept.prompts[1].id}/mark`, { mark: 'flagged', note: 'Asks for a copy of a known game.' }, admin)).status, 200);
+  const flagged = (await call('GET', '/api/admin/prompts?mark=flagged', undefined, admin)).body;
+  assert.deepEqual([flagged.prompts.length, flagged.prompts[0].note, flagged.flagged, flagged.total], [1, 'Asks for a copy of a known game.', 1, 3]);
+  assert.equal((await call('GET', '/api/admin/prompts?mark=open', undefined, admin)).body.prompts.length, 2);
 
   const o = (await call('GET', '/api/admin/overview', undefined, admin)).body;
   assert.deepEqual([o.review, o.listed], [0, 20]);

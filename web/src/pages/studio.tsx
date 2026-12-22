@@ -92,6 +92,7 @@ export function CreatePage() {
             <Button kind="primary" size="lg" disabled={locked} onClick={start}><Wand2 size={18} />{t('Generate', '生成する', '开始生成')}</Button>
           </div>
         </div>
+        <p className="mt-3 text-[13px] text-mute" data-prompt-notice>{t('What you write here and in later change requests is kept, and the company may read it when reviewing games.', 'ここに書いた内容と、その後の変更依頼は記録され、ゲームの審査のために運営が確認することがあります。', '你在这里写的内容和之后的修改要求都会被记录，公司在审核游戏时可能会查看。')}</p>
       </Card>
 
       {job && (

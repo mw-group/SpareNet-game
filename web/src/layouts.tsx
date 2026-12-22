@@ -397,6 +397,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
     { key: 'people', icon: Users, label: t('People', 'ユーザー', '用户'), items: [
       { to: '/admin/creators', label: t('Creators and invites', 'クリエイターと招待', '创作者与邀请') },
       { to: '/admin/comments', label: t('Comments', 'コメント', '评论'), count: overview?.comments },
+      { to: '/admin/prompts', label: t('Prompts', 'プロンプト記録', '提示词记录') },
     ] },
     { key: 'ops', icon: SlidersHorizontal, label: t('Service', '運用', '运营'), items: [
       { to: '/admin/settings', label: t('Models and prices', 'モデルと価格', '模型与价格') },
