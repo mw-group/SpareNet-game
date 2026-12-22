@@ -95,6 +95,9 @@ const PLAY = ((import.meta.env.VITE_PLAY_ORIGIN as string | undefined) ?? '/play
 /** Where a game's cover picture lives; not every game has one. */
 export const coverUrl = (id: string) => `${PLAY}/${id}/cover.png`;
 
+/** The address of a file of a built game. */
+export const playUrl = (id: string, file: string) => `${PLAY}/${id}/${file}`;
+
 /**
  * A game's cover. The two colours always draw first; when the built game has a cover picture (cover.png next to it),
  * the picture is laid over them, and a game without one simply keeps the colours.

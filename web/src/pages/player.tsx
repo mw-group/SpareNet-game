@@ -1,7 +1,7 @@
 // Player site: home, browse, rankings and the game page.
 
 import {
-  Bookmark, ChevronLeft, ChevronRight, Clock, Gamepad2, GitFork, Heart, Home, Maximize, Minimize, Play, RotateCcw, Settings, Share2, SlidersHorizontal, Sparkles, Star, Trophy, Users,
+  Bookmark, BookOpen, ChevronLeft, ChevronRight, Clock, Gamepad2, GitFork, Heart, Home, Maximize, Minimize, Play, RotateCcw, Settings, Share2, SlidersHorizontal, Sparkles, Star, Trophy, Users,
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useSession } from '../account';
@@ -11,6 +11,7 @@ import { CATEGORIES, categoryName, type Category, type Game } from '../data';
 import { compact, useT } from '../i18n';
 import { Link, navigate } from '../router';
 import { HomeShelves } from './discover';
+import { ManualCard, ManualDialog } from './manual';
 import { Comments, RankCard } from './social';
 import { Button, Card, Cover, coverUrl, Empty, IconButton, Modal, Pill, Select, cx, toast } from '../ui';
 
@@ -534,6 +535,11 @@ function Player({ game, onScore }: { game: Game; onScore: () => void }) {
 
   const sideAds = portrait && !full;
   const home = <IconButton label={t('Back to home', 'ホームへ戻る', '返回主页')} onClick={() => { leaveFull(); navigate('/'); }}><Home size={19} /></IconButton>;
+  // The game stands still while its manual is open, too.
+  const [manual, setManual] = useState(false);
+  const openManual = () => { if (playing) tell({ mw: 'pause', on: true }); setManual(true); };
+  const closeManual = () => { setManual(false); if (playing) { tell({ mw: 'pause', on: false }); frame.current?.focus(); } };
+  const book = <IconButton label={t('Manual', '説明書', '游戏说明书')} onClick={openManual}><BookOpen size={19} /></IconButton>;
   const gear = <IconButton label={t('Settings', '設定', '设置')} onClick={openSettings}><Settings size={19} /></IconButton>;
 
   // In full screen the game stays clear of the camera cut-out and the rounded corners.
@@ -571,6 +577,7 @@ function Player({ game, onScore }: { game: Game; onScore: () => void }) {
               {home}
               <IconButton label={t('Restart', 'リスタート', '重新开始')} disabled={!started} onClick={() => setRound(round + 1)}><RotateCcw size={19} /></IconButton>
               {gear}
+              {book}
               {arranging && <Button size="sm" kind="primary" onClick={() => arrange(false)}>{t('Done', '完了', '完成')}</Button>}
               <IconButton label={t('Exit full screen', '全画面を終了', '退出全屏')} onClick={leaveFull}><Minimize size={19} /></IconButton>
             </div>
@@ -585,6 +592,7 @@ function Player({ game, onScore }: { game: Game; onScore: () => void }) {
             {home}
             <IconButton label={t('Restart', 'リスタート', '重新开始')} disabled={!started} onClick={() => setRound(round + 1)}><RotateCcw size={19} /></IconButton>
             {gear}
+            {book}
           </div>
           {arranging ? (
             <span className="flex min-w-0 items-center gap-2">
@@ -596,6 +604,7 @@ function Player({ game, onScore }: { game: Game; onScore: () => void }) {
           <IconButton label={t('Full screen', '全画面', '全屏')} onClick={enterFull}><Maximize size={19} /></IconButton>
         </div>
       )}
+      {manual && <ManualDialog id={game.id} onClose={closeManual} />}
       {settings && <GameSettings frame={frame} tell={tell} onClose={closeSettings} onArrange={() => { closeSettings(); arrange(true); if (full) showStrip(600000); }} />}
     </div>
   );
@@ -610,7 +619,7 @@ function keyName(code: string): string {
   return ({ ArrowLeft: '←', ArrowRight: '→', ArrowUp: '↑', ArrowDown: '↓', Space: 'Space', Enter: 'Enter', ShiftLeft: 'Shift', ShiftRight: 'Shift', ControlLeft: 'Ctrl', ControlRight: 'Ctrl', Escape: 'Esc', Mouse0: 'Mouse L', Mouse1: 'Mouse M', Mouse2: 'Mouse R', WheelUp: 'Wheel ↑', WheelDown: 'Wheel ↓' } as Record<string, string>)[code] ?? code;
 }
 
-/** The game's own settings: sound, its table of keys and gamepad buttons, and the touch buttons. The game itself keeps them. */
+/** The game's own settings: its table of keys and gamepad buttons, and the touch buttons. The game itself keeps them. */
 function GameSettings({ frame, tell, onClose, onArrange }: { frame: React.RefObject<HTMLIFrameElement | null>; tell: (m: object) => void; onClose: () => void; onArrange: () => void }) {
   const t = useT();
   const [info, setInfo] = useState<{ actions: ActionInfo[]; volume: number; pad: string | null } | null>(null);
@@ -644,22 +653,12 @@ function GameSettings({ frame, tell, onClose, onArrange }: { frame: React.RefObj
     return () => window.removeEventListener('keydown', key, true);
   }, [wait]);
 
-  const volume = info?.volume ?? 1;
   const chip = 'num inline-flex h-8 min-w-8 items-center justify-center rounded-lg border border-line bg-soft px-2 text-[13px]';
   return (
     <Modal title={t('Game settings', 'ゲーム設定', '游戏设置')} onClose={onClose} wide
       footer={<><Button onClick={() => tell({ mw: 'keys_reset' })}>{t('Back to the game\'s own keys', 'キーを初期設定に戻す', '按键恢复默认')}</Button><Button kind="primary" onClick={onClose}>{t('Done', '完了', '完成')}</Button></>}>
       {!info ? <div className="py-8 text-center text-dim">{t('Loading…', '読み込み中…', '加载中…')}</div> : (
         <div className="space-y-6">
-          <section>
-            <h3 className="mb-2 font-semibold">{t('Sound', 'サウンド', '声音')}</h3>
-            <div className="inline-flex rounded-full border border-line bg-card p-1">
-              {[0, 0.25, 0.5, 0.75, 1].map((v) => (
-                <button key={v} type="button" onClick={() => { tell({ mw: 'volume_set', value: v }); setInfo({ ...info, volume: v }); }}
-                  className={cx('num rounded-full px-3.5 py-1.5 text-[14px] font-medium', Math.abs(volume - v) < 0.01 ? 'bg-pri text-pri-ink' : 'text-dim hover:text-ink')}>{v === 0 ? t('Off', 'オフ', '静音') : `${v * 100}%`}</button>
-              ))}
-            </div>
-          </section>
           <section>
             <h3 className="mb-1 font-semibold">{t('Keys and gamepad', 'キーとゲームパッド', '按键表')}</h3>
             <p className="mb-2 text-[13px] text-dim">{info.pad
@@ -762,6 +761,7 @@ export function GamePage({ id }: { id: string }) {
           </div>
         </div>
         <p className="mt-4 text-dim">{game.blurb}</p>
+        <ManualCard id={game.id} />
         <Comments gameId={game.id} open={listed} />
       </div>
       <aside className="min-w-0 space-y-6">

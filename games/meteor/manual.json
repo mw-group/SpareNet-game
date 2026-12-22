@@ -1,0 +1,56 @@
+{
+  "en": {
+    "goal": "Catch as many stars as you can before three meteors hit you.",
+    "steps": [
+      "Move left and right along the ground.",
+      "Touch a falling star to score. Stars caught quickly one after another build a combo of up to five times the points.",
+      "Stay away from the meteors. Each hit costs one heart and ends your combo.",
+      "Dash to get out of the way quickly; it is ready again after about a second. The round ends when all three hearts are gone."
+    ],
+    "controls": [
+      { "input": "A / D or the arrow keys, left stick", "does": "Move" },
+      { "input": "Space, Z or left Shift", "does": "Dash" },
+      { "input": "Touch screen", "does": "The stick on the left moves, the button on the right dashes" }
+    ],
+    "tips": [
+      "A combo lasts about two and a half seconds, so go for the next star at once.",
+      "More meteors fall the longer you last. Keep to the middle so that both sides stay open."
+    ]
+  },
+  "ja": {
+    "goal": "隕石に3回当たる前に、星をできるだけたくさん集めます。",
+    "steps": [
+      "地面の上を左右に動きます。",
+      "落ちてくる星に触れると得点です。続けて取るとコンボになり、得点は最大5倍になります。",
+      "隕石には近づかないでください。当たるたびにハートが1つ減り、コンボも切れます。",
+      "危ないときはダッシュですばやく逃げます。ダッシュは約1秒後にまた使えます。ハートが3つともなくなると終わりです。"
+    ],
+    "controls": [
+      { "input": "A / D または矢印キー、左スティック", "does": "移動" },
+      { "input": "スペース、Z、左Shift", "does": "ダッシュ" },
+      { "input": "タッチ画面", "does": "左のスティックで移動、右のボタンでダッシュ" }
+    ],
+    "tips": [
+      "コンボは約2.5秒で切れます。取ったらすぐ次の星へ向かいましょう。",
+      "長く続くほど隕石が増えます。中央にいると左右どちらにも逃げられます。"
+    ]
+  },
+  "zh": {
+    "goal": "在被陨石砸中三次之前，尽量多接星星。",
+    "steps": [
+      "在地面上左右移动。",
+      "碰到落下的星星就得分。连续接到会形成连击，得分最高变成五倍。",
+      "躲开陨石。每被砸中一次少一颗心，连击也会中断。",
+      "来不及躲的时候用冲刺快速闪开，大约一秒后可以再用。三颗心都没有了，这一局就结束。"
+    ],
+    "controls": [
+      { "input": "A / D 或方向键，左摇杆", "does": "移动" },
+      { "input": "空格、Z 或左 Shift", "does": "冲刺" },
+      { "input": "触屏", "does": "左边的摇杆移动，右边的按键冲刺" }
+    ],
+    "tips": [
+      "连击大约两秒半就会断，接到一颗后马上去接下一颗。",
+      "坚持得越久陨石越多。站在中间，两边都有路可退。"
+    ]
+  }
+}

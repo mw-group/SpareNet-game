@@ -196,4 +196,6 @@ if (isMain && existsSync(cover)) {
   ];
   if (!tries.some(([cmd, args]) => spawnSync(cmd, args, { stdio: 'ignore' }).status === 0 && existsSync(target))) cpSync(cover, target);
 }
+// The manual players read on the game's page. A listed game should have one.
+if (isMain && (await import('./manual.mjs')).copyManual(dirname(gameFile), out) === 'missing') console.warn(`build: WARNING, ${name} has no manual.json (see tools/manual.mjs)`);
 console.log(`build: ${name} → ${out} (${(ms / 1000).toFixed(1)} s)`);
