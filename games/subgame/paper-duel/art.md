@@ -64,7 +64,7 @@
 | `confetti` / confetti.png | A burst of small square paper confetti in red, yellow, blue and green. |
 | `unfold` / unfold.png | A white square sheet lying open, covered with star-shaped fold lines meeting at a red point. |
 | `letter` / letter.png | A cream envelope closed with a red wax seal. |
-| `press` / press.png | A thick closed blue book lying flat, a sheet of paper pressed under it. |
+| `press` / press.png | A fingertip pressing down firmly on the fold of a white sheet of paper, two short motion lines. |
 | `carbon` / carbon.png | Two identical sheets one behind the other, a dark blue carbon sheet between them. |
 | `parade` / parade.png | Three small folded paper shapes in white, green and orange marching in a row behind a red flag. |
 | `spare` / spare.png | A small stack of square sheets in white, yellow and blue. |
