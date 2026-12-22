@@ -17,7 +17,7 @@ import { registerModule, type ActorImpl, type Runtime } from './runtime';
 /** Pixels per Box2D metre, fixed by the base engine. Velocities go through Box2D in metres. */
 const PTM = 32;
 const STEP = 1 / 60;
-const MAX_STEPS = 4;
+const MAX_STEPS = 8;
 const KIND = { moving: ERigidBody2DType.Dynamic, fixed: ERigidBody2DType.Static, driven: ERigidBody2DType.Kinematic };
 const RAD = Math.PI / 180;
 
@@ -112,10 +112,8 @@ class BodyImpl implements Body {
       this.node.angle = a.angle;
       this.rb.wakeUp();
     }
-    if ((this.ax || this.ay) && this._kind === 'moving') {
-      const m = this.rb.getMass();
-      this.rb.applyForceToCenter(new V2((this.ax / PTM) * m, (this.ay / PTM) * m), true);
-    }
+    // Added to the speed directly: Box2D forgets forces after each part of a frame, and the game means the whole frame.
+    if ((this.ax || this.ay) && this._kind === 'moving') this.setVelocity(this.vx + this.ax * dt, this.vy + this.ay * dt);
   }
   /** Box2D → game, after the step. */
   after() {
@@ -134,7 +132,6 @@ class World implements Physics {
   private byCollider = new Map<Collider2D, BodyImpl>();
   private groups = new Map<string, number>();
   private events: (() => void)[] = [];
-  private left = 0;
   private sys = PhysicsSystem2D.instance;
   disposed = false;
 
@@ -155,10 +152,12 @@ class World implements Physics {
     if (this.groups.size >= 31) throw new Error('physics: at most 31 groups');
     bit = 1 << this.groups.size;
     this.groups.set(name, bit);
+    // A group meets everything except its partners in `ignore`. Groups first named later are never in that list,
+    // so the masks of bodies made before them stay right.
     const pairs = this.opts.ignore ?? [];
     for (const [n, b] of this.groups) {
-      let mask = 0;
-      for (const [m, c] of this.groups) if (!pairs.some(([x, y]) => (x === n && y === m) || (x === m && y === n))) mask |= c;
+      let mask = 0xffffffff;
+      for (const [m, c] of this.groups) if (pairs.some(([x, y]) => (x === n && y === m) || (x === m && y === n))) mask &= ~c;
       (this.sys.collisionMatrix as Record<number, number>)[b] = mask;
     }
     return bit;
@@ -287,14 +286,12 @@ class World implements Physics {
     for (const b of this.bodies) if (!b.alive) { b.remove(); this.byCollider.delete(b.collider); if (this.byActor.get(b.actor) === b) this.byActor.delete(b.actor); }
     this.bodies = this.bodies.filter((b) => b.alive);
 
-    this.left += dt;
-    let steps = Math.min(MAX_STEPS, Math.floor(this.left / STEP));
-    if (steps === 0) return;
-    this.left = Math.min(this.left - steps * STEP, STEP);
+    // The whole frame is simulated, in equal parts of at most 1/60 s, so physics never runs ahead of or behind the game.
+    const steps = Math.min(MAX_STEPS, Math.ceil(dt / STEP - 1e-6)), h = dt / steps;
     const world = this.sys.physicsWorld;
-    for (const b of this.bodies) b.before(steps * STEP);
+    for (const b of this.bodies) b.before(dt);
     world.syncSceneToPhysics();
-    while (steps-- > 0) world.step(STEP, this.sys.velocityIterations, this.sys.positionIterations);
+    for (let i = 0; i < steps; i++) world.step(h, this.sys.velocityIterations, this.sys.positionIterations);
     world.syncPhysicsToScene();
     for (const b of this.bodies) if (b.alive) b.after();
 
