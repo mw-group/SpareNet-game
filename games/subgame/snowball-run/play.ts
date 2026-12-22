@@ -7,7 +7,7 @@ import { Panel } from './panel';
 import { BIGGEST, NEED, Roll, SLIM, SMALLEST, type Bell, type Block, type Sign, type Slope } from './rules';
 import { TEXT, langOf, type Words } from './text';
 
-const STEP = 1 / 60;
+const STEP = 1 / 60; // longest step of the rules, seconds
 const FAR = 92;
 
 export interface Saved { stars: number[]; best: number[] }
@@ -79,7 +79,7 @@ export class Hill {
     this.turned += ((moving * dt) / r) * 57.3;
     this.ball.x = this.shade.x = g.x; this.ball.y = this.shade.y = y; this.ball.z = this.shade.z = z;
     this.ball.rx = this.turned % 360; this.ball.ry = Math.atan2(g.vx, Math.max(8, moving)) * 57.3;
-    const wobble = g.safe > 0 ? 1 + Math.sin(this.time * 40) * 0.05 * g.safe : 1;
+    const wobble = g.safe > 0 ? 1 + Math.sin(this.time * 14) * 0.03 * g.safe : 1;
     this.ball.scale(r * wobble); this.shade.scale(r * wobble);
     this.ball.visible = this.shade.visible = this.shadow.visible = !hidden;
     this.shadow.x = g.x + r * 0.25; this.shadow.z = z + r * 0.2; this.shadow.y = groundY(this.shadow.z) + 0.06; this.shadow.rx = LEAN; this.shadow.scale(r * 1.1);
@@ -255,7 +255,6 @@ export class Play {
   private want = 0;
   private from: number | null = null;
   private keyed = false;
-  private rest = 0;
   private menu: Panel | null = null;
   private pauseKey: Panel;
   private after = 0;
@@ -293,8 +292,9 @@ export class Play {
     if (g.state === 'roll' && !this.menu) this.steer();
 
     const z = g.z;
-    this.rest = Math.min(this.rest + dt, 0.12);
-    while (this.rest >= STEP) { this.rest -= STEP; for (const s of g.step(STEP, this.want)) this.show(s); }
+    // As many steps as the frame needs, all alike and none left over: a rest carried to the next frame shows as a jerk.
+    const time = Math.min(dt, 0.12), steps = Math.max(1, Math.ceil(time / STEP - 0.1));
+    for (let k = 0; k < steps; k++) for (const s of g.step(time / steps, this.want)) this.show(s);
     let moving = (g.z - z) / Math.max(dt, 0.001);
     if (g.state === 'done') moving = this.arrive(dt);
     this.hill.update(dt, { x: g.x, z: g.z, r: g.r, vx: g.vx, safe: g.safe, on: g.on, slim: SLIM }, moving, g.state === 'burst');
@@ -324,11 +324,11 @@ export class Play {
     } else if (s.what === 'break') {
       audio.play(s.block.kind === 'ice' ? 'ice' : 'wood', { volume: s.block.kind === 'crate' ? 0.6 : 0.9 });
       this.hill.break(s.block, g.speed);
-      this.hill.stage.view.shake(s.block.kind === 'crate' ? 0.08 : 0.25, 0.25);
+      this.hill.stage.view.shake(s.block.kind === 'crate' ? 0.03 : 0.09, 0.2);
       this.float(s.points, g.x, s.block.z, s.points >= 50);
     } else if (s.what === 'dent' || s.what === 'burst') {
       audio.play(s.what === 'dent' ? 'dent' : 'burst', { volume: 0.9 });
-      this.hill.stage.view.shake(0.3, 0.35);
+      this.hill.stage.view.shake(0.1, 0.25);
       this.hill.burst('bit', s.what === 'dent' ? 14 : 34, g.x, groundY(g.z) + g.r, g.z, 6);
       if (s.block.kind !== 'wall') this.hill.break(s.block, 5);
       this.after = 0;
