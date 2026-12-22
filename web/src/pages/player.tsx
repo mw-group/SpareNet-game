@@ -75,68 +75,143 @@ function Row({ title, to, games }: { title: string; to: string; games: Game[] })
   );
 }
 
-/** Editors' picks as a row of cards that scrolls sideways. The nearer a card is to the middle, the larger it is. */
+/**
+ * Editors' picks on a big ring seen from outside: the middle card faces the visitor, its neighbours turn
+ * away to both sides and fade. The ring is turned by dragging with the mouse or a finger, by the wheel,
+ * the arrow keys, the two arrow buttons or the dots, and always comes to rest with one card in the middle.
+ */
 function FeaturedRow({ games }: { games: Game[] }) {
   const t = useT();
-  const row = useRef<HTMLDivElement>(null);
   const n = games.length;
-  // The list is laid out three times so there is always a neighbour on both sides; the row quietly
-  // jumps back to the middle copy whenever it comes to rest in an outer one.
-  // A single game stands alone: it would only be its own neighbour.
-  const loop = n > 1;
-  const cards = useMemo(() => (loop ? [...games, ...games, ...games] : games), [games, loop]);
-  const [at, setAt] = useState(loop ? n : 0);
-  const rest = useRef(0);
+  const box = useRef<HTMLDivElement>(null);
+  const [at, setAt] = useState(0);
+  // Where the ring stands, in cards; whole numbers have a card in the middle. Kept outside React so a drag costs no render.
+  const s = useRef({ pos: 0, target: 0, raf: 0, drag: null as null | { x: number; pos: number; moved: number; last: number; lastT: number; v: number }, wheel: 0 });
+  // Cards are this many degrees apart. A few cards do not fill a ring, so they keep a comfortable distance.
+  const step = Math.min(360 / Math.max(n, 1), 26);
 
-  // Size and brightness follow the scroll position continuously.
-  const shape = () => {
-    const el = row.current;
+  const draw = () => {
+    const el = box.current;
     if (!el) return;
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const mid = el.scrollLeft + el.clientWidth / 2;
+    const cards = el.querySelectorAll<HTMLElement>('[data-card]');
+    const w = cards[0]?.offsetWidth ?? 0;
+    const flat = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // The radius that puts neighbouring cards edge to edge on the ring.
+    const radius = (w / 2 / Math.tan((step * Math.PI) / 360)) * 0.94;
     let best = 0, bestGap = Infinity;
-    el.querySelectorAll<HTMLElement>('[data-card]').forEach((card, i) => {
-      const gap = Math.abs(card.offsetLeft + card.offsetWidth / 2 - mid);
-      const near = Math.max(0, 1 - gap / (card.offsetWidth * 1.7));
-      card.style.transform = still ? '' : `scale(${(0.62 + 0.38 * near).toFixed(3)})`;
-      card.style.opacity = (0.3 + 0.7 * near * near).toFixed(3);
-      card.style.zIndex = String(Math.round(near * 10));
-      if (gap < bestGap) { bestGap = gap; best = i; }
+    cards.forEach((card, i) => {
+      // The shorter way round to this card.
+      let d = (i - s.current.pos) % n;
+      if (d > n / 2) d -= n; else if (d < -n / 2) d += n;
+      const angle = d * step, away = Math.abs(angle);
+      const shown = away < 88;
+      card.style.visibility = shown ? 'visible' : 'hidden';
+      if (shown) {
+        card.style.transform = flat ? `translateX(${(d * 104).toFixed(1)}%)` : `translateZ(${(-radius).toFixed(1)}px) rotateY(${angle.toFixed(2)}deg) translateZ(${radius.toFixed(1)}px)`;
+        card.style.opacity = Math.max(0, 1 - Math.pow(away / 80, 1.6)).toFixed(3);
+        card.style.zIndex = String(1000 - Math.round(away * 10));
+        card.style.filter = away < 1 ? '' : `brightness(${(1 - Math.min(0.55, away / 110)).toFixed(3)})`;
+      }
+      if (Math.abs(d) < bestGap) { bestGap = Math.abs(d); best = i; }
     });
     setAt(best);
-    window.clearTimeout(rest.current);
-    if (loop) rest.current = window.setTimeout(() => { if (best < n || best >= 2 * n) go(n + (best % n), false); }, 160);
   };
-  const go = (i: number, smooth = true) => {
-    const el = row.current;
-    const card = el?.querySelectorAll<HTMLElement>('[data-card]')[i];
-    if (!el || !card) return;
-    const left = card.offsetLeft + card.offsetWidth / 2 - el.clientWidth / 2;
-    if (smooth) el.scrollTo({ left, behavior: 'smooth' });
-    else { el.style.scrollSnapType = 'none'; el.scrollLeft = left; el.style.scrollSnapType = ''; }
+
+  const run = () => {
+    cancelAnimationFrame(s.current.raf);
+    const tick = () => {
+      const st = s.current;
+      const gap = st.target - st.pos;
+      if (Math.abs(gap) < 0.002) { st.pos = st.target; draw(); return; }
+      st.pos += gap * 0.16;
+      draw();
+      st.raf = requestAnimationFrame(tick);
+    };
+    s.current.raf = requestAnimationFrame(tick);
   };
+  const go = (i: number) => { s.current.target = i; run(); };
+  const by = (k: number) => go(Math.round(s.current.target) + k);
+  /** Turn to card `i` the shorter way round. */
+  const to = (i: number) => {
+    let d = (i - s.current.target) % n;
+    if (d > n / 2) d -= n; else if (d < -n / 2) d += n;
+    go(Math.round(s.current.target + d));
+  };
+
   useEffect(() => {
-    go(loop ? n : 0, false);
-    shape();
-    window.addEventListener('resize', shape);
-    return () => { window.removeEventListener('resize', shape); window.clearTimeout(rest.current); };
+    s.current.pos = s.current.target = 0;
+    draw();
+    window.addEventListener('resize', draw);
+    return () => { window.removeEventListener('resize', draw); cancelAnimationFrame(s.current.raf); window.clearTimeout(s.current.wheel); };
   }, [n]);
 
+  // Sideways wheel or trackpad movement turns the ring; up and down is left to the page.
+  useEffect(() => {
+    const el = box.current;
+    if (!el || n < 2) return;
+    const wheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      cancelAnimationFrame(s.current.raf);
+      s.current.pos += e.deltaX / ((el.querySelector<HTMLElement>('[data-card]')?.offsetWidth ?? 600) * 0.7);
+      draw();
+      window.clearTimeout(s.current.wheel);
+      s.current.wheel = window.setTimeout(() => go(Math.round(s.current.pos)), 90);
+    };
+    el.addEventListener('wheel', wheel, { passive: false });
+    return () => el.removeEventListener('wheel', wheel);
+  }, [n]);
+
+  const cardWidth = () => box.current?.querySelector<HTMLElement>('[data-card]')?.offsetWidth ?? 600;
+  const down = (e: React.PointerEvent) => {
+    if (n < 2 || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    cancelAnimationFrame(s.current.raf);
+    s.current.drag = { x: e.clientX, pos: s.current.pos, moved: 0, last: e.clientX, lastT: e.timeStamp, v: 0 };
+  };
+  const move = (e: React.PointerEvent) => {
+    const d = s.current.drag;
+    if (!d) return;
+    const dx = e.clientX - d.x;
+    d.moved = Math.max(d.moved, Math.abs(dx));
+    // Only a real drag takes the pointer, so a plain click still reaches the card.
+    if (d.moved > 6 && !e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.setPointerCapture(e.pointerId);
+    const dt = e.timeStamp - d.lastT;
+    if (dt > 0) { d.v = 0.7 * d.v + 0.3 * ((e.clientX - d.last) / dt); d.last = e.clientX; d.lastT = e.timeStamp; }
+    s.current.pos = d.pos - dx / (cardWidth() * 0.62);
+    draw();
+  };
+  const up = () => {
+    const d = s.current.drag;
+    if (!d) return;
+    s.current.drag = null;
+    if (d.moved <= 6) return;
+    // A flick carries the ring on, at most two cards.
+    const carry = Math.max(-2, Math.min(2, (-d.v * 220) / (cardWidth() * 0.62)));
+    go(Math.round(s.current.pos + carry));
+    // The click that ends a drag must not open a game.
+    justDragged.current = true;
+    window.setTimeout(() => { justDragged.current = false; }, 0);
+  };
+  const justDragged = useRef(false);
+
   return (
-    <section className="relative -mx-4 lg:-mx-8" aria-label={t("Editors' picks", '編集部おすすめ', '编辑推荐')}>
-      <div ref={row} onScroll={shape} tabIndex={0}
-        onKeyDown={(e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(at + 1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(at - 1); } }}
-        className={cx('row-scroll flex snap-x snap-mandatory items-center overflow-x-auto py-3 outline-none', !loop && 'justify-center')}>
-        {/* Spacers let the first and the last card reach the middle. */}
-        {loop && <div className="w-[calc(50%-min(41vw,380px))] shrink-0" />}
-        {cards.map((x, i) => (
-          <div key={i} data-card className="relative -mx-[min(4vw,40px)] w-[min(82vw,760px)] shrink-0 snap-center will-change-transform">
-            <a href={'/g/' + x.id}
+    <section className="relative -mx-4 select-none overflow-hidden lg:-mx-8" aria-label={t("Editors' picks", '編集部おすすめ', '编辑推荐')}>
+      <div ref={box} tabIndex={0}
+        onKeyDown={(e) => { if (e.key === 'ArrowRight') { e.preventDefault(); by(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); by(-1); } }}
+        onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
+        onDragStart={(e) => e.preventDefault()}
+        className={cx('relative mx-auto py-4 outline-none [perspective:1500px] [touch-action:pan-y]', n > 1 && 'cursor-grab active:cursor-grabbing')}>
+        {/* An unseen card of the same shape gives the ring its height. */}
+        <div aria-hidden className="invisible mx-auto aspect-[16/10] w-[min(80vw,760px)] sm:aspect-[16/8]" />
+        {games.map((x, i) => (
+          <div key={x.id} data-card className="absolute left-1/2 top-4 -ml-[min(40vw,380px)] w-[min(80vw,760px)] will-change-transform">
+            <a href={'/g/' + x.id} draggable={false}
               onClick={(e) => {
                 // A card at the side comes to the middle first; the middle card opens the game.
                 if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
                 e.preventDefault();
-                if (i === at) navigate('/g/' + x.id); else go(i);
+                if (justDragged.current) return;
+                if (i === at) navigate('/g/' + x.id); else to(i);
               }}
               className={cx('relative block overflow-hidden rounded-3xl border transition-[border-color,box-shadow] duration-200', i === at ? 'border-pri shadow-[0_24px_70px_-18px_color-mix(in_srgb,var(--pri)_60%,transparent)]' : 'border-line')}>
               <Cover id={x.id} colors={x.cover} title="" className="aspect-[16/10] w-full sm:aspect-[16/8]" />
@@ -150,15 +225,14 @@ function FeaturedRow({ games }: { games: Game[] }) {
             </a>
           </div>
         ))}
-        {loop && <div className="w-[calc(50%-min(41vw,380px))] shrink-0" />}
       </div>
-      <div className={cx('pointer-events-none absolute inset-y-0 left-3 right-3 z-20 hidden items-center justify-between', loop && 'sm:flex')}>
-        <IconButton label={t('Previous', '前へ', '上一个')} className="pointer-events-auto bg-black/55 text-white hover:bg-black/75" onClick={() => go(at - 1)}><ChevronLeft size={22} /></IconButton>
-        <IconButton label={t('Next', '次へ', '下一个')} className="pointer-events-auto bg-black/55 text-white hover:bg-black/75" onClick={() => go(at + 1)}><ChevronRight size={22} /></IconButton>
+      <div className={cx('pointer-events-none absolute inset-y-0 left-3 right-3 z-[1100] hidden items-center justify-between', n > 1 && 'sm:flex')}>
+        <IconButton label={t('Previous', '前へ', '上一个')} className="pointer-events-auto bg-black/55 text-white hover:bg-black/75" onClick={() => by(-1)}><ChevronLeft size={22} /></IconButton>
+        <IconButton label={t('Next', '次へ', '下一个')} className="pointer-events-auto bg-black/55 text-white hover:bg-black/75" onClick={() => by(1)}><ChevronRight size={22} /></IconButton>
       </div>
-      <div className={cx('mt-1 justify-center gap-1.5', loop ? 'flex' : 'hidden')}>
+      <div className={cx('mt-1 justify-center gap-1.5', n > 1 ? 'flex' : 'hidden')}>
         {games.map((x, i) => (
-          <button key={x.id} type="button" aria-label={x.title} onClick={() => go(n + i)} className={cx('h-1.5 rounded-full transition-all', i === at % n ? 'w-6 bg-pri' : 'w-1.5 bg-line hover:bg-mute')} />
+          <button key={x.id} type="button" aria-label={x.title} onClick={() => to(i)} className={cx('h-1.5 rounded-full transition-all', i === at ? 'w-6 bg-pri' : 'w-1.5 bg-line hover:bg-mute')} />
         ))}
       </div>
     </section>
