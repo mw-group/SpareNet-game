@@ -2,7 +2,7 @@
 // console frame (side menu) shared by the creator studio and the company admin.
 
 import {
-  ChevronRight, Compass, Gamepad2, Home, Images, LayoutGrid, Menu, Palette, Search, ShieldCheck,
+  ChevronRight, Compass, Gamepad2, Home, Images, LayoutGrid, Menu, Palette, Search, ShieldCheck, SlidersHorizontal,
   Sparkles, Trophy, Users, Wallet, X, type LucideIcon,
 } from 'lucide-react';
 import { CN, JP, US } from 'country-flag-icons/react/1x1';
@@ -345,6 +345,11 @@ export function AdminShell({ children }: { children: ReactNode }) {
     ] },
     { key: 'people', icon: Users, label: t('Creators', 'クリエイター', '创作者'), items: [
       { to: '/admin/creators', label: t('Creators and invites', 'クリエイターと招待', '创作者与邀请') },
+    ] },
+    { key: 'ops', icon: SlidersHorizontal, label: t('Service', '運用', '运营'), items: [
+      { to: '/admin/settings', label: t('Models and prices', 'モデルと価格', '模型与价格') },
+      { to: '/admin/usage', label: t('Usage', '利用状況', '用量') },
+      { to: '/admin/log', label: t('Log', '操作ログ', '操作日志') },
     ] },
   ];
   const side = <div className="flex items-center gap-2 px-1 text-[13px] text-dim"><ShieldCheck size={16} />{t('Company staff only', '社内スタッフ専用', '仅限公司员工')}</div>;

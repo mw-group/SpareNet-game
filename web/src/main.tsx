@@ -5,6 +5,7 @@ import { SessionProvider } from './account';
 import { LangProvider, useT } from './i18n';
 import { AdminShell, PlayerShell, StudioShell } from './layouts';
 import { AllGamesPage, CreatorsPage, FeaturedPage, ReviewPage } from './pages/admin';
+import { LogPage, SettingsPage, UsagePage } from './pages/admin-ops';
 import { BrowsePage, FavoritesPage, GamePage, HomePage, RankPage } from './pages/player';
 import { AssetsPage, CreatePage, EarningsPage, MyGamesPage } from './pages/studio';
 import { Link, Router, match, useLocationKey, usePath } from './router';
@@ -23,7 +24,7 @@ function Routes() {
     return <StudioShell>{page}</StudioShell>;
   }
   if (path.startsWith('/admin')) {
-    const page = path === '/admin' ? <ReviewPage /> : path === '/admin/games' ? <AllGamesPage /> : path === '/admin/featured' ? <FeaturedPage /> : path === '/admin/creators' ? <CreatorsPage /> : <NotFound />;
+    const page = path === '/admin' ? <ReviewPage /> : path === '/admin/games' ? <AllGamesPage /> : path === '/admin/featured' ? <FeaturedPage /> : path === '/admin/creators' ? <CreatorsPage /> : path === '/admin/settings' ? <SettingsPage /> : path === '/admin/usage' ? <UsagePage /> : path === '/admin/log' ? <LogPage /> : <NotFound />;
     return <AdminShell>{page}</AdminShell>;
   }
   const game = match('/g/:id', path);
