@@ -1,0 +1,6 @@
+{
+  "sign": { "from": "rocknroll", "to": "fonts/sign.ttf" },
+  "sign-zh": { "from": "zcoolkuaile", "to": "fonts/sign-zh.ttf" },
+  "title": { "from": "yujiboku", "to": "fonts/title.ttf" },
+  "title-zh": { "from": "mashanzheng", "to": "fonts/title-zh.ttf" }
+}

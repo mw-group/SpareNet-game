@@ -1,0 +1,205 @@
+{
+ "style": "Painted wooden puppet art: clean flat colours with fine wood grain, thin dark brown ink outline of even width, two-tone shading, light from the upper left, clean silhouette readable at small size, original design, only what is described above and nothing else, no text, no letters, no watermark.",
+ "items": [
+  {
+   "name": "sao",
+   "file": "assets/sao.png",
+   "size": [
+    240,
+    300
+   ],
+   "align": "bottom",
+   "prompt": "A tall slender jointed wooden puppet of an adult pole fighter, seen from the side facing right, standing upright with both arms slightly away from the body: calm carved face of pale wood with narrow painted eyes, long dark green hair tied up high (#1f4a3c), wide-shouldered sleeveless green coat (#3f8f6a) with a pale cream bamboo-leaf pattern, dark trousers (#22343a) tied below the knee, straw sandals, round wooden joint discs at shoulders, elbows, hips and knees. Empty hands. One figure only, complete from head to feet, no strings, no stand, no shadow, no scenery."
+  },
+  {
+   "name": "sao_parts",
+   "file": "art/sao_parts.png",
+   "size": [
+    768,
+    512
+   ],
+   "ref": "sao",
+   "refUse": "part",
+   "prompt": "The separate pieces of the jointed puppet of the reference image, taken apart and laid out on an empty transparent background in two rows of four with wide empty gaps between them, each piece whole, upright, seen from the side and facing right, same scale for all, none touching another. Row 1 from left to right: the head with hair and headwear and a short neck peg; the body without head, arms and legs, from the shoulders to the hips; one upper arm hanging straight down; one lower arm hanging straight down with a closed fist at its lower end. Row 2 from left to right: one upper leg hanging straight down; one lower leg standing upright with the foot at its lower end pointing right; the long tail of green hair; a very long straight bamboo pole lying level with brass caps at both ends. Colours exactly as in the reference image. Round wooden joint discs at the ends of arm and leg pieces. Exactly eight pieces, no complete figure, no strings, no people, no scenery."
+  },
+  {
+   "name": "iwao",
+   "file": "assets/iwao.png",
+   "size": [
+    240,
+    300
+   ],
+   "align": "bottom",
+   "prompt": "A huge heavy jointed wooden puppet of a strong man, seen from the side facing right, standing upright with both thick arms slightly away from the body: square carved face of reddish zelkova wood with thick painted black eyebrows and a short carved beard, bald head with a rolled white headband, barrel-shaped bare chest of warm brown wood (#b5713c) held by broad iron hoops, a thick red rope belt (#c8402f), short dark blue trousers (#2c3f6b), bare wooden feet, very big hands, round iron joint discs at shoulders, elbows, hips and knees. Empty hands. One figure only, complete from head to feet, no strings, no stand, no shadow, no scenery."
+  },
+  {
+   "name": "iwao_parts",
+   "file": "art/iwao_parts.png",
+   "size": [
+    768,
+    512
+   ],
+   "ref": "iwao",
+   "refUse": "part",
+   "prompt": "The separate pieces of the jointed puppet of the reference image, taken apart and laid out on an empty transparent background in two rows of four with wide empty gaps between them, each piece whole, upright, seen from the side and facing right, same scale for all, none touching another. Row 1 from left to right: the head with hair and headwear and a short neck peg; the body without head, arms and legs, from the shoulders to the hips; one upper arm hanging straight down; one lower arm hanging straight down with a closed fist at its lower end. Row 2 from left to right: one upper leg hanging straight down; one lower leg standing upright with the foot at its lower end pointing right; a thick red rope belt with two hanging ends; a round wooden gear wheel with iron teeth. Colours exactly as in the reference image. Round wooden joint discs at the ends of arm and leg pieces. Exactly eight pieces, no complete figure, no strings, no people, no scenery."
+  },
+  {
+   "name": "tsubame",
+   "file": "assets/tsubame.png",
+   "size": [
+    240,
+    300
+   ],
+   "align": "bottom",
+   "prompt": "A small light jointed wooden puppet of a young adult dancer-acrobat, seen from the side facing right, standing on her toes with both arms slightly away from the body: pale carved face with small painted eyes, short black hair with two long pointed locks like a swallow tail, dark navy jacket (#27407c) closed at the neck, long pointed sleeves of folded white and vermilion paper (#e8542f), navy trousers to the ankle, white split-toe socks, round wooden joint discs at elbows, hips and knees. Empty hands. One figure only, complete from head to feet, no strings, no stand, no shadow, no scenery."
+  },
+  {
+   "name": "tsubame_parts",
+   "file": "art/tsubame_parts.png",
+   "size": [
+    768,
+    512
+   ],
+   "ref": "tsubame",
+   "refUse": "part",
+   "prompt": "The separate pieces of the jointed puppet of the reference image, taken apart and laid out on an empty transparent background in two rows of four with wide empty gaps between them, each piece whole, upright, seen from the side and facing right, same scale for all, none touching another. Row 1 from left to right: the head with hair and headwear and a short neck peg; the body without head, arms and legs, from the shoulders to the hips; one upper arm hanging straight down; one lower arm hanging straight down with a closed fist at its lower end. Row 2 from left to right: one upper leg hanging straight down; one lower leg standing upright with the foot at its lower end pointing right; a long pointed wing-shaped sleeve of folded white and vermilion paper; two long pointed locks of black hair. Colours exactly as in the reference image. Round wooden joint discs at the ends of arm and leg pieces. Exactly eight pieces, no complete figure, no strings, no people, no scenery."
+  },
+  {
+   "name": "hibana",
+   "file": "assets/hibana.png",
+   "size": [
+    240,
+    300
+   ],
+   "align": "bottom",
+   "prompt": "A jointed wooden puppet of a cheerful adult woman who makes fireworks, seen from the side facing right, standing upright with both arms slightly away from the body: round carved face of light wood with bright painted eyes, orange-red hair in a big round bun with a brass hairpin (#e0582a), a happi workman's jacket in plum purple (#6b3a86) with a yellow spark pattern and yellow edges, a tool belt with small paper fuses, tight dark trousers, brown boots, round brass joint discs at shoulders, elbows, hips and knees. Empty hands. One figure only, complete from head to feet, no strings, no stand, no shadow, no scenery."
+  },
+  {
+   "name": "hibana_parts",
+   "file": "art/hibana_parts.png",
+   "size": [
+    768,
+    512
+   ],
+   "ref": "hibana",
+   "refUse": "part",
+   "prompt": "The separate pieces of the jointed puppet of the reference image, taken apart and laid out on an empty transparent background in two rows of four with wide empty gaps between them, each piece whole, upright, seen from the side and facing right, same scale for all, none touching another. Row 1 from left to right: the head with hair and headwear and a short neck peg; the body without head, arms and legs, from the shoulders to the hips; one upper arm hanging straight down; one lower arm hanging straight down with a closed fist at its lower end. Row 2 from left to right: one upper leg hanging straight down; one lower leg standing upright with the foot at its lower end pointing right; a tool belt with small paper fuses; a round firework ball wrapped in brown paper with a short fuse. Colours exactly as in the reference image. Round wooden joint discs at the ends of arm and leg pieces. Exactly eight pieces, no complete figure, no strings, no people, no scenery."
+  },
+  {
+   "name": "stage_theatre",
+   "file": "assets/stage_theatre.png",
+   "size": [
+    1240,
+    560
+   ],
+   "transparent": false,
+   "prompt": "An old Japanese puppet theatre stage at night seen exactly from the front, wide: deep red and gold curtains gathered at both sides, a painted backdrop of blue night hills and a big pale full moon in the middle, rows of glowing round paper lanterns hanging along the top, the lower quarter is a level polished wooden stage floor of long planks seen slightly from above with soft warm light on it, calm and slightly blurred in the middle so that figures in front stand out. Background only: no people, no puppets, no animals, no writing."
+  },
+  {
+   "name": "stage_sao",
+   "file": "assets/stage_sao.png",
+   "size": [
+    1240,
+    560
+   ],
+   "transparent": false,
+   "prompt": "A puppet theatre stage seen exactly from the front, wide, with painted flat scenery: a moonlit bamboo grove in deep teal and pale green, layers of tall bamboo stems cut from thin boards, a big soft moon behind them, two small stone lanterns glowing far to the left and right. The lower quarter is a level wooden stage floor of long planks seen slightly from above, with soft warm light on it, its rear edge perfectly level. Calm and slightly blurred in the middle so that figures in front stand out. Background only: no people, no puppets, no animals, no writing."
+  },
+  {
+   "name": "stage_tsubame",
+   "file": "assets/stage_tsubame.png",
+   "size": [
+    1240,
+    560
+   ],
+   "transparent": false,
+   "prompt": "A puppet theatre stage seen exactly from the front, wide, with painted flat scenery: a town of tiled roofs at sunset in plum and apricot colours, layers of roof ridges cut from thin boards, a big low sun, thin clouds, paper kites hanging from threads far to the left and right. The lower quarter is a level wooden stage floor of long planks seen slightly from above, with soft warm light on it, its rear edge perfectly level. Calm and slightly blurred in the middle so that figures in front stand out. Background only: no people, no puppets, no animals, no writing."
+  },
+  {
+   "name": "stage_iwao",
+   "file": "assets/stage_iwao.png",
+   "size": [
+    1240,
+    560
+   ],
+   "transparent": false,
+   "prompt": "A puppet theatre stage seen exactly from the front, wide, with painted flat scenery: a timber workshop in warm brown and amber, stacked logs and boards, big wooden gear wheels on the back wall, a paper window lit from behind in the middle, wood shavings along the rear edge of the floor. The lower quarter is a level wooden stage floor of long planks seen slightly from above, with soft warm light on it, its rear edge perfectly level. Calm and slightly blurred in the middle so that figures in front stand out. Background only: no people, no puppets, no animals, no writing."
+  },
+  {
+   "name": "stage_hibana",
+   "file": "assets/stage_hibana.png",
+   "size": [
+    1240,
+    560
+   ],
+   "transparent": false,
+   "prompt": "A puppet theatre stage seen exactly from the front, wide, with painted flat scenery: a wide river at night in deep blue, layers of waves cut from thin boards, large round fireworks in gold, pink and turquoise in the sky, a row of small boats with red lanterns far behind. The lower quarter is a level wooden stage floor of long planks seen slightly from above, with soft warm light on it, its rear edge perfectly level. Calm and slightly blurred in the middle so that figures in front stand out. Background only: no people, no puppets, no animals, no writing."
+  },
+  {
+   "name": "spark_ball",
+   "file": "assets/spark_ball.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "One round ball of golden sparks: a glowing white-yellow core with short even orange and red spark rays all around, a perfect circle in outline. Only this object, no people, no scenery."
+  },
+  {
+   "name": "btn",
+   "file": "assets/btn.png",
+   "size": [
+    192,
+    64
+   ],
+   "skin": [
+    20,
+    18,
+    20,
+    22
+   ],
+   "prompt": "A Japanese lacquer board used as a button: glossy very dark plum-brown lacquer with fine wood grain showing through, a thin worn gold line close to the edge, small brass corner caps, a thicker darker lower edge. Only this object, no people, no scenery."
+  },
+  {
+   "name": "btn_main",
+   "file": "assets/btn_main.png",
+   "size": [
+    192,
+    64
+   ],
+   "skin": [
+    20,
+    18,
+    20,
+    22
+   ],
+   "prompt": "A Japanese lacquer board used as a button: glossy bright vermilion red lacquer with fine wood grain showing through, a thin gold line close to the edge, small brass corner caps, a thicker dark red lower edge. Only this object, no people, no scenery."
+  },
+  {
+   "name": "panel",
+   "file": "assets/panel.png",
+   "size": [
+    256,
+    192
+   ],
+   "skin": [
+    30,
+    30,
+    30,
+    30
+   ],
+   "prompt": "A plain Japanese lacquer board used as a panel: matt dark plum-brown wood, evenly dark and calm in the middle, a frame of black lacquer with a thin gold line and four small brass corner fittings. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "ref": "sao",
+   "refUse": "cast",
+   "prompt": "Two jointed wooden puppets duel on an old Japanese puppet theatre stage at night: on the left the tall green pole fighter of the reference image thrusts his long bamboo pole forward, on the right a small jointed puppet in a navy jacket with long pointed white and vermilion paper sleeves leaps over the pole; sparks and paper scraps fly between them, red and gold curtains at the sides, glowing paper lanterns, a big painted moon behind, calm darker space along the top for a title. Exactly two puppets, no other figures, no strings."
+  }
+ ]
+}

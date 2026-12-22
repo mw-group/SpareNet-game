@@ -1,0 +1,686 @@
+// Karakuri Clash: wooden puppets duel on a small theatre stage, one against one.
+//
+// fighters.ts  every move of the four puppets as numbers
+// rules.ts     the fight itself, in steps of 1/60 second, without pictures
+// ai.ts        the computer opponent
+// poses.ts     how the puppets stand and strike; figure.ts moves their parts
+// look.ts      pictures, colours, panels; words.ts every word in three languages
+
+import { defineGame, type Actor, type Ctx, type TextDef } from '../../../engine/api/core';
+import { fx, type ParticleDef } from '../../../engine/api/fx';
+import { skin } from '../../../engine/api/skin';
+import { Brain } from './ai';
+import { ORDER, type FighterId, type MoveId } from './fighters';
+import { Figure } from './figure';
+import { COLORS, IMAGES, LACQUER, stageOf, TINT, type StageId } from './look';
+import { Fight, FULL_HP, FULL_METER, KEY, type Fig, type Happening, type Shot } from './rules';
+import { BUTTONS, HOW, LEVELS, ROLES, TEXT, THEATRE, type Words } from './words';
+
+const W = 960, H = 540;
+/** The floor of the stage, and how far the view may move to either side. */
+const FLOOR = -178, SIDE = 118;
+const STEP = 1 / 60;
+
+type Lang = keyof Words;
+const langOf = (ctx: Ctx): Lang => (ctx.platform.lang.startsWith('ja') ? 'ja' : ctx.platform.lang.startsWith('zh') ? 'zh' : 'en');
+
+const FONTS = {
+  num: 'fonts/sign.ttf',
+  sign: { ja: 'fonts/sign.ttf', en: 'fonts/sign.ttf', zh: 'fonts/sign-zh.ttf' },
+  title: { ja: 'fonts/title.ttf', en: 'fonts/title.ttf', zh: 'fonts/title-zh.ttf' },
+};
+
+const SOUNDS = ['light', 'heavy', 'big', 'guard', 'swing', 'whoosh', 'jump', 'land', 'dash', 'grab', 'slam', 'shot', 'burst', 'super', 'ko', 'gong', 'clap', 'tap', 'win', 'lose'] as const;
+type Sound = (typeof SOUNDS)[number];
+
+// ───────── Small helpers ─────────
+
+function write(ctx: Ctx, x: number, y: number, text: string, size: number, more: Partial<TextDef> & { layer?: number } = {}): Actor {
+  const { layer = 120, ...def } = more;
+  return ctx.world.spawn({ x, y, layer, text: { text, size, color: COLORS.paper, font: 'sign', outline: { color: COLORS.ink, width: Math.max(2, size * 0.11) }, ...def } });
+}
+
+const rect = (ctx: Ctx, x: number, y: number, width: number, height: number, color: string, layer: number, radius = 0): Actor =>
+  ctx.world.spawn({ x, y, layer, shape: { kind: 'rect', width, height, color, radius } });
+
+/** The stage behind the fight: a picture, or plain shapes until there is one. */
+function scenery(ctx: Ctx, id: StageId): void {
+  const s = stageOf(id);
+  if (IMAGES[s.image]) { ctx.world.spawn({ x: 0, y: 0, image: s.image, size: { width: 1240, height: 560 }, layer: -50 }); return; }
+  rect(ctx, 0, 60, 1300, 480, s.sky, -50);
+  ctx.world.spawn({ x: 180, y: 120, shape: { kind: 'circle', radius: 74, color: s.moon }, layer: -49 });
+  for (let i = -4; i <= 4; i++) ctx.world.spawn({ x: i * 160, y: FLOOR - 40, shape: { kind: 'circle', radius: 150 + (i % 2) * 34, color: s.hill }, layer: -48 });
+  rect(ctx, 0, -230, 1300, 150, s.floor, -40);
+  for (let i = -7; i <= 7; i++) rect(ctx, i * 92, -230, 2, 150, '#00000022', -39);
+  rect(ctx, 0, -157, 1300, 6, '#ffffff22', -39);
+}
+
+// ───────── Light and dust ─────────
+
+const chips = (color: string[], n: number, speed: number): ParticleDef => ({ look: 'shard', count: n, life: [0.35, 0.75], speed: [speed * 0.4, speed], gravity: 900, size: [13, 6], color, pickColor: true, spin: [200, 700], alpha: [1, 1, 0] });
+
+function blow(power: number, tint: string): ParticleDef[] {
+  const big = Math.min(2, 0.7 + power * 0.45);
+  return [
+    { look: 'soft', count: 1, life: 0.13, size: [80 * big, 130 * big], color: '#fff2c8', alpha: [0.95, 0], glow: true },
+    { look: 'spark', count: Math.round(6 + power * 5), life: [0.16, 0.34], speed: [190 * big, 460 * big], drag: 4, size: [30 * big, 5], color: ['#ffffff', '#ffd77a', tint], face: 'flight', glow: true },
+    { look: 'ring', count: 1, life: 0.24, size: [20 * big, 128 * big], grow: 'out', color: tint, alpha: [0.75, 0] },
+  ];
+}
+const BLOCKED: ParticleDef[] = [
+  { look: 'ring', count: 1, life: 0.2, size: [22, 84], grow: 'out', color: '#a9e4ff', alpha: [0.85, 0] },
+  { look: 'spark', count: 7, life: [0.12, 0.26], speed: [120, 300], drag: 4, size: [20, 4], color: ['#ffffff', '#8fd6ff'], face: 'flight', glow: true },
+];
+const DUST: ParticleDef = { look: 'smoke', count: 7, life: [0.3, 0.6], speed: [30, 110], angle: 90, spread: 170, area: 14, drag: 3, gravity: -30, size: [14, 38], color: '#e8d8bd', alpha: [0.5, 0.3, 0] };
+const PAPER: ParticleDef = { look: 'paper', count: 12, life: [0.5, 1.1], speed: [120, 320], drag: 2.4, gravity: 160, size: [15, 10], color: ['#ffffff', '#ff7a4c', '#f3ead6'], pickColor: true, spin: [120, 460], alpha: [1, 1, 0] };
+const FLOWER: ParticleDef[] = [
+  { look: 'soft', count: 1, life: 0.22, size: [60, 170], color: '#ffe3a0', alpha: [0.9, 0], glow: true },
+  { look: 'spark', count: 26, life: [0.35, 0.7], speed: [170, 330], drag: 3, gravity: 170, size: [24, 4], color: ['#ffffff', '#ffd45e', '#ff6a3c'], face: 'flight', glow: true },
+  { look: 'star', count: 10, life: [0.4, 0.8], speed: [80, 210], drag: 3, gravity: 120, size: [16, 2], color: ['#ff8ad0', '#8fe3ff', '#ffe27a'], pickColor: true, glow: true },
+];
+const EMBER: ParticleDef = { look: 'spark', life: [0.2, 0.42], speed: [30, 120], drag: 2, gravity: 200, area: 10, size: [18, 3], color: ['#fff6cf', '#ffc24a', '#ff6a3c'], face: 'flight', glow: true };
+const AURA: ParticleDef = { look: 'soft', life: [0.4, 0.8], speed: [40, 110], angle: 90, spread: 40, area: 34, gravity: -120, size: [22, 4], color: ['#fff3b0', '#ffb347', '#ff6a3c'], alpha: [0.7, 0.5, 0], glow: true };
+
+// ───────── Showing a fight ─────────
+
+/** Draws one fight: figures, shots, light and sound. Used by the fight itself and behind the title. */
+class Show {
+  figures: [Figure, Figure];
+  private shots = new Map<number, { actor: Actor; stop(): void }>();
+  private light: ReturnType<typeof fx>;
+  private night: Actor;
+  private dark = 0;
+  private rest = 0;
+  private auras: { stop(): void }[] = [];
+
+  constructor(private ctx: Ctx, readonly fight: Fight, private quiet = false) {
+    this.light = fx(ctx, { layer: 40 });
+    this.figures = [new Figure(ctx, fight.figs[0].def.id, FLOOR, 10), new Figure(ctx, fight.figs[1].def.id, FLOOR, 13)];
+    this.night = rect(ctx, 0, 0, 1500, 900, '#0a0614', 6);
+    this.night.alpha = 0;
+    this.after();
+    this.draw(1);
+  }
+
+  private play(name: Sound, volume = 0.7, rate = 1): void { if (!this.quiet) this.ctx.audio.play(name, { volume, rate }); }
+
+  /** Call after every step of the fight. */
+  after(): void {
+    const f = this.fight;
+    for (const e of f.events) this.event(e);
+    this.figures.forEach((g, i) => {
+      g.step(f.figs[i], f);
+      const me = f.figs[i];
+      if (g.id === 'hibana') g.holding(me.state === 'attack' && Boolean(me.move?.shot) && me.t < me.move!.s);
+    });
+    if (this.dark > 0) this.dark--;
+  }
+
+  /** Call once a frame; `part` is how far the time is between two steps. */
+  draw(part: number): void {
+    const ctx = this.ctx, f = this.fight;
+    for (const g of this.figures) g.draw(part);
+    const goal = this.dark > 0 ? 0.62 : 0;
+    this.night.alpha += (goal - this.night.alpha) * 0.2;
+    this.night.x = ctx.camera.x;
+    for (const s of f.shots) if (s.age > 0 && !this.shots.has(s.id)) this.shots.set(s.id, this.shotOf(s));
+    for (const [id, v] of this.shots) {
+      const s = f.shots.find((q) => q.id === id);
+      if (!s) { v.stop(); v.actor.kill(); this.shots.delete(id); continue; }
+      v.actor.x = s.x + (f.stop ? 0 : s.vx * (part - 1)); v.actor.y = FLOOR + s.y + (f.stop ? 0 : s.vy * (part - 1));
+      v.actor.angle -= f.stop ? 0 : Math.sign(s.vx) * 7;
+    }
+  }
+
+  private shotOf(s: Shot): { actor: Actor; stop(): void } {
+    const big = s.move.shot!.size[1] / 40, size = 40 * Math.min(1.7, big);
+    const actor = this.ctx.world.spawn(IMAGES.spark_ball
+      ? { x: s.x, y: FLOOR + s.y, image: 'spark_ball', size: { width: size * 1.25, height: size * 1.25 }, layer: 30 }
+      : { x: s.x, y: FLOOR + s.y, shape: { kind: 'circle', radius: size * 0.42, color: '#ffd45e' }, layer: 30 });
+    const e = this.light.emitter(EMBER, { follow: actor, rate: 46 * Math.min(1.5, big), scale: Math.min(1.5, big) } as never);
+    return { actor, stop: () => e.stop() };
+  }
+
+  private event(e: Happening): void {
+    const light = this.light, x = e.x, y = FLOOR + e.y, who = this.fight.figs[e.side], id = who?.def.id, tint = TINT[id] ?? '#ffcf6b';
+    const foe = this.fight.figs[e.side ? 0 : 1]?.def.id;
+    switch (e.kind) {
+      case 'hit': {
+        light.burst(blow(e.power, tint), x, y);
+        light.burst(foe === 'tsubame' ? { ...PAPER, count: 4 + Math.round(e.power * 2) } : chips(foe === 'iwao' ? ['#b5713c', '#7a4522', '#e0a468'] : ['#e2c49a', '#b98a55', '#f3e0c0'], 3 + Math.round(e.power * 2.4), 330), x, y);
+        if (id === 'tsubame' && e.power > 1) light.burst(PAPER, x, y);
+        if (e.move?.shot) light.burst(FLOWER, x, y, { scale: 0.8 });
+        const power = e.power * (e.move?.hits ? 0.6 : 1);
+        this.play(power > 1.3 ? 'big' : power > 0.8 ? 'heavy' : 'light', 0.75, 1 + ((e.combo ?? 1) - 1) * 0.03);
+        break;
+      }
+      case 'guard': light.burst(BLOCKED, x, y); this.play('guard', 0.55); break;
+      case 'swing': this.play(e.power > 1.2 ? 'whoosh' : 'swing', 0.35, 0.95 + (id === 'tsubame' ? 0.2 : id === 'iwao' ? -0.15 : 0)); break;
+      case 'jump': light.burst(DUST, x, FLOOR + 4, { amount: 0.7 }); this.play('jump', 0.3); break;
+      case 'dash': light.burst(DUST, x, FLOOR + 4); this.play('dash', 0.4); break;
+      case 'land': light.burst(DUST, x, FLOOR + 4, { amount: e.power, scale: 0.8 + e.power * 0.3 }); this.play('land', 0.25 + e.power * 0.2, e.power > 1 ? 0.8 : 1); break;
+      case 'throw': this.play('grab', 0.6); break;
+      case 'break': light.burst(BLOCKED, x, y, { scale: 1.5 }); this.play('guard', 0.8, 0.8); break;
+      case 'slam':
+        light.burst(blow(e.power + 0.6, tint), x, FLOOR + 26); light.burst(DUST, x, FLOOR + 6, { amount: 2.4, scale: 1.5 });
+        light.burst(chips(['#c98f56', '#8a5a30', '#f0cf9c'], 10, 430), x, FLOOR + 14);
+        this.play('slam', 0.9); this.shake(3, 0.14);
+        break;
+      case 'shot': light.burst(FLOWER[1], x, y, { amount: 0.4, scale: 0.6 }); this.play('shot', 0.55); break;
+      case 'burst': light.burst(FLOWER, x, y); this.play('burst', 0.5); break;
+      case 'clash': light.burst(FLOWER, x, y, { scale: 0.9 }); this.play('burst', 0.6); break;
+      case 'super':
+        this.dark = 62; this.play('super', 0.85);
+        light.burst([{ look: 'ring', count: 1, life: 0.5, size: [30, 330], grow: 'out', color: tint, alpha: [0.9, 0] }, { look: 'spark', count: 30, life: [0.3, 0.7], speed: [120, 420], drag: 2.4, size: [34, 4], color: ['#ffffff', '#ffe9a8', tint], face: 'flight', glow: true }], x, y);
+        break;
+      case 'ko': light.burst(blow(3, tint), x, FLOOR + 84, { scale: 1.3 }); this.play('ko', 1); this.shake(4, 0.2); break;
+      case 'round': this.play('clap', 0.6); break;
+      case 'fight': this.play('gong', 0.7); break;
+      case 'time': this.play('gong', 0.8, 0.8); break;
+      case 'rise': case 'over': break;
+    }
+  }
+
+  private shake(n: number, s: number): void { if (!this.quiet) this.ctx.camera.shake(n, s); }
+
+  /** Light round a puppet whose gauge is full. */
+  glow(dt: number): void {
+    this.rest -= dt;
+    if (this.rest > 0) return;
+    this.rest = 0.07;
+    this.fight.figs.forEach((f, i) => { if (f.meter >= FULL_METER && this.fight.phase === 'fight') this.light.burst({ ...AURA, count: 1 }, this.figures[i].hand[0] * f.face * 0.2 + f.x, FLOOR + f.y + 40, { layer: 9 }); });
+  }
+
+  confetti(x: number): void { this.light.burst('confetti', x, 120, { layer: 130 }); }
+}
+
+// ───────── Buttons of the players ─────────
+
+const PLAYERS = [
+  { move: 'move1', light: 'light', kick: 'kick', heavy: 'heavy', special: 'special' },
+  { move: 'move2', light: 'light2', kick: 'kick2', heavy: 'heavy2', special: 'special2' },
+] as const;
+
+/** Buttons held by these players, as bits. A press shorter than a step is kept until the next one. */
+class Hands {
+  private late = [0, 0];
+  constructor(private ctx: Ctx) {}
+  private read(n: 0 | 1, how: 'down' | 'pressed'): number {
+    const i = this.ctx.input, p = PLAYERS[n];
+    return (i[how](p.light) ? KEY.light : 0) | (i[how](p.kick) ? KEY.kick : 0) | (i[how](p.heavy) ? KEY.heavy : 0) | (i[how](p.special) ? KEY.special : 0);
+  }
+  frame(): void { for (const n of [0, 1] as const) this.late[n] |= this.read(n, 'pressed'); }
+  held(n: 0 | 1): number {
+    const s = this.ctx.input.stick(PLAYERS[n].move);
+    const keys = (s.x < -0.38 ? KEY.left : s.x > 0.38 ? KEY.right : 0) | (s.y > 0.55 ? KEY.up : s.y < -0.5 ? KEY.down : 0) | this.read(n, 'down') | this.late[n];
+    this.late[n] = 0;
+    return keys;
+  }
+}
+
+// ───────── Menus with keys ─────────
+
+interface Item { x: number; y: number; w: number; h: number; act(): void }
+
+/** Lets arrows and buttons walk through what can also be tapped. */
+class Focus {
+  private at = 0;
+  private was = { x: 0, y: 0 };
+  private frame: Actor[] = [];
+  private used = false;
+  constructor(private ctx: Ctx, private items: Item[]) {}
+  set(items: Item[]): void { this.items = items; this.at = 0; this.show(); }
+  private show(): void {
+    this.frame.forEach((a) => a.kill()); this.frame = [];
+    const i = this.items[this.at];
+    if (!i || !this.used) return;
+    // Four small gold corners.
+    for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
+      this.frame.push(rect(this.ctx, i.x + sx * (i.w / 2 - 5), i.y + sy * (i.h / 2 + 3), 22, 5, COLORS.gold, 140, 2), rect(this.ctx, i.x + sx * (i.w / 2 + 3), i.y + sy * (i.h / 2 - 5), 5, 22, COLORS.gold, 140, 2));
+    }
+  }
+  /** Returns true when a choice was made. */
+  update(): boolean {
+    const i = this.ctx.input;
+    let x = 0, y = 0;
+    for (const p of PLAYERS) { const s = i.stick(p.move); if (Math.abs(s.x) > 0.5) x = Math.sign(s.x); if (Math.abs(s.y) > 0.5) y = Math.sign(s.y); }
+    const dx = x !== this.was.x ? x : 0, dy = y !== this.was.y ? y : 0;
+    this.was = { x, y };
+    if (dx || dy) {
+      if (!this.used) { this.used = true; this.show(); return false; }
+      const from = this.items[this.at];
+      let best = -1, cost = 1e9;
+      this.items.forEach((q, n) => {
+        const a = (q.x - from.x) * dx + (q.y - from.y) * dy, b = Math.abs((q.x - from.x) * dy) + Math.abs((q.y - from.y) * dx);
+        if (n !== this.at && a > 8 && a + b * 2 < cost) { cost = a + b * 2; best = n; }
+      });
+      if (best >= 0) { this.at = best; this.ctx.audio.play('tap', { volume: 0.25, rate: 1.3 }); this.show(); }
+    }
+    if (PLAYERS.some((p) => i.pressed(p.light) || i.pressed(p.special)) || i.pressed('ok')) {
+      if (!this.used) { this.used = true; this.show(); return false; }
+      this.items[this.at]?.act();
+      return true;
+    }
+    return false;
+  }
+}
+
+/** A button that both the finger and the keys can press. */
+function choice(ctx: Ctx, items: Item[], x: number, y: number, w: number, h: number, label: string, act: () => void, style?: string): void {
+  skin(ctx, LACQUER).button({ x, y, width: w, height: h, label, style, layer: 110, onTap: act });
+  items.push({ x, y, w, h, act: () => { ctx.audio.play('tap', { volume: 0.5 }); act(); } });
+}
+
+// ───────── Title ─────────
+
+type Mode = 'ladder' | 'duo' | 'train';
+let demo: { fight: Fight; brains: Brain[]; show: Show; acc: number } | null = null;
+let focus: Focus | null = null;
+
+function startDemo(ctx: Ctx): void {
+  const a = ctx.random.int(0, 3), b = (a + ctx.random.int(1, 3)) % 4;
+  const fight = new Fight(ORDER[a], ORDER[b], { rounds: 9 }), seed = ctx.random.int(1, 1e6);
+  // Skip the greeting.
+  for (let i = 0; i < 100; i++) fight.step(0, 0);
+  demo = { fight, brains: [new Brain(3, seed), new Brain(3, seed + 1)], show: new Show(ctx, fight, true), acc: 0 };
+}
+
+const title = {
+  controls: 'none' as const,
+  enter(ctx: Ctx) {
+    const lang = langOf(ctx), s = skin(ctx, LACQUER), items: Item[] = [];
+    // The menu stands to the left of the two who fight behind it.
+    const at = -SIDE, left = at - 262;
+    ctx.camera.x = at;
+    ctx.audio.music('song', { volume: 0.5 });
+    scenery(ctx, 'theatre');
+    startDemo(ctx);
+    rect(ctx, at, 0, 1500, 900, '#12081a', 60).alpha = 0.22;
+    write(ctx, at, 188, TEXT.title[lang], lang === 'en' ? 84 : 98, { font: 'title', gradient: ['#fff3c4', '#f0a63a'], outline: { color: '#5a1420', width: 10 }, shadow: { color: '#00000088', dy: -7, blur: 6 } });
+    write(ctx, at, 118, TEXT.sub[lang], 21, { width: 760 });
+    const go = (mode: Mode) => (): void => ctx.goto('select', { mode });
+    choice(ctx, items, left, 42, 330, 66, TEXT.ladder[lang], go('ladder'), 'primary');
+    choice(ctx, items, left, -36, 330, 58, TEXT.duo[lang], go('duo'));
+    choice(ctx, items, left - 86, -110, 158, 54, TEXT.train[lang], go('train'));
+    choice(ctx, items, left + 86, -110, 158, 54, TEXT.help[lang], () => ctx.goto('help'));
+    const best = ctx.save.get<number>('karakuri.best', 0);
+    if (best > 0) {
+      s.panel({ x: left, y: -186, width: 300, height: 42, style: 'plate', layer: 109 });
+      write(ctx, left - 64, -186, TEXT.best[lang], 20);
+      write(ctx, left + 62, -186, String(best), 24, { font: 'num', color: COLORS.gold });
+    }
+    focus = new Focus(ctx, items);
+  },
+  update(ctx: Ctx, dt: number) {
+    if (focus?.update()) return;
+    if (!demo) return;
+    demo.acc = Math.min(demo.acc + dt, STEP * 4);
+    while (demo.acc >= STEP) {
+      demo.acc -= STEP;
+      const f = demo.fight;
+      f.step(demo.brains[0].keys(f, 0), demo.brains[1].keys(f, 1));
+      demo.show.after();
+    }
+    demo.show.draw(demo.acc / STEP);
+  },
+  leave() { demo = null; focus = null; },
+};
+
+const help = {
+  controls: 'none' as const,
+  enter(ctx: Ctx) {
+    const lang = langOf(ctx), s = skin(ctx, LACQUER), items: Item[] = [];
+    scenery(ctx, 'theatre');
+    rect(ctx, 0, 0, 1500, 900, '#12081a', 60).alpha = 0.45;
+    s.panel({ x: 0, y: 14, width: 820, height: 410, layer: 100 });
+    write(ctx, 0, 180, TEXT.help[lang], 40, { color: COLORS.gold });
+    HOW.forEach((h, i) => write(ctx, 0, 118 - i * 60, h[lang], 20, { width: 750 }));
+    choice(ctx, items, 0, -222, 220, 54, TEXT.back[lang], () => ctx.goto('title'), 'primary');
+    focus = new Focus(ctx, items);
+  },
+  update() { focus?.update(); },
+  leave() { focus = null; },
+};
+
+// ───────── Choosing ─────────
+
+/** A puppet that stands on a card: its portrait, or the jointed figure itself. */
+function stand(ctx: Ctx, id: FighterId, x: number, y: number, tall: number, layer: number): void {
+  if (IMAGES[id]) ctx.world.spawn({ x, y: y + tall / 2, image: id, size: { width: tall * 0.8, height: tall }, layer });
+  else { const f = new Fight(id, id), g = new Figure(ctx, id, y, layer, tall / 215); f.figs[0].x = x - (id === 'sao' ? 8 : 0); for (let i = 0; i < 30; i++) g.step(f.figs[0], f); g.draw(1); }
+}
+
+const select = {
+  controls: 'none' as const,
+  enter(ctx: Ctx, data?: unknown) {
+    const { mode = 'ladder', first } = (data ?? {}) as { mode?: Mode; first?: FighterId };
+    const lang = langOf(ctx), s = skin(ctx, LACQUER), items: Item[] = [];
+    let level = ctx.save.get<number>('karakuri.level', 1);
+    ctx.camera.x = 0;
+    scenery(ctx, 'theatre');
+    rect(ctx, 0, 0, 1500, 900, '#12081a', 0).alpha = 0.55;
+    const head = mode === 'duo' ? (first ? TEXT.choose2 : TEXT.choose1) : first ? TEXT.chooseFoe : TEXT.choose;
+    write(ctx, 0, 226, head[lang], 38, { color: COLORS.gold, font: 'title' });
+    ORDER.forEach((id, i) => {
+      const x = (i - 1.5) * 222, act = (): void => {
+        ctx.audio.play('clap', { volume: 0.5 });
+        if (mode === 'ladder') { ctx.save.set('karakuri.level', level); ctx.goto('board', newRun(id, level)); }
+        else if (!first) ctx.goto('select', { mode, first: id });
+        else ctx.goto('play', { mode, a: first, b: id, level: 0, stage: mode === 'train' ? 'theatre' : id } satisfies PlayData);
+      };
+      const card = s.panel({ x, y: 10, width: 206, height: 356, style: 'card', layer: 5 });
+      stand(ctx, id, x, -62, 212, 20);
+      write(ctx, x, -88, ROLES[id].name[lang], 32, { color: TINT[id] });
+      write(ctx, x, -134, ROLES[id].what[lang], 16, { width: 184 });
+      card.onTap(act);
+      items.push({ x, y: 10, w: 206, h: 356, act });
+    });
+    if (mode === 'ladder') {
+      write(ctx, -330, -212, TEXT.level[lang], 22);
+      const name = write(ctx, 20, -212, LEVELS[level][lang], 26, { color: COLORS.gold });
+      const turn = (d: number) => (): void => { level = Math.max(0, Math.min(LEVELS.length - 1, level + d)); name.setText(LEVELS[level][lang]); };
+      choice(ctx, items, -130, -212, 56, 50, '‹', turn(-1));
+      choice(ctx, items, 170, -212, 56, 50, '›', turn(1));
+    }
+    choice(ctx, items, 372, -224, 170, 48, TEXT.back[lang], () => (first ? ctx.goto('select', { mode }) : ctx.goto('title')));
+    focus = new Focus(ctx, items);
+  },
+  update() { focus?.update(); },
+  leave() { focus = null; },
+};
+
+// ───────── The board: climbing it, one opponent after the other ─────────
+
+interface Run { me: FighterId; level: number; foes: FighterId[]; at: number; score: number }
+interface PlayData { mode: Mode; a: FighterId; b: FighterId; level: number; stage: StageId; run?: Run }
+
+function newRun(me: FighterId, level: number): Run {
+  const others = ORDER.filter((id) => id !== me);
+  // The other three, then one's own shadow on the theatre stage.
+  return { me, level, foes: [...others, me], at: 0, score: 0 };
+}
+
+const board = {
+  controls: 'none' as const,
+  enter(ctx: Ctx, data?: unknown) {
+    const run = data as Run, lang = langOf(ctx), s = skin(ctx, LACQUER), items: Item[] = [], last = run.at === run.foes.length - 1, foe = run.foes[run.at];
+    const stage: StageId = last ? 'theatre' : foe;
+    ctx.camera.x = 0;
+    scenery(ctx, stage);
+    rect(ctx, 0, 0, 1500, 900, '#12081a', 0).alpha = 0.5;
+    s.panel({ x: -220, y: 6, width: 400, height: 430, style: 'card', layer: 5 });
+    write(ctx, -220, 182, TEXT.board[lang], 30, { color: COLORS.gold, font: 'title' });
+    const name = (i: number): string => (i === run.foes.length - 1 ? TEXT.shadow[lang] : '') + ROLES[run.foes[i]].name[lang];
+    // Names from the top down; mine stands just under the next opponent.
+    const lines: { text: string; mine: boolean; done: boolean }[] = [];
+    for (let i = run.foes.length - 1; i >= 0; i--) { if (i === run.at - 1) lines.push({ text: ROLES[run.me].name[lang], mine: true, done: false }); lines.push({ text: name(i), mine: false, done: i < run.at }); }
+    if (run.at === 0) lines.push({ text: ROLES[run.me].name[lang], mine: true, done: false });
+    lines.forEach((l, i) => {
+      const y = 122 - i * 62;
+      s.panel({ x: -220, y, width: l.mine ? 330 : 296, height: 52, style: l.mine ? 'mine' : 'plate', layer: 6 });
+      write(ctx, -220, y, l.text, 26, { color: l.mine ? '#ffffff' : l.done ? '#a89a8c' : COLORS.paper, layer: 20 });
+    });
+    stand(ctx, foe, 200, -118, 270, 20);
+    write(ctx, 200, 196, name(run.at), 46, { font: 'title', color: TINT[foe] });
+    write(ctx, 200, -146, (last ? THEATRE : ROLES[foe].stage)[lang], 20);
+    choice(ctx, items, 200, -208, 250, 62, TEXT.start[lang], () => ctx.goto('play', { mode: 'ladder', a: run.me, b: foe, level: run.level, stage, run } satisfies PlayData), 'primary');
+    choice(ctx, items, 400, -224, 118, 44, TEXT.toTitle[lang], () => ctx.goto('title'), 'small');
+    focus = new Focus(ctx, items);
+  },
+  update() { focus?.update(); },
+  leave() { focus = null; },
+};
+
+// ───────── The fight on the stage ─────────
+
+type Partner = 'stand' | 'guard' | 'jump' | 'spar';
+interface Live {
+  data: PlayData; fight: Fight; show: Show; hands: Hands; brain: Brain | null; acc: number; hud: Hud; done: number; slow: number; partner: Partner; tick: number; asked: boolean;
+}
+let live: Live | null = null;
+
+/** Everything that stays in its place on the screen while the view moves. */
+class Pins {
+  private list: [Actor, number][] = [];
+  add<T extends Actor>(a: T): T { this.list = this.list.filter((q) => q[0].alive); this.list.push([a, a.x]); return a; }
+  move(a: Actor, x: number): void { const p = this.list.find((q) => q[0] === a); if (p) p[1] = x; }
+  follow(x: number): void { for (const [a, at] of this.list) if (a.alive) a.x = at + x; }
+}
+
+class Hud {
+  readonly pins = new Pins();
+  private bars: { now: Actor; shown: Actor; meter: Actor; full: Actor; combo: Actor; small: Actor; lamps: Actor[]; hold: number }[] = [];
+  private clock: Actor;
+  private banner: Actor | null = null;
+  private words: Actor;
+  private wordLeft = 0;
+  private bannerLeft = 0;
+  readonly WIDE = 330;
+
+  constructor(private ctx: Ctx, private fight: Fight, private data: PlayData, private lang: Lang) {
+    const s = skin(ctx, LACQUER), pin = this.pins;
+    fight.figs.forEach((f, i) => {
+      const d = i ? 1 : -1, x = d * 246, id = f.def.id;
+      pin.add(s.panel({ x, y: 226, width: this.WIDE + 16, height: 34, style: 'trough', layer: 100 }));
+      const shown = pin.add(rect(ctx, x, 226, this.WIDE, 20, '#fff0c9', 101, 5));
+      const now = pin.add(s.panel({ x, y: 226, width: this.WIDE, height: 20, style: 'health', layer: 102 }));
+      pin.add(s.panel({ x: d * 266, y: 199, width: 240, height: 18, style: 'trough', layer: 100 }));
+      const meter = pin.add(s.panel({ x: d * 266, y: 199, width: 230, height: 9, style: 'meter', layer: 101 }));
+      const full = pin.add(write(ctx, d * 266, 176, TEXT.ready[lang], 15, { color: COLORS.gold }));
+      pin.add(s.panel({ x: d * 438, y: 218, width: 64, height: 64, style: 'seal', layer: 103 }));
+      if (IMAGES[id + '_face']) pin.add(ctx.world.spawn({ x: d * 438, y: 219, image: id + '_face', size: { width: 54, height: 54 }, layer: 104 })).scaleX = i ? -1 : 1;
+      else pin.add(write(ctx, d * 438, 218, ROLES[id].name.ja.slice(0, 1), 30, { color: TINT[id], font: 'title', outline: undefined }));
+      pin.add(write(ctx, d * 372, 253, (data.mode === 'duo' ? `${i + 1}P ` : '') + ROLES[id].name[lang], 19, { color: '#fff' }));
+      const lamps = [0, 1].map((n) => pin.add(ctx.world.spawn({ x: d * (96 + n * 24), y: 253, shape: { kind: 'circle', radius: 8, color: '#ffb52e' }, layer: 104 })));
+      [0, 1].forEach((n) => pin.add(ctx.world.spawn({ x: d * (96 + n * 24), y: 253, shape: { kind: 'circle', radius: 10, color: '#2a1420' }, layer: 103 })));
+      const combo = pin.add(write(ctx, d * 372, 88, '', 54, { font: 'num', color: '#ffc247' })), small = pin.add(write(ctx, d * 372, 46, TEXT.hits[lang], 22, { color: COLORS.paper }));
+      this.bars.push({ now, shown, meter, full, combo, small, lamps, hold: 0 });
+    });
+    pin.add(s.panel({ x: 0, y: 224, width: 92, height: 66, style: 'seal', layer: 103 }));
+    this.clock = pin.add(write(ctx, 0, 225, data.mode === 'train' ? '∞' : '60', 38, { font: 'num', layer: 105 }));
+    this.words = pin.add(write(ctx, 0, 132, '', 44, { font: 'title', layer: 130 }));
+    this.step(0);
+  }
+
+  say(text: string, seconds: number): void { 
+    // A text with two colours loses them when its words change, so it is made anew.
+    this.banner?.kill();
+    const b = this.banner = this.pins.add(write(this.ctx, 0, 62, text, 92, { font: 'title', gradient: ['#fff6cf', '#f3a02e'], outline: { color: '#5a1420', width: 9 }, shadow: { color: '#00000088', dy: -6, blur: 5 }, layer: 130 }));
+    b.scaleX = b.scaleY = 1.35;
+    void b.tween({ scaleX: 1, scaleY: 1 }, 0.18, 'out');
+    this.bannerLeft = seconds;
+  }
+
+  /** The name of a finale, on the side of the one who does it. */
+  call(text: string, side: 0 | 1): void { this.words.setText(text); this.words.visible = true; this.pins.move(this.words, side ? 210 : -210); this.wordLeft = 1.1; }
+
+  step(dt: number): void {
+    const f = this.fight;
+    f.figs.forEach((g, i) => {
+      const b = this.bars[i], d = i ? 1 : -1, out = d * (246 + this.WIDE / 2), meterOut = d * (266 + 115);
+      const fill = (a: Actor, v: number, edge: number, wide: number): void => { const k = Math.max(0.0001, v); a.scaleX = k; a.visible = v > 0.002; this.pins.move(a, edge - d * (wide * k) / 2); };
+      fill(b.now, g.hp / FULL_HP, out, this.WIDE); fill(b.shown, g.shown / FULL_HP, out, this.WIDE); fill(b.meter, g.meter / FULL_METER, meterOut, 230);
+      b.full.visible = g.meter >= FULL_METER;
+      b.lamps.forEach((l, n) => { l.visible = g.wins > n; });
+      // Hits are counted on the side of the one who strikes.
+      const foe = f.figs[i ? 0 : 1];
+      if (foe.combo >= 2) { b.combo.setText(String(foe.combo)); b.hold = 1; } else b.hold -= dt;
+      b.combo.visible = b.small.visible = b.hold > 0;
+      b.combo.alpha = b.small.alpha = Math.min(1, Math.max(0, b.hold * 3));
+    });
+    if (this.data.mode !== 'train') this.clock.setText(String(Math.ceil(f.clock / 60)));
+    this.bannerLeft -= dt; if (this.bannerLeft <= 0) { this.banner?.kill(); this.banner = null; }
+    this.wordLeft -= dt; if (this.wordLeft <= 0) this.words.visible = false;
+    this.pins.follow(this.ctx.camera.x);
+  }
+}
+
+const play = {
+  controls: ['move1', 'light', 'kick', 'heavy', 'special'],
+  enter(ctx: Ctx, data?: unknown) {
+    const d = data as PlayData, lang = langOf(ctx), s = skin(ctx, LACQUER);
+    ctx.camera.x = 0;
+    ctx.audio.music('battle', { volume: 0.45 });
+    scenery(ctx, d.stage);
+    const fight = new Fight(d.a, d.b, { practice: d.mode === 'train' });
+    const level = d.mode === 'ladder' ? Math.min(4, d.level + (d.run && d.run.at >= 2 ? 1 : 0)) : 2;
+    const show = new Show(ctx, fight), hud = new Hud(ctx, fight, d, lang);
+    live = { data: d, fight, show, hud, hands: new Hands(ctx), brain: d.mode === 'duo' ? null : new Brain(level, ctx.random.int(1, 1e9)), acc: 0, done: 0, slow: 0, partner: 'stand', tick: 0, asked: false };
+    ctx.platform.event('level_start', { mode: d.mode, a: d.a, b: d.b, level: d.level + 1 });
+    const pause = s.button({ x: 0, y: 166, width: 52, height: 38, label: 'II', style: 'small', layer: 110, onTap: () => void ask(ctx) });
+    hud.pins.add(pause.actor);
+    if (d.mode === 'train') {
+      const names: Partner[] = ['stand', 'guard', 'jump', 'spar'];
+      const mate = s.button({ x: 90, y: 128, width: 176, height: 38, label: `${TEXT.dummy[lang]}：${TEXT.stand[lang]}`, style: 'small', layer: 110, onTap: () => {
+        const l = live!; l.partner = names[(names.indexOf(l.partner) + 1) % 4]; mate.label = `${TEXT.dummy[lang]}：${TEXT[l.partner][lang]}`;
+      } });
+      const list = moveList(ctx, d.a, lang, hud.pins);
+      hud.pins.add(mate.actor);
+      hud.pins.add(s.button({ x: -90, y: 128, width: 160, height: 38, label: TEXT.moves[lang], style: 'small', layer: 110, onTap: () => list.forEach((a) => { a.visible = !a.visible; }) }).actor);
+    }
+  },
+  update(ctx: Ctx, dt: number) {
+    const l = live;
+    if (!l) return;
+    if (ctx.input.pressed('pause')) void ask(ctx);
+    const f = l.fight, lang = langOf(ctx);
+    l.hands.frame();
+    // The last blow is seen slowly.
+    const pace = f.phase === 'ko' && f.t < 34 ? 0.4 : 1;
+    l.acc = Math.min(l.acc + dt * pace, STEP * 5);
+    while (l.acc >= STEP) {
+      l.acc -= STEP;
+      const one = l.data.mode === 'duo' ? l.hands.held(0) : l.hands.held(0) | l.hands.held(1);
+      f.step(one, l.data.mode === 'duo' ? l.hands.held(1) : partner(l));
+      l.show.after();
+      for (const e of f.events) tell(l, e, lang);
+    }
+    l.show.draw(l.acc / STEP);
+    l.show.glow(dt);
+    const goal = Math.max(-SIDE, Math.min(SIDE, (f.figs[0].x + f.figs[1].x) / 2));
+    ctx.camera.x += (goal - ctx.camera.x) * (1 - Math.exp(-dt * 6));
+    l.hud.step(dt);
+    if (f.phase === 'over') { l.done += dt; if (l.done > 1.7 && !l.asked) { l.asked = true; finish(ctx, l, lang); } }
+    focus?.update();
+  },
+  leave() { live = null; focus = null; },
+};
+
+/** What the other side does: the computer, or in practice a patient partner. */
+function partner(l: Live): number {
+  const f = l.fight, me = f.figs[1], foe = f.figs[0];
+  l.tick++;
+  if (l.data.mode !== 'train' || l.partner === 'spar') return l.brain!.keys(f, 1);
+  const away = foe.x > me.x ? KEY.left : KEY.right;
+  if (l.partner === 'jump') return l.tick % 70 < 4 ? KEY.up : 0;
+  if (l.partner === 'guard') { const m = foe.move; return foe.state === 'attack' || f.shots.length || me.state === 'guard' ? away | (m?.level === 'low' ? KEY.down : 0) : 0; }
+  return 0;
+}
+
+function tell(l: Live, e: Happening, lang: Lang): void {
+  const f = l.fight, role = ROLES[f.figs[e.side].def.id];
+  if (e.kind === 'round') l.hud.say(lang === 'en' ? `${TEXT.round.en} ${f.round}` : lang === 'zh' ? `第${'一二三四五'[f.round - 1] ?? f.round}${TEXT.round.zh}` : `${'一二三四五'[f.round - 1] ?? f.round}${TEXT.round.ja}`, 1);
+  if (e.kind === 'fight') l.hud.say(TEXT.fight[lang], 0.7);
+  if (e.kind === 'ko') l.hud.say(TEXT.ko[lang], 1.7);
+  if (e.kind === 'time') l.hud.say(TEXT.time[lang], 1.7);
+  if (e.kind === 'super') l.hud.call(role.super[lang], e.side);
+}
+
+/** The moves of a puppet, on a board that can be put away. */
+function moveList(ctx: Ctx, id: FighterId, lang: Lang, pins: Pins): Actor[] {
+  const s = skin(ctx, LACQUER), r = ROLES[id], b = (k: keyof typeof BUTTONS): string => BUTTONS[k][lang], x = -322;
+  const rows: [string, string][] = [[b('special'), r.special[lang]], [`→ ＋ ${b('special')}`, r.special2[lang]], [`↓ ＋ ${b('special')}`, r.super[lang]], [`→ ＋ ${b('heavy')}`, { ja: '投げ', en: 'Throw', zh: '投' }[lang]], [`↓ ＋ ${b('heavy')}`, { ja: '足ばらい', en: 'Sweep', zh: '扫腿' }[lang]], [`${b('light')} ${b('kick')} ${b('heavy')} ${b('special')}`, { ja: 'つなげる', en: 'Run together', zh: '连招' }[lang]]];
+  const out = [pins.add(s.panel({ x, y: 22, width: 300, height: 220, style: 'card', layer: 100 }))];
+  rows.forEach(([keys, name], i) => {
+    const y = 108 - i * 34;
+    out.push(pins.add(write(ctx, x - 76, y, keys, 16, { color: COLORS.gold })), pins.add(write(ctx, x + 62, y, name, 17)));
+  });
+  return out;
+}
+
+/** The pause window. */
+async function ask(ctx: Ctx): Promise<void> {
+  const l = live, lang = langOf(ctx);
+  if (!l || l.fight.phase === 'over') return;
+  const n = await ctx.ui.dialog({ title: TEXT.paused[lang], text: `${ROLES[l.data.a].name[lang]}  ―  ${ROLES[l.data.b].name[lang]}`, buttons: [TEXT.resume[lang], TEXT.other[lang], TEXT.toTitle[lang]] });
+  if (n === 1) ctx.goto('select', { mode: l.data.mode });
+  if (n === 2) ctx.goto('title');
+}
+
+function finish(ctx: Ctx, l: Live, lang: Lang): void {
+  const { fight: f, data: d } = l, s = skin(ctx, LACQUER), items: Item[] = [], pin = l.hud.pins, won = f.winner === 0;
+  const add = (x: number, y: number, w: number, label: string, act: () => void, style?: string): void => {
+    pin.add(s.button({ x, y, width: w, height: 56, label, style, layer: 135, onTap: act }).actor);
+    items.push({ x: x + ctx.camera.x, y, w, h: 56, act });
+  };
+  let head = f.winner === 2 ? TEXT.draw[lang] : ROLES[f.figs[f.winner as 0 | 1].def.id].name[lang] + TEXT.wins[lang];
+  let line = '', score = 0;
+  const again = (): void => ctx.goto('play', d);
+  pin.add(s.panel({ x: 0, y: 72, width: 520, height: 204, style: 'card', layer: 125 }));
+  if (d.mode === 'ladder' && d.run) {
+    const run = d.run;
+    ctx.platform.event('level_end', { level: run.at + 1, won, score: run.score });
+    if (won) {
+      // Health kept and rounds not given away count, harder computers more.
+      const gain = Math.round((1000 + f.figs[0].hp + (f.figs[1].wins === 0 ? 500 : 0)) * (1 + d.level * 0.5)), total = run.score + gain;
+      line = TEXT.score[lang]; score = total;
+      ctx.audio.play('win', { volume: 0.7 });
+      l.show.confetti(ctx.camera.x);
+      if (run.at === run.foes.length - 1) {
+        head = TEXT.champion[lang];
+        if (total > ctx.save.get<number>('karakuri.best', 0)) ctx.save.set('karakuri.best', total);
+        ctx.platform.rank.submit(total);
+        ctx.platform.event('game_over', { score: total, level: d.level + 1 });
+        add(-120, 14, 220, TEXT.other[lang], () => ctx.goto('select', { mode: 'ladder' }), 'primary');
+        add(120, 14, 220, TEXT.toTitle[lang], () => ctx.goto('title'));
+      } else add(0, 14, 260, TEXT.next[lang], () => void ctx.platform.ads.break().then(() => ctx.goto('board', { ...run, at: run.at + 1, score: total })), 'primary');
+    } else {
+      line = f.winner === 2 ? '' : TEXT.lost[lang];
+      ctx.audio.play('lose', { volume: 0.6 });
+      if (run.score > ctx.save.get<number>('karakuri.best', 0)) ctx.save.set('karakuri.best', run.score);
+      add(-120, 14, 220, TEXT.again[lang], again, 'primary');
+      add(120, 14, 220, TEXT.toTitle[lang], () => { ctx.platform.event('game_over', { score: run.score, level: d.level + 1 }); if (run.score) ctx.platform.rank.submit(run.score); ctx.goto('title'); });
+    }
+  } else {
+    ctx.audio.play('win', { volume: 0.7 });
+    l.show.confetti(ctx.camera.x);
+    add(-166, 14, 160, TEXT.again[lang], again, 'primary');
+    add(6, 14, 170, TEXT.other[lang], () => ctx.goto('select', { mode: d.mode }));
+    add(174, 14, 150, TEXT.toTitle[lang], () => ctx.goto('title'));
+  }
+  pin.add(write(ctx, 0, 134, head, 44, { font: 'title', gradient: ['#fff6cf', '#f3a02e'], width: 500, layer: 136 }));
+  if (line) pin.add(write(ctx, score ? -52 : 0, 80, line, 24, { layer: 136 }));
+  if (score) pin.add(write(ctx, 44, 80, String(score), 28, { font: 'num', color: COLORS.gold, layer: 136 }));
+  pin.follow(ctx.camera.x);
+  focus = new Focus(ctx, items);
+}
+
+// ───────── The game ─────────
+
+export type { MoveId, Fig };
+
+export default defineGame({
+  screen: { width: W, height: H, orientation: 'landscape' },
+  assets: {
+    images: IMAGES,
+    sounds: Object.fromEntries(SOUNDS.map((n) => [n, `${n}.wav`])),
+    music: { song: 'song.wav', battle: 'battle.wav' },
+    fonts: FONTS,
+  },
+  actions: {
+    move1: { kind: 'stick', label: 'Move', keys: 'wasd' },
+    light: { kind: 'button', label: BUTTONS.light.en, keys: ['KeyF'] },
+    kick: { kind: 'button', label: BUTTONS.kick.en, keys: ['KeyG'] },
+    heavy: { kind: 'button', label: BUTTONS.heavy.en, keys: ['KeyH'] },
+    special: { kind: 'button', label: BUTTONS.special.en, keys: ['KeyT'] },
+    move2: { kind: 'stick', label: 'Move (2P)', keys: 'arrows' },
+    light2: { kind: 'button', label: `${BUTTONS.light.en} (2P)`, keys: ['KeyJ', 'Numpad1'] },
+    kick2: { kind: 'button', label: `${BUTTONS.kick.en} (2P)`, keys: ['KeyK', 'Numpad2'] },
+    heavy2: { kind: 'button', label: `${BUTTONS.heavy.en} (2P)`, keys: ['KeyL', 'Numpad3'] },
+    special2: { kind: 'button', label: `${BUTTONS.special.en} (2P)`, keys: ['KeyI', 'Numpad0'] },
+    ok: { kind: 'button', label: 'OK', keys: ['Enter', 'Space'] },
+    pause: { kind: 'button', label: 'Pause', keys: ['Escape', 'KeyP'] },
+  },
+  start: 'title',
+  scenes: { title, help, select, board, play },
+});
