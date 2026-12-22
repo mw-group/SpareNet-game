@@ -4,6 +4,7 @@
 //   node tools/fonts.mjs <game folder>          make or refresh the game's cut fonts
 //   node tools/fonts.mjs <game folder> --check  only say whether they are up to date
 //   node tools/fonts.mjs --list                 the fonts in engine/fonts/catalog.json
+//   node tools/fonts.mjs --fetch [name ...]     only download fonts (all of the catalogue, or the named ones) into .data/fonts
 //
 // A Chinese or Japanese font is 5 to 20 MB; a game shows a few hundred characters of it. The game folder holds
 // a fonts.json that says which font each name in assets.fonts comes from:
@@ -99,10 +100,48 @@ function fetchTo(url, file) {
   if (r.status !== 0) fail(`could not fetch ${url}\n${r.stderr}`);
 }
 
+const cache = join(root, '.data', 'fonts');
+
+/**
+ * Where a font and its licence are kept on this machine. With `fetch` they are downloaded when missing;
+ * without, a missing one is an error that says how to get it.
+ */
+function ensure(from, name, fetch) {
+  const known = catalog[from];
+  const url = (p) => RAW + p.split('/').map(encodeURIComponent).join('/');
+  let source, licence, fontUrl, licenceUrl;
+  if (known?.url) {
+    // A font taken from its author's own releases, with the licence from the author's repository.
+    source = join(cache, 'other', from, known.url.split('/').pop());
+    fontUrl = known.url; licenceUrl = known.licence;
+  } else {
+    const path = known?.path ?? from;
+    if (!/^ofl\/[a-z0-9]+\/[^/]+\.ttf$/i.test(path)) fail(`"${name}": "${from}" is neither in the catalogue (node tools/fonts.mjs --list) nor a path like ofl/<folder>/<file>.ttf`);
+    source = join(cache, path);
+    fontUrl = url(path); licenceUrl = url(dirname(path) + '/OFL.txt');
+  }
+  licence = join(dirname(source), 'OFL.txt');
+  for (const [file, link] of [[source, fontUrl], [licence, licenceUrl]]) {
+    if (existsSync(file)) continue;
+    if (!fetch) fail(`${file} is not on this machine. Where there is network, run: node tools/fonts.mjs --fetch`);
+    console.log(`fonts: fetching ${link}`);
+    fetchTo(link, file);
+  }
+  return { source, licence };
+}
+
 function main() {
   const args = process.argv.slice(2);
   if (args[0] === '--list') {
     for (const [id, f] of Object.entries(catalog)) console.log(`${id.padEnd(15)} ${f.for.padEnd(9)} ${f.look}`);
+    return;
+  }
+  // Only download: every font of the catalogue, or the ones named. For a machine with network whose
+  // cutting is then done elsewhere on the same folder.
+  if (args[0] === '--fetch') {
+    const ids = args.slice(1).length ? args.slice(1) : Object.keys(catalog);
+    for (const id of ids) ensure(id, id, true);
+    console.log(`fonts: ${ids.length} font(s) are in ${cache}`);
     return;
   }
   const gameDir = args[0] && resolve(args[0]);
@@ -115,27 +154,10 @@ function main() {
   if (spawnSync('python3', ['-c', 'import fontTools']).status !== 0) fail('this step needs Python with fonttools (pip install fonttools). The cut fonts are committed with the game, so only whoever changes a game\'s texts or fonts runs it.');
 
   const want = JSON.parse(readFileSync(join(gameDir, 'fonts.json'), 'utf8'));
-  const cache = join(root, '.data', 'fonts');
   const lock = {};
   for (const [name, entry] of Object.entries(want)) {
     if (!entry.from || !entry.to) fail(`"${name}" in fonts.json needs "from" and "to"`);
-    const known = catalog[entry.from];
-    const url = (p) => RAW + p.split('/').map(encodeURIComponent).join('/');
-    let source, licence;
-    if (known?.url) {
-      // A font taken from its author's own releases, with the licence from the author's repository.
-      source = join(cache, 'other', entry.from, known.url.split('/').pop());
-      licence = join(dirname(source), 'OFL.txt');
-      if (!existsSync(source)) { console.log(`fonts: fetching ${known.url}`); fetchTo(known.url, source); }
-      if (!existsSync(licence)) fetchTo(known.licence, licence);
-    } else {
-      const path = known?.path ?? entry.from;
-      if (!/^ofl\/[a-z0-9]+\/[^/]+\.ttf$/i.test(path)) fail(`"${name}": "${entry.from}" is neither in the catalogue (node tools/fonts.mjs --list) nor a path like ofl/<folder>/<file>.ttf`);
-      source = join(cache, path);
-      licence = join(dirname(source), 'OFL.txt');
-      if (!existsSync(source)) { console.log(`fonts: fetching ${path}`); fetchTo(url(path), source); }
-      if (!existsSync(licence)) fetchTo(url(dirname(path) + '/OFL.txt'), licence);
-    }
+    const { source, licence } = ensure(entry.from, name, true);
 
     const chars = neededChars(gameDir, entry);
     const charsFile = join(cache, 'chars.txt');
