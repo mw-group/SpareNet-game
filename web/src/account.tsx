@@ -2,7 +2,7 @@
 // goes straight from the browser to the account system, and this site's server only ever sees the
 // short-lived token it gets back.
 
-import { LogIn, LogOut, Heart, ShieldCheck, Sparkles, Users } from 'lucide-react';
+import { LogIn, LogOut, Heart, ShieldCheck, Sparkles, UserPlus, Users } from 'lucide-react';
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { api, errorText, refreshAll } from './api';
 import { useT } from './i18n';
@@ -73,6 +73,9 @@ function SignInModal({ site, onClose, onDone }: { site: Site; onClose: () => voi
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
+  // 'in' signs in, 'up' makes a new account, 'sent' says that a confirmation mail is on its way.
+  const [mode, setMode] = useState<'in' | 'up' | 'sent'>('in');
+  const [name, setName] = useState('');
   const accounts = site.accounts;
 
   const finish = async (work: () => Promise<unknown>) => {
@@ -92,24 +95,62 @@ function SignInModal({ site, onClose, onDone }: { site: Site; onClose: () => voi
     await api('/auth/session', { token: access_token });
   });
 
+  const signUp = async () => {
+    if (!accounts || busy) return;
+    const say = (text: string) => toast(text, true);
+    if (!/^\S+@\S+\.\S+$/.test(email.trim())) return say(t('That is not an email address.', 'メールアドレスの形式が正しくありません。', '邮箱地址格式不对。'));
+    if (password.length < 8) return say(t('Use a password of at least 8 characters.', 'パスワードは 8 文字以上にしてください。', '密码至少要 8 位。'));
+    setBusy(true);
+    try {
+      const res = await fetch(`${accounts.url}/auth/v1/signup?redirect_to=${encodeURIComponent(location.origin + location.pathname)}`, {
+        method: 'POST', headers: { apikey: accounts.key, 'content-type': 'application/json' },
+        body: JSON.stringify({ email: email.trim(), password, data: name.trim() ? { display_name: name.trim() } : {} }),
+      }).catch(() => null);
+      if (!res) return say(t('The account service cannot be reached.', 'アカウントサービスに接続できません。', '连不上账号服务。'));
+      const data = (await res.json().catch(() => ({}))) as { access_token?: string; identities?: unknown[]; error_code?: string; code?: number | string; msg?: string };
+      if (!res.ok) {
+        const why = String(data.error_code ?? data.code ?? '');
+        return say(why === 'user_already_exists' || why === 'email_exists' ? t('This email already has an account. Sign in instead.', 'このメールアドレスは登録済みです。ログインしてください。', '这个邮箱已经注册过了，请直接登录。')
+          : why === 'weak_password' ? t('This password is too easy to guess. Choose a longer one.', 'このパスワードは推測されやすいです。もっと長いものにしてください。', '这个密码太容易被猜到，请换一个更长的。')
+          : res.status === 429 || why === 'over_email_send_rate_limit' ? t('Too many tries. Please wait a few minutes.', '試行回数が多すぎます。数分待ってからお試しください。', '尝试次数太多，请过几分钟再试。')
+          : t('The account could not be made. Please try again.', 'アカウントを作成できませんでした。もう一度お試しください。', '账号没有创建成功，请再试一次。'));
+      }
+      // With a token the account is ready at once; without one a confirmation mail was sent.
+      if (data.access_token) {
+        try { await api('/auth/session', { token: data.access_token }); onDone(); } catch (e) { say(errorText(e, t)); }
+      } else setMode('sent');
+    } finally { setBusy(false); }
+  };
+
   const withProvider = (provider: string) => {
     if (!accounts) return;
     // The account system sends the browser back to this same page when it is done.
     location.href = `${accounts.url}/auth/v1/authorize?provider=${encodeURIComponent(provider)}&redirect_to=${encodeURIComponent(location.origin + location.pathname)}`;
   };
 
+  const up = mode === 'up';
+  const linkClass = 'cursor-pointer font-medium text-pri hover:underline';
   return (
-    <Modal title={t('Sign in', 'ログイン', '登录')} onClose={onClose} onSubmit={withPassword}
-      footer={accounts ? <><Button onClick={onClose}>{t('Cancel', 'キャンセル', '取消')}</Button><Button kind="primary" type="submit" disabled={busy}><LogIn size={17} />{t('Sign in', 'ログイン', '登录')}</Button></> : undefined}>
-      {accounts ? (
+    <Modal title={mode === 'sent' ? t('Check your mailbox', 'メールを確認してください', '请查收邮件') : up ? t('Create an account', 'アカウント作成', '注册账号') : t('Sign in', 'ログイン', '登录')}
+      onClose={onClose} onSubmit={mode === 'sent' ? onClose : up ? signUp : withPassword}
+      footer={!accounts ? undefined : mode === 'sent' ? <Button kind="primary" type="submit">{t('OK', 'OK', '好的')}</Button>
+        : <><Button onClick={onClose}>{t('Cancel', 'キャンセル', '取消')}</Button><Button kind="primary" type="submit" disabled={busy}>{up ? <UserPlus size={17} /> : <LogIn size={17} />}{up ? t('Create account', '登録する', '注册') : t('Sign in', 'ログイン', '登录')}</Button></>}>
+      {accounts && mode === 'sent' ? (
+        <p className="text-dim" data-signup-sent>{t(`We sent a mail to ${email.trim()}. Open the link in it to finish, then sign in here.`, `${email.trim()} にメールを送りました。メール内のリンクを開いて登録を完了し、ここでログインしてください。`, `我们给 ${email.trim()} 发了一封邮件。点开里面的链接完成注册，然后回到这里登录。`)}</p>
+      ) : accounts ? (
         <>
-          <p className="mb-4 text-dim">{t('Playing needs no account; liking, saving and rankings do.', '遊ぶだけならアカウントは不要です。いいね、保存、ランキングにはログインが必要です。', '只是玩游戏不需要账号；点赞、收藏和上排行榜需要登录。')}</p>
+          <p className="mb-4 text-dim">{up ? t('An account keeps your likes, saved games, scores and friends.', 'アカウントがあると、いいね、保存、スコア、フレンドが残ります。', '有了账号，点赞、收藏、成绩和好友都会保存下来。') : t('Playing needs no account; liking, saving and rankings do.', '遊ぶだけならアカウントは不要です。いいね、保存、ランキングにはログインが必要です。', '只是玩游戏不需要账号；点赞、收藏和上排行榜需要登录。')}</p>
+          {up && <Field label={t('Name shown to others (optional)', '表示名（任意）', '显示给别人的名字（可不填）')}><input value={name} onChange={(e) => setName(e.target.value)} maxLength={24} autoComplete="nickname" className={inputClass} /></Field>}
           <Field label={t('Email', 'メール', '邮箱')}><input value={email} onChange={(e) => setEmail(e.target.value)} type="email" autoComplete="username" autoFocus className={inputClass} /></Field>
-          <Field label={t('Password', 'パスワード', '密码')}><input value={password} onChange={(e) => setPassword(e.target.value)} type="password" autoComplete="current-password" className={inputClass} /></Field>
+          <Field label={t('Password', 'パスワード', '密码')} hint={up ? t('At least 8 characters.', '8 文字以上。', '至少 8 位。') : undefined}><input value={password} onChange={(e) => setPassword(e.target.value)} type="password" autoComplete={up ? 'new-password' : 'current-password'} className={inputClass} /></Field>
           <div className="mt-4 grid gap-2 sm:grid-cols-2">
             <Button onClick={() => withProvider('google')} disabled={busy}>{t('Continue with Google', 'Google で続ける', '用 Google 继续')}</Button>
             <Button onClick={() => withProvider('custom:line')} disabled={busy}>{t('Continue with LINE', 'LINE で続ける', '用 LINE 继续')}</Button>
           </div>
+          <p className="mt-4 text-center text-[14px] text-dim">
+            {up ? t('Already have an account?', 'アカウントをお持ちですか？', '已经有账号了？') : t('No account yet?', 'アカウントをお持ちでないですか？', '还没有账号？')}{' '}
+            <button type="button" className={linkClass} data-signup-switch onClick={() => setMode(up ? 'in' : 'up')}>{up ? t('Sign in', 'ログイン', '登录') : t('Create one', '新規登録', '注册一个')}</button>
+          </p>
         </>
       ) : <p className="text-dim">{t('Account sign-in is not set up on this server.', 'このサーバーではアカウントログインが設定されていません。', '这台服务器还没有配置账号登录。')}</p>}
       {site.devLogin && (
