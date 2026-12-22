@@ -45,6 +45,12 @@ export function errorText(e: unknown, t: T): string {
     case 'no_credit': return t('Your creation credit is used up.', '制作クレジットを使い切りました。', '创作额度已经用完。');
     case 'not_built': return t('The game has to be built before it can be reviewed.', '審査の前にゲームのビルドが必要です。', '游戏要先构建出来才能提交审核。');
     case 'bad_token': return t('The sign-in has expired. Please sign in again.', 'ログインの有効期限が切れました。もう一度ログインしてください。', '登录已过期，请重新登录。');
+    case 'bad_comment': return t('A comment has 1 to 500 characters.', 'コメントは 1〜500 文字です。', '评论长度为 1 到 500 个字。');
+    case 'slow_down': return t('Too many requests. Please wait a moment and try again.', '操作が多すぎます。少し待ってからもう一度お試しください。', '操作太频繁了，请稍等一会儿再试。');
+    case 'no_friend_code': return t('Nobody has this friend code. Check it and try again.', 'このフレンドコードは見つかりません。確認してもう一度お試しください。', '没有找到这个好友码，请核对后再试。');
+    case 'own_code': return t('This is your own code.', 'これはあなた自身のコードです。', '这是你自己的好友码。');
+    case 'friends_full': return t('Your friends list is full.', 'フレンドリストがいっぱいです。', '好友列表已满。');
+    case 'no_request': return t('This request is no longer there.', 'この申請はもうありません。', '这条申请已经不存在了。');
     case 'internal': return t('Something went wrong on our side. Please try again.', 'こちら側で問題が発生しました。もう一度お試しください。', '我们这边出了问题，请再试一次。');
     default: return e.message;
   }

@@ -337,15 +337,17 @@ export function StudioShell({ children }: { children: ReactNode }) {
 export function AdminShell({ children }: { children: ReactNode }) {
   const t = useT();
   const { me } = useSession();
-  const waiting = useApi<{ review: number }>(me?.role === 'admin' ? '/admin/overview' : null).data?.review;
+  const overview = useApi<{ review: number; comments: number }>(me?.role === 'admin' ? '/admin/overview' : null).data;
+  const waiting = overview?.review;
   const groups: MenuGroup[] = [
     { key: 'games', icon: LayoutGrid, label: t('Games', 'ゲーム', '游戏'), items: [
       { to: '/admin', label: t('Review queue', '審査待ち', '待审核'), count: waiting },
       { to: '/admin/games', label: t('All games', 'すべてのゲーム', '全部游戏') },
       { to: '/admin/featured', label: t('Featured', 'おすすめ', '推荐位') },
     ] },
-    { key: 'people', icon: Users, label: t('Creators', 'クリエイター', '创作者'), items: [
+    { key: 'people', icon: Users, label: t('People', 'ユーザー', '用户'), items: [
       { to: '/admin/creators', label: t('Creators and invites', 'クリエイターと招待', '创作者与邀请') },
+      { to: '/admin/comments', label: t('Comments', 'コメント', '评论'), count: overview?.comments },
     ] },
     { key: 'ops', icon: SlidersHorizontal, label: t('Service', '運用', '运营'), items: [
       { to: '/admin/settings', label: t('Models and prices', 'モデルと価格', '模型与价格') },

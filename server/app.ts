@@ -16,12 +16,25 @@ export interface Deps {
   /** Network address of the caller, for rate limits. Defaults to the header Cloudflare sets. */
   ip?: (req: Request) => string | null;
   now?: () => Date;
+  /**
+   * Reads a player's comment before anyone else sees it. Without it every comment waits for a staff member.
+   * `ok: false` hides the comment; throwing leaves it waiting.
+   */
+  reviewComment?: (c: { text: string; game: string }) => Promise<{ ok: boolean; note?: string }>;
 }
 
 export const INVITE_CREDIT_MICRO = 50_000_000;
 /** Countries where sign-up is closed. Playing stays open everywhere. */
 export const SIGNUP_BLOCKED = new Set(['CN']);
 const SESSION_DAYS = 30;
+const MAX_FRIENDS = 200;
+/** Ids of the accepted friends of one user. Takes that user's id three times. */
+const FRIEND_IDS = `select case when from_id = ? then to_id else from_id end from friends where (from_id = ? or to_id = ?) and accepted_at is not null`;
+/** Eight characters that are hard to mix up when read aloud or typed. */
+function friendCode(): string {
+  const letters = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  return [...crypto.getRandomValues(new Uint8Array(8))].map((b) => letters[b % letters.length]).join('');
+}
 
 /** What the company can change without a release. Values are stored as text; these are the defaults. */
 export const SETTINGS: Record<string, { kind: 'text' | 'number'; value: string; min?: number; max?: number }> = {
@@ -225,8 +238,15 @@ async function route(req: Request, deps: Deps): Promise<Response> {
   }
   if ((m = match('GET', /^\/api\/games\/([a-z0-9-]+)\/rank$/))) {
     const board = str(url.searchParams.get('board'), 32) || 'main';
-    const rows = await db.all(`select u.name, s.score, s.at from scores s join users u on u.id = s.user_id where s.game_id = ? and s.board = ? order by s.score desc, s.at asc limit 50`, m[1], board);
-    return json({ rank: rows });
+    // With friends=1: only the caller and the caller's friends.
+    if (url.searchParams.get('friends') === '1') {
+      const u = signedIn();
+      const rows = await db.all(`select u.name, s.score, s.at, s.user_id = ? as me from scores s join users u on u.id = s.user_id
+        where s.game_id = ? and s.board = ? and (s.user_id = ? or s.user_id in (${FRIEND_IDS})) order by s.score desc, s.at asc limit 50`, u.id, m[1], board, u.id, u.id, u.id, u.id);
+      return json({ rank: rows.map((r) => ({ ...r, me: !!r.me })) });
+    }
+    const rows = await db.all(`select u.name, s.score, s.at, s.user_id = ? as me from scores s join users u on u.id = s.user_id where s.game_id = ? and s.board = ? order by s.score desc, s.at asc limit 50`, user?.id ?? '', m[1], board);
+    return json({ rank: rows.map((r) => ({ ...r, me: !!r.me })) });
   }
   if ((m = match('POST', /^\/api\/games\/([a-z0-9-]+)\/play$/))) {
     const hit = await db.run(`update games set plays = plays + 1 where id = ? and status = 'listed'`, m[1]);
@@ -255,6 +275,88 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     const n = await db.get(`select count(*) as n from likes where game_id = ?`, m[1]);
     return json({ ok: true, likes: n!.n });
   }
+  // ───── comments ─────
+
+  if ((m = match('GET', /^\/api\/games\/([a-z0-9-]+)\/comments$/))) {
+    // Everyone sees what was reviewed; the writer also sees their own comments that wait or were turned down.
+    const rows = await db.all(`select c.id, u.name, c.body, c.status, c.at, c.user_id = ? as mine from comments c join users u on u.id = c.user_id
+      where c.game_id = ? and (c.status = 'shown' or c.user_id = ?) order by c.id desc limit 100`, user?.id ?? '', m[1], user?.id ?? '');
+    return json({ comments: rows.map((c) => ({ ...c, mine: !!c.mine })) });
+  }
+  if ((m = match('POST', /^\/api\/games\/([a-z0-9-]+)\/comments$/))) {
+    const u = signedIn();
+    await limit('comment', 6, 600);
+    const text = String((await body(req)).text ?? '').replace(/\s+/g, ' ').trim();
+    need(text.length >= 1 && [...text].length <= 500, 400, 'bad_comment', 'A comment has 1 to 500 characters.');
+    const g = await db.get(`select title from games where id = ? and status = 'listed'`, m[1]);
+    need(g, 404, 'no_game', 'This game does not exist.');
+    let status = 'pending';
+    let note: string | null = null;
+    if (deps.reviewComment) {
+      try {
+        const v = await deps.reviewComment({ text, game: String(g.title) });
+        status = v.ok ? 'shown' : 'hidden';
+        note = v.note?.slice(0, 300) ?? null;
+      } catch { /* the reviewer is down: the comment waits for a person */ }
+    }
+    await db.run(`insert into comments(game_id, user_id, body, status, note, reviewed_by, reviewed_at, at) values (?, ?, ?, ?, ?, ?, ?, ?)`,
+      m[1], u.id, text, status, note, status === 'pending' ? null : 'ai', status === 'pending' ? null : now, now);
+    return json({ ok: true, status });
+  }
+  if ((m = match('DELETE', /^\/api\/comments\/(\d+)$/))) {
+    const u = signedIn();
+    const hit = u.role === 'admin'
+      ? await db.run(`delete from comments where id = ?`, Number(m[1]))
+      : await db.run(`delete from comments where id = ? and user_id = ?`, Number(m[1]), u.id);
+    need(hit === 1, 404, 'no_comment', 'This comment does not exist.');
+    if (u.role === 'admin') await record('comment_deleted', m[1]);
+    return json({ ok: true });
+  }
+
+  // ───── friends ─────
+
+  if (is('GET', '/api/friends')) {
+    const u = signedIn();
+    let code = (await db.get(`select code from friend_codes where user_id = ?`, u.id))?.code;
+    for (let i = 0; !code && i < 5; i++) {
+      const fresh = friendCode();
+      // A code somebody already has is refused by the unique index: try another.
+      try { await db.run(`insert into friend_codes(user_id, code) values (?, ?)`, u.id, fresh); code = fresh; } catch { /* taken */ }
+    }
+    need(code, 500, 'internal', 'Something went wrong on our side.');
+    const friends = await db.all(`select u.id, u.name, f.accepted_at as since from friends f join users u on u.id = case when f.from_id = ? then f.to_id else f.from_id end
+      where (f.from_id = ? or f.to_id = ?) and f.accepted_at is not null and u.banned_at is null order by u.name`, u.id, u.id, u.id);
+    const incoming = await db.all(`select u.id, u.name, f.at from friends f join users u on u.id = f.from_id where f.to_id = ? and f.accepted_at is null and u.banned_at is null order by f.at desc`, u.id);
+    const outgoing = await db.all(`select u.id, u.name, f.at from friends f join users u on u.id = f.to_id where f.from_id = ? and f.accepted_at is null order by f.at desc`, u.id);
+    return json({ code, friends, incoming, outgoing });
+  }
+  if (is('POST', '/api/friends')) {
+    const u = signedIn();
+    await limit('friend', 20, 3600);
+    const code = String((await body(req)).code ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    const other = await db.get(`select u.id, u.name from friend_codes c join users u on u.id = c.user_id where c.code = ? and u.banned_at is null`, code);
+    need(other, 404, 'no_friend_code', 'Nobody has this friend code.');
+    need(other.id !== u.id, 400, 'own_code', 'This is your own code.');
+    const n = Number((await db.get(`select count(*) as n from friends where from_id = ? or to_id = ?`, u.id, u.id))!.n);
+    need(n < MAX_FRIENDS, 400, 'friends_full', 'Your friends list is full.');
+    // If the other one already asked, this is the yes.
+    const theirs = await db.run(`update friends set accepted_at = coalesce(accepted_at, ?) where from_id = ? and to_id = ?`, now, other.id, u.id);
+    if (theirs === 0) await db.run(`insert or ignore into friends(from_id, to_id, at) values (?, ?, ?)`, u.id, other.id, now);
+    return json({ ok: true, name: other.name, friends: theirs === 1 });
+  }
+  if ((m = match('POST', /^\/api\/friends\/([A-Za-z0-9_-]+)\/accept$/))) {
+    const u = signedIn();
+    const hit = await db.run(`update friends set accepted_at = ? where from_id = ? and to_id = ? and accepted_at is null`, now, m[1], u.id);
+    need(hit === 1, 404, 'no_request', 'This request is no longer there.');
+    return json({ ok: true });
+  }
+  // Takes back a request, turns one down, or ends a friendship: all the same row going away.
+  if ((m = match('DELETE', /^\/api\/friends\/([A-Za-z0-9_-]+)$/))) {
+    const u = signedIn();
+    await db.run(`delete from friends where (from_id = ? and to_id = ?) or (from_id = ? and to_id = ?)`, u.id, m[1], m[1], u.id);
+    return json({ ok: true });
+  }
+
   if (is('GET', '/api/favorites')) {
     const u = signedIn();
     const rows = await db.all(`select ${GAME_COLUMNS} from favorites f join games g on g.id = f.game_id join users u on u.id = g.owner_id where f.user_id = ? and g.status = 'listed' order by f.at desc`, u.id);
@@ -357,7 +459,24 @@ async function route(req: Request, deps: Deps): Promise<Response> {
       creators: await n(`select count(*) as n from users where role = 'creator'`),
       players: await n(`select count(*) as n from users where role = 'player'`),
       plays: await n(`select coalesce(sum(plays), 0) as n from games`),
+      comments: await n(`select count(*) as n from comments where status = 'pending'`),
     });
+  }
+  if (is('GET', '/api/admin/comments')) {
+    admin();
+    const status = url.searchParams.get('status');
+    const rows = await db.all(`select c.id, c.game_id, g.title as game, u.name, u.email, c.body, c.status, c.note, c.reviewed_by, c.at from comments c
+      join users u on u.id = c.user_id join games g on g.id = c.game_id where c.status = ? order by c.id ${status === 'pending' || !status ? 'asc' : 'desc'} limit 300`,
+      status === 'shown' || status === 'hidden' ? status : 'pending');
+    return json({ comments: rows });
+  }
+  if ((m = match('POST', /^\/api\/admin\/comments\/(\d+)\/review$/))) {
+    const a = admin();
+    const show = (await body(req)).show === true;
+    const hit = await db.run(`update comments set status = ?, reviewed_by = ?, reviewed_at = ? where id = ?`, show ? 'shown' : 'hidden', a.id, now, Number(m[1]));
+    need(hit === 1, 404, 'no_comment', 'This comment does not exist.');
+    await record(show ? 'comment_shown' : 'comment_hidden', m[1]);
+    return json({ ok: true });
   }
   if (is('GET', '/api/admin/games')) {
     admin();

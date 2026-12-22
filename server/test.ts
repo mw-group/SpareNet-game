@@ -263,3 +263,84 @@ test('log and usage: staff actions are kept, spending is summed', async () => {
   assert.equal(u.top[0].micro, 1540000);
   assert.equal((await call('GET', '/api/admin/usage', undefined, await login('player@dev.local'))).status, 403);
 });
+
+test('comments: wait for review, then show; the writer sees their own', async () => {
+  const { call, login } = await world();
+  const player = await login('player@dev.local');
+  const admin = await login('admin@dev.local');
+  assert.equal((await call('POST', '/api/games/meteor/comments', { text: 'hi' })).status, 401);
+  assert.equal((await call('POST', '/api/games/meteor/comments', { text: '   ' }, player)).body.error, 'bad_comment');
+  assert.equal((await call('POST', '/api/games/meteor/comments', { text: 'x'.repeat(501) }, player)).body.error, 'bad_comment');
+  assert.equal((await call('POST', '/api/games/no-such/comments', { text: 'hi' }, player)).status, 404);
+  assert.equal((await call('POST', '/api/games/meteor/comments', { text: '  Great   game ' }, player)).body.status, 'pending');
+  assert.deepEqual((await call('GET', '/api/games/meteor/comments')).body.comments, []);
+  const mine = (await call('GET', '/api/games/meteor/comments', undefined, player)).body.comments;
+  assert.equal(mine.length, 1); assert.equal(mine[0].body, 'Great game'); assert.equal(mine[0].status, 'pending'); assert.equal(mine[0].mine, true);
+  assert.equal((await call('GET', '/api/admin/comments', undefined, player)).status, 403);
+  assert.equal((await call('GET', '/api/admin/overview', undefined, admin)).body.comments, 1);
+  const queue = (await call('GET', '/api/admin/comments', undefined, admin)).body.comments;
+  assert.equal(queue.length, 1);
+  assert.equal((await call('POST', `/api/admin/comments/${queue[0].id}/review`, { show: true }, admin)).status, 200);
+  const all = (await call('GET', '/api/games/meteor/comments')).body.comments;
+  assert.equal(all.length, 1); assert.equal(all[0].mine, false); assert.equal(all[0].email, undefined);
+  // Turned down: gone for others, still there for the writer.
+  await call('POST', `/api/admin/comments/${queue[0].id}/review`, { show: false }, admin);
+  assert.equal((await call('GET', '/api/games/meteor/comments')).body.comments.length, 0);
+  assert.equal((await call('GET', '/api/games/meteor/comments', undefined, player)).body.comments[0].status, 'hidden');
+  // Only the writer or the company can delete.
+  const nova = await login('nova@dev.local');
+  assert.equal((await call('DELETE', `/api/comments/${queue[0].id}`, undefined, nova)).status, 404);
+  assert.equal((await call('DELETE', `/api/comments/${queue[0].id}`, undefined, player)).status, 200);
+});
+
+test('comments: an automatic reviewer decides at once, and a broken one leaves the comment waiting', async () => {
+  let broken = false;
+  const { call, login } = await world({ reviewComment: async ({ text }) => { if (broken) throw new Error('down'); return { ok: !text.includes('spam'), note: 'checked' }; } });
+  const player = await login('player@dev.local');
+  assert.equal((await call('POST', '/api/games/meteor/comments', { text: 'nice' }, player)).body.status, 'shown');
+  assert.equal((await call('POST', '/api/games/meteor/comments', { text: 'spam spam' }, player)).body.status, 'hidden');
+  broken = true;
+  assert.equal((await call('POST', '/api/games/meteor/comments', { text: 'later' }, player)).body.status, 'pending');
+  assert.deepEqual((await call('GET', '/api/games/meteor/comments')).body.comments.map((c: any) => c.body), ['nice']);
+});
+
+test('friends: code, request, accept, friends ranking, removing', async () => {
+  const { call, login } = await world();
+  const a = await login('player@dev.local');
+  const b = await login('nova@dev.local');
+  const c = await login('admin@dev.local');
+  assert.equal((await call('GET', '/api/friends')).status, 401);
+  const codeA = (await call('GET', '/api/friends', undefined, a)).body.code;
+  assert.match(codeA, /^[A-Z2-9]{8}$/);
+  assert.equal((await call('GET', '/api/friends', undefined, a)).body.code, codeA);
+  assert.equal((await call('POST', '/api/friends', { code: codeA }, a)).body.error, 'own_code');
+  assert.equal((await call('POST', '/api/friends', { code: 'ZZZZZZZZ' }, a)).body.error, 'no_friend_code');
+  // b asks a (typed in lower case with a dash).
+  const asked = await call('POST', '/api/friends', { code: codeA.slice(0, 4).toLowerCase() + '-' + codeA.slice(4) }, b);
+  assert.equal(asked.body.friends, false);
+  await call('POST', '/api/friends', { code: codeA }, b);
+  const inA = (await call('GET', '/api/friends', undefined, a)).body;
+  assert.equal(inA.incoming.length, 1); assert.equal(inA.friends.length, 0);
+  assert.equal((await call('GET', '/api/friends', undefined, b)).body.outgoing.length, 1);
+  // Scores: a 10, b 30, c 20. Before the yes, a's friends ranking holds a alone.
+  await call('POST', '/api/games/meteor/score', { score: 10 }, a);
+  await call('POST', '/api/games/meteor/score', { score: 30 }, b);
+  await call('POST', '/api/games/meteor/score', { score: 20 }, c);
+  assert.equal((await call('GET', '/api/games/meteor/rank?friends=1')).status, 401);
+  assert.deepEqual((await call('GET', '/api/games/meteor/rank?friends=1', undefined, a)).body.rank.map((r: any) => r.score), [10]);
+  assert.equal((await call('POST', `/api/friends/${inA.incoming[0].id}/accept`, {}, a)).status, 200);
+  assert.equal((await call('POST', `/api/friends/${inA.incoming[0].id}/accept`, {}, a)).status, 404);
+  const fr = (await call('GET', '/api/games/meteor/rank?friends=1', undefined, a)).body.rank;
+  assert.deepEqual(fr.map((r: any) => [r.score, r.me]), [[30, false], [10, true]]);
+  assert.deepEqual((await call('GET', '/api/games/meteor/rank?friends=1', undefined, b)).body.rank.map((r: any) => r.score), [30, 10]);
+  assert.deepEqual((await call('GET', '/api/games/meteor/rank', undefined, a)).body.rank.map((r: any) => [r.score, r.me]), [[30, false], [20, false], [10, true]]);
+  // Asking someone who already asked me makes us friends at once.
+  const codeC = (await call('GET', '/api/friends', undefined, c)).body.code;
+  await call('POST', '/api/friends', { code: codeC }, a);
+  assert.equal((await call('POST', '/api/friends', { code: codeA }, c)).body.friends, true);
+  assert.equal((await call('GET', '/api/friends', undefined, a)).body.friends.length, 2);
+  // Either side can end it.
+  await call('DELETE', `/api/friends/${inA.incoming[0].id}`, undefined, a);
+  assert.equal((await call('GET', '/api/friends', undefined, b)).body.friends.length, 0);
+  assert.deepEqual((await call('GET', '/api/games/meteor/rank?friends=1', undefined, a)).body.rank.map((r: any) => r.score), [20, 10]);
+});

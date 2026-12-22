@@ -109,6 +109,37 @@ create table if not exists scores (
 );
 create index if not exists scores_rank on scores(game_id, board, score desc);
 
+-- What players say about a game. Other people see a comment only after it has been reviewed ('shown').
+create table if not exists comments (
+  id          integer primary key autoincrement,
+  game_id     text not null references games(id),
+  user_id     text not null references users(id),
+  body        text not null,
+  status      text not null default 'pending' check (status in ('pending', 'shown', 'hidden')),
+  note        text,
+  -- 'ai' or the id of the staff member who decided.
+  reviewed_by text,
+  reviewed_at text,
+  at          text not null
+);
+create index if not exists comments_game on comments(game_id, status, id desc);
+create index if not exists comments_status on comments(status, id);
+
+-- Friends. One row per pair, from the one who asked to the one who was asked; a request until accepted_at is set.
+create table if not exists friends (
+  from_id     text not null references users(id),
+  to_id       text not null references users(id),
+  at          text not null,
+  accepted_at text,
+  primary key (from_id, to_id)
+);
+create index if not exists friends_to on friends(to_id);
+-- The code a player hands to a friend. Made the first time the player opens the friends page.
+create table if not exists friend_codes (
+  user_id text primary key references users(id),
+  code    text not null unique
+);
+
 -- Creation credit. The balance is the sum of delta_micro. Rows are never changed or deleted.
 create table if not exists credit_ledger (
   id          integer primary key autoincrement,

@@ -10,6 +10,7 @@ import { api, errorText, useApi, type ApiError } from '../api';
 import { CATEGORIES, categoryName, type Category, type Game } from '../data';
 import { compact, useT } from '../i18n';
 import { Link, navigate } from '../router';
+import { Comments, RankCard } from './social';
 import { Button, Card, Cover, Empty, IconButton, Modal, Pill, Select, cx, toast } from '../ui';
 
 function GameCard({ game, rank }: { game: Game; rank?: number }) {
@@ -735,7 +736,8 @@ export function GamePage({ id }: { id: string }) {
   const t = useT();
   const { me, signIn } = useSession();
   const page = useApi<{ game: Game }>('/games/' + encodeURIComponent(id));
-  const rank = useApi<{ rank: { name: string; score: number }[] }>(`/games/${encodeURIComponent(id)}/rank`);
+  // Counts the scores the game sent, so that the leaderboard reads again.
+  const [scored, setScored] = useState(0);
   const others = useApi<GameList>('/games?sort=popular&limit=24');
   // What the buttons show changes at once; the answer from the server then confirms or corrects it.
   const [mine, setMine] = useState<{ liked: boolean; favorite: boolean; likes: number } | null>(null);
@@ -763,7 +765,7 @@ export function GamePage({ id }: { id: string }) {
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
       <div className="min-w-0">
         {!listed && <div className="mb-3 rounded-2xl border border-warn/40 bg-warn/10 px-4 py-3 text-[14px] text-warn">{t('Only you and the company can see this page: the game is not listed.', 'このページはあなたと運営だけが見られます。ゲームはまだ公開されていません。', '这个页面只有你和公司能看到：游戏还没有上架。')}</div>}
-        <Player game={game} onScore={rank.reload} />
+        <Player game={game} onScore={() => setScored((n) => n + 1)} />
         <div className="mt-3 hidden sm:block"><AdSlot place="game-below" size="728x90" /></div>
         <div className="mt-3 sm:hidden"><AdSlot place="game-below" size="320x50" /></div>
         <div className="mt-4 flex flex-wrap items-start justify-between gap-3">
@@ -784,22 +786,10 @@ export function GamePage({ id }: { id: string }) {
           </div>
         </div>
         <p className="mt-4 text-dim">{game.blurb}</p>
+        <Comments gameId={game.id} open={listed} />
       </div>
       <aside className="min-w-0 space-y-6">
-        <Card>
-          <div className="flex items-center gap-2 border-b border-line px-4 py-3 font-semibold"><Trophy size={18} className="text-pri" />{t('Leaderboard', 'リーダーボード', '排行榜')}</div>
-          {rank.data?.rank.length ? (
-            <ol className="p-2">
-              {rank.data.rank.slice(0, 10).map((x, i) => (
-                <li key={x.name + i} className="flex items-center gap-3 rounded-xl px-2 py-1.5">
-                  <span className={cx('num w-5 text-center font-semibold', i < 3 ? 'text-pri' : 'text-mute')}>{i + 1}</span>
-                  <span className="flex-1 truncate">{x.name}</span>
-                  <span className="num text-dim">{x.score.toLocaleString()}</span>
-                </li>
-              ))}
-            </ol>
-          ) : <div className="px-4 py-6 text-center text-[14px] text-dim">{rank.data ? t('No scores yet. Be the first.', 'まだスコアがありません。最初の一人になりましょう。', '还没有人上榜，来当第一个。') : t('Loading…', '読み込み中…', '加载中…')}</div>}
-        </Card>
+        <RankCard gameId={game.id} turn={scored} />
         <AdSlot place="game-aside" size="300x250" />
         {!!more.length && (
           <div>

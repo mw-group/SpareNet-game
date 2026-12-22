@@ -2,7 +2,7 @@
 // goes straight from the browser to the account system, and this site's server only ever sees the
 // short-lived token it gets back.
 
-import { LogIn, LogOut, Heart, ShieldCheck, Sparkles } from 'lucide-react';
+import { LogIn, LogOut, Heart, ShieldCheck, Sparkles, Users } from 'lucide-react';
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { api, errorText, refreshAll } from './api';
 import { useT } from './i18n';
@@ -153,6 +153,7 @@ export function AccountMenu() {
         <div role="menu" className="absolute right-0 top-full z-40 mt-1 w-60 rounded-xl border border-line bg-panel p-1 shadow-[0_16px_48px_rgba(0,0,0,.45)]">
           <div className="border-b border-line px-3 py-2"><div className="truncate font-medium">{me.name}</div><div className="truncate text-[13px] text-dim">{me.email}</div></div>
           <button type="button" role="menuitem" className={cx(item, 'mt-1')} onClick={() => go('/favorites')}><Heart size={17} />{t('Saved games', '保存したゲーム', '我的收藏')}</button>
+          <button type="button" role="menuitem" className={item} onClick={() => go('/friends')}><Users size={17} />{t('Friends', 'フレンド', '好友')}</button>
           <button type="button" role="menuitem" className={item} onClick={() => go('/studio')}><Sparkles size={17} />{t('Studio', 'スタジオ', '创作台')}</button>
           {me.role === 'admin' && <button type="button" role="menuitem" className={item} onClick={() => go('/admin')}><ShieldCheck size={17} />{t('Company console', '管理コンソール', '公司管理台')}</button>}
           <button type="button" role="menuitem" className={item} onClick={() => { setOpen(false); signOut(); }}><LogOut size={17} />{t('Sign out', 'ログアウト', '退出登录')}</button>

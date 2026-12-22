@@ -6,6 +6,7 @@ import { LangProvider, useT } from './i18n';
 import { AdminShell, PlayerShell, StudioShell } from './layouts';
 import { AllGamesPage, CreatorsPage, FeaturedPage, ReviewPage } from './pages/admin';
 import { LogPage, SettingsPage, UsagePage } from './pages/admin-ops';
+import { CommentsAdminPage, FriendsPage } from './pages/social';
 import { BrowsePage, FavoritesPage, GamePage, HomePage, RankPage } from './pages/player';
 import { AssetsPage, CreatePage, EarningsPage, MyGamesPage } from './pages/studio';
 import { Link, Router, match, useLocationKey, usePath } from './router';
@@ -27,11 +28,11 @@ function Routes() {
     return <StudioShell>{page}</StudioShell>;
   }
   if (path.startsWith('/admin')) {
-    const page = path === '/admin' ? <ReviewPage /> : path === '/admin/games' ? <AllGamesPage /> : path === '/admin/featured' ? <FeaturedPage /> : path === '/admin/creators' ? <CreatorsPage /> : path === '/admin/settings' ? <SettingsPage /> : path === '/admin/usage' ? <UsagePage /> : path === '/admin/log' ? <LogPage /> : <NotFound />;
+    const page = path === '/admin' ? <ReviewPage /> : path === '/admin/games' ? <AllGamesPage /> : path === '/admin/featured' ? <FeaturedPage /> : path === '/admin/creators' ? <CreatorsPage /> : path === '/admin/comments' ? <CommentsAdminPage /> : path === '/admin/settings' ? <SettingsPage /> : path === '/admin/usage' ? <UsagePage /> : path === '/admin/log' ? <LogPage /> : <NotFound />;
     return <AdminShell>{page}</AdminShell>;
   }
   const game = match('/g/:id', path);
-  const page = path === '/' ? <HomePage /> : path === '/browse' ? <BrowsePage key={key} /> : path === '/rank' ? <RankPage /> : path === '/favorites' ? <FavoritesPage /> : game ? <GamePage id={game.id} /> : <NotFound />;
+  const page = path === '/' ? <HomePage /> : path === '/browse' ? <BrowsePage key={key} /> : path === '/rank' ? <RankPage /> : path === '/favorites' ? <FavoritesPage /> : path === '/friends' ? <FriendsPage /> : game ? <GamePage id={game.id} /> : <NotFound />;
   return <PlayerShell>{page}</PlayerShell>;
 }
 
