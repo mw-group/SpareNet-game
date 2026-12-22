@@ -13,6 +13,8 @@ export default defineGame({
     },
     sounds: { beep: 'sfx/beep.wav' },
     data: { levels: 'levels.json' },
+    // Liberation Mono (SIL Open Font License 1.1): every letter is exactly 0.6 of the size wide, which the check measures.
+    fonts: { mono: 'font/mono.ttf' },
   },
   actions: {
     move: { kind: 'stick', label: 'Move' },
@@ -22,6 +24,10 @@ export default defineGame({
   scenes: {
     play: {
       enter(ctx: Ctx) {
+        // The same words in a listed font and in the device's font; the check compares their widths.
+        ctx.world.spawn({ x: 0, y: -150, text: { text: 'MMMMiiii', size: 40, font: 'mono' }, tags: ['font-mono'] });
+        ctx.world.spawn({ x: 0, y: -200, text: { text: 'MMMMiiii', size: 40 }, tags: ['font-plain'] });
+        ctx.world.spawn({ x: 0, y: -250, text: { text: 'MMMMiiii', size: 40, font: 'missing' }, tags: ['font-missing'] });
         const hero = ctx.world.spawn({ x: -240, y: 110, image: 'hero', hit: true });
         const walker = ctx.world.spawn({ x: -150, y: 110, sheet: { name: 'walk', anim: 'go' } });
         ctx.world.spawn({ x: -60, y: 110, image: 'missing' });

@@ -39,7 +39,7 @@ export interface AssetList {
   sheets?: Record<string, SheetDef>;               // sprite sheets for frame animation
   sounds?: Record<string, string>;                 // short sound effects
   music?: Record<string, string>;                  // background music
-  fonts?: Record<string, string>;
+  fonts?: Record<string, string>;                  // .ttf files; a text uses one through TextDef.font
   data?: Record<string, string>;                   // JSON data (levels etc.)
 }
 
@@ -157,6 +157,7 @@ export interface TextDef {
   text: string;
   size: number;
   color?: Color;
+  /** Name of an entry in assets.fonts. Without it the device's own font is used. */
   font?: string;
   align?: 'left' | 'center' | 'right';
 }

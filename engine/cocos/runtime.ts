@@ -3,7 +3,7 @@
 
 import {
   AudioClip, AudioSource, Color, Component, Graphics, HorizontalTextAlignment, Input, JsonAsset, KeyCode, Label, Node,
-  Rect as CcRect, ResolutionPolicy, Size, Sprite, SpriteFrame, UIOpacity, UITransform, input, resources, sys, view,
+  Rect as CcRect, ResolutionPolicy, Size, Sprite, SpriteFrame, TTFFont, UIOpacity, UITransform, input, resources, sys, view,
   type EventKeyboard, type EventTouch,
 } from 'cc';
 import type {
@@ -258,7 +258,14 @@ export class ActorImpl implements Actor {
   }
 }
 
+/** Fonts the game listed in assets.fonts, by name. Filled while the game loads. */
+const fonts: Record<string, TTFFont> = {};
+
 export function applyText(label: Label, t: TextDef): void {
+  // A font name the game did not list (or whose file failed to load) falls back to the device's own font.
+  const font = t.font ? fonts[t.font] : undefined;
+  label.useSystemFont = !font;
+  if (font) label.font = font;
   label.string = t.text;
   label.fontSize = t.size;
   label.lineHeight = Math.round(t.size * 1.2);
@@ -386,6 +393,12 @@ export class Runtime {
         });
       });
     }
+    for (const [name, file] of Object.entries(a.fonts ?? {})) jobs.push((next) => {
+      resources.load(bare(file), TTFFont, (err, font) => {
+        if (err) failed('font', name, file); else fonts[name] = font;
+        next();
+      });
+    });
     for (const [name, file] of Object.entries(a.data ?? {})) jobs.push((next) => {
       resources.load(bare(file), JsonAsset, (err, asset) => {
         if (err) failed('data', name, file); else this.json[name] = asset.json;
