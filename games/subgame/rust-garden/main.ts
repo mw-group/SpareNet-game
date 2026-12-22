@@ -127,15 +127,15 @@ const STAGES: Stage[] = [
     par: 130,
     segments: [
       [16, 3, '@3 p1 h7,4,0 q9 r12 r14'],
-      [8, 4, 'd5,4 p6 h3,4,1'],
-      [13, 3, 'c5,4,1 h5,5.6,2 p1 r9 r11 q7'],
-      [3, 0, ''],
+      [8, 4, 'd6,3 p6 h4,4,1'],
+      [13, 3, 'c5,4,1 h5,5.6,2 p1 r8 q7'],
+      [2, 0, ''],
       [15, 3, '=3,2.2,4 t9 p13 w12'],
       [5, 0, '=1,1,3 d3,4.5'],
       [12, 4, 'w6 t9 q2 p4 h2,4,3'],
       [10, 3, 'C3 p6 q8'],
       [18, 3, 'W2,0,0,6 =5,2.2,4 =10,4.2,4 t12,4.2 p1 p15'],
-      [7, 0, 'x3,0.6,1.6'],
+      [6, 0, 'x2.5,0.8,1.4'],
       [13, 5, 'w5 t9 c6,3.8,2 w11 p2'],
       [11, 3, 'r3 r5 r7 q9 d8,4.4'],
       [4, 0, '=1,1,2'],
@@ -151,12 +151,12 @@ const STAGES: Stage[] = [
       [10, 3, 'j3,0,0 j6,0,0.8 h4,4.4,5 t9'],
       [6, 0, '=0.5,1,2 =3.5,2.4,2 d3,5'],
       [12, 5, 'w5 w9 v3 d7,4.2'],
-      [9, 8, '=-5,-0.9,3 t6 v2 c4,3.6,2'],
+      [9, 7, '=-5,-0.6,3 t6 v2 c4,3.6,2'],
       [8, 0, 'x2,0,1.5 x6,-1.6,1.5 d4,3.4'],
       [12, 5, 'C2 v4 j7,0,0 j9,0,0.6 r11'],
-      [18, 3, 'W2,0,2,4 =3,2.2,4 =8,4.2,4 =13,2.2,3 t9,4.2 v1 v16 h4,4.6,4'],
+      [18, 3, 'W2,0,2,3 =3,2.2,4 =8,4.2,4 =13,2.2,3 t9,4.2 v1 v16 h4,4.6,4'],
       [6, 0, 'y1.5,1,1.6 y4.5,2.6,1.6'],
-      [12, 7, 'w4 w7 t10 v2 c6,3.6,3'],
+      [12, 7, 'w5 t10 v2 c6,3.6,3'],
       [7, 4, 'j2,0,0 j5,0,0.9 r4'],
       [16, 3, 'W2,0,1,4 =4,2.2,4 =10,2.2,4 d8,4.4 v7'],
       [5, 0, 'x2,0.8,1.2 d2,4.8'],
@@ -843,6 +843,15 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   };
 
   /** One builder per thing kind; `behind` marks things the player already passed before a continue. */
+  /** Hints stand still on the screen, so they can always be read whole; only the nearest one shows. */
+  const signs: { x: number; parts: Actor[]; k: number }[] = [];
+  const showSigns = (dt: number): void => {
+    const near = signs.reduce<(typeof signs)[number] | null>((best, s) => (Math.abs(s.x - body.x) < 270 && (!best || Math.abs(s.x - body.x) < Math.abs(best.x - body.x)) ? s : best), null);
+    for (const s of signs) {
+      s.k = clamp(s.k + (s === near ? dt : -dt) * 4, 0, 1);
+      for (const a of s.parts) { a.visible = s.k > 0; a.alpha = s.k; a.x = ctx.camera.x; a.y = ctx.camera.y + 172 + (1 - s.k) * 14; }
+    }
+  };
   const build: Record<string, (x: number, y: number, k: Thing, behind: boolean) => void> = {
     r: (x, y, _k, behind) => { if (!behind) addFoe('roller', x, y); },
     w: (x, y, _k, behind) => { if (!behind) addFoe('walker', x, y); },
@@ -878,10 +887,9 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       flags.push({ x, y, on, off, lit });
     },
     B: (x, y) => { arena = x - T / 2; arenaY = y; },
-    h: (x, y, k) => {
+    h: (x, _y, k) => {
       const text = HINTS[k.extra][lang], w = text.length * (lang === 'en' ? 10 : 20) + 44;
-      still(x, y, 1.5, rect(w, 44, PAL.panel, 14));
-      keep(label(ctx, x, y, text, 19, PAL.text, 1.6), x, w / 2);
+      signs.push({ x, k: 0, parts: [put(ctx, 0, 0, 38, rect(w, 44, PAL.panel, 14)), label(ctx, 0, 0, text, 19, PAL.text, 38.1)] });
     },
     p: (x, y) => {
       if (drawn('plant', x, y, -5)) return;
@@ -1590,6 +1598,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       touchThings(dt);
       sparks.step(dt);
       moveCamera(dt);
+      showSigns(dt);
       sky(dt);
       if (mode === 'dead' || mode === 'won') {
         modeTime += dt;
