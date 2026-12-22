@@ -54,7 +54,56 @@ export type Paint =
   /** See-through where the colour has an alpha below ff ('#rrggbbaa'). */
   | 'clear'
   /** Adds light to what is behind it: beams, sparks, halos. */
-  | 'glow';
+  | 'glow'
+  /** Solid, with the see-through parts of its picture cut out sharply: cards, fences, leaves. Unlike 'clear' it hides what is behind it correctly. */
+  | 'cut';
+
+/** A lamp that is part of a model: its light is worked out once, at the corners, when the model is built. */
+export interface Lamp {
+  /** Where it hangs, in the model's own space (the same as the parts' `at`). */
+  at: [number, number, number];
+  color: Color;
+  /** How far the light reaches, in units. */
+  radius: number;
+  /** Strength next to the lamp. Default 1. */
+  power?: number;
+}
+
+/** How a model looks, beyond its parts. */
+export interface ModelLook {
+  paint?: Paint;
+  /**
+   * A picture (a name in assets.images) laid over every face and repeated. It is multiplied by the part's colour
+   * and its light, so a white part shows the picture as it is. Flat faces carry it without stretching; faces that
+   * touch continue each other's pattern. Use one model per picture.
+   */
+  image?: string;
+  /** Size in units of one repeat of the picture: one number, or [across, up]. Default 1. */
+  tile?: number | [number, number];
+  lamps?: Lamp[];
+  /**
+   * Cut large faces into pieces no longer than this many units. Lamp light and haze are worked out at the
+   * corners only, so a long wall needs corners where the light falls: 1 to 2 is usual with lamps.
+   */
+  cut?: number;
+}
+
+/** A flat picture standing in the stage: a character, a plant, a sign, a puff of smoke. */
+export interface CardDef {
+  /** A name in assets.images, or in assets.sheets together with `frame`. */
+  image: string;
+  /** Which frame of the sheet, counted from 0. Make one card per frame and switch with thing.model(name). */
+  frame?: number;
+  /** Height in units. The width follows from the picture unless given. */
+  height: number;
+  width?: number;
+  /** Where the thing's position is on the card: at its foot (default, for things that stand) or in its middle. */
+  origin?: 'foot' | 'middle';
+  /** 'cut' (default): sharp outline, hides and is hidden correctly. 'clear': soft see-through. 'glow': adds light. */
+  paint?: 'cut' | 'clear' | 'glow';
+  /** Multiplies the picture. Default white. */
+  color?: Color;
+}
 
 /** The look of the surroundings. It can change while the game runs. */
 export interface Mood {
@@ -76,7 +125,9 @@ export interface Stage3D {
   /** Change the surroundings, at once or fading over some seconds. Haze can fade but not be added or taken away. */
   mood(next: Mood, seconds?: number): void;
   /** Build a model and give it a name. A name that already exists in this scene is left as it is. */
-  model(name: string, parts: Part[], paint?: Paint): void;
+  model(name: string, parts: Part[], look?: Paint | ModelLook): void;
+  /** Make a flat picture a model. Place it with add(name, { face: 'upright' }) to have it turn towards the viewer. */
+  card(name: string, def: CardDef): void;
   /** Place a model. Without a name the thing is an empty joint that carries others. */
   add(model: string | null, def?: ThingDef): Thing;
   /** Where a point of the stage appears on the screen, in the core's coordinates; null when it is behind the viewer. */
@@ -101,6 +152,16 @@ export interface ThingDef {
   /** Moves, turns and hides together with this thing; its own position is then relative to it. */
   parent?: Thing;
   visible?: boolean;
+  /**
+   * Keeps turning towards the viewer: 'upright' only round its own upright axis (characters, trees), 'viewer'
+   * fully (sparks, halos). Its own rx, ry and rz are then not used.
+   */
+  face?: 'upright' | 'viewer';
+  /**
+   * Hangs on the viewer, like a weapon in the hand: x is to the right of the view, y up, z ahead of the eye.
+   * It is drawn over everything else of the stage, so it never sinks into a wall however close the viewer stands.
+   */
+  held?: boolean;
 }
 export interface Thing {
   x: number; y: number; z: number;

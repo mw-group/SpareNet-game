@@ -8,15 +8,17 @@
 // Games use z forward; Cocos looks along -z. Mirroring z flips the sign of turns around x and y.
 
 import {
-  Camera as CcCamera, Color, FogInfo, Material, Mesh, MeshRenderer, Node, Quat, Rect, Vec3, director, gfx, utils, view,
+  Camera as CcCamera, Color, FogInfo, ImageAsset, Material, Mesh, MeshRenderer, Node, Quat, Rect, SpriteFrame, Texture2D, Vec3, director, gfx, utils, view,
 } from 'cc';
 import type { Color as HexColor, Vec2 } from '../api/core';
-import type { Mood, Paint, Part, Stage3D, Stage3DOptions, Thing, ThingDef, Vec3 as V3, View3D } from '../api/stage3d';
+import type { CardDef, Lamp, ModelLook, Mood, Paint, Part, Stage3D, Stage3DOptions, Thing, ThingDef, Vec3 as V3, View3D } from '../api/stage3d';
 import { parseColor, registerModule, type Runtime } from './runtime';
 
 /** A render layer of its own, so the 2D camera does not draw the stage a second time. */
 const LAYER = 1 << 10;
-const TECHNIQUE: Record<Paint, number> = { solid: 0, shine: 0, clear: 1, glow: 2 };
+/** Things held by the viewer are drawn by a camera of their own, after the rest and with a fresh depth. */
+const HELD = 1 << 11;
+const TECHNIQUE: Record<Paint, number> = { solid: 0, shine: 0, clear: 1, glow: 2, cut: 0 };
 const RAD = Math.PI / 180;
 
 type P3 = [number, number, number];
@@ -46,10 +48,37 @@ class MeshMaker {
   readonly positions: number[] = [];
   readonly colors: number[] = [];
   readonly indices: number[] = [];
+  readonly uvs: number[] = [];
   private place: (p: P3) => P3 = (p) => p;
   private bright = false;
+  private lamps: { at: P3; color: Rgba; radius: number; power: number }[];
+  private tile: [number, number];
 
-  constructor(private sunDir: P3, private sun: number, private ambient: number) {}
+  constructor(private sunDir: P3, private sun: number, private ambient: number, lamps: Lamp[] = [], private cut = 0, tile: number | [number, number] = 1) {
+    this.lamps = lamps.map((l) => ({ at: l.at, color: rgba(l.color), radius: l.radius, power: l.power ?? 1 }));
+    this.tile = typeof tile === 'number' ? [tile, tile] : tile;
+  }
+
+  /** One corner: its lit colour and its place on the picture. `p` is already placed, `m` is the way the surface looks there. */
+  private corner(p: P3, m: P3, c: Rgba, flat: P3): void {
+    // Faces that look up get a little sky light, faces that look down lose some.
+    const k = this.bright ? 1 : Math.min(1.25, this.ambient * (1 + 0.18 * m[1]) + this.sun * Math.max(0, -dot(m, this.sunDir)));
+    let r = c[0] * k, g = c[1] * k, b = c[2] * k;
+    if (!this.bright) for (const l of this.lamps) {
+      const to = sub(l.at, p), d = Math.hypot(to[0], to[1], to[2]);
+      if (d >= l.radius) continue;
+      const fall = (1 - d / l.radius) ** 2;
+      // A surface turned away still gets a little, as light bounces in a room.
+      const a = l.power * fall * (0.25 + 0.75 * Math.max(0, d > 1e-6 ? dot(m, to) / d : 1));
+      r += c[0] * l.color[0] * a; g += c[1] * l.color[1] * a; b += c[2] * l.color[2] * a;
+    }
+    this.positions.push(p[0], p[1], -p[2]);
+    this.colors.push(Math.min(1, r), Math.min(1, g), Math.min(1, b), c[3]);
+    // The picture lies flat on the face: floors and ceilings from above, walls from the side they face.
+    const ax = Math.abs(flat[0]), ay = Math.abs(flat[1]), az = Math.abs(flat[2]);
+    const [u, v] = ay >= ax && ay >= az ? [p[0], p[2]] : ax >= az ? [p[2], p[1]] : [p[0], p[1]];
+    this.uvs.push(u / this.tile[0], -v / this.tile[1]);
+  }
 
   add(part: Part): void {
     const t = turner(part.turn), at = part.at ?? [0, 0, 0];
@@ -75,15 +104,32 @@ class MeshMaker {
     const o = this.turnOnly(out);
     const same = dot(n, o) >= 0;
     if (!same) n = [-n[0], -n[1], -n[2]];
+    const colorOf = (i: number): Rgba => (Array.isArray(colors[0]) ? (colors as Rgba[])[i] : colors) as Rgba;
+    const normalOf = (i: number): P3 => (normals ? this.turnOnly(normals[i]) : n);
+    if (this.cut > 0) {
+      // Large faces are cut into small triangles, so that light worked out at corners can change along them.
+      type V = { p: P3; m: P3; c: Rgba };
+      const mid = (a: V, b: V): V => ({ p: [(a.p[0] + b.p[0]) / 2, (a.p[1] + b.p[1]) / 2, (a.p[2] + b.p[2]) / 2], m: normals ? unit([a.m[0] + b.m[0], a.m[1] + b.m[1], a.m[2] + b.m[2]]) : a.m, c: mix(a.c, b.c, 0.5) });
+      const far = (a: V, b: V): number => Math.hypot(a.p[0] - b.p[0], a.p[1] - b.p[1], a.p[2] - b.p[2]);
+      const emit = (a: V, b: V, c: V, depth: number): void => {
+        const ab = far(a, b), bc = far(b, c), ca = far(c, a), longest = Math.max(ab, bc, ca);
+        if (longest <= this.cut || depth >= 7) {
+          const base = this.positions.length / 3;
+          for (const v of [a, b, c]) this.corner(v.p, v.m, v.c, n);
+          this.indices.push(base, same ? base + 2 : base + 1, same ? base + 1 : base + 2);
+          return;
+        }
+        // Halve the longest side; the order of the corners stays the same.
+        if (longest === ab) { const m = mid(a, b); emit(a, m, c, depth + 1); emit(m, b, c, depth + 1); }
+        else if (longest === bc) { const m = mid(b, c); emit(a, b, m, depth + 1); emit(a, m, c, depth + 1); }
+        else { const m = mid(c, a); emit(a, b, m, depth + 1); emit(m, b, c, depth + 1); }
+      };
+      const vs = pts.map((p, i): V => ({ p, m: normalOf(i), c: colorOf(i) }));
+      for (let i = 1; i + 1 < vs.length; i++) emit(vs[0], vs[i], vs[i + 1], 0);
+      return;
+    }
     const base = this.positions.length / 3;
-    pts.forEach((p, i) => {
-      const c = (Array.isArray(colors[0]) ? (colors as Rgba[])[i] : colors) as Rgba;
-      const m = normals ? this.turnOnly(normals[i]) : n;
-      // Faces that look up get a little sky light, faces that look down lose some.
-      const k = this.bright ? 1 : Math.min(1.25, this.ambient * (1 + 0.18 * m[1]) + this.sun * Math.max(0, -dot(m, this.sunDir)));
-      this.positions.push(p[0], p[1], -p[2]);
-      this.colors.push(Math.min(1, c[0] * k), Math.min(1, c[1] * k), Math.min(1, c[2] * k), c[3]);
-    });
+    pts.forEach((p, i) => this.corner(p, normalOf(i), colorOf(i), n));
     // Mirroring z reverses the winding.
     for (let i = 1; i + 1 < pts.length; i++) this.indices.push(base, same ? base + i + 1 : base + i, same ? base + i : base + i + 1);
   }
@@ -165,8 +211,24 @@ class MeshMaker {
   }
 
   build(): Mesh {
-    return utils.MeshUtils.createMesh({ positions: this.positions, colors: this.colors, indices: this.indices, primitiveMode: gfx.PrimitiveMode.TRIANGLE_LIST });
+    return utils.MeshUtils.createMesh({ positions: this.positions, colors: this.colors, uvs: this.uvs, indices: this.indices, primitiveMode: gfx.PrimitiveMode.TRIANGLE_LIST });
   }
+}
+
+/** A picture that can repeat: the build draws with WebGL 1, where only sizes that are powers of two may. */
+function repeating(frame: SpriteFrame): Texture2D {
+  const src = frame.texture as Texture2D;
+  const pow = (v: number): number => Math.min(1024, 2 ** Math.round(Math.log2(Math.max(2, v))));
+  const canvas = document.createElement('canvas');
+  canvas.width = pow(src.width); canvas.height = pow(src.height);
+  canvas.getContext('2d')!.drawImage(src.image!.data as CanvasImageSource, 0, 0, canvas.width, canvas.height);
+  const t = new Texture2D();
+  // Smaller copies for the distance are made by the graphics card; set before the picture goes in.
+  t.setMipFilter(Texture2D.Filter.LINEAR);
+  t.image = new ImageAsset(canvas);
+  t.setWrapMode(Texture2D.WrapMode.REPEAT, Texture2D.WrapMode.REPEAT);
+  t.setFilters(Texture2D.Filter.LINEAR, Texture2D.Filter.LINEAR);
+  return t;
 }
 
 /** Cut an outline (counter-clockwise, no holes) into triangles by taking off one corner at a time. */
@@ -190,7 +252,10 @@ function triangles(outline: [number, number][]): [number, number][][] {
 
 export class ThingImpl implements Thing {
   private p = { x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0 };
+  /** Set for things that keep turning to the viewer. */
+  readonly face: ThingDef['face'];
   constructor(private stage: StageImpl, readonly node: Node, private renderer: MeshRenderer | null, def: ThingDef) {
+    this.face = def.face;
     Object.assign(this.p, { x: def.x ?? 0, y: def.y ?? 0, z: def.z ?? 0, rx: def.rx ?? 0, ry: def.ry ?? 0, rz: def.rz ?? 0 });
     this.move(); this.spin();
     if (def.scale !== undefined) this.scale(def.scale);
@@ -213,7 +278,7 @@ export class ThingImpl implements Thing {
   scale(x: number, y = x, z = x): void { this.node.setScale(x, y, z); }
   get visible() { return this.node.active; } set visible(v) { if (this.node.active !== v) this.node.active = v; }
   model(name: string): void { if (this.renderer) this.stage.dress(this.renderer, name); }
-  remove(): void { this.node.destroy(); }
+  remove(): void { this.stage.forget(this); this.node.destroy(); }
 }
 
 class StageImpl implements Stage3D {
@@ -223,8 +288,12 @@ class StageImpl implements Stage3D {
   private camera: CcCamera;
   private flat: CcCamera;
   private flatClear: number;
-  private models: Record<string, { mesh: Mesh; paint: Paint }> = {};
-  private paints: Partial<Record<Paint, Material>> = {};
+  private models: Record<string, { mesh: Mesh; paint: Paint; picture?: string; texture?: Texture2D; twoSided?: boolean }> = {};
+  private paints: Record<string, Material> = {};
+  private textures: Record<string, Texture2D> = {};
+  private facing: ThingImpl[] = [];
+  private hand: Node | null = null;
+  private handCamera: CcCamera | null = null;
   private skyMaterial: Material;
   private light: { dir: P3; sun: number; ambient: number };
   private at: V3 = { x: 0, y: 2, z: -5 };
@@ -249,7 +318,7 @@ class StageImpl implements Stage3D {
     this.flat.clearFlags = CcCamera.ClearFlag.DEPTH_ONLY;
 
     const cam = (this.camera = this.eye.addComponent(CcCamera));
-    cam.priority = this.flat.priority - 1;
+    cam.priority = this.flat.priority - 2;
     cam.visibility = LAYER;
     cam.clearFlags = CcCamera.ClearFlag.SOLID_COLOR;
     cam.clearColor = parseColor(opts.sky.horizon);
@@ -287,11 +356,42 @@ class StageImpl implements Stage3D {
     this.aim();
   }
 
-  model(name: string, parts: Part[], paint: Paint = 'solid'): void {
+  model(name: string, parts: Part[], look: Paint | ModelLook = 'solid'): void {
     if (this.models[name]) return;
-    const maker = new MeshMaker(this.light.dir, this.light.sun, this.light.ambient);
+    const l: ModelLook = typeof look === 'string' ? { paint: look } : look;
+    const maker = new MeshMaker(this.light.dir, this.light.sun, this.light.ambient, l.lamps, l.cut ?? 0, l.tile ?? 1);
     for (const p of parts) maker.add(p);
-    this.models[name] = { mesh: maker.build(), paint };
+    let texture: Texture2D | undefined;
+    if (l.image) {
+      const frame = this.rt.images[l.image];
+      if (!frame) throw new Error(`stage3d: there is no image "${l.image}"`);
+      texture = this.textures[l.image] ??= repeating(frame);
+    }
+    this.models[name] = { mesh: maker.build(), paint: l.paint ?? 'solid', picture: l.image && 'tile:' + l.image, texture };
+  }
+
+  card(name: string, def: CardDef): void {
+    if (this.models[name]) return;
+    const frame = def.frame === undefined ? this.rt.images[def.image] : this.rt.sheets[def.image]?.[def.frame];
+    if (!frame) throw new Error(`stage3d: there is no image "${def.image}"${def.frame === undefined ? '' : ' with frame ' + def.frame}`);
+    const tex = frame.texture as Texture2D, r = frame.rect;
+    const h = def.height, w = def.width ?? (h * r.width) / r.height;
+    const y0 = def.origin === 'middle' ? -h / 2 : 0, c = rgba(def.color ?? '#ffffff');
+    // The picture's top left corner is 0, 0.
+    const u0 = r.x / tex.width, u1 = (r.x + r.width) / tex.width, v0 = r.y / tex.height, v1 = (r.y + r.height) / tex.height;
+    const mesh = utils.MeshUtils.createMesh({
+      positions: [-w / 2, y0, 0, w / 2, y0, 0, w / 2, y0 + h, 0, -w / 2, y0 + h, 0],
+      uvs: [u0, v1, u1, v1, u1, v0, u0, v0],
+      colors: [...c, ...c, ...c, ...c],
+      indices: [0, 1, 2, 0, 2, 3],
+      primitiveMode: gfx.PrimitiveMode.TRIANGLE_LIST,
+    });
+    this.models[name] = { mesh, paint: def.paint ?? 'cut', picture: 'card:' + def.image, texture: tex, twoSided: true };
+  }
+
+  forget(t: ThingImpl): void {
+    const i = this.facing.indexOf(t);
+    if (i >= 0) this.facing.splice(i, 1);
   }
 
   mood(next: Mood, seconds = 0): void {
@@ -307,15 +407,23 @@ class StageImpl implements Stage3D {
     this.camera.clearColor = ccColor(l.horizon);
     const fog = director.getScene()!.globals.fog;
     if (fog.enabled) { fog.fogColor = ccColor(l.fog); fog.fogStart = l.near; fog.fogEnd = l.far; }
-    for (const paint of ['solid', 'clear'] as Paint[]) this.paints[paint]?.setProperty('mainColor', ccColor(l.tint));
+    for (const key of Object.keys(this.paints)) if (!/^(shine|glow)/.test(key)) this.paints[key].setProperty('mainColor', ccColor(l.tint));
   }
 
-  private material(paint: Paint): Material {
-    let m = this.paints[paint];
+  /** One material per way of painting and picture; every model that shares both shares it. */
+  private material(paint: Paint, picture?: string, texture?: Texture2D, twoSided?: boolean): Material {
+    const key = paint + '|' + (picture ?? '');
+    let m = this.paints[key];
     if (!m) {
-      m = this.paints[paint] = new Material();
-      m.initialize({ effectName: 'builtin-unlit', technique: TECHNIQUE[paint], defines: { USE_VERTEX_COLOR: true } });
-      if (paint === 'solid' || paint === 'clear') m.setProperty('mainColor', ccColor(this.now.tint));
+      m = this.paints[key] = new Material();
+      m.initialize({
+        effectName: 'builtin-unlit', technique: TECHNIQUE[paint],
+        defines: { USE_VERTEX_COLOR: true, USE_TEXTURE: !!texture, USE_ALPHA_TEST: paint === 'cut' },
+        states: twoSided ? { rasterizerState: { cullMode: gfx.CullMode.NONE } } : undefined,
+      });
+      if (texture) m.setProperty('mainTexture', texture);
+      if (paint === 'cut') m.setProperty('alphaThreshold', 0.5);
+      if (paint !== 'shine' && paint !== 'glow') m.setProperty('mainColor', ccColor(this.now.tint));
     }
     return m;
   }
@@ -325,16 +433,50 @@ class StageImpl implements Stage3D {
     if (!m) throw new Error(`stage3d: there is no model "${name}"`);
     if (renderer.mesh === m.mesh) return;
     renderer.mesh = m.mesh;
-    renderer.setSharedMaterial(this.material(m.paint), 0);
+    renderer.setSharedMaterial(this.material(m.paint, m.picture, m.texture, m.twoSided), 0);
   }
 
   add(model: string | null, def: ThingDef = {}): Thing {
     const node = new Node(model ?? 'joint');
-    node.layer = LAYER;
+    const parent = def.held ? this.inHand() : def.parent ? (def.parent as ThingImpl).node : this.root;
+    // What hangs on something held is held too.
+    node.layer = parent.layer;
     let renderer: MeshRenderer | null = null;
     if (model !== null) { renderer = node.addComponent(MeshRenderer); this.dress(renderer, model); }
-    (def.parent ? (def.parent as ThingImpl).node : this.root).addChild(node);
-    return new ThingImpl(this, node, renderer, def);
+    parent.addChild(node);
+    const thing = new ThingImpl(this, node, renderer, def);
+    if (def.face) { this.facing.push(thing); this.turn(thing); }
+    return thing;
+  }
+
+  /** The joint in front of the eye, and the camera that draws what hangs on it over everything else. */
+  private inHand(): Node {
+    if (this.hand) return this.hand;
+    const hand = (this.hand = new Node('hand'));
+    hand.layer = HELD;
+    this.eye.addChild(hand);
+    const holder = new Node('hand-camera');
+    holder.layer = HELD;
+    this.eye.addChild(holder);
+    const cam = (this.handCamera = holder.addComponent(CcCamera));
+    cam.priority = this.flat.priority - 1;
+    cam.visibility = HELD;
+    cam.clearFlags = CcCamera.ClearFlag.DEPTH_ONLY;
+    cam.projection = CcCamera.ProjectionType.PERSPECTIVE;
+    cam.fovAxis = CcCamera.FOVAxis.VERTICAL;
+    cam.fov = this.camera.fov;
+    cam.near = 0.02;
+    cam.far = 20;
+    cam.rect = this.camera.rect;
+    return hand;
+  }
+
+  private turn(t: ThingImpl): void {
+    if (!t.node.isValid) return;
+    if (t.face === 'viewer') { t.node.setWorldRotation(this.eye.worldRotation); return; }
+    const at = t.node.worldPosition, eye = this.eye.worldPosition;
+    // Round the upright axis only, so that a character keeps standing when seen from above.
+    t.node.setWorldRotationFromEuler(0, Math.atan2(eye.x - at.x, eye.z - at.z) / RAD, 0);
   }
 
   private aim(): void {
@@ -353,6 +495,7 @@ class StageImpl implements Stage3D {
     const all = view.getVisibleSize(), { width, height } = this.rt.def.screen;
     const w = Math.min(1, width / all.width), h = Math.min(1, height / all.height), old = this.camera.rect;
     if (Math.abs(old.width - w) > 1e-4 || Math.abs(old.height - h) > 1e-4) this.camera.rect = new Rect((1 - w) / 2, (1 - h) / 2, w, h);
+    if (this.handCamera) { this.handCamera.rect = this.camera.rect; this.handCamera.fov = this.camera.fov; }
   }
 
   toScreen(x: number, y: number, z: number): Vec2 | null {
@@ -366,6 +509,9 @@ class StageImpl implements Stage3D {
 
   update(dt: number): void {
     this.frame();
+    // Things that went away with their parent drop out here.
+    if (this.facing.some((t) => !t.node.isValid)) this.facing = this.facing.filter((t) => t.node.isValid);
+    for (const t of this.facing) this.turn(t);
     const f = this.fade;
     if (f) {
       const before = Math.floor((f.t / f.seconds) * 30);
@@ -392,7 +538,8 @@ class StageImpl implements Stage3D {
     this.root.destroy();
     skyMesh?.destroy();
     for (const m of Object.values(this.models)) m.mesh.destroy();
-    for (const m of Object.values(this.paints)) m?.destroy();
+    for (const m of Object.values(this.paints)) m.destroy();
+    for (const t of Object.values(this.textures)) t.destroy();
     this.skyMaterial.destroy();
   }
 }
