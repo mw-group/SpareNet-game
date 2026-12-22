@@ -8,7 +8,7 @@ import { CATEGORIES, categoryName, day, type Category, type Game } from '../data
 import { compact, useT, type T } from '../i18n';
 import { Link } from '../router';
 import { Button, Cover, DragRow, Place, Empty, Select, cx, inputClass } from '../ui';
-import { GameCard } from './player';
+import { GameCard, RatingMark } from './player';
 
 type GameList = { games: Game[] };
 
@@ -60,6 +60,7 @@ function WideStrip({ games }: { games: Game[] }) {
       {games.map((g) => (
         <Link key={g.id} to={'/g/' + g.id} className="group relative block w-[78vw] max-w-[440px] shrink-0 snap-start overflow-hidden rounded-3xl border border-line transition hover:border-pri sm:w-[420px]">
           <Cover id={g.id} colors={g.cover} title="" className="aspect-[16/9] w-full transition duration-300 group-hover:scale-[1.03]" />
+          <RatingMark game={g} className="absolute right-2 top-2" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 p-4 text-white">
             <div className="flex items-center gap-2 text-[12px] text-white/80"><span className="rounded-full bg-white/15 px-2 py-0.5 backdrop-blur-sm">{categoryName(g.category, t)}</span><span className="num">{day(g.created)}</span></div>
@@ -79,6 +80,7 @@ function Mosaic({ games }: { games: Game[] }) {
   const tile = (g: Game, big: boolean) => (
     <Link key={g.id} to={'/g/' + g.id} className={cx('group relative block overflow-hidden rounded-3xl border border-line transition hover:border-pri', big && 'col-span-2 row-span-2')}>
       <Cover id={g.id} colors={g.cover} title="" className={cx('h-full w-full transition duration-300 group-hover:scale-[1.03]', big ? 'min-h-[220px]' : 'aspect-[5/4]')} />
+      <RatingMark game={g} className="absolute right-2 top-2" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
       <div className={cx('absolute inset-x-0 bottom-0 text-white', big ? 'p-5' : 'p-3')}>
         <div className={cx('truncate font-semibold', big ? 'text-2xl' : 'text-[15px]')}>{g.title}</div>
@@ -113,6 +115,7 @@ function Posters({ games }: { games: Game[] }) {
       {games.map((g) => (
         <Link key={g.id} to={'/g/' + g.id} className="group relative block w-36 shrink-0 snap-start overflow-hidden rounded-2xl border border-line transition hover:border-pri sm:w-44">
           <Cover id={g.id} colors={g.cover} title="" className="aspect-[3/4] w-full transition duration-300 group-hover:scale-[1.04]" />
+          <RatingMark game={g} className="absolute right-2 top-2" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent" />
           <div className="absolute inset-x-0 bottom-0 p-3 text-white"><div className="truncate text-[15px] font-semibold">{g.title}</div><div className="truncate text-[12px] text-white/75">{categoryName(g.category, t)}</div></div>
         </Link>
@@ -167,7 +170,7 @@ const DAYS = ['7', '30', '90', '365'];
 const LENGTHS: Record<string, string> = { short: 'max_minutes=3', medium: 'min_minutes=4&max_minutes=10', long: 'min_minutes=11' };
 const SORTS = ['popular', 'new', 'liked', 'short', 'name'];
 
-interface Filters { players: string; q: string; cats: Category[]; days: string; screen: string; length: string; sort: string }
+interface Filters { rating: string; players: string; q: string; cats: Category[]; days: string; screen: string; length: string; sort: string }
 
 function readFilters(): Filters {
   const p = new URLSearchParams(location.search);
@@ -175,7 +178,7 @@ function readFilters(): Filters {
   return {
     q: (p.get('q') ?? '').trim().slice(0, 60),
     cats: (p.get('c') ?? '').split(',').filter((c): c is Category => CATEGORIES.includes(c as Category)),
-    players: pick('p', ['2']), days: pick('d', DAYS), screen: pick('o', ['portrait', 'landscape']), length: pick('len', Object.keys(LENGTHS)), sort: pick('s', SORTS) || 'popular',
+    rating: pick('r', ['all', '12', '15']), players: pick('p', ['2']), days: pick('d', DAYS), screen: pick('o', ['portrait', 'landscape']), length: pick('len', Object.keys(LENGTHS)), sort: pick('s', SORTS) || 'popular',
   };
 }
 
@@ -187,6 +190,7 @@ function address(f: Filters): string {
   if (f.days) p.set('d', f.days);
   if (f.screen) p.set('o', f.screen);
   if (f.players) p.set('p', f.players);
+  if (f.rating) p.set('r', f.rating);
   if (f.length) p.set('len', f.length);
   if (f.sort !== 'popular') p.set('s', f.sort);
   const text = p.toString();
@@ -212,10 +216,11 @@ export function SearchPage() {
   if (f.days) ask.set('days', f.days);
   if (f.screen) ask.set('orientation', f.screen);
   if (f.players) ask.set('players', f.players);
+  if (f.rating) ask.set('rating', f.rating);
   const list = useApi<GameList>('/games?' + ask + (f.length ? '&' + LENGTHS[f.length] : ''));
   const games = list.data?.games ?? [];
-  const active = (f.q ? 1 : 0) + f.cats.length + (f.days ? 1 : 0) + (f.screen ? 1 : 0) + (f.length ? 1 : 0) + (f.players ? 1 : 0);
-  const clear = () => { setWords(''); setF({ players: '', q: '', cats: [], days: '', screen: '', length: '', sort: f.sort }); };
+  const active = (f.q ? 1 : 0) + f.cats.length + (f.days ? 1 : 0) + (f.screen ? 1 : 0) + (f.length ? 1 : 0) + (f.players ? 1 : 0) + (f.rating ? 1 : 0);
+  const clear = () => { setWords(''); setF({ rating: '', players: '', q: '', cats: [], days: '', screen: '', length: '', sort: f.sort }); };
   const toggle = (c: Category) => set({ cats: f.cats.includes(c) ? f.cats.filter((x) => x !== c) : [...f.cats, c] });
   const label = 'mb-1.5 block text-[13px] font-medium text-dim';
   const chip = (on: boolean) => cx('rounded-full border px-3 py-1.5 text-[13px] transition', on ? 'border-pri bg-pri text-pri-ink' : 'border-line bg-card text-dim hover:text-ink');
@@ -251,6 +256,14 @@ export function SearchPage() {
         <div className="flex flex-wrap gap-1.5">
           {([['', t('Any', '指定なし', '不限')], ['2', t('Two or more', '2 人以上', '两人以上')]] as const).map(([v, text]) => (
             <button key={v} type="button" aria-pressed={f.players === v} onClick={() => set({ players: v })} className={chip(f.players === v)}>{text}</button>
+          ))}
+        </div>
+      </div>
+      <div>
+        <span className={label}>{t('Age rating', '年齢区分', '年龄分级')}</span>
+        <div className="flex flex-wrap gap-1.5">
+          {([['', t('Any', '指定なし', '不限')], ['all', t('All ages only', '全年齢のみ', '只看全年龄')], ['12', t('Up to 12+', '12+ まで', '12+ 及以下')], ['15', t('Up to 15+', '15+ まで', '15+ 及以下')]] as const).map(([v, text]) => (
+            <button key={v} type="button" aria-pressed={f.rating === v} onClick={() => set({ rating: v })} className={chip(f.rating === v)}>{text}</button>
           ))}
         </div>
       </div>

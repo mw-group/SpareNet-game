@@ -43,6 +43,8 @@ export async function seed(db: Db, opts: { demo?: boolean } = {}): Promise<void>
   // The number of players is a fact about the game, so it follows this list also for rows that are already there.
   for (const g of LAUNCH) await db.run(`update games set players = ? where id = ? and owner_id = ? and players <> ?`, (g as { players?: number }).players ?? 1, g.id, STUDIO, (g as { players?: number }).players ?? 1);
 
+  for (const g of LAUNCH) await db.run(`update games set rating = ? where id = ? and owner_id = ? and rating <> ?`, (g as { rating?: string }).rating ?? 'all', g.id, STUDIO, (g as { rating?: string }).rating ?? 'all');
+
   if (!opts.demo) return;
   await user('dev-admin', 'admin@dev.local', 'admin', 'admin');
   await user('dev-nova', 'nova@dev.local', 'nova', 'creator');

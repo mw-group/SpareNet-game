@@ -57,6 +57,22 @@ function localApi(): Plugin {
   };
 }
 
+/**
+ * The drawn default faces come from the react-nice-avatar package. The site must also run where that package
+ * has not been installed yet, so pages import "virtual:faces": the package when it is there, nothing when not.
+ */
+function faces(): Plugin {
+  const there = existsSync(join(dirname(fileURLToPath(import.meta.url)), 'node_modules', 'react-nice-avatar', 'package.json'));
+  return {
+    name: 'faces',
+    resolveId(id) { return id === 'virtual:faces' ? '\0faces' : undefined; },
+    load(id) {
+      if (id !== '\0faces') return undefined;
+      return there ? `export { default, genConfig } from 'react-nice-avatar';` : `export default null; export const genConfig = null;`;
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss(), localGames(), localApi()],
+  plugins: [react(), tailwindcss(), faces(), localGames(), localApi()],
 });

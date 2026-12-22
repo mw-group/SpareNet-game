@@ -12,6 +12,9 @@ export function openLocal(file: string): Db {
   // Columns that came after the first databases were made: "create table if not exists" does not add them.
   const has = (table: string, column: string) => db.prepare(`pragma table_info(${table})`).all().some((c) => c.name === column);
   if (!has('games', 'players')) db.exec('alter table games add column players integer not null default 1');
+  if (!has('games', 'rating')) db.exec(`alter table games add column rating text not null default 'all'`);
+  if (!has('users', 'birth')) db.exec('alter table users add column birth text');
+  if (!has('users', 'bio')) db.exec(`alter table users add column bio text not null default ''`);
   return {
     all: async (sql, ...p) => db.prepare(sql).all(...p).map((r) => ({ ...r })) as never,
     get: async (sql, ...p) => { const r = db.prepare(sql).get(...p); return (r ? { ...r } : undefined) as never; },

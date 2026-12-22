@@ -373,3 +373,62 @@ test('search: several genres, words, days, orientation, length of a round', asyn
   const byLength = (await call('GET', '/api/games?sort=short&limit=100')).body.games.map((g: any) => g.minutes);
   assert.deepEqual(byLength, [...byLength].sort((a: number, b: number) => a - b));
 });
+
+test('age rating: a rated game needs an account with a year of birth that is old enough', async () => {
+  const { call, login, db } = await world();
+  await db.run(`update games set rating = '15' where id = 'meteor'`);
+  assert.equal((await call('GET', '/api/games/meteor')).body.game.gate, 'sign_in');
+  assert.equal((await call('POST', '/api/games/meteor/play')).status, 401);
+  // Games for everyone stay open to visitors.
+  assert.equal((await call('GET', '/api/games/hyakki')).body.game.gate, null);
+  assert.equal((await call('POST', '/api/games/hyakki/play')).status, 200);
+  const p = await login('player@dev.local');
+  assert.equal((await call('GET', '/api/games/meteor', undefined, p)).body.game.gate, 'age_missing');
+  assert.equal((await call('POST', '/api/games/meteor/play', undefined, p)).body.error, 'age_missing');
+  assert.equal((await call('POST', '/api/me/profile', { birth: '2040-01' }, p)).status, 400);
+  const year = new Date().getUTCFullYear();
+  assert.equal((await call('POST', '/api/me/profile', { birth: `${year - 13}-01` }, p)).status, 200);
+  assert.equal((await call('GET', '/api/games/meteor', undefined, p)).body.game.gate, 'too_young');
+  assert.equal((await call('POST', '/api/games/meteor/score', { score: 5 }, p)).status, 403);
+  // Once entered it stays: a second year is refused.
+  assert.equal((await call('POST', '/api/me/profile', { birth: `${year - 30}-01` }, p)).body.error, 'birth_set');
+  const n = await login('nova@dev.local');
+  await call('POST', '/api/me/profile', { birth: `${year - 30}-01` }, n);
+  assert.equal((await call('GET', '/api/games/meteor', undefined, n)).body.game.gate, null);
+  assert.equal((await call('POST', '/api/games/meteor/play', undefined, n)).status, 200);
+  // Lists can leave rated games out; the company sets the rating.
+  assert.ok(!(await call('GET', '/api/games?rating=12&limit=100')).body.games.some((g: any) => g.id === 'meteor'));
+  assert.ok((await call('GET', '/api/games?rating=15&limit=100')).body.games.some((g: any) => g.id === 'meteor'));
+  assert.equal((await call('POST', '/api/admin/games/meteor/rating', { rating: 'all' }, n)).status, 403);
+  const a = await login('admin@dev.local');
+  assert.equal((await call('POST', '/api/admin/games/meteor/rating', { rating: '99' }, a)).status, 400);
+  assert.equal((await call('POST', '/api/admin/games/meteor/rating', { rating: 'all' }, a)).status, 200);
+  assert.equal((await call('POST', '/api/games/meteor/play')).status, 200);
+});
+
+test('profile: name, introduction, own picture, public page', async () => {
+  const { call, login } = await world();
+  const p = await login('player@dev.local');
+  assert.equal((await call('POST', '/api/me/profile', { name: 'x' }, p)).status, 400);
+  assert.equal((await call('POST', '/api/me/profile', { name: '  Momo   Taro ', bio: 'I like puzzles.' }, p)).status, 200);
+  const me = (await call('GET', '/api/me', undefined, p)).body.user;
+  assert.equal(me.name, 'Momo Taro');
+  assert.equal(me.bio, 'I like puzzles.');
+  assert.equal(me.avatar, null);
+  // A one-pixel PNG.
+  const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
+  assert.equal((await call('POST', '/api/me/avatar', { image: 'data:image/png;base64,AAAA' }, p)).status, 400);
+  assert.equal((await call('POST', '/api/me/avatar', { image: png.replace('image/png', 'image/jpeg') }, p)).status, 400);
+  assert.equal((await call('POST', '/api/me/avatar', { image: png })).status, 401);
+  assert.equal((await call('POST', '/api/me/avatar', { image: png }, p)).status, 200);
+  const page = (await call('GET', `/api/users/${me.id}`)).body;
+  assert.equal(page.player.name, 'Momo Taro');
+  assert.ok(page.player.avatar);
+  assert.equal(page.player.email, undefined);
+  await call('POST', '/api/games/meteor/score', { score: 7 }, p);
+  assert.ok((await call('GET', '/api/games/meteor/rank')).body.rank[0].avatar);
+  assert.equal((await call('GET', `/api/users/${me.id}`)).body.scores[0].score, 7);
+  const a = await login('admin@dev.local');
+  assert.equal((await call('DELETE', `/api/admin/users/${me.id}/avatar`, undefined, a)).status, 200);
+  assert.equal((await call('GET', '/api/me', undefined, p)).body.user.avatar, null);
+});

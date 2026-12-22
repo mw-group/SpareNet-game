@@ -4,6 +4,10 @@
 import type { T } from './i18n';
 
 export type Category = 'action' | 'puzzle' | 'arcade' | 'platformer' | 'shooter' | 'casual' | 'strategy' | 'story';
+export type Rating = 'all' | '12' | '15' | '18';
+export const RATINGS: Rating[] = ['all', '12', '15', '18'];
+/** 'all' reads "All ages", the others "15+". */
+export const ratingName = (r: Rating, t: T) => (r === 'all' ? t('All ages', '全年齢', '全年龄') : r + '+');
 export type GameStatus = 'draft' | 'review' | 'listed' | 'rejected' | 'unlisted';
 
 export interface Game {
@@ -17,6 +21,10 @@ export interface Game {
   minutes: number;
   /** How many people can play at the same time. */
   players: number;
+  /** From which age the game is meant. */
+  rating: Rating;
+  /** On a game's own page: why this visitor may not play a rated game yet. */
+  gate?: 'sign_in' | 'age_missing' | 'too_young' | null;
   status: GameStatus;
   featured: boolean;
   /** ISO times. */

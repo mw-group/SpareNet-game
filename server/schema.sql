@@ -8,7 +8,19 @@ create table if not exists users (
   role        text not null default 'player' check (role in ('player', 'creator', 'admin')),
   country     text,
   banned_at   text,
+  -- Year and month of birth ('2010-04'), asked for only when a game with an age rating is opened. The day is not needed.
+  birth       text,
+  -- A few words a player says about themselves on their profile.
+  bio         text not null default '',
   created_at  text not null
+);
+
+-- A player's own picture, made small in the browser before it is sent (base64 of a JPEG, PNG or WebP).
+create table if not exists avatars (
+  user_id     text primary key references users(id),
+  mime        text not null,
+  data        text not null,
+  updated_at  text not null
 );
 
 create table if not exists sessions (
@@ -44,6 +56,8 @@ create table if not exists games (
   minutes      integer not null default 3,
   -- How many people can play at the same time (on one screen, or over the network later).
   players      integer not null default 1,
+  -- From which age the game is meant: 'all', or 12, 15, 18 and older. A rated game needs an account with the year of birth.
+  rating       text not null default 'all',
   plays        integer not null default 0,
   review_note  text,
   created_at   text not null,

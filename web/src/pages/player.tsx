@@ -7,13 +7,21 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useSession } from '../account';
 import { AdSlot } from '../ads';
 import { api, errorText, useApi, type ApiError } from '../api';
-import { CATEGORIES, categoryName, type Category, type Game } from '../data';
+import { CATEGORIES, categoryName, ratingName, type Category, type Game } from '../data';
 import { compact, useT } from '../i18n';
 import { Link, navigate } from '../router';
 import { HomeShelves } from './discover';
 import { ManualCard, ManualDialog } from './manual';
+import { BirthFields } from './profile';
 import { Comments, RankCard } from './social';
 import { Button, Card, Cover, coverUrl, Empty, IconButton, Modal, Pill, Place, Select, cx, toast } from '../ui';
+
+/** The age mark on a cover: "15+". Games for everyone carry none. */
+export function RatingMark({ game, className }: { game: Game; className?: string }) {
+  const t = useT();
+  if (!game.rating || game.rating === 'all') return null;
+  return <span data-rating={game.rating} title={t(`For ages ${game.rating} and up`, `${game.rating} 歳以上対象`, `适合 ${game.rating} 岁以上`)} className={cx('num z-[1] inline-flex h-7 items-center justify-center rounded-lg border border-white/25 bg-black/70 px-1.5 text-[13px] font-bold text-white', className)}>{game.rating}+</span>;
+}
 
 export function GameCard({ game, rank }: { game: Game; rank?: number }) {
   const t = useT();
@@ -45,6 +53,7 @@ export function GameCard({ game, rank }: { game: Game; rank?: number }) {
           {/* A soft highlight that follows the pointer. */}
           <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
             style={{ background: 'radial-gradient(45% 45% at var(--shine-x, 50%) var(--shine-y, 50%), rgba(255,255,255,.22), transparent 70%)' }} />
+          <RatingMark game={game} className={cx('absolute top-2', rank !== undefined ? 'left-11' : 'left-2')} />
           {rank !== undefined && <span className="num absolute left-2 top-2 inline-flex h-7 min-w-7 items-center justify-center rounded-full bg-black/60 px-2 text-sm font-semibold text-white">{rank}</span>}
           <button type="button" onClick={share} aria-label={t('Share', 'シェア', '分享')} title={t('Share', 'シェア', '分享')}
             className="absolute right-2 top-2 hidden h-9 w-9 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/80 group-hover:inline-flex"><Share2 size={17} /></button>
@@ -426,9 +435,9 @@ type BuildState = 'checking' | 'ready' | 'missing';
 // online they live on their own domain, given at build time as VITE_PLAY_ORIGIN.
 const PLAY = ((import.meta.env.VITE_PLAY_ORIGIN as string | undefined) ?? '/play').replace(/\/+$/, '');
 
-function Player({ game, onScore }: { game: Game; onScore: () => void }) {
+function Player({ game, onScore, onGate }: { game: Game; onScore: () => void; onGate: () => void }) {
   const t = useT();
-  const { me } = useSession();
+  const { me, signIn, reload: reloadMe } = useSession();
   const frame = useRef<HTMLIFrameElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<BuildState>('checking');
@@ -563,7 +572,16 @@ function Player({ game, onScore }: { game: Game; onScore: () => void }) {
               <div className="absolute inset-0"><Cover id={game.id} colors={game.cover} title="" className="h-full w-full" /></div>
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-black/45 p-6 text-center">
                 <div className="text-2xl font-semibold text-white sm:text-3xl">{game.title}</div>
-                {state === 'ready' && <Button kind="primary" size="lg" onClick={start}><Play size={18} />{t('Play', 'プレイ', '开始游戏')}</Button>}
+                {state === 'ready' && !game.gate && <Button kind="primary" size="lg" onClick={start}><Play size={18} />{t('Play', 'プレイ', '开始游戏')}</Button>}
+                {/* A game with an age rating opens only for an account whose year of birth is old enough. */}
+                {state === 'ready' && game.gate && (
+                  <div className="max-w-md rounded-2xl bg-black/70 px-5 py-4 text-white" data-gate={game.gate}>
+                    <div className="mb-2 flex items-center justify-center gap-2"><span className="num rounded-lg border border-white/30 px-1.5 py-0.5 text-sm font-bold">{game.rating}+</span><span className="font-semibold">{t(`For ages ${game.rating} and up`, `${game.rating} 歳以上対象`, `适合 ${game.rating} 岁以上`)}</span></div>
+                    {game.gate === 'sign_in' && <><p className="mb-3 text-sm text-white/85">{t('This game may show violence or blood. To play it you need an account with your year of birth.', 'このゲームには暴力や流血の表現が含まれることがあります。遊ぶには、生まれた年を登録したアカウントが必要です。', '这个游戏可能出现暴力或血腥画面。需要注册账号并填写出生年月才能玩。')}</p><Button kind="primary" onClick={signIn}>{t('Sign in or register', 'ログイン・新規登録', '登录或注册')}</Button></>}
+                    {game.gate === 'age_missing' && <><p className="mb-3 text-sm text-white/85">{t('Please tell us the year and month you were born. It is asked once and shown to nobody.', '生まれた年と月を教えてください。一度だけお聞きし、ほかの人には表示されません。', '请填写你的出生年月。只需填写一次，不会显示给别人。')}</p><div className="flex justify-center text-ink"><BirthFields onDone={async () => { await reloadMe(); onGate(); }} /></div></>}
+                    {game.gate === 'too_young' && <p className="text-sm text-white/85">{t('This game is for older players. There are many others to play.', 'このゲームは対象年齢に達してから遊べます。ほかにもたくさんのゲームがあります。', '这个游戏要到规定年龄才能玩。还有很多别的游戏可以玩。')}</p>}
+                  </div>
+                )}
                 {state === 'checking' && <div className="text-white/70">{t('Loading…', '読み込み中…', '加载中…')}</div>}
                 {state === 'missing' && (
                   <div className="max-w-sm rounded-2xl bg-black/60 px-4 py-3 text-sm text-white/85">
@@ -747,7 +765,7 @@ export function GamePage({ id }: { id: string }) {
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
       <div className="min-w-0">
         {!listed && <div className="mb-3 rounded-2xl border border-warn/40 bg-warn/10 px-4 py-3 text-[14px] text-warn">{t('Only you and the company can see this page: the game is not listed.', 'このページはあなたと運営だけが見られます。ゲームはまだ公開されていません。', '这个页面只有你和公司能看到：游戏还没有上架。')}</div>}
-        <Player game={game} onScore={() => setScored((n) => n + 1)} />
+        <Player game={game} onScore={() => setScored((n) => n + 1)} onGate={page.reload} />
         <div className="mt-3 hidden sm:block"><AdSlot place="game-below" size="728x90" /></div>
         <div className="mt-3 sm:hidden"><AdSlot place="game-below" size="320x50" /></div>
         <div className="mt-4 flex flex-wrap items-start justify-between gap-3">
@@ -756,6 +774,7 @@ export function GamePage({ id }: { id: string }) {
             <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-dim">
               <span>{t('by', '作者', '作者')} <span className="text-ink">{game.creator}</span></span>
               <Pill>{categoryName(game.category, t)}</Pill>
+              <Pill tone={game.rating === 'all' ? 'neutral' : 'warn'}>{ratingName(game.rating, t)}</Pill>
               <span className="num flex items-center gap-1"><Users size={14} />{compact(game.plays)}</span>
               <span className="num flex items-center gap-1"><Clock size={14} />{t(`${game.minutes} min`, `${game.minutes} 分`, `${game.minutes} 分钟`)}</span>
             </div>

@@ -10,6 +10,7 @@ import { SearchPage } from './pages/discover';
 import { CommentsAdminPage, FriendsPage } from './pages/social';
 import { FavoritesPage, GamePage, HomePage, RankPage } from './pages/player';
 import { AssetsPage, CreatePage, EarningsPage, MyGamesPage } from './pages/studio';
+import { PlayerPage, ProfilePage } from './pages/profile';
 import { Link, Router, match, useLocationKey, usePath } from './router';
 import { Empty, ToastHost } from './ui';
 import { SITE_NAME } from './brand';
@@ -33,7 +34,8 @@ function Routes() {
     return <AdminShell>{page}</AdminShell>;
   }
   const game = match('/g/:id', path);
-  const page = path === '/' ? <HomePage /> : path === '/browse' ? <SearchPage key={key} /> : path === '/rank' ? <RankPage /> : path === '/favorites' ? <FavoritesPage /> : path === '/friends' ? <FriendsPage /> : game ? <GamePage id={game.id} /> : <NotFound />;
+  const person = match('/u/:id', path);
+  const page = path === '/' ? <HomePage /> : path === '/browse' ? <SearchPage key={key} /> : path === '/rank' ? <RankPage /> : path === '/favorites' ? <FavoritesPage /> : path === '/friends' ? <FriendsPage /> : path === '/profile' ? <ProfilePage /> : person ? <PlayerPage id={person.id} /> : game ? <GamePage id={game.id} /> : <NotFound />;
   return <PlayerShell>{page}</PlayerShell>;
 }
 

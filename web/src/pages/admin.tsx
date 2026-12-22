@@ -3,7 +3,7 @@
 import { ArrowDown, ArrowUp, Ban, Bot, Check, Copy, Eye, EyeOff, MailPlus, Search, ShieldAlert, ShieldCheck, Star, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { api, errorText, refreshAll, useApi } from '../api';
-import { STATUS_TONE, categoryName, day, statusName, usd, type Game, type GameStatus } from '../data';
+import { STATUS_TONE, categoryName, day, statusName, usd, RATINGS, ratingName, type Game, type GameStatus } from '../data';
 import { compact, useT, type T } from '../i18n';
 import { navigate } from '../router';
 import { Button, Card, Cover, Empty, Field, IconButton, Modal, PageHead, Pager, Pill, Select, Stat, Table, cx, inputClass, toast, usePaged } from '../ui';
@@ -154,11 +154,12 @@ export function AllGamesPage() {
       <Card>
         {rows.length ? (
           <>
-            <Table head={<tr><th>{t('Game', 'ゲーム', '游戏')}</th><th>{t('Status', '状態', '状态')}</th><th className="text-right">{t('Plays', 'プレイ数', '游玩次数')}</th><th className="text-right">{t('Likes', 'いいね', '点赞')}</th><th>{t('Featured', 'おすすめ', '推荐')}</th><th /></tr>}>
+            <Table head={<tr><th>{t('Game', 'ゲーム', '游戏')}</th><th>{t('Status', '状態', '状态')}</th><th className="text-right">{t('Plays', 'プレイ数', '游玩次数')}</th><th className="text-right">{t('Likes', 'いいね', '点赞')}</th><th>{t('Age rating', '年齢区分', '年龄分级')}</th><th>{t('Featured', 'おすすめ', '推荐')}</th><th /></tr>}>
               {paged.rows.map((x) => (
                 <tr key={x.id}>
                   <td><GameCell game={x} t={t} /></td>
                   <td><Pill tone={STATUS_TONE[x.status]}>{statusName(x.status, t)}</Pill></td>
+                  <td><Select value={x.rating} className="w-32" onChange={(rating) => act(`/admin/games/${x.id}/rating`, { rating }, t('Rating changed', '年齢区分を変更しました', '年龄分级已修改'))} options={RATINGS.map((r) => ({ value: r, label: ratingName(r, t) }))} /></td>
                   <td className="num text-right">{compact(x.plays)}</td>
                   <td className="num text-right">{compact(x.likes)}</td>
                   <td>

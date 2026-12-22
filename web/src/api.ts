@@ -36,6 +36,12 @@ export function errorText(e: unknown, t: T): string {
   if (!(e instanceof ApiError)) return t('Something went wrong.', '問題が発生しました。', '出了点问题。');
   switch (e.code) {
     case 'offline': return t('The server cannot be reached. Check your connection and try again.', 'サーバーに接続できません。接続を確認してもう一度お試しください。', '连不上服务器，请检查网络后重试。');
+    case 'age_missing': return t('This game has an age rating. Please enter your year of birth first.', 'このゲームには年齢区分があります。先に生まれた年を入力してください。', '这个游戏有年龄分级，请先填写出生年月。');
+    case 'too_young': return t('This game is for older players.', 'このゲームは対象年齢に達してから遊べます。', '这个游戏要到规定年龄才能玩。');
+    case 'birth_set': return t('The year of birth is already set. Write to us if it is wrong.', '生まれた年はすでに登録されています。誤りがある場合はご連絡ください。', '出生年月已经填写过了，如有错误请联系我们。');
+    case 'bad_birth': return t('Please choose the year and month you were born.', '生まれた年と月を選んでください。', '请选择你出生的年份和月份。');
+    case 'bad_name': return t('A name has 2 to 24 characters.', '名前は 2〜24 文字です。', '昵称长度为 2 到 24 个字。');
+    case 'bad_image': return t('The picture could not be used. Please choose another one.', 'この画像は使えません。別の画像を選んでください。', '这张图片不能用，请换一张。');
     case 'sign_in': return t('Please sign in first.', '先にログインしてください。', '请先登录。');
     case 'not_creator': return t('Creating games is by invitation for now.', 'ゲームの制作は現在招待制です。', '目前创作采用邀请制。');
     case 'not_admin': return t('This page is for the company only.', 'このページは社内専用です。', '这个页面仅限公司内部使用。');

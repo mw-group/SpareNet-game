@@ -53,7 +53,17 @@ export const SETTINGS: Record<string, { kind: 'text' | 'number'; value: string; 
 };
 const CATEGORIES = ['action', 'puzzle', 'arcade', 'platformer', 'shooter', 'casual', 'strategy', 'story'];
 
-interface User { id: string; email: string; name: string; role: 'player' | 'creator' | 'admin'; banned_at: string | null }
+interface User { id: string; email: string; name: string; role: 'player' | 'creator' | 'admin'; banned_at: string | null; birth: string | null; bio: string }
+
+/** Age ratings: for everyone, or from 12, 15 or 18 years. */
+export const RATINGS = ['all', '12', '15', '18'];
+/** Full years of age for a birth month 'YYYY-MM'. Within the birth month the birthday counts as still to come. */
+export function ageOf(birth: string | null, now: string): number | null {
+  const m = /^(\d{4})-(\d{2})$/.exec(birth ?? '');
+  if (!m) return null;
+  const year = Number(now.slice(0, 4)), month = Number(now.slice(5, 7));
+  return year - Number(m[1]) - (month > Number(m[2]) ? 0 : 1);
+}
 
 class Fail extends Error {
   status: number;
@@ -90,7 +100,7 @@ function publicGame(g: Row, extra: Record<string, unknown> = {}) {
   return {
     id: g.id, title: g.title, blurb: g.blurb, category: g.category, orientation: g.orientation,
     cover: [g.cover_a, g.cover_b], status: g.status, featured: Number(g.featured) > 0, playable: g.playable === 1,
-    minutes: g.minutes, players: g.players ?? 1, plays: g.plays, likes: g.likes ?? 0, creator: g.creator ?? '', created: g.created_at, updated: g.updated_at,
+    minutes: g.minutes, players: g.players ?? 1, rating: g.rating ?? 'all', plays: g.plays, likes: g.likes ?? 0, creator: g.creator ?? '', created: g.created_at, updated: g.updated_at,
     reviewNote: g.review_note ?? null, ...extra,
   };
 }
@@ -124,7 +134,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
 
   const sessionToken = cookie(req, 'mw_session');
   const me = sessionToken
-    ? await db.get<User>(`select u.id, u.email, u.name, u.role, u.banned_at from sessions s join users u on u.id = s.user_id where s.token = ? and s.expires_at > ?`, sessionToken, now)
+    ? await db.get<User>(`select u.id, u.email, u.name, u.role, u.banned_at, u.birth, u.bio from sessions s join users u on u.id = s.user_id where s.token = ? and s.expires_at > ?`, sessionToken, now)
     : undefined;
   const user = me && !me.banned_at ? me : undefined;
   const signedIn = (): User => { need(user, 401, 'sign_in', 'Please sign in first.'); return user; };
@@ -167,12 +177,85 @@ async function route(req: Request, deps: Deps): Promise<Response> {
 
   const balance = async (userId: string) => Number((await db.get(`select coalesce(sum(delta_micro), 0) as n from credit_ledger where user_id = ?`, userId))!.n);
 
+  /** When a player's own picture was last changed, or null without one. Pages put it in the picture's address, so a new picture shows at once. */
+  const avatarOf = async (userId: string) => ((await db.get(`select updated_at from avatars where user_id = ?`, userId))?.updated_at as string | undefined) ?? null;
+  const AVATAR = `(select a.updated_at from avatars a where a.user_id = u.id) as avatar`;
+  /** Why this caller may not play a rated game: null when they may. */
+  const gateOf = (rating: unknown): 'sign_in' | 'age_missing' | 'too_young' | null => {
+    if (!rating || rating === 'all') return null;
+    if (!user) return 'sign_in';
+    const age = ageOf(user.birth, now);
+    return age === null ? 'age_missing' : age < Number(rating) ? 'too_young' : null;
+  };
+  const openTo = async (gameId: string) => {
+    const g = await db.get(`select rating from games where id = ? and status = 'listed'`, gameId);
+    need(g, 404, 'no_game', 'This game does not exist.');
+    const gate = gateOf(g.rating);
+    need(gate !== 'sign_in', 401, 'sign_in', 'This game has an age rating. Please sign in first.');
+    need(gate !== 'age_missing', 403, 'age_missing', 'This game has an age rating. Please enter your year of birth first.');
+    need(gate !== 'too_young', 403, 'too_young', 'This game is for older players.');
+  };
+
   // ───── account ─────
+
+  if (is('POST', '/api/me/profile')) {
+    const u = signedIn();
+    const b = await body(req);
+    if (b.name !== undefined) {
+      const name = String(b.name).replace(/\s+/g, ' ').trim();
+      need([...name].length >= 2 && [...name].length <= 24, 400, 'bad_name', 'A name has 2 to 24 characters.');
+      await db.run(`update users set name = ? where id = ?`, name, u.id);
+    }
+    if (b.bio !== undefined) {
+      const bio = String(b.bio).replace(/\s+/g, ' ').trim();
+      need([...bio].length <= 160, 400, 'bad_bio', 'The introduction has at most 160 characters.');
+      await db.run(`update users set bio = ? where id = ?`, bio, u.id);
+    }
+    if (b.birth !== undefined) {
+      // Entered once: otherwise a rating could be walked around by typing another year.
+      need(!u.birth || u.birth === b.birth, 400, 'birth_set', 'The year of birth is already set. Write to us if it is wrong.');
+      const birth = str(b.birth, 7), age = ageOf(birth, now);
+      need(age !== null && Number(birth.slice(5)) >= 1 && Number(birth.slice(5)) <= 12 && age >= 0 && age <= 120, 400, 'bad_birth', 'Please choose the year and month you were born.');
+      if (!u.birth) { await db.run(`update users set birth = ? where id = ?`, birth, u.id); await record('birth_set', u.id); }
+    }
+    return json({ ok: true });
+  }
+  if (is('POST', '/api/me/avatar')) {
+    const u = signedIn();
+    await limit('avatar', 10, 600);
+    const got = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/.exec(String((await body(req)).image ?? ''));
+    need(got && got[2].length <= 60_000, 400, 'bad_image', 'The picture could not be used. Please choose another one.');
+    // The first bytes must be what the type says: JPEG, PNG or WebP.
+    const head = atob(got[2].slice(0, 16));
+    const fits = got[1] === 'image/jpeg' ? head.startsWith('\xff\xd8') : got[1] === 'image/png' ? head.startsWith('\x89PNG') : head.startsWith('RIFF') && head.slice(8, 12) === 'WEBP';
+    need(fits, 400, 'bad_image', 'The picture could not be used. Please choose another one.');
+    await db.run(`insert into avatars(user_id, mime, data, updated_at) values (?, ?, ?, ?) on conflict(user_id) do update set mime = excluded.mime, data = excluded.data, updated_at = excluded.updated_at`, u.id, got[1], got[2], now);
+    return json({ ok: true, avatar: now });
+  }
+  if (is('DELETE', '/api/me/avatar')) {
+    const u = signedIn();
+    await db.run(`delete from avatars where user_id = ?`, u.id);
+    return json({ ok: true });
+  }
+  if ((m = match('GET', /^\/api\/users\/([A-Za-z0-9_-]+)\/avatar$/))) {
+    const a = await db.get(`select a.mime, a.data from avatars a join users u on u.id = a.user_id where a.user_id = ? and u.banned_at is null`, m[1]);
+    need(a, 404, 'no_avatar', 'This player has no picture.');
+    const bytes = Uint8Array.from(atob(String(a.data)), (c) => c.charCodeAt(0));
+    // The address carries the time of the last change, so a copy can be kept for a long time.
+    return new Response(bytes, { headers: { 'content-type': String(a.mime), 'cache-control': 'public, max-age=31536000, immutable', 'x-content-type-options': 'nosniff' } });
+  }
+  if ((m = match('GET', /^\/api\/users\/([A-Za-z0-9_-]+)$/))) {
+    const p = await db.get(`select u.id, u.name, u.bio, u.role, u.created_at, ${AVATAR} from users u where u.id = ? and u.banned_at is null`, m[1]);
+    need(p, 404, 'no_user', 'This player does not exist.');
+    const made = await db.all(`select ${GAME_COLUMNS} from games g join users u on u.id = g.owner_id where g.owner_id = ? and g.status = 'listed' order by g.plays desc limit 24`, m[1]);
+    const best = await db.all(`select g.id, g.title, s.score, s.at from scores s join games g on g.id = s.game_id where s.user_id = ? and s.board = 'main' and g.status = 'listed' order by s.at desc limit 12`, m[1]);
+    return json({ player: { id: p.id, name: p.name, bio: p.bio ?? '', creator: p.role !== 'player', joined: p.created_at, avatar: p.avatar ?? null }, games: made.map((g) => publicGame(g)), scores: best });
+  }
 
   if (is('GET', '/api/me')) {
     const site = { devLogin: !!deps.devLogin, accounts: deps.verifyAccount && deps.accounts ? deps.accounts : null };
     if (!user) return json({ user: null, ...site });
-    return json({ user: { id: user.id, email: user.email, name: user.name, role: user.role, creditMicro: user.role === 'player' ? 0 : await balance(user.id) }, ...site });
+    return json({ user: { id: user.id, email: user.email, name: user.name, role: user.role, bio: user.bio ?? '', birth: user.birth, age: ageOf(user.birth, now), avatar: await avatarOf(user.id), creditMicro: user.role === 'player' ? 0 : await balance(user.id) }, ...site });
   }
   if (is('POST', '/api/auth/session')) {
     need(deps.verifyAccount, 501, 'no_accounts', 'Account sign-in is not set up on this server.');
@@ -233,6 +316,9 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     // Games that at least this many people can play at the same time.
     const together = Math.floor(Number(url.searchParams.get('players')));
     if (together >= 2) { where.push('g.players >= ?'); params.push(together); }
+    // Nothing rated above this: 'all', '12' or '15'.
+    const upTo = RATINGS.indexOf(url.searchParams.get('rating') ?? '');
+    if (upTo >= 0) { where.push(`g.rating in (${RATINGS.slice(0, upTo + 1).map(() => '?').join(', ')})`); params.push(...RATINGS.slice(0, upTo + 1)); }
     // Length of one round, in minutes.
     const least = Math.floor(Number(url.searchParams.get('min_minutes'))), most = Math.floor(Number(url.searchParams.get('max_minutes')));
     if (least >= 1) { where.push('g.minutes >= ?'); params.push(least); }
@@ -252,23 +338,23 @@ async function route(req: Request, deps: Deps): Promise<Response> {
       liked: !!(await db.get(`select 1 as x from likes where user_id = ? and game_id = ?`, user.id, m[1])),
       favorite: !!(await db.get(`select 1 as x from favorites where user_id = ? and game_id = ?`, user.id, m[1])),
     } : { liked: false, favorite: false };
-    return json({ game: publicGame(g, mine) });
+    return json({ game: publicGame(g, { ...mine, gate: gateOf(g.rating) }) });
   }
   if ((m = match('GET', /^\/api\/games\/([a-z0-9-]+)\/rank$/))) {
     const board = str(url.searchParams.get('board'), 32) || 'main';
     // With friends=1: only the caller and the caller's friends.
     if (url.searchParams.get('friends') === '1') {
       const u = signedIn();
-      const rows = await db.all(`select u.name, s.score, s.at, s.user_id = ? as me from scores s join users u on u.id = s.user_id
+      const rows = await db.all(`select u.id as user, u.name, ${AVATAR}, s.score, s.at, s.user_id = ? as me from scores s join users u on u.id = s.user_id
         where s.game_id = ? and s.board = ? and (s.user_id = ? or s.user_id in (${FRIEND_IDS})) order by s.score desc, s.at asc limit 50`, u.id, m[1], board, u.id, u.id, u.id, u.id);
       return json({ rank: rows.map((r) => ({ ...r, me: !!r.me })) });
     }
-    const rows = await db.all(`select u.name, s.score, s.at, s.user_id = ? as me from scores s join users u on u.id = s.user_id where s.game_id = ? and s.board = ? order by s.score desc, s.at asc limit 50`, user?.id ?? '', m[1], board);
+    const rows = await db.all(`select u.id as user, u.name, ${AVATAR}, s.score, s.at, s.user_id = ? as me from scores s join users u on u.id = s.user_id where s.game_id = ? and s.board = ? order by s.score desc, s.at asc limit 50`, user?.id ?? '', m[1], board);
     return json({ rank: rows.map((r) => ({ ...r, me: !!r.me })) });
   }
   if ((m = match('POST', /^\/api\/games\/([a-z0-9-]+)\/play$/))) {
-    const hit = await db.run(`update games set plays = plays + 1 where id = ? and status = 'listed'`, m[1]);
-    need(hit === 1, 404, 'no_game', 'This game does not exist.');
+    await openTo(m[1]);
+    await db.run(`update games set plays = plays + 1 where id = ? and status = 'listed'`, m[1]);
     await db.run(`insert into plays(game_id, user_id, at) values (?, ?, ?)`, m[1], user?.id ?? null, now);
     return json({ ok: true });
   }
@@ -278,7 +364,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     const score = Math.floor(Number(b.score));
     const board = str(b.board, 32) || 'main';
     need(Number.isFinite(score) && score >= 0 && score <= 1e12, 400, 'bad_score', 'That score is not valid.');
-    need(await db.get(`select 1 as x from games where id = ? and status = 'listed'`, m[1]), 404, 'no_game', 'This game does not exist.');
+    await openTo(m[1]);
     await db.run(`insert into scores(game_id, user_id, board, score, at) values (?, ?, ?, ?, ?)
       on conflict(game_id, user_id, board) do update set score = excluded.score, at = excluded.at where excluded.score > scores.score`, m[1], u.id, board, score, now);
     const best = await db.get(`select score from scores where game_id = ? and user_id = ? and board = ?`, m[1], u.id, board);
@@ -297,7 +383,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
 
   if ((m = match('GET', /^\/api\/games\/([a-z0-9-]+)\/comments$/))) {
     // Everyone sees what was reviewed; the writer also sees their own comments that wait or were turned down.
-    const rows = await db.all(`select c.id, u.name, c.body, c.status, c.at, c.user_id = ? as mine from comments c join users u on u.id = c.user_id
+    const rows = await db.all(`select c.id, u.id as user, u.name, ${AVATAR}, c.body, c.status, c.at, c.user_id = ? as mine from comments c join users u on u.id = c.user_id
       where c.game_id = ? and (c.status = 'shown' or c.user_id = ?) order by c.id desc limit 100`, user?.id ?? '', m[1], user?.id ?? '');
     return json({ comments: rows.map((c) => ({ ...c, mine: !!c.mine })) });
   }
@@ -342,10 +428,10 @@ async function route(req: Request, deps: Deps): Promise<Response> {
       try { await db.run(`insert into friend_codes(user_id, code) values (?, ?)`, u.id, fresh); code = fresh; } catch { /* taken */ }
     }
     need(code, 500, 'internal', 'Something went wrong on our side.');
-    const friends = await db.all(`select u.id, u.name, f.accepted_at as since from friends f join users u on u.id = case when f.from_id = ? then f.to_id else f.from_id end
+    const friends = await db.all(`select u.id, u.name, ${AVATAR}, f.accepted_at as since from friends f join users u on u.id = case when f.from_id = ? then f.to_id else f.from_id end
       where (f.from_id = ? or f.to_id = ?) and f.accepted_at is not null and u.banned_at is null order by u.name`, u.id, u.id, u.id);
-    const incoming = await db.all(`select u.id, u.name, f.at from friends f join users u on u.id = f.from_id where f.to_id = ? and f.accepted_at is null and u.banned_at is null order by f.at desc`, u.id);
-    const outgoing = await db.all(`select u.id, u.name, f.at from friends f join users u on u.id = f.to_id where f.from_id = ? and f.accepted_at is null order by f.at desc`, u.id);
+    const incoming = await db.all(`select u.id, u.name, ${AVATAR}, f.at from friends f join users u on u.id = f.from_id where f.to_id = ? and f.accepted_at is null and u.banned_at is null order by f.at desc`, u.id);
+    const outgoing = await db.all(`select u.id, u.name, ${AVATAR}, f.at from friends f join users u on u.id = f.to_id where f.from_id = ? and f.accepted_at is null order by f.at desc`, u.id);
     return json({ code, friends, incoming, outgoing });
   }
   if (is('POST', '/api/friends')) {
@@ -520,6 +606,20 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     need(hit === 1, 400, 'bad_status', 'This game is not waiting for review.');
     await db.run(`insert into reviews(game_id, verdict, by_kind, by_id, note, at) values (?, ?, 'admin', ?, ?, ?)`, m[1], verdict, a.id, note || null, now);
     await record('review_' + verdict, m[1], note);
+    return json({ ok: true });
+  }
+  if ((m = match('POST', /^\/api\/admin\/games\/([a-z0-9-]+)\/rating$/))) {
+    admin();
+    const rating = String((await body(req)).rating ?? '');
+    need(RATINGS.includes(rating), 400, 'bad_rating', 'Choose one of the age ratings.');
+    need((await db.run(`update games set rating = ?, updated_at = ? where id = ?`, rating, now, m[1])) === 1, 404, 'no_game', 'This game does not exist.');
+    await record('rating', m[1], rating);
+    return json({ ok: true });
+  }
+  if ((m = match('DELETE', /^\/api\/admin\/users\/([A-Za-z0-9_-]+)\/avatar$/))) {
+    admin();
+    need((await db.run(`delete from avatars where user_id = ?`, m[1])) === 1, 404, 'no_avatar', 'This player has no picture.');
+    await record('avatar_removed', m[1]);
     return json({ ok: true });
   }
   if ((m = match('POST', /^\/api\/admin\/games\/([a-z0-9-]+)\/status$/))) {

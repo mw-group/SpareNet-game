@@ -8,13 +8,14 @@ import { api, errorText, useApi } from '../api';
 import { day } from '../data';
 import { useT } from '../i18n';
 import { Link } from '../router';
+import { Avatar } from '../avatar';
 import { Button, Card, Empty, IconButton, Modal, PageHead, Pager, Pill, Place, Table, cx, inputClass, toast, usePaged } from '../ui';
 
 const tabClass = (on: boolean) => cx('rounded-full px-3 py-1 text-[13px] font-medium', on ? 'bg-pri text-pri-ink' : 'text-dim hover:text-ink');
 
 // ───────── Leaderboard of one game ─────────
 
-interface RankRow { name: string; score: number; me: boolean }
+interface RankRow { user: string; name: string; avatar: string | null; score: number; me: boolean }
 
 export function RankCard({ gameId, turn }: { gameId: string; turn: number }) {
   const t = useT();
@@ -44,7 +45,8 @@ export function RankCard({ gameId, turn }: { gameId: string; turn: number }) {
           {rows.slice(0, 10).map((x, i) => (
             <li key={x.name + i} className={cx('flex items-center gap-3 rounded-xl px-2 py-1.5', x.me && 'bg-pri-s')}>
               <Place n={i + 1} size={24} />
-              <span className="flex-1 truncate">{x.name}{x.me && <span className="ml-1.5 text-[13px] text-dim">{t('(you)', '（あなた）', '（你）')}</span>}</span>
+              <Link to={'/u/' + x.user} className="shrink-0"><Avatar id={x.user} name={x.name} avatar={x.avatar} size={26} /></Link>
+              <span className="flex-1 truncate"><Link to={'/u/' + x.user} className="hover:underline">{x.name}</Link>{x.me && <span className="ml-1.5 text-[13px] text-dim">{t('(you)', '（あなた）', '（你）')}</span>}</span>
               <span className="num text-dim">{x.score.toLocaleString()}</span>
             </li>
           ))}
@@ -63,7 +65,7 @@ export function RankCard({ gameId, turn }: { gameId: string; turn: number }) {
 
 // ───────── Comments under a game ─────────
 
-interface Comment { id: number; name: string; body: string; status: 'pending' | 'shown' | 'hidden'; at: string; mine: boolean }
+interface Comment { id: number; user: string; avatar: string | null; name: string; body: string; status: 'pending' | 'shown' | 'hidden'; at: string; mine: boolean }
 const MAX = 500;
 
 export function Comments({ gameId, open }: { gameId: string; open: boolean }) {
@@ -116,10 +118,10 @@ export function Comments({ gameId, open }: { gameId: string; open: boolean }) {
       <ul className="mt-4 space-y-3">
         {rows.map((c) => (
           <li key={c.id} className="flex gap-3" data-comment={c.status}>
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-pri-s font-semibold uppercase text-pri">{[...c.name][0] ?? '?'}</span>
+            <Link to={'/u/' + c.user} className="shrink-0"><Avatar id={c.user} name={c.name} avatar={c.avatar} size={36} /></Link>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px]">
-                <span className="font-medium">{c.name}</span>
+                <Link to={'/u/' + c.user} className="font-medium hover:underline">{c.name}</Link>
                 <span className="text-mute">{day(c.at)}</span>
                 {c.status === 'pending' && <Pill tone="warn">{t('Being checked, only you see it', '確認中（あなただけに表示）', '审核中，只有你能看到')}</Pill>}
                 {c.status === 'hidden' && <Pill tone="err">{t('Not shown to others', 'ほかの人には非表示', '未对他人显示')}</Pill>}
@@ -143,14 +145,14 @@ export function Comments({ gameId, open }: { gameId: string; open: boolean }) {
 
 // ───────── Friends ─────────
 
-interface Person { id: string; name: string; at?: string; since?: string }
+interface Person { id: string; name: string; avatar?: string | null; at?: string; since?: string }
 interface FriendsData { code: string; friends: Person[]; incoming: Person[]; outgoing: Person[] }
 
 function PersonRow({ p, note, children }: { p: Person; note?: string; children: React.ReactNode }) {
   return (
     <li className="flex items-center gap-3 px-4 py-2.5">
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-pri-s font-semibold uppercase text-pri">{[...p.name][0] ?? '?'}</span>
-      <span className="min-w-0 flex-1"><span className="block truncate font-medium">{p.name}</span>{note && <span className="block truncate text-[13px] text-dim">{note}</span>}</span>
+      <Link to={'/u/' + p.id} className="shrink-0"><Avatar id={p.id} name={p.name} avatar={p.avatar} size={36} /></Link>
+      <span className="min-w-0 flex-1"><Link to={'/u/' + p.id} className="block truncate font-medium hover:underline">{p.name}</Link>{note && <span className="block truncate text-[13px] text-dim">{note}</span>}</span>
       {children}
     </li>
   );
