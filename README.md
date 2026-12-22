@@ -9,6 +9,26 @@
 
 现在的阶段：核心和平台跳跃模块的 Cocos 实现已写完，用 `examples/jump.ts` 在无界面浏览器里跑通（键盘和手机触屏）。格子模块的实现用 `examples/slide.ts`（2048 玩法）跑通（键盘和触屏滑动）。
 
+## 怎么用一句话生成游戏（第一版，只生成程序）
+
+第一次先装依赖（Anthropic 官方 SDK 和 TypeScript，装在本目录的 `node_modules/`）：
+
+```
+npm install
+```
+
+然后：
+
+```
+node tools/generate.mjs "一句话描述游戏" --name 名字
+```
+
+- 结果在 `games/名字/main.ts`，同目录的 `gen.json` 记录每次调用的 token 数和花费。
+- key 从 `~/keys/game-anthropic.key` 读，不会打印。
+- 模型默认 `claude-opus-5-5`，用环境变量 `GAME_MODEL` 可以换。
+- 生成后自动检查：只能 import 引擎接口、不能用浏览器全局对象、TypeScript 类型检查。不通过会把错误发回给模型改，最多改两轮。
+- 现在不生成图片和声音，游戏用形状和文字来画。
+
 ## 怎么构建一个游戏
 
 ```

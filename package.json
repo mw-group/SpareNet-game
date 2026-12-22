@@ -1,0 +1,16 @@
+{
+  "name": "sparenets-game",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc -p .",
+    "generate": "node tools/generate.mjs",
+    "build": "node tools/build.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.24.0"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2"
+  }
+}
