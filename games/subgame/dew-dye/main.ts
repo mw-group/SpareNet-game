@@ -33,7 +33,7 @@ function titleScene(ctx: Ctx): void {
     if (k === '.') return;
     const x = -330 + i * 66, y = 570 - (i % 3) * 24;
     const g = new Group(ctx, look(k), x, y, L.drop);
-    s.each(() => g.at(x + 3 * Math.sin(ctx.time.now * 1.5 + i), y));
+    s.each(() => g.at(x + 2 * Math.sin(ctx.time.now + i), y));
   });
   const size = s.lang === 'en' ? 112 : 124;
   const back = s.text(0, 338, s.say('title'), size, '#ffffff', L.hud);
@@ -47,13 +47,13 @@ function titleScene(ctx: Ctx): void {
   ['p', 'l', 'g', 'l', 'o'].forEach((k, i) => {
     const x = -160 + i * 80, y = 62 + (i % 2) * 14 - x * 0.07;
     const g = new Group(ctx, look(k), x, y, L.drop);
-    if (k === 'l') s.each(() => { g.scale = 1 + 0.04 * Math.sin(ctx.time.now * 2.2 + i); g.refresh(); });
+    if (k === 'l') s.each(() => { g.scale = 1 + 0.02 * Math.sin(ctx.time.now * 1.5 + i); g.refresh(); });
   });
   const flying = new Group(ctx, look('awake'), 0, 0, L.effect);
   flying.scale = 1.3;
   s.each(() => {
-    const t = ctx.time.now * 0.8;
-    flying.angle = 10 * Math.sin(ctx.time.now * 20);
+    const t = ctx.time.now * 0.5;
+    flying.angle = 8 * Math.sin(t);
     flying.at(270 * Math.cos(t), 165 + 26 * Math.sin(t * 2));
   });
 

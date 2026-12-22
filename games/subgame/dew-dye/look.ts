@@ -2,7 +2,11 @@
 // A name listed in IMAGES is drawn from its file instead.
 
 /** Pictures by name. A name that is missing here is drawn from shapes. */
-export const IMAGES: Record<string, string> = {};
+export const IMAGES: Record<string, string> = {
+  r: 'r.png', y: 'y.png', b: 'b.png', o: 'o.png', p: 'p.png', g: 'g.png', w: 'w.png',
+  l: 'l.png', awake: 'awake.png', s: 's.png',
+  flower: 'flower.png', leaf: 'leaf.png', star: 'star.png', nostar: 'nostar.png',
+};
 
 /** One shape: circle [x, y, radius, colour] or box [x, y, width, height, colour, corner radius, angle]. */
 export type Part =

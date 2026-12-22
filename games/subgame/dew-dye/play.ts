@@ -55,10 +55,6 @@ export function playScene(ctx: Ctx, data?: unknown): void {
     return (drops[cell] = new Group(ctx, look(kind), xOf(cell), yOf(cell), L.drop, ['drop', 'c' + cell, kind]));
   };
   for (let cell = 0; cell < field.length; cell++) if (field[cell] !== '.') put(cell, field[cell]);
-  // Sleepers breathe.
-  s.each(() => {
-    for (let cell = 0; cell < field.length; cell++) if (field[cell] === 'l' && drops[cell]) { drops[cell].scale = 1 + 0.035 * Math.sin(ctx.time.now * 2.4 + cell); drops[cell].refresh(); }
-  });
 
   // ── the flower that shoots, the next drop, the shots left ──
   const leaf = new Group(ctx, look('leaf'), NEXT.x, NEXT.y - 6, L.hud);
@@ -70,9 +66,9 @@ export function playScene(ctx: Ctx, data?: unknown): void {
   let nextView: Group | null = new Group(ctx, look(next), NEXT.x, NEXT.y, L.hud + 2, ['next', next]);
   nextView.scale = 0.72;
   nextView.refresh();
-  s.text(NEXT.x, NEXT.y - 62, s.say('next'), 24, '#3d6b4d', L.hud);
+  s.text(NEXT.x, NEXT.y - 76, s.say('next'), 24, '#3d6b4d', L.hud);
   const shotText = s.text(232, NEXT.y, String(shots), 62, '#3d6b4d', L.hud);
-  s.text(232, NEXT.y - 62, s.say('shots'), 24, '#3d6b4d', L.hud);
+  s.text(232, NEXT.y - 76, s.say('shots'), 24, '#3d6b4d', L.hud);
   ctx.world.spawn({ x: NEXT.x, y: NEXT.y, tags: ['button', 'swap'] });
 
   // ── the thumb's track ──
@@ -105,7 +101,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
   const showAim = (): void => {
     flight = fly(field, angle);
     const gap = 36;
-    let skip = 62 + ((ctx.time.now * 60) % gap), n = 0;
+    let skip = 62, n = 0;
     for (let i = 1; i < flight.points.length; i++) {
       const a = flight.points[i - 1], b = flight.points[i];
       const long = Math.hypot(b.x - a.x, b.y - a.y);
@@ -241,7 +237,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
         g.layer = L.drop + 1;
         void s.run(0.95, (k) => { const t = k * 0.95; g.at(x + vx * t, y + up * t - 1500 * t * t); g.fade(1 - easeIn(k)); }).then(() => g.kill());
       });
-      if (o.fallen.length > 5) ctx.camera.shake(6, 0.2);
+      if (o.fallen.length > 5) ctx.camera.shake(3, 0.15);
     }
     const points = pointsOf(o) + (o.woken.length + fallenBugs) * PER_BUG;
     if (points) {
