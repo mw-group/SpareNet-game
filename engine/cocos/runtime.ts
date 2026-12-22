@@ -29,6 +29,39 @@ export function registerModule(name: string, factory: ModuleFactory): void {
 
 const MAX_DT = 1 / 30;
 
+/**
+ * Evens out the time between frames. The screen shows frames at an even pace, but the time measured between them
+ * wavers by a millisecond or so, and movement stepped with that time judders: a runner at 300 pixels a second went
+ * 4.5 to 5.5 pixels a frame (measured). So each frame is counted as a whole number of screen refreshes, and the
+ * small error left over is paid back a little every frame, so game time never drifts from real time.
+ */
+class FrameClock {
+  private recent: number[] = [];
+  private period = 0;
+  private owed = 0;
+  private static readonly RATES = [240, 165, 144, 120, 90, 75, 60, 50, 30];
+
+  step(raw: number): number {
+    if (!(raw > 0)) return 0;
+    this.recent.push(raw);
+    if (this.recent.length > 30) this.recent.shift();
+    if (this.recent.length < 10) return raw;
+    if (this.recent.length % 10 === 0 || this.period === 0) {
+      const middle = [...this.recent].sort((a, b) => a - b)[this.recent.length >> 1];
+      const rate = FrameClock.RATES.find((r) => Math.abs(middle * r - 1) < 0.06);
+      this.period = rate ? 1 / rate : middle;
+    }
+    const whole = Math.round(raw / this.period);
+    // A real stall (a hidden tab, a long load) is passed on as it is and nothing is owed for it.
+    if (whole < 1 || whole > 4) { this.owed = 0; return raw; }
+    let out = whole * this.period;
+    this.owed += raw - out;
+    const back = Math.max(-0.02 * this.period, Math.min(0.02 * this.period, this.owed * 0.05));
+    out += back; this.owed -= back;
+    return out;
+  }
+}
+
 export function parseColor(c: string | undefined, fallback = '#ffffff'): Color {
   return new Color().fromHEX(c ?? fallback);
 }
@@ -795,8 +828,10 @@ export class Runtime {
 
   sceneName = '';
 
-  update(rawDt: number): void {
+  private frames = new FrameClock();
+  update(measured: number): void {
     if (this.pending) this.enterPending();
+    const rawDt = this.frames.step(measured);
 
     // Pointer: taps go to dialogs first, then HUD buttons, then actors, then the game.
     const p = this.pointer;
