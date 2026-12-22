@@ -28,7 +28,7 @@ export default defineGame({
           s.button({ x: x + 70, y: y + 30, width: 126, height: 54, label: 'Next', style: kinds[0], onTap() {} });
           const d = s.button({ x: x - 70, y: y - 36, width: 126, height: 54, label: 'Locked', style: kinds[1] ?? kinds[0], onTap() { taps += 100; } });
           d.disabled = true;
-          s.button({ x: x + 70, y: y - 36, width: 126, height: 54, label: 'Menu', style: kinds[1] ?? kinds[0], onTap() {} });
+          s.button({ x: x + 70, y: y - 36, width: 126, height: 54, label: 'Menu', style: kinds[1] ?? kinds[0], onTap() { void ctx.ui.dialog({ title: 'Paused', text: 'Take a breath.', buttons: ['Resume', 'Restart', 'Quit'] }).then((n) => ctx.platform.event('chose', { n })); } });
           s.bar({ x, y: y - 92, width: 250, height: 24, value: 0.2 + i * 0.15 });
           if (i === 0) counter = b;
         });

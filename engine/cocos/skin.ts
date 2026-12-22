@@ -325,6 +325,25 @@ function create(rt: Runtime, given: SkinStyle | undefined): { api: Skin; frame()
     },
   };
 
+  // The engine's own dialog (ctx.ui.dialog) and screen buttons (ctx.ui.button) wear this skin too:
+  // the panel, the first dialog button as 'primary' where the set has one, the others ordinary.
+  rt.look = {
+    font: style.font,
+    panel(n, w, h) { new FaceView(rt, n, panelStyle(style.panels?.dialog ? 'dialog' : undefined), w, h, false); },
+    button(n, text, w, h, primary) {
+      const bs = buttonStyle(primary && style.buttons?.primary ? 'primary' : undefined);
+      new FaceView(rt, n, bs, w, h, true, { pressed: bs.pressedImage, disabled: bs.disabledImage });
+      const label = new Node('label');
+      label.layer = n.layer;
+      label.addComponent(UITransform);
+      n.addChild(label);
+      const edge = bs.image ? 0 : Math.max(0, bs.edge ?? 6);
+      label.setPosition(0, edge / 2, 0);
+      applyText(label.addComponent(Label), { size: 26, color: '#ffffff', font: style.font, ...bs.text, text });
+    },
+  };
+  rt.dialogText = { title: style.dialog?.title, text: style.dialog?.text };
+
   return {
     api,
     // Runs every frame, also while the game's clock stands still, so buttons of a pause screen still answer.

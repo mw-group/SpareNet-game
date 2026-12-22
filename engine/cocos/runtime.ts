@@ -804,9 +804,22 @@ export class Runtime {
     return this.uiItem(n);
   }
 
-  private buttonLook(n: Node, text: string, w: number, h: number) {
+  /**
+   * Set by the skin module for the current scene: the built-in dialog and buttons then take the game's own look
+   * instead of the plain one. Each function dresses a node of the given size whose anchor is its middle.
+   */
+  look: { panel(n: Node, w: number, h: number): void; button(n: Node, text: string, w: number, h: number, primary: boolean): void; font?: string } | null = null;
+
+  private buttonLook(n: Node, text: string, w: number, h: number, primary = false) {
     const tr = n.getComponent(UITransform)!;
     tr.setContentSize(w, h);
+    if (this.look) {
+      // The skin draws round the middle; a button anchored to a screen edge gets a holder there.
+      const holder = this.child(n, 'skin');
+      holder.setPosition(w * (0.5 - tr.anchorX), h * (0.5 - tr.anchorY), 0);
+      this.look.button(holder, text, w, h, primary);
+      return;
+    }
     const g = n.addComponent(Graphics);
     g.fillColor = parseColor('#4f5bd5');
     g.roundRect(-w * tr.anchorX, -h * tr.anchorY, w, h, 12);
@@ -845,24 +858,27 @@ export class Runtime {
       g.fillColor = parseColor('#000000b0');
       g.rect(-width / 2, -height / 2, width, height); g.fill();
       const w = Math.min(width - 48, 440), h = 150 + (d.text ? 44 : 0) + d.buttons.length * 76;
-      g.fillColor = parseColor('#1d2030');
-      g.roundRect(-w / 2, -h / 2, w, h, 18); g.fill();
+      const font = this.look?.font;
+      if (this.look) this.look.panel(this.child(shade, 'panel'), w, h);
+      else { g.fillColor = parseColor('#1d2030'); g.roundRect(-w / 2, -h / 2, w, h, 18); g.fill(); }
       let y = h / 2 - 60;
       const title = this.child(shade, 'title'); title.setPosition(0, y, 0);
-      applyText(title.addComponent(Label), { text: d.title, size: 36 });
-      if (d.text) { y -= 52; const t = this.child(shade, 'text'); t.setPosition(0, y, 0); applyText(t.addComponent(Label), { text: d.text, size: 24, color: '#b8bdd0' }); }
+      applyText(title.addComponent(Label), { text: d.title, size: 36, font, ...this.dialogText?.title });
+      if (d.text) { y -= 52; const t = this.child(shade, 'text'); t.setPosition(0, y, 0); applyText(t.addComponent(Label), { text: d.text, size: 24, color: '#b8bdd0', font, ...this.dialogText?.text }); }
       y -= 30;
       const taps: { node: Node; fn: () => void }[] = [];
       d.buttons.forEach((text, i) => {
         y -= 76;
         const b = this.child(shade, 'button'); b.setPosition(0, y + 12, 0);
-        this.buttonLook(b, text, w - 64, 60);
+        this.buttonLook(b, text, w - 64, 60, i === 0);
         taps.push({ node: b, fn: () => { this.modal = null; shade.destroy(); this.paused = wasPaused; done(i); } });
       });
       this.modal = taps;
     });
   }
 
+  /** Text styles for the dialog's title and message, from the skin. */
+  dialogText: { title?: Partial<TextDef>; text?: Partial<TextDef> } | null = null;
   private modal: { node: Node; fn: () => void }[] | null = null;
 
   private tapHud(list: { node: Node; fn: () => void }[], p: Vec2): boolean {
@@ -884,7 +900,7 @@ export class Runtime {
     this.pending = null;
     if (this.scene?.leave) this.scene.leave(this.ctx);
     for (const a of this.actors) a.kill();
-    this.actors = []; this.tweens = []; this.timers = []; this.hits = []; this.modules = []; this.hudTaps = [];
+    this.actors = []; this.tweens = []; this.timers = []; this.hits = []; this.modules = []; this.hudTaps = []; this.look = null; this.dialogText = null;
     this.hud.destroyAllChildren();
     this.clock = 0; this.timeScale = 1;
     this.cam.x = 0; this.cam.y = 0; this.cam.zoom = 1; this.cam.target = null; this.cam.shakeLeft = 0;

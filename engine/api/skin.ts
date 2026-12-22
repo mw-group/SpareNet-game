@@ -64,6 +64,12 @@ export interface SkinStyle {
   buttons?: Record<string, ButtonStyle>;
   panel?: Face;
   panels?: Record<string, Face>;
+  /**
+   * The engine's own dialog (ctx.ui.dialog, used for pause and confirm windows) wears the skin by itself: `panel`
+   * (or the panel kind named 'dialog' if there is one), its first button as the kind 'primary' if there is one,
+   * the other buttons ordinary, all in `font`. Here the title and the message get their text style.
+   */
+  dialog?: { title?: Partial<Omit<TextDef, 'text'>>; text?: Partial<Omit<TextDef, 'text'>> };
   /** A progress or health bar: the trough and what fills it. */
   bar?: { back?: Face; fill?: Face; padding?: number };
 }
@@ -124,6 +130,7 @@ export const SKINS: Record<'candy' | 'wood' | 'paper' | 'night' | 'neon' | 'ston
       quiet: { color: '#ffffff', color2: '#e6e2f0', edgeColor: '#b6b0c8', border: { color: '#ffffff', width: 3 }, text: { color: '#5a5470', outline: undefined } },
     },
     panel: { color: '#fffaf2', color2: '#ffeeda', radius: 28, border: { color: '#ffffff', width: 5 }, edge: 8, edgeColor: '#e2c49c', shadow: { color: '#00000050', dy: 8, blur: 16 } },
+    dialog: { title: { color: '#b93a2c', bold: true }, text: { color: '#7a6a5c' } },
     bar: { back: { color: '#00000055', radius: 12 }, fill: { color: '#ffd84a', color2: '#ff9d2e', radius: 10, gloss: 0.4 }, padding: 3 },
   },
   // Warm boards and brass: card, board and craft games.
@@ -134,6 +141,7 @@ export const SKINS: Record<'candy' | 'wood' | 'paper' | 'night' | 'neon' | 'ston
       danger: { color: '#d8553f', color2: '#b03a2a', edgeColor: '#742218', border: { color: '#5c1a12', width: 3 } },
     },
     panel: { color: '#f3e3c3', color2: '#e6cfa3', radius: 16, border: { color: '#8a5a2b', width: 5 }, edge: 6, edgeColor: '#6f451f', shadow: { color: '#00000060', dy: 8, blur: 14 } },
+    dialog: { title: { color: '#5a3216', bold: true }, text: { color: '#7a5a3a' } },
     bar: { back: { color: '#5a3216', radius: 8 }, fill: { color: '#e9c356', color2: '#c9902a', radius: 6, gloss: 0.3 }, padding: 3 },
   },
   // Flat ink on paper with a hand-cut feel: story, origami, quiet games.
@@ -144,6 +152,7 @@ export const SKINS: Record<'candy' | 'wood' | 'paper' | 'night' | 'neon' | 'ston
       quiet: { color: '#efe8d4', color2: '#e6dcc2' },
     },
     panel: { color: '#fffdf6', radius: 12, border: { color: INK, width: 3 }, edge: 6, edgeColor: '#cfc4a6', shadow: { color: '#00000030', dy: 5, blur: 0 } },
+    dialog: { title: { color: '#2a2433', bold: true }, text: { color: '#6a6478' } },
     bar: { back: { color: '#fffdf6', radius: 8, border: { color: INK, width: 3 } }, fill: { color: '#e8503a', radius: 4 }, padding: 5 },
   },
   // Deep blue lacquer with gold: night, festival and spirit games.
@@ -154,6 +163,7 @@ export const SKINS: Record<'candy' | 'wood' | 'paper' | 'night' | 'neon' | 'ston
       quiet: { color: '#2a2d57', color2: '#1b1d3d', border: { color: '#6f74b8', width: 2 }, text: { gradient: ['#e6e8ff', '#a9aee6'] } },
     },
     panel: { color: '#262a59', color2: '#161838', radius: 18, border: { color: '#e9c46a', width: 3 }, edge: 0, gloss: 0.08, shadow: { color: '#00000080', dy: 8, blur: 18 } },
+    dialog: { title: { gradient: ['#fff6d2', '#e9c46a'], bold: true } },
     bar: { back: { color: '#0e1026', radius: 9, border: { color: '#e9c46a', width: 2 } }, fill: { color: '#ffdf8a', color2: '#e0902e', radius: 6, gloss: 0.35 }, padding: 4 },
   },
   // Dark glass with bright rims: shooters, arcade, space.
@@ -164,6 +174,7 @@ export const SKINS: Record<'candy' | 'wood' | 'paper' | 'night' | 'neon' | 'ston
       quiet: { border: { color: '#5b6696', width: 2 }, shadow: { color: '#00000060', dy: 4, blur: 8 }, text: { color: '#aab4dc', shadow: undefined } },
     },
     panel: { color: '#161c36e8', color2: '#0b0f22e8', radius: 14, border: { color: '#4de3ff', width: 2 }, shadow: { color: '#4de3ff40', dy: 0, blur: 20 } },
+    dialog: { title: { color: '#dffaff', bold: true, shadow: { color: '#4de3ff', dy: 0, blur: 8 } } },
     bar: { back: { color: '#070a18', radius: 6, border: { color: '#4de3ff', width: 2 } }, fill: { color: '#7af7ff', color2: '#2aa8ff', radius: 3, gloss: 0.3 }, padding: 4 },
   },
   // Carved grey stone with moss green: adventure, ruins, tower defence.
@@ -174,6 +185,7 @@ export const SKINS: Record<'candy' | 'wood' | 'paper' | 'night' | 'neon' | 'ston
       danger: { color: '#d9644a', color2: '#a8402e', edgeColor: '#5e2015', text: { outline: { color: '#571c12', width: 3 } } },
     },
     panel: { color: '#d9dcd2', color2: '#b9beb2', radius: 10, border: { color: '#2f3635', width: 4 }, edge: 8, edgeColor: '#5a6361', shadow: { color: '#00000070', dy: 8, blur: 12 } },
+    dialog: { title: { color: '#2f3635', bold: true }, text: { color: '#5a6361' } },
     bar: { back: { color: '#2f3635', radius: 6 }, fill: { color: '#a6e06a', color2: '#5aa838', radius: 4, gloss: 0.3 }, padding: 3 },
   },
 };
