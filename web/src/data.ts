@@ -15,6 +15,8 @@ export interface Game {
   plays: number;
   likes: number;
   minutes: number;
+  /** How many people can play at the same time. */
+  players: number;
   status: GameStatus;
   featured: boolean;
   /** ISO times. */

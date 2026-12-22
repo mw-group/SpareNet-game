@@ -363,6 +363,11 @@ test('search: several genres, words, days, orientation, length of a round', asyn
   assert.ok((await ids('days=60&limit=100')).includes('meteor'));
   const upright = (await call('GET', '/api/games?orientation=portrait&limit=100')).body.games;
   assert.ok(upright.length > 0 && upright.every((g: any) => g.orientation === 'portrait'));
+  // No listed game is for two yet; one that is marked so is found.
+  assert.deepEqual(await ids('players=2&limit=100'), []);
+  await db.run(`update games set players = 2 where id = 'meteor'`);
+  assert.deepEqual(await ids('players=2&limit=100'), ['meteor']);
+  assert.equal((await call('GET', '/api/games/meteor')).body.game.players, 2);
   const short = (await call('GET', '/api/games?max_minutes=3&limit=100')).body.games;
   assert.ok(short.every((g: any) => g.minutes <= 3));
   const byLength = (await call('GET', '/api/games?sort=short&limit=100')).body.games.map((g: any) => g.minutes);

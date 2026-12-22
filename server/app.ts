@@ -90,7 +90,7 @@ function publicGame(g: Row, extra: Record<string, unknown> = {}) {
   return {
     id: g.id, title: g.title, blurb: g.blurb, category: g.category, orientation: g.orientation,
     cover: [g.cover_a, g.cover_b], status: g.status, featured: Number(g.featured) > 0, playable: g.playable === 1,
-    minutes: g.minutes, plays: g.plays, likes: g.likes ?? 0, creator: g.creator ?? '', created: g.created_at, updated: g.updated_at,
+    minutes: g.minutes, players: g.players ?? 1, plays: g.plays, likes: g.likes ?? 0, creator: g.creator ?? '', created: g.created_at, updated: g.updated_at,
     reviewNote: g.review_note ?? null, ...extra,
   };
 }
@@ -230,6 +230,9 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     if (days >= 1 && days <= 3650) { where.push('g.created_at >= ?'); params.push(new Date(Date.parse(now) - days * 86_400_000).toISOString()); }
     const orientation = url.searchParams.get('orientation');
     if (orientation === 'portrait' || orientation === 'landscape') { where.push('g.orientation = ?'); params.push(orientation); }
+    // Games that at least this many people can play at the same time.
+    const together = Math.floor(Number(url.searchParams.get('players')));
+    if (together >= 2) { where.push('g.players >= ?'); params.push(together); }
     // Length of one round, in minutes.
     const least = Math.floor(Number(url.searchParams.get('min_minutes'))), most = Math.floor(Number(url.searchParams.get('max_minutes')));
     if (least >= 1) { where.push('g.minutes >= ?'); params.push(least); }

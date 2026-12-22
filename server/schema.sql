@@ -42,6 +42,8 @@ create table if not exists games (
   featured     integer not null default 0,
   playable     integer not null default 0,
   minutes      integer not null default 3,
+  -- How many people can play at the same time (on one screen, or over the network later).
+  players      integer not null default 1,
   plays        integer not null default 0,
   review_note  text,
   created_at   text not null,
