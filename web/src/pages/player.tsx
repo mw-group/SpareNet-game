@@ -10,10 +10,11 @@ import { api, errorText, useApi, type ApiError } from '../api';
 import { CATEGORIES, categoryName, type Category, type Game } from '../data';
 import { compact, useT } from '../i18n';
 import { Link, navigate } from '../router';
+import { HomeShelves } from './discover';
 import { Comments, RankCard } from './social';
 import { Button, Card, Cover, coverUrl, Empty, IconButton, Modal, Pill, Select, cx, toast } from '../ui';
 
-function GameCard({ game, rank }: { game: Game; rank?: number }) {
+export function GameCard({ game, rank }: { game: Game; rank?: number }) {
   const t = useT();
   const card = useRef<HTMLDivElement>(null);
   // With a mouse the card leans toward the pointer and lifts off the page. Touch gets no tilt.
@@ -58,22 +59,6 @@ function GameCard({ game, rank }: { game: Game; rank?: number }) {
         </div>
       </div>
     </Link>
-  );
-}
-
-function Row({ title, to, games }: { title: string; to: string; games: Game[] }) {
-  const t = useT();
-  return (
-    <section className="mt-8">
-      <div className="mb-3 flex items-center justify-between">
-        <h2 className="text-lg font-semibold">{title}</h2>
-        <Link to={to} className="flex items-center gap-0.5 text-[13px] text-dim hover:text-ink">{t('See all', 'すべて見る', '查看全部')}<ChevronRight size={15} /></Link>
-      </div>
-      {/* Phones scroll the row sideways; wider screens show a grid. */}
-      <div className="row-scroll -mx-4 flex gap-3 overflow-x-auto px-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-4 xl:grid-cols-6 2xl:grid-cols-8">
-        {games.map((x) => <div key={x.id} className="w-40 shrink-0 sm:w-auto"><GameCard game={x} /></div>)}
-      </div>
-    </section>
   );
 }
 
@@ -346,8 +331,6 @@ export function HomePage() {
   const t = useT();
   const all = useApi<GameList>('/games?sort=popular&limit=24');
   const featured = useApi<GameList>('/games?featured=1');
-  const popular = useApi<GameList>('/games?sort=popular&limit=8');
-  const fresh = useApi<GameList>('/games?sort=new&limit=8');
   return (
     <>
       <IdeaBox games={all.data?.games ?? []} />
@@ -359,10 +342,7 @@ export function HomePage() {
         ))}
       </section>
 
-      <Loaded from={popular} empty={t('No games are listed yet.', 'まだゲームが公開されていません。', '还没有上架的游戏。')}>
-        {(games) => <Row title={t('Popular now', 'いま人気', '当前热门')} to="/rank" games={games} />}
-      </Loaded>
-      {!!fresh.data?.games.length && <Row title={t('New arrivals', '新着', '最新上架')} to="/browse?s=new" games={fresh.data.games} />}
+      <HomeShelves />
 
       <section className="mt-10 overflow-hidden rounded-3xl border border-line bg-card">
         <div className="flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
@@ -378,44 +358,6 @@ export function HomePage() {
 }
 
 const GRID = 'mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-7';
-
-export function BrowsePage() {
-  const t = useT();
-  const params = new URLSearchParams(location.search);
-  const first = params.get('c');
-  const [cat, setCat] = useState<Category | 'all'>(CATEGORIES.includes(first as Category) ? (first as Category) : 'all');
-  const [sort, setSort] = useState(params.get('s') === 'new' ? 'new' : 'popular');
-  const query = (params.get('q') ?? '').trim();
-  const ask = new URLSearchParams({ sort, limit: '100' });
-  if (cat !== 'all') ask.set('category', cat);
-  if (query) ask.set('q', query);
-  const list = useApi<GameList>('/games?' + ask);
-  return (
-    <>
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold tracking-tight">{query ? t(`Results for "${query}"`, `「${query}」の検索結果`, `“${query}”的搜索结果`) : t('Browse games', 'ゲームをさがす', '游戏分类')}</h1>
-        <Select value={sort} onChange={setSort} label={t('Sort', '並び順', '排序')} className="w-52" options={[
-          { value: 'popular', label: t('Most played', 'プレイ数', '最多人玩') },
-          { value: 'new', label: t('Newest', '新着順', '最新') },
-          { value: 'liked', label: t('Most liked', 'いいね数', '最多点赞') },
-        ]} />
-      </div>
-      <div className="row-scroll -mx-4 mt-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0">
-        {(['all', ...CATEGORIES] as const).map((c) => (
-          <button key={c} type="button" onClick={() => setCat(c)}
-            className={cx('shrink-0 rounded-full border px-4 py-2 text-[14px] transition', c === cat ? 'border-pri bg-pri text-pri-ink' : 'border-line bg-card text-dim hover:text-ink')}>
-            {c === 'all' ? t('All', 'すべて', '全部') : categoryName(c, t)}
-          </button>
-        ))}
-      </div>
-      <div className="mt-5">
-        <Loaded from={list} empty={t('No games match yet.', '該当するゲームはまだありません。', '还没有符合条件的游戏。')}>
-          {(games) => <div className={GRID.replace('mt-5 ', '')}>{games.map((x) => <GameCard key={x.id} game={x} />)}</div>}
-        </Loaded>
-      </div>
-    </>
-  );
-}
 
 export function FavoritesPage() {
   const t = useT();

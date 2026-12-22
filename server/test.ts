@@ -344,3 +344,27 @@ test('friends: code, request, accept, friends ranking, removing', async () => {
   assert.equal((await call('GET', '/api/friends', undefined, b)).body.friends.length, 0);
   assert.deepEqual((await call('GET', '/api/games/meteor/rank?friends=1', undefined, a)).body.rank.map((r: any) => r.score), [20, 10]);
 });
+
+test('search: several genres, words, days, orientation, length of a round', async () => {
+  const { call, db } = await world();
+  const ids = async (query: string) => (await call('GET', '/api/games?' + query)).body.games.map((g: any) => g.id);
+  const all = await ids('limit=100');
+  const two = (await call('GET', '/api/games?category=puzzle,arcade&limit=100')).body.games;
+  assert.ok(two.length > 0 && two.length < all.length);
+  assert.ok(two.every((g: any) => g.category === 'puzzle' || g.category === 'arcade'));
+  assert.deepEqual(await ids('category=nonsense&limit=100'), all);
+  // Both words must match, in any field; the creator's name counts.
+  assert.deepEqual(await ids('q=' + encodeURIComponent('star catcher')), ['meteor']);
+  assert.deepEqual(await ids('q=' + encodeURIComponent('star zzzz')), []);
+  assert.equal((await ids('q=metaware&limit=100')).length, all.length);
+  // A game published 40 days ago is outside "the last 30 days".
+  await db.run(`update games set created_at = ? where id = 'meteor'`, new Date(Date.now() - 40 * 86_400_000).toISOString());
+  assert.ok(!(await ids('days=30&limit=100')).includes('meteor'));
+  assert.ok((await ids('days=60&limit=100')).includes('meteor'));
+  const upright = (await call('GET', '/api/games?orientation=portrait&limit=100')).body.games;
+  assert.ok(upright.length > 0 && upright.every((g: any) => g.orientation === 'portrait'));
+  const short = (await call('GET', '/api/games?max_minutes=3&limit=100')).body.games;
+  assert.ok(short.every((g: any) => g.minutes <= 3));
+  const byLength = (await call('GET', '/api/games?sort=short&limit=100')).body.games.map((g: any) => g.minutes);
+  assert.deepEqual(byLength, [...byLength].sort((a: number, b: number) => a - b));
+});

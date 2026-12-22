@@ -6,8 +6,9 @@ import { LangProvider, useT } from './i18n';
 import { AdminShell, PlayerShell, StudioShell } from './layouts';
 import { AllGamesPage, CreatorsPage, FeaturedPage, ReviewPage } from './pages/admin';
 import { LogPage, SettingsPage, UsagePage } from './pages/admin-ops';
+import { SearchPage } from './pages/discover';
 import { CommentsAdminPage, FriendsPage } from './pages/social';
-import { BrowsePage, FavoritesPage, GamePage, HomePage, RankPage } from './pages/player';
+import { FavoritesPage, GamePage, HomePage, RankPage } from './pages/player';
 import { AssetsPage, CreatePage, EarningsPage, MyGamesPage } from './pages/studio';
 import { Link, Router, match, useLocationKey, usePath } from './router';
 import { Empty, ToastHost } from './ui';
@@ -32,7 +33,7 @@ function Routes() {
     return <AdminShell>{page}</AdminShell>;
   }
   const game = match('/g/:id', path);
-  const page = path === '/' ? <HomePage /> : path === '/browse' ? <BrowsePage key={key} /> : path === '/rank' ? <RankPage /> : path === '/favorites' ? <FavoritesPage /> : path === '/friends' ? <FriendsPage /> : game ? <GamePage id={game.id} /> : <NotFound />;
+  const page = path === '/' ? <HomePage /> : path === '/browse' ? <SearchPage key={key} /> : path === '/rank' ? <RankPage /> : path === '/favorites' ? <FavoritesPage /> : path === '/friends' ? <FriendsPage /> : game ? <GamePage id={game.id} /> : <NotFound />;
   return <PlayerShell>{page}</PlayerShell>;
 }
 

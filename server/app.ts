@@ -215,13 +215,28 @@ async function route(req: Request, deps: Deps): Promise<Response> {
   if (is('GET', '/api/games')) {
     const where = [`g.status = 'listed'`];
     const params: Value[] = [];
-    const category = url.searchParams.get('category');
-    if (category && CATEGORIES.includes(category)) { where.push('g.category = ?'); params.push(category); }
+    // One genre or several, separated by commas.
+    const cats = (url.searchParams.get('category') ?? '').split(',').filter((c) => CATEGORIES.includes(c));
+    if (cats.length) { where.push(`g.category in (${cats.map(() => '?').join(', ')})`); params.push(...cats); }
+    // Every word must be somewhere in the title, the description or the creator's name.
     const q = (url.searchParams.get('q') ?? '').trim().slice(0, 60);
-    if (q) { where.push(`(g.title like ? escape '\\' or g.blurb like ? escape '\\')`); const like = '%' + q.replace(/[\\%_]/g, '\\$&') + '%'; params.push(like, like); }
+    for (const word of q.split(/\s+/).filter(Boolean).slice(0, 5)) {
+      where.push(`(g.title like ? escape '\\' or g.blurb like ? escape '\\' or u.name like ? escape '\\')`);
+      const like = '%' + word.replace(/[\\%_]/g, '\\$&') + '%';
+      params.push(like, like, like);
+    }
+    // Published within the last so many days.
+    const days = Math.floor(Number(url.searchParams.get('days')));
+    if (days >= 1 && days <= 3650) { where.push('g.created_at >= ?'); params.push(new Date(Date.parse(now) - days * 86_400_000).toISOString()); }
+    const orientation = url.searchParams.get('orientation');
+    if (orientation === 'portrait' || orientation === 'landscape') { where.push('g.orientation = ?'); params.push(orientation); }
+    // Length of one round, in minutes.
+    const least = Math.floor(Number(url.searchParams.get('min_minutes'))), most = Math.floor(Number(url.searchParams.get('max_minutes')));
+    if (least >= 1) { where.push('g.minutes >= ?'); params.push(least); }
+    if (most >= 1) { where.push('g.minutes <= ?'); params.push(most); }
     const featured = url.searchParams.get('featured') === '1';
     if (featured) where.push('g.featured > 0');
-    const order = featured ? 'g.featured asc' : { popular: 'g.plays desc, g.created_at desc', new: 'g.created_at desc', liked: 'likes desc, g.plays desc' }[url.searchParams.get('sort') ?? 'popular'] ?? 'g.plays desc';
+    const order = featured ? 'g.featured asc' : { popular: 'g.plays desc, g.created_at desc', new: 'g.created_at desc', liked: 'likes desc, g.plays desc', short: 'g.minutes asc, g.plays desc', name: 'g.title collate nocase asc' }[url.searchParams.get('sort') ?? 'popular'] ?? 'g.plays desc';
     const limit = Math.min(100, Math.max(1, Number(url.searchParams.get('limit')) || 60));
     const rows = await db.all(`select ${GAME_COLUMNS} from games g join users u on u.id = g.owner_id where ${where.join(' and ')} order by ${order} limit ${limit}`, ...params);
     return json({ games: rows.map((g) => publicGame(g)) });
