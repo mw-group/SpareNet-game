@@ -305,10 +305,10 @@ export function playScene(ctx: Ctx, data?: unknown): void {
   const pause = (): void => {
     if (party) { if (!sheet && !menu) friendsMenu(); return; }
     if (covered || size < 0.9) return;
-    covered = true;
+    covered = true; ctx.platform.mayLeave(true);
     const p = new Panel(s, 640, s.say('paused'));
-    p.button(0, 170, 420, 92, s.say('goOn'), RED, 'resume', () => { p.close(); covered = false; });
-    p.button(0, 50, 420, 80, s.say('help'), GREEN, 'help', () => { p.close(); showHelp(s, () => { covered = false; }); });
+    p.button(0, 170, 420, 92, s.say('goOn'), RED, 'resume', () => { p.close(); covered = false; ctx.platform.mayLeave(false); });
+    p.button(0, 50, 420, 80, s.say('help'), GREEN, 'help', () => { p.close(); showHelp(s, () => { covered = false; ctx.platform.mayLeave(false); }); });
     p.button(0, -60, 420, 80, s.say('again'), GREEN, 'again', () => go(index));
     p.button(0, -170, 420, 80, s.say('toHoles'), GREEN, 'holes', () => ctx.goto('holes'));
   };
@@ -320,10 +320,10 @@ export function playScene(ctx: Ctx, data?: unknown): void {
   const ghosts = party ? new Ghosts(s, party, hole) : null;
   const row = party ? tags(s, party) : null;
   const friendsMenu = (): void => {
-    covered = true;
-    const p = menu = new Panel(s, online ? 520 : 560, s.say(online ? 'menu' : 'paused')), shut = (): void => { p.close(); menu = null; covered = false; };
+    covered = true; ctx.platform.mayLeave(true);
+    const p = menu = new Panel(s, online ? 520 : 560, s.say(online ? 'menu' : 'paused')), shut = (): void => { p.close(); menu = null; covered = false; ctx.platform.mayLeave(false); };
     p.button(0, 130, 420, 92, s.say('goOn'), RED, 'resume', shut);
-    p.button(0, 10, 420, 80, s.say('help'), GREEN, 'help', () => { shut(); if (!sheet) { covered = true; showHelp(s, () => { covered = !!sheet; }); } });
+    p.button(0, 10, 420, 80, s.say('help'), GREEN, 'help', () => { shut(); if (!sheet) { covered = true; ctx.platform.mayLeave(true); showHelp(s, () => { covered = !!sheet; ctx.platform.mayLeave(false); }); } });
     p.button(0, -100, 420, 80, s.say(online ? 'leave' : 'toTitle'), GREEN, 'leave', () => { party!.room?.leave(); ctx.goto('title'); });
     if (online) p.text(0, -190, s.say('goesOn'), 25, GREY);
   };
@@ -370,7 +370,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
       if (!party.complete || sheet) return;
       // Everybody is in: a breath, then the score sheet.
       if ((quiet += dt) < 1.4) return;
-      menu?.close(); menu = null;
+      menu?.close(); menu = null; ctx.platform.mayLeave(false);
       covered = true;
       sheet = new Sheet(s, party);
     });
