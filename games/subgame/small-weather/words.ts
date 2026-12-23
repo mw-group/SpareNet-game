@@ -18,7 +18,7 @@ export const FOOD: Record<string, Line> = {
 };
 /** What each food does, in the words of Miss Quill. */
 export const FOOD_NOTE: Record<string, Line> = {
-  dew: ['makes it wetter', 'しっとりする', '更湿润'], tea: ['warm, a little wet', 'あたたかく、少ししっとり', '暖和，有点湿'], candle: ['warm and dry', 'あたたかく、からっと', '暖和又干爽'],
+  dew: ['makes it wetter', 'しっとりする', '更湿润'], tea: ['warm and wet', 'ほかほか、しっとり', '暖和，有点湿'], candle: ['warm and dry', 'ほかほか、からっと', '暖和又干爽'],
   ice: ['makes it colder', '冷たくなる', '更冷'], fizz: ['makes it wilder', '元気になる', '更闹腾'], camomile: ['calm and dry', '静かに、からっと', '安静又干爽'],
 };
 export const PLACES: Record<string, Line> = { meadow: ['The meadow', '草原', '草地'], harbour: ['The harbour', '港', '港口'], town: ['Over the roofs', '屋根の上', '屋顶上空'], hill: ['The mountain', '山の上', '山上'] };
@@ -62,10 +62,10 @@ export const WORDS: Record<string, Line> = {
   whichFood: ['What is there to eat?', '何を食べようか', '吃点什么？'], whichPlace: ['Where to?', 'どこへ行こう', '去哪儿？'], whichTune: ['Which tune?', 'どの曲にしよう', '放哪一首？'], back: ['Back', 'もどる', '返回'],
   fav: ['its favourite', '大好物', '它最爱吃的'],
   walkHelp: ['Pull * with your finger. It eats whatever it touches.', '指で*をひっぱろう。さわったものは、なんでも食べる。', '用手指带着*飞，碰到什么它就吃什么。'],
-  walkKeys: ['Steer * with the arrows or the stick. It eats whatever it touches.', '矢印かスティックで*を動かそう。さわったものは、なんでも食べる。', '用方向键或摇杆带着*飞，碰到什么它就吃什么。'],
+  walkKeys: ['Lead * with the mouse, the arrows or the stick. It eats whatever it touches.', 'マウスか矢印かスティックで、*をみちびこう。さわったものは、なんでも食べる。', '按住鼠标，或用方向键、摇杆，带着*飞。碰到什么它就吃什么。'],
   musicHelp: ['Tap when a note reaches the comb.', '音がくしにとどいたら、タップ。', '音符碰到梳齿时，点一下。'],
   strokeHelp: ['Stroke * slowly to and fro.', '*を、ゆっくり、なでてあげよう。', '慢慢地来回摸摸*。'],
-  strokeKeys: ['Stroke * with left and right.', '左右の矢印で、*をなでよう。', '用左右方向键摸摸*。'],
+  strokeKeys: ['Stroke * to and fro with the mouse, or press left and right.', 'マウスで、ゆっくりなでよう。左右の矢印でも、なでられる。', '按住鼠标来回摸摸*，也可以按左右方向键。'],
   granted: ['Just what it wanted', 'それが、ほしかった', '正合它的心意'], loved: ['Its favourite!', '大好物だ', '是它最爱吃的！'],
   wetter: ['wetter', 'しっとり', '更湿'], drier: ['drier', 'からっと', '更干'], warmer: ['warmer', 'あたたかく', '更暖'], colder: ['colder', 'ひんやり', '更冷'], wilder: ['wilder', '元気に', '更闹'], calmer: ['calmer', 'おだやかに', '更静'],
   cold: ['cold', '冷', '冷'], warm: ['warm', '温', '暖'], dry: ['dry', 'かわき', '干'], wet: ['wet', 'しめり', '湿'], calm: ['calm', '静か', '静'], wild: ['wild', '元気', '闹'],

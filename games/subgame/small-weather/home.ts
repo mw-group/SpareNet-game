@@ -74,7 +74,7 @@ export class Home {
     const s = this.s;
     if (!this.head) {
       s.box(0, 482, 676, 84, '#fffaf0ee', L.hud, 26);
-      this.head = { day: s.sign(-225, 592, '', 44, CREAM, L.hud), sub: s.text(-225, 552, '', 23, CREAM, L.hud) };
+      this.head = { day: s.sign(-212, 592, '', 44, CREAM, L.hud), sub: s.text(-212, 552, '', 22, CREAM, L.hud) };
       const pairs: [string, string, string][] = [['cold', 'warm', '#f0a25a'], ['dry', 'wet', '#5c9ed8'], ['calm', 'wild', '#a48ad0']];
       pairs.forEach(([a, b, color], i) => {
         const x = -218 + i * 218;
@@ -223,7 +223,7 @@ export class Home {
     if (id === 'stroke' || id === 'alone') return Promise.resolve('');
     const { s, l } = this, h = new Heap(), ids: string[] = id === 'food' ? FOOD_IDS : id === 'walk' ? PLACE_IDS : TUNE_IDS;
     const names = id === 'food' ? FOOD : id === 'walk' ? PLACES : TUNE, notes = id === 'food' ? FOOD_NOTE : id === 'walk' ? PLACE_NOTE : TUNE_NOTE;
-    const cols = id === 'music' ? 1 : 2, rows = Math.ceil(ids.length / cols), w = cols === 1 ? 560 : 312, tall = rows * 122 + 160, top = -616 + tall;
+    const cols = id === 'food' ? 2 : 1, rows = Math.ceil(ids.length / cols), w = cols === 1 ? 580 : 326, tall = rows * 122 + 160, top = -616 + tall;
     s.deep++;
     return new Promise((done) => {
       const before = s.onBack, shut = (v: string | null): void => { s.onBack = before; h.clear(); s.deep--; done(v); };
@@ -232,13 +232,13 @@ export class Home {
       h.add(s.panel('ui-paper', 0, -616 + tall / 2, 696, tall, L.shade));
       h.add(s.sign(0, top - 44, s.say(id === 'food' ? 'whichFood' : id === 'walk' ? 'whichPlace' : 'whichTune'), 32, INK, L.shade + 1));
       ids.forEach((v, i) => {
-        const x = cols === 1 ? 0 : -162 + (i % 2) * 324, y = top - 130 - Math.floor(i / cols) * 122, fav = id === 'food' && l.fav === v && l.liked;
+        const x = cols === 1 ? 0 : -165 + (i % 2) * 330, y = top - 130 - Math.floor(i / cols) * 122, fav = id === 'food' && l.fav === v && l.liked;
         const b = h.add(s.button({ x: x, y: y, w: w, h: 114, label: '', layer: L.shade + 1, tag: 'pick-' + v, go: () => shut(v) }));
         const pic = id === 'food' ? 'f-' + v : id === 'walk' ? 'k-' + ({ meadow: 'dew', harbour: 'gust', town: 'ember', hill: 'frost' } as Record<string, string>)[v] : 'k-note';
-        b.all.push(s.pic(pic, x - w / 2 + 58, y + 2, L.shade + 2, id === 'food' ? 0.58 : 0.8));
-        const tx = x + 48, room = w - 128, fit = (t: string, max: number): number => Math.min(max, room / Math.max(1, s.long(t, 1)));
+        b.all.push(s.pic(pic, x - w / 2 + 54, y + 2, L.shade + 2, id === 'food' ? 0.58 : 0.8));
+        const tx = x + 42, room = w - 118, fit = (t: string, max: number): number => Math.min(max, room / Math.max(1, s.long(t, 1)));
         const name = s.line(names[v]), note = fav ? s.say('fav') : s.line(notes[v]);
-        b.all.push(s.text(tx, y + 20, name, fit(name, 27), INK, L.shade + 2), s.text(tx, y - 20, note, fit(note, 21), fav ? '#c2574a' : SOFT, L.shade + 2));
+        b.all.push(s.text(tx, y + 20, name, fit(name, 28), INK, L.shade + 2), s.text(tx, y - 20, note, fit(note, 25), fav ? '#c2574a' : SOFT, L.shade + 2));
       });
       h.add(s.button({ x: 0, y: -570, w: 220, h: 70, label: s.say('back'), layer: L.shade + 1, tag: 'back', size: 25, go: () => shut(null) }));
       if (s.ctx.input.device !== 'touch') s.lead('pick-' + ids[0]);

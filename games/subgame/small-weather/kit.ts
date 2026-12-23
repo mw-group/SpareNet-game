@@ -44,7 +44,9 @@ export function wrap(text: string, size: number, width: number): string {
 }
 
 /** Something that can be pressed, and reached with keys or a gamepad. */
-export interface Spot { x: number; y: number; w: number; h: number; layer: number; go: () => void; deep: number; tag: string; alive: () => boolean; focus?: () => void; off?: boolean }
+export interface Spot { x: number; y: number; w: number; h: number; layer: number; go: () => void; deep: number; tag: string; alive: () => boolean; focus?: () => void; off?: boolean; born: number }
+/** What has only just appeared cannot be pressed yet, so that a quick second tap never hits what came up under the finger. */
+const FRESH = 0.35;
 
 export class Stage {
   ctx: Ctx;
@@ -116,7 +118,7 @@ export class Stage {
   // ───────── pressing ─────────
 
   spot(s: { x: number; y: number; w: number; h: number; layer: number; go: () => void; tag?: string; alive: () => boolean; focus?: () => void; off?: boolean }): Spot {
-    const made: Spot = { ...s, tag: s.tag ?? '', deep: this.deep };
+    const made: Spot = { ...s, tag: s.tag ?? '', deep: this.deep, born: this.ctx.time.now };
     this.spots.push(made);
     // Only so that an automatic playtest can find it.
     if (made.tag) { const mark = this.ctx.world.spawn({ x: s.x, y: s.y, tags: ['button', made.tag] }); this.each(() => { if (made.alive()) { mark.x = made.x; mark.y = made.y; } else mark.kill(); }, () => mark.alive); }
@@ -126,6 +128,7 @@ export class Stage {
   lead(tag: string): void { this.at = this.open().filter((v) => v.tag === tag)[0] ?? null; }
   private open(): Spot[] { return this.spots.filter((v) => v.deep === this.deep && v.alive()); }
 
+  private young(v: Spot): boolean { return this.ctx.time.now - v.born < FRESH; }
   private press(): void {
     const { input } = this.ctx, st = input.stick('walk'), push = Math.hypot(st.x, st.y) > 0.6, fresh = push && !this.pushed;
     this.pushed = push;
@@ -135,8 +138,8 @@ export class Stage {
     if (p.pressed) {
       this.at = null;
       const hit = this.open().filter((v) => Math.abs(p.x - v.x) <= v.w / 2 && Math.abs(p.y - v.y) <= v.h / 2).sort((a, b) => b.layer - a.layer)[0];
-      if (hit) hit.go(); else this.onGround?.(p.x, p.y);
-    } else if (input.pressed('use')) { if (this.at) this.at.go(); else if (this.onUse && !this.deep) this.onUse(); else this.open()[0]?.go(); }
+      if (hit) { if (!this.young(hit)) hit.go(); } else this.onGround?.(p.x, p.y);
+    } else if (input.pressed('use')) { const v = this.at ?? this.open()[0]; if (this.at || !this.onUse || this.deep) { if (v && !this.young(v)) v.go(); } else this.onUse(); }
     else if (input.pressed('back')) this.onBack?.();
     else if (fresh && (this.steer || this.deep > 0)) this.move(st.x, st.y);
     const v = input.device === 'touch' || (!this.steer && !this.deep) ? null : this.at;
