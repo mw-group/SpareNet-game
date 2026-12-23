@@ -18,7 +18,7 @@
         "does": "Move"
       },
       {
-        "input": "Esc, P or Enter, or the pause button",
+        "input": "Esc or P, X on a gamepad, or the pause button",
         "does": "Pause"
       }
     ],
@@ -50,7 +50,7 @@
         "does": "移動"
       },
       {
-        "input": "Esc、P、Enter、または一時停止ボタン",
+        "input": "Esc、P、ゲームパッドのX、または一時停止ボタン",
         "does": "一時停止"
       }
     ],
@@ -82,7 +82,7 @@
         "does": "移动"
       },
       {
-        "input": "Esc、P、回车，或暂停按钮",
+        "input": "Esc、P，手柄 X 键，或暂停按钮",
         "does": "暂停"
       }
     ],

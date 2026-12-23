@@ -86,12 +86,15 @@ function dress(ctx: Ctx): void {
   small = skin(ctx, SMALL_BAR); sk = skin(ctx, STYLE); fire = fx(ctx, { layer: LAYER.spark, limit: 560 });
 }
 
+/** Middle of the pause button, from the middle of the picture. */
+const PAUSE_AT = { x: W / 2 - 58, y: -H / 2 + 56 };
+
 // ───────── Text ─────────
 
 const TEXT = {
   ja: {
     title: '百鬼夜行', subtitle: '夜明けまで、生きのびろ', start: 'はじめる', best: 'ベスト', rank: 'ランキング',
-    hintMove: '指でドラッグ / 矢印キーで移動', hintAttack: 'お札は自動で飛ぶ。よけて生きのびよう', hintGem: '魂を集めると強くなる', hintLantern: '石灯籠にふれると火がともり、妖怪を焼く',
+    hintMove: '指でドラッグして移動|矢印キーで移動|左スティックで移動', hintAttack: 'お札は自動で飛ぶ。よけて生きのびよう', hintGem: '魂を集めると強くなる', hintLantern: '石灯籠にふれると火がともり、妖怪を焼く',
     level: 'Lv', choose: 'ひとつ選ぶ', isNew: 'NEW', pause: 'ひと休み', resume: 'つづける', retry: 'もう一度', home: 'タイトルへ',
     dawnIn: '夜明けまで', bossWarn: '夜の主が来る', bossName: '夜の主', swarm: '妖の群れ', elite: '大妖怪', win: '夜明け', winBoss: '夜の主を祓った',
     lose: '力尽きた', revive: '広告を見て復活', giveUp: 'あきらめる', reviveTitle: 'まだ戦える？',
@@ -99,7 +102,7 @@ const TEXT = {
   },
   zh: {
     title: '百鬼夜行', subtitle: '活到天亮', start: '开始', best: '最高分', rank: '排行榜',
-    hintMove: '手指拖动 / 方向键移动', hintAttack: '符咒会自动飞出，躲开妖怪活下去', hintGem: '收集魂魄会变强', hintLantern: '碰一下石灯笼，点起火来烧妖怪',
+    hintMove: '手指拖动来移动|方向键移动|左摇杆移动', hintAttack: '符咒会自动飞出，躲开妖怪活下去', hintGem: '收集魂魄会变强', hintLantern: '碰一下石灯笼，点起火来烧妖怪',
     level: 'Lv', choose: '选择一项', isNew: 'NEW', pause: '歇一会儿', resume: '继续', retry: '再来一次', home: '回到标题',
     dawnIn: '距离天亮', bossWarn: '夜之主来了', bossName: '夜之主', swarm: '妖怪成群', elite: '大妖怪', win: '天亮了', winBoss: '祓除了夜之主',
     lose: '力竭倒下', revive: '看广告复活', giveUp: '放弃', reviveTitle: '还能再战？',
@@ -107,7 +110,7 @@ const TEXT = {
   },
   en: {
     title: 'HYAKKI', subtitle: 'Survive the night parade', start: 'Start', best: 'Best', rank: 'Ranking',
-    hintMove: 'Drag, or use the arrow keys, to move', hintAttack: 'Talismans fly on their own. Stay alive', hintGem: 'Collect souls to grow stronger', hintLantern: 'Touch a stone lantern: its fire burns yokai',
+    hintMove: 'Drag to move|Move with the arrow keys|Move with the left stick', hintAttack: 'Talismans fly on their own. Stay alive', hintGem: 'Collect souls to grow stronger', hintLantern: 'Touch a stone lantern: its fire burns yokai',
     level: 'Lv', choose: 'Choose one', isNew: 'NEW', pause: 'Paused', resume: 'Resume', retry: 'Try again', home: 'Title',
     dawnIn: 'Until dawn', bossWarn: 'The Lord of the Night comes', bossName: 'Lord of the Night', swarm: 'A swarm gathers', elite: 'A great yokai', win: 'Dawn breaks', winBoss: 'The Lord is banished',
     lose: 'You fell', revive: 'Watch an ad to revive', giveUp: 'Give up', reviveTitle: 'Fight on?',
@@ -361,7 +364,7 @@ class Menu {
       sfx(this.ctx, 'tap', 0.4);
     }
     if (this.cursor.visible) { const b = this.boxes[this.sel]; this.cursor.x = b.x; this.cursor.y = b.y; }
-    if (this.ctx.input.pressed('menu') && this.wait <= 0) {
+    if ((this.ctx.input.pressed('ok') || this.ctx.input.pressed('menu')) && this.wait <= 0) {
       if (this.direct || this.cursor.visible) this.choose();
       else this.cursor.visible = true;
     }
@@ -540,6 +543,7 @@ class Run {
   private chainAt = -9;
   private queued = 0;
   private kills = 0;
+  private rest: Actor[] = [];
   private bossDown = false;
   private music: Score;
   private up: Record<UpId, number> = { ofuda: 1, haste: 0, power: 0, pierce: 0, barrier: 0, shiki: 0, thunder: 0, bell: 0, sandal: 0, sake: 0, peach: 0 };
@@ -667,7 +671,8 @@ class Run {
     this.banner = word(0, 268, ' ', 27, PAL.gold, { gradient: ['#fff6cf', '#f0bf5c'] });
     ctx.platform.event('level_start');
     this.music = new Score(ctx);
-    this.hint(this.t.hintMove, 60);
+    this.hint(this.t.hintMove.split('|')[['touch', 'keys', 'pad'].indexOf(ctx.input.device)], 60);
+    this.rest = ctx.input.device === 'touch' ? [pin(sk.panel({ x: 0, y: 0, width: 84, height: 74, style: 'plaque', layer: LAYER.hud }), PAUSE_AT.x, PAUSE_AT.y), ...[-9, 9].map((d) => pin(w.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: 8, height: 26, color: PAL.gold }, layer: LAYER.hud + 1 }), PAUSE_AT.x + d, PAUSE_AT.y))] : [];
   }
 
   // ───── derived numbers ─────
@@ -679,6 +684,12 @@ class Run {
   private get auraSize(): number { return 82 + this.up.barrier * 13; }
   private get need(): number { return 3 + Math.floor(this.level * 2.2 + this.level * this.level * 0.18); }
   private get score(): number { return this.kills * 10 + Math.floor(this.time) * 10 + (this.bossDown ? 3000 : 0); }
+
+  /** The pause button for fingers, in the bottom right corner. True when it was just pressed. */
+  private rested(): boolean {
+    const p = this.ctx.input.pointer, { camera } = this.ctx;
+    return this.rest.length > 0 && p.pressed && Math.hypot(p.x - camera.x - PAUSE_AT.x, p.y - camera.y - PAUSE_AT.y) < 56;
+  }
 
   private hint(text: string, seconds: number): void { this.banner.setText(text); this.banner.scaleX = this.banner.scaleY = Math.min(1, 425 / Math.max(1, this.banner.width)); this.showBanner(true); this.bannerLeft = seconds; }
   private showBanner(on: boolean): void { this.banner.visible = this.bannerPlate.visible = on; }
@@ -692,7 +703,7 @@ class Run {
     if (this.mode === 'over') return;
     if (this.freeze > 0) { this.freeze -= dt; return; }
     if (this.mode === 'dying') return;
-    if (this.ctx.input.pressed('menu')) { this.openPause(); return; }
+    if (this.ctx.input.pressed('menu') || this.rested()) { this.openPause(); return; }
 
     this.time += dt;
     this.steer(dt);
@@ -1635,8 +1646,9 @@ export default defineGame({
   },
   actions: {
     move: { kind: 'stick', label: 'Move', keys: 'both' },
-    // Pause during a run, confirm in menus.
-    menu: { kind: 'button', label: 'II', keys: ['Escape', 'KeyP', 'Enter'] },
+    // Confirms in menus: A on a gamepad. Pause during a run: X.
+    ok: { kind: 'button', label: 'OK', keys: ['Enter', 'Space'] },
+    menu: { kind: 'button', label: 'II', keys: ['Escape', 'KeyP'] },
   },
   start: 'title',
   scenes: {
@@ -1661,8 +1673,8 @@ export default defineGame({
     },
 
     play: {
-      // A finger anywhere steers, so only the pause button is drawn.
-      controls: ['menu'],
+      // A finger anywhere steers; Run draws the pause button itself.
+      controls: 'none',
       enter(ctx: Ctx) { dress(ctx); run = new Run(ctx); },
       update(_ctx: Ctx, dt: number) { run?.readPointer(); run?.update(dt); },
       leave() { run = null; },
