@@ -40,9 +40,9 @@ export class Climb {
   constructor(private ctx: Ctx, private lang: Lang, readonly kept: Kept, private finish: (r: Result) => void, private leave: () => void) {
     const w = ctx.world, disc = (radius: number, color: Color, layer: number): Actor => w.spawn({ x: HIDDEN, y: 0, shape: { kind: 'circle', radius, color }, layer });
     this.tutor = new Tutor(kept.notes, dice(kept.seed + kept.notes.asked * 31 + 7));
-    this.halo = [new Fig(ctx, 'soft', LAYER.dark + 0.1, 1.25).alpha(0.26)];
-    this.hero = { shade: disc(17, '#0e0b2255', LAYER.shadow), legs: [new Fig(ctx, 'heroLeg', 10), new Fig(ctx, 'heroLeg', 10)], body: new Fig(ctx, 'heroBody', 10), back: new Fig(ctx, 'heroBack', 10), arms: [new Fig(ctx, 'heroArm', 10), new Fig(ctx, 'heroArm', 10)], tool: new Fig(ctx, 'w-' + kept.gear.weapon, 10) };
-    this.dark = w.spawn({ x: 0, y: -96, shape: { kind: 'rect', width: W * 1.1, height: 730, color: '#14102c' }, layer: LAYER.dark }); this.dark.alpha = 0;
+    this.halo = [new Fig(ctx, 'soft', LAYER.dark + 0.1, 1.25).alpha(0.34)];
+    this.hero = { shade: disc(21, '#0e0b2266', LAYER.shadow), legs: [new Fig(ctx, 'heroLeg', 10), new Fig(ctx, 'heroLeg', 10)], body: new Fig(ctx, 'heroBody', 10), back: new Fig(ctx, 'heroBack', 10), arms: [new Fig(ctx, 'heroArm', 10), new Fig(ctx, 'heroArm', 10)], tool: new Fig(ctx, 'w-' + kept.gear.weapon, 10) };
+    this.dark = w.spawn({ x: 0, y: -90, shape: { kind: 'rect', width: W * 1.1, height: 760, color: '#14102c' }, layer: LAYER.dark }); this.dark.alpha = 0;
     this.glow = disc(30, '#ffe9a0', LAYER.mark + 1); this.glow.visible = false;
     this.ring = disc(44, '#ffe08a66', LAYER.shadow + 0.2); this.ring.visible = false;
     this.veil = w.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: W * 1.6, height: H * 1.4, color: '#0e0b22' }, layer: LAYER.shade - 1 });
@@ -105,8 +105,8 @@ export class Climb {
     }
     for (const [x, y, r] of this.arena.pillars) { const a = keep(w.spawn({ x, y: y - r * 0.5, shape: { kind: 'circle', radius: r * 1.15, color: '#0e0b2255' }, layer: LAYER.shadow })); a.scaleY = 0.6; keep(new Fig(ctx, 'pillar', depth(y), r / 36).put(x, y + r * 0.7)); }
     for (const way of Object.keys(room.exits) as Way[]) this.addDoor(way);
-    this.dark.alpha = this.arena.open ? 0 : room.kind === 'start' ? 0.42 : 0.22;
-    if (room.kind === 'start') this.lamp = keep(new Fig(ctx, 'soft', LAYER.dark + 0.2, 1).put(0, 6).alpha(done ? 0.3 : 0)); this.warm = done ? 1 : -1;
+    this.dark.alpha = this.arena.open ? 0 : room.kind === 'start' ? 0.6 : 0.4;
+    if (room.kind === 'start') { this.lamp = keep(new Fig(ctx, 'soft', LAYER.dark + 0.2, 1).put(0, 6).alpha(0)); this.core = keep(new Fig(ctx, 'soft', LAYER.air - 1, 0.7).put(0, 0).alpha(0)); } this.warm = done ? 1 : -1;
     this.kept.from = null;
     this.drawBoard(); this.drawMap(); this.dressHero();
     this.veil.alpha = 1; this.veil.visible = true; this.busy = 0.3;
@@ -246,7 +246,7 @@ export class Climb {
       case 'exit': this.exit(h.way); break;
     }
   }
-  private lamp: Fig | null = null; private warm = -1; private slips = 0; private askOpen = false; private late: Happening[] = []; private wait: { t: number; go: () => void } | null = null;
+  private lamp: Fig | null = null; private core: Fig | null = null; private warm = -1; private slips = 0; private askOpen = false; private late: Happening[] = []; private wait: { t: number; go: () => void } | null = null;
   /** This room is done with; keep that at once. */
   private settle(): void { const { kept } = this; if (!kept.done.includes(kept.at)) kept.done.push(kept.at); this.drawMap(); this.ctx.save.set(RUN_KEY, { ...kept, from: kept.from }); }
 
@@ -343,7 +343,9 @@ export class Climb {
     }
     if (this.lamp && this.warm >= 0 && arena.room.kind === 'start') {
       this.warm = Math.min(1, this.warm + dt / 2.4);
-      const q = ease(this.warm), r = 0.8 + q * 4.6; this.lamp.put(0, 10, 1, r, r).alpha(q < 0.35 ? q * 2.4 : 0.84 - (q - 0.35) * 0.72);
+      const q = ease(this.warm), r = 0.8 + q * 4.6; this.lamp.put(0, 10, 1, r, r).alpha(q < 0.35 ? q * 2.6 : 0.91 - (q - 0.35) * 0.6);
+      // The flame itself: bright as it catches, then calm.
+      this.core?.put(0, -2, 1, 1 + Math.sin(this.clock * 1.9) * 0.03, 1).alpha(Math.min(1, this.warm * 5) * (0.75 - 0.4 * q));
     }
     this.rings.forEach((a, i) => { const r = arena.rings[i]; a.visible = !!r; if (r) { a.x = r.x; a.y = r.y; a.scaleX = r.r / 100; a.scaleY = r.r / 100; a.alpha = 1 - r.r / r.max; } });
     for (const s of this.streaks) { s.t += dt; s.a.alpha = Math.max(0, 1 - s.t / s.long); s.a.scaleY = 0.3 + s.a.alpha * 0.7; if (s.t >= s.long) s.a.kill(); }
@@ -377,23 +379,23 @@ export class Climb {
     }
     const angle = this.swing ? this.swing.angle : a.face, rad = (angle * Math.PI) / 180, flip = Math.cos(rad) < -0.15 ? -1 : 1, back = Math.sin(rad) > 0.55, s = Math.sin(this.stride) * Math.min(1, run / 120), bob = Math.abs(Math.cos(this.stride)) * Math.min(1, run / 120) * 2.5, at = depth(y), breath = Math.sin(this.clock * 2.4) * 0.012;
     const alpha = a.down ? 0.35 : a.safe > 0 && a.dash <= 0 ? 0.62 : 1, lean = a.dash > 0 ? -flip * 14 : a.down ? 80 * flip : 0, fy = y + up;
-    h.shade.x = x; h.shade.y = y - 16; h.shade.scaleY = 0.5; h.shade.scaleX = 1 - up * 0.006;
-    this.halo.forEach((o) => { const k = 1 + Math.sin(this.clock * 1.7) * 0.02; o.put(x, y + 6, 1, k, k * 0.9); });
-    h.legs.forEach((l, i) => { const q = i ? -s : s; l.put(x + (i ? 6 : -6) * (back ? 0.9 : 1) + q * 4 * flip, fy - 11 + Math.max(0, q) * 5, flip, 1, 1, q * 24 * flip + lean); l.order(at - 0.003 + i * 0.001); l.alpha(alpha); });
+    h.shade.x = x; h.shade.y = y - 19; h.shade.scaleY = 0.5; h.shade.scaleX = 1 - up * 0.006;
+    this.halo.forEach((o) => { const k = 1.15 + Math.sin(this.clock * 1.7) * 0.02; o.put(x, y + 6, 1, k, k * 0.9); });
+    h.legs.forEach((l, i) => { const q = i ? -s : s; l.put(x + (i ? 7 : -7) * (back ? 0.9 : 1) + q * 5 * flip, fy - 9 + Math.max(0, q) * 6, flip, 1, 1, q * 24 * flip + lean); l.order(at - 0.003 + i * 0.001); l.alpha(alpha); });
     const shown = back ? h.back : h.body; (back ? h.body : h.back).show(false); shown.show(true);
-    shown.put(x, fy + 15 + bob, flip, 1 - breath, 1 + breath, lean); shown.order(at); shown.alpha(alpha);
+    shown.put(x, fy + 27 + bob, flip, 1 - breath, 1 + breath, lean); shown.order(at); shown.alpha(alpha);
     // The hand with the tool follows the stroke, the other one swings with the steps.
-    let hand = flip > 0 ? -38 + s * 14 : 218 - s * 14, tool = flip > 0 ? 34 + s * 6 : 146 - s * 6, reach = 11;
+    let hand = flip > 0 ? -38 + s * 14 : 218 - s * 14, tool = flip > 0 ? 34 + s * 6 : 146 - s * 6, reach = 14;
     if (this.swing) {
       const { swing } = this, w = WEAPONS[this.gear.weapon], k = ease((swing.t += dt) / swing.long), arc = w.way === 'swing' ? Math.min(w.arc, 330) : 30;
-      hand = tool = swing.angle + swing.dir * (arc / 2 - arc * k); reach = 17;
+      hand = tool = swing.angle + swing.dir * (arc / 2 - arc * k); reach = 20;
       if (swing.t >= swing.long + 0.08) this.swing = null;
     }
-    const hr = (hand * Math.PI) / 180, tr = (tool * Math.PI) / 180, sx = x + flip * 9, sy = fy + 5 + bob, hx = sx + Math.cos(hr) * reach, hy = sy + Math.sin(hr) * reach, len = HAND[this.gear.weapon] * 0.8;
+    const hr = (hand * Math.PI) / 180, tr = (tool * Math.PI) / 180, sx = x + flip * 11, sy = fy + 16 + bob, hx = sx + Math.cos(hr) * reach, hy = sy + Math.sin(hr) * reach, len = HAND[this.gear.weapon] * 0.92;
     const gone = this.gear.weapon === 'square' && a.bolts.length > 0;
-    h.tool.show(!gone); if (!gone) h.tool.put(hx + Math.cos(tr) * len * 0.8, hy + Math.sin(tr) * len * 0.8, 1, 0.86, Math.cos(tr) < 0 ? -0.86 : 0.86, tool); h.tool.order(back ? at - 0.004 : at + 0.006); h.tool.alpha(alpha);
+    h.tool.show(!gone); if (!gone) h.tool.put(hx + Math.cos(tr) * len * 0.8, hy + Math.sin(tr) * len * 0.8, 1, 1, Math.cos(tr) < 0 ? -1 : 1, tool); h.tool.order(back ? at - 0.004 : at + 0.006); h.tool.alpha(alpha);
     h.arms[0].put(sx + Math.cos(hr) * reach * 0.45, sy + Math.sin(hr) * reach * 0.45, 1, 1, Math.cos(hr) < 0 ? -1 : 1, hand); h.arms[0].order(back ? at - 0.002 : at + 0.008); h.arms[0].alpha(alpha);
-    const free = flip > 0 ? 232 - s * 26 : -52 + s * 26, fr = (free * Math.PI) / 180; h.arms[1].put(x - flip * 12 + Math.cos(fr) * 7, fy + 5 + bob + Math.sin(fr) * 7, 1, 1, Math.cos(fr) < 0 ? -1 : 1, free); h.arms[1].order(back ? at + 0.004 : at - 0.002); h.arms[1].alpha(alpha);
+    const free = flip > 0 ? 232 - s * 26 : -52 + s * 26, fr = (free * Math.PI) / 180; h.arms[1].put(x - flip * 14 + Math.cos(fr) * 9, fy + 16 + bob + Math.sin(fr) * 9, 1, 1, Math.cos(fr) < 0 ? -1 : 1, free); h.arms[1].order(back ? at + 0.004 : at - 0.002); h.arms[1].alpha(alpha);
   }
 
   private showFoes(): void {

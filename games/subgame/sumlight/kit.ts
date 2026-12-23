@@ -7,13 +7,14 @@ import { hear, SOUNDS } from './sounds';
 import type { Lang } from './words';
 
 export const W = 540, H = 960, HIDDEN = 99999;
-export const LAYER = { floor: -40, mark: -20, shadow: 0, thing: 10, air: 24, dark: 28, spark: 30, tag: 34, wall: 36, hud: 40, shade: 60, sheet: 62, text: 66, top: 80 };
+// The dark lies on floor and walls only: what stands in the room stays bright.
+export const LAYER = { floor: -40, mark: -20, dark: -6, shadow: 0, thing: 10, air: 24, spark: 30, tag: 34, wall: 36, hud: 40, shade: 60, sheet: 62, text: 66, top: 80 };
 export const PAL = { cream: '#fff6df', dim: '#c9c0dc', gold: '#ffcf6b', ink: '#2a2142', soft: '#5a4a72', red: '#e2574c', green: '#4aa06a', night: '#171430' };
 
 // Pictures and the size they are shown at; the files hold more pixels. What is not in READY yet is drawn with shapes.
 export const SIZES: Record<string, [number, number]> = {
   soft: [256, 256], brazierOff: [92, 110], ...Object.fromEntries([0, 1, 2, 3, 4].flatMap((i): [string, [number, number]][] => [['pot' + i, [48, 54]], ['crate' + i, [62, 62]], ['glow' + i, [44, 58]], ['deco' + i, [150, 110]]])),
-  heroBody: [48, 59], heroBack: [48, 59], heroArm: [25, 13], heroLeg: [14, 20],
+  heroBody: [63, 77], heroBack: [63, 77], heroArm: [31, 16], heroLeg: [18, 26],
   blot: [50, 44], quill: [48, 54], smear: [64, 48], seal: [58, 62], twin: [78, 62], boss0: [150, 136], boss1: [150, 126], boss2: [156, 140], boss3: [156, 146], boss4: [166, 160],
   'w-pointer': [60, 14], 'w-ruler': [88, 18], 'w-chalk': [36, 18], 'w-square': [52, 52], 'w-fan': [84, 50], 'w-compass': [96, 30], 'w-abacus': [66, 31], 'w-nib': [92, 24], bead: [18, 18],
   'c-heart': [64, 64], 'c-boots': [64, 64], 'c-cloak': [64, 64], 'c-lens': [64, 64], 'c-oil': [64, 64],
@@ -21,7 +22,7 @@ export const SIZES: Record<string, [number, number]> = {
   doorShut: [104, 78], doorOpen: [104, 78], heart: [30, 30], heartOff: [30, 30], spark: [24, 24], shot: [28, 28],
   floor0: [256, 256], floor1: [256, 256], floor2: [256, 256], floor3: [256, 256], floor4: [256, 256], wall: [256, 64], title: [540, 960], ending: [540, 960],
 };
-export const READY: string[] = ['soft'];
+export const READY: string[] = 'blot brazier brazierOff floor0 heroArm heroBack heroBody heroLeg lampOff lampOn plank shot slate soft stone wall weight'.split(' ');
 export const IMAGES: Record<string, string> = Object.fromEntries(READY.map((n) => [n, `img/${n}.png`]));
 export const has = (name: string): boolean => name in IMAGES;
 export const picture = (name: string, k = 1): { image: string; size: { width: number; height: number } } => ({ image: name, size: { width: SIZES[name][0] * k, height: SIZES[name][1] * k } });
@@ -63,9 +64,7 @@ const eyes = (gap: number, y: number, r: number, x = 0): Part[] => [dot(r, '#ffe
 const chest = (wood: Color, band: Color): Part[] => [box(84, 56, '#1c1a38', 0, -4, 10), box(78, 28, wood, 0, -16, 6), box(78, 24, wood, 0, 10, 10), box(8, 54, band, -26, -4, 2), box(8, 54, band, 26, -4, 2), dot(9, band, 0, -4)];
 const lamp = (glass: Color): Part[] => [box(8, 46, '#b98a4a', 0, -14, 3), box(38, 8, '#8a6232', 0, -38, 4), dot(23, '#1c1a38', 0, 20), dot(20, glass, 0, 20)];
 const SHAPES: Record<string, Part[]> = {
-  heroBody: [box(34, 32, '#2f8a8c', 0, -12, 10), box(30, 9, '#ffb84a', 0, 4, 4), dot(15, '#ffdcb8', 0, 15), box(32, 12, '#2f8a8c', 0, 25, 6), dot(2.4, '#1c1a38', 1, 14), dot(2.4, '#1c1a38', 9, 14)],
-  heroBack: [box(34, 32, '#2f8a8c', 0, -12, 10), box(30, 9, '#ffb84a', 0, 4, 4), dot(15, '#3a2a30', 0, 14), box(32, 16, '#2f8a8c', 0, 23, 6)],
-  heroArm: [box(22, 10, '#2f8a8c', 0, 0, 5), dot(5, '#ffdcb8', 10, 0)], heroLeg: [box(10, 18, '#5a3a2a', 0, 0, 4)],
+  heroBody: [], heroBack: [], heroArm: [], heroLeg: [],
   blot: [dot(21, '#4a2f7a'), ...eyes(8, 3, 6)], quill: [box(12, 34, '#3a3f8a', 0, 8, 6), box(8, 14, '#d8a84a', 0, -16, 3), ...eyes(6, 8, 5)],
   smear: [dot(24, '#5a2f5a', 0, 0, 1.3, 0.9), ...eyes(8, 4, 6, 10)], seal: [dot(27, '#b03a3a', 0, -4), box(24, 16, '#d8a84a', 0, 24, 6), ...eyes(9, 0, 6)], twin: [dot(23, '#4a2f7a', -16, 0), dot(20, '#5a3a8a', 18, -3), dot(7, '#ffe9a0', -14, 4), dot(7, '#ffe9a0', 16, 2), dot(3, '#1c1a38', -13, 4), dot(3, '#1c1a38', 17, 2)],
   boss0: [dot(62, '#2a2a6a'), dot(12, '#2a2a6a', -40, 54), dot(12, '#2a2a6a', 40, 54), dot(12, '#2a2a6a', 0, 66), ...eyes(24, 10, 15), box(44, 8, '#14122e', 0, -26, 4)],

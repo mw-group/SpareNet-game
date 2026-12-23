@@ -75,7 +75,7 @@ export class Arena {
     this.d = dice(room.seed + 5);
     this.open = done || !['start', 'fight', 'lock', 'bridge', 'lamps', 'scales', 'boss'].includes(room.kind);
     const door = from ? DOORS[from] : { x: 0, y: -150 };
-    this.x = clamp(door.x, FLOOR.left + 34, FLOOR.right - 34); this.y = clamp(door.y, FLOOR.bottom + 34, FLOOR.top - 46);
+    this.x = clamp(door.x, FLOOR.left + 34, FLOOR.right - 34); this.y = clamp(door.y, FLOOR.bottom + 34, FLOOR.top - 58);
     if (from) this.face = { up: 270, down: 90, left: 0, right: 180 }[from];
     this.pillars = room.kind === 'fight' ? PLANS[room.plan] : [];
     this.furnish(done);
@@ -330,10 +330,10 @@ export class Arena {
   /** Keeps something inside the walls and out of the pillars; true when it ran into one. */
   private keepIn(o: { x: number; y: number }, r: number): boolean {
     let hit = false;
-    // The slate hangs over the upper wall: his head stays below it.
-    const x = clamp(o.x, FLOOR.left + r, FLOOR.right - r), y = clamp(o.y, FLOOR.bottom + r, FLOOR.top - Math.max(r, 40));
-    if (x !== o.x || y !== o.y) { hit = true; o.x = x; o.y = y; }
     const hero = (o as unknown) === this;
+    // The slate hangs over the upper wall: his head stays below it.
+    const x = clamp(o.x, FLOOR.left + r, FLOOR.right - r), y = clamp(o.y, FLOOR.bottom + r, FLOOR.top - (hero ? 56 : Math.max(r, 40)));
+    if (x !== o.x || y !== o.y) { hit = true; o.x = x; o.y = y; }
     // Whoever walks straight into something round slips past it on the side.
     const round = (px: number, py: number, pr: number): void => {
       const n = far(o.x, o.y, px, py), gap = pr + r - n; if (gap <= 0) return;
@@ -346,7 +346,7 @@ export class Arena {
       round(c.x, c.y, CRATE_R);
     }
     for (const [px, py, pr] of this.pillars) round(px, py, pr);
-    for (const t of this.things) if (t.kind === 'chest' || t.kind === 'spring' || t.kind === 'start' || t.kind === 'lamp' || t.kind === 'stone') round(t.x, t.y, t.kind === 'stone' ? 24 : 28);
+    for (const t of this.things) if (t.kind === 'chest' || t.kind === 'spring' || t.kind === 'start' || t.kind === 'lamp' || t.kind === 'stone') round(t.x, t.y, t.kind === 'stone' ? 48 : 28);
     return hit;
   }
   private hurt(): void {
@@ -460,7 +460,7 @@ export class Arena {
     if (!this.open) return;
     for (const way of ['up', 'down', 'left', 'right'] as Way[]) {
       const d = DOORS[way];
-      if (this.room.exits[way] === undefined || (d.x ? Math.abs(this.x - d.x) > 40 || Math.abs(this.y - d.y) > 40 : Math.abs(this.x) > 54 || Math.abs(this.y - d.y) > 58)) continue;
+      if (this.room.exits[way] === undefined || (d.x ? Math.abs(this.x - d.x) > 40 || Math.abs(this.y - d.y) > 40 : Math.abs(this.x) > 54 || Math.abs(this.y - d.y) > 74)) continue;
       if ((way === 'up' && this.vy > 30) || (way === 'down' && this.vy < -30) || (way === 'left' && this.vx < -30) || (way === 'right' && this.vx > 30)) { this.say({ e: 'exit', way }); return; }
     }
   }
