@@ -51,6 +51,13 @@ export default defineGame({
           { kind: 'box', size: [0.3, 0.18, 0.02], at: [0.15, 0.4, 0], color: '#e04848', bright: true },
         ]);
         stage.add('flag', { parent: walker.joint('hold_top') });
+        // Two more on a slanted holder of a figure that stands still: the blue one takes the holder's own
+        // directions and leans with it, the green one takes the figure's and stands upright.
+        stage.model('flagBlue', [{ kind: 'box', size: [0.04, 0.6, 0.04], at: [0, 0.3, 0], color: '#d0d0d0' }, { kind: 'box', size: [0.3, 0.18, 0.02], at: [0.15, 0.5, 0], color: '#4878e0', bright: true }]);
+        stage.model('flagGreen', [{ kind: 'box', size: [0.04, 0.6, 0.04], at: [0, 0.3, 0], color: '#d0d0d0' }, { kind: 'box', size: [0.3, 0.18, 0.02], at: [0.15, 0.5, 0], color: '#48e070', bright: true }]);
+        const still = stage.add('figure', { x: -0.6, z: 3 });
+        stage.add('flagBlue', { parent: still.joint('hold_slant') });
+        stage.add('flagGreen', { parent: still.joint('hold_slant', 'figure') });
 
         // A file model placed on its own keeps its colours as they are, and one held by the viewer.
         const crates = [stage.add('crate', { x: 4.5, z: 5 }), stage.add('crate', { held: true, x: 0.35, y: -0.32, z: 0.9, scale: 0.25, ry: 20 })];

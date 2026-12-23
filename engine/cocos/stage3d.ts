@@ -357,7 +357,7 @@ export class ThingImpl implements Thing {
   get time(): number { return 0; } set time(_v: number) { /* nothing to set */ }
   get speed(): number { return 1; } set speed(_v: number) { /* nothing to set */ }
   play(clip: string, _opts?: PlayOptions): void { throw new Error(`stage3d: "${this.node.name}" has no clip "${clip}": only models from assets.models have clips`); }
-  joint(bone: string): Thing { throw new Error(`stage3d: "${this.node.name}" has no bone "${bone}": only models from assets.models have bones`); }
+  joint(bone: string, _axes?: 'bone' | 'figure'): Thing { throw new Error(`stage3d: "${this.node.name}" has no bone "${bone}": only models from assets.models have bones`); }
   show(part: string, _on: boolean): void { throw new Error(`stage3d: "${this.node.name}" has no part "${part}": only models from assets.models have named parts`); }
 }
 
@@ -453,19 +453,27 @@ class FigureImpl extends ThingImpl {
     if (ended) { const f = this.then; this.then = null; f?.(); }
   }
 
-  joint(bone: string): Thing {
-    const known = this.joints[bone];
+  joint(bone: string, axes: 'bone' | 'figure' = 'bone'): Thing {
+    const key = axes + ':' + bone;
+    const known = this.joints[key];
     if (known) return known;
     const index = this.kit.file.nodes.findIndex((n) => n.name === bone);
     if (index < 0) throw new Error(`stage3d: "${this.node.name}" has no bone "${bone}". It has: ${this.kit.file.nodes.map((n) => n.name).join(', ')}`);
     // The file's objects stand half a turn round inside the thing; this turns what hangs here back.
     const back = new Node('back');
     back.setRotationFromEuler(0, 180, 0);
+    if (axes === 'figure') {
+      // The way the bone lies in the file's resting pose, all its parents counted in, is taken out first:
+      // what is left is only what the bone has turned since.
+      const rest = new Quat();
+      for (let i = index; i >= 0; i = this.kit.file.nodes[i].parent) { const r = this.kit.file.nodes[i].r; Quat.multiply(rest, new Quat(r[0], r[1], r[2], r[3]), rest); }
+      back.setRotation(Quat.multiply(new Quat(), Quat.invert(rest, rest), back.rotation));
+    }
     const node = new Node('joint:' + bone);
     back.layer = node.layer = this.node.layer;
     this.made[index].addChild(back);
     back.addChild(node);
-    return (this.joints[bone] = new ThingImpl(this.owner, node, null, {}));
+    return (this.joints[key] = new ThingImpl(this.owner, node, null, {}));
   }
 
   show(part: string, on: boolean): void {

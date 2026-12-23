@@ -104,7 +104,11 @@ def clip(f, name, seconds, tracks, fps=30):
 here = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets')
 os.makedirs(here, exist_ok=True)
 
-# figure.glb. Nodes: 0 body (mesh), 1 root, 2 spine, 3 head, 4 hold_top, 5 hat (mesh, hangs on head).
+# figure.glb. Nodes: 0 body (mesh), 1 root, 2 spine, 3 head, 4 hold_top, 5 hat (mesh, hangs on head),
+# 6 hold_slant (an empty beside the spine that lies slanted, as an arm bone from Blender does).
+# The slant: 60 degrees about z, then 40 degrees about x.
+_z, _x = math.radians(60) / 2, math.radians(40) / 2
+SLANT = [math.cos(_z) * math.sin(_x), -math.sin(_z) * math.sin(_x), math.sin(_z) * math.cos(_x), math.cos(_z) * math.cos(_x)]
 f = File()
 def stripes(x, y):
     if (x - 32) ** 2 + (y - 12) ** 2 < 100: return (0xf2, 0xe6, 0xc8, 255)
@@ -120,10 +124,11 @@ f.write(os.path.join(here, 'figure.glb'), {
     'nodes': [
         {'name': 'body', 'mesh': 0, 'skin': 0},
         {'name': 'root', 'children': [2]},
-        {'name': 'spine', 'translation': [0, 0.6, 0], 'children': [3]},
+        {'name': 'spine', 'translation': [0, 0.6, 0], 'children': [3, 6]},
         {'name': 'head', 'translation': [0, 0.6, 0], 'children': [4, 5]},
         {'name': 'hold_top', 'translation': [0, 0.9, 0]},
         {'name': 'hat', 'translation': [0, 0.62, 0], 'mesh': 1},
+        {'name': 'hold_slant', 'translation': [0.45, 0.3, 0], 'rotation': SLANT},
     ],
     'meshes': [{'name': 'body', 'primitives': [body, lamp]}, {'name': 'hat', 'primitives': [hat]}],
     'skins': [{'joints': [1, 2, 3], 'inverseBindMatrices': inverse}],

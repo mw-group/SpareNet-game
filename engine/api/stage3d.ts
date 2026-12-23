@@ -233,10 +233,16 @@ export interface Thing {
   speed: number;
   /**
    * An empty thing that follows a bone (or any other object of the file), to carry what the figure holds or
-   * wears: `stage.add('torch', { parent: figure.joint('handR') })`. While the bone is unturned, x, y and z of what
-   * hangs there point as they do for the figure itself.
+   * wears: `stage.add('torch', { parent: figure.joint('handR') })`.
+   *
+   * `axes` says which way x, y and z of what hangs there point. 'bone' (the default) takes the bone's own
+   * directions: in Blender a bone's y runs along the bone, so on a slanted arm everything hangs slanted.
+   * 'figure' takes the figure's directions while it stands in its resting pose (up is up, forward is
+   * forward, whatever way the bone lies) and from there follows every turn of the bone: a sword made
+   * upright is placed with plain numbers, `stage.add('sword', { parent: figure.joint('handR', 'figure') })`.
+   * The size of a bone is passed on in both.
    */
-  joint(bone: string): Thing;
+  joint(bone: string, axes?: 'bone' | 'figure'): Thing;
   /** Show or hide one mesh object of the file by its Blender name: a helmet, a shell, a second weapon. */
   show(part: string, on: boolean): void;
 }
