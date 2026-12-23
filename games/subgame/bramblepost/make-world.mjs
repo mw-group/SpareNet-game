@@ -16,7 +16,7 @@ const { nature, built, SHAPES } = await import('./things.ts');
 const g = new Ground(), N = g.n, trees = nature(g), houses = built(g);
 const rgb = (t) => [1, 3, 5].map((i) => parseInt(t.slice(i, i + 2), 16) / 255), mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 // The second land is grey, violet and moss green.
-const PALETTE = { 3: { grass: '#a9bd6a', grass2: '#c3cc7c', deep2: '#8fae66', gold: '#e6cf86', long: '#b9b06a', dry: '#dcc98a', dry2: '#cbbf7a', wood: '#9aa860', wood2: '#b5ad6c', path: '#d8bd90', rock: '#b3a184', rock2: '#97907c', sand: '#ecdcae', wet: '#c9b98c', deep: '#3f9a98', stone: '#c9b68c' }, 2: { grass: '#7f9455', grass2: '#9aa862', deep2: '#5f7f52', gold: '#b9a566', heath: '#b0949c', heath2: '#bda39c', heather: '#ab919c', long: '#9a8a86', dry: '#a3a468', dry2: '#8f9c60', wood: '#6b7d48', wood2: '#8a8f4e', path: '#b8ada0', rock: '#9aa1a9', rock2: '#7d848f', sand: '#8d7d6c', wet: '#5f564f', deep: '#35505c', slate: '#949ca8', stone: '#a5a9b0' } };
+const PALETTE = { 4: { grass: '#cfd6d8', grass2: '#dfe4e2', deep2: '#bccbd0', gold: '#e4dcc4', long: '#c4cabd', dry: '#d8d6c6', dry2: '#cbd0c8', wood: '#c6d2dc', wood2: '#d6dee4', snow: '#e9f0f8', snow2: '#d3dfee', ice: '#a3cfe4', ice2: '#c3e2ee', path: '#cbbfb6', rock: '#a39d9c', rock2: '#8b8890', stone: '#b9b4b0' }, 3: { grass: '#a9bd6a', grass2: '#c3cc7c', deep2: '#8fae66', gold: '#e6cf86', long: '#b9b06a', dry: '#dcc98a', dry2: '#cbbf7a', wood: '#9aa860', wood2: '#b5ad6c', path: '#d8bd90', rock: '#b3a184', rock2: '#97907c', sand: '#ecdcae', wet: '#c9b98c', deep: '#3f9a98', stone: '#c9b68c' }, 2: { grass: '#7f9455', grass2: '#9aa862', deep2: '#5f7f52', gold: '#b9a566', heath: '#b0949c', heath2: '#bda39c', heather: '#ab919c', long: '#9a8a86', dry: '#a3a468', dry2: '#8f9c60', wood: '#6b7d48', wood2: '#8a8f4e', path: '#b8ada0', rock: '#9aa1a9', rock2: '#7d848f', sand: '#8d7d6c', wet: '#5f564f', deep: '#35505c', slate: '#949ca8', stone: '#a5a9b0' } };
 const C = Object.fromEntries(Object.entries({ grass: '#7fb34a', grass2: '#a9cf58', deep2: '#569a50', gold: '#e2d267', heather: '#a48fb0', long: '#8aa845', dry: '#bfd05c', dry2: '#a6c655', wood: '#6c9c4e', wood2: '#8fa852', path: '#cfae7c', rock: '#9a9088', rock2: '#7f7a80', sand: '#e2cf9c', wet: '#a99a72', deep: '#3f7f86', field: '#a98352', thorn: '#5b4350', stone: '#b9ae98', heath: '#8f62a0', heath2: '#a97fb4', peat: '#6b5a4c', slate: '#8c97ac', ...PALETTE[id] }).map(([k, v]) => [k, rgb(v)]));
 
 // Light: the sun stands in the south-west, not too high; hills throw soft shadows.
@@ -30,11 +30,11 @@ function shadow(x, y, z) {
 const dark = new Float32Array(N * N);
 for (const p of [...trees, ...houses]) {
   const s = SHAPES[p.model]; if (!s) continue;
-  const tree = /oak|pine|birch|old|bent/.test(p.model), r = (tree ? { oak: 3.1, pine: 2.2, birch: 2.2, old: 9, 'm2-bent': 2.2, 'm3-pine': 2.8 }[p.model] : Math.max(...s.map((q) => Math.hypot(q[1], q[2]) + Math.max(q[3], q[4]))) + 0.6) * p.size;
+  const tree = /oak|pine|birch|old|bent|fir$/.test(p.model), r = (tree ? { oak: 3.1, pine: 2.2, birch: 2.2, old: 9, 'm2-bent': 2.2, 'm3-pine': 2.8, 'm4-fir': 1.7 }[p.model] : Math.max(...s.map((q) => Math.hypot(q[1], q[2]) + Math.max(q[3], q[4]))) + 0.6) * p.size;
   // A low sun: everything throws a long shade over the ground to the north-east.
-  const flat = Math.hypot(L[0], L[2]), ux = -L[0] / flat, uz = -L[2] / flat, tall = (tree ? { oak: 6, pine: 7, birch: 6, old: 11, 'm2-bent': 5, 'm3-pine': 5.5 }[p.model] : Math.max(...s.map((q) => q[7] ?? q[6]))) * p.size;
+  const flat = Math.hypot(L[0], L[2]), ux = -L[0] / flat, uz = -L[2] / flat, tall = (tree ? { oak: 6, pine: 7, birch: 6, old: 11, 'm2-bent': 5, 'm3-pine': 5.5, 'm4-fir': 6 }[p.model] : Math.max(...s.map((q) => q[7] ?? q[6]))) * p.size;
   const far = Math.min(24, (tall * flat) / L[1]), wide = r * (tree ? 0.72 : 0.8), reach = far + r + 2;
-  if (p.model === 'bridge' || p.model === 'pier' || p.model === 'briar') continue;
+  if (p.model === 'bridge' || p.model === 'pier' || p.model === 'briar' || p.model === 'm4-peaks') continue;
   for (let j = Math.floor((p.z - reach + EDGE) / CELL); j <= (p.z + reach + EDGE) / CELL; j++) for (let i = Math.floor((p.x - reach + EDGE) / CELL); i <= (p.x + reach + EDGE) / CELL; i++) {
     if (i < 0 || j < 0 || i >= N || j >= N) continue;
     const dx = i * CELL - EDGE - p.x, dz = j * CELL - EDGE - p.z, along = dx * ux + dz * uz, side = Math.abs(dx * uz - dz * ux), k = j * N + i;
@@ -46,7 +46,7 @@ const colors = new Float32Array(N * N * 3), kinds = [];
 for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
   const x = i * CELL - EDGE, z = j * CELL - EDGE, y = g.corner(i, j), kind = kindAt(g, x, z), a = noise(x, z, 19, 50), b = noise(x, z, 6, 51);
   kinds.push(kind);
-  let c = kind === 'grass' ? mix(C.grass, C.grass2, a) : kind === 'dry' ? mix(C.dry, C.dry2, a) : kind === 'wood' ? mix(C.wood, C.wood2, a) : kind === 'rock' ? mix(C.rock, C.rock2, b) : kind === 'heath' ? mix(C.heath, C.heath2, a) : kind === 'slate' ? mix(C.slate, C.rock2, a * 0.6) : C[kind];
+  let c = kind === 'grass' ? mix(C.grass, C.grass2, a) : kind === 'dry' ? mix(C.dry, C.dry2, a) : kind === 'wood' ? mix(C.wood, C.wood2, a) : kind === 'rock' ? mix(C.rock, C.rock2, b) : kind === 'heath' ? mix(C.heath, C.heath2, a) : kind === 'slate' ? mix(C.slate, C.rock2, a * 0.6) : kind === 'snow' ? mix(C.snow, C.snow2, a * 0.8) : kind === 'ice' ? mix(C.ice, C.ice2, b) : C[kind];
   // Soft borders between meadow and dry grass, and between meadow and wood.
   if (kind === 'heath') { c = mix(c, C.grass, soft(0.75, 0.5, lush(x, z)) * 0.8); c = mix(c, C.deep2, soft(0.55, 0.75, noise(x, z, 58, 70)) * 0.45); }
   if (kind === 'grass' || kind === 'dry') {
@@ -107,7 +107,7 @@ const chunk = (t, d) => { const b = Buffer.concat([Buffer.from(t), d]), o = Buff
 const png = (name, size, raw) => { const h = Buffer.alloc(13); h.writeUInt32BE(size, 0); h.writeUInt32BE(size, 4); h.set([8, 6, 0, 0, 0], 8); writeFileSync(join(out, name + '.png'), Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', h), chunk('IDAT', deflateSync(raw, { level: 9 })), chunk('IEND', Buffer.alloc(0))])); };
 
 const M = 768, px = Buffer.alloc((M * 4 + 1) * M), byte = (q) => Math.max(0, Math.min(255, Math.round(q * 255)));
-const paper = rgb('#efdcb4'), INK = rgb('#6b4a34'), tint = { grass: '#d9d79a', dry: '#e6d69a', wood: '#a9bb7c', path: '#b98a55', rock: '#c0ab94', sand: '#f3e3b8', field: '#dcb877', thorn: '#8d6d74', stone: '#cdbfa6', heath: '#cdb2cc', peat: '#b8a48c', slate: '#c3c4cc' };
+const paper = rgb('#efdcb4'), INK = rgb('#6b4a34'), tint = { grass: '#d9d79a', dry: '#e6d69a', wood: '#a9bb7c', path: '#b98a55', rock: '#c0ab94', sand: '#f3e3b8', field: '#dcb877', thorn: '#8d6d74', stone: '#cdbfa6', heath: '#cdb2cc', peat: '#b8a48c', slate: '#c3c4cc', snow: '#e8e2d2', ice: '#b4d3d8' };
 for (let v = 0; v < M; v++) for (let u = 0; u < M; u++) {
   const x = ((u + 0.5) / M) * 2 * EDGE - EDGE, z = EDGE - ((v + 0.5) / M) * 2 * EDGE, y = g.at(x, z), kind = kindAt(g, x, z), s = g.slope(x, z, 1.6);
   let c = mix(rgb(tint[kind]), paper, 0.25).map((q) => q * (1 + Math.max(-0.22, Math.min(0.12, (s.x * L[0] + s.z * L[2]) * 0.2))));
@@ -119,7 +119,7 @@ for (let v = 0; v < M; v++) for (let u = 0; u < M; u++) {
 }
 const spot = (u, v, r, c, a = 1) => { for (let j = Math.max(0, Math.floor(v - r)); j <= Math.min(M - 1, v + r); j++) for (let i = Math.max(0, Math.floor(u - r)); i <= Math.min(M - 1, u + r); i++) { const d = Math.hypot(i + 0.5 - u, j + 0.5 - v); if (d > r) continue; const o = j * (M * 4 + 1) + 1 + i * 4, k = a * soft(r, r - 1.2, d); for (let q = 0; q < 3; q++) px[o + q] = Math.round(px[o + q] * (1 - k) + c[q] * 255 * k); } };
 const uv = (p) => [((p.x + EDGE) / (2 * EDGE)) * M, ((EDGE - p.z) / (2 * EDGE)) * M];
-for (const p of trees) if (/oak|pine|birch|bent/.test(p.model)) { const [u, v] = uv(p); spot(u, v, 3.4, rgb('#5f7a4a'), 0.75); spot(u - 0.8, v - 1, 1.8, rgb('#8aa564'), 0.8); }
+for (const p of trees) if (/oak|pine|birch|bent|fir$/.test(p.model)) { const [u, v] = uv(p); spot(u, v, 3.4, rgb('#5f7a4a'), 0.75); spot(u - 0.8, v - 1, 1.8, rgb('#8aa564'), 0.8); }
 for (const p of houses) if (/house|station|mill|tower|light|hut|hall$|wall|winder|pump|slab-c|seamark|room|gate|wreck/.test(p.model)) { const [u, v] = uv(p), wall = /wall|slab/.test(p.model); spot(u, v, wall ? 3 : 6, INK); spot(u, v, wall ? 1.6 : 4.4, rgb(p.model === 'briar' ? '#7d4660' : /wall|hall|tower|winder|pump|slab|seamark|room|gate|wreck/.test(p.model) ? '#d8c9ac' : '#d2694a')); }
 png('map' + tag, M, px);
 

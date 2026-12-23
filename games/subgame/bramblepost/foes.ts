@@ -12,13 +12,17 @@ export const SORTS: Record<FoeKind, Sort> = {
   lantern: { wide: 0.42, tall: 1.8, hp: 3, bark: 0, pace: 3.3, sight: 17, stamps: 2, floats: true },
   pincer: { wide: 0.95, tall: 1.6, hp: 8, bark: 5, pace: 2.7, sight: 12, stamps: 4, heavy: true },
   gull: { wide: 0.55, tall: 1.3, hp: 3, bark: 0, pace: 4.6, sight: 18, stamps: 2, floats: true },
+  boar: { wide: 0.9, tall: 1.7, hp: 9, bark: 4, pace: 3.4, sight: 16, stamps: 4, heavy: true },
+  owl: { wide: 0.6, tall: 1.4, hp: 4, bark: 0, pace: 4.4, sight: 20, stamps: 3, floats: true },
 };
-export type FoeState = 'idle' | 'stroll' | 'notice' | 'seek' | 'wind' | 'leap' | 'sweep' | 'stomp' | 'throw' | 'dive' | 'rest' | 'hit' | 'dazed' | 'home' | 'dead';
-export type FoeNews = { t: 'notice' | 'wind' | 'pounce' | 'sweep' | 'stomp' | 'throw' | 'dive' | 'thud'; foe: Foe } | { t: 'strike'; foe: Foe; hurt: number };
+/** Metres a second of a charging boar. */
+const CHARGE = 10.5;
+export type FoeState = 'idle' | 'stroll' | 'notice' | 'seek' | 'wind' | 'leap' | 'sweep' | 'stomp' | 'throw' | 'dive' | 'charge' | 'rest' | 'hit' | 'dazed' | 'home' | 'dead';
+export type FoeNews = { t: 'notice' | 'wind' | 'pounce' | 'sweep' | 'stomp' | 'throw' | 'dive' | 'charge' | 'crash' | 'thud'; foe: Foe } | { t: 'strike'; foe: Foe; hurt: number };
 
 const DEG = 180 / Math.PI;
 export class Foe {
-  x: number; y = 0; z: number; vx = 0; vy = 0; vz = 0; yaw: number; hp: number; bark: number; state: FoeState = 'idle'; t = 0; wait: number; air = false; act: 'leap' | 'sweep' | 'stomp' | 'throw' | 'dive' = 'leap'; struck = false; walked = 0; side = 1; blowId = -1; goneFor = 0;
+  x: number; y = 0; z: number; vx = 0; vy = 0; vz = 0; yaw: number; hp: number; bark: number; state: FoeState = 'idle'; t = 0; wait: number; air = false; act: 'leap' | 'sweep' | 'stomp' | 'throw' | 'dive' | 'charge' = 'leap'; struck = false; walked = 0; side = 1; blowId = -1; goneFor = 0;
   /** How high it flies over the ground; shut in its box under water. */ lift = 0; hid = false;
   id: number; kind: FoeKind; nest: string; home: { x: number; z: number };
   constructor(id: number, kind: FoeKind, nest: string, x: number, z: number) { this.id = id; this.kind = kind; this.nest = nest; this.x = x; this.z = z; this.home = { x, z }; this.yaw = (id * 97) % 360; this.hp = SORTS[kind].hp; this.bark = SORTS[kind].bark; this.wait = 1 + (id % 5) * 0.7; this.side = id % 2 ? 1 : -1; }
@@ -26,7 +30,7 @@ export class Foe {
   get awake(): boolean { return this.alive && this.state !== 'idle' && this.state !== 'stroll' && this.state !== 'home'; }
   to(s: FoeState): void { this.state = s; this.t = 0; }
   /** Seconds of warning before the blow. */
-  get warn(): number { return this.act === 'leap' ? 0.6 : this.act === 'sweep' ? 0.85 : this.act === 'throw' ? 0.9 : this.act === 'dive' ? 0.8 : 1.05; }
+  get warn(): number { return this.act === 'leap' ? 0.6 : this.act === 'sweep' ? 0.85 : this.act === 'throw' ? 0.9 : this.act === 'dive' ? 0.8 : this.act === 'charge' ? 1 : 1.05; }
 
   step(place: Place, hero: Hero, others: Foe[], tokens: { n: number }, news: FoeNews[], rnd: () => number): void {
     const dt = STEP, sort = SORTS[this.kind];
@@ -51,6 +55,14 @@ export class Foe {
           // It circles overhead and comes down in a straight line.
           if (seen && d < 9.5 && d > 3 && this.wait <= 0 && tokens.n > 0) { tokens.n--; this.act = 'dive'; this.to('wind'); news.push({ t: 'wind', foe: this }); break; }
           if (d < 5) { face = way + 140 * this.side; v = sort.pace; } else if (d < 8) { face = way + 92 * this.side; v = sort.pace * 0.7; } else v = sort.pace;
+        } else if (this.kind === 'owl') {
+          // From afar it throws pages, from nearer it dives; it never stays right over one's head.
+          if (seen && d < 15 && d > 3 && this.wait <= 0 && tokens.n > 0) { tokens.n--; this.act = d > 9 || rnd() < 0.35 ? 'throw' : 'dive'; this.to('wind'); news.push({ t: 'wind', foe: this }); break; }
+          if (d < 5.5) { face = way + 140 * this.side; v = sort.pace; } else if (d < 9) { face = way + 92 * this.side; v = sort.pace * 0.7; } else v = sort.pace;
+        } else if (this.kind === 'boar') {
+          // It takes a run: with room before it it charges, too near it trots off to get some.
+          if (d < 15 && d > 4.2 && Math.abs(hero.y - this.y) < 2 && this.wait <= 0 && tokens.n > 0 && apart(way, this.yaw) < 50) { tokens.n--; this.act = 'charge'; this.to('wind'); news.push({ t: 'wind', foe: this }); break; }
+          if (d < 5) { face = way + 125 * this.side; v = sort.pace * 1.25; } else if (d < 9) v = sort.pace * 0.35; else v = sort.pace;
         } else if (this.kind === 'thornling') {
           const near = d < 5 && Math.abs(hero.y - this.y) < 1.6;
           if (near && this.wait <= 0 && tokens.n > 0) { tokens.n--; this.act = 'leap'; this.to('wind'); news.push({ t: 'wind', foe: this }); break; }
@@ -59,11 +71,11 @@ export class Foe {
         } else if (d < (this.kind === 'stump' ? 3.1 : 2.8) && Math.abs(hero.y - this.y) < 1.8) {
           if (this.wait <= 0 && tokens.n > 0) { tokens.n--; this.act = this.kind !== 'pincer' && apart(way, this.yaw) > 70 ? 'stomp' : 'sweep'; this.to('wind'); news.push({ t: 'wind', foe: this }); }
         } else v = sort.pace;
-        turn = this.kind === 'stump' ? 95 : this.kind === 'crab' ? 125 : this.kind === 'pincer' ? 160 : 420;
+        turn = this.kind === 'stump' ? 95 : this.kind === 'crab' ? 125 : this.kind === 'pincer' ? 160 : this.kind === 'boar' ? 190 : 420;
         break;
       }
       case 'wind':
-        tokens.n--; turn = this.act === 'leap' || ((this.act === 'throw' || this.act === 'dive') && this.t < 0.6) ? 300 : this.t < 0.45 && this.act === 'sweep' ? 90 : 0;
+        tokens.n--; turn = this.act === 'leap' || ((this.act === 'throw' || this.act === 'dive') && this.t < 0.6) ? 300 : this.act === 'charge' && this.t < 0.75 ? 150 : this.t < 0.45 && this.act === 'sweep' ? 90 : 0;
         if (this.t >= this.warn) {
           this.to(this.act); this.struck = false; news.push({ t: this.act === 'leap' ? 'pounce' : this.act, foe: this });
           if (this.act === 'leap') { const far = Math.min(6.2, Math.max(2.5, d + 0.7)); this.vx = Math.sin(this.yaw / DEG) * (far / 0.46); this.vz = Math.cos(this.yaw / DEG) * (far / 0.46); this.vy = 5.2; this.air = true; }
@@ -79,6 +91,12 @@ export class Foe {
         tokens.n--; face = this.yaw; v = Math.hypot(this.vx, this.vz);
         if (!this.struck && d < 1.15 && Math.abs(hero.y - this.y) < 1.5) { this.struck = true; news.push({ t: 'strike', foe: this, hurt: 1 }); }
         if (this.t > 0.62) { news.push({ t: 'thud', foe: this }); this.rest(1.5, rnd); }
+        break;
+      case 'charge':
+        // Straight on, hardly turning. Whoever stands beside a rock or a wall lets it run its head in.
+        tokens.n--; v = CHARGE; turn = 16;
+        if (!this.struck && d < 1.55 && Math.abs(hero.y - this.y) < 1.3) { this.struck = true; news.push({ t: 'strike', foe: this, hurt: 1 }); }
+        if (this.t > 1.35 || (this.struck && this.t > 0.5)) this.rest(1.7, rnd);
         break;
       case 'throw':
         tokens.n--; face = this.yaw;
@@ -109,7 +127,8 @@ export class Foe {
     const s = place.ground.slope(this.x, this.z), f = place.floor(this.x, this.z, this.y).y;
     // They do not go into the water and not up walls.
     if ((f < place.sea + 0.1 && !sort.floats) || (Math.hypot(s.x, s.z) > 1.3 && this.vx * s.x + this.vz * s.z > 0)) { this.x = px; this.z = pz; if (this.state === 'stroll') this.to('idle'); }
-    if (this.kind === 'gull') { const high = this.state === 'notice' || this.state === 'seek' || this.state === 'home' ? 1.3 : this.state === 'wind' ? 1.7 : 0; this.lift += (high - this.lift) * Math.min(1, dt * (this.state === 'dive' ? 7 : 4)); }
+    if (this.state === 'charge' && this.t > 0.2 && Math.hypot(this.x - px, this.z - pz) < CHARGE * dt * 0.45) { this.to('dazed'); this.wait = 2.6; this.bark = Math.max(0, this.bark - 3); this.vx = this.vz = 0; news.push({ t: 'crash', foe: this }); }
+    if (this.kind === 'gull' || this.kind === 'owl') { const high = this.state === 'notice' || this.state === 'seek' || this.state === 'home' || this.state === 'throw' || (this.state === 'wind' && this.act === 'throw') ? 1.3 : this.state === 'wind' ? 1.7 : 0; this.lift += (high - this.lift) * Math.min(1, dt * (this.state === 'dive' ? 7 : 4)); }
     const g = Math.max(place.floor(this.x, this.z, this.y).y, sort.floats ? place.sea : -99) + this.lift;
     if (this.air || this.y > g + 0.3) { this.vy -= 22 * dt; this.y += this.vy * dt; this.air = true; if (this.y <= g) { this.y = g; this.vy = 0; this.air = false; this.vx *= 0.35; this.vz *= 0.35; } } else this.y = g;
   }

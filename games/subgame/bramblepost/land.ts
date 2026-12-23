@@ -3,7 +3,7 @@
 //
 // x is east, z is north, y is up, in metres. The sea lies at height 0; whatever is lower is under water.
 
-export type Kind = 'grass' | 'dry' | 'wood' | 'path' | 'rock' | 'sand' | 'field' | 'thorn' | 'stone' | 'heath' | 'peat' | 'slate';
+export type Kind = 'grass' | 'dry' | 'wood' | 'path' | 'rock' | 'sand' | 'field' | 'thorn' | 'stone' | 'heath' | 'peat' | 'slate' | 'snow' | 'ice';
 export interface Road { points: [x: number, z: number, y?: number][]; wide: number }
 /** A place where the ground is made level. */
 export interface Pad { x: number; z: number; r: number; soft: number; y: number }
