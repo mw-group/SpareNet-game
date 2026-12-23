@@ -13,7 +13,7 @@ export const UI = {
   start: t('Go ashore', '島へわたる', '上岛'), go: t('Back to the island', '島へもどる', '回到岛上'),
   day: t('Day {0}', '{0}日目', '第 {0} 天'), away: t('While you were away', 'るすのあいだに', '你不在的时候'),
   ripeN: t('Beds that are ripe: {0}', '実った畑：{0}', '熟了的地：{0} 块'), doneW: t('Finished: {0}', 'できあがり：{0}', '修好了：{0}'), calm: t('Nothing was lost. It never is.', 'なにもなくなっていない。いつものとおり。', '什么都没少。这里从来不会少。'),
-  bag: t('Bag', 'かばん', '背包'), book: t('To do', 'やること', '记事本'), shelf: t('Found so far', '見つけたもの', '收集'), far: t('Look round', '見わたす', '看全岛'),
+  bag: t('Bag', 'かばん', '背包'), book: t('To do', 'やること', '记事本'), shelf: t('Found so far', '見つけたもの', '收集'), far: t('Map', '地図', '地图'),
   empty: t('Nothing in it yet', 'まだからっぽ', '还是空的'), wishes: t('Wishes today', '今日のたのまれごと', '今天的委托'), works: t('Repairs', 'なおすもの', '可以修的'), noWork: t('Nothing to mend today', '今日はなおすものがない', '今天没有要修的'),
   noWish: t('Visitors come when the pier stands', '桟橋ができたら、人がくる', '码头修好以后，才会有人来'), thanks: t('Done', 'わたした', '送到了'),
   sell: t('Sell', '売る', '卖出'), buy: t('Buy', '買う', '买材料'), all: t('Sell all', '全部売る', '全部卖掉'), half: t('Enough today: half price', '今日はもうたっぷり。半値', '今天收够了，半价'),
