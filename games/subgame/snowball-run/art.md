@@ -25,3 +25,9 @@ Card colours: `#3f8fe6` (morning sky) and `#e4593f` (village red).
 - 重做：`/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P games/subgame/snowball-run/blender/slope.py -- fence fenceGo --look 预览图文件夹`，不写名字就全部重做；结果写进 `assets/*.glb`，再重新编译。
 - 雪橇上的雪人头：`blender/rider.py` → `rider.glb`（网格 man、sledge；动作 ride / cheer / shock）。他沿着雪球走过的路跟在后面，撞开栅栏时欢呼，雪球被撞时吓一跳，到终点从雪橇跳到身体上。
 - 会动的地方：转弯时雪球向外甩雪，贴着边时雪堆把雪弹回来；大小跨过一档时雪球鼓一下、亮一圈；大墙倒下时旁边的松树摇一摇、落雪。
+
+## 声音
+
+标题和选关是 `hut`，滑坡是 `slope`。连着碰铃铛时 `bell1` 到 `bell6` 升高；雪球长大一档时响 `grow`。
+
+声音由 Codex 按 `../art-tool/sound/briefs/snowball-run.json` 里写的需求设计，全部由 `sound/make.py` 算出来，没有素材。改需求或要求改进：`../art-tool/sound/README.md`。播放用 `sounds.ts` 的 `hear()`，常响的音效有几个变化，自动换着放。

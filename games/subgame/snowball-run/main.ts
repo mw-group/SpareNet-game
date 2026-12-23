@@ -14,12 +14,12 @@ import { Hill, Play, loadSaved } from './play';
 import type { Slope } from './rules';
 import { FONTS, IMAGES } from './skin';
 import { TEXT, langOf } from './text';
+import { hear, MUSIC, SOUNDS } from './sounds';
 
 let menu: Panel | null = null;
 let play: Play | null = null;
 let hill: Hill | null = null;
 let time = 0;
-const sfx = ['tap', 'bell1', 'bell2', 'bell3', 'bell4', 'bell5', 'bell6', 'gold', 'wood', 'ice', 'dent', 'burst', 'star', 'arrive', 'win', 'odd', 'lose'];
 
 /** An endless empty slope for the title. */
 const meadow = (): Slope => ({ half: 6, length: 1e6, speed: 9, start: 1, body: [0.5, 2], blocks: [], bells: [], patches: [] });
@@ -41,8 +41,8 @@ export default defineGame({
   assets: {
     images: IMAGES, models: MODELS,
     fonts: FONTS,
-    sounds: Object.fromEntries(sfx.map((n) => [n, `sfx/${n}.wav`])),
-    music: { slope: 'sfx/slope.wav' },
+    sounds: SOUNDS,
+    music: MUSIC,
   },
   actions: {
     left: { kind: 'button', label: '←', keys: ['ArrowLeft', 'KeyA'] }, right: { kind: 'button', label: '→', keys: ['ArrowRight', 'KeyD'] },
@@ -56,15 +56,15 @@ export default defineGame({
       enter(ctx: Ctx) {
         const lang = langOf(ctx), w = TEXT[lang], size = lang === 'zh' ? 138 : lang === 'ja' ? 66 : 82, fire = dress(ctx, 20);
         time = 0;
-        ctx.audio.music('slope', { volume: 0.4 });
+        ctx.audio.music('hut', { volume: 0.5 });
         hill = new Hill(ctx, 0, meadow(), fire);
         hill.beside = true;
         snowfall(fire);
         const m = (menu = new Panel(ctx));
         m.title(0, 312, w.title, size, { outline: { color: PAL.side, width: 10 } });
         m.board(0, 206, 400, 52, 'plaque'); m.text(0, 207, w.subtitle, 25, PAL.gold);
-        m.button(0, -254, 340, 80, 'main', () => { ctx.audio.play('tap'); ctx.goto('map'); }, w.start, 36);
-        m.button(0, -345, 340, 74, 'side', () => { ctx.audio.play('tap'); ctx.platform.rank.show(); }, w.rank);
+        m.button(0, -254, 340, 80, 'main', () => { hear(ctx, 'tap'); ctx.goto('map'); }, w.start, 36);
+        m.button(0, -345, 340, 74, 'side', () => { hear(ctx, 'tap'); ctx.platform.rank.show(); }, w.rank);
       },
       update: menuStep,
       leave() { hill = null; menu = null; },
@@ -74,17 +74,17 @@ export default defineGame({
       controls: 'none',
       enter(ctx: Ctx) {
         const w = TEXT[langOf(ctx)], { stars, best } = loadSaved(ctx), fire = dress(ctx, 20);
-        ctx.audio.music('slope', { volume: 0.4 });
+        ctx.audio.music('hut', { volume: 0.5 });
         for (const [y, color] of [[0, '#8fb9ea'], [-620, '#c6dcf6'], [-960, '#eef4fd']] as [number, string][]) ctx.world.spawn({ x: 0, y, shape: { kind: 'rect', width: W * 4, height: H * 1.4, color }, layer: -6 });
         ctx.world.spawn({ x: 0, y: 0, image: 'map-bg', size: { width: W, height: H }, layer: -5 });
         snowfall(fire);
         const m = (menu = new Panel(ctx));
         m.board(40, H / 2 - 62, 396, 74, 'plaque');
         m.title(40, H / 2 - 61, w.map, 33);
-        m.button(-W / 2 + 58, H / 2 - 62, 88, 74, 'side', () => { ctx.audio.play('tap'); ctx.goto('title'); }, '←', 34);
+        m.button(-W / 2 + 58, H / 2 - 62, 88, 74, 'side', () => { hear(ctx, 'tap'); ctx.goto('title'); }, '←', 34);
         PLANS.forEach((_, i) => {
           const x = -168 + (i % 3) * 168, y = 268 - Math.floor(i / 3) * 184, open = i === 0 || !!stars[i - 1];
-          const b = m.button(x, y, 156, 172, 'tile', () => { ctx.audio.play('tap'); ctx.goto('play', i); });
+          const b = m.button(x, y, 156, 172, 'tile', () => { hear(ctx, 'tap'); ctx.goto('play', i); });
           b.on = open;
           b.parts.push(m.title(x, y + 28, String(i + 1), 50, { font: 'number', gradient: open ? ['#ffffff', '#ffe9c4'] : ['#d6dbe6', '#aab4c8'], outline: { color: '#4a2c17', width: 5 } }));
           if (!open) { b.parts[0].alpha = 0.6; return; }

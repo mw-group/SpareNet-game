@@ -8,6 +8,7 @@ import { DROP, H, LEAN, MOODS, PAL, TILE, W, groundY, makeModels } from './look'
 import { Panel, dress } from './panel';
 import { BIGGEST, NEED, Roll, SLIM, SMALLEST, type Bell, type Block, type Sign, type Slope } from './rules';
 import { TEXT, langOf, type Words } from './text';
+import { hear } from './sounds';
 
 const STEP = 1 / 60; // longest step of the rules, seconds
 const FAR = 92;
@@ -193,7 +194,7 @@ export class Hill {
     }
     if (!g.slim) return;
     const can = (g.r > g.slim ? 1 : 0) + (g.r >= NEED.fence ? 1 : 0) + (g.r >= NEED.ice ? 1 : 0);
-    if (this.can >= 0 && can !== this.can) { this.pulse = 0.35; this.show(SIZE(can > this.can), g.x, y, g.z); if (g.safe <= 0) this.feel('cheer', 0.7); }
+    if (this.can >= 0 && can !== this.can) { this.pulse = 0.35; this.show(SIZE(can > this.can), g.x, y, g.z); if (can > this.can) hear(this.ctx, 'grow', { volume: 0.8 }); if (g.safe <= 0) this.feel('cheer', 0.7); }
     this.can = can;
   }
 
@@ -347,7 +348,7 @@ export class Play {
     let moving = (g.z - z) / Math.max(dt, 0.001);
     if (g.state === 'done') moving = this.arrive(dt);
     this.hill.update(dt, { x: g.x, z: g.z, r: g.r, vx: g.vx, safe: g.safe, on: g.on, slim: SLIM }, moving, g.state === 'burst');
-    if (this.hud.update(dt, g)) this.ctx.audio.play('star', { volume: 0.7 });
+    if (this.hud.update(dt, g)) hear(this.ctx, 'star', { volume: 0.7 });
     if (g.state === 'burst' && !this.menu && (this.after += dt) > 1.1) this.burst();
   }
 
@@ -364,26 +365,26 @@ export class Play {
   }
 
   private show(s: Sign): void {
-    const { audio } = this.ctx, g = this.roll;
+    const g = this.roll;
     if (s.what === 'bell') {
       this.chain = this.time - this.chainAt < 0.8 ? Math.min(5, this.chain + 1) : 0;
       this.chainAt = this.time;
-      audio.play(s.bell.gold ? 'gold' : 'bell' + (this.chain + 1), { volume: 0.6 });
+      hear(this.ctx, s.bell.gold ? 'gold' : 'bell' + (this.chain + 1), { volume: 0.6 });
       if (s.bell.gold) this.hill.feel('cheer', 0.7);
       this.hill.show(ring(s.bell.gold), s.bell.x, groundY(s.bell.z) + 0.8, s.bell.z);
       this.float(s.points, s.bell.x, s.bell.z, s.bell.gold);
     } else if (s.what === 'break') {
-      audio.play(s.block.kind === 'ice' ? 'ice' : 'wood', { volume: s.block.kind === 'crate' ? 0.6 : 0.9 });
+      hear(this.ctx, s.block.kind === 'ice' ? 'ice' : 'wood', { volume: s.block.kind === 'crate' ? 0.6 : 0.9 });
       this.hill.break(s.block);
       if (s.block.kind !== 'crate') this.hill.feel('cheer', 1.4);
       this.float(s.points, g.x, s.block.z, s.points >= 50);
     } else if (s.what === 'dent' || s.what === 'burst') {
-      audio.play(s.what === 'dent' ? 'dent' : 'burst', { volume: 0.9 });
+      hear(this.ctx, s.what === 'dent' ? 'dent' : 'burst', { volume: 0.9 });
       this.hill.show(powder(s.what === 'dent' ? 1 : 1.6), g.x, groundY(g.z) + g.r, g.z);
       if (s.block.kind !== 'wall') this.hill.break(s.block);
       this.hill.feel('shock', 0.9);
       this.after = 0;
-    } else audio.play('arrive', { volume: 0.8 });
+    } else hear(this.ctx, 'arrive', { volume: 0.8 });
   }
 
   private float(points: number, x: number, z: number, big: boolean): void {
@@ -403,7 +404,7 @@ export class Play {
       return v;
     }
     if (this.hill.dress(dt, g.x, g.z, g.r, g.fits)) {
-      this.ctx.audio.play(g.fits ? 'win' : 'odd', { volume: 0.9 });
+      hear(this.ctx, g.fits ? 'win' : 'odd', { volume: 0.9 });
       this.hill.show(g.fits ? CHEER : powder(0.8), g.x, groundY(g.z) + g.r * 2, g.z);
       this.hud.say(g.fits ? this.words.fits : g.r < g.slope.body[0] ? this.words.tooSmall : this.words.tooBig, 9);
     }
@@ -423,7 +424,7 @@ export class Play {
     m.button(0, 10, 350, 74, 'side', () => { this.tap(); this.ctx.goto('play', this.level); }, w.retry);
     m.button(0, -76, 350, 74, 'side', () => { this.tap(); this.ctx.goto('map'); }, w.home);
   }
-  private tap(): void { this.ctx.audio.play('tap', { volume: 0.7 }); }
+  private tap(): void { hear(this.ctx, 'tap', { volume: 0.7 }); }
 
   private burst(): void {
     const { ctx, words: w } = this;
@@ -449,7 +450,7 @@ export class Play {
       saved.stars[level] = Math.max(saved.stars[level] ?? 0, stars);
       ctx.save.set('slopes', saved);
       ctx.platform.rank.submit(saved.best.reduce((a, b) => a + (b ?? 0), 0));
-    } else ctx.audio.play('lose', { volume: 0.8 });
+    } else hear(ctx, 'lose', { volume: 0.8 });
     ctx.platform.event(done ? 'level_complete' : 'level_fail', { level: level + 1, score: g.points });
     this.hud.show(false);
     for (const a of this.pauseKey.all) a.visible = false;
