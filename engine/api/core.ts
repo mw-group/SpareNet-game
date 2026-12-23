@@ -460,6 +460,13 @@ export interface Platform {
    * closes the share sheet or the picture could not be made. Call it from a tap or a key press.
    */
   photo(opts?: { rect?: Rect; name?: string }): Promise<boolean>;
+  /**
+   * Says that the player may leave the game now, although play is not over: call it with true when the game's own
+   * pause sheet opens and with false when it closes. (The engine already knows about the title scene and about
+   * `ctx.ui.dialog`; this is for a pause the game draws itself.) It falls back to false at every change of scene.
+   * In the phone app a swipe closes the game only when leaving is allowed.
+   */
+  mayLeave(on: boolean): void;
 }
 
 export interface Ads {

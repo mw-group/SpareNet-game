@@ -3,12 +3,15 @@
 
 import { defineGame } from '../../engine/api/core';
 
+let ownPause = false;
+
 export default defineGame({
   screen: { width: 640, height: 360, orientation: 'landscape' },
   assets: {},
   actions: {
     go: { kind: 'button', label: 'Go', keys: ['Enter'] },
     pause: { kind: 'button', label: 'Pause', keys: ['Escape'] },
+    own: { kind: 'button', label: 'Own pause', keys: ['KeyP'] },
   },
   start: 'opening',
   title: 'title',
@@ -25,9 +28,11 @@ export default defineGame({
     },
     play: {
       controls: 'none',
-      enter(ctx) { ctx.ui.text({ anchor: 'center', text: 'Playing. Esc pauses, Enter goes to the title.', size: 22, color: '#ffffff' }); },
+      enter(ctx) { ownPause = false; ctx.ui.text({ anchor: 'center', text: 'Playing. Esc pauses, Enter goes to the title.', size: 22, color: '#ffffff' }); },
       update(ctx) {
         if (ctx.input.pressed('pause')) void ctx.ui.dialog({ title: 'Paused', buttons: ['Resume'], back: 0 });
+        // A pause sheet of the game's own: it says itself that leaving is allowed, and takes it back.
+        else if (ctx.input.pressed('own')) { ownPause = !ownPause; ctx.platform.mayLeave(ownPause); }
         else if (ctx.input.pressed('go')) ctx.goto('title');
       },
     },

@@ -959,9 +959,11 @@ export class Runtime {
    * to the page around the game and to the app's own channel, and only when it changes.
    */
   private leaveSaid: boolean | null = null;
+  /** Set by the game through ctx.platform.mayLeave while its own pause sheet is open. */
+  leaveAsked = false;
   private tellLeave() {
     const titles = this.def.title === undefined ? [this.def.start] : typeof this.def.title === 'string' ? [this.def.title] : this.def.title;
-    const ok = this.sceneName === '' || titles.includes(this.sceneName) || this.paused || !!this.modal;
+    const ok = this.sceneName === '' || titles.includes(this.sceneName) || this.paused || !!this.modal || this.leaveAsked;
     if (ok === this.leaveSaid) return;
     this.leaveSaid = ok;
     const message = { mw: 'leave', data: { ok, scene: this.sceneName } };
@@ -1420,6 +1422,7 @@ export class Runtime {
     if (!scene) throw new Error(`Scene "${next.name}" does not exist`);
     this.scene = scene;
     this.sceneName = next.name;
+    this.leaveAsked = false;
     this.controls.show(scene.controls ?? 'all');
     const r = scene.enter(this.ctx, next.data);
     if (r instanceof Promise) r.catch((e) => console.error('[mw] scene enter failed', e));
