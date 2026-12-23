@@ -35,6 +35,7 @@ const LAUNCH = [
   { id: 'bathhouse-rally', title: 'Bathhouse Rally', blurb: 'Table tennis at an old hot-spring inn. One swipe is one stroke. Play the people of the house, a friend across the phone, or a friend online.', category: 'sports', orientation: 'portrait', a: '#1f4a6b', b: '#e8663c', minutes: 5, players: 2, online: true },
   { id: 'market-kickabout', title: 'Market Kickabout', blurb: 'Three a side in the covered market after closing time. The crates keep the ball in play. Alone, two on one device, or two to four online.', category: 'sports', orientation: 'landscape', a: '#7a2e24', b: '#e0a23c', minutes: 4, players: 4, online: true },
   { id: 'ebb-court', title: 'Ebb Court', blurb: 'Two-a-side volleyball on a sandbank the tide leaves dry. The sea climbs with the score. Alone, two on one screen, or two to four online.', category: 'sports', orientation: 'landscape', a: '#1f8aa0', b: '#f2a65a', minutes: 5, players: 4, online: true },
+  { id: 'blotter-rally', title: 'Blotter Rally', blurb: 'Tiny karts race across a writing desk as big as a town. Six tracks, eight drivers. Alone, two on one screen, or two to four online.', category: 'sports', orientation: 'landscape', a: '#2f7f7a', b: '#e8584a', minutes: 5, players: 4, online: true },
 ];
 
 export async function seed(db: Db, opts: { demo?: boolean } = {}): Promise<void> {
