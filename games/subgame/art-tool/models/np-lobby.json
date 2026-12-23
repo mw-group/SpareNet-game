@@ -1,0 +1,80 @@
+{
+ "game": "night-porter",
+ "what": "The game: one winter night in the 1950s as the porter of a small, elegant, empty mountain hotel. Quiet unease, never gore. Style of the whole hotel, the same in every set: softly stylised, hand-painted, generous rounded forms, slightly heavier at the bottom, believable old materials; walnut, moss green, old rose, faded cream, tarnished brass; worn but cared for. Paint gentle light from above and soft contact shade into the texture, no strong highlights, no pure black, middle brightness (the engine darkens with distance, as if the player carried a lamp). This set: the furniture of the lobby and the lounge.",
+ "size": "First person, seen from 0.6 metres (things one picks up or looks at) to 12 metres, by the light of a hand lamp. Outlines stay calm when the camera moves: nothing thin that breaks into dancing pixels.",
+ "thin": "12 mm",
+ "gap": "6 mm",
+ "models": [
+  {
+   "name": "np-desk",
+   "what": "The reception desk, 3.0 x 0.8 x 1.12: a gently bowed walnut counter with carved panels and a brass rail, a lower writing side at the back.",
+   "triangles": 900
+  },
+  {
+   "name": "np-keys",
+   "what": "The key rack that hangs on the wall behind the desk, 1.3 x 0.16 x 0.9, origin in the middle of its back: a walnut board with eight pigeonholes, a brass hook under each; no keys on it.",
+   "triangles": 600
+  },
+  {
+   "name": "np-chair",
+   "what": "A deep wing armchair in moss green velvet, 0.85 x 0.85 x 1.1.",
+   "triangles": 700
+  },
+  {
+   "name": "np-sofa",
+   "what": "A two-seat sofa of the same family, 1.7 x 0.85 x 0.95.",
+   "triangles": 800
+  },
+  {
+   "name": "np-clock",
+   "what": "A tall case clock, 0.56 x 0.36 x 2.2. The dial is empty: twelve plain marks, no hands. The hands are separate meshes named hour and minute, pointing to twelve.",
+   "triangles": 700
+  },
+  {
+   "name": "np-fire",
+   "what": "A fireplace of grey stone with a walnut mantel, 1.9 x 0.55 x 1.35, a dark hearth 0.9 wide with a few logs and an iron basket, no flame.",
+   "triangles": 900
+  },
+  {
+   "name": "np-lamp",
+   "what": "A floor lamp with a fluted brass foot and a fringed cloth shade in old rose, 0.46 x 0.46 x 1.6. The shade is a separate mesh named shade.",
+   "triangles": 400
+  },
+  {
+   "name": "np-table",
+   "what": "A low round walnut coffee table, 0.8 across, 0.5 high.",
+   "triangles": 300
+  },
+  {
+   "name": "np-plant",
+   "what": "A palm in a glazed green pot, 1.0 x 1.0 x 1.6, few broad leaves.",
+   "triangles": 700
+  },
+  {
+   "name": "np-phone",
+   "what": "A black desk telephone with a cradle and dial, 0.24 x 0.22 x 0.16. The receiver with a short cord is a separate mesh named receiver.",
+   "triangles": 500
+  },
+  {
+   "name": "np-bell",
+   "what": "A brass counter bell, 0.1 across, 0.075 high.",
+   "triangles": 150
+  },
+  {
+   "name": "np-book",
+   "what": "The open guest register: a thick leather-bound book lying open, pages blank with faint lines, 0.5 x 0.36 x 0.06.",
+   "triangles": 200
+  },
+  {
+   "name": "np-trunk",
+   "what": "A travelling trunk with straps and brass corners, 0.9 x 0.5 x 0.5.",
+   "triangles": 400
+  },
+  {
+   "name": "np-radio",
+   "what": "A walnut table radio with a round cloth speaker and one dial, 0.46 x 0.24 x 0.32.",
+   "triangles": 300
+  }
+ ],
+ "keep": "- There are no reference files: build to the sizes given (width x depth x height in metres, within 3 percent). Backs that stand against a wall may be plain but closed. Whatever is said to be a separate mesh keeps the given name, with its origin at its hinge."
+}

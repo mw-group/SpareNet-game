@@ -1,0 +1,80 @@
+{
+ "game": "night-porter",
+ "what": "The game: one winter night in the 1950s as the porter of a small, elegant, empty mountain hotel. Quiet unease, never gore. Style of the whole hotel, the same in every set: softly stylised, hand-painted, generous rounded forms, slightly heavier at the bottom, believable old materials; walnut, moss green, old rose, faded cream, tarnished brass; worn but cared for. Paint gentle light from above and soft contact shade into the texture, no strong highlights, no pure black, middle brightness (the engine darkens with distance, as if the player carried a lamp). This set: what the porter carries and what seven guests left behind. Each must be recognised at once from above when it lies on a table, and looks good when it is held up before the eyes.",
+ "size": "First person, seen from 0.6 metres (things one picks up or looks at) to 12 metres, by the light of a hand lamp. Outlines stay calm when the camera moves: nothing thin that breaks into dancing pixels.",
+ "thin": "4 mm",
+ "gap": "2 mm",
+ "models": [
+  {
+   "name": "np-lantern",
+   "what": "The hand lamp of the porter, held up beside the view: a brass storm lantern with a glass chimney and a bail handle, 0.17 x 0.17 x 0.34, origin at the top of the handle. The glass is a separate mesh named glass.",
+   "triangles": 900
+  },
+  {
+   "name": "np-hand",
+   "what": "The right hand and forearm of the porter holding that handle: moss green uniform sleeve with one brass button and a white cotton glove, origin at the handle inside the fist, the forearm runs back and down.",
+   "triangles": 1100
+  },
+  {
+   "name": "np-key",
+   "what": "A room key on a heavy brass tag shaped like a pear, 0.16 long.",
+   "triangles": 200
+  },
+  {
+   "name": "np-watch",
+   "what": "A silver pocket watch with an open lid and a short chain, 0.09 long.",
+   "triangles": 300
+  },
+  {
+   "name": "np-glove",
+   "what": "One long evening glove of cream satin, gently folded, 0.28 long.",
+   "triangles": 400
+  },
+  {
+   "name": "np-train",
+   "what": "A small tin toy locomotive in red and black, 0.2 long.",
+   "triangles": 500
+  },
+  {
+   "name": "np-glasses",
+   "what": "Round spectacles, one arm folded, 0.14 wide.",
+   "triangles": 250
+  },
+  {
+   "name": "np-score",
+   "what": "Three sheets of music held by a ribbon, 0.3 x 0.22, notes only hinted at.",
+   "triangles": 200
+  },
+  {
+   "name": "np-ticket",
+   "what": "A railway ticket in a leather wallet, 0.16 x 0.1, no readable words.",
+   "triangles": 150
+  },
+  {
+   "name": "np-photo",
+   "what": "A small standing silver photo frame, 0.14 x 0.06 x 0.18, showing two blurred people in front of a mountain.",
+   "triangles": 200
+  },
+  {
+   "name": "np-sign",
+   "what": "A door hanger of moss green card with a brass eyelet and a painted closed eye, 0.1 x 0.24, origin at the eyelet.",
+   "triangles": 100
+  },
+  {
+   "name": "np-ball",
+   "what": "A rubber ball in faded red and cream, 0.2 across.",
+   "triangles": 200
+  },
+  {
+   "name": "np-shoes",
+   "what": "A pair of polished black shoes standing side by side, 0.24 x 0.3 x 0.13.",
+   "triangles": 500
+  },
+  {
+   "name": "np-hat",
+   "what": "A grey felt hat, 0.32 x 0.28 x 0.14.",
+   "triangles": 300
+  }
+ ],
+ "keep": "- There are no reference files: build to the sizes given (width x depth x height in metres, within 3 percent). Backs that stand against a wall may be plain but closed. Whatever is said to be a separate mesh keeps the given name, with its origin at its hinge."
+}

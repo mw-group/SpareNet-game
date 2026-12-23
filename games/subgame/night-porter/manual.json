@@ -1,0 +1,53 @@
+{
+  "en": {
+    "goal": "Get through one winter night as the porter of an empty hotel. Walk the rounds every hour, put right what is not as it should be, and bring seven lost things back to their owners before dawn.",
+    "steps": [
+      "Do the five chores of the evening list, then ring the bell on the desk in the lobby. The night begins.",
+      "Every hour, walk through all three floors. Look into the rooms too. A lamp that burns, a chair that faces the wall, an open window: put it right. How everything should be stands in the house book.",
+      "Sometimes something happens that wants an answer: a knock from an empty room, shoes before a door, a guest in the corridor. The house book gains a rule every hour. Do what it says.",
+      "Something that a guest has lost lies somewhere in the house every hour. Look up in the house book who might miss it, and lay it on the bedside table of that room.",
+      "Ring the bell when you think all is well. It tells you whether something was missed. What is left wrong, and wrong answers, make the house uneasy. Too much of it, and the house keeps you.",
+      "At five the guests wait at the desk. Listen to what each one says and give the right key. The night is kept at every bell; there are four endings."
+    ],
+    "controls": [
+      { "input": "W A S D or arrow keys, left stick", "does": "Walk" }, { "input": "Mouse, right stick, or drag on the right half of the screen", "does": "Look around" },
+      { "input": "E, F, Space or left mouse button, A on a gamepad", "does": "Use what you look at" }, { "input": "Shift, X on a gamepad, or push the stick to the edge", "does": "Hurry" },
+      { "input": "B or Tab, Y on a gamepad", "does": "House book" }, { "input": "P or Esc, Start", "does": "Pause, settings" }
+    ],
+    "tips": ["Stand in the door and look round once before you touch anything.", "Doors you open fall shut behind you. A door that stands open by itself is not right.", "On the quiet night the bell names the rooms you missed.", "Wear headphones. You often hear what is wrong before you see it."]
+  },
+  "ja": {
+    "goal": "誰もいないホテルの夜番として、冬の一夜を過ごします。一時間ごとに見回り、いつもと違うところを直し、夜明けまでに七つの忘れ物を持ち主へ届けましょう。",
+    "steps": [
+      "まず夕方の仕事を五つ片づけ、ロビーの受付のベルを鳴らします。ここから夜が始まります。",
+      "一時間ごとに三つの階をすべて見て回ります。部屋の中ものぞきましょう。ついているあかり、壁を向いた椅子、開いた窓。いつもの姿は宿の帳面に書いてあります。違うところは直してください。",
+      "ときどき、答えの要る出来事が起こります。空き部屋からのノック、ドアの前の靴、廊下に立つお客様。帳面には一時間ごとに決まりが書き足されます。そのとおりにしましょう。",
+      "毎時、お客様の忘れ物がどこかにひとつあります。誰の品かを帳面で調べ、その方の部屋の枕元の台に置いてください。",
+      "すべてよしと思ったらベルを鳴らします。見落としがあれば教えてくれます。見すごしや間違った答えは宿をざわつかせます。ざわつきが限度を超えると、宿はあなたを帰してくれません。",
+      "五時、お客様が受付に集まります。ひとりずつ言葉を聞いて、正しい鍵を渡しましょう。ベルごとに記録され、結末は四つあります。"
+    ],
+    "controls": [
+      { "input": "W A S D または矢印キー、左スティック", "does": "歩く" }, { "input": "マウス、右スティック、画面の右側をなぞる", "does": "見まわす" },
+      { "input": "E、F、スペース、左クリック、ゲームパッドのA", "does": "見ているものに手をのばす" }, { "input": "Shift、ゲームパッドのX、スティックをいっぱいに倒す", "does": "急ぐ" },
+      { "input": "B または Tab、ゲームパッドのY", "does": "宿の帳面" }, { "input": "P または Esc、Start", "does": "ひとやすみ、設定" }
+    ],
+    "tips": ["さわる前に、戸口で一度ぐるりと見まわしましょう。", "自分で開けたドアは自然に閉まります。ひとりでに開いているドアは異変です。", "「静かな夜」では、見落とした部屋をベルが教えてくれます。", "ヘッドホンがおすすめです。目より先に耳で気づくことがよくあります。"]
+  },
+  "zh": {
+    "goal": "在一家空荡荡的旅馆里值一个冬夜。每个钟点巡一遍，把不对的地方恢复原样，并在天亮前把七件失物还给它们的主人。",
+    "steps": [
+      "先做完傍晚清单上的五件事，再按大厅柜台上的铃，夜晚就开始了。",
+      "每个钟点把三层楼都走一遍，房间里面也要看。亮着的灯、对着墙的椅子、开着的窗，都要恢复原样。平时的样子写在旅馆手册里。",
+      "有时会发生需要你回应的事：空房间里的敲门声、门口的一双鞋、走廊里的客人。手册每个钟点都会多出新的店规，照着做就好。",
+      "每个钟点，旅馆某处都会有一件客人的失物。翻手册看看是谁的，放到那间房的床头柜上。",
+      "觉得都妥当了，就去按铃，它会告诉你有没有漏掉。漏掉的地方和错误的回应会让旅馆不安，不安过了头，旅馆就会把你留下。",
+      "五点钟，客人们会来到柜台。听听每个人说的话，把正确的钥匙交给他们。每次按铃都会存档，一共有四种结局。"
+    ],
+    "controls": [
+      { "input": "W A S D 或方向键，左摇杆", "does": "走路" }, { "input": "鼠标，右摇杆，或在屏幕右侧滑动", "does": "转头看" },
+      { "input": "E、F、空格或鼠标左键，手柄 A", "does": "对看着的东西动手" }, { "input": "Shift，手柄 X，或把摇杆推到底", "does": "快走" },
+      { "input": "B 或 Tab，手柄 Y", "does": "旅馆手册" }, { "input": "P 或 Esc，手柄 Start", "does": "暂停、设置" }
+    ],
+    "tips": ["动手之前，先站在门口把房间看一圈。", "自己开的门会自动关上。自己敞开着的门就不对劲。", "“平静的夜”里，铃会说出漏掉的房间。", "建议戴耳机，很多不对的地方会先听见，再看见。"]
+  }
+}

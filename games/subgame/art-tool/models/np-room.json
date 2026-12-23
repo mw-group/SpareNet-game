@@ -1,0 +1,80 @@
+{
+ "game": "night-porter",
+ "what": "The game: one winter night in the 1950s as the porter of a small, elegant, empty mountain hotel. Quiet unease, never gore. Style of the whole hotel, the same in every set: softly stylised, hand-painted, generous rounded forms, slightly heavier at the bottom, believable old materials; walnut, moss green, old rose, faded cream, tarnished brass; worn but cared for. Paint gentle light from above and soft contact shade into the texture, no strong highlights, no pure black, middle brightness (the engine darkens with distance, as if the player carried a lamp). This set: a guest room and the corridor. All rooms use the same furniture.",
+ "size": "First person, seen from 0.6 metres (things one picks up or looks at) to 12 metres, by the light of a hand lamp. Outlines stay calm when the camera moves: nothing thin that breaks into dancing pixels.",
+ "thin": "12 mm",
+ "gap": "6 mm",
+ "models": [
+  {
+   "name": "np-bed",
+   "what": "A single bed with a curved walnut headboard, tightly made with a cream sheet and a moss green blanket, one pillow, 1.0 x 2.05 x 1.1, headboard at the back (+Y in Blender).",
+   "triangles": 800
+  },
+  {
+   "name": "np-bed-used",
+   "what": "The same bed, but somebody has slept in it: blanket thrown back, the pillow dented by a head.",
+   "triangles": 900
+  },
+  {
+   "name": "np-wardrobe",
+   "what": "A two-door walnut wardrobe, 1.2 x 0.6 x 2.05. The doors are separate meshes named left and right, with their origins at the hinges; inside plain dark wood with an empty rail.",
+   "triangles": 700
+  },
+  {
+   "name": "np-night",
+   "what": "A bedside table with one drawer, 0.46 x 0.4 x 0.6.",
+   "triangles": 300
+  },
+  {
+   "name": "np-nightlamp",
+   "what": "A small bedside lamp with a brass foot and a cloth shade, 0.24 x 0.24 x 0.42. The shade is a separate mesh named shade.",
+   "triangles": 250
+  },
+  {
+   "name": "np-seat",
+   "what": "A plain wooden chair with an upholstered seat in old rose, 0.45 x 0.5 x 0.92.",
+   "triangles": 400
+  },
+  {
+   "name": "np-mirror",
+   "what": "A tall standing mirror in a walnut frame on feet, 0.7 x 0.5 x 1.75. The glass is a separate mesh named glass, dull grey blue, nothing reflected in it.",
+   "triangles": 300
+  },
+  {
+   "name": "np-door",
+   "what": "A panelled room door, 0.96 x 0.05 x 2.1, origin at the bottom of its hinge edge (the door reaches to +X), brass handle and lock plate on both sides, a small empty oval brass plate at eye height.",
+   "triangles": 500
+  },
+  {
+   "name": "np-frame",
+   "what": "The frame of that door for a wall 0.2 thick, opening 1.0 x 2.12, 0.12 wide mouldings on both sides, origin at the middle of the floor.",
+   "triangles": 250
+  },
+  {
+   "name": "np-window",
+   "what": "A window with a deep sill and long curtains of old rose velvet drawn to the sides, 1.5 x 0.25 x 2.3, hangs on the wall with its lowest point at the origin. The panes are one flat separate mesh named pane.",
+   "triangles": 600
+  },
+  {
+   "name": "np-sconce",
+   "what": "A brass wall lamp with one glass tulip shade, 0.18 x 0.22 x 0.32, origin in the middle of its back. The tulip is a separate mesh named shade.",
+   "triangles": 300
+  },
+  {
+   "name": "np-rail",
+   "what": "A narrow console table for a corridor, walnut with curved legs, 0.9 x 0.34 x 0.8.",
+   "triangles": 200
+  },
+  {
+   "name": "np-vase",
+   "what": "A cream vase with three dried white hydrangea heads, 0.34 x 0.34 x 0.55.",
+   "triangles": 250
+  },
+  {
+   "name": "np-basin",
+   "what": "A white porcelain washbasin on a pillar with two brass taps, 0.6 x 0.48 x 0.86.",
+   "triangles": 500
+  }
+ ],
+ "keep": "- There are no reference files: build to the sizes given (width x depth x height in metres, within 3 percent). Backs that stand against a wall may be plain but closed. Whatever is said to be a separate mesh keeps the given name, with its origin at its hinge."
+}

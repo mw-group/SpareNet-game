@@ -1,0 +1,80 @@
+{
+ "game": "night-porter",
+ "what": "The game: one winter night in the 1950s as the porter of a small, elegant, empty mountain hotel. Quiet unease, never gore. Style of the whole hotel, the same in every set: softly stylised, hand-painted, generous rounded forms, slightly heavier at the bottom, believable old materials; walnut, moss green, old rose, faded cream, tarnished brass; worn but cared for. Paint gentle light from above and soft contact shade into the texture, no strong highlights, no pure black, middle brightness (the engine darkens with distance, as if the player carried a lamp). This set: the dining room, the lift and what stands about.",
+ "size": "First person, seen from 0.6 metres (things one picks up or looks at) to 12 metres, by the light of a hand lamp. Outlines stay calm when the camera moves: nothing thin that breaks into dancing pixels.",
+ "thin": "12 mm",
+ "gap": "6 mm",
+ "models": [
+  {
+   "name": "np-dine",
+   "what": "A round dining table with a floor-length cream cloth in heavy folds, 1.2 across, 0.76 high.",
+   "triangles": 400
+  },
+  {
+   "name": "np-setting",
+   "what": "One place laid for a guest: plate, folded napkin, knife, fork and a glass, together 0.46 x 0.34, 0.14 high.",
+   "triangles": 500
+  },
+  {
+   "name": "np-diner",
+   "what": "A dining chair with a curved back, 0.46 x 0.52 x 0.9.",
+   "triangles": 450
+  },
+  {
+   "name": "np-piano",
+   "what": "An upright piano in dark walnut, 1.5 x 0.65 x 1.25, keys visible. The lid over the keys is a separate mesh named lid, open, with its origin at the hinge.",
+   "triangles": 1100
+  },
+  {
+   "name": "np-stool",
+   "what": "A round piano stool, 0.38 across, 0.5 high.",
+   "triangles": 250
+  },
+  {
+   "name": "np-side",
+   "what": "A long sideboard with three doors, 1.8 x 0.5 x 0.95.",
+   "triangles": 500
+  },
+  {
+   "name": "np-candle",
+   "what": "A brass candlestick with one white candle, 0.13 across, 0.38 high, no flame.",
+   "triangles": 250
+  },
+  {
+   "name": "np-lift",
+   "what": "A lift cabin of the 1920s one can stand in, open to the front: outside 1.9 x 1.9 x 2.5, walnut panels, a brass handrail, a dull mirror panel at the back, a round ceiling light as a separate mesh named shade.",
+   "triangles": 1200
+  },
+  {
+   "name": "np-gate",
+   "what": "The folding brass gate of that lift, closed, 1.5 x 0.06 x 2.2, broad flat lozenges, not thin wires, origin at the bottom of its left edge, so that the game can squeeze it to one side.",
+   "triangles": 500
+  },
+  {
+   "name": "np-cart",
+   "what": "A brass luggage cart with a curved rail, 1.0 x 0.6 x 1.7.",
+   "triangles": 500
+  },
+  {
+   "name": "np-linen",
+   "what": "A shelf of folded white linen, 1.2 x 0.45 x 1.9.",
+   "triangles": 500
+  },
+  {
+   "name": "np-easel",
+   "what": "A small easel with an empty black menu board, 0.55 x 0.5 x 1.2.",
+   "triangles": 250
+  },
+  {
+   "name": "np-door2",
+   "what": "One leaf of a glazed double door in walnut with six frosted panes, 0.9 x 0.05 x 2.3, origin at the bottom of its hinge edge.",
+   "triangles": 600
+  },
+  {
+   "name": "np-entrance",
+   "what": "The closed front door of the hotel, seen from inside: heavy oak double door with two small frosted windows, an iron bolt and a stone frame, 2.2 x 0.35 x 2.7. The bolt is a separate mesh named bolt.",
+   "triangles": 900
+  }
+ ],
+ "keep": "- There are no reference files: build to the sizes given (width x depth x height in metres, within 3 percent). Backs that stand against a wall may be plain but closed. Whatever is said to be a separate mesh keeps the given name, with its origin at its hinge."
+}

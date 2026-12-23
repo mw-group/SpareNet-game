@@ -1,0 +1,10 @@
+{
+ "game": "night-porter",
+ "what": "The game: one winter night in the 1950s as the porter of a small, elegant, empty mountain hotel. Quiet unease, never gore. Style of the whole hotel, the same in every set: softly stylised, hand-painted, generous rounded forms, slightly heavier at the bottom, believable old materials; walnut, moss green, old rose, faded cream, tarnished brass; worn but cared for. Paint gentle light from above and soft contact shade into the texture, no strong highlights, no pure black, middle brightness (the engine darkens with distance, as if the player carried a lamp). A singer of about forty, 1.72 m, in a floor-length evening gown of faded old rose with a cream shawl, dark hair pinned up, one long cream glove; the other hand is bare. This is a guest of long ago whom the house remembers. Not a monster and not a corpse: a complete, dignified person, but faded like an old hand-coloured photograph, colours pale and cool, the face calm and only softly drawn, eyes lowered or closed. What is uncanny is only the stillness. Proportions natural, about seven heads, slightly stylised, beautiful cloth with real folds.",
+ "size": "Seen in first person from 1.5 to 14 metres, by the light of a hand lamp, often from behind.",
+ "thin": "8 mm",
+ "gap": "4 mm",
+ "triangles": 3500,
+ "keep": "- Build a simple skeleton of about 20 bones (hips, spine, chest, neck, head, shoulders, upper and lower arms, hands, thighs, shins, feet), at most 4 weights per corner, smooth at the joints. Name the mesh 'body'. Export these actions, sampled at 30 frames a second, each loop without a seam: 'stand' (4 s, only breathing), 'walk' (one full stride pair, on the spot, slow and quiet, feet do not slide at 0.8 metres a second), 'turn' (3 s, once: from standing, the head slowly turns 70 degrees to the figure's right and stays), 'bow' (2.5 s, once: a small old-fashioned bow and back). Nothing tears or collapses in any motion.",
+ "sheet": ", and below it the middle of each motion"
+}

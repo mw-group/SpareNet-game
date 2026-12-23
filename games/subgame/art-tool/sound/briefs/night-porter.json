@@ -1,0 +1,291 @@
+{
+ "title": "Seven Keys Till Dawn",
+ "zh": "七把钥匙到天亮",
+ "game": "A slow first-person ghost story of about thirty minutes. One winter night alone as porter in an empty, elegant mountain hotel. The player walks the rounds with a hand lamp through lobby, lounge, dining room and two floors of guest rooms. Each round something is not as it was: a lamp burns in an empty room, a bed has been slept in, a chair stands facing the wall. He notices, puts it right and goes on. Seven guests who left on a winter night long ago are still being waited for.",
+ "player": "Someone with headphones in a dark room, listening hard. He is afraid of what he might hear, never of a sudden noise. NOTHING here may startle by loudness or by a sharp beginning: every uncanny sound begins softly. His ears tire easily.",
+ "mood": "Silence, politeness, longing. The house is not evil, it is faithful and sad. Fear comes from quiet things that are a little wrong. In the end great tenderness.",
+ "music": [
+  {
+   "name": "title",
+   "seconds": 64,
+   "what": "The title: the hotel in the snow at night, one window lit. An invitation one should perhaps refuse. Beautiful, lonely.",
+   "zh": "标题曲"
+  },
+  {
+   "name": "house",
+   "seconds": 96,
+   "what": "The house itself during the rounds, heard for thirty minutes: hardly music, more the breathing of old rooms at night, wind far outside, now and then the memory of a tone. It must leave plenty of silence for steps and small noises and must never be noticed as a loop.",
+   "zh": "巡夜底声"
+  },
+  {
+   "name": "near",
+   "seconds": 64,
+   "what": "Somebody is near: a guest of long ago stands in the corridor. The same house, but it holds its breath. Tension without threat, about half a minute at a time.",
+   "zh": "客人在附近"
+  },
+  {
+   "name": "lobby",
+   "seconds": 72,
+   "what": "Five in the morning. All seven guests stand in the lobby and wait to be checked out. Solemn, fragile, very sad and very kind.",
+   "zh": "七位客人退房"
+  },
+  {
+   "name": "dawn",
+   "seconds": 56,
+   "what": "The sun rises, the guests have gone home. Warm relief with a tear in it. The title is remembered.",
+   "zh": "天亮结局"
+  },
+  {
+   "name": "stay",
+   "seconds": 48,
+   "what": "The darker endings: the house keeps somebody. Resigned, quiet, a door that closes gently.",
+   "zh": "留下结局"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "on every button",
+   "what": "You touch a button of an old hotel register. Dry and small.",
+   "zh": "按钮"
+  },
+  {
+   "name": "step-carpet",
+   "seconds": 0.3,
+   "often": "twice a second for half an hour",
+   "what": "Your own shoe on thick carpet. Very soft, tiring for nobody.",
+   "zh": "地毯脚步",
+   "count": 5
+  },
+  {
+   "name": "step-wood",
+   "seconds": 0.3,
+   "often": "twice a second, a third of the time",
+   "what": "Your own shoe on old parquet, now and then a board gives a little.",
+   "zh": "木地板脚步",
+   "count": 5
+  },
+  {
+   "name": "step-tile",
+   "seconds": 0.3,
+   "often": "twice a second, seldom",
+   "what": "Your own shoe on small stone tiles in the hall.",
+   "zh": "瓷砖脚步",
+   "count": 4
+  },
+  {
+   "name": "door-open",
+   "seconds": 0.9,
+   "often": "every 15 s",
+   "what": "A heavy panelled room door opens, well-oiled, old.",
+   "zh": "开门",
+   "count": 2
+  },
+  {
+   "name": "door-shut",
+   "seconds": 0.7,
+   "often": "every 15 s",
+   "what": "The same door falls gently into its lock.",
+   "zh": "关门",
+   "count": 2
+  },
+  {
+   "name": "switch",
+   "seconds": 0.12,
+   "often": "every 20 s",
+   "what": "An old lamp switch is turned.",
+   "zh": "开关灯"
+  },
+  {
+   "name": "cloth",
+   "seconds": 0.7,
+   "often": "now and then",
+   "what": "You make a bed or smooth a cloth.",
+   "zh": "整理床铺"
+  },
+  {
+   "name": "wood",
+   "seconds": 0.6,
+   "often": "now and then",
+   "what": "You set a chair or a picture straight, a wardrobe closes.",
+   "zh": "摆正家具",
+   "count": 2
+  },
+  {
+   "name": "bolt",
+   "seconds": 0.6,
+   "often": "a few times",
+   "what": "An iron bolt slides home on the front door.",
+   "zh": "插门闩"
+  },
+  {
+   "name": "clock",
+   "seconds": 0.9,
+   "often": "a few times",
+   "what": "You move the hands of the tall clock and it goes on ticking.",
+   "zh": "拨钟"
+  },
+  {
+   "name": "fire",
+   "seconds": 1.2,
+   "often": "a few times",
+   "what": "The fire in the hearth takes hold again.",
+   "zh": "点炉火"
+  },
+  {
+   "name": "blow",
+   "seconds": 0.5,
+   "often": "a few times",
+   "what": "You blow out a candle.",
+   "zh": "吹蜡烛"
+  },
+  {
+   "name": "page",
+   "seconds": 0.4,
+   "often": "every minute",
+   "what": "You turn a page of the house book.",
+   "zh": "翻书"
+  },
+  {
+   "name": "find",
+   "seconds": 1.4,
+   "often": "once per round",
+   "what": "You find something that a guest lost long ago. A small, warm shiver.",
+   "zh": "找到遗物"
+  },
+  {
+   "name": "home",
+   "seconds": 2.2,
+   "often": "seven times",
+   "what": "You lay it on the table in the right room. The room exhales, somebody is grateful.",
+   "zh": "放回遗物"
+  },
+  {
+   "name": "right",
+   "seconds": 0.9,
+   "often": "four times per round",
+   "what": "Something that was wrong is right again. The house is a little calmer. Quiet, hardly a reward.",
+   "zh": "做对了"
+  },
+  {
+   "name": "wrong",
+   "seconds": 1.6,
+   "often": "seldom",
+   "what": "You did what the house rules forbid. Nothing happens, but the silence grows colder.",
+   "zh": "做错了"
+  },
+  {
+   "name": "bell",
+   "seconds": 1.8,
+   "often": "twice per round",
+   "what": "The counter bell on the desk: the round is over.",
+   "zh": "柜台铃"
+  },
+  {
+   "name": "chime",
+   "seconds": 3.0,
+   "often": "once per round",
+   "what": "The tall clock strikes one deep stroke for the hour, from the next room.",
+   "zh": "报时"
+  },
+  {
+   "name": "phone",
+   "seconds": 2.0,
+   "often": "some seconds in a few rounds, repeated",
+   "what": "The desk telephone rings in the empty lobby, heard from two rooms away. Uncanny because nobody can know the number.",
+   "zh": "电话响"
+  },
+  {
+   "name": "line",
+   "seconds": 3.0,
+   "often": "a few times",
+   "what": "You lift the receiver: only wind, a very long way off, and something like breathing, not close.",
+   "zh": "电话里"
+  },
+  {
+   "name": "knock",
+   "seconds": 1.2,
+   "often": "some times",
+   "what": "Three polite knocks from inside an empty room.",
+   "zh": "敲门声",
+   "count": 2
+  },
+  {
+   "name": "lift",
+   "seconds": 4.0,
+   "often": "every two minutes",
+   "what": "The old lift travels one floor: gate, hum, a soft stop.",
+   "zh": "电梯"
+  },
+  {
+   "name": "gate",
+   "seconds": 0.8,
+   "often": "every two minutes",
+   "what": "The folding brass gate of the lift.",
+   "zh": "电梯门"
+  },
+  {
+   "name": "guest",
+   "seconds": 2.4,
+   "often": "once a round",
+   "what": "A guest of long ago passes you: cloth, a breath of cold air, a step that is hardly there.",
+   "zh": "客人走过"
+  },
+  {
+   "name": "creak",
+   "seconds": 1.2,
+   "often": "once a minute",
+   "what": "The house moves in the cold: a beam, a board, from somewhere above.",
+   "zh": "房子响",
+   "count": 4
+  },
+  {
+   "name": "piano",
+   "seconds": 2.6,
+   "often": "a few times",
+   "what": "Two or three keys of the piano in the dark dining room, played by nobody.",
+   "zh": "琴声",
+   "count": 2
+  },
+  {
+   "name": "ball",
+   "seconds": 1.6,
+   "often": "a few times",
+   "what": "A rubber ball rolls slowly along a corridor and stops.",
+   "zh": "皮球"
+  },
+  {
+   "name": "radio",
+   "seconds": 6.0,
+   "often": "loop in one room in some rounds",
+   "what": "A radio nobody switched on: far, warm, unintelligible dance music from another time between soft rustling. No words.",
+   "zh": "收音机",
+   "loop": true
+  },
+  {
+   "name": "wind",
+   "seconds": 8.0,
+   "often": "loop where a window stands open",
+   "what": "Winter wind at an open window with a curtain moving.",
+   "zh": "开着的窗",
+   "loop": true
+  },
+  {
+   "name": "hearth",
+   "seconds": 6.0,
+   "often": "loop beside the fire",
+   "what": "A small calm wood fire.",
+   "zh": "炉火声",
+   "loop": true
+  },
+  {
+   "name": "ticks",
+   "seconds": 4.0,
+   "often": "loop near the tall clock",
+   "what": "The tall clock ticks slowly.",
+   "zh": "钟声",
+   "loop": true
+  }
+ ]
+}
