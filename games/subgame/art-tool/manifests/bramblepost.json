@@ -1,0 +1,263 @@
+{
+ "game": "bramblepost",
+ "style": "Style: hand-painted 3D game art, painterly, friendly storybook, clean strong shapes, palette of letterbox red, post blue, mustard yellow, cream paper and moss green. No text, no letters, no numbers, no logo.",
+ "items": [
+  {
+   "name": "btn-red",
+   "file": "assets/btn-red.png",
+   "size": [
+    270,
+    92
+   ],
+   "prompt": "A wide rounded rectangular game button seen straight from the front, lit evenly, about three times as wide as high: a thick enamelled plate in glossy letterbox red with a thin cream line running round inside its edge, a soft light reflection along the upper edge and a thick darker lower edge that gives it depth, completely blank. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, friendly storybook, clean strong shapes, palette of letterbox red, post blue, mustard yellow, cream paper and moss green. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    46,
+    42,
+    46,
+    44
+   ]
+  },
+  {
+   "name": "btn-blue",
+   "file": "assets/btn-blue.png",
+   "size": [
+    270,
+    92
+   ],
+   "prompt": "A wide rounded rectangular game button seen straight from the front, lit evenly, about three times as wide as high: a thick enamelled plate in glossy post blue with a thin mustard yellow line running round inside its edge, a soft light reflection along the upper edge and a thick darker lower edge that gives it depth, completely blank. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, friendly storybook, clean strong shapes, palette of letterbox red, post blue, mustard yellow, cream paper and moss green. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    46,
+    42,
+    46,
+    44
+   ]
+  },
+  {
+   "name": "btn-paper",
+   "file": "assets/btn-paper.png",
+   "size": [
+    270,
+    92
+   ],
+   "prompt": "A wide rounded rectangular game button seen straight from the front, lit evenly, about three times as wide as high: a thick stack of cream envelopes tied flat, seen as one smooth cream plate with a slightly darker folded rim, a soft light reflection along the upper edge and a thick darker lower edge that gives it depth, completely blank. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, friendly storybook, clean strong shapes, palette of letterbox red, post blue, mustard yellow, cream paper and moss green. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    46,
+    42,
+    46,
+    44
+   ]
+  },
+  {
+   "name": "panel",
+   "file": "assets/panel.png",
+   "size": [
+    360,
+    360
+   ],
+   "prompt": "A square board seen straight from the front, lit evenly: a slim frame of worn brown leather with a brass stud at every corner, filled with one large clean sheet of cream letter paper with a faint fibre texture. The middle is large, plain and light. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, friendly storybook, clean strong shapes, palette of letterbox red, post blue, mustard yellow, cream paper and moss green. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    52,
+    52,
+    52,
+    52
+   ]
+  },
+  {
+   "name": "plate",
+   "file": "assets/plate.png",
+   "size": [
+    300,
+    72
+   ],
+   "prompt": "One long low plate seen straight from the front, lit evenly: a very dark ink blue strip of leather with a thin stitched edge in mustard yellow, rounded ends, plain and completely blank. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, friendly storybook, clean strong shapes, palette of letterbox red, post blue, mustard yellow, cream paper and moss green. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    34,
+    30,
+    34,
+    30
+   ],
+   "fill": true
+  },
+  {
+   "name": "talk",
+   "file": "assets/talk.png",
+   "size": [
+    640,
+    190
+   ],
+   "prompt": "One wide low card seen straight from the front, lit evenly: a large sheet of cream letter paper with softly worn edges and a narrow border of alternating slanted red and blue stripes like on an airmail envelope, the middle large, plain and light. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, friendly storybook, clean strong shapes, palette of letterbox red, post blue, mustard yellow, cream paper and moss green. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    40,
+    40,
+    40,
+    40
+   ]
+  },
+  {
+   "name": "seal",
+   "file": "assets/seal.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "One round wax seal seen straight from the front, lit evenly: thick glossy letterbox red wax with an uneven soft rim, in its middle a small embossed post horn. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, friendly storybook, clean strong shapes, palette of letterbox red, post blue, mustard yellow, cream paper and moss green. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "seal-off",
+   "file": "assets/seal-off.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "One round empty place for a wax seal seen straight from the front, lit evenly: a flat dark grey brown ring of old dry wax with an uneven soft rim, hollow and dull. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, friendly storybook, clean strong shapes, palette of letterbox red, post blue, mustard yellow, cream paper and moss green. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stamp",
+   "file": "assets/stamp.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "One postage stamp seen straight from the front, lit evenly: perforated cream edge, mustard yellow field with a simple bold post horn in dark brown. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, friendly storybook, clean strong shapes, palette of letterbox red, post blue, mustard yellow, cream paper and moss green. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "letter",
+   "file": "assets/letter.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "One closed cream envelope seen straight from the front, lit evenly, with a letterbox red wax seal in its middle, thick and simple. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, friendly storybook, clean strong shapes, palette of letterbox red, post blue, mustard yellow, cream paper and moss green. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "bird",
+   "file": "assets/bird.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "One bird folded from cream letter paper, seen from the side, wings raised, with a small red seal on its breast, simple and bold. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, friendly storybook, clean strong shapes, palette of letterbox red, post blue, mustard yellow, cream paper and moss green. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "do-jump",
+   "file": "assets/do-jump.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "A round game button seen straight from the front, lit evenly: a thick glossy disc in post blue with a cream rim, in its middle a big simple bold cream symbol: a boot with a small wing. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, friendly storybook, clean strong shapes, palette of letterbox red, post blue, mustard yellow, cream paper and moss green. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "do-light",
+   "file": "assets/do-light.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "A round game button seen straight from the front, lit evenly: a thick glossy disc in letterbox red with a cream rim, in its middle a big simple bold cream symbol: a slim letter opener blade pointing up and right. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, friendly storybook, clean strong shapes, palette of letterbox red, post blue, mustard yellow, cream paper and moss green. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "do-dodge",
+   "file": "assets/do-dodge.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "A round game button seen straight from the front, lit evenly: a thick glossy disc in moss green with a cream rim, in its middle a big simple bold cream symbol: a rolling figure eight arrow like a gust of wind, curved to the side. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, friendly storybook, clean strong shapes, palette of letterbox red, post blue, mustard yellow, cream paper and moss green. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "do-heavy",
+   "file": "assets/do-heavy.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "A round game button seen straight from the front, lit evenly: a thick glossy disc in deep orange red with a cream rim, in its middle a big simple bold cream symbol: a broad letter opener blade coming down with a short thick arc behind it. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, friendly storybook, clean strong shapes, palette of letterbox red, post blue, mustard yellow, cream paper and moss green. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "do-horn",
+   "file": "assets/do-horn.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "A round game button seen straight from the front, lit evenly: a thick glossy disc in mustard yellow with a cream rim, in its middle a big simple bold cream symbol: a round post horn. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, friendly storybook, clean strong shapes, palette of letterbox red, post blue, mustard yellow, cream paper and moss green. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "do-use",
+   "file": "assets/do-use.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "A round game button seen straight from the front, lit evenly: a thick glossy disc in post blue with a cream rim, in its middle a big simple bold cream symbol: an open hand. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, friendly storybook, clean strong shapes, palette of letterbox red, post blue, mustard yellow, cream paper and moss green. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "btn-map",
+   "file": "assets/btn-map.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "A round game button seen straight from the front, lit evenly: a thick glossy disc in moss green with a cream rim, in its middle a big simple bold cream symbol: a folded map with a path on it. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, friendly storybook, clean strong shapes, palette of letterbox red, post blue, mustard yellow, cream paper and moss green. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "btn-menu",
+   "file": "assets/btn-menu.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "A round game button seen straight from the front, lit evenly: a thick glossy disc in dark ink blue with a cream rim, in its middle a big simple bold cream symbol: three short thick bars one above the other. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, friendly storybook, clean strong shapes, palette of letterbox red, post blue, mustard yellow, cream paper and moss green. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "m-box",
+   "file": "assets/m-box.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "One small letterbox red pillar post box seen from the front, lit evenly, very simple, thick dark brown outline. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, friendly storybook, clean strong shapes, palette of letterbox red, post blue, mustard yellow, cream paper and moss green. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "m-hero",
+   "file": "assets/m-hero.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "One bold arrowhead seen from above pointing straight up, like the needle of a map marker, glossy post blue with a thick cream outline. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, friendly storybook, clean strong shapes, palette of letterbox red, post blue, mustard yellow, cream paper and moss green. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "m-goal",
+   "file": "assets/m-goal.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "One big glossy mustard yellow star shaped badge seen straight from the front with a thick dark brown outline. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, friendly storybook, clean strong shapes, palette of letterbox red, post blue, mustard yellow, cream paper and moss green. No text, no letters, no numbers, no logo.",
+   "plain": true
+  }
+ ]
+}

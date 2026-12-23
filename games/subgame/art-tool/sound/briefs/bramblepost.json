@@ -1,0 +1,363 @@
+{
+ "title": "Bramblepost",
+ "zh": "荆棘邮路",
+ "game": "An open world adventure. A young courier carries letters that were never delivered through a land overgrown with brambles: runs, climbs, glides under a mail kite, swims, and fights walking brambles with a letter opener as long as a sword. Brambles grow where letters were not delivered; where a letter arrives at last, flowers open.",
+ "player": "Someone who wants to get lost in a wide land for an evening, with headphones or on a phone. Everything the courier does has a sound close to the body; the land around is wide and quiet.",
+ "mood": "A storybook with wind in it: letter paper, wax, moss, sea air, old stone. Hope that was late by ten years. Brave and kind, never grim.",
+ "music": [
+  {
+   "name": "title",
+   "seconds": 70,
+   "what": "The title, seen over the wide land in the morning: a young courier looks at a road that nobody has walked for ten years. Longing, curiosity, the first deep breath of a journey.",
+   "zh": "标题曲"
+  },
+  {
+   "name": "meadow",
+   "seconds": 110,
+   "what": "Walking the open land by day, for hours: meadows, hills, the sea far away. Mostly space and wind, now and then a thought that comes and goes. It must never tire and must leave room for steps, birds and one's own thoughts, and still make one want to see what is behind the next hill.",
+   "zh": "原野"
+  },
+  {
+   "name": "night",
+   "seconds": 90,
+   "what": "The same land at night under stars. Warm windows far away. Quiet, a little lonely, safe.",
+   "zh": "夜晚"
+  },
+  {
+   "name": "village",
+   "seconds": 80,
+   "what": "The village at the foot of the mountain: the miller, the smith, a child. People who have waited for post for ten years and still set the table. Warm, homely, a smile.",
+   "zh": "村庄"
+  },
+  {
+   "name": "fight",
+   "seconds": 80,
+   "what": "Brambles attack: a quick clever fight, one against three. Driving and light on its feet, more dance than war. It fades in and out many times an hour.",
+   "zh": "战斗"
+  },
+  {
+   "name": "ruin",
+   "seconds": 90,
+   "what": "The ruin of the old sorting house, where letters were sorted by hand once. Stone, wind, sleeping bells. A riddle; wonder rather than fear.",
+   "zh": "遗迹"
+  }
+ ],
+ "note": "air loops without a gap; the game changes its volume. In a fight several of the effects sound within one second together with the music, so they have to stay clear and short. Steps are heard more than anything else.",
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "often": "on every button",
+   "what": "You touch a button on letter paper.",
+   "zh": "按钮"
+  },
+  {
+   "name": "step-grass",
+   "seconds": 0.14,
+   "often": "three times a second while running, for hours",
+   "what": "One light boot step on a meadow. Hardly noticed, never tiring.",
+   "zh": "草地脚步",
+   "count": 4
+  },
+  {
+   "name": "step-stone",
+   "seconds": 0.12,
+   "often": "in ruins, on bridges and stairs, three times a second",
+   "what": "One light boot step on old stone or planks.",
+   "zh": "石板脚步",
+   "count": 4
+  },
+  {
+   "name": "jump",
+   "seconds": 0.2,
+   "often": "every few seconds",
+   "what": "The courier jumps: a short breath of cloth and effort. Light, cheerful.",
+   "zh": "跳",
+   "count": 2
+  },
+  {
+   "name": "land",
+   "seconds": 0.2,
+   "often": "after every jump",
+   "what": "Two boots land softly on the ground.",
+   "zh": "落地",
+   "count": 2
+  },
+  {
+   "name": "thump",
+   "seconds": 0.4,
+   "often": "now and then",
+   "what": "A hard landing from high up: knees bend, dust. Nothing is broken, but one feels the height.",
+   "zh": "重落地"
+  },
+  {
+   "name": "grip",
+   "seconds": 0.14,
+   "often": "twice a second while climbing",
+   "what": "A hand finds hold on rock or bark.",
+   "zh": "抓住岩壁",
+   "count": 3
+  },
+  {
+   "name": "open",
+   "seconds": 0.45,
+   "often": "often",
+   "what": "The mail kite snaps open over the head and the fall turns into flying. A moment of joy every time.",
+   "zh": "打开风筝"
+  },
+  {
+   "name": "fold",
+   "seconds": 0.25,
+   "often": "often",
+   "what": "The kite folds away.",
+   "zh": "收起风筝"
+  },
+  {
+   "name": "air",
+   "seconds": 4,
+   "often": "loops while gliding, up to half a minute",
+   "what": "Air streaming past while gliding under the kite, high above the land. Quiet and wide. It loops without a seam.",
+   "zh": "滑翔的风"
+  },
+  {
+   "name": "splash",
+   "seconds": 0.6,
+   "often": "now and then",
+   "what": "The courier drops into the lagoon.",
+   "zh": "落水"
+  },
+  {
+   "name": "stroke",
+   "seconds": 0.3,
+   "often": "once a second while swimming",
+   "what": "One calm swimming stroke.",
+   "zh": "划水",
+   "count": 2
+  },
+  {
+   "name": "swing",
+   "seconds": 0.18,
+   "often": "several times a second in a fight",
+   "what": "A long light blade goes through the air and meets nothing.",
+   "zh": "挥剑",
+   "count": 3
+  },
+  {
+   "name": "great",
+   "seconds": 0.32,
+   "often": "every few seconds in a fight",
+   "what": "The great overhead or whirling blow: more weight, more air, one feels the pull.",
+   "zh": "重击挥动",
+   "count": 2
+  },
+  {
+   "name": "hit",
+   "seconds": 0.2,
+   "often": "several times a second in a fight",
+   "what": "The blade bites into a walking bramble: dry twigs and green wood. Crisp and satisfying, the reward of the whole game, never brutal, no flesh.",
+   "zh": "击中",
+   "count": 4
+  },
+  {
+   "name": "smash",
+   "seconds": 0.4,
+   "often": "every few seconds in a fight",
+   "what": "The great blow lands: wood splits, leaves burst. Heavy and deeply satisfying.",
+   "zh": "重击命中",
+   "count": 2
+  },
+  {
+   "name": "bark",
+   "seconds": 0.22,
+   "often": "in fights with the big ones",
+   "what": "The blade bounces off a shield of bark. It tells at once: this way does not work.",
+   "zh": "打在树皮上",
+   "count": 2
+  },
+  {
+   "name": "crack",
+   "seconds": 0.6,
+   "often": "once in a fight",
+   "what": "The shield of bark breaks off. Now it is open: go!",
+   "zh": "树皮碎裂"
+  },
+  {
+   "name": "fall",
+   "seconds": 0.6,
+   "often": "every 10 seconds in a fight",
+   "what": "A bramble falls apart into dry leaves and an old letter flutters out of it. Relief, a small sigh.",
+   "zh": "荆棘散开",
+   "count": 2
+  },
+  {
+   "name": "full",
+   "seconds": 0.35,
+   "often": "now and then",
+   "what": "The great blow is charged: a clear quiet signal, let go now.",
+   "zh": "蓄力完成"
+  },
+  {
+   "name": "notice",
+   "seconds": 0.35,
+   "often": "at the start of a fight",
+   "what": "A small bramble creature has seen you: surprised, cross, a bit funny. It has a voice of twigs.",
+   "zh": "发现",
+   "count": 2
+  },
+  {
+   "name": "wind",
+   "seconds": 0.4,
+   "often": "every 2 seconds in a fight",
+   "what": "A small bramble creature crouches and is about to leap at you. The player hears it even when it is behind and knows: dodge now.",
+   "zh": "准备扑",
+   "count": 2
+  },
+  {
+   "name": "groan",
+   "seconds": 0.8,
+   "often": "every 4 seconds with a big one",
+   "what": "The big old stump draws back its arms for a blow. Slow, creaking, a clear warning one second ahead.",
+   "zh": "树桩抬手"
+  },
+  {
+   "name": "slam",
+   "seconds": 0.5,
+   "often": "every 4 seconds with a big one",
+   "what": "The big stump's fists meet the ground.",
+   "zh": "砸地"
+  },
+  {
+   "name": "dodge",
+   "seconds": 0.25,
+   "often": "every few seconds in a fight",
+   "what": "A quick roll aside, cloth and grass.",
+   "zh": "翻滚",
+   "count": 2
+  },
+  {
+   "name": "fine",
+   "seconds": 0.8,
+   "often": "now and then",
+   "what": "Dodged in the very last moment: time stretches, everything is clear and wide for a second. A small wonder.",
+   "zh": "完美闪避"
+  },
+  {
+   "name": "hurt",
+   "seconds": 0.3,
+   "often": "now and then",
+   "what": "The courier is hit; a wax seal on the bag breaks. A clear sting, not a scream.",
+   "zh": "受伤",
+   "count": 2
+  },
+  {
+   "name": "down",
+   "seconds": 1.4,
+   "often": "rarely",
+   "what": "All seals are broken, the courier sinks to the knees. Sad but gentle; it goes on at the next letterbox.",
+   "zh": "倒下"
+  },
+  {
+   "name": "horn",
+   "seconds": 1.0,
+   "often": "often",
+   "what": "The old post horn is blown: it pushes back brambles and wakes sleeping bells. Bright and proud, the call of the whole land: the post is here! Slightly different each time.",
+   "zh": "邮号",
+   "count": 2
+  },
+  {
+   "name": "bell",
+   "seconds": 2.6,
+   "often": "in the ruin",
+   "what": "A big old bell on the ruin wakes and swings.",
+   "zh": "钟",
+   "count": 3
+  },
+  {
+   "name": "gate",
+   "seconds": 2.4,
+   "often": "rarely",
+   "what": "A stone door that was shut for ten years sinks into the ground, or a wall of brambles draws back.",
+   "zh": "大门打开"
+  },
+  {
+   "name": "chest",
+   "seconds": 0.9,
+   "often": "every few minutes",
+   "what": "A chest opens. What is in it?",
+   "zh": "打开宝箱"
+  },
+  {
+   "name": "find",
+   "seconds": 1.6,
+   "often": "every few minutes",
+   "what": "Something precious is found. Short happy signal.",
+   "zh": "得到宝物"
+  },
+  {
+   "name": "letter",
+   "seconds": 1.8,
+   "often": "seven times in the game's hour",
+   "what": "A letter reaches the one who waited for it for ten years. Warm, a little moved. The heart of the story.",
+   "zh": "信送到了"
+  },
+  {
+   "name": "stamp",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "A postage stamp comes into the bag: small currency.",
+   "zh": "得到邮票",
+   "count": 2
+  },
+  {
+   "name": "bird",
+   "seconds": 0.5,
+   "often": "every minute",
+   "what": "A letter folded into a bird flutters up and away, teasing.",
+   "zh": "纸鸟飞走",
+   "count": 2
+  },
+  {
+   "name": "catch",
+   "seconds": 0.7,
+   "often": "every few minutes",
+   "what": "The paper bird is caught and is a letter again.",
+   "zh": "抓住纸鸟"
+  },
+  {
+   "name": "rest",
+   "seconds": 1.4,
+   "often": "every few minutes",
+   "what": "Standing at the letterbox: fresh wax seals, breath comes back, safe.",
+   "zh": "在邮筒休息"
+  },
+  {
+   "name": "healed",
+   "seconds": 2.6,
+   "often": "three times an hour",
+   "what": "The heart of a bramble camp breaks; the brambles draw back and flowers open all around. The land breathes again.",
+   "zh": "花开"
+  },
+  {
+   "name": "sharp",
+   "seconds": 0.7,
+   "often": "rarely",
+   "what": "The smith has sharpened the blade.",
+   "zh": "磨刀"
+  },
+  {
+   "name": "page",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "The map or the bag is opened, letter paper.",
+   "zh": "打开地图"
+  },
+  {
+   "name": "talk",
+   "seconds": 0.09,
+   "often": "every new line of a talk",
+   "what": "A new line of words appears. Neutral, small.",
+   "zh": "对话",
+   "count": 3
+  }
+ ]
+}
