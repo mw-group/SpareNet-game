@@ -2,7 +2,8 @@
 // Blender belongs to which state of the rules. Their motion is slow and heavy and nothing jitters.
 
 import type { Stage3D, Thing } from '../../../engine/api/stage3d';
-import { FOES, type Foe, type Kind } from './rules';
+import { FOES, type Foe, type Gun, type Kind } from './rules';
+import type { Mate } from './together';
 
 /** Metres a second at which the feet of the walking motion stay on the ground. */
 const PACE: Record<Kind, number> = { walker: 1, drip: 3.3, wick: 1, crust: 0.75, chandler: 1.3 };
@@ -39,6 +40,14 @@ export class Figure3D {
     this.waxed = FOES[foe.kind].wax > 0;
     if (foe.state === 'dead') this.gone = 9;
     if (down) this.state = foe.state;
+  }
+
+  /** Its state was put back to an earlier one. */
+  renew(): void {
+    const f = this.foe, down = f.state === 'puddle' || f.state === 'dead';
+    this.melt = down ? 1 : 0; this.gone = f.state === 'dead' ? 9 : 0; this.state = down ? f.state : ''; this.walked = f.walked; this.lean = 0;
+    this.waxed = f.wax > 0;
+    if (FOES[f.kind].wax) this.root.show('shell', this.waxed);
   }
 
   /** A hit goes through the body, also through one too heavy to stagger. */
@@ -89,5 +98,53 @@ export class Figure3D {
     else if (f.state === 'stun') { if (f.kind === 'chandler') this.root.play('dazed', { fade: 0.25 }); else once('hit', 0.06); }
     else if (f.state === 'rise') once('rise', 0, 1.3 / Math.max(1.3, f.t));
     else if (f.state === 'dead' || f.state === 'puddle') once('melt', 0.08);
+  }
+}
+
+/** The friend: walks, holds his gun and a lantern, falls, gets up, kneels down to help. */
+export class Friend3D {
+  private mate: Mate;
+  private root: Thing;
+  private guns = {} as Record<Gun, Thing>;
+  private flash: Thing;
+  private light: Thing;
+  private burst = 0;
+  private walked = 0;
+  private speed = 0;
+  private fallen = false;
+
+  constructor(stage: Stage3D, mate: Mate, muzzles: Record<Gun, [number, number, number]>) {
+    this.mate = mate;
+    this.root = stage.add('friend', { visible: false });
+    const hand = this.root.joint('handL');
+    // The barrel lies along the hand, as the arm was made: held out to the side and down.
+    for (const g of Object.keys(muzzles) as Gun[]) this.guns[g] = stage.add('gun-' + g, { parent: hand, x: 0.055, y: -0.08, z: 0.05, rx: 90, rz: 35, visible: false });
+    this.flash = stage.add('halo', { face: 'viewer', parent: this.guns.pistol, y: 0.06, z: 0.5, visible: false });
+    this.light = stage.add('halo', { face: 'viewer', parent: this.root.joint('lamp'), y: -0.2, scale: 2.4 });
+    this.root.play('idle');
+  }
+  fired(): void { this.burst = 1; }
+  update(dt: number, gun: Gun): void {
+    const m = this.mate, { root } = this;
+    root.visible = m.here;
+    if (!m.here) return;
+    root.x = m.x; root.z = m.z; root.ry = m.yaw;
+    const step = m.walked - this.walked;
+    this.walked = m.walked;
+    if (dt > 0) this.speed += (step / dt - this.speed) * Math.min(1, dt * 8);
+    const down = m.hp <= 0;
+    if (down !== this.fallen) { this.fallen = down; root.speed = 1; root.play(down ? 'fall' : 'up', { loop: false, restart: true, fade: 0.1 }); }
+    const busy = (root.clip === 'fall' || root.clip === 'up') && root.playing;
+    if (!busy) {
+      if (down) root.play('down', { fade: 0.2 });
+      else if (m.helps) root.play('help', { fade: 0.3 });
+      else if (this.speed > 0.4) { root.play('walk', { fade: 0.2 }); root.speed = Math.min(1.7, Math.max(0.6, this.speed / 3.4)); } else root.play('idle', { fade: 0.25 });
+      if (root.clip !== 'walk') root.speed = 1;
+    }
+    this.burst = Math.max(0, this.burst - dt * 8);
+    for (const g of Object.keys(this.guns) as Gun[]) this.guns[g].visible = m.armed && !down && g === gun;
+    this.flash.visible = this.burst > 0 && m.armed;
+    this.flash.scale(Math.max(0.05, Math.sqrt(this.burst)) * 1.4);
+    this.light.visible = true;
   }
 }

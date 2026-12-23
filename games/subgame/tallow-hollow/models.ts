@@ -6,6 +6,8 @@ import type { Part, Stage3D } from '../../../engine/api/stage3d';
 
 type P3 = [number, number, number];
 
+/** The friend in the game for two, made by blender/friend.py. */
+export const FRIEND = 'friend';
 /** Figures with bones; blender/dead.py says what they can do. */
 export const FIGURES = ['walker0', 'walker1', 'walker2', 'walker3', 'drip', 'wick', 'crust', 'chandler'];
 /** Where the light comes out of a gun. The grip is at 0 and the barrel lies along z. */
@@ -16,7 +18,7 @@ const FURNITURE = ['crate', 'barrel', 'counter', 'bench', 'table', 'shelf', 'pil
 
 /** The files, for the asset list. */
 export const FILES: Record<string, string> = Object.fromEntries(
-  [...FIGURES, ...Object.keys(MUZZLE).flatMap((g) => ['gun-' + g, 'hold-' + g]), ...[...ITEMS, ...FURNITURE, ...DOORS.map((d) => 'door-' + d)].map((n) => 'p-' + n)].map((n) => [n, n + '.glb']));
+  [...FIGURES, FRIEND, ...Object.keys(MUZZLE).flatMap((g) => ['gun-' + g, 'hold-' + g]), ...[...ITEMS, ...FURNITURE, ...DOORS.map((d) => 'door-' + d)].map((n) => 'p-' + n)].map((n) => [n, n + '.glb']));
 
 const WAX = '#d2ba86', WAX2 = '#a98550';
 

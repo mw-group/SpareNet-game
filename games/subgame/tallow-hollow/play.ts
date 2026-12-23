@@ -2,12 +2,13 @@
 
 import type { Ctx } from '../../../engine/api/core';
 import * as E from './effects';
+import { Hands } from './hands';
 import { Hud } from './hud';
 import { L, Panel, prefsOf, Screen } from './kit';
 import { CREAM, INK, PALE, W } from './look';
 import { AREAS, areaOf } from './maps';
 import { settings } from './menu';
-import { alive, FOES, fresh, ORDER, still, World, type Event, type Gun, type Level, type State, type Wish } from './rules';
+import { alive, fresh, World, type Event, type Level, type State } from './rules';
 import { View } from './scene';
 import { Ears } from './sounds';
 import { NOTES } from './words';
@@ -18,16 +19,14 @@ export interface Tally { time: number; kills: number; deaths: number }
 export interface Saved { state: State; tally: Tally }
 
 const STEP = 1 / 60;
-const RAD = Math.PI / 180;
 
 export function playScene(): { enter(ctx: Ctx, data?: unknown): void; update(ctx: Ctx, dt: number): void } {
-  let world: World, ears: Ears, view: View, hud: Hud, s: Screen, tally: Tally, prefs = prefsOf;
+  let world: World, ears: Ears, view: View, hud: Hud, hands: Hands, s: Screen, tally: Tally;
   /** wait: until the first touch or click. note: a paper is held up. panel: a menu lies over the picture. */
   let mode: 'wait' | 'run' | 'note' | 'panel' | 'over' = 'wait', panel: Panel | null = null;
   let sign: ReturnType<Screen['sign']> | null = null;
-  let touch = false, wasCaught = false, latch = false, pressedAt = -1, set = { turn: 1, bob: false, help: true };
+  let wasCaught = false, pressedAt = -1;
   let rest = 0, tired = 0, bossOn = false, hidden: Panel | null = null;
-  let pending: Wish = still();
 
   const store = (ctx: Ctx): void => ctx.save.set('candle', { state: world.copy(), tally: tally } satisfies Saved);
   const total = (): Tally => ({ time: tally.time + world.s.time, kills: tally.kills + world.s.kills, deaths: tally.deaths });
@@ -54,7 +53,7 @@ export function playScene(): { enter(ctx: Ctx, data?: unknown): void; update(ctx
   const retry = (ctx: Ctx): void => {
     const saved = ctx.save.get<Saved | null>('candle', null);
     const deaths = total().deaths + 1;
-    if (saved) { saved.tally.deaths = deaths; ctx.save.set('candle', saved); ctx.goto('play', { saved: saved.state, tally: saved.tally } satisfies PlayData); } else ctx.goto('title');
+    if (saved) { saved.tally.deaths = deaths; ctx.save.set('candle', saved); ctx.goto('play', { saved: saved.state, tally: saved.tally } satisfies PlayData); } else ctx.goto('title', 'home');
   };
   const pause = (ctx: Ctx): void => {
     if (mode === 'over' || mode === 'panel') return;
@@ -65,11 +64,11 @@ export function playScene(): { enter(ctx: Ctx, data?: unknown): void; update(ctx
     const p = (panel = new Panel(s, 520, 520, s.say('paused')));
     const back = (): void => { close(); resume(ctx); };
     p.button(0, 82, 360, 84, s.say('go'), 'red', 'go', back);
-    p.button(0, -12, 360, 78, s.say('settings'), 'blue', 'settings', () => { close(); panel = settings(s, () => { set = prefs(ctx); mode = 'run'; pause(ctx); }); });
+    p.button(0, -12, 360, 78, s.say('settings'), 'blue', 'settings', () => { close(); panel = settings(s, () => { hands.set = prefsOf(ctx); mode = 'run'; pause(ctx); }); });
     p.button(0, -102, 360, 78, s.say('again'), 'blue', 'again', () => retry(ctx));
-    p.button(0, -192, 360, 78, s.say('leave'), 'blue', 'leave', () => ctx.goto('title'));
+    p.button(0, -192, 360, 78, s.say('leave'), 'blue', 'leave', () => ctx.goto('title', 'home'));
   };
-  const resume = (ctx: Ctx): void => { mode = 'run'; latch = true; wasCaught = false; ctx.input.capture(true); begin(); };
+  const resume = (ctx: Ctx): void => { mode = 'run'; hands.latch = true; wasCaught = false; ctx.input.capture(true); begin(); };
   /** On a computer the mouse has to be caught by a click before one can look around. */
   const begin = (): void => {
     if (s.ctx.input.device !== 'keys') { mode = 'run'; return; }
@@ -102,10 +101,10 @@ export function playScene(): { enter(ctx: Ctx, data?: unknown): void; update(ctx
       if (won) {
         const clock = `${Math.floor(t.time / 60)}:${String(Math.floor(t.time % 60)).padStart(2, '0')}`;
         p.text(0, -36, s.say('tally', clock).replace('$', String(t.kills)).replace('%', String(t.deaths)), 23, PALE);
-        p.button(0, -140, 340, 86, s.say('leave'), 'gold', 'leave', () => ctx.goto('title'));
+        p.button(0, -140, 340, 86, s.say('leave'), 'gold', 'leave', () => ctx.goto('title', 'home'));
       } else {
         p.button(-172, -100, 320, 86, s.say('again'), 'red', 'again', () => retry(ctx));
-        p.button(172, -100, 320, 86, s.say('leave'), 'blue', 'leave', () => ctx.goto('title'));
+        p.button(172, -100, 320, 86, s.say('leave'), 'blue', 'leave', () => ctx.goto('title', 'home'));
       }
     });
   };
@@ -117,7 +116,7 @@ export function playScene(): { enter(ctx: Ctx, data?: unknown): void; update(ctx
       const state = d.saved ?? fresh(area, d.level ?? 1, d.from);
       tally = d.tally ?? { time: 0, kills: 0, deaths: 0 };
       world = new World(area, state, () => ctx.random.next());
-      set = prefs(ctx);
+      hands = new Hands(ctx, world, prefsOf(ctx));
       ears = new Ears(ctx, world);
       view = new View(ctx, s, area, world);
       hud = new Hud(s, world, view, () => pause(ctx));
@@ -130,82 +129,52 @@ export function playScene(): { enter(ctx: Ctx, data?: unknown): void; update(ctx
       void s.run(1, (k) => { title.alpha = 1 - k; }, 2.6).then(() => { if (title.alive) title.kill(); });
       ctx.input.capture(true);
       ctx.platform.event('level_start', { area: area.id, level: state.level });
-      pending = still(); rest = 0; latch = true; wasCaught = false; panel = null; hidden = null;
+      rest = 0; wasCaught = false; panel = null; hidden = null;
       begin();
       view.update(0, false, false);
     },
     update(ctx, dt) {
       const input = ctx.input;
-      touch = input.device === 'touch';
-      if (input.captured && !wasCaught) latch = true;
+      hands.touch = input.device === 'touch';
+      if (input.captured && !wasCaught) hands.latch = true;
       if (mode === 'wait') {
         const s1 = input.stick('move');
         if (input.pointer.pressed && pressedAt < 0) pressedAt = ctx.time.now;
         // A click that does not catch the mouse is a finger.
         const finger = pressedAt >= 0 && ctx.time.now - pressedAt > 0.5 && !input.captured;
-        if (input.captured || finger || Math.hypot(s1.x, s1.y) > 0.3) { mode = 'run'; latch = true; hidden?.close(); hidden = null; }
+        if (input.captured || finger || Math.hypot(s1.x, s1.y) > 0.3) { mode = 'run'; hands.latch = true; hidden?.close(); hidden = null; }
       }
       if (wasCaught && !input.captured && mode === 'run') { wasCaught = false; pause(ctx); }
       wasCaught = input.captured;
       if (input.pressed('menu')) { if (mode === 'panel') { close(); resume(ctx); } else pause(ctx); }
       if (mode === 'note') {
         tired -= dt;
-        if (tired <= 0 && (input.pressed('use') || input.pressed('fire') || input.pointer.pressed)) { close(); mode = 'run'; latch = true; }
+        if (tired <= 0 && (input.pressed('use') || input.pressed('fire') || input.pointer.pressed)) { close(); mode = 'run'; hands.latch = true; }
       }
 
       if (mode === 'run') {
-        const move = input.stick('move'), len = Math.hypot(move.x, move.y), p = world.s.player;
-        if (!input.down('fire')) latch = false;
-        const turn = set.turn * (help() ? 0.55 : 1);
-        pending.x = move.x; pending.z = move.y;
-        pending.run = input.down('run') || (touch && len > 0.94);
-        pending.fire = input.down('fire') && !latch;
-        pending.pull ||= input.pressed('fire') && !latch;
-        pending.use ||= input.pressed('use'); pending.reload ||= input.pressed('reload');
-        pending.yaw += input.look.x * turn; pending.pitch += input.look.y * turn;
-        ORDER.forEach((g, i) => { if (input.pressed('gun' + (i + 1))) pending.gun = g; });
-        const way = (input.pressed('swap') || input.pressed('wheel') ? 1 : 0) - (input.pressed('back') ? 1 : 0);
-        if (way && p.guns.length > 1) { const own = ORDER.filter((g) => p.guns.includes(g)), i = own.indexOf(p.gun); pending.gun = own[(i + way + own.length) % own.length] as Gun; }
-        if (touch && set.help) pull(dt);
-
+        hands.read(dt);
         // The rules always run in steps of a sixtieth, whatever the screen does.
         rest = Math.min(rest + dt, 0.1);
         while (rest >= STEP && mode === 'run') {
           rest -= STEP;
-          world.step(STEP, pending);
-          pending = { ...pending, yaw: 0, pitch: 0, pull: false, use: false, reload: false, gun: undefined };
+          world.step(STEP, hands.wish);
+          hands.done();
           const list = world.events;
           world.events = [];
           for (const e of list) handle(ctx, e);
           if (world.s.over) finish(ctx);
         }
         // Steps on the ground, the hum of the lamp, voices in the dark.
-        ears.update(dt, len, pending.run, p.gun === 'arc' && pending.fire && p.ammo.arc > 0);
+        ears.update(dt, hands.walks, hands.wish.run, hands.lamp);
         const boss = world.s.foes.find((f) => f.kind === 'chandler');
         if (boss && boss.state !== 'idle' && alive(boss) && !bossOn) { bossOn = true; ctx.audio.music('boss', { volume: 0.42, fade: 1 }); }
         if (!boss || boss.state === 'idle') bossOn = false;
       }
-      view.update(mode === 'run' || mode === 'over' ? dt : 0, set.bob, mode === 'run' && pending.fire);
-      hud.sync(mode === 'run' || mode === 'over' ? dt : 0, touch);
+      view.update(mode === 'run' || mode === 'over' ? dt : 0, hands.set.bob, mode === 'run' && hands.wish.fire);
+      hud.sync(mode === 'run' || mode === 'over' ? dt : 0, hands.touch);
       // On a phone what is said stands at the top, so the name of the place goes below it.
-      if (sign?.alive) sign.y = touch ? 40 : 185;
+      if (sign?.alive) sign.y = hands.touch ? 40 : 185;
     },
   };
-
-  /** Someone is right in the cross-hair: turn slower there when playing with a thumb. */
-  function help(): boolean { return touch && set.help && !!world.meet(world.aim(), 22).foe; }
-  /** With a thumb the view is drawn gently toward someone who is almost in the cross-hair. */
-  function pull(dt: number): void {
-    const p = world.s.player;
-    if (!pending.fire || !p.guns.length) return;
-    let best = 9, yaw = 0, pitch = 0;
-    for (const f of world.s.foes) {
-      const dx = f.x - p.x, dz = f.z - p.z, d = Math.hypot(dx, dz);
-      if (!alive(f) || d > 20) continue;
-      const a = (((Math.atan2(dx, dz) / RAD - p.yaw + 540) % 360) + 360) % 360 - 180;
-      if (Math.abs(a) >= best || !world.sees(p.x, p.z, f.x, f.z)) continue;
-      best = Math.abs(a); yaw = a; pitch = Math.atan2(FOES[f.kind].height * 0.72 - 1.6, d) / RAD - p.pitch;
-    }
-    if (best < 9) { const k = Math.min(1, dt * 5); pending.yaw += yaw * k; if (Math.abs(pitch) < 14) pending.pitch += pitch * k; }
-  }
 }

@@ -5,11 +5,12 @@ import type { Ctx } from '../../../engine/api/core';
 import type { ParticleDef } from '../../../engine/api/fx';
 import { stage3d, type Stage3D, type Thing } from '../../../engine/api/stage3d';
 import * as E from './effects';
-import { Figure3D } from './figures';
+import { Figure3D, Friend3D } from './figures';
 import type { Screen } from './kit';
 import { buildModels, MUZZLE } from './models';
 import { buildPlace, MOODS, type Place } from './place';
 import { byHand, EYE, FOES, GUNS, mid, ORDER, type Area, type Event, type Gun, type World } from './rules';
+import { gunOf, type Mate } from './together';
 
 const RAD = Math.PI / 180;
 /** Where the flame sits on a thing that can be lit. */
@@ -49,6 +50,11 @@ export class View {
   private bits: { thing: Thing; vx: number; vy: number; vz: number; turn: number; low: number; t: number }[] = [];
   private bit = 0;
   private spent = 0;
+  private friend: Friend3D | null = null;
+  private mate: Mate | null = null;
+  private shots = 0;
+  /** With two players: how low the eye is after a fall, 0 to 1. */
+  private low = 0;
 
   constructor(ctx: Ctx, s: Screen, area: Area, world: World) {
     this.s = s; this.world = world;
@@ -89,6 +95,16 @@ export class View {
     this.beam = stage.add('beam', { held: true, visible: false });
     this.glow = stage.add('halo-cold', { face: 'viewer', visible: false });
     this.lastX = world.s.player.x; this.lastZ = world.s.player.z;
+  }
+
+  /** The friend is in the picture too. */
+  company(mate: Mate): void { this.mate = mate; this.shots = mate.shots; this.friend = new Friend3D(this.stage, mate, MUZZLE); }
+  /** The state was put back to an earlier one. */
+  renew(): void {
+    for (const f of this.figures) f.renew();
+    for (const it of this.items) if (it.what.startsWith('valve')) it.thing.ry = 0;
+    for (const m of this.marks) m.visible = false;
+    this.lastX = this.world.s.player.x; this.lastZ = this.world.s.player.z;
   }
 
   /** Particles where something happens in the stage, smaller far away. */
@@ -150,6 +166,7 @@ export class View {
     else if (e.t === 'wall') this.struck(e);
     else if (e.t === 'broke') this.broke(e);
     else if (e.t === 'hit') { this.spark(e.wax ? E.clink : e.head ? E.snuffed : E.chips, e.x, e.y, e.z); this.figures[e.foe].jolt(this.world.s.player); }
+    else if (e.t === 'sore') { this.spark(E.chips, foe!.x, tall * 0.7, foe!.z); if (this.mate) this.figures[e.foe].jolt(this.mate); }
     else if (e.t === 'crack') this.spark(E.crack, foe!.x, tall * 0.65, foe!.z);
     else if (e.t === 'dead') this.spark(E.rest, foe!.x, tall * 0.7, foe!.z);
     else if (e.t === 'burst') this.spark(E.burst, e.x, 1.2, e.z);
@@ -165,7 +182,8 @@ export class View {
     const [dx, dy, dz] = this.world.aim();
     const step = Math.hypot(p.x - this.lastX, p.z - this.lastZ);
     this.lastX = p.x; this.lastZ = p.z; this.walked += step;
-    const moving = Math.min(1, step / Math.max(dt, 0.001) / 5), eye = EYE + (bob ? Math.sin(this.walked * 2.4) * 0.03 * moving : 0);
+    const moving = Math.min(1, step / Math.max(dt, 0.001) / 5), eye = EYE * (1 - 0.55 * this.low * this.low * (3 - 2 * this.low)) + (bob ? Math.sin(this.walked * 2.4) * 0.03 * moving : 0);
+    if (this.mate) this.low = Math.max(0, Math.min(1, this.low + (p.hp <= 0 ? dt : -dt) * 1.4));
     this.stage.view.look({ x: p.x, y: eye, z: p.z }, { x: p.x + dx, y: eye + dy, z: p.z + dz });
 
     this.doors.forEach((d, i) => {
@@ -180,6 +198,12 @@ export class View {
       for (const f of it.flames) f.visible = taken;
     });
     for (const f of this.figures) f.update(dt, Math.hypot(f.foe.x - p.x, f.foe.z - p.z));
+    if (this.friend && this.mate) {
+      const m = this.mate;
+      if (m.shots > this.shots) { this.friend.fired(); const a = m.yaw * RAD; this.spark(E.fire, m.x + Math.sin(a) * 0.9 + Math.cos(a) * 0.2, 1.3, m.z + Math.cos(a) * 0.9 - Math.sin(a) * 0.2); }
+      this.shots = m.shots;
+      this.friend.update(dt, gunOf(m));
+    }
     for (const [i, o] of this.place.loose) { const gone = this.world.broken(i); o.whole.visible = !gone; o.rest.visible = gone; }
     for (const [i, w] of this.swings) {
       // A slow pendulum that comes to rest.
@@ -218,7 +242,7 @@ export class View {
     this.flash = Math.max(0, this.flash - dt * 9);
     const far = Math.sin(this.jab * Math.PI) * 0.22, power = g === 'coach' ? 0.11 : 0.05;
     this.hand.x = HAND.x + (bob ? Math.sin(this.walked * 1.2) * 0.008 * moving : 0);
-    this.hand.y = HAND.y - this.lower * 0.3 + this.kick * this.kick * power * 0.2;
+    this.hand.y = HAND.y - Math.max(this.lower, this.low * 1.6) * 0.3 + this.kick * this.kick * power * 0.2;
     this.hand.z = HAND.z - this.kick * this.kick * power + far;
     this.hand.rx = this.lower * 28 - this.kick * this.kick * (g === 'coach' ? 9 : 5);
     this.hand.ry = this.jab ? -Math.sin(this.jab * Math.PI) * 30 : 0;

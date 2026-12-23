@@ -3,7 +3,7 @@
 // then the guns, then hits and voices; the music and one's own steps lie under all of it.
 
 import type { Ctx } from '../../../engine/api/core';
-import { alive, cellOf, TOUGH, type Event, type Foe, type World } from './rules';
+import { alive, cellOf, TOUGH, type Event, type Foe, type Gun, type World } from './rules';
 
 /** Sounds that exist in several variants: name1, name2 and so on. */
 const SEVERAL: Record<string, number> = { hit: 3, clink: 2, wood: 2, hurt: 2, strike: 2, rise: 2, moan: 2, 'moan-high': 2, 'step-wood': 4, 'step-stone': 4, 'step-dirt': 4, 'step-iron': 4 };
@@ -48,6 +48,12 @@ export class Ears {
     if (v > 0.015) this.play(name, v, 0.05);
   }
 
+  /** The friend fires, or takes a step. */
+  friend(what: Gun | 'step', x: number, z: number): void {
+    if (what === 'step') this.at('step-' + (GROUND[(this.world.cell(cellOf(x), cellOf(z))?.floor ?? '').replace('out-', '')] ?? 'stone'), x, z, 0.4, 16);
+    else this.at(what === 'coach' ? 'shotgun' : 'pistol', x, z, 0.5, 70);
+  }
+
   private voice(f: Foe): string { return f.kind === 'drip' ? 'moan-high' : 'moan'; }
 
   hear(e: Event): void {
@@ -64,6 +70,9 @@ export class Ears {
         else if (e.what === 'door-wood' || (e.prop >= 0 && w.area.props[e.prop].what in TOUGH)) this.at('wood', e.x, e.z, 0.6);
         break;
       case 'broke': if (e.what === 'crate') this.at('crate', e.x, e.z, 0.55); break;
+      case 'sore': this.at('hit', foe!.x, foe!.z, 0.35, 30); break;
+      case 'down': this.play('strike', 0.5); break;
+      case 'up': this.play('heal', 0.5, 0); break;
       case 'crack': this.at('hit-wax', foe!.x, foe!.z, 1, 40); break;
       case 'dead': this.at('melt', foe!.x, foe!.z, 0.7); break;
       case 'burst': this.at('explosion', e.x, e.z, 0.75, 50); break;

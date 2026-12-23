@@ -28,6 +28,8 @@ export class Hud {
   private prompt: Actor;
   private promptBack: Actor;
   private hint = '';
+  /** With two: something else stands where the prompts are. */
+  quiet = false;
   private pointer: Actor;
   private pointerText: Actor;
   private voice: Actor[] = [];
@@ -136,7 +138,7 @@ export class Hud {
       hint = s.say(what.startsWith('note') ? 'read' : what.startsWith('valve') ? 'turn' : 'light') + s.key();
     }
     if (hint !== this.hint) { this.hint = hint; s.set(this.prompt, hint); }
-    this.prompt.visible = this.promptBack.visible = hint !== '';
+    this.prompt.visible = this.promptBack.visible = hint !== '' && !this.quiet;
 
     // Where to go: a small lozenge with the distance, not on the dark level.
     const goals = world.area.goals[world.s.goal] ?? [];
@@ -183,7 +185,7 @@ export class Hud {
     if (big && big.state !== 'idle' && big.state !== 'puddle' && big.state !== 'dead') {
       const x = 0, y = TOP - 60;
       if (!this.boss) this.boss = { bar: s.skin.bar({ x: x, y: y, width: 420, height: 22, value: 1, color: RED, layer: L.hud + 2 }), parts: [s.sign(x, y + 28, s.say('chandler'), 24, GOLD, L.hud + 2)] };
-      this.boss.bar.value = Math.max(0, big.hp / (FOES.chandler.hp * LEVELS[high].foe));
+      this.boss.bar.value = Math.max(0, big.hp / (FOES.chandler.hp * LEVELS[high].foe * world.big));
     } else if (this.boss) { this.boss.bar.remove(); for (const a of this.boss.parts) a.kill(); this.boss = null; }
   }
 
@@ -201,7 +203,7 @@ export class Hud {
     if (done && this.stepFor > 1.5) { this.step++; this.stepFor = 0; this.from = [x, z, yaw, this.world.s.shots]; }
     // On a phone every button carries its name.
     if (touch && this.step === 4) this.step = 5;
-    this.how.visible = ready && this.step < 5 && !(talking && !touch);
+    this.how.visible = ready && this.step < 5 && !(talking && !touch) && !this.quiet;
     if (this.how.visible) { this.s.set(this.how, this.s.say((touch ? 'thumb' : this.s.ctx.input.device === 'pad' ? 'pad' : 'how') + this.step)); this.how.alpha = Math.min(1, this.stepFor * 2.5); }
   }
 }

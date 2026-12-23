@@ -5,7 +5,8 @@
       "Follow the goal at the top left. Ada tells you over the radio what comes next.",
       "Walk over ammunition, honey, keys and guns to take them. Open doors, read papers and turn valves with the use button.",
       "Aim at the head: it does more than twice the harm. The one with the burning head bursts, so keep away from it. The thick white one wears hard wax in front; go round it or melt it with the arc lamp.",
-      "Light the candle stands you find. They heal you, and you go on from there when you fall."
+      "Light the candle stands you find. They heal you, and you go on from there when you fall.",
+      "With a friend: choose \"Two in the night\", open a room and send the code or the invite link. Each plays at his own machine. Ammunition, honey and guns are there for each of you; doors, keys and candles count for both."
     ],
     "controls": [
       {
@@ -47,13 +48,19 @@
       {
         "input": "Gamepad: sticks, A, X, B, Y, RB, LB",
         "does": "Walk and look, fire, open or read, reload, change gun, run, menu"
+      },
+      {
+        "input": "Hold the use button beside a fallen friend",
+        "does": "Help him up"
       }
     ],
     "tips": [
       "Shots wake the dead nearby.",
       "Barrels hold tallow: two shots and they burst, which hurts everyone near, you too. Crates break after three shots, and some hold supplies.",
       "Shoot the one with the burning head while it stands among the others.",
-      "Turning speed, sway and aim help can be changed in the settings."
+      "Turning speed, sway and aim help can be changed in the settings.",
+      "When both of you have fallen, you go back to the last candle. You leave an area together.",
+      "With two there are more of the dead. The night does not stop while a menu or a paper is open."
     ]
   },
   "ja": {
@@ -62,7 +69,8 @@
       "左上の目標に従って進みます。次に何をするかは、エイダが無線で教えてくれます。",
       "弾、蜂蜜、鍵、銃は、上を歩けば手に入ります。扉、紙、バルブは「使う」ボタンです。",
       "頭をねらうと2倍以上効きます。頭が燃えている敵は破裂するので離れましょう。白くて厚い敵は前が硬い蝋なので、後ろに回るかアーク灯で溶かします。",
-      "見つけた燭台に灯をともしましょう。体力が戻り、倒れてもそこから続けられます。"
+      "見つけた燭台に灯をともしましょう。体力が戻り、倒れてもそこから続けられます。",
+      "友だちと遊ぶ時は「二人の夜」で部屋を作り、ルームコードか招待リンクを送ります。それぞれ自分の機械で遊びます。弾、蜂蜜、銃は一人ずつに用意され、扉、鍵、燭台は二人共通です。"
     ],
     "controls": [
       {
@@ -104,13 +112,19 @@
       {
         "input": "ゲームパッド：スティック、A、X、B、Y、RB、LB",
         "does": "歩く・見まわす、撃つ、開ける・読む、装填、持ちかえ、走る、メニュー"
+      },
+      {
+        "input": "倒れた友だちのそばで「使う」を長押し",
+        "does": "起こす"
       }
     ],
     "tips": [
       "銃声は近くの死者を起こします。",
       "樽には獣脂が詰まっていて、2発で破裂し、近くにいる者をみな傷つけます。自分も離れましょう。木箱は3発でこわれ、中に物資が入っていることもあります。",
       "頭が燃えている敵は、ほかの敵のそばにいる時に撃ちましょう。",
-      "視点の速さ、歩く時の揺れ、ねらいの補助は設定で変えられます。"
+      "視点の速さ、歩く時の揺れ、ねらいの補助は設定で変えられます。",
+      "二人とも倒れると、最後の燭台に戻ります。次の場所へは二人そろって進みます。",
+      "二人の時は死者が増えます。メニューや紙を開いていても夜は止まりません。"
     ]
   },
   "zh": {
@@ -119,7 +133,8 @@
       "跟着左上角的目标走，艾达会在无线电里告诉你接下来做什么。",
       "子弹、蜂蜜、钥匙和枪走过去就能拿到。开门、看纸条、转阀门用“使用”。",
       "瞄准头部，伤害超过两倍。头上着大火的会爆炸，要离远。又白又厚的正面有硬蜡，绕到背后或用弧光灯融掉。",
-      "遇到烛台就点亮，它会恢复体力，倒下后也从那里继续。"
+      "遇到烛台就点亮，它会恢复体力，倒下后也从那里继续。",
+      "和朋友一起玩：选“两个人的夜晚”，开一个房间，把房间号或邀请链接发给朋友，各用各的设备。子弹、蜂蜜和枪每人都有一份；门、钥匙和蜡烛是两个人共用的。"
     ],
     "controls": [
       {
@@ -161,13 +176,19 @@
       {
         "input": "手柄：摇杆、A、X、B、Y、RB、LB",
         "does": "走路和转视角、射击、打开或阅读、装弹、换枪、跑、菜单"
+      },
+      {
+        "input": "在倒下的朋友旁边按住“使用”",
+        "does": "扶他起来"
       }
     ],
     "tips": [
       "枪声会惊醒附近的僵尸。",
       "木桶里装满油脂，打两枪就会炸，伤到旁边所有人，自己也要离远。木箱打三枪会碎，有的里面藏着补给。",
       "趁头上着火的站在同伴中间时打爆它。",
-      "视角速度、走路晃动和瞄准辅助可以在设置里调整。"
+      "视角速度、走路晃动和瞄准辅助可以在设置里调整。",
+      "两个人都倒下时，回到最后一支蜡烛。要两个人一起才能离开一个地方。",
+      "两个人玩时死者更多。打开菜单或看纸条时，夜晚不会停下。"
     ]
   }
 }

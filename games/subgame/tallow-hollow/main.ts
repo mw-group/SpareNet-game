@@ -17,20 +17,31 @@
 // hud.ts     health, ammunition, goal, radio
 // kit.ts     words, buttons and panels on the flat screen
 // menu.ts    the settings
+// hands.ts   from keys, mouse and thumbs to a wish
 // play.ts    the game scene
+// together.ts two players over the net: who decides what, and how it is shared; check-together.mjs plays it
+// lobby.ts   the way to a friend's room
+// pair.ts    the game scene for two
+// company.ts what it shows beside the usual
 // main.ts    the title, and the game itself
 
 import { defineGame, type Ctx } from '../../../engine/api/core';
+import { net } from '../../../engine/api/net';
 import * as E from './effects';
 import { L, Panel, Screen } from './kit';
 import { CREAM, GOLD, H, IMAGES, PALE, W } from './look';
+import { lobbyScene } from './lobby';
 import { settings } from './menu';
 import { FILES } from './models';
+import { pairScene } from './pair';
 import { playScene, type PlayData, type Saved } from './play';
 import type { Level } from './rules';
 import { MUSIC, SOUNDS } from './sounds';
 
-function titleScene(ctx: Ctx): void {
+function titleScene(ctx: Ctx, from?: unknown): void {
+  // An invite link, or a page that was opened again in the middle of a night for two, leads into the room at once.
+  const n = net(ctx), room = n.invited ?? ctx.save.get('room', '');
+  if (from === undefined && room && !n.room) { ctx.goto('lobby', room); return; }
   const s = new Screen(ctx);
   ctx.audio.music('title', { volume: 0.4, fade: 1 });
   s.pic('bg-title', 0, 0, 0);
@@ -41,10 +52,11 @@ function titleScene(ctx: Ctx): void {
   s.sign(x, 126, s.say('subtitle'), 38, GOLD, L.hud);
   let open: Panel | null = null;
   const free = (fn: () => void) => (): void => { if (!open) fn(); };
-  let y = 14;
-  const add = (label: string, kind: 'red' | 'gold' | 'blue', tag: string, fn: () => void): void => { s.button(x, y, 360, 88, label, kind, tag, L.hud, free(fn)); y -= 100; };
+  let y = saved ? 34 : 14;
+  const add = (label: string, kind: 'red' | 'gold' | 'blue', tag: string, fn: () => void): void => { s.button(x, y, 360, saved ? 80 : 88, label, kind, tag, L.hud, free(fn)); y -= saved ? 90 : 100; };
   if (saved) add(s.say('resume'), 'red', 'resume', () => ctx.goto('play', { saved: saved.state, tally: saved.tally } satisfies PlayData));
   add(s.say('start'), saved ? 'gold' : 'red', 'start', () => { open = levels(s, () => { open = null; }); });
+  add(s.say('two'), 'gold', 'two', () => ctx.goto('lobby'));
   add(s.say('settings'), 'blue', 'settings', () => { open = settings(s, () => { open = null; }); });
 }
 
@@ -86,5 +98,7 @@ export default defineGame({
   scenes: {
     title: { controls: 'none', enter: titleScene },
     play: { controls: ['move', 'fire', 'use', 'reload', 'swap'], ...playScene() },
+    lobby: lobbyScene(),
+    pair: { controls: ['move', 'fire', 'use', 'reload', 'swap'], ...pairScene() },
   },
 });

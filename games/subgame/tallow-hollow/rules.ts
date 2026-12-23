@@ -2,6 +2,10 @@
 // Everything that changes is plain data in one object, so a checkpoint is a copy of it.
 // check-areas.mjs plays all areas with these rules alone.
 //
+// Two can play together over the net (together.ts). Then every machine moves and arms its own player, one of them, the
+// lead, moves the dead, and whatever changes the place for both (a door, a candle, a key) is asked for and done by
+// `done` on both machines in the same order. `pact` is null in the game for one.
+//
 // Metres; x is right (east), z is forward (north). A yaw of 0 looks north and grows to the right, a pitch grows upwards.
 
 export const CELL = 2;
@@ -70,8 +74,10 @@ export interface Foe {
   /** puddle: not risen yet. */
   state: 'puddle' | 'rise' | 'idle' | 'chase' | 'wind' | 'rest' | 'stun' | 'dead' | 'throw' | 'charge';
   t: number; walked: number; vx: number; vz: number; next: number; phase: number;
+  /** With two players: whom it goes for, 0 the one at this machine, 1 the other. */
+  goes?: number;
 }
-export interface Ball { x: number; y: number; z: number; vx: number; vy: number; vz: number; to: [number, number]; t: number }
+export interface Ball { x: number; y: number; z: number; vx: number; vy: number; vz: number; to: [number, number]; t: number; id?: number }
 export interface Player {
   x: number; z: number; yaw: number; pitch: number; hp: number;
   guns: Gun[]; gun: Gun; clip: Record<Gun, number>; ammo: Record<Gun, number>; keys: string[]; wait: number; reload: number;
@@ -80,6 +86,8 @@ export interface State {
   area: string; level: Level; time: number; player: Player; foes: Foe[]; balls: Ball[]; taken: number[]; opened: number[]; swing: number[]; zones: number[]; flags: string[]; goal: string; said: string[]; notes: string[];
   /** Damage done to barrels and crates, by their number in area.props. */
   worn?: Record<number, number>;
+  /** With two players: items whose words and consequences have come already, whoever took them. */
+  told?: number[];
   kills: number; shots: number; hits: number; deaths: number; over: '' | 'dead' | 'exit' | 'won';
 }
 
@@ -92,7 +100,15 @@ export type Event =
   | { t: 'wake'; foe: number } | { t: 'rise'; foe: number } | { t: 'swing'; foe: number }
   | { t: 'hurt'; amount: number; x: number; z: number } | { t: 'take'; what: string; amount: number; item: number } | { t: 'full'; what: string }
   | { t: 'door'; door: number } | { t: 'locked'; door: number } | { t: 'flag'; what: string; item: number } | { t: 'say'; line: string } | { t: 'note'; id: string } | { t: 'goal'; goal: string }
-  | { t: 'candle'; item: number } | { t: 'throw'; x: number; z: number } | { t: 'splash'; x: number; z: number } | { t: 'phase'; phase: number };
+  | { t: 'candle'; item: number } | { t: 'throw'; x: number; z: number } | { t: 'splash'; x: number; z: number } | { t: 'phase'; phase: number }
+  /** With two players: this one falls or is helped up, and the friend hits someone. */
+  | { t: 'down' } | { t: 'up' } | { t: 'sore'; foe: number };
+
+/** What changes the place for both players. */
+export type Deed = { k: 'door' | 'item' | 'zone'; i: number } | { k: 'flag'; w: string };
+/** What a player did to the dead and to things, for the lead: [0, x, z, far] a noise, [1, foe, damage, hard, push, x, z] a hit, [2, prop, damage] wear, [3, foe, wax] wax that came off. */
+export type Act = number[];
+export interface Pact { readonly lead: boolean; ask(deed: Deed): void; act(a: Act): void }
 
 export interface Wish { x: number; z: number; run: boolean; fire: boolean; /** The button went down now. */ pull: boolean; reload: boolean; use: boolean; gun?: Gun; /** Degrees to turn. */ yaw: number; pitch: number }
 export const still = (): Wish => ({ x: 0, z: 0, run: false, fire: false, pull: false, reload: false, use: false, yaw: 0, pitch: 0 });
@@ -105,6 +121,8 @@ const clamp = (v: number, a: number, b: number): number => Math.max(a, Math.min(
 export const mid = (cell: number): number => (cell + 0.5) * CELL;
 export const cellOf = (v: number): number => Math.floor(v / CELL);
 const turnTo = (from: number, to: number, most: number): number => { const d = ((to - from + 540) % 360 + 360) % 360 - 180; return from + clamp(d, -most, most); };
+/** What one player takes for both. */
+export const forBoth = (what: string): boolean => /^(valve|seal|candle|great|key)/.test(what);
 /** Things the player has to reach out for; the rest is taken by walking over it. */
 export const byHand = (what: string): boolean => /^(note|valve|seal|candle|great)/.test(what);
 
@@ -121,10 +139,17 @@ export function fresh(area: Area, level: Level, from?: Player): State {
 
 export class World {
   events: Event[] = [];
-  /** Steps to the player from every cell, for the dead to follow; 9999 where there is no way. */
-  private way: Int16Array<ArrayBufferLike>;
-  private wayFrom = -1;
-  private wayDoors = -1;
+  /** The friend, as far as this machine knows; null in the game for one and while he is away. */
+  mate: Player | null = null;
+  pact: Pact | null = null;
+  /** The Chandler has this many times the strength. */
+  big = 1;
+  /** This player stands where the area ends. */
+  leaving = false;
+  /** What was asked for a moment ago, and when. */
+  private asked = new Map<string, number>();
+  /** Steps to each player from every cell, for the dead to follow; 9999 where there is no way. */
+  private ways: { map: Int16Array<ArrayBufferLike>; from: number; doors: number }[];
 
   /** Which prop stands on a cell, -1 for none. */
   private propAt: Int16Array<ArrayBufferLike>;
@@ -140,7 +165,7 @@ export class World {
 
   constructor(area: Area, s: State, random: () => number) {
     this.area = area; this.s = s; this.random = random;
-    this.way = new Int16Array(area.w * area.h).fill(9999);
+    this.ways = [0, 1].map(() => ({ map: new Int16Array(area.w * area.h).fill(9999), from: -1, doors: -1 }));
     this.propAt = new Int16Array(area.w * area.h).fill(-1);
     s.worn ??= {};
     area.props.forEach((p, i) => {
@@ -259,22 +284,34 @@ export class World {
     return out;
   }
   private findWay(): void {
-    const { player: p } = this.s, at = cellOf(p.z) * this.area.w + cellOf(p.x);
     let doors = this.s.swing.filter((v) => v >= 0.6).length;
     for (const i in this.s.worn) if (this.broken(+i)) doors += 100;
-    if (at === this.wayFrom && doors === this.wayDoors) return;
-    this.wayFrom = at; this.wayDoors = doors;
-    this.steps(cellOf(p.x), cellOf(p.z), this.way);
+    [this.s.player, this.mate].forEach((p, i) => {
+      const way = this.ways[i], at = p ? cellOf(p.z) * this.area.w + cellOf(p.x) : -1;
+      if (!p || (at === way.from && doors === way.doors)) return;
+      way.from = at; way.doors = doors;
+      this.steps(cellOf(p.x), cellOf(p.z), way.map);
+    });
+  }
+  private isUp(p: Player | null): p is Player { return !!p && (!this.pact || p.hp > 0); }
+  /** Whom one of the dead goes for: the nearest who stands, and not another one at every step. */
+  private prey(f: Foe): Player | null {
+    const { player: p } = this.s;
+    if (!this.pact) return p;
+    const far = [p, this.mate].map((q, i) => (this.isUp(q) ? Math.min(this.ways[i].map[cellOf(f.z) * this.area.w + cellOf(f.x)] * CELL, 900) + Math.hypot(q.x - f.x, q.z - f.z) : Infinity));
+    const now = f.goes ?? 0;
+    f.goes = far[now] === Infinity || far[1 - now] < far[now] * 0.7 - 1 ? 1 - now : now;
+    return far[f.goes] === Infinity ? null : f.goes ? this.mate : p;
   }
   /** The next point on the way from here to the player, or null when there is none. */
-  private toward(x: number, z: number, r: number): [number, number] | null {
-    const { player: p } = this.s, w = this.area.w;
+  private toward(x: number, z: number, r: number, p: Player): [number, number] | null {
+    const w = this.area.w, way = this.ways[p === this.mate ? 1 : 0].map;
     if (this.straight(x, z, p.x, p.z, r)) return [p.x, p.z];
-    let cx = cellOf(x), cz = cellOf(z), at = this.way[cz * w + cx];
+    let cx = cellOf(x), cz = cellOf(z), at = way[cz * w + cx];
     if (at >= 9999) {
       // Pushed into the gap beside some furniture: back to a cell on the way.
       let out: [number, number] | null = null;
-      for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const v = this.way[(cz + dz) * w + cx + dx]; if (v !== undefined && v < at) { at = v; out = [mid(cx + dx), mid(cz + dz)]; } }
+      for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const v = way[(cz + dz) * w + cx + dx]; if (v !== undefined && v < at) { at = v; out = [mid(cx + dx), mid(cz + dz)]; } }
       return out;
     }
     // Look some cells ahead, so that nobody walks in stairs.
@@ -282,7 +319,7 @@ export class World {
     for (let i = 0; i < 6 && at > 0; i++) {
       let found = false;
       for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-        const v = this.way[(cz + dz) * w + cx + dx];
+        const v = way[(cz + dz) * w + cx + dx];
         if (v === undefined || v >= at) continue;
         cx += dx; cz += dz; at = v; found = true;
         break;
@@ -311,11 +348,47 @@ export class World {
   private tell(o: { say?: string; goal?: string; wake?: string }): void {
     if (o.say && !this.s.said.includes(o.say)) { this.s.said.push(o.say); this.events.push({ t: 'say', line: o.say }); }
     if (o.goal && o.goal !== this.s.goal) { this.s.goal = o.goal; this.events.push({ t: 'goal', goal: o.goal }); }
-    if (o.wake) this.wakeGroup(o.wake);
+    if (o.wake && (!this.pact || this.pact.lead)) this.wakeGroup(o.wake);
   }
   wakeGroup(group: string): void {
     for (const f of this.s.foes) if (f.group === group && f.state === 'puddle') { f.state = 'rise'; f.t = 1.3 + (f.id % 4) * 0.35; this.events.push({ t: 'rise', foe: f.id }); }
   }
+  /** Asks for something that happens to both, and not again at every step. */
+  private ask(d: Deed): void {
+    const key = d.k + ('i' in d ? d.i : d.w), last = this.asked.get(key);
+    if (last !== undefined && this.s.time - last < 1.5) return;
+    this.asked.set(key, this.s.time);
+    this.pact!.ask(d);
+  }
+  /** It happens, on both machines in the same order. */
+  done(d: Deed): void {
+    const { s } = this, p = s.player;
+    if (d.k === 'door') { if (!s.opened.includes(d.i)) this.open(d.i); }
+    else if (d.k === 'zone') { if (!s.zones.includes(d.i)) { s.zones.push(d.i); this.tell(this.area.zones[d.i]); } }
+    else if (d.k === 'flag') { if (!s.flags.includes(d.w)) { this.flag(d.w, -1); this.tell({ goal: 'great', say: 'fallen' }); } }
+    else {
+      const it = this.area.items[d.i], told = (s.told ??= []);
+      if (told.includes(d.i)) return;
+      told.push(d.i);
+      if (forBoth(it.what)) {
+        s.taken.push(d.i);
+        if (it.what.startsWith('key')) { p.keys.push(it.what); this.events.push({ t: 'take', what: it.what, amount: 1, item: d.i }); }
+        else if (it.what === 'candle') { if (p.hp <= 0) this.events.push({ t: 'up' }); p.hp = Math.max(p.hp, 70); this.events.push({ t: 'candle', item: d.i }); }
+        else this.flag(it.what, d.i);
+      }
+      this.tell(it);
+      if (it.what === 'great') s.over = 'won';
+    }
+  }
+  /** Back to an earlier state, in the same objects, because the picture holds on to them. */
+  back(to: State): void {
+    const s = JSON.parse(JSON.stringify(to)) as State, { foes, player } = this.s;
+    s.foes.forEach((f, i) => { delete foes[i].goes; Object.assign(foes[i], f); });
+    Object.assign(this.s, s, { foes: foes, player: Object.assign(player, s.player) });
+    this.fuses.clear(); this.asked.clear(); this.leaving = false;
+    for (const w of this.ways) w.from = -1;
+  }
+
   /** Doors held by flags open by themselves when the last flag is set. */
   private flag(what: string, item: number): void {
     this.s.flags.push(what);
@@ -333,22 +406,28 @@ export class World {
     if (at.door !== undefined) {
       const d = this.area.doors[at.door];
       if (this.shut(d)) this.events.push({ t: 'locked', door: at.door });
+      else if (this.pact) this.ask({ k: 'door', i: at.door });
       else this.open(at.door);
       return;
     }
     const i = at.item!, it = this.area.items[i];
+    if (this.pact && forBoth(it.what)) { this.ask({ k: 'item', i: i }); return; }
     this.s.taken.push(i);
     if (it.what.startsWith('note')) { this.s.notes.push(it.what); this.events.push({ t: 'note', id: it.what }); }
     else if (it.what === 'candle') { p.hp = Math.max(p.hp, 70); this.events.push({ t: 'candle', item: i }); }
     else this.flag(it.what, i);
-    this.tell(it);
+    this.story(it, i);
     if (it.what === 'great') this.s.over = 'won';
   }
+
+  /** The words and consequences of an item; with two players they come once, whoever takes it first. */
+  private story(it: Item, i: number): void { if (!this.pact) this.tell(it); else if ((it.say || it.goal || it.wake) && !this.s.told?.includes(i)) this.ask({ k: 'item', i: i }); }
 
   private pick(): void {
     const { player: p, taken } = this.s, more = LEVELS[this.s.level].ammo;
     this.area.items.forEach((it, i) => {
       if (byHand(it.what) || taken.includes(i) || this.inside(it) || Math.hypot(mid(it.x) - p.x, mid(it.z) - p.z) > 1.05) return;
+      if (this.pact && forBoth(it.what)) { this.ask({ k: 'item', i: i }); return; }
       let amount = it.amount ?? 1;
       if (it.what === 'heal') {
         if (p.hp >= 100) return;
@@ -367,7 +446,7 @@ export class World {
       } else p.keys.push(it.what);
       taken.push(i);
       this.events.push({ t: 'take', what: it.what, amount: amount, item: i });
-      this.tell(it);
+      this.story(it, i);
     });
   }
 
@@ -429,15 +508,17 @@ export class World {
     this.events.push({ t: 'wall', x: at.x, y: at.y, z: at.z, nx: at.nx, nz: at.nz, what: at.what, prop: at.prop });
     this.wear(at.prop, damage);
   }
-  private wear(prop: number, damage: number): void {
+  wear(prop: number, damage: number): void {
     const what = this.area.props[prop]?.what, tough = TOUGH[what ?? ''];
     if (!tough || this.broken(prop) || this.fuses.has(prop)) return;
+    if (this.pact && !this.pact.lead) { this.pact.act([2, prop, damage]); return; }
     const all = (this.s.worn![prop] ?? 0) + damage;
     if (all < tough) this.s.worn![prop] = all;
     else if (what === 'barrel') this.fuses.set(prop, 0.06);
     else this.break(prop);
   }
-  private break(prop: number): void {
+  /** It breaks; with two players the lead says so. */
+  break(prop: number): void {
     const p = this.area.props[prop];
     this.s.worn![prop] = TOUGH[p.what];
     this.events.push({ t: 'broke', prop: prop, what: p.what, x: mid(p.x), z: mid(p.z) });
@@ -487,13 +568,20 @@ export class World {
     if (f.wax <= 0) return { damage: f.kind === 'chandler' && f.state === 'stun' ? damage * 1.6 : damage, wax: false };
     const { player: p } = this.s, to = Math.atan2(p.x - f.x, p.z - f.z) / RAD, off = Math.abs(((to - f.yaw + 540) % 360 + 360) % 360 - 180);
     if (f.kind === 'crust' && off > 100) return { damage: damage, wax: false };
-    f.wax -= damage * 0.5;
-    if (f.wax <= 0) this.crack(f);
+    this.melt(f, damage * 0.5);
     return { damage: damage * (head ? 0.5 : 0.25), wax: true };
+  }
+  /** So much of its wax comes off. */
+  melt(f: Foe, wax: number): void {
+    if (f.wax <= 0) return;
+    if (this.pact && !this.pact.lead) this.pact.act([3, f.id, wax]);
+    f.wax -= wax;
+    if (f.wax <= 0) this.crack(f);
   }
   private crack(f: Foe): void {
     f.wax = 0;
     this.events.push({ t: 'crack', foe: f.id });
+    if (this.pact && !this.pact.lead) return;
     if (f.kind === 'chandler') { f.state = 'stun'; f.t = 4.5; }
   }
 
@@ -507,42 +595,58 @@ export class World {
       if (d > GUNS.arc.range || d - k.radius > wall) continue;
       const along = (dx * dir[0] + dz * dir[2]) / (Math.hypot(dir[0], dir[2]) || 1), side = Math.sqrt(Math.max(0, d * d - along * along));
       if (along < 0 || side > k.radius + 0.12 + d * 0.05) continue;
-      if (f.wax > 0) { f.wax -= GUNS.arc.damage * 1.7 * dt; if (f.wax <= 0) this.crack(f); this.harm(f, GUNS.arc.damage * 0.15 * dt, null, 0); }
+      if (f.wax > 0) { this.melt(f, GUNS.arc.damage * 1.7 * dt); this.harm(f, GUNS.arc.damage * 0.15 * dt, null, 0); }
       else this.harm(f, GUNS.arc.damage * (f.kind === 'chandler' && f.state === 'stun' ? 1.4 : 1) * dt, null, 0);
     }
   }
 
   /** A sound brings the dead that can walk here. */
-  private noise(x: number, z: number, far: number): void {
-    for (const f of this.s.foes) if (f.state === 'idle' && Math.hypot(f.x - x, f.z - z) < far && this.way[cellOf(f.z) * this.area.w + cellOf(f.x)] * CELL < far * 1.4) this.wake(f);
+  noise(x: number, z: number, far: number): void {
+    if (this.pact && !this.pact.lead) { this.pact.act([0, x, z, far]); return; }
+    const steps = (f: Foe): number => { const at = cellOf(f.z) * this.area.w + cellOf(f.x); return Math.min(this.ways[0].map[at], this.ways[1].map[at]); };
+    for (const f of this.s.foes) if (f.state === 'idle' && Math.hypot(f.x - x, f.z - z) < far && steps(f) * CELL < far * 1.4) this.wake(f);
   }
   private wake(f: Foe): void { f.state = 'chase'; f.t = 0; this.events.push({ t: 'wake', foe: f.id }); }
 
-  private harm(f: Foe, damage: number, at: { damage: number; head: boolean; wax: boolean; x: number; y: number; z: number } | null, push: number): void {
+  /** `by` is who did it; `hard` hits can stagger. */
+  harm(f: Foe, damage: number, at: { damage: number; head: boolean; wax: boolean; x: number; y: number; z: number } | null, push: number, by: { x: number; z: number } = this.s.player, hard = !!at): void {
     if (!alive(f)) return;
+    const mine = by === this.s.player, follows = !!this.pact && !this.pact.lead;
+    if (follows) this.pact!.act([1, f.id, damage, hard ? 1 : 0, push, by.x, by.z]);
     f.hp -= damage;
     if (at) this.events.push({ t: 'hit', foe: f.id, x: at.x, y: at.y, z: at.z, head: at.head, wax: at.wax, damage: damage });
-    if (f.state === 'idle') this.wake(f);
+    else if (!mine && hard) this.events.push({ t: 'sore', foe: f.id });
+    if (f.state === 'idle' && !follows) this.wake(f);
     if (f.hp > 0) {
-      const k = FOES[f.kind], d = Math.hypot(f.x - this.s.player.x, f.z - this.s.player.z) || 1;
-      if (push && f.kind !== 'chandler') { f.vx += ((f.x - this.s.player.x) / d) * push; f.vz += ((f.z - this.s.player.z) / d) * push; }
-      if (at && f.kind !== 'chandler' && f.state !== 'rise' && damage > k.hp * 0.3) { f.state = 'stun'; f.t = 0.35; }
+      if (follows) return;
+      const k = FOES[f.kind], d = Math.hypot(f.x - by.x, f.z - by.z) || 1;
+      if (push && f.kind !== 'chandler') { f.vx += ((f.x - by.x) / d) * push; f.vz += ((f.z - by.z) / d) * push; }
+      if (hard && f.kind !== 'chandler' && f.state !== 'rise' && damage > k.hp * 0.3) { f.state = 'stun'; f.t = 0.35; }
       return;
     }
-    f.state = 'dead'; f.t = 0; this.s.kills++;
+    if (mine) this.s.kills++;
+    this.die(f);
+  }
+  /** One of the dead sinks down. */
+  die(f: Foe): void {
+    f.state = 'dead'; f.t = 0;
     this.events.push({ t: 'dead', foe: f.id });
     if (f.kind === 'wick') this.burst(f.x, f.z);
-    if (f.kind === 'chandler') { for (const o of this.s.foes) if (o !== f && alive(o)) this.harm(o, 9999, null, 0); this.flag('chandler', -1); this.tell({ goal: 'great', say: 'fallen' }); }
+    if (f.kind !== 'chandler' || (this.pact && !this.pact.lead)) return;
+    for (const o of this.s.foes) if (o !== f && alive(o)) this.harm(o, 9999, null, 0);
+    if (this.pact) this.ask({ k: 'flag', w: 'chandler' }); else { this.flag('chandler', -1); this.tell({ goal: 'great', say: 'fallen' }); }
   }
   /** A burning head, or a barrel full of tallow, which is weaker. */
-  private burst(x: number, z: number, keg = false): void {
+  burst(x: number, z: number, keg = false): void {
     this.events.push({ t: 'burst', x: x, z: z });
     const { player: p } = this.s, d = Math.hypot(p.x - x, p.z - z), far = keg ? 2.8 : BURST;
     if (d < far && this.sees(x, z, p.x, p.z)) this.wound((keg ? 20 : FOES.wick.hurt) * (1.1 - d / far), x, z);
+    // The rest of it is up to the lead.
+    if (this.pact && !this.pact.lead) return;
     for (const f of this.s.foes) {
       const k = Math.hypot(f.x - x, f.z - z);
       if (!alive(f) || k >= far || !this.sees(x, z, f.x, f.z)) continue;
-      if (f.wax > 0) { f.wax -= keg ? 60 : 90; if (f.wax <= 0) this.crack(f); } else this.harm(f, (keg ? 75 : 95) * (1.1 - k / far), null, 3);
+      if (f.wax > 0) this.melt(f, keg ? 60 : 90); else this.harm(f, (keg ? 75 : 95) * (1.1 - k / far), null, 3);
     }
     // What stands near goes too, one after the other.
     this.area.props.forEach((o, i) => {
@@ -561,18 +665,20 @@ export class World {
       this.burst(mid(p.x), mid(p.z), true);
     }
   }
-  private wound(amount: number, x: number, z: number): void {
+  wound(amount: number, x: number, z: number): void {
     const { player: p } = this.s;
-    if (this.s.over) return;
+    if (this.s.over || !this.isUp(p)) return;
     amount *= LEVELS[this.s.level].harm;
     p.hp -= amount;
     this.events.push({ t: 'hurt', amount: amount, x: x, z: z });
-    if (p.hp <= 0) { p.hp = 0; this.s.over = 'dead'; }
+    if (p.hp > 0) return;
+    p.hp = 0; p.reload = 0;
+    if (this.pact) this.events.push({ t: 'down' }); else this.s.over = 'dead';
   }
 
   // ── the dead ──
-  private walk(f: Foe, speed: number, dt: number): void {
-    const to = this.toward(f.x, f.z, Math.min(0.6, FOES[f.kind].radius));
+  private walk(f: Foe, p: Player, speed: number, dt: number): void {
+    const to = this.toward(f.x, f.z, Math.min(0.6, FOES[f.kind].radius), p);
     if (!to) return;
     const dx = to[0] - f.x, dz = to[1] - f.z, d = Math.hypot(dx, dz) || 1;
     f.yaw = turnTo(f.yaw, Math.atan2(dx, dz) / RAD, 260 * dt);
@@ -581,7 +687,7 @@ export class World {
   }
 
   private foe(f: Foe, dt: number): void {
-    const { player: p } = this.s, k = FOES[f.kind], dx = p.x - f.x, dz = p.z - f.z, d = Math.hypot(dx, dz);
+    const k = FOES[f.kind];
     f.t -= dt;
     if (f.vx || f.vz) {
       this.slide(f, f.vx * dt, f.vz * dt, Math.min(0.8, k.radius));
@@ -590,30 +696,40 @@ export class World {
     }
     if (f.state === 'rise') { if (f.t <= 0) f.state = 'chase'; return; }
     if (f.state === 'idle') {
-      const off = Math.abs(((Math.atan2(dx, dz) / RAD - f.yaw + 540) % 360 + 360) % 360 - 180);
-      if (d < (off < 80 ? 15 : 5) && this.sees(f.x, f.z, p.x, p.z)) this.wake(f);
+      for (const q of [this.s.player, this.mate]) {
+        if (!this.isUp(q)) continue;
+        const dx = q.x - f.x, dz = q.z - f.z, off = Math.abs(((Math.atan2(dx, dz) / RAD - f.yaw + 540) % 360 + 360) % 360 - 180);
+        if (Math.hypot(dx, dz) < (off < 80 ? 15 : 5) && this.sees(f.x, f.z, q.x, q.z)) { this.wake(f); break; }
+      }
       return;
     }
     if (f.state === 'stun') { if (f.t <= 0) f.state = 'chase'; return; }
-    if (f.kind === 'chandler') { this.boss(f, dt, d); return; }
+    // Nobody stands any more: they wait.
+    const p = this.prey(f);
+    if (!p) { f.state = 'rest'; f.t = 0.5; return; }
+    const dx = p.x - f.x, dz = p.z - f.z, d = Math.hypot(dx, dz);
+    if (f.kind === 'chandler') { this.boss(f, p, dt, d); return; }
     if (f.state === 'wind') {
       f.yaw = turnTo(f.yaw, Math.atan2(dx, dz) / RAD, 120 * dt);
       if (f.t > 0) return;
       if (f.kind === 'wick') { this.harm(f, 9999, null, 0); return; }
       this.events.push({ t: 'swing', foe: f.id });
-      if (d < k.reach + RADIUS + 0.25 && this.sees(f.x, f.z, p.x, p.z)) this.wound(k.hurt, f.x, f.z);
+      if (d < k.reach + RADIUS + 0.25 && this.sees(f.x, f.z, p.x, p.z)) this.blow(p, k.hurt, f);
       f.state = 'rest'; f.t = k.rest;
       return;
     }
     if (f.state === 'rest') { if (f.t <= 0) f.state = 'chase'; else if (f.kind === 'drip' && d < 4) this.slide(f, (-dx / d) * 2 * dt, (-dz / d) * 2 * dt, k.radius); return; }
     if (d < k.reach + 0.2 && this.sees(f.x, f.z, p.x, p.z)) { f.state = 'wind'; f.t = k.wind; return; }
-    this.walk(f, k.speed * (f.kind === 'wick' && d < 7 ? 1.5 : 1), dt);
+    this.walk(f, p, k.speed * (f.kind === 'wick' && d < 7 ? 1.5 : 1), dt);
   }
 
+  /** A blow that lands. Whether the friend was hit is up to his machine. */
+  private blow(p: Player, hurt: number, f: Foe): void { if (p === this.s.player) this.wound(hurt, f.x, f.z); }
+
   /** The Chandler: throws hot wax from afar, charges, and calls the dead when his shell grows back. */
-  private boss(f: Foe, dt: number, d: number): void {
-    const { player: p } = this.s, k = FOES.chandler, dx = p.x - f.x, dz = p.z - f.z;
-    const full = k.hp * LEVELS[this.s.level].foe;
+  private boss(f: Foe, p: Player, dt: number, d: number): void {
+    const k = FOES.chandler, dx = p.x - f.x, dz = p.z - f.z;
+    const full = k.hp * LEVELS[this.s.level].foe * this.big;
     if (f.phase < 2 && f.hp < full * (f.phase ? 0.33 : 0.67)) {
       f.phase++;
       f.wax = k.wax * LEVELS[this.s.level].foe * 0.8;
@@ -627,7 +743,7 @@ export class World {
       face(70);
       if (f.t > 0) return;
       this.events.push({ t: 'swing', foe: f.id });
-      if (d < k.reach + RADIUS + 0.4) this.wound(k.hurt, f.x, f.z);
+      if (d < k.reach + RADIUS + 0.4) this.blow(p, k.hurt, f);
       f.state = 'rest'; f.t = k.rest;
     } else if (f.state === 'throw') {
       face(140);
@@ -635,7 +751,7 @@ export class World {
       const n = 1 + f.phase;
       for (let i = 0; i < n; i++) {
         const a = (i - (n - 1) / 2) * 2.4, tx = p.x + (dz / d) * a, tz = p.z - (dx / d) * a, time = clamp(d / 11, 0.7, 1.4);
-        this.s.balls.push({ x: f.x, y: 3, z: f.z, vx: (tx - f.x) / time, vy: (-3 + 0.5 * 14 * time * time) / time, vz: (tz - f.z) / time, to: [tx, tz], t: time });
+        this.s.balls.push({ x: f.x, y: 3, z: f.z, vx: (tx - f.x) / time, vy: (-3 + 0.5 * 14 * time * time) / time, vz: (tz - f.z) / time, to: [tx, tz], t: time, ...(this.pact ? { id: Math.round(this.s.time * 100) * 10 + i } : {}) });
       }
       this.events.push({ t: 'throw', x: f.x, z: f.z });
       f.state = 'rest'; f.t = 1.3 - f.phase * 0.25;
@@ -644,7 +760,7 @@ export class World {
       const a = f.yaw * RAD, ox = f.x, oz = f.z, speed = 9.5;
       this.slide(f, Math.sin(a) * speed * dt, Math.cos(a) * speed * dt, 0.8);
       f.walked += speed * dt;
-      if (d < 1.9) { this.wound(k.hurt * 1.2, f.x, f.z); f.state = 'rest'; f.t = 1.4; }
+      if (d < 1.9) { this.blow(p, k.hurt * 1.2, f); f.state = 'rest'; f.t = 1.4; }
       // Running into a wall leaves him dazed for a while.
       else if (Math.hypot(f.x - ox, f.z - oz) < speed * dt * 0.4) { f.state = 'stun'; f.t = 2.6; this.events.push({ t: 'burst', x: f.x + Math.sin(a), z: f.z + Math.cos(a) }); }
       else if (f.t <= 0) { f.state = 'rest'; f.t = 0.8; }
@@ -656,7 +772,7 @@ export class World {
         if (d > 5 && this.random() < 0.4) { f.state = 'charge'; f.t = 2.5; } else { f.state = 'throw'; f.t = 0.7; }
         return;
       }
-      this.walk(f, k.speed + f.phase * 0.35, dt);
+      this.walk(f, p, k.speed + f.phase * 0.35, dt);
     }
   }
 
@@ -679,23 +795,31 @@ export class World {
     s.time += dt;
     p.yaw = (p.yaw + w.yaw + 360) % 360;
     p.pitch = clamp(p.pitch + w.pitch, -80, 80);
-    const len = Math.hypot(w.x, w.z), sin = Math.sin(p.yaw * RAD), cos = Math.cos(p.yaw * RAD);
+    const up = this.isUp(p), lead = !this.pact || this.pact.lead;
+    const len = up ? Math.hypot(w.x, w.z) : 0, sin = Math.sin(p.yaw * RAD), cos = Math.cos(p.yaw * RAD);
     if (len > 0.01) {
       const v = ((w.run && w.z > 0.3 ? 5.8 : 4.1) * Math.min(1, len) * dt) / len;
       this.slide(p, (w.x * cos + w.z * sin) * v, (w.z * cos - w.x * sin) * v, RADIUS);
     }
-    this.findWay();
+    if (lead) this.findWay();
     s.opened.forEach((d) => { s.swing[d] = Math.min(1, s.swing[d] + dt * 1.6); });
-    if (w.use) this.use();
-    this.pick();
-    this.shoot(dt, w);
-    this.fuse(dt);
-    for (const f of s.foes) if (f.state !== 'puddle' && f.state !== 'dead') this.foe(f, dt);
-    this.apart();
+    if (up) {
+      if (w.use) this.use();
+      this.pick();
+      this.shoot(dt, w);
+    }
+    if (lead) {
+      this.fuse(dt);
+      for (const f of s.foes) if (f.state !== 'puddle' && f.state !== 'dead') this.foe(f, dt);
+      this.apart();
+    }
     this.balls(dt);
+    if (!up) { this.leaving = false; return; }
     const cx = cellOf(p.x), cz = cellOf(p.z);
+    this.leaving = false;
     this.area.zones.forEach((z, i) => {
       if (s.zones.includes(i) || cx < z.x || cz < z.z || cx >= z.x + z.w || cz >= z.z + z.h || (z.need && !s.flags.includes(z.need))) return;
+      if (this.pact) { if (z.exit) this.leaving = true; else this.ask({ k: 'zone', i: i }); return; }
       s.zones.push(i);
       this.tell(z);
       if (z.exit && !s.over) s.over = 'exit';
@@ -704,7 +828,7 @@ export class World {
 
   /** Nobody stands inside another. */
   private apart(): void {
-    const list = this.s.foes.filter((f) => alive(f)), { player: p } = this.s;
+    const list = this.s.foes.filter((f) => alive(f)), crew = [this.s.player, this.mate].filter((p) => this.isUp(p));
     list.forEach((a, i) => {
       for (let j = i + 1; j < list.length; j++) {
         const b = list[j], dx = b.x - a.x, dz = b.z - a.z, d = Math.hypot(dx, dz), need = (FOES[a.kind].radius + FOES[b.kind].radius) * 1.15;
@@ -712,8 +836,10 @@ export class World {
         const k = (need - d) / d / 2;
         this.slide(a, -dx * k, -dz * k, 0.3); this.slide(b, dx * k, dz * k, 0.3);
       }
-      const dx = a.x - p.x, dz = a.z - p.z, d = Math.hypot(dx, dz), need = FOES[a.kind].radius + RADIUS;
-      if (d < need && d > 1e-4) this.slide(a, (dx / d) * (need - d), (dz / d) * (need - d), 0.3);
+      for (const p of crew) {
+        const dx = a.x - p.x, dz = a.z - p.z, d = Math.hypot(dx, dz), need = FOES[a.kind].radius + RADIUS;
+        if (d < need && d > 1e-4) this.slide(a, (dx / d) * (need - d), (dz / d) * (need - d), 0.3);
+      }
     });
   }
 }
