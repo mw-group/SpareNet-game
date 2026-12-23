@@ -95,7 +95,7 @@ export const CHAPTER1: Chapter = {
           ] },
         ] },
         { id: 'tove2', x: 1010, z: 0.25, pic: 'n-tove', tall: 250, left: true, when: 'leave', verb: 'talk', do: [
-          ['tove', 'Master Ansel, in Threeford. And wear your scarf. Everywhere but here, it\'s winter.', '三瀬のアンセル師匠だよ。それと、えり巻きをしておいき。冬じゃないのは、ここだけなんだから。', '三渡口的安塞尔师父。围巾围上，除了我们这儿，到处都是冬天。'],
+          ['tove', 'Master Ansel, in Threeford. And wear your scarf. Everywhere but here, it\'s winter.', '三瀬のアンセル師匠だよ。それと、えりまきをしておいき。冬じゃないのは、ここだけなんだから。', '三渡口的安塞尔师父。围巾围上，除了我们这儿，到处都是冬天。'],
         ] },
         { id: 'shelf', x: 640, z: 0, verb: 'look', do: [
           { when: 'evening', then: [['iori', 'All of them pulling north. As if somebody had called their names.', 'みんな北へ引っぱられてる。名前を呼ばれたみたいに。', '全都往北边拽，像有人在那边喊它们的名字。']], else: [
@@ -228,7 +228,7 @@ export const CHAPTER1: Chapter = {
     slope: {
       name: ['The Cedar Slope', '杉の坂', '杉树坡'], pic: 'bg-slope', width: 2160, floor: [-160, -315], music: 'road', air: 'mist',
       first: [{ id: 'slope', do: [
-        ['iori', 'So this is as far as I\'ve ever been. That stone there. Mother said, "Up to the stone, no further."', 'わたしが来たことがあるのは、ここまで。あの石のところ。母さんが「石のとこまでね」って。', '我最远只到过这里，那块石头边上。母亲说过，“到石头为止，别再往前。”'],
+        ['iori', 'So this is as far as I\'ve ever been. That stone there. Mother said, "Up to the stone, no further."', 'わたしが来たことがあるのは、ここまで。あの石のところ。お母さんが「石のとこまでね」って。', '我最远只到过这里，那块石头边上。妈妈说过，“到石头为止，别再往前。”'],
         ['iori', '…I was seven. I think I may pass the stone now.', '……七つのときの話だけど。もう、越えてもいいよね。', '……那时候我七岁。现在应该可以过去了吧。'],
       ] }],
       things: [

@@ -22,7 +22,7 @@ export const CHAPTER_NAMES: Line[] = [
   ['The Letter That Could Not Be Sent', '届けられない手紙', '寄不出的信'],
   ['Sevenlocks', '七つ堰の都', '七闸城'],
   ['Tied Again', '結びなおす', '重新打结'],
-  ['Mount Hush', '默山', '默山'],
+  ['Mount Hush', 'しずまり山', '默山'],
   ['The First Snow', '初雪', '第一场雪'],
 ];
 
@@ -84,7 +84,7 @@ export const VOWS_TEXT: Record<string, [name: Line, note: Line]> = {
   whole: [['"Nobody gets hurt."', '「だれも傷つけさせない」', '“谁也不会受伤。”'], ['Kept if no companion loses life this round.', 'このラウンド、だれの体力も減らなければ守れる。', '这回合没有同伴掉体力就算做到。']],
   mine: [['"I\'ll set this one free."', '「この子は、わたしがほどく」', '“这一个，我来解开。”'], ['Kept if the foe you choose falls this round.', 'えらんだ敵をこのラウンド中に倒せば守れる。', '选中的敌人在这回合倒下就算做到。']],
   tome: [['"All of it, to me."', '「ぜんぶ、おれに来い」', '“都冲我来。”'], ['Every single blow goes to Doran. Kept if he still stands.', 'ひとり狙いの攻撃はすべてドランへ。立っていれば守れる。', '所有单打都落在多朗身上，他没倒下就算做到。']],
-  stand: [['"I won\'t let go."', '「放さない」', '“我不会放手。”'], ['Doran takes every blow, even those meant for all. Kept if he still stands.', '全体攻撃も、すべてドランが受ける。立っていれば守れる。', '连打所有人的也由多朗一个人扛，他没倒下就算做到。']],
+  stand: [['"I won\'t let go."', '「放さない」', '“我不会放手。”'], ['Doran takes every blow, even those meant for all. Kept if he still stands.', '全体攻撃も、すべてドランが受ける。立っていれば守れる。', '打所有人的攻击也由多朗一个人扛，他没倒下就算做到。']],
   bluff: [['"Behind you!"', '「うしろ、うしろ！」', '“你背后！”'], ['A lie. The foe you choose hits thin air. No knots, no harm. Again after 3 rounds.', 'うそ。えらんだ敵の攻撃は空を切る。得も損もない。3ラウンドごと。', '骗人的。选中的敌人会扑空，不得结也不受罚，隔 3 回合才能再骗。']],
   back: [['"I\'ll come back."', '「もどってくる」', '“我会回来。”'], ['Piri is gone this round and returns with a blow of 2.5 times. Kept if nobody has fallen.', 'このラウンド消えて、次に2.5倍の一撃でもどる。だれも倒れていなければ守れる。', '琵莉这回合离开，下回合带着 2.5 倍的一击回来。没人倒下就算做到。']],
   arrive: [['"It will arrive."', '「かならず届きます」', '“一定送到。”'], ['Kept if Pell is not hurt this round. Then everyone is healed as the next one begins.', 'ペルが傷つかなければ守れる。次のはじめに全員回復。', '佩尔这回合没受伤就算做到，下回合开始时所有人恢复。']],

@@ -84,7 +84,7 @@ export const CHAPTER3: Chapter = {
       things: [
         { id: 'pell', x: 760, z: 0.35, pic: 'h-pell', left: true, verb: 'talk', when: '!pell', do: [
           { when: 'swarm', then: [], else: [
-            ['iori', 'You can talk. The others only ever say their promise.', 'あなたは、話せるんですね。ほかのみんなは、自分の約束しか言わないのに。', '你会说话。别的散物只会重复自己的承诺。'],
+            ['iori', 'You can talk. The others only ever say their promise.', 'あなたは、話せるんですね。ほかのみんなは、自分の約束しか言わないのに。', '你会说话。别的那些，都只会重复自己的承诺。'],
             ['pell', 'One reads a great deal in this work. Only the envelopes, of course.', 'この仕事は、字を読むことが多うございますから。もちろん、封筒だけでございますが。', '干这一行，字看得多了。当然，只看信封。'],
             ['pell', 'My postman hung me on that hook, forty years ago, and said, "I\'ll be back for the last round." So I thought I had better start without him.', 'わたくしを着ておりました者が、四十年まえ、あの釘に掛けて申しました。「最後の配達には戻るよ」と。それで、先に始めておこうと思いまして。', '四十年前，穿我的那位邮差把我挂在那个钩子上，说：“最后一趟我会回来的。”我就想，不如我先送起来吧。'],
             ['pell', 'All of these are delivered, or returned, or wept over. There is only… Oh, no. Not now. Pardon me, they\'re restless again.', 'ここにあるものは、すべて配りおえたか、返したか、泣いていただいたものでございます。残っておりますのは……ああ、いけません。また、さわぎだしました。', '这里的信，要么送到了，要么退回了，要么已经有人为它哭过了。只剩下……哎呀，不好，它们又闹起来了。'],
@@ -215,7 +215,7 @@ export const CHAPTER3: Chapter = {
           ] },
           { dark: 1 }, { wait: 0.6 }, { light: 1.2 }, { music: 'road' },
           ['iori', 'Morning. …Oh. Look.', '朝だ。……ねえ、見て。', '天亮了。……啊，你们看。'],
-          ['', 'Below the Flat lies a city, built round seven locks. Behind it stands Mount Hush. Above the mountain hangs a cloud which does not move.', '長原の下に、七つの堰をめぐる都があった。そのうしろに、默山。山の上に、動かない雲がかかっている。', '长原下面是一座城，绕着七道水闸建成。城后面就是默山，山顶上压着一团不动的云。'],
+          ['', 'Below the Flat lies a city, built round seven locks. Behind it stands Mount Hush. Above the mountain hangs a cloud which does not move.', '長原の下に、七つの堰をめぐる都があった。そのうしろに、しずまり山。山の上に、動かない雲がかかっている。', '长原下面是一座城，绕着七道水闸建成。城后面就是默山，山顶上压着一团不动的云。'],
           ['doran', 'That isn\'t a cloud. That\'s snow. All of it at once.', 'あれは雲じゃない。雪だ。ぜんぶ、いっぺんの。', '那不是云，是雪。全部堆在一起的雪。'],
           { thread: true },
           ['iori', 'It pulls so hard now that it hurts.', 'ひっぱる力が、痛いくらい強くなってる。', '它现在拽得我手腕都疼了。'],

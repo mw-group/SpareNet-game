@@ -339,7 +339,7 @@ export const CHAPTER2: Chapter = {
             { give: 'glove' },
           ], else: [['', 'The blades fall open and stay so. It\'s suddenly very quiet.', '刃がだらりと開き、そのまま動かなくなった。急に、しんとした。', '刀刃松开，不再动了。屋里一下子非常安静。']] },
           { music: 'uneasy' },
-          ['iori', 'Autumn, ten years ago… Here. "Saya, of Hearthlee. To Mount Hush. In place of a child."', '十年まえの、秋……あった。「ヒダマリ村のサヤ。默山へ。ひとりの子どもの、かわりに」', '十年前，秋天……有了。“向阳坪，纱夜。往默山。替一个孩子。”'],
+          ['iori', 'Autumn, ten years ago… Here. "Saya, of Hearthlee. To Mount Hush. In place of a child."', '十年まえの、秋……あった。「ヒダマリ村のサヤ。しずまり山へ。ひとりの子どもの、かわりに」', '十年前，秋天……有了。“向阳坪，纱夜。往默山。替一个孩子。”'],
           ['iori', 'In place of a child. Which child?', 'かわりに……。だれの、かわりに？', '替一个孩子。替哪个孩子？'],
           { sound: 'door' },
           ['corvin', 'That is a question I can answer. Please don\'t run. The third board creaks.', 'その問いには、わたしが答えられます。どうか、逃げないで。三枚めの板は、きしみますよ。', '这个问题我可以回答。请不要跑，第三块地板会响。'],
