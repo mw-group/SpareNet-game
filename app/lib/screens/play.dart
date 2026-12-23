@@ -1,5 +1,5 @@
 // The game itself. Games are web pages, so this screen is a web view and nothing else: it takes the
-// whole glass, turns the phone the way the game was made for, and gives everything back on leaving.
+// whole screen but for the camera cut-out, the round corners and the home bar, turns the phone the way the game was made for, and gives everything back on leaving.
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -84,7 +84,8 @@ class _PlayScreenState extends State<PlayScreen> {
     return Scaffold(
       backgroundColor: Colors.black,
       body: Stack(children: [
-        Positioned.fill(child: WebViewWidget(controller: _web)),
+        // The game keeps clear of the top and the bottom here; the sides are kept clear for every screen in main.dart.
+        Positioned.fill(child: SafeArea(child: WebViewWidget(controller: _web))),
         if (!_ready) const Positioned.fill(child: ColoredBox(color: Colors.black, child: Center(child: SizedBox(width: 26, height: 26, child: CircularProgressIndicator(strokeWidth: 2.5))))),
         if (_failure != null)
           Positioned.fill(

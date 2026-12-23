@@ -34,7 +34,15 @@ class NendoryApp extends StatelessWidget {
   Widget build(BuildContext context) => Scope(
         state: state,
         api: api,
-        child: MaterialApp(title: Config.name, debugShowCheckedModeBanner: false, theme: appTheme(), home: const Tabs()),
+        child: MaterialApp(
+          title: Config.name,
+          debugShowCheckedModeBanner: false,
+          theme: appTheme(),
+          // A phone held sideways has its camera cut-out and round corners at the left and right: every screen
+          // keeps clear of them here, once. Top and bottom are left to each screen's own bars.
+          builder: (context, child) => ColoredBox(color: Colors.black, child: SafeArea(top: false, bottom: false, child: child!)),
+          home: const Tabs(),
+        ),
       );
 }
 
