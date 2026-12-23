@@ -187,7 +187,7 @@ export class Play {
   private point(i: number): void { this.view.ring(i >= 0 ? [{ i, color: CURSOR }] : []); }
 
   // ───────── Panels ─────────
-  private show(p: Panel | null): void { this.over?.close(); this.over = p; this.grip = null; this.pinch = null; this.view.press([]); }
+  private show(p: Panel | null): void { this.over?.close(); this.over = p; if (!p) this.ctx.platform.mayLeave(false); this.grip = null; this.pinch = null; this.view.press([]); }
   private pause(): void {
     const { ctx, words: w } = this;
     if (this.field.result) { this.card(); return; }
@@ -204,7 +204,7 @@ export class Play {
     p.button(0, -92, 324, 56, 'side', go(() => { this.keep(); ctx.goto('title'); }), w.home, 21);
     p.text(0, -160, this.field.dealt ? w.leave : this.words.tipFirst, 16, PAL.dim, 'center', 360);
     p.back = go(on);
-    this.show(p);
+    this.show(p); ctx.platform.mayLeave(true);
   }
   /** New settings that change the board or its place take a new start; true if so. */
   private changed(): boolean {
