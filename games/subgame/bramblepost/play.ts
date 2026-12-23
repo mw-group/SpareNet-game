@@ -202,7 +202,7 @@ export function playScene(): SceneDef {
       await ctx.time.wait(0.05);
       const deeds: Deeds = old ? { ...fresh(), ...old } : fresh();
       // The files of the other lands go, those of this one come.
-      ctx.release(Object.entries(LANDS).filter(([id]) => +id !== deeds.land).flatMap(([, l]) => l).filter((k) => MODELS[k] || /^sheet/.test(k))); await ctx.load(needs(deeds.land));
+      ctx.release(Object.entries(LANDS).filter(([id]) => +id !== deeds.land).flatMap(([, l]) => l).filter((k) => MODELS[k] || /^sheet|^g-/.test(k))); await ctx.load(needs(deeds.land));
       const p = new Play(ctx, deeds), h = p.world.hero; let n = 0;
       while (p.scene.work(h.x, h.z, 105)) if (++n % 3 === 0) await ctx.time.wait(0.001);
       p.start(); play = p; lid.lift();

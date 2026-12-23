@@ -3,6 +3,7 @@
   "quality": 82,
   "sets": [
     {"from": "art-tool/models/courier/out", "own": 1024, "files": {"hero": "courier"}},
+    {"from": "art-tool/models/pim/out", "own": 512, "files": {"pim": "pim"}},
     {"from": "art-tool/models/village-house/out", "sheet": 1024, "far": 256, "lands": [1], "files": {"house-a": "village-house", "far-house-a": "village-house-far"}},
     {"from": "art-tool/models/l1-houses/out", "sheet": 1024, "lands": [1], "files": {"house-b": "house-b", "far-house-b": "house-b-far", "house-c": "house-c", "far-house-c": "house-c-far", "station": "station", "far-station": "station-far", "hut": "hut", "far-hut": "hut-far", "stall": "stall"}}
   ]

@@ -15,7 +15,7 @@ import { briarOf, type World } from "./world";
 const DEG = 180 / Math.PI;
 const CELL = 50, CELLS = (2 * EDGE) / CELL, TURF = 16;
 /** Nearer than this the full scenery is shown, beyond it only what is large. */
-const NEAR = 60, FAR_SHAPE: Record<string, string> = { oak: "far-oak", pine: "far-pine", birch: "far-birch", snag: "far-snag", "house-a": "far-house-a", "house-b": "far-house-b", "house-c": "far-house-c", station: "far-station", hut: "far-hut", "m2-slab-c": "m2-far-slab" };
+const NEAR = 50, FAR_SHAPE: Record<string, string> = { oak: "far-oak", pine: "far-pine", birch: "far-birch", snag: "far-snag", "house-a": "far-house-a", "house-b": "far-house-b", "house-c": "far-house-c", station: "far-station", hut: "far-hut", "m2-slab-c": "m2-far-slab" };
 const FAR_TOO = /^(rock-c|old|house|station|mill|tower|light|hall|wall-long|wall-end|hut|bridge|pier|menhir|briar|m2-slab-a|m2-pump|m2-mouth|m2-wall-(long|end)|m2-crane|m2-gatepost|m2-heap)/;
 /** What stands far away in the place of a model: a file of its own, or the model itself if it is large. */
 const farOf = (m: string, more?: RegExp): string => { const q = m.replace(/^(m\d-)/, "$1far-"); return FAR_SHAPE[m] ?? (q !== m && MODELS[q] ? q : FAR_TOO.test(m) || more?.test(m) ? m : ""); };
@@ -93,7 +93,7 @@ export class Scene {
     this.world = world;
     const land = world.deeds.land, tag = land === 1 ? "" : land, L = light(world.clock, 0, region().cast), g = (this.stage = stage3d(ctx, { ...L, light: { dir: [0.62, -0.46, 0.6], sun: 0.56, ambient: 0.7 } }));
     for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) {
-      const x = -150 + i * 100, z = -150 + j * 100, put = (l: string): Thing => { const n = `land${tag}-${i}${j}${l}`; g.model("ground-" + n, [{ kind: "glb", name: n, bright: true }], { image: "grain", tile: 7 }); return g.add("ground-" + n, { x, z }); };
+      const x = -150 + i * 100, z = -150 + j * 100, put = (l: string): Thing => { const n = `land${tag}-${i}${j}${l}`; g.model("ground-" + n, [{ kind: "glb", name: n, bright: true }], { ground: { images: [land === 4 ? "g-snow" : "g-grass", "g-earth", "g-rock", "g-sand"], tile: [land === 4 ? 6.25 : 2.5, 5, 50 / 3, 5] } }); return g.add("ground-" + n, { x, z }); };
       this.ground.push({ by: [put("a"), put("m"), put("b")], x, z, now: 2 });
     }
     g.model("sea", [{ kind: "box", size: [1800, 0.04, 1800], color: region().sea ?? "#5fb0c0a8", bright: true }], { paint: "clear", image: "waves", tile: 16, cut: 75 });
@@ -232,7 +232,7 @@ export class Scene {
     const h = this.world.hero, turn = this.turn++ % 3;
     if (turn === 0) {
       // The ground lies in three nets: fine below the feet, half as fine across the valley, coarse beyond.
-      for (const b of this.ground) { const d = Math.max(Math.abs(b.x - h.x), Math.abs(b.z - h.z)) - 50, on = this.seen(b.x, b.z, 74); b.now = d < (b.now === 0 ? 28 : 20) ? 0 : d < (b.now <= 1 ? 135 : 125) ? 1 : 2; b.by.forEach((it, i) => show(it, on && i === b.now)); }
+      for (const b of this.ground) { const d = Math.max(Math.abs(b.x - h.x), Math.abs(b.z - h.z)) - 50, on = this.seen(b.x, b.z, 74); b.now = d < (b.now === 0 ? 16 : 10) ? 0 : d < (b.now <= 1 ? 135 : 125) ? 1 : 2; b.by.forEach((it, i) => show(it, on && i === b.now)); }
     } else if (turn === 1) {
       // Four far cells that are all far away are drawn as one block.
       for (const b of this.blocks) {

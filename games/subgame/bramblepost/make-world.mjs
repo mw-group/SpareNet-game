@@ -42,10 +42,14 @@ for (const p of [...trees, ...houses]) {
     dark[k] = Math.max(dark[k], 1 - (1 - dark[k]) * (1 - by * (dark[k] > 0.3 ? 0.45 : 1)));
   }
 }
-const colors = new Float32Array(N * N * 3), kinds = [];
+// Which of the four pictures of the ground lies on a corner: [earth, rock, sand], the rest is grass.
+const LAID = { path: [1, 0, 0], field: [1, 0, 0], peat: [1, 0, 0], thorn: [0.8, 0.2, 0], wood: [0.35, 0, 0], rock: [0, 1, 0], slate: [0, 1, 0], stone: [0, 1, 0], sand: [0, 0, 1], wet: [0, 0, 1] };
+const colors = new Float32Array(N * N * 3), shares = new Float32Array(N * N * 3), kinds = [];
 for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
   const x = i * CELL - EDGE, z = j * CELL - EDGE, y = g.corner(i, j), kind = kindAt(g, x, z), a = noise(x, z, 19, 50), b = noise(x, z, 6, 51);
   kinds.push(kind);
+  const laid = [...(LAID[kind] ?? [0, 0, 0])]; if (y < 0.5) { const k = soft(0.5, -0.4, y); laid[0] *= 1 - k; laid[1] *= 1 - k * 0.5; laid[2] = Math.max(laid[2], k * (1 - laid[1])); }
+  shares.set(laid, (j * N + i) * 3);
   let c = kind === 'grass' ? mix(C.grass, C.grass2, a) : kind === 'dry' ? mix(C.dry, C.dry2, a) : kind === 'wood' ? mix(C.wood, C.wood2, a) : kind === 'rock' ? mix(C.rock, C.rock2, b) : kind === 'heath' ? mix(C.heath, C.heath2, a) : kind === 'slate' ? mix(C.slate, C.rock2, a * 0.6) : kind === 'snow' ? mix(C.snow, C.snow2, a * 0.8) : kind === 'ice' ? mix(C.ice, C.ice2, b) : C[kind];
   // Soft borders between meadow and dry grass, and between meadow and wood.
   if (kind === 'heath') { c = mix(c, C.grass, soft(0.75, 0.5, lush(x, z)) * 0.8); c = mix(c, C.deep2, soft(0.55, 0.75, noise(x, z, 58, 70)) * 0.45); }
@@ -78,17 +82,16 @@ for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
 }
 
 /** Writes one mesh as a .glb of the smallest kind the engine reads. */
-function glb(name, pos, col, idx) {
-  const P = new Float32Array(pos), B = new Uint8Array(col.length), I = new Uint16Array(idx), lin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
-  col.forEach((v, i) => { B[i] = Math.round((i % 4 === 3 ? 1 : lin(Math.min(1, Math.max(0, v)))) * 255); });
-  // All corners look up, so that a picture laid over the ground lies flat everywhere.
-  const Q = new Int8Array((pos.length / 3) * 4); for (let i = 0; i < Q.length; i += 4) Q[i + 1] = 127;
+function glb(name, pos, nor, col, uv, idx) {
+  const P = new Float32Array(pos), B = new Uint8Array(col.length), I = new Uint16Array(idx), T = Uint8Array.from({ length: (uv.length / 2) * 4 }, (_, i) => (i % 4 < 2 ? Math.round(uv[(i >> 2) * 2 + (i % 4)] * 255) : 0)), lin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+  col.forEach((v, i) => { B[i] = Math.round((i % 4 === 3 ? v : lin(Math.min(1, Math.max(0, v)))) * 255); });
+  const Q = new Int8Array((pos.length / 3) * 4); for (let i = 0; i < Q.length; i++) if (i % 4 < 3) Q[i] = Math.round(nor[(i >> 2) * 3 + (i % 4)] * 127);
   const views = [], body = []; let at = 0;
-  for (const a of [P, Q, B, I]) { const c = Buffer.from(a.buffer, a.byteOffset, a.byteLength), pad = -c.length & 3; views.push({ buffer: 0, byteOffset: at, byteLength: c.length }); body.push(c, Buffer.alloc(pad)); at += c.length + pad; }
-  views[1].byteStride = 4;
+  for (const a of [P, Q, B, T, I]) { const c = Buffer.from(a.buffer, a.byteOffset, a.byteLength), pad = -c.length & 3; views.push({ buffer: 0, byteOffset: at, byteLength: c.length }); body.push(c, Buffer.alloc(pad)); at += c.length + pad; }
+  views[1].byteStride = views[3].byteStride = 4;
   const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9], n = P.length / 3; P.forEach((v, i) => { lo[i % 3] = Math.min(lo[i % 3], v); hi[i % 3] = Math.max(hi[i % 3], v); });
-  const doc = { asset: { version: '2.0' }, scene: 0, scenes: [{ nodes: [0] }], nodes: [{ name, mesh: 0 }], materials: [{ name: 'ground' }], meshes: [{ name, primitives: [{ attributes: { POSITION: 0, NORMAL: 1, COLOR_0: 2 }, indices: 3, material: 0 }] }], buffers: [{ byteLength: at }], bufferViews: views,
-    accessors: [{ bufferView: 0, componentType: 5126, count: n, type: 'VEC3', min: lo, max: hi }, { bufferView: 1, componentType: 5120, normalized: true, count: n, type: 'VEC3' }, { bufferView: 2, componentType: 5121, normalized: true, count: n, type: 'VEC4' }, { bufferView: 3, componentType: 5123, count: I.length, type: 'SCALAR' }] };
+  const doc = { asset: { version: '2.0' }, scene: 0, scenes: [{ nodes: [0] }], nodes: [{ name, mesh: 0 }], materials: [{ name: 'ground' }], meshes: [{ name, primitives: [{ attributes: { POSITION: 0, NORMAL: 1, COLOR_0: 2, TEXCOORD_0: 3 }, indices: 4, material: 0 }] }], buffers: [{ byteLength: at }], bufferViews: views,
+    accessors: [{ bufferView: 0, componentType: 5126, count: n, type: 'VEC3', min: lo, max: hi }, { bufferView: 1, componentType: 5120, normalized: true, count: n, type: 'VEC3' }, { bufferView: 2, componentType: 5121, normalized: true, count: n, type: 'VEC4' }, { bufferView: 3, componentType: 5121, normalized: true, count: n, type: 'VEC2' }, { bufferView: 4, componentType: 5123, count: I.length, type: 'SCALAR' }] };
   let j = Buffer.from(JSON.stringify(doc)); j = Buffer.concat([j, Buffer.alloc(-j.length & 3, 32)]);
   const head = Buffer.alloc(20), mid = Buffer.alloc(8);
   [0x46546c67, 2, 28 + j.length + at, j.length, 0x4e4f534a].forEach((v, i) => head.writeUInt32LE(v, i * 4)); mid.writeUInt32LE(at, 0); mid.writeUInt32LE(0x004e4942, 4);
@@ -96,15 +99,16 @@ function glb(name, pos, col, idx) {
 }
 const BLOCK = 100, per = (2 * EDGE) / BLOCK, cells = BLOCK / CELL;
 for (let bj = 0; bj < per; bj++) for (let bi = 0; bi < per; bi++) for (const [level, step] of [['a', 1], ['m', 2], ['b', 5]]) {
-  const pos = [], col = [], idx = [], n = cells / step, x0 = -EDGE + (bi + 0.5) * BLOCK, z0 = -EDGE + (bj + 0.5) * BLOCK;
+  const pos = [], nor = [], col = [], uv = [], idx = [], n = cells / step, x0 = -EDGE + (bi + 0.5) * BLOCK, z0 = -EDGE + (bj + 0.5) * BLOCK;
   // The stage turns a file half round and mirrors it, which comes to x with its sign changed.
-  const add = (i, j, down) => { const I = bi * cells + i * step, J = bj * cells + j * step, k = (J * N + I) * 3; pos.push(-(I * CELL - EDGE - x0), g.corner(I, J) - down, J * CELL - EDGE - z0); col.push(colors[k], colors[k + 1], colors[k + 2], 1); return pos.length / 3 - 1; };
+  const add = (i, j, down, dx = 0, dz = 0) => { const I = bi * cells + i * step, J = bj * cells + j * step, k = (J * N + I) * 3, s = g.slope(I * CELL - EDGE, J * CELL - EDGE, CELL * step), l = Math.hypot(s.x, 1, s.z); pos.push(-(I * CELL - EDGE - x0 + dx), g.corner(I, J) - down, J * CELL - EDGE - z0 + dz); nor.push(s.x / l, 1 / l, -s.z / l); col.push(colors[k], colors[k + 1], colors[k + 2], shares[k + 2]); uv.push(shares[k], shares[k + 1]); return pos.length / 3 - 1; };
   for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) add(i, j, 0);
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const p = j * (n + 1) + i, q = p + 1, r = p + n + 1, s = r + 1; idx.push(p, q, s, p, s, r); }
-  // A skirt hides the cracks between blocks of different detail.
-  const rim = (list) => { const low = list.map(([i, j]) => add(i, j, 3)); for (let k = 0; k + 1 < list.length; k++) { const p = list[k][1] * (n + 1) + list[k][0], q = list[k + 1][1] * (n + 1) + list[k + 1][0]; idx.push(p, q, low[k + 1], p, low[k + 1], low[k], q, p, low[k + 1], p, low[k], low[k + 1]); } };
-  const row = Array.from({ length: n + 1 }, (_, k) => k); rim(row.map((k) => [k, 0])); rim(row.map((k) => [k, n])); rim(row.map((k) => [0, k])); rim(row.map((k) => [n, k]));
-  glb(`land${tag}-${bi}${bj}${level}`, pos, col, idx);
+  // A skirt hides the cracks between blocks of different detail. It leans under its own block, so that the skirts of two
+  // neighbours never lie in one plane, and it is seen from outside only.
+  const rim = (list, dx, dz, turned) => { const low = list.map(([i, j]) => add(i, j, 3, dx, dz)); for (let k = 0; k + 1 < list.length; k++) { const p = list[k][1] * (n + 1) + list[k][0], q = list[k + 1][1] * (n + 1) + list[k + 1][0]; if (turned) idx.push(q, p, low[k + 1], p, low[k], low[k + 1]); else idx.push(p, q, low[k + 1], p, low[k + 1], low[k]); } };
+  const row = Array.from({ length: n + 1 }, (_, k) => k); rim(row.map((k) => [k, 0]), 0, 1, true); rim(row.map((k) => [k, n]), 0, -1, false); rim(row.map((k) => [0, k]), 1, 0, false); rim(row.map((k) => [n, k]), -1, 0, true);
+  glb(`land${tag}-${bi}${bj}${level}`, pos, nor, col, uv, idx);
 }
 
 // ───────── the map: a drawing in inks, north at the top ─────────

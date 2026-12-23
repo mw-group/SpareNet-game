@@ -40,4 +40,7 @@ add it to `models.json` and run `node make-models.mjs` (seconds, needs no turnst
   (look.ts), or the game shades it a second time. A model of a sheet has no picture of its own: show it through `Scene.wrap` or
   a block, never with `stage.add(name)`.
 - People, foes, things that move (`own`): the texture is a JPEG inside the file, `stage.add(name)` as before.
+- The ground: Codex painted `ground/*.png`; `make-ground.mjs` makes grey middle-tone JPEGs of them (strength of the strokes at its
+  top); `make-world.mjs` writes into every corner how much earth, rock and sand lies there (`LAID`); the engine's ground shader
+  mixes them (scene.ts gives the sizes). Colours stay in PALETTE of make-world.mjs. The old `grain` picture is not used any more.
 - House windows at night are drawn by `lit()` of the land's look file, a little in front of the panes of the model.
