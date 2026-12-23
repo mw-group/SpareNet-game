@@ -111,7 +111,7 @@ export class Climb {
     this.drawBoard(); this.drawMap(); this.dressHero();
     this.veil.alpha = 1; this.veil.visible = true; this.busy = 0.3;
     void this.veil.tween({ alpha: 0 }, 0.28);
-    if (room.kind === 'boss' && !done) { sfx(ctx, 'boss'); ctx.audio.music('boss', { volume: 0.5 }); this.shout(say(T['boss' + f] as [string, string, string], this.lang), 0, 60, 46, 1.6); }
+    if (room.kind === 'boss' && !done) { sfx(ctx, 'bossIn'); ctx.audio.music('boss', { volume: 0.5 }); this.shout(say(T['boss' + f] as [string, string, string], this.lang), 0, 60, 46, 1.6); }
     const lamp = room.kind === 'start' && f === 0, { device } = ctx.input, of = (t: [string, string, string]): string => say(t, this.lang).split('|')[['touch', 'keys', 'pad'].indexOf(device)];
     this.tell(lamp ? of(T.hintMove) : f === 0 && room.kind === 'fight' && !done ? (kept.at === 1 ? say(T.hintFight, this.lang, say(WEAPON_NAMES[gear.weapon][0], this.lang)) : of(T.hintDodge)) : this.arena.board ? (kept.at < 3 ? of(T.hintUse) : say(T.hintStill, this.lang)) : '', 7);
   }

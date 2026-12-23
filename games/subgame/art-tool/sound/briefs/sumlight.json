@@ -248,7 +248,7 @@
    "zh": "过门"
   },
   {
-   "name": "boss",
+   "name": "bossIn",
    "seconds": 1.4,
    "often": "five times in a game",
    "what": "Something large is waiting in this room. Respect and excitement, with a wink.",
