@@ -2,7 +2,7 @@
 // They go through the browser's Web Audio directly, because that is what gives a loop without
 // a gap and a pitch that can follow the game. Short one-shot sounds and music stay with Cocos.
 
-import type { Loop } from '../api/core';
+import type { Loop, Track } from '../api/core';
 
 /** More voices than this at once are not started; the extra ones stay silent. */
 const MAX_VOICES = 8;
@@ -66,6 +66,109 @@ class Voice implements Loop {
   }
 }
 
+/** Seconds between a song being ready and its first sample, so that the start can be scheduled exactly. */
+const LEAD = 0.1;
+/** A sample counts as sound from this level on (about -50 dB); what lies before it in a file is silence. */
+const AUDIBLE = 0.00316;
+
+/**
+ * The time of the sample that is leaving the loudspeaker now, in the context's seconds.
+ * The context's own clock says what has been handed to the sound card, and in some browsers it moves in steps;
+ * the output timestamp pairs it with the wall clock, so it can be carried on evenly between two steps.
+ */
+function heard(ac: AudioContext): number {
+  const ts = typeof ac.getOutputTimestamp === 'function' ? ac.getOutputTimestamp() : null;
+  if (ts && ts.contextTime && ts.performanceTime) return Math.min(ac.currentTime, ts.contextTime + (performance.now() - ts.performanceTime) / 1000);
+  return ac.currentTime - (ac.outputLatency || ac.baseLatency || 0);
+}
+
+class Song implements Track {
+  private src: AudioBufferSourceNode | null = null;
+  private gain: GainNode | null = null;
+  private ac: AudioContext | null = null;
+  /** The context time at which second 0 of the song (after trimming) is played. */
+  private zero = 0;
+  private last = -1;
+  private vol: number;
+  length = 0;
+  state: 'loading' | 'playing' | 'ended' = 'loading';
+
+  constructor(private owner: Loops, volume: number, private from: number, private trim: boolean) { this.vol = clamp(volume, 0, 1); }
+
+  begin(ac: AudioContext, out: AudioNode, buffer: AudioBuffer) {
+    if (this.state !== 'loading') return;
+    let skip = 0;
+    if (this.trim) {
+      // Decoders leave a different amount of silence in front of an MP3; zero is set at the first sample that can be heard.
+      let first = buffer.length;
+      for (let c = 0; c < buffer.numberOfChannels; c++) {
+        const data = buffer.getChannelData(c);
+        let i = 0;
+        while (i < first && Math.abs(data[i]) < AUDIBLE) i++;
+        first = Math.min(first, i);
+      }
+      skip = first >= buffer.length ? 0 : first / buffer.sampleRate;
+    }
+    const from = clamp(this.from, 0, Math.max(0, buffer.duration - skip));
+    this.ac = ac;
+    this.length = buffer.duration - skip;
+    this.gain = ac.createGain();
+    this.gain.gain.value = this.vol;
+    this.gain.connect(out);
+    this.src = ac.createBufferSource();
+    this.src.buffer = buffer;
+    this.src.connect(this.gain);
+    const at = ac.currentTime + LEAD;
+    this.zero = at - from;
+    this.last = from - LEAD - 1;
+    this.src.onended = () => this.finish();
+    this.src.start(at, skip + from);
+    this.state = 'playing';
+  }
+
+  get time() {
+    if (this.state !== 'playing' || !this.ac) return this.last;
+    // While the context stands still (the game is paused, the tab is hidden) the song stands still too.
+    if (this.ac.state !== 'running' || this.owner.holding) return this.last;
+    const t = Math.min(heard(this.ac) - this.zero, this.length);
+    if (t > this.last) this.last = t;
+    return this.last;
+  }
+  get volume() { return this.vol; }
+  set volume(v: number) {
+    this.vol = clamp(v, 0, 1);
+    if (this.gain) this.gain.gain.setTargetAtTime(this.vol, this.gain.context.currentTime, GLIDE);
+  }
+
+  private finish() {
+    if (this.state === 'ended') return;
+    if (this.state === 'playing') void this.time;
+    this.state = 'ended';
+    this.owner.forgetSong(this);
+    this.src?.disconnect(); this.gain?.disconnect();
+    this.src = null; this.gain = null;
+  }
+
+  stop(fade = 0.08) {
+    if (this.state === 'ended') return;
+    const { src, gain } = this;
+    if (this.state === 'loading' || !src || !gain) { this.state = 'ended'; this.owner.forgetSong(this); return; }
+    void this.time;
+    this.state = 'ended';
+    this.owner.forgetSong(this);
+    this.src = null; this.gain = null;
+    const now = gain.context.currentTime, t = Math.max(0.01, fade);
+    gain.gain.cancelScheduledValues(now);
+    gain.gain.setValueAtTime(gain.gain.value, now);
+    gain.gain.linearRampToValueAtTime(0, now + t);
+    src.onended = () => { src.disconnect(); gain.disconnect(); };
+    try { src.stop(now + t + 0.02); } catch { /* it had not begun yet */ }
+  }
+}
+
+/** A song that makes no sound: returned when the name is unknown or the device has no sound. */
+const NO_SONG: Track = { time: -1, length: 0, state: 'ended', volume: 0, stop() {} };
+
 /** A voice that makes no sound: returned when the sound is unknown or too many are running. */
 const SILENT: Loop = { playing: false, volume: 0, rate: 1, stop() {} };
 
@@ -92,9 +195,25 @@ export class Loops {
     return v;
   }
 
+  /** A song with a clock (ctx.audio.track). `url` as in start(). */
+  song(url: string | null | Promise<string | null>, opts?: { volume?: number; from?: number; trim?: boolean }): Track {
+    if (!url) return NO_SONG;
+    const ac = this.context();
+    if (!ac || !this.out) return NO_SONG;
+    const s = new Song(this, opts?.volume ?? 1, opts?.from ?? 0, !!opts?.trim);
+    this.songs.add(s);
+    const out = this.out;
+    void Promise.resolve(url).then((u) => (u ? this.buffer(ac, u) : null)).then((b) => { if (b) s.begin(ac, out, b); else s.stop(); });
+    return s;
+  }
+  private songs = new Set<Song>();
+  forgetSong(s: Song) { this.songs.delete(s); }
+  /** True while the game is paused. */
+  get holding() { return this.held; }
+
   forget(v: Voice) { this.live.delete(v); }
 
-  stopAll() { for (const v of [...this.live]) v.stop(0.05); }
+  stopAll() { for (const v of [...this.live]) v.stop(0.05); for (const s of [...this.songs]) s.stop(0.05); }
 
   /** The player's volume setting, 0 to 1. */
   master(v: number) {

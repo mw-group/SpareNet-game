@@ -899,6 +899,12 @@ export class Runtime {
           if (!rt.loaders.has(key)) return rt.loops.start(null, opts);
           return rt.loops.start(new Promise<string | null>((ready) => rt.fetch(key, () => ready(rt.clips[key]?.nativeUrl || null))), opts);
         },
+        track: (name, opts) => {
+          rt.loops.master(rt.bindings.volume);
+          const key = rt.loaders.has('music:' + name) ? 'music:' + name : 'sounds:' + name;
+          if (!rt.loaders.has(key)) { console.error(`[mw] audio.track: the game lists no music or sound named "${name}"`); return rt.loops.song(null); }
+          return rt.loops.song(new Promise<string | null>((ready) => rt.fetch(key, () => ready(rt.clips[key]?.nativeUrl || null))), opts);
+        },
       },
       ui: {
         text: (d) => rt.uiText(d),

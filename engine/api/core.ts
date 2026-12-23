@@ -262,6 +262,21 @@ export interface Finger { readonly id: number; readonly x: number; readonly y: n
 
 // ───────── Audio ─────────
 
+/** A song that is playing through ctx.audio.track. */
+export interface Track {
+  /**
+   * Seconds of the song the player HEARS in this frame (the delay of the sound output is already taken off).
+   * It moves evenly, never goes back, and is negative in the short moment before the song begins
+   * (and -1 while the file is still on its way).
+   */
+  readonly time: number;
+  /** Length of the song in seconds, 0 while it is loading. */
+  readonly length: number;
+  readonly state: 'loading' | 'playing' | 'ended';
+  volume: number;
+  stop(fade?: number): void;
+}
+
 export interface Audio {
   play(sound: string, opts?: { volume?: number; rate?: number }): void;
   music(name: string | null, opts?: { volume?: number; fade?: number }): void;
@@ -272,6 +287,14 @@ export interface Audio {
    * Use a WAV file: an MP3 carries a short silence at its ends, which is heard as a gap.
    */
   loop(sound: string, opts?: { volume?: number; rate?: number }): Loop;
+  /**
+   * Plays a song once and tells exactly where it is, for games that judge the player against the music:
+   * `const song = ctx.audio.track('stage1', { trim: true }); ... const beat = (song.time - offset) / secondsPerBeat;`
+   * `name` is an entry of assets.music or assets.sounds; MP3 is fine. It does not repeat.
+   * It starts about 0.1 s after it is ready, stands still while the game is paused and goes on exactly there,
+   * and ends with the scene. Read `time` every frame instead of adding up frame times: frames can be long, the song is not.
+   */
+  track(name: string, opts?: { volume?: number; from?: number; trim?: boolean }): Track;
   // Master volume and mute belong to the platform's settings screen, not to the game.
 }
 
