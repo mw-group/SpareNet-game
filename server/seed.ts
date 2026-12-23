@@ -50,6 +50,7 @@ const LAUNCH = [
   { id: 'bluebreak', title: 'Bluebreak', blurb: 'Eight storms, one small plane: slip through the bullets, stop the great weather machines and bring back the blue sky. Alone, or two on one device.', category: 'shooter', orientation: 'portrait', a: '#2c5f9e', b: '#f08a2c', minutes: 25, players: 2 },
   { id: 'minesweeper', title: 'Minesweeper', blurb: 'The pure classic: open every safe cell by logic, with boards that never need a guess.', category: 'casual', orientation: 'landscape', a: '#2f6f66', b: '#c8a25a', minutes: 5 },
   { id: 'glass-acre', title: 'Glass Acre', blurb: 'Pour earth, sand and water into a glass box, plant it, light it, and see which of 29 animals move in.', category: 'sandbox', orientation: 'landscape', a: '#5f8a4a', b: '#c79a4a', minutes: 15 },
+  { id: 'small-weather', title: 'Small Weather', blurb: 'A very small cloud drifts in at your window. Look after it for thirty days, and see which of twelve weathers it becomes.', category: 'raising', orientation: 'portrait', a: '#7fa6c9', b: '#e8b27a', minutes: 20 },
 ];
 
 export async function seed(db: Db, opts: { demo?: boolean } = {}): Promise<void> {
