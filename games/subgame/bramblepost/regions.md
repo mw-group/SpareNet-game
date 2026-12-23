@@ -55,4 +55,62 @@ after its start and lasts 0.5 s. The warning must be plain from 8 m away in the 
 | gull | dive (0.8) | `fly` (loop) in place of walk |
 | ice boar | charge (1.0), the charge itself is a loop | `run` |
 | paper owl | throw (0.9), dive (0.8) | `fly` (loop), bone `mouth`, the thrown page as `m4-page` |
-| the Unopened | not settled, please wait | three parts: two arms and a sealed heart |
+| the Unopened | see the next chapter | three parts: two arms and a sealed heart |
+
+## The Unopened
+
+It has grown out of one letter and does not want to give it up. It is afraid, not wicked: it holds, it does not hunt. At the end it
+lets go; nothing bursts, nothing bleeds.
+
+**The place.** The middle of the great hall, a round floor of 12 m radius with nothing on it, ceiling open. The heart hangs 9 m north
+of the middle, one arm to its left and one to its right, 5.5 m aside and 2 m before it. They stay where they are rooted and turn on
+the spot after the courier.
+
+**How it goes.** Three rounds. In each both arms have to be struck down (they are only within reach after a slam, while they lie
+flat); then the heart sinks to the floor and its wax lies open for 9 s. A third of the wax breaks, both arms grow again. Whoever is too
+slow gets the rest of the round again with one arm only.
+
+| Blow | Warning | Strike | How to get away | From |
+|---|---|---|---|---|
+| arm `slam` | 1.1 s, a strip 1.6 m wide and 8.5 m long | falls straight ahead, then lies there for 2.4 s | step aside, then strike the arm | round 1 |
+| arm `sweep` | 1.1 s, a fan 150 degrees wide, 7 m | runs over the floor 0.6 m high | jump, dodge, or stand near the root | round 1 |
+| heart `rain` | 1.0 s | three folded letters, one after another | strike them back: they hit an arm | round 2 |
+| `thorn` | 1.2 s, a round mark 1.7 m | thorns come up for 0.8 s, three marks one after another where the courier stands | walk on | round 3 |
+
+Never two blows at the same moment; in round 1 there are 1.6 s of quiet between two, in round 3 still 0.9 s. The horn makes an arm
+drop at once (once in each round).
+
+**Models.** Slick, wine red, with cream letters caught between the vines, as the roots are.
+
+`m5-arm`, at most 1500 triangles, root at the origin, front +z. Standing it is an S, 5.5 m high; lying it is 8 m long and 0.9 m thick.
+
+| Clip | Length | What it does |
+|---|---|---|
+| `idle` | loop, about 4 s | sways slowly |
+| `grow` | 1.2 s | comes out of the floor up to the first pose of `idle` |
+| `wind-slam` | 1.1 s | rears up and leans back, its tip points to the sky |
+| `slam` | 0.5 s | falls flat along +z; it is down after 0.15 s |
+| `lie` | loop | flat along +z, breathes a little |
+| `rise` | 0.8 s | from `lie` to `idle` |
+| `wind-sweep` | 1.1 s | bends low to its own right (-x), nearly to the floor |
+| `sweep` | 0.6 s | runs low over the front to the other side (+x), evenly from 0.05 to 0.45 s, tip at 7 m; ends in `idle` |
+| `hit` | 0.35 s | from `lie`: a jerk, back to `lie` |
+| `wilt` | 1.4 s | from `lie`: grows thin and sinks into the floor |
+
+`m5-heart`, at most 1600 triangles: a great closed envelope, 3 m wide and 2.1 m high, vines all round it, a wax seal of 1 m in the
+middle of its front (+z). Four parts for the wax, only one is shown at a time: `wax-0` whole, `wax-1` one crack, `wax-2` many
+cracks, `wax-3` open. The wax is bright gold like that of `m5-letter`.
+
+| Clip | Length | What it does |
+|---|---|---|
+| `idle` | loop, about 4 s | hangs, its lower edge 2.2 m over the floor |
+| `wind-rain` | 1.0 s | draws itself together, the flap lifts a little |
+| `rain` | 0.6 s | opens a hand's breadth; the letters leave at (0, 3.2, 0.6) |
+| `bow` | 1.0 s | sinks; the middle of the wax is now at (0, 1.15, 0.7) |
+| `open` | loop | down, breathing slowly |
+| `hit` | 0.35 s | from `open`, a jerk |
+| `up` | 0.9 s | from `open` to `idle` |
+| `end` | 3 s | from `open`: the vines let go one after another and sink to the floor, the envelope grows pale; the game then takes it away and shows `m5-letter` in its place |
+
+`m5-thorn`, at most 250 triangles: a ring of thorns, 1.7 m radius, 1.5 m high, foot at y 0, no clips (it is scaled out of the floor).
+`m5-page`: the folded letter that flies, 0.4 m, at most 40 triangles.
