@@ -1,0 +1,36 @@
+{
+ "title": "Bluebreak",
+ "zh": "破晴",
+ "game": "An upright flying and shooting game. The machines of the old Weather Office have wound themselves up and make weather nobody ordered: rain over the terraces, fog in the harbour, wind, snow, heat, storm, a typhoon. A single small propeller plane flies up through eight places, shoots without a pause and weaves through hundreds of slow, clearly drawn bullets. At the end of each place waits one huge machine; when it stops, the clouds break open and the sky is blue. The plane fires all the time, so the sounds of shooting and of small hits are heard for forty minutes on end and must stay out of the way.",
+ "player": "Someone who wants ten minutes of full attention: tense hands, a clear head. He should feel swift and light, then proud when the sky opens. His eyes and ears tire easily.",
+ "mood": "An adventure in the open air, brave and warm, with a toy box charm. Fast, never aggressive, never grim. Under it all the wish to see the blue sky again.",
+ "music": [
+  { "name": "title", "seconds": 48, "what": "The title: a small plane before a hole in the clouds with blue behind it. Longing and a promise: soon we fly.", "zh": "标题曲" },
+  { "name": "sky1", "seconds": 90, "what": "Stages 1 and 2, rain over rice terraces and a foggy harbour. Setting out: light, quick, curious, easy to fly to. It repeats twice per stage.", "zh": "第一二关" },
+  { "name": "sky2", "seconds": 90, "what": "Stages 3 and 4, windy hills and a snowy mountain pass. Wide and swift, the joy of speed, colder and clearer towards the heights.", "zh": "第三四关" },
+  { "name": "sky3", "seconds": 90, "what": "Stages 5 and 6, a shimmering desert and a city at night in a thunderstorm. Denser and more dangerous, the plane is being hunted, but it stays cool-headed.", "zh": "第五六关" },
+  { "name": "sky4", "seconds": 96, "what": "Stages 7 and 8, the typhoon and the Weather Office above the clouds. The last way up. Everything is at stake, great height, resolve; one hears the title again.", "zh": "第七八关" },
+  { "name": "boss", "seconds": 72, "what": "The big machine at the end of a place. It fills the upper half of the sky and patterns of bullets open like flowers. Excitement and full attention for about a minute and a half.", "zh": "大机器" },
+  { "name": "last", "seconds": 90, "what": "The last machine, the great clock that orders all the weather. The largest, proudest and most desperate fight of the game.", "zh": "最后的大机器" },
+  { "name": "blue", "seconds": 40, "what": "The end of the game: the whole sky is blue, one flies home. Quiet happiness.", "zh": "结局" }
+ ],
+ "effects": [
+  { "name": "tap", "seconds": 0.1, "often": "on every button", "what": "You touch a button.", "zh": "按钮" },
+  { "name": "shot", "seconds": 0.06, "often": "8 times a second for forty minutes", "what": "The own plane fires. Barely there, soft and light, it must never get on one's nerves.", "zh": "自己开火", "count": 4 },
+  { "name": "hit", "seconds": 0.06, "often": "up to 10 times a second", "what": "An own shot reaches a machine of tin. A tiny dry confirmation, quieter than all the rest.", "zh": "打中", "count": 4 },
+  { "name": "pop", "seconds": 0.3, "often": "twice a second", "what": "A small tin machine falls apart. Satisfying, light, toy-like.", "zh": "小机器打掉", "count": 4 },
+  { "name": "crash", "seconds": 0.8, "often": "every 20 s", "what": "A big heavy machine breaks up in the air.", "zh": "大机器打掉", "count": 2 },
+  { "name": "spray", "seconds": 0.18, "often": "once or twice a second", "what": "A machine lets go a ring of bullets. Soft warning: look where they go.", "zh": "敌人放弹幕", "count": 3 },
+  { "name": "graze", "seconds": 0.07, "often": "up to 6 times a second", "what": "A bullet passes the wing by a hair. A thrill, very fine and quiet.", "zh": "擦弹", "count": 3 },
+  { "name": "sun", "seconds": 0.09, "often": "up to 8 times a second", "what": "You gather a little golden sun. Bright, tiny, one wants more of them.", "zh": "捡小太阳", "count": 3 },
+  { "name": "power", "seconds": 0.5, "often": "every 20 s", "what": "The weapon becomes stronger. Yes!", "zh": "武器变强" },
+  { "name": "gift", "seconds": 0.9, "often": "a few times per stage", "what": "Enough suns gathered: a new bottle of blue sky or an extra plane. A small celebration.", "zh": "得到晴瓶或加一架飞机" },
+  { "name": "bomb", "seconds": 1.6, "often": "a few times per stage", "what": "The bottle of blue sky opens: a wide wave of clear air sweeps all bullets away. Huge relief, a deep breath, never a bang that hurts.", "zh": "晴瓶炸弹" },
+  { "name": "ouch", "seconds": 0.9, "often": "a few times per stage", "what": "Your own plane is hit and lost. Clear and sad for a moment, then on you go.", "zh": "自己被打中" },
+  { "name": "warn", "seconds": 1.8, "often": "once per stage", "what": "The big machine is coming. Something very large approaches from above. Respect, not an alarm siren.", "zh": "大机器要来了" },
+  { "name": "shift", "seconds": 0.7, "often": "two or three times per big machine", "what": "The big machine loses a part of its shell and changes its way of attacking.", "zh": "大机器换招" },
+  { "name": "fall", "seconds": 2.4, "often": "once per stage", "what": "The big machine winds down, its springs run out and it comes apart in the air.", "zh": "大机器停下" },
+  { "name": "clear", "seconds": 5, "often": "once per stage", "what": "The clouds open and the sky is blue. The proud moment the whole stage was flown for.", "zh": "天晴了，过关" },
+  { "name": "over", "seconds": 3, "often": "now and then", "what": "No plane left. A sigh, and the wish to try again at once.", "zh": "飞机用完了" }
+ ]
+}

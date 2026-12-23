@@ -1,0 +1,602 @@
+{
+ "style": "Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+ "items": [
+  {
+   "name": "plane1",
+   "file": "assets/plane1.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "A small stout one-seat toy aeroplane with one propeller, seen straight from above, its nose pointing up to the upper edge of the picture, symmetrical left and right: short broad wings, cream white enamel with sky blue wing tips and one orange stripe on each wing, a round glass cockpit with the head of a pilot in a leather cap, a small tail, the propeller a thin still brass blade. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "plane2",
+   "file": "assets/plane2.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "A small stout one-seat toy aeroplane with one propeller, seen straight from above, its nose pointing up to the upper edge of the picture, symmetrical left and right: short broad wings, cream white enamel with leaf green wing tips and one yellow stripe on each wing, a round glass cockpit with the head of a pilot in a leather cap, a small tail, the propeller a thin still brass blade. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "ref": "plane1",
+   "refUse": "cast"
+  },
+  {
+   "name": "brolly",
+   "file": "assets/brolly.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A flying machine made of one open umbrella with eight panels in dark teal and pale grey, with a brass hub and a small round red lamp in the middle. Seen straight from above like a toy lying on a table, its front pointing down to the lower edge of the picture, symmetrical left and right. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "can",
+   "file": "assets/can.png",
+   "size": [
+    92,
+    88
+   ],
+   "prompt": "A flying tin watering can in dark blue green enamel with two small brass propellers left and right and a wide brass rose pointing down. Seen straight from above like a toy lying on a table, its front pointing down to the lower edge of the picture, symmetrical left and right. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "buoy",
+   "file": "assets/buoy.png",
+   "size": [
+    78,
+    78
+   ],
+   "prompt": "A round floating harbour buoy as a flying machine: dark red and cream enamel rings, a brass cage with a yellow lamp in the middle, four short brass spikes. Seen straight from above like a toy lying on a table, its front pointing down to the lower edge of the picture, symmetrical left and right. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "gull",
+   "file": "assets/gull.png",
+   "size": [
+    96,
+    66
+   ],
+   "prompt": "A flying tin seagull machine with long narrow wings in slate grey and white enamel, brass joints and a brass beak. Seen straight from above like a toy lying on a table, its front pointing down to the lower edge of the picture, symmetrical left and right. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "pinwheel",
+   "file": "assets/pinwheel.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "A paper toy windmill with six curved blades in plum and pale pink around a brass knob. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "kite",
+   "file": "assets/kite.png",
+   "size": [
+    90,
+    92
+   ],
+   "prompt": "A box kite machine of dark plum cloth on thin wooden rods, with a brass lamp in the middle and two short ribbon tails. Seen straight from above like a toy lying on a table, its front pointing down to the lower edge of the picture, symmetrical left and right. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "flake",
+   "file": "assets/flake.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "A tin snowflake with six strong arms in deep blue enamel with white edges and a brass knob in the middle. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "blower",
+   "file": "assets/blower.png",
+   "size": [
+    96,
+    90
+   ],
+   "prompt": "A flying snow plough machine in dark blue and orange enamel with a wide curved brass scoop in front and two round fans on its back. Seen straight from above like a toy lying on a table, its front pointing down to the lower edge of the picture, symmetrical left and right. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "lens",
+   "file": "assets/lens.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "A round burning glass in a thick dark bronze ring with four small feet, the glass amber coloured. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "scarab",
+   "file": "assets/scarab.png",
+   "size": [
+    90,
+    90
+   ],
+   "prompt": "A tin scarab beetle machine in dark bottle green enamel and copper with half open wing covers and a small round mirror on its back. Seen straight from above like a toy lying on a table, its front pointing down to the lower edge of the picture, symmetrical left and right. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "coil",
+   "file": "assets/coil.png",
+   "size": [
+    82,
+    88
+   ],
+   "prompt": "A flying electric coil: a copper wire spool on a dark violet enamel base with a round white glass ball in the middle and two brass fins. Seen straight from above like a toy lying on a table, its front pointing down to the lower edge of the picture, symmetrical left and right. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cloud",
+   "file": "assets/cloud.png",
+   "size": [
+    104,
+    80
+   ],
+   "prompt": "A tin thundercloud machine, dark grey violet rounded puffs riveted together with brass rivets, with three short brass spouts pointing down. Seen straight from above like a toy lying on a table, its front pointing down to the lower edge of the picture, symmetrical left and right. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "ray",
+   "file": "assets/ray.png",
+   "size": [
+    112,
+    90
+   ],
+   "prompt": "A tin manta ray machine in deep navy enamel with pale edges on its wide wings, brass eyes and a short jointed tail. Seen straight from above like a toy lying on a table, its front pointing down to the lower edge of the picture, symmetrical left and right. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "shell",
+   "file": "assets/shell.png",
+   "size": [
+    86,
+    86
+   ],
+   "prompt": "A tin nautilus shell machine in dark coral and cream enamel, a strong spiral with a brass opening. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "clockbird",
+   "file": "assets/clockbird.png",
+   "size": [
+    96,
+    78
+   ],
+   "prompt": "A clockwork swallow machine in dark red enamel with a cream clock face without numbers on its back, brass wing feathers. Seen straight from above like a toy lying on a table, its front pointing down to the lower edge of the picture, symmetrical left and right. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "vane",
+   "file": "assets/vane.png",
+   "size": [
+    88,
+    92
+   ],
+   "prompt": "A flying weather vane machine: a dark green enamel ball with a brass arrow pointing down and four brass wind cups on arms. Seen straight from above like a toy lying on a table, its front pointing down to the lower edge of the picture, symmetrical left and right. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "bellows",
+   "file": "assets/bellows.png",
+   "size": [
+    150,
+    130
+   ],
+   "prompt": "A big heavy airship machine built around leather bellows, dark brown leather folds between two dark teal enamel plates, two brass nozzles in front, four small propellers at the corners. Seen straight from above like a toy lying on a table, its front pointing down to the lower edge of the picture, symmetrical left and right. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "balloon",
+   "file": "assets/balloon.png",
+   "size": [
+    84,
+    104
+   ],
+   "prompt": "A friendly small hot air balloon seen from the front, striped in cream and orange, with a wicker basket holding a wooden crate. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "boss1",
+   "file": "assets/boss1.png",
+   "size": [
+    380,
+    300
+   ],
+   "prompt": "A huge flying rain machine shaped like a copper rain barrel lying between two dark blue green enamel water tanks, with five brass taps and garden sprinklers in front, a round red glass lamp in the middle, small propellers behind. Seen straight from above like a toy lying on a table, its front pointing down to the lower edge of the picture, symmetrical left and right. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "boss2",
+   "file": "assets/boss2.png",
+   "size": [
+    360,
+    330
+   ],
+   "prompt": "A huge flying fog machine: a round lighthouse head in dark red and cream enamel rings with a large yellow lamp in the middle, two big brass foghorns pointing down left and right. Seen straight from above like a toy lying on a table, its front pointing down to the lower edge of the picture, symmetrical left and right. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "boss3",
+   "file": "assets/boss3.png",
+   "size": [
+    300,
+    280
+   ],
+   "prompt": "The body of a huge flying windmill: a round tower roof of dark plum enamel shingles with a thick brass hub in the middle and two wooden galleries left and right. Seen straight from above like a toy lying on a table, its front pointing down to the lower edge of the picture, symmetrical left and right. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "boss3-turn",
+   "file": "assets/boss3-turn.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "The four sails of a windmill, a large even cross of wooden lattice arms with plum and cream cloth, a brass ring in the middle, seen straight from the front. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "boss4",
+   "file": "assets/boss4.png",
+   "size": [
+    360,
+    340
+   ],
+   "prompt": "A huge flying snow globe machine: a large glass ball with a tiny snowy village inside, held in a deep blue enamel ring with brass claws, two big snow blowers left and right. Seen straight from above like a toy lying on a table, its front pointing down to the lower edge of the picture, symmetrical left and right. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "boss5",
+   "file": "assets/boss5.png",
+   "size": [
+    380,
+    330
+   ],
+   "prompt": "A huge flying sun machine: a sunflower shaped ring of polished bronze mirrors around a large amber burning glass, on a dark bottle green enamel body with copper legs folded at the sides. Seen straight from above like a toy lying on a table, its front pointing down to the lower edge of the picture, symmetrical left and right. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "boss6",
+   "file": "assets/boss6.png",
+   "size": [
+    390,
+    310
+   ],
+   "prompt": "A huge flying storm organ: a half circle of dark violet and brass organ pipes pointing down, copper coils with white glass balls at both ends, a round red lamp in the middle. Seen straight from above like a toy lying on a table, its front pointing down to the lower edge of the picture, symmetrical left and right. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "boss7",
+   "file": "assets/boss7.png",
+   "size": [
+    320,
+    320
+   ],
+   "prompt": "The middle of a huge storm machine: a round eye like a camera shutter of dark navy enamel blades around a glowing turquoise glass, with a thick brass rim. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "boss7-turn",
+   "file": "assets/boss7-turn.png",
+   "size": [
+    450,
+    450
+   ],
+   "prompt": "A wide round ring of eight curved dark navy and coral enamel blades like a whirlwind, completely empty in the middle, brass rivets. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "boss8",
+   "file": "assets/boss8.png",
+   "size": [
+    340,
+    340
+   ],
+   "prompt": "A huge round astronomical clock machine without any numbers: dark red enamel face with golden sun, moon and star signs, two ornate brass hands, a round glass heart in the middle. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "boss8-turn",
+   "file": "assets/boss8-turn.png",
+   "size": [
+    470,
+    470
+   ],
+   "prompt": "A wide round brass gear ring with sixteen teeth and small enamel plates in dark red and cream showing sun, cloud, rain drop and snowflake, completely empty in the middle. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "ground1",
+   "file": "assets/ground1.png",
+   "size": [
+    720,
+    1440
+   ],
+   "prompt": "Flooded rice terraces in curved steps on a rainy day, dull green banks and grey blue water, two tiny farmhouses at the edge. Painted map view from very high above, camera looking straight down, an upright picture filled from edge to edge, no horizon, no sky, no machines, no people. Quiet and soft with low contrast, muted darker middle tones, large calm areas, few details, nothing white, nothing bright red or pink. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "ground2",
+   "file": "assets/ground2.png",
+   "size": [
+    720,
+    1440
+   ],
+   "prompt": "An old harbour in fog, slate blue water with wooden piers and a few small moored boats along the left and right edges, the middle open water. Painted map view from very high above, camera looking straight down, an upright picture filled from edge to edge, no horizon, no sky, no machines, no people. Quiet and soft with low contrast, muted darker middle tones, large calm areas, few details, nothing white, nothing bright red or pink. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "ground3",
+   "file": "assets/ground3.png",
+   "size": [
+    720,
+    1440
+   ],
+   "prompt": "Rolling hills in the wind with long bent grass in dusty olive green, a winding path and some dark mauve blossom trees along the edges. Painted map view from very high above, camera looking straight down, an upright picture filled from edge to edge, no horizon, no sky, no machines, no people. Quiet and soft with low contrast, muted darker middle tones, large calm areas, few details, nothing white, nothing bright red or pink. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "ground4",
+   "file": "assets/ground4.png",
+   "size": [
+    720,
+    1440
+   ],
+   "prompt": "A high mountain pass at dusk, blue grey rock and shaded blue snow, dark fir trees along the edges, a frozen stream winding through the middle. Painted map view from very high above, camera looking straight down, an upright picture filled from edge to edge, no horizon, no sky, no machines, no people. Quiet and soft with low contrast, muted darker middle tones, large calm areas, few details, nothing white, nothing bright red or pink. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "ground5",
+   "file": "assets/ground5.png",
+   "size": [
+    720,
+    1440
+   ],
+   "prompt": "A hot desert with soft ochre brown dunes and the ruins of an old iron glasshouse half buried along the edges. Painted map view from very high above, camera looking straight down, an upright picture filled from edge to edge, no horizon, no sky, no machines, no people. Quiet and soft with low contrast, muted darker middle tones, large calm areas, few details, nothing white, nothing bright red or pink. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "ground6",
+   "file": "assets/ground6.png",
+   "size": [
+    720,
+    1440
+   ],
+   "prompt": "The roofs of an old city at night in rain, dark slate and violet tiles, narrow streets, a few small warm windows. Painted map view from very high above, camera looking straight down, an upright picture filled from edge to edge, no horizon, no sky, no machines, no people. Quiet and soft with low contrast, muted darker middle tones, large calm areas, few details, nothing white, nothing bright red or pink. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "ground7",
+   "file": "assets/ground7.png",
+   "size": [
+    720,
+    1440
+   ],
+   "prompt": "A dark stormy sea with long swells in deep teal and navy, thin quiet foam lines and two small rocky islands at the edges. Painted map view from very high above, camera looking straight down, an upright picture filled from edge to edge, no horizon, no sky, no machines, no people. Quiet and soft with low contrast, muted darker middle tones, large calm areas, few details, nothing white, nothing bright red or pink. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "ground8",
+   "file": "assets/ground8.png",
+   "size": [
+    720,
+    1440
+   ],
+   "prompt": "A sea of clouds in the evening seen from above, muted violet and dusty blue puffs, with some dark brass and wood platforms of an old weather station along the left and right edges. Painted map view from very high above, camera looking straight down, an upright picture filled from edge to edge, no horizon, no sky, no machines, no people. Quiet and soft with low contrast, muted darker middle tones, large calm areas, few details, nothing white, nothing bright red or pink. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "bg-title",
+   "file": "assets/bg-title.png",
+   "size": [
+    760,
+    1400
+   ],
+   "prompt": "An upright picture: high above a green valley with terraces and a river a small cream white and sky blue propeller aeroplane, seen from behind and above, climbs towards a great round hole in dark rain clouds through which a deep blue sky and broad soft sunlight come; around the hole the small dark shapes of flying umbrellas and brass weather machines. The upper third is calm dark blue cloud, the lower third soft and quiet. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "bg-end",
+   "file": "assets/bg-end.png",
+   "size": [
+    760,
+    1400
+   ],
+   "prompt": "A bright morning seen from the air, portrait picture. A small cream white and sky blue propeller aeroplane with an orange stripe on each wing, seen from behind, flies away in the middle of the picture into a completely clear deep blue sky with only a few tiny white clouds far away. Below lie green rice terraces, a harbour town with a lighthouse, a windmill on a hill and the sea, all in warm sunlight; small machines made of brass and enamel stand in the fields, at rest, with flowers growing on them. The upper third is empty sky.Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1200,
+    675
+   ],
+   "prompt": "A small cream white and sky blue propeller aeroplane with an orange stripe on each wing, seen from the side and a little above, flies to the right through loose curving rows of round glowing pink and amber balls, towards a huge brass and enamel weather machine with taps, horns and a red lamp in dark rain clouds; behind the plane the clouds break open to a deep blue sky. Empty calm space at the top left. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "it-needle",
+   "file": "assets/it-needle.png",
+   "size": [
+    58,
+    58
+   ],
+   "prompt": "A round game badge like an enamel pin with a thick brass rim, seen straight from the front: on a dark blue ground three thin upright bright blue darts side by side, large and simple. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-fan",
+   "file": "assets/it-fan.png",
+   "size": [
+    58,
+    58
+   ],
+   "prompt": "A round game badge like an enamel pin with a thick brass rim, seen straight from the front: on a dark blue ground an open fan of five amber rays, large and simple. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-seek",
+   "file": "assets/it-seek.png",
+   "size": [
+    58,
+    58
+   ],
+   "prompt": "A round game badge like an enamel pin with a thick brass rim, seen straight from the front: on a dark blue ground two green swallows curving towards each other, large and simple. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-bomb",
+   "file": "assets/it-bomb.png",
+   "size": [
+    58,
+    62
+   ],
+   "prompt": "A small round glass bottle filled with bright blue sky and one tiny white cloud, with a cork and a brass ring, seen straight from the front. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-heart",
+   "file": "assets/it-heart.png",
+   "size": [
+    58,
+    58
+   ],
+   "prompt": "A small round game badge like an enamel pin with a thick brass rim, seen straight from the front: on a cream ground a small sky blue aeroplane from above, large and simple. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "sun",
+   "file": "assets/sun.png",
+   "size": [
+    34,
+    34
+   ],
+   "prompt": "A small round golden sun like a brass button with eight short rounded rays, seen straight from the front, flat and simple. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "medal",
+   "file": "assets/medal.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "A round brass medal with a small golden sun rising over one cloud, on a short sky blue ribbon, seen straight from the front. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "panel",
+   "file": "assets/panel.png",
+   "size": [
+    360,
+    360
+   ],
+   "prompt": "A square plate seen straight from the front, lit evenly, completely blank: smooth cream white enamel, plain and light, in a frame of deep navy enamel with a thin brass line and small brass screws in the corners, the middle large. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    46,
+    46,
+    46,
+    46
+   ]
+  },
+  {
+   "name": "btn-orange",
+   "file": "assets/btn-orange.png",
+   "size": [
+    270,
+    92
+   ],
+   "prompt": "A wide rounded rectangular game button seen straight from the front, lit evenly, completely blank, about three times as wide as high: glossy warm orange enamel with a thin brass rim, a soft light reflection along the upper edge and a thick darker lower edge that gives it depth. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    44,
+    42,
+    44,
+    44
+   ]
+  },
+  {
+   "name": "btn-blue",
+   "file": "assets/btn-blue.png",
+   "size": [
+    270,
+    92
+   ],
+   "prompt": "A wide rounded rectangular game button seen straight from the front, lit evenly, completely blank, about three times as wide as high: glossy deep sky blue enamel with a thin brass rim, a soft light reflection along the upper edge and a thick darker lower edge that gives it depth. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    44,
+    42,
+    44,
+    44
+   ]
+  },
+  {
+   "name": "btn-navy",
+   "file": "assets/btn-navy.png",
+   "size": [
+    270,
+    92
+   ],
+   "prompt": "A wide rounded rectangular game button seen straight from the front, lit evenly, completely blank, about three times as wide as high: glossy dark navy enamel with a thin brass rim, a soft light reflection along the upper edge and a thick darker lower edge that gives it depth. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    44,
+    42,
+    44,
+    44
+   ]
+  },
+  {
+   "name": "b-pause",
+   "file": "assets/b-pause.png",
+   "size": [
+    76,
+    76
+   ],
+   "prompt": "A round game button seen straight from the front: dark navy enamel with a thin brass rim, in its middle two short thick upright cream bars side by side. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "b-bomb",
+   "file": "assets/b-bomb.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A large round game button seen straight from the front: deep sky blue enamel with a thick brass rim, in its middle a small round glass bottle with a cork, filled with bright blue sky and one tiny white cloud. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "puff",
+   "file": "assets/puff.png",
+   "size": [
+    420,
+    260
+   ],
+   "prompt": "One soft loose white cloud seen from above, wide and thin, with feathery see-through edges. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: painted tin toy game art for a phone game, clean and cheerful, rounded chunky shapes with a slightly darker edge, enamel paint and brass with a soft sheen, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  }
+ ]
+}

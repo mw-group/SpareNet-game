@@ -1,0 +1,173 @@
+{
+  "en": {
+    "goal": "Fly through eight storms, stop the big machine in each, and let the blue sky back in.",
+    "steps": [
+      "Slide a finger anywhere to fly. The plane keeps its distance from your finger, so you always see it. It shoots by itself.",
+      "Only the small light in the middle of the plane can be hit. The wings may brush through bullets.",
+      "Badges make you stronger, one step each, up to five. The picture shows the weapon: needles straight ahead, a wide fan, or swallows that look for a target.",
+      "A bottle of clear sky wipes every bullet from the screen. Open one before it gets tight, not after.",
+      "Suns, and bullets that just miss you, fill the bar under the bottle button. A full bar is one more bottle.",
+      "At the end of each stage a big machine waits. It changes its way of shooting several times."
+    ],
+    "controls": [
+      {
+        "input": "Touch: slide",
+        "does": "Fly"
+      },
+      {
+        "input": "Touch: bottle button, or tap with a second finger",
+        "does": "Open a bottle"
+      },
+      {
+        "input": "W A S D or arrow keys",
+        "does": "Fly"
+      },
+      {
+        "input": "Space or X",
+        "does": "Open a bottle"
+      },
+      {
+        "input": "Shift or Z",
+        "does": "Fly slowly and exactly"
+      },
+      {
+        "input": "P or Esc",
+        "does": "Pause"
+      },
+      {
+        "input": "Gamepad: left stick, A, X, Start",
+        "does": "Fly, open a bottle, fly slowly, pause"
+      },
+      {
+        "input": "Two on one keyboard: W A S D with Space, arrows with Enter",
+        "does": "First plane, second plane"
+      },
+      {
+        "input": "Two on one screen",
+        "does": "One finger and one bottle button each"
+      }
+    ],
+    "tips": [
+      "Look at the gap you want to fly through, not at the bullets.",
+      "Small steps are enough for bullets that aim at you: they fly to where you were.",
+      "On Easy a bottle opens by itself just before you are hit.",
+      "If all planes are lost, you may carry on shortly before that place. The score starts at zero.",
+      "Three medals per stage: finish it, lose no plane, open no bottle.",
+      "The bullet test in the title menu shows how many bullets your device can move smoothly."
+    ]
+  },
+  "ja": {
+    "goal": "八つの嵐を飛びぬけて、奥にいる大きな機械を止め、青空を取りもどしましょう。",
+    "steps": [
+      "画面のどこでもいいので、指でなぞると飛びます。飛行機は指とはなれたまま動くので、かくれません。弾は自動で出ます。",
+      "当たるのは、飛行機のまん中の小さな光だけ。つばさが弾にふれても平気です。",
+      "バッジを取ると一段ずつ、五段まで強くなります。絵が武器のしるしです。まっすぐの針、広がる扇、敵を追うつばめ。",
+      "晴れビンは、画面の弾をぜんぶ消します。追いつめられる少し前に開けるのがこつです。",
+      "おひさまを集めたり、弾をすれすれでよけたりすると、ビンのボタンの下の線がのびます。いっぱいになるとビンが一本ふえます。",
+      "どのステージも、最後に大きな機械が待っています。とちゅうで何度か撃ち方が変わります。"
+    ],
+    "controls": [
+      {
+        "input": "タッチ：なぞる",
+        "does": "飛ぶ"
+      },
+      {
+        "input": "タッチ：ビンのボタン、または二本目の指でタップ",
+        "does": "晴れビンを開ける"
+      },
+      {
+        "input": "W A S D / 矢印キー",
+        "does": "飛ぶ"
+      },
+      {
+        "input": "スペース / X",
+        "does": "晴れビンを開ける"
+      },
+      {
+        "input": "Shift / Z",
+        "does": "ゆっくり、こまかく飛ぶ"
+      },
+      {
+        "input": "P / Esc",
+        "does": "一時停止"
+      },
+      {
+        "input": "ゲームパッド：左スティック、A、X、Start",
+        "does": "飛ぶ、晴れビン、ゆっくり、一時停止"
+      },
+      {
+        "input": "ふたりでキーボード：W A S D とスペース、矢印と Enter",
+        "does": "一機目、二機目"
+      },
+      {
+        "input": "ふたりで一つの画面",
+        "does": "指は一本ずつ、ビンのボタンも一つずつ"
+      }
+    ],
+    "tips": [
+      "弾ではなく、通りたいすきまを見ましょう。",
+      "ねらってくる弾は、少し動くだけでよけられます。さっきいた場所へ飛んでくるからです。",
+      "「やさしい」では、当たる寸前に晴れビンが自動で開きます。",
+      "飛行機がなくなっても、少し手前から続けられます。スコアは0からです。",
+      "メダルはステージごとに三つ。クリアする、一機も失わない、ビンを開けない。",
+      "タイトルの「弾幕テスト」で、お使いの機械が何発までなめらかに動かせるかがわかります。"
+    ]
+  },
+  "zh": {
+    "goal": "飞过八片坏天气，把每一关尽头的大机器停下来，让蓝天回来。",
+    "steps": [
+      "手指在屏幕任何地方滑动，飞机就跟着飞。它和手指隔着一段距离，不会被挡住。子弹会自动发射。",
+      "只有飞机正中的小亮点会中弹，翅膀擦过子弹没有关系。",
+      "每拿一个徽章，火力升一级，最多五级。图案就是武器：直射的飞针、散开的扇面、会找目标的燕子。",
+      "晴天瓶能清掉满屏子弹。要在被逼到角落之前开，别等到来不及。",
+      "捡小太阳、让子弹贴身擦过，瓶子按钮下面的横条会变长。满了就多一个瓶子。",
+      "每一关最后都有一台大机器，中途会换几次打法。"
+    ],
+    "controls": [
+      {
+        "input": "触屏：滑动",
+        "does": "飞行"
+      },
+      {
+        "input": "触屏：瓶子按钮，或用第二根手指点一下",
+        "does": "打开晴天瓶"
+      },
+      {
+        "input": "W A S D 或方向键",
+        "does": "飞行"
+      },
+      {
+        "input": "空格或 X",
+        "does": "打开晴天瓶"
+      },
+      {
+        "input": "Shift 或 Z",
+        "does": "慢速细调"
+      },
+      {
+        "input": "P 或 Esc",
+        "does": "暂停"
+      },
+      {
+        "input": "手柄：左摇杆、A、X、Start",
+        "does": "飞行、晴天瓶、慢速、暂停"
+      },
+      {
+        "input": "两人一个键盘：W A S D 加空格，方向键加回车",
+        "does": "一号机，二号机"
+      },
+      {
+        "input": "两人一块屏幕",
+        "does": "每人一根手指、一个瓶子按钮"
+      }
+    ],
+    "tips": [
+      "眼睛看要钻的空隙，别盯着子弹看。",
+      "瞄准你的子弹，挪一小步就能躲开：它飞向你刚才的位置。",
+      "“简单”难度下，快被打中时晴天瓶会自动打开。",
+      "飞机用完了，可以从稍前一点的地方接着飞，分数从零算起。",
+      "每关三枚奖牌：通关、不损失飞机、不开瓶子。",
+      "标题里的“弹幕测试”能看出你的设备最多能流畅跑多少发子弹。"
+    ]
+  }
+}
