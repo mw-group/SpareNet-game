@@ -102,11 +102,12 @@ class Play {
     if (this.menu || this.run.over) return;
     const w = this.words, m = (this.menu = new Menu(this.ctx, this.kit, 340, '#0a1430a8'));
     this.hud.show(false);
+    this.ctx.platform.mayLeave(true);
     m.panel(152, 490, 324);
     m.text(0, 258, w.pause, 50, { ...GILT, font: 'title' });
     m.text(0, 202, w.goals, 23, { color: PAL.gold });
     this.goals.slots.forEach((n, i) => goalLine(m, 154 - i * 44, n, this.lang, this.run.tally));
-    m.button(-70, w.resume, () => { m.close(); this.menu = null; this.hud.show(true); }, true);
+    m.button(-70, w.resume, () => { m.close(); this.menu = null; this.hud.show(true); this.ctx.platform.mayLeave(false); }, true);
     m.button(-158, w.retry, () => this.ctx.goto('play'), false, 0.05);
     m.button(-246, w.home, () => this.ctx.goto('title'), false, 0.1);
   }
