@@ -750,6 +750,17 @@
     110
    ],
    "prompt": "A round floor inlay of dark blue stone with thin silver circles and stars seen straight from above, lying flat, low contrast. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "Wide key art for an adventure game. In a round dark tower hall a small apprentice in a teal cap and teal coat with an amber scarf stands in the middle, one arm raised, holding up a glowing lantern; warm golden light pours over the stone floor. Behind the apprentice a large old brass lantern has just caught fire. Fine golden circles, triangles and arcs of light float in the air. From the dark edges round violet ink creatures with big pale yellow eyes look on, more curious than evil. Strong contrast between warm light and indigo dark, the apprentice large and clear. No letters, no numbers, no writing."
   }
  ]
 }

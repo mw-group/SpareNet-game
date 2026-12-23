@@ -175,6 +175,7 @@ export class Climb {
 
   private shout(text: string, x: number, y: number, size: number, long = 1, color: Color = PAL.gold): void {
     const a = this.ctx.world.spawn({ x, y, text: { text, size, color, font: 'title', align: 'center', outline: { color: '#1c1838', width: Math.max(4, size * 0.16) } }, layer: LAYER.tag + 3 }), k = Math.min(1, 500 / a.width);
+    this.room.push(a);
     a.scaleX = a.scaleY = k * 0.6;
     void a.tween({ scaleX: k, scaleY: k }, 0.18, 'back');
     this.ctx.time.after(long, () => { if (a.alive) void a.tween({ alpha: 0, y: a.y + 18 }, 0.35).then(() => a.kill()); });

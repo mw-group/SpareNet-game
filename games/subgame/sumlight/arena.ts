@@ -16,7 +16,7 @@ export const REACH = 74;
 export type Mode = 'calm' | 'usual' | 'brave';
 export const MODES: Record<Mode, { hearts: number; hurt: number; foe: number; grow: number; pace: number; rush: number }> = {
   // foe and pace on the first floor; grow and rush say how much stronger and faster they are on each floor after it.
-  calm: { hearts: 5, hurt: 1, foe: 0.8, grow: 0.3, pace: 0.8, rush: 0 }, usual: { hearts: 4, hurt: 1, foe: 1, grow: 0.45, pace: 1, rush: 0.03 }, brave: { hearts: 4, hurt: 2, foe: 1.2, grow: 0.72, pace: 1.1, rush: 0.07 },
+  calm: { hearts: 5, hurt: 1, foe: 0.8, grow: 0.3, pace: 0.8, rush: 0 }, usual: { hearts: 4, hurt: 1, foe: 1, grow: 0.45, pace: 1, rush: 0.03 }, brave: { hearts: 4, hurt: 2, foe: 1.2, grow: 0.77, pace: 1.1, rush: 0.07 },
 };
 /** What the hero carries from room to room. `hp` counts half hearts. */
 export interface Gear { hp: number; full: number; weapon: WeaponId; owned: WeaponId[]; charms: CharmId[]; score: number; mode: Mode; floor: number }
