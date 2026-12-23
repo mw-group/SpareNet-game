@@ -60,6 +60,17 @@ export const PATHS: [number, number][][] = [
   HILLWAY.map((p) => [p.x, p.z] as [number, number]),
 ];
 
+/** How far a place is from the middle of the nearest path; the edge of a path is at 0.8. */
+export function toPath(x: number, z: number): number {
+  let best = 1e9;
+  for (const way of PATHS) for (let i = 1; i < way.length; i++) {
+    const [ax, az] = way[i - 1], [bx, bz] = way[i], dx = bx - ax, dz = bz - az;
+    const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)));
+    best = Math.min(best, Math.hypot(x - ax - dx * t, z - az - dz * t));
+  }
+  return best;
+}
+
 /** The pier runs south from the beach; one walks on it at this height. */
 export const PIER = { x: 0, half: 1.35, from: -20.4, to: -31.5, y: 0.82 };
 /** The footbridge to the islet, once it is built. */

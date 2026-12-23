@@ -8,7 +8,7 @@ export const PAL = { ink: '#3b2f3a', soft: '#7d6a62', paper: '#fffaf0', coral: '
 const DECOR_NAMES = ['flowers', 'pond', 'scarecrow', 'swing', 'parasol', 'hammock', 'garland', 'telescope', 'birdbath', 'signpost', 'pinwheels', 'castle'].map((n) => 'x-' + n);
 const each = (names: string): string[] => names.split(' ');
 export const PROPS = [
-  ...[0, 1, 2, 3].flatMap((s) => ['leaf' + s, 'bush' + s, 'tuft' + s]), ...CROP_IDS.map((c) => 'c-' + c), ...each('wood stone rope glass curio clam crab kelp').map((n) => 'd-' + n), ...DECOR_NAMES,
+  ...[0, 1, 2, 3].flatMap((s) => ['leaf' + s, 'bush' + s, 'tuft' + s, 'edge' + s, 'posy' + s]), 'pebble', ...CROP_IDS.map((c) => 'c-' + c), ...each('wood stone rope glass curio clam crab kelp').map((n) => 'd-' + n), ...DECOR_NAMES,
   ...each('pine0 pine3 rock reed hut oto shed guest stall glass pump vane bath board bench lamp well0 well1 bed0 bed1 sprout young fruit oranges pier0 pier1 bridge rowboat bibiboat ferry bell mud0 mud1 frame stump site shrine buoy rod can'),
 ];
 export const FIGURE: Record<Who | 'hero', string> = { ...(Object.fromEntries(PEOPLE.map((w) => [w, w])) as Record<Who, string>), oto: 'p-oto', hero: 'hero' };

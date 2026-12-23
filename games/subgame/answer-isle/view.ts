@@ -4,7 +4,7 @@ import type { Emitter, Fx, ParticleDef } from '../../../engine/api/fx';
 import { stage3d, type Part, type Stage3D, type Thing } from '../../../engine/api/stage3d';
 import { DECOR_IDS, PEOPLE, STUFF, type Who } from './data';
 import { FIGURE, H, LIGHT, W, isDark, moodOf } from './look';
-import { BEDS, BRIDGE, DECOR, DRIFT, FRUITS, GROWTH, PIER, PLACES, SHELLS, Ways, ground, type PlaceId, type Spot } from './map';
+import { BEDS, BRIDGE, DECOR, DRIFT, FRUITS, GROWTH, PATHS, PIER, PLACES, SHELLS, Ways, ground, toPath, type PlaceId, type Spot } from './map';
 import type { Isle } from './rules';
 
 const RAD = Math.PI / 180;
@@ -144,10 +144,21 @@ export class View {
       green(x, z).push({ kind: 'glb', name, at: [x, ground(x, z) - 0.02, z], turn: [0, (x * 73 + z * 41) % 360, 0], scale: size * (kind === 'leaf' ? 1.25 : kind === 'pine' ? 1.2 : 1) });
       if (kind !== 'reed') dark(x, z, (kind === 'leaf' ? 1.1 : kind === 'pine' ? 0.95 : 0.65) * size);
     }
-    for (let i = 0; i < 110; i++) {
-      const x = -15 + ((i * 37.7) % 31), z = -14 + ((i * 53.3) % 37), y = ground(x, z);
-      if (y > 0.75 && !this.nearPath(x, z)) green(x, z).push({ kind: 'glb', name: 'tuft' + s, at: [x, y, z], turn: [0, i * 47, 0], scale: 0.8 + (i % 5) * 0.1 });
+    // Small things in the grass: tufts, patches of the season, pebbles.
+    for (let i = 0; i < 150; i++) {
+      const x = -15 + ((i * 37.7) % 31), z = -14 + ((i * 53.3) % 37), y = ground(x, z), name = i % 5 === 1 || i % 5 === 3 ? 'posy' + s : i % 10 === 4 ? 'pebble' : 'tuft' + s;
+      if (y > 0.75 && toPath(x, z) > 1.35 && !this.taken(x, z)) green(x, z).push({ kind: 'glb', name, at: [x, y, z], turn: [0, i * 47, 0], scale: 0.85 + (i % 5) * 0.1 });
     }
+    // Grass that hangs over the edges of the paths, here and there.
+    PATHS.forEach((way, n) => {
+      for (let i = 1; i < way.length; i++) {
+        const [ax, az] = way[i - 1], [bx, bz] = way[i], l = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / l, uz = (bz - az) / l;
+        for (let k = 0, t = 0.5; t < l - 0.2; k++, t += 0.75 + ((k * 7 + n * 3) % 5) * 0.28) {
+          const e = (k + n) % 2 ? 1 : -1, x = ax + ux * t - uz * e * 0.88, z = az + uz * t + ux * e * 0.88, y = ground(x, z);
+          if (y > 0.8 && toPath(x, z) > 0.84 && !this.taken(x, z)) green(x, z).push({ kind: 'glb', name: 'edge' + s, at: [x, y, z], turn: [0, (Math.atan2(uz * e, -ux * e) * 180) / Math.PI, 0], scale: 0.85 + (k % 3) * 0.15 });
+        }
+      }
+    });
     zones.forEach((parts, i) => {
       if (!parts.length) return;
       const at = parts.map((p) => (p as unknown as { at: number[] }).at), side = (k: number, f: (...v: number[]) => number): number => f(...at.map((a) => a[k]));
@@ -198,9 +209,10 @@ export class View {
     Object.assign(this.cam, { x: this.hero.x, y: this.hero.y + 0.8, z: this.hero.z });
     this.sky();
   }
-  private nearPath(x: number, z: number): boolean {
+  /** Whether something stands or may be built there. */
+  private taken(x: number, z: number): boolean {
     if (!this.ways.free(this.ways.cellAt(x, z), -9)) return true;
-    if (Math.abs(x) < 0.9 && z < -4) return true;
+    if (Object.values(PLACES).some((p) => p.w && Math.abs(p.x - x) < p.w + 0.3 && Math.abs(p.z - z) < p.d + 0.3)) return true;
     return BEDS.some((b) => Math.abs(b.x - x) < 1.3 && Math.abs(b.z - z) < 1.3);
   }
 

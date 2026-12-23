@@ -104,6 +104,49 @@ def tuft(k):
 
 
 # ── houses ──
+def edge(k):
+    """Short grass that hangs over the edge of a path (towards +z)."""
+    def fn(f, c):
+        r, col = rnd(6 + k), ['#76b848', '#4f9f42', '#c39d45', '#dbe5ec'][k]
+        for i in range(7):
+            x, h, lean = -0.42 + i * 0.14, r.uniform(0.12, 0.24), r.uniform(0.06, 0.2)
+            f.pipe([(x, -0.03, r.uniform(-0.08, 0.02)), (x + r.uniform(-0.06, 0.06), h, lean)], [0.045, 0.006], col, 3)
+    return fn
+
+
+def posy(k):
+    """A patch that belongs to the season: flowers, fallen leaves with a mushroom, red berries in the snow."""
+    def fn(f, c):
+        r = rnd(20 + k)
+        if k == 2:
+            for i in range(11):
+                x, z = r.uniform(-0.6, 0.6), r.uniform(-0.45, 0.45)
+                f.lathe((x, 0.015, z), [(0.085, 0), (0, 0.018)], ['#d8622c', '#e8a02e', '#b8432a'][i % 3], 5)
+            for x, z, s in ((0.1, 0.05, 1), (-0.12, 0.14, 0.7)):
+                f.pipe([(x, 0, z), (x, 0.14 * s, z)], 0.035 * s, '#f3e6cf', 5)
+                f.lathe((x, 0.12 * s, z), [(0.12 * s, 0), (0.08 * s, 0.07 * s), (0, 0.1 * s)], '#c8553a', 8)
+            return
+        if k == 3:
+            for i in range(4):
+                x, z = r.uniform(-0.3, 0.3), r.uniform(-0.2, 0.2)
+                top = (x * 1.8, r.uniform(0.28, 0.42), z * 1.8)
+                f.pipe([(x, -0.03, z), top], [0.018, 0.01], '#7b6656', 3)
+                f.lathe(top, [(0, -0.05), (0.05, 0), (0, 0.05)], '#d8443c', 5)
+            return
+        tones = [['#ff8fb0', '#ffd34d'], ['#6f8df0', '#ffffff']][k]
+        for i in range(9):
+            x, z, h = r.uniform(-0.5, 0.5), r.uniform(-0.36, 0.36), r.uniform(0.13, 0.26)
+            f.pipe([(x, -0.02, z), (x, h, z)], 0.012, '#4f9a3f', 3)
+            f.lathe((x, h, z), [(0.02, -0.02), (0.075, 0.035), (0, 0.02)], tones[i % 3 == 0], 6)
+            f.pipe([(x, 0.0, z), (x + 0.08, 0.08, z + 0.03)], [0.03, 0.006], '#5fae45', 3)
+    return fn
+
+
+def pebble(f, c):
+    for x, z, s, t in ((0, 0, 0.2, 10), (0.24, 0.08, 0.13, 50), (-0.12, 0.2, 0.1, -20)):
+        f.block((x, s * 0.2, z), (s, s * 0.6, s * 0.85), '#b5ada2', 0.03, (0, t, 5), '#8f867c', 0.75)
+
+
 def roof(f, w, d, y, h, color, color2, over=0.32, rows=5):
     """Two slopes of shingles that fall to the left and the right."""
     l, a = math.hypot(w / 2 + over, h), math.degrees(math.atan2(h, w / 2 + over))
@@ -435,8 +478,8 @@ def cloud(f, c):
 
 ALL = {}
 for k in range(4):
-    ALL.update({f'leaf{k}': (leaf(k), 520, 4), f'bush{k}': (bush(k), 260, 2), f'tuft{k}': (tuft(k), 0, 1.2)})
-ALL.update({'pine0': (pine(0), 460, 4.6), 'pine3': (pine(3), 560, 4.6), 'rock': (rock, 0, 2.4), 'reed': (reed, 0, 2)})
+    ALL.update({f'leaf{k}': (leaf(k), 520, 4), f'bush{k}': (bush(k), 260, 2), f'tuft{k}': (tuft(k), 0, 1.2), f'edge{k}': (edge(k), 0, 1.4), f'posy{k}': (posy(k), 0, 1.6)})
+ALL.update({'pine0': (pine(0), 460, 4.6), 'pine3': (pine(3), 560, 4.6), 'rock': (rock, 0, 2.4), 'pebble': (pebble, 0, 1), 'reed': (reed, 0, 2)})
 for n, fn, s in (('hut', hut, 5.4), ('oto', oto, 4.6), ('shed', shed, 4), ('guest', guest, 7), ('stall', stall, 4.6), ('glass', glass, 6), ('pump', pump, 5.4), ('vane', vane, 2.4), ('bath', bath, 5), ('board', board, 2.6),
                  ('bench', bench, 2), ('lamp', lamp, 3), ('well0', well(False), 2.6), ('well1', well(True), 3.4), ('bed0', bed(False), 2), ('bed1', bed(True), 2), ('oranges', oranges, 2), ('sprout', sprout, 1.6), ('young', young, 1.6)):
     ALL[n] = (fn, 0, s)
