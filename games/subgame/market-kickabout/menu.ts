@@ -2,33 +2,36 @@
 
 import { Panel, type Screen } from './kit';
 import type { Mode, Setup } from './link';
-import { DUST, GOLD, INK, RED, STALLS, type Stall } from './look';
+import { CREAM, DUST, INK, RED, STALLS, type Stall } from './look';
 import type { Team } from './rules';
 
 export interface Choice { mine: Stall; theirs: Stall; skill: number }
 export const choiceOf = (s: Screen): Choice => { const c = { mine: 'fish', theirs: 'flowers', skill: 0, ...s.ctx.save.get<Partial<Choice>>('choice', {}) } as Choice; if (c.mine === c.theirs) c.theirs = STALLS.find((n) => n !== c.mine)!; return c; };
 
-/** Four badges in a row, one of them chosen; `other` is taken by the other team. */
-export function stalls(s: Screen, p: Panel, x: number, y: number, name: string, tag: string, now: () => Stall, other: () => Stall | null, pick: (n: Stall) => void): () => void {
+/** Four badges in a row, one of them chosen. Taking the other team's stall changes the two about. */
+export function stalls(s: Screen, p: Panel, x: number, y: number, name: string, tag: string, now: () => Stall, pick: (n: Stall) => void): () => void {
   p.text(x, y + 78, s.say(name), 22, DUST);
   const cups = s.ctx.save.get<Stall[]>('cups', []);
   const marks = STALLS.map((n, i) => {
-    const px = x - 159 + i * 106, mark = s.box(px, y, 104, 104, GOLD, 91, 52);
-    p.parts.push(mark);
-    const plate = p.button(px, y, 92, 92, '', 'wood', tag + n, () => pick(n), 'badge-' + n);
-    void plate;
-    p.text(px, y - 62, s.say(n), 18, INK);
+    const px = x - 159 + i * 106, mark = chosen(s, p, px, y, 100, 100);
+    const plate = p.button(px, y, 88, 88, '', 'wood', tag + n, () => pick(n), 'badge-' + n), word = p.text(px, y - 66, s.say(n), 19, INK);
     if (name === 'mine' && cups.includes(n)) p.pic('cup', px + 36, y + 34, 0.2);
-    return { n: n, mark: mark, plate: plate };
+    return { n: n, on: (v: boolean): void => { mark(v); plate.alpha = v ? 1 : 0.62; word.alpha = v ? 1 : 0.6; } };
   });
-  const draw = (): void => { for (const m of marks) { m.mark.visible = m.n === now(); m.plate.alpha = m.n === other() ? 0.45 : 1; } };
+  const draw = (): void => { for (const m of marks) m.on(m.n === now()); };
   draw();
   return draw;
 }
+/** The mark of what is chosen: a strong red plate around it, while the others stay pale. */
+function chosen(s: Screen, p: Panel, x: number, y: number, w: number, h: number): (on: boolean) => void {
+  const all = [s.box(x, y, w + 14, h + 14, CREAM, 90, 20), s.box(x, y, w + 8, h + 8, RED, 91, 18)];
+  p.parts.push(...all);
+  return (on) => { for (const a of all) a.visible = on; };
+}
 export function strength(s: Screen, p: Panel, x: number, y: number, now: () => number, pick: (n: number) => void): () => void {
   p.text(x, y + 60, s.say('level'), 22, DUST);
-  const marks = [0, 1, 2].map((i) => { const px = x - 190 + i * 190, mark = s.box(px, y, 184, 72, GOLD, 91, 22); p.parts.push(mark); p.button(px, y, 174, 62, s.say('skill' + i), (['wood', 'blue', 'red'] as const)[i], 'skill' + i, () => pick(i)); return mark; });
-  const draw = (): void => marks.forEach((m, i) => { m.visible = i === now(); });
+  const marks = [0, 1, 2].map((i) => { const px = x - 190 + i * 190, mark = chosen(s, p, px, y, 170, 60), plate = p.button(px, y, 168, 58, s.say('skill' + i), 'wood', 'skill' + i, () => pick(i)); return (v: boolean): void => { mark(v); plate.alpha = v ? 1 : 0.62; }; });
+  const draw = (): void => marks.forEach((m, i) => m(i === now()));
   draw();
   return draw;
 }
@@ -39,10 +42,10 @@ export function before(s: Screen, mode: Mode, done: () => void): Panel {
   const p: Panel = new Panel(s, 1040, cup ? 480 : 640, s.say(mode), () => shut());
   const draws: (() => void)[] = [], draw = (): void => draws.forEach((f) => f());
   const set = (key: 'mine' | 'theirs') => (n: Stall): void => { const o = key === 'mine' ? 'theirs' : 'mine'; if (c[o] === n) c[o] = c[key]; c[key] = n; draw(); };
-  if (cup) draws.push(stalls(s, p, 0, 26, 'mine', 'mine-', () => c.mine, () => null, set('mine')));
+  if (cup) draws.push(stalls(s, p, 0, 26, 'mine', 'mine-', () => c.mine, set('mine')));
   else {
-    draws.push(stalls(s, p, -236, 78, duo ? 'left' : 'mine', 'mine-', () => c.mine, () => c.theirs, set('mine')));
-    draws.push(stalls(s, p, 236, 78, duo ? 'right' : 'theirs', 'theirs-', () => c.theirs, () => c.mine, set('theirs')));
+    draws.push(stalls(s, p, -236, 78, duo ? 'left' : 'mine', 'mine-', () => c.mine, set('mine')));
+    draws.push(stalls(s, p, 236, 78, duo ? 'right' : 'theirs', 'theirs-', () => c.theirs, set('theirs')));
   }
   if (duo) p.text(0, -106, s.say('hintDuo'), 20, INK, 860);
   else if (cup) p.text(0, -92, s.say('cupText'), 21, INK, 800);
@@ -72,8 +75,8 @@ export function help(s: Screen, done: () => void): Panel {
     p.left(-350, y - 18, s.say('help' + (i + 1) + 'Text'), 19, INK, 780);
   });
   p.text(0, -128, s.say('help4'), 19, INK, 900);
-  p.text(0, -166, s.say('hintKeys'), 17, DUST, 960);
-  p.text(0, -194, s.say('hintPad'), 17, DUST, 960);
+  p.text(0, -166, s.say('hintKeys'), 19, DUST, 960);
+  p.text(0, -194, s.say('hintPad'), 19, DUST, 960);
   p.button(0, -250, 230, 70, s.say('back'), 'wood', 'back', shut);
   return p;
 }

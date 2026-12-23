@@ -1,0 +1,155 @@
+{
+  "en": {
+    "goal": "The market is closed, the shutters are down, and four stalls want to know who plays best. Score more goals than the other stall in three minutes.",
+    "steps": [
+      "You move one of three players, the one with the coloured ring and the arrow over the head. The keeper plays alone.",
+      "Bring the ball toward the other goal. A mark on the ground shows which mate would get your pass.",
+      "Hold shoot and let go when the bar reaches the line. Letting go early gives a soft shot, too late sends the ball over the goal. A mark in the goal shows where it goes; push up or down to choose the corner.",
+      "Without the ball, pass changes to the player nearest to it and shoot makes your player slide for it.",
+      "Crates stand all round, so the ball never leaves the yard: play it against them. If it is level after three minutes, the next goal wins.",
+      "Market cup: three evenings against the three other stalls, each one stronger. Two people can play at one device, against each other or together. Online up to four people meet with a code or a link, and the computer takes the free places."
+    ],
+    "controls": [
+      {
+        "input": "W A S D or arrow keys / left stick / stick on the screen",
+        "does": "Move"
+      },
+      {
+        "input": "K or Space / A / blue button",
+        "does": "Pass; without the ball: change player; the keeper throws the ball out"
+      },
+      {
+        "input": "Hold and release L / hold and release X / red button",
+        "does": "Shoot; without the ball: slide"
+      },
+      {
+        "input": "Shift / B / green button",
+        "does": "Run faster while the breath lasts"
+      },
+      {
+        "input": "Two at one keyboard, left: W A S D, F, G, left Shift",
+        "does": "Move, pass, shoot, run"
+      },
+      {
+        "input": "Two at one keyboard, right: arrow keys, K, L, M",
+        "does": "Move, pass, shoot, run"
+      },
+      {
+        "input": "Esc or P / Y / button at the upper left",
+        "does": "Take a break"
+      },
+      {
+        "input": "Arrow keys and Enter / left stick or cross and A, B",
+        "does": "In the menus: choose, press, go back"
+      }
+    ],
+    "tips": [
+      "Pass before they reach you: a mate runs free on the far side again and again.",
+      "The keeper stands in the middle. Shots into the corners go in far more often.",
+      "Do not run all the time. The green bar over the head is your breath.",
+      "If your line breaks online, open the page again: the computer plays for you until you are back."
+    ]
+  },
+  "ja": {
+    "goal": "市場は店じまい。シャッターが下りたら、四つの店の腕くらべです。三分間で相手の店より多くゴールを決めれば勝ちです。",
+    "steps": [
+      "動かすのは三人のうち一人、足もとに色の輪、頭の上に矢印がある選手です。キーパーは自動で動きます。",
+      "ボールを相手のゴールへ運びます。パスを受ける味方は、地面のしるしでわかります。",
+      "シュートを長押しし、ゲージが線まで来たら離します。早いと弱く、遅すぎるとゴールの上へ外れます。ゴールのしるしが狙う場所で、上下に倒すとコースを選べます。",
+      "ボールがない時は、パスでボールに近い選手に替わり、シュートでスライディングします。",
+      "まわりは木箱なので、ボールは外に出ません。箱に当てて使えます。三分で同点なら、次の一点で決まります。",
+      "市場カップは三晩で三つの店と戦い、だんだん強くなります。一台で二人なら対戦も協力もできます。オンラインは番号かリンクで四人まで集まり、空きはコンピューターが入ります。"
+    ],
+    "controls": [
+      {
+        "input": "W A S D・矢印キー / 左スティック / 画面のスティック",
+        "does": "移動"
+      },
+      {
+        "input": "K・スペース / A / 青いボタン",
+        "does": "パス。ボールがない時は選手を替える。キーパーが持っている時は投げる"
+      },
+      {
+        "input": "L を長押しして離す / X を長押しして離す / 赤いボタン",
+        "does": "シュート。ボールがない時はスライディング"
+      },
+      {
+        "input": "Shift / B / 緑のボタン",
+        "does": "息が続くあいだ速く走る"
+      },
+      {
+        "input": "キーボード一台で二人・左：W A S D、F、G、左 Shift",
+        "does": "移動、パス、シュート、走る"
+      },
+      {
+        "input": "キーボード一台で二人・右：矢印キー、K、L、M",
+        "does": "移動、パス、シュート、走る"
+      },
+      {
+        "input": "Esc・P / Y / 左上のボタン",
+        "does": "ひと休み"
+      },
+      {
+        "input": "矢印キーと Enter / 左スティック・十字キーと A、B",
+        "does": "メニューで選ぶ、決める、戻る"
+      }
+    ],
+    "tips": [
+      "囲まれる前にパスを出しましょう。反対側で味方が空いています。",
+      "キーパーは真ん中にいます。すみを狙うとずっと入りやすくなります。",
+      "走りっぱなしは禁物です。頭の上の緑のゲージが息の残りです。",
+      "オンラインで切れても、ページを開き直せば戻れます。それまではコンピューターが代わりに動きます。"
+    ]
+  },
+  "zh": {
+    "goal": "菜市场收摊了，卷帘门一拉，四个摊位要比比谁踢得好。三分钟里比对面的摊位多进球就赢。",
+    "steps": [
+      "你控制三个人中的一个，就是脚下有彩色圆圈、头上有箭头的那个。守门员自己守。",
+      "把球带向对方球门。地上的标记告诉你，现在传球会传给哪个队友。",
+      "按住射门，蓄力条到了线就松手。松早了没力气，松晚了会踢高。球门里的标记就是球要去的地方，推上下可以选角度。",
+      "没有球的时候：按传球换成离球最近的人，按射门就滑铲抢球。",
+      "四周都是木箱，球不会出界，可以踢到箱子上弹回来。三分钟踢平，下一个球定胜负。",
+      "市场杯：三个晚上对三个摊位，一个比一个强。一台设备可以两个人玩，对战或者同队都行。联网用号码或链接最多凑四个人，空位由电脑补上。"
+    ],
+    "controls": [
+      {
+        "input": "W A S D 或方向键 / 左摇杆 / 屏幕上的摇杆",
+        "does": "移动"
+      },
+      {
+        "input": "K 或空格 / A / 蓝色按钮",
+        "does": "传球；没球时换人；守门员抱住球时扔出来"
+      },
+      {
+        "input": "按住 L 再松开 / 按住 X 再松开 / 红色按钮",
+        "does": "射门；没球时滑铲"
+      },
+      {
+        "input": "Shift / B / 绿色按钮",
+        "does": "体力够的时候跑得更快"
+      },
+      {
+        "input": "一个键盘两个人，左边：W A S D、F、G、左 Shift",
+        "does": "移动、传球、射门、快跑"
+      },
+      {
+        "input": "一个键盘两个人，右边：方向键、K、L、M",
+        "does": "移动、传球、射门、快跑"
+      },
+      {
+        "input": "Esc 或 P / Y / 左上角按钮",
+        "does": "歇一会儿"
+      },
+      {
+        "input": "方向键和 Enter / 左摇杆或十字键和 A、B",
+        "does": "在菜单里：选择、按下、返回"
+      }
+    ],
+    "tips": [
+      "别等人围上来才传，另一边总有队友跑出空位。",
+      "守门员站在中间，射两边的角落容易进得多。",
+      "别一直跑。头上的绿条就是体力。",
+      "联网时断线了，重新打开网页就能接着踢，这段时间由电脑替你踢。"
+    ]
+  }
+}

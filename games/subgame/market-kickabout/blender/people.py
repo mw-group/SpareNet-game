@@ -10,6 +10,7 @@ import os
 import sys
 
 import bpy
+import numpy as np
 
 here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(here, '..', '..', 'art-tool', 'blender'))
@@ -17,6 +18,24 @@ import sculpt as S  # noqa: E402
 from sculpt import Clay, bake, dress, picture, save, skeleton, turn, weld  # noqa: E402
 
 INK, WHITE = '#2a1d22', '#f6efe0'
+
+
+def calm(ob):
+    """Corners of one point share a colour where the faces round it are painted alike: a third of the size."""
+    mesh = ob.data
+    col, at = np.empty(len(mesh.loops) * 4), np.empty(len(mesh.loops), int)
+    layer = mesh.color_attributes['Col']
+    layer.data.foreach_get('color', col)
+    mesh.loops.foreach_get('vertex_index', at)
+    col = col.reshape(-1, 4)
+    n = len(mesh.vertices)
+    total = np.zeros((n, 4))
+    np.add.at(total, at, col)
+    mean = total / np.maximum(np.bincount(at, minlength=n), 1)[:, None]
+    far = np.zeros(n)
+    np.maximum.at(far, at, np.abs(np.sqrt(np.maximum(col, 0)) - np.sqrt(np.maximum(mean[at], 0))).max(1))
+    col = np.where((far[at] < 0.075)[:, None], mean[at], col)
+    layer.data.foreach_set('color', col.ravel())
 
 
 def person(o):
@@ -112,6 +131,8 @@ def person(o):
     body = bake(low, 'body', 0.0125, o.get('faces', 1900), crisp=True, shade=0.6, noise=0.03)
     skull = bake(top, 'skull', 0.012, 1150, crisp=True, shade=0.5, noise=0.03)
     marks = bake(fine, 'marks', 0.0045, 480, crisp=True, shade=0.1, noise=0)
+    for ob in (body, skull, marks):
+        calm(ob)
     arm = skeleton(o['name'], bones)
     dress(arm, [weld([body, skull, marks])])
     return arm
@@ -215,10 +236,10 @@ def flowers(o, c, f, P, H, R):
 
 
 PALE, WARM, TAN, BROWN = '#f3c6a0', '#e8b088', '#c98a5c', '#8a5638'
-FISH = dict(wear=fish, shirt='#f1ede2', cuff='#ffffff', legs='#24406b', apron='#2676b8', boots='#f4f2ea', boots2='#3f8fd0')
+FISH = dict(wear=fish, shirt='#8cc8f4', cuff='#ffffff', legs='#1d3560', apron='#1f62ae', boots='#f4f2ea', boots2='#3f8fd0')
 GREENS = dict(wear=greens, shirt='#4c9c3f', cuff='#a9d46a', legs='#7a6038', apron='#8a5a34', boots='#4a3626', boots2='#a9d46a', band='#c23b2c')
 BAKERY = dict(wear=bakery, shirt='#ec8a2c', cuff='#f7b765', legs='#6b4a3a', apron='#fbf3df', boots='#7c2f24', boots2='#f7b765')
-FLOWERS = dict(wear=flowers, shirt='#f7d5df', cuff='#ffffff', legs='#a8327c', apron='#c23f8e', boots='#f2b632', boots2='#fff0c0', scarf='#7a4fb0', petal='#ffffff')
+FLOWERS = dict(wear=flowers, shirt='#f787bd', cuff='#ffffff', legs='#8a2468', apron='#c22f86', boots='#f2b632', boots2='#fff0c0', scarf='#7a4fb0', petal='#ffffff')
 KINDS = {
     'fish0': dict(FISH, skin=WARM, hair='#3a2a28', cut='short', beard='full', tall=1.08, wide=1.14, belly=0.8, shirt='#ffcf4a', cuff='#ffe28c', glove='#ff7a30', glove2='#ffb070'),
     'fish1': dict(FISH, skin=TAN, hair='#2a1c1e', cut='tail', tall=1.02, wide=0.98),

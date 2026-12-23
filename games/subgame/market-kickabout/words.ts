@@ -52,7 +52,7 @@ export const WORDS: Record<string, Line> = {
   help2Text: ['Hold, then let go. Longer is harder; too long goes over. Push up or down for the corner. Without the ball: slide.', '長押しして離す。長いほど強く、長すぎると上へ外れる。上下でコースを選ぶ。ボールがない時はスライディング。', '按住再松开。越久越有力，太久会踢高。推上下选角度。没球时：滑铲抢球。'],
   help3: ['Run', '走る', '快跑'],
   help3Text: ['Faster while your breath lasts.', '息が続くあいだ速く走る。', '体力够的时候跑得更快。'],
-  help4: ['Your keeper plays by himself. When he holds the ball, press pass to throw it out.', 'キーパーは自動。キャッチしたらパスで投げる。', '守门员自己守。他抱住球时，按传球就扔出来。'],
+  help4: ['Your keeper plays alone. With the ball in the keeper’s hands, press pass to throw it out.', 'キーパーは自動。キャッチしたらパスで投げる。', '守门员自己守。他抱住球时，按传球就扔出来。'],
   // Online
   create: ['Open a yard', '部屋を作る', '开一个场地'],
   join: ['Join a friend', '友達の部屋へ', '加入朋友'],

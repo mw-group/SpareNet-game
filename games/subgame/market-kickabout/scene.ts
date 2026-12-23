@@ -3,9 +3,11 @@
 import type { Ctx } from '../../../engine/api/core';
 import { stage3d, type Stage3D, type Thing } from '../../../engine/api/stage3d';
 import { MINE, TINT, type Stall } from './look';
-import { BALL, BAR, CHEER, DEEP, DIVE, DOWN, GOAL, GOALED, HOLD, KICK, LONG, OVER, SLIDE, WIDE, way, type Match } from './rules';
+import { BALL, BAR, CHEER, DEEP, DIVE, DOWN, GOAL, GOALED, HOLD, KICK, LONG, OVER, PLAY, SLIDE, WIDE, way, type Match } from './rules';
 
 const TURN = 180 / Math.PI;
+/** The ball is drawn larger than it counts, so that it is never lost from sight. */
+const BIG = 1.72;
 const soft = (now: number, to: number, rate: number, dt: number): number => now + (to - now) * (1 - Math.exp(-rate * dt));
 
 interface Figure { it: Thing; shadow: Thing; last: string; face: number }
@@ -14,7 +16,7 @@ export class Yard {
   readonly stage: Stage3D;
   figures: Figure[] = [];
   private ball: Thing; private roll: Thing; private ballShadow: Thing;
-  private rings: Thing[] = []; private arrows: Thing[] = []; private target: Thing; private spot: Thing; private corner: Thing;
+  private rings: Thing[] = []; private arrows: Thing[] = []; private target: Thing; private spot: Thing; private corner: Thing; private holder: Thing;
   private eye = { x: 0, y: 9, z: -14, tx: 0, ty: 0.5, tz: 0, fov: 40 };
   private spin = { x: 0, z: 0 };
   /** Last kind of kick of every figure, told by the match's news. */
@@ -43,11 +45,15 @@ export class Yard {
     g.model('target', [{ kind: 'ring', radius: 0.42, thick: 0.03, sides: 24, color: '#ffffff', bright: true }], 'shine');
     g.model('spot', [{ kind: 'ring', radius: 0.3, thick: 0.035, sides: 20, color: '#ffffff', bright: true }], 'shine');
     g.model('corner', [{ kind: 'ring', radius: 0.24, thick: 0.045, sides: 20, turn: [0, 0, 90], color: '#ff5a3c', bright: true }], 'shine');
+    g.model('holder', [{ kind: 'ring', radius: 0.56, thick: 0.07, sides: 28, color: '#ff4a2e', bright: true }], 'shine');
+    this.holder = g.add('holder', { visible: false });
     this.target = g.add('target', { visible: false }); this.spot = g.add('spot', { visible: false }); this.corner = g.add('corner', { visible: false });
-    for (let i = 0; i < 8; i++) this.figures.push({ it: g.add(stalls[i >> 2] + (i & 3)), shadow: g.add('shade', { y: 0.015, rx: 90, scale: 1.25 }), last: '', face: 0 });
-    this.ballShadow = g.add('shade', { y: 0.02, rx: 90, scale: 0.6 });
+    for (let i = 0; i < 8; i++) this.figures.push({ it: g.add(stalls[i >> 2] + (i & 3)), shadow: g.add('shade', { y: 0.015, rx: 90, scale: 1.4 }), last: '', face: 0 });
+    for (const f of this.figures) f.it.scale(1.14);
+    g.card('dot', { image: 'shadow-ball', height: 1, width: 1, origin: 'middle', paint: 'clear' });
+    this.ballShadow = g.add('dot', { y: 0.03, rx: 90, scale: 0.6 });
     this.ball = g.add(null); this.roll = g.add('ball', { parent: this.ball });
-    this.roll.scale(1.22);
+    this.roll.scale(BIG);
   }
 
   /** What the figure does right now. */
@@ -84,9 +90,9 @@ export class Yard {
     }
     // The ball rolls the way it goes.
     const [x, y, z] = at(8), b = this.ball, dx = x - b.x, dz = z - b.z, l = Math.hypot(dx, dz);
-    if (l < 2 && l > 1e-4) { this.spin.x += (dz / BALL / 1.22) * TURN; this.spin.z -= (dx / BALL / 1.22) * TURN; }
-    b.x = x; b.y = y + BALL * 0.22; b.z = z; this.roll.rx = this.spin.x % 360; this.roll.rz = this.spin.z % 360;
-    this.ballShadow.x = x; this.ballShadow.z = z; this.ballShadow.scale(0.55 + Math.min(0.6, y * 0.16));
+    if (l < 2 && l > 1e-4) { this.spin.x += (dz / BALL / BIG) * TURN; this.spin.z -= (dx / BALL / BIG) * TURN; }
+    b.x = x; b.y = y + BALL * (BIG - 1); b.z = z; this.roll.rx = this.spin.x % 360; this.roll.rz = this.spin.z % 360;
+    this.ballShadow.x = x; this.ballShadow.z = z; this.ballShadow.scale(0.74 + Math.min(0.5, y * 0.12));
     // A net that caught the ball swings back softly.
     for (let i = 0; i < 2; i++) { this.bulge[i] = soft(this.bulge[i], 0, 3, dt); this.nets[i].x = (i ? 1 : -1) * (LONG + DEEP + this.bulge[i] * 0.22); }
   }
@@ -97,13 +103,17 @@ export class Yard {
 
   /** The rings of the people: person p moves figure i. */
   marks(who: { p: number; i: number }[], at: (i: number) => [number, number, number], now: number, m: Match): void {
+    // Whoever has the ball and is moved by nobody stands on a red ring: the ball itself may be out of sight behind the figure.
+    const o = m.owner, held = o >= 0 && m.phase === PLAY && !who.some((q) => q.i === o), h = this.holder;
+    h.visible = held;
+    if (held) { const [x, , z] = at(o); h.x = x; h.z = z; h.y = 0.035; }
     for (let p = 0; p < 4; p++) {
       const w = who.find((q) => q.p === p), on = !!w && w.i >= 0 && m.phase !== OVER, ring = this.rings[p], arrow = this.arrows[p];
       ring.visible = arrow.visible = on;
       if (!on) continue;
       const [x, , z] = at(w.i);
       ring.x = x; ring.z = z; ring.y = 0.04; ring.ry = 90 - this.figures[w.i].face * TURN;
-      arrow.x = x; arrow.z = z; arrow.y = 2.0 + Math.sin(now * 2.2) * 0.04; arrow.ry = 45;
+      arrow.x = x; arrow.z = z; arrow.y = 2.22 + Math.sin(now * 2.2) * 0.04; arrow.ry = 45;
     }
   }
   /** Where a pass would go, where a high ball comes down, which corner a shot goes for. */
@@ -118,7 +128,7 @@ export class Yard {
   look(dt: number, x: number, z: number, near: { x: number; z: number } | null, first = false): void {
     const e = this.eye, k = first ? 1e3 : near ? 1.7 : 2.6;
     const to = near ? { x: near.x * 0.86, y: 3.6, z: near.z - 6.4, tx: near.x, ty: 0.95, tz: near.z, fov: 40 }
-      : { x: Math.max(-5.4, Math.min(5.4, x * 0.82)), y: 8.7, z: -13.4 + z * 0.1, tx: Math.max(-5.6, Math.min(5.6, x * 0.86)), ty: 0.2, tz: -0.35 + z * 0.16, fov: 41 };
+      : { x: Math.max(-7, Math.min(7, x * 0.88)), y: 7.3, z: -11.4 + z * 0.52, tx: Math.max(-7.2, Math.min(7.2, x * 0.92)), ty: 0.3, tz: 0.25 + z * 0.62, fov: 36 };
     for (const n of ['x', 'y', 'z', 'tx', 'ty', 'tz', 'fov'] as const) e[n] = soft(e[n], to[n], k, dt);
     this.stage.view.fov = e.fov;
     this.stage.view.look({ x: e.x, y: e.y, z: e.z }, { x: e.tx, y: e.ty, z: e.tz });

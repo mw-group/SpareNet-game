@@ -29,6 +29,7 @@ export class Screen {
   backs: (() => void)[] = [];
   /** False while the sticks and buttons belong to the match. */
   browse = true;
+  private fresh = false;
 
   constructor(ctx: Ctx) {
     this.ctx = ctx;
@@ -60,7 +61,9 @@ export class Screen {
   private steer(dt: number): void {
     const { input } = this.ctx;
     this.spots = this.spots.filter((s) => s.actor.alive);
-    if (!this.browse) { this.hideFrame(); this.at = null; return; }
+    if (!this.browse) { this.hideFrame(); this.at = null; this.fresh = true; return; }
+    // The press that opened a panel must not also close it.
+    if (this.fresh) { this.fresh = false; return; }
     const top = this.spots.reduce((n, s) => Math.max(n, s.actor.visible ? s.layer : -1), -1), open = this.spots.filter((s) => s.layer === top && s.actor.visible);
     if (this.at && !open.includes(this.at)) { this.at = null; if (this.frame.length && open.length) this.focus(open[0]); }
     const a = input.stick('moveA'), b = input.stick('moveB'), x = a.x + b.x, y = a.y + b.y;

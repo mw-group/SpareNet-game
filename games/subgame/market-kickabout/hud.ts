@@ -29,9 +29,26 @@ class Bars {
   }
 }
 
+/** A pointer at the edge of the picture to someone or something that has left it. */
+class Edge {
+  private parts: Actor[];
+  constructor(s: Screen, color: string) {
+    this.parts = [s.box(0, 0, 42, 42, EDGE_COLOR, L.hud + 2, 21), s.box(0, 0, 32, 32, color, L.hud + 3, 16), s.box(0, 0, 22, 8, color, L.hud + 3, 3), s.box(0, 0, 22, 8, color, L.hud + 3, 3)];
+    this.show(null);
+  }
+  show(at: { x: number; y: number } | null): void {
+    const w = W / 2 - 58, h = H / 2 - 58, out = !!at && (Math.abs(at.x) > W / 2 - 6 || Math.abs(at.y) > H / 2 - 6);
+    for (const a of this.parts) a.visible = out;
+    if (!at || !out) return;
+    const k = Math.min(w / Math.max(1, Math.abs(at.x)), h / Math.max(1, Math.abs(at.y)), 1), x = at.x * k, y = at.y * k, d = Math.atan2(at.y, at.x), [back, dot, one, two] = this.parts;
+    back.x = dot.x = x; back.y = dot.y = y;
+    for (const [bar, side] of [[one, 1], [two, -1]] as const) { bar.x = x + Math.cos(d) * 30 - Math.sin(d) * side * 6; bar.y = y + Math.sin(d) * 30 + Math.cos(d) * side * 6; bar.angle = (d * 180) / Math.PI - side * 45; }
+  }
+}
+
 export class Hud {
   private s: Screen; private left: Actor; private right: Actor; private clock: Actor; private word: Actor; private line: Actor; private lineBack: Actor;
-  private bars: Bars[]; private names: Actor[]; private wordFor = 0; private lineFor = 0;
+  private bars: Bars[]; private edges: Edge[]; private lost: Edge; private names: Actor[]; private wordFor = 0; private lineFor = 0;
   constructor(s: Screen, stalls: [Stall, Stall], people: number, names: string[]) {
     this.s = s;
     s.skin.panel({ x: 0, y: H / 2 - 48, width: 430, height: 78, style: 'plate', layer: L.hud });
@@ -39,9 +56,10 @@ export class Hud {
     this.left = s.sign(-142, H / 2 - 48, '0', 46, CREAM, L.hud + 1); this.right = s.sign(142, H / 2 - 48, '0', 46, CREAM, L.hud + 1);
     this.clock = s.sign(0, H / 2 - 48, '3:00', 34, GOLD, L.hud + 1);
     this.word = s.sign(0, 96, '', 92, GOLD, L.hud + 6); this.word.visible = false;
-    this.lineBack = s.box(0, -H / 2 + 42, W, 66, EDGE_COLOR + 'b8', L.hud); this.lineBack.visible = false;
-    this.line = s.text(0, -H / 2 + 42, '', 20, CREAM, L.hud + 1, { width: 1200 }); this.line.visible = false;
+    this.lineBack = s.box(0, H / 2 - 158, 1090, 108, EDGE_COLOR + 'e8', L.hud, 22); this.lineBack.visible = false;
+    this.line = s.text(0, H / 2 - 158, '', 27, CREAM, L.hud + 1, { width: 1050 }); this.line.visible = false;
     this.bars = Array.from({ length: people }, () => new Bars(s));
+    this.edges = Array.from({ length: people }, (_, p) => new Edge(s, MINE[p])); this.lost = new Edge(s, '#ffffff');
     this.names = names.map((n, p) => { const a = s.text(0, 0, n, 17, MINE[p], L.hud - 4, { outline: { color: EDGE_COLOR, width: 4 } }); a.visible = false; return a; });
   }
   update(dt: number, sure: Sure): void {
@@ -50,15 +68,17 @@ export class Hud {
     const left = Math.max(0, Math.ceil((sure.golden ? LASTS + GOLDEN : LASTS) - sure.clock));
     s.set(this.clock, Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0'));
     if (this.wordFor > 0) { this.wordFor -= dt; this.word.alpha = clamp(this.wordFor / 0.4, 0, 1); if (this.wordFor <= 0) this.word.visible = false; }
-    if (this.lineFor > 0) { this.lineFor -= dt; this.line.alpha = clamp(this.lineFor / 0.4, 0, 1); this.lineBack.alpha = this.line.alpha * 0.8; if (this.lineFor <= 0) this.line.visible = this.lineBack.visible = false; }
+    if (this.lineFor > 0) { this.lineFor -= dt; this.line.alpha = clamp(this.lineFor / 0.4, 0, 1); this.lineBack.alpha = this.line.alpha; if (this.lineFor <= 0) this.line.visible = this.lineBack.visible = false; }
   }
   /** A great word in the middle; it grows a little and fades. */
   shout(text: string, seconds = 1.6): void {
     const w = this.word; this.s.set(w, text); w.visible = true; w.alpha = 1; this.wordFor = seconds;
     void this.s.run(0.25, (k) => { if (w.alive) w.scaleX = w.scaleY = 0.8 + 0.2 * (1 - (1 - k) * (1 - k)); });
   }
-  /** A quiet line at the lower edge. */
+  /** A quiet line under the score board, clear of the buttons on a phone. */
   tell(text: string, seconds = 4): void { this.s.set(this.line, text); this.line.visible = this.lineBack.visible = true; this.lineFor = seconds; }
   bar(p: number, at: { x: number; y: number } | null, charge: number, breath: number): void { this.bars[p]?.show(at, charge, breath); }
+  /** Where a person's figure and the ball are, in case they are outside the picture. */
+  edge(p: number, at: { x: number; y: number } | null): void { (p < 0 ? this.lost : this.edges[p])?.show(at); }
   name(p: number, at: { x: number; y: number } | null): void { const a = this.names[p]; if (!a) return; a.visible = !!at; if (at) { a.x = at.x; a.y = at.y + 34; } }
 }

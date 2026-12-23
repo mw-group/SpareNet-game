@@ -53,12 +53,12 @@ def stones(path, w=3072):
     edge = np.minimum(sx / 2 - np.abs(u), sy / 2 - np.abs(v))
     joint = np.clip((edge - 0.012) / 0.02, 0, 1)
     dome = np.clip(edge / 0.13, 0, 1) ** 0.5
-    a = np.stack([0.30 + 0.05 * hue, 0.30 + 0.02 * hue, 0.33 - 0.03 * hue], -1) * (0.72 + 0.4 * tone + 0.16 * dome + 0.2 * (soft(0.09, 4) - 0.5))[..., None]
+    a = np.stack([0.30 + 0.05 * hue, 0.30 + 0.02 * hue, 0.33 - 0.03 * hue], -1) * (0.98 + 0.15 * tone + 0.08 * dome + 0.1 * (soft(0.09, 4) - 0.5))[..., None]
     wet = np.clip((soft(2.1, 7) * 0.65 + soft(0.8, 8) * 0.35 - 0.52) * 5, 0, 1)
-    a = a * (1 - 0.42 * wet)[..., None] + np.array([0.012, 0.022, 0.05]) * wet[..., None]
-    a = a * joint[..., None] + np.array([0.075, 0.07, 0.08]) * (1 - joint)[..., None]
+    a = a * (1 - 0.07 * wet)[..., None]
+    a = a * joint[..., None] + np.array([0.2, 0.195, 0.21]) * (1 - joint)[..., None]
     # Chalk: the middle, the ring, the keepers' ground.
-    t = 0.05
+    t = 0.07
     line = np.abs(x) < t
     r = np.hypot(x, y)
     line |= np.abs(r - 1.7) < t
@@ -68,8 +68,8 @@ def stones(path, w=3072):
         line |= (np.abs(q - 3.1) < t) & (np.abs(x) < LONG)
         line |= (np.abs(x - s * (LONG - 0.03)) < t) & (np.abs(y) < GOAL)
     line &= (np.abs(x) < LONG + 0.05) & (np.abs(y) < WIDE)
-    chalk = line * np.clip(0.55 + 1.1 * soft(0.11, 9) - 0.35 * soft(0.5, 10), 0, 0.92) * (0.45 + 0.55 * joint)
-    a = a * (1 - chalk[..., None]) + np.array([0.82, 0.8, 0.72]) * chalk[..., None]
+    chalk = line * np.clip(0.8 + 0.6 * soft(0.11, 9) - 0.2 * soft(0.5, 10), 0, 0.97) * (0.8 + 0.2 * joint)
+    a = a * (1 - chalk[..., None]) + np.array([0.95, 0.94, 0.88]) * chalk[..., None]
     im = bpy.data.images.new('stones', w, h)
     px = np.ones((h, w, 4), 'f')
     px[..., :3] = np.where(a < 0.0031308, a * 12.92, 1.055 * np.clip(a, 1e-6, 1) ** (1 / 2.4) - 0.055)
@@ -256,6 +256,15 @@ def far(stuff):
     for x in (-10.75, -5.375, 0, 5.375, 10.75):
         out.append(box((x, -WIDE - 2.8, 3.6), (0.5, 0.16, 7.2), stuff['plaster'], bevel=0.02, segments=1))
     out.append(box((0, -WIDE - 2.78, 3.75), (2 * FX + 2, 0.2, 0.22), stuff['plaster'], bevel=0.03, segments=1))
+    # The hall ends on both sides with a wall and a closed gate.
+    for s in (-1, 1):
+        out.append(box((s * (FX + 0.05), 0, 3.6), (0.3, 2 * FY, 7.2), stuff['brick2']))
+        out.append(box((s * (FX - 0.12), 0, 3.75), (0.2, 2 * FY, 0.22), stuff['plaster']))
+        for y in (-6.4, -3.2, 3.2, 6.4):
+            out.append(box((s * (FX - 0.12), y, 3.6), (0.16, 0.5, 7.2), stuff['plaster'], bevel=0.02, segments=1))
+        out.append(box((s * (FX - 0.12), 0, 1.7), (0.14, 4.6, 3.4), stuff['plank0']))
+        for y in (-1.8, -1.2, -0.6, 0, 0.6, 1.2, 1.8):
+            out.append(box((s * (FX - 0.2), y, 1.7), (0.06, 0.08, 3.4), stuff['iron']))
     for i, x in enumerate((-8.05, -2.7, 2.7, 8.05)):
         # Tall windows with the evening in them.
         out += picture(f'window{i % 2}', (x, -WIDE - 2.82, 5.35), (3.4, 2.6), 180, glow=0.9, spare=(0.05, 0.1, 0.26))
@@ -366,16 +375,20 @@ def materials():
         s['plank%d' % i] = tone('plank%d' % i, tuple(v * 1.2 for v in c), tuple(v * 0.6 for v in c))
     for i, c in enumerate(((0.62, 0.06, 0.03), (0.32, 0.5, 0.1), (0.8, 0.5, 0.05), (0.7, 0.26, 0.04))):
         s['load%d' % i] = Stuff('load%d' % i, c, 0.8)
-    b = Stuff('brick', (0.3, 0.13, 0.08), 0.95)
+    s['brick'], s['brick2'] = bricks('brick', 0), bricks('brick2', 90)
+    return s
+
+
+def bricks(name, turn):
+    b = Stuff(name, (0.3, 0.13, 0.08), 0.95)
     co, t, mp = b.node('ShaderNodeTexCoord'), b.node('ShaderNodeTexBrick'), b.node('ShaderNodeMapping')
-    mp.inputs['Rotation'].default_value = (math.radians(90), 0, 0)
+    mp.inputs['Rotation'].default_value = (math.radians(90), 0, math.radians(turn))
     b.link(co.outputs['Object'], mp.inputs['Vector'])
     b.link(mp.outputs['Vector'], t.inputs['Vector'])
     for k, v in (('Scale', 1), ('Brick Width', 0.42), ('Row Height', 0.15), ('Mortar Size', 0.012)):
         t.inputs[k].default_value = v
     t.inputs['Color1'].default_value, t.inputs['Color2'].default_value, t.inputs['Mortar'].default_value = (0.24, 0.1, 0.07, 1), (0.34, 0.16, 0.1, 1), (0.13, 0.1, 0.09, 1)
-    s['brick'] = b.color(t.outputs['Color'])
-    return s
+    return b.color(t.outputs['Color'])
 
 
 def main(quick):

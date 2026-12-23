@@ -19,7 +19,7 @@ export const post: ParticleDef[] = [
   { look: 'ring', count: 1, life: 0.6, size: [18, 130], grow: 'out', color: '#ffffff', alpha: [0.8, 0.3, 0], glow: true },
   { look: 'spark', count: 12, life: [0.4, 0.8], speed: [80, 260], spread: 360, drag: 2, size: [11, 2], color: ['#ffffff', '#ffd98a'], alpha: [1, 0.7, 0], glow: true, face: 'flight' },
 ];
-export const trail: ParticleDef[] = [{ look: 'soft', count: 1, life: 0.34, size: [26, 6], color: ['#fff3c8', '#ff9a3c'], alpha: [0.5, 0.26, 0], glow: true }];
+export const trail: ParticleDef[] = [{ look: 'soft', count: 1, life: 0.32, size: [34, 8], color: ['#ffffff', '#ffb35c'], alpha: [0.55, 0.28, 0], glow: true }];
 export const goal = (color: string): ParticleDef[] => [
   { look: 'paper', count: 60, life: [2.2, 3.8], area: 60, speed: [160, 460], angle: 90, spread: 120, gravity: 200, drag: 1.4, size: [15, 13], color: [color, '#fff4dc', '#ffd15c', color], pickColor: true, alpha: [1, 1, 1, 0], spin: [40, 150] },
   { look: 'star', count: 10, life: [0.9, 1.6], area: 60, speed: [80, 220], angle: 90, spread: 180, gravity: 80, drag: 1.4, size: [26, 6], color: ['#fff6cf', '#ffd35e'], alpha: [1, 0.9, 0], glow: true, spin: 40 },

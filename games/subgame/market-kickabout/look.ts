@@ -26,7 +26,7 @@ export const SIZES: Record<string, [width: number, height: number]> = {
   'btn-menu': [66, 66], cup: [198, 224], 'cup-off': [210, 219], 'badge-fish': [132, 132], 'badge-greens': [132, 132], 'badge-bakery': [132, 132], 'badge-flowers': [132, 132],
   'do-pass': [96, 96], 'do-shoot': [96, 96], 'do-run': [96, 96],
 };
-const OTHER = ['panel', 'plate', 'btn-red', 'btn-blue', 'btn-wood', 'net', 'shadow'];
+const OTHER = ['panel', 'plate', 'btn-red', 'btn-blue', 'btn-wood', 'net', 'shadow', 'shadow-ball'];
 export const IMAGES: Record<string, string> = {};
 for (const name of [...Object.keys(SIZES), ...OTHER]) IMAGES[name] = name + '.png';
 

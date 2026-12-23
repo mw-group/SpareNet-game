@@ -64,8 +64,8 @@ export function lobbyScene(): SceneDef {
         const draw = (): void => {
           const host = room.me.host, q = plate(1120, 690, s.say('code') + '  ' + room.code, home);
           const set = (key: 'mine' | 'theirs') => (v: Plan['mine']): void => { if (!host) return; const o = key === 'mine' ? 'theirs' : 'mine'; if (plan[o] === v) plan[o] = plan[key]; plan[key] = v; tell(); draw(); };
-          stalls(s, q, -250, 116, 'left', 'mine-', () => plan.mine, () => plan.theirs, set('mine'));
-          stalls(s, q, 250, 116, 'right', 'theirs-', () => plan.theirs, () => plan.mine, set('theirs'));
+          stalls(s, q, -250, 116, 'left', 'mine-', () => plan.mine, set('mine'));
+          stalls(s, q, 250, 116, 'right', 'theirs-', () => plan.theirs, set('theirs'));
           for (const t of [0, 1]) {
             const x = t ? 250 : -250, here = room.peers.filter((v) => side(v.seat) === t);
             here.forEach((v, i) => {

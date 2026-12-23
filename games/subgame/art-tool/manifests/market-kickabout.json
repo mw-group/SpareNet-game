@@ -248,6 +248,17 @@
    "prompt": "The view out of a wide factory window at dusk: the masts of fishing boats and a small lighthouse with a warm light, a thin moon in a deep blue sky with a last streak of orange at the horizon, simple painted shapes. The picture fills the whole frame. Style: hand-painted 3D game art, painterly, friendly and lively, clean strong shapes, evening market palette of tomato red, sea blue, leaf green, warm wood and lantern orange. No text, no letters, no numbers, no logo.",
    "plain": true,
    "transparent": false
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1200,
+    675
+   ],
+   "prompt": "A lively moment of a small football match between market sellers, in a covered brick market hall in the evening after closing time, seen from a low place in front of the ball. In the middle a cheerful young fish seller in a light blue shirt, blue apron, white rubber boots and a twisted headband strikes a patched leather ball of red, yellow and blue pieces straight toward the viewer. Behind on the left a flower seller in a pink shirt, magenta apron and purple cap runs up, on the right a baker keeper in a purple jumper, white apron and tall white hat stretches out red gloves in front of a small red and white striped goal with a net. All around striped awnings, crates of oranges and cabbages, warm paper lanterns, stone paving. Dust under the boots. Clear big shapes, bright faces, warm light against cool shadow, quiet upper left corner. Style: polished 3D cartoon game key art, toy-like figures with big heads and simple faces, painterly colour. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
   }
  ]
 }

@@ -43,11 +43,11 @@ export type Kind = 'kick' | 'pass' | 'lob' | 'wall' | 'post' | 'bounce' | 'take'
 export interface News { k: Kind; x: number; y: number; z: number; v: number; who: number; tick: number }
 
 /** How well the computer plays: 0 easy, 1 usual, 2 hard. */
-export interface Skill { pace: number; wait: number; miss: number; press: number; keeper: number; eye: number; /** How fast he picks the ball off a foe he stands next to. */ grab: number }
+export interface Skill { pace: number; wait: number; miss: number; press: number; keeper: number; eye: number; /** How fast he picks the ball off a foe he stands next to. */ grab: number; /** How near he stands to a foe with the ball while he only watches. */ room: number }
 export const SKILLS: Skill[] = [
-  { pace: 0.77, wait: 0.85, miss: 0.26, press: 0.35, keeper: 0.3, eye: 0.35, grab: 0.007 },
-  { pace: 0.83, wait: 0.6, miss: 0.24, press: 0.55, keeper: 0.62, eye: 0.6, grab: 0.013 },
-  { pace: 0.9, wait: 0.38, miss: 0.18, press: 0.85, keeper: 0.88, eye: 0.85, grab: 0.026 },
+  { pace: 0.77, wait: 0.85, miss: 0.26, press: 0.2, keeper: 0.22, eye: 0.3, grab: 0.006, room: 2.6 },
+  { pace: 0.83, wait: 0.6, miss: 0.24, press: 0.55, keeper: 0.62, eye: 0.6, grab: 0.013, room: 1.6 },
+  { pace: 0.87, wait: 0.46, miss: 0.2, press: 0.72, keeper: 0.72, eye: 0.75, grab: 0.017, room: 1.3 },
 ];
 export interface Setup {
   seed: number;
@@ -110,7 +110,7 @@ export class Match {
     this.owner = -1; this.aimed = -1; this.danger = 0;
     for (const m of this.men) {
       const [x, z] = this.home(m), s = way(m.team);
-      m.x = m.post > 1 ? -s * (m.team === this.starts ? 1.2 : 3.4) : x; m.z = z * (m.post > 1 && m.team === this.starts ? 0.55 : 1);
+      m.x = m.post > 1 ? -s * (m.team === this.starts ? 1.6 : 4.2) : x; m.z = z * (m.post > 1 && m.team === this.starts ? 0.95 : 1);
       if (m.team === this.starts && m.post === 2) { m.x = -s * 0.5; m.z = 0; }
       m.vx = m.vz = 0; m.face = s > 0 ? 0 : Math.PI; m.act = FREE; m.t = m.cool = m.charge = m.think = 0;
     }
@@ -251,6 +251,12 @@ export class Match {
     }
     this.to(m, x, z, SPRINT * pace);
   }
+  /** Someone who is not going for the ball leaves room around it, so that the yard stays open. */
+  private wide(m: Man, x: number, z: number, room: number, speed: number): void {
+    const b = this.ball, dx = x - b.x, dz = z - b.z, l = Math.hypot(dx, dz);
+    if (l < room) { const k = l > 0.05 ? room / l : 0; x = k ? b.x + dx * k : b.x - way(m.team) * room; z = k ? b.z + dz * k : b.z; }
+    this.to(m, clamp(x, -LONG + 1, LONG - 1), clamp(z, -WIDE + 0.7, WIDE - 0.7), speed);
+  }
   private think(m: Man): void {
     const s = this.skill(m.team), own = this.owner >= 0 ? this.men[this.owner] : null, w = way(m.team), b = this.ball;
     m.think -= TICK;
@@ -268,14 +274,14 @@ export class Match {
     const rank = mates.map((o) => ({ o: o, d: this.far(o, b.x, b.z) + ((o.x - b.x) * w > 0.3 ? 2 : 0) + (this.person(o.i) >= 0 ? -0.6 : 0) })).sort((a, c) => a.d - c.d).findIndex((q) => q.o === m);
     if (rank === 0) {
       if (m.think <= 0) { m.think = 0.2 + this.rnd() * 0.25; m.dz = this.rnd() < s.press ? 1 : 0; }
-      const gx = -w * LONG, k = Math.hypot(gx - b.x, b.z) || 1, off = m.dz ? 0.35 : 1.5;
+      const gx = -w * LONG, k = Math.hypot(gx - b.x, b.z) || 1, off = m.dz ? 0.35 : s.room;
       this.to(m, b.x + ((gx - b.x) / k) * off, b.z - (b.z / k) * off, SPRINT * s.pace * (m.dz ? 1 : 0.86));
       if (own && own.act === FREE && m.cool <= 0 && m.act === FREE && this.far(m, b.x, b.z) < 1.15 && this.rnd() < s.press * 0.012) this.slide(m, b.x - m.x, b.z - m.z);
-    } else if (rank === 1) this.to(m, b.x + (-w * (LONG - 1.2) - b.x) * 0.45, b.z * 0.55, SPEED * 1.15 * s.pace);
+    } else if (rank === 1) this.wide(m, b.x + (-w * (LONG - 1.2) - b.x) * 0.5, b.z * 0.4, 3.4, SPEED * 1.15 * s.pace);
     else {
       let who: Man | null = null, v = -1e9;
       for (const o of this.men) if (o.team !== m.team && o.post && o.i !== this.owner) { const e = -o.x * w - this.far(m, o.x, o.z) * 0.4; if (e > v) { v = e; who = o; } }
-      if (who) this.to(m, who.x - w * 1.1, who.z * 0.9 + (b.z - who.z) * 0.15, SPEED * 1.15 * s.pace);
+      if (who) this.wide(m, who.x - w * 1.2, who.z * 0.95 + (b.z - who.z) * 0.08, 3.4, SPEED * 1.15 * s.pace);
     }
   }
   /** Without the ball but in possession: find a place where a pass can arrive and something can come of it. */
@@ -287,12 +293,12 @@ export class Match {
       let v = -1e9;
       for (let k = 0; k < 9; k++) {
         const x = k ? clamp(lead + (m.post === 1 ? -4.2 : 1.8) + (this.rnd() - 0.5) * 6, -LONG + 2, LONG - 1.8) * w : m.gx, z = k ? clamp(side * WIDE * 0.5 + (this.rnd() - 0.5) * WIDE * 1.1, -WIDE + 0.8, WIDE - 0.8) : m.gz;
-        let e = Math.min(3, this.open(m, x, z)) + Math.min(1.4, this.clear(m.team, b.x, b.z, x, z)) * 1.6 - this.far(m, x, z) * 0.16 - Math.abs(Math.hypot(x - b.x, z - b.z) - 5) * 0.22 + (m.post === 1 ? 0 : x * w * 0.12);
-        for (const o of this.men) if (o.team === m.team && o !== m && o.post) e -= Math.max(0, 3 - Math.hypot(o.gx - x, o.gz - z)) * 0.8;
+        let e = Math.min(3, this.open(m, x, z)) + Math.min(1.4, this.clear(m.team, b.x, b.z, x, z)) * 1.6 - this.far(m, x, z) * 0.16 - Math.abs(Math.hypot(x - b.x, z - b.z) - 5.6) * 0.36 + (m.post === 1 ? 0 : x * w * 0.12);
+        for (const o of this.men) if (o.team === m.team && o !== m && o.post) e -= Math.max(0, 4.5 - Math.hypot(o.gx - x, o.gz - z)) * 0.8;
         if (e > v) { v = e; m.gx = x; m.gz = z; }
       }
     }
-    this.to(m, m.gx, m.gz, SPEED * 1.12 * s.pace);
+    this.wide(m, m.gx, m.gz, 3.6, SPEED * 1.12 * s.pace);
   }
   /** The worth of having the ball at a place. */
   private worth(m: Man, x: number, z: number): number { const w = way(m.team), d = Math.hypot(w * LONG - x, z); return 6 - d * 0.42 + Math.min(2.2, this.open(m, x, z)) * 0.9 + (d < 7 ? Math.min(1, this.clear(m.team, x, z, w * LONG, 0, false)) * 1.5 : 0); }

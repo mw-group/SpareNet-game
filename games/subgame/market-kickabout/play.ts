@@ -15,7 +15,7 @@ import { hear, SOUNDS } from './sounds';
 class Play {
   private s: Screen; private setup: Setup; private link: Link | null; private drive: Driver; private yard: Yard; private hud: Hud;
   private was: Sure; private paused: Panel | null = null; private ended = false; private over = 0; private late = 99; private count = 9;
-  private crowd: Loop | null = null; private steps = 0; private near: { x: number; z: number } | null = null; private trail = 0; private away: boolean[] = []; private quick = false;
+  private crowd: Loop | null = null; private steps = 0; private near: { x: number; z: number } | null = null; private trail = 0; private away: boolean[] = []; private quick = false; private full = false;
 
   constructor(private ctx: Ctx, data: unknown) {
     const s = this.s = new Screen(ctx), room = net(ctx).room;
@@ -79,20 +79,24 @@ class Play {
     const pads = this.pads();
     m.setup.people.forEach((_, p) => {
       const i = m.at[p], a = m.men[i], here = d.mine.includes(p);
-      const spot = a && m.phase !== OVER ? this.point(at(i), 2.32) : null;
+      const spot = a && m.phase !== OVER ? this.point(at(i), 2.55) : null;
+      hud.edge(p, here && a && m.phase === PLAY ? this.point(at(i), 1) : null);
       hud.name(p, this.link ? spot : null);
       hud.bar(p, here ? spot : null, a?.charge ?? 0, a?.breath ?? 1);
       if (!here || !a || m.owner !== i || m.phase !== PLAY) return;
       const pad = pads[p], dir = Math.hypot(pad.x, pad.z) > 0.25 ? Math.atan2(pad.z, pad.x) : a.face;
+      if (a.charge >= 0.62 && !this.full) hear(this.ctx, 'ready', { volume: 0.35 });
+      this.full = a.charge >= 0.62;
       if (a.charge > 0) { const w = way(a.team), k = a.charge / 0.62; shot = { x: w * LONG, y: clamp(0.12 + k * 0.95 + Math.max(0, k - 1.02) * 3, 0.1, 3), z: m.corner(a, pad.z) * (GOAL - 0.34) }; } else { const to = m.mate(a, dir); if (to) { const q = at(to.i); pass = [q[0], q[2]]; } }
     });
+    hud.edge(-1, m.phase === PLAY ? this.point([bx, by, bz], 0) : null);
     const b = m.ball; let land: [number, number] | null = null;
     if (m.owner < 0 && by > 0.7 && m.phase === PLAY) { const t = (b.vy + Math.sqrt(b.vy * b.vy + 19.6 * Math.max(0, by - BALL))) / 9.8, lx = bx + b.vx * t, lz = bz + b.vz * t; if (Math.abs(lx) < LONG && Math.abs(lz) < 6.3) land = [lx, lz]; }
     yard.hints(pass, land, shot);
     // A hard ball leaves a glow behind.
     const v = Math.hypot(b.vx, b.vz);
     this.trail -= dt;
-    if (m.owner < 0 && v > 11.5 && this.trail <= 0 && m.phase !== OVER) { this.trail = 0.022; this.burst(E.trail, bx, by, bz); }
+    if (m.owner < 0 && v > 9 && this.trail <= 0 && m.phase !== OVER) { this.trail = 0.022; this.burst(E.trail, bx, by, bz); }
     this.near = sure.phase === GOALED || this.over ? this.near : null;
     yard.look(dt, bx + b.vx * 0.12, bz, this.near);
     hud.update(dt, sure);
