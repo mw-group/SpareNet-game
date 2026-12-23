@@ -1,12 +1,13 @@
 // The Red Pencil, the night itself: rooms, talks, the notebook and the last sentence.
 import type { Actor, Ctx } from '../../../engine/api/core';
 import { CASES } from './cases';
-import { AMBER, CREAM, easeOut, GREY, H, INK, L, RED, Sheet, Stage, W } from './kit';
+import { AMBER, CREAM, GREY, H, INK, L, RED, Sheet, Stage, W } from './kit';
 import { PERSON, SIZES, SPOTS } from './look';
 import { choice, filled, Night, type Saved } from './rules';
 import { hear, MUSIC } from './sounds';
+import { lesson, stroke } from './stroke';
 import type { Card, Person, Say, Topic } from './types';
-import { ME, PEOPLE, ROOMS } from './words';
+import { LESSON, ME, PEOPLE, ROOMS } from './words';
 
 /** Middle and size of the room picture. */
 const PIC = { y: 268, size: 724 };
@@ -42,6 +43,8 @@ export function nightScene(ctx: Ctx, data?: unknown): void {
   /** The room with its desk below, drawn anew whenever something has changed. */
   let ground = new Sheet();
   let toast = new Sheet();
+  /** The people standing in the room: out of sight while one of them is seen large. */
+  let figures: Actor[] = [];
 
   const within = <R>(sheet: Sheet, fn: () => R): R => {
     const before = s.sheet;
@@ -70,6 +73,9 @@ export function nightScene(ctx: Ctx, data?: unknown): void {
     tell(s.say('noted', cards.map((k) => s.t(k.name)).join(s.lang ? '、' : ', ')));
   };
 
+  /** While somebody speaks, the buttons below the picture are out of sight. */
+  const cover = (): void => { s.box(0, FLOOR - 400, W + 60, 800, '#131a2c', L.top - 1); };
+
   // ───────── Reading what is said ─────────
 
   /** Shows one line after another over the room, with the face of whoever speaks. */
@@ -83,6 +89,7 @@ export function nightScene(ctx: Ctx, data?: unknown): void {
     within(sheet, () => {
       const all = s.box(0, 0, W + 200, H + 200, '#0b102001', L.top + 9);
       s.box(0, 0, W + 200, H + 200, '#0b1020', L.shade).alpha = 0.62;
+      cover();
       s.press([all], 0, 0, 'next', () => next(), { quiet: true, first: true });
     });
     const next = (): void => {
@@ -153,9 +160,11 @@ export function nightScene(ctx: Ctx, data?: unknown): void {
     }
 
     const people = n.people(room);
+    figures = [];
     people.forEach((p, i) => {
       const x = SPOTS[room][people.length === 1 ? 0 : i + 1], k = PERSON, h = SIZES[p][1] * k;
       const body = s.pic(p, x, FLOOR - 26 + h / 2, L.person, k);
+      figures.push(body);
       const plate = s.plate(n.news(p) ? 'btn-lit' : 'btn-night', x, FLOOR - 52, 230, 68, L.desk + 2);
       const name = s.print(x, FLOOR - 50, s.t(PEOPLE[p].name), 30, n.news(p) ? INK : CREAM, L.desk + 3, 190);
       s.press([body, name], 230, h, 'talk-' + p, () => talk(p));
@@ -206,6 +215,7 @@ export function nightScene(ctx: Ctx, data?: unknown): void {
     const close = (): void => { sheet.kill(); s.depth--; s.sheet = ground; enterRoom(); };
     s.sheet = sheet;
     s.box(0, 0, W + 200, H + 200, '#0b1020', L.shade).alpha = 0.55;
+    cover();
     const [, h] = SIZES[who], k = 1.22;
     const body = s.pic(who, 0, -60 + (h * k) / 2, L.person, k);
     void s.fade([body], 0.18);
@@ -245,6 +255,7 @@ export function nightScene(ctx: Ctx, data?: unknown): void {
     s.text(0, 632, s.t(c.question), 29, GREY, L.sheet + 2, { width: 620, max: 1 });
 
     // Two lines side by side, one above the other.
+    const middle = [0, 0];
     [0, 1].forEach((i) => {
       const id = chosen[i], y = 520 - i * 186;
       const plate = s.plate('slip', 0, y, 664, 176, L.sheet + 2);
@@ -252,7 +263,7 @@ export function nightScene(ctx: Ctx, data?: unknown): void {
       const card = n.card(id);
       const head = card.who ? s.t(PEOPLE[card.who].name) : s.say('yours');
       s.text(-10, y + 78, head + (s.lang ? '　' : ' · ') + s.t(card.name), 23, RED, L.sheet + 3, { width: 600, align: 'left', top: true, max: 1 });
-      s.text(-10, y + 46, s.t(card.text), 29, INK, L.sheet + 3, { width: 600, align: 'left', top: true, max: 4 });
+      middle[i] = y + 48 - s.text(-10, y + 48, s.t(card.text), 27, INK, L.sheet + 3, { width: 600, align: 'left', top: true, max: 4 }).height / 2;
       s.press([plate], 664, 176, 'slot-' + i, () => { chosen.splice(i, 1); again(); });
     });
     const b = s.button(0, 188, 600, 92, s.say('disagree'), L.sheet + 2, 'strike', () => strike(), { look: chosen.length === 2 ? 'red' : 'slip', size: 32, first: chosen.length === 2 });
@@ -295,19 +306,11 @@ export function nightScene(ctx: Ctx, data?: unknown): void {
       if (result === 'same' || result === 'done') { tell(s.say(result)); return; }
       if (result === 'wrong') { hear(ctx, 'wrong', { volume: 0.8 }); again(); tell(s.say('wrong'), true); return; }
       // The red line is drawn through the false sentence, then its speaker is faced with it.
-      const y = 520 - chosen.indexOf(result.strikes) * 186;
-      hear(ctx, 'strike', { volume: 1 });
+      const y = middle[chosen.indexOf(result.strikes)];
       s.sheet = sheet;
       s.depth++;
-      const red = s.line(0, y, 600, L.sheet + 8, 9), tip = s.pic('pencil', 0, y, L.sheet + 9, 0.8);
-      tip.angle = 215;
-      void s.run(0.55, (k) => {
-        const e = easeOut(k);
-        red.scaleX = Math.max(0.01, e);
-        red.x = -300 + 300 * e;
-        tip.x = -300 + 600 * e + 138;
-        tip.y = y + 98;
-      }).then(() => s.run(0.35, () => undefined)).then(() => {
+      s.box(0, -210, 690, 900, '#f6ecd6', L.sheet + 12);
+      stroke(s, y, 600, 120, () => {
         chosen.length = 0;
         sheet.kill();
         s.depth -= 2;
@@ -368,13 +371,17 @@ export function nightScene(ctx: Ctx, data?: unknown): void {
         return;
       }
       hear(ctx, 'solved', { volume: 0.9 });
+      ctx.audio.music('dawn', { volume: 0.5, fade: 1.5 });
       s.sheet = ground;
       read(c.end, () => ctx.goto('done', { index: index, pencils: n.pencils, clock: n.clock, lost: n.lost }));
     };
   };
 
   // N or X opens the notebook from the room.
-  ctx.world.spawn({ x: 0, y: 0, update: () => { if (ctx.input.pressed('book') && s.depth === 0) notebook(); } });
+  ctx.world.spawn({ x: 0, y: 0, update: () => {
+    for (const f of figures) if (f.alive) f.visible = s.depth === 0;
+    if (ctx.input.pressed('book') && s.depth === 0) notebook();
+  } });
 
   // ───────── Beginning ─────────
 
@@ -383,6 +390,11 @@ export function nightScene(ctx: Ctx, data?: unknown): void {
     n.marks.add('begun');
     keep();
     ctx.platform.event('level_start', { level: index + 1 });
-    read(c.intro, () => { if (index === 0) showHelp(s, () => undefined); });
+    read(c.intro, () => {
+      if (index) return;
+      const sheet = new Sheet();
+      s.depth++;
+      within(sheet, () => lesson(s, LESSON, sheet, () => { s.depth--; read(LESSON.after, () => undefined); }));
+    });
   }
 }

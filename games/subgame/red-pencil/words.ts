@@ -1,5 +1,5 @@
 // The Red Pencil: every word outside the cases, and how names are written.
-import type { Person, Room, T } from './types';
+import type { Person, Room, Say, T } from './types';
 
 export const WORDS: Record<string, T> = {
   title: ['The Red Pencil', '赤えんぴつと雪の宿', '雪夜红铅笔'],
@@ -26,6 +26,8 @@ export const WORDS: Record<string, T> = {
   close: ['Close', 'とじる', '合上'],
   says: ['Sentences', 'ことば', '证词'],
   finds: ['Findings', 'しるし', '发现'],
+  draw: ['Draw the red pencil through the false line', '赤えんぴつで、うその一行を消そう', '用红铅笔划掉这句假话'],
+  lesson: ['What you see is true. So the note must be false.', '目で見たことは本当。なら、うそは書きつけのほう。', '亲眼看到的是真的，那么假的就是这张字条。'],
   disagree: ['These two cannot both be true', 'この二つは食いちがう', '这两条不能同时成立'],
   pickFirst: ['Tap a line below', '下から選ぶ', '从下面选一条'],
   pickSecond: ['...and what speaks against it', '……それと食いちがうもの', '……再选与它矛盾的'],
@@ -66,6 +68,19 @@ export const PEOPLE: Record<Person, { name: T; what: T }> = {
   minase: { name: ['Ms. Minase', '水瀬', '水濑'], what: ['photographer', '写真家', '摄影师'] },
   dobashi: { name: ['Mr. Dobashi', '土橋', '土桥'], what: ['bus driver', 'バスの運転手', '巴士司机'] },
   taichi: { name: ['Taichi', '太一', '太一'], what: ['Tomi\'s grandson, ten', 'とみの孫、十歳', '阿富的孙子，十岁'] },
+};
+
+/** The first stroke of all, on something harmless. */
+export const LESSON: { seen: T; seenBy: T; note: T; noteBy: T; after: Say[] } = {
+  seenBy: ['Seen by yourself', '自分で見た', '亲眼所见'],
+  seen: ['The hot-water bottle of room five hangs on its hook. Empty.', '五号室の湯たんぽは、鉤にかかったまま。中は空だ。', '五号房的汤婆子还挂在钩子上，里面是空的。'],
+  noteBy: ['A note on the kitchen door, by Nao', '台所の戸の書きつけ、なお', '厨房门上的字条，奈绪写的'],
+  note: ['"All hot-water bottles are filled! I did not forget a single one!"', '「湯たんぽ、ぜんぶ入れました！一つも忘れてません！」', '“汤婆子全都灌好了！一个也没忘！”'],
+  after: [
+    ['nao*', 'Room five! That\'s you! I counted them twice, and I forgot the one I was talking to!', '五号室！って、お客さんじゃないですか！二回も数えたのに、目の前の人の分を忘れてた！', '五号房！那不就是您吗！我数了两遍，偏偏忘了眼前这位的！'],
+    ['tomi', 'Two hundred and six. I count them. And you, room five, may stay.', '二百六つ目。数えてるんだよ。五号室、あんたは残っていい。', '第二百零六个错，我都数着呢。五号房的，你可以留下。'],
+    ['tomi', 'Look at whatever you like and ask whom you like, that costs nothing. But strike out a line that is true, and ten minutes of the night are gone.', '何を見ても、だれに聞いても、ただだ。だが本当の一行を消したら、夜が10分なくなるよ。', '随便看，随便问，都不要钱。可你要是划掉一句真话，这一夜就少十分钟。'],
+  ],
 };
 
 export const ME: T = ['You', 'あなた', '你'];

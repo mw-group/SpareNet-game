@@ -47,7 +47,7 @@ export const page: Case = {
       ['taichi*', 'I woke up when the clock went dong three times, and her bed was empty. I didn\'t get up. I waited. I counted to sixty, sixty times.', '時計が三つ鳴って目がさめたら、からっぽだった。起きないで待ってた。六十まで数えるのを、六十回やった。', '钟敲三下的时候我醒了，她的被铺是空的。我没有起来，我等着。我从一数到六十，数了六十遍。'],
       ['taichi*', 'She came back when it was four. Her hands smelled of thread and old paper. She thought I was asleep, and she said sorry to me. Why to me?', '四つ鳴ったら帰ってきた。手が糸と古い紙のにおいだった。ぼくが寝てると思って、「ごめんよ」って言ったんだ。なんで、ぼくに？', '敲四下的时候她回来了，手上有线和旧纸的味道。她以为我睡着了，对我说了声对不起。为什么是对我说呢？']] },
   ],
-  sentence: ['{0} cut out the page for the sake of {1}, and now it is in {2}.', '{0}は{1}のためにページを切り取り、それは今、{2}にある。', '{0}为了{1}裁下那一页，它现在在{2}。'],
+  sentence: ['{0} cut out the page for the sake of {1}, and now it is in {2}.', '{0}は{1}のためにページを切り取り、それは今、{2}にある。', '{0}为了{1}裁下那一页，如今它就藏在{2}。'],
   slots: [
     { ask: ['Who?', 'だれが？', '是谁？'], right: 'tomi', options: [
       { id: 'tomi', name: ['Tomi', 'とみ', '阿富'] },

@@ -180,7 +180,7 @@ export class Stage {
   }
 
   /** Makes actors one thing to press; the first takes the finger. */
-  press(all: Actor[], w: number, h: number, tag: string, go: () => void, o: { back?: boolean; first?: boolean; quiet?: boolean } = {}): void {
+  press(all: Actor[], w: number, h: number, tag: string, go: () => void, o: { back?: boolean; first?: boolean; quiet?: boolean; keys?: boolean } = {}): void {
     const face = all[0], deep = this.depth;
     // The mark only tells an automatic playtest where to press.
     this.sheet.add(this.ctx.world.spawn({ x: face.x, y: face.y, tags: ['button', tag] }));
@@ -192,7 +192,7 @@ export class Stage {
       const scale = all.map((a) => a.scaleX), give = (k: number): void => all.forEach((a, i) => { if (a.alive) a.scaleX = a.scaleY = scale[i] * (1 - 0.05 * k); });
       void this.run(0.06, give).then(() => this.run(0.07, (k) => give(1 - k))).then(() => { used = false; if (face.alive) go(); });
     };
-    face.onTap(act);
+    if (!o.keys) face.onTap(act);
     this.spots.push({ face: face, w: w, h: h, go: act, deep: deep, back: !!o.back, first: !!o.first });
   }
 

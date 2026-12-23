@@ -26,7 +26,9 @@ export const EDGES: Record<string, [number, number, number, number]> = {
 };
 
 /** Pictures that are drawn already. */
-const DRAWN: string[] = [];
+const DRAWN: string[] = [
+  'bg-hall', 'btn-night', 'genji', 'stand', 'tomi', 'tomi-b',
+];
 
 export const IMAGES: Record<string, string> = {};
 for (const name of DRAWN) IMAGES[name] = name + '.png';

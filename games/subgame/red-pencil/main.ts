@@ -35,8 +35,8 @@ function titleScene(ctx: Ctx): void {
     const plate = s.plate('paper', 0, y, 660, high, L.paper);
     if (!open) plate.alpha = 0.7;
     s.text(-175, y + 72, s.say('case', i + 1), 24, RED, L.text, { width: 250, align: 'left' });
-    s.print(0, y + 32, s.t(c.title), 36, INK, L.text, 590);
-    s.text(0, y - 34, open ? s.t(c.teaser) : s.say('shut', i), 25, GREY, L.text, { width: 580, max: 3 });
+    s.print(0, y + 36, s.t(c.title), 36, INK, L.text, 590);
+    s.text(0, y - 42, open ? s.t(c.teaser) : s.say('shut', i), 25, GREY, L.text, { width: 580, max: 3 });
     if (done[c.id]) for (let k = 0; k < done[c.id]; k++) s.line(180 + k * 44, y + 72, 34, L.text, 7);
     const go = (): void => {
       if (!open) return;
