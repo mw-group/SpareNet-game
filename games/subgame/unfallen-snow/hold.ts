@@ -89,7 +89,7 @@ class Trial {
       end = await this.press();
     }
     if (end) {
-      hear(s.ctx, 'untie', { volume: 0.9 });
+      hear(s.ctx, 'lift', { volume: 0.9 });
       for (const f of this.four) s.fx.burst(FX.kept, f.x, f.mid + 60);
       await s.wait(2.6);
     } else await this.again();
@@ -132,7 +132,7 @@ class Trial {
     s.at = null;
     // It comes up from below, out of the valley.
     const n = h.tied[to].length, x = PLACES[to] + (n % 2 ? 1 : -1) * (18 + 13 * Math.ceil(n / 2)), top = GROUND + 118, cord = this.all.add(s.box(x, -360, 5, 100, THREAD, L.fighter + 1, 2));
-    hear(s.ctx, 'knot', { volume: 0.7 });
+    hear(s.ctx, 'cordtight', { volume: 0.7 });
     h.tie(who, to);
     await s.run(0.35, (t) => { const long = (top + 360) * easeOut(t); cord.scaleY = Math.max(0.01, long / 100); cord.y = -360 + long / 2; });
     s.fx.burst(FX.kept, PLACES[to], top);
@@ -168,7 +168,7 @@ class Trial {
     const { s, h } = this, sinks = h.over().reduce((a, b) => a + b, 0);
     this.strip.clear();
     await s.wait(0.3);
-    hear(s.ctx, sinks ? 'smash' : 'guard', { volume: sinks ? 0.7 : 0.6, rate: 0.7 });
+    hear(s.ctx, 'snowpress', { volume: sinks ? 0.9 : 0.6 });
     this.low = 26;
     await s.wait(0.9);
     this.low = 0;

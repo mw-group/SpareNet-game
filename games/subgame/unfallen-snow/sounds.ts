@@ -44,6 +44,10 @@ export const SOUNDS: Record<string, string> = {
   won: 'sfx/won.mp3',
   level: 'sfx/level.mp3',
   lost: 'sfx/lost.mp3',
+  snowpress: 'sfx/snowpress.mp3',
+  cordtight: 'sfx/cordtight.mp3',
+  flake: 'sfx/flake.mp3',
+  lift: 'sfx/lift.mp3',
 };
 export const MUSIC: Record<string, string> = {
   title: 'sfx/title.mp3',
@@ -58,6 +62,9 @@ export const MUSIC: Record<string, string> = {
   mountain: 'sfx/mountain.mp3',
   last: 'sfx/last.mp3',
   firstsnow: 'sfx/firstsnow.mp3',
+  hut: 'sfx/hut.mp3',
+  rope: 'sfx/rope.mp3',
+  tomorrow: 'sfx/tomorrow.mp3',
 };
 
 /** Sounds that come often and so exist in several variants: name1, name2 and so on. */

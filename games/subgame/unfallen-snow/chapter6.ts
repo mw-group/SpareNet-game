@@ -122,7 +122,7 @@ export const CHAPTER6: Chapter = {
           ['corvin', 'I did. An hour ago.', 'はなしました。一時間まえに。', '我放了。一个钟头以前。'],
           { wait: 1 },
           ['piri', 'It belongs to nobody. So it holds on to anybody.', 'だれのものでもない綱だからさ。だれでもいいから、つかまえるんだよ。', '它谁的也不是，所以逮着谁就抓着谁。'],
-          { fight: ['strand', 'greatrope', 'strand'], music: 'boss', calm: 'ropecalm' },
+          { fight: ['strand', 'greatrope', 'strand'], music: 'rope', calm: 'ropecalm' },
           { wait: 0.8 },
           { when: 'ropecalm', then: [['', 'Ten thousand threads remember whose they are. The rope opens like a hand.', '一万本の糸が、持ち主を思い出した。綱が、手のひらのように、ひらいた。', '一万根线想起了自己的主人。巨绳像手掌一样松开了。']], else: [['', 'The rope falls open, thread by thread.', '綱が、ひと糸ずつ、ほどけて落ちた。', '巨绳一根线一根线地散开，落了下来。']] },
           { set: 'rope6' }, { goal: ['See to Corvin', 'コルヴィンのようすを見る', '去看看柯文'] },
@@ -158,7 +158,7 @@ export const CHAPTER6: Chapter = {
         ['iori', 'It hasn\'t snowed yet.', 'まだ、雪、降ってないよ。', '雪还没下呢。'],
         { wait: 2.4 },
         ['saya', '…No. No, it hasn\'t.', '……うん。まだ、だね。', '……嗯。还没下。'],
-        { music: 'still' },
+        { music: 'hut' },
       ] }],
       things: [
         { id: 'saya', x: 560, z: 0.3, pic: 'h-saya', tall: 246, verb: 'talk', do: [
@@ -345,7 +345,7 @@ export const CHAPTER7: Chapter = {
       name: ['Hearthlee', 'ヒダマリ村', '向阳坪'], pic: 'bg-village', width: 2160, floor: [-160, -315], tint: '#1f2a4448', snowWhen: 'f:first7:first7',
       first: [{ id: 'first7', do: [
         { light: 1.6 }, { wait: 2.4 },
-        { snow: 1 }, { wait: 6.5 },
+        { snow: 1 }, { wait: 5.4 }, { sound: 'flake' }, { wait: 1.1 },
         { music: 'firstsnow' }, { snow: 2 }, { wait: 2.6 },
         ['kit', 'Iori! Something\'s coming off the sky!', 'イオリねえちゃん！　空から、なんか、はがれてきた！', '伊织姐姐！天上有东西掉下来了！'],
         ['iori', 'Hold out your hand.', '手を、出してごらん。', '把手伸出来。'],
@@ -459,7 +459,7 @@ export const CHAPTER7: Chapter = {
           ['iori', 'I\'m wearing it.', '巻いてるよ。', '围着呢。'],
         ] },
         { id: 'saya', x: 740, z: 0.4, pic: 'h-saya', tall: 246, left: true, verb: 'talk', do: [
-          { music: 'title' },
+          { music: 'tomorrow' },
           ['iori', 'Hold out your hand. No, the other one. The one you don\'t write with.', '手を出して。ううん、そっちじゃなくて。字を書かないほうの手。', '把手伸出来。不是这只，是不写字的那只。'],
           { sound: 'knot' }, { wait: 2 },
           ['iori', 'There. Red, so you can find it in the dark.', 'はい、できた。赤いひもにしたよ。暗いところでも見つけられるように。', '好了。用的是红绳，天黑了你也找得到。'],
