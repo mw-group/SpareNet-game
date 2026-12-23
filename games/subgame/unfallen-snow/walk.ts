@@ -274,7 +274,7 @@ export class Walk {
       if (n) {
         const label = s.say(n.t.verb ?? 'look'), w = lengthOf(label, 25) + 56;
         const plate = this.prompt.add(s.panel('ui-bubble', 0, 0, w, 52, L.air + 3)), text = this.prompt.add(s.text(0, 0, label, 25, CREAM, L.air + 4));
-        s.each(() => { plate.x = text.x = n.fig.x; plate.y = text.y = n.bare ? n.fig.y + 150 : n.fig.y + n.fig.tall * n.fig.scale + 34; }, () => plate.alive);
+        s.each(() => { plate.x = text.x = n.fig.x; plate.y = text.y = n.bare ? n.fig.y + 296 * (this.place.scale ?? 1) : n.fig.y + n.fig.tall * n.fig.scale + 34; }, () => plate.alive);
       }
     }
     // The first steps are explained until they have been taken.
