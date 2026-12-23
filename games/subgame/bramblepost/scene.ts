@@ -15,7 +15,7 @@ import { briarOf, type World } from "./world";
 const DEG = 180 / Math.PI;
 const CELL = 50, CELLS = (2 * EDGE) / CELL, TURF = 16;
 /** Nearer than this the full scenery is shown, beyond it only what is large. */
-const NEAR = 60, FAR_SHAPE: Record<string, string> = { oak: "far-oak", pine: "far-pine", birch: "far-birch", snag: "far-snag", "house-a": "far-house-a", "house-b": "far-house-b", "house-c": "far-house-c", "m2-slab-c": "m2-far-slab" };
+const NEAR = 60, FAR_SHAPE: Record<string, string> = { oak: "far-oak", pine: "far-pine", birch: "far-birch", snag: "far-snag", "house-a": "far-house-a", "house-b": "far-house-b", "house-c": "far-house-c", station: "far-station", hut: "far-hut", "m2-slab-c": "m2-far-slab" };
 const FAR_TOO = /^(rock-c|old|house|station|mill|tower|light|hall|wall-long|wall-end|hut|bridge|pier|menhir|briar|m2-slab-a|m2-pump|m2-mouth|m2-wall-(long|end)|m2-crane|m2-gatepost|m2-heap)/;
 /** What stands far away in the place of a model: a file of its own, or the model itself if it is large. */
 const farOf = (m: string, more?: RegExp): string => { const q = m.replace(/^(m\d-)/, "$1far-"); return FAR_SHAPE[m] ?? (q !== m && MODELS[q] ? q : FAR_TOO.test(m) || more?.test(m) ? m : ""); };
@@ -149,7 +149,9 @@ export class Scene {
     for (let i = 0; i < 3; i++) { const body = g.add("bird", { scale: 3.4 }), l = g.add("wing", { parent: body, x: 0.03, y: 0.04 }), r = g.add("wing", { parent: body, x: -0.03, y: 0.04 }); r.ry = 180; this.flock.push({ body, l, r }); }
     // Lamps behind the windows at night.
     // The houses stand mirrored as against their files.
-    const pane = (left: number, y: number, z: number, w: number, h: number, to = 0): Part[] => { const x = -left, turn = -to, a = turn / DEG, c = (q: number, up: number, color: string): Part => ({ kind: "plate", points: [[-w * q, -h * q], [w * q, -h * q], [w * q, h * q], [-w * q, h * q]], depth: 0.01, color, bright: true, at: [x + Math.sin(a) * up, y, z + Math.cos(a) * up], turn: [0, turn, 0] }); return [c(0.46, 0.1, "#ffd27ae0"), c(0.62, 0.14, "#ffb24a50"), c(0.95, 0.18, "#ff9a3a22")]; };
+    // The painted houses have warm panes of their own: they need only a breath of light on top.
+    const core = land === 1 ? "#ffb85060" : "#ffd27ae0";
+    const pane = (left: number, y: number, z: number, w: number, h: number, to = 0): Part[] => { const x = -left, turn = -to, a = turn / DEG, c = (q: number, up: number, color: string): Part => ({ kind: "plate", points: [[-w * q, -h * q], [w * q, -h * q], [w * q, h * q], [-w * q, h * q]], depth: 0.01, color, bright: true, at: [x + Math.sin(a) * up, y, z + Math.cos(a) * up], turn: [0, turn, 0] }); return [c(0.46, 0.1, core), c(0.62, 0.14, "#ffb24a50"), c(0.95, 0.18, "#ff9a3a22")]; };
     const LIT = this.view.lit?.(pane) ?? {};
     for (const p of world.houses) if (LIT[p.model]) { const n = "lit-" + p.model; g.model(n, LIT[p.model], "glow"); const it = g.add(n, { x: p.x, y: p.y, z: p.z, ry: p.ry, visible: false }); it.scale(p.size); this.lit.push({ it, x: p.x, z: p.z }); }
     if (world.did("home5")) this.roses = new Roses(this, world, true);
