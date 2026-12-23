@@ -609,8 +609,8 @@ export class Play {
       p.text(0, y, s.say(k), 20, PALE);
       for (const seat of [0, 1] as Seat[]) p.text(seat ? 250 : -250, y, String(m.tally[seat][k]), 22, CREAM);
     });
-    p.button(-150, -214, 260, 78, s.say('leave'), 'green', 'leave', () => this.leave());
     p.button(150, -214, 260, 78, s.say('again'), 'red', 'again', () => { if (this.room) this.ctx.goto('lobby'); else this.ctx.goto('play', { ...m.setup, seed: this.ctx.random.int(1, 2e9) } satisfies Setup); });
+    p.button(-150, -214, 260, 78, s.say('leave'), 'green', 'leave', () => this.leave());
   }
 }
 
