@@ -29,6 +29,7 @@ export const TEXT = all({
   p1: ['Left', '左の人', '左边'], p2: ['Right', '右の人', '右边'],
   lap: ['Lap', '周', '圈'], last: ['Last lap!', 'ラスト1周！', '最后一圈！'],
   go: ['Go!', 'スタート！', '冲！'],
+  nowPress: ['Now hold *!', 'いま*を押す！', '现在按住*！'],
   quick: ['Quick start!', 'ロケットスタート！', '抢到好起步！'],
   stall: ['Too early!', '早すぎた！', '踩太早了！'],
   best: ['Best', 'ベスト', '最快'], fresh: ['New record!', '新記録！', '新纪录！'],
@@ -78,11 +79,11 @@ export const THING_HOW: Record<Thing, Words> = all({
 export function held(text: string, lang: keyof Words, device: 'keys' | 'touch' | 'pad'): string {
   if (device === 'keys') return text;
   const slide = device === 'pad' ? 'A' : { ja: '「ドリフト」', en: 'Drift', zh: '“漂移”' }[lang], use = device === 'pad' ? 'X' : { ja: '「つかう」', en: 'Use', zh: '“道具”' }[lang], stick = { ja: 'スティック', en: 'the stick', zh: '摇杆' }[lang];
-  return text.replace('← →', stick).replace(/SPACE|スペース|空格/g, slide).replace(/\bE\b/g, use).replace('↑', stick).replace('↓', { ja: 'スティック下', en: 'the stick down', zh: '摇杆向下' }[lang]);
+  return text.replace(lang === 'en' ? '← →' : /← → ?/, stick).replace(/SPACE|スペース|空格/g, slide).replace(/\bE\b/g, use).replace('↑', stick).replace('↓', { ja: 'スティック下', en: 'the stick down', zh: '摇杆向下' }[lang]);
 }
 /** The pages of "How to play": a heading, and a sentence. */
 export const HOW: [Words, Words][] = ([
-  [['Drive', '走る', '开车'], ['The kart goes by itself. Steer with ← → and stay on the paper: felt and glue are slow, ink is slippery, orange strokes push.', '車はひとりでに進みます。← → で曲がり、紙の上を走ろう。フェルトとのりは遅く、インクはすべり、オレンジの線で加速。', '车会自己往前开。用 ← → 转向，别离开纸路：毛毡和胶水会变慢，墨水打滑，橙色笔画会加速。']],
+  [['Drive', '走る', '开车'], ['The kart goes by itself. Steer with ← → and stay on the paper: beside it and on glue you are slow, ink is slippery, orange strokes push.', '車はひとりでに進みます。← → で曲がり、紙の上を走ろう。紙の外とのりの上は遅く、インクはすべり、オレンジの線で加速。', '车会自己往前开。用 ← → 转向，别离开纸路：开到纸外或压到胶水会变慢，墨水打滑，橙色笔画会加速。']],
   [['Drift', 'ドリフト', '漂移'], ['Hold SPACE while turning. The sparks go blue, orange, red: let go, and the longer you drifted, the stronger the push.', '曲がりながらスペースを押しつづけると、火花が青、オレンジ、赤に。放すと、長いほど強く加速。', '转弯时按住空格漂移，火花会变蓝、变橙、变红。松开就冲刺，漂得越久冲得越猛。']],
   [['Parcels', '小包', '包裹'], ['Drive through a parcel and press E to use what was inside. Whoever is far behind finds better things.', '小包を通るとアイテムが出ます。E でつかおう。後ろにいるほど、いいものが出ます。', '开过包裹就能拿到道具，按 E 使用。落在后面越多，拿到的越好。']],
   [['Stars', '星', '星星'], ['Five star stickers give a push. The yellow rulers inside sharp bends are short cuts.', '星のシールを五つ集めると加速。急カーブの内側にある黄色い定規は近道です。', '集满五颗星星贴纸就冲一下。急弯内侧的黄色尺子是近道。']],

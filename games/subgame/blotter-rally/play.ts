@@ -16,7 +16,7 @@ import { Race, TICK, type Hands, type News } from './rules';
 import { ORDER, track, type TrackId } from './tracks';
 import { called, clock, langOf, LIGHT, nth, Page, rect, write, type Lang } from './ui';
 import { fetchLand, landHere, View } from './view';
-import { BUTTONS, TEXT, THING_NAMES, TRACKS } from './words';
+import { BUTTONS, held, TEXT, THING_HOW, THING_NAMES, TRACKS } from './words';
 
 export interface Setup {
   mode: 'one' | 'two' | 'net'; track: TrackId; riders: RiderId[];
@@ -30,6 +30,8 @@ const CONFETTI: ParticleDef = { look: 'paper', count: 70, life: [1.6, 2.8], spee
 
 interface Game {
   setup: Setup; race: Race; view: View; huds: Hud[]; players: Player[]; rivals: (Rival | null)[]; chart: Chart; lights: Lights[]; ears: Ears; fx: Fx; link: Link | null;
+  /** The quick start is still to be told, for each person here. */
+  tellQuick: (string | null)[];
   rest: number; page: Page | null; over: number; ended: boolean; lang: Lang; places: number[]; hush: number; offFor: number[]; draftSaid: number;
 }
 let now: Game | null = null;
@@ -72,6 +74,7 @@ function begin(ctx: Ctx, data: unknown): Game {
     chart: two ? new Chart(ctx, race, race.track, riders, mine, 0, -196, 120) : new Chart(ctx, race, race.track, riders, mine, 394, 118, 140),
     lights: two ? [new Lights(ctx, -240), new Lights(ctx, 240)] : [new Lights(ctx, 0)],
     ears: new Ears(ctx, race, mine), rest: 0, page: null, over: 0, ended: false, places: mine.map(() => 0), hush: 0, offFor: mine.map(() => 0), draftSaid: 0,
+    tellQuick: mine.map((_, n) => (ctx.save.get<boolean>('blot.quick', false) || ctx.save.get<number>('blot.races', 0) >= 4 ? null : n ? 'Shift' : lang === 'en' ? 'Space' : lang === 'ja' ? 'スペース' : '空格')),
   };
   if (two) { rect(ctx, 0, 0, 5, 560, '#26304a', 69); rect(ctx, 0, 0, 1.5, 560, COLORS.cream, 69); }
   return g;
@@ -84,14 +87,20 @@ function tell(ctx: Ctx, g: Game, e: News): void {
     case 'hop': if (me) hear(ctx, 'hop', { volume: 0.3 }); break;
     case 'land': if (me && e.hard > 0.25) hear(ctx, 'land', { volume: 0.2 + e.hard * 0.4 }); if (e.hard > 0.3) g.view.burst(e.rider, 6, 0.7); break;
     case 'charge': if (me) hear(ctx, `charge${e.level}`, { volume: 0.35 }); break;
-    case 'burst': if (me) { hear(ctx, e.from === 'band' ? 'band' : 'burst', { volume: 0.3 + e.power * 0.3, rate: 0.9 + e.power * 0.2 }); if (e.from === 'start') hud.say(TEXT.quick[l], 26, COLORS.gold); } break;
+    case 'burst': if (me) { hear(ctx, e.from === 'band' ? 'band' : 'burst', { volume: 0.3 + e.power * 0.3, rate: 0.9 + e.power * 0.2 }); if (e.from === 'start') { ctx.save.set('blot.quick', true); hud.say(TEXT.quick[l], 26, COLORS.gold); } } break;
     case 'stall': if (me) hud.say(TEXT.stall[l], 26, '#ffb08a'); break;
     case 'draft': if (me && g.draftSaid++ < 2) hud.say(TEXT.draft[l], 22, '#cfe6ff', 1); break;
     case 'bump': { const m = me || g.setup.mine.includes(e.other); if (m && g.hush <= 0) { g.hush = 0.25; hear(ctx, 'bump', { volume: 0.25 + e.hard * 0.4 }); } break; }
     case 'wall': if (me && e.hard > 0.12) hear(ctx, 'wall', { volume: 0.2 + e.hard * 0.5 }); if (e.hard > 0.3) g.view.burst(e.rider, 5, 0.7); break;
     case 'parcel': if (me) hear(ctx, 'parcel', { volume: 0.4 }); g.view.burst(e.rider, 7, 0.6, 'paper'); break;
     case 'star': if (me) hear(ctx, 'score', { volume: 0.16, rate: 1.05 + e.count * 0.08 }); break;
-    case 'got': if (me) { hear(ctx, 'got', { volume: 0.4 }); if (ctx.save.get<number>('blot.used', 0) < 10) hud.say(THING_NAMES[e.thing][l], 20, '#ffe9b0', 1.8); } break;
+    case 'got': if (me) { hear(ctx, 'got', { volume: 0.4 }); 
+        // What it does is told the first time each of them is held, its name some times more.
+        const known = ctx.save.get<string[]>('blot.known', []);
+        if (!known.includes(e.thing)) { ctx.save.set('blot.known', [...known, e.thing]); hud.say(THING_NAMES[e.thing][l], 24, '#ffe9b0', 3.6, held(THING_HOW[e.thing][l], l, ctx.input.device)); }
+        else if (ctx.save.get<number>('blot.used', 0) < 16) hud.say(THING_NAMES[e.thing][l], 20, '#ffe9b0', 1.8);
+      }
+      break;
     case 'use':
       if (me) ctx.save.set('blot.used', ctx.save.get<number>('blot.used', 0) + 1);
       if (e.thing !== 'band' && e.thing !== 'key') hear(ctx, e.thing, { volume: 0.5 * at });
@@ -145,6 +154,7 @@ function keep(ctx: Ctx, g: Game): boolean {
 
 function sheet(ctx: Ctx, g: Game): void {
   const { setup, race, lang: l } = g, tour = setup.tour, order = race.order, p = (g.page = new Page(ctx, 150)), n = order.length, fresh = keep(ctx, g);
+  ctx.input.controls('none');
   ctx.save.set('blot.races', ctx.save.get<number>('blot.races', 0) + 1);
   ctx.platform.event('level_end', { level: ORDER.indexOf(setup.track) + 1, place: Math.min(...setup.mine.map((i) => order.indexOf(i) + 1)) });
   const points = tour ? tour.points.map((v, i) => v + (POINTS[order.indexOf(i)] ?? 0)) : [];
@@ -157,7 +167,7 @@ function sheet(ctx: Ctx, g: Game): void {
   order.forEach((i, k) => {
     const y = top - 86 - k * 36, me = setup.mine.includes(i), c = CAST.find((q) => q.id === setup.riders[i])!;
     p.plate(0, y, 540, 32, me ? 'rowMe' : 'row', 2);
-    if (k < 1 && has('cup')) p.picture(-240, y, 'cup', 30, 30, 12); else p.text(-240, y, String(k + 1), 19, { color: k < 3 ? COLORS.orange : COLORS.pale });
+    if (k < 1 && has('cup')) p.picture(-240, y, 'cup', 28, 28, 12); else p.text(-240, y, String(k + 1), 19, { color: k < 3 ? COLORS.orange : COLORS.pale });
     p.add(ctx.world.spawn({ x: -208, y, layer: 162, shape: { kind: 'circle', radius: 8, color: c.color } }));
     p.text(-188, y, who(g, i), 17, { font: 'text', align: 'left' });
     p.text(tour ? 100 : 252, y, g.link?.left(g.link.start.riders[i].seat) ? '–' : clock(race.riders[i].time), 17, { font: 'text', align: 'right' });
@@ -167,7 +177,11 @@ function sheet(ctx: Ctx, g: Game): void {
   if (setup.mode === 'net') { p.button(-110, y, 210, 56, TEXT.again[l], () => ctx.goto('lobby'), 'primary'); p.button(120, y, 180, 50, TEXT.leave[l], () => { net(ctx).room?.leave(); ctx.goto('title'); }); }
   else if (tour && !last) { p.button(-90, y, 250, 56, TEXT.next[l], () => ctx.goto('race', { ...setup, track: ORDER[ORDER.indexOf(setup.track) + 1], tour: { points } }), 'primary'); p.button(140, y, 160, 50, TEXT.leave[l], () => ctx.goto('setup', setup.mode)); }
   else if (tour) p.button(0, y, 250, 56, TEXT.total[l], () => standing(ctx, g, points), 'primary');
-  else { p.button(-110, y, 210, 56, TEXT.again[l], () => ctx.goto('race', setup), 'primary'); p.button(120, y, 180, 50, TEXT.back[l], () => ctx.goto('setup', setup.mode)); }
+  else {
+    const next = ORDER[(ORDER.indexOf(setup.track) + 1) % ORDER.length];
+    void fetchLand(ctx, next);
+    p.button(-178, y, 212, 56, TEXT.next[l], () => ctx.goto('race', { ...setup, track: next }), 'primary'); p.button(36, y, 184, 50, TEXT.again[l], () => ctx.goto('race', setup)); p.button(208, y, 134, 50, TEXT.back[l], () => ctx.goto('setup', setup.mode));
+  }
 }
 /** The end of a tour. */
 function standing(ctx: Ctx, g: Game, points: number[]): void {
@@ -209,7 +223,7 @@ function pause(ctx: Ctx, g: Game): void {
 }
 
 export const race: SceneDef = {
-  controls: ['rideA', 'slideA', 'useA'],
+  controls: ['driveA', 'slideA', 'useA'],
   async enter(ctx, data) {
     const visit = ++visits, id = data ? (data as Setup).track : (net(ctx).room!.round!.data as Start).track;
     if (!landHere(id)) {
@@ -266,6 +280,12 @@ export const race: SceneDef = {
       g.places[n] = place;
       g.offFor[n] = q.off && q.v < 15 && !q.spin ? g.offFor[n] + dt : 0;
       if (g.offFor[n] > 2.5) { g.offFor[n] = -4; h.say(TEXT.off_road[g.lang], 24, '#ffd28a'); }
+    });
+    // At the third light, early enough for slow hands and too late for a false start.
+    if (r.time > -0.8 && r.time < -0.2) g.tellQuick.forEach((key, n) => {
+      if (!key) return;
+      const name = ctx.input.device === 'pad' ? 'A' : ctx.input.device === 'touch' ? BUTTONS.slide[g.lang] : key;
+      g.tellQuick[n] = null; g.huds[n].say(TEXT.nowPress[g.lang].replace('*', name), 28, COLORS.gold, 0.9, '', 22);
     });
     g.chart.update();
     g.lights.forEach((q, n) => { const k = q.update(r.time, dt, ctx); if (!k || n) return; hear(ctx, k === 4 ? 'go' : 'count', { volume: 0.5 }); if (k === 4) g.huds.forEach((h) => h.say(TEXT.go[g.lang], 40, '#b8f0c0', 0.9)); });

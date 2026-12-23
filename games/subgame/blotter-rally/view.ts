@@ -42,9 +42,10 @@ function between(a: Pose, b: Pose, t: number, length: number): Pose {
 
 /** One driver in a kart, with everything that can happen to them: sparks, push, bubble, key, note, stars. */
 export class Figure {
-  readonly root: Thing; private body: Thing; private shadow: Thing; private axles: Thing[]; private sparks: Thing[]; private jet: Thing; private extra: Partial<Record<'bubble' | 'windup' | 'sticky' | 'stars', Thing>> = {};
+  readonly root: Thing; private body: Thing; private shadow: Thing; private axles: Thing[]; private sparks: Thing[]; private jet: Thing; private extra: Partial<Record<'bubble' | 'rim' | 'windup' | 'sticky' | 'stars' | 'pair', Thing>> = {}; private whole: Thing | null = null; private wrapped = 0;
   private jetSize = 0; private glow = 0; private turn = 0; private lean = 0; private nod = 0; private spun = 0; private squash = 0; private wasAir = false; private clip = ''; private t = 0;
-  constructor(private stage: Stage3D, id: RiderId) {
+  /** `own`: a viewer follows it, so it always has all its parts. */
+  constructor(private stage: Stage3D, private id: RiderId, private own = true) {
     makeThings(stage);
     this.root = stage.add(null);
     this.body = stage.add(`kart-${id}`, { parent: this.root });
@@ -64,9 +65,9 @@ export class Figure {
   cheer(): void { this.show('cheer'); }
   remove(): void { this.root.remove(); this.shadow.remove(); }
   /** Something that is there only now and then is made when it is first needed. */
-  private wear(name: 'bubble' | 'windup' | 'sticky' | 'stars', on: boolean): Thing | null {
+  private wear(name: 'bubble' | 'rim' | 'windup' | 'sticky' | 'stars' | 'pair', on: boolean): Thing | null {
     let t = this.extra[name];
-    if (!t) { if (!on) return null; const at = { bubble: { y: 0.75 }, windup: { y: 0.95, z: -0.95 }, sticky: { y: 1.28, z: 0.12, rx: -12 }, stars: { y: 1.95, z: -0.2 } }[name]; t = this.extra[name] = this.stage.add(name, { parent: this.root, ...at }); }
+    if (!t) { if (!on) return null; const at = { pair: { y: 0.32 }, bubble: { y: 0.75 }, rim: { y: 0.8, face: 'viewer' as const }, windup: { y: 0.95, z: -0.95 }, sticky: { y: 1.28, z: 0.12, rx: -12 }, stars: { y: 1.95, z: -0.2 } }[name]; t = this.extra[name] = this.stage.add(name, { parent: this.root, ...at }); }
     if (t.visible !== on) t.visible = on;
     return on ? t : null;
   }
@@ -101,7 +102,13 @@ export class Figure {
 
     // Wheels turning at their true speed seem to jump: from some speed on they only roll calmly.
     this.turn = (this.turn + Math.min((r.v / 0.32) * DEG, 520) * dt) % 360;
-    this.axles.forEach((a, i) => { a.visible = far < 45; a.rx = this.turn; if (i === 0) a.ry = clamp(this.lean * 28, -26, 26); });
+    // Of the others one sees the wheels roll only from near by, and from far away not even the driver move.
+    const near = this.own || far < WHEELS, whole = !this.own && far > WHOLE;
+    this.axles.forEach((a, i) => { a.visible = near; if (!near) return; a.rx = this.turn; if (i === 0) a.ry = clamp(this.lean * 28, -26, 26); });
+    this.wear('pair', !near && !whole);
+    if (whole && !this.whole) { wholeKart(this.stage, this.id); this.whole = this.stage.add(`whole-${this.id}`, { parent: this.root }); }
+    if (this.whole) this.whole.visible = whole;
+    this.body.visible = !whole;
 
     this.glow += ((r.slide && !r.air ? 0.5 + r.level * 0.28 : 0) - this.glow) * ease(12, dt);
     this.sparks.forEach((s, i) => { s.visible = this.glow > 0.06; if (s.visible) { s.model(`spark-${r.level}`); s.scale(this.glow * (1 + 0.12 * Math.sin(this.t * 9 + i * 2))); } });
@@ -109,13 +116,21 @@ export class Figure {
     this.jet.visible = this.jetSize > 0.05;
     if (this.jet.visible) this.jet.scale(0.6 + 0.4 * this.jetSize, 0.6 + 0.4 * this.jetSize, this.jetSize);
 
-    this.wear('bubble', r.bubble);
+    // The wrap shows for a moment when it is put on; then a thin rim is left, so that kart and road stay in sight.
+    this.wrapped = r.bubble ? this.wrapped + dt : 0;
+    const wrap = this.wear('bubble', r.bubble && this.wrapped < 0.9); if (wrap) { const k = this.wrapped / 0.9; wrap.scale(0.7 + 0.45 * Math.sin(k * Math.PI) + 0.3 * k); }
+    this.wear('rim', r.bubble && this.wrapped >= 0.9);
     const key = this.wear('windup', r.key > 0); if (key) key.rz = this.t * 300;
     this.wear('sticky', r.note > 0);
     const stars = this.wear('stars', r.spin > 0); if (stars) stars.ry = this.t * 200 - this.spun;
   }
 }
 
+/** Metres from which the wheels of others stand still, and from which a kart and its driver are one piece. */
+const WHEELS = 15, WHOLE = 34;
+function wholeKart(s: Stage3D, id: RiderId): void {
+  s.model(`whole-${id}`, [{ kind: 'glb', name: `kart-${id}`, bright: true }, ...[0.52, -0.52].map((z): Part => ({ kind: 'glb', name: 'axle', at: [0, 0.32, z], bright: true }))]);
+}
 const made = new WeakSet<Stage3D>();
 function makeThings(s: Stage3D): void {
   if (made.has(s)) return;
@@ -126,6 +141,8 @@ function makeThings(s: Stage3D): void {
     { kind: 'cylinder', radius: 0.27, top: 0.05, height: 1.05, sides: 10, color: '#ff9a3c80', bright: true, turn: [-90, 0, 0], at: [0, 0, -0.52] },
     { kind: 'cylinder', radius: 0.15, top: 0.03, height: 0.62, sides: 8, color: '#fff2bcc8', bright: true, turn: [-90, 0, 0], at: [0, 0, -0.3] }], 'glow');
   s.model('bubble', [{ kind: 'sphere', radius: 1.35, detail: 10, smooth: true, scale: [0.95, 0.9, 1.05], color: '#bfe8ff48', bright: true }], 'clear');
+  s.model('rim', [{ kind: 'ring', radius: 1.2, thick: 0.03, sides: 32, color: '#d6f1ffb0', bright: true, turn: [90, 0, 0] }], 'clear');
+  s.model('pair', [0.52, -0.52].map((z): Part => ({ kind: 'glb', name: 'axle', at: [0, 0, z], bright: true })));
   s.model('stars', [0, 1, 2].map((i): Part => ({ kind: 'box', size: [0.24, 0.24, 0.07], color: i % 2 ? '#fff2b0' : '#ffd23c', bright: true, turn: [0, i * 120, 45], at: [Math.sin(i * 2.094) * 0.5, 0, Math.cos(i * 2.094) * 0.5] })), 'shine');
   s.model('string', [{ kind: 'box', size: [0.09, 0.09, 1], color: '#43c0c8', bright: true, at: [0, 0, 0.5] }], 'shine');
   s.model('puddle', [{ kind: 'cylinder', radius: 1.9, height: 0.03, sides: 20, color: '#22327a', bright: true }, { kind: 'cylinder', radius: 1.6, height: 0.05, sides: 20, color: '#2a3f94', bright: true }, { kind: 'cylinder', radius: 0.34, height: 0.07, sides: 12, color: '#7f95e0', bright: true, at: [-0.6, 0, 0.6] }]);
@@ -133,18 +150,17 @@ function makeThings(s: Stage3D): void {
 
 // ───────── dust, spray, smoke ─────────
 
-const PUFFS = 64;
+const PUFFS = 18; // of each kind: a thing that changes its model costs more than one that only moves
 class Puffs {
-  private all: { t: Thing; age: number; life: number; vx: number; vy: number; vz: number; size: number; kind: string; ground: number }[] = [];
-  private next = 0; private due: number[] = [];
+  private all: { t: Thing; age: number; life: number; vx: number; vy: number; vz: number; size: number; kind: string; ground: number; step: number }[] = [];
+  private next: Record<string, number> = {}; private due: number[] = [];
   constructor(private s: Stage3D, colors: Record<string, string>) {
     for (const [k, c] of Object.entries(colors)) ['e0', '90', '40'].forEach((a, i) => s.card(`${k}-${i}`, { image: k === 'spray' ? 'soft' : 'dust', height: 1.5, origin: 'middle', paint: 'clear', color: c + a }));
-    const first = Object.keys(colors)[0];
-    for (let i = 0; i < PUFFS; i++) this.all.push({ t: s.add(`${first}-0`, { visible: false, face: 'viewer' }), age: 1, life: 0, vx: 0, vy: 0, vz: 0, size: 1, kind: first, ground: 0 });
+    for (const kind of Object.keys(colors)) { this.next[kind] = this.all.length; for (let i = 0; i < PUFFS; i++) this.all.push({ t: s.add(`${kind}-0`, { visible: false, face: 'viewer' }), age: 1, life: 0, vx: 0, vy: 0, vz: 0, size: 1, kind, ground: 0, step: 0 }); }
   }
   puff(kind: string, x: number, y: number, z: number, vx: number, vy: number, vz: number, size: number, life: number): void {
-    const p = this.all[this.next]; this.next = (this.next + 1) % PUFFS;
-    Object.assign(p, { kind, vx, vy, vz, size, life, age: 0, ground: y }); p.t.x = x; p.t.y = y + size * 0.22; p.t.z = z; p.t.visible = true; p.t.model(`${kind}-0`); p.t.scale(size * 0.4);
+    const n = this.next[kind], p = this.all[n]; this.next[kind] = (n + 1) % PUFFS ? n + 1 : n + 1 - PUFFS;
+    Object.assign(p, { step: 0, vx, vy, vz, size, life, age: 0, ground: y }); p.t.x = x; p.t.y = y + size * 0.22; p.t.z = z; p.t.visible = true; p.t.model(`${kind}-0`); p.t.scale(size * 0.4);
   }
   /** `rate` puffs a second from wheel number `i`: true when one is due. */
   time(i: number, rate: number, dt: number): boolean { const v = (this.due[i] ?? 0) + rate * dt; this.due[i] = v >= 1 ? v - 1 : v; return v >= 1; }
@@ -158,7 +174,8 @@ class Puffs {
       const wide = p.size * (0.4 + 0.9 * Math.sqrt(k));
       // It grows out of the ground and not into it.
       p.ground += p.vy * dt; p.t.x += p.vx * dt; p.t.y = p.ground + wide * 0.55; p.t.z += p.vz * dt;
-      p.t.scale(wide); p.t.model(`${p.kind}-${k < 0.35 ? 0 : k < 0.7 ? 1 : 2}`);
+      const step = k < 0.35 ? 0 : k < 0.7 ? 1 : 2;
+      p.t.scale(wide); if (step !== p.step) p.t.model(`${p.kind}-${(p.step = step)}`);
     }
   }
 }
@@ -232,7 +249,7 @@ export class View {
     if (two) s.split('columns');
     s.add(`land-${id}`);
     this.scenery(ctx, id);
-    cast.forEach((c) => this.figures.push(new Figure(s, c)));
+    cast.forEach((c, i) => this.figures.push(new Figure(s, c, eyes.includes(i))));
     this.puffs = new Puffs(s, { fluff: air.fluff, spray: '#3a50a8', smoke: '#fffaf0', paper: '#e0b47c' });
     t.plan.parcels.forEach((at, row) => { const m = markAt(t, at); BOXES.forEach((q, box) => { const p = place(m, q * m.half); this.boxes.push({ t: s.add('parcel', { x: p.x, y: p.y, z: p.z, visible: false }), row, box, ...p, size: 1 }); }); });
     this.stars = (t.plan.stars ?? []).map((q) => { const p = place(markAt(t, q.s), q.d); return { t: s.add('star', { x: p.x, y: p.y + 0.75, z: p.z, visible: false }), ...p, size: 1 }; });

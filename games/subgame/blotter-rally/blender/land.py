@@ -110,6 +110,7 @@ class Land(Stones):
                 self.blot(*spot(8), rng.uniform(1, 8) * rng.uniform(0.4, 1), rgb(BRIGHT[i % 6]) * 0.7 + 0.27, SHEET + 0.05 + 0.001 * i, rng)
         elif kind == "atlas":
             m, n = self.f.material("atlas", atlas(), True, mime="image/jpeg"), 10
+            self.f.whole.add(m)
             for i in range(n):  # folds of the paper: some strips lie a little darker
                 self.net(np.linspace(a + (b - a) * i / n, a + (b - a) * (i + 1) / n, 2), np.linspace(c, d, n + 1), SHEET, lambda x, z: np.ones(3) * (0.93 if (i // 2) % 2 else 1.0), m,
                          lambda x, z: np.stack([(x - a) / (b - a), 1 - (z - c) / (d - c)], -1) * 0.998 + 0.001)
@@ -309,6 +310,7 @@ class Land(Stones):
 
 for name in [a for a in sys.argv[1:] if a in LOOK] or list(LOOK):
     land = Land(Track(name))
+    land.f.whole.add(land.wood)  # a few hundred faces: cheaper as one piece than looked through
     land.desk()
     land.room()
     land.under()

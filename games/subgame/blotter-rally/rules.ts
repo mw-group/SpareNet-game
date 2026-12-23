@@ -190,10 +190,10 @@ export class Race {
 
     // ── turning ──
     let steer = r.spin ? 0 : clamp(h.steer, -1, 1);
-    // The helping hand: it follows part of the bend by itself and turns away from the bumper; the driver says the rest.
+    // The helping hand: it follows most of the bend by itself and brings back whoever has left the paper; the driver says the rest.
     if (r.help && !r.slide && !r.air && !r.spin) {
-      const b = markAt(t, r.s + r.v * 0.25).bend * r.v, w = turning(r.v), room = m.half + m.soft - Math.abs(r.d), edge = room < 3.2 ? -Math.sign(r.d) * (3.2 - room) * 0.2 : 0;
-      const own = clamp((b * 0.95 - r.yaw * (Math.abs(h.steer) > 0.15 ? 1.1 : 2.6)) / w + edge, -1, 1);
+      const b = markAt(t, r.s + r.v * 0.25).bend * r.v, w = turning(r.v), over = Math.abs(r.d) - m.half - 0.4, edge = over > 0 ? -Math.sign(r.d) * Math.min(0.9, 0.1 + over * 0.3) : 0;
+      const own = clamp((b * 0.85 - r.yaw * (Math.abs(h.steer) > 0.15 ? 1.1 : 2.6)) / w + edge, -1, 1);
       // The further the nose already points across the road, the less the same way is answered: no zigzag.
       const across = clamp(1 - (r.yaw * Math.sign(steer)) / 0.75, 0.15, 1);
       steer = clamp(steer * (1 - r.help + r.help * 0.8 * across) + own * r.help, -1, 1);

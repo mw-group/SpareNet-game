@@ -38,10 +38,12 @@ export class Hud {
   private set(a: Actor, key: string, text: string): void { if (this.seen[key] !== text) { this.seen[key] = text; a.setText(text); } }
 
   /** A word in the upper middle that comes and goes calmly. */
-  say(text: string, size = 30, color = COLORS.cream, life = 1.3): void {
+  say(text: string, size = 30, color = COLORS.cream, life = 1.3, more = '', y = 118): void {
     this.words.forEach((w) => { w.life = Math.min(w.life, w.t + 0.12); });
-    const a = write(this.ctx, this.x, 118, text, size, { ...LIGHT, color, outline: { color: '#26304a', width: 6 }, layer: 90, width: this.w - 30, align: 'center' });
+    const a = write(this.ctx, this.x, y, text, size, { ...LIGHT, color, outline: { color: '#26304a', width: 6 }, layer: 95, width: this.w - 30, align: 'center' });
     a.alpha = 0; this.words.push({ a, t: 0, life });
+    // A sentence under the word: what a thing is good for.
+    if (more) { const b = write(this.ctx, this.x, 86, more, this.w > 600 ? 17 : 15, { ...LIGHT, font: 'text', layer: 90, width: this.w - 30, align: 'center' }); b.alpha = 0; this.words.push({ a: b, t: 0, life }); }
   }
 
   private picture(k: Thing | null): void {

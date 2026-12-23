@@ -50,7 +50,7 @@ export const METAL: SkinStyle = {
   panels: {
     slot: { ...own, color: '#fffaf0e6', color2: '#ffeec4e6', radius: 18, border: { color: '#26304a', width: 3 } },
     glass: { ...own, color: '#26304ab8', color2: '#26304ab8', radius: 12, border: { color: '#fffaf055', width: 2 } },
-    row: { ...own, color: '#fffaf0', color2: '#fffaf0', radius: 8 }, rowMe: { ...own, color: '#fbd27c', color2: '#fbd27c', radius: 8 },
+    row: { ...own, color: '#fffaf0', color2: '#fffaf0', radius: 8, border: { color: '#3f7fc4', width: 2 } }, rowMe: { ...own, color: '#fbd27c', color2: '#fbd27c', radius: 8, border: { color: '#3f7fc4', width: 2 } },
   },
   dialog: { title: { size: 32, color: COLORS.ink }, text: { size: 20, color: COLORS.pale } },
   controls: {

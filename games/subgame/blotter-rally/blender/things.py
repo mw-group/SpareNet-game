@@ -94,6 +94,7 @@ def scatter(t):
 
 def shadows(f, things, t):
     soft = f.material("shade_clear", open(os.path.join(OUT, "soft.png"), "rb").read(), True, (1, 1, 1, 0.55))
+    f.whole.add(soft)
     for name, x, y, z, turn, size in things:
         r = ROOM.get(name, 0) * size
         if r < 1.6:
