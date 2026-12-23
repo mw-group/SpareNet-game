@@ -327,7 +327,7 @@ export class Play {
     ctx.platform.event('level_start', { level: level + 1 });
     const size = slope.body[1] < 1 ? 0 : slope.body[1] < 1.6 ? 1 : 2, w = this.words;
     const tips = level === 0 ? w.hints : level === 1 ? w.hints2 : level === 2 ? w.hints3 : [];
-    [w.want[size], ...tips].forEach((t, i) => ctx.time.after(0.2 + i * 2.6, () => { if (this.roll.state === 'roll') this.hud.say(t, 2.5); }));
+    [w.want[size], ...tips].forEach((t, i) => ctx.time.after(0.2 + i * 2.6, () => { if (this.roll.state === 'roll') this.hud.say(t.split('|')[ctx.input.device === 'touch' ? 0 : 1] ?? t, 2.5); }));
   }
 
   update(dt: number): void {

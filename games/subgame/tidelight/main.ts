@@ -63,7 +63,7 @@ class Play {
     this.hud.setFactor(this.run.factor);
     ctx.audio.music('run', { volume: 0.5 });
     ctx.platform.event('level_start');
-    if (ctx.save.get<number>('runs', 0) < 2) this.words.hints.forEach((h, i) => ctx.time.after(0.4 + i * 2.1, () => { if (!this.run.over) this.hud.toast('ic-light', h, 2); }));
+    if (ctx.save.get<number>('runs', 0) < 2) this.words.hints.forEach((h, i) => ctx.time.after(0.4 + i * 2.1, () => { if (!this.run.over) this.hud.toast('ic-light', h.split('|')[ctx.input.device === 'touch' ? 0 : 1], 2); }));
     ctx.save.set('runs', ctx.save.get<number>('runs', 0) + 1);
   }
 

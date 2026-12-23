@@ -86,7 +86,7 @@ export default defineGame({
           b.on = open;
           b.parts.push(m.title(x, y + 44, String(i + 1), 46, { font: 'number', ...(open ? {} : { gradient: ['#aab6cf', '#7685a6'] }) }));
           if (!open) b.parts[0].alpha = 0.7;
-          m.text(x, y - 14, w.roofs[i], 18, open ? PAL.paper : '#93a1c0', 'center', 130);
+          m.text(x, y - 14, w.roofs[i], 18, open ? PAL.paper : '#c9d3ea', 'center', 130);
           if (open) for (let k = 0; k < 3; k++) m.star(x + (k - 1) * 36, y - 60, 14, (stars[i] ?? 0) > k);
         });
         // Keys begin at the newest open roof; the first button is the way back.

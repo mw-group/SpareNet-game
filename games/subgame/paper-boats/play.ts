@@ -57,7 +57,8 @@ export class Play {
     this.fire = dress(ctx);
     this.water = new Water(ctx, stream, Math.floor(level / 2), this.race, this.fire); this.water.sounding = true;
     this.want = this.race.boats[0].x;
-    this.hints = [...(wax ? [w.waxed] : []), ...(w.hints[level + 1] ?? [])];
+    // A hint may hold two texts: for a finger | for keys.
+    this.hints = [...(wax ? [w.waxed] : []), ...(w.hints[level + 1] ?? [])].map((h) => h.split('|')[ctx.input.device === 'touch' ? 0 : 1] ?? h);
     ctx.audio.music('stream', { volume: 0.42 });
     ctx.platform.event('level_start', { level: level + 1 });
 
