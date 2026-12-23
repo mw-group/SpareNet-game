@@ -81,7 +81,9 @@ def look(game):
             print(f"{f:10} {len(x) / SR:7.3f} s  {l:6.1f} LUFS  peak {p:5.1f}  >8k {highs(x):5.0f} dB  starts {front:4.0f} ms  ends {end:4.0f} dB  {e['often']}")
             if p > -1: bad.append(f'{f} peaks at {p:.1f} dB')
             if front > 30 and 'exactly' not in e['what']: bad.append(f'{f} starts after {front:.0f} ms')
-            if end > -50: bad.append(f'{f} is cut off at its end ({end:.0f} dB)')
+            if e.get('loop'):
+                if seam(x) > 4: bad.append(f'{f} clicks where it loops ({seam(x):.1f})')
+            elif end > -50: bad.append(f'{f} is cut off at its end ({end:.0f} dB)')
             if len(x) / SR > e['seconds'] * 1.8 + 0.1: bad.append(f"{f} is {len(x) / SR:.2f} s long instead of {e['seconds']}")
         if len(xs) > 1:
             ls = [loudness(x) for x in xs]

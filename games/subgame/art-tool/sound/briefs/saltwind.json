@@ -31,21 +31,24 @@
    "seconds": 2.0,
    "often": "all the time in flight, loops",
    "what": "The propeller engine of a small plane as the pilot hears it. The game raises and lowers its pitch with the power; reliable, pleasant for half an hour.",
-   "zh": "发动机"
+   "zh": "发动机",
+   "loop": true
   },
   {
    "name": "wind",
    "seconds": 4.0,
    "often": "all the time in flight, loops",
    "what": "The air along the cabin; grows with speed.",
-   "zh": "风"
+   "zh": "风",
+   "loop": true
   },
   {
    "name": "rain",
    "seconds": 4.0,
    "often": "in bad weather, loops",
    "what": "Rain on the cabin.",
-   "zh": "雨"
+   "zh": "雨",
+   "loop": true
   },
   {
    "name": "radio",
