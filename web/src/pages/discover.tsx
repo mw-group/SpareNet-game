@@ -43,7 +43,8 @@ function TopList({ games }: { games: Game[] }) {
             <span className="min-w-0 flex-1">
               <span className="block truncate font-semibold group-hover:text-pri">{g.title}</span>
               <span className="block truncate text-[13px] text-dim">{categoryName(g.category, t)} · {g.creator}</span>
-              <span className="num mt-0.5 flex items-center gap-3 text-[12px] text-mute"><span className="flex items-center gap-1"><Users size={12} />{compact(g.plays)}</span><span className="flex items-center gap-1"><Heart size={12} />{compact(g.likes)}</span></span>
+              {g.blurb && <span className="mt-1 line-clamp-2 text-[13px] leading-snug text-dim lg:line-clamp-3" data-top-blurb>{g.blurb}</span>}
+              <span className="num mt-1 flex items-center gap-3 text-[12px] text-mute"><span className="flex items-center gap-1"><Users size={12} />{compact(g.plays)}</span><span className="flex items-center gap-1"><Heart size={12} />{compact(g.likes)}</span></span>
             </span>
           </Link>
         </li>
