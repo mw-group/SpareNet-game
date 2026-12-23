@@ -28,10 +28,24 @@ test('seed lists only real games, with no invented numbers', async () => {
   for (const g of r.body.games) { assert.equal(g.plays, 0); assert.equal(g.likes, 0); }
 });
 
+test('a studio game that is already in the database follows the seed list, but keeps its plays and its place', async () => {
+  const { db, call } = await world();
+  const before = (await call('GET', '/api/games/meteor')).body.game;
+  await db.run(`update games set title = 'Old name', blurb = 'Old text', cover_a = '#000000', minutes = 99, plays = 7, featured = 5 where id = 'meteor'`);
+  await seed(db, { demo: true });
+  const after = (await db.get(`select title, blurb, cover_a, minutes, plays, featured from games where id = 'meteor'`)) as any;
+  assert.equal(after.title, before.title);
+  assert.equal(after.blurb, before.blurb);
+  assert.notEqual(after.cover_a, '#000000');
+  assert.notEqual(after.minutes, 99);
+  assert.equal(after.plays, 7);
+  assert.equal(after.featured, 5);
+});
+
 test('filters: category, search, featured', async () => {
   const { call } = await world();
   assert.equal((await call('GET', '/api/games?category=action')).body.games.length, 3);
-  assert.equal((await call('GET', '/api/games?q=meteors')).body.games[0].id, 'meteor');
+  assert.equal((await call('GET', '/api/games?q=falling%20stars')).body.games[0].id, 'meteor');
   assert.equal((await call('GET', '/api/games?q=%25')).body.games.length, 0);
   assert.equal((await call('GET', '/api/games?featured=1')).body.games.length, 28);
   assert.equal((await call('GET', '/api/games/nope')).status, 404);

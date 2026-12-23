@@ -48,10 +48,15 @@ export async function seed(db: Db, opts: { demo?: boolean } = {}): Promise<void>
       values (?, ?, ?, ?, ?, ?, ?, ?, 'listed', ?, 1, ?, ?, ?)`, g.id, STUDIO, g.title, g.blurb, g.category, g.orientation, g.a, g.b, LAUNCH.indexOf(g) + 1, g.minutes, now, now);
   }
 
-  // Facts about a game follow this list also for rows that are already there: players, playing over the network, age rating, designed size.
+  // What this list says about a studio game also holds for rows that are already there: its texts and colours,
+  // players, playing over the network, age rating, designed size. The site has no place to edit the texts of a
+  // studio game, so this list is their only source. Status, featured order and play counts are never touched.
   for (const row of LAUNCH) {
-    const g = row as { id: string; players?: number; online?: boolean; rating?: string; screen?: number[] };
-    const facts: Record<string, string | number> = { players: g.players ?? 1, online: g.online ? 1 : 0, rating: g.rating ?? 'all', screen_w: g.screen?.[0] ?? 0, screen_h: g.screen?.[1] ?? 0 };
+    const g = row as (typeof LAUNCH)[number] & { players?: number; online?: boolean; rating?: string; screen?: number[] };
+    const facts: Record<string, string | number> = {
+      title: g.title, blurb: g.blurb, category: g.category, orientation: g.orientation, cover_a: g.a, cover_b: g.b, minutes: g.minutes,
+      players: g.players ?? 1, online: g.online ? 1 : 0, rating: g.rating ?? 'all', screen_w: g.screen?.[0] ?? 0, screen_h: g.screen?.[1] ?? 0,
+    };
     for (const [column, value] of Object.entries(facts)) await db.run(`update games set ${column} = ? where id = ? and owner_id = ? and ${column} <> ?`, value, g.id, STUDIO, value);
   }
 
