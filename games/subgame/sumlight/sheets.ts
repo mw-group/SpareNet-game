@@ -5,7 +5,7 @@ import { kindOf } from './asks';
 import { WEAPONS, type Notes, type Prize } from './dungeon';
 import type { Gear } from './arena';
 import { Formula } from './formula';
-import { LAYER, Page, PAL, sfx } from './kit';
+import { Fig, has, LAYER, Page, PAL, sfx } from './kit';
 import { CHARM_NAMES, say, STORY, T, WEAPON_NAMES, type Lang } from './words';
 
 /** A question is written into a field: sentences, formulas and, where there is one, the drawing. */
@@ -124,7 +124,8 @@ export function pauseSheet(ctx: Ctx, lang: Lang, gear: Gear, change: () => void,
   gear.charms.forEach((c, i) => { const x = (i - (gear.charms.length - 1) / 2) * 62; p.image(x, -116, 'c-' + c, 0.72); });
   p.button(-114, -190, 214, 60, say(T.notebook, lang), () => { p.kill(); book(); }, 'side', 24);
   p.button(114, -190, 214, 60, say(T.quit, lang), () => { p.kill(); quit(); }, 'side', 24);
-  p.text(0, -252, say(T.kept, lang), 18, PAL.soft, 420, { one: true });
+  p.flow(0, -254, say(T.how, lang).split('|')[['touch', 'keys', 'pad'].indexOf(ctx.input.device)], 19, PAL.ink, 420);
+  p.text(0, -302, say(T.kept, lang), 17, PAL.soft, 420, { one: true });
   p.first(0);
   return p;
 }
@@ -152,7 +153,12 @@ export function bookSheet(ctx: Ctx, lang: Lang, notes: Notes, kinds: string[], t
 /** A few lines of the story, one after another; a tap goes on. */
 export function storySheet(ctx: Ctx, lang: Lang, part: number, head: string, done: () => void, over = true): Page {
   const p = new Page(ctx, lang), lines = STORY[part];
-  const back = p.shade(over ? 'ff' : '88', '#171430');
+  if (over) {
+    // The tower hall of the title, dark, behind the words.
+    p.keep(ctx.world.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: 900, height: 1350, color: '#171430' }, layer: LAYER.shade - 0.6 }));
+    if (has('title')) p.keep(new Fig(ctx, 'title', LAYER.shade - 0.5).put(0, 0));
+  }
+  const back = p.shade(over ? 'b4' : '88', '#171430');
   if (head) p.text(0, 300, head, 40, PAL.gold, 480, { one: true, font: 'title' });
   lines.forEach((l, i) => { const a = p.flow(0, (lines.length - 1) * 62 - i * 124 + 10, say(l, lang), 25, PAL.cream, 430); a.alpha = 0; ctx.time.after(0.25 + i * 0.7, () => { if (a.alive) void a.tween({ alpha: 1 }, 0.5); }); });
   const go = (): void => { p.kill(); done(); };

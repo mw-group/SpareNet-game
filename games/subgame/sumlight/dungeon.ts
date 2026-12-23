@@ -18,7 +18,7 @@ export interface Weapon {
 // All of them are drawing and counting tools: a pointer, a long ruler, chalk, a set square that comes back,
 // a protractor, compasses, an abacus whose beads fly, and the master's nib that draws a line of light.
 export const WEAPONS: Record<WeaponId, Weapon> = {
-  pointer: { stars: 0, hurt: 10, every: 0.46, reach: 66, arc: 130, way: 'swing', push: 120 },
+  pointer: { stars: 0, hurt: 10, every: 0.46, reach: 82, arc: 130, way: 'swing', push: 120 },
   ruler: { stars: 1, hurt: 14, every: 0.56, reach: 100, arc: 100, way: 'swing', push: 170 },
   chalk: { stars: 1, hurt: 9, every: 0.42, reach: 250, arc: 0, way: 'throw', push: 60 },
   square: { stars: 2, hurt: 15, every: 0.95, reach: 210, arc: 0, way: 'return', push: 60 },
@@ -112,6 +112,12 @@ export function buildFloor(n: number, seed: number, owned: WeaponId[]): Floor {
 
 // ───────── The tutor ─────────
 
+/** The kinds of all years, within each year from the easiest to the hardest: one star asks the front of a year, three stars its end. */
+const LADDER = ('add10 larger make10 sub10 three add20 sub20 half times factor add100 sub100 timesplus fracsame div tenths rest add1000 mul1 rect hundredths straight order mixed mul2 div3 '
+  + 'reduce percent divisor triangle mean decmul fracadd ratio findx speed fracmul fracdiv circle negadd subst negmul linear negpow collect powers slope polygon median linfun dice system '
+  + 'expand parabola rootout factorize quadratic rootadd pythagoras special choose vertex inequality identity cosine sequence dot fracpow log radian sigma derive integral '
+  + 'ipower modulus limitsin complex limitinf chain areas product endless').split(' ');
+
 export interface Notes {
   grade: number;
   /** Kind of question → [right at the first try, wrong]. */
@@ -126,11 +132,11 @@ export class Tutor {
   readonly notes: Notes; private d: Dice;
   constructor(notes: Notes, d: Dice) { this.notes = notes; this.d = d; }
   /** The next question. `stars` 1 to 3: how hard. `short` leaves out what needs long sentences or a drawing (for shields). */
-  next(stars: 1 | 2 | 3, weak = false, short = false): Ask {
-    const { notes, d } = this, all = ofGrade(notes.grade).map((k) => k.id), n = notes.asked++;
+  next(stars: 1 | 2 | 3, weak = false, short = false, chest = false): Ask {
+    const { notes, d } = this, all = ofGrade(notes.grade).map((k) => k.id).sort((a, b) => LADDER.indexOf(a) - LADDER.indexOf(b)), n = notes.asked++;
     const fits = (k: string): boolean => !short || !['rect', 'triangle', 'circle', 'straight', 'pythagoras', 'speed', 'cosine', 'slope', 'polygon', 'system', 'linfun', 'parabola', 'mean', 'median'].includes(k);
     for (const e of notes.due) e.after--;
-    const back = notes.due.findIndex((e) => e.after <= 0 && fits(e.kind));
+    const back = chest ? -1 : notes.due.findIndex((e) => e.after <= 0 && fits(e.kind));
     if (back >= 0) return this.make(notes.due.splice(back, 1)[0].kind, stars);
     if (weak) {
       // The last foe is made of his own slips.
@@ -139,7 +145,7 @@ export class Tutor {
     }
     // New kinds in their order first, so that he meets them all; later one of those he has seen little, never the two before.
     // One more or less does not count: a kind that shields cannot ask would otherwise fill every other room.
-    const count = (k: string): number => (notes.book[k] ? notes.book[k][0] + notes.book[k][1] : 0), able = all.filter(fits), rest = able.filter((k) => !this.lately.includes(k)), pool = rest.length ? rest : able.filter((k) => k !== this.lately[0] || able.length < 2), least = Math.min(...pool.map(count)), fresh = pool.filter((k) => count(k) <= least + (least ? 2 : 0));
+    const count = (k: string): number => (notes.book[k] ? notes.book[k][0] + notes.book[k][1] : 0), part = chest ? 0.4 : 0.67, cut = Math.ceil(all.length * part), able = (stars === 1 ? all.slice(0, cut) : stars === 3 ? all.slice(-cut) : all).filter(fits), rest = able.filter((k) => !this.lately.includes(k)), pool = rest.length ? rest : able.filter((k) => k !== this.lately[0] || able.length < 2), least = Math.min(...pool.map(count)), fresh = pool.filter((k) => count(k) <= least + (least ? 2 : 0));
     return this.make(least ? d.pick(fresh) : stars === 3 ? fresh[fresh.length - 1] : stars === 1 ? fresh[0] : d.pick(fresh), stars);
   }
   private lately: string[] = []; private met = new Set<string>();

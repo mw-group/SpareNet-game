@@ -210,7 +210,7 @@ export class Arena {
         this.layRow(0);
       }
     } else if (t.kind === 'chest') {
-      this.asking = { chest: t, ask: tutor.next(t.worth as 1 | 2 | 3), tries: 0 };
+      this.asking = { chest: t, ask: tutor.next(t.worth as 1 | 2 | 3, false, false, true), tries: 0 };
       this.say({ e: 'ask', ask: this.asking.ask, stars: t.worth as 1 | 2 | 3, for: 'chest' });
     } else if (t.kind === 'spring' || t.kind === 'start') {
       if (t.kind === 'spring' && !t.lit && !room.waves.length) { t.lit = true; this.gear.full += 2; this.gear.score += 30; }
@@ -281,7 +281,7 @@ export class Arena {
   private burst(f: Foe, n: number, speed: number): void { for (let i = 0; i < n; i++) this.shoot(f.x, f.y, f.turn + (i * 360) / n, speed); f.turn += 17; this.say({ e: 'shoot', x: f.x, y: f.y }); }
 
   private foe(f: Foe, dt: number): void {
-    const pace = this.pace, speed = FOES[f.kind].speed * pace, dist = far(f.x, f.y, this.x, this.y), end = (f.t += dt) >= f.dur;
+    const pace = this.pace * (this.gear.floor === 0 && this.room.id === 1 ? 0.7 : 1), speed = FOES[f.kind].speed * pace, dist = far(f.x, f.y, this.x, this.y), end = (f.t += dt) >= f.dur;
     f.age += dt; f.hit = Math.max(0, f.hit - dt);
     if (f.kind === 'boss') this.boss(f, dt, end, speed, pace);
     else if (f.act === 'dizzy') { if (end) this.act(f, 'rest', 0.3); }
@@ -307,16 +307,18 @@ export class Arena {
     if (f.act !== 'dizzy' && f.act !== 'leap' && far(f.x, f.y, this.x, this.y) < f.r + HERO_R - 6) this.hurt();
   }
 
-  /** Five masters of the floors. All write a formula when a third of their strength is gone; its answer is the light that stuns them. */
+  /** How often a master writes: twice, the last one three times. */
+  private get verses(): number { return this.gear.floor < 4 ? 2 : 3; }
+  /** Five masters of the floors. All write a formula when a part of their strength is gone; its answer is the light that stuns them. */
   private boss(f: Foe, dt: number, end: boolean, speed: number, pace: number): void {
     const kind = this.gear.floor, move = kind < 4 ? kind : f.count % 4;
     if (f.act === 'write') { f.turn += dt * 10; if (end) { f.t = 0; f.dur = 3.4 / pace; this.burst(f, kind > 2 ? 9 : 7, 105); } return; }
-    if (f.act === 'dizzy') { if (end) this.act(f, 'rest', 0.6); return; }
-    if (f.hp <= f.full * (1 - (f.stage + 1) / 3) && f.stage < 2 && f.act === 'rest') {
+    if (f.stage < this.verses && f.hp <= f.full * (1 - (f.stage + 1) / (this.verses + 1)) + 0.5 && f.act !== 'leap' && f.act !== 'dash') {
       f.stage++; this.act(f, 'write', 3.4 / pace); f.x = 0; f.y = 130; this.tries = 0;
       this.pose(this.tutor.next(this.level(), kind === 4)); this.say({ e: 'write', foe: f });
       return;
     }
+    if (f.act === 'dizzy') { if (end) this.act(f, 'rest', 0.6); return; }
     if (f.act === 'rest') { if (end) { f.count++; if (move === 0) { this.act(f, 'leap', 0.85 / pace); f.tx = this.x; f.ty = this.y; } else if (move === 1) { this.act(f, 'wind', 0.85 / pace); f.tx = this.x; f.ty = this.y; } else if (move === 2) this.act(f, 'spin', 2.2); else this.act(f, 'walk', 1.6); } }
     else if (f.act === 'leap') {
       f.vx = (f.tx - f.x) / Math.max(0.05, f.dur - f.t); f.vy = (f.ty - f.y) / Math.max(0.05, f.dur - f.t);
@@ -358,7 +360,8 @@ export class Arena {
   private strike(f: Foe, hurt: number, angle: number, push: number): void {
     if (f.shield || f.act === 'write') { this.say({ e: 'clink', x: f.x, y: f.y }); return; }
     const n = Math.round(hurt * (f.kind === 'boss' && f.act === 'dizzy' ? 1.6 : 1));
-    f.hp -= n; f.hit = 0.16;
+    // No tool is strong enough to skip a formula of a master.
+    f.hp = Math.max(f.kind === 'boss' && f.stage < this.verses ? f.full * (1 - (f.stage + 1) / (this.verses + 1)) : -99, f.hp - n); f.hit = 0.16;
     if (f.kind !== 'boss' && f.act !== 'dash') { f.x += Math.cos(angle) * push * 0.09; f.y += Math.sin(angle) * push * 0.09; this.keepIn(f, f.r); }
     this.say({ e: 'hit', foe: f, hurt: n, x: f.x, y: f.y });
     if (f.hp > 0) return;

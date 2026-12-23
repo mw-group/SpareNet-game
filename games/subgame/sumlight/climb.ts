@@ -1,7 +1,7 @@
 // The climb as it is seen and steered: draws the room arena.ts works out, the slate with the question, hearts and map,
 // opens the pages and carries the player from room to room and floor to floor.
 import type { Actor, Color, Ctx } from '../../../engine/api/core';
-import { Arena, DOORS, GAP, type Gear, type Happening, type Thing } from './arena';
+import { Arena, DOORS, GAP, type Foe, type Gear, type Happening, type Thing } from './arena';
 import { kindOf, ofGrade } from './asks';
 import { BACK, buildFloor, Tutor, WEAPONS, type Floor, type Notes, type Way, type WeaponId } from './dungeon';
 import { Formula } from './formula';
@@ -51,12 +51,12 @@ export class Climb {
     w.spawn({ x: 0, y: 366, shape: { kind: 'rect', width: W * 1.3, height: 240, color: '#1c1838' }, layer: LAYER.hud - 2 });
     w.spawn({ x: 0, y: -462, shape: { kind: 'rect', width: W * 1.3, height: 60, color: '#1c1838' }, layer: LAYER.hud - 2 });
     sk.panel({ x: 0, y: SLATE.y, width: SLATE.w, height: SLATE.h, style: 'slate', layer: LAYER.hud - 1 });
-    this.score = w.spawn({ x: 180, y: 453, text: { text: '0', size: 24, color: PAL.gold, font: 'maths', align: 'right', bold: true }, layer: LAYER.hud });
+    this.score = w.spawn({ x: 180, y: 453, text: { text: '0', size: 20, color: PAL.gold, font: 'text', align: 'right', bold: true }, layer: LAYER.hud });
     const stop = sk.panel({ x: 240, y: 453, width: 48, height: 44, style: 'side', layer: LAYER.hud });
     for (const x of [-6, 6]) w.spawn({ x: 240 + x, y: 454, shape: { kind: 'rect', width: 5, height: 18, color: PAL.cream, radius: 2 }, layer: LAYER.hud + 1 });
     stop.onTap(() => this.rest());
     this.badge = { box: sk.panel({ x: HIDDEN, y: 0, width: 96, height: 36, style: 'pill', layer: LAYER.tag + 1 }), word: w.spawn({ x: HIDDEN, y: 0, text: { text: say(T.use, lang), size: 20, color: PAL.gold, font: 'text', bold: true }, layer: LAYER.tag + 2 }) };
-    this.hint = w.spawn({ x: 0, y: -452, text: { text: ' ', size: 20, color: PAL.cream, font: 'text', align: 'center' }, layer: LAYER.hud });
+    this.hint = w.spawn({ x: 0, y: -452, text: { text: ' ', size: 23, color: PAL.cream, font: 'text', align: 'center' }, layer: LAYER.hud });
     this.base = disc(52, '#ffffff1c', LAYER.top); this.knob = disc(24, '#ffffff40', LAYER.top + 1);
     for (let i = 0; i < 3; i++) this.rings.push(disc(100, '#8a5ac855', LAYER.shadow + 0.3));
     for (let i = 0; i < 4; i++) this.aims.push(w.spawn({ x: HIDDEN, y: 0, shape: { kind: 'rect', width: 100, height: 26, color: '#ff8a7a44', radius: 13 }, layer: LAYER.shadow + 0.3 }));
@@ -109,7 +109,7 @@ export class Climb {
     this.stale = false;
     this.dark.alpha = this.arena.open ? 0 : room.kind === 'start' ? 0.6 : 0.4;
     if (room.kind === 'start') { this.lamp = keep(new Fig(ctx, 'soft', LAYER.dark + 0.2, 1).put(0, 6).alpha(0)); this.core = keep(new Fig(ctx, 'soft', LAYER.air - 1, 0.7).put(0, 0).alpha(0)); } this.warm = done ? 1 : -1;
-    this.kept.from = null;
+    this.kept.from = null; this.goal = null;
     this.drawBoard(); this.drawMap(); this.dressHero();
     this.veil.alpha = 1; this.veil.visible = true; this.busy = 0.3;
     void this.veil.tween({ alpha: 0 }, 0.28);
@@ -186,7 +186,14 @@ export class Climb {
     void a.tween({ scaleX: k, scaleY: k }, 0.18, 'back');
     this.ctx.time.after(long, () => { if (a.alive) void a.tween({ alpha: 0, y: a.y + 18 }, 0.35).then(() => a.kill()); });
   }
-  private tell(text: string, long: number): void { this.hint.setText(text || ' '); this.hint.scaleX = this.hint.scaleY = Math.min(1, 510 / Math.max(1, this.hint.width)); this.hint.alpha = 1; this.hintWait = text ? long : 0; }
+  private sign: Actor | null = null;
+  private tell(text: string, long: number): void {
+    // In the first room the words stand on a plate next to him, later in the strip below.
+    this.sign?.kill(); this.sign = null; this.hint.kill();
+    // Made anew, because the width of a changed text is known only a frame later.
+    this.hint = this.ctx.world.spawn({ x: 0, y: this.teach ? -262 : -452, text: { text: text || ' ', size: 23, color: PAL.cream, font: 'text', align: 'center' }, layer: this.teach ? LAYER.tag + 3 : LAYER.hud }); this.hint.scaleX = this.hint.scaleY = Math.min(1, 510 / Math.max(1, this.hint.width)); this.hint.alpha = 1; this.hintWait = text ? long : 0;
+    if (this.teach && text) this.sign = sk.panel({ x: 0, y: this.hint.y, width: Math.min(526, this.hint.width * this.hint.scaleX + 40), height: 50, style: 'pill', layer: LAYER.tag + 2 });
+  }
 
   private react(h: Happening): void {
     const { ctx, lang, arena } = this;
@@ -215,7 +222,7 @@ export class Climb {
       case 'glow': sfx(ctx, 'spark'); sparks.burst('pickup', h.x, h.y + 10, { scale: 0.35, amount: 0.5, color: LIGHT }); break;
       // The best moment of the game: warm light flows out of the great lamp and fills the room.
       case 'lamp': this.warm = 0; sfx(ctx, 'light'); sparks.burst('win', h.thing.x, h.thing.y + 30, { color: LIGHT, scale: 0.9 }); sparks.burst('magic', h.thing.x, h.thing.y + 20, { color: LIGHT, scale: 1.6 }); this.shout(say(T.lit, lang), 0, 128, 54, 1.5); break;
-      case 'light': { sfx(ctx, 'light'); const v = this.things.get(h.thing.id); sparks.burst('magic', h.thing.x, h.thing.y + 14, { scale: 0.6, color: LIGHT }); if (v && h.thing.kind === 'plank') { this.rows.push(v.fig); v.fig.put(h.thing.x, h.thing.y); this.things.delete(h.thing.id); v.tag?.kill(); v.plate?.kill(); } break; }
+      case 'light': { sfx(ctx, 'light'); const v = this.things.get(h.thing.id), low = h.thing.kind === 'plank'; sparks.burst('magic', h.thing.x, h.thing.y + (low ? -8 : 14), { scale: low ? 0.25 : 0.6, amount: low ? 0.4 : 1, color: LIGHT }); if (v && h.thing.kind === 'plank') { this.rows.push(v.fig); v.fig.put(h.thing.x, h.thing.y); this.things.delete(h.thing.id); v.tag?.kill(); v.plate?.kill(); } break; }
       case 'right': if (!this.page && arena.room.kind === 'start') sfx(ctx, 'right'); else if (!this.page) { sfx(ctx, 'right'); this.shout(say(h.ask && this.slips ? T.rightAgain : T.right, lang), 0, 150, 48, 0.9); } this.slips = 0; if (h.thing) sparks.burst('magic', h.thing.x, h.thing.y + 10, { color: LIGHT, scale: 1.1 }); break;
       case 'wrong': {
         this.slips++;
@@ -295,30 +302,78 @@ export class Climb {
   update(dt: number): void {
     const { ctx, arena } = this;
     this.clock += dt; this.busy = Math.max(0, this.busy - dt);
-    if (this.hintWait > 0 && (this.hintWait -= dt) <= 0) void this.hint.tween({ alpha: 0 }, 0.4);
+    // A hint waits until he has walked a little.
+    if (this.hintWait > 0 && (this.hintWait > 3 || Math.hypot(arena.vx, arena.vy) > 20) && (this.hintWait -= dt) <= 0) void this.hint.tween({ alpha: 0 }, 0.4);
     if (this.wait && (this.wait.t -= dt) <= 0) { const { go } = this.wait; this.wait = null; go(); }
     if (this.page) { this.pad = null; this.page.update(dt); this.show(0); return; }
     if (ctx.input.pressed('menu')) { this.rest(); return; }
     if (this.busy > 0 || this.wait) { this.show(dt); return; }
     this.kept.time += dt;
-    const v = this.steer(dt);
-    arena.step(Math.min(dt, 0.05), { x: v.x, y: v.y, use: this.use || ctx.input.pressed('use') });
+    let v = this.steer(dt);
+    if (Math.hypot(v.x, v.y) > 0.12) this.goal = null;
+    if (ctx.input.pressed('use')) this.press();
+    if (this.goal) v = this.follow(dt);
+    arena.step(Math.min(dt, 0.05), { x: v.x, y: v.y, use: this.use });
     this.use = false;
     const list = arena.happened; arena.happened = [];
     for (const h of list) this.react(h);
     this.show(dt);
   }
 
+  /** Where a tap sends him: to a thing, which he then uses, or through an open door. */
+  private goal: { thing: Thing | Foe | null; x: number; y: number; t: number } | null = null;
+  private wanted(): (Thing | Foe)[] {
+    const { arena } = this, chosen = arena.things.some((t) => t.kind === 'chest' && t.lit);
+    return [...arena.things.filter((t) => !t.gone && !(t.lit && t.kind !== 'weight' && t.kind !== 'start') && !(t.kind === 'chest' && chosen) && (t.kind !== 'start' || (t.lit && this.gear.hp < this.gear.full))), ...arena.foes.filter((f) => f.shield)];
+  }
+  /** A tap at a place: things and doors draw him there; on the bare floor it uses what is at hand, or dodges. */
+  private tap(x: number, y: number): void {
+    const { arena } = this;
+    let best: Thing | Foe | null = null, least = 1;
+    for (const t of this.wanted()) {
+      const plate = 'face' in t && t.face ? this.face(t).y : t.y + 12, top = Math.max(t.y + 20, plate) + 36, low = Math.min(t.y - 16, plate) - 32, n = Math.max(Math.abs(x - t.x) / 74, Math.abs(y - (top + low) / 2) / ((top - low) / 2));
+      if (n < least) { best = t; least = n; }
+    }
+    if (best) { this.goal = { thing: best, x: best.x, y: best.y, t: 0 }; return; }
+    if (arena.open && !arena.near) for (const d of this.doors) { const q = DOORS[d.way]; if (Math.abs(x - q.x) < 62 && Math.abs(y - q.y) < 62) { this.goal = { thing: null, x: q.x, y: q.y, t: 0 }; return; } }
+    this.press();
+  }
+  /** The one button: what is at hand or a step away is used; otherwise he dodges. */
+  private press(): void {
+    const { arena } = this;
+    if (!arena.near && !arena.foes.some((f) => !f.shield) && !arena.shots.length) {
+      const off = (t: Thing | Foe): number => Math.hypot(t.x - arena.x, t.y - arena.y), t = this.wanted().filter((o) => !('kind' in o && o.kind === 'plank') && off(o) < 112).sort((a, b) => off(a) - off(b))[0];
+      if (t) { this.goal = { thing: t, x: t.x, y: t.y, t: 0 }; return; }
+    }
+    this.goal = null; this.use = true;
+  }
+  /** One step towards the goal, round what stands in between. */
+  private follow(dt: number): { x: number; y: number } {
+    const { arena } = this, g = this.goal!, t = g.thing, stay = { x: 0, y: 0 };
+    if (t && !this.wanted().includes(t) || (g.t += dt) > 5) { this.goal = null; return stay; }
+    if (t && arena.near === t) { this.goal = null; this.use = true; return stay; }
+    if (t) { g.x = t.x; g.y = 'kind' in t && t.kind === 'plank' ? arena.y : t.y; }
+    let x = g.x - arena.x, y = g.y - arena.y; const n = Math.hypot(x, y) || 1; x /= n; y /= n;
+    const blocks = [...arena.pillars.map(([px, py, r]) => [px, py, r]), ...arena.crates.map((c) => [c.x, c.y, 25]), ...arena.things.filter((o) => o !== t && o.kind !== 'plank' && o.kind !== 'weight').map((o) => [o.x, o.y, o.kind === 'stone' ? 48 : 28])].sort((a, b) => Math.hypot(a[0] - arena.x, a[1] - arena.y) - Math.hypot(b[0] - arena.x, b[1] - arena.y));
+    for (const [bx, by, r] of blocks) {
+      const dx = bx - arena.x, dy = by - arena.y, along = dx * x + dy * y, side = dx * y - dy * x, need = r + 21, m = Math.hypot(dx, dy) || 1;
+      if (along <= 0 || along > n || Math.abs(side) > need || (!t && Math.hypot(bx - g.x, by - g.y) < need)) continue;
+      // Off along the tangent on the nearer side.
+      const s = side > 0 ? 1 : -1, c = m > need ? need / m : 1, e = Math.sqrt(1 - c * c);
+      return { x: (dx / m) * e - (s * dy * c) / m, y: (dy / m) * e + (s * dx * c) / m };
+    }
+    return { x, y };
+  }
   /** Stick, keys, or a finger drawn over the screen; a short tap uses or dodges. */
   private steer(dt: number): { x: number; y: number } {
     const { input } = this.ctx, s = input.stick('move');
     for (const f of input.pointers) {
       if (f.pressed && !this.pad && !(f.x > 205 && f.y > 425)) this.pad = { id: f.id, x: f.x, y: f.y, t: 0, far: false };
-      else if (f.pressed && this.pad && f.id !== this.pad.id) this.use = true;
+      else if (f.pressed && this.pad && f.id !== this.pad.id) this.press();
       if (this.pad?.id !== f.id) continue;
       const p = this.pad, dx = f.x - p.x, dy = f.y - p.y, n = Math.hypot(dx, dy);
       if (n > 14) p.far = true;
-      if (!f.down) { if (!p.far && p.t < 0.35) this.use = true; this.pad = null; continue; }
+      if (!f.down) { if (!p.far && p.t < 0.35) this.tap(p.x, p.y); this.pad = null; continue; }
       // The middle follows a finger that wanders off.
       if (n > 66) { p.x += (dx / n) * (n - 66); p.y += (dy / n) * (n - 66); }
       this.base.x = p.x; this.base.y = p.y; this.knob.x = f.x; this.knob.y = f.y; this.base.visible = this.knob.visible = p.far;
@@ -476,8 +531,7 @@ export class Climb {
     if (n !== this.touched) {
       this.touched = n;
       if (n) { sfx(ctx, 'spark', 0.6); sparks.burst('magic', n.x, n.y + 14, { scale: 0.5, amount: 0.6, color: LIGHT }); }
-      if (this.teach && !this.page) this.tell(arena.open ? '' : n ? this.teach.pick : this.teach.walk, 9999);
-      if (arena.open) this.teach = null;
+      if (this.teach && arena.open) { this.teach = null; this.tell('', 0); } else if (this.teach && !this.page) this.tell(n ? this.teach.pick : this.teach.walk, 9999);
     }
     // What is at hand lights up.
     for (const f of this.touch) f.show(!!n);
@@ -504,8 +558,8 @@ export class Climb {
       for (let i = 0; i < n; i++) { const x = -244 + i * step; this.hearts.push({ off: new Fig(ctx, 'heartOff', LAYER.hud).put(x, 453), on: new Fig(ctx, 'heart', LAYER.hud + 0.2).put(x, 453), half: ctx.world.spawn({ x: x + 8, y: 453, shape: { kind: 'rect', width: 16, height: 32, color: '#1c1838b0' }, layer: LAYER.hud + 0.5 }) }); }
     }
     if (gear.hp !== this.shownHp) { this.shownHp = gear.hp; this.hearts.forEach((h, i) => { h.on.show(gear.hp > i * 2); h.half.visible = gear.hp === i * 2 + 1; }); }
-    if (gear.score !== this.shownScore) { this.shownScore = gear.score; this.score.setText(String(Math.round(gear.score))); }
-    this.score.x = 190 - this.score.width / 2;
+    if (gear.score !== this.shownScore) { this.shownScore = gear.score; this.score.kill(); this.score = ctx.world.spawn({ x: 0, y: 453, text: { text: `${say(T.score, this.lang)} ${Math.round(gear.score)}`, size: 20, color: PAL.gold, font: 'text', align: 'center', bold: true }, layer: LAYER.hud }); }
+    this.score.x = 202 - this.score.width / 2;
     for (const d of this.doors) if (d.open !== this.arena.open) { d.open = this.arena.open; d.fig.kill(); d.fig = new Fig(ctx, 'doorOpen', d.way === 'down' ? LAYER.wall + 0.5 : LAYER.floor + 2); const q = DOORS[d.way]; this.place(d.way, d.fig, q.x, q.y, d.way === 'left' || d.way === 'right'); sparks.burst('dust', q.x * 0.9, Math.min(q.y, 220), { scale: 0.7 }); }
   }
 }
