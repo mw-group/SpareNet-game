@@ -1,0 +1,105 @@
+{
+ "title": "Klondike Solitaire",
+ "zh": "纸牌接龙",
+ "game": "The classic game of patience, pure and without any twist. Fifty-two real paper cards on a felt table: seven columns, a stock to turn over, four piles to build from ace to king. The player thinks, moves a card, thinks again.",
+ "player": "Someone of any age who plays a round or three to rest the head, often in the evening, often with the sound low. Hears each card sound hundreds of times a day.",
+ "mood": "A quiet room, a good table, all the time in the world. The cards themselves are the star: they must sound like real, good paper cards on cloth, close and pleasant to the ear, never like a machine or a toy.",
+ "music": [
+  {
+   "name": "evening",
+   "seconds": 110,
+   "what": "Runs quietly under the whole game for as long as the player likes, an hour or more. Warm, unhurried, friendly company that leaves room for thinking. Nothing in it calls for attention or gets on the nerves when it comes round for the tenth time.",
+   "zh": "牌桌上的曲子"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "on every button",
+   "what": "You press a button of the menu.",
+   "zh": "按钮"
+  },
+  {
+   "name": "lift",
+   "seconds": 0.12,
+   "often": "every 3 s",
+   "what": "You pick up a card, or a few lying on each other, from the cloth. Very soft.",
+   "count": 3,
+   "zh": "拿起牌"
+  },
+  {
+   "name": "place",
+   "seconds": 0.16,
+   "often": "every 3 s",
+   "what": "The card lies down where it belongs, on another card or on the cloth. The most frequent sound of the game: small, dry, satisfying.",
+   "count": 4,
+   "zh": "放下牌"
+  },
+  {
+   "name": "flip",
+   "seconds": 0.2,
+   "often": "every 10 s",
+   "what": "A hidden card turns over and shows its face. A little curiosity.",
+   "count": 3,
+   "zh": "翻开暗牌"
+  },
+  {
+   "name": "draw",
+   "seconds": 0.18,
+   "often": "every 4 s",
+   "what": "A new card is turned from the stock.",
+   "count": 3,
+   "zh": "从牌堆翻牌"
+  },
+  {
+   "name": "recycle",
+   "seconds": 0.6,
+   "often": "once a minute",
+   "what": "The turned cards are gathered up and laid back as the stock.",
+   "zh": "牌堆重来"
+  },
+  {
+   "name": "home",
+   "seconds": 0.45,
+   "often": "every 8 s",
+   "what": "A card reaches its pile, one step closer to the end. The game plays it a little higher for each rank from ace to king, so that it grows into a rising line. Quiet joy.",
+   "zh": "收到目标堆"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.2,
+   "often": "now and then",
+   "what": "This card has no place to go. A kind, very quiet no.",
+   "zh": "不能放"
+  },
+  {
+   "name": "undo",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "One move is taken back; the card slides home.",
+   "zh": "撤销"
+  },
+  {
+   "name": "hint",
+   "seconds": 0.5,
+   "often": "now and then",
+   "what": "The game shows a possible move. A friend pointing with a finger.",
+   "zh": "提示"
+  },
+  {
+   "name": "deal",
+   "seconds": 1.5,
+   "often": "at the start of each game",
+   "what": "Twenty-eight cards are dealt quickly and evenly onto the table.",
+   "zh": "发牌"
+  },
+  {
+   "name": "win",
+   "seconds": 3.5,
+   "often": "once, when the game is solved",
+   "what": "All cards are home. The table is empty, the mind clear. Warm contentment, not a fanfare.",
+   "zh": "全部收完"
+  }
+ ]
+}

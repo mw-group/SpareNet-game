@@ -1,0 +1,146 @@
+{
+ "en": {
+  "goal": "Build all four suits from ace to king on the four piles at the side.",
+  "steps": [
+   "In the columns, cards go down by one and change colour: a red 6 on a black 7. Cards that already lie in order move together.",
+   "Only a king may go to an empty column.",
+   "When nothing fits, turn cards from the stock. You may go through it as often as you like.",
+   "When no card is hidden any more, the rest can go home by itself."
+  ],
+  "controls": [
+   {
+    "input": "Drag a card",
+    "does": "Put it where you like"
+   },
+   {
+    "input": "Click or tap a card",
+    "does": "It goes to the best place; again for another place"
+   },
+   {
+    "input": "Click or tap the stock, or Space",
+    "does": "Turn cards"
+   },
+   {
+    "input": "Arrow keys and Enter",
+    "does": "Choose and move cards"
+   },
+   {
+    "input": "Z",
+    "does": "Undo, without limit"
+   },
+   {
+    "input": "H, F",
+    "does": "Hint, finish by itself"
+   },
+   {
+    "input": "Esc or P",
+    "does": "Menu"
+   },
+   {
+    "input": "Gamepad",
+    "does": "Stick and A move, X stock, B put back, Y undo, RB hint, Start menu"
+   }
+  ],
+  "tips": [
+   "The options deal only games that can be won, or any at all.",
+   "Open Menu and ask \"Can I still win?\" when you feel lost.",
+   "Turn up hidden cards first, and do not empty a column before a king is waiting."
+  ]
+ },
+ "ja": {
+  "goal": "4つのマークをAからKまで、横の4つの場所に順に積み上げれば完成です。",
+  "steps": [
+   "列では、赤と黒を交互に、1つずつ小さい数を重ねます。黒の7には赤の6。順に並んだ札はまとめて動かせます。",
+   "空いた列に置けるのはKだけです。",
+   "置ける札がなければ山札をめくります。何周でもめくれます。",
+   "裏向きの札がなくなったら、残りは自動で仕上げられます。"
+  ],
+  "controls": [
+   {
+    "input": "札を引っぱる",
+    "does": "好きな場所へ置く"
+   },
+   {
+    "input": "札をクリック・タップ",
+    "does": "良い場所へ動く。もう一度で別の場所へ"
+   },
+   {
+    "input": "山札をクリック・タップ、または Space",
+    "does": "めくる"
+   },
+   {
+    "input": "矢印キーと Enter",
+    "does": "札を選んで動かす"
+   },
+   {
+    "input": "Z",
+    "does": "一手戻す（何手でも）"
+   },
+   {
+    "input": "H、F",
+    "does": "ヒント、自動で仕上げ"
+   },
+   {
+    "input": "Esc か P",
+    "does": "メニュー"
+   },
+   {
+    "input": "ゲームパッド",
+    "does": "スティックと A で動かす、X 山札、B 元へ、Y 戻す、RB ヒント、Start メニュー"
+   }
+  ],
+  "tips": [
+   "設定で「必ず解ける」配りだけにするか、おまかせにするかを選べます。",
+   "行きづまったら、メニューの「まだ勝てる？」で確かめられます。",
+   "まず裏向きの札を開けること。Kの当てがないうちに列を空にしないこと。"
+  ]
+ },
+ "zh": {
+  "goal": "把四种花色都从 A 到 K，依次收到旁边的四个位置，就赢了。",
+  "steps": [
+   "牌列里按红黑交替、一张比一张小地接：黑 7 上放红 6。已经接好的几张可以一起搬。",
+   "空出来的牌列只能放 K。",
+   "没有能接的就翻牌堆，翻完可以从头再来，次数不限。",
+   "没有盖着的牌以后，剩下的可以自动收完。"
+  ],
+  "controls": [
+   {
+    "input": "拖动牌",
+    "does": "放到想放的地方"
+   },
+   {
+    "input": "点一下牌",
+    "does": "自己去最合适的地方，再点换个地方"
+   },
+   {
+    "input": "点牌堆，或按空格",
+    "does": "翻牌"
+   },
+   {
+    "input": "方向键和回车",
+    "does": "选牌、移动"
+   },
+   {
+    "input": "Z",
+    "does": "撤销，次数不限"
+   },
+   {
+    "input": "H、F",
+    "does": "提示、自动收完"
+   },
+   {
+    "input": "Esc 或 P",
+    "does": "菜单"
+   },
+   {
+    "input": "手柄",
+    "does": "摇杆和 A 移动，X 翻牌堆，B 放回，Y 撤销，RB 提示，Start 菜单"
+   }
+  ],
+  "tips": [
+   "设置里可以选“保证能赢”的牌局，或者完全随机。",
+   "觉得走不下去时，打开菜单点“现在还能赢吗？”。",
+   "先翻开盖着的牌；手边没有 K 时，别急着空出一列。"
+  ]
+ }
+}

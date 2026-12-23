@@ -1,0 +1,297 @@
+{
+ "style": "Style: polished hand-painted digital illustration, elegant and calm, rich but quiet material texture, warm light from the upper left, clean edges. No text, no letters, no numbers, no logo.",
+ "items": [
+  {
+   "name": "js",
+   "file": "art/js.png",
+   "size": [
+    74,
+    92
+   ],
+   "prompt": "Half-length portrait, seen from the front, of a young night watchman of a castle, short black hair under a flat navy cap with one long gold feather, a small brown owl sitting on his shoulder, navy coat with gold trim. The head is large, about half of the height of the picture, the face simple, friendly and dignified, readable at the size of a thumbnail. Broad shoulders fill the width at the bottom, where the figure is cut off by a straight horizontal line. Only this figure, no scenery. Original playing card court figure, modern refined flat illustration in the manner of a fine linocut print: bold clean shapes, crisp even dark navy outline (#1d2745), flat colours with one soft shade, limited palette of warm red #c8303f, navy #24365f, gold #e2ab3f, cream #fff4dc and a little sage green. No text, no letters, no numbers, no suit symbols, no card frame, no background.",
+   "plain": true
+  },
+  {
+   "name": "qs",
+   "file": "art/qs.png",
+   "size": [
+    74,
+    92
+   ],
+   "prompt": "Half-length portrait, seen from the front, of a queen of the night, long black hair, a tall silver and gold crown shaped like a crescent moon, navy gown with a high collar sprinkled with small gold stars. The head is large, about half of the height of the picture, the face simple, friendly and dignified, readable at the size of a thumbnail. Broad shoulders fill the width at the bottom, where the figure is cut off by a straight horizontal line. Only this figure, no scenery. Original playing card court figure, modern refined flat illustration in the manner of a fine linocut print: bold clean shapes, crisp even dark navy outline (#1d2745), flat colours with one soft shade, limited palette of warm red #c8303f, navy #24365f, gold #e2ab3f, cream #fff4dc and a little sage green. No text, no letters, no numbers, no suit symbols, no card frame, no background.",
+   "plain": true
+  },
+  {
+   "name": "ks",
+   "file": "art/ks.png",
+   "size": [
+    74,
+    92
+   ],
+   "prompt": "Half-length portrait, seen from the front, of an old king of the night, long white beard and white eyebrows, a heavy gold crown with navy velvet, a navy fur-trimmed cloak with a round silver clasp. The head is large, about half of the height of the picture, the face simple, friendly and dignified, readable at the size of a thumbnail. Broad shoulders fill the width at the bottom, where the figure is cut off by a straight horizontal line. Only this figure, no scenery. Original playing card court figure, modern refined flat illustration in the manner of a fine linocut print: bold clean shapes, crisp even dark navy outline (#1d2745), flat colours with one soft shade, limited palette of warm red #c8303f, navy #24365f, gold #e2ab3f, cream #fff4dc and a little sage green. No text, no letters, no numbers, no suit symbols, no card frame, no background.",
+   "plain": true
+  },
+  {
+   "name": "jh",
+   "file": "art/jh.png",
+   "size": [
+    74,
+    92
+   ],
+   "prompt": "Half-length portrait, seen from the front, of a young gardener of a palace, curly ginger hair under a soft red cap, freckles, holding one large red rose in front of his chest, red jacket with gold buttons. The head is large, about half of the height of the picture, the face simple, friendly and dignified, readable at the size of a thumbnail. Broad shoulders fill the width at the bottom, where the figure is cut off by a straight horizontal line. Only this figure, no scenery. Original playing card court figure, modern refined flat illustration in the manner of a fine linocut print: bold clean shapes, crisp even dark navy outline (#1d2745), flat colours with one soft shade, limited palette of warm red #c8303f, navy #24365f, gold #e2ab3f, cream #fff4dc and a little sage green. No text, no letters, no numbers, no suit symbols, no card frame, no background.",
+   "plain": true
+  },
+  {
+   "name": "qh",
+   "file": "art/qh.png",
+   "size": [
+    74,
+    92
+   ],
+   "prompt": "Half-length portrait, seen from the front, of a queen of the roses, auburn hair in a thick braid laid over one shoulder, a gold crown woven with red roses, a red gown with a cream lace collar. The head is large, about half of the height of the picture, the face simple, friendly and dignified, readable at the size of a thumbnail. Broad shoulders fill the width at the bottom, where the figure is cut off by a straight horizontal line. Only this figure, no scenery. Original playing card court figure, modern refined flat illustration in the manner of a fine linocut print: bold clean shapes, crisp even dark navy outline (#1d2745), flat colours with one soft shade, limited palette of warm red #c8303f, navy #24365f, gold #e2ab3f, cream #fff4dc and a little sage green. No text, no letters, no numbers, no suit symbols, no card frame, no background.",
+   "plain": true
+  },
+  {
+   "name": "kh",
+   "file": "art/kh.png",
+   "size": [
+    74,
+    92
+   ],
+   "prompt": "Half-length portrait, seen from the front, of a cheerful broad king, full brown beard and red cheeks, a wide gold crown with red velvet, a red cloak with a cream ermine collar. The head is large, about half of the height of the picture, the face simple, friendly and dignified, readable at the size of a thumbnail. Broad shoulders fill the width at the bottom, where the figure is cut off by a straight horizontal line. Only this figure, no scenery. Original playing card court figure, modern refined flat illustration in the manner of a fine linocut print: bold clean shapes, crisp even dark navy outline (#1d2745), flat colours with one soft shade, limited palette of warm red #c8303f, navy #24365f, gold #e2ab3f, cream #fff4dc and a little sage green. No text, no letters, no numbers, no suit symbols, no card frame, no background.",
+   "plain": true
+  },
+  {
+   "name": "jc",
+   "file": "art/jc.png",
+   "size": [
+    74,
+    92
+   ],
+   "prompt": "Half-length portrait, seen from the front, of a young forester, straight dark brown hair, dark skin, a navy and sage green hood pushed back, a small brown hare looking out of the front of the coat. The head is large, about half of the height of the picture, the face simple, friendly and dignified, readable at the size of a thumbnail. Broad shoulders fill the width at the bottom, where the figure is cut off by a straight horizontal line. Only this figure, no scenery. Original playing card court figure, modern refined flat illustration in the manner of a fine linocut print: bold clean shapes, crisp even dark navy outline (#1d2745), flat colours with one soft shade, limited palette of warm red #c8303f, navy #24365f, gold #e2ab3f, cream #fff4dc and a little sage green. No text, no letters, no numbers, no suit symbols, no card frame, no background.",
+   "plain": true
+  },
+  {
+   "name": "qc",
+   "file": "art/qc.png",
+   "size": [
+    74,
+    92
+   ],
+   "prompt": "Half-length portrait, seen from the front, of a queen of the forest, dark skin, black hair in many fine braids gathered up high, a gold crown of oak leaves and acorns, a navy gown with a sage green shawl. The head is large, about half of the height of the picture, the face simple, friendly and dignified, readable at the size of a thumbnail. Broad shoulders fill the width at the bottom, where the figure is cut off by a straight horizontal line. Only this figure, no scenery. Original playing card court figure, modern refined flat illustration in the manner of a fine linocut print: bold clean shapes, crisp even dark navy outline (#1d2745), flat colours with one soft shade, limited palette of warm red #c8303f, navy #24365f, gold #e2ab3f, cream #fff4dc and a little sage green. No text, no letters, no numbers, no suit symbols, no card frame, no background.",
+   "plain": true
+  },
+  {
+   "name": "kc",
+   "file": "art/kc.png",
+   "size": [
+    74,
+    92
+   ],
+   "prompt": "Half-length portrait, seen from the front, of a king of the forest, dark skin, short grey beard, a gold crown shaped like small antlers, a navy cloak with a sage green collar and a gold chain. The head is large, about half of the height of the picture, the face simple, friendly and dignified, readable at the size of a thumbnail. Broad shoulders fill the width at the bottom, where the figure is cut off by a straight horizontal line. Only this figure, no scenery. Original playing card court figure, modern refined flat illustration in the manner of a fine linocut print: bold clean shapes, crisp even dark navy outline (#1d2745), flat colours with one soft shade, limited palette of warm red #c8303f, navy #24365f, gold #e2ab3f, cream #fff4dc and a little sage green. No text, no letters, no numbers, no suit symbols, no card frame, no background.",
+   "plain": true
+  },
+  {
+   "name": "jd",
+   "file": "art/jd.png",
+   "size": [
+    74,
+    92
+   ],
+   "prompt": "Half-length portrait, seen from the front, of a young messenger, blond hair cut straight at the chin, a red beret with a gold brooch, holding a sealed cream letter in front of the chest, red and gold striped doublet. The head is large, about half of the height of the picture, the face simple, friendly and dignified, readable at the size of a thumbnail. Broad shoulders fill the width at the bottom, where the figure is cut off by a straight horizontal line. Only this figure, no scenery. Original playing card court figure, modern refined flat illustration in the manner of a fine linocut print: bold clean shapes, crisp even dark navy outline (#1d2745), flat colours with one soft shade, limited palette of warm red #c8303f, navy #24365f, gold #e2ab3f, cream #fff4dc and a little sage green. No text, no letters, no numbers, no suit symbols, no card frame, no background.",
+   "plain": true
+  },
+  {
+   "name": "qd",
+   "file": "art/qd.png",
+   "size": [
+    74,
+    92
+   ],
+   "prompt": "Half-length portrait, seen from the front, of an elderly queen, silver hair in a high knot, calm smile, small round gold spectacles, a pointed gold crown with one large red gem, a red gown with a gold sash. The head is large, about half of the height of the picture, the face simple, friendly and dignified, readable at the size of a thumbnail. Broad shoulders fill the width at the bottom, where the figure is cut off by a straight horizontal line. Only this figure, no scenery. Original playing card court figure, modern refined flat illustration in the manner of a fine linocut print: bold clean shapes, crisp even dark navy outline (#1d2745), flat colours with one soft shade, limited palette of warm red #c8303f, navy #24365f, gold #e2ab3f, cream #fff4dc and a little sage green. No text, no letters, no numbers, no suit symbols, no card frame, no background.",
+   "plain": true
+  },
+  {
+   "name": "kd",
+   "file": "art/kd.png",
+   "size": [
+    74,
+    92
+   ],
+   "prompt": "Half-length portrait, seen from the front, of a slim king with a neat black moustache and pointed goatee, East Asian features, a tall narrow gold crown with red gems, a red and gold brocade robe with wide lapels. The head is large, about half of the height of the picture, the face simple, friendly and dignified, readable at the size of a thumbnail. Broad shoulders fill the width at the bottom, where the figure is cut off by a straight horizontal line. Only this figure, no scenery. Original playing card court figure, modern refined flat illustration in the manner of a fine linocut print: bold clean shapes, crisp even dark navy outline (#1d2745), flat colours with one soft shade, limited palette of warm red #c8303f, navy #24365f, gold #e2ab3f, cream #fff4dc and a little sage green. No text, no letters, no numbers, no suit symbols, no card frame, no background.",
+   "plain": true
+  },
+  {
+   "name": "back0",
+   "file": "art/back0.png",
+   "size": [
+    92,
+    128
+   ],
+   "transparent": false,
+   "plain": true,
+   "density": 3,
+   "prompt": "The back of one playing card seen exactly from the front, filling the whole picture to all four edges: a lattice of interlaced rounded diamonds with a small eight-leaved flower in each, and one larger round rosette in the centre, perfectly symmetrical left to right and top to bottom, fine even line ornament in cream on deep warm red, a thin cream inner line near the edge, flat print without light or shadow. No text, no letters, no logo, no figures."
+  },
+  {
+   "name": "back1",
+   "file": "art/back1.png",
+   "size": [
+    92,
+    128
+   ],
+   "transparent": false,
+   "plain": true,
+   "density": 3,
+   "prompt": "The back of one playing card seen exactly from the front, filling the whole picture to all four edges: overlapping fans of calm waves with a small moon in the centre inside a ring of stars, perfectly symmetrical left to right and top to bottom, fine even line ornament in cream on deep navy blue, a thin cream inner line near the edge, flat print without light or shadow. No text, no letters, no logo, no figures."
+  },
+  {
+   "name": "back2",
+   "file": "art/back2.png",
+   "size": [
+    92,
+    128
+   ],
+   "transparent": false,
+   "plain": true,
+   "density": 3,
+   "prompt": "The back of one playing card seen exactly from the front, filling the whole picture to all four edges: winding vines with small leaves and berries that meet in a round wreath in the centre, perfectly symmetrical left to right and top to bottom, fine even line ornament in cream on dark forest green, a thin cream inner line near the edge, flat print without light or shadow. No text, no letters, no logo, no figures."
+  },
+  {
+   "name": "felt0",
+   "file": "assets/img/felt0.png",
+   "size": [
+    960,
+    540
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "A card table covered in deep green woollen felt seen exactly from above, filling the whole wide picture: very fine even cloth texture, plain, calm, low in contrast, slightly lighter in the middle and gently darker towards the four edges. Nothing lies on it. Style: polished hand-painted digital illustration, elegant and calm, rich but quiet material texture, warm light from the upper left, clean edges. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "felt1",
+   "file": "assets/img/felt1.png",
+   "size": [
+    960,
+    540
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "A card table covered in deep midnight blue woollen felt seen exactly from above, filling the whole wide picture: very fine even cloth texture, plain, calm, low in contrast, slightly lighter in the middle and gently darker towards the four edges. Nothing lies on it. Style: polished hand-painted digital illustration, elegant and calm, rich but quiet material texture, warm light from the upper left, clean edges. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "felt2",
+   "file": "assets/img/felt2.png",
+   "size": [
+    960,
+    540
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "A table top of dark walnut wood seen exactly from above, filling the whole wide picture: long fine grain running from left to right, satin finish, plain, calm, low in contrast, slightly lighter in the middle and gently darker towards the four edges. Nothing lies on it. Style: polished hand-painted digital illustration, elegant and calm, rich but quiet material texture, warm light from the upper left, clean edges. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "title",
+   "file": "assets/img/title.png",
+   "size": [
+    960,
+    540
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "A quiet evening at a round card table seen from slightly above, wide picture: deep green felt with a walnut rim fills the lower two thirds and is completely empty; along the upper edge out of focus a window with blue dusk, a brass table lamp with a warm glowing shade far in the upper right corner, a white cup of tea with a saucer at the far right edge. The left half and the middle are calm, dark green and plain. Nobody, no playing cards. Style: polished hand-painted digital illustration, elegant and calm, rich but quiet material texture, warm light from the upper left, clean edges. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "panel",
+   "file": "assets/img/panel.png",
+   "size": [
+    180,
+    180
+   ],
+   "skin": [
+    30,
+    30,
+    30,
+    30
+   ],
+   "prompt": "One square sheet of thick cream coloured paper seen exactly from the front, small rounded corners, a thin double line in soft gold running close to all four edges, a tiny gold ornament in each corner, the middle completely blank and even. Only this object. Style: polished hand-painted digital illustration, elegant and calm, rich but quiet material texture, warm light from the upper left, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "btnMain",
+   "file": "assets/img/btnMain.png",
+   "size": [
+    150,
+    56
+   ],
+   "skin": [
+    26,
+    22,
+    26,
+    22
+   ],
+   "prompt": "One wide blank push button seen exactly from the front, rounded corners, warm golden yellow enamel with a thin polished brass rim and a slightly darker lower edge, the middle even and blank. Only this object. Style: polished hand-painted digital illustration, elegant and calm, rich but quiet material texture, warm light from the upper left, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "btnSide",
+   "file": "assets/img/btnSide.png",
+   "size": [
+    150,
+    56
+   ],
+   "skin": [
+    26,
+    22,
+    26,
+    22
+   ],
+   "prompt": "One wide blank push button seen exactly from the front, rounded corners, dark green enamel with a thin polished brass rim and a slightly darker lower edge, the middle even and blank. Only this object. Style: polished hand-painted digital illustration, elegant and calm, rich but quiet material texture, warm light from the upper left, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "iUndo",
+   "file": "assets/img/iUndo.png",
+   "size": [
+    30,
+    30
+   ],
+   "white": true,
+   "plain": true,
+   "prompt": "A simple solid pictogram: one bold arrow that bends back in a half circle and points to the left. Pure white, thick rounded shapes, flat, no outline, no shadow, centred, filling the picture. Only this object. No text."
+  },
+  {
+   "name": "iHint",
+   "file": "assets/img/iHint.png",
+   "size": [
+    30,
+    30
+   ],
+   "white": true,
+   "plain": true,
+   "prompt": "A simple solid pictogram: one light bulb with three short rays above it. Pure white, thick rounded shapes, flat, no outline, no shadow, centred, filling the picture. Only this object. No text."
+  },
+  {
+   "name": "iMenu",
+   "file": "assets/img/iMenu.png",
+   "size": [
+    30,
+    30
+   ],
+   "white": true,
+   "plain": true,
+   "prompt": "A simple solid pictogram: three thick horizontal bars with rounded ends, one above the other. Pure white, thick rounded shapes, flat, no outline, no shadow, centred, filling the picture. Only this object. No text."
+  },
+  {
+   "name": "iDone",
+   "file": "assets/img/iDone.png",
+   "size": [
+    30,
+    30
+   ],
+   "white": true,
+   "plain": true,
+   "prompt": "A simple solid pictogram: one bold arrow pointing up at a horizontal bar above it. Pure white, thick rounded shapes, flat, no outline, no shadow, centred, filling the picture. Only this object. No text."
+  }
+ ]
+}

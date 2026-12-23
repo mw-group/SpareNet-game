@@ -1,0 +1,21 @@
+{
+ "title": {
+  "from": "kaiseitokumin",
+  "to": "fonts/title.ttf",
+  "files": [
+   "words.ts"
+  ]
+ },
+ "title-zh": {
+  "from": "notoserifsc",
+  "weight": 900,
+  "to": "fonts/title-zh.ttf",
+  "files": [
+   "words.ts"
+  ]
+ },
+ "text": {
+  "from": "lxgwwenkai",
+  "to": "fonts/text.ttf"
+ }
+}
