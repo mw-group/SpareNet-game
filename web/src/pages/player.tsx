@@ -12,7 +12,8 @@ import { compact, useT } from '../i18n';
 import { Link, navigate } from '../router';
 import { notePlayed, usePlayHistory } from '../history';
 import { HomeShelves } from './discover';
-import { ManualCard, ManualDialog } from './manual';
+import { ManualDialog } from './manual';
+import { PadGuideDialog } from './pad-guide';
 import { BirthFields } from './profile';
 import { Comments, RankCard } from './social';
 import { Button, Card, Cover, coverUrl, Empty, IconButton, Modal, Pill, Place, Select, copyText, cx, toast } from '../ui';
@@ -381,43 +382,6 @@ export function FavoritesPage() {
   );
 }
 
-/** The visitor's saved games, beside the game being played. Shows up to six; the rest are one click away. */
-function FavoritesCard({ turn, current }: { turn: number; current: string }) {
-  const t = useT();
-  const { me, signIn } = useSession();
-  const list = useApi<GameList>(me ? '/favorites' : null);
-  // A game was saved or taken out on this page: read the list again.
-  useEffect(() => { if (turn) list.reload(); }, [turn]);
-  const games = list.data?.games ?? [];
-  return (
-    <div data-favorites>
-    <Card>
-      <div className="flex items-center justify-between gap-2 border-b border-line px-4 py-3">
-        <h2 className="flex items-center gap-2 font-semibold"><Bookmark size={17} className="text-pri" />{t('common.savedGames')}</h2>
-        {games.length > 0 && <Link to="/favorites" className="text-[13px] text-pri">{t('player.seeAllSaved', { n: games.length })}</Link>}
-      </div>
-      {games.length ? (
-        <div className="divide-y divide-line">
-          {games.slice(0, 6).map((g) => (
-            <Link key={g.id} to={'/g/' + g.id} className={cx('flex items-center gap-3 px-4 py-2.5 hover:bg-soft', g.id === current && 'bg-soft')}>
-              <span className="block w-16 shrink-0 overflow-hidden rounded-md"><Cover id={g.id} colors={g.cover} title="" className="aspect-[16/10]" /></span>
-              <span className="min-w-0 flex-1">
-                <span className="block truncate font-medium">{g.title}</span>
-                <span className="block truncate text-[13px] text-dim">{categoryName(g.category, t)}</span>
-              </span>
-            </Link>
-          ))}
-        </div>
-      ) : (
-        <div className="px-4 py-4 text-[14px] text-dim">
-          {me === null ? <>{t('player.signInToSee')} <button type="button" className="text-pri" onClick={signIn}>{t('common.signIn')}</button></> : list.loading ? t('common.loading') : t('player.nothingSavedYetUse')}
-        </div>
-      )}
-    </Card>
-    </div>
-  );
-}
-
 /** How long ago, in the words of the reader's language: "3 hours ago", "yesterday". */
 function ago(iso: string, lang: string): string {
   const seconds = (new Date(iso).getTime() - Date.now()) / 1000;
@@ -663,6 +627,11 @@ function Player({ game, onScore, onGate, favorite }: { game: Game; onScore: () =
   const closeManual = () => { setManual(false); if (playing) { tell({ mw: 'pause', on: false }); frame.current?.focus(); } };
   const book = <IconButton label={t('common.manual')} onClick={openManual}><BookOpen size={19} /></IconButton>;
   const gear = <IconButton label={t('player.settings')} onClick={openSettings}><Settings size={19} /></IconButton>;
+  // The guide to connecting a gamepad pauses the game like the manual does.
+  const [padGuide, setPadGuide] = useState(false);
+  const openPadGuide = () => { if (playing) tell({ mw: 'pause', on: true }); setPadGuide(true); };
+  const closePadGuide = () => { setPadGuide(false); if (playing) { tell({ mw: 'pause', on: false }); frame.current?.focus(); } };
+  const padButton = <IconButton label={t('pad.title')} onClick={openPadGuide} data-pad-button><Gamepad2 size={19} /></IconButton>;
 
   // In full screen the game stays clear of the camera cut-out and the rounded corners.
   return (
@@ -732,6 +701,7 @@ function Player({ game, onScore, onGate, favorite }: { game: Game; onScore: () =
             {home}
             <IconButton label={t('player.restart')} disabled={!started} onClick={() => setRound(round + 1)}><RotateCcw size={19} /></IconButton>
             {gear}
+            {padButton}
             {book}
           </div>
           {arranging ? (
@@ -758,6 +728,7 @@ function Player({ game, onScore, onGate, favorite }: { game: Game; onScore: () =
         </div>
       )}
       {manual && <ManualDialog id={game.id} onClose={closeManual} />}
+      {padGuide && <PadGuideDialog onClose={closePadGuide} />}
       {settings && <GameSettings frame={frame} tell={tell} onClose={closeSettings} onArrange={() => { closeSettings(); arrange(true); if (full) showStrip(600000); }} />}
     </div>
   );
@@ -869,7 +840,6 @@ export function GamePage({ id }: { id: string }) {
   const others = useApi<GameList>('/games?sort=popular&limit=24');
   // What the buttons show changes at once; the answer from the server then confirms or corrects it.
   const [mine, setMine] = useState<{ liked: boolean; favorite: boolean; likes: number } | null>(null);
-  const [saved, setSaved] = useState(0);
   useEffect(() => { if (page.data) setMine({ liked: !!page.data.game.liked, favorite: !!page.data.game.favorite, likes: page.data.game.likes }); }, [page.data]);
 
   if (!page.data) return page.error ? <Empty>{page.error.status === 404 ? t('player.thisGameWasNot') : errorText(page.error, t)}</Empty> : <div className="py-16 text-center text-dim">{t('common.loading')}</div>;
@@ -884,7 +854,6 @@ export function GamePage({ id }: { id: string }) {
     try {
       const r = await api<{ likes: number }>(`/games/${game.id}/${what}`, on ? {} : undefined, on ? 'POST' : 'DELETE');
       setMine((m) => (m ? { ...m, likes: r.likes } : m));
-      if (what === 'favorite') setSaved((n) => n + 1);
       if (what === 'favorite') toast(on ? t('player.saved') : t('player.removedFromSavedGames'));
     } catch (e) { setMine(state); toast(errorText(e, t), true); }
   };
@@ -919,13 +888,11 @@ export function GamePage({ id }: { id: string }) {
           </div>
         </div>
         <p className="mt-4 text-dim">{game.blurb}</p>
-        <ManualCard id={game.id} />
         <Comments gameId={game.id} open={listed} />
       </div>
       <aside className="min-w-0 space-y-6">
-        <FavoritesCard turn={saved} current={game.id} />
-        <RankCard gameId={game.id} turn={scored} />
         <AdSlot place="game-aside" size="300x250" />
+        <RankCard gameId={game.id} turn={scored} />
         {!!more.length && (
           <div>
             <h2 className="mb-3 font-semibold">{t('player.moreGames')}</h2>

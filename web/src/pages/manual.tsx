@@ -71,19 +71,6 @@ function Body({ manual }: { manual: ManualText }) {
   );
 }
 
-/** The manual as a part of the game's page. Shows nothing for a game without one. */
-export function ManualCard({ id }: { id: string }) {
-  const t = useT();
-  const manual = useManual(id);
-  if (!manual) return null;
-  return (
-    <section className="mt-6 rounded-3xl border border-line bg-card p-4 sm:p-5">
-      <h2 className="mb-4 flex items-center gap-2 text-lg font-semibold"><BookOpen size={19} className="text-pri" />{t('common.manual')}</h2>
-      <Body manual={manual} />
-    </section>
-  );
-}
-
 /** The manual in a dialog, opened from the bar of the game. */
 export function ManualDialog({ id, onClose }: { id: string; onClose: () => void }) {
   const t = useT();
