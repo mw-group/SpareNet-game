@@ -1,0 +1,37 @@
+# 引擎更新记录
+
+做游戏的线程在每次构建前看一眼这里。新的写在最上面。每一项都是一个完整的本地提交，旧游戏不需要改动就能继续运行；要用新功能的游戏需要重新构建。
+“验证”一栏写的是实际检查过什么，没写到的就是没检查过（真机、真手柄、多人同场都还没有人测过）。
+
+## 2026-12-23
+
+| 提交 | 内容 | 用法 | 验证 |
+|---|---|---|---|
+| 3d49162 | 带精确时钟的歌曲 | `const song = ctx.audio.track('name', { trim: true, volume, from })`，返回 `Track { time, length, state: 'loading'｜'playing'｜'ended', volume, stop(fade) }`。`time` 是玩家此刻听到的秒数，已扣掉声音输出延迟，匀速、不倒退；文件没到时是 -1，开始前约 0.1 秒为负数。`trim` 把零点放在第一个听得见的采样上。名字取自 assets.music 或 assets.sounds，不循环，随场景结束。 | 云端浏览器，检查游戏 games/trackcheck：156 帧每帧步长误差 0 毫秒，无倒退，裁掉 0.3 秒静音后长度 2.7 秒。暂停后继续、切到后台再回来没有测。 |
+| 940f5c5 | 文字输入框 | `const f = ctx.ui.input({ anchor, dx, dy, width, height, size, placeholder, max, value, onEnter, onChange })`，返回 `{ value, focus(), blur(), focused, visible, remove() }`。是页面自己的输入框盖在游戏上面，所以中文、日文输入法和手机键盘照常可用；输入法还在组字时按回车不会触发 onEnter；光标在框里时按键不会传给游戏动作；随场景结束。 | 云端浏览器，games/inputcheck：打字、回车、组字、长度上限、切场景后消失。手机键盘没有测。 |
+| 1321570 | 房间最多 8 人 | `net(ctx).create({ max: 8 })`。需要用户重启一次 `npm run dev`，在那之前仍是 4 人。 | 只改了上限，没有用 8 个页面测过。 |
+| 61203ef | 分步加载 | 音效在第一个场景的素材到齐后在后台加载（到之前 play() 无声）；音乐在第一次 `ctx.audio.music(name)` 时加载，到了就开始；`assets.later: string[]` 里列出的名字（图片、图集、模型、数据、声音）开局不加载，由场景自己 `await ctx.load(names)`。字体总是开局加载。 | 云端浏览器，games/latercheck。 |
+| b5db5c4 | 成品不带源码映射 | 无需改动，重新构建即可。每款游戏小约 12 MB。 | 云端构建 14 MB → 2.0 MB，游戏照常运行。 |
+| aa18b12 | 房主主动离开时新房主收到通知 | 无需改动。注意 onHost 现在可能先于 onGone 触发。 | 云端两个页面，games/netcheck（按 L 离开）。 |
+| 1735da6 | 手柄 Start 键 | 名字恰好是 `pause` 或 `menu` 的按钮动作同时响应手柄 Start（9 号键）。 | 只做了类型检查。 |
+| d2c4440 | 构建更安全 | 构建前对引擎和游戏做类型检查，有错即停；新成品完整后才替换旧的；每个成品带 build.json。`node tools/stale.mjs` 列出需要重建的游戏，`node tools/build-all.mjs $(node tools/stale.mjs --ids)` 只重建这些。 | 云端和 Mac 都跑过。 |
+| ba25980 | 玩家最后用的设备 | `ctx.input.device`：`'keys'`（键盘鼠标）、`'touch'`、`'pad'`，用来显示对应的操作说明。 | 云端浏览器，手柄是模拟的。 |
+| 4fb3db3 | 所有手指 | `ctx.input.pointers`：每根手指 `{ id, x, y, down, pressed }`，抬起后多列一帧（down 为 false）。两人对坐时上半屏倒转：`stage.split('rows'); stage.views[0].roll = 180`。 | 云端浏览器模拟两指，games/splitcheck。 |
+
+联机的写法（大厅、回合制、竞速、掉线重连、座位保留 30 秒）在 `engine/api/net.ts` 文件头尾的说明里。
+
+## 已经收到、还没做的
+
+按打算动手的顺序。做完会移到上面的表里。
+
+1. 自由画图模块（你画我猜）：一笔一笔画，笔画数据小，便于 `room.send` 发送。
+2. 剧情部件（四款游戏用）：带头像和名字的对话框、逐字显示、选项、回看记录、多个存档位、可滚动的长文本。先看现有 `engine/api/story.ts` 缺什么。
+3. 四人同机：动作上的 `pad?: 1｜2｜3｜4｜'none'`，摇杆 `keys: 'none'`，最多读四个手柄。
+4. 3D 开放世界：`stage.drop(name)` 释放模型，`ctx.release(names)` 放掉文件数据；其余（分块地面、远景、大量相同物体、不平地面、昼夜）等 10 号线程提出具体需要。
+5. 俯视地图：分层、碰撞、镜头，先看现有的 grid 模块够不够。
+6. 按键到本帧的时间差 `ctx.input.age(action)`（节奏游戏想要，不急）。
+7. 切换场景后每帧上传给显卡的数据变多：基础部件、skin、fx 都测过不增长（games 之外的云端测试），需要出问题的游戏指出用了什么别的。
+
+## 提需求的方式
+
+发给 P02 一条消息，写清楚：哪款游戏要、想要的接口长什么样、急不急。P02 每天能发给其他线程的消息有限，所以结果写在这个文件里，不再逐个回复。
