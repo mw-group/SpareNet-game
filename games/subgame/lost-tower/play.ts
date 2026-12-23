@@ -1,12 +1,13 @@
 // The Lost-Property Tower: the climb on the screen. Turns fingers, keys and a gamepad into steps, and shows what the rules say.
 
 import type { Actor, Ctx } from '../../../engine/api/core';
+import { BEASTS } from './beasts';
 import { Board, cost, TINTS, zoneName } from './board';
 import * as FX from './effects';
 import { clamp, easeBack, easeIn, easeOut, mix, Stage } from './kit';
 import { BLUE, cellAt, cellX, cellY, CREAM, GOLD, GREEN, imagesOf, L } from './look';
 import { bookPanel, flyPanel, menuPanel, savesPanel, talkPanel, traderPanel, type Desk } from './panels';
-import { CELLS, COLS, copy, type Event, Game, nextHit, type State, TOWER, type What } from './rules';
+import { beside, blade, bottle, CELLS, COLS, copy, type Event, fight, Game, gem, meets, nextHit, type State, TOWER, type What } from './rules';
 import { hear, MUSIC } from './sounds';
 import { Solver, type Search } from './solve';
 import { LETTERS, LORD_WORDS, NAMED, type Page } from './letters';
@@ -55,6 +56,12 @@ class Play implements Desk {
   private shown: Record<string, number> = {};
   private line: Actor | null = null;
   private lineTime = 0;
+  /** What the bar says while nothing else is said, and the cell the hero looks at. */
+  private rest: Actor | null = null;
+  private resting = '';
+  private aim = -1;
+  /** Hangs over the old king until he was spoken to. */
+  private mark: Actor | null = null;
   private quick = false;
   // ── the look ahead: is there still a way to the lord of this zone? ──
   private look: Search | null = null;
@@ -139,6 +146,52 @@ class Play implements Desk {
     this.lineTime = seconds;
   }
 
+  /** One thing beside the hero, in words. */
+  private about(w: What): string {
+    const { s, g } = this, z = g.zone, name = (who: string): string => s.pick(NAMES[who]);
+    switch (w.kind) {
+      case 'beast': {
+        const f = fight(g.s, w.beast, g.s.level), t = w.beast.trait;
+        const blow = s.say('blow', t === 'twice' ? f.hurt / 2 + '×2' : f.hurt);
+        return name(w.beast.id) + (t && t !== 'twice' ? '  ·  ' + s.say(t) : '') + '\n' + blow + '  ·  ' + (f.loss === Infinity ? s.say('missing', nextHit(g.s, w.beast, g.s.level)) : f.loss ? s.say('costs', f.loss) : s.say('nocost'));
+      }
+      case 'folk': return name(w.who);
+      case 'moth': case 'lantern': return name(w.kind) + '  ·  ' + s.say('trade');
+      case 'key': return s.say('key' + w.color);
+      case 'door': return !g.s.told.king && !g.s.keys[0] ? s.say('wave') : s.say('lock', g.s.keys[w.color]).replace('$', s.say('key' + w.color));
+      case 'gem': return s.say(w.good) + ' +' + gem(z);
+      case 'bottle': return s.say('hp') + ' +' + bottle(z, w.large);
+      case 'sword': return s.say('atk') + ' +' + blade(z);
+      case 'shield': return s.say('def') + ' +' + blade(z);
+      case 'gate': return s.say('shut');
+      case 'crack': return s.say('cracked');
+      case 'up': case 'down': return s.say(w.kind);
+      default: return '';
+    }
+  }
+  /** What the bar shows by itself: the thing in front, or a monster at his side, or what waits further up. */
+  private glance(): string {
+    const { s, g } = this, { s: h } = g, near = beside(h.cell), at = near.includes(this.aim) ? this.about(g.here(this.aim)) : '';
+    if (at) return at;
+    const beast = near.map((c) => g.here(c)).find((w) => w.kind === 'beast');
+    if (beast) return this.about(beast);
+    if (!h.told.king && !h.floor) return s.say('wave');
+    const other = near.map((c) => this.about(g.here(c))).find((t) => t);
+    if (other) return other;
+    const id = lordOf(h.floor);
+    if (h.told[id]) return s.say('way');
+    return s.say('lord') + s.pick([': ', '：', '：']) + this.about(meets({ kind: 'beast', beast: BEASTS[id] }, h.told));
+  }
+  private watch(): void {
+    const { s, g } = this, waits = !g.s.floor && !g.s.told.king;
+    if (waits && !this.mark) { const c = TOWER[0].plan.findIndex((w) => w.kind === 'folk'); this.mark = s.sign(cellX(c), cellY(c) + 56, '!', 40, GOLD, L.number); }
+    if (this.mark) { if (waits) this.mark.y = cellY(TOWER[0].plan.findIndex((w) => w.kind === 'folk')) + 56 + 4 * Math.sin(this.ctx.time.now * 2.2); else { this.mark.kill(); this.mark = null; } }
+    const quiet = !this.line || this.line.alpha <= 0, text = quiet ? this.glance() : '';
+    if (text === this.resting) return;
+    this.resting = text; this.rest?.kill(); this.rest = null;
+    if (text) this.rest = s.text(0, -478, text, s.lang === 'en' ? 24 : 26, CREAM, L.hud, { width: 640 });
+  }
+
   // ───────── the hero ─────────
 
   private stand(): void { const { s: h } = this.g; this.place(cellX(h.cell), cellY(h.cell)); }
@@ -154,6 +207,7 @@ class Play implements Desk {
     if (this.line && (this.lineTime -= dt) < 0) this.line.alpha = Math.max(0, this.line.alpha - dt * 2);
     g.s.time += dt;
     this.wonder(dt);
+    if (!this.busy) this.watch();
     if (!this.busy && !this.path.length) { const k = Math.sin(ctx.time.now * 2); this.hero.scaleY = 1 + 0.02 * k; this.hero.scaleX = this.face * (1 - 0.012 * k); }
     if (s.depth) { this.path = []; this.held = 0.2; return; }
     if (this.busy) { if (input.pointer.pressed || input.pressed('use')) this.quick = true; return; }
@@ -209,16 +263,17 @@ class Play implements Desk {
   private act(cell: number): void {
     const { s, g, ctx } = this, w = g.here(cell), from = g.s.cell, across = this.path.length > 0 && /^(up|down)$/.test(w.kind), counts = w.kind !== 'floor' && w.kind !== 'wall' && !across;
     this.turn(cell);
+    this.aim = cell;
     if (counts) this.remember(nameOf(w));
     const e = g.go(cell, across);
     const done = /^(open|break|take|stairs)$/.test(e.kind) || (e.kind === 'fight' && e.won);
     if (done) this.think(); else if (counts) this.back.pop();
     switch (e.kind) {
-      case 'step': this.walk(from, cell); return;
+      case 'step': this.walk(from, cell); this.aim = cell + cell - from; return;
       case 'take': this.walk(from, cell); this.took(cell, e); break;
       case 'need': case 'shut':
         this.path = []; this.nudge(cell); hear(ctx, 'locked', { volume: 0.7 });
-        this.tell(s.say(e.kind === 'need' ? 'need' + e.color : w.kind === 'gate' ? 'shut' : 'walled'));
+        this.tell(s.say(e.kind === 'need' ? (g.s.told.king ? 'need' + e.color : 'king0') : w.kind === 'gate' ? 'shut' : 'walled'));
         return;
       case 'open': this.unlock(cell); break;
       case 'break': this.nudge(cell); hear(ctx, 'crumble'); this.board.lift(cell)?.kill(); s.fx.burst(FX.rubble, cellX(cell), cellY(cell)); this.tell(s.say('crack')); break;

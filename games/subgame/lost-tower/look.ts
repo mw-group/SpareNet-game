@@ -57,6 +57,7 @@ export const INK = '#33241c';
 export const BROWN = '#7c4a28';
 export const CREAM = '#fff6e2';
 export const GOLD = '#ffd15c';
+export const HIGH = '#ffab5e';
 export const RED = '#e2574a';
 export const BLUE = '#7fb6ff';
 export const GREEN = '#a9e27a';

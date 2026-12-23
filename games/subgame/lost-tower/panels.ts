@@ -4,7 +4,7 @@ import type { Actor } from '../../../engine/api/core';
 import type { Beast } from './beasts';
 import { cost } from './board';
 import { Panel, type Stage } from './kit';
-import { BROWN, INK, RED, SIZES } from './look';
+import { BROWN, GOLD, GREEN, HIGH, INK, RED, SIZES } from './look';
 import { type Game, type Good, grown, lanternGives, lanternPrice, mothGives, mothPrice, nextHit, type State, TOWER } from './rules';
 import { hear } from './sounds';
 import type { Page } from './letters';
@@ -70,6 +70,8 @@ export function traderPanel(d: Desk, who: 'moth' | 'lantern'): void {
   box.button(0, -352, 280, 84, s.say('leave'), 'red', 'back', () => box.close());
 }
 
+/** The colours of the costs on the board are light; on paper the same meaning needs a dark one. */
+const ON_PAPER: Record<string, string> = { [GREEN]: '#3f7a1c', [GOLD]: '#94600a', [HIGH]: '#b4510c', [RED]: '#b3261a' };
 export function bookPanel(d: Desk): void {
   const { s, g } = d, all = new Map<string, Beast>();
   TOWER[g.s.floor].plan.forEach((_, c) => { const w = g.here(c); if (w.kind === 'beast') all.set(w.beast.id, w.beast); });
@@ -86,7 +88,7 @@ export function bookPanel(d: Desk): void {
       box.pic(pic, x, y + 2, 0.7);
       box.sign(x + 20, y + 3, String(v), 25, INK, 'left');
     });
-    box.sign(-196, y - 40, n === '×' ? s.say('cannot') : n === '0' ? s.say('nocost') : s.say('costs', n), 25, color, 'left');
+    box.sign(-196, y - 40, n === '×' ? s.say('cannot') : n === '0' ? s.say('nocost') : s.say('costs', n), 25, ON_PAPER[color] ?? INK, 'left');
     if (more > 0 && n !== '0') box.text(306, y - 40, s.say(n === '×' ? 'missing' : 'sooner', more), 21, { color: BROWN, align: 'right' });
   });
   box.button(0, -high / 2 + 62, 260, 80, s.say('close'), 'red', 'back', () => box.close());

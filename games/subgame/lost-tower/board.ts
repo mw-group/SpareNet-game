@@ -3,7 +3,7 @@
 import type { Actor } from '../../../engine/api/core';
 import * as FX from './effects';
 import type { Stage } from './kit';
-import { BLUE, cellX, cellY, CELL, CREAM, GOLD, GREEN, L, RED, SIZES } from './look';
+import { BLUE, cellX, cellY, CELL, CREAM, GOLD, GREEN, HIGH, L, RED, SIZES } from './look';
 import { type Beast } from './beasts';
 import { CELLS, COLS, fight, type Game, TOWER, type What } from './rules';
 
@@ -24,6 +24,9 @@ export function pictureOf(w: What, zone = 0): string | null {
   }
 }
 export const flat = (w: What): boolean => /^(wall|crack|door|gate|up|down)$/.test(w.kind);
+
+/** Monsters are taller than their cell and stand with their feet in it. */
+const raised = (w: What): number => (w.kind !== 'beast' ? 0 : w.beast.lord ? 36 : 6);
 
 interface Thing { what: What; a: Actor; more: Actor[]; num?: Actor; phase: number; size: number }
 
@@ -70,12 +73,12 @@ export class Board {
     if (!name) return;
     const { s } = this, x = cellX(c), y = cellY(c), more: Actor[] = [];
     let size = 1;
-    if (w.kind === 'beast') size = w.beast.lord ? 1 : 0.94;
+    if (w.kind === 'beast') size = w.beast.lord ? 1 : 1.13;
     else if (w.kind === 'folk' || w.kind === 'moth' || w.kind === 'lantern') size = 0.98;
     else if (!flat(w)) size = 0.92;
     if (!flat(w)) { const sh = s.dot(x, y - 26, 24, '#120d0b', L.wall + 1); sh.scaleY = 0.34; sh.alpha = 0.34; more.push(sh); }
     // The lord is as wide as two cells and stands a little over its own.
-    const a = s.pic(name, x, w.kind === 'beast' && w.beast.lord ? y + 36 : y, flat(w) ? L.wall : w.kind === 'beast' && w.beast.lord ? L.thing + 2 : L.thing, size);
+    const a = s.pic(name, x, y + raised(w), flat(w) ? L.wall : w.kind === 'beast' && w.beast.lord ? L.thing + 2 : L.thing, size);
     if (w.kind === 'crack') more.push(s.pic('crack', x, y, L.wall + 1, 0.94));
     this.things.set(c, { what: w, a: a, more: more, phase: c * 1.7, size: 1 });
   }
@@ -102,7 +105,7 @@ export class Board {
       if (this.said.get(c) === text + color) continue;
       this.said.set(c, text + color);
       t.num?.kill();
-      t.num = s.sign(cellX(c), cellY(c) - 27, text, text.length > 4 ? 19 : 22, color, L.number);
+      t.num = s.sign(cellX(c), cellY(c) - 27, text, text === '×' ? 38 : text.length > 4 ? 19 : 22, color, L.number);
     }
   }
 
@@ -111,8 +114,8 @@ export class Board {
     for (const [c, t] of this.things) {
       if (flat(t.what) || this.busy.has(c)) continue;
       const w = t.what, lives = w.kind === 'beast' || w.kind === 'folk' || w.kind === 'moth' || w.kind === 'lantern';
-      const k = Math.sin(now * (lives ? 1.7 : 1.2) + t.phase), y = cellY(c) + (w.kind === 'beast' && w.beast.lord ? 36 : 0);
-      if (lives) { t.a.scaleY = 1 + 0.022 * k; t.a.scaleX = 1 - 0.014 * k; t.a.y = y + (SIZES[pictureOf(w)!][1] / 2) * 0.022 * k + (w.kind === 'beast' && /^(brolly|kite|flap|quill|mask)$/.test(w.beast.id) ? 3 * k : 0); }
+      const k = Math.sin(now * (lives ? 1.7 : 1.2) + t.phase), y = cellY(c) + raised(w);
+      if (lives) { t.a.scaleY = 1 + 0.032 * k; t.a.scaleX = 1 - 0.018 * k; t.a.y = y + (SIZES[pictureOf(w)!][1] / 2) * 0.032 * k + (w.kind === 'beast' && /^(brolly|kite|flap|quill|mask)$/.test(w.beast.id) ? 3 * k : 0); }
       else t.a.y = y + 2.4 * k + 2;
     }
   }
@@ -123,7 +126,7 @@ export function cost(g: Game, b: Beast): [string, string] {
   const f = fight(g.s, b, g.s.level);
   if (f.loss === Infinity) return ['×', RED];
   if (f.loss >= g.s.hp) return [String(f.loss), RED];
-  return [String(f.loss), f.loss === 0 ? GREEN : f.loss > g.s.hp * 0.4 ? '#ffab5e' : f.loss > g.s.hp * 0.15 ? GOLD : CREAM];
+  return [String(f.loss), f.loss === 0 ? GREEN : f.loss > g.s.hp * 0.4 ? HIGH : f.loss > g.s.hp * 0.15 ? GOLD : CREAM];
 }
 export const TINTS: Record<string, string> = { 'gem-red': '#ff6a5a', 'gem-blue': BLUE, 'potion-s': '#ff8a7a', 'potion-b': '#7ad0ff', key: GOLD };
 export const zoneName = (floor: number): string => 'zone' + TOWER[floor].zone;

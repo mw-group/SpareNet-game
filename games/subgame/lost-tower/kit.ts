@@ -26,6 +26,9 @@ export interface Spot {
 }
 
 /** Animation clock, pictures, buttons and words shared by all scenes. */
+/** Dark letters stand on light panels and need no edge. */
+const dark = (color: string): boolean => [1, 3, 5].reduce((t, i) => t + parseInt(color.slice(i, i + 2), 16), 0) < 380;
+
 export class Stage {
   ctx: Ctx;
   lang: Lang;
@@ -190,7 +193,7 @@ export class Stage {
 
   /** Quiet words: explanations, hints, small print. */
   text(x: number, y: number, text: string, size: number, color: string, layer: number, more: { width?: number; align?: 'left' | 'center' | 'right'; tags?: string[] } = {}): Actor {
-    const light = color !== INK && color !== BROWN;
+    const light = !dark(color);
     return this.hang(this.ctx.world.spawn({ x: x, y: y, text: { text: text, size: size, color: color, font: 'body', align: more.align ?? 'center', ...(more.width ? { width: more.width } : {}), ...(light ? { outline: { color: EDGE, width: 2 } } : {}) }, layer: layer, tags: more.tags }), x, more.align);
   }
 
@@ -198,7 +201,7 @@ export class Stage {
   sign(x: number, y: number, text: string, size: number, color: string, layer: number, align: 'left' | 'center' | 'right' = 'center'): Actor {
     return this.hang(this.ctx.world.spawn({ x: x, y: y, layer: layer, text: {
       text: text, size: size, color: color, font: this.lang === 'zh' && /[^\x20-\x7e]/.test(text) ? 'sign-zh' : 'sign', align: align,
-      ...(color === INK || color === BROWN ? {} : { outline: { color: EDGE, width: Math.max(2, Math.round(size / 12)) }, shadow: { color: '#1a0a08aa', dy: -Math.max(2, Math.round(size / 16)), blur: 2 } }),
+      ...(dark(color) ? {} : { outline: { color: EDGE, width: Math.max(2, Math.round(size / 12)) }, shadow: { color: '#1a0a08aa', dy: -Math.max(2, Math.round(size / 16)), blur: 2 } }),
     } }), x, align);
   }
 
