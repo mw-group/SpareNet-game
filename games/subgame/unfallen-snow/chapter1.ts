@@ -103,23 +103,23 @@ export const CHAPTER1: Chapter = {
             ['iori', 'That last one gets tied again every year.', '最後のは、毎年結びなおしてる。', '最后这个，每年都要重新打一次。'],
           ] },
         ] },
-        { id: 'ladder', x: 1310, z: 0, verb: 'look', do: [
+        { id: 'ladder', x: 1365, z: 0, verb: 'look', do: [
           ['iori', 'The attic. My bed\'s up there, under the round window. You can see the north road from it.', '屋根裏。丸窓の下に、わたしの寝床がある。北の道が見えるの。', '阁楼。我的床在圆窗底下，从那里看得见北边的路。'],
           ['iori', 'I used to sit there every evening. Now I only do it sometimes.', '前は毎晩ながめてた。いまは、たまにだけ。', '以前我每天晚上都坐在那儿看。现在只是偶尔。'],
         ] },
-        { id: 'stove', x: 250, z: 0, verb: 'look', when: '!stove', do: [
+        { id: 'stove', x: 140, z: 0, verb: 'look', when: '!stove', do: [
           ['iori', 'Granny\'s ginger tea. One cup won\'t be missed.', 'ばあばのしょうが茶。一杯くらいなら、わからない。', '婆婆的姜茶。拿一杯她不会发现的。'],
           { give: 'tea' }, { set: 'stove' },
         ] },
       ],
-      ways: [{ side: 'left', to: 'village', at: 360, when: 'began' }],
+      ways: [{ side: 'left', to: 'village', at: 260, when: 'began' }],
     },
 
     // ───────── the village by day ─────────
     village: {
       name: ['Hearthlee', 'ヒダマリ村', '向阳坪'], pic: 'bg-village', width: 2160, floor: [-165, -315], music: 'home', air: 'leaves',
       things: [
-        { id: 'door', x: 330, z: 0, verb: 'enter', do: [{ go: 'house', at: 130 }] },
+        { id: 'door', x: 210, z: 0, verb: 'enter', do: [{ go: 'house', at: 130 }] },
         { id: 'kit', x: 640, z: 0.7, pic: 'n-kit', tall: 170, verb: 'talk', when: '!evening', do: [
           { when: 'kit', then: [['kit', 'I\'m not telling anyone what I promised. That\'s the point of it.', 'なにを約束したかは、ないしょ。ないしょだから、いいんだよ。', '我答应了什么，谁也不告诉。这样才算数。']], else: [
             ['kit', 'Iori! Is it true that in other places snow comes up to the windows?', 'イオリねえちゃん！　よその村は、雪が窓まで積もるってほんと？', '伊织姐姐！别的地方雪能积到窗户那么高，是真的吗？'],
@@ -143,7 +143,7 @@ export const CHAPTER1: Chapter = {
             ] },
           ] },
         ] },
-        { id: 'osk', x: 1240, z: 0.1, pic: 'n-osk', tall: 260, left: true, verb: 'talk', when: '!evening', do: [
+        { id: 'osk', x: 1130, z: 0.1, pic: 'n-osk', tall: 260, left: true, verb: 'talk', when: '!evening', do: [
           { when: 'osk', then: [], else: [
             ['shop', 'Knotkeeper Iori! It says so on your face. New apron, too.', 'やあ、結び手のイオリさん！　顔に書いてあるよ。前かけも新しいね。', '伊织结匠！都写在你脸上了，围裙也是新的。'],
             ['shop', 'I have tea, cord, and one honest coat. The dishonest ones I sold in Threeford.', 'お茶に、ひもに、まともな外套が一着。まともじゃないのは三瀬で売ってきた。', '有茶，有绳子，还有一件老实的外套。不老实的都在三渡口卖掉了。'],
@@ -151,7 +151,7 @@ export const CHAPTER1: Chapter = {
           ] },
           { shop: ['tea', 'cordage', 'shawl', 'coat2', 'button'] },
         ] },
-        { id: 'notice', x: 1500, z: 0, verb: 'look', do: [
+        { id: 'notice', x: 1328, z: 0, verb: 'look', do: [
           ['', '"RELEASE. Has a promise grown heavy? Bring your knot to the Office in Threeford. We cut it free of charge. Nobody will think less of you. By order of Director Corvin."', '『解約のお知らせ。約束が重くなっていませんか。三瀬の役所へ結び目をお持ちください。無料で切ってさしあげます。だれも責めません。解約司長官 コルヴィン』', '“解约告示。您的承诺是不是太重了？请把结带到三渡口的解约司，我们免费替您剪断，没有人会怪您。司长 柯文”'],
           ['iori', 'It\'s kindly written. That\'s what bothers me.', 'やさしい書き方。それが、ひっかかる。', '写得很温和。就是这一点让我不安。'],
         ] },
@@ -217,7 +217,7 @@ export const CHAPTER1: Chapter = {
           { give: 'tassel' }, { set: 'strawdone' }, { goal: ['Go home to Granny Tove', 'トヴェばあのところへ帰る', '回朵婆婆那里'] },
         ] },
         { id: 'kit2', x: 1420, z: 0.8, pic: 'n-kit', tall: 170, when: 'strawfell', verb: 'talk', do: [['kit', 'A big hat. The biggest.', '大きい帽子にする。いちばん大きいやつ。', '要一顶大的。最大的那种。']] },
-        { id: 'door', x: 330, z: 0, verb: 'enter', do: [
+        { id: 'door', x: 210, z: 0, verb: 'enter', do: [
           { when: 'strawdone', then: [{ go: 'house', at: 200 }], else: [['iori', 'Not yet. He\'s still out there.', 'まだだめ。あの人が、まだ外にいる。', '还不行，他还在外面。']] },
         ] },
       ],
