@@ -4,6 +4,7 @@ import type { Part, Thing } from '../../../engine/api/stage3d';
 import type { Foe } from './foes';
 import { view as valley } from './look1';
 import { view as moor } from './look2';
+import { view as coast } from './look3';
 import { view as pass } from './look4';
 import type { Play } from './play';
 import type { Scene } from './scene';
@@ -33,4 +34,4 @@ export interface View {
   /** Sounds, bursts and lines for the events of its own. */
   tell?(n: Own, play: Play): void;
 }
-export const VIEWS: Record<number, (s: Scene, w: World) => View> = { 1: valley, 2: moor, 4: pass };
+export const VIEWS: Record<number, (s: Scene, w: World) => View> = { 1: valley, 2: moor, 3: coast, 4: pass };

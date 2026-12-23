@@ -4,10 +4,10 @@
 //
 // The sea stands at 0 when it is low and at HIGH when it is full. Whatever lies between is ground now and water then.
 
+import { MARK, ROOMS, rules } from './coast';
 import { EDGE, hash, mix, noise, roadAt, soft, type Ground, type Kind, type Pad, type Road } from './land';
 import { from, type Nest, type Piece, type Put, type Region, type Spot } from './things';
 
-export const HIGH = 1.6;
 const PADS: Record<string, Pad> = {
   entry: { x: 10, z: -178, r: 8, soft: 12, y: 14 },
   dune: { x: -18, z: -92, r: 13, soft: 12, y: 3.6 },
@@ -87,15 +87,6 @@ function kind(x: number, z: number, y: number, steep: number): Kind {
   return lush(x, z) > 0.35 || noise(x, z, 40, 223) > 0.5 ? 'dry' : 'sand';
 }
 
-/** Where the sea-mark, the rooms of the toll house and the places for the boat are; coast.ts reads them too. */
-export const MARK = { x: PADS.seamark.x, z: PADS.seamark.z, y: 0.01 };
-export interface Room { id: string; x: number; z: number; y: number; ry: number; /** Opens at low water, at high water, or when both wheels have turned. */ when: 'low' | 'high' | 'wheels' }
-export const ROOMS: Room[] = [
-  { id: 'room-ebb', x: PADS.ebb.x, z: PADS.ebb.z, y: 0.1, ry: 90, when: 'low' }, { id: 'room-flood', x: -92, z: 15, y: 2.2, ry: 180, when: 'high' }, { id: 'room-vault', x: -101, z: 3, y: 2.2, ry: 90, when: 'wheels' },
-];
-/** Where a boat lies: water at high tide; the last three also when the sea is low. */
-export const MOORINGS: { x: number; z: number; ry: number }[] = [{ x: -40.5, z: -67, ry: 90 }, { x: -92, z: 27.5, ry: 90 }, { x: 92, z: -11, ry: 0 }, { x: -58, z: 82, ry: 90 }, { x: 48, z: 141, ry: 90 }, { x: 18, z: 85, ry: 90 }];
-
 const jetty = (x: number, z: number, ry: number, y = 0.01): Piece => ({ model: 'm3-jetty', x, y, z, ry, size: 1 });
 const BUILT: Piece[] = [
   ...from(PADS, 'entry', [['m3-stack-a', -9, 6, 0, 0.8], ['m3-stack-c', 8, 8, 60, 1.1], ['m3-buoy', 6.6, 3, 20]]),
@@ -132,7 +123,7 @@ const SPOTS: Spot[] = [
   { id: 'box3-slip', kind: 'letterbox', x: -50, z: -88, ry: 300 }, { id: 'box3-stairs', kind: 'letterbox', x: 65, z: 155, ry: 250 },
   { id: 'femke', kind: 'person', x: -19.4, z: -48.6, y: 3.15, ry: 165 }, { id: 'joost', kind: 'person', x: -39, z: -83.5, ry: 200 }, { id: 'mirre', kind: 'person', x: -95, z: -85, ry: 30 },
   // Somebody lives in the green letterbox. After the letter the courier can rest there as at any other.
-  { id: 'tenant', kind: 'person', x: 101, z: -17, ry: 230 }, { id: 'box3-tenant', kind: 'letterbox', x: 101, z: -17, ry: 230 },
+  { id: 'tenant', kind: 'person', x: 101, z: -17, ry: 230, model: 'm3-crab' }, { id: 'box3-tenant', kind: 'letterbox', x: 101, z: -17, ry: 230, model: 'm3-crab' },
   // The posts by which the sea is called, one at every place where one could wait for it.
   { id: 'tide-dune', kind: 'tidepost', x: -15.5, z: -82.5, ry: 0 }, { id: 'tide-perch', kind: 'tidepost', x: 48.4, z: -11.4, ry: 0 }, { id: 'tide-toll', kind: 'tidepost', x: -86, z: 9, ry: 0 }, { id: 'tide-foot', kind: 'tidepost', x: 95.6, z: -18, ry: 0 }, { id: 'tide-reef', kind: 'tidepost', x: -62, z: 98, ry: 0 }, { id: 'tide-landing', kind: 'tidepost', x: 56, z: 153, ry: 0 },
   { id: 'tide-bell', kind: 'tidebell', x: MARK.x - 1.54, z: MARK.z, y: 11.66 },
@@ -179,7 +170,7 @@ function nature(g: Ground, put: Put, free: (x: number, z: number, room: number) 
 }
 
 export const third: Region = {
-  id: 3, pads: PADS, roads: ROADS, fields: [], wild, kind, woods, lush, blooms, built: BUILT, spots: SPOTS, nests: NESTS, nature,
-  start: { x: 10, y: 14, z: -180, yaw: 0 }, exits: [{ x: 10, z: -193, r: 6, to: 2, at: { x: 10, y: 44, z: 180, yaw: 180 } }],
+  id: 3, rules, sea: '#38aeb0a0', cast: [1.02, 1.01, 0.97], flock: [-60, 40], pads: PADS, roads: ROADS, fields: [], wild, kind, woods, lush, blooms, built: BUILT, spots: SPOTS, nests: NESTS, nature,
+  start: { x: 10, y: 14, z: -180, yaw: 0 }, exits: [{ x: 10, z: -193, r: 6, to: 2, at: { x: 10, y: 44, z: 180, yaw: 180 } }, { x: 60, z: 193, r: 6, to: 4, at: { x: 60, y: 18, z: -180, yaw: 0 } }],
   briars: { 'heart-slip': [-68, -90, 40], 'heart-bank': [-46, -8, 100], 'heart-rocks': [-172, 26, 10] },
 };

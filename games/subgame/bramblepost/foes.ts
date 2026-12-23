@@ -36,7 +36,7 @@ export class Foe {
     const dt = STEP, sort = SORTS[this.kind];
     this.t += dt;
     if (!this.alive) { this.goneFor += dt; this.vx *= 0.9; this.vz *= 0.9; this.x += this.vx * dt; this.z += this.vz * dt; this.y = place.floor(this.x, this.z, this.y + 1).y; return; }
-    const dx = hero.x - this.x, dz = hero.z - this.z, d = Math.hypot(dx, dz), way = Math.atan2(dx, dz) * DEG, off = Math.hypot(this.x - this.home.x, this.z - this.home.z), seen = hero.state !== 'down' && Math.abs(hero.y - this.y) < 4.5 && hero.state !== 'glide' && hero.state !== 'climb';
+    const dx = hero.x - this.x, dz = hero.z - this.z, d = Math.hypot(dx, dz), way = Math.atan2(dx, dz) * DEG, off = Math.hypot(this.x - this.home.x, this.z - this.home.z), seen = hero.state !== 'down' && Math.abs(hero.y - this.y) < 4.5 && hero.state !== 'glide' && hero.state !== 'climb' && hero.state !== 'swim';
     let v = 0, face = way, turn = 260;
     switch (this.state) {
       case 'idle': face = this.yaw; if (this.t > this.wait) { this.to('stroll'); this.wait = 1.4 + rnd() * 2; this.yaw = off > 5 ? Math.atan2(this.home.x - this.x, this.home.z - this.z) * DEG : rnd() * 360; } this.look(d, seen, news); break;
