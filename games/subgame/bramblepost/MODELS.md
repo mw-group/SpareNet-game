@@ -73,3 +73,4 @@ The old files stay in git. Do not list, publish or push anything new. Only this 
 - l4-things, c9b51c0c: m4-snowman 457, m4-sled 416, m4-flags 220, m4-fence 197, m4-lever 70, m4-lever-base 258, m4-star 120, m4-whirl 105, m4-whirl-sails 158.
 - l4-plants, 9cd93d6a: m4-fir 229/36, m4-tuft 43, m4-drift 70. Land 4 is complete.
 - l5-hall, 9c0243a0: m5-front 3200/184, m5-hand 40, m5-wall-high 504/58, m5-wall-long 288/34, m5-wall-end 288/26, m5-wall-low 180, m5-arch 520/44, m5-floor 24, m5-stairs 298, m5-gallery 297, m5-pillar 228.
+- l5-things, 833cb6a9: m5-shelf 358/28, m5-shelf-low 216, m5-desk 514 (with stool), m5-chute 340, m5-lamp 230, m5-trolley 360, m5-heap-a 198, m5-heap-b 416/40, m5-letter 258, m5-loose 60.
