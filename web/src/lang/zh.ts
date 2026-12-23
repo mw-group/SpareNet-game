@@ -350,6 +350,7 @@ export const zh: Texts = {
   'admin.sendThisCodeTo': '把这个邀请码发给对方。对方登录后打开创作台输入即可，只能用一次。',
 
   // discover
+  'discover.playedRecently': '最近玩过',
   'discover.gamesOne': '共 {n} 个游戏',
   'discover.gamesMany': '共 {n} 个游戏',
   'discover.seeAll': '查看全部',
@@ -404,6 +405,7 @@ export const zh: Texts = {
   'manual.thisGameHasNo': '这个游戏还没有说明书。',
 
   // player
+  'player.keptOnThisDevice': '只保存在这台设备上。登录后在任何设备上都能保留记录。',
   'player.playedOnce': '玩了 1 次',
   'player.playedTimes': '玩了 {n} 次',
   'player.forAgesAndUp': '适合 {rating} 岁以上',
@@ -433,7 +435,6 @@ export const zh: Texts = {
   'player.historyCleared': '历史已清空',
   'player.clearHistory': '清空历史',
   'player.theGamesYouPlayed': '你登录后玩过的游戏，最近玩的排在前面。只有你自己能看到。',
-  'player.signInToKeep': '登录后会记下你玩过的游戏。',
   'player.nothingPlayedYetGames': '还没有玩过游戏。玩过的游戏会出现在这里。',
   'player.best': '最高分',
   'player.playAgain': '再玩',

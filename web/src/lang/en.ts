@@ -349,6 +349,7 @@ export const en = {
   'admin.sendThisCodeTo': 'Send this code to the person. They sign in, open the studio and enter it. It works once.',
 
   // discover
+  'discover.playedRecently': 'Played recently',
   'discover.gamesOne': '{n} game',
   'discover.gamesMany': '{n} games',
   'discover.seeAll': 'See all',
@@ -403,6 +404,7 @@ export const en = {
   'manual.thisGameHasNo': 'This game has no manual yet.',
 
   // player
+  'player.keptOnThisDevice': 'Kept on this device only. Sign in to keep your history on every device.',
   'player.playedOnce': 'Once',
   'player.playedTimes': '{n} times',
   'player.forAgesAndUp': 'For ages {rating} and up',
@@ -432,7 +434,6 @@ export const en = {
   'player.historyCleared': 'History cleared',
   'player.clearHistory': 'Clear history',
   'player.theGamesYouPlayed': 'The games you played while signed in, the last one first. Only you can see this.',
-  'player.signInToKeep': 'Sign in to keep a history of what you play.',
   'player.nothingPlayedYetGames': 'Nothing played yet. Games you play show up here.',
   'player.best': 'Best',
   'player.playAgain': 'Play again',

@@ -5,6 +5,7 @@ import { ChevronRight, Clock, Heart, Search, SlidersHorizontal, Smartphone, User
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { errorText, useApi } from '../api';
 import { CATEGORIES, categoryName, day, type Category, type Game } from '../data';
+import { usePlayHistory } from '../history';
 import { compact, useT, type T } from '../i18n';
 import { Link } from '../router';
 import { Button, Cover, DragRow, Place, Empty, Select, cx, inputClass } from '../ui';
@@ -109,6 +110,27 @@ function Tiles({ games, fact }: { games: Game[]; fact: (g: Game) => ReactNode })
   );
 }
 
+/**
+ * The card grid every shelf shares: one row of six on a wide screen.
+ * `eight` makes the cards smaller: eight in a row and at most two rows (one screenful of eight on narrow screens).
+ */
+function CardGrid({ games, eight }: { games: Game[]; eight?: boolean }) {
+  if (!eight) return <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">{games.slice(0, 6).map((g) => <GameCard key={g.id} game={g} />)}</div>;
+  return (
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-8" data-grid-eight>
+      {games.slice(0, 16).map((g, i) => <div key={g.id} className={cx('min-w-0', i >= 8 && 'hidden xl:block')}><GameCard game={g} /></div>)}
+    </div>
+  );
+}
+
+/** What this visitor played, newest first. Nothing is shown until there is something to show. */
+function RecentShelf() {
+  const t = useT();
+  const games = usePlayHistory().data?.games ?? [];
+  if (!games.length) return null;
+  return <div data-recent><Shelf title={t('discover.playedRecently')} to="/history"><CardGrid games={games} eight /></Shelf></div>;
+}
+
 /** Everything below the editors' picks on the home page. All of it comes from the listed games; nothing is made up. */
 export function HomeShelves() {
   const t = useT();
@@ -128,19 +150,20 @@ export function HomeShelves() {
   if (!games.length) return <Empty>{t('common.noGamesAreListed')}</Empty>;
   return (
     <>
+      <RecentShelf />
       <Shelf title={t('discover.popularNow')} sub={t('discover.byNumberOfPlays')} to="/rank"><TopList games={games.slice(0, 9)} /></Shelf>
       <Shelf title={t('common.newArrivals')} to="/browse?s=new"><WideStrip games={by.fresh.slice(0, 8)} /></Shelf>
-      {by.liked.length >= 3 && <Shelf title={t('discover.mostLiked')} to="/browse?s=liked"><div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">{by.liked.slice(0, 6).map((g) => <GameCard key={g.id} game={g} />)}</div></Shelf>}
+      {by.liked.length >= 3 && <Shelf title={t('discover.mostLiked')} to="/browse?s=liked"><CardGrid games={by.liked} /></Shelf>}
       <Shelf title={t('discover.playTogether')} sub={t('discover.gamesForTwoOr')} to={by.together.length ? '/browse?p=2' : undefined}>
         {by.together.length
           ? <Mosaic games={by.together} />
           : <div data-together-empty className="flex items-center gap-3 rounded-3xl border border-dashed border-line bg-card px-5 py-8 text-dim"><Users size={22} className="shrink-0 text-pri" />{t('discover.theFirstGamesFor')}</div>}
       </Shelf>
       {by.quick.length >= 3 && <Shelf title={t('discover.aQuickRound')} sub={t('discover.oneRoundTakesThree')} to="/browse?len=short"><Tiles games={by.quick.slice(0, 8)} fact={(g) => <><Clock size={12} />{minutes(g, t)}</>} /></Shelf>}
-      {by.upright.length >= 3 && <Shelf title={t('discover.oneHandUpright')} sub={t('discover.madeForAPhone')} to="/browse?o=portrait"><div className="grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-8" data-upright-grid>{by.upright.slice(0, 16).map((g, i) => <div key={g.id} className={cx('min-w-0', i >= 8 && 'hidden xl:block')}><GameCard game={g} /></div>)}</div></Shelf>}
+      {by.upright.length >= 3 && <Shelf title={t('discover.oneHandUpright')} sub={t('discover.madeForAPhone')} to="/browse?o=portrait"><CardGrid games={by.upright} eight /></Shelf>}
       {by.genres.slice(0, 4).map((x) => (
         <Shelf key={x.c} title={categoryName(x.c, t)} to={'/browse?c=' + x.c}>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">{x.games.slice(0, 6).map((g) => <GameCard key={g.id} game={g} />)}</div>
+          <CardGrid games={x.games} />
         </Shelf>
       ))}
     </>

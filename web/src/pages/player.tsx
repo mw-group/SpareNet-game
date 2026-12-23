@@ -10,6 +10,7 @@ import { api, errorText, useApi, type ApiError } from '../api';
 import { CATEGORIES, categoryName, ratingName, type Category, type Game } from '../data';
 import { compact, useT } from '../i18n';
 import { Link, navigate } from '../router';
+import { notePlayed, usePlayHistory } from '../history';
 import { HomeShelves } from './discover';
 import { ManualCard, ManualDialog } from './manual';
 import { BirthFields } from './profile';
@@ -400,12 +401,12 @@ function ago(iso: string, lang: string): string {
 
 export function HistoryPage() {
   const t = useT();
-  const { me, signIn } = useSession();
-  const list = useApi<GameList>(me ? '/history' : null);
+  const { signIn } = useSession();
+  const list = usePlayHistory();
   const [clearing, setClearing] = useState(false);
   const lang = t('player.en');
   const forget = async (id?: string) => {
-    try { await api('/history' + (id ? '/' + id : ''), undefined, 'DELETE'); list.reload(); if (!id) toast(t('player.historyCleared')); } catch (e) { toast(errorText(e, t), true); }
+    try { await list.forget(id); if (!id) toast(t('player.historyCleared')); } catch (e) { toast(errorText(e, t), true); }
     setClearing(false);
   };
   const games = list.data?.games ?? [];
@@ -416,10 +417,9 @@ export function HistoryPage() {
         {games.length > 0 && <Button size="sm" onClick={() => setClearing(true)} data-history-clear><Trash2 size={15} />{t('player.clearHistory')}</Button>}
       </div>
       <p className="mt-1 text-dim">{t('player.theGamesYouPlayed')}</p>
+      {list.local && <p className="mt-1 text-[13px] text-mute" data-history-local>{t('player.keptOnThisDevice')} <button type="button" className="text-pri" onClick={signIn}>{t('common.signIn')}</button></p>}
       <div className="mt-5">
-        {me === null
-          ? <Empty>{t('player.signInToKeep')} <button type="button" className="text-pri" onClick={signIn}>{t('common.signIn')}</button></Empty>
-          : <Loaded from={list} empty={t('player.nothingPlayedYetGames')}>
+        <Loaded from={list} empty={t('player.nothingPlayedYetGames')}>
               {(rows) => (
                 <Card className="divide-y divide-line">
                   {rows.map((g) => (
@@ -439,7 +439,7 @@ export function HistoryPage() {
                   ))}
                 </Card>
               )}
-            </Loaded>}
+          </Loaded>
       </div>
       {clearing && (
         <Modal title={t('player.clearHistory')} onClose={() => setClearing(false)} onSubmit={() => forget()}
@@ -522,6 +522,7 @@ function Player({ game, onScore, onGate }: { game: Game; onScore: () => void; on
     setStarted(true);
     // One play is counted each time someone presses Play. A failure here must never stop the game.
     api(`/games/${game.id}/play`, {}).catch(() => {});
+    notePlayed(game.id);
   };
 
   // The game runs in its own frame and talks to the site only through messages.

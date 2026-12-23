@@ -350,6 +350,7 @@ export const ja: Texts = {
   'admin.sendThisCodeTo': 'このコードを相手に送ってください。相手はログインしてスタジオを開き、コードを入力します。使えるのは一度だけです。',
 
   // discover
+  'discover.playedRecently': '最近遊んだゲーム',
   'discover.gamesOne': '{n} 件',
   'discover.gamesMany': '{n} 件',
   'discover.seeAll': 'すべて見る',
@@ -404,6 +405,7 @@ export const ja: Texts = {
   'manual.thisGameHasNo': 'このゲームにはまだ説明書がありません。',
 
   // player
+  'player.keptOnThisDevice': 'この端末だけに保存されています。ログインすると、どの端末でも履歴が残ります。',
   'player.playedOnce': '1 回',
   'player.playedTimes': '{n} 回',
   'player.forAgesAndUp': '{rating} 歳以上対象',
@@ -433,7 +435,6 @@ export const ja: Texts = {
   'player.historyCleared': '履歴を消去しました',
   'player.clearHistory': '履歴を消去',
   'player.theGamesYouPlayed': 'ログイン中に遊んだゲームを新しい順に表示します。自分だけが見られます。',
-  'player.signInToKeep': 'ログインすると遊んだゲームの履歴が残ります。',
   'player.nothingPlayedYetGames': 'まだ遊んだゲームはありません。遊ぶとここに表示されます。',
   'player.best': '自己ベスト',
   'player.playAgain': 'もう一度',
