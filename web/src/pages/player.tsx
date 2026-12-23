@@ -549,6 +549,12 @@ function Player({ game, onScore, onGate, actions }: { game: Game; onScore: () =>
   useEffect(() => {
     const on = (e: MessageEvent) => {
       if (e.source !== frame.current?.contentWindow || typeof e.data !== 'object' || !e.data) return;
+      // Statistics of play are passed on as they are (engine/cocos/analytics.ts); the game's name is ours, not the
+      // one in the message. Nothing is shown and a failure is not the player's matter.
+      if (e.data.mw === 'track' && e.data.data && Array.isArray(e.data.data.events)) {
+        api('/track', { ...e.data.data, game: game.id }).catch(() => {});
+        return;
+      }
       // Messages look like { mw: 'rank_submit', data: { score, board } }. See engine/cocos/platform.ts.
       if (e.data.mw !== 'rank_submit') return;
       const score = Number(e.data.data?.score);

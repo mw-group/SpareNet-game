@@ -25,9 +25,13 @@ const PACKED = new Set(['.js', '.mjs', '.json', '.html', '.css', '.bin', '.wav',
  */
 function localGames(env: Record<string, string>): Plugin {
   // What every game asks the play address for (engine/cocos/ads.ts): who shows advertising inside games.
-  const config = env.VITE_AD_PROVIDER === 'adsense' && env.VITE_ADSENSE_CLIENT
-    ? { ads: { provider: 'adsense', client: env.VITE_ADSENSE_CLIENT, test: env.VITE_AD_TEST === 'on', frequency: env.VITE_AD_FREQUENCY || '120s' } }
-    : {};
+  // and where a game opened on its own sends its statistics (engine/cocos/analytics.ts).
+  const config = {
+    analytics: { url: '/api/track' },
+    ...(env.VITE_AD_PROVIDER === 'adsense' && env.VITE_ADSENSE_CLIENT
+      ? { ads: { provider: 'adsense', client: env.VITE_ADSENSE_CLIENT, test: env.VITE_AD_TEST === 'on', frequency: env.VITE_AD_FREQUENCY || '120s' } }
+      : {}),
+  };
   return {
     name: 'local-games',
     configureServer(server) {
