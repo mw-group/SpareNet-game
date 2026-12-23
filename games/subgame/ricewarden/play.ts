@@ -303,12 +303,12 @@ export class Play {
     if (this.over || this.game.result) return;
     hear(ctx, 'tap', { volume: 0.5 });
     this.hands.forEach((h) => this.shut(h));
-    this.paused = true;
+    this.paused = true; ctx.platform.mayLeave(true);
     const m = (this.over = this.shade());
     m.board(0, 0, 460, link ? 340 : 400);
     m.title(0, link ? 112 : 142, w.pause, 40);
     if (link) m.text(0, 62, w.goesOn, 20, PAL.dim);
-    m.button(0, link ? 0 : 52, 340, 74, 'main', () => { hear(ctx, 'tap'); m.close(); this.over = null; this.paused = false; }, w.resume, 28);
+    m.button(0, link ? 0 : 52, 340, 74, 'main', () => { hear(ctx, 'tap'); m.close(); this.over = null; this.paused = false; ctx.platform.mayLeave(false); }, w.resume, 28);
     if (link) { m.button(0, -90, 340, 74, 'side', () => { link.room.leave(); this.go('title', 'home')(); }, w.leave, 26); return; }
     m.button(0, -38, 340, 74, 'side', this.go('play', setup), w.retry, 26);
     m.button(0, -128, 340, 74, 'side', this.go('hills', setup), w.home, 26);
