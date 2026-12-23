@@ -15,8 +15,11 @@ export class Dancer {
   private until = 0;
   private lastly: string[] = [];
   private pick = 0;
+  /** Seconds of clip that pass in a second of the song. */
+  private pace: number;
 
-  constructor(stage: Stage3D, model: string, x = 0, z = 0, private taste = 0) {
+  constructor(stage: Stage3D, model: string, x = 0, z = 0, private taste = 0, bpm = 120) {
+    this.pace = (bpm / 60) * BEAT;
     stage.add('shadow', { x, y: 0.012, z });
     this.body = stage.add(model, { x, z, ry: 180 });
     this.start('wait', 0, 0);
@@ -25,7 +28,11 @@ export class Dancer {
   private start(name: string, beat: number, fade: number, late = 0): void {
     this.move = name;
     this.from = beat - late;
-    this.body.play(name, { fade, restart: true, speed: 0 });
+    // The move that ends dances on by itself, at the pace it had, while the new one comes in; the new one stands where the
+    // song is (update), so its own speed is 0 as soon as the change has begun. dance/joins.py measures these changes.
+    this.body.speed = this.pace;
+    this.body.play(name, { fade, restart: true, flow: true });
+    this.body.speed = 0;
   }
 
   /** A move for the bar that begins on `beat`. `level` 0 waits, 1 to 3 dances; `feel` is what the song is like there. */
@@ -40,8 +47,8 @@ export class Dancer {
     this.start(name, beat, FADE);
     this.until = beat + MOVES[name].beats;
   }
-  slip(beat: number): void { this.start('slip', beat, 0.2); this.until = beat + 4; }
-  pose(beat: number): void { this.start('pose', beat, 0.16); this.until = Infinity; }
+  slip(beat: number): void { this.start('slip', beat, 0.3); this.until = beat + 4; }
+  pose(beat: number): void { this.start('pose', beat, 0.3); this.until = Infinity; }
 
   /** Every frame: the clip stands where the song is. */
   update(beat: number): void {

@@ -62,7 +62,7 @@ export class Play {
     this.roof = new Roof(ctx);
     this.roof.look = 0.68;
     this.roof.view(-10, 5.5, 1.45, true);
-    this.dancer = new Dancer(this.roof.stage, 'rin');
+    this.dancer = new Dancer(this.roof.stage, 'rin', 0, 0, 0, this.map.bpm);
     const sk = plates(), layer = 20;
     sk.panel({ x: 0, y: -191, width: 620, height: 136, style: 'plaque', layer });
     // The line: marks for the four beats on both sides, the ring in the middle where the lights meet.
