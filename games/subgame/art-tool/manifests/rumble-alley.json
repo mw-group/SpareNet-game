@@ -1,0 +1,263 @@
+{
+ "style": "",
+ "items": [
+  {
+   "name": "btn-main",
+   "file": "assets/img/btn-main.png",
+   "size": [
+    340,
+    76
+   ],
+   "plain": true,
+   "prompt": "A long low button plate of glossy polished resin like a bowling ball, deep cherry red (#c8322f) with a fine pearly swirl inside, thick rounded edge with a slim ring of polished brass around it, one soft long highlight along the top. Hand-painted game interface art, real material with fine texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+   "skin": [
+    36,
+    28,
+    36,
+    28
+   ],
+   "transparent": true
+  },
+  {
+   "name": "btn-side",
+   "file": "assets/img/btn-side.png",
+   "size": [
+    340,
+    76
+   ],
+   "plain": true,
+   "prompt": "A long low button plate of glossy polished resin like a bowling ball, deep teal blue (#1f6f86) with a fine pearly swirl inside, thick rounded edge with a slim ring of polished brass around it, one soft long highlight along the top. Hand-painted game interface art, real material with fine texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+   "skin": [
+    36,
+    28,
+    36,
+    28
+   ],
+   "transparent": true
+  },
+  {
+   "name": "tile",
+   "file": "assets/img/tile.png",
+   "size": [
+    200,
+    200
+   ],
+   "plain": true,
+   "prompt": "A square plate of light maple floor boards with a clear glossy varnish, rounded corners, a slim rim of dark walnut wood with a thin brass line, plain and calm in the middle. Hand-painted game interface art, real material with fine texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+   "skin": [
+    30,
+    30,
+    30,
+    30
+   ],
+   "density": 2,
+   "transparent": true
+  },
+  {
+   "name": "panel",
+   "file": "assets/img/panel.png",
+   "size": [
+    480,
+    480
+   ],
+   "plain": true,
+   "prompt": "A square panel of dark walnut wood (#33201a), very calm and plain in the middle, framed all round by a round polished maple rail with a brass cap on each corner. Hand-painted game interface art, real material with fine texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+   "skin": [
+    54,
+    54,
+    54,
+    54
+   ],
+   "density": 2,
+   "transparent": true
+  },
+  {
+   "name": "plaque",
+   "file": "assets/img/plaque.png",
+   "size": [
+    280,
+    56
+   ],
+   "plain": true,
+   "prompt": "A long low enamel sign plate, dark night blue (#1c2747), slightly domed, cream enamel line near the edge, two small brass screws at the far left and far right. Hand-painted game interface art, real material with fine texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+   "skin": [
+    26,
+    22,
+    26,
+    22
+   ],
+   "transparent": true
+  },
+  {
+   "name": "sheet",
+   "file": "assets/img/sheet.png",
+   "size": [
+    300,
+    100
+   ],
+   "plain": true,
+   "prompt": "A blank strip of thick cream paper card (#fbf0d9), slightly rounded corners, a thin faded red line close to the edge, faint paper fibres, quite plain in the middle. Hand-painted game interface art, real material with fine texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+   "skin": [
+    16,
+    16,
+    16,
+    16
+   ],
+   "transparent": true
+  },
+  {
+   "name": "ic-solo",
+   "file": "assets/img/ic-solo.png",
+   "size": [
+    84,
+    84
+   ],
+   "plain": true,
+   "prompt": "One white bowling pin with two red stripes on its neck, standing upright, glossy, round and chubby. Hand-painted game interface art, real material with fine texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+   "transparent": true
+  },
+  {
+   "name": "ic-group",
+   "file": "assets/img/ic-group.png",
+   "size": [
+    84,
+    84
+   ],
+   "plain": true,
+   "prompt": "Three white bowling pins with coloured neck stripes, red, teal and yellow, standing close together in a group, glossy, round and chubby. Hand-painted game interface art, real material with fine texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+   "transparent": true
+  },
+  {
+   "name": "ic-net",
+   "file": "assets/img/ic-net.png",
+   "size": [
+    84,
+    84
+   ],
+   "plain": true,
+   "prompt": "A small round globe of glossy teal resin with cream continents and a thin brass ring around it, like a bowling ball as a planet. Hand-painted game interface art, real material with fine texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+   "transparent": true
+  },
+  {
+   "name": "ic-ball",
+   "file": "assets/img/ic-ball.png",
+   "size": [
+    84,
+    84
+   ],
+   "plain": true,
+   "prompt": "One glossy bowling ball of deep red resin with a pearly swirl and three finger holes towards the viewer. Hand-painted game interface art, real material with fine texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+   "transparent": true
+  },
+  {
+   "name": "ic-cup",
+   "file": "assets/img/ic-cup.png",
+   "size": [
+    120,
+    120
+   ],
+   "plain": true,
+   "prompt": "A golden trophy cup whose bowl is shaped like a bowling pin's belly, two handles, on a small dark walnut foot, shining. Hand-painted game interface art, real material with fine texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+   "transparent": true
+  },
+  {
+   "name": "face0",
+   "file": "assets/img/face0.png",
+   "size": [
+    132,
+    132
+   ],
+   "plain": true,
+   "prompt": "A cheerful sturdy badger with a black and white striped face, round spectacles, a red bowling shirt with cream collar. Friendly hand-painted storybook character portrait, soft rounded shapes, clear bright colours, warm rim light, looks at the viewer, head and shoulders only, one animal only, plain background without anything. Original character design, no text, no letters, no logo.",
+   "transparent": true
+  },
+  {
+   "name": "face1",
+   "file": "assets/img/face1.png",
+   "size": [
+    132,
+    132
+   ],
+   "plain": true,
+   "prompt": "A slim lively hare with sand brown fur and long ears, one ear bent, a teal bowling shirt with cream collar, a cheeky smile. Friendly hand-painted storybook character portrait, soft rounded shapes, clear bright colours, warm rim light, looks at the viewer, head and shoulders only, one animal only, plain background without anything. Original character design, no text, no letters, no logo.",
+   "transparent": true
+  },
+  {
+   "name": "face2",
+   "file": "assets/img/face2.png",
+   "size": [
+    132,
+    132
+   ],
+   "plain": true,
+   "prompt": "A big gentle brown bear lady with a small flower at the ear, a sunny yellow bowling shirt with cream collar, a calm proud smile. Friendly hand-painted storybook character portrait, soft rounded shapes, clear bright colours, warm rim light, looks at the viewer, head and shoulders only, one animal only, plain background without anything. Original character design, no text, no letters, no logo.",
+   "transparent": true
+  },
+  {
+   "name": "face3",
+   "file": "assets/img/face3.png",
+   "size": [
+    132,
+    132
+   ],
+   "plain": true,
+   "prompt": "A small round green toad with golden eyes and a wide mouth, a violet bowling shirt with cream collar, a sly grin. Friendly hand-painted storybook character portrait, soft rounded shapes, clear bright colours, warm rim light, looks at the viewer, head and shoulders only, one animal only, plain background without anything. Original character design, no text, no letters, no logo.",
+   "transparent": true
+  },
+  {
+   "name": "alley0",
+   "file": "assets/img/alley0.png",
+   "size": [
+    720,
+    400
+   ],
+   "plain": true,
+   "transparent": false,
+   "prompt": "An old wooden boathouse on a harbour at golden dusk, seen through its wide open far end: warm lamps on ropes, masts of sailing boats, calm glittering water, a small lighthouse far away, orange and violet evening sky. Wide painted view for a game, storybook quality, soft rounded shapes, clear depth, calm in the middle, no people, no animals, no text, no letters, no logo, no border. Original design."
+  },
+  {
+   "name": "alley1",
+   "file": "assets/img/alley1.png",
+   "size": [
+    720,
+    400
+   ],
+   "plain": true,
+   "transparent": false,
+   "prompt": "The inside of a great ice cavern: tall blue and turquoise crystal pillars, smooth walls of ice glowing from within, a round opening far at the back with green northern lights and stars, drifting snow dust. Wide painted view for a game, storybook quality, soft rounded shapes, clear depth, calm in the middle, no people, no animals, no text, no letters, no logo, no border. Original design."
+  },
+  {
+   "name": "alley2",
+   "file": "assets/img/alley2.png",
+   "size": [
+    720,
+    400
+   ],
+   "plain": true,
+   "transparent": false,
+   "prompt": "A desert at night beside an open-air diner: huge starry sky with the milky way, red rock towers, tall cacti wound with coloured light bulbs, a long low building far away with a glowing pink and turquoise roof edge. Wide painted view for a game, storybook quality, soft rounded shapes, clear depth, calm in the middle, no people, no animals, no text, no letters, no logo, no border. Original design."
+  },
+  {
+   "name": "alley3",
+   "file": "assets/img/alley3.png",
+   "size": [
+    720,
+    400
+   ],
+   "plain": true,
+   "transparent": false,
+   "prompt": "A giant old glass greenhouse in the morning: white iron arches, sunbeams through misty glass, enormous leaves, hanging orange and pink flowers, a small stone fountain far at the back. Wide painted view for a game, storybook quality, soft rounded shapes, clear depth, calm in the middle, no people, no animals, no text, no letters, no logo, no border. Original design."
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "plain": true,
+   "transparent": false,
+   "prompt": "A glossy red bowling ball crashing into white bowling pins with red neck stripes, pins flying in all directions, splinters of light; behind them at the far end of a shining maple lane a sturdy badger in a red bowling shirt stands with one arm up in joy, beside the lane a hare in a teal shirt and a big bear lady in a yellow shirt cheer; an old wooden boathouse at golden dusk with warm lamps on ropes and masts outside. Soft rounded toy-like 3D shapes, clear warm light, calm empty space in the upper left for a title, no text, no letters, no logo, no border. Original design."
+  }
+ ]
+}
