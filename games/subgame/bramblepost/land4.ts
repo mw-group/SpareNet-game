@@ -153,6 +153,6 @@ function nature(g: Ground, put: Put, free: (x: number, z: number, room: number) 
 
 export const fourth: Region = {
   id: 4, rules, sea: '#eef2f8f0', cast: [0.96, 0.99, 1.05], flock: [-26, 30], pads: PADS, roads: ROADS, fields: [], wild, kind, woods, lush, blooms, built: BUILT, spots: SPOTS, nests: NESTS, nature,
-  start: { x: 60, y: 18, z: -180, yaw: 0 }, exits: [{ x: 60, z: -193, r: 6, to: 3, at: { x: 60, y: 15, z: 180, yaw: 180 } }],
+  start: { x: 60, y: 18, z: -180, yaw: 0 }, exits: [{ x: 60, z: -193, r: 6, to: 3, at: { x: 60, y: 15, z: 180, yaw: 180 } }, { x: -30, z: 193, r: 6, to: 5, at: { x: -30, y: 20, z: -180, yaw: 0 } }],
   briars: { 'heart-spring': [66, -98, 40], 'heart-slope': [-161, -166, 30], 'heart-mast': [110, 128, 10] },
 };

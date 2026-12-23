@@ -10,6 +10,7 @@ import { broken, chart, cover, help, onward, rest, smith } from './menu';
 import { dark, Scene } from './scene';
 import { hear } from './sounds';
 import { TALK } from './talk';
+import type { Line } from './words';
 import { PADS } from './land';
 import { LANDS, MODELS, needs } from './look';
 import { SPOTS, type Spot } from './things';
@@ -43,9 +44,9 @@ export class Play {
   }
   private speak(q: Spot): void {
     const w = this.world, h = w.hero, key = w.says(q.id), s = this.s; this.halt(); s.browse = false; this.scene.talker = q.id;
-    // Both are seen from the side, the courier on the left.
-    this.eye.talk = { x: q.x, y: w.yOf(q), z: q.z, yaw: Math.atan2(q.x - h.x, q.z - h.z) * DEG + 52 };
+    // Both are seen from the side.
     h.yaw = Math.atan2(q.x - h.x, q.z - h.z) * DEG;
+    this.eye.talk = { x: q.x, y: w.yOf(q), z: q.z, yaw: this.eye.side((q.x + h.x) / 2, w.yOf(q), (q.z + h.z) / 2, h.yaw) };
     const letter = w.deeds.bag.includes(q.id); if (letter) { hear(this.ctx, 'letter'); this.scene.burst('petal', q.x, w.yOf(q) + 1, q.z, 0.3, 1.1); }
     this.talk = new Talk(s, s.say(q.id), TALK[key].map((l) => s.pick(l)), () => {
       this.talk = null; const got = w.talked(q.id); this.scene.talker = ''; this.eye.talk = null;
@@ -55,6 +56,14 @@ export class Play {
       if (key === 'odila-1') this.hud.teach('try-sprint');
     });
   }
+
+  /** Several people speak one after another; `turned` is told every page, `done` the end. */
+  act(lines: [who: string, text: Line, name?: string][], turned: (i: number) => void, done: () => void): void {
+    const s = this.s; this.halt(); s.browse = false;
+    this.talk = new Talk(s, '', lines.map((l) => s.pick(l[1])), () => { this.talk = null; this.scene.talker = ''; this.eye.talk = null; done(); this.go(); }, lines.map(([who, , name]) => name ?? (who ? s.say(who) : '')), (i) => { this.scene.talker = lines[i][0]; turned(i); });
+  }
+  /** The last sheet of a land. */
+  finish(): void { this.endT = 0.6; }
 
   // ───────── hands ─────────
   private hands(dt: number): void {
@@ -111,7 +120,7 @@ export class Play {
   }
   private music(dt: number): void {
     const w = this.world, h = w.hero, near = (p: string, r: number): boolean => Math.hypot(PADS[p].x - h.x, PADS[p].z - h.z) < r;
-    const want = w.foes.some((f) => f.awake && f.state !== 'home' && Math.hypot(f.x - h.x, f.z - h.z) < 17) ? 'fight' : w.rules.songs.find(([p, r]) => near(p, r))?.[2] ?? (dark(w.clock) ? 'night' : 'meadow');
+    const want = w.foes.some((f) => f.awake && f.state !== 'home' && Math.hypot(f.x - h.x, f.z - h.z) < 17) || w.rules.focus?.(w) ? 'fight' : w.rules.songs.find(([p, r]) => near(p, r))?.[2] ?? (dark(w.clock) ? 'night' : 'meadow');
     if (want === this.song) { this.songT = 0; return; }
     this.songT += dt; if (this.song && this.songT < (want === 'fight' ? 0.4 : this.song === 'fight' ? 4 : 2)) return;
     this.song = want; this.songT = 0; this.ctx.audio.music(want, { volume: want === 'fight' ? 0.75 : 0.62, fade: want === 'fight' ? 0.5 : 2 });

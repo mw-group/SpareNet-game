@@ -111,21 +111,21 @@ export class Hud {
     const st = this.stepNow; this.step.visible = this.stepText.visible = !!st;
     if (st) { const t = s.say(st, s.key(STEPS[st]), s.key('look')); s.set(this.stepText, t); this.fitPlate(this.step, 'step', t, 25); }
     // Wounded brambles.
-    const hurt = w.foes.filter((f) => f.alive && f.awake && (f.hp < SORTS[f.kind].hp || f.bark < SORTS[f.kind].bark) && Math.hypot(f.x - h.x, f.z - h.z) < 18);
-    this.bars.forEach((b, i) => { const f = hurt[i]; if (!f || !this.over(b.back, f.x, f.y + SORTS[f.kind].tall + 0.35, f.z)) { b.back.visible = b.fill.visible = false; return; } const v = Math.max(0.02, f.hp / SORTS[f.kind].hp); b.fill.visible = true; b.fill.scaleX = v; b.fill.x = b.back.x - 30 * (1 - v); b.fill.y = b.back.y; });
+    const hurt = w.foes.filter((f) => f.alive && f.awake && (f.hp < SORTS[f.kind].hp || f.bark < SORTS[f.kind].bark) && Math.hypot(f.x - h.x, f.z - h.z) < 18).map((f) => ({ x: f.x, y: f.y + SORTS[f.kind].tall + 0.35, z: f.z, k: f.hp / SORTS[f.kind].hp })).concat(w.rules.bars?.(w) ?? []);
+    this.bars.forEach((b, i) => { const f = hurt[i]; if (!f || !this.over(b.back, f.x, f.y, f.z)) { b.back.visible = b.fill.visible = false; return; } const v = Math.max(0.02, f.k); b.fill.visible = true; b.fill.scaleX = v; b.fill.x = b.back.x - 30 * (1 - v); b.fill.y = b.back.y; });
   }
 }
 
 /** The sheet on which somebody speaks. */
 export class Talk {
-  private parts: Actor[] = []; private body: Actor; private go: Actor; private s: Screen; private pages: string[]; private at = 0; private shown = 0; private t = 0; private done: () => void; private wide: number;
-  constructor(s: Screen, name: string, pages: string[], done: () => void) {
-    this.s = s; this.pages = pages; this.done = done; const y = -232, l = L.panel; this.wide = 650;
-    this.parts = [s.skin.panel({ x: -10, y, width: 780, height: 206, style: 'talk', layer: l }), s.left(-330, y + 50, name, 29, RED, l + 1, 400), (this.go = s.sign(306, y - 62, '▼', 22, RED, l + 1, { font: 'body' }))];
+  private parts: Actor[] = []; private body: Actor; private go: Actor; private s: Screen; private pages: string[]; private at = 0; private shown = 0; private t = 0; private done: () => void; private wide: number; private names: string[]; private turned?: (i: number) => void; private who: Actor;
+  constructor(s: Screen, name: string, pages: string[], done: () => void, names: string[] = [], turned?: (i: number) => void) {
+    this.s = s; this.names = names; this.turned = turned; this.pages = pages; this.done = done; const y = -232, l = L.panel; this.wide = 650;
+    this.parts = [s.skin.panel({ x: -10, y, width: 780, height: 206, style: 'talk', layer: l }), (this.who = s.left(-330, y + 50, name || ' ', 29, RED, l + 1, 600)), (this.go = s.sign(306, y - 62, '▼', 22, RED, l + 1, { font: 'body' }))];
     this.body = s.ctx.world.spawn({ x: -4, y: y - 18, layer: l + 1, text: { text: ' ', size: 27, color: INK, font: 'body', align: 'left', width: this.wide } }); this.parts.push(this.body);
     this.page();
   }
-  private page(): void { this.shown = 0; this.s.ctx.audio.play('talk' + (1 + (this.at % 3))); }
+  private page(): void { this.shown = 0; if (this.names.length) this.s.set(this.who, this.names[this.at] || ' '); this.turned?.(this.at); this.s.ctx.audio.play('talk' + (1 + (this.at % 3))); }
   update(dt: number): void {
     const { input } = this.s.ctx, text = this.pages[this.at], full = this.shown >= text.length;
     this.t += dt; if (!full) { this.shown = Math.min(text.length, this.shown + dt * (this.s.lang === 'en' ? 62 : 34)); const n = Math.ceil(this.shown / 2) * 2; this.s.set(this.body, text.slice(0, n) || ' '); }

@@ -8,6 +8,7 @@ import { BLOWS, turnTo } from "./hero";
 import { blooms, EDGE, hash, kindAt, lush } from "./land";
 import { MODELS } from "./look";
 import { NESTS, region, SPOTS, type FoeKind, type Piece, type Spot } from "./things";
+import { Roses } from "./roses";
 import { VIEWS, type View } from "./views";
 import { briarOf, type World } from "./world";
 
@@ -59,6 +60,8 @@ function crescent(r: number, wide: number, half: number): [number, number][] {
 interface Figure { it: Thing; squash: number; foe: Foe | null; clip: string; shadow: Thing; danger: Thing; bark: boolean }
 interface Burst { it: Thing; kind: string; t: number; long: number; size: number }
 
+/** Clips that run once are a quarter longer in the files of courier and foes than they were drawn (24 pictures a second there, 30 here). */
+const ONCE = 1.25;
 /** Switching a thing on or off costs time, so it is done only where something changes. */
 export const show = (it: Thing | null | undefined, on: boolean): void => { if (it && it.visible !== on) it.visible = on; };
 
@@ -75,7 +78,7 @@ export class Scene {
   private packs: Record<string, Figure[]> = {};
   private sparks: Thing[] = [];
   /** What only this land shows; how thick the fog is round the courier. */
-  readonly view: View; fog = 0;
+  readonly view: View; private roses: Roses | null = null; fog = 0;
   private bursts: Burst[] = []; private rings: Burst[] = [];
   private spots = new Map<string, { s: Spot; it: Thing | null; extra?: Thing; swing: number; model: string; on: boolean }>();
   private strays: { body: Thing; l: Thing; r: Thing }[] = [];
@@ -149,11 +152,14 @@ export class Scene {
     const pane = (left: number, y: number, z: number, w: number, h: number, to = 0): Part[] => { const x = -left, turn = -to, a = turn / DEG, c = (q: number, up: number, color: string): Part => ({ kind: "plate", points: [[-w * q, -h * q], [w * q, -h * q], [w * q, h * q], [-w * q, h * q]], depth: 0.01, color, bright: true, at: [x + Math.sin(a) * up, y, z + Math.cos(a) * up], turn: [0, turn, 0] }); return [c(0.46, 0.1, "#ffd27ae0"), c(0.62, 0.14, "#ffb24a50"), c(0.95, 0.18, "#ff9a3a22")]; };
     const LIT = this.view.lit?.(pane) ?? {};
     for (const p of world.houses) if (LIT[p.model]) { const n = "lit-" + p.model; g.model(n, LIT[p.model], "glow"); const it = g.add(n, { x: p.x, y: p.y, z: p.z, ry: p.ry, visible: false }); it.scale(p.size); this.lit.push({ it, x: p.x, z: p.z }); }
+    if (world.did("home5")) this.roses = new Roses(this, world, true);
     // Rain: thin threads in a box round the eye.
     g.model("rain", Array.from({ length: 90 }, (_, i): Part => ({ kind: "box", size: [0.012, 0.42, 0.012], color: "#dfeaf266", bright: true, at: [(hash(i, 1, 31) - 0.5) * 16, hash(i, 2, 31) * 9, (hash(i, 3, 31) - 0.5) * 16] })), "clear");
     for (let i = 0; i < 2; i++) this.drops.push(g.add("rain", { visible: false }));
     for (const v of world.place.vents) for (let i = 0; i < 3; i++) this.winds.push(g.add("wave1", { x: v.x, y: v.y, z: v.z }));
   }
+  /** The brambles open into roses. */
+  bloom(): void { this.roses ??= new Roses(this, this.world, false); }
   /** Placed files cannot change into one another, built models can. */
   private wrap(name: string): string { this.stage.model("+" + name, [{ kind: "glb", name, bright: true }]); return "+" + name; }
 
@@ -275,6 +281,7 @@ export class Scene {
     // The same blow twice in a row starts anew.
     const again = !loop && h.t < this.lastT;
     this.lastT = h.t;
+    if (!loop) speed *= ONCE;
     if (clip !== this.heroClip || again) { it.play(clip, { loop, fade, speed, restart: !loop }); this.heroClip = clip; }
     it.speed = stopped ? 0.05 : speed;
     it.x = h.x; it.z = h.z; this.showY = h.state === "walk" ? soft(this.showY, h.y, 30, dt) : h.y; if (Math.abs(this.showY - h.y) > 0.5) this.showY = h.y; it.y = this.showY;
@@ -309,6 +316,7 @@ export class Scene {
           default: if (kind === "thornling" && v > 2.4) { clip = "run"; speed = v / 4.1; } else if (v > 0.25) { clip = "walk"; speed = v / FIGURES[kind][2]; }
         }
         const own = this.view.clip?.(e, clip); if (own) { clip = own; loop = true; speed = 1; fade = 0.14; }
+        if (!loop) speed *= ONCE;
         if (clip !== f.clip || (!loop && e.t < 0.02)) { f.it.play(clip, { loop, fade, speed, restart: !loop }); f.clip = clip; }
         f.squash = soft(f.squash, 0, 13, dt); const q = f.squash; f.it.scale(1 + 0.24 * q, 1 - 0.22 * q, 1 + 0.24 * q);
         f.it.speed = stopped ? 0.05 : speed * (w.slow > 0 ? 0.3 : 1);
@@ -353,7 +361,7 @@ export class Scene {
     this.wet = rain(w.deeds.time); this.drops.forEach((d, i) => { d.visible = this.wet > 0.15; d.x = h.x; d.z = h.z; d.y = h.y + 5.5 - ((t * 11 + i * 9) % 18); });
     this.water.y = w.place.sea - 0.02; this.water.x = (t * 0.35) % 16; this.water.z = (t * 0.2) % 16;
     this.got = Math.max(0, this.got - dt);
-    this.view.update?.(dt);
+    this.view.update?.(dt); this.roses?.update(dt);
   }
   /** Struck brambles give way for a moment. */
   squash(foe: Foe, by: number): void { for (const f of this.packs[foe.kind]) if (f.foe === foe) f.squash = by; }

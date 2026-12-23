@@ -10,7 +10,7 @@ export const INK = '#3d2a24', CREAM = '#fff6e0', GOLD = '#ffd25a', RED = '#c23a2
 export const SIZES: Record<string, [width: number, height: number]> = {
   seal: [96, 96], 'seal-off': [96, 96], stamp: [96, 96], letter: [96, 96], bird: [96, 96], 'btn-map': [96, 96], 'btn-menu': [96, 96],
   'do-jump': [96, 96], 'do-light': [96, 96], 'do-dodge': [96, 96], 'do-heavy': [96, 96], 'do-horn': [96, 96], 'do-use': [96, 96],
-  'm-box': [64, 64], 'm-hero': [64, 64], 'm-goal': [64, 64], title: [1280, 720], map: [600, 600], map2: [600, 600], map3: [600, 600], map4: [600, 600], mist: [256, 256],
+  'm-box': [64, 64], 'm-hero': [64, 64], 'm-goal': [64, 64], title: [1280, 720], map: [600, 600], map2: [600, 600], map3: [600, 600], map4: [600, 600], map5: [600, 600], mist: [256, 256],
 };
 const OTHER = ['btn-red', 'btn-blue', 'btn-paper', 'panel', 'plate', 'talk', 'grain', 'waves', 'shadow', 'cloud-a', 'cloud-b', 'cloud-c'];
 export const IMAGES: Record<string, string> = {};
@@ -20,13 +20,14 @@ export const MODELS: Record<string, string> = {};
 const add = (list: string): string[] => list.split(' ').map((n) => { MODELS[n] = n + '.glb'; return n; });
 const tiles = (tag: string): string[] => { const out: string[] = []; for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) for (const l of 'amb') out.push(`land${tag}-${i}${j}${l}`); return add(out.join(' ')); };
 /** What every land needs. */
-const COMMON = [...add('hero thornling kite horn fern reed tuft briar snag rock-a rock-b rock-c pier fence sign hay chest chest-open letterbox heart bloom gate bird wing far-snag'), 'grain', 'waves', 'shadow', 'cloud-a', 'cloud-b', 'cloud-c'];
+const COMMON = [...add('hero thornling kite horn fern reed tuft briar snag rock-a rock-b rock-c pier fence sign hay chest chest-open letterbox heart bloom gate bird wing far-snag m5-rose'), 'grain', 'waves', 'shadow', 'cloud-a', 'cloud-b', 'cloud-c'];
 /** What only one land needs; it is given back on the way into another. */
 export const LANDS: Record<number, string[]> = {
   1: ['map', ...tiles(''), ...add('odila tobit pim hanne runa ansgar maren stump oak pine birch old bush wheat cabbage mead dummy flower-a flower-b flower-c house-a house-b house-c station mill sails tower light wall-long wall-low wall-end pillar stub plinth hall hall-roof menhir well cart stall hut crate bridge bell bell-cup door-hall far-oak far-pine far-birch far-house-a far-house-b far-house-c')],
   2: ['map2', 'mist', ...tiles('2'), ...add('m2-berthe m2-ebba m2-nils m2-orlo m2-goat m2-crab m2-lantern m2-spark m2-house-a m2-house-b m2-winder m2-wheel m2-mouth m2-tub m2-tub-full m2-rail m2-crane m2-saw m2-gatepost m2-slab-a m2-slab-b m2-slab-c m2-heap m2-peat m2-lamp m2-flame m2-gorse m2-bent m2-heather-a m2-heather-b m2-cotton m2-wall-long m2-wall-low m2-wall-end m2-pier m2-trough m2-sluice m2-sluice-wheel m2-board m2-pump m2-beam m2-far-house-a m2-far-house-b m2-far-bent m2-far-slab m2-far-winder')],
   3: ['map3', ...tiles('3'), ...add('m3-femke m3-joost m3-mirre m3-crab m3-gull m3-house-a m3-house-b m3-seamark m3-bell m3-jetty m3-rowboat m3-oar m3-wreck m3-net m3-buoy m3-trap m3-shells m3-snail m3-drift m3-pine m3-dune m3-weed m3-stack-a m3-stack-b m3-stack-c m3-wall-long m3-wall-low m3-wall-end m3-gate m3-room m3-shutter m3-wheel m3-stake m3-tidepost m3-roll m3-far-house-a m3-far-house-b m3-far-pine m3-far-seamark m2-ebba m2-peat')],
   4: ['map4', ...tiles('4'), ...add('m4-halvar m4-signe m4-tove m4-boar m4-owl m4-page m4-snowman m4-house-a m4-house-b m4-station m4-bullwheel m4-sock m4-cabin m4-mast m4-lever m4-lever-base m4-wall-long m4-wall-low m4-wall-end m4-pillar m4-gate m4-fall m4-icicles m4-rock-a m4-rock-b m4-rock-c m4-cairn m4-flags m4-whirl m4-whirl-sails m4-sled m4-fence m4-fir m4-drift m4-tuft m4-star m4-peaks m4-far-house-a m4-far-house-b m4-far-station m4-far-mast m4-far-fall m4-far-fir m3-trap crate bell bell-cup')],
+  5: ['map5', ...tiles('5'), ...add('odila m5-jorun stump m2-crab m2-lantern m2-spark m3-crab m3-gull m4-boar m4-owl m5-page m5-arm m5-heart m5-thorn m5-front m5-hand m5-wall-long m5-wall-low m5-wall-end m5-wall-high m5-pillar m5-arch m5-floor m5-gallery m5-shelf m5-shelf-low m5-desk m5-chute m5-trolley m5-heap-a m5-heap-b m5-loose m5-letter m5-tree m5-sapling m5-grass m5-root-a m5-root-b m5-root-c m5-oldest m5-far-front m5-far-tree')],
 };
 /** Not needed for the title: fetched while it is shown, or on the way into a land. */
 export const needs = (land: number): string[] => [...COMMON, ...(LANDS[land] ?? LANDS[1])];

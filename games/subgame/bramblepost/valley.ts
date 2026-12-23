@@ -23,6 +23,8 @@ export const rules: Rules = {
     if (id === 'ansgar' && !w.deeds.bag.includes(id)) return !w.did('letter-ansgar') ? 'ansgar-early' : w.did('door-hall') ? 'ansgar-after' : 'ansgar-ask';
     return null;
   },
+  /** Odila has set out as well. */
+  hides: (w, s) => s.id === 'odila' && w.did('land-5'),
   told(w, id, key) {
     // Odila lets go of the fifth letter, the one for herself.
     if (key === 'odila-6') w.mark('fifth');

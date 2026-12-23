@@ -73,6 +73,8 @@ export const ANSWERS5: Record<string, Line> = {
 
 export const WORDS5: Record<string, Line> = {
   'goal5-hall': ['Follow the letters on the ground to the great hall', '地面の手紙をたどって大広間へ', '沿着地上的信，走到大厅'],
+  'goal5-roots': ['Two more roots hold the gate: one comes from the west, one from the east. Break their hearts', '門を縛る根はあと二本。西と東の心臓を砕く', '大门还被两条根缠着，一条来自西边，一条来自东边。去打碎它们的心脏'],
+  'goal5-root': ['One last root holds the gate: break its heart', '門を縛る根は残り一本。その心臓を砕く', '大门只剩最后一条根，去打碎它的心脏'],
   'goal5-jorun': ['Speak with the one who sorts', '仕分けている人と話す', '去和分信的人说话'],
   'goal5-horn': ['Blow the horn in the middle of the hall', '大広間の真ん中でラッパを吹く', '在大厅中央吹响邮号'],
   'goal5-fight': ['Break the hold of the oldest bramble', 'いちばん古いいばらをほどく', '挣开最老的荆棘'],

@@ -98,7 +98,7 @@ export function broken(s: Screen, up: () => void): void {
 }
 
 export function onward(s: Screen, w: World, close: () => void): void {
-  const n = w.deeds.land === 1 ? '' : w.deeds.land, mine = w.rules.letters, end = (): void => { p.close(); close(); }, p = new Panel(s, 860, 470, s.say('end' + n), end);
+  const n = w.deeds.land === 1 ? '' : w.deeds.land, mine = w.rules.letters.length ? w.rules.letters : Object.values(REGIONS).flatMap((r) => r.rules.letters), end = (): void => { p.close(); close(); }, p = new Panel(s, 860, 470, s.say('end' + n), end);
   p.text(0, 62, s.say('endText' + n), 28, INK, 720);
   p.pic('letter', -190, -62, 0.6); p.sign(-116, -62, `${mine.filter((q) => w.did('letter-' + q)).length} / ${mine.length}`, 30, INK); p.pic('bird', 90, -62, 0.6); p.sign(172, -62, `${w.caught} / ${w.strayed}`, 30, INK);
   p.button(0, -148, 300, 84, s.say('walkOn'), 'red', 'on', end);

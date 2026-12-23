@@ -4,7 +4,8 @@
 import { FIELDS, hash, inField, PADS, roadAt, useShape, type Ground, type LandShape } from './land';
 import { COAST } from './shapes3';
 import { HIGH_PASS } from './shapes4';
-import type { Wish } from './hero';
+import { HEART } from './shapes5';
+import type { Blow, Wish } from './hero';
 import type { Foe } from './foes';
 import type { News, World } from './world';
 
@@ -58,17 +59,17 @@ export const SHAPES: Record<string, Shape[]> = {
   'm2-trough': [['box', 0, 0, 0.87, 3, -0.2, 0.3], ['box', 1.05, 0, 0.18, 3, -0.2, 0.95], ['box', -1.05, 0, 0.18, 3, -0.2, 0.95]],
   'm2-sluice': [['box', 1.1, 0, 0.18, 0.25, -0.2, 3.2], ['box', -1.1, 0, 0.18, 0.25, -0.2, 3.2], ['box', 0, 0, 1.5, 0.28, 2.82, 3.18], ['box', -1.55, 0.35, 0.25, 0.15, 0, 2.2]], 'm2-board': [['box', 0, 0, 0.9, 0.1, 0.15, 1.65]],
   'm2-pump': [['box', 0, 0, 1.7, 2.7, -0.5, 0.9], ['round', 0, 1.5, 1.1, 0, 0.9, 2.8], ['round', 0, -1.9, 0.55, 0, 0.9, 2.2], ['box', 0, -0.1, 0.7, 0.2, 0.9, 4.4]],
-  ...COAST, ...HIGH_PASS,
+  ...COAST, ...HIGH_PASS, ...HEART,
 };
 
 /** The crowns of the trees: radius, from, to. */
-const LEAVES: Record<string, [number, number, number]> = { oak: [2.1, 2.6, 6], pine: [1.9, 1.3, 7], birch: [1.4, 2.8, 6], 'm2-bent': [1.4, 2.8, 5], 'm3-pine': [2.3, 4.4, 5.8], 'm4-fir': [1.4, 1, 6] };
+const LEAVES: Record<string, [number, number, number]> = { oak: [2.1, 2.6, 6], pine: [1.9, 1.3, 7], birch: [1.4, 2.8, 6], 'm2-bent': [1.4, 2.8, 5], 'm3-pine': [2.3, 4.4, 5.8], 'm4-fir': [1.4, 1, 6], 'm5-tree': [1.4, 2.6, 5.4] };
 export const T = Math.PI / 180;
 export function solidsOf(model: string, x: number, y: number, z: number, ry: number, size = 1, id?: string): Solid[] {
   const c = Math.cos(ry * T), s = Math.sin(ry * T);
   return (SHAPES[model] ?? []).map(([kind, u, v, a, b, y0, y1, ridge]) => ({
     round: kind === 'round', x: x + (u * c + v * s) * size, z: z + (v * c - u * s) * size, a: (kind === 'ridge' ? b : a) * size, b: (kind === 'ridge' ? a : b || a) * size, ry: kind === 'ridge' ? ry + 90 : ry, y0: y + y0 * size, y1: y + y1 * size,
-    ...(ridge !== undefined ? { ridge: y + ridge * size } : {}), ...(model === 'snag' || model === 'briar' ? { slick: true } : {}), ...(LEAVES[model] ? { leaf: [LEAVES[model][0] * size, y + LEAVES[model][1] * size, y + LEAVES[model][2] * size] as [number, number, number] } : {}), ...(id ? { id } : {}),
+    ...(ridge !== undefined ? { ridge: y + ridge * size } : {}), ...(model.startsWith('m5-root') || model === 'm5-oldest' || model === 'snag' || model === 'briar' ? { slick: true } : {}), ...(LEAVES[model] ? { leaf: [LEAVES[model][0] * size, y + LEAVES[model][1] * size, y + LEAVES[model][2] * size] as [number, number, number] } : {}), ...(id ? { id } : {}),
   }));
 }
 
@@ -119,6 +120,14 @@ export interface Rules {
   use?(w: World, s: Spot): boolean;
   /** The horn sounds; `before` tells whether a place lies before the courier, not farther than `far`, not more than `wide` degrees aside. */
   horn?(w: World, before: (x: number, z: number, far: number, wide: number) => boolean): void;
+  /** The blade is where it can meet something; `id` counts the blows, so that each thing is met once by each, `power` is what it would take from a foe. */
+  cut?(w: World, blow: Blow, id: number, power: number): void;
+  /** Places the blade turns to as it does to foes. */
+  aims?(w: World): { x: number; z: number }[];
+  /** What the eye keeps in view in a fight that has no foes of the usual kind; null: there is none. The music follows it too. */
+  focus?(w: World): { x: number; z: number } | null;
+  /** Bars over things that are struck, `k` from 0 to 1. */
+  bars?(w: World): { x: number; y: number; z: number; k: number }[];
   /** How thick the fog lies at a place, 0 to 1. */
   fog?(w: World, x: number, z: number): number;
   /** A bar beside the courier, 0 to 1; 0 hides it. */

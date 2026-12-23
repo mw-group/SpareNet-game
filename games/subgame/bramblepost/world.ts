@@ -29,7 +29,7 @@ export type News = HeroEvent | FoeNews
 /** Something only one land knows: its rules send it with `w.say`, its view gives it sound and look. */
 export interface Own { t: 'own'; name: string; spot?: Spot; n?: number; x?: number; y?: number; z?: number }
 /** A light thrown by a lantern. Struck back it belongs to the courier. */
-export interface Spark { x: number; y: number; z: number; vx: number; vy: number; vz: number; t: number; from: Foe; mine: boolean }
+export interface Spark { x: number; y: number; z: number; vx: number; vy: number; vz: number; t: number; /** Where it came from; `burn` is called when it is struck back and gets there. */ from: { x: number; y: number; z: number; burn?(): void }; mine: boolean }
 
 export interface Stray { spot: Spot; x: number; y: number; z: number; fx: number; fy: number; fz: number; tx: number; ty: number; tz: number; t: number; hops: number; gone: boolean }
 const DEG = 180 / Math.PI;
@@ -60,7 +60,7 @@ export class World {
       if (s.kind === 'letterbox') solids.add(solidsOf('letterbox', s.x, y, s.z, s.ry ?? 0));
       if (s.kind === 'vent') this.place.vents.push({ x: s.x, z: s.z, y });
       if (s.kind === 'chest') solids.add([{ round: false, x: s.x, z: s.z, a: 0.55, b: 0.4, ry: s.ry ?? 0, y0: y - 0.5, y1: y + 0.7 }]);
-      if (s.kind === 'person') solids.add([{ round: true, x: s.x, z: s.z, a: 0.4, b: 0.4, ry: 0, y0: y - 0.5, y1: y + 1.7, slick: true }]);
+      if (s.kind === 'person') solids.add([{ round: true, x: s.x, z: s.z, a: 0.4, b: 0.4, ry: 0, y0: y - 0.5, y1: y + 1.7, slick: true, id: s.id }]);
       if (s.kind === 'dummy') solids.add([{ round: true, x: s.x, z: s.z, a: 0.32, b: 0.32, ry: 0, y0: y - 0.5, y1: y + 1.8, slick: true }]);
       // High brambles stand behind every heart, and fall with it.
       if (s.kind === 'heart' && !this.did(s.id)) solids.add(solidsOf('briar', ...briarOf(s, ground), s.id));
@@ -70,7 +70,8 @@ export class World {
       if (s.kind === 'stray' && !this.did(s.id)) this.strays.push({ spot: s, x: s.x, y: y + 0.9, z: s.z, fx: 0, fy: 0, fz: 0, tx: s.x, ty: y + 0.9, tz: s.z, t: 1, hops: 0, gone: false });
     }
     const h = (this.hero = new Hero(this.place));
-    this.outfit(); this.rules.begin?.(this); h.put(deeds.x, deeds.z, deeds.y); h.yaw = deeds.yaw; h.seals = Math.min(h.most, Math.max(1, deeds.seals)); h.breath = h.lungs;
+    this.outfit(); this.rules.begin?.(this); for (const s of SPOTS) if (s.kind === 'person' && this.hidden(s)) solids.open(s.id);
+    h.put(deeds.x, deeds.z, deeds.y); h.yaw = deeds.yaw; h.seals = Math.min(h.most, Math.max(1, deeds.seals)); h.breath = h.lungs;
     this.wake();
   }
   did(id: string): boolean { return this.deeds.done.includes(id); }
@@ -85,6 +86,8 @@ export class World {
   /** Foes that come only after something was done. */
   appear(deed: string): void { for (const n of NESTS) if (n.after === deed) this.settle(n); }
   hidden(s: Spot): boolean { return !!this.rules.hides?.(this, s); }
+  /** Chance from 0 to 1, the same in every run. */
+  chance(): number { return this.rnd(); }
   private rnd = (): number => hash(this.seed++, 7, 3);
   private wake(): void {
     this.foes = []; this.sparks = [];
@@ -127,6 +130,7 @@ export class World {
     const h = this.hero; if (h.state === 'swing' && h.t > 0.05 && h.aim) return;
     const pushes = Math.hypot(w.x, w.z) > 0.3, way = pushes ? Math.atan2(w.x, w.z) * DEG : h.yaw, far = h.state === 'horn' ? 9 : 5; let best = 7.5; h.aim = null;
     for (const f of this.foes) { if (!f.alive || Math.abs(f.y - h.y) > 2.2) continue; const d = Math.hypot(f.x - h.x, f.z - h.z); if (d > far) continue; const a = apart(Math.atan2(f.x - h.x, f.z - h.z) * DEG, way); if (a > (pushes ? 80 : 150)) continue; const s = d + a / 40; if (s < best) { best = s; h.aim = f; } }
+    if (!h.aim) for (const p of this.rules.aims?.(this) ?? []) { const d = Math.hypot(p.x - h.x, p.z - h.z), a = apart(Math.atan2(p.x - h.x, p.z - h.z) * DEG, way); if (d < 4.2 && a < (pushes ? 80 : 150) && d + a / 40 < best) { best = d + a / 40; h.aim = p; } }
     if (!h.aim) for (const s of SPOTS) if ((s.kind === 'dummy' || (s.kind === 'heart' && this.hearts[s.id])) && Math.hypot(s.x - h.x, s.z - h.z) < 3) h.aim = s;
   }
 
@@ -154,8 +158,9 @@ export class World {
       if (d > b.reach + SORTS[f.kind].wide || Math.abs(f.y - h.y) > 1.9 || (d > 0.9 && apart(Math.atan2(dx, dz) * DEG, h.yaw) > b.arc)) continue;
       f.blowId = this.blows; this.hit(f, power, !!b.heavy, b.push);
     }
+    this.rules.cut?.(this, b, this.blows, power);
     for (const s of SPOTS) {
-      if (s.kind === 'heart' && this.hearts[s.id] && this.blowT !== this.blows && Math.hypot(s.x - h.x, s.z - h.z) < b.reach + 0.8 && Math.abs(this.yOf(s) - h.y) < 2 && apart(Math.atan2(s.x - h.x, s.z - h.z) * DEG, h.yaw) < b.arc) {
+      if (s.kind === 'heart' && this.hearts[s.id] && this.blowT !== this.blows && Math.hypot(s.x - h.x, s.z - h.z) < b.reach + 0.8 && Math.abs(this.yOf(s) - h.y) < 2.6 && apart(Math.atan2(s.x - h.x, s.z - h.z) * DEG, h.yaw) < b.arc) {
         // The heart is safe as long as somebody guards it.
         this.blowT = this.blows;
         const left = this.foes.filter((f) => f.alive && f.nest === s.id).length;
@@ -224,7 +229,7 @@ export class World {
   }
 
   /** Something lands on the courier, unless a dodge takes them out of its way. */
-  private struck(hurt: number, at: { x: number; z: number }): void {
+  struck(hurt: number, at: { x: number; z: number }): void {
     const h = this.hero;
     if (h.state === 'dodge' && h.safe > 0) { if (this.slow <= 0) { this.slow = 1.1; h.safe = Math.max(h.safe, 0.5); this.news.push({ t: 'fine' }); } } else this.wound(hurt, at.x, at.z);
   }
@@ -238,6 +243,7 @@ export class World {
     this.sparks = this.sparks.filter((s) => {
       s.t += k; s.x += s.vx * k; s.y += s.vy * k; s.z += s.vz * k;
       const burn = (): boolean => { this.news.push({ t: 'burnt', x: s.x, y: s.y, z: s.z }); return false; };
+      if (s.mine && s.from.burn && Math.hypot(s.from.x - s.x, s.from.z - s.z) < 1) { s.from.burn(); return burn(); }
       if (s.mine) { const f = this.foes.find((q) => q.alive && Math.hypot(q.x - s.x, q.z - s.z) < SORTS[q.kind].wide + 0.6 && Math.abs(q.y + 1 - s.y) < 1.5); if (f) { this.hit(f, 3, true, 6); return burn(); } } else if (Math.hypot(h.x - s.x, h.z - s.z) < 0.62 && s.y > h.y - 0.2 && s.y < h.y + 1.8) { const safe = h.state === 'dodge' && h.safe > 0; this.struck(1, { x: s.x - s.vx, z: s.z - s.vz }); if (!safe) return burn(); }
       if (s.y < this.place.floor(s.x, s.z, s.y).y + 0.1) return burn();
       const p = { x: s.x, z: s.z }; if (this.place.push(p, s.y, 0.1, 0.2, 0)) return burn();

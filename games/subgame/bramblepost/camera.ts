@@ -1,7 +1,6 @@
 // Bramblepost, the eye behind the courier. It never stands in the ground or behind a wall, and it moves softly.
 
 import type { Stage3D } from "../../../engine/api/stage3d";
-import type { Foe } from "./foes";
 import { turnTo } from "./hero";
 import { inside, topOf } from "./things";
 import type { World } from "./world";
@@ -10,6 +9,7 @@ import { soft } from "./scene";
 const DEG = 180 / Math.PI;
 export class Eye {
   yaw = 25; pitch = 14; private far = 5.6; private x = 0; private y = 0; private z = 0; private idle = 9; private fov = 58; private room = 5.6; private lift = 0; seen = { x: 0, z: 0, yaw: 0, pitch: 0, fov: 58 }; private ax = 0; private az = 0; private near = 0;
+  private tall = 0;
   /** Looks at two people who talk. */
   talk: { x: number; y: number; z: number; yaw: number } | null = null;
   private world: World; private stage: Stage3D;
@@ -31,6 +31,12 @@ export class Eye {
     }
     return k;
   }
+  /** From which side two who stand at x, z are seen best: rather with the courier on the left, but not from behind a wall or a desk. */
+  side(x: number, y: number, z: number, dir: number): number {
+    let best = 0, yaw = dir + 52;
+    for (const turn of [52, -52, 78, -78, 28, -28, 115, -115]) { const a = (dir + turn) / DEG, k = this.clear(x, y + 1.1, z, x - Math.sin(a) * 4, y + 1.75, z - Math.cos(a) * 4); if (k > best + 0.12) { best = k; yaw = dir + turn; } if (k > 0.93) break; }
+    return yaw;
+  }
   update(dt: number, look: { x: number; y: number }, touch: boolean): void {
     const w = this.world, h = w.hero, moving = h.speed > 1.5;
     if (look.x || look.y) { this.idle = 0; this.yaw += look.x; this.pitch = Math.max(-38, Math.min(68, this.pitch - look.y)); } else this.idle += dt;
@@ -42,7 +48,9 @@ export class Eye {
       this.pitch = soft(this.pitch, h.state === "glide" ? 20 : 13, 0.5, dt);
     }
     // In a fight the eye stands higher and looks a little towards the nearest bramble, so that nobody hides behind the courier.
-    let foe: Foe | null = null, best = 9; for (const f of w.foes) { if (!f.awake || Math.abs(f.y - h.y) > 3) continue; const d = Math.hypot(f.x - h.x, f.z - h.z) + (f.state === "wind" ? -2 : 0); if (d < best) { best = d; foe = f; } }
+    let foe: { x: number; z: number } | null = null, best = 9; for (const f of w.foes) { if (!f.awake || Math.abs(f.y - h.y) > 3) continue; const d = Math.hypot(f.x - h.x, f.z - h.z) + (f.state === "wind" ? -2 : 0); if (d < best) { best = d; foe = f; } }
+    // Against something as high as a house it stands low and further off, and looks up.
+    const giant = foe ? null : w.rules.focus?.(w) ?? null; foe ??= giant; this.tall = soft(this.tall, giant ? 1 : 0, 1.8, dt);
     const fight = foe ? 1 : 0; this.near = soft(this.near, fight, fight ? 2.4 : 1, dt);
     const kx = foe ? Math.max(-1.1, Math.min(1.1, (foe.x - h.x) * 0.24)) : 0, kz = foe ? Math.max(-1.1, Math.min(1.1, (foe.z - h.z) * 0.24)) : 0; this.ax = soft(this.ax, kx, 2.2, dt); this.az = soft(this.az, kz, 2.2, dt);
     if (foe && this.idle > (touch ? 0.6 : 1.6)) { const d = ((((Math.atan2(foe.x - h.x, foe.z - h.z) * DEG - this.yaw) % 360) + 540) % 360) - 180; if (Math.abs(d) > 48) this.yaw += Math.sign(d) * Math.min(Math.abs(d) - 48, 62 * dt * Math.min(1, (Math.abs(d) - 48) / 25)); }
@@ -50,7 +58,7 @@ export class Eye {
     this.far = soft(this.far, far, 2.2, dt); this.fov = soft(this.fov, h.state === "glide" ? 64 : h.speed > 6.5 ? 62 : 58, 2.5, dt);
     // The point that is looked at follows sideways at once and in height softly, so that steps and small jumps stay calm.
     const up = h.y + 1.42; this.x = soft(this.x, h.x, 16, dt); this.z = soft(this.z, h.z, 16, dt); this.y = Math.abs(up - this.y) > 2.6 ? soft(this.y, up, 14, dt) : soft(this.y, up, 6.5, dt);
-    let yaw = this.yaw, pitch = this.pitch + this.near * Math.max(0, 24 - this.pitch), dist = this.far + this.near * 0.7, tx = this.x + this.ax, ty = this.y - this.near * 0.25, tz = this.z + this.az;
+    let yaw = this.yaw, pitch = this.pitch + this.near * Math.max(0, 24 - 13 * this.tall - this.pitch), dist = this.far + this.near * 0.7 + this.tall * 2.4, tx = this.x + this.ax, ty = this.y - this.near * 0.25 + this.tall * 1.5, tz = this.z + this.az;
     if (this.talk) { tx = (tx + this.talk.x) / 2; tz = (tz + this.talk.z) / 2; ty = (ty + this.talk.y + 1.2) / 2; dist = 4; pitch = 9; ty -= 0.35; this.yaw = yaw = turnTo(this.yaw, this.talk.yaw, 220 * dt); }
     // With a slope behind, the eye goes up rather than close.
     const p0 = pitch / DEG, a = yaw / DEG, behind = (q: number): number => w.ground.ray(tx, ty, tz, tx - Math.sin(a) * Math.cos(q) * dist, ty + Math.sin(q) * dist, tz - Math.cos(a) * Math.cos(q) * dist, 0.45);
