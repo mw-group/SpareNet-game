@@ -1,0 +1,44 @@
+{
+ "style": "Style: polished hand-painted digital illustration, elegant and calm, rich but quiet material texture, warm light from the upper left, clean edges. No text, no letters, no numbers, no logo.",
+ "items": [
+  {
+   "name": "title",
+   "file": "assets/img/title.png",
+   "size": [
+    960,
+    540
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "A late evening at a card table seen from slightly above, wide picture: deep midnight blue felt with a dark walnut rim fills the lower two thirds and is completely empty; along the upper edge out of focus an old window with rain drops and dark blue night behind it, a large delicate spider's web with tiny shining dew drops hanging in the upper right corner of the window frame, a small brass oil lamp with a warm calm flame at the far right edge. The left half and the middle are calm, dark blue and plain. Nobody, no playing cards, no spider. Style: polished hand-painted digital illustration, elegant and calm, rich but quiet material texture, warm light from the upper left, clean edges. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "back0",
+   "file": "art/back0.png",
+   "size": [
+    92,
+    128
+   ],
+   "transparent": false,
+   "plain": true,
+   "density": 3,
+   "prompt": "The back of one playing card seen exactly from the front, filling the whole picture to all four edges: a fine geometric spider's web spreading evenly from the centre to all edges, small round dew drops where the threads cross, a small eight-pointed star in the centre, perfectly symmetrical left to right and top to bottom, fine even line ornament in cream on deep plum purple, a thin cream inner line near the edge, flat print without light or shadow. No text, no letters, no logo, no figures, no spider."
+  },
+  {
+   "name": "btnSide",
+   "file": "assets/img/btnSide.png",
+   "size": [
+    150,
+    56
+   ],
+   "skin": [
+    26,
+    22,
+    26,
+    22
+   ],
+   "prompt": "One wide blank push button seen exactly from the front, rounded corners, dark midnight blue enamel with a thin polished brass rim and a slightly darker lower edge, the middle even and blank. Only this object. Style: polished hand-painted digital illustration, elegant and calm, rich but quiet material texture, warm light from the upper left, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  }
+ ]
+}

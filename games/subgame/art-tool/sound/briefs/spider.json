@@ -1,0 +1,97 @@
+{
+ "title": "Spider Solitaire",
+ "zh": "蜘蛛纸牌",
+ "game": "The classic spider solitaire, pure and without any twist. Two packs of real paper cards on a dark blue felt table: ten columns, cards ordered from king down to ace, and whenever a whole suit lies in order its thirteen cards leave the table together. The player thinks long, moves a few cards, thinks again.",
+ "player": "Someone of any age who plays a round or three to rest the head, often in the evening, often with the sound low. Hears each card sound hundreds of times a day.",
+ "mood": "A quiet room late in the evening, rain far away, a lamp over the table. Deeper thought than an ordinary patience. The cards themselves are the star: they must sound like real, good paper cards on cloth, close and pleasant to the ear, never like a machine or a toy.",
+ "music": [
+  {
+   "name": "lamplight",
+   "seconds": 120,
+   "what": "Runs quietly under the whole game, often an hour or more. Thoughtful and patient, a little darker and slower than a day piece, still warm: a mind untangling a knot without hurry. Nothing in it calls for attention or gets on the nerves when it comes round for the tenth time.",
+   "zh": "灯下的曲子"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "on every button",
+   "what": "You press a button of the menu.",
+   "zh": "按钮"
+  },
+  {
+   "name": "lift",
+   "seconds": 0.12,
+   "often": "every 3 s",
+   "what": "You pick up a card, or a few lying on each other, from the cloth. Very soft.",
+   "count": 3,
+   "zh": "拿起牌"
+  },
+  {
+   "name": "place",
+   "seconds": 0.16,
+   "often": "every 3 s",
+   "what": "The card lies down where it belongs, on another card or on the cloth. The most frequent sound of the game: small, dry, satisfying.",
+   "count": 4,
+   "zh": "放下牌"
+  },
+  {
+   "name": "flip",
+   "seconds": 0.2,
+   "often": "every 10 s",
+   "what": "A hidden card turns over and shows its face. A little curiosity.",
+   "count": 3,
+   "zh": "翻开暗牌"
+  },
+  {
+   "name": "row",
+   "seconds": 0.8,
+   "often": "five times a game",
+   "what": "Ten new cards fly out quickly one after the other, one onto each column.",
+   "zh": "再发一排"
+  },
+  {
+   "name": "suit",
+   "seconds": 1.6,
+   "often": "eight times a game",
+   "what": "A whole suit from king to ace is complete: thirteen cards run together and glide off the table into a pile. The big moment of this game: order out of tangle, a deep satisfied breath.",
+   "zh": "收齐一副花色"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.2,
+   "often": "now and then",
+   "what": "This card has no place to go. A kind, very quiet no.",
+   "zh": "不能放"
+  },
+  {
+   "name": "undo",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "One move is taken back; the card slides home.",
+   "zh": "撤销"
+  },
+  {
+   "name": "hint",
+   "seconds": 0.5,
+   "often": "now and then",
+   "what": "The game shows a possible move. A friend pointing with a finger.",
+   "zh": "提示"
+  },
+  {
+   "name": "deal",
+   "seconds": 1.5,
+   "often": "at the start of each game",
+   "what": "Fifty-four cards are dealt quickly and evenly onto ten columns.",
+   "zh": "发牌"
+  },
+  {
+   "name": "win",
+   "seconds": 3.5,
+   "often": "once, when the game is solved",
+   "what": "The eighth suit is home, the table is empty, the knot is undone. Warm contentment after long thought, not a fanfare.",
+   "zh": "全部收完"
+  }
+ ]
+}

@@ -1,0 +1,146 @@
+{
+ "en": {
+  "goal": "Build a whole suit from king down to ace in one column and it leaves the table. Clear all eight to win.",
+  "steps": [
+   "Any card may go on a card one higher, whatever its suit: a 6 on a 7.",
+   "Only cards of one suit that lie in order move together, so build on the same suit whenever you can.",
+   "Any card may go to an empty column.",
+   "When you are stuck, the stock lays one more card on every column. No column may be empty then. It does so five times."
+  ],
+  "controls": [
+   {
+    "input": "Drag a card",
+    "does": "Put it where you like"
+   },
+   {
+    "input": "Click or tap a card",
+    "does": "It goes to the best place; again for another place"
+   },
+   {
+    "input": "Click or tap the stock, or Space",
+    "does": "Deal ten more cards"
+   },
+   {
+    "input": "Arrow keys and Enter",
+    "does": "Choose and move cards"
+   },
+   {
+    "input": "Z",
+    "does": "Undo, without limit"
+   },
+   {
+    "input": "H, F",
+    "does": "Hint, finish by itself"
+   },
+   {
+    "input": "Esc or P",
+    "does": "Menu"
+   },
+   {
+    "input": "Gamepad",
+    "does": "Stick and A move, X deal, B put back, Y undo, RB hint, Start menu"
+   }
+  ],
+  "tips": [
+   "Begin with one suit; two suits are much harder, four are for experts.",
+   "Empty a column as early as you can: it is the best tool for sorting.",
+   "Open Menu and ask \"Can I still win?\" when you feel lost."
+  ]
+ },
+ "ja": {
+  "goal": "1つの列に同じマークをKからAまで並べると、その13枚が片付きます。8組すべて片付ければ完成です。",
+  "steps": [
+   "どの札も、1つ大きい札の上に置けます。マークは問いません。7の上に6です。",
+   "まとめて動かせるのは、同じマークで順に並んだ札だけ。なるべく同じマークの上に重ねましょう。",
+   "空いた列にはどの札でも置けます。",
+   "行きづまったら山札から全部の列に1枚ずつ配ります。空いた列があると配れません。配れるのは5回です。"
+  ],
+  "controls": [
+   {
+    "input": "札を引っぱる",
+    "does": "好きな場所へ置く"
+   },
+   {
+    "input": "札をクリック・タップ",
+    "does": "良い場所へ動く。もう一度で別の場所へ"
+   },
+   {
+    "input": "山札をクリック・タップ、または Space",
+    "does": "10枚配る"
+   },
+   {
+    "input": "矢印キーと Enter",
+    "does": "札を選んで動かす"
+   },
+   {
+    "input": "Z",
+    "does": "一手戻す（何手でも）"
+   },
+   {
+    "input": "H、F",
+    "does": "ヒント、自動で仕上げ"
+   },
+   {
+    "input": "Esc か P",
+    "does": "メニュー"
+   },
+   {
+    "input": "ゲームパッド",
+    "does": "スティックと A で動かす、X 配る、B 元へ、Y 戻す、RB ヒント、Start メニュー"
+   }
+  ],
+  "tips": [
+   "はじめは1色で。2色はずっと難しく、4色は上級者向けです。",
+   "早めに列を1つ空けること。並べ替えのいちばんの味方です。",
+   "行きづまったら、メニューの「まだ勝てる？」で確かめられます。"
+  ]
+ },
+ "zh": {
+  "goal": "在一列里把同一花色从 K 到 A 接齐，这十三张就会收走。收齐八组就赢了。",
+  "steps": [
+   "任何一张牌都可以放到大一点的牌上，不管花色：7 上放 6。",
+   "只有同花色而且接好的牌能一起搬，所以尽量接在同花色上。",
+   "空出来的列可以放任何牌。",
+   "走不动时点牌堆，每一列再发一张。有空列的时候不能发。一共能发五次。"
+  ],
+  "controls": [
+   {
+    "input": "拖动牌",
+    "does": "放到想放的地方"
+   },
+   {
+    "input": "点一下牌",
+    "does": "自己去最合适的地方，再点换个地方"
+   },
+   {
+    "input": "点牌堆，或按空格",
+    "does": "再发十张"
+   },
+   {
+    "input": "方向键和回车",
+    "does": "选牌、移动"
+   },
+   {
+    "input": "Z",
+    "does": "撤销，次数不限"
+   },
+   {
+    "input": "H、F",
+    "does": "提示、自动收完"
+   },
+   {
+    "input": "Esc 或 P",
+    "does": "菜单"
+   },
+   {
+    "input": "手柄",
+    "does": "摇杆和 A 移动，X 发牌，B 放回，Y 撤销，RB 提示，Start 菜单"
+   }
+  ],
+  "tips": [
+   "先从一种花色开始；两种难得多，四种留给高手。",
+   "尽早空出一列，它是整理牌最好的帮手。",
+   "觉得走不下去时，打开菜单点“现在还能赢吗？”。"
+  ]
+ }
+}
