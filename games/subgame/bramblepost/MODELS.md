@@ -55,7 +55,7 @@ The old files stay in git. Do not list, publish or push anything new. Only this 
 ## Accepted sets of buildings and things (03)
 - l1-houses, f526752: house-b, house-c, station, hut, stall; far versions `<name>-far.glb`, painted from the same texture.
 - l1-hall, 558807b: tower, hall, hall-roof, door-hall, mill, sails, light; far versions of tower, hall, mill, sails, light. hall-roof has a ceiling.
-- l1-trees, a4da0c9: oak, pine, birch, old, snag, briar, bush; far versions of all but bush.
+- l1-trees, 3659eccc: oak, pine, birch, old, snag, briar, bush; far versions of all but bush.
 - l1-stones, 2d0aaf8: walls, pillar, stub, plinth, menhir, rocks, bridge, pier, fence, sign, gate; far versions of wall-long, wall-end, rock-c, bridge, pier, gate.
 - l1-things, f1dbd8b: letterbox 672/60, chest 608, chest-open 778, crate 140, cart 1178, well 888, bell 320, bell-cup 412, dummy 694, kite 878, horn 796. The lid of chest-open now hangs on the back edge (it lay slanted beside the chest before).
 - l1-plants, d7e604f: tuft 29, mead 47, flowers 48, wheat 64, cabbage 88, fern 90, reed 80, hay 110, bloom 892 (stands once). Leaves are solid, both sides show. One picture 512.
