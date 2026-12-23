@@ -322,8 +322,23 @@ export class ThingImpl implements Thing {
   get ry() { return this.p.ry; } set ry(v) { this.p.ry = v; this.spin(); }
   get rz() { return this.p.rz; } set rz(v) { this.p.rz = v; this.spin(); }
   scale(x: number, y = x, z = x): void { this.node.setScale(x, y, z); }
-  get visible() { return this.node.active; } set visible(v) { if (this.node.active !== v) this.node.active = v; }
-  model(name: string): void { if (this.renderer) this.stage.dress(this.renderer, name); }
+  /** A model asked for while the thing could not be seen; the base engine would lose it, so it is put on when the thing shows. */
+  private wanted: string | null = null;
+  get visible() { return this.node.active; } set visible(v) { if (this.node.active !== v) this.node.active = v; if (v) this.wear(); }
+  model(name: string): void {
+    if (!this.renderer) return;
+    this.stage.modelNamed(name);
+    this.wanted = name;
+    if (!this.wear()) this.stage.waiting.add(this);
+  }
+  /** Puts the wanted model on once the thing is shown (it may be hidden through a parent). True when nothing is left to do. */
+  wear(): boolean {
+    if (this.wanted === null || !this.renderer) return true;
+    if (!this.node.activeInHierarchy) return false;
+    this.stage.dress(this.renderer, this.wanted);
+    this.wanted = null;
+    return true;
+  }
   remove(): void { this.stage.forget(this); this.node.destroy(); }
 
   // Only models from .glb files have clips, bones and named parts: see FigureImpl.
@@ -688,6 +703,14 @@ class StageImpl implements Stage3D {
     return figure;
   }
 
+  /** Things that wait to be seen before they can change their model. */
+  readonly waiting = new Set<ThingImpl>();
+
+  /** A wrong name is told at once, also when the change itself has to wait. */
+  modelNamed(name: string): void {
+    if (!this.models[name]) throw new Error(`stage3d: there is no model "${name}"`);
+  }
+
   dress(renderer: MeshRenderer, name: string): void {
     const m = this.models[name];
     if (!m) throw new Error(`stage3d: there is no model "${name}"`);
@@ -774,6 +797,7 @@ class StageImpl implements Stage3D {
     // Things that went away with their parent drop out here.
     if (this.facing.some((t) => !t.node.isValid)) this.facing = this.facing.filter((t) => t.node.isValid);
     for (const t of this.facing) this.turn(t);
+    for (const t of this.waiting) if (!t.node.isValid || t.wear()) this.waiting.delete(t);
     if (this.figures.some((t) => !t.node.isValid)) this.figures = this.figures.filter((t) => t.node.isValid);
     // A copy of the list: a clip's `then` may place or remove figures.
     for (const t of [...this.figures]) if (t.node.isValid) t.step(dt);
