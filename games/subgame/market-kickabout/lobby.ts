@@ -18,13 +18,16 @@ interface Plan extends Choice { sides: number[] }
 
 export function lobbyScene(): SceneDef {
   let attract: Attract | null = null;
+  /** The yard has to be drawn again; that waits while a finger is down, or its tap would be lost. */
+  let due: (() => void) | null = null;
   return {
     enter(ctx: Ctx, data?: unknown): void {
       const s = new Screen(ctx), n = net(ctx);
       attract = new Attract(s);
+      due = null;
       let p: Panel | null = null, free = true;
       ctx.audio.music('title', { volume: 0.4, fade: 1 });
-      const plate = (w: number, h: number, title: string, back: () => void): Panel => { p?.close(); return (p = new Panel(s, w, h, title, back)); };
+      const plate = (w: number, h: number, title: string, back: () => void): Panel => { due = null; p?.close(); return (p = new Panel(s, w, h, title, back)); };
       const home = (): void => { ctx.save.set('yard', ''); n.room?.leave(); ctx.goto('title', 'home'); };
 
       const door = (bad = ''): void => {
@@ -87,16 +90,16 @@ export function lobbyScene(): SceneDef {
             room.start({ ...make('net', plan.mine, plan.theirs, plan.skill, ctx.random.int(1, 2e9)), people: people, skill: [alone[0] ? plan.skill : strong, alone[1] ? plan.skill : strong] } satisfies Setup);
           });
         };
-        room.on('plan', (d, from) => { if (from.host && !from.me) { plan = d as Plan; draw(); } });
+        room.on('plan', (d, from) => { if (from.host && !from.me) { plan = d as Plan; due = draw; } });
         draw(); tell();
-        room.onPeers(() => { if (room.peers.length > there) hear(ctx, 'join', { volume: 0.8 }); there = room.peers.length; tell(); draw(); });
-        room.onHost(() => { tell(); draw(); });
+        room.onPeers(() => { if (room.peers.length > there) hear(ctx, 'join', { volume: 0.8 }); there = room.peers.length; tell(); due = draw; });
+        room.onHost(() => { tell(); due = draw; });
         room.onStart(() => ctx.goto('play'));
         room.onLine((l) => { if (l === 'lost') door('offline'); });
       };
 
       if (n.room) { if (n.room.round) ctx.goto('play'); else yard(n.room); } else if (typeof data === 'string') void enter(data); else door();
     },
-    update(_ctx: Ctx, dt: number): void { attract?.update(dt); },
+    update(ctx: Ctx, dt: number): void { attract?.update(dt); if (due && !ctx.input.pointer.down) due(); },
   };
 }

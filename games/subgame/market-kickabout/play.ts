@@ -176,7 +176,7 @@ class Play {
     const { s, ctx } = this;
     s.browse = true;
     const close = (): void => { this.paused?.close(); this.paused = null; s.browse = false; };
-    const p = this.paused = new Panel(s, 560, 470, s.say('paused'), close);
+    const p = this.paused = new Panel(s, 560, 470, s.say(this.link ? 'menu' : 'paused'), close);
     p.button(0, 56, 340, 82, s.say('goOn'), 'red', 'go-on', close);
     p.button(0, -42, 340, 76, s.say('title2'), 'wood', 'leave', () => this.leave());
     p.text(0, -140, s.say(this.setup.people.length > 1 && !this.link ? 'hintDuo' : this.keys('hintKeys')), 16, DUST, 440);
