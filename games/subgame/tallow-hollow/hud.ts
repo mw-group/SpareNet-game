@@ -46,6 +46,8 @@ export class Hud {
   private how: Actor;
   private step = 1;
   private stepFor = 0;
+  /** Degrees turned in all, however small each turn was. */
+  private turned = 0;
   private from: [number, number, number, number];
   private plate: Actor;
 
@@ -189,7 +191,11 @@ export class Hud {
   private teach(dt: number, touch: boolean, talking: boolean): void {
     if (this.step > 4) { this.how.visible = false; return; }
     const { x, z, yaw, guns } = this.world.s.player, [fx, fz, turn, shots] = this.from;
-    const done = this.step === 1 ? Math.hypot(x - fx, z - fz) > 1.5 : this.step === 2 ? Math.abs(yaw - turn) > 20 : this.step === 3 ? this.world.s.shots > shots : this.stepFor > 7;
+    this.turned += Math.min(30, Math.abs(yaw - turn));
+    this.from[2] = yaw;
+    // With a gun in the hand it is time to say how it fires.
+    if (guns.length && this.step < 3) { this.step = 3; this.stepFor = 0; }
+    const done = this.step === 1 ? Math.hypot(x - fx, z - fz) > 1.5 : this.step === 2 ? this.turned > 40 : this.step === 3 ? this.world.s.shots > shots : this.stepFor > 7;
     const ready = this.step < 3 || guns.length > 0;
     if (ready && !(talking && !touch)) this.stepFor += dt;
     if (done && this.stepFor > 1.5) { this.step++; this.stepFor = 0; this.from = [x, z, yaw, this.world.s.shots]; }
