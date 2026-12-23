@@ -1,0 +1,33 @@
+{
+  "game": "bramblepost",
+  "what": "The heart of a bramble thicket and the letters that fly away from it, in an open world adventure about delivering lost letters. STYLE: refs/style-house.jpg and refs/style-courier.jpg are the accepted samples of this game. Everything you make stands beside them and must look as if the same artist made it on the same day: rounded, sculpted, hand-painted, storybook warm; light from above left and soft shade in the hollows painted in; large calm shapes first, then a few well placed details; saturated but never neon colours. TIME: other people wait for this computer. No call of Blender may take longer than 3 minutes: numpy instead of Python loops over pixels, bake at the final size with few samples, build one model per call where you can. Stems are round and living, at least six-sided, they swell, thin and twist in smooth arcs; bark in long twisting ridges, plum purple, dusty rose thorns like curved claws. USE OF THE TEXTURE: one 512 x 512 picture for the set.",
+  "size": "Heart: the player walks round it and strikes it, 1 to 40 metres. Bird and wing: seen from 2 to 30 metres, always moving.",
+  "thin": "3 cm (wing 1 cm)",
+  "gap": "1 cm",
+  "keep": "- The reference .glb files show role, size, origin and direction of every model: keep the direction and the places of everything that is named in the list EXACTLY as they are there (some do not look towards -Y; follow the reference). The rules of the game walk, climb and bump on simple boxes that follow the outside of the old shapes: flat tops stay flat and at the same height within 5 cm, walls stay where they are within 10 cm. What goes into the ground in the reference goes equally deep and is open underneath.\n- No transparency anywhere: leaves, ivy and grass are solid shapes with painted detail. One material for the whole set, named 'set', besides the lit panes where they are named.\n- The mesh of every file is named 'hard'.\n- heart: what glows inside is a mesh with the same name as in the reference, or 'hard-light', with a material 'lit_shine' using the same texture.\n- bird is only the body, wing only one wing with its hinge at the origin; the game puts two wings on the body, the second turned by 180 degrees.",
+  "models": [
+    {
+      "name": "heart",
+      "what": "A bulb as high as two men, woven of eight thick bramble stems like a closed flower bud or a lantern; through the gaps glows, warm rose, a bundle of letters nobody delivered. Beautiful and a little sad, clearly the thing to break open.",
+      "triangles": 1500,
+      "far": "one simple closed shell of at most 120 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "bird",
+      "what": "A letter that has folded itself into a small bird: folded cream paper with clear creases, a red wax seal on its breast.",
+      "triangles": 90
+    },
+    {
+      "name": "wing",
+      "what": "Its folded paper wing, two or three creases, with a bit of a stamp near the tip.",
+      "triangles": 24
+    }
+  ],
+  "refs": [
+    "bramblepost/assets/heart.glb",
+    "bramblepost/assets/bird.glb",
+    "bramblepost/assets/wing.glb",
+    "art-tool/models/style-house.jpg",
+    "art-tool/models/style-courier.jpg"
+  ]
+}
