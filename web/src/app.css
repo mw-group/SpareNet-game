@@ -114,3 +114,27 @@ input:focus-visible, textarea:focus-visible { outline: none; }
 .fade-in { animation: fade-in 200ms ease-out both; }
 @keyframes fade-in { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .page-in, .pop-in, .fade-in { animation: none; } }
+
+/*
+ * Phones cut into the screen: a notch or an island at the top, round corners, a bar at the bottom. The page is laid
+ * under them (viewport-fit=cover), so everything that is read or pressed keeps clear with these. One place for the
+ * four numbers; the classes below are the only way pages use them.
+ */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+.safe-pt { padding-top: var(--safe-top); }
+.safe-pb { padding-bottom: var(--safe-bottom); }
+.safe-pl { padding-left: var(--safe-left); }
+.safe-px { padding-left: var(--safe-left); padding-right: var(--safe-right); }
+.safe-all { padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left); }
+/* A bar of the usual height whose content starts below the cut-out. */
+.safe-bar { height: calc(4rem + var(--safe-top)); padding-top: var(--safe-top); }
+/* Toasts hang a little below the top edge. */
+.safe-top-4 { top: calc(1rem + var(--safe-top)); }
+/* The room round a dialog: none on phones, where it is a sheet from the bottom, and a margin on wider screens. */
+.safe-dialog { --room: 0px; padding: max(var(--room), var(--safe-top)) max(var(--room), var(--safe-right)) max(var(--room), var(--safe-bottom)) max(var(--room), var(--safe-left)); }
+@media (min-width: 40rem) { .safe-dialog { --room: 1.5rem; } }

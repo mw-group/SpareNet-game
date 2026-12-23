@@ -636,7 +636,7 @@ function Player({ game, onScore, onGate, favorite }: { game: Game; onScore: () =
 
   // In full screen the game stays clear of the camera cut-out and the rounded corners.
   return (
-    <div ref={box} className={full ? 'fixed inset-0 z-50 flex flex-col bg-black pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] pt-[env(safe-area-inset-top)]' : 'overflow-hidden rounded-3xl border border-line bg-black'}>
+    <div ref={box} className={full ? 'safe-all fixed inset-0 z-50 flex flex-col bg-black' : 'overflow-hidden rounded-3xl border border-line bg-black'}>
       <div data-game-stage className={cx('relative mx-auto flex w-full items-stretch justify-center overflow-hidden [container-type:size]', full ? 'min-h-0 flex-1' : portrait ? '[aspect-ratio:var(--game-shape)] max-h-[74vh] lg:[aspect-ratio:auto] lg:h-[74vh]' : 'aspect-video max-h-[74vh]')}
         style={{ '--game-shape': `${gw} / ${gh}` } as CSSProperties}>
       {/* Where the screen is wider or taller than the game, its own cover lies there, blurred and dark, in place of plain black. */}

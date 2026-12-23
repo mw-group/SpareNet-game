@@ -195,8 +195,8 @@ export function PlayerShell({ children }: { children: ReactNode }) {
   const on = (to: string) => (to === '/' ? path === '/' : path.startsWith(to));
   const search = (e: React.FormEvent) => { e.preventDefault(); navigate('/browse' + (query.trim() ? '?q=' + encodeURIComponent(query.trim()) : '')); };
   return (
-    <div className="flex min-h-full flex-col">
-      <header className="sticky top-0 z-30 border-b border-line bg-bg/85 backdrop-blur">
+    <div className="safe-px flex min-h-full flex-col">
+      <header className="safe-pt sticky top-0 z-30 border-b border-line bg-bg/85 backdrop-blur">
         <div className="flex h-16 w-full items-center gap-3 px-4 lg:px-8">
           <Brand to="/" />
           <nav className="ml-4 hidden items-center gap-1 md:flex">
@@ -217,7 +217,7 @@ export function PlayerShell({ children }: { children: ReactNode }) {
       <main className="w-full flex-1 px-4 pb-10 pt-5 lg:px-8"><PageIn>{children}</PageIn></main>
       <SiteFooter />
       {/* Phones get bottom tabs within thumb reach. */}
-      <nav className="fixed inset-x-0 bottom-0 z-30 flex border-t border-line bg-bg/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
+      <nav className="safe-px safe-pb fixed inset-x-0 bottom-0 z-30 flex border-t border-line bg-bg/95 backdrop-blur md:hidden">
         {[...tabs, { to: '/studio', label: t('layouts.create'), icon: Sparkles }].map((x) => (
           <Link key={x.to} to={x.to} className={cx('flex h-16 flex-1 flex-col items-center justify-center gap-1 text-[11px] font-medium', on(x.to) ? 'text-pri' : 'text-dim')}>
             <x.icon size={22} />{x.label}
@@ -276,7 +276,7 @@ function ConsoleShell({ id, tag, home, groups, side, children }: { id: string; t
   useEffect(() => setDrawer(false), [path]);
   const crumb = groups.flatMap((g) => g.items.map((i) => ({ g, i }))).find((x) => x.i.to === path);
   return (
-    <div className="flex min-h-full">
+    <div className="safe-px flex min-h-full">
       <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-line bg-panel lg:flex">
         <div className="flex h-16 items-center px-4"><Brand to={home} tag={tag} /></div>
         <div className="flex-1 overflow-y-auto"><SideMenu id={id} groups={groups} /></div>
@@ -285,7 +285,7 @@ function ConsoleShell({ id, tag, home, groups, side, children }: { id: string; t
       {drawer && (
         <div className="fixed inset-0 z-40 lg:hidden">
           <div className="absolute inset-0 bg-black/60" onClick={() => setDrawer(false)} />
-          <aside className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col border-r border-line bg-panel">
+          <aside className="safe-pt safe-pb safe-pl absolute inset-y-0 left-0 box-content flex w-72 max-w-[85vw] flex-col border-r border-line bg-panel">
             <div className="flex h-16 items-center justify-between pl-4 pr-2">
               <Brand to={home} tag={tag} />
               <IconButton label={t('common.close')} onClick={() => setDrawer(false)}><X size={20} /></IconButton>
@@ -296,7 +296,7 @@ function ConsoleShell({ id, tag, home, groups, side, children }: { id: string; t
         </div>
       )}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center gap-2 border-b border-line bg-bg/85 px-3 backdrop-blur lg:px-6">
+        <header className="safe-bar sticky top-0 z-30 flex items-center gap-2 border-b border-line bg-bg/85 px-3 backdrop-blur lg:px-6">
           <IconButton label={t('layouts.menu')} className="lg:hidden" onClick={() => setDrawer(true)}><Menu size={20} /></IconButton>
           <div className="min-w-0 truncate text-dim">
             {crumb && <><span className="hidden sm:inline">{crumb.g.label}<span className="mx-2 text-mute">/</span></span><span className="text-ink">{crumb.i.label}</span></>}

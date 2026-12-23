@@ -215,7 +215,7 @@ export function Modal({ title, onClose, onSubmit, children, footer, wide }: {
   }, [onClose]);
   const submit = (e: FormEvent) => { e.preventDefault(); onSubmit?.(); };
   return createPortal(
-    <div className="fade-in fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-0 backdrop-blur-[2px] sm:items-center sm:p-6"
+    <div className="fade-in safe-dialog fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-[2px] sm:items-center"
       // Close only when both press and release happen on the backdrop, so a drag out of a field does not close it.
       onPointerDown={(e) => { downOnBackdrop.current = e.target === e.currentTarget; }}
       onPointerUp={(e) => { if (downOnBackdrop.current && e.target === e.currentTarget) onClose(); }}>
@@ -296,7 +296,7 @@ export function ToastHost() {
   const items = useToasts((s) => s.items);
   const drop = useToasts((s) => s.drop);
   return createPortal(
-    <div className="pointer-events-none fixed inset-x-0 top-4 z-[60] flex flex-col items-center gap-2 px-4">
+    <div className="safe-top-4 pointer-events-none fixed inset-x-0 z-[60] flex flex-col items-center gap-2 px-4">
       {items.map((x) => (
         <button key={x.id} type="button" onClick={() => drop(x.id)}
           className={cx('pointer-events-auto max-w-md rounded-full border px-4 py-2 text-sm shadow-[0_12px_32px_rgba(0,0,0,.45)]', x.bad ? 'border-err/40 bg-err/15 text-err' : 'border-line bg-panel text-ink')}>
