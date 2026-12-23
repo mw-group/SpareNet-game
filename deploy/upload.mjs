@@ -35,6 +35,12 @@ if (!existsSync(join(source, 'index.html'))) fail(`${source} has no index.html. 
 // The local stand-in of R2 is one database file, which takes only one writer at a time.
 const PARALLEL = target.includes('--remote') ? '20' : '1';
 const ATTEMPTS = 3;
+// Cloudflare allows one account user 1,200 API calls in five minutes, every stored file is one call, and going over
+// closes the API for five minutes, also for the other projects of that user. So files go out in portions, slowly enough to stay below.
+const PORTION = 100;
+const PER_SECOND = target.includes('--remote') ? 3.5 : Infinity;
+const CLOSED_FOR = 330;
+const sleep = (seconds) => new Promise((done) => setTimeout(done, seconds * 1000));
 /** How files are packed is part of the fingerprint: raise this when it changes. */
 const PACKING = '1';
 
@@ -43,11 +49,12 @@ const wrangler = (list) => {
   if (r.error) fail(r.error.message);
   return { ok: r.status === 0, text: r.stdout ?? '', out: (r.stdout ?? '') + (r.stderr ?? '') };
 };
-function put(what, list) {
+async function put(what, list) {
   let result;
   for (let i = 0; i < ATTEMPTS; i++) {
     result = wrangler(list);
     if (result.ok) return;
+    if (/\b429\b|too many requests/i.test(result.out)) { console.log(`upload: too many requests, waiting ${CLOSED_FOR} s`); await sleep(CLOSED_FOR); }
   }
   fail(`${what}: not stored. The published version is unchanged.\n${result.out.trim().slice(-3000)}`);
 }
@@ -81,11 +88,15 @@ for (const path of files) {
 for (const { type, packed, list } of groups.values()) {
   console.log(`upload: ${list.length} × ${type}${packed ? ', compressed' : ''}`);
   const names = join(temp, 'list.json');
-  writeFileSync(names, JSON.stringify(list));
-  put(type, ['r2', 'bulk', 'put', 'game-builds', '--filename', names, '--content-type', type, '--concurrency', PARALLEL, ...(packed ? ['--content-encoding', 'gzip'] : [])]);
+  for (let i = 0; i < list.length; i += PORTION) {
+    const portion = list.slice(i, i + PORTION), began = Date.now();
+    writeFileSync(names, JSON.stringify(portion));
+    await put(type, ['r2', 'bulk', 'put', 'game-builds', '--filename', names, '--content-type', type, '--concurrency', PARALLEL, ...(packed ? ['--content-encoding', 'gzip'] : [])]);
+    await sleep(Math.max(0, portion.length / PER_SECOND - (Date.now() - began) / 1000));
+  }
 }
 
 // Last step, so visitors never see a half-uploaded version.
 writeFileSync(join(temp, 'current'), version);
-put('current', ['r2', 'object', 'put', `game-builds/${game}/current`, '--file', join(temp, 'current'), '--content-type', 'text/plain']);
+await put('current', ['r2', 'object', 'put', `game-builds/${game}/current`, '--file', join(temp, 'current'), '--content-type', 'text/plain']);
 console.log(`upload: ${game} ${version} is published`);
