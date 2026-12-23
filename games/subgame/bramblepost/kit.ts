@@ -57,7 +57,7 @@ export class Screen {
     if (keys && !this.at && open.length) this.focus(open[0]);
     const s = input.stick('move');
     if (Math.hypot(s.x, s.y) > 0.55) { this.held -= dt; if (this.held <= 0) { this.held = this.held < -0.5 ? 0.38 : 0.17; if (this.at) this.step(open, s.x, s.y); } } else this.held = -1;
-    if ((input.pressed('jump') || input.pressed('use') || (input.pressed('light') && input.device === 'pad')) && this.at) { const b = this.at; this.ctx.audio.play('tap'); this.fresh = true; b.fn(); return; }
+    if ((input.pressed('jump') || input.pressed('use') || (input.pressed('light') && input.device !== 'keys')) && this.at) { const b = this.at; this.ctx.audio.play('tap'); this.fresh = true; b.fn(); return; }
     if (input.pressed('menu') || input.pressed('dodge')) { this.fresh = true; this.backs[this.backs.length - 1]?.(); }
   }
   private step(open: Spot[], x: number, y: number): void {
