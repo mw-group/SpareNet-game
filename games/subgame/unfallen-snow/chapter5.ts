@@ -16,7 +16,7 @@ export const CHAPTER5: Chapter = {
   places: {
     // ───────── the river bank ─────────
     bank: {
-      name: ['The River Bank', '河原', '河滩'], pic: 'bg-bank', width: 2160, floor: [-165, -315], music: 'still', air: 'mist',
+      name: ['The River Bank', '河原', '河滩'], pic: 'bg-bank', width: 2160, floor: [-210, -318], music: 'still', air: 'mist',
       first: [{ id: 'wake5', do: [
         { dark: 0 }, { chapter: 5 }, { light: 1.6 },
         ['pell', 'Good morning, Miss Iori. I have taken the liberty of counting you. There is one of you.', 'おはようございます、イオリさま。勝手ながら、数えさせていただきました。おひとりでございます。', '早上好，伊织小姐。我冒昧地点了一下数，您是一位。'],
@@ -128,7 +128,7 @@ export const CHAPTER5: Chapter = {
 
     // ───────── Crescent Bay ─────────
     bay: {
-      name: ['Crescent Bay', '三日月浜', '月牙湾'], pic: 'bg-bay', width: 2160, floor: [-165, -315], music: 'town', air: 'snow',
+      name: ['Crescent Bay', '三日月浜', '月牙湾'], pic: 'bg-bay', width: 2160, floor: [-195, -315], music: 'town', air: 'snow',
       first: [{ id: 'bay5', do: [
         ['iori', 'They really do have legs.', 'ほんとに、足がはえてる。', '房子真的长着腿啊。'],
         ['pell', 'So that the river can pass underneath without knocking. Very considerate, on both sides.', '川が、戸をたたかずに下を通れるように、でございますね。おたがい、たいへん思いやりがあります。', '这样河水就能从底下过去，不用敲门了。双方都很体贴。'],
@@ -209,7 +209,7 @@ export const CHAPTER5: Chapter = {
 
     // ───────── the new bridge ─────────
     bridge: {
-      name: ['The New Bridge', '新しい橋', '新桥'], pic: 'bg-bridge', width: 2160, floor: [-170, -315], music: 'uneasy', air: 'snow',
+      name: ['The New Bridge', '新しい橋', '新桥'], pic: 'bg-bridge', width: 2160, floor: [-205, -315], music: 'uneasy', air: 'snow',
       first: [
         { id: 'evening5', when: '!flood5', do: [
           ['', 'The planks hum underfoot. The river has come up to a hand\'s breadth below them.', '足の下で、橋板がうなっている。水は、もう手のひらひとつ下まで来ていた。', '桥板在脚下嗡嗡作响。水已经涨到只差一个巴掌宽。'],
@@ -413,7 +413,7 @@ export const CHAPTER5: Chapter = {
 
     // ───────── the mountain gate ─────────
     mountgate: {
-      name: ['The Mountain Gate', '山の門', '山门'], pic: 'bg-mountgate', width: 1440, floor: [-170, -315], music: 'uneasy', air: 'threads',
+      name: ['The Mountain Gate', '山の門', '山门'], pic: 'bg-mountgate', width: 1440, floor: [-200, -315], music: 'uneasy', air: 'threads',
       first: [{ id: 'gate5', do: [
         ['', 'A gate as high as a house, half open. Snow lies on the lowest step. In front of it something is breathing with a great many voices.', '家ほども高い門が、半分ひらいている。いちばん下の段には、雪。そのまえで、何かが、たくさんの声で息をしていた。', '一道房子那么高的门，半开着，最下面一级台阶上积着雪。门前有个东西，正用许许多多的声音呼吸。'],
       ] }],
