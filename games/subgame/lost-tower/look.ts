@@ -33,10 +33,25 @@ export const SIZES: Record<string, [width: number, height: number]> = {
   'b-undo': [92, 92], 'b-book': [92, 92], 'b-fly': [92, 92], 'b-save': [92, 92], 'b-menu': [92, 92], 'bg-title': [760, 1400],
 };
 /** How much of each edge stays as it is when a picture is stretched: left, top, right, bottom. */
-export const EDGES: Record<string, [number, number, number, number]> = { btn: [44, 42, 44, 44], panel: [50, 50, 50, 50], bar: [32, 30, 32, 30] };
+export const EDGES: Record<string, [number, number, number, number]> = { btn: [44, 42, 44, 44], panel: [50, 50, 50, 50], bar: [32, 30, 32, 30], frame: [130, 130, 130, 130] };
 
 export const IMAGES: Record<string, string> = {};
 for (const name of Object.keys(SIZES)) IMAGES[name] = name + '.png';
+
+/** Pictures the title needs; everything else is fetched when it comes near. */
+const FIRST = ['bg-title', 'hero', 'note', 'panel', 'bar', 'btn-red', 'btn-blue', 'btn-gold', 'mitten', 'ic-sword', 'key-green', 'b-undo'];
+const ZONES = [
+  ['mitten', 'brolly', 'scarf', 'hat', 'boot', 'case', 'stand', 'king', 'cook', 'wall1', 'floor1'],
+  ['top', 'soldier', 'jack', 'horse', 'kite', 'blocks', 'bear', 'hobb', 'wall2', 'floor2'],
+  ['blot', 'worm', 'quill', 'lamp', 'flap', 'globe', 'index', 'odile', 'wall3', 'floor3'],
+  ['watch', 'metronome', 'fiddle', 'horn', 'cymbals', 'drum', 'clock', 'tock', 'wall4', 'floor4'],
+  ['crab', 'mask', 'chain', 'mirror', 'armour', 'queen', 'gloam-b', 'gloam', 'princess', 'linnet', 'wall5', 'floor5'],
+];
+export const END = ['king', 'princess', 'doll'];
+export const LATER = Object.keys(SIZES).filter((n) => !FIRST.includes(n));
+const everywhere = LATER.filter((n) => !END.includes(n) && !n.startsWith('end') && !ZONES.some((z) => z.includes(n)));
+/** What the floors of a zone show. */
+export const imagesOf = (zone: number): string[] => [...everywhere, ...ZONES[zone]];
 
 export const INK = '#33241c';
 export const BROWN = '#7c4a28';

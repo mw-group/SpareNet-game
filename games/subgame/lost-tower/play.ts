@@ -4,7 +4,7 @@ import type { Actor, Ctx } from '../../../engine/api/core';
 import { Board, cost, TINTS, zoneName } from './board';
 import * as FX from './effects';
 import { clamp, easeBack, easeIn, easeOut, mix, Stage } from './kit';
-import { BLUE, cellAt, cellX, cellY, CREAM, GOLD, GREEN, L } from './look';
+import { BLUE, cellAt, cellX, cellY, CREAM, GOLD, GREEN, imagesOf, L } from './look';
 import { bookPanel, flyPanel, menuPanel, savesPanel, talkPanel, traderPanel, type Desk } from './panels';
 import { CELLS, COLS, copy, type Event, Game, nextHit, type State, TOWER, type What } from './rules';
 import { hear, MUSIC } from './sounds';
@@ -80,9 +80,12 @@ class Play implements Desk {
     this.music();
     s.each((dt) => this.frame(dt));
     this.think();
+    this.ahead();
     if (!from.steps) this.tell(s.say('floor', from.floor + 1) + '  ' + s.say(zoneName(from.floor)), 4);
   }
 
+  /** Fetches the pictures of the next zone while there is time. */
+  private ahead(): void { const next = this.g.zone + 1; if (next < 5) this.ctx.time.after(4, () => void this.ctx.load(imagesOf(next))); }
   /** Every zone has a tune of its own. */
   private music(): void { const name = ['cellar', 'loft', 'books', 'clocks', 'hoard'][this.g.zone]; if (MUSIC[name]) this.ctx.audio.music(name, { volume: 0.4 }); }
 
@@ -110,7 +113,7 @@ class Play implements Desk {
 
   /** Numbers begin at a fixed place. A text keeps the width it was made with, so a changed one is made anew. */
   private write(k: string, text: string): void {
-    const y = k === 'floor' || k.startsWith('key') ? 634 : 553, size = k === 'floor' ? (this.s.lang === 'en' ? 23 : 27) : k === 'hp' ? 34 : k.startsWith('key') ? 28 : 29;
+    const y = k === 'floor' || k.startsWith('key') ? 634 : 553, size = k === 'floor' ? (this.s.lang === 'en' ? 23 : 27) : k === 'hp' ? (text.length > 4 ? 27 : 34) : k.startsWith('key') ? 28 : 29;
     this.hud[k]?.kill();
     this.hud[k] = this.s.sign(this.from[k], y, text, size, k === 'hp' ? '#ffb4a8' : CREAM, L.hud, 'left');
   }
@@ -204,10 +207,10 @@ class Play implements Desk {
   }
 
   private act(cell: number): void {
-    const { s, g, ctx } = this, w = g.here(cell), from = g.s.cell, counts = w.kind !== 'floor' && w.kind !== 'wall';
+    const { s, g, ctx } = this, w = g.here(cell), from = g.s.cell, across = this.path.length > 0 && /^(up|down)$/.test(w.kind), counts = w.kind !== 'floor' && w.kind !== 'wall' && !across;
     this.turn(cell);
     if (counts) this.remember(nameOf(w));
-    const e = g.go(cell);
+    const e = g.go(cell, across);
     const done = /^(open|break|take|stairs)$/.test(e.kind) || (e.kind === 'fight' && e.won);
     if (done) this.think(); else if (counts) this.back.pop();
     switch (e.kind) {
@@ -341,6 +344,7 @@ class Play implements Desk {
     this.busy++;
     const veil = s.box(0, 30, 700, 860, '#17110f', L.frame - 1);
     await s.run(0.16, (k) => { veil.alpha = k; });
+    await this.ctx.load(imagesOf(this.g.zone));
     this.board.show(); this.stand(); this.update(); this.music();
     const { s: h } = this.g;
     this.tell(s.say('floor', h.floor + 1) + '  ' + s.say(zoneName(h.floor)), 2.4);
@@ -348,6 +352,7 @@ class Play implements Desk {
     veil.kill();
     this.busy--;
     this.auto();
+    this.ahead();
   }
 
   private speak(who: string): void {
@@ -406,9 +411,8 @@ class Play implements Desk {
   load(n: number): void {
     const k = kept(this.ctx, n);
     if (!k) return;
-    this.back = []; this.asked = false; this.safe = null;
-    this.restore(k.s);
-    this.g.s.time = k.s.time;
+    // Its floor may need pictures that are not here yet, so the scene begins anew.
+    this.ctx.goto('play', copy(k.s));
   }
   keep(n: number): void { this.ctx.save.set('place' + n, { s: copy(this.g.s) } satisfies Kept); hear(this.ctx, 'letter', { volume: 0.7 }); this.tell(this.s.say('savedit')); }
   private auto(): void { this.ctx.save.set('place0', { s: copy(this.g.s) } satisfies Kept); }
@@ -438,8 +442,9 @@ class Play implements Desk {
   }
 }
 
-export const playScene = (ctx: Ctx, data?: unknown): void => {
+export const playScene = async (ctx: Ctx, data?: unknown): Promise<void> => {
   const from = (data as State | undefined) ?? kept(ctx, 0)?.s;
   if (!from) { ctx.goto('title'); return; }
+  await ctx.load(imagesOf(TOWER[from.floor].zone));
   new Play(ctx, from);
 };

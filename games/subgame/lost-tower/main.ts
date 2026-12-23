@@ -20,7 +20,7 @@ import { type Actor, defineGame, type ActionDef, type Ctx } from '../../../engin
 import * as FX from './effects';
 import { easeBack, Panel, Stage } from './kit';
 import { ENDINGS } from './letters';
-import { BROWN, CREAM, GOLD, H, IMAGES, INK, L, W } from './look';
+import { BROWN, CREAM, GOLD, END, H, IMAGES, INK, L, LATER, W } from './look';
 import { clock, helpPanel } from './panels';
 import { kept, playScene } from './play';
 import { begin, type Level, type State } from './rules';
@@ -55,19 +55,20 @@ function levels(s: Stage, old: boolean): void {
 }
 
 /** The end, page by page, then the numbers of the climb. */
-function overScene(ctx: Ctx, data?: unknown): void {
+async function overScene(ctx: Ctx, data?: unknown): Promise<void> {
   const s = new Stage(ctx), h = data as State | undefined;
   if (!h) { ctx.goto('title'); return; }
   const which = h.told.name ? 2 : 1, pages = ENDINGS[which];
   ctx.save.set('end' + which, true);
   if (MUSIC.home) ctx.audio.music('home', { volume: 0.42 });
   s.box(0, 0, W + 40, H + 40, '#241c2b', L.back);
+  await ctx.load(['end' + which, ...END]);
   const pic = s.pic('end' + which, 0, 262, L.back + 2);
   s.fx.emitter(FX.motes, { x: 0, y: 260, rate: 2.4, layer: L.effect });
   void s.run(1.2, (k) => { pic.alpha = k; });
   const page = (n: number): void => {
     const last = n === pages.length - 1, all: Actor[] = [s.skin('panel', 0, -290, 690, 350, L.hud)];
-    const text = s.text(0, -254, s.pick(pages[n]), s.lang === 'en' ? 25 : 27, INK, L.hud + 1, { width: 590, align: 'left' });
+    const text = s.text(-295, -262, s.pick(pages[n]), s.lang === 'en' ? 25 : 27, INK, L.hud + 1, { width: 590, align: 'left' });
     all.push(text, ...s.button(0, -526, 260, 88, s.say(last ? 'fin' : 'next'), 'red', L.hud + 2, 'ok', () => { hear(ctx, 'page', { volume: 0.6 }); for (const a of all) a.kill(); if (last) numbers(s, h, which); else page(n + 1); }));
     text.alpha = 0; void s.run(0.4, (k) => { text.alpha = k; });
   };
@@ -87,7 +88,7 @@ function numbers(s: Stage, h: State, which: 1 | 2): void {
 const key = (label: string, ...keys: string[]): ActionDef => ({ kind: 'button', label: label, keys: keys });
 export default defineGame({
   screen: { width: W, height: H, orientation: 'portrait' },
-  assets: { images: IMAGES, sounds: SOUNDS, music: MUSIC, fonts: { sign: 'sign.ttf', 'sign-zh': 'sign-zh.ttf', body: 'body.ttf' } },
+  assets: { later: LATER, images: IMAGES, sounds: SOUNDS, music: MUSIC, fonts: { sign: 'sign.ttf', 'sign-zh': 'sign-zh.ttf', body: 'body.ttf' } },
   actions: {
     // On a gamepad: A use, X take back, B close, Y monster book, RB fly, LB bookmarks; Start opens the menu.
     walk: { kind: 'stick', label: 'Walk', keys: 'both' },

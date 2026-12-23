@@ -136,14 +136,15 @@ export class Game {
   get zone(): number { return TOWER[this.s.floor].zone; }
   private remove(cell: number): void { const id = this.s.floor * CELLS + cell; this.gone.add(id); this.s.gone.push(id); }
 
-  /** Goes to the cell beside the hero, or does what has to be done there. */
-  go(cell: number): Event {
+  /** Goes to the cell beside the hero, or does what has to be done there. `across`: he walks on, so stairs are only stepped over. */
+  go(cell: number, across = false): Event {
     const { s } = this, w = this.here(cell);
     const step = (): void => { s.cell = cell; s.steps++; };
     switch (w.kind) {
       case 'wall': return { kind: 'bump' };
       case 'floor': step(); return { kind: 'step' };
       case 'up': case 'down': {
+        if (across) { step(); return { kind: 'step' }; }
         const to = s.floor + (w.kind === 'up' ? 1 : -1);
         if (!TOWER[to]) return { kind: 'shut' };
         s.steps++; this.enter(to, w.kind === 'up' ? 'down' : 'up');
@@ -222,7 +223,7 @@ export class Game {
     for (let n = 0; n < queue.length; n++) {
       const c = queue[n];
       if (c === to) break;
-      if (c !== s.cell && this.here(c).kind !== 'floor' && !takes(this.here(c))) continue;
+      if (c !== s.cell && !/^(floor|up|down)$/.test(this.here(c).kind) && !takes(this.here(c))) continue;
       for (const d of beside(c)) if (from[d] < 0 && this.here(d).kind !== 'wall') { from[d] = c; queue.push(d); }
     }
     if (from[to] < 0) return null;

@@ -45,10 +45,14 @@ export class Stage {
   private at: Spot | null = null;
   private last: { x: number; y: number } | null = null;
   private pushed = false;
+  /** Keys were used last, not a finger or the mouse: the frame shows by itself. */
+  private keyed = false;
   private seen = 0;
   /** Where the frame was under each open panel. */
   private under: ({ x: number; y: number } | null)[] = [];
   private ring: Actor;
+  /** A dark edge round the frame: on the light panels gold alone can hardly be seen. */
+  private edge: Actor;
 
   constructor(ctx: Ctx) {
     this.ctx = ctx;
@@ -57,7 +61,8 @@ export class Stage {
     const l = ctx.platform.lang.slice(0, 2);
     this.lang = l === 'ja' || l === 'zh' ? l : 'en';
     this.ring = ctx.world.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: 100, height: 100, color: GOLD, radius: 14 } });
-    this.ring.visible = false;
+    this.edge = ctx.world.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: 100, height: 100, color: '#6b2410', radius: 14 } });
+    this.ring.visible = this.edge.visible = false;
     ctx.world.spawn({ x: 0, y: 0, update: (_self, dt) => { this.tick(dt); this.walk(); } });
   }
 
@@ -118,19 +123,24 @@ export class Stage {
     while (this.seen < this.depth) { this.under[this.seen++] = this.at ?? this.last; this.at = this.last = null; }
     while (this.seen > this.depth) { const p = this.under[--this.seen] ?? null; this.at = null; this.last = this.last ?? p; }
     this.pushed = push;
+    if (push || input.pressed('use')) this.keyed = true;
     // A finger, a mouse or a number key takes over again.
-    if (input.device === 'touch' || input.pointer.pressed) { this.at = this.last = null; this.ring.visible = false; return; }
-    if (!this.depth && !this.idle()) { this.ring.visible = false; return; }
+    if (input.device === 'touch' || input.pointer.pressed) { this.keyed = false; this.at = this.last = null; this.ring.visible = this.edge.visible = false; return; }
+    if (!this.depth && !this.idle()) { this.ring.visible = this.edge.visible = false; return; }
     if (same && (input.pressed('back') || (this.depth && input.pressed('menu')))) { if (this.back()) return; }
     this.spots = this.spots.filter((v) => v.face.alive);
     const open = [...(this.depth ? [] : this.moving()), ...this.spots.filter((v) => v.deep === this.depth)];
     const was = this.at;
     let now = was ? open.filter((v) => v.key === was.key)[0] ?? null : null;
     if (was && !now) this.last = { x: was.x, y: was.y };
-    if (!open.length) { this.at = null; this.ring.visible = false; return; }
+    if (!open.length) { this.at = null; this.ring.visible = this.edge.visible = false; return; }
     let come = false;
     if (!now && this.last) { now = this.near(open, this.last); come = true; }
-    else if (!now && (fresh || this.pad)) { now = open.filter((v) => v.tag !== 'pause')[0] ?? open[0]; come = true; }
+    else if (!now && press && !this.depth) {
+      // The first press on a scene works at once, without choosing something before.
+      now = open.filter((v) => v.tag !== 'pause')[0] ?? open[0];
+      now.go();
+    } else if (!now && (fresh || this.pad || this.keyed)) { now = open.filter((v) => v.tag !== 'pause')[0] ?? open[0]; come = true; }
     else if (now && press) {
       now.go();
       const next = now.next;
@@ -148,11 +158,13 @@ export class Stage {
     }
     this.at = now;
     this.last = null;
-    this.ring.visible = !!now && now.w > 0;
+    this.ring.visible = this.edge.visible = !!now && now.w > 0;
     if (!now) return;
     if (come) { if (fresh) hear(this.ctx, 'pick', { volume: 0.35 }); now.enter?.(); }
     this.ring.x = now.x; this.ring.y = now.y; this.ring.layer = now.layer;
     this.ring.scaleX = (now.w + 16) / 100; this.ring.scaleY = (now.h + 16) / 100;
+    this.edge.x = now.x; this.edge.y = now.y; this.edge.layer = now.layer - 0.1;
+    this.edge.scaleX = (now.w + 28) / 100; this.edge.scaleY = (now.h + 28) / 100;
   }
   private near(open: Spot[], p: { x: number; y: number }): Spot {
     let best = open[0], far = 1e9;

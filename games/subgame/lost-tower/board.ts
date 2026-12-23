@@ -38,7 +38,9 @@ export class Board {
 
   constructor(s: Stage, g: Game) {
     this.s = s; this.g = g;
-    s.pic('frame', 0, 30, L.frame);
+    // The carved frame is drawn thin, so that the board keeps the whole width of the screen.
+    const thin = 2.5, frame = s.skin('frame', 0, 30, 730 * thin, 880 * thin, L.frame);
+    frame.scaleX = frame.scaleY = 1 / thin;
     s.fx.emitter(FX.motes, { x: 0, y: 30, rate: 2.2, layer: L.effect });
     s.each(() => this.breathe());
   }

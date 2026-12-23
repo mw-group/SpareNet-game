@@ -39,7 +39,7 @@ export function talkPanel(d: { s: Stage }, pages: Page[], done: () => void, choi
 function footprint(s: Stage, box: Panel, x: number, y: number, mark: 'bird' | 'coat'): void {
   const l = box.layer + 3, put = (a: Actor): void => { a.alpha = 0.72; box.add(a); };
   if (mark === 'bird') {
-    for (const [dx, dir] of [[-20, 1], [20, -1]] as const) { for (const turn of [-34, 0, 34]) { const r = (turn * Math.PI) / 180; put(s.box(x + dx + 9 * Math.sin(r), y + dir * 5 + 9 * Math.cos(r), 4, 20, BROWN, l, 2, turn)); } put(s.box(x + dx, y + dir * 5 - 7, 4, 14, BROWN, l, 2)); }
+    for (const [dx, dir] of [[-20, 1], [20, -1]] as const) { for (const turn of [-34, 0, 34]) { const r = (turn * Math.PI) / 180; put(s.box(x + dx + 9 * Math.sin(r), y + dir * 5 + 9 * Math.cos(r), 4, 20, BROWN, l, 2, -turn)); } put(s.box(x + dx, y + dir * 5 - 7, 4, 14, BROWN, l, 2)); }
   } else {
     put(s.dot(x, y, 25, RED, l)); put(s.dot(x, y, 19, '#f3dcb4', l)); put(s.dot(x, y, 16, RED, l));
     for (const [dx, dy] of [[-5, -5], [5, -5], [-5, 5], [5, 5]]) put(s.dot(x + dx, y + dy, 2.6, '#f3dcb4', l + 1));
