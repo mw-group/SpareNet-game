@@ -44,12 +44,12 @@ export function view(s: Scene, w: World): View {
   const near = (): boolean => Math.hypot(h.x, h.z - 88) < 90;
 
   return {
-    spark: 'm5-page', far: /^m5-(oldest|wall|arch|root-c|shelf$|pillar)/,
+    spark: 'm5-page', far: /^m5-(oldest|wall|arch|root-c|pillar)/,
     lit: (pane) => ({ 'm5-front': [...pane(6, 2.5, 2.06, 1.5, 2.2), ...pane(-6, 2.5, 2.06, 1.5, 2.2)] }),
     clip: (who, clip) => ('kind' in who && (who.kind === 'gull' || who.kind === 'owl') && clip === 'walk' ? 'fly' : null),
     plant(kind, r, long, bloom, roll) {
       if (!['grass', 'dry', 'wood', 'path'].includes(kind)) return null;
-      if (bloom * 0.34 > r) return ['m5-loose', 0.5 + roll * 0.35];
+      if (bloom * 0.22 > r) return ['m5-loose', 0.5 + roll * 0.35];
       if (kind !== 'path' && long * 0.68 > r) return ['m5-grass', 1.1 + roll * 0.7];
       return kind !== 'path' && r > 0.965 ? ['m5-grass', 1 + roll * 0.5] : null;
     },
