@@ -17,7 +17,8 @@ export interface Stream { marks: Mark[]; finish: number; bars: Bar[]; spots: Spo
 
 export const FALL = 1.1; // height of a fall
 const OWN = 5.8; // speed of a dry boat on still water
-const HULL = 0.55;
+export const HULL = 0.55;
+const ALL: readonly boolean[] = [true, true, true, true];
 
 export type News =
   | { what: 'bump' | 'pad' | 'bank' | 'splash' | 'glide' | 'finish'; boat: number }
@@ -53,17 +54,18 @@ export class Race {
   readonly boats: Boat[] = [];
   readonly stream: Stream;
 
-  constructor(stream: Stream) {
+  /** `even`: all start side by side, for races between people. */
+  constructor(stream: Stream, even = false) {
     this.stream = stream;
     // The player (0) starts in front and next to the middle, where the current runs.
-    for (const slot of [2, 1, 0, 3]) this.boats.push({ s: 4 - (slot % 2) * 2.2, x: (slot - 1.5) * 1.7, v: 0, vx: 0, wet: 0, safe: 0, on: 'water', wake: false, time: 0, wax: false });
+    for (const slot of [2, 1, 0, 3]) this.boats.push({ s: even ? 3 : 4 - (slot % 2) * 2.2, x: (slot - 1.5) * 1.7, v: 0, vx: 0, wet: 0, safe: 0, on: 'water', wake: false, time: 0, wax: false });
   }
 
   /** Boats in the order of the race. */
   get order(): number[] { return this.boats.map((_, i) => i).sort((a, b) => { const p = this.boats[a], q = this.boats[b]; return p.time && q.time ? p.time - q.time : p.time ? -1 : q.time ? 1 : q.s - p.s; }); }
 
-  /** `wants` holds the x each boat steers to. */
-  step(dt: number, wants: number[]): News[] {
+  /** `wants` holds the x each boat steers to. A boat that is not `own` is moved by another machine (link.ts): it only gets the state of its place here. */
+  step(dt: number, wants: number[], own: readonly boolean[] = ALL): News[] {
     const news: News[] = [], { stream: t } = this;
     this.time += dt;
     this.boats.forEach((b, i) => {
@@ -72,8 +74,9 @@ export class Race {
       const soak = b.wax ? 0.35 : 1;
       b.on = 'water';
       for (const p of t.spots) if (b.s > p.s && b.s < p.s + p.len && Math.abs(b.x - p.x) < p.hw) b.on = p.sun ? 'sun' : 'white';
-      b.wet = clamp(b.wet + dt * (b.on === 'sun' ? -0.75 : b.on === 'white' ? 0.3 * soak : -0.008), 0, 1);
       b.wake = this.boats.some((o) => o !== b && o.s > b.s + 1 && o.s < b.s + 6 && Math.abs(o.x - b.x) < 0.8);
+      if (!own[i]) return;
+      b.wet = clamp(b.wet + dt * (b.on === 'sun' ? -0.75 : b.on === 'white' ? 0.3 * soak : -0.008), 0, 1);
       const goal = OWN * (1 - 0.42 * b.wet) + flowAt(m, b.x) + (b.on === 'white' ? 2.4 : 0) + (b.wake ? 1 : 0);
       b.v += clamp(goal - b.v, -7 * dt, 5 * dt);
 
@@ -107,16 +110,16 @@ export class Race {
       }
       if (!b.time && b.s >= t.finish) { b.time = this.time; news.push({ what: 'finish', boat: i }); }
     });
-    // Boats push each other aside, both the same.
+    // Boats push each other aside, both the same. Each machine moves only its own.
     for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) {
       const a = this.boats[i], b = this.boats[j], dx = b.x - a.x, ds = b.s - a.s;
+      if (!own[i] && !own[j]) continue;
       if (Math.abs(ds) > 1.7 || Math.abs(dx) > 0.95) continue;
       const side = dx >= 0 ? 1 : -1, much = (0.95 - Math.abs(dx)) / 2;
       if (Math.abs(a.vx - b.vx) > 2.2 && a.safe <= 0 && b.safe <= 0) { news.push({ what: 'knock', boat: i, other: j }); a.safe = b.safe = 0.4; }
-      a.x -= side * much; b.x += side * much;
-      a.vx -= side * dt * 12; b.vx += side * dt * 12;
       const q = markAt(t, a.s).half - HULL;
-      a.x = clamp(a.x, -q, q); b.x = clamp(b.x, -q, q);
+      if (own[i]) { a.vx -= side * dt * 12; a.x = clamp(a.x - side * much, -q, q); }
+      if (own[j]) { b.vx += side * dt * 12; b.x = clamp(b.x + side * much, -q, q); }
     }
     return news;
   }

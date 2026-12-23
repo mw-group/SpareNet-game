@@ -1,140 +1,159 @@
-// One race: the finger steers, pilots steer the others, the water shows what the rules did.
+// One race: fingers, keys or gamepads steer, pilots steer the others, the water shows what the rules did. Alone, two at
+// one device with the screen in two halves, or with friends over the network (link.ts).
 import type { Actor, Ctx } from '../../../engine/api/core';
 import type { Fx } from '../../../engine/api/fx';
-import type { Bar } from '../../../engine/api/skin';
+import type { Room } from '../../../engine/api/net';
 import { FINISH, LIFT, RING, STAR, splash } from './effects';
+import { Hud } from './hud';
+import { Link } from './link';
+import { Lobby } from './lobby';
+import { GILT } from './skin';
 import { H, PAL, TEAM, W } from './look';
 import { Panel, dress } from './panel';
 import { Pilot, Race, type News } from './rules';
 import { STREAMS, build, rivals, starsFor } from './streams';
-import { TEXT, langOf, type Words } from './text';
+import { TEXT, langOf, pick, type Words } from './text';
 import { Water } from './water';
 import { hear } from './sounds';
 
 const STEP = 1 / 60; // longest step of the rules, seconds
-const TRACK = { x: 0, y: H / 2 - 104, w: 420 };
 
+/** `face`: the two at one device sit opposite each other. */
+export interface Setup { mode: 'solo' | 'two' | 'online'; level: number; wax?: boolean; face?: boolean }
 export interface Saved { stars: number[]; best: number[] }
 export const loadSaved = (ctx: Ctx): Saved => ctx.save.get<Saved>('streams', { stars: [], best: [] });
 export const clock = (t: number): string => { const n = Math.round(t * 10) / 10; return `${Math.floor(n / 60)}:${String(Math.floor(n % 60)).padStart(2, '0')}.${Math.floor((n * 10) % 10)}`; };
 
+/** One player at this device: which boat, and where it is told to go. */
+class Helm {
+  want: number;
+  private finger = -1;
+  private from = 0;
+  private keyed = false;
+  /** `half`: 1 only fingers on the upper half of the screen, -1 the lower half, 0 all. */
+  constructor(private ctx: Ctx, private race: Race, readonly boat: number, private half: number, private turned: boolean, private sticks: string[]) { this.want = race.boats[boat].x; }
+  drop(): void { this.finger = -1; }
+  /** A drag moves the place the boat steers to; the finger may be anywhere. */
+  steer(): void {
+    const { input } = this.ctx, me = this.race.boats[this.boat], dir = this.sticks.reduce((a, s) => a + input.stick(s).x, 0);
+    if (Math.abs(dir) > 0.2) { this.want = me.x + Math.max(-1, Math.min(1, dir)) * 3; this.keyed = true; this.finger = -1; }
+    else if (this.keyed) { this.keyed = false; this.want = me.x + me.vx * 0.2; }
+    for (const f of input.pointers) {
+      if (f.pressed && this.finger < 0 && (!this.half || f.y * this.half > 0)) { this.finger = f.id; this.from = f.x; }
+      if (f.id !== this.finger) continue;
+      this.want += ((f.x - this.from) / W) * (this.turned ? -12 : 12); this.from = f.x;
+      if (!f.down) this.finger = -1;
+    }
+    if (this.finger >= 0 && !input.pointers.some((f) => f.id === this.finger)) this.finger = -1;
+    this.want = Math.max(-5, Math.min(5, this.want));
+  }
+}
+
 export class Play {
   readonly race: Race;
   readonly pilots: Pilot[];
+  /** The boats that are steered at this device. */
+  readonly helms: Helm[];
+  readonly link: Link | null = null;
+  private level: number;
   private water: Water;
   private words: Words;
   private bar: Panel;
-  private place: Actor;
+  private huds: Hud[];
   private dots: Actor[] = [];
+  private track: { x: number; y: number; w: number };
   private fire: Fx;
-  private gauge: Bar;
-  private soaked = -1;
-  private drop: Actor;
-  private big: Actor;
-  private note: Actor;
-  private plate: Actor;
-  private noteLeft = 0;
   private menu: Panel | null = null;
-  private want: number;
-  private from: number | null = null;
-  private keyed = false;
   /** Seconds until the start. */
   private count = 3.4;
   private said = 4;
-  private shown = 0;
-  private after = 0;
+  private after: number[];
   private done = false;
-  private damp = false;
-  private hints: string[];
   private rows: { all: Actor[]; time: Actor }[] = [];
   private top = 0;
+  /** Result of a race between people: its title, and the button that waits for the last boat. */
+  private head: Actor | null = null;
+  private last: (() => void) | null = null;
 
-  constructor(private ctx: Ctx, private level: number, wax = false) {
-    const w = (this.words = TEXT[langOf(ctx)]), stream = build(level), { random } = ctx;
-    this.race = new Race(stream);
-    this.race.boats[0].wax = wax;
-    this.pilots = rivals(STREAMS[level].skill).map((n) => new Pilot(n, () => random.next()));
+  constructor(private ctx: Ctx, private setup: Setup, private room: Room | null) {
+    const w = (this.words = TEXT[langOf(ctx)]), level = (this.level = setup.level), stream = build(level), { random } = ctx, { mode } = setup, two = mode === 'two', face = two && !!setup.face;
+    this.race = new Race(stream, mode !== 'solo');
+    this.race.boats[0].wax = !!setup.wax;
+    if (room?.round) this.link = new Link(room, this.race);
+    const eyes = this.link ? [this.link.me] : two ? [0, 1] : [0];
+    const natures = rivals(STREAMS[level].skill);
+    this.pilots = this.race.boats.map((_, i) => new Pilot(natures[(i + 2) % 3], () => random.next()));
+    this.helms = eyes.map((i, k) => new Helm(ctx, this.race, i, two ? (k ? -1 : 1) : 0, face && !k, two ? [k ? 'move2' : 'move'] : ['move', 'move2']));
+    this.after = eyes.map(() => 0);
     this.fire = dress(ctx);
-    this.water = new Water(ctx, stream, Math.floor(level / 2), this.race, this.fire); this.water.sounding = true;
-    this.want = this.race.boats[0].x;
-    // A hint may hold two texts: for a finger | for keys.
-    this.hints = [...(wax ? [w.waxed] : []), ...(w.hints[level + 1] ?? [])].map((h) => h.split('|')[ctx.input.device === 'touch' ? 0 : 1] ?? h);
+    this.water = new Water(ctx, stream, Math.floor(level / 2), this.race, this.fire, eyes, face); this.water.sounding = true;
     ctx.audio.music('stream', { volume: 0.42 });
-    ctx.platform.event('level_start', { level: level + 1 });
+    ctx.platform.event('level_start', { level: level + 1, mode });
 
-    const b = (this.bar = new Panel(ctx, 38, 0)), top = H / 2 - 48;
-    b.board(-50, top, 404, 72, 'plaque');
-    b.dot(-212, top, 23, PAL.main, 1); b.text(-212, top, String(level + 1), 27, PAL.paper, 'center', undefined, { font: 'number' });
-    this.place = b.text(-108, top + 1, w.place[3], w.place[3].length > 4 ? 23 : 32, PAL.paper, 'center', undefined, { font: 'title', gradient: ['#ffffff', '#ffe2a0'] });
-    // The gauge: how wet the paper is.
-    this.gauge = b.gauge(70, top, 128, PAL.wet);
-    this.drop = b.picture(-16, top, 'ic-drop', 38);
-    b.button(W / 2 - 50, top, 78, 72, 'plaque', () => this.pause());
-    for (const d of [-9, 9]) b.plate(W / 2 - 50 + d, top, 8, 26, '#ffe9b8', 3, 5);
-    b.board(TRACK.x, TRACK.y, TRACK.w + 56, 26, 'frame');
-    [3, 2, 1, 0].forEach((i) => { this.dots[i] = b.dot(0, TRACK.y, i ? 8 : 11, TEAM[i], i ? 3 : 5); });
-    this.dots.push(b.dot(0, TRACK.y, 13, PAL.paper, 4));
-    this.big = b.title(0, 150, ' ', 120, { outline: { color: PAL.ink, width: 9 } });
-    this.plate = b.board(0, H / 2 - 156, 516, 56, 'plaque');
-    this.note = b.text(0, H / 2 - 156, ' ', 24, PAL.gold);
-    this.say(this.hints.shift() ?? '', 4.5);
-    this.show();
+    const b = (this.bar = new Panel(ctx, 38, 0)), top = two ? 0 : H / 2 - 48, right = W / 2 - 50;
+    const t = (this.track = two ? { x: -44, y: 0, w: 346 } : { x: 0, y: H / 2 - 104, w: 420 });
+    b.button(right, top, 78, two ? 62 : 72, 'plaque', () => this.pause());
+    for (const d of [-9, 9]) b.plate(right + d, top, 8, 26, '#ffe9b8', 3, 5);
+    b.board(t.x, t.y, t.w + 56, 26, 'frame');
+    [3, 2, 1, 0].forEach((i) => { this.dots[i] = b.dot(0, t.y, eyes.includes(i) ? 11 : 8, TEAM[i], eyes.includes(i) ? 5 : 3); });
+    eyes.forEach((i) => { this.dots[4 + i] = b.dot(0, t.y, 13, PAL.paper, 4); });
+    this.huds = eyes.map((i, k) => new Hud(ctx, b, w, i, two ? (k || face ? 0 : H / 2) : H / 2, face && !k, two, two ? String(k + 1) : String(level + 1)));
+    const hints = [...(setup.wax ? [w.waxed] : []), ...(w.hints[level + 1] ?? [])];
+    this.huds.forEach((h, k) => h.hints((two ? [face ? w.dragHint : k ? w.rightHint : w.leftHint, ...hints.slice(level ? 0 : 1)] : hints).map((x) => pick(ctx, x))));
+    if (this.link) {
+      const names = w.boats;
+      this.link.onNews = (what, i) => {
+        if (what === 'lost') { this.huds[0].say(w.troubles.offline, 9); ctx.time.after(2.5, () => ctx.goto('title', 'home')); }
+        else if (!this.done) this.huds[0].say(what === 'gone' ? w.left.replace('#', names[i]) : what === 'down' ? w.broken : w.back2, what === 'down' ? 30 : 3);
+        if (what === 'gone' || what === 'lost') this.last?.();
+      };
+    }
+    this.show(0);
   }
 
-  private say(text: string, seconds: number): void {
-    this.noteLeft = text ? seconds : 0;
-    this.plate.visible = !!text;
-    this.note = this.bar.swap(this.note, 0, H / 2 - 155, text || ' ', 24, PAL.gold, 470);
-    this.note.visible = !!text;
-  }
   private tap(): void { hear(this.ctx, 'tap', { volume: 0.7 }); }
+  /** Everybody at this device has arrived. */
+  private get home(): boolean { return this.helms.every((h) => this.race.boats[h.boat].time > 0); }
 
   update(dt: number): void {
-    const { input, audio } = this.ctx, p = input.pointer, { race } = this, me = race.boats[0];
+    const { input } = this.ctx, p = input.pointer, { race, link } = this;
     this.bar.update(dt);
     if (this.menu) {
       this.menu.update(dt);
       if (p.pressed) this.menu.press(p.x, p.y); else this.menu.keys();
-      if (!this.done) return;
-    } else if (!me.time) {
-      if (input.pressed('pause') || (p.pressed && this.bar.press(p.x, p.y))) { if (!this.menu) this.pause(); return; }
-      this.steer();
+      // The others do not wait: a race over the network goes on behind the menu.
+      if (!this.done && !link) return;
+    } else if (!this.home) {
+      if (input.pressed('pause') || input.pointers.some((f) => f.pressed && this.bar.press(f.x, f.y))) { if (!this.menu) this.pause(); if (!link) return; }
+      else for (const h of this.helms) h.steer();
     }
-    if (this.noteLeft > 0 && (this.noteLeft -= dt) <= 0) { const next = this.hints.shift(); this.say(next ?? '', 5); }
     if (this.count > -0.8) {
-      this.count -= dt;
-      const n = Math.ceil(this.count);
-      if (n !== this.said && n <= 3) { this.said = n; if (n >= 0) { hear(this.ctx, n > 0 ? 'ready' : 'go', { volume: 0.7 }); if (!n) race.boats.forEach((_, i) => this.water.show(RING, i, 0, { scale: 1.3 })); this.big.setText(n > 0 ? String(n) : this.words.go); } }
-      this.big.visible = this.count <= 3 && this.count > -0.8;
-      this.big.scaleX = this.big.scaleY = n > 0 ? 0.8 + (this.count - n + 1) * 0.4 : 0.75;
+      this.count = link ? -link.clock : this.count - dt;
+      const n = Math.ceil(this.count), spoken = n !== this.said && n <= 3 && this.count > -0.8;
+      if (spoken) { this.said = n; if (n >= 0) { hear(this.ctx, n > 0 ? 'ready' : 'go', { volume: 0.7 }); if (!n) race.boats.forEach((_, i) => this.water.show(RING, i, 0, { scale: 1.3 })); } }
+      for (const h of this.huds) h.count(this.count, spoken && n >= 0);
     }
-    if (this.count <= 0) {
+    const time = link ? link.before(dt) : this.count <= 0 ? Math.min(dt, 0.1) : 0;
+    if (time > 0) {
       // As many steps as the frame needs, all alike and none left over: a rest carried to the next frame shows as a jerk.
-      const time = Math.min(dt, 0.1), steps = Math.max(1, Math.ceil(time / STEP - 0.1)), step = time / steps;
+      const steps = Math.max(1, Math.ceil(time / STEP - 0.1)), step = time / steps;
       for (let k = 0; k < steps; k++) {
-        const wants = [this.want, ...this.pilots.map((q, i) => q.think(race, i + 1, step))];
-        for (const n of race.step(step, wants)) { this.hear(n); if (n.what === 'finish' && this.rows.length) this.list(); }
+        const wants = race.boats.map((_, i) => this.helms.find((h) => h.boat === i)?.want ?? (link && !link.own[i] ? 0 : this.pilots[i].think(race, i, step)));
+        for (const n of race.step(step, wants, link?.own)) { link?.hit(n); this.heard(n); }
       }
     }
-    if (me.time) this.after += dt;
-    this.water.update(dt, [false, ...this.pilots.map((q) => q.dreaming > 0)], 0, Math.min(1, this.after / 2.5) ** 2 * 0.8);
-    this.show();
-    if (me.time && !this.done && this.after > 2.4) { this.done = true; void this.result(); }
+    if (link) for (const n of link.news()) this.heard(n);
+    this.helms.forEach((h, k) => { if (race.boats[h.boat].time) this.after[k] += dt; });
+    const dreams = race.boats.map((_, i) => !this.helms.some((h) => h.boat === i) && (link && !link.own[i] ? link.dreams[i] : this.pilots[i].dreaming > 0));
+    link?.after(dt, dreams);
+    this.water.update(dt, dreams, this.after.map((a) => Math.min(1, a / 2.5) ** 2 * 0.8));
+    this.show(dt);
+    if (!this.done && this.home && Math.min(...this.after) > 2.4) { this.done = true; void (this.setup.mode === 'solo' ? this.result() : this.together()); }
   }
-
-  /** A drag moves the place the boat steers to; the finger may be anywhere. */
-  private steer(): void {
-    const { input } = this.ctx, p = input.pointer, me = this.race.boats[0], dir = (input.down('right') ? 1 : 0) - (input.down('left') ? 1 : 0);
-    if (dir) { this.want = me.x + dir * 3; this.keyed = true; this.from = null; }
-    else if (this.keyed) { this.keyed = false; this.want = me.x + me.vx * 0.2; }
-    if (p.pressed) this.from = p.x;
-    if (!p.down) this.from = null;
-    if (this.from !== null) { this.want += ((p.x - this.from) / W) * 12; this.from = p.x; }
-    this.want = Math.max(-5, Math.min(5, this.want));
-  }
+  private heard(n: News): void { this.hear(n); if (n.what === 'finish' && this.rows.length) this.list(); }
 
   private hear(n: News): void {
-    const b = this.race.boats[n.boat], me = this.race.boats[0], mine = n.boat === 0 || (n.what === 'knock' && n.other === 0), far = Math.abs(b.s - me.s);
+    const { boats } = this.race, b = boats[n.boat], own = (i: number): boolean => this.helms.some((h) => h.boat === i), mine = own(n.boat) || (n.what === 'knock' && own(n.other)), far = Math.min(...this.helms.map((h) => Math.abs(b.s - boats[h.boat].s)));
     this.water.react(n);
     if (far > 40) return;
     const loud = mine ? 0.8 : Math.max(0.05, 0.3 - far * 0.01);
@@ -143,44 +162,42 @@ export class Play {
       const duck = this.race.stream.bars.some((o) => o.kind === 'duck' && Math.abs(o.s - b.s) < 2.5);
       if (duck) hear(this.ctx, 'quack', { volume: loud });
     } else if (n.what === 'splash') { hear(this.ctx, 'splash', { volume: loud }); this.water.show(splash(1.1), n.boat, 0.1); }
-    else if (n.what === 'glide') { hear(this.ctx, 'glide', { volume: loud }); if (mine) this.water.show(LIFT, 0, 0.5, { scale: 0.7 }); }
+    else if (n.what === 'glide') { hear(this.ctx, 'glide', { volume: loud }); if (mine) this.water.show(LIFT, n.boat, 0.5, { scale: 0.7 }); }
     else if (n.what === 'pad') hear(this.ctx, 'pad', { volume: loud });
     else if (n.what === 'knock') hear(this.ctx, 'knock', { volume: loud });
-    else if (mine) { this.water.show(FINISH, 0, 1); hear(this.ctx, this.race.order[0] === 0 ? 'win' : 'end', { volume: 0.85 }); for (const a of this.bar.all) a.visible = false; this.bar.open = false; this.noteLeft = 0; }
+    else if (mine) {
+      this.water.show(FINISH, n.boat, 1);
+      hear(this.ctx, this.race.order[0] === n.boat ? 'win' : 'end', { volume: 0.85 });
+      if (this.home) { for (const a of this.bar.all) a.visible = false; this.bar.open = false; }
+    }
   }
 
-  private show(): void {
-    const { race, words: w } = this, me = race.boats[0], at = race.order.indexOf(0) + 1;
-    if (at !== this.shown) {
-      if (this.shown && !me.time && race.time > 1.5) { hear(this.ctx, at < this.shown ? 'up' : 'down', { volume: 0.4 }); if (at < this.shown) this.water.show(LIFT, 0, 0.6); this.place.scaleX = this.place.scaleY = 1.25; void this.place.tween({ scaleX: 1, scaleY: 1 }, 0.3, 'out'); }
-      this.shown = at; this.place.setText(w.place[at - 1]);
-    }
-    if (me.wet > 0.3) this.damp = true; else if (this.damp && me.wet < 0.05) { this.damp = false; hear(this.ctx, 'dry', { volume: 0.5 }); this.water.show(LIFT, 0, 0.5); }
-    // The gauge is drawn again only when it has moved by a pixel or so.
-    const wet = Math.round(me.wet * 100);
-    if (wet !== this.soaked) { this.soaked = wet; this.gauge.value = me.wet; }
-    this.drop.scaleX = this.drop.scaleY = 0.85 + me.wet * 0.35;
-    race.boats.forEach((b, i) => { this.dots[i].x = TRACK.x - TRACK.w / 2 + Math.min(1, b.s / race.stream.finish) * TRACK.w; });
-    this.dots[4].x = this.dots[0].x;
+  private show(dt: number): void {
+    const { race, track: t } = this;
+    if (!this.home) for (const h of this.huds) h.update(dt, race, this.water);
+    race.boats.forEach((b, i) => { this.dots[i].x = t.x - t.w / 2 + Math.min(1, b.s / race.stream.finish) * t.w; if (this.dots[4 + i]) this.dots[4 + i].x = this.dots[i].x; });
   }
 
   pause(): void {
-    const { ctx, words: w, level } = this, m = (this.menu = new Panel(ctx));
+    const { ctx, words: w, setup, room } = this, m = (this.menu = new Panel(ctx));
     this.tap();
     m.plate(0, 0, W * 3, H * 2, '#0c2a38b0', 0);
     m.board(0, 60, 470, 440);
-    m.title(0, 212, w.pause, 50);
-    m.button(0, 112, 350, 80, 'main', () => { this.tap(); m.close(); this.menu = null; this.from = null; }, w.resume, 30);
-    m.button(0, 20, 350, 74, 'side', () => { this.tap(); ctx.goto('play', { level }); }, w.retry);
-    m.button(0, -68, 350, 74, 'side', () => { this.tap(); ctx.goto('map'); }, w.home);
+    m.title(0, 212, room ? w.menu : w.pause, 50);
+    if (room) m.text(0, 166, w.goesOn, 21, PAL.dim, 'center', 400);
+    m.button(0, room ? 88 : 112, 350, 80, 'main', () => { this.tap(); m.close(); this.menu = null; for (const h of this.helms) h.drop(); }, w.resume, 30);
+    if (room) { m.button(0, -20, 350, 74, 'side', () => { this.tap(); room.leave(); ctx.goto('title', 'home'); }, w.leave); return; }
+    m.button(0, 20, 350, 74, 'side', () => { this.tap(); ctx.goto('play', { ...setup, wax: false }); }, w.retry);
+    m.button(0, -68, 350, 74, 'side', () => { this.tap(); if (setup.mode === 'two') ctx.goto('two'); else ctx.goto('map'); }, setup.mode === 'two' ? w.other : w.home);
   }
 
   private list(): void {
     this.race.order.forEach((i, k) => {
       const row = this.rows[i], b = this.race.boats[i];
-      for (const a of [...row.all, row.time]) a.y = this.top - k * 44;
+      for (const a of [...row.all, row.time]) a.y = this.top - k * (this.setup.mode === 'solo' ? 44 : 62);
       row.time.setText(b.time ? clock(b.time) : this.words.racing);
     });
+    this.last?.();
   }
 
   private async result(): Promise<void> {
@@ -208,14 +225,43 @@ export class Play {
     this.list();
     m.text(0, y - 58, better && before ? w.newBest : before ? `${w.record} ${clock(before)}` : '', 22, PAL.gold);
     m.text(0, y - 110, stars || next ? '' : w.again, 22, PAL.gold);
-    if (next) m.button(0, -236, 360, 80, 'main', () => { this.tap(); ctx.goto('play', { level: level + 1 }); }, w.next, 30);
+    if (next) m.button(0, -236, 360, 80, 'main', () => { this.tap(); ctx.goto('play', { mode: 'solo', level: level + 1 }); }, w.next, 30);
     else if (place > 1 && ctx.platform.ads.rewardReady) m.button(0, -236, 440, 80, 'main', async () => {
       m.open = false;
       const seen = await ctx.platform.ads.reward();
       m.open = true;
-      if (seen) ctx.goto('play', { level, wax: true });
+      if (seen) ctx.goto('play', { mode: 'solo', level, wax: true });
     }, w.wax, 24);
-    m.button(-98, -326, 184, 74, next ? 'side' : 'main', () => { this.tap(); ctx.goto('play', { level }); }, w.retry, 23);
+    m.button(-98, -326, 184, 74, next ? 'side' : 'main', () => { this.tap(); ctx.goto('play', { mode: 'solo', level }); }, w.retry, 23);
     m.button(98, -326, 184, 74, 'side', () => { this.tap(); ctx.goto('map'); }, w.home, 23);
+  }
+
+  /** The result of a race between people: no stars, only the order. */
+  private async together(): Promise<void> {
+    const { ctx, words: w, level, race, room, link, setup } = this, people = (i: number): boolean => (link ? link.person(i) : i < 2);
+    this.menu?.close(); this.menu = null;
+    if (room) Lobby.over = link!.round.seed;
+    ctx.platform.event('level_complete', { level: level + 1, mode: setup.mode });
+    await ctx.platform.ads.break();
+    const m = (this.menu = new Panel(ctx, 50, 0.35)), y = 90;
+    m.board(0, y + 50, 510, 460);
+    // Rows by place: whose boat it is stands behind the name.
+    for (let k = 0; k < 4; k++) m.text(-196, y + 120 - k * 62, String(k + 1), 26, PAL.dim, 'left');
+    this.rows = race.boats.map((_, i) => {
+      const me = this.helms.findIndex((h) => h.boat === i), note = me >= 0 ? (link ? w.you : String(me + 1) + 'P') : people(i) ? '' : w.cpu;
+      const name = m.text(-102, 0, w.boats[i], 25, me >= 0 ? PAL.gold : PAL.paper, 'left'), all = [m.picture(-138, 0, 'face' + i, 54), name];
+      if (note) { const a = m.text(0, 0, note, 18, PAL.dim); a.x = name.x + name.width / 2 + 10 + a.width / 2; all.push(a); }
+      return { all, time: m.text(158, 0, w.racing, 24) };
+    });
+    this.top = y + 120;
+    const next = m.button(0, -210, 380, 84, 'main', () => { if (link && !link.over) return; this.tap(); if (room) ctx.goto('online'); else ctx.goto('play', setup); }, room ? w.toRoom : w.retry, 30);
+    m.button(0, -306, 300, 74, 'side', () => { this.tap(); room?.leave(); ctx.goto(room ? 'title' : 'two', 'home'); }, room ? w.leave : w.other, 26);
+    let title = '';
+    this.last = () => {
+      const first = race.order.filter(people)[0], text = link ? w.place[race.order.indexOf(link.me)] : w.wins.replace('#', w.boats[first]);
+      if (text !== title) { title = text; this.head = m.swap(this.head, 0, y + 214, text, 48, PAL.paper, 420, { font: 'title', ...GILT }); }
+      for (const a of next.parts) a.alpha = link && !link.over ? 0.5 : 1;
+    };
+    this.list();
   }
 }

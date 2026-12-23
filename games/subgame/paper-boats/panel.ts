@@ -17,6 +17,7 @@ export class Panel {
   readonly buttons: Button[] = [];
   private frame: Actor | null = null;
   private at = -1;
+  private stick = { x: 0, y: 0 };
   private wait = 0;
   open = true;
   /** The button that keys begin with. */
@@ -35,9 +36,9 @@ export class Panel {
     return a;
   }
   /** New words in place of `old`, a little smaller where they would not fit into `room`. */
-  swap(old: Actor | null, x: number, y: number, text: string, size: number, color: Color, room: number): Actor {
+  swap(old: Actor | null, x: number, y: number, text: string, size: number, color: Color, room: number, more: Letters = {}): Actor {
     if (old) { this.all.splice(this.all.indexOf(old), 1); old.kill(); }
-    const a = this.text(x, y, text, size, color);
+    const a = this.text(x, y, text, size, color, 'center', undefined, more);
     a.scaleX = a.scaleY = Math.min(1, room / a.width);
     return a;
   }
@@ -55,7 +56,13 @@ export class Panel {
   /** `kind` is a plate of STYLE.panels. */
   button(x: number, y: number, w: number, h: number, kind: string, fn: () => void, label = '', size = 28): Button {
     const b: Button = { x, y, w, h, fn, on: true, parts: [this.board(x, y, w, h, kind, 2)] };
-    if (label) b.parts.push(this.text(x, y + 1, label, size, PAL.paper, 'center', undefined, { ...LABEL, outline: { color: kind === 'main' ? PAL.mainInk : PAL.ink, width: 4 } }));
+    if (label) {
+      const word = (at: number): Actor => this.text(x, y + 1, label, at, PAL.paper, 'center', undefined, { ...LABEL, outline: { color: kind === 'main' ? PAL.mainInk : PAL.ink, width: 4 } });
+      let a = word(size);
+      // Long words are written smaller: a press sets the scale back to 1, so the size must fit by itself.
+      if (label.length > 2 && a.width > w - 34) { const fit = (size * (w - 34)) / a.width; this.all.pop(); a.kill(); a = word(fit); }
+      b.parts.push(a);
+    }
     this.buttons.push(b);
     return b;
   }
@@ -72,10 +79,25 @@ export class Panel {
     for (const a of b.parts) { a.scaleX = a.scaleY = 0.94; void a.tween({ scaleX: 1, scaleY: 1 }, 0.18, 'out'); }
     b.fn();
   }
-  /** Arrow keys walk over the buttons, Enter presses one. For menus only. */
+  /** Where the frame of keys and gamepad stands, -1 while nobody uses it. */
+  get spot(): number { return this.at; }
+  /** A menu that is drawn anew keeps the frame where it was. */
+  resume(at: number): void {
+    const list = this.buttons.filter((b) => b.on);
+    if (at < 0 || !list.length) return;
+    this.at = Math.min(at, list.length - 1);
+    // A stick that is still held must not walk on by itself.
+    this.stick = this.sticks();
+    this.mark(list[this.at]);
+  }
+  private mark(b: Button): void { this.frame?.kill(); this.frame = this.board(b.x, b.y, b.w + 12, b.h + 12, 'mark', 1); }
+  private sticks(): { x: number; y: number } { const a = this.ctx.input.stick('move'), b = this.ctx.input.stick('move2'); return { x: a.x + b.x, y: a.y + b.y }; }
+  /** Arrow keys or a gamepad walk over the buttons, Enter presses one. For menus only. */
   keys(): void {
     if (!this.open || this.wait > 0) return;
-    const { input } = this.ctx, dx = (input.pressed('right') ? 1 : 0) - (input.pressed('left') ? 1 : 0), dy = (input.pressed('up') ? 1 : 0) - (input.pressed('down') ? 1 : 0), list = this.buttons.filter((b) => b.on);
+    const { input } = this.ctx, at = this.sticks(), was = this.stick, step = (v: number): number => (v > 0.5 ? 1 : v < -0.5 ? -1 : 0);
+    const dx = step(at.x) === step(was.x) ? 0 : step(at.x), dy = step(at.y) === step(was.y) ? 0 : step(at.y), list = this.buttons.filter((b) => b.on);
+    this.stick = at;
     if (!list.length) return;
     if (dx || dy) {
       const from = list[this.at];
@@ -85,11 +107,9 @@ export class Panel {
         list.forEach((b, i) => { const x = b.x - from.x, y = b.y - from.y, ahead = x * dx + y * dy, side = Math.abs(x * dy) + Math.abs(y * dx); if (ahead > 5 && ahead + side * 2 < far) { far = ahead + side * 2; best = i; } });
         if (best >= 0) this.at = best;
       }
-      const b = list[this.at];
-      this.frame?.kill();
-      this.frame = this.board(b.x, b.y, b.w + 12, b.h + 12, 'mark', 1);
+      this.mark(list[this.at]);
     }
-    if (input.pressed('ok')) this.push(list[this.at] ?? list[Math.min(this.first, list.length - 1)]);
+    if (input.pressed('ok') || input.pressed('ok2')) this.push(list[this.at] ?? list[Math.min(this.first, list.length - 1)]);
   }
   update(dt: number): void { this.wait -= dt; }
   close(): void { this.open = false; this.frame = null; for (const a of this.all) a.kill(); }

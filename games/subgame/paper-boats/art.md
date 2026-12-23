@@ -32,3 +32,10 @@ Card colours: `#2b6f86` (stream) and `#ef5b45` (ladybird red).
 标题和选关是 `garden`，比赛是 `stream`。自己的船每划一下响一次 `row`（`water.ts`），标题画面里不响。
 
 声音由 Codex 按 `../art-tool/sound/briefs/paper-boats.json` 里写的需求设计，全部由 `sound/make.py` 算出来，没有素材。改需求或要求改进：`../art-tool/sound/README.md`。播放用 `sounds.ts` 的 `hear()`，常响的音效有几个变化，自动换着放。
+
+## 几个人一起玩
+
+- 菜单里四位船员的头像 `face0`–`face3` 由 `blender/faces.py` 从船员模型拍成，换了船员要重跑：`/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P games/subgame/paper-boats/blender/faces.py`。
+- 同一台设备 2 人：`water.ts` 把画面分成上下两半，各跟一条船；面对面坐时上半边倒过来，那一半的文字（`hud.ts`）和特效也倒过来。
+- 网上 2 到 4 人：座位号就是船号，空位由电脑划。`link.ts`：每台机器只算自己的船，电脑的船和离开、断线的人的船由房主那台算；位置每秒发约 18 次，别人的船按最后的速度往前推算再慢慢对准；每秒另发一次可靠的位置，刷新网页后从那里接着划；到终点的时间用可靠消息发，每条船以第一条为准，所以各台的名次一样。
+- 几个人比赛时四条船并排出发，不算星星，也不进排行榜。一个人的八条小溪没有变。

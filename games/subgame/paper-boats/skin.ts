@@ -4,7 +4,7 @@ import type { TextDef } from '../../../engine/api/core';
 import type { Face, SkinStyle } from '../../../engine/api/skin';
 
 export const IMAGES: Record<string, string> = Object.fromEntries(
-  ['btn-main', 'btn-side', 'tile', 'panel', 'plaque', 'bar', 'star', 'ic-drop', 'map-bg', 'w-splash', 'w-foam', 'w-glint', 'w-drop'].map((n) => [n, `img/${n}.png`]),
+  ['btn-main', 'btn-side', 'tile', 'panel', 'plaque', 'bar', 'star', 'face0', 'face1', 'face2', 'face3', 'ic-drop', 'map-bg', 'w-splash', 'w-foam', 'w-glint', 'w-drop'].map((n) => [n, `img/${n}.png`]),
 );
 export const FONTS: Record<string, string | Record<string, string>> = {
   title: { ja: 'fonts/title.ttf', en: 'fonts/title.ttf', zh: 'fonts/title-zh.ttf' },

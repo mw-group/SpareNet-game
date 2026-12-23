@@ -103,7 +103,7 @@ export function fallModel(stage: Stage3D, name: string, half: number, x: number,
 export function makeModels(s: Stage3D): void {
   for (const name of BOATS) s.model('+' + name, [file(name, [0, 0, 0])]);
   s.model('shine', [rod(0.7, 0.01, [0, 0, 0], '#ffffff40', { sides: 18, bright: true })], 'clear');
-  s.model('arrow', [{ kind: 'plate', points: [[-0.24, 0.2], [0.24, 0.2], [0, -0.16]], depth: 0.1, color: TEAM[0], bright: true }]);
+  TEAM.forEach((color, i) => s.model('arrow' + i, [{ kind: 'plate', points: [[-0.24, 0.2], [0.24, 0.2], [0, -0.16]], depth: 0.1, color, bright: true }]));
   s.model('streak', [box([0.07, 0.01, 1.1], [0, 0, 0], '#e2f7ff', { bright: true })]);
   s.model('foam', [rod(0.3, 0.01, [0, 0, 0], '#ffffff66', { sides: 14, bright: true }), rod(0.2, 0.012, [0.05, 0.004, 0.04], '#ffffff55', { sides: 12, bright: true })], 'clear');
 }
