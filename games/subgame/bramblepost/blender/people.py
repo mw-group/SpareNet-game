@@ -216,10 +216,15 @@ def courier(o, c, f, P, H, R):
     c.egg(P(0.328, 0.585, 0.01), (0.012, 0.026, 0.026), "#f2c14a", "hips", 0.002)
     c.box(P(0.24, 0.73, 0.03), (0.034, 0.05, 0.09), WHITE, "hips", 0.002, 0.005, turn(0, 0, 8))
     # The cape: three bones swing it, one below the other.
-    c.box(P(0, 0.945, -0.158), (0.165, 0.125, 0.017), "#d9482b", "cape", 0.03, 0.016, turn(4))
-    c.box(P(0, 0.725, -0.178), (0.2, 0.12, 0.016), "#cf4128", "hem", 0.045, 0.015, turn(5))
-    c.box(P(0, 0.515, -0.2), (0.235, 0.115, 0.015), "#bb3820", "tip", 0.045, 0.014, turn(5))
-    c.box(P(0, 0.408, -0.21), (0.238, 0.017, 0.018), "#f2c14a", "tip", 0.012, 0.012, turn(5))
+    c.box(P(0, 0.945, -0.16), (0.175, 0.125, 0.017), "#d9482b", "cape", 0.03, 0.016, turn(4))
+    c.box(P(0, 0.71, -0.183), (0.235, 0.135, 0.016), "#cf4128", "hem", 0.045, 0.015, turn(5))
+    c.box(P(0, 0.45, -0.212), (0.305, 0.15, 0.015), "#bb3820", "tip", 0.045, 0.014, turn(6))
+    c.box(P(0, 0.312, -0.227), (0.31, 0.019, 0.019), "#f2c14a", "tip", 0.012, 0.012, turn(6))
+    # Folds run down the cloth and spread towards the seam.
+    for k, light in ((-2, 0), (-1, 1), (0, 0), (1, 1), (2, 0)):
+        col = "#ec6a45" if light else "#9c2a1a"
+        for bone, y0, y1, z0, z1, w0, w1 in (("cape", 1.02, 0.83, -0.172, -0.19, 0.05, 0.075), ("hem", 0.82, 0.59, -0.19, -0.208, 0.075, 0.105), ("tip", 0.58, 0.335, -0.21, -0.236, 0.105, 0.135)):
+            f.rod(P(w0 * k, y0, z0), P(w1 * k, y1, z1), 0.012, 0.017, col, bone, 0.002)
     f.rod(P(0, 0.93, -0.172), P(0, 0.93, -0.182), 0.052, 0.052, "#f2c14a", "cape", 0.002)
     f.rod(P(0, 0.93, -0.178), P(0, 0.93, -0.189), 0.032, 0.032, "#d9482b", "cape", 0.002)
 
@@ -285,7 +290,7 @@ def maren(o, c, f, P, H, R):
 
 
 PALE, WARM, TAN, BROWN = "#f3c6a0", "#e8b088", "#c98a5c", "#8a5638"
-CAPE = dict(cape=("chest", (0, 1.06, -0.13), (0, 0.835, -0.165)), hem=("cape", (0, 0.835, -0.165), (0, 0.62, -0.188)), tip=("hem", (0, 0.62, -0.188), (0, 0.4, -0.21)))
+CAPE = dict(cape=("chest", (0, 1.06, -0.13), (0, 0.835, -0.165)), hem=("cape", (0, 0.835, -0.165), (0, 0.585, -0.195)), tip=("hem", (0, 0.585, -0.195), (0, 0.3, -0.228)))
 KINDS = dict(
     hero=dict(wear=courier, skin=WARM, hair="#7a3f22", shirt="#e8ab38", cuff="#b9761f", legs="#3c4a5e", boots="#6b3f26", boots2="#a5673c", bones=CAPE, head=1.36, hy=1.375, hand=1.6, faces=2700, skull=1200),
     odila=dict(wear=odila, skin=PALE, hair="#d8d4cc", shirt="#33557f", cuff=WHITE, legs="#2c3a50", boots="#3a2a28", tall=1.0, wide=0.95),
@@ -390,7 +395,7 @@ def going(arm, name, pace, swing, lift, lean, arm_swing, elbow, bob, cloth, n=12
         p.update(join(arms(20, -arm_swing * a * 0.8 - 4, elbow * 0.8, "L", 10), T(handL=(38, 0, 0))))
         p.update(arms(22, arm_swing * a + 6, elbow, "R", 4))
         p.update(hips(-0.03 + bob * abs(b), 0, 0, (0, -6 * a, 2.5 * a)))
-        return join(p, cape(cloth, 4 * a, k, 5 + cloth * 0.16))
+        return join(p, cape(cloth, 9 * a, k, 8 + cloth * 0.22))
     motion(arm, name, [(pace * i / n, at(2 * pi * i / n)) for i in range(n + 1)], True)
 
 
@@ -401,16 +406,16 @@ def whole(**k):
 def courier_moves(arm):
     def stand(k):
         a = sin(k)
-        return join(body(3 + a, 0, 0, -3 - a), legs(6, 4, 12, 10, -6, -6), blade(8 + 2 * a, 8, 16, 42), other(6 + 2 * a, 6, 18), hips(-0.01 - 0.004 * a), cape(7 + 2 * a, 2.5 * a, k, 6))
+        return join(body(3 + a, 0, 0, -3 - a), legs(6, 4, 12, 10, -6, -6), blade(8 + 2 * a, 8, 16, 42), other(6 + 2 * a, 6, 18), hips(-0.01 - 0.004 * a), cape(10 + 3 * a, 5 * a, k, 11))
     loop(arm, "idle", 2.8, stand)
 
     def ready(k):
         a = sin(k)
-        return join(body(13 + a, -22), legs(-14, 34, 30, 40, -10, -8, 8), blade(38 + 2 * a, 14, 42, 34), other(34, 26, 52), hips(-0.075 - 0.008 * a, 0, 0, (0, -16, 0)), cape(10 + a, 2 * a, k, 6))
+        return join(body(13 + a, -22), legs(-14, 34, 30, 40, -10, -8, 8), blade(38 + 2 * a, 14, 42, 34), other(34, 26, 52), hips(-0.075 - 0.008 * a, 0, 0, (0, -16, 0)), cape(14 + 2 * a, 4 * a, k, 10))
     loop(arm, "ready", 1.8, ready)
-    going(arm, "walk", 0.86, 24, 32, 4, 20, 24, 0.014, 9)
-    going(arm, "run", 0.58, 46, 74, 16, 46, 74, 0.048, 40)
-    going(arm, "sprint", 0.46, 58, 96, 26, 62, 88, 0.06, 62)
+    going(arm, "walk", 0.86, 24, 32, 4, 20, 24, 0.014, 17)
+    going(arm, "run", 0.58, 46, 74, 16, 46, 74, 0.048, 27)
+    going(arm, "sprint", 0.46, 58, 96, 26, 62, 88, 0.06, 36)
 
     # ── in the air ──
     up = join(body(4, 0, 0, -10), legs(48, -14, 74, 34, 20, 30), blade(30, 34, 30, 40, 4), other(70, 30, 30, 4), cape(-6))

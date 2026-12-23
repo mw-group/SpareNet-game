@@ -107,7 +107,7 @@ def mead(f, c):
     """Long grass, a broad clump that leans outward."""
     for i in range(12):
         a, d = i * 2.4, 0.06 + 0.045 * i
-        blade(f, d * sin(a), d * cos(a), 0.46 + 0.1 * ((i * 5) % 4), 0.047, 10 + (i * 7) % 9, a + 0.4 * (i % 3), '#5f8f42', ('#c9d95f', '#b4d05c', '#dccf6c')[i % 3])
+        blade(f, d * sin(a), d * cos(a), 0.34 + 0.08 * ((i * 5) % 4), 0.047, 10 + (i * 7) % 9, a + 0.4 * (i % 3), '#4f8a42', ('#9fc956', '#8cbf52', '#b9d062')[i % 3])
 
 
 def flower(petal, heart):

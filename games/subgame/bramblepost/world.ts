@@ -196,7 +196,8 @@ export class World {
     for (const f of this.foes) if (f.alive ? Math.hypot(f.x - h.x, f.z - h.z) < 60 : f.goneFor < 3) close.push(f);
     // Those who are already striking take their turns first.
     close.sort((a, b) => first(a) - first(b));
-    for (const f of close) f.step(this.place, h, close, tokens, news, this.rnd);
+    const quiet = !this.did('looked') && this.deeds.time < 60;
+    for (const f of close) { f.asleep = quiet; f.step(this.place, h, close, tokens, news, this.rnd); }
     for (const n of news) {
       this.news.push(n);
       if (n.t !== 'strike') continue;

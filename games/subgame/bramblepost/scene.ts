@@ -12,7 +12,7 @@ import { briarOf, type World } from "./world";
 const DEG = 180 / Math.PI;
 const CELL = 50, CELLS = (2 * EDGE) / CELL, TURF = 16;
 /** Nearer than this the full scenery is shown, beyond it only what is large. */
-const NEAR = 68, FAR_SHAPE: Record<string, string> = { oak: "far-oak", pine: "far-pine", birch: "far-birch", snag: "far-snag", "house-a": "far-house-a", "house-b": "far-house-b", "house-c": "far-house-c" };
+const NEAR = 60, FAR_SHAPE: Record<string, string> = { oak: "far-oak", pine: "far-pine", birch: "far-birch", snag: "far-snag", "house-a": "far-house-a", "house-b": "far-house-b", "house-c": "far-house-c" };
 const FAR_TOO = /^(rock-c|old|house|station|mill|tower|light|hall|wall-long|wall-end|hut|bridge|pier|menhir|briar)/;
 /** Pieces that move or change are placed one by one. */
 export const soft = (now: number, to: number, rate: number, dt: number): number => now + (to - now) * (1 - Math.exp(-rate * dt));
@@ -217,7 +217,7 @@ export class Scene {
         const whole = b.has && b.cells.every((c) => !c.shown); show(b.it, whole && this.seen(b.x, b.z, 80));
         for (const c of b.cells) { const on = !whole && this.seen(c.x, c.z, 42); show(c.near, on && c.shown); show(c.far, on && !c.shown); }
       }
-    } else for (const t of this.turf.values()) show(t.it, Math.hypot(t.x - h.x, t.z - h.z) < 35 && this.seen(t.x, t.z, 12));
+    } else for (const t of this.turf.values()) show(t.it, Math.hypot(t.x - h.x, t.z - h.z) < 31 && this.seen(t.x, t.z, 12));
   }
 
   // ───────── small lights ─────────
@@ -308,7 +308,7 @@ export class Scene {
   private things(dt: number): void {
     const w = this.world, h = w.hero, t = this.now;
     for (const o of this.spots.values()) {
-      const s = o.s, it = o.it; if (!it) continue; const d = Math.hypot(s.x - h.x, s.z - h.z), on = d < (s.kind === "gate" ? 460 : s.kind === "person" ? 75 : 190) && this.seen(s.x, s.z, s.kind === "gate" ? 15 : 3);
+      const s = o.s, it = o.it; if (!it) continue; const d = Math.hypot(s.x - h.x, s.z - h.z), on = d < (s.kind === "gate" ? 460 : s.kind === "person" ? 48 : 190) && this.seen(s.x, s.z, s.kind === "gate" ? 15 : 3);
       if (s.kind === "person") {
         it.visible = on; o.extra!.visible = on && d < 40; if (!on) continue;
         const talk = this.talker === s.id, look = d < 6 || talk ? Math.atan2(h.x - s.x, h.z - s.z) * DEG : (s.ry ?? 0);

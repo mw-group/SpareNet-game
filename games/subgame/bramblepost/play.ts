@@ -73,7 +73,7 @@ export class Play {
     if (input.captured) { this.wasCaught = true; this.hinted = true; } else if (this.wasCaught && !this.open) { this.wasCaught = false; this.pause(); } else if (!this.hinted && input.device === 'keys' && this.moved > 9) { this.hinted = true; this.hud.tell(this.s.say('click'), 5); }
   }
 
-  private odd = false;
+  private odd = false; private looked = 0;
   update(dt: number): void {
     if (!this.ready) return;
     const w = this.world, h = w.hero;
@@ -102,6 +102,8 @@ export class Play {
     // The straw men teach the blade, the board teaches the kite.
     if (!w.did('try-light') && Math.hypot(h.x + 124, h.z + 116.5) < 6.5) u.teach('try-light');
     if (!w.did('try-jump') && (Math.hypot(h.x + 113, h.z + 125) < 8 || (this.moved > 90 && w.did('try-move')))) u.teach('try-jump');
+    // Brambles leave the courier in peace until the walk and the look around are learned and the hints about them are gone.
+    if (!w.did('looked')) { const l = this.ctx.input.look; this.looked += Math.abs(l.x) + Math.abs(l.y); if (this.looked > 70 && this.moved > 25 && w.deeds.time > 14) w.mark('looked'); }
     if (h.state === 'glide') u.learned('try-jump');
     if (h.state === 'climb') u.learned('try-climb'); else if (h.x > -40 && h.x < 60 && h.z > 0 && h.z < 95 && h.y < 40 && !w.deeds.horn) u.teach('try-climb');
   }

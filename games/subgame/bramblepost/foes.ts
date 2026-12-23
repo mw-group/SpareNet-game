@@ -88,6 +88,8 @@ export class Foe {
     const g = place.floor(this.x, this.z, this.y).y;
     if (this.air || this.y > g + 0.3) { this.vy -= 22 * dt; this.y += this.vy * dt; this.air = true; if (this.y <= g) { this.y = g; this.vy = 0; this.air = false; this.vx *= 0.35; this.vz *= 0.35; } } else this.y = g;
   }
-  private look(d: number, seen: boolean, news: FoeNews[]): void { if (seen && d < SORTS[this.kind].sight) { this.to('notice'); this.wait = 0.4; news.push({ t: 'notice', foe: this }); } }
+  /** Asleep they notice nobody: the first steps of a journey are quiet. */
+  asleep = false;
+  private look(d: number, seen: boolean, news: FoeNews[]): void { if (seen && !this.asleep && d < SORTS[this.kind].sight) { this.to('notice'); this.wait = 0.4; news.push({ t: 'notice', foe: this }); } }
   private rest(seconds: number, rnd: () => number): void { this.to('rest'); this.wait = seconds * (0.85 + rnd() * 0.3); }
 }
