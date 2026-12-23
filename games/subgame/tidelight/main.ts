@@ -264,7 +264,8 @@ export default defineGame({
         });
         if (record) kit.fire.emitter(PEARLS, { x: 0, y: H / 2 + 20, rate: 7, layer: 54 });
         m.button(-272, w.retry, () => ctx.goto('play'), true, 0.1);
-        m.button(-358, w.rank, () => ctx.platform.rank.show(), false, 0.16);
+        m.button(-358, w.rank, () => ctx.platform.rank.show(), false, 0.16, -88, 164);
+        m.button(-358, w.home, () => ctx.goto('title'), false, 0.16, 88, 164);
       },
       update(_ctx: Ctx, dt: number) { back?.update(dt); menu?.update(dt); },
     },

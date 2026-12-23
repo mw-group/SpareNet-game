@@ -22,7 +22,7 @@ function label(ctx: Ctx, x: number, y: number, text: string, size: number, more:
 /** A column of buttons for finger, mouse and keys, with panels, pictures and texts around it. */
 export class Menu {
   private all: Actor[] = [];
-  private items: { parts: Actor[]; y: number; fn: () => void }[] = [];
+  private items: { parts: Actor[]; x: number; y: number; width: number; fn: () => void }[] = [];
   private mark: Actor;
   private at = 0;
   private wait = 0.25;
@@ -40,9 +40,10 @@ export class Menu {
     return a;
   }
   text(x: number, y: number, text: string, size: number, more: Letters = {}, align: Align = 'center'): Actor { return this.add(label(this.ctx, x, y, text, size, more, LAYER.label, align)); }
-  button(y: number, label: string, fn: () => void, main = false, delay = 0): void {
-    const box = this.kit.sk.panel({ x: 0, y, width: this.width, height: 76, style: main ? 'main' : 'side', layer: LAYER.box });
-    const words = this.text(0, y + 1, label, 32, { ...GILT, outline: { color: main ? '#7a2216' : '#0c2740', width: 4 }, spacing: 2 });
+  /** `x` and `width` are for two that share a line. */
+  button(y: number, label: string, fn: () => void, main = false, delay = 0, x = 0, width = this.width): void {
+    const box = this.kit.sk.panel({ x, y, width, height: 76, style: main ? 'main' : 'side', layer: LAYER.box });
+    const small = width < this.width, words = this.text(x, y + 1, label, small ? 25 : 32, { ...GILT, outline: { color: main ? '#7a2216' : '#0c2740', width: 4 }, spacing: small ? 0 : 2 });
     this.all.push(box);
     const parts = [box, words];
     const go = (): void => {
@@ -54,7 +55,7 @@ export class Menu {
       this.ctx.time.after(0.09, () => { for (const a of parts) if (a.alive) void a.tween({ scaleX: 1, scaleY: 1 }, 0.1, 'out'); fn(); });
     };
     box.onTap(go);
-    this.items.push({ parts, y, fn: go });
+    this.items.push({ parts, x, y, width, fn: go });
     for (const a of parts) {
       const to = a.y;
       a.y = to - 34; a.alpha = 0;
@@ -65,7 +66,7 @@ export class Menu {
     this.wait -= dt;
     if (this.shut || !this.items.length) return;
     const input = this.ctx.input, d = (input.pressed('slide') ? 1 : 0) - (input.pressed('jump') ? 1 : 0);
-    if (d) { this.at = this.mark.visible ? (this.at + d + this.items.length) % this.items.length : 0; this.mark.visible = true; this.mark.y = this.items[this.at].y; }
+    if (d) { this.at = this.mark.visible ? (this.at + d + this.items.length) % this.items.length : 0; const to = this.items[this.at]; this.mark.visible = true; this.mark.x = to.x; this.mark.y = to.y; this.mark.scaleX = (to.width + 12) / (this.width + 12); }
     if (input.pressed('ok')) this.items[this.at].fn();
   }
   close(): void { this.shut = true; for (const a of this.all) a.kill(); }
