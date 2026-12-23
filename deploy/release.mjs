@@ -3,15 +3,20 @@
 //   node release.mjs            everything: storage, database, website, games
 //   node release.mjs --site     without the games
 //
+// Advertising is taken from web/.env.local (see web/.env.example): the website, the games and ads.txt
+// all follow it. Games are built only when their files or the engine changed since the last build, and
+// uploaded only when the result differs from what is online.
+//
 // Uses the Cloudflare login of wrangler on this computer. The website stays closed (503) until
 // its user name and password are set, which this script asks for; wrangler sends them straight
 // to Cloudflare, they are never stored here. The build service (builder/) is not part of this.
 
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { engineState } from '../tools/engine-state.mjs';
 import { seed } from '../server/seed.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -22,6 +27,24 @@ const SITE = 'https://nendory.com';
 const GAMES = [];
 await seed({ run: async (sql, id) => { if (/into games\b/.test(sql)) GAMES.push(id); return 1; } });
 const folder = (game) => ['games', 'games/subgame'].map((d) => join(root, d, game)).find((d) => existsSync(join(d, 'main.ts')));
+
+/** The newest change among a game's own files; hidden folders and Python caches do not count. */
+function changedAt(dir) {
+  let last = 0;
+  for (const e of readdirSync(dir, { withFileTypes: true })) {
+    if (e.name.startsWith('.') || e.name === '__pycache__') continue;
+    const path = join(dir, e.name);
+    last = Math.max(last, e.isDirectory() ? changedAt(path) : statSync(path).mtimeMs);
+  }
+  return last;
+}
+/** Whether dist/<game> was made from the files and the engine that are on disk now. */
+function isFresh(game, dir, engine) {
+  try {
+    const made = JSON.parse(readFileSync(join(root, 'dist', game, 'build.json'), 'utf8'));
+    return made.engine.hash === engine.hash && !made.engine.dirty && made.checked !== false && changedAt(dir) < Date.parse(made.built);
+  } catch { return false; }
+}
 
 const say = (text) => console.log(`\nrelease: ${text}`);
 function fail(message) { console.error(`\nrelease: stopped. ${message}`); process.exit(1); }
@@ -70,13 +93,22 @@ writeFileSync(seedFile, run(process.execPath, [join(here, 'seed-sql.mjs')]).text
 for (const file of [join(root, 'server', 'schema.sql'), seedFile]) wrangler(['d1', 'execute', 'game-db', '--remote', '--yes', '--file', file], { cwd: siteDir });
 rmSync(temp, { recursive: true });
 
+// Read by Vite itself, so that games and website can never disagree about the settings.
+const { loadEnv } = await import(pathToFileURL(join(root, 'web', 'node_modules', 'vite', 'dist', 'node', 'index.js')).href);
+const ad = loadEnv('production', join(root, 'web'), 'VITE_AD');
+const adsense = ad.VITE_AD_PROVIDER === 'adsense' && /^ca-pub-\d{6,20}$/.test(ad.VITE_ADSENSE_CLIENT ?? '');
+const gameConfig = adsense ? { ads: { provider: 'adsense', client: ad.VITE_ADSENSE_CLIENT, test: ad.VITE_AD_TEST === 'on', frequency: ad.VITE_AD_FREQUENCY || '120s' } } : {};
+
 say('address for playing games');
-const play = /https:\/\/sparenets-game-play\.[a-z0-9.-]+\.workers\.dev/.exec(wrangler(['deploy'], { cwd: join(here, 'play') }).out)?.[0];
+console.log(adsense ? `advertising: AdSense ${ad.VITE_ADSENSE_CLIENT}${ad.VITE_AD_TEST === 'on' ? ', test ads' : ''}` : 'advertising: none');
+const play = /https:\/\/sparenets-game-play\.[a-z0-9.-]+\.workers\.dev/.exec(wrangler(['deploy', '--var', `CONFIG:${JSON.stringify(gameConfig)}`], { cwd: join(here, 'play') }).out)?.[0];
 if (!play) fail('wrangler did not print the workers.dev address of sparenets-game-play.');
 console.log(play);
 
 say('website');
 run('npm', ['run', 'build'], { cwd: join(root, 'web'), env: { VITE_PLAY_ORIGIN: play, VITE_SITE_NAME: 'Nendory' } });
+// Names the companies allowed to sell advertising on this address. The last field is Google's own fixed id.
+if (adsense) writeFileSync(join(root, 'web', 'dist', 'ads.txt'), `google.com, ${ad.VITE_ADSENSE_CLIENT.slice(3)}, DIRECT, f08c47fec0942fa0\n`);
 wrangler(['deploy'], { cwd: siteDir });
 
 const listed = wrangler(['secret', 'list', '--format', 'json'], { cwd: siteDir }).text;
@@ -98,14 +130,16 @@ console.log(status === 401 ? 'online, and it asks for the password' : `not reach
 
 const problems = [];
 if (!process.argv.includes('--site')) {
-  for (const game of GAMES) {
-    say(`game ${game}: building, then uploading (one to three minutes)`);
+  const engine = engineState();
+  for (const [i, game] of GAMES.entries()) {
     const dir = folder(game);
+    const fresh = dir && isFresh(game, dir, engine);
+    say(`game ${i + 1} of ${GAMES.length}, ${game}: ${fresh ? 'uploading' : 'building (one to three minutes), then uploading'}`);
     if (!dir) { console.log(`no games/${game} or games/subgame/${game}`); problems.push(game); continue; }
-    const built = run(process.execPath, [join(root, 'tools', 'build.mjs'), join(dir, 'main.ts')], { cwd: root, may: true });
+    const built = fresh ? { ok: true } : run(process.execPath, [join(root, 'tools', 'build.mjs'), join(dir, 'main.ts')], { cwd: root, may: true });
     const sent = built.ok && run(process.execPath, [join(here, 'upload.mjs'), game], { may: true });
-    if (sent?.ok) { console.log('done'); continue; }
-    console.log((built.ok ? sent.out : built.out).trim().slice(-1500));
+    if (sent.ok) { console.log(sent.text.trim().split('\n').pop()); continue; }
+    console.log((sent ? sent.out : built.out).trim().slice(-1500));
     problems.push(game);
   }
 }

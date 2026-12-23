@@ -3,68 +3,87 @@
 //
 //   node upload.mjs <game> [--version <name>] [--dir <folder>]
 //
-// The folder defaults to ../dist/<game>. The version defaults to the current time.
+// The folder defaults to ../dist/<game>. The version defaults to a fingerprint of the files, so a
+// build that is online already is not sent again. Files that shrink well are stored compressed.
 // Extra options after -- go to wrangler, for example: -- --local --persist-to <dir>
 
-import { spawn } from 'node:child_process';
-import { existsSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { contentType } from './shared/mime.ts';
+import { gzipSync } from 'node:zlib';
+import { contentType, worthPacking } from './shared/mime.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
 const cut = args.indexOf('--');
 const target = cut >= 0 ? args.splice(cut).slice(1) : ['--remote'];
 const opt = (name) => { const i = args.indexOf('--' + name); return i >= 0 ? args.splice(i, 2)[1] : undefined; };
-const version = opt('version') ?? new Date().toISOString().slice(0, 19).replace(/[-:]/g, '').toLowerCase();
-const dir = opt('dir');
+const wanted = opt('version'), dir = opt('dir');
 const game = args[0];
 const valid = (id) => /^[a-z0-9][a-z0-9-]{0,63}$/.test(id ?? '');
 
 function fail(message) { console.error('upload: ' + message); process.exit(1); }
-if (!valid(game) || !valid(version)) fail('usage: node upload.mjs <game> [--version <name>] [--dir <folder>]; names use a-z, 0-9 and "-"');
+if (!valid(game) || (wanted !== undefined && !valid(wanted))) fail('usage: node upload.mjs <game> [--version <name>] [--dir <folder>]; names use a-z, 0-9 and "-"');
 const source = resolve(dir ?? join(here, '..', 'dist', game));
 if (!existsSync(join(source, 'index.html'))) fail(`${source} has no index.html. Build the game first.`);
 
 // The local stand-in of R2 is one database file, which takes only one writer at a time.
-const PARALLEL = target.includes('--remote') ? 4 : 1;
+const PARALLEL = target.includes('--remote') ? '20' : '1';
 const ATTEMPTS = 3;
+/** How files are packed is part of the fingerprint: raise this when it changes. */
+const PACKING = '1';
 
-function store(key, file, type) {
-  return new Promise((done) => {
-    const child = spawn(join(here, 'node_modules', '.bin', 'wrangler'), ['r2', 'object', 'put', `game-builds/${key}`, '--file', file, '--content-type', type, ...target], { cwd: join(here, 'play') });
-    let out = '';
-    child.stdout.on('data', (d) => { out += d; });
-    child.stderr.on('data', (d) => { out += d; });
-    child.on('error', (e) => fail(e.message));
-    child.on('close', (code) => done({ ok: code === 0, out }));
-  });
-}
-
-async function put(key, file, type) {
+const wrangler = (list) => {
+  const r = spawnSync(join(here, 'node_modules', '.bin', 'wrangler'), [...list, ...target], { cwd: join(here, 'play'), encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  if (r.error) fail(r.error.message);
+  return { ok: r.status === 0, text: r.stdout ?? '', out: (r.stdout ?? '') + (r.stderr ?? '') };
+};
+function put(what, list) {
   let result;
   for (let i = 0; i < ATTEMPTS; i++) {
-    result = await store(key, file, type);
+    result = wrangler(list);
     if (result.ok) return;
   }
-  fail(`${key} was not stored. The published version is unchanged.\n${result.out}`);
+  fail(`${what}: not stored. The published version is unchanged.\n${result.out.trim().slice(-3000)}`);
 }
 
-const files = readdirSync(source, { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => join(e.parentPath, e.name));
-const rest = [...files];
-await Promise.all(Array.from({ length: PARALLEL }, async () => {
-  for (let file = rest.shift(); file; file = rest.shift()) {
-    const path = file.slice(source.length + 1).replaceAll('\\', '/');
-    console.log(`upload: ${path}`);
-    await put(`${game}/${version}/${path}`, file, contentType(path));
+// build.json holds the time of the build, which must not make an unchanged game look new.
+const files = readdirSync(source, { recursive: true, withFileTypes: true }).filter((e) => e.isFile())
+  .map((e) => join(e.parentPath, e.name).slice(source.length + 1).replaceAll('\\', '/')).filter((path) => path !== 'build.json').sort();
+const sum = createHash('sha256').update(PACKING);
+for (const path of files) sum.update(`\n${path}\n`).update(createHash('sha256').update(readFileSync(join(source, path))).digest());
+const version = wanted ?? 'b' + sum.digest('hex').slice(0, 16);
+
+const now = wrangler(['r2', 'object', 'get', `game-builds/${game}/current`, '--pipe']);
+if (now.ok && now.text.trim() === version) { console.log(`upload: ${game} ${version} is online already`); process.exit(0); }
+
+const temp = mkdtempSync(join(tmpdir(), 'game-upload-'));
+process.on('exit', () => rmSync(temp, { recursive: true, force: true }));
+// One wrangler call sends many files, but only with the same content type and encoding.
+const groups = new Map();
+for (const path of files) {
+  const type = contentType(path), packed = worthPacking(path);
+  let file = join(source, path);
+  if (packed) {
+    file = join(temp, 'packed', path);
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, gzipSync(readFileSync(join(source, path)), { level: 9 }));
   }
-}));
+  const key = `${type}|${packed}`;
+  if (!groups.has(key)) groups.set(key, { type, packed, list: [] });
+  groups.get(key).list.push({ key: `${game}/${version}/${path}`, file });
+}
+for (const { type, packed, list } of groups.values()) {
+  console.log(`upload: ${list.length} × ${type}${packed ? ', compressed' : ''}`);
+  const names = join(temp, 'list.json');
+  writeFileSync(names, JSON.stringify(list));
+  put(type, ['r2', 'bulk', 'put', 'game-builds', '--filename', names, '--content-type', type, '--concurrency', PARALLEL, ...(packed ? ['--content-encoding', 'gzip'] : [])]);
+}
 
 // Last step, so visitors never see a half-uploaded version.
-const temp = mkdtempSync(join(tmpdir(), 'game-upload-'));
 writeFileSync(join(temp, 'current'), version);
-await put(`${game}/current`, join(temp, 'current'), 'text/plain');
-rmSync(temp, { recursive: true });
+put('current', ['r2', 'object', 'put', `game-builds/${game}/current`, '--file', join(temp, 'current'), '--content-type', 'text/plain']);
 console.log(`upload: ${game} ${version} is published`);

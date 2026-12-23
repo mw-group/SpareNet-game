@@ -5,7 +5,7 @@
 | 目录 | 名字 | 做什么 | 地址 |
 |---|---|---|---|
 | `site/` | sparenets-game-site | 网站页面（`web/dist`）和接口（`server/app.ts`），上线前要输密码 | nendory.com |
-| `play/` | sparenets-game-play | 只负责运行游戏，不带登录和付款 | 买域名之前用免费的 workers.dev 地址 |
+| `play/` | sparenets-game-play | 运行游戏，联机房间（`/net/`），给游戏的广告设置（`config.json`）；不带登录和付款 | 买域名之前用免费的 workers.dev 地址 |
 | `builder/` | sparenets-game-builder | 从队列取任务，在容器里编译游戏 | 没有对外地址 |
 
 用到的资源：R2 桶 `game-projects`（私有，工程文件）、`game-builds`（编译好的游戏），队列 `game-jobs`，D1 数据库 `game-db`。
@@ -20,12 +20,22 @@
 
 网站要编译一个版本：先存好前两项，再往队列 `game-jobs` 发 `{ "game": "...", "version": "..." }`。游戏和版本名只能用小写字母、数字和 `-`。
 
+## 联机房间
+
+规则和协议在 `server/rooms.ts`，本机开发服务器（`server/relay.ts`）和线上（`play/src/net.ts`）用的是同一份。线上每个房间是一个 Durable Object，只存在内存里，人走光就结束。重新发布 `play/` 会断开正在进行的对局。
+
+用量：现在引擎用 HTTP，每个玩家每秒最多 20 次请求。免费额度是整个账号每天 10 万次，和 sparenets.com 共用，两人连续对战约 40 分钟就用完。`/net/socket` 是省请求的 WebSocket 入口，线上已经有，引擎还没有用。对外开放之前，引擎要改用它，或者开通 Workers Paid。
+
+## 广告
+
+设置写在 `web/.env.local`（格式见 `web/.env.example`），发布时网站、游戏和 `ads.txt` 都跟着它。没有这个文件就没有广告。改了以后运行 `node release.mjs --site`，游戏不用重新编译。密码保护打开时，Google 读不到 `ads.txt`。
+
 ## 本机测试（不需要登录，不碰 Cloudflare）
 
 ```
 cd deploy && npm install
 npm run check
-npm test               # 网站和游戏运行；要先在 web/ 里 npm run build
+npm test               # 网站、游戏运行和联机；要先在 web/ 里 npm run build
 npm run test:builder   # 编译服务；要先启动 Docker
 ```
 
@@ -37,11 +47,13 @@ npm run test:builder   # 编译服务；要先启动 Docker
 cd deploy && npm install && node release.mjs
 ```
 
+游戏只在自己的文件或引擎改过时才重新编译，内容和线上相同就不再上传，所以中断后重跑会接着做。
+
 只更新网站用 `node release.mjs --site`。它会把 `database_id` 写进 `site/wrangler.jsonc`（不是密钥，要提交）。
 
 没设密码时网站一律回答 503，不会意外公开。正式开放时把 `site/wrangler.jsonc` 的 `GATE` 改成 `off` 再发布。
 
-本机编译好的游戏（`dist/<游戏>`）用 `node upload.mjs <游戏>` 上线，全部传完才切换到新版本。
+本机编译好的游戏（`dist/<游戏>`）用 `node upload.mjs <游戏>` 上线，全部传完才切换到新版本。脚本、模型、WAV 等文件先压缩好再上传，因为 Cloudflare 不会自动压缩 `.bin` 和 `.wav`。
 
 ## 发布编译服务
 
@@ -56,6 +68,11 @@ npx wrangler queues create game-jobs
 引擎（`engine/`）或 `tools/build.mjs` 改了以后，要重新发布 `builder/`，线上编译才会用新版本。
 
 ## 还没定或没做的
+
+- 第一次发布以后，`schema.sql` 给已有的表加的列不会自动出现在线上，要另外写迁移步骤。
+- 生成任务（`gen/worker.ts`）的线上运行：需要 Workers Paid，还没做。
+- 素材上传：接口还没有。头像存在 D1 里，不需要 R2。
+- 线上第一个管理员：登录一次以后，要在 D1 里把他的 `role` 改成 `admin`。
 
 - 游戏运行域名：买好以后在 `play/wrangler.jsonc` 加 `routes`，把 `workers_dev` 改成 `false`。
 - 网站还不能发起编译：接上生成功能时，在 `site/wrangler.jsonc` 加上桶 `game-projects` 和队列 `game-jobs`。

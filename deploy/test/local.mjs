@@ -2,13 +2,16 @@
 // R2, D1 and the queue. Touches nothing on Cloudflare and needs no login.
 //
 //   npm test              (build the site first: cd ../web && npm run build)
+//   npm test -- rooms     only the tests whose name contains "rooms"
 
 import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
 import { spawn, spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { relay } from '../../server/relay.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const wrangler = join(root, 'node_modules', '.bin', 'wrangler');
@@ -37,24 +40,114 @@ async function start(worker, port, vars = {}) {
 }
 
 const get = (url, headers = {}, method = 'GET') => fetch(url, { method, headers, redirect: 'manual' });
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function until(what, check) {
+  for (let i = 0; i < 100; i++) { const v = check(); if (v) return v; await sleep(50); }
+  throw new Error(`did not happen: ${what}`);
+}
+
+/** A player as engine/cocos/net.ts is one: posts up, an event stream or a WebSocket down. */
+function player(base) {
+  const post = (path, value) => fetch(base + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(value) });
+  const me = { got: [], count: 0 };
+  const enter = async (path, value) => { const r = await post(path, value); if (r.ok) Object.assign(me, await r.json()); return r.status; };
+  const q = () => `code=${me.code}&token=${me.token}`;
+  return Object.assign(me, {
+    create: (max = 2) => enter('/create', { game: 'demo', name: 'Aki', max }),
+    join: (code, more = {}) => enter('/join', { game: 'demo', code, name: 'Ben', token: null, ...more }),
+    async listen(after = me.n) {
+      const stop = new AbortController();
+      const r = await fetch(`${base}/stream?${q()}&after=${after}`, { signal: stop.signal });
+      me.hangUp = () => stop.abort();
+      if (r.ok) (async () => {
+        let text = '';
+        try { for await (const part of r.body.pipeThrough(new TextDecoderStream())) {
+          text += part;
+          for (let i = text.indexOf('\n\n'); i >= 0; i = text.indexOf('\n\n')) { const d = /^data: (.*)$/m.exec(text.slice(0, i)); text = text.slice(i + 2); if (d) me.got.push(JSON.parse(d[1])); }
+        } } catch { /* hung up */ }
+      })();
+      return r.status;
+    },
+    send: async (...m) => (await post(`/send?${q()}`, { m: m.map((x) => (x.k === 'share' ? x : { ...x, c: ++me.count })) })).status,
+    has: (k, more = () => true) => until(k, () => me.got.find((e) => e.k === k && more(e))),
+    socket: () => new WebSocket(`${base.replace('http', 'ws')}/socket?${q()}&after=${me.n}`),
+  });
+}
+
+/** The same protocol test for the development relay and for the online one. */
+async function rooms(base) {
+  const a = player(base), b = player(base);
+  assert.equal(await a.create(), 200);
+  assert.match(a.code, /^[A-Z0-9]{5}$/);
+  assert.equal(await a.listen(), 200);
+  assert.equal(await player(base).join('ZZZZZ'), 404);
+  assert.equal(await player(base).join(a.code, { game: 'other' }), 404);
+  assert.equal(await b.join(a.code.toLowerCase()), 200);
+  assert.equal(await b.listen(), 200);
+  assert.equal(await player(base).join(a.code), 409);
+  await a.has('peers', (e) => e.peers.length === 2 && e.peers.every((p) => p.here));
+  assert.equal(await a.send({ k: 'start', d: { map: 3 } }), 200);
+  const [s1, s2] = await Promise.all([a.has('start'), b.has('start')]);
+  assert.deepEqual(s1.round, s2.round);
+  assert.deepEqual(s1.round.data, { map: 3 });
+  for (let i = 0; i < 20; i++) assert.equal(await b.send({ k: 'msg', t: 'move', d: i }), 200);
+  await a.has('msg', (e) => e.d === 19);
+  assert.deepEqual(a.got.filter((e) => e.k === 'msg').map((e) => e.d), [...Array(20).keys()]);
+  b.count--;
+  await b.send({ k: 'msg', t: 'move', d: 'repeated' }); // same number as the last one: must be ignored
+  await b.send({ k: 'share', d: { x: 1 }, at: 5 });
+  assert.equal((await a.has('share')).from, b.me);
+  assert.ok(!a.got.some((e) => e.d === 'repeated'));
+  // The host's page goes away; the other player sees it, and the host gets the seat and the moves back.
+  a.hangUp();
+  await b.has('peers', (e) => e.peers.some((p) => p.id === a.me && !p.here));
+  const again = player(base);
+  assert.equal(await again.join(a.code, { token: a.token }), 200);
+  assert.equal(again.me, a.me);
+  assert.equal(again.replay.length, 20);
+  assert.equal(await again.listen(), 200);
+  await b.send({ k: 'leave' });
+  assert.equal((await again.has('gone')).why, 'left');
+  assert.equal(await b.send({ k: 'ready', on: true }), 410);
+  // A host who stays away hands the room on after eight seconds.
+  const c = player(base);
+  again.count = a.count;
+  await again.send({ k: 'finish' });
+  assert.equal(await c.join(a.code), 200);
+  await c.listen();
+  again.hangUp();
+  await sleep(8500);
+  assert.equal((await c.has('host')).host, c.me);
+  await c.send({ k: 'leave' });
+}
 let passed = 0;
-async function test(name, body) { await body(); passed++; console.log('ok  ' + name); }
+const only = process.argv[2] ?? '';
+async function test(name, body) { if (!name.includes(only)) return; await body(); passed++; console.log('ok  ' + name); }
 
 try {
   mkdirSync(join(state, 'demo', 'src'), { recursive: true });
   writeFileSync(join(state, 'demo', 'index.html'), '<!doctype html><title>game</title>');
   writeFileSync(join(state, 'demo', 'src', 'a.wasm'), 'x');
+  writeFileSync(join(state, 'demo', 'src', 'a.bin'), Buffer.alloc(100_000, 'model'));
+  writeFileSync(join(state, 'demo', 'cover.png'), 'picture');
   for (const version of ['v1', 'v2']) {
     const r = spawnSync(process.execPath, [join(root, 'upload.mjs'), 'demo', '--version', version, '--dir', join(state, 'demo'), '--', '--local', '--persist-to', state], { env, encoding: 'utf8' });
     assert.equal(r.status, 0, r.stdout + r.stderr);
   }
+  const twice = ['demo', '--dir', join(state, 'demo'), '--', '--local', '--persist-to', state];
+  const send = () => spawnSync(process.execPath, [join(root, 'upload.mjs'), ...twice], { env, encoding: 'utf8' }).stdout;
+  await test('upload: a build that is online already is not sent again', async () => {
+    assert.match(send(), /is published/);
+    assert.match(send(), /is online already/);
+    const back = spawnSync(process.execPath, [join(root, 'upload.mjs'), 'demo', '--version', 'v2', ...twice.slice(1)], { env, encoding: 'utf8' });
+    assert.equal(back.status, 0, back.stdout + back.stderr);
+  });
   run('site', 'd1', 'execute', 'game-db', '--file', '../../server/schema.sql', '--yes');
-  const [play, site, noPassword, open] = await Promise.all([
-    start('play', 18801),
-    start('site', 18802, { GATE_USER: 'me', GATE_PASS: 'pä:ss' }),
-    start('site', 18803),
-    start('site', 18804, { GATE: 'off' }),
-  ]);
+  // One after another: they share one state folder, and two that start at once can lock each other out.
+  const play = await start('play', 18801, { CONFIG: '{"ads":{"provider":"adsense","frequency":"120s"}}' });
+  const site = await start('site', 18802, { GATE_USER: 'me', GATE_PASS: 'pä:ss' });
+  const noPassword = await start('site', 18803);
+  const open = await start('site', 18804, { GATE: 'off' });
   const auth = { authorization: 'Basic ' + Buffer.from('me:pä:ss').toString('base64') };
 
   await test('play: game address leads to the published version', async () => {
@@ -74,6 +167,43 @@ try {
     assert.equal((await get(`${play}/demo/v1/`, {}, 'HEAD')).status, 200);
     assert.equal((await get(`${play}/demo/v1/src/a.wasm`)).headers.get('content-type'), 'application/wasm');
     assert.equal((await get(`${play}/demo/v1/`, { origin: 'https://evil.example' })).headers.get('access-control-allow-origin'), null);
+  });
+  await test('play: large files are sent compressed and arrive whole', async () => {
+    const r = await get(`${play}/demo/v1/src/a.bin`, { 'accept-encoding': 'gzip' });
+    assert.equal(r.headers.get('content-encoding'), 'gzip');
+    assert.ok(Number(r.headers.get('content-length')) < 5000);
+    assert.deepEqual(Buffer.from(await r.arrayBuffer()), Buffer.alloc(100_000, 'model'));
+    const picture = await get(`${play}/demo/v1/cover.png`, { 'accept-encoding': 'gzip' });
+    assert.equal(picture.headers.get('content-encoding'), null);
+    assert.equal(await picture.text(), 'picture');
+  });
+  await test('play: advertising settings are found from a game and from the top', async () => {
+    for (const path of ['/config.json', '/demo/config.json']) assert.equal((await (await get(play + path)).json()).ads.frequency, '120s');
+  });
+  await test('rooms: the development relay', async () => {
+    const handle = relay();
+    const server = createServer((req, res) => { void handle(req, res, req.url.slice('/net'.length)); });
+    await new Promise((r) => server.listen(18805, '127.0.0.1', r));
+    try { await rooms('http://127.0.0.1:18805/net'); } finally { server.closeAllConnections(); server.close(); }
+  });
+  await test('rooms: the online relay', () => rooms(`${play}/net`));
+  await test('rooms: a WebSocket player and an HTTP player in one room', async () => {
+    const a = player(`${play}/net`), b = player(`${play}/net`);
+    await a.create(); await a.listen();
+    await b.join(a.code);
+    const ws = b.socket(), got = [];
+    ws.onmessage = (m) => got.push(JSON.parse(m.data));
+    await new Promise((r, no) => { ws.onopen = r; ws.onerror = no; });
+    ws.send(JSON.stringify({ i: 7, m: [{ k: 'msg', c: 1, t: 'hi', d: 1 }] }));
+    await a.has('msg');
+    await until('ack', () => got.find((e) => e.k === 'ack' && e.i === 7 && e.now > 0));
+    await a.send({ k: 'msg', t: 'hello', d: 2 });
+    await until('msg', () => got.find((e) => e.k === 'msg' && e.d === 2));
+    ws.close();
+    await a.has('peers', (e) => e.peers.some((p) => p.id === b.me && !p.here));
+    b.token = 'wrong';
+    const refused = b.socket();
+    assert.equal((await new Promise((r) => { refused.onclose = r; })).code, 4410);
   });
   await test('play: missing games, odd addresses and writes are refused', async () => {
     assert.equal((await get(`${play}/nothing/`)).status, 404);
