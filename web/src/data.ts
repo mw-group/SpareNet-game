@@ -3,7 +3,7 @@
 
 import type { T } from './i18n';
 
-export type Category = 'action' | 'puzzle' | 'arcade' | 'platformer' | 'shooter' | 'casual' | 'strategy' | 'story';
+export type Category = 'action' | 'puzzle' | 'arcade' | 'platformer' | 'shooter' | 'sports' | 'casual' | 'strategy' | 'story';
 export type Rating = 'all' | '12' | '15' | '18';
 export const RATINGS: Rating[] = ['all', '12', '15', '18'];
 /** 'all' reads "All ages", the others "15+". */
@@ -55,7 +55,7 @@ export interface Game {
   auto?: { verdict: 'approve' | 'reject' | 'flag'; note: string | null } | null;
 }
 
-export const CATEGORIES: Category[] = ['action', 'puzzle', 'arcade', 'platformer', 'shooter', 'casual', 'strategy', 'story'];
+export const CATEGORIES: Category[] = ['action', 'puzzle', 'arcade', 'platformer', 'shooter', 'sports', 'casual', 'strategy', 'story'];
 
 export function categoryName(c: Category, t: T): string {
   switch (c) {
@@ -64,6 +64,7 @@ export function categoryName(c: Category, t: T): string {
     case 'arcade': return t('data.arcade');
     case 'platformer': return t('data.platformer');
     case 'shooter': return t('data.shooter');
+    case 'sports': return t('data.sports');
     case 'casual': return t('data.casual');
     case 'strategy': return t('data.strategy');
     case 'story': return t('data.story');

@@ -134,6 +134,7 @@ export const en = {
   'data.arcade': 'Arcade',
   'data.platformer': 'Platformer',
   'data.shooter': 'Shooter',
+  'data.sports': 'Sports',
   'data.casual': 'Casual',
   'data.strategy': 'Strategy',
   'data.story': 'Story',

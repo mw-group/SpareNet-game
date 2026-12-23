@@ -135,6 +135,7 @@ export const ja: Texts = {
   'data.arcade': 'アーケード',
   'data.platformer': 'プラットフォーマー',
   'data.shooter': 'シューティング',
+  'data.sports': 'スポーツ',
   'data.casual': 'カジュアル',
   'data.strategy': 'ストラテジー',
   'data.story': 'ストーリー',

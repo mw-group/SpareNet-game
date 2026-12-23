@@ -51,7 +51,7 @@ export const SETTINGS: Record<string, { kind: 'text' | 'number'; value: string; 
   run_limit_usd: { kind: 'number', value: '10', min: 1, max: 1000 },
   invite_credit_usd: { kind: 'number', value: '50', min: 0, max: 10000 },
 };
-const CATEGORIES = ['action', 'puzzle', 'arcade', 'platformer', 'shooter', 'casual', 'strategy', 'story'];
+const CATEGORIES = ['action', 'puzzle', 'arcade', 'platformer', 'shooter', 'sports', 'casual', 'strategy', 'story'];
 
 interface User { id: string; email: string; name: string; role: 'player' | 'creator' | 'admin'; banned_at: string | null; birth: string | null; bio: string }
 

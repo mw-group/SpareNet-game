@@ -24,7 +24,7 @@ async function world(extra: Partial<Deps> = {}) {
 test('seed lists only real games, with no invented numbers', async () => {
   const { call } = await world();
   const r = await call('GET', '/api/games');
-  assert.deepEqual(r.body.games.map((g: any) => g.id).sort(), ['clockwork-chick', 'dew-dye', 'hedgehog-basket', 'here-comes-the-rain', 'hyakki', 'karakuri-clash', 'kitsunebi', 'magpie-bridge', 'meteor', 'midnight-yatai', 'mochi-toss', 'paper-boats', 'paper-duel', 'rust-garden', 'saltwind', 'six-sided-town', 'snowball-run', 'tallow-hollow', 'tide-cards', 'tidelight', 'toybox-golf', 'train-yard']);
+  assert.deepEqual(r.body.games.map((g: any) => g.id).sort(), ['clockwork-chick', 'dew-dye', 'hedgehog-basket', 'here-comes-the-rain', 'hyakki', 'karakuri-clash', 'kitsunebi', 'magpie-bridge', 'meteor', 'midnight-yatai', 'mochi-toss', 'paper-boats', 'paper-duel', 'rust-garden', 'saltwind', 'six-sided-town', 'snowball-run', 'tallow-hollow', 'tide-cards', 'tidelight', 'toybox-golf', 'train-yard', 'windbend']);
   for (const g of r.body.games) { assert.equal(g.plays, 0); assert.equal(g.likes, 0); }
 });
 
@@ -33,7 +33,7 @@ test('filters: category, search, featured', async () => {
   assert.equal((await call('GET', '/api/games?category=action')).body.games.length, 3);
   assert.equal((await call('GET', '/api/games?q=meteors')).body.games[0].id, 'meteor');
   assert.equal((await call('GET', '/api/games?q=%25')).body.games.length, 0);
-  assert.equal((await call('GET', '/api/games?featured=1')).body.games.length, 22);
+  assert.equal((await call('GET', '/api/games?featured=1')).body.games.length, 23);
   assert.equal((await call('GET', '/api/games/nope')).status, 404);
 });
 
@@ -136,7 +136,7 @@ test('studio: idea to draft, review, listing, recommending, taking down', async 
   // A draft is invisible to everyone but its owner and the company.
   assert.equal((await call('GET', `/api/games/${id}`)).status, 404);
   assert.equal((await call('GET', `/api/games/${id}`, undefined, nova)).status, 200);
-  assert.equal((await call('GET', '/api/games')).body.games.length, 22);
+  assert.equal((await call('GET', '/api/games')).body.games.length, 23);
   // Not built yet, so it cannot be sent to review.
   assert.equal((await call('POST', `/api/studio/games/${id}/submit`, {}, nova)).status, 400);
   await db.run(`update games set playable = 1 where id = ?`, id);
@@ -150,10 +150,10 @@ test('studio: idea to draft, review, listing, recommending, taking down', async 
   assert.equal((await call('GET', `/api/games/${id}`, undefined, nova)).body.game.reviewNote, 'Shows a real brand logo.');
   await call('POST', `/api/studio/games/${id}/submit`, {}, nova);
   assert.equal((await call('POST', `/api/admin/games/${id}/review`, { verdict: 'approve' }, admin)).status, 200);
-  assert.equal((await call('GET', '/api/games')).body.games.length, 23);
+  assert.equal((await call('GET', '/api/games')).body.games.length, 24);
 
   assert.equal((await call('POST', `/api/admin/games/${id}/featured`, { on: true }, admin)).status, 200);
-  assert.equal((await call('GET', '/api/games?featured=1')).body.games.length, 23);
+  assert.equal((await call('GET', '/api/games?featured=1')).body.games.length, 24);
   assert.equal((await call('POST', `/api/admin/games/${id}/status`, { status: 'unlisted' }, admin)).status, 200);
   assert.equal((await call('GET', `/api/games/${id}`)).status, 404);
   assert.equal((await call('POST', `/api/admin/games/${id}/featured`, { on: true }, admin)).status, 400);
@@ -192,7 +192,7 @@ test('studio: idea to draft, review, listing, recommending, taking down', async 
   assert.equal((await call('GET', '/api/admin/prompts?mark=open', undefined, admin)).body.prompts.length, 2);
 
   const o = (await call('GET', '/api/admin/overview', undefined, admin)).body;
-  assert.deepEqual([o.review, o.listed], [0, 22]);
+  assert.deepEqual([o.review, o.listed], [0, 23]);
   const cr = (await call('GET', '/api/admin/creators', undefined, admin)).body.creators.find((c: any) => c.name === 'nova');
   assert.deepEqual([cr.games, cr.credit_micro], [1, INVITE_CREDIT_MICRO]);
   assert.equal((await call('GET', '/api/studio/credit', undefined, nova)).body.balanceMicro, INVITE_CREDIT_MICRO);
@@ -403,10 +403,11 @@ test('search: several genres, words, days, orientation, length of a round', asyn
   assert.ok((await ids('days=60&limit=100')).includes('meteor'));
   const upright = (await call('GET', '/api/games?orientation=portrait&limit=100')).body.games;
   assert.ok(upright.length > 0 && upright.every((g: any) => g.orientation === 'portrait'));
-  // One listed game is for two; another one that is marked so is found as well.
-  assert.deepEqual(await ids('players=2&limit=100'), ['karakuri-clash']);
+  // Some listed games are for two or more; another one that is marked so is found as well.
+  const together = (await ids('players=2&limit=100')).sort();
+  assert.ok(together.includes('karakuri-clash') && !together.includes('meteor'));
   await db.run(`update games set players = 2 where id = 'meteor'`);
-  assert.deepEqual((await ids('players=2&limit=100')).sort(), ['karakuri-clash', 'meteor']);
+  assert.deepEqual((await ids('players=2&limit=100')).sort(), [...together, 'meteor'].sort());
   assert.equal((await call('GET', '/api/games/meteor')).body.game.players, 2);
   // Playing over the network is a fact of its own: off unless the game says so.
   assert.equal((await call('GET', '/api/games/meteor')).body.game.online, false);

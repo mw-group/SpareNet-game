@@ -135,6 +135,7 @@ export const zh: Texts = {
   'data.arcade': '街机',
   'data.platformer': '平台跳跃',
   'data.shooter': '射击',
+  'data.sports': '体育',
   'data.casual': '休闲',
   'data.strategy': '策略',
   'data.story': '剧情',
