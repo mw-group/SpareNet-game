@@ -5,7 +5,7 @@ import type { Effect, Emitter, Fx, Tune } from '../../../engine/api/fx';
 import { Course, GRAVITY, JUMP, type Gift, type Obstacle } from './course';
 import { DROWN, HIT, LAMP, LAND, POP, SLIDE, SPRAY, TAKE, WIND, gift, splash } from './effects';
 import { GIFT } from './look';
-import { LANE, TILE, makeModels } from './models';
+import { LANE, MODELS, TILE, makeModels } from './models';
 import { Runner, type Pose } from './runner';
 
 /** Times of day. Each lighthouse brings the next one. */
@@ -70,8 +70,10 @@ export class Shore {
     this.stage = stage3d(ctx, { ...MOODS[mood], light: LIGHT });
     makeModels(this.stage);
     this.shelf = new Shelf(this.stage);
+    // One of each is made ready now, so that nothing has to be built while the kid is running.
+    for (const m of Object.keys(MODELS)) if (!['kid', 'tide', 'lighthouse'].includes(m)) this.shelf.put(m, this.shelf.take(m));
     this.sea = this.stage.add('sea', { y: -1.15 });
-    for (let i = 0; i < 48; i++) this.glints.push({ thing: this.stage.add(i % 3 ? 'glint' : 'gleam', { y: -1 }), x: 0, z: -99, t: 0 });
+    for (let i = 0; i < 32; i++) this.glints.push({ thing: this.stage.add(i % 3 ? 'glint' : 'gleam', { y: -1 }), x: 0, z: -99, t: 0 });
   }
 
   nextMood(seconds: number): void { this.mood = (this.mood + 1) % MOODS.length; this.stage.mood(MOODS[this.mood], seconds); }
@@ -88,7 +90,8 @@ export class Shore {
       const t = { thing: this.shelf.take(model), at, foam: [] as Thing[], extras: [[model, null as unknown as Thing]] as [string, Thing][] };
       t.extras[0][1] = t.thing;
       t.thing.z = at * TILE;
-      for (const d of [-1, 1]) { const f = this.shelf.take('foam'); f.x = d * (LANE * 1.5 + 0.7); f.z = at * TILE; f.y = -1; t.foam.push(f); t.extras.push(['foam', f]); }
+      // One strip of foam runs along two tiles.
+      if (at % 2 === 0) for (const d of [-1, 1]) { const f = this.shelf.take('foam'); f.x = d * (LANE * 1.5 + 0.7); f.z = (at + 0.5) * TILE; f.y = -1; t.foam.push(f); t.extras.push(['foam', f]); }
       if (at % 3 === 0) for (const d of [-1, 1]) {
         const p = this.shelf.take('post'); p.x = d * (LANE * 1.5 + 0.35); p.z = at * TILE; t.extras.push(['post', p]);
       }

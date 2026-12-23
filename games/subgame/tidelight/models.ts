@@ -41,7 +41,7 @@ export function makeModels(s: Stage3D): void {
   s.model('sea', sea);
   s.model('glint', [box([1.7, 0.02, 0.16], [0, 0, 0], '#c9f6f1aa', { bright: true }), box([1, 0.02, 0.12], [0.7, 0, 0.5], '#c9f6f177', { bright: true })], 'clear');
   s.model('gleam', [box([2.4, 0.02, 0.14], [0, 0, 0], '#ffe3a8b0', { bright: true }), box([1.3, 0.02, 0.1], [-0.8, 0, 0.6], '#ffe3a880', { bright: true })], 'clear');
-  s.model('foam', [box([0.55, 0.06, TILE], [0, 0, 0], '#ffffffb0', { bright: true })], 'clear');
+  s.model('foam', [box([0.55, 0.06, TILE * 2], [0, 0, 0], '#ffffffb0', { bright: true })], 'clear');
   s.model('shadow', shadow(0.55), 'clear');
   s.model('shadowBig', shadow(1.1), 'clear');
 

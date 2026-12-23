@@ -52,16 +52,16 @@ function plant(k: number, night: boolean): string {
   return night ? 'lantern' : 'cap';
 }
 
-/** Stream and banks from s = a to b, without a fall in between, as one model around the place of mark a.
- *  Lanterns keep their light at night, so they go into a second one, `name` + 'lamps'; true when there are any. */
-export function reach(stage: Stage3D, name: string, t: Stream, a: number, b: number, mood: number): boolean {
-  const half = (s: number): number => markAt(t, s).half, flow = (s: number): number => markAt(t, s).flow, r = dice(Math.round(a) * 31 + 7), o = markAt(t, a), night = mood === 3, list: Part[] = [], lamps: Part[] = [];
-  list.push(strip(t, a, b, (s) => -half(s) - 0.3, (s) => half(s) + 0.3, -0.05, '#3aa7d8', true));
-  list.push(strip(t, a, b, (s) => flow(s) - 1.75, (s) => flow(s) + 1.75, -0.03, '#58bfe8', true), strip(t, a, b, (s) => flow(s) - 0.95, (s) => flow(s) + 0.95, -0.01, '#7fd4f3', true));
-  for (const d of [-1, 1]) {
+/** Stream and banks from s = a to b, without a fall in between, around the place of mark a. Water and ground are one model,
+ *  what grows on either bank (`side` -1 or 1) is another, so that no single frame has to build much. Lanterns keep their light at night, so they go into a second one, `name` + 'lamps'; true when there are any. */
+export function reach(stage: Stage3D, name: string, t: Stream, a: number, b: number, mood: number, side: -1 | 0 | 1): boolean {
+  const half = (s: number): number => markAt(t, s).half, flow = (s: number): number => markAt(t, s).flow, r = dice(Math.round(a) * 31 + 7 + side * 13), o = markAt(t, a), night = mood === 3, list: Part[] = [], lamps: Part[] = [];
+  if (!side) list.push(strip(t, a, b, (s) => -half(s) - 0.3, (s) => half(s) + 0.3, -0.05, '#3aa7d8', true));
+  if (!side) list.push(strip(t, a, b, (s) => flow(s) - 1.75, (s) => flow(s) + 1.75, -0.03, '#58bfe8', true), strip(t, a, b, (s) => flow(s) - 0.95, (s) => flow(s) + 0.95, -0.01, '#7fd4f3', true));
+  for (const d of side ? [side] : [-1, 1]) {
     const line = (k: number) => (s: number): number => d * (half(s) + k);
     const [near, wide] = [line(0), line(0.7)], bank = (p: (s: number) => number, q: (s: number) => number, y: number, c: string, depth: number): Part => (d < 0 ? strip(t, a, b, q, p, y, c, false, depth) : strip(t, a, b, p, q, y, c, false, depth));
-    list.push(bank(near, wide, 0.02, '#cdb083', 0.5), bank(wide, line(5), 0.12, '#7cc858', 0.6), bank(line(5), line(14), 0.12, '#6bb94c', 0.6));
+    if (!side) { list.push(bank(near, wide, 0.02, '#cdb083', 0.5), bank(wide, line(5), 0.12, '#7cc858', 0.6), bank(line(5), line(14), 0.12, '#6bb94c', 0.6)); continue; }
     const grow = (s: number, k: number, name: string, scale: number): void => { const m = markAt(t, s), x = d * (m.half + k); (name === 'lantern' ? lamps : list).push(file(name, [m.x + Math.cos(m.turn) * x - o.x, 0.12, m.z - Math.sin(m.turn) * x - o.z], scale, r() * 360)); };
     for (let s = a + r() * 1.5; s < b - 0.2; s += 1.5 + r() * 1.6) grow(s, 1.4 + r() * r() * 9, plant(r(), night), 0.65 + r() * 0.6);
     // Short grass hangs over the edge and hides where the ground is cut.

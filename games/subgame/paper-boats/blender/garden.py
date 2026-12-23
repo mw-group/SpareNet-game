@@ -331,8 +331,8 @@ for i in range(4):
 ALL.update({
     'duck': (duck, 1500, 3, dict(step=0.024, noise=0.01)), 'rock': (rock, 640, 3), 'pad': (pad, 0, 2.6), 'padFlower': (lotus, 900, 1.6), 'dream': (dream, 420, 1.6, dict(shine=True, soft=True)), 'goal': (goal, 160, 15),
     'grass0': (tuft(1, 8, 2.9, ['#6cc04f', '#7fd05c', '#5aae44']), 0, 4), 'grass1': (tuft(2, 6, 1.9, ['#82d163', '#6cc04f']), 0, 3), 'turf': (tuft(3, 6, 0.85, ['#8fdb6c', '#74c655']), 0, 1.8),
-    'mushroom': (mushroom, 800, 3.2), 'flower0': (flower('#ffffff', '#e9eefc', '#ffb930'), 520, 3.4), 'flower1': (flower('#ffc2e0', '#ff86bd', '#ffe27a'), 520, 3.4), 'flower2': (flower('#cdbcff', '#9a80ec', '#ffd257'), 520, 3.4), 'flower3': (flower('#ffe27a', '#ffb62e', '#b8662a'), 520, 3.4),
-    'pebbles': (pebbles, 420, 3), 'clover': (clover, 520, 2.2), 'cap': (cap, 0, 2.4), 'lantern': (lantern, 0, 4.6),
+    'mushroom': (mushroom, 440, 3.2), 'flower0': (flower('#ffffff', '#e9eefc', '#ffb930'), 280, 3.4), 'flower1': (flower('#ffc2e0', '#ff86bd', '#ffe27a'), 280, 3.4), 'flower2': (flower('#cdbcff', '#9a80ec', '#ffd257'), 280, 3.4), 'flower3': (flower('#ffe27a', '#ffb62e', '#b8662a'), 280, 3.4),
+    'pebbles': (pebbles, 420, 3), 'clover': (clover, 300, 2.2), 'cap': (cap, 0, 2.4), 'lantern': (lantern, 0, 4.6),
 })
 if __name__ == '__main__':
     run(ALL, os.path.join(here, '..', 'assets'), view=205, high=4.2)

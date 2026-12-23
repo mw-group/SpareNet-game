@@ -32,7 +32,7 @@ export class Water {
     const cuts = [...new Set([...Array.from({ length: Math.ceil((t.marks.length - 1) / 10) }, (_, i) => i * 10), ...t.falls.map((f) => f.s), t.marks.length - 2])].sort((a, b) => a - b);
     cuts.slice(0, -1).forEach((a, i) => {
       const b = cuts[i + 1];
-      this.queue.push({ s: a, make: () => { const lamps = reach(s, 'reach' + a, t, a, b, mood); return [{ thing: this.put('reach' + a, a, 0), end: b, more: lamps ? [this.put(`reach${a}lamps`, a, 0)] : [] }]; } });
+      for (const side of [0, -1, 1] as const) this.queue.push({ s: a, make: () => { const name = `reach${a}/${side}`, lamps = reach(s, name, t, a, b, mood, side); return [{ thing: this.put(name, a, 0), end: b, more: lamps ? [this.put(name + 'lamps', a, 0)] : [] }]; } });
     });
     t.spots.forEach((p, i) => this.queue.push({ s: p.s, make: () => { spotModel(s, 'spot' + i, t, i); const list: Held[] = [{ thing: this.put('spot' + i, p.s, 0), end: p.s + p.len }]; if (p.sun) list.push({ thing: this.put(`spot${i}rays`, p.s, 0), end: p.s + p.len }); return list; } }));
     t.falls.forEach((f, i) => this.queue.push({ s: f.s - 8, make: () => { const m = markAt(t, f.s - 0.5); fallModel(s, 'fall' + i, m.half, f.x, f.hw); return [{ thing: this.put('fall' + i, f.s - 0.5, 0, 0, true), end: f.s + 3 }]; } }));
@@ -69,7 +69,8 @@ export class Water {
   update(dt: number, dreams: boolean[], eye = 0, wide = 0): void {
     this.time += dt;
     const { t, race } = this, { random } = this.ctx, me = race.boats[eye], limit = t.marks.length - 3;
-    while (this.queue.length && this.queue[0].s < me.s + FAR) this.held.push(...this.queue.shift()!.make());
+    // After the first picture only one new piece a frame, so that the game never stops for a moment.
+    for (let n = this.held.length ? 1 : 999; n > 0 && this.queue.length && this.queue[0].s < me.s + FAR; n--) this.held.push(...this.queue.shift()!.make());
     this.held = this.held.filter((h) => {
       if (h.end < me.s - 14) { h.thing.remove(); h.more?.forEach((q) => q.remove()); return false; }
       const b = h.bar;
