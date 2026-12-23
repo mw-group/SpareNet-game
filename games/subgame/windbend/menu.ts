@@ -10,7 +10,7 @@ import { Rival, type Level } from './rival';
 import { BIKES, Race, TICK } from './rules';
 import { ORDER, track, type TrackId } from './tracks';
 import { clock, langOf, LIGHT, Page, rect, write } from './ui';
-import { Figure, View } from './view';
+import { fetchLand, Figure, landHere, View } from './view';
 import { BIKES_NAMES, held, HOW, TEXT, TRACKS } from './words';
 
 let page: Page | null = null;
@@ -19,7 +19,7 @@ let back: { race: Race; view: View; rivals: Rival[]; rest: number } | null = nul
 export const title: SceneDef = {
   controls: 'none',
   enter(ctx) {
-    const l = langOf(ctx), p = (page = new Page(ctx)), id = ctx.random.pick<TrackId>(['cape', 'terraces', 'mesa', 'pass']), cast: RiderId[] = ctx.random.shuffle(CAST.map((c) => c.id)).slice(0, 4);
+    const l = langOf(ctx), p = (page = new Page(ctx)), id = ctx.random.pick((['cape', 'terraces', 'mesa', 'pass'] as TrackId[]).filter(landHere)), cast: RiderId[] = ctx.random.shuffle(CAST.map((c) => c.id)).slice(0, 4);
     ctx.audio.music('garage', { volume: 0.5 });
     // Behind the title four of them race by themselves.
     const race = new Race(track(id), cast.map((c) => CAST.find((q) => q.id === c)!.bike));
@@ -113,6 +113,7 @@ export const setup: SceneDef = {
     const build = (again?: { at: number; used: boolean }): void => {
       page?.clear();
       const p = (page = new Page(ctx)), c = choiceOf(ctx), aid = ctx.save.get<boolean>('wind.aid', true);
+      void fetchLand(ctx, c.tour ? ORDER[0] : c.track);
       const set = (more: Partial<Choice>): void => { const s = p.focus.state; ctx.save.set('wind.choice', { ...choiceOf(ctx), ...more }); build(s); };
       yard!.set(0, c.riders[0]); if (two) yard!.set(1, c.riders[1]);
       p.add(rect(ctx, -218, 0, 540, 700, '#1d5563', 60)).alpha = 0.88;

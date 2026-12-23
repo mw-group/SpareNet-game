@@ -14,7 +14,7 @@ const clamp = (v: number, a: number, b: number): number => Math.max(a, Math.min(
 
 export class Hud {
   private lang: Lang; private place: Actor; private of: Actor; private lap: Actor; private time: Actor; private best: Actor; private kmh: Actor; private unit: Actor;
-  private hint: Actor | null = null; private bar: Actor; private barBack: Actor; private words: { a: Actor; t: number; life: number }[] = []; private seen: Record<string, string> = {}; private shown = 0; private level = 0; private placeWas = 0; private bump = 0;
+  private hint: Actor | null = null; private bar: Actor; private barBack: Actor; private words: { a: Actor; t: number; life: number }[] = []; private seen: Record<string, string> = {}; private shown = 0; private level = 0; private placeWas = 0; private tick = 0; private told = 0; private bump = 0;
   /** `x` is the middle of this player's part of the screen, `w` its width. */
   constructor(private ctx: Ctx, private race: Race, private me: number, private x: number, private w: number, private keys: (() => string) | null) {
     const lang = (this.lang = langOf(ctx)), l = x - w / 2 + 18, r = x + w / 2 - 18, s = skin(ctx, METAL);
@@ -49,12 +49,15 @@ export class Hud {
     this.set(this.place, 'place', String(n)); this.place.scaleX = this.place.scaleY = 1 + this.bump * this.bump * 0.25;
     this.set(this.of, 'of', `/ ${race.riders.length}`);
     this.set(this.lap, 'lap', `${TEXT.lap[lang]} ${clamp(r.lap, 1, race.track.plan.laps)}/${race.track.plan.laps}`);
-    this.set(this.time, 'time', clock(r.time || Math.max(0, race.time)));
+    // Every new text is a picture sent to the screen: ten a second are enough for the eye, and time and speed take turns.
+    this.tick += dt * 20; const turn = Math.floor(this.tick);
+    if (r.time || (turn !== this.told && turn & 1)) this.set(this.time, 'time', clock(r.time || Math.max(0, race.time)));
     if (r.laps.length) { const each = r.laps.map((t, i) => t - (r.laps[i - 1] ?? 0)); this.set(this.best, 'best', `${TEXT.best[lang]} ${clock(Math.min(...each))}`); }
     if (this.hint && this.keys) this.set(this.hint, 'hint', this.keys());
     if (this.hint && race.time > 3) { this.hint.alpha = Math.max(0, 1 - (race.time - 3) * 2.5); if (race.time > 3.6) { this.hint.kill(); this.hint = null; } }
     this.shown += (r.v * 3.6 - this.shown) * (1 - Math.exp(-12 * dt));
-    this.set(this.kmh, 'kmh', String(Math.round(this.shown)));
+    if (turn !== this.told && !(turn & 1)) this.set(this.kmh, 'kmh', String(Math.round(this.shown)));
+    this.told = turn;
     // The bar: what a slide has built up; else the pull of the calm air behind another bike.
     const want = r.slide ? r.charge : r.burst > 0 ? clamp(r.burst / 1.4, 0, 1) : r.draft;
     this.level += (want - this.level) * (1 - Math.exp(-14 * dt));

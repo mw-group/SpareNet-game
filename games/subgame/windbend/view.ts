@@ -20,7 +20,16 @@ const KINDS = ['arrow-l', 'arrow-r', 'bamboo', 'boat', 'bollard', 'boulder', 'bo
 const IDS: TrackId[] = ['cape', 'cedar', 'mesa', 'harbour', 'pass', 'terraces'];
 export const LAND_FILES = Object.fromEntries([...IDS.map((t) => [`land-${t}`, `land-${t}.glb`]), ...KINDS.map((k) => [k, `${k}.glb`])]);
 export const SET_FILES = Object.fromEntries(IDS.map((t) => [`set-${t}`, `set-${t}.json`]));
+/** What belongs to one road only is fetched when that road is chosen; the cape comes with the title. */
+const HERE = new Set<TrackId>(['cape']);
+export const LATER = IDS.filter((t) => !HERE.has(t)).flatMap((t) => [`land-${t}`, `set-${t}`]);
+export const landHere = (id: TrackId): boolean => HERE.has(id);
+export async function fetchLand(ctx: Ctx, id: TrackId): Promise<void> { if (!HERE.has(id)) { await ctx.load([`land-${id}`, `set-${id}`]); HERE.add(id); } }
 type Spot = { x: number; y: number; z: number };
+/** Low things that nobody makes out from far away. */
+const SMALL = /^(bush2?|rock|fern|logs|moss|boulder2|dry|bollard|drums|cactus)$/, SMALL_FAR = 105;
+/** From this far on the wheels of a rider are plain discs. */
+const PLAIN = 32;
 interface SetOf { kinds: string[]; parts: [number, number, number, number, number, number][][] }
 
 /** Where a rider is drawn; the race goes in whole steps, the picture between them. */
@@ -35,13 +44,13 @@ function between(a: Pose, b: Pose, t: number, length: number): Pose {
 
 /** One rider on a bike: the model with its wheels, its shadow, the light of a slide and the jet of a burst. */
 export class Figure {
-  readonly root: Thing; private body: Thing; private shadow: Thing; private wheels: { slow: Thing; fast: Thing }[] = [];
+  readonly root: Thing; private body: Thing; private shadow: Thing; private wheels: { slow: Thing; fast: Thing; plain: Thing }[] = [];
   private glow: Thing; private jet: Thing; private jetSize = 0; private glowSize = 0; private turn = 0; private wasDown = false; private nod = 0;
   constructor(stage: Stage3D, id: RiderId) {
     makeThings(stage);
     this.root = stage.add(null);
     this.body = stage.add(`rider-${id}`, { parent: this.root });
-    for (const hub of ['hubR', 'hubF']) { const at = this.body.joint(hub); this.wheels.push({ slow: stage.add('wheel', { parent: at }), fast: stage.add('spin', { parent: at, visible: false }) }); }
+    for (const hub of ['hubR', 'hubF']) { const at = this.body.joint(hub); this.wheels.push({ slow: stage.add('wheel', { parent: at }), fast: stage.add('spin', { parent: at, visible: false }), plain: stage.add('disc', { parent: at, visible: false }) }); }
     this.shadow = stage.add('shadow');
     this.glow = stage.add('ember-0', { visible: false, face: 'viewer' });
     this.jet = stage.add('jet', { parent: this.body.joint('frame'), visible: false, x: 0.16, y: -0.02, z: -0.62 });
@@ -52,7 +61,11 @@ export class Figure {
   cheer(): void { this.body.play('cheer'); }
   remove(): void { this.root.remove(); this.shadow.remove(); this.glow.remove(); }
 
-  draw(track: Track, r: Rider, p: Pose, dt: number, race: Race): void {
+  /** `far`: metres to the nearest viewer who has it in the picture; Infinity if there is none. */
+  draw(track: Track, r: Rider, p: Pose, dt: number, race: Race, far: number): void {
+    const seen = far < Infinity;
+    this.root.visible = seen; this.shadow.visible = far < 130;
+    if (!seen) this.glow.visible = false;
     const m = markAt(track, p.s), at = place(m, p.d, p.up), low = place(m, p.d, 0.05), slope = Math.atan(m.rise);
     const root = this.root, b = this.body;
     root.x = at.x; root.y = at.y; root.z = at.z;
@@ -70,11 +83,13 @@ export class Figure {
     else if (r.time && race.time - r.time < 5) b.play('cheer', { fade: 0.25 });
     else { b.play('lean', { speed: 0, fade: 0.14 }); b.time = clamp(0.5 + p.lean / 1.9, 0.001, 0.999); }
     this.wasDown = r.down > 0;
+    if (!seen) return;
 
     const fast = r.v > 11;
     // A real wheel turns so fast that it seems to jump; the blurred one turns slowly.
     this.turn = (this.turn + (fast ? 90 + r.v * 4 : (r.v / WHEEL) * DEG) * dt) % 360;
-    for (const w of this.wheels) { w.slow.visible = !fast; w.fast.visible = fast; (fast ? w.fast : w.slow).rx = this.turn; }
+    const plain = far > PLAIN;
+    for (const w of this.wheels) { w.slow.visible = !fast && !plain; w.fast.visible = fast && !plain; w.plain.visible = plain; if (!plain) (fast ? w.fast : w.slow).rx = this.turn; }
 
     this.glowSize += ((r.slide && r.charge > 0.12 ? 0.35 + r.charge * 0.5 : 0) - this.glowSize) * ease(10, dt);
     this.glow.visible = this.glowSize > 0.04;
@@ -95,6 +110,7 @@ function makeThings(s: Stage3D): void {
   made.add(s);
   s.card('shadow', { image: 'soft', height: 3.3, width: 1.5, origin: 'middle', paint: 'clear', color: '#0c1a24d0' });
   ['#a8d4ff', '#ffb648', '#ff6a1c'].forEach((c, i) => s.card(`ember-${i}`, { image: 'soft', height: 2.3, origin: 'middle', paint: 'glow', color: c }));
+  s.model('disc', [{ kind: 'cylinder', radius: 0.33, height: 0.11, sides: 12, color: '#2b2d34', bright: true, turn: [0, 0, 90] }, { kind: 'cylinder', radius: 0.2, height: 0.12, sides: 8, color: '#565b66', bright: true, turn: [0, 0, 90] }]);
   s.model('jet', [
     { kind: 'cylinder', radius: 0.13, top: 0.01, height: 1.5, sides: 9, color: '#ff8a3080', bright: true, turn: [-90, 0, 0], at: [0, 0, -0.75] },
     { kind: 'cylinder', radius: 0.07, top: 0.01, height: 0.95, sides: 8, color: '#fff0b0c0', bright: true, turn: [-90, 0, 0], at: [0, 0, -0.48] }], 'glow');
@@ -191,6 +207,9 @@ class Streaks {
 class Chaser {
   private x = 0; private y = 0; private z = 0; private turn = 0; private high = 0; private lean = 0; private fov = 64; private first = true; private round = 0; private slope = 0;
   eye: Spot = { x: 0, y: 0, z: 0 };
+  /** Metres to a place in the picture, Infinity if it lies behind the viewer. */
+  far(x: number, z: number): number { const dx = x - this.eye.x, dz = z - this.eye.z; return dx * this.wayX + dz * this.wayZ < -3 ? Infinity : Math.hypot(dx, dz); }
+  private wayX = 0; private wayZ = 1;
   close = false;
   constructor(private wide: number) {}
   jump(): void { this.first = true; }
@@ -211,6 +230,7 @@ class Chaser {
     side = this.lean * 0.35;
     const fx = Math.sin(turn), fz = Math.cos(turn), rise = r.time ? 0 : clamp(this.slope, -0.22, 0.22);
     this.eye = { x: this.x - fx * back + fz * side, y: this.y + up - rise * back * 0.8, z: this.z - fz * back - fx * side };
+    this.wayX = fx; this.wayZ = fz;
     view.look(this.eye, { x: this.x + fx * 5, y: this.y + 1.05 + rise * 5, z: this.z + fz * 5 });
     view.fov = this.fov; view.roll = r.time ? 0 : clamp(this.lean * DEG * 0.13, -7, 7);
     this.first = false;
@@ -224,7 +244,7 @@ export class View {
   readonly figures: Figure[] = [];
   private was: Pose[]; private now: Pose[]; private drawn: Pose[];
   private chasers: Chaser[]; private puffs: Puffs; private drops: Weather | null = null; private streaks: Streaks[];
-  private sea: Thing[] = []; private clouds: { t: Thing; x: number; z: number }[] = [];
+  private pieces: { t: Thing; x0: number; x1: number; z0: number; z1: number; far: number }[] = []; private due = 0;
   /** `eyes`: the riders whom the viewers follow, one or two. */
   constructor(ctx: Ctx, readonly race: Race, id: TrackId, cast: RiderId[], private eyes: number[]) {
     const air = (this.air = AIR[id]), s = (this.stage = stage3d(ctx, { ...air.mood, light: { dir: [0.5, -0.7, 0.4], sun: 0.36, ambient: 0.74 } })), two = eyes.length > 1;
@@ -234,7 +254,7 @@ export class View {
     if (air.sea) {
       s.model('bed', [{ kind: 'box', size: [1600, 0.02, 1600], color: air.sea.color, bright: true }], { cut: 80 });
       s.model('waves', [{ kind: 'box', size: [1600, 0.004, 1600], color: air.sea.waves, bright: true }], { paint: 'clear', image: 'waves', tile: 26, cut: 80 });
-      this.sea = [s.add('bed', { x: 260, y: air.sea.y - 0.35, z: 130 }), s.add('waves', { x: 260, y: air.sea.y, z: 130 })];
+      s.add('bed', { x: 260, y: air.sea.y - 0.35, z: 130 }); s.add('waves', { x: 260, y: air.sea.y, z: 130 });
     }
     this.sky(id);
     cast.forEach((c) => this.figures.push(new Figure(s, c)));
@@ -247,44 +267,55 @@ export class View {
 
   /** Everything beside the road, put together in pieces of one draw each. */
   private scenery(ctx: Ctx, id: TrackId): void {
-    const set = ctx.data<SetOf>(`set-${id}`), s = this.stage, lamp = this.air.lamps;
-    if (lamp) s.card('pool', { image: 'soft', height: 19, origin: 'middle', paint: 'glow', color: lamp + 'e0' });
-    set.parts.forEach((part, i) => {
+    const set = ctx.data<SetOf>(`set-${id}`), s = this.stage, fog = this.air.mood.fog?.far ?? 440, low = set.kinds.map((k) => SMALL.test(k));
+    [false, true].forEach((small) => set.parts.forEach((all, i) => {
+      const part = all.filter((p) => low[p[0]] === small), name = `set-${i}${small ? 's' : ''}`;
+      if (!part.length) return;
       // Each piece has its own middle, so that what lies outside the picture is not drawn.
       const x0 = part.reduce((a, p) => a + p[1], 0) / part.length, z0 = part.reduce((a, p) => a + p[3], 0) / part.length;
-      s.model(`set-${i}`, part.map(([k, x, y, z, ry, size]): Part => ({ kind: 'glb', name: set.kinds[k], at: [x - x0, y, z - z0], turn: [0, ry, 0], scale: size, bright: true })));
-      s.add(`set-${i}`, { x: x0, z: z0 });
-      const lights = lamp ? part.filter((p) => set.kinds[p[0]] === 'lamp') : [];
-      if (!lamp || !lights.length) return;
-      for (const [, x, y, z, ry, size] of lights) { const a = ry / DEG, reach = 3.4 * size; s.add('pool', { x: x - Math.sin(a) * reach, y: y + 0.85, z: z - Math.cos(a) * reach, rx: 90 }); }
-    });
+      s.model(name, part.map(([k, x, y, z, ry, size]): Part => ({ kind: 'glb', name: set.kinds[k], at: [x - x0, y, z - z0], turn: [0, ry, 0], scale: size, bright: true })));
+      const xs = part.map((p) => p[1]), zs = part.map((p) => p[3]);
+      this.pieces.push({ t: s.add(name, { x: x0, z: z0 }), x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs), far: small ? SMALL_FAR : fog + 20 });
+    }));
+  }
+  /** What haze or distance hides is not drawn. */
+  private thin(): void {
+    for (const p of this.pieces) { const on = this.chasers.some(({ eye }) => Math.hypot(Math.max(p.x0 - eye.x, 0, eye.x - p.x1), Math.max(p.z0 - eye.z, 0, eye.z - p.z1)) < p.far); if (p.t.visible !== on) p.t.visible = on; }
   }
 
   private sky(id: TrackId): void {
     const color = this.air.clouds; if (!color) return;
     const s = this.stage;
-    [0, 1, 2].forEach((n) => {
-      const parts: Part[] = [], w = [30, 42, 24][n];
-      for (let i = 0; i < 7; i++) { const k = i / 6 - 0.5, r = (1 - Math.abs(k) * 1.3) * w * 0.2 + 2; parts.push({ kind: 'sphere', radius: r, detail: 7, smooth: true, scale: [1.5, 0.8, 0.5], color, bright: true, at: [k * w * 1.5, r * 0.5 + ((i * 7) % 3), ((i * 5) % 3) - 1] }); }
-      s.model(`cloud-${n}`, parts, 'shine');
-    });
+    // One lot for each quarter of the sky, turned towards the middle of the road.
+    const lots: Part[][] = [[], [], [], []];
+    const cloud = (parts: Part[], n: number, x: number, y: number, z: number, size: number): void => {
+      const w = [30, 42, 24][n], a = Math.atan2(x, z), c = Math.cos(a), q = Math.sin(a);
+      for (let i = 0; i < 7; i++) { const k = i / 6 - 0.5, r = (1 - Math.abs(k) * 1.3) * w * 0.2 + 2; const u = k * w * 1.5 * size, v = (((i * 5) % 3) - 1) * size; parts.push({ kind: 'sphere', radius: r * size, detail: 6, smooth: true, scale: [1.5, 0.8, 0.5], color, bright: true, turn: [0, a * DEG, 0], at: [x + u * c + v * q, y + (r * 0.5 + ((i * 7) % 3)) * size, z - u * q + v * c] }); }
+    };
     const m = this.race.track.marks, cx = (Math.min(...m.map((q) => q.x)) + Math.max(...m.map((q) => q.x))) / 2, cz = (Math.min(...m.map((q) => q.z)) + Math.max(...m.map((q) => q.z))) / 2;
-    for (let i = 0; i < 13; i++) { const a = (i * 2.4 + id.length) % 6.28, r = 360 + ((i * 53) % 5) * 26; const x = cx + Math.sin(a) * r, z = cz + Math.cos(a) * r; this.clouds.push({ t: s.add(`cloud-${i % 3}`, { x, z, y: 95 + ((i * 37) % 7) * 11, scale: 1 + ((i * 29) % 5) * 0.16, face: 'upright' }), x, z }); }
+    for (let i = 0; i < 13; i++) { const a = (i * 2.4 + id.length) % 6.28, r = 360 + ((i * 53) % 5) * 26; cloud(lots[Math.floor((a / 6.29) * 4)], i % 3, Math.sin(a) * r, 95 + ((i * 37) % 7) * 11, Math.cos(a) * r, 1 + ((i * 29) % 5) * 0.16); }
+    lots.forEach((parts, i) => { if (parts.length) { s.model(`clouds-${i}`, parts, 'shine'); s.add(`clouds-${i}`, { x: cx, z: cz }); } });
   }
 
   /** After every step of the race. */
   after(): void { this.was = this.now; this.now = this.race.riders.map(pose); }
   /** Riders put elsewhere at once. */
-  jump(): void { this.now = this.race.riders.map(pose); this.was = this.now; this.chasers.forEach((c) => c.jump()); }
+  jump(): void { this.due = 0; this.now = this.race.riders.map(pose); this.was = this.now; this.chasers.forEach((c) => c.jump()); }
   near(on: boolean): void { this.chasers.forEach((c) => { c.close = on; }); }
   at(i: number): Pose { return this.drawn[i]; }
 
   draw(part: number, dt: number): void {
     const { race, stage } = this, t = race.track;
     this.drawn = this.now.map((p, i) => between(this.was[i], p, part, t.length));
-    race.riders.forEach((r, i) => { this.figures[i].draw(t, r, this.drawn[i], dt, race); if (dt) this.throwUp(r, i, dt); });
-    this.puffs.update(dt);
     this.eyes.forEach((who, n) => { this.chasers[n].update(stage.views[n], t, race.riders[who], this.drawn[who], dt, race); this.streaks[n].update(this.drawn[who].s, race.riders[who].v, race.riders[who].burst > 0 ? 1 : 0); });
+    if (this.due-- <= 0) { this.due = 12; this.thin(); }
+    const haze = this.air.mood.fog?.far ?? 440;
+    race.riders.forEach((r, i) => {
+      const p = this.drawn[i], at = place(markAt(t, p.s), p.d), far = Math.min(...this.chasers.map((c) => c.far(at.x, at.z)));
+      this.figures[i].draw(t, r, p, dt, race, far < haze ? far : Infinity);
+      if (dt) this.throwUp(r, i, dt);
+    });
+    this.puffs.update(dt);
     this.drops?.update(this.chasers.map((c) => c.eye), dt);
   }
 

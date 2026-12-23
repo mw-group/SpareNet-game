@@ -32,6 +32,7 @@ export const TEXT = all({
   fresh: ['New record!', '新記録！', '新纪录！'],
   pause: ['Pause', 'ポーズ', '暂停'], resume: ['Go on', 'つづける', '继续'], again: ['Once more', 'もう一度', '再来一次'], leave: ['Leave', 'やめる', '离开'], next: ['Next road', '次の道', '下一条路'],
   place: ['Place', '位', '名'], points: ['points', '点', '分'], finish: ['Finish', 'ゴール', '到达终点'], total: ['Final standing', '総合順位', '总成绩'],
+  loading: ['The road is being laid …', 'コースを準備しています…', '正在铺路……'],
   wait: ['The others are still riding …', 'ほかの人を待っています…', '等其他人到终点……'],
   draft: ['Slipstream', 'スリップストリーム', '跟上尾流'],
   off_road: ['Back to the road!', '道にもどろう！', '回到路上！'],

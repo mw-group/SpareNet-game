@@ -8,14 +8,14 @@ import { CAST, type RiderId } from './cast';
 import { Ears } from './ears';
 import { Player } from './hands';
 import { Chart, Hud, Lights } from './hud';
-import { Link } from './link';
+import { Link, type Start } from './link';
 import { COLORS, has, METAL } from './look';
 import { hear } from './sounds';
 import { Rival, type Level } from './rival';
 import { Race, TICK, type Hands, type News } from './rules';
 import { ORDER, track, type TrackId } from './tracks';
 import { called, clock, langOf, LIGHT, nth, Page, rect, write, type Lang } from './ui';
-import { View } from './view';
+import { fetchLand, landHere, View } from './view';
 import { TEXT, TRACKS } from './words';
 
 export interface Setup {
@@ -33,6 +33,8 @@ interface Game {
   rest: number; page: Page | null; over: number; ended: boolean; lang: Lang; places: number[]; hush: number; offFor: number[]; draftSaid: number;
 }
 let now: Game | null = null;
+/** Counts the comings and goings: whoever has left while a road was still on its way does not start it any more. */
+let visits = 0;
 /** For the automatic test rides: steers instead of the people. */
 export const helper: { ride: boolean } = { ride: false };
 
@@ -126,6 +128,7 @@ function sheet(ctx: Ctx, g: Game): void {
   ctx.platform.event('level_end', { level: ORDER.indexOf(setup.track) + 1, place: Math.min(...setup.mine.map((i) => order.indexOf(i) + 1)) });
   const points = tour ? tour.points.map((v, i) => v + (POINTS[order.indexOf(i)] ?? 0)) : [];
   const last = setup.track === ORDER[ORDER.length - 1], h = 164 + n * 36, top = h / 2;
+  if (tour && !last) void fetchLand(ctx, ORDER[ORDER.indexOf(setup.track) + 1]);
   p.add(rect(ctx, 0, 0, 1500, 900, '#0b2028', 146)).alpha = 0.38;
   p.plate(0, 0, 600, h);
   p.text(0, top - 38, TRACKS[setup.track][l], 27);
@@ -186,7 +189,15 @@ function pause(ctx: Ctx, g: Game): void {
 
 export const race: SceneDef = {
   controls: ['rideA', 'slideA', 'brakeA'],
-  enter(ctx, data) {
+  async enter(ctx, data) {
+    const visit = ++visits, id = data ? (data as Setup).track : (net(ctx).room!.round!.data as Start).track;
+    if (!landHere(id)) {
+      // Usually it is there already: the menus fetch the road as soon as it is chosen.
+      const l = langOf(ctx), wait = [rect(ctx, 0, 0, 1500, 900, '#1d5563', 60), write(ctx, 0, 26, TRACKS[id][l], 34, { ...LIGHT, layer: 91 }), write(ctx, 0, -22, TEXT.loading[l], 18, { ...LIGHT, font: 'text', layer: 91 })];
+      await fetchLand(ctx, id);
+      if (visit !== visits) return;
+      for (const a of wait) a.kill();
+    }
     const g = (now = begin(ctx, data));
     ctx.audio.music(g.view.air.music, { volume: 0.34 });
     if (g.setup.mode !== 'two') skin(ctx, METAL).button({ x: -442, y: 230, width: 46, height: 44, label: 'II', style: 'dot', layer: 75, onTap: () => pause(ctx, g) });
@@ -243,5 +254,5 @@ export const race: SceneDef = {
     if (done) g.over += dt;
     if ((done === people.length && r.time - Math.max(...people) > 3.2) || g.over > 25) { r.close(); g.ended = true; g.page?.clear(); g.page = null; sheet(ctx, g); }
   },
-  leave() { now = null; },
+  leave() { now = null; visits++; },
 };

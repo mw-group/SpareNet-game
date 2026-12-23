@@ -15,12 +15,12 @@ import { lobby } from './lobby';
 import { help, setup, title } from './menu';
 import { race } from './play';
 import { MUSIC, SOUNDS } from './sounds';
-import { LAND_FILES, RIDER_FILES, SET_FILES } from './view';
+import { LAND_FILES, LATER, RIDER_FILES, SET_FILES } from './view';
 
 export default defineGame({
   screen: { width: 960, height: 540, orientation: 'landscape' },
   assets: {
-    images: IMAGES, sounds: SOUNDS, music: MUSIC, models: { ...RIDER_FILES, ...LAND_FILES }, data: SET_FILES,
+    images: IMAGES, sounds: SOUNDS, music: MUSIC, models: { ...RIDER_FILES, ...LAND_FILES }, data: SET_FILES, later: LATER,
     fonts: { sign: { ja: 'fonts/sign.ttf', en: 'fonts/sign.ttf', zh: 'fonts/sign-zh.ttf' }, text: { ja: 'fonts/text.ttf', en: 'fonts/text.ttf', zh: 'fonts/text-zh.ttf' }, title: { ja: 'fonts/title.ttf', en: 'fonts/title.ttf', zh: 'fonts/sign-zh.ttf' } },
   },
   // One person may use both sides of the keyboard; with two, the left one has A and D, the right one the arrows.

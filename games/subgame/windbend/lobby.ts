@@ -10,6 +10,7 @@ import type { Level } from './rival';
 import { hear } from './sounds';
 import { track, type TrackId } from './tracks';
 import { called, langOf, LIGHT, Page, rect } from './ui';
+import { fetchLand } from './view';
 import { TEXT } from './words';
 
 const LETTERS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
@@ -65,6 +66,7 @@ function inside(ctx: Ctx, room: Room): void {
   const draw = (keep?: { at: number; used: boolean }): void => {
     page?.clear(); again = null;
     const p = (page = new Page(ctx)), s = p.focus, host = room.me.host;
+    void fetchLand(ctx, road.track);
     p.add(rect(ctx, -262, 0, 440, 700, '#1d5563', 60)).alpha = 0.88;
     p.text(-460, 238, `${TEXT.room[l]}`, 18, { ...LIGHT, align: 'left' });
     p.text(-262, 232, room.code, 44, { ...LIGHT, color: COLORS.gold, spacing: 8 });

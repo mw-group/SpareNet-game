@@ -12,6 +12,7 @@ import math
 import os
 import struct
 import sys
+from io import BytesIO
 
 import numpy as np
 from PIL import Image
@@ -20,7 +21,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', 'assets')
 WORLD = json.load(open(os.path.join(HERE, 'world.json')))
 VERGE = WORLD['verge']
-CELL, TILE, CHUNK = 8, 12, 32  # metres; cells of one piece of ground; marks of one piece of road
+CELL, TILE, CHUNK = 8, 20, 32  # metres; cells of one piece of land; marks the road is worked out for at a time
+WIDE, HIGH = 800, 160  # half the size of the box all land files are measured in, metres
 SUN = np.array([0.45, 0.78, -0.42]) / np.linalg.norm([0.45, 0.78, -0.42])
 
 
@@ -81,7 +83,6 @@ def cloth(kind, n=256):
     else:  # grass
         v = 0.86 + 0.07 * band(10, 40, 0.5) + 0.05 * band(40, 100) + 0.05 * band(2, 7)
     im = Image.fromarray(np.uint8(np.clip(v, 0, 1) * 255), 'L').convert('RGB')
-    from io import BytesIO
     b = BytesIO()
     im.save(b, 'PNG')
     return b.getvalue()
@@ -90,7 +91,8 @@ def cloth(kind, n=256):
 # ───────── the file ─────────
 
 class File:
-    def __init__(self):
+    def __init__(self, middle):
+        self.middle, self.lots = middle, {}
         self.bin, self.views, self.acc, self.meshes, self.nodes = b'', [], [], [], []
         self.mats, self.images, self.faces = [], [], 0
 
@@ -100,38 +102,55 @@ class File:
         self.bin += data
         return len(self.views) - 1
 
-    def material(self, name, picture=None, both=False):
-        m = dict(name=name, doubleSided=both, pbrMetallicRoughness=dict(baseColorFactor=[1, 1, 1, 1]))
+    def material(self, name, picture=None, both=False, color=(1, 1, 1, 1)):
+        m = dict(name=name, doubleSided=both, pbrMetallicRoughness=dict(baseColorFactor=color))
         if picture:
             self.images.append(dict(mimeType='image/png', bufferView=self.view(picture)))
             m['pbrMetallicRoughness']['baseColorTexture'] = dict(index=len(self.images) - 1)
         self.mats.append(m)
         return len(self.mats) - 1
 
-    def add(self, name, p, c, uv, f, mat):
+    def add(self, p, c, uv, f, mat):
         """p, c (0 to 1, as seen), uv for every corner; f triangles, seen from above in the game when they turn the other way than a clock there."""
-        if not len(f):
-            return
-        used, f = np.unique(np.asarray(f), return_inverse=True)
+        if len(f):
+            p, f = np.asarray(p, float), np.asarray(f)
+            self.lots.setdefault(mat, []).append((p, np.clip(np.asarray(c, float), 0, 1), np.broadcast_to(np.asarray(uv, float), (len(p), 2)), f))
+
+    def cut(self):
+        """Everything of one material becomes one mesh per square of the map: few draws, and what is behind the viewer costs nothing."""
+        side = CELL * TILE
+        for mat, lots in self.lots.items():
+            start = np.cumsum([0] + [len(q[0]) for q in lots])
+            p, c, uv = (np.concatenate([q[k] for q in lots]) for k in range(3))
+            f = np.concatenate([q[3] + s for q, s in zip(lots, start)])
+            where = np.floor(p[f].mean(1)[:, [0, 2]] / side).astype(int)
+            for key in np.unique(where, axis=0):
+                self.piece(f"{self.mats[mat]['name']}{key[0]}_{key[1]}", p, c, uv, f[(where == key).all(1)], mat)
+
+    def piece(self, name, p, c, uv, f, mat):
+        used, f = np.unique(f, return_inverse=True)
         f = f.reshape(-1, 3)[:, ::-1]
-        p, c = np.asarray(p)[used], np.clip(np.asarray(c)[used], 0, 1)
-        q = np.float32(p * [-1, 1, 1])  # the file is the mirror image of the stage
-        lin = np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
-        col = np.uint16(np.round(np.concatenate([lin, np.ones((len(c), 1))], 1) * 65535))
+        # Whole numbers on one grid for all pieces, so that neighbours meet; colours in the steps a screen has; both also pack well.
+        q = np.int16(np.round((p[used] - self.middle) * [-1, 1, 1] / [WIDE, HIGH, WIDE] * 32767))
+        seen = np.round(c[used] * 255) / 255
+        lin = np.where(seen <= 0.04045, seen / 12.92, ((seen + 0.055) / 1.055) ** 2.4)
+        col = np.uint16(np.round(np.concatenate([lin, np.ones((len(lin), 1))], 1) * 65535))
+        t = uv[used]
+        t = np.float32(np.round((t - np.floor(t.min(0))) * 256) / 256)
 
         def acc(a, comp, kind, target, **k):
             self.acc.append(dict(bufferView=self.view(a.tobytes(), target), componentType=comp, count=len(a), type=kind, **k))
             return len(self.acc) - 1
-        at = dict(POSITION=acc(q, 5126, 'VEC3', 34962, min=q.min(0).tolist(), max=q.max(0).tolist()), COLOR_0=acc(col, 5123, 'VEC4', 34962, normalized=True))
-        if uv is not None:
-            at['TEXCOORD_0'] = acc(np.float32(np.asarray(uv)[used]), 5126, 'VEC2', 34962)
-        big = len(p) > 65535
+        at = dict(POSITION=acc(q, 5122, 'VEC3', 34962, normalized=True, min=q.min(0).tolist(), max=q.max(0).tolist()), COLOR_0=acc(col, 5123, 'VEC4', 34962, normalized=True), TEXCOORD_0=acc(t, 5126, 'VEC2', 34962))
+        big = len(used) > 65535
         ix = acc((np.uint32 if big else np.uint16)(f.ravel()).reshape(-1, 1), 5125 if big else 5123, 'SCALAR', 34963)
         self.meshes.append(dict(name=name, primitives=[dict(attributes=at, indices=ix, material=mat)]))
-        self.nodes.append(dict(name=name, mesh=len(self.meshes) - 1))
+        m = self.middle
+        self.nodes.append(dict(name=name, mesh=len(self.meshes) - 1, translation=[-m[0], m[1], m[2]], scale=[WIDE, HIGH, WIDE]))
         self.faces += len(f)
 
     def save(self, path):
+        self.cut()
         doc = dict(asset=dict(version='2.0'), scene=0, scenes=[dict(nodes=list(range(len(self.nodes))))], nodes=self.nodes, meshes=self.meshes, materials=self.mats, accessors=self.acc, bufferViews=self.views, buffers=[dict(byteLength=len(self.bin))])
         if self.images:
             doc.update(images=self.images, textures=[dict(source=i, sampler=0) for i in range(len(self.images))], samplers=[dict(wrapS=10497, wrapT=10497)])
@@ -245,7 +264,7 @@ class Track:
 
 
 def ground(t, f):
-    """The land as a net of squares, cut into pieces that are only drawn when they are in the picture."""
+    """The land as a net of squares."""
     side = CELL * TILE
     margin = 190
     x0, x1 = math.floor((t.x.min() - margin) / side), math.ceil((t.x.max() + margin) / side)
@@ -280,17 +299,21 @@ def ground(t, f):
                 tri = tri[q[:, :, 1].max(1) > (-2.5 if t.name == 'cape' else 0)]
             dd = dist.ravel()[tri].min(1) if len(tri) else np.zeros(0)
             tri = tri[dd < 185]
-            f.add(f'g{i}-{j}', p, col, uv, tri, mat)
-    assert w
+            f.add(p, col, uv, tri, mat)
+    return mat
 
 
-def road(t, f):
+def road(t, f, soft):
     k = t.look
     rng = np.random.default_rng(9)
-    tar = f.material('road', cloth(k['cloth']))
-    soft = f.material('verge', cloth(k['ground']))
-    plain = f.material('trim')
-    both = f.material('fence', None, True)
+    # Lines, kerbs and fences are painted with one white spot of the road's picture: so they are drawn together with it.
+    picture = cloth(k['cloth'])
+    tar = f.material('road', picture, True)
+    grey = np.asarray(Image.open(BytesIO(picture)).convert('L')) / 255
+    around = sum(np.roll(grey, (a, b), (0, 1)) for a in (-1, 0, 1) for b in (-1, 0, 1)) / 9
+    row, col = np.unravel_index(around.argmax(), grey.shape)
+    white, bright = [(col + 0.5) / len(grey), (row + 0.5) / len(grey)], around.max()
+    plain, both = 'plain', 'both'
     n = t.n
     wet = {'wet': '#3c4350', 'dirt': '#d9ae78', 'snow': '#dfe8f3', 'road': k['tar']}
     for start in range(0, n, CHUNK):
@@ -386,7 +409,8 @@ def road(t, f):
                     strip(both, idx, s * t.half[idx % n], s * t.half[idx % n], 0, t.low[idx % n] - t.y[idx % n] - 0.1, dark, dark)
         for mat, (P, C, U, F) in bins.items():
             if P:
-                f.add(f'r{start}-{mat}', np.concatenate(P), np.concatenate(C), np.concatenate(U) if mat in (tar, soft) else None, np.concatenate(F), mat)
+                own = mat in (tar, soft)
+                f.add(np.concatenate(P), np.concatenate(C) / (1 if own else bright), np.concatenate(U) if own else white, np.concatenate(F), mat if own else tar)
     # The chequered line of the start.
     P, C, F = [], [], []
     w = t.half[0]
@@ -401,7 +425,7 @@ def road(t, f):
             F += [[len(P), len(P) + 3, len(P) + 2], [len(P), len(P) + 2, len(P) + 1]]
             P += q
             C += [rgb('#f6f4ee') if (a + b) % 2 else rgb('#23262e')] * 4
-    f.add('start', np.array(P), np.array(C), None, np.array(F), plain)
+    f.add(np.array(P), np.array(C) / bright, white, np.array(F), tar)
 
 
 def fence(t, k, strip, rows, half, s, both, plain, rng):
@@ -570,15 +594,30 @@ def scatter(t):
     return out
 
 
+LAMPS = {'harbour': '#ffb45c'}
+
+
+def pools(f, things, color):
+    """The light of the street lamps on the ground."""
+    soft = f.material('pool_glow', open(os.path.join(OUT, 'soft.png'), 'rb').read(), True, (1, 1, 1, 0.88))
+    for name, x, y, z, turn, size in things:
+        if name == 'lamp':
+            a, reach = math.radians(turn), 3.4 * size
+            m, q = np.array([x - math.sin(a) * reach, y + 0.85, z - math.cos(a) * reach]), np.array([[0, 0], [1, 0], [1, 1], [0, 1]])
+            f.add(m + np.stack([q[:, 0] - 0.5, q[:, 0] * 0, q[:, 1] - 0.5], 1) * 19, np.repeat(rgb(color)[None], 4, 0), q * [1, 1], [[0, 3, 2], [0, 2, 1]], soft)
+
+
 def main():
     names = [a for a in sys.argv[1:] if a in LOOK] or list(LOOK)
     for name in names:
-        t, f = Track(name), File()
-        ground(t, f)
-        road(t, f)
+        t = Track(name)
+        f = File(np.array([round((t.x.min() + t.x.max()) / 2), 0, round((t.z.min() + t.z.max()) / 2)], float))
+        road(t, f, ground(t, f))
+        things = scatter(t)
+        if name in LAMPS:
+            pools(f, things, LAMPS[name])
         path = os.path.join(OUT, f'land-{name}.glb')
         f.save(path)
-        things = scatter(t)
         kinds = sorted({q[0] for q in things})
         # Pieces of a hundred metres, each of which becomes one model.
         parts = {}
