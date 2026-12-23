@@ -661,7 +661,8 @@ export class Runtime {
       const lift = (k: number) => { if (this.keysDown.delete(k)) this.keysReleased.add(k); };
       game.canvas?.addEventListener('mousedown', (e) => { if (e.button <= 2) press(900000 + e.button); });
       // Let go anywhere counts, also outside the picture.
-      window.addEventListener('mouseup', (e) => { if (e.button <= 2) lift(900000 + e.button); });
+      // Capture phase: the engine's own canvas handler stops propagation, so a bubbling listener never fires.
+      window.addEventListener('mouseup', (e) => { if (e.button <= 2) lift(900000 + e.button); }, true);
       // The right button is a key of the game here, not a menu.
       game.canvas?.addEventListener('contextmenu', (e) => e.preventDefault());
       // One notch of the wheel is a key that goes down and up within the frame.
