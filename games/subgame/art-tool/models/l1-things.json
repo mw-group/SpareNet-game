@@ -1,0 +1,82 @@
+{
+  "game": "bramblepost",
+  "what": "Things for the hand in an open world adventure about delivering lost letters: what a courier opens, rings, blows, rides and leans on. Each looks well made, used and loved, and says at a glance what it is for. STYLE: refs/style-house.jpg and refs/style-courier.jpg are the accepted samples of this game. Everything you make stands beside them and must look as if the same artist made it on the same day: rounded, sculpted, hand-painted, storybook warm; light from above left and soft shade in the hollows painted in; large calm shapes first, then a few well placed details; saturated but never neon colours. USE OF THE TEXTURE: the set has one 1024 x 1024 picture for many square metres, so do NOT unwrap every wall once for itself: that gives blurred walls. Work as studios do with a trim sheet: paint a few excellent pieces of material (listed below) and let many faces of all models of the set use the same pieces, turned, mirrored and shifted so that no repetition is noticed. Whatever a player can stand beside must have at least 70 pixels per metre. Soft shade that belongs to one place (under eaves, at the foot of a wall) comes from pieces painted with that shade in them. Pieces to paint: letterbox red enamel, warm planks, dark timber, iron, polished brass and bronze, cream paper, straw and sackcloth, sailcloth in red and yellow, fieldstone, red cord.",
+  "size": "Seen from 1 to 60 metres; the player stands right beside them. Kite and horn are held by the player and seen all the time.",
+  "thin": "2 cm",
+  "gap": "8 mm",
+  "keep": "- The reference .glb files show role, size, origin and direction of every model: keep the direction and the places of everything that is named in the list EXACTLY as they are there (some do not look towards -Y; follow the reference). The rules of the game walk, climb and bump on simple boxes that follow the outside of the old shapes: flat tops stay flat and at the same height within 5 cm, walls stay where they are within 10 cm. What goes into the ground in the reference goes equally deep and is open underneath.\n- No transparency anywhere: leaves, ivy and grass are solid shapes with painted detail. One material for the whole set, named 'set', besides the lit panes where they are named.\n- The mesh of every file is named 'hard'.\n- letterbox: pure letterbox red (#d9482b) stays the only thing of this red in the whole land: it means rest and is looked for from afar.\n- chest and chest-open are the same chest; the lower part stands at the same place in both. In chest-open the light inside is a mesh 'hard-light' with a material named 'lit_shine' using the same texture.\n- bell is only the frame, bell-cup only the bell with its clapper; the origin of bell-cup is the hinge it swings on.\n- horn and kite are held in the hands: hand grips and mouthpiece stay where the reference has them.",
+  "models": [
+    {
+      "name": "letterbox",
+      "what": "A round-shouldered pillar letterbox of red enamel on a stone foot, a dark slot under a brass flap, a small cream sign with a painted envelope, a little brass knob like a crown on its domed cap.",
+      "triangles": 700,
+      "far": "one simple closed shell of at most 60 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "chest",
+      "what": "A closed post chest with a rounded lid, brass corners and a big golden clasp shaped like a wax seal.",
+      "triangles": 700
+    },
+    {
+      "name": "chest-open",
+      "what": "The same chest with the lid thrown back, golden light and a few letters in it.",
+      "triangles": 800
+    },
+    {
+      "name": "crate",
+      "what": "A sturdy parcel crate, slightly bulged, with a rope round it and a stamped envelope mark.",
+      "triangles": 260
+    },
+    {
+      "name": "cart",
+      "what": "A country post cart with four solid spoked wheels (spokes painted on discs with a few deep holes), loaded with parcels and a mail bag.",
+      "triangles": 1200
+    },
+    {
+      "name": "well",
+      "what": "A stone well with a small terracotta shingle roof, a beam with rope and a wooden bucket.",
+      "triangles": 900
+    },
+    {
+      "name": "bell",
+      "what": "A wooden frame with carved feet and a curved beam for a bell.",
+      "triangles": 350
+    },
+    {
+      "name": "bell-cup",
+      "what": "A bronze bell with a raised band of leaves and a clapper.",
+      "triangles": 420
+    },
+    {
+      "name": "dummy",
+      "what": "A straw practice man on a post: sackcloth face with a stitched smile, stuffed arms, a red belt, a battered straw hat.",
+      "triangles": 700
+    },
+    {
+      "name": "kite",
+      "what": "The mail kite with which the courier glides: a broad, bellied wing of red and golden yellow sailcloth like a folded letter with two wing tips, wooden spars, a grip bar below. Seen from behind and below for minutes.",
+      "triangles": 900
+    },
+    {
+      "name": "horn",
+      "what": "A small coiled post horn of brass with a flared bell and a red cord with a tassel. One continuous tube.",
+      "triangles": 800
+    }
+  ],
+  "refs": [
+    "bramblepost/assets/letterbox.glb",
+    "bramblepost/assets/chest.glb",
+    "bramblepost/assets/chest-open.glb",
+    "bramblepost/assets/crate.glb",
+    "bramblepost/assets/cart.glb",
+    "bramblepost/assets/well.glb",
+    "bramblepost/assets/bell.glb",
+    "bramblepost/assets/bell-cup.glb",
+    "bramblepost/assets/dummy.glb",
+    "bramblepost/assets/kite.glb",
+    "bramblepost/assets/horn.glb",
+    "art-tool/models/style-house.jpg",
+    "art-tool/models/style-courier.jpg",
+    "art-tool/models/village-house/joinery.png"
+  ]
+}

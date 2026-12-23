@@ -1,0 +1,66 @@
+{
+  "game": "bramblepost",
+  "what": "The trees and bushes of a cosy green valley, in an open world adventure about delivering lost letters through a land overgrown with brambles. STYLE: refs/style-house.jpg and refs/style-courier.jpg are the accepted samples of this game. Everything you make stands beside them and must look as if the same artist made it on the same day: rounded, sculpted, hand-painted, storybook warm; light from above left and soft shade in the hollows painted in; large calm shapes first, then a few well placed details; saturated but never neon colours. The crowns are the point: NOT balls on a stick and NOT stacked cones. A crown is one sculpted mass with an interesting, slightly lopsided outline, made of a few large overlapping leaf clusters whose edges are cut into broad leaf tips, so that the outline against the sky says \"leaves\"; painted leaves in three or four tones, sunlit warm on top, cool and dark in the hollows and below. Trunks flow into roots and into the crown. USE OF THE TEXTURE: one 1024 x 1024 picture for the set: paint excellent pieces (oak leaves, pine boughs, birch leaves, autumn gold leaves, three barks, bramble stem, cut wood, roses) and let clusters and models share them, at least 100 pixels per metre on what stands near the player. ",
+  "size": "Up to 160 trees stand round the player at once, seen from 1 metre to 200 metres; this is why the numbers of triangles are small and must be kept. Everything must stay calm when the camera moves: no thin twigs, no single small leaves.",
+  "thin": "6 cm",
+  "gap": "3 cm",
+  "keep": "- The reference .glb files show role, size, origin and direction of every model: keep the direction and the places of everything that is named in the list EXACTLY as they are there (some do not look towards -Y; follow the reference). The rules of the game walk, climb and bump on simple boxes that follow the outside of the old shapes: flat tops stay flat and at the same height within 5 cm, walls stay where they are within 10 cm. What goes into the ground in the reference goes equally deep and is open underneath.\n- No transparency anywhere: leaves, ivy and grass are solid shapes with painted detail. One material for the whole set, named 'set', besides the lit panes where they are named.\n- The mesh of every file is named 'hard'.\n- Trunks stay where they are and as thick as in the reference, because one bumps into them; crowns keep their width and height within 10 percent, and one can walk below them.\n- 'stump' is NOT part of this set.",
+  "models": [
+    {
+      "name": "oak",
+      "what": "A friendly broad oak with a short strong trunk that forks, and a wide crown.",
+      "triangles": 420,
+      "far": "one simple closed shell of at most 50 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "pine",
+      "what": "A mountain pine: tall, a little bent by the wind, four to five drooping layers of boughs with broad, ragged tips, blue green with lighter ends.",
+      "triangles": 260,
+      "far": "one simple closed shell of at most 36 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "birch",
+      "what": "A slender birch with a white, dark-marked trunk and a light, airy, yellow green crown of three clusters.",
+      "triangles": 320,
+      "far": "one simple closed shell of at most 40 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "old",
+      "what": "The giant: an ancient tree whose hollow trunk was a post office once. Mighty twisted trunk with buttress roots, a dark, arched hollow with the remains of a small wooden counter and a shelf at the place of the hole in the reference, great arms, a wide golden autumn crown in six to eight masses. There is only one; it is a landmark.",
+      "triangles": 2200,
+      "far": "one simple closed shell of at most 220 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "snag",
+      "what": "A thicket of brambles, the enemy of this land, no friendly bush: five or six thick, plum dark, arching stems that loop out of the ground and back into it, large pale rose thorns, a few dusky leaves and three or four pink roses. Clearly dangerous and yet beautiful.",
+      "triangles": 420,
+      "far": "one simple closed shell of at most 48 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "briar",
+      "what": "The giant brambles that stand over a place where letters were never delivered, visible across the whole valley: great plum purple hoops up to 17 m high, twisted like rope, with house-door sized thorns, large pink roses along the highest hoop. The feet of every hoop stand where they stand in the reference.",
+      "triangles": 1500,
+      "far": "one simple closed shell of at most 260 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "bush",
+      "what": "A round, knee to breast high bush of broad leaves with a few white blossoms.",
+      "triangles": 130
+    }
+  ],
+  "refs": [
+    "bramblepost/assets/oak.glb",
+    "bramblepost/assets/pine.glb",
+    "bramblepost/assets/birch.glb",
+    "bramblepost/assets/old.glb",
+    "bramblepost/assets/snag.glb",
+    "bramblepost/assets/briar.glb",
+    "bramblepost/assets/bush.glb",
+    "bramblepost/assets/far-oak.glb",
+    "bramblepost/assets/far-pine.glb",
+    "bramblepost/assets/far-birch.glb",
+    "bramblepost/assets/far-snag.glb",
+    "art-tool/models/style-house.jpg",
+    "art-tool/models/style-courier.jpg"
+  ]
+}

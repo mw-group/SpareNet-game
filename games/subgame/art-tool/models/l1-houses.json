@@ -1,0 +1,55 @@
+{
+  "game": "bramblepost",
+  "what": "The houses of a small village in a cosy green valley, in an open world adventure about delivering lost letters. The sample house (refs/style-house.jpg, refs/village-house.glb) is their neighbour. Each house has a character of its own, seen in outline and colour from far away, and is no copy of the sample with another roof colour. STYLE: refs/style-house.jpg and refs/style-courier.jpg are the accepted samples of this game. Everything you make stands beside them and must look as if the same artist made it on the same day: rounded, sculpted, hand-painted, storybook warm; light from above left and soft shade in the hollows painted in; large calm shapes first, then a few well placed details; saturated but never neon colours. USE OF THE TEXTURE: the set has one 1024 x 1024 picture for many square metres, so do NOT unwrap every wall once for itself: that gives blurred walls. Work as studios do with a trim sheet: paint a few excellent pieces of material (listed below) and let many faces of all models of the set use the same pieces, turned, mirrored and shifted so that no repetition is noticed. Whatever a player can stand beside must have at least 70 pixels per metre. Soft shade that belongs to one place (under eaves, at the foot of a wall) comes from pieces painted with that shade in them. Pieces to paint: roof shingles in the three roof colours, thatch, warm plaster (plain, and darker under the eaves), fieldstone base, timber, planks, doors, shutters and window frames, ivy and flower boxes, striped cloth, fruit. refs/surfaces.png, refs/joinery.png and the scripts refs/make.py and refs/paint.py are how the sample was made; use what helps.",
+  "size": "The player, 1.7 m tall, walks right up to these things, and sees them up to 200 metres away. Everything must stay calm when the camera moves: nothing thin or busy that breaks into dancing pixels from afar.",
+  "thin": "6 cm",
+  "gap": "2 cm",
+  "keep": "- The reference .glb files show role, size, origin and direction of every model: keep the direction and the places of everything that is named in the list EXACTLY as they are there (some do not look towards -Y; follow the reference). The rules of the game walk, climb and bump on simple boxes that follow the outside of the old shapes: flat tops stay flat and at the same height within 5 cm, walls stay where they are within 10 cm. What goes into the ground in the reference goes equally deep and is open underneath.\n- No transparency anywhere: leaves, ivy and grass are solid shapes with painted detail. One material for the whole set, named 'set', besides the lit panes where they are named.\n- The mesh of every file is named 'hard'.\n- Window panes are a separate mesh 'hard-light' with a material named 'lit_shine' that uses the same texture, in the same places and sizes as in the reference: the game lights them in the evening. Doors on the same side and place. The far versions need no separate panes.",
+  "models": [
+    {
+      "name": "house-b",
+      "what": "The tall narrow house of the miller's family: two full storeys, the upper one leaning out a little over the lower on carved beam ends, a steep roof of terracotta shingles (orange brown, never the pure red of the game's letterboxes), a mustard yellow front door, a crooked stone chimney, washing-day cheer: a flower box below the upper windows.",
+      "triangles": 2500,
+      "far": "one simple closed shell of at most 150 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "house-c",
+      "what": "The long low farmhouse: one storey, a broad, sheltering roof of teal green shingles that sags in the middle like an old horse, a brick red wooden door, firewood stacked against one end wall, climbing roses beside the door.",
+      "triangles": 2500,
+      "far": "one simple closed shell of at most 150 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "station",
+      "what": "The post station, the heart of the valley, the most inviting building of all: post blue shingle roof, honey coloured door, a counter window with a wooden shelf where letters are handed in, above it a large carved sign in the shape of a cream envelope with a round red wax seal (no writing), two lantern posts in front exactly where the reference has them (their lamps belong to hard-light), a small weather vane like a folded letter bird, thick and simple.",
+      "triangles": 3000,
+      "far": "one simple closed shell of at most 170 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "hut",
+      "what": "The round hut of a shepherd or gardener: curved walls of clay and stone, a deep, soft cap of golden straw thatch with a bound top like a hat pulled over the ears, a small sage green door, one little window.",
+      "triangles": 1400,
+      "far": "one simple closed shell of at most 110 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "stall",
+      "what": "A market stall: a sturdy wooden counter with turned corners, four posts, a sagging awning of red and cream striped cloth with a scalloped edge, on the counter baskets heaped with apples, oranges and green pears (each heap one sculpted shape, not single balls).",
+      "triangles": 1100
+    }
+  ],
+  "refs": [
+    "bramblepost/assets/house-b.glb",
+    "bramblepost/assets/house-c.glb",
+    "bramblepost/assets/station.glb",
+    "bramblepost/assets/hut.glb",
+    "bramblepost/assets/stall.glb",
+    "bramblepost/assets/far-house-b.glb",
+    "bramblepost/assets/far-house-c.glb",
+    "art-tool/models/village-house/out/village-house.glb",
+    "art-tool/models/style-house.jpg",
+    "art-tool/models/style-courier.jpg",
+    "art-tool/models/village-house/surfaces.png",
+    "art-tool/models/village-house/joinery.png",
+    "art-tool/models/village-house/make.py",
+    "art-tool/models/village-house/paint.py"
+  ]
+}

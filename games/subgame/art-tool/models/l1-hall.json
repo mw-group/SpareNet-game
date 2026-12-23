@@ -1,0 +1,66 @@
+{
+  "game": "bramblepost",
+  "what": "The old, great buildings of a green valley, in an open world adventure about delivering lost letters: the watch tower of the old post, its ruined sorting hall, a windmill and a lighthouse. They are the landmarks one sees from everywhere and walks to; each must be known by its outline alone. STYLE: refs/style-house.jpg and refs/style-courier.jpg are the accepted samples of this game. Everything you make stands beside them and must look as if the same artist made it on the same day: rounded, sculpted, hand-painted, storybook warm; light from above left and soft shade in the hollows painted in; large calm shapes first, then a few well placed details; saturated but never neon colours. USE OF THE TEXTURE: the set has one 1024 x 1024 picture for many square metres, so do NOT unwrap every wall once for itself: that gives blurred walls. Work as studios do with a trim sheet: paint a few excellent pieces of material (listed below) and let many faces of all models of the set use the same pieces, turned, mirrored and shifted so that no repetition is noticed. Whatever a player can stand beside must have at least 70 pixels per metre. Soft shade that belongs to one place (under eaves, at the foot of a wall) comes from pieces painted with that shade in them. Pieces to paint: large warm grey fieldstone blocks in rows (plain, mossy, sunlit top, dark foot), flat stone paving, honey plaster, terracotta and blue shingles, dark timber, planks, red and cream painted stone, bronze, sailcloth, pigeonholes with letters, ivy.",
+  "size": "The player, 1.7 m tall, walks right up to these things, and sees them up to 200 metres away. Everything must stay calm when the camera moves: nothing thin or busy that breaks into dancing pixels from afar. The tower and the hall are climbed and walked on: surfaces near the player matter.",
+  "thin": "8 cm",
+  "gap": "3 cm",
+  "keep": "- The reference .glb files show role, size, origin and direction of every model: keep the direction and the places of everything that is named in the list EXACTLY as they are there (some do not look towards -Y; follow the reference). The rules of the game walk, climb and bump on simple boxes that follow the outside of the old shapes: flat tops stay flat and at the same height within 5 cm, walls stay where they are within 10 cm. What goes into the ground in the reference goes equally deep and is open underneath.\n- No transparency anywhere: leaves, ivy and grass are solid shapes with painted detail. One material for the whole set, named 'set', besides the lit panes where they are named.\n- The mesh of every file is named 'hard'.\n- The window panes of mill and light are a separate mesh 'hard-light' with a material named 'lit_shine' using the same texture, in the same places as in the reference.\n- door-hall must fill the doorway of the hall, hall-roof must lie on its walls; faces that touch there are left out in one of the two.",
+  "models": [
+    {
+      "name": "tower",
+      "what": "The watch tower: three square storeys, each narrower than the one below, with a flat ledge at 7 m and at 14 m where one rests while climbing and a flat top at 20.4 m. Weathered, softly rounded blocks, corners slightly buttressed inside the 10 cm, blind arches at the foot, tall niches in the middle, one long post blue banner with a golden seal on each side of the top storey, broad ivy climbing two corners.",
+      "triangles": 2600,
+      "far": "one simple closed shell of at most 170 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "hall",
+      "what": "The sorting hall without its roof: thick walls 5 m high round one room, a wide doorway on the side the reference shows, above it a large carved envelope of cream stone with a red wax seal. Inside, along the wall opposite the doorway, deep wooden pigeonholes, some with forgotten letters; a paved floor. Proud once, now a little broken, with moss and small ferns in the joints.",
+      "triangles": 2600,
+      "far": "one simple closed shell of at most 120 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "hall-roof",
+      "what": "The flat roof on that hall: heavy stone slabs with a rounded edge, overgrown with a soft carpet of moss and grass on which one walks. No face underneath where it lies on the walls.",
+      "triangles": 350
+    },
+    {
+      "name": "door-hall",
+      "what": "The great door of the hall: a thick slab of old wood with bronze bands and three round bronze plates shaped like small horns or shells, a sign that a post horn opens it.",
+      "triangles": 450
+    },
+    {
+      "name": "mill",
+      "what": "The windmill without its sails: a stout round tower of honey plaster that narrows upwards, on a fieldstone base, blue door, a turned wooden cap of terracotta shingles like an onion or an acorn, and the short dark axle to which the sails are fixed (at the place of the reference).",
+      "triangles": 1800,
+      "far": "one simple closed shell of at most 150 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "sails",
+      "what": "The four sails of the mill, origin in the middle, turning round the axis that points to the viewer: wooden spars with lattice frames and slightly bellied cream sailcloth, a bronze hub. The lattice is painted, only the main spars are shapes.",
+      "triangles": 700,
+      "far": "one simple closed shell of at most 60 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "light",
+      "what": "The lighthouse: a round lower house of honey plaster on fieldstone with a yellow door, a flat ledge at 5 m, a slimmer tower with broad bands of red and cream above it, a gallery, an open lamp room with six sturdy posts and a blue pointed cap.",
+      "triangles": 2200,
+      "far": "one simple closed shell of at most 160 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    }
+  ],
+  "refs": [
+    "bramblepost/assets/tower.glb",
+    "bramblepost/assets/hall.glb",
+    "bramblepost/assets/hall-roof.glb",
+    "bramblepost/assets/door-hall.glb",
+    "bramblepost/assets/mill.glb",
+    "bramblepost/assets/sails.glb",
+    "bramblepost/assets/light.glb",
+    "art-tool/models/village-house/out/village-house.glb",
+    "art-tool/models/style-house.jpg",
+    "art-tool/models/style-courier.jpg",
+    "art-tool/models/village-house/surfaces.png",
+    "art-tool/models/village-house/joinery.png",
+    "art-tool/models/village-house/make.py",
+    "art-tool/models/village-house/paint.py"
+  ]
+}

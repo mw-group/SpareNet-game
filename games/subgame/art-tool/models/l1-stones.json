@@ -1,0 +1,112 @@
+{
+  "game": "bramblepost",
+  "what": "Ruined walls, rocks and wooden works of a cosy green valley, in an open world adventure about delivering lost letters. Old stone that feels heavy and warm, softened by a hundred years of rain, with moss on top and grass at the foot. STYLE: refs/style-house.jpg and refs/style-courier.jpg are the accepted samples of this game. Everything you make stands beside them and must look as if the same artist made it on the same day: rounded, sculpted, hand-painted, storybook warm; light from above left and soft shade in the hollows painted in; large calm shapes first, then a few well placed details; saturated but never neon colours. USE OF THE TEXTURE: the set has one 1024 x 1024 picture for many square metres, so do NOT unwrap every wall once for itself: that gives blurred walls. Work as studios do with a trim sheet: paint a few excellent pieces of material (listed below) and let many faces of all models of the set use the same pieces, turned, mirrored and shifted so that no repetition is noticed. Whatever a player can stand beside must have at least 70 pixels per metre. Soft shade that belongs to one place (under eaves, at the foot of a wall) comes from pieces painted with that shade in them. Pieces to paint: fieldstone masonry in rows (plain, broken top edge, mossy, dark foot), single large rock faces with lichen, stone slabs, weathered planks, dark timber, rope, moss, bramble stems and roses.",
+  "size": "The player, 1.7 m tall, walks right up to these things, and sees them up to 200 metres away. Everything must stay calm when the camera moves: nothing thin or busy that breaks into dancing pixels from afar. Rocks and walls are climbed.",
+  "thin": "6 cm",
+  "gap": "2 cm",
+  "keep": "- The reference .glb files show role, size, origin and direction of every model: keep the direction and the places of everything that is named in the list EXACTLY as they are there (some do not look towards -Y; follow the reference). The rules of the game walk, climb and bump on simple boxes that follow the outside of the old shapes: flat tops stay flat and at the same height within 5 cm, walls stay where they are within 10 cm. What goes into the ground in the reference goes equally deep and is open underneath.\n- No transparency anywhere: leaves, ivy and grass are solid shapes with painted detail. One material for the whole set, named 'set', besides the lit panes where they are named.\n- The mesh of every file is named 'hard'.",
+  "models": [
+    {
+      "name": "wall-long",
+      "what": "A long piece of ruined wall, one continuous mass of rounded blocks with a naturally broken, but walkable top.",
+      "triangles": 700,
+      "far": "one simple closed shell of at most 60 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "wall-low",
+      "what": "A low, broken-down piece of the same wall.",
+      "triangles": 450
+    },
+    {
+      "name": "wall-end",
+      "what": "A tall end of the same wall with the beginning of an arch.",
+      "triangles": 600,
+      "far": "one simple closed shell of at most 50 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "plinth",
+      "what": "A broad square stone base on which something stands: steps rounded by feet, flat top.",
+      "triangles": 260
+    },
+    {
+      "name": "pillar",
+      "what": "A round stone column with a simple leaf capital, flat on top, ivy winding round it.",
+      "triangles": 420
+    },
+    {
+      "name": "stub",
+      "what": "The broken lower part of the same column.",
+      "triangles": 280
+    },
+    {
+      "name": "menhir",
+      "what": "A standing stone taller than a man, leaning a little, with a carved spiral that recalls a post horn, softly blue in the grooves.",
+      "triangles": 300
+    },
+    {
+      "name": "rock-a",
+      "what": "A rock as high as a man, two or three strong planes, mossy shoulder.",
+      "triangles": 180
+    },
+    {
+      "name": "rock-b",
+      "what": "A knee-high rock with a flat side to sit on.",
+      "triangles": 120
+    },
+    {
+      "name": "rock-c",
+      "what": "A great boulder of 3 m, split once by frost, a small fern in the cleft.",
+      "triangles": 340,
+      "far": "one simple closed shell of at most 40 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "bridge",
+      "what": "A wooden bridge of 15 m with a level deck exactly as high as in the reference: worn planks, strong posts, railings of thick beams with rope bindings. Planks are painted; only the edge of the deck shows them in the outline.",
+      "triangles": 900,
+      "far": "one simple closed shell of at most 80 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "pier",
+      "what": "A wooden landing stage of the same make, level deck, round posts with rope.",
+      "triangles": 500,
+      "far": "one simple closed shell of at most 50 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "fence",
+      "what": "A piece of country fence, 3 m, three posts, two rails, pleasantly crooked.",
+      "triangles": 260
+    },
+    {
+      "name": "sign",
+      "what": "A signpost with two arrow boards, no writing, a small painted envelope on each.",
+      "triangles": 240
+    },
+    {
+      "name": "gate",
+      "what": "A wall of brambles 30 m wide and 13 m high that closes a mountain pass: trunk-thick plum dark stems woven like wicker, large pale thorns, big pink roses. Nobody passes here before the horn is blown. One dense, designed mass, no gaps to walk through.",
+      "triangles": 2600,
+      "far": "one simple closed shell of at most 260 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    }
+  ],
+  "refs": [
+    "bramblepost/assets/wall-long.glb",
+    "bramblepost/assets/wall-low.glb",
+    "bramblepost/assets/wall-end.glb",
+    "bramblepost/assets/plinth.glb",
+    "bramblepost/assets/pillar.glb",
+    "bramblepost/assets/stub.glb",
+    "bramblepost/assets/menhir.glb",
+    "bramblepost/assets/rock-a.glb",
+    "bramblepost/assets/rock-b.glb",
+    "bramblepost/assets/rock-c.glb",
+    "bramblepost/assets/bridge.glb",
+    "bramblepost/assets/pier.glb",
+    "bramblepost/assets/fence.glb",
+    "bramblepost/assets/sign.glb",
+    "bramblepost/assets/gate.glb",
+    "art-tool/models/style-house.jpg",
+    "art-tool/models/style-courier.jpg",
+    "art-tool/models/village-house/surfaces.png",
+    "art-tool/models/village-house/joinery.png"
+  ]
+}

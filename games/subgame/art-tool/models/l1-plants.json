@@ -1,0 +1,80 @@
+{
+  "game": "bramblepost",
+  "what": "Grass, flowers and crops of a cosy green valley, in an open world adventure about delivering lost letters. STYLE: refs/style-house.jpg and refs/style-courier.jpg are the accepted samples of this game. Everything you make stands beside them and must look as if the same artist made it on the same day: rounded, sculpted, hand-painted, storybook warm; light from above left and soft shade in the hollows painted in; large calm shapes first, then a few well placed details; saturated but never neon colours. They cover the land in hundreds; together they make the meadow soft and rich. Each is a small, well composed clump with a clear outline, broad blades and petals with a bend in them, light tips and dark feet, and none is a bundle of spikes. The feet take the green of the ground (#7fb34a to #a9cf58) so that they grow out of it. USE OF THE TEXTURE: one 512 x 512 picture for the set is enough: a few blades, leaves, petals, ears, straw.",
+  "size": "Seen from 1 to 40 metres, from a camera 2 to 3 metres high, up to 200 of a kind at once; the numbers of triangles are small and must be kept. Nothing thin: from 30 metres a clump is a calm patch of colour.",
+  "thin": "3 cm at the foot of a blade",
+  "gap": "1 cm",
+  "keep": "- The reference .glb files show role, size, origin and direction of every model: keep the direction and the places of everything that is named in the list EXACTLY as they are there (some do not look towards -Y; follow the reference). The rules of the game walk, climb and bump on simple boxes that follow the outside of the old shapes: flat tops stay flat and at the same height within 5 cm, walls stay where they are within 10 cm. What goes into the ground in the reference goes equally deep and is open underneath.\n- No transparency anywhere: leaves, ivy and grass are solid shapes with painted detail. One material for the whole set, named 'set', besides the lit panes where they are named.\n- The mesh of every file is named 'hard'.\n- Blades and petals are single sheets (one layer of faces, seen from both sides: the material is double sided), slightly bent. Normals point mostly upwards.\n- The game sinks the clumps a little into sloping ground, as the reference shows.",
+  "models": [
+    {
+      "name": "tuft",
+      "what": "A small tuft of short grass.",
+      "triangles": 30
+    },
+    {
+      "name": "mead",
+      "what": "A broad clump of long meadow grass leaning outwards, two or three greens.",
+      "triangles": 48
+    },
+    {
+      "name": "flower-a",
+      "what": "Three daisies, cream white with yellow hearts, with leaves.",
+      "triangles": 48
+    },
+    {
+      "name": "flower-b",
+      "what": "Three golden yellow flowers like small marigolds, with leaves.",
+      "triangles": 48
+    },
+    {
+      "name": "flower-c",
+      "what": "Three sky blue flowers like cornflowers, with leaves.",
+      "triangles": 48
+    },
+    {
+      "name": "wheat",
+      "what": "A sheaf-like clump of ripe wheat in a field: heavy golden ears bending over.",
+      "triangles": 64
+    },
+    {
+      "name": "cabbage",
+      "what": "A plump cabbage with curled outer leaves.",
+      "triangles": 90
+    },
+    {
+      "name": "fern",
+      "what": "A fern, six broad fronds in a rosette, their toothed edge cut large.",
+      "triangles": 90
+    },
+    {
+      "name": "reed",
+      "what": "Reeds at the water with two or three brown bulrushes.",
+      "triangles": 80
+    },
+    {
+      "name": "hay",
+      "what": "A rounded haystack with a stick on top and a loose skirt of straw.",
+      "triangles": 200
+    },
+    {
+      "name": "bloom",
+      "what": "The flower bed that grows where a heart of brambles was healed: a low mound of moss with big, joyful pink and cream roses and small leaves. Shown once at a time, a reward.",
+      "triangles": 900
+    }
+  ],
+  "refs": [
+    "bramblepost/assets/tuft.glb",
+    "bramblepost/assets/mead.glb",
+    "bramblepost/assets/flower-a.glb",
+    "bramblepost/assets/flower-b.glb",
+    "bramblepost/assets/flower-c.glb",
+    "bramblepost/assets/wheat.glb",
+    "bramblepost/assets/cabbage.glb",
+    "bramblepost/assets/fern.glb",
+    "bramblepost/assets/reed.glb",
+    "bramblepost/assets/hay.glb",
+    "bramblepost/assets/bloom.glb",
+    "art-tool/models/style-house.jpg",
+    "art-tool/models/style-courier.jpg"
+  ]
+}
