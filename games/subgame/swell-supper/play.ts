@@ -338,16 +338,17 @@ export class Play {
     const { ctx, words: w } = this, m = (this.menu = new Panel(ctx, 60)), device = ctx.input.device, local = this.setup.mode === 'local';
     m.plate(0, 0, W * 2, H * 2, '#0c1c2a90', 0, -1);
     m.board(0, 0, 560, 420);
+    ctx.platform.mayLeave(true);
     m.title(0, 150, w.pause, 40);
     m.text(0, 82, device === 'touch' ? (local ? w.keys.many : w.keys.touch) : device === 'pad' ? w.keys.pad : local ? w.keys.keys : w.keys.solo, 20, PAL.dim, 'center', 470);
-    const close = (): void => { this.tap(); m.close(); this.menu = null; };
+    const close = (): void => { this.tap(); m.close(); this.menu = null; ctx.platform.mayLeave(false); };
     m.button(0, 10, 330, 70, 'main', close, w.resume, 28);
     if (!this.link) m.button(0, -70, 330, 66, 'side', () => { this.tap(); ctx.goto('play', this.setup); }, w.again, 25);
     m.button(0, this.link ? -70 : -146, 330, 66, 'side', () => { this.tap(); if (this.link) { this.room!.leave(); ctx.goto('title'); } else ctx.goto('setup', this.setup.mode); }, this.link ? w.home : w.list, 25);
   }
   private finish(broken: boolean): void {
     this.over = true;
-    this.menu?.close(); this.note?.p.close(); this.note = null;
+    this.menu?.close(); this.ctx.platform.mayLeave(false); this.note?.p.close(); this.note = null;
     const { ctx, words: w, g, setup } = this, { score, served, missed, lost } = this.w, stars = g.stars(score), saved = loadSaved(ctx), n = setup.level, record = !broken && stars > 0 && score > (saved.best[n] ?? 0);
     if (!broken) {
       saved.stars[n] = Math.max(saved.stars[n] ?? 0, stars); saved.best[n] = Math.max(saved.best[n] ?? 0, score); saved.last = stars && n < LEVELS.length - 1 ? n + 1 : n;
