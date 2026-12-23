@@ -18,7 +18,7 @@ let musicOn = false;
 export function startMusic(ctx: Ctx): void {
   if (musicOn) return;
   musicOn = true;
-  ctx.audio.music('forest', { volume: 0.28 });
+  ctx.audio.music('forest', { volume: 0.45 });
 }
 
 /** The forest floor under every board and list. */

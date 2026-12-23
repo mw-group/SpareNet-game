@@ -8,6 +8,7 @@ import * as FX from './effects';
 import { CELL, chip, look } from './look';
 import { moss, Panel, progress, showHelp, startMusic, TOOL_COLORS, total } from './pieces';
 import { around, BAD, basket, certain, count, done, EMPTY, GOOD, goodLeft, badLeft, HEARTS, hidden, pick, pointsOf, read, sign, startOf, STONE, turn } from './rules';
+import { hear } from './sounds';
 
 type Tool = 'turn' | 'pick' | 'sign';
 const TOOLS: Tool[] = ['turn', 'pick', 'sign'];
@@ -25,7 +26,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
   const b = read(BOARDS[level - 1].rows, BOARDS[level - 1].start);
   const state = startOf(b);
   const saved = progress(ctx);
-  const sound = (name: string, volume = 1, rate = 1): void => ctx.audio.play(name, { volume: volume, rate: rate });
+  const sound = (name: string, volume = 1, rate = 1): void => hear(ctx, name, { volume: volume, rate: rate });
   let tool: Tool = 'turn';
   /** A panel blocks everything. */
   let blocked = false;
