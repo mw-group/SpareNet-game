@@ -1,0 +1,326 @@
+{
+ "game": "upstairs-billiards",
+ "style": "Style: hand-painted 3D game art, painterly, rich but calm material texture, late evening palette of walnut brown, deep green, wine red and warm brass light, clean shapes. No text, no letters, no numbers, no logo.",
+ "items": [
+  {
+   "name": "btn-red",
+   "file": "assets/btn-red.png",
+   "size": [
+    270,
+    92
+   ],
+   "prompt": "A wide rounded rectangular game button seen straight from the front, lit evenly, about three times as wide as high: a thick slab of deep wine red lacquered wood, a thin polished brass rim, a soft light reflection along the upper edge and a thick darker lower edge that gives it depth, completely blank. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, rich but calm material texture, late evening palette of walnut brown, deep green, wine red and warm brass light, clean shapes. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    46,
+    42,
+    46,
+    44
+   ]
+  },
+  {
+   "name": "btn-gold",
+   "file": "assets/btn-gold.png",
+   "size": [
+    270,
+    92
+   ],
+   "prompt": "A wide rounded rectangular game button seen straight from the front, lit evenly, about three times as wide as high: a thick slab of warm honey coloured maple wood with fine grain, a thin polished brass rim, a soft light reflection along the upper edge and a thick darker lower edge that gives it depth, completely blank. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, rich but calm material texture, late evening palette of walnut brown, deep green, wine red and warm brass light, clean shapes. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    46,
+    42,
+    46,
+    44
+   ]
+  },
+  {
+   "name": "btn-green",
+   "file": "assets/btn-green.png",
+   "size": [
+    270,
+    92
+   ],
+   "prompt": "A wide rounded rectangular game button seen straight from the front, lit evenly, about three times as wide as high: a thick slab covered with deep green billiard cloth, a polished dark walnut frame, a thin polished brass rim, a soft light reflection along the upper edge and a thick darker lower edge that gives it depth, completely blank. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, rich but calm material texture, late evening palette of walnut brown, deep green, wine red and warm brass light, clean shapes. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    46,
+    42,
+    46,
+    44
+   ]
+  },
+  {
+   "name": "panel",
+   "file": "assets/panel.png",
+   "size": [
+    360,
+    360
+   ],
+   "prompt": "A square plate seen straight from the front, lit evenly: a frame of polished dark walnut with a thin inlaid line of brass and one small pale mother-of-pearl diamond in the middle of every side, a round brass screw at every corner, filled with very dark green billiard cloth. The middle is large, plain and dark. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, rich but calm material texture, late evening palette of walnut brown, deep green, wine red and warm brass light, clean shapes. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    52,
+    52,
+    52,
+    52
+   ]
+  },
+  {
+   "name": "plate",
+   "file": "assets/plate.png",
+   "size": [
+    300,
+    72
+   ],
+   "prompt": "One long low plate seen straight from the front, lit evenly: polished very dark walnut with a thin rim of aged brass, rounded ends, plain and completely blank. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, rich but calm material texture, late evening palette of walnut brown, deep green, wine red and warm brass light, clean shapes. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    34,
+    30,
+    34,
+    30
+   ],
+   "fill": true
+  },
+  {
+   "name": "btn-menu",
+   "file": "assets/btn-menu.png",
+   "size": [
+    76,
+    76
+   ],
+   "prompt": "A square game button with rounded corners seen straight from the front, lit evenly: dark polished walnut with a thin brass rim, three short thick cream bars one above the other in its middle, the menu symbol. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, rich but calm material texture, late evening palette of walnut brown, deep green, wine red and warm brass light, clean shapes. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "btn-view",
+   "file": "assets/btn-view.png",
+   "size": [
+    76,
+    76
+   ],
+   "prompt": "A square game button with rounded corners seen straight from the front, lit evenly: dark polished walnut with a thin brass rim, in its middle a simple cream symbol of an open eye. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, rich but calm material texture, late evening palette of walnut brown, deep green, wine red and warm brass light, clean shapes. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cue-gauge",
+   "file": "assets/cue-gauge.png",
+   "size": [
+    56,
+    420
+   ],
+   "prompt": "One single billiard cue standing exactly upright, seen straight from the front, lit evenly, the tip with blue chalk at the top, a pale maple shaft, a dark wrapped handle with brass rings at the bottom, thick and short like a toy so that it is easy to see. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, rich but calm material texture, late evening palette of walnut brown, deep green, wine red and warm brass light, clean shapes. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "fill": true
+  },
+  {
+   "name": "chalk",
+   "file": "assets/chalk.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "One small cube of blue billiard chalk with a round hollow worn into its top, dark green paper round its sides, a little blue dust. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, rich but calm material texture, late evening palette of walnut brown, deep green, wine red and warm brass light, clean shapes. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "trophy",
+   "file": "assets/trophy.png",
+   "size": [
+    220,
+    240
+   ],
+   "prompt": "One small old brass cup with two handles on a dark walnut foot, a billiard ball without any marking lying in the cup, polished, softly shining. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, rich but calm material texture, late evening palette of walnut brown, deep green, wine red and warm brass light, clean shapes. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "face-mina",
+   "file": "assets/face-mina.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A round portrait, head and shoulders, looking at the viewer, a plain dark green round background with a thin brass rim. A grown woman of about thirty who runs the bar: short dark hair with a wooden hair pin, a rolled up white shirt and a green apron, a cheerful open smile, a cloth over her shoulder. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, rich but calm material texture, late evening palette of walnut brown, deep green, wine red and warm brass light, clean shapes. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "fill": true
+  },
+  {
+   "name": "face-gan",
+   "file": "assets/face-gan.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A round portrait, head and shoulders, looking at the viewer, a plain dark green round background with a thin brass rim. A broad calm man of about fifty, a night taxi driver: short grey beard, a flat brown cap, a mustard yellow cardigan over a dark shirt, one eyebrow raised, a small friendly grin. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, rich but calm material texture, late evening palette of walnut brown, deep green, wine red and warm brass light, clean shapes. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "fill": true
+  },
+  {
+   "name": "face-ryo",
+   "file": "assets/face-ryo.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A round portrait, head and shoulders, looking at the viewer, a plain dark green round background with a thin brass rim. An elegant woman of about seventy, once a champion: silver hair combed back, round dark glasses pushed up on her forehead, a wine red velvet waistcoat over a black shirt, a pearl brooch, a sharp and kind look. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, rich but calm material texture, late evening palette of walnut brown, deep green, wine red and warm brass light, clean shapes. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "fill": true
+  },
+  {
+   "name": "face-you",
+   "file": "assets/face-you.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A round portrait, head and shoulders, looking at the viewer, a plain dark green round background with a thin brass rim. A plain polished pale ivory billiard ball wearing a small dark green waiter's bow tie below it, standing before the background, funny and friendly, no face. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, rich but calm material texture, late evening palette of walnut brown, deep green, wine red and warm brass light, clean shapes. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "fill": true
+  },
+  {
+   "name": "face-guest",
+   "file": "assets/face-guest.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A round portrait, head and shoulders, looking at the viewer, a plain dark green round background with a thin brass rim. A plain polished wine red billiard ball wearing a small brass monocle on a chain, standing before the background, funny and friendly, no face. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, rich but calm material texture, late evening palette of walnut brown, deep green, wine red and warm brass light, clean shapes. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "fill": true
+  },
+  {
+   "name": "bg-title",
+   "file": "assets/bg-title.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "A billiard room on the upper floor of an old house on a rainy evening, a wide picture: on the right a billiard table with dark green cloth under three hanging lamps, a few plain coloured balls and a cue on it, warm light, behind it two tall windows with rain and blurred coloured lights of the street, a small bar with bottles far back. The left half is calm dark green wallpaper and shadow. Nobody. Style: hand-painted 3D game art, painterly, rich but calm material texture, late evening palette of walnut brown, deep green, wine red and warm brass light, clean shapes. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1200,
+    675
+   ],
+   "prompt": "Seen from low behind the white cue ball: a billiard cue points over green cloth at a tight triangle of glossy coloured balls without any markings, lit by three warm hanging lamps, a soft trail of light behind the white ball, a cosy old room with two rainy windows, brass and walnut in the dark behind. Nobody. Style: hand-painted 3D game art, painterly, rich but calm material texture, late evening palette of walnut brown, deep green, wine red and warm brass light, clean shapes. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "window0",
+   "file": "blender/tex/window0.png",
+   "size": [
+    320,
+    512
+   ],
+   "prompt": "The view out of an upper floor window at night in the rain: across a narrow street old houses with a few warm lit windows, blurred red and teal glow of shop lamps below, wet roofs, rain drops running down the glass. No window frame, only the view. Style: hand-painted 3D game art, painterly, rich but calm material texture, late evening palette of walnut brown, deep green, wine red and warm brass light, clean shapes. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "window1",
+   "file": "blender/tex/window1.png",
+   "size": [
+    320,
+    512
+   ],
+   "prompt": "The view out of an upper floor window at night in the rain: a street corner far below with one amber street lamp and an umbrella shop awning, a railway bridge with a lit train behind the roofs, blurred lights, rain drops running down the glass. No window frame, only the view. Style: hand-painted 3D game art, painterly, rich but calm material texture, late evening palette of walnut brown, deep green, wine red and warm brass light, clean shapes. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "board",
+   "file": "blender/tex/board.png",
+   "size": [
+    416,
+    256
+   ],
+   "prompt": "An old black slate board with a faint wiped haze of chalk and four thin chalk lines that divide it into columns, otherwise empty. Seen straight from the front, flat, the picture fills the whole square to every edge, light is even everywhere. Style: hand-painted 3D game art, painterly, rich but calm material texture, late evening palette of walnut brown, deep green, wine red and warm brass light, clean shapes. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "clock",
+   "file": "blender/tex/clock.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "The round cream face of an old wall clock that fills the whole square, twelve plain short black strokes instead of numbers, two black hands at ten past ten, a tiny brass centre, soft yellowed edge. Seen straight from the front, flat, the picture fills the whole square to every edge, light is even everywhere. Style: hand-painted 3D game art, painterly, rich but calm material texture, late evening palette of walnut brown, deep green, wine red and warm brass light, clean shapes. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "poster0",
+   "file": "blender/tex/poster0.png",
+   "size": [
+    256,
+    344
+   ],
+   "prompt": "An old printed poster on cream paper: a big plain orange ball flying over a dark green city at night like a moon, a few cream stars, simple flat shapes, two or three colours, a wide empty border. Seen straight from the front, flat, the picture fills the whole square to every edge, light is even everywhere. Style: hand-painted 3D game art, painterly, rich but calm material texture, late evening palette of walnut brown, deep green, wine red and warm brass light, clean shapes. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "poster1",
+   "file": "blender/tex/poster1.png",
+   "size": [
+    256,
+    344
+   ],
+   "prompt": "An old printed poster on teal paper: a crane bird standing on one leg on a plain red ball, simple flat shapes, cream and red, a wide empty border. Seen straight from the front, flat, the picture fills the whole square to every edge, light is even everywhere. Style: hand-painted 3D game art, painterly, rich but calm material texture, late evening palette of walnut brown, deep green, wine red and warm brass light, clean shapes. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "paint0",
+   "file": "blender/tex/paint0.png",
+   "size": [
+    448,
+    256
+   ],
+   "prompt": "An old oil painting: a small harbour at dusk with fishing boats, a long orange streak of light on dark blue water, thick brush strokes. Seen straight from the front, flat, the picture fills the whole square to every edge, light is even everywhere. Style: hand-painted 3D game art, painterly, rich but calm material texture, late evening palette of walnut brown, deep green, wine red and warm brass light, clean shapes. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "paint1",
+   "file": "blender/tex/paint1.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "An old oil painting: a still life with a glass of amber tea, three pears and a folded green cloth on a dark table, thick brush strokes. Seen straight from the front, flat, the picture fills the whole square to every edge, light is even everywhere. Style: hand-painted 3D game art, painterly, rich but calm material texture, late evening palette of walnut brown, deep green, wine red and warm brass light, clean shapes. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "rug",
+   "file": "blender/tex/rug.png",
+   "size": [
+    512,
+    352
+   ],
+   "prompt": "A whole old woven carpet seen exactly from above, wine red with a dark blue border and small regular cream and brass coloured diamond patterns, a calm large middle field, worn a little. Seen straight from the front, flat, the picture fills the whole square to every edge, light is even everywhere. Style: hand-painted 3D game art, painterly, rich but calm material texture, late evening palette of walnut brown, deep green, wine red and warm brass light, clean shapes. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "wallpaper",
+   "file": "blender/tex/wallpaper.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Old wallpaper in deep bottle green with broad quiet vertical stripes and a small regular pattern of slightly lighter fern leaves, very low contrast. Seen straight from the front, flat, the picture fills the whole square to every edge, light is even everywhere. Style: hand-painted 3D game art, painterly, rich but calm material texture, late evening palette of walnut brown, deep green, wine red and warm brass light, clean shapes. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false,
+   "wrap": true
+  }
+ ]
+}
