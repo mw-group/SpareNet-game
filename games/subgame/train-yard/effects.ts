@@ -1,6 +1,6 @@
 // What every event in the yard looks like in particles: steam, sawdust, paper in the colours of the trains.
 // The mat is bright, so most of it is plain colour and only gold glows. Short bursts, nothing flickers.
-import type { ParticleDef } from '../../../../engine/api/fx';
+import type { ParticleDef } from '../../../engine/api/fx';
 
 /** Steam from the chimney of a running engine. */
 export const steam: ParticleDef = { look: 'smoke', life: [0.7, 1.1], speed: [8, 24], angle: 90, spread: 60, gravity: -20, area: 3, size: [12, 34], color: '#ffffff', alpha: [0, 0.55, 0], spin: [6, 20] };
