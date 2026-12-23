@@ -4,7 +4,7 @@ from PIL import Image,ImageDraw,ImageFilter
 from math import *
 import sys,sculpt
 tex=Image.open('tmp/set.jpg')
-def draw(s,ang,W,tilt=6,ss=2,scale=None):
+def draw(s,ang,W,tilt=6,ss=2,scale=None,pivot=None,hits=None):
  a,b=radians(ang),radians(tilt)
  R=np.array([[cos(a),-sin(a),0],[-sin(a)*sin(b),-cos(a)*sin(b),-cos(b)],[-sin(a)*cos(b),-cos(a)*cos(b),-sin(b)]])
  R[2]=np.cross(R[1],R[0])
@@ -18,11 +18,11 @@ def draw(s,ang,W,tilt=6,ss=2,scale=None):
  lo,hi=upper.min(0),upper.max(0)
  d=W*ss
  scl=d*.91/max((hi-lo)[:2]) if scale==None else scale*ss
- q=(q-(lo+hi)*.5)*scl+d*.5
+ q=(q-((lo+hi)*.5 if pivot is None else np.asarray(pivot)))*scl+d*.5
  cache={}
  buf=np.full((d,d),-np.inf)
  out=np.zeros((d,d,4),np.uint8)
- for tri,st in zip(f,uv):
+ for idx,(tri,st) in enumerate(zip(f,uv)):
   A,B,C=q[tri]
   u,v=B-A,C-A
   det=u[0]*v[1]-u[1]*v[0]
@@ -38,6 +38,7 @@ def draw(s,ang,W,tilt=6,ss=2,scale=None):
   inside=(l>=-1.e-7)&(m>=-1.e-7)&(l+m<=1.0000001)&(old<z)&(b0+(b1-b0)*l+(b2-b0)*m>=-.0001)
   if not inside.any():continue
   old[inside]=z[inside]
+  if hits is not None: hits[y0:y1,x0:x1][inside]=np.stack([np.full(inside.sum(),idx),l[inside],m[inside]],1)
   e,h=st[1]-st[0],st[2]-st[0]
   mip=max(0,min(5,round(log2(max(1.,sqrt(abs((e[0]*h[1]-e[1]*h[0])/det)))))))
   if mip not in cache:cache[mip]=np.asarray(tex.resize((1024>>mip,)*2,Image.Resampling.BILINEAR))

@@ -4,7 +4,7 @@ import json,struct,os
 from pathlib import Path
 import numpy as np
 from sculpt import build
-limits={'oak':340,'oak-far':50,'pine':220,'pine-far':36,'birch':270,'birch-far':40,'old':2200,'old-far':220,'snag':420,'snag-far':48,'briar':1600,'briar-far':260,'bush':110}
+limits={'oak':340,'oak-far':50,'pine':220,'pine-far':48,'birch':270,'birch-far':40,'old':2200,'old-far':220,'snag':420,'snag-far':48,'briar':1600,'briar-far':260,'bush':130}
 def write(name,p,tri,uv,normals=None):
  assert len(tri)<=limits[name]
  p=np.array(p,float)

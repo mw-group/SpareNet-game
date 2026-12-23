@@ -22,8 +22,12 @@ def run(p,*args):
  subprocess.run(['python3',p,*args],check=True)
 clock('modules')
 atlas=Path('tmp/set.jpg')
-if not atlas.exists() or any(Path(n).stat().st_mtime>atlas.stat().st_mtime for n in ('atlas.py','sculpt.py','distance.py','texels.py','canopy.py','layout.py','clouds.png','spruce.png','leaves.png','grain.png','florets.png','concept.png')):
+# Keep the accepted JPEG verbatim even after a clean build.
+source=Path('revision/set.jpg')
+if not source.exists():
  run('atlas.py')
+elif not atlas.exists() or atlas.read_bytes()!=source.read_bytes():
+ atlas.write_bytes(source.read_bytes())
 clock('texture')
 scene=bpy.context.scene
 bpy.ops.object.select_all(action='SELECT')
@@ -90,7 +94,11 @@ def render(grid,side,name,tilt=7):
  scene.render.filepath=str(root/('tmp/'+name+'.png'));bpy.ops.render.render(write_still=True)
  for ob in items+[cam]:bpy.data.objects.remove(ob,do_unlink=True)
  for me in copies.values():bpy.data.meshes.remove(me)
-names=[a for a in args if not a.startswith('+')] or list(pack.limits)
+# A clean build generates all 13 meshes. Preserve accepted files on
+# incremental runs unless a model is explicitly requested.
+names=[a for a in args if not a.startswith('+')]
+if not names:
+ names=[n for n in pack.limits if '+check' in args or n in ('bush','pine-far') or not Path('out',n+'.glb').exists()]
 shapes={}
 clock('scene')
 for n in names:

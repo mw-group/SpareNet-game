@@ -144,7 +144,7 @@ def build(n):
  if n in ['birch','oak']:treetop(s,start_tree(s,n=='birch'),n)
  elif n=='pine':pine(s)
  else:globals()[n.replace('-','_')](s)
- if n in ('oak-far','pine-far','old-far','birch-far'):
+ if n in ('oak-far','old-far','birch-far'):
   from distance import match
   match(s,n[:-4])
  # Discard the unused grid points in the post-office cutout.
@@ -331,49 +331,9 @@ def groom(big,counts):
   if done and _>31:break
  return paths
 def bush(s):
- def rim(i,a,z,r,off,scallop,dip):
-  k=.84*cos(5*a+.7)+.45*cos(a*3-2)+.24*cos(2*a-1.3)
-  t=a+off;w=r*(1+scallop*k)
-  return V(.025+1.091*w*cos(t)-.081*z,.022+.707*w*sin(t),z-dip*k+.043*sin(t+3.1))
- prev=s.loop(10,lambda i,a:V(.025+.716*cos(a),.014+.515*sin(a),-.149))
- val=.993
- # The bloom tile was painted over a crop of the same leaf painting.
- # Project its surrounding edges back onto that crop, to the texel.
- box=(47,105,153,192)
- left,top,right,base=box
- U=[.5*(1-(right-left)/285), (left+1.55)/285,(right-2.55)/285]
- v1=(base-3.1)/257
- v2=(top+1.7)/257
- for j,(m,z,r,ofs,k,delta,b) in enumerate([(15,.206,.862,-.09,.114,.085,v1),(15,.552,.929,-.032,.077,.078,v2),(9,.827,.696,.126,.079,.049,.22),(6,.973,.337,.175,.057,.024,.093)]):
-  H=s.loop(m,lambda i,a:rim(i,a,z,r,ofs,k,delta))
-  if j==1:
-   for i in range(m):
-    L=[prev[i],prev[(i+1)%m],H[(i+1)%m],H[i]]
-    if i%3==1:
-     C=np.mean([s.p[k] for k in L],axis=0)
-     d=unit(C-V(.0,0,.214));c=s.pt(C+.042*d)
-     coords=[(.015,.975),(.985,.975),(.985,.025),(.015,.025)]
-     for l in range(4):
-      s.face([L[l-1],L[l],c],'bloom',[coords[l-1],coords[l],(.5,.49)])
-    else:
-     u,v=(0,U[1]) if i%3==0 else (U[2],1.)
-     s.face(L,'birch',[(u,v1),(v,v1),(v,v2),(u,v2)])
-  elif j==0 or j==2:
-   start=len(s.f)
-   s.band(prev,H,'birch',val,b,5)
-   x,y,w,h=rects['birch']
-   for i in range(start,len(s.f)):
-    for k,idx in enumerate(s.f[i]):
-     ring=H if not j else prev
-     if idx in ring:
-      col=ring.index(idx)%3
-      if col:s.uv[i][k]=((x+pad+.5+(w-11)*U[col])/1024,s.uv[i][k][1])
-  else:s.band(prev,H,'birch',val,b,2)
-  prev=H;val=b
- s.cap(prev,s.pt(V(-.155,.031,1.047)),'birch',val,.003)
- P=np.array(s.p)
- P[:,:2]=[-.977,-.683]+(P[:,:2]-P[:,:2].min(0))*[2.031,1.403]/np.ptp(P[:,:2],0)
- s.p=list(P)
+ from cushion import hedge
+ hedge(s)
+
 def simple_tree(s,n):
  # Closed distance profiles are built from the same trunk shoulder,
  # undercut, outer contour and apex heights.
@@ -395,7 +355,9 @@ def simple_tree(s,n):
  s.cap(L,s.pt(V(*top)),tex,vt[-1],.01)
 
 def oak_far(s):fork_distance(s)
-def pine_far(s):simple_tree(s,'pine')
+def pine_far(s):
+ from hemlock import profile
+ profile(s)
 def birch_far(s):simple_tree(s,'birch')
 def old_far(s):
  # All six limbs receive their own open window in the distance model.
