@@ -9,7 +9,11 @@ import '../state.dart';
 import '../theme.dart';
 import '../widgets.dart';
 
-const categories = ['action', 'puzzle', 'arcade', 'platformer', 'shooter', 'sports', 'casual', 'strategy', 'story'];
+// The same genres, in the same order, as server/taxonomy.ts.
+const categories = [
+  'arcade', 'action', 'shooter', 'puzzle', 'runner', 'racing', 'sports', 'strategy', 'rpg', 'arpg', 'adventure',
+  'simulation', 'board', 'rhythm', 'dressup', 'raising', 'horror', 'sandbox', 'party', 'educational', 'casual',
+];
 const _sorts = ['popular', 'new', 'liked', 'name'];
 
 class SearchScreen extends StatefulWidget {

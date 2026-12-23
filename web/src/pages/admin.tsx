@@ -1,9 +1,10 @@
 // Company admin: review queue, listing, featured row, creators and invitations.
 
-import { ArrowDown, ArrowUp, Ban, Bot, Check, Copy, Eye, EyeOff, MailPlus, Search, ShieldAlert, ShieldCheck, Star, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, Ban, Bot, Check, Copy, Eye, EyeOff, MailPlus, Search, ShieldAlert, ShieldCheck, Star, Tags, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { api, errorText, refreshAll, useApi } from '../api';
-import { STATUS_TONE, categoryName, day, statusName, usd, RATINGS, ratingName, type Game, type GameStatus } from '../data';
+import { CATEGORIES, STATUS_TONE, categoryName, day, statusName, usd, RATINGS, ratingName, type Game, type GameStatus } from '../data';
+import { MAX_TAGS, TagPicker, type Tag } from '../tags';
 import { compact, useT, type T } from '../i18n';
 import { navigate } from '../router';
 import { Button, Card, Cover, Empty, Field, IconButton, Modal, PageHead, Pager, Pill, Select, Stat, Table, copyText, cx, inputClass, toast, usePaged } from '../ui';
@@ -132,6 +133,7 @@ export function AllGamesPage() {
   const [status, setStatus] = useState('all');
   const [query, setQuery] = useState('');
   const [confirm, setConfirm] = useState<Game | null>(null);
+  const [tagging, setTagging] = useState<{ game: Game; tags: Tag[] } | null>(null);
   const rows = useMemo(() => (games.data?.games ?? []).filter((x) => (status === 'all' || x.status === status) && (x.title + ' ' + x.creator).toLowerCase().includes(query.toLowerCase())), [games.data, status, query]);
   const paged = usePaged(rows);
   const act = async (path: string, body: unknown, done?: string) => {
@@ -154,11 +156,13 @@ export function AllGamesPage() {
       <Card>
         {rows.length ? (
           <>
-            <Table head={<tr><th>{t('common.game')}</th><th>{t('common.status')}</th><th className="text-right">{t('common.plays')}</th><th className="text-right">{t('admin.likes')}</th><th>{t('common.ageRating')}</th><th>{t('admin.featured')}</th><th /></tr>}>
+            <Table head={<tr><th>{t('common.game')}</th><th>{t('common.status')}</th><th>{t('common.genre')}</th><th>{t('common.tags')}</th><th>{t('common.ageRating')}</th><th className="text-right">{t('common.plays')}</th><th className="text-right">{t('admin.likes')}</th><th>{t('admin.featured')}</th><th /></tr>}>
               {paged.rows.map((x) => (
                 <tr key={x.id}>
                   <td><GameCell game={x} t={t} /></td>
                   <td><Pill tone={STATUS_TONE[x.status]}>{statusName(x.status, t)}</Pill></td>
+                  <td><Select value={x.category} className="w-40" onChange={(category) => act(`/admin/games/${x.id}/category`, { category }, t('admin.genreChanged'))} options={CATEGORIES.map((c) => ({ value: c, label: categoryName(c, t) }))} /></td>
+                  <td><Button size="sm" data-edit-tags={x.id} onClick={() => setTagging({ game: x, tags: x.tags ?? [] })}><Tags size={15} /><span className="num">{x.tags?.length ?? 0}</span></Button></td>
                   <td><Select value={x.rating} className="w-32" onChange={(rating) => act(`/admin/games/${x.id}/rating`, { rating }, t('admin.ratingChanged'))} options={RATINGS.map((r) => ({ value: r, label: ratingName(r, t) }))} /></td>
                   <td className="num text-right">{compact(x.plays)}</td>
                   <td className="num text-right">{compact(x.likes)}</td>
@@ -187,6 +191,13 @@ export function AllGamesPage() {
           onSubmit={() => { act(`/admin/games/${confirm.id}/status`, { status: 'unlisted' }, t('admin.unlisted')); setConfirm(null); }}
           footer={<><Button onClick={() => setConfirm(null)}>{t('common.cancel')}</Button><Button kind="danger" type="submit">{t('admin.unlist')}</Button></>}>
           <p className="text-dim">{t('admin.playersWillNoLonger', { title: confirm.title })}</p>
+        </Modal>
+      )}
+      {tagging && (
+        <Modal title={t('admin.tagsOf', { title: tagging.game.title })} wide onClose={() => setTagging(null)}
+          onSubmit={() => { act(`/admin/games/${tagging.game.id}/tags`, { tags: tagging.tags }, t('admin.tagsChanged')); setTagging(null); }}
+          footer={<><Button onClick={() => setTagging(null)}>{t('common.cancel')}</Button><Button kind="primary" type="submit">{t('common.save')}</Button></>}>
+          <TagPicker value={tagging.tags} max={MAX_TAGS} onChange={(tags) => setTagging({ ...tagging, tags })} />
         </Modal>
       )}
     </>

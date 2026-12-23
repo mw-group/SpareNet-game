@@ -60,6 +60,8 @@ create table if not exists games (
   title        text not null,
   blurb        text not null default '',
   category     text not null,
+  -- Tags from server/taxonomy.ts, stored as ",a,b," (empty when there are none).
+  tags         text not null default '',
   orientation  text not null check (orientation in ('portrait', 'landscape')),
   cover_a      text not null,
   cover_b      text not null,

@@ -18,6 +18,7 @@ export function openLocal(file: string): Db {
   if (!has('games', 'online')) db.exec('alter table games add column online integer not null default 0');
   if (!has('games', 'screen_h')) db.exec('alter table games add column screen_h integer not null default 0');
   if (!has('users', 'bio')) db.exec(`alter table users add column bio text not null default ''`);
+  if (!has('games', 'tags')) db.exec(`alter table games add column tags text not null default ''`);
   if (!has('jobs', 'go')) db.exec('alter table jobs add column go integer not null default 0');
   if (!has('jobs', 'cost_micro')) db.exec('alter table jobs add column cost_micro integer not null default 0');
   return {

@@ -13,6 +13,7 @@ import { Link, navigate } from '../router';
 import { notePlayed, usePlayHistory } from '../history';
 import { HomeShelves } from './discover';
 import { ManualDialog } from './manual';
+import { tagName } from '../tags';
 import { PadGuideDialog } from './pad-guide';
 import { BirthFields } from './profile';
 import { Comments, RankCard } from './social';
@@ -872,7 +873,7 @@ export function GamePage({ id }: { id: string }) {
             <h1 className="text-2xl font-semibold tracking-tight">{game.title}</h1>
             <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-dim">
               <span>{t('player.by')} <span className="text-ink">{game.creator}</span></span>
-              <Pill>{categoryName(game.category, t)}</Pill>
+              <Link to={'/browse?c=' + game.category}><Pill>{categoryName(game.category, t)}</Pill></Link>
               <Pill tone={game.rating === 'all' ? 'neutral' : 'warn'}>{ratingName(game.rating, t)}</Pill>
               <span className="num flex items-center gap-1"><Users size={14} />{compact(game.plays)}</span>
               <span className="num flex items-center gap-1"><Clock size={14} />{t('common.min', { minutes: game.minutes })}</span>
@@ -888,6 +889,11 @@ export function GamePage({ id }: { id: string }) {
           </div>
         </div>
         <p className="mt-4 text-dim">{game.blurb}</p>
+        {!!game.tags?.length && (
+          <div className="mt-3 flex flex-wrap gap-1.5" data-game-tags>
+            {game.tags.map((tag) => <Link key={tag} to={'/browse?t=' + tag} className="rounded-full border border-line px-2.5 py-1 text-[13px] text-dim transition hover:border-pri hover:text-ink">{tagName(tag, t)}</Link>)}
+          </div>
+        )}
         <Comments gameId={game.id} open={listed} />
       </div>
       <aside className="min-w-0 space-y-6">

@@ -1,9 +1,10 @@
 // The system prompts of the pipeline: prompts/<step>.md with its {{SLOTS}} filled in.
 
+import { CATEGORIES as TAXONOMY } from '../server/taxonomy.ts';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-export const CATEGORIES = ['action', 'puzzle', 'arcade', 'platformer', 'shooter', 'sports', 'casual', 'strategy', 'story'];
+export const CATEGORIES: readonly string[] = TAXONOMY;
 /** The longest program the planner should aim for, in lines. */
 export const MAX_LINES = 500;
 /** API files every game may use, whatever its kind. */

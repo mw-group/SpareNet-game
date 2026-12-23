@@ -2,6 +2,7 @@
 // Node (local development) and on Cloudflare Workers (production). All routes live under /api/.
 
 import type { Db, Row, Value } from './db.ts';
+import { CATEGORIES, cleanTags, packTags, unpackTags, type Category } from './taxonomy.ts';
 
 export interface Deps {
   db: Db;
@@ -55,7 +56,7 @@ export const SETTINGS: Record<string, { kind: 'text' | 'number'; value: string; 
   gen_pictures: { kind: 'text', value: 'off' },
   invite_credit_usd: { kind: 'number', value: '50', min: 0, max: 10000 },
 };
-const CATEGORIES = ['action', 'puzzle', 'arcade', 'platformer', 'shooter', 'sports', 'casual', 'strategy', 'story'];
+const isCategory = (c: string): c is Category => (CATEGORIES as readonly string[]).includes(c);
 
 interface User { id: string; email: string; name: string; role: 'player' | 'creator' | 'admin'; banned_at: string | null; birth: string | null; bio: string }
 
@@ -124,7 +125,7 @@ function screenOf(g: Row): [number, number] {
 /** What the site shows of a game. */
 function publicGame(g: Row, extra: Record<string, unknown> = {}) {
   return {
-    id: g.id, title: g.title, blurb: g.blurb, category: g.category, orientation: g.orientation,
+    id: g.id, title: g.title, blurb: g.blurb, category: g.category, tags: unpackTags(g.tags), orientation: g.orientation,
     cover: [g.cover_a, g.cover_b], status: g.status, featured: Number(g.featured) > 0, playable: g.playable === 1,
     minutes: g.minutes, screen: screenOf(g), players: g.players ?? 1, online: Number(g.online) > 0, rating: g.rating ?? 'all', plays: g.plays, likes: g.likes ?? 0, creator: g.creator ?? '', created: g.created_at, updated: g.updated_at,
     reviewNote: g.review_note ?? null, ...extra,
@@ -340,8 +341,10 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     const where = [`g.status = 'listed'`];
     const params: Value[] = [];
     // One genre or several, separated by commas.
-    const cats = (url.searchParams.get('category') ?? '').split(',').filter((c) => CATEGORIES.includes(c));
+    const cats = (url.searchParams.get('category') ?? '').split(',').filter(isCategory);
     if (cats.length) { where.push(`g.category in (${cats.map(() => '?').join(', ')})`); params.push(...cats); }
+    // Tags, separated by commas: a game must carry every one of them.
+    for (const tag of cleanTags(url.searchParams.get('tags'))) { where.push(`g.tags like ?`); params.push(`%,${tag},%`); }
     // Every word must be somewhere in the title, the description or the creator's name.
     const q = (url.searchParams.get('q') ?? '').trim().slice(0, 60);
     for (const word of q.split(/\s+/).filter(Boolean).slice(0, 5)) {
@@ -542,12 +545,13 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     need(idea.length >= 4, 400, 'no_idea', 'Describe the game in a sentence first.');
     need(await balance(u.id) > 0, 402, 'no_credit', 'Your creation credit is used up.');
     const title = str(b.title, 60) || idea.split(/[.。!！?？\n]/)[0].slice(0, 40);
-    const category = CATEGORIES.includes(str(b.category, 20)) ? str(b.category, 20) : 'casual';
+    const category = isCategory(str(b.category, 20)) ? str(b.category, 20) : 'casual';
+    const tags = packTags(cleanTags(b.tags));
     const orientation = b.orientation === 'landscape' ? 'landscape' : 'portrait';
     let id = slug(title) || 'game';
     if (await db.get(`select 1 as x from games where id = ?`, id)) id = `${id}-${token().slice(0, 6)}`;
-    await db.run(`insert into games(id, owner_id, title, blurb, category, orientation, cover_a, cover_b, created_at, updated_at) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      id, u.id, title, '', category, orientation, '#2a1f6b', '#0b0c10', now, now);
+    await db.run(`insert into games(id, owner_id, title, blurb, category, tags, orientation, cover_a, cover_b, created_at, updated_at) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      id, u.id, title, '', category, tags, orientation, '#2a1f6b', '#0b0c10', now, now);
     await db.run(`insert into versions(game_id, n, prompt, created_at) values (?, 1, ?, ?)`, id, idea, now);
     // The job is only queued here. The generation worker (gen/worker.ts) runs it once a member of staff has started it;
     // this server never calls a model itself.
@@ -672,6 +676,22 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     await db.run(`insert into reviews(game_id, verdict, by_kind, by_id, note, at) values (?, ?, 'admin', ?, ?, ?)`, m[1], verdict, a.id, note || null, now);
     await record('review_' + verdict, m[1], note);
     return json({ ok: true });
+  }
+  // Staff may put any game into another genre and change its tags.
+  if ((m = match('POST', /^\/api\/admin\/games\/([a-z0-9-]+)\/category$/))) {
+    admin();
+    const category = String((await body(req)).category ?? '');
+    need(isCategory(category), 400, 'bad_category', 'Choose one of the genres.');
+    need((await db.run(`update games set category = ?, updated_at = ? where id = ?`, category, now, m[1])) === 1, 404, 'no_game', 'This game does not exist.');
+    await record('category', m[1], category);
+    return json({ ok: true });
+  }
+  if ((m = match('POST', /^\/api\/admin\/games\/([a-z0-9-]+)\/tags$/))) {
+    admin();
+    const tags = cleanTags((await body(req)).tags);
+    need((await db.run(`update games set tags = ?, updated_at = ? where id = ?`, packTags(tags), now, m[1])) === 1, 404, 'no_game', 'This game does not exist.');
+    await record('tags', m[1], tags.join(' '));
+    return json({ ok: true, tags });
   }
   if ((m = match('POST', /^\/api\/admin\/games\/([a-z0-9-]+)\/rating$/))) {
     admin();

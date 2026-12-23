@@ -5,6 +5,8 @@ import { ChevronRight, Clock, Heart, Search, SlidersHorizontal, Smartphone, User
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { errorText, useApi } from '../api';
 import { CATEGORIES, categoryName, day, type Category, type Game } from '../data';
+import { TagPicker, chipClass, type Tag } from '../tags';
+import { cleanTags } from '../../../server/taxonomy';
 import { usePlayHistory } from '../history';
 import { compact, useT, type T } from '../i18n';
 import { Link } from '../router';
@@ -177,7 +179,7 @@ const DAYS = ['7', '30', '90', '365'];
 const LENGTHS: Record<string, string> = { short: 'max_minutes=3', medium: 'min_minutes=4&max_minutes=10', long: 'min_minutes=11' };
 const SORTS = ['popular', 'new', 'liked', 'short', 'name'];
 
-interface Filters { rating: string; players: string; q: string; cats: Category[]; days: string; screen: string; length: string; sort: string }
+interface Filters { rating: string; players: string; q: string; cats: Category[]; tags: Tag[]; days: string; screen: string; length: string; sort: string }
 
 function readFilters(): Filters {
   const p = new URLSearchParams(location.search);
@@ -185,6 +187,7 @@ function readFilters(): Filters {
   return {
     q: (p.get('q') ?? '').trim().slice(0, 60),
     cats: (p.get('c') ?? '').split(',').filter((c): c is Category => CATEGORIES.includes(c as Category)),
+    tags: cleanTags(p.get('t')),
     rating: pick('r', ['all', '12', '15']), players: pick('p', ['2']), days: pick('d', DAYS), screen: pick('o', ['portrait', 'landscape']), length: pick('len', Object.keys(LENGTHS)), sort: pick('s', SORTS) || 'popular',
   };
 }
@@ -194,6 +197,7 @@ function address(f: Filters): string {
   const p = new URLSearchParams();
   if (f.q) p.set('q', f.q);
   if (f.cats.length) p.set('c', f.cats.join(','));
+  if (f.tags.length) p.set('t', f.tags.join(','));
   if (f.days) p.set('d', f.days);
   if (f.screen) p.set('o', f.screen);
   if (f.players) p.set('p', f.players);
@@ -220,17 +224,18 @@ export function SearchPage() {
   const ask = new URLSearchParams({ sort: f.sort, limit: '100' });
   if (f.q) ask.set('q', f.q);
   if (f.cats.length) ask.set('category', f.cats.join(','));
+  if (f.tags.length) ask.set('tags', f.tags.join(','));
   if (f.days) ask.set('days', f.days);
   if (f.screen) ask.set('orientation', f.screen);
   if (f.players) ask.set('players', f.players);
   if (f.rating) ask.set('rating', f.rating);
   const list = useApi<GameList>('/games?' + ask + (f.length ? '&' + LENGTHS[f.length] : ''));
   const games = list.data?.games ?? [];
-  const active = (f.q ? 1 : 0) + f.cats.length + (f.days ? 1 : 0) + (f.screen ? 1 : 0) + (f.length ? 1 : 0) + (f.players ? 1 : 0) + (f.rating ? 1 : 0);
-  const clear = () => { setWords(''); setF({ rating: '', players: '', q: '', cats: [], days: '', screen: '', length: '', sort: f.sort }); };
+  const active = (f.q ? 1 : 0) + f.cats.length + f.tags.length + (f.days ? 1 : 0) + (f.screen ? 1 : 0) + (f.length ? 1 : 0) + (f.players ? 1 : 0) + (f.rating ? 1 : 0);
+  const clear = () => { setWords(''); setF({ rating: '', players: '', q: '', cats: [], tags: [], days: '', screen: '', length: '', sort: f.sort }); };
   const toggle = (c: Category) => set({ cats: f.cats.includes(c) ? f.cats.filter((x) => x !== c) : [...f.cats, c] });
   const label = 'mb-1.5 block text-[13px] font-medium text-dim';
-  const chip = (on: boolean) => cx('rounded-full border px-3 py-1.5 text-[13px] transition', on ? 'border-pri bg-pri text-pri-ink' : 'border-line bg-card text-dim hover:text-ink');
+  const chip = chipClass;
 
   const panel = (
     <div className="space-y-5">
@@ -239,6 +244,10 @@ export function SearchPage() {
         <div className="flex flex-wrap gap-1.5">
           {CATEGORIES.map((c) => <button key={c} type="button" aria-pressed={f.cats.includes(c)} onClick={() => toggle(c)} className={chip(f.cats.includes(c))}>{categoryName(c, t)}</button>)}
         </div>
+      </div>
+      <div>
+        <span className={label}>{t('common.tags')}</span>
+        <TagPicker stacked value={f.tags} onChange={(tags) => set({ tags })} />
       </div>
       <div>
         <span className={label}>{t('discover.published')}</span>

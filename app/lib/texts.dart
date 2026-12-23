@@ -41,8 +41,10 @@ class Texts {
       'me.language': 'Language', 'me.history': 'Played on this device', 'me.clear': 'Clear', 'me.noHistory': 'Games you play appear here.',
       'me.website': 'Open the website', 'me.account': 'Account', 'me.accountSoon': 'Signing in comes in a later version. Until then scores, likes and friends are on the website.',
       'common.retry': 'Try again', 'common.offline': 'The site could not be reached', 'common.error': 'Something went wrong ({code})',
-      'cat.action': 'Action', 'cat.puzzle': 'Puzzle', 'cat.arcade': 'Arcade', 'cat.platformer': 'Platformer', 'cat.shooter': 'Shooter',
-      'cat.sports': 'Sports', 'cat.casual': 'Casual', 'cat.strategy': 'Strategy', 'cat.story': 'Story',
+      'cat.arcade': 'Arcade', 'cat.action': 'Action', 'cat.shooter': 'Shooting', 'cat.puzzle': 'Puzzle', 'cat.runner': 'Runner', 'cat.racing': 'Racing',
+      'cat.sports': 'Sports', 'cat.strategy': 'Strategy', 'cat.rpg': 'RPG', 'cat.arpg': 'Action RPG', 'cat.adventure': 'Adventure', 'cat.simulation': 'Simulation',
+      'cat.board': 'Board & Card', 'cat.rhythm': 'Rhythm', 'cat.dressup': 'Dress Up', 'cat.raising': 'Raising', 'cat.horror': 'Horror', 'cat.sandbox': 'Sandbox',
+      'cat.party': 'Party', 'cat.educational': 'Educational', 'cat.casual': 'Casual',
     },
     'ja': {
       'tab.home': 'ホーム', 'tab.search': 'さがす', 'tab.rank': 'ランキング', 'tab.me': 'マイページ',
@@ -59,8 +61,10 @@ class Texts {
       'me.language': '言語', 'me.history': 'この端末で遊んだゲーム', 'me.clear': '消去', 'me.noHistory': '遊んだゲームがここに表示されます。',
       'me.website': 'ウェブサイトを開く', 'me.account': 'アカウント', 'me.accountSoon': 'ログインは今後のバージョンで対応します。それまでスコア、いいね、フレンドはウェブサイトでご利用ください。',
       'common.retry': 'もう一度', 'common.offline': 'サイトに接続できませんでした', 'common.error': 'エラーが発生しました（{code}）',
-      'cat.action': 'アクション', 'cat.puzzle': 'パズル', 'cat.arcade': 'アーケード', 'cat.platformer': 'プラットフォーマー', 'cat.shooter': 'シューティング',
-      'cat.sports': 'スポーツ', 'cat.casual': 'カジュアル', 'cat.strategy': 'ストラテジー', 'cat.story': 'ストーリー',
+      'cat.arcade': 'アーケード', 'cat.action': 'アクション', 'cat.shooter': 'シューティング', 'cat.puzzle': 'パズル', 'cat.runner': 'ラン', 'cat.racing': 'レース',
+      'cat.sports': 'スポーツ', 'cat.strategy': 'ストラテジー', 'cat.rpg': 'RPG', 'cat.arpg': 'アクションRPG', 'cat.adventure': 'アドベンチャー', 'cat.simulation': 'シミュレーション',
+      'cat.board': 'ボード・カード', 'cat.rhythm': 'リズム', 'cat.dressup': 'きせかえ', 'cat.raising': '育成', 'cat.horror': 'ホラー', 'cat.sandbox': 'サンドボックス',
+      'cat.party': 'パーティー', 'cat.educational': '学習', 'cat.casual': 'カジュアル',
     },
     'zh': {
       'tab.home': '首页', 'tab.search': '搜索', 'tab.rank': '排行', 'tab.me': '我的',
@@ -77,8 +81,10 @@ class Texts {
       'me.language': '语言', 'me.history': '在这台设备上玩过', 'me.clear': '清空', 'me.noHistory': '玩过的游戏会显示在这里。',
       'me.website': '打开网站', 'me.account': '账号', 'me.accountSoon': '登录会在后面的版本加上。在那之前，分数、点赞和好友请在网站上使用。',
       'common.retry': '再试一次', 'common.offline': '连不上网站', 'common.error': '出错了（{code}）',
-      'cat.action': '动作', 'cat.puzzle': '益智', 'cat.arcade': '街机', 'cat.platformer': '平台跳跃', 'cat.shooter': '射击',
-      'cat.sports': '体育', 'cat.casual': '休闲', 'cat.strategy': '策略', 'cat.story': '剧情',
+      'cat.arcade': '街机', 'cat.action': '动作', 'cat.shooter': '射击', 'cat.puzzle': '益智', 'cat.runner': '跑酷', 'cat.racing': '竞速',
+      'cat.sports': '体育', 'cat.strategy': '策略', 'cat.rpg': '角色扮演', 'cat.arpg': 'ARPG', 'cat.adventure': '冒险', 'cat.simulation': '模拟经营',
+      'cat.board': '棋牌游戏', 'cat.rhythm': '音乐节奏', 'cat.dressup': '装扮', 'cat.raising': '养成', 'cat.horror': '恐怖', 'cat.sandbox': '沙盒创造',
+      'cat.party': '派对', 'cat.educational': '教育', 'cat.casual': '休闲',
     },
   };
 }

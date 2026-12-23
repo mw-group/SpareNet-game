@@ -1,9 +1,10 @@
 // The shapes of what the API returns, and the names of categories and states in three languages.
 // No sample data lives in the site any more: everything shown comes from /api/.
 
-import type { T } from './i18n';
+import { CATEGORIES as ALL_CATEGORIES, type Category, type Tag } from '../../server/taxonomy';
+import type { Key, T } from './i18n';
 
-export type Category = 'action' | 'puzzle' | 'arcade' | 'platformer' | 'shooter' | 'sports' | 'casual' | 'strategy' | 'story';
+export type { Category, Tag };
 export type Rating = 'all' | '12' | '15' | '18';
 export const RATINGS: Rating[] = ['all', '12', '15', '18'];
 /** 'all' reads "All ages", the others "15+". */
@@ -19,6 +20,8 @@ export interface Game {
   title: string;
   blurb: string;
   category: Category;
+  // Absent in answers of a server that was started before tags existed.
+  tags?: Tag[];
   creator: string;
   plays: number;
   likes: number;
@@ -55,21 +58,15 @@ export interface Game {
   auto?: { verdict: 'approve' | 'reject' | 'flag'; note: string | null } | null;
 }
 
-export const CATEGORIES: Category[] = ['action', 'puzzle', 'arcade', 'platformer', 'shooter', 'sports', 'casual', 'strategy', 'story'];
+export const CATEGORIES: readonly Category[] = ALL_CATEGORIES;
 
-export function categoryName(c: Category, t: T): string {
-  switch (c) {
-    case 'action': return t('data.action');
-    case 'puzzle': return t('data.puzzle');
-    case 'arcade': return t('data.arcade');
-    case 'platformer': return t('data.platformer');
-    case 'shooter': return t('data.shooter');
-    case 'sports': return t('data.sports');
-    case 'casual': return t('data.casual');
-    case 'strategy': return t('data.strategy');
-    case 'story': return t('data.story');
-  }
-}
+const CATEGORY_KEYS: Record<Category, Key> = {
+  arcade: 'data.arcade', action: 'data.action', shooter: 'data.shooter', puzzle: 'data.puzzle', runner: 'data.runner', racing: 'data.racing', sports: 'data.sports',
+  strategy: 'data.strategy', rpg: 'data.rpg', arpg: 'data.arpg', adventure: 'data.adventure', simulation: 'data.simulation', board: 'data.board', rhythm: 'data.rhythm',
+  dressup: 'data.dressup', raising: 'data.raising', horror: 'data.horror', sandbox: 'data.sandbox', party: 'data.party', educational: 'data.educational', casual: 'data.casual',
+};
+/** The genre's name. A genre this site does not know (an older database) reads as it is stored. */
+export const categoryName = (c: Category, t: T): string => (CATEGORY_KEYS[c] ? t(CATEGORY_KEYS[c]) : String(c));
 
 export function statusName(s: GameStatus, t: T): string {
   switch (s) {

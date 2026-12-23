@@ -48,6 +48,7 @@ export function errorText(e: unknown, t: T): string {
     case 'banned': return t('api.thisAccountHasBeen');
     case 'region': return t('api.signUpIsNot');
     case 'bad_invite': return t('api.thisInvitationCodeIs');
+    case 'bad_category': return t('api.chooseOneOfTheGenres');
     case 'bad_voucher': return t('api.thisVoucherIsNot');
     case 'voucher_expired': return t('api.thisVoucherHasExpired');
     case 'no_credit': return t('api.yourCreationCreditIs');

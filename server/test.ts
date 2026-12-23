@@ -44,7 +44,7 @@ test('a studio game that is already in the database follows the seed list, but k
 
 test('filters: category, search, featured', async () => {
   const { call } = await world();
-  assert.equal((await call('GET', '/api/games?category=action')).body.games.length, 4);
+  assert.equal((await call('GET', '/api/games?category=action')).body.games.length, 3);
   assert.equal((await call('GET', '/api/games?q=falling%20stars')).body.games[0].id, 'meteor');
   assert.equal((await call('GET', '/api/games?q=%25')).body.games.length, 0);
   assert.equal((await call('GET', '/api/games?featured=1')).body.games.length, 38);
@@ -183,7 +183,7 @@ test('studio: idea to draft, review, listing, recommending, taking down', async 
   const nova = await login('nova@dev.local');
   const admin = await login('admin@dev.local');
   assert.equal((await call('POST', '/api/studio/games', { idea: 'x' }, nova)).status, 400);
-  const made = await call('POST', '/api/studio/games', { idea: 'A cat jumps over rooftops at night.', category: 'platformer' }, nova);
+  const made = await call('POST', '/api/studio/games', { idea: 'A cat jumps over rooftops at night.', category: 'runner' }, nova);
   assert.equal(made.status, 201);
   const id = made.body.id;
   assert.equal((await call('GET', `/api/studio/jobs/${made.body.job}`, undefined, nova)).body.job.status, 'queued');
@@ -534,4 +534,46 @@ test('profile: name, introduction, own picture, public page', async () => {
   const a = await login('admin@dev.local');
   assert.equal((await call('DELETE', `/api/admin/users/${me.id}/avatar`, undefined, a)).status, 200);
   assert.equal((await call('GET', '/api/me', undefined, p)).body.user.avatar, null);
+});
+
+test('genres and tags: one shared list, old genres move, tags filter and can be set by staff and creators', async () => {
+  const { call, db, login } = await world();
+  const { CATEGORIES, TAGS } = await import('./taxonomy.ts');
+  assert.equal(CATEGORIES.length, 21);
+  assert.equal(TAGS.length, 38);
+  assert.equal(new Set<string>([...CATEGORIES, ...TAGS]).size, 59);
+  const all = (await call('GET', '/api/games?limit=100')).body.games;
+  assert.ok(all.every((g: any) => (CATEGORIES as readonly string[]).includes(g.category)));
+  assert.equal((await call('GET', '/api/games?category=arpg')).body.games[0].id, 'bramblepost');
+  // What the list knows for sure is tagged from the start.
+  const meteor = all.find((g: any) => g.id === 'meteor'), golf = all.find((g: any) => g.id === 'toybox-golf');
+  assert.deepEqual(meteor.tags, ['solo']);
+  assert.deepEqual(golf.tags, ['duo', 'multi', 'online']);
+  const ids = async (query: string) => (await call('GET', '/api/games?limit=100&' + query)).body.games.map((g: any) => g.id);
+  assert.ok((await ids('tags=online')).includes('toybox-golf') && !(await ids('tags=online')).includes('meteor'));
+  assert.deepEqual(await ids('tags=online,solo'), []);
+  assert.equal((await ids('tags=nonsense')).length, all.length);
+  // Staff change genre and tags; unknown tags are dropped, the order is the list's.
+  const admin = await login('admin@dev.local'), player = await login('player@dev.local');
+  assert.equal((await call('POST', '/api/admin/games/meteor/tags', { tags: ['cute'] }, player)).status, 403);
+  assert.deepEqual((await call('POST', '/api/admin/games/meteor/tags', { tags: ['cute', 'nonsense', 'solo', 'pixel'] }, admin)).body.tags, ['solo', 'pixel', 'cute']);
+  assert.deepEqual(await ids('tags=pixel,cute'), ['meteor']);
+  assert.equal((await call('POST', '/api/admin/games/meteor/category', { category: 'platformer' }, admin)).status, 400);
+  assert.equal((await call('POST', '/api/admin/games/meteor/category', { category: 'casual' }, admin)).status, 200);
+  // The next start keeps tags set by hand, and puts the genre of a studio game back to the list's.
+  await db.run(`update games set category = 'story' where id = 'red-pencil'`);
+  await seed(db, { demo: true });
+  const again = (await call('GET', '/api/games/meteor')).body.game;
+  assert.deepEqual(again.tags, ['solo', 'pixel', 'cute']);
+  assert.equal(again.category, 'arcade');
+  assert.equal((await call('GET', '/api/games/red-pencil')).body.game.category, 'adventure');
+  // A creator's game of an old database moves as well.
+  const nova = await login('nova@dev.local');
+  const made = (await call('POST', '/api/studio/games', { idea: 'A frog hops over lily pads.', category: 'rhythm', tags: ['cute', 'touch'] }, nova)).body;
+  const mine = (await call('GET', '/api/studio/games', undefined, nova)).body.games.find((g: any) => g.id === made.id);
+  assert.equal(mine.category, 'rhythm');
+  assert.deepEqual(mine.tags, ['touch', 'cute']);
+  await db.run(`update games set category = 'platformer' where id = ?`, made.id);
+  await seed(db, { demo: true });
+  assert.equal(((await db.get(`select category from games where id = ?`, made.id)) as any).category, 'action');
 });

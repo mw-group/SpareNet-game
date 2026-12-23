@@ -8,6 +8,7 @@ import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { useSession } from '../account';
 import { api, errorText, useApi } from '../api';
 import { CATEGORIES, STATUS_TONE, categoryName, day, statusName, usd, type Game, type GameStatus } from '../data';
+import { MAX_TAGS, TagPicker, type Tag } from '../tags';
 import { compact, useLang, useT, type Key, type T } from '../i18n';
 import { navigate } from '../router';
 import { Button, Card, Cover, Empty, Field, Modal, PageHead, Pager, Pill, Select, Stat, Table, cx, inputClass, toast, usePaged } from '../ui';
@@ -103,6 +104,7 @@ export function CreatePage() {
   // A sentence typed on the home page waits here, once.
   const [idea, setIdea] = useState(() => { try { const kept = sessionStorage.getItem('mw.idea') ?? ''; sessionStorage.removeItem('mw.idea'); return kept; } catch { return ''; } });
   const [category, setCategory] = useState('casual');
+  const [tags, setTags] = useState<Tag[]>([]);
   const [orientation, setOrientation] = useState('portrait');
   const [busy, setBusy] = useState(false);
   const [jobId, setJobId] = useState<number | null>(null);
@@ -115,7 +117,7 @@ export function CreatePage() {
     if (idea.trim().length < 4) { toast(t('studio.describeYourGameFirst'), true); return; }
     setBusy(true);
     try {
-      const made = await api<{ id: string; job: number }>('/studio/games', { idea: idea.trim(), category, orientation });
+      const made = await api<{ id: string; job: number }>('/studio/games', { idea: idea.trim(), category, tags, orientation });
       setJobId(made.job);
       reload();
     } catch (e) { toast(errorText(e, t), true); } finally { setBusy(false); }
@@ -136,6 +138,10 @@ export function CreatePage() {
             const text = t(x);
             return <button key={x} type="button" disabled={locked} onClick={() => setIdea(text)} className="rounded-full border border-line px-3 py-1.5 text-[13px] text-dim transition hover:border-pri hover:text-ink">{text}</button>;
           })}
+        </div>
+        <div className="mt-4 rounded-xl border border-line p-3 sm:p-4">
+          <div className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1"><span className="font-medium">{t('common.tags')}</span><span className="text-[13px] text-dim">{t('studio.tagsHint')}</span></div>
+          <TagPicker value={tags} max={MAX_TAGS} disabled={locked} onChange={setTags} />
         </div>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap gap-2">
