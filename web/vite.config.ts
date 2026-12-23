@@ -1,4 +1,5 @@
 import { createReadStream, existsSync, statSync } from 'node:fs';
+import { createGzip } from 'node:zlib';
 import { dirname, extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
@@ -14,6 +15,9 @@ const TYPES: Record<string, string> = {
   '.wasm': 'application/wasm', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp',
   '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.ttf': 'font/ttf',
 };
+
+/** File kinds of a built game that are worth compressing on the way to the player. */
+const PACKED = new Set(['.js', '.mjs', '.json', '.html', '.css', '.bin', '.wav', '.ttf', '.otf', '.svg', '.txt', '.cconb', '.ccon']);
 
 /**
  * Serves built games at /play/<name>/ during local development.
@@ -41,6 +45,14 @@ function localGames(env: Record<string, string>): Plugin {
         }
         res.setHeader('content-type', TYPES[extname(file)] ?? 'application/octet-stream');
         res.setHeader('cache-control', 'no-store');
+        // Sent compressed, as the public play address must do too: scripts, data, models (.bin), fonts and WAV sound
+        // shrink to a half or less. Pictures and MP3 are compressed already and go as they are.
+        if (PACKED.has(extname(file).toLowerCase()) && /\bgzip\b/.test(String(req.headers['accept-encoding'] ?? ''))) {
+          res.setHeader('content-encoding', 'gzip');
+          res.setHeader('vary', 'accept-encoding');
+          createReadStream(file).pipe(createGzip()).pipe(res);
+          return;
+        }
         createReadStream(file).pipe(res);
       });
     },

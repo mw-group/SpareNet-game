@@ -49,6 +49,14 @@ export interface AssetList {
   data?: Record<string, string>;                   // JSON data (levels etc.)
   /** Models made in Blender, exported as .glb files. The 3D stage places them: see engine/api/stage3d. */
   models?: Record<string, string>;
+  /**
+   * Names of images, sheets, models and data that are NOT fetched before the game starts, because only one
+   * scene needs them (a land, a rider). The scene that needs them fetches them itself: `await ctx.load([...])`.
+   * Everything else is there when the first scene starts, except sound: sounds are fetched in the background
+   * right after the start (a play() before a sound has arrived stays silent) and music when it is first played
+   * (it begins as soon as it is there).
+   */
+  later?: string[];
 }
 
 export interface SheetDef {
@@ -91,6 +99,13 @@ export interface Ctx {
   goto(scene: string, data?: unknown): void;
   /** Read a JSON entry of assets.data. */
   data<T = unknown>(name: string): T;
+  /**
+   * Fetch assets by name (those listed in assets.later, or sounds and music that must be ready at a certain
+   * moment) and wait for them: `async enter(ctx) { await ctx.load(['land3', 'rider2']); ... }`.
+   * Names that are already there cost nothing; a file that fails is reported and skipped, the promise still settles.
+   * Show something while waiting: the screen is not blocked.
+   */
+  load(names: string[]): Promise<void>;
   /** Start a type module for the current scene. Games call the module's own entry function instead (platformer(ctx), grid(ctx, ...)). */
   use<T>(module: string, opts?: unknown): T;
 }

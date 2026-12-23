@@ -36,6 +36,8 @@ export function registerModule(name: string, factory: ModuleFactory): void {
 
 const MAX_DT = 1 / 30;
 /** Degrees of turning per pixel of mouse travel, per screen unit of finger travel, and per second of a fully pushed stick. */
+/** The kinds of asset a game lists, as they are named in its `assets`. */
+const ASSET_KINDS = ['images', 'sheets', 'sounds', 'music', 'fonts', 'data', 'models'];
 const MOUSE_DEGREES = 0.12;
 const TOUCH_DEGREES = 0.22;
 const STICK_DEGREES = { x: 170, y: 110 };
@@ -467,6 +469,12 @@ export class Runtime {
   private music: AudioSource;
   private musicVolume = 1;
   private clips: Record<string, AudioClip | null> = {};
+  /** How to fetch each asset, by "kind:name"; `fetched` holds those that are there, `fetching` who waits for one on its way. */
+  private loaders = new Map<string, (next: () => void) => void>();
+  private fetched = new Set<string>();
+  private fetching = new Map<string, (() => void)[]>();
+  /** The music the game asked for last; it may still be on its way. */
+  private musicWanted: string | null = null;
   private loops = new Loops();
   /** Loaded assets by the names the game gave them. Filled before the first scene starts. */
   images: Record<string, SpriteFrame> = {};
@@ -504,20 +512,51 @@ export class Runtime {
     this.loadAssets(() => { this.pending = { name: def.start }; });
   }
 
-  /** Load everything the game listed, then call `done`. A file that fails is reported and skipped. */
+  /** Fetch one asset unless it is there or on its way already; `then` runs when it is there (or has failed). */
+  private fetch(key: string, then: () => void = () => {}) {
+    if (this.fetched.has(key)) { then(); return; }
+    const waiting = this.fetching.get(key);
+    if (waiting) { waiting.push(then); return; }
+    const job = this.loaders.get(key);
+    if (!job) { then(); return; }
+    const list = [then];
+    this.fetching.set(key, list);
+    job(() => { this.fetching.delete(key); this.fetched.add(key); for (const fn of list) fn(); });
+  }
+
+  /** ctx.load: every asset of these names, whatever its kind. */
+  private loadNames(names: string[]): Promise<void> {
+    const keys: string[] = [];
+    for (const name of names) {
+      const found = ASSET_KINDS.map((kind) => kind + ':' + name).filter((key) => this.loaders.has(key));
+      if (found.length === 0) console.error(`[mw] ctx.load: the game lists no asset named "${name}"`);
+      keys.push(...found);
+    }
+    return new Promise((resolve) => {
+      let left = keys.length;
+      if (left === 0) { resolve(); return; }
+      for (const key of keys) this.fetch(key, () => { if (--left === 0) resolve(); });
+    });
+  }
+
+  /**
+   * Fetch what the first scene needs, then call `done`. A file that fails is reported and skipped.
+   * Left for later: what the game lists in assets.later (ctx.load fetches it), music (fetched when first
+   * played) and sounds (fetched in the background as soon as `done` has run).
+   */
   private loadAssets(done: () => void) {
     const a = this.def.assets;
     const bare = (file: string) => file.replace(/\.[a-z0-9]+$/i, '');
-    const jobs: ((next: () => void) => void)[] = [];
+    const add = (kind: string, name: string, job: (next: () => void) => void) => this.loaders.set(kind + ':' + name, job);
     const failed = (kind: string, name: string, file: string) => console.error(`[mw] ${kind} "${name}" could not be loaded from ${file}`);
 
-    for (const [name, file] of Object.entries(a.images ?? {})) jobs.push((next) => {
+    for (const [name, file] of Object.entries(a.images ?? {})) add('images', name, (next) => {
       resources.load(bare(file) + '/spriteFrame', SpriteFrame, (err, frame) => {
         if (err) failed('image', name, file); else { wholePictures.add(frame); this.images[name] = frame; }
         next();
       });
     });
-    for (const [name, sheet] of Object.entries(a.sheets ?? {})) jobs.push((next) => {
+    for (const [name, sheet] of Object.entries(a.sheets ?? {})) add('sheets', name, (next) => {
       resources.load(bare(sheet.file) + '/spriteFrame', SpriteFrame, (err, whole) => {
         if (err) failed('sheet', name, sheet.file);
         else {
@@ -539,7 +578,7 @@ export class Runtime {
       });
     });
     for (const kind of ['sounds', 'music'] as const) {
-      for (const [name, file] of Object.entries(a[kind] ?? {})) jobs.push((next) => {
+      for (const [name, file] of Object.entries(a[kind] ?? {})) add(kind, name, (next) => {
         resources.load(bare(file), AudioClip, (err, clip) => {
           if (err) failed(kind, name, file);
           this.clips[kind + ':' + name] = err ? null : clip;
@@ -548,7 +587,7 @@ export class Runtime {
       });
     }
     const lang = typeof navigator !== 'undefined' ? navigator.language.slice(0, 2) : 'en';
-    for (const [name, entry] of Object.entries(a.fonts ?? {})) jobs.push((next) => {
+    for (const [name, entry] of Object.entries(a.fonts ?? {})) add('fonts', name, (next) => {
       const file = typeof entry === 'string' ? entry : entry[lang] ?? entry.en ?? Object.values(entry)[0];
       if (!file) { next(); return; }
       resources.load(bare(file), TTFFont, (err, font) => {
@@ -556,14 +595,14 @@ export class Runtime {
         next();
       });
     });
-    for (const [name, file] of Object.entries(a.data ?? {})) jobs.push((next) => {
+    for (const [name, file] of Object.entries(a.data ?? {})) add('data', name, (next) => {
       resources.load(bare(file), JsonAsset, (err, asset) => {
         if (err) failed('data', name, file); else this.json[name] = asset.json;
         next();
       });
     });
 
-    for (const [name, file] of Object.entries(a.models ?? {})) jobs.push((next) => {
+    for (const [name, file] of Object.entries(a.models ?? {})) add('models', name, (next) => {
       // The build stores a .glb file as plain bytes under this name, so that the base engine does not import it itself.
       resources.load(file.replace(/\.glb$/i, '-glb'), BufferAsset, (err, asset) => {
         if (err) { failed('model', name, file); next(); return; }
@@ -593,12 +632,21 @@ export class Runtime {
       });
     });
 
-    if (jobs.length === 0) { this.loaded = 1; done(); return; }
-    let left = jobs.length;
-    for (const job of jobs) job(() => {
+    const later = new Set(a.later ?? []);
+    const kindOf = (key: string) => key.slice(0, key.indexOf(':')), nameOf = (key: string) => key.slice(key.indexOf(':') + 1);
+    const first = [...this.loaders.keys()].filter((key) => kindOf(key) !== 'sounds' && kindOf(key) !== 'music' && !(later.has(nameOf(key)) && kindOf(key) !== 'fonts'));
+    const begin = () => {
+      this.loaded = 1;
+      done();
+      // Sounds come in behind the first scene; one that is played before it has arrived stays silent.
+      for (const key of this.loaders.keys()) if (kindOf(key) === 'sounds' && !later.has(nameOf(key))) this.fetch(key);
+    };
+    if (first.length === 0) { begin(); return; }
+    let left = first.length;
+    for (const key of first) this.fetch(key, () => {
       left--;
-      this.loaded = 1 - left / jobs.length;
-      if (left === 0) done();
+      this.loaded = 1 - left / first.length;
+      if (left === 0) begin();
     });
   }
 
@@ -837,9 +885,20 @@ export class Runtime {
         play: (name, opts) => rt.clip('sounds', name, (c) => rt.audio.playOneShot(c, (opts?.volume ?? 1) * rt.bindings.volume)),
         music: (name, opts) => {
           rt.music.stop();
-          if (name) rt.clip('music', name, (c) => { rt.music.clip = c; rt.musicVolume = opts?.volume ?? 1; rt.music.volume = rt.musicVolume * rt.bindings.volume; rt.music.play(); });
+          rt.musicWanted = name;
+          if (!name) return;
+          // Music is fetched when it is first asked for and begins when it is there, unless the game has asked for other music by then.
+          rt.fetch('music:' + name, () => {
+            if (rt.musicWanted !== name) return;
+            rt.clip('music', name, (c) => { rt.music.clip = c; rt.musicVolume = opts?.volume ?? 1; rt.music.volume = rt.musicVolume * rt.bindings.volume; rt.music.play(); });
+          });
         },
-        loop: (name, opts) => { rt.loops.master(rt.bindings.volume); return rt.loops.start(rt.clips['sounds:' + name]?.nativeUrl || null, opts); },
+        loop: (name, opts) => {
+          rt.loops.master(rt.bindings.volume);
+          const key = 'sounds:' + name;
+          if (!rt.loaders.has(key)) return rt.loops.start(null, opts);
+          return rt.loops.start(new Promise<string | null>((ready) => rt.fetch(key, () => ready(rt.clips[key]?.nativeUrl || null))), opts);
+        },
       },
       ui: {
         text: (d) => rt.uiText(d),
@@ -866,6 +925,7 @@ export class Runtime {
         chance: (p) => rt.rand() < p,
       },
       goto: (scene, data) => { rt.pending = { name: scene, data }; },
+      load: (names) => rt.loadNames(names),
       data: <T>(name: string) => {
         if (!(name in rt.json)) throw new Error(`assets.data has no entry "${name}" (or its file failed to load)`);
         return rt.json[name] as T;

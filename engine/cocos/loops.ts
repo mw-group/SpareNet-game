@@ -77,15 +77,18 @@ export class Loops {
   private level = 1;
   private held = false;
 
-  /** `url` is where the sound file can be fetched; null when the game has no sound of that name. */
-  start(url: string | null, opts?: { volume?: number; rate?: number }): Loop {
+  /**
+   * `url` is where the sound file can be fetched; null when the game has no sound of that name.
+   * A promise is given while the sound itself is still on its way: the voice begins when it is there.
+   */
+  start(url: string | null | Promise<string | null>, opts?: { volume?: number; rate?: number }): Loop {
     if (!url || this.live.size >= MAX_VOICES) return SILENT;
     const ac = this.context();
     if (!ac || !this.out) return SILENT;
     const v = new Voice(this, opts?.volume ?? 1, opts?.rate ?? 1);
     this.live.add(v);
     const out = this.out;
-    this.buffer(ac, url).then((b) => { if (b) v.begin(ac, out, b); else v.stop(); });
+    void Promise.resolve(url).then((u) => (u ? this.buffer(ac, u) : null)).then((b) => { if (b) v.begin(ac, out, b); else v.stop(); });
     return v;
   }
 
