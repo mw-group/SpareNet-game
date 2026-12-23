@@ -112,10 +112,21 @@ export class Play {
     this.from = null; this.last = null; this.sound.pour(null);
   }
   private held(x: number, y: number): Home {
-    if (this.tool === 'bridge') { const a = this.from!, long = Math.max(16, Math.min(110, Math.abs(x - a.x))); return { k: HOME.bridge, x: a.x + (Math.sign(x - a.x) || 1) * long / 2, y: a.y, long, id: 0 }; }
+    if (this.tool === 'bridge') return this.span(this.from!.x, x, this.from!.y);
     const k = HOME[this.kinds[this.tool]!], g = this.box.ground, c = Math.round(x); let q = Math.round(y);
     while (q > 0 && g.at(c, q) !== AIR && g.at(c, q) !== WATER) q--;
     return { k, x: c, y: Math.min(H, g.top(c, q)), long: 0, id: 0 };
+  }
+  /** A bridge from here to there: it comes down onto the higher bank and reaches out until its other end finds ground too. */
+  private span(from: number, to: number, y: number): Home {
+    const g = this.box.ground, open = (x: number, q: number): boolean => { const m = g.at(x, q); return m === AIR || m === WATER; };
+    const long = Math.max(16, Math.min(110, Math.abs(to - from))), dir = Math.sign(to - from) || 1; let a = Math.round(dir > 0 ? from : from - long), b = a + Math.round(long), q = Math.round(y);
+    a = Math.max(1, a); b = Math.min(W - 2, b);
+    const bank = (x: number): number => { let t = Math.min(H - 1, q); while (t > 0 && !open(x, t)) t--; return g.top(x, t); }, near = Math.min(bank(a), bank(b));
+    if (near - q < 34) q = near - 1;
+    for (let n = 0; n < 26 && a > 1 && b - a < 110 && open(a, q + 1) && open(a, q + 2); n++) a--;
+    for (let n = 0; n < 26 && b < W - 2 && b - a < 110 && open(b, q + 1) && open(b, q + 2); n++) b++;
+    return { k: HOME.bridge, x: (a + b) / 2, y: q, long: b - a, id: 0 };
   }
   private preview(x: number, y: number): void {
     const h = this.held(x, y);
@@ -135,13 +146,13 @@ export class Play {
   private say(text: string, more = ''): void {
     for (const a of this.label) a.kill();
     const word = (y: number, t: string, size: number, color: string): Actor => this.ctx.world.spawn({ x: 0, y, text: { text: t, size, color, font: 'text' }, layer: 73 });
-    const a = word(more ? TRAY + 92 : TRAY + 78, text, 24, PAL.ink), b = more ? word(TRAY + 64, more, 20, PAL.soft) : null;
+    const a = word(more ? TRAY + 92 : TRAY + 78, text, 24, PAL.ink), b = more ? word(TRAY + 63, more, 23, PAL.soft) : null;
     this.label = [plate(0, TRAY + 78, Math.max(a.width, b?.width ?? 0) + 52, more ? 70 : 42, 'plaque', 72), a, ...(b ? [b] : [])]; this.labelLeft = more ? 5 : 1.8;
   }
   private announce(s: number, first: boolean): void {
     const { ctx } = this, b = BEASTS[s], text = this.tr(UI.came).replace('#', this.tr(BEASTS_T[b.id][0]));
-    const y = TOP - 46, a = ctx.world.spawn({ x: 34, y: first ? y - 12 : y, text: { text, size: 25, color: PAL.ink, font: 'text' }, layer: 73 }), wide = a.width + 150, all = [plate(0, y, wide, 74, 'plaque', 72), a];
-    if (first) all.push(ctx.world.spawn({ x: 34, y: y + 18, text: { text: this.tr(UI.first), size: 18, color: PAL.warm, font: 'text' }, layer: 73 }));
+    const y = TOP - 46, a = ctx.world.spawn({ x: 34, y: first ? y - 13 : y, text: { text, size: 27, color: PAL.ink, font: 'text' }, layer: 73 }), wide = a.width + 150, all = [plate(0, y, wide, 74, 'plaque', 72), a];
+    if (first) all.push(ctx.world.spawn({ x: 34, y: y + 19, text: { text: this.tr(UI.first), size: 22, color: PAL.warm, font: 'text' }, layer: 73 }));
     all.push(b.way === 'glow' ? ctx.world.spawn({ x: -wide / 2 + 48, y, shape: { kind: 'circle', radius: 9, color: '#d8e04a' }, layer: 73 }) : still(ctx, -wide / 2 + 50, y, b.sheet, b.row * 4, 74, 60, 73));
     for (const q of all) { const to = q.alpha; q.alpha = 0; void q.tween({ alpha: to }, 0.3); }
     this.toast = { all, left: first ? 4.5 : 2.6 }; hear(ctx, first ? 'new' : 'came', { volume: 0.8 });
@@ -167,9 +178,9 @@ export class Play {
   private openBook(): void { hear(this.ctx, 'page'); this.put(new BookPanel(this.ctx, this.lang, this.box.known, this.shut)); }
   private pause(): void {
     const { ctx } = this, m = new Panel(ctx, 80); hear(ctx, 'tap');
-    m.shade(); m.board(0, 0, 900, 640); m.title(0, 250, this.tr(UI.pause), 42);
+    m.shade(); m.board(0, 0, 960, 680); m.title(0, 250, this.tr(UI.pause), 42);
     m.button(-210, 168, 370, 76, 'main', this.shut, this.tr(UI.go), 30); m.button(210, 168, 370, 76, 'side', () => { this.save(); this.leave(); }, this.tr(UI.toShelf), 26);
-    [KEYS[ctx.input.device], ...HELP].forEach((l, i) => m.text(-385, 82 - i * 76, this.tr(l), 21, i ? PAL.soft : PAL.ink, 'left', 770));
+    [KEYS[ctx.input.device], ...HELP].forEach((l, i) => m.text(-425, 84 - i * 80, this.tr(l), 25, i ? PAL.soft : PAL.ink, 'left', 850));
     m.back = this.shut; this.put(m);
   }
   /** Only the box, for looking and for a picture. */
@@ -190,7 +201,7 @@ export class Play {
     this.late = Math.min(this.late + dt, 4 * STEPS); while (this.late >= STEPS) { this.late -= STEPS; box.ground.step(); }
     box.update(Math.min(dt, 0.05)); this.view.update(dt); this.sound.update(dt); this.advance();
     for (const n of box.take()) {
-      if (n.what === 'came') { const s = n.guest.s, first = n.first; this.queue.push(() => this.announce(s, first)); if (first) ctx.platform.event('level_complete', { guest: BEASTS[s].id }); }
+      if (n.what === 'came') { const s = n.guest.s, first = n.first; this.queue.push(() => this.announce(s, first)); if (first) ctx.platform.event('new_guest', { guest: BEASTS[s].id }); }
       else if (n.what === 'left') this.say(this.tr(UI.left).replace('#', this.tr(BEASTS_T[BEASTS[n.s].id][0]))); else if (n.what === 'sprout') hear(ctx, 'sprout', { volume: 0.35 });
     }
     if (this.toast) { if ((this.toast.left -= dt) <= 0) { for (const a of this.toast.all) void a.tween({ alpha: 0 }, 0.3).then(() => a.kill()); this.toast = null; } } else if (!this.bare) this.queue.shift()?.();

@@ -16,13 +16,14 @@ const LARGE = 1.55;
 
 interface Shown { a: Actor; pose: number }
 export class View {
-  private ground: Pixels; private light: Light;
+  private ground: Pixels; private light: Light; /** Grey over the sky while it rains or snows. */ private veil: Actor;
   private plants = new Map<number, { a: Actor; g: number; x: number; y: number }>(); private homes = new Map<number, { a: Actor; sails?: Actor; y: number }>(); private guests = new Map<number, Shown & { hole?: Actor }>();
   private drops: { a: Actor; y: number; end: number }[] = []; private seeds: Actor[] = []; private time = 0;
   constructor(private ctx: Ctx, private box: Box) {
     const mid = (TOP + FLOOR) / 2, high = TOP - FLOOR, wide = W * CELL;
     ctx.world.spawn({ x: 0, y: 0, image: 'room', size: { width: 1280, height: 720 }, layer: -70 });
     ctx.world.spawn({ x: 0, y: mid, image: 'sky', size: { width: wide, height: high }, layer: 0 });
+    this.veil = ctx.world.spawn({ x: 0, y: mid, shape: { kind: 'rect', width: wide, height: high, color: '#7890a6' }, layer: 2 }); this.veil.alpha = 0;
     this.ground = pixels(ctx, { x: 0, y: mid, width: wide, height: high, cols: PW, rows: PH, layer: GROUND, smooth: true });
     plate(0, mid, wide + 6, high + 6, 'glass', GLASS);
     for (const s of [-1, 1]) plate(s * (wide / 2 + 6), mid, 12, high + 16, 'post', GLASS + 1);
@@ -33,6 +34,7 @@ export class View {
     const { box } = this; this.time += dt;
     if (paint(box.ground, this.ground.data)) this.ground.paint();
     this.light.update(dt); this.showPlants(dt); this.showHomes(dt); this.showGuests(); this.showSeeds(); this.rain(dt);
+    this.veil.alpha += ((box.sky === 'clear' ? 0 : box.sky === 'rain' ? 0.5 : 0.62) - this.veil.alpha) * Math.min(1, dt * 1.2);
   }
   private showPlants(dt: number): void {
     const { plants, box, ctx } = this, live = new Set<number>();
@@ -103,11 +105,11 @@ export class View {
     seeds.forEach((a, i) => { const s = box.seeds[i]; a.visible = !!s; if (s) { a.x = px(s.x); a.y = py(s.y); a.scaleX = a.scaleY = s.tree ? 1.7 : 1; } });
   }
   private rain(dt: number): void {
-    const { box, drops, ctx } = this, want = box.sky === 'rain' ? 46 : 0;
-    if (drops.length < want) drops.push({ a: ctx.world.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: 2, height: 15, color: '#8fc3d8', radius: 1 }, layer: DROP }), y: H, end: 0 });
+    const { box, drops, ctx } = this, want = box.sky === 'rain' ? 84 : 0;
+    if (drops.length < want) drops.push({ a: ctx.world.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: 3, height: 18, color: '#6a9fb8', radius: 1.5 }, layer: DROP }), y: H, end: 0 });
     for (const d of drops) {
       if (d.y >= d.end) { if (!want) { d.a.visible = false; continue; } const x = (Math.random() * W) | 0; let y = 0; while (y < H && box.ground.mat[y * W + x] === AIR) y++; d.a.x = px(x); d.y = -Math.random() * 60; d.end = y; }
-      d.y += dt * 170; d.a.visible = d.y > 2 && d.y < d.end; d.a.alpha = 0.7; d.a.y = py(d.y);
+      d.y += dt * 170; d.a.visible = d.y > 2 && d.y < d.end; d.a.alpha = 0.75; d.a.y = py(d.y);
     }
   }
   /** The animal nearest to a point of the screen, within a finger's width. */

@@ -24,7 +24,7 @@ export function shelf(ctx: Ctx, lang: Lang, put: (m: Panel) => void): void {
     m.board(x, y, 384, 262, 'panel'); const parts = [m.board(x, y + 24, w + 6, h + 6, 'slot', 1)];
     if (k) {
       const g = new Ground(); g.unpack(k.ground); const p = pixels(ctx, { x, y: y + 24, width: w, height: h, cols: PW, rows: PH, layer: 64, smooth: true }); paint(g, p.data); p.paint(); m.keep(p.actor); inside(ctx, m, k, x, y + 24, w / (W * CELL));
-      m.text(x - 156, y - 84, UI.box[lang].replace('#', String(i + 1)), 22, PAL.ink, 'left'); m.text(x + 98, y - 84, UI.living[lang].replace('#', String(k.guests.length)), 20, PAL.soft, 'right');
+      m.text(x - 156, y - 84, UI.box[lang].replace('#', String(i + 1)), 22, PAL.ink, 'left'); m.text(x + 98, y - 84, UI.living[lang].replace('#', String(k.guests.length)), 22, PAL.soft, 'right');
     } else { m.text(x, y + 24, '+', 70, PAL.soft); m.text(x, y - 84, UI.fresh[lang], 22); }
     m.area(x, y, 378, 256, tap(() => (k ? ctx.goto('play', { slot: i }) : choose(ctx, lang, i, put))), parts);
     if (k) m.button(x + 136, y - 84, 60, 46, 'side', tap(() => { void ctx.ui.dialog({ title: UI.throwIt[lang], buttons: [UI.no[lang], UI.yes[lang]], back: 0 }).then((n) => { if (n === 1) { ctx.save.set('box' + i, null); ctx.goto('shelf'); } }); }), '×', 26);

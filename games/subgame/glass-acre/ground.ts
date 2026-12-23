@@ -21,6 +21,8 @@ export class Ground {
   readonly tone = new Uint8Array(W * H);
   /** Tiles that have to be painted anew; whoever paints sets them back. */
   readonly dirty = new Uint8Array(TW * TH).fill(1);
+  /** Tiles paint.ts still has to look at again because water changed. */
+  again = 0;
   private awake = new Uint8Array(TW * TH).fill(1);
   private next = new Uint8Array(TW * TH).fill(1);
   private moved = new Uint32Array(W * H);

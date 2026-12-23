@@ -13,13 +13,21 @@ const GRASS: [RGB, RGB] = [[92, 158, 70], [150, 204, 92]];
 const TOTAL = PW * PH;
 
 export function paint(g: Ground, out: Uint8Array): boolean {
-  const { size: T, across, down } = Ground.tiles; let any = false;
+  const { size: T, across, down } = Ground.tiles; let any = false, water = false;
+  // How dark water is depends on what lies above it, also in other tiles: after a change every tile with water is painted once more, some at a time.
+  for (let n = 0; n < 24 && g.again > 0; n++) { const t = --g.again, x0 = (t % across) * T, y0 = ((t / across) | 0) * T; if (wetTile(g, x0, y0, T)) g.dirty[t] |= 2; }
   for (let ty = 0; ty < down; ty++) for (let tx = 0; tx < across; tx++) {
     if (!g.dirty[ty * across + tx]) continue;
+    if (g.dirty[ty * across + tx] !== 2 && !water) water = wetTile(g, tx * T, ty * T, T);
     g.dirty[ty * across + tx] = 0; any = true;
     for (let y = ty * T; y < Math.min(H, ty * T + T); y++) for (let x = tx * T; x < Math.min(W, tx * T + T); x++) cell(g, out, x, y);
   }
+  if (water) g.again = across * down;
   return any;
+}
+function wetTile(g: Ground, x0: number, y0: number, T: number): boolean {
+  for (let y = y0; y < Math.min(H, y0 + T); y++) for (let x = x0; x < Math.min(W, x0 + T); x++) if (g.mat[y * W + x] === WATER) return true;
+  return false;
 }
 
 function cell(g: Ground, out: Uint8Array, x: number, y: number): void {
@@ -52,7 +60,7 @@ function dot(g: Ground, out: Uint8Array, at: number, i: number, x: number, y: nu
   }
   const t = (tone[i] ^ (sx * 90 + sy * 37)) & 255, above = y > 0 ? mat[i - W] : AIR;
   if (m === WATER) {
-    let deep = 0; while (deep < 40 && y - deep > 0 && mat[i - deep * W] === WATER) deep++;
+    let deep = 0; while (deep < 40 && y - deep > 0 && (mat[i - deep * W] === WATER || mat[i - deep * W] === BUILT)) deep++; // a bridge does not change the water
     const f = Math.sqrt(deep / 40), top = above === AIR && sy === 0;
     out[at] = top ? 206 : 92 - 50 * f; out[at + 1] = top ? 240 : 186 - 66 * f; out[at + 2] = top ? 244 : 208 - 48 * f; out[at + 3] = top ? 220 : 120 + 66 * f;
     return;
