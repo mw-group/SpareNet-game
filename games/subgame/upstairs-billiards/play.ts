@@ -185,12 +185,15 @@ export class Play {
   }
   private last: Seat | -1 = -1;
 
+  /** What the player used last; the help names the same. */
+  private device: 'keys' | 'touch' | 'pad' = 'touch';
   private help(): void {
+    this.device = this.ctx.input.device;
     const f = this.m.f, s = this.s;
     if (this.puzzle) { this.hud.help(s.pick(this.puzzle.tell)); return; }
     if (this.putting) this.hud.help(s.say(f.hand === 'head' ? 'placeHead' : 'place'));
     else if (mustCall(f, this.m.t)) this.hud.help(s.say('callIt'));
-    else this.hud.help(this.strokes < 2 ? s.say('helpAim') : this.strokes < 5 ? s.say('helpSpin') : '');
+    else this.hud.help(this.strokes < 2 ? s.say({ touch: 'helpAim', keys: 'helpAimKeys', pad: 'helpAimPad' }[this.device]) : this.strokes < 5 ? s.say('helpSpin') : '');
   }
   /** Look at the ball that has to be hit. */
   private toward(): void {
@@ -225,6 +228,7 @@ export class Play {
   update(dt: number): void {
     const free = !this.panel, c = this.m.t.ball(0), [dx, dy] = turned(Math.round(this.aim));
     this.t += dt;
+    if (this.device !== this.ctx.input.device && this.step === 'aim' && this.mine(this.m.f.turn)) this.help();
     if (this.step === 'aim' || this.step === 'think' || this.step === 'watch' || this.step === 'choice' || (this.step === 'wait' && this.wait > 9)) this.take();
     const step = this.step;
     // Enter, or X of a gamepad: the menu. While the white ball is being placed it puts the ball down.

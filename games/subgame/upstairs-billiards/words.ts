@@ -119,6 +119,8 @@ export const WORDS: Record<string, Line> = {
   cue2: ['Sea', '海', '海蓝'],
   cue3: ['Plum', '梅', '梅紫'],
   // Help under the table for the first strokes
+  helpAimKeys: ['Drag or arrow keys to aim. Pull the cue on the right down and let go, or hold Space.', 'ドラッグか左右キーで狙う。右のキューを引いて離すか、スペースを長押し。', '拖动或按左右键瞄准。把右边的球杆往下拉再松手，或按住空格。'],
+  helpAimPad: ['Left stick: aim. Hold A and let go to shoot: longer is harder.', '左スティックで狙う。A を長押しして離すと打つ。長いほど強い。', '左摇杆瞄准。按住 A 再松开就出杆，按得越久越有力。'],
   helpAim: ['Drag to aim. Pull the cue on the right down and let go.', 'ドラッグで狙い、右のキューを引いて離す。', '拖动瞄准，再把右边的球杆往下拉，松手出杆。'],
   helpSpin: ['Touch the white ball at the lower left to choose where the tip hits.', '左下の白い球で、突く場所を選ぶ。', '在左下角的白球上选击球点。'],
   // Online
