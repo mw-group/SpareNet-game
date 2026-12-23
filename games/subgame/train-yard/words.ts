@@ -16,7 +16,7 @@ export const WORDS: Record<string, Line> = {
   help1: ['Bring every train to the station\nwith its colour and mark.', '列車を、同じ色と印の駅へ\n送りとどけよう。', '把每列火车送到\n颜色和记号相同的车站。'],
   help2: ['Tap a switch to turn it. The golden\nrail shows the way. It is locked\nwhile a train stands on it.', 'ポイントをタップで切りかえ。\n金色が進む道。列車が乗って\nいる間は動かない。', '点一下道岔就能扳动，金色是要走的路。\n火车压在上面时扳不动。'],
   help3: ['Tap a signal to stop trains there.', '信号をタップすると列車が止まる。', '点一下信号灯，火车就在那里停下。'],
-  help4: ['A train takes along the waggons it meets.\nLong trains block a crossing for longer.', '通り道の貨車はつながる。長い列車は\n交差点を長くふさぐ。', '火车会带上路过的车厢。\n越长的火车，占住路口越久。'],
+  help4: ['A train takes along the waggons\nit meets. Long trains block a\ncrossing for longer.', '通り道の貨車はつながる。長い列車は\n交差点を長くふさぐ。', '火车会带上路过的车厢。\n越长的火车，占住路口越久。'],
   help5: ['Stop the clock at any time to look\naround. Switches still work.', 'いつでも時計を止めて考えられる。\n止めている間も切りかえできる。', '随时可以停下时钟慢慢看，\n停着的时候也能扳道岔。'],
   tip1: ['Tap the switch, then start the clock', 'ポイントを切りかえて、時計スタート', '先扳好道岔，再开动时钟'],
   tip2: ['Match the colour and the mark', '色と印をあわせよう', '颜色和记号都要对上'],
