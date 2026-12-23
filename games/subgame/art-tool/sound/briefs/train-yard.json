@@ -7,7 +7,8 @@
   {
    "name": "yard",
    "seconds": 80,
-   "what": "The whole game. Everything rolls, everything runs on time: moving steadily forward, good-humoured, does not stress even when the yard is full."
+   "what": "The whole game. Everything rolls, everything runs on time: moving steadily forward, good-humoured, does not stress even when the yard is full.",
+   "zh": "曲子"
   }
  ],
  "effects": [
@@ -15,88 +16,103 @@
    "name": "tap",
    "seconds": 0.12,
    "often": "on every button",
-   "what": "You touch a button."
+   "what": "You touch a button.",
+   "zh": "按钮"
   },
   {
    "name": "nope",
    "seconds": 0.25,
    "often": "now and then",
-   "what": "The switch is locked because a train stands on it."
+   "what": "The switch is locked because a train stands on it.",
+   "zh": "道岔锁着"
   },
   {
    "name": "switch",
    "seconds": 0.2,
    "often": "every 2 s",
    "what": "You turn a switch. Crisp, one likes doing it.",
-   "count": 3
+   "count": 3,
+   "zh": "扳道岔"
   },
   {
    "name": "red",
    "seconds": 0.35,
    "often": "every 5 s",
-   "what": "You set a signal to stop."
+   "what": "You set a signal to stop.",
+   "zh": "信号变红"
   },
   {
    "name": "green",
    "seconds": 0.35,
    "often": "every 5 s",
-   "what": "You let them go again."
+   "what": "You let them go again.",
+   "zh": "信号变绿"
   },
   {
    "name": "train",
    "seconds": 0.9,
    "often": "every 8 s",
    "what": "A new train announces itself at the edge. A friendly \"I am coming\".",
-   "count": 3
+   "count": 3,
+   "zh": "新火车来了"
   },
   {
    "name": "waggon",
    "seconds": 0.3,
    "often": "every 5 s",
    "what": "The train couples a waggon.",
-   "count": 3
+   "count": 3,
+   "zh": "挂上车厢"
   },
   {
    "name": "home",
    "seconds": 0.8,
    "often": "every 8 s",
-   "what": "A train arrives at the right station. Well done; played a little higher with each waggon."
+   "what": "A train arrives at the right station. Well done; played a little higher with each waggon.",
+   "zh": "到对的车站"
   },
   {
    "name": "wrong",
    "seconds": 0.7,
    "often": "now and then",
-   "what": "A train is at the wrong station, a heart is lost. Clear, not nasty."
+   "what": "A train is at the wrong station, a heart is lost. Clear, not nasty.",
+   "zh": "到错的车站"
   },
   {
    "name": "crash",
    "seconds": 1.0,
    "often": "now and then",
-   "what": "Two toy trains collide. A mishap with wooden trains, not an accident."
+   "what": "Two toy trains collide. A mishap with wooden trains, not an accident.",
+   "zh": "相撞"
   },
   {
    "name": "clock",
    "seconds": 0.3,
    "often": "now and then",
-   "what": "You stop the clock or let it go on."
+   "what": "You stop the clock or let it go on.",
+   "zh": "停表"
   },
   {
    "name": "star",
    "seconds": 0.7,
    "often": "up to three in a row at the end",
-   "what": "A star appears on the result, up to three one after another; the game plays the same file a little higher each time."
+   "what": "A star appears on the result, up to three one after another; the game plays the same file a little higher each time.",
+   "zh": "得星"
   },
   {
    "name": "win",
    "seconds": 2.4,
    "often": "once",
-   "what": "All trains home. Closing time, a job well done."
+   "what": "All trains home. Closing time, a job well done.",
+   "zh": "赢了"
   },
   {
    "name": "lose",
    "seconds": 1.8,
    "often": "once",
-   "what": "The yard is closed for today."
+   "what": "The yard is closed for today.",
+   "zh": "输了"
   }
- ]
+ ],
+ "zh": "玩具调车场"
 }

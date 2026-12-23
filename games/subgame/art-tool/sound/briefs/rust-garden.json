@@ -7,17 +7,20 @@
   {
    "name": "garden",
    "seconds": 65,
-   "what": "First stage, the glasshouse. Off you go: driving, bold, green."
+   "what": "First stage, the glasshouse. Off you go: driving, bold, green.",
+   "zh": "第一关的曲子"
   },
   {
    "name": "boiler",
    "seconds": 65,
-   "what": "Second stage, the boiler house. Hotter, darker, more machinery."
+   "what": "Second stage, the boiler house. Hotter, darker, more machinery.",
+   "zh": "第二关的曲子"
   },
   {
    "name": "boss",
    "seconds": 50,
-   "what": "The big machine at the end. Dangerous and grand, one against a colossus."
+   "what": "The big machine at the end. Dangerous and grand, one against a colossus.",
+   "zh": "大机器的曲子"
   }
  ],
  "effects": [
@@ -25,131 +28,152 @@
    "name": "select",
    "seconds": 0.18,
    "often": "on every button",
-   "what": "You touch a button."
+   "what": "You touch a button.",
+   "zh": "按钮"
   },
   {
    "name": "pea",
    "seconds": 0.12,
    "often": "8 times a second",
    "what": "Your basic weapon spits peas. Quick, light, pleasant for minutes.",
-   "count": 4
+   "count": 4,
+   "zh": "豌豆枪"
   },
   {
    "name": "pollen",
    "seconds": 0.2,
    "often": "4 times a second",
    "what": "A spray of pollen. Broad and soft.",
-   "count": 3
+   "count": 3,
+   "zh": "花粉枪"
   },
   {
    "name": "walnut",
    "seconds": 0.24,
    "often": "2 times a second",
    "what": "A heavy walnut. This one has punch.",
-   "count": 3
+   "count": 3,
+   "zh": "核桃枪"
   },
   {
    "name": "vine",
    "seconds": 0.26,
    "often": "2 times a second",
    "what": "A vine whips out.",
-   "count": 3
+   "count": 3,
+   "zh": "藤蔓枪"
   },
   {
    "name": "clank",
    "seconds": 0.18,
    "often": "up to 8 times a second",
    "what": "Your shots hit metal.",
-   "count": 4
+   "count": 4,
+   "zh": "打中铁皮"
   },
   {
    "name": "boom",
    "seconds": 0.6,
    "often": "2 times a second",
    "what": "A small machine falls to pieces.",
-   "count": 3
+   "count": 3,
+   "zh": "小机器炸了"
   },
   {
    "name": "bigboom",
    "seconds": 1.4,
    "often": "now and then",
-   "what": "A big one blows up."
+   "what": "A big one blows up.",
+   "zh": "大机器炸了"
   },
   {
    "name": "enemyshot",
    "seconds": 0.22,
    "often": "2 times a second",
    "what": "An enemy shoots at you. Must be told apart from your own shots at once.",
-   "count": 2
+   "count": 2,
+   "zh": "敌人开枪"
   },
   {
    "name": "hurt",
    "seconds": 0.42,
    "often": "now and then",
-   "what": "You are hit."
+   "what": "You are hit.",
+   "zh": "受伤"
   },
   {
    "name": "jump",
    "seconds": 0.18,
    "often": "every second",
    "what": "You jump.",
-   "count": 2
+   "count": 2,
+   "zh": "跳"
   },
   {
    "name": "land",
    "seconds": 0.13,
    "often": "every second",
    "what": "You land.",
-   "count": 2
+   "count": 2,
+   "zh": "落地"
   },
   {
    "name": "pickup",
    "seconds": 0.7,
    "often": "every 30 s",
-   "what": "A better weapon! Stronger now."
+   "what": "A better weapon! Stronger now.",
+   "zh": "拿到武器"
   },
   {
    "name": "heart",
    "seconds": 0.7,
    "often": "now and then",
-   "what": "A heart back."
+   "what": "A heart back.",
+   "zh": "回血"
   },
   {
    "name": "flag",
    "seconds": 1.0,
    "often": "every minute",
-   "what": "Checkpoint reached. Safe."
+   "what": "Checkpoint reached. Safe.",
+   "zh": "存档旗"
   },
   {
    "name": "saw",
    "seconds": 0.8,
    "often": "now and then",
-   "what": "A saw comes swinging at you."
+   "what": "A saw comes swinging at you.",
+   "zh": "锯子"
   },
   {
    "name": "steam",
    "seconds": 0.9,
    "often": "every 3 s",
    "what": "A pipe lets off hot steam.",
-   "count": 2
+   "count": 2,
+   "zh": "蒸汽"
   },
   {
    "name": "alarm",
    "seconds": 1.6,
    "often": "rare",
-   "what": "Something very big is waking up."
+   "what": "Something very big is waking up.",
+   "zh": "大机器醒了"
   },
   {
    "name": "win",
    "seconds": 3.0,
    "often": "once a stage",
-   "what": "The big machine is beaten, flowers grow over it."
+   "what": "The big machine is beaten, flowers grow over it.",
+   "zh": "赢了"
   },
   {
    "name": "fail",
    "seconds": 1.9,
    "often": "now and then",
-   "what": "Out of hearts. Up again from the flag."
+   "what": "Out of hearts. Up again from the flag.",
+   "zh": "输了"
   }
- ]
+ ],
+ "zh": "铁锈花园"
 }

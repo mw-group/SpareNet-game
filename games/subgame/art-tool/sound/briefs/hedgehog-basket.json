@@ -7,7 +7,8 @@
   {
    "name": "forest",
    "seconds": 90,
-   "what": "The whole game, for ten minutes or more. It accompanies the thinking, with much quiet between, and has a smile in it when the hedgehog trots."
+   "what": "The whole game, for ten minutes or more. It accompanies the thinking, with much quiet between, and has a smile in it when the hedgehog trots.",
+   "zh": "曲子"
   }
  ],
  "effects": [
@@ -15,76 +16,89 @@
    "name": "tap",
    "seconds": 0.12,
    "often": "on every button",
-   "what": "You touch a button."
+   "what": "You touch a button.",
+   "zh": "按钮"
   },
   {
    "name": "nope",
    "seconds": 0.25,
    "often": "now and then",
-   "what": "That is not possible now. A kind no."
+   "what": "That is not possible now. A kind no.",
+   "zh": "不行"
   },
   {
    "name": "leaf",
    "seconds": 0.25,
    "often": "every 2 s",
    "what": "You turn a dry leaf.",
-   "count": 4
+   "count": 4,
+   "zh": "翻叶子"
   },
   {
    "name": "sweep",
    "seconds": 0.6,
    "often": "every 20 s",
-   "what": "A whole stretch of leaves blows open at once. A lot gained."
+   "what": "A whole stretch of leaves blows open at once. A lot gained.",
+   "zh": "一片叶子翻开"
   },
   {
    "name": "pick",
    "seconds": 0.45,
    "often": "every 10 s",
    "what": "A good mushroom goes into the basket. Found! The game plays it a little higher each time.",
-   "count": 2
+   "count": 2,
+   "zh": "采到好蘑菇"
   },
   {
    "name": "sign",
    "seconds": 0.2,
    "often": "every 10 s",
    "what": "You set a little warning sign into the ground.",
-   "count": 2
+   "count": 2,
+   "zh": "插牌子"
   },
   {
    "name": "unsign",
    "seconds": 0.18,
    "often": "now and then",
-   "what": "You pull the sign out again."
+   "what": "You pull the sign out again.",
+   "zh": "拔牌子"
   },
   {
    "name": "ouch",
    "seconds": 0.6,
    "often": "now and then",
-   "what": "A mistake: it was the wrong mushroom. The hedgehog curls up, a heart is gone. Clear, but one feels for him rather than being told off."
+   "what": "A mistake: it was the wrong mushroom. The hedgehog curls up, a heart is gone. Clear, but one feels for him rather than being told off.",
+   "zh": "采错了"
   },
   {
    "name": "hint",
    "seconds": 0.8,
    "often": "rare",
-   "what": "The hedgehog sniffs and shows you a place that can be solved. An idea!"
+   "what": "The hedgehog sniffs and shows you a place that can be solved. An idea!",
+   "zh": "刺猬提示"
   },
   {
    "name": "star",
    "seconds": 0.7,
    "often": "up to three in a row at the end",
-   "what": "A star appears on the result, up to three one after another; the game plays the same file a little higher each time."
+   "what": "A star appears on the result, up to three one after another; the game plays the same file a little higher each time.",
+   "zh": "得星"
   },
   {
    "name": "win",
    "seconds": 2.4,
    "often": "once",
-   "what": "The basket is full. Home for supper."
+   "what": "The basket is full. Home for supper.",
+   "zh": "赢了"
   },
   {
    "name": "lose",
    "seconds": 1.8,
    "often": "once",
-   "what": "The hearts are gone. The hedgehog sighs and will try again."
+   "what": "The hearts are gone. The hedgehog sighs and will try again.",
+   "zh": "输了"
   }
- ]
+ ],
+ "zh": "刺猬采蘑菇"
 }

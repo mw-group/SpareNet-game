@@ -7,12 +7,14 @@
   {
    "name": "attic",
    "seconds": 50,
-   "what": "Title and map of the houses. Rain outside, warm inside, time to look around."
+   "what": "Title and map of the houses. Rain outside, warm inside, time to look around.",
+   "zh": "标题曲"
   },
   {
    "name": "roof",
    "seconds": 80,
-   "what": "The game. It plays for ten minutes while the player plans and watches: busy little feet on the gutters, sly and good-humoured, quieter stretches in between so that it never gets on his nerves."
+   "what": "The game. It plays for ten minutes while the player plans and watches: busy little feet on the gutters, sly and good-humoured, quieter stretches in between so that it never gets on his nerves.",
+   "zh": "关卡的曲子"
   }
  ],
  "effects": [
@@ -20,108 +22,126 @@
    "name": "tap",
    "seconds": 0.12,
    "often": "on every button",
-   "what": "You touch a button."
+   "what": "You touch a button.",
+   "zh": "按钮"
   },
   {
    "name": "no",
    "seconds": 0.3,
    "often": "now and then",
-   "what": "That is not possible: not enough coins, or no room. A kind no."
+   "what": "That is not possible: not enough coins, or no room. A kind no.",
+   "zh": "不行"
   },
   {
    "name": "build",
    "seconds": 0.45,
    "often": "now and then",
-   "what": "You set a tool on the roof. It sits and is ready."
+   "what": "You set a tool on the roof. It sits and is ready.",
+   "zh": "放工具"
   },
   {
    "name": "upgrade",
    "seconds": 0.9,
    "often": "now and then",
-   "what": "A tool becomes better. You invested well."
+   "what": "A tool becomes better. You invested well.",
+   "zh": "升级工具"
   },
   {
    "name": "sell",
    "seconds": 0.6,
    "often": "now and then",
-   "what": "You take a tool away and get coins back."
+   "what": "You take a tool away and get coins back.",
+   "zh": "卖掉工具"
   },
   {
    "name": "hit",
    "seconds": 0.12,
    "often": "up to 10 times a second",
    "what": "An umbrella bats a drop. Tiny and soft; ten umbrellas together should sound like rain on cloth.",
-   "count": 4
+   "count": 4,
+   "zh": "雨伞拍水滴"
   },
   {
    "name": "heat",
    "seconds": 0.6,
    "often": "2 times a second",
    "what": "A stove dries the drops around it with a breath of hot air.",
-   "count": 2
+   "count": 2,
+   "zh": "炉子烘干"
   },
   {
    "name": "blow",
    "seconds": 0.7,
    "often": "every 2 s",
    "what": "A fan blows the drops back.",
-   "count": 2
+   "count": 2,
+   "zh": "风扇吹"
   },
   {
    "name": "dry",
    "seconds": 0.25,
    "often": "up to 4 times a second",
    "what": "A drop is beaten and gone. The small success of the game, slightly funny.",
-   "count": 4
+   "count": 4,
+   "zh": "水滴没了"
   },
   {
    "name": "wet",
    "seconds": 0.8,
    "often": "now and then",
-   "what": "Water got into the house, you lose one of your lives. The player must look up: where?"
+   "what": "Water got into the house, you lose one of your lives. The player must look up: where?",
+   "zh": "漏进屋里"
   },
   {
    "name": "coin",
    "seconds": 0.35,
    "often": "up to 3 times a second",
    "what": "Coins come in. Pleasant, never sharp.",
-   "count": 3
+   "count": 3,
+   "zh": "金币"
   },
   {
    "name": "gate",
    "seconds": 0.5,
    "often": "now and then",
-   "what": "You turn a gate in the gutter and the water takes another way."
+   "what": "You turn a gate in the gutter and the water takes another way.",
+   "zh": "转水闸"
   },
   {
    "name": "shower",
    "seconds": 2.2,
    "often": "every 30 s",
-   "what": "The next shower comes. The sky draws breath: get ready."
+   "what": "The next shower comes. The sky draws breath: get ready.",
+   "zh": "下一场雨来了"
   },
   {
    "name": "thunder",
    "seconds": 2.4,
    "often": "rare",
-   "what": "The great storm drop is coming, the strongest enemy. Respect."
+   "what": "The great storm drop is coming, the strongest enemy. Respect.",
+   "zh": "暴风雨大水滴"
   },
   {
    "name": "meow",
    "seconds": 0.6,
    "often": "every 20 s",
-   "what": "You tapped the cat and it wipes the drops from the gutter with its paw. Charming, a real little cat."
+   "what": "You tapped the cat and it wipes the drops from the gutter with its paw. Charming, a real little cat.",
+   "zh": "猫帮忙"
   },
   {
    "name": "win",
    "seconds": 3.2,
    "often": "once",
-   "what": "The clouds open, the house is dry. The sun comes out for you."
+   "what": "The clouds open, the house is dry. The sun comes out for you.",
+   "zh": "赢了"
   },
   {
    "name": "lose",
    "seconds": 2.8,
    "often": "once",
-   "what": "The house is wet, buckets everywhere. \"Oh well\", with a wink; try again."
+   "what": "The house is wet, buckets everywhere. \"Oh well\", with a wink; try again.",
+   "zh": "输了"
   }
- ]
+ ],
+ "zh": "雨来了"
 }

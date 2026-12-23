@@ -7,7 +7,8 @@
   {
    "name": "festival",
    "seconds": 80,
-   "what": "The whole run. The festival is in full swing somewhere behind the trees: it draws the fox on, festive, with a secret in it."
+   "what": "The whole run. The festival is in full swing somewhere behind the trees: it draws the fox on, festive, with a secret in it.",
+   "zh": "曲子"
   }
  ],
  "effects": [
@@ -15,102 +16,119 @@
    "name": "select",
    "seconds": 0.22,
    "often": "on every button",
-   "what": "You touch a button."
+   "what": "You touch a button.",
+   "zh": "按钮"
   },
   {
    "name": "jump",
    "seconds": 0.25,
    "often": "every second",
    "what": "The fox jumps. Light paws.",
-   "count": 3
+   "count": 3,
+   "zh": "跳"
   },
   {
    "name": "land",
    "seconds": 0.14,
    "often": "every second",
    "what": "It lands softly.",
-   "count": 3
+   "count": 3,
+   "zh": "落地"
   },
   {
    "name": "leap",
    "seconds": 0.55,
    "often": "every 5 s",
    "what": "A second leap in the air with the help of foxfire. A little magic.",
-   "count": 2
+   "count": 2,
+   "zh": "空中狐火跳"
   },
   {
    "name": "fly1",
    "seconds": 0.4,
    "often": "up to 3 times a second",
-   "what": "You catch a firefly. The first of five steps that climb the more you catch in a row."
+   "what": "You catch a firefly. The first of five steps that climb the more you catch in a row.",
+   "zh": "萤火虫 1"
   },
   {
    "name": "fly2",
    "seconds": 0.4,
    "often": "up to 3 times a second",
-   "what": "Second step."
+   "what": "Second step.",
+   "zh": "萤火虫 2"
   },
   {
    "name": "fly3",
    "seconds": 0.4,
    "often": "up to 3 times a second",
-   "what": "Third step."
+   "what": "Third step.",
+   "zh": "萤火虫 3"
   },
   {
    "name": "fly4",
    "seconds": 0.4,
    "often": "up to 3 times a second",
-   "what": "Fourth step."
+   "what": "Fourth step.",
+   "zh": "萤火虫 4"
   },
   {
    "name": "fly5",
    "seconds": 0.4,
    "often": "up to 3 times a second",
-   "what": "Fifth step, the brightest."
+   "what": "Fifth step, the brightest.",
+   "zh": "萤火虫 5"
   },
   {
    "name": "stomp",
    "seconds": 0.35,
    "often": "every 8 s",
    "what": "You land on a ghost and it goes up in smoke.",
-   "count": 2
+   "count": 2,
+   "zh": "踩到鬼"
   },
   {
    "name": "drum",
    "seconds": 0.7,
    "often": "every 10 s",
    "what": "You land on a festival drum and it flings you high up.",
-   "count": 2
+   "count": 2,
+   "zh": "弹大鼓"
   },
   {
    "name": "lamp",
    "seconds": 1.2,
    "often": "every 40 s",
-   "what": "A stone lantern is lit: flame fed, place saved. Relief."
+   "what": "A stone lantern is lit: flame fed, place saved. Relief.",
+   "zh": "点亮石灯"
   },
   {
    "name": "mask",
    "seconds": 1.3,
    "often": "rare",
-   "what": "You found a hidden fox mask. A secret."
+   "what": "You found a hidden fox mask. A secret.",
+   "zh": "找到狐面"
   },
   {
    "name": "hurt",
    "seconds": 0.45,
    "often": "now and then",
-   "what": "The fox is hurt and the flame flickers."
+   "what": "The fox is hurt and the flame flickers.",
+   "zh": "受伤"
   },
   {
    "name": "goal",
    "seconds": 3.0,
    "often": "once a level",
-   "what": "Through the shrine gate, the flame has held. Blessing and joy."
+   "what": "Through the shrine gate, the flame has held. Blessing and joy.",
+   "zh": "到神社门"
   },
   {
    "name": "fail",
    "seconds": 1.9,
    "often": "now and then",
-   "what": "The flame goes out. Dark and quiet, then: once more."
+   "what": "The flame goes out. Dark and quiet, then: once more.",
+   "zh": "火灭了"
   }
- ]
+ ],
+ "zh": "狐火夜祭"
 }

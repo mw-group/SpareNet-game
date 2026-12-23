@@ -7,7 +7,8 @@
   {
    "name": "toys",
    "seconds": 75,
-   "what": "The whole game. A toy box having a good time: playful, relaxed, with small jokes."
+   "what": "The whole game. A toy box having a good time: playful, relaxed, with small jokes.",
+   "zh": "曲子"
   }
  ],
  "effects": [
@@ -15,112 +16,131 @@
    "name": "tap",
    "seconds": 0.12,
    "often": "on every button",
-   "what": "You touch a button."
+   "what": "You touch a button.",
+   "zh": "按钮"
   },
   {
    "name": "nope",
    "seconds": 0.25,
    "often": "now and then",
-   "what": "That is not possible now. A kind no."
+   "what": "That is not possible now. A kind no.",
+   "zh": "不行"
   },
   {
    "name": "hit",
    "seconds": 0.2,
    "often": "every 5 s",
    "what": "You hit the ball.",
-   "count": 3
+   "count": 3,
+   "zh": "击球"
   },
   {
    "name": "wall",
    "seconds": 0.14,
    "often": "up to 5 times a second",
    "what": "The ball bounces off blocks.",
-   "count": 4
+   "count": 4,
+   "zh": "碰墙"
   },
   {
    "name": "drum",
    "seconds": 0.4,
    "often": "now and then",
    "what": "It bounces hard off a toy drum. Hop!",
-   "count": 2
+   "count": 2,
+   "zh": "弹玩具鼓"
   },
   {
    "name": "wet",
    "seconds": 0.5,
    "often": "now and then",
-   "what": "It rolls through water and is slippery now."
+   "what": "It rolls through water and is slippery now.",
+   "zh": "沾水"
   },
   {
    "name": "honey",
    "seconds": 0.5,
    "often": "now and then",
-   "what": "It rolls through honey and is sticky now."
+   "what": "It rolls through honey and is sticky now.",
+   "zh": "沾蜂蜜"
   },
   {
    "name": "cling",
    "seconds": 0.45,
    "often": "now and then",
-   "what": "Magnetic tape wraps itself around the ball."
+   "what": "Magnetic tape wraps itself around the ball.",
+   "zh": "缠上磁带"
   },
   {
    "name": "stick",
    "seconds": 0.25,
    "often": "now and then",
-   "what": "The honey ball sticks to a wall."
+   "what": "The honey ball sticks to a wall.",
+   "zh": "粘在墙上"
   },
   {
    "name": "dry",
    "seconds": 0.4,
    "often": "now and then",
-   "what": "A towel wipes the ball clean."
+   "what": "A towel wipes the ball clean.",
+   "zh": "毛巾擦干"
   },
   {
    "name": "magnet",
    "seconds": 0.5,
    "often": "now and then",
-   "what": "A magnet pulls the ball. An invisible force."
+   "what": "A magnet pulls the ball. An invisible force.",
+   "zh": "磁铁吸"
   },
   {
    "name": "door",
    "seconds": 0.6,
    "often": "now and then",
-   "what": "A button was pressed and a door opens."
+   "what": "A button was pressed and a door opens.",
+   "zh": "门开"
   },
   {
    "name": "pipe",
    "seconds": 0.6,
    "often": "now and then",
-   "what": "The ball rushes through a pipe and out somewhere else."
+   "what": "The ball rushes through a pipe and out somewhere else.",
+   "zh": "穿过管子"
   },
   {
    "name": "pit",
    "seconds": 0.8,
    "often": "now and then",
-   "what": "The ball falls into a pit, start again from before. Oops."
+   "what": "The ball falls into a pit, start again from before. Oops.",
+   "zh": "掉进坑"
   },
   {
    "name": "cup",
    "seconds": 0.8,
    "often": "every 30 s",
-   "what": "The ball drops into the hole. The sound one plays golf for."
+   "what": "The ball drops into the hole. The sound one plays golf for.",
+   "zh": "进洞"
   },
   {
    "name": "star",
    "seconds": 0.7,
    "often": "up to three in a row at the end",
-   "what": "A star appears on the result, up to three one after another; the game plays the same file a little higher each time."
+   "what": "A star appears on the result, up to three one after another; the game plays the same file a little higher each time.",
+   "zh": "得星"
   },
   {
    "name": "win",
    "seconds": 2.2,
    "often": "every 30 s",
-   "what": "Hole done."
+   "what": "Hole done.",
+   "zh": "这一洞完成"
   },
   {
    "name": "lose",
    "seconds": 1.7,
    "often": "now and then",
-   "what": "Too many strokes. Laugh and tee up again."
+   "what": "Too many strokes. Laugh and tee up again.",
+   "zh": "杆数用完"
   }
- ]
+ ],
+ "zh": "积木高尔夫"
 }

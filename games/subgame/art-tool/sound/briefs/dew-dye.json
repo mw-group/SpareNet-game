@@ -7,7 +7,8 @@
   {
    "name": "morning",
    "seconds": 75,
-   "what": "The whole game. The garden wakes up while the player aims and thinks. Relaxed, sunny, never pushing."
+   "what": "The whole game. The garden wakes up while the player aims and thinks. Relaxed, sunny, never pushing.",
+   "zh": "曲子"
   }
  ],
  "effects": [
@@ -15,84 +16,98 @@
    "name": "tap",
    "seconds": 0.12,
    "often": "on every button",
-   "what": "You touch a button."
+   "what": "You touch a button.",
+   "zh": "按钮"
   },
   {
    "name": "nope",
    "seconds": 0.25,
    "often": "now and then",
-   "what": "That is not possible now. A kind no."
+   "what": "That is not possible now. A kind no.",
+   "zh": "不行"
   },
   {
    "name": "shoot",
    "seconds": 0.25,
    "often": "every 3 s",
    "what": "Your drop flies off. Springy and light.",
-   "count": 3
+   "count": 3,
+   "zh": "射出露珠"
   },
   {
    "name": "stick",
    "seconds": 0.15,
    "often": "every 3 s",
    "what": "It sticks to the others, nothing happens further.",
-   "count": 3
+   "count": 3,
+   "zh": "粘住"
   },
   {
    "name": "bounce",
    "seconds": 0.12,
    "often": "now and then",
    "what": "It bounces off the side.",
-   "count": 2
+   "count": 2,
+   "zh": "弹回来"
   },
   {
    "name": "dye",
    "seconds": 0.4,
    "often": "every 5 s",
    "what": "Your colour runs into the neighbours and mixes. The special idea of this game, a small wonder.",
-   "count": 2
+   "count": 2,
+   "zh": "染色"
   },
   {
    "name": "pop",
    "seconds": 0.18,
    "often": "in rows, up to 10 times a second",
    "what": "A drop pops. The game plays them in a row, each a little higher; the big satisfaction.",
-   "count": 4
+   "count": 4,
+   "zh": "露珠破"
   },
   {
    "name": "fall",
    "seconds": 0.7,
    "often": "now and then",
-   "what": "A whole bunch is cut loose and falls. Jackpot!"
+   "what": "A whole bunch is cut loose and falls. Jackpot!",
+   "zh": "一大串掉下来"
   },
   {
    "name": "wake",
    "seconds": 0.6,
    "often": "every 20 s",
-   "what": "A ladybug wakes up, stretches and flies away happily. The goal of the game."
+   "what": "A ladybug wakes up, stretches and flies away happily. The goal of the game.",
+   "zh": "瓢虫醒了"
   },
   {
    "name": "swap",
    "seconds": 0.2,
    "often": "now and then",
-   "what": "You change to the next drop."
+   "what": "You change to the next drop.",
+   "zh": "换下一颗"
   },
   {
    "name": "star",
    "seconds": 0.7,
    "often": "up to three in a row at the end",
-   "what": "A star appears on the result, up to three one after another; the game plays the same file a little higher each time."
+   "what": "A star appears on the result, up to three one after another; the game plays the same file a little higher each time.",
+   "zh": "得星"
   },
   {
    "name": "win",
    "seconds": 2.4,
    "often": "once",
-   "what": "All ladybugs are awake. Good morning!"
+   "what": "All ladybugs are awake. Good morning!",
+   "zh": "赢了"
   },
   {
    "name": "lose",
    "seconds": 1.8,
    "often": "once",
-   "what": "No dew left and some still sleep. A yawn rather than a defeat."
+   "what": "No dew left and some still sleep. A yawn rather than a defeat.",
+   "zh": "输了"
   }
- ]
+ ],
+ "zh": "染露珠"
 }

@@ -7,12 +7,14 @@
   {
    "name": "club",
    "seconds": 65,
-   "what": "The clubhouse: choice of jobs and planes. Friendly people, coffee, wanderlust."
+   "what": "The clubhouse: choice of jobs and planes. Friendly people, coffee, wanderlust.",
+   "zh": "俱乐部的曲子"
   },
   {
    "name": "sky",
    "seconds": 100,
-   "what": "In the air. Wide and free, much room; it lies behind the engine and the wind for half an hour without wearing out."
+   "what": "In the air. Wide and free, much room; it lies behind the engine and the wind for half an hour without wearing out.",
+   "zh": "飞行的曲子"
   }
  ],
  "note": "Three effects are steady sounds that the game repeats without a gap while it changes their volume and pitch: engine, wind and rain. They have to loop without a seam and without a recognisable pattern.",
@@ -21,129 +23,151 @@
    "name": "tap",
    "seconds": 0.12,
    "often": "on every button",
-   "what": "You touch a button."
+   "what": "You touch a button.",
+   "zh": "按钮"
   },
   {
    "name": "engine",
    "seconds": 2.0,
    "often": "all the time in flight, loops",
-   "what": "The propeller engine of a small plane as the pilot hears it. The game raises and lowers its pitch with the power; reliable, pleasant for half an hour."
+   "what": "The propeller engine of a small plane as the pilot hears it. The game raises and lowers its pitch with the power; reliable, pleasant for half an hour.",
+   "zh": "发动机"
   },
   {
    "name": "wind",
    "seconds": 4.0,
    "often": "all the time in flight, loops",
-   "what": "The air along the cabin; grows with speed."
+   "what": "The air along the cabin; grows with speed.",
+   "zh": "风"
   },
   {
    "name": "rain",
    "seconds": 4.0,
    "often": "in bad weather, loops",
-   "what": "Rain on the cabin."
+   "what": "Rain on the cabin.",
+   "zh": "雨"
   },
   {
    "name": "radio",
    "seconds": 0.35,
    "often": "every 20 s",
    "what": "The radio crackles, someone from the tower has a word for you.",
-   "count": 2
+   "count": 2,
+   "zh": "无线电"
   },
   {
    "name": "ring",
    "seconds": 0.9,
    "often": "every 10 s",
-   "what": "You fly through a ring; the game plays it higher in a row. On course!"
+   "what": "You fly through a ring; the game plays it higher in a row. On course!",
+   "zh": "穿过圆环"
   },
   {
    "name": "flaps",
    "seconds": 0.7,
    "often": "every 20 s",
-   "what": "The flaps move out."
+   "what": "The flaps move out.",
+   "zh": "襟翼"
   },
   {
    "name": "stall",
    "seconds": 0.5,
    "often": "every second while in danger",
-   "what": "Too slow, the plane will drop! A warning one obeys at once, like the horn in a real small plane."
+   "what": "Too slow, the plane will drop! A warning one obeys at once, like the horn in a real small plane.",
+   "zh": "失速警报"
   },
   {
    "name": "chirp",
    "seconds": 0.45,
    "often": "every 2 minutes",
    "what": "The wheels touch the runway. A good landing.",
-   "count": 2
+   "count": 2,
+   "zh": "轮子着地"
   },
   {
    "name": "thump",
    "seconds": 0.55,
    "often": "now and then",
-   "what": "You came down too hard."
+   "what": "You came down too hard.",
+   "zh": "落地太重"
   },
   {
    "name": "step",
    "seconds": 1.2,
    "often": "every minute",
-   "what": "One step of the job is done."
+   "what": "One step of the job is done.",
+   "zh": "完成一步"
   },
   {
    "name": "stop",
    "seconds": 1.3,
    "often": "now and then",
-   "what": "The plane stands, engine off. Arrived."
+   "what": "The plane stands, engine off. Arrived.",
+   "zh": "停稳"
   },
   {
    "name": "drop",
    "seconds": 0.6,
    "often": "now and then",
-   "what": "You let the parcel go."
+   "what": "You let the parcel go.",
+   "zh": "投包裹"
   },
   {
    "name": "chute",
    "seconds": 0.6,
    "often": "now and then",
-   "what": "Its parachute opens."
+   "what": "Its parachute opens.",
+   "zh": "降落伞"
   },
   {
    "name": "balloon",
    "seconds": 1.0,
    "often": "now and then",
-   "what": "You greet or touch a balloon."
+   "what": "You greet or touch a balloon.",
+   "zh": "气球"
   },
   {
    "name": "splash",
    "seconds": 1.4,
    "often": "now and then",
-   "what": "Down on the water."
+   "what": "Down on the water.",
+   "zh": "落水"
   },
   {
    "name": "crash",
    "seconds": 1.1,
    "often": "now and then",
-   "what": "Scraping against something, damage."
+   "what": "Scraping against something, damage.",
+   "zh": "碰撞"
   },
   {
    "name": "boom",
    "seconds": 3.2,
    "often": "rare",
-   "what": "The plane is destroyed, the flight is over. A shock, but no cruelty."
+   "what": "The plane is destroyed, the flight is over. A shock, but no cruelty.",
+   "zh": "坠毁"
   },
   {
    "name": "star",
    "seconds": 0.9,
    "often": "up to three in a row at the end",
-   "what": "A star on the result."
+   "what": "A star on the result.",
+   "zh": "得星"
   },
   {
    "name": "win",
    "seconds": 2.6,
    "often": "every 5 minutes",
-   "what": "Job done, thanks from the club."
+   "what": "Job done, thanks from the club.",
+   "zh": "任务完成"
   },
   {
    "name": "oh",
    "seconds": 1.2,
    "often": "now and then",
-   "what": "The job failed. Not so bad, next time."
+   "what": "The job failed. Not so bad, next time.",
+   "zh": "任务失败"
   }
- ]
+ ],
+ "zh": "咸风"
 }

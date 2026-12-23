@@ -7,12 +7,14 @@
   {
    "name": "dusk",
    "seconds": 65,
-   "what": "First half of the levels, evening. Relaxed pondering, a twinkle in the eye."
+   "what": "First half of the levels, evening. Relaxed pondering, a twinkle in the eye.",
+   "zh": "前半的曲子"
   },
   {
    "name": "moon",
    "seconds": 70,
-   "what": "Second half, high moon. Quieter and more wondrous, still playful."
+   "what": "Second half, high moon. Quieter and more wondrous, still playful.",
+   "zh": "后半的曲子"
   }
  ],
  "effects": [
@@ -20,78 +22,91 @@
    "name": "select",
    "seconds": 0.2,
    "often": "on every button",
-   "what": "You touch a button."
+   "what": "You touch a button.",
+   "zh": "按钮"
   },
   {
    "name": "move",
    "seconds": 0.1,
    "often": "up to 5 times a second",
    "what": "You aim the throw. Barely there.",
-   "count": 2
+   "count": 2,
+   "zh": "瞄准"
   },
   {
    "name": "throw",
    "seconds": 0.4,
    "often": "every 5 s",
    "what": "The mochi flies off, soft and heavy.",
-   "count": 2
+   "count": 2,
+   "zh": "扔麻薯"
   },
   {
    "name": "stick",
    "seconds": 0.3,
    "often": "every 5 s",
    "what": "It lands and sticks. The sound of the game: sticky, funny, satisfying.",
-   "count": 4
+   "count": 4,
+   "zh": "粘住"
   },
   {
    "name": "glue",
    "seconds": 0.8,
    "often": "every 10 s",
-   "what": "Two parts are glued together and hold now."
+   "what": "Two parts are glued together and hold now.",
+   "zh": "粘牢两块"
   },
   {
    "name": "creak",
    "seconds": 0.5,
    "often": "now and then",
    "what": "The construction groans under the weight. Will it hold?",
-   "count": 3
+   "count": 3,
+   "zh": "架子吱呀"
   },
   {
    "name": "bump",
    "seconds": 0.18,
    "often": "2 times a second",
    "what": "The rice ball knocks against wood.",
-   "count": 3
+   "count": 3,
+   "zh": "饭团碰木板"
   },
   {
    "name": "go",
    "seconds": 0.8,
    "often": "every 30 s",
-   "what": "You let it roll. Now it is decided."
+   "what": "You let it roll. Now it is decided.",
+   "zh": "开始滚"
   },
   {
    "name": "hint",
    "seconds": 1.0,
    "often": "rare",
-   "what": "A tip appears."
+   "what": "A tip appears.",
+   "zh": "提示"
   },
   {
    "name": "undo",
    "seconds": 0.3,
    "often": "now and then",
-   "what": "The last mochi comes back."
+   "what": "The last mochi comes back.",
+   "zh": "收回"
   },
   {
    "name": "win",
    "seconds": 2.8,
    "often": "every minute",
-   "what": "The rice ball plops into its lunch box, the lid closes. Contentment."
+   "what": "The rice ball plops into its lunch box, the lid closes. Contentment.",
+   "zh": "进便当盒"
   },
   {
    "name": "fail",
    "seconds": 1.6,
    "often": "every minute",
-   "what": "It fell off the road. Comic misfortune."
+   "what": "It fell off the road. Comic misfortune.",
+   "zh": "掉下去"
   }
- ]
+ ],
+ "zh": "年糕投石"
 }
