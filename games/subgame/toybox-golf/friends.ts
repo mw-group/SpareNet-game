@@ -184,7 +184,7 @@ const fit = (text: string, size: number, most: number): number => Math.min(size,
 export function friendsScene(ctx: Ctx): void {
   const s = new Stage(ctx), page = new Page(s), pick = kept(ctx);
   setParty(null);
-  startMusic(ctx); carpet(s);
+  s.keys.free = true; startMusic(ctx); carpet(s);
   s.skin('banner', 0, 600, 560, 110, L.hud - 2); s.sign(0, 606, s.say('friends'), 46, CREAM, L.hud);
   s.skin('panel', 0, 226, 660, 600, L.hud); s.skin('panel', 0, -296, 660, 390, L.hud);
   s.pic('one-device', -232, 438, L.hud + 1, 1.05); s.pic('online', -232, -190, L.hud + 1, 1.05);
@@ -208,7 +208,7 @@ const LETTERS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 export function codeScene(ctx: Ctx, data?: unknown): void {
   const s = new Stage(ctx), word = (data as { word?: string } | undefined)?.word;
   let typed = '';
-  startMusic(ctx); carpet(s);
+  s.keys.free = true; startMusic(ctx); carpet(s);
   s.skin('banner', 0, 600, 560, 110, L.hud - 2); s.sign(0, 606, s.say('enterCode'), 44, CREAM, L.hud);
   s.skin('panel', 0, 60, 690, 900, L.hud);
   const slots = [0, 1, 2, 3, 4].map((i) => { s.skin('tile', (i - 2) * 112, 408, 100, 112, L.hud + 1); return s.sign((i - 2) * 112, 412, '', 54, INK, L.hud + 2); });
@@ -229,7 +229,7 @@ let holes = 3;
 
 export function roomScene(ctx: Ctx, data?: unknown): void {
   const s = new Stage(ctx), want = (data ?? {}) as { open?: boolean; code?: string }, n = net(ctx);
-  startMusic(ctx); carpet(s);
+  s.keys.free = true; startMusic(ctx); carpet(s);
   if (n.room) { inside(s, n.room); return; }
   const wait = s.sign(0, 60, s.say('connect'), 44, CREAM, L.hud);
   holes = kept(ctx).holes;

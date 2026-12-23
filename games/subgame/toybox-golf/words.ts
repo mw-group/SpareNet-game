@@ -10,6 +10,7 @@ export const WORDS: Record<string, Line> = {
   play: ['Play hole #', 'ホール # へ', '开始第 # 洞'],
   holes: ['All holes', 'ホール一覧', '全部球洞'],
   help: ['How to play', '遊び方', '玩法'],
+  keys: ['Keys: left and right aim, up and down set the force,\nSpace shoots, Esc pauses', 'キー：左右でねらう、上下で強さ、\nスペースで打つ、Escで一時停止', '键盘：左右瞄准，上下调力度，\n空格击球，Esc 暂停'],
   ranking: ['Ranking', 'ランキング', '排行榜'],
   total: ['Total score #', '合計スコア #', '总得分 #'],
   hole: ['Hole #', 'ホール #', '第 # 洞'],
