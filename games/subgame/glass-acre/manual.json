@@ -46,7 +46,7 @@
       "The book shows what each animal likes, even those you have not met.",
       "Some come only at night. The button with sun and moon changes the hour.",
       "For guests from the cold, let it snow until the ground is white.",
-      "The camera button hides all tools, for a good look or a picture."
+      "The camera button hides all tools and saves a picture of your box."
     ]
   },
   "ja": {
@@ -96,7 +96,7 @@
       "まだ会っていない動物の好みも、本に書いてあります。",
       "夜にしか来ない動物もいます。太陽と月のボタンで時間をかえられます。",
       "寒いところの動物をよぶには、地面が白くなるまで雪を降らせます。",
-      "カメラのボタンを押すと道具が消えて、箱だけをながめられます。"
+      "カメラのボタンを押すと道具が消えて、箱の写真をのこせます。"
     ]
   },
   "zh": {
@@ -146,7 +146,7 @@
       "还没见过的动物喜欢什么，图鉴里也写着。",
       "有些动物只在夜里来。点太阳和月亮的按钮可以换时间。",
       "想请怕热的客人，就一直下雪，下到地面变白。",
-      "点相机按钮，工具会全部收起来，只看箱子，也方便截图。"
+      "点相机按钮，工具会全部收起来，还可以把箱子保存成图片。"
     ]
   }
 }

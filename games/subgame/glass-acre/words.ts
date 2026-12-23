@@ -14,7 +14,7 @@ export const UI = {
   back: t('Back', 'もどる', '返回'), pause: t('A pause', 'ひと休み', '歇一会儿'), go: t('Go on', 'つづける', '继续'), toShelf: t('To the shelf', '棚にもどる', '回到架子'),
   came: t('# has moved in', '#がやってきました', '#搬进来了'), left: t('# has moved out', '#は出ていきました', '#搬走了'), first: t('New in the book', '本に初登場', '图鉴新住客'),
   likes: t('Likes', '好きなもの', '喜欢'), unseen: t('Not met yet', 'まだ会っていない', '还没见过'), met: t('Met: # of @', '出会った住人　#／@', '见过 #／@'), full: t('The box is full of these', 'これ以上は置けません', '箱子里放不下更多了'), spot: t('It needs a free place', '空いている場所に置いてください', '要找一块空地方'),
-  look: t('Tap to bring the tools back', 'タップで道具がもどります', '点一下，工具就回来'),
+  photo: t('Save the picture', '写真をのこす', '保存图片'), tools: t('Back to the tools', '道具にもどる', '回到工具'), saved: t('Saved', '保存しました', '已保存'),
 } satisfies Record<string, T>;
 export const STARTS_T: Record<string, T> = {
   bed: t('Bare earth', '土だけ', '一片土'), meadow: t('Meadow', '野原', '草地'), shore: t('Shore', '浜辺', '沙岸'), hills: t('Hills', '丘', '山坡'), empty: t('Nothing at all', 'からっぽ', '空箱子'),

@@ -26,7 +26,7 @@ export class Play {
   private last: { x: number; y: number } | null = null; private from: { x: number; y: number } | null = null; private ghost: { a: Actor; sails?: Actor } | null = null;
   private cursor = { x: 0, y: 60 }; private byKeys = false; private ring: Actor; private sowed = 0; private undos: Kept[] = [];
   private toast: { all: Actor[]; left: number } | null = null; private queue: (() => void)[] = []; private skyLeft = 0; private bare = false; private saveIn = 8;
-  private guide: number; private tip: Actor[] = []; private pointer: Actor | null = null; private sound: Pouring;
+  private guide: number; private tip: Actor[] = []; private pointer: Actor | null = null; private camera: Panel | null = null; private taking = false; private sound: Pouring;
 
   constructor(private ctx: Ctx, private lang: Lang, private slot: number, kept: Kept | null, fill: (b: Box) => void, guide: boolean, private leave: () => void) {
     this.box = new Box(new Set(ctx.save.get<string[]>('known', [])));
@@ -183,11 +183,22 @@ export class Play {
     [KEYS[ctx.input.device], ...HELP].forEach((l, i) => m.text(-425, 84 - i * 80, this.tr(l), 25, i ? PAL.soft : PAL.ink, 'left', 850));
     m.back = this.shut; this.put(m);
   }
-  /** Only the box, for looking and for a picture. */
+  /** Only the box, for looking at it and for a picture to keep. */
   private look(on: boolean): void {
-    this.bare = on; hear(this.ctx, 'tap'); this.closePicker();
-    for (const a of [...this.hud.all, ...(this.toast?.all ?? [])]) a.visible = !on;
-    if (on) this.say(this.tr(UI.look));
+    const { ctx } = this; this.bare = on; hear(ctx, 'tap'); this.closePicker(); this.labelLeft = 0; for (const a of this.label) a.kill(); this.label = [];
+    for (const a of [...this.hud.all, ...(this.toast?.all ?? []), ...this.tip]) a.visible = !on;
+    if (this.pointer) this.pointer.visible = !on;
+    this.ring.visible = false; this.camera?.close(); this.camera = null; if (!on) return;
+    const m = (this.camera = new Panel(ctx, 80));
+    m.button(-190, TRAY, 350, 78, 'main', () => void this.photo(), this.tr(UI.photo), 28); m.button(190, TRAY, 350, 78, 'side', () => this.look(false), this.tr(UI.tools), 26);
+    m.back = () => this.look(false);
+  }
+  /** The box with its frame, without anything that lies around it. */
+  private async photo(): Promise<void> {
+    if (this.taking) return;
+    this.taking = true; hear(this.ctx, 'page'); for (const a of this.label) a.kill(); this.label = []; this.labelLeft = 0;
+    const low = FLOOR - 42, kept = await this.ctx.platform.photo({ rect: { x: -588, y: low, width: 1176, height: TOP + 24 - low }, name: 'glass-acre' }).catch(() => false);
+    this.taking = false; if (kept && this.bare) this.say(this.tr(UI.saved));
   }
   save(): void { this.ctx.save.set('box' + this.slot, this.box.keep('')); this.ctx.save.set('known', [...this.box.known]); }
 
@@ -199,7 +210,7 @@ export class Play {
     if (menu) { this.sound.pour(null); this.sound.update(dt); menu.update(dt); return; }
     // The ground goes on in steps of its own; a slow device drops some instead of falling behind.
     this.late = Math.min(this.late + dt, 4 * STEPS); while (this.late >= STEPS) { this.late -= STEPS; box.ground.step(); }
-    box.update(Math.min(dt, 0.05)); this.view.update(dt); this.sound.update(dt); this.advance();
+    box.update(Math.min(dt, 0.05)); this.view.update(dt); this.sound.update(dt); if (!this.bare) this.advance();
     for (const n of box.take()) {
       if (n.what === 'came') { const s = n.guest.s, first = n.first; this.queue.push(() => this.announce(s, first)); if (first) ctx.platform.event('new_guest', { guest: BEASTS[s].id }); }
       else if (n.what === 'left') this.say(this.tr(UI.left).replace('#', this.tr(BEASTS_T[BEASTS[n.s].id][0]))); else if (n.what === 'sprout') hear(ctx, 'sprout', { volume: 0.35 });
@@ -210,7 +221,7 @@ export class Play {
     if (this.pointer) { const s = 1 + 0.18 * Math.sin(ctx.time.now * 2.2); this.pointer.scaleX = this.pointer.scaleY = s; }
     if ((this.saveIn -= dt) <= 0) { this.saveIn = 12; this.save(); }
     for (const t of ['rain', 'snow'] as const) this.slots.get(t)!.parts[0].alpha = box.sky === 'clear' || box.sky === t ? 1 : 0.5;
-    if (this.bare) { if (p.pressed || input.pressed('act') || input.pressed('pause') || input.pressed('back')) this.look(false); return; }
+    if (this.bare) { this.camera?.update(dt); return; }
     if (input.pressed('pause')) { this.pause(); return; }
     if (input.pressed('book')) { this.openBook(); return; }
     if (input.pressed('undo')) this.undo();
