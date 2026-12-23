@@ -488,6 +488,7 @@ export const en = {
   'player.onlyYouAndThe': 'Only you and the company can see this page: the game is not listed.',
   'player.by': 'by',
   'player.saved2': 'Saved',
+  'player.like': 'Like',
   'player.save': 'Save',
   'player.share2': 'Share',
   'player.forkingOpensInA': 'Forking opens in a later phase',

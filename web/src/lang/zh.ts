@@ -489,6 +489,7 @@ export const zh: Texts = {
   'player.onlyYouAndThe': '这个页面只有你和公司能看到：游戏还没有上架。',
   'player.by': '作者',
   'player.saved2': '已收藏',
+  'player.like': '点赞',
   'player.save': '收藏',
   'player.share2': '分享',
   'player.forkingOpensInA': 'Fork 功能在后续阶段开放',

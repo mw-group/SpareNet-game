@@ -489,6 +489,7 @@ export const ja: Texts = {
   'player.onlyYouAndThe': 'このページはあなたと運営だけが見られます。ゲームはまだ公開されていません。',
   'player.by': '作者',
   'player.saved2': 'お気に入り済み',
+  'player.like': 'いいね',
   'player.save': 'お気に入り',
   'player.share2': '共有',
   'player.forkingOpensInA': 'フォークは今後のフェーズで公開します',

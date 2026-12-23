@@ -346,7 +346,7 @@ export function HomePage() {
   return (
     <>
       <IdeaBox games={all.data?.games ?? []} />
-      {!!featured.data?.games.length && <FeaturedRow games={featured.data.games} />}
+      {!!featured.data?.games.length && <FeaturedRow games={featured.data.games.slice(0, FEATURED_MAX)} />}
 
       <HomeShelves />
 
@@ -494,7 +494,14 @@ type BuildState = 'checking' | 'ready' | 'missing';
 // online they live on their own domain, given at build time as VITE_PLAY_ORIGIN.
 const PLAY = ((import.meta.env.VITE_PLAY_ORIGIN as string | undefined) ?? '/play').replace(/\/+$/, '');
 
-function Player({ game, onScore, onGate, favorite }: { game: Game; onScore: () => void; onGate: () => void; favorite?: { on: boolean; toggle: () => void } }) {
+/** The most games the home page's carousel turns through, however many are featured. */
+const FEATURED_MAX = 10;
+/** On a phone ten icon buttons share the player's bar in one row, so each is narrower there (text buttons keep their size). */
+const BAR_PHONE = 'max-sm:[&_button[aria-label]]:h-9 max-sm:[&_button[aria-label]]:w-8';
+const BAR_SMALL = 'disabled:opacity-40';
+const BAR_BUTTON = 'inline-flex h-11 items-center justify-center rounded-full text-dim transition hover:bg-soft hover:text-ink disabled:opacity-40';
+
+function Player({ game, onScore, onGate, actions }: { game: Game; onScore: () => void; onGate: () => void; actions?: ReactNode }) {
   const t = useT();
   const { me, signIn, reload: reloadMe } = useSession();
   const frame = useRef<HTMLIFrameElement>(null);
@@ -697,7 +704,7 @@ function Player({ game, onScore, onGate, favorite }: { game: Game; onScore: () =
       {sideAds && <div className="relative hidden min-w-0 flex-1 items-center justify-center overflow-hidden p-3 lg:flex"><AdSlot place="game-right" size="160x600" className="max-h-full" /></div>}
       </div>
       {!full && (
-        <div className="flex items-center justify-between gap-2 border-t border-white/10 bg-panel px-2 py-1">
+        <div className={cx('flex items-center justify-between gap-2 border-t border-white/10 bg-panel px-2 py-1', BAR_PHONE)} data-game-bar>
           <div className="flex items-center">
             {home}
             <IconButton label={t('player.restart')} disabled={!started} onClick={() => setRound(round + 1)}><RotateCcw size={19} /></IconButton>
@@ -717,13 +724,10 @@ function Player({ game, onScore, onGate, favorite }: { game: Game; onScore: () =
               <Button size="sm" kind="primary" onClick={() => copyText(`${page}?room=${room.code}`, t('common.linkCopied'))}><Link2 size={15} />{t('player.copyInviteLink')}</Button>
               <Button size="sm" onClick={() => copyText(room.code, t('player.roomCodeCopied'))}>{t('player.copyRoomCode')}</Button>
             </span>
-          ) : <span className="truncate text-[13px] text-mute">{portrait ? t('common.portrait') : t('common.landscape')} · {t('player.keyboardMouseTouchAnd')}</span>}
+          ) : <span className="hidden truncate text-[13px] text-mute sm:inline">{portrait ? t('common.portrait') : t('common.landscape')} · {t('player.keyboardMouseTouchAnd')}</span>}
           <span className="flex shrink-0 items-center">
-            {favorite && (
-              <IconButton label={favorite.on ? t('player.saved2') : t('player.save')} aria-pressed={favorite.on} onClick={favorite.toggle} className={favorite.on ? 'text-pri hover:text-pri' : undefined} data-favorite-heart>
-                <Heart size={19} fill={favorite.on ? 'currentColor' : 'none'} />
-              </IconButton>
-            )}
+            {/* What a player does with the game itself (like, save, share, fork). On a phone a room's invite needs the width. */}
+            {actions && !arranging && <span className={cx('items-center', room ? 'hidden sm:flex' : 'flex')} data-game-actions>{actions}</span>}
             <IconButton label={t('player.fullScreen')} onClick={enterFull}><Maximize size={19} /></IconButton>
           </span>
         </div>
@@ -861,11 +865,24 @@ export function GamePage({ id }: { id: string }) {
 
   const rest = (others.data?.games ?? []).filter((x) => x.id !== game.id);
   const more = rest.filter((x) => x.category === game.category).concat(rest.filter((x) => x.category !== game.category)).slice(0, 4);
+  // The four things a player does with a game sit in the player's own bar, beside the full-screen button.
+  const actions = (
+    <>
+      <button type="button" disabled={!listed} aria-pressed={state.liked} aria-label={t('player.like')} title={t('player.like')} onClick={() => toggle('like')} data-action="like"
+        className={cx(BAR_BUTTON, 'gap-1 sm:px-3', state.liked && 'text-pri hover:text-pri')}>
+        <Heart size={19} fill={state.liked ? 'currentColor' : 'none'} /><span className="num hidden text-[13px] sm:inline" data-like-count>{compact(state.likes)}</span>
+      </button>
+      <IconButton label={state.favorite ? t('player.saved2') : t('player.save')} disabled={!listed} aria-pressed={state.favorite} onClick={() => toggle('favorite')} data-action="save"
+        className={cx(BAR_SMALL, state.favorite && 'text-pri hover:text-pri')}><Bookmark size={19} fill={state.favorite ? 'currentColor' : 'none'} /></IconButton>
+      <IconButton label={t('player.share2')} onClick={() => copyText(location.origin + '/g/' + game.id, t('common.linkCopied'))} data-action="share" className={BAR_SMALL}><Share2 size={19} /></IconButton>
+      <IconButton label="Fork" onClick={() => toast(t('player.forkingOpensInA'))} data-action="fork" className={BAR_SMALL}><GitFork size={19} /></IconButton>
+    </>
+  );
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
       <div className="min-w-0">
         {!listed && <div className="mb-3 rounded-2xl border border-warn/40 bg-warn/10 px-4 py-3 text-[14px] text-warn">{t('player.onlyYouAndThe')}</div>}
-        <Player game={game} onScore={() => setScored((n) => n + 1)} onGate={page.reload} favorite={listed ? { on: state.favorite, toggle: () => { void toggle('favorite'); } } : undefined} />
+        <Player game={game} onScore={() => setScored((n) => n + 1)} onGate={page.reload} actions={actions} />
         <div className="mt-3 hidden sm:block"><AdSlot place="game-below" size="728x90" /></div>
         <div className="mt-3 sm:hidden"><AdSlot place="game-below" size="320x50" /></div>
         <div className="mt-4 flex flex-wrap items-start justify-between gap-3">
@@ -880,12 +897,6 @@ export function GamePage({ id }: { id: string }) {
               {game.players >= 2 && <Pill>{t('player.upToPlayers', { n: game.players })}</Pill>}
               {game.online && <Pill tone="ok">{t('player.online')}</Pill>}
             </div>
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <Button kind={state.liked ? 'primary' : 'soft'} disabled={!listed} aria-pressed={state.liked} onClick={() => toggle('like')}><Heart size={17} fill={state.liked ? 'currentColor' : 'none'} /><span className="num">{compact(state.likes)}</span></Button>
-            <Button kind={state.favorite ? 'primary' : 'soft'} disabled={!listed} aria-pressed={state.favorite} onClick={() => toggle('favorite')}><Bookmark size={17} fill={state.favorite ? 'currentColor' : 'none'} />{state.favorite ? t('player.saved2') : t('player.save')}</Button>
-            <Button onClick={() => copyText(location.origin + '/g/' + game.id, t('common.linkCopied'))}><Share2 size={17} />{t('player.share2')}</Button>
-            <Button onClick={() => toast(t('player.forkingOpensInA'))}><GitFork size={17} />Fork</Button>
           </div>
         </div>
         <p className="mt-4 text-dim">{game.blurb}</p>
