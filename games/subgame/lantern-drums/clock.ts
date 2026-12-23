@@ -7,5 +7,7 @@ export class Clock {
   /** Seconds of the song the player hears now, a little below 0 just before it begins; null while it is still being fetched. */
   get time(): number | null { return this.track.state === 'loading' ? null : this.track.time; }
   get over(): boolean { return this.track.state === 'ended'; }
+  /** The file could not be fetched. */
+  get failed(): boolean { return this.over && !this.track.length; }
   stop(fade = 0.3): void { this.track.stop(fade); }
 }

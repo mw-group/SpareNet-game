@@ -28,7 +28,7 @@ const signed = (n: number): string => (n > 0 ? '+' : '') + n;
 
 /** The timing test: ticks so many seconds apart; the first taps only serve to get into the beat. */
 const TICK = 0.6, TAPS = 12, WARM = 4;
-let test: { clock: Clock; tap(off: number): void } | null = null;
+let test: { clock: Clock; tap(off: number): void; failed(): void } | null = null;
 
 export default defineGame({
   screen: { width: W, height: H, orientation: 'landscape' },
@@ -183,7 +183,7 @@ export default defineGame({
         m.first = m.count;
         m.button(130, -192, 240, 70, 'main', w.done, 26, () => ctx.goto('title'));
         let off: number[] = [];
-        test = { clock: new Clock(ctx, 'metronome'), tap(d) {
+        test = { clock: new Clock(ctx, 'metronome'), failed: () => more.setText(w.failed), tap(d) {
           off.push(d);
           if (off.length < TAPS) { more.setText(fill(w.more, TAPS - off.length)); return; }
           const steady = off.slice(WARM).sort((a, b) => a - b);
@@ -198,12 +198,13 @@ export default defineGame({
         lane?.update(dt, 0.2);
         menu?.update(dt);
         if (!test) return;
+        if (test.clock.failed) { test.failed(); return; }
         if (test.clock.over) test.clock = new Clock(ctx, 'metronome');
         const t = test.clock.time, { input } = ctx;
         if (t === null) return;
         if (!input.pointers.some((f) => f.pressed && Math.abs(f.x) < 200 && Math.abs(f.y - 10) < 130) && !['d', 'f', 'j', 'k'].some((a) => input.pressed(a))) return;
         // Late sound may be nearly half a second behind: a tap counts from a fifth of a tick early to four fifths late.
-        const beat = t % TICK;
+        const hit = ['d', 'f', 'j', 'k'].find((a) => input.pressed(a)), beat = Math.max(0, t - Math.min(input.age(hit), 0.2)) % TICK;
         test.tap(beat > TICK * 0.8 ? beat - TICK : beat);
       },
       leave() { test?.clock.stop(0.1); test = null; },

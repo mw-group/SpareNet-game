@@ -2,15 +2,14 @@
 // The pictures come from ../art-tool/manifests/lantern-drums.json, see art.md.
 import type { TextDef } from '../../../engine/api/core';
 import type { Face, SkinStyle } from '../../../engine/api/skin';
+import { LIGHTS } from './lights';
 import { SONGS } from './songs';
 
 export const W = 960, H = 540;
 export const PAL = { night: '#0c1230', ink: '#141a3c', paper: '#fff6e2', gold: '#ffd257', dim: '#b9c3ea', left: '#ff8a3c', right: '#8df0ff', main: '#d8452c', mainInk: '#6b1712', good: '#c9f2b4', miss: '#8b95bf' };
 export const IMAGES: Record<string, string> = Object.fromEntries(
-  ['lane', 'lamp-l', 'lamp-r', 'lamp-b', 'bead', 'ring', 'drum', 'stick', 'great-on', 'great-off', 'btn-main', 'btn-side', 'panel', 'plaque', ...SONGS.map((s) => 'art-' + s.id)].map((n) => [n, `img/${n}.png`]),
+  ['lane', 'dark', ...LIGHTS.map((_, i) => 'glow-' + i), 'boat', 'folk-a', 'folk-b', 'folk-c', 'halo-l', 'halo-r', 'lamp-l', 'lamp-r', 'lamp-b', 'bead', 'ring', 'drum', 'stick', 'great-on', 'great-off', 'btn-main', 'btn-side', 'panel', 'plaque', ...SONGS.map((s) => 'art-' + s.id)].map((n) => [n, `img/${n}.png`]),
 );
-// Until these three are painted, others stand in for them.
-Object.assign(IMAGES, { bead: 'img/lamp-b.png', plaque: 'img/btn-side.png', 'art-firstlight': 'img/lamp-l.png' });
 export const FONTS: Record<string, string | Record<string, string>> = {
   title: { ja: 'fonts/title.ttf', en: 'fonts/title.ttf', zh: 'fonts/title-zh.ttf' },
   number: 'fonts/title.ttf',

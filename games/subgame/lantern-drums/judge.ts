@@ -17,7 +17,7 @@ export type News =
 
 /** Seconds before or after the beat: perfect, good, and how far a stroke still takes a lantern (and spoils it). */
 export const WINDOWS = [
-  { perfect: 0.075, good: 0.15, reach: 0.19 },
+  { perfect: 0.095, good: 0.19, reach: 0.23 },
   { perfect: 0.055, good: 0.115, reach: 0.15 },
   { perfect: 0.042, good: 0.09, reach: 0.115 },
 ];
@@ -47,7 +47,7 @@ export class Round {
     this.best = Math.max(this.best, this.combo);
   }
 
-  /** Lanterns that have gone by. Call it every frame before the strokes of the frame. */
+  /** Lanterns that have gone by. Call it every frame after the strokes of the frame, which may be a little older. */
   advance(t: number): News[] {
     const news: News[] = [], { notes } = this.chart;
     while (this.next < notes.length && (notes[this.next].grade || notes[this.next].t + this.reach < t)) {

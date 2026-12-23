@@ -191,6 +191,61 @@
    "transparent": false,
    "density": 2,
    "prompt": "Square picture for a song: one single round orange paper lantern glowing over a dark blue empty stone lane at dusk, the first of the evening, its light falling warmly on the steps, everything else calm deep blue. Hand-painted game art in thick soft gouache with visible brush grain, rounded simple shapes, clear outline-free silhouette, warm lamp light against deep indigo night colours. Original design. No text, no letters, no writing, no people, no logo."
+  },
+  {
+   "name": "folk-a",
+   "file": "assets/img/folk-a.png",
+   "size": [
+    90,
+    130
+   ],
+   "plain": true,
+   "transparent": true,
+   "prompt": "Two townspeople close together at a summer festival, a tall man in a plain dark blue cotton yukata and a woman in a cream yukata with a red sash and pinned-up hair holding a round paper fan, seen from behind and slightly above, standing and looking away from the viewer, whole figure from head to sandals, simple rounded storybook proportions. Hand-painted game art in thick soft gouache with visible brush grain, rounded simple shapes, clear outline-free silhouette, warm lamp light against deep indigo night colours. Original design. Only this, centred, seen completely, no text, no letters, no writing, no scenery, no ground, no logo."
+  },
+  {
+   "name": "folk-b",
+   "file": "assets/img/folk-b.png",
+   "size": [
+    90,
+    120
+   ],
+   "plain": true,
+   "transparent": true,
+   "prompt": "A father in a green yukata with a small child in a bright red yukata sitting on his shoulders, the child stretching one arm up happily, seen from behind and slightly above, standing and looking away from the viewer, whole figure from head to sandals, simple rounded storybook proportions. Hand-painted game art in thick soft gouache with visible brush grain, rounded simple shapes, clear outline-free silhouette, warm lamp light against deep indigo night colours. Original design. Only this, centred, seen completely, no text, no letters, no writing, no scenery, no ground, no logo."
+  },
+  {
+   "name": "folk-c",
+   "file": "assets/img/folk-c.png",
+   "size": [
+    100,
+    100
+   ],
+   "plain": true,
+   "transparent": true,
+   "prompt": "Three children at a summer festival in yellow, turquoise and pink yukata, one of them holding a tiny glowing paper lantern on a stick, seen from behind and slightly above, standing and looking away from the viewer, whole figure from head to sandals, simple rounded storybook proportions. Hand-painted game art in thick soft gouache with visible brush grain, rounded simple shapes, clear outline-free silhouette, warm lamp light against deep indigo night colours. Original design. Only this, centred, seen completely, no text, no letters, no writing, no scenery, no ground, no logo."
+  },
+  {
+   "name": "boat",
+   "file": "assets/img/boat.png",
+   "size": [
+    120,
+    80
+   ],
+   "plain": true,
+   "transparent": true,
+   "prompt": "A small low wooden river boat seen from the side and slightly above, with one round glowing orange paper lantern on a short pole in the middle, nobody on board, no water. Hand-painted game art in thick soft gouache with visible brush grain, rounded simple shapes, clear outline-free silhouette, warm lamp light against deep indigo night colours. Original design. Only this, centred, seen completely, no text, no letters, no writing, no scenery, no ground, no logo."
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "plain": true,
+   "transparent": false,
+   "prompt": "A lively festival drummer girl of about twelve in a short indigo festival coat with a red headband, seen from the side and a little below, both thick wooden sticks swinging down on a huge old red-brown festival drum with a pale leather face; from the drum dozens of round orange and slim turquoise paper lanterns fly up in a sweeping arc into the deep blue night sky, and under them the windows of a small hillside town light up one after another, joyful and full of movement, calm open sky in the upper left for a title. Exactly one person, two arms, two sticks. Hand-painted game art in thick soft gouache with visible brush grain, rounded simple shapes, clear outline-free silhouette, warm lamp light against deep indigo night colours. Original design. No text, no letters, no writing, no logo, no border."
   }
  ]
 }
