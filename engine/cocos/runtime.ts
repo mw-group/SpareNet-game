@@ -2,7 +2,7 @@
 // Everything that touches the base engine lives under engine/cocos. Games never import this.
 
 import {
-  AudioClip, AudioSource, Color, Component, Graphics, HorizontalTextAlignment, Input, JsonAsset, KeyCode, Label, Node,
+  AudioClip, AudioSource, BufferAsset, Color, Component, Graphics, HorizontalTextAlignment, Input, JsonAsset, KeyCode, Label, Node,
   Rect as CcRect, ResolutionPolicy, Size, ImageAsset, Sprite, SpriteFrame, TTFFont, Texture2D, UIOpacity, UITransform, Vec2 as CcVec2, game, input, resources, sys, view,
   type EventKeyboard, type EventTouch,
 } from 'cc';
@@ -11,6 +11,7 @@ import type {
   UIBar, UIItem, UIText, Vec2,
 } from '../api/core';
 import { Bindings } from './bindings';
+import { parseGlb, type GlbModel } from './glb';
 import { Controls } from './controls';
 import { GAME_ID } from './gameid';
 import { createPlatform } from './platform';
@@ -466,6 +467,9 @@ export class Runtime {
   /** Loaded assets by the names the game gave them. Filled before the first scene starts. */
   images: Record<string, SpriteFrame> = {};
   sheets: Record<string, SpriteFrame[]> = {};
+  /** Models read from .glb files, and for each the pictures packed into its file (null where one could not be read). */
+  models: Record<string, GlbModel> = {};
+  modelPictures: Record<string, (Texture2D | null)[]> = {};
   private json: Record<string, unknown> = {};
   /** 0 to 1 while assets load, 1 when the game runs. */
   loaded = 0;
@@ -546,6 +550,36 @@ export class Runtime {
       resources.load(bare(file), JsonAsset, (err, asset) => {
         if (err) failed('data', name, file); else this.json[name] = asset.json;
         next();
+      });
+    });
+
+    for (const [name, file] of Object.entries(a.models ?? {})) jobs.push((next) => {
+      // The build stores a .glb file as plain bytes under this name, so that the base engine does not import it itself.
+      resources.load(file.replace(/\.glb$/i, '-glb'), BufferAsset, (err, asset) => {
+        if (err) { failed('model', name, file); next(); return; }
+        let model: GlbModel;
+        try { model = parseGlb(asset.buffer(), file); } catch (e) { console.error('[mw] ' + (e as Error).message); next(); return; }
+        this.models[name] = model;
+        const pictures: (Texture2D | null)[] = (this.modelPictures[name] = model.images.map(() => null));
+        let open = model.images.length;
+        if (open === 0) { next(); return; }
+        model.images.forEach((im, i) => {
+          const url = URL.createObjectURL(new Blob([im.bytes as BlobPart], { type: im.mime }));
+          const picture = new Image();
+          const settle = () => { URL.revokeObjectURL(url); if (--open === 0) next(); };
+          picture.onload = () => {
+            const t = new Texture2D();
+            // Sizes that are powers of two get smaller copies for the distance; the build draws with WebGL 1, where others cannot.
+            const pow = (v: number) => (v & (v - 1)) === 0;
+            if (pow(picture.width) && pow(picture.height)) t.setMipFilter(Texture2D.Filter.LINEAR);
+            t.image = new ImageAsset(picture);
+            t.setFilters(Texture2D.Filter.LINEAR, Texture2D.Filter.LINEAR);
+            pictures[i] = t;
+            settle();
+          };
+          picture.onerror = () => { console.error(`[mw] a picture inside model "${name}" could not be read`); settle(); };
+          picture.src = url;
+        });
       });
     });
 

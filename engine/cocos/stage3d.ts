@@ -8,10 +8,12 @@
 // Games use z forward; Cocos looks along -z. Mirroring z flips the sign of turns around x and y.
 
 import {
-  Camera as CcCamera, Color, FogInfo, ImageAsset, Material, Mesh, MeshRenderer, Node, Quat, Rect, SpriteFrame, Texture2D, Vec3, director, gfx, utils, view,
+  Camera as CcCamera, Color, FogInfo, ImageAsset, Mat4, Material, Mesh, MeshRenderer, Node, Quat, Rect, Skeleton, SkinnedMeshRenderer, SpriteFrame, Texture2D, Vec3,
+  director, gfx, utils, view,
 } from 'cc';
 import type { Color as HexColor, Vec2 } from '../api/core';
-import type { CardDef, Lamp, ModelLook, Mood, Paint, Part, Stage3D, Stage3DOptions, Thing, ThingDef, Vec3 as V3, View3D } from '../api/stage3d';
+import type { CardDef, Lamp, ModelLook, Mood, Paint, Part, PlayOptions, Stage3D, Stage3DOptions, Thing, ThingDef, Vec3 as V3, View3D } from '../api/stage3d';
+import { mixPose, restMatrices, restPose, sample, slotsOf, type GlbClip, type GlbModel, type Pose } from './glb';
 import { parseColor, registerModule, type Runtime } from './runtime';
 
 /** A render layer of its own, so the 2D camera does not draw the stage a second time. */
@@ -54,7 +56,7 @@ class MeshMaker {
   private lamps: { at: P3; color: Rgba; radius: number; power: number }[];
   private tile: [number, number];
 
-  constructor(private sunDir: P3, private sun: number, private ambient: number, lamps: Lamp[] = [], private cut = 0, tile: number | [number, number] = 1) {
+  constructor(private sunDir: P3, private sun: number, private ambient: number, lamps: Lamp[] = [], private cut = 0, tile: number | [number, number] = 1, private files: Record<string, GlbModel> = {}) {
     this.lamps = lamps.map((l) => ({ at: l.at, color: rgba(l.color), radius: l.radius, power: l.power ?? 1 }));
     this.tile = typeof tile === 'number' ? [tile, tile] : tile;
   }
@@ -85,6 +87,7 @@ class MeshMaker {
     this.place = (p) => { const q = t(p); return [q[0] + at[0], q[1] + at[1], q[2] + at[2]]; };
     this.turnOnly = t;
     this.bright = !!part.bright;
+    if (part.kind === 'glb') { this.glb(part.name, part.scale ?? 1, rgba(part.color ?? '#ffffff'), !!part.bright); return; }
     const c = rgba(part.color);
     if (part.kind === 'box') this.box(part.size, part.bevel ?? 0, c, part.bottom ? rgba(part.bottom) : c);
     else if (part.kind === 'cylinder') this.cylinder(part.radius, part.top ?? part.radius, part.height, part.sides ?? 12, part.smooth ?? true, c);
@@ -132,6 +135,41 @@ class MeshMaker {
     pts.forEach((p, i) => this.corner(p, normalOf(i), colorOf(i), n));
     // Mirroring z reverses the winding.
     for (let i = 1; i + 1 < pts.length; i++) this.indices.push(base, same ? base + i + 1 : base + i, same ? base + i : base + i + 1);
+  }
+
+  /**
+   * A model from a .glb file, as it stands in its rest pose. Its corners are shared as in the file (one corner,
+   * one light value), so a piece of furniture costs as many corners here as it has in Blender.
+   */
+  private glb(name: string, scale: number | P3, tint: Rgba, bright: boolean): void {
+    const file = this.files[name];
+    if (!file) throw new Error(`stage3d: there is no model "${name}" in assets.models`);
+    const s: P3 = typeof scale === 'number' ? [scale, scale, scale] : scale;
+    const rest = restOf(file);
+    file.nodes.forEach((node, index) => {
+      if (node.mesh < 0) return;
+      const m = rest.subarray(index * 16, index * 16 + 16);
+      for (const prim of file.meshes[node.mesh].prims) {
+        const material = file.materials[prim.material], k = material?.color ?? [1, 1, 1, 1];
+        this.bright = bright || material?.paint === 'shine';
+        const base = this.positions.length / 3, count = prim.positions.length / 3;
+        const ps = prim.positions, ns = prim.normals, cs = prim.colors;
+        for (let v = 0; v < count; v++) {
+          const x = ps[v * 3], y = ps[v * 3 + 1], z = ps[v * 3 + 2];
+          // The file is right-handed with z towards the viewer; the stage has z away. Turning the model half round
+          // (as a placed model is) and mirroring z comes to the same as changing the sign of x.
+          const p: P3 = [-(m[0] * x + m[4] * y + m[8] * z + m[12]) * s[0], (m[1] * x + m[5] * y + m[9] * z + m[13]) * s[1], (m[2] * x + m[6] * y + m[10] * z + m[14]) * s[2]];
+          let n: P3 = [0, 1, 0];
+          if (ns) { const a = ns[v * 3], b = ns[v * 3 + 1], c = ns[v * 3 + 2]; n = unit([-(m[0] * a + m[4] * b + m[8] * c), m[1] * a + m[5] * b + m[9] * c, m[2] * a + m[6] * b + m[10] * c]); }
+          const c: Rgba = cs ? [cs[v * 4] * k[0] * tint[0], cs[v * 4 + 1] * k[1] * tint[1], cs[v * 4 + 2] * k[2] * tint[2], cs[v * 4 + 3] * k[3] * tint[3]] : [k[0] * tint[0], k[1] * tint[1], k[2] * tint[2], k[3] * tint[3]];
+          const turned = this.turnOnly(n);
+          this.corner(this.place(p), turned, c, turned);
+        }
+        // Changing the sign of x turned every triangle over, and so does the mirrored z of this mesh: the order stays.
+        const ix = prim.indices;
+        for (let i = 0; i + 2 < ix.length; i += 3) this.indices.push(base + ix[i], base + ix[i + 1], base + ix[i + 2]);
+      }
+    });
   }
 
   private box([w, h, d]: P3, bevel: number, top: Rgba, bottom: Rgba): void {
@@ -215,6 +253,14 @@ class MeshMaker {
   }
 }
 
+/** Where the nodes of a file stand in its rest pose; worked out once per file. */
+const rests = new WeakMap<GlbModel, Float32Array>();
+function restOf(file: GlbModel): Float32Array {
+  let r = rests.get(file);
+  if (!r) rests.set(file, (r = restMatrices(file)));
+  return r;
+}
+
 /** A picture that can repeat: the build draws with WebGL 1, where only sizes that are powers of two may. */
 function repeating(frame: SpriteFrame): Texture2D {
   const src = frame.texture as Texture2D;
@@ -279,6 +325,128 @@ export class ThingImpl implements Thing {
   get visible() { return this.node.active; } set visible(v) { if (this.node.active !== v) this.node.active = v; }
   model(name: string): void { if (this.renderer) this.stage.dress(this.renderer, name); }
   remove(): void { this.stage.forget(this); this.node.destroy(); }
+
+  // Only models from .glb files have clips, bones and named parts: see FigureImpl.
+  get clips(): string[] { return []; }
+  get clip(): string { return ''; }
+  get playing(): boolean { return false; }
+  get time(): number { return 0; } set time(_v: number) { /* nothing to set */ }
+  get speed(): number { return 1; } set speed(_v: number) { /* nothing to set */ }
+  play(clip: string, _opts?: PlayOptions): void { throw new Error(`stage3d: "${this.node.name}" has no clip "${clip}": only models from assets.models have clips`); }
+  joint(bone: string): Thing { throw new Error(`stage3d: "${this.node.name}" has no bone "${bone}": only models from assets.models have bones`); }
+  show(part: string, _on: boolean): void { throw new Error(`stage3d: "${this.node.name}" has no part "${part}": only models from assets.models have named parts`); }
+}
+
+/** What all placed copies of one .glb file share. */
+interface Kit {
+  file: GlbModel;
+  /** One mesh per material of each mesh of the file, made when first placed. */
+  meshes: Mesh[][];
+  skeletons: Skeleton[];
+  slots: Int32Array;
+  rest: Pose;
+  pictures: (Texture2D | null)[];
+}
+
+/** A placed model from a .glb file: its own nodes for the file's objects and bones, and the clip it plays. */
+class FigureImpl extends ThingImpl {
+  private now: GlbClip | null = null;
+  private at = 0;
+  private rate = 1;
+  private loop = true;
+  private running = false;
+  private then: (() => void) | null = null;
+  /** The pose shown now, and the one a fade started from. */
+  private pose: Pose;
+  private from: Pose;
+  private fadeAll = 0;
+  private fadeLeft = 0;
+  /** A pose has to be written to the nodes once more. */
+  private dirty = false;
+  private joints: Record<string, ThingImpl> = {};
+
+  constructor(private owner: StageImpl, node: Node, def: ThingDef, private kit: Kit, private made: Node[], private parts: Record<string, Node[]>) {
+    super(owner, node, null, def);
+    this.pose = new Float32Array(kit.rest);
+    this.from = new Float32Array(kit.rest);
+  }
+
+  get clips(): string[] { return Object.keys(this.kit.file.clips); }
+  get clip(): string { return this.now?.name ?? ''; }
+  get playing(): boolean { return this.running; }
+  get time(): number { return this.at; }
+  set time(v: number) { this.at = Math.max(0, Math.min(this.now?.length ?? 0, v)); this.dirty = true; }
+  get speed(): number { return this.rate; } set speed(v: number) { this.rate = v; }
+  model(): void { throw new Error(`stage3d: "${this.node.name}" comes from a file; place another model instead of changing this one`); }
+
+  play(clip: string, opts: PlayOptions = {}): void {
+    const next = this.kit.file.clips[clip];
+    if (!next) throw new Error(`stage3d: "${this.node.name}" has no clip "${clip}". It has: ${this.clips.join(', ') || 'none'}`);
+    if (opts.speed !== undefined) this.rate = opts.speed;
+    if (next === this.now && this.running && !opts.restart) { this.loop = opts.loop ?? true; if (opts.then) this.then = opts.then; return; }
+    const fade = opts.fade ?? 0.15;
+    // The fade starts from the pose on screen, wherever the last clip or the last fade had got to.
+    if (fade > 0) this.from.set(this.pose);
+    this.fadeAll = this.fadeLeft = fade;
+    this.now = next;
+    this.at = 0;
+    this.loop = opts.loop ?? true;
+    this.then = opts.then ?? null;
+    this.running = true;
+    this.dirty = true;
+  }
+
+  /** Move the clip on and put the pose on the nodes. */
+  step(dt: number): void {
+    const clip = this.now;
+    if (!clip) return;
+    let ended = false;
+    if (this.running && dt > 0) {
+      this.at += dt * this.rate;
+      if (this.at >= clip.length) {
+        if (this.loop && clip.length > 0) this.at %= clip.length;
+        else { this.at = clip.length; this.running = false; ended = true; }
+      } else if (this.at < 0) this.at = this.loop && clip.length > 0 ? clip.length + (this.at % clip.length) : 0;
+      this.dirty = true;
+    }
+    if (this.fadeLeft > 0) { this.fadeLeft = Math.max(0, this.fadeLeft - dt); this.dirty = true; }
+    // A figure that is hidden keeps its time running but costs nothing more.
+    if (this.dirty && this.node.activeInHierarchy) {
+      this.dirty = false;
+      const pose = this.pose, moved = this.kit.file.moved;
+      pose.set(this.kit.rest);
+      sample(clip, this.at, this.kit.slots, pose);
+      if (this.fadeLeft > 0) mixPose(this.from, pose, 1 - this.fadeLeft / this.fadeAll, pose);
+      for (let i = 0; i < moved.length; i++) {
+        const n = this.made[moved[i]], o = i * 10;
+        n.setPosition(pose[o], pose[o + 1], pose[o + 2]);
+        n.setRotation(pose[o + 3], pose[o + 4], pose[o + 5], pose[o + 6]);
+        n.setScale(pose[o + 7], pose[o + 8], pose[o + 9]);
+      }
+    }
+    if (ended) { const f = this.then; this.then = null; f?.(); }
+  }
+
+  joint(bone: string): Thing {
+    const known = this.joints[bone];
+    if (known) return known;
+    const index = this.kit.file.nodes.findIndex((n) => n.name === bone);
+    if (index < 0) throw new Error(`stage3d: "${this.node.name}" has no bone "${bone}". It has: ${this.kit.file.nodes.map((n) => n.name).join(', ')}`);
+    // The file's objects stand half a turn round inside the thing; this turns what hangs here back.
+    const back = new Node('back');
+    back.setRotationFromEuler(0, 180, 0);
+    const node = new Node('joint:' + bone);
+    back.layer = node.layer = this.node.layer;
+    this.made[index].addChild(back);
+    back.addChild(node);
+    return (this.joints[bone] = new ThingImpl(this.owner, node, null, {}));
+  }
+
+  show(part: string, on: boolean): void {
+    const nodes = this.parts[part];
+    if (!nodes) throw new Error(`stage3d: "${this.node.name}" has no part "${part}". It has: ${Object.keys(this.parts).join(', ')}`);
+    for (const n of nodes) if (n.active !== on) n.active = on;
+  }
 }
 
 class StageImpl implements Stage3D {
@@ -292,6 +460,10 @@ class StageImpl implements Stage3D {
   private paints: Record<string, Material> = {};
   private textures: Record<string, Texture2D> = {};
   private facing: ThingImpl[] = [];
+  private kits: Record<string, Kit> = {};
+  private figures: FigureImpl[] = [];
+  /** Base colours of materials that came with a file, by the key of the material. */
+  private factors: Record<string, Rgba> = {};
   private hand: Node | null = null;
   private handCamera: CcCamera | null = null;
   private skyMaterial: Material;
@@ -359,7 +531,7 @@ class StageImpl implements Stage3D {
   model(name: string, parts: Part[], look: Paint | ModelLook = 'solid'): void {
     if (this.models[name]) return;
     const l: ModelLook = typeof look === 'string' ? { paint: look } : look;
-    const maker = new MeshMaker(this.light.dir, this.light.sun, this.light.ambient, l.lamps, l.cut ?? 0, l.tile ?? 1);
+    const maker = new MeshMaker(this.light.dir, this.light.sun, this.light.ambient, l.lamps, l.cut ?? 0, l.tile ?? 1, this.rt.models);
     for (const p of parts) maker.add(p);
     let texture: Texture2D | undefined;
     if (l.image) {
@@ -392,6 +564,8 @@ class StageImpl implements Stage3D {
   forget(t: ThingImpl): void {
     const i = this.facing.indexOf(t);
     if (i >= 0) this.facing.splice(i, 1);
+    const k = this.figures.indexOf(t as FigureImpl);
+    if (k >= 0) this.figures.splice(k, 1);
   }
 
   mood(next: Mood, seconds = 0): void {
@@ -407,14 +581,15 @@ class StageImpl implements Stage3D {
     this.camera.clearColor = ccColor(l.horizon);
     const fog = director.getScene()!.globals.fog;
     if (fog.enabled) { fog.fogColor = ccColor(l.fog); fog.fogStart = l.near; fog.fogEnd = l.far; }
-    for (const key of Object.keys(this.paints)) if (!/^(shine|glow)/.test(key)) this.paints[key].setProperty('mainColor', ccColor(l.tint));
+    for (const key of Object.keys(this.paints)) if (!/^(shine|glow)/.test(key)) this.paints[key].setProperty('mainColor', ccColor(times(l.tint, this.factors[key])));
   }
 
   /** One material per way of painting and picture; every model that shares both shares it. */
-  private material(paint: Paint, picture?: string, texture?: Texture2D, twoSided?: boolean): Material {
-    const key = paint + '|' + (picture ?? '');
+  private material(paint: Paint, picture?: string, texture?: Texture2D, twoSided?: boolean, factor?: Rgba): Material {
+    const key = paint + '|' + (picture ?? '') + (factor ? '|' + factor.join(',') + (twoSided ? '|2' : '') : '');
     let m = this.paints[key];
     if (!m) {
+      if (factor) this.factors[key] = factor;
       m = this.paints[key] = new Material();
       m.initialize({
         effectName: 'builtin-unlit', technique: TECHNIQUE[paint],
@@ -423,9 +598,94 @@ class StageImpl implements Stage3D {
       });
       if (texture) m.setProperty('mainTexture', texture);
       if (paint === 'cut') m.setProperty('alphaThreshold', 0.5);
-      if (paint !== 'shine' && paint !== 'glow') m.setProperty('mainColor', ccColor(this.now.tint));
+      if (paint !== 'shine' && paint !== 'glow') m.setProperty('mainColor', ccColor(times(this.now.tint, factor)));
+      else if (factor) m.setProperty('mainColor', ccColor(factor));
     }
     return m;
+  }
+
+  /** What the copies of one file share: made when the file is first placed. */
+  private kit(name: string): Kit {
+    const known = this.kits[name];
+    if (known) return known;
+    const file = this.rt.models[name];
+    const list = (values: Float32Array | Uint32Array): number[] => Array.prototype.slice.call(values);
+    const meshes = file.meshes.map((mesh) => mesh.prims.map((p) => {
+      const count = p.positions.length / 3;
+      const skinned = p.joints && p.weights;
+      return utils.MeshUtils.createMesh({
+        positions: list(p.positions),
+        // Every material here paints with corner colours; a mesh without them is white.
+        colors: p.colors ? list(p.colors) : new Array<number>(count * 4).fill(1),
+        uvs: p.uvs ? list(p.uvs) : undefined,
+        indices: list(p.indices),
+        primitiveMode: gfx.PrimitiveMode.TRIANGLE_LIST,
+        customAttributes: skinned ? [
+          { attr: new gfx.Attribute(gfx.AttributeName.ATTR_JOINTS, gfx.Format.RGBA32F), values: list(p.joints!) },
+          { attr: new gfx.Attribute(gfx.AttributeName.ATTR_WEIGHTS, gfx.Format.RGBA32F), values: list(p.weights!) },
+        ] : undefined,
+      });
+    }));
+    // A bone is found by its path of names below the node the file's objects hang on.
+    const path = (i: number): string => { const n = file.nodes[i]; return n.parent < 0 ? n.name : path(n.parent) + '/' + n.name; };
+    const skeletons = file.skins.map((skin) => {
+      const s = new Skeleton();
+      s.joints = skin.joints.map(path);
+      s.bindposes = skin.joints.map((_, j) => Mat4.fromArray(new Mat4(), skin.inverse, j * 16));
+      return s;
+    });
+    return (this.kits[name] = { file, meshes, skeletons, slots: slotsOf(file), rest: restPose(file), pictures: this.rt.modelPictures[name] ?? [] });
+  }
+
+  private addFigure(name: string, def: ThingDef): Thing {
+    const kit = this.kit(name), file = kit.file;
+    const node = new Node(name);
+    const parent = def.held ? this.inHand() : def.parent ? (def.parent as ThingImpl).node : this.root;
+    // The file has z towards the viewer and the stage away from it: its objects hang on a node turned half round,
+    // so a figure that looks along -Y in Blender looks along the stage's z.
+    const turned = new Node('file');
+    turned.setRotationFromEuler(0, 180, 0);
+    node.addChild(turned);
+    const made: Node[] = [];
+    const grow = (i: number, under: Node): void => {
+      const g = file.nodes[i], n = new Node(g.name);
+      n.setPosition(g.t[0], g.t[1], g.t[2]);
+      n.setRotation(g.r[0], g.r[1], g.r[2], g.r[3]);
+      n.setScale(g.s[0], g.s[1], g.s[2]);
+      under.addChild(n);
+      made[i] = n;
+      for (const c of g.children) grow(c, n);
+    };
+    for (const r of file.roots) grow(r, turned);
+    const parts: Record<string, Node[]> = {};
+    file.nodes.forEach((g, i) => {
+      if (g.mesh < 0 || !made[i]) return;
+      file.meshes[g.mesh].prims.forEach((p, k) => {
+        const holder = new Node(g.name + '#' + k);
+        made[i].addChild(holder);
+        const m = file.materials[p.material];
+        const picture = m && m.image >= 0 ? kit.pictures[m.image] ?? undefined : undefined;
+        const material = this.material(m?.paint ?? 'solid', picture ? `file:${name}:${m!.image}` : undefined, picture, m?.twoSided, m?.color ?? [1, 1, 1, 1]);
+        if (g.skin >= 0 && p.joints && p.weights) {
+          const r = holder.addComponent(SkinnedMeshRenderer);
+          r.mesh = kit.meshes[g.mesh][k];
+          r.skeleton = kit.skeletons[g.skin];
+          r.skinningRoot = turned;
+          r.setSharedMaterial(material, 0);
+        } else {
+          const r = holder.addComponent(MeshRenderer);
+          r.mesh = kit.meshes[g.mesh][k];
+          r.setSharedMaterial(material, 0);
+        }
+        (parts[g.name] ??= []).push(holder);
+      });
+    });
+    // What hangs on something held is held too.
+    node.walk((n) => { n.layer = parent.layer; });
+    parent.addChild(node);
+    const figure = new FigureImpl(this, node, def, kit, made, parts);
+    this.figures.push(figure);
+    return figure;
   }
 
   dress(renderer: MeshRenderer, name: string): void {
@@ -437,6 +697,8 @@ class StageImpl implements Stage3D {
   }
 
   add(model: string | null, def: ThingDef = {}): Thing {
+    // A name built with model() or card() comes first; then the files of assets.models.
+    if (model !== null && !this.models[model] && this.rt.models[model]) return this.addFigure(model, def);
     const node = new Node(model ?? 'joint');
     const parent = def.held ? this.inHand() : def.parent ? (def.parent as ThingImpl).node : this.root;
     // What hangs on something held is held too.
@@ -512,6 +774,9 @@ class StageImpl implements Stage3D {
     // Things that went away with their parent drop out here.
     if (this.facing.some((t) => !t.node.isValid)) this.facing = this.facing.filter((t) => t.node.isValid);
     for (const t of this.facing) this.turn(t);
+    if (this.figures.some((t) => !t.node.isValid)) this.figures = this.figures.filter((t) => t.node.isValid);
+    // A copy of the list: a clip's `then` may place or remove figures.
+    for (const t of [...this.figures]) if (t.node.isValid) t.step(dt);
     const f = this.fade;
     if (f) {
       const before = Math.floor((f.t / f.seconds) * 30);
@@ -538,6 +803,7 @@ class StageImpl implements Stage3D {
     this.root.destroy();
     skyMesh?.destroy();
     for (const m of Object.values(this.models)) m.mesh.destroy();
+    for (const k of Object.values(this.kits)) { for (const list of k.meshes) for (const m of list) m.destroy(); for (const s of k.skeletons) s.destroy(); }
     for (const m of Object.values(this.paints)) m.destroy();
     for (const t of Object.values(this.textures)) t.destroy();
     this.skyMaterial.destroy();
@@ -558,6 +824,7 @@ function blend(a: Looks, b: Looks, t: number): Looks {
     tint: mix(a.tint, b.tint, t), near: a.near + (b.near - a.near) * t, far: a.far + (b.far - a.far) * t,
   };
 }
+function times(a: Rgba, b?: Rgba): Rgba { return b ? [a[0] * b[0], a[1] * b[1], a[2] * b[2], a[3] * b[3]] : a; }
 function ccColor(c: Rgba): Color { return new Color(c[0] * 255, c[1] * 255, c[2] * 255, c[3] * 255); }
 
 function skyBall(top: Rgba, horizon: Rgba, bottom: Rgba): Mesh {

@@ -80,6 +80,26 @@ if (isMain) {
   };
   walk(gameDir, '');
 } else sources.set('main.ts', gameFile);
+// Models made in Blender are stored as plain bytes: the middle engine reads .glb files itself (engine/cocos/glb.ts),
+// and the base engine's own importer would turn them into its own kind of asset and pull in more engine parts.
+function copyAssets(from, to) {
+  mkdirSync(to, { recursive: true });
+  const kept = new Set();
+  for (const entry of readdirSync(from, { withFileTypes: true })) {
+    if (entry.name.startsWith('.')) continue;
+    const source = join(from, entry.name);
+    if (entry.isDirectory()) { copyAssets(source, join(to, entry.name)); kept.add(entry.name); continue; }
+    const name = /\.glb$/i.test(entry.name) ? entry.name.replace(/\.glb$/i, '-glb.bin') : entry.name;
+    if (/\.(blend|blend1|gltf|py)$/i.test(entry.name)) continue;
+    cpSync(source, join(to, name));
+    kept.add(name);
+  }
+  // A .glb left by an older way of building must not stay: the base engine would import it.
+  for (const entry of readdirSync(to, { withFileTypes: true })) {
+    if (/\.glb(\.meta)?$/i.test(entry.name)) rmSync(join(to, entry.name), { recursive: true, force: true });
+  }
+}
+
 // The 3D stage needs the 3D part of the base engine, so it is only built in for games that ask for it.
 const usesPhysics3d = [...sources.values()].some((file) => /engine\/api\/physics3d['"]/.test(readFileSync(file, 'utf8')));
 const uses3d = usesPhysics3d || [...sources.values()].some((file) => /engine\/api\/stage3d['"]/.test(readFileSync(file, 'utf8')));
@@ -154,7 +174,7 @@ writeFileSync(join(assets, 'engine', 'cocos', 'gameid.ts'), `export const GAME_I
 
 // Asset files (images, sounds) go where the engine loads them from.
 const gameAssets = assetsArg ? resolve(assetsArg) : join(dirname(gameFile), isMain ? 'assets' : name + '.assets');
-if (existsSync(gameAssets)) cpSync(gameAssets, join(assets, 'resources'), { recursive: true });
+if (existsSync(gameAssets)) copyAssets(gameAssets, join(assets, 'resources'));
 
 // Cut fonts must hold every character the game shows; texts may have changed since they were cut.
 {

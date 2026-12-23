@@ -47,6 +47,8 @@ export interface AssetList {
    */
   fonts?: Record<string, string | Record<string, string>>;
   data?: Record<string, string>;                   // JSON data (levels etc.)
+  /** Models made in Blender, exported as .glb files. The 3D stage places them: see engine/api/stage3d. */
+  models?: Record<string, string>;
 }
 
 export interface SheetDef {

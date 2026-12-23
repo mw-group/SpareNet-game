@@ -43,7 +43,23 @@ export type Part =
   /** Lies flat around y. */
   | (PartBase & { kind: 'ring'; radius: number; thick: number; sides?: number; /** Degrees of the circle that are drawn, default 360. */ arc?: number })
   /** A flat outline in x and y (corners in order, any direction, no holes) made `depth` thick along z. */
-  | (PartBase & { kind: 'plate'; points: [number, number][]; depth: number });
+  | (PartBase & { kind: 'plate'; points: [number, number][]; depth: number })
+  /**
+   * A model made in Blender (a name in assets.models) worked into this model as it stands in its rest pose:
+   * furniture, rocks, props. It takes the sun and the lamps of the model like every other part, so a room with a
+   * hundred pieces is still one draw call. Its colours are the corner colours of the file times its materials'
+   * base colours, times `color` if given. Parts whose material name ends in _shine are not lit, like `bright`.
+   * Pictures and bones of the file are not used here; place a model that needs them with stage.add(name).
+   */
+  | {
+      kind: 'glb'; name: string;
+      at?: [number, number, number];
+      turn?: [number, number, number];
+      /** Size: one number, or each axis on its own. Default 1. */
+      scale?: number | [number, number, number];
+      color?: Color;
+      bright?: boolean;
+    };
 
 /** How a model is painted. */
 export type Paint =
@@ -128,7 +144,10 @@ export interface Stage3D {
   model(name: string, parts: Part[], look?: Paint | ModelLook): void;
   /** Make a flat picture a model. Place it with add(name, { face: 'upright' }) to have it turn towards the viewer. */
   card(name: string, def: CardDef): void;
-  /** Place a model. Without a name the thing is an empty joint that carries others. */
+  /**
+   * Place a model: one built with model() or card(), or one made in Blender (a name in assets.models).
+   * Without a name the thing is an empty joint that carries others.
+   */
   add(model: string | null, def?: ThingDef): Thing;
   /** Where a point of the stage appears on the screen, in the core's coordinates; null when it is behind the viewer. */
   toScreen(x: number, y: number, z: number): Vec2 | null;
@@ -173,6 +192,45 @@ export interface Thing {
   model(name: string): void;
   /** Take it off the stage, with everything it carries. Reuse things that come and go often instead. */
   remove(): void;
+
+  // The rest is for models made in Blender (assets.models). On other things `clips` is empty and the calls throw.
+
+  /** The names of the model's clips, as its actions are named in Blender. */
+  readonly clips: string[];
+  /**
+   * Run a clip. Asking for the clip that is already running changes nothing (unless `restart`), so a game can
+   * simply say every frame what the figure does.
+   */
+  play(clip: string, opts?: PlayOptions): void;
+  /** The clip that is running or ran last; '' before the first. */
+  readonly clip: string;
+  /** False once a clip that does not repeat has reached its end; the figure keeps its last pose. */
+  readonly playing: boolean;
+  /** Seconds into the clip. */
+  time: number;
+  /** Speed of the clip: 1 as made in Blender, 2 twice as fast, 0 stands still. */
+  speed: number;
+  /**
+   * An empty thing that follows a bone (or any other object of the file), to carry what the figure holds or
+   * wears: `stage.add('torch', { parent: figure.joint('handR') })`. While the bone is unturned, x, y and z of what
+   * hangs there point as they do for the figure itself.
+   */
+  joint(bone: string): Thing;
+  /** Show or hide one mesh object of the file by its Blender name: a helmet, a shell, a second weapon. */
+  show(part: string, on: boolean): void;
+}
+
+export interface PlayOptions {
+  /** Start again at the end. Default true; say false for a blow, a fall, a death. */
+  loop?: boolean;
+  /** Seconds to pass from the pose the figure is in to the new clip. Default 0.15; 0 changes at once. */
+  fade?: number;
+  /** Speed of the clip, see Thing.speed. Default 1. */
+  speed?: number;
+  /** Called once when a clip that does not repeat reaches its end. */
+  then?: () => void;
+  /** Start from the beginning even when this clip is already running. */
+  restart?: boolean;
 }
 
 /** Entry: call once in a scene's enter, `const stage = stage3d(ctx, { sky: ... })`. It is removed with the scene. */
