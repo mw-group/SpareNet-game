@@ -77,9 +77,17 @@ def reed(f, c):
             f.block((r * sin(a), h - 0.42, r * cos(a)), (0.07, 0.24, 0.07), '#7a4a2c', 0)
 
 
+def blade(f, x, z, h, w, lean, way, low, high):
+    """One blade of grass with three sides: three faces, seen from everywhere."""
+    f.lathe((x, -0.04, z), [(w, 0), (0, h)], low, 3, (lean * cos(way), way * 57, -lean * sin(way)), high, smooth=False)
+
+
 def wheat(f, c):
-    for i in range(3):
-        f.plate((0.3 * sin(i * 2.1), 0, 0.3 * cos(i * 2.1)), [(-0.46, 0), (0.46, 0), (0.5, 0.84), (0.16, 1.04), (-0.12, 0.86), (-0.5, 1.0)], 0.05, "#f0cd63", 0, (0, i * 63, 0), "#a98a3c")
+    for i in range(7):
+        a, d = i * 2.4, 0.1 + 0.065 * i
+        x, z, h = d * sin(a), d * cos(a), 0.8 + 0.09 * ((i * 5) % 4)
+        blade(f, x, z, h, 0.035, 5, a, '#b8973f', '#ddb850')
+        f.lathe((x + 0.07 * h * sin(a), h * 0.8, z + 0.07 * h * cos(a)), [(0, -0.12), (0.062, 0.02), (0, 0.24)], '#f3cf62', 3, (8 * cos(a), 0, -8 * sin(a)), '#ffe48a', smooth=False)
 
 
 def cabbage(f, c):
@@ -90,9 +98,16 @@ def cabbage(f, c):
 
 
 def tuft(f, c):
-    for i in range(6):
-        a, h = i * 2.2, 0.34 + 0.07 * (i % 3)
-        f.plate((0.1 * i / 3 * sin(a), -0.03, 0.1 * i / 3 * cos(a)), [(-0.045, 0), (0.045, 0), (0, h)], 0.004, '#a8cb5c', 0, (14 * cos(a), i * 47, 14 * sin(a)), '#5c8f3e')
+    for i in range(8):
+        a, d = i * 2.4, 0.03 + 0.022 * i
+        blade(f, d * sin(a), d * cos(a), 0.3 + 0.07 * (i % 3), 0.036, 16, a, '#5c8f3e', '#a8cb5c')
+
+
+def mead(f, c):
+    """Long grass, a broad clump that leans outward."""
+    for i in range(12):
+        a, d = i * 2.4, 0.06 + 0.045 * i
+        blade(f, d * sin(a), d * cos(a), 0.46 + 0.1 * ((i * 5) % 4), 0.047, 10 + (i * 7) % 9, a + 0.4 * (i % 3), '#5f8f42', ('#c9d95f', '#b4d05c', '#dccf6c')[i % 3])
 
 
 def flower(petal, heart):
@@ -100,10 +115,37 @@ def flower(petal, heart):
         for i in range(3):
             a, h = i * 2.1, 0.3 + 0.08 * i
             x, z = 0.16 * sin(a), 0.16 * cos(a)
-            f.plate((x, -0.03, z), [(-0.02, 0), (0.02, 0), (0.012, h), (-0.012, h)], 0.02, '#5c8f3e', 0)
-            f.lathe((x, h - 0.02, z), [(0.0, 0), (0.1, 0.05), (0, 0.035)], petal, 5, (18, a * 57, 0), smooth=False)
-            f.lathe((x, h + 0.02, z), [(0.035, 0), (0, 0.04)], heart, 4, smooth=False)
+            blade(f, x, z, h + 0.04, 0.022, 0, 0, '#4f8438', '#6fa548')
+            f.lathe((x, h - 0.02, z), [(0.11, 0.05), (0, 0.075)], petal, 5, (18, a * 57, 0), smooth=False)
+            f.lathe((x, h + 0.02, z), [(0.04, 0.02), (0, 0.06)], heart, 3, smooth=False)
     return make
+
+
+def briar(f, c):
+    """Brambles as high as a house, seen from everywhere: great hoops with thorns."""
+    for i, (x, z, r, h, a) in enumerate([(0, 0, 7.5, 17, 0.2), (3, 2, 5.5, 12, 1.3), (-4, -1, 6, 14, 2.3), (6, -2, 4, 8, 0.7), (-7, 2, 3.5, 7, 2.8)]):
+        p = [(x + r * cos(t) * cos(a), -2 + (h + 2) * sin(t) ** 0.8 + 0.0, z + r * cos(t) * sin(a) + 1.2 * sin(3 * t + i)) for t in (pi * k / 9 for k in range(10))]
+        w = 0.36 + 0.035 * h
+        f.pipe(p, [w * (1.0 - 0.45 * sin(pi * k / 9)) for k in range(10)], THORN2 if i % 2 == 0 else '#66375a', 5)
+        for k in range(1, 9):
+            f.lathe(p[k], [(w * 0.42, 0), (0, w * 2.1)], '#c27a9a', 3, (70 * cos(k * 2 + i), 0, 80 * sin(k * 3 + i)), smooth=False)
+    for i in range(7):
+        t = pi * (1 + i) / 8
+        f.lathe((7.2 * cos(t) * cos(0.2), 17.6 * sin(t) ** 0.8 - 1.4, 7.2 * cos(t) * sin(0.2) + 1.4), [(0.1, -0.3), (0.8, 0.2), (0, 0.45)], ROSE, 6, (50, i * 50, 0), smooth=False)
+
+
+def dummy(f, c):
+    """A man of straw to try the blade on."""
+    f.pipe([(0, -0.4, 0), (0, 1.5, 0)], 0.06, WOOD, 6)
+    f.pipe([(-0.55, 1.12, 0), (0.55, 1.12, 0)], 0.05, WOOD, 6)
+    c.egg((0, 0.95, 0), (0.27, 0.36, 0.22), '#d9b455', 'a', 0.05, color2='#f0d684')
+    c.egg((0, 1.52, 0.01), (0.2, 0.2, 0.19), '#e6c56a', 'a', 0.03)
+    for q in (-1, 1):
+        c.rod((0.2 * q, 1.12, 0), (0.5 * q, 1.12, 0), 0.1, 0.12, '#e6c56a', 'a', 0.04)
+        c.egg((0.07 * q, 1.55, 0.18), (0.025, 0.03, 0.02), '#4a3428', 'a', 0.004)
+    c.egg((0, 0.72, 0), (0.29, 0.05, 0.24), RED, 'a', 0.01)
+    c.egg((0, 1.66, 0), (0.3, 0.035, 0.3), '#8a6240', 'a', 0.01)
+    c.egg((0, 1.73, 0), (0.17, 0.12, 0.17), '#8a6240', 'a', 0.02)
 
 
 def snag(f, c):
@@ -129,7 +171,7 @@ def rock(size, high, seed):
             a = i * 1.3 + seed
             r = size * (0.55 if i else 0.8)
             d = 0 if not i else size * 0.45
-            c.box((d * sin(a), high * (0.32 if i else 0.45), d * cos(a)), (r, high * (0.4 if i else 0.52), r * 0.85), '#8d8f8a', 'a', 0.12, 0.1 * size, turn(12 * sin(seed + i), 50 * i, 14 * cos(seed * 2 + i)), '#c3c2b2')
+            c.box((d * sin(a), high * (0.32 if i else 0.45), d * cos(a)), (r, high * (0.4 if i else 0.52), r * 0.85), '#8d8f8a', 'a', 0.12, 0.1 * size, turn(12 * sin(seed + i), 50 * i, 14 * cos(seed * 2 + i)), '#aebb7c' if i % 2 == 0 else '#c3c2b2')
     return make
 
 
@@ -190,6 +232,14 @@ def house(a, b, h, ridge, color, color2, doors, shut, chimney=1):
             f.block((0, 2.45, b), (2 * a, 0.2, 0.2), WOOD, 0)
         f.block((chimney * a * 0.55, ridge - 0.5, -b * 0.35), (0.65, 1.9, 0.65), '#a0705a', 0.03)
         f.block((chimney * a * 0.55, ridge + 0.5, -b * 0.35), (0.8, 0.2, 0.8), STONE, 0.02)
+    return make
+
+
+def plain(a, b, y0, ridge, wall, color):
+    """A house as it looks from afar: walls and a roof, nothing else."""
+    def make(f, c):
+        f.block((0, y0 / 2 - 0.4, 0), (2 * a, y0 + 0.9, 2 * b), wall, 0)
+        f.plate((0, 0, 0), [(-b - 0.5, y0 - 0.15), (b + 0.5, y0 - 0.15), (0, ridge)], 2 * a + 0.8, color, 0, (0, 90, 0))
     return make
 
 
@@ -532,11 +582,11 @@ def kite(f, c):
 
 run({
     'oak': (oak, 230, 6, dict(soft=True)), 'pine': (pine, 0, 8), 'birch': (birch, 200, 7, dict(soft=True)), 'old': (old, 1100, 16, dict(soft=True)),
-    'bush': (bush, 90, 2.4, dict(soft=True)), 'fern': (fern, 0, 2), 'reed': (reed, 0, 2.6), 'wheat': (wheat, 0, 2), 'cabbage': (cabbage, 90, 1.2), 'tuft': (tuft, 0, 1),
+    'bush': (bush, 90, 2.4, dict(soft=True)), 'fern': (fern, 0, 2), 'reed': (reed, 0, 2.6), 'wheat': (wheat, 0, 2), 'cabbage': (cabbage, 90, 1.2), 'tuft': (tuft, 0, 1), 'mead': (mead, 0, 1.6), 'briar': (briar, 0, 20), 'dummy': (dummy, 170, 2.4, dict(soft=True)),
     'flower-a': (flower('#fff6e0', '#f2c14a'), 0, 1), 'flower-b': (flower('#f0b93a', '#c9603c'), 0, 1), 'flower-c': (flower('#8fa8ec', '#fff3d6'), 0, 1), 'snag': (snag, 0, 3.6),
     'rock-a': (rock(1.2, 1.5, 1), 90, 3.4, dict(soft=True)), 'rock-b': (rock(0.8, 1.0, 2), 70, 2.4, dict(soft=True)), 'rock-c': (rock(2.0, 3.4, 4), 150, 6, dict(soft=True)),
     'house-a': (house(3.5, 2.7, 2.9, 5.7, '#c9603c', '#b14f30', '#3f78a8', '#4f8f6a'), 0, 9), 'house-b': (house(2.8, 2.5, 4.3, 6.9, '#7a5a94', '#694b82', '#d9a441', RED, -1), 0, 9), 'house-c': (house(4.4, 2.6, 2.6, 5.2, '#4f8f82', '#417a70', '#a5482f', GOLD), 0, 10.5),
-    'station': (station, 0, 11), 'mill': (mill, 0, 13), 'sails': (sails, 0, 13), 'tower': (tower, 420, 25, dict(soft=True)), 'light': (light, 0, 17),
+    'far-house-a': (plain(3.5, 2.7, 2.9, 5.7, PLASTER, '#c9603c'), 0, 9), 'far-house-b': (plain(2.8, 2.5, 4.3, 6.9, PLASTER, '#7a5a94'), 0, 9), 'far-house-c': (plain(4.4, 2.6, 2.6, 5.2, PLASTER, '#4f8f82'), 0, 9), 'station': (station, 0, 11), 'mill': (mill, 0, 13), 'sails': (sails, 0, 13), 'tower': (tower, 420, 25, dict(soft=True)), 'light': (light, 0, 17),
     'wall-long': (wall(6, 3.4, 1, 5), 0, 7), 'wall-low': (wall(5, 1.5, 1, 4), 0, 6), 'wall-end': (wall(3.2, 4.6, 1, 2), 0, 6.5), 'pillar': (pillar(4.4, False), 0, 6), 'stub': (pillar(1.6, True), 0, 3), 'plinth': (plinth, 0, 4),
     'hall': (hall, 0, 16), 'hall-roof': (hall_roof, 0, 16), 'menhir': (menhir, 130, 4, dict(soft=True)), 'well': (well, 0, 4.6), 'cart': (cart, 0, 4), 'stall': (stall, 260, 4.4), 'fence': (fence, 0, 3.6), 'hut': (hut, 0, 6.5), 'crate': (crate, 0, 1.7), 'hay': (hay, 90, 2.4, dict(soft=True)),
     'letterbox': (letterbox, 0, 2.4), 'sign': (sign, 0, 2.8), 'bridge': (bridge, 0, 17), 'pier': (pier, 0, 12), 'chest': (chest(False), 0, 1.6), 'chest-open': (chest(True), 0, 2), 'bell': (bell, 0, 2.6), 'bell-cup': (bell_cup, 0, 1.6), 'heart': (heart, 0, 4), 'bloom': (bloom, 160, 2.4, dict(soft=True)),

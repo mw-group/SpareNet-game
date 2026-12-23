@@ -104,7 +104,7 @@ export class Hud {
     // Lines, cards, first steps.
     this.noteT = Math.max(0, this.noteT - dt); const q = Math.min(1, this.noteT * 3); this.note.visible = this.noteText.visible = q > 0; this.note.alpha = this.noteText.alpha = q;
     if (this.cards.length) { this.cardT -= dt; if (this.cardT < 0.3) for (const a of this.cards) a.alpha = Math.max(0, this.cardT / 0.3); if (this.cardT <= 0) { for (const a of this.cards) a.kill(); this.cards = []; } } else if (this.queue.length) this.showCard();
-    this.stepT += dt; if (this.stepNow && this.stepT > 16) { w.mark(this.stepNow); this.stepNow = ''; }
+    this.stepT += dt; if (this.stepNow && this.stepT > 9) { w.mark(this.stepNow); this.stepNow = ''; }
     const st = this.stepNow; this.step.visible = this.stepText.visible = !!st;
     if (st) { const t = s.say(st, s.key(STEPS[st]), s.key('look')); s.set(this.stepText, t); this.fitPlate(this.step, 'step', t, 25); }
     // Wounded brambles.

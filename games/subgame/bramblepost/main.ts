@@ -11,7 +11,7 @@
 import { defineGame, type Ctx } from "../../../engine/api/core";
 import { IMAGES, LATER, MODELS } from "./look";
 import { titleScene } from "./menu";
-import { playScene } from "./play";
+import { BUTTONS, playScene } from "./play";
 import { MUSIC, SOUNDS } from "./sounds";
 
 export default defineGame({
@@ -30,6 +30,6 @@ export default defineGame({
     menu: { kind: "button", label: "Menu", keys: ["Escape", "KeyP"] },
   },
   start: "title",
-  scenes: { title: { controls: "none", ...titleScene() }, play: { controls: ["move", "jump", "light", "dodge", "heavy", "horn"], ...playScene() } },
+  scenes: { title: { controls: "none", ...titleScene() }, play: { controls: BUTTONS, ...playScene() } },
 });
 export type { Ctx };

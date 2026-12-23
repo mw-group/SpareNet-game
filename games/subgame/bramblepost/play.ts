@@ -15,6 +15,9 @@ import { SPOTS, type Spot } from './things';
 import { fresh, World, type Deeds, type News } from './world';
 
 const DEG = 180 / Math.PI;
+/** What a finger finds on the screen during the walk. */
+export const BUTTONS = ['move', 'jump', 'light', 'dodge', 'heavy', 'horn'];
+
 export class Play {
   world: World; scene: Scene; eye: Eye; s: Screen; hud: Hud; ready = false;
   /** While a sheet of paper lies on the screen the land stands still. */
@@ -30,8 +33,8 @@ export class Play {
   save(): void { if (this.world.hero.state !== 'down') this.ctx.save.set('deeds', this.world.keep()); }
 
   // ───────── sheets of paper ─────────
-  private halt(): void { this.open = true; this.s.browse = true; this.ctx.input.capture(false); this.wasCaught = false; if (this.air) this.air.volume = 0; }
-  private go = (): void => { this.open = false; this.s.browse = false; this.ctx.input.capture(true); this.wish = still(); };
+  private halt(): void { this.open = true; this.s.browse = true; this.ctx.input.controls('none'); this.ctx.input.capture(false); this.wasCaught = false; if (this.air) this.air.volume = 0; }
+  private go = (): void => { this.open = false; this.s.browse = false; this.ctx.input.controls(BUTTONS); this.ctx.input.capture(true); this.wish = still(); };
   pause(): void { if (this.open || !this.ready || this.downT) return; this.halt(); this.save(); rest(this.s, { resume: this.go, map: () => { this.open = false; this.map(); }, title: () => { this.ctx.goto('title'); } }); }
   map(): void {
     if (this.open || !this.ready || this.downT) return; this.halt(); hear(this.ctx, 'page');
@@ -70,6 +73,7 @@ export class Play {
     if (input.captured) { this.wasCaught = true; this.hinted = true; } else if (this.wasCaught && !this.open) { this.wasCaught = false; this.pause(); } else if (!this.hinted && input.device === 'keys' && this.moved > 9) { this.hinted = true; this.hud.tell(this.s.say('click'), 5); }
   }
 
+  private odd = false;
   update(dt: number): void {
     if (!this.ready) return;
     const w = this.world, h = w.hero;
@@ -85,7 +89,8 @@ export class Play {
     }
     this.eye.update(dt, this.open ? { x: 0, y: 0 } : this.ctx.input.look, this.ctx.input.device === 'touch');
     const e = this.eye.seen; this.scene.see(e.x, e.z, e.yaw, e.pitch, e.fov, this.ctx.screen.width / this.ctx.screen.height); this.scene.update(dt, w.stop > 0);
-    this.scene.work(h.x, h.z, 105);
+    // New scenery is built in every second frame.
+    if ((this.odd = !this.odd)) this.scene.work(h.x, h.z, 105);
     this.hud.update(dt, e.yaw, !this.open);
     this.music(dt);
   }
@@ -93,7 +98,10 @@ export class Play {
   // ───────── first steps ─────────
   private learn(): void {
     const w = this.world, h = w.hero, u = this.hud; this.moved += Math.min(1, Math.hypot(h.x - this.lastX, h.z - this.lastZ)); this.lastX = h.x; this.lastZ = h.z;
-    if (!w.did('try-move') && this.moved > 7) { u.learned('try-move'); u.teach('try-jump'); }
+    if (!w.did('try-move') && this.moved > 7) u.learned('try-move');
+    // The straw men teach the blade, the board teaches the kite.
+    if (!w.did('try-light') && Math.hypot(h.x + 124, h.z + 116.5) < 6.5) u.teach('try-light');
+    if (!w.did('try-jump') && (Math.hypot(h.x + 113, h.z + 125) < 8 || (this.moved > 90 && w.did('try-move')))) u.teach('try-jump');
     if (h.state === 'glide') u.learned('try-jump');
     if (h.state === 'climb') u.learned('try-climb'); else if (h.x > -40 && h.x < 60 && h.z > 0 && h.z < 95 && h.y < 40 && !w.deeds.horn) u.teach('try-climb');
   }
@@ -115,7 +123,8 @@ export class Play {
       case 'jump': case 'leap': case 'vault': this.sound('jump', undefined, 0.7); break;
       case 'land': { const hard = n.hard ?? 0; s.landed = hard > 9 ? 0.26 : 0; this.sound(hard > 15 ? 'thump' : 'land', undefined, 0.75); if (hard > 5) s.burst('dust', h.x, h.y + 0.1, h.z, Math.min(1.5, 0.5 + hard / 20), 0.45); break; }
       case 'grip': this.sound('grip', undefined, 0.6); break;
-      case 'open': this.sound('open'); this.air ??= this.ctx.audio.loop('air', { volume: 0 }); this.air.volume = 0.5; break;
+      case 'straw': { const o = n.spot, y = w.yOf(o) + 1; this.sound(n.heavy ? 'smash' : 'hit'); s.nudge(o.id); s.burst('spark', o.x, y, o.z, n.heavy ? 1.4 : 1, 0.32); s.burst('chips', o.x, y, o.z, 0.9, 0.5); if (++this.hits >= 3) u.learned('try-light'); break; }
+      case 'open': u.learned('try-jump'); this.sound('open'); this.air ??= this.ctx.audio.loop('air', { volume: 0 }); this.air.volume = 0.5; break;
       case 'fold': this.sound('fold'); if (this.air) this.air.volume = 0; break;
       case 'splash': this.sound('splash'); if (this.air) this.air.volume = 0; s.ring('wave', h.x, 0.05, h.z, 0, 2.4, 0.7); break;
       case 'stroke': this.sound('stroke', undefined, 0.7); s.ring('wave', h.x, 0.05, h.z, 0, 1.3, 0.8); break;

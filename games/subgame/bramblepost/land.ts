@@ -33,7 +33,7 @@ export function noise(x: number, z: number, size: number, seed = 0): number {
 
 // ───────── places ─────────
 export const PADS: Record<string, Pad> = {
-  station: { x: -128, z: -122, r: 13, soft: 16, y: 8 },
+  station: { x: -128, z: -122, r: 13, soft: 34, y: 23 },
   village: { x: -38, z: -52, r: 30, soft: 22, y: 9.5 },
   top: { x: 22, z: 48, r: 21, soft: 5, y: 46 },
   sorting: { x: 132, z: 92, r: 27, soft: 15, y: 19 },
@@ -171,6 +171,10 @@ export function inField(f: Field, x: number, z: number, more = 0): boolean {
   const a = (f.ry * Math.PI) / 180, dx = x - f.x, dz = z - f.z, u = dx * Math.cos(a) - dz * Math.sin(a), v = dx * Math.sin(a) + dz * Math.cos(a);
   return Math.abs(u) < f.w / 2 + more && Math.abs(v) < f.d / 2 + more;
 }
+/** Where the grass stands long, 0 to 1, in broad patches with short turf between them. */
+export const lush = (x: number, z: number): number => soft(0.54, 0.64, noise(x, z, 27, 60));
+/** Where flowers grow together, 0 to 1. */
+export const blooms = (x: number, z: number): number => soft(0.62, 0.7, noise(x, z, 14, 61));
 /** How much of a wood stands here, 0 to 1. */
 export function woods(x: number, z: number): number {
   let k = 0;

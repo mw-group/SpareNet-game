@@ -66,7 +66,7 @@ def person(o):
         roll = tuple(el[i] + (ha[i] - el[i]) * 0.18 for i in range(3))
         c.rod(P(*el), P(*roll), 0.06 * w, 0.06 * w, o.get('cuff', shirt), 'fore' + side, 0.006)
         c.rod(P(*roll), P(*ha), 0.044 * w, 0.038 * w, skin, 'fore' + side, 0.006)
-        big = 1.55 if glove else 1.12
+        big = 1.55 if glove else o.get('hand', 1.12)
         d = (sx * s, -cx)
         hand = glove or skin
         c.egg(P(ha[0] + d[0] * 0.045 * big, ha[1] + d[1] * 0.045 * big, 0.02), (0.046 * w * big, 0.062 * t * big, 0.036 * w * big), hand, 'hand' + side, 0.014, turn(rz=35 * s))
@@ -86,7 +86,7 @@ def person(o):
 
     # ── head ──
     big = o.get('head', 1.17)
-    hy = 1.33 * t
+    hy = o.get('hy', 1.33) * t
     H = lambda x, y, z=0.0: (x * big, hy + y * big, 0.02 + z * big)  # noqa: E731
     R = lambda a, b, d: (a * big, b * big, d * big)  # noqa: E731
     c.egg(H(0, 0.02, -0.005), R(0.165, 0.17, 0.16), skin, 'head', 0.03)
@@ -180,30 +180,48 @@ def coat(c, P, color, low, trim=None, half=0.15):
 
 
 def courier(o, c, f, P, H, R):
-    """Blue cap with a wax seal, mustard coat, a red cape as short as a scarf, and the letter bag."""
+    """Blue cap with a wax seal, mustard coat to the knee, a long red cape, and the letter bag at the hip."""
     k = o["hair"]
-    c.egg(H(0, 0.05, -0.045), R(0.18, 0.15, 0.16), k, "head", 0.008)
-    for s in (-1, 1):
-        c.egg(H(0.15 * s, -0.03, -0.02), R(0.04, 0.09, 0.06), k, "head", 0.02)
-    c.egg(H(0, -0.06, -0.13), R(0.12, 0.09, 0.06), k, "head", 0.03)
-    c.egg(H(0, 0.135, -0.02), R(0.195, 0.085, 0.19), "#2f6ea8", "head", 0.01)
-    c.egg(H(0, 0.17, -0.05), R(0.2, 0.075, 0.18), "#3a82c0", "head", 0.02)
-    c.box(H(0, 0.088, 0.175), R(0.12, 0.012, 0.075), "#1f4a78", "head", 0.006, 0.01, turn(14))
-    c.egg(H(0, 0.145, 0.172), R(0.035, 0.035, 0.014), "#d9482b", "head", 0.002)
-    c.rod(H(0.17, 0.15, -0.05), H(0.25, 0.32, -0.16), 0.022, 0.006, WHITE, "head", 0.004)
-    coat(c, P, "#e0a030", 0.42, "#b9761f", 0.13)
-    c.egg(P(0, 0.7), (0.165, 0.026, 0.13), "#6b3f2a", "hips", 0.004)
-    c.box(P(0, 0.7, 0.125), (0.028, 0.024, 0.012), "#f2c14a", "hips", 0.002, 0.004)
-    c.egg(P(0, 1.075, 0.005), (0.12, 0.05, 0.105), "#d9482b", "chest", 0.01)
+    c.egg(H(0, 0.05, -0.045), R(0.185, 0.15, 0.165), k, "head", 0.008)
+    # Thick hair that looks out below the cap all round.
+    for x, y, z, a in ((0.155, -0.03, -0.01, 0.05), (0.13, -0.09, -0.08, 0.06), (0.05, -0.12, -0.13, 0.06)):
+        for q in (-1, 1):
+            c.egg(H(x * q, y, z), R(a, a * 1.35, a), k, "head", 0.02)
+    for x, w in ((-0.1, 0.045), (-0.03, 0.05), (0.05, 0.045), (0.11, 0.035)):
+        c.egg(H(x, 0.072, 0.135 - 0.25 * x * x * 4), R(w, 0.035, 0.03), k, "head", 0.015)
+    c.egg(H(0, 0.135, -0.02), R(0.205, 0.085, 0.2), "#2f6ea8", "head", 0.01)
+    c.egg(H(0.015, 0.18, -0.045), R(0.222, 0.085, 0.205), "#3a82c0", "head", 0.02)
+    c.box(H(0, 0.09, 0.19), R(0.13, 0.013, 0.08), "#1f4a78", "head", 0.006, 0.01, turn(14))
+    c.egg(H(0, 0.148, 0.182), R(0.04, 0.04, 0.016), "#d9482b", "head", 0.002)
+    c.rod(H(0.18, 0.16, -0.05), H(0.27, 0.34, -0.16), 0.026, 0.007, WHITE, "head", 0.004)
+    # The coat: panels that hang from the belt and go along with the thighs, open in front.
+    c.egg(P(0, 0.65), (0.172, 0.09, 0.14), "#e0a030", "hips", 0.02)
+    for side, q in (("L", -1), ("R", 1)):
+        for at, half, how in (((0.158 * q, 0.53, 0.0), (0.02, 0.135, 0.105), turn(0, 0, 13 * q)), ((0.078 * q, 0.52, -0.128), (0.092, 0.14, 0.02), turn(12, 0, 4 * q)), ((0.112 * q, 0.53, 0.118), (0.062, 0.135, 0.02), turn(-11, 0, 9 * q))):
+            c.box(P(*at), half, "#e0a030", "leg" + side, 0.028, 0.018, how)
+        c.box(P(0.178 * q, 0.405, 0.0), (0.021, 0.014, 0.112), "#b9761f", "leg" + side, 0.012, 0.01, turn(0, 0, 13 * q))
+        c.box(P(0.082 * q, 0.39, -0.152), (0.096, 0.014, 0.021), "#b9761f", "leg" + side, 0.012, 0.01, turn(12, 0, 4 * q))
+        c.box(P(0.128 * q, 0.405, 0.14), (0.064, 0.014, 0.021), "#b9761f", "leg" + side, 0.012, 0.01, turn(-11, 0, 9 * q))
+    c.egg(P(0, 0.715), (0.17, 0.03, 0.135), "#6b3f2a", "hips", 0.004)
+    c.box(P(0, 0.715, 0.13), (0.034, 0.03, 0.013), "#f2c14a", "hips", 0.002, 0.004)
+    for y in (0.95, 0.86, 0.79):
+        c.egg(P(0, y, 0.122), (0.016, 0.016, 0.011), "#f2c14a", "chest" if y > 0.8 else "spine", 0.002)
+    # A red mantle lies round the shoulders, thick at the neck.
+    c.egg(P(0, 1.1, 0.005), (0.135, 0.06, 0.12), "#e2502f", "chest", 0.012)
+    c.egg(P(0, 1.035, -0.02), (0.218, 0.072, 0.152), "#d9482b", "chest", 0.02)
     # The bag hangs on the side away from the blade, its strap goes over the other shoulder.
-    c.rod(P(-0.13, 1.06, 0.03), P(0.13, 0.72, 0.115), 0.016, 0.016, "#7a4a2c", "chest", 0.004)
-    c.rod(P(-0.13, 1.06, -0.03), P(0.14, 0.72, -0.1), 0.016, 0.016, "#7a4a2c", "chest", 0.004)
-    c.box(P(0.225, 0.62, 0.0), (0.055, 0.1, 0.13), "#8a5432", "hips", 0.004, 0.02)
-    c.box(P(0.262, 0.655, 0.0), (0.03, 0.07, 0.135), "#a5673c", "hips", 0.004, 0.015)
-    c.box(P(0.215, 0.735, 0.02), (0.03, 0.035, 0.08), WHITE, "hips", 0.002, 0.005, turn(0, 0, 8))
-    # The cape: two bones swing it.
-    c.box(P(0, 0.93, -0.135), (0.125, 0.12, 0.016), "#d9482b", "cape", 0.02, 0.015)
-    c.box(P(0, 0.72, -0.155), (0.155, 0.12, 0.014), "#c23c22", "hem", 0.03, 0.013)
+    c.rod(P(-0.12, 1.085, 0.075), P(0.15, 0.74, 0.135), 0.02, 0.02, "#7a4a2c", "chest", 0.004)
+    c.box(P(0.25, 0.6, 0.01), (0.062, 0.115, 0.15), "#8a5432", "hips", 0.004, 0.025)
+    c.box(P(0.292, 0.645, 0.01), (0.034, 0.078, 0.156), "#a5673c", "hips", 0.004, 0.018)
+    c.egg(P(0.328, 0.585, 0.01), (0.012, 0.026, 0.026), "#f2c14a", "hips", 0.002)
+    c.box(P(0.24, 0.73, 0.03), (0.034, 0.05, 0.09), WHITE, "hips", 0.002, 0.005, turn(0, 0, 8))
+    # The cape: three bones swing it, one below the other.
+    c.box(P(0, 0.945, -0.158), (0.165, 0.125, 0.017), "#d9482b", "cape", 0.03, 0.016, turn(4))
+    c.box(P(0, 0.725, -0.178), (0.2, 0.12, 0.016), "#cf4128", "hem", 0.045, 0.015, turn(5))
+    c.box(P(0, 0.515, -0.2), (0.235, 0.115, 0.015), "#bb3820", "tip", 0.045, 0.014, turn(5))
+    c.box(P(0, 0.408, -0.21), (0.238, 0.017, 0.018), "#f2c14a", "tip", 0.012, 0.012, turn(5))
+    f.rod(P(0, 0.93, -0.172), P(0, 0.93, -0.182), 0.052, 0.052, "#f2c14a", "cape", 0.002)
+    f.rod(P(0, 0.93, -0.178), P(0, 0.93, -0.189), 0.032, 0.032, "#d9482b", "cape", 0.002)
 
 
 def odila(o, c, f, P, H, R):
@@ -267,9 +285,9 @@ def maren(o, c, f, P, H, R):
 
 
 PALE, WARM, TAN, BROWN = "#f3c6a0", "#e8b088", "#c98a5c", "#8a5638"
-CAPE = dict(cape=("chest", (0, 1.05, -0.12), (0, 0.84, -0.14)), hem=("cape", (0, 0.84, -0.14), (0, 0.6, -0.16)))
+CAPE = dict(cape=("chest", (0, 1.06, -0.13), (0, 0.835, -0.165)), hem=("cape", (0, 0.835, -0.165), (0, 0.62, -0.188)), tip=("hem", (0, 0.62, -0.188), (0, 0.4, -0.21)))
 KINDS = dict(
-    hero=dict(wear=courier, skin=WARM, hair="#7a3f22", shirt="#e8ab38", cuff="#b9761f", legs="#4a5a6a", boots="#7a4a2c", boots2="#a5673c", bones=CAPE, faces=2300, skull=1100),
+    hero=dict(wear=courier, skin=WARM, hair="#7a3f22", shirt="#e8ab38", cuff="#b9761f", legs="#3c4a5e", boots="#6b3f26", boots2="#a5673c", bones=CAPE, head=1.36, hy=1.375, hand=1.6, faces=2700, skull=1200),
     odila=dict(wear=odila, skin=PALE, hair="#d8d4cc", shirt="#33557f", cuff=WHITE, legs="#2c3a50", boots="#3a2a28", tall=1.0, wide=0.95),
     tobit=dict(wear=tobit, skin=PALE, hair="#a5673c", beard="full", shirt="#6fa0c0", cuff="#8fbcd6", legs="#7a6038", boots="#4a3626", tall=1.12, wide=1.2, belly=1),
     pim=dict(wear=pim, skin=TAN, hair="#2a1c1e", shirt="#e8d8b0", cuff="#e8d8b0", legs="#8a5a34", boots="#4a3626", tall=0.74, wide=0.8, head=1.05),
@@ -286,7 +304,7 @@ MOVED = ["root", "hips", "spine", "chest", "neck", "head"] + [b + s for b in ("a
 
 def motion(arm, name, frames, loop=False):
     """Every motion moves every bone, so that nothing is left over from the one before."""
-    more = [b for b in ("cape", "hem") if b in arm.data.bones]
+    more = [b for b in ("cape", "hem", "tip") if b in arm.data.bones]
     S.motion(arm, name, [(t, {**{b: {} for b in MOVED + more}, **p}) for t, p in frames], loop)
 
 
@@ -355,8 +373,10 @@ def body(lean=0, twist=0, side=0, head=None):
     return T(spine=(lean * 0.5, -twist * 0.45, side * 0.5), chest=(lean * 0.5, -twist * 0.55, side * 0.5), neck=(-lean * 0.3, twist * 0.35, 0), head=(-lean * 0.4 if head is None else head, twist * 0.5, 0))
 
 
-def cape(up=6, wave=0):
-    return T(cape=(up, 0, wave), hem=(up * 0.6, 0, -wave))
+def cape(up=6, wave=0, k=None, way=0):
+    """`up` lifts the cloth backwards, `wave` swings it sideways; with a time `k` a slow wave of `way` degrees runs down through it."""
+    a, b = (0, 0) if k is None else (way * sin(k - 1.0), way * 1.4 * sin(k - 2.0))
+    return T(cape=(up * 0.85, 0, wave), hem=(up * 0.45 + a, 0, -wave * 0.6), tip=(up * 0.3 + b, 0, -wave * 0.8))
 
 
 def going(arm, name, pace, swing, lift, lean, arm_swing, elbow, bob, cloth, n=12):
@@ -370,7 +390,7 @@ def going(arm, name, pace, swing, lift, lean, arm_swing, elbow, bob, cloth, n=12
         p.update(join(arms(20, -arm_swing * a * 0.8 - 4, elbow * 0.8, "L", 10), T(handL=(38, 0, 0))))
         p.update(arms(22, arm_swing * a + 6, elbow, "R", 4))
         p.update(hips(-0.03 + bob * abs(b), 0, 0, (0, -6 * a, 2.5 * a)))
-        return join(p, cape(cloth + cloth * 0.18 * sin(2 * k), 3 * a))
+        return join(p, cape(cloth, 4 * a, k, 5 + cloth * 0.16))
     motion(arm, name, [(pace * i / n, at(2 * pi * i / n)) for i in range(n + 1)], True)
 
 
@@ -381,23 +401,23 @@ def whole(**k):
 def courier_moves(arm):
     def stand(k):
         a = sin(k)
-        return join(body(3 + a, 0, 0, -3 - a), legs(6, 4, 12, 10, -6, -6), blade(8 + 2 * a, 8, 16, 42), other(6 + 2 * a, 6, 18), hips(-0.01 - 0.004 * a), cape(5 + 1.5 * a, a))
+        return join(body(3 + a, 0, 0, -3 - a), legs(6, 4, 12, 10, -6, -6), blade(8 + 2 * a, 8, 16, 42), other(6 + 2 * a, 6, 18), hips(-0.01 - 0.004 * a), cape(7 + 2 * a, 2.5 * a, k, 6))
     loop(arm, "idle", 2.8, stand)
 
     def ready(k):
         a = sin(k)
-        return join(body(13 + a, -22), legs(-14, 34, 30, 40, -10, -8, 8), blade(38 + 2 * a, 14, 42, 34), other(34, 26, 52), hips(-0.075 - 0.008 * a, 0, 0, (0, -16, 0)), cape(8 + a, a))
+        return join(body(13 + a, -22), legs(-14, 34, 30, 40, -10, -8, 8), blade(38 + 2 * a, 14, 42, 34), other(34, 26, 52), hips(-0.075 - 0.008 * a, 0, 0, (0, -16, 0)), cape(10 + a, 2 * a, k, 6))
     loop(arm, "ready", 1.8, ready)
     going(arm, "walk", 0.86, 24, 32, 4, 20, 24, 0.014, 9)
-    going(arm, "run", 0.56, 38, 64, 13, 38, 66, 0.034, 34)
-    going(arm, "sprint", 0.44, 52, 90, 24, 58, 84, 0.05, 58)
+    going(arm, "run", 0.58, 46, 74, 16, 46, 74, 0.048, 40)
+    going(arm, "sprint", 0.46, 58, 96, 26, 62, 88, 0.06, 62)
 
     # ── in the air ──
     up = join(body(4, 0, 0, -10), legs(48, -14, 74, 34, 20, 30), blade(30, 34, 30, 40, 4), other(70, 30, 30, 4), cape(-6))
     motion(arm, "jump", [(0, join(body(16), legs(30, 34, 62, 66, -20, -20), blade(-20, 10, 20, 40), other(-24, 8, 20), hips(-0.13), cape(0))), (0.09, up), (0.34, up)])
-    loop(arm, "fall", 0.7, lambda k: join(body(6, 0, 0, 6), legs(26 + 4 * sin(k), 6 - 4 * sin(k), 40, 30, 16, 16, 7), blade(20, 60 + 4 * sin(k), 24, 40, -30), other(24, 60 - 4 * sin(k), 24, -30), cape(74 + 9 * sin(k), 5 * cos(k))))
+    loop(arm, "fall", 0.7, lambda k: join(body(6, 0, 0, 6), legs(26 + 4 * sin(k), 6 - 4 * sin(k), 40, 30, 16, 16, 7), blade(20, 60 + 4 * sin(k), 24, 40, -30), other(24, 60 - 4 * sin(k), 24, -30), cape(74, 5 * cos(k), k, 10)))
     motion(arm, "land", [(0, join(body(22), legs(44, 40, 82, 78, -34, -34, 9), blade(-6, 30, 26, 44, 4), other(-10, 30, 26, 4), hips(-0.19), cape(30))), (0.1, join(body(20), legs(40, 36, 74, 70, -30, -30, 9), blade(0, 24, 26, 44, 8), other(-4, 24, 26, 8), hips(-0.16), cape(14))), (0.3, stand(0))])
-    loop(arm, "glide", 1.6, lambda k: join(body(6, 0, 0, -14), hips(0, 0, 0, (26, 0, 0)), legs(-10 + 5 * sin(k), -18 - 5 * sin(k), 26, 34, 34, 34), arms(27, 158, 10, None, 8), T(handL=(20, 0, 0)), cape(38 + 6 * sin(2 * k), 5 * sin(k))))
+    loop(arm, "glide", 1.6, lambda k: join(body(6, 0, 0, -14), hips(0, 0, 0, (26, 0, 0)), legs(-10 + 5 * sin(k), -18 - 5 * sin(k), 26, 34, 34, 34), arms(27, 158, 10, None, 8), T(handL=(20, 0, 0)), cape(38, 5 * sin(k), k, 12)))
     dive = join(body(26, 0, 0, 6), legs(34, 20, 74, 86, 20, 20), blade(120, 0, 10, 96), other(110, -14, 30), cape(88))
     motion(arm, "plunge", [(0, join(body(-10), legs(40, 30, 80, 80), blade(196, 0, 40, 70), other(180, -10, 40), cape(20))), (0.16, dive), (0.6, dive)])
 

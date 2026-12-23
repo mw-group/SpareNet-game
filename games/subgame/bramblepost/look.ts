@@ -12,16 +12,16 @@ export const SIZES: Record<string, [width: number, height: number]> = {
   'do-jump': [96, 96], 'do-light': [96, 96], 'do-dodge': [96, 96], 'do-heavy': [96, 96], 'do-horn': [96, 96], 'do-use': [96, 96],
   'm-box': [64, 64], 'm-hero': [64, 64], 'm-goal': [64, 64], title: [1280, 720], map: [600, 600],
 };
-const OTHER = ['btn-red', 'btn-blue', 'btn-paper', 'panel', 'plate', 'talk', 'grain', 'waves', 'shadow'];
+const OTHER = ['btn-red', 'btn-blue', 'btn-paper', 'panel', 'plate', 'talk', 'grain', 'waves', 'shadow', 'cloud-a', 'cloud-b', 'cloud-c'];
 export const IMAGES: Record<string, string> = {};
 for (const n of [...Object.keys(SIZES), ...OTHER]) IMAGES[n] = n + '.png';
 
 export const MODELS: Record<string, string> = {};
-const names = 'hero odila tobit pim hanne runa ansgar maren thornling stump kite horn oak pine birch old bush fern reed wheat cabbage tuft flower-a flower-b flower-c snag rock-a rock-b rock-c house-a house-b house-c station mill sails tower light wall-long wall-low wall-end pillar stub plinth hall hall-roof menhir well cart stall fence hut crate hay letterbox sign bridge pier chest chest-open bell bell-cup heart bloom door-hall gate bird wing far-oak far-pine far-birch far-snag';
+const names = 'hero odila tobit pim hanne runa ansgar maren thornling stump kite horn oak pine birch old bush fern reed wheat cabbage tuft mead briar dummy flower-a flower-b flower-c snag rock-a rock-b rock-c house-a house-b house-c station mill sails tower light wall-long wall-low wall-end pillar stub plinth hall hall-roof menhir well cart stall fence hut crate hay letterbox sign bridge pier chest chest-open bell bell-cup heart bloom door-hall gate bird wing far-oak far-pine far-birch far-snag far-house-a far-house-b far-house-c';
 for (const n of names.split(' ')) MODELS[n] = n + '.glb';
-for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) for (const l of 'ab') MODELS[`land-${i}${j}${l}`] = `land-${i}${j}${l}.glb`;
+for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) for (const l of 'amb') MODELS[`land-${i}${j}${l}`] = `land-${i}${j}${l}.glb`;
 /** Not needed for the title: fetched while it is shown. */
-export const LATER = [...Object.keys(MODELS), 'grain', 'waves', 'shadow', 'map'];
+export const LATER = [...Object.keys(MODELS), 'grain', 'waves', 'shadow', 'map', 'cloud-a', 'cloud-b', 'cloud-c'];
 
 /** The files hold three pixels for every pixel on screen. */
 const cut = (l: number, t: number, r: number, b: number): [number, number, number, number] => [l * 3, t * 3, r * 3, b * 3];

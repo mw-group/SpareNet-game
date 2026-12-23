@@ -13,16 +13,18 @@ export class Eye {
   /** Looks at two people who talk. */
   talk: { x: number; y: number; z: number; yaw: number } | null = null;
   private world: World; private stage: Stage3D;
-  constructor(world: World, stage: Stage3D) { this.world = world; this.stage = stage; const h = world.hero; this.x = h.x; this.y = h.y + 1.35; this.z = h.z; this.yaw = h.yaw; }
+  constructor(world: World, stage: Stage3D) { this.world = world; this.stage = stage; const h = world.hero; this.x = h.x; this.y = h.y + 1.35; this.z = h.z; this.yaw = h.yaw; if (!world.deeds.time) this.pitch = 7; }
 
   /** How far one sees from the head towards the eye. */
   private clear(ax: number, ay: number, az: number, bx: number, by: number, bz: number): number {
-    const w = this.world, n = 14; let k = Math.min(1, w.ground.ray(ax, ay, az, bx, by, bz, 0.3));
+    const w = this.world, n = 14, long = Math.hypot(bx - ax, by - ay, bz - az); let k = Math.min(1, w.ground.ray(ax, ay, az, bx, by, bz, 0.3));
     for (let i = 1; i <= n && i / n < k; i++) {
       const t = i / n, x = ax + (bx - ax) * t, y = ay + (by - ay) * t, z = az + (bz - az) * t;
       for (const s of w.place.solids.near(x, z)) {
-        // Thin trunks may stand between, walls may not.
-        if (s.gone || (s.round && s.a < 0.75) || y < s.y0 || y > (s.ridge ?? s.y1) + 0.25) continue;
+        if (s.gone) continue;
+        // Nobody looks through leaves. A thin trunk may stand far off between the two, but not right before the eye.
+        if (s.leaf && y > s.leaf[1] && y < s.leaf[2] && Math.hypot(x - s.x, z - s.z) < s.leaf[0] + 0.3) { k = Math.max(0.3, (i - 1.5) / n); break; }
+        if ((s.round && s.a < 0.75 && (1 - t) * long > 2.4) || y < s.y0 || y > (s.ridge ?? s.y1) + 0.25) continue;
         const [u, v] = inside(s, x, z), m = 0.3;
         if (s.round ? Math.hypot(u, v) < s.a + m : Math.abs(u) < s.a + m && Math.abs(v) < s.b + m && y < topOf(s, v) + 0.25) { k = Math.max(0.12, (i - 1) / n); break; }
       }

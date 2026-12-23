@@ -16,7 +16,7 @@ export interface Deeds {
   /** Places seen from near. */
   seen: string[];
 }
-export const fresh = (): Deeds => ({ v: 1, x: -126, y: 8, z: -128, yaw: 25, seals: 5, horn: false, blade: 0, stamps: 0, ribbons: 0, clock: 0.3, time: 0, done: [], bag: [], seen: [] });
+export const fresh = (): Deeds => ({ v: 1, x: -129.5, y: 23, z: -128, yaw: 65, seals: 5, horn: false, blade: 0, stamps: 0, ribbons: 0, clock: 0.3, time: 0, done: [], bag: [], seen: ['box-station'] });
 export const PRICE = [12, 30, 55];
 /** Length of a day in seconds. */
 export const DAY = 900;
@@ -25,13 +25,15 @@ export const LETTERS = ['tobit', 'runa', 'maren', 'ansgar'];
 const FAVOUR: Record<string, string> = { tobit: 'heart-hill', maren: 'heart-shore', runa: 'heart-wood' };
 
 export type News = HeroEvent | FoeNews
-  | { t: 'hit'; foe: Foe; heavy: boolean; bark: boolean; x: number; y: number; z: number } | { t: 'bark'; foe: Foe } | { t: 'killed'; foe: Foe } | { t: 'wound'; hurt: number } | { t: 'fine' } | { t: 'died' }
+  | { t: 'hit'; foe: Foe; heavy: boolean; bark: boolean; x: number; y: number; z: number } | { t: 'straw'; spot: Spot; heavy: boolean } | { t: 'bark'; foe: Foe } | { t: 'killed'; foe: Foe } | { t: 'wound'; hurt: number } | { t: 'fine' } | { t: 'died' }
   | { t: 'near'; spot: Spot | null } | { t: 'talk'; spot: Spot } | { t: 'rested'; spot: Spot } | { t: 'chest'; spot: Spot; what: string; n: number } | { t: 'gothorn' }
   | { t: 'bell'; spot: Spot; n: number } | { t: 'bells-out' } | { t: 'opened'; id: string } | { t: 'heart'; spot: Spot; left: number } | { t: 'healed'; spot: Spot } | { t: 'flit'; id: string } | { t: 'caught'; id: string; n: number } | { t: 'seal' } | { t: 'found'; id: string };
 
 export interface Stray { spot: Spot; x: number; y: number; z: number; fx: number; fy: number; fz: number; tx: number; ty: number; tz: number; t: number; hops: number; gone: boolean }
 const DEG = 180 / Math.PI;
 export const BELL_TIME = 40;
+/** The high brambles of a heart: place, turn and size. */
+export const briarOf = (s: Spot, g: Ground): [x: number, y: number, z: number, ry: number, size: number] => { const [x, z, ry] = ({ 'heart-wood': [-118, 132, 30], 'heart-hill': [80, -23, 120], 'heart-shore': [20, -155, 75] } as Record<string, [number, number, number]>)[s.id]; return [x, g.at(x, z) - 0.5, z, ry, 0.95]; };
 
 export class World {
   ground: Ground; place: Place; hero: Hero; trees: Piece[]; houses: Piece[];
@@ -39,7 +41,7 @@ export class World {
   bells: Record<string, number> = {}; hearts: Record<string, number> = {}; near: Spot | null = null;
   /** Time stands almost still for a moment after a blow; foes are slow after a dodge in the last moment. */
   stop = 0; slow = 0;
-  private news: News[] = []; private blows = 0; private blowT = 0; private seed = 1; private wasNear = ''; private lookT = 0; private spotY: Record<string, number> = {}; private foeSteps = 0;
+  private news: News[] = []; private blows = 0; private blowT = 0; private strawAt = 0; private seed = 1; private wasNear = ''; private lookT = 0; private spotY: Record<string, number> = {}; private foeSteps = 0;
 
   constructor(deeds: Deeds, ground = new Ground()) {
     this.ground = ground; this.deeds = deeds; this.clock = deeds.clock;
@@ -53,6 +55,9 @@ export class World {
       if (s.kind === 'vent') this.place.vents.push({ x: s.x, z: s.z, y });
       if (s.kind === 'chest') solids.add([{ round: false, x: s.x, z: s.z, a: 0.55, b: 0.4, ry: s.ry ?? 0, y0: y - 0.5, y1: y + 0.7 }]);
       if (s.kind === 'person') solids.add([{ round: true, x: s.x, z: s.z, a: 0.4, b: 0.4, ry: 0, y0: y - 0.5, y1: y + 1.7, slick: true }]);
+      if (s.kind === 'dummy') solids.add([{ round: true, x: s.x, z: s.z, a: 0.32, b: 0.32, ry: 0, y0: y - 0.5, y1: y + 1.8, slick: true }]);
+      // High brambles stand behind every heart, and fall with it.
+      if (s.kind === 'heart' && !this.did(s.id)) solids.add(solidsOf('briar', ...briarOf(s, ground), s.id));
       if (s.kind === 'heart' && !this.did(s.id)) { solids.add([{ round: true, x: s.x, z: s.z, a: 0.8, b: 0.8, ry: 0, y0: y - 1, y1: y + 2.2, slick: true, id: s.id }]); this.hearts[s.id] = 5; }
       if (s.kind === 'door' && !this.did(s.id)) solids.add([{ round: false, x: s.x, z: s.z, a: 1.3, b: 0.35, ry: s.ry ?? 0, y0: y - 1, y1: y + 5, slick: true, id: s.id }]);
       if (s.kind === 'gate' && !this.did(s.id)) solids.add([{ round: false, x: s.x, z: s.z, a: 13, b: 2, ry: s.ry ?? 0, y0: y - 6, y1: y + 14, slick: true, id: s.id }]);
@@ -109,7 +114,7 @@ export class World {
     const h = this.hero; if (h.state === 'swing' && h.t > 0.05 && h.aim) return;
     const pushes = Math.hypot(w.x, w.z) > 0.3, way = pushes ? Math.atan2(w.x, w.z) * DEG : h.yaw, far = h.state === 'horn' ? 9 : 5; let best = 7.5; h.aim = null;
     for (const f of this.foes) { if (!f.alive || Math.abs(f.y - h.y) > 2.2) continue; const d = Math.hypot(f.x - h.x, f.z - h.z); if (d > far) continue; const a = apart(Math.atan2(f.x - h.x, f.z - h.z) * DEG, way); if (a > (pushes ? 80 : 150)) continue; const s = d + a / 40; if (s < best) { best = s; h.aim = f; } }
-    if (!h.aim) for (const s of SPOTS) if (s.kind === 'heart' && this.hearts[s.id] && Math.hypot(s.x - h.x, s.z - h.z) < 3) h.aim = s;
+    if (!h.aim) for (const s of SPOTS) if ((s.kind === 'dummy' || (s.kind === 'heart' && this.hearts[s.id])) && Math.hypot(s.x - h.x, s.z - h.z) < 3) h.aim = s;
   }
 
   private heard(e: HeroEvent): void {
@@ -144,6 +149,7 @@ export class World {
         this.stop = 0.05; this.news.push({ t: 'heart', spot: s, left: left ? -left : this.hearts[s.id] });
         if (!this.hearts[s.id]) { this.mark(s.id); this.place.solids.open(s.id); this.news.push({ t: 'healed', spot: s }); }
       }
+      if (s.kind === 'dummy' && this.strawAt !== this.blows * 9 + +s.id.slice(-1) && Math.hypot(s.x - h.x, s.z - h.z) < b.reach + 0.3 && Math.abs(this.yOf(s) - h.y) < 2 && apart(Math.atan2(s.x - h.x, s.z - h.z) * DEG, h.yaw) < b.arc) { this.strawAt = this.blows * 9 + +s.id.slice(-1); this.stop = b.heavy ? 0.085 : 0.05; this.news.push({ t: 'straw', spot: s, heavy: !!b.heavy }); }
       if (s.kind === 'bell' && Math.hypot(s.x - h.x, s.z - h.z) < b.reach && Math.abs(this.yOf(s) - h.y) < 2) this.ring(s);
     }
     for (const s of this.strays) if (!s.gone && Math.hypot(s.x - h.x, s.z - h.z) < b.reach && Math.abs(s.y - h.y - 0.9) < 1.8) this.catch(s);

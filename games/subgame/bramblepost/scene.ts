@@ -5,15 +5,15 @@ import type { Ctx } from "../../../engine/api/core";
 import { stage3d, type Part, type Stage3D, type Thing } from "../../../engine/api/stage3d";
 import { SORTS, type Foe } from "./foes";
 import { BLOWS, turnTo } from "./hero";
-import { EDGE, hash, kindAt } from "./land";
+import { blooms, EDGE, hash, kindAt, lush } from "./land";
 import { SPOTS, type Piece, type Spot } from "./things";
-import type { World } from "./world";
+import { briarOf, type World } from "./world";
 
 const DEG = 180 / Math.PI;
 const CELL = 50, CELLS = (2 * EDGE) / CELL, TURF = 16;
 /** Nearer than this the full scenery is shown, beyond it only what is large. */
-const NEAR = 68, FAR_SHAPE: Record<string, string> = { oak: "far-oak", pine: "far-pine", birch: "far-birch", snag: "far-snag" };
-const FAR_TOO = /^(rock-c|old|house|station|mill|tower|light|hall|wall-long|wall-end|hut|bridge|pier|menhir)/;
+const NEAR = 68, FAR_SHAPE: Record<string, string> = { oak: "far-oak", pine: "far-pine", birch: "far-birch", snag: "far-snag", "house-a": "far-house-a", "house-b": "far-house-b", "house-c": "far-house-c" };
+const FAR_TOO = /^(rock-c|old|house|station|mill|tower|light|hall|wall-long|wall-end|hut|bridge|pier|menhir|briar)/;
 /** Pieces that move or change are placed one by one. */
 export const soft = (now: number, to: number, rate: number, dt: number): number => now + (to - now) * (1 - Math.exp(-rate * dt));
 
@@ -22,16 +22,16 @@ const rgb = (t: string): Rgb => [parseInt(t.slice(1, 3), 16), parseInt(t.slice(3
 const hex = (c: Rgb): string => "#" + c.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
 /** Light over a day: hour, top of the sky, horizon, what everything is multiplied by. */
 const SKIES: [at: number, top: Rgb, low: Rgb, tint: Rgb][] = ([
-  [0, "#1c2a55", "#3d4f7e", "#7685b8"], [0.19, "#26376a", "#5a628e", "#808cba"], [0.245, "#5f7fc0", "#f3b48c", "#d9b6b4"], [0.31, "#5aa2e0", "#d6e6e0", "#fff6ea"], [0.5, "#4a9be4", "#cfe6ea", "#ffffff"],
-  [0.68, "#5b9ed8", "#e6dfc4", "#fff2dc"], [0.76, "#6a74b4", "#f5a672", "#efb79c"], [0.82, "#3a4480", "#8d6f98", "#9a8cba"], [0.88, "#1c2a55", "#3d4f7e", "#7685b8"], [1, "#1c2a55", "#3d4f7e", "#7685b8"],
+  [0, "#1c2a55", "#3d4f7e", "#7685b8"], [0.19, "#26376a", "#5a628e", "#808cba"], [0.245, "#5f7fc0", "#f3b48c", "#d9b6b4"], [0.31, "#2f86de", "#cfe5ea", "#fff3dc"], [0.5, "#2f86e0", "#cbe6ee", "#fffaf0"],
+  [0.68, "#3f8ad8", "#f0e3c2", "#ffeccc"], [0.76, "#6a74b4", "#f5a672", "#efb79c"], [0.82, "#3a4480", "#8d6f98", "#9a8cba"], [0.88, "#1c2a55", "#3d4f7e", "#7685b8"], [1, "#1c2a55", "#3d4f7e", "#7685b8"],
 ] as [number, string, string, string][]).map(([t, a, b, c]) => [t, rgb(a), rgb(b), rgb(c)]);
 export function light(clock: number, wet = 0): { sky: { top: string; horizon: string; bottom: string }; fog: { color: string; near: number; far: number }; tint: string } {
   let i = 0; while (i < SKIES.length - 2 && SKIES[i + 1][0] <= clock) i++;
   const a = SKIES[i], b = SKIES[i + 1], k = (clock - a[0]) / (b[0] - a[0]), mix = (n: 1 | 2 | 3): string => hex(a[n].map((v, q) => v + (b[n][q] - v) * k) as Rgb), low = mix(2);
-  if (!wet) return { sky: { top: mix(1), horizon: low, bottom: low }, fog: { color: low, near: 95, far: 460 }, tint: mix(3) };
+  if (!wet) return { sky: { top: mix(1), horizon: low, bottom: low }, fog: { color: low, near: 110, far: 860 }, tint: mix(3) };
   // Rain draws a grey veil over sky and land.
   const veil = (c: string, by: number): string => { const v = rgb(c), g = (v[0] + v[1] + v[2]) / 3; return hex(v.map((q) => q + (g * 0.94 - q) * by * wet) as Rgb); }, l = veil(low, 0.75);
-  return { sky: { top: veil(mix(1), 0.7), horizon: l, bottom: l }, fog: { color: l, near: 95 - 50 * wet, far: 460 - 170 * wet }, tint: veil(mix(3), 0.45) };
+  return { sky: { top: veil(mix(1), 0.7), horizon: l, bottom: l }, fog: { color: l, near: 110 - 65 * wet, far: 860 - 500 * wet }, tint: veil(mix(3), 0.45) };
 }
 /** Quiet showers come and go; 0 is dry, 1 is rain. */
 export function rain(seconds: number): number { const t = seconds / 210, i = Math.floor(t), v = i > 0 && hash(i, 3, 21) > 0.72 ? 1 : 0; return v * Math.min(1, (t - i) * 9, (1 - t + i) * 9); }
@@ -47,12 +47,18 @@ function crescent(r: number, wide: number, half: number): [number, number][] {
 interface Figure { it: Thing; squash: number; foe: Foe | null; clip: string; shadow: Thing; danger: Thing; bark: boolean }
 interface Burst { it: Thing; kind: string; t: number; long: number; size: number }
 
+/** Switching a thing on or off costs time, so it is done only where something changes. */
+const show = (it: Thing | null | undefined, on: boolean): void => { if (it && it.visible !== on) it.visible = on; };
+
 export class Scene {
   readonly stage: Stage3D; readonly world: World;
   hero: Thing; private horn: Thing; private kite: Thing; private shade: Thing; private heroClip = ""; private leanX = 0; private leanZ = 0; private lastYaw = 0;
   private slash: Thing; private slashIn: Thing; private slashT = 9; private slashLong = 0.2;
-  private ground: { a: Thing; b: Thing; x: number; z: number; near: boolean }[] = [];
+  private ground: { by: Thing[]; x: number; z: number; now: number }[] = [];
+  private clouds: { it: Thing; a: number; y: number; far: number }[] = []; private flock: { body: Thing; l: Thing; r: Thing }[] = []; private briars: { it: Thing; id: string; x: number; z: number; y: number; sink: number }[] = [];
   private cells: { x: number; z: number; pieces: Piece[]; near: Thing | null; far: Thing | null; hasNear: boolean; hasFar: boolean; shown: boolean }[] = [];
+  /** Four cells drawn as one, where all four are far away. */
+  private blocks: { x: number; z: number; cells: Scene["cells"]; it: Thing | null; has: boolean }[] = [];
   private turf = new Map<number, { it: Thing | null; x: number; z: number }>();
   private packs: Record<string, Figure[]> = { thornling: [], stump: [] };
   private bursts: Burst[] = []; private rings: Burst[] = [];
@@ -66,17 +72,18 @@ export class Scene {
 
   constructor(ctx: Ctx, world: World) {
     this.world = world;
-    const L = light(world.clock), g = (this.stage = stage3d(ctx, { ...L, light: { dir: [0.55, -0.62, 0.56], sun: 0.5, ambient: 0.74 } }));
+    const L = light(world.clock), g = (this.stage = stage3d(ctx, { ...L, light: { dir: [0.62, -0.46, 0.6], sun: 0.56, ambient: 0.7 } }));
     for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) {
       const x = -150 + i * 100, z = -150 + j * 100, put = (l: string): Thing => { const n = `land-${i}${j}${l}`; g.model("ground-" + n, [{ kind: "glb", name: n, bright: true }], { image: "grain", tile: 7 }); return g.add("ground-" + n, { x, z }); };
-      this.ground.push({ a: put("a"), b: put("b"), x, z, near: false });
+      this.ground.push({ by: [put("a"), put("m"), put("b")], x, z, now: 2 });
     }
-    g.model("sea", [{ kind: "box", size: [960, 0.04, 960], color: "#5fb0c0a8", bright: true }], { paint: "clear", image: "waves", tile: 16, cut: 40 });
+    g.model("sea", [{ kind: "box", size: [1800, 0.04, 1800], color: "#5fb0c0a8", bright: true }], { paint: "clear", image: "waves", tile: 16, cut: 75 });
     this.water = g.add("sea", { y: -0.02 });
     // Which cell every piece belongs to.
     for (let j = 0; j < CELLS; j++) for (let i = 0; i < CELLS; i++) this.cells.push({ x: -EDGE + (i + 0.5) * CELL, z: -EDGE + (j + 0.5) * CELL, pieces: [], near: null, far: null, hasNear: false, hasFar: false, shown: false });
     const at = (v: number): number => Math.max(0, Math.min(CELLS - 1, Math.floor((v + EDGE) / CELL)));
     for (const p of [...world.trees, ...world.houses]) this.cells[at(p.z) * CELLS + at(p.x)].pieces.push(p);
+    for (let j = 0; j < CELLS; j += 2) for (let i = 0; i < CELLS; i += 2) this.blocks.push({ x: -EDGE + (i + 1) * CELL, z: -EDGE + (j + 1) * CELL, cells: [0, 1, CELLS, CELLS + 1].map((k) => this.cells[j * CELLS + i + k]), it: null, has: false });
     const mill = world.houses.find((p) => p.model === "mill")!;
     this.sails = g.add("sails", { x: mill.x + Math.sin(mill.ry / DEG) * 3.45 * mill.size, y: mill.y + 8.6 * mill.size, z: mill.z + Math.cos(mill.ry / DEG) * 3.45 * mill.size, ry: mill.ry });
 
@@ -106,6 +113,8 @@ export class Scene {
       if (s.kind === "letterbox") o.it = g.add("letterbox", { x: s.x, y, z: s.z, ry });
       if (s.kind === "chest") { o.model = world.did(s.id) ? "chest-open" : "chest"; o.it = g.add(this.wrap(o.model), { x: s.x, y, z: s.z, ry }); }
       if (s.kind === "person") { o.it = g.add(s.id, { x: s.x, y, z: s.z, ry }); o.extra = g.add("shade", { x: s.x, y: y + 0.04, z: s.z, rx: 90, scale: 1.2 }); }
+      if (s.kind === "dummy") o.it = g.add("dummy", { x: s.x, y, z: s.z, ry });
+      if (s.kind === "heart" && !world.did(s.id)) { const [bx, by, bz, bry, size] = briarOf(s, world.ground), it = g.add("briar", { x: bx, y: by, z: bz, ry: bry }); it.scale(size); this.briars.push({ it, id: s.id, x: bx, z: bz, y: by, sink: 0 }); }
       if (s.kind === "bell") { o.it = g.add("bell", { x: s.x, y, z: s.z, ry }); o.extra = g.add("bell-cup", { x: s.x, y: y + 1.84, z: s.z, ry }); }
       if (s.kind === "heart") { o.model = world.did(s.id) ? "bloom" : "heart"; o.it = g.add(this.wrap(o.model), { x: s.x, y, z: s.z }); }
       if (s.kind === "door" || s.kind === "gate") { o.it = g.add(s.kind === "door" ? "door-hall" : "gate", { x: s.x, y, z: s.z, ry }); if (world.did(s.id)) o.it.visible = false; }
@@ -113,6 +122,10 @@ export class Scene {
       this.spots.set(s.id, o);
     }
     for (const s of world.strays) { const body = g.add("bird", { x: s.x, y: s.y, z: s.z, scale: 1.5 }), l = g.add("wing", { parent: body, x: 0.03, y: 0.04 }), r = g.add("wing", { parent: body, x: -0.03, y: 0.04 }); r.ry = 180; this.strays.push({ body, l, r }); }
+    // Clouds sail slowly round the horizon, and letters that nobody ever caught turn high above the valley.
+    ["cloud-a", "cloud-b", "cloud-c"].forEach((image, i) => g.card(image, { image, height: [120, 74, 60][i], origin: "middle", paint: "clear" }));
+    ([[0.62, 0, 96, 1], [1.02, 1, 74, 1.1], [1.5, 2, 118, 1], [1.95, 0, 88, 0.8], [2.6, 1, 92, 1.2], [3.3, 0, 104, 1.05], [4.0, 2, 82, 1.2], [4.6, 1, 84, 1], [5.3, 0, 100, 0.9], [0.18, 1, 108, 0.9], [5.9, 2, 130, 1]] as const).forEach(([a, k, y, size]) => { const it = g.add(["cloud-a", "cloud-b", "cloud-c"][k], { face: "upright", scale: size }); this.clouds.push({ it, a, y, far: 455 }); });
+    for (let i = 0; i < 3; i++) { const body = g.add("bird", { scale: 3.4 }), l = g.add("wing", { parent: body, x: 0.03, y: 0.04 }), r = g.add("wing", { parent: body, x: -0.03, y: 0.04 }); r.ry = 180; this.flock.push({ body, l, r }); }
     // Lamps behind the windows at night, and the lamp of the lighthouse once it burns again.
     // The houses stand mirrored as against their files.
     const pane = (left: number, y: number, z: number, w: number, h: number, to = 0): Part[] => { const x = -left, turn = -to, a = turn / DEG, c = (q: number, up: number, color: string): Part => ({ kind: "plate", points: [[-w * q, -h * q], [w * q, -h * q], [w * q, h * q], [-w * q, h * q]], depth: 0.01, color, bright: true, at: [x + Math.sin(a) * up, y, z + Math.cos(a) * up], turn: [0, turn, 0] }); return [c(0.46, 0.1, "#ffd27ae0"), c(0.62, 0.14, "#ffb24a50"), c(0.95, 0.18, "#ff9a3a22")]; };
@@ -130,12 +143,16 @@ export class Scene {
   private wrap(name: string): string { this.stage.model("+" + name, [{ kind: "glb", name, bright: true }]); return "+" + name; }
 
   // ───────── the land ─────────
-  private build(c: Scene["cells"][number], near: boolean): void {
-    const g = this.stage, parts: Part[] = [], name = `cell-${c.x},${c.z}${near ? "a" : "b"}`;
-    for (const p of c.pieces) {
+  private look(pieces: Piece[], x: number, z: number, near: boolean): Part[] {
+    const parts: Part[] = [];
+    for (const p of pieces) {
       const m = near ? p.model : FAR_SHAPE[p.model] ?? (FAR_TOO.test(p.model) ? p.model : "");
-      if (m) parts.push({ kind: "glb", name: m, at: [p.x - c.x, p.y, p.z - c.z], turn: [0, p.ry, 0], scale: p.size });
+      if (m) parts.push({ kind: "glb", name: m, at: [p.x - x, p.y, p.z - z], turn: [0, p.ry, 0], scale: p.size });
     }
+    return parts;
+  }
+  private build(c: Scene["cells"][number], near: boolean): void {
+    const g = this.stage, parts = this.look(c.pieces, c.x, c.z, near), name = `cell-${c.x},${c.z}${near ? "a" : "b"}`;
     const it = parts.length ? (g.model(name, parts), g.add(name, { x: c.x, z: c.z, visible: false })) : null;
     if (near) { c.near = it; c.hasNear = true; } else { c.far = it; c.hasFar = true; }
   }
@@ -148,6 +165,8 @@ export class Scene {
       if (!c.hasFar && q + 40 < d) { best = c; d = q + 40; near = false; }
     }
     if (best) { this.build(best, near); return true; }
+    const b = this.blocks.find((q) => !q.has);
+    if (b) { const parts = this.look(b.cells.flatMap((c) => c.pieces), b.x, b.z, false), name = `block-${b.x},${b.z}`; b.has = true; if (parts.length) { this.stage.model(name, parts); b.it = this.stage.add(name, { x: b.x, z: b.z, visible: false }); } return true; }
     return this.sow(x, z);
   }
   /** Grass and flowers stand only round the courier. */
@@ -156,11 +175,16 @@ export class Scene {
     for (let ring = 0; ring <= 2; ring++) for (let j = cj - ring; j <= cj + ring; j++) for (let i = ci - ring; i <= ci + ring; i++) {
       const key = j * 100 + i; if (i < 0 || j < 0 || i >= (2 * EDGE) / TURF || j >= (2 * EDGE) / TURF || this.turf.has(key)) continue;
       const x0 = -EDGE + (i + 0.5) * TURF, z0 = -EDGE + (j + 0.5) * TURF, parts: Part[] = [];
-      for (let k = 0; k < 44; k++) {
-        const px = x0 + (hash(i, j, 300 + k) - 0.5) * TURF, pz = z0 + (hash(i, j, 400 + k) - 0.5) * TURF, kind = kindAt(land, px, pz), r = hash(i, j, 500 + k);
-        if (kind !== "grass" && kind !== "dry" && !(kind === "wood" && r < 0.35)) continue;
-        const patch = hash(Math.floor(px / 9), Math.floor(pz / 9), 77), m = r > 0.84 && kind !== "wood" ? "flower-" + "abc"[Math.floor(patch * 3)] : "tuft";
-        parts.push({ kind: "glb", name: m, at: [px - x0, land.at(px, pz), pz - z0], turn: [0, r * 720, 0], scale: 0.85 + hash(i, j, 600 + k) * 0.6, bright: true, ...(m === "tuft" && kind === "dry" ? { color: "#ffe9b0" } : {}) });
+      // Groups with quiet between them: long grass in broad patches, flowers of one kind together, hardly a blade elsewhere.
+      for (let k = 0; k < 104; k++) {
+        const px = x0 + (hash(i, j, 300 + k) - 0.5) * TURF, pz = z0 + (hash(i, j, 400 + k) - 0.5) * TURF, r = hash(i, j, 500 + k), long = lush(px, pz), bloom = blooms(px, pz);
+        // What the ground is made of takes longest to find out, so it is asked last.
+        if (r < 0.86 && bloom <= r * 1.15 && long * 0.62 <= r) continue;
+        const kind = kindAt(land, px, pz), wood = kind === "wood"; if (kind !== "grass" && kind !== "dry" && !wood) continue;
+        const m = bloom > r * 1.15 && !wood ? "flower-" + "abc"[Math.floor(hash(Math.floor(px / 31), Math.floor(pz / 31), 77) * 3)] : !wood && long * 0.62 > r ? "mead" : r > (wood ? 0.9 : 0.965) || (long > 0.05 && r > 0.86) ? "tuft" : "";
+        if (!m) continue;
+        const size = (m === "mead" ? 1.05 : m === "tuft" ? 0.9 : 1.15) + hash(i, j, 600 + k) * 0.55;
+        parts.push({ kind: "glb", name: m, at: [px - x0, land.at(px, pz), pz - z0], turn: [0, r * 7200, 0], scale: size, bright: true, ...(m !== "tuft" && m !== "mead" ? {} : kind === "dry" ? { color: "#ffe9b0" } : wood ? { color: "#b9d8b0" } : {}) });
       }
       const name = `turf-${i},${j}`, it = parts.length ? (g.model(name, parts), g.add(name, { x: x0, z: z0 })) : null;
       this.turf.set(key, { it, x: x0, z: z0 }); return true;
@@ -181,15 +205,19 @@ export class Scene {
   }
   private turn = 0;
   private streams(): void {
-    // Every third frame is enough: the cone is a little wider than the view.
-    if (this.turn++ % 3) return;
-    const h = this.world.hero;
-    for (const b of this.ground) { const d = Math.max(Math.abs(b.x - h.x), Math.abs(b.z - h.z)) - 50, near = d < (b.near ? 55 : 46), on = this.seen(b.x, b.z, 74); b.near = near; b.a.visible = near && on; b.b.visible = !near && on; }
-    for (const c of this.cells) {
-      const d = Math.hypot(c.x - h.x, c.z - h.z), near = c.hasNear && d < NEAR + (c.shown ? 8 : 0);
-      const on = this.seen(c.x, c.z, 42); c.shown = near; if (c.near) c.near.visible = near && on; if (c.far) c.far.visible = !near && on;
-    }
-    for (const t of this.turf.values()) if (t.it) t.it.visible = Math.hypot(t.x - h.x, t.z - h.z) < 38 && this.seen(t.x, t.z, 12);
+    // The cone is a little wider than the view, so each kind of scenery needs its turn only now and then.
+    const h = this.world.hero, turn = this.turn++ % 3;
+    if (turn === 0) {
+      // The ground lies in three nets: fine below the feet, half as fine across the valley, coarse beyond.
+      for (const b of this.ground) { const d = Math.max(Math.abs(b.x - h.x), Math.abs(b.z - h.z)) - 50, on = this.seen(b.x, b.z, 74); b.now = d < (b.now === 0 ? 28 : 20) ? 0 : d < (b.now <= 1 ? 135 : 125) ? 1 : 2; b.by.forEach((it, i) => show(it, on && i === b.now)); }
+    } else if (turn === 1) {
+      // Four far cells that are all far away are drawn as one block.
+      for (const b of this.blocks) {
+        for (const c of b.cells) c.shown = c.hasNear && Math.hypot(c.x - h.x, c.z - h.z) < NEAR + (c.shown ? 8 : 0);
+        const whole = b.has && b.cells.every((c) => !c.shown); show(b.it, whole && this.seen(b.x, b.z, 80));
+        for (const c of b.cells) { const on = !whole && this.seen(c.x, c.z, 42); show(c.near, on && c.shown); show(c.far, on && !c.shown); }
+      }
+    } else for (const t of this.turf.values()) show(t.it, Math.hypot(t.x - h.x, t.z - h.z) < 35 && this.seen(t.x, t.z, 12));
   }
 
   // ───────── small lights ─────────
@@ -292,9 +320,16 @@ export class Scene {
         if (o.model === "heart" && w.did(s.id)) { o.model = "bloom"; it.model(this.wrap(o.model)); o.swing = 0.01; }
         o.swing = soft(o.swing, 0, 6, dt); const k = o.model === "bloom" ? 1 - o.swing : 1 + 0.02 * Math.sin(t * 2.2) - o.swing * 0.12; it.scale(k * (1 + o.swing * 0.2), k, k * (1 + o.swing * 0.2));
       } else if (s.kind === "bell") { it.visible = o.extra!.visible = on; o.swing = Math.max(0, o.swing - dt * 0.28); const ringing = (w.bells[s.id] ?? 0) > 0; o.extra!.rx = Math.sin(t * 5.2) * 26 * Math.max(o.swing, ringing ? 0.22 : 0); }
+      else if (s.kind === "dummy") { it.visible = on; o.swing = Math.max(0, o.swing - dt * 0.9); const k = o.swing * o.swing * Math.sin((1 - o.swing) * 11) * 17, a = Math.atan2(s.x - h.x, s.z - h.z) - (s.ry ?? 0) / DEG; it.rx = Math.cos(a) * k; it.rz = -Math.sin(a) * k; }
       else if (s.kind === "horn") { it.visible = !w.deeds.horn && on; it.ry = (t * 40) % 360; }
       else if (s.kind === "door" || s.kind === "gate") { if (!w.did(s.id)) it.visible = on; else if (it.visible) { it.y -= dt * (s.kind === "door" ? 2.2 : 6); if (it.y < w.yOf(s) - (s.kind === "door" ? 5.4 : 17)) it.visible = false; } }
     }
+    for (const c of this.clouds) { const a = c.a + t * 0.0022; c.it.x = this.cone.x + Math.sin(a) * c.far; c.it.z = this.cone.z + Math.cos(a) * c.far; c.it.y = c.y; }
+    this.flock.forEach((o, i) => {
+      const a = t * 0.13 - i * 0.16 - (i % 2) * 0.05, R = 46 + (i % 3) * 5, x = -84 + Math.sin(a) * R, z = -84 + Math.cos(a) * R, on = Math.hypot(x - h.x, z - h.z) < 190 && this.seen(x, z, 4); o.body.visible = on; if (!on) return;
+      const beat = Math.sin(t * 3.4 + i * 1.3) * 26 * Math.max(0, Math.sin(t * 0.5 + i)) + 14; o.body.x = x; o.body.z = z; o.body.y = 35 + i * 1.6 + Math.sin(t * 0.4 + i) * 2; o.body.ry = a * DEG + 90; o.body.rz = -14; o.l.rz = beat; o.r.rz = -beat;
+    });
+    for (const b of this.briars) { const d = Math.hypot(b.x - h.x, b.z - h.z); if (w.did(b.id)) { b.sink += dt * 3.2; b.it.y = b.y - b.sink; } b.it.visible = b.sink < 18 && d < 430 && this.seen(b.x, b.z, 9); }
     this.sails.rz = w.did("heart-hill") ? (t * 24) % 360 : 0;
     w.strays.forEach((s, i) => { const o = this.strays[i], d = Math.hypot(s.x - h.x, s.z - h.z); o.body.visible = !s.gone && d < 90 && this.seen(s.x, s.z, 2); if (!o.body.visible) return; const fly = s.t < 1, f = fly ? Math.sin(t * 22) * 48 : 20 + Math.sin(t * 2.4 + i) * 14; o.body.x = s.x; o.body.y = s.y + (fly ? 0 : Math.sin(t * 1.9 + i) * 0.08); o.body.z = s.z; o.body.ry = fly ? Math.atan2(s.tx - s.fx, s.tz - s.fz) * DEG : (t * 12 + i * 40) % 360; o.l.rz = f; o.r.rz = -f; });
     w.place.vents.forEach((v, i) => { const on = Math.hypot(v.x - h.x, v.z - h.z) < 95 && this.seen(v.x, v.z, 4); for (let k = 0; k < 3; k++) { const o = this.winds[i * 3 + k]; o.visible = on; if (!on) continue; const p = (t * 0.22 + k / 3) % 1; o.y = v.y + 0.3 + p * 17; o.scale(1.2 + p * 2.2); } });

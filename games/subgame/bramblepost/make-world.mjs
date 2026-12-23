@@ -8,15 +8,15 @@ import { join } from 'node:path';
 const here = import.meta.dirname, out = join(here, 'assets');
 mkdirSync(out, { recursive: true });
 registerHooks({ resolve: (s, c, next) => next(/^\.\/[a-z-]+$/.test(s) ? s + '.ts' : s, c) });
-const { Ground, EDGE, CELL, kindAt, noise, woods, soft } = await import('./land.ts');
+const { Ground, EDGE, CELL, blooms, kindAt, lush, noise, woods, soft } = await import('./land.ts');
 const { nature, built, SHAPES } = await import('./things.ts');
 
 const g = new Ground(), N = g.n, trees = nature(g), houses = built(g);
 const rgb = (t) => [1, 3, 5].map((i) => parseInt(t.slice(i, i + 2), 16) / 255), mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
-const C = Object.fromEntries(Object.entries({ grass: '#8dbb52', grass2: '#a6c95c', dry: '#c6cb68', dry2: '#b4c05c', wood: '#6b8a45', wood2: '#7d8c48', path: '#cfae7c', rock: '#9a9088', rock2: '#7f7a80', sand: '#e2cf9c', wet: '#a99a72', deep: '#3f7f86', field: '#a98352', thorn: '#5b4350', stone: '#b9ae98' }).map(([k, v]) => [k, rgb(v)]));
+const C = Object.fromEntries(Object.entries({ grass: '#7fb34a', grass2: '#a9cf58', deep2: '#569a50', gold: '#e2d267', heather: '#a48fb0', long: '#8aa845', dry: '#bfd05c', dry2: '#a6c655', wood: '#6c9c4e', wood2: '#8fa852', path: '#cfae7c', rock: '#9a9088', rock2: '#7f7a80', sand: '#e2cf9c', wet: '#a99a72', deep: '#3f7f86', field: '#a98352', thorn: '#5b4350', stone: '#b9ae98' }).map(([k, v]) => [k, rgb(v)]));
 
 // Light: the sun stands in the south-west, not too high; hills throw soft shadows.
-const SUN = [-0.55, 0.62, -0.56], len = Math.hypot(...SUN), L = SUN.map((v) => v / len);
+const SUN = [-0.62, 0.42, -0.6], len = Math.hypot(...SUN), L = SUN.map((v) => v / len);
 function shadow(x, y, z) {
   let k = 1;
   for (let d = 3; d < 95; d *= 1.17) { const over = g.at(x + L[0] * d, z + L[2] * d) - (y + L[1] * d); k = Math.min(k, 1 - soft(-0.02 * d, 0.05 * d, over)); if (k < 0.02) break; }
@@ -27,11 +27,15 @@ const dark = new Float32Array(N * N);
 for (const p of [...trees, ...houses]) {
   const s = SHAPES[p.model]; if (!s) continue;
   const tree = /oak|pine|birch|old/.test(p.model), r = (tree ? { oak: 3.1, pine: 2.2, birch: 2.2, old: 9 }[p.model] : Math.max(...s.map((q) => Math.hypot(q[1], q[2]) + Math.max(q[3], q[4]))) + 0.6) * p.size;
-  const ox = tree ? -L[0] * 1.8 : 0, oz = tree ? -L[2] * 1.8 : 0;
-  for (let j = Math.floor((p.z + oz - r - 2 + EDGE) / CELL); j <= (p.z + oz + r + 2 + EDGE) / CELL; j++) for (let i = Math.floor((p.x + ox - r - 2 + EDGE) / CELL); i <= (p.x + ox + r + 2 + EDGE) / CELL; i++) {
+  // A low sun: everything throws a long shade over the ground to the north-east.
+  const flat = Math.hypot(L[0], L[2]), ux = -L[0] / flat, uz = -L[2] / flat, tall = (tree ? { oak: 6, pine: 7, birch: 6, old: 11 }[p.model] : Math.max(...s.map((q) => q[7] ?? q[6]))) * p.size;
+  const far = Math.min(24, (tall * flat) / L[1]), wide = r * (tree ? 0.72 : 0.8), reach = far + r + 2;
+  if (p.model === 'bridge' || p.model === 'pier' || p.model === 'briar') continue;
+  for (let j = Math.floor((p.z - reach + EDGE) / CELL); j <= (p.z + reach + EDGE) / CELL; j++) for (let i = Math.floor((p.x - reach + EDGE) / CELL); i <= (p.x + reach + EDGE) / CELL; i++) {
     if (i < 0 || j < 0 || i >= N || j >= N) continue;
-    const d = Math.hypot(i * CELL - EDGE - p.x - ox, j * CELL - EDGE - p.z - oz), k = j * N + i;
-    dark[k] = 1 - (1 - dark[k]) * (1 - (tree ? 0.42 : 0.3) * soft(r + 1.2, r * 0.45, d));
+    const dx = i * CELL - EDGE - p.x, dz = j * CELL - EDGE - p.z, along = dx * ux + dz * uz, side = Math.abs(dx * uz - dz * ux), k = j * N + i;
+    const by = (tree ? 0.36 : 0.32) * soft(wide + 1.3, wide * 0.55, side) * soft(-r - 0.8, r * 0.2, along) * soft(far + 1, far * 0.62, along);
+    dark[k] = Math.max(dark[k], 1 - (1 - dark[k]) * (1 - by * (dark[k] > 0.3 ? 0.45 : 1)));
   }
 }
 const colors = new Float32Array(N * N * 3), kinds = [];
@@ -40,15 +44,23 @@ for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
   kinds.push(kind);
   let c = kind === 'grass' ? mix(C.grass, C.grass2, a) : kind === 'dry' ? mix(C.dry, C.dry2, a) : kind === 'wood' ? mix(C.wood, C.wood2, a) : kind === 'rock' ? mix(C.rock, C.rock2, b) : C[kind];
   // Soft borders between meadow and dry grass, and between meadow and wood.
+  if (kind === 'grass' || kind === 'dry') {
+    // Broad patches as a painter lays them: deep green in the hollows, gold on the backs of the hills, heather, long grass, flowers.
+    const big = noise(x, z, 58, 70), mid = noise(x, z, 23, 71), low = (g.at(x + 14, z) + g.at(x - 14, z) + g.at(x, z + 14) + g.at(x, z - 14)) / 4 - y;
+    c = mix(c, C.deep2, soft(0.5, 0.68, big) * 0.85); c = mix(c, C.gold, soft(0.42, 0.26, big) * soft(0.35, 0.6, mid) * 0.9);
+    c = mix(c, C.deep2, soft(0.6, 2.4, low) * 0.7); c = mix(c, C.gold, soft(0.7, 2.6, -low) * 0.45);
+    c = mix(c, C.heather, soft(0.66, 0.76, noise(x, z, 31, 72)) * soft(12, 17, y) * 0.75);
+    c = mix(c, C.long, lush(x, z) * 0.6); c = mix(c, [0.97, 0.9, 0.66], blooms(x, z) * 0.16);
+  }
   if (kind === 'grass') { c = mix(c, C.dry, soft(0.46, 0.6, noise(x, z, 40, 23)) * 0.8); c = mix(c, C.wood, soft(0.05, 0.5, woods(x, z)) * 0.9); }
   if (y < 0.5) c = mix(c, C.wet, soft(0.5, -0.4, y));
   if (y < -0.3) c = mix(c, C.deep, soft(-0.3, -3, y));
   const s = g.slope(x, z, 1.4), l = Math.hypot(s.x, 1, s.z), n = [-s.x / l, 1 / l, -s.z / l], lit = Math.max(0, n[0] * L[0] + n[1] * L[1] + n[2] * L[2]);
   const sun = lit * shadow(x, y + 0.4, z), hollow = soft(2.5, -1.5, y - (g.at(x + 7, z) + g.at(x - 7, z) + g.at(x, z + 7) + g.at(x, z - 7)) / 4) * 0.16;
-  const k = (0.6 + 0.56 * sun) * (1 - dark[j * N + i]) * (1 - hollow) * (0.94 + 0.12 * b);
+  const k = (kind === 'wood' ? 0.8 + 0.42 * sun : 0.66 + 0.58 * sun) * (1 - Math.min(0.42, dark[j * N + i])) * (1 - hollow) * (0.94 + 0.12 * b);
   // Shade is a little bluer than sunlight.
-  const cold = 1 - Math.min(1, sun * 1.6);
-  colors.set([c[0] * k * (1 - 0.07 * cold), c[1] * k * (1 - 0.02 * cold), c[2] * k * (1 + 0.12 * cold)].map((v) => Math.min(1, v)), (j * N + i) * 3);
+  const cold = Math.min(1, 1 - Math.min(1, sun * 1.7) + dark[j * N + i]);
+  colors.set([c[0] * k * (1.05 - 0.17 * cold), c[1] * k * (1 - 0.05 * cold), c[2] * k * (0.97 + 0.3 * cold)].map((v) => Math.min(1, v)), (j * N + i) * 3);
 }
 
 /** Writes one mesh as a .glb of the smallest kind the engine reads. */
@@ -69,7 +81,7 @@ function glb(name, pos, col, idx) {
   writeFileSync(join(out, name + '.glb'), Buffer.concat([head, j, mid, ...body]));
 }
 const BLOCK = 100, per = (2 * EDGE) / BLOCK, cells = BLOCK / CELL;
-for (let bj = 0; bj < per; bj++) for (let bi = 0; bi < per; bi++) for (const [level, step] of [['a', 1], ['b', 5]]) {
+for (let bj = 0; bj < per; bj++) for (let bi = 0; bi < per; bi++) for (const [level, step] of [['a', 1], ['m', 2], ['b', 5]]) {
   const pos = [], col = [], idx = [], n = cells / step, x0 = -EDGE + (bi + 0.5) * BLOCK, z0 = -EDGE + (bj + 0.5) * BLOCK;
   // The stage turns a file half round and mirrors it, which comes to x with its sign changed.
   const add = (i, j, down) => { const I = bi * cells + i * step, J = bj * cells + j * step, k = (J * N + I) * 3; pos.push(-(I * CELL - EDGE - x0), g.corner(I, J) - down, J * CELL - EDGE - z0); col.push(colors[k], colors[k + 1], colors[k + 2], 1); return pos.length / 3 - 1; };
@@ -100,7 +112,7 @@ for (let v = 0; v < M; v++) for (let u = 0; u < M; u++) {
 const spot = (u, v, r, c, a = 1) => { for (let j = Math.max(0, Math.floor(v - r)); j <= Math.min(M - 1, v + r); j++) for (let i = Math.max(0, Math.floor(u - r)); i <= Math.min(M - 1, u + r); i++) { const d = Math.hypot(i + 0.5 - u, j + 0.5 - v); if (d > r) continue; const o = j * (M * 4 + 1) + 1 + i * 4, k = a * soft(r, r - 1.2, d); for (let q = 0; q < 3; q++) px[o + q] = Math.round(px[o + q] * (1 - k) + c[q] * 255 * k); } };
 const uv = (p) => [((p.x + EDGE) / (2 * EDGE)) * M, ((EDGE - p.z) / (2 * EDGE)) * M];
 for (const p of trees) if (/oak|pine|birch/.test(p.model)) { const [u, v] = uv(p); spot(u, v, 3.4, rgb('#5f7a4a'), 0.75); spot(u - 0.8, v - 1, 1.8, rgb('#8aa564'), 0.8); }
-for (const p of houses) if (/house|station|mill|tower|light|hut|hall$|wall/.test(p.model)) { const [u, v] = uv(p), wall = /wall/.test(p.model); spot(u, v, wall ? 3 : 6, INK); spot(u, v, wall ? 1.6 : 4.4, rgb(/wall|hall|tower/.test(p.model) ? '#d8c9ac' : '#d2694a')); }
+for (const p of houses) if (/house|station|mill|tower|light|hut|hall$|wall/.test(p.model)) { const [u, v] = uv(p), wall = /wall/.test(p.model); spot(u, v, wall ? 3 : 6, INK); spot(u, v, wall ? 1.6 : 4.4, rgb(p.model === 'briar' ? '#7d4660' : /wall|hall|tower/.test(p.model) ? '#d8c9ac' : '#d2694a')); }
 png('map', M, px);
 
 // The grain of the ground: short soft strokes, nearly white, the same at both ends so that it can be repeated.
