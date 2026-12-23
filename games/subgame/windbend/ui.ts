@@ -4,7 +4,7 @@ import type { Actor, Ctx, TextDef } from '../../../engine/api/core';
 import { skin } from '../../../engine/api/skin';
 import { COLORS, METAL } from './look';
 import { hear } from './sounds';
-import type { Words } from './words';
+import { TEXT, type Words } from './words';
 
 export type Lang = keyof Words;
 export const langOf = (ctx: Ctx): Lang => (ctx.platform.lang.startsWith('ja') ? 'ja' : ctx.platform.lang.startsWith('zh') ? 'zh' : 'en');
@@ -81,3 +81,6 @@ export class Page {
   }
   clear(): void { this.actors.forEach((a) => a.kill()); this.buttons.forEach((b) => b.remove()); this.actors = []; this.buttons = []; this.items.length = 0; this.focus.end(); }
 }
+
+/** The name of a friend. Who gave none is called "Player 3" by the server: said in the language of whoever reads it. */
+export function called(name: string | undefined, lang: Lang): string { const n = /^Player (\d)$/.exec(name ?? ''); return n ? `${TEXT.player[lang]} ${n[1]}` : name ?? ''; }

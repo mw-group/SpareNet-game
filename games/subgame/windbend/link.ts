@@ -38,6 +38,8 @@ export class Link {
   }
   /** Does this machine move rider i? Its own; the host also moves the computer's and those whose player has left. */
   own(i: number): boolean { const { seat } = this.start.riders[i]; return i === this.mine || (this.room.me.host && (seat < 0 || this.away.has(seat))); }
+  /** Has the player of this seat left the race? */
+  left(seat: number): boolean { return this.away.has(seat); }
   /** Race time on the clock that all share. */
   get time(): number { return (this.room.now() - this.round.at) / 1000; }
 

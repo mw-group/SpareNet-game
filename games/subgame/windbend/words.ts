@@ -37,12 +37,15 @@ export const TEXT = all({
   off_road: ['Back to the road!', '道にもどろう！', '回到路上！'],
   create: ['Open a room', '部屋をつくる', '开一个房间'], join: ['Enter a code', 'コードで入る', '输入房间号'],
   room: ['Room', '部屋', '房间号'], share: ['Tell your friends this code. Up to four can ride.', 'このコードを友だちに。4人まで走れます。', '把房间号告诉朋友，最多四人一起骑。'],
-  ready: ['Ready', '準備OK', '准备好了'], notReady: ['Not yet', 'まだ', '还没好'], waiting: ['Waiting for friends …', '友だちを待っています…', '等朋友加入……'],
+  ready: ['Ready', '準備OK', '准备好了'], notReady: ['Not yet', 'まだ', '还没好'], unready: ['Cancel', '取り消す', '取消准备'], notAll: ['Friends get ready …', '友だちの準備中…', '等朋友准备……'], player: ['Player', 'プレイヤー', '玩家'], menu: ['Menu', 'メニュー', '菜单'], goesOn: ['The race goes on meanwhile.', 'レースは続いています。', '比赛还在继续。'], left: ['left', '退出', '已离开'],
+  waiting: ['Waiting for friends …', '友だちを待っています…', '等朋友加入……'],
   hostPicks: ['The host picks the road.', '道は部屋主がえらびます。', '由房主选路。'], you: ['You', 'あなた', '你'],
   noRoom: ['No room with this code.', 'この部屋は見つかりません。', '没有这个房间。'], full: ['The room is full.', '満員です。', '房间已经满了。'], playing: ['They are racing right now. Try again in a moment.', 'いまレース中です。少しあとでどうぞ。', '他们正在比赛，过一会儿再试。'], offline: ['No connection.', 'つながりません。', '连不上网络。'],
   down: ['Your line is down …', '通信が切れました…', '你的网络断了……'], gone: ['has left', 'が抜けました', '离开了'], connect: ['Connecting …', 'つないでいます…', '正在连接……'],
   fill: ['Computer riders fill the free places.', '空いた場所はコンピューターが走ります。', '空位由电脑骑手补上。'],
   keysOne: ['← → lean   Space slide   ↓ brake', '← → 傾ける　スペース スライド　↓ ブレーキ', '← → 压弯　空格 侧滑　↓ 刹车'],
+  keysPad: ['Stick lean   A slide   X brake', 'スティック 傾ける　A スライド　X ブレーキ', '摇杆 压弯　A 侧滑　X 刹车'],
+  keysTouch: ['Lean with the stick, slide and brake with the buttons', 'スティックで傾け、ボタンでスライドとブレーキ', '摇杆压弯，按钮侧滑和刹车'],
   keysLeft: ['A D lean   Space slide   S brake', 'A D 傾ける　スペース スライド　S ブレーキ', 'A D 压弯　空格 侧滑　S 刹车'],
   keysRight: ['← → lean   Enter slide   ↓ brake', '← → 傾ける　Enter スライド　↓ ブレーキ', '← → 压弯　回车 侧滑　↓ 刹车'],
 });
@@ -58,7 +61,13 @@ export const BIKES_NAMES = all({
   boar: ['Boar: heavy, unbeaten on the straight', 'イノシシ：重いが、直線では一番', '野猪：沉，直路最快'], marten: ['Marten: slides build up fastest', 'テン：スライドの力がすぐたまる', '貂：侧滑蓄力最快'],
 });
 
-/** The pages of "How to ride": a heading, and a sentence. {steer}, {slide} and {brake} become keys. */
+/** The sentence with the names of what the player has in the hands instead of the keys. */
+export function held(text: string, lang: keyof Words, device: 'keys' | 'touch' | 'pad'): string {
+  if (device === 'keys') return text;
+  const slide = device === 'pad' ? 'A' : { ja: '「スライド」', en: 'Slide', zh: '“侧滑”' }[lang], stick = { ja: 'スティック', en: 'The stick', zh: '摇杆' }[lang];
+  return text.replace('← → lean the bike', `${stick} leans the bike`).replace('← →', stick).replace('↑ or SPACE', slide).replace('↑ かスペース', slide).replace('↑ 或空格', slide).replace(/SPACE|スペース|空格/g, slide);
+}
+/** The pages of "How to ride": a heading, and a sentence. */
 export const HOW: [Words, Words][] = ([
   [['Lean', '傾ける', '压弯'], ['← → lean the bike. On the outside of the road before a bend, on the inside in its middle: that is the good line.', '← → で傾けます。曲がる前は外側、まんなかで内側。これがいい走りです。', '← → 压车转弯。进弯前靠外，弯中靠内，这就是好路线。']],
   [['Slide', 'スライド', '侧滑'], ['Hold SPACE while leaning and the rear wheel slides out. The light at the wheel turns orange: let go, and the bike shoots forward.', '傾けながらスペースを押すと後ろがすべります。車輪の光がオレンジになったら放すと、ぐんと加速。', '压弯时按住空格，后轮会侧滑。轮边的光变成橙色时松开，车会猛地往前冲。']],

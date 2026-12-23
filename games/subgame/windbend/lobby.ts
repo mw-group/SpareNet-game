@@ -9,11 +9,15 @@ import { cards, choiceOf, rider, Yard } from './menu';
 import type { Level } from './rival';
 import { hear } from './sounds';
 import { track, type TrackId } from './tracks';
-import { langOf, LIGHT, Page, rect } from './ui';
+import { called, langOf, LIGHT, Page, rect } from './ui';
 import { TEXT } from './words';
 
 const LETTERS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 let page: Page | null = null, yard: Yard | null = null, busy = false, typed = '', word = '', count = 0;
+/** The race ridden last in this room: who was given a rider there keeps it. */
+let last: Start | null = null;
+/** The room is drawn again a moment after news from the others, never while a finger is on a button: that press would be lost. */
+let again: (() => void) | null = null, calm = 0;
 /** What each seat has chosen, and the road and the strength the host has chosen. */
 let picks: Record<number, { rider: RiderId; aid: boolean }> = {}, road: { track: TrackId; level: Level } = { track: 'cape', level: 0 };
 
@@ -23,7 +27,7 @@ async function enter(ctx: Ctx, code: string | null): Promise<void> {
   busy = true; word = TEXT.connect[langOf(ctx)]; door(ctx);
   try {
     const n = net(ctx), room = code ? await n.join(code) : await n.create({ max: 4 });
-    busy = false; word = ''; picks = {}; count = 0;
+    busy = false; word = ''; picks = {}; last = null; count = 0;
     inside(ctx, room);
   } catch (e) { busy = false; word = TEXT[REASON[(e as NetError).reason] ?? 'offline'][langOf(ctx)]; door(ctx); }
 }
@@ -52,12 +56,14 @@ function door(ctx: Ctx, keep?: { at: number; used: boolean }): void {
 
 function inside(ctx: Ctx, room: Room): void {
   const l = langOf(ctx), c = choiceOf(ctx), aid = ctx.save.get<boolean>('wind.aid', true);
-  const mine = (): { rider: RiderId; aid: boolean } => picks[room.me.seat] ?? { rider: c.riders[0], aid };
+  const rode = last?.riders.find((q) => q.seat === room.me.seat);
+  const mine = (): { rider: RiderId; aid: boolean } => picks[room.me.seat] ?? { rider: rode?.rider ?? c.riders[0], aid: rode?.aid ?? aid };
   const taken = (): RiderId[] => room.peers.filter((q) => !q.me && picks[q.seat]).map((q) => picks[q.seat].rider);
   const tellAll = (): void => { room.send('pick', mine()); if (room.me.host) room.send('road', road); };
   if (room.me.host && !count) road = { track: c.track, level: c.level };
+  const redraw = (): void => draw(page?.focus.state);
   const draw = (keep?: { at: number; used: boolean }): void => {
-    page?.clear();
+    page?.clear(); again = null;
     const p = (page = new Page(ctx)), s = p.focus, host = room.me.host;
     p.add(rect(ctx, -262, 0, 440, 700, '#1d5563', 60)).alpha = 0.88;
     p.text(-460, 238, `${TEXT.room[l]}`, 18, { ...LIGHT, align: 'left' });
@@ -72,7 +78,7 @@ function inside(ctx: Ctx, room: Room): void {
       yard!.set(n, peer ? pick?.rider ?? 'nagi' : null);
       const at = { x: [56, 176, 296, 416][n], y: 168 };
       p.plate(at.x, at.y, 114, 46, 'glass');
-      p.text(at.x, at.y + 9, peer ? (peer.me ? TEXT.you[l] : peer.name || CAST[0].name[l]).slice(0, 10) : '–', 15, { ...LIGHT, width: 110, color: peer?.me ? COLORS.gold : COLORS.cream });
+      p.text(at.x, at.y + 9, peer ? (peer.me ? TEXT.you[l] : called(peer.name, l) || CAST[0].name[l]).slice(0, 10) : '–', 15, { ...LIGHT, width: 110, color: peer?.me ? COLORS.gold : COLORS.cream });
       if (peer) p.text(at.x, at.y - 11, peer.here ? TEXT[peer.ready ? 'ready' : 'notReady'][l] : '…', 12, { ...LIGHT, font: 'text', color: peer.ready ? '#a8ecb4' : '#ffd28a' });
     }
     rider(ctx, p, 236, -72, 330, mine().rider, (id) => { picks[room.me.seat] = { ...mine(), rider: id }; ctx.save.set('wind.choice', { ...choiceOf(ctx), riders: [id, choiceOf(ctx).riders[1]] }); room.send('pick', mine()); draw(s.state); }, taken());
@@ -80,23 +86,23 @@ function inside(ctx: Ctx, room: Room): void {
     p.keys(-250, -106, 88, [[true, TEXT.on[l]], [false, TEXT.off[l]]], mine().aid, (on) => { ctx.save.set('wind.aid', on); picks[room.me.seat] = { ...mine(), aid: on }; room.send('pick', mine()); draw(s.state); });
     const at = p.items.length, others = room.peers.filter((q) => !q.me), all = others.length > 0 && others.every((q) => q.ready && q.here);
     if (host) {
-      if (others.length) p.button(236, -212, 260, 60, all ? TEXT.start[l] : TEXT.waiting[l], () => { if (all) room.start(first(room)); }, all ? 'primary' : undefined);
+      if (others.length) p.button(236, -212, 260, 60, all ? TEXT.start[l] : TEXT.notAll[l], () => { if (all) room.start(first(room)); }, all ? 'primary' : undefined);
       else p.text(236, -212, TEXT.waiting[l], 18, { ...LIGHT, color: '#ffd28a' });
-    } else p.button(236, -212, 260, 60, TEXT[room.me.ready ? 'notReady' : 'ready'][l], () => { room.ready(!room.me.ready); }, room.me.ready ? undefined : 'primary');
+    } else p.button(236, -212, 260, 60, TEXT[room.me.ready ? 'unready' : 'ready'][l], () => { room.ready(!room.me.ready); }, room.me.ready ? undefined : 'primary');
     p.focus.start(keep?.at ?? Math.min(at, p.items.length - 1), keep?.used);
   };
   room.on('pick', (d, from) => { if (from.me) return;
     const got = d as { rider: RiderId; aid: boolean }; picks[from.seat] = got;
     // Nobody rides the same bike twice: the one who came later takes the next free rider.
     if (got.rider === mine().rider && from.seat < room.me.seat) { picks[room.me.seat] = { ...mine(), rider: CAST.map((q) => q.id).find((id) => !taken().includes(id))! }; room.send('pick', mine()); }
-    draw(page?.focus.state);
+    again = redraw;
   });
-  room.on('road', (d, from) => { if (from.me) return; road = d as typeof road; draw(page?.focus.state); });
-  room.onPeers(() => { if (room.peers.length !== count) { if (count && room.peers.length > count) hear(ctx, 'join', { volume: 0.5 }); count = room.peers.length; tellAll(); } draw(page?.focus.state); });
-  room.onHost(() => draw());
-  room.onLine((s) => { if (s === 'lost') { word = TEXT.offline[l]; door(ctx); } });
-  room.onStart((r) => { track((r.data as Start).track); ctx.goto('race'); });
-  if (room.round) { ctx.goto('race'); return; }
+  room.on('road', (d, from) => { if (from.me) return; road = d as typeof road; again = redraw; });
+  room.onPeers(() => { if (room.peers.length !== count) { if (count && room.peers.length > count) hear(ctx, 'join', { volume: 0.5 }); count = room.peers.length; tellAll(); } again = redraw; });
+  room.onHost(() => { again = redraw; });
+  room.onLine((s) => { if (s === 'lost') { again = null; word = TEXT.offline[l]; door(ctx); } });
+  room.onStart((r) => { last = r.data as Start; track(last.track); ctx.goto('race'); });
+  if (room.round) { last = room.round.data as Start; ctx.goto('race'); return; }
   room.ready(room.me.host);
   count = room.peers.length; tellAll(); draw();
 }
@@ -116,6 +122,11 @@ export const lobby: SceneDef = {
     const n = net(ctx);
     if (n.room) inside(ctx, n.room); else if (n.invited) void enter(ctx, n.invited); else { word = ''; typed = ''; door(ctx); }
   },
-  update(_ctx, dt) { page?.focus.update(); yard?.update(dt); },
-  leave() { page = null; yard = null; },
+  update(ctx, dt) {
+    page?.focus.update();
+    calm = ctx.input.pointer.down ? 0 : calm + 1;
+    if (again && calm > 2) again();
+    yard?.update(dt);
+  },
+  leave() { page = null; yard = null; again = null; },
 };

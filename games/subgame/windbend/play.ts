@@ -14,7 +14,7 @@ import { hear } from './sounds';
 import { Rival, type Level } from './rival';
 import { Race, TICK, type Hands, type News } from './rules';
 import { ORDER, track, type TrackId } from './tracks';
-import { clock, langOf, LIGHT, nth, Page, rect, write, type Lang } from './ui';
+import { called, clock, langOf, LIGHT, nth, Page, rect, write, type Lang } from './ui';
 import { View } from './view';
 import { TEXT, TRACKS } from './words';
 
@@ -36,10 +36,10 @@ let now: Game | null = null;
 /** For the automatic test rides: steers instead of the people. */
 export const helper: { ride: boolean } = { ride: false };
 
-/** The keys, told before the first few races; on a touch screen the buttons say it themselves. */
-function keys(ctx: Ctx, which: 'keysOne' | 'keysLeft' | 'keysRight'): string {
-  const n = ctx.save.get<number>('wind.races', 0), finger = ((globalThis as { navigator?: { maxTouchPoints?: number } }).navigator?.maxTouchPoints ?? 0) > 0;
-  return n < 4 && !finger ? TEXT[which][langOf(ctx)] : '';
+/** The keys, told before the first few races, in the words of what the player has in the hands. */
+function keys(ctx: Ctx, which: 'keysOne' | 'keysLeft' | 'keysRight'): (() => string) | null {
+  if (ctx.save.get<number>('wind.races', 0) >= 4) return null;
+  return () => TEXT[ctx.input.device === 'pad' ? 'keysPad' : ctx.input.device === 'touch' ? 'keysTouch' : which][langOf(ctx)];
 }
 
 function begin(ctx: Ctx, data: unknown): Game {
@@ -136,7 +136,7 @@ function sheet(ctx: Ctx, g: Game): void {
     if (k < 1 && has('cup')) p.picture(-240, y, 'cup', 30, 30, 12); else p.text(-240, y, String(k + 1), 19, { color: k < 3 ? COLORS.orange : COLORS.pale });
     p.add(ctx.world.spawn({ x: -208, y, layer: 162, shape: { kind: 'circle', radius: 8, color: c.color } }));
     p.text(-188, y, who(g, i), 17, { font: 'text', align: 'left' });
-    p.text(tour ? 100 : 252, y, clock(race.riders[i].time), 17, { font: 'text', align: 'right' });
+    p.text(tour ? 100 : 252, y, g.link?.left(g.link.start.riders[i].seat) ? '–' : clock(race.riders[i].time), 17, { font: 'text', align: 'right' });
     if (tour) p.text(252, y, `+${POINTS[k] ?? 0}   ${points[i]} ${TEXT.points[l]}`, 17, { font: 'text', align: 'right', color: COLORS.pale });
   });
   const y = -top + 46;
@@ -163,7 +163,7 @@ function standing(ctx: Ctx, g: Game, points: number[]): void {
 }
 function who(g: Game, i: number): string {
   const name = CAST.find((q) => q.id === g.setup.riders[i])!.name[g.lang], seat = g.link?.start.riders[i].seat ?? -1;
-  if (seat >= 0) return `${name} · ${g.link!.round.players.find((p) => p.seat === seat)?.name || '?'}`;
+  if (seat >= 0) return `${name} · ${called(g.link!.round.players.find((p) => p.seat === seat)?.name, g.lang) || '?'}${g.link!.left(seat) ? ` (${TEXT.left[g.lang]})` : ''}`;
   if (!g.setup.mine.includes(i)) return name;
   return g.setup.mine.length > 1 ? `${name} · ${TEXT[i === g.setup.mine[0] ? 'p1' : 'p2'][g.lang]}` : `${name} · ${TEXT.you[g.lang]}`;
 }
@@ -173,9 +173,9 @@ function pause(ctx: Ctx, g: Game): void {
   const l = g.lang, p = (g.page = new Page(ctx, 150)), close = (): void => { p.clear(); g.page = null; };
   p.add(rect(ctx, 0, 0, 1500, 900, '#0b2028', 146)).alpha = 0.45;
   p.plate(0, 0, 380, 330);
-  p.text(0, 122, TEXT.pause[l], 30);
+  p.text(0, 122, TEXT[g.link ? 'menu' : 'pause'][l], 30);
   p.button(0, 58, 270, 58, TEXT.resume[l], close, 'primary');
-  if (g.link) { p.button(0, -18, 230, 48, TEXT.leave[l], () => { g.link!.room.leave(); ctx.goto('title'); }); }
+  if (g.link) { p.text(0, -76, TEXT.goesOn[l], 16, { font: 'text', color: COLORS.pale }); p.button(0, -18, 230, 48, TEXT.leave[l], () => { g.link!.room.leave(); ctx.goto('title'); }); }
   else {
     p.button(-72, -12, 136, 46, TEXT.again[l], () => ctx.goto('race', g.setup), 'small'); p.button(72, -12, 136, 46, TEXT.leave[l], () => ctx.goto('setup', g.setup.mode), 'small');
     p.text(0, -62, TEXT.aid[l], 17, { color: COLORS.pale });
@@ -192,7 +192,7 @@ export const race: SceneDef = {
     if (g.setup.mode !== 'two') skin(ctx, METAL).button({ x: -442, y: 230, width: 46, height: 44, label: 'II', style: 'dot', layer: 75, onTap: () => pause(ctx, g) });
     const name = write(ctx, 0, 66, TRACKS[g.setup.track][g.lang], 30, { ...LIGHT, layer: 91 });
     ctx.time.after(2.6, () => { void name.tween({ alpha: 0 }, 0.4).then(() => { if (name.alive) name.kill(); }); });
-    if (g.link) g.link.onNews = (what, peer) => g.huds[0].say(what === 'gone' ? `${peer?.name || '?'} ${TEXT.gone[g.lang]}` : what === 'back' ? 'OK' : TEXT[what === 'down' ? 'down' : 'offline'][g.lang], 22, '#ffb08a', 2.4);
+    if (g.link) g.link.onNews = (what, peer) => g.huds[0].say(what === 'gone' ? `${called(peer?.name, g.lang) || '?'} ${TEXT.gone[g.lang]}` : what === 'back' ? 'OK' : TEXT[what === 'down' ? 'down' : 'offline'][g.lang], 22, '#ffb08a', 2.4);
     ctx.platform.event('level_start', { level: ORDER.indexOf(g.setup.track) + 1 });
     g.view.jump(); g.view.draw(1, 0.016);
   },

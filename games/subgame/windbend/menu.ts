@@ -11,7 +11,7 @@ import { BIKES, Race, TICK } from './rules';
 import { ORDER, track, type TrackId } from './tracks';
 import { clock, langOf, LIGHT, Page, rect, write } from './ui';
 import { Figure, View } from './view';
-import { BIKES_NAMES, HOW, TEXT, TRACKS } from './words';
+import { BIKES_NAMES, held, HOW, TEXT, TRACKS } from './words';
 
 let page: Page | null = null;
 let back: { race: Race; view: View; rivals: Rival[]; rest: number } | null = null;
@@ -151,7 +151,7 @@ export const help: SceneDef = {
     p.add(rect(ctx, 0, 0, 1500, 900, '#1d5563', 60));
     p.text(-440, 232, TEXT.help[l], 32, { ...LIGHT, align: 'left' });
     p.button(408, 232, 110, 42, TEXT.back[l], () => ctx.goto('title'), 'small');
-    HOW.forEach(([head, text], i) => { const y = 154 - i * 82; p.plate(0, y, 900, 74); p.text(-424, y, head[l], 21, { align: 'left', width: 170, color: COLORS.orange }); p.text(-246, y, text[l], 16, { font: 'text', align: 'left', width: 660 }); });
+    HOW.forEach(([head, text], i) => { const y = 154 - i * 82; p.plate(0, y, 900, 74); p.text(-424, y, head[l], 21, { align: 'left', width: 170, color: COLORS.orange }); p.text(-246, y, held(text[l], l, ctx.input.device), 16, { font: 'text', align: 'left', width: 660 }); });
   },
   update() { page?.focus.update(); },
   leave() { page = null; },
