@@ -50,10 +50,10 @@ export const CHAPTER6: Chapter = {
           ['', 'She puts it in her apron.', 'イオリは、それを前かけに入れた。', '她把瓶子放进了围裙里。'],
           { set: 'bottle6' },
         ] },
-        { id: 'shovel6', x: 1260, z: 0.5, foe: ['shovel', 'sledge', 'shovel'], pic: 'f-shovel', tall: 220, left: true, near: 130, do: [
+        { id: 'shovel6', x: 1260, z: 0.5, foe: ['sledge', 'shovel', 'sledge'], pic: 'f-shovel', tall: 220, left: true, near: 130, do: [
           ['iori', '"I\'ll have it cleared before you\'re up."', '「起きるまえに、雪かきしておくよ」', '“你起床以前，我就把雪扫好。”'],
           ['pell', 'It is doing its best. There is simply rather a lot.', 'いっしょうけんめいなのです。ただ、雪が、いささか多うございまして。', '它已经尽力了，只是雪实在多了点。'],
-          { fight: ['shovel', 'sledge', 'shovel'] },
+          { fight: ['sledge', 'shovel', 'sledge'] },
           ['', 'Behind it, three steps have been swept clean.', 'うしろの三段だけ、きれいに雪がはらわれていた。', '它身后有三级石阶，扫得干干净净。'],
         ] },
         { id: 'rest6', x: 1660, z: 0, verb: 'look', when: '!rest6', do: [

@@ -31,7 +31,7 @@ export const ROAD: { chapter: number; foes: string[]; party: HeroId[]; flags: st
   {chapter: 5, foes: ['drawer', 'halfword', 'halfword'], party: ['iori', 'pell', 'doran', 'piri'], flags: ['doranWord', 'piriWord']},
   {chapter: 5, foes: ['oath'], party: ['iori', 'pell', 'doran', 'piri'], flags: ['doranWord', 'piriWord']},
   {chapter: 6, foes: ['sledge', 'sledge'], party: ['iori', 'pell', 'doran', 'piri'], flags: ['doranWord', 'piriWord']},
-  {chapter: 6, foes: ['shovel', 'sledge', 'shovel'], party: ['iori', 'pell', 'doran', 'piri'], flags: ['doranWord', 'piriWord']},
+  {chapter: 6, foes: ['sledge', 'shovel', 'sledge'], party: ['iori', 'pell', 'doran', 'piri'], flags: ['doranWord', 'piriWord']},
   {chapter: 6, foes: ['strand', 'strand'], party: ['iori', 'pell', 'doran', 'piri'], flags: ['doranWord', 'piriWord']},
   {chapter: 6, foes: ['strand', 'strand', 'strand'], party: ['iori', 'pell', 'doran', 'piri'], flags: ['doranWord', 'piriWord']},
   {chapter: 6, foes: ['strand', 'greatrope', 'strand'], party: ['iori', 'pell', 'doran', 'piri'], flags: ['doranWord', 'piriWord']},
