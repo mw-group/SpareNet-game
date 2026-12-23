@@ -855,8 +855,12 @@ class StageImpl implements Stage3D {
 
   /** The 3D picture fills exactly the design screen, whatever the shape of the window. */
   private frame(force = false): void {
-    const all = view.getVisibleSize(), { width, height } = this.rt.def.screen;
-    const w = Math.min(1, width / all.width), h = Math.min(1, height / all.height), x = (1 - w) / 2, y = (1 - h) / 2;
+    // The window may be wider or taller than the design screen (a phone held upright with a game that lies on
+    // its side): the design screen is fitted into it whole, and the 3D picture takes exactly that part.
+    // The visible size is no help here: with the whole design shown it always equals the design size.
+    const all = view.getFrameSize(), { width, height } = this.rt.def.screen;
+    const k = Math.min(all.width / width, all.height / height) || 1;
+    const w = Math.min(1, (width * k) / all.width), h = Math.min(1, (height * k) / all.height), x = (1 - w) / 2, y = (1 - h) / 2;
     const old = this.wasFrame;
     if (!force && Math.abs(old.w - w) < 1e-4 && Math.abs(old.h - h) < 1e-4) { if (this.handCamera) this.handCamera.fov = this.camera.fov; return; }
     this.wasFrame = { w, h };
