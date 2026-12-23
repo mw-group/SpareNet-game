@@ -1084,7 +1084,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   pin(W / 2 - 37, TOP, 42, rect(6, 20, PAL.text, 2));
   const pause = (): void => {
     if (mode !== 'play') return;
-    void ctx.ui.dialog({ title: TEXT.paused[lang], text: STAGE_NAMES[data.stage][lang], buttons: [TEXT.resume[lang], TEXT.restart[lang], TEXT.toTitle[lang]] }).then((i) => {
+    void ctx.ui.dialog({ title: TEXT.paused[lang], text: STAGE_NAMES[data.stage][lang], buttons: [TEXT.resume[lang], TEXT.restart[lang], TEXT.toTitle[lang]], back: 0 }).then((i) => {
       if (i === 1) ctx.goto('play', { stage: data.stage } satisfies PlayData);
       if (i === 2) ctx.goto('title', { stage: data.stage });
     });
