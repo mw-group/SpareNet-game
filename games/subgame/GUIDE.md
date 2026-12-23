@@ -35,6 +35,8 @@ TypeScript against `engine/api` only. P02-Game-00 looks at every game and lists 
 - Sounds: `art-tool/sound/README.md`; brief → `compose.mjs` → `install.mjs`.
 - Models: `docs/blender-models.md`, `art-tool/blender/*.py`,
   `/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P script.py`
+- Engine news and the open wish list: `engine/NEWS.md`, read it before each build. Wishes go to P02 in one message
+  (which game, the wished interface, how urgent); the result appears in that file, not as a reply.
 - Engine: `docs/middle-engine.md` and `engine/api/*.ts`. Online play: `engine/api/net.ts`.
 
 Good examples to read: `market-kickabout` (3D, online, menus, touch, gamepad), `bathhouse-rally` (one-finger control,
