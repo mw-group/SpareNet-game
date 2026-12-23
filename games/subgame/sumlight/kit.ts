@@ -12,15 +12,16 @@ export const PAL = { cream: '#fff6df', dim: '#c9c0dc', gold: '#ffcf6b', ink: '#2
 
 // Pictures and the size they are shown at; the files hold more pixels. What is not in READY yet is drawn with shapes.
 export const SIZES: Record<string, [number, number]> = {
+  soft: [256, 256], brazierOff: [92, 110], ...Object.fromEntries([0, 1, 2, 3, 4].flatMap((i): [string, [number, number]][] => [['pot' + i, [48, 54]], ['crate' + i, [62, 62]], ['glow' + i, [44, 58]], ['deco' + i, [150, 110]]])),
   heroBody: [48, 59], heroBack: [48, 59], heroArm: [25, 13], heroLeg: [14, 20],
   blot: [50, 44], quill: [48, 54], smear: [64, 48], seal: [58, 62], twin: [78, 62], boss0: [150, 136], boss1: [150, 126], boss2: [156, 140], boss3: [156, 146], boss4: [166, 160],
   'w-pointer': [60, 14], 'w-ruler': [88, 18], 'w-chalk': [36, 18], 'w-square': [52, 52], 'w-fan': [84, 50], 'w-compass': [96, 30], 'w-abacus': [66, 31], 'w-nib': [92, 24], bead: [18, 18],
   'c-heart': [64, 64], 'c-boots': [64, 64], 'c-cloak': [64, 64], 'c-lens': [64, 64], 'c-oil': [64, 64],
-  stone: [104, 84], plank: [138, 66], lampOff: [64, 92], lampOn: [64, 92], weight: [88, 76], chest1: [92, 80], chest2: [96, 84], chest3: [104, 90], chestOpen: [100, 96], spring: [120, 110], brazier: [92, 110], pot: [46, 52], pillar: [90, 120],
+  stone: [104, 84], plank: [138, 66], lampOff: [64, 92], lampOn: [64, 92], weight: [88, 76], chest1: [92, 80], chest2: [96, 84], chest3: [104, 90], chestOpen: [100, 96], spring: [120, 110], brazier: [92, 110], pillar: [90, 120],
   doorShut: [104, 78], doorOpen: [104, 78], heart: [30, 30], heartOff: [30, 30], spark: [24, 24], shot: [28, 28],
   floor0: [256, 256], floor1: [256, 256], floor2: [256, 256], floor3: [256, 256], floor4: [256, 256], wall: [256, 64], title: [540, 960], ending: [540, 960],
 };
-export const READY: string[] = [];
+export const READY: string[] = ['soft'];
 export const IMAGES: Record<string, string> = Object.fromEntries(READY.map((n) => [n, `img/${n}.png`]));
 export const has = (name: string): boolean => name in IMAGES;
 export const picture = (name: string, k = 1): { image: string; size: { width: number; height: number } } => ({ image: name, size: { width: SIZES[name][0] * k, height: SIZES[name][1] * k } });
@@ -78,7 +79,12 @@ const SHAPES: Record<string, Part[]> = {
   'c-heart': [dot(26, '#ff7a5a'), dot(12, '#ffe9a0')], 'c-boots': [box(20, 36, '#a5713f', -12, 0, 6), box(20, 36, '#a5713f', 14, 0, 6)], 'c-cloak': [box(46, 46, '#3a3f8a', 0, 0, 10), dot(6, '#ffcf6b', 0, 18)], 'c-lens': [dot(24, '#b98a4a', 0, 6), dot(19, '#c9f0f0', 0, 6), box(8, 22, '#8a5a28', 16, -20, 3, 35)], 'c-oil': [dot(22, '#ffcf6b', 0, -6), box(12, 16, '#8a5a28', 0, 20, 3)],
   stone: [box(100, 78, '#1c1a38', 0, 0, 14), box(94, 72, '#e6dcc8', 0, 0, 11)], plank: [box(136, 64, '#1c1a38', 0, 0, 10), box(130, 58, '#c9935a', 0, 0, 8)], lampOff: lamp('#6a7090'), lampOn: lamp('#ffd878'), weight: [box(20, 18, '#4a4a5a', 0, 30, 8), dot(36, '#3a3a4a', 0, -4, 1.12, 0.92), dot(31, '#e8cf9a', 0, -4, 1.15, 0.9)],
   chest1: chest('#9a6a3a', '#8a90a0'), chest2: chest('#3a5a9a', '#d8e0f0'), chest3: chest('#a03038', '#ffcf6b'), chestOpen: [...chest('#9a6a3a', '#8a90a0'), dot(26, '#ffe9a0aa', 0, 22)],
-  spring: [dot(52, '#8a90a0', 0, 0, 1, 0.8), dot(42, '#ffcf6b', 0, 4, 1, 0.75)], brazier: [box(44, 62, '#b98a4a', 0, 0, 8), box(32, 46, '#ffe08a', 0, 0, 6), box(56, 10, '#8a5a28', 0, -34, 5), box(40, 10, '#8a5a28', 0, 34, 5)], pot: [dot(20, '#2f6a6a', 0, -4), box(20, 8, '#a5713f', 0, 17, 3)], pillar: [dot(40, '#6a6a86', 0, -10, 1, 0.7), box(80, 60, '#7a7a96', 0, 12, 10), dot(40, '#9a9ab4', 0, 40, 1, 0.5)],
+  spring: [dot(52, '#8a90a0', 0, 0, 1, 0.8), dot(42, '#ffcf6b', 0, 4, 1, 0.75)], brazier: [box(44, 62, '#b98a4a', 0, 0, 8), box(32, 46, '#ffe08a', 0, 0, 6), box(56, 10, '#8a5a28', 0, -34, 5), box(40, 10, '#8a5a28', 0, 34, 5)], soft: [dot(128, '#ffd68433')], brazierOff: [box(44, 62, '#6a6480', 0, 0, 8), box(32, 46, '#2a2648', 0, 0, 6), box(56, 10, '#5a5470', 0, -34, 5), box(40, 10, '#5a5470', 0, 34, 5)],
+  pot0: [dot(20, '#2f6a6a', 0, -4), box(20, 8, '#a5713f', 0, 17, 3)], pot1: [box(40, 11, '#a04a3a', 0, -18, 3), box(36, 11, '#3a6a9a', 2, -6, 3), box(38, 11, '#d8a84a', -2, 6, 3)], pot2: [box(32, 24, '#c2703a', 0, -12, 5), dot(13, '#e88aa0', -8, 10), dot(13, '#ffd878', 9, 12)], pot3: [box(38, 32, '#4a4654', 0, -8, 6), dot(9, '#ff8a3a', -8, 10), dot(9, '#ffb84a', 8, 11)], pot4: [dot(20, '#5a6ab8'), dot(4, '#fff0b0', -6, 6), dot(3, '#fff0b0', 7, -5)],
+  ...Object.fromEntries([['#a5713f', '#c9935a'], ['#3a6a6a', '#5a9a94'], ['#7a7a66', '#a3a386'], ['#4a4654', '#6a6478'], ['#4a4a92', '#7a7ac8']].map(([a, b], i) => ['crate' + i, [box(58, 56, '#1c1a38', 0, 0, 9), box(52, 50, a, 0, 0, 7), box(40, 24, b, 0, 10, 5)]])),
+  ...Object.fromEntries(['#ffb84a', '#7ad8d0', '#c8e878', '#ff8a4a', '#c0b0ff'].map((c, i) => ['glow' + i, [box(5, 24, '#5a4a3a', 0, -14, 2), dot(11, '#1c1a38', 0, 6), dot(9, c, 0, 6)]])),
+  ...Object.fromEntries(['#7a3f3a', '#5a9aa0', '#6a9a5a', '#4a3a40', '#5a64b0'].map((c, i) => ['deco' + i, [dot(60, c + '66', 0, 0, 1.2, 0.8), dot(46, c + '55', 0, 0, 1.2, 0.8)]])),
+  pillar: [dot(40, '#6a6a86', 0, -10, 1, 0.7), box(80, 60, '#7a7a96', 0, 12, 10), dot(40, '#9a9ab4', 0, 40, 1, 0.5)],
   doorShut: [box(100, 74, '#4a3a5a', 0, 0, 16), box(78, 62, '#7a4f2a', 0, -4, 10), box(3, 60, '#3a2414', 0, -4), dot(8, '#ffcf6b', 0, -4)], doorOpen: [box(100, 74, '#4a3a5a', 0, 0, 16), box(78, 62, '#ffd888', 0, -4, 10)],
   heart: [dot(8.5, '#ff6a5a', -6, 4), dot(8.5, '#ff6a5a', 6, 4), box(16, 16, '#ff6a5a', 0, -1, 2, 45)], heartOff: [dot(8.5, '#4a466a', -6, 4), dot(8.5, '#4a466a', 6, 4), box(16, 16, '#4a466a', 0, -1, 2, 45)], spark: [box(13, 13, '#ffe08a', 0, 0, 2, 45)], shot: [dot(12, '#e04a9a'), dot(8, '#3a1f5a')],
 };

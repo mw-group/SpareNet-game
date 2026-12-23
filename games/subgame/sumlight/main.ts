@@ -13,7 +13,7 @@ import { bookSheet, storySheet } from './sheets';
 import { MUSIC, SOUNDS } from './sounds';
 import { say, T } from './words';
 
-const YEAR_KEY = 'sumlight.year', BEST_KEY = 'sumlight.best', BOOK_KEY = 'sumlight.book';
+const YEAR_KEY = 'sumlight.year', BEST_KEY = 'sumlight.best', BOOK_KEY = 'sumlight.book', MODE_KEY = 'sumlight.mode';
 let page: Page | null = null, climb: Climb | null = null;
 
 /** The dark tower hall behind the menus. */
@@ -37,27 +37,32 @@ function home(ctx: Ctx): void {
   const go = (scene: string, data?: unknown) => (): void => { p.kill(); ctx.goto(scene, data); };
   let y = -136;
   if (kept) { p.button(0, y, 330, 72, `${say(T.goOn, lang)}  ${yearName(kept.notes.grade, lang)}`, go('play', kept), 'main', 28); y -= 84; }
-  p.button(0, y, 330, kept ? 62 : 72, say(kept ? T.start : T.goFresh, lang), () => { p.kill(); years(ctx); }, kept ? 'side' : 'main', kept ? 25 : 30); y -= kept ? 74 : 84;
+  else if (grade) { p.button(0, y, 330, 72, `${say(T.goFresh, lang)}  ${yearName(grade, lang)}`, () => { p.kill(); begin(ctx, grade, ctx.save.get<Mode>(MODE_KEY, 'calm')); }, 'main', 28); y -= 84; }
+  const more = kept || grade > 0;
+  p.button(0, y, 330, more ? 62 : 72, say(kept ? T.start : grade ? T.change : T.goFresh, lang), () => { p.kill(); schools(ctx); }, more ? 'side' : 'main', more ? 25 : 30); y -= more ? 74 : 84;
   p.button(-86, y, 158, 58, say(T.notebook, lang), () => { p.kill(); const g = grade || 1; page = bookSheet(ctx, lang, { ...newNotes(g), book: book(ctx, g) }, ofGrade(g).map((k) => k.id), yearName(g, lang), () => home(ctx)); }, 'side', 23);
   p.button(86, y, 158, 58, say(T.rank, lang), () => ctx.platform.rank.show('year' + (grade || 1)), 'side', 23);
   if (best) p.text(0, y - 52, `${yearName(grade, lang)}  ${say(T.best, lang, best)}`, 20, PAL.cream, 420, { one: true, outline: { color: '#1c1838', width: 4 } });
   p.first(0);
 }
 
-/** Which questions, by school year. */
-function years(ctx: Ctx): void {
+/** Which questions: first the school, then the year. */
+const SCHOOLS = [[1, 6, 'primary'], [7, 3, 'lower'], [10, 3, 'upper']] as const;
+function schools(ctx: Ctx): void {
   const lang = langOf(ctx), p = (page = new Page(ctx, lang)), last = ctx.save.get<number>(YEAR_KEY, 0);
-  p.shade('a0'); p.panel(0, 0, 506, 830);
-  p.flow(0, 354, say(T.pickYear, lang), 27, PAL.ink, 430, { bold: true });
-  const row = (y: number, first: number, n: number): void => { for (let i = 0; i < n; i++) { const g = first + i; p.button(((i % 3) - 1) * 150, y - Math.floor(i / 3) * 80, 138, 68, yearName(g, lang), () => { p.kill(); ctx.save.set(YEAR_KEY, g); modes(ctx, g); }, g === last ? 'main' : 'side', 27); } };
-  p.text(0, 288, say(T.primary, lang), 22, PAL.soft, 400, { one: true, bold: true }); row(234, 1, 6);
-  p.text(0, 88, say(T.lower, lang), 22, PAL.soft, 400, { one: true, bold: true }); row(34, 7, 3);
-  p.text(0, -32, say(T.upper, lang), 22, PAL.soft, 400, { one: true, bold: true }); row(-86, 10, 3);
-  // What is waiting there: one question of the year chosen last, or of the first.
-  p.button(0, -350, 190, 58, say(T.back, lang), () => { p.kill(); home(ctx); }, 'card', 24);
-  const names = ofGrade(last || 1).slice(0, 6).map((k) => say(k.name, lang)).join(lang === 'en' ? ', ' : '、');
-  p.text(0, -168, yearName(last || 1, lang), 20, PAL.ink, 420, { one: true, bold: true }); p.flow(0, -226, names, 19, PAL.soft, 430);
-  p.first(last ? last - 1 : 0);
+  p.shade('a0'); p.panel(0, 0, 460, 560);
+  p.flow(0, 214, say(T.pickSchool, lang), 29, PAL.ink, 400, { bold: true });
+  SCHOOLS.forEach(([, , name], i) => p.button(0, 122 - i * 100, 340, 84, say(T[name], lang), () => { p.kill(); years(ctx, i); }, 'card', 32));
+  p.button(0, -204, 190, 58, say(T.back, lang), () => { p.kill(); home(ctx); }, 'side', 24);
+  p.first(last > 9 ? 2 : last > 6 ? 1 : 0);
+}
+function years(ctx: Ctx, school: number): void {
+  const lang = langOf(ctx), p = (page = new Page(ctx, lang)), last = ctx.save.get<number>(YEAR_KEY, 0), [first, n, name] = SCHOOLS[school], tall = n > 3 ? 560 : 440;
+  p.shade('a0'); p.panel(0, 0, 500, tall);
+  p.flow(0, tall / 2 - 66, say(T[name], lang), 31, PAL.ink, 400, { bold: true });
+  for (let i = 0; i < n; i++) p.button(((i % 3) - 1) * 150, tall / 2 - 168 - Math.floor(i / 3) * 116, 136, 98, yearName(first + i, lang), () => { p.kill(); ctx.save.set(YEAR_KEY, first + i); modes(ctx, first + i); }, first + i === last ? 'good' : 'card', 27);
+  p.button(0, 72 - tall / 2, 190, 58, say(T.back, lang), () => { p.kill(); schools(ctx); }, 'side', 24);
+  p.first(last >= first && last < first + n ? last - first : 0);
 }
 
 function modes(ctx: Ctx, grade: number): void {
@@ -71,12 +76,12 @@ function modes(ctx: Ctx, grade: number): void {
     p.text(0, y - 20, say(T[m + 'Line'], lang), 19, PAL.soft, 384, { one: true });
   });
   p.flow(0, -156, say(T.sameAsk, lang), 19, PAL.soft, 420);
-  p.button(0, -240, 190, 58, say(T.back, lang), () => { p.kill(); years(ctx); }, 'side', 24);
-  p.first(0);
+  p.button(0, -240, 190, 58, say(T.back, lang), () => { p.kill(); years(ctx, grade < 7 ? 0 : grade < 10 ? 1 : 2); }, 'side', 24);
+  p.first(Math.max(0, ['calm', 'usual', 'brave'].indexOf(ctx.save.get<Mode>(MODE_KEY, 'calm'))));
 }
 function begin(ctx: Ctx, grade: number, mode: Mode): void {
   const notes = newNotes(grade);
-  ctx.save.set('sumlight.owned', null);
+  ctx.save.set('sumlight.owned', null); ctx.save.set(MODE_KEY, mode);
   const kept: Kept = { gear: newGear(mode), notes, seed: ctx.random.int(1, 1e8), done: [], seen: [], at: 0, from: null, time: 0, falls: 0, told: 0 };
   ctx.platform.event('level_start', { grade, mode });
   ctx.goto('play', kept);

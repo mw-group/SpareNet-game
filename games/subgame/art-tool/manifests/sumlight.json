@@ -354,15 +354,6 @@
    "prompt": "A large old brass standing lantern with glass panes and a calm warm flame inside, wide round foot, seen from the front and slightly above. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
   },
   {
-   "name": "pot",
-   "file": "assets/img/pot.png",
-   "size": [
-    48,
-    54
-   ],
-   "prompt": "A round clay ink jar with a cork lid, dark teal glaze, one ink drip down the side. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
-  },
-  {
    "name": "pillar",
    "file": "assets/img/pillar.png",
    "size": [
@@ -570,6 +561,195 @@
    ],
    "transparent": false,
    "prompt": "A tall storybook illustration: at the top of a tower, a great round glass lamp shines warm gold over a sleeping hill town at night; a small apprentice in a teal cap and coat with an amber scarf sits beside it with an open notebook on the knees, a small friendly violet ink drop creature with pale yellow eyes sits next to the notebook. Middle and lower half calm. No letters, no numbers, no writing."
+  },
+  {
+   "name": "brazierOff",
+   "file": "assets/img/brazierOff.png",
+   "size": [
+    100,
+    120
+   ],
+   "prompt": "A large old brass standing lantern with glass panes that is dark and cold, no flame inside, a small grey wick, wide round foot, seen from the front and slightly above. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "pot0",
+   "file": "assets/img/pot0.png",
+   "size": [
+    48,
+    54
+   ],
+   "prompt": "A round clay ink jar with a cork lid, dark teal glaze, one ink drip down the side. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "pot1",
+   "file": "assets/img/pot1.png",
+   "size": [
+    48,
+    54
+   ],
+   "prompt": "A small leaning stack of three old thick books tied with a ribbon, damp page edges. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "pot2",
+   "file": "assets/img/pot2.png",
+   "size": [
+    48,
+    54
+   ],
+   "prompt": "A round terracotta flowerpot with small pink and yellow flowers. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "pot3",
+   "file": "assets/img/pot3.png",
+   "size": [
+    48,
+    54
+   ],
+   "prompt": "A small dented iron coal bucket filled with glowing orange coals. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "pot4",
+   "file": "assets/img/pot4.png",
+   "size": [
+    48,
+    54
+   ],
+   "prompt": "A small dark blue glass globe with tiny golden stars on it, on a low brass ring. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "crate0",
+   "file": "assets/img/crate0.png",
+   "size": [
+    62,
+    62
+   ],
+   "prompt": "A square wooden cellar crate with iron corners and a rope handle, seen from the front and slightly above. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "crate1",
+   "file": "assets/img/crate1.png",
+   "size": [
+    62,
+    62
+   ],
+   "prompt": "A square library box of dark teal wood with brass corners, seen from the front and slightly above. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "crate2",
+   "file": "assets/img/crate2.png",
+   "size": [
+    62,
+    62
+   ],
+   "prompt": "A square mossy sandstone block with a carved circle on its front, seen from the front and slightly above. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "crate3",
+   "file": "assets/img/crate3.png",
+   "size": [
+    62,
+    62
+   ],
+   "prompt": "A square heavy iron block with rivets and soft orange light in its seams, seen from the front and slightly above. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "crate4",
+   "file": "assets/img/crate4.png",
+   "size": [
+    62,
+    62
+   ],
+   "prompt": "A square midnight blue wooden cube box with a silver crescent inlay, seen from the front and slightly above. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "glow0",
+   "file": "assets/img/glow0.png",
+   "size": [
+    44,
+    58
+   ],
+   "prompt": "A short thick amber candle with a small calm flame on a little brass dish. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "glow1",
+   "file": "assets/img/glow1.png",
+   "size": [
+    44,
+    58
+   ],
+   "prompt": "A small round water lantern of teal glass that glows softly, on a short brass foot. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "glow2",
+   "file": "assets/img/glow2.png",
+   "size": [
+    44,
+    58
+   ],
+   "prompt": "A glowing yellow-green flower bud on a curled stem in a tuft of moss. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "glow3",
+   "file": "assets/img/glow3.png",
+   "size": [
+    44,
+    58
+   ],
+   "prompt": "A small iron bowl on three legs with bright glowing embers. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "glow4",
+   "file": "assets/img/glow4.png",
+   "size": [
+    44,
+    58
+   ],
+   "prompt": "A small pale violet star of glass that glows, on a slender silver stand. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "deco0",
+   "file": "assets/img/deco0.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "A worn round woven cellar rug in faded red and amber seen straight from above, lying flat, low contrast. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "deco1",
+   "file": "assets/img/deco1.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "A flat shallow puddle of clear teal water with two floating blank sheets of paper seen straight from above, lying flat, low contrast. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "deco2",
+   "file": "assets/img/deco2.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "A flat patch of soft green moss with tiny clover seen straight from above, lying flat, low contrast. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "deco3",
+   "file": "assets/img/deco3.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "A flat round iron floor grate with faint orange glow beneath seen straight from above, lying flat, low contrast. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "deco4",
+   "file": "assets/img/deco4.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "A round floor inlay of dark blue stone with thin silver circles and stars seen straight from above, lying flat, low contrast. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
   }
  ]
 }

@@ -27,20 +27,20 @@ export class Climb {
   private page: Page | null = null; private busy = 0.4; private clock = 0;
   /** Everything that belongs to the room and goes with it. */
   private room: { kill(): void }[] = [];
-  private foes = new Map<number, FoeView>(); private shots = new Map<number, Fig>(); private bolts = new Map<number, Fig>(); private drops = new Map<number, Fig>(); private pots = new Map<number, Fig>();
+  private foes = new Map<number, FoeView>(); private shots = new Map<number, Fig>(); private bolts = new Map<number, Fig>(); private drops = new Map<number, Fig>(); private pots = new Map<number, Fig>(); private crates = new Map<number, Fig>(); private glows = new Map<number, { fig: Fig; light: Fig; k: number }>();
   private things = new Map<number, { fig: Fig; tag: Formula | null; plate: Actor | null; lit: boolean }>();
   private doors: { way: Way; fig: Fig; open: boolean }[] = [];
   private slate: { kill(): void }[] = []; private map: { kill(): void }[] = []; private rows: Fig[] = [];
   private hero: { body: Fig; back: Fig; legs: Fig[]; arms: Fig[]; tool: Fig; shade: Actor }; private stride = 0; private swing: { t: number; long: number; angle: number; dir: number } | null = null; private hop: { t: number; from: number; to: number; ok: boolean } | null = null;
   private hearts: { on: Fig; off: Fig; half: Actor }[] = []; private score: Actor; private shownScore = -1; private shownHp = -1; private shownFull = -1;
-  private dark: Actor; private veil: Actor; private glow: Actor; private halo: Actor[]; private badge: { box: Actor; word: Actor }; private hint: Actor; private hintWait = 0; private ring: Actor;
+  private dark: Actor; private veil: Actor; private glow: Actor; private halo: Fig[]; private badge: { box: Actor; word: Actor }; private hint: Actor; private hintWait = 0; private ring: Actor;
   private pad: { id: number; x: number; y: number; t: number; far: boolean } | null = null; private base: Actor; private knob: Actor; private use = false;
   private rings: Actor[] = []; private aims: Actor[] = []; private streaks: { a: Actor; t: number; long: number }[] = [];
 
   constructor(private ctx: Ctx, private lang: Lang, readonly kept: Kept, private finish: (r: Result) => void, private leave: () => void) {
     const w = ctx.world, disc = (radius: number, color: Color, layer: number): Actor => w.spawn({ x: HIDDEN, y: 0, shape: { kind: 'circle', radius, color }, layer });
     this.tutor = new Tutor(kept.notes, dice(kept.seed + kept.notes.asked * 31 + 7));
-    this.halo = [disc(95, '#ffdf9a12', 1), disc(62, '#ffdf9a16', 1.01), disc(36, '#ffdf9a1c', 1.02)];
+    this.halo = [new Fig(ctx, 'soft', LAYER.dark + 0.1, 1.25).alpha(0.26)];
     this.hero = { shade: disc(17, '#0e0b2255', LAYER.shadow), legs: [new Fig(ctx, 'heroLeg', 10), new Fig(ctx, 'heroLeg', 10)], body: new Fig(ctx, 'heroBody', 10), back: new Fig(ctx, 'heroBack', 10), arms: [new Fig(ctx, 'heroArm', 10), new Fig(ctx, 'heroArm', 10)], tool: new Fig(ctx, 'w-' + kept.gear.weapon, 10) };
     this.dark = w.spawn({ x: 0, y: -96, shape: { kind: 'rect', width: W * 1.1, height: 730, color: '#14102c' }, layer: LAYER.dark }); this.dark.alpha = 0;
     this.glow = disc(30, '#ffe9a0', LAYER.mark + 1); this.glow.visible = false;
@@ -81,7 +81,7 @@ export class Climb {
 
   private enter(): void {
     const { ctx, kept, gear } = this, w = ctx.world, room = this.floor.rooms[kept.at], done = kept.done.includes(kept.at);
-    for (const m of [this.foes, this.shots, this.bolts, this.drops, this.pots, this.things]) m.clear();
+    for (const m of [this.foes, this.shots, this.bolts, this.drops, this.pots, this.crates, this.glows, this.things]) m.clear();
     for (const a of this.room) a.kill();
     this.room = []; this.doors = []; this.rows = [];
     if (!kept.seen.includes(kept.at)) kept.seen.push(kept.at);
@@ -94,8 +94,10 @@ export class Climb {
     else { keep(w.spawn({ x: 0, y: -96, shape: { kind: 'rect', width: W * 1.1, height: 720, color: TILES[f][0] }, layer: LAYER.floor })); for (let i = 0; i < 6; i++) for (let k = 0; k < 9; k++) if ((i + k) % 2) keep(w.spawn({ x: -205 + i * 82, y: 206 - k * 80, shape: { kind: 'rect', width: 80, height: 78, color: TILES[f][1], radius: 6 }, layer: LAYER.floor + 0.1 })); }
     keep(w.spawn({ x: -253, y: -96, shape: { kind: 'rect', width: 44, height: 720, color: WALLS[f] }, layer: LAYER.floor + 1 }));
     keep(w.spawn({ x: 253, y: -96, shape: { kind: 'rect', width: 44, height: 720, color: WALLS[f] }, layer: LAYER.floor + 1 }));
+    if (IMG('wall')) for (const x of [-254, 254]) for (const y of [120, -136, -392]) keep(new Fig(ctx, 'wall', LAYER.floor + 1).put(x, y, 1, 1, 0.62, x < 0 ? -90 : 90));
     if (IMG('wall')) for (const x of [-256, 0, 256]) keep(new Fig(ctx, 'wall', LAYER.floor + 1).put(x, 232)); else keep(w.spawn({ x: 0, y: 236, shape: { kind: 'rect', width: W * 1.1, height: 56, color: WALLS[f] }, layer: LAYER.floor + 1 }));
     keep(w.spawn({ x: 0, y: -434, shape: { kind: 'rect', width: W * 1.1, height: 26, color: WALLS[f] }, layer: LAYER.wall }));
+    if (room.kind !== 'bridge') { const d = dice(room.seed + 3); for (let i = 0; i < 3; i++) keep(new Fig(ctx, 'deco' + f, LAYER.floor + 0.5, 0.8 + d.next() * 0.5).put(d.int(-150, 150), 150 - i * 190 - d.int(0, 60), d.chance(0.5) ? 1 : -1)); }
     if (room.kind === 'bridge') {
       const y = (GAP.top + GAP.bottom) / 2, h = GAP.top - GAP.bottom;
       keep(w.spawn({ x: 0, y, shape: { kind: 'rect', width: 462, height: h, color: '#0e0b22' }, layer: LAYER.mark }));
@@ -103,7 +105,8 @@ export class Climb {
     }
     for (const [x, y, r] of this.arena.pillars) { const a = keep(w.spawn({ x, y: y - r * 0.5, shape: { kind: 'circle', radius: r * 1.15, color: '#0e0b2255' }, layer: LAYER.shadow })); a.scaleY = 0.6; keep(new Fig(ctx, 'pillar', depth(y), r / 36).put(x, y + r * 0.7)); }
     for (const way of Object.keys(room.exits) as Way[]) this.addDoor(way);
-    this.dark.alpha = this.arena.open ? 0 : 0.34;
+    this.dark.alpha = this.arena.open ? 0 : room.kind === 'start' ? 0.42 : 0.22;
+    if (room.kind === 'start') this.lamp = keep(new Fig(ctx, 'soft', LAYER.dark + 0.2, 1).put(0, 6).alpha(done ? 0.3 : 0)); this.warm = done ? 1 : -1;
     this.kept.from = null;
     this.drawBoard(); this.drawMap(); this.dressHero();
     this.veil.alpha = 1; this.veil.visible = true; this.busy = 0.3;
@@ -201,8 +204,11 @@ export class Climb {
       case 'pot': sfx(ctx, 'pot'); sparks.burst('smoke', h.x, h.y, { color: ['#2f6a6a', '#5a9a94'], scale: 0.6, amount: 0.7, glow: false }); break;
       case 'take': sfx(ctx, h.kind === 'half' ? 'heal' : 'spark'); sparks.burst('pickup', h.x, h.y, { scale: 0.5, color: h.kind === 'half' ? ['#ff9a8a', '#ff6a5a'] : LIGHT }); break;
       case 'board': this.drawBoard(); break;
+      case 'glow': sfx(ctx, 'spark'); sparks.burst('pickup', h.x, h.y + 10, { scale: 0.35, amount: 0.5, color: LIGHT }); break;
+      // The best moment of the game: warm light flows out of the great lamp and fills the room.
+      case 'lamp': this.warm = 0; sfx(ctx, 'light'); sparks.burst('win', h.thing.x, h.thing.y + 30, { color: LIGHT, scale: 0.9 }); sparks.burst('magic', h.thing.x, h.thing.y + 20, { color: LIGHT, scale: 1.6 }); this.shout(say(T.lit, lang), 0, 128, 54, 1.5); break;
       case 'light': { sfx(ctx, 'light'); const v = this.things.get(h.thing.id); sparks.burst('magic', h.thing.x, h.thing.y + 14, { scale: 0.6, color: LIGHT }); if (v && h.thing.kind === 'plank') { this.rows.push(v.fig); v.fig.put(h.thing.x, h.thing.y); this.things.delete(h.thing.id); v.tag?.kill(); } break; }
-      case 'right': if (!this.page) { sfx(ctx, 'right'); this.shout(say(h.ask && this.slips ? T.rightAgain : T.right, lang), 0, 150, 48, 0.9); } this.slips = 0; if (h.thing) sparks.burst('magic', h.thing.x, h.thing.y + 10, { color: LIGHT, scale: 1.1 }); break;
+      case 'right': if (!this.page && arena.room.kind === 'start') sfx(ctx, 'right'); else if (!this.page) { sfx(ctx, 'right'); this.shout(say(h.ask && this.slips ? T.rightAgain : T.right, lang), 0, 150, 48, 0.9); } this.slips = 0; if (h.thing) sparks.burst('magic', h.thing.x, h.thing.y + 10, { color: LIGHT, scale: 1.1 }); break;
       case 'wrong': {
         this.slips++;
         if (arena.gear && this.askOpen) break;
@@ -222,8 +228,9 @@ export class Climb {
       case 'asleep': this.tell(say(T.asleep, lang), 5); break;
       case 'unshield': sparks.burst('explosion', h.foe.x, h.foe.y, { color: ['#ffd888', '#e2574c'], scale: 0.7 }); sfx(ctx, 'break'); break;
       case 'clear': {
-        sfx(ctx, 'clear'); void this.dark.tween({ alpha: 0 }, 0.8); this.settle();
-        const { room } = arena;
+        sfx(ctx, 'clear'); const { room } = arena;
+        void this.dark.tween({ alpha: 0 }, room.kind === 'start' ? 1.8 : 0.8); this.settle();
+        for (const g of arena.glows) g.lit = true;
         if (room.kind === 'fight') this.shout(say(T.waves, lang), 0, 60, 40, 0.8);
         if (room.kind === 'boss') { ctx.audio.music('floor' + this.gear.floor, { volume: 0.45 }); room.exits.up = -1; this.addDoor('up'); ctx.platform.event('level_end', { floor: this.gear.floor + 1 }); }
         this.tell(say(room.kind === 'boss' ? T.toStairs : T.opened, lang), 5);
@@ -238,7 +245,7 @@ export class Climb {
       case 'exit': this.exit(h.way); break;
     }
   }
-  private slips = 0; private askOpen = false; private late: Happening[] = []; private wait: { t: number; go: () => void } | null = null;
+  private lamp: Fig | null = null; private warm = -1; private slips = 0; private askOpen = false; private late: Happening[] = []; private wait: { t: number; go: () => void } | null = null;
   /** This room is done with; keep that at once. */
   private settle(): void { const { kept } = this; if (!kept.done.includes(kept.at)) kept.done.push(kept.at); this.drawMap(); this.ctx.save.set(RUN_KEY, { ...kept, from: kept.from }); }
 
@@ -324,7 +331,19 @@ export class Climb {
     sync(arena.shots, this.shots, () => new Fig(ctx, 'shot', LAYER.air), (s, f) => f.put(s.x, s.y + 8));
     sync(arena.bolts, this.bolts, (b) => new Fig(ctx, b.way === 'beads' ? 'bead' : b.way === 'return' ? 'w-square' : 'w-chalk', LAYER.air, b.way === 'return' ? 0.9 : 1), (b, f) => f.put(b.x, b.y + 8, 1, 1, 1, b.way === 'return' ? b.age * 620 : (Math.atan2(b.vy, b.vx) * 180) / Math.PI));
     sync(arena.drops, this.drops, (d) => new Fig(ctx, d.kind === 'half' ? 'heart' : 'spark', LAYER.thing, d.kind === 'half' ? 0.85 : 0.9), (d, f) => { f.put(d.x, d.y + Math.abs(Math.sin(Math.min(d.age, 0.5) * 6.28)) * 16 + Math.sin(d.age * 3) * 2); f.order(depth(d.y)); });
-    sync(arena.pots.filter((p) => p.whole), this.pots, () => new Fig(ctx, 'pot', LAYER.thing), (p, f) => { f.put(p.x, p.y + 10); f.order(depth(p.y)); });
+    sync(arena.pots.filter((p) => p.whole), this.pots, () => new Fig(ctx, 'pot' + this.gear.floor, LAYER.thing), (p, f) => { f.put(p.x, p.y + 10); f.order(depth(p.y)); });
+    sync(arena.crates, this.crates, () => new Fig(ctx, 'crate' + this.gear.floor, LAYER.thing), (c, f) => { f.put(c.x, c.y + 8); f.order(depth(c.y)); });
+    for (const g of arena.glows) {
+      let v = this.glows.get(g.id);
+      if (!v) { v = { fig: new Fig(ctx, 'glow' + this.gear.floor, depth(g.y) - 0.01).put(g.x, g.y + 14), light: new Fig(ctx, 'soft', LAYER.dark + 0.15, 0.62), k: g.lit ? 1 : 0 }; this.glows.set(g.id, v); this.room.push(v.fig, v.light); }
+      // The nearer to the middle the sooner, when a whole room lights up.
+      v.k = Math.max(0, Math.min(1, v.k + (g.lit ? dt * 1.4 : 0)));
+      v.fig.alpha(0.55 + 0.45 * v.k); v.light.put(g.x, g.y + 18, 1, 0.5 + 0.5 * ease(v.k), 0.5 + 0.5 * ease(v.k)).alpha(0.42 * v.k);
+    }
+    if (this.lamp && this.warm >= 0 && arena.room.kind === 'start') {
+      this.warm = Math.min(1, this.warm + dt / 2.4);
+      const q = ease(this.warm), r = 0.8 + q * 4.6; this.lamp.put(0, 10, 1, r, r).alpha(q < 0.35 ? q * 2.4 : 0.84 - (q - 0.35) * 0.72);
+    }
     this.rings.forEach((a, i) => { const r = arena.rings[i]; a.visible = !!r; if (r) { a.x = r.x; a.y = r.y; a.scaleX = r.r / 100; a.scaleY = r.r / 100; a.alpha = 1 - r.r / r.max; } });
     for (const s of this.streaks) { s.t += dt; s.a.alpha = Math.max(0, 1 - s.t / s.long); s.a.scaleY = 0.3 + s.a.alpha * 0.7; if (s.t >= s.long) s.a.kill(); }
     this.streaks = this.streaks.filter((s) => s.a.alive);
@@ -358,7 +377,7 @@ export class Climb {
     const angle = this.swing ? this.swing.angle : a.face, rad = (angle * Math.PI) / 180, flip = Math.cos(rad) < -0.15 ? -1 : 1, back = Math.sin(rad) > 0.55, s = Math.sin(this.stride) * Math.min(1, run / 120), bob = Math.abs(Math.cos(this.stride)) * Math.min(1, run / 120) * 2.5, at = depth(y), breath = Math.sin(this.clock * 2.4) * 0.012;
     const alpha = a.down ? 0.35 : a.safe > 0 && a.dash <= 0 ? 0.62 : 1, lean = a.dash > 0 ? -flip * 14 : a.down ? 80 * flip : 0, fy = y + up;
     h.shade.x = x; h.shade.y = y - 16; h.shade.scaleY = 0.5; h.shade.scaleX = 1 - up * 0.006;
-    this.halo.forEach((o, i) => { o.x = x; o.y = y - 4; const k = 1 + Math.sin(this.clock * 1.7 + i) * 0.02; o.scaleX = k; o.scaleY = k * 0.8; });
+    this.halo.forEach((o) => { const k = 1 + Math.sin(this.clock * 1.7) * 0.02; o.put(x, y + 6, 1, k, k * 0.9); });
     h.legs.forEach((l, i) => { const q = i ? -s : s; l.put(x + (i ? 6 : -6) * (back ? 0.9 : 1) + q * 4 * flip, fy - 11 + Math.max(0, q) * 5, flip, 1, 1, q * 24 * flip + lean); l.order(at - 0.003 + i * 0.001); l.alpha(alpha); });
     const shown = back ? h.back : h.body; (back ? h.body : h.back).show(false); shown.show(true);
     shown.put(x, fy + 15 + bob, flip, 1 - breath, 1 + breath, lean); shown.order(at); shown.alpha(alpha);
@@ -416,7 +435,7 @@ export class Climb {
     const { arena, ctx, lang } = this, w = ctx.world;
     for (const t of arena.things) {
       let v = this.things.get(t.id);
-      const name = t.kind === 'lamp' ? (t.lit ? 'lampOn' : 'lampOff') : t.kind === 'chest' ? (t.lit ? 'chestOpen' : 'chest' + t.worth) : t.kind === 'start' ? 'brazier' : t.kind;
+      const name = t.kind === 'lamp' ? (t.lit ? 'lampOn' : 'lampOff') : t.kind === 'chest' ? (t.lit ? 'chestOpen' : 'chest' + t.worth) : t.kind === 'start' ? (t.lit ? 'brazier' : 'brazierOff') : t.kind;
       if (!v || v.lit !== t.lit) {
         const old = v, flat = t.kind === 'plank';
         old?.fig.kill();

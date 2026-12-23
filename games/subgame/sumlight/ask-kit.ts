@@ -58,8 +58,9 @@ export function put(d: Dice, lines: Line[], right: string | number, wrong: (stri
   for (const w of wrong) if (deep || typeof w === 'string' || w >= 0) add(w);
   // Neighbours of a whole number.
   if (/^-?\d+$/.test(good)) for (const step of d.shuffle([1, -1, 2, -2]).concat(v >= 20 ? [10, -10] : [], [3, 4, 5])) if (deep || v + step >= 0) add(v + step);
-  const mixed = d.shuffle(opts);
-  return { lines, opts: mixed, right: mixed.indexOf(good), why, ...more };
+  const mixed = d.shuffle(opts), told = why.filter((w) => !/^0\+|[+-]0=/.test(w));
+  // Steps that only add nothing explain nothing.
+  return { lines, opts: mixed, right: mixed.indexOf(good), why: told.length ? told : why, ...more };
 }
 /** For answers `value` cannot tell apart (complex numbers): the texts themselves have to differ. */
 export function putText(d: Dice, lines: Line[], right: string, wrong: string[], why: string[], more: Partial<Ask> = {}): Made {

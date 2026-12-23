@@ -22,7 +22,7 @@ function around(a, x, y) {
   let dx = x - a.x, dy = y - a.y; const n = Math.hypot(dx, dy) || 1;
   if (n < 6) return { x: 0, y: 0, use: false };
   dx /= n; dy /= n;
-  const blocks = [...a.pillars.map(([px, py, r]) => ({ x: px, y: py, r })), ...a.things.filter((t) => t.kind !== 'plank' && t.kind !== 'weight').map((t) => ({ x: t.x, y: t.y, r: 28 }))].filter((b) => Math.hypot(b.x - x, b.y - y) > b.r + 12);
+  const blocks = [...a.pillars.map(([px, py, r]) => ({ x: px, y: py, r })), ...a.crates.map((c) => ({ x: c.x, y: c.y, r: 25 })), ...a.things.filter((t) => t.kind !== 'plank' && t.kind !== 'weight').map((t) => ({ x: t.x, y: t.y, r: 28 }))].filter((b) => Math.hypot(b.x - x, b.y - y) > b.r + 12);
   for (const b of blocks.sort((p, q) => far(p, a) - far(q, a))) {
     const along = (b.x - a.x) * dx + (b.y - a.y) * dy, off = (b.x - a.x) * dy - (b.y - a.y) * dx, need = b.r + 24, m = far(b, a) || 1;
     if (along <= 0 || along > n || Math.abs(off) > need) continue;
@@ -96,7 +96,7 @@ function play(grade, mode, who, seed) {
           const way = Object.entries(rooms[at].exits).find(([, id]) => id === target())[0], d = DOORS[way], side = way === 'left' || way === 'right';
           // First level with the door, then through it; round what stands in the middle.
           let gx = d.x, gy = d.y;
-          if (side && Math.abs(a.y - d.y) > 12) gx = Math.sign(d.x) * 60, gy = d.y; if (!side && Math.abs(a.x) > 14 && Math.abs(a.y - d.y) > 120) gx = 0, gy = a.y + Math.sign(d.y - a.y) * 60;
+          if (side && Math.abs(a.y - d.y) > 28) gx = Math.sign(d.x) * 60, gy = d.y; if (!side && Math.abs(a.x) > 14 && Math.abs(a.y - d.y) > 120) gx = 0, gy = a.y + Math.sign(d.y - a.y) * 60;
           h = around(a, gx, gy);
         }
         a.step(1 / 30, h ?? { x: 0, y: 0, use: false });

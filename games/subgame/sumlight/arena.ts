@@ -10,13 +10,13 @@ import { dice, value, type Dice } from './maths';
 export const FLOOR = { left: -226, right: 226, top: 226, bottom: -418 };
 export const DOORS: Record<Way, { x: number; y: number }> = { up: { x: 0, y: 236 }, down: { x: 0, y: -428 }, left: { x: -236, y: -96 }, right: { x: 236, y: -96 } };
 export const GAP = { top: 116, bottom: -212, row: 82, first: -171, width: 136, xs: [-150, 0, 150] };
-const HERO_R = 17, STONES: [number, number][][] = [[], [], [], [[-150, 40], [0, 80], [150, 40]], [[-122, 76], [122, 76], [-122, -58], [122, -58]]];
+const HERO_R = 17, CRATE_R = 25, STONES: [number, number][][] = [[], [], [], [[-150, 40], [0, 80], [150, 40]], [[-122, 76], [122, 76], [-122, -58], [122, -58]]];
 export const REACH = 74;
 
 export type Mode = 'calm' | 'usual' | 'brave';
 export const MODES: Record<Mode, { hearts: number; hurt: number; foe: number; grow: number; pace: number; rush: number }> = {
   // foe and pace on the first floor; grow and rush say how much stronger and faster they are on each floor after it.
-  calm: { hearts: 5, hurt: 1, foe: 0.8, grow: 0.3, pace: 0.8, rush: 0 }, usual: { hearts: 4, hurt: 1, foe: 1, grow: 0.45, pace: 1, rush: 0.03 }, brave: { hearts: 4, hurt: 2, foe: 1.2, grow: 0.82, pace: 1.1, rush: 0.07 },
+  calm: { hearts: 5, hurt: 1, foe: 0.8, grow: 0.3, pace: 0.8, rush: 0 }, usual: { hearts: 4, hurt: 1, foe: 1, grow: 0.45, pace: 1, rush: 0.03 }, brave: { hearts: 4, hurt: 2, foe: 1.2, grow: 0.72, pace: 1.1, rush: 0.07 },
 };
 /** What the hero carries from room to room. `hp` counts half hearts. */
 export interface Gear { hp: number; full: number; weapon: WeaponId; owned: WeaponId[]; charms: CharmId[]; score: number; mode: Mode; floor: number }
@@ -33,6 +33,10 @@ export interface Bolt { id: number; way: 'throw' | 'return' | 'beads'; x: number
 export interface Ring { x: number; y: number; r: number; max: number; done: boolean }
 export interface Drop { id: number; x: number; y: number; kind: 'spark' | 'half'; age: number }
 export interface Pot { id: number; x: number; y: number; whole: boolean }
+/** Something heavy he can push; it stops shots and charges. */
+export interface Crate { id: number; x: number; y: number }
+/** A small light at the wall that wakes when he passes. */
+export interface Glow { id: number; x: number; y: number; lit: boolean }
 /** Something he can use: an answer stone, a lamp, a weight, a plank of the next row, a chest, the spring, a way in the wall. */
 export interface Thing { id: number; kind: 'stone' | 'lamp' | 'weight' | 'plank' | 'chest' | 'spring' | 'start'; x: number; y: number; face: string; worth: number; lit: boolean; gone: boolean; index: number }
 
@@ -42,7 +46,7 @@ export type Happening =
   | { e: 'ouch'; x: number; y: number } | { e: 'down' } | { e: 'dodge' } | { e: 'shoot'; x: number; y: number }
   | { e: 'pot'; x: number; y: number } | { e: 'take'; kind: 'spark' | 'half'; x: number; y: number }
   | { e: 'right'; thing: Thing | null; ask: Ask | null } | { e: 'wrong'; thing: Thing | null; ask: Ask | null; chosen: number; lines: string[]; tip: 'planks' | 'lamps' | 'weights' | null }
-  | { e: 'board' } | { e: 'light'; thing: Thing } | { e: 'hop'; from: number; to: number; ok: boolean }
+  | { e: 'board' } | { e: 'light'; thing: Thing } | { e: 'lamp'; thing: Thing } | { e: 'glow'; x: number; y: number } | { e: 'hop'; from: number; to: number; ok: boolean }
   | { e: 'ask'; ask: Ask; stars: 1 | 2 | 3; for: 'chest' | 'shield' } | { e: 'prize'; prize: Prize } | { e: 'asleep'; thing: Thing } | { e: 'unshield'; foe: Foe }
   | { e: 'clear' } | { e: 'wave' } | { e: 'heal'; full: boolean } | { e: 'write'; foe: Foe } | { e: 'beam'; x: number; y: number; foe: Foe } | { e: 'split'; foe: Foe } | { e: 'exit'; way: Way };
 
@@ -52,7 +56,7 @@ const clamp = (v: number, a: number, b: number): number => Math.max(a, Math.min(
 
 export class Arena {
   x = 0; y = 0; vx = 0; vy = 0; face = 90; dash = 0; ready = 0; safe = 0; swing = 0; hopping = 0; down = false;
-  foes: Foe[] = []; shots: Shot[] = []; bolts: Bolt[] = []; rings: Ring[] = []; drops: Drop[] = []; pots: Pot[] = []; things: Thing[] = [];
+  foes: Foe[] = []; shots: Shot[] = []; bolts: Bolt[] = []; rings: Ring[] = []; drops: Drop[] = []; pots: Pot[] = []; crates: Crate[] = []; glows: Glow[] = []; things: Thing[] = [];
   /** What the slate says: a question, the wanted number, or nothing. */
   board: { ask?: Ask; want?: number; sort?: true; sum?: string } | null = null;
   /** Rows of the bridge that carry him already. */
@@ -69,16 +73,16 @@ export class Arena {
   constructor(room: Room, gear: Gear, tutor: Tutor, from: Way | null, done: boolean) {
     this.room = room; this.gear = gear; this.tutor = tutor;
     this.d = dice(room.seed + 5);
-    this.open = done || !['fight', 'lock', 'bridge', 'lamps', 'scales', 'boss'].includes(room.kind);
+    this.open = done || !['start', 'fight', 'lock', 'bridge', 'lamps', 'scales', 'boss'].includes(room.kind);
     const door = from ? DOORS[from] : { x: 0, y: -150 };
-    this.x = clamp(door.x, FLOOR.left + 34, FLOOR.right - 34); this.y = clamp(door.y, FLOOR.bottom + 34, FLOOR.top - 26);
+    this.x = clamp(door.x, FLOOR.left + 34, FLOOR.right - 34); this.y = clamp(door.y, FLOOR.bottom + 34, FLOOR.top - 46);
     if (from) this.face = { up: 270, down: 90, left: 0, right: 180 }[from];
     this.pillars = room.kind === 'fight' ? PLANS[room.plan] : [];
-    if (room.kind === 'fight' || room.kind === 'start') this.placePots();
-    if (room.kind === 'start') this.add('start', 0, -20, '');
+    this.furnish(done);
+    if (room.kind === 'start') this.add('start', 0, -20, '').lit = done;
     if (room.kind === 'spring') this.add('spring', 0, 20, '').lit = done;
     if (done) { this.wave = room.waves.length; if (room.kind === 'bridge') this.rows = 4; return; }
-    if (room.kind === 'lock') this.pose(this.tutor.next(this.level()));
+    if (room.kind === 'lock' || room.kind === 'start') this.pose(this.tutor.next(this.level()));
     if (room.kind === 'bridge') this.layRow(this.d.int(4, 18));
     if (room.kind === 'lamps') this.setLamps();
     if (room.kind === 'scales') this.setWeights();
@@ -94,9 +98,24 @@ export class Arena {
     this.things.push(t);
     return t;
   }
-  private placePots(): void {
-    const corners: [number, number][] = [[-196, 178], [196, 178], [-196, -386], [196, -386], [-152, 180], [152, -386]];
-    for (const [x, y] of this.d.shuffle(corners).slice(0, 3)) this.pots.push({ id: this.ids++, x, y, whole: true });
+  /** What stands about: things that break, things to push, and lights along the walls. */
+  private furnish(done: boolean): void {
+    const { kind } = this.room, d = this.d, corners: [number, number][] = [[-198, 172], [198, 172], [-198, -388], [198, -388], [-154, 176], [154, 176], [-154, -390], [154, -390], [-200, -344], [200, -344], [-200, 126], [200, 126]];
+    if (kind !== 'bridge' && kind !== 'boss') for (const [x, y] of d.shuffle(corners).slice(0, kind === 'fight' ? 6 : 4)) this.pots.push({ id: this.ids++, x, y, whole: true });
+    if (kind === 'fight') {
+      const spots: [number, number][] = [[-64, 116], [64, 116], [-140, -200], [140, 6], [-60, -330], [62, -330], [-140, 6], [140, -200]];
+      for (const [x, y] of d.shuffle(spots)) if (this.crates.length < 3 && this.pillars.every(([px, py, r]) => far(x, y, px, py) > r + 62)) this.crates.push({ id: this.ids++, x, y });
+    }
+    const sides = kind === 'bridge' ? [[-210, 160], [210, 160], [-210, -300], [210, -300]] : [[-212, 60], [212, 60], [-212, -190], [212, -190], [-212, -290], [212, -290]];
+    for (const [x, y] of sides) this.glows.push({ id: this.ids++, x, y, lit: done });
+  }
+  /** Moves a crate as far as walls, pillars and other crates let it. */
+  private shove(c: Crate, dx: number, dy: number): void {
+    const x = clamp(c.x + dx, FLOOR.left + CRATE_R, FLOOR.right - CRATE_R), y = clamp(c.y + dy, FLOOR.bottom + CRATE_R, FLOOR.top - CRATE_R - 12);
+    if (this.pillars.some(([px, py, r]) => far(x, y, px, py) < r + CRATE_R) || this.crates.some((o) => o !== c && far(x, y, o.x, o.y) < CRATE_R * 2)) return;
+    c.x = x; c.y = y;
+    // Never left standing in a doorway.
+    for (const way of Object.keys(this.room.exits) as Way[]) { const q = DOORS[way], n = far(c.x, c.y, q.x, q.y); if (n < 78) { if (q.x) c.y += c.y >= q.y ? 4 : -4; else c.x += c.x >= q.x ? 4 : -4; } }
   }
 
   // ───────── What the rooms ask ─────────
@@ -149,10 +168,10 @@ export class Arena {
       if (right) {
         this.solved(t, q);
         this.things = this.things.filter((o) => o.kind !== 'stone'); this.board = null; this.tries = 0;
-        if (boss) { this.say({ e: 'beam', x: t.x, y: t.y, foe: boss }); this.act(boss, 'dizzy', 4.2); this.shots = []; } else this.clear();
+        if (boss) { this.say({ e: 'beam', x: t.x, y: t.y, foe: boss }); this.act(boss, 'dizzy', 4.2); this.shots = []; } else { const lamp = this.things.find((o) => o.kind === 'start'); if (lamp) { lamp.lit = true; this.say({ e: 'lamp', thing: lamp }); } this.clear(); }
       } else {
         this.missed(t, q, t.index, q.why, null);
-        if (boss) this.burst(boss, 10, 120); else if (this.foes.length < 5) this.wake(2);
+        if (boss) this.burst(boss, 10, 120); else if (this.tries > 1 && this.foes.length < 5 && this.room.kind !== 'start') this.wake(1);
         this.pose(tutor.again(q, this.level()));
       }
     } else if (t.kind === 'lamp') {
@@ -164,7 +183,8 @@ export class Arena {
       } else {
         const order = lamps.sort((a, b) => a.index - b.index).map((o) => o.face);
         this.missed(t, null, 0, [order.join('<')], 'lamps');
-        this.wake(2); this.setLamps();
+        if (this.tries > 1) this.wake(1);
+        this.setLamps();
       }
     } else if (t.kind === 'weight') {
       t.lit = !t.lit; this.say({ e: 'light', thing: t });
@@ -174,7 +194,7 @@ export class Arena {
         this.missed(t, null, 0, [...on.map((o) => (o.face === String(o.worth) ? '' : `${o.face}=${o.worth}`)).filter(Boolean), `${on.map((o) => o.worth).join('+')}=${sum}`], 'weights');
         for (const o of on) o.lit = false;
         this.board!.sum = ''; this.say({ e: 'board' });
-        if (this.foes.length < 3) this.wake(1);
+        if (this.tries > 1 && this.foes.length < 3) this.wake(1);
       }
     } else if (t.kind === 'plank') {
       const ok = t.worth === this.board!.want, from = this.y;
@@ -310,9 +330,21 @@ export class Arena {
   /** Keeps something inside the walls and out of the pillars; true when it ran into one. */
   private keepIn(o: { x: number; y: number }, r: number): boolean {
     let hit = false;
-    const x = clamp(o.x, FLOOR.left + r, FLOOR.right - r), y = clamp(o.y, FLOOR.bottom + r, FLOOR.top - r);
+    // The slate hangs over the upper wall: his head stays below it.
+    const x = clamp(o.x, FLOOR.left + r, FLOOR.right - r), y = clamp(o.y, FLOOR.bottom + r, FLOOR.top - Math.max(r, 40));
     if (x !== o.x || y !== o.y) { hit = true; o.x = x; o.y = y; }
-    const round = (px: number, py: number, pr: number): void => { const n = far(o.x, o.y, px, py), gap = pr + r - n; if (gap > 0) { hit = true; const u = n || 1; o.x += ((o.x - px) / u) * gap; o.y += ((o.y - py) / u) * gap; } };
+    const hero = (o as unknown) === this;
+    // Whoever walks straight into something round slips past it on the side.
+    const round = (px: number, py: number, pr: number): void => {
+      const n = far(o.x, o.y, px, py), gap = pr + r - n; if (gap <= 0) return;
+      hit = true; const u = n || 1, ux = (o.x - px) / u, uy = (o.y - py) / u;
+      o.x += ux * gap; o.y += uy * gap;
+      if (hero && Math.hypot(this.vx, this.vy) > 60) { const into = -(this.vx * ux + this.vy * uy), side = -this.vx * uy + this.vy * ux; if (into > 0 && Math.abs(side) < into * 0.6) { const s = side < 0 ? -1.6 : 1.6; o.x -= uy * s; o.y += ux * s; } }
+    };
+    for (const c of this.crates) {
+      if (hero) { const n = far(o.x, o.y, c.x, c.y), gap = CRATE_R + r - n; if (gap > 0) { const u = n || 1; this.shove(c, ((c.x - o.x) / u) * gap * 0.7, ((c.y - o.y) / u) * gap * 0.7); } }
+      round(c.x, c.y, CRATE_R);
+    }
     for (const [px, py, pr] of this.pillars) round(px, py, pr);
     for (const t of this.things) if (t.kind === 'chest' || t.kind === 'spring' || t.kind === 'start' || t.kind === 'lamp' || t.kind === 'stone') round(t.x, t.y, t.kind === 'stone' ? 24 : 28);
     return hit;
@@ -377,7 +409,7 @@ export class Arena {
     for (const f of [...this.foes]) this.foe(f, t);
     for (const s of this.shots) {
       s.x += s.vx * t; s.y += s.vy * t; s.life -= t;
-      if (s.x < FLOOR.left || s.x > FLOOR.right || s.y < FLOOR.bottom || s.y > FLOOR.top || this.pillars.some(([x, y, r]) => far(x, y, s.x, s.y) < r)) s.life = 0;
+      if (s.x < FLOOR.left || s.x > FLOOR.right || s.y < FLOOR.bottom || s.y > FLOOR.top || this.pillars.some(([x, y, r]) => far(x, y, s.x, s.y) < r) || this.crates.some((c) => far(c.x, c.y, s.x, s.y) < CRATE_R)) s.life = 0;
       else if (this.dash <= 0 && far(s.x, s.y, this.x, this.y) < s.r + HERO_R - 5) { if (this.safe <= 0) s.life = 0; this.hurt(); }
     }
     this.shots = this.shots.filter((s) => s.life > 0);
@@ -391,6 +423,7 @@ export class Arena {
       if (n < 26 && p.age > 0.2) { p.age = 99; if (p.kind === 'half') this.gear.hp = Math.min(this.gear.full, this.gear.hp + 1); else this.gear.score += 5; this.say({ e: 'take', kind: p.kind, x: p.x, y: p.y }); }
     }
     this.drops = this.drops.filter((p) => p.age < 40);
+    for (const g of this.glows) if (!g.lit && far(g.x, g.y, this.x, this.y) < 74) { g.lit = true; this.gear.score += 2; this.say({ e: 'glow', x: g.x, y: g.y }); }
     // The next group of a fight.
     if (this.room.kind === 'fight' && !this.open && !this.foes.length) {
       this.pause -= dt;
@@ -406,7 +439,7 @@ export class Arena {
     if (this.hopping > 0 || this.dash > 0) return null;
     for (const t of this.things) {
       if (t.gone || (t.kind === 'chest' && t.lit) || (t.kind === 'lamp' && t.lit)) continue;
-      if (t.kind === 'start' && this.gear.hp >= this.gear.full) continue;
+      if (t.kind === 'start' && (!t.lit || this.gear.hp >= this.gear.full)) continue;
       if (t.kind === 'chest' && this.things.some((o) => o.kind === 'chest' && o.lit)) continue;
       if (t.kind === 'plank') { const n = Math.abs(t.x - this.x); if (t.y - this.y < 92 && n < 76 && n < least) { best = t; least = n; } continue; }
       const n = far(t.x, t.y, this.x, this.y);
@@ -427,7 +460,7 @@ export class Arena {
     if (!this.open) return;
     for (const way of ['up', 'down', 'left', 'right'] as Way[]) {
       const d = DOORS[way];
-      if (this.room.exits[way] === undefined || far(this.x, this.y, d.x, d.y) > 40) continue;
+      if (this.room.exits[way] === undefined || (d.x ? Math.abs(this.x - d.x) > 40 || Math.abs(this.y - d.y) > 40 : Math.abs(this.x) > 54 || Math.abs(this.y - d.y) > 58)) continue;
       if ((way === 'up' && this.vy > 30) || (way === 'down' && this.vy < -30) || (way === 'left' && this.vx < -30) || (way === 'right' && this.vx > 30)) { this.say({ e: 'exit', way }); return; }
     }
   }
