@@ -1,4 +1,4 @@
-// What the visitor chose on this device: language, theme, rows per page. Kept in the browser, never sent to the server.
+// What the visitor chose on this device: language, theme, rows per page, which groups of a console menu are open. Kept in the browser, never sent to the server.
 // Server data (who is signed in, games, lists) does not belong here.
 
 import { create } from 'zustand';
@@ -14,9 +14,12 @@ interface Settings {
   lang: Lang;
   theme: Theme;
   pageSize: number;
+  /** Groups of the console menus ("admin.users") that are open or were closed by hand. A group not listed was never opened. */
+  menuOpen: Record<string, boolean>;
   setLang: (lang: Lang) => void;
   setTheme: (theme: Theme) => void;
   setPageSize: (pageSize: number) => void;
+  setMenuOpen: (group: string, open: boolean) => void;
 }
 
 /** A value kept under one of the keys used before the store existed; read once so nobody loses a choice. */
@@ -48,14 +51,16 @@ export const useSettings = create<Settings>()(
       lang: firstLang(),
       theme: firstTheme(),
       pageSize: Number(old('mw.pageSize')) || 10,
+      menuOpen: {},
       setLang: (lang) => set({ lang }),
       setTheme: (theme) => set({ theme }),
       setPageSize: (pageSize) => set({ pageSize }),
+      setMenuOpen: (group, open) => set((s) => (s.menuOpen[group] === open ? s : { menuOpen: { ...s.menuOpen, [group]: open } })),
     }),
     {
       name: 'nendory.settings',
       version: 1,
-      partialize: (s) => ({ lang: s.lang, theme: s.theme, pageSize: s.pageSize }),
+      partialize: (s) => ({ lang: s.lang, theme: s.theme, pageSize: s.pageSize, menuOpen: s.menuOpen }),
       // A stored value the site no longer knows falls back to the starting one.
       merge: (kept, now) => {
         const k = (kept ?? {}) as Partial<Settings>;
@@ -64,6 +69,7 @@ export const useSettings = create<Settings>()(
           lang: k.lang === 'en' || k.lang === 'ja' || k.lang === 'zh' ? k.lang : now.lang,
           theme: THEME_CHOICE && THEME_IDS.includes(k.theme as Theme) ? (k.theme as Theme) : now.theme,
           pageSize: Number(k.pageSize) > 0 ? Number(k.pageSize) : now.pageSize,
+          menuOpen: k.menuOpen && typeof k.menuOpen === 'object' ? Object.fromEntries(Object.entries(k.menuOpen).filter(([, v]) => typeof v === 'boolean')) : now.menuOpen,
         };
       },
     },

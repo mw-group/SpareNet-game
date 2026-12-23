@@ -232,17 +232,22 @@ export function PlayerShell({ children }: { children: ReactNode }) {
 
 interface MenuGroup { key: string; icon: LucideIcon; label: string; items: { to: string; label: string; count?: number }[] }
 
-function SideMenu({ groups, onPick }: { groups: MenuGroup[]; onPick?: () => void }) {
+function SideMenu({ id, groups, onPick }: { id: string; groups: MenuGroup[]; onPick?: () => void }) {
   const path = usePath();
   const holds = (g: MenuGroup) => g.items.some((i) => i.to === path);
-  const [open, setOpen] = useState<Record<string, boolean>>({});
-  // The group of the current page is always open; others stay as the person left them.
-  const isOpen = (g: MenuGroup) => open[g.key] ?? holds(g);
+  const open = useSettings((s) => s.menuOpen);
+  const setOpen = useSettings((s) => s.setMenuOpen);
+  const name = (g: MenuGroup) => `${id}.${g.key}`;
+  // Arriving on a page opens its group, and the group then stays open on other pages too:
+  // a group closes only when the person closes it. The store keeps this over a reload.
+  const here = groups.find(holds);
+  useEffect(() => { if (here) setOpen(name(here), true); }, [id, here?.key]);
+  const isOpen = (g: MenuGroup) => open[name(g)] ?? holds(g);
   return (
     <nav className="flex flex-col gap-1 p-3">
       {groups.map((g) => (
         <div key={g.key}>
-          <button type="button" onClick={() => setOpen({ ...open, [g.key]: !isOpen(g) })}
+          <button type="button" aria-expanded={isOpen(g)} data-menu-group={g.key} onClick={() => setOpen(name(g), !isOpen(g))}
             className="flex h-11 w-full items-center gap-3 rounded-xl px-3 text-left font-medium text-dim hover:bg-soft hover:text-ink">
             <g.icon size={20} /><span className="flex-1 truncate">{g.label}</span>
             <ChevronRight size={16} className={cx('text-mute transition', isOpen(g) && 'rotate-90')} />
@@ -264,7 +269,7 @@ function SideMenu({ groups, onPick }: { groups: MenuGroup[]; onPick?: () => void
   );
 }
 
-function ConsoleShell({ tag, home, groups, side, children }: { tag: string; home: string; groups: MenuGroup[]; side?: ReactNode; children: ReactNode }) {
+function ConsoleShell({ id, tag, home, groups, side, children }: { id: string; tag: string; home: string; groups: MenuGroup[]; side?: ReactNode; children: ReactNode }) {
   const t = useT();
   const path = usePath();
   const [drawer, setDrawer] = useState(false);
@@ -274,7 +279,7 @@ function ConsoleShell({ tag, home, groups, side, children }: { tag: string; home
     <div className="flex min-h-full">
       <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-line bg-panel lg:flex">
         <div className="flex h-16 items-center px-4"><Brand to={home} tag={tag} /></div>
-        <div className="flex-1 overflow-y-auto"><SideMenu groups={groups} /></div>
+        <div className="flex-1 overflow-y-auto"><SideMenu id={id} groups={groups} /></div>
         {side && <div className="border-t border-line p-3">{side}</div>}
       </aside>
       {drawer && (
@@ -285,7 +290,7 @@ function ConsoleShell({ tag, home, groups, side, children }: { tag: string; home
               <Brand to={home} tag={tag} />
               <IconButton label={t('common.close')} onClick={() => setDrawer(false)}><X size={20} /></IconButton>
             </div>
-            <div className="flex-1 overflow-y-auto"><SideMenu groups={groups} onPick={() => setDrawer(false)} /></div>
+            <div className="flex-1 overflow-y-auto"><SideMenu id={id} groups={groups} onPick={() => setDrawer(false)} /></div>
             {side && <div className="border-t border-line p-3">{side}</div>}
           </aside>
         </div>
@@ -376,7 +381,7 @@ export function StudioShell({ children }: { children: ReactNode }) {
       <div className="mt-1 text-xs text-mute">{t('layouts.invitedCreatorsStartWith')}</div>
     </div>
   );
-  return <ConsoleShell tag={t('common.studio')} home="/studio" groups={groups} side={side}><Gate need="creator">{children}</Gate></ConsoleShell>;
+  return <ConsoleShell id="studio" tag={t('common.studio')} home="/studio" groups={groups} side={side}><Gate need="creator">{children}</Gate></ConsoleShell>;
 }
 
 export function AdminShell({ children }: { children: ReactNode }) {
@@ -404,5 +409,5 @@ export function AdminShell({ children }: { children: ReactNode }) {
     ] },
   ];
   const side = <div className="flex items-center gap-2 px-1 text-[13px] text-dim"><ShieldCheck size={16} />{t('layouts.companyStaffOnly')}</div>;
-  return <ConsoleShell tag={t('layouts.admin')} home="/admin" groups={groups} side={side}><Gate need="admin">{children}</Gate></ConsoleShell>;
+  return <ConsoleShell id="admin" tag={t('layouts.admin')} home="/admin" groups={groups} side={side}><Gate need="admin">{children}</Gate></ConsoleShell>;
 }
