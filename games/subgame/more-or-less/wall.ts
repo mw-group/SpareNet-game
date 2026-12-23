@@ -29,7 +29,7 @@ function show(l: Lang): void {
   const given = list.reduce((n, q) => n + q.hearts.filter((h) => h === me).length, 0), most = Math.max(1, ...list.map((q) => q.hearts.length));
   PLACES.forEach((at, i) => {
     const q = list[from + i]; boards[i].clear(); if (!q) return;
-    const k = W / BOARD.width; boards[i].set(q.strokes.map((t) => ({ c: t.c, w: Math.max(2, t.w * k), p: t.p.map((v) => Math.round(v * k)) })));
+    const k = W / BOARD.width; boards[i].set(q.strokes.map((t) => ({ c: t.c, w: Math.max(2.6, t.w * k), p: t.p.map((v) => Math.round(v * k)) })));
     p.plate(at.x, at.y - 18, W + 12, H + 48, 'paper', -20);
     if (has(i % 2 ? 'mag_star' : 'mag_fish')) p.picture(at.x, at.y + H / 2 + 6, i % 2 ? 'mag_star' : 'mag_fish', i % 2 ? 34 : 44, 34, 20);
     p.text(at.x - W / 2 + 6, at.y - H / 2 - 14, said(q.word, l), 19, { align: 'left', width: 150 });

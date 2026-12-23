@@ -5,7 +5,7 @@ import { CATS } from './cast';
 
 export const COLORS = { ink: '#2f3b46', cream: '#fffaf0', red: '#e5554a', teal: '#2f8f86', gold: '#f3b52f', pale: '#6d7d86', mint: '#b9e0d2', paper: '#fffdf8' };
 /** Pictures painted for the game (art-tool/manifests/more-or-less.json). */
-const PAINTED: string[] = [...CATS.map((c) => `cat_${c.id}`), 'back', 'btn', 'btn_main', 'i_eraser', 'i_undo', 'i_bin'];
+const PAINTED: string[] = [...CATS.map((c) => `cat_${c.id}`), 'back', 'panel', 'btn', 'btn_main', 'i_eraser', 'i_undo', 'i_bin', 'i_pen', 'i_heart', 'i_crown', 'i_eye', 'mag_star', 'mag_fish'];
 export const IMAGES: Record<string, string> = Object.fromEntries(PAINTED.map((n) => [n, `${n}.png`]));
 export const has = (name: string): boolean => name in IMAGES;
 export const catPicture = (cat: number): string => `cat_${CATS[cat].id}`;
@@ -26,7 +26,7 @@ export const DOOR: SkinStyle = {
     card: { ...key, color: '#fffdf6', color2: '#fbf3df', edge: 5, edgeColor: '#c3b48e', border: { color: '#e8dcbd', width: 2 }, shadow: { color: '#1b3a3655', dy: 4, blur: 6 }, text: { size: 30, color: COLORS.ink, outline: undefined } },
     bare: { ...own, color: '#fffaf000', color2: '#fffaf000', border: undefined, shadow: undefined, press: 'shrink' },
   },
-  panel: { color: '#fffaf0', color2: '#f8efdc', radius: 20, border: { color: '#7fb8ab', width: 5 }, shadow: { color: '#1b3a3666', dy: 6, blur: 10 }, ...board('panel', [28, 28, 28, 28]) },
+  panel: { color: '#fffaf0', color2: '#f8efdc', radius: 20, border: { color: '#7fb8ab', width: 5 }, shadow: { color: '#1b3a3666', dy: 6, blur: 10 }, ...board('panel', [56, 46, 56, 46]) },
   panels: {
     paper: { ...own, color: COLORS.paper, color2: COLORS.paper, radius: 5, border: { color: '#dfe6df', width: 2 }, shadow: { color: '#1b3a3670', dy: 5, blur: 9 } },
     glass: { ...own, color: '#22524cc8', color2: '#22524cc8', radius: 14, border: { color: '#ffffff44', width: 2 }, shadow: undefined },
