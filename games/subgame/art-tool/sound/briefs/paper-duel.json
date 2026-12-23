@@ -1,5 +1,6 @@
 {
  "title": "Paper Duel",
+ "zh": "纸上对决",
  "game": "A card battle on a school desk. You fold paper animals from cards and set them on three places of the desk; they fight each turn against the enemy opposite, such as a stapler, scissors, an ink bottle and at last a paper shredder. Folding a new animal over an old one makes it stronger. You win a row of battles, choose new cards and rest between them.",
  "player": "Someone who likes to plan, a quarter of an hour. He should feel clever, tense when the enemy strikes, and attached to his little paper zoo.",
  "mood": "The adventure a bored pupil imagines at his desk: everything is paper and stationery, but it is serious to those who fight. Playful tension.",
@@ -7,7 +8,8 @@
   {
    "name": "desk",
    "seconds": 80,
-   "what": "The battles. Sly and tense, like a duel in miniature, but light enough to think for a quarter of an hour."
+   "what": "The battles. Sly and tense, like a duel in miniature, but light enough to think for a quarter of an hour.",
+   "zh": "书桌上的曲子"
   }
  ],
  "effects": [
@@ -15,145 +17,168 @@
    "name": "tap",
    "seconds": 0.12,
    "often": "on every button",
-   "what": "You touch a button."
+   "what": "You touch a button.",
+   "zh": "按钮"
   },
   {
    "name": "nope",
    "seconds": 0.25,
    "often": "now and then",
-   "what": "Not enough folds left, or no place. A kind no."
+   "what": "Not enough folds left, or no place. A kind no.",
+   "zh": "不行"
   },
   {
    "name": "draw",
    "seconds": 0.16,
    "often": "5 times in a row each turn",
    "what": "A card comes into your hand.",
-   "count": 4
+   "count": 4,
+   "zh": "抽牌"
   },
   {
    "name": "pick",
    "seconds": 0.12,
    "often": "every 2 s",
    "what": "You lift a card and look at it.",
-   "count": 2
+   "count": 2,
+   "zh": "拿起牌"
   },
   {
    "name": "play",
    "seconds": 0.22,
    "often": "every 5 s",
    "what": "You put a card down. Decided.",
-   "count": 2
+   "count": 2,
+   "zh": "出牌"
   },
   {
    "name": "fold",
    "seconds": 0.4,
    "often": "every 10 s",
    "what": "The paper folds itself into an animal and stands up. It lives!",
-   "count": 2
+   "count": 2,
+   "zh": "折成动物"
   },
   {
    "name": "crease",
    "seconds": 0.45,
    "often": "every 20 s",
-   "what": "A second fold makes the animal stronger. A firm, precious crease."
+   "what": "A second fold makes the animal stronger. A firm, precious crease.",
+   "zh": "再折一次"
   },
   {
    "name": "hit",
    "seconds": 0.22,
    "often": "every second in a turn",
    "what": "Your animals hit the enemy.",
-   "count": 4
+   "count": 4,
+   "zh": "打中敌人"
   },
   {
    "name": "smash",
    "seconds": 0.35,
    "often": "now and then",
-   "what": "The enemy crushes one of your animals."
+   "what": "The enemy crushes one of your animals.",
+   "zh": "动物被压坏"
   },
   {
    "name": "hurt",
    "seconds": 0.5,
    "often": "every 10 s",
-   "what": "The blow goes through and hits you. This must be felt."
+   "what": "The blow goes through and hits you. This must be felt.",
+   "zh": "自己受伤"
   },
   {
    "name": "block",
    "seconds": 0.28,
    "often": "every 5 s",
    "what": "The blow is stopped. Safe.",
-   "count": 2
+   "count": 2,
+   "zh": "挡住"
   },
   {
    "name": "guard",
    "seconds": 0.4,
    "often": "now and then",
-   "what": "Protection is set up for you."
+   "what": "Protection is set up for you.",
+   "zh": "架起保护"
   },
   {
    "name": "mend",
    "seconds": 0.6,
    "often": "now and then",
-   "what": "You are healed, tears are glued."
+   "what": "You are healed, tears are glued.",
+   "zh": "修补"
   },
   {
    "name": "stick",
    "seconds": 0.3,
    "often": "now and then",
-   "what": "Glue or tape holds the enemy."
+   "what": "Glue or tape holds the enemy.",
+   "zh": "粘住敌人"
   },
   {
    "name": "cut",
    "seconds": 0.35,
    "often": "now and then",
-   "what": "Scissors cut."
+   "what": "Scissors cut.",
+   "zh": "剪刀"
   },
   {
    "name": "soak",
    "seconds": 0.5,
    "often": "now and then",
-   "what": "Ink or water soaks through paper and weakens it."
+   "what": "Ink or water soaks through paper and weakens it.",
+   "zh": "浸湿"
   },
   {
    "name": "blow",
    "seconds": 0.8,
    "often": "now and then",
-   "what": "A gust of wind goes over the desk and moves everything."
+   "what": "A gust of wind goes over the desk and moves everything.",
+   "zh": "一阵风"
   },
   {
    "name": "tear",
    "seconds": 0.45,
    "often": "now and then",
-   "what": "A card is torn up and gone for ever."
+   "what": "A card is torn up and gone for ever.",
+   "zh": "撕掉牌"
   },
   {
    "name": "grow",
    "seconds": 0.6,
    "often": "now and then",
-   "what": "Someone becomes stronger and larger. If it is the enemy: beware."
+   "what": "Someone becomes stronger and larger. If it is the enemy: beware.",
+   "zh": "变强"
   },
   {
    "name": "turn",
    "seconds": 0.6,
    "often": "every 20 s",
-   "what": "Your turn begins again."
+   "what": "Your turn begins again.",
+   "zh": "轮到你"
   },
   {
    "name": "win",
    "seconds": 2.0,
    "often": "every 2 minutes",
-   "what": "The enemy is beaten and falls over. A new card as reward."
+   "what": "The enemy is beaten and falls over. A new card as reward.",
+   "zh": "打败敌人"
   },
   {
    "name": "clear",
    "seconds": 3.4,
    "often": "once",
-   "what": "The whole row is won, even the shredder. Hero of the desk!"
+   "what": "The whole row is won, even the shredder. Hero of the desk!",
+   "zh": "全部通过"
   },
   {
    "name": "lose",
    "seconds": 2.0,
    "often": "once",
-   "what": "Your heart is used up. A crumpled sheet; take a new one."
+   "what": "Your heart is used up. A crumpled sheet; take a new one.",
+   "zh": "输了"
   }
  ]
 }

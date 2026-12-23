@@ -1,5 +1,6 @@
 {
  "title": "Tide Cards",
+ "zh": "潮汐接龙",
  "game": "A solitaire card game on the beach. Take cards that are one higher or lower than the open one. Every black card lets the water rise by a row, every red one lets it fall, and wet cards cannot be taken. Long rows give a bucket that pushes the water back.",
  "player": "Someone who plays patience to relax and likes a small extra twist. One hand, five minutes, holiday in the head.",
  "mood": "A lazy seaside afternoon, sun on wet sand, no hurry. The sea takes part in the game like a good-natured opponent.",
@@ -7,7 +8,8 @@
   {
    "name": "beach",
    "seconds": 85,
-   "what": "The whole game. Holiday: relaxed, swaying with the waves, cheerful without being loud."
+   "what": "The whole game. Holiday: relaxed, swaying with the waves, cheerful without being loud.",
+   "zh": "沙滩的曲子"
   }
  ],
  "effects": [
@@ -15,77 +17,89 @@
    "name": "tap",
    "seconds": 0.12,
    "often": "on every button",
-   "what": "You touch a button."
+   "what": "You touch a button.",
+   "zh": "按钮"
   },
   {
    "name": "nope",
    "seconds": 0.25,
    "often": "now and then",
-   "what": "This card does not fit. A kind no."
+   "what": "This card does not fit. A kind no.",
+   "zh": "不行"
   },
   {
    "name": "take",
    "seconds": 0.25,
    "often": "every 2 s",
    "what": "You take a card that fits; the game plays it higher with every card in a row. The pleasure of a long row.",
-   "count": 3
+   "count": 3,
+   "zh": "拿牌"
   },
   {
    "name": "turn",
    "seconds": 0.22,
    "often": "every 10 s",
    "what": "You turn a new card from the stock.",
-   "count": 2
+   "count": 2,
+   "zh": "翻牌"
   },
   {
    "name": "undo",
    "seconds": 0.3,
    "often": "now and then",
-   "what": "One move back."
+   "what": "One move back.",
+   "zh": "撤回"
   },
   {
    "name": "up",
    "seconds": 0.9,
    "often": "every 5 s",
    "what": "The water rises by a row. A soft wave, slight worry.",
-   "count": 2
+   "count": 2,
+   "zh": "涨潮"
   },
   {
    "name": "down",
    "seconds": 0.9,
    "often": "every 5 s",
    "what": "The water falls by a row. Relief.",
-   "count": 2
+   "count": 2,
+   "zh": "退潮"
   },
   {
    "name": "splash",
    "seconds": 0.5,
    "often": "now and then",
-   "what": "You tapped a card that lies under water."
+   "what": "You tapped a card that lies under water.",
+   "zh": "牌在水下"
   },
   {
    "name": "bucket",
    "seconds": 0.9,
    "often": "every 30 s",
-   "what": "You scoop the water away with the bucket. Power over the sea."
+   "what": "You scoop the water away with the bucket. Power over the sea.",
+   "zh": "用水桶"
   },
   {
    "name": "star",
    "seconds": 0.7,
    "often": "up to three in a row at the end",
-   "what": "A star appears on the result, up to three one after another; the game plays the same file a little higher each time."
+   "what": "A star appears on the result, up to three one after another; the game plays the same file a little higher each time.",
+   "zh": "星星"
   },
   {
    "name": "win",
    "seconds": 2.4,
    "often": "once",
-   "what": "The beach is cleared. Sun, holiday."
+   "what": "The beach is cleared. Sun, holiday.",
+   "zh": "过关"
   },
   {
    "name": "lose",
    "seconds": 1.8,
    "often": "once",
-   "what": "No card fits any more, the tide keeps the rest."
+   "what": "No card fits any more, the tide keeps the rest.",
+   "zh": "没过关"
   }
  ]
 }

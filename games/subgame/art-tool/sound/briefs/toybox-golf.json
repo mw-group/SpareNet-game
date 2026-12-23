@@ -68,8 +68,8 @@
    "name": "cling",
    "seconds": 0.45,
    "often": "now and then",
-   "what": "Magnetic tape wraps itself around the ball.",
-   "zh": "缠上磁带"
+   "what": "A magnet catches the magnetic ball and holds it fast. Got you!",
+   "zh": "被磁铁吸住"
   },
   {
    "name": "stick",
@@ -89,8 +89,8 @@
    "name": "magnet",
    "seconds": 0.5,
    "often": "now and then",
-   "what": "A magnet pulls the ball. An invisible force.",
-   "zh": "磁铁吸"
+   "what": "The ball rolls over magnetic tape, the tape wraps itself around it: it is magnetic now.",
+   "zh": "缠上磁带"
   },
   {
    "name": "door",

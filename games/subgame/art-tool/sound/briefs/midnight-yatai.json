@@ -1,5 +1,6 @@
 {
  "title": "Midnight Yatai",
+ "zh": "深夜屋台",
  "game": "A match-three game at a Japanese food stall late at night. You swap ingredients so that three of a kind go into the pot, and so cook the dishes your guests have ordered: tired office workers, a cat, a ghost now and then. Combinations make a skewer that clears a line, an ember that clears around itself, or the big pot.",
  "player": "Someone who unwinds after a long day. He wants cosiness and an appetite, and the fun of a long chain of matches.",
  "mood": "Steam under a warm lamp, a dark street, light rain perhaps. Homely, a bit melancholy, with the humour of regulars who know each other.",
@@ -7,7 +8,8 @@
   {
    "name": "night",
    "seconds": 80,
-   "what": "The whole game. The stall at one in the morning: easy-going, warm, one would like to sit down there."
+   "what": "The whole game. The stall at one in the morning: easy-going, warm, one would like to sit down there.",
+   "zh": "屋台的曲子"
   }
  ],
  "effects": [
@@ -15,156 +17,181 @@
    "name": "tap",
    "seconds": 0.12,
    "often": "on every button",
-   "what": "You touch a button."
+   "what": "You touch a button.",
+   "zh": "按钮"
   },
   {
    "name": "nope",
    "seconds": 0.25,
    "often": "now and then",
-   "what": "That is not possible now. A kind no."
+   "what": "That is not possible now. A kind no.",
+   "zh": "不行"
   },
   {
    "name": "swap",
    "seconds": 0.18,
    "often": "every 3 s",
    "what": "Two ingredients change places.",
-   "count": 3
+   "count": 3,
+   "zh": "交换食材"
   },
   {
    "name": "land",
    "seconds": 0.12,
    "often": "up to 5 times a second",
    "what": "Ingredients drop into place. Very soft.",
-   "count": 4
+   "count": 4,
+   "zh": "食材落下"
   },
   {
    "name": "match1",
    "seconds": 0.45,
    "often": "every 3 s",
-   "what": "Three of a kind go into the pot. Appetising and satisfying."
+   "what": "Three of a kind go into the pot. Appetising and satisfying.",
+   "zh": "第一次消除"
   },
   {
    "name": "match2",
    "seconds": 0.45,
    "often": "every 5 s",
-   "what": "The next match falls by itself. A step higher."
+   "what": "The next match falls by itself. A step higher.",
+   "zh": "连锁二"
   },
   {
    "name": "match3",
    "seconds": 0.45,
    "often": "now and then",
-   "what": "Third in the chain, a step higher."
+   "what": "Third in the chain, a step higher.",
+   "zh": "连锁三"
   },
   {
    "name": "match4",
    "seconds": 0.5,
    "often": "now and then",
-   "what": "Fourth in the chain, a step higher."
+   "what": "Fourth in the chain, a step higher.",
+   "zh": "连锁四"
   },
   {
    "name": "match5",
    "seconds": 0.5,
    "often": "rare",
-   "what": "Fifth in the chain, a step higher."
+   "what": "Fifth in the chain, a step higher.",
+   "zh": "连锁五"
   },
   {
    "name": "match6",
    "seconds": 0.6,
    "often": "rare",
-   "what": "Sixth and more. Everyone at the stall looks up."
+   "what": "Sixth and more. Everyone at the stall looks up.",
+   "zh": "连锁六以上"
   },
   {
    "name": "collect",
    "seconds": 0.18,
    "often": "up to 5 times a second",
    "what": "An ordered ingredient flies to the order.",
-   "count": 3
+   "count": 3,
+   "zh": "飞向订单"
   },
   {
    "name": "special",
    "seconds": 0.6,
    "often": "every 20 s",
-   "what": "Your match made a special piece."
+   "what": "Your match made a special piece.",
+   "zh": "做出特殊食材"
   },
   {
    "name": "skewer",
    "seconds": 0.5,
    "often": "now and then",
-   "what": "The skewer shoots through a whole line."
+   "what": "The skewer shoots through a whole line.",
+   "zh": "竹签穿过一行"
   },
   {
    "name": "ember",
    "seconds": 0.8,
    "often": "now and then",
-   "what": "The ember flares up and clears everything around it."
+   "what": "The ember flares up and clears everything around it.",
+   "zh": "炭火爆开"
   },
   {
    "name": "pot",
    "seconds": 1.2,
    "often": "rare",
-   "what": "The big pot takes every piece of one kind. The great dish."
+   "what": "The big pot takes every piece of one kind. The great dish.",
+   "zh": "大锅"
   },
   {
    "name": "ice",
    "seconds": 0.4,
    "often": "now and then",
    "what": "A frozen piece thaws and breaks free.",
-   "count": 2
+   "count": 2,
+   "zh": "冰化开"
   },
   {
    "name": "crate",
    "seconds": 0.35,
    "often": "now and then",
    "what": "A crate breaks open.",
-   "count": 2
+   "count": 2,
+   "zh": "木箱打开"
   },
   {
    "name": "goal",
    "seconds": 0.7,
    "often": "every 20 s",
-   "what": "One part of the order is complete."
+   "what": "One part of the order is complete.",
+   "zh": "完成一项"
   },
   {
    "name": "serve",
    "seconds": 1.2,
    "often": "every 40 s",
-   "what": "The dish is served, the guest is happy."
+   "what": "The dish is served, the guest is happy.",
+   "zh": "上菜"
   },
   {
    "name": "shuffle",
    "seconds": 0.8,
    "often": "rare",
-   "what": "Nothing fits any more, everything is mixed anew."
+   "what": "Nothing fits any more, everything is mixed anew.",
+   "zh": "重新打乱"
   },
   {
    "name": "star1",
    "seconds": 0.7,
    "often": "at the end",
-   "what": "First star on the result."
+   "what": "First star on the result.",
+   "zh": "第一颗星"
   },
   {
    "name": "star2",
    "seconds": 0.7,
    "often": "at the end",
-   "what": "Second star, a step higher."
+   "what": "Second star, a step higher.",
+   "zh": "第二颗星"
   },
   {
    "name": "star3",
    "seconds": 0.9,
    "often": "at the end",
-   "what": "Third star, the top."
+   "what": "Third star, the top.",
+   "zh": "第三颗星"
   },
   {
    "name": "win",
    "seconds": 2.8,
    "often": "once",
-   "what": "All guests of the night are full. Curtain down, good night."
+   "what": "All guests of the night are full. Curtain down, good night.",
+   "zh": "过关"
   },
   {
    "name": "lose",
    "seconds": 1.9,
    "often": "once",
-   "what": "No moves left, somebody goes home hungry. Sorry about that; tomorrow again."
+   "what": "No moves left, somebody goes home hungry. Sorry about that; tomorrow again.",
+   "zh": "没过关"
   }
  ]
 }
