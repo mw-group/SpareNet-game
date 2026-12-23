@@ -1,0 +1,341 @@
+{
+ "style": "",
+ "items": [
+  {
+   "name": "beasts1",
+   "file": "assets/img/beasts1.png",
+   "plain": true,
+   "prompt": "A sheet of four small animals, each row one animal in four poses, always seen exactly from the side and facing right, the same size and the same figure within its row. Row 1: a brown hedgehog with a cream face; the four poses are: standing calmly; walking with the legs apart; walking with the legs together under the body; rolled up asleep. Row 2: a small grey-brown field mouse with round ears; the four poses are: standing calmly; walking with the legs apart; walking with the legs together under the body; sitting up and eating a grain. Row 3: a red squirrel with a bushy tail; the four poses are: standing calmly; walking with the legs apart; walking with the legs together under the body; sitting up with a nut. Row 4: a brown hare with long ears; the four poses are: standing calmly; walking with the legs apart; walking with the legs together under the body; sitting and looking up. Natural, gentle animals with small dark eyes, not cartoonish, no clothes. All in the same hand: hand-painted gouache like a fine nature picture book: soft clear colours, gentle brush texture, tidy darker edges, soft light from the upper left, readable at small size. Original design. Only the objects on a transparent background, no text, no letters, no people, no scenery, no ground, no shadow on the ground, no frames.",
+   "sheet": {
+    "cols": 4,
+    "rows": 4,
+    "cell": [
+     84,
+     68
+    ],
+    "baseline": 2
+   },
+   "density": 3
+  },
+  {
+   "name": "beasts2",
+   "file": "assets/img/beasts2.png",
+   "plain": true,
+   "prompt": "A sheet of four small animals, each row one animal in four poses, always seen exactly from the side and facing right, the same size and the same figure within its row. Row 1: a green frog; the four poses are: sitting; crouching low; leaping stretched out in the air; sitting with a blown up throat. Row 2: a mallard drake swimming, body cut off flat where the water line is; the four poses are: swimming calmly; swimming with the head turned back; dipping the bill down; stretching the wings a little. Row 3: a small brown pond turtle; the four poses are: standing calmly; walking with the legs apart; walking with the legs together under the body; asleep with head and legs drawn in. Row 4: a brown river otter; the four poses are: standing calmly; walking with the legs apart; walking with the legs together under the body; lying on its belly with a small silver fish. Natural, gentle animals with small dark eyes, not cartoonish, no clothes. All in the same hand: hand-painted gouache like a fine nature picture book: soft clear colours, gentle brush texture, tidy darker edges, soft light from the upper left, readable at small size. Original design. Only the objects on a transparent background, no text, no letters, no people, no scenery, no ground, no shadow on the ground, no frames.",
+   "sheet": {
+    "cols": 4,
+    "rows": 4,
+    "cell": [
+     84,
+     68
+    ],
+    "baseline": 2
+   },
+   "density": 3
+  },
+  {
+   "name": "birds",
+   "file": "assets/img/birds.png",
+   "plain": true,
+   "prompt": "A sheet of four small animals, each row one animal in four poses, always seen exactly from the side and facing right, the same size and the same figure within its row. Row 1: a robin with an orange breast; the four poses are: perched standing; flying with the wings high up; flying with the wings down; pecking at the ground. Row 2: a small brown owl; the four poses are: perched standing; flying with the wings high up; flying with the wings down; perched asleep with closed eyes. Row 3: a grey heron; the four poses are: standing upright on two long legs; stepping with one leg lifted; striking down with the long bill; flying with wide wings. Row 4: a blue kingfisher with an orange belly; the four poses are: perched standing; flying with the wings high up; flying with the wings down; perched with a tiny fish in the bill. Natural, gentle animals with small dark eyes, not cartoonish, no clothes. All in the same hand: hand-painted gouache like a fine nature picture book: soft clear colours, gentle brush texture, tidy darker edges, soft light from the upper left, readable at small size. Original design. Only the objects on a transparent background, no text, no letters, no people, no scenery, no ground, no shadow on the ground, no frames.",
+   "sheet": {
+    "cols": 4,
+    "rows": 4,
+    "cell": [
+     84,
+     68
+    ],
+    "baseline": 2
+   },
+   "density": 3
+  },
+  {
+   "name": "insects",
+   "file": "assets/img/insects.png",
+   "plain": true,
+   "prompt": "A sheet of four small animals, each row one animal in four poses, always seen exactly from the side and facing right, the same size and the same figure within its row. Row 1: a red ladybird with black spots; the four poses are: walking; walking with other legs forward; flying with the wing cases open; flying with the wings down. Row 2: a butterfly with soft blue wings with a dark edge; the four poses are: wings fully up; wings half open; wings spread flat; resting with the wings folded. Row 3: a round furry bumblebee; the four poses are: flying with the wings up; flying with the wings down; sitting; sitting and seen a little from above. Row 4: a long turquoise dragonfly; the four poses are: flying with the wings up; flying with the wings level; flying with the wings down; resting with the wings spread. Natural, gentle animals with small dark eyes, not cartoonish, no clothes. All in the same hand: hand-painted gouache like a fine nature picture book: soft clear colours, gentle brush texture, tidy darker edges, soft light from the upper left, readable at small size. Original design. Only the objects on a transparent background, no text, no letters, no people, no scenery, no ground, no shadow on the ground, no frames.",
+   "sheet": {
+    "cols": 4,
+    "rows": 4,
+    "cell": [
+     84,
+     68
+    ],
+    "baseline": 2
+   },
+   "density": 3
+  },
+  {
+   "name": "small",
+   "file": "assets/img/small.png",
+   "plain": true,
+   "prompt": "A sheet of four small animals, each row one animal in four poses, always seen exactly from the side and facing right, the same size and the same figure within its row. Row 1: a garden snail with a honey coloured spiral shell; the four poses are: crawling long and stretched; crawling shorter; looking up with long feelers; drawn into its shell. Row 2: a pink earthworm; the four poses are: stretched long; bent in one arch; bent in two arches; short and thick. Row 3: a black velvety mole with pink digging hands; the four poses are: standing calmly; walking with the legs apart; walking with the legs together under the body; looking up with the nose. Row 4: a green and brown sand lizard with a long tail; the four poses are: standing calmly; walking with the legs apart; walking with the legs together under the body; lying flat with raised head. Natural, gentle animals with small dark eyes, not cartoonish, no clothes. All in the same hand: hand-painted gouache like a fine nature picture book: soft clear colours, gentle brush texture, tidy darker edges, soft light from the upper left, readable at small size. Original design. Only the objects on a transparent background, no text, no letters, no people, no scenery, no ground, no shadow on the ground, no frames.",
+   "sheet": {
+    "cols": 4,
+    "rows": 4,
+    "cell": [
+     84,
+     68
+    ],
+    "baseline": 2
+   },
+   "density": 3
+  },
+  {
+   "name": "swimmers",
+   "file": "assets/img/swimmers.png",
+   "plain": true,
+   "prompt": "A sheet of four small animals, each row one animal in four poses, always seen exactly from the side and facing right, the same size and the same figure within its row. Row 1: an orange and white goldfish; the four poses are: tail to the left; tail straight; tail to the right; turning towards the viewer. Row 2: a slim small silver minnow; the four poses are: tail to the left; tail straight; tail to the right; turning towards the viewer. Row 3: a dark newt with an orange belly; the four poses are: swimming with a bent tail; swimming with a straight tail; swimming with the tail bent the other way; walking. Row 4: a small red-brown crab, seen from the front; the four poses are: standing; legs stepping to the left; legs stepping to the right; both claws raised. Natural, gentle animals with small dark eyes, not cartoonish, no clothes. All in the same hand: hand-painted gouache like a fine nature picture book: soft clear colours, gentle brush texture, tidy darker edges, soft light from the upper left, readable at small size. Original design. Only the objects on a transparent background, no text, no letters, no people, no scenery, no ground, no shadow on the ground, no frames.",
+   "sheet": {
+    "cols": 4,
+    "rows": 4,
+    "cell": [
+     84,
+     68
+    ],
+    "baseline": 2
+   },
+   "density": 3
+  },
+  {
+   "name": "cold",
+   "file": "assets/img/cold.png",
+   "plain": true,
+   "prompt": "A sheet of four small animals, each row one animal in four poses, always seen exactly from the side and facing right, the same size and the same figure within its row. Row 1: a white snow hare with black ear tips; the four poses are: standing calmly; walking with the legs apart; walking with the legs together under the body; sitting and looking up. Row 2: a small black and white penguin; the four poses are: standing; waddling leaning forward; waddling leaning back; sliding on its belly. Row 3: a white arctic fox; the four poses are: standing calmly; walking with the legs apart; walking with the legs together under the body; curled up asleep. Row 4: a tabby cat with a white chest; the four poses are: standing calmly; walking with the legs apart; walking with the legs together under the body; curled up asleep. Natural, gentle animals with small dark eyes, not cartoonish, no clothes. All in the same hand: hand-painted gouache like a fine nature picture book: soft clear colours, gentle brush texture, tidy darker edges, soft light from the upper left, readable at small size. Original design. Only the objects on a transparent background, no text, no letters, no people, no scenery, no ground, no shadow on the ground, no frames.",
+   "sheet": {
+    "cols": 4,
+    "rows": 4,
+    "cell": [
+     84,
+     68
+    ],
+    "baseline": 2
+   },
+   "density": 3
+  },
+  {
+   "name": "plants",
+   "file": "assets/img/plants.png",
+   "plain": true,
+   "prompt": "Sixteen different wild plants in reading order, each one whole plant standing upright, its foot in the middle of the bottom edge of its cell. Row 1: one red poppy with two blossoms; three white daisies with yellow middles; two blue cornflowers; a tuft of yellow buttercups. Row 2: one green fern with arching fronds; three red-brown forest mushrooms; one low bush of pink heather; a clump of round clover leaves with one white blossom. Row 3: three brown cattail reeds with long leaves; a purple water iris; a flat water lily, two round floating leaves with one pink blossom, seen from the side; a tall green water weed with waving ribbon leaves. Row 4: one round green barrel cactus with a pink blossom; a tuft of pale dune grass; a low cushion of stonecrop with red and green fleshy leaves; three white snowdrops. All in the same hand: hand-painted gouache like a fine nature picture book: soft clear colours, gentle brush texture, tidy darker edges, soft light from the upper left, readable at small size. Original design. Only the objects on a transparent background, no text, no letters, no people, no scenery, no ground, no shadow on the ground, no frames.",
+   "sheet": {
+    "cols": 4,
+    "rows": 4,
+    "cell": [
+     72,
+     96
+    ],
+    "baseline": 2
+   },
+   "density": 3
+  },
+  {
+   "name": "trees",
+   "file": "assets/img/trees.png",
+   "plain": true,
+   "prompt": "Eight different whole trees in reading order, each with its trunk foot in the middle of the bottom edge of its cell, all about the same height, round and full. Row 1: an apple tree with red apples; a white-barked birch with light leaves; a broad old oak; a weeping willow with long hanging branches. Row 2: a dark green mountain pine; a palm with a slightly bent trunk; a cherry tree in pink blossom; a low round hazel bush with nuts. All in the same hand: hand-painted gouache like a fine nature picture book: soft clear colours, gentle brush texture, tidy darker edges, soft light from the upper left, readable at small size. Original design. Only the objects on a transparent background, no text, no letters, no people, no scenery, no ground, no shadow on the ground, no frames.",
+   "sheet": {
+    "cols": 4,
+    "rows": 2,
+    "cell": [
+     200,
+     230
+    ],
+    "baseline": 2
+   },
+   "density": 2
+  },
+  {
+   "name": "builds",
+   "file": "assets/img/builds.png",
+   "plain": true,
+   "prompt": "Eight small things for a miniature garden in reading order, each seen straight from the front and standing on the bottom edge of its cell. Row 1: a small round-cornered cottage with a mossy straw roof, one door and two windows with warm yellow light; a small house of round field stones with a slate roof and a chimney; a narrow two-storey wooden house painted light blue with a red tile roof; a small white windmill tower without its sails, with a brown cap. Row 2: an iron garden lantern on a slender post with a warm glowing glass; a wooden bird house on a pole; a stone well with a little wooden roof and a bucket; a wooden garden bench. All in the same hand: hand-painted gouache like a fine nature picture book: soft clear colours, gentle brush texture, tidy darker edges, soft light from the upper left, readable at small size. Original design. Only the objects on a transparent background, no text, no letters, no people, no scenery, no ground, no shadow on the ground, no frames.",
+   "sheet": {
+    "cols": 4,
+    "rows": 2,
+    "cell": [
+     170,
+     170
+    ],
+    "baseline": 2
+   },
+   "density": 2
+  },
+  {
+   "name": "bridge",
+   "file": "assets/img/bridge.png",
+   "size": [
+    320,
+    72
+   ],
+   "plain": true,
+   "prompt": "A long low wooden garden bridge seen exactly from the side, slightly arched deck of planks, simple railing with thin posts, no water. hand-painted gouache like a fine nature picture book: soft clear colours, gentle brush texture, tidy darker edges, soft light from the upper left, readable at small size. Original design. Only the objects on a transparent background, no text, no letters, no people, no scenery, no ground, no shadow on the ground, no frames.",
+   "density": 3
+  },
+  {
+   "name": "sails",
+   "file": "assets/img/sails.png",
+   "size": [
+    150,
+    150
+   ],
+   "plain": true,
+   "prompt": "The four sails of a small windmill seen exactly from the front, a cross of four wooden lattice arms with cream canvas, a round wooden hub exactly in the middle. hand-painted gouache like a fine nature picture book: soft clear colours, gentle brush texture, tidy darker edges, soft light from the upper left, readable at small size. Original design. Only the objects on a transparent background, no text, no letters, no people, no scenery, no ground, no shadow on the ground, no frames.",
+   "density": 2
+  },
+  {
+   "name": "tools",
+   "file": "assets/img/tools.png",
+   "plain": true,
+   "prompt": "Sixteen icons for a miniature garden game in reading order, each one single clear thing filling its cell. Row 1: a small brass scoop full of dark brown earth; a small brass scoop full of golden sand; a small brass scoop full of grey pebbles; a small glass jug pouring blue water. Row 2: a small grey cloud with blue raindrops; a small white cloud with snowflakes; a little cloth bag spilling seeds; a young sapling with three leaves and its root ball. Row 3: a garden spade; a tiny cottage with a straw roof; a small wooden arched bridge; a glowing garden lantern. Row 4: a golden sun half covered by a silver crescent moon; an open book with a paw print; a camera made of brass and wood; an arrow bent back to the left made of brass. All in the same hand: hand-painted gouache like a fine nature picture book: soft clear colours, gentle brush texture, tidy darker edges, soft light from the upper left, readable at small size. Original design. Only the objects on a transparent background, no text, no letters, no people, no scenery, no ground, no shadow on the ground, no frames.",
+   "sheet": {
+    "cols": 4,
+    "rows": 4,
+    "cell": [
+     72,
+     72
+    ],
+    "baseline": 3
+   },
+   "density": 3
+  },
+  {
+   "name": "btn-main",
+   "file": "assets/img/btn-main.png",
+   "size": [
+    340,
+    76
+   ],
+   "plain": true,
+   "prompt": "A long low button plate made of moss green glazed (#5f8f4e, deeper below) ceramic, softly rounded corners, held in a thin worn brass rim. Fine hand-painted game interface art, real material, soft light from above. Original design. Only this object, no text, no letters, no people, no scenery, no logo.",
+   "density": 3,
+   "skin": [
+    34,
+    26,
+    34,
+    26
+   ]
+  },
+  {
+   "name": "btn-side",
+   "file": "assets/img/btn-side.png",
+   "size": [
+    340,
+    76
+   ],
+   "plain": true,
+   "prompt": "A long low button plate made of warm cream glazed (#efe3c8, a little darker below) ceramic, softly rounded corners, held in a thin worn brass rim. Fine hand-painted game interface art, real material, soft light from above. Original design. Only this object, no text, no letters, no people, no scenery, no logo.",
+   "density": 3,
+   "skin": [
+    34,
+    26,
+    34,
+    26
+   ]
+  },
+  {
+   "name": "panel",
+   "file": "assets/img/panel.png",
+   "size": [
+    480,
+    480
+   ],
+   "plain": true,
+   "prompt": "A square page of thick cream paper (#f8f1df), very calm and plain in the middle, in a narrow frame of oiled light walnut wood with a thin brass line inside and small brass corners. Fine hand-painted game interface art, soft light from above. Original design. Only this object, no text, no letters, no people, no scenery, no logo.",
+   "density": 2,
+   "skin": [
+    54,
+    54,
+    54,
+    54
+   ]
+  },
+  {
+   "name": "tray",
+   "file": "assets/img/tray.png",
+   "size": [
+    900,
+    110
+   ],
+   "plain": true,
+   "prompt": "A long low tool tray of oiled walnut wood seen from the front, plain flat calm dark wood in the middle, softly rounded raised edge with a thin brass line. Fine hand-painted game interface art, soft light from above. Original design. Only this object, no text, no letters, no people, no scenery, no logo.",
+   "density": 2,
+   "skin": [
+    40,
+    34,
+    40,
+    34
+   ]
+  },
+  {
+   "name": "base",
+   "file": "assets/img/base.png",
+   "size": [
+    1200,
+    64
+   ],
+   "plain": true,
+   "prompt": "The long low wooden foot of a glass terrarium seen exactly from the front: one straight walnut board with a thin brass strip along its upper edge and small brass feet at both ends. Fine hand-painted, soft light from above. Only this object, very wide and low, no glass, no plants, no text.",
+   "density": 2,
+   "skin": [
+    60,
+    20,
+    60,
+    20
+   ]
+  },
+  {
+   "name": "lid",
+   "file": "assets/img/lid.png",
+   "size": [
+    1200,
+    30
+   ],
+   "plain": true,
+   "prompt": "The upper rim of a glass terrarium seen exactly from the front: one thin straight worn brass bar with a small round knob at each end. Fine hand-painted, soft light from above. Only this object, very wide and thin, no glass, no text.",
+   "density": 2,
+   "skin": [
+    40,
+    8,
+    40,
+    8
+   ]
+  },
+  {
+   "name": "room",
+   "file": "assets/img/room.png",
+   "size": [
+    1280,
+    720
+   ],
+   "plain": true,
+   "prompt": "A quiet bright morning study seen from the front as a calm, softly blurred background for a game: a pale sage green wall, at the left a tall window with light curtains and soft daylight, at the right a shelf with a few books, a globe and hanging ivy, below a broad empty walnut table top over the lowest quarter of the picture. The whole middle is empty and plain. Muted soft colours, low contrast, gouache. No people, no text, no letters, no frame.",
+   "density": 2,
+   "transparent": false
+  },
+  {
+   "name": "sky",
+   "file": "assets/img/sky.png",
+   "size": [
+    1120,
+    520
+   ],
+   "plain": true,
+   "prompt": "A very pale quiet watercolour landscape far away, as the painted back wall of a terrarium: light blue sky fading to warm cream at the horizon, two or three soft white clouds, faint blue-green rolling hills along the lowest quarter. Very low contrast, wide empty calm sky. No people, no buildings, no text, no frame.",
+   "density": 2,
+   "transparent": false
+  },
+  {
+   "name": "cover",
+   "file": "assets/img/cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "plain": true,
+   "prompt": "A glass box with thin brass edges and a walnut foot standing on a wooden table by a bright window; inside it a whole small living landscape seen in cross-section: brown earth with roots and a mole's burrow, a clear blue pond with a goldfish and water lilies, reeds with a dragonfly, a green meadow with poppies and daisies, an apple tree with a robin, a tiny cottage with a straw roof and glowing windows, a small wooden bridge and a golden sand slope with a cactus; a small hedgehog walks across the grass, and a hand is just letting golden sand trickle in from above. Warm morning light, rich lovely detail, gouache picture book style, clear shapes. No text, no letters, no border.",
+   "density": 2,
+   "transparent": false
+  }
+ ]
+}

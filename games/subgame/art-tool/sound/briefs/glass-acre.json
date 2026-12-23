@@ -1,0 +1,144 @@
+{
+ "title": "Glass Acre",
+ "game": "A small world in a glass box that stands on a wooden table by a window. You pour earth, sand, stones and water, let it rain or snow, strew seeds, plant trees, put down a cottage, a bridge, a lantern. Water finds its level, grass creeps over damp earth, plants grow. Animals look in, and those who like the place move in by themselves: a worm, a robin, a goldfish, a hare, an owl at night. There is no goal and nothing can be lost.",
+ "player": "Somebody of any age who wants to do something with their hands and look at something alive, for five minutes or an hour, often on a phone, often in the evening.",
+ "mood": "A glass garden on a table in soft light. Close, small, tender, a little curious. Nothing startles.",
+ "music": [
+  {
+   "name": "day",
+   "seconds": 120,
+   "what": "Hours of pouring, planting and watching, by day. It must be able to run for an hour without tiring: more air than tune, now and then a small thought that comes back changed. One should be able to forget it and miss it when it stops.",
+   "zh": "白天"
+  },
+  {
+   "name": "night",
+   "seconds": 90,
+   "what": "The same small world at night: lanterns, fireflies, an owl. A sister of the day piece, slower and darker, but never sad or uncanny. A child could fall asleep to it.",
+   "zh": "夜里"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "often": "on every button and tool",
+   "what": "You touch a small button or lift a tool from a wooden tray.",
+   "zh": "按钮"
+  },
+  {
+   "name": "earth",
+   "seconds": 3,
+   "often": "runs as long as the finger pours earth, stones aside",
+   "what": "Dark crumbly earth pours out of a little scoop and falls softly on earth.",
+   "zh": "倒土",
+   "loop": true
+  },
+  {
+   "name": "sand",
+   "seconds": 3,
+   "often": "runs as long as the finger pours sand",
+   "what": "Fine dry sand runs out of a scoop and trickles onto a heap.",
+   "zh": "倒沙",
+   "loop": true
+  },
+  {
+   "name": "stone",
+   "seconds": 3,
+   "often": "runs as long as the finger pours stones",
+   "what": "Small smooth pebbles roll out of a scoop and settle against each other. Small stones, a small box, no landslide.",
+   "zh": "倒石头",
+   "loop": true
+  },
+  {
+   "name": "water",
+   "seconds": 4,
+   "often": "runs as long as the finger pours water",
+   "what": "Water runs from a little can into a pond. Clear and round, pleasant for a whole minute.",
+   "zh": "倒水",
+   "loop": true
+  },
+  {
+   "name": "rain",
+   "seconds": 8,
+   "often": "runs for minutes while it rains in the box",
+   "what": "Fine rain on leaves and water, heard through glass, from close by. Very soft.",
+   "zh": "下雨",
+   "loop": true
+  },
+  {
+   "name": "dig",
+   "seconds": 0.3,
+   "often": "three times a second while the finger digs",
+   "what": "A small spade goes into soft ground.",
+   "zh": "挖",
+   "count": 4
+  },
+  {
+   "name": "seed",
+   "seconds": 0.18,
+   "often": "six times a second while seeds are strewn",
+   "what": "A pinch of seeds falls on earth.",
+   "zh": "撒种子",
+   "count": 4
+  },
+  {
+   "name": "sprout",
+   "seconds": 0.35,
+   "often": "every few seconds, more after sowing",
+   "what": "Something green comes out of the earth. So small that one is not sure to have heard it.",
+   "zh": "发芽",
+   "count": 4
+  },
+  {
+   "name": "build",
+   "seconds": 0.7,
+   "often": "now and then",
+   "what": "A tiny house, bridge or lantern is set down on the ground, with care, and stands.",
+   "zh": "放房子",
+   "count": 2
+  },
+  {
+   "name": "no",
+   "seconds": 0.25,
+   "often": "rarely",
+   "what": "That does not fit here. Friendly, no blame.",
+   "zh": "放不下"
+  },
+  {
+   "name": "back",
+   "seconds": 0.35,
+   "often": "now and then, several in a row",
+   "what": "The last thing you did is taken back.",
+   "zh": "撤销"
+  },
+  {
+   "name": "came",
+   "seconds": 0.8,
+   "often": "every half minute",
+   "what": "An animal you already know has moved in. A light, glad greeting from somewhere among the leaves.",
+   "zh": "搬来了",
+   "count": 3
+  },
+  {
+   "name": "new",
+   "seconds": 1.8,
+   "often": "about thirty times in all",
+   "what": "An animal that has never lived with you has moved in, and gets its page in the book. The best moment there is here: quiet delight, not a fanfare.",
+   "zh": "新朋友"
+  },
+  {
+   "name": "page",
+   "seconds": 0.3,
+   "often": "now and then",
+   "what": "A page of the book of guests is turned.",
+   "zh": "翻图鉴"
+  },
+  {
+   "name": "evening",
+   "seconds": 1.4,
+   "often": "now and then",
+   "what": "The time of day in the box moves on: morning, noon, dusk, night. The light changes, as if somebody drew a curtain.",
+   "zh": "换时间"
+  }
+ ]
+}

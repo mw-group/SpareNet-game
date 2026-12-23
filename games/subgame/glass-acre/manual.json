@@ -1,0 +1,152 @@
+{
+  "en": {
+    "goal": "Make a small world in a glass box, so pleasant that animals move in by themselves. There is no goal, and nothing can be lost.",
+    "steps": [
+      "Pick a tool from the tray below, then press and draw inside the box: earth, sand, pebbles, water. Everything falls, heaps up or flows.",
+      "Strew seeds and set saplings. They become what the ground suits: flowers on earth, cactus on sand, iris at the edge of the water, weed at its bottom.",
+      "Set down a cottage, a lantern, a well. For a bridge, draw from one bank to the other.",
+      "Wait a moment. An animal that likes the place moves in, and gets its page in the book of guests. There are 29.",
+      "The shelf holds six boxes. Each one is kept by itself while you play."
+    ],
+    "controls": [
+      {
+        "input": "Mouse or finger, press and draw",
+        "does": "Use the tool in your hand"
+      },
+      {
+        "input": "Tap an animal",
+        "does": "See its name"
+      },
+      {
+        "input": "Arrow keys, W A S D or left stick",
+        "does": "Move the hand"
+      },
+      {
+        "input": "Space, Enter or A",
+        "does": "Use the tool; hold to pour"
+      },
+      {
+        "input": "Q and E (gamepad: X and RB)",
+        "does": "Change the tool"
+      },
+      {
+        "input": "Z (gamepad: Y)",
+        "does": "Take back what you did"
+      },
+      {
+        "input": "B",
+        "does": "Open the book of guests"
+      },
+      {
+        "input": "Esc, P or Start",
+        "does": "Pause"
+      }
+    ],
+    "tips": [
+      "The book shows what each animal likes, even those you have not met.",
+      "Some come only at night. The button with sun and moon changes the hour.",
+      "For guests from the cold, let it snow until the ground is white.",
+      "The camera button hides all tools, for a good look or a picture."
+    ]
+  },
+  "ja": {
+    "goal": "ガラスの箱の中に、小さな世界をつくります。居心地がよければ、動物たちが自分からやってきます。目標も、失敗もありません。",
+    "steps": [
+      "下のトレイから道具を選び、箱の中を押したまま動かします。土、砂、小石、水。落ちて、積もって、流れます。",
+      "花の種をまき、苗木を植えます。何が育つかは場所しだい。土には花、砂にはサボテン、水ぎわにはアヤメ、水の底には水草。",
+      "家や街灯、井戸を置きます。橋は、岸から岸へ引いてください。",
+      "少し待つと、ここを気に入った動物がやってきて、「住人の本」にのります。全部で29種類です。",
+      "棚には箱を六つ置けます。遊んでいるあいだに、自動で保存されます。"
+    ],
+    "controls": [
+      {
+        "input": "マウスか指で、押したまま動かす",
+        "does": "持っている道具を使う"
+      },
+      {
+        "input": "動物にさわる",
+        "does": "名前を見る"
+      },
+      {
+        "input": "矢印キー、WASD、左スティック",
+        "does": "手を動かす"
+      },
+      {
+        "input": "スペース、Enter、Aボタン",
+        "does": "道具を使う（押しつづけるとそそぐ）"
+      },
+      {
+        "input": "QとE（パッド：XとRB）",
+        "does": "道具をかえる"
+      },
+      {
+        "input": "Z（パッド：Y）",
+        "does": "ひとつ前にもどす"
+      },
+      {
+        "input": "B",
+        "does": "住人の本をひらく"
+      },
+      {
+        "input": "Esc、P、Start",
+        "does": "ひと休み"
+      }
+    ],
+    "tips": [
+      "まだ会っていない動物の好みも、本に書いてあります。",
+      "夜にしか来ない動物もいます。太陽と月のボタンで時間をかえられます。",
+      "寒いところの動物をよぶには、地面が白くなるまで雪を降らせます。",
+      "カメラのボタンを押すと道具が消えて、箱だけをながめられます。"
+    ]
+  },
+  "zh": {
+    "goal": "在玻璃箱里造一个小世界。住着舒服，动物就会自己搬进来。没有目标，也不会输。",
+    "steps": [
+      "从下面的托盘里选一样工具，在箱子里按住拖动：泥土、沙子、石子、水。它们会落下、堆起来、流动。",
+      "撒花种，种树苗。长出什么看地方：泥土上开花，沙地上长仙人掌，水边长鸢尾，水底长水草。",
+      "放上房子、路灯、水井。要架桥，就从一岸拉到另一岸。",
+      "等一会儿，喜欢这里的动物会搬进来，住客图鉴里就多一页。一共有 29 种。",
+      "架子上能放六个箱子，玩的时候会自动保存。"
+    ],
+    "controls": [
+      {
+        "input": "鼠标或手指按住拖动",
+        "does": "使用手里的工具"
+      },
+      {
+        "input": "点一下动物",
+        "does": "看它的名字"
+      },
+      {
+        "input": "方向键、WASD 或左摇杆",
+        "does": "移动手的位置"
+      },
+      {
+        "input": "空格、回车或 A 键",
+        "does": "使用工具，按住就一直倒"
+      },
+      {
+        "input": "Q 和 E（手柄：X 和 RB）",
+        "does": "换工具"
+      },
+      {
+        "input": "Z（手柄：Y）",
+        "does": "退回上一步"
+      },
+      {
+        "input": "B",
+        "does": "打开住客图鉴"
+      },
+      {
+        "input": "Esc、P 或 Start",
+        "does": "暂停"
+      }
+    ],
+    "tips": [
+      "还没见过的动物喜欢什么，图鉴里也写着。",
+      "有些动物只在夜里来。点太阳和月亮的按钮可以换时间。",
+      "想请怕热的客人，就一直下雪，下到地面变白。",
+      "点相机按钮，工具会全部收起来，只看箱子，也方便截图。"
+    ]
+  }
+}
