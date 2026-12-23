@@ -46,7 +46,7 @@ def net(f, c):
 
 def dune(f, c):
     """The sandbank: flat where the court lies, falling very gently to the shore, so that the sea can climb it."""
-    f.lathe((0, 0, 0), [(19.6 * r, y) for r, y in ((1.5, -0.676), (1.2, -0.466), (1.0, -0.326), (0.86, -0.228), (0.74, -0.144), (0.62, -0.06), (0.001, -0.06))], '#ffffff', 56, squash=10 / 19.6, vary=0, shine=True)
+    f.lathe((0, 0, 0), [(19.6 * r, y) for r, y in ((2.1, -1.096), (1.5, -0.676), (1.2, -0.466), (1.0, -0.326), (0.86, -0.228), (0.74, -0.144), (0.62, -0.06), (0.001, -0.06))], '#ffffff', 56, squash=10 / 19.6, vary=0, shine=True)
 
 
 def mesh(f, c):
@@ -224,7 +224,7 @@ def crab(f, c):
 
 
 TABLE = {
-    'ball': (ball, 0, 3, dict(shine=True)), 'net': (net, 0, 11), 'mesh': (mesh, 0, 11), 'dune': (dune, 0, 60), 'palm': (palm(1.6, 7.2, 0.4), 0, 12), 'palm2': (palm(-1.0, 5.6, 1.7), 0, 10), 'hut': (hut, 0, 9), 'canoe': (canoe('#e8543a'), 0, 6), 'canoe2': (canoe('#2f9aa0'), 0, 6),
+    'ball': (ball, 0, 3, dict(shine=True)), 'net': (net, 0, 11), 'mesh': (mesh, 0, 11), 'dune': (dune, 0, 84), 'palm': (palm(1.6, 7.2, 0.4), 0, 12), 'palm2': (palm(-1.0, 5.6, 1.7), 0, 10), 'hut': (hut, 0, 9), 'canoe': (canoe('#e8543a'), 0, 6), 'canoe2': (canoe('#2f9aa0'), 0, 6),
     'rock': (rock('#c9b79c', '#7f7468', 2.6, 1.7, 2.2, '#8aa35a'), 0, 4), 'rock2': (rock('#cf8258', '#84453c', 5.2, 6.5, 4.0), 0, 10), 'rock3': (rock('#5e6a86', '#343c58', 3.4, 2.4, 2.6), 0, 6), 'isle': (rock('#7ea86a', '#86806c', 16, 7, 9), 0, 24), 'isle2': (rock('#c97a5c', '#7c4346', 20, 11, 10), 0, 30), 'isle3': (rock('#33426a', '#232c4c', 20, 8, 10), 0, 30),
     'arch': (arch, 0, 20), 'wreck': (wreck, 0, 24), 'post': (post, 0, 6), 'pier': (pier, 0, 22), 'parasol': (parasol(CREAM, RED), 0, 5), 'parasol2': (parasol(CREAM, TEAL), 0, 5), 'bench': (bench, 0, 5), 'star': (star, 0, 1), 'crab': (crab, 420, 1),
 }

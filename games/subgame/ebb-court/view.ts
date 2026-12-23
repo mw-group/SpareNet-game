@@ -75,6 +75,7 @@ export class Tide {
   private gulls: { body: Thing; left: Thing; right: Thing; n: number }[] = []; private flags: Thing[] = []; private t = 0; private level = 0; private k: number;
   /** 0 = low water, 1 = the sea is right beside the court. */
   high = 0;
+  get now(): number { return this.level; }
   constructor(s: Stage3D, id: PlaceId, flip = false, netFlags = false) {
     const k = (this.k = flip ? -1 : 1), p = PLACE[id];
     this.sea = s.add('sea'); this.shoal = s.add('shoal', { z: MID * k }); this.foam = s.add('foam', { z: MID * k });
@@ -95,7 +96,7 @@ export class Tide {
     this.t += dt; const t = this.t, k = this.k;
     this.level += (this.high - this.level) * (1 - Math.exp(-0.35 * dt));
     // Water height, and from it how far out the edge lies.
-    const y = -0.46 + 0.365 * this.level + 0.012 * Math.sin(t * 0.8), edge = 0.62 + (-0.06 - y) / 0.7;
+    const y = -0.676 + 0.588 * this.level + 0.012 * Math.sin(t * 0.8), edge = 0.62 + (-0.06 - y) / 0.7;
     this.sea.y = y; const f = edge * (1.018 + 0.012 * Math.sin(t * 0.8 + 0.9)), w = edge * 1.1;
     this.foam.y = y + 0.008; this.foam.scale(WIDTH * f, 1, DEPTH * f); this.shoal.y = y + 0.004; this.shoal.scale(WIDTH * w, 1, DEPTH * w);
     // Long low waves that come in, grow and fade before the shore.
@@ -173,7 +174,7 @@ export class View {
 
   draw(dt: number, running: boolean): void {
     const g = this.match, b = g.ball()!, s = this.stage;
-    this.t += dt; this.tide.high = g.phase === 'over' ? 1 : Math.min(1, Math.max(...g.score) / g.goal); this.tide.update(dt);
+    this.t += dt; this.tide.high = g.phase === 'over' ? 1 : Math.min(1, Math.max(...g.score) / (g.goal - 1)); this.tide.update(dt);
     const over = g.phase === 'over';
     g.men.forEach((m, i) => {
       const f = this.men[i], v = Math.hypot(m.vx, m.vz), home = m.team ? -90 : 90, way = (Math.atan2(m.vx, m.vz) * 180) / Math.PI;
@@ -231,5 +232,7 @@ export class View {
     if (!dt) this.lead = this.cam = want;
     this.lead += (want - this.lead) * ease(3, dt); this.cam += (this.lead - this.cam) * ease(3.4, dt); place(this.cam);
   }
+  /** How high the sea stands, 0 to 1. */
+  get sea(): number { return this.tide.now; }
   on(x: number, y: number, z: number): { x: number; y: number } | null { return this.stage.toScreen(x, y, z); }
 }

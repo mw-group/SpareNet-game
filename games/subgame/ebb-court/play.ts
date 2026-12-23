@@ -1,7 +1,7 @@
 // One match on the screen: whoever plays, person, computer or a friend far away, gives wishes to the rules in match.ts;
 // this file moves the time on in steps of 1/60 second, tells the picture and the ears, and shows the end.
 
-import type { Actor, Ctx, SceneDef } from '../../../engine/api/core';
+import type { Actor, Ctx, Loop, SceneDef } from '../../../engine/api/core';
 import { fx, type Fx, type ParticleDef } from '../../../engine/api/fx';
 import { net } from '../../../engine/api/net';
 import { skin } from '../../../engine/api/skin';
@@ -68,7 +68,7 @@ class Board {
 
 interface Game {
   setup: Setup; match: Match; view: View; board: Board; hands: Hands[]; bots: (Bot | null)[]; mine: number[]; link: Link | null; thumbs: Thumbs | null; fx: Fx; page: Page | null; lang: Lang; flip: boolean;
-  rest: number; wait: number; ended: boolean; hints: { a: Actor; on: 'keys' | 'pad' }[]; bar: { back: Actor; fill: Actor; best: Actor; word: Actor } | null; say: { a: Actor; t: number } | null; stats: { long: number; spikes: number[]; saves: number[]; blocks: number[] }; last: { by: number; what: string }; up: boolean[];
+  rest: number; wait: number; ended: boolean; hints: { a: Actor; on: 'keys' | 'pad' }[]; bar: { back: Actor; fill: Actor; best: Actor; word: Actor } | null; say: { a: Actor; t: number } | null; stats: { long: number; spikes: number[]; saves: number[]; blocks: number[] }; last: { by: number; what: string }; up: boolean[]; sea: Loop | null; told: boolean;
 }
 let now: Game | null = null;
 /** For the automatic test matches: the computer plays for the people. */
@@ -87,7 +87,7 @@ function begin(ctx: Ctx, data: unknown): Game {
   const g: Game = {
     setup, match, view, link, thumbs, lang, flip, mine, fx: fx(ctx, { layer: 60 }), board: new Board(ctx, match, setup.who, lang, flip, mine),
     hands: mine.map((i, n) => new Hands(ctx, two ? (n ? 'right' : 'left') : 'one', i, flip, thumbs && (() => thumbs.read(n)))), bots: [null, null, null, null],
-    page: null, rest: 0, wait: 0, ended: false, hints: [], bar: null, say: null, stats: { long: 0, spikes: [0, 0], saves: [0, 0], blocks: [0, 0] }, last: { by: 0, what: '' }, up: [],
+    page: null, rest: 0, wait: 0, ended: false, hints: [], bar: null, say: null, stats: { long: 0, spikes: [0, 0], saves: [0, 0], blocks: [0, 0] }, last: { by: 0, what: '' }, up: [], sea: null, told: false,
   };
   if (ctx.save.get<number>('ebb.played', 0) < 5) for (const on of ['keys', 'pad'] as const) {
     const help = (x: number, text: string, size: number): void => { const a = write(ctx, x, -250, text, size, { ...LIGHT, font: 'text', layer: 72 }); a.visible = false; g.hints.push({ a, on }); };
@@ -126,7 +126,7 @@ function tell(ctx: Ctx, g: Game, e: News): void {
       const own = g.mine.includes(e.by), p = at(e.at.x, e.at.y, e.at.z), t = m.men[e.by].team;
       hear(ctx, e.what === 'spike' ? 'spike' : e.what === 'set' || e.what === 'tip' ? 'set' : e.what === 'block' ? 'block' : e.what === 'serve' ? 'serve' : 'pass', { volume: e.what === 'spike' ? 0.7 : 0.5, rate: 0.96 + ctx.random.next() * 0.08 });
       if (e.what === 'spike' || e.what === 'block') g.fx.burst(FLASH(e.what === 'block' ? TEAM[t] : '#fff3a0'), p.x, p.y); else g.fx.burst(FLASH('#ffffff'), p.x, p.y, { scale: 0.5, amount: 0.5 });
-      if (e.what === 'dive') { const q = m.men[e.by], d = at(q.x, 0.1, q.z); g.fx.burst(SAND(look.dust), d.x, d.y); stats.saves[t]++; if (g.mine.some((i) => i >> 1 === t)) pop(ctx, g, q.x, 1.6, q.z, TEXT.dive[l], COLORS.gold); }
+      if (e.what === 'dive') { const q = m.men[e.by], d = at(q.x, 0.1, q.z); g.fx.burst(SAND(look.dust), d.x, d.y); stats.saves[t]++; hear(ctx, 'dive', { volume: 0.45 }); if (g.mine.some((i) => i >> 1 === t)) pop(ctx, g, q.x, 1.6, q.z, TEXT.dive[l], COLORS.gold); }
       if (e.what === 'block') { stats.blocks[t]++; pop(ctx, g, e.at.x, 3.4, e.at.z, TEXT.block[l], '#ffffff'); }
       if (own && e.grade === 0 && e.what !== 'serve') { hear(ctx, 'perfect', { volume: 0.35 }); pop(ctx, g, e.at.x, e.at.y + 0.6, e.at.z, TEXT.perfect[l], COLORS.gold); }
       g.last = { by: e.by, what: e.what };
@@ -143,7 +143,7 @@ function tell(ctx: Ctx, g: Game, e: News): void {
       hear(ctx, own === false ? 'lost' : 'point', { volume: 0.5 });
       break;
     }
-    case 'ready': { const top = Math.max(...m.score); if (top >= m.goal - 1 && m.score[0] !== m.score[1]) say(ctx, g, TEXT.match[l], 30, COLORS.gold, 1.3); break; }
+    case 'ready': { const top = Math.max(...m.score); if (top >= m.goal - 1 && m.score[0] !== m.score[1]) { say(ctx, g, TEXT.match[l], 30, COLORS.gold, 1.3); if (!g.told) hear(ctx, 'match', { volume: 0.35 }); g.told = true; } break; }
   }
 }
 
@@ -164,7 +164,7 @@ function sheet(ctx: Ctx, g: Game): void {
   if (setup.mode === 'one' && good) ctx.save.set('ebb.wins', ctx.save.get<number>('ebb.wins', 0) + 1);
   if (setup.mode === 'one') ctx.platform.rank.submit(ctx.save.get<number>('ebb.wins', 0) * 100 + stats.long);
   ctx.platform.event('level_end', { level: ['bank', 'wreck', 'lamps'].indexOf(setup.place) + 1, win: good });
-  hear(ctx, good ? 'win' : 'lose', { volume: 0.6 }); if (good) { g.fx.burst(CONFETTI, -200, 40, { layer: 149 }); g.fx.burst(CONFETTI, 200, 40, { layer: 149 }); }
+  hear(ctx, good ? 'win' : 'lose', { volume: 0.42 }); if (good) { g.fx.burst(CONFETTI, -200, 40, { layer: 149 }); g.fx.burst(CONFETTI, 200, 40, { layer: 149 }); }
   p.plate(0, -20, 520, 360);
   p.text(0, 122, two ? TEXT[won ? 'rightWins' : 'leftWins'][l] : good ? TEXT.win[l] : TEXT.lose[l], 38, { color: good ? COLORS.coral : COLORS.ink });
   const L = g.flip ? 1 : 0;
@@ -193,7 +193,7 @@ export const play: SceneDef = {
   controls: ['moveA', 'hitA', 'softA'],
   enter(ctx, data) {
     const g = (now = begin(ctx, data));
-    ctx.audio.music(PLACE[g.setup.place].music, { volume: 0.34 });
+    ctx.audio.music(PLACE[g.setup.place].music, { volume: 0.34 }); g.sea = ctx.audio.loop('sea', { volume: 0.22 });
     skin(ctx, SKIN).button({ x: -442, y: 236, width: 48, height: 46, label: 'II', style: 'dot', layer: 75, onTap: () => pause(ctx, g) });
     if (g.link) g.link.onNews = (what, peer) => say(ctx, g, what === 'gone' ? `${peer?.name || '?'} ${TEXT.gone[g.lang]}` : what === 'back' ? 'OK' : TEXT[what === 'down' ? 'down' : 'offline'][g.lang], 24, '#ffd28a', 2.4);
     ctx.platform.event('level_start', { level: ['bank', 'wreck', 'lamps'].indexOf(g.setup.place) + 1 });
@@ -224,6 +224,8 @@ export const play: SceneDef = {
       link?.after(dt);
     }
     m.men.forEach((q, i) => { if (g.up[i] && q.high <= 0.02) { const p = g.view.on(q.x, 0.05, q.z); if (p) g.fx.burst(PUFF(PLACE[g.setup.place].dust), p.x, p.y, { scale: 0.6 }); } g.up[i] = q.high > 0.12 || (g.up[i] && q.high > 0.02); });
+    // The sea is heard more the nearer it comes.
+    if (g.sea) g.sea.volume = 0.2 + 0.25 * g.view.sea;
     g.view.low = ctx.input.device === 'touch';
     g.view.draw(still ? 0 : dt, !still);
     const learn = m.score[0] + m.score[1] < 3 && !g.ended; for (const h of g.hints) h.a.visible = learn && h.on === ctx.input.device;
