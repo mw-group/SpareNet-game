@@ -6,7 +6,7 @@ import * as E from './effects';
 import { Hud } from './hud';
 import { clamp, Panel, Screen } from './kit';
 import { Link, Local, type Driver, type Setup, type Sure } from './link';
-import { DUST, INK, TINT, type Stall } from './look';
+import { DUST, INK, LATER, TINT, type Stall } from './look';
 import { make } from './menu';
 import { BALL, GOAL, GOALED, HOLD, KICKOFF, LASTS, LONG, OVER, PLAY, way, type News, type Pad } from './rules';
 import { Yard } from './scene';
@@ -216,9 +216,17 @@ class Play {
 }
 
 export function playScene(): SceneDef {
-  let play: Play | null = null;
+  let play: Play | null = null, entered = 0;
   return {
-    enter(ctx: Ctx, data?: unknown): void { play = null; if (!data && !net(ctx).room?.round) { ctx.goto('title', 'home'); return; } play = new Play(ctx, data); },
+    async enter(ctx: Ctx, data?: unknown): Promise<void> {
+      play = null;
+      if (!data && !net(ctx).room?.round) { ctx.goto('title', 'home'); return; }
+      // Mostly they are here already: the title and the way into a yard have fetched them.
+      const turn = ++entered;
+      await ctx.load(LATER);
+      if (turn === entered) play = new Play(ctx, data);
+    },
+    leave(): void { entered++; play = null; },
     update(_ctx: Ctx, dt: number): void { play?.update(dt); },
   };
 }

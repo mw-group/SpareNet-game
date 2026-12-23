@@ -5,7 +5,7 @@ import { net, type NetError, type Room } from '../../../engine/api/net';
 import { Attract } from './attract';
 import { Panel, Screen } from './kit';
 import type { Setup } from './link';
-import { DUST, INK, RED } from './look';
+import { DUST, INK, LATER, RED } from './look';
 import { choiceOf, make, stalls, strength, type Choice } from './menu';
 import type { Team } from './rules';
 import { hear } from './sounds';
@@ -51,6 +51,7 @@ export function lobbyScene(): SceneDef {
         free = false;
         plate(600, 260, '', home).text(0, 0, s.say('connecting'), 26, INK);
         try {
+          await ctx.load(LATER);
           const room = n.room ?? (code === null ? await n.create({ name: s.say('player', 1), max: 4 }) : await n.join(code, { name: '' }));
           ctx.save.set('yard', room.code);
           if (room.round) { ctx.goto('play'); return; }

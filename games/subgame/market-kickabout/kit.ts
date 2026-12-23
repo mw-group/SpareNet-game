@@ -12,7 +12,7 @@ export const L = { fx: 10, hud: 30, shade: 80, panel: 90 };
 export const clamp = (v: number, lo: number, hi: number): number => Math.max(lo, Math.min(hi, v));
 export const ease = (k: number): number => 1 - (1 - k) * (1 - k);
 
-interface Spot { x: number; y: number; w: number; h: number; layer: number; fn: () => void; actor: Actor }
+interface Spot { x: number; y: number; w: number; h: number; layer: number; tag: string; fn: () => void; actor: Actor }
 
 export class Screen {
   readonly ctx: Ctx;
@@ -30,6 +30,8 @@ export class Screen {
   /** False while the sticks and buttons belong to the match. */
   browse = true;
   private fresh = false;
+  /** Only the mouse was used lately, so the frame stays away. */
+  private mouse = false;
   private quiet = 0;
   private longest = 0;
 
@@ -71,9 +73,13 @@ export class Screen {
     const press = ['ok', 'passA', 'passB', 'shootA', 'shootB'].some((n) => input.pressed(n));
     if (this.quiet > 0 && this.longest > 0) { this.longest -= dt; this.quiet = press ? 1 : this.quiet - dt; return; }
     const top = this.spots.reduce((n, s) => Math.max(n, s.actor.visible ? s.layer : -1), -1), open = this.spots.filter((s) => s.layer === top && s.actor.visible);
-    if (this.at && !open.includes(this.at)) { this.at = null; if (this.frame.length && open.length) this.focus(open[0]); }
+    if (this.at && !open.includes(this.at)) { this.at = null; if (this.frame.length && open.length) this.focus(this.lead(open)); }
+    if (input.pointer.pressed) this.mouse = true; else if (press) this.mouse = false;
+    // With keys or a gamepad the frame stands on the first button from the start.
+    if (!this.at && open.length && input.device !== 'touch' && !this.mouse) this.focus(this.lead(open));
     const a = input.stick('moveA'), b = input.stick('moveB'), x = a.x + b.x, y = a.y + b.y;
     if (Math.hypot(x, y) > 0.55) {
+      this.mouse = false;
       this.held -= dt;
       if (this.held <= 0) {
         this.held = this.held < -0.5 ? 0.38 : 0.17;
@@ -84,6 +90,8 @@ export class Screen {
     if (input.pressed('menu') || input.pressed('runA')) this.backs[this.backs.length - 1]?.();
     if (input.pointer.pressed) this.hideFrame();
   }
+  /** Where the frame begins: on what goes on, so that Enter alone leads into a match. */
+  private lead(open: Spot[]): Spot { return open.find((s) => /^(start|go-on|next|again|ok)$/.test(s.tag)) ?? open[0]; }
   private move(open: Spot[], x: number, y: number): void {
     const from = this.at!; let best: Spot | null = null, d = 1e9;
     for (const s of open) {
@@ -134,7 +142,7 @@ export class Screen {
   button(x: number, y: number, w: number, h: number, label: string, kind: Kind, tag: string, layer: number, fn: () => void, icon?: string): Actor[] {
     const base = kind === 'wood' ? STYLE.button! : { ...STYLE.button!, ...STYLE.buttons![kind] };
     const b = this.skin.button({ x: x, y: y, width: w, height: h, label: label, layer: layer, tags: ['button', tag], onTap: fn, ...(icon ? { icon: icon, iconSize: h * 0.72 } : {}), style: { ...base, text: { ...base.text, color: CREAM, size: this.fit(label, h * 0.4, w - (icon ? h + 40 : 56)), font: this.font(label) } } });
-    this.spots.push({ x: x, y: y, w: w, h: h, layer: layer, fn: fn, actor: b.actor });
+    this.spots.push({ x: x, y: y, w: w, h: h, layer: layer, tag: tag, fn: fn, actor: b.actor });
     return [b.actor];
   }
 }

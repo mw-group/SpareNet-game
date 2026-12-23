@@ -32,6 +32,9 @@ for (const name of [...Object.keys(SIZES), ...OTHER]) IMAGES[name] = name + '.pn
 
 export const MODELS: Record<string, string> = { yard: 'yard.glb', ball: 'ball.glb' };
 for (const s of STALLS) for (let i = 0; i < 4; i++) MODELS[s + i] = `${s}${i}.glb`;
+/** The two stalls that play behind the title; the figures of the others, and the lost cup, come while one reads it. */
+export const FIRST: [Stall, Stall] = ['fish', 'greens'];
+export const LATER = [...STALLS.filter((s) => !FIRST.includes(s)).flatMap((s) => [0, 1, 2, 3].map((i) => s + i)), 'cup-off'];
 
 /** The files hold three pixels for every pixel on screen. */
 const cut = (l: number, t: number, r: number, b: number): [number, number, number, number] => [l * 3, t * 3, r * 3, b * 3];

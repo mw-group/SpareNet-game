@@ -407,7 +407,7 @@ def main(quick):
     bake(floor, (q * 3 // 2, q), n, 'floor', flat=(FX, FY))
     bake(a, (q, q), n, 'far', margin=3)
     bake(b, (q, q), n, 'ring', margin=3)
-    export([floor, a, b], 'yard', quality=84)
+    export([floor, a, b], 'yard', quality=70)
     look([floor, a, b], 'yard', [((0, 14.5, 9), (0, -0.6, 0.4)), ((-8, 13, 7.5), (-8, -1, 0.4)), ((8, 13, 7.5), (8, -1, 0.4)), ((-5, 5, 1.8), (6, -5, 1.6))], (1280, 720))
 
 

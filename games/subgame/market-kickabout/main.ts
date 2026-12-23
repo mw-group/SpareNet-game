@@ -20,7 +20,7 @@ import { net } from '../../../engine/api/net';
 import { Attract } from './attract';
 import { L, Screen, type Kind } from './kit';
 import { lobbyScene } from './lobby';
-import { CREAM, GOLD, H, IMAGES, MODELS, W } from './look';
+import { CREAM, GOLD, H, IMAGES, LATER, MODELS, W } from './look';
 import { before, help } from './menu';
 import { playScene } from './play';
 import { MUSIC, SOUNDS } from './sounds';
@@ -34,6 +34,7 @@ function titleScene(ctx: Ctx, from?: unknown): void {
   if (from === undefined && yard && !n.room) { ctx.goto('lobby', yard); return; }
   const s = new Screen(ctx);
   attract = new Attract(s);
+  void ctx.load(LATER);
   ctx.audio.music('title', { volume: 0.4, fade: 1 });
   const x = -350, name = s.say('title');
   s.sign(x, 254, name, s.fit(name, 84, 520), CREAM, L.hud);
@@ -53,7 +54,7 @@ function titleScene(ctx: Ctx, from?: unknown): void {
 export default defineGame({
   screen: { width: W, height: H, orientation: 'landscape' },
   assets: {
-    images: IMAGES, models: MODELS, sounds: SOUNDS, music: MUSIC,
+    images: IMAGES, models: MODELS, later: LATER, sounds: SOUNDS, music: MUSIC,
     fonts: { sign: { ja: 'sign.ttf', zh: 'sign-zh.ttf', en: 'sign.ttf' }, 'sign-zh': 'sign-zh.ttf', body: 'body.ttf' },
   },
   // One person may use both sides of the keyboard. The order gives the buttons of a gamepad: A, X, B, Y.

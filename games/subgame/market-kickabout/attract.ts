@@ -1,7 +1,7 @@
 // Market Kickabout, the picture behind the menus: the stalls play among themselves, seen from a little further away.
 
 import * as E from './effects';
-import { H, STALLS, W } from './look';
+import { FIRST, H, W } from './look';
 import { Local } from './link';
 import type { Screen } from './kit';
 import { OVER } from './rules';
@@ -11,7 +11,7 @@ export class Attract {
   private yard: Yard; private play: Local; private s: Screen;
   constructor(s: Screen) {
     this.s = s;
-    const [a, b] = s.ctx.random.shuffle([...STALLS]);
+    const [a, b] = s.ctx.random.shuffle([...FIRST]);
     this.yard = new Yard(s.ctx, [a, b]);
     this.play = new Local({ mode: 'solo', stalls: [a, b], people: [], skill: [1, 1], seed: s.ctx.random.int(1, 1e9) });
     this.yard.look(1, 0, 0, null, [], true);
@@ -21,7 +21,7 @@ export class Attract {
   update(dt: number): void {
     const { play, yard } = this;
     for (const n of play.update(dt, [])) { if (n.k === 'kick' || n.k === 'pass' || n.k === 'lob') yard.kicks[n.who] = n.k === 'kick' ? 'kick' : 'pass'; if (n.k === 'net') yard.hitNet(n.x); }
-    if (play.match.phase === OVER && play.match.men[0].t > 5) this.play = new Local({ mode: 'solo', stalls: ['fish', 'greens'], people: [], skill: [1, 1], seed: this.s.ctx.random.int(1, 1e9) });
+    if (play.match.phase === OVER && play.match.men[0].t > 5) this.play = new Local({ mode: 'solo', stalls: FIRST, people: [], skill: [1, 1], seed: this.s.ctx.random.int(1, 1e9) });
     const at = (i: number): [number, number, number] => this.play.at(i), [x, , z] = at(8);
     yard.show(this.play.match, dt, at); yard.look(dt * 0.4, x * 0.6, z, null);
   }
