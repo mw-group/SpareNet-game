@@ -95,6 +95,7 @@ function stagesScene(ctx: Ctx): void {
     s.reach(face, go);
   });
   s.button(0, -560, 260, 84, s.say('back'), PLUM, L.hud, 'back', () => ctx.goto('title'));
+  s.each(() => { if (ctx.input.pressed('pause')) ctx.goto('title'); });
 }
 
 export default defineGame({
@@ -110,11 +111,13 @@ export default defineGame({
     turn: { kind: 'button', label: '⟳', keys: ['ArrowUp', 'KeyW', 'KeyX'] },
     drop: { kind: 'button', label: '⤓', keys: ['Space'] },
     moon: { kind: 'button', label: '☽', keys: ['KeyC', 'ShiftLeft'] },
-    pause: { kind: 'button', label: 'Ⅱ', keys: ['KeyP'] },
+    pause: { kind: 'button', label: 'Ⅱ', keys: ['Escape', 'KeyP'] },
     left: { kind: 'button', label: '◀', keys: ['ArrowLeft', 'KeyA'] },
     right: { kind: 'button', label: '▶', keys: ['ArrowRight', 'KeyD'] },
     down: { kind: 'button', label: '▼', keys: ['ArrowDown', 'KeyS'] },
     slide: { kind: 'stick', label: '◀▶' },
+    // Only for buttons and panels; in the river Space sets the stone down.
+    ok: { kind: 'button', label: 'OK', keys: ['Enter', 'NumpadEnter'] },
   },
   start: 'title',
   // The game draws its own buttons under the river, so the engine's pads stay hidden.

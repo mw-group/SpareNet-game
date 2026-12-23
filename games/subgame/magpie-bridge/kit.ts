@@ -135,14 +135,16 @@ export class Stage {
   /** Without a finger or a mouse: the stick walks from button to button, turning (gamepad) or dropping (keys) presses. Only the topmost panel counts. */
   private walk(): void {
     const input = this.ctx.input, st = input.stick('slide');
-    const push = Math.hypot(st.x, st.y) > 0.6, press = input.pressed(input.device === 'pad' ? 'turn' : 'drop');
+    const push = Math.hypot(st.x, st.y) > 0.6, press = input.pressed(input.device === 'pad' ? 'turn' : 'drop') || input.pressed('ok');
     this.spots = this.spots.filter((b) => b.face.alive);
     const top = Math.max(-99, ...this.spots.map((b) => b.deep)), open = this.spots.filter((b) => b.deep === top);
     if (!open.some((b) => b.face === this.at)) this.at = null;
     const fresh = push && !this.held;
     this.held = push;
     if (!this.menus || !open.length || input.device === 'touch') { this.ring.visible = false; return; }
-    if ((fresh || press) && !this.at) { if (press) open[0].go(); else this.at = open[0].face; }
+    // With a keyboard the frame stands on the first button from the start.
+    if (!this.at && input.device === 'keys') this.at = open[0].face;
+    else if ((fresh || press) && !this.at) { if (press) open[0].go(); else this.at = open[0].face; }
     else if (press) open.find((b) => b.face === this.at)?.go();
     else if (fresh && this.at) {
       let best = 1e9;

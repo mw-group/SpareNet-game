@@ -481,6 +481,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
   };
 
   s.each((dt) => {
+    if (paused && ctx.input.pressed('pause')) { goOn(); return; }
     s.menus = paused || state === 'over' || state === 'wait';
     if (s.menus) { grab = null; held = ''; return; }
     if (ctx.input.pressed('pause')) { pause(); return; }
@@ -545,11 +546,14 @@ export function playScene(ctx: Ctx, data?: unknown): void {
     });
   };
 
+  /** Closes the pause panel. */
+  let goOn: () => void = () => undefined;
   const pause = (): void => {
     if (paused || state === 'over' || state === 'wait') return;
     paused = true;
     const p = new Panel(s, 560, s.say('paused'));
-    p.button(0, 100, 420, 92, s.say('resume'), ROSE, 'resume', () => { p.close(); paused = false; });
+    goOn = () => { p.close(); paused = false; };
+    p.button(0, 100, 420, 92, s.say('resume'), ROSE, 'resume', () => goOn());
     p.button(0, -20, 420, 84, s.say('retry'), BLUE, 'retry', () => { void leave('play', { stage: stageNo }); });
     p.button(0, -134, 420, 84, s.say(free ? 'back' : 'stages'), PLUM, 'stages', () => { void leave(free ? 'title' : 'stages'); });
   };
