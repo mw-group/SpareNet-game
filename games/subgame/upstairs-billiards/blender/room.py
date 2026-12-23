@@ -313,9 +313,12 @@ def bake(ob, size, samples, name, flat=None, white=False, margin=6, angle=60):
         d.use = True
     sc.cycles.device, sc.cycles.samples, sc.cycles.max_bounces, sc.cycles.use_adaptive_sampling = 'GPU', samples, 6, False
     me = ob.data
-    while me.uv_layers:
-        me.uv_layers.remove(me.uv_layers[0])
-    uv = me.uv_layers.new(name='light')
+    # 'own' places the pictures and is still needed while the light is painted.
+    for n in [l.name for l in me.uv_layers if l.name != 'own']:
+        me.uv_layers.remove(me.uv_layers[n])
+    me.uv_layers.new(name='light')
+    uv = me.uv_layers['light']
+    me.uv_layers.active, uv.active_render = uv, True
     active(ob)
     if flat:
         for l in me.loops:
@@ -348,6 +351,8 @@ def bake(ob, size, samples, name, flat=None, white=False, margin=6, angle=60):
     a = np.empty(size[0] * size[1] * 4, 'f')
     im.pixels.foreach_get(a)
     a = a.reshape(size[1], size[0], 4)[..., :3]
+    if 'own' in me.uv_layers:
+        me.uv_layers.remove(me.uv_layers['own'])
     if white:
         return a / 0.8
     paint(ob, a, name)

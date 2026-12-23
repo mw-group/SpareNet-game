@@ -321,7 +321,7 @@ export class Play {
     if (input.pressed('shoot')) this.charge = 0;
     if (this.charge >= 0) {
       if (input.pressed('stop')) { this.charge = -1; this.power = 0; }
-      else if (input.down('shoot')) { this.charge += dt; const k = (this.charge / 1.9) % 2; this.power = Math.max(0.02, k < 1 ? k * (0.45 + 0.55 * k) : (2 - k) * (0.45 + 0.55 * (2 - k))); }
+      else if (input.down('shoot')) { this.charge += dt; const k = (this.charge / 1.9) % 2; const up = k < 1 ? k : 2 - k; this.power = 0.12 + 0.88 * up * (0.45 + 0.55 * up); }
       else { this.charge = -1; this.shoot(); return; }
     }
     if (this.room && this.t - this.sent > 0.07) { this.sent = this.t; this.room.share([m.n, Math.round(this.aim), Math.round(this.power * 100) / 100, Math.round(this.side), Math.round(this.high), Math.round(c.x * 1e4) / 1e4, Math.round(c.y * 1e4) / 1e4] satisfies Show); }
@@ -596,6 +596,7 @@ export class Play {
       p.sign(x, 66, m.setup.names[seat], 26, CREAM);
       p.sign(x, 14, String(m.wins[seat]), 48, GOLD);
     }
+    if (m.f.why) p.text(0, 18, s.say(m.f.why + 'Why'), 20, PALE);
     (['pots', 'best', 'fouls', 'strokes'] as const).forEach((k, i) => {
       const y = -34 - i * 34;
       p.text(0, y, s.say(k), 20, PALE);
