@@ -42,7 +42,7 @@ function titleScene(ctx: Ctx): void {
     const go = (): void => {
       if (!open) return;
       if (!done[c.id] || !saved) { ctx.goto('night', i); return; }
-      void ctx.ui.dialog({ title: s.say('restart'), buttons: [s.say('resume'), s.say('yes')] }).then((b) => { if (b) ctx.save.set('night-' + c.id, null); ctx.goto('night', i); });
+      void ctx.ui.dialog({ title: s.say('restart'), buttons: [s.say('resume'), s.say('yes'), s.say('later')], back: 2 }).then((b) => { if (b === 2) return; if (b) ctx.save.set('night-' + c.id, null); ctx.goto('night', i); });
     };
     s.press([plate], 660, high, 'case-' + (i + 1), go, { first: open && !done[c.id] });
   });

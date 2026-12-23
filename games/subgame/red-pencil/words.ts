@@ -12,6 +12,7 @@ export const WORDS: Record<string, T> = {
   help: ['How to play', '遊び方', '玩法'],
   restart: ['Start this case over?', 'この話をはじめから？', '重新开始这一案？'],
   yes: ['Start over', 'はじめから', '重新开始'],
+  later: ['Not now', 'あとで', '以后再说'],
   no: ['Keep it', 'やめる', '算了'],
   ok: ['Good', 'わかった', '知道了'],
   help1: ['Look at things in the rooms and talk to people. Neither costs any time.', '部屋の品を調べ、人に話を聞く。どちらも時間はかからない。', '查看房间里的东西，和人谈话。这些都不花时间。'],
