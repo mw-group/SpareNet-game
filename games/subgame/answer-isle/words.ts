@@ -71,7 +71,7 @@ export const ITEMS: Record<string, T3> = {
   octopus: t('octopus', 'たこ', '章鱼'), squid: t('squid', 'いか', '乌贼'), mackerel: t('mackerel', 'さば', '青花鱼'), yellowtail: t('yellowtail', 'ぶり', '鰤鱼'), seahorse: t('seahorse', 'たつのおとしご', '海马'), moonfish: t('moonfish', '月魚', '月光鱼'),
   clam: t('clam', 'あさり', '蛤蜊'), crab: t('crab', 'かに', '螃蟹'), kelp: t('kelp', 'こんぶ', '海带'), orange: t('orange', 'みかん', '橘子'),
   bottle: t('letter in a bottle', '手紙のびん', '瓶中信'), tincar: t('tin car', 'ブリキの車', '铁皮小汽车'), button: t('coat button', 'コートのボタン', '大衣纽扣'), compass: t('compass', '羅針盤', '指南针'), teacup: t('teacup', '湯のみ', '茶杯'), whistle: t('whistle', '笛', '哨子'),
-  photo: t('faded photo', '色あせた写真', '褪色的照片'), key: t('key', 'かぎ', '钥匙'), marble: t('marble', 'ビー玉', '玻璃弹珠'), boot: t('one boot', '片方の長ぐつ', '一只雨靴'),
+  photo: t('faded photo', '色あせた写真', '褪色的照片'), key: t('key', 'かぎ', '钥匙'), marble: t('marble', 'ビー玉', '玻璃弹珠'), boot: t('one boot', '片方のくつ', '一只旧鞋'),
 };
 /** What is mended, and what changes by it. */
 export const WORK_WORDS: Record<WorkId, [T3, T3]> = {

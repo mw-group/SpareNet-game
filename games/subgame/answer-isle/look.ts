@@ -3,7 +3,7 @@ import type { Mood } from '../../../engine/api/stage3d';
 import { CROP_IDS, CURIOS, FISH_IDS, PEOPLE, type Season, type Weather, type Who } from './data';
 
 export const W = 540, H = 960;
-export const PAL = { ink: '#3b2f3a', soft: '#7d6a62', paper: '#fffaf0', coral: '#e4614a', coralInk: '#7e2a1d', sea: '#2f8aa8', seaInk: '#174a5e', gold: '#ffd766', ok: '#4f9a4a', bad: '#c2503f', dim: '#b8a68f' };
+export const PAL = { ink: '#3b2f3a', soft: '#7d6a62', paper: '#fffaf0', coral: '#e4614a', coralInk: '#7e2a1d', sea: '#2f8aa8', seaInk: '#174a5e', gold: '#ffd766', ok: '#4f9a4a', bad: '#c2503f', light: '#fff3d8', pale: '#b9d3cf' };
 
 const each = (names: string): string[] => names.split(' ');
 export const PROPS = [
@@ -34,7 +34,8 @@ const HOURS: [number, string, string, string][] = [
   [0, '#8c9ad6', '#4a62a8', '#24346f'], [4.5, '#929dd4', '#5a6cb0', '#2c3c7a'], [6.5, '#ffe2cf', '#ffcfb0', '#8fb9e6'], [9, '#ffffff', '#c4ecfa', '#5fb4ee'], [15.5, '#ffffff', '#c4ecfa', '#5fb4ee'],
   [17.5, '#ffdcb4', '#ffc490', '#7fa8dd'], [19, '#cdb0d6', '#d896a8', '#5a62ac'], [20.5, '#98a4da', '#5a6cb0', '#2c3c7a'], [24, '#8c9ad6', '#4a62a8', '#24346f'],
 ];
-export function moodOf(hour: number, weather: Weather, season: Season): Mood {
+/** `far` pushes the haze away, for pictures taken from a long way off. */
+export function moodOf(hour: number, weather: Weather, season: Season, far = 1): Mood {
   let i = 0;
   while (i < HOURS.length - 2 && HOURS[i + 1][0] <= hour) i++;
   const [a, b] = [HOURS[i], HOURS[i + 1]], t = (hour - a[0]) / (b[0] - a[0]);
@@ -45,6 +46,6 @@ export function moodOf(hour: number, weather: Weather, season: Season): Mood {
   if (season === 2) tint = times(tint, '#fff6e6');
   const fog = weather === 'fog' ? { near: 15, far: 34 } : weather === 'rain' || weather === 'snow' ? { near: 24, far: 70 } : { near: 34, far: 110 };
   const haze = weather === 'fog' ? times('#e6ebee', mix(a[1], b[1], t)) : low;
-  return { sky: { top, horizon: haze, bottom: haze }, fog: { color: haze, ...fog }, tint };
+  return { sky: { top, horizon: haze, bottom: haze }, fog: { color: haze, near: fog.near * far, far: fog.far * far }, tint };
 }
 export const isDark = (hour: number): boolean => hour >= 18 || hour < 5.7;

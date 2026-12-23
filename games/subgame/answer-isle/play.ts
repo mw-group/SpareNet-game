@@ -1,10 +1,10 @@
 // A visit to the island: fingers and keys on one side, the rules on the other, the view in between.
-import type { Actor, Ctx } from '../../../engine/api/core';
+import type { Actor, Ctx, Loop } from '../../../engine/api/core';
 import type { Fx } from '../../../engine/api/fx';
 import { CROPS, PEOPLE, STUFF, WORKS, type CropId, type Item, type Who, type WorkId } from './data';
 import { Angling } from './fish';
 import { H, PAL, W } from './look';
-import { BEDS, DRIFT, FRUITS, PLACES, SHELLS, WATERS, ground, type Spot, type WaterId } from './map';
+import { BEDS, DRIFT, FRUITS, PLACES, SHELLS, WATERS, ground, inland, type Spot, type WaterId } from './map';
 import { Panel, dress, icon, plate } from './panel';
 import { Isle, fresh, type Save } from './rules';
 import type { Line, Scene } from './scenes';
@@ -58,6 +58,8 @@ export class Play {
   private goalAt: Spot | null = null;
   private helpLeft = 0;
   private repeat: CropId | null = null;
+  private waves: Loop;
+  private stride = 0;
   private evening = -1;
   private finale = -1;
   private chatted: Partial<Record<Who, number>> = {};
@@ -75,11 +77,12 @@ export class Play {
     this.view.jump();
     this.sheets = new Sheets(ctx, this.isle, this.lang);
     ctx.audio.music('isle', { volume: 0.45 });
+    this.waves = ctx.audio.loop('waves', { volume: 0.6 });
     const b = (this.hud = new Panel(ctx, 30, 0)), top = H / 2 - 48;
     b.board(-W / 2 + 84, top, 146, 60, 'plaque'); b.icon(-W / 2 + 40, top, 'coins', 36);
-    this.coinText = b.text(-W / 2 + 96, top, '0', 26);
+    this.coinText = b.text(-W / 2 + 96, top, '0', 26, PAL.light);
     b.board(20, top, 236, 60, 'plaque');
-    b.fit(8, top + 11, `${this.tr(UI.day, s.day)}  ${this.tr(SEASONS[this.isle.season])}`, 21, 190); b.fit(8, top - 13, this.tr(WEATHERS[s.weather]), 18, 190, PAL.soft);
+    b.fit(8, top + 11, `${this.tr(UI.day, s.day)}  ${this.tr(SEASONS[this.isle.season])}`, 21, 170, PAL.light); b.fit(8, top - 13, this.tr(WEATHERS[s.weather]), 18, 170, PAL.pale);
     // The tide as a little glass: how high the water stands.
     b.rect(118, top, 16, 40, '#d8c8a0', 8, 5); this.tide = b.rect(118, top, 12, 36, '#3aa5c8', 6, 6);
     b.button(W / 2 - 44, top, 70, 62, 'side', () => this.pause()).parts.push(...[-7, 7].map((d) => b.rect(W / 2 - 44 + d, top, 7, 24, PAL.paper, 3, 5)));
@@ -101,8 +104,8 @@ export class Play {
   private tr(k: T3, ...v: (string | number)[]): string { return fill(k[this.lang], ...v); }
   /** Everything is told but the last thing: tonight there is fog. */
   private bellNight(): boolean { const i = this.isle; return i.s.day >= 23 && i.has('frame') && !i.told('bell') && ['lune4', 'bibi4', 'maro4', 'teo4'].every((t) => i.told(t)); }
-  save(): void { this.ctx.save.set('isle', this.isle.s); }
-  private showHud(on: boolean): void { for (const a of this.hud.all) a.visible = on; if (on) this.shown.deed = '?'; }
+  save(): void { this.isle.s.at = { x: Math.round(this.view.hero.x * 10) / 10, z: Math.round(this.view.hero.z * 10) / 10 }; this.ctx.save.set('isle', this.isle.s); }
+  private showHud(on: boolean): void { for (const a of this.hud.all) a.visible = on; if (on) { this.shown.deed = '?'; this.look(); } }
 
   // ───────── Panels ─────────
   private shut(): void { this.menu?.close(); this.menu = null; }
@@ -133,7 +136,7 @@ export class Play {
     if (q && Math.abs(q.x) < W / 2 && Math.abs(q.y) < H / 2) this.fire.burst('leaves', q.x, q.y, { scale: 1.4 });
     this.toast('heart', this.tr(UI.doneW, this.tr(WORK_WORDS[id][0])));
   }
-  private toggleFar(): void { const v = this.view, far = v.shot !== 'far'; v.shot = far ? 'far' : 'walk'; v.target = far ? { x: -5, y: 0, z: -2 } : null; }
+  private toggleFar(): void { const v = this.view, far = v.shot !== 'far'; v.shoot(far ? 'far' : 'walk', far ? { x: -8, y: 0, z: -3 } : null); }
   pause(): void {
     hear(this.ctx, 'tap');
     const always = this.ctx.save.get('always', false);
@@ -255,7 +258,8 @@ export class Play {
   }
   private speak(who: Who, lines: Line[], then: () => void): void {
     const f = this.view.folk.get(who), h = this.view.hero;
-    if (f) { this.view.target = { x: (f.x + h.x) / 2, y: (f.y + h.y) / 2 - 0.35, z: (f.z + h.z) / 2 }; this.view.shot = 'talk'; }
+    this.view.mark(null);
+    if (f && this.finale < 0) this.view.between(h, f, (f.y + h.y) / 2 - 0.35);
     this.showHud(false);
     this.talk = { lines, at: -1, who, then, parts: [], age: 0 };
     this.line();
@@ -267,7 +271,7 @@ export class Play {
     for (const f of this.view.folk.values()) if (f.clip === 'talk') f.clip = '';
     if (++t.at >= t.lines.length) {
       this.talk = null; this.showHud(true);
-      this.view.shot = 'walk'; this.view.target = null;
+      this.view.shoot('walk');
       t.then();
       return;
     }
@@ -277,7 +281,7 @@ export class Play {
     const p = new Panel(ctx, 46, 0);
     p.board(0, y, 516, 226);
     const text = p.text(0, y - (by ? 8 : 0), this.tr(l), 25, by ? PAL.ink : PAL.soft, 'center', 424);
-    if (by) { p.board(-130, y + 112, 190, 54, 'plaque', 6); p.fit(-130, y + 112, this.tr(NAMES[by]), 25, 150).layer = 54; }
+    if (by) { p.board(-130, y + 112, 190, 54, 'plaque', 6); p.fit(-130, y + 112, this.tr(NAMES[by]), 25, 150, PAL.light).layer = 54; }
     // A small mark: there is more.
     for (const s of [1, -1]) p.rect(212 + s * 5, y - 82, 17, 5, PAL.coral, 2, 6).angle = s * 45;
     text.alpha = 0; void text.tween({ alpha: 1 }, 0.25);
@@ -291,7 +295,7 @@ export class Play {
     this.water = w;
     this.angling = new Angling(isle.bite(w), () => ctx.random.next(), !isle.s.taught.includes('fish'));
     view.buoy.x = spot.float.x; view.buoy.z = spot.float.z; view.cast(true); view.mark(null);
-    view.shot = 'fish'; view.target = { x: (spot.stand.x * 2 + spot.float.x) / 3, y: 0.4, z: (spot.stand.z * 2 + spot.float.z) / 3 };
+    view.shoot('fish', { x: (spot.stand.x * 2 + spot.float.x) / 3, y: 0.4, z: (spot.stand.z * 2 + spot.float.z) / 3 });
     hear(ctx, 'cast'); this.showHud(false);
     const g = (this.gauge = new Panel(ctx, 40, 0)), y = -H / 2 + 120;
     g.board(0, y, 500, 176);
@@ -303,7 +307,7 @@ export class Play {
   }
   private stopFishing(): void {
     this.angling = null; this.gauge?.close(); this.gauge = null; this.bars = null;
-    this.view.cast(false); this.view.hero.clip = ''; this.view.shot = 'walk'; this.view.target = null; this.showHud(true);
+    this.view.cast(false); this.view.hero.clip = ''; this.view.shoot('walk'); this.showHud(true);
   }
   private word(k: T3, color: string = PAL.ink): void { const b = this.bars!, y = b.word.y; b.word.visible = false; b.word = this.gauge!.fit(0, y, this.tr(k), 24, 420, color); }
   private angle(dt: number): void {
@@ -334,7 +338,7 @@ export class Play {
   }
 
   // ───────── The evening and the bell ─────────
-  private startEvening(): void { const { view } = this; this.isle.whistle(); this.evening = 0; view.hero.path = []; view.mark(null); view.shot = 'fish'; view.target = { x: 1.6, y: 0.4, z: -27 }; this.showHud(false); }
+  private startEvening(): void { const { view } = this; this.isle.whistle(); this.evening = 0; view.hero.path = []; view.mark(null); view.shoot('fish', { x: 1.6, y: 0.4, z: -27 }); this.showHud(false); }
   private endDay(dt: number): void {
     const { isle, view } = this, was = this.evening, n = isle.answers();
     this.evening += dt;
@@ -343,7 +347,7 @@ export class Play {
     if (at(1)) hear(this.ctx, 'ferry');
     if (at(3.4)) { if (n >= 9) hear(this.ctx, 'bell'); else for (let i = 0; i < n; i++) this.ctx.time.after(i * 0.45, () => hear(this.ctx, 'answer' + (i + 1))); }
     if (this.evening < 5.4) return;
-    this.evening = -1; view.ferryOut = 100; view.refresh(); view.shot = 'walk'; view.target = null; this.showHud(true);
+    this.evening = -1; view.ferryOut = 100; view.refresh(); view.shoot('walk'); this.showHud(true);
     const line = this.tr(ANSWERS[n >= 9 ? 3 : Math.min(2, n)], n);
     this.put(this.sheets.card(this.tr(UI.evening), [line, this.tr(UI.deeds, isle.s.deeds), this.tr(UI.enough)], [[this.tr(UI.bye), () => { this.save(); this.ctx.goto('title'); }], [this.tr(UI.more), this.close]]));
     this.save();
@@ -351,7 +355,7 @@ export class Play {
   private startFinale(c: Scene): void {
     const { isle, view } = this, b = PLACES.bell;
     this.finale = 0; isle.s.weather = 'fog';
-    view.sky(3); view.shot = 'bell'; view.target = { x: b.x, y: ground(b.x, b.z) + 0.6, z: b.z - 0.8 }; view.mark(null); this.showHud(false);
+    view.sky(3); view.shoot('bell', { x: b.x, y: ground(b.x, b.z) + 0.6, z: b.z - 0.8 }); view.mark(null); this.showHud(false);
     hear(this.ctx, 'ferry');
     const m = (this.menu = new Panel(this.ctx, 60, 1.5));
     m.button(0, -H / 2 + 130, 320, 92, 'main', () => {
@@ -406,7 +410,7 @@ export class Play {
     if (c.coins > s.coins) lack.push(`${item('coins')} ${c.coins - s.coins}`);
     return { text: this.tr(GOAL.save, work(next), lack.slice(0, 2).join(', ')), at: null };
   }
-  private swap(old: Actor, x: number, y: number, text: string, size: number, room: number, color?: string, more = {}): Actor { const l = this.hud.all, i = l.indexOf(old); if (i >= 0) l.splice(i, 1); old.kill(); return this.hud.fit(x, y, text || ' ', size, room, color ?? PAL.ink, 'center', more); }
+  private swap(old: Actor, x: number, y: number, text: string, size: number, room: number, color?: string, more = {}): Actor { const l = this.hud.all, i = l.indexOf(old); if (i >= 0) l.splice(i, 1); old.kill(); return this.hud.fit(x, y, text || ' ', size, room, color ?? PAL.light, 'center', more); }
   private look(): void {
     const { isle, shown, view } = this, top = H / 2 - 48, low = -H / 2 + 64;
     if (shown.coins !== isle.s.coins) { shown.coins = isle.s.coins; this.coinText = this.swap(this.coinText, -W / 2 + 96, top, String(isle.s.coins), 26, 84); }
@@ -415,7 +419,7 @@ export class Play {
     if (shown.goal !== text) { shown.goal = text; this.goalText = this.swap(this.goalText, 0, top - 62, text, 21, 456); }
     const near = this.busy > 0 ? null : this.nearest(), word = near ? this.tr(DO[near.deed]) : '';
     if (shown.deed !== word) { shown.deed = word; this.deedText = this.swap(this.deedText, W / 2 - 94, low, word, 28, 128, PAL.paper, { ...LABEL, outline: { color: PAL.coralInk, width: 4 } }); }
-    this.deedPlate.alpha = near ? 1 : 0.4;
+    this.deedPlate.visible = !!near;
     view.mark(near && near.deed !== 'wait' && near.key !== 'hut' ? (near.deed === 'fish' || near.key.startsWith('work') || near.key === 'stall' ? near.use : near.at) : null, near?.key.startsWith('bed') ? 1.15 : 0.8);
     const k = Math.max(0.12, Math.min(1, (isle.sea + 0.55) / 0.67)); this.tide.scaleY = k; this.tide.y = top - 18 + 18 * k;
     // Bubbles over people who have something to say, or would like something that is in the bag.
@@ -433,7 +437,8 @@ export class Play {
     const { view } = this, quiet = !!this.talk || !!this.angling || this.evening >= 0 || this.finale >= 0;
     for (const b of this.bubbles) {
       const f = view.folk.get(b.who)!, q = quiet ? null : view.stage.toScreen(f.x, f.y + (b.who === 'teo' ? 1.75 : 2.15), f.z);
-      b.parts.forEach((a, i) => { a.visible = !!q; if (q) { a.x = q.x + (b.kind === 'scene' && i ? (i - 2) * 14 : 0); a.y = q.y; } });
+      const on = !!q && q.y < H / 2 - 135 && this.busy <= 0;
+      b.parts.forEach((a, i) => { a.visible = on; if (q) { a.x = q.x + (b.kind === 'scene' && i ? (i - 2) * 14 : 0); a.y = q.y; } });
     }
     const g = this.goalAt, q = g && !quiet && !this.menu ? view.stage.toScreen(g.x, view.ways.height(g.x, g.z) + 0.4, g.z) : null;
     if (!q || !g) { this.pointer.set(0, 0, 0, false); return; }
@@ -446,8 +451,11 @@ export class Play {
   update(dt: number): void {
     const { ctx, isle, view } = this, { input } = ctx, p = input.pointer, { hero } = view;
     this.toasting(dt);
+    // Steps, and the sea: louder on the beach than in the middle of the island.
+    if (hero.moving) { if ((this.stride -= dt) < 0) { this.stride = 0.33; hear(ctx, 'step', { volume: 0.7 }); } } else this.stride = 0.1;
+    this.waves.volume = 0.5 + 0.9 * Math.max(0, Math.min(1, 1 - inland(hero.x, hero.z) / 9));
     if ((this.second -= dt) < 0) { this.second = 1; const n = isle.clock(Date.now()); if (n.ripe) this.toast('radish', this.tr(GOAL.reap)); view.refresh(); if (n.done) this.finished(n.done); }
-    if ((this.store -= dt) < 0) { this.store = 8; this.save(); view.sky(4); }
+    if ((this.store -= dt) < 0) { this.store = 3; this.save(); view.light(3); }
     if (this.talk) { this.talk.age += dt; if (this.talk.age > 0.3 && (p.pressed || input.pressed('act'))) this.line(); view.update(dt, undefined, true); this.follow(); return; }
     if (this.evening >= 0) { this.endDay(dt); view.update(dt); this.follow(); return; }
     if (this.finale >= 0) { this.finale += dt; this.menu?.update(dt); view.update(dt, undefined, true); this.follow(); return; }

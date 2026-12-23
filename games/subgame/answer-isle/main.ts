@@ -4,7 +4,7 @@
 // words.ts every other word. view.ts shows the island, play.ts lets the player into it, sheets.ts are the panels.
 // check-days.mjs plays the rules for weeks, with short days, long breaks and clocks set back.
 import { defineGame, type Ctx } from '../../../engine/api/core';
-import { H, LATER, MODELS, W } from './look';
+import { H, LATER, MODELS, PAL, W } from './look';
 import { Panel, dress } from './panel';
 import { Play, hourOf, loadIsle } from './play';
 import { Isle, fresh } from './rules';
@@ -34,10 +34,10 @@ export default defineGame({
         await ctx.load(['land' + seasonOf(ctx)]);
         ctx.audio.music('title', { volume: 0.5 });
         view = new View(ctx, new Isle(s ?? fresh(Date.now(), 7)), fire, () => hourOf(ctx));
-        view.shot = 'title'; view.target = { x: 0, y: 2.6, z: -2 }; view.jump();
+        view.shoot('title', { x: 0, y: 2.6, z: -2 }); view.jump();
         const m = new Panel(ctx);
         m.title(0, 330, UI.title[lang], lang === 'zh' ? 122 : lang === 'ja' ? 92 : 76, lang === 'zh' ? { spacing: 6 } : {});
-        m.board(0, 232, 430, 52, 'plaque'); m.fit(0, 233, UI.subtitle[lang], 23, 380);
+        m.board(0, 232, 430, 52, 'plaque'); m.fit(0, 233, UI.subtitle[lang], 23, 380, PAL.light);
         m.button(0, -350, 350, 92, 'main', () => { hear(ctx, 'tap'); ctx.goto('play', { home: true }); }, (s ? UI.go : UI.start)[lang], 33);
         menu = m;
       },

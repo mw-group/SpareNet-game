@@ -1,0 +1,68 @@
+{
+  "en": {
+    "goal": "Look after a small island, ten minutes a day, until somebody answers the evening ferry again.",
+    "steps": [
+      "Gather planks on the beach and mend the pier. Then the first visitors come.",
+      "Plant the garden, fish from the pier, search the beach at low water. Bring people what they wish for, or sell it.",
+      "With coins and driftwood you mend one thing after another. Every repair changes the island and brings somebody new.",
+      "Plants and repairs go on by the clock while the game is closed. Each day you visit is one day of the island; whoever stays away loses nothing.",
+      "The people tell their story bit by bit. In about three weeks the old bell can ring again, and life goes on after that."
+    ],
+    "controls": [
+      { "input": "Tap or click a place or a thing", "does": "Walk there and use it" },
+      { "input": "Keep the finger down", "does": "The hero follows it" },
+      { "input": "Arrow keys, W A S D or left stick", "does": "Walk" },
+      { "input": "Space, Enter, A button or the red button", "does": "Use what is near; reel in while fishing" },
+      { "input": "B, J, M", "does": "Bag, notes, look round" },
+      { "input": "Esc or P", "does": "Pause" }
+    ],
+    "tips": [
+      "Hold to reel in a fish, and let go for a moment whenever it pulls.",
+      "After six of a kind the buyers pay half for the rest of the day, so grow different things."
+    ]
+  },
+  "ja": {
+    "goal": "一日十分、小さな島の世話をします。夕方の船の汽笛に、もう一度だれかがこたえる日まで。",
+    "steps": [
+      "浜で板をひろって桟橋をなおすと、はじめてのお客さんがきます。",
+      "畑を植え、桟橋で釣り、潮が引いたら浜をさがします。ほしがっている人にとどけるか、売りましょう。",
+      "お金と流木で、ひとつずつなおしていきます。なおすたびに島が変わり、新しい人がやってきます。",
+      "ゲームをとじているあいだも、畑と工事は時計どおり進みます。来た日が島のつぎの一日になり、来なくてもなにもへりません。",
+      "人びとは少しずつ身の上を話してくれます。三週間ほどで古い鐘が鳴り、そのあとも暮らしはつづきます。"
+    ],
+    "controls": [
+      { "input": "行きたいところやものをタップ、クリック", "does": "歩いていって使う" },
+      { "input": "指をはなさずにいる", "does": "指のほうへ歩きつづける" },
+      { "input": "矢印キー、W A S D、左スティック", "does": "歩く" },
+      { "input": "スペース、Enter、Aボタン、赤いボタン", "does": "近くのものを使う。釣りでは糸を巻く" },
+      { "input": "B、J、M", "does": "かばん、やること、見わたす" },
+      { "input": "Esc または P", "does": "一時停止" }
+    ],
+    "tips": [
+      "魚は長おしで巻き、引かれたら少しはなします。",
+      "同じものは一日に六つまでが高く売れます。いろいろ育てましょう。"
+    ]
+  },
+  "zh": {
+    "goal": "每天十分钟，照看一座小岛，直到傍晚的渡轮鸣笛时，又有人回应。",
+    "steps": [
+      "在沙滩捡木板，把码头修好，第一批客人就会来。",
+      "种菜地，在码头钓鱼，退潮时到沙滩找东西。送给想要的人，或者卖掉。",
+      "用金币和漂来的材料，一样一样地修。每修好一处，岛就变一点，也会来新的人。",
+      "关掉游戏以后，庄稼和工程照着时钟继续。你哪天来，岛上就过到新的一天，不来也什么都不会少。",
+      "岛上的人会一点一点说起自己的事。大约三个星期，那口老钟就能再响，之后日子还会继续。"
+    ],
+    "controls": [
+      { "input": "点击地面或东西", "does": "走过去，动手" },
+      { "input": "按住不放", "does": "跟着手指一直走" },
+      { "input": "方向键、W A S D 或左摇杆", "does": "走路" },
+      { "input": "空格、回车、手柄 A 键或红色按钮", "does": "用旁边的东西；钓鱼时收线" },
+      { "input": "B、J、M", "does": "背包、记事本、看全岛" },
+      { "input": "Esc 或 P", "does": "暂停" }
+    ],
+    "tips": [
+      "钓鱼时按住收线，它一拉就松开一会儿。",
+      "同一样东西每天卖到第六个以后只有半价，所以多种几样。"
+    ]
+  }
+}

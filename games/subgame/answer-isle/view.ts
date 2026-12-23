@@ -71,7 +71,7 @@ export class Walker {
 }
 
 /** How the picture is taken: where the eye stands from the place it looks at, and how wide. */
-const SHOTS = { walk: [0, 14.6, -13.4, 42], far: [0, 58, -42, 44], talk: [0, 4.6, -8.2, 38], fish: [0, 8.2, -11.5, 42], bell: [0, 5.4, -13.5, 42], title: [-15, 15, -40, 40] } as const;
+const SHOTS = { walk: [0, 14.6, -13.4, 42], far: [0, 74, -54, 48], talk: [0, 4.6, -8.2, 38], fish: [0, 8.2, -11.5, 42], bell: [0, 5.4, -13.5, 42], title: [-15, 15, -40, 40] } as const;
 export type Shot = keyof typeof SHOTS;
 
 export class View {
@@ -103,7 +103,17 @@ export class View {
   private cam = { x: 0, y: 0, z: 0, ex: 0, ey: 14.6, ez: -13.4, fov: 42 };
   shot: Shot = 'walk';
   /** What a picture other than 'walk' looks at. */
-  target: { x: number; y: number; z: number } | null = null;
+  private target: { x: number; y: number; z: number } | null = null;
+  /** Where the eye stands in a conversation: beside the two, so that neither hides the other. */
+  private side: Spot = { x: 0, z: -8.2 };
+  /** Two people talk. */
+  between(a: Spot, b: Spot, y: number): void {
+    const dx = b.x - a.x, dz = b.z - a.z, l = Math.hypot(dx, dz) || 1, s = dx < 0 || (dx === 0 && dz > 0) ? -1 : 1;
+    // Across the line between them, and a little from the front, where the picture is always taken from.
+    const x = (s * dz) / l, z = (-s * dx) / l - 0.75, k = 8.2 / Math.hypot(x, z);
+    this.side = { x: x * k, z: z * k };
+    this.shoot('talk', { x: (a.x + b.x) / 2, y, z: (a.z + b.z) / 2 });
+  }
 
   constructor(private ctx: Ctx, readonly isle: Isle, private fire: Fx, private hour: () => number) {
     const s = isle.season, st = (this.stage = stage3d(ctx, { ...moodOf(hour(), isle.s.weather, s), light: LIGHT }));
@@ -129,12 +139,12 @@ export class View {
     st.model('shade', shade, 'clear'); st.add('shade');
     // Water: one clear sheet, a second a hand higher that only shows as a light line along the shore, and the deep below.
     st.model('sea', [{ kind: 'box', size: [120, 0.001, 120], at: [-6, 0, 0], color: '#4cc3dd70', bright: true }], { paint: 'clear', cut: 6 });
-    st.model('foam', [{ kind: 'box', size: [70, 0.001, 70], at: [-8, 0, 0], color: '#ffffff4c', bright: true }], { paint: 'clear', cut: 10 });
+    st.model('foam', [{ kind: 'box', size: [120, 0.001, 120], at: [-6, 0, 0], color: '#ffffff4c', bright: true }], { paint: 'clear', cut: 6 });
     st.model('deep', [{ kind: 'box', size: [420, 0.1, 420], at: [0, -3.3, 0], color: '#2b8fb8', bright: true }], { paint: 'solid', cut: 14 });
     st.add('deep'); this.sea = st.add('sea'); this.foam = st.add('foam');
     st.model('blob', [0.46, 0.36, 0.26].map((radius, i) => ({ kind: 'cylinder', radius, height: 0.002, at: [0, i * 0.004, 0], color: '#1c2c4820', sides: 18, bright: true }) as Part), 'clear');
     st.model('ring', [{ kind: 'ring', radius: 0.8, thick: 0.07, at: [0, 0.06, 0], color: '#fff2a8', bright: true, sides: 28 }], 'shine');
-    st.model('glows', LAMPS.flatMap((p) => { const y = ground(p.x, p.z); return [{ kind: 'sphere', radius: 0.42, at: [p.x, y + 1.88, p.z], color: '#ffcf7050', bright: true } as Part, ...[1.9, 1.3, 0.7].map((radius, i) => ({ kind: 'cylinder', radius, height: 0.002, at: [p.x, y + 0.07 + i * 0.01, p.z], color: '#ffb84a26', bright: true, sides: 20 }) as Part)]; }), 'glow');
+    st.model('glows', LAMPS.flatMap((p) => { const y = ground(p.x, p.z); return [{ kind: 'sphere', radius: 0.42, at: [p.x, y + 1.88, p.z], color: '#ffdf9070', bright: true } as Part, ...[1.9, 1.3, 0.7].map((radius, i) => ({ kind: 'cylinder', radius, height: 0.002, at: [p.x, y + 0.07 + i * 0.01, p.z], color: '#ffd07a2c', bright: true, sides: 20 }) as Part)]; }), 'clear');
     this.glow = st.add('glows', { visible: false });
     this.ring = st.add('ring', { visible: false });
     this.buoy = st.add(model('buoy'), { visible: false, scale: 1.7 });
@@ -155,7 +165,7 @@ export class View {
     for (const p of DRIFT) this.drift.push(st.add('+d-wood', { x: p.x, y: ground(p.x, p.z), z: p.z, ry: (p.x * 90) % 360, visible: false }));
     for (const p of SHELLS) this.shells.push(st.add('+d-clam', { x: p.x, y: ground(p.x, p.z), z: p.z, ry: 180, scale: 1.25, visible: false }));
     // People.
-    const at = this.ways.near(-6.4, -5, -9), spot = at >= 0 ? this.ways.spot(at) : { x: 0, z: -5 };
+    const last = isle.s.at ?? { x: -6.4, z: -5 }, at = this.ways.near(last.x, last.z, isle.sea), spot = at >= 0 ? this.ways.spot(at) : { x: 0, z: -5 };
     this.hero = new Walker(st.add('hero'), this.ways, spot, 4.3, st.add('blob'));
     this.rod = st.add('+rod', { parent: this.hero.thing.joint('armR'), x: 0.2, y: -0.33, z: 0.05, rx: 118, visible: false });
     this.can = st.add('+can', { parent: this.hero.thing.joint('armR'), x: 0.22, y: -0.5, z: 0.12, visible: false });
@@ -170,11 +180,16 @@ export class View {
     return BEDS.some((b) => Math.abs(b.x - x) < 1.3 && Math.abs(b.z - z) < 1.3);
   }
 
-  /** Light and weather, whenever the hour or the weather has changed. */
+  /** Chooses another picture; `target` is what it looks at, the hero if left out. */
+  shoot(shot: Shot, target: { x: number; y: number; z: number } | null = null): void { this.shot = shot; this.target = target; this.light(0.6); }
+  light(seconds = 0): void {
+    this.stage.mood(moodOf(this.hour(), this.isle.s.weather, this.isle.season, this.shot === 'far' ? (this.isle.s.weather === 'fog' ? 7 : 3) : this.shot === 'title' ? 2 : 1), seconds);
+    this.glow.visible = this.isle.has('lamps') && isDark(this.hour());
+  }
+  /** Light and weather, when the weather has changed. */
   sky(seconds = 0): void {
-    const { isle, fire } = this, w = isle.s.weather;
-    this.stage.mood(moodOf(this.hour(), w, isle.season), seconds);
-    this.glow.visible = isle.has('lamps') && isDark(this.hour());
+    const { fire } = this, w = this.isle.s.weather;
+    this.light(seconds);
     this.weather?.stop(); this.weather = null;
     if (w === 'rain') this.weather = fire.emitter(RAIN, { x: 40, y: H / 2 + 20, rate: 60, layer: 10, scale: 1 });
     if (w === 'snow') this.weather = fire.emitter(SNOW, { x: 60, y: H / 2 + 20, rate: 14, layer: 10 });
@@ -296,7 +311,7 @@ export class View {
       if (hero.moving && hero.y < sea - 0.02) { const q = this.stage.toScreen(hero.x, sea, hero.z); if (q) this.fire.burst(RIPPLE, q.x, q.y, { layer: 9 }); }
     }
     // The eye glides after the hero.
-    const [ox, oy, oz, fov] = SHOTS[this.shot], to = this.shot !== 'walk' && this.target ? this.target : { x: hero.x, y: hero.y + 0.8, z: hero.z + 0.6 }, k = 1 - Math.exp(-dt * (this.shot === 'walk' ? 5 : 3.2));
+    const [sx, oy, sz, fov] = SHOTS[this.shot], talk = this.shot === 'talk', ox = talk ? this.side.x : sx, oz = talk ? this.side.z : sz, to = this.shot !== 'walk' && this.target ? this.target : { x: hero.x, y: hero.y + 0.8, z: hero.z + 0.6 }, k = 1 - Math.exp(-dt * (this.shot === 'walk' ? 5 : 3.2));
     cam.x += (to.x - cam.x) * k; cam.y += (to.y - cam.y) * k; cam.z += (to.z - cam.z) * k;
     cam.ex += (ox - cam.ex) * k; cam.ey += (oy - cam.ey) * k; cam.ez += (oz - cam.ez) * k; cam.fov += (fov - cam.fov) * k;
     this.stage.view.fov = cam.fov;

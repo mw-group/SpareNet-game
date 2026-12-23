@@ -7,7 +7,7 @@
 // - The tide follows the time played: low and high water both fall into one visit.
 // Setting the clock of the device back gives nothing and takes nothing; setting it forward gives at most one day of growth
 // and one new day. There is no ranking and nothing to buy, so more would only cost honest players.
-import { CROPS, CURIOS, FISH, FISH_IDS, LIKES, PEOPLE, PRICE, SEASON_DAYS, SHELL_IDS, STUFF, WORKS, WORK_IDS, isFood, type CropId, type FishId, type Item, type Season, type Stuff, type Weather, type Who, type WorkId } from './data';
+import { CROPS, CURIOS, FISH, FISH_IDS, LIKES, PEOPLE, PRICE, SEASON_DAYS, SHELL_IDS, STUFF, WORKS, WORK_IDS, isFood, type CropId, type Fish, type FishId, type Item, type Season, type Stuff, type Weather, type Who, type WorkId } from './data';
 import { BEDS, DRIFT, FRUITS, HIGH, LOW, SHELLS, type WaterId } from './map';
 import { SCENES, type Scene } from './scenes';
 
@@ -18,6 +18,8 @@ export interface Save {
   coins: number; bag: Record<string, number>; beds: Bed[]; fruit: number[]; built: string[]; site: { id: WorkId; left: number } | null;
   drift: (Item | '')[]; shells: (Item | '')[]; wishes: Wish[]; hearts: Record<string, number>; told: string[]; book: Record<string, number>; greeted: string[];
   weather: Weather; whistled: boolean; deeds: number; taught: string[]; sold: Record<string, number>;
+  /** Where the hero stood last. */
+  at?: { x: number; z: number };
 }
 export const DAY_MINUTES = 1440, TIDE_SECONDS = 480, MOST_AWAY = 1440;
 
@@ -141,7 +143,7 @@ export class Isle {
   pickShell(i: number): Item | '' { const d = this.s.shells[i]; if (d) { this.s.shells[i] = ''; this.gain(d); } return d; }
   /** What bites here now, each with its share. */
   fishAt(w: WaterId): { id: FishId; weight: number }[] {
-    return FISH_IDS.filter((f) => { const q = FISH[f] as import('./data').Fish; return q.at.includes(w) && q.seasons.includes(this.season) && (!q.weather || q.weather.includes(this.s.weather)); })
+    return FISH_IDS.filter((f) => { const q = FISH[f] as Fish; return q.at.includes(w) && q.seasons.includes(this.season) && (!q.weather || q.weather.includes(this.s.weather)); })
       .map((id) => { const q = FISH[id]; return { id, weight: q.weight * (q.tide === 0 ? 1 : q.tide === (this.sea > -0.2 ? 1 : -1) ? 1.5 : 0.25) }; });
   }
   bite(w: WaterId): FishId { const list = this.fishAt(w); let r = this.chance() * list.reduce((a, f) => a + f.weight, 0); return (list.find((f) => (r -= f.weight) <= 0) ?? list[0]).id; }
@@ -205,7 +207,7 @@ export class Isle {
   /** What can be had at all these days. */
   private within(i: Item): boolean {
     if (i in CROPS) return (CROPS[i as CropId].seasons as Season[]).includes(this.season) || this.has('glass');
-    if (i in FISH) { const f = FISH[i as FishId] as import('./data').Fish; return f.seasons.includes(this.season) && f.at.some((w) => w !== 'islet') && f.weight >= 4; }
+    if (i in FISH) { const f = FISH[i as FishId] as Fish; return f.seasons.includes(this.season) && f.at.some((w) => w !== 'islet') && f.weight >= 4; }
     return i === 'orange' ? this.has('orchard') : true;
   }
   private ask(): void {
