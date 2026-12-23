@@ -226,7 +226,18 @@ export interface Input {
   readonly look: Vec2;
   /** Pointer (mouse or first finger) position and state in world coordinates. For tap games. */
   readonly pointer: { readonly x: number; readonly y: number; readonly down: boolean; readonly pressed: boolean };
+  /**
+   * Every finger on the screen, in world coordinates, for games where several fingers play at once (two people
+   * at one phone): `for (const f of ctx.input.pointers) if (f.pressed) serve(f.y > 0 ? top : bottom);`
+   * `id` stays the same from touching down to lifting. `pressed` is true in the frame the finger came down.
+   * A lifted (or cancelled) finger is listed once more with `down` false, then it is gone. The mouse counts as
+   * one finger and is listed only around a click. Fingers on the on-screen controls are left out. The list is
+   * a new one in every frame: read it, do not keep it.
+   */
+  readonly pointers: readonly Finger[];
 }
+
+export interface Finger { readonly id: number; readonly x: number; readonly y: number; readonly down: boolean; readonly pressed: boolean }
 
 // ───────── Audio ─────────
 

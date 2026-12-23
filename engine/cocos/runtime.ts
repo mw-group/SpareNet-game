@@ -7,7 +7,7 @@ import {
   type EventKeyboard, type EventTouch,
 } from 'cc';
 import type {
-  ActionDef, Actor, ActorDef, Anchor, Camera, Ctx, Ease, GameDef, HitShape, Off, Rect, SceneDef, TextDef,
+  ActionDef, Actor, ActorDef, Anchor, Camera, Ctx, Ease, Finger, GameDef, HitShape, Off, Rect, SceneDef, TextDef,
   UIBar, UIItem, UIText, Vec2,
 } from '../api/core';
 import { Bindings } from './bindings';
@@ -478,6 +478,9 @@ export class Runtime {
   /** 0 to 1 while assets load, 1 when the game runs. */
   loaded = 0;
   private pointer = { x: 0, y: 0, down: false, pressed: false, raw: null as Vec2 | null, justDown: false };
+  /** Every finger that is on the screen and not on a control, by its id; `fingers` is what the game reads in this frame. */
+  private touches = new Map<number, { raw: Vec2; down: boolean; fresh: boolean }>();
+  private fingers: Finger[] = [];
   private keysDown = new Set<number>();
   private keysPressed = new Set<number>();
   private keysReleased = new Set<number>();
@@ -678,6 +681,7 @@ export class Runtime {
       const p = ui(e);
       if (this.controls.touchStart(e.getID() ?? 0, p)) return;
       this.lookTouch.set(e.getID() ?? 0, p);
+      this.touches.set(e.getID() ?? 0, { raw: p, down: true, fresh: true });
       this.pointer.raw = p; this.pointer.down = true; this.pointer.justDown = true;
     });
     input.on(Input.EventType.TOUCH_MOVE, (e: EventTouch) => {
@@ -687,11 +691,15 @@ export class Runtime {
       // A finger turns the view; a mouse dragged with its button down does not (it is caught instead).
       if (was && this.wantLook && this.controls.enabled && !this.paused) { this.lookSum.x += (p.x - was.x) * TOUCH_DEGREES; this.lookSum.y += (p.y - was.y) * TOUCH_DEGREES; }
       if (was) this.lookTouch.set(e.getID() ?? 0, p);
+      const finger = this.touches.get(e.getID() ?? 0);
+      if (finger) finger.raw = p;
       this.pointer.raw = p;
     });
     const end = (e: EventTouch) => {
       this.lookTouch.delete(e.getID() ?? 0);
       if (this.controls.touchEnd(e.getID() ?? 0)) return;
+      const finger = this.touches.get(e.getID() ?? 0);
+      if (finger) finger.down = false;
       this.pointer.down = false;
     };
     input.on(Input.EventType.TOUCH_END, end);
@@ -814,6 +822,7 @@ export class Runtime {
         released: (n) => rt.controls.released(n) || rt.bindings.padReleased(n) || rt.anyKey(rt.keyCodes(def.actions[n]), rt.keysReleased),
         stick: (n) => rt.stick(n),
         get pointer() { return rt.pointer; },
+        get pointers() { return rt.fingers; },
         capture: (on) => rt.setCapture(on),
         get captured() { return rt.captured; },
         get look() { return rt.lookNow; },
@@ -1040,6 +1049,14 @@ export class Runtime {
     if (this.padListen) {
       const b = this.bindings.padAnyPressed();
       if (b >= 0) { try { window.parent.postMessage({ mw: 'pad_pressed', data: { button: b } }, '*'); } catch { /* not embedded */ } }
+    }
+
+    // Fingers: a lifted one is shown to the game once more, then forgotten.
+    this.fingers = [];
+    for (const [id, f] of this.touches) {
+      this.fingers.push({ id, x: f.raw.x / this.cam.zoom + this.cam.x, y: f.raw.y / this.cam.zoom + this.cam.y, down: f.down, pressed: f.fresh });
+      f.fresh = false;
+      if (!f.down) this.touches.delete(id);
     }
 
     // Pointer: taps go to dialogs first, then HUD buttons, then actors, then the game.
