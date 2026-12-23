@@ -1,11 +1,11 @@
 // Company admin, running the service: generation jobs, models and prices, usage of the last 30 days, the staff log.
 
-import { Play, RotateCcw, Save, X } from 'lucide-react';
+import { Ban, Copy, Play, RotateCcw, Save, TicketPlus, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { api, errorText, useApi } from '../api';
-import { usd } from '../data';
+import { day, usd } from '../data';
 import { useT, type T } from '../i18n';
-import { Button, Card, Empty, Field, Modal, PageHead, Pager, Pill, Stat, Table, inputClass, toast, usePaged } from '../ui';
+import { Button, Card, Empty, Field, Modal, PageHead, Pager, Pill, Stat, Table, copyText, cx, inputClass, toast, usePaged } from '../ui';
 
 interface Setting { key: string; kind: 'text' | 'number'; value: string; standard: string; min: number | null; max: number | null }
 
@@ -239,6 +239,9 @@ function actionName(action: string, t: T): string {
     case 'sign_up': return t('adminOps.newAccount');
     case 'invite_made': return t('adminOps.invitationMade');
     case 'invite_used': return t('adminOps.invitationUsed');
+    case 'voucher_made': return t('adminOps.voucherMade');
+    case 'voucher_used': return t('adminOps.voucherUsed');
+    case 'voucher_void': return t('adminOps.voucherCancelled');
     case 'review_approve': return t('adminOps.reviewApproved');
     case 'review_reject': return t('adminOps.reviewRejected');
     case 'list': return t('adminOps.listed');
@@ -292,3 +295,105 @@ export function LogPage() {
     </>
   );
 }
+// ───────── Vouchers ─────────
+
+interface Voucher { code: string; amount_micro: number; note: string | null; expires_at: string | null; created_at: string; used_at: string | null; void_at: string | null; used_email: string | null; used_name: string | null }
+
+export function VouchersPage() {
+  const t = useT();
+  const data = useApi<{ vouchers: Voucher[]; now: string }>('/admin/vouchers');
+  const [making, setMaking] = useState(false);
+  const [form, setForm] = useState({ amount: '5', count: '1', days: '30', note: '' });
+  const [made, setMade] = useState<string[] | null>(null);
+  const [voiding, setVoiding] = useState<Voucher | null>(null);
+  const d = data.data;
+  const paged = usePaged(d?.vouchers ?? []);
+  const open = (v: Voucher) => !v.used_at && !v.void_at && (!v.expires_at || !d || v.expires_at > d.now);
+  const state = (v: Voucher): { text: string; tone?: 'ok' | 'err' | 'warn' } =>
+    v.used_at ? { text: t('vouchers.usedBy', { who: v.used_name || v.used_email || '' }), tone: 'ok' } : v.void_at ? { text: t('vouchers.cancelled'), tone: 'err' }
+      : open(v) ? { text: t('vouchers.unused') } : { text: t('vouchers.expired'), tone: 'warn' };
+  const make = async () => {
+    const amountUsd = Number(form.amount), count = Number(form.count), days = Number(form.days);
+    if (!(amountUsd >= 0.01 && amountUsd <= 1000) || !Number.isInteger(count) || count < 1 || count > 100 || !Number.isInteger(days) || days < 0 || days > 3650) { toast(t('vouchers.enterNumbers'), true); return; }
+    try {
+      const r = await api<{ codes: string[] }>('/admin/vouchers', { amountUsd, count, days, note: form.note });
+      setMade(r.codes); setMaking(false); data.reload();
+    } catch (e) { toast(errorText(e, t), true); }
+  };
+  const cancel = async (v: Voucher) => {
+    try { await api(`/admin/vouchers/${v.code}/void`, {}); toast(t('vouchers.cancelled')); data.reload(); } catch (e) { toast(errorText(e, t), true); }
+  };
+  const set = (key: keyof typeof form) => (e: { target: { value: string } }) => setForm({ ...form, [key]: e.target.value });
+  const left = (d?.vouchers ?? []).filter(open);
+  return (
+    <>
+      <PageHead title={t('common.vouchers')} sub={t('vouchers.sub')}>
+        <Button kind="primary" onClick={() => setMaking(true)}><TicketPlus size={17} />{t('vouchers.make')}</Button>
+      </PageHead>
+      {!d ? <Empty>{data.error ? errorText(data.error, t) : t('common.loading')}</Empty> : (
+        <>
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+            <Stat label={t('vouchers.left')} value={usd(left.reduce((n, v) => n + v.amount_micro, 0))} hint={String(left.length)} />
+          </div>
+          <Card className="mt-5">
+            {d.vouchers.length ? (
+              <>
+                <Table head={<tr><th>{t('common.voucherCode')}</th><th className="text-right">{t('common.amount')}</th><th>{t('common.status')}</th><th>{t('vouchers.expires')}</th><th>{t('vouchers.madeOn')}</th><th /></tr>}>
+                  {paged.rows.map((v) => {
+                    const s = state(v);
+                    return (
+                      <tr key={v.code} data-voucher={v.code}>
+                        <td>
+                          <div className="num font-medium">{v.code}</div>
+                          {v.note && <div className="max-w-xs break-words text-[13px] text-dim">{v.note}</div>}
+                        </td>
+                        <td className="num text-right">{usd(v.amount_micro)}</td>
+                        <td><Pill tone={s.tone}>{s.text}</Pill></td>
+                        <td className="num text-dim">{v.expires_at ? day(v.expires_at) : t('vouchers.never')}</td>
+                        <td className="num text-dim">{day(v.created_at)}</td>
+                        <td>
+                          {open(v) && (
+                            <div className="flex justify-end gap-1">
+                              <Button size="sm" kind="ghost" onClick={() => copyText(v.code, t('vouchers.copied'))}><Copy size={15} />{t('common.copy')}</Button>
+                              <Button size="sm" kind="ghost" onClick={() => setVoiding(v)}><Ban size={15} />{t('vouchers.cancelIt')}</Button>
+                            </div>
+                          )}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </Table>
+                <Pager {...paged} />
+              </>
+            ) : <div className="p-4"><Empty>{t('vouchers.none')}</Empty></div>}
+          </Card>
+        </>
+      )}
+      {making && (
+        <Modal title={t('vouchers.make')} onClose={() => setMaking(false)} onSubmit={make}
+          footer={<><Button onClick={() => setMaking(false)}>{t('common.cancel')}</Button><Button kind="primary" type="submit">{t('vouchers.make')}</Button></>}>
+          <Field label={t('vouchers.amountUsd')}><input value={form.amount} onChange={set('amount')} autoFocus inputMode="decimal" className={cx(inputClass, 'num')} data-field="amount" /></Field>
+          <Field label={t('vouchers.count')} hint={t('vouchers.countHint')}><input value={form.count} onChange={set('count')} inputMode="numeric" className={cx(inputClass, 'num')} data-field="count" /></Field>
+          <Field label={t('vouchers.validDays')} hint={t('vouchers.validDaysHint')}><input value={form.days} onChange={set('days')} inputMode="numeric" className={cx(inputClass, 'num')} data-field="days" /></Field>
+          <Field label={t('vouchers.note')} hint={t('vouchers.noteHint')}><input value={form.note} onChange={set('note')} maxLength={200} className={inputClass} data-field="note" /></Field>
+        </Modal>
+      )}
+      {made && (
+        <Modal title={t('vouchers.made')} onClose={() => setMade(null)}
+          footer={<><Button onClick={() => copyText(made.join('\n'), t('vouchers.copied'))}><Copy size={16} />{t(made.length > 1 ? 'vouchers.copyAll' : 'common.copy')}</Button><Button kind="primary" onClick={() => setMade(null)}>{t('common.done')}</Button></>}>
+          <div className="num max-h-72 space-y-1 overflow-y-auto rounded-xl bg-soft px-4 py-4 text-center text-lg font-semibold tracking-wider" data-made>
+            {made.map((c) => <div key={c}>{c}</div>)}
+          </div>
+        </Modal>
+      )}
+      {voiding && (
+        <Modal title={t('vouchers.cancelThis')} onClose={() => setVoiding(null)} onSubmit={() => { void cancel(voiding); setVoiding(null); }}
+          footer={<><Button onClick={() => setVoiding(null)}>{t('vouchers.keep')}</Button><Button kind="primary" type="submit">{t('vouchers.cancelIt')}</Button></>}>
+          <div className="num font-semibold">{voiding.code} · {usd(voiding.amount_micro)}</div>
+          <p className="mt-3 text-dim">{t('vouchers.cancelHint')}</p>
+        </Modal>
+      )}
+    </>
+  );
+}
+

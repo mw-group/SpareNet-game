@@ -318,6 +318,21 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     await record('invite_used', u.id, code);
     return json({ ok: true, creditMicro: await balance(u.id) });
   }
+  if (is('POST', '/api/vouchers/redeem')) {
+    const u = signedIn();
+    await limit('voucher', 10, 3600);
+    const code = str((await body(req)).code, 64).trim().toUpperCase();
+    const v = await db.get<Row>(`select * from vouchers where code = ?`, code);
+    need(v && !v.used_by && !v.void_at, 400, 'bad_voucher', 'This voucher code is not valid or was already used.');
+    need(!v.expires_at || String(v.expires_at) > now, 400, 'voucher_expired', 'This voucher has expired.');
+    // The update is the lock: only one request can turn used_by from null.
+    const won = await db.run(`update vouchers set used_by = ?, used_at = ? where code = ? and used_by is null and void_at is null`, u.id, now, code);
+    need(won === 1, 400, 'bad_voucher', 'This voucher code was already used.');
+    // The ledger knows a fixed set of reasons; a voucher is an adjustment whose reference says so.
+    await db.run(`insert into credit_ledger(user_id, delta_micro, reason, ref, at) values (?, ?, 'adjust', ?, ?)`, u.id, Number(v.amount_micro), `voucher:${code}`, now);
+    await record('voucher_used', u.id, `${code} ${Number(v.amount_micro) / 1_000_000} USD`);
+    return json({ ok: true, addedMicro: Number(v.amount_micro), creditMicro: await balance(u.id) });
+  }
 
   // ───── games, for everyone ─────
 
@@ -736,6 +751,39 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     await db.run(`insert into invites(code, email, credit_micro, created_by, created_at) values (?, ?, ?, ?, ?)`, code, email || null, credit, a.id, now);
     await record('invite_made', email || null, `${credit / 1_000_000} USD`);
     return json({ ok: true, code }, 201);
+  }
+  if (is('GET', '/api/admin/vouchers')) {
+    admin();
+    const vouchers = await db.all(`select v.code, v.amount_micro, v.note, v.expires_at, v.created_at, v.used_at, v.void_at, u.email as used_email, u.name as used_name
+      from vouchers v left join users u on u.id = v.used_by order by v.created_at desc, v.code limit 1000`);
+    return json({ vouchers, now });
+  }
+  if (is('POST', '/api/admin/vouchers')) {
+    const a = admin();
+    const b = await body(req);
+    const amount = Number(b.amountUsd), count = Number(b.count ?? 1), days = Number(b.days ?? 0);
+    need(Number.isFinite(amount) && amount >= 0.01 && amount <= 1000, 400, 'bad_amount', 'The amount must be between 0.01 and 1000 dollars.');
+    need(Number.isInteger(count) && count >= 1 && count <= 100, 400, 'bad_count', 'Make between 1 and 100 vouchers at a time.');
+    need(Number.isInteger(days) && days >= 0 && days <= 3650, 400, 'bad_days', 'The number of valid days must be between 0 and 3650.');
+    const note = str(b.note, 200).trim() || null;
+    const micro = Math.round(amount * 1_000_000);
+    const expires = days ? new Date(Date.parse(now) + days * 86_400_000).toISOString() : null;
+    const codes: string[] = [];
+    for (let i = 0; i < count; i++) {
+      // Sixteen letters and digits in groups of four, easy to read out and to type.
+      const code = token().replace(/[^a-zA-Z0-9]/g, '').slice(0, 16).toUpperCase().replace(/(.{4})(?=.)/g, '$1-');
+      await db.run(`insert into vouchers(code, amount_micro, note, expires_at, created_by, created_at) values (?, ?, ?, ?, ?, ?)`, code, micro, note, expires, a.id, now);
+      codes.push(code);
+    }
+    await record('voucher_made', null, `${count} x ${amount} USD${note ? ' · ' + note : ''}`);
+    return json({ ok: true, codes }, 201);
+  }
+  if ((m = match('POST', /^\/api\/admin\/vouchers\/([A-Z0-9-]{1,64})\/void$/))) {
+    admin();
+    const hit = await db.run(`update vouchers set void_at = ? where code = ? and used_by is null and void_at is null`, now, m[1]);
+    need(hit === 1, 400, 'bad_voucher', 'This voucher was already used or cancelled.');
+    await record('voucher_void', null, m[1]);
+    return json({ ok: true });
   }
   if (is('GET', '/api/admin/settings')) {
     admin();

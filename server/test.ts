@@ -138,6 +138,46 @@ test('invitation: one use, makes a creator, grants 50 dollars', async () => {
   assert.equal((await call('POST', '/api/invites/redeem', { code: bound }, await login('friend@dev.local'))).status, 200);
 });
 
+test('vouchers: made by staff, one use each, add credit without making a creator, can expire or be cancelled', async () => {
+  let at = Date.parse('2026-12-01T00:00:00Z');
+  const { call, login } = await world({ now: () => new Date(at) });
+  const admin = await login('admin@dev.local');
+  const player = await login('player@dev.local');
+  assert.equal((await call('POST', '/api/admin/vouchers', { amountUsd: 5 }, player)).status, 403);
+  assert.equal((await call('POST', '/api/admin/vouchers', { amountUsd: 0 }, admin)).status, 400);
+  assert.equal((await call('POST', '/api/admin/vouchers', { amountUsd: 5, count: 101 }, admin)).status, 400);
+  const made = await call('POST', '/api/admin/vouchers', { amountUsd: 5, count: 3, days: 7, note: 'test round' }, admin);
+  assert.equal(made.status, 201);
+  const [a, b, c] = made.body.codes as string[];
+  assert.match(a, /^[A-Z0-9]{4}(-[A-Z0-9]{4}){3}$/);
+  assert.equal(new Set(made.body.codes).size, 3);
+  // Small letters and spaces around the code are fine; the staff account can use one too.
+  const r = await call('POST', '/api/vouchers/redeem', { code: ` ${a.toLowerCase()} ` }, admin);
+  assert.equal(r.body.addedMicro, 5_000_000);
+  assert.equal(r.body.creditMicro, 5_000_000);
+  assert.equal((await call('POST', '/api/vouchers/redeem', { code: a }, player)).status, 400);
+  // A player gets the credit but stays a player: creating is by invitation.
+  assert.equal((await call('POST', '/api/vouchers/redeem', { code: b }, player)).status, 200);
+  assert.equal((await call('GET', '/api/me', undefined, player)).body.user.role, 'player');
+  assert.equal((await call('POST', '/api/vouchers/redeem', { code: 'NOPE-NOPE-NOPE-NOPE' }, player)).status, 400);
+  assert.equal((await call('POST', '/api/vouchers/redeem', { code: c }, undefined)).status, 401);
+  // After its last day a voucher is worth nothing.
+  at += 8 * 86_400_000;
+  const late = await call('POST', '/api/vouchers/redeem', { code: c }, player);
+  assert.equal(late.status, 400);
+  assert.equal(late.body.error, 'voucher_expired');
+  // A cancelled voucher cannot be used; a used one cannot be cancelled.
+  const d = (await call('POST', '/api/admin/vouchers', { amountUsd: 1.5 }, admin)).body.codes[0];
+  assert.equal((await call('POST', `/api/admin/vouchers/${d}/void`, {}, admin)).status, 200);
+  assert.equal((await call('POST', '/api/vouchers/redeem', { code: d }, player)).status, 400);
+  assert.equal((await call('POST', `/api/admin/vouchers/${a}/void`, {}, admin)).status, 400);
+  const list = (await call('GET', '/api/admin/vouchers', undefined, admin)).body.vouchers as { code: string; used_email: string | null; void_at: string | null; note: string | null }[];
+  assert.equal(list.length, 4);
+  assert.equal(list.find((v) => v.code === a)!.used_email, 'admin@dev.local');
+  assert.equal(list.find((v) => v.code === b)!.note, 'test round');
+  assert.ok(list.find((v) => v.code === d)!.void_at);
+});
+
 test('studio: idea to draft, review, listing, recommending, taking down', async () => {
   const { db, call, login } = await world();
   const nova = await login('nova@dev.local');

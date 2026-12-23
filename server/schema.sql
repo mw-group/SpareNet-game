@@ -41,6 +41,19 @@ create table if not exists invites (
   used_at      text
 );
 
+-- Vouchers add creation credit to any signed-in account. Each code works once; it does not make a player a creator.
+create table if not exists vouchers (
+  code         text primary key,
+  amount_micro integer not null,
+  note         text,
+  expires_at   text,
+  created_by   text not null references users(id),
+  created_at   text not null,
+  used_by      text references users(id),
+  used_at      text,
+  void_at      text
+);
+
 create table if not exists games (
   id           text primary key,
   owner_id     text not null references users(id),

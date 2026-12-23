@@ -395,6 +395,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
     ] },
     { key: 'ops', icon: SlidersHorizontal, label: t('layouts.service'), items: [
       { to: '/admin/jobs', label: t('common.generationJobs') },
+      { to: '/admin/vouchers', label: t('common.vouchers') },
       { to: '/admin/settings', label: t('common.modelsAndPrices') },
       { to: '/admin/usage', label: t('common.usage') },
       { to: '/admin/log', label: t('common.log') },

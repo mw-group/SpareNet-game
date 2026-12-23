@@ -6,7 +6,7 @@ import { loadLang, useT } from './i18n';
 import { useSettings } from './store/settings';
 import { AdminShell, PlayerShell, StudioShell } from './layouts';
 import { AllGamesPage, CreatorsPage, FeaturedPage, ReviewPage } from './pages/admin';
-import { JobsPage, LogPage, SettingsPage, UsagePage } from './pages/admin-ops';
+import { JobsPage, LogPage, SettingsPage, UsagePage, VouchersPage } from './pages/admin-ops';
 import { PromptsPage } from './pages/prompts';
 import { SearchPage } from './pages/discover';
 import { CommentsAdminPage, FriendsPage } from './pages/social';
@@ -32,7 +32,7 @@ function Routes() {
     return <StudioShell>{page}</StudioShell>;
   }
   if (path.startsWith('/admin')) {
-    const page = path === '/admin' ? <ReviewPage /> : path === '/admin/games' ? <AllGamesPage /> : path === '/admin/featured' ? <FeaturedPage /> : path === '/admin/creators' ? <CreatorsPage /> : path === '/admin/comments' ? <CommentsAdminPage /> : path === '/admin/prompts' ? <PromptsPage /> : path === '/admin/jobs' ? <JobsPage /> : path === '/admin/settings' ? <SettingsPage /> : path === '/admin/usage' ? <UsagePage /> : path === '/admin/log' ? <LogPage /> : <NotFound />;
+    const page = path === '/admin' ? <ReviewPage /> : path === '/admin/games' ? <AllGamesPage /> : path === '/admin/featured' ? <FeaturedPage /> : path === '/admin/creators' ? <CreatorsPage /> : path === '/admin/comments' ? <CommentsAdminPage /> : path === '/admin/prompts' ? <PromptsPage /> : path === '/admin/jobs' ? <JobsPage /> : path === '/admin/vouchers' ? <VouchersPage /> : path === '/admin/settings' ? <SettingsPage /> : path === '/admin/usage' ? <UsagePage /> : path === '/admin/log' ? <LogPage /> : <NotFound />;
     return <AdminShell>{page}</AdminShell>;
   }
   const game = match('/g/:id', path);

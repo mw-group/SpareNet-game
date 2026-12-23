@@ -4,7 +4,7 @@ import {
   Check, CircleDashed, Code2, Eye, EyeOff, FileAudio, FileImage, FileJson, Film, Hammer, ImagePlus, Lightbulb, Loader, Music, Palette, Pencil,
   Play, Search, Send, Sparkles, Upload, Wand2, type LucideIcon,
 } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { useSession } from '../account';
 import { api, errorText, useApi } from '../api';
 import { CATEGORIES, STATUS_TONE, categoryName, day, statusName, usd, type Game, type GameStatus } from '../data';
@@ -370,7 +370,8 @@ export function AssetsPage() {
 
 // ───────── Earnings ─────────
 
-function reasonName(reason: string, t: T): string {
+function reasonName(reason: string, t: T, ref?: string | null): string {
+  if (ref?.startsWith('voucher:')) return t('studio.voucherCredit');
   switch (reason) {
     case 'invite': return t('studio.invitationCredit');
     case 'topup': return t('common.topUp');
@@ -391,11 +392,24 @@ export function EarningsPage() {
   const credit = useApi<{ balanceMicro: number; ledger: { delta_micro: number; reason: string; ref: string | null; at: string }[] }>('/studio/credit');
   const earned = useApi<{ unpaidMicro: number; ledger: { title: string; source: string; share_micro: number; at: string }[] }>('/studio/earnings');
   const rows = useMemo(() => [
-    ...(credit.data?.ledger ?? []).map((r) => ({ at: r.at, what: reasonName(r.reason, t), kind: t('common.credit'), amount: r.delta_micro })),
+    ...(credit.data?.ledger ?? []).map((r) => ({ at: r.at, what: reasonName(r.reason, t, r.ref), kind: t('common.credit'), amount: r.delta_micro })),
     ...(earned.data?.ledger ?? []).map((r) => ({ at: r.at, what: `${reasonName(r.source, t)} · ${r.title}`, kind: t('common.earnings'), amount: r.share_micro })),
   ].sort((a, b) => b.at.localeCompare(a.at)), [credit.data, earned.data, t]);
   const paged = usePaged(rows);
   const failed = credit.error ?? earned.error;
+  const { reload } = useSession();
+  const [code, setCode] = useState('');
+  const [busy, setBusy] = useState(false);
+  const redeem = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!code.trim()) return;
+    setBusy(true);
+    try {
+      const r = await api<{ addedMicro: number }>('/vouchers/redeem', { code: code.trim() });
+      setCode(''); credit.reload(); await reload();
+      toast(t('studio.voucherAdded', { amount: usd(r.addedMicro) }));
+    } catch (err) { toast(errorText(err, t), true); } finally { setBusy(false); }
+  };
   return (
     <>
       <PageHead title={t('common.creditAndPayouts')} sub={t('studio.creationCreditPaysFor')} />
@@ -404,6 +418,14 @@ export function EarningsPage() {
         <Stat label={t('studio.earningsNotYetPaid')} value={earned.data ? usd(earned.data.unpaidMicro) : '—'} hint={t('studio.yourShareIs85')} />
         <Stat label={t('studio.nextPayout')} value="—" hint={t('studio.payoutsStartOncePayment')} />
       </div>
+      <Card className="mt-5 p-4">
+        <div className="font-semibold">{t('studio.useAVoucher')}</div>
+        <div className="mt-1 text-[14px] text-dim">{t('studio.voucherHint')}</div>
+        <form onSubmit={redeem} className="mt-3 flex max-w-md gap-2">
+          <input value={code} onChange={(e) => setCode(e.target.value)} spellCheck={false} autoComplete="off" placeholder={t('common.voucherCode')} className={cx(inputClass, 'num')} data-voucher-input />
+          <Button kind="primary" type="submit" disabled={busy || !code.trim()}>{t('studio.redeem')}</Button>
+        </form>
+      </Card>
       <Card className="mt-5">
         <div className="border-b border-line px-4 py-3 font-semibold">{t('studio.history')}</div>
         {rows.length ? (
