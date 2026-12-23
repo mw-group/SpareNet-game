@@ -80,3 +80,7 @@
 新图片（提示词在 `../art-tool/manifests/hyakki.json`）：
 `btn-main`、`btn-side`、`card`、`panel`、`plaque`、`bar`（九宫格）；`ground`（可拼接）；`lily`、`jizo`、`mossrock`、`stump`；`shot`、`bullet`、`gem`、`gemBig`；`w-` 开头的九张是白色特效图，颜色由游戏上。
 `light`、`dark`、`red` 和上了色的 `sigil`、`stroke-ink`、`stroke-red` 由 `make-light.mjs` 生成。
+
+## 声音
+
+全部由 `make-sounds.mjs` 算出来（做法见 `../art-tool/sound/README.md`），D 调都节音阶。标题曲 `title`；行进曲 `night1` 到 `night4` 每分钟换一段，越来越密，只在每四小节的头上换，用鼓的滚奏 `swell` 接过去；首领曲 `battle` 在他登场那一声大鼓上开始。改了乐谱以后：`node games/subgame/hyakki/make-sounds.mjs night2`（不写名字就全部重做），再重新编译。

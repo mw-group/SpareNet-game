@@ -314,6 +314,36 @@ function sfx(ctx: Ctx, name: string, volume = 1, gap = 0.05): void {
   ctx.audio.play(name, { volume });
 }
 
+type Piece = 'night1' | 'night2' | 'night3' | 'night4' | 'battle';
+/** Seconds of four bars: the pieces of the night go over into each other only there. */
+const FOUR_BARS: Record<Piece, number> = { night1: 960 / 112, night2: 960 / 112, night3: 960 / 112, night4: 960 / 112, battle: 960 / 138 };
+/** How long the drum roll in 'swell' and in 'boss' leads up to its stroke. */
+const SWELL = 60 / 56, ENTRY = 0.95, MUSIC = 0.45;
+/** Plays the music of a run: another piece every minute, denser each time. The music goes on while the game is paused, so it has its own clock. */
+class Score {
+  private now: Piece | null = null;
+  private since = 0;
+  private next: { piece: Piece; at: number; rolled: boolean } | null = null;
+  constructor(private ctx: Ctx) {}
+
+  private start(piece: Piece, at = Date.now() / 1000): void { this.now = piece; this.since = at; this.next = null; this.ctx.audio.music(piece, { volume: MUSIC }); }
+  stop(): void { this.now = null; this.next = null; this.ctx.audio.music(null); }
+  /** The boss enters on the stroke of his own sound. */
+  boss(): void { this.next = { piece: 'battle', at: Date.now() / 1000 + ENTRY, rolled: true }; }
+
+  update(piece: Piece): void {
+    const t = Date.now() / 1000;
+    if (!this.now) { this.start(piece); return; }
+    if (this.next) {
+      if (!this.next.rolled && t >= this.next.at - SWELL) { this.next.rolled = true; sfx(this.ctx, 'swell', 0.6); }
+      if (t >= this.next.at) this.start(this.next.piece, t);
+    } else if (piece !== this.now) {
+      const four = FOUR_BARS[this.now];
+      this.next = { piece, at: this.since + Math.ceil((t + SWELL - this.since) / four) * four, rolled: false };
+    }
+  }
+}
+
 // ───────── Yokai ─────────
 
 type Kind = 'lantern' | 'wisp' | 'umbrella' | 'wall' | 'crow' | 'ink' | 'boss';
@@ -416,6 +446,7 @@ class Run {
   private queued = 0;
   private kills = 0;
   private bossDown = false;
+  private music: Score;
   private up: Record<UpId, number> = { ofuda: 1, haste: 0, power: 0, pierce: 0, barrier: 0, shiki: 0, thunder: 0, bell: 0, sandal: 0, sake: 0, peach: 0 };
 
   private foes: Record<Kind, Pool<Foe>>;
@@ -519,7 +550,7 @@ class Run {
     this.bannerPlate.alpha = 0.9;
     this.banner = word(0, 268, ' ', 27, PAL.gold, { gradient: ['#fff6cf', '#f0bf5c'] });
     ctx.platform.event('level_start');
-    ctx.audio.music('night', { volume: 0.45 });
+    this.music = new Score(ctx);
     this.hint(this.t.hintMove, 60);
   }
 
@@ -540,6 +571,7 @@ class Run {
 
   update(dt: number): void {
     soundClock += dt;
+    if (this.mode !== 'over' && this.mode !== 'dying') this.music.update(this.time >= BOSS_AT && !this.bossDown ? 'battle' : (['night1', 'night2', 'night3', 'night4'] as const)[Math.min(3, Math.floor(this.time / 60))]);
     if (this.mode === 'menu') { this.menu?.update(dt); return; }
     if (this.mode === 'over') return;
     if (this.freeze > 0) { this.freeze -= dt; return; }
@@ -616,6 +648,7 @@ class Run {
         this.hint(this.t.bossWarn, 3);
         this.ctx.platform.event('boss_start');
         sfx(this.ctx, 'boss', 1);
+        this.music.boss();
         // Ink rises where he comes in, and goes with him for a moment.
         this.addFoe('boss', this.x, this.y + 640);
         this.gloom = fire.emitter(E.GLOOM, { x: this.x, y: this.y + 640, rate: 16, layer: LAYER.foe - 1 });
@@ -740,7 +773,7 @@ class Run {
         this.charge.angle = (a * 180) / Math.PI;
         this.charge.x = f.x + ux * 350; this.charge.y = f.y + uy * 350;
         this.bossAim = a;
-        sfx(this.ctx, 'boss', 0.6);
+        sfx(this.ctx, 'charge', 0.8);
       } else if (n === 1) { f.step = 3; f.act = 0.7; f.vx = f.vy = 0; }
       else {
         for (let i = 0; i < 5; i++) { const a = (i / 5) * Math.PI * 2; this.addFoe('wisp', f.x + Math.cos(a) * 120, f.y + Math.sin(a) * 120); }
@@ -792,7 +825,7 @@ class Run {
           const fan = near.length > i ? 0 : (i % 2 ? 1 : -1) * 0.16 * Math.ceil((i - near.length + 1) / 2);
           this.addShot(Math.atan2(f.y - this.y, f.x - this.x) + fan);
         }
-        sfx(this.ctx, 'shot', 0.35, 0.09);
+        sfx(this.ctx, 'shot', 0.45, 0.09);
       } else this.shotTimer = 0.1;
     }
 
@@ -869,7 +902,7 @@ class Run {
         s.hit.push(f.id);
         this.strike(f, 10 * this.power, 120, s.vx / 540, s.vy / 540);
         fire.burst(E.HIT, s.x + s.vx * 0.012, s.y + s.vy * 0.012);
-        sfx(this.ctx, 'hit', 0.3, 0.06);
+        sfx(this.ctx, 'hit', 0.45, 0.06);
         if (s.pierce-- <= 0) gone = true;
       }
       if (gone) { s.on = false; s.fig.show(false); } else { s.fig.put(s.x, s.y, 1, 1, 1, s.angle); if (tail) fire.burst(E.TAIL, s.x - s.vx * 0.03, s.y - s.vy * 0.03, { layer: LAYER.shot - 0.5 }); }
@@ -880,7 +913,7 @@ class Run {
     const { x, y } = f;
     fire.burst(E.BOLT, x, y + 268);
     fire.burst(E.THUNDER, x, y);
-    sfx(this.ctx, 'thunder', 0.5, 0.1);
+    sfx(this.ctx, 'thunder', 0.7, 0.1);
     for (const g of this.live) if (g.on && Math.hypot(g.x - x, g.y - y) < 62 + g.r) this.strike(g, (24 + this.up.thunder * 9) * this.power, 60);
   }
 
@@ -897,7 +930,7 @@ class Run {
     this.kills++;
     this.killText.setText(this.t.kills + ' ' + this.kills);
     fire.burst(f.kind === 'boss' ? E.BANISH : E.dissolve(KINDS[f.kind].color, f.r * 2), f.x, f.y);
-    sfx(this.ctx, 'kill', 0.4, 0.07);
+    sfx(this.ctx, 'kill', 0.55, 0.07);
     this.drop(f);
     if (f.kind === 'boss') {
       this.bossDown = true;
@@ -957,7 +990,7 @@ class Run {
         if (g.kind === 'peach') { this.heal(30); continue; }
         fire.burst(E.SOUL, this.x, this.y, { scale: g.kind === 'gemBig' ? 1.7 : 1 });
         this.gain(g.value);
-        sfx(this.ctx, 'soul' + (1 + (this.xp % 3)), 0.35, 0.04);
+        sfx(this.ctx, 'soul' + (1 + (this.xp % 3)), 0.55, 0.04);
         continue;
       }
       const s = Math.min(1, g.age * 6) * (1 + 0.1 * Math.sin(g.age * 6));
@@ -968,7 +1001,7 @@ class Run {
   private heal(n: number): void {
     this.hp = Math.min(this.maxHp, this.hp + n);
     fire.burst(E.HEAL, this.x, this.y);
-    sfx(this.ctx, 'heal', 0.7);
+    sfx(this.ctx, 'heal', 0.8);
   }
 
   private gain(n: number): void {
@@ -1132,6 +1165,7 @@ class Run {
     this.hpBar.actor.visible = false;
     this.freeze = 0.12;
     fire.burst(E.FALL, this.x, this.y);
+    this.music.stop();
     sfx(this.ctx, 'over', 0.9);
     this.ctx.time.after(1.2, () => {
       if (!this.revived && this.ctx.platform.ads.rewardReady) this.openRevive();
@@ -1166,6 +1200,7 @@ class Run {
     this.mode = 'over';
     this.showBoss(false); this.showBanner(false); this.charge.visible = false;
     this.pad = null; this.padRing.visible = this.padKnob.visible = false;
+    this.music.stop();
     sfx(this.ctx, 'dawn', 0.9);
     fire.emitter(E.PETALS, { x: this.ctx.camera.x + 120, y: this.ctx.camera.y + 200, rate: 26, layer: LAYER.label });
     // Daylight washes over the field and the remaining yokai fade.
@@ -1235,12 +1270,11 @@ export default defineGame({
   assets: {
     images: IMAGES,
     fonts: FONTS,
-    sounds: {
-      shot: 'sfx/shot.wav', hit: 'sfx/hit.wav', kill: 'sfx/kill.wav', soul1: 'sfx/soul1.wav', soul2: 'sfx/soul2.wav', soul3: 'sfx/soul3.wav',
-      level: 'sfx/level.wav', pick: 'sfx/pick.wav', tap: 'sfx/tap.wav', hurt: 'sfx/hurt.wav', heal: 'sfx/heal.wav', thunder: 'sfx/thunder.wav',
-      boss: 'sfx/boss.wav', dawn: 'sfx/dawn.wav', over: 'sfx/over.wav',
-    },
-    music: { night: 'sfx/night.wav' },
+    sounds: Object.fromEntries([
+      ...['shot', 'hit', 'kill', 'soul1', 'soul2', 'soul3', 'tap', 'pick', 'hurt'].map((n) => [n, `sfx/${n}.wav`]),
+      ...['level', 'heal', 'thunder', 'boss', 'charge', 'swell', 'dawn', 'over'].map((n) => [n, `sfx/${n}.mp3`]),
+    ]),
+    music: Object.fromEntries(['title', 'night1', 'night2', 'night3', 'night4', 'battle'].map((n) => [n, `sfx/${n}.mp3`])),
   },
   actions: {
     move: { kind: 'stick', label: 'Move', keys: 'both' },
@@ -1253,7 +1287,7 @@ export default defineGame({
       controls: 'none',
       enter(ctx: Ctx) {
         const t = TEXT[langOf(ctx)];
-        ctx.audio.music(null);
+        ctx.audio.music('title', { volume: 0.55 });
         dress(ctx);
         backdrop = new Backdrop(ctx, false);
         const m = (screenMenu = new Menu(ctx, 0, 0, 330, 72));
@@ -1283,6 +1317,8 @@ export default defineGame({
         const t = TEXT[langOf(ctx)];
         const o = (data as Outcome | undefined) ?? { win: false, bossDown: false, time: 0, kills: 0, level: 1, score: 0 };
         ctx.audio.music(null);
+        // The title piece comes back once the last phrase of the run has died away.
+        ctx.time.after(5.5, () => ctx.audio.music('title', { volume: 0.5 }));
         screenMenu = null;
         dress(ctx);
         backdrop = new Backdrop(ctx, o.win);
