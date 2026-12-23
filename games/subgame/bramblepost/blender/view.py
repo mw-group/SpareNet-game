@@ -154,6 +154,33 @@ def region4():
             put(("m4-tuft", "m4-tuft", "m4-star")[i % 3], x, y, i * 40, 1.1 + 0.3 * math.sin(i))
     return (0, -15, 6.5), (1, 16, 4.6), (0.45, 0.66, 0.86)
 
+
+def region5():
+    global height
+    height = lambda x, y: 0.0035 * (x - 1) ** 2 + 0.25 * math.sin(x * 0.2 + 1) * math.cos(y * 0.15)  # noqa: E731
+
+    def color(x, y, z):
+        way = math.exp(-((x - 1 + 2 * math.sin(y * 0.14)) / 3.0) ** 2)
+        return mix(mix((0.40, 0.17, 0.22), (0.62, 0.36, 0.34), 0.5 + 0.5 * math.sin(x * 0.27 + y * 0.2)), (0.86, 0.76, 0.60), way)
+    land(color, n=80)
+    put("m5-front", 3, 36, 0); put("m5-hand", 3, 33.55, 40, up=9.6); put("m5-hand", 3, 33.5, 170, 0.7, up=9.6); put("m5-oldest", -52, 150, 10, up=-4 - height(-52, 150))
+    put("m5-root-a", 1, 19, 10, 1.1); put("m5-root-b", -13, 25, 40, 1.3); put("m5-root-b", 21, 27, 200, 1.4); put("m5-root-c", 18, 16, -30); put("m5-root-c", -22, 16, 40, 1.3)
+    put("m5-shelf", -9.5, 9, 35); put("m5-shelf-low", 10.8, 8.6, -30); put("m5-desk", 6.2, 6.4, -20); put("m5-chute", 12.6, 12, -30); put("m5-trolley", -4.8, 4.4, 40)
+    put("m5-heap-b", -10, 4.2, 0); put("m5-heap-a", 9.4, 2.8, 20); put("m5-heap-a", -4, 12, 80); put("m5-loose", 0.4, 1.4); put("m5-loose", 3.2, 9, 50); put("m5-loose", -2, 7, 100)
+    put("m5-pillar", -5.4, 27); put("m5-pillar", 7.4, 27); put("m5-wall-high", -14.5, 33, 20); put("m5-wall-long", 17.5, 33, -15); put("m5-arch", -20.5, 30, 25); put("m5-stairs", 25, 22, -60)
+    for x, y, k in ((-7.5, 17, 1.1), (9.5, 19, 1.2), (-16, 12, 1.2), (15.5, 7, 1.1), (-25, 24, 1.4), (27, 32, 1.4)):
+        put("m5-tree", x, y, 30 * x, k)
+    for i in range(14):
+        put("m5-far-tree", -42 + 6.5 * i, 56 + 4 * math.sin(i * 2), 0, 1.7)
+    put("m5-jorun", 4.0, 3.6, -15, action="talk", second=0.4); put("odila", 1.8, 2.6, 25, action="idle"); put("m5-letter", 2.9, 2.0, -10, 1.0, up=1.5)
+    put("m4-owl", -3, 11, 20, up=4.4, action="fly")
+    for i in range(80):
+        a, r = i * 2.4, 2.9 * i ** 0.5
+        x, y = r * math.sin(a), 9 + r * math.cos(a)
+        if abs(x - 1 + 2 * math.sin(y * 0.14)) > 3.4 and y > -4:
+            put(("m5-grass", "m5-grass", "m5-rose", "m5-sapling")[i % 4], x, y, i * 40, 1.1 + 0.3 * math.sin(i))
+    return (0, -15, 6.5), (1.5, 16, 5.0), (0.93, 0.74, 0.66)
+
 number, path = sys.argv[sys.argv.index("--") + 1:][:2]
 eye, aim, sky = globals()["region" + number]()
 s = bpy.context.scene
