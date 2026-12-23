@@ -71,7 +71,7 @@ export class Hud {
     this.was = key;
     this.clock.setText(t); this.points.setText(String(w.score));
     const on = n > 0; this.way.visible = on; for (const a of this.wayBack) a.visible = on;
-    if (on) this.way.setText(`${['→', '←', '↑', '↓'][d]}  ${this.w.soon.replace('n', String(n))}${this.w.soon.startsWith('In') ? ' ' : ''}${this.w.dirs[d]}${this.w.leans}`);
+    if (on) this.way.setText(`${['→', '←', '↑', '↓'][d]}  ${this.w.soon.replace('n', String(n))}${this.w.dirs[d]}${this.w.leans}`);
   }
   /** Bars over everything that takes its time. */
   work(w: World): void {
