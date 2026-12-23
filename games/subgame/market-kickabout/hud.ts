@@ -56,8 +56,8 @@ export class Hud {
     this.left = s.sign(-142, H / 2 - 48, '0', 46, CREAM, L.hud + 1); this.right = s.sign(142, H / 2 - 48, '0', 46, CREAM, L.hud + 1);
     this.clock = s.sign(0, H / 2 - 48, '3:00', 34, GOLD, L.hud + 1);
     this.word = s.sign(0, 96, '', 92, GOLD, L.hud + 6); this.word.visible = false;
-    this.lineBack = s.box(0, H / 2 - 158, 1090, 108, EDGE_COLOR + 'e8', L.hud, 22); this.lineBack.visible = false;
-    this.line = s.text(0, H / 2 - 158, '', 27, CREAM, L.hud + 1, { width: 1050 }); this.line.visible = false;
+    this.lineBack = s.box(-26, -H / 2 + 52, 760, 80, EDGE_COLOR + 'd8', L.hud, 20); this.lineBack.visible = false;
+    this.line = s.text(-26, -H / 2 + 52, '', 24, CREAM, L.hud + 1, { width: 745 }); this.line.visible = false;
     this.bars = Array.from({ length: people }, () => new Bars(s));
     this.edges = Array.from({ length: people }, (_, p) => new Edge(s, MINE[p])); this.lost = new Edge(s, '#ffffff');
     this.names = names.map((n, p) => { const a = s.text(0, 0, n, 17, MINE[p], L.hud - 4, { outline: { color: EDGE_COLOR, width: 4 } }); a.visible = false; return a; });
@@ -75,8 +75,10 @@ export class Hud {
     const w = this.word; this.s.set(w, text); w.visible = true; w.alpha = 1; this.wordFor = seconds;
     void this.s.run(0.25, (k) => { if (w.alive) w.scaleX = w.scaleY = 0.8 + 0.2 * (1 - (1 - k) * (1 - k)); });
   }
-  /** A quiet line under the score board, clear of the buttons on a phone. */
+  /** A quiet line at the lower edge, between the stick and the buttons of a phone. */
   tell(text: string, seconds = 4): void { this.s.set(this.line, text); this.line.visible = this.lineBack.visible = true; this.lineFor = seconds; }
+  /** The line has done its work. */
+  hush(): void { this.lineFor = Math.min(this.lineFor, 0.8); }
   bar(p: number, at: { x: number; y: number } | null, charge: number, breath: number): void { this.bars[p]?.show(at, charge, breath); }
   /** Where a person's figure and the ball are, in case they are outside the picture. */
   edge(p: number, at: { x: number; y: number } | null): void { (p < 0 ? this.lost : this.edges[p])?.show(at); }

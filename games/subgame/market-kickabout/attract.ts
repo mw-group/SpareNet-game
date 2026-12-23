@@ -14,7 +14,7 @@ export class Attract {
     const [a, b] = s.ctx.random.shuffle([...STALLS]);
     this.yard = new Yard(s.ctx, [a, b]);
     this.play = new Local({ mode: 'solo', stalls: [a, b], people: [], skill: [1, 1], seed: s.ctx.random.int(1, 1e9) });
-    this.yard.look(1, 0, 0, null, true);
+    this.yard.look(1, 0, 0, null, [], true);
     s.box(0, 0, W, H, '#140a1066', 1);
     s.fx.emitter(E.motes, { x: 0, y: 0, rate: 3 });
   }

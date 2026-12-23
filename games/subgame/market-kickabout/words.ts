@@ -41,9 +41,11 @@ export const WORDS: Record<string, Line> = {
   paused: ['A short break', 'ひと休み', '歇一会儿'],
   goOn: ['Play on', '続ける', '继续'],
   shots: ['Shots', 'シュート', '射门'],
-  hintMove: ['Bring the ball to the goal on the right. Let go of the shot when the bar is full.', '右のゴールへ運ぼう。ゲージがたまったら離してシュート。', '把球带到右边的球门，蓄力条满了就松手射门。'],
+  hintMove: ['Score on the right. Let go of the shot when the bar is full.', '右のゴールへ運ぼう。ゲージがたまったら離してシュート。', '把球带到右边的球门，蓄力条满了就松手射门。'],
   hintKeys: ['Move: WASD or arrows    Pass: K or Space    Shoot: hold L    Run: Shift', '移動：WASD・矢印　パス：K・スペース　シュート：L 長押し　走る：Shift', '移动：WASD 或方向键　传球：K 或空格　射门：按住 L　快跑：Shift'],
-  hintDuo: ['Left: WASD, F pass, G shoot, Shift run    Right: arrows, K pass, L shoot, M run', '左：WASD・F パス・G シュート・Shift　　右：矢印・K パス・L シュート・M', '左：WASD、F 传球、G 射门、Shift 跑　　右：方向键、K 传球、L 射门、M 跑'],
+  hintTouch: ['Stick: move    Blue: pass    Red: hold, then shoot    Green: run', '左：移動　青：パス　赤：長押しでシュート　緑：走る', '摇杆移动　蓝：传球　红：按住再松开射门　绿：快跑'],
+  hintShort: ['Move: WASD    Pass: K    Shoot: hold L    Run: Shift', '移動：WASD　パス：K　シュート：L 長押し　走る：Shift', '移动：WASD　传球：K　射门：按住 L　快跑：Shift'],
+  hintDuo: ['Left: WASD, F pass, G shoot, Shift run\nRight: arrows, K pass, L shoot, M run', '左：WASD・F パス・G シュート・Shift\n右：矢印・K パス・L シュート・M', '左：WASD、F 传球、G 射门、Shift 跑\n右：方向键、K 传球、L 射门、M 跑'],
   hintPad: ['Move: left stick    Pass: A    Shoot: hold X    Run: B', '移動：左スティック　パス：A　シュート：X 長押し　走る：B', '移动：左摇杆　传球：A　射门：按住 X　快跑：B'],
   // How to play
   help1: ['Pass', 'パス', '传球'],

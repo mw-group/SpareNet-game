@@ -16,6 +16,8 @@ class Play {
   private s: Screen; private setup: Setup; private link: Link | null; private drive: Driver; private yard: Yard; private hud: Hud;
   private was: Sure; private paused: Panel | null = null; private ended = false; private over = 0; private late = 99; private count = 9;
   private crowd: Loop | null = null; private steps = 0; private near: { x: number; z: number } | null = null; private trail = 0; private away: boolean[] = []; private quick = false; private full = false;
+  /** What the first match still has to teach: 1 move, 2 pass, 4 shoot. */
+  private learn = 0; private device = '';
 
   constructor(private ctx: Ctx, data: unknown) {
     const s = this.s = new Screen(ctx), room = net(ctx).room;
@@ -26,7 +28,7 @@ class Play {
     this.yard = new Yard(ctx, this.setup.stalls);
     const names = this.link ? this.link.setup.people.map((_, p) => (p === this.link!.me ? s.say('you') : s.say('player', (this.link!.room.round!.players[p]?.seat ?? p) + 1))) : [];
     this.hud = new Hud(s, this.setup.stalls, this.setup.people.length, names);
-    this.yard.look(1, 0, 0, null, true);
+    this.yard.look(1, 0, 0, null, [], true);
     s.browse = false; s.backs.push(() => this.menu());
     s.button(-590, 310, 66, 66, '', 'blue', 'menu', 30, () => this.menu(), 'btn-menu')[0].alpha = 0.01;
     s.pic('btn-menu', -590, 310, 31);
@@ -35,7 +37,7 @@ class Play {
     if (SOUNDS.crowd) this.crowd = ctx.audio.loop('crowd', { volume: 0 });
     const played = ctx.save.get<number>('played', 0);
     if (this.setup.mode === 'duo' || this.setup.mode === 'pair') this.hud.tell(s.say('hintDuo'), 9);
-    else if (played < 3) { this.hud.tell(s.say('hintMove') + '\n' + s.say('hintKeys'), 11); }
+    else if (played < 3) { this.learn = 7; this.teach(20); }
     if (this.setup.mode === 'cup') this.hud.shout(s.say('round', (this.setup.night ?? 0) + 1), 1.6);
     ctx.platform.event('level_start', { mode: this.setup.mode });
     if (this.link) {
@@ -62,6 +64,9 @@ class Play {
     return out;
   }
 
+  /** How to play with what the player has in the hands just now. */
+  private teach(seconds: number): void { const { s } = this; this.device = this.ctx.input.device; this.hud.tell(s.say('hintMove') + '\n' + s.say(this.keys('hintShort')), seconds); }
+  private keys(name: string): string { const d = this.ctx.input.device; return d === 'touch' ? 'hintTouch' : d === 'pad' ? 'hintPad' : name; }
   update(dt: number): void {
     const { drive: d, yard, hud, ctx } = this, s = this.s;
     if (!s.browse && ctx.input.pressed('menu')) this.menu();
@@ -70,6 +75,11 @@ class Play {
     const until = d.until;
     if (until > 0) { const n = Math.ceil(until); if (n < this.count && n <= 3) { hud.shout(String(n), 0.9); hear(ctx, 'count', { volume: 0.5, rate: n === 1 ? 1.2 : 1 }); } this.count = n; }
     for (const n of d.update(dt, this.pads())) this.news(n);
+    if (this.learn) {
+      const q = this.pads()[d.mine[0]];
+      if (Math.hypot(q.x, q.z) > 0.4) this.learn &= ~1; if (q.pass) this.learn &= ~2; if (q.shoot) this.learn &= ~4;
+      if (!this.learn) hud.hush(); else if (ctx.input.device !== this.device) this.teach(20);
+    }
     const m = d.match, at = (i: number): [number, number, number] => d.at(i), [bx, by, bz] = at(8), sure = d.sure;
     this.changes(sure);
     yard.show(m, dt, at);
@@ -98,7 +108,7 @@ class Play {
     this.trail -= dt;
     if (m.owner < 0 && v > 9 && this.trail <= 0 && m.phase !== OVER) { this.trail = 0.022; this.burst(E.trail, bx, by, bz); }
     this.near = sure.phase === GOALED || this.over ? this.near : null;
-    yard.look(dt, bx + b.vx * 0.12, bz, this.near);
+    yard.look(dt, bx + b.vx * 0.12, bz, this.near, d.mine.filter((p) => m.at[p] >= 0).map((p) => at(m.at[p])[0]));
     hud.update(dt, sure);
     this.ears(dt, m.owner, bx);
     if (this.over) { this.over += dt; if (this.over > 2.6 && !this.ended) { this.link?.close(); this.end(); } }
@@ -169,7 +179,7 @@ class Play {
     const p = this.paused = new Panel(s, 560, 470, s.say('paused'), close);
     p.button(0, 56, 340, 82, s.say('goOn'), 'red', 'go-on', close);
     p.button(0, -42, 340, 76, s.say('title2'), 'wood', 'leave', () => this.leave());
-    p.text(0, -140, s.say(this.setup.people.length > 1 && !this.link ? 'hintDuo' : 'hintKeys'), 16, DUST, 440);
+    p.text(0, -140, s.say(this.setup.people.length > 1 && !this.link ? 'hintDuo' : this.keys('hintKeys')), 16, DUST, 440);
     void ctx;
   }
   private leave(): void { const { ctx } = this; if (this.link) { ctx.save.set('yard', ''); this.link.room.leave(); } ctx.goto('title', 'home'); }

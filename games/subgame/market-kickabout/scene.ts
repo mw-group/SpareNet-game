@@ -125,10 +125,13 @@ export class Yard {
   }
 
   /** The viewer glides beside the play; after a goal it goes nearer to the one who shot. */
-  look(dt: number, x: number, z: number, near: { x: number; z: number } | null, first = false): void {
+  look(dt: number, x: number, z: number, near: { x: number; z: number } | null, own: number[] = [], first = false): void {
     const e = this.eye, k = first ? 1e3 : near ? 1.7 : 2.6;
+    // Those who are moved from here stay in the picture together with the ball; if they are too far apart the viewer steps back.
+    const lo = Math.min(x, ...own), hi = Math.max(x, ...own), half = 6.2, wide = hi - lo > 2 * half, back = wide ? Math.min(1.32, (hi - lo) / (2 * half)) : 1;
+    const mid = wide ? (lo + hi) / 2 : Math.max(hi - half, Math.min(lo + half, Math.max(-7.2, Math.min(7.2, x * 0.92))));
     const to = near ? { x: near.x * 0.86, y: 3.6, z: near.z - 6.4, tx: near.x, ty: 0.95, tz: near.z, fov: 40 }
-      : { x: Math.max(-7, Math.min(7, x * 0.88)), y: 7.3, z: -11.4 + z * 0.52, tx: Math.max(-7.2, Math.min(7.2, x * 0.92)), ty: 0.3, tz: 0.25 + z * 0.62, fov: 36 };
+      : { x: mid * 0.97, y: 7.3 * back, z: -11.4 * back + z * 0.52, tx: mid, ty: 0.3, tz: 0.25 + z * 0.62, fov: 36 };
     for (const n of ['x', 'y', 'z', 'tx', 'ty', 'tz', 'fov'] as const) e[n] = soft(e[n], to[n], k, dt);
     this.stage.view.fov = e.fov;
     this.stage.view.look({ x: e.x, y: e.y, z: e.z }, { x: e.tx, y: e.ty, z: e.tz });

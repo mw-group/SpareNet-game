@@ -46,8 +46,8 @@ export interface News { k: Kind; x: number; y: number; z: number; v: number; who
 export interface Skill { pace: number; wait: number; miss: number; press: number; keeper: number; eye: number; /** How fast he picks the ball off a foe he stands next to. */ grab: number; /** How near he stands to a foe with the ball while he only watches. */ room: number }
 export const SKILLS: Skill[] = [
   { pace: 0.77, wait: 0.85, miss: 0.26, press: 0.2, keeper: 0.22, eye: 0.3, grab: 0.006, room: 2.6 },
-  { pace: 0.83, wait: 0.6, miss: 0.24, press: 0.55, keeper: 0.62, eye: 0.6, grab: 0.013, room: 1.6 },
-  { pace: 0.87, wait: 0.46, miss: 0.2, press: 0.72, keeper: 0.72, eye: 0.75, grab: 0.017, room: 1.3 },
+  { pace: 0.83, wait: 0.64, miss: 0.27, press: 0.55, keeper: 0.52, eye: 0.57, grab: 0.012, room: 1.6 },
+  { pace: 0.84, wait: 0.54, miss: 0.27, press: 0.62, keeper: 0.64, eye: 0.6, grab: 0.013, room: 1.3 },
 ];
 export interface Setup {
   seed: number;
