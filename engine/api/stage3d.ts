@@ -137,7 +137,16 @@ export interface Stage3DOptions extends Mood {
 }
 
 export interface Stage3D {
+  /** The first viewer; the same as views[0]. */
   readonly view: View3D;
+  /**
+   * Two players at one device: the screen is cut in two and each half shows the same stage through its own viewer.
+   * 'columns' puts views[0] left and views[1] right, 'rows' puts views[0] on top; 'none' goes back to one picture.
+   * Everything is drawn twice, so keep the stage lighter than for one viewer.
+   */
+  split(how: 'none' | 'rows' | 'columns'): void;
+  /** One viewer, or two while the screen is split. */
+  readonly views: readonly View3D[];
   /** Change the surroundings, at once or fading over some seconds. Haze can fade but not be added or taken away. */
   mood(next: Mood, seconds?: number): void;
   /** Build a model and give it a name. A name that already exists in this scene is left as it is. */
@@ -149,8 +158,11 @@ export interface Stage3D {
    * Without a name the thing is an empty joint that carries others.
    */
   add(model: string | null, def?: ThingDef): Thing;
-  /** Where a point of the stage appears on the screen, in the core's coordinates; null when it is behind the viewer. */
-  toScreen(x: number, y: number, z: number): Vec2 | null;
+  /**
+   * Where a point of the stage appears on the screen, in the core's coordinates; null when it is behind the viewer.
+   * With a split screen `view` says through which viewer (0 or 1); the point lies in that viewer's half.
+   */
+  toScreen(x: number, y: number, z: number, view?: number): Vec2 | null;
 }
 
 /** The viewer. */
@@ -172,6 +184,7 @@ export interface ThingDef {
   parent?: Thing;
   visible?: boolean;
   /**
+   * (With a split screen there are two viewers: the thing then turns towards the middle between them.)
    * Keeps turning towards the viewer: 'upright' only round its own upright axis (characters, trees), 'viewer'
    * fully (sparks, halos). Its own rx, ry and rz are then not used.
    */

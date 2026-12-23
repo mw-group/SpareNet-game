@@ -20,6 +20,11 @@ import { parseColor, registerModule, type Runtime } from './runtime';
 const LAYER = 1 << 10;
 /** Things held by the viewer are drawn by a camera of their own, after the rest and with a fresh depth. */
 const HELD = 1 << 11;
+/** Each viewer has a sky ball of its own around it, which the other viewer must not see. */
+const SKY = [1 << 12, 1 << 13];
+
+/** One viewer: where it stands, how it looks, and the camera that draws its picture. */
+interface Eye { node: Node; camera: CcCamera; sky: Node; at: V3; to: V3; roll: number; shakeBy: number; shakeLeft: number }
 const TECHNIQUE: Record<Paint, number> = { solid: 0, shine: 0, clear: 1, glow: 2, cut: 0 };
 const RAD = Math.PI / 180;
 
@@ -483,11 +488,9 @@ class StageImpl implements Stage3D {
   private handCamera: CcCamera | null = null;
   private skyMaterial: Material;
   private light: { dir: P3; sun: number; ambient: number };
-  private at: V3 = { x: 0, y: 2, z: -5 };
-  private to: V3 = { x: 0, y: 1, z: 0 };
-  private rollBy = 0;
-  private shakeBy = 0;
-  private shakeLeft = 0;
+  private eyes: Eye[] = [];
+  private how: 'none' | 'rows' | 'columns' = 'none';
+  readonly views: View3D[] = [];
   private gone = false;
   private now: Looks;
   private fade: { from: Looks; to: Looks; t: number; seconds: number } | null = null;
@@ -506,7 +509,7 @@ class StageImpl implements Stage3D {
 
     const cam = (this.camera = this.eye.addComponent(CcCamera));
     cam.priority = this.flat.priority - 2;
-    cam.visibility = LAYER;
+    cam.visibility = LAYER | SKY[0];
     cam.clearFlags = CcCamera.ClearFlag.SOLID_COLOR;
     cam.clearColor = parseColor(opts.sky.horizon);
     cam.projection = CcCamera.ProjectionType.PERSPECTIVE;
@@ -526,21 +529,58 @@ class StageImpl implements Stage3D {
       states: { priority: 0, rasterizerState: { cullMode: gfx.CullMode.NONE }, depthStencilState: { depthTest: false, depthWrite: false } },
     });
     this.sky = new Node('sky');
-    this.sky.layer = LAYER;
+    this.sky.layer = SKY[0];
     this.root.addChild(this.sky);
     this.sky.addComponent(MeshRenderer).setSharedMaterial(this.skyMaterial, 0);
     this.now = looks(opts);
     this.wear(this.now);
 
-    const self = this;
-    this.view = {
-      look(eye, target) { self.at = { ...eye }; self.to = { ...target }; self.aim(); },
-      get fov() { return cam.fov; }, set fov(v) { cam.fov = v; },
-      get roll() { return self.rollBy; }, set roll(v) { self.rollBy = v; self.aim(); },
-      shake(strength, seconds) { self.shakeBy = strength; self.shakeLeft = seconds; },
-    };
+    this.eyes.push({ node: this.eye, camera: cam, sky: this.sky, at: { x: 0, y: 2, z: -5 }, to: { x: 0, y: 1, z: 0 }, roll: 0, shakeBy: 0, shakeLeft: 0 });
+    this.view = this.viewOf(this.eyes[0]);
+    this.views.push(this.view);
     this.frame();
-    this.aim();
+    this.aim(this.eyes[0]);
+  }
+
+  private viewOf(e: Eye): View3D {
+    const self = this;
+    return {
+      look(eye, target) { e.at = { ...eye }; e.to = { ...target }; self.aim(e); },
+      get fov() { return e.camera.fov; }, set fov(v) { e.camera.fov = v; },
+      get roll() { return e.roll; }, set roll(v) { e.roll = v; self.aim(e); },
+      shake(strength, seconds) { e.shakeBy = strength; e.shakeLeft = seconds; },
+    };
+  }
+
+  split(how: 'none' | 'rows' | 'columns'): void {
+    if (how === this.how) return;
+    this.how = how;
+    let second = this.eyes[1];
+    if (how !== 'none' && !second) {
+      // The second viewer is made when first asked for: a camera like the first, and its own sky ball.
+      const first = this.eyes[0], node = new Node('eye-2'), sky = new Node('sky-2');
+      node.layer = LAYER; sky.layer = SKY[1];
+      this.root.addChild(node); this.root.addChild(sky);
+      const cam = node.addComponent(CcCamera);
+      cam.priority = first.camera.priority;
+      cam.visibility = LAYER | SKY[1];
+      cam.clearFlags = CcCamera.ClearFlag.SOLID_COLOR;
+      cam.clearColor = first.camera.clearColor;
+      cam.projection = CcCamera.ProjectionType.PERSPECTIVE;
+      cam.fovAxis = CcCamera.FOVAxis.VERTICAL;
+      cam.fov = first.camera.fov; cam.near = first.camera.near; cam.far = first.camera.far;
+      const r = sky.addComponent(MeshRenderer);
+      r.setSharedMaterial(this.skyMaterial, 0);
+      r.mesh = first.sky.getComponent(MeshRenderer)!.mesh;
+      second = { node, camera: cam, sky, at: { ...first.at }, to: { ...first.to }, roll: 0, shakeBy: 0, shakeLeft: 0 };
+      this.eyes.push(second);
+      this.aim(second);
+    }
+    if (second) { second.node.active = second.sky.active = how !== 'none'; }
+    this.views.length = 0;
+    this.views.push(this.view);
+    if (how !== 'none') this.views.push(this.viewOf(second));
+    this.frame(true);
   }
 
   model(name: string, parts: Part[], look: Paint | ModelLook = 'solid'): void {
@@ -590,10 +630,9 @@ class StageImpl implements Stage3D {
 
   private wear(l: Looks): void {
     this.now = l;
-    const r = this.sky.getComponent(MeshRenderer)!, old = r.mesh;
-    r.mesh = skyBall(l.top, l.horizon, l.bottom);
+    const old = this.sky.getComponent(MeshRenderer)!.mesh, ball = skyBall(l.top, l.horizon, l.bottom);
+    for (const e of this.eyes.length ? this.eyes : [{ sky: this.sky, camera: this.camera }]) { e.sky.getComponent(MeshRenderer)!.mesh = ball; e.camera.clearColor = ccColor(l.horizon); }
     old?.destroy();
-    this.camera.clearColor = ccColor(l.horizon);
     const fog = director.getScene()!.globals.fog;
     if (fog.enabled) { fog.fogColor = ccColor(l.fog); fog.fogStart = l.near; fog.fogEnd = l.far; }
     for (const key of Object.keys(this.paints)) if (!/^(shine|glow)/.test(key)) this.paints[key].setProperty('mainColor', ccColor(times(l.tint, this.factors[key])));
@@ -759,37 +798,51 @@ class StageImpl implements Stage3D {
   private turn(t: ThingImpl): void {
     if (!t.node.isValid) return;
     if (t.face === 'viewer') { t.node.setWorldRotation(this.eye.worldRotation); return; }
-    const at = t.node.worldPosition, eye = this.eye.worldPosition;
+    const at = t.node.worldPosition, second = this.how !== 'none' ? this.eyes[1] : null;
+    // With two viewers the thing looks to the middle between them: it cannot face both.
+    const eye = second ? Vec3.lerp(new Vec3(), this.eye.worldPosition, second.node.worldPosition, 0.5) : this.eye.worldPosition;
     // Round the upright axis only, so that a character keeps standing when seen from above.
     t.node.setWorldRotationFromEuler(0, Math.atan2(eye.x - at.x, eye.z - at.z) / RAD, 0);
   }
 
-  private aim(): void {
-    const { at, to } = this;
-    this.eye.setPosition(at.x, at.y, -at.z);
+  private aim(e: Eye): void {
+    const { at, to } = e;
+    e.node.setPosition(at.x, at.y, -at.z);
     const dir = new Vec3(at.x - to.x, at.y - to.y, -(at.z - to.z)).normalize();
     const q = new Quat();
     Quat.fromViewUp(q, dir);
-    if (this.rollBy) Quat.multiply(q, q, Quat.fromAxisAngle(new Quat(), Vec3.UNIT_Z, this.rollBy * RAD));
-    this.eye.setRotation(q);
-    this.sky.setPosition(this.eye.position);
+    if (e.roll) Quat.multiply(q, q, Quat.fromAxisAngle(new Quat(), Vec3.UNIT_Z, e.roll * RAD));
+    e.node.setRotation(q);
+    e.sky.setPosition(e.node.position);
   }
 
   /** The 3D picture fills exactly the design screen, whatever the shape of the window. */
-  private frame(): void {
+  private frame(force = false): void {
     const all = view.getVisibleSize(), { width, height } = this.rt.def.screen;
-    const w = Math.min(1, width / all.width), h = Math.min(1, height / all.height), old = this.camera.rect;
-    if (Math.abs(old.width - w) > 1e-4 || Math.abs(old.height - h) > 1e-4) this.camera.rect = new Rect((1 - w) / 2, (1 - h) / 2, w, h);
+    const w = Math.min(1, width / all.width), h = Math.min(1, height / all.height), x = (1 - w) / 2, y = (1 - h) / 2;
+    const old = this.wasFrame;
+    if (!force && Math.abs(old.w - w) < 1e-4 && Math.abs(old.h - h) < 1e-4) { if (this.handCamera) this.handCamera.fov = this.camera.fov; return; }
+    this.wasFrame = { w, h };
+    const second = this.eyes[1];
+    if (this.how === 'columns') { this.camera.rect = new Rect(x, y, w / 2, h); second.camera.rect = new Rect(x + w / 2, y, w / 2, h); }
+    // The picture's y runs upward, so the first viewer's upper half starts in the middle.
+    else if (this.how === 'rows') { this.camera.rect = new Rect(x, y + h / 2, w, h / 2); second.camera.rect = new Rect(x, y, w, h / 2); }
+    else this.camera.rect = new Rect(x, y, w, h);
     if (this.handCamera) { this.handCamera.rect = this.camera.rect; this.handCamera.fov = this.camera.fov; }
   }
+  private wasFrame = { w: -1, h: -1 };
 
-  toScreen(x: number, y: number, z: number): Vec2 | null {
-    const p = new Vec3(x, y, -z).subtract(this.eye.position);
-    const q = Quat.invert(new Quat(), this.eye.rotation);
+  toScreen(x: number, y: number, z: number, n = 0): Vec2 | null {
+    const e = (this.how !== 'none' && this.eyes[n]) || this.eyes[0], { width, height } = this.rt.def.screen;
+    const p = new Vec3(x, y, -z).subtract(e.node.position);
+    const q = Quat.invert(new Quat(), e.node.rotation);
     Vec3.transformQuat(p, p, q);
-    if (p.z > -this.camera.near) return null;
-    const k = this.rt.def.screen.height / 2 / Math.tan((this.camera.fov * RAD) / 2) / -p.z;
-    return { x: p.x * k, y: p.y * k };
+    if (p.z > -e.camera.near) return null;
+    // Each half has its own middle, and a half of half the height shows the same angle in half the pixels.
+    const side = e === this.eyes[0] ? -1 : 1;
+    const cx = this.how === 'columns' ? (side * width) / 4 : 0, cy = this.how === 'rows' ? (-side * height) / 4 : 0;
+    const k = (this.how === 'rows' ? height / 2 : height) / 2 / Math.tan((e.camera.fov * RAD) / 2) / -p.z;
+    return { x: cx + p.x * k, y: cy + p.y * k };
   }
 
   update(dt: number): void {
@@ -809,12 +862,14 @@ class StageImpl implements Stage3D {
       if (Math.floor((f.t / f.seconds) * 30) > before) this.wear(blend(f.from, f.to, f.t / f.seconds));
       if (f.t >= f.seconds) this.fade = null;
     }
-    if (this.shakeLeft <= 0) return;
-    this.shakeLeft -= dt;
-    this.aim();
-    if (this.shakeLeft <= 0) return;
-    const k = this.shakeBy, p = this.eye.position;
-    this.eye.setPosition(p.x + (Math.random() * 2 - 1) * k, p.y + (Math.random() * 2 - 1) * k, p.z);
+    for (const e of this.eyes) {
+      if (e.shakeLeft <= 0) continue;
+      e.shakeLeft -= dt;
+      this.aim(e);
+      if (e.shakeLeft <= 0) continue;
+      const k = e.shakeBy, p = e.node.position;
+      e.node.setPosition(p.x + (Math.random() * 2 - 1) * k, p.y + (Math.random() * 2 - 1) * k, p.z);
+    }
   }
 
   dispose(): void {
