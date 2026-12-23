@@ -50,6 +50,9 @@ function turner(turn?: P3): (p: P3) => P3 {
   };
 }
 
+/** Where a sheet is white, for corners without a place of their own on it: two pixels in from its corner at 2048. */
+const WHITE = 0.001;
+
 /** Collects the faces of a model, lit, as one mesh. */
 class MeshMaker {
   readonly positions: number[] = [];
@@ -61,13 +64,13 @@ class MeshMaker {
   private lamps: { at: P3; color: Rgba; radius: number; power: number }[];
   private tile: [number, number];
 
-  constructor(private sunDir: P3, private sun: number, private ambient: number, lamps: Lamp[] = [], private cut = 0, tile: number | [number, number] = 1, private files: Record<string, GlbModel> = {}) {
+  constructor(private sunDir: P3, private sun: number, private ambient: number, lamps: Lamp[] = [], private cut = 0, tile: number | [number, number] = 1, private files: Record<string, GlbModel> = {}, private sheet = false) {
     this.lamps = lamps.map((l) => ({ at: l.at, color: rgba(l.color), radius: l.radius, power: l.power ?? 1 }));
     this.tile = typeof tile === 'number' ? [tile, tile] : tile;
   }
 
   /** One corner: its lit colour and its place on the picture. `p` is already placed, `m` is the way the surface looks there. */
-  private corner(p: P3, m: P3, c: Rgba, flat: P3): void {
+  private corner(p: P3, m: P3, c: Rgba, flat: P3, u0 = WHITE, v0 = WHITE): void {
     // Faces that look up get a little sky light, faces that look down lose some.
     const k = this.bright ? 1 : Math.min(1.25, this.ambient * (1 + 0.18 * m[1]) + this.sun * Math.max(0, -dot(m, this.sunDir)));
     let r = c[0] * k, g = c[1] * k, b = c[2] * k;
@@ -81,6 +84,7 @@ class MeshMaker {
     }
     this.positions.push(p[0], p[1], -p[2]);
     this.colors.push(Math.min(1, r), Math.min(1, g), Math.min(1, b), c[3]);
+    if (this.sheet) { this.uvs.push(u0, v0); return; }
     // The picture lies flat on the face: floors and ceilings from above, walls from the side they face.
     const ax = Math.abs(flat[0]), ay = Math.abs(flat[1]), az = Math.abs(flat[2]);
     const [u, v] = ay >= ax && ay >= az ? [p[0], p[2]] : ax >= az ? [p[2], p[1]] : [p[0], p[1]];
@@ -158,7 +162,7 @@ class MeshMaker {
         const material = file.materials[prim.material], k = material?.color ?? [1, 1, 1, 1];
         this.bright = bright || material?.paint === 'shine';
         const base = this.positions.length / 3, count = prim.positions.length / 3;
-        const ps = prim.positions, ns = prim.normals, cs = prim.colors;
+        const ps = prim.positions, ns = prim.normals, cs = prim.colors, us = prim.uvs;
         for (let v = 0; v < count; v++) {
           const x = ps[v * 3], y = ps[v * 3 + 1], z = ps[v * 3 + 2];
           // The file is right-handed with z towards the viewer; the stage has z away. Turning the model half round
@@ -168,7 +172,7 @@ class MeshMaker {
           if (ns) { const a = ns[v * 3], b = ns[v * 3 + 1], c = ns[v * 3 + 2]; n = unit([-(m[0] * a + m[4] * b + m[8] * c), m[1] * a + m[5] * b + m[9] * c, m[2] * a + m[6] * b + m[10] * c]); }
           const c: Rgba = cs ? [cs[v * 4] * k[0] * tint[0], cs[v * 4 + 1] * k[1] * tint[1], cs[v * 4 + 2] * k[2] * tint[2], cs[v * 4 + 3] * k[3] * tint[3]] : [k[0] * tint[0], k[1] * tint[1], k[2] * tint[2], k[3] * tint[3]];
           const turned = this.turnOnly(n);
-          this.corner(this.place(p), turned, c, turned);
+          if (us) this.corner(this.place(p), turned, c, turned, us[v * 2], us[v * 2 + 1]); else this.corner(this.place(p), turned, c, turned);
         }
         // Changing the sign of x turned every triangle over, and so does the mirrored z of this mesh: the order stays.
         const ix = prim.indices;
@@ -267,9 +271,9 @@ function restOf(file: GlbModel): Float32Array {
 }
 
 /** A picture that can repeat: the build draws with WebGL 1, where only sizes that are powers of two may. */
-function repeating(frame: SpriteFrame): Texture2D {
+function repeating(frame: SpriteFrame, most = 1024): Texture2D {
   const src = frame.texture as Texture2D;
-  const pow = (v: number): number => Math.min(1024, 2 ** Math.round(Math.log2(Math.max(2, v))));
+  const pow = (v: number): number => Math.min(most, 2 ** Math.round(Math.log2(Math.max(2, v))));
   const canvas = document.createElement('canvas');
   canvas.width = pow(src.width); canvas.height = pow(src.height);
   canvas.getContext('2d')!.drawImage(src.image!.data as CanvasImageSource, 0, 0, canvas.width, canvas.height);
@@ -604,13 +608,13 @@ class StageImpl implements Stage3D {
   model(name: string, parts: Part[], look: Paint | ModelLook = 'solid'): void {
     if (this.models[name]) return;
     const l: ModelLook = typeof look === 'string' ? { paint: look } : look;
-    const maker = new MeshMaker(this.light.dir, this.light.sun, this.light.ambient, l.lamps, l.cut ?? 0, l.tile ?? 1, this.rt.models);
+    const maker = new MeshMaker(this.light.dir, this.light.sun, this.light.ambient, l.lamps, l.cut ?? 0, l.tile ?? 1, this.rt.models, l.fit === 'file' && !!l.image);
     for (const p of parts) maker.add(p);
     let texture: Texture2D | undefined;
     if (l.image) {
       const frame = this.rt.images[l.image];
       if (!frame) throw new Error(`stage3d: there is no image "${l.image}"`);
-      texture = this.textures[l.image] ??= repeating(frame);
+      texture = this.textures[l.image] ??= repeating(frame, l.fit === 'file' ? 2048 : 1024);
     }
     this.models[name] = { mesh: maker.build(), paint: l.paint ?? 'solid', picture: l.image && 'tile:' + l.image, texture };
   }

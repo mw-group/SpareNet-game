@@ -107,7 +107,7 @@ export interface Ctx {
    */
   load(names: string[]): Promise<void>;
   /**
-   * Let loaded files go again, to keep a long game small: names of assets.models and assets.data only.
+   * Let loaded files go again, to keep a long game small: names of assets.images, assets.models and assets.data only.
    * Nothing on screen may still use them (on the 3D stage, remove the things; the stage then drops what it
    * had prepared from the file, and throws if one still stands). `ctx.load([name])` brings a file back.
    */

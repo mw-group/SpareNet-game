@@ -96,6 +96,15 @@ export interface ModelLook {
   image?: string;
   /** Size in units of one repeat of the picture: one number, or [across, up]. Default 1. */
   tile?: number | [number, number];
+  /**
+   * How the picture gets onto the faces. 'lay' (default): laid flat over every face, as described above. 'file': the
+   * picture is a sheet the glb parts are painted for, and their corners keep the picture coordinates of the file, so
+   * that many different things with one sheet are still one model and one draw. Corners that have none (files with
+   * corner colours only, built shapes) take the sheet's upper left corner: leave 8 x 8 white pixels there. Such a
+   * sheet may be up to 2048 pixels wide and high (powers of two), and `tile` means nothing for it. Pictures inside
+   * the glb files themselves are still not used by built models.
+   */
+  fit?: 'lay' | 'file';
   lamps?: Lamp[];
   /**
    * Cut large faces into pieces no longer than this many units. Lamp light and haze are worked out at the

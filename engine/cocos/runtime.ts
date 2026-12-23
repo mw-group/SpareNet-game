@@ -562,8 +562,8 @@ export class Runtime {
   /** ctx.load: every asset of these names, whatever its kind. */
   private release(names: string[]): void {
     for (const name of names) {
-      const keys = ['models:' + name, 'data:' + name].filter((key) => this.loaders.has(key));
-      if (keys.length === 0) { console.error(`[mw] release: the game lists no model or data named "${name}" (other kinds stay loaded)`); continue; }
+      const keys = ['models:' + name, 'images:' + name, 'data:' + name].filter((key) => this.loaders.has(key));
+      if (keys.length === 0) { console.error(`[mw] release: the game lists no picture, model or data named "${name}" (other kinds stay loaded)`); continue; }
       for (const key of keys) {
         if (this.fetching.has(key)) { console.error(`[mw] release: "${name}" is still on its way; let it arrive first`); continue; }
         if (!this.fetched.has(key)) continue;
@@ -653,6 +653,10 @@ export class Runtime {
     for (const [name, file] of Object.entries(a.data ?? {})) this.unloaders.set('data:' + name, () => {
       delete this.json[name];
       resources.release(bare(file), JsonAsset);
+    });
+    for (const [name, file] of Object.entries(a.images ?? {})) this.unloaders.set('images:' + name, () => {
+      delete this.images[name];
+      resources.release(bare(file) + '/spriteFrame', SpriteFrame);
     });
     for (const [name, file] of Object.entries(a.models ?? {})) this.unloaders.set('models:' + name, () => {
       delete this.models[name];
