@@ -32,6 +32,8 @@ function mono(file, to) {
   out.writeUInt32LE(44100, 24); out.writeUInt32LE(88200, 28); out.writeUInt16LE(2, 32); out.writeUInt16LE(16, 34); out.write('data', 36); out.writeUInt32LE(n * 2, 40);
   writeFileSync(to, out); return true;
 }
+// The engine loops WAV files without a gap, so an effect that loops is never turned into an MP3.
+const loops = new Set(brief.effects.filter((e) => e.loop).map((e) => e.name));
 const mp3 = [], wav = [];
 for (const n of [...music, ...effects]) {
   const file = join(from, 'out', n + '.wav'), isMusic = music.includes(n);
