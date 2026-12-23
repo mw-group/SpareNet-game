@@ -1,0 +1,6 @@
+{
+  "sign": { "from": "mochiypop", "to": "fonts/sign.ttf" },
+  "sign-zh": { "from": "zcoolkuaile", "to": "fonts/sign-zh.ttf" },
+  "text": { "from": "lxgwwenkai", "to": "fonts/text.ttf" },
+  "title": { "from": "pottaone", "to": "fonts/title.ttf" }
+}

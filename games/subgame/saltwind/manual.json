@@ -1,0 +1,167 @@
+{
+  "en": {
+    "goal": "Fly small aeroplanes between ten islands: finish the club's twelve jobs, or go where you like.",
+    "steps": [
+      "Choose \"Club jobs\". Finishing a job opens the next ones. Each job gives up to three stars: done, in time, and with care.",
+      "To take off give full power, wait until the aeroplane runs fast (about 90 km/h), then gently climb.",
+      "Fly through the yellow rings. Arrow marks and the chart show where the next place lies.",
+      "To land, bring the power back to about half, set the flaps, and follow the green rings down. Two red and two white lights beside the runway mean the height is right.",
+      "Over the runway take the power off, lift the nose a little and touch down softly. On the ground keep S or ▼ pressed to brake.",
+      "After a mishap you go on from the last ring or the last step."
+    ],
+    "controls": [
+      {
+        "input": "Arrow keys or left stick",
+        "does": "Lean left and right, climb and dive"
+      },
+      {
+        "input": "W and S, or right stick",
+        "does": "More and less power; on the ground S brakes"
+      },
+      {
+        "input": "A and D",
+        "does": "Rudder; steers on the ground"
+      },
+      {
+        "input": "F",
+        "does": "Flaps, three positions"
+      },
+      {
+        "input": "C",
+        "does": "Outside view or cockpit"
+      },
+      {
+        "input": "Space",
+        "does": "Let the parcel go"
+      },
+      {
+        "input": "Page Up and Page Down",
+        "does": "Trim (real handling)"
+      },
+      {
+        "input": "Esc or P",
+        "does": "Pause, change handling"
+      },
+      {
+        "input": "Touch screen",
+        "does": "Stick on the left; ▲ ▼ power, flaps, view and drop on the right"
+      }
+    ],
+    "tips": [
+      "Easy handling levels the wings and keeps the height when you let go. Real handling does not, and the wing can stall when you fly too slowly.",
+      "If you prefer to pull the stick back to climb, choose \"↑ dives\" in the pause window.",
+      "In free flight 24 gold balloons are hidden among the islands.",
+      "The red aeroplane is quick and lands fast. Slow down early."
+    ]
+  },
+  "ja": {
+    "goal": "十の島のあいだを小さな飛行機で飛び、クラブの十二の仕事をこなします。自由に飛ぶこともできます。",
+    "steps": [
+      "「クラブの仕事」を選びます。仕事をおえると次が開きます。星は「仕事をはたす」「時間内」「ていねい」の三つです。",
+      "離陸はエンジン全開。時速90キロくらいになったら、そっと上昇します。",
+      "黄色い輪をくぐります。次の場所は矢印と海図でわかります。",
+      "着陸はエンジンを半分くらいにし、フラップを出して、緑の輪を追って降ります。滑走路わきの灯りが赤二つ・白二つなら、ちょうどいい高さです。",
+      "滑走路の上でエンジンを切り、少し機首を上げて、やさしく接地します。地上では S か ▼ を押し続けるとブレーキです。",
+      "失敗しても、最後の輪や段階から続けられます。"
+    ],
+    "controls": [
+      {
+        "input": "矢印キー・左スティック",
+        "does": "左右にかたむける、上昇、下降"
+      },
+      {
+        "input": "W・S・右スティック",
+        "does": "エンジンを強く、弱く。地上の S はブレーキ"
+      },
+      {
+        "input": "A・D",
+        "does": "方向舵。地上で向きを変える"
+      },
+      {
+        "input": "F",
+        "does": "フラップ（三段階）"
+      },
+      {
+        "input": "C",
+        "does": "外からの目と操縦席の切りかえ"
+      },
+      {
+        "input": "Space",
+        "does": "荷物を落とす"
+      },
+      {
+        "input": "Page Up・Page Down",
+        "does": "トリム（ほんものの操縦）"
+      },
+      {
+        "input": "Esc・P",
+        "does": "ひとやすみ、操縦の切りかえ"
+      },
+      {
+        "input": "タッチ画面",
+        "does": "左にスティック、右にエンジン ▲▼・翼・視点・投下"
+      }
+    ],
+    "tips": [
+      "「やさしい操縦」は手をはなすと水平にもどり、高さをたもちます。「ほんものの操縦」は助けがなく、遅すぎると失速します。",
+      "手前に引いて上昇したいときは、ひとやすみの画面で「↑ で下降」を選びます。",
+      "自由飛行では、金の風船が24個かくれています。",
+      "赤い飛行機は着陸も速いので、早めに減速しましょう。"
+    ]
+  },
+  "zh": {
+    "goal": "驾驶小飞机在十座岛之间飞行，完成飞行社的十二个任务，也可以自由飞行。",
+    "steps": [
+      "选“飞行任务”。完成一个任务，后面的就会打开。每个任务最多三颗星：完成、在时间内、飞得细心。",
+      "起飞时把油门加满，等速度到每小时 90 公里左右，再轻轻抬头。",
+      "穿过黄色圆环。箭头和海图会告诉你下一个地方在哪里。",
+      "降落时油门收到一半左右，放下襟翼，跟着绿色圆环往下飞。跑道旁边的灯两红两白，说明高度正好。",
+      "到了跑道上方收掉油门，稍微抬头，轻轻落地。在地上按住 S 或 ▼ 刹车。",
+      "出了意外，可以从最后一个圆环或最后一步继续。"
+    ],
+    "controls": [
+      {
+        "input": "方向键、左摇杆",
+        "does": "左右侧倾、爬升、下降"
+      },
+      {
+        "input": "W、S，右摇杆",
+        "does": "加油门、减油门；在地上 S 是刹车"
+      },
+      {
+        "input": "A、D",
+        "does": "方向舵，在地上转向"
+      },
+      {
+        "input": "F",
+        "does": "襟翼（三档）"
+      },
+      {
+        "input": "C",
+        "does": "切换外面和驾驶舱视角"
+      },
+      {
+        "input": "空格",
+        "does": "投放包裹"
+      },
+      {
+        "input": "Page Up、Page Down",
+        "does": "配平（真实操纵）"
+      },
+      {
+        "input": "Esc、P",
+        "does": "暂停，切换操纵方式"
+      },
+      {
+        "input": "触摸屏",
+        "does": "左边摇杆；右边是油门 ▲▼、襟翼、视角、投放"
+      }
+    ],
+    "tips": [
+      "“轻松操纵”松开手就会放平并保持高度。“真实操纵”没有辅助，飞得太慢会失速。",
+      "如果习惯往后拉杆来爬升，在暂停窗口里选“↑ 下降”。",
+      "自由飞行时，群岛里藏着 24 个金气球。",
+      "红色飞机落地也快，要早点减速。"
+    ]
+  }
+}

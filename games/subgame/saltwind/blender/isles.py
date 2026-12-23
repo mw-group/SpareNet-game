@@ -183,7 +183,8 @@ def strip(m, shine, f, ox, oz):
         for v0, v1 in zip(lines_v, lines_v[1:]):
             u, v = (u0 + u1) / 2, abs(v0 + v1) / 2
             on = abs(u) < L and v < B
-            col = road if on else side
+            # The turf is mown in stripes.
+            col = road if on else side * (1.0 if int(math.floor((u0 + 4000) / 40 + 0.01)) % 2 else 0.93)
             if on:
                 t = rng.uniform(0.97, 1.03)
                 if v > B - 1.4:
@@ -194,19 +195,31 @@ def strip(m, shine, f, ox, oz):
                     col = mark
                 col = col * t
             m.add([at(u0, v0), at(u1, v0), at(u1, v1), at(u0, v1)], [[0, 1, 2, 3]], [col * lit(np.array([0, 1.0, 0]))])
+    # Tufts and flowers, so that the eye feels the speed and the height close to the ground.
+    n = int(hl * (hw - B) / 170)
+    for _ in range(n):
+        u, v = rng.uniform(-hl + 4, hl - 4), rng.uniform(B + 7, hw - 3) * rng.choice([-1, 1])
+        x, y, z = at(u, v)
+        s0, t0 = rng.uniform(0.5, 1.15), rng.uniform(0, 3)
+        c0 = {'hard': '#5f9a45', 'grass': '#5d9440', 'sand': '#b7b36a'}[kind]
+        for k in range(2):
+            dx, dz = math.sin(t0 + k * 1.57) * s0, math.cos(t0 + k * 1.57) * s0
+            m.add([(x - dx, y, z - dz), (x + dx, y, z + dz), (x + dx * 0.5, y + s0 * 1.1, z + dz * 0.5), (x - dx * 0.4, y + s0 * 0.9, z - dz * 0.4)], [[0, 1, 2, 3], [3, 2, 1, 0]], [rgb(c0) * rng.uniform(0.85, 1.12)] * 2)
+        if kind != 'sand' and rng.uniform() < 0.4:
+            bulb(m, x, y + s0 * 1.1, z, 0.28, str(rng.choice(['#fff6e0', '#ffd34e', '#ff9d8a'])))
     for p, q in (((-hl, -hw), (hl, -hw)), ((hl, -hw), (hl, hw)), ((hl, hw), (-hl, hw)), ((-hl, hw), (-hl, -hw))):
         m.add([at(*p), at(*q), at(*q, -3), at(*p, -3)], [[0, 1, 2, 3]], [side * 0.72])
         m.add([at(*p), at(*q), at(*q, -3), at(*p, -3)], [[3, 2, 1, 0]], [side * 0.72])
     # Lamps: white along the edges, green where one comes in, red where it ends (seen from the usual side).
     for u in np.arange(-L, L + 1, 40 if L > 200 else 30):
         for v in (-B - 3, B + 3):
-            bulb(shine, *at(u, v, 0.9), 0.9, '#fff0c0')
+            bulb(shine, *at(u, v, 1.1), 1.3, '#fff0c0')
     for v in np.arange(-B, B + 0.1, B / 3):
-        bulb(shine, *at(-L - 4, v, 0.8), 0.8, '#66ffa6')
-        bulb(shine, *at(L + 4, v, 0.8), 0.8, '#66ffa6')
+        bulb(shine, *at(-L - 4, v, 1.1), 1.3, '#66ffa6')
+        bulb(shine, *at(L + 4, v, 1.1), 1.3, '#66ffa6')
     for e in (-1, 1):
         for k in range(1, 7):
-            bulb(shine, *at(e * (L + 12 + k * 4), 0, 1), 0.9, '#ffd98a')
+            bulb(shine, *at(e * (L + 12 + k * 4), 0, 1.4), 1.5, '#ffd98a')
 
 
 def village(m, shine, isle, height, ox, oz, spots):
@@ -227,7 +240,7 @@ def village(m, shine, isle, height, ox, oz, spots):
             block(m, (x - ox, y - 1.5, z - oz), (w, h + 1.5 + (top - y), d), str(rng.choice(walls)), turn, roof=str(rng.choice(roofs)))
             a = math.radians(turn)
             for e in (1, -1):
-                bulb(shine, x - ox + math.sin(a) * (d / 2 + 0.3) * e, y + 3.2, z - oz + math.cos(a) * (d / 2 + 0.3) * e, 0.9, '#ffcf7a')
+                bulb(shine, x - ox + math.sin(a) * (d / 2 + 0.3) * e, y + 3.2, z - oz + math.cos(a) * (d / 2 + 0.3) * e, 1.2, '#ffcf7a')
 
 
 def W_near(x, z, more=14):
@@ -326,6 +339,18 @@ def build(isle):
         if f['id'] == isle['id']:
             strip(m, shine, f, ox, oz)
     village(m, shine, isle, height, ox, oz, SPOTS.get(isle['id'], []))
+    # Low bushes and stones on the open land.
+    for _ in range(int(isle['rx'] * isle['rz'] / 3400)):
+        x, z = ox + rng.uniform(-1, 1) * isle['rx'], oz + rng.uniform(-1, 1) * isle['rz']
+        y = height(x, z)
+        if y < 3.5 or W_near(x, z, 2) or abs(height(x + 10, z) - height(x - 10, z)) + abs(height(x, z + 10) - height(x, z - 10)) > 14:
+            continue
+        r, rocky = rng.uniform(1.6, 4.2), rng.uniform() < (0.7 if volcano else 0.25)
+        c0 = rgb('#a39a90' if rocky else str(rng.choice(['#4f8f45', '#6aa84a', '#8bb552'])))
+        a0 = rng.uniform(0, 6)
+        ring = [(x - ox + math.sin(a0 + i * 1.257) * r, y - 0.6, z - oz + math.cos(a0 + i * 1.257) * r) for i in range(5)]
+        top = (x - ox + rng.uniform(-0.5, 0.5), y + r * rng.uniform(0.5, 0.8), z - oz)
+        m.add(ring + [top], [[i, (i + 1) % 5, 5] for i in range(5)], [[c0 * 0.72, c0 * 0.72, c0 * 1.12]] * 5)
     # Trees stand in woods, not evenly.
     want, made, tries = isle['trees'], 0, 0
     middle = [(ox + rng.uniform(-0.85, 0.85) * isle['rx'], oz + rng.uniform(-0.85, 0.85) * isle['rz']) for _ in range(max(3, want // 16))]
