@@ -103,7 +103,7 @@ const BUILT: Piece[] = [
   { model: 'm4-station', ...STATION, y: S.y, ry: 90, size: 1 },
   ...from(PADS, 'station', [['m4-gate', -8, -13, 20], ['m4-wall-long', -14, -8, 70], ['m4-wall-end', -14.6, -1, 90], ['m4-wall-low', -13.5, 7, 80], ['m4-pillar', -9, 12, 0], ['m4-pillar', -2, 13.5, 0, 0.8], ['m4-wall-low', 6.5, 12.6, 350], ['m4-drift', -10, 4, 20]]),
   // Three benches in a row, swept clean of snow.
-  ...[0, 1, 2].map((i): Piece => ({ model: 'm3-trap', x: S.x - 5 + i * 2, y: 0, z: S.z - 8.6, ry: 90, size: 0.9 })),
+  ...[0, 1, 2].map((i): Piece => ({ model: 'crate', x: S.x - 5 + i * 2, y: 0, z: S.z - 8.6, ry: 90 + i * 17, size: 0.7 })),
   ...from(PADS, 'saddle', [['m4-cairn', 4, 2.5, 0, 1.2], ['m4-cairn', 6.2, 1.4, 60, 0.6], ['m4-flags', -5, 5, 20], ['m4-rock-a', -8, -3, 0]]),
   ...from(PADS, 'shelf', [['m4-rock-c', -6, 5, 0], ['m4-flags', -3, -7.4, 0, 0.9]]),
   ...from(PADS, 'fall', [['m4-rock-a', -7, -8, 20], ['m4-rock-b', -8.4, 9.6, 0, 0.8], ['m4-icicles', -13.6, -5.4, 90]]), { model: 'm4-fall', x: -127.6, y: 50, z: 22, ry: 90, size: 1 },
