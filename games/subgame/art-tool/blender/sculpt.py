@@ -443,7 +443,11 @@ def motion(arm, name, frames, loop=False):
     return act
 
 
-def save(path):
+def save(path, true_time=False):
+    # Keys are set at FPS, but a fresh Blender runs at 24, so clips come out 1.25 times as long as written.
+    # The figures of the listed games were tuned that way: they keep it. New figures pass true_time=True.
+    if true_time:
+        bpy.context.scene.render.fps, bpy.context.scene.render.fps_base = FPS, 1.0
     bpy.ops.export_scene.gltf(filepath=path, export_format='GLB', export_yup=True, export_animations=True, export_animation_mode='ACTIONS', export_vertex_color='ACTIVE', export_all_vertex_colors=False, export_normals=True, export_texcoords=False, export_materials='EXPORT', export_skins=True, export_influence_nb=4, export_force_sampling=True, export_frame_step=2, export_optimize_animation_size=True, export_def_bones=False)
 
 

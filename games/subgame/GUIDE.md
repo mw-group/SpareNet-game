@@ -151,3 +151,5 @@ on an empty meadow before the world is filled.
 - 06 plays the new games as a stranger and leaves its findings in `games/subgame/<id>/outsider.md`. The maker answers in that file
   behind each point (done with commit, or why not), before saying "ready".
 - A game is listed only with its cover in git and copied into the build.
+- New figures made with `sculpt.py`: `save(path, true_time=True)`, else every clip lasts 1.25 times as long as written. Older figures stay as they are, their speeds were tuned by eye.
+- `node games/subgame/art-tool/play/play.mjs dist/<id>` plays any build by itself and writes a report; read its "not known" lines too.
