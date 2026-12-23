@@ -27,18 +27,39 @@ const STATES: Foe['state'][] = ['puddle', 'rise', 'idle', 'chase', 'wind', 'rest
 const clamp = (v: number, a: number, b: number): number => Math.max(a, Math.min(b, v));
 const swing = (a: number, b: number, k: number): number => a + (((b - a + 540) % 360 + 360) % 360 - 180) * k;
 
-/** An area with more of the dead in it: every third one brings another of his kind. */
+/**
+ * What two together have to face, by area. Weighed with check-together.mjs: two players of ordinary skill go down two or
+ * three times in a level of normal darkness and help each other up. `more` is how many of the dead come to each of the
+ * plan, `drips` how many of those are quick ones, `tough` their health, `sting` their blows, `haste` their steps.
+ */
+const NIGHT: Record<string, { more: number; drips: number; tough: number; sting: number; haste: number }> = {
+  town: { more: 1.4, drips: 0.4, tough: 1.5, sting: 2.2, haste: 1.5 },
+  works: { more: 1.15, drips: 0.5, tough: 1.3, sting: 2.3, haste: 1.5 },
+  tower: { more: 1, drips: 0.3, tough: 1.2, sting: 1.5, haste: 1.3 },
+};
+/** The darkest night strikes harder already in the game for one. */
+const DARK = 0.65;
+/** Of the honey each finds a glass of his own, so there is less in it. */
+const HONEY = 0.5;
+
+/** The plan of an area with more of the dead in it. Always the same, so that both machines have the same list. */
 export function crowd(area: Area): Area {
   const used = new Set([...area.foes, ...area.items, ...area.doors, area.start].map((o) => cellOf(o.x * CELL) + ',' + cellOf(o.z * CELL)));
   const free = (x: number, z: number): boolean => { const c = area.cells[z * area.w + x]; return !!c && x >= 0 && x < area.w && !!c.floor && !c.high && !used.has(x + ',' + z); };
-  const more = area.foes.flatMap((f, i) => {
-    if (i % 3 !== 1 || f.kind === 'chandler') return [];
-    const at = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]].map(([x, z]) => [f.x + x, f.z + z]).find(([x, z]) => free(x, z));
-    if (!at) return [];
-    used.add(at.join(','));
-    return [{ ...f, x: at[0], z: at[1] }];
+  const { more, drips } = NIGHT[area.id], round: [number, number][] = [], extra: Area['foes'] = [];
+  for (let x = -2; x <= 2; x++) for (let z = -2; z <= 2; z++) if (x || z) round.push([x, z]);
+  round.sort((a, b) => Math.hypot(...a) - Math.hypot(...b));
+  area.foes.forEach((f, i) => {
+    if (f.kind === 'chandler') return;
+    for (let n = Math.floor((i + 1) * more) - Math.floor(i * more); n > 0; n--) {
+      const at = round.map(([x, z]) => [f.x + x, f.z + z]).find(([x, z]) => free(x, z));
+      if (!at) return;
+      used.add(at.join(','));
+      const k = extra.length + 1, quick = f.kind === 'walker' && Math.floor(k * drips) > Math.floor((k - 1) * drips);
+      extra.push({ ...f, x: at[0], z: at[1], kind: quick ? 'drip' : f.kind });
+    }
   });
-  return { ...area, foes: [...area.foes, ...more] };
+  return { ...area, foes: [...area.foes, ...extra] };
 }
 
 /** What somebody carries who joins in a later area without having played the ones before. */
@@ -52,7 +73,7 @@ export function kit(area: Area): Player | undefined {
 export function begin(area: Area, level: Level, seat: number, from?: Player): State {
   const s = fresh(area, level, from ?? kit(area)), free = (x: number): boolean => { const c = area.cells[area.start.z * area.w + x]; return !!c.floor && !c.high; };
   if (seat) s.player.x = mid(area.start.x + (free(area.start.x + 1) ? 1 : -1));
-  s.foes.forEach((f) => { if (f.kind === 'chandler') { f.hp *= BIG; f.wax *= 1.3; } });
+  s.foes.forEach((f) => { if (f.kind === 'chandler') { f.hp *= BIG; f.wax *= 1.3; } else f.hp *= NIGHT[area.id].tough; });
   return s;
 }
 const BIG = 1.7;
@@ -94,7 +115,7 @@ export class Track<T> {
 type Row = [id: number, x: number, z: number, yaw: number, state: number, t: number, hp: number, wax: number, phase: number, goes: number];
 interface Night { e: number; f: Row[]; d: number[]; b: number[]; o: number[][] }
 /** What a machine shares: its player, the last act of the other one it has done, its own acts not yet known to be done, and the lead also the dead. */
-interface Report { p: number[]; n: number; a: Act[]; w?: Night }
+interface Report { /** The round it belongs to: a late one from the area before must not lay the dead of the next one to rest. */ r: number; p: number[]; n: number; a: Act[]; w?: Night }
 
 export class Together implements Pact {
   lead: boolean;
@@ -134,7 +155,7 @@ export class Together implements Pact {
     this.world = world; this.line = line; this.start = start;
     this.seat = line?.me.seat ?? 0;
     this.lead = line?.me.host ?? true;
-    world.pact = this; world.big = BIG;
+    world.pact = this; world.big = BIG; world.honey = HONEY;
     world.s.told ??= [];
     this.body = JSON.parse(JSON.stringify(world.s.player)) as Player;
     this.mark = kept?.mark ?? world.copy();
@@ -201,7 +222,7 @@ export class Together implements Pact {
     const { s } = this.world, p = s.player, r = (v: number): number => Math.round(v), arc = this.lamp;
     const flags = (arc ? 1 : 0) + (this.help > 0 ? 2 : 0) + (this.world.leaving ? 4 : 0) + (p.guns.length ? 8 : 0);
     this.sent = this.count;
-    const all: Report = { p: [r(p.x * 100), r(p.z * 100), r(p.yaw * 10), r(p.pitch * 10), Math.ceil(p.hp), ORDER.indexOf(p.gun), s.shots, flags], n: this.got, a: this.mine.map((a) => a.map((v, i) => (i > 1 ? r(v * 100) / 100 : v))) };
+    const all: Report = { r: this.start, p: [r(p.x * 100), r(p.z * 100), r(p.yaw * 10), r(p.pitch * 10), Math.ceil(p.hp), ORDER.indexOf(p.gun), s.shots, flags], n: this.got, a: this.mine.map((a) => a.map((v, i) => (i > 1 ? r(v * 100) / 100 : v))) };
     if (!this.lead) return all;
     // Who still stands where the plan puts him needs no word.
     const rows = s.foes.filter((f) => { const q = this.world.area.foes[f.id]; return f.state !== 'puddle' && f.state !== 'dead' && (f.state !== 'idle' || Math.hypot(f.x - mid(q.x), f.z - mid(q.z)) > 0.02); });
@@ -216,6 +237,7 @@ export class Together implements Pact {
   lamp = false;
 
   private hear(r: Report, at: number): void {
+    if (r.r !== this.start) return;
     const now = this.line!.now();
     this.silent = 0;
     if (!this.poses.push(at, r.p, now)) return;
@@ -298,6 +320,9 @@ export class Together implements Pact {
     this.silent = mate.here ? this.silent + dt : 0;
     if (peer) mate.name = peer.name;
     world.mate = mate.here ? body : null;
+    // Who is left alone cannot be helped up, so for him the dead are as they are in the game for one.
+    const { sting, haste } = NIGHT[world.area.id], pair = !!peer?.here;
+    world.sting = pair ? sting * (world.s.level === 2 ? DARK : 1) : 1; world.haste = pair ? haste : 1;
     const at = this.poses.step(now, dt, () => undefined);
     if (at) {
       const { a, b, k } = at, x = (a[0] + (b[0] - a[0]) * k) / 100, z = (a[1] + (b[1] - a[1]) * k) / 100, far = Math.hypot(x - mate.x, z - mate.z);

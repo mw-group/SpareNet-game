@@ -1,20 +1,31 @@
 // A machine with human limits that plays with the rules, for check-areas.mjs and check-together.mjs: slow to turn, aims a
-// little off, does not dodge cleverly.
+// little off, does not dodge cleverly. SKILL is somebody who knows such games and always knows who is behind him;
+// ORDINARY sees only what is in front of him, needs a moment to notice it, and aims worse.
 import { mid, cellOf, still, FOES, GUNS, alive, EYE } from './rules.ts';
 
 const wide = (a) => ((a + 540) % 360 + 360) % 360 - 180;
 const DEG = 180 / Math.PI, MAIN = /^(key|valve|seal|great|gun)/;
 export const SKILL = { off: 5, turn: 230, pull: 0.06 };
+export const ORDINARY = { off: 8, turn: 170, pull: 0.045, view: 50, wait: 0.4, back: 2.2 };
 
 /** Gives the wish for every step; ends when it is stuck, with the reason. `friend` says where somebody lies who needs help. */
 export function* player(world, random, skill, friend = () => null) {
   const { area: a, s } = world, p = s.player, dt = 1 / 60, open = (d) => !world.shut(a.doors[d]);
-  let calm = 0, last = null, stuck = 0, lx = 0, lz = 0, side = 1, err = 0, goal = null, plan = 0, back = null;
+  let calm = 0, last = null, stuck = 0, lx = 0, lz = 0, side = 1, err = 0, goal = null, plan = 0, back = null, lost = 0;
+  const noticed = new Map();
   while (!s.over && s.time < 1500) {
     if (p.hp <= 0) { stuck = 0; yield still(); continue; }
     const lies = friend();
     const wish = still(), px = cellOf(p.x), pz = cellOf(p.z);
-    const near = (list) => list.map((f) => ({ f, d: Math.hypot(f.x - p.x, f.z - p.z) })).filter((o) => o.d < 26 && world.sees(p.x, p.z, o.f.x, o.f.z)).sort((u, v) => u.d - v.d);
+    // Who comes from the side or from behind is heard late, and only when he is close.
+    const aware = (o) => {
+      if (!skill.view) return true;
+      const ahead = Math.abs(wide(Math.atan2(o.f.x - p.x, o.f.z - p.z) * DEG - p.yaw)) < skill.view;
+      const t = (noticed.get(o.f) ?? 0) + (ahead ? dt : o.d < 2.5 ? dt * 0.4 : -dt * 0.3);
+      noticed.set(o.f, Math.max(0, Math.min(1.5, t)));
+      return t > skill.wait;
+    };
+    const near = (list) => list.map((f) => ({ f, d: Math.hypot(f.x - p.x, f.z - p.z) })).filter((o) => o.d < 26 && world.sees(p.x, p.z, o.f.x, o.f.z) && aware(o)).sort((u, v) => u.d - v.d);
     const foes = near(s.foes.filter((f) => alive(f) && f.state !== 'idle'));
     const dry = !p.guns.some((g) => (g === 'arc' ? p.ammo.arc > 5 : p.clip[g] + p.ammo[g] > 0));
     // Without the pistol it is no use to stand and wait for someone far away.
@@ -31,7 +42,7 @@ export function* player(world, random, skill, friend = () => null) {
       if (want !== p.gun && p.reload <= 0) wish.gun = want;
       if (Math.abs(wide(look[0] - p.yaw)) < 5 && !(p.gun === 'coach' && d > 11) && !(p.gun === 'arc' && d > 9)) { wish.fire = wish.pull = p.gun !== 'pistol' || random() < skill.pull; }
       // Back away from what is near.
-      if (!dry && d < (f.kind === 'chandler' || f.kind === 'wick' ? 6 : 3.4)) { wish.z = -1; wish.x = side * 0.6; } else if (f.kind === 'chandler') wish.x = side;
+      if (!dry && d < (f.kind === 'chandler' || f.kind === 'wick' ? 6 : skill.back ?? 3.4)) { wish.z = -1; wish.x = side * 0.6; } else if (f.kind === 'chandler') wish.x = side;
       if (random() < dt * 0.4) side = -side;
       calm = 0; plan = 0;
     } else {
@@ -52,7 +63,11 @@ export function* player(world, random, skill, friend = () => null) {
           const d = at(i) + (main ? 14 : i.what === 'heal' && p.hp < 40 ? -20 : 0);
           if (d < best) { best = d; goal = i; }
         });
-        if (!goal) { const z = a.zones.find((q) => q.exit); goal = z ? { x: z.x + 1, z: z.z, what: '' } : { x: 20, z: 30, what: '' }; if (at(goal) >= 9999) return `nothing left to do, goal ${s.goal}`; }
+        if (!goal) { const z = a.zones.find((q) => q.exit); goal = z ? { x: z.x + 1, z: z.z, what: '' } : { x: 20, z: 30, what: '' }; if (at(goal) >= 9999) {
+          // A door of wax takes a moment to melt.
+          if (++lost > 12) return `nothing left to do, goal ${s.goal}`;
+          goal = { x: px, z: pz, what: '' };
+        } else lost = 0; }
         back = world.steps(goal.x, goal.z, undefined, open);
       }
       // One cell down the slope of distances from the goal.

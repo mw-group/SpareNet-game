@@ -1,4 +1,5 @@
 // Two machines play the areas together over a line that is made up: node check-together.mjs [runs] [lag] [jitter] [loss] [areas]
+// With LEVELS=1 only that darkness is played, without the special cases.
 // Proves that both agree about doors, candles, keys, who lies and how it ends, also when a page is opened again, when
 // the lead goes and when one stays alone; and measures how it feels: how long until the lead confirms a hit, and how
 // far the dead ever jump on the follower's screen.
@@ -7,7 +8,7 @@ registerHooks({ resolve: (name, from, next) => next(/^\.\.?\/(.*\/)?\w+$/.test(n
 const { AREAS } = await import('./maps.ts');
 const { World, FOES } = await import('./rules.ts');
 const { Together, crowd, begin } = await import('./together.ts');
-const { player, SKILL } = await import('./check-bot.mjs');
+const { player, ORDINARY } = await import('./check-bot.mjs');
 
 const [runs, lag, jitter, loss] = [2, 3, 4, 5].map((i, n) => +(process.argv[i] ?? [4, 80, 40, 0.1][n])), only = process.argv[6]?.split(',');
 const seeded = (n) => () => { n = (n * 1664525 + 1013904223) % 4294967296; return n / 4294967296; };
@@ -60,7 +61,7 @@ function machine(relay, area, level, seat, random, from, kept) {
   const m = { line, world, two, seat, bot: null, hits: new Map(), sure: [], jumps: [], still: [], downs: 0, ups: 0, over: '' };
   const plain = two.act.bind(two);
   two.act = (a) => { plain(a); if (a[0] === 1 && !two.lead) m.hits.set(two.count, relay.t); };
-  m.think = () => { m.bot = player(world, random, SKILL, () => (two.mate.here && two.body.hp <= 0 ? two.body : null)); };
+  m.think = () => { m.bot = player(world, random, ORDINARY, () => (two.mate.here && two.body.hp <= 0 ? two.body : null)); };
   m.think();
   m.frame = () => {
     line.pump();
@@ -117,7 +118,7 @@ function match(area, level, seed, what, from = []) {
 console.log(`line: ${lag} to ${lag + jitter} ms each way to the relay and from it, ${loss * 100} % of the reports lost`);
 for (const area of AREAS) {
   if (only && !only.includes(area.id)) continue;
-  for (const level of [0, 1, 2]) {
+  for (const level of process.env.LEVELS?.split(',').map(Number) ?? [0, 1, 2]) {
     const sure = [], jumps = [], sum = { ok: 0, time: 0, again: 0, downs: 0, ups: 0, kills: [0, 0], ammo: [] };
     let size = 0, rate = 0;
     for (let n = 0; n < runs; n++) {
@@ -129,9 +130,9 @@ for (const area of AREAS) {
     const top = Math.max(...Object.values(FOES).map((f) => f.speed)) * 1.5 / 60;
     let most = 0, over = 0;
     for (const j of jumps) { most = Math.max(most, j); if (j > 0.12) over++; }
-    console.log(`${area.id} level ${level}: ${sum.ok}/${runs} done, ${(sum.time / runs / 60).toFixed(1)} min, fell ${sum.downs}, helped ${sum.ups}, both down ${sum.again}, killed ${sum.kills.join('+')}, pistol rounds left ${middle(sum.ammo)}; hit confirmed after ${middle(sure).toFixed(0)} ms (9 in 10: ${middle(sure, 0.9).toFixed(0)}, longest ${middle(sure, 1).toFixed(0)}); dead move at most ${(most * 100).toFixed(1)} cm in one picture (own pace ${(top * 100).toFixed(0)}), over 12 cm ${over} of ${jumps.length}; largest report ${size} bytes, ${(rate / 1000).toFixed(1)} kB/s`);
+    console.log(`${area.id} level ${level}: ${sum.ok}/${runs} done, ${(sum.time / runs / 60).toFixed(1)} min, fell ${(sum.downs / runs).toFixed(1)} times, helped up ${(sum.ups / runs).toFixed(1)}, both down ${(sum.again / runs).toFixed(1)}, killed ${sum.kills.join('+')}, pistol rounds left ${middle(sum.ammo)}; hit confirmed after ${middle(sure).toFixed(0)} ms (9 in 10: ${middle(sure, 0.9).toFixed(0)}, longest ${middle(sure, 1).toFixed(0)}); dead move at most ${(most * 100).toFixed(1)} cm in one picture (own pace ${(top * 100).toFixed(0)}), over 12 cm ${over} of ${jumps.length}; largest report ${size} bytes, ${(rate / 1000).toFixed(1)} kB/s`);
   }
-  for (const what of ['fall-0', 'fall-1', 'fall-2', 'reload-0', 'reload-1', 'gone-0', 'gone-1', 'away-0']) { const r = match(area, 0, 77, what); console.log(`   ${what}: ${r.done || 'NOT DONE'} after ${(r.time / 60).toFixed(1)} min, both down ${r.there[0].two.falls}, helped ${r.m[0].ups + r.m[1].ups}`); }
+  if (!process.env.LEVELS) for (const what of ['fall-0', 'fall-1', 'fall-2', 'reload-0', 'reload-1', 'gone-0', 'gone-1', 'away-0']) { const r = match(area, 0, 77, what); console.log(`   ${what}: ${r.done || 'NOT DONE'} after ${(r.time / 60).toFixed(1)} min, both down ${r.there[0].two.falls}, helped ${r.m[0].ups + r.m[1].ups}`); }
 }
 console.log(bad ? `${bad} problems` : 'all good');
 process.exit(bad ? 1 : 0);

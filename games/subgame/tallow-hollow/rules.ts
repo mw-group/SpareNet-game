@@ -144,6 +144,10 @@ export class World {
   pact: Pact | null = null;
   /** The Chandler has this many times the strength. */
   big = 1;
+  /**
+   * With two: how much harder every blow is, because somebody can help, how much faster the dead walk,
+   * and how much good the honey does, of which there is a glass for each. */
+  sting = 1; haste = 1; honey = 1;
   /** This player stands where the area ends. */
   leaving = false;
   /** What was asked for a moment ago, and when. */
@@ -431,6 +435,7 @@ export class World {
       let amount = it.amount ?? 1;
       if (it.what === 'heal') {
         if (p.hp >= 100) return;
+        amount = Math.round(amount * this.honey);
         p.hp = Math.min(100, p.hp + amount);
       } else if (it.what.startsWith('ammo-')) {
         const g = it.what.slice(5) as Gun;
@@ -668,7 +673,7 @@ export class World {
   wound(amount: number, x: number, z: number): void {
     const { player: p } = this.s;
     if (this.s.over || !this.isUp(p)) return;
-    amount *= LEVELS[this.s.level].harm;
+    amount *= LEVELS[this.s.level].harm * this.sting;
     p.hp -= amount;
     this.events.push({ t: 'hurt', amount: amount, x: x, z: z });
     if (p.hp > 0) return;
@@ -720,7 +725,7 @@ export class World {
     }
     if (f.state === 'rest') { if (f.t <= 0) f.state = 'chase'; else if (f.kind === 'drip' && d < 4) this.slide(f, (-dx / d) * 2 * dt, (-dz / d) * 2 * dt, k.radius); return; }
     if (d < k.reach + 0.2 && this.sees(f.x, f.z, p.x, p.z)) { f.state = 'wind'; f.t = k.wind; return; }
-    this.walk(f, p, k.speed * (f.kind === 'wick' && d < 7 ? 1.5 : 1), dt);
+    this.walk(f, p, k.speed * this.haste * (f.kind === 'wick' && d < 7 ? 1.5 : 1), dt);
   }
 
   /** A blow that lands. Whether the friend was hit is up to his machine. */
