@@ -520,7 +520,8 @@ def make(name, look):
         picture(os.path.join(look, name + ".png"), arm, shots, (0, 35, 180), 2.3, 0.8, 230, cols=11)
 
 
-args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-look = args[args.index("--look") + 1] if "--look" in args else None
-for n in [a for a in args if a in KINDS] or list(KINDS):
-    make(n, look)
+if __name__ == "__main__":
+    args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    look = args[args.index("--look") + 1] if "--look" in args else None
+    for n in [a for a in args if a in KINDS] or list(KINDS):
+        make(n, look)

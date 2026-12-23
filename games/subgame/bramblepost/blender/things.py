@@ -580,7 +580,8 @@ def kite(f, c):
     f.block((0, 0.05, -0.1), (0.42, 0.03, 0.28), CREAM, 0)
 
 
-run({
+if __name__ == "__main__":
+    run({
     'oak': (oak, 230, 6, dict(soft=True)), 'pine': (pine, 0, 8), 'birch': (birch, 200, 7, dict(soft=True)), 'old': (old, 1100, 16, dict(soft=True)),
     'bush': (bush, 90, 2.4, dict(soft=True)), 'fern': (fern, 0, 2), 'reed': (reed, 0, 2.6), 'wheat': (wheat, 0, 2), 'cabbage': (cabbage, 90, 1.2), 'tuft': (tuft, 0, 1), 'mead': (mead, 0, 1.6), 'briar': (briar, 0, 20), 'dummy': (dummy, 170, 2.4, dict(soft=True)),
     'flower-a': (flower('#fff6e0', '#f2c14a'), 0, 1), 'flower-b': (flower('#f0b93a', '#c9603c'), 0, 1), 'flower-c': (flower('#8fa8ec', '#fff3d6'), 0, 1), 'snag': (snag, 0, 3.6),

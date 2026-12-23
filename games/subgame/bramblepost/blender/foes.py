@@ -177,14 +177,15 @@ def stump():
 
 
 KINDS = dict(thornling=thornling, stump=stump)
-args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-look = args[args.index("--look") + 1] if "--look" in args else None
-for name in [a for a in args if a in KINDS] or list(KINDS):
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-    S.MATERIALS.clear()
-    arm, shots, size, mid = KINDS[name]()
-    path = os.path.join(here, "..", "assets", name + ".glb")
-    save(path)
-    print("MADE", name, os.path.getsize(path) // 1024, "KB", {o.name: len(o.data.polygons) for o in bpy.data.objects if o.type == "MESH"})
-    if look:
-        picture(os.path.join(look, name + ".png"), arm, shots, (0, 35, 180), size, mid, 300, cols=6)
+if __name__ == "__main__":
+    args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    look = args[args.index("--look") + 1] if "--look" in args else None
+    for name in [a for a in args if a in KINDS] or list(KINDS):
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        S.MATERIALS.clear()
+        arm, shots, size, mid = KINDS[name]()
+        path = os.path.join(here, "..", "assets", name + ".glb")
+        save(path)
+        print("MADE", name, os.path.getsize(path) // 1024, "KB", {o.name: len(o.data.polygons) for o in bpy.data.objects if o.type == "MESH"})
+        if look:
+            picture(os.path.join(look, name + ".png"), arm, shots, (0, 35, 180), size, mid, 300, cols=6)
