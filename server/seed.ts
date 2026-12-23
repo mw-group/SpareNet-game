@@ -38,6 +38,8 @@ const LAUNCH = [
   { id: 'blotter-rally', title: 'Blotter Rally', blurb: 'Tiny karts race across a writing desk as big as a town. Six tracks, eight drivers. Alone, two on one screen, or two to four online.', category: 'sports', orientation: 'landscape', a: '#2f7f7a', b: '#e8584a', minutes: 5, players: 4, online: true },
   { id: 'ricewarden', title: 'Ricewarden', blurb: 'Open the gates and let the water run downhill: wash the insects off your rice terraces before the harvest. Fifteen hills. Alone, two on one screen, or two online.', category: 'strategy', orientation: 'landscape', a: '#4f7a3a', b: '#c8452e', minutes: 6, players: 2, online: true },
   { id: 'more-or-less', title: 'More or Less a Cat', blurb: 'One draws, the others type what they see: online with a room code, with one device passed around, or alone against drawings the computer makes.', category: 'casual', orientation: 'portrait', a: '#8fcbb8', b: '#e0564a', minutes: 8, players: 8, online: true },
+  { id: 'swell-supper', title: 'Swell Supper', blurb: 'Cook together on a rocking ferry, where everything you put down may slide away. Fifteen galleys. With a helper, two to four on one device, or online.', category: 'casual', orientation: 'landscape', a: '#d9774a', b: '#1f6f73', minutes: 4, players: 4, online: true },
+  { id: 'answer-isle', title: 'Answer Isle', blurb: 'Mend a small island ten minutes a day, until somebody answers the evening ferry again. Garden, fish, and get to know eight neighbours.', category: 'casual', orientation: 'portrait', a: '#4fb0c0', b: '#e2573f', minutes: 10 },
 ];
 
 export async function seed(db: Db, opts: { demo?: boolean } = {}): Promise<void> {
