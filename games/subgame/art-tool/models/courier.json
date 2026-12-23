@@ -1,0 +1,11 @@
+{
+  "what": "The courier: the hero of an open world adventure about delivering lost letters through a land overgrown with brambles. A plucky young person, about fourteen, friendly and determined, in stylised proportions (about four heads tall, large expressive head, hands and boots a little large so that poses read from afar). Blue beret, brown wavy hair, red travelling cape with a wax seal emblem on the back, mustard yellow tunic, dark trousers, sturdy leather boots, one strong leather gauntlet with a cuff on the hand that carries the seal blade, a small letter satchel. The face is appealing and alive: well shaped eyes, brows, small nose, a hint of a smile. Hair in a few large sculpted locks, not balls. The cape is one cloth with real folds, thick only at the hem.",
+  "size": "The player looks at this figure for hours, mostly from behind at 4 to 6 metres, and from the front in talks at 2 metres. The back matters as much as the face.",
+  "thin": "8 mm",
+  "gap": "4 mm",
+  "triangles": 6000,
+  "far": "the same figure with about 900 triangles, same texture, same skeleton.",
+  "keep": "- refs/hero.glb holds the present figure with its skeleton and all 27 motions. Import it, KEEP the armature, the names and rest pose of the bones and all motions exactly as they are, remove its old body mesh, and bind your new body to that skeleton (at most 4 weights per corner, smooth weights at shoulders, elbows, hips and knees; nothing tears or collapses in any motion). Same total height as the old figure, joints where the bones are. Name the new body mesh 'body'. The old mesh named 'opener' (what the hand holds) stays unchanged with its material. Export all motions as actions, sampled, so that none is lost or changes its length: at the end compare names and lengths with the reference by reading both files.",
+  "sheet": ", and below it six motions: idle, run (two moments), cut2, glide, climb",
+  "refs": ["bramblepost/assets/hero.glb"]
+}

@@ -1,0 +1,10 @@
+{
+  "what": "A village house in a cosy green valley, in an open world adventure about delivering lost letters. One and a half storeys, warm plastered walls with a slight storybook lean, a fieldstone base, dark timber at the corners and gable, a thick, softly sagging plum purple shingle roof with a ridge that curves a little, a stone chimney, a round-topped blue front door with a letter slot and a stone step, shuttered windows with flower boxes, some ivy climbing one corner. It looks lived in and loved, with a clear, charming silhouette from every side.",
+  "size": "The player walks around it, seen from 2 metres (door, windows) up to 100 metres (a landmark on the horizon). It must stay calm when the camera moves: nothing thin or busy that breaks into dancing pixels from afar.",
+  "thin": "6 cm",
+  "gap": "2 cm",
+  "triangles": 2500,
+  "far": "the same house as one simple closed shell with about 150 triangles, its own 256 x 256 texture baked from the near one, same outline and average colours, so that the change at 60 metres is not noticed.",
+  "keep": "- It replaces refs/house-a.glb and must fit its place: the same ground plan (walls 7.0 m by 5.4 m, roof about 7.8 m by 6.4 m), eaves and ridge at the same height within 20 cm, the door on the same side and place, walls going 1 m into the ground (the land is uneven), open underneath. The body mesh is named 'hard'. The window panes are a separate mesh 'hard-light' with a material named 'lit_shine', in the same places as in the reference, because the game lights them in the evening.",
+  "refs": ["bramblepost/assets/house-a.glb", "bramblepost/assets/far-house-a.glb"]
+}
