@@ -1,6 +1,6 @@
 // What every event on the course looks like in particles: chips of light, water, honey, confetti.
 // The course is bright, so most of it is plain colour and only gold glows. Short bursts, nothing flickers.
-import type { ParticleDef } from '../../../../engine/api/fx';
+import type { ParticleDef } from '../../../engine/api/fx';
 
 export const shot: ParticleDef[] = [
   { look: 'ring', count: 1, life: 0.3, size: [24, 96], grow: 'out', sizeVary: 0, color: '#ffffff', alpha: [0.8, 0] },
