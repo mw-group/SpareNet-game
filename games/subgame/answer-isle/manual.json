@@ -13,8 +13,8 @@
       { "input": "Keep the finger down", "does": "The hero follows it" },
       { "input": "Arrow keys, W A S D or left stick", "does": "Walk" },
       { "input": "Space, Enter, A button or the red button", "does": "Use what is near; reel in while fishing" },
-      { "input": "B, J, M", "does": "Bag, notes, look round" },
-      { "input": "Esc or P", "does": "Pause" }
+      { "input": "B, J, M (gamepad: X, Y, RB)", "does": "Bag, notes, map" },
+      { "input": "Esc, P or Start", "does": "Pause" }
     ],
     "tips": [
       "Hold to reel in a fish, and let go for a moment whenever it pulls.",
@@ -35,8 +35,8 @@
       { "input": "指をはなさずにいる", "does": "指のほうへ歩きつづける" },
       { "input": "矢印キー、W A S D、左スティック", "does": "歩く" },
       { "input": "スペース、Enter、Aボタン、赤いボタン", "does": "近くのものを使う。釣りでは糸を巻く" },
-      { "input": "B、J、M", "does": "かばん、やること、地図" },
-      { "input": "Esc または P", "does": "一時停止" }
+      { "input": "B、J、M（ゲームパッドは X、Y、RB）", "does": "かばん、やること、地図" },
+      { "input": "Esc、P、Start ボタン", "does": "一時停止" }
     ],
     "tips": [
       "魚は長おしで巻き、引かれたら少しはなします。",
@@ -57,8 +57,8 @@
       { "input": "按住不放", "does": "跟着手指一直走" },
       { "input": "方向键、W A S D 或左摇杆", "does": "走路" },
       { "input": "空格、回车、手柄 A 键或红色按钮", "does": "用旁边的东西；钓鱼时收线" },
-      { "input": "B、J、M", "does": "背包、记事本、地图" },
-      { "input": "Esc 或 P", "does": "暂停" }
+      { "input": "B、J、M（手柄：X、Y、RB）", "does": "背包、记事本、地图" },
+      { "input": "Esc、P 或手柄 Start", "does": "暂停" }
     ],
     "tips": [
       "钓鱼时按住收线，它一拉就松开一会儿。",

@@ -76,6 +76,8 @@ export class Walker {
 }
 
 /** How the picture is taken: where the eye stands from the place it looks at, and how wide. */
+/** Houses that are high enough to hide the hero, and how high they are. */
+const HIGH = { hut: 3.4, oto: 3.1, shed: 2.3, guest: 3.7, stall: 2.6 } as const;
 const SHOTS = { walk: [0, 11.6, -14.2, 41], far: [0, 74, -54, 48], talk: [0, 4.6, -8.2, 38], fish: [0, 8.2, -11.5, 42], bell: [0, 5.4, -13.5, 42], title: [-15, 15, -40, 40], land: [-8.5, 8.5, -14, 46] } as const;
 export type Shot = keyof typeof SHOTS;
 
@@ -108,6 +110,8 @@ export class View {
   private ferry: Thing;
   ferryOut = 0; // metres the ferry has gone away
   private grow: { thing: Thing; age: number }[] = [];
+  /** How far each house has made itself small, from 0 to 1. */
+  private low: Record<string, number> = {};
   private weather: Emitter | null = null;
   private twinkle = 0;
   private time = 0;
@@ -186,7 +190,7 @@ export class View {
     st.model('line', [{ kind: 'box', size: [0.018, 0.018, 1], at: [0, 0, 0.5], color: '#ffffff', bright: true }]);
     this.line = st.add('line', { visible: false });
     // Houses.
-    for (const id of ['hut', 'oto', 'shed', 'board', 'shrine'] as const) { const p = PLACES[id === 'shrine' ? 'islet' : id]; this.keep(st.add(model(id), { x: p.x, z: p.z, y: ground(p.x, p.z), ry: 180 }), true, p, 3); }
+    for (const id of ['hut', 'oto', 'shed', 'board', 'shrine'] as const) { const p = PLACES[id === 'shrine' ? 'islet' : id], t = st.add(model(id), { x: p.x, z: p.z, y: ground(p.x, p.z), ry: 180 }); this.things.set(id, t); this.keep(t, true, p, 3); }
     st.add(model('rowboat'), { x: PLACES.boat.x, y: ground(PLACES.boat.x, PLACES.boat.z) + 0.02, z: PLACES.boat.z, ry: 70 });
     for (const n of ['pier0', 'pier1', 'bridge', 'well0', 'well1', 'stall', 'guest', 'glass', 'pump', 'vane', 'bath', 'mud0', 'mud1', 'stump', 'frame', 'bell', 'site', 'fruit', 'oranges', 'ferry', 'bibiboat', 'bed0', 'bed1', 'sprout', 'young', 'can', 'rod']) model(n);
     st.model('lamps', LAMPS.map((p) => ({ kind: 'glb', name: 'lamp', at: [p.x, ground(p.x, p.z), p.z] })));
@@ -349,6 +353,15 @@ export class View {
     const boat = this.things.get('bibiboat'); if (boat) boat.y = Math.max(sea - 0.18, ground(boat.x, boat.z) + 0.02);
     for (const q of this.zones) q.thing.visible = this.seen(q.x0, q.z0, q.x1, q.z1);
     for (const [t, k] of this.kept) t.visible = k.on && this.seen(k.x - k.r, k.z - k.r, k.x + k.r, k.z + k.r);
+    // A house between the eye and the hero goes down into the ground for as long as it would hide the hero.
+    for (const [id, high] of Object.entries(HIGH)) {
+      const t = this.things.get(id); if (!t) continue;
+      const p = PLACES[id as PlaceId], dz = hero.z - p.z, was = this.low[id] ?? 0;
+      const goal = this.shot === 'walk' && Math.abs(hero.x - p.x) < p.w + 0.9 && dz > p.d - 0.2 && dz < high * 1.1 + 0.5 ? 1 : 0;
+      if (was === goal) continue;
+      const now = goal > was ? Math.min(1, was + dt * 2.6) : Math.max(0, was - dt * 2.6);
+      this.low[id] = now; t.y = ground(p.x, p.z) - (high - 0.7) * now * now * (3 - 2 * now);
+    }
     // New things rise out of the ground, softly and once.
     this.grow = this.grow.filter((g) => { g.age += dt; const t = Math.min(1, g.age / 0.5), k = 1 - (1 - t) ** 3, full = this.crops.some((c, i) => i >= 12 && c.plant === g.thing) ? 0.72 : 1; g.thing.scale(k * full); return t < 1; });
     // A twinkle now and then on what lies on the beach.
@@ -359,7 +372,10 @@ export class View {
       if (hero.moving && hero.y < sea - 0.02) { const q = this.stage.toScreen(hero.x, sea, hero.z); if (q) this.fire.burst(RIPPLE, q.x, q.y, { layer: 9 }); }
     }
     // The eye glides after the hero.
-    const [sx, oy, sz, fov] = SHOTS[this.shot], talk = this.shot === 'talk', ox = talk ? this.side.x : sx, oz = talk ? this.side.z : sz, to = this.shot !== 'walk' && this.target ? this.target : { x: hero.x, y: hero.y + 0.8, z: hero.z + 1.7 }, k = 1 - Math.exp(-dt * (this.shot === 'walk' ? 5 : 3.2));
+    const [sx, sy, sz, fov] = SHOTS[this.shot], talk = this.shot === 'talk';
+    // On the beach behind the ferry the eye rises, or the ship would stand in front of the hero.
+    const hid = this.shot === 'walk' && this.ferry.visible ? Math.max(0, Math.min(1, (-15.5 - hero.z) / 3)) * Math.max(0, Math.min(1, (5 - Math.abs(hero.x - this.ferry.x)) / 1.6)) : 0;
+    const ox = talk ? this.side.x : sx, oy = sy + hid * 5.4, oz = talk ? this.side.z : sz + hid * 7, to = this.shot !== 'walk' && this.target ? this.target : { x: hero.x, y: hero.y + 0.8, z: hero.z + 1.7 }, k = 1 - Math.exp(-dt * (this.shot === 'walk' ? 5 : 3.2));
     cam.x += (to.x - cam.x) * k; cam.y += (to.y - cam.y) * k; cam.z += (to.z - cam.z) * k;
     cam.ex += (ox - cam.ex) * k; cam.ey += (oy - cam.ey) * k; cam.ez += (oz - cam.ez) * k; cam.fov += (fov - cam.fov) * k;
     this.stage.view.fov = cam.fov;

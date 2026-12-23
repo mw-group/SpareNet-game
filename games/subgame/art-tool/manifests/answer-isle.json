@@ -164,6 +164,16 @@
     "baseline": 4
    },
    "density": 3
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "prompt": "A tiny round island in a calm turquoise sea on a bright early morning, seen from a little above, like a lovingly made toy landscape: on the left in front a girl with a wide straw hat with a brown ribbon, short brown hair, yellow shirt and blue trousers holds a fishing rod on a newly mended wooden pier; a small white and blue ferry with a red funnel is arriving; behind them a sandy beach, a little garden with radishes and tomatoes, a white wooden hut with a red roof, a green house with a blue roof, a striped market stall, lamps with paper lanterns, round teal pines and pink blossoming trees, and on the hill at the top a bronze bell in a wooden frame; a grey and white cat sits on a crate and a seagull stands on a post. Warm light, clear shapes, soft shadows, rich detail, friendly mood. Everything inside the frame, no text, no letters, no border."
   }
  ]
 }

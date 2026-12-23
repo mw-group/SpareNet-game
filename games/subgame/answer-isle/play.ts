@@ -414,7 +414,7 @@ export class Play {
     this.toasts = this.toasts.filter((t) => {
       t.age += dt;
       if (t.age > 2.4) { for (const a of t.a) a.kill(); return false; }
-      for (const a of t.a) { a.y = 40 + 190 * (1 - Math.exp(-t.age * 1.1)); a.alpha = Math.min(1, t.age * 8, (2.4 - t.age) * 3); }
+      for (const a of t.a) { a.y = this.menu ? H / 2 - 40 : 40 + 190 * (1 - Math.exp(-t.age * 1.1)); a.alpha = Math.min(1, t.age * 8, (2.4 - t.age) * 3); }
       return true;
     });
   }

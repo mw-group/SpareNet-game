@@ -134,7 +134,7 @@ def posy(k):
                 f.lathe(top, [(0, -0.05), (0.05, 0), (0, 0.05)], '#d8443c', 5)
             return
         tones = [['#ff8fb0', '#ffd34d'], ['#6f8df0', '#ffffff']][k]
-        for i in range(9):
+        for i in range(6):
             x, z, h = r.uniform(-0.5, 0.5), r.uniform(-0.36, 0.36), r.uniform(0.13, 0.26)
             f.pipe([(x, -0.02, z), (x, h, z)], 0.012, '#4f9a3f', 3)
             f.lathe((x, h, z), [(0.02, -0.02), (0.075, 0.035), (0, 0.02)], tones[i % 3 == 0], 6)

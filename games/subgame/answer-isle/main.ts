@@ -21,8 +21,9 @@ export default defineGame({
   assets: { images: IMAGES, sheets: ICONS, models: MODELS, fonts: FONTS, sounds: SOUNDS, music: MUSIC, later: LATER },
   actions: {
     move: { kind: 'stick', label: 'move', keys: 'both' },
-    act: { kind: 'button', label: 'OK', keys: ['Space', 'Enter'] }, back: { kind: 'button', label: 'back', keys: ['Backspace'] },
-    bag: { kind: 'button', label: 'bag', keys: ['KeyB', 'KeyI'] }, book: { kind: 'button', label: 'book', keys: ['KeyQ', 'KeyJ'] }, far: { kind: 'button', label: 'far', keys: ['KeyM'] },
+    act: { kind: 'button', label: 'OK', keys: ['Space', 'Enter'] },
+    // In this order on a gamepad: A does, X is the bag, B goes back, Y the notebook, RB the map.
+    bag: { kind: 'button', label: 'bag', keys: ['KeyB', 'KeyI'] }, back: { kind: 'button', label: 'back', keys: ['Backspace'] }, book: { kind: 'button', label: 'book', keys: ['KeyQ', 'KeyJ'] }, far: { kind: 'button', label: 'far', keys: ['KeyM'] },
     pause: { kind: 'button', label: 'II', keys: ['Escape', 'KeyP'] },
   },
   start: 'title',
