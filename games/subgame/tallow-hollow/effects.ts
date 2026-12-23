@@ -27,7 +27,30 @@ export const rest: ParticleDef[] = [
   { look: 'smoke', count: [4, 5], life: [1.2, 2], speed: [14, 46], angle: 90, spread: 50, drag: 0.6, gravity: -30, area: 14, size: [26, 90], color: ['#d8cbb0', '#8f8798'], alpha: [0, 0.4, 0.2, 0], spin: [6, 24] },
   { look: 'soft', count: [5, 7], life: [0.8, 1.5], speed: [16, 60], angle: 90, spread: 90, drag: 0.8, gravity: -46, area: 24, size: [12, 2], color: ['#ffe9b0', '#ffb04a'], glow: true },
 ];
-export const wall: ParticleDef[] = [{ look: 'smoke', count: 3, life: [0.35, 0.6], speed: [16, 60], drag: 2, area: 4, size: [14, 44], color: '#b9b1b6', alpha: [0.6, 0], spin: [10, 40] }, { look: 'spark', count: 3, life: [0.12, 0.25], speed: [110, 240], drag: 3, size: [22, 6], color: ['#ffffff', '#ffd98a'], face: 'flight', glow: true }];
+const dust: ParticleDef = { look: 'smoke', count: 3, life: [0.35, 0.6], speed: [16, 60], drag: 2, area: 4, size: [14, 44], color: '#b9b1b6', alpha: [0.6, 0], spin: [10, 40] };
+/** A shot into a wall or the ground: dust and grit. */
+export const wall: ParticleDef[] = [dust, { look: 'shard', count: [4, 6], life: [0.3, 0.6], speed: [70, 200], angle: 90, spread: 200, drag: 1.2, gravity: 620, size: [9, 4], color: ['#d8cfcf', '#9b9199', '#6f6872'], pickColor: true, alpha: [1, 1, 0], spin: [60, 240] }];
+/** Into wood: long splinters. */
+export const wood: ParticleDef[] = [
+  { ...dust, count: 2, color: '#b08a62', alpha: [0.5, 0] },
+  { look: 'shard', count: [7, 10], life: [0.4, 0.8], speed: [80, 260], angle: 90, spread: 220, drag: 1.2, gravity: 600, size: [17, 8], color: ['#e2b27a', '#b07a45', '#7c4e2c'], pickColor: true, alpha: [1, 1, 0], spin: [60, 260] },
+];
+/** Into iron: sparks that spring off. */
+export const iron: ParticleDef[] = [
+  { look: 'soft', count: 1, life: 0.16, size: [18, 48], color: '#ffe2a0', alpha: [0.8, 0], glow: true },
+  { look: 'spark', count: [7, 10], life: [0.2, 0.45], speed: [140, 340], drag: 2.4, gravity: 420, size: [24, 6], color: ['#ffffff', '#ffd98a', '#ff9a3a'], face: 'flight', glow: true },
+];
+export const glass: ParticleDef[] = [{ look: 'shard', count: [12, 16], life: [0.5, 1], speed: [60, 240], angle: 90, spread: 240, drag: 0.8, gravity: 640, area: 12, size: [18, 8], color: ['#f2fbff', '#a9d4ee', '#ffdf9a'], pickColor: true, alpha: [0.95, 0.9, 0], spin: [60, 260] }];
+/** A crate falls apart. */
+export const planks: ParticleDef[] = [
+  { ...dust, count: 6, life: [0.7, 1.3], speed: [30, 110], area: 40, size: [50, 150], color: '#a88b6c', alpha: [0, 0.45, 0.2, 0] },
+  { look: 'shard', count: [18, 24], life: [0.5, 1], speed: [110, 380], angle: 90, spread: 260, drag: 1, gravity: 640, area: 40, size: [26, 12], color: ['#e2b27a', '#b07a45', '#7c4e2c'], pickColor: true, alpha: [1, 1, 0], spin: [60, 260] },
+];
+/** Smoke from the barrel after a shot, thin enough to aim through. */
+export const barrel: ParticleDef[] = [{ look: 'smoke', count: 3, life: [0.8, 1.4], speed: [16, 40], angle: 90, spread: 40, drag: 0.8, gravity: -50, area: 4, size: [16, 74], color: ['#e8dcc8', '#9a97a8'], alpha: [0, 0.5, 0.24, 0], spin: [6, 24] }];
+export const barrels: ParticleDef[] = [{ ...barrel[0], count: 5, life: [0.9, 1.6], speed: [20, 70], spread: 80, area: 10, size: [26, 130] }];
+/** Fire from the barrel: a few bright streaks forward and up. */
+export const fire: ParticleDef[] = [{ look: 'spark', count: [4, 6], life: [0.08, 0.16], speed: [260, 520], angle: 110, spread: 90, drag: 5, size: [40, 12], color: ['#ffffff', '#ffd98a', '#ff9a3a'], face: 'flight', glow: true }];
 /** A burning head bursts. */
 export const burst: ParticleDef[] = [
   { look: 'soft', count: 1, life: 0.4, size: [150, 420], grow: 'out', color: ['#fff3c8', '#ffa040'], alpha: [0.9, 0], glow: true },

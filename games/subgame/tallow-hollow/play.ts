@@ -7,7 +7,7 @@ import { L, Panel, prefsOf, Screen } from './kit';
 import { CREAM, INK, PALE, W } from './look';
 import { AREAS, areaOf } from './maps';
 import { settings } from './menu';
-import { alive, FOES, fresh, ORDER, still, World, type Event, type Gun, type Level, type State, type Wish } from './rules';
+import { alive, FOES, fresh, ORDER, still, TOUGH, World, type Event, type Gun, type Level, type State, type Wish } from './rules';
 import { View } from './scene';
 import { NOTES } from './words';
 
@@ -37,6 +37,10 @@ export function playScene(): { enter(ctx: Ctx, data?: unknown): void; update(ctx
     else if (e.t === 'reload') ctx.audio.play('reload-' + e.gun, { volume: 0.7 });
     else if (e.t === 'swap' || e.t === 'loaded') ctx.audio.play('click', { volume: 0.5 });
     else if (e.t === 'hit') at(e.wax ? 'clink' : 'hit', e.x, e.z, 0.8);
+    else if (e.t === 'wall') {
+      if (/^(lantern|bell|lamppost)$/.test(e.what)) ctx.audio.play('clink', { volume: near(e.x, e.z) * 0.5, rate: e.what === 'bell' ? 0.5 : 0.85 });
+      else if (e.prop >= 0 && world.area.props[e.prop].what in TOUGH) at('hit', e.x, e.z, 0.4);
+    } else if (e.t === 'broke') { if (e.what === 'crate') at('crack', e.x, e.z, 0.7); }
     else if (e.t === 'crack') at('crack', foe!.x, foe!.z);
     else if (e.t === 'dead') at('melt', foe!.x, foe!.z, 0.8);
     else if (e.t === 'burst') at('burst', e.x, e.z);

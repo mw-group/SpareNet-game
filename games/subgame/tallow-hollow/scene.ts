@@ -8,12 +8,14 @@ import * as E from './effects';
 import { Figure3D } from './figures';
 import type { Screen } from './kit';
 import { buildModels, MUZZLE } from './models';
-import { buildPlace, MOODS } from './place';
-import { byHand, CELL, EYE, FOES, GUNS, mid, ORDER, type Area, type Event, type Gun, type World } from './rules';
+import { buildPlace, MOODS, type Place } from './place';
+import { byHand, EYE, FOES, GUNS, mid, ORDER, type Area, type Event, type Gun, type World } from './rules';
 
 const RAD = Math.PI / 180;
 /** Where the flame sits on a thing that can be lit. */
 const FLAMES: Record<string, [y: number, size: number]> = { candle: [1.16, 1.5], seal: [1.36, 2.4], great: [2.5, 3.4] };
+/** What flies off when a shot lands on it; everything else is stone. */
+const WOOD = /^(crate|barrel|counter|bench|table|shelf|pew|cart|tree|cabin|bed|door-wood)$/, IRON = /^(boiler|press|stove|lamppost|lantern|bell|vat|door-iron|door-gate)$/, WAXEN = /^(candles|door-wax)$/;
 const HAND = { x: 0.2, y: -0.2, z: 0.44 };
 
 export class View {
@@ -37,6 +39,16 @@ export class View {
   private lastX: number;
   private lastZ: number;
   private melting = 0;
+  private place: Place;
+  /** Lanterns that were hit: how far they swing, dying away. */
+  private swings = new Map<number, { t: number; most: number; dir: number }>();
+  /** Holes and cracks, the oldest makes room. */
+  private marks: Thing[] = [];
+  private mark = 0;
+  /** Cases and boards that fly, lie a while and go. */
+  private bits: { thing: Thing; vx: number; vy: number; vz: number; turn: number; low: number; t: number }[] = [];
+  private bit = 0;
+  private spent = 0;
 
   constructor(ctx: Ctx, s: Screen, area: Area, world: World) {
     this.s = s; this.world = world;
@@ -48,7 +60,9 @@ export class View {
     stage.card('flame', { image: 'flame', height: 0.24, paint: 'clear' });
     stage.card('halo', { image: 'glow', height: 0.7, width: 0.7, origin: 'middle', paint: 'glow', color: '#ffb45a' });
     stage.card('halo-cold', { image: 'glow', height: 0.7, width: 0.7, origin: 'middle', paint: 'glow', color: '#7fdcff' });
-    buildPlace(stage, area);
+    this.place = buildPlace(stage, area);
+    for (let i = 0; i < 28; i++) this.marks.push(stage.add('hole', { visible: false }));
+    for (let i = 0; i < 26; i++) this.bits.push({ thing: stage.add('case-pistol', { visible: false }), vx: 0, vy: 0, vz: 0, turn: 0, low: 0, t: 0 });
 
     this.doors = area.doors.map((d) => {
       // Two doors side by side open away from each other.
@@ -83,13 +97,59 @@ export class View {
     if (at && d < 45) this.s.fx.burst(effect, at.x, at.y, { scale: Math.min(2.2, Math.max(0.16, 4 / d)) });
   }
 
+  /** A loose piece starts to fly. */
+  private toss(model: string, x: number, y: number, z: number, vx: number, vy: number, vz: number, ry: number, turn: number, low: number, stay: number): void {
+    const b = this.bits[this.bit++ % this.bits.length];
+    b.thing.visible = true; b.thing.model(model); b.thing.scale(1);
+    Object.assign(b.thing, { x: x, y: y, z: z, rx: 0, ry: ry, rz: model === 'board' ? 0 : 90 });
+    Object.assign(b, { vx: vx, vy: vy, vz: vz, turn: turn, low: low, t: stay });
+  }
+  /** Where the hand is in the place: so far to the right, up and ahead of the eye. */
+  private fromEye(right: number, up: number, ahead: number): [number, number, number] {
+    const p = this.world.s.player, [dx, dy, dz] = this.world.aim(), c = Math.cos(p.yaw * RAD), s = Math.sin(p.yaw * RAD), l = Math.hypot(dx, dz) || 1;
+    return [p.x + dx * ahead + c * right - (dx / l) * dy * up, EYE + dy * ahead + l * up, p.z + dz * ahead - s * right - (dz / l) * dy * up];
+  }
+  private fired(gun: Gun): void {
+    const m = MUZZLE[gun], at = this.stage.toScreen(...this.fromEye(HAND.x - 0.02, HAND.y + m[1] + 0.02, HAND.z + m[2]));
+    if (at) { this.s.fx.burst(E.fire, at.x, at.y, { scale: gun === 'coach' ? 1.5 : 0.9 }); this.s.fx.burst(gun === 'coach' ? E.barrels : E.barrel, at.x, at.y); }
+    if (gun === 'pistol') this.eject('case-pistol', 1);
+    else this.spent++;
+  }
+  /** Empty cases jump out to the right. */
+  private eject(model: string, n: number): void {
+    const p = this.world.s.player, c = Math.cos(p.yaw * RAD), s = Math.sin(p.yaw * RAD);
+    for (let i = 0; i < n; i++) {
+      const [x, y, z] = this.fromEye(HAND.x + 0.03, HAND.y + 0.09, HAND.z + 0.12 - i * 0.03), out = 1.1 + i * 0.25, back = -0.25;
+      this.toss(model, x, y, z, c * out + s * back, 1.5 + i * 0.2, -s * out + c * back, p.yaw + i * 40, 420, 0.016, 7);
+    }
+  }
+  /** A shot into the place: what flies off depends on what was hit. */
+  private struck(e: Extract<Event, { t: 'wall' }>): void {
+    const x = e.x + e.nx * 0.05, z = e.z + e.nz * 0.05, pane = e.what === 'wall' ? this.place.windows.find((w) => w.nx === e.nx && w.nz === e.nz && Math.abs(e.nx ? e.x - w.x : e.z - w.z) < 0.2 && Math.abs(e.nx ? e.z - w.z : e.x - w.x) < w.half && e.y > w.y + 0.1 && e.y < w.y + w.high) : undefined;
+    this.spark(pane ? E.glass : WOOD.test(e.what) ? E.wood : IRON.test(e.what) ? E.iron : WAXEN.test(e.what) ? E.chips : E.wall, x, e.y, z);
+    if (e.what === 'wall' && e.y > 0.3 && (e.nx || e.nz)) {
+      const m = this.marks[this.mark++ % this.marks.length], out = pane ? 0.085 : 0.012;
+      m.visible = true; m.model(pane ? 'cracks' : 'hole');
+      Object.assign(m, { x: e.x + e.nx * out, y: e.y, z: e.z + e.nz * out, ry: e.nx ? e.nx * 90 : e.nz < 0 ? 180 : 0, rz: pane ? (this.mark * 67) % 360 : 0 });
+    }
+    const hung = this.place.hung.get(e.prop);
+    if (hung) { const old = this.swings.get(e.prop), yaw = this.world.s.player.yaw; hung.ry = yaw; this.swings.set(e.prop, { t: 0, most: e.what === 'bell' ? 2.5 : Math.min(16, (old ? old.most * Math.exp(-old.t * 0.7) : 0) + 11), dir: -1 }); }
+  }
+  private broke(e: Extract<Event, { t: 'broke' }>): void {
+    if (e.what !== 'crate') return;
+    this.spark(E.planks, e.x, 0.6, e.z);
+    for (let i = 0; i < 7; i++) { const a = i * 0.9 + e.prop; this.toss('board', e.x + Math.sin(a) * 0.4, 0.35 + (i % 3) * 0.3, e.z + Math.cos(a) * 0.4, Math.sin(a) * 1.5, 1.6 + (i % 3) * 0.5, Math.cos(a) * 1.5, i * 50, 110, 0.03, 6); }
+  }
+
   on(e: Event): void {
     const foe = 'foe' in e ? this.world.s.foes[e.foe] : null, tall = foe ? FOES[foe.kind].height : 0;
-    if (e.t === 'shot') { this.kick = 1; this.flash = 0.09; }
+    if (e.t === 'shot') { this.kick = 1; this.flash = 1; this.fired(e.gun); }
     else if (e.t === 'strike') this.jab = 1;
     else if (e.t === 'swap') this.lower = 1;
-    else if (e.t === 'wall') this.spark(E.wall, e.x + e.nx * 0.1, e.y, e.z + e.nz * 0.1);
-    else if (e.t === 'hit') this.spark(e.wax ? E.clink : e.head ? E.snuffed : E.chips, e.x, e.y, e.z);
+    else if (e.t === 'reload') { if (e.gun === 'coach' && this.spent) this.eject('case-coach', Math.min(4, this.spent)); this.spent = 0; }
+    else if (e.t === 'wall') this.struck(e);
+    else if (e.t === 'broke') this.broke(e);
+    else if (e.t === 'hit') { this.spark(e.wax ? E.clink : e.head ? E.snuffed : E.chips, e.x, e.y, e.z); this.figures[e.foe].jolt(this.world.s.player); }
     else if (e.t === 'crack') this.spark(E.crack, foe!.x, tall * 0.65, foe!.z);
     else if (e.t === 'dead') this.spark(E.rest, foe!.x, tall * 0.7, foe!.z);
     else if (e.t === 'burst') this.spark(E.burst, e.x, 1.2, e.z);
@@ -113,13 +173,30 @@ export class View {
       if (d.wax) { d.leaf.scale(1 + 0.1 * e, Math.max(0.02, 1 - e), 1); d.leaf.visible = k < 0.99; } else d.hinge.ry = d.turn - d.side * 86 * e;
     });
     this.items.forEach((it, i) => {
-      const taken = s.taken.includes(i);
+      const taken = s.taken.includes(i) || (it.lies && this.world.inside(this.world.area.items[i]));
       if (it.lies) { it.thing.visible = !taken; it.thing.ry = (time * 34 + i * 50) % 360; it.thing.y = 0.06 + 0.03 * Math.sin(time * 1.4 + i); }
       if (it.halo) { it.halo.visible = !taken; }
       if (it.what.startsWith('valve') && taken) it.thing.ry = Math.min(180, it.thing.ry + dt * 160);
       for (const f of it.flames) f.visible = taken;
     });
     for (const f of this.figures) f.update(dt, Math.hypot(f.foe.x - p.x, f.foe.z - p.z));
+    for (const [i, o] of this.place.loose) { const gone = this.world.broken(i); o.whole.visible = !gone; o.rest.visible = gone; }
+    for (const [i, w] of this.swings) {
+      // A slow pendulum that comes to rest.
+      w.t += dt;
+      const left = Math.exp(-w.t * 0.7);
+      this.place.hung.get(i)!.rx = left < 0.02 ? 0 : w.dir * w.most * left * Math.sin(w.t * 2.6);
+      if (left < 0.02) this.swings.delete(i);
+    }
+    for (const b of this.bits) {
+      if (!b.thing.visible) continue;
+      b.t -= dt;
+      if (b.t <= 0) { b.thing.visible = false; continue; }
+      if (b.t < 0.5) b.thing.scale(b.t * 2);
+      if (b.thing.y <= b.low && Math.abs(b.vy) < 0.4) continue;
+      b.vy -= 9.8 * dt; b.thing.x += b.vx * dt; b.thing.y += b.vy * dt; b.thing.z += b.vz * dt; b.thing.ry += b.turn * dt;
+      if (b.thing.y < b.low) { b.thing.y = b.low; b.vy = b.vy < -1 ? -b.vy * 0.35 : 0; b.vx *= 0.5; b.vz *= 0.5; b.turn *= 0.4; }
+    }
     this.balls.forEach((b, i) => {
       const at = s.balls[i];
       b.ball.visible = b.ring.visible = !!at;
@@ -138,7 +215,7 @@ export class View {
     }
     this.kick = Math.max(0, this.kick - dt * (g === 'coach' ? 3 : 6));
     this.jab = Math.max(0, this.jab - dt * 3);
-    this.flash = Math.max(0, this.flash - dt);
+    this.flash = Math.max(0, this.flash - dt * 9);
     const far = Math.sin(this.jab * Math.PI) * 0.22, power = g === 'coach' ? 0.11 : 0.05;
     this.hand.x = HAND.x + (bob ? Math.sin(this.walked * 1.2) * 0.008 * moving : 0);
     this.hand.y = HAND.y - this.lower * 0.3 + this.kick * this.kick * power * 0.2;
@@ -146,7 +223,7 @@ export class View {
     this.hand.rx = this.lower * 28 - this.kick * this.kick * (g === 'coach' ? 9 : 5);
     this.hand.ry = this.jab ? -Math.sin(this.jab * Math.PI) * 30 : 0;
     const arc = has && g === 'arc' && this.shown === 'arc' && firing && p.ammo.arc > 0 && p.wait <= 0;
-    for (const k of ORDER) { const m = this.guns[k].muzzle; m.visible = k === g && (k === 'arc' ? arc : this.flash > 0); m.scale(k === 'arc' ? 0.55 : k === 'coach' ? 0.9 : 0.5); }
+    for (const k of ORDER) { const m = this.guns[k].muzzle; m.visible = k === g && (k === 'arc' ? arc : this.flash > 0); m.scale(k === 'arc' ? 0.55 : (k === 'coach' ? 1.1 : 0.65) * Math.max(0.05, Math.sqrt(this.flash))); }
     this.beam.visible = this.glow.visible = arc;
     if (arc) {
       const hit = this.world.meet([dx, dy, dz], GUNS.arc.range), [mx, my, mz] = [this.hand.x, this.hand.y + 0.06, this.hand.z + 0.5], z = Math.max(0.3, hit.d - mz);

@@ -16,6 +16,7 @@ export type Level = 0 | 1 | 2;
 /** What a cell is: solid up to `high` metres (0 is free) on a floor of some stuff. */
 export interface Cell { floor: string; high: number; prop?: string }
 export interface Door { x: number; z: number; /** The way through it runs north and south. */ along: boolean; look: 'wood' | 'iron' | 'gate' | 'wax'; key?: string; flags?: string[]; goal?: string; say?: string; wake?: string }
+/** An item on a cell with a crate lies inside it, until somebody breaks the crate. */
 export interface Item { x: number; z: number; what: string; amount?: number; goal?: string; say?: string; wake?: string; /** Only works once this flag is set. */ need?: string }
 export interface FoeDef { x: number; z: number; kind: Kind; yaw?: number; /** Lies as a puddle of wax until something wakes this group. */ group?: string }
 export interface Zone { x: number; z: number; w: number; h: number; say?: string; goal?: string; wake?: string; exit?: boolean; need?: string }
@@ -49,6 +50,19 @@ export const FOES: Record<Kind, FoeKind> = {
 };
 export const BURST = 3.2;
 
+/** What breaks, and how much it takes. A barrel is full of tallow and bursts; a crate falls apart and leaves the way free. */
+export const TOUGH: Record<string, number> = { barrel: 40, crate: 55 };
+/** How much of its cell a thing fills, as x0, x1, z0, z1 from the middle. What is not named fills all of it. */
+const SPAN: Record<string, [number, number, number, number]> = {
+  crate: [-0.67, 0.67, -0.67, 0.67], barrel: [-0.53, 0.53, -0.53, 0.53], counter: [-1, 1, -0.65, 0.65], bench: [-0.92, 0.92, -0.69, 0.15], table: [-0.81, 0.81, -0.55, 0.55], shelf: [-1, 1, -0.4, 0.4],
+  pillar: [-0.65, 0.65, -0.65, 0.65], tomb: [-0.75, 0.75, -1, 1], stone: [-0.76, 0.76, -0.36, 0.44], pew: [-0.98, 0.98, -0.4, 0.3], altar: [-1, 1, -0.69, 0.69], cart: [-0.87, 0.87, -0.95, 1], press: [-0.9, 1, -0.75, 0.75], tree: [-0.4, 0.4, -0.4, 0.3], bed: [-0.78, 0.78, -1, 1], stove: [-0.86, 0.86, -0.8, 0.8],
+};
+/** Slim round things beside the way: off the middle of the cell, radius, from and up to which height, and who walks round them. */
+const POSTS: Record<string, { off: [number, number]; r: number; y0: number; y1: number; stops: 'all' | 'player' | '' }> = {
+  lamppost: { off: [0.8, 0.8], r: 0.18, y0: 0, y1: 3.5, stops: 'all' }, candles: { off: [0.68, 0.66], r: 0.27, y0: 0, y1: 0.45, stops: 'player' },
+  lantern: { off: [0, 0], r: 0.2, y0: 2.42, y1: 2.98, stops: '' }, bell: { off: [0, 0], r: 0.48, y0: 2.2, y1: 3.05, stops: '' },
+};
+
 export interface Foe {
   id: number; kind: Kind; x: number; z: number; yaw: number; hp: number; wax: number; group?: string;
   /** puddle: not risen yet. */
@@ -62,12 +76,15 @@ export interface Player {
 }
 export interface State {
   area: string; level: Level; time: number; player: Player; foes: Foe[]; balls: Ball[]; taken: number[]; opened: number[]; swing: number[]; zones: number[]; flags: string[]; goal: string; said: string[]; notes: string[];
+  /** Damage done to barrels and crates, by their number in area.props. */
+  worn?: Record<number, number>;
   kills: number; shots: number; hits: number; deaths: number; over: '' | 'dead' | 'exit' | 'won';
 }
 
 export type Event =
   | { t: 'shot'; gun: Gun } | { t: 'strike' } | { t: 'reload'; gun: Gun } | { t: 'loaded' } | { t: 'swap'; gun: Gun }
-  | { t: 'wall'; x: number; y: number; z: number; nx: number; nz: number }
+  | { t: 'wall'; x: number; y: number; z: number; nx: number; nz: number; /** What was hit: a prop, 'door-wood' and so on, 'floor', 'ceiling' or 'wall'. */ what: string; prop: number }
+  | { t: 'broke'; prop: number; what: string; x: number; z: number }
   | { t: 'hit'; foe: number; x: number; y: number; z: number; head: boolean; wax: boolean; damage: number }
   | { t: 'dead'; foe: number } | { t: 'burst'; x: number; z: number } | { t: 'crack'; foe: number }
   | { t: 'wake'; foe: number } | { t: 'rise'; foe: number } | { t: 'swing'; foe: number }
@@ -107,6 +124,14 @@ export class World {
   private wayFrom = -1;
   private wayDoors = -1;
 
+  /** Which prop stands on a cell, -1 for none. */
+  private propAt: Int16Array<ArrayBufferLike>;
+  /** x0, x1, z0, z1 of what is smaller than its cell. */
+  private boxes: Record<number, [number, number, number, number]> = {};
+  private posts: { x: number; z: number; r: number; y0: number; y1: number; stops: string; prop: number; what: string }[] = [];
+  /** Barrels about to burst, and in how many seconds. */
+  private fuses = new Map<number, number>();
+
   readonly area: Area;
   s: State;
   private random: () => number;
@@ -114,6 +139,17 @@ export class World {
   constructor(area: Area, s: State, random: () => number) {
     this.area = area; this.s = s; this.random = random;
     this.way = new Int16Array(area.w * area.h).fill(9999);
+    this.propAt = new Int16Array(area.w * area.h).fill(-1);
+    s.worn ??= {};
+    area.props.forEach((p, i) => {
+      const post = POSTS[p.what], span = SPAN[p.what];
+      if (post) { this.posts.push({ ...post, x: mid(p.x) + post.off[0], z: mid(p.z) + post.off[1], prop: i, what: p.what }); return; }
+      const at = p.z * area.w + p.x;
+      this.propAt[at] = i;
+      // Towards a wall or the next piece of furniture it fills the gap, so that nobody gets caught in between.
+      const full = (dx: number, dz: number): boolean => { const c = this.cell(p.x + dx, p.z + dz); return !c || c.high > 0; };
+      if (span) this.boxes[at] = [mid(p.x) + (full(-1, 0) ? -1 : span[0]), mid(p.x) + (full(1, 0) ? 1 : span[1]), mid(p.z) + (full(0, -1) ? -1 : span[2]), mid(p.z) + (full(0, 1) ? 1 : span[3])];
+    });
   }
 
   copy(): State { return JSON.parse(JSON.stringify(this.s)) as State; }
@@ -125,48 +161,69 @@ export class World {
   high(cx: number, cz: number): number {
     const c = this.cell(cx, cz);
     if (!c) return WALL;
-    if (c.high) return c.high;
+    if (c.high) return c.prop && c.prop in TOUGH && this.broken(this.propAt[cz * this.area.w + cx]) ? 0 : c.high;
     const d = this.doorAt(cx, cz);
     return d >= 0 && this.s.swing[d] < 0.6 ? WALL : 0;
   }
 
+  broken(prop: number): boolean { return (this.s.worn![prop] ?? 0) >= TOUGH[this.area.props[prop].what]; }
+  /** Still inside a crate. */
+  inside(it: Item): boolean { return this.high(it.x, it.z) > 0; }
+  /** The solid part of a cell. */
+  private box(cx: number, cz: number): [number, number, number, number] { return this.boxes[cz * this.area.w + cx] ?? [cx * CELL, (cx + 1) * CELL, cz * CELL, (cz + 1) * CELL]; }
+
   /** Move a circle and slide it along whatever is solid. */
   private slide(o: { x: number; z: number }, dx: number, dz: number, r: number): void {
+    const player = o === this.s.player;
     const steps = Math.max(1, Math.ceil(Math.hypot(dx, dz) / 0.3));
     for (let i = 0; i < steps; i++) {
       o.x += dx / steps; o.z += dz / steps;
       const a = cellOf(o.x), b = cellOf(o.z);
       for (let cz = b - 1; cz <= b + 1; cz++) for (let cx = a - 1; cx <= a + 1; cx++) {
         if (!this.high(cx, cz)) continue;
-        const nx = clamp(o.x, cx * CELL, (cx + 1) * CELL), nz = clamp(o.z, cz * CELL, (cz + 1) * CELL);
+        const [x0, x1, z0, z1] = this.box(cx, cz), nx = clamp(o.x, x0, x1), nz = clamp(o.z, z0, z1);
         const ex = o.x - nx, ez = o.z - nz, d = Math.hypot(ex, ez);
         if (d >= r) continue;
         if (d > 1e-6) { o.x += (ex / d) * (r - d); o.z += (ez / d) * (r - d); continue; }
         // The middle is inside: out by the nearest side.
-        const w = o.x - cx * CELL, e = (cx + 1) * CELL - o.x, s = o.z - cz * CELL, n = (cz + 1) * CELL - o.z, m = Math.min(w, e, s, n);
-        if (m === w) o.x = cx * CELL - r; else if (m === e) o.x = (cx + 1) * CELL + r; else if (m === s) o.z = cz * CELL - r; else o.z = (cz + 1) * CELL + r;
+        const w = o.x - x0, e = x1 - o.x, s = o.z - z0, n = z1 - o.z, m = Math.min(w, e, s, n);
+        if (m === w) o.x = x0 - r; else if (m === e) o.x = x1 + r; else if (m === s) o.z = z0 - r; else o.z = z1 + r;
+      }
+      for (const q of this.posts) {
+        if (q.stops !== 'all' && !(player && q.stops)) continue;
+        const ex = o.x - q.x, ez = o.z - q.z, d = Math.hypot(ex, ez), need = r + q.r;
+        if (d < need && d > 1e-6) { o.x += (ex / d) * (need - d); o.z += (ez / d) * (need - d); }
       }
     }
   }
 
-  /** How far a straight line gets before something solid, and the side it meets. */
-  ray(x: number, y: number, z: number, dx: number, dy: number, dz: number, far: number): { d: number; nx: number; nz: number; hit: boolean } {
-    let cx = cellOf(x), cz = cellOf(z);
+  /** How far a straight line gets before something solid, the side it meets and the cell that was in the way. */
+  ray(x: number, y: number, z: number, dx: number, dy: number, dz: number, far: number): { d: number; nx: number; nz: number; hit: boolean; cx: number; cz: number } {
+    let cx = cellOf(x), cz = cellOf(z), t = 0, byX = true;
     const sx = Math.sign(dx), sz = Math.sign(dz);
     const ax = sx ? CELL / Math.abs(dx) : Infinity, az = sz ? CELL / Math.abs(dz) : Infinity;
     let tx = sx ? ((sx > 0 ? (cx + 1) * CELL - x : x - cx * CELL) / Math.abs(dx)) : Infinity;
     let tz = sz ? ((sz > 0 ? (cz + 1) * CELL - z : z - cz * CELL) / Math.abs(dz)) : Infinity;
     if (dy < 0) far = Math.min(far, y / -dy);
     for (;;) {
-      const byX = tx < tz, t = Math.min(tx, tz);
-      if (t >= far) return { d: far, nx: 0, nz: 0, hit: dy < 0 && far < 60 };
+      const h = this.high(cx, cz), out = Math.min(tx, tz, far), small = h > 0 && this.boxes[cz * this.area.w + cx];
+      if (small) {
+        // Something smaller than its cell: the line may still pass beside it.
+        const u0 = sx ? (small[sx > 0 ? 0 : 1] - x) / dx : x > small[0] && x < small[1] ? -Infinity : Infinity, u1 = sx ? (small[sx > 0 ? 1 : 0] - x) / dx : Infinity;
+        const v0 = sz ? (small[sz > 0 ? 2 : 3] - z) / dz : z > small[2] && z < small[3] ? -Infinity : Infinity, v1 = sz ? (small[sz > 0 ? 3 : 2] - z) / dz : Infinity;
+        const from = Math.max(u0, v0), to = Math.min(u1, v1, far);
+        if (from >= 0 && from < to) {
+          if (y + dy * from < h) return { d: from, nx: u0 > v0 ? -sx : 0, nz: u0 > v0 ? 0 : -sz, hit: true, cx: cx, cz: cz };
+          if (y + dy * to < h) return { d: (h - y) / dy, nx: 0, nz: 0, hit: true, cx: cx, cz: cz };
+        }
+      } else if (h && t > 0) {
+        if (y + dy * t < h) return { d: t, nx: byX ? -sx : 0, nz: byX ? 0 : -sz, hit: true, cx: cx, cz: cz };
+        // Flying over something low: it may still come down on its top.
+        if (y + dy * out < h) return { d: (h - y) / dy, nx: 0, nz: 0, hit: true, cx: cx, cz: cz };
+      }
+      byX = tx < tz; t = Math.min(tx, tz);
+      if (t >= far) return { d: far, nx: 0, nz: 0, hit: dy < 0 && far < 60, cx: -1, cz: -1 };
       if (byX) { cx += sx; tx += ax; } else { cz += sz; tz += az; }
-      const h = this.high(cx, cz);
-      if (!h) continue;
-      if (y + dy * t < h) return { d: t, nx: byX ? -sx : 0, nz: byX ? 0 : -sz, hit: true };
-      // Flying over something low: it may still come down on its top.
-      const out = Math.min(tx, tz, far);
-      if (y + dy * out < h) return { d: (h - y) / dy, nx: 0, nz: 0, hit: true };
     }
   }
 
@@ -200,7 +257,8 @@ export class World {
   }
   private findWay(): void {
     const { player: p } = this.s, at = cellOf(p.z) * this.area.w + cellOf(p.x);
-    const doors = this.s.swing.filter((v) => v >= 0.6).length;
+    let doors = this.s.swing.filter((v) => v >= 0.6).length;
+    for (const i in this.s.worn) if (this.broken(+i)) doors += 100;
     if (at === this.wayFrom && doors === this.wayDoors) return;
     this.wayFrom = at; this.wayDoors = doors;
     this.steps(cellOf(p.x), cellOf(p.z), this.way);
@@ -210,7 +268,12 @@ export class World {
     const { player: p } = this.s, w = this.area.w;
     if (this.straight(x, z, p.x, p.z, r)) return [p.x, p.z];
     let cx = cellOf(x), cz = cellOf(z), at = this.way[cz * w + cx];
-    if (at >= 9999) return null;
+    if (at >= 9999) {
+      // Pushed into the gap beside some furniture: back to a cell on the way.
+      let out: [number, number] | null = null;
+      for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const v = this.way[(cz + dz) * w + cx + dx]; if (v !== undefined && v < at) { at = v; out = [mid(cx + dx), mid(cz + dz)]; } }
+      return out;
+    }
     // Look some cells ahead, so that nobody walks in stairs.
     let best: [number, number] | null = null;
     for (let i = 0; i < 6 && at > 0; i++) {
@@ -282,7 +345,7 @@ export class World {
   private pick(): void {
     const { player: p, taken } = this.s, more = LEVELS[this.s.level].ammo;
     this.area.items.forEach((it, i) => {
-      if (byHand(it.what) || taken.includes(i) || Math.hypot(mid(it.x) - p.x, mid(it.z) - p.z) > 1.05) return;
+      if (byHand(it.what) || taken.includes(i) || this.inside(it) || Math.hypot(mid(it.x) - p.x, mid(it.z) - p.z) > 1.05) return;
       let amount = it.amount ?? 1;
       if (it.what === 'heal') {
         if (p.hp >= 100) return;
@@ -337,7 +400,7 @@ export class World {
     for (let i = 0; i < g.pellets; i++) {
       const a = this.random() * Math.PI * 2, r = Math.sqrt(this.random()) * g.spread;
       const dir = this.aim(Math.cos(a) * r, Math.sin(a) * r), hit = this.meet(dir, g.range);
-      if (!hit.foe) { if (hit.wall) this.events.push({ t: 'wall', x: hit.x, y: hit.y, z: hit.z, nx: hit.nx, nz: hit.nz }); continue; }
+      if (!hit.foe) { this.knock(hit, g.damage); continue; }
       any = true;
       const v = this.strength(hit.foe, g.damage * (hit.head ? 2.2 : 1) * (p.gun === 'coach' ? clamp(1.25 - hit.d / 18, 0.3, 1) : 1), hit.head);
       const old = sum.get(hit.foe);
@@ -354,6 +417,27 @@ export class World {
     p.wait = 0.55;
     this.events.push({ t: 'strike' });
     if (at.foe) this.harm(at.foe, this.strength(at.foe, 24, false).damage, { damage: 24, head: false, wax: at.foe.wax > 0, x: at.x, y: at.y, z: at.z }, 4);
+    else this.knock(at, 24);
+  }
+
+  /** A shot or a blow lands on the place itself. */
+  private knock(at: { wall: boolean; what: string; prop: number; x: number; y: number; z: number; nx: number; nz: number }, damage: number): void {
+    if (!at.wall) return;
+    this.events.push({ t: 'wall', x: at.x, y: at.y, z: at.z, nx: at.nx, nz: at.nz, what: at.what, prop: at.prop });
+    this.wear(at.prop, damage);
+  }
+  private wear(prop: number, damage: number): void {
+    const what = this.area.props[prop]?.what, tough = TOUGH[what ?? ''];
+    if (!tough || this.broken(prop) || this.fuses.has(prop)) return;
+    const all = (this.s.worn![prop] ?? 0) + damage;
+    if (all < tough) this.s.worn![prop] = all;
+    else if (what === 'barrel') this.fuses.set(prop, 0.06);
+    else this.break(prop);
+  }
+  private break(prop: number): void {
+    const p = this.area.props[prop];
+    this.s.worn![prop] = TOUGH[p.what];
+    this.events.push({ t: 'broke', prop: prop, what: p.what, x: mid(p.x), z: mid(p.z) });
   }
 
   /** The direction of view, moved by two small angles in radians. */
@@ -363,9 +447,25 @@ export class World {
   }
 
   /** What a line from the eye meets first. */
-  meet([dx, dy, dz]: [number, number, number], range: number): { foe: Foe | null; head: boolean; wall: boolean; d: number; x: number; y: number; z: number; nx: number; nz: number } {
+  meet([dx, dy, dz]: [number, number, number], range: number): { foe: Foe | null; head: boolean; wall: boolean; d: number; x: number; y: number; z: number; nx: number; nz: number; what: string; prop: number } {
     const { player: p } = this.s, wall = this.ray(p.x, EYE, p.z, dx, dy, dz, range);
-    let d = wall.d, foe: Foe | null = null, head = false;
+    let d = wall.d, foe: Foe | null = null, head = false, solid = wall.hit, { nx, nz } = wall, what = 'floor', prop = -1;
+    if (wall.cx >= 0) {
+      const door = this.doorAt(wall.cx, wall.cz), c = this.cell(wall.cx, wall.cz);
+      what = door >= 0 ? 'door-' + this.area.doors[door].look : c?.prop ?? 'wall';
+      if (c?.prop) prop = this.propAt[wall.cz * this.area.w + wall.cx];
+    }
+    if (dy > 0) {
+      // Under a roof the line ends at the ceiling.
+      const t = (WALL - EYE) / dy, c = this.cell(cellOf(p.x + dx * t), cellOf(p.z + dz * t));
+      if (t < d && c?.floor && !c.floor.startsWith('out-')) { d = t; solid = true; nx = nz = 0; what = 'ceiling'; prop = -1; }
+    }
+    for (const q of this.posts) {
+      const ox = p.x - q.x, oz = p.z - q.z, a = dx * dx + dz * dz, b = ox * dx + oz * dz, k = b * b - a * (ox * ox + oz * oz - q.r * q.r);
+      if (k <= 0 || a < 1e-6) continue;
+      const t = (-b - Math.sqrt(k)) / a, y = EYE + dy * t;
+      if (t > 0 && t < d && y > q.y0 && y < q.y1) { d = t; solid = true; nx = nz = 0; what = q.what; prop = q.prop; }
+    }
     for (const f of this.s.foes) {
       if (!alive(f)) continue;
       const k = FOES[f.kind], ox = p.x - f.x, oz = p.z - f.z;
@@ -376,7 +476,7 @@ export class World {
       const a = dx * dx + dz * dz, bb = ox * dx + oz * dz, qq = bb * bb - a * (ox * ox + oz * oz - k.radius * k.radius);
       if (qq > 0 && a > 1e-6) { const t = Math.max(0.01, (-bb - Math.sqrt(qq)) / a), y = EYE + dy * t; if (t < d && y > 0 && y < k.height - hr * 1.7) { d = t; foe = f; head = false; } }
     }
-    return { foe: foe, head: head, wall: !foe && wall.hit, d: d, x: p.x + dx * d, y: EYE + dy * d, z: p.z + dz * d, nx: wall.nx, nz: wall.nz };
+    return { foe: foe, head: head, wall: !foe && solid, d: d, x: p.x + dx * d, y: EYE + dy * d, z: p.z + dz * d, nx: nx, nz: nz, what: what, prop: prop };
   }
 
   /** What a hit is worth on this one: hard wax in front keeps most of it off. */
@@ -395,7 +495,8 @@ export class World {
   }
 
   private beam(dt: number): void {
-    const { player: p } = this.s, dir = this.aim(), wall = this.ray(p.x, EYE, p.z, dir[0], dir[1], dir[2], GUNS.arc.range).d;
+    const { player: p } = this.s, dir = this.aim(), wall = this.ray(p.x, EYE, p.z, dir[0], dir[1], dir[2], GUNS.arc.range).d, at = this.meet(dir, GUNS.arc.range);
+    if (at.wall) this.wear(at.prop, GUNS.arc.damage * dt);
     this.noise(p.x, p.z, 8);
     for (const f of this.s.foes) {
       if (!alive(f)) continue;
@@ -430,14 +531,31 @@ export class World {
     if (f.kind === 'wick') this.burst(f.x, f.z);
     if (f.kind === 'chandler') { for (const o of this.s.foes) if (o !== f && alive(o)) this.harm(o, 9999, null, 0); this.flag('chandler', -1); this.tell({ goal: 'great', say: 'fallen' }); }
   }
-  private burst(x: number, z: number): void {
+  /** A burning head, or a barrel full of tallow, which is weaker. */
+  private burst(x: number, z: number, keg = false): void {
     this.events.push({ t: 'burst', x: x, z: z });
-    const { player: p } = this.s, d = Math.hypot(p.x - x, p.z - z);
-    if (d < BURST && this.sees(x, z, p.x, p.z)) this.wound(FOES.wick.hurt * (1.1 - d / BURST), x, z);
+    const { player: p } = this.s, d = Math.hypot(p.x - x, p.z - z), far = keg ? 2.8 : BURST;
+    if (d < far && this.sees(x, z, p.x, p.z)) this.wound((keg ? 20 : FOES.wick.hurt) * (1.1 - d / far), x, z);
     for (const f of this.s.foes) {
       const k = Math.hypot(f.x - x, f.z - z);
-      if (!alive(f) || k >= BURST || !this.sees(x, z, f.x, f.z)) continue;
-      if (f.wax > 0) { f.wax -= 90; if (f.wax <= 0) this.crack(f); } else this.harm(f, 95 * (1.1 - k / BURST), null, 3);
+      if (!alive(f) || k >= far || !this.sees(x, z, f.x, f.z)) continue;
+      if (f.wax > 0) { f.wax -= keg ? 60 : 90; if (f.wax <= 0) this.crack(f); } else this.harm(f, (keg ? 75 : 95) * (1.1 - k / far), null, 3);
+    }
+    // What stands near goes too, one after the other.
+    this.area.props.forEach((o, i) => {
+      if (!(o.what in TOUGH) || this.broken(i) || this.fuses.has(i)) return;
+      const k = Math.hypot(mid(o.x) - x, mid(o.z) - z);
+      if (k < 2.9 && this.sees(x, z, mid(o.x), mid(o.z))) { if (o.what === 'barrel') this.fuses.set(i, 0.3); else this.break(i); }
+    });
+  }
+  private fuse(dt: number): void {
+    for (const [i, t] of [...this.fuses]) {
+      if (t > dt) { this.fuses.set(i, t - dt); continue; }
+      const p = this.area.props[i];
+      this.fuses.delete(i);
+      this.break(i);
+      this.noise(mid(p.x), mid(p.z), 16);
+      this.burst(mid(p.x), mid(p.z), true);
     }
   }
   private wound(amount: number, x: number, z: number): void {
@@ -568,6 +686,7 @@ export class World {
     if (w.use) this.use();
     this.pick();
     this.shoot(dt, w);
+    this.fuse(dt);
     for (const f of s.foes) if (f.state !== 'puddle' && f.state !== 'dead') this.foe(f, dt);
     this.apart();
     this.balls(dt);

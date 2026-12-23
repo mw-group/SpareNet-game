@@ -22,12 +22,13 @@ for (const a of AREAS) {
     for (let z = a.h - 1; z >= 0; z--) console.log(String(z).padStart(3) + ' ' + Array.from({ length: a.w }, (_, x) => mark[x + ',' + z] ?? (a.cells[z * a.w + x].prop ? '=' : a.cells[z * a.w + x].high ? '#' : '.')).join(''));
   }
   console.log(`${a.id}: ${a.foes.length} dead, ${a.items.length} items, ${a.doors.length} doors`);
-  // Things and the dead stand on free floor, and doors between two free cells.
+  // Things and the dead stand on free floor or in a crate that somebody can stand beside, and doors between two free cells.
   const w = new World(a, fresh(a, 1), () => 0.5), free = (x, z) => w.cell(x, z) && !w.cell(x, z).high && w.doorAt(x, z) < 0;
   const seen = new Set();
+  const boxed = (t) => a.cells[t.z * a.w + t.x].prop === 'crate';
   for (const t of [...a.items, ...a.foes]) {
     const k = t.x + ',' + t.z;
-    if (!free(t.x, t.z)) fail(`${t.what ?? t.kind} stands in something at ${k}`);
+    if (!(t.what && boxed(t)) && !free(t.x, t.z)) fail(`${t.what ?? t.kind} stands in something at ${k}`);
     if (seen.has(k)) fail(`two things at ${k}`);
     seen.add(k);
   }
@@ -37,7 +38,7 @@ for (const a of AREAS) {
   for (let grew = true; grew;) {
     grew = false;
     const steps = w.steps(a.start.x, a.start.z, undefined, (d) => { const o = a.doors[d]; return (!o.key || have.has(o.key)) && (!o.flags || o.flags.every((f) => have.has(f))); });
-    for (const i of a.items) if (!have.has(i) && steps[i.z * a.w + i.x] < 9999) { have.add(i); have.add(i.what); grew = true; }
+    for (const i of a.items) if (!have.has(i) && (boxed(i) ? [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([x, z]) => steps[(i.z + z) * a.w + i.x + x] < 9999) : steps[i.z * a.w + i.x] < 9999)) { have.add(i); have.add(i.what); grew = true; }
     if (grew) continue;
     for (const i of a.items) if (!have.has(i)) fail(`${i.what} at ${i.x},${i.z} cannot be reached`);
     for (const f of a.foes) if (steps[f.z * a.w + f.x] >= 9999) fail(`${f.kind} at ${f.x},${f.z} cannot reach anyone`);

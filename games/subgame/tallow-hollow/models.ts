@@ -30,5 +30,17 @@ export function buildModels(stage: Stage3D): void {
   stage.model('puddle', [pool([0, 0.02, 0], 0.62, WAX2, [1, 0.07, 0.85]), pool([0.4, 0.015, 0.25], 0.3, WAX, [1, 0.09, 1]), pool([-0.42, 0.015, -0.2], 0.26, WAX, [1, 0.09, 1])]);
   stage.model('ball', [{ kind: 'sphere', radius: 0.24, color: '#ffc04a', bright: true, detail: 6 }, { kind: 'sphere', at: [0.04, 0.05, 0], radius: 0.2, color: '#fff0b8', bright: true, detail: 6 }], 'shine');
   stage.model('beam', [{ kind: 'box', at: [0, 0, 0.5], size: [0.09, 0.09, 1], color: '#5fd0ff50', bright: true }, { kind: 'box', at: [0, 0, 0.5], size: [0.035, 0.035, 1], color: '#e8fcffc0', bright: true }], 'glow');
+  const wood = (at: P3, size: P3, color: string, turn: P3 = [0, 0, 0]): Part => ({ kind: 'box', at: at, size: size, color: color, turn: turn });
+  // What a shot leaves behind: empty cases, holes in walls, cracks in windows, boards.
+  stage.model('case-pistol', [{ kind: 'cylinder', radius: 0.0075, height: 0.024, color: '#d9a03c', sides: 10, smooth: true }, { kind: 'cylinder', at: [0, -0.012, 0], radius: 0.009, height: 0.003, color: '#a87526', sides: 10 }]);
+  stage.model('case-coach', [{ kind: 'cylinder', at: [0, 0.01, 0], radius: 0.011, height: 0.04, color: '#cf4b3c', sides: 10, smooth: true }, { kind: 'cylinder', at: [0, -0.016, 0], radius: 0.012, height: 0.014, color: '#d9a03c', sides: 10, smooth: true }]);
+  stage.model('board', [wood([0, 0, 0], [0.62, 0.035, 0.13], '#8a6038')]);
+  stage.model('hole', [{ kind: 'cylinder', turn: [90, 0, 0], radius: 0.04, height: 0.008, color: '#4d464e', sides: 9, bright: true }, { kind: 'cylinder', at: [0, 0, 0.004], turn: [90, 0, 0], radius: 0.026, height: 0.008, color: '#120e13', sides: 9, bright: true }]);
+  const crack = (deg: number, from: number, to: number): Part => { const a = (deg * Math.PI) / 180, m = (from + to) / 2; return { kind: 'box', at: [Math.cos(a) * m, Math.sin(a) * m, 0], size: [to - from, 0.02, 0.008], turn: [0, 0, deg], color: '#b4c8e0', bright: true }; };
+  stage.model('cracks', [{ kind: 'cylinder', turn: [90, 0, 0], radius: 0.06, height: 0.01, color: '#0b0e18', sides: 7, bright: true },
+    ...[8, 57, 101, 148, 196, 239, 283, 330].map((d, i) => crack(d, 0.04, [0.42, 0.27, 0.36, 0.31, 0.44, 0.25, 0.38, 0.29][i])), ...[30, 122, 215, 305].map((d) => crack(d + 90, -0.06, 0.06)).map((p, i): Part => { const a = ([30, 122, 215, 305][i] * Math.PI) / 180; return { ...p, at: [Math.cos(a) * 0.13, Math.sin(a) * 0.13, 0] }; })]);
+  // Hanging things turn about the hook under the roof.
+  stage.model('hang-lantern', [{ kind: 'glb', name: 'p-lantern', at: [0, -3.4, 0], bright: true }]);
+  stage.model('hang-bell', [{ kind: 'glb', name: 'p-bell', at: [0, -2.36, 0], scale: 0.72, bright: true }]);
   stage.model('ring', [{ kind: 'ring', radius: 1, thick: 0.05, color: '#ff9a4a', sides: 24 }], 'glow');
 }

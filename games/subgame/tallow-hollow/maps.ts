@@ -71,7 +71,9 @@ town.item('note-1', 19, 2, { say: 'hello' }).item('gun-pistol', 17, 9, { amount:
   .item('heal', 30, 22, { amount: 35 }).item('ammo-pistol', 27, 24, { amount: 14 }).item('note-3', 26, 21)
   .item('gun-coach', 9, 28, { amount: 12, say: 'coach', wake: 'shop' }).item('ammo-coach', 5, 29, { amount: 6 }).item('ammo-pistol', 10, 24, { amount: 12 })
   .item('key-gate', 30, 4, { goal: 'gate', say: 'gatekey', wake: 'row' }).item('heal', 25, 12, { amount: 35 }).item('ammo-coach', 29, 2, { amount: 6 }).item('note-4', 31, 2).item('ammo-pistol', 31, 11, { amount: 14 })
-  .item('candle', 20, 24).item('ammo-pistol', 15, 25, { amount: 14 });
+  .item('candle', 20, 24).item('ammo-pistol', 15, 25, { amount: 14 })
+  // In crates. They come last, so that older saves still mean the same things.
+  .item('ammo-pistol', 21, 4, { amount: 8 }).item('heal', 30, 18, { amount: 20 }).item('ammo-coach', 5, 14, { amount: 4 });
 town.hidden('first', 'walker', [21, 7]).foe('walker', [11, 15, 90], [21, 16, 180], [27, 17, 270], [6, 11, 0], [16, 24, 180], [28, 20, 180]).foe('drip', [30, 21, 200]).hidden('office', 'walker', [15, 11], [21, 12]).hidden('shop', 'drip', [5, 24], [10, 21]).hidden('shop', 'walker', [7, 20])
   .foe('walker', [27, 8, 0], [30, 11, 300]).foe('wick', [25, 10, 40]).foe('walker', [29, 3, 0]).hidden('row', 'walker', [20, 15], [24, 16], [14, 22]).hidden('row', 'drip', [26, 17], [18, 25]).hidden('row', 'wick', [16, 17]);
 town.zone(13, 14, 10, 5, { say: 'dead' }).zone(16, 29, 4, 3, { exit: true });
@@ -91,7 +93,9 @@ works.item('candle', 23, 6).item('note-5', 18, 9).item('ammo-pistol', 16, 5, { a
   .item('gun-arc', 33, 6, { amount: 60, say: 'arc', wake: 'lab' }).item('note-6', 36, 6).item('ammo-arc', 29, 10, { amount: 40 }).item('heal', 28, 7, { amount: 35 }).item('ammo-coach', 36, 10, { amount: 6 })
   .item('valve-1', 3, 21, { say: 'valve', wake: 'boiler' }).item('ammo-coach', 8, 14, { amount: 6 }).item('ammo-pistol', 9, 20, { amount: 14 }).item('candle', 12, 24).item('heal', 27, 16, { amount: 35 }).item('ammo-arc', 13, 20, { amount: 30 })
   .item('valve-2', 36, 22, { say: 'valve', wake: 'press' }).item('ammo-arc', 30, 14, { amount: 40 }).item('ammo-pistol', 37, 17, { amount: 16 }).item('heal', 35, 14, { amount: 35 })
-  .item('candle', 19, 27).item('ammo-coach', 22, 31, { amount: 6 }).item('ammo-pistol', 17, 28, { amount: 14 });
+  .item('candle', 19, 27).item('ammo-coach', 22, 31, { amount: 6 }).item('ammo-pistol', 17, 28, { amount: 14 })
+  // In crates. They come last, so that older saves still mean the same things.
+  .item('ammo-pistol', 14, 9, { amount: 10 }).item('heal', 24, 12, { amount: 20 }).item('ammo-coach', 22, 9, { amount: 4 }).item('ammo-arc', 28, 24, { amount: 30 }).item('heal', 31, 23, { amount: 25 });
 works.foe('walker', [18, 13, 180], [24, 10, 270], [21, 12, 200]).foe('crust', [16, 10, 90]).foe('walker', [7, 10, 90], [10, 11, 0]).hidden('desk', 'drip', [14, 12], [8, 11]).hidden('desk', 'walker', [22, 12])
   .foe('drip', [30, 9, 270], [36, 8, 200]).foe('wick', [34, 11, 0]).hidden('lab', 'crust', [29, 5]).hidden('lab', 'drip', [36, 9])
   .foe('crust', [20, 17, 180]).foe('walker', [13, 21, 90], [22, 23, 200], [27, 20, 270], [17, 16, 180]).foe('wick', [23, 20, 220])

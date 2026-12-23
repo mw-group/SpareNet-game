@@ -2,8 +2,8 @@
 // house fronts, furniture and the light of all lamps, which is worked out once when the area begins.
 // The plan is cut into squares; everything in one square with the same picture is one model.
 
-import type { Lamp as Light, Part, Stage3D } from '../../../engine/api/stage3d';
-import { CELL, WALL, type Area, type Cell } from './rules';
+import type { Lamp as Light, Part, Stage3D, Thing } from '../../../engine/api/stage3d';
+import { CELL, TOUGH, WALL, type Area, type Cell } from './rules';
 
 const SQUARE = 10;
 /** How high the houses stand along the streets. */
@@ -31,7 +31,29 @@ function wallOf(area: Area, c: Cell, x: number, z: number): { image: string; col
   return { image: 'w-plaster', color: k === 'tile' ? '#e8f4ff' : '#ffffff' };
 }
 
-export function buildPlace(stage: Stage3D, area: Area): void {
+const PINE = ['#a87848', '#8a5f38', '#b98a58'];
+/** The boards of a crate on the ground, flat enough to walk over. */
+const WRECK = (r: number): Part[] => ([[0.1, 0.05, 0.95, 12], [-0.3, 0.36, 0.8, 71], [0.38, -0.35, 0.9, -38], [-0.36, -0.3, 1, 28], [0.02, -0.52, 0.6, -8], [0.52, 0.3, 0.55, 84]] as const)
+  .map(([x, z, long, turn], i): Part => ({ kind: 'box', at: [x, 0.03 + (i % 3) * 0.035, z], size: [long, 0.04, 0.2], turn: [0, turn + r, (i % 3) * 2 - 2], color: PINE[i % 3] }));
+/** A burst barrel: two hoops and some staves in a pool of cold tallow. */
+const STAVES = (r: number): Part[] => [
+  { kind: 'sphere', at: [0, 0.015, 0], radius: 0.85, scale: [1, 0.04, 0.8], turn: [0, r * 3.6, 0], color: '#b89a62', detail: 8 },
+  { kind: 'ring', at: [0.2, 0.05, 0.1], radius: 0.5, thick: 0.03, turn: [4, 0, 3], color: '#59606b', sides: 18 }, { kind: 'ring', at: [-0.35, 0.05, -0.3], radius: 0.46, thick: 0.03, turn: [-3, 0, 4], color: '#4b515c', sides: 18 },
+  ...([[0.4, -0.3, 40], [-0.2, 0.45, 105], [-0.5, 0.05, 10], [0.15, -0.55, 150], [0.55, 0.35, 80]] as const).map(([x, z, turn], i): Part => ({ kind: 'box', at: [x, 0.05, z], size: [0.7, 0.04, 0.15], turn: [0, turn + r * 3.6, 0], color: ['#7c4e2c', '#5b3a24', '#4a2f20'][i % 3] })),
+];
+
+/** What scene.ts can move or change afterwards. */
+export interface Place {
+  /** Windows on the walls: the middle of the foot, half the width and the height. */
+  windows: { x: number; y: number; z: number; nx: number; nz: number; half: number; high: number }[];
+  /** Barrels and crates by their number in area.props, with what is left of them. */
+  loose: Map<number, { whole: Thing; rest: Thing }>;
+  /** Lanterns and the bell, by the same number. */
+  hung: Map<number, Thing>;
+}
+
+export function buildPlace(stage: Stage3D, area: Area): Place {
+  const place: Place = { windows: [], loose: new Map(), hung: new Map() };
   const { w, h } = area, at = (x: number, z: number): Cell | null => (x < 0 || z < 0 || x >= w || z >= h ? null : area.cells[z * w + x]);
   /** Not rock: a floor, furniture or a door. */
   const open = (x: number, z: number): boolean => !!at(x, z)?.floor;
@@ -43,7 +65,13 @@ export function buildPlace(stage: Stage3D, area: Area): void {
     heap.parts.push(part); heaps.set(key, heap);
   };
   /** Pictures hung on walls: name, middle of the foot, and the direction the wall looks. */
-  const hang = (name: string, x: number, y: number, z: number, nx: number, nz: number): void => { stage.add(name, { x: x + nx * 0.07, y: y, z: z + nz * 0.07, ry: nx ? 90 : 0 }); };
+  const hang = (name: string, x: number, y: number, z: number, nx: number, nz: number): void => {
+    stage.add(name, { x: x + nx * 0.07, y: y, z: z + nz * 0.07, ry: nx ? 90 : 0 });
+    if (name.startsWith('window')) place.windows.push({ x: x, y: y, z: z, nx: nx, nz: nz, half: name === 'window-church' ? 0.4 : 0.55, high: name === 'window-church' ? 2.4 : 1.8 });
+  };
+  /** The lamps whose light reaches a stretch of ground, seen from a point. */
+  const lampsAt = (x0: number, z0: number, x1: number, z1: number, ox = 0, oz = 0): Light[] => area.lamps.filter((l) => l.x > x0 - l.radius && l.x < x1 + l.radius && l.z > z0 - l.radius && l.z < z1 + l.radius)
+    .map((l) => ({ at: [l.x - ox, l.y, l.z - oz], color: '#' + l.color.map((v) => Math.round(v * 255).toString(16).padStart(2, '0')).join(''), radius: l.radius, power: 1.35 }));
 
   // Floors and ceilings in strips from west to east.
   for (let z = 0; z < h; z++) for (let x = 0; x < w; x++) {
@@ -102,32 +130,37 @@ export function buildPlace(stage: Stage3D, area: Area): void {
 
   // Furniture comes from Blender and stands in the light like the walls.
   const same = (x: number, z: number, what: string): boolean => at(x, z)?.prop === what;
-  for (const p of area.props) {
-    let ox = (p.x + 0.5) * CELL, oz = (p.z + 0.5) * CELL, turn = p.yaw ?? 0, size: [number, number, number] = [1, 1, 1], y = 0;
+  area.props.forEach((p, i) => {
+    let ox = (p.x + 0.5) * CELL, oz = (p.z + 0.5) * CELL, turn = p.yaw ?? 0, size: [number, number, number] = [1, 1, 1];
     const r = (p.x * 73 + p.z * 151) % 100;
     if (p.what === 'well' || p.what === 'vat') {
       // Four cells in a square are one large basin.
       const [w, e, s, n] = [same(p.x - 1, p.z, p.what), same(p.x + 1, p.z, p.what), same(p.x, p.z - 1, p.what), same(p.x, p.z + 1, p.what)];
-      if (w || s) continue;
+      if (w || s) return;
       if (e && n) { ox += CELL / 2; oz += CELL / 2; size = [1.96, 1, 1.96]; }
     }
     // Nothing that somebody put down stands quite straight.
     if (p.what === 'barrel' || p.what === 'tree') turn += r * 3.6;
     if (p.what === 'crate') { turn += (r % 7) - 3; size = [0.94, 1, 0.94]; }
     if (p.what === 'stone' || p.what === 'cart') turn += (r % 15) - 7;
-    // The bell hangs under the roof, above every head.
-    if (p.what === 'bell') { size = [0.72, 0.72, 0.72]; y = WALL * 0.28; }
-    put('', p.x, p.z, { kind: 'glb', name: 'p-' + p.what, at: [ox, y, oz], turn: [0, turn, 0], scale: size });
-  }
+    // The bell and the lanterns hang under the roof, above every head.
+    if (p.what === 'bell' || p.what === 'lantern') { place.hung.set(i, stage.add('hang-' + p.what, { x: ox, y: WALL, z: oz })); return; }
+    if (p.what in TOUGH) {
+      // What breaks stands by itself, in the same light, together with what will be left of it.
+      const lamps = lampsAt(ox - 1, oz - 1, ox + 1, oz + 1, ox, oz), add = (name: string, parts: Part[], seen: boolean): Thing => { stage.model(name, parts, { lamps: lamps, cut: 2 }); return stage.add(name, { x: ox, z: oz, visible: seen }); };
+      place.loose.set(i, { whole: add('loose' + i, [{ kind: 'glb', name: 'p-' + p.what, turn: [0, turn, 0], scale: size }], true), rest: add('rest' + i, p.what === 'crate' ? WRECK(r) : STAVES(r), false) });
+      return;
+    }
+    put('', p.x, p.z, { kind: 'glb', name: 'p-' + p.what, at: [ox, 0, oz], turn: [0, turn, 0], scale: size });
+  });
 
   let n = 0;
   for (const heap of heaps.values()) {
     const x0 = heap.cx * SQUARE * CELL, z0 = heap.cz * SQUARE * CELL, x1 = x0 + SQUARE * CELL, z1 = z0 + SQUARE * CELL;
-    // Only lamps whose light reaches this square.
-    const lamps: Light[] = area.lamps.filter((l) => l.x > x0 - l.radius && l.x < x1 + l.radius && l.z > z0 - l.radius && l.z < z1 + l.radius)
-      .map((l) => ({ at: [l.x, l.y, l.z], color: '#' + l.color.map((v) => Math.round(v * 255).toString(16).padStart(2, '0')).join(''), radius: l.radius, power: 1.35 }));
+    const lamps = lampsAt(x0, z0, x1, z1);
     const name = 'place' + n++;
     stage.model(name, heap.parts, heap.image ? { image: heap.image, tile: TILE[heap.image], lamps: lamps, cut: 1 } : { lamps: lamps, cut: 2 });
     stage.add(name);
   }
+  return place;
 }

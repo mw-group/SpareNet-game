@@ -22,6 +22,9 @@ export class Figure3D {
   private walked: number;
   private speed = 0;
   private waxed: boolean;
+  /** Pushed back by a hit, and which way the body gives. */
+  private lean = 0;
+  private way = -1;
 
   constructor(stage: Stage3D, readonly foe: Foe) {
     const down = foe.state === 'puddle' || foe.state === 'dead';
@@ -36,6 +39,13 @@ export class Figure3D {
     this.waxed = FOES[foe.kind].wax > 0;
     if (foe.state === 'dead') this.gone = 9;
     if (down) this.state = foe.state;
+  }
+
+  /** A hit goes through the body, also through one too heavy to stagger. */
+  jolt(from: { x: number; z: number }): void {
+    const f = this.foe, a = f.yaw * Math.PI / 180;
+    this.way = Math.sin(a) * (from.x - f.x) + Math.cos(a) * (from.z - f.z) > 0 ? -1 : 1;
+    this.lean = 1;
   }
 
   update(dt: number, far: number): void {
@@ -56,6 +66,9 @@ export class Figure3D {
     if (f.state !== this.state) { this.enter(this.state === ''); this.state = f.state; }
     if (!up) return;
     root.x = f.x; root.z = f.z; root.ry = f.yaw;
+    // Back quickly, up again slowly, once and without swinging.
+    this.lean = Math.max(0, this.lean - dt * 2.6);
+    root.rx = down ? 0 : this.way * 9 * Math.sin(Math.PI * Math.pow(1 - this.lean, 0.5)) * (f.kind === 'chandler' ? 0.5 : 1);
     if (f.state === 'chase') {
       // Who waits for his turn stands still instead of walking on the spot.
       if (this.speed > 0.15) { root.play('walk', { fade: 0.25 }); root.speed = Math.min(2.4, Math.max(0.5, this.speed / PACE[f.kind])); } else root.play('idle', { fade: 0.3 });
