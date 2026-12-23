@@ -13,6 +13,8 @@ import { hear, MUSIC, SOUNDS } from './sounds';
 import { View } from './view';
 import { UI, langOf } from './words';
 
+/** Counts the scenes: one that was left while its ground was still loading must not begin any more. */
+let visit = 0;
 let menu: Panel | null = null, view: View | null = null, play: Play | null = null;
 const seasonOf = (ctx: Ctx): number => { const s = loadIsle(ctx); return s ? new Isle(s).season : 0; };
 
@@ -32,7 +34,9 @@ export default defineGame({
       controls: 'none',
       async enter(ctx: Ctx) {
         const lang = langOf(ctx), fire = dress(ctx), s = loadIsle(ctx);
+        const mine = ++visit;
         await ctx.load(['land' + seasonOf(ctx)]);
+        if (mine !== visit) return;
         ctx.audio.music('title', { volume: 0.5 });
         view = new View(ctx, new Isle(s ?? fresh(Date.now(), 7)), fire, () => hourOf(ctx));
         view.shoot('title', { x: 0, y: 2.6, z: -2 }); view.jump();
@@ -49,8 +53,9 @@ export default defineGame({
       controls: 'none',
       async enter(ctx: Ctx, data?: unknown) {
         // A new day can bring a new season: the ground of the next one is fetched when that is near.
-        const s = loadIsle(ctx), now = seasonOf(ctx);
+        const s = loadIsle(ctx), now = seasonOf(ctx), mine = ++visit;
         await ctx.load(['land' + now, ...(s && s.day % 7 === 0 ? ['land' + ((now + 1) % 4)] : [])]);
+        if (mine !== visit) return;
         play = new Play(ctx, !!(data as { home?: boolean } | undefined)?.home);
       },
       update(_ctx: Ctx, dt: number) { play?.update(dt); },
