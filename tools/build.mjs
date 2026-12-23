@@ -88,6 +88,12 @@ if (isMain) {
   };
   walk(gameDir, '');
 } else sources.set('main.ts', gameFile);
+// Ten threads build on one computer: wait for a turn (at most two heavy jobs on the machine at once), where the
+// turnstile of the game threads is there. The place is given back when this process ends.
+try {
+  const { turn } = await import('../games/subgame/art-tool/heavy.mjs');
+  await turn('build ' + name);
+} catch (e) { if (e?.code !== 'ERR_MODULE_NOT_FOUND') throw e; }
 // Type check before anything is built. MW_SKIP_CHECK=1 leaves it out; such a build is marked as unchecked.
 const checked = process.env.MW_SKIP_CHECK !== '1';
 if (checked) {
