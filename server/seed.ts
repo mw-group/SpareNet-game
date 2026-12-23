@@ -27,6 +27,7 @@ const LAUNCH = [
   { id: 'hedgehog-basket', title: "Hedgehog's Basket", blurb: 'Two numbers tell what lies under the leaves.', category: 'puzzle', orientation: 'portrait', a: '#5d7d4a', b: '#ffd27a', minutes: 5 },
   { id: 'mochi-toss', title: 'Mochi Toss', blurb: 'Throw sticky mochi to glue a wobbly road together, then let the little rice ball roll home to its lunch box.', category: 'puzzle', orientation: 'landscape', a: '#f6a25e', b: '#fffaf0', minutes: 5 },
   { id: 'karakuri-clash', title: 'Karakuri Clash', blurb: 'Four jointed puppets fight for the top of the board.', category: 'action', orientation: 'landscape', a: '#a31f22', b: '#ffcf5a', minutes: 5, players: 2 },
+  { id: 'tallow-hollow', title: 'Tallow Hollow', blurb: 'One night in a candle makers\' town where the wax walks. Find the keys, follow the voice on the radio and light the great candle.', category: 'shooter', orientation: 'landscape', a: '#1c2150', b: '#ffb347', minutes: 25, rating: '15' },
 ];
 
 export async function seed(db: Db, opts: { demo?: boolean } = {}): Promise<void> {
