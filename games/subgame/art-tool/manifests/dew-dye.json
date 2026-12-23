@@ -101,6 +101,50 @@
    "prompt": "A red ladybug with black spots seen from above, head up, two open eyes, both clear wings spread wide. Only this one ladybug, on an empty transparent background: no people, no scenery, no other objects."
   },
   {
+   "name": "bugBody",
+   "file": "assets/bugBody.png",
+   "size": [
+    36,
+    62
+   ],
+   "ref": "awake",
+   "refUse": "part",
+   "prompt": "The body of the ladybug of the reference seen from straight above, head at the top: black round head with two open eyes and two short antennae, the black collar with its two cream patches, and the bare dark segmented back below it. No red wing cases, no clear wings, no legs. It will be one part of a jointed paper puppet: only this part, nothing else. No people, no scenery, no other objects."
+  },
+  {
+   "name": "bugShell",
+   "file": "assets/bugShell.png",
+   "size": [
+    26,
+    44
+   ],
+   "ref": "awake",
+   "refUse": "part",
+   "prompt": "One single red wing case of the ladybug of the reference, the left one, seen from straight above and closed: exactly one half of a smooth round red dome with four black spots, its straight inner edge on the right side, its curved outer edge on the left side. No body, no head, no legs, no clear wing. It will be one part of a jointed paper puppet: only this part, nothing else. No people, no scenery, no other objects."
+  },
+  {
+   "name": "bugWing",
+   "file": "assets/bugWing.png",
+   "size": [
+    52,
+    28
+   ],
+   "ref": "awake",
+   "refUse": "part",
+   "prompt": "One single clear wing of the ladybug of the reference, the left one, stretched out flat to the left: the narrow root at the right end, the broad rounded tip at the left end, fine pale veins, faint pearl shine. No body, no red wing case, no legs. It will be one part of a jointed paper puppet: only this part, nothing else. No people, no scenery, no other objects."
+  },
+  {
+   "name": "bugLeg",
+   "file": "assets/bugLeg.png",
+   "size": [
+    24,
+    12
+   ],
+   "ref": "awake",
+   "refUse": "part",
+   "prompt": "One single thin black leg of the ladybug of the reference, lying from right to left: the thick upper end at the right, one knee in the middle, the small foot at the left end. No body, no wings. It will be one part of a jointed paper puppet: only this part, nothing else. No people, no scenery, no other objects."
+  },
+  {
    "name": "s",
    "file": "assets/s.png",
    "size": [
@@ -208,8 +252,8 @@
    "name": "bigleaf",
    "file": "assets/bigleaf.png",
    "size": [
-    500,
-    170
+    540,
+    146
    ],
    "prompt": "One very wide long green leaf lying from left to right, seen from slightly above, juicy green, a lighter vein along its middle and fine side veins, a few tiny water beads near its edge. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, fresh morning garden colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
    "plain": true,
@@ -219,8 +263,8 @@
    "name": "stem",
    "file": "assets/stem.png",
    "size": [
-    30,
-    130
+    22,
+    150
    ],
    "prompt": "One short thick straight green flower stem standing upright, plain, no leaves, no blossom. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, fresh morning garden colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
    "plain": true,
@@ -230,12 +274,17 @@
    "name": "track",
    "file": "assets/track.png",
    "size": [
-    664,
+    430,
     62
    ],
    "prompt": "One very long low pill shaped groove carved into light green painted wood, seen straight from the front, lying from left to right, fully rounded ends, a darker green rim, the inside pale green, plain and completely blank. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, fresh morning garden colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
    "plain": true,
-   "fill": true
+   "skin": [
+    34,
+    28,
+    34,
+    28
+   ]
   },
   {
    "name": "knob",

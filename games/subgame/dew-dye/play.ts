@@ -1,7 +1,9 @@
 // Dew & Dye, the garden itself: aiming, the flight of a shot, and showing what the rules answer.
 
 import type { Actor, Ctx } from '../../../engine/api/core';
-import { BLUE, clamp, CREAM, easeBack, easeIn, easeOut, GOLD, GREEN, Group, L, mix, MOSS, RED, Stage, W } from './kit';
+import { Bug } from './bug';
+import * as FX from './effects';
+import { clamp, CREAM, easeBack, easeIn, easeOut, GOLD, GREEN, Group, L, mix, RED, Stage } from './kit';
 import { LEVELS } from './levels';
 import { DEW, look } from './look';
 import { branch, garden, Panel, progress, showHelp, startMusic, total } from './pieces';
@@ -12,6 +14,8 @@ const HUD_Y = 622;
 const SLIDE_TOP = -490;
 const SLIDE_Y = -574;
 const REACH = 300;
+/** Where ladybugs that are awake sit. */
+const EDGE_Y = 572;
 const CANCEL_Y = -648;
 const NEXT = { x: -232, y: -408 };
 
@@ -39,14 +43,14 @@ export function playScene(ctx: Ctx, data?: unknown): void {
   // ── garden and head-up display ──
   garden(s);
   branch(s, TOP + 48);
-  s.box(0, HUD_Y + 8, W + 40, 132, MOSS, L.hud - 2);
-  s.box(0, HUD_Y - 58, W + 40, 6, '#4d7a60', L.hud - 2);
-  s.text(-262, HUD_Y + 6, s.say('level', index), 30, CREAM, L.hud);
+  s.pic('bar', 0, HUD_Y + 14, L.hud - 2);
+  s.sign(-256, HUD_Y + 8, s.say('level', index), 31, CREAM, L.hud);
   const bugIcon = new Group(ctx, look('awake'), -70, HUD_Y + 4, L.hud);
-  const bugText = s.text(-14, HUD_Y + 4, String(asleep), 42, '#ffffff', L.hud);
-  const scoreText = s.text(140, HUD_Y + 6, '0', 34, CREAM, L.hud);
-  s.button(296, HUD_Y + 6, 92, 64, '', '#3f6b54', L.hud, 'pause', () => pause());
-  for (const x of [287, 305]) s.box(x, HUD_Y + 6, 8, 28, CREAM, L.hud + 1, 3);
+  bugIcon.scale = 0.8;
+  bugIcon.refresh();
+  const bugText = s.sign(-14, HUD_Y + 8, String(asleep), 40, CREAM, L.hud);
+  const scoreText = s.sign(140, HUD_Y + 8, '0', 34, GOLD, L.hud);
+  s.icon('btn-menu', 300, HUD_Y + 6, 0.95, L.hud, 'pause', () => pause());
 
   // ── the drops ──
   const drops: Record<number, Group> = {};
@@ -60,23 +64,22 @@ export function playScene(ctx: Ctx, data?: unknown): void {
   const leaf = new Group(ctx, look('leaf'), NEXT.x, NEXT.y - 6, L.hud);
   leaf.scale = 1.15;
   leaf.refresh();
-  s.box(FROM.x, FROM.y - 60, 16, 110, '#5fa857', L.vine);
+  s.pic('stem', FROM.x, FROM.y - 74, L.vine);
   const flower = new Group(ctx, look('flower'), FROM.x, FROM.y, L.hud, ['flower']);
   let heldView = new Group(ctx, look(held), FROM.x, FROM.y, L.hud + 2, ['held', held]);
   let nextView: Group | null = new Group(ctx, look(next), NEXT.x, NEXT.y, L.hud + 2, ['next', next]);
   nextView.scale = 0.72;
   nextView.refresh();
-  s.text(NEXT.x, NEXT.y - 76, s.say('next'), 24, '#3d6b4d', L.hud);
-  const shotText = s.text(232, NEXT.y, String(shots), 62, '#3d6b4d', L.hud);
-  s.text(232, NEXT.y - 76, s.say('shots'), 24, '#3d6b4d', L.hud);
+  s.text(NEXT.x, NEXT.y - 76, s.say('next'), 25, CREAM, L.hud);
+  const shotText = s.sign(232, NEXT.y, String(shots), 62, CREAM, L.hud);
+  s.text(232, NEXT.y - 76, s.say('shots'), 25, CREAM, L.hud);
   ctx.world.spawn({ x: NEXT.x, y: NEXT.y, tags: ['button', 'swap'] });
 
   // ── the thumb's track ──
-  s.box(0, SLIDE_Y, REACH * 2 + 66, 60, '#6da862', L.hud, 30);
-  s.box(0, SLIDE_Y, REACH * 2 + 54, 48, '#cbe8b9', L.hud, 24);
-  for (let i = -6; i <= 6; i++) s.box((i * REACH) / 6, SLIDE_Y, 3, i % 3 ? 12 : 24, '#8fc27f', L.hud, 1);
-  const knob = [s.dot(0, SLIDE_Y - 3, 34, '#3d6b4d', L.hud + 1), s.dot(0, SLIDE_Y, 31, CREAM, L.hud + 1), s.dot(0, SLIDE_Y, 12, RED, L.hud + 1)];
-  const note = s.text(0, -646, s.say('slide'), 23, '#33603f', L.hud);
+  s.skin('track', 0, SLIDE_Y, 672, 62, L.hud);
+  for (let i = -6; i <= 6; i++) s.box((i * REACH) / 6, SLIDE_Y, 4, i % 3 ? 12 : 24, '#3f6b4c88', L.hud, 2);
+  const knob = [s.pic('knob', 0, SLIDE_Y, L.hud + 1)];
+  const note = s.text(0, -646, s.say('slide'), 24, CREAM, L.hud);
 
   const showShots = (): void => { shotText.setText(String(shots)); };
   const turnTo = (a: number): void => {
@@ -87,7 +90,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
   };
 
   // ── the dotted line, and what the shot would do ──
-  const dots = Array.from({ length: 48 }, () => s.dot(5000, 0, 6, '#3f7f5c', L.effect));
+  const dots = Array.from({ length: 48 }, () => s.dot(5000, 0, 6.5, '#ffffff', L.effect));
   let ghost: Actor[] = [];
   let ghostKey = '';
   let flight: Flight | null = null;
@@ -101,7 +104,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
   const showAim = (): void => {
     flight = fly(field, angle);
     const gap = 36;
-    let skip = 62, n = 0;
+    let skip = 62 + ((ctx.time.now * 30) % gap), n = 0;
     for (let i = 1; i < flight.points.length; i++) {
       const a = flight.points[i - 1], b = flight.points[i];
       const long = Math.hypot(b.x - a.x, b.y - a.y);
@@ -129,7 +132,10 @@ export function playScene(ctx: Ctx, data?: unknown): void {
 
   const wait = (t: number): Promise<void> => s.run(t, () => undefined);
 
+  /** A swap asked for while a shot is still under way happens right after it. */
+  let swapLater = false;
   const swap = (): void => {
+    if (busy) swapLater = !swapLater;
     if (busy || !nextView) return;
     sound('swap');
     [held, next] = [next, held];
@@ -150,62 +156,104 @@ export function playScene(ctx: Ctx, data?: unknown): void {
   };
   tagHeld();
 
+  // Sleepers breathe, each in its own time.
+  s.each(() => {
+    for (const cell in drops) {
+      const g = drops[cell];
+      if (kindOf[cell] !== 'l' || g.scale < 0.95) continue;
+      g.scale = 1 + 0.022 * Math.sin(ctx.time.now * 1.5 + Number(cell));
+      g.refresh();
+    }
+  });
+  /** A drop arrives: the drops around it give way and swing back once. */
+  const press = (x: number, y: number, not: number): void => {
+    const hit = Object.keys(drops).map(Number).filter((c) => c !== not && Math.hypot(xOf(c) - x, yOf(c) - y) < 170).map((c) => {
+      const dx = xOf(c) - x, dy = yOf(c) - y, far = Math.hypot(dx, dy);
+      return { c: c, g: drops[c], dx: dx / far, dy: dy / far, most: 9 * (1 - far / 190) };
+    });
+    void s.run(0.3, (k) => {
+      const e = Math.sin(easeOut(k) * Math.PI);
+      for (const h of hit) if (drops[h.c] === h.g) h.g.at(xOf(h.c) + h.dx * h.most * e, yOf(h.c) + h.dy * h.most * e);
+    });
+  };
+
+  /** Ladybugs that are awake: they sit on the upper edge of the garden and stroll there. */
+  const up: Bug[] = [];
+  const all = asleep;
+  const place = (n: number): number => (all < 2 ? 0 : -300 + (n * 600) / (all - 1));
+
   /** A ladybug opens its wings and flies up to the counter. */
   const wake = (x: number, y: number, late: number): void => {
-    const g = new Group(ctx, look('awake'), x, y, L.fly);
-    g.scale = 0.01;
-    g.refresh();
-    const bend = ctx.random.range(-170, 170);
-    void s.run(0.22, (k) => { g.scale = Math.max(0.01, 1.25 * easeBack(k)); g.at(x, y); }, late)
-      .then(() => { sound('wake', ctx.random.range(0.94, 1.12)); s.spark(x, y, GOLD, 7, 300, 200); })
-      .then(() => s.run(0.75, (k) => {
-        const e = easeIn(k);
-        g.angle = 14 * Math.sin(k * 26);
-        g.scale = mix(1.25, 0.8, k);
-        g.at(mix(x, -70, e) + bend * Math.sin(k * Math.PI), mix(y, HUD_Y, e));
-      }))
-      .then(() => {
-        g.kill();
-        asleep--;
-        bugText.setText(String(asleep));
-        void s.run(0.2, (k) => { bugIcon.scale = 1 + 0.35 * Math.sin(k * Math.PI); bugIcon.refresh(); });
-      });
+    const n = up.length, home = place(n), room = Math.min(40, 260 / all);
+    const bug = new Bug(s, x, y, L.fly, 0.9);
+    up.push(bug);
+    bug.angle = ctx.random.range(-40, 40);
+    void s.run(0.01, () => undefined, late).then(async () => {
+      sound('wake', ctx.random.range(0.94, 1.12));
+      s.fx.burst(FX.awake, x, y);
+      const light = s.fx.trail(bug.actor, { effect: FX.gold, rate: 14 });
+      await bug.fly(home, EDGE_Y, 1.15, ctx.random.range(60, 130) * (home > x ? 1 : -1), 0.82);
+      light.stop();
+      asleep--;
+      bugText.setText(String(asleep));
+      void s.run(0.24, (k) => { bugIcon.scale = 0.8 * (1 + 0.3 * Math.sin(k * Math.PI)); bugIcon.refresh(); });
+      if (!leaving) bug.stroll(home - room, home + room);
+    });
+  };
+  /** The garden is awake: they all fly off, one after the other. */
+  let leaving = false;
+  const flyOff = (): void => {
+    leaving = true;
+    up.forEach((bug, i) => void s.run(0.01, () => undefined, 0.2 + i * 0.09).then(() => {
+      const side = i % 2 ? 1 : -1;
+      return bug.fly(side * ctx.random.range(80, 260), ctx.random.range(-60, 240), 1, side * 90, 1.1);
+    }).then(() => bug.fly(ctx.random.range(-300, 300), 780, 1.1, 120 * (i % 2 ? 1 : -1), 1.1)).then(() => bug.kill()));
   };
 
   const shoot = async (): Promise<void> => {
     if (busy || covered || shots <= 0) return;
     const path = fly(field, angle);
     hideAim();
-    if (path.cell < 0) { sound('nope'); s.shout(0, -300, s.say('noRoom'), 38, '#ffffff'); return; }
+    if (path.cell < 0) { sound('nope'); s.shout(0, -300, s.say('noRoom'), 38, CREAM); return; }
     busy = true;
     mark?.kill();
     shots--;
     used++;
     showShots();
     sound('shoot', ctx.random.range(0.95, 1.06));
-    void s.run(0.16, (k) => { flower.scale = 1 - 0.14 * Math.sin(k * Math.PI); flower.refresh(); });
+    // The flower is pushed back by the shot and swings forward again.
+    const kick = (angle * Math.PI) / 180;
+    void s.run(0.34, (k) => {
+      const e = Math.sin(easeOut(k) * Math.PI);
+      flower.scale = 1 - 0.1 * e;
+      flower.at(FROM.x - 16 * e * Math.sin(kick), FROM.y - 16 * e * Math.cos(kick));
+    });
     const shot = heldView, color = held;
     shot.layer = L.fly;
+    s.fx.burst(FX.leaves, FROM.x, FROM.y + 20);
+    const light = s.fx.trail(shot.parts[0].a, { effect: FX.trail(color), rate: 90, layer: L.fly - 1 });
     for (let i = 1; i < path.points.length; i++) {
       const a = path.points[i - 1], b = path.points[i];
       const long = Math.hypot(b.x - a.x, b.y - a.y);
       if (long > 1) await s.run(long / 2300, (k) => shot.at(mix(a.x, b.x, k), mix(a.y, b.y, k)));
-      if (i < path.points.length - 1) sound('bounce', 1, 0.5);
+      if (i < path.points.length - 1) { sound('bounce', 1, 0.5); s.fx.burst(FX.edge, b.x, b.y); }
     }
     const tx = xOf(path.cell), ty = yOf(path.cell);
     const x0 = shot.x, y0 = shot.y;
     const o = land(field, path.cell, color);
     sound('stick', 1, 0.7);
     await s.run(0.06, (k) => shot.at(mix(x0, tx, k), mix(y0, ty, k)));
+    light.stop();
     shot.kill();
     const views = put(path.cell, color);
+    press(tx, ty, path.cell);
     field = o.field;
     void s.run(0.18, (k) => { views.squash = 1 - 0.18 * Math.sin(k * Math.PI); if (views.parts.length) views.refresh(); });
 
     if (o.dyed.length) {
       sound('dye');
       for (const d of o.dyed) {
-        s.spark(xOf(d.cell), yOf(d.cell), DEW[color][0], 6, 260, 500);
+        s.fx.burst(FX.dyed(color), xOf(d.cell), yOf(d.cell));
         const g = put(d.cell, d.color);
         void s.run(0.22, (k) => { if (g.parts.length) { g.scale = Math.max(0.3, easeBack(k)); g.refresh(); } });
       }
@@ -219,12 +267,12 @@ export function playScene(ctx: Ctx, data?: unknown): void {
       const g = drops[order[i]];
       const now = o.dyed.filter((d) => d.cell === order[i])[0]?.color ?? kindOf[order[i]] ?? color;
       sound('pop', 0.85 + Math.min(12, i) * 0.07, 0.8);
-      s.spark(g.x, g.y, DEW[now][0], 7, 420, 800);
+      s.fx.burst(FX.pop(now), g.x, g.y);
       g.kill();
       delete drops[order[i]];
       await wait(step);
     }
-    o.woken.forEach((c, i) => { drops[c].kill(); delete drops[c]; s.spark(xOf(c), yOf(c), '#ffffff', 8, 320, 500); wake(xOf(c), yOf(c), i * 0.08); });
+    o.woken.forEach((c, i) => { drops[c].kill(); delete drops[c]; s.fx.burst(FX.pop('l'), xOf(c), yOf(c)); wake(xOf(c), yOf(c), i * 0.08); });
     if (o.fallen.length) {
       if (o.fallen.length > 3) sound('fall');
       o.fallen.forEach((c) => {
@@ -237,13 +285,12 @@ export function playScene(ctx: Ctx, data?: unknown): void {
         g.layer = L.drop + 1;
         void s.run(0.95, (k) => { const t = k * 0.95; g.at(x + vx * t, y + up * t - 1500 * t * t); g.fade(1 - easeIn(k)); }).then(() => g.kill());
       });
-      if (o.fallen.length > 5) ctx.camera.shake(3, 0.15);
     }
     const points = pointsOf(o) + (o.woken.length + fallenBugs) * PER_BUG;
     if (points) {
       const from = score;
       score += points;
-      s.shout(clamp(tx, -260, 260), clamp(ty, -200, 420), '+' + points, clamp(34 + points / 14, 36, 72), points > 250 ? GOLD : '#ffffff', 0.3);
+      s.shout(clamp(tx, -260, 260), clamp(ty, -200, 420), '+' + points, clamp(34 + points / 14, 36, 72), points > 250 ? GOLD : CREAM, 0.3);
       void s.run(0.4, (k) => scoreText.setText(String(Math.round(mix(from, score, easeOut(k))))));
     }
     kinds();
@@ -260,6 +307,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
     }
     await bringUp(drop);
     busy = false;
+    if (swapLater) { swapLater = false; swap(); }
   };
   const bringUp = async (drop: Group): Promise<void> => {
     await s.run(0.14, (k) => { drop.scale = mix(0.72, 1, k); drop.at(mix(NEXT.x, FROM.x, k), mix(NEXT.y, FROM.y, k) + 30 * Math.sin(k * Math.PI)); });
@@ -294,11 +342,11 @@ export function playScene(ctx: Ctx, data?: unknown): void {
     if (covered) { mode = ''; hideAim(); return; }
     if (p.pressed && !p.down) {
       // A tap within one frame.
-      if (!busy && Math.hypot(p.x - NEXT.x, p.y - NEXT.y) < 84) { swap(); return; }
+      if (Math.hypot(p.x - NEXT.x, p.y - NEXT.y) < 84) { swap(); return; }
     }
     if (p.pressed && p.down) {
       mode = '';
-      if (Math.hypot(p.x - NEXT.x, p.y - NEXT.y) < 84) { if (!busy) swap(); return; }
+      if (Math.hypot(p.x - NEXT.x, p.y - NEXT.y) < 84) { swap(); return; }
       if (p.y < SLIDE_TOP) mode = 'slide';
       else if (p.y > FROM.y + 70 && p.y < TOP + 60) mode = 'point';
     }
@@ -314,8 +362,8 @@ export function playScene(ctx: Ctx, data?: unknown): void {
       off = false;
       turnTo(angle + lean * dt * (still < 0.25 ? 14 : 70));
     } else still = 0;
-    if (busy) { hideAim(); return; }
     if (ctx.input.pressed('swap')) { swap(); return; }
+    if (busy) { hideAim(); return; }
     if (ctx.input.pressed('shoot')) { mode = 'keys'; void shoot(); return; }
     note.setText(s.say(off && mode && mode !== 'keys' && p.down ? 'cancel' : 'slide'));
     if (released && (mode === 'slide' || mode === 'point')) {
@@ -332,7 +380,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
   const pause = (): void => {
     if (covered || (busy && !shots) || !bugs(field)) return;
     covered = true;
-    const p = new Panel(s, 640, s.say('paused'), BLUE);
+    const p = new Panel(s, 640, s.say('paused'));
     p.button(0, 170, 420, 92, s.say('goOn'), RED, 'resume', () => { p.close(); covered = false; });
     p.button(0, 50, 420, 80, s.say('help'), GREEN, 'help', () => { p.close(); showHelp(s, () => { covered = false; }); });
     p.button(0, -60, 420, 80, s.say('again'), GREEN, 'again', () => restart(index));
@@ -341,12 +389,14 @@ export function playScene(ctx: Ctx, data?: unknown): void {
 
   const won = async (): Promise<void> => {
     // Every shot left is worth points.
-    await wait(0.9);
+    await wait(1.5);
+    flyOff();
+    await wait(0.5);
     const stars = starsOf(level, shots);
     for (let i = shots; i > 0; i--) {
       shotText.setText(String(i - 1));
       sound('pop', 1 + (shots - i) * 0.05, 0.6);
-      s.spark(232, NEXT.y, [GOLD, '#f0605f', '#4f97ea'][i % 3], 8, 520, 500);
+      s.fx.burst(FX.spare, 232, NEXT.y);
       score += PER_SHOT;
       scoreText.setText(String(score));
       await wait(0.08);
@@ -362,17 +412,17 @@ export function playScene(ctx: Ctx, data?: unknown): void {
     sound('win');
     covered = true;
     const last = index === LEVELS.length;
-    const p = new Panel(s, 660, last ? s.say('all') : s.say('won'), RED);
+    const p = new Panel(s, 660, last ? s.say('all') : s.say('won'));
     for (let i = 0; i < 3; i++) {
       p.icon('nostar', (i - 1) * 140, 190 + (i === 1 ? 24 : 0), 1.9);
       if (i < stars) void wait(0.3 + i * 0.28).then(() => {
         const g = p.icon('star', (i - 1) * 140, 190 + (i === 1 ? 24 : 0), 0.01);
         sound('star', 1 + i * 0.12);
-        s.spark(g.x, g.y, GOLD, 10, 420, 500);
+        s.fx.burst(FX.starLands, g.x, g.y, { layer: L.panel + 2 });
         return s.run(0.25, (k) => { g.scale = Math.max(0.01, 1.9 * easeBack(k)); g.refresh(); });
       });
     }
-    p.text(0, 78, s.say('score', score), 50);
+    p.sign(0, 78, s.say('score', score), 46);
     if (score > old && old) p.text(0, 24, s.say('record'), 28, RED);
     p.button(0, -60, 440, 100, last ? s.say('toLevels') : s.say('nextLevel'), RED, 'next', () => {
       void ctx.platform.ads.break().then(() => { if (last) ctx.goto('levels'); else restart(index + 1); });
@@ -386,7 +436,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
     sound('lose');
     covered = true;
     const offered = !helped && ctx.platform.ads.rewardReady;
-    const p = new Panel(s, offered ? 620 : 500, s.say('lost'), MOSS);
+    const p = new Panel(s, offered ? 620 : 500, s.say('lost'));
     const top = offered ? 190 : 130;
     p.icon('l', -165, top, 1.1);
     p.text(28, top, s.say('left', bugs(field)), 34);
@@ -423,7 +473,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
     showHelp(s, () => { covered = false; saved.seen = true; ctx.save.set('progress', saved); begin(); });
   } else if (hint && !(saved.stars[index - 1] > 0)) {
     covered = true;
-    const p = new Panel(s, 500, s.say(hint[0]), BLUE);
+    const p = new Panel(s, 500, s.say(hint[0]));
     if (index === 2) p.mixes(120);
     else if (index === 11) { p.icon('b', -90, 120, 1.1); p.text(-28, 120, '+', 34); p.icon('w', 34, 120, 1.1); p.text(92, 120, '=', 34); p.icon('b', 150, 120, 1.1); }
     else p.icon('s', 0, 120, 1.5);

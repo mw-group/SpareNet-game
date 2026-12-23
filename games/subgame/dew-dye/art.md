@@ -1,45 +1,49 @@
-# 《染露珠》图片清单
+# 《染露珠》画面说明
 
-现在画面全部由程序用形状画出来，没有图片也能玩。图片做好后放进 `assets/`，再在 `look.ts` 的 `IMAGES` 里加一行（例如 `l: 'l.png'`），那一样东西就换成图片，其余的不受影响。
+画面 = Codex 画的图片 + 引擎里的字体和粒子。每张图片怎么要的，全在 `../art-tool/manifests/dew-dye.json`；显示尺寸在 `look.ts` 的 `SIZES`（文件是 3 倍大）。
 
-显示尺寸写在 `look.ts` 的 `SIZES` 里，文件做成 3 倍大。画布四边按显示尺寸留 2 像素空白，主体居中，全部透明背景。
+重画一张：在 Mac 上 `node games/subgame/art-tool/draw.mjs --game dew-dye --only 名字 --redo --wait`。
 
-每条提示词都以东西本身开头，再接上这一段画风，最后一句不能省：
+## 画风
 
-> Smooth glossy 3D game icon, soft light from the upper left, clean edges, no outline, no text, no logo, no border, no ground shadow, transparent background, centred. Only this object, no people, no scenery.
+清晨的花园。背景安静、偏灰、对比低；露珠、瓢虫和按钮是最鲜艳、最亮的东西。
 
-## 第一批：六色露珠（决定手感，要一起画、一起看）
+| 材料 | 用在哪里 |
+| --- | --- |
+| 亮面水珠 | 六色露珠、睡着的瓢虫外面那一颗 |
+| 糖果一样的珐琅，米色细边 | 按钮、滑钮、选关的小牌 |
+| 绿漆木板，下沿有藤 | 顶栏、标题牌、滑槽 |
+| 米色手工纸，藤蔓外框 | 面板 |
 
-六种颜色靠颜色和中间的白色记号两样来区分，看不清颜色的人只靠记号，所以记号必须大、纯白、一模一样粗，不能省。混合色的记号就是两种原色的记号叠在一起。七颗露珠的大小和圆度必须完全相同。
+## 不能改的规则
 
-| 名字 / 文件 | 显示尺寸 | 提示词 |
-| --- | --- | --- |
-| `r` / r.png | 76×76 | A perfectly round red water drop, a bold white dot in the middle. |
-| `y` / y.png | 76×76 | A perfectly round yellow water drop, a bold white horizontal bar in the middle. |
-| `b` / b.png | 76×76 | A perfectly round blue water drop, a bold white vertical bar in the middle. |
-| `o` / o.png | 76×76 | A perfectly round orange water drop, a bold white horizontal bar with a white dot on its centre. |
-| `p` / p.png | 76×76 | A perfectly round purple water drop, a bold white vertical bar with a white dot on its centre. |
-| `g` / g.png | 76×76 | A perfectly round green water drop, a bold white plus sign in the middle. |
-| `w` / w.png | 76×76 | A perfectly round clear colourless water drop, very pale blue, no mark in it. |
+- 六色露珠靠颜色和中间的白色记号两样来区分：红是点，黄是横，蓝是竖，混合色的记号是两种原色叠在一起。重画时白色记号不能省，七颗露珠大小必须相同（清单里的 `twin`）。
+- `flower` 会跟着瞄准方向转，喷嘴朝正上方，花心在转动中心（清单里的 `hub`）。
+- 按钮、面板、标题牌会被拉伸，四边不能有不对称的装饰（尺寸在 `look.ts` 的 `EDGES`）。
 
-## 第二批：瓢虫、石子和花
+## 动作
 
-| 名字 / 文件 | 显示尺寸 | 提示词 |
-| --- | --- | --- |
-| `l` / l.png | 76×76 | A red ladybug with black spots seen from above, eyes closed, curled up inside a perfectly round pale green water drop. |
-| `awake` / awake.png | 76×76 | A red ladybug with black spots seen from above, head up, eyes open, both clear wings spread wide. |
-| `s` / s.png | 76×76 | A perfectly round smooth grey pebble with two small dents. |
-| `flower` / flower.png | 150×170 | A pink flower seen straight from the front, eight round petals around a large flat empty yellow centre, a short yellow spout pointing up from the centre past the top petals. |
-| `leaf` / leaf.png | 100×100 | A single round green leaf seen from above, one pale vein from corner to corner. |
-| `star` / star.png | 50×50 | A plump golden eight-pointed star. |
-| `nostar` / nostar.png | 50×50 | A flat pale grey-green eight-pointed star, the same shape as the golden one. |
+瓢虫是关节人偶，在 `bug.ts`：`bugBody` 身体，`bugShell` 半边红壳，`bugWing` 半边薄翅，`bugLeg` 一条腿。只画左边，右边镜像。
 
-`flower` 会跟着瞄准方向转动，喷嘴必须朝正上方，花心在画布正中央（转动中心就在那里）。
+| 动作 | 样子 |
+| --- | --- |
+| 睡 | 在露珠里慢慢呼吸，每只节奏不同 |
+| 醒 | 壳向两边打开，薄翅伸出，沿弧线飞，头朝飞行方向 |
+| 落下 | 收翅合壳，停在顶栏下沿 |
+| 走 | 六条腿三条一组交替，先原地转身再走，走走停停 |
+| 过关 | 一只接一只起飞，在花园里绕一下再飞走 |
+| 标题 | 在大叶子上散步，过一会儿飞一圈回来 |
 
-## 封面（给网站用，不进游戏）
+露珠碰上来时，周围的露珠让开一点再回来，只有一次。花发射时往后退一下。没有镜头晃动，没有闪烁。
 
-| 文件 | 尺寸 | 透明 | 提示词 |
-| --- | --- | --- | --- |
-| cover.png | 1200×675 | 否 | A cluster of round red, yellow, blue, orange, green and purple dew drops hanging from a leafy green branch, two red ladybugs asleep inside clear drops, one ladybug flying off with open wings, a pink flower below shooting a yellow drop upwards, pale green morning garden, soft sunlight, empty space on the left for a title, no people, no text. |
+## 粒子（`effects.ts`）
 
-封面不接上面的画风段。卡片颜色：`#57bd68`（叶绿）和 `#f0605f`（瓢虫红）。
+水花用露珠自己的颜色；染色是颜色化开的一团；瓢虫醒来是金色的光和几颗星。都在一秒以内。花园本身很亮，所以只有金色和白色发光。
+
+## 字体
+
+标题、按钮、数字用圆头毛笔字（中文 `sign-zh`，日英 `sign`），说明文字用 `body`。文字改过以后要重做字体文件：`node tools/fonts.mjs games/subgame/dew-dye`。
+
+## 封面
+
+`cover.png`，1200×675，不进游戏。

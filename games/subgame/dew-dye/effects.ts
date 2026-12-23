@@ -1,6 +1,6 @@
 // What every event in the garden looks like in particles: water in the colour of the drop, light, petals.
 // The garden is bright, so only gold and white glow. Short bursts, nothing flickers.
-import type { ParticleDef } from '../../../../engine/api/fx';
+import type { ParticleDef } from '../../../engine/api/fx';
 import { DEW } from './look';
 
 /** A drop bursts: its water flies, a ring of light stays a moment. */
