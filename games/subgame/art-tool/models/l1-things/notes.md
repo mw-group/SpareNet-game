@@ -22,3 +22,5 @@ The open chest includes 22 triangles in its separate lit surface. The far letter
 ## Remaining compromises
 
 The far crown is more pointed. The well’s stone pattern repeats at the sides. The open lid was turned to hang on the back edge afterwards. Fitted pieces meet inside their sockets, especially the windlass and the grip.
+
+The paintings distance foundry joiner tailor lie here as JPEG. The scripts read PNG: before a rebuild turn them back with `sips -s format png x.jpg --out x.png`.

@@ -26,3 +26,5 @@ The two board rods straddle the centreline of the single reference rod. The lamp
 The heather still looks faceted up close. At 60 m the mine softens and the crane loses some of its winch and foot silhouette. I checked stills at a simulated 60 m. The transition still needs an in-game motion test.
 
 Run `node blender.mjs make.py` in the parent directory to rebuild from the three source paintings. Add `-- audit proof` to inspect the geometry and reimport each export. `python3 verify.py` checks the GLBs against the original files in `refs/`.
+
+The paintings details rock trims lie here as JPEG. The scripts read PNG: before a rebuild turn them back with `sips -s format png x.jpg --out x.png`.

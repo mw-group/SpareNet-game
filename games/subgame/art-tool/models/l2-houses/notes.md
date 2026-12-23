@@ -21,3 +21,5 @@ Shells count connected surfaces after welding coincident positions across UV and
 The longhouse reference omitted the stable door and bench. I put the stable entrance left of the house door and the bench between the front windows.
 
 The far wheel loses the curve of its spokes and the pump loses its separate outlet. The slate pattern repeats most visibly on the longhouse. I checked the switch in still renders. It still needs a moving-camera check in the game.
+
+The paintings foundry joinery quarry lie here as JPEG. The scripts read PNG: before a rebuild turn them back with `sips -s format png x.jpg --out x.png`.

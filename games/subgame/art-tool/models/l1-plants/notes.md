@@ -21,3 +21,5 @@ The sheet shows the plants at the soil line. The files retain the buried section
 The sharpest bends in the grass and cabbage still look angular up close. Some wheat ears and flower stems become very thin when viewed edge-on.
 
 Rebuild from the project folder with `node blender.mjs make.py`.
+
+The paintings paint/flowers paint/leaves paint/straw lie here as JPEG. The scripts read PNG: before a rebuild turn them back with `sips -s format png x.jpg --out x.png`.
