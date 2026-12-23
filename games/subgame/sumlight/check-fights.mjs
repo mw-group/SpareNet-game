@@ -17,9 +17,25 @@ const runs = Number(process.argv[2] ?? 24);
 const PEOPLE = { new: { dodge: 0.3, knows: 0.6, keep: false }, good: { dodge: 0.85, knows: 0.92, keep: true } };
 const far = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 
+/** Walks towards a point and round what stands in the way. */
+function around(a, x, y) {
+  let dx = x - a.x, dy = y - a.y; const n = Math.hypot(dx, dy) || 1;
+  if (n < 6) return { x: 0, y: 0, use: false };
+  dx /= n; dy /= n;
+  const blocks = [...a.pillars.map(([px, py, r]) => ({ x: px, y: py, r })), ...a.things.filter((t) => t.kind !== 'plank' && t.kind !== 'weight').map((t) => ({ x: t.x, y: t.y, r: 28 }))].filter((b) => Math.hypot(b.x - x, b.y - y) > b.r + 12);
+  for (const b of blocks.sort((p, q) => far(p, a) - far(q, a))) {
+    const along = (b.x - a.x) * dx + (b.y - a.y) * dy, off = (b.x - a.x) * dy - (b.y - a.y) * dx, need = b.r + 24, m = far(b, a) || 1;
+    if (along <= 0 || along > n || Math.abs(off) > need) continue;
+    // Off along the tangent on the nearer side.
+    const s = off > 0 ? 1 : -1, ux = (b.x - a.x) / m, uy = (b.y - a.y) / m, c = m > need ? need / m : 1, e = Math.sqrt(1 - c * c);
+    return { x: ux * e - s * uy * c, y: uy * e + s * ux * c, use: false };
+  }
+  return { x: dx, y: dy, use: false };
+}
+
 /** What this player does now. */
 function hands(a, p, r, mind) {
-  const go = (x, y, use = false) => { const n = Math.hypot(x - a.x, y - a.y) || 1; return { x: n < 6 ? 0 : (x - a.x) / n, y: n < 6 ? 0 : (y - a.y) / n, use }; };
+  const go = (x, y) => around(a, x, y);
   const w = WEAPONS[a.gear.weapon];
   // Something dangerous close by: step or roll aside.
   const danger = [...a.shots.map((s) => ({ x: s.x, y: s.y, vx: s.vx, vy: s.vy, near: 95 })), ...a.foes.filter((f) => f.act === 'dash' || (f.act === 'wind' && f.t > f.dur - 0.25)).map((f) => ({ x: f.x, y: f.y, vx: f.vx || a.x - f.x, vy: f.vy || a.y - f.y, near: 190 })), ...a.rings.map((q) => { const n = Math.hypot(a.x - q.x, a.y - q.y) || 1; return { x: q.x + ((a.x - q.x) / n) * q.r, y: q.y + ((a.y - q.y) / n) * q.r, vx: a.x - q.x, vy: a.y - q.y, near: 42, roll: true }; }), ...a.foes.filter((f) => f.act === 'leap').map((f) => ({ x: f.tx, y: f.ty, vx: 1, vy: 0, near: 110 }))]
@@ -30,7 +46,7 @@ function hands(a, p, r, mind) {
   }
   const foes = a.foes.filter((f) => f.act !== 'write' && f.act !== 'leap'), sealed = foes.find((f) => f.shield), free = foes.filter((f) => !f.shield).sort((x, y) => far(x, a) - far(y, a))[0];
   if (free && !(a.board && a.board.ask && a.room.kind === 'boss' && a.foes.some((f) => f.act === 'write'))) {
-    const n = far(free, a), like = p.keep ? Math.max(48, w.reach * 0.8) + free.r : 30;
+    const n = far(free, a), like = p.keep ? Math.max(48, w.reach * 0.8) + free.r : Math.max(40, w.reach * 0.45) + free.r;
     if (n > like) return go(free.x, free.y);
     if (p.keep && n < like * 0.7) return go(2 * a.x - free.x + (r.next() - 0.5) * 60, 2 * a.y - free.y + (r.next() - 0.5) * 60);
     return { x: 0, y: 0, use: false };
@@ -81,8 +97,7 @@ function play(grade, mode, who, seed) {
           // First level with the door, then through it; round what stands in the middle.
           let gx = d.x, gy = d.y;
           if (side && Math.abs(a.y - d.y) > 12) gx = Math.sign(d.x) * 60, gy = d.y; if (!side && Math.abs(a.x) > 14 && Math.abs(a.y - d.y) > 120) gx = 0, gy = a.y + Math.sign(d.y - a.y) * 60;
-          for (const b of [...a.pillars.map(([x, y, q]) => ({ x, y, r: q })), ...a.things.filter((t) => t.kind !== 'plank' && t.kind !== 'weight').map((t) => ({ x: t.x, y: t.y, r: 28 }))]) if (Math.hypot(b.x - a.x, b.y - a.y) < b.r + 26) { const n = Math.hypot(a.x - b.x, a.y - b.y) || 1, s = b.x > 0 ? -1 : 1; gx = a.x + ((a.x - b.x) / n) * 60 + s * 90; gy = a.y + (d.y > a.y ? 60 : -60); }
-          const n = Math.hypot(gx - a.x, gy - a.y) || 1; h = { x: (gx - a.x) / n, y: (gy - a.y) / n, use: false };
+          h = around(a, gx, gy);
         }
         a.step(1 / 30, h ?? { x: 0, y: 0, use: false });
         out.time += 1 / 30;

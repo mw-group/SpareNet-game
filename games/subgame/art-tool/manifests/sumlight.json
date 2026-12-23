@@ -1,0 +1,575 @@
+{
+ "style": "Original hand-painted 2D game art, warm storybook look, soft gouache shading, clean dark indigo outline (#1c1a38), muted indigo, teal, parchment and amber colours, gentle lamp light from the upper left, clear silhouette that reads at small size. No text, no letters, no numbers, no watermark, no border, no ground shadow. Entirely original design.",
+ "items": [
+  {
+   "name": "heroBody",
+   "file": "assets/img/heroBody.png",
+   "size": [
+    60,
+    74
+   ],
+   "prompt": "The upper figure of a small storybook lamp keeper's apprentice without arms and without legs: a round friendly face with short dark hair under a soft teal cap, a thick amber scarf, a knee-length teal coat that hangs like a bell with brass buttons. Standing upright, seen from the front, turned slightly to the right. Smooth coat sides where the arms would be, straight hem at the bottom, nothing below the hem."
+  },
+  {
+   "name": "heroBack",
+   "file": "assets/img/heroBack.png",
+   "size": [
+    60,
+    74
+   ],
+   "prompt": "The upper figure of a small storybook lamp keeper's apprentice seen exactly from behind, without arms and without legs: the back of a soft teal cap with short dark hair under it, the back of a thick amber scarf, a knee-length teal coat that hangs like a bell with a brown leather strap across the back. Smooth coat sides where the arms would be, straight hem, nothing below the hem."
+  },
+  {
+   "name": "heroArm",
+   "file": "assets/img/heroArm.png",
+   "size": [
+    34,
+    18
+   ],
+   "prompt": "One single teal coat sleeve with a small round bare hand at its right end, lying perfectly horizontal, shoulder at the left, closed fist at the right. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "heroLeg",
+   "file": "assets/img/heroLeg.png",
+   "size": [
+    18,
+    26
+   ],
+   "prompt": "One single short leg in dark brown trousers with a round-toed brown boot, standing upright, toe pointing right. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "blot",
+   "file": "assets/img/blot.png",
+   "size": [
+    54,
+    48
+   ],
+   "prompt": "A small round creature made of glossy dark violet ink, like a bouncing drop, two big pale yellow eyes, a few ink drips at its lower edge, a tiny crooked plus sign shape scratched on its belly. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "quill",
+   "file": "assets/img/quill.png",
+   "size": [
+    54,
+    60
+   ],
+   "prompt": "A floating creature that is a dark feather quill pen: a ruffled indigo feather for a crest, a brass nib pointing down, two sly pale yellow eyes on the shaft where the feather begins. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "smear",
+   "file": "assets/img/smear.png",
+   "size": [
+    66,
+    50
+   ],
+   "prompt": "A stocky low creature of dark plum ink shaped like a charging boar made of one wide smear, thick rounded forehead, two pale yellow eyes, ragged brush-stroke tail to the left, facing right. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "seal",
+   "file": "assets/img/seal.png",
+   "size": [
+    62,
+    66
+   ],
+   "prompt": "A stout little guardian creature shaped like a round wax seal stamp: crimson wax body, brass handle on its head like a helmet, two pale yellow eyes, short stubby arms, front view. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "twin",
+   "file": "assets/img/twin.png",
+   "size": [
+    80,
+    64
+   ],
+   "prompt": "A creature of two dark violet ink drops grown together side by side, one a little larger, each with one big pale yellow eye, sharing one wide mouth, a tangled knot of ink between them. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "boss0",
+   "file": "assets/img/boss0.png",
+   "size": [
+    150,
+    136
+   ],
+   "prompt": "A huge heavy drop of glossy midnight-blue ink with a crown of splashes frozen around its top, two large pale yellow eyes, a broad calm mouth, front view. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "boss1",
+   "file": "assets/img/boss1.png",
+   "size": [
+    150,
+    126
+   ],
+   "prompt": "A huge creature that is an old worn pink and blue rubber eraser block with rounded corners, crumbs falling from its worn lower edge, heavy brow, two large pale yellow eyes, stubby legs, front view turned slightly to the right. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "boss2",
+   "file": "assets/img/boss2.png",
+   "size": [
+    156,
+    140
+   ],
+   "prompt": "A huge beetle built of brass drawing compasses: domed brass wing cases engraved with circle arcs, six thin pointed steel compass legs, two pale yellow lamp eyes, seen from the front and slightly above. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "boss3",
+   "file": "assets/img/boss3.png",
+   "size": [
+    156,
+    146
+   ],
+   "prompt": "A huge iron furnace golem whose body is split by one long horizontal glowing bar, one round glowing coal ball floating above the bar and one round glowing coal ball below it, two pale yellow eyes on the upper part, thick iron arms, front view. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "boss4",
+   "file": "assets/img/boss4.png",
+   "size": [
+    166,
+    160
+   ],
+   "prompt": "A huge tall phantom made of many crumpled sheets of paper covered with crossing dark red pencil strokes, no readable writing, long paper sleeves, a hood of torn paper with two pale yellow eyes in the shadow, front view. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "w-pointer",
+   "file": "assets/img/w-pointer.png",
+   "size": [
+    60,
+    14
+   ],
+   "prompt": "A slim wooden teaching pointer stick with a brass tip, lying perfectly horizontal, handle at the left, tip at the right. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "w-ruler",
+   "file": "assets/img/w-ruler.png",
+   "size": [
+    88,
+    18
+   ],
+   "prompt": "A long flat wooden ruler with brass ends and plain tick marks without numbers, lying perfectly horizontal. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "w-chalk",
+   "file": "assets/img/w-chalk.png",
+   "size": [
+    40,
+    20
+   ],
+   "prompt": "A short thick stick of glowing pale yellow chalk in a small brass holder, lying perfectly horizontal, chalk end at the right. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "w-square",
+   "file": "assets/img/w-square.png",
+   "size": [
+    58,
+    58
+   ],
+   "prompt": "A drawing set square: a right-angled triangle frame of polished amber wood with brass corners and an open middle. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing.",
+   "hole": true
+  },
+  {
+   "name": "w-fan",
+   "file": "assets/img/w-fan.png",
+   "size": [
+    84,
+    50
+   ],
+   "prompt": "A protractor used as a war fan: a half circle of thin polished brass with fine plain tick marks along the arc, flat side at the bottom, no numbers. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "w-compass",
+   "file": "assets/img/w-compass.png",
+   "size": [
+    96,
+    30
+   ],
+   "prompt": "A pair of large steel and brass drawing compasses, opened only a little, lying perfectly horizontal, hinge at the left, the two points at the right. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "w-abacus",
+   "file": "assets/img/w-abacus.png",
+   "size": [
+    72,
+    34
+   ],
+   "prompt": "A small hand abacus with a dark wooden frame and rows of round glowing amber beads, lying perfectly horizontal. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "w-nib",
+   "file": "assets/img/w-nib.png",
+   "size": [
+    92,
+    24
+   ],
+   "prompt": "A master's fountain pen like a short spear: midnight-blue lacquer shaft with gold bands and a large gold nib at the right end shining with light, lying perfectly horizontal. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "bead",
+   "file": "assets/img/bead.png",
+   "size": [
+    20,
+    20
+   ],
+   "prompt": "One round glowing amber glass bead. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "c-heart",
+   "file": "assets/img/c-heart.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A small glass oil lamp shaped like a heart, warm flame inside, brass cap and ring on top. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "c-boots",
+   "file": "assets/img/c-boots.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A pair of light brown leather boots with small brass wings at the ankles. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "c-cloak",
+   "file": "assets/img/c-cloak.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A folded short cloak of deep indigo cloth with a brass clasp, its lower edge dissolving into ink drops. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "c-lens",
+   "file": "assets/img/c-lens.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A round brass magnifying glass with a short wooden handle, a soft gleam on the glass. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "c-oil",
+   "file": "assets/img/c-oil.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A small round glass bottle of golden lamp oil with a cork and a little rope handle. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "stone",
+   "file": "assets/img/stone.png",
+   "size": [
+    104,
+    84
+   ],
+   "prompt": "A flat upright stone tablet with rounded corners, pale warm grey, completely blank smooth front, a thin brass frame, standing on a low stone foot, seen from the front and slightly above. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "plank",
+   "file": "assets/img/plank.png",
+   "size": [
+    130,
+    62
+   ],
+   "prompt": "A sturdy wide wooden bridge plank tile with two iron bands at its left and right ends and a completely blank smooth middle, seen from directly above, lying horizontal. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "lampOff",
+   "file": "assets/img/lampOff.png",
+   "size": [
+    64,
+    92
+   ],
+   "prompt": "A tall brass floor lamp with a round milky glass globe that is dark and unlit, three curved feet, seen from the front and slightly above. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "lampOn",
+   "file": "assets/img/lampOn.png",
+   "size": [
+    64,
+    92
+   ],
+   "prompt": "A tall brass floor lamp with a round glass globe that shines warm golden, three curved feet, seen from the front and slightly above. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "weight",
+   "file": "assets/img/weight.png",
+   "size": [
+    88,
+    76
+   ],
+   "prompt": "A heavy cast-iron scale weight with a ring handle on top and a completely blank smooth round front plate of pale brass, seen from the front and slightly above. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "chest1",
+   "file": "assets/img/chest1.png",
+   "size": [
+    92,
+    80
+   ],
+   "prompt": "A closed small wooden treasure chest with iron bands and one round brass lock, seen from the front and slightly above. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "chest2",
+   "file": "assets/img/chest2.png",
+   "size": [
+    96,
+    84
+   ],
+   "prompt": "A closed treasure chest of blue lacquer with silver bands and a silver lock, seen from the front and slightly above. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "chest3",
+   "file": "assets/img/chest3.png",
+   "size": [
+    104,
+    90
+   ],
+   "prompt": "A closed splendid treasure chest of dark red lacquer with rich gold bands, a gold sun-shaped lock and gold feet, seen from the front and slightly above. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "chestOpen",
+   "file": "assets/img/chestOpen.png",
+   "size": [
+    100,
+    96
+   ],
+   "prompt": "An open wooden treasure chest with its lid up, warm golden light streaming out of its empty inside, seen from the front and slightly above. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "spring",
+   "file": "assets/img/spring.png",
+   "size": [
+    120,
+    110
+   ],
+   "prompt": "A round low stone basin filled with glowing golden lamp oil, small ripples, brass rim, seen from the front and slightly above. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "brazier",
+   "file": "assets/img/brazier.png",
+   "size": [
+    100,
+    120
+   ],
+   "prompt": "A large old brass standing lantern with glass panes and a calm warm flame inside, wide round foot, seen from the front and slightly above. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "pot",
+   "file": "assets/img/pot.png",
+   "size": [
+    48,
+    54
+   ],
+   "prompt": "A round clay ink jar with a cork lid, dark teal glaze, one ink drip down the side. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "pillar",
+   "file": "assets/img/pillar.png",
+   "size": [
+    90,
+    120
+   ],
+   "prompt": "A thick round stone column stump with a brass band, slightly mossy, seen from the front and slightly above. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "doorShut",
+   "file": "assets/img/doorShut.png",
+   "size": [
+    104,
+    78
+   ],
+   "prompt": "A closed heavy arched double door of dark oak with brass bands and a round brass keyplate in the middle, seen straight from the front. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "doorOpen",
+   "file": "assets/img/doorOpen.png",
+   "size": [
+    104,
+    78
+   ],
+   "prompt": "An empty arched stone doorway with a warm golden light glowing out of it, both door leaves folded away to the sides, seen straight from the front. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "heart",
+   "file": "assets/img/heart.png",
+   "size": [
+    32,
+    32
+   ],
+   "prompt": "A small plump heart-shaped glass lamp, full of warm glowing red-orange light, thin brass rim. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "heartOff",
+   "file": "assets/img/heartOff.png",
+   "size": [
+    32,
+    32
+   ],
+   "prompt": "A small plump heart-shaped glass lamp, empty and dark blue-grey, thin dull brass rim. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "spark",
+   "file": "assets/img/spark.png",
+   "size": [
+    26,
+    26
+   ],
+   "prompt": "A small four-pointed star of warm golden light with a white middle. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "shot",
+   "file": "assets/img/shot.png",
+   "size": [
+    30,
+    30
+   ],
+   "prompt": "A round ball of dark violet ink with a bright magenta rim and a small highlight. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+  },
+  {
+   "name": "floor0",
+   "file": "assets/img/floor0.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Seamless game floor texture seen from directly above: large worn warm brown stone tiles of a cellar with soft joints, very low contrast, even light.",
+   "wrap": true,
+   "transparent": false
+  },
+  {
+   "name": "floor1",
+   "file": "assets/img/floor1.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Seamless game floor texture seen from directly above: dark teal wooden boards of a flooded old library with a thin sheen of water, very low contrast, even light.",
+   "wrap": true,
+   "transparent": false
+  },
+  {
+   "name": "floor2",
+   "file": "assets/img/floor2.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Seamless game floor texture seen from directly above: dark green moss and small paving stones with faint circular brass inlays, very low contrast, even light.",
+   "wrap": true,
+   "transparent": false
+  },
+  {
+   "name": "floor3",
+   "file": "assets/img/floor3.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Seamless game floor texture seen from directly above: dark iron plates with small rivets and a faint warm red glow in the joints, very low contrast, even light.",
+   "wrap": true,
+   "transparent": false
+  },
+  {
+   "name": "floor4",
+   "file": "assets/img/floor4.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Seamless game floor texture seen from directly above: polished midnight-blue stone tiles with a few tiny golden star inlays, very low contrast, even light.",
+   "wrap": true,
+   "transparent": false
+  },
+  {
+   "name": "wall",
+   "file": "assets/img/wall.png",
+   "size": [
+    256,
+    64
+   ],
+   "prompt": "Seamless horizontal strip of a low old stone wall with a dark wooden beam along its top, seen straight from the front, neutral grey-blue, low contrast.",
+   "wrap": true,
+   "transparent": false
+  },
+  {
+   "name": "slate",
+   "file": "assets/img/slate.png",
+   "size": [
+    200,
+    120
+   ],
+   "prompt": "A wide school slate board: smooth completely blank dark blue-green slate surface inside a simple warm wooden frame with small brass corners. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing.",
+   "skin": [
+    22,
+    22,
+    22,
+    22
+   ]
+  },
+  {
+   "name": "paper",
+   "file": "assets/img/paper.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A blank square sheet of old cream parchment with a thin brass frame and small brass corner fittings, completely empty. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing.",
+   "skin": [
+    28,
+    28,
+    28,
+    28
+   ]
+  },
+  {
+   "name": "btnMain",
+   "file": "assets/img/btnMain.png",
+   "size": [
+    160,
+    64
+   ],
+   "prompt": "A blank wide game button like a polished amber glass plate in a brass frame with rounded ends, softly lit from inside, completely empty. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing.",
+   "skin": [
+    28,
+    24,
+    28,
+    24
+   ]
+  },
+  {
+   "name": "btnSide",
+   "file": "assets/img/btnSide.png",
+   "size": [
+    160,
+    64
+   ],
+   "prompt": "A blank wide game button like a dark teal enamel plate in a thin brass frame with rounded ends, completely empty. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing.",
+   "skin": [
+    28,
+    24,
+    28,
+    24
+   ]
+  },
+  {
+   "name": "title",
+   "file": "assets/img/title.png",
+   "size": [
+    540,
+    960
+   ],
+   "transparent": false,
+   "prompt": "A tall storybook illustration: a small apprentice in a teal cap and coat with an amber scarf holds up a glowing lantern at the foot of an enormous dark round tower hall with spiral stairs; faint golden geometric lines, circles and triangles made of light rise from the lantern into the dark; at the edges soft violet ink creeps in with a few pale yellow eyes. Upper third calm and dark for a title. No letters, no numbers, no writing."
+  },
+  {
+   "name": "ending",
+   "file": "assets/img/ending.png",
+   "size": [
+    540,
+    960
+   ],
+   "transparent": false,
+   "prompt": "A tall storybook illustration: at the top of a tower, a great round glass lamp shines warm gold over a sleeping hill town at night; a small apprentice in a teal cap and coat with an amber scarf sits beside it with an open notebook on the knees, a small friendly violet ink drop creature with pale yellow eyes sits next to the notebook. Middle and lower half calm. No letters, no numbers, no writing."
+  }
+ ]
+}

@@ -63,14 +63,14 @@ export const PLANS: [number, number, number][][] = [
   [],
   [[-120, 60, 30], [120, 60, 30], [-120, -230, 30], [120, -230, 30]],
   [[0, -90, 40]],
-  [[-130, -90, 34], [130, -90, 34]],
+  [[-120, 50, 34], [120, 50, 34]],
   [[-90, 70, 28], [90, -240, 28]],
   [[-110, -20, 30], [110, -150, 30], [-110, -280, 30]],
 ];
 
 const GROUPS: FoeId[][][][] = [
   // floor → fight of the floor → waves
-  [[['blot', 'blot'], ['blot', 'blot', 'blot']], [['blot', 'quill'], ['blot', 'blot', 'quill']], [['quill', 'quill', 'blot'], ['blot', 'blot', 'blot', 'blot']]],
+  [[['blot'], ['blot', 'blot']], [['blot', 'quill'], ['blot', 'blot', 'quill']], [['quill', 'quill', 'blot'], ['blot', 'blot', 'blot', 'blot']]],
   [[['smear'], ['blot', 'blot', 'smear']], [['smear', 'quill'], ['smear', 'smear']], [['blot', 'blot', 'quill', 'quill'], ['smear', 'smear', 'blot']]],
   [[['blot', 'seal']], [['quill', 'quill', 'smear'], ['seal', 'blot', 'blot']], [['smear', 'smear', 'quill'], ['seal', 'quill', 'quill']]],
   [[['twin'], ['twin', 'quill']], [['twin', 'smear'], ['seal', 'twin']], [['twin', 'twin'], ['smear', 'smear', 'quill', 'quill']]],

@@ -14,8 +14,9 @@ const HERO_R = 17, STONES: [number, number][][] = [[], [], [], [[-150, 40], [0, 
 export const REACH = 74;
 
 export type Mode = 'calm' | 'usual' | 'brave';
-export const MODES: Record<Mode, { hearts: number; hurt: number; foe: number; pace: number }> = {
-  calm: { hearts: 5, hurt: 1, foe: 0.8, pace: 0.8 }, usual: { hearts: 4, hurt: 1, foe: 1, pace: 1 }, brave: { hearts: 3, hurt: 2, foe: 1.25, pace: 1.15 },
+export const MODES: Record<Mode, { hearts: number; hurt: number; foe: number; grow: number; pace: number; rush: number }> = {
+  // foe and pace on the first floor; grow and rush say how much stronger and faster they are on each floor after it.
+  calm: { hearts: 5, hurt: 1, foe: 0.8, grow: 0.3, pace: 0.8, rush: 0 }, usual: { hearts: 4, hurt: 1, foe: 1, grow: 0.45, pace: 1, rush: 0.03 }, brave: { hearts: 4, hurt: 2, foe: 1.2, grow: 0.82, pace: 1.1, rush: 0.07 },
 };
 /** What the hero carries from room to room. `hp` counts half hearts. */
 export interface Gear { hp: number; full: number; weapon: WeaponId; owned: WeaponId[]; charms: CharmId[]; score: number; mode: Mode; floor: number }
@@ -84,6 +85,7 @@ export class Arena {
     if (room.kind === 'chest') room.prizes!.forEach((p, i) => this.add('chest', (i - 1) * 150, 40 - Math.abs(i - 1) * 40, '', p.stars, i));
     if (room.kind === 'boss') this.spawn('boss', 0, 90);
   }
+  private get pace(): number { const m = MODES[this.gear.mode]; return m.pace + m.rush * this.gear.floor; }
   /** Questions get harder from floor to floor. */
   private level(): 1 | 2 | 3 { return this.gear.floor < 1 ? 1 : this.gear.floor < 4 ? 2 : 3; }
   private say(h: Happening): void { this.happened.push(h); }
@@ -244,7 +246,7 @@ export class Arena {
     return [0, this.y > -90 ? -340 : 150];
   }
   private spawn(kind: FoeId, x: number, y: number, small = false): Foe {
-    const def = FOES[kind], m = MODES[this.gear.mode], hp = Math.round(def.hp * m.foe * (1 + 0.38 * this.gear.floor) * (small ? 0.45 : 1));
+    const def = FOES[kind], m = MODES[this.gear.mode], hp = Math.round(def.hp * m.foe * (1 + m.grow * this.gear.floor) * (small ? 0.45 : 1));
     const f: Foe = { id: this.ids++, kind, x, y, vx: 0, vy: 0, r: def.r * (small ? 0.7 : 1), hp, full: hp, age: 0, act: 'rest', t: 0, dur: kind === 'boss' ? 1.6 : 0.8 + this.d.next() * 0.5, tx: 0, ty: 0, hit: 0, shield: kind === 'seal' ? this.tutor.next(this.level(), false, true) : null, turn: this.d.int(0, 360), count: 0, stage: 0, small };
     this.foes.push(f);
     this.say({ e: 'spawn', foe: f });
@@ -253,13 +255,13 @@ export class Arena {
   private act(f: Foe, act: Foe['act'], dur: number): void { f.act = act; f.t = 0; f.dur = dur; f.vx = f.vy = 0; }
   private aim(f: Foe, speed: number, x = this.x, y = this.y): void { const n = far(x, y, f.x, f.y) || 1; f.vx = ((x - f.x) / n) * speed; f.vy = ((y - f.y) / n) * speed; }
   private shoot(x: number, y: number, angle: number, speed: number): void {
-    const a = (angle * Math.PI) / 180, v = speed * MODES[this.gear.mode].pace;
+    const a = (angle * Math.PI) / 180, v = speed * this.pace;
     this.shots.push({ id: this.ids++, x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 10, life: 5 });
   }
   private burst(f: Foe, n: number, speed: number): void { for (let i = 0; i < n; i++) this.shoot(f.x, f.y, f.turn + (i * 360) / n, speed); f.turn += 17; this.say({ e: 'shoot', x: f.x, y: f.y }); }
 
   private foe(f: Foe, dt: number): void {
-    const pace = MODES[this.gear.mode].pace, speed = FOES[f.kind].speed * pace, dist = far(f.x, f.y, this.x, this.y), end = (f.t += dt) >= f.dur;
+    const pace = this.pace, speed = FOES[f.kind].speed * pace, dist = far(f.x, f.y, this.x, this.y), end = (f.t += dt) >= f.dur;
     f.age += dt; f.hit = Math.max(0, f.hit - dt);
     if (f.kind === 'boss') this.boss(f, dt, end, speed, pace);
     else if (f.act === 'dizzy') { if (end) this.act(f, 'rest', 0.3); }
