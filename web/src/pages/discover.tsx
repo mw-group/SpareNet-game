@@ -109,6 +109,23 @@ function Tiles({ games, fact }: { games: Game[]; fact: (g: Game) => ReactNode })
   );
 }
 
+/** Upright posters in a strip that scrolls sideways. */
+function Posters({ games }: { games: Game[] }) {
+  const t = useT();
+  return (
+    <DragRow className="row-scroll -mx-4 flex snap-x gap-3 overflow-x-auto scroll-px-4 px-4 pb-1 lg:-mx-8 lg:scroll-px-8 lg:px-8">
+      {games.map((g) => (
+        <Link key={g.id} to={'/g/' + g.id} className="group relative block w-36 shrink-0 snap-start overflow-hidden rounded-2xl border border-line transition hover:border-pri sm:w-44">
+          <Cover id={g.id} colors={g.cover} title="" className="aspect-[3/4] w-full transition duration-300 group-hover:scale-[1.04]" />
+          <RatingMark game={g} className="absolute right-2 top-2" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 p-3 text-white"><div className="truncate text-[15px] font-semibold">{g.title}</div><div className="truncate text-[12px] text-white/75">{categoryName(g.category, t)}</div></div>
+        </Link>
+      ))}
+    </DragRow>
+  );
+}
+
 /** Everything below the editors' picks on the home page. All of it comes from the listed games; nothing is made up. */
 export function HomeShelves() {
   const t = useT();
@@ -133,7 +150,7 @@ export function HomeShelves() {
       {by.liked.length >= 3 && <Shelf title={t('Most liked', 'いいねの多いゲーム', '最多点赞')} to="/browse?s=liked"><div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">{by.liked.slice(0, 6).map((g) => <GameCard key={g.id} game={g} />)}</div></Shelf>}
       <Shelf title={t('Play together', 'いっしょに遊ぶ', '多人同时游戏')} sub={t('Games for two or more people at the same time', '2 人以上で同時に遊べるゲーム', '两个人以上可以同时玩的游戏')} to={by.together.length ? '/browse?p=2' : undefined}>
         {by.together.length
-          ? <Mosaic games={by.together} />
+          ? <Posters games={by.together.slice(0, 12)} />
           : <div data-together-empty className="flex items-center gap-3 rounded-3xl border border-dashed border-line bg-card px-5 py-8 text-dim"><Users size={22} className="shrink-0 text-pri" />{t('The first games for two players are being made. They will appear here.', '2 人で遊べる最初のゲームを制作中です。できあがるとここに並びます。', '第一批双人游戏正在制作中，做好后会出现在这里。')}</div>}
       </Shelf>
       {by.quick.length >= 3 && <Shelf title={t('A quick round', 'さくっと一回', '来一局快的')} sub={t('One round takes three minutes or less', '1 回 3 分以内', '一局不超过 3 分钟')} to="/browse?len=short"><Tiles games={by.quick.slice(0, 8)} fact={(g) => <><Clock size={12} />{minutes(g, t)}</>} /></Shelf>}
