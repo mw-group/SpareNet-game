@@ -1,0 +1,179 @@
+{
+ "title": "Ricewarden",
+ "game": "A tower defence on rice terraces in which water is the weapon. Water runs down the hill through ditches; insects climb up the same ditches to eat the rice. You open and shut wooden sluice gates: the water washes the insects away, but the same water is what the rice has to drink. Ponds save water for a flood. Water wheels, bamboo knockers, ducks, water lamps and bamboo water guns help, all of them need water too. A hill takes three to five minutes, alone or two together.",
+ "player": "Grown-ups and children who like to plan and then watch it work. He should feel like the one who knows the water: busy, clever, never hounded.",
+ "mood": "A wide green hillside in clear mountain air, morning after rain. Peaceful countryside that suddenly has work to do. Warm, a little funny, never dark.",
+ "music": [
+  {
+   "name": "calm",
+   "seconds": 60,
+   "what": "Title, choosing a hill and the pause between two waves. Water is running somewhere, nothing presses; one looks over the terraces and thinks about what to build. It must be pleasant to hear for a long time.",
+   "zh": "平时的曲子"
+  },
+  {
+   "name": "busy",
+   "seconds": 75,
+   "what": "A wave is climbing up. Light-footed bustle and determination, everybody runs along the ditches; quicker and fuller than the calm piece and clearly from the same place, for the two take turns. Exciting but not threatening, with a stretch that has more air.",
+   "zh": "虫子来了的曲子"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "often": "on every button",
+   "what": "You touch a button.",
+   "zh": "按钮"
+  },
+  {
+   "name": "no",
+   "seconds": 0.3,
+   "often": "now and then",
+   "what": "That does not work: too little rice to pay for it, or still locked. A friendly no.",
+   "zh": "不行"
+  },
+  {
+   "name": "gateup",
+   "seconds": 0.5,
+   "often": "every few seconds",
+   "what": "You pull up a wooden sluice board and the water shoots through. The most important move of the game: it must feel good every time.",
+   "zh": "开闸",
+   "count": 3
+  },
+  {
+   "name": "gatedown",
+   "seconds": 0.35,
+   "often": "every few seconds",
+   "what": "The sluice board drops shut and the water is held.",
+   "zh": "关闸",
+   "count": 3
+  },
+  {
+   "name": "jam",
+   "seconds": 0.5,
+   "often": "now and then",
+   "what": "A mole cricket has moved the gate and jammed it. Oh no, look there!",
+   "zh": "闸门被卡"
+  },
+  {
+   "name": "splash",
+   "seconds": 0.35,
+   "often": "up to 3 times a second",
+   "what": "The water wheel throws a scoop of water at an insect. Hardly noticed.",
+   "zh": "水车泼水",
+   "count": 4
+  },
+  {
+   "name": "shot",
+   "seconds": 0.45,
+   "often": "about once a second",
+   "what": "The bamboo water gun fires a hard jet. Strong.",
+   "zh": "竹水炮",
+   "count": 3
+  },
+  {
+   "name": "knock",
+   "seconds": 0.7,
+   "often": "about every 2 seconds",
+   "what": "The bamboo tube is full, tips and knocks on its stone; all insects near by freeze with fright. A clear sound that carries over the hill.",
+   "zh": "惊虫竹筒",
+   "count": 3
+  },
+  {
+   "name": "quack",
+   "seconds": 0.4,
+   "often": "now and then",
+   "what": "The ducks have caught a snail. Greedy and content.",
+   "zh": "鸭子",
+   "count": 3
+  },
+  {
+   "name": "washed",
+   "seconds": 0.35,
+   "often": "several a second in a flood",
+   "what": "The water sweeps an insect off its feet and carries it down. Small, funny, satisfying; ten of them close together must sound like a success and not like noise.",
+   "zh": "冲走虫子",
+   "count": 5
+  },
+  {
+   "name": "beaten",
+   "seconds": 0.3,
+   "often": "several times a second",
+   "what": "An insect has had enough and is gone. Small.",
+   "zh": "赶走虫子",
+   "count": 4
+  },
+  {
+   "name": "eat",
+   "seconds": 0.35,
+   "often": "about twice a second while it happens",
+   "what": "Insects are eating the rice. It must worry you, so that you look for the place, without being unpleasant.",
+   "zh": "虫子吃稻",
+   "count": 3
+  },
+  {
+   "name": "build",
+   "seconds": 0.7,
+   "often": "now and then",
+   "what": "Something new stands on its stone: well built, ready to work.",
+   "zh": "造好"
+  },
+  {
+   "name": "better",
+   "seconds": 0.7,
+   "often": "now and then",
+   "what": "What stands there has become stronger.",
+   "zh": "升级"
+  },
+  {
+   "name": "sell",
+   "seconds": 0.4,
+   "often": "now and then",
+   "what": "You take a thing down and get rice back.",
+   "zh": "拆掉"
+  },
+  {
+   "name": "wither",
+   "seconds": 1.1,
+   "often": "seldom",
+   "what": "A whole field is lost. Sad, a sigh of the hillside.",
+   "zh": "一块田没了"
+  },
+  {
+   "name": "wave",
+   "seconds": 1.6,
+   "often": "every half minute",
+   "what": "They are coming! A call over the valley that wakes everyone, no alarm.",
+   "zh": "虫群来了"
+  },
+  {
+   "name": "clear",
+   "seconds": 1.2,
+   "often": "every half minute",
+   "what": "The wave is over, the fields bring in rice. Breathe out.",
+   "zh": "守住一批"
+  },
+  {
+   "name": "won",
+   "seconds": 3.0,
+   "often": "once",
+   "what": "The harvest is safe. The whole village is glad.",
+   "zh": "丰收"
+  },
+  {
+   "name": "lost",
+   "seconds": 2.4,
+   "often": "once",
+   "what": "Too much rice is gone. Sad but gentle: try again.",
+   "zh": "没保住"
+  },
+  {
+   "name": "star",
+   "seconds": 0.5,
+   "often": "up to 3 times one after the other",
+   "what": "A star lands on the result.",
+   "zh": "星星"
+  }
+ ],
+ "zh": "梯田看水人"
+}

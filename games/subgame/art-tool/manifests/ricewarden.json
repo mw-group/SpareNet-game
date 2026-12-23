@@ -1,0 +1,134 @@
+{
+  "style": "",
+  "items": [
+    {
+      "name": "cover",
+      "file": "cover.png",
+      "size": [
+        1280,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Green rice terraces stepping down a hillside in clear morning light, seen from above at a slant. From the top a bright blue stream rushes down a stone-lined ditch through an open wooden sluice gate with a red board and falls from terrace to terrace; the flood sweeps small green hoppers and one brown locust off their feet, they tumble in the white foam with funny surprised faces. Beside the ditch a wooden water wheel throws drops, two white ducks stand by a round pond, golden ears of rice bend over the flooded fields left and right. Calm pale sky and misty terraces in the upper left for a title. Soft rounded toy-like 3D shapes, clear fresh colours, no people, no text, no letters, no logo, no border. Original design."
+    },
+    {
+      "name": "btn-main",
+      "file": "assets/img/btn-main.png",
+      "size": [
+        340,
+        76
+      ],
+      "plain": true,
+      "prompt": "A long low button plate: one board of a sluice gate, smooth wood painted warm vermilion red (#d9583c, a little deeper below), faint wood grain, softly rounded edges, each short end wrapped with three turns of pale straw rope, a fine cream highlight along the upper edge. Hand-painted game interface art, real material with fine texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+      "skin": [
+        34,
+        26,
+        34,
+        26
+      ]
+    },
+    {
+      "name": "btn-side",
+      "file": "assets/img/btn-side.png",
+      "size": [
+        340,
+        76
+      ],
+      "plain": true,
+      "prompt": "A long low button plate: one smooth wooden board stained deep teal blue (#2f6079, a little deeper below), faint wood grain, softly rounded edges, each short end wrapped with two turns of pale straw rope, a fine pale highlight along the upper edge. Hand-painted game interface art, real material with fine texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+      "skin": [
+        34,
+        26,
+        34,
+        26
+      ]
+    },
+    {
+      "name": "tile",
+      "file": "assets/img/tile.png",
+      "size": [
+        220,
+        156
+      ],
+      "plain": true,
+      "prompt": "A small upright card of thick cream paper made from rice straw, tiny straw fibres in it, plain and empty in the middle, edged all round with one thin neat braid of golden straw. Hand-painted game interface art, real material with fine texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+      "skin": [
+        34,
+        34,
+        34,
+        34
+      ],
+      "density": 2
+    },
+    {
+      "name": "panel",
+      "file": "assets/img/panel.png",
+      "size": [
+        480,
+        480
+      ],
+      "plain": true,
+      "prompt": "A square board of dark blue-green stained cedar planks (#1f4150), very calm and plain in the middle, framed all round by a slim braided rope of golden rice straw, a small flat knot at each corner. Hand-painted game interface art, real material with fine texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+      "skin": [
+        54,
+        54,
+        54,
+        54
+      ],
+      "density": 2
+    },
+    {
+      "name": "plaque",
+      "file": "assets/img/plaque.png",
+      "size": [
+        200,
+        64
+      ],
+      "plain": true,
+      "prompt": "A small long name plate of dark blue-green stained cedar (#1c3a48), rounded corners, very calm and plain in the middle, a thin braid of golden straw along the rim. Hand-painted game interface art, real material with fine texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+      "skin": [
+        22,
+        20,
+        22,
+        20
+      ]
+    },
+    {
+      "name": "bar",
+      "file": "assets/img/bar.png",
+      "size": [
+        240,
+        24
+      ],
+      "plain": true,
+      "prompt": "A long thin horizontal frame for a gauge: a slim piece of pale bamboo with a long dark slot cut into it (#14262e), a bamboo knot at each end, the slot plain and very dark. Hand-painted game interface art, real material with fine texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+      "skin": [
+        16,
+        8,
+        16,
+        8
+      ]
+    },
+    {
+      "name": "star",
+      "file": "assets/img/star.png",
+      "size": [
+        56,
+        56
+      ],
+      "plain": true,
+      "prompt": "One five-pointed star plaited from thick golden rice straw, puffy rounded points, a small red cord tied round its middle, light from the upper left. Hand-painted game icon, rounded friendly shape, clear at small size. Original design. Only this object on a transparent background, no text, no letters, no people, no scenery, no frame."
+    },
+    {
+      "name": "ic-rice",
+      "file": "assets/img/ic-rice.png",
+      "size": [
+        56,
+        56
+      ],
+      "plain": true,
+      "prompt": "One small sheaf of ripe rice: golden drooping ears bound in the middle with a red cord. Hand-painted game icon, rounded friendly shape, clear at small size. Original design. Only this object on a transparent background, no text, no letters, no people, no scenery, no frame."
+    }
+  ]
+}

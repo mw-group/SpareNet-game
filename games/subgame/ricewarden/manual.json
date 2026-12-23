@@ -1,0 +1,74 @@
+{
+  "en": {
+    "goal": "Water runs down the terraces, insects climb up the same ditches to eat the rice. Wash them away and bring the harvest home.",
+    "steps": [
+      "Press Begin when you are ready. Tap a gate to open or shut it: the water goes where a gate is open.",
+      "Flowing water carries insects away. The more water, the heavier the insects it can move.",
+      "Rice drinks from the same water. A dry field withers, so do not send everything down the ditch.",
+      "A shut gate below a pond saves water. Let it all go at once when a swarm is on its way.",
+      "Tap a round stone to build a water wheel, a bamboo knocker, ducks, a water lamp or a water gun. They all need water in the ditch beside them. Tap them again to improve or remove them.",
+      "When less than a third of all rice is left, the harvest is lost. 85 % gives three stars, 60 % two.",
+      "Two at one device: each has a frame of their own, rice is shared. Online: one opens a room, the other types in the code or opens the link."
+    ],
+    "controls": [
+      { "input": "Tap or click", "does": "Gates, stones, buttons" },
+      { "input": "WASD or arrows, Space or Enter", "does": "Choose, press" },
+      { "input": "N", "does": "Call the next wave early" },
+      { "input": "Esc or P", "does": "Pause" },
+      { "input": "Gamepad: left stick, A, Start", "does": "Choose, press, pause" }
+    ],
+    "tips": [
+      "Insects take the dry way. A little water in one ditch sends them up the other.",
+      "Snails love water: leave their ditch dry and they hardly move, or let the ducks have them.",
+      "Moths fly over every ditch. Only a lamp with water in its bowl draws them away."
+    ]
+  },
+  "ja": {
+    "goal": "水は棚田を下り、虫は同じ水路をのぼって稲を食べにきます。水で流して、稲を守りきりましょう。",
+    "steps": [
+      "準備ができたら「はじめる」。水門をタップすると開いたり閉じたりし、水は開いたほうへ流れます。",
+      "流れる水は虫を押し流します。水が多いほど、重い虫も流せます。",
+      "稲も同じ水を飲みます。かわいた田んぼは枯れるので、全部を流さないように。",
+      "池の下の水門を閉めると水がたまります。虫の群れが来たら一気に流しましょう。",
+      "丸い石をタップすると、水車、ししおどし、あひる小屋、水鉢の灯り、竹の水鉄砲をつくれます。どれもとなりの水路の水が必要です。もう一度タップすると強くしたり、片づけたりできます。",
+      "稲が3分の1より少なくなると失敗です。85％以上で星3つ、60％以上で2つ。",
+      "1台で2人：それぞれの枠で選び、米は2人で使います。ネットで2人：1人がルームをひらき、もう1人は番号を入力するかリンクを開きます。"
+    ],
+    "controls": [
+      { "input": "タップ、クリック", "does": "水門、石、ボタン" },
+      { "input": "WASDか矢印、スペースかEnter", "does": "選ぶ、決める" },
+      { "input": "N", "does": "次の群れを早くよぶ" },
+      { "input": "Esc、P", "does": "一時停止" },
+      { "input": "ゲームパッド：左スティック、A、スタート", "does": "選ぶ、決める、一時停止" }
+    ],
+    "tips": [
+      "虫はかわいた道を選びます。片方に少し水を流すと、もう片方へ行きます。",
+      "タニシは水が好き。水路をからすとほとんど動けません。あひるにまかせるのもよいでしょう。",
+      "ガは水路をとびこえます。水の入った灯りだけが引きよせます。"
+    ]
+  },
+  "zh": {
+    "goal": "水顺着梯田往下流，虫子沿着同一条水沟往上爬，要来吃稻子。放水把它们冲走，把收成保住。",
+    "steps": [
+      "准备好了按「开始」。点闸门可以开关，水往开着的那边流。",
+      "流动的水会把虫子冲走，水越大，越重的虫子也冲得动。",
+      "稻子喝的也是这些水。田干了稻子会枯，别把水全放下去。",
+      "关上水塘下面的闸能存水，等虫群来了一口气放下去。",
+      "点圆石头可以造水车、惊虫竹筒、鸭棚、水盆灯和竹水炮，它们都要旁边的沟里有水。再点一下可以升级或拆掉。",
+      "稻子只剩不到三分之一就输了。保住 85% 得三颗星，60% 得两颗。",
+      "同一台设备 2 人：每人一个选框，米一起用。联网 2 人：一个人开房间，另一个人输入房间号或打开链接。"
+    ],
+    "controls": [
+      { "input": "点按或点击", "does": "闸门、石头、按钮" },
+      { "input": "WASD 或方向键，空格或回车", "does": "选择、确定" },
+      { "input": "N", "does": "提前叫下一批" },
+      { "input": "Esc 或 P", "does": "暂停" },
+      { "input": "手柄：左摇杆、A、开始键", "does": "选择、确定、暂停" }
+    ],
+    "tips": [
+      "虫子爱走干的路。一条沟里放一点水，它们就去爬另一条。",
+      "福寿螺喜欢水。沟干了它几乎爬不动，也可以交给鸭子。",
+      "螟蛾从天上飞过水沟，只有盆里有水的灯能引开它。"
+    ]
+  }
+}

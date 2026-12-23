@@ -1,0 +1,6 @@
+{
+  "title": { "from": "yujiboku", "to": "fonts/title.ttf" },
+  "title-zh": { "from": "mashanzheng", "to": "fonts/title-zh.ttf" },
+  "number": { "from": "pottaone", "to": "fonts/number.ttf" },
+  "text": { "from": "lxgwwenkai", "to": "fonts/text.ttf" }
+}

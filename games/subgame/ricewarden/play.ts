@@ -1,0 +1,310 @@
+// One hill from the first wave to the harvest: fingers, keys and gamepads, the numbers at the rim, and the menus over it.
+import type { Actor, Ctx } from '../../../engine/api/core';
+import type { Fx } from '../../../engine/api/fx';
+import type { Bar } from '../../../engine/api/skin';
+import type { Link } from './link';
+import { H, W } from './look';
+import { MAPS } from './maps';
+import { Panel, dress } from './panel';
+import { DEVICES, Game, LEVELS, LOST, STEP, price, type Device, type News, type Order } from './rules';
+import { PAL } from './skin';
+import { hear } from './sounds';
+import { View } from './view';
+import { TEXT, langOf, pick, type Words } from './words';
+
+export interface Setup { mode: 'one' | 'two' | 'online'; level: number; hard: number }
+/** Best stars and best share of rice of every hill, for each hardness. */
+export interface Saved { stars: number[][]; rice: number[][] }
+export const loadSaved = (ctx: Ctx): Saved => ctx.save.get<Saved>('ricewarden.done', { stars: [[], [], []], rice: [[], [], []] });
+export const starsOf = (s: Saved, level: number): number => Math.max(0, ...s.stars.map((l) => l[level] ?? 0));
+/** Two people face a third more insects than one. */
+export const newGame = (s: Setup, seed: number): Game => new Game(MAPS[s.level], s.hard, s.mode === 'one' ? 1 : 1.35, seed);
+
+/** One of up to two wardens at this device: a frame that walks over gates and stones, and the menu they have open. */
+interface Hand { field: Panel; menu: Panel | null; pad: number; disc: Actor | null; chosen: Device | null }
+
+export class Play {
+  private view: View;
+  private fire: Fx;
+  private hud: Panel;
+  private hands: Hand[] = [];
+  private over: Panel | null = null;
+  private w: Words;
+  private credit = 0; private fast = false; private paused = false;
+  private money!: Actor; private rice!: Bar; private wave!: Actor; private call: ReturnType<Panel['button']> | null = null;
+  private note: Actor | null = null; private plate: Actor; private noteLeft = 0; private noted = new Set<string>();
+  private shown = { money: -1, rice: -1, wave: '', call: '' };
+  private pointer: Actor | null = null; private pointAt = ''; private time = 0; private closing = -1;
+  private quiet: Record<string, number> = {};
+  private stale: Hand | null = null;
+
+  constructor(private ctx: Ctx, readonly setup: Setup, readonly game: Game, private link: Link | null) {
+    this.w = TEXT[langOf(ctx)];
+    this.fire = dress(ctx, 26);
+    this.view = new View(ctx, game, setup.level, this.fire);
+    if (link) link.onNews = (what) => this.line(what);
+    this.hud = this.numbers();
+    this.plate = this.hud.board(0, -H / 2 + 40, 800, 52, 'plaque');
+    this.plate.visible = false;
+    for (let i = 0; i < (setup.mode === 'two' ? 2 : 1); i++) this.hands.push(this.hand(i));
+    ctx.audio.music('calm', { volume: 0.45 });
+    if (setup.mode === 'two') this.say(pick(ctx, this.w.twoHint), 9);
+  }
+
+  // ───────── What can be touched ─────────
+
+  private hand(i: number): Hand {
+    const { game, view, ctx } = this, field = new Panel(ctx, 30, 0.1), h: Hand = { field, menu: null, pad: -1, disc: null, chosen: null };
+    field.bare = true; field.who = this.setup.mode === 'two' ? ((i + 1) as 1 | 2) : 0;
+    const spot = (x: number, y: number, w: number, high: number, fn: () => void, on = true): void => { field.buttons.push({ x, y, w, h: high, parts: [], on, fn }); };
+    for (const run of game.runs) if (run.gate) { const p = view.board(run); spot(p.x, p.y + 14, 76, 66, () => this.ask({ do: 'gate', run: run.i })); }
+    game.map.pads.forEach((_, k) => { const p = view.pad(k); spot(p.x, p.y + 8, 78, 76, () => this.openPad(h, k)); });
+    // The last one stands for the button that calls the next wave, for keys only.
+    spot(0, H / 2 - 44, 260, 60, () => this.next(), false);
+    return h;
+  }
+  private ask(o: Order): void {
+    if (this.link) this.link.ask(o); else this.game.order(o);
+    if (o.do !== 'gate') hear(this.ctx, 'tap', { volume: 0.5 });
+  }
+  private next(): void { if (this.game.rest > 0) this.ask({ do: 'call' }); }
+
+  private shut(h: Hand): void { h.menu?.close(); h.menu = null; h.disc?.kill(); h.disc = null; h.pad = -1; h.chosen = null; }
+  /** The menu of a stone: what to build there, or what to do with what stands there. */
+  private openPad(h: Hand, pad: number, chosen: Device | null = null, quiet = false): void {
+    const { ctx, game, w } = this, spot = h.menu?.spot ?? -1;
+    this.shut(h);
+    if (!quiet) hear(ctx, 'tap', { volume: 0.5 });
+    const b = game.built[pad], p = this.view.pad(pad), list = game.map.devices, m = (h.menu = new Panel(ctx, 34, quiet ? 0 : 0.12));
+    m.who = h.field.who; h.pad = pad; h.chosen = chosen;
+    const wide = b ? 470 : Math.max(450, list.length * 104 + 36), high = b ? 190 : chosen ? 276 : 170;
+    // Above the stone if there is room, else below, and always wholly on the screen.
+    const y = p.y + 60 + high < H / 2 - 100 ? p.y + 62 + high / 2 : p.y - 54 - high / 2, x = Math.max(-W / 2 + wide / 2 + 14, Math.min(W / 2 - wide / 2 - 14, p.x));
+    m.board(x, y, wide, high);
+    if (b) {
+      const [name, does] = w.devices[b.device], top = b.level + 1 >= LEVELS, cost = top ? 0 : price(b.device, b.level + 1), can = !top && game.money >= cost;
+      m.text(x, y + high / 2 - 34, `${name}  ${b.level + 1}/${LEVELS}`, 25, PAL.gold);
+      m.text(x, y + high / 2 - 74, does, 21, PAL.dim, 'center', wide - 30);
+      const up = m.button(x - 88, y - high / 2 + 46, 244, 62, can ? 'main' : 'side', () => { if (top) return; if (game.money < cost) { this.poor(); return; } this.ask({ do: 'better', pad }); this.shut(h); }, top ? w.top : `${w.better} ${cost}`, 24);
+      if (!can) for (const a of up.parts) a.alpha = 0.6;
+      m.button(x + 128, y - high / 2 + 46, 158, 62, 'side', () => { this.ask({ do: 'sell', pad }); this.shut(h); }, `${w.sell} +${game.worth(b)}`, 20);
+      h.disc = this.view.reach(pad, b.device, b.level);
+      return;
+    }
+    const row = y + high / 2 - 80;
+    list.forEach((d, i) => {
+      const bx = x + (i - (list.length - 1) / 2) * 104, cost = price(d, 0), can = game.money >= cost;
+      if (chosen === d) m.board(bx, row, 108, 138, 'mark', 1);
+      const t = m.button(bx, row, 98, 128, 'tile', () => { if (h.chosen === d) this.build(h, pad, d); else this.openPad(h, pad, d); });
+      const pic = m.keep(ctx.world.spawn({ x: bx, y: row + 22, sheet: { name: 'devices', anim: d === 'wheel' ? 'wheel0' : d === 'knocker' ? 'knocker1' : d }, size: { width: 96, height: 96 }, layer: m.base + 4 }));
+      t.parts.push(pic, m.text(bx, row - 44, String(cost), 24, can ? PAL.ink : '#b0402a', 'center', undefined, { font: 'number', shadow: undefined }));
+      if (!can) pic.alpha = 0.5;
+    });
+    if (chosen) {
+      const [name, does] = w.devices[chosen], can = game.money >= price(chosen, 0);
+      m.text(x - wide / 2 + 24, y - high / 2 + 92, name, 26, PAL.gold, 'left');
+      m.text(x - wide / 2 + 24, y - high / 2 + 44, does, 21, PAL.dim, 'left', wide - 186);
+      const go = m.button(x + wide / 2 - 82, y - high / 2 + 50, 130, 66, can ? 'main' : 'side', () => this.build(h, pad, chosen), w.build, 26);
+      if (!can) for (const a of go.parts) a.alpha = 0.6;
+      m.first = m.buttons.length - 1;
+      h.disc = this.view.reach(pad, chosen, 0);
+    }
+    if (spot >= 0) m.resume(spot);
+  }
+  private build(h: Hand, pad: number, device: Device): void {
+    if (this.game.money < price(device, 0)) { this.poor(); return; }
+    this.ask({ do: 'build', pad, device }); this.shut(h);
+  }
+  private poor(): void { hear(this.ctx, 'no', { volume: 0.5 }); this.say(this.w.poor, 2); this.money.scaleX = this.money.scaleY = 1.3; void this.money.tween({ scaleX: 1, scaleY: 1 }, 0.4, 'out'); }
+
+  // ───────── The numbers ─────────
+
+  private numbers(): Panel {
+    const { ctx } = this, m = new Panel(ctx, 28, 0), left = -W / 2 + 16, top = H / 2 - 14;
+    m.board(left + 128, top - 46, 256, 92, 'plaque');
+    m.keep(ctx.world.spawn({ x: left + 48, y: top - 34, sheet: { name: 'fields', anim: 'thin' }, size: { width: 74, height: 42 }, layer: 31 }));
+    this.money = m.text(left + 136, top - 27, '0', 32, PAL.gold, 'center', undefined, { font: 'number' });
+    this.rice = m.gauge(left + 128, top - 66, 224, PAL.bar, 1);
+    // Below this mark the harvest is lost.
+    m.plate(left + 28 + 200 * LOST, top - 66, 3, 20, PAL.bad, 1, 4);
+    this.wave = m.text(left + 270, top - 24, ' ', 22, PAL.paper, 'left');
+    m.button(W / 2 - 50, H / 2 - 48, 74, 66, 'side', () => this.pause(), 'II', 26);
+    if (this.setup.mode !== 'online') {
+      const b = m.button(W / 2 - 134, H / 2 - 48, 78, 66, 'side', () => { this.fast = !this.fast; hear(ctx, 'tap', { volume: 0.5 }); b.parts[1].setText(this.fast ? '×2' : '×1'); }, '×1', 26);
+    }
+    return m;
+  }
+  private refresh(): void {
+    const { game, w, shown } = this;
+    if (game.money !== shown.money) {
+      if (shown.money >= 0 && game.money > shown.money) { this.money.scaleX = this.money.scaleY = 1.12; void this.money.tween({ scaleX: 1, scaleY: 1 }, 0.2, 'out'); }
+      shown.money = game.money; this.money.setText(String(game.money));
+      // What can be paid now is drawn anew in an open menu.
+      for (const h of this.hands) if (h.menu && h.pad >= 0) this.stale = h;
+    }
+    const rice = Math.round(game.rice * 100);
+    if (rice !== shown.rice) { shown.rice = rice; this.rice.value = game.rice; }
+    const n = game.map.waves.length, wave = game.wave < 0 ? ' ' : game.wave + 1 >= n ? w.last : w.wave.replace('#', String(game.wave + 1)).replace('@', String(n));
+    if (wave !== shown.wave) { shown.wave = wave; this.wave.kill(); this.wave = this.hud.text(-W / 2 + 288, H / 2 - 40, wave, 22, PAL.paper, 'left', undefined, { outline: { color: PAL.ink, width: 4 } }); }
+    const call = game.result || game.rest <= 0 || game.wave + 1 >= n ? '' : game.wave < 0 ? w.begin : w.call.replace('#', String(Math.ceil(game.rest)));
+    if (call === shown.call) return;
+    if (this.call && call) this.call.parts[1].setText(call);
+    else {
+      if (this.call) { for (const a of this.call.parts) a.kill(); this.hud.buttons.splice(this.hud.buttons.indexOf(this.call), 1); this.call = null; }
+      if (call) this.call = this.hud.button(0, H / 2 - 44, 260, 64, 'main', () => this.next(), call, 26);
+      for (const h of this.hands) h.field.buttons[h.field.buttons.length - 1].on = !!call;
+    }
+    shown.call = call;
+  }
+
+  say(text: string, seconds: number): void {
+    this.noteLeft = seconds;
+    this.plate.visible = true;
+    this.note = this.hud.swap(this.note, 0, -H / 2 + 41, text, 24, PAL.paper, 760);
+  }
+  /** Says something once in a game. */
+  private once(key: string, text: string, seconds = 6): boolean { if (this.noted.has(key)) return false; this.noted.add(key); this.say(text, seconds); return true; }
+
+  // ───────── Help that leaves when it is not needed ─────────
+
+  private teach(): void {
+    const { game, setup, w, ctx, view } = this, { hints } = w;
+    let at = '', spot = { x: 0, y: 0 };
+    if (setup.level === 0 && setup.mode === 'one') {
+      const main = game.runs.find((r) => r.to.def.kind === 'mouth')!, near = game.bugs.some((b) => b.run === main && b.at < main.length - 1.2);
+      if (game.wave === 0 && near && !main.open && !game.washed) { at = 'gate'; spot = view.board(main); if (this.noteLeft <= 0.2) this.say(pick(ctx, hints.gate), 0.5); }
+      else if (game.wave === 0 && main.open) this.once('wash', hints.wash, 7);
+      else if (game.wave >= 0 && game.rest > 0 && !game.built.some(Boolean) && game.money >= DEVICES.wheel.cost && !this.hands[0].menu) { at = 'pad'; spot = view.pad(0); if (this.noteLeft <= 0.2) this.say(pick(ctx, hints.pad), 0.5); }
+    }
+    if (setup.level === 1 && game.wave === 0) this.once('pond', hints.pond, 9);
+    if (game.wave >= 0 && game.fields.some((f) => f.rice > 0 && f.water < f.cap * 0.03)) this.once('dry', hints.dry, 5);
+    // Every kind of insect is introduced once, when it first comes.
+    if (this.noteLeft <= 0) for (const b of game.bugs) { const [name, how] = w.bugs[b.bug]; if (this.once('bug' + b.bug, name + (langOf(ctx) === 'en' ? ': ' : '：') + how, 6)) break; }
+    if (at !== this.pointAt) {
+      this.pointAt = at; this.pointer?.kill(); this.pointer = null;
+      if (at) this.pointer = ctx.world.spawn({ x: spot.x, y: spot.y + 6, image: 'halo', size: { width: 124, height: 110 }, layer: 27 });
+    }
+    // It breathes slowly, it does not blink.
+    if (this.pointer) this.pointer.scaleX = this.pointer.scaleY = 1 + 0.07 * Math.sin(this.time * 2.4);
+  }
+
+  // ───────── Every frame ─────────
+
+  update(dt: number): void {
+    const { ctx, game, link } = this, { input } = ctx;
+    this.time += dt;
+    if (this.stale && !input.pointer.down) { const h = this.stale; this.stale = null; if (h.menu) this.openPad(h, h.pad, h.chosen, true); }
+    for (const h of this.hands) { h.field.update(dt); h.menu?.update(dt); }
+    this.hud.update(dt); this.over?.update(dt);
+    if (input.pressed('pause')) { if (this.hands.some((h) => h.menu)) this.hands.forEach((h) => this.shut(h)); else this.pause(); }
+    this.touch();
+    if (link) link.advance(dt, () => this.step());
+    else if (!this.paused && !game.result) { this.credit += Math.min(dt, 0.1) * (this.fast ? 2 : 1); while (this.credit >= STEP && !game.result) { this.credit -= STEP; this.step(); } }
+    this.view.update(this.paused && !link ? 0 : dt, link ? link.part : Math.min(1, this.credit / STEP));
+    this.refresh();
+    if (!game.result) this.teach(); else { this.pointer?.kill(); this.pointer = null; }
+    if (this.noteLeft > 0 && (this.noteLeft -= dt) <= 0) { this.plate.visible = false; if (this.note) this.note.visible = false; }
+    for (const k in this.quiet) this.quiet[k] -= dt;
+    if (this.closing > 0 && (this.closing -= dt) <= 0) this.result();
+  }
+
+  private press(x: number, y: number): void {
+    const { hands } = this;
+    if (this.over) { this.over.press(x, y); return; }
+    for (const h of hands) if (h.menu?.press(x, y)) return;
+    if (this.hud.press(x, y)) return;
+    // The nearest thing under the finger, for they may stand close together.
+    const h = hands.find((o) => !o.menu) ?? hands[0], list = h.field.buttons.slice(0, -1);
+    let best: (typeof list)[number] | null = null, far = 1e9;
+    for (const b of list) { const dx = Math.abs(x - b.x), dy = Math.abs(y - b.y); if (dx < b.w / 2 + 8 && dy < b.h / 2 + 8 && dx + dy < far) { far = dx + dy; best = b; } }
+    // A gate may be moved while a menu is open; a finger on the grass closes the menus.
+    if (best) best.fn(); else hands.forEach((o) => this.shut(o));
+  }
+  private touch(): void {
+    const { ctx: { input } } = this, fingers = input.pointers.filter((f) => f.pressed);
+    if (fingers.length) for (const f of fingers) this.press(f.x, f.y);
+    else if (input.pointer.pressed) this.press(input.pointer.x, input.pointer.y);
+    else if (this.over) this.over.keys();
+    else for (const h of this.hands) (h.menu ?? h.field).keys();
+    if (!this.over && input.pressed('call')) this.next();
+  }
+
+  private step(): void { this.game.step(); for (const n of this.game.take()) this.news(n); }
+  /** Plays a sound, but not again within `gap` seconds. */
+  private sound(name: string, gap: number, volume: number): void { if ((this.quiet[name] ?? 0) > 0) return; this.quiet[name] = gap; hear(this.ctx, name, { volume }); }
+  private news(n: News): void {
+    const { ctx, w, setup, game } = this;
+    this.view.show(n);
+    switch (n.what) {
+      case 'gate': this.sound(game.runs[n.n!].open ? 'gateup' : 'gatedown', 0.05, 0.6); break;
+      case 'jam': this.sound('jam', 0.3, 0.6); this.once('jam', w.hints.jam, 5); break;
+      case 'splash': this.sound('splash', 0.12, 0.35); break;
+      case 'shot': this.sound('shot', 0.1, 0.5); break;
+      case 'knock': this.sound('knock', 0.1, 0.6); break;
+      case 'bite': this.sound('quack', 1.2, 0.3); break;
+      case 'washed': this.sound('washed', 0.1, 0.45); break;
+      case 'beaten': case 'catch': this.sound('beaten', 0.1, 0.4); break;
+      case 'eat': this.sound('eat', 0.4, 0.4); break;
+      case 'build': case 'better': case 'sell': this.sound(n.what, 0.05, 0.6); break;
+      case 'wither': this.sound('wither', 0.5, 0.6); break;
+      case 'wave': hear(ctx, 'wave', { volume: 0.6 }); ctx.audio.music('busy', { volume: 0.45 }); if (setup.level === 0 && n.n === 1) this.once('field', w.hints.field, 7); break;
+      case 'clear': if (game.wave + 1 < game.map.waves.length && (this.quiet.clear ?? 0) <= 0) { this.sound('clear', 1, 0.6); ctx.audio.music('calm', { volume: 0.45 }); this.say(w.calm, 3); } break;
+      case 'won': case 'lost':
+        hear(ctx, n.what, { volume: 0.7 }); ctx.audio.music(n.what === 'won' ? 'calm' : null, { volume: 0.4 });
+        this.hands.forEach((h) => this.shut(h)); this.over?.close(); this.over = null; this.closing = 1.6;
+        if (n.what === 'won') this.fire.burst('win', 0, -200, { scale: 1.2 });
+    }
+  }
+  private line(what: 'gone' | 'down' | 'back' | 'lost'): void {
+    const { w } = this;
+    this.say(what === 'gone' ? w.left : what === 'down' ? w.broken : what === 'back' ? w.again : w.troubles.offline, what === 'down' ? 30 : 4);
+    if (what === 'lost') this.ctx.goto('online');
+  }
+
+  // ───────── Menus over the hill ─────────
+
+  private shade(): Panel { const m = new Panel(this.ctx, 50, 0.15); m.plate(0, 0, W * 2.4, H * 1.6, '#0d1f2888', 0, -1); return m; }
+  private go(scene: string, data: unknown): () => void { return () => { hear(this.ctx, 'tap'); this.ctx.goto(scene, data); }; }
+  private pause(): void {
+    const { ctx, w, link, setup } = this;
+    if (this.over || this.game.result) return;
+    hear(ctx, 'tap', { volume: 0.5 });
+    this.hands.forEach((h) => this.shut(h));
+    this.paused = true;
+    const m = (this.over = this.shade());
+    m.board(0, 0, 460, link ? 340 : 400);
+    m.title(0, link ? 112 : 142, w.pause, 40);
+    if (link) m.text(0, 62, w.goesOn, 20, PAL.dim);
+    m.button(0, link ? 0 : 52, 340, 74, 'main', () => { hear(ctx, 'tap'); m.close(); this.over = null; this.paused = false; }, w.resume, 28);
+    if (link) { m.button(0, -90, 340, 74, 'side', () => { link.room.leave(); this.go('title', 'home')(); }, w.leave, 26); return; }
+    m.button(0, -38, 340, 74, 'side', this.go('play', setup), w.retry, 26);
+    m.button(0, -128, 340, 74, 'side', this.go('hills', setup), w.home, 26);
+  }
+  private result(): void {
+    const { ctx, w, game, setup } = this, won = game.result === 'won', m = (this.over = this.shade()), { stars } = game, kept = Math.round(game.rice * 100);
+    this.plate.visible = false; if (this.note) this.note.visible = false;
+    if (won && setup.mode === 'one') {
+      const s = loadSaved(ctx), better = (l: number[], v: number): void => { l[setup.level] = Math.max(l[setup.level] ?? 0, v); };
+      better(s.stars[setup.hard], stars); better(s.rice[setup.hard], kept);
+      ctx.save.set('ricewarden.done', s);
+      // The ranking counts all stars, the harder ones more.
+      ctx.platform.rank.submit(s.stars.reduce((a, l, i) => a + l.reduce((b, n) => b + (n ?? 0), 0) * (i + 1), 0));
+    }
+    ctx.platform.event('level_end', { level: setup.level + 1, won, stars });
+    m.board(0, 0, 620, 500);
+    m.title(0, 184, won ? w.won : w.lost, won ? 56 : 46);
+    if (won) for (let i = 0; i < 3; i++) {
+      const a = m.star((i - 1) * 104, 92 + (i === 1 ? 10 : 0), i === 1 ? 44 : 38, i < stars);
+      a.scaleX = a.scaleY = 0.2;
+      ctx.time.after(0.25 + i * 0.28, () => { if (!m.open) return; void a.tween({ scaleX: 1, scaleY: 1 }, 0.35, 'back'); if (i < stars) hear(ctx, 'star', { volume: 0.6, rate: 1 + i * 0.12 }); });
+    } else m.text(0, 96, w.lostWhy, 24, PAL.dim, 'center', 520);
+    m.text(-170, 16, w.kept, 22, PAL.dim); m.gauge(60, 16, 240, PAL.bar, game.rice); m.text(230, 17, kept + '%', 24, PAL.gold, 'center', undefined, { font: 'number' });
+    m.text(0, -28, w.washed.replace('#', String(game.washed)).replace('@', String(game.beaten)), 21, PAL.paper);
+    if (this.link) { m.button(0, -140, 380, 84, 'main', this.go('online', setup), w.toRoom, 30); return; }
+    const more = won && setup.level + 1 < MAPS.length;
+    if (won && !more) m.text(0, -66, w.end, 24, PAL.gold);
+    m.button(more ? 146 : 0, -114, more ? 270 : 300, 78, 'main', this.go('play', more ? { ...setup, level: setup.level + 1 } : setup), more ? w.next : w.retry, 27);
+    if (more) m.button(-146, -114, 270, 78, 'side', this.go('play', setup), w.retry, 27);
+    m.button(0, -200, 300, 60, 'side', () => { hear(ctx, 'tap'); void ctx.platform.ads.break().then(() => ctx.goto('hills', setup)); }, w.home, 22);
+  }
+}
