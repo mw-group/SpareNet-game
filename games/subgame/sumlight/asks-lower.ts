@@ -24,11 +24,11 @@ y7('subst', ['Putting a number in', '式の値', '代入求值'], ['Put the numb
   if (l > 1 && d.chance(0.6)) return put(d, [f(poly([1, 0, b])), s('when', x)], x * x + b, [-x * x + b, 2 * x + b, x * x - b], [`${br(x)}^2=${x * x}`, `${x * x}+${br(b)}=${x * x + b}`], { env: { x } });
   return put(d, [f(poly([a, b])), s('when', x)], a * x + b, [-a * x + b, a * x - b, a + x + b], [`${a}*${br(x)}=${a * x}`, `${a * x}+${br(b)}=${a * x + b}`], { env: { x } });
 });
-y7('negpow', ['Powers and signs', '累乗と符号', '乘方和符号'], ['With brackets the minus is multiplied too. Without them it waits outside.', 'かっこがあればマイナスごとかける。なければ、かけたあとにマイナスをつける。', '有括号时负号也要一起乘，没有括号时先乘方，再添负号。'], (d, l) => {
+y7('negpow', ['Powers and signs', '累乗と符号', '乘方和符号'], ['With brackets the minus is multiplied too. Without them it waits outside.', 'かっこがあればマイナスもかける。なければ最後につける。', '有括号时负号也要乘，没有括号时最后再添负号。'], (d, l) => {
   const a = d.int(2, 3 + l), n = l > 1 ? d.int(2, 3) : 2, inside = d.chance(0.5), r = inside ? (-a) ** n : -(a ** n), left = inside ? `(-${a})^${n}` : `-${a}^${n}`;
   return put(d, [f(`${left}=_`)], r, [-r, -a * n, a * n], [inside ? `${left}=${Array(n).fill(`(-${a})`).join('*')}` : `${left}=-(${Array(n).fill(a).join('*')})`, `${left}=${r}`]);
 });
-y7('collect', ['Like terms', '同類項をまとめる', '合并同类项'], ['Put x to x and numbers to numbers. A minus turns every sign in the bracket.', 'x は x どうし、数は数どうし。かっこの前のマイナスは全部の符号を変える。', 'x 和 x 合并，数和数合并。括号前的负号会改变里面每一项的符号。'], (d) => {
+y7('collect', ['Like terms', '同類項をまとめる', '合并同类项'], ['Put x to x and numbers to numbers. A minus turns every sign in the bracket.', 'x どうし、数どうしをまとめる。－( ) は中の符号が全部変わる。', 'x 和 x 合并，数和数合并。括号前是负号，里面全变号。'], (d) => {
   const a = d.int(3, 9), b = d.int(1, 9), c = d.int(1, a - 1), e = d.int(1, 9), q = `${poly([a, b])}-(${poly([c, e])})`, cx = poly([c, 0]);
   return put(d, [f(`${q}=_`)], poly([a - c, b - e]), [poly([a - c, b + e]), poly([a + c, b - e]), poly([a - c + 1, b - e]), poly([a - c, b - e + 2])], [`${q}=${poly([a, b])}-${cx}-${e}`, `${a}x-${cx}=${poly([a - c, 0])}`]);
 });
