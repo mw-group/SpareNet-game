@@ -65,3 +65,4 @@ The old files stay in git. Do not list, publish or push anything new. Only this 
 - l2-stones, 3e04bcf5: m2-arch 1088/100, m2-wall-long 414/48, m2-wall-end 286/40, m2-wall-low 232, m2-pier 230, m2-slab-a 170/24, m2-slab-b 120, m2-slab-c 260/24, m2-heap 240/40, m2-peat 156.
 - l2-plants, 867ae2bb: m2-bent 229/32, m2-gorse 150, m2-heather-a 90, m2-heather-b 52, m2-cotton 69. All one mesh hard (m2-bent and m2-gorse had soft). Land 2 is complete.
 - l3-houses, 12f1d61b: m3-house-a 2393/150, m3-house-b 2400/150, m3-seamark 2668/168, m3-gate 972/68, m3-room 616, m3-shutter 286, m3-wheel 368, m3-bell 360.
+- l3-stones, 2bdfdcd4: m3-stack-a 170/24, m3-stack-b 300/40, m3-stack-c 80, m3-wall-long 486/48, m3-wall-end 354/36, m3-wall-low 280, m3-snail 234, m3-shells 90, m3-drift 90. The top of m3-stack-b is flat at 6.40 as before; only a grass tuft stands 0.3 above it.
