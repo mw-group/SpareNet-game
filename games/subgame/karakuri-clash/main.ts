@@ -19,6 +19,8 @@ import { BUTTONS, HOW, LEVELS, ROLES, TEXT, THEATRE, type Words } from './words'
 const W = 960, H = 540;
 /** The floor of the stage, and how far the view may move to either side. */
 const FLOOR = -178, SIDE = 118;
+/** How close the view comes. */
+const CLOSE = 1.34;
 const STEP = 1 / 60;
 
 type Lang = keyof Words;
@@ -79,6 +81,17 @@ const FLOWER: ParticleDef[] = [
   { look: 'star', count: 10, life: [0.4, 0.8], speed: [80, 210], drag: 3, gravity: 120, size: [16, 2], color: ['#ff8ad0', '#8fe3ff', '#ffe27a'], pickColor: true, glow: true },
 ];
 const EMBER: ParticleDef = { look: 'spark', life: [0.2, 0.42], speed: [30, 120], drag: 2, gravity: 200, area: 10, size: [18, 3], color: ['#fff6cf', '#ffc24a', '#ff6a3c'], face: 'flight', glow: true };
+/** What a hand, a foot or the pole leaves behind while it strikes. */
+const SWEEP: ParticleDef = { look: 'soft', count: 1, life: [0.2, 0.28], size: [30, 8], sizeVary: 0.1, alpha: [0.62, 0], glow: true };
+const PUFF: ParticleDef = { look: 'smoke', count: 2, life: [0.25, 0.45], speed: [10, 40], angle: 90, spread: 160, area: 6, drag: 3, gravity: -20, size: [8, 22], color: '#e8d8bd', alpha: [0.36, 0] };
+/** What drifts through the air of each stage: slow, small, behind the puppets. */
+const AIR: Record<StageId, [ParticleDef, number]> = {
+  theatre: [{ look: 'soft', life: [5, 8], speed: [5, 16], area: 420, size: [5, 7], color: '#ffe6b0', alpha: [0, 0.6, 0.6, 0], glow: true }, 5],
+  sao: [{ look: 'leaf', life: [6, 9], speed: [16, 34], angle: 250, spread: 40, area: 480, size: [17, 15], color: ['#9fd08a', '#6fae78', '#d5dc8a'], pickColor: true, spin: [20, 70], alpha: [0, 0.9, 0.9, 0] }, 2.2],
+  tsubame: [{ look: 'paper', life: [6, 9], speed: [20, 44], angle: 200, spread: 30, area: 500, size: [12, 11], color: ['#fff2e0', '#ffc9a0', '#ff9a74'], pickColor: true, spin: [20, 90], alpha: [0, 0.85, 0.85, 0] }, 2],
+  iwao: [{ look: 'soft', life: [5, 8], speed: [4, 14], area: 420, size: [5, 6], color: '#ffe0a0', alpha: [0, 0.7, 0.7, 0], glow: true }, 7],
+  hibana: [{ look: 'spark', life: [2.5, 4], speed: [10, 26], angle: 270, spread: 60, area: 420, size: [9, 4], color: ['#ffe27a', '#ff9ad0', '#8fe3ff'], pickColor: true, face: 'flight', alpha: [0, 0.8, 0], glow: true }, 5],
+};
 const AURA: ParticleDef = { look: 'soft', life: [0.4, 0.8], speed: [40, 110], angle: 90, spread: 40, area: 34, gravity: -120, size: [22, 4], color: ['#fff3b0', '#ffb347', '#ff6a3c'], alpha: [0.7, 0.5, 0], glow: true };
 
 // ───────── Showing a fight ─────────
@@ -93,8 +106,10 @@ class Show {
   private rest = 0;
   private auras: { stop(): void }[] = [];
 
-  constructor(private ctx: Ctx, readonly fight: Fight, private quiet = false) {
-    this.light = fx(ctx, { layer: 40 });
+  constructor(private ctx: Ctx, readonly fight: Fight, stage: StageId, private quiet = false) {
+    this.light = fx(ctx, { layer: 40, limit: 700 });
+    const [air, rate] = AIR[stage];
+    this.light.emitter(air, { x: 0, y: 60, rate, layer: 5 });
     this.figures = [new Figure(ctx, fight.figs[0].def.id, FLOOR, 10), new Figure(ctx, fight.figs[1].def.id, FLOOR, 13, 1, fight.figs[0].def.id === fight.figs[1].def.id)];
     this.night = rect(ctx, 0, 0, 1500, 900, '#0a0614', 6);
     this.night.alpha = 0;
@@ -111,6 +126,11 @@ class Show {
     this.figures.forEach((g, i) => {
       g.step(f.figs[i], f);
       const me = f.figs[i];
+      if (g.trod) this.light.burst(PUFF, me.x - me.face * 6, FLOOR + 3, { layer: 9 });
+      if (g.sweep) {
+        const [from, to] = g.sweep, power = Math.min(1, me.move!.dmg / 110), n = Math.min(6, 1 + Math.floor(Math.hypot(to[0] - from[0], to[1] - from[1]) / 12));
+        for (let k = 1; k <= n; k++) this.light.burst(SWEEP, from[0] + ((to[0] - from[0]) * k) / n, from[1] + ((to[1] - from[1]) * k) / n, { color: ['#ffffff', TINT[g.id]], scale: Math.min(1.7, 0.7 + power), layer: 38 });
+      }
       if (g.id === 'hibana') g.holding(me.state === 'attack' && Boolean(me.move?.shot) && me.t < me.move!.s);
     });
     if (this.dark > 0) this.dark--;
@@ -177,7 +197,8 @@ class Show {
       case 'round': this.play('clap', 0.6); break;
       case 'fight': this.play('gong', 0.7); break;
       case 'time': this.play('gong', 0.8, 0.8); break;
-      case 'rise': case 'over': break;
+      case 'rise': light.burst(DUST, x, FLOOR + 4, { amount: 0.6 }); break;
+      case 'over': break;
     }
   }
 
@@ -282,7 +303,7 @@ function startDemo(ctx: Ctx): void {
   const fight = new Fight(ORDER[a], ORDER[b], { rounds: 9 }), seed = ctx.random.int(1, 1e6);
   // Skip the greeting.
   for (let i = 0; i < 100; i++) fight.step(0, 0);
-  demo = { fight, brains: [new Brain(3, seed), new Brain(3, seed + 1)], show: new Show(ctx, fight, true), acc: 0 };
+  demo = { fight, brains: [new Brain(3, seed), new Brain(3, seed + 1)], show: new Show(ctx, fight, 'theatre', true), acc: 0 };
 }
 
 const title = {
@@ -436,16 +457,39 @@ const board = {
 
 type Partner = 'stand' | 'guard' | 'jump' | 'spar';
 interface Live {
-  data: PlayData; fight: Fight; show: Show; hands: Hands; brain: Brain | null; acc: number; hud: Hud; done: number; slow: number; partner: Partner; tick: number; asked: boolean;
+  data: PlayData; fight: Fight; show: Show; hands: Hands; brain: Brain | null; acc: number; hud: Hud; done: number; slow: number; partner: Partner; tick: number; asked: boolean; view: View;
 }
 let live: Live | null = null;
 
-/** Everything that stays in its place on the screen while the view moves. */
+/** Everything that keeps its place and size on the screen while the view moves and comes closer. */
 class Pins {
-  private list: [Actor, number][] = [];
-  add<T extends Actor>(a: T): T { this.list = this.list.filter((q) => q[0].alive); this.list.push([a, a.x]); return a; }
-  move(a: Actor, x: number): void { const p = this.list.find((q) => q[0] === a); if (p) p[1] = x; }
-  follow(x: number): void { for (const [a, at] of this.list) if (a.alive) a.x = at + x; }
+  private list: { a: Actor; x: number; y: number; wide: number; high: number }[] = [];
+  add<T extends Actor>(a: T): T { this.list = this.list.filter((q) => q.a.alive); this.list.push({ a, x: a.x, y: a.y, wide: 1, high: 1 }); return a; }
+  move(a: Actor, x: number): void { const p = this.list.find((q) => q.a === a); if (p) p.x = x; }
+  size(a: Actor, wide: number, high = 1): void { const p = this.list.find((q) => q.a === a); if (p) { p.wide = wide; p.high = high; } }
+  follow(view: Ctx['camera']): void {
+    const k = 1 / view.zoom;
+    for (const p of this.list) if (p.a.alive) { p.a.x = view.x + p.x * k; p.a.y = view.y + p.y * k; p.a.scaleX = p.wide * k; p.a.scaleY = p.high * k; }
+  }
+}
+
+/** The view keeps both in the middle and comes closer when they are near each other. It is slow on purpose, and small changes of the distance do not move it. */
+class View {
+  private goal = 1; private speed = 0;
+  step(ctx: Ctx, f: Fight, dt: number): void {
+    const cam = ctx.camera, [a, b] = f.figs, apart = Math.abs(a.x - b.x);
+    const near = f.phase === 'over' ? 1 : Math.max(1, Math.min(CLOSE, W / (apart + 400)));
+    if (f.phase === 'over' || Math.abs(near - this.goal) > 0.07) this.goal = near;
+    // Back faster than closer, so that nobody leaves the picture.
+    const pull = this.goal < cam.zoom ? 5 : 2.4;
+    this.speed += ((this.goal - cam.zoom) * pull * pull - 2 * pull * this.speed) * dt;
+    cam.zoom = Math.max(1, Math.min(cam.zoom + this.speed * dt, W / (apart + 170)));
+    const side = SIDE + (W / 2) * (1 - 1 / cam.zoom), mid = Math.max(-side, Math.min(side, (a.x + b.x) / 2));
+    cam.x += (mid - cam.x) * (1 - Math.exp(-dt * 6));
+    cam.x = Math.max(-side, Math.min(side, cam.x));
+    // The floor stays at the same height of the screen.
+    cam.y = FLOOR - FLOOR / cam.zoom;
+  }
 }
 
 class Hud {
@@ -456,6 +500,7 @@ class Hud {
   private words: Actor;
   private wordLeft = 0;
   private bannerLeft = 0;
+  private bannerAge = 0;
   readonly WIDE = 330;
 
   constructor(private ctx: Ctx, private fight: Fight, private data: PlayData, private lang: Lang) {
@@ -469,7 +514,7 @@ class Hud {
       const meter = pin.add(s.panel({ x: d * 266, y: 199, width: 230, height: 9, style: 'meter', layer: 101 }));
       const full = pin.add(write(ctx, d * 266, 176, TEXT.ready[lang], 15, { color: COLORS.gold }));
       pin.add(s.panel({ x: d * 438, y: 218, width: 64, height: 64, style: 'seal', layer: 103 }));
-      if (IMAGES[id + '_face']) pin.add(ctx.world.spawn({ x: d * 438, y: 219, image: id + '_face', size: { width: 54, height: 54 }, layer: 104 })).scaleX = i ? -1 : 1;
+      if (IMAGES[id + '_face']) pin.size(pin.add(ctx.world.spawn({ x: d * 438, y: 219, image: id + '_face', size: { width: 54, height: 54 }, layer: 104 })), i ? -1 : 1);
       else pin.add(write(ctx, d * 438, 218, ROLES[id].name.ja.slice(0, 1), 30, { color: TINT[id], font: 'title', outline: undefined }));
       pin.add(write(ctx, d * 346, 253, (data.mode === 'duo' ? `${i + 1}P ` : i && data.run && data.run.at === data.run.foes.length - 1 ? TEXT.shadow[lang] : '') + ROLES[id].name[lang], 19, { color: '#fff' }));
       const lamps = [0, 1].map((n) => pin.add(ctx.world.spawn({ x: d * (96 + n * 24), y: 253, shape: { kind: 'circle', radius: 8, color: '#ffb52e' }, layer: 104 })));
@@ -487,8 +532,8 @@ class Hud {
     // A text with two colours loses them when its words change, so it is made anew.
     this.banner?.kill();
     const b = this.banner = this.pins.add(write(this.ctx, 0, 62, text, 92, { font: 'title', gradient: ['#fff6cf', '#f3a02e'], outline: { color: '#5a1420', width: 9 }, shadow: { color: '#00000088', dy: -6, blur: 5 }, layer: 130 }));
-    b.scaleX = b.scaleY = 1.35;
-    void b.tween({ scaleX: 1, scaleY: 1 }, 0.18, 'out');
+    this.pins.size(b, 1.35, 1.35);
+    this.bannerAge = 0;
     this.bannerLeft = seconds;
   }
 
@@ -499,7 +544,7 @@ class Hud {
     const f = this.fight;
     f.figs.forEach((g, i) => {
       const b = this.bars[i], d = i ? 1 : -1, out = d * (246 + this.WIDE / 2), meterOut = d * (266 + 115);
-      const fill = (a: Actor, v: number, edge: number, wide: number): void => { const k = Math.max(0.0001, v); a.scaleX = k; a.visible = v > 0.002; this.pins.move(a, edge - d * (wide * k) / 2); };
+      const fill = (a: Actor, v: number, edge: number, wide: number): void => { const k = Math.max(0.0001, v); this.pins.size(a, k); a.visible = v > 0.002; this.pins.move(a, edge - d * (wide * k) / 2); };
       fill(b.now, g.hp / FULL_HP, out, this.WIDE); fill(b.shown, g.shown / FULL_HP, out, this.WIDE); fill(b.meter, g.meter / FULL_METER, meterOut, 230);
       b.full.visible = g.meter >= FULL_METER && f.phase !== 'over';
       b.lamps.forEach((l, n) => { l.visible = g.wins > n; });
@@ -510,9 +555,11 @@ class Hud {
       b.combo.alpha = b.small.alpha = Math.min(1, Math.max(0, b.hold * 3));
     });
     if (this.data.mode !== 'train') this.clock.setText(String(Math.ceil(f.clock / 60)));
+    this.bannerAge += dt;
+    if (this.banner) { const k = 1 + 0.35 * (1 - Math.min(1, this.bannerAge / 0.18)) ** 2; this.pins.size(this.banner, k, k); }
     this.bannerLeft -= dt; if (this.bannerLeft <= 0) { this.banner?.kill(); this.banner = null; }
     this.wordLeft -= dt; if (this.wordLeft <= 0) this.words.visible = false;
-    this.pins.follow(this.ctx.camera.x);
+    this.pins.follow(this.ctx.camera);
   }
 }
 
@@ -527,8 +574,8 @@ const play = {
     if (IMAGES[stageOf(d.stage).image]) rect(ctx, 0, 0, 1300, 600, '#140a20', -45).alpha = 0.2;
     const fight = new Fight(d.a, d.b, { practice: d.mode === 'train' });
     const level = d.mode === 'ladder' ? Math.min(4, d.level + (d.run && d.run.at >= 2 ? 1 : 0)) : 2;
-    const show = new Show(ctx, fight), hud = new Hud(ctx, fight, d, lang);
-    live = { data: d, fight, show, hud, hands: new Hands(ctx), brain: d.mode === 'duo' ? null : new Brain(level, ctx.random.int(1, 1e9)), acc: 0, done: 0, slow: 0, partner: 'stand', tick: 0, asked: false };
+    const show = new Show(ctx, fight, d.stage), hud = new Hud(ctx, fight, d, lang);
+    live = { data: d, fight, show, hud, hands: new Hands(ctx), brain: d.mode === 'duo' ? null : new Brain(level, ctx.random.int(1, 1e9)), acc: 0, done: 0, slow: 0, partner: 'stand', tick: 0, asked: false, view: new View() };
     ctx.platform.event('level_start', { mode: d.mode, a: d.a, b: d.b, level: d.level + 1 });
     const pause = s.button({ x: 0, y: 166, width: 52, height: 38, label: 'II', style: 'small', layer: 110, onTap: () => void ask(ctx) });
     hud.pins.add(pause.actor);
@@ -560,8 +607,7 @@ const play = {
     }
     l.show.draw(l.acc / STEP);
     l.show.glow(dt);
-    const goal = Math.max(-SIDE, Math.min(SIDE, (f.figs[0].x + f.figs[1].x) / 2));
-    ctx.camera.x += (goal - ctx.camera.x) * (1 - Math.exp(-dt * 6));
+    l.view.step(ctx, f, dt);
     l.hud.step(dt);
     if (f.phase === 'over') { l.done += dt; if (l.done > 1.7 && !l.asked) { l.asked = true; finish(ctx, l, lang); } }
     focus?.update();
@@ -655,7 +701,7 @@ function finish(ctx: Ctx, l: Live, lang: Lang): void {
   pin.add(write(ctx, 0, 144, head, 44, { font: 'title', gradient: ['#fff6cf', '#f3a02e'], width: 500, layer: 136 }));
   if (line) pin.add(write(ctx, score ? -52 : 0, 94, line, 24, { layer: 136 }));
   if (score) pin.add(write(ctx, 44, 94, String(score), 28, { font: 'num', color: COLORS.gold, layer: 136 }));
-  pin.follow(ctx.camera.x);
+  pin.follow(ctx.camera);
   focus = new Focus(ctx, items);
 }
 

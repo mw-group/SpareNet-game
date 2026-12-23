@@ -38,7 +38,12 @@ export class Figure {
   private tail = 0; private tailSpeed = 0; private lastX = 0;
   private stride = 0;
   /** Where the near hand and the tip of the pole are, for light and sparks. */
-  hand: P2 = [0, 0]; tip: P2 = [0, 0];
+  hand: P2 = [0, 0]; tip: P2 = [0, 0]; private foot: P2 = [0, 0];
+  /** The way the striking hand, foot or pole went in the last step, on the stage; none when nothing strikes. */
+  sweep: [P2, P2] | null = null;
+  private struck: P2 | null = null;
+  /** A foot came down in this step. */
+  trod = false;
 
   constructor(ctx: Ctx, readonly id: FighterId, private floor: number, layer: number, readonly size = 1, dark = false) {
     this.set = posesOf(id);
@@ -90,8 +95,9 @@ export class Figure {
       default: {
         if (fight.phase === 'ko' && f.hp > 0 && fight.t > 40 && f.y === 0) return [r.win, 0.1];
         // Breathing: slow and small.
-        const b = Math.sin((fight.frame + (this.id.length * 17)) * 0.055) * 1.6, s = r.stand;
-        return [{ ...s, h: [s.h[0], s.h[1] - 1 + b * 0.7], a: [s.a[0], s.a[1] + b], b: [s.b[0], s.b[1] + b * 0.8] }, 0.24];
+        const beat = (fight.frame + this.id.length * 17) * 0.055, b = Math.sin(beat) * 2.4, sway = Math.sin(beat * 0.5) * 3.4, s = r.stand;
+        const far: P2 = s.b[1] ? [s.b[0] + sway * 1.1, s.b[1] + Math.sin(beat - 1.1) * 3] : s.b;
+        return [{ ...s, h: [s.h[0] + sway, s.h[1] - 2 + b * 0.7], l: s.l + sway * 0.7, n: s.n - sway * 0.6, a: [s.a[0] + sway * 1.2, s.a[1] + Math.sin(beat - 0.6) * 3], b: far }, 0.24];
       }
     }
   }
@@ -109,7 +115,9 @@ export class Figure {
   /** One step of the fight has passed. */
   step(f: Fig, fight: Fight): void {
     this.was = this.now;
+    const paces = Math.floor((this.stride / BUILD[this.id].stride) * 2);
     if (f.state === 'walk' || f.state === 'back') this.stride += ((f.x - this.lastX) * f.face) / this.k; else this.stride = 0;
+    this.trod = this.stride !== 0 && Math.floor((this.stride / BUILD[this.id].stride) * 2) !== paces;
     const [aim, k] = this.aim(f, fight);
     // Turns are taken the short way round.
     for (const key of ['w', 's'] as const) { const d = Math.round((this.pose[key] - aim[key]) / 360) * 360; if (d) this.pose = { ...this.pose, [key]: this.pose[key] - d }; }
@@ -126,6 +134,11 @@ export class Figure {
     this.tail += this.tailSpeed;
     this.now = this.build(f.x, f.y, f.face, this.pose);
     if (this.was.face !== this.now.face) this.was = this.now;
+    const strikes = act && fight.stop === 0 && f.t >= f.move!.s - 2 && f.t < f.move!.s + f.move!.a + 2;
+    const limb = /kick/i.test(f.id ?? '') || (f.id === 'lowHeavy' && !BUILD[this.id].parts.pole) ? this.foot : BUILD[this.id].parts.pole ? this.tip : this.hand;
+    const at: P2 = [f.x + limb[0] * this.k * f.face, this.floor + f.y + limb[1] * this.k];
+    this.sweep = strikes && this.struck ? [this.struck, at] : null;
+    this.struck = strikes ? at : null;
   }
 
   private build(x: number, y: number, face: number, q: Pose): Frame {
@@ -162,6 +175,7 @@ export class Figure {
     }
     for (const [n, dx, to] of [['F', -B.hips, q.f], ['B', B.hips, q.g]] as const) {
       const from: P2 = [q.h[0] + dx, q.h[1]], [knee, ankle] = joint(from, [to[0], to[1] + B.ankle], B.leg[0], B.leg[1], 1);
+      if (n === 'F') this.foot = ankle;
       line(`thigh${n}`, from, knee); line(`shin${n}`, knee, ankle);
       const shin = Math.atan2(ankle[1] - knee[1], ankle[0] - knee[0]) / RAD + 90;
       put(`foot${n}`, ankle, -90 + (to[1] > 14 || to[1] < -10 ? shin * Math.min(1, Math.abs(to[1]) / 30) : 0));
