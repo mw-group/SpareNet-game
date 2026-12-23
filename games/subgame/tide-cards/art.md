@@ -16,3 +16,7 @@
 | cover.png | 1200×675 | 否 | 见 `art-tool/manifests/tide-cards.json` 的 `cover` |
 
 卡片颜色：`#1f8fc4`（海蓝）和 `#f6e2b5`（沙色）。
+
+## 声音
+
+声音由 Codex 按 `../art-tool/sound/briefs/tide-cards.json` 里写的需求设计，全部由 `sound/make.py` 算出来，没有素材。改需求或要求改进：`../art-tool/sound/README.md`。播放用 `sounds.ts` 的 `hear()`，常响的音效有几个变化，自动换着放。

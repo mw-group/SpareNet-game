@@ -19,6 +19,7 @@ import { CREAM, easeBack, GREEN, Group, H, INK, L, mix, PLUM, RED, Stage, W } fr
 import { IMAGES, look } from './look';
 import { beach, dust, nextLevel, progress, sea, showHelp, startMusic, total } from './pieces';
 import { playScene } from './play';
+import { hear, MUSIC, SOUNDS } from './sounds';
 
 const start = (ctx: Ctx, level: number): void => {
   ctx.platform.event('level_start', { level: level });
@@ -79,20 +80,17 @@ function levelsScene(ctx: Ctx): void {
     }
     ctx.world.spawn({ x: x, y: y, tags: ['button', 'level-' + (i + 1)] });
     face.onTap(() => {
-      ctx.audio.play(open ? 'tap' : 'nope');
+      hear(ctx, open ? 'tap' : 'nope', { volume: 0.85 });
       if (open) start(ctx, i + 1);
     });
   });
   s.button(0, -578, 340, 88, s.say('toTitle'), PLUM, L.hud, 'title', () => ctx.goto('title'));
 }
 
-const sounds: Record<string, string> = {};
-for (const name of ['tap', 'nope', 'take', 'turn', 'up', 'down', 'splash', 'bucket', 'undo', 'star', 'win', 'lose']) sounds[name] = name + '.wav';
-
 export default defineGame({
   screen: { width: W, height: H, orientation: 'portrait' },
   assets: {
-    images: IMAGES, sounds: sounds, music: { beach: 'beach.wav' },
+    images: IMAGES, sounds: SOUNDS, music: MUSIC,
     fonts: { sign: 'sign.ttf', 'sign-zh': 'sign-zh.ttf', brush: 'brush.ttf', body: 'body.ttf' },
   },
   actions: {

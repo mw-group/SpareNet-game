@@ -17,7 +17,7 @@ let musicOn = false;
 export function startMusic(ctx: Ctx): void {
   if (musicOn) return;
   musicOn = true;
-  ctx.audio.music('beach', { volume: 0.3 });
+  ctx.audio.music('beach', { volume: 0.42 });
 }
 
 /** Sand with a few things that the sea left there. */

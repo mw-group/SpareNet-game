@@ -9,6 +9,7 @@ import { LAYOUTS } from './layouts';
 import { CARD_H, CARD_W, look, suit } from './look';
 import { beach, Panel, progress, sea, showHelp, startMusic, total } from './pieces';
 import { bail, canTake, CHAIN, covers, deal, dry, EXTRA, free, MOST_BUCKETS, PEARL, pointsOf, startOf, starsOf, stockLeft, stuck, take, topRow, turn, type State } from './rules';
+import { hear } from './sounds';
 
 const HUD_Y = 622;
 /** Distance between two rows and between two columns of the beach. */
@@ -28,7 +29,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
   const d = deal(LAYOUTS[DEALS[level - 1][0]], DEALS[level - 1][1]);
   const cover = covers(d.layout);
   const saved = progress(ctx);
-  const sound = (name: string, volume = 1, rate = 1): void => ctx.audio.play(name, { volume: volume, rate: rate });
+  const sound = (name: string, volume = 0.95, rate = 1): void => hear(ctx, name, { volume: volume, rate: rate });
   let state = startOf(d);
   let past: State[] = [];
   let undos = UNDOS;
@@ -132,7 +133,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
   const flood = (before: number, x: number): void => {
     if (state.water === before) return;
     const up = state.water > before;
-    sound(up ? 'up' : 'down', 0.8);
+    sound(up ? 'up' : 'down', 0.85);
     for (let i = 0; i < 6; i++) s.fx.burst(FX.surf, -300 + i * 120, edgeAt(state.water), { amount: up ? 1 : 0.6 });
   };
   const remember = (): void => { past.push(state); calm = 0; };
@@ -152,7 +153,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
     const before = state.water;
     state = take(d, state, i);
     cards[i] = null;
-    sound('take', 1, 1 + 0.06 * Math.min(10, state.chain - 1));
+    sound('take', 0.95, 1 + 0.06 * Math.min(10, state.chain - 1));
     s.fx.burst(FX.taken, c.x, c.y);
     if (state.chain > 1) s.shout(c.x, c.y + 40, '+' + 10 * Math.min(state.chain, 10), 32, GOLD, 0.15);
     c.mark(false, false);
@@ -287,7 +288,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
       p.art(look('nostar'), x, y, 1.9);
       if (i < stars) void s.run(0.25 + i * 0.28, () => undefined).then(() => {
         const g = p.art(look('star'), x, y, 0.01);
-        sound('star', 1, 1 + i * 0.12);
+        sound('star', 0.95, 1 + i * 0.12);
         s.fx.burst(FX.starLands, x, y, { layer: L.panel + 2 });
         return s.run(0.25, (k) => { g.scale = Math.max(0.01, 1.9 * easeBack(k)); g.refresh(); });
       });
