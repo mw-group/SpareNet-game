@@ -33,5 +33,9 @@ export const GOODS: Record<string, Good> = {
   thimble: { kind: 'charm', gives: { mend: 5 }, name: ["Granny's Thimble", 'ばあばの指ぬき', '婆婆的顶针'], note: ['Healing +5', '回復 +5', '治疗 +5'] },
   millring: { kind: 'charm', gives: { power: 2 }, name: ['Millstone Ring', '石うすの輪', '磨盘环'], note: ['Power +2', '力 +2', '力量 +2'] },
   bellrope: { kind: 'charm', gives: { word: 1 }, name: ['Bell Rope', '鐘のひも', '铃绳'], note: ['A kept word brings one more knot.', '守った約束ごとに、結び目がもう1つ。', '每次说到做到，多得 1 个结。'] },
+  spool1: { kind: 'weapon', who: 'piri', gives: {}, name: ['Spools and Thimbles', '糸巻きと指ぬき', '线轴和顶针'], note: ['"Borrowed." Every single one.', 'ぜんぶ「借りもの」。ひとつ残らず。', '“借来的”，一个不落。'] },
+  spool2: { kind: 'weapon', who: 'piri', price: 60, gives: { power: 3 }, name: ['Leaded Spools', '重い糸巻き', '灌铅线轴'], note: ['Power +3', '力 +3', '力量 +3'] },
+  glove: { kind: 'charm', gives: { shell: 3 }, name: ['The Cutler\'s Glove', '刃物師の手袋', '刀匠的手套'], note: ['Covered for 3 in every round.', '毎ラウンド、守り+3。', '每回合自带 3 点防护。'] },
+  apron: { kind: 'charm', gives: { hp: 12 }, name: ['Baker\'s Apron', 'パン屋の前かけ', '面包师的围裙'], note: ['Life +12', '体力 +12', '体力 +12'] },
   tassel: { kind: 'charm', gives: { knots: 1 }, name: ['Faded Tassel', '色あせた房', '褪色的穗子'], note: ['Every fight begins with one more knot.', '戦いのはじめに結び目+1。', '每场战斗开始时多 1 个结。'] },
 };

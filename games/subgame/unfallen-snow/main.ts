@@ -45,6 +45,7 @@ function titleScene(ctx: Ctx): void {
     h.add(s.button({ x: -130, y: -64, w: 220, h: 76, label: s.say('no'), layer: L.menu + 3, tag: 'no', go: shut }));
     h.add(s.button({ x: 130, y: -64, w: 220, h: 76, label: s.say('yes'), red: true, layer: L.menu + 3, tag: 'yes', go: fresh }));
   } });
+  s.lead(g ? 'resume' : 'start');
 }
 
 function playScene(ctx: Ctx, data?: unknown): void {

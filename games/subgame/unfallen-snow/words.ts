@@ -9,7 +9,9 @@ export const NAMES: Record<string, Line> = {
   iori: ['Iori', 'イオリ', '伊织'], doran: ['Doran', 'ドラン', '多朗'], piri: ['Piri', 'ピリ', '琵莉'], pell: ['Pell', 'ペル', '佩尔'],
   tove: ['Granny Tove', 'トヴェばあ', '朵婆婆'], saya: ['Saya', 'サヤ', '纱夜'], corvin: ['Corvin', 'コルヴィン', '柯文'], lune: ['Lune', 'ルネ', '露涅'], winter: ['Winter', '冬', '冬'],
   miller: ['Hobb the Miller', '粉屋のホブ', '磨坊主霍布'], marn: ['Marn', 'マルン', '玛恩'], kit: ['Kit', 'キット', '小吉'], clerk: ['Release Clerk', '解約司の役人', '解约司的小吏'],
-  shop: ['Peddler Osk', '行商のオスク', '货郎奥斯'], fisher: ['Old Bettan', 'ベタンじいさん', '贝坦老爹'], bell: ['The Ferry Bell', '渡しの鐘', '渡铃'], straw: ['Old Straw', 'わらの番人', '稻草老头'],
+  shop: ['Peddler Osk', '行商のオスク', '货郎奥斯'], fisher: ['Old Bettan', 'ベタンじいさん', '贝坦老爹'], bell: ['The Ferry Bell', '渡しの鐘', '渡铃'], queue: ['Man in the Queue', '列の男', '排队的人'], baker: ['Hedda the Baker', 'パン屋のヘッダ', '面包师海妲'], wim: ['Wim', 'ヴィム', '维姆'], ansa: ['Ansa', 'アンサ', '安莎'], ansel: ['Master Ansel', 'アンセル師匠', '安塞尔师父'],
+  ada: ['Ada', 'アダ', '艾妲'], ide: ['Ide', 'イデ', '伊德'], buyer: ['Dripping Customer', 'びしょぬれの客', '湿透的客人'], stamp: ['Stamp Toad', 'はんこ蛙', '盖章蟾蜍'], shears: ['The Great Shears', '大ばさみ', '大剪'],
+  straw: ['Old Straw', 'わらの番人', '稻草老头'],
 };
 
 export const WORDS: Record<string, Line> = {

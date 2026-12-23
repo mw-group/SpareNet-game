@@ -46,7 +46,10 @@ export const CHAPTER1: Chapter = {
           ['', 'By evening the shelves of the knot-house glow faintly, as they always do when the day has been good to people.', '日が暮れると、結び屋の棚はほのかに光る。だれかの約束が守られた日は、いつもそうだった。', '傍晚，结屋的架子发着淡淡的光。人们过了好日子的时候，它们总是这样。'],
           { light: 0.8 },
           ['tove', 'Well?', 'で、どうだった。', '怎么样？'],
-          ['iori', 'It lit up. All the way along. And then they argued about the chip for an hour.', '光ったよ。端から端まで。そのあと一時間、欠けた石のことで言い合ってた。', '亮了，从这头亮到那头。然后他们为了磕掉的那块吵了一个钟头。'],
+          { ask: [['"It lit up. All the way along."', '「光ったよ。端から端まで」', '“亮了，从头亮到尾。”'], ['"They\'re still arguing."', '「ふたりとも、まだけんかしてる」', '“他们还在吵呢。”']], then: [
+            [['tove', 'It does that. I\'ve seen it four thousand times, and every time I forget to breathe.', 'そうだろう。四千回は見たけどね、毎回、息をするのを忘れるよ。', '是会亮的。我看过四千回，每一回都忘了喘气。']],
+            [['iori', 'About the chip. For a whole hour.', '欠けたところのことで。まる一時間。', '为了磕掉的那一块，吵了整整一个钟头。']],
+          ] },
           ['tove', 'Good. A kept word is not the end of anything. It only clears the table.', 'それでいい。約束を守ったからって、何かが終わるわけじゃない。机の上が片づくだけさ。', '那就好。承诺兑现了，不是什么都结束了，只是把桌子收拾干净了。'],
           ['tove', 'You\'re a knotkeeper now. Sit. Eat. There\'s…', 'これで、おまえも一人前の結び手だ。座りな。食べな。きょうは……', '从今天起你就是结匠了。坐，吃饭。锅里有……'],
           { music: null }, { sound: 'ring' }, { wait: 0.9 }, { sound: 'ring' }, { wait: 0.9 }, { sound: 'ring' }, { wait: 0.6 },
@@ -70,7 +73,10 @@ export const CHAPTER1: Chapter = {
           ['iori', 'And look. When I let go, it doesn\'t hang down. It pulls.', 'それに、見て。手をはなしても、垂れないの。引っぱられてる。', '还有，你看。我松开手，它不往下垂，它在往一个方向拽。'],
           ['', 'Along every wall, the frayed cords stretch the same way: north, to Mount Hush.', '壁じゅうの毛羽立ったひもが、おなじほうへ伸びていた。北へ。しずまり山へ。', '满墙起毛的绳子都朝着同一边绷过去：北边，默山。'],
           ['tove', '…I should have told you long ago.', '……もっと早く、話しておくんだった。', '……我早就该告诉你的。'],
-          ['iori', 'Told me what?', '何を？', '告诉我什么？'],
+          { ask: [['"Told me what?"', '「話すって、何を？」', '“告诉我什么？”'], ['"Is it about Mother?"', '「お母さんのこと？」', '“是妈妈的事吗？”']], then: [
+            [],
+            [['tove', 'It has always been about your mother.', 'いつだって、あの子のことさ。', '一直都是你妈妈的事。']],
+          ] },
           ['tove', 'That I know less than I let you think. Go to Threeford. Ask for Master Ansel at the big knot-house. He taught your mother and me both.', 'あたしが、知ったふりをしてただけってことさ。三瀬の町へお行き。大きな結び屋のアンセル師匠をたずねな。おまえの母さんも、あたしも、あの人に習った。', '告诉你，我知道的没有你以为的多。去三渡口吧，找大结屋的安塞尔师父。你母亲和我都是他教的。'],
           ['iori', 'You\'re not telling me all of it.', 'まだ、ぜんぶ話してくれてない。', '你没有全说出来。'],
           ['tove', 'No. And I\'m ashamed of it. Ask me again when you come home. That I promise.', 'ああ。情けない話だよ。帰ってきたら、もう一度きいておくれ。そのときは話す。約束だ。', '没有。我也觉得丢脸。等你回来再问我一遍，到时候我说。我答应你。'],
@@ -241,8 +247,8 @@ export const CHAPTER1: Chapter = {
           ['iori', 'The arm points into the ravine. How long have you been sending people wrong?', '腕が谷底をさしてる。いつから、みんなを迷わせてるの。', '它的指头指着山沟。你把人指错路，指了多久了？'],
           { fight: ['signpost'] }, { give: 'cordage' },
         ] },
-        { id: 'three', x: 1720, z: 0.7, foe: ['looseend', 'lantern', 'looseend'], pic: 'f-looseend', tall: 96, near: 120, do: [
-          { fight: ['looseend', 'lantern', 'looseend'] }, { give: 'soup' },
+        { id: 'three', x: 1720, z: 0.7, foe: ['lantern', 'lantern'], pic: 'f-lantern', tall: 150, near: 120, do: [
+          { fight: ['lantern', 'lantern'] }, { give: 'soup' },
         ] },
       ],
       ways: [
@@ -265,7 +271,10 @@ export const CHAPTER1: Chapter = {
           ['iori', 'You did that? Alone?', 'あなたが？　ひとりで？', '你修的？一个人？'],
           ['doran', 'Somebody left tools here. I was cold. Hammering is warm.', '道具が落ちてた。寒かった。槌をふるとあったまる。', '有人把工具落在这儿。我冷。抡锤子暖和。'],
           ['iori', '(He\'s lying, and badly. The tools have his hands worn into them.)', '（うそだ。それも、へたなうそ。道具の柄に、この人の手の形がついてる。）', '（他在撒谎，还撒得很差。工具柄上磨出来的是他自己的手印。）'],
-          ['iori', 'I need to get to Threeford. Will you help me across?', '三瀬の町へ行きたいんです。渡るのを、手伝ってもらえませんか。', '我要去三渡口。你能帮我过去吗？'],
+          { ask: [['"Will you help me across?"', '「渡るのを、手伝ってくれませんか」', '“你能帮我过去吗？”'], ['"Then I\'ll go alone."', '「じゃあ、ひとりで行きます」', '“那我自己过去。”']], then: [
+            [],
+            [['doran', 'You\'ll fall in. Third board.', '落ちるぞ。三枚めで。', '你会掉下去的，就在第三块板。'], ['iori', 'Then tell me which boards are good.', 'じゃあ、どの板が大丈夫か、教えてください。', '那你告诉我哪几块板是好的。']],
+          ] },
           ['doran', 'I don\'t promise things.', '約束はしない。', '我不答应别人任何事。'],
           ['iori', 'I asked for help. I didn\'t ask for a promise.', '手伝ってと言っただけです。約束してとは言ってません。', '我是请你帮忙，没有叫你答应。'],
           ['doran', '…Hm.', '……ふん。', '……嗯。'],
@@ -306,7 +315,7 @@ export const CHAPTER1: Chapter = {
       ],
       ways: [
         { side: 'left', to: 'slope', at: 2070 },
-        { side: 'right', to: 'ferry', at: 2060, when: 'belldone', do: [{ end: true }], no: [['iori', 'Not without the bell\'s leave.', '鐘が通してくれない。', '那口铃不让我们过去。']] },
+        { side: 'right', to: 'threeford', at: 100, when: 'belldone', no: [['iori', 'Not without the bell\'s leave.', '鐘が通してくれない。', '那口铃不让我们过去。']] },
       ],
     },
   },

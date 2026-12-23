@@ -138,7 +138,7 @@ export class Stage {
       this.at = null;
       const hit = this.open().filter((v) => Math.abs(p.x - v.x) <= v.w / 2 && Math.abs(p.y - v.y) <= v.h / 2).sort((a, b) => b.layer - a.layer)[0];
       if (hit) hit.go(); else this.onGround?.(p.x, p.y);
-    } else if (input.pressed('use')) { if (this.at) this.at.go(); else this.onUse?.(); }
+    } else if (input.pressed('use')) { if (this.at) this.at.go(); else if (this.onUse && !this.deep) this.onUse(); else this.open()[0]?.go(); }
     else if (input.pressed('back')) this.onBack?.();
     else if (fresh && (this.steer || this.deep > 0)) this.move(st.x, st.y);
     const v = input.device === 'touch' || (!this.steer && !this.deep) ? null : this.at;

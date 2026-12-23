@@ -45,12 +45,12 @@ export const FOES: Record<string, FoeDef> = {
   lantern: {
     name: ['Unlit Lantern', 'ともらず', '不亮的灯'], promise: ['"I\'ll leave a light on."', '「明かりをつけておくね」', '“我给你留着灯。”'],
     hp: 17, pic: 'f-lantern', tall: 150, lift: 40, xp: 1, coins: 5,
-    moves: [{ k: 'hit', n: 3, at: 'all' }, { k: 'mend', n: 8 }, { k: 'hit', n: 5, at: 'weak' }],
+    moves: [{ k: 'hit', n: 3, at: 'all' }, { k: 'mend', n: 5 }, { k: 'hit', n: 5, at: 'weak' }],
   },
   signpost: {
     name: ['Turned Signpost', 'そっぽ道しるべ', '指错路的路牌'], promise: ['"You can\'t miss it."', '「まっすぐ行けば着くよ」', '“一直走，准能到。”'],
-    hp: 32, pic: 'f-signpost', tall: 240, xp: 2, coins: 7,
-    moves: [{ k: 'guard', n: 8 }, { k: 'hit', n: 9, at: 'strong' }, { k: 'hit', n: 7, at: 'weak' }],
+    hp: 28, pic: 'f-signpost', tall: 240, xp: 3, coins: 7,
+    moves: [{ k: 'guard', n: 6 }, { k: 'hit', n: 8, at: 'strong' }, { k: 'hit', n: 6, at: 'weak' }],
   },
   ferrybell: {
     name: ['The Ferry Bell', '渡しの鐘', '渡铃'], promise: ['"Ring, and I\'ll come for you. Any hour."', '「鳴らせば迎えにいく。何時でも」', '“铃一响，我就来接你。什么时辰都来。”'],
@@ -60,6 +60,33 @@ export const FOES: Record<string, FoeDef> = {
       { k: 'hit', n: 8, at: 'turn' }, { k: 'hit', n: 5, at: 'all' },
       { k: 'word', rounds: 2, want: 26, say: ['"Three rings, and the river comes with me."', '「三つ鳴れば、川ごと迎えにいく」', '“响三声，我就带着整条河来接你。”'], then: { all: 15 } },
       { k: 'hit', n: 7, at: 'weak' }, { k: 'hit', n: 9, at: 'strong' }, { k: 'snag', n: 1 },
+    ],
+  },
+
+  // ───────── chapter 2 ─────────
+  snippet: {
+    name: ['Snippet', 'ちょきん鳥', '剪子雀'], promise: ['"Just the ends."', '「毛先だけね」', '“只剪一点点。”'],
+    hp: 24, pic: 'f-snippet', tall: 100, lift: 60, xp: 2, coins: 5,
+    moves: [{ k: 'hit', n: 7, at: 'weak' }, { k: 'snag', n: 1 }, { k: 'hit', n: 8, at: 'turn' }],
+  },
+  stamptoad: {
+    name: ['Stamp Toad', 'はんこ蛙', '盖章蟾蜍'], promise: ['"You will have your answer tomorrow."', '「明日、お返事します」', '“明天给您答复。”'],
+    hp: 58, pic: 'f-stamptoad', tall: 130, xp: 3, coins: 9,
+    moves: [{ k: 'guard', n: 8 }, { k: 'word', rounds: 2, want: 30, say: ['"Your case will be closed."', '「あなたの件は、これにて終了」', '“您的案子，就此了结。”'], then: { all: 13 } }, { k: 'hit', n: 11, at: 'strong' }],
+  },
+  coatstand: {
+    name: ['Waiting Stand', '待ちぼうけの外套掛け', '等人的衣帽架'], promise: ['"I\'ll just hang this here. I\'m not staying."', '「ちょっと掛けとくだけ。すぐ帰るから」', '“我挂一下就走。”'],
+    hp: 64, pic: 'f-coatstand', tall: 262, xp: 3, coins: 10,
+    moves: [{ k: 'hit', n: 10, at: 'turn' }, { k: 'mend', n: 12 }, { k: 'hit', n: 7, at: 'all' }],
+  },
+  shears: {
+    name: ['The Great Shears', '大ばさみ', '大剪'], promise: ['"Never a finger."', '「指だけは、けっして切らない」', '“绝不剪到手。”'],
+    hp: 230, pic: 'f-shears', tall: 340, xp: 8, coins: 60, boss: true, memory: 'm-shears',
+    told: ['In forty years nobody was cut. Ines has closed her shop. You may close, too.', '四十年、だれの指も切らなかった。イネスは店をたたんだよ。あなたも、もう閉じていい。', '四十年，你没有剪伤过一个人。伊内丝已经关了铺子，你也可以合上了。'],
+    moves: [
+      { k: 'hit', n: 13, at: 'turn' }, { k: 'snag', n: 2 },
+      { k: 'word', rounds: 2, want: 52, say: ['"Everything will be cut to one length."', '「スベテ、同ジ長サニ、切リソロエマス」', '“全部剪成一样长。”'], then: { all: 20 } },
+      { k: 'hit', n: 9, at: 'all' }, { k: 'guard', n: 12 }, { k: 'hit', n: 16, at: 'strong' },
     ],
   },
 };

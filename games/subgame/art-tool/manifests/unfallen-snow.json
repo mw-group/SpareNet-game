@@ -281,6 +281,221 @@
    "align": "bottom"
   },
   {
+   "name": "h-piri",
+   "file": "assets/h-piri.png",
+   "size": [
+    180,
+    290
+   ],
+   "prompt": "A small quick young woman of nineteen with short messy copper brown hair under a knitted moss green hood, a sly half smile, a patched long green coat with very many pockets down to the ankles, a bandolier of thread spools across the chest and brass thimbles on all fingers of one hand. Full figure seen in three-quarter view from the side, facing right, standing upright and still. The coat hides the legs completely: the figure ends at the straight lower hem of the coat, no legs, no feet, no shoes are visible. Only this one figure, no scenery, no ground, no shadow, no other people or objects.",
+   "align": "bottom"
+  },
+  {
+   "name": "h-pell",
+   "file": "assets/h-pell.png",
+   "size": [
+    230,
+    330
+   ],
+   "prompt": "An empty old-fashioned postman's overcoat that walks by itself, nobody is inside it: a long dark violet-grey greatcoat with brass buttons and a short shoulder cape, the raised collar is hollow and dark, a flat postman's cap floats a little above the empty collar where a head would be, two pale friendly lights glow softly in the darkness under the cap, empty white gloves hang at the ends of the sleeves, a big worn leather mail bag across the front. Full figure seen in three-quarter view from the side, facing right, standing upright and still. The coat hides the legs completely: the figure ends at the straight lower hem of the coat, no legs, no feet, no shoes are visible. Only this one figure, no scenery, no ground, no shadow, no other people or objects.",
+   "align": "bottom"
+  },
+  {
+   "name": "boot-piri",
+   "file": "assets/boot-piri.png",
+   "size": [
+    50,
+    58
+   ],
+   "prompt": "A small worn green-brown leather ankle boot with a loose lace. One single boot, exactly from the side, toe pointing right, sole flat. Only this one object. There is no red anywhere in the picture.",
+   "density": 2
+  },
+  {
+   "name": "boot-pell",
+   "file": "assets/boot-pell.png",
+   "size": [
+    64,
+    66
+   ],
+   "prompt": "An old polished black postman's boot, hollow and empty. One single boot, exactly from the side, toe pointing right, sole flat. Only this one object. There is no red anywhere in the picture.",
+   "density": 2
+  },
+  {
+   "name": "p-piri",
+   "file": "assets/p-piri.png",
+   "size": [
+    360,
+    420
+   ],
+   "prompt": "Portrait of a small quick young woman of nineteen with short messy copper brown hair under a knitted moss green hood, a green patched coat and a bandolier of thread spools. Sly, cheerful half smile, one eyebrow raised. Bust portrait from the chest up, three-quarter view, facing right, straight flat lower edge, plain empty transparent background. Only this one person.",
+   "align": "bottom",
+   "ref": "h-piri",
+   "refUse": "cast"
+  },
+  {
+   "name": "p-piri-sad",
+   "file": "assets/p-piri-sad.png",
+   "size": [
+    360,
+    420
+   ],
+   "prompt": "Portrait of a small quick young woman of nineteen with short messy copper brown hair under a knitted moss green hood, a green patched coat and a bandolier of thread spools. She looks away, ashamed, no smile. Bust portrait from the chest up, three-quarter view, facing right, straight flat lower edge, plain empty transparent background. Only this one person.",
+   "align": "bottom",
+   "ref": "h-piri",
+   "refUse": "cast"
+  },
+  {
+   "name": "p-pell",
+   "file": "assets/p-pell.png",
+   "size": [
+    360,
+    420
+   ],
+   "prompt": "Portrait of an empty postman's overcoat, nobody inside: raised hollow dark collar with brass buttons and a short shoulder cape in dark violet-grey, a flat postman's cap floating above it, two pale friendly lights glowing in the darkness under the cap like eyes. Bust portrait from the chest up, three-quarter view, facing right, straight flat lower edge, plain empty transparent background. Only this one person.",
+   "align": "bottom",
+   "ref": "h-pell",
+   "refUse": "cast"
+  },
+  {
+   "name": "bg-threeford",
+   "file": "assets/bg-threeford.png",
+   "size": [
+    2160,
+    720
+   ],
+   "prompt": "One wide row of a busy small river town in the first snow: tall narrow timber houses with steep snowy roofs standing on wooden posts, a stone office building with a wide staircase at the far left, a baker's stall with a glowing stone oven, a blue house, a big old wooden house with an empty carved sign of a knot in the middle, a market stall roof, two small identical houses side by side with open windows, and a wooden town gate to the north at the far right. River with moored boats glimpsed between the houses. Seen straight from the side like a wide theatre stage. The lowest third of the picture is a flat, plain, empty walkway from the left edge to the right edge, calm and free of objects. No people, no animals. There is no red anywhere in the picture.",
+   "transparent": false
+  },
+  {
+   "name": "bg-ansel",
+   "file": "assets/bg-ansel.png",
+   "size": [
+    1440,
+    720
+   ],
+   "prompt": "The inside of a very large old wooden hall whose back wall is covered from floor to ceiling with shelves and rows of hundreds of bare empty wooden pegs, nothing hangs on any of them, a rolling ladder, a tall window with pale winter light at the right, two small coat hooks beside the window, a tidy empty table. Seen straight from the side like a wide theatre stage. The lowest third of the picture is a flat, plain, empty walkway from the left edge to the right edge, calm and free of objects. No people, no animals. There is no red anywhere in the picture.",
+   "transparent": false
+  },
+  {
+   "name": "bg-loft",
+   "file": "assets/bg-loft.png",
+   "size": [
+    1440,
+    720
+   ],
+   "prompt": "The inside of an old wooden ferry store under a sloping roof at night: sacks and torn fishing nets, a small bed of sacks at the left middle, an open round hatch with moonlight and falling snow, a wooden hoist with a rope and a small door at the far right, one small lantern. Seen straight from the side like a wide theatre stage. The lowest third of the picture is a flat, plain, empty walkway from the left edge to the right edge, calm and free of objects. No people, no animals. There is no red anywhere in the picture.",
+   "transparent": false
+  },
+  {
+   "name": "bg-office",
+   "file": "assets/bg-office.png",
+   "size": [
+    2160,
+    720
+   ],
+   "prompt": "The inside of a long, very tidy town office at night lit by a few green shaded lamps: a wall of hundreds of small wooden drawers, a long counter, tall baskets full of cut pale threads, an old leather glove pinned to a post, and right of the middle an enormous wooden spinning wheel twisting pale grey threads into one thick grey rope. High shelves with big brown books at the far right. Moonlight from high windows. Seen straight from the side like a wide theatre stage. The lowest third of the picture is a flat, plain, empty walkway from the left edge to the right edge, calm and free of objects. No people, no animals. There is no red anywhere in the picture.",
+   "transparent": false
+  },
+  {
+   "name": "n-queue",
+   "file": "assets/n-queue.png",
+   "size": [
+    170,
+    262
+   ],
+   "prompt": "A plump cheerful townsman of forty in a brown winter coat and a round fur cap, holding a small knotted grey cord carefully in front of him with both hands like something heavy. Full figure from head to shoes, three-quarter view, facing right, standing still. Only this one figure, no scenery, no ground, no shadow, no other people or objects. There is no red anywhere in the picture.",
+   "align": "bottom"
+  },
+  {
+   "name": "n-baker",
+   "file": "assets/n-baker.png",
+   "size": [
+    180,
+    256
+   ],
+   "prompt": "A warm-hearted baker woman of fifty-five with strong bare forearms dusted with flour, a cream headscarf, a big cream apron over a brown dress, a puzzled friendly look, hands moving as if kneading. Full figure from head to shoes, three-quarter view, facing right, standing still. Only this one figure, no scenery, no ground, no shadow, no other people or objects. There is no red anywhere in the picture.",
+   "align": "bottom"
+  },
+  {
+   "name": "n-couple",
+   "file": "assets/n-couple.png",
+   "size": [
+    260,
+    268
+   ],
+   "prompt": "Two people, a husband and a wife of about sixty, standing politely a step apart and facing each other a little, he bows with his hat in his hand, she in a dark blue coat, both wear the same mended grey gloves. Full figure from head to shoes, three-quarter view, facing right, standing still. Only this one figure, no scenery, no ground, no shadow, no other people or objects. There is no red anywhere in the picture.",
+   "align": "bottom"
+  },
+  {
+   "name": "n-sister",
+   "file": "assets/n-sister.png",
+   "size": [
+    150,
+    240
+   ],
+   "prompt": "A tiny very upright old lady of seventy-five in a lavender grey dress with a white lace collar, white hair in a high bun, lips pressed together. Full figure from head to shoes, three-quarter view, facing right, standing still. Only this one figure, no scenery, no ground, no shadow, no other people or objects. There is no red anywhere in the picture.",
+   "align": "bottom"
+  },
+  {
+   "name": "n-ansel",
+   "file": "assets/n-ansel.png",
+   "size": [
+    180,
+    262
+   ],
+   "prompt": "A tall stooped gentle old craftsman of eighty with a long white beard, a round felt cap, a grey smock and empty hands held in front of him with the fingers lightly bent as if holding a thread. He smiles without a care. Full figure from head to shoes, three-quarter view, facing right, standing still. Only this one figure, no scenery, no ground, no shadow, no other people or objects. There is no red anywhere in the picture.",
+   "align": "bottom"
+  },
+  {
+   "name": "p-corvin",
+   "file": "assets/p-corvin.png",
+   "size": [
+    360,
+    420
+   ],
+   "prompt": "Portrait of a calm tired gentleman of forty-eight with neatly combed black hair, grey at the temples, dark rings under kind intelligent eyes, a high-collared pale grey uniform coat with silver buttons. Bust portrait from the chest up, three-quarter view, facing right, straight flat lower edge, plain empty transparent background. Only this one person.",
+   "align": "bottom"
+  },
+  {
+   "name": "f-snippet",
+   "file": "assets/f-snippet.png",
+   "size": [
+    140,
+    120
+   ],
+   "prompt": "A small flying creature made of an old pair of iron tailor's scissors: the open blades are its beak, the two finger rings are its round eyes, two small tufts of cut grey thread are its wings. Facing left. One single creature or object, no scenery, no ground, no shadow, no people. There is no red anywhere in the picture."
+  },
+  {
+   "name": "f-stamptoad",
+   "file": "assets/f-stamptoad.png",
+   "size": [
+    180,
+    150
+   ],
+   "prompt": "A fat sulky toad made of a big wooden rubber stamp and a dark blue ink pad: the stamp handle is its round back, the ink pad is its wide mouth, ink drips. Facing left. One single creature or object, no scenery, no ground, no shadow, no people. There is no red anywhere in the picture.",
+   "align": "bottom"
+  },
+  {
+   "name": "f-coatstand",
+   "file": "assets/f-coatstand.png",
+   "size": [
+    220,
+    280
+   ],
+   "prompt": "An old wooden coat stand come alive: a thin tall pole with curved arms raised like antlers, a forgotten grey coat and scarf hanging from it so that it looks like a hunched waiting person, three curved feet. Facing left. One single creature or object, no scenery, no ground, no shadow, no people. There is no red anywhere in the picture.",
+   "align": "bottom"
+  },
+  {
+   "name": "f-shears",
+   "file": "assets/f-shears.png",
+   "size": [
+    380,
+    350
+   ],
+   "prompt": "An enormous old iron cutting machine come alive: a pair of gigantic upright shears with open blades like a tall beak, mounted on a heavy wooden frame with two iron wheels and brass gauges that look like calm eyes, cut threads hanging from the frame. Facing left. One single creature or object, no scenery, no ground, no shadow, no people. There is no red anywhere in the picture.",
+   "align": "bottom"
+  },
+  {
    "name": "ui-paper",
    "file": "assets/ui-paper.png",
    "size": [
