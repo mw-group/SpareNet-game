@@ -6,6 +6,7 @@
 // words.ts   every word in English, Japanese and Chinese
 // look.ts    rails, and every picture with its size on screen
 // effects.ts particles for every event
+// keys.ts    the keyboard on buttons
 // kit.ts     colours, animation and buttons
 // pieces.ts  the mat, the rails, panels, help and the saved progress
 // play.ts    the game scene
@@ -15,7 +16,8 @@ import { defineGame, type Ctx } from '../../../engine/api/core';
 import { DAYS } from './days';
 import * as FX from './effects';
 import { CREAM, easeBack, GREEN, Group, H, INK, L, PLUM, RED, Stage, W } from './kit';
-import { along, CELL, engine, IMAGES, look, station } from './look';
+import { NAV } from './keys';
+import { along, CELL, engine, IMAGES, look, station, SIZES } from './look';
 import { dust, layRail, mat, nextLevel, progress, showHelp, startMusic, total } from './pieces';
 import { playScene } from './play';
 import { hear, MUSIC, SOUNDS } from './sounds';
@@ -27,6 +29,7 @@ const start = (ctx: Ctx, level: number): void => {
 
 function titleScene(ctx: Ctx): void {
   const s = new Stage(ctx);
+  s.keys.free = true;
   startMusic(ctx);
   s.pic('bg-title', 0, 0, L.back);
   dust(s);
@@ -69,9 +72,11 @@ function titleScene(ctx: Ctx): void {
 
 function levelsScene(ctx: Ctx): void {
   const s = new Stage(ctx);
+  s.keys.free = true;
   startMusic(ctx);
   mat(s);
   const saved = progress(ctx);
+  s.keys.first = 'level-' + nextLevel(saved);
   s.skin('banner', 0, 622, 520, 104, L.hud - 2);
   s.sign(0, 628, s.say('levels'), 46, CREAM, L.hud);
   DAYS.forEach((_, i) => {
@@ -86,10 +91,12 @@ function levelsScene(ctx: Ctx): void {
       g.refresh();
     }
     ctx.world.spawn({ x: x, y: y, tags: ['button', 'level-' + (i + 1)] });
-    face.onTap(() => {
+    const go = (): void => {
       hear(ctx, open ? 'tap' : 'nope');
       if (open) start(ctx, i + 1);
-    });
+    };
+    face.onTap(go);
+    if (open) s.keys.add(face, 'level-' + (i + 1), ...SIZES['tile'], go);
   });
   s.button(0, -578, 340, 88, s.say('toTitle'), PLUM, L.hud, 'title', () => ctx.goto('title'));
 }
@@ -105,6 +112,7 @@ export default defineGame({
     right: { kind: 'button', label: '>', keys: ['ArrowRight', 'KeyD'] },
     use: { kind: 'button', label: 'OK', keys: ['Enter', 'ArrowUp', 'KeyW'] },
     clock: { kind: 'button', label: 'II', keys: ['Space'] },
+    ...NAV,
   },
   start: 'title',
   // Everything can be done with the pointer; the keys are extra, so no pads are drawn.

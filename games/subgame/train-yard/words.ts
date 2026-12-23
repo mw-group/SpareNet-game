@@ -10,6 +10,7 @@ export const WORDS: Record<string, Line> = {
   play: ['Play level #', 'レベル # へ', '开始第 # 关'],
   levels: ['All levels', 'レベル一覧', '全部关卡'],
   help: ['How to play', '遊び方', '玩法'],
+  keys: ['Keys: left and right choose, Enter turns it,\nSpace stops the clock, Esc pauses', 'キー：左右で選ぶ、Enterで切りかえ、\nスペースで時計を止める、Escで一時停止', '键盘：左右选择，回车扳动，\n空格停时钟，Esc 暂停'],
   ranking: ['Ranking', 'ランキング', '排行榜'],
   total: ['Total score #', '合計スコア #', '总得分 #'],
   level: ['Level #', 'レベル #', '第 # 关'],
