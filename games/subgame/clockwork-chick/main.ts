@@ -487,6 +487,13 @@ const EFFECT = {
   puff: { look: 'smoke', count: [4, 6], life: [0.3, 0.5], speed: [30, 130], drag: 3, size: [16, 40], color: '#ffffff', alpha: [0.5, 0.3, 0], spin: [10, 50] },
   /** The floor shaken by a pound: dust to both sides. */
   thud: { look: 'smoke', count: [8, 10], life: [0.4, 0.7], speed: [90, 260], angle: 90, spread: 176, drag: 3.5, area: 14, size: [24, 60], color: '#e8dcc4', alpha: [0.6, 0.35, 0], spin: [10, 50] },
+  /** Dust under quick little feet, and behind a marble. */
+  patter: { look: 'smoke', count: 1, life: [0.3, 0.5], speed: [15, 45], angle: 90, spread: 80, drag: 2, area: 4, size: [9, 24], color: '#efe3c8', alpha: [0.4, 0.22, 0], spin: [10, 40] },
+  /** A toy lamp coming on. */
+  shine: [
+    { look: 'soft', count: 1, life: 0.6, size: [40, 170], color: '#ffe9a8', alpha: [0.55, 0], glow: true },
+    { look: 'star', count: [5, 7], life: [0.5, 0.9], speed: [40, 130], drag: 2.5, gravity: 40, size: [16, 0], color: ['#ffffff', '#ffe066'], spin: [30, 120], glow: true },
+  ],
   feather: { look: 'leaf', count: 1, life: [0.4, 0.7], speed: [20, 70], angle: 270, spread: 100, drag: 1, size: [11, 8], color: ['#fff0a0', '#ffd84a'], pickColor: true, alpha: [0.9, 0.7, 0], spin: [60, 200] },
   cloud: { look: 'smoke', count: [12, 14], life: [0.8, 1.3], speed: [20, 110], drag: 1, area: 150, size: [50, 130], color: '#cbbfa8', alpha: [0, 0.5, 0.3, 0], spin: [10, 40] },
   sucked: { look: 'smoke', count: 1, life: [0.3, 0.45], speed: [300, 460], angle: 180, spread: 14, area: 30, size: [12, 26], color: '#d9cdb6', alpha: [0, 0.5, 0] },
@@ -502,6 +509,7 @@ class Chick {
   private run = 0;
   private turn = 0;
   private spin = 0;
+  private rest = 0;
   sx = 1;
   sy = 1;
 
@@ -538,13 +546,16 @@ class Chick {
     this.sx += (1 - this.sx) * ease(13, dt);
     this.sy += (1 - this.sy) * ease(13, dt);
     const bob = p.grounded ? (speed > 0.1 ? Math.sin(this.run) ** 2 * 1.4 : Math.sin(this.t * 3) * 0.8) : 0;
-    const tilt = p.hurt ? 16 : p.asleep ? -8 : p.pound ? -this.spin : p.grounded ? -speed * 6 : clamp(p.vy * 0.02, -10, 10);
+    // Left alone it looks at the floor now and then and pecks twice.
+    this.rest = p.grounded && speed <= 0.1 && !p.asleep ? this.rest + dt : 0;
+    const beat = this.rest % 3.6, peck = beat > 2.4 && beat < 3.4 ? Math.sin(((beat - 2.4) / 0.5) * Math.PI) ** 2 : 0, flap = Math.sin(this.run) * speed;
+    const tilt = p.hurt ? 16 : p.asleep ? -8 : p.pound ? -this.spin : p.grounded ? -speed * 6 - peck * 20 + flap * 2.5 : clamp(p.vy * 0.02, -10, 10);
     this.body.place(p.x, p.foot, p.face, tilt, this.sx, this.sy, (role) => {
       const c = Math.cos(this.turn);
       if (role === 'key') return [0, bob, 0, Math.sign(c) * Math.max(0.12, Math.abs(c))];
       if (role === 'keyA') return [0, (c - 1) * 9 + bob, 0];
       if (role === 'keyB') return [0, (1 - c) * 9 + bob, 0];
-      if (role === 'wing') return p.glide ? [-3, 8 + Math.sin(this.t * 48) * 6, 40 + Math.sin(this.t * 48) * 45] : !p.grounded ? [-2, 5, p.vy > 0 ? -20 : 45] : [0, bob, 0];
+      if (role === 'wing') return p.glide ? [-3, 8 + Math.sin(this.t * 48) * 6, 40 + Math.sin(this.t * 48) * 45] : !p.grounded ? [-2, 5, p.vy > 0 ? -20 : 45] : [0, bob + peck * 3, flap * 16 - peck * 14];
       if (role === 'legA' || role === 'legB') {
         const phase = this.run + (role === 'legA' ? 0 : Math.PI);
         if (!p.grounded) return role === 'legA' ? [2, 3, 20] : [-3, 2, -24];
@@ -871,7 +882,7 @@ interface Jack { x: number; y: number; open: number; shut: Look; out: Look }
 interface Pipe { x: number; y: number; pause: number; t: number }
 interface Gear { x: number; y: number; parts: Actor[]; taken: boolean }
 interface Prize { x: number; y: number; index: number; parts: { a: Actor; ox: number; oy: number }[]; taken: boolean }
-interface Clock { x: number; y: number; on: boolean; off: Look; lit: Look }
+interface Clock { x: number; y: number; ring?: number; on: boolean; off: Look; lit: Look }
 interface Pins { l: number; r: number; y: number }
 
 const SCORE: Record<FoeKind, number> = { mouse: 100, beetle: 150, marble: 50 };
@@ -904,6 +915,8 @@ const CRATE: Piece[] = [
   [0, 20, rect(47, 7, PAL.crateLight, 2)], [0, -20, rect(47, 7, PAL.crateLight, 2)],
 ];
 
+/** Middle of the shade of a standing lamp, from its foot. */
+const LAMP = [25, 112];
 const TOYS = ['#e0584f', '#4f9de8', '#ffd23f', '#5fb870', '#9a6bd0'];
 
 function enterPlay(ctx: Ctx, raw?: unknown): void {
@@ -966,6 +979,15 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   // ── Things ──
   const foes: Foe[] = [], planes: Plane[] = [], lifts: Lift[] = [], belts: Belt[] = [], jacks: Jack[] = [], pipes: Pipe[] = [], gears: Gear[] = [], prizes: Prize[] = [], clocks: Clock[] = [], pins: Pins[] = [], hearts0: Prize[] = [];
   const goal = { x: 0, y: 0, look: null as Look | null };
+  /** Stacks of toy blocks: solid from above, and they give a little when something lands on them. */
+  const stacks: { x: number; y: number; dip: number; parts: { a: Actor; x: number; y: number }[] }[] = [];
+  /** Lamps come on when the chick runs by. */
+  const lamps: { x: number; y: number; on: boolean; k: number; light: Actor }[] = [];
+  const perch = (x: number, y: number, w: number): void => {
+    const a = ctx.world.spawn({ x, y: y - 6, hit: { kind: 'rect', width: w, height: 12 } });
+    pf.wall(a, { oneWay: true });
+    tops.push({ l: x - w / 2, r: x + w / 2, y, b: y - 12, solid: false, a });
+  };
   const sweeper = { from: Infinity, to: Infinity, x: 0, y: 0, on: false, done: false, back: 0, t: 0, look: null as Look | null };
   const keys = [0, 1, 2].map((i) => Boolean(data.keys?.[i]));
   let keyCount = 0;
@@ -1101,6 +1123,10 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       signs.push({ x, k: 0, parts: [tin(ctx, 'sign', 0, 0, w + 16, 48, 38), label(ctx, 0, 0, text, 19, '#6b3f1c', 38.1, { outline: undefined, shadow: undefined })] });
     },
     l: (x, y) => {
+      const light = skin(ctx, TIN).panel({ x: x + LAMP[0], y: y + LAMP[1], width: 44, height: 14, layer: -4.6, style: { edge: 0, gloss: 0, highlight: 0, color: '#fff6d0', color2: '#fff6d0', radius: 7, border: { color: '#00000000', width: 0 }, shadow: { color: '#ffe08a', blur: 44, dy: -10 } } });
+      light.angle = 24;
+      light.alpha = 0;
+      lamps.push({ x, y, on: passed(x), k: 0, light });
       if (IMAGES.lamp) { keep(picture(ctx, 'lamp', x, y + SIZE.lamp[1] / 2, -5), x, 60); return; }
       still(x, y + 5, -5, rect(54, 11, th.near, 5));
       still(x - 6, y + 62, -5, rect(8, 116, th.near, 3), 8);
@@ -1109,13 +1135,16 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       still(x + 36, y + 142, -4.9, rect(56, 34, th.farLit, 14), -24);
     },
     d: (x, y) => {
-      const c = Math.floor(x / T) % TOYS.length;
+      const c = Math.floor(x / T) % TOYS.length, first = scenery.length;
       still(x - 26, y + 24, -4, rect(48, 48, TOYS[c], 6));
       still(x - 26, y + 24, -3.9, rect(28, 28, '#ffffff38', 4));
       still(x + 26, y + 24, -4, rect(48, 48, TOYS[(c + 1) % TOYS.length], 6));
       still(x + 26, y + 24, -3.9, circle(13, '#ffffff38'));
       still(x, y + 72, -4, rect(48, 48, TOYS[(c + 3) % TOYS.length], 6));
       still(x, y + 72, -3.9, rect(20, 20, '#ffffff38', 2), 45);
+      stacks.push({ x, y, dip: 0, parts: scenery.slice(first).map((q) => ({ a: q.a, x: q.a.x, y: q.a.y })) });
+      perch(x, y + 96, 48);
+      perch(x, y + 48, 100);
     },
   };
   for (const k of map.things) build[k.kind]?.(k.x, k.y, k);
@@ -1129,6 +1158,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   let hearts = HEARTS, score = data.score ?? 0, taken = data.gears ?? 0, elapsed = data.time ?? 0, from = data.from, kept = taken;
   let mode: 'play' | 'fallen' | 'dead' | 'won' = 'play', modeTime = 0, finished = false;
   let buffer = 0, rising = false, glide = GLIDE_TIME, invuln = 0, stun = 0, pound = 0, combo = 0, chime = 0, chimeTime = 0, wasGrounded = true, wasDown = false, camX = 0, camY = 0, look = 80, lead = 80, t = 0;
+  let patter = 0;
   let safe = { x: startX, y: startY };
   // Gears behind a checkpoint were counted before the continue.
   if (data.from !== undefined) for (const g of gears) if (g.x < data.from) { g.taken = true; for (const a of g.parts) a.visible = false; }
@@ -1201,7 +1231,6 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     pound = 0;
     combo = 0;
     ctx.audio.play('hurt');
-    ctx.camera.shake(4, 0.15);
     sparks.burst('hit', body.x, body.y);
     if (!falling) {
       stun = 0.28;
@@ -1251,11 +1280,12 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   /** The floor shakes: beetles close by land on their backs. */
   const quake = (x: number, y: number): void => {
     ctx.audio.play('pound');
-    ctx.camera.shake(4, 0.15);
     sparks.burst(EFFECT.thud, x, y + 4);
     sparks.burst('shockwave', x, y + 6, { scale: 0.45, color: '#ffe9b0' });
     for (const f of foes) {
-      if (f.dead || f.kind !== 'beetle' || Math.abs(f.x - x) > 150 || Math.abs(f.y - y) > 60) continue;
+      if (f.dead || f.kind === 'marble' || Math.abs(f.x - x) > 150 || Math.abs(f.y - y) > 60) continue;
+      // Mice only hop with fright, beetles land on their backs.
+      if (f.kind === 'mouse') { f.vy = 210; continue; }
       f.flipped = 5;
       f.vy = 260;
       ctx.audio.play('flip', { volume: 0.6 });
@@ -1298,6 +1328,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       chick.sx = 0.82;
       chick.sy = 1.2;
       ctx.audio.play('jump', { volume: 0.5 });
+      sparks.burst('dust', body.x, foot + 3, { scale: 0.6, amount: 0.6 });
     }
     // Letting go early makes a short hop.
     if (rising && body.vy > 0 && !ctx.input.down('jump')) { body.vy *= 0.5; rising = false; }
@@ -1375,10 +1406,17 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
         else if (!ball && resting && floorAt(nose, f.y + 6) < f.y - 8) { f.vx = -f.vx; f.x -= dir * 3; }
       }
       const face = f.vx > 0 ? 1 : -1;
-      if (ball) f.look.place(f.x, f.y, 1, (f.t * 480) % 360);
-      else if (f.flipped > 0) f.look.place(f.x, f.y + 38 + (f.flipped < 1 ? Math.sin(f.t * 40) * 2 : 0), face, 180);
+      if (ball) { f.look.place(f.x, f.y, 1, (f.t * 480) % 360); if (resting && r.chance(dt * 9)) sparks.burst(EFFECT.patter, f.x + 16, f.y - 17); }
+      else if (f.flipped > 0) {
+        // On its back it rocks and kicks, faster just before it gets up again.
+        const pace = f.flipped < 1.2 ? 13 : 7;
+        f.look.place(f.x, f.y + 38, face, 180 + Math.sin(f.t * pace * 0.5) * 9, 1, 1, (role) => [Math.sin(f.t * pace + (role === 'legA' ? 0 : 3)) * 4, 0, Math.sin(f.t * pace + (role === 'legA' ? 0 : 3)) * 30]);
+      }
       else {
-        f.look.place(f.x, f.y, face, 0, 1, 1, (role) => (role === 'smallkey' ? [0, 0, 0, Math.cos(f.t * 5)] : role === 'wheel' ? [0, 0, -f.t * 500] : role === 'key' ? [0, 0, f.t * 200] : role === 'tail' ? [0, 0, Math.sin(f.t * 9) * 12] : [Math.sin(f.t * 11 + (role === 'legA' ? 0 : 3)) * 3, 0, Math.sin(f.t * 11 + (role === 'legA' ? 0 : 3)) * 18]));
+        // A mouse surges forward with every turn of its key, a beetle waddles; both stretch and dip as they go.
+        const step = Math.sin(f.t * (f.kind === 'mouse' ? 6 : 8)), sy = 1 + step * (f.kind === 'mouse' ? 0.05 : 0.03);
+        if (f.kind === 'mouse' && r.chance(dt * 3)) sparks.burst(EFFECT.patter, f.x - face * 22, f.y + 4);
+        f.look.place(f.x, f.y, face, step * (f.kind === 'mouse' ? 2.5 : 3.5), 2 - sy, sy, (role) => (role === 'smallkey' ? [0, 0, 0, Math.cos(f.t * 5)] : role === 'wheel' ? [0, 0, -f.t * 500] : role === 'key' ? [0, 0, f.t * 200] : role === 'tail' ? [0, 0, Math.sin(f.t * 9) * 12] : [Math.sin(f.t * 11 + (role === 'legA' ? 0 : 3)) * 3, 0, Math.sin(f.t * 11 + (role === 'legA' ? 0 : 3)) * 18]));
       }
 
       const cy = f.y + (ball ? 0 : 17);
@@ -1407,7 +1445,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
 
     for (const j of jacks) {
       if (j.open > 0 && (j.open -= dt) <= 0) { j.shut.visible = true; j.out.visible = false; }
-      if (j.open > 0) j.out.place(j.x, j.y, 1, 0, 1, 1 + Math.sin(j.open * 34) * 0.12 * j.open);
+      if (j.open > 0) j.out.place(j.x, j.y, 1, 0, 1, 1 + Math.sin(j.open * 20) * 0.2 * j.open);
       const foot = body.y - BODY_H / 2;
       if (mode !== 'play' || body.vy > -60 || Math.abs(body.x - j.x) > 38 || foot > j.y + 42 || foot < j.y - 6) continue;
       const hard = pound > 0;
@@ -1459,6 +1497,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     for (const c of clocks) {
       if (c.on || !playing || Math.abs(body.x - c.x) > 34 || Math.abs(foot - c.y) > 90) continue;
       c.on = true;
+      c.ring = 1.6;
       from = c.x;
       kept = taken;
       c.off.visible = false;
@@ -1475,6 +1514,34 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       invuln = 0;
       ctx.audio.music(null);
       ctx.audio.play('win');
+    }
+  };
+
+  /** Small answers of the room: gears turn, lamps light up, blocks give, the clock rings. */
+  const liven = (dt: number): void => {
+    const foot = body.y - BODY_H / 2;
+    for (const g of gears) if (!g.taken && Math.abs(g.x - camX) < W / 2 + 30) for (const a of g.parts) a.angle = t * 50 + g.x * 0.4;
+    for (const l of lamps) {
+      if (!l.on && mode === 'play' && Math.abs(body.x - l.x) < 50 && Math.abs(foot - l.y) < 170) {
+        l.on = true;
+        sparks.burst(EFFECT.shine, l.light.x, l.light.y);
+        ctx.audio.play('gear', { volume: 0.25, rate: 0.7 });
+        score += 10;
+        showHud();
+      }
+      l.k += ((l.on ? 1 : 0) - l.k) * ease(5, dt);
+      l.light.alpha = l.k * (0.9 + 0.1 * Math.sin(t * 1.6 + l.x));
+    }
+    for (const q of stacks) {
+      if (mover.grounded && !wasGrounded && Math.abs(body.x - q.x) < 60 && foot > q.y + 40 && foot < q.y + 104) q.dip = 1;
+      if (q.dip <= 0) continue;
+      q.dip = Math.max(0, q.dip - dt * 2);
+      const lean = Math.sin(q.dip * Math.PI * 3) * q.dip * 2.2, rad = (lean * Math.PI) / 180;
+      for (const p of q.parts) { p.a.x = p.x - (p.y - q.y) * Math.sin(rad); p.a.y = p.y - Math.sin(q.dip * Math.PI) * ((p.y - q.y) / 96) * 3; }
+    }
+    for (const c of clocks) if (c.ring && c.ring > 0) {
+      c.ring = Math.max(0, c.ring - dt);
+      c.lit.place(c.x, c.y, 1, Math.sin(c.ring * 14) * c.ring * 5, 1, 1 + Math.sin(c.ring * 7) * 0.03 * c.ring);
     }
   };
 
@@ -1505,7 +1572,6 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       s.look!.place(px, s.y - 20, 1, 8);
       ctx.audio.play('crate');
       ctx.audio.play('spin');
-      ctx.camera.shake(5, 0.3);
       sparks.burst(EFFECT.cloud, s.x - 50, s.y + 180);
       announce(TEXT.safe[lang]);
       ctx.audio.music(th.song, { volume: 0.4 });
@@ -1526,7 +1592,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       for (const f of foes) if (!f.dead && f.x < front) { f.dead = true; f.parts = -1; f.look.visible = false; }
       if (r.chance(dt * 40)) { const x = front + r.range(60, 300); sparks.burst(EFFECT.sucked, x, s.y + r.range(5, 200)); }
     }
-    s.look!.place(px, s.y + Math.abs(Math.sin(s.t * 9)) * 4, 1, Math.sin(s.t * 9) * 0.8, 1, 1, (role) => (role === 'brush' ? [0, 0, -s.t * 620] : null));
+    s.look!.place(px, s.y + 1.5 - 1.5 * Math.cos(s.t * 5), 1, Math.sin(s.t * 2.5) * 1.2, 1, 1, (role) => (role === 'brush' ? [0, 0, -s.t * 620] : null));
   };
 
   const falling = (dt: number): void => {
@@ -1599,7 +1665,9 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
 
       const foot = body.y - BODY_H / 2, grounded = mover.grounded && body.vy <= 0 && !pound;
       if (grounded && !wasGrounded) { chick.sx = 1.18; chick.sy = 0.82; ctx.audio.play('land', { volume: 0.3 }); sparks.burst('dust', body.x, foot + 3, { scale: 0.7, amount: 0.7 }); }
+      liven(dt);
       wasGrounded = grounded;
+      if (grounded && Math.abs(body.vx) > 170 && (patter -= dt) <= 0) { patter = 0.15; sparks.burst(EFFECT.patter, body.x - pose.face * 12, foot + 3); }
       Object.assign(pose, { x: body.x, foot, vx: body.vx, vy: body.vy, grounded, hurt: stun > 0, pound: pound > 0 });
       if (mode === 'won') {
         // A last hop onto the music box, then the key turns.
@@ -1624,7 +1692,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
         if ((modeTime += dt) > 1.5) finish(false);
       }
       chick.step(pose, dt);
-      chick.alpha = mode === 'fallen' ? 0 : invuln > 0 && mode === 'play' && Math.floor(t * 14) % 2 ? 0.35 : 1;
+      chick.alpha = mode === 'fallen' ? 0 : invuln > 0 && mode === 'play' ? 1 - 0.45 * Math.min(1, invuln * 3) : 1;
 
       moveFoes(dt);
       chase(dt);
