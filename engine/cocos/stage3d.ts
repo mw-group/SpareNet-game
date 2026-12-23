@@ -254,7 +254,7 @@ class MeshMaker {
   }
 
   build(): Mesh {
-    return utils.MeshUtils.createMesh({ positions: this.positions, colors: this.colors, uvs: this.uvs, indices: this.indices, primitiveMode: gfx.PrimitiveMode.TRIANGLE_LIST });
+    return utils.MeshUtils.createMesh({ positions: this.positions, colors: this.colors, uvs: this.uvs, indices: this.indices, primitiveMode: gfx.PrimitiveMode.TRIANGLE_LIST }, undefined, BOUNDS);
   }
 }
 
@@ -300,6 +300,10 @@ function triangles(outline: [number, number][]): [number, number][][] {
   out.push(left);
   return out;
 }
+
+// A mesh that knows the box around its corners is left out by the base engine while no viewer can see that
+// box (behind the viewer, off to the side); without the box it was drawn in every frame wherever it stood.
+const BOUNDS = { calculateBounds: true };
 
 export class ThingImpl implements Thing {
   private p = { x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0 };
@@ -649,7 +653,7 @@ class StageImpl implements Stage3D {
       colors: [...c, ...c, ...c, ...c],
       indices: [0, 1, 2, 0, 2, 3],
       primitiveMode: gfx.PrimitiveMode.TRIANGLE_LIST,
-    });
+    }, undefined, BOUNDS);
     this.models[name] = { mesh, paint: def.paint ?? 'cut', picture: 'card:' + def.image, texture: tex, twoSided: true };
   }
 
@@ -715,7 +719,9 @@ class StageImpl implements Stage3D {
           { attr: new gfx.Attribute(gfx.AttributeName.ATTR_JOINTS, gfx.Format.RGBA32F), values: list(p.joints!) },
           { attr: new gfx.Attribute(gfx.AttributeName.ATTR_WEIGHTS, gfx.Format.RGBA32F), values: list(p.weights!) },
         ] : undefined,
-      });
+        // A figure moved by bones can reach far outside the box of its resting pose, so it keeps no box
+        // and is always drawn.
+      }, undefined, skinned ? undefined : BOUNDS);
     }));
     // A bone is found by its path of names below the node the file's objects hang on.
     const path = (i: number): string => { const n = file.nodes[i]; return n.parent < 0 ? n.name : path(n.parent) + '/' + n.name; };
