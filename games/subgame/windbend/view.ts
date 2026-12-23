@@ -250,7 +250,7 @@ export class View {
       s.add(`set-${i}`, { x: x0, z: z0 });
       const lights = lamp ? part.filter((p) => set.kinds[p[0]] === 'lamp') : [];
       if (!lamp || !lights.length) return;
-      for (const [, x, y, z, ry, size] of lights) { const a = ry / DEG, reach = 3.4 * size; s.add('pool', { x: x + Math.sin(a) * reach, y: y + 0.85, z: z + Math.cos(a) * reach, rx: 90 }); }
+      for (const [, x, y, z, ry, size] of lights) { const a = ry / DEG, reach = 3.4 * size; s.add('pool', { x: x - Math.sin(a) * reach, y: y + 0.85, z: z - Math.cos(a) * reach, rx: 90 }); }
     });
   }
 

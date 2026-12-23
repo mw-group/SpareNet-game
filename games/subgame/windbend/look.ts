@@ -8,7 +8,7 @@ import { BUTTONS } from './words';
 export const COLORS = { ink: '#12333c', cream: '#fff3dc', orange: '#ee6c35', petrol: '#1d5563', gold: '#f7b733', pale: '#557078' };
 
 /** Pictures painted for the game (art-tool/manifests/windbend.json), and maps drawn by make-maps.py. */
-const PAINTED: string[] = ['panel', 'btn', 'btn_main', 'cup', 'emblem', 'dust', 'spray'];
+const PAINTED: string[] = ['panel', 'btn', 'btn_main', 'cup', 'emblem', 'dust', 'spray', 'post_cape', 'post_cedar', 'post_mesa', 'post_harbour', 'post_pass', 'post_terraces'];
 const MADE = ['waves', 'soft', 'map-cape', 'map-cedar', 'map-mesa', 'map-harbour', 'map-pass', 'map-terraces'];
 export const IMAGES: Record<string, string> = Object.fromEntries([...PAINTED, ...MADE].map((n) => [n, `${n}.png`]));
 export const has = (name: string): boolean => name in IMAGES;

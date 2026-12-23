@@ -36,6 +36,12 @@ let now: Game | null = null;
 /** For the automatic test rides: steers instead of the people. */
 export const helper: { ride: boolean } = { ride: false };
 
+/** The keys, told before the first few races; on a touch screen the buttons say it themselves. */
+function keys(ctx: Ctx, which: 'keysOne' | 'keysLeft' | 'keysRight'): string {
+  const n = ctx.save.get<number>('wind.races', 0), finger = ((globalThis as { navigator?: { maxTouchPoints?: number } }).navigator?.maxTouchPoints ?? 0) > 0;
+  return n < 4 && !finger ? TEXT[which][langOf(ctx)] : '';
+}
+
 function begin(ctx: Ctx, data: unknown): Game {
   const lang = langOf(ctx), online = !data;
   let setup: Setup, link: Link | null = null, race!: Race;
@@ -52,7 +58,7 @@ function begin(ctx: Ctx, data: unknown): Game {
   const seed = link ? link.round.seed % 97 : ctx.random.int(0, 96);
   const g: Game = {
     setup, race, view, link, lang, fx: fx(ctx, { layer: 95 }),
-    huds: mine.map((i, n) => new Hud(ctx, race, i, two ? (n ? 240 : -240) : 0, two ? 480 : 960, false)),
+    huds: mine.map((i, n) => new Hud(ctx, race, i, two ? (n ? 240 : -240) : 0, two ? 480 : 960, keys(ctx, two ? (n ? 'keysRight' : 'keysLeft') : 'keysOne'))),
     players: mine.map((_, n) => new Player(ctx, two ? (n ? 'right' : 'left') : 'one', aid)),
     rivals: riders.map((_, i) => (mine.includes(i) ? null : new Rival(race, i, level, seed + i))),
     chart: two ? new Chart(ctx, race, race.track, riders, mine, 0, -196, 120) : new Chart(ctx, race, race.track, riders, mine, 394, 118, 140),
@@ -116,9 +122,10 @@ function keep(ctx: Ctx, g: Game): boolean {
 
 function sheet(ctx: Ctx, g: Game): void {
   const { setup, race, lang: l } = g, tour = setup.tour, order = race.order, p = (g.page = new Page(ctx, 150)), n = order.length, fresh = keep(ctx, g);
+  ctx.save.set('wind.races', ctx.save.get<number>('wind.races', 0) + 1);
   ctx.platform.event('level_end', { level: ORDER.indexOf(setup.track) + 1, place: Math.min(...setup.mine.map((i) => order.indexOf(i) + 1)) });
   const points = tour ? tour.points.map((v, i) => v + (POINTS[order.indexOf(i)] ?? 0)) : [];
-  const last = setup.track === ORDER[ORDER.length - 1], h = 150 + n * 36 + 62, top = h / 2;
+  const last = setup.track === ORDER[ORDER.length - 1], h = 164 + n * 36, top = h / 2;
   p.add(rect(ctx, 0, 0, 1500, 900, '#0b2028', 146)).alpha = 0.38;
   p.plate(0, 0, 600, h);
   p.text(0, top - 38, TRACKS[setup.track][l], 27);
@@ -132,7 +139,7 @@ function sheet(ctx: Ctx, g: Game): void {
     p.text(tour ? 100 : 252, y, clock(race.riders[i].time), 17, { font: 'text', align: 'right' });
     if (tour) p.text(252, y, `+${POINTS[k] ?? 0}   ${points[i]} ${TEXT.points[l]}`, 17, { font: 'text', align: 'right', color: COLORS.pale });
   });
-  const y = -top + 50;
+  const y = -top + 46;
   if (setup.mode === 'net') { p.button(-110, y, 210, 56, TEXT.again[l], () => ctx.goto('lobby'), 'primary'); p.button(120, y, 180, 50, TEXT.leave[l], () => { net(ctx).room?.leave(); ctx.goto('title'); }); }
   else if (tour && !last) { p.button(-90, y, 250, 56, TEXT.next[l], () => ctx.goto('race', { ...setup, track: ORDER[ORDER.indexOf(setup.track) + 1], tour: { points } }), 'primary'); p.button(140, y, 160, 50, TEXT.leave[l], () => ctx.goto('setup', setup.mode)); }
   else if (tour) p.button(0, y, 250, 56, TEXT.total[l], () => standing(ctx, g, points), 'primary');

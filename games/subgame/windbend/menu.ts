@@ -119,12 +119,12 @@ export const setup: SceneDef = {
       p.text(-468, 236, TEXT[two ? 'two' : 'alone'][l], 28, { ...LIGHT, align: 'left' });
       p.keys(-85, 236, 104, [[false, TEXT.single[l]], [true, TEXT.tour[l]]], c.tour, (tour) => set({ tour }), 36);
       if (c.tour) {
-        ORDER.forEach((id, i) => { const y = 150 - i * 44; p.plate(-222, y, 480, 38, 'row', 2); p.text(-440, y, String(i + 1), 20, { color: COLORS.orange }); p.text(-410, y, TRACKS[id][l], 18, { align: 'left' }); p.picture(-20, y, `map-${id}`, 36, 36, 12); });
-        p.text(-222, -112, TEXT.tourNote[l], 14, { ...LIGHT, font: 'text' });
-      } else cards(ctx, p, -388, 144, 158, c.track, (t) => set({ track: t }));
-      p.text(-468, -154, TEXT.rivals[l], 16, { ...LIGHT, align: 'left' }); p.keys(-206, -154, 100, [[0, TEXT.easy[l]], [1, TEXT.middle[l]], [2, TEXT.hard[l]]], c.level, (level) => set({ level: level as Level }));
-      p.text(-468, -194, TEXT.aid[l], 16, { ...LIGHT, align: 'left' }); p.keys(-259, -194, 100, [[true, TEXT.on[l]], [false, TEXT.off[l]]], aid, (on) => { ctx.save.set('wind.aid', on); set({}); });
-      p.text(-222, -230, TEXT.aidNote[l], 12, { ...LIGHT, font: 'text' });
+        ORDER.forEach((id, i) => { const y = 162 - i * 44; p.plate(-222, y, 480, 38, 'row', 2); p.text(-440, y, String(i + 1), 20, { color: COLORS.orange }); p.text(-410, y, TRACKS[id][l], 18, { align: 'left' }); p.picture(-20, y, `map-${id}`, 36, 36, 12); });
+        p.text(-222, -248, TEXT.tourNote[l], 14, { ...LIGHT, font: 'text' });
+      } else cards(ctx, p, -388, 136, 158, c.track, (t) => set({ track: t }));
+      p.text(-468, -116, TEXT.rivals[l], 16, { ...LIGHT, align: 'left' }); p.keys(-206, -116, 100, [[0, TEXT.easy[l]], [1, TEXT.middle[l]], [2, TEXT.hard[l]]], c.level, (level) => set({ level: level as Level }));
+      p.text(-468, -164, TEXT.aid[l], 16, { ...LIGHT, align: 'left' }); p.keys(-259, -164, 100, [[true, TEXT.on[l]], [false, TEXT.off[l]]], aid, (on) => { ctx.save.set('wind.aid', on); set({}); });
+      p.text(-222, -206, TEXT.aidNote[l], 12, { ...LIGHT, font: 'text' });
       if (two) { rider(ctx, p, 162, -84, 200, c.riders[0], (id) => set({ riders: [id, c.riders[1]] }), [c.riders[1]]); rider(ctx, p, 372, -84, 200, c.riders[1], (id) => set({ riders: [c.riders[0], id] }), [c.riders[0]]); p.text(162, 178, `${TEXT.p1[l]}  A D · Space`, 15, { ...LIGHT, font: 'text' }); p.text(372, 178, `${TEXT.p2[l]}  ← → · Enter`, 15, { ...LIGHT, font: 'text' }); }
       else rider(ctx, p, 264, -96, 380, c.riders[0], (id) => set({ riders: [id, c.riders[1] === id ? c.riders[0] : c.riders[1]] }));
       p.button(408, 236, 110, 42, TEXT.back[l], () => ctx.goto('title'), 'small');

@@ -14,9 +14,9 @@ const clamp = (v: number, a: number, b: number): number => Math.max(a, Math.min(
 
 export class Hud {
   private lang: Lang; private place: Actor; private of: Actor; private lap: Actor; private time: Actor; private best: Actor; private kmh: Actor; private unit: Actor;
-  private bar: Actor; private barBack: Actor; private words: { a: Actor; t: number; life: number }[] = []; private seen: Record<string, string> = {}; private shown = 0; private level = 0; private placeWas = 0; private bump = 0;
+  private hint: Actor | null = null; private bar: Actor; private barBack: Actor; private words: { a: Actor; t: number; life: number }[] = []; private seen: Record<string, string> = {}; private shown = 0; private level = 0; private placeWas = 0; private bump = 0;
   /** `x` is the middle of this player's part of the screen, `w` its width. */
-  constructor(private ctx: Ctx, private race: Race, private me: number, private x: number, private w: number, touch: boolean) {
+  constructor(private ctx: Ctx, private race: Race, private me: number, private x: number, private w: number, keys: string) {
     const lang = (this.lang = langOf(ctx)), l = x - w / 2 + 18, r = x + w / 2 - 18, s = skin(ctx, METAL);
     const pause = w > 600 ? 54 : 0;
     s.panel({ x: l + 78 + pause, y: 230, width: 156, height: 62, style: 'glass', layer: 70 });
@@ -26,11 +26,12 @@ export class Hud {
     s.panel({ x: r - 70, y: 230, width: 140, height: 62, style: 'glass', layer: 70 });
     this.time = write(ctx, r - 70, 242, '0:00.00', 21, { ...LIGHT, layer: 72 });
     this.best = write(ctx, r - 70, 216, '', 14, { ...LIGHT, layer: 72, color: '#bfe3e0' });
-    const low = touch ? -214 : -222;
+    const low = -222;
     this.kmh = write(ctx, x - 12, low, '0', 46, { ...LIGHT, layer: 72 });
     this.unit = write(ctx, x + 58, low - 10, 'km/h', 15, { ...LIGHT, layer: 72 });
     this.barBack = rect(ctx, x, low - 32, 190, 9, '#0f2a33b0', 71, 4);
     this.bar = rect(ctx, x, low - 32, 184, 5, COLORS.gold, 72, 2);
+    if (keys) this.hint = write(ctx, x, low + 58, keys, w > 600 ? 19 : 16, { ...LIGHT, font: 'text', layer: 72, width: w - 20 });
   }
   private set(a: Actor, key: string, text: string): void { if (this.seen[key] !== text) { this.seen[key] = text; a.setText(text); } }
 
@@ -50,6 +51,7 @@ export class Hud {
     this.set(this.lap, 'lap', `${TEXT.lap[lang]} ${clamp(r.lap, 1, race.track.plan.laps)}/${race.track.plan.laps}`);
     this.set(this.time, 'time', clock(r.time || Math.max(0, race.time)));
     if (r.laps.length) { const each = r.laps.map((t, i) => t - (r.laps[i - 1] ?? 0)); this.set(this.best, 'best', `${TEXT.best[lang]} ${clock(Math.min(...each))}`); }
+    if (this.hint && race.time > 3) { this.hint.alpha = Math.max(0, 1 - (race.time - 3) * 2.5); if (race.time > 3.6) { this.hint.kill(); this.hint = null; } }
     this.shown += (r.v * 3.6 - this.shown) * (1 - Math.exp(-12 * dt));
     this.set(this.kmh, 'kmh', String(Math.round(this.shown)));
     // The bar: what a slide has built up; else the pull of the calm air behind another bike.

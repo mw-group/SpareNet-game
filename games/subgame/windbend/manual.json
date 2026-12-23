@@ -1,0 +1,155 @@
+{
+  "en": {
+    "goal": "Race motorbikes on six roads and cross the line first after three laps.",
+    "steps": [
+      "Choose \"Race\" to ride alone against five computer riders, \"Two players\" for two people at one screen, or \"Online with friends\" for two to four people on their own machines.",
+      "Pick a road, a rider and how strong the rivals are. \"Tour\" runs all six roads one after the other and adds up points.",
+      "Press the throttle just before the green light for a quick start. Too early, and the bike stalls for a moment.",
+      "Lean into the bends: start wide, touch the inside in the middle, and let the bike run out again.",
+      "Hold the slide button while leaning. When the light at the rear wheel turns orange, let go and the bike shoots forward.",
+      "Ride close behind another bike to pick up speed in its slipstream, then swing out and pass.",
+      "Press the slide button in the air for a trick. If it is finished before you land, you get a push."
+    ],
+    "controls": [
+      {
+        "input": "← → or A D, left stick",
+        "does": "Lean and steer"
+      },
+      {
+        "input": "Space (left Shift), first button",
+        "does": "Hold: slide. In the air: trick"
+      },
+      {
+        "input": "↓ or S, or Q, second button",
+        "does": "Brake"
+      },
+      {
+        "input": "↑ or W",
+        "does": "Throttle; needed only when the riding aid is off, and for the quick start"
+      },
+      {
+        "input": "Two players, left side",
+        "does": "A D steer, Space slide, S brake; or the first gamepad"
+      },
+      {
+        "input": "Two players, right side",
+        "does": "← → steer, Enter slide, ↓ brake; or the second gamepad"
+      },
+      {
+        "input": "Esc or P",
+        "does": "Pause"
+      },
+      {
+        "input": "On a phone",
+        "does": "Stick on the left, slide and brake buttons on the right; you can move them in the settings"
+      }
+    ],
+    "tips": [
+      "The riding aid keeps the throttle open, brakes before sharp bends and helps to follow the road. Switch it off once you want the bike to yourself.",
+      "Online: one person opens a room and tells the others the five characters of the code. The host picks the road. Free places are filled by computer riders.",
+      "A hard bump into a fence makes the rider fall. Nobody is hurt, but it costs a few seconds."
+    ]
+  },
+  "ja": {
+    "goal": "六つの道をバイクで走り、3周して一番にゴールしよう。",
+    "steps": [
+      "「ひとりで走る」はコンピューター5人と、「ふたりで走る」は一つの画面で二人で、「友だちとオンライン」はそれぞれの端末で2〜4人で走ります。",
+      "道、ライダー、相手の強さをえらびます。「ツアー」は六つの道をつづけて走り、点を合計します。",
+      "青になる直前にアクセルを押すと好スタート。早すぎると一瞬止まってしまいます。",
+      "カーブでは車体を傾けます。外側から入り、まんなかで内側に寄り、また外へ。",
+      "傾けながらスライドのボタンを押しつづけ、後輪の光がオレンジになったら放すと、ぐんと加速します。",
+      "前のバイクのすぐ後ろにつくと風が弱まり速くなります。そこから横に出て追いぬきましょう。",
+      "空中でスライドのボタンを押すと技。着地までに終われば加速します。"
+    ],
+    "controls": [
+      {
+        "input": "← → または A D、左スティック",
+        "does": "傾けて曲がる"
+      },
+      {
+        "input": "スペース（左Shift）、1番目のボタン",
+        "does": "押しつづけてスライド。空中では技"
+      },
+      {
+        "input": "↓ または S、Q、2番目のボタン",
+        "does": "ブレーキ"
+      },
+      {
+        "input": "↑ または W",
+        "does": "アクセル。運転アシストなしのときと、好スタートに使います"
+      },
+      {
+        "input": "二人で走るとき（左の人）",
+        "does": "A D で曲がる、スペースでスライド、S でブレーキ。または1台目のゲームパッド"
+      },
+      {
+        "input": "二人で走るとき（右の人）",
+        "does": "← → で曲がる、Enter でスライド、↓ でブレーキ。または2台目のゲームパッド"
+      },
+      {
+        "input": "Esc または P",
+        "does": "ポーズ"
+      },
+      {
+        "input": "スマートフォン",
+        "does": "左にスティック、右にスライドとブレーキ。位置は設定で変えられます"
+      }
+    ],
+    "tips": [
+      "運転アシストはアクセルを自動で開け、急カーブの前で減速し、道に沿うのを助けます。慣れたら切ってみましょう。",
+      "オンラインでは一人が部屋をつくり、5文字のコードを友だちに伝えます。道は部屋主がえらび、空いた場所はコンピューターが走ります。",
+      "柵に強くぶつかると転びます。けがはしませんが、数秒おくれます。"
+    ]
+  },
+  "zh": {
+    "goal": "骑摩托车跑六条路，三圈后第一个冲过终点。",
+    "steps": [
+      "“单人比赛”是你和五个电脑骑手比，“双人同屏”是两个人用同一块屏幕，“和朋友联网”是二到四个人各用各的设备。",
+      "选路、选骑手、选对手强弱。“巡回赛”会连跑六条路，把积分加起来。",
+      "绿灯亮前的一瞬给油，能抢到好起步。太早了车会顿一下。",
+      "转弯要压车：从外侧进弯，弯中靠内，再放到外侧。",
+      "压弯时按住侧滑键，后轮的光变成橙色时松开，车会猛地往前冲。",
+      "紧跟在别人车后风小，会越来越快，再闪出来超过去。",
+      "在空中按侧滑键做特技，落地前做完就能得到冲刺。"
+    ],
+    "controls": [
+      {
+        "input": "← → 或 A D，左摇杆",
+        "does": "压车转弯"
+      },
+      {
+        "input": "空格（左 Shift），第一个按钮",
+        "does": "按住：侧滑。空中：特技"
+      },
+      {
+        "input": "↓ 或 S，或 Q，第二个按钮",
+        "does": "刹车"
+      },
+      {
+        "input": "↑ 或 W",
+        "does": "给油。关掉骑行辅助时和抢起步时用"
+      },
+      {
+        "input": "双人，左边的人",
+        "does": "A D 转弯，空格侧滑，S 刹车；或用第一个手柄"
+      },
+      {
+        "input": "双人，右边的人",
+        "does": "← → 转弯，回车侧滑，↓ 刹车；或用第二个手柄"
+      },
+      {
+        "input": "Esc 或 P",
+        "does": "暂停"
+      },
+      {
+        "input": "手机",
+        "does": "左边摇杆，右边侧滑和刹车按钮，位置可以在设置里移动"
+      }
+    ],
+    "tips": [
+      "骑行辅助会自动给油，急弯前减速，并帮你沿着路走。熟练以后可以关掉。",
+      "联网时一个人开房间，把五位房间号告诉朋友。由房主选路，空位由电脑骑手补上。",
+      "重重撞上护栏会摔车，人没事，但要耽误几秒。"
+    ]
+  }
+}

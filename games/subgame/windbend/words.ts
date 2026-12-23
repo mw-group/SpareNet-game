@@ -28,7 +28,7 @@ export const TEXT = all({
   go: ['Go!', 'スタート！', '出发！'],
   quick: ['Quick start!', 'ロケットスタート！', '抢到好起步！'],
   stall: ['Too early!', '早すぎた！', '给油太早了！'],
-  best: ['Best lap', 'ベストラップ', '最快一圈'], record: ['Best race', 'ベストタイム', '最快成绩'],
+  best: ['Best', 'ベスト', '最快'], record: ['Best race', 'ベストタイム', '最快成绩'],
   fresh: ['New record!', '新記録！', '新纪录！'],
   pause: ['Pause', 'ポーズ', '暂停'], resume: ['Go on', 'つづける', '继续'], again: ['Once more', 'もう一度', '再来一次'], leave: ['Leave', 'やめる', '离开'], next: ['Next road', '次の道', '下一条路'],
   place: ['Place', '位', '名'], points: ['points', '点', '分'], finish: ['Finish', 'ゴール', '到达终点'], total: ['Final standing', '総合順位', '总成绩'],
@@ -42,6 +42,9 @@ export const TEXT = all({
   noRoom: ['No room with this code.', 'この部屋は見つかりません。', '没有这个房间。'], full: ['The room is full.', '満員です。', '房间已经满了。'], playing: ['They are racing right now. Try again in a moment.', 'いまレース中です。少しあとでどうぞ。', '他们正在比赛，过一会儿再试。'], offline: ['No connection.', 'つながりません。', '连不上网络。'],
   down: ['Your line is down …', '通信が切れました…', '你的网络断了……'], gone: ['has left', 'が抜けました', '离开了'], connect: ['Connecting …', 'つないでいます…', '正在连接……'],
   fill: ['Computer riders fill the free places.', '空いた場所はコンピューターが走ります。', '空位由电脑骑手补上。'],
+  keysOne: ['← → lean   Space slide   ↓ brake', '← → 傾ける　スペース スライド　↓ ブレーキ', '← → 压弯　空格 侧滑　↓ 刹车'],
+  keysLeft: ['A D lean   Space slide   S brake', 'A D 傾ける　スペース スライド　S ブレーキ', 'A D 压弯　空格 侧滑　S 刹车'],
+  keysRight: ['← → lean   Enter slide   ↓ brake', '← → 傾ける　Enter スライド　↓ ブレーキ', '← → 压弯　回车 侧滑　↓ 刹车'],
 });
 
 export const BUTTONS = all({ slide: ['Slide', 'スライド', '侧滑'], brake: ['Brake', 'ブレーキ', '刹车'] });

@@ -1,25 +1,25 @@
-// A race with friends over the network: whose rider is whose, sending the own one, and drawing the others a little in
-// the past so that they glide. The rules know nothing of it: riders of other machines are told to the race (Race.tell).
+// A race with friends over the network: whose rider is whose, sending the own one, and carrying the
+// others on from their last message so that they glide. The rules know nothing of it: riders of other machines are told to the race (Race.tell).
 
 import type { Ctx } from '../../../engine/api/core';
 import { net, type Peer, type Room, type Round } from '../../../engine/api/net';
 import type { RiderId } from './cast';
-import type { Race, Told } from './rules';
-import { gap, wrap } from './track';
+import { TICK, type Race, type Told } from './rules';
+import { PULL, wrap } from './track';
 import type { TrackId } from './tracks';
 
 /** What the host sends to begin: seat -1 is a rider of the computer. */
 export interface Start { track: TrackId; level: 0 | 1 | 2; riders: { seat: number; rider: RiderId; aid: boolean }[] }
 
-/** The others are drawn this many milliseconds late; two or three messages fit in. */
-const LATE = 130, EVERY = 1 / 18;
+/** Seconds between two messages about the own riders. */
+const EVERY = 1 / 18;
 type Row = number[];
 const pack = (i: number, race: Race): Row => { const r = race.riders[i], f = (v: number, n: number): number => Math.round(v * n) / n; return [i, f(r.s, 100), f(r.d, 100), f(r.v, 100), f(r.yaw, 1000), f(r.lean, 1000), f(r.up, 100), r.slide, f(r.out, 1000), f(r.burst, 100), f(r.stunt, 100), f(r.down, 100), r.lap, f(r.time, 1000)]; };
 const open = (q: Row): Told => ({ s: q[1], d: q[2], v: q[3], yaw: q[4], lean: q[5], up: q[6], slide: q[7], out: q[8], burst: q[9], stunt: q[10], down: q[11], lap: q[12], time: q[13] });
 
 export class Link {
   readonly room: Room; readonly round: Round; readonly start: Start; readonly mine: number;
-  private past: { at: number; w: Told }[][]; private due = 0; private away = new Set<number>(); private times: Record<number, number> = {};
+  private past: { at: number; w: Told }[][]; private shown: ({ way: number; d: number; yaw: number; lean: number; up: number; out: number } | null)[] = []; private due = 0; private away = new Set<number>(); private times: Record<number, number> = {};
   /** The final times once the host has closed the race. */
   result: number[] | null = null;
   onNews: (what: 'gone' | 'down' | 'back' | 'lost', who?: Peer) => void = () => undefined;
@@ -30,7 +30,7 @@ export class Link {
     this.mine = this.start.riders.findIndex((r) => r.seat === this.room.me.seat);
     this.past = this.start.riders.map(() => []);
     const { room } = this;
-    room.onShare((s, _from, at) => { for (const q of s as Row[]) { const list = this.past[q[0]]; if (!list || this.own(q[0]) || (list.length && list[list.length - 1].at >= at)) continue; list.push({ at, w: open(q) }); if (list.length > 12) list.shift(); } });
+    room.onShare((s, _from, at) => { for (const q of s as Row[]) { const list = this.past[q[0]]; if (!list || this.own(q[0]) || (list.length && list[list.length - 1].at >= at)) continue; list.push({ at, w: open(q) }); if (list.length > 3) list.shift(); } });
     room.on('done', (d) => { const { i, time } = d as { i: number; time: number }; this.times[i] ??= time; });
     room.onFinish((d) => { this.result = (d as { times: number[] }).times; });
     room.onGone((p) => { this.away.add(p.seat); this.onNews('gone', p); });
@@ -41,24 +41,28 @@ export class Link {
   /** Race time on the clock that all share. */
   get time(): number { return (this.room.now() - this.round.at) / 1000; }
 
-  /** Before each step: put the riders of the others where they were a moment ago. */
+  /**
+   * Before each step: where the others are by now. Their last message is a little old, so it is carried on to this
+   * moment (a bike at speed is easy to foretell), and what that was wrong by is made good softly. So two who ride side
+   * by side see themselves side by side on both machines.
+   */
   place(): void {
-    const race = this.race(), when = this.round.at + race.time * 1000 - LATE, L = race.track.length;
+    const race = this.race(), when = this.round.at + race.time * 1000, L = race.track.length;
     this.past.forEach((list, i) => {
-      if (this.own(i)) { race.told.delete(i); return; }
+      if (this.own(i)) { race.told.delete(i); this.shown[i] = null; return; }
       race.told.add(i);
-      if (!list.length) return;
-      let k = list.length - 1;
-      while (k > 0 && list[k].at > when) k--;
-      const a = list[k], b = list[k + 1];
-      if (b && b.at > a.at && when >= a.at) {
-        const t = (when - a.at) / (b.at - a.at), m = (p: number, q: number): number => p + (q - p) * t, far = gap(L, a.w.s, b.w.s);
-        race.tell(i, { ...(t < 0.5 ? a.w : b.w), s: wrap(a.w.s + far * t, L), d: m(a.w.d, b.w.d), v: m(a.w.v, b.w.v), yaw: m(a.w.yaw, b.w.yaw), lean: m(a.w.lean, b.w.lean), up: m(a.w.up, b.w.up), out: m(a.w.out, b.w.out), lap: far * t + a.w.s >= L ? b.w.lap : a.w.lap });
-      } else {
-        // Nothing newer has come: it rides on for a moment as it did.
-        const on = Math.max(0, Math.min(0.4, (when - a.at) / 1000));
-        race.tell(i, { ...a.w, s: wrap(a.w.s + a.w.v * on, L), d: a.w.d + a.w.v * Math.sin(a.w.yaw) * on * 0.5 });
-      }
+      const last = list[list.length - 1], before = list[list.length - 2];
+      if (!last) return;
+      const w = last.w, on = Math.max(0, Math.min(0.6, (when - last.at) / 1000)), gone = before ? Math.max(0.02, (last.at - before.at) / 1000) : 1;
+      const way = (w.lap - 1) * L + w.s + w.v * on, d = w.d + w.v * Math.sin(w.yaw) * Math.min(on, 0.25) * 0.6;
+      const climb = before && w.up > 0.02 ? (w.up - before.w.up) / gone : 0, up = w.up > 0.02 ? Math.max(0, w.up + climb * on - PULL * 0.5 * on * on) : 0;
+      const p = (this.shown[i] ??= { way, d, yaw: w.yaw, lean: w.lean, up, out: w.out });
+      const soft = (now: number, to: number, rate: number): number => now + (to - now) * (1 - Math.exp(-rate * TICK));
+      p.way += w.v * TICK;
+      p.way = Math.abs(way - p.way) > 25 ? way : soft(p.way, way, 4);
+      p.d = Math.abs(d - p.d) > 8 ? d : soft(p.d, d, 6);
+      p.yaw = soft(p.yaw, w.yaw, 10); p.lean = soft(p.lean, w.lean, 10); p.out = soft(p.out, w.out, 10); p.up = soft(p.up, up, 18);
+      race.tell(i, { ...w, s: wrap(p.way, L), lap: Math.floor(p.way / L) + 1, d: p.d, yaw: p.yaw, lean: p.lean, up: p.up < 0.01 ? 0 : p.up, out: p.out });
       if (this.times[i]) race.riders[i].time = this.times[i];
     });
   }

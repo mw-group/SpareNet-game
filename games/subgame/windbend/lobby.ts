@@ -39,7 +39,7 @@ function door(ctx: Ctx, keep?: { at: number; used: boolean }): void {
   p.button(-270, 60, 280, 64, TEXT.create[l], () => void enter(ctx, null), 'primary');
   p.text(-270, -4, TEXT.fill[l], 13, { ...LIGHT, font: 'text', width: 330 });
   p.text(-270, -120, word, 18, { ...LIGHT, color: '#ffd28a', width: 380 });
-  p.plate(170, -14, 500, 380);
+  p.plate(170, 4, 500, 340);
   p.text(170, 144, TEXT.join[l], 22);
   for (let i = 0; i < 5; i++) { p.plate(170 + (i - 2) * 58, 96, 50, 52, 'rowMe', 2); p.text(170 + (i - 2) * 58, 96, typed[i] ?? '', 30); }
   [...LETTERS, '<'].forEach((c, i) => p.button(-52 + (i % 8) * 56 + 26, 38 - Math.floor(i / 8) * 46, 50, 40, c, () => {
@@ -53,6 +53,7 @@ function door(ctx: Ctx, keep?: { at: number; used: boolean }): void {
 function inside(ctx: Ctx, room: Room): void {
   const l = langOf(ctx), c = choiceOf(ctx), aid = ctx.save.get<boolean>('wind.aid', true);
   const mine = (): { rider: RiderId; aid: boolean } => picks[room.me.seat] ?? { rider: c.riders[0], aid };
+  const taken = (): RiderId[] => room.peers.filter((q) => !q.me && picks[q.seat]).map((q) => picks[q.seat].rider);
   const tellAll = (): void => { room.send('pick', mine()); if (room.me.host) room.send('road', road); };
   if (room.me.host && !count) road = { track: c.track, level: c.level };
   const draw = (keep?: { at: number; used: boolean }): void => {
@@ -74,7 +75,7 @@ function inside(ctx: Ctx, room: Room): void {
       p.text(at.x, at.y + 9, peer ? (peer.me ? TEXT.you[l] : peer.name || CAST[0].name[l]).slice(0, 10) : '–', 15, { ...LIGHT, width: 110, color: peer?.me ? COLORS.gold : COLORS.cream });
       if (peer) p.text(at.x, at.y - 11, peer.here ? TEXT[peer.ready ? 'ready' : 'notReady'][l] : '…', 12, { ...LIGHT, font: 'text', color: peer.ready ? '#a8ecb4' : '#ffd28a' });
     }
-    rider(ctx, p, 236, -72, 330, mine().rider, (id) => { picks[room.me.seat] = { ...mine(), rider: id }; ctx.save.set('wind.choice', { ...choiceOf(ctx), riders: [id, choiceOf(ctx).riders[1]] }); room.send('pick', mine()); draw(s.state); });
+    rider(ctx, p, 236, -72, 330, mine().rider, (id) => { picks[room.me.seat] = { ...mine(), rider: id }; ctx.save.set('wind.choice', { ...choiceOf(ctx), riders: [id, choiceOf(ctx).riders[1]] }); room.send('pick', mine()); draw(s.state); }, taken());
     p.text(-460, -106, TEXT.aid[l], 15, { ...LIGHT, align: 'left' });
     p.keys(-250, -106, 88, [[true, TEXT.on[l]], [false, TEXT.off[l]]], mine().aid, (on) => { ctx.save.set('wind.aid', on); picks[room.me.seat] = { ...mine(), aid: on }; room.send('pick', mine()); draw(s.state); });
     const at = p.items.length, others = room.peers.filter((q) => !q.me), all = others.length > 0 && others.every((q) => q.ready && q.here);
@@ -84,7 +85,12 @@ function inside(ctx: Ctx, room: Room): void {
     } else p.button(236, -212, 260, 60, TEXT[room.me.ready ? 'notReady' : 'ready'][l], () => { room.ready(!room.me.ready); }, room.me.ready ? undefined : 'primary');
     p.focus.start(keep?.at ?? Math.min(at, p.items.length - 1), keep?.used);
   };
-  room.on('pick', (d, from) => { picks[from.seat] = d as { rider: RiderId; aid: boolean }; if (!from.me) draw(page?.focus.state); });
+  room.on('pick', (d, from) => { if (from.me) return;
+    const got = d as { rider: RiderId; aid: boolean }; picks[from.seat] = got;
+    // Nobody rides the same bike twice: the one who came later takes the next free rider.
+    if (got.rider === mine().rider && from.seat < room.me.seat) { picks[room.me.seat] = { ...mine(), rider: CAST.map((q) => q.id).find((id) => !taken().includes(id))! }; room.send('pick', mine()); }
+    draw(page?.focus.state);
+  });
   room.on('road', (d, from) => { if (from.me) return; road = d as typeof road; draw(page?.focus.state); });
   room.onPeers(() => { if (room.peers.length !== count) { if (count && room.peers.length > count) hear(ctx, 'join', { volume: 0.5 }); count = room.peers.length; tellAll(); } draw(page?.focus.state); });
   room.onHost(() => draw());
