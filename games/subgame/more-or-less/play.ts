@@ -288,8 +288,8 @@ class Table {
   look(x: number, y: number): void { if (this.match.set.way === 'table' && this.match.phase === 'draw' && Math.abs(x - 186) < 26 && Math.abs(y - 363) < 26) { this.peek = true; this.seen.strip = ''; } }
 
   private ask(): void {
-    const o = this.over, l = this.l; if (this.menu) { this.menu = false; o.clear(); this.pens(); return; }
-    this.menu = true; if (this.field) this.field.visible = false; this.board.pen = null;
+    const o = this.over, l = this.l; if (this.menu) { this.menu = false; this.ctx.platform.mayLeave(false); o.clear(); this.pens(); return; }
+    this.menu = true; this.ctx.platform.mayLeave(true); if (this.field) this.field.visible = false; this.board.pen = null;
     o.add(rect(this.ctx, 0, 0, 1400, 1800, '#17312e99', 298)); o.plate(0, 40, 440, 300);
     o.text(0, 130, TEXT.leaveAsk[l], 26, { width: 400 });
     o.button(0, 56, 300, 64, TEXT.stay[l], () => this.ask(), 'primary');
