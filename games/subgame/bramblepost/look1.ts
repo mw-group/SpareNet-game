@@ -15,7 +15,7 @@ export function view(s: Scene, w: World): View {
   return {
     lit(pane) {
       const house = (b: number, c: number, high: boolean): Part[] => [...pane(b * 0.42, 1.5, c, 0.8, 0.9), ...pane(0, 1.5, -c, 0.8, 0.9, 180), ...pane(b, 1.5, 0, 0.8, 0.9, 90), ...(high ? [...pane(b * 0.42, 3.3, c, 0.7, 0.8), ...pane(-b * 0.42, 3.3, c, 0.7, 0.8)] : [])];
-      return { 'house-a': house(3.5, 2.7, false), 'house-b': house(2.8, 2.5, true), 'house-c': house(4.4, 2.6, false), station: house(4, 2.8, false), mill: [...pane(0, 4.6, 2.62, 0.6, 0.8), ...pane(2.75, 3, 0, 0.6, 0.8, 90)], light: pane(0, 3.6, 2.66, 0.6, 0.7), hut: pane(2.18, 1.1, 0.6, 0.5, 0.5, 75) };
+      return { 'house-a': [...pane(1.47, 1.5, 2.75, 0.8, 0.9), ...pane(0, 1.5, -2.75, 0.8, 0.9, 180), ...pane(3.55, 1.5, 0, 0.8, 0.9, 90)], 'house-b': house(2.8, 2.5, true), 'house-c': house(4.4, 2.6, false), station: house(4, 2.8, false), mill: [...pane(0, 4.6, 2.62, 0.6, 0.8), ...pane(2.75, 3, 0, 0.6, 0.8, 90)], light: pane(0, 3.6, 2.66, 0.6, 0.7), hut: pane(2.18, 1.1, 0.6, 0.5, 0.5, 75) };
     },
     plant(kind, r, long, bloom, roll, x, z) {
       const wood = kind === 'wood'; if (kind !== 'grass' && kind !== 'dry' && !wood) return null;

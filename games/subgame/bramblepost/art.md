@@ -31,3 +31,13 @@
 - Clips that run once are played 1.25 times as fast (`ONCE` in scene.ts), because sculpt.py wrote them a quarter too long. If the
   models of courier and foes are made again with a repaired sculpt.py, set `ONCE` to 1. The last foe is right already.
 - After changes: `node check-moves.mjs`, `node check-story.mjs good 1` (all lands in one go), `node check-story.mjs usual 1 5` (one land).
+
+## The new models with textures (12-24)
+They come from `art-tool/models/<brief>/out` (rules and state: MODELS.md). Never edit or replace such a glb in assets/ by hand:
+add it to `models.json` and run `node make-models.mjs` (seconds, needs no turnstile).
+- Things of the blocks (`sheet` in models.json): their textures lie side by side on `sheet<land>.jpg`, so a block stays one draw. A
+  new land needs its number in the loop over sheets in look.ts and `sheet<n>` in LANDS; every new model its name in `PAINTED`
+  (look.ts), or the game shades it a second time. A model of a sheet has no picture of its own: show it through `Scene.wrap` or
+  a block, never with `stage.add(name)`.
+- People, foes, things that move (`own`): the texture is a JPEG inside the file, `stage.add(name)` as before.
+- House windows at night are drawn by `lit()` of the land's look file, a little in front of the panes of the model.

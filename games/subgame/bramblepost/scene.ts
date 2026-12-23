@@ -2,11 +2,11 @@
 // people and things, blades of light, light of the day. It reads the world and changes nothing in it.
 
 import type { Ctx } from "../../../engine/api/core";
-import { stage3d, type Part, type Stage3D, type Thing } from "../../../engine/api/stage3d";
+import { stage3d, type ModelLook, type Part, type Stage3D, type Thing } from "../../../engine/api/stage3d";
 import { SORTS, type Foe } from "./foes";
 import { BLOWS, turnTo } from "./hero";
 import { blooms, EDGE, hash, kindAt, lush } from "./land";
-import { MODELS } from "./look";
+import { IMAGES, MODELS, PAINTED } from "./look";
 import { NESTS, region, SPOTS, type FoeKind, type Piece, type Spot } from "./things";
 import { Roses } from "./roses";
 import { VIEWS, type View } from "./views";
@@ -164,17 +164,19 @@ export class Scene {
   private wrap(name: string): string { this.stage.model("+" + name, [{ kind: "glb", name, bright: true }]); return "+" + name; }
 
   // ───────── the land ─────────
+  /** What lies on the blocks: the land's one sheet of textures, if it has one. */
+  private get sheet(): ModelLook { const image = "sheet" + this.world.deeds.land; return IMAGES[image] ? { image, fit: "file" } : {}; }
   private look(pieces: Piece[], x: number, z: number, near: boolean): Part[] {
     const parts: Part[] = [];
     for (const p of pieces) {
       const m = near ? p.model : farOf(p.model, this.view.far);
-      if (m) parts.push({ kind: "glb", name: m, at: [p.x - x, p.y, p.z - z], turn: [0, p.ry, 0], scale: p.size });
+      if (m) parts.push({ kind: "glb", name: m, at: [p.x - x, p.y, p.z - z], turn: [0, p.ry, 0], scale: p.size, bright: PAINTED.has(m) });
     }
     return parts;
   }
   private build(c: Scene["cells"][number], near: boolean): void {
     const g = this.stage, parts = this.look(c.pieces, c.x, c.z, near), name = `cell-${c.x},${c.z}${near ? "a" : "b"}`;
-    const it = parts.length ? (g.model(name, parts), g.add(name, { x: c.x, z: c.z, visible: false })) : null;
+    const it = parts.length ? (g.model(name, parts, this.sheet), g.add(name, { x: c.x, z: c.z, visible: false })) : null;
     if (near) { c.near = it; c.hasNear = true; } else { c.far = it; c.hasFar = true; }
   }
   /** Builds what is missing round a place, the nearest first; returns whether there was something to do. */
@@ -187,7 +189,7 @@ export class Scene {
     }
     if (best) { this.build(best, near); return true; }
     const b = this.blocks.find((q) => !q.has);
-    if (b) { const parts = this.look(b.cells.flatMap((c) => c.pieces), b.x, b.z, false), name = `block-${b.x},${b.z}`; b.has = true; if (parts.length) { this.stage.model(name, parts); b.it = this.stage.add(name, { x: b.x, z: b.z, visible: false }); } return true; }
+    if (b) { const parts = this.look(b.cells.flatMap((c) => c.pieces), b.x, b.z, false), name = `block-${b.x},${b.z}`; b.has = true; if (parts.length) { this.stage.model(name, parts, this.sheet); b.it = this.stage.add(name, { x: b.x, z: b.z, visible: false }); } return true; }
     return this.sow(x, z);
   }
   /** Grass and flowers stand only round the courier. */
