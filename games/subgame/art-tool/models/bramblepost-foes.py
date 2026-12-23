@@ -5,6 +5,7 @@ WORLD = ("It lives in the same world as refs/concept.png and refs/sheet.png (the
          "The brambles are the sorrow of letters that were never delivered: thick plum purple and wine red vines, dark at the root, with a few honey yellow thorns and small green leaves, and somewhere a piece of cream letter paper with a red wax seal. "
          "They are afraid and stubborn, not evil: no gore, no blood, no teeth, nothing disgusting. Children play this game. When struck they shake and give up; they are never cut open. The design is your own, no known creature of another game.")
 SIZE = ("Up to six of them move at once, seen from 4 to 12 metres, mostly from the front and from slightly above. The outline has to tell what it is and what it is about to do; the eyes are the brightest thing in it. "
+        "In the game the texture is made smaller, to 512 x 512: the face and the big marks need clear, broad colours, and the head a generous share of the texture. "
         "Texture as JPEG of at most 512 x 512 for a small foe, 1024 x 1024 for a big one, 260 KB; the whole file under 550 KB.")
 KEEP = ("- refs/{old}.glb holds the present foe with its skeleton and its motions: {clips}. Import it, KEEP the armature, the names and rest pose of the bones and all motions exactly as they are, "
         "remove its old meshes, and bind your new ones to that skeleton (at most 4 weights per corner, smooth weights where limbs bend; nothing tears or collapses in any motion). Same outer size as the old foe within 5 percent, joints where the bones are. "

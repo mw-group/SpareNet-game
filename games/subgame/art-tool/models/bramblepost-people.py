@@ -5,6 +5,7 @@ WORLD = ("They live in the same world as refs/concept.png and refs/sheet.png (th
          "large expressive head, hands and shoes a little large, clear warm colours, warm light from above left painted in, fine wear, seams and stitches in the texture. But this is another person: "
          "own face, own age, own build, own clothes, own posture. Nobody may mistake the two, not even as a dark outline.")
 SIZE = ("The player stands 2 metres in front of this person in talks and reads the face for several sentences, and walks up from 20 metres: the outline and the main colours must tell from afar who it is. "
+        "In the game the texture is made smaller, to 512 x 512: the face and the big marks need clear, broad colours, and the head a generous share of the texture. "
         "Texture as JPEG of at most 1024 x 1024 and 260 KB; the whole file under 500 KB.")
 KEEP = ("- refs/{old}.glb holds the present figure with its skeleton (18 bones) and its 3 motions idle, talk, wave (all loops). Import it, KEEP the armature, the names and rest pose of the bones and all motions exactly as they are, "
         "remove its old mesh, and bind your new one to that skeleton (at most 4 weights per corner, smooth weights at shoulders, elbows, hips and knees; nothing tears or collapses in any motion). Same total height as the old figure ({high} m), "
