@@ -1,5 +1,22 @@
 {
-  "sign": { "from": "kaiseitokumin", "to": "sign.ttf" },
-  "sign-zh": { "from": "mashanzheng", "to": "sign-zh.ttf" },
-  "body": { "from": "lxgwwenkai", "to": "body.ttf" }
+  "sign": {
+    "from": "kaiseitokumin",
+    "to": "sign.ttf",
+    "files": [
+      "words.ts",
+      "foes.ts"
+    ]
+  },
+  "sign-zh": {
+    "from": "mashanzheng",
+    "to": "sign-zh.ttf",
+    "files": [
+      "words.ts",
+      "foes.ts"
+    ]
+  },
+  "body": {
+    "from": "lxgwwenkai",
+    "to": "body.ttf"
+  }
 }

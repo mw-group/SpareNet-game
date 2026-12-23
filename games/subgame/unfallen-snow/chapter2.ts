@@ -2,9 +2,10 @@
 // Each language is written for itself; the lines say the same, not word for word.
 
 import type { Chapter } from './chapters';
+import { CHAPTER_NAMES } from './words';
 
 export const CHAPTER2: Chapter = {
-  name: ['Light as Air', '身軽になる日', '一身轻'],
+  name: CHAPTER_NAMES[1],
   start: 'threeford', at: 100,
   memories: {
     'm-shears': [['The Cutler\'s Glove', '刃物師の手袋', '刀匠的手套'], ['Ines built the great shears after an apprentice was hurt. "Never a finger", she made them promise. In forty years nobody was cut. She closed her shop long ago.', '弟子がけがをしたあと、イネスは大ばさみを作り、「指だけは、けっして切らない」と約束させた。四十年、だれひとり指を切らなかった。店はとうにたたんでいる。', '有个徒弟受过伤，伊内丝后来造了这把大剪，让它答应“绝不剪到手”。四十年里没有一个人被剪伤。她的铺子早就关了。']],

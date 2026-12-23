@@ -2,6 +2,7 @@
 // Each language is written for itself; the lines say the same, not word for word.
 
 import type { Chapter, Step } from './chapters';
+import { CHAPTER_NAMES } from './words';
 
 const RITE: Step[] = [
   ['iori', 'Then take one end each. Not so tight, it isn\'t a rope.', 'では、端を片方ずつ持ってください。そんなに強く握らなくて大丈夫。綱引きじゃないので。', '那请两位各拿一头。不用抓那么紧，这不是拔河。'],
@@ -12,7 +13,7 @@ const RITE: Step[] = [
 ];
 
 export const CHAPTER1: Chapter = {
-  name: ['The Village Without Snow', '雪のない村', '没有雪的村子'],
+  name: CHAPTER_NAMES[0],
   start: 'house', at: 620,
   memories: {
     'm-bell': [["The Bell's Girl", '鐘の娘', '敲铃的姑娘'], ['Lise rang the ferry bell three times every evening. She crossed, married Bettan, and taught the village children her ring.', 'リゼは毎晩、渡しの鐘を三つ鳴らした。やがて川を渡り、ベタンと暮らし、村の子どもたちに鳴らし方を教えた。', '莉瑟每天傍晚敲三下渡铃。后来她过了河，嫁给了贝坦，还把铃声教给了村里的孩子。']],

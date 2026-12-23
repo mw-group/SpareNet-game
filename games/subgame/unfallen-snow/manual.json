@@ -14,7 +14,8 @@
       { "input": "Arrow keys or W A S D", "does": "Walk, move the choice" },
       { "input": "Enter, Space or E", "does": "Talk, look, choose, read on" },
       { "input": "Esc, Backspace or X", "does": "Menu" },
-      { "input": "Gamepad: left stick, A, B", "does": "Walk, choose, menu" }
+      { "input": "F", "does": "Talks go on by themselves; fights run faster" },
+      { "input": "Gamepad: left stick, A, B, X", "does": "Walk, choose, menu, automatic or faster" }
     ],
     "tips": [
       "The game saves by itself after every talk, every fight and in every new place.",
@@ -40,7 +41,8 @@
       { "input": "矢印キー または W A S D", "does": "歩く、選択を動かす" },
       { "input": "Enter、Space、E", "does": "話す、調べる、決定、先を読む" },
       { "input": "Esc、Backspace、X", "does": "メニュー" },
-      { "input": "ゲームパッド：左スティック、A、B", "does": "歩く、決定、メニュー" }
+      { "input": "F", "does": "会話を自動で進める、戦いを速くする" },
+      { "input": "ゲームパッド：左スティック、A、B、X", "does": "歩く、決定、メニュー、自動・早送り" }
     ],
     "tips": [
       "会話や戦いのあと、新しい場所に入ったときに、自動で記録されます。",
@@ -66,7 +68,8 @@
       { "input": "方向键 或 W A S D", "does": "走路、移动选择" },
       { "input": "回车、空格 或 E", "does": "说话、查看、确定、看下一句" },
       { "input": "Esc、退格 或 X", "does": "菜单" },
-      { "input": "手柄：左摇杆、A、B", "does": "走路、确定、菜单" }
+      { "input": "F", "does": "对话自动往下放，战斗加快" },
+      { "input": "手柄：左摇杆、A、B、X", "does": "走路、确定、菜单、自动或加快" }
     ],
     "tips": [
       "每次说完话、打完架、走进新地方，游戏都会自动存档。",

@@ -14,6 +14,17 @@ export const NAMES: Record<string, Line> = {
   straw: ['Old Straw', 'わらの番人', '稻草老头'],
 };
 
+/** Kept here because the fonts for names and titles are cut from this file and foes.ts (fonts.json). */
+export const CHAPTER_NAMES: Line[] = [
+  ['The Village Without Snow', '雪のない村', '没有雪的村子'],
+  ['Light as Air', '身軽になる日', '一身轻'],
+  ['The Letter That Could Not Be Sent', '届けられない手紙', '寄不出的信'],
+  ['Sevenlocks', '七つ堰の都', '七闸城'],
+  ['Tied Again', '結びなおす', '重新打结'],
+  ['Mount Hush', '默山', '默山'],
+  ['The First Snow', '初雪', '第一场雪'],
+];
+
 export const WORDS: Record<string, Line> = {
   title: ['The Unfallen Snow', 'まだ降らない雪', '未落的雪'],
   subtitle: ['A story about keeping your word', '約束をめぐる物語', '一个关于承诺的故事'],

@@ -61,7 +61,7 @@ export default defineGame({
   assets: { images: IMAGES, sounds: SOUNDS, music: MUSIC, fonts: { sign: 'sign.ttf', 'sign-zh': 'sign-zh.ttf', body: 'body.ttf' }, later: LATER },
   actions: {
     walk: { kind: 'stick', label: 'Walk', keys: 'both' },
-    use: key('OK', 'Enter', 'Space', 'KeyE'), back: key('Menu', 'Escape', 'Backspace', 'KeyX'),
+    use: key('OK', 'Enter', 'Space', 'KeyE'), quick: key('Auto / faster', 'KeyF'), back: key('Menu', 'Escape', 'Backspace', 'KeyX'),
   },
   start: 'title',
   // Everything can be done by pressing on it, so no pads are drawn on phones.

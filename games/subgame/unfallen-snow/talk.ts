@@ -76,7 +76,15 @@ export class Talk {
     const s = this.s, name = who.split(':')[0], text = s.line(line);
     this.log.push({ who: name, text: text });
     if (this.log.length > 120) this.log.shift();
+    this.last = [who, line];
     if (this.skipping) return;
+    this.draw(who, line);
+    await new Promise<void>((done) => { this.next = done; });
+  }
+  private last: [string, Line] | null = null;
+
+  private draw(who: string, line: Line): void {
+    const s = this.s, name = who.split(':')[0], text = s.line(line);
     this.begin();
     this.heap.clear();
     this.rows = [];
@@ -101,12 +109,13 @@ export class Talk {
     this.arrow = this.heap.add(s.box(536, Y - 66, 16, 16, HUE[name] ?? SOFT, L.talk + 3, 3));
     this.arrow.angle = 45;
     this.arrow.visible = false;
-    await new Promise<void>((done) => { this.next = done; });
   }
 
   /** Two or three answers; resolves to the one chosen. */
   async ask(options: Line[]): Promise<number> {
     const s = this.s;
+    // Whoever skipped the talk still sees what is being answered.
+    if (this.skipping && this.last) { this.draw(...this.last); this.shown = this.total; this.type(); }
     this.begin();
     this.skipping = false;
     this.next = null;
@@ -137,7 +146,7 @@ export class Talk {
       const b = this.sheet.add(s.button({ x: x, y: Y + 128, w: 118, h: 46, label: s.say(key), size: 21, layer: L.talk + 5, tag: key, go: go }));
       if (key === 'auto') this.sheet.add({ kill: () => undefined }), s.each(() => { b.all[0].alpha = this.auto ? 1 : 0.75; }, () => b.all[0].alive);
     };
-    small(520, 'skip', () => { this.skipping = true; this.next?.(); this.next = null; });
+    small(520, 'skip', () => { const n = this.next; if (!n) return; this.skipping = true; this.next = null; n(); });
     small(394, 'auto', () => { this.auto = !this.auto; });
     small(268, 'log', () => this.onLog?.());
   }
