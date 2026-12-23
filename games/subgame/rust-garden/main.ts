@@ -289,7 +289,7 @@ const ALL_SHEETS: Record<string, SheetDef> = {
       ...Object.fromEntries([4, 10, 5, 6, 7].map((n, i) => ['run' + i, once(n)])) },
   },
   roller: { file: 'roller.png', ...cell('roller'), anims: { move: { frames: [0, 1, 2, 3], fps: 12 } } },
-  walker: { file: 'walker.png', ...cell('walker'), anims: { move: { frames: [0, 1, 2, 3], fps: 8 } } },
+  walker: { file: 'walker.png', ...cell('walker'), anims: { move: { frames: [0, 1, 2, 3], fps: 8 }, stand: once(1) } },
   drone: { file: 'drone.png', ...cell('drone'), anims: { move: { frames: [0, 1], fps: 14 } } },
 };
 const SHEETS: Record<string, SheetDef> = Object.fromEntries(Object.entries(ALL_SHEETS).filter(([n]) => READY.includes(n)));
@@ -408,6 +408,22 @@ const EFFECT = {
     { look: 'soft', count: 1, life: 0.35, size: [50, 150], color: '#fff3b0', alpha: [0.6, 0] },
     { look: 'leaf', count: [14, 18], life: [0.9, 1.6], speed: [120, 330], angle: 90, spread: 220, drag: 1.8, gravity: 220, size: [22, 16], color: ['#ff9ec4', '#ff5f9a', '#8ed04e', '#ffe066'], pickColor: true, alpha: [1, 1, 0], spin: [80, 260] },
   ],
+  /** A clay pot breaking: shards, earth and the leaves that grew in it. */
+  crock: [
+    { look: 'shard', count: [9, 12], life: [0.6, 1], speed: [120, 330], angle: 90, spread: 200, gravity: 950, area: 14, size: [19, 13], color: ['#e07a48', '#c9582f', '#8d3a22'], pickColor: true, alpha: [1, 1, 0], spin: [160, 500] },
+    { look: 'leaf', count: [10, 13], life: [0.8, 1.4], speed: [70, 230], angle: 90, spread: 200, drag: 1.6, gravity: 200, area: 20, size: [20, 14], color: ['#8ed04e', '#5fae35', '#3f8a2c'], pickColor: true, alpha: [1, 1, 0], spin: [80, 240] },
+  ],
+  /** Leaves and a petal shaken out of a plant. */
+  rustle: { look: 'leaf', count: [2, 4], life: [0.7, 1.2], speed: [30, 110], angle: 90, spread: 220, drag: 1.6, gravity: 130, area: 18, size: [16, 12], color: ['#8ed04e', '#5fae35', '#ff9ec4'], pickColor: true, alpha: [1, 1, 0], spin: [60, 200] },
+  /** What a seed leaves behind it in the air. */
+  wake: { look: 'soft', count: 1, life: [0.18, 0.3], speed: 0, size: [15, 2], color: '#d8ff7a', alpha: [0.55, 0] },
+  /** The gun of a machine going off. */
+  spit: [
+    { look: 'soft', count: 1, life: 0.14, size: [44, 16], color: '#ffd08a', alpha: [0.9, 0] },
+    { look: 'smoke', count: [2, 3], life: [0.3, 0.6], speed: [20, 70], angle: 90, spread: 160, drag: 2, size: [14, 36], color: '#7b6f6a', alpha: [0.4, 0], spin: [10, 40] },
+  ],
+  /** Dust under running boots. */
+  tread: { look: 'smoke', count: 1, life: [0.3, 0.5], speed: [15, 45], angle: 90, spread: 80, drag: 2, area: 4, size: [10, 26], color: '#c9b48e', alpha: [0.32, 0.18, 0], spin: [10, 40] },
   splat: { look: 'drop', count: [4, 6], life: [0.2, 0.4], speed: [80, 220], angle: 90, spread: 140, gravity: 700, size: [12, 5], color: '#8ed04e', face: 'flight' },
   steam: { look: 'smoke', count: 1, life: [0.45, 0.75], speed: [60, 170], angle: 90, spread: 50, drag: 1, area: 10, size: [24, 62], color: '#f2f7f4', alpha: [0, 0.55, 0.3, 0], spin: [10, 50] },
   exhaust: { look: 'smoke', count: 1, life: [0.5, 0.9], speed: [20, 80], angle: 90, spread: 70, drag: 1, size: [22, 64], color: ['#8a7f7a', '#57504f'], alpha: [0, 0.5, 0], spin: [10, 50] },
@@ -428,6 +444,7 @@ class Hero {
   private stride = 0;
   private kick = 0;
   private aim = 0;
+  private lean = 0;
   sx = 1;
   sy = 1;
 
@@ -470,11 +487,14 @@ class Hero {
     this.sx += (1 - this.sx) * ease(14, dt);
     this.sy += (1 - this.sy) * ease(14, dt);
     this.aim += (p.aim - this.aim) * ease(30, dt);
+    const wantLean = p.hurt ? 9 : p.grounded ? -4 * speed + (p.aim > 60 ? 3 : 0) + this.kick * 2 : clamp(p.vy * 0.012, -7, 6);
+    this.lean += (wantLean - this.lean) * ease(12, dt);
     const breath = Math.sin(this.t * 3) * 0.8, moving = p.grounded && speed > 0.1;
     const bob = !moving ? breath : this.body.drawn ? 0.7 - 0.7 * Math.cos(this.stride * 2 * Math.PI) : Math.sin(this.run) ** 2 * 1.4;
     if (this.body.drawn) {
       this.body.play(p.win ? 'win' : p.hurt ? 'hurt' : p.lying ? 'lie' : !p.grounded ? (p.vy > 0 ? 'jump' : 'fall') : speed > 0.1 ? 'run' + Math.floor(this.stride * 5) : 'idle');
-      this.body.place(p.x, p.foot + (moving && !p.lying ? bob : 0), p.face, 0, this.sx, this.sy);
+      if (!moving && p.grounded && !p.lying) this.sy += Math.sin(this.t * 2.4) * 0.0022;
+      this.body.place(p.x, p.foot + (moving && !p.lying ? bob : 0), p.face, p.lying || p.win ? 0 : this.lean, this.sx, this.sy);
     } else this.body.place(p.x, p.foot, p.face, p.hurt ? 14 : 0, this.sx, this.sy, (role) => {
       if (p.lying) {
         // Flat on the ground: legs stretched back, head low.
@@ -789,6 +809,8 @@ type FoeKind = 'roller' | 'walker' | 'turret' | 'drone' | 'pod';
 interface Foe {
   kind: FoeKind; look: Look; x: number; y: number; vy: number; dir: number; hp: number; t: number; cool: number; flash: number;
   home: number; wave: boolean; dead: boolean; gift: number; aim: number;
+  /** 1 right after firing or being hit, easing back to 0. */
+  kick: number; jolt: number; moving?: boolean; turn?: number; puff?: number;
   /** Turning barrel of a turret. */
   barrel?: Actor;
 }
@@ -801,8 +823,10 @@ const FOES: Record<FoeKind, { w: number; h: number; hp: number; score: number; a
   pod: { w: 48, h: 40, hp: 2, score: 50, air: true },
 };
 
-interface Shot { parts: Actor[]; kind: string; x: number; y: number; vx: number; vy: number; g: number; life: number; r: number; dmg: number; bounces: number; pierce: boolean; done: Set<unknown>; mine: boolean }
+interface Shot { parts: Actor[]; kind: string; x: number; y: number; vx: number; vy: number; g: number; life: number; r: number; dmg: number; bounces: number; pierce: boolean; done: Set<unknown>; mine: boolean; trail?: number }
 interface Pickup { kind: number; x: number; y: number; vy: number; look: Look; t: number; taken: boolean }
+/** Garden things that answer to seeds and boots: pots break, pipes let off steam, plants give way. */
+interface Prop { kind: 'pot' | 'pipe' | 'plant'; a: Actor; x: number; y: number; hp: number; angle: number; v: number; cool: number; leak: number; done: Set<Foe>; top?: Top }
 interface Lift { a: Actor; x: number; y: number; reach: number; vertical: boolean; phase: number }
 interface Jet { x: number; y: number; t: number; column: Actor; on: boolean }
 interface Flag { x: number; y: number; on: boolean; off: Look; lit: Look }
@@ -831,6 +855,8 @@ const PIECES: Record<FoeKind, Piece[]> = {
     [0, 0, rect(44, 28, PAL.leaf, 14)], [-10, 0, circle(8, PAL.pea)], [6, 0, circle(8, PAL.pea)], [-16, 17, rect(26, 7, PAL.white, 3), 22, 'wing'], [16, 17, rect(26, 7, PAL.white, 3), -22, 'wing'],
   ],
 };
+/** Colour and size of the trail behind each kind of seed. */
+const WAKES: Record<string, { color: string | string[]; scale?: number }> = { pea: { color: '#d8ff7a', scale: 0.8 }, pollen: { color: '#ffd84a', scale: 0.8 }, walnut: { color: '#c98a4a', scale: 1.4 }, vine: { color: '#7fe08a', scale: 1.5 } };
 const SEED_COLORS = [PAL.pea, PAL.fan, PAL.nut, PAL.beam];
 
 function enterPlay(ctx: Ctx, raw?: unknown): void {
@@ -848,15 +874,23 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   const keep = (a: Actor, x: number, radius: number): Actor => { scenery.push({ a, x, r: radius, on: true }); return a; };
   const still = (x: number, y: number, layer: number, shape: ShapeDef, angle = 0): Actor =>
     keep(put(ctx, x, y, layer, shape, angle), x, shape.kind === 'rect' ? Math.max(shape.width, shape.height) / 2 : shape.radius);
+  const tops: Top[] = [], props: Prop[] = [];
   /** A picture standing on y, if it exists. */
   const drawn = (name: string, x: number, y: number, layer: number): boolean => {
     if (!IMAGES[name]) return false;
-    keep(picture(ctx, name, x, y + SIZE[name][1] / 2, layer), x, SIZE[name][0] / 2);
+    const a = keep(picture(ctx, name, x, y + SIZE[name][1] / 2, layer), x, SIZE[name][0] / 2), kind = name as Prop['kind'];
+    const p: Prop = { kind, a, x, y, hp: 3, angle: 0, v: 0, cool: 0, leak: 0, done: new Set() };
+    // The gardener can stand on a pot, coming from below or from the side.
+    if (kind === 'pot') {
+      const wall = ctx.world.spawn({ x, y: y + 53, hit: { kind: 'rect', width: 40, height: 10 } });
+      pf.wall(wall, { oneWay: true });
+      tops.push(p.top = { l: x - 20, r: x + 20, y: y + 58, solid: false, a: wall });
+    }
+    props.push(p);
     return true;
   };
 
   // ── Ground ──
-  const tops: Top[] = [];
   for (const b of map.blocks) {
     const depth = b.top + 60, cx = b.x + b.w / 2, a = still(cx, b.top - depth / 2, 0, rect(b.w, depth, th.soil));
     pf.wall(a);
@@ -891,7 +925,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
 
   const addFoe = (kind: FoeKind, x: number, y: number, wave = false, gift = -1): Foe => {
     const look = new Look(ctx, kind, 6 + (foes.length % 50) * 0.02, PIECES[kind], !FOES[kind].air, ['foe', kind]);
-    const f: Foe = { kind, look, x, y, vy: 0, dir: -1, hp: FOES[kind].hp, t: r.range(0, 2), cool: r.range(0.7, 1.6), flash: 0, home: y, wave, dead: false, gift, aim: 180 };
+    const f: Foe = { kind, look, x, y, vy: 0, dir: -1, hp: FOES[kind].hp, t: r.range(0, 2), cool: r.range(0.7, 1.6), flash: 0, home: y, wave, dead: false, gift, aim: 180, kick: 0, jolt: 0 };
     look.place(x, y);
     look.visible = false;
     foes.push(f);
@@ -1000,6 +1034,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   let weapon = data.weapon ?? 0, level = data.level ?? 1;
   let mode: 'play' | 'fallen' | 'dead' | 'won' = 'play', modeTime = 0, finished = false;
   let buffer = 0, rising = false, invuln = 0, stun = 0, reload = 0, wasGrounded = true, camX = 0, camY = 0, look = 80, lead = 80, t = 0;
+  let tread = 0;
   let safe = { x: startX, y: startY };
 
   // ── HUD ──
@@ -1065,7 +1100,6 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     invuln = SAFE_TIME;
     if (level > 1) level = 1; else weapon = 0;
     ctx.audio.play('hurt');
-    ctx.camera.shake(4, 0.15);
     sparks.burst('hit', body.x, body.y, { color: ['#ffffff', '#ff9ab0', PAL.heart], glow: false });
     if (!falling) {
       stun = 0.24;
@@ -1085,7 +1119,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     for (const q of s.parts) { q.visible = true; q.angle = kind === 'vine' ? angle : 0; q.x = x; q.y = y; }
     shots.push(s);
   };
-  const enemyFire = (x: number, y: number, angle: number, speed: number): void => { fire('enemy', x, y, angle, speed * 0.85, { life: 4.5 }); };
+  const enemyFire = (x: number, y: number, angle: number, speed: number): void => { sparks.burst(EFFECT.spit, x, y); fire('enemy', x, y, angle, speed * 0.85, { life: 4.5 }); };
   const angleTo = (x: number, y: number): number => (Math.atan2(body.y - y, body.x - x) * 180) / Math.PI;
 
   const shoot = (dt: number): void => {
@@ -1105,6 +1139,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   const damage = (f: Foe, dmg: number, x: number, y: number): void => {
     f.hp -= dmg;
     f.flash = 0.07;
+    f.jolt = Math.sign(f.x - x) || 1;
     sparks.burst(EFFECT.strike, x, y);
     if (f.hp > 0) { ctx.audio.play('clank', { volume: 0.35 }); return; }
     const cy = FOES[f.kind].air ? f.y : f.y + FOES[f.kind].h / 2;
@@ -1125,7 +1160,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
 
   // ── The two big machines ──
   const boss = {
-    on: false, dead: false, x: 0, y: 0, vx: 0, dir: -1, hp: 1, max: 1, t: 0, step: 0, wait: 1.6, act: '', actTime: 0, count: 0, flash: 0, end: 0,
+    on: false, dead: false, x: 0, y: 0, vx: 0, dir: -1, hp: 1, max: 1, t: 0, step: 0, wait: 1.6, act: '', actTime: 0, count: 0, flash: 0, end: 0, tilt: 0, jolt: 0,
     pods: [22, 22], look: null as Look | null, podLooks: [] as Look[], saw: null as null | { look: Look; x: number; vx: number; t: number }, beam: [] as Actor[], beamX: 0,
   };
   const arenaMid = (): number => arena + W / 2;
@@ -1180,6 +1215,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   };
   const hitBoss = (w: Weak, dmg: number, x: number, y: number): void => {
     boss.flash = 0.06;
+    boss.jolt = Math.sign(boss.x - x) || 1;
     sparks.burst(EFFECT.strike, x, y, w.soak >= 1 ? {} : { color: PAL.steelLight });
     ctx.audio.play('clank', { volume: w.soak >= 1 ? 0.5 : 0.25 });
     if (w.pod !== undefined) {
@@ -1253,7 +1289,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       if (boss.count === 0) { boss.count = 1; boss.vx = boss.dir * 540; ctx.audio.play('saw'); }
       boss.x += boss.vx * dt;
       if (r.chance(dt * 26)) sparks.burst(EFFECT.exhaust, boss.x - boss.dir * 100, boss.y + 12);
-      if (boss.x < arena + 130 || boss.x > arena + W - 130) { boss.x = clamp(boss.x, arena + 130, arena + W - 130); boss.vx = 0; ctx.camera.shake(6, 0.25); sparks.burst('dust', boss.x + boss.dir * 110, boss.y + 10, { scale: 2 }); ctx.audio.play('boom'); rest(1.5); }
+      if (boss.x < arena + 130 || boss.x > arena + W - 130) { boss.x = clamp(boss.x, arena + 130, arena + W - 130); boss.vx = 0; sparks.burst('dust', boss.x + boss.dir * 110, boss.y + 10, { scale: 2 }); ctx.audio.play('boom'); rest(1.5); }
     }
   };
 
@@ -1291,10 +1327,11 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       const [aim, wide, core] = boss.beam, on = boss.actTime > 1.1 && boss.actTime < 2.1;
       if (boss.actTime < 0.75) boss.x += clamp(body.x - boss.x, -330 * dt, 330 * dt);
       if (!wide.visible && on) { ctx.audio.play('steam'); }
-      aim.visible = boss.actTime < 1.1 && Math.floor(boss.actTime * 14) % 2 === 0;
+      aim.visible = boss.actTime < 1.1;
+      aim.alpha = 0.25 + 0.75 * Math.min(1, boss.actTime / 1.1);
       wide.visible = core.visible = on;
       for (const a of boss.beam) { a.x = boss.x; a.y = boss.y - 50 - 350; }
-      wide.scaleX = 1 + Math.sin(boss.t * 50) * 0.08;
+      wide.scaleX = 1 + Math.sin(boss.t * 9) * 0.05;
       if (on) { if (Math.abs(body.x - boss.x) < 42) hurt(boss.x); if (r.chance(dt * 40)) sparks.burst(EFFECT.spray, boss.x + r.range(-30, 30), arenaY + 6); }
       if (boss.actTime > 2.2) { for (const a of boss.beam) a.visible = false; rest(1); }
     } else if (boss.act === 'drones') {
@@ -1316,12 +1353,11 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     boss.t += dt;
     boss.flash -= dt;
     if (boss.dead) {
-      // It shakes, bursts in several places and then falls apart.
+      // It sinks to one side, bursts in several places and then falls apart.
       boss.end += dt;
       if (boss.end < 2 && r.chance(dt * 11)) boom(boss.x + r.range(-100, 100), boss.y + (data.stage ? r.range(-40, 40) : r.range(10, 120)), 1.2);
       if (boss.end >= 2 && boss.look) {
         for (let i = 0; i < 4; i++) boom(boss.x + (i - 1.5) * 55, boss.y + 40, 2);
-        ctx.camera.shake(8, 0.4);
         boss.look.kill();
         boss.look = null;
         for (const [i, p] of boss.podLooks.entries()) if (boss.pods[i] > 0) p.kill();
@@ -1329,16 +1365,21 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
         for (const a of [...bossBar, bossName]) a.visible = false;
         ctx.audio.play('win');
       }
-      if (boss.look) boss.look.place(boss.x + r.range(-4, 4), boss.y + r.range(-3, 3), data.stage ? 1 : boss.dir);
+      if (boss.look) boss.look.place(boss.x, boss.y - boss.end * (data.stage ? 26 : 5), data.stage ? 1 : boss.dir, boss.end * -4);
       return;
     }
     // A pod drifts by now and then: a heart when the gardener is weak, otherwise the next seed weapon.
     if (Math.floor(boss.t / 11) !== Math.floor((boss.t - dt) / 11)) addFoe('pod', arenaMid() + r.range(-160, 160), arenaY + 190, false, hearts <= 2 ? 0 : 1 + (Math.floor(boss.t / 11) % 3));
     if (mode !== 'dead') { if (data.stage === 0) crusher(dt); else waterer(dt); }
-    const shake = boss.act === 'charge' && boss.actTime < 1 ? r.range(-5, 5) : 0;
+    // Before a charge it rears back, like someone taking a run-up; hits push it a little.
+    const back = boss.act === 'charge' && boss.actTime < 1 ? Math.sin((Math.min(1, boss.actTime * 1.2) * Math.PI) / 2) : 0;
+    const racing = boss.act === 'charge' && boss.actTime >= 1 ? 1 : 0;
+    boss.tilt += (back * 7 - racing * 5 + (data.stage ? clamp((arenaMid() + Math.cos(boss.count + boss.t * 0.5) * 115 - arenaMid()) * -0.03, -4, 4) : Math.sin(boss.t * 2) * 0.8) - boss.tilt) * ease(7, dt);
+    boss.jolt *= Math.exp(-9 * dt);
+    if (back && r.chance(dt * 20)) sparks.burst(EFFECT.exhaust, boss.x - boss.dir * 70, boss.y + 150, { scale: 0.8 });
     const pulse = 1 + Math.sin(boss.t * 6) * 0.03;
-    boss.look!.place(boss.x + shake, boss.y, data.stage ? 1 : boss.dir, 0, 1, data.stage ? 1 : pulse);
-    boss.look!.alpha = boss.flash > 0 ? 0.55 : 1;
+    boss.look!.place(boss.x - boss.dir * back * 22 + boss.jolt * 4, boss.y, data.stage ? 1 : boss.dir, boss.tilt, 1, data.stage ? 1 : pulse);
+    boss.look!.alpha = boss.flash > 0 ? 0.88 : 1;
     boss.podLooks.forEach((p, i) => { if (boss.pods[i] > 0) { const q = podAt(i); p.place(q.x, q.y); } });
     if (boss.saw) {
       const s = boss.saw;
@@ -1381,6 +1422,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
         hero.sx = 0.82;
         hero.sy = 1.2;
         ctx.audio.play('jump', { volume: 0.5 });
+        sparks.burst('dust', body.x, foot + 3, { scale: 0.6, amount: 0.6 });
       }
     }
     // Letting go early makes a short hop.
@@ -1429,13 +1471,14 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
         if (f.kind === 'walker') {
           if (f.t % 0.6 < dt) f.dir = dist > 0 ? 1 : -1;
           vx = Math.abs(dist) < 190 || f.cool < 0.45 ? 0 : f.dir * (f.wave ? 85 : 55);
-          if (f.cool <= 0 && near && playing) { f.cool = r.range(2.3, 3.2); enemyFire(f.x + f.dir * 38, f.y + 42, f.dir > 0 ? 0 : 180, 235); ctx.audio.play('enemyshot', { volume: 0.4 }); }
+          if (f.cool <= 0 && near && playing) { f.cool = r.range(2.3, 3.2); f.kick = 1; enemyFire(f.x + f.dir * 38, f.y + 42, f.dir > 0 ? 0 : 180, 235); ctx.audio.play('enemyshot', { volume: 0.4 }); }
         }
         const floor = floorAt(f.x, f.y + 4), ahead = f.x + f.dir * 30, step = groundAt(ahead), landed = f.y <= floor + 0.5 && f.vy <= 0;
         if (vx && landed && (step > f.y + 6 || floorAt(ahead, f.y + 4) < f.y - 8)) {
           if (f.wave && step > -Infinity) { if (step > f.y + 6) f.vy = Math.sqrt(2 * GRAVITY * (step - f.y + 26)); } else if (f.wave) f.vy = 700;
           else { f.dir = -f.dir; vx = 0; }
         }
+        f.moving = vx !== 0;
         if (!(groundAt(f.x + Math.sign(vx) * 24) > f.y + 6)) f.x += vx * dt;
         f.vy -= GRAVITY * dt;
         f.y += f.vy * dt;
@@ -1447,6 +1490,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
         f.aim += (((want - f.aim + 540) % 360) - 180) * ease(5, dt);
         if (f.cool <= 0 && near && playing) {
           f.cool = r.range(1.7, 2.3);
+          f.kick = 1;
           const a = (f.aim * Math.PI) / 180;
           enemyFire(f.x + Math.cos(a) * 30, f.y + 32 + Math.sin(a) * 30, f.aim, 225);
           ctx.audio.play('enemyshot', { volume: 0.4 });
@@ -1456,25 +1500,36 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
         if (!f.wave) f.dir = dist > 20 ? 1 : dist < -20 ? -1 : f.dir;
         f.x += f.dir * (f.wave ? 125 : 60) * dt;
         f.y = f.home + Math.sin(f.t * 2.4) * 24;
-        if (f.cool <= 0 && Math.abs(dist) < 200 && playing) { f.cool = r.range(1.6, 2.3); fire('drop', f.x, f.y - 26, -90, 60, { g: 480, life: 3 }); }
+        if (f.cool <= 0 && Math.abs(dist) < 200 && playing) { f.cool = r.range(1.6, 2.3); f.kick = 1; sparks.burst(EFFECT.spray, f.x, f.y - 26); fire('drop', f.x, f.y - 26, -90, 60, { g: 480, life: 3 }); }
       }
       if (f.kind === 'pod') { f.x += Math.sin(f.t * 1.1) * 40 * dt; f.y = f.home + Math.sin(f.t * 2) * 16; }
 
       const beat = Math.sin(f.t * 13);
-      f.look.play('move');
-      f.look.place(f.x, f.y, f.kind === 'turret' ? 1 : f.dir, f.kind === 'drone' ? -7 : 0, 1, 1, (role) =>
+      f.look.play(f.kind === 'walker' && !f.moving ? 'stand' : 'move');
+      f.kick *= Math.exp(-7 * dt);
+      f.jolt *= Math.exp(-10 * dt);
+      // Machines lean, breathe with their engine, draw back before they fire and jerk back when they do.
+      const wind = f.kind === 'walker' && near && playing && f.cool < 0.45 ? 1 - Math.max(0, f.cool) / 0.45 : 0;
+      const lean = f.kind === 'drone' ? -7 + Math.cos(f.t * 2.4) * 5 - f.kick * 8 : f.kind === 'walker' ? wind * 9 + f.kick * 10 - (f.moving ? 3 + Math.sin(f.t * 12.5) * 2 : 0)
+        : f.kind === 'roller' ? Math.sin(f.t * 7) * 1.6 : f.kind === 'pod' ? Math.sin(f.t * 2) * 9 : 0;
+      const face = f.kind === 'turret' ? 1 : f.dir, puffing = f.kind === 'turret' ? 1 - f.kick * 0.1 : f.kind === 'pod' ? 1 : 1 + Math.sin(f.t * (f.kind === 'roller' ? 9 : 5)) * 0.018;
+      if ((f.puff = (f.puff ?? r.range(0.2, 0.9)) - dt) <= 0 && (f.kind === 'roller' || f.kind === 'walker')) {
+        f.puff = r.range(0.5, 0.8);
+        sparks.burst(EFFECT.exhaust, f.x - f.dir * 16, f.y + (f.kind === 'roller' ? 58 : 84), { scale: 0.5 });
+      }
+      f.look.place(f.x + f.jolt * 6, f.y, face, lean + f.jolt * face * -4, 2 - puffing, puffing, (role) =>
         role === 'blade' ? [0, 0, f.t * 700] : role === 'rotor' ? [0, 0, beat * 5] : role === 'wing' ? [0, 0, beat * 22]
           : role === 'legA' ? [Math.sin(f.t * 8) * 7, Math.max(0, Math.cos(f.t * 8)) * 5, 0] : role === 'legB' ? [-Math.sin(f.t * 8) * 7, Math.max(0, -Math.cos(f.t * 8)) * 5, 0]
             : role === 'shearA' ? [0, 0, f.cool < 0.45 ? 16 : beat * 9] : role === 'shearB' ? [0, 0, f.cool < 0.45 ? -16 : -beat * 9] : null);
       if (f.kind === 'turret') {
         const barrel = (f.barrel ??= put(ctx, 0, 0, 5.9, rect(34, 13, PAL.brass, 3)));
         const a = (f.aim * Math.PI) / 180;
-        barrel.x = f.x + Math.cos(a) * 22;
-        barrel.y = f.y + 32 + Math.sin(a) * 22;
+        barrel.x = f.x + Math.cos(a) * (22 - f.kick * 9);
+        barrel.y = f.y + 32 + Math.sin(a) * (22 - f.kick * 9);
         barrel.angle = f.aim;
         barrel.visible = true;
       }
-      f.look.alpha = f.flash > 0 ? 0.45 : 1;
+      f.look.alpha = f.flash > 0 ? 0.8 : 1;
       if (f.kind !== 'pod' && playing && touches(f.x, spec.air ? f.y : f.y + spec.h / 2, spec.w - 14, spec.h - 10)) hurt(f.x);
     }
   };
@@ -1509,6 +1564,8 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
         else { s.life = 0; sparks.burst(EFFECT.splat, s.x, s.y, s.mine ? {} : { color: PAL.shot }); }
       }
       if (Math.abs(s.x - ctx.camera.x) > W / 2 + 40 || Math.abs(s.y - ctx.camera.y) > H / 2 + 60) s.life = 0;
+      if (s.life > 0) for (const p of props) if (hitProp(p, s)) { s.life = 0; break; }
+      if (s.life > 0 && s.mine && (s.trail = (s.trail ?? 0) - dt) <= 0) { s.trail = s.kind === 'pea' ? 0.05 : 0.035; sparks.burst(EFFECT.wake, s.x, s.y, WAKES[s.kind]); }
       if (s.life > 0 && s.mine) {
         for (const f of foes) {
           const spec = FOES[f.kind], cy = spec.air ? f.y : f.y + spec.h / 2;
@@ -1531,6 +1588,66 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     }
   };
 
+  const breakPot = (p: Prop): void => {
+    p.hp = 0;
+    const i = scenery.findIndex((s) => s.a === p.a);
+    if (i >= 0) scenery.splice(i, 1);
+    p.a.kill();
+    p.top!.a.kill();
+    tops.splice(tops.indexOf(p.top!), 1);
+    ctx.audio.play('boom', { volume: 0.35 });
+    sparks.burst(EFFECT.crock, p.x, p.y + 30);
+    // A hurt gardener finds a heart in it, a healthy one some points.
+    if (hearts <= 3) dropPickup(0, p.x, p.y + 40);
+    else { score += 50; say(p.x, p.y + 70, '+50', PAL.gold); }
+    showHud();
+  };
+  /** A shot against the garden; true when the thing stopped it. */
+  const hitProp = (p: Prop, s: Shot): boolean => {
+    if (p.hp <= 0 || s.done.has(p)) return false;
+    const [hw, h] = p.kind === 'pot' ? [24, 64] : p.kind === 'pipe' ? [22, 194] : [26, 184];
+    if (Math.abs(s.x - p.x) > hw + s.r || s.y < p.y || s.y > p.y + h) return false;
+    s.done.add(p);
+    if (p.kind === 'plant') {
+      p.v += Math.sign(s.vx) * -60;
+      if (p.cool <= 0) { p.cool = 0.25; sparks.burst(EFFECT.rustle, s.x, s.y); }
+      return false;
+    }
+    if (p.kind === 'pipe') {
+      sparks.burst(EFFECT.strike, s.x, s.y);
+      ctx.audio.play('clank', { volume: 0.25 });
+      if (s.mine && p.cool <= 0) { p.cool = 3.5; p.leak = 1.2; p.done.clear(); ctx.audio.play('steam', { volume: 0.35 }); }
+      return false;
+    }
+    p.hp -= s.dmg;
+    p.v += Math.sign(s.vx) * -90;
+    sparks.burst(EFFECT.rustle, p.x, p.y + 44);
+    if (p.hp <= 0) breakPot(p);
+    return !s.pierce;
+  };
+  const tendProps = (dt: number): void => {
+    for (const p of props) {
+      if (p.hp <= 0 || Math.abs(p.x - ctx.camera.x) > W / 2 + 100) continue;
+      p.cool -= dt;
+      if (p.leak > 0) {
+        // Steam from a pipe that was hit: it scalds every machine that comes near, never the gardener.
+        p.leak -= dt;
+        if (r.chance(dt * 34)) sparks.burst(EFFECT.steam, p.x + r.range(-34, 34), p.y + r.range(24, 110), { scale: 1.2 });
+        for (const f of foes) if (!f.dead && !p.done.has(f) && Math.abs(f.x - p.x) < 90 && f.y < p.y + 170) { p.done.add(f); damage(f, 3, f.x, f.y + 30); }
+      }
+      if (p.kind === 'pipe') continue;
+      const dx = Math.abs(body.x - p.x), near = dx < 44 && pose.foot < p.y + 120 && pose.foot > p.y - 20;
+      const push = near && p.kind === 'plant' ? -clamp(body.vx / RUN, -1, 1) * (1 - dx / 44) * 16 : 0;
+      if (push && Math.abs(body.vx) > 120 && p.cool <= 0) { p.cool = 0.5; sparks.burst(EFFECT.rustle, p.x, p.y + 50); }
+      p.v += ((push - p.angle) * 60 - p.v * 7) * dt;
+      p.angle += p.v * dt;
+      const deg = p.angle + (p.kind === 'plant' ? Math.sin(t * 1.1 + p.x) * 1.4 : 0), a = (deg * Math.PI) / 180, half = p.a.height / 2;
+      p.a.angle = deg;
+      p.a.x = p.x - Math.sin(a) * half;
+      p.a.y = p.y + Math.cos(a) * half;
+    }
+  };
+
   const touchThings = (dt: number): void => {
     for (const p of pickups) {
       if (p.taken) continue;
@@ -1546,6 +1663,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       p.look.kill();
       if (p.kind === 0) {
         ctx.audio.play('heart');
+        sparks.burst(EFFECT.bloom, p.x, p.y, { scale: 0.7, amount: 0.6 });
         if (hearts < HEARTS) { hearts++; say(p.x, p.y + 30, '+1', PAL.heart, 28); } else { score += 200; say(p.x, p.y + 30, '+200', PAL.gold); }
       } else {
         level = weapon === p.kind ? 2 : Math.max(1, weapon ? level : 1);
@@ -1563,7 +1681,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       if (on && !j.on && near) ctx.audio.play('steam', { volume: 0.3 });
       j.on = on;
       j.column.visible = on && near;
-      if (on && near) { j.column.scaleX = 0.8 + 0.2 * Math.sin(j.t * 40); if (r.chance(dt * 26)) sparks.burst(EFFECT.steam, j.x, j.y + r.range(20, 130)); }
+      if (on && near) { j.column.scaleX = 0.94 + 0.06 * Math.sin(j.t * 9); if (r.chance(dt * 26)) sparks.burst(EFFECT.steam, j.x, j.y + r.range(20, 130)); }
       if (!on && beat > 1.05 && near && r.chance(dt * 16)) sparks.burst(EFFECT.steam, j.x, j.y + 14, { scale: 0.45 });
       if (on && mode === 'play' && touches(j.x, j.y + 70, 24, 128)) hurt(j.x);
     }
@@ -1643,11 +1761,12 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       const grounded = mover.grounded && body.vy <= 0;
       if (grounded && !wasGrounded) { hero.sx = 1.15; hero.sy = 0.85; ctx.audio.play('land', { volume: 0.35 }); sparks.burst('dust', body.x, body.y - BODY_H / 2 + 3, { scale: 0.7, amount: 0.7 }); }
       wasGrounded = grounded;
+      if (grounded && Math.abs(body.vx) > 180 && (tread -= dt) <= 0) { tread = 0.17; sparks.burst(EFFECT.tread, body.x - pose.face * 12, body.y - BODY_H / 2 + 3); }
       Object.assign(pose, { x: body.x, foot: body.y - BODY_H / 2, vx: body.vx, vy: body.vy, grounded, hurt: stun > 0 });
       if (mode === 'dead') { pose.lying = true; pose.hurt = false; body.vx = 0; }
       if (mode === 'won' && boss.end > 2.2) { pose.win = true; pose.aim = 90; }
       hero.step(pose, dt);
-      hero.alpha = mode === 'fallen' ? 0 : invuln > 0 && mode === 'play' && Math.floor(t * 14) % 2 ? 0.35 : 1;
+      hero.alpha = mode === 'fallen' ? 0 : invuln > 0 && mode === 'play' ? 1 - 0.45 * Math.min(1, invuln * 3) : 1;
 
       shoot(dt);
       runWaves(dt);
@@ -1655,6 +1774,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       bossStep(dt);
       moveShots(dt);
       touchThings(dt);
+      tendProps(dt);
       moveCamera(dt);
       showSigns(dt);
       for (const b of boards) { b.a.x = b.on.x; b.a.y = b.on.y - 6; b.a.visible = b.on.visible; }

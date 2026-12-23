@@ -39,6 +39,8 @@
     ],
     "tips": [
       "In mid-air you can also shoot straight down.",
+      "Flower pots break when you shoot them. If you are down to three hearts or less there is a heart inside.",
+      "Shoot a pipe and it lets off steam that scalds the machines near it.",
       "Steam comes in turns. Pass while it is off.",
       "Clear a stage without starting again from a checkpoint and with at most two hits for an S."
     ]
@@ -83,6 +85,8 @@
     ],
     "tips": [
       "ジャンプ中は真下にも撃てます。",
+      "植木鉢は撃つと割れます。ハートが3つ以下のときは、中からハートが出ます。",
+      "パイプを撃つと蒸気がもれて、近くの機械にダメージを与えます。",
       "蒸気は出たり止まったりします。止まったすきに通りましょう。",
       "チェックポイントから再開せず、被弾2回以内でクリアするとSです。"
     ]
@@ -127,6 +131,8 @@
     ],
     "tips": [
       "跳在空中可以向正下方射击。",
+      "花盆可以打碎。剩三颗心或更少时，里面会有一颗心。",
+      "打中管道会漏出蒸汽，烫伤附近的机器。",
       "蒸汽一阵一阵地喷，趁停下时通过。",
       "不从检查点重来、最多被打中两次就过关，可以拿到 S。"
     ]
