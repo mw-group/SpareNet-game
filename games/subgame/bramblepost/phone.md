@@ -35,3 +35,19 @@ The engine alone takes about 6 ms of the script at this speed. Draws and triangl
 
 ## Numbers
 
+Measured 12-23 22:40 in Chrome without a graphics card, 844x390, processor slowed four times. Draws and triangles are exact; the milliseconds include that slow drawing and are only good for comparing one place with another.
+
+| Land 4 | draws | triangles | script, middle |
+|---|---|---|---|
+| border | 83 | 69 000 | 13 ms |
+| hill fort row | 100 | 88 000 | 16 ms |
+| hamlet, all three houses in view | 125 | 102 000 | 17 to 20 ms |
+| spring | 92 | 80 000 | 18 ms |
+| station, outside | 88 | 64 000 | 15 ms |
+| station, in the hall | 123 | 78 000 | 15 ms |
+| on a cabin | 67 | 45 000 | 14 ms |
+| ridge | 73 | 63 000 | 15 ms |
+| slope / foot of the slope | 50 / 50 | 52 000 / 33 000 | 12 to 14 ms |
+| gate | 43 | 45 000 | 12 ms |
+
+For comparison, land 1 in the same run: 57 to 75 draws, 45 000 to 81 000 triangles, 14 to 17 ms. So a place in the snow costs about what a place in the first valley costs; most of the time is the engine and the drawing, not the rules. Hamlet and hall are the two places near the limit: nothing more goes there. Not measured on a real phone.
