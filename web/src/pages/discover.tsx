@@ -38,9 +38,8 @@ function TopList({ games }: { games: Game[] }) {
       {games.map((g, i) => (
         <li key={g.id}>
           <Link to={'/g/' + g.id} className="group flex items-center gap-3 rounded-2xl p-2 transition hover:bg-soft">
-            {/* The slot is as wide as a medal for every place, so the covers stay in one line. */}
-            <span className="w-20 shrink-0 sm:w-[168px]"><Place n={i + 1} fill className="text-3xl font-bold italic leading-none" /></span>
-            <Cover id={g.id} colors={g.cover} title="" className="h-16 w-24 shrink-0 rounded-xl" />
+            <Place n={i + 1} size={56} className="shrink-0 text-3xl font-bold italic leading-none" />
+            <Cover id={g.id} colors={g.cover} title="" className="h-20 w-32 shrink-0 rounded-xl lg:h-36 lg:w-56 xl:h-48 xl:w-72 xl:rounded-2xl" />
             <span className="min-w-0 flex-1">
               <span className="block truncate font-semibold group-hover:text-pri">{g.title}</span>
               <span className="block truncate text-[13px] text-dim">{categoryName(g.category, t)} · {g.creator}</span>
