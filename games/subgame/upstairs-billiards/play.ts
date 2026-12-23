@@ -231,6 +231,7 @@ export class Play {
     if (this.device !== this.ctx.input.device && this.step === 'aim' && this.mine(this.m.f.turn)) this.help();
     if (this.step === 'aim' || this.step === 'think' || this.step === 'watch' || this.step === 'choice' || (this.step === 'wait' && this.wait > 9)) this.take();
     const step = this.step;
+    if (this.ctx.input.pressed('pause') && !this.asking && step !== 'end') { if (this.panel) this.s.back(); else this.pause(); return; }
     // Enter, or X of a gamepad: the menu. While the white ball is being placed it puts the ball down.
     if (free && !this.putting && step !== 'end' && this.ctx.input.pressed('ok')) { this.pause(); return; }
     if (step === 'aim' && free) this.prepare(dt);

@@ -30,6 +30,10 @@ export class Screen {
   private at: Spot | null = null;
   private frame: Actor[] = [];
   private held = 0;
+  /** A press began while the frame stood where it stands: only then letting go counts. */
+  private armed = false;
+  /** Only the mouse was used lately, so the frame stays away. */
+  private mouse = false;
   /** False at the table: the sticks aim there, and the frame goes only over panels. */
   browse = true;
 
@@ -64,17 +68,25 @@ export class Screen {
     const { input } = this.ctx;
     this.spots = this.spots.filter((s) => s.actor.alive);
     const top = this.spots.reduce((n, s) => Math.max(n, s.actor.visible ? s.layer : -1), -1), open = top >= L.panel || this.browse ? this.spots.filter((s) => s.layer === top && s.actor.visible) : [];
-    if (!open.length) { if (this.at) this.focus(null); return; }
-    if (this.at && !open.includes(this.at)) this.focus(open[0]);
+    if (!open.length) { if (this.at) this.focus(null); this.armed = false; return; }
+    const was = this.at;
+    if (input.pointer.pressed) this.mouse = true;
+    // With keys or a gamepad the frame stands on the first button from the start.
+    if (this.at ? !open.includes(this.at) : input.device !== 'touch' && !this.mouse) this.focus(open[0]);
+    if (this.at !== was) this.armed = false; else if (this.at && (input.pressed('shoot') || input.pressed('ok'))) this.armed = true;
     const { x, y } = input.stick('turn');
     if (Math.hypot(x, y) > 0.55) {
+      this.mouse = false;
       this.held -= dt;
       if (this.held <= 0) { this.held = this.held < -0.5 ? 0.38 : 0.17; if (this.at) this.move(open, x, y); else this.focus(open[0]); }
     } else this.held = -1;
-    if (input.released('shoot') || input.released('ok')) { if (this.at) { this.ctx.audio.play('tap'); this.at.fn(); } else this.focus(open[0]); return; }
-    if (input.pressed('stop') || input.pressed('fine')) open.find((s) => s.tag === 'back' || s.tag === 'go')?.fn();
+    if (input.released('shoot') || input.released('ok')) { this.mouse = false; if (!this.at) this.focus(open[0]); else if (this.armed) { this.armed = false; this.ctx.audio.play('tap'); this.at.fn(); } return; }
+    // At the table play.ts looks after the pause key.
+    if (input.pressed('stop') || input.pressed('fine') || (this.browse && input.pressed('pause'))) open.find((s) => s.tag === 'back' || s.tag === 'go')?.fn();
     if (input.pointer.pressed && this.at) this.focus(null);
   }
+  /** Presses the way back of the topmost panel. */
+  back(): void { this.spots.filter((s) => s.actor.alive && s.layer >= L.panel).find((s) => s.tag === 'back' || s.tag === 'go')?.fn(); }
   private move(open: Spot[], x: number, y: number): void {
     const from = this.at!; let best: Spot | null = null, d = 1e9;
     for (const s of open) {

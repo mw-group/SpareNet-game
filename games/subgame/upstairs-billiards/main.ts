@@ -77,6 +77,7 @@ export default defineGame({
     stop: { kind: 'button', label: 'Cancel', keys: ['KeyQ'] },
     higher: { kind: 'button', label: 'Higher', keys: ['WheelDown'] },
     lower: { kind: 'button', label: 'Lower', keys: ['WheelUp'] },
+    pause: { kind: 'button', label: 'Pause', keys: ['Escape', 'KeyP'] },
   },
   start: 'title',
   scenes: {
