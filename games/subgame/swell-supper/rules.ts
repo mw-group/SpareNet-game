@@ -88,7 +88,7 @@ export class Galley {
     };
     return w;
   }
-  /** The first dish of the first kitchen: clock, guests and sea wait until it is served. */
+  /** The first dish of the first kitchens: clock and guests wait until it is served. */
   lesson(w: World): boolean { return !!this.level.lesson && !w.served; }
   private roll(w: World): number { w.seed = (w.seed * 16807) % 2147483647; return w.seed / 2147483647; }
   private tell(w: World, what: string, at: number, x?: number | string): void { w.events.push({ n: ++w.n, what, at, x }); if (w.events.length > 14) w.events.shift(); }
@@ -159,7 +159,8 @@ export class Galley {
     const l = this.level;
     w.tick++;
     const calm = this.lesson(w);
-    if (!calm) { w.left = Math.max(0, w.left - DT); w.sea += DT; }
+    if (!calm) w.left = Math.max(0, w.left - DT);
+    if (!calm || l.lesson === 'sea') w.sea += DT;
     if (w.left <= 0) return;
     // Guests.
     const crowd = [1, 1, 1, 0.74, 0.58][this.many] ?? 1;

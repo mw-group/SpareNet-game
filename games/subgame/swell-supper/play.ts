@@ -9,7 +9,7 @@ import { Cook, Kitchen } from './kitchen';
 import { LEVELS } from './levels';
 import { Link, pack, type Body } from './link';
 import { Panel, dress } from './panel';
-import { DT, Galley, lean, type Event, type Pose, type World, type Lean } from './rules';
+import { CRATES, DT, Galley, lean, type Event, type Pose, type World, type Lean } from './rules';
 import { CREW, H, PAL, W } from './skin';
 import { hear, MUSIC } from './sounds';
 import { TEXT, langOf, type Words } from './text';
@@ -34,6 +34,8 @@ class Mate {
   constructor(readonly seat: number, public kind: 'me' | 'cpu' | 'far', g: Galley) { const s = g.at(g.starts[seat]); this.x = s.x; this.z = s.z; }
 }
 
+/** After so many seconds without a player the helper waits. */
+const REST = 12;
 const copy = (w: World): World => JSON.parse(JSON.stringify(w)) as World;
 
 export class Play {
@@ -56,7 +58,12 @@ export class Play {
   private wait = 0;
   private count: Actor | null = null;
   private shownCount = -1;
-  private note: { p: Panel; left: number } | null = null;
+  private note: { p: Panel; left: number; then: [string, number] | null } | null = null;
+  /** Seconds since a player here did anything. */
+  private quiet = 0;
+  /** The kinds of counter that have been named. */
+  private met = '';
+  private nameWait = 0;
   over = false;
   private ended = 0;
 
@@ -80,9 +87,10 @@ export class Play {
     const n = humans.length;
     humans.forEach((m, i) => {
       const left = n === 1 || i % 2 === 0, right = n === 1 || i % 2 === 1, up = n < 3 || i < 2, low = n < 3 || i > 1;
-      this.thumbs[m.seat] = new Thumb(ctx, { x0: left ? -W : 0, x1: right ? W : 0, y0: low ? -H : 0, y1: up ? H / 2 - 70 : 0 }, n === 1, CREW[setup.looks[m.seat]]);
+      this.thumbs[m.seat] = new Thumb(ctx, { x0: left ? -W : 0, x1: right ? W : 0, y0: low ? -H : 0, y1: up ? H / 2 - 70 : 0 }, n === 1, CREW[setup.looks[m.seat]], this.words.grab);
     });
     this.wait = 3;
+    if (setup.level > 2) this.met = ctx.save.get<string>('met', '');
     if (room) this.online(room);
     if (!level.lesson) this.say(this.words.tips[setup.level], 7);
     this.kitchen.update(this.w, lean(level, 0), [], 0.016);
@@ -90,7 +98,7 @@ export class Play {
     ctx.platform.event('level_start', { level: setup.level + 1, mode: setup.mode });
   }
   private get judge(): boolean { return !this.link || this.link.lead; }
-  private hire(m: Mate): void { m.kind = 'cpu'; m.helper = new Helper(this.g, this.rooms, m.seat, this.setup.mode === 'solo' ? 0.8 : 0.9, { x: m.x, z: m.z }); }
+  private hire(m: Mate): void { m.kind = 'cpu'; m.helper = new Helper(this.g, this.rooms, m.seat, this.setup.mode === 'solo' ? 0.8 : 0.9, { x: m.x, z: m.z }); m.helper.humble = this.setup.mode === 'solo' && this.g.level.lesson === 'calm'; }
   private tag(m: Mate): void {
     const w = this.words, many = this.setup.mode === 'local';
     this.hud.name(m.seat, this.setup.looks[m.seat], m.kind === 'cpu' ? w.helper : many ? w.cook.replace('n', String(m.seat + 1)) : m.kind === 'me' ? w.you : w.cook.replace('n', String(m.seat + 1)));
@@ -113,7 +121,7 @@ export class Play {
     const { ctx, g } = this;
     this.time += dt;
     this.menu?.update(dt);
-    if (this.note && (this.note.left -= dt) <= 0) { this.note.p.close(); this.note = null; }
+    if (this.note && (this.note.left -= dt) <= 0) { const { then } = this.note; this.note.p.close(); this.note = null; if (then) this.say(...then); }
     if (this.menu) { if (ctx.input.pointer.pressed) this.menu.press(ctx.input.pointer.x, ctx.input.pointer.y); else this.menu.keys(); if (!this.link) { this.draw(0.0001); return; } } else {
       if (ctx.input.pressed('pause')) { this.pause(); return; }
       if (ctx.input.pointer.pressed && this.hud.top.press(ctx.input.pointer.x, ctx.input.pointer.y)) return;
@@ -134,7 +142,7 @@ export class Play {
         this.mates.forEach((m) => { if (m.kind === 'cpu') this.hire(m); });
       }
     }
-    if (going) this.teach(dt);
+    if (going) { this.teach(dt); this.names(dt); }
     this.news();
     this.draw(dt);
     if (this.w.left <= 0 && !this.over && this.wait <= 0 && (this.ended += dt) > 0.6) this.finish(false);
@@ -159,16 +167,23 @@ export class Play {
   }
   /** The players at this page. */
   private hands(dt: number): void {
-    const { g, w } = this;
+    const { g, w } = this, was = this.quiet;
+    this.quiet += dt;
     for (const m of this.mates) {
       if (m.kind !== 'me') continue;
       const v = this.menu ? { x: 0, y: 0, act: false } : this.wish(m, dt), n = Math.hypot(v.x, v.y);
       m.moving = n > 0.15;
+      if (m.moving || v.act || this.works(m, g.aim(m.x, m.z, m.dx, m.dz))) this.quiet = 0;
       if (m.moving) { m.dx = v.x / n; m.dz = -v.y / n; g.walk(w, m, v.x, v.y, dt); }
       // Two bodies do not stand in one place; one's own gives way.
       for (const o of this.mates) { const ex = m.x - o.x, ez = m.z - o.z, d = Math.hypot(ex, ez); if (o !== m && d < 0.55 && d > 0.01) g.walk(w, m, ex / d, -ez / d, dt, 1.5 * (1 - d / 0.55) + 0.3); }
       if (v.act) this.press(m, g.aim(m.x, m.z, m.dx, m.dz));
     }
+    if (this.setup.mode !== 'solo' || g.lesson(w)) return;
+    // The helper helps; alone the helper does not cook.
+    if (was < REST && this.quiet >= REST) this.say(this.words.rest, 5);
+    for (const m of this.mates) if (m.helper) m.helper.rest = this.quiet >= REST;
+    if (this.ctx.input.device === 'keys' && this.ctx.input.pointer.pressed) this.say(this.words.keys.solo, 5);
   }
   private press(m: Mate, cell: number): void {
     const { g, w, link } = this, before = w.n;
@@ -185,8 +200,8 @@ export class Play {
     const { g, w } = this, poses = this.poses();
     this.link?.settle(g, w);
     g.step(w, poses);
-    // The first dish is the player's own.
-    if (g.lesson(w) && this.mates.some((m) => m.coach)) return;
+    // The very first dish is the player's own.
+    if (g.level.lesson === 'calm' && g.lesson(w) && this.mates.some((m) => m.coach)) return;
     this.mates.forEach((m) => {
       const h = m.helper; if (!h) return;
       h.update(DT, w, this.mates.flatMap((o) => (o !== m && poses[o.seat] ? [{ pose: poses[o.seat]!, goal: o.helper?.goal ?? null, person: o.helper ? 0 : o.seat + 1 }] : [])), (c) => g.act(w, m.seat, c));
@@ -207,21 +222,41 @@ export class Play {
   private teach(dt: number): void {
     const { g, w } = this, coached = this.mates.filter((m) => m.coach);
     if (!coached.length) return;
-    if (!g.lesson(w)) { for (const m of coached) { m.coach = null; this.kitchen.point(this.setup.looks[m.seat], -1); } this.say(this.words.sea, 8); return; }
+    if (!g.lesson(w)) { for (const m of coached) { m.coach = null; this.kitchen.point(this.setup.looks[m.seat], -1); } this.hud.light(''); if (g.level.lesson === 'sea') this.say(this.words.tips[this.setup.level], 8); else if (this.setup.mode === 'solo') this.say(this.words.yours, 6, [this.words.sea, 7]); else this.say(this.words.sea, 8); return; }
     if ((this.lessonWait -= dt) > 0) return;
     this.lessonWait = 0.2;
     const poses = this.poses();
     let line = '';
     for (const m of coached) {
-      const others: Other[] = this.mates.flatMap((o) => (o !== m && poses[o.seat] ? [{ pose: poses[o.seat]!, goal: o.coach?.goal ?? null }] : []));
-      const a = m.coach!.advice(w, m, others), it = w.hands[m.seat], sign = a ? g.sign(a.cell) : '', step = this.words.steps;
-      m.tip = !a ? '' : a.work ? step.cut : a.aside ? step.aside : it ? (sign === 'H' ? step.serve : sign === 'B' ? step.board : w.spots[a.cell] ? step.onto : step.put) : sign === 'R' ? step.plate : 'ftl'.includes(sign) ? step.take : step.pick;
+      const others: Other[] = this.mates.flatMap((o) => (o !== m && poses[o.seat] ? [{ pose: poses[o.seat]!, goal: o.coach?.goal ?? o.helper?.goal ?? null }] : []));
+      const a = m.coach!.advice(w, m, others), it = w.hands[m.seat], sign = a ? g.sign(a.cell) : '', step = this.words.steps, what = !a || it ? '' : sign === 'R' ? 'plate' : CRATES[sign] ?? w.spots[a.cell]?.i.c.split('.')[0] ?? '';
+      const tip = !a ? (w.orders.length && g.level.lesson === 'sea' ? step.wait : '') : a.work ? step.cut : a.aside ? step.aside : it ? (sign === 'H' ? step.serve : sign === 'B' ? step.board : w.spots[a.cell] ? step.onto : sign === '=' && g.level.lesson === 'sea' ? step.send : step.put) : w.ids < 2 ? step.first : sign === 'R' ? step.plate : CRATES[sign] ? step.take : step.pick;
+      m.tip = this.how(tip).replace('{it}', this.words.things[what] ?? '');
+      if (m === coached[0]) this.hud.light(w.hands[m.seat]?.c.split('.')[0] ?? what);
       this.kitchen.point(this.setup.looks[m.seat], a ? a.cell : -1);
       line ||= m.tip;
     }
     if (line && line !== this.told) { this.told = line; this.say(line, 99); }
   }
   private told = '';
+  /** Puts in which key or finger does it. */
+  private how(text: string): string {
+    const { walk, act } = this.words.how, by = this.setup.mode === 'local' ? 'many' : this.ctx.input.device, t = text.replace('{walk}', walk[by]).replace('{act}', act[by]);
+    return t.charAt(0).toUpperCase() + t.slice(1);
+  }
+  /** The first time somebody stands before a kind of counter, a word says what it is. */
+  private names(dt: number): void {
+    if ((this.nameWait -= dt) > 0) return;
+    for (const m of this.mates) {
+      if (m.kind !== 'me') continue;
+      const c = this.g.aim(m.x, m.z, m.dx, m.dz), sign = c < 0 ? '' : this.g.sign(c), word = this.words.places[sign];
+      if (!word || this.met.includes(sign)) continue;
+      this.met += sign; this.nameWait = 1.4;
+      this.ctx.save.set('met', [...new Set(this.ctx.save.get<string>('met', '') + this.met)].join(''));
+      const p = this.kitchen.screen(c); this.pop(Math.max(-W / 2 + 110, Math.min(W / 2 - 110, p.x)), p.y - 8, word, PAL.paper, 22, 2);
+      return;
+    }
+  }
 
   // ───────── What one sees and hears ─────────
   private news(): void {
@@ -245,18 +280,18 @@ export class Play {
     else if (e.what === 'burnt') { this.fire.burst('smoke', p.x, p.y, { scale: 0.8 }); this.pop(p.x, p.y, w.burnt, '#ffb08a', 24); }
     else if (e.what === 'fall') { this.fire.burst('splash', p.x, p.y - 30, { scale: 0.8 }); this.pop(p.x, p.y, w.fell, '#ffb08a', 24); }
     else if (e.what === 'catch') this.pop(p.x, p.y + 20, w.caught, '#8ff0a0', 26);
-    else if (e.what === 'missed') { this.pop(-W / 2 + 90, H / 2 - 150, w.gone, '#ffb08a', 22); }
+    else if (e.what === 'missed') { this.pop(Math.max(-W / 2 + 120, this.hud.lost(this.w)), H / 2 - 150, w.gone + '  -10', '#ffb08a', 22, 1.4); }
   }
-  private pop(x: number, y: number, text: string, color: string, size: number): void {
+  private pop(x: number, y: number, text: string, color: string, size: number, stay = 0): void {
     const a = this.ctx.world.spawn({ x, y: y + 14, text: { text, size, color, font: 'text', bold: true, outline: { color: PAL.ink, width: 5 } }, layer: 44 });
-    void a.tween({ y: y + 58 }, 0.9, 'out').then(() => { if (a.alive) return a.tween({ alpha: 0 }, 0.25); }).then(() => { if (a.alive) a.kill(); });
+    void a.tween({ y: y + 58 }, 0.9, 'out').then(() => { if (a.alive && stay) return a.tween({ alpha: 1 }, stay); }).then(() => { if (a.alive) return a.tween({ alpha: 0 }, 0.25); }).then(() => { if (a.alive) a.kill(); });
   }
-  /** One line at the lower edge. */
-  private say(text: string, seconds: number): void {
+  /** One line at the lower edge, and one that may follow it. */
+  private say(text: string, seconds: number, then: [string, number] | null = null): void {
     this.note?.p.close();
     const p = new Panel(this.ctx, 40, 0), a = p.text(0, -H / 2 + 26, text, 21, PAL.paper), k = Math.min(1, 880 / a.width);
     a.scaleX = a.scaleY = k; p.board(0, -H / 2 + 26, a.width * k + 60, 42, 'strip');
-    this.note = { p, left: seconds };
+    this.note = { p, left: seconds, then };
   }
   private draw(dt: number): void {
     const { g, w, kitchen, hud } = this, now = lean(g.level, w.sea);
@@ -313,7 +348,7 @@ export class Play {
   private finish(broken: boolean): void {
     this.over = true;
     this.menu?.close(); this.note?.p.close(); this.note = null;
-    const { ctx, words: w, g, setup } = this, { score, served, missed, lost } = this.w, stars = g.stars(score), saved = loadSaved(ctx), n = setup.level, record = !broken && score > (saved.best[n] ?? 0);
+    const { ctx, words: w, g, setup } = this, { score, served, missed, lost } = this.w, stars = g.stars(score), saved = loadSaved(ctx), n = setup.level, record = !broken && stars > 0 && score > (saved.best[n] ?? 0);
     if (!broken) {
       saved.stars[n] = Math.max(saved.stars[n] ?? 0, stars); saved.best[n] = Math.max(saved.best[n] ?? 0, score); saved.last = stars && n < LEVELS.length - 1 ? n + 1 : n;
       for (let i = 0; i < LEVELS.length; i++) { saved.stars[i] ??= 0; saved.best[i] ??= 0; }
@@ -327,7 +362,7 @@ export class Play {
     const m = (this.menu = new Panel(ctx, 60, 0.5));
     m.plate(0, 0, W * 2, H * 2, '#0c1c2a90', 0, -1);
     m.board(0, 0, 620, 470);
-    m.title(0, 186, broken ? w.lostLine : w.time, 38);
+    m.title(0, 186, broken ? w.lostLine : stars ? w.time : w.short, 38);
     for (let i = 0; i < 3; i++) {
       const on = i < stars, x = (i - 1) * 122, y = i === 1 ? 104 : 94, a = m.picture(x, y, on ? 'ic-star' : 'ic-star0', i === 1 ? 104 : 88);
       if (on) { const k = a.scaleX; a.scaleX = a.scaleY = 0.01; ctx.time.after(0.35 + i * 0.35, () => { if (!a.alive) return; hear(ctx, 'star', { rate: 1 + i * 0.12 }); void a.tween({ scaleX: k, scaleY: k }, 0.35, 'back'); this.fire.burst('pickup', x, y, { layer: 70 }); }); }

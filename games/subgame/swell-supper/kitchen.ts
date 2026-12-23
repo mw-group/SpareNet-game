@@ -196,7 +196,8 @@ export class Kitchen {
       const i = +k, c = this.g.sign(i), p = this.at(i), q = this.item(w.spots[i].i);
       this.move(q, p.x, TOP + (c === 'O' ? 0.17 : c === 'A' ? 0.1 : c === 'S' ? -0.02 : c === 'B' ? 0.06 : 0.02), p.z, dt, c === '=' ? 8 : 16);
     }
-    w.hands.forEach((h, i) => { const c = this.cooks[i]; if (!h || !c) return; const a = this.turns[i]; this.move(this.item(h), c.x + Math.sin(a) * 0.5, 0.66, c.z + Math.cos(a) * 0.5, dt, 26); });
+    // Seen from behind, a cook holds things higher, or the body would hide them.
+    w.hands.forEach((h, i) => { const c = this.cooks[i]; if (!h || !c) return; const a = this.turns[i], back = Math.max(0, Math.cos(a)); this.move(this.item(h), c.x + Math.sin(a) * 0.5, 0.66 + back * 0.75, c.z + Math.cos(a) * 0.5, dt, 26); });
     for (const [id, q] of this.items) if (q.seen !== this.frame) { q.root.remove(); this.items.delete(id); }
     w.barrels.forEach((b, i) => {
       const p = this.at(b), q = (this.barrels[i] ??= { thing: this.stage.add('barrel', { parent: this.ship }), x: p.x, z: p.z, turn: 0 }), k = 1 - Math.exp(-dt * 5), dx = (p.x - q.x) * k;

@@ -9,8 +9,9 @@ export interface Level {
   /** Seconds of the round, between two guests (for two cooks), and that a guest waits at least. */
   time: number; pace: number; patience: number;
   plates: number; wash?: boolean; burns?: boolean;
-  /** Clock, guests and sea wait until the first dish is served. */
-  lesson?: boolean;
+  /** The first dish is taught step by step, and clock and guests wait for it. 'calm': the sea waits too, and so does
+   * the helper; later the helper leaves the serving to the player. 'sea': it moves, because the dish needs it. */
+  lesson?: 'calm' | 'sea';
   /** Smooth counters have open ends: things fall off, unless somebody stands there with a free hand. */
   open?: boolean;
   /** When the ship leans: first time, how often, how long it stays, and along what. */
@@ -25,16 +26,16 @@ export const LEVELS: Level[] = [
   { map: [
     '#ftlX#RR#',
     'B.......d',
-    'B.1...2.d',
-    '=.3...4.H',
-    '#===m===#'], menu: [1, 0], time: 180, pace: 17, patience: 70, plates: 5, lesson: true, sway: { first: 7, every: 19, hold: 4, axis: 'x' }, sky: 'gold', goal: [130, 280, 440] },
+    'B.1.....d',
+    '=.3.2.4.H',
+    '#===m===#'], menu: [1, 0], time: 180, pace: 17, patience: 70, plates: 5, lesson: 'calm', sway: { first: 7, every: 19, hold: 4, axis: 'x' }, sky: 'gold', goal: [130, 280, 440] },
   // 2 One long counter: the way from the left room to the right one.
   { map: [
     '#ftlX##RRmH##',
     'B....##.....d',
     'B.1.3##.2.4.d',
     '#....##.....#',
-    '#===========#'], menu: [0, 1], time: 180, pace: 18, patience: 75, plates: 5, sway: { first: 8, every: 14, hold: 5, axis: 'x' }, sky: 'day', goal: [70, 150, 220] },
+    '#===========#'], menu: [0, 1], time: 180, pace: 18, patience: 75, plates: 5, lesson: 'sea', sway: { first: 8, every: 14, hold: 5, axis: 'x' }, sky: 'day', goal: [70, 150, 220] },
   // 3 Rice, and a counter in the middle whose ends are open.
   { map: [
     '#fr#OO#ltX###',

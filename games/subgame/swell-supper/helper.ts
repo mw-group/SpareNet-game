@@ -48,6 +48,10 @@ export class Helper {
   moving = false;
   private aim: Aim | null = null;
   private wait = 0.6;
+  /** Full plates are for the player to carry. */
+  humble = false;
+  /** Nobody else is doing anything: finish what is in hand and wait. */
+  rest = false;
   private stuck = 0;
   private think = 0;
   constructor(readonly g: Galley, readonly rooms: Rooms, readonly who: number, readonly skill = 1, at?: { x: number; z: number }) {
@@ -154,7 +158,7 @@ export class Helper {
   /** A full plate is left to a player who is near and has a hand free, as long as the guest has time. */
   private leave(w: World, i: number, others: Other[]): boolean {
     const it = w.spots[i].i, p = w.orders.find((o) => DISHES[o.dish].has.length === it.has!.length && DISHES[o.dish].has.every((c) => it.has!.includes(c))), c = this.g.at(i);
-    const near = !!p && p.left > 14 && others.some((o) => o.person && !w.hands[o.person - 1] && Math.hypot(o.pose.x - c.x, o.pose.z - c.z) < 5);
+    const near = !!p && p.left > 14 && others.some((o) => o.person && !w.hands[o.person - 1] && this.rooms.near[i].has(this.rooms.of[this.g.cell(o.pose.x, o.pose.z)]) && Math.hypot(o.pose.x - c.x, o.pose.z - c.z) < 5);
     if (!near) return false;
     if (this.ready.id !== it.id) this.ready = { id: it.id, at: w.tick };
     return w.tick - this.ready.at < 7 / DT;
@@ -187,6 +191,7 @@ export class Helper {
       const best = over.map((i) => [this.steps(w, i) + ([...rooms.near[i]].some((r) => far[r] < far[room]) ? 0 : 3) + (g.sign(i) === 'd' ? 4 : 0), i]).sort((a, b) => a[0] - b[0])[0];
       return best ? { cell: best[1], key: 'to' + best[1] } : null;
     }
+    if (this.rest) return null;
     // Empty hands: everything useful within reach, the most pressing first.
     const jobs: [number, Aim][] = [], add = (worth: number, cell: number, key: string, work = false): void => { if (!taken.has(key)) { const d = this.steps(w, cell); if (d < 99) jobs.push([worth - d * 1.1, { cell, key, work }]); } };
     for (const i of mine) {
@@ -205,7 +210,7 @@ export class Helper {
         continue;
       }
       if (!q.cells.length || q.cells.includes(i)) continue;
-      if (s.i.c === 'plate' && g.sign(q.cells[0]) === 'H' && this.leave(w, i, others)) continue;
+      if (s.i.c === 'plate' && g.sign(q.cells[0]) === 'H' && (this.humble || this.leave(w, i, others))) continue;
       const far = rooms.far(q.cells), edge = Math.min(...[...rooms.reach[i]].map((r) => far[r]));
       if (far[room] > edge && !station) continue;
       if (q.rest) { if (far[room] === 0 && !station) continue; } else if (far[room] === 0 && !q.cells.some((c) => this.takes(w, s.i, c))) { if (!station) continue; }

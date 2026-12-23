@@ -16,6 +16,8 @@ class Slip {
   readonly p: Panel;
   private bar: Actor;
   private red = false;
+  /** A light behind each food on the slip. */
+  private lights: [string, Actor][] = [];
   x: number;
   constructor(ctx: Ctx, readonly id: number, dish: number, x: number) {
     const p = (this.p = new Panel(ctx, 40, 0)), y = H / 2 - TALL / 2 - 4, has = DISHES[dish].has, gap = Math.min(33, 104 / has.length);
@@ -24,11 +26,13 @@ class Slip {
     p.picture(x, y + 21, 'dish' + dish, 70, 2);
     has.forEach((c, i) => {
       const cx = x + (i - (has.length - 1) / 2) * gap, way = steps(c);
+      const light = p.dot(cx, y - 22, 17, PAL.gold, 1); light.visible = false; this.lights.push([c.split('.')[0], light]);
       p.picture(cx, y - 22, 'f-' + c.split('.')[0], 31, 3);
       way.forEach((b, k) => p.picture(cx + (k - (way.length - 1) / 2) * 14, y - 43, b, way.length > 1 ? 18 : 21, 4));
     });
     this.bar = p.plate(x, y + TALL / 2 - 7, SLIP - 16, 7, PAL.good, 3, 3);
   }
+  light(food: string): void { for (const [f, a] of this.lights) a.visible = f === food; }
   show(x: number, o: Order, dt: number): void {
     const dx = (x - this.x) * Math.min(1, dt * 10); this.x += dx;
     for (const a of this.p.all) a.x += dx;
@@ -73,6 +77,10 @@ export class Hud {
     const on = n > 0; this.way.visible = on; for (const a of this.wayBack) a.visible = on;
     if (on) this.way.setText(`${['→', '←', '↑', '↓'][d]}  ${this.w.soon.replace('n', String(n))}${this.w.dirs[d]}${this.w.leans}`);
   }
+  /** Shows on the first slip which food is meant; '' for none. */
+  light(food: string): void { this.slips[0]?.light(food); }
+  /** Where the slip of a guest who has just gone still hangs. */
+  lost(w: World): number { return this.slips.find((s) => !w.orders.some((o) => o.id === s.id))?.x ?? -W / 2 + 90; }
   /** Bars over everything that takes its time. */
   work(w: World): void {
     let n = 0;
@@ -102,11 +110,21 @@ export interface Wish { x: number; y: number; act: boolean }
 /** Fingers of one player inside their part of the glass: drag to walk, tap to take and put. */
 export class Thumb {
   private id = -1; private ox = 0; private oy = 0; private far = 0; private t = 0;
-  private base: Actor; private knob: Actor;
-  constructor(ctx: Ctx, private zone: { x0: number; y0: number; x1: number; y1: number }, private split: boolean, color: string) {
-    this.base = ctx.world.spawn({ x: 0, y: 0, shape: { kind: 'circle', radius: 52, color: color + '55' }, layer: 38 });
+  private base: Actor; private knob: Actor; private button: Actor[] = [];
+  /** `word` stands on the button that a player who is alone on the glass sees at the right. */
+  constructor(ctx: Ctx, private zone: { x0: number; y0: number; x1: number; y1: number }, private split: boolean, color: string, word: string) {
+    this.base = ctx.world.spawn({ x: 0, y: 0, shape: { kind: 'circle', radius: 52, color: color + '88' }, layer: 38 });
     this.knob = ctx.world.spawn({ x: 0, y: 0, shape: { kind: 'circle', radius: 24, color: color + 'cc' }, layer: 39 });
     this.base.visible = this.knob.visible = false;
+    if (split) this.button = [ctx.world.spawn({ x: W / 2 - 96, y: -H / 2 + 108, shape: { kind: 'circle', radius: 50, color: color + 'b0' }, layer: 38 }), ctx.world.spawn({ x: W / 2 - 96, y: -H / 2 + 108, text: { text: word, size: 20, color: PAL.paper, font: 'text', outline: { color: PAL.ink, width: 4 } }, layer: 39 })];
+    this.idle(ctx);
+  }
+  /** Where the fingers belong, while none is down. */
+  private idle(ctx: Ctx): void {
+    const on = this.split && ctx.input.device === 'touch';
+    for (const a of this.button) a.visible = on;
+    this.base.visible = this.knob.visible = on;
+    this.base.x = this.knob.x = -W / 2 + 96; this.base.y = this.knob.y = -H / 2 + 108;
   }
   read(ctx: Ctx, dt: number): Wish {
     const out: Wish = { x: 0, y: 0, act: false }, z = this.zone; let mine = false;
@@ -125,7 +143,7 @@ export class Thumb {
       this.base.x = this.ox; this.base.y = this.oy; this.knob.x = f.x; this.knob.y = f.y;
     }
     if (!mine) this.id = -1;
-    this.base.visible = this.knob.visible = mine && this.far > 9;
+    if (mine && this.far > 9) this.base.visible = this.knob.visible = true; else this.idle(ctx);
     return out;
   }
 }
