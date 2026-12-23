@@ -392,6 +392,8 @@ class FigureImpl extends ThingImpl {
   private from: Pose;
   private fadeAll = 0;
   private fadeLeft = 0;
+  /** With PlayOptions.flow: the clip that was playing, which runs on while the fade lasts. */
+  private old: { clip: GlbClip; at: number; rate: number; loop: boolean } | null = null;
   /** A pose has to be written to the nodes once more. */
   private dirty = false;
   private joints: Record<string, ThingImpl> = {};
@@ -420,6 +422,9 @@ class FigureImpl extends ThingImpl {
     const fade = opts.fade ?? 0.15;
     // The fade starts from the pose on screen, wherever the last clip or the last fade had got to.
     if (fade > 0) this.from.set(this.pose);
+    // A figure in full motion would stop dead for the length of the fade: with `flow` its old clip runs on meanwhile.
+    // Not out of a fade that is still under way, where the pose on screen is no clip's own.
+    this.old = opts.flow && fade > 0 && this.now && this.running && this.fadeLeft <= 0 ? { clip: this.now, at: this.at, rate: this.rate, loop: this.loop } : null;
     this.fadeAll = this.fadeLeft = fade;
     this.now = next;
     this.at = 0;
@@ -442,14 +447,32 @@ class FigureImpl extends ThingImpl {
       } else if (this.at < 0) this.at = this.loop && clip.length > 0 ? clip.length + (this.at % clip.length) : 0;
       this.dirty = true;
     }
-    if (this.fadeLeft > 0) { this.fadeLeft = Math.max(0, this.fadeLeft - dt); this.dirty = true; }
+    if (this.fadeLeft > 0) {
+      this.fadeLeft = Math.max(0, this.fadeLeft - dt);
+      this.dirty = true;
+      const o = this.old;
+      if (o && dt > 0) {
+        o.at += dt * o.rate;
+        const len = o.clip.length;
+        if (o.loop && len > 0) o.at = ((o.at % len) + len) % len; else o.at = Math.max(0, Math.min(len, o.at));
+      }
+    } else this.old = null;
     // A figure that is hidden keeps its time running but costs nothing more.
     if (this.dirty && this.node.activeInHierarchy) {
       this.dirty = false;
       const pose = this.pose, moved = this.kit.file.moved;
       pose.set(this.kit.rest);
       sample(clip, this.at, this.kit.slots, pose);
-      if (this.fadeLeft > 0) mixPose(this.from, pose, 1 - this.fadeLeft / this.fadeAll, pose);
+      if (this.fadeLeft > 0) {
+        let t = 1 - this.fadeLeft / this.fadeAll;
+        if (this.old) {
+          this.from.set(this.kit.rest);
+          sample(this.old.clip, this.old.at, this.kit.slots, this.from);
+          // Eased at both ends, so that neither clip is left nor met with a jerk.
+          t = t * t * (3 - 2 * t);
+        }
+        mixPose(this.from, pose, t, pose);
+      }
       for (let i = 0; i < moved.length; i++) {
         const n = this.made[moved[i]], o = i * 10;
         n.setPosition(pose[o], pose[o + 1], pose[o + 2]);

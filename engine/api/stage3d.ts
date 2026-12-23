@@ -271,6 +271,12 @@ export interface PlayOptions {
   loop?: boolean;
   /** Seconds to pass from the pose the figure is in to the new clip. Default 0.15; 0 changes at once. */
   fade?: number;
+  /**
+   * With true the clip that was playing runs on while the fade lasts, and the fade is eased at both ends: for figures
+   * that change clips in full motion (dance steps, walk to run), which otherwise stand still for the moment of the fade.
+   * Default false: the fade starts from the pose the figure is frozen in.
+   */
+  flow?: boolean;
   /** Speed of the clip, see Thing.speed. Default 1. */
   speed?: number;
   /** Called once when a clip that does not repeat reaches its end. */

@@ -38,6 +38,8 @@ export default defineGame({
         idle.play('idle');
         const walker = stage.add('figure', { x: 0, z: 5, ry: 90 });
         walker.play('walk', { speed: 1.5 });
+        // Changes clips in full motion, the old one running on during the fade.
+        ctx.time.every(0.7, () => walker.play(walker.clip === 'walk' ? 'idle' : 'walk', { fade: 0.3, flow: true }));
         const striker = stage.add('figure', { x: 1.5, z: 5 });
         const strike = (): void => striker.play('attack', { loop: false, fade: 0.1, then: () => { say('attack ended', { clip: striker.clip, playing: striker.playing }); striker.play('idle', { fade: 0.3 }); ctx.time.after(1.2, strike); } });
         strike();
