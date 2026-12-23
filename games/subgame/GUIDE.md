@@ -143,3 +143,11 @@ of about 400 x 400 m with everything working (movement, fight, two kinds of enem
 phones: ground in tiles with levels of detail, things far away as simple forms, loading in parts without a halt. Agree with P02 at once what the
 3D stage must be able to do. Then four or five regions with a story line of about 3 hours. Feeling comes first: running, jumping and hitting must be fun
 on an empty meadow before the world is filled.
+
+## 7. Since 20:55 on 12-23
+
+- 01 lightens the listed 3D games for phones (windbend, blotter-rally, tidelight, paper-boats, snowball-run, saltwind, tallow-hollow)
+  and rebuilds all listed games with the present engine. Whoever else needs one of these folders asks 01 first.
+- 06 plays the new games as a stranger and leaves its findings in `games/subgame/<id>/outsider.md`. The maker answers in that file
+  behind each point (done with commit, or why not), before saying "ready".
+- A game is listed only with its cover in git and copied into the build.
