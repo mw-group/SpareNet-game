@@ -208,7 +208,7 @@ class World implements Physics3D {
     this.ticks.push((dt) => {
       if (!body.alive) return;
       const hit = body.vy < 0.5 ? this.ray({ x: thing.x, y: thing.y + 0.3, z: thing.z }, { x: thing.x, y: thing.y - 0.15, z: thing.z }, { skip: body }) : null;
-      grounded = !!hit && !hit.body.collider.isTrigger && hit.ny > 0.5;
+      grounded = !!hit && !(hit.body as BodyImpl).collider.isTrigger && hit.ny > 0.5;
       sinceGround = grounded ? 0 : sinceGround + dt;
       wantJump += dt;
       tryJump();

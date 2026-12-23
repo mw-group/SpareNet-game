@@ -7,13 +7,21 @@
 // empty scene, the middle engine and the game file into it, runs the Cocos CLI build and
 // copies the result to the out directory.
 //
+// Two rules keep a broken build away from players:
+// - Engine and game are type checked first; any fault stops the build. (The Cocos build itself does not check
+//   types, so a name that exists nowhere would only fail when the game starts.)
+// - The new build is put together beside the old one and takes its place only when it is complete.
+//   Until then, and when anything fails, the old build stays exactly as it was.
+// Each build carries a build.json that says which engine it was made from; tools/stale.mjs reads it.
+//
 // Needs the Cocos CLI built from source. Point COCOS_CLI at its folder
 // (default: .tools/cocos-cli next to this repo's root files).
 
 import { spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { engineState, typeCheck } from './engine-state.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -80,6 +88,20 @@ if (isMain) {
   };
   walk(gameDir, '');
 } else sources.set('main.ts', gameFile);
+// Type check before anything is built. MW_SKIP_CHECK=1 leaves it out; such a build is marked as unchecked.
+const checked = process.env.MW_SKIP_CHECK !== '1';
+if (checked) {
+  const faults = typeCheck({ cliDir, work, files: [...sources.values()] });
+  if (faults.length) {
+    console.error(`build: ${name} was NOT built, the type check found ${faults.length} fault${faults.length === 1 ? '' : 's'}:`);
+    for (const line of faults.slice(0, 30)) console.error('  ' + line);
+    if (faults.length > 30) console.error(`  ... and ${faults.length - 30} more`);
+    fail('fix these first. The old build, if there is one, was left as it is.');
+  }
+}
+// The engine as it is now, before the minute the build takes: this is what goes into the game.
+const engine = engineState();
+
 // Models made in Blender are stored as plain bytes: the middle engine reads .glb files itself (engine/cocos/glb.ts),
 // and the base engine's own importer would turn them into its own kind of asset and pull in more engine parts.
 function copyAssets(from, to) {
@@ -192,14 +214,16 @@ writeFileSync(config, JSON.stringify({ useSplashScreen: false }, null, 2) + '\n'
 const ms = cocos(['build', '--project', project, '--platform', 'web-mobile', '--build-config', config], 'build');
 const built = join(project, 'build', 'web-mobile');
 if (!existsSync(join(built, 'index.html'))) fail('build finished but produced no index.html');
-rmSync(out, { recursive: true, force: true });
-cpSync(built, out, { recursive: true });
+// Put together beside the old build; `out` itself is touched only at the very end.
+const next = out + '.next', old = out + '.old';
+rmSync(next, { recursive: true, force: true });
+cpSync(built, next, { recursive: true });
 // Pictures leave the build as large PNG files; in dist they become much smaller WebP files that look the same.
 // MW_KEEP_PNG=1 switches that off. If the picture library is missing, the build still stands, with its PNG files.
 if (process.env.MW_KEEP_PNG !== '1') {
   try {
     const { shrink } = await import('./shrink.mjs');
-    const t = await shrink(out, { cli: cliDir });
+    const t = await shrink(next, { cli: cliDir });
     const mb = (n) => (n / 1048576).toFixed(1) + ' MB';
     if (t.changed) console.log(`build: pictures ${mb(t.before)} → ${mb(t.after)}`);
   } catch (e) {
@@ -211,7 +235,7 @@ const cover = join(dirname(gameFile), 'cover.png');
 if (isMain && existsSync(cover)) {
   // Lists show covers small, so a copy of at most 800 pixels is enough and loads much faster than the original.
   // macOS has sips, Linux images usually have Python with Pillow; with neither, the original is used as it is.
-  const target = join(out, 'cover.png');
+  const target = join(next, 'cover.png');
   const tries = [
     ['sips', ['-Z', '800', cover, '--out', target]],
     ['python3', ['-c', 'import sys\nfrom PIL import Image\nim = Image.open(sys.argv[1])\nim.thumbnail((800, 800))\nim.save(sys.argv[2], optimize=True)', cover, target]],
@@ -219,5 +243,12 @@ if (isMain && existsSync(cover)) {
   if (!tries.some(([cmd, args]) => spawnSync(cmd, args, { stdio: 'ignore' }).status === 0 && existsSync(target))) cpSync(cover, target);
 }
 // The manual players read on the game's page. A listed game should have one.
-if (isMain && (await import('./manual.mjs')).copyManual(dirname(gameFile), out) === 'missing') console.warn(`build: WARNING, ${name} has no manual.json (see tools/manual.mjs)`);
+if (isMain && (await import('./manual.mjs')).copyManual(dirname(gameFile), next) === 'missing') console.warn(`build: WARNING, ${name} has no manual.json (see tools/manual.mjs)`);
+writeFileSync(join(next, 'build.json'), JSON.stringify({ game: name, built: new Date().toISOString(), engine, checked }, null, 2) + '\n');
+// The change itself: two renames, so there is no moment in which half a game is served.
+rmSync(old, { recursive: true, force: true });
+if (existsSync(out)) renameSync(out, old);
+renameSync(next, out);
+rmSync(old, { recursive: true, force: true });
+if (engine.dirty) console.warn(`build: WARNING, the engine has changes that are not committed; this build is listed by "node tools/stale.mjs" until it is built again from a committed engine`);
 console.log(`build: ${name} → ${out} (${(ms / 1000).toFixed(1)} s)`);
