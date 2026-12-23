@@ -7,9 +7,10 @@ import { createRequire } from 'node:module';
 import { join, resolve } from 'node:path';
 import { statSync } from 'node:fs';
 const here = import.meta.dirname, sharp = createRequire(join(resolve(process.env.COCOS_CLI ?? join(here, '../../../.tools/cocos-cli')), 'package.json'))('sharp');
-/** How strong the strokes are (spread of the light over the picture) and how much of the picture's own hue stays. */
-const LOOK = { 'g-grass': [19, 0.3], 'g-earth': [17, 0.6], 'g-rock': [24, 0.6], 'g-sand': [13, 0.6], 'g-snow': [10, 0.7] };
-for (const [name, [spread, hue]] of Object.entries(LOOK)) {
+/** How strong the strokes are (spread of the light over the picture), how much of the picture's own hue stays, and how broad
+ *  a patch may be before it is evened out: the meadow lives from its cushions, so there only what is wider than they are goes. */
+const LOOK = { 'g-grass': [9, 0.5, 60], 'g-earth': [17, 0.6], 'g-rock': [24, 0.6], 'g-sand': [13, 0.6], 'g-snow': [10, 0.7] };
+for (const [name, [spread, hue, broadest = 12]] of Object.entries(LOOK)) {
   const { data, info } = await sharp(join(here, 'ground', name + '.png')).removeAlpha().resize(1024, 1024).raw().toBuffer({ resolveWithObject: true });
   const n = info.width * info.height, S = info.width, light = new Float32Array(n), mean = [0, 0, 0];
   for (let i = 0; i < n; i++) for (let c = 0; c < 3; c++) mean[c] += data[i * 3 + c] / n;
@@ -19,8 +20,8 @@ for (const [name, [spread, hue]] of Object.entries(LOOK)) {
   for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) broad[Math.floor(y / cell) * B + Math.floor(x / cell)] += light[y * S + x] / (cell * cell);
   const smooth = new Float32Array(B * B);
   for (let y = 0; y < B; y++) for (let x = 0; x < B; x++) {
-    let sum = 0, k = 0;
-    for (let v = -5; v <= 5; v++) for (let u = -5; u <= 5; u++) { const w = Math.exp(-(u * u + v * v) / 12); sum += w * broad[((y + v + B) % B) * B + ((x + u + B) % B)]; k += w; }
+    let sum = 0, k = 0; const R = Math.ceil(Math.sqrt(broadest * 2));
+    for (let v = -R; v <= R; v++) for (let u = -R; u <= R; u++) { const w = Math.exp(-(u * u + v * v) / broadest); sum += w * broad[((y + v + B) % B) * B + ((x + u + B) % B)]; k += w; }
     smooth[y * B + x] = sum / k;
   }
   const at = (x, y) => {

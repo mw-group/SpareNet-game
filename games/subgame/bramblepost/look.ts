@@ -36,7 +36,8 @@ export const LANDS: Record<number, string[]> = {
 };
 /** Models that carry their light in their texture: nothing is shaded on top of it. */
 export const PAINTED = new Set(('house-a house-b house-c station hut stall tower hall hall-roof door-hall mill sails light oak pine birch old snag briar bush '
-  + 'wall-long wall-low wall-end pillar stub plinth menhir rock-a rock-b rock-c bridge pier fence sign gate').split(' ').flatMap((n) => [n, 'far-' + n]));
+  + 'wall-long wall-low wall-end pillar stub plinth menhir rock-a rock-b rock-c bridge pier fence sign gate '
+  + 'letterbox chest chest-open crate cart well bell bell-cup dummy kite horn tuft mead flower-a flower-b flower-c wheat cabbage fern reed hay bloom').split(' ').flatMap((n) => [n, 'far-' + n]));
 /** Not needed for the title: fetched while it is shown, or on the way into a land. */
 export const needs = (land: number): string[] => [...COMMON, ...(LANDS[land] ?? LANDS[1])];
 export const LATER = [...COMMON, ...Object.values(LANDS).flat()];

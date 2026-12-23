@@ -15,7 +15,7 @@ import { briarOf, type World } from "./world";
 const DEG = 180 / Math.PI;
 const CELL = 50, CELLS = (2 * EDGE) / CELL, TURF = 16;
 /** Nearer than this the full scenery is shown, beyond it only what is large. */
-const NEAR = 50, FAR_SHAPE: Record<string, string> = { "m2-slab-c": "m2-far-slab" };
+const NEAR = 42, FAR_SHAPE: Record<string, string> = { "m2-slab-c": "m2-far-slab" };
 const FAR_TOO = /^(rock-c|old|house|station|mill|tower|light|hall|wall-long|wall-end|hut|bridge|pier|menhir|briar|m2-slab-a|m2-pump|m2-mouth|m2-wall-(long|end)|m2-crane|m2-gatepost|m2-heap)/;
 /** What stands far away in the place of a model: a file of its own, or the model itself if it is large. */
 const farOf = (m: string, more?: RegExp): string => { const q = /^m\d-/.test(m) ? m.replace(/^(m\d-)/, "$1far-") : "far-" + m; return FAR_SHAPE[m] ?? (q !== m && MODELS[q] ? q : FAR_TOO.test(m) || more?.test(m) ? m : ""); };
@@ -93,7 +93,7 @@ export class Scene {
     this.world = world;
     const land = world.deeds.land, tag = land === 1 ? "" : land, L = light(world.clock, 0, region().cast), g = (this.stage = stage3d(ctx, { ...L, light: { dir: [0.62, -0.46, 0.6], sun: 0.56, ambient: 0.7 } }));
     for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) {
-      const x = -150 + i * 100, z = -150 + j * 100, put = (l: string): Thing => { const n = `land${tag}-${i}${j}${l}`; g.model("ground-" + n, [{ kind: "glb", name: n, bright: true }], { ground: { images: [land === 4 ? "g-snow" : "g-grass", "g-earth", "g-rock", "g-sand"], tile: [land === 4 ? 6.25 : 2.5, 5, 50 / 3, 5] } }); return g.add("ground-" + n, { x, z }); };
+      const x = -150 + i * 100, z = -150 + j * 100, put = (l: string): Thing => { const n = `land${tag}-${i}${j}${l}`; g.model("ground-" + n, [{ kind: "glb", name: n, bright: true }], { ground: { images: [land === 4 ? "g-snow" : "g-grass", "g-earth", "g-rock", "g-sand"], tile: [land === 4 ? 6.25 : 5, 5, 50 / 3, 5] } }); return g.add("ground-" + n, { x, z }); };
       this.ground.push({ by: [put("a"), put("m"), put("b")], x, z, now: 2 });
     }
     g.model("sea", [{ kind: "box", size: [1800, 0.04, 1800], color: region().sea ?? "#5fb0c0a8", bright: true }], { paint: "clear", image: "waves", tile: 16, cut: 75 });
@@ -119,7 +119,7 @@ export class Scene {
 
     // The courier.
     this.shade = g.add("shade", { rx: 90, scale: 1.25 });
-    this.hero = g.add("hero"); this.horn = g.add("horn", { parent: this.hero, x: 0.1, y: 1.22, z: 0.36, visible: false }); this.kite = g.add("kite", { parent: this.hero, y: 2.06, z: 0.22, visible: false });
+    this.hero = g.add("hero"); this.horn = g.add(this.wrap("horn"), { parent: this.hero, x: 0.1, y: 1.22, z: 0.36, visible: false }); this.kite = g.add(this.wrap("kite"), { parent: this.hero, y: 2.06, z: 0.22, visible: false });
     for (const kind of [...new Set(NESTS.flatMap((q) => q.foes.map((e) => e[0])))]) { const [model, n] = FIGURES[kind], big = !!SORTS[kind].heavy; this.packs[kind] = []; for (let i = 0; i < n; i++) this.packs[kind].push({ it: g.add(model, { visible: false }), squash: 0, foe: null, clip: "", shadow: g.add("shade", { rx: 90, visible: false, scale: big ? 2.6 : 1.3 }), danger: g.add("warn-leap", { visible: false }), bark: true }); }
 
     this.view = VIEWS[land]?.(this, world) ?? {};
@@ -129,16 +129,16 @@ export class Scene {
     for (const s of SPOTS) {
       const y = world.yOf(s), ry = s.ry ?? 0, o: { s: Spot; it: Thing | null; extra?: Thing; swing: number; model: string; on: boolean } = { s, it: null, swing: 0, model: "", on: false };
       if (s.kind === "stray") continue;
-      if (s.kind === "letterbox") o.it = g.add(s.model ?? "letterbox", { x: s.x, y, z: s.z, ry });
+      if (s.kind === "letterbox") o.it = g.add(s.model ?? this.wrap("letterbox"), { x: s.x, y, z: s.z, ry });
       if (s.kind === "chest") { o.model = world.did(s.id) ? "chest-open" : "chest"; o.it = g.add(this.wrap(o.model), { x: s.x, y, z: s.z, ry }); }
       if (s.kind === "person") { o.it = g.add(s.model ?? (land === 1 ? s.id : `m${land}-${s.id === "pepper" ? "goat" : s.id}`), { x: s.x, y, z: s.z, ry }); o.extra = g.add("shade", { x: s.x, y: y + 0.04, z: s.z, rx: 90, scale: 1.2 }); }
       if (s.kind === "read" && s.model) o.it = g.add(s.model, { x: s.x, y, z: s.z, ry });
-      if (s.kind === "dummy") o.it = g.add("dummy", { x: s.x, y, z: s.z, ry });
+      if (s.kind === "dummy") o.it = g.add(this.wrap("dummy"), { x: s.x, y, z: s.z, ry });
       if (s.kind === "heart" && !world.did(s.id)) { const [bx, by, bz, bry, size] = briarOf(s, world.ground), it = g.add(this.wrap("briar"), { x: bx, y: by, z: bz, ry: bry }); it.scale(size); this.briars.push({ it, id: s.id, x: bx, z: bz, y: by, sink: 0, far: false }); }
-      if (s.kind === "bell") { o.it = g.add("bell", { x: s.x, y, z: s.z, ry }); o.extra = g.add("bell-cup", { x: s.x, y: y + 1.84, z: s.z, ry }); }
+      if (s.kind === "bell") { o.it = g.add(this.wrap("bell"), { x: s.x, y, z: s.z, ry }); o.extra = g.add(this.wrap("bell-cup"), { x: s.x, y: y + 1.84, z: s.z, ry }); }
       if (s.kind === "heart") { o.model = world.did(s.id) ? "bloom" : "heart"; o.it = g.add(this.wrap(o.model), { x: s.x, y, z: s.z }); }
       if (s.kind === "door" || s.kind === "gate") { o.it = g.add(this.wrap(s.kind === "door" ? "door-hall" : "gate"), { x: s.x, y, z: s.z, ry }); if (world.did(s.id)) o.it.visible = false; }
-      if (s.kind === "horn") { o.it = g.add("horn", { x: s.x, y: y + 1.1, z: s.z, visible: !world.deeds.horn }); o.it.scale(2.2); }
+      if (s.kind === "horn") { o.it = g.add(this.wrap("horn"), { x: s.x, y: y + 1.1, z: s.z, visible: !world.deeds.horn }); o.it.scale(2.2); }
       o.it ??= this.view.spot?.(s, y) ?? null; this.spots.set(s.id, o);
     }
     for (const s of world.strays) { const body = g.add("bird", { x: s.x, y: s.y, z: s.z, scale: 1.5 }), l = g.add("wing", { parent: body, x: 0.03, y: 0.04 }), r = g.add("wing", { parent: body, x: -0.03, y: 0.04 }); r.ry = 180; this.strays.push({ body, l, r }); }
@@ -167,7 +167,7 @@ export class Scene {
 
   // ───────── the land ─────────
   /** What lies on the blocks: the land's one sheet of textures, if it has one. */
-  private get sheet(): ModelLook { const image = "sheet" + this.world.deeds.land; return IMAGES[image] ? { image, fit: "file" } : {}; }
+  get sheet(): ModelLook { const image = "sheet" + this.world.deeds.land; return IMAGES[image] ? { image, fit: "file" } : {}; }
   private look(pieces: Piece[], x: number, z: number, near: boolean): Part[] {
     const parts: Part[] = [];
     for (const p of pieces) {
@@ -208,7 +208,7 @@ export class Scene {
         const own = this.view.plant?.(kindAt(land, px, pz), r, long, bloom, hash(i, j, 600 + k), px, pz); if (!own) continue; const [m, size, color] = own;
         parts.push({ kind: "glb", name: m, at: [px - x0, land.at(px, pz), pz - z0], turn: [0, r * 7200, 0], scale: size, bright: true, ...(color ? { color } : {}) });
       }
-      const name = `turf-${i},${j}`, it = parts.length ? (g.model(name, parts), g.add(name, { x: x0, z: z0 })) : null;
+      const name = `turf-${i},${j}`, it = parts.length ? (g.model(name, parts, this.sheet), g.add(name, { x: x0, z: z0 })) : null;
       this.turf.set(key, { it, x: x0, z: z0 }); return true;
     }
     return false;
