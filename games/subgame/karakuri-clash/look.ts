@@ -6,7 +6,7 @@ import { CUTS } from './parts';
 import { BUTTONS } from './words';
 
 /** Pictures by name. A name that is missing is drawn from plain shapes. */
-const DRAWN: string[] = ['sao', 'tsubame', 'iwao', 'hibana', 'stage_theatre', 'stage_sao', 'stage_tsubame', 'stage_iwao', 'stage_hibana', 'spark_ball', 'btn', 'btn_main', 'panel', 'sao_face', 'tsubame_face', 'iwao_face', 'hibana_face'];
+const DRAWN: string[] = ['sao', 'tsubame', 'iwao', 'hibana', 'stage_theatre', 'stage_sao', 'stage_tsubame', 'stage_iwao', 'stage_hibana', 'spark_ball', 'btn', 'btn_main', 'panel', 'sao_face', 'tsubame_face', 'iwao_face', 'hibana_face', 'one_device', 'two_devices'];
 export const PICTURES: Record<string, string> = Object.fromEntries([...DRAWN, ...Object.keys(CUTS).flatMap((n) => [n, `${n}_x`, ...(/_(arm|fore|thigh|shin|foot|wing)$/.test(n) ? [`${n}_b`] : [])])].map((n) => [n, `${n}.png`]));
 export const IMAGES = PICTURES;
 

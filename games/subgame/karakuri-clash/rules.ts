@@ -71,6 +71,12 @@ export interface Happening {
   combo?: number;
 }
 
+/** A whole fight at one step, see Fight.save(). */
+export interface Moment {
+  figs: [Fig, Fig]; shots: Shot[]; phase: Phase;
+  t: number; clock: number; round: number; stop: number; winner: 0 | 1 | 2 | null; frame: number; nextShot: number;
+}
+
 export type Phase = 'intro' | 'fight' | 'ko' | 'over';
 
 const FREE: State[] = ['stand', 'walk', 'back', 'crouch'];
@@ -561,6 +567,23 @@ export class Fight {
     }
     this.figs = [a, b].map((f, i) => ({ ...fresh(f.def, i as 0 | 1), wins: f.wins, meter: f.meter })) as [Fig, Fig];
     this.shots = []; this.round++; this.clock = ROUND_FRAMES; this.phase = 'intro'; this.t = 0; this.winner = null;
+  }
+
+  // ───────── Keeping a moment and going back to it ─────────
+
+  /** Everything the next steps depend on. */
+  save(): Moment {
+    return {
+      figs: [{ ...this.figs[0] }, { ...this.figs[1] }], shots: this.shots.map((s) => ({ ...s })),
+      phase: this.phase, t: this.t, clock: this.clock, round: this.round, stop: this.stop, winner: this.winner, frame: this.frame, nextShot: this.nextShot,
+    };
+  }
+
+  /** Go on from a kept moment, which stays as it is and can be used again. */
+  load(m: Moment): void {
+    this.figs = [{ ...m.figs[0] }, { ...m.figs[1] }]; this.shots = m.shots.map((s) => ({ ...s }));
+    this.phase = m.phase; this.t = m.t; this.clock = m.clock; this.round = m.round; this.stop = m.stop; this.winner = m.winner; this.frame = m.frame; this.nextShot = m.nextShot;
+    this.events = [];
   }
 
   /** A short text of the whole state, to compare two runs of the same fight. */

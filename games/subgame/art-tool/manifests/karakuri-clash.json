@@ -190,6 +190,24 @@
    "prompt": "A plain Japanese lacquer board used as a panel: matt dark plum-brown wood, evenly dark and calm in the middle, a frame of black lacquer with a thin gold line and four small brass corner fittings. Only this object, no people, no scenery."
   },
   {
+   "name": "one_device",
+   "file": "assets/one_device.png",
+   "size": [
+    210,
+    126
+   ],
+   "prompt": "One flat black lacquer game board with a thin gold rim and brass corners, seen from slightly above, with two short wooden control sticks with round knobs standing on it side by side, the left knob red, the right knob green. Only this object, no people, no scenery. Style: painted wood and lacquer, clean flat colours with fine wood grain, thin dark brown ink outline of even width, two-tone shading, light from the upper left. No text, no letters."
+  },
+  {
+   "name": "two_devices",
+   "file": "assets/two_devices.png",
+   "size": [
+    210,
+    126
+   ],
+   "prompt": "Two separate small black lacquer game boards with thin gold rims and brass corners, seen from slightly above, standing apart to the left and right, each with one short wooden control stick with a round knob, the left knob red, the right knob green, joined by a single red silk cord that hangs in a soft arc between them. Only this object, no people, no scenery. Style: painted wood and lacquer, clean flat colours with fine wood grain, thin dark brown ink outline of even width, two-tone shading, light from the upper left. No text, no letters."
+  },
+  {
    "name": "cover",
    "file": "cover.png",
    "size": [
