@@ -51,3 +51,6 @@ Say what a thing IS and what it is for, never which shapes to put together.
   rocks, grass, flowers, wheat, fences) should stay at the count of the old file or below; spend triangles on houses and the hall.
 
 The old files stay in git. Do not list, publish or push anything new. Only this game.
+
+## Accepted sets of buildings and things (03)
+- l1-houses, f526752: house-b, house-c, station, hut, stall; far versions `<name>-far.glb`, painted from the same texture.
