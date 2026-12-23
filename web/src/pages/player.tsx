@@ -347,12 +347,6 @@ export function HomePage() {
       <IdeaBox games={all.data?.games ?? []} />
       {!!featured.data?.games.length && <FeaturedRow games={featured.data.games} />}
 
-      <section className="row-scroll -mx-4 mt-6 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0">
-        {CATEGORIES.map((c) => (
-          <Link key={c} to={'/browse?c=' + c} className="shrink-0 rounded-full border border-line bg-card px-4 py-2 text-[14px] text-dim transition hover:border-pri hover:text-ink">{categoryName(c, t)}</Link>
-        ))}
-      </section>
-
       <HomeShelves />
 
       <section className="mt-10 overflow-hidden rounded-3xl border border-line bg-card">
