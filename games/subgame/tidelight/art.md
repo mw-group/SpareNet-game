@@ -17,3 +17,9 @@
 - 重做一个：`/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P games/subgame/tidelight/blender/props.py -- crab --look 预览图文件夹`，不写名字就全部重做；结果写进 `assets/*.glb`，再重新编译。
 - 半透明和发光的东西（水面、气泡、光晕、影子、灯塔光束）仍在 `models.ts` 里用简单形状拼。
 - 会动的地方：起跳和换道时向反方向扬沙，每一步有一点沙，落地屈膝；被撞时踉跄三步；拿到礼物、点亮灯塔时举起一只手跑；船被踩到会沉一下并溅水；渔网从下面滑过时晃动；螃蟹在孩子靠近时举起钳子（动作 snap）。
+
+## 声音
+
+标题和结算是 `shore`，跑的时候是 `run`。脚步声跟着孩子真正的步子；连着捡光时 `light1` 到 `light6` 升高。
+
+声音由 Codex 按 `../art-tool/sound/briefs/tidelight.json` 里写的需求设计，全部由 `sound/make.py` 算出来，没有素材。改需求或要求改进：`../art-tool/sound/README.md`。播放用 `sounds.ts` 的 `hear()`，常响的音效有几个变化，自动换着放。

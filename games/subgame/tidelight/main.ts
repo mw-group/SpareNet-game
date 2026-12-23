@@ -14,6 +14,7 @@ import { H, Hud, Menu, W } from './panels';
 import { Run, Shore, type Count, type Listener, type Tally } from './run';
 import { Runner } from './runner';
 import { GOALS, TEXT, langOf, type Lang, type Words } from './text';
+import { hear, MUSIC, SOUNDS } from './sounds';
 
 
 // ───────── goals ─────────
@@ -48,7 +49,7 @@ class Play {
     this.words = TEXT[this.lang];
     this.goals = loadGoals(ctx);
     const on: Listener = {
-      sound: (name, volume = 1, rate = 1) => ctx.audio.play(name === 'light' ? 'light' + (1 + Math.min(5, Math.floor((rate - 1) / 0.12))) : name, { volume }),
+      sound: (name, volume = 1, rate = 1) => hear(ctx, name === 'light' ? 'light' + (1 + Math.min(5, Math.floor((rate - 1) / 0.12))) : name, { volume }),
       say: (what) => {
         const w = this.words;
         if (what === 'hit') { if (!this.toldTide) { this.toldTide = true; this.hud.toast('ic-tide', w.why, 3.2); } return; }
@@ -76,7 +77,7 @@ class Play {
     for (const n of this.goals.slots) if (!this.told.has(n) && reached(n, this.run.tally)) {
       this.told.add(n);
       this.hud.toast('ic-light', goalText(n, this.lang));
-      this.ctx.audio.play('goal', { volume: 0.8 });
+      hear(this.ctx, 'goal', { volume: 0.8 });
     }
   }
 
@@ -177,8 +178,8 @@ export default defineGame({
     images: IMAGES,
     models: MODELS,
     fonts: FONTS,
-    sounds: Object.fromEntries(['light1', 'light2', 'light3', 'light4', 'light5', 'light6', 'step', 'jump', 'slide', 'hit', 'splash', 'pop', 'gift', 'ready', 'lamp', 'goal', 'wave', 'tap'].map((n) => [n, `sfx/${n}.wav`])),
-    music: { run: 'sfx/run.wav' },
+    sounds: SOUNDS,
+    music: MUSIC,
   },
   actions: {
     left: { kind: 'button', label: '←', keys: ['ArrowLeft', 'KeyA'] },
@@ -194,7 +195,7 @@ export default defineGame({
       controls: 'none',
       enter(ctx: Ctx) {
         const lang = langOf(ctx), w = TEXT[lang], goals = loadGoals(ctx), best = ctx.save.get<number>('best', 0);
-        ctx.audio.music(null);
+        ctx.audio.music('shore', { volume: 0.5 });
         const kit = dress(ctx), latin = lang === 'en';
         back = new Backdrop(ctx, 0, true);
         motes(kit);
@@ -222,7 +223,7 @@ export default defineGame({
       controls: 'none',
       async enter(ctx: Ctx, data?: unknown) {
         const t = data as Tally & { mood: number }, lang = langOf(ctx), w = TEXT[lang], goals = loadGoals(ctx), before = ctx.save.get<number>('best', 0);
-        ctx.audio.music(null);
+        ctx.audio.music('shore', { volume: 0.5 });
         menu = null;
         const kit = dress(ctx), record = t.score > before;
         back = new Backdrop(ctx, t.mood, false);
@@ -252,7 +253,7 @@ export default defineGame({
         shown.forEach((n, i) => goalLine(m, 50 - i * 46, n, lang, t));
         const now = factorOf(goals);
         m.text(0, -112, `${w.factor}  ×${now}`, 23, { color: now > factor ? PAL.gold : PAL.dim });
-        if (now > factor) ctx.audio.play('goal');
+        if (now > factor) hear(ctx, 'goal');
         let up = 0;
         const stop = ctx.time.every(0.04, () => {
           up = Math.min(t.score, up + Math.max(7, Math.ceil(t.score / 24)));

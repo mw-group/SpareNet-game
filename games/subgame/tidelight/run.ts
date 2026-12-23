@@ -207,7 +207,7 @@ export class Run {
     if (this.over) return;
     const to = Math.max(-1, Math.min(1, this.lane + d));
     if (to === this.lane) return;
-    this.lane = to; this.on.sound('step', 0.5);
+    this.lane = to; this.on.sound('step', 1);
     if (this.flying || this.y > (this.ground ?? 0) + 0.1) return;
     this.kid.sidestep();
     this.show(PUSH(d > 0 ? 160 : 20), this.x - d * 0.2, this.y + 0.05, this.z);
@@ -505,7 +505,7 @@ export class Run {
       x: this.x, y: this.y, z: this.z, pose, speed: this.speed, lean: this.lean, lamp: this.lamp, ground: this.flying ? 0 : this.ground,
       bubble: this.gifts.bubble > 0, blink: false,
     });
-    if (this.kid.stepped && this.ground !== null) this.show(STEP, this.x, this.y + 0.05, this.z - 0.1);
+    if (this.kid.stepped && this.ground !== null) { this.show(STEP, this.x, this.y + 0.05, this.z - 0.1); if (!this.over) this.on.sound('step', 0.75); }
     const k = Math.min(1, dt * 7);
     this.camX += (this.x * 0.72 - this.camX) * k;
     this.camY += (this.y * 0.55 - this.camY) * Math.min(1, dt * 5);

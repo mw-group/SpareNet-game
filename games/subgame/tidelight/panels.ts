@@ -3,6 +3,7 @@ import type { Actor, Color, Ctx } from '../../../engine/api/core';
 import type { Bar } from '../../../engine/api/skin';
 import { GILT, PAL, SHADE, icon, type Kit, type Letters } from './look';
 import type { Run } from './run';
+import { hear } from './sounds';
 
 export const W = 540;
 export const H = 960;
@@ -47,7 +48,7 @@ export class Menu {
     const go = (): void => {
       if (this.shut || this.wait > 0) return;
       this.wait = 0.3;
-      this.ctx.audio.play('tap', { volume: 0.7 });
+      hear(this.ctx, 'tap', { volume: 0.7 });
       // The glass gives a little under the finger before it answers.
       for (const a of parts) void a.tween({ scaleX: 0.95, scaleY: 0.95 }, 0.07, 'out');
       this.ctx.time.after(0.09, () => { for (const a of parts) if (a.alive) void a.tween({ scaleX: 1, scaleY: 1 }, 0.1, 'out'); fn(); });
