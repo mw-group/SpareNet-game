@@ -230,6 +230,10 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   if (fresh) ctx.audio.music(THEMES[theme].song, { volume: 0.3 });
   if (fresh) ctx.platform.event('level_start', { level: data.level + 1 });
 
+  /** Seconds since a mochi landed, how hard the ball was last squeezed, and how far a piece still rocks from a hit. Only for the eye. */
+  const ages = new Map<Thing, number>(), rock = new Map<Thing, number>();
+  let clock = 0, squeeze = 0, crumbs = 0, wake = 0, gleam = 1;
+
   // ── The field and its looks ──
   const looks = new Map<Thing, Look>();
   const field = new Field(level, {
@@ -256,10 +260,18 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     for (const th of field.things) {
       let look = looks.get(th);
       if (!look) { look = th.look === 'mochi' ? dress(th) : lookOf(ctx, th); looks.set(th, look); }
-      look.place(th.actor.x, th.actor.y, th.actor.angle);
+      let angle = th.actor.angle, sx = 1, sy = 1;
+      const age = ages.get(th), swing = rock.get(th);
+      // A landed mochi quivers like jelly, what it hit rocks a little, lanterns sway while they wait.
+      if (age !== undefined) { const q = Math.exp(-5 * age) * Math.cos(age * 17) * 0.3; sx = 1 + q; sy = 1 - q; }
+      if (swing) angle += Math.sin(swing * 13) * swing * 2.2;
+      if (th.look === 'lantern') { const q = Math.sin(clock * 1.8 + th.actor.x) * 0.02; sx = 1 + q; sy = 1 - q; if (field.phase === 'plan') angle += Math.sin(clock * 1.2 + th.actor.x * 0.05) * 3; }
+      look.place(th.actor.x, th.actor.y, angle, sx, sy);
     }
     const b = field.ball.actor;
-    ballLook.place(b.x, b.y, b.angle);
+    // Waiting, the rice ball rocks to and fro; rolling, it gives a little at every knock.
+    const q = squeeze * 0.22 + (field.phase === 'plan' ? Math.sin(clock * 3) * 0.02 : 0);
+    ballLook.place(b.x, b.y - (field.phase === 'plan' ? q * 14 : 0), b.angle + (field.phase === 'plan' ? Math.sin(clock * 1.5) * 7 : 0), 1 + q, 1 - q);
     for (const r of ropes) {
       const dx = r.b.actor.x - r.a.actor.x, dy = r.b.actor.y - r.a.actor.y;
       r.line.x = r.a.actor.x + dx / 2;
@@ -330,6 +342,8 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     const m = field.undo();
     if (!m) return;
     looks.get(m)?.kill();
+    ages.delete(m);
+    sparks.burst(EFFECT.flour, m.actor.x, m.actor.y);
     looks.delete(m);
     dirty = true;
     ctx.audio.play('undo');
@@ -378,16 +392,18 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     ctx.time.after(1.3, () => { void a.tween({ alpha: 0 }, 0.3).then(() => a.kill()); void plate.tween({ alpha: 0 }, 0.3).then(() => plate.kill()); });
   };
 
-  let lastBump = -1, clock = 0;
+  let lastBump = -1;
   function react(what: string, x: number, y: number, power: number): void {
     if (what === 'throw') ctx.audio.play('throw');
     else if (what === 'stick' || what === 'glue') {
       ctx.audio.play(what);
       sparks.burst(what === 'glue' ? EFFECT.glue : EFFECT.flour, x, y);
+      const m = field.things[field.things.length - 1];
+      if (field.phase === 'plan' && m.look === 'mochi') { ages.set(m, 0); for (const o of m.holds) if (!o.fixed) rock.set(o, 1); }
       dirty = true;
     } else if (what === 'gone') dirty = true;
     else if (what === 'go') { ctx.audio.play('go'); ctx.audio.play('creak', { volume: 0.5 }); for (const a of tipActors) a.visible = false; }
-    else if (what === 'bump') { if (clock - lastBump > 0.12 && power > 0.12) { lastBump = clock; ctx.audio.play('bump', { volume: power * 0.7 }); } }
+    else if (what === 'bump') { if (clock - lastBump > 0.12 && power > 0.12) { lastBump = clock; squeeze = Math.max(squeeze, power); ctx.audio.play('bump', { volume: power * 0.7 }); if (power > 0.25) sparks.burst(EFFECT.knock, x, y - 10, { amount: 0.5 + power }); } }
     else if (what === 'won') {
       over = 1.5; lid = 0.01; thrower.cheer = true;
       ctx.audio.music(null);
@@ -396,6 +412,8 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     } else if (what === 'lost') {
       over = 1.5;
       ctx.audio.play('fail');
+      thrower.sad = true;
+      if (y < GRASS + 40) sparks.burst(EFFECT.tumble, x, Math.max(y - 10, GRASS));
       say(0, 60, TEXT.lost[lang], PAL.gold);
       ctx.platform.event('game_over', { level: data.level + 1, mochi: field.aims.length });
     }
@@ -446,6 +464,16 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
         if (field.phase === 'roll' && field.rolling > 0.3 && ctx.input.pressed('undo')) back();
       }
       field.update(dt);
+      for (const [m, a] of ages) ages.set(m, a + dt);
+      for (const [o, a] of rock) if (a > 0) rock.set(o, Math.max(0, a - dt * 2)); else rock.delete(o);
+      squeeze *= Math.exp(-9 * dt);
+      const roller = field.ball.actor, pace = field.ball.body ? Math.hypot(field.ball.body.vx, field.ball.body.vy) : 0;
+      if (field.phase === 'roll' && pace > 60 && (crumbs -= dt) <= 0) { crumbs = 0.09; sparks.burst(EFFECT.grain, roller.x, roller.y - 8); }
+      if (field.flying && (wake -= dt) <= 0) { wake = 0.022; sparks.burst(EFFECT.wake, field.flying.actor.x, field.flying.actor.y); }
+      if ((gleam -= dt) <= 0) { gleam = 0.9; if (field.phase !== 'lost') sparks.burst(EFFECT.wish, level.goal.x, level.goal.y + 34); }
+      if (ctx.random.chance(dt * 1.1)) sparks.burst(EFFECT.seed, ctx.random.range(-200, W / 2 + 60), ctx.random.range(0, H / 2));
+      if (theme === 1 && ctx.random.chance(dt * 1.6)) sparks.burst(EFFECT.glow, ctx.random.range(-W / 2, W / 2), ctx.random.range(GRASS, GRASS + 170));
+      thrower.aim = field.phase === 'plan' ? clamp((aim.high ? 0.5 : -0.5) + aim.y / 420, -1, 1) : 0;
       if (hurry && !field.flying) doGo();
       place();
       const f = field.flying, rest = thrower.rest;

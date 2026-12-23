@@ -224,6 +224,12 @@ export class Thrower {
   private swing = 1;
   private t = 0;
   cheer = false;
+  /** Pulls the arm back and leans the rabbit with the height of the aim, -1 to 1. */
+  aim = 0;
+  /** Hangs its head for a moment when the rice ball is lost. */
+  sad = false;
+  private lean = 0;
+  private droop = 0;
   constructor(ctx: Ctx, private x = -442, private foot = -40) {
     if (IMAGES.tower) ctx.world.spawn({ x: x + 2, y: foot - 100, layer: 6, image: 'tower', size: { width: 96, height: 200 } });
     else {
@@ -250,15 +256,21 @@ export class Thrower {
   get rest(): { x: number; y: number } { const a = (this.angle * Math.PI) / 180; return { x: PIVOT.x + Math.cos(a) * ARM - Math.sin(a) * 14, y: PIVOT.y + Math.sin(a) * ARM + Math.cos(a) * 14 }; }
   private get angle(): number {
     const k = this.swing;
-    return k < 0.12 ? 12 + (k / 0.12) * 96 : k < 0.45 ? 108 : 108 - Math.min(1, (k - 0.45) / 0.4) * 96;
+    const rest = 12 - this.lean * 9 + Math.sin(this.t * 1.7) * 1.2;
+    return k < 0.12 ? rest + (k / 0.12) * (108 - rest) : k < 0.45 ? 108 : 108 - Math.min(1, (k - 0.45) / 0.4) * (108 - rest);
   }
   step(dt: number): void {
     this.t += dt;
     this.swing += dt;
+    this.lean += (this.aim - this.lean) * (1 - Math.exp(-6 * dt));
+    this.droop += ((this.sad ? 1 : 0) - this.droop) * (1 - Math.exp(-5 * dt));
     this.arm.place(PIVOT.x, PIVOT.y, this.angle);
     this.cup.place(PIVOT.x, PIVOT.y);
-    const hop = this.cheer ? Math.abs(Math.sin(this.t * 7)) * 14 : 0, breathe = Math.sin(this.t * 2.6) * 0.015, kick = this.swing < 0.3 ? -0.1 * (1 - this.swing / 0.3) : 0;
-    this.body.place(this.x - 16, this.foot + hop, this.swing < 0.3 ? -8 : 0, 0.82 * (1 - breathe), 0.82 * (1 + breathe + kick));
+    // It ducks as the arm flies up, jumps after the mochi, and hops on the spot now and then while it waits.
+    const k = this.swing, leap = k < 0.5 ? Math.sin((k / 0.5) * Math.PI) * 13 : 0, turn = this.t % 5.2, idle = !this.cheer && turn < 0.4 ? Math.sin((turn / 0.4) * Math.PI) * 5 : 0;
+    const hop = this.cheer ? Math.abs(Math.sin(this.t * 6)) * 14 : Math.max(leap, idle) * (1 - this.droop), breathe = Math.sin(this.t * 2.6) * 0.022, kick = k < 0.12 ? -0.14 * Math.sin((k / 0.12) * Math.PI) : hop * 0.004;
+    const tilt = this.cheer ? Math.sin(this.t * 6) * 7 : -10 * Math.max(0, 1 - k / 0.5) + this.lean * 5 + Math.sin(this.t * 1.3) * 1.6 - this.droop * 12;
+    this.body.place(this.x - 16, this.foot + hop, tilt, 0.82 * (1 - breathe - kick * 0.6), 0.82 * (1 + breathe + kick - this.droop * 0.1));
   }
 }
 
@@ -325,6 +337,25 @@ export const EFFECT = {
     { look: 'smoke', count: [6, 8], life: [0.35, 0.65], speed: [40, 150], drag: 3.5, area: 8, size: [16, 46], color: '#fffaf0', alpha: [0.75, 0.45, 0], spin: [10, 50] },
     { look: 'dot', count: [5, 7], life: [0.3, 0.5], speed: [80, 220], gravity: 600, size: [7, 2], color: '#ffffff' },
   ],
+  /** Flour that a flying mochi loses. */
+  wake: [{ look: 'soft', count: 1, life: [0.25, 0.45], speed: [5, 25], area: 5, size: [17, 3], color: '#fffaf0', alpha: [0.6, 0] }],
+  /** The rice ball knocking against something. */
+  knock: [
+    { look: 'smoke', count: [3, 5], life: [0.3, 0.5], speed: [30, 110], drag: 3.5, area: 8, size: [12, 32], color: '#fffaf0', alpha: [0.6, 0.3, 0], spin: [10, 50] },
+    { look: 'dot', count: [2, 4], life: [0.3, 0.5], speed: [60, 160], angle: 90, spread: 160, gravity: 600, size: [6, 2], color: '#ffffff' },
+  ],
+  /** Grains of rice behind the rolling ball. */
+  grain: [{ look: 'dot', count: 1, life: [0.35, 0.6], speed: [20, 70], angle: 90, spread: 120, gravity: 420, area: 8, size: [5, 2], color: '#ffffff', alpha: [0.95, 0] }],
+  /** The rice ball in the grass. */
+  tumble: [
+    { look: 'leaf', count: [12, 15], life: [0.7, 1.2], speed: [80, 230], angle: 90, spread: 150, drag: 1.6, gravity: 260, area: 14, size: [16, 11], color: ['#9cc65a', '#6f9440', '#ffe0a3'], pickColor: true, alpha: [1, 1, 0], spin: [80, 260] },
+    { look: 'smoke', count: [5, 7], life: [0.5, 0.9], speed: [30, 120], angle: 90, spread: 170, drag: 3, area: 10, size: [20, 54], color: '#efe3c0', alpha: [0.5, 0.25, 0], spin: [10, 40] },
+  ],
+  /** Seeds of the autumn grass on the wind, and fireflies on the moon levels. */
+  seed: [{ look: 'leaf', count: 1, life: [6, 9], speed: [22, 46], angle: 200, spread: 40, gravity: 2, size: [11, 9], color: ['#ffe0a3', '#fff0c4', '#f3b27a'], alpha: [0, 0.8, 0.8, 0], spin: [20, 80] }],
+  glow: [{ look: 'soft', count: 1, life: [3, 5], speed: [8, 26], angle: 90, spread: 200, size: [13, 9], color: ['#fff3a8', '#d8ff9a'], alpha: [0, 0.8, 0.3, 0.8, 0], glow: true }],
+  /** The lunch box waiting for its rice ball. */
+  wish: [{ look: 'star', count: 1, life: [0.7, 1.1], speed: [10, 30], angle: 90, spread: 60, area: 34, size: [15, 0], color: ['#ffffff', '#ffd166'], spin: [20, 90] }],
   /** A mochi that holds two things together. */
   glue: [
     { look: 'soft', count: 1, life: 0.3, size: [40, 100], color: '#ffe08a', alpha: [0.6, 0] },
