@@ -563,6 +563,16 @@ const EFFECT = {
   step: { look: 'smoke', count: 1, life: [0.3, 0.5], speed: [15, 45], angle: 90, spread: 80, drag: 2, area: 4, size: [10, 24], color: '#b8a9d6', alpha: [0.22, 0.13, 0], spin: [10, 40] },
   /** A petal on the wind. */
   petal: { image: 'fx_petal', count: 1, life: [5, 7], speed: [25, 45], angle: 250, spread: 30, gravity: 3, size: [17, 15], alpha: [0, 1, 1, 0], spin: [30, 90] },
+  /** The tail of blue flame a foxfire leap draws behind it. */
+  trail: { look: 'soft', count: 2, life: [0.35, 0.6], speed: [5, 30], angle: 270, spread: 60, area: 8, gravity: 30, size: [26, 2], color: FOXFIRE, alpha: [0.75, 0.45, 0], glow: true },
+  /** Grass and leaves thrown up by a landing or by running through a bush. */
+  leaves: { look: 'leaf', count: [2, 4], life: [0.6, 1], speed: [50, 130], angle: 90, spread: 110, drag: 1.6, gravity: 190, area: 10, size: [12, 8], color: ['#6f9a5c', '#8fb96a', '#4d7d55'], alpha: [1, 0.9, 0], spin: [60, 200] },
+  /** A ghost comes apart into scraps of paper. */
+  scraps: { look: 'paper', count: [9, 12], life: [0.6, 1], speed: [90, 230], angle: 90, spread: 200, drag: 2, gravity: 260, size: [13, 8], color: '#c9a8ff', alpha: [1, 1, 0], spin: [90, 260] },
+  /** Warm sparks from a paper lantern the fox has nudged. */
+  nudge: { look: 'soft', count: [5, 7], life: [0.5, 0.9], speed: [20, 80], angle: 270, spread: 140, drag: 1.5, gravity: 60, size: [13, 2], color: LAMPFIRE, alpha: [0.95, 0.6, 0], glow: true },
+  /** Dust under the paws when the fox turns round at full speed. */
+  skid: { look: 'smoke', count: [3, 4], life: [0.3, 0.55], speed: [30, 90], angle: 90, spread: 100, drag: 2.5, area: 6, size: [12, 30], color: '#b8a9d6', alpha: [0.3, 0.16, 0], spin: [10, 40] },
   drift: { look: 'soft', count: 1, life: [2, 3.2], speed: [12, 40], angle: 90, spread: 60, size: [15, 2], color: ['#fff3a8', '#ffd84a'], alpha: [0, 0.85, 0], glow: true },
 } satisfies Record<string, ParticleDef | ParticleDef[]>;
 const DUST = '#b8a9d6';
@@ -585,6 +595,9 @@ class Fox {
   private tilt = 0;
   private swing = 0;
   private turn = 1;
+  private rest = 0;
+  /** Extra light of the lantern after it was fed or hit; it eases back to 0. */
+  flare = 0;
   /** Squash and stretch; set them on impact, they ease back to 1. */
   sx = 1;
   sy = 1;
@@ -643,6 +656,8 @@ class Fox {
     const speed = Math.abs(p.vx) / RUN_SPEED;
     this.run += dt * (6 + speed * 14);
     this.stride = speed > 0.1 ? (this.stride + (Math.abs(p.vx) * dt) / STRIDE) % 1 : 0;
+    this.rest = p.grounded && speed <= 0.1 ? this.rest + dt : 0;
+    this.flare += (0 - this.flare) * ease(4, dt);
     this.sx += (1 - this.sx) * ease(14, dt);
     this.sy += (1 - this.sy) * ease(14, dt);
     this.turn += (p.face - this.turn) * ease(26, dt);
@@ -704,7 +719,7 @@ class Fox {
     const flicker = 1 + Math.sin(this.t * 1.9) * 0.015 + Math.sin(this.t * 3.1) * 0.01;
     this.glow.x = l.x;
     this.glow.y = l.y;
-    this.glow.scaleX = this.glow.scaleY = (0.25 + 0.95 * p.flame) * flicker;
+    this.glow.scaleX = this.glow.scaleY = (0.25 + 0.95 * p.flame + 0.3 * this.flare) * flicker;
     this.glow.visible = p.flame > 0;
     if (this.lit) this.lit.alpha = p.flame > 0 ? 0.35 + 0.65 * p.flame : 0;
     if (this.picture) this.pose(this.picture, p, speed, side);
@@ -714,12 +729,13 @@ class Fox {
     animate(a, p.hurt ? 'hurt'
       : !p.grounded ? (p.vy > 140 ? 'jump' : p.vy < -140 ? 'fall' : 'top')
       : speed > 0.1 ? 'run' + Math.floor(this.stride * 6)
-      : p.flame <= 0 ? 'sit'
+      // Left alone for a while the fox sits down, and gets up again now and then.
+      : p.flame <= 0 || (this.rest > 5 && this.rest % 14 < 11) ? 'sit'
       : this.t % 3.4 < 0.12 ? 'blink' : 'idle');
     a.scaleX = side * Math.max(0.2, Math.abs(this.turn)) * this.sx;
     // Breathing and the lift of a stride are one slow, even wave each; more would make head and body tremble.
     const still = p.grounded && speed <= 0.1;
-    a.scaleY = this.sy * (still ? 1 + Math.sin(this.t * 2.6) * 0.008 : 1);
+    a.scaleY = this.sy * (still ? 1 + Math.sin(this.t * 2.6) * 0.018 : 1);
     a.angle = this.tilt * side * 0.6;
     a.x = p.x;
     a.y = p.foot + (a.height / 2 - FEET_LINE) * a.scaleY + (p.grounded ? 0.7 - 0.7 * Math.cos(this.stride * 2 * Math.PI) : 0);
@@ -1104,7 +1120,9 @@ function enterResult(ctx: Ctx, raw?: unknown): void {
 
 interface Top { l: number; r: number; y: number; solid: boolean; a: Actor }
 interface Fly { x: number; y: number; phase: number; parts: Actor[]; taken: boolean }
-interface Foe { kind: 'U' | 'W'; x: number; y: number; home: number; l: number; r: number; dir: number; phase: number; parts: Actor[]; dead: boolean }
+interface Foe { kind: 'U' | 'W'; x: number; y: number; home: number; l: number; r: number; dir: number; phase: number; parts: Actor[]; dead: boolean; turn?: number; down?: boolean }
+/** Something that hangs or grows and gives way when the fox passes: `up` is 1 for plants, -1 for lanterns on a string. */
+interface Bend { a: Actor; x: number; y: number; half: number; up: 1 | -1; phase: number; wind: number; angle: number; v: number; reach: number; used: boolean }
 interface Lift { a: Actor; deck: Actor[]; x: number; y: number; reach: number; vertical: boolean; phase: number }
 interface Lamp { x: number; y: number; lit: boolean; light: Actor[] }
 interface Drum { x: number; y: number; skin: Actor | null; body: Actor; squash: number }
@@ -1177,6 +1195,19 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   const drums: Drum[] = [];
   const masks: MaskItem[] = [];
   const swayers: { a: Actor; phase: number }[] = [];
+  const bends: Bend[] = [];
+  /** Let a picture give way around its foot (plants) or its hook (lanterns). */
+  const bend = (a: Actor, up: 1 | -1, wind: number, reach: number): void => {
+    bends.push({ a, x: a.x, y: a.y - up * (a.height / 2), half: a.height / 2, up, phase: a.x * 0.013, wind, angle: 0, v: 0, reach, used: false });
+  };
+  /** Awnings that dip a little under the fox. */
+  const cloths: { a: Actor; top: Actor; y: number; dip: number }[] = [];
+  /** A top the fox can stand on, passing through from below and from the side. */
+  const perch = (x: number, y: number, w: number): void => {
+    const a = ctx.world.spawn({ x, y: y - 5, hit: { kind: 'rect', width: w, height: 10 } });
+    pf.wall(a, { oneWay: true });
+    tops.push({ l: x - w / 2, r: x + w / 2, y, solid: false, a });
+  };
   const goal = { x: map.width - 100, y: 0 };
   const goalLights: Actor[] = [];
   let awnings = 0;
@@ -1223,6 +1254,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
         const b = picture(ctx, cloth, cx, y - 15, 2);
         b.scaleX = (w + 8) / SIZE[cloth][0];
         keep(b, cx, w / 2);
+        cloths.push({ a: b, top: a, y: b.y, dip: 0 });
       } else for (let i = 0; i < k.extra * 2; i++) {
         still(cx - w / 2 + (i + 0.5) * (T / 2), y - 18, 1.9, rect(T / 2, 18, i % 2 ? PAL.cream : color, 7));
       }
@@ -1298,7 +1330,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
         [6, 44, 12, PAL.stoneDark, 3], [26, 16, 34, PAL.stone, 3], [46, 38, 8, PAL.stoneDark, 3],
         [61, 30, 24, PAL.stone, 4], [77, 52, 11, PAL.stoneDark, 5], [86, 12, 10, PAL.stone, 4],
       ];
-      if (IMAGES.lamp_off) stillPicture('lamp_off', x, y, 3);
+      if (IMAGES.lamp_off) { stillPicture('lamp_off', x, y, 3); perch(x, y + 88, 44); }
       else for (const [dy, w, h, c, r] of stones) still(x, y + dy, 3, rect(w, h, c, r));
       const light = [
         glowAt(ctx, x, y + 61, 120, 2.9),
@@ -1313,14 +1345,14 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       signs.push({ x, k: 0, parts: [lacquer(ctx, 'sign', 0, 0, w + 24, 50, 38), label(ctx, 0, 0, text, 20, PAL.cream, 38.1)] });
     },
     t: (x, y) => {
-      if (IMAGES.pine) { stillPicture('pine', x, y, -5); return; }
+      if (IMAGES.pine) { bend(stillPicture('pine', x, y, -5), 1, 0.5, 0); return; }
       still(x, y + 50, -5, rect(14, 100, PAL.woodDark, 4));
       still(x, y + 100, -4.9, rect(120, 40, '#1f3d3a', 20));
       still(x - 6, y + 128, -4.8, rect(92, 38, '#264a44', 19));
       still(x + 4, y + 154, -4.7, rect(58, 34, '#2d574e', 17));
     },
     b: (x, y) => {
-      if (IMAGES.bamboo) { stillPicture('bamboo', x, y, -6); return; }
+      if (IMAGES.bamboo) { bend(stillPicture('bamboo', x, y, -6), 1, 0.9, 0); return; }
       for (let i = 0; i < 3; i++) {
         const bx = x - 24 + i * 24, h = 210 + ((i * 47) % 70);
         still(bx, y + h / 2, -6, rect(9, h, i === 1 ? '#3f6b4c' : '#335a45', 4), i * 2 - 2);
@@ -1364,7 +1396,8 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
         keep(glowAt(ctx, lx, ly, 46, -6.9), lx, 46);
         const lantern = i % 2 ? 'lantern_a' : 'lantern_b';
         const a = IMAGES[lantern] ? stillPicture(lantern, lx, ly - 17, -6.8) : still(lx, ly, -6.8, rect(20, 24, i % 2 ? '#f6b25a' : '#e8604f', 9));
-        swayers.push({ a, phase: i });
+        if (IMAGES[lantern]) bend(a, -1, 2.5, 26);
+        else swayers.push({ a, phase: i });
       }
     },
     // A torii gate with a great lantern waiting for the flame.
@@ -1423,7 +1456,11 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     for (let x = b.x + 40, n = i * 7; x < b.x + b.w - 40; x += 90 + ((n * 53) % 7) * 22, n++) {
       const name = ['tuft', 'hydrangea', 'tuft', 'rocks', 'tuft'][(n * 3 + i) % 5];
       if (!IMAGES[name] || busy.some((k) => Math.abs(k.x - x) < 80 && Math.abs(k.y - b.top) < 90)) continue;
+      // Ghosts hop close to the ground, so no stone lies in their way.
+      if (name === 'rocks' && foes.some((f) => f.kind === 'U' && x > f.l - 60 && x < f.r + 60)) continue;
       const a = stand(ctx, name, x, b.top - 3, 0.5);
+      if (name === 'rocks') perch(x, b.top + 24, 44);
+      else bend(a, 1, 1.2, a.width / 2 + 8);
       if (n % 2) a.scaleX = -1;
       keep(a, x, a.width / 2);
     }
@@ -1467,6 +1504,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   let prevFoot = startY;
   let stepDust = 0;
   let emberTime = 0;
+  let trailTime = 0;
   let look = 60, lead = 60;
   let camY = 0;
   let t = 0;
@@ -1569,7 +1607,8 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     rising = false;
     combo = 0;
     ctx.audio.play('hurt');
-    ctx.camera.shake(4, 0.15);
+    fox.flare = -0.5;
+    sparks.burst(EFFECT.nudge, body.x, body.y, { amount: 1.5, scale: 1.2 });
     sparks.burst('hit', body.x, body.y, { scale: 1.2 });
     sparks.burst('sparks', body.x, body.y, { amount: 0.7 });
     freeze();
@@ -1589,6 +1628,8 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     say(f.x, f.y + 40, '+50', PAL.gold);
     ctx.audio.play('stomp');
     sparks.burst('hit', f.x, f.y);
+    sparks.burst(EFFECT.scraps, f.x, f.y, { color: f.kind === 'U' ? ['#7a4fa8', '#a983d6', '#e0344b'] : ['#c9d2f0', '#8b97c9'] });
+    fox.flare = 0.6;
     sparks.burst('magic', f.x, f.y, { color: f.kind === 'U' ? ['#ffffff', '#ff8a7a'] : ['#ffffff', '#c9a8ff'] });
     freeze();
     if (f.kind === 'U' ? SHEETS.umbrella : SHEETS.moth) {
@@ -1621,6 +1662,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     const want = mode === 'play' && stun <= 0 ? ctx.input.stick('move').x : 0;
     const ground = mover.grounded;
     if (Math.abs(want) > 0.1) {
+      if (ground && want * body.vx < -150 && pose.face * want < 0) sparks.burst(EFFECT.skid, body.x + pose.face * 16, body.y - BODY_H / 2 + 5);
       pose.face = want > 0 ? 1 : -1;
       const reverse = want * body.vx < 0 ? 1.5 : 1;
       body.vx = approach(body.vx, want * RUN_SPEED, (ground ? ACCEL_GROUND : ACCEL_AIR) * reverse * dt);
@@ -1711,7 +1753,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       f.phase += dt;
       let squash = 1;
       const drawn = f.kind === 'U' ? SHEETS.umbrella : SHEETS.moth;
-      if (drawn) f.parts[0].scaleX = f.dir;
+      f.turn = (f.turn ?? f.dir) + (f.dir - (f.turn ?? f.dir)) * ease(12, dt);
       if (f.kind === 'U') {
         // Hops along: moves only while in the air, so its rhythm can be read.
         const beat = (f.phase * 1.5) % 1;
@@ -1719,8 +1761,13 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
         if (beat < 0.6) f.x += f.dir * 105 * dt;
         f.y = f.home + air * 20;
         if (drawn) animate(f.parts[0], beat >= 0.6 ? 'crouch' : beat < 0.12 ? 'spring' : 'air');
-        else squash = beat >= 0.6 ? 0.88 : 1.04;
+        // It gathers itself before each hop, stretches in the air and lands with a puff.
+        squash = beat >= 0.6 ? 1 - 0.13 * Math.sin(((beat - 0.6) / 0.4) * Math.PI) : 1 + 0.07 * Math.sin((beat / 0.6) * Math.PI);
+        if (drawn) f.parts[0].angle = -f.dir * air * 7;
+        if (f.down === false && beat >= 0.6) sparks.burst(EFFECT.step, f.x, f.home - 20, { amount: 2 });
+        f.down = beat >= 0.6;
       } else {
+        if (drawn) f.parts[0].angle = f.dir * Math.cos(f.phase * 2.2) * 9;
         f.x += f.dir * 62 * dt;
         f.y = f.home + Math.sin(f.phase * 2.2) * 26;
       }
@@ -1728,6 +1775,10 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       if (f.x > f.r) f.dir = -1;
       f.parts.forEach((a, i) => {
         a.x = f.x + (a.state.ox as number) * f.dir;
+        if (drawn) {
+          a.scaleX = (f.turn! < 0 ? -1 : 1) * Math.max(0.2, Math.abs(f.turn!)) * (f.kind === 'U' ? 2 - squash : 1);
+          a.scaleY = squash;
+        }
         a.y = f.y + (a.state.oy as number) * squash - (1 - squash) * 24;
         if (f.kind === 'W' && !drawn && i < 2) a.scaleY = 0.55 + 0.45 * Math.abs(Math.sin(f.phase * 13));
       });
@@ -1759,6 +1810,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       comboTime = 1.1;
       caught++;
       flame = Math.min(1, flame + FLAME_FIREFLY);
+      fox.flare = Math.min(1, fox.flare + 0.45);
       addScore(10 * combo);
       ctx.audio.play('fly' + combo, { volume: 0.55 });
       sparks.burst(EFFECT.glint, x, y);
@@ -1805,6 +1857,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       l.lit = true;
       from = l.x;
       flame = Math.min(1, flame + FLAME_CHECKPOINT);
+      fox.flare = 1;
       for (const a of l.light) {
         a.visible = true;
         a.alpha = 0;
@@ -1846,6 +1899,44 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     }
   };
 
+  /** Plants lean away as the fox runs through them, lanterns swing and spark when it brushes them. */
+  const giveWay = (dt: number): void => {
+    for (const b of bends) {
+      if (Math.abs(b.x - ctx.camera.x) > FULL_W / 2 + 80) continue;
+      const midY = b.y + b.up * b.half, dx = Math.abs(body.x - b.x);
+      let push = 0;
+      if (b.reach && mode !== 'fallen' && dx < b.reach + 20 && Math.abs(body.y - midY) < b.half + BODY_H / 2 + 6) {
+        push = clamp(body.vx / RUN_SPEED, -1, 1) * (1 - dx / (b.reach + 20)) * (b.up > 0 ? 26 : 60);
+        if (!b.used && dx < b.reach && Math.abs(body.vx) + Math.abs(body.vy) > 120) {
+          b.used = true;
+          sparks.burst(b.up > 0 ? EFFECT.leaves : EFFECT.nudge, b.x, midY);
+          if (b.up < 0 && mode === 'play') {
+            // The nudged lantern hands a little of its fire to the fox, once.
+            flame = Math.min(1, flame + FLAME_FIREFLY / 2);
+            fox.flare = Math.min(1, fox.flare + 0.4);
+            addScore(5);
+            ctx.audio.play('fly1', { volume: 0.35 });
+          }
+        }
+      } else if (dx > b.reach + 90 && b.up > 0) b.used = false;
+      // Plants lean with the push from their foot, lanterns swing with it from their hook.
+      b.v += ((-b.up * push - b.angle) * (b.up > 0 ? 70 : 26) - b.v * (b.up > 0 ? 9 : 2.2)) * dt;
+      b.angle += b.v * dt;
+      const deg = b.angle + Math.sin(t * 1.1 + b.phase) * b.wind, rad = (deg * Math.PI) / 180;
+      b.a.angle = deg;
+      b.a.x = b.x - Math.sin(rad) * b.half * b.up;
+      b.a.y = b.y + Math.cos(rad) * b.half * b.up;
+    }
+    for (const c of cloths) {
+      if (c.dip <= 0) continue;
+      c.dip = Math.max(0, c.dip - dt * 2.2);
+      // The upper edge stays under the paws, the fringe swings down and back.
+      const k = 1 + Math.sin(c.dip * Math.PI) * 0.35;
+      c.a.scaleY = k;
+      c.a.y = c.y - (k - 1) * (c.a.height / 2);
+    }
+  };
+
   /** Dust, embers and the squash of a landing, in proportion to the drop. */
   const effects = (dt: number, foot: number, onGround: boolean): void => {
     if (onGround && !wasGrounded && fallSpeed < -250) {
@@ -1854,6 +1945,9 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       fox.sy = 1 - 0.34 * k;
       ctx.audio.play('land', { volume: 0.35 + 0.4 * k });
       sparks.burst('dust', body.x, foot + 3, { color: DUST, scale: 0.6 + 0.6 * k });
+      const cloth = cloths.find((c) => Math.abs(c.top.y + 7 - foot) < 6 && Math.abs(body.x - c.top.x) < (c.top.width + BODY_W) / 2);
+      if (cloth) cloth.dip = 1;
+      else sparks.burst(EFFECT.leaves, body.x, foot + 3, { amount: 0.6 + k });
     }
     wasGrounded = onGround;
     if (!onGround) fallSpeed = body.vy;
@@ -1862,15 +1956,24 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       stepDust = 0.16;
       sparks.burst(EFFECT.step, body.x - pose.face * 14, foot + 4);
     }
+    if (!leaps && body.vy > 0 && mode === 'play') {
+      trailTime -= dt;
+      if (trailTime <= 0) {
+        trailTime = 0.025;
+        sparks.burst(EFFECT.trail, body.x - pose.face * 12, foot + 14);
+      }
+    }
     emberTime -= dt;
     if (flame > 0 && emberTime <= 0) {
       emberTime = 0.12;
       const l = fox.lamp(pose);
       sparks.burst(EFFECT.ember, l.x, l.y + 6, leaps ? {} : { color: FOXFIRE });
     }
+    if (IMAGES.fx_petal && ctx.random.chance(dt * 1.1)) sparks.burst(EFFECT.petal, ctx.camera.x + ctx.random.range(-W / 3, W / 2 + 80), ctx.camera.y + H / 2 + 20);
     if (mode === 'won' && modeTime > 0.4 && ctx.random.chance(dt * 5)) {
       sparks.burst(EFFECT.firework, goal.x + ctx.random.range(-360, 360), goal.y + ctx.random.range(170, 330), { color: ctx.random.pick([PAL.gold, PAL.foxfire, PAL.danger, PAL.firefly]) });
     }
+    giveWay(dt);
     for (const s of swayers) s.a.angle = Math.sin(t * 1.1 + s.phase) * 2.5;
   };
 
@@ -1946,7 +2049,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       prevFoot = foot;
       Object.assign(pose, { x: body.x, foot: body.y - BODY_H / 2, vx: body.vx, vy: body.vy, grounded: onGround, flame, hurt: stun > 0 });
       fox.step(pose, dt);
-      fox.setAlpha(mode === 'fallen' ? 0 : invuln > 0 && Math.floor(invuln * 16) % 2 ? 0.35 : 1);
+      fox.setAlpha(mode === 'fallen' ? 0 : invuln > 0 ? 1 - 0.45 * Math.min(1, invuln * 3) : 1);
       moveCamera(dt);
       showSigns(dt);
       drawHud(dt);
