@@ -1,0 +1,5 @@
+{
+  "print-ja": { "from": "kaiseitokumin", "to": "print-ja.ttf" },
+  "print-zh": { "from": "notoserifsc", "to": "print-zh.ttf", "weight": 800 },
+  "body": { "from": "lxgwwenkai", "to": "body.ttf" }
+}
