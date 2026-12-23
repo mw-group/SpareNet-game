@@ -171,12 +171,12 @@ export class Climb {
   private stale = false;
   /** The first room says what to do until its lamp is lit. */
   private teach: { walk: string; pick: string } | null = null; private touched: unknown = null;
-  private close(): void { this.page = null; this.busy = 0.12; this.shownHp = -1; if (this.stale) { this.stale = false; this.drawBoard(); } }
+  private close(): void { this.page = null; this.ctx.platform.mayLeave(false); this.busy = 0.12; this.shownHp = -1; if (this.stale) { this.stale = false; this.drawBoard(); } }
   rest(): void {
     if (this.page || this.busy > 0.2) return;
     const book = (): void => this.open(bookSheet(this.ctx, this.lang, this.kept.notes, ofGrade(this.kept.notes.grade).map((k) => k.id), yearName(this.kept.notes.grade, this.lang), again));
     const again = (): void => this.open(pauseSheet(this.ctx, this.lang, this.gear, () => { this.dressHero(); again(); }, () => this.close(), book, () => this.leave()));
-    again();
+    again(); this.ctx.platform.mayLeave(true);
   }
 
   private shout(text: string, x: number, y: number, size: number, long = 1, color: Color = PAL.gold): void {
