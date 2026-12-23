@@ -32,7 +32,7 @@ export class Water {
     const cuts = [...new Set([...Array.from({ length: Math.ceil((t.marks.length - 1) / 10) }, (_, i) => i * 10), ...t.falls.map((f) => f.s), t.marks.length - 2])].sort((a, b) => a - b);
     cuts.slice(0, -1).forEach((a, i) => {
       const b = cuts[i + 1];
-      this.queue.push({ s: a, make: () => { reach(s, 'reach' + a, t, a, b, mood); return [{ thing: this.put('reach' + a, a, 0), end: b }]; } });
+      this.queue.push({ s: a, make: () => { const lamps = reach(s, 'reach' + a, t, a, b, mood); return [{ thing: this.put('reach' + a, a, 0), end: b, more: lamps ? [this.put(`reach${a}lamps`, a, 0)] : [] }]; } });
     });
     t.spots.forEach((p, i) => this.queue.push({ s: p.s, make: () => { spotModel(s, 'spot' + i, t, i); const list: Held[] = [{ thing: this.put('spot' + i, p.s, 0), end: p.s + p.len }]; if (p.sun) list.push({ thing: this.put(`spot${i}rays`, p.s, 0), end: p.s + p.len }); return list; } }));
     t.falls.forEach((f, i) => this.queue.push({ s: f.s - 8, make: () => { const m = markAt(t, f.s - 0.5); fallModel(s, 'fall' + i, m.half, f.x, f.hw); return [{ thing: this.put('fall' + i, f.s - 0.5, 0, 0, true), end: f.s + 3 }]; } }));
@@ -44,7 +44,7 @@ export class Water {
     this.queue.push({ s: t.finish, make: () => [{ thing: this.put('goal', t.finish, 0, 0, true), end: t.finish + 3 }] });
     this.queue.sort((a, b) => a.s - b.s);
     race.boats.forEach((_, i) => {
-      const joint = s.add(null), paper = s.add(`boat${i}-0`, { parent: joint });
+      const joint = s.add(null), paper = s.add(`+boat${i}-0`, { parent: joint });
       s.add('crew' + i, { parent: joint, y: 0.12, z: -1.02, scale: 1.1 }); s.add('shine', { parent: joint, y: 0.02, scale: 1 });
       const dream = s.add('dream', { y: 1.5, visible: false });
       this.hulls.push({ joint, paper, dream, tilt: 0, dip: 0, hop: 0, y: 0, foam: 0, stage: 0 });
@@ -89,7 +89,7 @@ export class Water {
       this.set(h.joint, s, b.x, h.y - m.y - 0.02 - h.dip + Math.sin(this.time * 3.1 + i * 2) * 0.04 * rough, Math.atan2(b.vx, Math.max(5, b.v)));
       h.joint.rz = -h.tilt + Math.sin(this.time * 2.3 + i) * 2 * rough; h.joint.rx = Math.sin(this.time * 2.7 + i * 1.3) * 2.5 * rough + h.hop * 3;
       const k = b.wet < 0.3 ? 0 : b.wet < 0.65 ? 1 : 2;
-      if (k !== h.stage) { h.stage = k; h.paper.model(`boat${i}-${k}`); }
+      if (k !== h.stage) { h.stage = k; h.paper.model(`+boat${i}-${k}`); }
       h.dream.visible = !!dreams[i] && !b.time;
       if (h.dream.visible) { this.set(h.dream, s, b.x + 0.2, h.y - m.y + 1.5 + Math.sin(this.time * 5) * 0.06); }
       h.foam -= dt * b.v;

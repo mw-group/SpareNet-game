@@ -1,6 +1,6 @@
 # 《纸船竞渡》 / 紙ふねレース / Paper Boats: pictures
 
-The game is complete without pictures: `look.ts` builds every 3D model from simple parts.
+The 3D models come from Blender, see the end of this file.
 Only the cover for the site is still to be drawn. It does not go into the game.
 
 | file | size | transparent | what |
@@ -19,3 +19,8 @@ Card colours: `#2b6f86` (stream) and `#ef5b45` (ladybird red).
 - 样子写在 `skin.ts`，特效在 `effects.ts`，按钮和面板在 `panel.ts`。
 
 图片（提示词在 `../art-tool/manifests/paper-boats.json`）：`btn-main`、`btn-side`、`tile`、`panel`、`plaque`、`bar`、`star`、`ic-drop`、`map-bg`。`w-splash`、`w-foam`、`w-glint`、`w-drop` 与《潮光》相同，是白色特效图，颜色由游戏上。
+
+## 模型（Blender）
+
+- 四种颜色的纸船（每只三个湿度）、四位小船员、鸭子、石头、荷叶荷花、岸上的花草蘑菇、瓶盖、灯笼、终点彩旗：`blender/garden.py`；共用的做法在 `../art-tool/blender/`。水面、河岸、急流和光要跟着小溪弯，所以在 `look.ts` 里做。
+- 重做：`/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P games/subgame/paper-boats/blender/garden.py -- duck crew1 --look 预览图文件夹`，不写名字就全部重做；结果写进 `assets/*.glb`，再重新编译。

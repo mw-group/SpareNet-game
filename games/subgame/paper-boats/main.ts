@@ -5,7 +5,7 @@
 // look.ts every model, water.ts the stream on the screen, play.ts one race, panel.ts the buttons, text.ts the
 // words. check-streams.mjs races every stream by itself.
 import { defineGame, type Ctx } from '../../../engine/api/core';
-import { H, PAL, W } from './look';
+import { H, MODELS, PAL, W } from './look';
 import { PETALS } from './effects';
 import { Panel, dress } from './panel';
 import { Play, clock, loadSaved } from './play';
@@ -36,7 +36,7 @@ function menuStep(ctx: Ctx, dt: number): void {
 
 export default defineGame({
   screen: { width: W, height: H, orientation: 'portrait' },
-  assets: { images: IMAGES, fonts: FONTS, sounds: Object.fromEntries(sfx.map((n) => [n, `sfx/${n}.wav`])), music: { stream: 'sfx/stream.wav' } },
+  assets: { models: MODELS, images: IMAGES, fonts: FONTS, sounds: Object.fromEntries(sfx.map((n) => [n, `sfx/${n}.wav`])), music: { stream: 'sfx/stream.wav' } },
   actions: {
     left: { kind: 'button', label: '←', keys: ['ArrowLeft', 'KeyA'] }, right: { kind: 'button', label: '→', keys: ['ArrowRight', 'KeyD'] },
     up: { kind: 'button', label: '↑', keys: ['ArrowUp'] }, down: { kind: 'button', label: '↓', keys: ['ArrowDown'] },
