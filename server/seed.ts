@@ -7,7 +7,7 @@ import { INVITE_CREDIT_MICRO } from './app.ts';
 const STUDIO = 'metaware-studio';
 
 const LAUNCH = [
-  { id: 'meteor', title: 'Star Catcher', blurb: 'Dodge the falling meteors and catch the stars. Dash through danger to keep your combo.', category: 'arcade', orientation: 'portrait', a: '#3b2a8f', b: '#0b0e2a', minutes: 3 },
+  { id: 'meteor', title: 'Star Catcher', blurb: 'A small bear catches falling stars and sends them home, until a whole picture shines in the sky. Twelve nights and an endless one.', category: 'arcade', orientation: 'portrait', a: '#1d4a52', b: '#f0805a', minutes: 4 },
   { id: 'hyakki', title: 'Hyakki: Night Parade', blurb: 'Your talismans fly on their own. You just have to move. Dodge the parade, collect souls, pick new powers, and last five minutes until dawn, or banish the Lord of the Night.', category: 'action', orientation: 'portrait', a: '#141a33', b: '#f07a3c', minutes: 5 },
   { id: 'midnight-yatai', title: 'Midnight Yatai', blurb: 'Match ingredients to cook for the guests of a tiny late-night food stall. 20 nights of orders, skewers, embers and one very big pot.', category: 'puzzle', orientation: 'portrait', a: '#d8432f', b: '#241a3f', minutes: 5, screen: [720, 1360] },
   { id: 'kitsunebi', title: 'Foxfire Festival', blurb: 'A small fox carries a lantern through a night festival. Follow the fireflies, stomp the ghosts and reach the shrine before the light goes out.', category: 'platformer', orientation: 'landscape', a: '#1f1c52', b: '#ffb84d', minutes: 5 },
