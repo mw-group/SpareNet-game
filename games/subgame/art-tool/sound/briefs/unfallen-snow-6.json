@@ -1,0 +1,33 @@
+{
+ "title": "The Unfallen Snow, chapter 6 and the epilogue",
+ "zh": "未落的雪 · 第六章与尾声",
+ "game": "Wishes for the last part of the story, to be added to unfallen-snow.json (same game, same family of pieces). Everything here can be played without them: the places are silent or use the pieces that exist.",
+ "player": "Has walked for three hours to get here. Wants to know how it ends, and does not want it to end.",
+ "mood": "Few words and long silences. The music must leave room for them: it comes late, stops early, and never tells the player what to feel.",
+ "music": [
+  {
+   "name": "hut",
+   "seconds": 80,
+   "what": "Winter's house: one room at the top of the mountain, a candle that gives no warmth, three thousand little snow figures on the shelves, one for every evening. A mother and daughter see each other for the first time in ten years and do not know where to begin. It starts only after the first silence. Shy, close, almost nothing; the lullaby is there, but nobody dares to hum it to the end. It must never get in the way of reading.",
+   "zh": "冬的家"
+  },
+  {
+   "name": "rope",
+   "seconds": 96,
+   "what": "The fight against the great rope, twisted out of ten thousand cut promises that belong to nobody any more, with the man who made it caught inside. Not evil: ten thousand voices that all want to go home and pull in different directions. Heavy, crowded and sad, it draws tighter and tighter; for a moment one single voice can be made out, then it is lost again in the others.",
+   "zh": "巨绳"
+  },
+  {
+   "name": "tomorrow",
+   "seconds": 70,
+   "what": "The very last scene, the next autumn: the daughter ties a red cord round her mother's wrist and is the one who goes away this time. The same lullaby as on the title picture, but now somebody hums it on the way out of the door, awake and in a good mood. It may end in the open, like a path going round a corner.",
+   "zh": "第二年秋天"
+  }
+ ],
+ "sounds": [
+  { "name": "snowpress", "seconds": 1.8, "what": "Ten years of snow settle on one cord that four people hold: a deep soft weight coming down, felt more than heard, no crash and no fright. Heard about eight times in five minutes.", "zh": "雪压下来" },
+  { "name": "cordtight", "seconds": 0.8, "what": "A cord comes up out of the valley and is pulled tight: somebody far away has taken hold as well. Heard nineteen times in a row, each time it should do one good.", "zh": "又一根绳子拉紧" },
+  { "name": "flake", "seconds": 2.5, "what": "The first snowflake in ten years. The player has waited three hours for it, and it is nearly nothing: a tiny cold touch in complete silence.", "zh": "第一片雪" },
+  { "name": "lift", "seconds": 3.5, "what": "The whole weight of the snow lets go upwards, because a new promise holds it now. A long breath out after holding one's breath for minutes.", "zh": "雪升回去" }
+ ]
+}

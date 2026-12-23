@@ -61,15 +61,19 @@ export class Hold {
   /** Who comes in which round. */
   private list: Helper[][] = WEIGHT.map(() => []);
 
+  /** How many came because of a promise kept: for them the snow is a little heavier in the end, though never by as much as they hold. */
+  private extra = 0;
+
   /** `tries`: how often it has come down already; each time everybody holds a little better. */
   constructor(came: (when: string) => boolean, tries = 0) {
     this.strong = [4, 4, 4, 4].map((n) => n + tries);
     const all = HELPERS.filter((h) => came(h.when)), last = all.pop();
+    this.extra = all.filter((h) => h.when).length;
     // Spread evenly, in the order of the story; Winter comes when everybody is there.
     all.forEach((h, i) => this.list[Math.floor((i * (WEIGHT.length - 1)) / all.length)].push(h));
     if (last) this.list[WEIGHT.length - 1].push(last);
   }
-  get weight(): number[] { return WEIGHT[this.round]; }
+  get weight(): number[] { const more = Math.round((this.extra * this.round * 0.15) / (WEIGHT.length - 1)); return WEIGHT[this.round].map((n) => n + more); }
   coming(): Helper[] { return this.list[this.round]; }
   /** Those who come always are strong; everybody else helps as much as he can. */
   worth(h: Helper): number { return h.when ? 1 : 2; }

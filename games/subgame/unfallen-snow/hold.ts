@@ -9,7 +9,7 @@ import { CREAM, easeOut, Figure, GOLD, Heap, HUE, INK, L, lengthOf, THREAD, type
 import { SIZES } from './look';
 import { explain } from './menu';
 import { hear } from './sounds';
-import { has, save, type Game } from './state';
+import { has, type Game } from './state';
 import { VOWS_TEXT, type Line } from './words';
 
 const PLACES = [-420, -140, 140, 420], WHO = ['iori', 'doran', 'piri', 'pell'], TALL = [220, 246, 216, 250], GROUND = -200;
@@ -21,10 +21,10 @@ const TIE: Line = ['Whom do you tie it to?', 'だれに結ぶ？', '系到谁身
 const PRESS: Line = ['Hold!', '持ちこたえる', '撑住！'];
 const AGAIN: Line = ['Nobody has let go. Once more.', 'だれも、手をはなしていない。もう一度。', '谁也没有放手。再来一次。'];
 const NOTES: Record<string, Line> = {
-  whole: ['Nothing sinks this time.', '今回は、しずまない', '这一次不会往下沉'],
-  stand: ['Strength to spare is shared.', 'あまった力を、分けあう', '多出来的力气分给大家'],
-  back: ['Next time all are stronger.', '次は、みんな強くなる', '下一次大家都更有力'],
-  arrive: ['Then the snow rises again.', 'そのあと、雪がもどる', '之后雪会升回去一些'],
+  whole: ['Nothing sinks', 'しずまない', '这次不下沉'],
+  stand: ['Strength is shared', '力を分けあう', '力气分着用'],
+  back: ['Stronger next time', '次は、強くなる', '下次更有力'],
+  arrive: ['The snow rises', '雪が、上がる', '雪升回去一点'],
 };
 const found = (h: Helper): string => h.pic.filter((p) => SIZES[p])[0] ?? 'knot';
 const came = (g: Game) => (when: string): boolean => holds(when, (f) => has(g, f));
@@ -120,8 +120,8 @@ class Trial {
     strip.clear();
     hear(s.ctx, 'thread', { volume: 0.5 });
     const face = strip.add(s.pic(pic, -540, -290, L.panel, k)), name = s.line(who.name), line = s.line(who.say);
-    const words = [strip.add(s.text(-440, -258, name, 23, GOLD, L.panel, 'left')), strip.add(s.text(-440, -304, line, Math.min(32, 640 / Math.max(1, lengthOf(line, 1))), CREAM, L.panel, 'left'))];
-    const ask = strip.add(s.text(430, -290, s.line(TIE), 24, '#c9d2d6', L.panel));
+    const words = [strip.add(s.text(-440, -256, name, 26, GOLD, L.panel, 'left')), strip.add(s.text(-440, -304, line, Math.min(32, 640 / Math.max(1, lengthOf(line, 1))), CREAM, L.panel, 'left'))];
+    const ask = strip.add(s.text(430, -290, s.line(TIE), 28, '#c9d2d6', L.panel));
     void s.run(0.35, (t) => { for (const a of [face, ...words, ask]) if (a.alive) a.alpha = t; });
     const need = h.weight.map((n, i) => n - h.holding(i)), worst = need.indexOf(Math.max(...need));
     let open = true;
@@ -147,7 +147,7 @@ class Trial {
     if (!h.over().some((n) => n > 0) || h.said.every((v) => v)) return;
     await new Promise<void>((done) => {
       SAYS.forEach((id, i) => strip.add(s.button({
-        x: -515 + i * 246, y: -290, w: 238, h: 96, label: s.line(VOWS_TEXT[id][0]), note: s.line(NOTES[id]), size: 23, off: h.said[i], layer: L.panel, tag: 'say-' + id,
+        x: -515 + i * 246, y: -290, w: 238, h: 96, label: s.line(VOWS_TEXT[id][0]), note: s.line(NOTES[id]), size: 21, off: h.said[i], layer: L.panel, tag: 'say-' + id,
         go: () => { h.say(i); hear(s.ctx, 'vow', { volume: 0.8 }); void this.speak(i); strip.clear(); done(); },
       })));
       strip.add(s.button({ x: 512, y: -290, w: 210, h: 96, label: s.line(PRESS), red: true, layer: L.panel, tag: 'press', go: () => { strip.clear(); done(); } }));
@@ -183,7 +183,6 @@ class Trial {
     const { s } = this, h = new Heap(), white = h.add(s.box(0, 0, 1700, 1000, '#e9f0f4', L.panel + 20));
     await s.run(1.2, (k) => { white.alpha = k; });
     h.add(s.text(0, 60, s.line(AGAIN), 34, INK, L.panel + 21));
-    save(s.ctx, this.g);
     await new Promise<void>((done) => {
       h.add(s.button({ x: 0, y: -50, w: 260, h: 76, label: s.say('ok'), red: true, layer: L.panel + 21, tag: 'ok', go: () => done() }));
       if (s.ctx.input.device !== 'touch') s.lead('ok');

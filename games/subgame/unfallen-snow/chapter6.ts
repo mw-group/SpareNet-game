@@ -231,10 +231,10 @@ export const CHAPTER6: Chapter = {
         { goal: ['Give Winter an answer', '冬に、こたえる', '回答冬'] },
       ] }],
       things: [
-        { id: 'saya', x: 480, z: 0.35, pic: 'h-saya', tall: 246, verb: 'talk', do: [
+        { id: 'saya', x: 1190, z: 0.45, pic: 'h-saya', tall: 246, left: true, verb: 'talk', do: [
           { when: 'new6', then: [], else: [['saya', 'I can\'t say it for you. I\'ve already said two.', 'わたしは、言えないの。もう、ふたつも言っちゃったから。', '这句话我不能替你说。我已经说过两句了。']] },
         ] },
-        { id: 'corvin', x: 330, z: 0.2, pic: 'n-corvin', tall: 268, verb: 'talk', do: [
+        { id: 'corvin', x: 200, z: 0.2, pic: 'n-corvin', tall: 268, verb: 'talk', do: [
           { when: 'new6', then: [], else: [['corvin', 'I have a pair of silver scissors in my pocket. I should like not to be asked for them.', '懐に、銀のはさみがあります。どうか、貸せと言わないでください。', '我口袋里有一把银剪刀。但愿没有人问我要。']] },
         ] },
         { id: 'winter', x: 1010, z: 0.35, pic: 'n-winter', tall: 330, left: true, verb: 'talk', when: '!new6', do: [
@@ -285,7 +285,7 @@ export const CHAPTER7: Chapter = {
         { goal: ['Bring her to the door', '戸口まで、送っていく', '陪她走到家门口'] },
       ] }],
       things: [
-        { id: 'winter', x: 1760, z: 0.3, pic: 'n-winter', tall: 330, left: true, verb: 'talk', do: [
+        { id: 'winter', x: 1980, z: 0.2, pic: 'n-winter', tall: 330, left: true, verb: 'talk', do: [
           ['winter', 'Go on. I\'m good at this.', '行って。ぼく、待つのは得意なんだ。', '去吧。等人我很在行。'],
         ] },
         { id: 'kit', x: 980, z: 0.7, pic: 'n-kit', tall: 170, verb: 'talk', do: [
@@ -345,7 +345,7 @@ export const CHAPTER7: Chapter = {
       name: ['Hearthlee', 'ヒダマリ村', '向阳坪'], pic: 'bg-village', width: 2160, floor: [-160, -315], tint: '#1f2a4448', snowWhen: 'f:first7:first7',
       first: [{ id: 'first7', do: [
         { light: 1.6 }, { wait: 2.4 },
-        { snow: 1 }, { wait: 3 },
+        { snow: 1 }, { wait: 6.5 },
         { music: 'firstsnow' }, { snow: 2 }, { wait: 2.6 },
         ['kit', 'Iori! Something\'s coming off the sky!', 'イオリねえちゃん！　空から、なんか、はがれてきた！', '伊织姐姐！天上有东西掉下来了！'],
         ['iori', 'Hold out your hand.', '手を、出してごらん。', '把手伸出来。'],
@@ -358,14 +358,14 @@ export const CHAPTER7: Chapter = {
         { id: 'door', x: 210, z: 0, verb: 'enter', when: 'bye7', do: [{ go: 'home7', at: 330 }] },
         { id: 'kit', x: 620, z: 0.7, pic: 'n-kit', tall: 170, verb: 'talk', do: [['kit', 'I\'ve eaten four.', 'もう四つ食べた。', '我已经吃了四片。']] },
         { id: 'miller', x: 1080, z: 0.25, pic: 'n-hobb', tall: 256, verb: 'talk', do: [['miller', 'Ten years I\'ve said we\'re lucky.', '十年間、うちの村はついてるって言ってきたがね。', '我说了十年，咱们村运气好。'], ['miller', '…Well. So we are.', '……まあ、ついてるよな。', '……是啊，运气是好。']] },
-        { id: 'winter', x: 1760, z: 0.3, pic: 'n-winter', tall: 330, left: true, verb: 'talk', when: '!bye7', do: [
+        { id: 'winter', x: 1980, z: 0.2, pic: 'n-winter', tall: 330, left: true, verb: 'talk', when: '!bye7', do: [
           ['winter', 'Did she get in?', '入れた？', '她进去了吗？'],
           ['iori', 'Before the first flake.', 'ひとひらめが、落ちるまえに。', '第一片落下来以前。'],
           { wait: 1.8 },
           ['winter:glad', 'Good.', 'よかった。', '那就好。'],
           { wait: 1 },
           ['winter', 'Next year I\'d like one with no goose in it.', '来年は、ガチョウの出てこないお話がいいな。', '明年，我想听一个没有鹅的故事。'],
-          { walk: 'winter', to: 2120 }, { set: 'bye7' }, { goal: ['Go in to the others', 'みんなのところへ、帰る', '回屋里去'] },
+          { walk: 'winter', to: 2300 }, { set: 'bye7' }, { goal: ['Go in to the others', 'みんなのところへ、帰る', '回屋里去'] },
         ] },
       ],
       ways: [],
@@ -375,6 +375,7 @@ export const CHAPTER7: Chapter = {
     attic7: {
       name: ['The Attic', '屋根裏部屋', '阁楼'], pic: 'bg-attic', width: 1440, floor: [-170, -310], scale: 1.12, music: 'firstsnow', air: 'dust',
       first: [{ id: 'attic7', do: [
+        { dark: 0 }, { part: 'doran' }, { part: 'piri' }, { light: 0.8 }, { wait: 0.6 },
         ['pell', 'So this is the place.', 'ここで、ございますか。', '就是这里了。'],
         { wait: 1 },
         ['pell', 'Miss Iori, would you stand by the window? I should like to do this properly.', 'イオリさま、窓のそばへ。きちんと、いたしとうございます。', '伊织小姐，请您站到窗边。我想按规矩来。'],
@@ -390,18 +391,18 @@ export const CHAPTER7: Chapter = {
           ['pell', 'Ten years and one hour late. I do apologise.', '十年と一時間の、遅れでございます。申しわけございません。', '迟了十年零一个钟头。实在抱歉。'],
           { set: 'letter7' }, { goal: ['Pell wants to ask something', 'ペルが、何か言いたそう', '佩尔有话要说'] },
         ] },
-        { id: 'chair7', x: 940, z: 0.35, verb: 'talk', when: 'letter7 & !rest7', do: [
+        { id: 'chair7', x: 1118, z: 0.35, verb: 'talk', when: 'letter7 & !rest7', do: [
           ['pell', 'That was the last round.', '最後の配達が、すみました。', '最后一趟，送完了。'],
           { wait: 1.4 },
           ['pell', 'Would you mind very much if I sat down?', 'すわっても、よろしゅうございますか。', '我可以坐下来吗？'],
           { ask: [['"Please do."', '「どうぞ」', '“请坐。”'], ['"Take the chair by the window."', '「窓ぎわの椅子に、どうぞ」', '“坐窗边那把椅子吧。”']], then: [[], []] },
-          { music: null }, { dark: 1.6 }, { part: 'pell' }, { set: 'rest7' }, { wait: 1.6 }, { light: 2.2 }, { wait: 2.4 },
+          { music: null }, { dark: 1.6 }, { part: 'pell' }, { walk: 'iori', to: 900 }, { face: 'iori', left: false }, { set: 'rest7' }, { wait: 1.6 }, { light: 2.2 }, { wait: 2.4 },
           ['', 'It looks as if somebody had come home and hung his coat over a chair.', 'だれかが帰ってきて、外套を椅子にかけた。そんなふうに、見えた。', '看上去，就像有人回到家，把大衣搭在了椅背上。'],
           { goal: null },
         ] },
-        { id: 'coat7', x: 940, z: 0.35, pic: 'n-pellrest', tall: 236, verb: 'look', when: 'rest7', do: [
+        { id: 'coat7', x: 1118, z: 0.34, pic: 'n-pellrest', tall: 236, verb: 'look', when: 'rest7', do: [
           ['iori', 'Good night, Pell.', 'おやすみなさい、ペルさん。', '晚安，佩尔。'],
-          { wait: 1.8 }, { dark: 1.8 }, { wait: 1.4 }, { part: 'doran' }, { part: 'piri' }, { go: 'white7', at: 330 },
+          { wait: 1.8 }, { dark: 1.8 }, { wait: 1.4 }, { go: 'white7', at: 330 },
         ] },
       ],
       ways: [],

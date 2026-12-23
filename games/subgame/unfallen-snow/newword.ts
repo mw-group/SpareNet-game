@@ -31,12 +31,12 @@ export async function newword(s: Stage): Promise<void> {
   s.deep++;
   s.steer = true;
   s.onUse = s.onBack = s.onGround = null;
-  const veil = all.add(s.box(0, 0, 1700, 1000, '#141d26e0', L.talk + 40)), face = all.add(s.pic('p-winter', -500, 60, L.talk + 41, 0.74));
+  const veil = all.add(s.box(0, 0, 1700, 1000, '#141d26e0', L.talk + 40)), face = all.add(s.pic('p-winter', -440, 86, L.talk + 41, 0.74));
   await s.run(0.7, (k) => { veil.alpha = k; face.alpha = k; });
   const say = (l: Line): void => {
     told.clear();
     const rows = wrap(s.line(l), 28, 760).split('\n');
-    rows.forEach((r, i) => told.add(s.text(-330, 60 + (rows.length - 1) * 19 - i * 38, r, 28, CREAM, L.talk + 42, 'left')));
+    rows.forEach((r, i) => told.add(s.text(-280, 60 + (rows.length - 1) * 19 - i * 38, r, 28, CREAM, L.talk + 42, 'left')));
   };
   /** The sentence as far as it is tied, with the cord under it. */
   const show = (n: number): void => {
@@ -59,9 +59,8 @@ export async function newword(s: Stage): Promise<void> {
     let open = true;
     const n = await new Promise<number>((done) => {
       TABLE.forEach((id, i) => {
-        if (gone.indexOf(id) >= 0) return;
         const c = id < 5 ? RIGHT[id] : WRONG[id - 5];
-        cards.add(s.button({ x: (i % 3 - 1) * 400, y: -100 - Math.floor(i / 3) * 98, w: 384, h: 88, label: s.line(c.say).replace(/[、。]$/, ''), note: s.line(c.from), size: 25, layer: L.talk + 44, tag: 'word' + id, go: () => { if (open) { open = false; done(id); } } }));
+        cards.add(s.button({ x: (i % 3 - 1) * 400, y: -100 - Math.floor(i / 3) * 98, w: 384, h: 88, label: s.line(c.say).replace(/[、。]$/, ''), note: s.line(c.from), size: 25, layer: L.talk + 44, tag: 'word' + id, off: gone.indexOf(id) >= 0, go: () => { if (open) { open = false; done(id); } } }));
       });
       if (s.ctx.input.device !== 'touch') s.lead('word' + TABLE.filter((id) => gone.indexOf(id) < 0)[0]);
     });
@@ -71,14 +70,16 @@ export async function newword(s: Stage): Promise<void> {
     else { gone = [...gone, n]; say(WRONG[n - 5].reply); }
   }
   told.clear();
-  await s.wait(1.2);
+  await s.wait(0.5);
+  await s.run(0.9, (k) => { face.alpha = 1 - k; });
+  await s.wait(0.6);
   const knot = all.add(s.pic('x-newknot', 60, -40, L.talk + 45));
   hear(s.ctx, 'vow', { volume: 0.9 });
   await s.run(1.4, (k) => { knot.alpha = k; knot.scaleX = knot.scaleY = 0.7 + 0.5 * easeOut(k); });
   s.fx.burst(FX.kept, 60, -40, { layer: L.talk + 46 });
   await s.wait(2.6);
   line.clear();
-  await s.run(0.9, (k) => { for (const a of [veil, face, knot]) a.alpha = 1 - k; });
+  await s.run(0.9, (k) => { for (const a of [veil, knot]) a.alpha = 1 - k; });
   all.clear();
   s.deep--;
   s.steer = was.steer; s.onUse = was.use; s.onBack = was.back; s.onGround = was.ground;

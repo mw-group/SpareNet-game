@@ -1,0 +1,256 @@
+{
+ "game": "unfallen-snow-6",
+ "style": "Gouache and coloured pencil picture book illustration on slightly rough paper, soft overcast light from the upper left, calm clear shapes, muted palette of slate blue, moss green, old wood brown and cream, warm ochre accents. No outlines in black. No text, no letters, no logo, no border. Original design, not resembling any existing character or brand.",
+ "items": [
+  {
+   "name": "p-saya",
+   "file": "../unfallen-snow/assets/p-saya.png",
+   "size": [
+    360,
+    420
+   ],
+   "prompt": "Drawn already.",
+   "transparent": true
+  },
+  {
+   "name": "p-corvin",
+   "file": "../unfallen-snow/assets/p-corvin.png",
+   "size": [
+    360,
+    420
+   ],
+   "prompt": "Drawn already.",
+   "transparent": true
+  },
+  {
+   "name": "bg-village",
+   "file": "../unfallen-snow/assets/bg-village.png",
+   "size": [
+    2160,
+    720
+   ],
+   "prompt": "Drawn already.",
+   "transparent": false
+  },
+  {
+   "name": "bg-stairs",
+   "file": "../unfallen-snow/assets/bg-stairs.png",
+   "size": [
+    2160,
+    720
+   ],
+   "prompt": "High on an enormous white mountain at early morning: behind the walkway very wide old stone steps, half buried in deep blue-white snow, climb slowly from the lower left to the upper right between snow-laden rocks; at the far left an old stone gate, here and there a leaning wooden rail post with a frayed pale cord, at the far right the dark blue entrance of an ice cave. Low over everything the flat underside of an immense heavy motionless snow cloud fills the whole sky, pale grey and soft. Seen straight from the side like a wide theatre stage. The lowest third of the picture is a flat, plain, empty walkway of firm smooth blue-white snow, from the left edge to the right edge, calm and free of objects. No people, no animals. There is no red anywhere in the picture.",
+   "transparent": false
+  },
+  {
+   "name": "bg-corridor",
+   "file": "../unfallen-snow/assets/bg-corridor.png",
+   "size": [
+    2160,
+    720
+   ],
+   "prompt": "The inside of a long high corridor of clear old ice, blue and pale green light falling through the ice from above: smooth ice walls like tall windows, and deep inside the ice hang hundreds of thin pale threads and small knots, frozen while drifting; a few smooth icicles from the ceiling, an ice bench at the left middle, a wide bright opening with white daylight at the far right. Seen straight from the side like a wide theatre stage. The lowest third of the picture is a flat, plain, empty walkway of smooth milky ice, from the left edge to the right edge, calm and free of objects. No people, no animals. There is no red anywhere in the picture.",
+   "transparent": false
+  },
+  {
+   "name": "bg-hut",
+   "file": "../unfallen-snow/assets/bg-hut.png",
+   "size": [
+    1440,
+    720
+   ],
+   "prompt": "The inside of a very small old wooden mountain hut with walls frosted white, calm cold daylight: on all walls narrow shelves up to the ceiling with thousands of tiny thumb-high figures made of snow, neatly side by side, in the middle a small wooden table with one candle and two chairs facing each other, one ordinary chair and one very high chair, a small square window full of white light at the left, a low wooden door at the far right. Seen straight from the side like a wide theatre stage. The lowest third of the picture is a flat, plain, empty walkway of pale frosted wooden floor boards, from the left edge to the right edge, calm and free of objects. No people, no animals. There is no red anywhere in the picture.",
+   "transparent": false
+  },
+  {
+   "name": "bg-summit",
+   "file": "../unfallen-snow/assets/bg-summit.png",
+   "size": [
+    1440,
+    720
+   ],
+   "prompt": "The broad flat top of an enormous snow mountain, open to all sides, far blue mountain ranges and tiny valleys deep below in clear morning light at the horizon; at the far left a very small snowed-in wooden hut. The upper half of the picture is only calm pale empty sky. Seen straight from the side like a wide theatre stage. The lowest third of the picture is a flat, plain, empty walkway of clean smooth untouched snow, from the left edge to the right edge, calm and free of objects. No people, no animals. There is no red anywhere in the picture.",
+   "transparent": false
+  },
+  {
+   "name": "bg-attic",
+   "file": "../unfallen-snow/assets/bg-attic.png",
+   "size": [
+    1440,
+    720
+   ],
+   "prompt": "The inside of a small cosy attic room under a sloping roof with old beams: a big round window in the middle through which soft falling snow and a pale evening sky are seen, below it a child's narrow bed with a patchwork blanket in ochre and slate blue, a small wooden chair beside it, a shelf with a wooden toy sledge and balls of wool, an iron coat hook on the slope of the roof, a warm oil lamp, the upper end of a ladder at the far left. Seen straight from the side like a wide theatre stage. The lowest third of the picture is a flat, plain, empty walkway of old warm wooden floor boards, from the left edge to the right edge, calm and free of objects. No people, no animals. There is no red anywhere in the picture.",
+   "transparent": false
+  },
+  {
+   "name": "bg-white",
+   "file": "../unfallen-snow/assets/bg-white.png",
+   "size": [
+    2160,
+    720
+   ],
+   "prompt": "The very same village street in the early morning after the first snowfall: every roof, fence, the well and the mill wheel carry a soft thin layer of fresh snow, warm light in the windows, a pale rose and blue clear sky, the tall mountain far behind is clear and has no cloud above it. Seen straight from the side like a wide theatre stage. The lowest third of the picture is a flat, plain, empty walkway of fresh thin white snow without any footprint, from the left edge to the right edge, calm and free of objects. No people, no animals. There is no red anywhere in the picture.",
+   "transparent": false,
+   "ref": "bg-village",
+   "refUse": "same"
+  },
+  {
+   "name": "bg-autumn",
+   "file": "../unfallen-snow/assets/bg-autumn.png",
+   "size": [
+    2160,
+    720
+   ],
+   "prompt": "A mountain path between tall cedar trees on a bright late autumn day, golden light between the trunks, mossy green bank, ochre and copper coloured leaves on the ground, dry grass; no snow at all on the path. At the far left a mossy boundary stone. Between the trees at the right one sees far away an enormous white mountain under a wide clear blue sky without a cloud. Seen straight from the side like a wide theatre stage. The lowest third of the picture is a flat, plain, empty walkway of dark earth with moss and a few golden leaves, from the left edge to the right edge, calm and free of objects. No people, no animals. There is no red anywhere in the picture.",
+   "transparent": false
+  },
+  {
+   "name": "h-saya",
+   "file": "../unfallen-snow/assets/h-saya.png",
+   "size": [
+    180,
+    296
+   ],
+   "prompt": "The same gentle woman of thirty-five: long dark brown hair loosely tied at the shoulder, a dark blue travelling cloak with its hood down, reaching to the ankles, one hand holding the cloak closed. She smiles a little, very tired. There is no red anywhere in the picture. Full figure seen in three-quarter view from the side, facing right, standing upright and still. The coat hides the legs completely: the figure ends at the straight lower hem of the coat, no legs, no feet, no shoes are visible. Only this one figure, no scenery, no ground, no shadow, no other people or objects.",
+   "align": "bottom",
+   "ref": "p-saya",
+   "refUse": "cast"
+  },
+  {
+   "name": "boot-saya",
+   "file": "../unfallen-snow/assets/boot-saya.png",
+   "size": [
+    52,
+    58
+   ],
+   "prompt": "A small worn dark brown laced travelling boot with a little frost on the toe. One single boot, exactly from the side, toe pointing right, sole flat. Only this one object. There is no red anywhere in the picture.",
+   "density": 2
+  },
+  {
+   "name": "n-winter",
+   "file": "../unfallen-snow/assets/n-winter.png",
+   "size": [
+    200,
+    360
+   ],
+   "prompt": "Winter as a person: a child of about nine, but as tall as a door, very slender, calm round pale face, large dark blue eyes, white hair like fresh snow falling to the shoulders, a very long plain robe of white and pale blue felt that lies on the floor all round, long sleeves that hide the hands, a small knitted grey woollen shawl much too small for him round his shoulders. Friendly, slow, a little shy. Full figure, three-quarter view, facing right, standing still. Only this one figure, no scenery, no ground, no shadow, no other people or objects. There is no red anywhere in the picture.",
+   "align": "bottom"
+  },
+  {
+   "name": "p-winter",
+   "file": "../unfallen-snow/assets/p-winter.png",
+   "size": [
+    360,
+    420
+   ],
+   "prompt": "Portrait of Winter as a person: a calm child of about nine with a round very pale face, large dark blue eyes, white hair like fresh snow falling to the shoulders, a plain robe of white and pale blue felt and a small knitted grey woollen shawl. Quiet, serious, attentive, very tired eyes. There is no red anywhere in the picture. Bust portrait from the chest up, three-quarter view, facing right, straight flat lower edge, plain empty transparent background. Only this one person.",
+   "align": "bottom"
+  },
+  {
+   "name": "p-winter-glad",
+   "file": "../unfallen-snow/assets/p-winter-glad.png",
+   "size": [
+    360,
+    420
+   ],
+   "prompt": "Portrait of Winter as a person: a calm child of about nine with a round very pale face, large dark blue eyes, white hair like fresh snow falling to the shoulders, a plain robe of white and pale blue felt and a small knitted grey woollen shawl. The very first careful smile, eyes a little wider, surprised by himself. There is no red anywhere in the picture. Bust portrait from the chest up, three-quarter view, facing right, straight flat lower edge, plain empty transparent background. Only this one person.",
+   "align": "bottom",
+   "ref": "p-winter",
+   "refUse": "cast"
+  },
+  {
+   "name": "p-corvin-sad",
+   "file": "../unfallen-snow/assets/p-corvin-sad.png",
+   "size": [
+    360,
+    420
+   ],
+   "prompt": "The same gentleman, his hair in disorder with snow in it, the collar open. His eyes are closed and he has bowed his head, exhausted, all the composure gone. There is no red anywhere in the picture. Bust portrait from the chest up, three-quarter view, facing right, straight flat lower edge, plain empty transparent background. Only this one person.",
+   "align": "bottom",
+   "ref": "p-corvin",
+   "refUse": "cast"
+  },
+  {
+   "name": "p-saya-glad",
+   "file": "../unfallen-snow/assets/p-saya-glad.png",
+   "size": [
+    360,
+    420
+   ],
+   "prompt": "The same woman at home without her cloak, in a simple moss green dress, a warm wide smile, wet shining eyes, lamp light on her face. There is no red anywhere in the picture. Bust portrait from the chest up, three-quarter view, facing right, straight flat lower edge, plain empty transparent background. Only this one person.",
+   "align": "bottom",
+   "ref": "p-saya",
+   "refUse": "cast"
+  },
+  {
+   "name": "n-pellrest",
+   "file": "../unfallen-snow/assets/n-pellrest.png",
+   "size": [
+    220,
+    300
+   ],
+   "prompt": "An old wooden chair, and over its back hangs, neatly put down, an empty old-fashioned dark violet-grey postman's greatcoat with brass buttons and a short shoulder cape, its sleeves folded in the lap of the chair, a flat postman's cap laid on the seat. Only a coat, peaceful, no face, no lights. Three-quarter view, facing right. Only this one object, no scenery, no ground, no shadow, no people. There is no red anywhere in the picture.",
+   "align": "bottom"
+  },
+  {
+   "name": "f-sledge",
+   "file": "../unfallen-snow/assets/f-sledge.png",
+   "size": [
+    210,
+    150
+   ],
+   "prompt": "An old wooden children's sledge come alive: upturned curved runners like the horns of a goat, two eager knothole eyes at the front, a frayed grey pulling cord like a tail, a little snow on it. Facing left. One single creature or object, no scenery, no ground, no shadow. There is no red anywhere in the picture.",
+   "align": "bottom"
+  },
+  {
+   "name": "f-shovel",
+   "file": "../unfallen-snow/assets/f-shovel.png",
+   "size": [
+    150,
+    240
+   ],
+   "prompt": "An old wooden snow shovel come alive, standing upright by itself on its broad worn blade, a tired friendly face in the grain of the blade, a grey woollen glove forgotten on the handle, a frayed cord round the grip. Facing left. One single creature or object, no scenery, no ground, no shadow. There is no red anywhere in the picture.",
+   "align": "bottom"
+  },
+  {
+   "name": "f-strand",
+   "file": "../unfallen-snow/assets/f-strand.png",
+   "size": [
+    180,
+    130
+   ],
+   "prompt": "A thick frayed strand of many twisted pale grey cords, floating in the air in a loose curve like a blind snake, its open end spread like a hand with many thin fingers. Facing left. One single creature or object, no scenery, no ground, no shadow. There is no red anywhere in the picture."
+  },
+  {
+   "name": "f-greatrope",
+   "file": "../unfallen-snow/assets/f-greatrope.png",
+   "size": [
+    400,
+    360
+   ],
+   "prompt": "One gigantic rope as thick as a tree, twisted out of ten thousand pale grey and cream cords, rearing up in heavy coils like a resting serpent without head or face; countless small untied knots stick out of it, and in the innermost coil the elderly gentleman of the reference portrait, with tousled greying hair and a short grey beard, in his pale grey uniform coat, is held fast by the chest and arms, his head bowed, unharmed, like someone asleep standing. Facing left. One single creature or object, no scenery, no ground, no shadow. There is no red anywhere in the picture.",
+   "align": "bottom",
+   "ref": "p-corvin",
+   "refUse": "cast"
+  },
+  {
+   "name": "x-snow",
+   "file": "../unfallen-snow/assets/x-snow.png",
+   "size": [
+    1400,
+    460
+   ],
+   "prompt": "One immense heavy mass of falling snow like a wide rolling wave seen from the front: soft round billows of white and pale blue at the lower edge, dense and white above, reaching from the left edge to the right edge, straight at the top. Only this one snow mass, no ground, no people. There is no red anywhere in the picture.",
+   "align": "top"
+  },
+  {
+   "name": "x-newknot",
+   "file": "../unfallen-snow/assets/x-newknot.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "One single beautiful round knot, tied from one bright red cord and one snow white cord together, symmetric, seen from the front. Only this one object."
+  }
+ ]
+}
