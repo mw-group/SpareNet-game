@@ -90,7 +90,7 @@ y12('modulus', ['Size of a complex number', '複素数の絶対値', '复数的�
   const a = d.int(-7, 7) || 3, b = d.int(-7, 7) || 2, r = a * a + b * b;
   return put(d, [f(cx(a, b)), s('square')], r, [Math.abs(a * a - b * b), (a + b) ** 2, Math.abs(a) + Math.abs(b), r + 2], [`${br(a)}^2+${br(b)}^2=${r}`], { claim: { square: [a, b] } });
 });
-y12('limitinf', ['Limits at infinity', '無限大での極限', '无穷处的极限'], ['Divide by the highest power. Everything smaller goes to 0.', '最も高い次数でわると、ほかは 0 に近づく。', '除以最高次幂，其余的趋于 0。'], (d) => {
+y12('limitinf', ['Limits at infinity', '無限大での極限', '无穷处的极限'], ['Divide by the highest power. Everything smaller goes to 0.', '最高次の項でわると、ほかは 0 に近づく。', '除以最高次幂，其余的趋于 0。'], (d) => {
   const a = d.int(1, 7), q = d.int(2, 6), b = d.int(1, 8), c = d.int(1, 9), t = `frac(${poly([a, b, 0])},${poly([q, 0, c])})`;
   return put(d, [f(`lim(x,inf,${t})=_`)], fr(a, q), [fr(q, a), '0', fr(b, c), fr(a + b, q + c), fr(a + 1, q)], [`${t}=frac(${a}+frac(${b},x),${q}+frac(${c},x^2))`, `lim(x,inf,frac(${b},x))=0`]);
 });

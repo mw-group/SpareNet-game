@@ -211,7 +211,7 @@ export class Climb {
       case 'glow': sfx(ctx, 'spark'); sparks.burst('pickup', h.x, h.y + 10, { scale: 0.35, amount: 0.5, color: LIGHT }); break;
       // The best moment of the game: warm light flows out of the great lamp and fills the room.
       case 'lamp': this.warm = 0; sfx(ctx, 'light'); sparks.burst('win', h.thing.x, h.thing.y + 30, { color: LIGHT, scale: 0.9 }); sparks.burst('magic', h.thing.x, h.thing.y + 20, { color: LIGHT, scale: 1.6 }); this.shout(say(T.lit, lang), 0, 128, 54, 1.5); break;
-      case 'light': { sfx(ctx, 'light'); const v = this.things.get(h.thing.id); sparks.burst('magic', h.thing.x, h.thing.y + 14, { scale: 0.6, color: LIGHT }); if (v && h.thing.kind === 'plank') { this.rows.push(v.fig); v.fig.put(h.thing.x, h.thing.y); this.things.delete(h.thing.id); v.tag?.kill(); } break; }
+      case 'light': { sfx(ctx, 'light'); const v = this.things.get(h.thing.id); sparks.burst('magic', h.thing.x, h.thing.y + 14, { scale: 0.6, color: LIGHT }); if (v && h.thing.kind === 'plank') { this.rows.push(v.fig); v.fig.put(h.thing.x, h.thing.y); this.things.delete(h.thing.id); v.tag?.kill(); v.plate?.kill(); } break; }
       case 'right': if (!this.page && arena.room.kind === 'start') sfx(ctx, 'right'); else if (!this.page) { sfx(ctx, 'right'); this.shout(say(h.ask && this.slips ? T.rightAgain : T.right, lang), 0, 150, 48, 0.9); } this.slips = 0; if (h.thing) sparks.burst('magic', h.thing.x, h.thing.y + 10, { color: LIGHT, scale: 1.1 }); break;
       case 'wrong': {
         this.slips++;
@@ -451,6 +451,7 @@ export class Climb {
         if (!old && t.face) {
           const at = this.face(t), size = t.kind === 'stone' ? 36 : 33, high = t.kind === 'lamp' || t.kind === 'weight';
           if (high) plate = sk.panel({ x: at.x, y: at.y, width: 122, height: at.h + 7, style: 'pill', layer: LAYER.tag });
+          if (flat) plate = sk.panel({ x: at.x, y: at.y + 2, width: 118, height: 62, style: 'card', layer: LAYER.dark + 1.2 });
           const wide = t.kind === 'stone' && arena.things.length > 3;
           tag = new Formula(ctx, t.face, at.x, at.y, size, { w: wide ? 204 : at.w, h: at.h }, { color: high ? PAL.cream : PAL.ink, layer: flat ? LAYER.dark + 1.5 : high ? LAYER.tag + 0.5 : depth(t.y) + 0.004, lang });
           // A long answer gets a board of its own on the stone.
@@ -476,7 +477,7 @@ export class Climb {
   }
   private face(t: Thing): { x: number; y: number; w: number; h: number } {
     if (t.kind === 'stone') return { x: t.x, y: t.y + 13, w: 84, h: 62 };
-    if (t.kind === 'plank') return { x: t.x, y: t.y, w: 104, h: 50 };
+    if (t.kind === 'plank') return { x: t.x, y: t.y, w: 104, h: 52 };
     if (t.kind === 'weight') return { x: t.x, y: t.y - 52, w: 108, h: 47 };
     return { x: t.x, y: t.y + 100, w: 104, h: 53 };
   }

@@ -20,8 +20,8 @@ export type Made = Omit<Ask, 'kind'>;
 export const SAY: Record<string, Three> = {
   area: ['How large is the area?', '面積はいくつ？', '面积是多少？'],
   areaPi: ['How large is the area? (Take 3.14 for π)', '面積はいくつ？（円周率は 3.14）', '面积是多少？（π 取 3.14）'],
-  angle: ['How many degrees has the angle marked “?”', '「？」の角は何度？', '标着「？」的角是多少度？'],
-  side: ['How long is the side marked “?”', '「？」の辺の長さは？', '标着「？」的边有多长？'],
+  angle: ['How many degrees has the angle marked “?”', '「？」の角は何度？', '标着“？”的角是多少度？'],
+  side: ['How long is the side marked “?”', '「？」の辺の長さは？', '标着“？”的边有多长？'],
   solveX: ['Which x is right?', 'x はいくつ？', 'x 等于几？'],
   larger: ['The larger of the two solutions?', '2つの解のうち、大きいほうは？', '两个解中较大的是？'],
   smaller: ['The smaller of the two solutions?', '2つの解のうち、小さいほうは？', '两个解中较小的是？'],

@@ -6,11 +6,11 @@ export const PRIMARY: Kind[] = [];
 const y1 = year(PRIMARY, 1), y2 = year(PRIMARY, 2), y3 = year(PRIMARY, 3), y4 = year(PRIMARY, 4), y5 = year(PRIMARY, 5), y6 = year(PRIMARY, 6);
 
 // ───────── Year 1 ─────────
-y1('add10', ['Adding up to 10', '10までのたし算', '10 以内加法'], ['Start with the larger number and count on.', '大きいほうの数から、つづけて数えよう。', '从大的数开始，接着往上数。'], (d, l) => {
+y1('add10', ['Adding up to 10', '10までのたしざん', '10 以内加法'], ['Start with the larger number and count on.', '大きいほうのかずから、つづけてかぞえよう。', '从大的数开始，接着往上数。'], (d, l) => {
   const a = d.int(1, 4 + l), b = d.int(1, Math.min(10 - a, 3 + l));
   return put(d, [f(`${a}+${b}=_`)], a + b, [Math.abs(a - b)], [`${a}+${b}=${a + b}`]);
 });
-y1('sub10', ['Taking away up to 10', '10までのひき算', '10 以内减法'], ['Start at the first number and count back.', 'はじめの数から、もどって数えよう。', '从第一个数开始，往回数。'], (d, l) => {
+y1('sub10', ['Taking away up to 10', '10までのひきざん', '10 以内减法'], ['Start at the first number and count back.', 'はじめのかずから、もどってかぞえよう。', '从第一个数开始，往回数。'], (d, l) => {
   const a = d.int(4 + l, 7 + l), b = d.int(1, a - 1);
   return put(d, [f(`${a}-${b}=_`)], a - b, [a + b], [`${a}-${b}=${a - b}`, `${a - b}+${b}=${a}`]);
 });
@@ -18,29 +18,29 @@ y1('make10', ['Filling up to 10', '10をつくる', '凑成 10'], ['How many are
   const a = d.int(1, 9), t = l > 2 ? d.int(11, 15) : 10;
   return put(d, [f(`${a}+_=${t}`)], t - a, [a, t], [`${t}-${a}=${t - a}`, `${a}+${t - a}=${t}`]);
 });
-y1('add20', ['Adding past 10', 'くり上がりのたし算', '进位加法'], ['Fill up to 10 first, then add the rest.', 'まず 10 をつくって、のこりをたそう。', '先凑成 10，再加剩下的。'], (d) => {
+y1('add20', ['Adding past 10', 'くり上がりのたしざん', '进位加法'], ['Fill up to 10 first, then add the rest.', 'まず 10 をつくって、のこりをたそう。', '先凑成 10，再加剩下的。'], (d) => {
   const a = d.int(6, 9), b = d.int(11 - a, 9), up = 10 - a, rest = b - up;
   return put(d, [f(`${a}+${b}=_`)], a + b, [a + b - 10, a + b - 1, a + b + 10], [`${a}+${up}=10`, `10+${rest}=${a + b}`]);
 });
-y1('sub20', ['Taking away past 10', 'くり下がりのひき算', '退位减法'], ['Go down to 10 first, then take away the rest.', 'まず 10 までひいて、のこりをひこう。', '先减到 10，再减剩下的。'], (d) => {
+y1('sub20', ['Taking away past 10', 'くり下がりのひきざん', '退位减法'], ['Go down to 10 first, then take away the rest.', 'まず 10 までひいて、のこりをひこう。', '先减到 10，再减剩下的。'], (d) => {
   const a = d.int(11, 17), b = d.int(a - 9, 9), one = a - 10;
   return put(d, [f(`${a}-${b}=_`)], a - b, [a - b + 1, b - one, a - b - 1], [`${a}-${one}=10`, `10-${b - one}=${a - b}`]);
 });
-y1('three', ['Three numbers', '3つの数の計算', '三个数的计算'], ['Go from left to right, one step at a time.', '左から、ひとつずつ計算しよう。', '从左往右，一步一步算。'], (d, l) => {
+y1('three', ['Three numbers', '3つのかずのけいさん', '三个数的计算'], ['Go from left to right, one step at a time.', '左から、ひとつずつけいさんしよう。', '从左往右，一步一步算。'], (d, l) => {
   const a = d.int(2, 4 + l), b = d.int(1, 3 + l), c = d.int(1, a + b - 1);
   return put(d, [f(`${a}+${b}-${c}=_`)], a + b - c, [a + b + c, a + b], [`${a}+${b}=${a + b}`, `${a + b}-${c}=${a + b - c}`]);
 });
-y1('larger', ['Larger or smaller', 'どちらが大きい', '比大小'], ['The open side of the sign looks at the larger number.', '記号は、大きい数のほうに開いているよ。', '符号张开的一边对着大的数。'], (d, l) => {
+y1('larger', ['Larger or smaller', 'どちらが大きい', '比大小'], ['The open side of the sign looks at the larger number.', 'しるしは、大きいかずのほうにひらいているよ。', '符号张开的一边对着大的数。'], (d, l) => {
   const a = d.int(1, 9), b = d.int(1, 9), total = l > 1 ? a + b : a, c = d.chance(0.25) ? total : Math.max(1, total + d.int(-3, 3)), sign = total < c ? '<' : total > c ? '>' : '=', left = l > 1 ? `${a}+${b}` : `${a}`;
   return { lines: [f(`${left}_${c}`)], opts: ['<', '=', '>'], right: ['<', '=', '>'].indexOf(sign), why: l > 1 ? [`${left}=${total}`, `${total}${sign}${c}`] : [`${total}${sign}${c}`] };
 });
 
 // ───────── Year 2 ─────────
-y2('add100', ['Adding two-digit numbers', '2けたのたし算', '两位数加法'], ['Add the tens, add the ones, then put them together.', '十の位どうし、一の位どうしをたして、合わせよう。', '十位加十位，个位加个位，再合起来。'], (d, l) => {
+y2('add100', ['Adding two-digit numbers', '2けたのたし算', '两位数加法'], ['Add the tens, add the ones, then put them together.', '十のくらいどうし、一のくらいどうしをたして、合わせよう。', '十位加十位，个位加个位，再合起来。'], (d, l) => {
   const a = d.int(12, 25 + 15 * l), b = d.int(11, 20 + 8 * l), ta = a - (a % 10), tb = b - (b % 10), o = (a % 10) + (b % 10);
   return put(d, [f(`${a}+${b}=_`)], a + b, [o > 9 ? a + b - 10 : a + b + 10, a + b + 1], [`${ta}+${tb}=${ta + tb}`, `${a % 10}+${b % 10}=${o}`, `${ta + tb}+${o}=${a + b}`]);
 });
-y2('sub100', ['Taking away two-digit numbers', '2けたのひき算', '两位数减法'], ['Take away the tens first, then the ones.', '先に十の位をひいて、それから一の位をひこう。', '先减几十，再减几个。'], (d, l) => {
+y2('sub100', ['Taking away two-digit numbers', '2けたのひき算', '两位数减法'], ['Take away the tens first, then the ones.', '先に十のくらいをひいて、それから一のくらいをひこう。', '先减几十，再减几个。'], (d, l) => {
   const a = d.int(35 + 10 * l, 60 + 13 * l), b = d.int(12, a - 11), t = b - (b % 10);
   return put(d, [f(`${a}-${b}=_`)], a - b, [a - b + 10, a - b - 10], [`${a}-${t}=${a - t}`, `${a - t}-${b % 10}=${a - b}`]);
 });
@@ -70,11 +70,11 @@ y3('rest', ['What is left over', 'あまり', '余数'], ['Take away as many who
   const a = d.int(3, 6 + l), b = d.int(2, 9), r = d.int(1, a - 1), t = a * b + r;
   return put(d, [f(`${t}=${a}*${b}+_`)], r, [r + 1, a - r, r + a], [`${a}*${b}=${a * b}`, `${t}-${a * b}=${r}`]);
 });
-y3('add1000', ['Three-digit numbers', '3けたの計算', '三位数加减'], ['Hundreds, tens, ones: go step by step and mind the carry.', '百の位、十の位、一の位と、くり上がりに気をつけて。', '百位、十位、个位分开算，注意进位。'], (d, l) => {
+y3('add1000', ['Three-digit numbers', '3けたの計算', '三位数加减'], ['Hundreds, tens, ones: go step by step and mind the carry.', '百、十、一のくらいのじゅんに。くり上がりに気をつけて。', '百位、十位、个位分开算，注意进位。'], (d, l) => {
   const a = d.int(120, 250 + 120 * l), b = d.int(105, 200 + 60 * l), minus = a > b + 20 && d.chance(0.45), r = minus ? a - b : a + b, h = b - (b % 100), m = minus ? a - h : a + h, op = minus ? '-' : '+';
   return put(d, [f(`${a}${op}${b}=_`)], r, [r + 10, r - 10, r + 100, r - 100], [`${a}${op}${h}=${m}`, `${m}${op}${b - h}=${r}`]);
 });
-y3('mul1', ['Two digits times one', '2けた×1けた', '两位数乘一位数'], ['Split the number into tens and ones, multiply both, add.', '十の位と一の位に分けてかけ、あとでたそう。', '拆成几十和几，分别乘，再加起来。'], (d, l) => {
+y3('mul1', ['Two digits times one', '2けた×1けた', '两位数乘一位数'], ['Split the number into tens and ones, multiply both, add.', '十のくらいと一のくらいに分けてかけ、あとでたそう。', '拆成几十和几，分别乘，再加起来。'], (d, l) => {
   const a = d.int(12, 20 + 22 * l), b = d.int(3, 6 + l), o = a % 10, t = a - o;
   return put(d, [f(`${a}*${b}=_`)], a * b, [t * b + o, a * b + 10, a * b - 10, a * b + b], [`${t}*${b}=${t * b}`, `${o}*${b}=${o * b}`, `${t * b}+${o * b}=${a * b}`]);
 });
@@ -82,13 +82,13 @@ y3('fracsame', ['Fractions, same bottom', '分母が同じ分数', '同分母分
   const q = d.pick([5, 7, 9, 11]), a = d.int(1, q - 2), b = d.int(1, q - 1 - a), minus = l > 1 && a !== b && d.chance(0.5), x = Math.max(a, b), y = Math.min(a, b), r = minus ? x - y : a + b, op = minus ? '-' : '+';
   return put(d, [f(`frac(${x},${q})${op}frac(${y},${q})=_`)], `frac(${r},${q})`, [`frac(${r},${2 * q})`, `frac(${r + 1},${q})`, `frac(${minus ? x + y : Math.max(1, x - y)},${q})`, `frac(${r},${q + 1})`, `frac(${r + 2},${q})`], [`frac(${x}${op}${y},${q})=frac(${r},${q})`]);
 });
-y3('tenths', ['Tenths', '小数第一位の計算', '一位小数'], ['Think in tenths: 0.7 is seven tenths.', '0.1 がいくつ分かで考えよう。', '想成几个 0.1。'], (d, l) => {
+y3('tenths', ['Tenths', '小数のたし算・ひき算', '一位小数'], ['Think in tenths: 0.7 is seven tenths.', '0.1 がいくつ分かで考えよう。', '想成几个 0.1。'], (d, l) => {
   const a = d.int(3, 9 + 14 * (l - 1)), b = d.int(2, 9 + 6 * (l - 1)), minus = a > b + 1 && d.chance(0.4), r = minus ? a - b : a + b, op = minus ? '-' : '+';
   return put(d, [f(`${num(a / 10)}${op}${num(b / 10)}=_`)], num(r / 10), [num(r / 100), num((r + 1) / 10), num((r + 10) / 10), num(Math.abs(r - 1) / 10)], [`${a}${op}${b}=${r}`, `${num(a / 10)}${op}${num(b / 10)}=${num(r / 10)}`]);
 });
 
 // ───────── Year 4 ─────────
-y4('order', ['Which step first', '計算の順序', '运算顺序'], ['Brackets first, then times and divide, then plus and minus.', 'かっこ、かけ算・わり算、たし算・ひき算の順。', '先括号，再乘除，最后加减。'], (d, l) => {
+y4('order', ['Which step first', '計算の順番', '运算顺序'], ['Brackets first, then times and divide, then plus and minus.', 'かっこ、かけ算・わり算、たし算・ひき算の順。', '先括号，再乘除，最后加减。'], (d, l) => {
   const a = d.int(2, 8), b = d.int(2, 7), c = d.int(2, 4 + l), q = a + b;
   if (d.chance(0.5)) return put(d, [f(`${a}+${b}*${c}=_`)], a + b * c, [(a + b) * c, a * b + c], [`${b}*${c}=${b * c}`, `${a}+${b * c}=${a + b * c}`]);
   return put(d, [f(`(${q}-${a})*${c}=_`)], b * c, [q - a * c, q * c - a, (q + a) * c], [`${q}-${a}=${b}`, `${b}*${c}=${b * c}`]);

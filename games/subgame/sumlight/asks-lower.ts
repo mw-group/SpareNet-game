@@ -24,7 +24,7 @@ y7('subst', ['Putting a number in', '式の値', '代入求值'], ['Put the numb
   if (l > 1 && d.chance(0.6)) return put(d, [f(poly([1, 0, b])), s('when', x)], x * x + b, [-x * x + b, 2 * x + b, x * x - b], [`${br(x)}^2=${x * x}`, `${x * x}+${br(b)}=${x * x + b}`], { env: { x } });
   return put(d, [f(poly([a, b])), s('when', x)], a * x + b, [-a * x + b, a * x - b, a + x + b], [`${a}*${br(x)}=${a * x}`, `${a * x}+${br(b)}=${a * x + b}`], { env: { x } });
 });
-y7('negpow', ['Powers and signs', '累乗と符号', '乘方和符号'], ['With brackets the minus is multiplied too. Without them it waits outside.', 'かっこがあればマイナスもかける。なければ外で待つ。', '有括号时负号也要乘，没有括号时负号在外面等。'], (d, l) => {
+y7('negpow', ['Powers and signs', '累乗と符号', '乘方和符号'], ['With brackets the minus is multiplied too. Without them it waits outside.', 'かっこがあればマイナスごとかける。なければ、かけたあとにマイナスをつける。', '有括号时负号也要一起乘，没有括号时先乘方，再添负号。'], (d, l) => {
   const a = d.int(2, 3 + l), n = l > 1 ? d.int(2, 3) : 2, inside = d.chance(0.5), r = inside ? (-a) ** n : -(a ** n), left = inside ? `(-${a})^${n}` : `-${a}^${n}`;
   return put(d, [f(`${left}=_`)], r, [-r, -a * n, a * n], [inside ? `${left}=${Array(n).fill(`(-${a})`).join('*')}` : `${left}=-(${Array(n).fill(a).join('*')})`, `${left}=${r}`]);
 });
