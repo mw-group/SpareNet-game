@@ -3,30 +3,17 @@
 // English comes with the page; the other languages are fetched when they are chosen.
 // Game titles and descriptions are creators' content and are not translated.
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { en, type Key, type Texts } from './lang/en';
+import { useSettings, type Lang } from './store/settings';
 
 export type { Key } from './lang/en';
+export type { Lang } from './store/settings';
 
-export type Lang = 'en' | 'ja' | 'zh';
 export const LANGS: { id: Lang; label: string }[] = [
   { id: 'en', label: 'English' },
   { id: 'ja', label: '日本語' },
   { id: 'zh', label: '中文' },
 ];
-
-/** The language the visitor chose before, else the first one of the browser that the site has. */
-export function initial(): Lang {
-  const saved = localStorage.getItem('mw.lang');
-  if (saved === 'en' || saved === 'ja' || saved === 'zh') return saved;
-  const list = navigator.languages?.length ? navigator.languages : [navigator.language];
-  for (const l of list) {
-    if (l.startsWith('ja')) return 'ja';
-    if (l.startsWith('zh')) return 'zh';
-    if (l.startsWith('en')) return 'en';
-  }
-  return 'en';
-}
 
 const tables: Partial<Record<Lang, Texts>> = { en };
 const loaders: Record<Lang, () => Promise<Texts>> = {
@@ -41,18 +28,12 @@ export async function loadLang(l: Lang): Promise<void> {
   try { tables[l] = await loaders[l](); } catch { /* English is used for the missing texts */ }
 }
 
-const LangContext = createContext<{ lang: Lang; setLang: (l: Lang) => void }>({ lang: 'en', setLang: () => {} });
-
-export function LangProvider({ children }: { children: ReactNode }) {
-  const [lang, set] = useState<Lang>(initial);
-  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
-  // The words change only once the new texts are there, so the page never shows two languages at once.
-  const setLang = (l: Lang) => { localStorage.setItem('mw.lang', l); void loadLang(l).then(() => set(l)); };
-  return <LangContext.Provider value={{ lang, setLang }}>{children}</LangContext.Provider>;
-}
-
+/** The language in use and the way to change it. */
 export function useLang() {
-  return useContext(LangContext);
+  const lang = useSettings((s) => s.lang);
+  // The words change only once the new texts are there, so the page never shows two languages at once.
+  const setLang = (l: Lang) => { void loadLang(l).then(() => useSettings.getState().setLang(l)); };
+  return { lang, setLang };
 }
 
 export type Vars = Record<string, string | number>;

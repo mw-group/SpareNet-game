@@ -5,6 +5,8 @@ import { Check, ChevronDown, ChevronLeft, ChevronRight, Search, X } from 'lucide
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { useT } from './i18n';
+import { useSettings } from './store/settings';
+import { useToasts } from './store/toasts';
 
 export function cx(...parts: (string | false | null | undefined)[]): string {
   return parts.filter(Boolean).join(' ');
@@ -237,11 +239,11 @@ const SIZES = [10, 20, 50, 100];
 
 /** Page state shared by every list: the chosen page size is remembered across lists. */
 export function usePaged<R>(rows: R[]) {
-  const [size, setSizeState] = useState(() => Number(localStorage.getItem('mw.pageSize')) || 10);
+  const size = useSettings((s) => s.pageSize);
   const [page, setPage] = useState(1);
   const pages = Math.max(1, Math.ceil(rows.length / size));
   const at = Math.min(page, pages);
-  const setSize = (n: number) => { localStorage.setItem('mw.pageSize', String(n)); setSizeState(n); setPage(1); };
+  const setSize = (n: number) => { useSettings.getState().setPageSize(n); setPage(1); };
   return { rows: rows.slice((at - 1) * size, at * size), total: rows.length, page: at, pages, size, setPage, setSize };
 }
 
@@ -279,28 +281,18 @@ export function Pager({ total, page, pages, size, setPage, setSize }: {
 
 // ───────── Toast ─────────
 
-type ToastItem = { id: number; text: string; bad: boolean };
-let pushToast: (item: ToastItem) => void = () => {};
-let nextToast = 1;
-
 /** Show a short floating notice. Errors stay longer. */
 export function toast(text: string, bad = false) {
-  pushToast({ id: nextToast++, text, bad });
+  useToasts.getState().push(text, bad);
 }
 
 export function ToastHost() {
-  const [items, setItems] = useState<ToastItem[]>([]);
-  useEffect(() => {
-    pushToast = (item) => {
-      setItems((list) => [...list, item]);
-      setTimeout(() => setItems((list) => list.filter((x) => x.id !== item.id)), item.bad ? 7000 : 3000);
-    };
-    return () => { pushToast = () => {}; };
-  }, []);
+  const items = useToasts((s) => s.items);
+  const drop = useToasts((s) => s.drop);
   return createPortal(
     <div className="pointer-events-none fixed inset-x-0 top-4 z-[60] flex flex-col items-center gap-2 px-4">
       {items.map((x) => (
-        <button key={x.id} type="button" onClick={() => setItems((list) => list.filter((y) => y.id !== x.id))}
+        <button key={x.id} type="button" onClick={() => drop(x.id)}
           className={cx('pointer-events-auto max-w-md rounded-full border px-4 py-2 text-sm shadow-[0_12px_32px_rgba(0,0,0,.45)]', x.bad ? 'border-err/40 bg-err/15 text-err' : 'border-line bg-panel text-ink')}>
           {x.text}
         </button>

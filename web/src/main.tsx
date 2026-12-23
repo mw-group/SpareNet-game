@@ -1,8 +1,9 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import './app.css';
-import { SessionProvider } from './account';
-import { LangProvider, initial, loadLang, useT } from './i18n';
+import { SessionHost } from './account';
+import { loadLang, useT } from './i18n';
+import { useSettings } from './store/settings';
 import { AdminShell, PlayerShell, StudioShell } from './layouts';
 import { AllGamesPage, CreatorsPage, FeaturedPage, ReviewPage } from './pages/admin';
 import { LogPage, SettingsPage, UsagePage } from './pages/admin-ops';
@@ -41,17 +42,14 @@ function Routes() {
 }
 
 // The texts of the starting language are fetched before the first picture, so the page never opens in English and then changes.
-void loadLang(initial()).then(() => {
+void loadLang(useSettings.getState().lang).then(() => {
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
-      <LangProvider>
-        <Router>
-          <SessionProvider>
-            <Routes />
-          </SessionProvider>
-          <ToastHost />
-        </Router>
-      </LangProvider>
+      <Router>
+        <Routes />
+        <SessionHost />
+        <ToastHost />
+      </Router>
     </StrictMode>,
   );
 });

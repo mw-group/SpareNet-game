@@ -12,6 +12,7 @@ import { AccountMenu, useSession } from './account';
 import { api, errorText, useApi } from './api';
 import { CATEGORIES, categoryName, usd } from './data';
 import { LANGS, useLang, useT, type Key, type Lang } from './i18n';
+import { useSettings, type Theme } from './store/settings';
 import { Link, navigate, usePath } from './router';
 import { Button, Card, IconButton, cx, inputClass, toast } from './ui';
 
@@ -58,7 +59,7 @@ function LangMenu() {
 }
 
 // The swatch is what the menu shows; the real colours of each theme live in app.css.
-const THEMES: { id: string; swatch: string; name: Key }[] = [
+const THEMES: { id: Theme; swatch: string; name: Key }[] = [
   { id: 'dark', swatch: '#0b0c10', name: 'layouts.themeDark' },
   { id: 'light', swatch: '#f5f6fa', name: 'layouts.themeLight' },
   { id: 'red', swatch: '#f2545b', name: 'layouts.themeRed' },
@@ -70,21 +71,13 @@ const THEMES: { id: string; swatch: string; name: Key }[] = [
   { id: 'pink', swatch: '#ff6fae', name: 'layouts.themePink' },
 ];
 
-function savedTheme(): string {
-  const saved = localStorage.getItem('mw.theme');
-  return THEMES.some((x) => x.id === saved) ? saved! : 'dark';
-}
-
 /** Palette button; a click opens the list of themes. The choice is kept on this device. */
 function ThemeMenu() {
   const t = useT();
-  const [theme, setTheme] = useState(savedTheme);
+  const theme = useSettings((s) => s.theme);
+  const setTheme = useSettings((s) => s.setTheme);
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    localStorage.setItem('mw.theme', theme);
-  }, [theme]);
   useEffect(() => {
     if (!open) return;
     const away = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); };

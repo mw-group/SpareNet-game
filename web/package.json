@@ -11,8 +11,9 @@
     "country-flag-icons": "^1.6.20",
     "lucide-react": "1.89.0",
     "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-nice-avatar": "1.5.0",
-    "react-dom": "^19.3.1"
+    "zustand": "^5.1.1"
   },
   "devDependencies": {
     "@tailwindcss/vite": "4.3.5",

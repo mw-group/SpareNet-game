@@ -4,39 +4,22 @@
 
 import { LogIn, LogOut, Heart, ShieldCheck, Sparkles, UserPlus, Users, UserRound, History } from 'lucide-react';
 import { Avatar } from './avatar';
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { api, errorText, refreshAll } from './api';
 import { useT } from './i18n';
 import { navigate } from './router';
 import { Button, Field, Modal, cx, inputClass, toast } from './ui';
+import { useSession, useSessionStore, type Site } from './store/session';
 
-export interface Me { id: string; email: string; name: string; role: 'player' | 'creator' | 'admin'; creditMicro: number; bio: string; birth: string | null; age: number | null; avatar: string | null }
-interface Site { user: Me | null; devLogin: boolean; accounts: { url: string; key: string } | null }
+export { useSession, type Me } from './store/session';
 
-interface Session {
-  /** undefined while the first answer is on its way. */
-  me: Me | null | undefined;
-  site: Site | null;
-  reload: () => Promise<void>;
-  signIn: () => void;
-  signOut: () => void;
-}
-
-const SessionContext = createContext<Session>({ me: undefined, site: null, reload: async () => {}, signIn: () => {}, signOut: () => {} });
-
-export function useSession() {
-  return useContext(SessionContext);
-}
-
-export function SessionProvider({ children }: { children: ReactNode }) {
+/** Asks the server once who the visitor is, takes the token when they come back from Google or LINE, and shows the sign-in dialog. */
+export function SessionHost() {
   const t = useT();
-  const [site, setSite] = useState<Site | null>(null);
-  const [failed, setFailed] = useState(false);
-  const [asking, setAsking] = useState(false);
-
-  const reload = useCallback(async () => {
-    try { setSite(await api<Site>('/me')); setFailed(false); } catch { setFailed(true); }
-  }, []);
+  const site = useSessionStore((s) => s.site);
+  const asking = useSessionStore((s) => s.asking);
+  const reload = useSessionStore((s) => s.reload);
+  const close = useSessionStore((s) => s.closeSignIn);
 
   useEffect(() => {
     // Coming back from Google or LINE, the account system puts the token after the # of the address.
@@ -54,19 +37,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     })();
   }, []);
 
-  const signOut = async () => {
-    try { await api('/auth/logout', {}); } catch { /* the cookie is cleared on the next answer anyway */ }
-    await reload();
-    refreshAll();
-  };
-
-  const me = site ? site.user : failed ? null : undefined;
-  return (
-    <SessionContext.Provider value={{ me, site, reload, signIn: () => setAsking(true), signOut }}>
-      {children}
-      {asking && site && <SignInModal site={site} onClose={() => setAsking(false)} onDone={async () => { setAsking(false); await reload(); refreshAll(); }} />}
-    </SessionContext.Provider>
-  );
+  if (!asking || !site) return null;
+  return <SignInModal site={site} onClose={close} onDone={async () => { close(); await reload(); refreshAll(); }} />;
 }
 
 function SignInModal({ site, onClose, onDone }: { site: Site; onClose: () => void; onDone: () => void }) {
