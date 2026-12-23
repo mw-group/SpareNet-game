@@ -137,7 +137,7 @@ export class Lobby {
       m.text(0, 76, w.share, 19, PAL.dim);
       for (let i = 0; i < room.max; i++) {
         const x = (i - (room.max - 1) / 2) * 168, p = room.peers.find((q) => q.seat === i);
-        if (!p) { m.board(x, 10, 92, 92, 'tile', 1).alpha = 0.4; m.text(x, 10, '?', 36, PAL.dim); continue; }
+        if (!p) { m.board(x, 10, 92, 92, 'tile', 1).alpha = 0.4; m.text(x, 10, '?', 36, PAL.paper); continue; }
         const a = who.get(p.id)!;
         if (p.me) m.button(x, 10, 92, 92, 'tile', () => {
           this.tap();
@@ -146,7 +146,7 @@ export class Lobby {
           do next = (next + 1) % 4; while (taken.includes(next));
           this.mine = next; room.send('wish', next);
         }); else m.board(x, 10, 92, 92, 'tile', 2);
-        m.dot(x, 10, 30, CREW[a], 5).alpha = p.here ? 1 : 0.4;
+        m.picture(x, 12, 'face' + a, 78, 5).alpha = p.here ? 1 : 0.4;
         m.text(x, -52, p.me ? w.you : w.cook.replace('n', String(i + 1)), 19, p.me ? PAL.gold : PAL.paper);
         m.text(x, -78, p.host ? w.host : p.ready ? w.ready : '…', 17, p.ready || p.host ? '#8ff0a0' : PAL.dim);
       }

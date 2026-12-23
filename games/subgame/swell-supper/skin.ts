@@ -9,7 +9,7 @@ export const PAL = { ink: '#17324a', paper: '#fff8e8', gold: '#ffcf5c', dim: '#c
 export const CREW = ['#f0a63a', '#4fc3d9', '#ef7f8f', '#8fce6a'];
 const FOODS = ['fish', 'tomato', 'potato', 'leek', 'rice', 'egg', 'prawn', 'noodle'];
 export const IMAGES: Record<string, string> = Object.fromEntries(
-  ['btn-main', 'btn-side', 'panel', 'plaque', 'ticket', 'tile', ...FOODS.map((f) => 'f-' + f), ...Array.from({ length: 10 }, (_, i) => 'dish' + i), 'b-cut', 'b-pot', 'b-pan', 'ic-solo', 'ic-group', 'ic-net', 'ic-star', 'ic-star0', 'ic-cup', 'harbour'].map((n) => [n, `img/${n}.png`]),
+  ['btn-main', 'btn-side', 'panel', 'plaque', 'ticket', 'tile', ...FOODS.map((f) => 'f-' + f), ...Array.from({ length: 10 }, (_, i) => 'dish' + i), 'b-cut', 'b-pot', 'b-pan', 'ic-solo', 'ic-group', 'ic-net', 'ic-star', 'ic-star0', 'ic-cup', 'harbour', 'face0', 'face1', 'face2', 'face3'].map((n) => [n, `img/${n}.png`]),
 );
 export const FONTS: Record<string, string | Record<string, string>> = {
   title: { ja: 'fonts/title-ja.ttf', en: 'fonts/title.ttf', zh: 'fonts/title-zh.ttf' },

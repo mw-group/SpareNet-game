@@ -440,6 +440,61 @@
    "plain": true,
    "prompt": "A small round old ferry with a cream hull, a teal stripe and an orange funnel sails to the right over a calm evening sea; warm light glows from the long row of galley windows, a thin line of cooking steam rises from a small chimney; low green islands with a few lights far behind; big soft peach and lilac clouds; the upper left of the picture is only calm sky and the ship is in the right half. Painted game scene in thick gouache with big calm shapes, warm and cosy, soft light. Original design. No text, no letters, no writing, no logo.",
    "transparent": false
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "plain": true,
+   "prompt": "Key art of a cheerful cooking game on an old ferry. The open galley deck of a small ferry leans gently to the right on a calm evening sea. Behind a long smooth white counter four small round animal cooks in white sailor caps and aprons work together: a brown otter slices a tomato on a board, a black and white puffin with an orange beak throws up its wings and calls out, a pale grey seal holds a steaming teal pot, a green turtle leans over the end of the counter with both arms out to catch a full plate that slides along it towards the edge. Tomatoes and leeks roll along the counter too. An orange funnel with a white band behind them, a railing with a red and white lifebuoy, warm hanging lamps that swing, peach and lilac evening clouds. The upper left of the picture is only calm sky. Soft rounded toy-like shapes, clear warm light, crisp faces that read well when small. Original characters and place, not resembling any existing game. No text, no letters, no writing, no logo, no border.",
+   "transparent": false
+  },
+  {
+   "name": "face0",
+   "file": "assets/img/face0.png",
+   "size": [
+    160,
+    160
+   ],
+   "plain": true,
+   "prompt": "The head and shoulders of one small cook, a brown river otter with a cream muzzle, small round ears and long whiskers, seen from the front, smiling, with a round white sailor cap and a warm yellow-orange neckerchief. Soft rounded toy-like shape, clear outline, big simple forms that read at the size of a thumb nail. Only this one figure, no background, no text, no letters, no frame. Original character.",
+   "transparent": true
+  },
+  {
+   "name": "face1",
+   "file": "assets/img/face1.png",
+   "size": [
+    160,
+    160
+   ],
+   "plain": true,
+   "prompt": "The head and shoulders of one small cook, a black and white puffin with a big orange beak and rosy cheeks, seen from the front, smiling, with a round white sailor cap and a light sea blue neckerchief. Soft rounded toy-like shape, clear outline, big simple forms that read at the size of a thumb nail. Only this one figure, no background, no text, no letters, no frame. Original character.",
+   "transparent": true
+  },
+  {
+   "name": "face2",
+   "file": "assets/img/face2.png",
+   "size": [
+    160,
+    160
+   ],
+   "plain": true,
+   "prompt": "The head and shoulders of one small cook, a pale grey seal pup with big dark eyes, dots at the whiskers, seen from the front, smiling, with a round white sailor cap and a coral pink neckerchief. Soft rounded toy-like shape, clear outline, big simple forms that read at the size of a thumb nail. Only this one figure, no background, no text, no letters, no frame. Original character.",
+   "transparent": true
+  },
+  {
+   "name": "face3",
+   "file": "assets/img/face3.png",
+   "size": [
+    160,
+    160
+   ],
+   "plain": true,
+   "prompt": "The head and shoulders of one small cook, a friendly light green turtle with a small smile, seen from the front, smiling, with a round white sailor cap and a fresh leaf green neckerchief. Soft rounded toy-like shape, clear outline, big simple forms that read at the size of a thumb nail. Only this one figure, no background, no text, no letters, no frame. Original character.",
+   "transparent": true
   }
  ]
 }

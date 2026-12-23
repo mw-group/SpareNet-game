@@ -12,7 +12,7 @@ import { LEVELS } from './levels';
 import { Lobby } from './lobby';
 import { Panel, dress } from './panel';
 import { Play, loadSaved, type Setup } from './play';
-import { FONTS, H, IMAGES, PAL, W } from './skin';
+import { FONTS, H, IMAGES, PAL, PRINT, W } from './skin';
 import { hear, MUSIC, SOUNDS } from './sounds';
 import { TEXT, langOf } from './text';
 
@@ -104,8 +104,8 @@ export default defineGame({
             ctx.goto('play', { mode, level: i, looks: kinds.map((_k, n) => n), kinds } satisfies Setup);
           });
           if (i === choice.place) m.first = m.buttons.length - 1;
-          m.text(x, y + 26, String(i + 1), 34, on ? PAL.gold : PAL.faint, 'center', undefined, { font: 'number' });
-          const name = m.text(x, y - 6, w.kitchens[i], 18, on ? PAL.paper : PAL.faint);
+          m.text(x, y + 26, String(i + 1), 34, on ? PAL.main : PAL.faint, 'center', undefined, { font: 'number', ...(on ? PRINT : {}) });
+          const name = m.text(x, y - 6, w.kitchens[i], 18, on ? PAL.ink : PAL.faint, 'center', undefined, on ? PRINT : {});
           name.scaleX = name.scaleY = Math.min(1, 150 / name.width);
           for (let k = 0; k < 3; k++) m.picture(x + (k - 1) * 30, y - 34, k < (saved.stars[i] ?? 0) ? 'ic-star' : 'ic-star0', 26);
         });
