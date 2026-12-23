@@ -12,7 +12,7 @@ import { AccountMenu, useSession } from './account';
 import { api, errorText, useApi } from './api';
 import { CATEGORIES, categoryName, usd } from './data';
 import { LANGS, useLang, useT, type Key, type Lang } from './i18n';
-import { useSettings, type Theme } from './store/settings';
+import { THEME_CHOICE, useSettings, type Theme } from './store/settings';
 import { Link, navigate, usePath } from './router';
 import { Button, Card, IconButton, cx, inputClass, toast } from './ui';
 
@@ -118,7 +118,7 @@ function Tools() {
   return (
     <>
       <LangMenu />
-      <ThemeMenu />
+      {THEME_CHOICE && <ThemeMenu />}
       <AccountMenu />
     </>
   );

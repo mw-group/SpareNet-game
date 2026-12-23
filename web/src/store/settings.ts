@@ -7,6 +7,8 @@ import { persist } from 'zustand/middleware';
 export type Lang = 'en' | 'ja' | 'zh';
 export const THEME_IDS = ['dark', 'light', 'red', 'orange', 'yellow', 'green', 'blue', 'purple', 'pink'] as const;
 export type Theme = (typeof THEME_IDS)[number];
+/** Whether visitors may pick a theme. Off for now: only dark is finished, so everyone gets dark and the button is hidden. */
+export const THEME_CHOICE: boolean = false;
 
 interface Settings {
   lang: Lang;
@@ -37,7 +39,7 @@ function firstLang(): Lang {
 
 function firstTheme(): Theme {
   const saved = old('mw.theme');
-  return THEME_IDS.includes(saved as Theme) ? (saved as Theme) : 'dark';
+  return THEME_CHOICE && THEME_IDS.includes(saved as Theme) ? (saved as Theme) : 'dark';
 }
 
 export const useSettings = create<Settings>()(
@@ -60,7 +62,7 @@ export const useSettings = create<Settings>()(
         return {
           ...now,
           lang: k.lang === 'en' || k.lang === 'ja' || k.lang === 'zh' ? k.lang : now.lang,
-          theme: THEME_IDS.includes(k.theme as Theme) ? (k.theme as Theme) : now.theme,
+          theme: THEME_CHOICE && THEME_IDS.includes(k.theme as Theme) ? (k.theme as Theme) : now.theme,
           pageSize: Number(k.pageSize) > 0 ? Number(k.pageSize) : now.pageSize,
         };
       },
