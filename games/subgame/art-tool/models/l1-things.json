@@ -1,6 +1,6 @@
 {
   "game": "bramblepost",
-  "what": "Things for the hand in an open world adventure about delivering lost letters: what a courier opens, rings, blows, rides and leans on. Each looks well made, used and loved, and says at a glance what it is for. STYLE: refs/style-house.jpg and refs/style-courier.jpg are the accepted samples of this game. Everything you make stands beside them and must look as if the same artist made it on the same day: rounded, sculpted, hand-painted, storybook warm; light from above left and soft shade in the hollows painted in; large calm shapes first, then a few well placed details; saturated but never neon colours. USE OF THE TEXTURE: the set has one 1024 x 1024 picture for many square metres, so do NOT unwrap every wall once for itself: that gives blurred walls. Work as studios do with a trim sheet: paint a few excellent pieces of material (listed below) and let many faces of all models of the set use the same pieces, turned, mirrored and shifted so that no repetition is noticed. Whatever a player can stand beside must have at least 70 pixels per metre. Soft shade that belongs to one place (under eaves, at the foot of a wall) comes from pieces painted with that shade in them. Pieces to paint: letterbox red enamel, warm planks, dark timber, iron, polished brass and bronze, cream paper, straw and sackcloth, sailcloth in red and yellow, fieldstone, red cord.",
+  "what": "Things for the hand in an open world adventure about delivering lost letters: what a courier opens, rings, blows, rides and leans on. Each looks well made, used and loved, and says at a glance what it is for. STYLE: refs/style-house.jpg and refs/style-courier.jpg are the accepted samples of this game. Everything you make stands beside them and must look as if the same artist made it on the same day: rounded, sculpted, hand-painted, storybook warm; light from above left and soft shade in the hollows painted in; large calm shapes first, then a few well placed details; saturated but never neon colours. USE OF THE TEXTURE: the set has one 1024 x 1024 picture for many square metres, so do NOT unwrap every wall once for itself: that gives blurred walls. Work as studios do with a trim sheet: paint a few excellent pieces of material (listed below) and let many faces of all models of the set use the same pieces, turned, mirrored and shifted so that no repetition is noticed. Whatever a player can stand beside must have at least 70 pixels per metre. Soft shade that belongs to one place (under eaves, at the foot of a wall) comes from pieces painted with that shade in them. Pieces to paint: letterbox red enamel, warm planks, dark timber, iron, polished brass and bronze, cream paper, straw and sackcloth, sailcloth in red and yellow, fieldstone, red cord. The game shrinks this picture to 512 x 512: judge your renders with it at that size.",
   "size": "Seen from 1 to 60 metres; the player stands right beside them. Kite and horn are held by the player and seen all the time.",
   "thin": "2 cm",
   "gap": "8 mm",
@@ -25,7 +25,7 @@
     {
       "name": "crate",
       "what": "A sturdy parcel crate, slightly bulged, with a rope round it and a stamped envelope mark.",
-      "triangles": 260
+      "triangles": 150
     },
     {
       "name": "cart",

@@ -1,6 +1,6 @@
 {
   "game": "bramblepost",
-  "what": "Ruined walls, rocks and wooden works of a cosy green valley, in an open world adventure about delivering lost letters. Old stone that feels heavy and warm, softened by a hundred years of rain, with moss on top and grass at the foot. STYLE: refs/style-house.jpg and refs/style-courier.jpg are the accepted samples of this game. Everything you make stands beside them and must look as if the same artist made it on the same day: rounded, sculpted, hand-painted, storybook warm; light from above left and soft shade in the hollows painted in; large calm shapes first, then a few well placed details; saturated but never neon colours. USE OF THE TEXTURE: the set has one 1024 x 1024 picture for many square metres, so do NOT unwrap every wall once for itself: that gives blurred walls. Work as studios do with a trim sheet: paint a few excellent pieces of material (listed below) and let many faces of all models of the set use the same pieces, turned, mirrored and shifted so that no repetition is noticed. Whatever a player can stand beside must have at least 70 pixels per metre. Soft shade that belongs to one place (under eaves, at the foot of a wall) comes from pieces painted with that shade in them. Pieces to paint: fieldstone masonry in rows (plain, broken top edge, mossy, dark foot), single large rock faces with lichen, stone slabs, weathered planks, dark timber, rope, moss, bramble stems and roses.",
+  "what": "Ruined walls, rocks and wooden works of a cosy green valley, in an open world adventure about delivering lost letters. Old stone that feels heavy and warm, softened by a hundred years of rain, with moss on top and grass at the foot. STYLE: refs/style-house.jpg and refs/style-courier.jpg are the accepted samples of this game. Everything you make stands beside them and must look as if the same artist made it on the same day: rounded, sculpted, hand-painted, storybook warm; light from above left and soft shade in the hollows painted in; large calm shapes first, then a few well placed details; saturated but never neon colours. USE OF THE TEXTURE: the set has one 1024 x 1024 picture for many square metres, so do NOT unwrap every wall once for itself: that gives blurred walls. Work as studios do with a trim sheet: paint a few excellent pieces of material (listed below) and let many faces of all models of the set use the same pieces, turned, mirrored and shifted so that no repetition is noticed. Whatever a player can stand beside must have at least 70 pixels per metre. Soft shade that belongs to one place (under eaves, at the foot of a wall) comes from pieces painted with that shade in them. Pieces to paint: fieldstone masonry in rows (plain, broken top edge, mossy, dark foot), single large rock faces with lichen, stone slabs, weathered planks, dark timber, rope, moss, bramble stems and roses. The game shrinks this picture to 512 x 512: judge your renders with it at that size.",
   "size": "The player, 1.7 m tall, walks right up to these things, and sees them up to 200 metres away. Everything must stay calm when the camera moves: nothing thin or busy that breaks into dancing pixels from afar. Rocks and walls are climbed.",
   "thin": "6 cm",
   "gap": "2 cm",
@@ -36,27 +36,27 @@
     {
       "name": "stub",
       "what": "The broken lower part of the same column.",
-      "triangles": 280
+      "triangles": 200
     },
     {
       "name": "menhir",
       "what": "A standing stone taller than a man, leaning a little, with a carved spiral that recalls a post horn, softly blue in the grooves.",
-      "triangles": 300
+      "triangles": 180
     },
     {
       "name": "rock-a",
       "what": "A rock as high as a man, two or three strong planes, mossy shoulder.",
-      "triangles": 180
+      "triangles": 100
     },
     {
       "name": "rock-b",
       "what": "A knee-high rock with a flat side to sit on.",
-      "triangles": 120
+      "triangles": 80
     },
     {
       "name": "rock-c",
       "what": "A great boulder of 3 m, split once by frost, a small fern in the cleft.",
-      "triangles": 340,
+      "triangles": 170,
       "far": "one simple closed shell of at most 40 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
     },
     {
@@ -74,12 +74,12 @@
     {
       "name": "fence",
       "what": "A piece of country fence, 3 m, three posts, two rails, pleasantly crooked.",
-      "triangles": 260
+      "triangles": 160
     },
     {
       "name": "sign",
       "what": "A signpost with two arrow boards, no writing, a small painted envelope on each.",
-      "triangles": 240
+      "triangles": 100
     },
     {
       "name": "gate",
