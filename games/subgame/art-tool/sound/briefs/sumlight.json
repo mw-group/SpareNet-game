@@ -1,0 +1,293 @@
+{
+ "title": "Sumlight",
+ "zh": "算灯",
+ "game": "A small dungeon adventure for the phone, seen from above, about thirty minutes from the cellar to the top of an old tower. A lamp on the hill burned on right answers and lit every road; last night it went out, and ink crept up the tower and swallowed the numbers. You are the lamp keeper's apprentice with a small lantern. You walk from room to room, your drawing tool strikes ink creatures by itself when they come near, and every lock in the tower is a formula: light the right stone, step on the right plank over the dark water, light four lamps from least to greatest, open one of three chests. While a formula stands on the slate and you stand still, time stands still too: nobody hurries you. In the end the ink turns out to be made of everything that was crossed out and thrown away; it only wants to be worked out once more.",
+ "player": "From a six-year-old doing 3+4 to an eighteen-year-old with integrals, and grown-ups who want to know whether they still can. Many of them are afraid of maths. They must feel brave and clever here, never tested. A mistake is part of the way and must sound like it: no shame, no buzzer.",
+ "mood": "A lantern in a big dark friendly house. Warm, curious, a little mysterious, quietly brave. Storybook, not school and not horror. There is long, quiet thinking in this game, so the music of the floors leaves room for a thought and never nags or pushes; it may be heard for six minutes on end.",
+ "music": [
+  {
+   "name": "title",
+   "seconds": 50,
+   "what": "The apprentice at the foot of the dark tower holds up the small lantern. An invitation: something wonderful is up there and it is your turn. The player picks a school year here, without hurry.",
+   "zh": "标题曲"
+  },
+  {
+   "name": "floor0",
+   "seconds": 60,
+   "what": "First floor, the warm cellar. The first steps, the first question, small bouncing ink drops. Safe, curious, with a light walking step.",
+   "zh": "暖光地窖"
+  },
+  {
+   "name": "floor1",
+   "seconds": 60,
+   "what": "Second floor, an old library under shallow water. Papers drift by, planks lead over dark gaps. Cool, wondering, echoing, gentle.",
+   "zh": "浸水书库"
+  },
+  {
+   "name": "floor2",
+   "seconds": 60,
+   "what": "Third floor, an indoor garden of sundials and brass circles overgrown with moss. The brightest floor: things turn, grow and tick along happily.",
+   "zh": "日晷花园"
+  },
+  {
+   "name": "floor3",
+   "seconds": 60,
+   "what": "Fourth floor, the furnace. Iron, glowing coals, stronger creatures. More drive and weight than before, but still room to think.",
+   "zh": "大熔炉"
+  },
+  {
+   "name": "floor4",
+   "seconds": 60,
+   "what": "Last floor under the stars, close to the lamp that went out. High, wide, solemn and full of longing; the player knows by now that the ink is not wicked.",
+   "zh": "灯室"
+  },
+  {
+   "name": "boss",
+   "seconds": 50,
+   "what": "One of five large ink masters. A lively duel: it leaps, charges and spins, then writes a formula in the air whose right answer breaks its guard. Exciting and playful-heroic, not grim. Heard for one or two minutes at a time.",
+   "zh": "头目战"
+  },
+  {
+   "name": "ending",
+   "seconds": 50,
+   "what": "The lamp burns again over the sleeping town. The apprentice sits beside it with the notebook, a small ink drop next to them. Relief, warmth, a quiet pride.",
+   "zh": "结局"
+  }
+ ],
+ "note": "All floors belong to one tower: the same small theme may be recognised in each of them. The pieces repeat without a gap.",
+ "effects": [
+  {
+   "name": "swing",
+   "seconds": 0.2,
+   "often": "about twice a second in a fight",
+   "what": "Your ruler or pointer sweeps through the air by itself. Light; it only tells that you are at work.",
+   "count": 3,
+   "zh": "挥动工具"
+  },
+  {
+   "name": "throw",
+   "seconds": 0.2,
+   "often": "about twice a second in a fight",
+   "what": "Glowing chalk, a set square or abacus beads fly off. Lighter and brighter than the sweep.",
+   "count": 3,
+   "zh": "投出"
+  },
+  {
+   "name": "hit",
+   "seconds": 0.18,
+   "often": "up to four times a second",
+   "what": "The tool meets a soft creature of ink. Round and satisfying, not brutal.",
+   "count": 3,
+   "zh": "打中墨怪"
+  },
+  {
+   "name": "clink",
+   "seconds": 0.3,
+   "often": "now and then",
+   "what": "The blow glances off a sealed creature: this one needs an answer, not strength.",
+   "zh": "打不动"
+  },
+  {
+   "name": "pop",
+   "seconds": 0.4,
+   "often": "up to twice a second",
+   "what": "An ink creature bursts into drops and is gone. A small treat every time.",
+   "count": 3,
+   "zh": "墨怪散开"
+  },
+  {
+   "name": "spawn",
+   "seconds": 0.35,
+   "often": "three or four at once",
+   "what": "An ink creature wells up from the floor. Look out, but not frightening.",
+   "count": 2,
+   "zh": "墨怪出现"
+  },
+  {
+   "name": "split",
+   "seconds": 0.35,
+   "often": "rare",
+   "what": "A double creature falls into two small ones: surprise.",
+   "zh": "分裂"
+  },
+  {
+   "name": "shoot",
+   "seconds": 0.25,
+   "often": "about once a second",
+   "what": "A quill flicks a slow ball of ink. The player listens for it to step aside.",
+   "count": 2,
+   "zh": "墨怪射击"
+  },
+  {
+   "name": "land",
+   "seconds": 0.5,
+   "often": "every few seconds against a boss",
+   "what": "A huge soft body comes down on the floor, and a wave runs out from it.",
+   "zh": "重重落地"
+  },
+  {
+   "name": "ouch",
+   "seconds": 0.35,
+   "often": "rare",
+   "what": "You were hit and lose half a heart. Clear at once, but gentle: small children play this.",
+   "zh": "受伤"
+  },
+  {
+   "name": "dodge",
+   "seconds": 0.25,
+   "often": "every few seconds",
+   "what": "A quick roll out of the way, cloth and air. Feels nimble.",
+   "zh": "闪避"
+  },
+  {
+   "name": "step",
+   "seconds": 0.1,
+   "often": "three times a second while walking",
+   "what": "Soft boots on an old floor, almost not there.",
+   "count": 4,
+   "zh": "脚步"
+  },
+  {
+   "name": "jump",
+   "seconds": 0.35,
+   "often": "four times on a bridge",
+   "what": "A hop over dark water onto a wooden plank.",
+   "zh": "跳上木板"
+  },
+  {
+   "name": "pot",
+   "seconds": 0.4,
+   "often": "now and then",
+   "what": "A small clay ink jar breaks open; there may be something in it.",
+   "count": 2,
+   "zh": "罐子碎了"
+  },
+  {
+   "name": "spark",
+   "seconds": 0.3,
+   "often": "up to three times a second",
+   "what": "A spark of light comes to your hand. Sweet and tiny.",
+   "count": 3,
+   "zh": "拾取星光"
+  },
+  {
+   "name": "heal",
+   "seconds": 0.7,
+   "often": "now and then",
+   "what": "A heart fills with warm light again.",
+   "zh": "恢复"
+  },
+  {
+   "name": "light",
+   "seconds": 0.6,
+   "often": "up to four in a row",
+   "what": "A lamp or stone catches light at your touch. The heart of this game: a small flame of understanding.",
+   "zh": "点亮"
+  },
+  {
+   "name": "right",
+   "seconds": 1.1,
+   "often": "every minute",
+   "what": "The answer is right. The light runs over the slate and the lock gives way. Pure \"yes, I can do this!\", and still pleasant at the sixtieth time.",
+   "zh": "答对"
+  },
+  {
+   "name": "wrong",
+   "seconds": 0.7,
+   "often": "every few minutes",
+   "what": "Not quite. The light flickers down for a moment and the way to the answer is shown. Kind and curious, like a teacher tilting the head. Never a buzzer, never a punishment.",
+   "zh": "答错"
+  },
+  {
+   "name": "open",
+   "seconds": 0.5,
+   "often": "every few minutes",
+   "what": "A lock turns and shows its question: what is behind it?",
+   "zh": "打开锁上的题"
+  },
+  {
+   "name": "prize",
+   "seconds": 1.6,
+   "often": "five times in a game",
+   "what": "The chest opens and a new tool lies in golden light. The proudest moment of a floor.",
+   "zh": "得到宝物"
+  },
+  {
+   "name": "break",
+   "seconds": 0.8,
+   "often": "rare",
+   "what": "The right answer breaks the seal of a creature: its armour falls off.",
+   "zh": "封印碎裂"
+  },
+  {
+   "name": "beam",
+   "seconds": 0.9,
+   "often": "twice in a boss fight",
+   "what": "The right stone sends its light across the room into the boss, and the boss is stunned. Triumph.",
+   "zh": "光束"
+  },
+  {
+   "name": "write",
+   "seconds": 0.9,
+   "often": "twice in a boss fight",
+   "what": "The boss rises, stops fighting and writes a formula in the air. Now it is your turn to think.",
+   "zh": "头目书写"
+  },
+  {
+   "name": "clear",
+   "seconds": 1,
+   "often": "every minute",
+   "what": "All is quiet, the doors open, the room becomes bright.",
+   "zh": "房间完成"
+  },
+  {
+   "name": "door",
+   "seconds": 0.5,
+   "often": "every half minute",
+   "what": "Through an old door into the next room.",
+   "zh": "过门"
+  },
+  {
+   "name": "boss",
+   "seconds": 1.4,
+   "often": "five times in a game",
+   "what": "Something large is waiting in this room. Respect and excitement, with a wink.",
+   "zh": "头目登场"
+  },
+  {
+   "name": "bossDown",
+   "seconds": 1.6,
+   "often": "five times in a game",
+   "what": "The large creature dissolves into rain of ink and light. Long, wide relief.",
+   "zh": "头目倒下"
+  },
+  {
+   "name": "fall",
+   "seconds": 1.4,
+   "often": "rare",
+   "what": "Your lantern goes out. The great lamp of the floor will call you back, so it is sad only for a breath.",
+   "zh": "灯灭了"
+  },
+  {
+   "name": "win",
+   "seconds": 2.4,
+   "often": "once",
+   "what": "The great lamp catches fire and its light goes out over the whole town.",
+   "zh": "灯又亮了"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "often": "in menus",
+   "what": "A button in the old notebook is pressed.",
+   "zh": "按钮"
+  },
+  {
+   "name": "move",
+   "seconds": 0.08,
+   "often": "in menus",
+   "what": "The marker goes to the next button. Hardly there.",
+   "zh": "移动光标"
+  }
+ ]
+}
