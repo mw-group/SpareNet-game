@@ -246,8 +246,8 @@ class Play implements Desk {
     const name = w.kind === 'key' ? 'key' : w.kind === 'gem' ? (w.good === 'atk' ? 'gem-red' : 'gem-blue') : w.kind === 'bottle' ? (w.large ? 'potion-b' : 'potion-s') : '';
     s.fx.burst(FX.pickup(TINTS[name] ?? GOLD), x, y);
     a.layer = L.fly;
-    // It hops up and goes to its number above.
-    const goal = w.kind === 'key' ? this.hud['key' + w.color] : w.kind === 'gem' ? this.hud[w.good] : w.kind === 'bottle' ? this.hud.hp : w.kind === 'sword' ? this.hud.atk : w.kind === 'shield' ? this.hud.def : null;
+    // It hops up and goes to its number above. The numbers are made anew when they change, so only the place is kept.
+    const number = w.kind === 'key' ? this.hud['key' + w.color] : w.kind === 'gem' ? this.hud[w.good] : w.kind === 'bottle' ? this.hud.hp : w.kind === 'sword' ? this.hud.atk : w.kind === 'shield' ? this.hud.def : null, goal = number && { x: number.x, y: number.y };
     void s.run(0.2, (k) => { a.y = y + 34 * easeOut(k); a.scaleX = a.scaleY = 1 + 0.2 * k; })
       .then(() => s.run(0.3, (k) => { const v = easeIn(k); if (goal) { a.x = mix(x, goal.x, v); a.y = mix(y + 34, goal.y, v); } else a.alpha = 1 - v; a.scaleX = a.scaleY = 1.2 - 0.7 * v; }, 0.06))
       .then(() => { a.kill(); this.update(); });

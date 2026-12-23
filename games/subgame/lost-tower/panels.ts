@@ -104,10 +104,10 @@ export function savesPanel(d: Desk): void {
   for (let n = 0; n < 5; n++) {
     const y = 318 - n * 140, k = s.ctx.save.get<{ s: State } | null>('place' + n, null), a = s.box(0, y, 630, 130, '#b98a52', box.layer + 1, 18);
     a.alpha = 0.16; box.add(a);
-    box.sign(-292, y + 30, n ? String(n) : s.say('auto'), 26, BROWN, 'left');
+    const name = box.sign(-292, y + 30, n ? String(n) : s.say('auto'), 26, BROWN, 'left');
     box.text(-292, y - 24, k ? `${s.say('floor', k.s.floor + 1)}   ${clock(k.s.time)}` : s.say('empty'), 24, { align: 'left' });
     if (k) {
-      box.text(n ? -246 : -140, y + 30, `${k.s.hp} · ${k.s.atk} · ${k.s.def}`, 23, { align: 'left' });
+      box.text(-270 + name.width, y + 30, `${k.s.hp} · ${k.s.atk} · ${k.s.def}`, 23, { align: 'left' });
       box.button(238, y, 136, 80, s.say('load'), 'blue', 'load-' + n, () => { box.close(); d.load(n); });
     }
     if (n) box.button(72, y, 176, 80, s.say('saveit'), 'gold', 'keep-' + n, () => { box.close(); d.keep(n); });

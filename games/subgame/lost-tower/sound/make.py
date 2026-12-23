@@ -694,6 +694,424 @@ def flourish():
     yield 'victory',s,-13.3
 
 
+# Additional stops share the chamber players' breath and hammer models.
+winds.update({
+    'pipe': ([1,.31,.23,.06,.065,.02,.025],.115,.16,.053,.0007,(680,1540)),
+    'viol': ([.84,1,.55,.37,.28,.19,.15,.105,.11,.07,.068,.038,.05,.034,.026],
+             .088,.145,.033,.0041,(430,1780)),
+})
+struck.update({
+    'toy': ([1,2.006,3.97,5.87,9.11],[1,.22,.30,.14,.052],.346,.003,.29,2700),
+    'tine': ([1,2.008,4.83,5.94,8.12],[1,.32,.103,.145,.05],.89,.006,.085,2200),
+    'lute': ([1,2.001,3.003,4.006,5.01,6.021,7.03,8.05],
+             [.79,.94,.33,.29,.122,.13,.06,.05],.34,.003,.28,1850),
+})
+seat.update(pipe=-.23,viol=.07,toy=.15,tine=-.22,lute=.32)
+
+
+class Suite(Score):
+    # Straight subdivisions, even when the cellar's four-beat metre returns.
+    def time(self,b,q):
+        return ((b-1)*self.bar+q)*self.beat
+
+    def render(self):
+        x=super().render()
+        # Recenter the whole performance without moving individual players.
+        energy=np.sum(x*x,axis=0)
+        x*=np.sqrt(energy.mean()/energy)
+        return x
+
+    def song(self,b,kind,gain,rows):
+        for row in rows.split('|'):
+            end=self.line(b,kind,gain,row)
+            if end!=self.bar:
+                raise ValueError((b,row,end))
+            b+=1
+
+    def figure(self,b,kind,p,pattern,gain,step=.5,length=1.5,delay=0,pan=None):
+        # Digits are voices of a voicing, from bass to treble.
+        for j,i in enumerate(pattern):
+            if i!='-':
+                self.put(b,delay+j*step,kind,p[int(i)],length,
+                         gain*(1 if j%2==0 else .81),pan)
+
+
+def loft():
+    # A rocking horse in D. Two swings to the bar against three little feet.
+    s=Suite('loft',90,3,48,1.16,.158)
+    chords={
+        'D':'D3 A3 D4 F#4 A4','A':'C#3 A3 E4 A4 C#5','b':'B2 F#3 D4 F#4 B4',
+        'f':'A2 F#3 C#4 F#4 A4','G':'G2 D3 B3 D4 G4','d':'F#2 A3 D4 F#4 A4',
+        'e':'E3 B3 D4 G4 B4','V':'A2 E3 G3 C#4 E4','B':'B2 F#3 A3 D#4 F#4',
+        'g':'G2 D3 Bb3 D4 G4','m':'D3 A3 D4 F4 A4','C':'C3 G3 C4 E4 G4',
+        'L':'Bb2 F3 D4 F4 A4','F':'A2 F3 C4 F4 A4','h':'E3 Bb3 D4 G4 Bb4',
+        's':'A2 E3 A3 D4 G4','E':'G#2 E3 B3 D4 E4','r':'D3 A3 C4 F#4 A4'}
+    chart='D A b f G d e V  D A b B e d g V  m C L F g m h V  L C F m L G s V  D A b f G d e V  D r G g d b e V'.split()
+    a="""D5/3 F#5 E5/2 A5/4 _/2 | F#5/3 E5 D5/2 C#5/3 A4 _/2 |
+         B4/2 D5./2 F#5./2 E5/3 D5 B4/2 | C#5/4 A4/2 _/6 |
+         G4/3 B4 A4/2 D5/4 B4/2 | A4/3 D5 F#5/2 A4/4 _/2 |
+         B4/2 G5/2 F#5/2 E5/3 D5 B4/2 | C#5/4 _/2 A4./2 _/4"""
+    s.song(1,'toy',.83,a)
+    s.song(9,'reed',.49,"""
+        D4/3 F#4 E4./2 A4/5 A3 | C#4/2 E4./2 G4./2 E4/4 _/2 |
+        F#4/3 B4 A4/2 F#4/3 E4 D4/2 | D#4/5 B3 _/6 |
+        E4/3 G4 F#4/2 B4/4 A4/2 | F#4/4 D4/2 A3/4 _/2 |
+        Bb3/3 D4 C4/2 G4/4 E4/2 | C#4/6 _/6""")
+    s.song(17,'flute',.46,"""
+        D4/3 F4 E4/2 A4/6 | G4/4 E4/2 _/4 C4/2 |
+        F4/5 E4 D4/4 C4/2 | A3/6 _/6 |
+        Bb3/3 D4 C4/2 G4/4 F4/2 | E4/2 F4/2 A4/2 D5/4 C5/2 |
+        Bb4/5 A4 G4/4 E4/2 | E4/4 C#4/2 _/6""")
+    s.song(25,'wood',.67,"""
+        D5./2 _/2 F5./2 A5/3 F5 D5/2 | E5./2 G5./2 E5./2 _/6 |
+        C5/3 F5 E5/2 A5/4 G5/2 | F5/4 D5./2 _/6 |
+        _/2 D5./2 F5./2 Bb5/4 A5/2 | G5/3 F#5 E5/2 D5/4 B4/2 |
+        A4/2 D5/2 E5/2 G5/2 E5/2 D5/2 | C#5/6 _/6""")
+    s.song(33,'toy',.74,'|'.join(a.split('|')[:4])+"""|
+        G4/3 B4 A4/2 D5/3 E5 G5/2 | F#5/4 E5/2 D5/3 A4 F#4/2 |
+        G4/2 B4/2 D5/2 E5/3 F#5 G5/2 | E5/4 C#5/2 _/6""")
+    s.song(41,'reed',.47,"""
+        D4/3 F#4 E4/2 A4/4 F#4/2 | C5/4 A4/2 _/4 F#4/2 |
+        B4/3 A4 G4/2 D4/4 B3/2 | Bb3/6 _/4 D4/2 |
+        F#4/5 E4 D4/4 A3/2 | B3/4 F#4/2 _/6 |
+        E4/4 G4/2 B4/3 A4 G4/2 | E4/5 C#4 _/6""")
+    for b,ch in enumerate(chart,1):
+        p=chords[ch].split()
+        sad=17<=b<=24
+        feet=25<=b<=32
+        end=b%8==0 or b in (4,12,44,46)
+        v=.74 if end else .86 if sad else 1
+        s.put(b,0,'felt' if sad else 'pizz',p[0],2 if sad else .62,.76*v)
+        if not end:
+            s.put(b,1.5,'lute' if sad else 'pizz',p[1],.82,.54*v,.23)
+        if sad or 33<=b<=39 or b in (7,14,15,29,30,31,43,44,47,48):
+            s.strings(b,' '.join(p[1:3]),.136*v,2.89)
+        if sad:
+            s.figure(b,'harp',p,'-123-4' if b%2 else '-1--32',.31)
+        elif feet:
+            s.figure(b,'pizz',p,'--2-3-' if b%2 else '-12-32',.43)
+            for q in (0,1,2) if not end else (0,):
+                thud(s,s.time(b,q),141,.19)
+        else:
+            s.figure(b,'lute',p,'--2-3-' if not end else '--2---',.4,.5,.62)
+            s.figure(b,'wood',p,'-1---2' if b%2 else '--3--1',.32*v,.5,.37)
+        if not feet and not sad and not end:
+            for q,f in ((1,330),(2.5,239)):
+                knock(s,s.time(b,q)+.012,'oak',f,.019,.104,-.41)
+        if b<=8 or 25<=b<=32 or b>=41:
+            s.put(b,0,'felt',p[2],1.61,.32)
+    # The wooden child and the adult take turns completing each other's sentence.
+    for b,row in [(4,'D4./2 F#4 E4 A4./2'),(8,'A3./2 C#4./2 E4./2'),
+                  (26,'C4/3 E4 G4/2'),(28,'D4/3 F4 E4/2'),(32,'E4./2 C#4./2 A3./2')]:
+        s.line(b,'bassoon',.39,row,1.5)
+    for b,row in [(10,'A5/3 G5 E5/2'),(12,'F#5/2 D#5/2 B4/2'),(16,'E5/4 A5/2'),
+                  (20,'C5/3 F5 E5/2'),(24,'A4/3 C#5 E5/2'),(44,'G5/3 F5 D5/2'),
+                  (46,'B4/3 D5 F#5/2'),(48,'A4/3 C#5 E5/2')]:
+        s.line(b,'toy',.47,row,1.5)
+    s.song(25,'bassoon',.284,'''Bb2/4 F3/2 D3/4 F3/2 | G3/4 E3/2 _/6 |
+        A3/4 F3/2 C3/4 F3/2 | A3/6 _/6 |
+        Bb3/6 F3/4 D3/2 | G3/3 B3 A3/2 D4/4 B3/2 |
+        D4/4 A3/2 G3/4 E3/2 | A3/6 _/6''')
+    s.line(32,'lute',.421,'A3/3 C#4 E4/2',1.5)
+    s.song(33,'reed',.39,"""F#4/6 A4/4 F#4/2 | E4/4 A3/2 C#4/4 E4/2 |
+        D4/6 B3/3 D4 F#4/2 | E4/4 C#4/2 _/6 |
+        B3/4 D4/2 G4/6 | A4/4 G4/2 F#4/6 |
+        E4/3 G4 F#4/2 B4/4 G4/2 | A4/4 E4/2 _/6""")
+    return s
+
+
+def books():
+    # E minor. The answer enters after the reader has left the desk.
+    s=Suite('books',80,4,32,2.48,.247)
+    changes={
+        'e':'E2 B2 G3 B3 F#4','a':'A2 E3 G3 C4 E4','b':'B2 F#3 A3 D#4 F#4',
+        'c':'C3 G3 B3 E4 G4','f':'F#2 C3 A3 C4 E4','g':'G2 D3 B3 D4 A4',
+        'd':'D3 A3 C4 F#4 A4','u':'G2 E3 G3 B3 D4','m':'A2 E3 A3 C4 F#4',
+        'h':'B2 F#3 A3 D4 F#4','l':'Eb3 Bb3 G3 Bb3 D4','r':'G#2 E3 B3 D4 E4',
+        's':'B2 F#3 A3 C4 E4','k':'B2 E3 G3 B3 E4','t':'F#2 D3 A3 D4 F#4'}
+    chart='e c a b u c f b  e m d g c l s b  c d h r a u f b  e c a b c m s b'.split()
+    a="""E4/5 G4 F#4/2 B4/6 _/2 | G4/6 E4/2 _/8 |
+         _/2 C4/3 E4 D4/2 A4/4 G4/2 E4/2 | D#4/7 _/9 |
+         B3/3 E4 G4/4 F#4/3 E4 B3/4 | C4/6 B3/2 G3/4 _/4 |
+         A3/3 C4 B3/2 E4/6 C4/2 A3/2 | B3/8 _/8"""
+    s.song(1,'pipe',.49,a)
+    s.song(9,'reed',.41,"""
+        _/4 E4/3 G4 F#4/2 B4/6 | A4/5 G4 F#4/2 E4/4 _/4 |
+        F#4/6 A4/3 G4 E4/2 D4/4 | B3/6 _/10 |
+        G4/3 B4 A4/2 D5/6 B4/2 G4/2 | Bb4/6 G4/2 _/4 D4/4 |
+        E4/4 F#4/2 A4/2 C5/4 B4/2 A4/2 | F#4/6 D#4/2 _/8""")
+    s.song(17,'felt',.74,"""
+        E5/3 G5 F#5/2 B5/6 G5/4 | A5/4 F#5/4 D5/4 _/4 |
+        _/2 B4/2 D5/4 F#5/6 A5/2 | G#5/6 E5/4 D5/4 B4/2 |
+        C5/3 E5 D5/2 A5/6 G5/2 E5/2 | B4/6 G4/4 _/6 |
+        A4/4 C5/4 E5/6 C5/2 | B4/6 F#4/2 _/8""")
+    s.song(25,'flute',.394,'|'.join(a.split('|')[:4])+"""|
+        E4/3 G4 F#4/2 B4/4 C5/2 D5/4 | C5/5 B4 A4/2 F#4/6 E4/2 |
+        C4/4 E4/4 A4/5 F#4 E4/2 | D#4/6 _/10""")
+    # Staggered imitations in the stacks. Two books shut on a false cadence.
+    for b in (2,26):
+        s.line(b,'felt',.56,'E3/5 G3 F#3/2 B3/6 G3/2 E3/4',1)
+    for b,row in [(4,'B4/3 D#5 C5/2 F#5/6'),(8,'F#4/3 B4 A4/2 D#5/6'),
+                  (12,'G4/3 B4 A4/2 D5/6'),(16,'B4/6 F#4/2 D#4/3'),
+                  (28,'B4/3 D#5 C5/2 F#5/6'),(32,'F#4/6 D#4/2 B3/6')]:
+        s.line(b,'tine',.32,row,1.0 if b in (4,8,16,28) else 1.75)
+    s.song(17,'pipe',.36,"""_/8 E4/3 G4 F#4/2 B4/2 | A4/7 F#4 D4/6 _/2 |
+        B3/4 D4/4 F#4/4 D4/4 | E4/6 B3/2 _/8 |
+        _/6 E4/2 C4/4 A3/4 | B3/3 D4 B3/2 E4/6 G4/4 |
+        F#4/4 E4/2 C4/2 A3/6 C4/2 | B3/6 _/10""")
+    for b,ch in enumerate(chart,1):
+        p=changes[ch].split()
+        v=.83 if b%4==0 else 1
+        s.put(b,0,'felt',p[0],3.5,.64*v)
+        s.put(b,.04,'pipe',p[1],3.67,.18*v,.25)
+        if 9<=b<=16 or 21<=b<=31:
+            s.put(b,0,'bow',p[0],3.82,.121*v)
+        if b%4 in (1,3) or 17<=b<=24:
+            s.put(b,1.41,'bow',p[2],2.46,.12,-.33)
+        s.figure(b,'lute',p,('1--2-3--','--1-2--3','-1---23-','1--2----')[(b-1)%4],.31*v,.5,1.3)
+        if b%4==2 or b in (1,7,15,21,25,31):
+            s.figure(b,'tine',p,'---4---3' if b%4!=2 else '3----4--',.236,.5,2.29)
+        if b in (3,7,11,15,23,27,31):
+            s.put(b,2.53,'felt',p[1],1.63,.39)
+    for b,q,pan in [(1,3.25,.49),(6,2.6,-.44),(12,3.28,.52),(16,2.85,-.51),
+                    (22,3,.42),(28,2.4,-.45),(32,3.4,.38)]:
+        at=s.time(b,q)
+        rub(s,at,.42,680,3150,.026,pan,.72,.89)
+        rub(s,at+.29,.19,1150,5400,.019,-pan,.21,.53)
+    return s
+
+
+def clocks():
+    # Ten subdivisions, four strokes and a missing fifth. Alternate pallets
+    # across the bar line, so two bars make one trip of the pendulum.
+    s=Suite('clocks',96,5,32,2.05,.202)
+    changes={
+        'b':'B2 F#3 B3 D4 F#4','g':'G2 D3 B3 D4 A4','d':'D3 A3 D4 F#4 A4',
+        'a':'A2 E3 B3 C#4 E4','e':'E2 B2 G3 D4 F#4','f':'F#2 C#3 A3 C#4 E4',
+        's':'F#2 C#3 B3 E4 F#4','V':'F#2 C#3 A#3 C#4 E4','E':'G#2 E3 B3 D4 F#4',
+        'c':'C#3 E3 G3 B3 E4','h':'F#2 B2 B3 F#4 B4','C':'C3 G3 B3 E4 G4',
+        'r':'A2 E3 G3 C#4 F#4','t':'C#3 A3 C#4 E4 A4'}
+    chart='b g d a e b s V  d t b E g d C V  h f e V g e c V  b g d a e E s V'.split()
+    a="""B4/3 D5 C#5/2 F#5/6 _/4 D5/4 | A4/6 B4/4 _/6 F#4/4 |
+         A4/3 D5 E5/2 F#5/4 A5/2 F#5/6 E5/2 | C#5/8 _/12 |
+         G4/3 B4 A4/2 D5/6 F#5/4 E5/2 D5/2 | B4/6 F#4/2 D4/4 _/8 |
+         C#4/4 F#4/2 B4/6 A4/4 F#4/4 | A#4/6 _/14"""
+    s.song(1,'tine',.76,a)
+    s.song(9,'flute',.453,"""
+        D4/3 F#4 E4/2 A4/6 _/4 D4/4 | E4/6 C#4/6 _/4 A3/4 |
+        B3/3 D4 C#4/2 F#4/8 E4/2 D4/4 | E4/8 B3/4 _/8 |
+        G4/3 B4 A4/2 D5/6 B4/4 A4/2 G4/2 | F#4/8 D4/4 _/8 |
+        E4/6 G4/3 B4 A4/2 G4/4 E4/4 | C#4/8 _/12""")
+    s.song(17,'viol',.389,"""
+        B3/6 D4/2 C#4/4 F#4/8 | E4/8 C#4/4 _/8 |
+        B3/6 G3/6 D4/6 E4/2 | C#4/6 A#3/6 _/8 |
+        D4/6 F#4/2 E4/4 A4/6 G4/2 | F#4/4 E4/6 B3/6 G3/4 |
+        E3/4 G3/4 B3/4 E4/6 D4/2 | C#4/8 _/12""")
+    s.song(25,'tine',.72,'|'.join(a.split('|')[:4])+"""|
+        G4/3 B4 A4/2 D5/6 E5/4 F#5/4 | B5/6 F#5/4 E5/2 D5/6 B4/2 |
+        C#5/4 B4/2 F#4/6 E4/4 B3/4 | C#4/6 A#3/4 _/10""")
+    for b,ch in enumerate(chart,1):
+        p=changes[ch].split()
+        held=17<=b<=20 or b in (8,16,24,32)
+        v=.79 if held else 1
+        s.put(b,0,'felt',p[0],3.87,.74*v)
+        s.put(b,0,'pipe',p[1],4.91,.208*v,.23)
+        if b%4 in (1,3) or 21<=b<=31:
+            s.put(b,0,'bow',p[0],4.92,.154)
+        if 17<=b<=23 or 25<=b<=30:
+            s.strings(b,' '.join(p[2:4]),.091,4.89)
+        # Three plus two in the bass, a three-three-two wheel above it.
+        s.figure(b,'pizz',p,'0--1-' if not held else '0----',.48,1,.57)
+        pattern='2--3--4-3-' if b%2 else '3--4--2-1-'
+        if 9<=b<=15:
+            pattern='-2--3--4-3'
+        if held:
+            pattern='2-----3---' if b%4 else '2--1------'
+        s.figure(b,'harp',p,pattern,.347*v,.5,1.47)
+        for j in range(1 if held else 4):
+            side=1 if (5*b+j)%2 else -1
+            at=s.time(b,j)
+            knock(s,at,'oak',495+side*52,.025,.108*v,.31*side)
+            knock(s,at+.018,'tin',1130+side*172,.013,.046*v,-.25*side)
+            if j==2 or (j==0 and b%2):
+                knock(s,at+.3125,'gold',1650,.012,.033,-.41*side)
+        if b in (1,9,17,25):
+            s.put(b,0,'bell',p[2],4,.248,.38)
+        if b%4==0:
+            s.line(b,'star',.253,'F#5/3 C#5 F#4/6' if b!=4 and b!=28 else 'E5/3 C#5 A4/6',2.5)
+    s.song(1,'pipe',.31,"""_/12 F#4/4 D4/4 | B3/8 _/4 D4/6 E4/2 |
+        F#4/8 D4/4 _/8 | _/8 E4/3 C#4 B3/2 A3/6""")
+    s.line(9,'tine',.436,'_/12 A4/3 D5 C#5/2 F#5/4 E5/6')
+    s.line(11,'tine',.409,'_/12 D5/4 F#5/4 E5/6 D5/4 B4/5')
+    for b in (6,14,22):
+        s.line(b,'tine',.369,'B4/3 D5 C#5/2 F#5/6',2)
+    s.song(25,'reed',.368,"""
+        B3/6 F#4/6 D4/6 B3/2 | D4/6 G4/6 F#4/4 E4/4 |
+        D4/6 F#4/6 A4/6 F#4/2 | E4/6 C#4/6 _/8 |
+        B3/3 D4 C#4/2 G4/6 F#4/6 E4/2 | D4/6 B3/6 _/8 |
+        F#3/6 B3/6 C#4/4 E4/4 | F#4/6 _/14""")
+    return s
+
+
+def drum(s,b,q,p,a):
+    # A soft mallet excites a skin tuned to the bass and a lower bowl mode.
+    t=clock(.91)
+    ph=TAU*pitch(p)*(t+.0029*(1-exp(-t/.024)))
+    y=(sine(ph)+.38*sine(.685*ph)+.47*sine(1.5*ph)*exp(-t*4)
+       +.29*sine(2.01*ph)*exp(-t*8)+.46*band(t,90,890)*exp(-t*39))
+    s.add(s.time(b,q),smooth(t/.005)*y*exp(-t*5.6)*smooth((.91-t)/.15),a,.04)
+
+
+class Procession(Suite):
+    def render(self):
+        # The low horn's upper partials compete with blows on small speakers.
+        # Shape the circular mix, keeping the bass, air and mallet attacks.
+        x=super().render()
+        f=np.fft.rfftfreq(len(x),1/SR)
+        db=np.interp(f,[0,270,370,600,730,950,1650,3400,8000],
+                     [0,0,-4.5,-4.5,-2.75,0,1.8,2.25,0])
+        gain=10**(db/20)
+        for i in range(2):
+            x[:,i]=np.fft.irfft(np.fft.rfft(x[:,i])*gain,len(x))
+        return x
+
+
+def hoard():
+    # G minor procession. The doll remembers the original major third.
+    s=Procession('hoard',76.8,4,32,2.61,.222)
+    changes={
+        'g':'G2 D3 G3 Bb3 D4','d':'F2 A2 D3 A3 F4','E':'Eb2 Bb2 G3 Bb3 D4',
+        'V':'D2 A2 F#3 C4 D4','c':'C3 G3 Bb3 Eb4 G4','b':'Bb2 F3 G3 Bb3 D4',
+        'a':'A2 Eb3 G3 C4 Eb4','s':'D2 D3 G3 Bb3 D4','B':'Bb2 F3 Bb3 D4 F4',
+        'F':'A2 F3 A3 C4 F4','h':'C#3 A3 G3 A3 E4','L':'Ab2 Eb3 F3 C4 Eb4',
+        'G':'G2 D3 G3 B3 D4','t':'F#2 A2 D3 A3 D4','e':'E2 B2 G3 B3 E4',
+        'C':'C3 G3 B3 D4 E4','r':'B2 G3 B3 D4 G4','f':'F2 C3 A3 C4 Eb4'}
+    chart='g d E V c b a V  B F g d E c h V  G t e d C r a V  g f E V c L s V'.split()
+    a="""G3/3 Bb3 A3/2 D4!/6 _/2 D3/2 | F3/3 A3 D4/4 C4/3 Bb3 A3/4 |
+         G3/6 Bb3/2 D4/5 C4 Bb3/2 | A3/6 F#3/2 _/8 |
+         Eb4/3 G4 F4/2 Bb4/4 G4/2 Eb4/4 | D4/6 Bb3/2 G3/4 _/4 |
+         A3/3 C4 Bb3/2 Eb4/6 D4/2 C4/2 | D4/6 A3/2 F#3/4 _/4"""
+    s.song(1,'horn',.614,a)
+    s.song(9,'viol',.537,"""
+        Bb3/3 D4 C4/2 F4/6 D4/2 Bb3/2 | A3/6 C4/2 F4/4 _/4 |
+        G4/4 D4/3 Bb3 G3/4 A3/2 Bb3/2 | A3/6 F3/2 D3/4 _/4 |
+        Eb3/3 G3 F3/2 Bb3/4 D4/2 G4/4 | Eb4/6 C4/2 G3/4 Bb3/4 |
+        A3/3 C#4 E4/2 G4/6 E4/2 C#4/2 | D4/8 _/8""")
+    s.song(17,'toy',.683,"""
+        G4/3 B4 A4/2 D5/6 _/4 | B4/5 A4 G4/2 F#4/2 D4/2 _/4 |
+        E4/3 G4 F#4/2 B4/6 A4/4 | F4/6 D4/2 _/8 |
+        G4/3 B4 A4/2 E5/6 D5/4 | B4/6 G4/4 _/6 |
+        C5/3 Bb4 A4/2 G4/4 Eb4/2 C4/4 | D4/6 _/10""")
+    s.song(25,'horn',.634,a.split('|')[0]+"""|
+        A3/3 C4 Bb3/2 F4/6 Eb4/2 C4/2 | Bb3/6 G3/2 Eb4/4 D4/2 C4/2 |
+        D4/6 A3/2 F#3/4 _/4 | G3/3 Bb3 A3/2 Eb4/6 D4/2 C4/2 |
+        Eb4/4 C4/3 Bb3 Ab3/6 G3/2 | Bb3/6 D4/2 G4/4 D4/4 | A3/6 F#3/4 _/6""")
+    for b,ch in enumerate(chart,1):
+        p=changes[ch].split()
+        small=17<=b<=24
+        v=[1,.84,.93,.8,.98,.89,1.03,.88, .86,.77,.96,.81,.89,.88,1,.74,
+           .64,.58,.68,.57,.7,.69,.79,.87, 1.01,1.01,1.06,.92,1.03,.93,1.07,.82][b-1]
+        s.put(b,0,'felt',p[0],3.35,.66*v)
+        if small:
+            s.put(b,.06,'pipe',p[1],3.62,.275)
+            s.figure(b,'harp',p,'-12-3-2-' if b%2 else '-1-2--3-',.317)
+            if b>=20:
+                s.put(b,0,'bow',p[0],3.78,.166+.021*(b-20))
+            if b>=22:
+                s.strings(b,' '.join(p[2:4]),.092+.034*(b-22),3.8)
+            if b==24:
+                s.line(b,'bassoon',.313,'_/6 D3/3 F#3 E3/2 A3/4')
+            if b==24:
+                drum(s,b,3.5,'D2',.48)
+            continue
+        s.strings(b,p[0],.266*v,3.86)
+        s.strings(b,' '.join(p[1:4]),.158*v,3.68,.14)
+        s.figure(b,'pizz',p,'0--10-1-' if b%2 else '0--1--1-',.673*v,.5,.47)
+        s.figure(b,'harp',p,'--234-32' if b%2 else '-1--23--',.294*v)
+        if b%2 or b>=25:
+            drum(s,b,0,p[0],.61*v)
+            drum(s,b,1.75,p[0],.32*v)
+        if b%4==3:
+            drum(s,b,3,p[0],.42)
+        if b in (1,5,9,13,25,27,29,31):
+            s.put(b,0,'bell',p[4],2.76,.271)
+        if b<=8 or b>=25:
+            s.put(b,2,'bassoon',p[1],1.3,.262)
+            rub(s,s.time(b,1.69),.255,480,3440,.046,-.28,.29)
+    for b in (4,8,12,16,24,28,32):
+        s.line(b,'toy',.33,'D5/3 F#5 E5/2 A5/4' if b!=12 else 'D5/3 F5 E5/2 A5/4',2.5)
+    s.song(20,'reed',.338,"""_/8 D4/3 F4 E4/2 A4/2 | G4/6 E4/2 _/8 |
+        D4/6 B3/4 G3/6 | A3/6 C4/4 Eb4/6 | F#4/6 _/10""")
+    s.song(25,'flute',.386,"""D5/6 Bb4/2 G4/4 A4/4 | C5/6 A4/2 F4/4 _/4 |
+        G4/3 Bb4 A4/2 G5/4 F5/2 Eb5/2 C5/2 | A4/6 F#4/4 _/6 |
+        Eb4/4 G4/4 C5/6 Bb4/2 | Ab4/4 G4/4 Eb4/6 C4/2 |
+        D4/4 G4/4 Bb4/6 A4/2 | F#4/6 _/10""")
+    return s
+
+
+def home():
+    # Same waltz as the window at dusk. The pick-up now belongs to a duet.
+    s=Suite('home',72,3,24,1.72,.153)
+    chart=[
+        'C3 G3 B3 D4 E4','B2 G3 B3 D4 G4','A2 E3 G3 C4 E4','D3 A3 C4 E4 F#4',
+        'G2 D3 B3 D4 G4','F#2 D3 A3 D4 F#4','E2 B2 G3 B3 D4','D2 B2 G#3 B3 E4',
+        'A2 E3 A3 C4 E4','G2 D3 G3 B3 D4','F#2 C3 A3 C4 E4','B2 F#3 A3 B3 D#4',
+        'E2 B2 G3 B3 E4','G2 E3 G3 B3 D4','C3 A3 C4 E4 G4','D3 A3 C4 E4 F#4',
+        'G2 D3 G3 B3 D4','B2 G3 B3 D4 G4','C3 G3 B3 D4 E4','B2 E3 G#3 B3 E4',
+        'A2 E3 A3 C4 E4','Eb3 G3 C4 Eb4 G4','G2 D3 G3 B3 E4','G2 D3 G3 B3 D4']
+    s.song(1,'felt',.812,"""
+        G4/3 B4 A4/2 D5/6 | B4/5 A4 G4/2 D4/4 |
+        E4/3 G4 B4/2 C5/4 A4/2 | F#4/6 _/6 |
+        G4/3 B4 A4/2 E5/4 D5/2 | A4/6 F#4/4 D4/2 |
+        E4/3 G4 F#4/2 B4/6 | G#4/6 _/6""")
+    s.song(5,'viol',.364,"""
+        B3/6 D4/6 | A3/6 D4/4 C4/2 | B3/5 A3 G3/4 B3/2 | D4/6 B3/4 E3/2 |
+        A3/3 C4 B3/2 E4/6 | D4/5 B3 G3/4 D3/2 |
+        F#3/4 A3/2 C4/4 E4/2 | D#4/6 B3/6 |
+        E4/5 D4 B3/4 G3/2 | B3/3 D4 C4/2 G4/4 F#4/2 |
+        E4/4 D4/2 C4/4 A3/2 | D4/6 _/4 D4/2""")
+    s.song(9,'flute',.34,"""
+        _/6 A4/3 C5 B4/2 | D5/6 B4/4 G4/2 |
+        A4/6 E5/4 C5/2 | B4/6 F#4/6 |
+        G4/3 B4 A4/2 E5/6 | D5/6 B4/3 A4 G4/2 |
+        C5/4 B4/2 A4/4 G4/2 | F#4/6 _/6""")
+    s.song(17,'reed',.474,"""
+        G4/3 B4 A4/2 D5/6 | B4/4 A4/2 G4/2 D4/4 |
+        E4/3 G4 F#4/2 B4/4 D5/2 | E5/6 B4/4 G#4/2 |
+        A4/3 C5 B4/2 E5/4 D5/2 | Eb5/5 D5 C5/4 A4/2 |
+        G4/10 _/2 | _/12""")
+    s.song(17,'viol',.341,"""
+        B3/4 D4/2 G4/4 F#4/2 | D4/6 B3/4 G3/2 |
+        C4/3 E4 D4/2 G4/6 | G#4/6 E4/4 D4/2 |
+        C4/4 E4/2 A4/4 G4/2 | G4/6 Eb4/4 C4/2 |
+        B3/6 D4/2 B3/4 | G3/8 _/4""")
+    for b,row in enumerate(chart,1):
+        p=row.split()
+        v=[.91,.86,.9,.8,.87,.85,.87,.82,.92,.83,.91,.92,.97,.99,.94,.85,
+           1,.95,.99,1.03,.94,.79,.72,.53][b-1]
+        s.put(b,0,'felt',p[0],3.5,.651*v,-.03)
+        pattern=('1-23-2','-12-3-','1-234-','1--2--')[(b-1)%4]
+        if b>=21:
+            pattern=['123-43','1-23--','123---','1-----'][b-21]
+        s.figure(b,'harp' if b>=5 else 'felt',p,pattern,.342*v,.5,1.87,.047,.41)
+        if b>=5:
+            s.put(b,0,'bow',p[0],2.91,.179*v)
+        if b>=9 and b<=22:
+            s.strings(b,' '.join(p[1:3]),.129*v,2.86)
+            s.put(b,.031,'felt',p[3],2.66,.269*v)
+        if b in (3,4,8,16,23,24):
+            s.put(b,0,'pipe',p[1],2.86,.165,.27)
+    s.line(4,'viol',.276,'A3/4 F#3/2 D3/4')
+    s.line(8,'felt',.493,'B4/3 D5 E5/2',1.5)
+    s.line(16,'felt',.47,'A4/4 D5/4 C5/2 A4/2')
+    s.line(17,'star',.231,'G5/3 B5 A5/2 D6/6')
+    s.line(21,'felt',.506,'A4/3 C5 B4/2 E5/4 D5/2 Eb5/6 C5/4 A4/2 G4/10')
+    s.line(23,'tine',.297,'_/3 D5 G5/2 B5/2 A5/4 G5/10')
+    s.line(24,'felt',.403,'G3/4 B3/2 D4/4 _/2')
+    s.put(24,2.5,'felt','D4',.49,.273,.14)
+    return s
+
+
 def weighted(x):
     # ITU-R BS.1770 K weighting at 44.1 kHz, periodic for the loop.
     z=exp(-1j*TAU*np.fft.rfftfreq(len(x)))
@@ -740,15 +1158,25 @@ def write(folder,name,s,goal):
         w.writeframes(quantized.astype('<i2').tobytes())
 
 
+def render_piece(folder,n,score):
+    rng.bit_generator.state=np.random.default_rng(84673+n).bit_generator.state
+    write(folder,score.__name__,score(),-18)
+    return metadata[score.__name__]
+
+
 def main(folder):
     folder.mkdir(parents=True,exist_ok=True)
     for group,fx in enumerate([interface,combat,items,travel,flourish]):
         rng.bit_generator.state=np.random.default_rng(527190+group).bit_generator.state
         for name,s,goal in fx():
             write(folder,name,s,goal)
-    for n,score in enumerate((title,cellar)):
-        rng.bit_generator.state=np.random.default_rng(84673+n).bit_generator.state
-        write(folder,score.__name__,score(),-18)
+    # Two independent renderers bound memory use. The longest scores go first.
+    from concurrent.futures import ProcessPoolExecutor
+    scores=(title,cellar,loft,books,clocks,hoard,home)
+    with ProcessPoolExecutor(max_workers=2) as pool:
+        jobs={n:pool.submit(render_piece,folder,n,scores[n]) for n in (5,4,1,6,0,3,2)}
+        for n,score in enumerate(scores):
+            metadata[score.__name__]=jobs[n].result()
     (folder/'music.json').write_text(json.dumps(metadata,indent=2)+'\n')
 
 

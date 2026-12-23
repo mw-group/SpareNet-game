@@ -1,5 +1,6 @@
 #!/opt/homebrew/bin/python3
 """Independent QC of rendered files. Usage: python3 check.py [folder]."""
+from hashlib import sha256
 import json
 import re
 import subprocess
@@ -15,7 +16,18 @@ fx=dict(tap=.12,page=.3,nope=.25,locked=.3,key=.35,gem=.5,drink=.45,
 for group,count,d in [('step',4,.08),('strike',4,.2),('finish',2,.35),
                       ('ouch',3,.2),('block',2,.2),('home',2,.7)]:
     fx.update({group+str(i+1):d for i in range(count)})
-music={'title':50,'cellar':96}
+music={'title':50,'cellar':96,'loft':96,'books':96,'clocks':100,'hoard':100,'home':60}
+
+
+def accepted(folder):
+    # Hash the ordered list of original file digests, including WAV headers.
+    files=sorted([*fx,'title','cellar'])
+    manifest=sha256()
+    for name in files:
+        manifest.update(sha256((folder/(name+'.wav')).read_bytes()).digest())
+    if manifest.hexdigest()!='1ad50c8e7cd83c2ff0ee682fab4babba8ee2c5f3c549eb574189fcfe3108dfaa':
+        raise SystemExit('Accepted audio has changed')
+    print('Original 35 WAV files identical')
 
 
 def ffmeter(path):
@@ -62,25 +74,54 @@ def phone_bands(m):
     return db(np.add.reduceat(power,edges,axis=1)[:,:-1])
 
 
+def motif(name,m,d):
+    # Estimate prominence at the fundamental or its octave in each of the four written note windows.
+    # A quiet fundamental can also be carried by upper partials.
+    bar,notes={
+        'title':(1,[67,71,69,74]),'cellar':(5,[67,71,69,74]),
+        'loft':(1,[74,78,76,81]),'books':(1,[64,67,66,71]),
+        'clocks':(1,[71,74,73,78]),'hoard':(1,[55,58,57,62]),
+        'home':(1,[67,71,69,74])
+    }[name]
+    units=[5,1,2,6] if name=='books' else [3,1,2,4] if name=='cellar' else [3,1,2,6]
+    start=(bar-1)*d['beats_per_bar']
+    ranks=[]
+    for key,u in zip(notes,units):
+        if name=='cellar' and key==74:
+            start+=.5
+        end=start+u/4
+        n=SR*60/d['bpm']
+        y=m[round(start*n):round(end*n)]
+        amp=abs(np.fft.rfft(y*np.hanning(len(y)),SR))
+        hz=440*2**((np.arange(36,97)-69)/12)
+        peaks=np.array([max(amp[round(f*.98):round(f*1.02)+1]) for f in hz])
+        ranks.append(1+int(sum(peaks>max(peaks[key-36],peaks[key-24]))))
+        start=end
+    print(f'  {name} theme pitch ranks {ranks}')
+    return max(ranks)
+
+
 def mix_test(folder):
     """Exercise the busiest walking and combat patterns at unity game gain."""
     def read(name):
         with wave.open(str(folder/(name+'.wav')),'rb') as w:
             return np.frombuffer(w.readframes(w.getnframes()),'<i2').reshape(-1,2)/32768
-    bed=read('cellar')
+    beds=['cellar','loft','books','clocks','hoard']
     clips={name:read(name) for name in fx}
-    layer=np.zeros_like(bed)
+    layer=np.zeros((max(music.values())*SR,2))
     def place(at,group,index):
         src=clips[group+str(index+1)]
         start=round(at*SR)
-        layer[start:start+len(src)] += src
+        n=min(len(src),len(layer)-start)
+        layer[start:start+n] += src[:n]
+        layer[:len(src)-n] += src[n:]
     for mode in ('walking','combat'):
         layer.fill(0)
         if mode=='walking':
-            for i in range(96*8):
+            for i in range(max(music.values())*8):
                 place(i/8,'step',i%4)
         else:
-            for i in range(96):
+            for i in range(max(music.values())):
                 if i%10==9:
                     place(i,'finish',(i//10)%2)
                     place(i+.32,'home',(i//10)%2)
@@ -90,17 +131,21 @@ def mix_test(folder):
                         place(i+.24,'block',(i//4)%2)
                     else:
                         place(i+.24,'ouch',i%3)
-        relative=db(layer.var()/bed.var())
-        peak=np.max(abs(layer+bed))
-        print(f'  {mode} RMS relative to cellar {relative:.1f} dB, combined sample peak {db(peak**2):.1f} dBFS')
-        assert peak<1
+        for score in beds:
+            bed=read(score)
+            over=layer[:len(bed)]
+            relative=db(over.var()/bed.var())
+            peak=np.max(abs(over+bed))
+            print(f'  {mode} RMS relative to {score} {relative:.1f} dB, combined sample peak {db(peak**2):.1f} dBFS')
+            assert peak<1
 
 
 def inspect(folder):
     data=json.loads((folder/'music.json').read_text())
-    assert set(data)==set(music)
+    assert list(data)==list(music)
+    accepted(folder)
     failures=[]
-    backing=[]
+    backing={}
     signatures={}
     levels={}
     print('name        sec     I    dBTP  K100   mono phone   >4k   Hz  start/ms')
@@ -121,8 +166,11 @@ def inspect(folder):
         if mono < -2 or phone < -10:
             failures.append(name+' translation')
         if name in music:
-            backing.append(phone_bands(m))
+            backing[name]=phone_bands(m)
+            print('  %s L/R balance %+.2f dB' % (name,db(x[:,0].var()/x[:,1].var())))
             d=data[name]
+            if motif(name,m,d)>4:
+                failures.append(name+' theme obscured')
             assert n==round(SR*d['seconds'])==round(SR*60*d['beats_per_bar']*d['bars']/d['bpm'])
             assert type(d['bars'])==int
             if abs(i+18)>.5:
@@ -132,19 +180,28 @@ def inspect(folder):
             percentile=np.mean(abs(diff)<=jump)*100
             if jump>np.max(abs(diff)):
                 failures.append(name+' seam')
-            bars=db(np.mean(m.reshape(d['bars'],-1)**2,axis=1))
+            # At 96 bpm in 5/4 adjacent bars alternate in sample count.
+            edges=np.rint(np.linspace(0,n,d['bars']+1)).astype(int)
+            bars=db(np.add.reduceat(m*m,edges[:-1])/np.diff(edges))
+            print('  Four-bar RMS',np.round(bars.reshape(-1,4).mean(axis=1),1))
+            print('  Biggest rise in one bar %+.1f dB at bar %d' %
+                  (np.diff(bars).max(),np.diff(bars).argmax()+2))
             print('  %s loop join %.5f (%.1f percentile), range of bar RMS %.1f to %.1f dB' %
                   (name,jump,percentile,bars.min(),bars.max()))
             short=0
             start=0
         else:
-            if name in ('locked','nope','ouch1','strike1','block1','tap','step1','door'):
+            if name.rstrip('1234') in ('locked','nope','ouch','strike','block','tap','step','door'):
                 peak=phone_bands(m).max(axis=0)
                 # Use the three strongest action bands to avoid inaudible harmonics.
                 focus=np.argsort(peak)[-3:]
-                margin=np.max(peak[focus]-np.vstack(backing)[:,focus],axis=1)
-                print('  %s phone band margin over music, 10th percentile %+.1f dB' %
-                      (name,np.percentile(margin,10)))
+                margins={k:np.percentile(np.max(peak[focus]-v[:,focus],axis=1),10)
+                         for k,v in backing.items() if k not in ('title','home')}
+                worst=min(margins,key=margins.get)
+                print('  %s minimum phone margin at 10th percentile %+.1f dB over %s' %
+                      (name,margins[worst],worst))
+                if name.rstrip('1234') in ('locked','nope','strike','ouch','block') and margins[worst]<0:
+                    failures.append(name+' action masked')
             short=k100(x)
             levels[name]=short
             start=np.where(abs(m)>.01*np.max(abs(m)))[0][0]/44.1

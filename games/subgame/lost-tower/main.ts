@@ -31,7 +31,7 @@ function titleScene(ctx: Ctx): void {
   if (MUSIC.title) ctx.audio.music('title', { volume: 0.4 });
   s.pic('bg-title', 0, 0, L.back);
   s.fx.emitter(FX.motes, { x: 0, y: 100, rate: 3, layer: L.effect });
-  const name = s.sign(0, 508, s.say('title'), s.lang === 'en' ? 66 : s.lang === 'ja' ? 88 : 104, GOLD, L.hud);
+  const name = s.sign(0, 508, s.say('title'), s.lang === 'en' ? 56 : s.lang === 'ja' ? 88 : 104, GOLD, L.hud);
   s.text(0, s.lang === 'zh' ? 392 : 366, s.say('subtitle'), 28, CREAM, L.hud);
   void s.run(0.5, (k) => { name.scaleX = name.scaleY = Math.max(0.01, easeBack(k)); });
   // The letter from the window above.

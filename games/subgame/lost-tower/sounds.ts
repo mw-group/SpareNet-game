@@ -40,6 +40,11 @@ export const SOUNDS: Record<string, string> = {
 export const MUSIC: Record<string, string> = {
   title: 'sfx/title.mp3',
   cellar: 'sfx/cellar.mp3',
+  loft: 'sfx/loft.mp3',
+  books: 'sfx/books.mp3',
+  clocks: 'sfx/clocks.mp3',
+  hoard: 'sfx/hoard.mp3',
+  home: 'sfx/home.mp3',
 };
 
 /** Sounds that come often and so exist in several variants: name1, name2 and so on. */
