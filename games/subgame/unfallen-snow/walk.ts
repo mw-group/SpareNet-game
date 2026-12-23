@@ -113,6 +113,8 @@ export class Walk {
     g.x = x;
     this.back.clear();
     this.above = null;
+    // No snow is carried into a house.
+    s.fx.clear();
     this.signs.clear();
     for (const h of this.here) h.fig.kill();
     this.here = [];
@@ -303,7 +305,7 @@ export class Walk {
     if (!air || !FX.air[air]) return;
     this.airWait -= dt;
     if (this.airWait > 0) return;
-    this.airWait = air === 'mist' ? 1.6 : air === 'snow' ? (this.snow === 2 ? 0.9 : 0.18) : 0.8;
+    this.airWait = air === 'mist' ? 1.6 : air === 'snow' ? (this.snow === 2 ? 0.45 : this.snow === 3 ? 0.07 : 0.18) : 0.8;
     const r = this.ctx.random;
     this.s.fx.burst(FX.air[air], r.range(-600, 640), air === 'snow' || air === 'leaves' ? r.range(60, 350) : r.range(-160, 240), { layer: L.air });
   }
@@ -365,7 +367,7 @@ export class Walk {
     else if ('light' in x) await this.light(x.light);
     else if ('sound' in x) hear(this.ctx, x.sound, { volume: 0.85 });
     else if ('music' in x && !('fight' in x)) this.play(x.music ?? null);
-    else if ('snow' in x) { this.snow = x.snow; this.airWait = 0; if (x.snow === 1) this.s.fx.burst(FX.air.snow, 40, 300, { layer: L.air }); }
+    else if ('snow' in x) { this.snow = x.snow; this.airWait = 0; if (x.snow === 1) void this.flake(); }
     else if ('face' in x) { const b = this.whose(x.face); if (b) b.fig.left = x.left; }
     else if ('walk' in x) await this.go(x.walk, x.to);
     else if ('goal' in x) { g.goal = x.goal; this.showGoal(true); }
@@ -424,6 +426,13 @@ export class Walk {
     for (const b of [this.me, ...this.mates, ...this.here]) b.fig.visible = !on && !(b as Here).bare;
     this.goalHeap.clear();
     if (!on) this.showGoal();
+  }
+
+  private async flake(): Promise<void> {
+    const { s } = this, a = this.back.add(s.ctx.world.spawn({ x: 0, y: 400, shape: { kind: 'circle', radius: 6, color: '#ffffff' }, layer: L.air + 1 })), end = this.place.floor[0] - 60;
+    await s.run(6, (k) => { if (a.alive) { a.y = 372 + (end - 372) * k; a.x = -30 + Math.sin(k * 7) * 34; } });
+    await s.run(1.2, (k) => { if (a.alive) a.alpha = 1 - k; });
+    if (a.alive) a.kill();
   }
 
   private play(name: string | null): void {
