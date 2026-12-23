@@ -2,7 +2,7 @@
 // what has to go to a room it cannot enter it lays where the others, or the lean of the ship, can take it on.
 import { DISHES, CRATES, CUT, DT, Galley, type Item, type Pose, type World } from './rules';
 
-export interface Aim { cell: number; key: string; work?: boolean }
+export interface Aim { cell: number; key: string; work?: boolean; aside?: boolean }
 /** Another cook; `person` is seat + 1 if a player moves it. */
 export interface Other { pose: Pose; goal: string | null; person?: number }
 interface Want { cells: number[]; rest?: boolean }
@@ -171,7 +171,9 @@ export class Helper {
       const q = this.want(w, it, p);
       if (!q || !q.cells.length) {
         if (it.c === 'plate' && !it.has!.length) { const r = near(mine.filter((i) => g.sign(i) === 'R')); if (r !== undefined) return { cell: r, key: 'back' }; }
-        return lay('m') ?? lay('=') ?? (it.c === 'plate' ? null : this.bin(near, mine));
+        // Nobody asked for this one.
+        const off = lay('m') ?? lay('=') ?? (it.c === 'plate' ? null : this.bin(near, mine));
+        return off && { ...off, aside: true };
       }
       const far = rooms.far(q.cells);
       if (far[room] === 0) {

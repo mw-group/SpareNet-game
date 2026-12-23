@@ -160,7 +160,8 @@ export class Kitchen {
     CREW.forEach((c, i) => {
       s.model('disc' + i, [ring(0.36, 0.07, [0, 0, 0], c, { bright: true })]);
       const t = 0.05, q = 0.52; s.model('mark' + i, [-1, 1].flatMap((d) => [box([q * 2 + t, 0.05, t], [0, 0, d * q], c, { bright: true, bevel: 0 }), box([t, 0.05, q * 2 + t], [d * q, 0, 0], c, { bright: true, bevel: 0 })]));
-      s.model('arrow' + i, [{ kind: 'plate', points: [[0, 0], [0.3, 0.34], [0.12, 0.34], [0.12, 0.72], [-0.12, 0.72], [-0.12, 0.34], [-0.3, 0.34]], depth: 0.12, color: c, bright: true }]);
+      // A dark rim, or it is lost over the planks.
+      s.model('arrow' + i, [{ kind: 'plate', points: [[0, -0.2], [0.48, 0.41], [0.2, 0.41], [0.2, 0.8], [-0.2, 0.8], [-0.2, 0.41], [-0.48, 0.41]], depth: 0.05, at: [0, 0, 0], color: '#17324a', bright: true }, { kind: 'plate', points: [[0, 0], [0.3, 0.34], [0.12, 0.34], [0.12, 0.72], [-0.12, 0.72], [-0.12, 0.34], [-0.3, 0.34]], depth: 0.12, color: c, bright: true }]);
     });
     const plate = (y: number, name = 'plate'): Part => ({ kind: 'glb', name, at: [0, y, 0] });
     for (let n = 0; n <= 6; n++) for (const [name, one] of [['stack', 'plate'], ['dirt', 'dirty']]) s.model(name + n, n ? Array.from({ length: n }, (_, i) => plate(i * 0.055, i === n - 1 ? one : 'plate')) : [box([0.01, 0.01, 0.01], [0, -0.3, 0], '#1d6680')]);

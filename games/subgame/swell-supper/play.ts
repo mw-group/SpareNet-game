@@ -215,7 +215,7 @@ export class Play {
     for (const m of coached) {
       const others: Other[] = this.mates.flatMap((o) => (o !== m && poses[o.seat] ? [{ pose: poses[o.seat]!, goal: o.coach?.goal ?? null }] : []));
       const a = m.coach!.advice(w, m, others), it = w.hands[m.seat], sign = a ? g.sign(a.cell) : '', step = this.words.steps;
-      m.tip = !a ? '' : a.work ? step.cut : it ? (sign === 'H' ? step.serve : sign === 'B' ? step.board : w.spots[a.cell] ? step.onto : step.put) : sign === 'R' ? step.plate : 'ftl'.includes(sign) ? step.take : step.pick;
+      m.tip = !a ? '' : a.work ? step.cut : a.aside ? step.aside : it ? (sign === 'H' ? step.serve : sign === 'B' ? step.board : w.spots[a.cell] ? step.onto : step.put) : sign === 'R' ? step.plate : 'ftl'.includes(sign) ? step.take : step.pick;
       this.kitchen.point(this.setup.looks[m.seat], a ? a.cell : -1);
       line ||= m.tip;
     }
