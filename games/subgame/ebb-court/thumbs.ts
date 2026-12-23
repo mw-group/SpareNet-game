@@ -17,7 +17,7 @@ export class Thumbs {
       const disc = (x: number, r: number, color: string, alpha: number, layer: number): Actor => { const a = ctx.world.spawn({ x, y: Y, layer, shape: { kind: 'circle', radius: r, color } }); a.alpha = alpha; all.push(a); return a; };
       disc(k * 386, 66, COLORS.cream, 0.5, 90); disc(k * 386, 62, '#14244a', 0.55, 91);
       const knob = disc(k * 386, 28, TEAM[team], 0.9, 92);
-      for (const [name, x, r, color] of [['hit', this.hitX(k), 45, TEAM[team]], ['soft', this.softX(k), 37, '#1f5f8c']] as const) { disc(x, r + 4, COLORS.cream, 0.85, 90); disc(x, r, color, 0.85, 91); all.push(write(ctx, x, Y, BUTTONS[name][lang], name === 'hit' ? 23 : 18, { ...LIGHT, layer: 93, width: r * 2 })); }
+      for (const [name, x, r, color] of [['hit', this.hitX(k), 45, TEAM[team]], ['soft', this.softX(k), 37, '#1f5f8c']] as const) { disc(x, r + 4, COLORS.cream, 0.85, 90); disc(x, r, color, 0.85, 91); all.push(write(ctx, x, Y, BUTTONS[name][lang], name === 'hit' ? 23 : 15, { ...LIGHT, layer: 93, width: r * 2 })); }
       return { k, id: -1, x: 0, y: 0, hit: false, soft: false, hold: false, knob, all };
     });
     this.show(ctx.input.device === 'touch');

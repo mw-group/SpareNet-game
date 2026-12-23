@@ -32,6 +32,10 @@
         "does": "Arrow keys move, Enter hits, / plays softly; or the second gamepad"
       },
       {
+        "input": "Two players on a phone or tablet",
+        "does": "Each has a stick in the outer corner and two buttons beside it"
+      },
+      {
         "input": "Esc or P",
         "does": "Pause"
       }
@@ -40,7 +44,8 @@
       "The helping hand runs to the ball and keeps it in play when you do nothing, but only good timing makes good balls. Switch it off for a real challenge.",
       "Hold forward on the second touch to attack at once instead of setting.",
       "A ball at arm's length is saved with a dive, but it flies less exactly. Move early.",
-      "Leave a ball alone when the ring lies outside the lines."
+      "Leave a ball alone when the ring lies outside the lines.",
+      "The sea climbs the sand as the score grows. At match point it is right beside the court."
     ]
   },
   "ja": {
@@ -76,6 +81,10 @@
         "does": "矢印で動く、Enter で打つ、/ でやわらかく。または二台目のゲームパッド"
       },
       {
+        "input": "スマホやタブレットでふたり",
+        "does": "それぞれ外側のすみのスティックで動き、となりの二つのボタンで打つ"
+      },
+      {
         "input": "Esc か P",
         "does": "ポーズ"
       }
@@ -84,7 +93,8 @@
       "アシストは、何もしないときにボールへ走ってつないでくれます。でも、いいボールはいいタイミングからだけ。慣れたら切ってみましょう。",
       "二回目のときに前を入れて打つと、トスせずにそのまま攻撃します。",
       "遠いボールは飛びこんで拾いますが、ねらいは甘くなります。早めに動きましょう。",
-      "輪が線の外にあるボールは、さわらずに見送りましょう。"
+      "輪が線の外にあるボールは、さわらずに見送りましょう。",
+      "点が進むと海が満ちてきます。マッチポイントではコートのすぐそばまで来ます。"
     ]
   },
   "zh": {
@@ -120,6 +130,10 @@
         "does": "方向键移动，回车击球，/ 轻打；或第二个手柄"
       },
       {
+        "input": "手机或平板上双人",
+        "does": "每人用外侧角落的摇杆移动，用旁边两个按钮击球"
+      },
+      {
         "input": "Esc 或 P",
         "does": "暂停"
       }
@@ -128,7 +142,8 @@
       "辅助会在你不动时跑去接球，但只有时机准才能打出好球。熟练以后可以关掉。",
       "第二次触球时按住向前再击球，可以不传球直接进攻。",
       "够不着的球会鱼跃去救，但球飞得不准，所以要早点跑位。",
-      "圈落在线外的球不要碰，让它出界。"
+      "圈落在线外的球不要碰，让它出界。",
+      "比分越高，海水涨得越近，到赛点时就在球场边上。"
     ]
   }
 }
