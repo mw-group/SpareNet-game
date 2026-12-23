@@ -53,6 +53,10 @@ function localApi(): Plugin {
       const { devApi } = await import(/* @vite-ignore */ pathToFileURL(resolve(here, '..', 'server', 'dev.ts')).href);
       const api = await devApi();
       server.middlewares.use('/api', (req, res) => { void api(req, res, '/api' + (req.url ?? '/')); });
+      // Rooms for playing together, kept in this program's memory (see server/relay.ts).
+      const { relay } = await import(/* @vite-ignore */ pathToFileURL(resolve(here, '..', 'server', 'relay.ts')).href);
+      const rooms = relay();
+      server.middlewares.use('/net', (req, res) => { void rooms(req, res, req.url ?? '/'); });
     },
   };
 }

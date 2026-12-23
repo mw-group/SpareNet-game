@@ -10,6 +10,7 @@ import './cards';
 import './story';
 import './defense';
 import './fx';
+import './net';
 import './skin';
 import './extras';
 
