@@ -69,3 +69,4 @@ The old files stay in git. Do not list, publish or push anything new. Only this 
 - l3-works, 06826756: m3-jetty 418/50, m3-wreck 1090/90, m3-rowboat 468, m3-oar 56, m3-net 366, m3-buoy 257, m3-trap 178, m3-roll 172, m3-tidepost 403, m3-stake 69.
 - l3-plants, 875a2da9: m3-pine 250/36 (one mesh hard; it had soft), m3-dune 47, m3-weed 90. Land 3 is complete.
 - l4-houses, 43748cc3: m4-house-a 2154/108, m4-house-b 2519/156, m4-station 2984/188, m4-cabin 960/68, m4-mast 1064/80, m4-bullwheel 416, m4-sock 144.
+- l4-stones, 016d22bf: m4-gate 880/72, m4-wall-long 560/40, m4-wall-end 418/28, m4-wall-low 360, m4-pillar 302, m4-rock-a 170/24, m4-rock-b 329/40, m4-rock-c 110, m4-fall 686/32 (hard = snow, hard-light = ice), m4-icicles 72 (hard-light), m4-cairn 232, m4-peaks 1020.
