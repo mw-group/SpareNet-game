@@ -298,6 +298,66 @@
       ],
       "transparent": true,
       "prompt": "One single painted cloud alone, seen from the side against nothing: a small round fair-weather cloud with a ragged left end. Soft hand-painted storybook brushwork, warm cream white on the sunlit upper left, pale lavender blue in the folds and along the flat underside, clean readable outline that melts a little at the rim. No sky, no frame, no text."
+    },
+    {
+      "name": "g-grass",
+      "file": "ground/g-grass.png",
+      "size": [
+        512,
+        512
+      ],
+      "transparent": false,
+      "wrap": true,
+      "plain": true,
+      "prompt": "Short lush meadow grass: rounded overlapping tufts of soft blades lying in gentle whorls, mid green with a few warmer and a few cooler tufts, here and there a small clover leaf. Seen exactly straight from above, filling the whole square, lit evenly from the upper left, no cast shadow from anything outside. Hand-painted texture of a warm storybook adventure game, soft rounded brush strokes with form, like sculpted clay with paint on it, calm: broad shapes with little contrast between them, no single thing that catches the eye, no fine lines, nothing that looks like noise. It repeats without a seam in both directions. No objects, no letters, no border."
+    },
+    {
+      "name": "g-earth",
+      "file": "ground/g-earth.png",
+      "size": [
+        512,
+        512
+      ],
+      "transparent": false,
+      "wrap": true,
+      "plain": true,
+      "prompt": "A trodden country road of warm brown earth: firm packed soil with soft shallow dents, a few rounded pebbles pressed flat into it, a few lighter dry patches. Seen exactly straight from above, filling the whole square, lit evenly from the upper left, no cast shadow from anything outside. Hand-painted texture of a warm storybook adventure game, soft rounded brush strokes with form, like sculpted clay with paint on it, calm: broad shapes with little contrast between them, no single thing that catches the eye, no fine lines, nothing that looks like noise. It repeats without a seam in both directions. No objects, no letters, no border."
+    },
+    {
+      "name": "g-rock",
+      "file": "ground/g-rock.png",
+      "size": [
+        512,
+        512
+      ],
+      "transparent": false,
+      "wrap": true,
+      "plain": true,
+      "prompt": "A weathered cliff face of warm grey stone: big rounded slabs and ledges lying in uneven layers, soft worn edges, shallow cracks between them, a breath of ochre on some faces. Seen exactly straight from above, filling the whole square, lit evenly from the upper left, no cast shadow from anything outside. Hand-painted texture of a warm storybook adventure game, soft rounded brush strokes with form, like sculpted clay with paint on it, calm: broad shapes with little contrast between them, no single thing that catches the eye, no fine lines, nothing that looks like noise. It repeats without a seam in both directions. No objects, no letters, no border."
+    },
+    {
+      "name": "g-sand",
+      "file": "ground/g-sand.png",
+      "size": [
+        512,
+        512
+      ],
+      "transparent": false,
+      "wrap": true,
+      "plain": true,
+      "prompt": "Fine warm beach sand: low soft wind ripples that bend and fade out, a few tiny rounded shell pieces. Seen exactly straight from above, filling the whole square, lit evenly from the upper left, no cast shadow from anything outside. Hand-painted texture of a warm storybook adventure game, soft rounded brush strokes with form, like sculpted clay with paint on it, calm: broad shapes with little contrast between them, no single thing that catches the eye, no fine lines, nothing that looks like noise. It repeats without a seam in both directions. No objects, no letters, no border."
+    },
+    {
+      "name": "g-snow",
+      "file": "ground/g-snow.png",
+      "size": [
+        512,
+        512
+      ],
+      "transparent": false,
+      "wrap": true,
+      "plain": true,
+      "prompt": "Fresh deep snow: soft rolling drifts with rounded edges, cool white with pale blue hollows, very calm. Seen exactly straight from above, filling the whole square, lit evenly from the upper left, no cast shadow from anything outside. Hand-painted texture of a warm storybook adventure game, soft rounded brush strokes with form, like sculpted clay with paint on it, calm: broad shapes with little contrast between them, no single thing that catches the eye, no fine lines, nothing that looks like noise. It repeats without a seam in both directions. No objects, no letters, no border."
     }
   ]
 }
