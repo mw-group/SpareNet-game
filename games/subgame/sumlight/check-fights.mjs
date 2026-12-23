@@ -3,6 +3,8 @@
 //
 //   node games/subgame/sumlight/check-fights.mjs [runs per mode]
 //
+//   node games/subgame/sumlight/check-fights.mjs years [climbs per year]   what is asked in whole climbs: repeats, shares, long ones
+//
 // "new" walks at foes, dodges one time in three and knows six answers of ten; "good" dodges mostly and knows nine of ten.
 // They see only what a player sees. A fall in 'brave' ends the run, in the other modes he wakes at the lamp of the floor.
 
@@ -13,7 +15,7 @@ const { Arena, newGear, DOORS, GAP, MODES } = await import('./arena.ts');
 const { buildFloor, newNotes, Tutor, WEAPONS, BACK } = await import('./dungeon.ts');
 const { dice } = await import('./maths.ts');
 
-const runs = Number(process.argv[2] ?? 24);
+const years = process.argv[2] === 'years', runs = Number(process.argv[years ? 3 : 2] ?? (years ? 10 : 24));
 const PEOPLE = { new: { dodge: 0.3, knows: 0.6, keep: false }, good: { dodge: 0.85, knows: 0.92, keep: true } };
 const far = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 
@@ -72,8 +74,9 @@ function hands(a, p, r, mind) {
 }
 
 function play(grade, mode, who, seed) {
-  const r = dice(seed), p = PEOPLE[who], notes = newNotes(grade), tutor = new Tutor(notes, dice(seed + 1)), gear = newGear(mode);
-  const out = { won: false, falls: 0, floor: 0, time: 0, stuck: '' };
+  const r = dice(seed), p = PEOPLE[who], notes = newNotes(grade), tutor = new Tutor(notes, dice(seed + 1)), gear = newGear(mode), make = tutor.make.bind(tutor);
+  tutor.make = (kind, stars) => { const q = make(kind, stars); out.asks.push(q); return q; };
+  const out = { won: false, falls: 0, floor: 0, time: 0, stuck: '', asks: [] };
   for (gear.floor = 0; gear.floor < 5; gear.floor++) {
     const { rooms } = buildFloor(gear.floor, seed, gear.owned), done = new Set(), chestAt = rooms.find((q) => q.kind === 'chest').id, springAt = rooms.find((q) => q.kind === 'spring').id;
     out.floor = gear.floor;
@@ -117,6 +120,20 @@ function play(grade, mode, who, seed) {
   }
   out.won = true;
   return out;
+}
+
+if (years) {
+  // Work in a question: steps of its explanation, and digits to handle in them. Bots do not think, so this stands for the time.
+  const work = (q) => q.why.length * 2 + q.why.join('').replace(/[^0-9]/g, '').length * 0.25 + (q.fig ? 1 : 0);
+  for (let g = 1; g <= 12; g++) {
+    const all = [...Array(runs).keys()].map((i) => play(g, 'usual', 'good', 5000 + i * 41)), n = all.reduce((s, o) => s + o.asks.length, 0) / runs, kinds = {};
+    let twice = 0, close = 0;
+    for (const o of all) { const seen = new Set(); let last = ''; for (const q of o.asks) { const id = q.kind + JSON.stringify(q.lines) + JSON.stringify(q.fig ?? 0); if (seen.has(id)) twice++; seen.add(id); if (q.kind === last) close++; last = q.kind; (kinds[q.kind] ??= []).push(work(q)); } }
+    const rows = Object.entries(kinds).map(([k, l]) => [k, l.length / runs, l.reduce((a, b) => a + b, 0) / l.length]).sort((a, b) => b[1] - a[1]);
+    console.log(`year ${String(g).padStart(2)}: won ${all.filter((o) => o.won).length}/${runs}, ${n.toFixed(1)} questions, same one again ${(twice / runs).toFixed(1)}, same kind in a row ${(close / runs).toFixed(1)}`);
+    console.log('   times (work): ' + rows.map(([k, c, w]) => `${k} ${c.toFixed(1)} (${w.toFixed(0)})`).join(', '));
+  }
+  process.exit(0);
 }
 
 let bad = 0;

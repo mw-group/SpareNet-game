@@ -137,8 +137,10 @@ export function bookSheet(ctx: Ctx, lang: Lang, notes: Notes, kinds: string[], t
   p.text(0, 360, say(T.bookLine, lang), 17, PAL.soft, 440, { one: true });
   kinds.forEach((id, i) => {
     const y = 316 - i * step, k = kindOf(id), b = notes.book[id];
-    p.text(-218, y + 12, say(k.name, lang), 22, b ? PAL.ink : '#a598a8', 320, { one: true, align: 'left', bold: true });
-    p.text(-218, y - 15, b ? say(notes.due.some((e) => e.kind === id) ? T.bookBack : k.tip, lang) : say(T.bookEmpty, lang), 16, notes.due.some((e) => e.kind === id) ? '#a8602a' : PAL.soft, 360, { one: true, align: 'left' });
+    p.text(-218, y + (b ? 17 : 12), say(k.name, lang), 22, b ? PAL.ink : '#a598a8', 320, { one: true, align: 'left', bold: true });
+    const due = notes.due.some((e) => e.kind === id), line = b ? say(due ? T.bookBack : k.tip, lang) : say(T.bookEmpty, lang), color = due ? '#a8602a' : PAL.soft, low = p.text(-218, y - 15, line, 17, color, 9999, { one: true, align: 'left' });
+    // A long tip takes two lines, so that it can still be read on a phone.
+    if (low.width > 380) { low.kill(); const a = p.text(-28, y - 16, line, 17, color, 380, { align: 'left' }); if (a.height > 46) { const m = 46 / a.height; a.scaleX = a.scaleY = m; a.x = -218 + 190 * m; } }
     if (b) { p.text(196, y + 8, String(b[0]), 25, PAL.green, 60, { one: true, align: 'right', bold: true }); p.text(226, y + 8, String(b[1]), 25, PAL.red, 60, { one: true, align: 'right', bold: true }); }
     p.panel(0, y - step / 2 + 4, 440, 2, 'line', 1);
   });

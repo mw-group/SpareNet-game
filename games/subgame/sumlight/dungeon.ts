@@ -134,21 +134,28 @@ export class Tutor {
     if (back >= 0) return this.make(notes.due.splice(back, 1)[0].kind, stars);
     if (weak) {
       // The last foe is made of his own slips.
-      const slips = all.filter((k) => (notes.book[k]?.[1] ?? 0) > 0 && fits(k)).sort((a, b) => notes.book[b][1] - notes.book[a][1]);
+      const slips = all.filter((k) => (notes.book[k]?.[1] ?? 0) > 0 && fits(k) && k !== this.lately[0]).sort((a, b) => notes.book[b][1] - notes.book[a][1]);
       if (slips.length) return this.make(slips[n % Math.min(3, slips.length)], stars);
     }
-    // New kinds in their order first, so that he meets them all; later those he has seen least.
-    const count = (k: string): number => (notes.book[k] ? notes.book[k][0] + notes.book[k][1] : 0) + (this.lately.includes(k) ? 2 : 0), pool = all.filter(fits), least = Math.min(...pool.map(count)), fresh = pool.filter((k) => count(k) === least);
-    return this.make(stars === 3 ? fresh[fresh.length - 1] : stars === 1 ? fresh[0] : d.pick(fresh), stars);
+    // New kinds in their order first, so that he meets them all; later one of those he has seen little, never the two before.
+    // One more or less does not count: a kind that shields cannot ask would otherwise fill every other room.
+    const count = (k: string): number => (notes.book[k] ? notes.book[k][0] + notes.book[k][1] : 0), able = all.filter(fits), rest = able.filter((k) => !this.lately.includes(k)), pool = rest.length ? rest : able.filter((k) => k !== this.lately[0] || able.length < 2), least = Math.min(...pool.map(count)), fresh = pool.filter((k) => count(k) <= least + (least ? 2 : 0));
+    return this.make(least ? d.pick(fresh) : stars === 3 ? fresh[fresh.length - 1] : stars === 1 ? fresh[0] : d.pick(fresh), stars);
   }
-  private lately: string[] = [];
+  private lately: string[] = []; private met = new Set<string>();
   private make(kind: string, stars: number): Ask {
     this.lately = [kind, ...this.lately].slice(0, 2);
-    return ask(kind, stars, this.d.int(1, 1e9));
+    // The same question twice in one climb only when there is no other left.
+    for (let i = 0; ; i++) {
+      const q = ask(kind, stars, this.d.int(1, 1e9)), id = JSON.stringify([kind, q.lines, q.fig]);
+      if (this.met.has(id) && i < 14) continue;
+      this.met.add(id);
+      return q;
+    }
   }
   /** Another question of the same kind, after a mistake. */
   again(q: Ask, stars: number): Ask {
-    for (;;) { const next = this.make(q.kind, stars); if (JSON.stringify(next.lines) !== JSON.stringify(q.lines) || this.d.chance(0.1)) return next; }
+    return this.make(q.kind, stars);
   }
   note(q: Ask, right: boolean, first: boolean): void {
     const b = (this.notes.book[q.kind] ??= [0, 0]);

@@ -11,7 +11,7 @@ import { newNotes, type Notes } from './dungeon';
 import { dress, Fig, FONTS, has, IMAGES, langOf, LAYER, Page, PAL, sfx, sparks, tick } from './kit';
 import { bookSheet, storySheet } from './sheets';
 import { MUSIC, SOUNDS } from './sounds';
-import { say, T } from './words';
+import { readAs, say, T } from './words';
 
 const YEAR_KEY = 'sumlight.year', BEST_KEY = 'sumlight.best', BOOK_KEY = 'sumlight.book', MODE_KEY = 'sumlight.mode';
 let page: Page | null = null, climb: Climb | null = null;
@@ -31,6 +31,7 @@ const book = (ctx: Ctx, grade: number): Notes['book'] => ctx.save.get<Record<str
 
 function home(ctx: Ctx): void {
   const lang = langOf(ctx), p = (page = new Page(ctx, lang)), kept = ctx.save.get<Kept | null>(RUN_KEY, null), grade = ctx.save.get<number>(YEAR_KEY, 0), best = ctx.save.get<Record<string, number>>(BEST_KEY, {})[grade] ?? 0;
+  readAs(kept ? kept.notes.grade : grade);
   const head = p.text(0, 330, say(T.title, lang), lang === 'en' ? 92 : 104, PAL.gold, 500, { one: true, font: 'title', gradient: ['#fff6df', '#ffc04a'], outline: { color: '#2a1c3a', width: 9 }, shadow: { color: '#0e0b22', dy: -5, blur: 10 } });
   p.text(0, 246, say(T.subtitle, lang), 24, PAL.cream, 480, { one: true, outline: { color: '#1c1838', width: 4 } });
   head.alpha = 0; void head.tween({ alpha: 1 }, 0.4);
@@ -59,6 +60,7 @@ function schools(ctx: Ctx): void {
 }
 function years(ctx: Ctx, school: number): void {
   const lang = langOf(ctx), p = (page = new Page(ctx, lang)), last = ctx.save.get<number>(YEAR_KEY, 0), [first, n, name] = SCHOOLS[school], tall = n > 3 ? 560 : 440;
+  readAs(first);
   p.shade('a0'); p.panel(0, 0, 500, tall);
   p.flow(0, tall / 2 - 66, say(T[name], lang), 31, PAL.ink, 400, { bold: true });
   for (let i = 0; i < n; i++) p.button(((i % 3) - 1) * 150, tall / 2 - 168 - Math.floor(i / 3) * 116, 136, 98, yearName(first + i, lang), () => { p.kill(); ctx.save.set(YEAR_KEY, first + i); modes(ctx, first + i); }, first + i === last ? 'good' : 'card', 27);
@@ -68,6 +70,7 @@ function years(ctx: Ctx, school: number): void {
 
 function modes(ctx: Ctx, grade: number): void {
   const lang = langOf(ctx), p = (page = new Page(ctx, lang));
+  readAs(grade);
   p.shade('a0'); p.panel(0, 10, 500, 640);
   p.flow(0, 268, say(T.pickMode, lang), 28, PAL.ink, 420, { bold: true });
   (['calm', 'usual', 'brave'] as Mode[]).forEach((m, i) => {
@@ -115,6 +118,7 @@ export default defineGame({
       enter(ctx, data) {
         dress(ctx);
         const kept = data as Kept;
+        readAs(kept.notes.grade);
         climb = new Climb(ctx, langOf(ctx), kept, (r) => { remember(ctx, r.grade, kept.notes.book); ctx.goto('result', r); }, () => ctx.goto('title'));
       },
       update(_ctx, dt) { tick(dt); climb?.update(dt); },
@@ -125,6 +129,7 @@ export default defineGame({
       async enter(ctx, data) {
         dress(ctx);
         const r = data as Result, lang = langOf(ctx), all = ctx.save.get<Record<string, number>>(BEST_KEY, {}), before = all[r.grade] ?? 0;
+        readAs(r.grade);
         backdrop(ctx, r.won ? 'ending' : 'title');
         ctx.audio.music(r.won ? 'ending' : 'title', { volume: 0.5 });
         if (r.score > before) { all[r.grade] = r.score; ctx.save.set(BEST_KEY, all); }

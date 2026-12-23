@@ -5,7 +5,7 @@ import { Arena, DOORS, GAP, type Gear, type Happening, type Thing } from './aren
 import { kindOf, ofGrade } from './asks';
 import { BACK, buildFloor, Tutor, WEAPONS, type Floor, type Notes, type Way, type WeaponId } from './dungeon';
 import { Formula } from './formula';
-import { depth, ease, Fig, H, has as IMG, HIDDEN, LAYER, Page, PAL, sfx, sk, sparks, W } from './kit';
+import { depth, ease, Fig, fold, H, has as IMG, HIDDEN, LAYER, Page, PAL, sfx, sk, sparks, W } from './kit';
 import { dice } from './maths';
 import { askSheet, bookSheet, explain, pauseSheet, prizeSheet, storySheet, write } from './sheets';
 import { say, T, WEAPON_NAMES, type Lang } from './words';
@@ -33,7 +33,7 @@ export class Climb {
   private slate: { kill(): void }[] = []; private map: { kill(): void }[] = []; private rows: Fig[] = [];
   private hero: { body: Fig; back: Fig; legs: Fig[]; arms: Fig[]; tool: Fig; shade: Actor }; private stride = 0; private swing: { t: number; long: number; angle: number; dir: number } | null = null; private hop: { t: number; from: number; to: number; ok: boolean } | null = null;
   private hearts: { on: Fig; off: Fig; half: Actor }[] = []; private score: Actor; private shownScore = -1; private shownHp = -1; private shownFull = -1;
-  private dark: Actor; private veil: Actor; private glow: Actor; private halo: Fig[]; private badge: { box: Actor; word: Actor }; private hint: Actor; private hintWait = 0; private ring: Actor;
+  private dark: Actor; private veil: Actor; private glow: Actor; private halo: Fig[]; private touch: Fig[]; private badge: { box: Actor; word: Actor }; private hint: Actor; private hintWait = 0; private ring: Actor;
   private pad: { id: number; x: number; y: number; t: number; far: boolean } | null = null; private base: Actor; private knob: Actor; private use = false;
   private rings: Actor[] = []; private aims: Actor[] = []; private streaks: { a: Actor; t: number; long: number }[] = [];
 
@@ -41,6 +41,7 @@ export class Climb {
     const w = ctx.world, disc = (radius: number, color: Color, layer: number): Actor => w.spawn({ x: HIDDEN, y: 0, shape: { kind: 'circle', radius, color }, layer });
     this.tutor = new Tutor(kept.notes, dice(kept.seed + kept.notes.asked * 31 + 7));
     this.halo = [new Fig(ctx, 'soft', LAYER.dark + 0.1, 1.25).alpha(0.34)];
+    this.touch = [new Fig(ctx, 'soft', LAYER.dark + 0.12, 1), new Fig(ctx, 'soft', LAYER.air - 1, 1)];
     this.hero = { shade: disc(21, '#0e0b2266', LAYER.shadow), legs: [new Fig(ctx, 'heroLeg', 10), new Fig(ctx, 'heroLeg', 10)], body: new Fig(ctx, 'heroBody', 10), back: new Fig(ctx, 'heroBack', 10), arms: [new Fig(ctx, 'heroArm', 10), new Fig(ctx, 'heroArm', 10)], tool: new Fig(ctx, 'w-' + kept.gear.weapon, 10) };
     this.dark = w.spawn({ x: 0, y: -90, shape: { kind: 'rect', width: W * 1.1, height: 760, color: '#14102c' }, layer: LAYER.dark }); this.dark.alpha = 0;
     this.glow = disc(30, '#ffe9a0', LAYER.mark + 1); this.glow.visible = false;
@@ -114,7 +115,8 @@ export class Climb {
     void this.veil.tween({ alpha: 0 }, 0.28);
     if (room.kind === 'boss' && !done) { sfx(ctx, 'bossIn'); ctx.audio.music('boss', { volume: 0.5 }); this.shout(say(T['boss' + f] as [string, string, string], this.lang), 0, -40, 50, 1.6); }
     const lamp = room.kind === 'start' && f === 0, { device } = ctx.input, of = (t: [string, string, string]): string => say(t, this.lang).split('|')[['touch', 'keys', 'pad'].indexOf(device)];
-    this.tell(lamp ? of(T.hintMove) : f === 0 && room.kind === 'fight' && !done ? (kept.at === 1 ? say(T.hintFight, this.lang, say(WEAPON_NAMES[gear.weapon][0], this.lang)) : of(T.hintDodge)) : this.arena.board ? (kept.at < 3 ? of(T.hintUse) : say(T.hintStill, this.lang)) : '', 7);
+    this.teach = lamp && !done ? { walk: of(T.hintMove), pick: of(T.hintStone) } : null;
+    this.tell(lamp ? done ? '' : of(T.hintMove) : f === 0 && room.kind === 'fight' && !done ? (kept.at === 1 ? say(T.hintFight, this.lang, say(WEAPON_NAMES[gear.weapon][0], this.lang)) : of(T.hintDodge)) : this.arena.board ? (kept.at < 3 ? of(T.hintUse) : say(T.hintStill, this.lang)) : '', 7);
   }
   private addDoor(way: Way): void {
     const d = DOORS[way], open = this.arena.open, side = way === 'left' || way === 'right', fig = new Fig(this.ctx, open ? 'doorOpen' : 'doorShut', way === 'down' ? LAYER.wall + 0.5 : LAYER.floor + 2);
@@ -143,7 +145,7 @@ export class Climb {
     const name = (y: number, s: string, size: number, color: Color): void => { const a = w.spawn({ x: -110, y, text: { text: s, size, color, font: 'text', align: 'center', bold: true }, layer: LAYER.hud }); a.scaleX = a.scaleY = Math.min(1, 270 / a.width); this.map.push(a); };
     name(SLATE.y + 34, say(T.floorNo, this.lang, this.gear.floor + 1), 21, '#a8c8c0'); name(SLATE.y, say(T['floor' + this.gear.floor] as [string, string, string], this.lang), 30, PAL.cream);
     const room = rooms[kept.at], line = room.kind === 'chest' && !kept.done.includes(kept.at) ? say(T.nowChest, this.lang) : `${yearName(kept.notes.grade, this.lang)}  ${say(T[this.gear.mode], this.lang)}`;
-    const a = w.spawn({ x: -110, y: SLATE.y - 44, text: { text: line, size: 17, color: '#a8c8c0', font: 'text', align: 'center', width: 286 }, layer: LAYER.hud }); this.map.push(a);
+    const a = w.spawn({ x: -110, y: SLATE.y - 44, text: { text: fold(line, 17, 286), size: 17, color: '#a8c8c0', font: 'text', align: 'center', width: 286 }, layer: LAYER.hud }); this.map.push(a);
   }
   /** Writes on the slate what this room asks. */
   private drawBoard(): void {
@@ -167,6 +169,8 @@ export class Climb {
 
   private open(p: Page): void { if (this.page !== p) this.page?.kill(); this.page = p; this.pad = null; }
   private stale = false;
+  /** The first room says what to do until its lamp is lit. */
+  private teach: { walk: string; pick: string } | null = null; private touched: unknown = null;
   private close(): void { this.page = null; this.busy = 0.12; this.shownHp = -1; if (this.stale) { this.stale = false; this.drawBoard(); } }
   rest(): void {
     if (this.page || this.busy > 0.2) return;
@@ -469,6 +473,15 @@ export class Climb {
     // The thing at hand glows and says what a tap does.
     const n = this.page || this.busy > 0 ? null : arena.near, box = this.badge;
     this.ring.visible = !!n;
+    if (n !== this.touched) {
+      this.touched = n;
+      if (n) { sfx(ctx, 'spark', 0.6); sparks.burst('magic', n.x, n.y + 14, { scale: 0.5, amount: 0.6, color: LIGHT }); }
+      if (this.teach && !this.page) this.tell(arena.open ? '' : n ? this.teach.pick : this.teach.walk, 9999);
+      if (arena.open) this.teach = null;
+    }
+    // What is at hand lights up.
+    for (const f of this.touch) f.show(!!n);
+    if (n) this.touch.forEach((f, i) => f.put(n.x, n.y + 12, 1, 1, i ? 0.62 : 0.9).alpha(i ? 0.1 : 0.8));
     if (n) {
       this.ring.x = n.x; this.ring.y = n.y - (('kind' in n && n.kind === 'plank') ? 0 : 10); this.ring.scaleX = 1.5; this.ring.scaleY = 0.9;
       const y = n.y + ('r' in n ? 78 : n.kind === 'lamp' ? 148 : n.kind === 'plank' ? 46 : n.kind === 'start' ? 98 : n.kind === 'weight' ? 74 : 70);

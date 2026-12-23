@@ -4,7 +4,12 @@ import type { CharmId, WeaponId } from './dungeon';
 
 export type Lang = 'en' | 'ja' | 'zh';
 const AT: Record<Lang, 0 | 1 | 2> = { en: 0, ja: 1, zh: 2 };
-export const say = (t: Three, lang: Lang, ...a: (string | number)[]): string => a.reduce<string>((s, v, i) => s.replace(`{${i}}`, String(v).replace('-', '−')), t[AT[lang]]);
+let grade = 12;
+/** The school year of the player: the youngest read words written for them. */
+export function readAs(year: number): void { grade = year || 12; }
+/** Japanese in kana with spaces up to year 3, short Chinese up to year 2; everybody else gets the usual words. */
+const forYoung = (t: Three, lang: Lang): string | undefined => (lang === 'ja' && grade < 4 ? YOUNG.get(t)?.[0] : lang === 'zh' && grade < 3 ? YOUNG.get(t)?.[1] : undefined);
+export const say = (t: Three, lang: Lang, ...a: (string | number)[]): string => a.reduce<string>((s, v, i) => s.replace(`{${i}}`, String(v).replace('-', '−')), forYoung(t, lang) ?? t[AT[lang]]);
 
 export const T: Record<string, Three> = {
   title: ['Sumlight', '数あかり', '算灯'],
@@ -12,7 +17,7 @@ export const T: Record<string, Three> = {
   start: ['New climb', 'はじめから', '重新开始'],
   goFresh: ['Start', 'はじめる', '开始'],
   change: ['Other questions', '学年をかえる', '换年级'],
-  pickSchool: ['Which school?', 'どの学校の問題にする？', '想做哪一段的题？'],
+  pickSchool: ['Which school?', 'どれにする？', '选一个'],
   goOn: ['Go on', 'つづきから', '继续'],
   notebook: ['Notebook', 'ノート', '笔记本'],
   rank: ['Ranking', 'ランキング', '排行榜'],
@@ -20,7 +25,7 @@ export const T: Record<string, Three> = {
   best: ['Best {0}', 'ベスト {0}', '最高分 {0}'],
 
   pickYear: ['Which questions would you like?', 'どの学年の問題にする？', '想做哪个年级的题？'],
-  primary: ['Primary school', '小学校', '小学'],
+  primary: ['Primary school', 'しょうがっこう', '小学'],
   lower: ['Lower secondary', '中学校', '初中'],
   upper: ['Upper secondary', '高校', '高中'],
   yearP: ['Primary {0}', '小{0}', '小{0}'],
@@ -50,7 +55,8 @@ export const T: Record<string, Three> = {
   use: ['Use', 'つかう', '使用'],
   dodge: ['Dodge', 'よける', '闪避'],
   move: ['Move', 'いどう', '移动'],
-  hintMove: ['Drag anywhere to walk|Walk with the arrow keys or W A S D|Walk with the left stick', '指でなぞると歩く|矢印キーか WASD で歩く|左スティックで歩く', '手指拖动就能走|用方向键或 WASD 走|用左摇杆走'],
+  hintMove: ['Drag to walk to the stone with the answer|Arrow keys or W A S D: walk to the stone with the answer|Left stick: walk to the stone with the answer', '指でなぞって、答えの石まで歩こう|矢印キーか WASD で、答えの石まで歩こう|左スティックで、答えの石まで歩こう', '拖动手指，走到答案的石碑前|用方向键或 WASD，走到答案的石碑前|用左摇杆，走到答案的石碑前'],
+  hintStone: ['Is this the answer? Tap to choose it|Is this the answer? Press Space|Is this the answer? Press A', 'これが答え？ タップでえらぶ|これが答え？ スペースキーでえらぶ|これが答え？ A でえらぶ', '这是答案吗？点一下就选它|这是答案吗？按空格选它|这是答案吗？按 A 选它'],
   hintUse: ['Tap when something glows|Space when something glows|A when something glows', '光るもののそばでタップ|光るもののそばでスペースキー|光るもののそばで A', '走到发光的东西旁边，点一下|走到发光的东西旁边，按空格|走到发光的东西旁边，按 A'],
   hintDodge: ['Tap anywhere to dodge|Space to dodge|A to dodge', 'タップでよける|スペースキーでよける|A でよける', '点一下就能闪避|按空格闪避|按 A 闪避'],
   hintFight: ['Your {0} strikes by itself when foes are near', '敵が近いと、{0}は自然に動く', '敌人靠近时，{0}会自己出手'],
@@ -147,3 +153,44 @@ export const STORY: Three[][] = [
     ['“Keep them,” says the master. “That is where the light comes from.”', '「とっておきなさい」と師匠は言いました。「光は、そこから生まれるのだから」', '“留着吧，”师父说，“光就是从那里来的。”'],
   ],
 ];
+
+/** The same words for children who cannot read many characters yet: Japanese in kana (years 1 to 3), short Chinese (years 1 and 2). */
+const YOUNG = new Map<Three, [string?, string?]>();
+const young = <K extends string>(from: Record<K, Three>, to: Partial<Record<K, [string?, string?]>>): void => { for (const k of Object.keys(to) as K[]) YOUNG.set(from[k], to[k]!); };
+young(T, {
+  subtitle: ['こたえが ともる、とうのぼり'], change: ['がくねんを かえる'], pickYear: ['なんねんせいの もんだい？', '你几年级？'],
+  pickMode: ['てきの つよさは？', '敌人多强？'], calmLine: ['てきは ゆっくり、ハート5つ', '敌人慢，五颗心'], usualLine: ['ちょうど いい あいて、ハート4つ', '四颗心'], braveLine: ['はやくて つよい。たおれたら おしまい', '敌人快，倒下就结束'],
+  sameAsk: ['もんだいは どれも おなじだよ。', '题目都一样。'],
+  floor0: ['ぬくもりの ちかしつ', '暖暖的地下室'], floor1: ['みずびたしの としょしつ', '进水的书房'], floor2: ['ひどけいの にわ', '太阳钟花园'], floor3: ['おおきな かまど', '大火炉'], floor4: ['ランプの へや', '灯的房间'],
+  floorNo: ['{0} かい'], boss0: ['おおしずく', '大墨点'], boss1: ['ふるい けしゴム'], boss2: ['コンパスむし', '圆规虫'], boss3: ['しきりの きょじん', '大石人'], boss4: ['バツの おうさま', '叉叉大王'],
+  hintMove: ['ゆびで なぞって、こたえの いしまで あるこう|やじるしキーで、こたえの いしまで あるこう|ひだりスティックで、こたえの いしまで あるこう', '拖一拖，走到答案那里|按方向键，走到答案那里|推左摇杆，走到答案那里'],
+  hintStone: ['これが こたえ？ タップで えらぼう|これが こたえ？ スペースキーで えらぼう|これが こたえ？ A で えらぼう', '是它吗？点一下|是它吗？按空格|是它吗？按 A'],
+  hintUse: ['ひかったら タップ|ひかったら スペースキー|ひかったら A', '发光了，点一下|发光了，按空格|发光了，按 A'],
+  hintDodge: ['タップで よける|スペースキーで よける|A で よける', '点一下，躲开|按空格，躲开|按 A，躲开'],
+  hintFight: ['てきが ちかいと、{0}が ひとりでに うごくよ', '走近敌人，会自己打'], hintStill: ['とまると じかんも とまる。ゆっくり かんがえよう', '站住，慢慢想'],
+  askLock: ['ただしい いしを ともそう'], askBridge: ['{0} に なる いたを ふもう', '踩等于 {0} 的木板'], askLamps: ['ちいさい ほうから ともそう', '从小到大点灯'], askWeights: ['あわせて {0} に しよう', '凑成 {0}'],
+  askBoss: ['ただしい こたえで よわくなるよ', '答对它就变弱'], askShield: ['まもりを こわそう', '答对就打开'], askChest: ['かぎの もんだい', '开箱子的题'],
+  nowChest: ['あけられるのは ひとつだけ。★が おおいほど むずかしいよ', '只能开一个箱子'], spring: ['ランプの あぶらで ぽかぽか。ハートが ひとつ ふえた', '多了一颗心'], full: ['すっかり げんき', '心满了'],
+  asleep: ['はこは ねてしまった。ほかの はこへ', '箱子睡着了，换一个'], waves: ['やったね', '打完了'], lit: ['あかりが ついた！'], opened: ['みちが ひらいた'], toStairs: ['うえの かいへ'], right: ['せいかい！'],
+  almost: ['おしい。みてみよう'], close: ['やめておく', '不做了'], took: ['てに いれた'], swap: ['どうぐを かえる'], newTool: ['かばんに はいるよ。「ひとやすみ」で かえられる', '暂停时可以换'],
+  pause: ['ひとやすみ'], kept: ['ここまでの きろくは のこるよ', '会记住你走到哪'], fell: ['あかりが きえた'], fellLine: ['おおきな ランプが よびもどして くれるよ', '大灯带你回来了'], again: ['もういちど'], over: ['きょうは ここまで', '今天到这里'],
+  won: ['ランプが ともった'], newBest: ['しんきろく'], solved: ['せいかい', '答对'], learnt: ['おぼえた', '学会'], time: ['じかん'],
+  bookLine: ['いちどで せいかい / まちがい', '答对 / 答错'], bookEmpty: ['まだ であって いない', '还没遇到'], bookBack: ['もうすぐ また でるよ', '还会再来'],
+});
+const both = <K extends string>(from: Record<K, [Three, Three]>, to: Record<K, [string, string, string?]>): void => { for (const k of Object.keys(to) as K[]) { YOUNG.set(from[k][0], [to[k][0]]); YOUNG.set(from[k][1], [to[k][1], to[k][2]]); } };
+both(WEAPON_NAMES, {
+  pointer: ['さしぼう', 'ほそくて はやい', '打得快'], ruler: ['ながい ものさし', 'とおくまで とどく', '打得远'], chalk: ['ひかる チョーク', 'とおくの てきへ とんでいく', '会飞出去'], square: ['さんかくじょうぎ', 'とんでいって、もどってくる', '飞出去再回来'],
+  fan: ['ぶんどきの おうぎ', 'ひろく はらって おしもどす', '一扫一大片'], compass: ['おおきな コンパス', 'まわりに ぐるりと まるを かく', '转一圈'], abacus: ['そろばん', '3つの たまが てきを おいかける', '珠子会追敌人'], nib: ['せんせいの ペン', 'ひかりの せんが ぜんぶ つらぬく', '一道光打一排'],
+});
+both(CHARM_NAMES, {
+  heart: ['ハートの ランプ', 'ハートが ひとつ ふえる'], boots: ['はねの ながぐつ', 'あしが はやくなる'], cloak: ['すみの マント', 'すぐに また よけられる', '躲得更勤'], lens: ['すんだ レンズ', 'まちがいが ひとつ きえる', '去掉一个错的'], oil: ['ランプの あぶら', 'へやを ぬけると すこし げんきに なる', '过一间，加一点心'],
+});
+const TALES: [string, string?][][] = [
+  [['おかの うえに、ただしい こたえで ひかる ランプが ありました。', '山上有一盏灯，答对题，它就会亮。'], ['きのうの よる、ランプが きえました。すみが かずを のみこんだのです。', '昨天夜里，灯灭了。墨水把数字吃掉了。'], ['せんせいは おでかけ。あなたの てには、ちいさな あかりが ひとつ。', '师父不在家。你有一盏小灯，去点亮它吧。']],
+  [['おおしずくが、くしゃくしゃの かみを おとしました。むかし あなたが かいた かみです。', '大墨点留下一张纸，是你以前写的。'], ['あかい バツが ついています。はずかしくて すてた かみでした。', '上面有个红叉。那时你不好意思，把它扔了。']],
+  [['としょしつには、もっと たくさんの かみが うかんでいました。', '书房里漂着好多纸。'], ['せんせいの かみも あります。そこにも バツが ありました。', '也有师父写的，上面也有红叉。']],
+  [['すみは、わるものでは ありません。バツを つけて すてられた かみから うまれたのです。', '墨水不坏。它是从扔掉的纸里来的。'], ['もういちど、といて ほしいだけ なのです。', '它只想让人再算一次。']],
+  [['のこるは ランプの へやだけ。くらい なかで、だれかが まっています。', '只剩灯的房间了。黑黑的，有谁在等你。'], ['かみを ぜんぶ かかえています。あなたの かみも みえました。', '它抱着所有的纸，也有你的。']],
+  [['さいごの もんだいを、いっしょに ときました。バツが きえて、ランプが ともります。', '你和它一起算完最后一题。红叉不见了，灯亮了。'], ['かえってきた せんせいは、あたらしい たなを みつけました。バツの かみが いっぱいです。', '师父回来，看见架子上放满了有红叉的纸。'], ['「とっておきなさい。ひかりは、そこから うまれるんだよ」', '“留着吧，”师父说，“光就是从那里来的。”']],
+];
+STORY.forEach((part, i) => part.forEach((line, k) => YOUNG.set(line, TALES[i][k])));

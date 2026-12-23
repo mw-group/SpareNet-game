@@ -114,6 +114,14 @@ export const depth = (y: number): number => LAYER.thing - y * 0.01;
 
 // ───────── Pages ─────────
 
+/** Kana written with spaces breaks at the spaces only, so that no word of a young reader is cut in two. */
+export function fold(text: string, size: number, room: number): string {
+  if (!/[ぁ-ん、。] [ぁ-んァ-ヶ「]/.test(text)) return text;
+  const wide = (s: string): number => [...s].reduce((w, c) => w + (c.charCodeAt(0) < 0x100 ? 0.55 : 1), 0) * size, lines = [''];
+  for (const word of text.split(/(?<=[、。](?!」))| (?=.)/)) { const last = lines[lines.length - 1], next = last ? last + (/[、。]$/.test(last) ? '' : ' ') + word : word; if (last && wide(next) > room - size * 0.5) lines.push(word); else lines[lines.length - 1] = next; }
+  return lines.join('\n');
+}
+
 interface Key { x: number; y: number; w: number; h: number; fn: () => void; box: Actor }
 /** Words, formulas and buttons laid over the game. Works with finger, mouse, keys and gamepad. */
 export class Page {
@@ -128,7 +136,7 @@ export class Page {
   image(x: number, y: number, name: string, k = 1): Fig { return this.keep(new Fig(this.ctx, name, LAYER.sheet + this.up + 1, k).put(x, y)); }
   /** Words; wider ones break into lines at `room`, or shrink when `one` is set. */
   text(x: number, y: number, text: string, size: number, color: Color = PAL.ink, room = 440, more: Partial<TextDef> & { one?: boolean } = {}): Actor {
-    const { one, ...look } = more, a = this.keep(this.ctx.world.spawn({ x, y, text: { text, size, color, font: 'text', align: 'center', ...(one ? {} : { width: room }), ...look }, layer: LAYER.text + this.up }));
+    const { one, ...look } = more, a = this.keep(this.ctx.world.spawn({ x, y, text: { text: one ? text : fold(text, size, room), size, color, font: 'text', align: 'center', ...(one ? {} : { width: room }), ...look }, layer: LAYER.text + this.up }));
     if (one && a.width > room) a.scaleX = a.scaleY = room / a.width;
     if (one && look.align === 'left') a.x = x + (a.width * a.scaleX) / 2;
     if (one && look.align === 'right') a.x = x - (a.width * a.scaleX) / 2;
