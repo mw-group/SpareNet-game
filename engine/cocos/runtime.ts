@@ -481,6 +481,8 @@ export class Runtime {
   /** Every finger that is on the screen and not on a control, by its id; `fingers` is what the game reads in this frame. */
   private touches = new Map<number, { raw: Vec2; down: boolean; fresh: boolean }>();
   private fingers: Finger[] = [];
+  /** What the player used last; set properly once the controls know whether there is a touch screen. */
+  private device: 'keys' | 'touch' | 'pad' = 'keys';
   private keysDown = new Set<number>();
   private keysPressed = new Set<number>();
   private keysReleased = new Set<number>();
@@ -494,6 +496,7 @@ export class Runtime {
     this.music.loop = true;
     this.bindings = new Bindings(def);
     this.controls = new Controls(this.child(root, 'controls'), def, def.screen);
+    if (this.controls.enabled) this.device = 'touch';
     this.frameBars();
     this.bindInput();
     this.bindHost();
@@ -650,7 +653,7 @@ export class Runtime {
   // ───── input ─────
 
   private bindInput() {
-    input.on(Input.EventType.KEY_DOWN, (e: EventKeyboard) => { if (!this.keysDown.has(e.keyCode)) this.keysPressed.add(e.keyCode); this.keysDown.add(e.keyCode); });
+    input.on(Input.EventType.KEY_DOWN, (e: EventKeyboard) => { if (!this.keysDown.has(e.keyCode)) this.keysPressed.add(e.keyCode); this.keysDown.add(e.keyCode); this.device = 'keys'; });
     input.on(Input.EventType.KEY_UP, (e: EventKeyboard) => { this.keysDown.delete(e.keyCode); this.keysReleased.add(e.keyCode); });
     const ui = (e: EventTouch): Vec2 => {
       const p = e.getUILocation();
@@ -679,6 +682,8 @@ export class Runtime {
     }
     input.on(Input.EventType.TOUCH_START, (e: EventTouch) => {
       const p = ui(e);
+      // The engine reports a mouse click as a touch too: without a touch screen it is the mouse.
+      this.device = this.controls.enabled ? 'touch' : 'keys';
       if (this.controls.touchStart(e.getID() ?? 0, p)) return;
       this.lookTouch.set(e.getID() ?? 0, p);
       this.touches.set(e.getID() ?? 0, { raw: p, down: true, fresh: true });
@@ -823,6 +828,7 @@ export class Runtime {
         stick: (n) => rt.stick(n),
         get pointer() { return rt.pointer; },
         get pointers() { return rt.fingers; },
+        get device() { return rt.device; },
         capture: (on) => rt.setCapture(on),
         get captured() { return rt.captured; },
         get look() { return rt.lookNow; },
@@ -1041,6 +1047,7 @@ export class Runtime {
     const rawDt = this.frames.step(measured);
 
     this.bindings.poll();
+    if (this.bindings.padActive()) this.device = 'pad';
     // What turned the view since the last frame: mouse and fingers as they came, the stick by time.
     const stick = this.bindings.padLook();
     this.lookNow = this.paused ? { x: 0, y: 0 } : { x: this.lookSum.x + stick.x * STICK_DEGREES.x * rawDt, y: this.lookSum.y + stick.y * STICK_DEGREES.y * rawDt };

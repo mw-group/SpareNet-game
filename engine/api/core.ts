@@ -235,6 +235,12 @@ export interface Input {
    * a new one in every frame: read it, do not keep it.
    */
   readonly pointers: readonly Finger[];
+  /**
+   * What the player used last, so that help texts can name the right thing ("Press Space" / "Tap" / "Press A"):
+   * 'touch' for fingers on a touch screen, 'pad' for a gamepad, 'keys' for keyboard and mouse.
+   * Starts as 'touch' on a device with a touch screen, otherwise as 'keys'. Read it when you draw the help; it can change at any time.
+   */
+  readonly device: 'keys' | 'touch' | 'pad';
 }
 
 export interface Finger { readonly id: number; readonly x: number; readonly y: number; readonly down: boolean; readonly pressed: boolean }

@@ -119,6 +119,11 @@ export class Bindings {
     return Math.hypot(x, y) < DEAD ? { x: 0, y: 0 } : { x, y };
   }
 
+  /** True while the player is clearly using a gamepad: a button held or a stick pushed well out. */
+  padActive(): boolean {
+    return this.pads.some((p) => p.now.some(Boolean) || p.axes.some((a) => Math.abs(a) > 0.5));
+  }
+
   /** Any button newly pressed, for "press the button you want" in the settings. -1 when none. */
   padAnyPressed(): number {
     for (let b = 0; b < this.now.length; b++) if (this.now[b] && !this.before[b]) return b;
