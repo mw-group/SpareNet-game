@@ -95,7 +95,7 @@ function inside(ctx: Ctx, room: Room): void {
     p.button(-262, -150, 240, 46, TEXT.swap[l], () => set({ team: 1 - me.team }), 'small');
     const at = p.items.length, others = room.peers.filter((q) => !q.me), all = others.length > 0 && others.every((q) => q.ready && q.here);
     if (host) {
-      if (others.length) p.button(-262, -218, 280, 62, all ? TEXT.start[l] : TEXT.waiting[l], () => { if (all) room.start({ ...rules, ...table(room) } satisfies Start); }, all ? 'primary' : undefined);
+      if (others.length) p.button(-262, -218, all ? 280 : 340, 62, all ? TEXT.start[l] : TEXT.waiting[l], () => { if (all) room.start({ ...rules, ...table(room) } satisfies Start); }, all ? 'primary' : undefined);
       else p.text(-262, -218, TEXT.waiting[l], 20, { ...LIGHT, color: '#ffd28a' });
     } else p.button(-262, -218, 280, 62, TEXT[room.me.ready ? 'notReady' : 'ready'][l], () => { room.ready(!room.me.ready); }, room.me.ready ? undefined : 'primary');
     p.focus.start(keep?.at ?? Math.min(at, p.items.length - 1), keep?.used);

@@ -9,7 +9,7 @@ export const COLORS = { ink: '#1d2b4f', cream: '#fff3dc', coral: '#f2553a', blue
 export const TEAM = ['#ff5a3c', '#2f63e6'];
 
 /** Pictures painted for the game (art-tool/manifests/ebb-court.json). */
-const PAINTED: string[] = ['panel', 'btn', 'btn_main', 'emblem', 'post_bank', 'post_wreck', 'post_lamps', 'sand'];
+const PAINTED: string[] = ['panel', 'btn', 'btn_main', 'emblem', 'post_bank', 'post_wreck', 'post_lamps', 'sand', 'cloud1', 'cloud2', 'cup'];
 export const IMAGES: Record<string, string> = Object.fromEntries([...PAINTED, 'soft'].map((n) => [n, `${n}.png`]));
 export const has = (name: string): boolean => name in IMAGES;
 

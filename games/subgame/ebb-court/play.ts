@@ -9,7 +9,7 @@ import { Bot, type Level } from './bot';
 import { CAST } from './cast';
 import { Link } from './link';
 import { closed } from './lobby';
-import { COLORS, PLACE, SKIN, TEAM, type PlaceId } from './look';
+import { COLORS, has, PLACE, SKIN, TEAM, type PlaceId } from './look';
 import { Match, REST, TICK, type News, type Wish } from './match';
 import { hear } from './sounds';
 import { langOf, LIGHT, Page, rect, write, type Lang } from './ui';
@@ -167,6 +167,7 @@ function sheet(ctx: Ctx, g: Game): void {
   hear(ctx, good ? 'win' : 'lose', { volume: 0.42 }); if (good) { g.fx.burst(CONFETTI, -200, 40, { layer: 149 }); g.fx.burst(CONFETTI, 200, 40, { layer: 149 }); }
   p.plate(0, -20, 520, 360);
   p.text(0, 122, two ? TEXT[won ? 'rightWins' : 'leftWins'][l] : good ? TEXT.win[l] : TEXT.lose[l], 38, { color: good ? COLORS.coral : COLORS.ink });
+  if (good && has('cup')) p.picture(206, 104, 'cup', 80, 80, 12);
   const L = g.flip ? 1 : 0;
   p.plate(-74, 68, 104, 56, L ? 'blue' : 'coral'); p.plate(74, 68, 104, 56, L ? 'coral' : 'blue'); p.text(-74, 67, String(m.score[L]), 40, { ...LIGHT, font: 'num' }); p.text(74, 67, String(m.score[1 - L]), 40, { ...LIGHT, font: 'num' }); p.text(0, 67, ':', 34);
   ([['spikes', stats.spikes], ['saves', stats.saves], ['blocks', stats.blocks]] as const).forEach(([name, v], i) => { const y = 14 - i * 34; p.plate(0, y, 440, 30, 'row', 1); p.text(0, y, TEXT[name][l], 18, { font: 'text' }); p.text(-180, y, String(v[L]), 21, { font: 'num' }); p.text(180, y, String(v[1 - L]), 21, { font: 'num' }); });
