@@ -153,7 +153,14 @@ export class Scene {
     const core = land === 1 ? "#ffb85060" : land === 4 ? "#ff7a1070" : land === 5 ? "#ff5a0880" : "#ff8c20b0";
     const pane = (left: number, y: number, z: number, w: number, h: number, to = 0): Part[] => { const x = -left, turn = -to, a = turn / DEG, c = (q: number, up: number, color: string): Part => ({ kind: "plate", points: [[-w * q, -h * q], [w * q, -h * q], [w * q, h * q], [-w * q, h * q]], depth: 0.01, color, bright: true, at: [x + Math.sin(a) * up, y, z + Math.cos(a) * up], turn: [0, turn, 0] }); return [c(0.46, land === 4 ? 0.17 : 0.1, core)]; };
     const LIT = this.view.lit?.(pane) ?? {};
-    for (const p of world.houses) if (LIT[p.model]) { const n = "lit-" + p.model; g.model(n, LIT[p.model], "glow"); const it = g.add(n, { x: p.x, y: p.y, z: p.z, ry: p.ry, visible: false }); it.scale(p.size); this.lit.push({ it, x: p.x, z: p.z }); }
+    // All panes of one cell are one model.
+    for (const cell of this.cells) {
+      const parts = cell.pieces.flatMap((p) => (LIT[p.model] ?? []).map((q) => {
+        const { points, radius, at, turn = [0, 0, 0] } = q as { points?: number[][]; radius?: number; at: number[]; turn?: number[] }, a = p.ry / DEG, [x, y, z] = at.map((v) => v * p.size);
+        return { ...q, ...(points ? { points: points.map((v) => v.map((n) => n * p.size)) } : {}), ...(radius ? { radius: radius * p.size } : {}), at: [p.x - cell.x + x * Math.cos(a) + z * Math.sin(a), p.y + y, p.z - cell.z - x * Math.sin(a) + z * Math.cos(a)], turn: [0, turn[1] + p.ry, 0] } as Part;
+      }));
+      if (parts.length) { const n = `lit-${cell.x},${cell.z}`; g.model(n, parts, "glow"); this.lit.push({ it: g.add(n, { x: cell.x, z: cell.z, visible: false }), x: cell.x, z: cell.z }); }
+    }
     if (world.did("home5")) this.roses = new Roses(this, world, true);
     // Rain: thin threads in a box round the eye.
     g.model("rain", Array.from({ length: 90 }, (_, i): Part => ({ kind: "box", size: [0.012, 0.42, 0.012], color: "#dfeaf266", bright: true, at: [(hash(i, 1, 31) - 0.5) * 16, hash(i, 2, 31) * 9, (hash(i, 3, 31) - 0.5) * 16] })), "clear");
@@ -316,9 +323,9 @@ export class Scene {
     const w = this.world, h = w.hero;
     for (const kind of Object.keys(this.packs) as FoeKind[]) {
       const pack = this.packs[kind], big = !!SORTS[kind].heavy;
-      for (const f of pack) if (f.foe && (!w.foes.includes(f.foe) || (!f.foe.alive && f.foe.goneFor > 0.16) || Math.hypot(f.foe.x - h.x, f.foe.z - h.z) > 85)) { f.foe = null; f.it.visible = f.shadow.visible = f.danger.visible = false; }
+      for (const f of pack) if (f.foe && (!w.foes.includes(f.foe) || (!f.foe.alive && f.foe.goneFor > 0.16) || Math.hypot(f.foe.x - h.x, f.foe.z - h.z) > 71)) { f.foe = null; f.it.visible = f.shadow.visible = f.danger.visible = false; }
       const free = pack.filter((f) => !f.foe);
-      if (free.length) for (const e of w.foes) { if (e.kind !== kind || !e.alive || pack.some((f) => f.foe === e)) continue; if (Math.hypot(e.x - h.x, e.z - h.z) < 80) { const f = free.pop(); if (!f) break; f.foe = e; f.clip = ""; f.it.visible = f.shadow.visible = true; f.it.ry = e.yaw; if (big) { f.bark = e.bark > 0; f.it.show("shield", f.bark); } } }
+      if (free.length) for (const e of w.foes) { if (e.kind !== kind || !e.alive || pack.some((f) => f.foe === e)) continue; if (Math.hypot(e.x - h.x, e.z - h.z) < 66) { const f = free.pop(); if (!f) break; f.foe = e; f.clip = ""; f.it.visible = f.shadow.visible = true; f.it.ry = e.yaw; if (big) { f.bark = e.bark > 0; f.it.show("shield", f.bark); } } }
       for (const f of pack) {
         const e = f.foe; if (!e) continue; const v = Math.hypot(e.vx, e.vz);
         let clip = "idle", loop = true, speed = 1, fade = 0.14;
@@ -370,7 +377,7 @@ export class Scene {
     this.sparks.forEach((o, i) => { const s = w.sparks[i]; show(o, !!s); if (s) { o.x = s.x; o.y = s.y; o.z = s.z; o.scale(s.mine ? 1.7 : 1.35); } });
     w.strays.forEach((s, i) => { const o = this.strays[i], d = Math.hypot(s.x - h.x, s.z - h.z); o.body.visible = !s.gone && d < 90 && this.seen(s.x, s.z, 2); if (!o.body.visible) return; const fly = s.t < 1, f = fly ? Math.sin(t * 22) * 48 : 20 + Math.sin(t * 2.4 + i) * 14; o.body.x = s.x; o.body.y = s.y + (fly ? 0 : Math.sin(t * 1.9 + i) * 0.08); o.body.z = s.z; o.body.ry = fly ? Math.atan2(s.tx - s.fx, s.tz - s.fz) * DEG : (t * 12 + i * 40) % 360; o.l.rz = f; o.r.rz = -f; });
     w.place.vents.forEach((v, i) => { const on = Math.hypot(v.x - h.x, v.z - h.z) < 95 && this.seen(v.x, v.z, 4); for (let k = 0; k < 3; k++) { const o = this.winds[i * 3 + k]; o.visible = on; if (!on) continue; const p = (t * 0.22 + k / 3) % 1; o.y = v.y + 0.3 + p * 17; o.scale(1.2 + p * 2.2); } });
-    const night = dark(w.clock); for (const l of this.lit) l.it.visible = night && Math.hypot(l.x - h.x, l.z - h.z) < 150 && this.seen(l.x, l.z, 6);
+    const night = dark(w.clock); for (const l of this.lit) l.it.visible = night && Math.hypot(l.x - h.x, l.z - h.z) < 160 && this.seen(l.x, l.z, 42);
     this.wet = rain(w.deeds.time); this.drops.forEach((d, i) => { d.visible = this.wet > 0.15; d.x = h.x; d.z = h.z; d.y = h.y + 5.5 - ((t * 11 + i * 9) % 18); });
     this.water.y = w.place.sea - 0.02; this.water.x = (t * 0.35) % 16; this.water.z = (t * 0.2) % 16;
     this.got = Math.max(0, this.got - dt);
