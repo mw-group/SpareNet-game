@@ -2,7 +2,7 @@
 
 全部放在 `assets/img/`，PNG，按下面的像素尺寸直接输出（引擎按原始像素显示，不缩放）。
 图片到了以后，在 `main.ts` 的 `IMAGES` 里加一行 `名字: 'img/名字.png'`，这一个就从色块换成图片，其余照旧，可以一张一张换。
-动作（跳、压扁、倾斜、挨打放大）由程序做，所以每个角色只要一张静态图，不用精灵表。
+动作由程序做，不用精灵表：会动的角色拆成几张图，在关节处转（见“动作”一节）。
 
 ## 所有图共用的画风（加在每条提示词前面）
 
@@ -27,7 +27,6 @@
 | 名字 | 尺寸 | 提示词 |
 | --- | --- | --- |
 | `stoneLantern` | 108×120 | A weathered stone shrine lantern with a warm candle light inside, soft round glow around it, seen slightly from above. |
-| `paving` | 128×64 | Two old flat paving stones, dark blue-grey, low contrast, seen from above, no outline. |
 | `grass` | 32×28 | A small tuft of dark green-blue grass, low contrast, no outline. |
 | `peach` | 36×36 | A plump pink charm peach with one green leaf, soft glow. |
 
@@ -84,3 +83,25 @@
 ## 声音
 
 全部由 `make-sounds.mjs` 算出来（做法见 `../art-tool/sound/README.md`），D 调都节音阶。标题曲 `title`；行进曲 `night1` 到 `night4` 每分钟换一段，越来越密，只在每四小节的头上换，用鼓的滚奏 `swell` 接过去；首领曲 `battle` 在他登场那一声大鼓上开始。改了乐谱以后：`node games/subgame/hyakki/make-sounds.mjs night2`（不写名字就全部重做），再重新编译。
+
+## 动作
+
+- 一个角色拆成几张图，`main.ts` 的 `RIGS` 写每张图接在哪里，`animate` 写妖怪怎么动，`drawHero` 写主角怎么动。上半身始终是同一张图，只有腿、手和翅膀转，所以走起来不抖。
+- 主角：`heroBody`（正面）、`heroBack`（往上走时）、`heroLeg`（两条腿用同一张）、`heroArm`（拿符的手）。走路迈腿，站着轻轻呼吸，出手前举手、手上聚光，出手时甩出去。
+- 乌鸦：`crowBody`、`crowWing`（两只翅膀用同一张）。
+- 伞、墙、墨壶的部件是从原图上切下来的，不用另画：换了原图以后运行 `node games/subgame/hyakki/make-parts.mjs`，切的位置写在里面。
+- 每个角色脚下有一块影子（`shadow`），跳起来时变小变淡。
+
+## 院子里的东西
+
+规则在 `yard.ts`（没有图片，只管位置、挡路、绕路），用处在 `main.ts` 的 `tend`、`gate`、`swallow`。
+
+| 东西 | 图 | 用处 |
+| --- | --- | --- |
+| 石灯笼 ×3 | `lanternOut` 熄灭（`make-parts.mjs` 从点着的那张改色）、`stoneLantern` 点着 | 走近就点着，弹开并灼烧周围的妖怪，6 秒后熄灭 |
+| 鸟居 ×1 | `torii` | 穿过去清掉空中的墨弹、弹开妖怪、跑得快 4 秒；走地的妖怪过不去 |
+| 水井 ×1 | `well` | 灯笼妖和伞妖会掉进去，满五只浮出一个大魂 |
+| 地藏 ×1 | `jizo` | 受伤时走近恢复 15 点体力 |
+| 青苔石 ×3、树桩 ×2 | `mossrock`、`stump` | 挡路、挡墨弹；夜之主撞上石头或石灯笼会晕 |
+
+能用的时候有一圈柔光，用过以后光灭，过一会儿再亮。东西之间最少留 140 像素的路，不会把人围住。

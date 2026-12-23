@@ -10,6 +10,7 @@ import { defineGame, type Actor, type Color, type Ctx, type ShapeDef, type TextD
 import { fx, type Emitter, type Fx } from '../../../engine/api/fx';
 import { skin, type Bar, type Face, type Skin, type SkinStyle } from '../../../engine/api/skin';
 import * as E from './effects';
+import { around, behind, blocks, layYard, placeYard, PROPS, slide, type Prop } from './yard';
 
 const W = 540;
 const H = 960;
@@ -17,10 +18,10 @@ const RUN_SECONDS = 300;
 const BOSS_AT = 240;
 const HIDDEN = 99999;
 
-const LAYER = { ground: -30, decor: -20, aura: -5, gem: 2, warn: 4, foe: 10, hero: 20, shot: 25, dark: 28, spark: 30, hud: 50, shade: 60, box: 64, label: 66 };
+const LAYER = { ground: -30, decor: -20, aura: -5, gem: 2, shadow: 3, warn: 4, foe: 10, prop: 14, hero: 20, shot: 25, dark: 28, spark: 30, hud: 50, shade: 60, box: 64, label: 66 };
 
 const PAL = {
-  ground: '#1b2738', paving: '#263449', grass: '#2c4a48', stone: '#5a6880', glow: '#ffc76a22', flame: '#ffd68a',
+  ground: '#1b2738', grass: '#2c4a48', stone: '#5a6880', glow: '#ffc76a22', flame: '#ffd68a',
   ink: '#10131f', paper: '#fff6df', red: '#d8433b', gold: '#f3c04b', text: '#fdf6e3', dim: '#aab4cc',
   hp: '#ff6a5a', xp: '#6fe0c8', soot: '#3b3226',
 };
@@ -30,17 +31,21 @@ const PAL = {
 // every other one with the coloured shapes below. See art.md.
 const SIZES: Record<string, [number, number]> = {
   hero: [64, 80], lantern: [48, 56], boss: [230, 230], wisp: [44, 44], umbrella: [60, 64], wall: [80, 88], crow: [60, 44], ink: [52, 52],
-  shiki: [36, 40], stoneLantern: [108, 120], peach: [36, 36], paving: [128, 64], grass: [32, 28],
+  shiki: [36, 40], stoneLantern: [108, 120], peach: [36, 36], grass: [32, 28],
   shot: [46, 22], bullet: [30, 30], gem: [26, 28], gemBig: [40, 42], lily: [58, 62], jizo: [56, 72], mossrock: [76, 56], stump: [70, 60], ground: [512, 512],
-  sigil: [200, 200], 'w-enso': [124, 124], 'stroke-ink': [540, 92], 'stroke-red': [760, 150], light: [250, 250], dark: [W * 1.4, H * 1.2], red: [W * 1.4, H * 1.2], 'sky-night': [540, 960], 'sky-day': [540, 960],
+  heroBody: [64, 66], heroBack: [64, 66], heroArm: [42, 28], heroLeg: [26, 34], crowBody: [60, 34], crowWing: [34, 48], torii: [156, 146], well: [88, 84], lanternOut: [108, 120],
+  'umbrella-body': [60, 64], 'umbrella-leg': [60, 64], 'wall-body': [80, 88], 'wall-left': [80, 88], 'wall-right': [80, 88], 'ink-body': [52, 52], 'ink-fan': [52, 52], 'ink-lamp': [52, 52],
+  shadow: [64, 26], fire: [250, 250], jade: [250, 250], sigil: [200, 200], 'sigil-fire': [200, 200], 'w-enso': [124, 124], 'stroke-ink': [540, 92], 'stroke-red': [760, 150], light: [250, 250], dark: [W * 1.4, H * 1.2], red: [W * 1.4, H * 1.2], 'sky-night': [540, 960], 'sky-day': [540, 960],
 };
 const ICON: [number, number] = [84, 84];
 const READY: string[] = [
-  'hero', 'boss', 'lantern', 'wisp', 'umbrella', 'wall', 'crow', 'ink', 'shiki', 'stoneLantern', 'peach', 'paving', 'grass', 'sky-night', 'sky-day',
+  'hero', 'boss', 'lantern', 'wisp', 'umbrella', 'wall', 'crow', 'ink', 'shiki', 'stoneLantern', 'peach', 'grass', 'sky-night', 'sky-day',
   'icon-ofuda', 'icon-haste', 'icon-power', 'icon-pierce', 'icon-barrier', 'icon-shiki', 'icon-thunder', 'icon-sandal', 'icon-bell', 'icon-sake', 'icon-peach',
 ];
 READY.push(
   'shot', 'bullet', 'gem', 'gemBig', 'lily', 'jizo', 'mossrock', 'stump', 'ground', 'btn-main', 'btn-side', 'card', 'panel', 'plaque', 'bar',
+  'heroBody', 'heroBack', 'heroArm', 'heroLeg', 'crowBody', 'crowWing', 'torii', 'well', 'lanternOut',
+  'umbrella-body', 'umbrella-leg', 'wall-body', 'wall-left', 'wall-right', 'ink-body', 'ink-fan', 'ink-lamp', 'shadow', 'fire', 'jade', 'sigil-fire',
   'w-enso', 'w-bolt', 'w-blot', 'w-smoke', 'w-petal', 'w-scrap', 'sigil', 'stroke-ink', 'stroke-red', 'light', 'dark', 'red',
 );
 const IMAGES: Record<string, string> = Object.fromEntries(READY.map((name) => [name, `img/${name}.png`]));
@@ -77,7 +82,7 @@ let fire: Fx;
 /** Every scene starts with its own set of plates and effects. */
 function dress(ctx: Ctx): void {
   // The last skin of a scene also dresses the touch buttons, so the main one comes last.
-  small = skin(ctx, SMALL_BAR); sk = skin(ctx, STYLE); fire = fx(ctx, { layer: LAYER.spark, limit: 420 });
+  small = skin(ctx, SMALL_BAR); sk = skin(ctx, STYLE); fire = fx(ctx, { layer: LAYER.spark, limit: 560 });
 }
 
 // ───────── Text ─────────
@@ -85,7 +90,7 @@ function dress(ctx: Ctx): void {
 const TEXT = {
   ja: {
     title: '百鬼夜行', subtitle: '夜明けまで、生きのびろ', start: 'はじめる', best: 'ベスト', rank: 'ランキング',
-    hintMove: '指でドラッグ / 矢印キーで移動', hintAttack: 'お札は自動で飛ぶ。よけて生きのびよう', hintGem: '魂を集めると強くなる',
+    hintMove: '指でドラッグ / 矢印キーで移動', hintAttack: 'お札は自動で飛ぶ。よけて生きのびよう', hintGem: '魂を集めると強くなる', hintLantern: '石灯籠にふれると火がともり、妖怪を焼く',
     level: 'Lv', choose: 'ひとつ選ぶ', isNew: 'NEW', pause: 'ひと休み', resume: 'つづける', retry: 'もう一度', home: 'タイトルへ',
     dawnIn: '夜明けまで', bossWarn: '夜の主が来る', bossName: '夜の主', swarm: '妖の群れ', elite: '大妖怪', win: '夜明け', winBoss: '夜の主を祓った',
     lose: '力尽きた', revive: '広告を見て復活', giveUp: 'あきらめる', reviveTitle: 'まだ戦える？',
@@ -93,7 +98,7 @@ const TEXT = {
   },
   zh: {
     title: '百鬼夜行', subtitle: '活到天亮', start: '开始', best: '最高分', rank: '排行榜',
-    hintMove: '手指拖动 / 方向键移动', hintAttack: '符咒会自动飞出，躲开妖怪活下去', hintGem: '收集魂魄会变强',
+    hintMove: '手指拖动 / 方向键移动', hintAttack: '符咒会自动飞出，躲开妖怪活下去', hintGem: '收集魂魄会变强', hintLantern: '碰一下石灯笼，点起火来烧妖怪',
     level: 'Lv', choose: '选择一项', isNew: 'NEW', pause: '歇一会儿', resume: '继续', retry: '再来一次', home: '回到标题',
     dawnIn: '距离天亮', bossWarn: '夜之主来了', bossName: '夜之主', swarm: '妖怪成群', elite: '大妖怪', win: '天亮了', winBoss: '祓除了夜之主',
     lose: '力竭倒下', revive: '看广告复活', giveUp: '放弃', reviveTitle: '还能再战？',
@@ -101,7 +106,7 @@ const TEXT = {
   },
   en: {
     title: 'HYAKKI', subtitle: 'Survive the night parade', start: 'Start', best: 'Best', rank: 'Ranking',
-    hintMove: 'Drag, or use the arrow keys, to move', hintAttack: 'Talismans fly on their own. Stay alive', hintGem: 'Collect souls to grow stronger',
+    hintMove: 'Drag, or use the arrow keys, to move', hintAttack: 'Talismans fly on their own. Stay alive', hintGem: 'Collect souls to grow stronger', hintLantern: 'Touch a stone lantern: its fire burns yokai',
     level: 'Lv', choose: 'Choose one', isNew: 'NEW', pause: 'Paused', resume: 'Resume', retry: 'Try again', home: 'Title',
     dawnIn: 'Until dawn', bossWarn: 'The Lord of the Night comes', bossName: 'Lord of the Night', swarm: 'A swarm gathers', elite: 'A great yokai', win: 'Dawn breaks', winBoss: 'The Lord is banished',
     lose: 'You fell', revive: 'Watch an ad to revive', giveUp: 'Give up', reviveTitle: 'Fight on?',
@@ -165,35 +170,76 @@ const FIGURES: Record<string, Part[]> = {
   gemBig: [dot(17, '#f3c04b33'), box(17, 17, '#f3c04b', 3, { a: 45 }), dot(4, '#fffbe6')],
   peach: [dot(18, '#ff9ab033'), dot(11, '#ff9ab0'), box(10, 5, '#7cc46a', 2, { x: 6, y: 12, a: 25 })],
   stoneLantern: [dot(54, PAL.glow, 0, 14), box(12, 34, PAL.stone, 2, { y: -12 }), box(30, 22, PAL.stone, 4, { y: 14 }), box(12, 11, PAL.flame, 2, { y: 14 }), box(40, 8, '#6d7c96', 3, { y: 28 })],
-  paving: [box(66, 44, PAL.paving, 8), box(40, 30, PAL.paving, 7, { x: 58, y: -12 })],
   grass: [box(4, 16, PAL.grass, 2, { x: -7, a: 18 }), box(4, 21, PAL.grass, 2, { y: 2 }), box(4, 15, PAL.grass, 2, { x: 7, a: -18 })],
 };
 
-/** A drawn thing made of several shapes, or of one picture. Created once, then moved and hidden. */
+/** A picture that turns at a joint. `x`, `y` is the joint in the figure, `px`, `py` the same joint in the picture, both from the middle. */
+interface Joint { image: string; x: number; y: number; px: number; py: number; scale?: number }
+/** A part cut out of the whole picture lies on the same canvas, so its joint is at one place in both. */
+const same = (image: string, x: number, y: number): Joint => ({ image, x, y, px: x, py: y });
+/** Figures put together from pictures, from back to front. The parts are named in the comments, `pose` below moves them. */
+const RIGS: Record<string, Joint[]> = {
+  // arm behind him, far leg, near leg, body, body from behind, arm before him
+  hero: [
+    { image: 'heroArm', x: 4, y: 2, px: -11.7, py: 1.3 }, { image: 'heroLeg', x: 8, y: -17.5, px: 0, py: 10.3, scale: 0.7 }, { image: 'heroLeg', x: 0.5, y: -17.5, px: 0, py: 10.3, scale: 0.7 },
+    { image: 'heroBody', x: 0, y: 7, px: 0, py: 0 }, { image: 'heroBack', x: 2, y: 7, px: 0, py: 0 }, { image: 'heroArm', x: 9, y: 0, px: -11.7, py: 1.3 },
+  ],
+  // leg, body
+  umbrella: [same('umbrella-leg', -0.7, -8.7), same('umbrella-body', 0, -8)],
+  // left foot, right foot, body
+  wall: [same('wall-left', -18, -32), same('wall-right', 17.3, -32), same('wall-body', 0, -34)],
+  // fan, lamp, body
+  ink: [same('ink-fan', 11.3, -1.3), same('ink-lamp', -14, 0.7), same('ink-body', 0, -20)],
+  // far wing, body, near wing
+  crow: [{ image: 'crowWing', x: 6, y: 3, px: 8, py: -9, scale: 0.72 }, { image: 'crowBody', x: 0, y: 0, px: 0, py: 0 }, { image: 'crowWing', x: 2, y: 1, px: 8, py: -9, scale: 0.8 }],
+};
+interface Pose { x: number; y: number; a: number; sx: number; sy: number }
+
+/** A drawn thing made of several shapes, of one picture, or of pictures that move at their joints. Created once, then moved and hidden. */
 class Figure {
-  private parts: { actor: Actor; p: Part }[];
+  private parts: { actor: Actor; p: Part; px: number; py: number; pose: Pose }[];
   private shown = true;
-  constructor(ctx: Ctx, name: string, layer: number, tag?: string) {
-    const list: (Part | null)[] = IMAGES[name] ? [null] : FIGURES[name];
-    this.parts = list.map((p, i) => ({
-      p: p ?? { shape: { kind: 'circle', radius: 1, color: '#ffffff' } },
-      actor: ctx.world.spawn({ x: HIDDEN, y: 0, ...(p ? { shape: p.shape } : picture(name)), layer: layer + i * 0.01, tags: tag && i === 0 ? [tag] : undefined }),
+  constructor(ctx: Ctx, name: string, private layer: number, tag?: string) {
+    const rig = RIGS[name] && RIGS[name].every((j) => IMAGES[j.image]) ? RIGS[name] : null;
+    const list: { p: Part; look: object; px: number; py: number }[] = rig
+      ? rig.map((j) => ({ p: { x: j.x, y: j.y, shape: { kind: 'circle', radius: 1, color: '#ffffff' } }, look: picture(j.image, j.scale), px: j.px * (j.scale ?? 1), py: j.py * (j.scale ?? 1) }))
+      : IMAGES[name] ? [{ p: { shape: { kind: 'circle', radius: 1, color: '#ffffff' } }, look: picture(name), px: 0, py: 0 }]
+        : FIGURES[name].map((p) => ({ p, look: { shape: p.shape }, px: 0, py: 0 }));
+    this.parts = list.map(({ p, look, px, py }, i) => ({
+      p, px, py, pose: { x: 0, y: 0, a: 0, sx: 1, sy: 1 },
+      actor: ctx.world.spawn({ x: HIDDEN, y: 0, ...look, layer: layer + i * 0.01, tags: tag && i === 0 ? [tag] : undefined }),
     }));
+  }
+  /** Sets how a part is moved from its place at rest. Counts for the next put(). Does nothing when the figure is not made of parts. */
+  pose(part: number, a: number, x = 0, y = 0, sx = 1, sy = 1): void {
+    if (this.parts.length < 2) return;
+    const q = this.parts[part].pose;
+    q.a = a; q.x = x; q.y = y; q.sx = sx; q.sy = sy;
   }
   /** `flip` is 1 or -1 and mirrors the figure left to right. */
   put(x: number, y: number, flip = 1, sx = 1, sy = 1, angle = 0): void {
     const rad = (angle * Math.PI) / 180, cos = Math.cos(rad), sin = Math.sin(rad);
-    for (const { actor, p } of this.parts) {
-      const ox = (p.x ?? 0) * flip * sx, oy = (p.y ?? 0) * sy;
+    for (const { actor, p, px, py, pose } of this.parts) {
+      const turn = (p.a ?? 0) + pose.a, t = (turn * Math.PI) / 180, jx = px * pose.sx, jy = py * pose.sy;
+      const lx = (p.x ?? 0) + pose.x - jx * Math.cos(t) + jy * Math.sin(t), ly = (p.y ?? 0) + pose.y - jx * Math.sin(t) - jy * Math.cos(t);
+      const ox = lx * flip * sx, oy = ly * sy;
       actor.x = x + ox * cos - oy * sin;
       actor.y = y + ox * sin + oy * cos;
-      actor.angle = angle + (p.a ?? 0) * flip;
-      actor.scaleX = (p.sx ?? 1) * sx * flip;
-      actor.scaleY = (p.sy ?? 1) * sy;
+      actor.angle = angle + turn * flip;
+      actor.scaleX = (p.sx ?? 1) * pose.sx * sx * flip;
+      actor.scaleY = (p.sy ?? 1) * pose.sy * sy;
     }
     if (!this.shown) this.show(true);
   }
+  /** Moves the whole figure to another draw order, only when it really changes. */
+  order(layer: number): void {
+    if (layer === this.layer) return;
+    this.layer = layer;
+    this.parts.forEach((q, i) => { q.actor.layer = layer + i * 0.01; });
+  }
   alpha(v: number): void { for (const q of this.parts) q.actor.alpha = v; }
+  /** Shows or hides one part. Call it after put(), which brings the whole figure back. */
+  only(part: number, on: boolean): void { if (this.parts.length > 1) this.parts[part].actor.visible = this.shown && on; }
   show(on: boolean): void {
     this.shown = on;
     for (const { actor } of this.parts) {
@@ -204,16 +250,55 @@ class Figure {
   }
 }
 
+/** How a yokai is moving right now. `air` is the height of a hop (0..1), `duck` how low it crouches (0..1). */
+interface Motion { x: number; y: number; flip: number; size: number; age: number; punch: number; air: number; duck: number; turn: number; lean: number }
+const wave = (t: number, speed: number, shift = 0): number => Math.sin(t * speed + shift);
+/** Every kind of yokai has its own way of going. All of it is slow and round; nothing trembles. */
+function animate(fig: Figure, kind: string, m: Motion): void {
+  const t = m.age;
+  // A hit throws the figure back and presses it together for a moment.
+  const back = -m.flip * m.punch * 9;
+  let sx = 1 + m.punch * 0.12, sy = 1 - m.punch * 0.12, y = 0, angle = back;
+  if (kind === 'lantern') {
+    // Hangs in the air and swings like a lantern on its cord.
+    y = 5 + wave(t, 2.6) * 5; angle += wave(t, 2.6, 1.2) * 9; sy *= 1 + wave(t, 2.6, 0.6) * 0.04; sx *= 1 - wave(t, 2.6, 0.6) * 0.04;
+  } else if (kind === 'wisp') {
+    y = wave(t, 3.4) * 4; sy *= 1.02 + wave(t, 5) * 0.09; sx *= 1 - wave(t, 5) * 0.07; angle += -m.flip * 10 + wave(t, 5, 1) * 5;
+  } else if (kind === 'umbrella') {
+    // One leg: bends the knee, springs, lands.
+    y = m.air * 26 - m.duck * 5; sy *= 1 + m.air * 0.1 - m.duck * 0.17; sx *= 1 - m.air * 0.07 + m.duck * 0.12; angle += -m.flip * m.lean * 11;
+    fig.pose(0, m.lean * 24 - m.air * 14, 0, m.duck * 5 + 2);
+  } else if (kind === 'wall') {
+    // Trudges from one foot to the other.
+    const s = wave(t, 3.2), c = Math.cos(t * 3.2);
+    angle += -s * 4.5; y = s * s * 2.5;
+    fig.pose(0, Math.max(0, c) * 8, -c * 4, Math.max(0, s) * 8); fig.pose(1, Math.max(0, -c) * 8, c * 4, Math.max(0, -s) * 8);
+  } else if (kind === 'crow') {
+    // Long beats: seen from the side the wings go from high above the back to below the belly, the body rises against them.
+    const beat = wave(t, 10.5), lag = wave(t, 10.5, -0.5);
+    y = -beat * 3.5; angle += m.turn;
+    fig.pose(0, -14 - lag * 8, 0, 0, 1, 0.22 + beat * 0.78); fig.pose(2, 4 + lag * 10, 0, 0, 1, 0.22 + beat * 0.78);
+  } else if (kind === 'ink') {
+    // Glides, fans itself, swings its lamp, and draws itself together before it spits.
+    y = wave(t, 2.2) * 2.5 + 2; sy *= 1 + wave(t, 2.2) * 0.03 - m.duck * 0.16; sx *= 1 - wave(t, 2.2) * 0.02 + m.duck * 0.12;
+    fig.pose(0, 6 + wave(t, 3.4) * 15 + m.duck * 30); fig.pose(1, wave(t, 2.2, 1) * 9);
+  } else if (kind === 'boss') {
+    sx = 1 + wave(t, 1.7) * 0.025 + m.duck * 0.05 + m.punch * 0.02; sy = 1 - wave(t, 1.7) * 0.025 - m.duck * 0.09 + m.punch * 0.02;
+    y = wave(t, 1.3) * 7; angle = wave(t, 0.9) * 2.5 + m.turn;
+  }
+  fig.put(m.x, m.y + y * m.size, m.flip, m.size * sx, m.size * sy, angle);
+}
+
 /** Fixed number of reusable items. `take` returns null when all are in use. */
-class Pool<T extends { on: boolean }> {
+class Pool<T extends { on: boolean; out?: number }> {
   readonly items: T[] = [];
   constructor(private cap: number, private make: () => T) {}
   take(): T | null {
-    let it = this.items.find((i) => !i.on);
+    // An item that is still fading out is taken only when there is no other.
+    let it = this.items.find((i) => !i.on && !(i.out! > 0));
     if (!it) {
-      if (this.items.length >= this.cap) return null;
-      it = this.make();
-      this.items.push(it);
+      if (this.items.length < this.cap) this.items.push((it = this.make()));
+      else if (!(it = this.items.find((i) => !i.on))) return null;
     }
     it.on = true;
     return it;
@@ -382,11 +467,16 @@ const MOMENTS: { at: number; what: 'ring' | 'flock' | 'elite' | 'boss'; kind: Ki
 interface Foe {
   on: boolean; id: number; kind: Kind; fig: Figure; x: number; y: number; vx: number; vy: number; kx: number; ky: number;
   hp: number; full: number; size: number; r: number; age: number; punch: number; act: number; step: number; orb: number; slow: boolean; flip: number; elite: boolean;
+  shade: Actor; out: number; well: Prop | null;
 }
-interface Shot { on: boolean; fig: Figure; x: number; y: number; vx: number; vy: number; angle: number; life: number; pierce: number; hit: number[] }
+interface Shot { on: boolean; fig: Figure; x: number; y: number; vx: number; vy: number; angle: number; life: number; age: number; pierce: number; hit: number[] }
 interface Bullet { on: boolean; fig: Figure; x: number; y: number; vx: number; vy: number; life: number }
 interface Gem { on: boolean; fig: Figure; kind: 'gem' | 'gemBig' | 'peach'; x: number; y: number; value: number; pull: number; age: number }
-interface Decor { fig: Figure; x: number; y: number; flip: number; light?: Actor }
+interface Decor { fig: Figure; x: number; y: number; flip: number }
+
+const KIND_ORDER: Record<Kind, number> = { lantern: 0, wisp: 1, umbrella: 2, wall: 3, crow: 4, ink: 5, boss: 6 };
+/** Seconds an umbrella is in the air, seconds a banished yokai takes to fade, and how far the hero's feet are below his middle. */
+const HOP = 0.42, OUT = 0.26, FEET = 38, TALL = 1.1;
 
 interface Outcome { win: boolean; bossDown: boolean; time: number; kills: number; level: number; score: number }
 
@@ -397,28 +487,29 @@ const wrap = (v: number, mid: number, span: number): number => v - Math.round((v
 
 const DECOR_W = 900;
 const DECOR_H = H + 200;
+/** What lies flat on the ground: only for the eye. */
 function makeDecor(ctx: Ctx): Decor[] {
   const list: Decor[] = [];
   const put = (name: string, n: number, layer: number): void => {
     for (let i = 0; i < n; i++) {
-      list.push({ fig: new Figure(ctx, name, layer), x: ctx.random.range(-DECOR_W / 2, DECOR_W / 2), y: ((i + ctx.random.range(0.1, 0.9)) / n - 0.5) * DECOR_H, flip: ctx.random.chance(0.5) ? 1 : -1,
-        light: name === 'stoneLantern' ? ctx.world.spawn({ x: HIDDEN, y: 0, ...picture('light'), layer: LAYER.decor - 1 }) : undefined });
+      const fig = new Figure(ctx, name, layer);
+      // Dimmed, so that souls, yokai and the solid things stand out.
+      fig.alpha(0.7);
+      list.push({ fig, x: ctx.random.range(-DECOR_W / 2, DECOR_W / 2), y: ((i + ctx.random.range(0.1, 0.9)) / n - 0.5) * DECOR_H, flip: ctx.random.chance(0.5) ? 1 : -1 });
     }
   };
-  put('paving', 7, LAYER.decor);
   put('grass', 9, LAYER.decor + 1);
-  put('lily', 7, LAYER.decor + 1.2);
-  put('mossrock', 4, LAYER.decor + 1.4);
-  put('stump', 2, LAYER.decor + 1.6);
-  put('jizo', 2, LAYER.decor + 1.8);
-  put('stoneLantern', 4, LAYER.decor + 2);
-  // Dimmed, so that souls and yokai stand out against the scenery.
-  for (const d of list) if (!d.light) d.fig.alpha(0.78);
+  put('lily', 6, LAYER.decor + 1.2);
   return list;
 }
 function placeDecor(list: Decor[], cx: number, cy: number): void {
-  for (const d of list) { d.x = wrap(d.x, cx, DECOR_W); d.y = wrap(d.y, cy, DECOR_H); d.fig.put(d.x, d.y, d.flip); if (d.light) { d.light.x = d.x; d.light.y = d.y + 6; } }
+  for (const d of list) { d.x = wrap(d.x, cx, DECOR_W); d.y = wrap(d.y, cy, DECOR_H); d.fig.put(d.x, d.y, d.flip); }
 }
+
+/** A thing in the yard as it is shown: its picture, a second one for "out", a light on the ground and the ring of its fire. */
+interface Stand { p: Prop; fig: Figure; out?: Figure; light?: Actor; ring?: Actor; glow: number; show: number }
+/** Seconds a stone lantern burns, its reach, and how long the things rest after they were used. */
+const BURN = 6, FIRE = 118, GATE_RUN = 4, REST = { stoneLantern: 13, torii: 16, well: 20, jizo: 40 }, WELL_FULL = 5;
 
 // ───────── The run ─────────
 
@@ -464,6 +555,20 @@ class Run {
   private bellTimer = 1;
   private tailTimer = 0;
   private decor: Decor[];
+  private stands: Stand[] = [];
+  private things: Prop[];
+  private heroShade: Actor;
+  private glow: Actor;
+  private guard: Actor;
+  /** The throw: where the arm points now, seconds since the last charm left the hand, and the way it was thrown. */
+  private arm = -40;
+  private thrown = 9;
+  private aim = 0;
+  private boost = 0;
+  private away = false;
+  private stepTimer = 0;
+  private fading: Foe[] = [];
+  private hintLeft = true;
   private hpBar: Bar;
   private padRing: Actor;
   private padKnob: Actor;
@@ -500,6 +605,9 @@ class Run {
     const w = ctx.world;
     for (let i = 0; i < 12; i++) this.ground.push({ a: w.spawn({ x: 0, y: 0, ...picture('ground', 1.004), layer: LAYER.ground }), x: (i % 3) * 512, y: Math.floor(i / 3) * 512 });
     this.decor = makeDecor(ctx);
+    this.things = layYard(ctx.random);
+    for (const p of this.things) this.stands.push(this.stand(p));
+    this.heroShade = w.spawn({ x: 0, y: 0, ...picture('shadow', 0.86), layer: LAYER.shadow });
     // Drawn at radius 100 and scaled to the real size.
     this.aura = w.spawn({ x: 0, y: 0, ...picture('sigil'), layer: LAYER.aura });
     this.aura.visible = false;
@@ -508,6 +616,9 @@ class Run {
     this.red.alpha = 0;
     this.flies = fire.emitter(E.FIREFLIES, { x: 0, y: 0, rate: 5, layer: LAYER.dark + 0.5 });
     this.hero = new Figure(ctx, 'hero', LAYER.hero, 'hero');
+    this.glow = w.spawn({ x: 0, y: 0, ...picture('fire'), layer: LAYER.hero + 0.5 });
+    this.guard = w.spawn({ x: 0, y: 0, ...picture('jade', 0.62), layer: LAYER.shadow + 0.6 });
+    this.guard.alpha = 0;
     this.hpBar = small.bar({ x: 0, y: 0, width: 62, height: 11, value: 1, color: PAL.hp, layer: LAYER.hero + 1 });
     this.padRing = w.spawn({ x: HIDDEN, y: 0, ...picture('w-enso'), layer: LAYER.hud - 2 });
     this.padKnob = w.spawn({ x: HIDDEN, y: 0, shape: { kind: 'circle', radius: 22, color: '#fff2d266' }, layer: LAYER.hud - 1 });
@@ -516,11 +627,12 @@ class Run {
     this.charge.visible = false;
 
     const foe = (kind: Kind) => new Pool<Foe>(KINDS[kind].cap, () => ({
-      on: false, id: 0, kind, fig: new Figure(ctx, kind, LAYER.foe + Object.keys(KINDS).indexOf(kind) * 0.5, 'foe'), x: 0, y: 0, vx: 0, vy: 0, kx: 0, ky: 0,
+      on: false, id: 0, kind, fig: new Figure(ctx, kind, LAYER.prop + 1 + KIND_ORDER[kind] * 0.5, 'foe'), x: 0, y: 0, vx: 0, vy: 0, kx: 0, ky: 0,
       hp: 1, full: 1, size: 1, r: 1, age: 0, punch: 0, act: 0, step: 0, orb: 0, slow: false, flip: 1, elite: false,
+      shade: w.spawn({ x: HIDDEN, y: 0, ...picture('shadow'), layer: LAYER.shadow }), out: 0, well: null,
     }));
     this.foes = { lantern: foe('lantern'), wisp: foe('wisp'), umbrella: foe('umbrella'), wall: foe('wall'), crow: foe('crow'), ink: foe('ink'), boss: foe('boss') };
-    this.shots = new Pool<Shot>(36, () => ({ on: false, fig: new Figure(ctx, 'shot', LAYER.shot), x: 0, y: 0, vx: 0, vy: 0, angle: 0, life: 0, pierce: 0, hit: [] }));
+    this.shots = new Pool<Shot>(36, () => ({ on: false, fig: new Figure(ctx, 'shot', LAYER.shot), x: 0, y: 0, vx: 0, vy: 0, angle: 0, life: 0, age: 0, pierce: 0, hit: [] }));
     this.bullets = new Pool<Bullet>(44, () => ({ on: false, fig: new Figure(ctx, 'bullet', LAYER.shot + 1, 'bullet'), x: 0, y: 0, vx: 0, vy: 0, life: 0 }));
     const gem = (kind: Gem['kind'], cap: number) => new Pool<Gem>(cap, () => ({ on: false, fig: new Figure(ctx, kind, LAYER.gem, 'gem'), kind, x: 0, y: 0, value: 1, pull: 0, age: 0 }));
     this.gems = { gem: gem('gem', 50), gemBig: gem('gemBig', 8), peach: gem('peach', 4) };
@@ -558,7 +670,7 @@ class Run {
 
   private get maxHp(): number { return 100 + this.up.sake * 20; }
   private get power(): number { return 1 + this.up.power * 0.22; }
-  private get speed(): number { return 185 * (1 + this.up.sandal * 0.1); }
+  private get speed(): number { return 185 * (1 + this.up.sandal * 0.1) * (this.boost > 0 ? 1.35 : 1); }
   private get reach(): number { return 78 + this.up.bell * 48; }
   private get auraSize(): number { return 82 + this.up.barrier * 13; }
   private get need(): number { return 3 + Math.floor(this.level * 2.2 + this.level * this.level * 0.18); }
@@ -580,6 +692,7 @@ class Run {
 
     this.time += dt;
     this.steer(dt);
+    this.tend(dt);
     this.direct(dt);
     this.moveFoes(dt);
     this.fight(dt);
@@ -611,8 +724,11 @@ class Run {
     const k = 1 - Math.exp(-dt * 16);
     this.vx += (ix * this.speed - this.vx) * k;
     this.vy += (iy * this.speed - this.vy) * k;
-    this.x += this.vx * dt;
-    this.y += this.vy * dt;
+    const before = this.y - FEET;
+    // The feet are what bumps into things. A push from a hit slides along them too.
+    const at = slide(this.things, this.x + this.vx * dt, before + this.vy * dt, 11, ix, iy, this.speed * dt, false);
+    this.x = at.x; this.y = at.y + FEET;
+    this.gate(before, at.y);
     if (Math.abs(ix) > 0.15) this.flip = ix > 0 ? 1 : -1;
     const v = Math.hypot(this.vx, this.vy);
     this.walk += v * dt * 0.06;
@@ -622,8 +738,117 @@ class Run {
     if (len > 0.3) this.moved += dt;
     this.hintTime += dt;
     if (this.hintStep === 0 && this.moved > 1) { this.hintStep = 1; this.hintTime = 0; this.hint(this.t.hintAttack, 4); }
-    else if (this.hintStep === 1 && this.hintTime > 5) { this.hintStep = 2; this.hint(this.t.hintGem, 4); }
+    else if (this.hintStep === 1 && this.hintTime > 5) { this.hintStep = 2; this.hintTime = 0; this.hint(this.t.hintGem, 4); }
+    else if (this.hintStep === 2 && this.hintTime > 6) { this.hintStep = 3; if (this.hintLeft) this.hint(this.t.hintLantern, 5); }
     if (this.bannerLeft > 0) { this.bannerLeft -= dt; if (this.bannerLeft <= 0) this.showBanner(false); }
+  }
+
+  // ───── things in the yard ─────
+
+  private stand(p: Prop): Stand {
+    const w = this.ctx.world, spawn = (name: string, layer: number): Actor => { const a = w.spawn({ x: HIDDEN, y: 0, ...picture(name), layer }); a.alpha = 0; return a; };
+    const q: Stand = { p, fig: new Figure(this.ctx, p.kind, LAYER.prop), glow: 0, show: 0 };
+    if (p.kind === 'stoneLantern') {
+      q.out = new Figure(this.ctx, 'lanternOut', LAYER.prop + 0.1);
+      q.ring = spawn('sigil-fire', LAYER.aura - 0.5);
+      q.light = spawn('fire', LAYER.decor + 3);
+    } else if (REST[p.kind as 'well']) q.light = spawn('jade', p.kind === 'well' ? LAYER.prop + 0.2 : LAYER.decor + 3);
+    return q;
+  }
+
+  /** Lanterns burn, the jizo heals, the well fills. All of it starts by coming close; there is no extra button. */
+  private tend(dt: number): void {
+    this.boost = Math.max(0, this.boost - dt);
+    for (const p of this.things) {
+      p.rest = Math.max(0, p.rest - dt);
+      const near = Math.hypot(this.x - p.x, this.y - FEET - p.ground);
+      if (p.kind === 'stoneLantern') {
+        if (p.on > 0) {
+          p.on -= dt; p.tick -= dt;
+          if (p.on <= 0) p.rest = REST.stoneLantern;
+          const tick = p.tick <= 0;
+          if (tick) p.tick = 0.5;
+          for (const f of this.live) {
+            if (!f.on || Math.hypot(f.x - p.x, f.y - p.ground - 10) > FIRE + f.r * 0.6) continue;
+            f.slow = true;
+            if (tick) { this.strike(f, 4 + this.time / 32, 0); if (f.kind !== 'boss') fire.burst(E.BURN, f.x, f.y - f.r * 0.3); }
+          }
+        } else if (p.rest <= 0 && near < 58) {
+          p.on = BURN; p.tick = 0.35; this.hintLeft = false;
+          fire.burst(E.KINDLE, p.x, p.y + 12);
+          sfx(this.ctx, 'kindle', 0.8);
+          this.shove(p.x, p.ground, 150, 430);
+        }
+      } else if (p.kind === 'jizo' && p.rest <= 0 && near < 50 && this.hp < this.maxHp - 4) {
+        p.rest = REST.jizo;
+        this.heal(15);
+        fire.burst(E.BLESS, p.x, p.y);
+      }
+    }
+  }
+
+  /** Walking through a shrine gate cleanses: ink in the air is gone, yokai are thrown back, the feet get light. */
+  private gate(from: number, to: number): void {
+    for (const p of this.things) {
+      if (p.kind !== 'torii' || p.rest > 0 || Math.abs(this.x - p.x) > 36 || (from - p.ground) * (to - p.ground) > 0 || from === to) continue;
+      p.rest = REST.torii;
+      this.boost = GATE_RUN;
+      fire.burst(E.GATE, p.x, p.ground + 50);
+      sfx(this.ctx, 'gate', 0.8);
+      this.shove(p.x, p.ground, 210, 520);
+      for (const b of this.bullets.items) if (b.on) { fire.burst(E.FIZZLE, b.x, b.y); b.on = false; b.fig.show(false); }
+    }
+  }
+
+  /** Throws back every yokai around a point, but not the Lord of the Night. */
+  private shove(x: number, y: number, reach: number, force: number): void {
+    for (const f of this.live) {
+      const dx = f.x - x, dy = f.y - y, d = Math.hypot(dx, dy) || 1;
+      if (f.on && f.kind !== 'boss' && d < reach) { const k = force / (f.elite ? 3 : 1); f.kx += (dx / d) * k; f.ky += (dy / d) * k; f.punch = 1; }
+    }
+  }
+
+  /** A small yokai falls into the well. When it has had enough, it gives back what it took. */
+  private swallow(f: Foe, p: Prop): void {
+    f.well = p;
+    fire.burst(E.SPLASH, p.x, p.y + 9);
+    sfx(this.ctx, 'splash', 0.7, 0.1);
+    this.strike(f, f.hp + 1, 0);
+    if (++p.taken < WELL_FULL) return;
+    p.taken = 0; p.rest = REST.well;
+    this.addGem('gemBig', p.x, p.ground - 48, Math.ceil(this.need * 0.6));
+    fire.burst(E.BLESS, p.x, p.y);
+  }
+
+  private drawYard(dt: number): void {
+    placeYard(this.things, this.ctx.camera.x, this.ctx.camera.y);
+    const ease = 1 - Math.exp(-dt * 5);
+    for (const q of this.stands) {
+      const p = q.p, lit = p.on > 0;
+      q.show += ((lit ? 1 : 0) - q.show) * ease;
+      q.fig.put(p.x, p.y);
+      // One of the two pictures is always solid, so nothing shines through while they change.
+      if (q.out) { q.out.put(p.x, p.y); q.fig.alpha(clamp(q.show * 3, 0, 1)); q.out.alpha(clamp((1 - q.show) * 1.5, 0, 1)); }
+      // A soft light says that a thing can be used; while it rests there is none.
+      const calm = 0.5 + 0.12 * Math.sin(this.time * 1.6 + p.x);
+      const want = lit ? Math.min(1, p.on) : p.rest > 0 ? 0 : p.kind === 'stoneLantern' ? 0.32 : calm;
+      q.glow += (want - q.glow) * ease;
+      if (q.light) {
+        const size = p.kind === 'torii' ? 0.62 : p.kind === 'well' ? 0.24 : p.kind === 'jizo' ? 0.5 : 0.45 + 0.7 * q.show;
+        q.light.x = p.x; q.light.y = p.kind === 'torii' ? p.ground + 26 : p.kind === 'well' ? p.y + 9 : p.y;
+        q.light.scaleX = size; q.light.scaleY = p.kind === 'well' ? size * 0.5 : size; q.light.alpha = q.glow;
+      }
+      if (q.ring) {
+        const s = (FIRE / 92) * (0.75 + 0.25 * q.show);
+        q.ring.x = p.x; q.ring.y = p.ground + 10; q.ring.scaleX = q.ring.scaleY = s; q.ring.angle = this.time * 7; q.ring.alpha = 0.6 * q.show;
+        if (lit && p.tick > 0.25 && p.tick - dt <= 0.25) fire.burst(E.EMBER, p.x, p.y + 14);
+      }
+    }
+  }
+  /** True when a figure at this place has to be drawn behind something that stands before it. */
+  private hidden(x: number, ground: number, half: number): boolean {
+    for (const p of this.things) if (behind(p, x, ground, half)) return true;
+    return false;
   }
 
   // ───── waves ─────
@@ -691,7 +916,8 @@ class Run {
     f.r = d.r * f.size;
     f.hp = f.full = d.hp * grow * (elite ? (kind === 'wall' ? 7 : 14) : 1);
     f.age = this.ctx.random.range(0, 3);
-    f.punch = 0; f.act = kind === 'boss' ? 2.5 : this.ctx.random.range(0.4, 1.2); f.step = 0; f.orb = 0; f.slow = false;
+    f.punch = 0; f.act = kind === 'boss' ? 2.5 : this.ctx.random.range(0.4, 1.2); f.step = 0; f.orb = 0; f.slow = false; f.out = 0; f.well = null;
+    f.fig.alpha(1);
     if (kind === 'crow') {
       const a = Math.atan2(this.y - y, this.x - x);
       f.vx = Math.cos(a) * d.speed; f.vy = Math.sin(a) * d.speed;
@@ -713,21 +939,36 @@ class Run {
       if (f.kind === 'boss') this.moveBoss(f, dt, ux, uy, dist);
       else if (f.kind === 'umbrella') {
         // Rests, then hops.
-        if (f.act <= 0) { f.step = f.step ? 0 : 1; f.act = f.step ? 0.42 : 0.6; f.vx = ux * v; f.vy = uy * v; }
+        if (f.act <= 0) {
+          f.step = f.step ? 0 : 1; f.act = f.step ? HOP : 0.6;
+          const to = around(this.things, f.x, f.y - f.r, f.r * 0.6, ux, uy, f.id, this.trap(f));
+          f.vx = to.x * v; f.vy = to.y * v;
+          if (!f.step) fire.burst(E.DUST, f.x, f.y - 30 * f.size);
+        }
         if (!f.step) { f.vx = f.vy = 0; }
       } else if (f.kind === 'ink') {
         // Keeps its distance and spits.
         const k = dist > 270 ? 1 : dist < 190 ? -0.8 : 0;
         f.vx = ux * v * k; f.vy = uy * v * k;
-        if (f.act <= 0 && dist < 420) { f.act = 2.8; f.punch = 1; this.addBullet(f.x, f.y, Math.atan2(dy, dx), 165); }
+        if (f.act <= 0 && dist < 420) { f.act = 2.8; f.punch = 0.6; this.addBullet(f.x, f.y + 14, Math.atan2(dy - 14, dx), 165); fire.burst(E.SPIT, f.x, f.y + 18, { angle: (Math.atan2(dy, dx) * 180) / Math.PI - 90 }); }
       } else if (f.kind === 'wisp') {
         const side = Math.sin(f.age * 5) * 0.75;
         f.vx = (ux - uy * side) * v; f.vy = (uy + ux * side) * v;
       } else if (f.kind !== 'crow') { f.vx = ux * v; f.vy = uy * v; }
       const fade = Math.exp(-dt * 9);
       f.kx *= fade; f.ky *= fade;
-      f.x += (f.vx + f.kx) * dt;
-      f.y += (f.vy + f.ky) * dt;
+      const solid = f.kind !== 'boss' && f.kind !== 'crow' && f.kind !== 'wisp';
+      if (solid) {
+        const speed = Math.hypot(f.vx, f.vy), trap = this.trap(f), foot = f.y - f.r;
+        if (f.kind !== 'umbrella' && speed > 1) { const to = around(this.things, f.x, foot, f.r * 0.6, f.vx / speed, f.vy / speed, f.id, trap); f.vx = to.x * speed; f.vy = to.y * speed; }
+        const at = slide(this.things, f.x + (f.vx + f.kx) * dt, foot + (f.vy + f.ky) * dt, f.r * 0.6, speed > 1 ? f.vx / speed : 0, speed > 1 ? f.vy / speed : 0, speed * dt, true, trap);
+        f.x = at.x; f.y = at.y + f.r;
+        if (trap && Math.hypot(f.x - trap.x, at.y - trap.ground) < 34 + f.r * 0.4) { this.swallow(f, trap); continue; }
+      } else {
+        f.x += (f.vx + f.kx) * dt;
+        f.y += (f.vy + f.ky) * dt;
+        if (f.kind === 'wisp' && f.orb <= 0) { f.orb = 0.16; fire.burst(E.FLAME, f.x, f.y - 2); }
+      }
       f.slow = false;
       if (Math.abs(f.vx) > 4) f.flip = f.vx > 0 ? 1 : -1;
 
@@ -756,10 +997,17 @@ class Run {
     this.live = live.filter((f) => f.on);
   }
 
+  /** The well that this yokai would fall into, when it is open and the yokai small enough. */
+  private trap(f: Foe): Prop | undefined {
+    if (f.elite || (f.kind !== 'lantern' && f.kind !== 'umbrella')) return undefined;
+    for (const p of this.things) if (p.kind === 'well') return p.rest <= 0 ? p : undefined;
+    return undefined;
+  }
+
   /** The boss walks, then alternates three attacks. Each is announced before it can hurt. */
   private moveBoss(f: Foe, dt: number, ux: number, uy: number, dist: number): void {
     const angry = f.hp < f.full * 0.45;
-    // step: 0 walk, 1 wind up for a charge, 2 charge, 3 wind up for a burst
+    // step: 0 walk, 1 wind up for a charge, 2 charge, 3 wind up for a burst, 4 dazed after running into stone
     if (f.step === 0) {
       const v = KINDS.boss.speed * (angry ? 1.35 : 1) * (dist > 420 ? 2.2 : 1);
       f.vx = ux * v; f.vy = uy * v;
@@ -785,7 +1033,18 @@ class Run {
       if (f.act <= 0) { f.step = 2; f.act = 0.75; this.charge.visible = false; this.charge.x = HIDDEN; }
     } else if (f.step === 2) {
       f.vx = Math.cos(this.bossAim) * 760; f.vy = Math.sin(this.bossAim) * 760;
-      if (f.act <= 0) { f.step = 0; f.act = angry ? 1.6 : 2.4; }
+      const wall = this.things.find((p) => (p.kind === 'stoneLantern' || p.kind === 'mossrock') && Math.hypot(p.x - f.x, p.ground - f.y + 20) < 52);
+      if (wall) {
+        f.step = 4; f.act = 2.4; f.vx = f.vy = 0; f.punch = 1;
+        fire.burst(E.CRASH, wall.x, wall.y);
+        sfx(this.ctx, 'crash', 0.9);
+        this.strike(f, f.full * 0.03, 0);
+      } else if (f.act <= 0) { f.step = 0; f.act = angry ? 1.6 : 2.4; }
+    } else if (f.step === 4) {
+      f.vx = f.vy = 0;
+      // Small lights circle over his head as long as he is dazed.
+      if (f.orb <= 0) { f.orb = 0.12; fire.burst(E.DAZED, f.x + Math.cos(f.age * 4) * 70, f.y + 92 + Math.sin(f.age * 4) * 16, { layer: LAYER.hero - 1 }); }
+      if (f.act <= 0) { f.step = 0; f.act = 1; }
     } else {
       f.punch = 1 - Math.max(0, f.act) / 0.7;
       if (f.act <= 0) {
@@ -823,7 +1082,7 @@ class Run {
           const f = near[i % near.length];
           // Extra talismans on the same target fan out a little.
           const fan = near.length > i ? 0 : (i % 2 ? 1 : -1) * 0.16 * Math.ceil((i - near.length + 1) / 2);
-          this.addShot(Math.atan2(f.y - this.y, f.x - this.x) + fan);
+          this.addShot(f, fan, i === 0);
         }
         sfx(this.ctx, 'shot', 0.45, 0.09);
       } else this.shotTimer = 0.1;
@@ -840,6 +1099,7 @@ class Run {
         f.slow = true;
         if (tick) { burnt = true; this.strike(f, (4 + this.up.barrier * 3) * this.power, 0); }
       }
+      for (const f of this.live) if (tick && f.on && f.slow && f.kind !== 'boss' && Math.hypot(f.x - this.x, f.y - this.y) <= size + f.r) fire.burst(E.SCORCH, f.x, f.y - f.r * 0.4);
       if (burnt) fire.burst(E.rim(size), this.x, this.y, { layer: LAYER.aura + 0.1 });
     }
 
@@ -848,9 +1108,11 @@ class Run {
       while (this.shikis.length < n) this.shikis.push(new Figure(this.ctx, 'shiki', LAYER.shot + 2));
       for (let i = 0; i < n; i++) {
         const a = this.time * 2.7 + (i / n) * Math.PI * 2, x = this.x + Math.cos(a) * 104, y = this.y + Math.sin(a) * 104;
-        this.shikis[i].put(x, y, 1, 1, 1, Math.sin(this.time * 9 + i) * 14);
+        // The paper spirits lean into their circle and leave a thread of light.
+        this.shikis[i].put(x, y, Math.sin(a) > 0 ? -1 : 1, 1, 1 + Math.sin(this.time * 4 + i) * 0.06, Math.cos(a) * 16);
+        if (this.tailTimer <= 0) fire.burst(E.SHIKI_TAIL, x, y, { layer: LAYER.shot - 0.5 });
         for (const f of this.live) {
-          if (f.on && f.orb <= 0 && f.kind !== 'boss' && Math.hypot(f.x - x, f.y - y) < f.r + 17) { f.orb = 0.4; this.strike(f, (11 + n * 2) * this.power, 170); }
+          if (f.on && f.orb <= 0 && f.kind !== 'boss' && Math.hypot(f.x - x, f.y - y) < f.r + 17) { f.orb = 0.4; this.strike(f, (11 + n * 2) * this.power, 170); fire.burst(E.SLASH, f.x, f.y, { angle: (a * 180) / Math.PI }); }
           else if (f.on && f.kind === 'boss' && random.chance(dt * 2.2) && Math.hypot(f.x - x, f.y - y) < f.r + 17) this.strike(f, (11 + n * 2) * this.power, 0);
         }
       }
@@ -877,35 +1139,65 @@ class Run {
     return list.sort((a, b) => a.d - b.d).slice(0, n).map((q) => q.f);
   }
 
-  private addShot(angle: number): void {
+  /** Where the hand with the charm is. */
+  private hand(): { x: number; y: number } {
+    const a = (this.arm * Math.PI) / 180;
+    return { x: this.x + this.flip * (9 + Math.cos(a + 0.2) * 23) * TALL, y: this.y + Math.sin(a + 0.2) * 23 * TALL };
+  }
+
+  private addShot(f: Foe, fan: number, first: boolean): void {
     const s = this.shots.take();
     if (!s) return;
-    s.x = this.x + Math.cos(angle) * 18; s.y = this.y + Math.sin(angle) * 18;
+    if (first) {
+      // The throw itself: he turns to the nearest yokai, the arm follows through, light bursts from the hand.
+      this.aim = Math.atan2(f.y - this.y, f.x - this.x);
+      this.thrown = 0;
+      if (Math.abs(this.vx) < 60 && Math.abs(Math.cos(this.aim)) > 0.2) this.flip = Math.cos(this.aim) > 0 ? 1 : -1;
+      this.arm = this.reachTo(this.aim);
+      const h = this.hand();
+      fire.burst(E.muzzle(this.up.pierce > 0, this.up.power), h.x, h.y, { angle: (this.aim * 180) / Math.PI, layer: LAYER.shot + 0.2 });
+    }
+    const h = this.hand(), angle = Math.atan2(f.y - h.y, f.x - h.x) + fan;
+    s.x = h.x; s.y = h.y;
     s.vx = Math.cos(angle) * 540; s.vy = Math.sin(angle) * 540;
     s.angle = (angle * 180) / Math.PI;
-    s.life = 0.95; s.pierce = this.up.pierce; s.hit = [];
+    s.life = 0.95; s.age = 0; s.pierce = this.up.pierce; s.hit = [];
+  }
+  /** The angle of the arm, as seen in the figure, that points along `a` on the field. Behind the back is out of its reach. */
+  private reachTo(a: number): number {
+    const v = (Math.atan2(Math.sin(a), Math.cos(a) * this.flip) * 180) / Math.PI;
+    return clamp(v, -115, 125);
   }
 
   private moveShots(dt: number): void {
-    // A little light stays behind every flying charm.
+    // Light stays behind every flying charm; its colour tells which powers it carries.
     this.tailTimer -= dt;
-    const tail = this.tailTimer <= 0;
-    if (tail) this.tailTimer = 0.045;
+    const tail = this.tailTimer <= 0, { pierce, power, haste } = this.up;
+    if (tail) this.tailTimer = 0.032;
+    const look = E.tail(pierce, power, haste), size = 1.05 + power * 0.07, long = 1 + haste * 0.04 + pierce * 0.06;
     for (const s of this.shots.items) {
       if (!s.on) continue;
-      s.life -= dt; s.x += s.vx * dt; s.y += s.vy * dt;
+      s.life -= dt; s.age += dt; s.x += s.vx * dt; s.y += s.vy * dt;
       let gone = s.life <= 0;
+      if (gone) fire.burst(E.SPENT, s.x, s.y);
       for (const f of this.live) {
         if (gone) break;
         const r = f.r + 9;
         if (!f.on || Math.abs(f.x - s.x) > r || Math.abs(f.y - s.y) > r || s.hit.indexOf(f.id) >= 0) continue;
         s.hit.push(f.id);
         this.strike(f, 10 * this.power, 120, s.vx / 540, s.vy / 540);
-        fire.burst(E.HIT, s.x + s.vx * 0.012, s.y + s.vy * 0.012);
+        const hx = s.x + s.vx * 0.012, hy = s.y + s.vy * 0.012;
+        fire.burst(E.HIT, hx, hy, { angle: s.angle, scale: 1 + power * 0.09 });
+        if (power) fire.burst(E.INK_HIT, hx, hy, { scale: 0.8 + power * 0.12 });
         sfx(this.ctx, 'hit', 0.45, 0.06);
         if (s.pierce-- <= 0) gone = true;
+        else fire.burst(E.THROUGH, hx, hy, { angle: s.angle });
       }
-      if (gone) { s.on = false; s.fig.show(false); } else { s.fig.put(s.x, s.y, 1, 1, 1, s.angle); if (tail) fire.burst(E.TAIL, s.x - s.vx * 0.03, s.y - s.vy * 0.03, { layer: LAYER.shot - 0.5 }); }
+      if (gone) { s.on = false; s.fig.show(false); continue; }
+      // The slip turns over about its long side while it flies, and grows out of the hand.
+      const grow = Math.min(1, 0.45 + s.age * 7);
+      s.fig.put(s.x, s.y, 1, size * long * grow, size * grow * (0.68 + 0.32 * Math.cos(s.age * 15)), s.angle);
+      if (tail) fire.burst(look, s.x - s.vx * 0.02, s.y - s.vy * 0.02, { angle: s.angle, layer: LAYER.shot - 0.5 });
     }
   }
 
@@ -919,8 +1211,8 @@ class Run {
 
   private strike(f: Foe, damage: number, knock: number, ux?: number, uy?: number): void {
     if (!f.on) return;
-    f.hp -= damage;
-    f.punch = 1;
+    f.hp -= f.step === 4 ? damage * 1.5 : damage;
+    f.punch = Math.max(f.punch, knock ? 1 : 0.35);
     if (knock && f.kind !== 'boss') {
       const dx = ux ?? (f.x - this.x), dy = uy ?? (f.y - this.y), l = Math.hypot(dx, dy) || 1, k = knock / (f.elite ? 6 : f.kind === 'wall' ? 3 : 1);
       f.kx += (dx / l) * k; f.ky += (dy / l) * k;
@@ -931,7 +1223,8 @@ class Run {
     this.killText.setText(this.t.kills + ' ' + this.kills);
     fire.burst(f.kind === 'boss' ? E.BANISH : E.dissolve(KINDS[f.kind].color, f.r * 2), f.x, f.y);
     sfx(this.ctx, 'kill', 0.55, 0.07);
-    this.drop(f);
+    f.on = false; f.out = OUT;
+    this.fading.push(f);
     if (f.kind === 'boss') {
       this.bossDown = true;
       this.finish(true);
@@ -944,7 +1237,7 @@ class Run {
     }
   }
 
-  private drop(f: Foe): void { f.on = false; f.fig.show(false); }
+  private drop(f: Foe): void { f.on = false; f.out = 0; f.fig.show(false); f.shade.x = HIDDEN; }
 
   private addBullet(x: number, y: number, angle: number, speed: number): void {
     const b = this.bullets.take();
@@ -956,6 +1249,8 @@ class Run {
     for (const b of this.bullets.items) {
       if (!b.on) continue;
       b.life -= dt; b.x += b.vx * dt; b.y += b.vy * dt;
+      // Whatever stands in the yard gives cover.
+      if (this.things.some((p) => blocks(p, b.x, b.y, 7))) { fire.burst(E.FIZZLE, b.x, b.y); b.on = false; b.fig.show(false); continue; }
       const near = Math.hypot(b.x - this.x, b.y - this.y) < 19;
       if (near && this.safe <= 0) this.hurt(9, b.vx / 200, b.vy / 200);
       if (near || b.life <= 0) { b.on = false; b.fig.show(false); } else b.fig.put(b.x, b.y);
@@ -1024,9 +1319,8 @@ class Run {
     for (const h of this.hud) { h.a.x = cam.x + h.dx; h.a.y = cam.y + h.dy; }
     placeDecor(this.decor, cam.x, cam.y);
 
-    const moving = Math.min(1, Math.hypot(this.vx, this.vy) / 120), hop = Math.sin(this.walk) ** 2; // one soft low wave a step, no kink
-    if (this.mode === 'play') this.hero.put(this.x, this.y + hop * 2.5 * moving, this.flip, 1, 1 + Math.sin(this.time * 2.6) * 0.01 * (1 - moving), -this.vx * 0.02);
-    this.hero.alpha(this.safe > 0 ? 0.75 + 0.2 * Math.sin(this.time * 12) : 1);
+    this.drawYard(dt);
+    this.drawHero(dt);
     const v = clamp(this.hp / this.maxHp, 0, 1);
     this.hpBar.actor.x = this.x; this.hpBar.actor.y = this.y - 50;
     this.hpBar.value = v;
@@ -1039,19 +1333,18 @@ class Run {
       this.aura.alpha = 0.5;
     }
 
-    for (const f of this.live) {
-      if (!f.on) continue;
-      const bob = f.kind === 'umbrella' ? (f.step ? 0.14 : -0.1) : Math.sin(f.age * (f.kind === 'boss' ? 2 : 4)) * 0.03;
-      const p = 1 + f.punch * (f.kind === 'boss' ? 0.04 : 0.2);
-      const lift = f.kind === 'umbrella' && f.step ? Math.sin((1 - f.act / 0.42) * Math.PI) * 20 : 0;
-      const turn = f.kind === 'crow' ? (Math.atan2(f.vy, f.vx) * 180) / Math.PI - (f.flip < 0 ? 180 : 0) : 0;
-      f.fig.put(f.x, f.y + lift, f.flip, f.size * p * (1 - bob), f.size * p * (1 + bob), turn);
-    }
+    for (const f of this.live) if (f.on) this.drawFoe(f, 0);
+    for (const f of this.fading) if (!f.on && f.out > 0) { f.out -= dt; if (f.out <= 0) { f.fig.show(false); f.shade.x = HIDDEN; } else this.drawFoe(f, 1 - f.out / OUT); }
+    if (this.fading.length) this.fading = this.fading.filter((f) => !f.on && f.out > 0);
 
     if (this.gloom) {
       const boss = this.live.find((f) => f.kind === 'boss');
       if (boss) { this.gloom.x = boss.x; this.gloom.y = boss.y - 30; }
-      if ((this.gloomLeft -= dt) <= 0 || !boss) { this.gloom.stop(); this.gloom = null; }
+      if ((this.gloomLeft -= dt) <= 0 || !boss) {
+        this.gloom.stop(); this.gloom = null;
+        // Afterwards a thin smoke stays with him.
+        if (boss) { this.gloom = fire.emitter(E.SMOULDER, { x: boss.x, y: boss.y, rate: 5, layer: LAYER.foe - 1 }); this.gloomLeft = 999; }
+      }
     }
 
     const showPad = !!this.pad;
@@ -1067,6 +1360,67 @@ class Run {
 
     const left = Math.ceil(RUN_SECONDS - this.time);
     if (left !== this.shownSecond) { this.shownSecond = left; this.timeText.setText(clock(left)); }
+  }
+
+  private drawHero(dt: number): void {
+    const v = Math.hypot(this.vx, this.vy), moving = Math.min(1, v / 110), side = v > 1 ? Math.abs(this.vx) / v : 1;
+    const s = Math.sin(this.walk), c = Math.cos(this.walk), idle = Math.sin(this.time * 2.2) * (1 - moving);
+    // The legs swing when he walks to the side and lift when he walks up or down the picture.
+    const swing = 36 * moving * (0.25 + 0.75 * side), lift = 6 * moving;
+    this.hero.pose(1, s * swing, 0, Math.max(0, c) * lift);
+    this.hero.pose(2, -s * swing, 0, Math.max(0, -c) * lift);
+    const step = s * s * 2.5 * moving, rise = step + idle * 0.8;
+    // Seen from behind while he walks up the picture. The limits differ, so that he does not turn to and fro.
+    this.away = this.away ? this.vy > 40 && this.vy > Math.abs(this.vx) : this.vy > 80 && this.vy > Math.abs(this.vx) * 1.5;
+    this.hero.pose(3, -s * 1.6 * moving, 0, rise, 1 - idle * 0.008, 1 + idle * 0.014);
+    this.hero.pose(4, -s * 1.6 * moving, 0, rise, 1 - idle * 0.008, 1 + idle * 0.014);
+
+    // The arm: hangs and swings, is drawn back shortly before a throw, follows through after it.
+    this.thrown += dt;
+    const beat = 0.62 * Math.pow(0.87, this.up.haste), calm = Math.min(1, beat / 0.5), near = this.shotTimer < 0.2 && this.thrown > 0.12 ? this.nearest(1, 430)[0] : undefined;
+    let want = -48 + s * 16 * moving + idle * 4, quick = 7;
+    if (this.thrown < 0.16) { want = this.reachTo(this.aim) - 16 * calm; quick = 20; }
+    else if (near) { want = clamp(this.reachTo(Math.atan2(near.y - this.y, near.x - this.x)) + 48 * calm, -60, 140); quick = 13; }
+    this.arm += (want - this.arm) * (1 - Math.exp(-dt * quick));
+    this.hero.pose(0, this.arm, 0, rise); this.hero.pose(5, this.arm, 0, rise);
+
+    const lean = -this.vx * 0.022 - this.flip * (this.thrown < 0.2 ? Math.sin((this.thrown / 0.2) * Math.PI) * 5 * calm : 0);
+    this.hero.order(this.hidden(this.x, this.y - FEET, 14) ? LAYER.prop - 0.5 : LAYER.hero);
+    this.hero.put(this.x, this.y, this.flip, TALL, TALL, lean);
+    const throwing = this.thrown < 0.3;
+    this.hero.only(0, this.away && throwing); this.hero.only(3, !this.away); this.hero.only(4, this.away); this.hero.only(5, !this.away);
+    // While nothing can hurt him a calm light lies around him; the figure itself neither blinks nor fades.
+    this.guard.x = this.x; this.guard.y = this.y; this.guard.alpha += (clamp(this.safe * 2.5, 0, 0.75) - this.guard.alpha) * (1 - Math.exp(-dt * 14));
+    this.heroShade.x = this.x; this.heroShade.y = this.y - FEET - 3; this.heroShade.scaleX = 1 - step * 0.03;
+
+    // Light gathers in the hand and is brightest when the charm leaves it.
+    const h = this.hand(), load = clamp(1 - this.shotTimer / beat, 0, 1), flash = Math.max(0, 1 - this.thrown / 0.2);
+    this.glow.x = h.x; this.glow.y = h.y + step;
+    this.glow.scaleX = this.glow.scaleY = 0.13 + 0.09 * load + 0.16 * flash;
+    this.glow.alpha = this.away && !throwing ? 0 : 0.35 + 0.45 * load + 0.2 * flash;
+
+    // Dust at every step; light feet after a gate.
+    this.stepTimer -= dt * (v > 60 ? 1 : 0);
+    if (this.stepTimer <= 0) { this.stepTimer = this.boost > 0 ? 0.07 : 0.29; fire.burst(this.boost > 0 ? E.FLEET : E.DUST, this.x - this.flip * 6, this.y - FEET, { layer: LAYER.shadow + 0.5 }); }
+  }
+
+  /** `gone` runs from 0 to 1 while a banished yokai fades. */
+  private drawFoe(f: Foe, gone: number): void {
+    const hop = f.kind === 'umbrella' && f.step ? Math.sin(clamp(1 - f.act / HOP, 0, 1) * Math.PI) : 0;
+    const duck = f.kind === 'umbrella' && !f.step ? clamp(1 - f.act / 0.22, 0, 1) + clamp((f.act - 0.42) / 0.18, 0, 1) * 0.8
+      : f.kind === 'ink' ? clamp(1 - f.act / 0.55, 0, 1) : f.kind === 'boss' ? (f.step === 1 || f.step === 3 ? clamp(1 - f.act / 0.7, 0, 1) : f.step === 4 ? 0.8 : 0) : 0;
+    const turn = f.kind === 'crow' ? (Math.atan2(f.vy, f.vx) * 180) / Math.PI - (f.flip < 0 ? 180 : 0)
+      : f.kind === 'boss' ? clamp(-f.vx * 0.02, -9, 9) + (f.step === 4 ? Math.sin(f.age * 3) * 5 : 0) : 0;
+    const half = f.r * (f.kind === 'boss' || f.kind === 'wall' ? 1.2 : 1.32), air = f.kind === 'crow' ? 1.5 : hop, size = f.size * (1 - gone * (f.well ? 0.75 : 0.3));
+    if (gone) {
+      f.fig.alpha((1 - gone) * (1 - gone * 0.4));
+      // Down the well, or up and away.
+      if (f.well) { f.x += (f.well.x - f.x) * 0.2; f.y += (f.well.y + 6 - f.y) * 0.2; } else f.y += 0.5;
+    }
+    if (f.kind !== 'boss') f.fig.order((this.hidden(f.x, f.y - f.r, f.r * 0.6) && f.kind !== 'crow' ? LAYER.foe : LAYER.prop + 1) + KIND_ORDER[f.kind] * 0.5);
+    animate(f.fig, f.kind, { x: f.x, y: f.y, flip: f.flip, size, age: f.age, punch: gone ? 1 - gone : f.punch, air: hop, duck, turn, lean: hop });
+    const s = f.shade;
+    s.x = f.x; s.y = f.y - half; s.scaleX = s.scaleY = (f.r / 27) * (1 - air * 0.25); s.alpha = (1 - gone) * (1 - air * 0.3);
   }
   private lastPointer = { x: 0, y: 0 };
   /** Pointer in screen coordinates. Must be read before the camera moves in this frame. */
@@ -1162,6 +1516,7 @@ class Run {
   private fall(): void {
     this.mode = 'dying';
     this.hero.show(false);
+    this.heroShade.x = this.glow.x = this.guard.x = HIDDEN;
     this.hpBar.actor.visible = false;
     this.freeze = 0.12;
     fire.burst(E.FALL, this.x, this.y);
@@ -1253,8 +1608,8 @@ class Backdrop {
     this.walkers.forEach((w, i) => {
       w.x += dt * 32;
       if (w.x > 370) w.x -= 750;
-      const hop = Math.sin(this.time * 2.4 + i) ** 2;
-      w.fig.put(w.x, w.y + hop * 7, 1, w.s, w.s);
+      const t = this.time + i * 0.7, hop = w.kind === 'umbrella' ? Math.max(0, Math.sin(t * 4)) : 0;
+      animate(w.fig, w.kind, { x: w.x, y: w.y, flip: 1, size: w.s, age: t, punch: 0, air: hop * 0.6, duck: w.kind === 'umbrella' ? Math.max(0, -Math.sin(t * 4)) * 0.6 : 0, turn: 0, lean: hop });
     });
   }
 }
@@ -1272,7 +1627,7 @@ export default defineGame({
     fonts: FONTS,
     sounds: Object.fromEntries([
       ...['shot', 'hit', 'kill', 'soul1', 'soul2', 'soul3', 'tap', 'pick', 'hurt'].map((n) => [n, `sfx/${n}.wav`]),
-      ...['level', 'heal', 'thunder', 'boss', 'charge', 'swell', 'dawn', 'over'].map((n) => [n, `sfx/${n}.mp3`]),
+      ...['level', 'heal', 'thunder', 'boss', 'charge', 'swell', 'dawn', 'over', 'kindle', 'gate', 'splash', 'crash'].map((n) => [n, `sfx/${n}.mp3`]),
     ]),
     music: Object.fromEntries(['title', 'night1', 'night2', 'night3', 'night4', 'battle'].map((n) => [n, `sfx/${n}.mp3`])),
   },

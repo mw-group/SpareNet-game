@@ -17,6 +17,10 @@ function paint(name, w, h, rgb, alpha) {
 }
 const ease = (v) => { const t = Math.max(0, Math.min(1, v)); return t * t * (3 - 2 * t); };
 paint('light', 192, 192, [255, 186, 96], (x, y) => 0.62 * ease(1 - Math.hypot(x, y)) ** 1.5);
+// Warm and jade light for the things in the yard and for the hand, and the shade under every figure.
+paint('fire', 128, 128, [255, 178, 84], (x, y) => 0.9 * ease(1 - Math.hypot(x, y)) ** 1.4);
+paint('jade', 128, 128, [150, 250, 222], (x, y) => 0.7 * ease(1 - Math.hypot(x, y)) ** 1.4);
+paint('shadow', 96, 40, [6, 9, 22], (x, y) => 0.55 * ease((1 - Math.hypot(x, y)) * 1.7));
 paint('dark', 192, 320, [6, 9, 24], (x, y) => 0.8 * ease((Math.hypot(x * 0.92, y) - 0.42) / 0.85));
 paint('red', 192, 320, [214, 40, 30], (x, y) => 0.75 * ease((Math.hypot(x, y) - 0.62) / 0.7));
 
@@ -32,5 +36,6 @@ function tint(from, name, rgb, strength = 1) {
   writeFileSync(new URL(name + '.png', out), writePng(img));
 }
 tint('w-sigil', 'sigil', [140, 245, 220]);
+tint('w-sigil', 'sigil-fire', [255, 176, 84]);
 tint('w-stroke', 'stroke-ink', [13, 16, 32]);
 tint('w-stroke', 'stroke-red', [226, 60, 70]);

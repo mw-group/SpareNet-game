@@ -156,6 +156,11 @@ studio.effect('dawn', { seconds: 6.5, loudness: -15, room: 0.4, size: 0.8, small
   [[5, 0.7], [0, 1.9], [5, 3.0]].forEach(([s, at]) => put(piano, s, at, { octave: -1, long: 1.8, loud: 0.6, gain: 0.35 }));
   put(odaiko, null, 0.7, { loud: 0.7, gain: 0.5 }); put(odaiko, null, 3.0, { loud: 0.9, gain: 0.6 }); put(bowl, 17, 3.0, { loud: 0.6, gain: 0.25 }); put(glass, 24, 3.05, { octave: 1, loud: 0.6, gain: 0.08 });
 } });
+// The things in the yard: a flame takes, the gate rings, the well swallows, he runs into stone.
+studio.effect('kindle', { seconds: 1.1, loudness: -18, room: 0.2, size: 0.6, small: true, play: (put) => { put(swish(300, 1500, 0.32, 0.9), null, 0, { gain: 0.8 }); put(swish(700, 260, 0.6, 0.8), null, 0.16, { gain: 0.45 }); [0, 7, 12].forEach((s, i) => put(koto, s, 0.08 + i * 0.05, { loud: 0.5, long: 0.7, gain: 0.26 })); } });
+studio.effect('gate', { seconds: 1.9, loudness: -17, room: 0.32, size: 0.7, small: true, play: (put) => { put(clappers, 12, 0, { loud: 0.7, gain: 0.3 }); put(bowl, 12, 0.02, { loud: 0.7, gain: 0.4 }); [5, 12, 17].forEach((s, i) => put(koto, s, 0.03 + i * 0.045, { loud: 0.6, long: 1, gain: 0.3 })); put(glass, 24, 0.14, { loud: 0.5, gain: 0.12 }); put(swish(500, 2200, 0.4, 1), null, 0, { gain: 0.5 }); } });
+studio.effect('splash', { seconds: 0.8, loudness: -19, room: 0.25, size: 0.5, small: true, play: (put) => { put(swish(1500, 280, 0.26, 1), null, 0, { gain: 0.7 }); put(kalimba, 12, 0.05, { loud: 0.5, gain: 0.3 }); put(kalimba, 0, 0.14, { loud: 0.6, gain: 0.35 }); } });
+studio.effect('crash', { seconds: 1.4, loudness: -15.5, room: 0.22, size: 0.7, small: true, play: (put) => { put(odaiko, null, 0, { loud: 1, gain: 0.8 }); put(clappers, 0, 0, { loud: 0.9, gain: 0.35 }); put(swish(1300, 180, 0.5, 0.7), null, 0, { gain: 0.9 }); put(nagado, null, 0.13, { loud: 0.5, gain: 0.3 }); } });
 // The lantern goes out.
 studio.effect('over', { seconds: 4.6, loudness: -16, room: 0.4, size: 0.8, small: true, play: (put) => {
   [[12, 0], [8, 0.3], [7, 0.62], [5, 0.98], [1, 1.4], [0, 1.95]].forEach(([s, at], i) => put(shamisen, s, at, { loud: 0.7 - i * 0.05, long: 0.9, gain: 0.45, slide: i === 5 ? 1 : 0 }));

@@ -101,15 +101,6 @@
       "prompt": "A plump pink charm peach with one green leaf, soft glow. A plain pick-up item: a single fruit without face, arms, legs or clothes. One single isolated thing only: no people, no animals, no scenery, no other objects."
     },
     {
-      "name": "paving",
-      "file": "assets/img/paving.png",
-      "size": [
-        128,
-        64
-      ],
-      "prompt": "Two old flat paving stones, dark blue-grey, low contrast, seen from above, no outline. This one is scenery: it does not face any direction. One single isolated thing only: no people, no animals, no scenery, no other objects."
-    },
-    {
       "name": "grass",
       "file": "assets/img/grass.png",
       "size": [
@@ -551,6 +542,98 @@
       "ref": "hero",
       "refUse": "cast",
       "prompt": "Original 2D game key art, flat vector-like shapes with soft cel shading, thick dark navy outlines, Japanese summer-night festival mood. No text, no letters, no logo, no watermark, no border. Key art: the small talisman apprentice (loose cream robe, red trousers, tall black court cap) in the centre foreground seen from behind, throwing glowing paper slips, surrounded by a crowd of lantern, umbrella, wall and ink pot spirits, the huge one-eyed Lord of the Night looming in front of a golden moon. No text."
+    },
+    {
+      "name": "heroBody",
+      "file": "assets/img/heroBody.png",
+      "size": [
+        64,
+        66
+      ],
+      "plain": true,
+      "ref": "hero",
+      "refUse": "part",
+      "prompt": "The apprentice of the reference without legs and without the raised arm: tall black court cap, hair with the red ribbon, face looking right, cream robe down to its lower hem which ends in a clean closed edge, the left arm with its wide sleeve hanging down at the side. Where the raised arm was, the robe simply closes at the shoulder. No trousers, no legs, no feet, no paper slip. It will be one part of a jointed paper puppet: only this part, nothing else. Original 2D mobile game sprite, soft cel shading, thick dark navy outline (#141a33), light from the upper left, readable at small size. Original design. No text, no letters, no logo."
+    },
+    {
+      "name": "heroBack",
+      "file": "assets/img/heroBack.png",
+      "size": [
+        64,
+        66
+      ],
+      "plain": true,
+      "ref": "hero",
+      "refUse": "part",
+      "prompt": "The apprentice of the reference seen from behind, without legs: tall black court cap, dark hair tied with the red ribbon, no face visible, the back of the cream robe down to its lower hem which ends in a clean closed edge, both arms with wide sleeves hanging down at the sides. No trousers, no legs, no feet, no paper slip. It will be one part of a jointed paper puppet: only this part, nothing else. Original 2D mobile game sprite, soft cel shading, thick dark navy outline (#141a33), light from the upper left, readable at small size. Original design. No text, no letters, no logo."
+    },
+    {
+      "name": "heroArm",
+      "file": "assets/img/heroArm.png",
+      "size": [
+        42,
+        28
+      ],
+      "plain": true,
+      "ref": "hero",
+      "refUse": "part",
+      "prompt": "Only the arm of the apprentice of the reference, stretched out exactly horizontally to the right: the shoulder end on the left, the wide cream sleeve with its red stitching hanging a little below, a small hand on the right holding an upright blank paper slip. No body, no head. It will be one part of a jointed paper puppet: only this part, nothing else. Original 2D mobile game sprite, soft cel shading, thick dark navy outline (#141a33), light from the upper left, readable at small size. Original design. No text, no letters, no logo."
+    },
+    {
+      "name": "heroLeg",
+      "file": "assets/img/heroLeg.png",
+      "size": [
+        26,
+        34
+      ],
+      "plain": true,
+      "ref": "hero",
+      "refUse": "part",
+      "prompt": "Only one leg of the apprentice of the reference, hanging straight down, seen from the side, toes to the right: puffy red trouser leg gathered below the knee, white sock, black sandal with a red strap. The upper end is a clean rounded edge. Exactly one leg and one foot, no body. It will be one part of a jointed paper puppet: only this part, nothing else. Original 2D mobile game sprite, soft cel shading, thick dark navy outline (#141a33), light from the upper left, readable at small size. Original design. No text, no letters, no logo."
+    },
+    {
+      "name": "crowBody",
+      "file": "assets/img/crowBody.png",
+      "size": [
+        60,
+        34
+      ],
+      "plain": true,
+      "ref": "crow",
+      "refUse": "part",
+      "prompt": "The night crow of the reference without its wings: the slim blue-violet body lying horizontally with head and golden beak to the right, tail feathers to the left, the red cord round its neck. The place of the wing is smooth plain feathers. No wings. It will be one part of a jointed paper puppet: only this part, nothing else. Original 2D mobile game sprite, soft cel shading, thick dark navy outline (#141a33), light from the upper left, readable at small size. Original design. No text, no letters, no logo."
+    },
+    {
+      "name": "crowWing",
+      "file": "assets/img/crowWing.png",
+      "size": [
+        34,
+        48
+      ],
+      "plain": true,
+      "ref": "crow",
+      "refUse": "part",
+      "prompt": "Only one spread wing of the night crow of the reference, pointing straight up, the shoulder joint at the lower end, long feathers fanned upward and slightly to the left. Exactly one wing, no body, no head. It will be one part of a jointed paper puppet: only this part, nothing else. Original 2D mobile game sprite, soft cel shading, thick dark navy outline (#141a33), light from the upper left, readable at small size. Original design. No text, no letters, no logo."
+    },
+    {
+      "name": "torii",
+      "file": "assets/img/torii.png",
+      "size": [
+        156,
+        146
+      ],
+      "plain": true,
+      "prompt": "A small old wooden shrine gate painted vermilion with dark feet, seen from the front and slightly from above, two round posts, a gently curved double top beam with a dark roof edge, a straw rope with white zigzag paper strips hanging under it, moss at the feet of the posts. The space between the posts is empty and transparent. Original 2D mobile game sprite, soft cel shading, thick dark navy outline (#141a33), light from the upper left, readable at small size. Original design. No text, no letters, no logo."
+    },
+    {
+      "name": "well",
+      "file": "assets/img/well.png",
+      "size": [
+        88,
+        84
+      ],
+      "plain": true,
+      "prompt": "A round old stone well seen from the front and clearly from above, so that the dark opening is visible as a wide ellipse with a faint blue-green shimmer deep inside, mossy stones, a wooden rim, no roof, no bucket. Original 2D mobile game sprite, soft cel shading, thick dark navy outline (#141a33), light from the upper left, readable at small size. Original design. No text, no letters, no logo."
     }
   ]
 }
