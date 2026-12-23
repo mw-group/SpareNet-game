@@ -44,7 +44,7 @@ export const TEXT = {
   choosing: { en: 'is choosing a word', ja: 'がことばを選んでいます', zh: '正在选词' },
   hand: { en: 'Hand the device to', ja: 'つぎにわたす人', zh: '把设备交给' },
   alone: { en: 'Nobody else may look!', ja: 'ほかの人は見ないでね！', zh: '其他人别偷看！' },
-  mine: { en: 'I have it', ja: 'もったよ', zh: '我拿到了' },
+  mine: { en: 'I have it', ja: '受けとった', zh: '我拿到了' },
   peek: { en: 'Hold the eye to see your word', ja: '目をおしている間、ことばが見えます', zh: '按住眼睛看你的词' },
   who: { en: 'Call out loud! Tap who got it first:', ja: '声に出して！最初に当てた人をタップ：', zh: '大声说出来！点最先猜对的人：' },
   guess: { en: 'What is it?', ja: 'これは何？', zh: '猜猜是什么？' },
@@ -55,7 +55,7 @@ export const TEXT = {
   right: { en: 'You got it!', ja: '当たり！', zh: '你猜对了！' },
   watch: { en: 'Draw, but no letters!', ja: '文字はかかないでね！', zh: '只能画，不能写字！' },
   often: { en: 'Guess as often as you like!', ja: '何度でも答えてOK！', zh: '猜多少次都可以！' },
-  drawnBy: { en: 'drawn by', ja: 'え：', zh: '作者：' },
+  drawnBy: { en: 'drawn by', ja: '絵：', zh: '作者：' },
   nobody: { en: 'Nobody got it this time.', ja: '今回はだれも当たらず。', zh: '这次没人猜到。' },
   everybody: { en: 'Everybody got it!', ja: '全員が当てた！', zh: '全都猜对了！' },
   next: { en: 'Next', ja: 'つぎへ', zh: '下一个' },
@@ -77,7 +77,7 @@ export const lapOf = (n: number, of: number, l: Tongue): string => (l === 'en' ?
 
 export const HOW: { head: Words; text: Words }[] = [
   { head: { en: 'Draw', ja: 'かく', zh: '画' }, text: { en: 'Choose one of three words and draw it. No letters, no numbers. The better the others guess, the more points you get.', ja: '3つのことばから1つ選んで絵にします。文字や数字はなし。みんなが早く当てるほど、かいた人も得点できます。', zh: '从三个词里选一个画出来，不能写字和数字。大家猜得越快，画的人得分也越多。' } },
-  { head: { en: 'Guess', ja: 'あてる', zh: '猜' }, text: { en: 'Type what you see, as often as you like. A quick answer brings up to 120 points. If you are nearly right, you are told so. Later some letters appear.', ja: '見えたものを何度でも入力。早いほど高得点で、最大120点。おしい答えは教えてくれます。時間がたつと文字のヒントも。', zh: '看到什么就打什么，猜多少次都行。越快分越高，最多 120 分。很接近时会提示你，过一会儿还会露出几个字。' } },
+  { head: { en: 'Guess', ja: '当てる', zh: '猜' }, text: { en: 'Type what you see, as often as you like. A quick answer brings up to 120 points. If you are nearly right, you are told so. Later some letters appear.', ja: '見えたものを何度でも入力。早いほど高得点で、最大120点。おしい答えは教えてくれます。時間がたつと文字のヒントも。', zh: '看到什么就打什么，猜多少次都行。越快分越高，最多 120 分。很接近时会提示你，过一会儿还会露出几个字。' } },
   { head: { en: 'One device', ja: '1台で遊ぶ', zh: '一台设备' }, text: { en: 'The device goes round. Only the one who draws sees the word. The others call out, and you tap the cat of whoever was first.', ja: '1台を順番にまわします。ことばを見るのはかく人だけ。ほかの人は声で答え、最初に当てた人のネコをタップ。', zh: '设备轮流传。只有画的人能看词，其他人大声猜，谁先猜对就点谁的猫。' } },
   { head: { en: 'On the fridge', ja: '冷蔵庫ギャラリー', zh: '冰箱画展' }, text: { en: 'At the end all drawings hang on the fridge. Online everybody has two hearts to give. When you leave, the drawings are gone.', ja: '最後に全部の絵が冷蔵庫にならびます。オンラインでは1人2つのハートを送れます。終わると絵は消えます。', zh: '最后所有的画都贴在冰箱上。联网时每人可以送两颗心。离开以后画就没有了。' } },
 ];
