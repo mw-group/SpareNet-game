@@ -163,11 +163,17 @@ export class Solver {
 const FREE: What = { kind: 'floor' };
 export const way = (n: Node | null): string[] => { const l: string[] = []; for (; n?.last; n = n.last) l.unshift(n.act); return l; };
 
-/** The climb as it stands after a way was gone: the hero waits beside the next stairs. */
-export function toState(n: Node, from: State, zone: number): State {
-  const gone = new Set(from.gone), rest = new Set(n.edge);
+/** A position of the search as a climb, with the hero on the floor where the zone begins. */
+export function asState(n: Node, from: State, zone: number): State {
+  const gone = new Set(from.gone), rest = new Set(n.edge), first = TOWER.findIndex((p) => p.zone === zone);
   n.seen.forEach((v, id) => { if (!v || rest.has(id)) return; const w = TOWER[(id / CELLS) | 0].plan[id % CELLS]; if (takes(w) || /^(beast|door|gate|crack)$/.test(w.kind)) gone.add(id); });
-  const last = TOWER.reduce((m, p, f) => (p.zone === zone ? f : m), 0), floor = TOWER[last + 1] ? last + 1 : last, told: Record<string, number> = { ...from.told, king: 1 };
-  for (const p of TOWER) for (const w of p.plan) if (w.kind === 'beast' && w.beast.lord && p.zone <= zone) told[w.beast.id] = 1;
-  return { ...from, hp: n.hp, atk: n.atk, def: n.def, gold: n.gold, light: n.light, keys: [...n.keys], bought: n.bought, lit: n.lit, gone: [...gone], floor: floor, top: floor, cell: TOWER[floor].plan.findIndex((w) => w.kind === 'down'), told: told };
+  const met = from.told.king || n.seen.some((v, id) => !!v && id < CELLS && TOWER[0].plan[id].kind === 'folk') ? 1 : 0;
+  return { ...from, hp: n.hp, atk: n.atk, def: n.def, gold: n.gold, light: n.light, keys: [...n.keys], bought: n.bought, lit: n.lit, gone: [...gone], floor: first, top: first, cell: zone ? TOWER[first].plan.findIndex((w) => w.kind === 'down') : from.cell, told: { ...from.told, king: met } };
+}
+
+/** The climb after a zone: its lord is beaten and the hero waits beside the next stairs. */
+export function toState(n: Node, from: State, zone: number): State {
+  const s = asState(n, from, zone), last = TOWER.reduce((m, p, f) => (p.zone === zone ? f : m), 0), floor = TOWER[last + 1] ? last + 1 : last;
+  for (const p of TOWER) for (const w of p.plan) if (w.kind === 'beast' && w.beast.lord && p.zone <= zone) s.told[w.beast.id] = 1;
+  return { ...s, floor: floor, top: floor, cell: TOWER[floor].plan.findIndex((w) => w.kind === 'down') };
 }
