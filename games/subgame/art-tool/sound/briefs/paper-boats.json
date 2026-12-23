@@ -1,0 +1,116 @@
+{
+ "title": "Paper Boats",
+ "game": "A 3D race on a garden stream. Four folded paper boats with insects as their crews: a ladybird (you), a snail, a bee and a caterpillar row with leaves. You steer between stones, ducks and lily pads, use the fast water and shoot down little falls. A wet boat becomes slow, the sun dries it. A race takes a minute.",
+ "player": "Children and grown-ups who want a quick race. He should feel the pull of the water, laugh about the others and be thrilled at the finish.",
+ "mood": "A summer afternoon close to the ground, where a stream is a wild river. Fair, cheeky rivalry; adventure in small.",
+ "music": [
+  {
+   "name": "garden",
+   "seconds": 45,
+   "what": "Title and map. Lying in the grass beside the stream."
+  },
+  {
+   "name": "stream",
+   "seconds": 70,
+   "what": "The race. Quick, cheerful and driving, it makes you lean forward; it has a stretch with more air and comes back stronger."
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "often": "on every button",
+   "what": "You touch a button."
+  },
+  {
+   "name": "ready",
+   "seconds": 0.35,
+   "often": "3 times before the start",
+   "what": "Three, two, one. Suspense."
+  },
+  {
+   "name": "go",
+   "seconds": 0.9,
+   "often": "once",
+   "what": "Go! Everyone paddles off."
+  },
+  {
+   "name": "row",
+   "seconds": 0.3,
+   "often": "2 times a second",
+   "what": "Your leaf dips into the water. Hardly noticed.",
+   "count": 4
+  },
+  {
+   "name": "bump",
+   "seconds": 0.55,
+   "often": "now and then",
+   "what": "Your boat hits a stone, stops and gets wet. A mistake that costs time.",
+   "count": 3
+  },
+  {
+   "name": "splash",
+   "seconds": 1.0,
+   "often": "now and then",
+   "what": "You drop down a little fall and land in the water. Whee!",
+   "count": 2
+  },
+  {
+   "name": "glide",
+   "seconds": 1.0,
+   "often": "now and then",
+   "what": "You caught the smooth tongue of water in the fall and shoot ahead. Well steered!"
+  },
+  {
+   "name": "pad",
+   "seconds": 0.4,
+   "often": "now and then",
+   "what": "You brush over a lily pad and are slowed a little.",
+   "count": 2
+  },
+  {
+   "name": "knock",
+   "seconds": 0.25,
+   "often": "up to once a second",
+   "what": "Two paper boats touch. Light, only paper.",
+   "count": 4
+  },
+  {
+   "name": "dry",
+   "seconds": 0.9,
+   "often": "now and then",
+   "what": "The sun has dried your boat, you are fast again. It feels good."
+  },
+  {
+   "name": "quack",
+   "seconds": 0.4,
+   "often": "now and then",
+   "what": "You startle a duck. Indignant and funny.",
+   "count": 3
+  },
+  {
+   "name": "up",
+   "seconds": 0.45,
+   "often": "now and then",
+   "what": "You passed someone."
+  },
+  {
+   "name": "down",
+   "seconds": 0.45,
+   "often": "now and then",
+   "what": "Someone passed you."
+  },
+  {
+   "name": "win",
+   "seconds": 3.0,
+   "often": "once",
+   "what": "First at the finish! Cheering, everyone in the garden is glad."
+  },
+  {
+   "name": "end",
+   "seconds": 2.2,
+   "often": "once",
+   "what": "In the finish, but not first. Well rowed; once more?"
+  }
+ ]
+}

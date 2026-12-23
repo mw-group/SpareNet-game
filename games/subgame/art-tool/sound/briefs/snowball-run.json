@@ -1,0 +1,102 @@
+{
+ "title": "Snowball Run",
+ "game": "A 3D game: a snowball rolls down a mountain and you steer it. In fresh snow it grows, on rocks and bare ground it loses snow. A big ball breaks through crates, fences and blocks of ice, a small one has to go around. Bells hang on the way. Behind you, the snowman's head rides along on a sledge and watches. At the bottom the ball becomes the snowman's body, and it should be just the right size.",
+ "player": "Children and grown-ups, one slope takes a minute. He should enjoy the speed and the growing weight, and laugh at the end.",
+ "mood": "A clear blue winter evening, fir trees, cold air, warm windows far below. High spirits, a bit of slapstick.",
+ "music": [
+  {
+   "name": "hut",
+   "seconds": 45,
+   "what": "Title and map of the slopes. Warm in the hut, looking out at the mountain."
+  },
+  {
+   "name": "slope",
+   "seconds": 65,
+   "what": "The ride down. It rolls and gathers speed like the ball itself, cheerful and bouncing, with a stretch where the valley opens, then on with even more momentum."
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "often": "on every button",
+   "what": "You touch a button."
+  },
+  {
+   "name": "bell",
+   "seconds": 0.6,
+   "often": "up to 2 times a second",
+   "what": "The ball rolls through a bell. A little reward for good steering; six files that climb step by step.",
+   "count": 6
+  },
+  {
+   "name": "gold",
+   "seconds": 1.2,
+   "often": "now and then",
+   "what": "The golden bell, hidden or hard to reach. \"I got it!\""
+  },
+  {
+   "name": "wood",
+   "seconds": 0.5,
+   "often": "now and then",
+   "what": "The ball smashes a crate or fence. You are big and strong, this must be fun.",
+   "count": 3
+  },
+  {
+   "name": "ice",
+   "seconds": 0.8,
+   "often": "now and then",
+   "what": "The ball smashes a block of ice. Even stronger.",
+   "count": 2
+  },
+  {
+   "name": "dent",
+   "seconds": 0.4,
+   "often": "now and then",
+   "what": "You hit a rock and lose snow. Ouch, smaller again.",
+   "count": 2
+  },
+  {
+   "name": "burst",
+   "seconds": 1.3,
+   "often": "once",
+   "what": "The ball was too small or hit too hard and falls apart. The ride ends in a heap of snow: funny rather than sad."
+  },
+  {
+   "name": "grow",
+   "seconds": 0.7,
+   "often": "now and then",
+   "what": "The ball has grown by a size. You feel its weight."
+  },
+  {
+   "name": "star",
+   "seconds": 0.9,
+   "often": "now and then",
+   "what": "A star appears on the result, up to three one after another."
+  },
+  {
+   "name": "arrive",
+   "seconds": 1.6,
+   "often": "once",
+   "what": "The ball runs out in deep snow and stops, and the snowman's head is set on top."
+  },
+  {
+   "name": "win",
+   "seconds": 3.0,
+   "often": "once",
+   "what": "The snowman is finished and just right. He is happy, you are proud."
+  },
+  {
+   "name": "odd",
+   "seconds": 1.6,
+   "often": "once",
+   "what": "The body has the wrong size, the snowman looks ridiculous. A good-natured joke."
+  },
+  {
+   "name": "lose",
+   "seconds": 2.4,
+   "often": "once",
+   "what": "It did not work out. Shake off the snow and up the hill again."
+  }
+ ]
+}

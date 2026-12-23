@@ -1,0 +1,97 @@
+{
+ "title": "Mochi Toss",
+ "game": "A physics puzzle on a moonlit night. A rice ball wants to roll into its lunch box, but the road is broken. You throw sticky, heavy mochi that glue boards, seesaws and lanterns together, then press Roll and watch whether it holds.",
+ "player": "Someone who likes to experiment. Plan, throw, watch with bated breath, laugh when it falls apart, try again.",
+ "mood": "Rabbits pound rice cakes on the moon: a gentle autumn night with a comic side. Soft, round, a bit clumsy.",
+ "music": [
+  {
+   "name": "dusk",
+   "seconds": 65,
+   "what": "First half of the levels, evening. Relaxed pondering, a twinkle in the eye."
+  },
+  {
+   "name": "moon",
+   "seconds": 70,
+   "what": "Second half, high moon. Quieter and more wondrous, still playful."
+  }
+ ],
+ "effects": [
+  {
+   "name": "select",
+   "seconds": 0.2,
+   "often": "on every button",
+   "what": "You touch a button."
+  },
+  {
+   "name": "move",
+   "seconds": 0.1,
+   "often": "up to 5 times a second",
+   "what": "You aim the throw. Barely there.",
+   "count": 2
+  },
+  {
+   "name": "throw",
+   "seconds": 0.4,
+   "often": "every 5 s",
+   "what": "The mochi flies off, soft and heavy.",
+   "count": 2
+  },
+  {
+   "name": "stick",
+   "seconds": 0.3,
+   "often": "every 5 s",
+   "what": "It lands and sticks. The sound of the game: sticky, funny, satisfying.",
+   "count": 4
+  },
+  {
+   "name": "glue",
+   "seconds": 0.8,
+   "often": "every 10 s",
+   "what": "Two parts are glued together and hold now."
+  },
+  {
+   "name": "creak",
+   "seconds": 0.5,
+   "often": "now and then",
+   "what": "The construction groans under the weight. Will it hold?",
+   "count": 3
+  },
+  {
+   "name": "bump",
+   "seconds": 0.18,
+   "often": "2 times a second",
+   "what": "The rice ball knocks against wood.",
+   "count": 3
+  },
+  {
+   "name": "go",
+   "seconds": 0.8,
+   "often": "every 30 s",
+   "what": "You let it roll. Now it is decided."
+  },
+  {
+   "name": "hint",
+   "seconds": 1.0,
+   "often": "rare",
+   "what": "A tip appears."
+  },
+  {
+   "name": "undo",
+   "seconds": 0.3,
+   "often": "now and then",
+   "what": "The last mochi comes back."
+  },
+  {
+   "name": "win",
+   "seconds": 2.8,
+   "often": "every minute",
+   "what": "The rice ball plops into its lunch box, the lid closes. Contentment."
+  },
+  {
+   "name": "fail",
+   "seconds": 1.6,
+   "often": "every minute",
+   "what": "It fell off the road. Comic misfortune."
+  }
+ ]
+}

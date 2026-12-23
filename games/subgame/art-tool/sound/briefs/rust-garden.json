@@ -1,0 +1,155 @@
+{
+ "title": "Rust Garden",
+ "game": "A run-and-gun game in an overgrown glasshouse whose garden machines have gone wild. You run to the right, shoot seeds in all directions, jump over walkways, collect better seed weapons and fight one enormous machine at the end of each stage.",
+ "player": "Someone who loves arcade action and wants to get better. Tension without pause, every weapon must feel different and good.",
+ "mood": "Rust and flowers, steam and sunlight through broken glass. Adventurous and energetic, with the humour of runaway lawnmowers.",
+ "music": [
+  {
+   "name": "garden",
+   "seconds": 65,
+   "what": "First stage, the glasshouse. Off you go: driving, bold, green."
+  },
+  {
+   "name": "boiler",
+   "seconds": 65,
+   "what": "Second stage, the boiler house. Hotter, darker, more machinery."
+  },
+  {
+   "name": "boss",
+   "seconds": 50,
+   "what": "The big machine at the end. Dangerous and grand, one against a colossus."
+  }
+ ],
+ "effects": [
+  {
+   "name": "select",
+   "seconds": 0.18,
+   "often": "on every button",
+   "what": "You touch a button."
+  },
+  {
+   "name": "pea",
+   "seconds": 0.12,
+   "often": "8 times a second",
+   "what": "Your basic weapon spits peas. Quick, light, pleasant for minutes.",
+   "count": 4
+  },
+  {
+   "name": "pollen",
+   "seconds": 0.2,
+   "often": "4 times a second",
+   "what": "A spray of pollen. Broad and soft.",
+   "count": 3
+  },
+  {
+   "name": "walnut",
+   "seconds": 0.24,
+   "often": "2 times a second",
+   "what": "A heavy walnut. This one has punch.",
+   "count": 3
+  },
+  {
+   "name": "vine",
+   "seconds": 0.26,
+   "often": "2 times a second",
+   "what": "A vine whips out.",
+   "count": 3
+  },
+  {
+   "name": "clank",
+   "seconds": 0.18,
+   "often": "up to 8 times a second",
+   "what": "Your shots hit metal.",
+   "count": 4
+  },
+  {
+   "name": "boom",
+   "seconds": 0.6,
+   "often": "2 times a second",
+   "what": "A small machine falls to pieces.",
+   "count": 3
+  },
+  {
+   "name": "bigboom",
+   "seconds": 1.4,
+   "often": "now and then",
+   "what": "A big one blows up."
+  },
+  {
+   "name": "enemyshot",
+   "seconds": 0.22,
+   "often": "2 times a second",
+   "what": "An enemy shoots at you. Must be told apart from your own shots at once.",
+   "count": 2
+  },
+  {
+   "name": "hurt",
+   "seconds": 0.42,
+   "often": "now and then",
+   "what": "You are hit."
+  },
+  {
+   "name": "jump",
+   "seconds": 0.18,
+   "often": "every second",
+   "what": "You jump.",
+   "count": 2
+  },
+  {
+   "name": "land",
+   "seconds": 0.13,
+   "often": "every second",
+   "what": "You land.",
+   "count": 2
+  },
+  {
+   "name": "pickup",
+   "seconds": 0.7,
+   "often": "every 30 s",
+   "what": "A better weapon! Stronger now."
+  },
+  {
+   "name": "heart",
+   "seconds": 0.7,
+   "often": "now and then",
+   "what": "A heart back."
+  },
+  {
+   "name": "flag",
+   "seconds": 1.0,
+   "often": "every minute",
+   "what": "Checkpoint reached. Safe."
+  },
+  {
+   "name": "saw",
+   "seconds": 0.8,
+   "often": "now and then",
+   "what": "A saw comes swinging at you."
+  },
+  {
+   "name": "steam",
+   "seconds": 0.9,
+   "often": "every 3 s",
+   "what": "A pipe lets off hot steam.",
+   "count": 2
+  },
+  {
+   "name": "alarm",
+   "seconds": 1.6,
+   "often": "rare",
+   "what": "Something very big is waking up."
+  },
+  {
+   "name": "win",
+   "seconds": 3.0,
+   "often": "once a stage",
+   "what": "The big machine is beaten, flowers grow over it."
+  },
+  {
+   "name": "fail",
+   "seconds": 1.9,
+   "often": "now and then",
+   "what": "Out of hearts. Up again from the flag."
+  }
+ ]
+}

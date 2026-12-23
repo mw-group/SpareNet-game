@@ -1,17 +1,16 @@
 # 声音工坊
 
-曲子和音效都由程序算出来：不用录音素材，不下载，不用任何服务。
+曲子和音效由 Codex 设计：它写一个程序（`make.py`），用程序把每个声音算出来。不用录音素材，不下载，用这台 Mac 上 ChatGPT 的登录，不用 API。
 
-- `instruments.mjs`：乐器。拨弦（shamisen 三味线、koto 筝、lute 低音琵琶）、鼓（odaiko、nagado、shime、rim 鼓边、roll 滚奏）、clappers 拍子木、kane 手锣、gong 大锣、bowl 磬、glass 风铃、kalimba 拇指琴、piano 钢琴、flute 竹笛、strings / stab 弦乐、reeds 笙。
-- `studio.mjs`：乐谱写法（写在文件开头）、房间混响、压缩、限幅、响度测量、写 WAV / MP3。
-- `check.mjs`：量每件乐器的音准、起音和衰减。改了乐器以后运行一次。
+## 做一个游戏的声音
 
-样板是 `../../hyakki/make-sounds.mjs`。做法：
+1. 写 `briefs/<游戏>.json`。像游戏导演那样写这个游戏需要什么：怎么玩，玩家是谁，气氛；每段曲子在什么时候响；每个音效响的时候发生了什么、玩家应该感到和明白什么、多久响一次。**不写乐器、音阶、频率和合成方法**，这些由 Codex 决定。会反复响的音效写 `count`，得到 `名字1`、`名字2` 等几个变化。
+2. `node compose.mjs <游戏> [更多游戏] --at-once 2`：每个游戏大约十到二十分钟，最多三个同时。结果在 `../build/codex-sound/<游戏>/`。要改进：`--again "哪里要更好"`。
+3. `/opt/homebrew/bin/python3 measure.py <游戏>`：另外量一遍长度、响度、峰值、循环接缝、几个变化之间的差别，还有曲子加许多音效一起响的情况。
+4. `node install.mjs <游戏>`：曲子和超过一秒的音效存成 MP3，短的存成 WAV，放进 `assets/sfx`；`make.py` 放进游戏的 `sound/`；清掉旧文件（编译用的副本里也清）；印出 `main.ts` 要写的两行。
 
-1. 每个游戏定一个主音和音阶（`root`、`scale`），曲子和音效都用它。
-2. `studio.piece` 写循环的曲子，超出结尾的余音会接到开头，所以没有接缝；`studio.effect` 写音效。
-3. 同一秒响很多次的音效要短、轻、不亮；重要的才响亮。曲子约 -18 LUFS，游戏里用 0.45 左右的音量播放。
-4. 运行后看印出来的数字：peak 低于 -1 dB，`>8k` 低于 -20 dB。`RUBS=1` 会列出相差半音又一起响得较久的音。
-5. 曲子和一秒以上的音效存成 MP3（约 10 KB 一秒），短音效存成 WAV。Chrome 和 macOS 的解码器读出来的长度与原曲一样，循环处不会多出空白。
+提示词里只有最后一段是技术要求：文件名、长度、循环、格式、响度、原创。
 
-从 WAV 换成 MP3 时，`.work/<游戏>/project/assets/resources/sfx` 里会留下旧文件，同名的旧声音可能被读到，要先删掉。
+## 旧的做法
+
+`instruments.mjs`、`studio.mjs`、`check.mjs` 是以前手写乐器和乐谱的程序，还没换声音的游戏在用，全部换完以后删掉。

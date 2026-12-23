@@ -1,0 +1,102 @@
+{
+ "title": "Train Yard",
+ "game": "A game of attention with toy trains. Trains roll into a yard from all sides and you turn switches and signals so that each reaches the station of its colour. They collect waggons and get longer. Two trains must not meet. You may stop the clock at any time to think.",
+ "player": "Someone who loves order in the middle of bustle, also children who love trains. He keeps an eye on four things at once and is proud when all runs smoothly.",
+ "mood": "A lovingly built wooden railway on the carpet, a busy day at the station. Cheerful industry, mounting but friendly hustle.",
+ "music": [
+  {
+   "name": "yard",
+   "seconds": 80,
+   "what": "The whole game. Everything rolls, everything runs on time: moving steadily forward, good-humoured, does not stress even when the yard is full."
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "often": "on every button",
+   "what": "You touch a button."
+  },
+  {
+   "name": "nope",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "The switch is locked because a train stands on it."
+  },
+  {
+   "name": "switch",
+   "seconds": 0.2,
+   "often": "every 2 s",
+   "what": "You turn a switch. Crisp, one likes doing it.",
+   "count": 3
+  },
+  {
+   "name": "red",
+   "seconds": 0.35,
+   "often": "every 5 s",
+   "what": "You set a signal to stop."
+  },
+  {
+   "name": "green",
+   "seconds": 0.35,
+   "often": "every 5 s",
+   "what": "You let them go again."
+  },
+  {
+   "name": "train",
+   "seconds": 0.9,
+   "often": "every 8 s",
+   "what": "A new train announces itself at the edge. A friendly \"I am coming\".",
+   "count": 3
+  },
+  {
+   "name": "waggon",
+   "seconds": 0.3,
+   "often": "every 5 s",
+   "what": "The train couples a waggon.",
+   "count": 3
+  },
+  {
+   "name": "home",
+   "seconds": 0.8,
+   "often": "every 8 s",
+   "what": "A train arrives at the right station. Well done; played a little higher with each waggon."
+  },
+  {
+   "name": "wrong",
+   "seconds": 0.7,
+   "often": "now and then",
+   "what": "A train is at the wrong station, a heart is lost. Clear, not nasty."
+  },
+  {
+   "name": "crash",
+   "seconds": 1.0,
+   "often": "now and then",
+   "what": "Two toy trains collide. A mishap with wooden trains, not an accident."
+  },
+  {
+   "name": "clock",
+   "seconds": 0.3,
+   "often": "now and then",
+   "what": "You stop the clock or let it go on."
+  },
+  {
+   "name": "star",
+   "seconds": 0.7,
+   "often": "up to three in a row at the end",
+   "what": "A star appears on the result, up to three one after another; the game plays the same file a little higher each time."
+  },
+  {
+   "name": "win",
+   "seconds": 2.4,
+   "often": "once",
+   "what": "All trains home. Closing time, a job well done."
+  },
+  {
+   "name": "lose",
+   "seconds": 1.8,
+   "often": "once",
+   "what": "The yard is closed for today."
+  }
+ ]
+}

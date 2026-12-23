@@ -1,0 +1,149 @@
+{
+ "title": "Saltwind",
+ "game": "A calm flying game with small propeller planes between ten islands. You take off, fly through rings, bring post, drop parcels and land on short runways. Jobs for the flying club, or simply go where you like. Weather and light change.",
+ "player": "Someone who dreams of flying. He sits in the cockpit for half an hour, looks at the sea and concentrates on a good landing.",
+ "mood": "Salt air, sun on the wing, a leather jacket and a thermos flask. Wide, free, a little nostalgic.",
+ "music": [
+  {
+   "name": "club",
+   "seconds": 65,
+   "what": "The clubhouse: choice of jobs and planes. Friendly people, coffee, wanderlust."
+  },
+  {
+   "name": "sky",
+   "seconds": 100,
+   "what": "In the air. Wide and free, much room; it lies behind the engine and the wind for half an hour without wearing out."
+  }
+ ],
+ "note": "Three effects are steady sounds that the game repeats without a gap while it changes their volume and pitch: engine, wind and rain. They have to loop without a seam and without a recognisable pattern.",
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "often": "on every button",
+   "what": "You touch a button."
+  },
+  {
+   "name": "engine",
+   "seconds": 2.0,
+   "often": "all the time in flight, loops",
+   "what": "The propeller engine of a small plane as the pilot hears it. The game raises and lowers its pitch with the power; reliable, pleasant for half an hour."
+  },
+  {
+   "name": "wind",
+   "seconds": 4.0,
+   "often": "all the time in flight, loops",
+   "what": "The air along the cabin; grows with speed."
+  },
+  {
+   "name": "rain",
+   "seconds": 4.0,
+   "often": "in bad weather, loops",
+   "what": "Rain on the cabin."
+  },
+  {
+   "name": "radio",
+   "seconds": 0.35,
+   "often": "every 20 s",
+   "what": "The radio crackles, someone from the tower has a word for you.",
+   "count": 2
+  },
+  {
+   "name": "ring",
+   "seconds": 0.9,
+   "often": "every 10 s",
+   "what": "You fly through a ring; the game plays it higher in a row. On course!"
+  },
+  {
+   "name": "flaps",
+   "seconds": 0.7,
+   "often": "every 20 s",
+   "what": "The flaps move out."
+  },
+  {
+   "name": "stall",
+   "seconds": 0.5,
+   "often": "every second while in danger",
+   "what": "Too slow, the plane will drop! A warning one obeys at once, like the horn in a real small plane."
+  },
+  {
+   "name": "chirp",
+   "seconds": 0.45,
+   "often": "every 2 minutes",
+   "what": "The wheels touch the runway. A good landing.",
+   "count": 2
+  },
+  {
+   "name": "thump",
+   "seconds": 0.55,
+   "often": "now and then",
+   "what": "You came down too hard."
+  },
+  {
+   "name": "step",
+   "seconds": 1.2,
+   "often": "every minute",
+   "what": "One step of the job is done."
+  },
+  {
+   "name": "stop",
+   "seconds": 1.3,
+   "often": "now and then",
+   "what": "The plane stands, engine off. Arrived."
+  },
+  {
+   "name": "drop",
+   "seconds": 0.6,
+   "often": "now and then",
+   "what": "You let the parcel go."
+  },
+  {
+   "name": "chute",
+   "seconds": 0.6,
+   "often": "now and then",
+   "what": "Its parachute opens."
+  },
+  {
+   "name": "balloon",
+   "seconds": 1.0,
+   "often": "now and then",
+   "what": "You greet or touch a balloon."
+  },
+  {
+   "name": "splash",
+   "seconds": 1.4,
+   "often": "now and then",
+   "what": "Down on the water."
+  },
+  {
+   "name": "crash",
+   "seconds": 1.1,
+   "often": "now and then",
+   "what": "Scraping against something, damage."
+  },
+  {
+   "name": "boom",
+   "seconds": 3.2,
+   "often": "rare",
+   "what": "The plane is destroyed, the flight is over. A shock, but no cruelty."
+  },
+  {
+   "name": "star",
+   "seconds": 0.9,
+   "often": "up to three in a row at the end",
+   "what": "A star on the result."
+  },
+  {
+   "name": "win",
+   "seconds": 2.6,
+   "often": "every 5 minutes",
+   "what": "Job done, thanks from the club."
+  },
+  {
+   "name": "oh",
+   "seconds": 1.2,
+   "often": "now and then",
+   "what": "The job failed. Not so bad, next time."
+  }
+ ]
+}

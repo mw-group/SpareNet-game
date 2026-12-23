@@ -1,0 +1,90 @@
+{
+ "title": "Hedgehog Basket",
+ "game": "A quiet logic puzzle in an autumn forest, related to minesweeper. A hedgehog goes over the forest floor and turns leaves; numbers tell how many good and poisonous mushrooms are near. Pick the good ones into the basket, put a sign on the poisonous ones. A mistake costs a heart. It can always be solved by thinking.",
+ "player": "Someone who likes a calm puzzle in the evening. He looks at the board for a long time and must be able to concentrate.",
+ "mood": "Autumn morning in the woods, mist, damp earth, a friendly busy little animal. Homely and thoughtful.",
+ "music": [
+  {
+   "name": "forest",
+   "seconds": 90,
+   "what": "The whole game, for ten minutes or more. It accompanies the thinking, with much quiet between, and has a smile in it when the hedgehog trots."
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "often": "on every button",
+   "what": "You touch a button."
+  },
+  {
+   "name": "nope",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "That is not possible now. A kind no."
+  },
+  {
+   "name": "leaf",
+   "seconds": 0.25,
+   "often": "every 2 s",
+   "what": "You turn a dry leaf.",
+   "count": 4
+  },
+  {
+   "name": "sweep",
+   "seconds": 0.6,
+   "often": "every 20 s",
+   "what": "A whole stretch of leaves blows open at once. A lot gained."
+  },
+  {
+   "name": "pick",
+   "seconds": 0.45,
+   "often": "every 10 s",
+   "what": "A good mushroom goes into the basket. Found! The game plays it a little higher each time.",
+   "count": 2
+  },
+  {
+   "name": "sign",
+   "seconds": 0.2,
+   "often": "every 10 s",
+   "what": "You set a little warning sign into the ground.",
+   "count": 2
+  },
+  {
+   "name": "unsign",
+   "seconds": 0.18,
+   "often": "now and then",
+   "what": "You pull the sign out again."
+  },
+  {
+   "name": "ouch",
+   "seconds": 0.6,
+   "often": "now and then",
+   "what": "A mistake: it was the wrong mushroom. The hedgehog curls up, a heart is gone. Clear, but one feels for him rather than being told off."
+  },
+  {
+   "name": "hint",
+   "seconds": 0.8,
+   "often": "rare",
+   "what": "The hedgehog sniffs and shows you a place that can be solved. An idea!"
+  },
+  {
+   "name": "star",
+   "seconds": 0.7,
+   "often": "up to three in a row at the end",
+   "what": "A star appears on the result, up to three one after another; the game plays the same file a little higher each time."
+  },
+  {
+   "name": "win",
+   "seconds": 2.4,
+   "often": "once",
+   "what": "The basket is full. Home for supper."
+  },
+  {
+   "name": "lose",
+   "seconds": 1.8,
+   "often": "once",
+   "what": "The hearts are gone. The hedgehog sighs and will try again."
+  }
+ ]
+}

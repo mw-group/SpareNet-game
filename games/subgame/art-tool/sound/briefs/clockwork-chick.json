@@ -1,0 +1,156 @@
+{
+ "title": "Clockwork Chick",
+ "game": "A jump-and-run in a toy workshop at night. A wind-up tin chick runs, jumps, glides and pounds its way over shelves, conveyor belts and the inside of a clock tower to the music box at the end of each level. Its opponents are clockwork mice, spiky beetles and a sweeping robot that chases it.",
+ "player": "Someone who likes classic jump-and-runs; precise thumbs. Every jump must feel good, and secrets should be fun to find.",
+ "mood": "The toys come to life when the toymaker sleeps. Tin, lamplight, cheek and courage.",
+ "music": [
+  {
+   "name": "shelf",
+   "seconds": 60,
+   "what": "First levels on the shelves. Setting out, light-footed, curious."
+  },
+  {
+   "name": "belt",
+   "seconds": 60,
+   "what": "The factory levels with belts and presses. Everything runs like a machine, more drive."
+  },
+  {
+   "name": "tower",
+   "seconds": 60,
+   "what": "Inside the clock tower at night. Higher, more mysterious, a touch of danger."
+  },
+  {
+   "name": "chase",
+   "seconds": 40,
+   "what": "The sweeper chases the chick. Run! Breathless, but fun."
+  }
+ ],
+ "effects": [
+  {
+   "name": "select",
+   "seconds": 0.18,
+   "often": "on every button",
+   "what": "You touch a button."
+  },
+  {
+   "name": "jump",
+   "seconds": 0.22,
+   "often": "every second",
+   "what": "The chick jumps. Springy, never tiring.",
+   "count": 3
+  },
+  {
+   "name": "land",
+   "seconds": 0.12,
+   "often": "every second",
+   "what": "It lands on its tin feet.",
+   "count": 3
+  },
+  {
+   "name": "wings",
+   "seconds": 0.6,
+   "often": "every 5 s",
+   "what": "It flutters and glides down slowly."
+  },
+  {
+   "name": "pound",
+   "seconds": 0.5,
+   "often": "every 10 s",
+   "what": "It pounds down on the ground. Small but mighty."
+  },
+  {
+   "name": "stomp",
+   "seconds": 0.32,
+   "often": "every 8 s",
+   "what": "It lands on a mouse and stops it.",
+   "count": 2
+  },
+  {
+   "name": "flip",
+   "seconds": 0.3,
+   "often": "now and then",
+   "what": "It flips a beetle on its back."
+  },
+  {
+   "name": "spin",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "The key in its back is wound."
+  },
+  {
+   "name": "gear",
+   "seconds": 0.35,
+   "often": "up to 4 times a second",
+   "what": "You collect a little gear wheel; the game plays it higher in a row. The most frequent reward.",
+   "count": 2
+  },
+  {
+   "name": "key",
+   "seconds": 1.0,
+   "often": "rare",
+   "what": "You found one of the three hidden winding keys. A secret discovered!"
+  },
+  {
+   "name": "heart",
+   "seconds": 0.7,
+   "often": "now and then",
+   "what": "A heart back."
+  },
+  {
+   "name": "hurt",
+   "seconds": 0.45,
+   "often": "now and then",
+   "what": "The chick is hurt."
+  },
+  {
+   "name": "crate",
+   "seconds": 0.45,
+   "often": "every 10 s",
+   "what": "A wooden crate bursts.",
+   "count": 2
+  },
+  {
+   "name": "boing",
+   "seconds": 0.65,
+   "often": "every 10 s",
+   "what": "A jack-in-the-box throws you high up. Whee!"
+  },
+  {
+   "name": "paper",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "You land on a paper plane that gives way under you."
+  },
+  {
+   "name": "roll",
+   "seconds": 0.5,
+   "often": "now and then",
+   "what": "Something heavy rolls past."
+  },
+  {
+   "name": "sweeper",
+   "seconds": 0.6,
+   "often": "every 2 s in the chase",
+   "what": "The sweeper is right behind you. Threatening and a bit silly.",
+   "count": 2
+  },
+  {
+   "name": "clock",
+   "seconds": 1.1,
+   "often": "every minute",
+   "what": "An alarm clock saves your place. Safe."
+  },
+  {
+   "name": "win",
+   "seconds": 3.2,
+   "often": "once a level",
+   "what": "The music box plays, the level is done."
+  },
+  {
+   "name": "fail",
+   "seconds": 1.9,
+   "often": "now and then",
+   "what": "The spring has run down. Wind it up and go on."
+  }
+ ]
+}

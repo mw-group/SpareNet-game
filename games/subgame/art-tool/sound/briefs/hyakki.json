@@ -1,0 +1,159 @@
+{
+ "title": "Hyakki: Night Parade",
+ "game": "A five-minute survival action game for the phone, seen from above. You are a small shrine keeper with a fox mask, alone in the yard of an old Japanese shrine at night, and the parade of a hundred yokai comes in from every side: paper lanterns with tongues, will-o'-wisps, umbrella ghosts, crows, ink spirits, a walking wall. You only steer; your paper charms fly out by themselves. You kite the crowd around stone lanterns and ponds, gather the lights the yokai leave behind, choose a new power every half minute and grow from helpless to a storm of charms. After five minutes the lord of the parade steps in. Beat him and the sun rises.",
+ "player": "Someone with a few minutes on a train, one thumb, often a second try right after a defeat. He should get into the flow, feel hunted at first and mighty later, and want one more night.",
+ "mood": "A folk tale told at night. Mysterious, festive, a bit cheeky: these ghosts are having a festival and you are in the way. Never gore or horror, never cute children's music either. It looks like an old Japanese woodblock print, and it should sound as if it belongs to that world.",
+ "music": [
+  {
+   "name": "title",
+   "seconds": 60,
+   "what": "The player looks at the picture of the empty yard, reads the rules, picks a hero. Nothing has happened yet but something is waiting. Calm, inviting, a promise of the night."
+  },
+  {
+   "name": "night1",
+   "seconds": 35,
+   "what": "First minute. A few yokai, the player learns to walk. Lonely road, careful steps, curiosity."
+  },
+  {
+   "name": "night2",
+   "seconds": 35,
+   "what": "Second and third minute. More of them, the first powers. The parade can be heard coming, it starts to swing."
+  },
+  {
+   "name": "night3",
+   "seconds": 35,
+   "what": "Fourth minute. The yard is full, the player runs and dodges all the time. Driving, exciting."
+  },
+  {
+   "name": "night4",
+   "seconds": 35,
+   "what": "Last minute before the lord. The whole parade dances, the player is at the height of his power. The peak: wild, joyful and dangerous."
+  },
+  {
+   "name": "battle",
+   "seconds": 45,
+   "what": "The lord of the parade, one large enemy that charges at you. Now it is serious: heavy, fast, threatening, with one moment to breathe before it goes on."
+  }
+ ],
+ "note": "night1 to night4 are four stages of one and the same piece. The game changes from one to the next at any fourth bar while it plays, so all four need the same tempo, the same number of bars (16) and harmonies that match bar by bar; the player should feel the parade growing, not a new track.",
+ "effects": [
+  {
+   "name": "shot",
+   "seconds": 0.16,
+   "often": "up to 8 times a second, the whole game",
+   "what": "Your paper charm flies off. The player hardly notices it, but would miss it: light and quick, it says \"you are working\".",
+   "count": 4
+  },
+  {
+   "name": "hit",
+   "seconds": 0.16,
+   "often": "up to 12 times a second",
+   "what": "A charm meets a yokai. Small proof that you reach them.",
+   "count": 4
+  },
+  {
+   "name": "kill",
+   "seconds": 0.42,
+   "often": "up to 5 times a second",
+   "what": "A yokai bursts and is gone. A small satisfaction each time; dozens in a row should feel like a harvest, not like noise.",
+   "count": 4
+  },
+  {
+   "name": "soul",
+   "seconds": 0.45,
+   "often": "up to 6 times a second",
+   "what": "You gather a light that a yokai left. The sweetest of the frequent sounds: the player goes out of his way for it. The five files climb step by step, the game plays them upward while you collect quickly.",
+   "count": 5
+  },
+  {
+   "name": "tap",
+   "seconds": 0.18,
+   "often": "on every button",
+   "what": "You touch a button in the menus."
+  },
+  {
+   "name": "pick",
+   "seconds": 0.75,
+   "often": "every 30 s",
+   "what": "You have chosen a new power. Decided, \"that is mine now\"."
+  },
+  {
+   "name": "level",
+   "seconds": 2.2,
+   "often": "every 30 s",
+   "what": "You rise a level, the game stops and three powers are offered. Joy and anticipation; it must cut through the battle."
+  },
+  {
+   "name": "heal",
+   "seconds": 1.4,
+   "often": "rare",
+   "what": "You find a rice ball and get life back. Relief, warmth."
+  },
+  {
+   "name": "hurt",
+   "seconds": 0.6,
+   "often": "now and then",
+   "what": "A yokai touches you and you lose life. Must be understood at once in the thickest crowd: danger, move! But not an ugly punishment."
+  },
+  {
+   "name": "thunder",
+   "seconds": 1.5,
+   "often": "every 2 s with that power",
+   "what": "Your lightning charm strikes into the crowd. Power, but it comes often, so it must not cover everything."
+  },
+  {
+   "name": "boss",
+   "seconds": 4.2,
+   "often": "once a game",
+   "what": "The lord of the parade enters. The screen darkens and a banner shows his name. The player should hold his breath. The banner slams in exactly 0.95 s after the start, so the one great blow belongs exactly there."
+  },
+  {
+   "name": "charge",
+   "seconds": 1.3,
+   "often": "every 8 s in the last fight",
+   "what": "The lord draws himself up and will rush at you in a moment. A warning: get out of the way."
+  },
+  {
+   "name": "swell",
+   "seconds": 2.6,
+   "often": "once a minute",
+   "what": "The parade grows by a step and the music changes. It rises for exactly 1.07 s, lands on the first beat of the new music and dies away."
+  },
+  {
+   "name": "dawn",
+   "seconds": 6.5,
+   "often": "once",
+   "what": "You beat the lord. The sun rises, the yokai are gone, the yard is quiet. The great reward: relief, pride, morning air."
+  },
+  {
+   "name": "over",
+   "seconds": 4.6,
+   "often": "once",
+   "what": "Your lantern goes out, the night has won. Sad and beautiful, not mocking; the player should want to try again."
+  },
+  {
+   "name": "kindle",
+   "seconds": 1.1,
+   "often": "now and then",
+   "what": "Your charms light an old stone lantern, which now protects the place around it. You have won a bit of ground."
+  },
+  {
+   "name": "gate",
+   "seconds": 1.9,
+   "often": "now and then",
+   "what": "You walk through a red shrine gate and are blessed for a while. Something holy touches you."
+  },
+  {
+   "name": "splash",
+   "seconds": 0.8,
+   "often": "now and then",
+   "what": "A yokai that chased you falls into a pond. Schadenfreude."
+  },
+  {
+   "name": "crash",
+   "seconds": 1.4,
+   "often": "now and then",
+   "what": "The lord rushes at you, misses and runs into a stone. You tricked him: heavy, and he is dazed."
+  }
+ ]
+}

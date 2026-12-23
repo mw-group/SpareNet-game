@@ -1,0 +1,126 @@
+{
+ "title": "Toybox Golf",
+ "game": "Mini golf in a box of building blocks, seen from above. You pull back and shoot a ball through courses of toy walls, pipes, doors, drums, toy trains, magnets and belts. The ball takes on what it rolls through: water makes it slippery, honey slow and sticky, tape magnetic.",
+ "player": "Someone who likes to tinker, children too. A hole takes half a minute, he tries again at once. Curiosity, malicious joy about a missed putt, triumph at a hole-in-one.",
+ "mood": "A nursery on a free afternoon, sun on the floor, inventive chaos. Bouncy and bright, without getting on the parents' nerves.",
+ "music": [
+  {
+   "name": "toys",
+   "seconds": 75,
+   "what": "The whole game. A toy box having a good time: playful, relaxed, with small jokes."
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "often": "on every button",
+   "what": "You touch a button."
+  },
+  {
+   "name": "nope",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "That is not possible now. A kind no."
+  },
+  {
+   "name": "hit",
+   "seconds": 0.2,
+   "often": "every 5 s",
+   "what": "You hit the ball.",
+   "count": 3
+  },
+  {
+   "name": "wall",
+   "seconds": 0.14,
+   "often": "up to 5 times a second",
+   "what": "The ball bounces off blocks.",
+   "count": 4
+  },
+  {
+   "name": "drum",
+   "seconds": 0.4,
+   "often": "now and then",
+   "what": "It bounces hard off a toy drum. Hop!",
+   "count": 2
+  },
+  {
+   "name": "wet",
+   "seconds": 0.5,
+   "often": "now and then",
+   "what": "It rolls through water and is slippery now."
+  },
+  {
+   "name": "honey",
+   "seconds": 0.5,
+   "often": "now and then",
+   "what": "It rolls through honey and is sticky now."
+  },
+  {
+   "name": "cling",
+   "seconds": 0.45,
+   "often": "now and then",
+   "what": "Magnetic tape wraps itself around the ball."
+  },
+  {
+   "name": "stick",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "The honey ball sticks to a wall."
+  },
+  {
+   "name": "dry",
+   "seconds": 0.4,
+   "often": "now and then",
+   "what": "A towel wipes the ball clean."
+  },
+  {
+   "name": "magnet",
+   "seconds": 0.5,
+   "often": "now and then",
+   "what": "A magnet pulls the ball. An invisible force."
+  },
+  {
+   "name": "door",
+   "seconds": 0.6,
+   "often": "now and then",
+   "what": "A button was pressed and a door opens."
+  },
+  {
+   "name": "pipe",
+   "seconds": 0.6,
+   "often": "now and then",
+   "what": "The ball rushes through a pipe and out somewhere else."
+  },
+  {
+   "name": "pit",
+   "seconds": 0.8,
+   "often": "now and then",
+   "what": "The ball falls into a pit, start again from before. Oops."
+  },
+  {
+   "name": "cup",
+   "seconds": 0.8,
+   "often": "every 30 s",
+   "what": "The ball drops into the hole. The sound one plays golf for."
+  },
+  {
+   "name": "star",
+   "seconds": 0.7,
+   "often": "up to three in a row at the end",
+   "what": "A star appears on the result, up to three one after another; the game plays the same file a little higher each time."
+  },
+  {
+   "name": "win",
+   "seconds": 2.2,
+   "often": "every 30 s",
+   "what": "Hole done."
+  },
+  {
+   "name": "lose",
+   "seconds": 1.7,
+   "often": "now and then",
+   "what": "Too many strokes. Laugh and tee up again."
+  }
+ ]
+}

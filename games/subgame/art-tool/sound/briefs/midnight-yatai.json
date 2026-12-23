@@ -1,0 +1,170 @@
+{
+ "title": "Midnight Yatai",
+ "game": "A match-three game at a Japanese food stall late at night. You swap ingredients so that three of a kind go into the pot, and so cook the dishes your guests have ordered: tired office workers, a cat, a ghost now and then. Combinations make a skewer that clears a line, an ember that clears around itself, or the big pot.",
+ "player": "Someone who unwinds after a long day. He wants cosiness and an appetite, and the fun of a long chain of matches.",
+ "mood": "Steam under a warm lamp, a dark street, light rain perhaps. Homely, a bit melancholy, with the humour of regulars who know each other.",
+ "music": [
+  {
+   "name": "night",
+   "seconds": 80,
+   "what": "The whole game. The stall at one in the morning: easy-going, warm, one would like to sit down there."
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "often": "on every button",
+   "what": "You touch a button."
+  },
+  {
+   "name": "nope",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "That is not possible now. A kind no."
+  },
+  {
+   "name": "swap",
+   "seconds": 0.18,
+   "often": "every 3 s",
+   "what": "Two ingredients change places.",
+   "count": 3
+  },
+  {
+   "name": "land",
+   "seconds": 0.12,
+   "often": "up to 5 times a second",
+   "what": "Ingredients drop into place. Very soft.",
+   "count": 4
+  },
+  {
+   "name": "match1",
+   "seconds": 0.45,
+   "often": "every 3 s",
+   "what": "Three of a kind go into the pot. Appetising and satisfying."
+  },
+  {
+   "name": "match2",
+   "seconds": 0.45,
+   "often": "every 5 s",
+   "what": "The next match falls by itself. A step higher."
+  },
+  {
+   "name": "match3",
+   "seconds": 0.45,
+   "often": "now and then",
+   "what": "Third in the chain, a step higher."
+  },
+  {
+   "name": "match4",
+   "seconds": 0.5,
+   "often": "now and then",
+   "what": "Fourth in the chain, a step higher."
+  },
+  {
+   "name": "match5",
+   "seconds": 0.5,
+   "often": "rare",
+   "what": "Fifth in the chain, a step higher."
+  },
+  {
+   "name": "match6",
+   "seconds": 0.6,
+   "often": "rare",
+   "what": "Sixth and more. Everyone at the stall looks up."
+  },
+  {
+   "name": "collect",
+   "seconds": 0.18,
+   "often": "up to 5 times a second",
+   "what": "An ordered ingredient flies to the order.",
+   "count": 3
+  },
+  {
+   "name": "special",
+   "seconds": 0.6,
+   "often": "every 20 s",
+   "what": "Your match made a special piece."
+  },
+  {
+   "name": "skewer",
+   "seconds": 0.5,
+   "often": "now and then",
+   "what": "The skewer shoots through a whole line."
+  },
+  {
+   "name": "ember",
+   "seconds": 0.8,
+   "often": "now and then",
+   "what": "The ember flares up and clears everything around it."
+  },
+  {
+   "name": "pot",
+   "seconds": 1.2,
+   "often": "rare",
+   "what": "The big pot takes every piece of one kind. The great dish."
+  },
+  {
+   "name": "ice",
+   "seconds": 0.4,
+   "often": "now and then",
+   "what": "A frozen piece thaws and breaks free.",
+   "count": 2
+  },
+  {
+   "name": "crate",
+   "seconds": 0.35,
+   "often": "now and then",
+   "what": "A crate breaks open.",
+   "count": 2
+  },
+  {
+   "name": "goal",
+   "seconds": 0.7,
+   "often": "every 20 s",
+   "what": "One part of the order is complete."
+  },
+  {
+   "name": "serve",
+   "seconds": 1.2,
+   "often": "every 40 s",
+   "what": "The dish is served, the guest is happy."
+  },
+  {
+   "name": "shuffle",
+   "seconds": 0.8,
+   "often": "rare",
+   "what": "Nothing fits any more, everything is mixed anew."
+  },
+  {
+   "name": "star1",
+   "seconds": 0.7,
+   "often": "at the end",
+   "what": "First star on the result."
+  },
+  {
+   "name": "star2",
+   "seconds": 0.7,
+   "often": "at the end",
+   "what": "Second star, a step higher."
+  },
+  {
+   "name": "star3",
+   "seconds": 0.9,
+   "often": "at the end",
+   "what": "Third star, the top."
+  },
+  {
+   "name": "win",
+   "seconds": 2.8,
+   "often": "once",
+   "what": "All guests of the night are full. Curtain down, good night."
+  },
+  {
+   "name": "lose",
+   "seconds": 1.9,
+   "often": "once",
+   "what": "No moves left, somebody goes home hungry. Sorry about that; tomorrow again."
+  }
+ ]
+}
