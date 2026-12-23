@@ -6,7 +6,7 @@
 import { defineGame, type Actor, type Ctx } from '../../../engine/api/core';
 import { Clock } from './clock';
 import { AIR, FEAST } from './effects';
-import type { Round } from './judge';
+import { GREAT, type Round } from './judge';
 import { Panel, dress, plates } from './panel';
 import { Play, type Setup } from './play';
 import { load, store } from './save';
@@ -78,7 +78,7 @@ export default defineGame({
         if (SONGS.length > 1) for (const d of [-1, 1]) m.button(-238 + d * 168, 26, 52, 80, 'side', d < 0 ? '‹' : '›', 34, change(() => { s.song = (s.song + d + SONGS.length) % SONGS.length; }));
         m.board(214, 48, 470, 340);
         const row = (y: number, label: string, names: string[], at: number, set: (i: number) => void): void => {
-          m.text(22, y + 44, label, 18, { color: PAL.dim, align: 'left' });
+          m.text(22, y + 45, label, 21, { color: PAL.dim, align: 'left' });
           names.forEach((name, i) => m.button(82 + i * 132, y, 126, 58, i === at ? 'main' : 'side', name, 21, change(() => set(i)), i === at ? '#ffffff' : PAL.dim));
         };
         if (duo) {
@@ -121,7 +121,7 @@ export default defineGame({
         s.played++;
         if (!duo) {
           const [r] = rounds, key = song.id + '/' + r.level, old = s.best[key];
-          record = r.score > (old?.score ?? 0);
+          record = !!old && r.greats > 0 && r.score > old.score;
           s.best = { ...s.best, [key]: { score: Math.max(r.score, old?.score ?? 0), light: Math.max(r.light, old?.light ?? 0), greats: Math.max(r.greats, old?.greats ?? 0) } };
           ctx.platform.rank.submit(Object.values(s.best).reduce((sum, b) => sum + b.score, 0));
         }
@@ -133,7 +133,7 @@ export default defineGame({
         m.title(0, 226, duo ? song.name[lang] : w.ends[rounds[0].greats], 44, {}, 860);
         rounds.forEach((r, i) => {
           const x = duo ? (i ? 232 : -232) : 0, wide = duo ? 446 : 640, k = duo ? 0.84 : 1;
-          m.board(x, 10, wide, 356);
+          m.board(x, 4, wide, 370);
           for (let g = 0; g < 3; g++) {
             const gx = x + (g - 1) * 128 * k, gy = 98;
             m.picture(gx, gy, 'great-off', 100 * k, 120 * k);
@@ -149,12 +149,14 @@ export default defineGame({
           m.title(x, 6, r.score.toLocaleString('en-US'), 44 * k, { font: 'number' });
           m.text(x, -38, `${fill(w.light, Math.round(r.light * 100))}　${w.levels[r.level]}`, 20, { color: PAL.gold }, wide - 80);
           const rows: [string, number, string][] = [[w.perfect, r.count.perfect, PAL.gold], [w.good, r.count.good, PAL.good], [w.miss, r.count.miss, PAL.dim], [w.most, r.best, PAL.paper]];
-          rows.forEach(([name, n, color], c) => { const cx = x + (c - 1.5) * (wide / 4.6); m.text(cx, -84, name, 17, { color: PAL.dim }, wide / 4.9); m.text(cx, -116, String(n), 27, { font: 'number', color }); });
-          if (record) m.text(x + 224, 6, w.record, 20, { color: PAL.gold }, 120);
+          rows.forEach(([name, n, color], c) => { const cx = x + (c - 1.5) * (wide / 4.6); m.text(cx, -76, name, 18, { color: PAL.dim }, wide / 4.9); m.text(cx, -106, String(n), 27, { font: 'number', color }); });
+          const need = Math.max(1, Math.ceil(((GREAT[r.greats] ?? 1) - r.light) * 100));
+          m.text(x, -141, r.greats >= 2 && r.level < 2 ? fill(w.harder, w.levels[r.level + 1]) : r.greats < 3 ? fill(r.greats ? w.further : w.short, need) : '', 20, { color: PAL.paper }, wide - 90);
+          if (record) m.text(x + 226, 6, w.record, 26, { color: PAL.gold }, 150);
           if (duo && r.score >= rounds[1 - i].score) m.text(x, 164, r.score === rounds[1 - i].score ? w.tie : w.win, 22, { color: PAL.gold });
         });
         const on = (scene: string, to: unknown) => () => { void ctx.platform.ads.break().then(() => ctx.goto(scene, to)); };
-        m.button(-170, -218, 300, 70, 'side', w.songs, 25, on('songs', rounds.length));
+        m.button(-170, -218, 300, 70, 'side', SONGS.length > 1 ? w.songs : w.change, 25, on('songs', rounds.length));
         m.button(170, -218, 300, 70, 'main', w.again, 27, on('play', setup));
         m.first = 1;
         ctx.audio.play('finish', { volume: 0.8 });
@@ -176,22 +178,27 @@ export default defineGame({
         m.board(0, 24, 680, 300);
         m.text(0, 126, ctx.input.device === 'touch' ? w.timingHelp : w.timingKeys, 25, {}, 600); m.text(0, 86, w.timingWhy, 17, { color: PAL.dim }, 600);
         m.board(0, 2, 380, 110, 'plaque');
-        const big = m.text(0, 16, show(), 38, GILT), more = m.text(0, -28, fill(w.more, TAPS), 19, { color: PAL.gold });
+        const big = m.text(0, 16, show(), 38, GILT), count = ctx.input.device === 'touch' ? w.more : w.moreKeys, more = m.text(0, -28, fill(count, TAPS), 21, { color: PAL.gold });
         const put = (v: number): void => { s.offset = Math.max(-0.1, Math.min(0.5, v)); store(ctx, s); big.setText(show()); };
         m.button(-256, 2, 84, 70, 'side', '−', 32, () => put(s.offset - 0.01)); m.button(256, 2, 84, 70, 'side', '+', 32, () => put(s.offset + 0.01));
         m.button(-130, -192, 240, 70, 'side', w.reset, 24, () => put(0));
         m.first = m.count;
         m.button(130, -192, 240, 70, 'main', w.done, 26, () => ctx.goto('title'));
-        let off: number[] = [];
+        let off: number[] = [], rest = false;
+        // The answer stays for a while: whoever goes on tapping would wipe it away at once.
+        const answer = (text: string): void => { more.setText(text); rest = true; ctx.time.after(2.5, () => { rest = false; }); };
         test = { clock: new Clock(ctx, 'metronome'), failed: () => more.setText(w.failed), tap(d) {
+          if (rest) return;
           off.push(d);
-          if (off.length < TAPS) { more.setText(fill(w.more, TAPS - off.length)); return; }
+          if (off.length < TAPS) { more.setText(fill(count, TAPS - off.length)); return; }
           const steady = off.slice(WARM).sort((a, b) => a - b);
           off = [];
           // Taps all over the place say nothing about the sound: ask for another round instead of setting a wrong value.
-          if (steady[6] - steady[1] > 0.14) { more.setText(w.uneven); return; }
+          if (steady[6] - steady[1] > 0.14) { answer(w.uneven); return; }
           put(Math.round(steady[steady.length >> 1] * 1000) / 1000);
-          more.setText(w.found);
+          answer(w.found);
+          big.scaleX = big.scaleY = 1.25;
+          void big.tween({ scaleX: 1, scaleY: 1 }, 0.5, 'out');
         } };
       },
       update(ctx: Ctx, dt: number) {

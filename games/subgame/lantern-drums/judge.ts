@@ -35,6 +35,8 @@ export class Round {
   doubles = 0;
   rolled = 0;
   private next = 0;
+  /** The furthest second reached. After a pause the song goes back a little, and a roll is not paid twice. */
+  private front = -9;
   private half: { note: Note; index: number; hand: Hand; t: number } | null = null;
 
   constructor(readonly chart: Chart, readonly level: number) {}
@@ -50,6 +52,7 @@ export class Round {
   /** Lanterns that have gone by. Call it every frame after the strokes of the frame, which may be a little older. */
   advance(t: number): News[] {
     const news: News[] = [], { notes } = this.chart;
+    this.front = Math.max(this.front, t);
     while (this.next < notes.length && (notes[this.next].grade || notes[this.next].t + this.reach < t)) {
       const note = notes[this.next];
       if (!note.grade) { this.settle(note, 'miss'); news.push({ kind: 'miss', note, index: this.next, off: null }); }
@@ -79,7 +82,7 @@ export class Round {
       return { kind: 'hit', note, index: at, grade, off, hand };
     }
     const roll = rolls.find((r) => t >= r.t - 0.08 && t <= r.end + 0.08);
-    if (roll) { roll.hits++; this.rolled++; return { kind: 'roll', roll }; }
+    if (roll) { if (t > this.front - 0.25) { roll.hits++; this.rolled++; } return { kind: 'roll', roll }; }
     // The wrong hand ends the row, so that beating with both hands all the time is no way to the top. Drumming into a rest is free.
     if (notes.slice(Math.max(0, this.next - 1), this.next + 8).some((n) => n.hand !== 'B' && n.hand !== hand && Math.abs(n.t - t) <= w.good)) this.combo = 0;
     return { kind: 'stray', hand };
