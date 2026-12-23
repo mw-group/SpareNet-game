@@ -31,6 +31,7 @@ const LAUNCH = [
   { id: 'saltwind', title: 'Saltwind Flyers', blurb: 'Fly small aeroplanes between ten islands: twelve jobs for the club, or a free sky.', category: 'casual', orientation: 'landscape', a: '#24506e', b: '#f0b13c', minutes: 15 },
   { id: 'windbend', title: 'Windbend', blurb: 'Race motorbikes over six roads, from a sunny cape to a snowy pass. Alone, two on one screen, or online with friends.', category: 'sports', orientation: 'landscape', a: '#1f6470', b: '#f2662e', minutes: 6, players: 4, online: true },
   { id: 'rumble-alley', title: 'Rumble Alley', blurb: 'Ten-pin bowling with four animal friends in four alleys. Alone, two to four on one device, or online.', category: 'sports', orientation: 'portrait', a: '#3b2a5c', b: '#f2a03d', minutes: 6, players: 4, online: true },
+  { id: 'upstairs-billiards', title: 'Upstairs Billiards', blurb: 'Eight-ball and nine-ball in a quiet room above the street. Play three regulars, a friend beside you, or a friend online; 30 trick shots.', category: 'sports', orientation: 'landscape', a: '#1d4a3a', b: '#c9833f', minutes: 8, players: 2, online: true },
 ];
 
 export async function seed(db: Db, opts: { demo?: boolean } = {}): Promise<void> {
