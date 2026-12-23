@@ -42,6 +42,7 @@ const LAUNCH = [
   { id: 'answer-isle', title: 'Answer Isle', blurb: 'Mend a small island ten minutes a day, until somebody answers the evening ferry again. Garden, fish, and get to know eight neighbours.', category: 'casual', orientation: 'portrait', a: '#4fb0c0', b: '#e2573f', minutes: 10 },
   { id: 'red-pencil', title: 'The Red Pencil', blurb: 'Snowed in at a mountain inn, a proofreader strikes out the one line that cannot be true. Three gentle mysteries about seven guests, a silent bell and a missing page.', category: 'story', orientation: 'portrait', a: '#16305e', b: '#c23a30', minutes: 20 },
   { id: 'sumlight', title: 'Sumlight', blurb: 'Climb a dark tower where every lock, bridge and spell is a formula, at the school year you choose, from first grade to the end of high school.', category: 'puzzle', orientation: 'portrait', a: '#2c1f4a', b: '#f0a63c', minutes: 12 },
+  { id: 'lost-tower', title: 'The Lost-Property Tower', blurb: 'Thirty floors of lost things and no luck at all: every fight costs exactly what it says. Read the monsters, spend your keys well, beat the Demon King and bring the princess home.', category: 'strategy', orientation: 'portrait', a: '#2a2140', b: '#e0a94a', minutes: 30 },
 ];
 
 export async function seed(db: Db, opts: { demo?: boolean } = {}): Promise<void> {
