@@ -45,8 +45,10 @@ export class View {
       }
       // Grows and moves without jumps.
       s.g += (q.g - s.g) * Math.min(1, dt * 3); s.y += (q.y - s.y) * Math.min(1, dt * 9);
-      const g = 0.12 + 0.88 * Math.sqrt(Math.max(0, s.g)), line = k.id === 'lily' ? box.surface(q.x) : -1, foot = line >= 0 ? line + 1 : s.y + (tree ? 2 : 1);
-      s.a.scaleX = g * (q.flip ? -1 : 1); s.a.scaleY = g; s.a.x = px(q.x + 0.5); s.a.y = py(foot) + (s.a.height * g) / 2;
+      let g = 0.12 + 0.88 * Math.sqrt(Math.max(0, s.g)); const line = k.id === 'lily' ? box.surface(q.x) : -1, foot = line >= 0 ? line + 1 : s.y + (tree ? 2 : 1);
+      if (tree) g = Math.min(g, (foot * CELL + 6) / s.a.height); // the lid keeps the crowns down
+      s.a.scaleX = g * (q.flip ? -1 : 1); s.a.scaleY = g; const side = tree ? Math.max(0, (W * CELL) / 2 - s.a.width * g * 0.46) : 1e9; s.a.x = Math.max(-side, Math.min(side, px(q.x + 0.5))); // crowns stay behind the glass
+      s.a.y = py(foot) + (s.a.height * g) / 2;
       if (k.id === 'weed') s.a.angle = Math.sin(this.time * 0.6 + q.x) * 2.5;
       s.a.alpha = (q.bad > 6 ? Math.min(1, q.g * 2) : 1) * (k.id === 'weed' ? 0.75 : 1);
     }

@@ -65,7 +65,7 @@ export class Box {
     const y = Math.round(s.y), under = g.at(x, y + 1);
     if (under === AIR || under === WATER) return;
     this.seeds.splice(i, 1);
-    if (under !== BUILT && under !== SOLID) this.plant(x, Math.min(H - 1, y + 1), s.tree);
+    if (under !== BUILT && under !== SOLID) this.plant(s.tree ? Math.max(15, Math.min(W - 16, x)) : x, Math.min(H - 1, y + 1), s.tree);
   }
   /** What comes up here is up to the ground. */
   suits(x: number, y: number, tree: boolean): number {

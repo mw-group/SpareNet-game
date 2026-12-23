@@ -70,7 +70,7 @@ export class Play {
     if (k) this.kinds[t] = k;
     this.choose(t, true); hear(this.ctx, 'tap'); this.say(this.tr(TOOLS_T[k || t]));
   }
-  private turnHour(): void { hear(this.ctx, 'evening', 0.7); this.box.hour = ((this.box.hour + 1) % 4) as Hour; this.sound.hour(this.box.hour); this.say(this.tr(HOURS[this.box.hour])); }
+  private turnHour(): void { hear(this.ctx, 'evening', { volume: 0.7 }); this.box.hour = ((this.box.hour + 1) % 4) as Hour; this.sound.hour(this.box.hour); this.say(this.tr(HOURS[this.box.hour])); }
   private snap(): void { this.undos.push(this.box.keep('')); if (this.undos.length > 12) this.undos.shift(); }
   private undo(): void {
     const k = this.undos.pop(); hear(this.ctx, k ? 'back' : 'tap'); if (!k) return;
@@ -98,10 +98,10 @@ export class Play {
         const far = Math.hypot(gx - last.x, gy - last.y), n = Math.max(1, Math.min(24, Math.ceil(far / 3)));
         for (let k = 1; k <= n; k++) {
           const ax = last.x + ((gx - last.x) * k) / n, ay = last.y + ((gy - last.y) * k) / n;
-          if (tool === 'spade') box.dig(ax, ay, 4.4); else box.ground.pour(ax, ay, 4, grain!, Math.min(0.5, (tool === 'water' ? 9 : 7) * dt) / Math.sqrt(n) + 0.02);
+          if (tool === 'spade') { if (box.dig(ax, ay, 4.4) && (this.sowed -= dt / n) <= 0) { this.sowed = 0.34; hear(ctx, 'dig', { volume: 0.8 }); } } else box.ground.pour(ax, ay, 4, grain!, Math.min(0.5, (tool === 'water' ? 9 : 7) * dt) / Math.sqrt(n) + 0.02);
         }
         this.sound.pour(tool);
-      } else if (tool === 'seed') { if ((this.sowed -= dt) <= 0) { this.sowed = 0.16; box.sow(Math.max(1, Math.min(W - 2, gx + (Math.random() - 0.5) * 9)), gy, false); hear(ctx, 'seed', 0.5); } }
+      } else if (tool === 'seed') { if ((this.sowed -= dt) <= 0) { this.sowed = 0.16; box.sow(Math.max(1, Math.min(W - 2, gx + (Math.random() - 0.5) * 9)), gy, false); hear(ctx, 'seed', { volume: 0.5 }); } }
       else if (tool === 'tree') { if (pressed) { box.sow(gx, gy, true); hear(ctx, 'seed'); } }
       else this.preview(gx, gy);
       this.last = { x: gx, y: gy };
@@ -144,7 +144,7 @@ export class Play {
     if (first) all.push(ctx.world.spawn({ x: 34, y: y + 18, text: { text: this.tr(UI.first), size: 18, color: PAL.warm, font: 'text' }, layer: 73 }));
     all.push(b.way === 'glow' ? ctx.world.spawn({ x: -wide / 2 + 48, y, shape: { kind: 'circle', radius: 9, color: '#d8e04a' }, layer: 73 }) : still(ctx, -wide / 2 + 50, y, b.sheet, b.row * 4, 74, 60, 73));
     for (const q of all) { const to = q.alpha; q.alpha = 0; void q.tween({ alpha: to }, 0.3); }
-    this.toast = { all, left: first ? 4.5 : 2.6 }; hear(ctx, first ? 'new' : 'came', 0.8);
+    this.toast = { all, left: first ? 4.5 : 2.6 }; hear(ctx, first ? 'new' : 'came', { volume: 0.8 });
   }
   private showGuide(): void {
     for (const a of this.tip) a.kill();
@@ -175,7 +175,7 @@ export class Play {
   /** Only the box, for looking and for a picture. */
   private look(on: boolean): void {
     this.bare = on; hear(this.ctx, 'tap'); this.closePicker();
-    for (const a of this.hud.all) a.visible = !on;
+    for (const a of [...this.hud.all, ...(this.toast?.all ?? [])]) a.visible = !on;
     if (on) this.say(this.tr(UI.look));
   }
   save(): void { this.ctx.save.set('box' + this.slot, this.box.keep('')); this.ctx.save.set('known', [...this.box.known]); }
@@ -191,7 +191,7 @@ export class Play {
     box.update(Math.min(dt, 0.05)); this.view.update(dt); this.sound.update(dt); this.advance();
     for (const n of box.take()) {
       if (n.what === 'came') { const s = n.guest.s, first = n.first; this.queue.push(() => this.announce(s, first)); if (first) ctx.platform.event('level_complete', { guest: BEASTS[s].id }); }
-      else if (n.what === 'left') this.say(this.tr(UI.left).replace('#', this.tr(BEASTS_T[BEASTS[n.s].id][0]))); else if (n.what === 'sprout') hear(ctx, 'sprout', 0.35);
+      else if (n.what === 'left') this.say(this.tr(UI.left).replace('#', this.tr(BEASTS_T[BEASTS[n.s].id][0]))); else if (n.what === 'sprout') hear(ctx, 'sprout', { volume: 0.35 });
     }
     if (this.toast) { if ((this.toast.left -= dt) <= 0) { for (const a of this.toast.all) void a.tween({ alpha: 0 }, 0.3).then(() => a.kill()); this.toast = null; } } else if (!this.bare) this.queue.shift()?.();
     if (this.labelLeft > 0 && (this.labelLeft -= dt) <= 0) { for (const a of this.label) a.kill(); this.label = []; }

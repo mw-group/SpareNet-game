@@ -28,7 +28,7 @@ export const BEASTS_T: Record<string, [T, T, T]> = {
   kingfisher: [t('Kingfisher', 'かわせみ', '翠鸟'), t('a good pond with a willow or birch', '大きめの池と、柳か白樺', '大一点的池塘，加上柳树或白桦'), t('Blue for one second, then gone.', '一秒だけ青くて、もういない。', '蓝光一闪，就不见了。')],
   turtle: [t('Pond turtle', 'ぬまがめ', '池龟'), t('a good pond with a sandy edge and a lily or weed', '砂の岸がある大きめの池と、水草かすいれん', '有沙岸的大池塘，加上睡莲或水草'), t('Has seen boxes come and go.', '箱がいくつも変わるのを見てきた。', '见过不少箱子来来去去。')],
   otter: [t('Otter', 'かわうそ', '水獭'), t('a large deep lake with a willow', '大きくて深い湖と、柳', '又大又深的湖和一棵柳树'), t('Works two hours a day and plays the rest.', '働くのは一日二時間。あとは遊び。', '一天干两个小时活，其余时间都在玩。')],
-  firefly: [t('Fireflies', 'ほたる', '萤火虫'), t('a night with grass and water', '夜と、草と、水', '夜晚、草地和水'), t('Talk with light, mostly about each other.', '光でおしゃべり。だいたい、うわさ話。', '用光聊天，聊的多半是彼此。')],
+  firefly: [t('Firefly', 'ほたる', '萤火虫'), t('a night with grass and water', '夜と、草と、水', '夜晚、草地和水'), t('Talks with light, mostly about the other fireflies.', '光でおしゃべり。だいたい、うわさ話。', '用光聊天，聊的多半是彼此。')],
   owl: [t('Tawny owl', 'ふくろう', '灰林鸮'), t('a night and an oak or pine', '夜と、ならか松の木', '夜晚，还有橡树或松树'), t('Asks who, never waits for the answer.', '「だれ？」と聞くが、答えは待たない。', '总问“谁”，从不等回答。')],
   snowhare: [t('Snow hare', 'ゆきうさぎ', '雪兔'), t('snow on the ground', '積もった雪', '地上的积雪'), t('Is there. Look for the ears.', 'ちゃんといる。耳をさがして。', '它在的，找找耳朵。')],
   penguin: [t('Penguin', 'ペンギン', '企鹅'), t('snow beside a pond', '池のそばの雪', '池塘边的雪'), t('Dressed for dinner since breakfast.', '朝から晩ごはん用の服を着ている。', '从早饭起就穿好了晚宴的衣服。')],

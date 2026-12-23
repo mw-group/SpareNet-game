@@ -52,7 +52,7 @@ export class Panel {
   area(x: number, y: number, w: number, h: number, fn: () => void, parts: Actor[] = []): Button { const b = { x, y, w, h, fn, on: true, parts }; this.buttons.push(b); return b; }
   press(x: number, y: number): boolean {
     if (!this.open || this.wait > 0) return false;
-    const b = this.buttons.find((q) => q.on && Math.abs(x - q.x) <= q.w / 2 + 3 && Math.abs(y - q.y) <= q.h / 2 + 3);
+    const b = this.buttons.filter((q) => q.on && Math.abs(x - q.x) <= q.w / 2 + 3 && Math.abs(y - q.y) <= q.h / 2 + 3).pop(); // the last one lies on top
     if (!b) return false;
     this.push(b);
     return true;
