@@ -15,8 +15,8 @@ const ROOF = { x: -21, z: -46 };
 export function view(s: Scene, w: World): View {
   const g = s.stage, h = w.hero, c = coast(w), house = SPOTS.find((q) => q.id === 'femke')!; let ring = 0, roll = 0;
   const near = (q: { x: number; z: number }, far: number, r = 3): boolean => Math.hypot(q.x - h.x, q.z - h.z) < far && s.seen(q.x, q.z, r), put = (it: Thing, on: boolean): boolean => { show(it, on); return on; };
-  const bell = g.add('m3-bell', { x: MARK.x - 1.54, y: MARK.y + 14.6, z: MARK.z }), boat = g.add('m3-rowboat', { visible: false }), oars = [1, -1].map((side) => ({ side, it: g.add('m3-oar', { visible: false }) })); let reach = -78, sink = 2;
-  const shutters = c.doors.map((d) => ({ d, it: g.add('m3-shutter', { x: d.x, y: d.room.y + 1.38, z: d.z, ry: d.room.ry }) }));
+  const bell = g.add(s.wrap('m3-bell'), { x: MARK.x - 1.54, y: MARK.y + 14.6, z: MARK.z }), boat = g.add('m3-rowboat', { visible: false }), oars = [1, -1].map((side) => ({ side, it: g.add('m3-oar', { visible: false }) })); let reach = -78, sink = 2;
+  const shutters = c.doors.map((d) => ({ d, it: g.add(s.wrap('m3-shutter'), { x: d.x, y: d.room.y + 1.38, z: d.z, ry: d.room.ry }) }));
   // Smoke over a roof, lamps along the outermost rocks and one far out at sea.
   g.model('puff', [{ kind: 'sphere', radius: 0.5, color: '#efe8ddb0', bright: true }], 'clear');
   const smoke = [0, 1, 2, 3].map(() => g.add('puff', { x: ROOF.x, z: ROOF.z, visible: false }));
@@ -29,17 +29,17 @@ export function view(s: Scene, w: World): View {
   if (w.did('thanks-ebba') && w.did('thanks-femke')) {
     const a = house.ry! / DEG, side = (u: number, v: number): { x: number; y: number; z: number } => ({ x: house.x + Math.cos(a) * u + Math.sin(a) * v, y: house.y!, z: house.z - Math.sin(a) * u + Math.cos(a) * v }), e = side(1.5, 0);
     guests.push({ it: g.add('m2-ebba', { ...e, ry: house.ry! - 60 }), x: e.x, z: e.z });
-    for (let i = 0; i < 2; i++) { const p = side(2.9, -0.4 - i * 1.3), it = g.add('m2-peat', { ...p, ry: i * 40 }); it.scale(0.45); guests.push({ it, x: p.x, z: p.z }); }
+    for (let i = 0; i < 2; i++) { const p = side(2.9, -0.4 - i * 1.3), it = g.add(s.wrap('m2-peat'), { ...p, ry: i * 40 }); it.scale(0.45); guests.push({ it, x: p.x, z: p.z }); }
   }
   return {
-    lit: (pane) => ({ 'm3-house-a': [...pane(1.22, 4.4, 2.03, 0.7, 0.7), ...pane(0, 4.4, -2.03, 0.7, 0.7, 180)], 'm3-house-b': [...pane(1.62, 4.4, 2.13, 0.7, 0.7), ...pane(0, 4.4, -2.13, 0.7, 0.7, 180)] }),
+    lit: (pane) => ({ 'm3-house-a': [...pane(1.22, 4.4, 2.1, 0.7, 0.7), ...pane(0, 4.4, -2.1, 0.7, 0.7, 180)], 'm3-house-b': [...pane(1.62, 4.4, 2.2, 0.7, 0.7), ...pane(0, 4.4, -2.2, 0.7, 0.7, 180)] }),
     far: /^m3-(room|gate|wall-long|wall-end|jetty|stack-a|stack-b|wreck)/,
     plant(kind, r, long, _bloom, roll, x, z) {
       if (!['grass', 'dry', 'wood', 'sand'].includes(kind) || w.ground.at(x, z) < 2.9) return null;
       if (kind === 'wood') return r > 0.93 ? ['tuft', 0.9 + roll * 0.55, '#b9d8b0'] : null;
       return long * 0.5 <= r ? null : r > 0.4 ? ['tuft', 0.9 + roll * 0.55, '#ffe9b0'] : ['m3-dune', 0.55 + roll * 0.4];
     },
-    spot: (q, y) => (q.kind === 'tidepost' || q.kind === 'wheel' ? g.add('m3-' + q.kind, { x: q.x, y, z: q.z, ry: q.ry ?? 0 }) : null),
+    spot: (q, y) => (q.kind === 'tidepost' || q.kind === 'wheel' ? g.add(s.one('m3-' + q.kind), { x: q.x, y, z: q.z, ry: q.ry ?? 0 }) : null),
     clip(who, clip) {
       if (who instanceof Foe) return who.hid ? 'hide' : who.kind === 'gull' && who.lift > 0.25 && (clip === 'idle' || clip === 'walk') ? 'fly' : null;
       return who.id !== 'tenant' ? null : clip === 'talk' || w.did('letter-tenant') || Math.hypot(who.x - h.x, who.z - h.z) > 9 ? 'idle' : 'hide';

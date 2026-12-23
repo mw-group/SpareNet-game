@@ -15,10 +15,10 @@ import { briarOf, type World } from "./world";
 const DEG = 180 / Math.PI;
 const CELL = 50, CELLS = (2 * EDGE) / CELL, TURF = 16;
 /** Nearer than this the full scenery is shown, beyond it only what is large. */
-const NEAR = 42, FAR_SHAPE: Record<string, string> = { "m2-slab-c": "m2-far-slab" };
+const NEAR = 42;
 const FAR_TOO = /^(rock-c|old|house|station|mill|tower|light|hall|wall-long|wall-end|hut|bridge|pier|menhir|briar|m2-slab-a|m2-pump|m2-mouth|m2-wall-(long|end)|m2-crane|m2-gatepost|m2-heap)/;
 /** What stands far away in the place of a model: a file of its own, or the model itself if it is large. */
-const farOf = (m: string, more?: RegExp): string => { const q = /^m\d-/.test(m) ? m.replace(/^(m\d-)/, "$1far-") : "far-" + m; return FAR_SHAPE[m] ?? (q !== m && MODELS[q] ? q : FAR_TOO.test(m) || more?.test(m) ? m : ""); };
+const farOf = (m: string, more?: RegExp): string => { const q = /^m\d-/.test(m) ? m.replace(/^(m\d-)/, "$1far-") : "far-" + m; return q !== m && MODELS[q] ? q : FAR_TOO.test(m) || more?.test(m) ? m : ""; };
 /** The figure of every kind of foe, how many of a kind are drawn at the same time, metres per second at which its walk looks right. */
 const FIGURES: Record<FoeKind, [model: string, most: number, stride: number]> = { thornling: ["thornling", 6, 1.3], stump: ["stump", 2, 1.6], crab: ["m2-crab", 3, 1.9], lantern: ["m2-lantern", 3, 1.3], pincer: ["m3-crab", 3, 1.9], gull: ["m3-gull", 4, 1.3], boar: ["m4-boar", 3, 1.9], owl: ["m4-owl", 3, 1.3] };
 /** The marks on the ground before a blow; a kind of blow without one of its own gets that of the leap. */
@@ -132,7 +132,7 @@ export class Scene {
       if (s.kind === "letterbox") o.it = g.add(s.model ?? this.wrap("letterbox"), { x: s.x, y, z: s.z, ry });
       if (s.kind === "chest") { o.model = world.did(s.id) ? "chest-open" : "chest"; o.it = g.add(this.wrap(o.model), { x: s.x, y, z: s.z, ry }); }
       if (s.kind === "person") { o.it = g.add(s.model ?? (land === 1 ? s.id : `m${land}-${s.id === "pepper" ? "goat" : s.id}`), { x: s.x, y, z: s.z, ry }); o.extra = g.add("shade", { x: s.x, y: y + 0.04, z: s.z, rx: 90, scale: 1.2 }); }
-      if (s.kind === "read" && s.model) o.it = g.add(s.model, { x: s.x, y, z: s.z, ry });
+      if (s.kind === "read" && s.model) o.it = g.add(this.one(s.model), { x: s.x, y, z: s.z, ry });
       if (s.kind === "dummy") o.it = g.add(this.wrap("dummy"), { x: s.x, y, z: s.z, ry });
       if (s.kind === "heart" && !world.did(s.id)) { const [bx, by, bz, bry, size] = briarOf(s, world.ground), it = g.add(this.wrap("briar"), { x: bx, y: by, z: bz, ry: bry }); it.scale(size); this.briars.push({ it, id: s.id, x: bx, z: bz, y: by, sink: 0, far: false }); }
       if (s.kind === "bell") { o.it = g.add(this.wrap("bell"), { x: s.x, y, z: s.z, ry }); o.extra = g.add(this.wrap("bell-cup"), { x: s.x, y: y + 1.84, z: s.z, ry }); }
@@ -150,8 +150,8 @@ export class Scene {
     // Lamps behind the windows at night.
     // The houses stand mirrored as against their files.
     // The painted houses have warm panes of their own: they need only a breath of light on top.
-    const core = land === 1 ? "#ffb85060" : land === 2 ? "#ff8c20b0" : "#ffd27ae0";
-    const pane = (left: number, y: number, z: number, w: number, h: number, to = 0): Part[] => { const x = -left, turn = -to, a = turn / DEG, c = (q: number, up: number, color: string): Part => ({ kind: "plate", points: [[-w * q, -h * q], [w * q, -h * q], [w * q, h * q], [-w * q, h * q]], depth: 0.01, color, bright: true, at: [x + Math.sin(a) * up, y, z + Math.cos(a) * up], turn: [0, turn, 0] }); return land < 3 ? [c(0.46, 0.1, core)] : [c(0.46, 0.1, core), c(0.62, 0.14, "#ffb24a50"), c(0.95, 0.18, "#ff9a3a22")]; };
+    const core = land === 1 ? "#ffb85060" : land < 4 ? "#ff8c20b0" : "#ffd27ae0";
+    const pane = (left: number, y: number, z: number, w: number, h: number, to = 0): Part[] => { const x = -left, turn = -to, a = turn / DEG, c = (q: number, up: number, color: string): Part => ({ kind: "plate", points: [[-w * q, -h * q], [w * q, -h * q], [w * q, h * q], [-w * q, h * q]], depth: 0.01, color, bright: true, at: [x + Math.sin(a) * up, y, z + Math.cos(a) * up], turn: [0, turn, 0] }); return land < 4 ? [c(0.46, 0.1, core)] : [c(0.46, 0.1, core), c(0.62, 0.14, "#ffb24a50"), c(0.95, 0.18, "#ff9a3a22")]; };
     const LIT = this.view.lit?.(pane) ?? {};
     for (const p of world.houses) if (LIT[p.model]) { const n = "lit-" + p.model; g.model(n, LIT[p.model], "glow"); const it = g.add(n, { x: p.x, y: p.y, z: p.z, ry: p.ry, visible: false }); it.scale(p.size); this.lit.push({ it, x: p.x, z: p.z }); }
     if (world.did("home5")) this.roses = new Roses(this, world, true);
@@ -162,6 +162,8 @@ export class Scene {
   }
   /** The brambles open into roses. */
   bloom(): void { this.roses ??= new Roses(this, this.world, false); }
+  /** What a model is placed under: those of the sheet as built ones. */
+  one(name: string): string { return PAINTED.has(name) ? this.wrap(name) : name; }
   /** Placed files cannot change into one another, built models can; and only these take their texture from the sheet. */
   wrap(name: string): string { this.stage.model("+" + name, [{ kind: "glb", name, bright: true }], PAINTED.has(name) ? this.sheet : {}); return "+" + name; }
 
