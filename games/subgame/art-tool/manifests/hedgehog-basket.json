@@ -180,6 +180,66 @@
       "plain": true
     },
     {
+      "name": "hogBody",
+      "file": "assets/hogBody.png",
+      "size": [
+        150,
+        124
+      ],
+      "plain": true,
+      "ref": "hedgehog",
+      "refUse": "part",
+      "prompt": "The hedgehog of the reference in the same side view facing right, but without any legs, feet or arms: dark brown spines, round cream belly that closes in a clean smooth rounded edge at the bottom, cream face with the small black nose and the open black eye. No legs, no feet, no arms, nothing on its back. It will be one part of a jointed paper puppet: only this part, nothing else. Style: polished hand-painted casual mobile game art, autumn forest colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo."
+    },
+    {
+      "name": "hogNap",
+      "file": "assets/hogNap.png",
+      "size": [
+        150,
+        124
+      ],
+      "plain": true,
+      "ref": "hedgehog",
+      "refUse": "part",
+      "prompt": "The hedgehog of the reference in the same side view facing right, without any legs, feet or arms, its eye happily closed as one curved line and a small smile: dark brown spines, round cream belly that closes in a clean smooth rounded edge at the bottom. The same size and outline as in the reference. No legs, no feet, no arms, nothing on its back. It will be one part of a jointed paper puppet: only this part, nothing else. Style: polished hand-painted casual mobile game art, autumn forest colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo."
+    },
+    {
+      "name": "hogLeg",
+      "file": "assets/hogLeg.png",
+      "size": [
+        34,
+        34
+      ],
+      "plain": true,
+      "ref": "hedgehog",
+      "refUse": "part",
+      "prompt": "One single short hind leg of the hedgehog of the reference in side view facing right: a small round brown thigh above, below it a small cream foot with little toes pointing to the right. No body, no head, no spines. It will be one part of a jointed paper puppet: only this part, nothing else. Style: polished hand-painted casual mobile game art, autumn forest colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo."
+    },
+    {
+      "name": "hogArm",
+      "file": "assets/hogArm.png",
+      "size": [
+        40,
+        22
+      ],
+      "plain": true,
+      "ref": "hedgehog",
+      "refUse": "part",
+      "prompt": "One single short front arm of the hedgehog of the reference, stretched out to the right: the round shoulder end at the left, a small cream paw with little fingers at the right end. No body, no head, no spines. It will be one part of a jointed paper puppet: only this part, nothing else. Style: polished hand-painted casual mobile game art, autumn forest colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo."
+    },
+    {
+      "name": "hogBall",
+      "file": "assets/hogBall.png",
+      "size": [
+        124,
+        120
+      ],
+      "plain": true,
+      "ref": "hedgehog",
+      "refUse": "part",
+      "prompt": "The hedgehog of the reference rolled up into a tight round ball in side view: dark brown spines all around, only the small black nose and a bit of the cream face peeping out in the middle of the ball. No legs, no feet, no ears sticking out. It will be one part of a jointed paper puppet: only this part, nothing else. Style: polished hand-painted casual mobile game art, autumn forest colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo."
+    },
+    {
       "name": "basket",
       "file": "assets/basket.png",
       "size": [
@@ -254,7 +314,7 @@
       ],
       "prompt": "One very long wide plank of dark brown wood with bark along its lower edge, lying from left to right, seen straight from the front, calm fine grain, two small green moss tufts at the far left and far right end, completely blank. Only this object, no people, no scenery. Style: polished hand-painted casual mobile game art, autumn forest colours, soft warm light from the upper left, rich material texture, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
       "plain": true,
-      "transparent": false
+      "fill": true
     },
     {
       "name": "tray",

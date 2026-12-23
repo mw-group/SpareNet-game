@@ -2,7 +2,8 @@
 
 import type { Actor, Ctx } from '../../../engine/api/core';
 import { BOARDS } from './boards';
-import { BROWN, CREAM, GREEN, Group, H, INK, L, PLUM, RED, Stage, W } from './kit';
+import { CREAM, GREEN, Group, H, INK, L, PLUM, RED, Stage, W } from './kit';
+import * as FX from './effects';
 import { chip, look, type Part } from './look';
 
 /** `best` holds points, `stars` stars, both by level. */
@@ -11,7 +12,7 @@ export const progress = (ctx: Ctx): Progress => ctx.save.get<Progress>('progress
 export const total = (p: Progress): number => p.best.reduce((sum, v) => sum + (v || 0), 0);
 export const nextLevel = (p: Progress): number => Math.min(p.open, BOARDS.length);
 /** Colours of the three tools. */
-export const TOOL_COLORS = { turn: GREEN, pick: '#c8641a', sign: PLUM };
+export const TOOL_COLORS = { turn: GREEN, pick: RED, sign: PLUM };
 
 let musicOn = false;
 export function startMusic(ctx: Ctx): void {
@@ -20,13 +21,9 @@ export function startMusic(ctx: Ctx): void {
   ctx.audio.music('forest', { volume: 0.28 });
 }
 
-/** Moss with a few lighter tufts. */
+/** The forest floor under every board and list. */
 export function moss(s: Stage): void {
-  s.box(0, 0, W + 40, H + 40, '#5d7d4a', L.back);
-  for (let i = 0; i < 8; i++) for (let k = 0; k < 14; k++) {
-    const x = -340 + i * 100 + (k % 2) * 50 + ((i * 7 + k * 3) % 5) * 6, y = -650 + k * 102 + ((i * 3 + k * 5) % 4) * 8;
-    for (const d of [-1, 0, 1]) s.box(x + d * 7, y, 5, 18, '#6f9158', L.back, 2, -d * 24);
-  }
+  s.pic('bg-moss', 0, 0, L.back);
 }
 
 export class Panel {
@@ -35,7 +32,7 @@ export class Panel {
   private shade: Actor;
   private s: Stage;
 
-  constructor(s: Stage, height: number, title: string, color: string, width = 600) {
+  constructor(s: Stage, height: number, title: string, width = 600) {
     this.s = s;
     this.shade = s.box(0, 0, W + 40, H + 40, '#23304d', L.shade);
     this.shade.alpha = 0;
@@ -44,8 +41,8 @@ export class Panel {
     this.shade.onTap(() => undefined);
     const top = height / 2;
     this.parts = [
-      s.box(0, -9, width, height, '#00000040', L.panel, 26), s.box(0, 0, width, height, CREAM, L.panel, 26),
-      s.box(0, top, width - 110, 88, color, L.panel, 20), s.text(0, top, title, title.length > 20 ? 34 : 42, '#ffffff', L.panel + 1),
+      s.skin('panel', 0, 0, width, height, L.panel),
+      s.skin('banner', 0, top - 4, width - 60, 110, L.panel), s.sign(0, top + 2, title, title.length > 20 ? 34 : 44, CREAM, L.panel + 1),
     ];
   }
 
@@ -53,6 +50,10 @@ export class Panel {
     const a = this.s.text(x, y, text, size, color, L.panel + 1);
     this.parts.push(a);
     return a;
+  }
+
+  sign(x: number, y: number, text: string, size: number, color = INK): void {
+    this.parts.push(...this.s.line(x, y, text, size, color, L.panel + 1));
   }
 
   art(parts: Part[], x: number, y: number, scale = 1): Group {
@@ -75,16 +76,16 @@ export class Panel {
 }
 
 /** Two numbers as they stand on a turned leaf. */
-const numbers = (good: number, bad: number): Part[] => [['r', 0, 0, 88, 88, '#ead6aa', 14], ...chip('good', good ? 'full' : 'zero', -21), ...chip('bad', bad ? 'full' : 'zero', 22)];
+const numbers = (good: number, bad: number): Part[] => [['i', 'open', 0, 0, 92, 92], ...chip('good', good ? 'full' : 'zero', -21), ...chip('bad', bad ? 'full' : 'zero', 22)];
 
 export function showHelp(s: Stage, done: () => void): void {
-  const p = new Panel(s, 1120, s.say('help'), BROWN, 696);
+  const p = new Panel(s, 1120, s.say('help'), 696);
   const rows = [400, 226, 52, -122, -296], x = -252;
   rows.forEach((y, i) => p.text(78, y, s.say('help' + (i + 1)), s.lang === 'en' ? 24 : 25));
   for (const [row, good, bad] of [[0, 2, 1], [4, 1, 1]]) {
     p.art(numbers(good, bad), x, rows[row], 1.15);
-    p.text(x - 24, rows[row], String(good), 38, '#ffffff');
-    p.text(x + 25, rows[row], String(bad), 38, '#ffffff');
+    p.sign(x - 24, rows[row], String(good), 34, CREAM);
+    p.sign(x + 25, rows[row], String(bad), 34, CREAM);
   }
   p.art(look('leaf0'), x, rows[1]);
   p.art(look('good'), x, rows[2], 1.2);
@@ -95,15 +96,6 @@ export function showHelp(s: Stage, done: () => void): void {
 
 /** Leaves that sail down over the whole screen, for the title. */
 export function falling(s: Stage): void {
-  const leaves = Array.from({ length: 9 }, (_, i) => {
-    const g = new Group(s.ctx, look('leaf' + (i % 4)), 0, 0, L.soil);
-    g.scale = 0.42 + (i % 3) * 0.12;
-    return { g: g, x: -330 + i * 82, y: 700 - ((i * 317) % 1300), v: 40 + (i % 4) * 14, p: i * 1.7 };
-  });
-  s.each((dt) => leaves.forEach((l) => {
-    l.y -= l.v * dt;
-    if (l.y < -740) l.y = 740;
-    l.g.angle = Math.sin(s.ctx.time.now + l.p) * 40 + l.p * 30;
-    l.g.at(l.x + Math.sin(s.ctx.time.now * 0.8 + l.p) * 40, l.y);
-  }));
+  s.fx.emitter(FX.falling, { x: 0, y: H / 2 + 20, rate: 0.9, layer: L.leaf });
+  s.fx.emitter(FX.motes, { x: 0, y: 200, rate: 3, layer: L.soil });
 }

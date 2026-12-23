@@ -3,9 +3,11 @@
 // rules.ts   the board, the moves and the reasoning, without any drawing
 // boards.ts  the 40 boards, chosen by make-boards.mjs and proved by check-boards.mjs
 // words.ts   every word in English, Japanese and Chinese
-// look.ts    leaves, mushrooms and the hedgehog drawn from shapes, replaced one by one by pictures
+// look.ts    every picture with its size on screen
+// effects.ts particles for every event
 // kit.ts     colours, animation and buttons
 // pieces.ts  the forest floor, panels, help and the saved progress
+// hog.ts     the hedgehog: walks, hops, points, rolls up
 // play.ts    the game scene
 // main.ts    the title, the list of levels, and the game itself
 
@@ -13,6 +15,7 @@ import { defineGame, type Ctx } from '../../../engine/api/core';
 import { BOARDS } from './boards';
 import { BROWN, CREAM, easeBack, GREEN, Group, H, INK, L, PLUM, RED, Stage, W } from './kit';
 import { IMAGES, look } from './look';
+import { Hog } from './hog';
 import { falling, moss, nextLevel, progress, showHelp, startMusic, total } from './pieces';
 import { playScene } from './play';
 
@@ -24,29 +27,36 @@ const start = (ctx: Ctx, level: number): void => {
 function titleScene(ctx: Ctx): void {
   const s = new Stage(ctx);
   startMusic(ctx);
-  moss(s);
+  s.pic('bg-title', 0, 0, L.back);
   falling(s);
   const saved = progress(ctx);
-  // The hedgehog walks on the spot with its load.
-  const art: [Group, number, number][] = [[new Group(ctx, look('hedgehog'), 0, 0, L.sign), 0, 0]];
-  for (const [x, y, k] of [[-74, 78, 0.95], [-6, 116, 1.1], [-124, 14, 0.8]]) { const g = new Group(ctx, look('good'), x, y, L.sign + 1); g.scale = k; art.push([g, x, y]); }
-  art[0][0].scale = 1.8;
-  s.box(0, 38, 470, 30, '#46633a', L.soil + 1, 15);
+  // The hedgehog walks through the clearing with its load, stops, looks round and hops.
+  const hog = new Hog(s, -150, 36, L.sign, 1.5);
+  for (const n of [1, 2, 3, 4, 8, 9]) hog.carry(n);
+  const stroll = async (): Promise<void> => {
+    for (let to = 130; ; to = -to) {
+      await hog.walk(to, 62);
+      await s.run(1.4, () => undefined);
+      await hog.hop(20);
+      hog.happy = true;
+      await s.run(1.6, () => undefined);
+      hog.happy = false;
+    }
+  };
+  void stroll();
   for (const [x, name] of [[-270, 'good'], [262, 'bad']] as const) { const g = new Group(ctx, look(name), x, 74, L.leaf); g.scale = 1.3; g.refresh(); }
-  s.each(() => { const t = ctx.time.now * 1.6, up = 3 * Math.sin(t * 2); for (const [g, x, y] of art) { g.angle = Math.sin(t) * 2; g.at(x, 142 + y + up); } });
 
-  const size = s.lang === 'en' ? 78 : s.lang === 'ja' ? 58 : 116;
-  const back = s.text(4, 486, s.say('title'), size, INK, L.hud);
-  const name = s.text(0, 492, s.say('title'), size, '#ffd27a', L.hud);
-  void s.run(0.5, (k) => { for (const a of [back, name]) a.scaleX = a.scaleY = Math.max(0.01, easeBack(k)); });
-  s.text(0, 396, s.say('subtitle'), 29, '#ffffff', L.hud);
+  const size = s.lang === 'en' ? 64 : s.lang === 'ja' ? 58 : 116;
+  const name = s.sign(0, 492, s.say('title'), size, CREAM, L.hud);
+  void s.run(0.5, (k) => { name.scaleX = name.scaleY = Math.max(0.01, easeBack(k)); });
+  s.text(0, 396, s.say('subtitle'), 31, CREAM, L.hud);
 
   const level = nextLevel(saved);
   s.button(0, -140, 460, 110, s.say('play', level), RED, L.hud, 'start', () => start(ctx, level));
   s.button(0, -266, 460, 88, s.say('levels'), BROWN, L.hud, 'levels', () => ctx.goto('levels'));
   s.button(-119, -378, 222, 80, s.say('help'), PLUM, L.hud, 'help', () => showHelp(s, () => undefined));
   s.button(119, -378, 222, 80, s.say('ranking'), PLUM, L.hud, 'ranking', () => ctx.platform.rank.show());
-  s.text(0, -470, s.say('total', total(saved)), 29, '#ffffff', L.hud);
+  s.text(0, -470, s.say('total', total(saved)), 29, CREAM, L.hud);
 }
 
 function levelsScene(ctx: Ctx): void {
@@ -54,14 +64,14 @@ function levelsScene(ctx: Ctx): void {
   startMusic(ctx);
   moss(s);
   const saved = progress(ctx);
-  s.box(0, 630, W + 40, 120, BROWN, L.hud - 2);
-  s.text(0, 626, s.say('levels'), 44, CREAM, L.hud);
+  s.skin('banner', 0, 622, 520, 104, L.hud - 2);
+  s.sign(0, 628, s.say('levels'), 46, CREAM, L.hud);
   BOARDS.forEach((_, i) => {
     const x = -272 + (i % 5) * 136, y = 494 - Math.floor(i / 5) * 128;
     const open = i < saved.open;
-    s.box(x, y - 7, 122, 112, open ? '#3f5733' : '#50703f', L.hud, 18);
-    const face = s.box(x, y, 122, 112, open ? CREAM : '#6f9158', L.hud + 1, 18);
-    s.text(x, y + 16, String(i + 1), 46, open ? INK : '#50703f', L.hud + 2);
+    const face = s.pic('tile', x, y, L.hud + 1);
+    if (!open) face.alpha = 0.4;
+    s.sign(x, y + (open ? 18 : 4), String(i + 1), 42, INK, L.hud + 2).alpha = open ? 1 : 0.55;
     if (open) for (let k = 0; k < 3; k++) {
       const g = new Group(ctx, look(k < (saved.stars[i] || 0) ? 'star' : 'nostar'), x + (k - 1) * 34, y - 32, L.hud + 2);
       g.scale = 0.58;
@@ -81,7 +91,10 @@ for (const name of ['tap', 'nope', 'leaf', 'sweep', 'pick', 'sign', 'unsign', 'o
 
 export default defineGame({
   screen: { width: W, height: H, orientation: 'portrait' },
-  assets: { images: IMAGES, sounds: sounds, music: { forest: 'forest.wav' } },
+  assets: {
+    images: IMAGES, sounds: sounds, music: { forest: 'forest.wav' },
+    fonts: { sign: 'sign.ttf', 'sign-zh': 'sign-zh.ttf', body: 'body.ttf' },
+  },
   actions: {
     left: { kind: 'button', label: '<', keys: ['ArrowLeft', 'KeyA'] },
     right: { kind: 'button', label: '>', keys: ['ArrowRight', 'KeyD'] },

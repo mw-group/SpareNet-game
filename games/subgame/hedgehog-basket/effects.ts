@@ -1,6 +1,6 @@
 // What every event in the forest looks like in particles: leaves, earth, a little gold.
 // Short, small and bright at the start, then falling or drifting away; nothing flickers.
-import type { ParticleDef } from '../../../../engine/api/fx';
+import type { ParticleDef } from '../../../engine/api/fx';
 
 /** A leaf is lifted: crumbs of earth and scraps of leaf. */
 export const lift: ParticleDef[] = [

@@ -2,7 +2,9 @@
 
 import type { Actor, Ctx } from '../../../engine/api/core';
 import { BOARDS } from './boards';
-import { BROWN, CREAM, clamp, easeBack, easeIn, easeOut, GOLD, GREEN, Group, INK, L, PLUM, RED, Stage, W } from './kit';
+import { BROWN, BUTTONS, CREAM, clamp, easeBack, easeIn, easeOut, GOLD, GREEN, Group, INK, L, PLUM, RED, Stage } from './kit';
+import { Hog } from './hog';
+import * as FX from './effects';
 import { CELL, chip, look } from './look';
 import { moss, Panel, progress, showHelp, startMusic, TOOL_COLORS, total } from './pieces';
 import { around, BAD, basket, certain, count, done, EMPTY, GOOD, goodLeft, badLeft, HEARTS, hidden, pick, pointsOf, read, sign, startOf, STONE, turn } from './rules';
@@ -11,6 +13,9 @@ type Tool = 'turn' | 'pick' | 'sign';
 const TOOLS: Tool[] = ['turn', 'pick', 'sign'];
 const HUD_Y = 622;
 const TRAY = -340;
+/** Where the hedgehog stands. */
+const HOME = -262;
+const FEET = -494;
 const TOOL_Y = -580;
 
 export function playScene(ctx: Ctx, data?: unknown): void {
@@ -29,7 +34,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
 
   // ── the board ──
   moss(s);
-  const size = Math.min(122, 680 / b.w, 856 / b.h), k0 = size / CELL;
+  const size = Math.min(122, 654 / b.w, 836 / b.h), k0 = size / CELL;
   const px = (i: number): number => ((i % b.w) - (b.w - 1) / 2) * size;
   const py = (i: number): number => 108 + ((b.h - 1) / 2 - Math.floor(i / b.w)) * size;
   const put = (name: string, i: number, layer: number, tags: string[] = []): Group => {
@@ -38,10 +43,11 @@ export function playScene(ctx: Ctx, data?: unknown): void {
     g.refresh();
     return g;
   };
-  s.box(0, 100, b.w * size + 22, b.h * size + 22, '#3f5733', L.back + 1, 26);
-  s.box(0, 108, b.w * size + 14, b.h * size + 14, '#7a5a38', L.back + 2, 22);
+  s.skin('frame', 0, 108, b.w * size + 56, b.h * size + 56, L.back + 2);
+  /** The ground of one place. */
+  const ground = (name: string, i: number, layer: number): Actor => s.pic(name, px(i), py(i), layer, (size - 3) / 94);
   const leaves: (Group | null)[] = b.kind.map((kind, i) => {
-    s.box(px(i), py(i), size - 5, size - 5, '#8d6b45', L.soil, 14);
+    ground('soil', i, L.soil);
     if (kind === STONE) { put('stone', i, L.soil + 1); return null; }
     const x = i % b.w, y = Math.floor(i / b.w);
     return put('leaf' + ((x * 5 + y * 11 + ((x * y) % 3)) % 4), i, L.leaf, ['leaf', 'leaf-' + i]);
@@ -50,7 +56,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
   /** Numbers on the turned leaves; they turn pale when nothing around is left to think about. */
   const told = new Map<number, Actor[]>();
   const tell = (i: number): void => {
-    s.box(px(i), py(i), size - 5, size - 5, '#f3e3c0', L.soil + 1, 14);
+    ground('open', i, L.soil + 1);
     const good = count(b, i, GOOD), bad = count(b, i, BAD), parts: Actor[] = [];
     if (!b.hides[i] && !good && !bad) return;
     ([['good', good, -21, 1], ['bad', bad, 22, 2]] as const).forEach(([kind, n, dx, hide]) => {
@@ -58,13 +64,13 @@ export function playScene(ctx: Ctx, data?: unknown): void {
       const g = new Group(ctx, chip(kind, secret ? 'unknown' : n ? 'full' : 'zero'), px(i) + dx * k0, py(i), L.number);
       g.scale = k0;
       g.refresh();
-      parts.push(...g.parts.map((p) => p.a), s.text(px(i) + dx * k0, py(i), secret ? '?' : String(n), 35 * k0, secret || n ? '#ffffff' : '#a58a55', L.number + 1));
+      parts.push(...g.parts.map((p) => p.a), s.sign(px(i) + dx * k0, py(i), secret ? '?' : String(n), 31 * k0, secret || n ? CREAM : BROWN, L.number + 1));
     });
     told.set(i, parts);
   };
   const showTold = (): void => told.forEach((parts, i) => {
     const over = !around(b, i).some((k) => state.view[k] === 'closed');
-    for (const a of parts) a.alpha = over ? 0.38 : 1;
+    for (const a of parts) a.alpha = over ? 0.4 : 1;
   });
   /** The leaf sails away. */
   const lift = (i: number, wait: number): void => {
@@ -73,6 +79,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
     leaves[i] = null;
     signs.get(i)?.kill();
     signs.delete(i);
+    s.fx.burst(FX.lift, g.x, g.y);
     const side = ctx.random.range(-50, 50), spin = ctx.random.range(-120, 120), y = g.y, x = g.x;
     void s.run(0.42, (k) => {
       g.angle = spin * k;
@@ -86,16 +93,14 @@ export function playScene(ctx: Ctx, data?: unknown): void {
   showTold();
 
   // ── head-up display ──
-  s.box(0, HUD_Y + 8, W + 40, 132, BROWN, L.hud - 2);
-  s.box(0, HUD_Y - 58, W + 40, 6, '#4a2b16', L.hud - 2);
-  s.text(-262, HUD_Y + 6, s.say('level', level), 32, CREAM, L.hud);
+  s.pic('plank', 0, HUD_Y + 8, L.hud - 2);
+  s.line(-262, HUD_Y + 6, s.say('level', level), 32, CREAM, L.hud);
   const hearts = Array.from({ length: HEARTS }, (_, i) => { new Group(ctx, look('noheart'), -142 + i * 44, HUD_Y + 6, L.hud); return new Group(ctx, look('heart'), -142 + i * 44, HUD_Y + 6, L.hud + 1); });
   const small = (name: string, x: number): Group => { const g = new Group(ctx, look(name), x, HUD_Y + 6, L.hud); g.scale = 0.78; g.refresh(); return g; };
   const goodIcon = small('good', 14);
   small('bad', 140);
-  const goodText = s.text(72, HUD_Y + 6, '', 30, '#ffffff', L.hud), badText = s.text(204, HUD_Y + 6, '', 30, '#ffffff', L.hud);
-  s.button(300, HUD_Y + 6, 88, 64, '', '#4a2b16', L.hud, 'pause', () => menu());
-  for (const y of [-11, 0, 11]) s.box(300, HUD_Y + 6 + y, 36, 5, CREAM, L.hud + 1, 2);
+  const goodText = s.sign(72, HUD_Y + 6, '', 27, CREAM, L.hud), badText = s.sign(204, HUD_Y + 6, '', 27, CREAM, L.hud);
+  s.icon('btn-menu', 306, HUD_Y + 6, 1, L.hud, 'pause', () => menu());
   const showHud = (): void => {
     hearts.forEach((h, i) => h.fade(i < state.hearts ? 1 : 0));
     goodText.setText(`${basket(state)}/${basket(state) + goodLeft(b, state)}`);
@@ -104,31 +109,34 @@ export function playScene(ctx: Ctx, data?: unknown): void {
   showHud();
 
   // ── the tray: the hedgehog, what it says, the hint, the tools ──
-  s.box(0, (TRAY - 700) / 2, W + 40, 700 + TRAY, '#e8cf9d', L.tray);
-  s.box(0, TRAY, W + 40, 8, '#b98f55', L.tray);
-  const hog = new Group(ctx, look('hedgehog'), -262, -432, L.tray + 2);
-  s.box(-150, -426, 26, 26, CREAM, L.tray + 1, 3, 45);
-  s.box(25, -430, 350, 112, CREAM, L.tray + 1, 24);
-  const speech = s.text(25, -430, '', 23, INK, L.tray + 2);
+  s.pic('tray', 0, TRAY - 174, L.tray);
+  const hog = new Hog(s, HOME, FEET, L.tray + 3, 0.92);
+  const bubble = s.pic('bubble', 20, -430, L.tray + 1);
+  const speech = s.text(28, -430, '', 24, INK, L.tray + 2);
+  /** One movement at a time; what comes in between is left out. */
+  let moving = false;
+  const act1 = (go: () => Promise<void>): void => {
+    if (moving) return;
+    moving = true;
+    void go().then(() => { moving = false; });
+  };
   const speak = (key: string): void => {
     speech.setText(s.say(key));
-    void s.run(0.25, (k) => { hog.squash = 1 + 0.12 * Math.sin(k * Math.PI * 2); hog.at(-262, -432 + 10 * Math.sin(k * Math.PI)); });
+    void s.run(0.24, (k) => { bubble.scaleX = bubble.scaleY = 1 + 0.03 * Math.sin(k * Math.PI); });
+    if (key.startsWith('hint') || key === 'few' || key === 'signed') act1(() => hog.point());
   };
   const tips: Record<number, string> = { 1: 'tip1', 2: 'tip2', 3: 'tip3', 6: 'tip6', 7: 'tip6', 9: 'tip9', 10: 'tip9', 13: 'tip13', 14: 'tip13' };
   speech.setText(s.say(tips[level] ?? 'tipA'));
   s.button(282, -430, 130, 100, s.say('hint'), PLUM, L.tray + 1, 'hint', () => hint());
-  /** Mushrooms on the spines, one for each in the basket. */
-  const load = (n: number): { x: number; y: number } => { const a = ((205 - ((n * 47) % 150)) * Math.PI) / 180, r = 46 + (n % 3) * 9; return { x: -268 + Math.cos(a) * r, y: -424 + Math.sin(a) * r }; };
 
   const faces = TOOLS.map((name, n) => {
     const x = (n - 1) * 226;
     const rim = s.box(x, TOOL_Y, 226, 132, GOLD, L.tray + 1, 34);
-    s.box(x, TOOL_Y - 7, 206, 112, INK, L.tray + 2, 28);
-    const face = s.box(x, TOOL_Y, 206, 112, TOOL_COLORS[name], L.tray + 2, 28);
+    const face = s.skin(BUTTONS[TOOL_COLORS[name]], x, TOOL_Y, 208, 114, L.tray + 2);
     const g = new Group(ctx, look(name === 'turn' ? 'leaf2' : name === 'pick' ? 'basket' : 'sign'), x - 52, TOOL_Y, L.tray + 3);
     g.scale = name === 'turn' ? 0.7 : 0.92;
     g.refresh();
-    s.text(x + 40, TOOL_Y, s.say(name), 32, '#ffffff', L.tray + 3);
+    s.sign(x + 38, TOOL_Y + 3, s.say(name), s.lang === 'zh' ? 40 : 28, CREAM, L.tray + 3);
     ctx.world.spawn({ x: x, y: TOOL_Y, tags: ['button', name] });
     face.onTap(() => { if (!blocked) choose(name); });
     return { name: name, rim: rim, g: g };
@@ -161,28 +169,32 @@ export function playScene(ctx: Ctx, data?: unknown): void {
     if (!found) return;
     if (hinted !== found.cell) hints++;
     sound('hint');
+    s.fx.burst(FX.hint, px(found.cell), py(found.cell), { layer: L.effect });
     showHint(found.cell);
     speak(found.what === GOOD ? 'hintGood' : 'hintNone');
   };
   const shake = (i: number): void => {
     const g = leaves[i], sg = signs.get(i);
     sound('nope');
-    void s.run(0.25, (k) => { const x = px(i) + 7 * Math.sin(k * Math.PI * 4) * (1 - k); if (g && leaves[i] === g) g.at(x, py(i)); if (sg && signs.get(i) === sg) sg.at(x, py(i)); });
+    void s.run(0.25, (k) => { const x = px(i) + 5 * Math.sin(k * Math.PI); if (g && leaves[i] === g) g.at(x, py(i)); if (sg && signs.get(i) === sg) sg.at(x, py(i)); });
   };
   const hurt = (i: number): void => {
     sound('ouch');
     const h = hearts[Math.max(0, state.hearts)];
-    s.spark(h.x, h.y, '#ff5d6c', 8, 260, 500);
-    s.spark(px(i), py(i), '#e02f3a', 10, 320, 500);
-    void s.run(0.4, (k) => { hog.at(-262 + 12 * Math.sin(k * Math.PI * 5) * (1 - k), -432); });
+    s.fx.burst(FX.heartLost, h.x, h.y, { layer: L.hud + 2 });
+    s.fx.burst(FX.spores, px(i), py(i));
+    act1(() => hog.fright(-30, state.hearts <= 0));
   };
   const fly = (i: number): void => {
-    const n = basket(state) - 1, to = load(n), g = put('good', i, L.fly), x = g.x, y = g.y;
-    s.spark(x, y, GOLD, 9, 320, 400);
+    const n = basket(state) - 1, to = hog.spotAt(n), g = put('good', i, L.fly), x = g.x, y = g.y;
+    s.fx.burst(FX.found, x, y);
+    s.fx.trail(g.parts[0].a, { effect: FX.wake, rate: 40, layer: L.fly - 1 });
     s.shout(x, y + 30, '+50', 32, GOLD, 0.15);
     void s.run(0.14, (k) => { g.scale = k0 * (1 + 0.25 * k); g.refresh(); })
       .then(() => s.run(0.5, (k) => { g.scale = k0 * 1.25 + (0.46 - k0 * 1.25) * k; g.at(x + (to.x - x) * easeOut(k), y + (to.y - y) * easeIn(k) + 90 * Math.sin(k * Math.PI)); }))
-      .then(() => { g.layer = L.tray + 3; });
+      .then(() => { g.kill(); hog.carry(n); });
+    // It jumps towards the mushroom and catches it with its spines.
+    void s.run(0.2, () => undefined).then(() => act1(() => hog.hop(30)));
     void s.run(0.3, (k) => { goodIcon.scale = 0.78 * (1 + 0.3 * Math.sin(k * Math.PI)); goodIcon.refresh(); });
   };
   const act = (i: number, with_: Tool): void => {
@@ -199,6 +211,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
         const g = put('sign', i, L.sign);
         signs.set(i, g);
         sound('sign');
+        s.fx.burst(FX.planted, px(i), py(i) - 24);
         void s.run(0.2, (k) => { g.scale = k0 * Math.max(0.01, easeBack(k)); g.refresh(); });
       } else { signs.get(i)?.kill(); signs.delete(i); sound('unsign'); }
       showTold();
@@ -214,10 +227,10 @@ export function playScene(ctx: Ctx, data?: unknown): void {
       lift(c, n.kind === 'open' ? far * 0.045 : 0);
       if (n.kind === 'open') { opened++; tell(c); }
       // A pale mushroom stays behind, so the numbers around it can still be counted.
-      if (n.kind === 'basket') { s.box(px(c), py(c), size - 5, size - 5, '#e3cd9c', L.soil + 1, 14); put('good', c, L.number).fade(0.32); sound('pick', 1, 1 + basket(state) * 0.03); fly(c); }
+      if (n.kind === 'basket') { ground('open', c, L.soil + 1); put('good', c, L.number).fade(0.32); sound('pick', 1, 1 + basket(state) * 0.03); fly(c); }
       if (n.kind === 'ouch') { hurt(c); speak('oops0'); }
       if (n.kind === 'spoilt') {
-        s.box(px(c), py(c), size - 5, size - 5, '#e9b9a0', L.soil + 1, 14);
+        ground('open', c, L.soil + 1);
         put(b.kind[c] === GOOD ? 'good' : 'bad', c, L.number);
         put('cross', c, L.number + 1).fade(0.9);
         hurt(c);
@@ -261,7 +274,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
   const menu = (): void => {
     if (blocked) return;
     blocked = true;
-    const m = new Panel(s, 640, s.say('paused'), BROWN);
+    const m = new Panel(s, 640, s.say('paused'));
     m.button(0, 170, 420, 92, s.say('goOn'), RED, 'resume', () => { m.close(); blocked = false; });
     m.button(0, 50, 420, 80, s.say('help'), GREEN, 'help', () => { m.close(); showHelp(s, () => { blocked = false; }); });
     m.button(0, -60, 420, 80, s.say('again'), GREEN, 'again', () => go(level));
@@ -288,10 +301,15 @@ export function playScene(ctx: Ctx, data?: unknown): void {
       if (kind === BAD) put('bad', i, L.number);
       lift(i, ((i % b.w) + Math.floor(i / b.w)) * 0.04);
     });
-    await s.run(1.3, () => undefined);
+    // Home with the harvest: the hedgehog walks off past its own words.
+    speech.setText('');
+    void s.run(0.25, (k) => { bubble.alpha = 1 - k; });
+    hog.happy = true;
+    void hog.hop(34).then(() => hog.walk(150, 190));
+    await s.run(1.9, () => undefined);
     sound('win');
     const last = level === BOARDS.length;
-    const m = new Panel(s, 800, s.say('won'), RED);
+    const m = new Panel(s, 800, s.say('won'));
     // Every star says what it stands for.
     got.forEach(([on, text], i) => {
       const x = (i - 1) * 186, y = 238;
@@ -300,11 +318,11 @@ export function playScene(ctx: Ctx, data?: unknown): void {
       if (on) void s.run(0.25 + i * 0.28, () => undefined).then(() => {
         const g = m.art(look('star'), x, y, 0.01);
         sound('star', 1, 1 + i * 0.12);
-        s.spark(x, y, GOLD, 10, 420, 500);
+        s.fx.burst(FX.starLands, x, y, { layer: L.panel + 2 });
         return s.run(0.25, (k) => { g.scale = Math.max(0.01, 1.8 * easeBack(k)); g.refresh(); });
       });
     });
-    m.text(0, 76, last ? s.say('all') : s.say('score', points) + (points > old && old ? '   ' + s.say('record') : ''), last ? 36 : 40);
+    m.sign(0, 76, last ? s.say('all') : s.say('score', points) + (points > old && old ? '   ' + s.say('record') : ''), last ? 34 : 40);
     m.button(0, -56, 440, 100, last ? s.say('toLevels') : s.say('next'), RED, 'next', () => {
       void ctx.platform.ads.break().then(() => { if (last) ctx.goto('levels'); else go(level + 1); });
     });
@@ -317,7 +335,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
     sound('lose');
     // Hearts help only while good mushrooms are left.
     const offered = !helped && ctx.platform.ads.rewardReady && !done(b, state);
-    const m = new Panel(s, offered ? 580 : 440, s.say('lost'), PLUM);
+    const m = new Panel(s, offered ? 580 : 440, s.say('lost'));
     const give = (): void => ctx.platform.event('level_end', { level: level, won: false, score: 0, picked: basket(state) });
     if (offered) {
       m.button(0, 140, 540, 96, s.say('more'), GOLD, 'more', () => {
