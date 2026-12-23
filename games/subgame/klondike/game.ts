@@ -360,7 +360,7 @@ export class Game {
   private float(dt: number): void {
     this.ring += dt;
     if (this.ring < 0) return;
-    if (!this.wreath.length) { this.table.hurry(); this.wreath = this.table.views.map((v) => { v.rest = { ...v.rest, off: false }; return { v, x: v.x, y: v.y, k: v.k }; }); }
+    if (!this.wreath.length) { this.words.time.visible = this.words.moves.visible = false; this.table.hurry(); this.wreath = this.table.views.map((v) => { v.rest = { ...v.rest, off: false }; return { v, x: v.x, y: v.y, k: v.k }; }); }
     this.wreath.forEach(({ v, x, y, k }, i) => {
       const t = Math.max(0, Math.min(1, (this.ring - i * 0.014) / 1.5)), e = t * t * (3 - 2 * t), a = (i / 52) * Math.PI * 2 + this.ring * 0.07 + 1.2;
       v.x = x + (Math.cos(a) * 398 - x) * e; v.y = y + (Math.sin(a) * 196 - y) * e; v.k = k + (0.62 - k) * e;
