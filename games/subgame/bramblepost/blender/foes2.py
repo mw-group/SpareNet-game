@@ -49,7 +49,7 @@ def crab():
         bones["arm" + n] = ("body", p[0], p[1])
         bones["claw" + n] = ("arm" + n, p[2], (0.78 * s, 0.84, 1.85))
         bones["jaw" + n] = ("claw" + n, (1.0 * s, 0.82, 1.38), (1.0 * s, 0.8, 1.85))
-    ob = weld([bake(c, "knot", 0.026, 780, crisp=True, shade=0.5, noise=0.05), bake(eyes, "eyes", 0.014, 80, glow=True)])
+    knot = [bake(c, "knot", 0.026, 780, crisp=True, shade=0.5, noise=0.05), bake(eyes, "eyes", 0.014, 80, glow=True)]
     # Pincers: two leaves of slate each, hard and pale, so that they are read before anything else.
     claws = []
     for n, s in (("L", -1), ("R", 1)):
@@ -72,7 +72,7 @@ def crab():
     shield = f.bake("shield", reach=0.2)
     shield[0].vertex_groups.new(name="body").add(list(range(len(shield[0].data.vertices))), 1, "REPLACE")
     arm = skeleton("m2-crab", bones)
-    dress(arm, [ob] + claws + shield)
+    dress(arm, [weld(knot + claws)] + shield)
 
     def arms(up=(0, 0), out=(0, 0), open=(0, 0), bend=(0, 0)):
         """Pairs for left and right: arm raised, swung outward, pincer opened, wrist raised."""

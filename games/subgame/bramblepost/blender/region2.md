@@ -59,7 +59,7 @@ Water in `m2-trough` lies at 0.55 m, 1.74 m wide. `m2-rail` and `m2-trough` are 
 - `m2-goat`: `idle`, `graze`, `walk`, `run` (loops), `talk` (0.9 s, bleats), `hop` (0.65 s).
 - `m2-crab`: `idle`, `walk`, `dazed` (loops), `notice`, `wind-sweep` 0.85, `sweep`, `wind-stomp` 1.05, `stomp`, `rest`, `hit`. The part `shield` is every
   slate on its back and chest; without it the soft pink back is bare. About 2.9 m wide, 1.2 m high without and 2.5 m with the slates.
-  The sweep starts at -x in the file, +x in the game, and reaches 2.6 m; the stomp lands 1.9 m before the middle.
+  The sweep starts at -x in the file, +x in the game, and reaches about 2.6 m; the stomp lands about 1.9 m before the middle.
 - `m2-lantern`: `idle`, `walk`, `dazed` (loops), `notice`, `wind-throw` 0.9, `throw`, `rest`, `hit`. It floats by itself: the light hangs at 1.35 m
   over the foot of the file, dazed it sinks to 0.7 m. Bone `mouth`; the light leaves 0.08 s after the start of `throw`.
 - `m2-spark`: the thrown light, 0.17 m, its middle is the origin.
