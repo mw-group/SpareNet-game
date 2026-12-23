@@ -21,7 +21,7 @@ function scratch(t) {
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   mkdirSync(join(dir, 'home'));
   const run = (args, env = {}) => new Promise((done) => {
-    const p = spawn(process.execPath, [join(here, '..', 'draw.mjs'), ...args], { env: { ...process.env, CODEX_HOME: join(dir, 'home'), ART_GAMES: join(dir, 'games'), ART_BUILD: join(dir, 'build'), ART_CODEX: join(here, 'fake-codex.mjs'), OPENAI_API_KEY: 'x', CODEX_API_KEY: 'x', OPENAI_BASE_URL: 'x', ...env } });
+    const p = spawn(process.execPath, [join(here, '..', 'draw.mjs'), ...args], { env: { ...process.env, ART_PLACES: '1', CODEX_HOME: join(dir, 'home'), ART_GAMES: join(dir, 'games'), ART_BUILD: join(dir, 'build'), ART_CODEX: join(here, 'fake-codex.mjs'), OPENAI_API_KEY: 'x', CODEX_API_KEY: 'x', OPENAI_BASE_URL: 'x', ...env } });
     let text = '';
     p.stdout.on('data', (d) => (text += d)); p.stderr.on('data', (d) => (text += d));
     p.on('close', (code) => done({ code, text }));
@@ -230,6 +230,31 @@ test('runs that wait are served in the order they came, whoever looks more often
   await Promise.all([first, second]);
   assert.deepEqual(ends, ['boss', 'lantern']);
   assert.deepEqual(readdirSync(join(s.dir, 'build/queue')), []);
+});
+
+test('three games draw side by side, a fourth and a second run of the same game wait', opts, async (t) => {
+  const s = scratch(t), other = (ms) => spawn(process.execPath, ['-e', `setTimeout(() => {}, ${ms})`]);
+  const long = other(60_000), short = other(2500), env = { ART_PLACES: '3', ART_WAIT_MS: '100' };
+  t.after(() => long.kill());
+  mkdirSync(join(s.dir, 'build'));
+  const place = (n, pid, game) => writeFileSync(join(s.dir, `build/running${n}.pid`), `${pid}\n${game}，24 张，07:00:00 开始\n`);
+  place('', long.pid, 'rust-garden');
+  // A free place is taken at once.
+  const a = await s.run(['--game', 'hyakki', '--only', 'boss', '--wait'], env);
+  assert.equal(a.code, 0, a.text);
+  assert.doesNotMatch(a.text, /排队/);
+  // The same game waits for its own other run although a place is free.
+  place('-2', short.pid, 'hyakki');
+  assert.match((await s.run(['--game', 'hyakki', '--only', 'lantern'], env)).text, /已经有一次画图在进行/);
+  const b = await s.run(['--game', 'hyakki', '--only', 'lantern', '--wait'], env);
+  assert.equal(b.code, 0, b.text);
+  assert.match(b.text, /排队/);
+  assert.notEqual(short.exitCode, null);
+  // With every place taken a run is refused, and nobody's place is cleared away.
+  place('-2', long.pid, 'mochi-toss'); place('-3', long.pid, 'dew-dye');
+  assert.match((await s.run(['--game', 'hyakki', '--only', 'hero'], env)).text, /已经有一次画图在进行/);
+  assert.deepEqual(readdirSync(join(s.dir, 'build')).filter((f) => f.endsWith('.pid')).sort(), ['running-2.pid', 'running-3.pid', 'running.pid']);
+  assert.equal(s.calls().length, 2);
 });
 
 test('files made by hand, a second window and wrong options are left alone', opts, async (t) => {

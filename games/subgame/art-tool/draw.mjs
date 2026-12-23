@@ -278,30 +278,37 @@ if (!opt.redo) {
 if (opt.limit) list = list.slice(0, Number(opt.limit));
 if (!list.length) { console.log('没有要画的图。'); process.exit(0); }
 
-// Two runs at once would draw, and pay for, the same pictures twice.
+// Up to PLACES runs draw side by side, but never two of the same game: they would draw, and pay for, the same pictures twice.
 mkdirSync(buildDir, { recursive: true });
-const lock = join(buildDir, 'running.pid');
+const PLACES = Number(process.env.ART_PLACES) || 3, me = opt.game ?? TRIAL.game;
+const places = Array.from({ length: PLACES }, (_, i) => join(buildDir, i ? `running-${i + 1}.pid` : 'running.pid'));
+let lock = '';
 const alive = (pid) => { try { process.kill(pid, 0); return pid > 0; } catch (e) { return e.code === 'EPERM'; } };
-/** Whoever is drawing now, or null. What a run left behind that was ended by force is cleared away. */
-const drawing = () => {
+/** Who draws at this place, or null. What a run left behind that was ended by force is cleared away. */
+const drawing = (place) => {
   let text = '';
-  try { text = readFileSync(lock, 'utf8'); } catch { return null; }
+  try { text = readFileSync(place, 'utf8'); } catch { return null; }
   // First line: the process. Second line: what it draws, for whoever has to wait.
   const pid = parseInt(text, 10);
-  if (alive(pid)) return `${text.split('\n')[1] || '（没有写是哪个游戏）'}，进程 ${pid}`;
-  rmSync(lock, { force: true });
+  if (alive(pid)) { const what = text.split('\n')[1] || '（没有写是哪个游戏）'; return { game: what.split('，')[0], text: `${what}，进程 ${pid}` }; }
+  rmSync(place, { force: true });
   return null;
 };
+/** Everybody who draws now, the free places, and whether this game may begin. */
+const look = () => {
+  const now = places.map(drawing), busy = now.filter(Boolean);
+  return { who: busy.map((b) => b.text).join('；'), free: places.filter((_, i) => !now[i]), same: busy.some((b) => b.game === me) };
+};
 // Who waits takes a ticket, a file named after the time and the process: first come, first served.
-const queue = join(buildDir, 'queue'), ticket = `${String(Date.now()).padStart(15, '0')}-${process.pid}`;
+const queue = join(buildDir, 'queue'), ticket = `${String(Date.now()).padStart(15, '0')}-${process.pid}-${me}`;
 const waiting = () => (existsSync(queue) ? readdirSync(queue) : []).sort().filter((t) => {
   if (alive(parseInt(t.split('-')[1], 10))) return true;
   rmSync(join(queue, t), { force: true });
   return false;
 });
-const begin = () => {
+const begin = (place) => {
   // 'wx' fails when another run was faster by a moment.
-  try { writeFileSync(lock, `${process.pid}\n${opt.game ?? TRIAL.game}，${list.length} 张，${new Date().toLocaleTimeString('sv')} 开始\n`, { flag: 'wx' }); return true; } catch { return false; }
+  try { writeFileSync(place, `${process.pid}\n${me}，${list.length} 张，${new Date().toLocaleTimeString('sv')} 开始\n`, { flag: 'wx' }); lock = place; return true; } catch { return false; }
 };
 if (opt.wait) {
   mkdirSync(queue, { recursive: true });
@@ -311,21 +318,25 @@ if (opt.wait) {
   const quitQueue = () => process.exit(130);
   for (const s of ['SIGINT', 'SIGTERM']) process.on(s, quitQueue);
   for (let told = ''; ; ) {
-    const who = drawing(), before = waiting().indexOf(ticket);
-    if (!who && before <= 0 && begin()) break;
-    const now = `排队：前面还有 ${Math.max(0, before)} 个在等${who ? `，正在画：${who}` : ''}`;
+    const { who, free, same } = look(), all = waiting(), ahead = all.slice(0, Math.max(0, all.indexOf(ticket)));
+    // Somebody ahead who waits for his own game's other run does not hold up the rest. Tickets without a name are from
+    // the older tool, which knows only the first place.
+    const named = ahead.filter((t) => t.split('-').length > 2), before = ahead.length;
+    const place = free.find((f) => (f === places[0] ? ahead.length === 0 : named.length < free.length));
+    if (place && !same && !named.some((t) => t.endsWith(`-${me}`)) && begin(place)) break;
+    const now = `排队：前面还有 ${before} 个在等${who ? `，正在画：${who}` : ''}`;
     if (now !== told) console.log((told = now));
     await new Promise((r) => setTimeout(r, Number(process.env.ART_WAIT_MS) || 2000));
   }
   leave();
   for (const s of ['SIGINT', 'SIGTERM']) process.off(s, quitQueue);
 } else {
-  const who = drawing(), n = waiting().length;
-  if (who) stop(`已经有一次画图在进行：${who}。\n这次什么都没有画，也没有花额度。等它结束再运行，或者加上 --wait 排队。不要删 running.pid，也不要结束那个进程。`);
+  const { who, free, same } = look(), n = waiting().length;
+  if (!free.length || same) stop(`已经有一次画图在进行：${who}。\n这次什么都没有画，也没有花额度。等它结束再运行，或者加上 --wait 排队。不要删 running.pid，也不要结束那个进程。`);
   if (n) stop(`有 ${n} 个画图在排队。这次什么都没有画，也没有花额度。加上 --wait 排在后面。`);
-  if (!begin()) stop('另一次画图刚好先开始了。这次什么都没有画，请再运行一次。');
+  if (!free.some(begin)) stop('另一次画图刚好先开始了。这次什么都没有画，请再运行一次。');
 }
-process.on('exit', () => rmSync(lock, { force: true }));
+process.on('exit', () => rmSync(lock, { force: true })); // only the own place
 for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { running?.kill('SIGTERM'); console.error('\n已中断。画好的图都保留，再运行同一条命令会接着画。'); process.exit(130); });
 
 if (list.some((i) => !i.rotate && (opt.redo || !existsSync(i.raw)))) checkCodex();
