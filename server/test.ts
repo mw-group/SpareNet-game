@@ -33,7 +33,7 @@ test('filters: category, search, featured', async () => {
   assert.equal((await call('GET', '/api/games?category=action')).body.games.length, 3);
   assert.equal((await call('GET', '/api/games?q=meteors')).body.games[0].id, 'meteor');
   assert.equal((await call('GET', '/api/games?q=%25')).body.games.length, 0);
-  assert.equal((await call('GET', '/api/games?featured=1')).body.games.length, 21);
+  assert.equal((await call('GET', '/api/games?featured=1')).body.games.length, 22);
   assert.equal((await call('GET', '/api/games/nope')).status, 404);
 });
 
@@ -136,7 +136,7 @@ test('studio: idea to draft, review, listing, recommending, taking down', async 
   // A draft is invisible to everyone but its owner and the company.
   assert.equal((await call('GET', `/api/games/${id}`)).status, 404);
   assert.equal((await call('GET', `/api/games/${id}`, undefined, nova)).status, 200);
-  assert.equal((await call('GET', '/api/games')).body.games.length, 21);
+  assert.equal((await call('GET', '/api/games')).body.games.length, 22);
   // Not built yet, so it cannot be sent to review.
   assert.equal((await call('POST', `/api/studio/games/${id}/submit`, {}, nova)).status, 400);
   await db.run(`update games set playable = 1 where id = ?`, id);
@@ -192,7 +192,7 @@ test('studio: idea to draft, review, listing, recommending, taking down', async 
   assert.equal((await call('GET', '/api/admin/prompts?mark=open', undefined, admin)).body.prompts.length, 2);
 
   const o = (await call('GET', '/api/admin/overview', undefined, admin)).body;
-  assert.deepEqual([o.review, o.listed], [0, 21]);
+  assert.deepEqual([o.review, o.listed], [0, 22]);
   const cr = (await call('GET', '/api/admin/creators', undefined, admin)).body.creators.find((c: any) => c.name === 'nova');
   assert.deepEqual([cr.games, cr.credit_micro], [1, INVITE_CREDIT_MICRO]);
   assert.equal((await call('GET', '/api/studio/credit', undefined, nova)).body.balanceMicro, INVITE_CREDIT_MICRO);

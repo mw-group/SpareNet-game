@@ -28,6 +28,7 @@ const LAUNCH = [
   { id: 'mochi-toss', title: 'Mochi Toss', blurb: 'Throw sticky mochi to glue a wobbly road together, then let the little rice ball roll home to its lunch box.', category: 'puzzle', orientation: 'landscape', a: '#f6a25e', b: '#fffaf0', minutes: 5 },
   { id: 'karakuri-clash', title: 'Karakuri Clash', blurb: 'Four jointed puppets fight for the top of the board.', category: 'action', orientation: 'landscape', a: '#a31f22', b: '#ffcf5a', minutes: 5, players: 2 },
   { id: 'tallow-hollow', title: 'Tallow Hollow', blurb: 'One night in a candle makers\' town where the wax walks. Find the keys, follow the voice on the radio and light the great candle.', category: 'shooter', orientation: 'landscape', a: '#1c2150', b: '#ffb347', minutes: 25, rating: '15' },
+  { id: 'saltwind', title: 'Saltwind Flyers', blurb: 'Fly small aeroplanes between ten islands: twelve jobs for the club, or a free sky.', category: 'casual', orientation: 'landscape', a: '#24506e', b: '#f0b13c', minutes: 15 },
 ];
 
 export async function seed(db: Db, opts: { demo?: boolean } = {}): Promise<void> {
