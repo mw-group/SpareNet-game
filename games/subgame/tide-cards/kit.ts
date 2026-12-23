@@ -4,6 +4,7 @@ import type { Actor, Ctx } from '../../../engine/api/core';
 import { fx, type Fx } from '../../../engine/api/fx';
 import { skin, type Skin } from '../../../engine/api/skin';
 import { BLACK_SUIT, EDGES, RED_SUIT, SIZES, type Part } from './look';
+import { Keys } from './keys';
 import { hear } from './sounds';
 import { pick, WORDS, type Lang, type Line } from './words';
 
@@ -100,12 +101,14 @@ export class Stage {
   private anims: { t: number; wait: number; span: number; fn: (k: number) => void; done: () => void }[] = [];
   private tickers: ((dt: number) => void)[] = [];
   fx: Fx;
+  keys: Keys;
   private sk: Skin;
 
   constructor(ctx: Ctx) {
     this.ctx = ctx;
     this.fx = fx(ctx, { layer: L.effect, limit: 420 });
     this.sk = skin(ctx);
+    this.keys = new Keys(ctx, L.panel);
     const l = ctx.platform.lang.slice(0, 2);
     this.lang = l === 'ja' || l === 'zh' ? l : 'en';
     ctx.world.spawn({ x: 0, y: 0, update: (_self, dt) => this.tick(dt) });
@@ -125,6 +128,7 @@ export class Stage {
   }
 
   private tick(dt: number): void {
+    this.keys.update(dt);
     for (const fn of this.tickers) fn(dt);
     const playing = this.anims;
     this.anims = [];
@@ -197,28 +201,30 @@ export class Stage {
     let wide = 0;
     for (const c of label) wide += c < '\u2000' ? 0.62 : 1.02;
     const text = this.sign(x, y + h * 0.04, label, Math.min(44, h * 0.44, (w - 52) / wide), color === GOLD ? INK : CREAM, layer);
-    return this.tappable([face, text], tag, fn);
+    return this.tappable([face, text], tag, w, h, fn);
   }
 
   /** A picture that works as a button. */
   icon(name: string, x: number, y: number, scale: number, layer: number, tag: string, fn: () => void): Actor[] {
-    return this.tappable([this.pic(name, x, y, layer, scale)], tag, fn);
+    return this.tappable([this.pic(name, x, y, layer, scale)], tag, SIZES[name][0] * scale, SIZES[name][1] * scale, fn);
   }
 
   /** The first actor takes the tap; all of them give way a little. */
-  private tappable(all: Actor[], tag: string, fn: () => void): Actor[] {
+  private tappable(all: Actor[], tag: string, w: number, h: number, fn: () => void): Actor[] {
     const face = all[0];
     // The marker only tells an automatic playtest where the button is.
     const mark = this.ctx.world.spawn({ x: face.x, y: face.y, tags: ['button', tag] });
     let used = false;
-    face.onTap(() => {
+    const go = (): void => {
       if (used) return;
       used = true;
       hear(this.ctx, 'tap', { volume: 0.85 });
       const press = (k: number): void => { for (const a of all) a.scaleX = a.scaleY = 1 - 0.06 * k; };
       void this.run(0.07, press).then(() => this.run(0.09, (k) => press(1 - k)))
         .then(() => { used = false; if (face.alive) fn(); });
-    });
+    };
+    face.onTap(go);
+    this.keys.add(face, tag, w, h, go);
     return [...all, mark];
   }
 }

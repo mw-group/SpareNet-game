@@ -89,6 +89,14 @@ export class Panel {
     this.parts.push(...this.s.button(x, y, w, h, label, color, L.panel + 1, tag, fn));
   }
 
+  /** What the keys do, on a dark band under the sheet; not on a phone. */
+  keys(height: number): void {
+    if (this.s.ctx.input.device === 'touch') return;
+    const y = -height / 2 - 62, band = this.s.box(0, y, 640, 84, '#1c2746', L.panel, 22);
+    band.alpha = 0.8;
+    this.parts.push(band, this.s.text(0, y, this.s.say('keys'), 24, CREAM, L.panel + 1));
+  }
+
   close(): void {
     for (const a of this.parts) if (a.alive) a.kill();
     for (const g of this.groups) g.kill();
@@ -119,5 +127,6 @@ export function showHelp(s: Stage, done: () => void): void {
   p.art([['r', 0, -34, 150, 62, '#1fa3d899', 10], ['i', 'foam', 0, -4, 160, 16]], -232, rows[2]);
   p.art(look('back'), -232, rows[3], 0.88);
   p.art(look('bucket'), -232, rows[4], 1.1);
+  p.keys(1100);
   p.button(0, -448, 320, 92, s.say('ok'), RED, 'ok', () => { p.close(); done(); });
 }
