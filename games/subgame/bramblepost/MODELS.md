@@ -60,3 +60,4 @@ The old files stay in git. Do not list, publish or push anything new. Only this 
 - l1-things, f1dbd8b: letterbox 672/60, chest 608, chest-open 778, crate 140, cart 1178, well 888, bell 320, bell-cup 412, dummy 694, kite 878, horn 796. The lid of chest-open now hangs on the back edge (it lay slanted beside the chest before).
 - l1-plants, d7e604f: tuft 29, mead 47, flowers 48, wheat 64, cabbage 88, fern 90, reed 80, hay 110, bloom 892 (stands once). Leaves are solid, both sides show. One picture 512.
 - l1-heart, 2582796e: heart 1496 (1376 + 120 lit)/120, bird 90, wing 24. One picture 512. Land 1 is complete.
+- l2-houses, 039149b6: m2-house-a 1876/118, m2-house-b 2489/138, m2-winder 2716/188, m2-wheel 404/70, m2-pump 1196/110, m2-beam 248. One picture 1024.
