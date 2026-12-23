@@ -125,12 +125,13 @@ export class Foe {
     this.x += this.vx * dt; this.z += this.vz * dt; this.walked += Math.hypot(this.vx, this.vz) * dt;
     place.push(this, this.y, sort.wide, sort.tall);
     const s = place.ground.slope(this.x, this.z), f = place.floor(this.x, this.z, this.y).y;
-    // They do not go into the water and not up walls.
-    if ((f < place.sea + 0.1 && !sort.floats) || (Math.hypot(s.x, s.z) > 1.3 && this.vx * s.x + this.vz * s.z > 0)) { this.x = px; this.z = pz; if (this.state === 'stroll') this.to('idle'); }
+    // They do not go into the water and not up walls; boars and dozing owls do not go down a cliff either. An owl that is awake flies over all that.
+    if ((f < place.sea + 0.1 && !sort.floats) || ((this.kind === 'boar' || (this.kind === 'owl' && !this.awake)) && Math.hypot(s.x, s.z) > 0.95 && this.vx * s.x + this.vz * s.z < 0) || (!(this.kind === 'owl' && this.awake) && Math.hypot(s.x, s.z) > 1.3 && this.vx * s.x + this.vz * s.z > 0)) { this.x = px; this.z = pz; if (this.state === 'stroll') this.to('idle'); }
     if (this.state === 'charge' && this.t > 0.2 && Math.hypot(this.x - px, this.z - pz) < CHARGE * dt * 0.45) { this.to('dazed'); this.wait = 2.6; this.bark = Math.max(0, this.bark - 3); this.vx = this.vz = 0; news.push({ t: 'crash', foe: this }); }
     if (this.kind === 'gull' || this.kind === 'owl') { const high = this.state === 'notice' || this.state === 'seek' || this.state === 'home' || this.state === 'throw' || (this.state === 'wind' && this.act === 'throw') ? 1.3 : this.state === 'wind' ? 1.7 : 0; this.lift += (high - this.lift) * Math.min(1, dt * (this.state === 'dive' ? 7 : 4)); }
     const g = Math.max(place.floor(this.x, this.z, this.y).y, sort.floats ? place.sea : -99) + this.lift;
-    if (this.air || this.y > g + 0.3) { this.vy -= 22 * dt; this.y += this.vy * dt; this.air = true; if (this.y <= g) { this.y = g; this.vy = 0; this.air = false; this.vx *= 0.35; this.vz *= 0.35; } } else this.y = g;
+    if (this.kind === 'owl') { this.y = Math.max(g - this.lift, this.y + Math.max(-9 * dt, Math.min(12 * dt, g - this.y))); this.air = false; }
+    else if (this.air || this.y > g + 0.3) { this.vy -= 22 * dt; this.y += this.vy * dt; this.air = true; if (this.y <= g) { this.y = g; this.vy = 0; this.air = false; this.vx *= 0.35; this.vz *= 0.35; } } else this.y = g;
   }
   /** Asleep they notice nobody: the first steps of a journey are quiet. */
   asleep = false;
