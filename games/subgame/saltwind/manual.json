@@ -3,16 +3,16 @@
     "goal": "Fly small aeroplanes between ten islands: finish the club's twelve jobs, or go where you like.",
     "steps": [
       "Choose \"Club jobs\". Finishing a job opens the next ones. Each job gives up to three stars: done, in time, and with care.",
-      "To take off give full power, wait until the aeroplane runs fast (about 90 km/h), then gently climb.",
+      "To take off give full power, wait until the aeroplane runs fast (about 90 km/h), then press ↑ (or push the stick up) to climb.",
       "Fly through the yellow rings. Arrow marks and the chart show where the next place lies.",
       "To land, bring the power back to about half, set the flaps, and follow the green rings down. Two red and two white lights beside the runway mean the height is right.",
-      "Over the runway take the power off, lift the nose a little and touch down softly. On the ground keep S or ▼ pressed to brake.",
+      "Over the runway take the power off, press ↑ a little to lift the nose and touch down softly. On the ground keep S or ▼ pressed to brake.",
       "After a mishap you go on from the last ring or the last step."
     ],
     "controls": [
       {
         "input": "Arrow keys or left stick",
-        "does": "Lean left and right, climb and dive"
+        "does": "← → lean left and right, ↑ climb, ↓ dive"
       },
       {
         "input": "W and S, or right stick",
@@ -58,16 +58,16 @@
     "goal": "十の島のあいだを小さな飛行機で飛び、クラブの十二の仕事をこなします。自由に飛ぶこともできます。",
     "steps": [
       "「クラブの仕事」を選びます。仕事をおえると次が開きます。星は「仕事をはたす」「時間内」「ていねい」の三つです。",
-      "離陸はエンジン全開。時速90キロくらいになったら、そっと上昇します。",
+      "離陸はエンジン全開。時速90キロくらいになったら、↑ キー（スティックは上）で機首を上げて上昇します。",
       "黄色い輪をくぐります。次の場所は矢印と海図でわかります。",
       "着陸はエンジンを半分くらいにし、フラップを出して、緑の輪を追って降ります。滑走路わきの灯りが赤二つ・白二つなら、ちょうどいい高さです。",
-      "滑走路の上でエンジンを切り、少し機首を上げて、やさしく接地します。地上では S か ▼ を押し続けるとブレーキです。",
+      "滑走路の上でエンジンを切り、↑ を軽く押して少し機首を上げ、やさしく接地します。地上では S か ▼ を押し続けるとブレーキです。",
       "失敗しても、最後の輪や段階から続けられます。"
     ],
     "controls": [
       {
         "input": "矢印キー・左スティック",
-        "does": "左右にかたむける、上昇、下降"
+        "does": "← → でかたむける、↑ で上昇、↓ で下降"
       },
       {
         "input": "W・S・右スティック",
@@ -113,16 +113,16 @@
     "goal": "驾驶小飞机在十座岛之间飞行，完成飞行社的十二个任务，也可以自由飞行。",
     "steps": [
       "选“飞行任务”。完成一个任务，后面的就会打开。每个任务最多三颗星：完成、在时间内、飞得细心。",
-      "起飞时把油门加满，等速度到每小时 90 公里左右，再轻轻抬头。",
+      "起飞时把油门加满，等速度到每小时 90 公里左右，再按 ↑（摇杆往上推）抬头爬升。",
       "穿过黄色圆环。箭头和海图会告诉你下一个地方在哪里。",
       "降落时油门收到一半左右，放下襟翼，跟着绿色圆环往下飞。跑道旁边的灯两红两白，说明高度正好。",
-      "到了跑道上方收掉油门，稍微抬头，轻轻落地。在地上按住 S 或 ▼ 刹车。",
+      "到了跑道上方收掉油门，轻按 ↑ 稍微抬头，轻轻落地。在地上按住 S 或 ▼ 刹车。",
       "出了意外，可以从最后一个圆环或最后一步继续。"
     ],
     "controls": [
       {
         "input": "方向键、左摇杆",
-        "does": "左右侧倾、爬升、下降"
+        "does": "← → 左右侧倾，↑ 爬升，↓ 下降"
       },
       {
         "input": "W、S，右摇杆",

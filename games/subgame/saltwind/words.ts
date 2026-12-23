@@ -41,7 +41,7 @@ export const TEXT = {
   carefulStar: w('ていねいに', 'With care', '飞得细心'),
   points: w('点', ' points', '分'),
   ring: w('輪', 'Ring', '圆环'),
-  stall: w('失速！ 機首を下げて', 'Stall! Nose down', '失速！低头'),
+  stall: w('失速！ {down} で機首を下げて', 'Stall! Press {down}', '失速！按 {down} 低头'),
   far: w('ここから先は海だけ。もどろう。', 'Only sea from here on. Turn back.', '前面只有大海了，往回飞吧。'),
   good: w('届いた！', 'Delivered!', '送到了！'),
   missed: w('はずれた。もういちど。', 'Missed. Try again.', '没落准，再来一次。'),
@@ -92,14 +92,21 @@ export const JOBS: Record<string, { name: Words; note: Words }> = {
   storm: { name: w('嵐がくる前に', 'Before the storm', '赶在暴风雨前'), note: w('けむり山へ薬を届け、嵐の前に帰る。', 'Take medicine to Cinder Peak and be back before the storm.', '把药送到烟山，赶在暴风雨前回来。') },
 };
 
+/** The words with the names of the keys that climb and dive in place of {up} and {down}. `flip`: pull back to climb. */
+export function keyed(text: Words, lang: keyof Words, flip: boolean): string {
+  const above = { ja: '↑（スティックを上）', en: '↑ (stick up)', zh: '↑（摇杆往上推）' }[lang], below = { ja: '↓（スティックを下）', en: '↓ (stick down)', zh: '↓（摇杆往下拉）' }[lang];
+  return text[lang].replace('{up}', flip ? below : above).replace('{down}', flip ? above : below);
+}
+
 /** What the club's radio says at each step. */
 export const TIPS: Record<string, Words> = {
-  takeoff: w('W／▲でエンジン全開。速くなったら、そっと上へ。', 'W or ▲ for full power. When it runs fast, gently up.', '按 W／▲ 把油门加满。跑快了，就轻轻抬头。'),
+  takeoff: w('W／▲でエンジン全開。速くなったら {up} で機首を上げる。', 'Hold W or ▲ for full power. When it runs fast, press {up} to climb.', '按住 W／▲ 把油门加满，跑快了就按 {up} 抬头。'),
+  pull: w('もう飛べる。{up} で機首を上げよう。', 'Fast enough. Press {up} to lift off.', '速度够了，按 {up} 抬头。'),
   takeoff2: w('エンジン全開。灯台の向こうをまわって帰ろう。', 'Full power. Round behind the lighthouse and home.', '油门加满，从灯塔后面绕回来。'),
   rings: w('光る輪をくぐろう。かたむけると曲がる。', 'Fly through the bright ring. Lean to turn.', '穿过发亮的圆环。把飞机侧过来就会转弯。'),
   round: w('ゆっくり右へ。高さをたもって。', 'Gently round to the right, and keep the height.', '慢慢往右转，保持高度。'),
   home: w('緑の輪が降り道。S／▼で減速、Fでフラップ。', 'Green rings show the way down. S or ▼ to slow, F for flaps.', '绿色圆环是下降的路。S／▼ 减速，F 放襟翼。'),
-  approach: w('S／▼で減速、Fでフラップ。地面の近くで少し機首を上げて。', 'S or ▼ to slow, F for flaps. Lift the nose near the ground.', 'S／▼ 减速，F 放襟翼。快到地面时稍微抬头。'),
+  approach: w('S／▼で減速、Fでフラップ。地面の近くで {up} を少し。', 'S or ▼ to slow, F for flaps. Near the ground a little {up}.', 'S／▼ 减速，F 放襟翼。快到地面时轻按 {up}。'),
   mail: w('郵便をのせた。離陸して東へ。', 'The mail is on board. Take off and head east.', '邮包装好了。起飞，往东飞。'),
   sands: w('滑走路は砂浜。少し短いよ。', 'The strip is on the beach, and a little shorter.', '跑道在沙滩上，稍微短一点。'),
   drop: w('光の柱へ低く飛び、少し手前で Space／投下。', 'Fly low to the beam and press Space or Drop a little early.', '低低地飞向光柱，提前一点按空格／投放。'),
@@ -108,7 +115,7 @@ export const TIPS: Record<string, Words> = {
   valley: w('谷はまっすぐ。早めに減速、フラップ全開。', 'The valley is straight. Slow early, flaps full.', '山谷是直的。早点减速，襟翼放到底。'),
   cargo: w('重いから長く走る。フラップは1段。', 'It is heavy and needs a long run. One step of flaps.', '飞机很重，要跑得长一些。襟翼放一档。'),
   high: w('まず高さをとってから、高原へ。', 'First gain height, then on to the plateau.', '先爬高，再飞向高原。'),
-  quiet: w('エンジンが止まった！ 機首を下げて速さをたもつ。', 'The engine has stopped! Nose down to keep the speed.', '发动机停了！稍微低头，保持速度。'),
+  quiet: w('エンジンが止まった！ {down} で機首を少し下げ、速さをたもつ。', 'The engine has stopped! A little {down} keeps the speed.', '发动机停了！轻按 {down} 低头，保持速度。'),
   cross: w('風は左から。少し風上へ向けて降りよう。', 'The wind is from the left. Point a little into it.', '风从左边来。机头稍微偏向风。'),
   lights: w('赤二つ、白二つなら、ちょうどいい高さ。', 'Two red and two white lights: the height is right.', '两盏红灯、两盏白灯，高度就刚好。'),
   medicine: w('急ぎの薬だ。西のけむり山へ。', 'Medicine, and it is urgent. West to Cinder Peak.', '急用的药。往西飞去烟山。'),
@@ -119,7 +126,7 @@ export const TIPS: Record<string, Words> = {
 };
 
 export const HOW: [Words, Words][] = [
-  [w('矢印キー／スティック', 'Arrow keys / stick', '方向键／摇杆'), w('かたむける、上がる、下がる', 'Lean, climb, dive', '侧倾、爬升、下降')],
+  [w('矢印キー／スティック', 'Arrow keys / stick', '方向键／摇杆'), w('← → 傾き、{up} 上昇、{down} 下降', '← → lean, {up} climb, {down} dive', '← → 侧倾，{up} 爬升，{down} 下降')],
   [w('W・S／▲▼', 'W and S / ▲▼', 'W、S／▲▼'), w('エンジンを強く、弱く。地上のSはブレーキ', 'More or less power; on the ground S brakes', '加油门、减油门；在地上按 S 是刹车')],
   [w('A・D', 'A and D', 'A、D'), w('方向舵。地上で向きを変える', 'Rudder, and steering on the ground', '方向舵，在地上转向')],
   [w('F', 'F', 'F'), w('フラップ。着陸のとき、ゆっくり飛べる', 'Flaps: fly slower for landing', '襟翼：降落时能飞得更慢')],
@@ -129,5 +136,5 @@ export const HOW: [Words, Words][] = [
 export const LANDING: Words[] = [
   w('① エンジンを半分にして、緑の輪を追う', '1  Half power, follow the green rings', '① 油门收到一半，跟着绿色圆环飞'),
   w('② フラップ全開。赤と白の灯りが二つずつ', '2  Flaps full; two red and two white lights', '② 襟翼放到底，看到两盏红灯两盏白灯'),
-  w('③ 滑走路の上でエンジンを切り、少し機首を上げる', '3  Over the runway cut the power, lift the nose a little', '③ 到跑道上方收掉油门，稍微抬头'),
+  w('③ 滑走路の上でエンジンを切り、{up} を少し', '3  Over the runway cut the power, then a little {up}', '③ 到跑道上方收掉油门，轻按 {up}'),
 ];

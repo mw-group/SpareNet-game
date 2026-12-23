@@ -8,7 +8,7 @@ import { MISSIONS, Trip, type MissionDef, type Sky } from './missions';
 import { langOf, onChart, rect, write } from './panel';
 import { Pilot } from './pilot';
 import { BALLOONS, View } from './view';
-import { HOW, JOBS, LANDING, PLACE, PLANE, SKY, TEXT, type Words } from './words';
+import { HOW, JOBS, LANDING, PLACE, PLANE, SKY, TEXT, keyed, type Words } from './words';
 import { field, FIELDS, type FieldId } from './world';
 
 // ───────── What is remembered ─────────
@@ -217,9 +217,9 @@ export const help: SceneDef = {
       const y = 168 - i * 38;
       s.panel({ x: -290, y, width: 212, height: 32, style: 'plate', layer: 110 });
       write(ctx, -290, y, k[lang], 16, { font: 'text', color: COLORS.cream, layer: 121 });
-      write(ctx, -170, y, v[lang], 18, { font: 'text', align: 'left', layer: 121 });
+      write(ctx, -170, y, keyed(v, lang, me.flip), 18, { font: 'text', align: 'left', layer: 121 });
     });
-    LANDING.forEach((v, i) => write(ctx, -396, -76 - i * 30, v[lang], 18, { font: 'text', align: 'left', color: '#8c2f1c', layer: 121 }));
+    LANDING.forEach((v, i) => write(ctx, -396, -76 - i * 30, keyed(v, lang, me.flip), 18, { font: 'text', align: 'left', color: '#8c2f1c', layer: 121 }));
     const again = (): void => ctx.goto('help');
     keys(ctx, items, -238, -178, 156, [[true, TEXT.easy], [false, TEXT.real]], me.easy, (v) => { ctx.save.set('salt.easy', v); again(); }, 38);
     keys(ctx, items, 98, -178, 156, [[false, TEXT.upClimb], [true, TEXT.upDive]], me.flip, (v) => { ctx.save.set('salt.flip', v); again(); }, 38);

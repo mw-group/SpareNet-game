@@ -16,7 +16,7 @@ import { choice, Focus, free, help, jobs, open, saved, star, title, type Free, t
 import { MISSIONS, Trip, type News, type Weather } from './missions';
 import { Chart, Dials, langOf, Marker, Radio, rect, shout, write, type Lang } from './panel';
 import { BALLOONS, ISLE_FILES, PLANE_FILES, View, type Look } from './view';
-import { ENDS, JOBS, TEXT, TIPS, TOUCH } from './words';
+import { ENDS, JOBS, TEXT, TIPS, TOUCH, keyed } from './words';
 import { field, FIELDS, land } from './world';
 
 const STEP = 1 / 60;
@@ -68,7 +68,7 @@ interface Flight {
   job: string | null; free: Free | null; rest: number; look: Look;
   /** A window over the flight: paused, down, or done. */
   window: { focus: Focus; end(): void } | null; over: number;
-  soft: { x: number; y: number }; warn: number; beep: number; lost: number; gold: Set<number>;
+  soft: { x: number; y: number }; warn: number; beep: number; lost: number; pull: number; gold: Set<number>;
 }
 let now: Flight | null = null;
 
@@ -89,7 +89,7 @@ function begin(ctx: Ctx, data: unknown): Flight {
   const look = ctx.save.get<Look>('salt.look', 'chase');
   return {
     lang, trip, view, helper: new Helper(), hands: { ...FREE, throttle: trip.plane.onGround ? 0 : 0.6 }, easy: me.easy, flip: me.flip, dials: new Dials(ctx, trip), chart: new Chart(ctx, trip), marker: new Marker(ctx), radio: new Radio(ctx, lang), rain: new Rain(ctx), hum: new Hum(ctx), light: fx(ctx, { layer: 50 }),
-    job: def?.id ?? null, free: f, rest: 0, look, window: null, over: 0, soft: { x: 0, y: 0 }, warn: 0, beep: 0, lost: 0, gold,
+    job: def?.id ?? null, free: f, rest: 0, look, window: null, over: 0, soft: { x: 0, y: 0 }, warn: 0, beep: 0, lost: 0, pull: 1.5, gold,
   };
 }
 
@@ -121,7 +121,7 @@ function tell(ctx: Ctx, f: Flight, e: News): void {
     case 'ring': play('ring', 0.55, 1 + (e.n - 1) * 0.04); light.burst([HALO, SPARKLE], here.x, here.y); shout(ctx, `${e.n} / ${e.of}`, 120, '#ffe08a', 30); break;
     case 'step': {
       const s = e.step;
-      if (s && 'tip' in s) { f.radio.say(TIPS[s.tip][lang], 8, true); if (trip.at) play('step', 0.45); }
+      if (s && 'tip' in s) { f.radio.say(keyed(TIPS[s.tip], lang, f.flip), 8, true); if (trip.at) play('step', 0.45); }
       break;
     }
     case 'touch': {
@@ -261,9 +261,11 @@ const play: SceneDef = {
     f.marker.update(f.view, rolling ? null : t.goal, f.look === 'cockpit' ? -100 : -150);
     f.rain.update(HOURS[f.view.sky].rain, dt, f.look === 'cockpit' ? p.air : p.air * 0.6);
     f.hum.update(dt, p.end || !p.engine ? -1 : p.power, p.air, f.look === 'cockpit', HOURS[f.view.sky].rain);
+    // Fast enough on the runway and still rolling: say once more which key lifts the nose.
+    if (p.onGround && !rolling && f.hands.throttle > 0.5 && p.air > p.type.stall * 1.25) { f.pull -= dt; if (f.pull <= 0) { f.pull = 9; f.radio.say(keyed(TIPS.pull, f.lang, f.flip), 5, true); } }
     // Warnings: the wing lets go, or nothing but sea ahead.
     f.warn -= dt; f.beep -= dt; f.lost -= dt;
-    if ((p.stalled || (!f.easy && !p.onGround && p.air < p.type.stall * 1.08)) && !p.end && f.beep <= 0) { f.beep = 0.42; ctx.audio.play('stall', { volume: 0.4 }); if (p.stalled && f.warn <= 0) { f.warn = 3; shout(ctx, TEXT.stall[f.lang], 100, '#ffb08a', 28); } }
+    if ((p.stalled || (!f.easy && !p.onGround && p.air < p.type.stall * 1.08)) && !p.end && f.beep <= 0) { f.beep = 0.42; ctx.audio.play('stall', { volume: 0.4 }); if (p.stalled && f.warn <= 0) { f.warn = 3; shout(ctx, keyed(TEXT.stall, f.lang, f.flip), 100, '#ffb08a', 28); } }
     if (Math.max(Math.abs(p.p[0]) - 7800, Math.abs(p.p[2]) - 7000) > 0 && f.lost <= 0) { f.lost = 25; f.radio.say(TEXT.far[f.lang], 6, true); }
     if (f.over > 0) { f.over -= dt; if (f.over <= 0) { if (t.result) finish(ctx, f); else if (p.end) down(ctx, f); } }
   },
