@@ -7,6 +7,7 @@ import { BLUE, BROWN, clamp, CREAM, easeBack, easeOut, GOLD, GREEN, Group, H, IN
 import { look } from './look';
 import { battlesDone, CARD_H, CARD_W, deskTop, draw, follow, guards, lookUp, makeCard, moveArt, Panel, road, showHelp, startMusic, stick } from './pieces';
 import { Battle, BREATH, cardOf, costOf, enemyOf, fightScore, FOLDS, HEART, offer, PLACES, ROAD, type Beast, type Card, type Happening, type Run, type Table } from './rules';
+import { hear } from './sounds';
 import { cardName, cardText, ENEMY_WORDS, planText, wrap } from './words';
 
 const PLACE_X = [-230, 0, 230];
@@ -26,7 +27,7 @@ export function fightScene(ctx: Ctx, data?: unknown): void {
   const run = data as Run;
   const enemy = enemyOf(run.enemies[run.at]);
   const battle = new Battle(run.deck, enemy, run.heart, run.level, () => ctx.random.next());
-  const sound = (name: string, volume = 1): void => ctx.audio.play(name, { volume: volume });
+  const sound = (name: string, volume = 0.95): void => hear(ctx, name, { volume: volume });
   const foeScale = enemy.tier === 4 ? 1.9 : 1.7;
   let table: Table = battle.table();
   let busy = true;
@@ -330,7 +331,7 @@ export function fightScene(ctx: Ctx, data?: unknown): void {
       }
       case 'hitFoe':
         foeHurt = 1; foeHard = clamp(0.7 + n / 16, 0.7, 1.6); foeFrom = from >= 0 ? Math.sign(PLACE_X[from] - FOE.x) * 0.8 : 0;
-        sound('hit', clamp(0.5 + n / 14, 0.5, 1));
+        sound('hit', clamp(0.7 + n / 40, 0.7, 1));
         s.fx.burst(FX.blow(clamp(0.9 + n / 14, 1, 2)), FOE.x, FOE.y);
         pop(FOE.x + ctx.random.range(-60, 60), FOE.y + ctx.random.range(10, 70), String(n), '#ffffff', clamp(40 + n * 1.6, 42, 84));
         await wait(0.1);

@@ -4,6 +4,7 @@ import type { Actor, Ctx } from '../../../engine/api/core';
 import { fx, type Fx } from '../../../engine/api/fx';
 import { skin, type Skin } from '../../../engine/api/skin';
 import { EDGES, SIZES, type Part } from './look';
+import { hear } from './sounds';
 import { pick, WORDS, type Lang, type Line } from './words';
 
 export const W = 720;
@@ -220,7 +221,7 @@ export class Stage {
     face.onTap(() => {
       if (used) return;
       used = true;
-      this.ctx.audio.play('tap');
+      hear(this.ctx, 'tap', { volume: 0.85 });
       const press = (k: number): void => { for (const a of all) a.scaleX = a.scaleY = 1 - 0.06 * k; };
       void this.run(0.07, press).then(() => this.run(0.09, (k) => press(1 - k)))
         .then(() => { used = false; if (face.alive) fn(); });

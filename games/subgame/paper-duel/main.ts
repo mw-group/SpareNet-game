@@ -18,6 +18,7 @@ import { BLUE, BROWN, clamp, CREAM, easeBack, easeOut, GOLD, GREEN, Group, H, IN
 import { IMAGES, look } from './look';
 import { alive, battlesDone, deskTop, follow, progress, showHelp, startMusic } from './pieces';
 import { LEVELS, newRun, type Run } from './rules';
+import { hear, MUSIC, SOUNDS } from './sounds';
 
 function titleScene(ctx: Ctx): void {
   const s = new Stage(ctx);
@@ -64,7 +65,7 @@ function titleScene(ctx: Ctx): void {
     s.sign(x, y, String(i + 1), 34, INK, L.hud + 2).alpha = open ? 1 : 0.5;
     ctx.world.spawn({ x: x, y: y, tags: ['button', 'level-' + (i + 1)] });
     face.onTap(() => {
-      ctx.audio.play(open ? 'tap' : 'nope');
+      hear(ctx, open ? 'tap' : 'nope', { volume: 0.85 });
       if (open) { level = i + 1; mark(); }
     });
   }
@@ -91,7 +92,7 @@ function overScene(ctx: Ctx, data?: unknown): void {
   ctx.platform.rank.submit(run.score);
   ctx.platform.event('level_end', { level: run.level, won: won, score: run.score, battles: battlesDone(run.at) });
   ctx.platform.event('game_over', { level: run.level, score: run.score });
-  ctx.audio.play(won ? 'clear' : 'lose');
+  hear(ctx, won ? 'clear' : 'lose', { volume: 0.85 });
 
   s.skin('panel', 0, 190, 650, 760, L.desk);
   s.skin('banner', 0, 556, 600, 112, L.desk);
@@ -126,15 +127,12 @@ function overScene(ctx: Ctx, data?: unknown): void {
   s.button(109, -416, 202, 80, s.say('ranking'), PLUM, L.hud, 'ranking', () => ctx.platform.rank.show());
 }
 
-const sounds: Record<string, string> = {};
-for (const name of ['tap', 'pick', 'nope', 'draw', 'play', 'fold', 'crease', 'tear', 'hit', 'block', 'guard', 'mend', 'stick', 'turn', 'smash', 'hurt', 'cut', 'blow', 'grow', 'soak', 'win', 'lose', 'clear']) sounds[name] = name + '.wav';
-
 const key = (label: string, ...keys: string[]): { kind: 'button'; label: string; keys: string[] } => ({ kind: 'button', label: label, keys: keys });
 
 export default defineGame({
   screen: { width: W, height: H, orientation: 'portrait' },
   assets: {
-    images: IMAGES, sounds: sounds, music: { desk: 'desk.wav' },
+    images: IMAGES, sounds: SOUNDS, music: MUSIC,
     fonts: { sign: 'sign.ttf', 'sign-zh': 'sign-zh.ttf', body: 'body.ttf' },
   },
   actions: {

@@ -6,6 +6,7 @@ import { BLUE, CREAM, GOLD, Group, INK, L, PLUM, RED, Stage } from './kit';
 import { look } from './look';
 import { deskTop, follow, lookUp, makeCard, road, startMusic } from './pieces';
 import { costOf, HEART, REST, type Run } from './rules';
+import { hear } from './sounds';
 import { cardName, cardText, wrap } from './words';
 
 export function offerScene(ctx: Ctx, data?: unknown): void {
@@ -27,7 +28,7 @@ export function offerScene(ctx: Ctx, data?: unknown): void {
     ctx.world.spawn({ x: x, y: 140, tags: ['button', 'pick-' + i] });
     const area = s.box(x, 140, 214, 340, '#ffffff', L.card + 1);
     area.alpha = 0.004;
-    area.onTap(() => { if (gone) return; ctx.audio.play('pick'); chosen = i; up = 0; mark(); });
+    area.onTap(() => { if (gone) return; hear(ctx, 'pick', { volume: 0.85 }); chosen = i; up = 0; mark(); });
     return g;
   });
   const rings = cards.map((_, i) => s.box(-226 + i * 226, 150, 232, 340, GOLD, L.desk, 28));
@@ -47,7 +48,7 @@ export function offerScene(ctx: Ctx, data?: unknown): void {
   s.button(0, -345, 440, 100, s.say('take'), RED, L.hud, 'take', () => {
     if (gone) return;
     gone = 0.01;
-    ctx.audio.play('draw');
+    hear(ctx, 'draw', { volume: 0.85 });
     views[chosen].layer = L.fly;
     void s.run(0.38, (k) => { gone = Math.max(0.01, k); }).then(() => { run.deck.push(cards[chosen]); go(); });
   });
@@ -73,7 +74,7 @@ export function deskScene(ctx: Ctx, data?: unknown): void {
   const rest = (): void => {
     if (done) return;
     done = true;
-    ctx.audio.play('mend');
+    hear(ctx, 'mend', { volume: 0.85 });
     glad = 1;
     s.fx.burst(FX.mend, -104, 360, { layer: L.hud + 1 });
     const before = run.heart;
@@ -119,7 +120,7 @@ export function cardsScene(ctx: Ctx, data?: unknown): void {
     ctx.world.spawn({ x: x, y: y, tags: ['button', 'pick-' + i] });
     const area = s.box(x, y, 130, 194, '#ffffff', L.card + 1);
     area.alpha = 0.004;
-    area.onTap(() => { if (done) return; ctx.audio.play('pick'); chosen = i; up = 0; mark(); });
+    area.onTap(() => { if (done) return; hear(ctx, 'pick', { volume: 0.85 }); chosen = i; up = 0; mark(); });
     return g;
   });
   const ring = s.box(0, 0, 140, 204, GOLD, L.desk, 18);
@@ -135,12 +136,12 @@ export function cardsScene(ctx: Ctx, data?: unknown): void {
   });
   s.button(130, -590, 340, 92, s.say('yes'), RED, L.hud, 'yes', () => {
     if (done) return;
-    if (chosen < 0) { ctx.audio.play('nope'); return; }
+    if (chosen < 0) { hear(ctx, 'nope', { volume: 0.85 }); return; }
     done = true;
     const at = run.deck.indexOf(list[chosen]);
     if (better) run.deck[at] = { id: list[chosen].id, up: true };
     else run.deck.splice(at, 1);
-    ctx.audio.play(better ? 'crease' : 'tear');
+    hear(ctx, better ? 'crease' : 'tear', { volume: 0.85 });
     run.at++;
     // Gold along the fold, or a sheet torn to pieces: seen before the road goes on.
     const g = views[chosen];

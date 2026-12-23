@@ -13,6 +13,9 @@
 - `aim-*`、`shield`、`anger`、`dart`：打斗时的标记和纸镖。
 - `cover`：网站上的封面，在游戏文件夹里，不进游戏。
 
-每条提示词先写要画的东西，不写气氛，最后写明只画这一样。声音由 `node make-sounds.mjs` 算出来。
-
+每条提示词先写要画的东西，不写气氛，最后写明只画这一样。
 `ruler` 的原图带着纸底，`assets/ruler.png` 是从原图里只裁出木尺的部分。用 `--refit` 重做图片后要从 git 里恢复它。
+
+## 声音
+
+声音由 Codex 按 `../art-tool/sound/briefs/paper-duel.json` 里写的需求设计，全部由 `sound/make.py` 算出来，没有素材。改需求或要求改进：`../art-tool/sound/README.md`。播放用 `sounds.ts` 的 `hear()`，常响的音效有几个变化，自动换着放。

@@ -5,6 +5,7 @@ import { BLUE, BROWN, clamp, CREAM, Group, H, INK, RUST, L, PLUM, RED, Stage, W 
 import * as FX from './effects';
 import { look } from './look';
 import { cardOf, costOf, ROAD, strengthOf, valueOf, type Card, type Run } from './rules';
+import { hear } from './sounds';
 import { cardName } from './words';
 
 export interface Progress { open: number; best: number; seen: boolean }
@@ -14,7 +15,7 @@ let musicOn = false;
 export function startMusic(ctx: Ctx): void {
   if (musicOn) return;
   musicOn = true;
-  ctx.audio.music('desk', { volume: 0.35 });
+  ctx.audio.music('desk', { volume: 0.42 });
 }
 
 /** The desk under everything. `wall` adds the night view and the books behind it, where the enemies stand. */
@@ -42,7 +43,7 @@ export function alive(s: Stage, name: string, x: number, y: number, scale: numbe
   const g = new Group(s.ctx, look(name), x, y, layer);
   let up = 1;
   const hop = (): void => { if (up >= 1) up = 0; };
-  g.parts[0].a.onTap(() => { if (up >= 1) { hop(); s.ctx.audio.play('fold', { volume: 0.5 }); s.fx.burst(FX.scraps(['#fffaf0', '#f1e6cf'], 4), x, y - 40 * scale); } });
+  g.parts[0].a.onTap(() => { if (up >= 1) { hop(); hear(s.ctx, 'fold', { volume: 0.5 }); s.fx.burst(FX.scraps(['#fffaf0', '#f1e6cf'], 4), x, y - 40 * scale); } });
   s.each((dt) => {
     up = Math.min(1, up + dt / 0.6);
     const t = s.ctx.time.now * 1.2 + nth * 1.3, high = Math.sin(up * Math.PI);
