@@ -12,7 +12,7 @@
 // main.ts    the title, the list of levels, and the game itself
 
 import { defineGame, type Ctx } from '../../../engine/api/core';
-import { BLUE, CREAM, easeBack, GREEN, Group, H, INK, L, MOSS, RED, Stage, W } from './kit';
+import { BLUE, CREAM, easeBack, Group, H, INK, L, MOSS, RED, Stage, W } from './kit';
 import { LEVELS } from './levels';
 import { IMAGES, look } from './look';
 import { Bug } from './bug';
