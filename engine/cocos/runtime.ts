@@ -953,6 +953,21 @@ export class Runtime {
     }
   }
   private padSeen: string | null = null;
+  /**
+   * Says to what holds the game whether the player may leave now: on the title screen, while paused or asked
+   * something, and before the first scene is there. The phone app lets a swipe close the game only then. It goes
+   * to the page around the game and to the app's own channel, and only when it changes.
+   */
+  private leaveSaid: boolean | null = null;
+  private tellLeave() {
+    const titles = this.def.title === undefined ? [this.def.start] : typeof this.def.title === 'string' ? [this.def.title] : this.def.title;
+    const ok = this.sceneName === '' || titles.includes(this.sceneName) || this.paused || !!this.modal;
+    if (ok === this.leaveSaid) return;
+    this.leaveSaid = ok;
+    const message = { mw: 'leave', data: { ok, scene: this.sceneName } };
+    try { if (window.parent !== window) window.parent.postMessage(message, '*'); } catch { /* not embedded */ }
+    try { (window as { NendoryShell?: { postMessage(text: string): void } }).NendoryShell?.postMessage(JSON.stringify(message)); } catch { /* not in the app */ }
+  }
   private tellSettings() {
     try { if (window.parent !== window) window.parent.postMessage({ mw: 'settings', data: this.bindings.describe() }, '*'); } catch { /* not embedded */ }
   }
@@ -1521,6 +1536,7 @@ export class Runtime {
     // A dialog or a pause gives the mouse back; the player's next click on the game takes it again.
     if (this.captured && (this.paused || this.modal)) this.lockMouse(false);
     this.dialogKeys();
+    this.tellLeave();
     this.placeFields();
     this.placeTurnHint();
     this.controls.endFrame();

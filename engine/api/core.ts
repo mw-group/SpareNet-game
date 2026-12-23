@@ -26,6 +26,12 @@ export interface GameDef {
   scenes: Record<string, SceneDef>;
   /** Name of the first scene. */
   start: string;
+  /**
+   * The scene, or scenes, that are the game's title screen; the first scene when left out. In the phone app a
+   * player can leave a game only there and while it is paused, so that a swipe in the middle of play never ends
+   * it. A game whose first scene is something else (a language choice, an opening) names its title scene here.
+   */
+  title?: string | string[];
 }
 
 export function defineGame(def: GameDef): GameDef {
