@@ -461,8 +461,9 @@ export class Play {
     this.tap();
     m.plate(0, 0, W * 3, H * 2, '#1d0f0ab8', 0);
     m.board(0, 40, 470, 440);
+    this.ctx.platform.mayLeave(true);
     m.title(0, 186, w.pause, 48);
-    m.button(0, 92, 350, 80, 'main', () => { this.tap(); m.close(); this.menu = null; this.from = null; }, w.resume, 30);
+    m.button(0, 92, 350, 80, 'main', () => { this.tap(); m.close(); this.menu = null; this.from = null; this.ctx.platform.mayLeave(false); }, w.resume, 30);
     if (!this.room) m.button(0, 2, 350, 74, 'side', () => { this.tap(); this.ctx.goto('play', this.setup); }, w.again);
     m.button(0, this.room ? 0 : -84, 350, 74, 'side', () => { this.tap(); this.room?.leave(); this.ctx.goto('title', 'home'); }, w.home);
   }
@@ -471,7 +472,7 @@ export class Play {
     const { ctx, match, words: w, setup } = this, saved = loadSaved(ctx), order = match.order(), me = match.seats.findIndex((s) => s.kind === 'me');
     this.phase = 'end';
     this.quiet();
-    this.menu?.close(); this.menu = null;
+    this.menu?.close(); this.menu = null; this.ctx.platform.mayLeave(false);
     if (this.room?.round) { Lobby.over = this.room.round.seed; if (this.room.me.host) this.room.finish({ points: match.seats.map((_, i) => match.points(i)) }); }
     const mine = setup.mode === 'local' ? 0 : match.points(me), record = mine > saved.best, lead = match.points(order[0]), tie = order.length > 1 && match.points(order[1]) === lead, won = order.length > 1 && !tie && order[0] === me;
     saved.games++; if (won && setup.mode !== 'local') saved.wins++;
