@@ -153,7 +153,8 @@ export class Play {
     else {
       if (this.call) { for (const a of this.call.parts) a.kill(); this.hud.buttons.splice(this.hud.buttons.indexOf(this.call), 1); this.call = null; }
       if (call) this.call = this.hud.button(0, H / 2 - 44, 260, 64, 'main', () => this.next(), call, 26);
-      for (const h of this.hands) h.field.buttons[h.field.buttons.length - 1].on = !!call;
+      // Before the first wave the keys begin with the button that starts it, later with the first gate.
+      for (const h of this.hands) { h.field.buttons[h.field.buttons.length - 1].on = !!call; h.field.first = game.wave < 0 ? h.field.buttons.length : 0; }
     }
     shown.call = call;
   }
