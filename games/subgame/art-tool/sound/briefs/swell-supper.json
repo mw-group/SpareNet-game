@@ -1,0 +1,272 @@
+{
+ "title": "Swell Supper",
+ "zh": "满船开饭",
+ "game": "Two to four friends cook together in the small galley of an old ferry: an otter, a puffin, a seal and a turtle in sailor's caps. Guests hand in paper slips; one cuts, one watches pots and pans, one puts things on plates, one carries them to the hatch and washes up. Every quarter of a minute the ship slowly leans to one side, and whatever lies on the smooth white counters slides away: into a friend's hands, into the pot, or on the floor. A round takes three to four minutes and gets lively, everybody calls out to everybody. There is no fighting and nobody gets hurt.",
+ "player": "Friends, couples, parents with children, on one sofa or far apart, also alone with a helper. They should laugh, feel useful to each other and a little out of breath, never scolded.",
+ "mood": "Evening on the water, warm light, steam, the smell of fried fish, a good old ship that rocks like a cradle. Homely, busy and funny. The kitchen itself makes the music of the game: knife, sizzling, plates. Players look at their own corner, so they must know by ear alone that something is done, burning, sliding or served.",
+ "music": [
+  {
+   "name": "lobby",
+   "seconds": 60,
+   "zh": "标题和选厨房的曲子",
+   "what": "Title, choosing the galley, waiting for friends to come aboard. The ferry lies in the harbour in the sunset, lamps go on one after the other, somebody hums while laying the tables. It has the tune one goes on humming, swaying gently like the ship at its mooring."
+  },
+  {
+   "name": "cook",
+   "seconds": 90,
+   "zh": "做饭时的曲子",
+   "what": "Plays through the whole round of three to four minutes, for hours in an evening. Busy, bouncing, good-humoured: hands are flying, but everything will turn out well. The tune of the harbour comes back at a run. It must leave room for the many small kitchen sounds in front of it and must not tire anybody."
+  },
+  {
+   "name": "late",
+   "seconds": 60,
+   "zh": "最后一分钟的曲子",
+   "what": "The last forty seconds of the round. The same people, the same tune, but now everybody is running: only a few more plates! Excited and laughing, not frightening. No beeping of a clock."
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "often": "on every button",
+   "zh": "按钮",
+   "what": "You touch a button in the menu."
+  },
+  {
+   "name": "take",
+   "seconds": 0.14,
+   "often": "every second or two",
+   "zh": "拿起",
+   "count": 3,
+   "what": "A cook picks up a piece of food from a crate or a counter. Small, quick, soft; heard all the time."
+  },
+  {
+   "name": "put",
+   "seconds": 0.16,
+   "often": "every second or two",
+   "zh": "放下",
+   "count": 3,
+   "what": "Something is put down on a wooden or enamelled counter. The answer to picking up, a little lower and firmer."
+  },
+  {
+   "name": "plate",
+   "seconds": 0.2,
+   "often": "every ten seconds",
+   "zh": "拿盘子",
+   "count": 2,
+   "what": "A cook takes a china plate from the pile."
+  },
+  {
+   "name": "onto",
+   "seconds": 0.25,
+   "often": "every five seconds",
+   "zh": "放进盘子",
+   "count": 2,
+   "what": "A finished ingredient lands on the plate and fits. A small satisfaction: one step nearer to the dish."
+  },
+  {
+   "name": "chop",
+   "seconds": 0.12,
+   "often": "three times a second while somebody cuts",
+   "zh": "切菜",
+   "count": 4,
+   "what": "One cut of a kitchen knife through vegetable or fish on a wooden board. Crisp and dry, a pleasure to hear a thousand times."
+  },
+  {
+   "name": "cut",
+   "seconds": 0.35,
+   "often": "every five seconds",
+   "zh": "切好了",
+   "what": "The last cut is done, everything lies ready in neat slices. You may let go of the knife."
+  },
+  {
+   "name": "scrub",
+   "seconds": 0.2,
+   "often": "three times a second while somebody washes up",
+   "zh": "洗碗",
+   "count": 3,
+   "what": "One wet stroke of the sponge round a plate, some foam."
+  },
+  {
+   "name": "clean",
+   "seconds": 0.4,
+   "often": "every ten seconds",
+   "zh": "洗干净了",
+   "what": "The plate is clean and gleams, one could see one's face in it."
+  },
+  {
+   "name": "dunk",
+   "seconds": 0.35,
+   "often": "every ten seconds",
+   "zh": "盘子放进水池",
+   "what": "A dirty plate slips into the sink full of warm water."
+  },
+  {
+   "name": "boil",
+   "seconds": 0.5,
+   "often": "every ten seconds",
+   "zh": "放进锅里",
+   "what": "Food drops into a pot of simmering water, the lid rattles a little."
+  },
+  {
+   "name": "fry",
+   "seconds": 0.7,
+   "often": "every ten seconds",
+   "zh": "放进煎锅",
+   "what": "Food goes into the hot pan and hisses up. One gets hungry."
+  },
+  {
+   "name": "pot",
+   "seconds": 4,
+   "loop": true,
+   "often": "without end while pots are on the fire",
+   "zh": "锅里咕嘟",
+   "what": "Water simmering quietly in one or two pots. In the background, cosy, without any single bubble one would notice each time round."
+  },
+  {
+   "name": "pan",
+   "seconds": 4,
+   "loop": true,
+   "often": "without end while pans are on the fire",
+   "zh": "煎锅滋滋",
+   "what": "Something frying evenly in the pan. In the background, without any single crackle one would notice each time round."
+  },
+  {
+   "name": "done",
+   "seconds": 0.6,
+   "often": "every five seconds",
+   "zh": "煮好了",
+   "what": "What is on the fire is ready: come and fetch it! It must be heard across the whole kitchen, also by those who look the other way, and be friendly."
+  },
+  {
+   "name": "smoke",
+   "seconds": 0.8,
+   "often": "now and then",
+   "zh": "快要糊了",
+   "what": "Somebody forgot the pan; in six seconds it will burn. A worried call from the stove that makes one run, not a siren."
+  },
+  {
+   "name": "burnt",
+   "seconds": 0.7,
+   "often": "rare",
+   "zh": "糊了",
+   "what": "Too late: it is a lump of coal now. A comic little disaster, everybody laughs."
+  },
+  {
+   "name": "bin",
+   "seconds": 0.35,
+   "often": "now and then",
+   "zh": "倒掉",
+   "what": "Something goes into the rubbish bin, the lid flaps."
+  },
+  {
+   "name": "order",
+   "seconds": 0.7,
+   "often": "every quarter of a minute",
+   "zh": "新的客人",
+   "what": "A new guest: a slip of paper is hung up at the hatch and calls for attention, politely."
+  },
+  {
+   "name": "serve",
+   "seconds": 0.9,
+   "often": "every quarter of a minute",
+   "zh": "上菜成功",
+   "count": 2,
+   "what": "The dish goes out through the hatch and the guest is happy; coins. The best moment of the game, the reward for the work of all of them."
+  },
+  {
+   "name": "missed",
+   "seconds": 0.8,
+   "often": "rare",
+   "zh": "客人走了",
+   "what": "A guest has waited too long and goes away. A pity; a sigh, no scolding."
+  },
+  {
+   "name": "back",
+   "seconds": 0.4,
+   "often": "every quarter of a minute",
+   "zh": "盘子回来了",
+   "what": "An eaten-from plate comes back through the return. Quiet: just so that one knows."
+  },
+  {
+   "name": "lean",
+   "seconds": 2.6,
+   "often": "every quarter of a minute",
+   "zh": "船开始倾斜",
+   "count": 2,
+   "what": "The old ship begins to lean over slowly: her wooden body stretches, pots on their hooks touch, water swells along the hull. Everybody looks up: hold on to your plates! Big and slow and kind, not a storm, not frightening."
+  },
+  {
+   "name": "slip",
+   "seconds": 0.35,
+   "often": "several times while the ship leans",
+   "zh": "滑过台面",
+   "count": 3,
+   "what": "A thing slides one hand's breadth along the smooth counter."
+  },
+  {
+   "name": "fall",
+   "seconds": 0.7,
+   "often": "now and then",
+   "zh": "掉到地上",
+   "what": "Something slid off the counter and lands on the floor. Oh no! Clumsy and funny."
+  },
+  {
+   "name": "catch",
+   "seconds": 0.6,
+   "often": "now and then",
+   "zh": "接住了",
+   "what": "A friend caught it with free hands at the last moment. Relief and pride."
+  },
+  {
+   "name": "roll",
+   "seconds": 0.6,
+   "often": "several times while the ship leans",
+   "zh": "木桶滚动",
+   "count": 2,
+   "what": "A loose wooden barrel rolls a little way over the deck planks and bumps to a halt."
+  },
+  {
+   "name": "no",
+   "seconds": 0.15,
+   "often": "now and then",
+   "zh": "不行",
+   "what": "That does not go here. A tiny, friendly shake of the head."
+  },
+  {
+   "name": "count",
+   "seconds": 0.3,
+   "often": "three times before the round",
+   "zh": "倒数",
+   "what": "Three, two, one: everybody takes their place at the stove."
+  },
+  {
+   "name": "start",
+   "seconds": 0.9,
+   "often": "once at the start of the round",
+   "zh": "开火",
+   "what": "The stove is lit and the galley opens. Go!"
+  },
+  {
+   "name": "star",
+   "seconds": 0.6,
+   "often": "up to three times at the end",
+   "zh": "得到一颗星",
+   "what": "A star is awarded; it comes one, two or three times, each a little higher than the last."
+  },
+  {
+   "name": "win",
+   "seconds": 3,
+   "often": "once after the round",
+   "zh": "到港，成功",
+   "what": "The ship is in port, all guests are fed, the crew falls into each other's arms, tired and proud."
+  },
+  {
+   "name": "end",
+   "seconds": 2,
+   "often": "once after a round without a star",
+   "zh": "到港，没有星",
+   "what": "In port, but it was not enough today. A shrug and a smile: next time."
+  }
+ ]
+}

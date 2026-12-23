@@ -3,7 +3,7 @@ import type { Actor, Ctx } from '../../../engine/api/core';
 import type { Kitchen } from './kitchen';
 import { Panel } from './panel';
 import { DISHES, KEEP, type Galley, type Lean, type Order, type World } from './rules';
-import { CREW, H, PAL, PRINT, W } from './skin';
+import { CREW, H, PAL, W } from './skin';
 import type { Words } from './text';
 
 const WAYS: Record<string, string[]> = { cut: ['b-cut'], boiled: ['b-pot'], fried: ['b-pan'] };
@@ -46,10 +46,10 @@ export class Hud {
   private bars: { back: Actor; fill: Actor; sign: Actor; red: Actor }[] = [];
   constructor(private ctx: Ctx, private g: Galley, private k: Kitchen, private w: Words, pause: () => void) {
     const p = (this.top = new Panel(ctx, 42, 0)), y = H / 2 - 32;
-    p.board(W / 2 - 158, y, 172, 54, 'plaque');
-    this.clock = p.text(W / 2 - 200, y, '0:00', 27, PAL.print, 'center', undefined, { ...PRINT, font: 'number' });
+    p.board(W / 2 - 158, y, 172, 50, 'strip');
+    this.clock = p.text(W / 2 - 200, y, '0:00', 28, PAL.paper, 'center', undefined, { font: 'number' });
     p.picture(W / 2 - 146, y, 'ic-star', 24);
-    this.points = p.text(W / 2 - 108, y, '0', 27, PAL.red, 'center', undefined, { ...PRINT, font: 'number' });
+    this.points = p.text(W / 2 - 108, y, '0', 28, PAL.paper, 'center', undefined, { font: 'number' });
     p.button(W / 2 - 34, y, 56, 54, 'side', pause);
     for (const d of [-6, 6]) p.plate(W / 2 - 34 + d, y, 6, 20, '#fff3dc', 3, 5);
     this.wayBack = [p.board(W / 2 - 128, y - 52, 232, 38, 'strip')];

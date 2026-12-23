@@ -15,6 +15,8 @@ export interface Event { n: number; what: string; at: number; x?: number | strin
 export interface World {
   /** Steps since the start, and seconds that are left. */
   tick: number; left: number;
+  /** Seconds that the sea has moved; it waits while the first dish is being taught. */
+  sea: number;
   spots: Record<number, Spot>;
   hands: (Item | null)[];
   /** Clean plates in the rack, dirty ones at the return, and the seconds until eaten-from plates come back. */
@@ -81,11 +83,13 @@ export class Galley {
 
   fresh(seed: number): World {
     const w: World = {
-      tick: 0, left: this.level.time, spots: {}, hands: [null, null, null, null], rack: this.level.plates, dirt: 0, back: [], orders: [], next: 0.5, count: 0, last: -1,
+      tick: 0, sea: 0, left: this.level.time, spots: {}, hands: [null, null, null, null], rack: this.level.plates, dirt: 0, back: [], orders: [], next: 0.5, count: 0, last: -1,
       slide: 0, barrels: this.cells.flatMap((c, i) => (c === 'o' ? [i] : [])), score: 0, combo: 0, served: 0, missed: 0, lost: 0, events: [], n: 0, ids: 1, ack: [0, 0, 0, 0], seed: (seed % 2147483646) + 1,
     };
     return w;
   }
+  /** The first dish of the first kitchen: clock, guests and sea wait until it is served. */
+  lesson(w: World): boolean { return !!this.level.lesson && !w.served; }
   private roll(w: World): number { w.seed = (w.seed * 16807) % 2147483647; return w.seed / 2147483647; }
   private tell(w: World, what: string, at: number, x?: number | string): void { w.events.push({ n: ++w.n, what, at, x }); if (w.events.length > 14) w.events.shift(); }
 
@@ -154,11 +158,12 @@ export class Galley {
   step(w: World, poses: (Pose | null)[]): void {
     const l = this.level;
     w.tick++;
-    w.left = Math.max(0, w.left - DT);
+    const calm = this.lesson(w);
+    if (!calm) { w.left = Math.max(0, w.left - DT); w.sea += DT; }
     if (w.left <= 0) return;
     // Guests.
     const crowd = [1, 1, 1, 0.74, 0.58][this.many] ?? 1;
-    w.next -= DT;
+    if (!calm || !w.count) w.next -= DT;
     if ((w.next <= 0 && w.orders.length < 5) || (!w.orders.length && w.next > 1.5)) {
       let k = Math.floor(this.roll(w) * l.menu.length);
       if (l.menu[k] === w.last && this.roll(w) < 0.6) k = (k + 1) % l.menu.length;
@@ -171,7 +176,7 @@ export class Galley {
       this.tell(w, 'order', -1, dish);
     }
     for (const o of [...w.orders]) {
-      o.left -= DT;
+      if (!calm) o.left -= DT;
       if (o.left <= 0) { w.orders.splice(w.orders.indexOf(o), 1); w.missed++; w.combo = 0; w.score = Math.max(0, w.score - 10); this.tell(w, 'missed', -1, o.dish); }
     }
     w.back = w.back.map((t) => t - DT);
@@ -196,7 +201,7 @@ export class Galley {
       }
     }
     // The sea.
-    const t = w.tick * DT, now = lean(l, t), sx = Math.abs(now.x) > SLIP ? Math.sign(now.x) : 0, sz = Math.abs(now.z) > SLIP ? Math.sign(now.z) : 0;
+    const now = lean(l, w.sea), sx = Math.abs(now.x) > SLIP ? Math.sign(now.x) : 0, sz = Math.abs(now.z) > SLIP ? Math.sign(now.z) : 0;
     if (!sx && !sz) { w.slide = 0.3; return; }
     w.slide -= DT;
     if (w.slide > 0) return;
@@ -248,7 +253,7 @@ export class Galley {
   /** Walks `p` by the stick (z: positive is away from the viewer on the stick, towards row 0). Slides along edges and round corners. */
   walk(w: World, p: { x: number; z: number }, sx: number, sz: number, dt: number, speed = Galley.SPEED): void {
     const n = Math.hypot(sx, sz); if (n < 0.15) return;
-    const k = Math.min(1, n) / n, sway = lean(this.level, w.tick * DT), vx = sx * k, vz = -sz * k;
+    const k = Math.min(1, n) / n, sway = lean(this.level, w.sea), vx = sx * k, vz = -sz * k;
     const pull = 1 + 0.22 * (vx * sway.x - vz * sway.z), d = speed * pull * dt;
     this.shift(w, p, vx * d, 0); this.shift(w, p, 0, vz * d);
   }

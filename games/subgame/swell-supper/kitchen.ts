@@ -6,70 +6,48 @@ import type { Level } from './levels';
 import { CRATES, type Galley, type Item, type Lean, type World } from './rules';
 import { CREW, H, W } from './skin';
 
-export const MODELS: Record<string, string> = {};
-/** Height of the counters. */
+/** What becomes of each food; the models are made by blender/galley.py. */
+const STATES: Record<string, string[]> = { fish: ['raw', 'cut', 'boiled', 'fried'], tomato: ['raw', 'cut'], potato: ['raw', 'cut', 'boiled', 'fried'], leek: ['raw', 'cut'], rice: ['raw', 'boiled'], egg: ['raw', 'fried'], prawn: ['raw', 'boiled', 'fried'], noodle: ['raw', 'boiled'] };
+const STATIONS: Record<string, string> = { B: 'board', O: 'pot', A: 'pan', S: 'sink', R: 'rack', D: 'back', X: 'bin' };
+export const MODELS: Record<string, string> = Object.fromEntries([
+  ...[...Object.values(STATIONS), 'crate', 'buoy', 'barrel', 'bollard', 'plate', 'dirty', 'cook0', 'cook1', 'cook2', 'cook3'].map((n) => [n, n + '.glb']),
+  ...Object.entries(STATES).flatMap(([f, all]) => [...all.map((k) => [`${f}.${k}`, `${f}-${k}.glb`]), [f + '.burnt', 'burnt.glb']]),
+]);
+/** Height of the counters, and how much larger than a cell's measure the cooks are. */
 export const TOP = 0.7;
-const SKIES: Record<Level['sky'], Mood & { sun: number; dark: number }> = {
-  day: { sky: { top: '#8fd0e6', horizon: '#d8f0ef', bottom: '#3b93ab' }, tint: '#ffffff', sun: 0.42, dark: 0.68 },
-  gold: { sky: { top: '#e8a878', horizon: '#ffd9a4', bottom: '#4a7f94' }, tint: '#ffedd2', sun: 0.42, dark: 0.68 },
-  night: { sky: { top: '#142a4c', horizon: '#2c5378', bottom: '#123450' }, tint: '#d3dcf6', sun: 0.4, dark: 0.66 },
-  storm: { sky: { top: '#5b7280', horizon: '#93a7ab', bottom: '#355b69' }, tint: '#e3ecee', sun: 0.36, dark: 0.7 },
+const BIG = 1.3;
+interface Sky extends Mood { sun: number; dark: number; sea: string; crest: string }
+const SKIES: Record<Level['sky'], Sky> = {
+  day: { sky: { top: '#8fd0e6', horizon: '#d8f0ef', bottom: '#3b93ab' }, tint: '#ffffff', sun: 0.42, dark: 0.68, sea: '#3a9cb4', crest: '#c4eef0' },
+  gold: { sky: { top: '#a88cc0', horizon: '#ffc79a', bottom: '#5b7fae' }, tint: '#fff0dc', sun: 0.42, dark: 0.68, sea: '#4470a6', crest: '#ffc9a0' },
+  night: { sky: { top: '#142a4c', horizon: '#2c5378', bottom: '#123450' }, tint: '#d9dff2', sun: 0.4, dark: 0.66, sea: '#1c4568', crest: '#6f9cc0' },
+  storm: { sky: { top: '#5b7280', horizon: '#93a7ab', bottom: '#355b69' }, tint: '#e3ecee', sun: 0.36, dark: 0.7, sea: '#41707e', crest: '#c3d8d8' },
 };
+/** Height of the sea. */
+const SEA = -1.5;
 type V = [number, number, number];
 const box = (size: V, at: V, color: string, more: object = {}): Part => ({ kind: 'box', size, at, color, bevel: 0.03, ...more });
 const tube = (radius: number, height: number, at: V, color: string, more: object = {}): Part => ({ kind: 'cylinder', radius, height, at, color, sides: 18, smooth: true, ...more });
 const ball = (radius: number, at: V, color: string, scale: V = [1, 1, 1]): Part => ({ kind: 'sphere', radius, at, color, scale, detail: 9, smooth: true });
 const ring = (radius: number, thick: number, at: V, color: string, more: object = {}): Part => ({ kind: 'ring', radius, thick, at, color, sides: 24, ...more });
 
-const HUE: Record<string, [string, string]> = { fish: ['#8fb2cc', '#f3a6a0'], tomato: ['#e2412f', '#f0604a'], potato: ['#c9a052', '#f0d98a'], leek: ['#7dbb4a', '#a6d767'], rice: ['#e9dcc0', '#ffffff'], egg: ['#fff3dc', '#ffc93c'], prawn: ['#f0946a', '#ff9d7a'], noodle: ['#f1cf6a', '#f7dc86'] };
-function food(c: string): Part[] {
-  const [f, s] = c.split('.'), [raw, cut] = HUE[f] ?? ['#888888', '#888888'];
-  if (s === 'burnt') return [ball(0.2, [0, 0.09, 0], '#2b2422', [1.1, 0.5, 0.9]), ball(0.1, [0.12, 0.1, 0.05], '#3a302c')];
-  if (s === 'raw') switch (f) {
-    case 'fish': return [ball(0.2, [0, 0.12, 0], raw, [1.5, 0.6, 0.72]), { kind: 'plate', points: [[0, 0], [0.16, 0.12], [0.16, -0.12]], depth: 0.06, at: [0.24, 0.12, 0], turn: [90, 0, 0], color: '#6f97b5' }, ball(0.03, [-0.2, 0.19, -0.06], '#17324a')];
-    case 'tomato': return [ball(0.19, [0, 0.17, 0], raw, [1, 0.88, 1]), ...[0, 72, 144, 216, 288].map((a): Part => box([0.05, 0.02, 0.14], [Math.sin(a / 57.3) * 0.07, 0.34, Math.cos(a / 57.3) * 0.07], '#4d9a3a', { turn: [0, a, 0] }))];
-    case 'potato': return [ball(0.19, [0, 0.14, 0], raw, [1.25, 0.75, 0.9])];
-    case 'leek': return [tube(0.065, 0.3, [-0.12, 0.08, 0], '#f7f7e6', { turn: [0, 0, 90] }), tube(0.075, 0.34, [0.18, 0.09, 0], raw, { top: 0.1, turn: [0, 0, 90] })];
-    case 'rice': return [tube(0.17, 0.2, [0, 0.1, 0], '#d9b98a', { top: 0.2 }), ball(0.18, [0, 0.2, 0], '#ffffff', [1, 0.5, 1])];
-    case 'egg': return [ball(0.14, [0, 0.13, 0], raw, [1.2, 0.95, 0.95])];
-    case 'prawn': return [ring(0.12, 0.09, [0, 0.07, 0], raw, { arc: 250 }), ball(0.07, [0.13, 0.07, 0.03], '#f6b08f')];
-    default: return [tube(0.1, 0.42, [0, 0.1, 0], raw, { turn: [0, 0, 90] }), tube(0.105, 0.06, [0, 0.1, 0], '#d0432a', { turn: [0, 0, 90] })];
-  }
-  if (s === 'cut') return f === 'leek' ? [-0.12, 0, 0.12, -0.06, 0.07].map((x, i) => ring(0.05, 0.035, [x, 0.03 + i * 0.012, i % 2 ? 0.08 : -0.06], i % 2 ? '#d9efb0' : cut)) : [-0.13, 0, 0.13].map((x, i) => (f === 'tomato' ? tube(0.12, 0.05, [x, 0.05 + i * 0.03, 0], cut, { turn: [0, 0, -14] }) : box([0.13, 0.05, 0.24], [x, 0.05 + i * 0.02, 0], f === 'fish' ? cut : '#f0d98a', { turn: [0, 12, -12] })));
-  if (f === 'egg') return [tube(0.21, 0.03, [0, 0.03, 0], '#fffdf4'), ball(0.085, [0, 0.05, 0], '#ffb92e', [1, 0.6, 1])];
-  if (f === 'rice') return [ball(0.19, [0, 0.07, 0], '#ffffff', [1.1, 0.65, 1.1])];
-  if (f === 'noodle') return [ring(0.12, 0.08, [0, 0.05, 0], '#f7dc86'), ring(0.07, 0.07, [0.02, 0.1, 0], '#f1cf6a')];
-  if (f === 'prawn') return [-0.09, 0.09].map((x) => ring(0.075, 0.07, [x, 0.06, 0], s === 'fried' ? '#e79a3c' : '#ff8f6e', { arc: 260 }));
-  const color = s === 'fried' ? (f === 'fish' ? '#d98a34' : '#f0b440') : f === 'fish' ? '#fbf4e6' : '#fbe9a4';
-  return f === 'potato' && s === 'fried' ? [-0.14, -0.07, 0, 0.07, 0.14].map((x, i) => box([0.05, 0.05, 0.28], [x, 0.04 + (i % 2) * 0.05, 0], color, { turn: [0, i * 23 - 40, 0] })) : [[-0.1, 0], [0.09, 0.06], [0, -0.1]].map(([x, z], i) => box([0.16, 0.11, 0.15], [x, 0.07 + i * 0.02, z], color, { bevel: 0.04, turn: [0, i * 30, 0] }));
-}
-
 function station(sign: string, x: number, z: number): Part[] {
-  const wood = '#d9b27c', steel = '#dfe8ea', side = '#f3ead6', p: Part[] = [], h = TOP;
+  const wood = '#d9b27c', side = '#f3ead6', p: Part[] = [], h = TOP;
   const block = (top: string, body = side): void => { p.push(box([1, h - 0.07, 1], [x, (h - 0.07) / 2, z], body, { bevel: 0, bottom: '#c9b999' }), box([1, 0.08, 1], [x, h - 0.04, z], top, { bevel: 0 })); };
-  if (sign === '#') { block('#2f6f86', '#2a6379'); return p; }
-  if (sign === '=') {
-    block(steel);
-    p.push(box([0.7, 0.006, 0.05], [x, h + 0.003, z + 0.2], '#ffffff', { bright: true, bevel: 0 }), box([0.5, 0.006, 0.05], [x + 0.08, h + 0.003, z - 0.22], '#ffffff', { bright: true, bevel: 0 }));
-    return p;
+  const on = (name: string): void => { p.push({ kind: 'glb', name, at: [x, h, z] }); };
+  if (sign === '#') { block('#2f6f86', '#2a6379'); p.push(box([0.8, 0.02, 0.8], [x, h + 0.005, z], '#357c95', { bevel: 0.01 })); }
+  else if (sign === '=') {
+    // Smooth enamel, with a streak of light.
+    block('#eef4f3');
+    for (const [l, d] of [[0.5, 0], [0.3, 0.1], [0.16, 0.2]]) p.push(box([l, 0.006, 0.045], [x - 0.12 + d, h + 0.003, z + 0.24 - d], '#ffffff', { bright: true, bevel: 0, turn: [0, -28, 0] }));
+  } else if (sign === 'm' || sign === 'd') { block(wood); p.push(box([0.84, 0.03, 0.84], [x, h + 0.015, z], sign === 'd' ? '#4f97a0' : '#b95f42', { bevel: 0.01 }), box([0.72, 0.034, 0.72], [x, h + 0.016, z], sign === 'd' ? '#6fb5bb' : '#d57d5c', { bevel: 0.01 })); }
+  else if (sign === 'H') { block('#dd5330', '#dd5330'); p.push(box([0.86, 0.03, 0.86], [x, h + 0.015, z], '#ffd9a0'), { kind: 'plate', points: [[-0.22, 0.05], [0.05, 0.05], [0.05, 0.2], [0.3, 0], [0.05, -0.2], [0.05, -0.05], [-0.22, -0.05]], depth: 0.02, at: [x, h + 0.04, z], turn: [90, x < 0 ? 180 : 0, 0], color: '#dd5330', bright: true }); }
+  else if (STATIONS[sign]) { block('OA'.includes(sign) ? '#5d717b' : wood, 'OA'.includes(sign) ? '#4a5a63' : side); on(STATIONS[sign]); }
+  else {
+    block('#a97b48', '#b98a55'); on('crate');
+    const f = CRATES[sign];
+    if (f) for (const [dx, dz, t] of [[-0.2, -0.17, 10], [0.2, -0.19, -25], [0, 0.17, 4]]) p.push({ kind: 'glb', name: f + '.raw', at: [x + dx, h + (dz > 0 ? 0.06 : 0.02), z + dz], turn: [0, t, 0], scale: 0.95 });
   }
-  if (sign === 'm' || sign === 'd') { block(wood); p.push(box([0.84, 0.03, 0.84], [x, h + 0.015, z], sign === 'd' ? '#5aa0a8' : '#c4694a', { bevel: 0.01 }), box([0.72, 0.034, 0.72], [x, h + 0.016, z], sign === 'd' ? '#6fb5bb' : '#d57d5c', { bevel: 0.01 })); return p; }
-  if (sign === 'B') { block(wood); p.push(box([0.74, 0.06, 0.6], [x, h + 0.03, z], '#f3dcae'), box([0.26, 0.012, 0.07], [x + 0.2, h + 0.07, z - 0.22], '#c9d6da', { turn: [0, 20, 0] }), box([0.14, 0.03, 0.05], [x + 0.36, h + 0.075, z - 0.17], '#6b4226', { turn: [0, 20, 0] })); return p; }
-  if (sign === 'O' || sign === 'A') {
-    block('#4a5a63', '#5d717b'); p.push(ring(0.26, 0.05, [x, h + 0.01, z], '#ff8a3c', { bright: true }));
-    if (sign === 'O') p.push(tube(0.33, 0.24, [x, h + 0.14, z], '#1d7f8f', { top: 0.35 }), tube(0.29, 0.01, [x, h + 0.25, z], '#bfe6ea'), box([0.12, 0.05, 0.12], [x - 0.41, h + 0.2, z], '#e6b24d'), box([0.12, 0.05, 0.12], [x + 0.41, h + 0.2, z], '#e6b24d'));
-    else p.push(tube(0.34, 0.07, [x, h + 0.06, z], '#2b3238', { top: 0.38 }), tube(0.32, 0.01, [x, h + 0.09, z], '#4a5258'), box([0.08, 0.05, 0.3], [x + 0.2, h + 0.09, z - 0.44], '#8a5a34', { turn: [0, 28, 0] }));
-    return p;
-  }
-  if (sign === 'S') { block(steel); p.push(box([0.76, 0.02, 0.7], [x, h + 0.005, z], '#8fd0e6', { bevel: 0.01, bright: true }), box([0.06, 0.3, 0.06], [x, h + 0.15, z + 0.4], '#e6b24d'), box([0.06, 0.05, 0.2], [x, h + 0.3, z + 0.32], '#e6b24d')); return p; }
-  if (sign === 'H') { block('#dd5330', '#dd5330'); p.push(box([0.86, 0.03, 0.86], [x, h + 0.015, z], '#ffd9a0'), { kind: 'plate', points: [[-0.22, 0.05], [0.05, 0.05], [0.05, 0.2], [0.3, 0], [0.05, -0.2], [0.05, -0.05], [-0.22, -0.05]], depth: 0.02, at: [x, h + 0.04, z], turn: [90, x < 0 ? 180 : 0, 0], color: '#dd5330', bright: true }); return p; }
-  if (sign === 'X') { block(wood); p.push(tube(0.36, 0.06, [x, h + 0.02, z], '#5d717b'), tube(0.3, 0.02, [x, h + 0.05, z], '#26343c')); return p; }
-  if (sign === 'R' || sign === 'D') { block(wood); p.push(box([0.8, 0.05, 0.8], [x, h + 0.025, z], sign === 'R' ? '#1d6680' : '#8a6a4a')); return p; }
-  // A crate with its food on show.
-  const f = CRATES[sign];
-  block('#a97b48', '#b98a55');
-  for (const d of [-1, 1]) p.push(box([1, 0.12, 0.08], [x, h + 0.05, z + d * 0.46], '#c99a62'), box([0.08, 0.12, 1], [x + d * 0.46, h + 0.05, z], '#c99a62'));
-  if (f) for (const [dx, dz] of [[-0.2, -0.16], [0.2, -0.2], [0, 0.18]]) p.push(...food(f + '.raw').map((q): Part => ({ ...q, at: [(q.at?.[0] ?? 0) + x + dx, (q.at?.[1] ?? 0) + h - 0.02, (q.at?.[2] ?? 0) + z + dz] }) as Part));
   return p;
 }
 
@@ -78,23 +56,19 @@ export class Cook {
   readonly root: Thing;
   private body: Thing;
   private turn = 0;
-  private step = 0;
-  private work = 0;
   x = 0; z = 0;
   constructor(stage: Stage3D, ship: Thing, readonly look: number) {
     this.root = stage.add(null, { parent: ship });
     stage.add('disc' + look, { parent: this.root, y: 0.02 });
-    this.body = stage.add('cook' + look, { parent: this.root });
+    this.body = stage.add('cook' + look, { parent: this.root, scale: BIG });
   }
-  /** Stand at x, z of the stage, look along dx, dz; `moving` steps, `busy` chops or scrubs. */
-  update(x: number, z: number, dx: number, dz: number, moving: boolean, busy: boolean, dt: number): void {
+  /** Stand at x, z of the stage and look along dx, dz. `work` is what the hands do: nothing, carry, chop or scrub. */
+  update(x: number, z: number, dx: number, dz: number, moving: boolean, work: '' | 'carry' | 'chop' | 'scrub' | 'glad', dt: number): void {
     this.x = x; this.z = z; this.root.x = x; this.root.z = z;
     const want = (Math.atan2(dx, dz) * 180) / Math.PI; let d = ((want - this.turn + 540) % 360) - 180; if (d < -180) d += 360;
     this.turn += d * Math.min(1, dt * 14);
     this.body.ry = this.turn;
-    this.step = moving ? this.step + dt * 11 : 0; this.work = busy ? this.work + dt * 10 : 0;
-    const s = Math.sin(this.step);
-    this.body.y = moving ? s * s * 0.05 : 0; this.body.rx = busy ? 6 + Math.sin(this.work) ** 2 * 5 : 0;
+    this.body.play(moving ? (work === 'carry' ? 'haul' : 'walk') : work === 'carry' ? 'hold' : work || 'idle', { fade: 0.12 });
   }
   remove(): void { this.root.remove(); }
 }
@@ -110,28 +84,35 @@ export class Kitchen {
   private marks: Thing[];
   private stacks: { thing: Thing; cell: number }[] = [];
   private frame = 0;
-  private sea: Thing[] = [];
+  private waves: Thing[] = [];
+  private lamps: Thing[] = [];
+  private puffs: Thing[] = [];
+  private arrows: Thing[];
   private time = 0;
 
   constructor(ctx: Ctx, readonly g: Galley) {
     const look = SKIES[g.level.sky], s = (this.stage = stage3d(ctx, { sky: look.sky, tint: look.tint, light: { dir: [0.35, -1, 0.45], sun: look.sun, ambient: look.dark } }));
-    this.models(s);
+    this.models(s, look);
     this.ship = s.add(null);
-    s.add('room', { parent: this.ship });
-    for (let i = 0; i < 26; i++) this.sea.push(s.add('wave', { x: ((i * 7.3) % 34) - 17, y: -2.6, z: ((i * 4.7) % 26) - 9 }));
-    s.add('water', { y: -2.7 });
+    s.add('room', { parent: this.ship }); s.add('deck', { parent: this.ship });
+    // The sea stays level: against it, and against the lamps, one sees the ship lean.
+    s.add('water', { y: SEA }); s.add('foam', { y: SEA + 0.06 });
+    for (let i = 0; i < 6; i++) this.waves.push(s.add('waves' + (i % 2), { x: (i % 2) * 7 - 3, y: SEA + 0.07, z: i * 6 - 12 }));
+    for (const d of [-1, 1]) this.lamps.push(s.add('lamp', { parent: this.ship, x: d * (g.w / 2 - 0.1), y: 2.24, z: g.h / 2 + 0.42 }));
+    for (let i = 0; i < 4; i++) this.puffs.push(s.add('puff', {}));
+    this.arrows = CREW.map((_, i) => s.add('arrow' + i, { parent: this.ship, visible: false }));
     this.marks = CREW.map((_, i) => s.add('mark' + i, { parent: this.ship, visible: false }));
     g.cells.forEach((c, i) => { if (c === 'R' || c === 'D') { const p = this.at(i); this.stacks.push({ thing: s.add('stack0', { parent: this.ship, x: p.x, y: TOP + 0.05, z: p.z }), cell: i }); } });
     this.view();
   }
   /** The whole galley from the front and above, as near as it goes: the slips keep the upper edge of the screen. */
   private view(): void {
-    const up = 1.02, sin = Math.sin(up), cos = Math.cos(up), a = this.g.w / 2 + 0.25, b = this.g.h / 2, px = H / 2 / Math.tan((15 * Math.PI) / 180);
+    const up = 0.96, sin = Math.sin(up), cos = Math.cos(up), a = this.g.w / 2 + 0.2, b = this.g.h / 2, px = H / 2 / Math.tan((15 * Math.PI) / 180);
     // Height and half width on the screen of a point x aside, y up, z away, seen from k away over the spot t.
     const see = (y: number, z: number, k: number, t: number): [number, number] => { const v = z - t, f = k + v * cos - y * sin; return [((v * sin + y * cos) * px) / f, (a * px) / f]; };
     let k = 8, t = 0;
     for (; k < 40; k += 0.1) {
-      t = -b; while (see(0.3, -b - 0.3, k, t)[0] > 10 - H / 2) t += 0.02;
+      t = -b; while (see(0.3, -b - 0.3, k, t)[0] > 4 - H / 2) t += 0.02;
       if (see(TOP + 0.25, b, k, t)[0] < H / 2 - 134 && see(TOP, -b, k, t)[1] < W / 2 - 4) break;
     }
     this.stage.view.fov = 30;
@@ -144,36 +125,45 @@ export class Kitchen {
   over(x: number, z: number, up = 1.5): { x: number; y: number } { const p = this.place(x, z); return this.stage.toScreen(p.x, up + this.tilt(p.x, p.z), p.z) ?? { x: 0, y: 0 }; }
   private tilt(x: number, z: number): number { return x * Math.tan((this.ship.rz * Math.PI) / 180) - z * Math.tan((this.ship.rx * Math.PI) / 180); }
 
-  private models(s: Stage3D): void {
+  private models(s: Stage3D, sky: Sky): void {
     const { g } = this, parts: Part[] = [], w = g.w, h = g.h;
     g.cells.forEach((c, i) => {
       const { x, z } = this.at(i), cx = i % w, cz = Math.floor(i / w);
       if (g.floor(i)) { parts.push(box([1, 0.1, 1], [x, -0.05, z], (cx + cz) % 2 ? '#d9c39a' : '#cdb488', { bevel: 0 })); return; }
       parts.push(...station(c, x, z));
     });
-    // The hull round the galley, and a rail.
-    const a = w / 2, b = h / 2;
-    parts.push(box([w + 1.6, 0.5, h + 1.6], [0, -0.36, 0], '#c98f57', { bevel: 0.1, bottom: '#a06c3c' }), box([w + 1.7, 1, h + 1.7], [0, -1.1, 0], '#f3ead6', { bevel: 0.1 }), box([w + 1.74, 0.25, h + 1.74], [0, -0.9, 0], '#dd5330', { bevel: 0.05 }));
-    for (const d of [-1, 1]) parts.push(box([0.12, 0.34, h + 1.4], [d * (a + 0.68), 0.05, 0], '#ffffff'), box([w + 1.4, 0.34, 0.12], [0, 0.05, d * (b + 0.68)], '#ffffff'));
     s.model('room', parts);
-    s.model('water', [box([90, 0.1, 60], [0, 0, 8], '#3b93ab', { bevel: 0 })]);
-    s.model('wave', [box([1.6, 0.02, 0.07], [0, 0, 0], '#9fdbe2', { bevel: 0 })], 'clear');
+    // The ship round the galley: planks, hull, rail, funnel, lamp posts.
+    const a = w / 2, b = h / 2, deck: Part[] = [], back = b + 1.9, side = a + 1.25, long = back + b + 0.7, mid = (back - b - 0.7) / 2;
+    for (let z = -b - 0.7, i = 0; z < back - 0.01; z += 0.42, i++) deck.push(box([side * 2, 0.1, 0.4], [0, -0.13, z + 0.21], ['#c8935c', '#bd8850', '#d09c66'][i % 3], { bevel: 0 }));
+    deck.push(box([side * 2 - 0.05, 0.2, long - 0.05], [0, -0.26, mid], '#7d5330', { bevel: 0 }), box([side * 2 + 0.2, 0.75, long + 0.2], [0, -0.62, mid], '#fff6e4', { bevel: 0.05 }), box([side * 2 + 0.26, 0.2, long + 0.26], [0, -0.72, mid], '#dd5330', { bevel: 0.03 }), box([side * 2 + 0.1, 1.2, long + 0.1], [0, -1.5, mid], '#1d6680', { bevel: 0.05 }));
+    const rail = (x0: number, z0: number, x1: number, z1: number): void => {
+      const n = Math.max(1, Math.round(Math.hypot(x1 - x0, z1 - z0) / 1.1)), wide = Math.abs(x1 - x0), far = Math.abs(z1 - z0);
+      for (let i = 0; i <= n; i++) deck.push(box([0.07, 0.72, 0.07], [x0 + ((x1 - x0) * i) / n, 0.28, z0 + ((z1 - z0) * i) / n], '#fff6e4', { bevel: 0 }));
+      for (const y of [0.3, 0.64]) deck.push(box([Math.max(0.06, wide), y > 0.5 ? 0.08 : 0.05, Math.max(0.06, far)], [(x0 + x1) / 2, y, (z0 + z1) / 2], y > 0.5 ? '#c07a43' : '#fff6e4', { bevel: 0 }));
+    };
+    const e = side - 0.12, f = back - 0.12;
+    rail(-e, f, e, f); rail(-e, -b - 0.5, -e, f); rail(e, -b - 0.5, e, f);
+    for (const x of [-a * 0.55, a * 0.62]) deck.push({ kind: 'glb', name: 'buoy', at: [x, 0.4, f - 0.12] });
+    const fx = this.funnel;
+    deck.push(tube(0.62, 0.2, [fx, 0.02, b + 1.15], '#fff6e4', { top: 0.56 }), tube(0.5, 1.5, [fx, 0.8, b + 1.15], '#dd5330', { top: 0.46 }), tube(0.475, 0.22, [fx, 1.18, b + 1.15], '#fff6e4', { top: 0.47 }), tube(0.47, 0.34, [fx, 1.7, b + 1.15], '#22303c', { top: 0.47 }), tube(0.36, 0.02, [fx, 1.875, b + 1.15], '#0f171e'));
+    for (const d of [-1, 1]) deck.push(tube(0.05, 2.5, [d * (a + 0.32), 1.2, b + 0.42], '#c69a4a'), box([0.5, 0.05, 0.05], [d * (a + 0.1), 2.42, b + 0.42], '#c69a4a', { bevel: 0 }));
+    for (const d of [-1, 1]) deck.push({ kind: 'glb', name: 'bollard', at: [d * (a + 0.72), -0.08, -b * 0.35] });
+    s.model('deck', deck);
+    s.model('lamp', [tube(0.015, 0.16, [0, 0.1, 0], '#5b4630'), tube(0.17, 0.12, [0, -0.02, 0], '#c69a4a', { top: 0.06 }), ball(0.12, [0, -0.13, 0], '#fff1b0'), tube(0.13, 0.03, [0, -0.24, 0], '#c69a4a')]);
+    s.model('water', [box([90, 0.1, 70], [0, 0, 10], sky.sea, { bevel: 0 })]);
+    // Crests are flat slivers, a few in one model, so that the sea costs little.
+    const crest = (x: number, z: number, l: number, d: number): Part => ({ kind: 'plate', points: [[-l, 0], [-l * 0.4, d], [l * 0.3, d * 0.9], [l, 0], [l * 0.3, d * 0.35], [-l * 0.4, d * 0.45]], depth: 0.02, at: [x, 0, z], turn: [90, 0, 0], color: sky.crest, bright: true });
+    for (const n of [0, 1]) s.model('waves' + n, Array.from({ length: 14 }, (_, i) => crest(((i * 5.3 + n * 2.1) % 38) - 19, (i * 2.9 + n) % 6, 0.7 + ((i * 7) % 5) * 0.2, 0.15 + (i % 3) * 0.05)));
+    s.model('foam', [box([side * 2 + 0.9, 0.02, long + 0.8], [0, 0, mid], sky.crest, { bevel: 0.35 })]);
+    s.model('puff', [ball(0.3, [0, 0, 0], '#fdf5ec')], 'clear');
     CREW.forEach((c, i) => {
       s.model('disc' + i, [ring(0.36, 0.07, [0, 0, 0], c, { bright: true })]);
       const t = 0.05, q = 0.52; s.model('mark' + i, [-1, 1].flatMap((d) => [box([q * 2 + t, 0.05, t], [0, 0, d * q], c, { bright: true, bevel: 0 }), box([t, 0.05, q * 2 + t], [d * q, 0, 0], c, { bright: true, bevel: 0 })]));
-      s.model('cook' + i, [
-        tube(0.27, 0.5, [0, 0.36, 0], c, { top: 0.22 }), box([0.36, 0.34, 0.06], [0, 0.38, 0.24], '#fffaf0'), ball(0.27, [0, 0.82, 0], ['#8a5a3c', '#2c3440', '#cfd8dd', '#7fae5a'][i]), ball(0.17, [0, 0.77, 0.15], '#fff3dc', [1, 0.8, 0.7]),
-        ball(0.035, [-0.1, 0.88, 0.24], '#17222c'), ball(0.035, [0.1, 0.88, 0.24], '#17222c'), ball(0.04, [0, 0.81, 0.29], '#17222c', [1.2, 0.8, 0.8]),
-        tube(0.2, 0.1, [0, 1.08, -0.02], '#ffffff', { top: 0.22 }), tube(0.205, 0.04, [0, 1.04, -0.02], c),
-        ball(0.09, [-0.27, 0.5, 0.14], '#fff3dc'), ball(0.09, [0.27, 0.5, 0.14], '#fff3dc'), ball(0.1, [-0.12, 0.08, 0.05], '#5b3a28', [1, 0.7, 1.4]), ball(0.1, [0.12, 0.08, 0.05], '#5b3a28', [1, 0.7, 1.4]),
-      ]);
+      s.model('arrow' + i, [{ kind: 'plate', points: [[0, 0], [0.3, 0.34], [0.12, 0.34], [0.12, 0.72], [-0.12, 0.72], [-0.12, 0.34], [-0.3, 0.34]], depth: 0.12, color: c, bright: true }]);
     });
-    for (const f of Object.keys(HUE)) for (const k of ['raw', 'cut', 'boiled', 'fried', 'burnt']) s.model(`${f}.${k}`, food(`${f}.${k}`));
-    const plate = (y: number, c = '#ffffff', rim = '#1d6680'): Part[] => [tube(0.22, 0.03, [0, y + 0.015, 0], c, { top: 0.33 }), ring(0.31, 0.03, [0, y + 0.035, 0], rim)];
-    s.model('plate', plate(0));
-    s.model('dirty', [...plate(0, '#e9e0cc', '#8a7a5c'), ball(0.08, [0.06, 0.03, 0.04], '#b0793c', [1, 0.2, 0.7]), ball(0.06, [-0.1, 0.03, -0.05], '#7a9a4a', [1, 0.2, 1])]);
-    for (let n = 0; n <= 6; n++) { s.model('stack' + n, n ? Array.from({ length: n }, (_, i) => plate(i * 0.055)).flat() : [box([0.01, 0.01, 0.01], [0, -0.3, 0], '#1d6680')]); s.model('dirt' + n, n ? Array.from({ length: n }, (_, i) => plate(i * 0.055, '#e2d4b4', '#8a7a5c')).flat() : [box([0.01, 0.01, 0.01], [0, -0.3, 0], '#1d6680')]); }
-    s.model('barrel', [tube(0.36, 0.42, [0, 0.62, 0], '#a86f3c', { top: 0.3 }), tube(0.3, 0.42, [0, 0.2, 0], '#a86f3c', { top: 0.36 }), ring(0.345, 0.05, [0, 0.28, 0], '#5d717b'), ring(0.345, 0.05, [0, 0.56, 0], '#5d717b'), tube(0.27, 0.02, [0, 0.83, 0], '#d9a566')]);
+    const plate = (y: number, name = 'plate'): Part => ({ kind: 'glb', name, at: [0, y, 0] });
+    for (let n = 0; n <= 6; n++) for (const [name, one] of [['stack', 'plate'], ['dirt', 'dirty']]) s.model(name + n, n ? Array.from({ length: n }, (_, i) => plate(i * 0.055, i === n - 1 ? one : 'plate')) : [box([0.01, 0.01, 0.01], [0, -0.3, 0], '#1d6680')]);
   }
 
   private item(it: Item): Shown {
@@ -197,12 +187,15 @@ export class Kitchen {
   update(w: World, lean: Lean, front: number[], dt: number): void {
     this.frame++; this.time += dt;
     this.ship.rz = -lean.x * 4.4; this.ship.rx = lean.z * 4;
-    this.sea.forEach((t, i) => { t.x += dt * (0.5 + (i % 3) * 0.12); if (t.x > 18) t.x -= 36; });
+    this.waves.forEach((t) => { t.z -= dt * 0.45; t.x += dt * 0.12; if (t.z < -14) { t.z += 36; t.x -= 9.6; } });
+    // The lamps hang straight and swing a little further than the ship.
+    for (const l of this.lamps) { const k = Math.min(1, dt * 2.2); l.rz += (lean.x * 15 - l.rz) * k; l.rx += (-lean.z * 15 - l.rx) * k; }
+    this.puffs.forEach((p, i) => { const t = (this.time * 0.16 + i / 4) % 1; p.x = this.funnel + t * 1.6; p.y = 2.1 + t * 1.5; p.z = this.g.h / 2 + 1.15 + t; p.scale((0.5 + t * 1.3) * Math.min(1, t * 6) * Math.min(1, (1 - t) * 3) + 0.001); });
     for (const k in w.spots) {
       const i = +k, c = this.g.sign(i), p = this.at(i), q = this.item(w.spots[i].i);
       this.move(q, p.x, TOP + (c === 'O' ? 0.17 : c === 'A' ? 0.1 : c === 'S' ? -0.02 : c === 'B' ? 0.06 : 0.02), p.z, dt, c === '=' ? 8 : 16);
     }
-    w.hands.forEach((h, i) => { const c = this.cooks[i]; if (!h || !c) return; const a = this.turns[i]; this.move(this.item(h), c.x + Math.sin(a) * 0.42, 0.58, c.z + Math.cos(a) * 0.42, dt, 26); });
+    w.hands.forEach((h, i) => { const c = this.cooks[i]; if (!h || !c) return; const a = this.turns[i]; this.move(this.item(h), c.x + Math.sin(a) * 0.5, 0.66, c.z + Math.cos(a) * 0.5, dt, 26); });
     for (const [id, q] of this.items) if (q.seen !== this.frame) { q.root.remove(); this.items.delete(id); }
     w.barrels.forEach((b, i) => {
       const p = this.at(b), q = (this.barrels[i] ??= { thing: this.stage.add('barrel', { parent: this.ship }), x: p.x, z: p.z, turn: 0 }), k = 1 - Math.exp(-dt * 5), dx = (p.x - q.x) * k;
@@ -210,6 +203,13 @@ export class Kitchen {
     });
     this.marks.forEach((m, i) => { const c = front[i] ?? -1; m.visible = c >= 0; if (c >= 0) { const p = this.at(c); m.x = p.x; m.z = p.z; m.y = TOP + 0.02; } });
     for (const t of this.stacks) t.thing.model(this.g.sign(t.cell) === 'R' ? 'stack' + Math.min(6, w.rack) : 'dirt' + Math.min(6, w.dirt));
+  }
+  /** The funnel stands where neither slips nor clock hide it. */
+  private get funnel(): number { return this.g.w * 0.13; }
+  /** An arrow of the cook's colour over a cell, moving gently; -1 for none. */
+  point(look: number, cell: number): void {
+    const t = this.arrows[look]; t.visible = cell >= 0; if (cell < 0) return;
+    const p = this.at(cell); t.x = p.x; t.z = p.z; t.y = TOP + 0.5 + Math.sin(this.time * 3) * 0.07;
   }
   /** Which way each cook looks, in radians; set by the game. */
   turns = [0, 0, 0, 0];

@@ -20,6 +20,8 @@ let menu: Panel | null = null;
 let play: Play | null = null;
 let lobby: Lobby | null = null;
 let kept = -1;
+/** Gamepads that were there when the list of galleys was drawn for one device, -1 elsewhere. */
+let pads = -1;
 /** An invitation is followed once; who then goes home stays there. */
 let asked = false;
 const choice = { people: 2, place: -1, look: 0 };
@@ -40,6 +42,9 @@ export default defineGame({
     move: { kind: 'stick', label: 'WASD', keys: 'wasd', player: 1 }, move2: { kind: 'stick', label: '← →', keys: 'arrows', player: 2 },
     act: { kind: 'button', label: 'OK', keys: ['Space', 'KeyF'], player: 1 }, act2: { kind: 'button', label: 'OK', keys: ['Enter', 'ShiftRight', 'Slash'], player: 2 },
     pause: { kind: 'button', label: 'II', keys: ['Escape', 'KeyP'], player: 1 },
+    // The third and the fourth cook at one computer have a gamepad each.
+    move3: { kind: 'stick', label: '', keys: 'none', player: 3 }, act3: { kind: 'button', label: 'OK', player: 3 },
+    move4: { kind: 'stick', label: '', keys: 'none', player: 4 }, act4: { kind: 'button', label: 'OK', player: 4 },
   },
   start: 'title',
   scenes: {
@@ -74,13 +79,15 @@ export default defineGame({
       enter(ctx: Ctx, data?: unknown) {
         const mode = data as 'solo' | 'local', w = TEXT[langOf(ctx)], saved = loadSaved(ctx), touch = ctx.input.device === 'touch', again = (): void => { tap(ctx); kept = menu?.spot ?? -1; ctx.goto('setup', mode); };
         if (choice.place < 0) choice.place = saved.last;
-        if (!touch) choice.people = 2;
+        const most = touch ? 4 : Math.max(2, ctx.input.pads);
+        pads = mode === 'local' && !touch ? ctx.input.pads : -1;
+        choice.people = Math.min(most, Math.max(2, choice.people));
         dress(ctx, 20);
         ctx.world.spawn({ x: 0, y: 0, image: 'harbour', size: { width: 1280, height: 720 }, layer: -5 });
         const m = (menu = new Panel(ctx));
         m.button(-W / 2 + 54, H / 2 - 44, 80, 62, 'side', () => { tap(ctx); ctx.goto('title'); }, '←', 30);
-        m.title(mode === 'local' && touch ? -170 : 0, H / 2 - 44, w.pick, 32);
-        if (mode === 'local' && touch) { m.text(130, H / 2 - 44, w.people, 21, PAL.paper); [2, 3, 4].forEach((n, i) => m.button(222 + i * 84, H / 2 - 44, 78, 58, n === choice.people ? 'main' : 'side', () => { choice.people = n; again(); }, String(n), 26)); }
+        m.title(mode === 'local' && most > 2 ? -170 : 0, H / 2 - 44, w.pick, 32);
+        if (mode === 'local' && most > 2) { m.text(130, H / 2 - 44, w.people, 21, PAL.paper, 'center', undefined, { outline: { color: PAL.ink, width: 5 } }); [2, 3, 4].slice(0, most - 1).forEach((n, i) => m.button(222 + i * 84, H / 2 - 44, 78, 58, n === choice.people ? 'main' : 'side', () => { choice.people = n; again(); }, String(n), 26)); }
         m.first = m.buttons.length;
         LEVELS.forEach((_, i) => {
           const x = -368 + (i % 5) * 184, y = 118 - Math.floor(i / 5) * 124, on = open(i, saved.stars);
@@ -98,11 +105,15 @@ export default defineGame({
           for (let k = 0; k < 3; k++) m.picture(x + (k - 1) * 30, y - 34, k < (saved.stars[i] ?? 0) ? 'ic-star' : 'ic-star0', 26);
         });
         m.board(0, -H / 2 + 26, 880, 44, 'plaque');
-        const device = ctx.input.device, help = device === 'touch' ? (mode === 'local' ? w.keys.many : w.keys.touch) : device === 'pad' ? w.keys.pad : mode === 'local' ? w.keys.keys : w.keys.solo, t = m.text(0, -H / 2 + 26, help, 18, PAL.print, 'center', undefined, { shadow: undefined });
+        const device = ctx.input.device, help = device === 'touch' ? (mode === 'local' ? w.keys.many : w.keys.touch) : mode === 'local' ? w.keys.keys + w.keys.more : device === 'pad' ? w.keys.pad : w.keys.solo, t = m.text(0, -H / 2 + 26, help, 18, PAL.print, 'center', undefined, { shadow: undefined });
         t.scaleX = t.scaleY = Math.min(1, 840 / t.width);
         m.resume(kept); kept = -1;
       },
-      update: step,
+      update(ctx: Ctx, dt: number) {
+        step(ctx, dt);
+        // Another gamepad has come: more cooks can be chosen.
+        if (menu && pads >= 0 && ctx.input.pads !== pads) { pads = ctx.input.pads; kept = menu.spot; ctx.goto('setup', 'local'); }
+      },
       leave() { menu = null; },
     },
 

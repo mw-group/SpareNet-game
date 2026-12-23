@@ -1,15 +1,15 @@
 // A round in one galley: whose hands do what, by keys, gamepad, fingers, a helper or the network. rules.ts knows what
 // a press does, kitchen.ts shows it, link.ts carries it, hud.ts tells the rest.
-import type { Actor, Ctx } from '../../../engine/api/core';
+import type { Actor, Ctx, Loop } from '../../../engine/api/core';
 import type { Fx } from '../../../engine/api/fx';
 import type { Room } from '../../../engine/api/net';
-import { Helper, Rooms } from './helper';
+import { Helper, Rooms, type Other } from './helper';
 import { Hud, Thumb, type Wish } from './hud';
 import { Cook, Kitchen } from './kitchen';
 import { LEVELS } from './levels';
 import { Link, pack, type Body } from './link';
 import { Panel, dress } from './panel';
-import { DT, Galley, lean, type Event, type Pose, type World } from './rules';
+import { DT, Galley, lean, type Event, type Pose, type World, type Lean } from './rules';
 import { CREW, H, PAL, W } from './skin';
 import { hear, MUSIC } from './sounds';
 import { TEXT, langOf, type Words } from './text';
@@ -24,6 +24,11 @@ class Mate {
   x: number; z: number; dx = 0; dz = -1;
   moving = false;
   helper: Helper | null = null;
+  /** Tells this player the next step while the first dish is taught. */
+  coach: Helper | null = null;
+  tip = '';
+  /** Until when the arms are up. */
+  glad = 0;
   /** Where a far cook was last seen, and going. */
   to: Body | null = null;
   constructor(readonly seat: number, public kind: 'me' | 'cpu' | 'far', g: Galley) { const s = g.at(g.starts[seat]); this.x = s.x; this.z = s.z; }
@@ -68,7 +73,7 @@ export class Play {
     const humans = this.mates.filter((m) => m.kind === 'me');
     this.mates.forEach((m, i) => {
       this.kitchen.cooks[i] = new Cook(this.kitchen.stage, this.kitchen.ship, setup.looks[i]);
-      if (m.kind === 'cpu') this.hire(m);
+      if (m.kind === 'cpu') this.hire(m); else if (m.kind === 'me' && level.lesson) m.coach = new Helper(this.g, this.rooms, i, 1);
       if (many > 1) this.tag(m);
     });
     // Fingers: one player has the whole glass, two a half each, more a quarter each.
@@ -79,7 +84,7 @@ export class Play {
     });
     this.wait = 3;
     if (room) this.online(room);
-    this.say(this.words.tips[setup.level], 7);
+    if (!level.lesson) this.say(this.words.tips[setup.level], 7);
     this.kitchen.update(this.w, lean(level, 0), [], 0.016);
     if (MUSIC.cook) ctx.audio.music('cook', { volume: 0.35 });
     ctx.platform.event('level_start', { level: setup.level + 1, mode: setup.mode });
@@ -129,6 +134,7 @@ export class Play {
         this.mates.forEach((m) => { if (m.kind === 'cpu') this.hire(m); });
       }
     }
+    if (going) this.teach(dt);
     this.news();
     this.draw(dt);
     if (this.w.left <= 0 && !this.over && this.wait <= 0 && (this.ended += dt) > 0.6) this.finish(false);
@@ -140,6 +146,7 @@ export class Play {
     const n = Math.ceil(this.wait);
     if (n === this.shownCount) return;
     this.shownCount = n; this.count?.kill(); this.count = null;
+    if (n <= 0) hear(this.ctx, 'start', { volume: 0.6 });
     if (n <= 0 || n > 3) return;
     const a = (this.count = this.ctx.world.spawn({ x: 0, y: -10, text: { text: String(n), size: 130, font: 'number', color: PAL.paper, outline: { color: PAL.ink, width: 10 } }, layer: 45 }));
     a.scaleX = a.scaleY = 1.25; void a.tween({ scaleX: 1, scaleY: 1 }, 0.4, 'out');
@@ -147,7 +154,7 @@ export class Play {
   }
   private wish(m: Mate, dt: number): Wish {
     const { input } = this.ctx, mine = this.mates.filter((q) => q.kind === 'me'), k = mine.indexOf(m), out: Wish = this.thumbs[m.seat]?.read(this.ctx, dt) ?? { x: 0, y: 0, act: false };
-    for (const [i, s, b] of [[0, 'move', 'act'], [1, 'move2', 'act2']] as const) if (mine.length === 1 || k === i) { const v = input.stick(s); out.x += v.x; out.y += v.y; out.act ||= input.pressed(b); }
+    for (const [i, s, b] of [[0, 'move', 'act'], [1, 'move2', 'act2'], [2, 'move3', 'act3'], [3, 'move4', 'act4']] as const) if (mine.length === 1 || k === i) { const v = input.stick(s); out.x += v.x; out.y += v.y; out.act ||= input.pressed(b); }
     return out;
   }
   /** The players at this page. */
@@ -178,9 +185,11 @@ export class Play {
     const { g, w } = this, poses = this.poses();
     this.link?.settle(g, w);
     g.step(w, poses);
+    // The first dish is the player's own.
+    if (g.lesson(w) && this.mates.some((m) => m.coach)) return;
     this.mates.forEach((m) => {
       const h = m.helper; if (!h) return;
-      h.update(DT, w, this.mates.flatMap((o) => (o !== m && poses[o.seat] ? [{ pose: poses[o.seat]!, goal: o.helper?.goal ?? null }] : [])), (c) => g.act(w, m.seat, c));
+      h.update(DT, w, this.mates.flatMap((o) => (o !== m && poses[o.seat] ? [{ pose: poses[o.seat]!, goal: o.helper?.goal ?? null, person: o.helper ? 0 : o.seat + 1 }] : [])), (c) => g.act(w, m.seat, c));
     });
   }
   /** Those who are moved by others glide to where they are. */
@@ -192,6 +201,27 @@ export class Play {
       else if (b) { const k = 1 - Math.exp(-dt * 12), ahead = b[6] ? 0.09 * Galley.SPEED : 0; m.x += (b[0] + b[2] * ahead - m.x) * k; m.z += (b[1] + b[3] * ahead - m.z) * k; m.dx = b[2]; m.dz = b[3]; m.moving = b[6] === 1; }
     }
   }
+
+  /** The arrow over the next step and a word for it, as long as the first dish is not served. */
+  private lessonWait = 0;
+  private teach(dt: number): void {
+    const { g, w } = this, coached = this.mates.filter((m) => m.coach);
+    if (!coached.length) return;
+    if (!g.lesson(w)) { for (const m of coached) { m.coach = null; this.kitchen.point(this.setup.looks[m.seat], -1); } this.say(this.words.sea, 8); return; }
+    if ((this.lessonWait -= dt) > 0) return;
+    this.lessonWait = 0.2;
+    const poses = this.poses();
+    let line = '';
+    for (const m of coached) {
+      const others: Other[] = this.mates.flatMap((o) => (o !== m && poses[o.seat] ? [{ pose: poses[o.seat]!, goal: o.coach?.goal ?? null }] : []));
+      const a = m.coach!.advice(w, m, others), it = w.hands[m.seat], sign = a ? g.sign(a.cell) : '', step = this.words.steps;
+      m.tip = !a ? '' : a.work ? step.cut : it ? (sign === 'H' ? step.serve : sign === 'B' ? step.board : w.spots[a.cell] ? step.onto : step.put) : sign === 'R' ? step.plate : 'ftl'.includes(sign) ? step.take : step.pick;
+      this.kitchen.point(this.setup.looks[m.seat], a ? a.cell : -1);
+      line ||= m.tip;
+    }
+    if (line && line !== this.told) { this.told = line; this.say(line, 99); }
+  }
+  private told = '';
 
   // ───────── What one sees and hears ─────────
   private news(): void {
@@ -206,9 +236,9 @@ export class Play {
     this.own = this.own.filter((o) => o.until > this.time);
   }
   private happen(e: Event): void {
-    const { ctx, words: w, kitchen } = this, p = e.at >= 0 ? kitchen.screen(e.at) : { x: 0, y: 0 };
+    const { ctx, words: w, kitchen, g } = this, p = e.at >= 0 ? kitchen.screen(e.at) : { x: 0, y: 0 };
     hear(ctx, e.what, { volume: 0.7 });
-    if (e.what === 'serve') { this.pop(p.x, p.y, '+' + e.x, PAL.gold, 34); this.fire.burst('pickup', p.x, p.y, { scale: 1.1 }); if (this.w.combo > 1) this.say(w.combo.replace('n', String(this.w.combo)), 1.6); }
+    if (e.what === 'serve') { for (const m of this.mates) if (g.aim(m.x, m.z, m.dx, m.dz) === e.at) m.glad = this.time + 0.9; this.pop(p.x, p.y, '+' + e.x, PAL.gold, 34); this.fire.burst('pickup', p.x, p.y, { scale: 1.1 }); if (this.w.combo > 1) this.say(w.combo.replace('n', String(this.w.combo)), 1.6); }
     else if (e.what === 'done') this.fire.burst('dust', p.x, p.y, { scale: 0.7, color: '#ffffff' });
     else if (e.what === 'cut' || e.what === 'clean') this.fire.burst('pickup', p.x, p.y, { scale: 0.6 });
     else if (e.what === 'chop' || e.what === 'scrub') this.fire.burst(e.what === 'scrub' ? 'splash' : 'dust', p.x, p.y - 8, { scale: 0.35 });
@@ -229,18 +259,35 @@ export class Play {
     this.note = { p, left: seconds };
   }
   private draw(dt: number): void {
-    const { g, w, kitchen, hud } = this, now = lean(g.level, w.tick * DT);
+    const { g, w, kitchen, hud } = this, now = lean(g.level, w.sea);
     const front = this.mates.map((m) => { if (m.kind !== 'me') return -1; const c = g.aim(m.x, m.z, m.dx, m.dz); return c >= 0 && (g.can(w, m.seat, c) || this.works(m, c)) ? c : -1; }), marks = [-1, -1, -1, -1];
     this.mates.forEach((m, i) => {
       const p = kitchen.place(m.x, m.z), at = m.kind === 'far' && m.to ? m.to[4] : g.aim(m.x, m.z, m.dx, m.dz);
       kitchen.turns[i] = Math.atan2(m.dx, -m.dz);
       marks[this.setup.looks[i]] = front[i];
-      kitchen.cooks[i]!.update(p.x, p.z, m.dx, -m.dz, m.moving, !m.moving && this.works(m, at), dt);
-      const t = hud.tags[i]; if (t) { const s = kitchen.over(m.x, m.z, 1.42); t.x = s.x; t.y = s.y; }
+      kitchen.cooks[i]!.update(p.x, p.z, m.dx, -m.dz, m.moving, w.hands[i] ? 'carry' : m.glad > this.time ? 'glad' : !m.moving && this.works(m, at) ? (g.sign(at) === 'S' ? 'scrub' : 'chop') : '', dt);
+      const t = hud.tags[i]; if (t) { const s = kitchen.over(m.x, m.z, 1.75); t.x = s.x; t.y = s.y; t.visible = this.time < 7; }
     });
     kitchen.update(w, now, marks, dt);
+    this.sounds(now);
     hud.update(w, now, dt);
     hud.work(w);
+  }
+  private leaning = false;
+  private hurry = false;
+  private hum: Record<string, Loop> = {};
+  /** The groan of the hull when she begins to lean, what boils and fries, and faster music near the end. */
+  private sounds(now: Lean): void {
+    const { ctx, w, g } = this, off = !!this.menu || this.wait > 0, much = Math.abs(now.x) + Math.abs(now.z);
+    if (much > 0.02 !== this.leaning) { this.leaning = !this.leaning; if (this.leaning && !off) hear(ctx, 'lean', { volume: 0.55 }); }
+    for (const [name, sign] of [['pot', 'O'], ['pan', 'A']]) {
+      let n = 0;
+      if (!off) for (const c in w.spots) if (g.sign(+c) === sign) n++;
+      if (n && !this.hum[name]) this.hum[name] = ctx.audio.loop(name, { volume: 0 });
+      const l = this.hum[name];
+      if (l) l.volume += (Math.min(1, n * 0.45) - l.volume) * 0.1;
+    }
+    if (!this.hurry && !this.over && w.left > 0 && w.left < 40) { this.hurry = true; ctx.audio.music('late', { volume: 0.35 }); }
   }
   /** Is there something here to be cut or washed by a free hand? */
   private works(m: Mate, c: number): boolean {
@@ -274,6 +321,8 @@ export class Play {
       ctx.platform.rank.submit(saved.best.reduce((a, b) => a + b, 0));
       ctx.platform.event('level_end', { level: n + 1, stars, score });
     }
+    ctx.audio.music(null, { fade: 0.5 });
+    for (const n in this.hum) this.hum[n].volume = 0;
     hear(ctx, stars ? 'win' : 'end');
     const m = (this.menu = new Panel(ctx, 60, 0.5));
     m.plate(0, 0, W * 2, H * 2, '#0c1c2a90', 0, -1);
@@ -293,8 +342,8 @@ export class Play {
       return;
     }
     const next = stars > 0 && n < LEVELS.length - 1;
-    m.button(-190, -174, 180, 70, 'side', () => { this.tap(); ctx.goto('setup', setup.mode); }, w.list, 22);
-    m.button(0, -174, 180, 70, next ? 'side' : 'main', () => { this.tap(); ctx.goto('play', setup); }, w.again, 22);
+    m.button(next ? -190 : -100, -174, 180, 70, 'side', () => { this.tap(); ctx.goto('setup', setup.mode); }, w.list, 22);
+    m.button(next ? 0 : 100, -174, 180, 70, next ? 'side' : 'main', () => { this.tap(); ctx.goto('play', setup); }, w.again, 22);
     if (next) m.button(190, -174, 180, 70, 'main', () => { this.tap(); ctx.goto('play', { ...setup, level: n + 1 }); }, w.next, 22);
     m.first = next ? 2 : 1;
   }

@@ -1,8 +1,10 @@
 // The computer's cook. It looks at the guests, sees what is missing, and does the next useful step within its reach:
 // what has to go to a room it cannot enter it lays where the others, or the lean of the ship, can take it on.
-import { DISHES, CRATES, CUT, Galley, type Item, type Pose, type World } from './rules';
+import { DISHES, CRATES, CUT, DT, Galley, type Item, type Pose, type World } from './rules';
 
-interface Aim { cell: number; key: string; work?: boolean }
+export interface Aim { cell: number; key: string; work?: boolean }
+/** Another cook; `person` is seat + 1 if a player moves it. */
+export interface Other { pose: Pose; goal: string | null; person?: number }
 interface Want { cells: number[]; rest?: boolean }
 interface Need { crate: string; first: string }
 interface Plan { food: Map<number, { c: string; plate: Item | null }>; plates: Map<number, number>; needs: Need[]; bare: number }
@@ -55,7 +57,7 @@ export class Helper {
   get goal(): string | null { return this.aim?.key ?? null; }
 
   /** One step. `others` are the other cooks; `press` presses the button in front of a cell. */
-  update(dt: number, w: World, others: { pose: Pose; goal: string | null }[], press: (cell: number) => void): void {
+  update(dt: number, w: World, others: Other[], press: (cell: number) => void): void {
     const { g } = this;
     this.moving = false;
     if ((this.wait -= dt) > 0) return;
@@ -147,7 +149,21 @@ export class Helper {
     return { cells: this.cellsOf('d'), rest: true };
   }
 
-  private choose(w: World, others: { pose: Pose; goal: string | null }[]): Aim | null {
+  /** What a cook who stands at `at` would best do next, for the arrow of the first dish. */
+  advice(w: World, at: { x: number; z: number }, others: Other[]): Aim | null { this.teaches = true; this.x = at.x; this.z = at.z; return (this.aim = this.choose(w, others)); }
+  /** A full plate is left to a player who is near and has a hand free, as long as the guest has time. */
+  private leave(w: World, i: number, others: Other[]): boolean {
+    const it = w.spots[i].i, p = w.orders.find((o) => DISHES[o.dish].has.length === it.has!.length && DISHES[o.dish].has.every((c) => it.has!.includes(c))), c = this.g.at(i);
+    const near = !!p && p.left > 14 && others.some((o) => o.person && !w.hands[o.person - 1] && Math.hypot(o.pose.x - c.x, o.pose.z - c.z) < 5);
+    if (!near) return false;
+    if (this.ready.id !== it.id) this.ready = { id: it.id, at: w.tick };
+    return w.tick - this.ready.at < 7 / DT;
+  }
+  private ready = { id: 0, at: 0 };
+  /** A player learns it more easily with the plate standing there first. */
+  private teaches = false;
+
+  private choose(w: World, others: Other[]): Aim | null {
     const { g, rooms } = this, room = rooms.of[g.cell(this.x, this.z)], mine = [...rooms.touch[room]], it = w.hands[this.who], p = this.plan(w);
     const taken = new Set(others.map((o) => o.goal)), near = (cells: number[]): number | undefined => cells.map((c) => [this.steps(w, c), c]).filter(([d]) => d < 99).sort((a, b) => a[0] - b[0])[0]?.[1];
     const lay = (signs: string): Aim | null => { const c = near(mine.filter((i) => signs.includes(g.sign(i)) && !w.spots[i] && !taken.has('to' + i))); return c === undefined ? null : { cell: c, key: 'to' + c }; };
@@ -187,6 +203,7 @@ export class Helper {
         continue;
       }
       if (!q.cells.length || q.cells.includes(i)) continue;
+      if (s.i.c === 'plate' && g.sign(q.cells[0]) === 'H' && this.leave(w, i, others)) continue;
       const far = rooms.far(q.cells), edge = Math.min(...[...rooms.reach[i]].map((r) => far[r]));
       if (far[room] > edge && !station) continue;
       if (q.rest) { if (far[room] === 0 && !station) continue; } else if (far[room] === 0 && !q.cells.some((c) => this.takes(w, s.i, c))) { if (!station) continue; }
@@ -196,7 +213,7 @@ export class Helper {
     const loose = [...Object.values(w.spots).map((s) => s.i), ...w.hands].filter((q) => q && q.c === 'plate' && !q.has!.length && !p.plates.has(q.id)).length;
     for (const i of mine) {
       const sign = g.sign(i);
-      if (sign === 'R' && w.rack && p.bare > loose && docks.length) add(11, i, 'plate');
+      if (sign === 'R' && w.rack && p.bare > loose && docks.length) add(this.teaches ? 40 : 11, i, 'plate');
       if (sign === 'D' && w.dirt) add(w.rack ? 6 : 14, i, 'dirt');
       const need = CRATES[sign] ? p.needs.findIndex((n) => n.crate === CRATES[sign]) : -1;
       if (need >= 0) {

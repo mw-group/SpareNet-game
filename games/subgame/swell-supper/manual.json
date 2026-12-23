@@ -1,0 +1,71 @@
+{
+  "en": {
+    "goal": "Cook for the guests of a rocking ferry: cut, cook, plate up and serve before the slips run out.",
+    "steps": [
+      "Each slip at the top shows a dish, what goes on the plate, and what must be done to it: knife, pot or pan.",
+      "Take something from a crate and put it on a board. Stand still in front of it with empty hands and it gets cut.",
+      "Pots and pans cook by themselves. Take the food out when the tick shows; it burns if it stays too long.",
+      "Put everything on one plate and carry it to the hatch with the arrow. Quick dishes and dishes in a row are worth more.",
+      "The ship leans every now and then, and the sign tells you when and to which side. Things on white counters slide, things on mats, boards and blue tops stay. Use the slide to send things to the other side.",
+      "Later there are plates to wash and barrels that roll. One star opens the next of the 15 galleys.",
+      "On one device: two cooks share the keyboard, the third and fourth use gamepads. On a phone or tablet up to four each use their own part of the screen.",
+      "Online, 2 to 4 cooks: one opens a ship, the others type in the room code or open the link. A helper takes over for anybody who leaves."
+    ],
+    "controls": [
+      { "input": "Drag on the left, tap on the right", "does": "Walk; take and put" },
+      { "input": "WASD and Space, or arrows and Enter", "does": "Walk; take and put (two cooks: one half of the keyboard each)" },
+      { "input": "Gamepad: left stick, A, Start", "does": "Walk; take and put; pause" },
+      { "input": "Esc or P, or the pause button", "does": "Pause" }
+    ],
+    "tips": [
+      "Stand with empty hands at the open end of a counter to catch what comes sliding.",
+      "Say aloud what you are doing. Two people cutting the same fish helps nobody."
+    ]
+  },
+  "ja": {
+    "goal": "ゆれる船の厨房で、切って、火を通して、盛りつけて、伝票の時間が切れる前にお客さんへ出します。",
+    "steps": [
+      "上の伝票に、料理と、のせる物、そのしたく（包丁・鍋・フライパン）が出ています。",
+      "箱から取って、まな板に置きます。手ぶらで前に立っていると切れます。",
+      "鍋とフライパンは置くだけ。しるしが出たら取ります。置きすぎるとこげます。",
+      "一枚のお皿に全部のせて、矢印の窓口へ。早いほど、つづけて出すほど点が高くなります。",
+      "船はときどきかたむきます。いつ、どちらへかは右上に出ます。白い台の物はすべり、マット、まな板、青い台の物は動きません。すべらせて向こう側へわたすこともできます。",
+      "先へ進むと、皿洗いや、ころがる樽も出てきます。星ひとつで次の厨房へ（全部で15）。",
+      "1台で：キーボードは2人まで、3人目と4人目はゲームパッド。スマホやタブレットでは、4人までそれぞれ自分の場所を使います。",
+      "ネットで2〜4人：1人が船を出し、ほかの人は番号を入力するかリンクを開きます。抜けた人の分はお手伝いさんが続けます。"
+    ],
+    "controls": [
+      { "input": "左側をドラッグ、右側をタップ", "does": "歩く、取る・置く" },
+      { "input": "WASD とスペース、または矢印と Enter", "does": "歩く、取る・置く（2人なら半分ずつ）" },
+      { "input": "ゲームパッド：左スティック、A、スタート", "does": "歩く、取る・置く、一時停止" },
+      { "input": "Esc、P、または一時停止ボタン", "does": "一時停止" }
+    ],
+    "tips": [
+      "台の開いた端に手ぶらで立つと、すべってきた物を受けとめられます。",
+      "今していることを声に出しましょう。同じ魚を2人で切っても早くなりません。"
+    ]
+  },
+  "zh": {
+    "goal": "在摇晃的渡轮厨房里切菜、下锅、装盘，赶在单子到时间之前端给客人。",
+    "steps": [
+      "上面的单子写着要什么菜、盘子里放哪几样、每样怎么做：刀、锅还是煎锅。",
+      "从箱子里拿菜，放到菜板上，空着手站在前面就会切。",
+      "锅和煎锅放进去就自己煮，出现对勾就拿出来，放久了会糊。",
+      "把几样菜放到同一个盘子里，端到有箭头的窗口。上得快、连着上，分数更高。",
+      "船隔一会儿会倾斜，右上角写着什么时候、往哪边。白色台子上的东西会滑，垫子、菜板和蓝色台子上的不动。也可以靠它把东西滑给对面的人。",
+      "后面还要洗盘子，躲开滚来滚去的木桶。一共15间厨房，拿到一颗星就能去下一间。",
+      "同一台设备：键盘坐两个人，第三、第四个人用手柄。手机和平板上最多四个人，各用自己那一块屏幕。",
+      "网上2到4人：一个人开一条船，其他人输入房间号或者点开链接。有人走了，帮手会接着做。"
+    ],
+    "controls": [
+      { "input": "左边拖动，右边点一下", "does": "走；拿和放" },
+      { "input": "WASD 和空格，或方向键和回车", "does": "走；拿和放（两个人时一人一半键盘）" },
+      { "input": "手柄：左摇杆、A、Start", "does": "走；拿和放；暂停" },
+      { "input": "Esc 或 P，或暂停按钮", "does": "暂停" }
+    ],
+    "tips": [
+      "空着手站在台子没有挡板的那一头，可以接住滑过来的东西。",
+      "手上在做什么就喊出来，两个人切同一条鱼快不了。"
+    ]
+  }
+}
