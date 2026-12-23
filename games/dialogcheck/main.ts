@@ -23,6 +23,8 @@ export default defineGame({
         ctx.ui.input({ anchor: 'bottom', dy: 30, width: 360, placeholder: 'a field' });
       },
       update(ctx) {
+        // Where a press arrives, for checks that tap a known place of the window.
+        if (ctx.input.pointer.pressed) say('press', { x: Math.round(ctx.input.pointer.x), y: Math.round(ctx.input.pointer.y) });
         if (ctx.input.pressed('jump')) say('jump', {});
         if (ctx.input.pressed('pause')) {
           say('open', { which: 'pause' });

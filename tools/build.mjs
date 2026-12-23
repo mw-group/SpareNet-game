@@ -229,6 +229,13 @@ writeFileSync(config, JSON.stringify({ useSplashScreen: false, sourceMaps: false
 const ms = cocos(['build', '--project', project, '--platform', 'web-mobile', '--build-config', config], 'build');
 const built = join(project, 'build', 'web-mobile');
 if (!existsSync(join(built, 'index.html'))) fail('build finished but produced no index.html');
+// The game's frame is not tied to the window: the engine sizes it itself, to the part of the screen that a phone's
+// notch, round corners and home bar leave free (keepInSafeArea in engine/cocos/runtime.ts).
+const builtSettingsFile = join(built, 'src', 'settings.json');
+const builtSettings = JSON.parse(readFileSync(builtSettingsFile, 'utf8'));
+if (!builtSettings.screen) fail('build finished but its settings have no screen part');
+builtSettings.screen.exactFitScreen = false;
+writeFileSync(builtSettingsFile, JSON.stringify(builtSettings));
 // Put together beside the old build; `out` itself is touched only at the very end.
 const next = out + '.next', old = out + '.old';
 rmSync(next, { recursive: true, force: true });

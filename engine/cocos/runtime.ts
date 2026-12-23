@@ -3,7 +3,7 @@
 
 import {
   AudioClip, AudioSource, BufferAsset, Color, Component, Graphics, HorizontalTextAlignment, Input, JsonAsset, KeyCode, Label, Node,
-  Rect as CcRect, ResolutionPolicy, Size, ImageAsset, Sprite, SpriteFrame, TTFFont, Texture2D, UIOpacity, UITransform, Vec2 as CcVec2, game, input, resources, sys, view,
+  Rect as CcRect, ResolutionPolicy, Size, screen, settings, ImageAsset, Sprite, SpriteFrame, TTFFont, Texture2D, UIOpacity, UITransform, Vec2 as CcVec2, game, input, resources, sys, view,
   type EventKeyboard, type EventTouch, EffectAsset, director, Director,
 } from 'cc';
 import type {
@@ -42,14 +42,36 @@ const MAX_DT = 1 / 30;
  * page reaches under them, the whole picture is fitted into the part that is free, so that nothing a player reads
  * or presses lies there. The browser says how much each edge takes (it says nothing when the page is not laid under
  * them, which is the usual case); a page around the game can say it with the `safe_area` message instead.
+ *
+ * The base engine must itself know the smaller size: it sizes the picture and places every press by it. So the
+ * game's frame is given that size through the base engine (padding around it would only squeeze what is shown and
+ * leave every press beside its place). That is only possible in a build whose frame is not tied to the window
+ * (tools/build.mjs sets that); in any other build nothing is done and the game fills the window as before.
  */
+let safeProbe: HTMLElement | null = null;
 function keepInSafeArea(): void {
-  if (typeof document === 'undefined' || document.getElementById('mw-safe-area')) return;
-  const style = document.createElement('style');
-  style.id = 'mw-safe-area';
-  const side = (name: string): string => `var(--mw-safe-${name}, env(safe-area-inset-${name}, 0px))`;
-  style.textContent = `#GameDiv { box-sizing: border-box; padding: ${side('top')} ${side('right')} ${side('bottom')} ${side('left')}; background: #000; }`;
-  document.head.appendChild(style);
+  if (typeof document === 'undefined' || settings.querySettings('screen', 'exactFitScreen') !== false) return;
+  const frame = document.getElementById('GameDiv');
+  if (!frame) return;
+  if (!safeProbe) {
+    // An element nobody sees carries the four edges as its padding, so the browser works the lengths out.
+    const side = (name: string): string => `var(--mw-safe-${name}, env(safe-area-inset-${name}, 0px))`;
+    safeProbe = document.createElement('div');
+    safeProbe.style.cssText = `position: fixed; left: 0; top: 0; width: 0; height: 0; visibility: hidden; pointer-events: none; padding: ${side('top')} ${side('right')} ${side('bottom')} ${side('left')};`;
+    document.body.appendChild(safeProbe);
+    document.body.style.background = '#000';
+    window.addEventListener('resize', keepInSafeArea);
+  }
+  const at = getComputedStyle(safeProbe);
+  const edge = (name: string): number => Math.max(0, parseFloat(at.getPropertyValue('padding-' + name)) || 0);
+  const left = edge('left'), top = edge('top');
+  const width = Math.max(1, window.innerWidth - left - edge('right')), height = Math.max(1, window.innerHeight - top - edge('bottom'));
+  frame.style.position = 'fixed';
+  frame.style.left = left + 'px';
+  frame.style.top = top + 'px';
+  frame.style.margin = '0';
+  const dpr = screen.devicePixelRatio;
+  screen.windowSize = new Size(width * dpr, height * dpr);
 }
 
 /** The share of its volume the music keeps while the game is paused. */
@@ -807,7 +829,7 @@ export class Runtime {
           const v = Number(d[side]);
           if (Number.isFinite(v)) document.documentElement.style.setProperty('--mw-safe-' + side, Math.max(0, Math.min(200, v)) + 'px');
         }
-        window.dispatchEvent(new Event('resize'));
+        keepInSafeArea();
       }
       else if (type === 'pad_listen') this.padListen = !!(e.data as { on?: unknown }).on;
       else if (type === 'keys_reset') { this.bindings.reset(); this.tellSettings(); }
