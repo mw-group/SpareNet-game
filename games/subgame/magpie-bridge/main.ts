@@ -18,6 +18,7 @@ import { IMAGES } from './look';
 import { Bird, Lover, progress, sky, startMusic } from './pieces';
 import { playScene } from './play';
 import { LEVELS } from './rules';
+import { hear, MUSIC, SOUNDS } from './sounds';
 
 function titleScene(ctx: Ctx): void {
   const s = new Stage(ctx);
@@ -42,7 +43,7 @@ function titleScene(ctx: Ctx): void {
     const b = new Bird(s, 0, 0, 0.9, L.stone + 1);
     // A touched bird flies one round and comes back to its place in the bridge.
     let round = 1;
-    const off = (): void => { if (round >= 1) { round = 0; ctx.audio.play('birds', { volume: 0.4 }); } };
+    const off = (): void => { if (round >= 1) { round = 0; hear(ctx, 'birds', { volume: 0.4 }); } };
     b.onTap(off);
     let beats = 0;
     s.each((dt) => {
@@ -86,7 +87,7 @@ function stagesScene(ctx: Ctx): void {
     for (let i = 0; i < 3; i++) s.pic(i < (saved.stars[n] || 0) ? 'star' : 'nostar', x - 34 + i * 34, y - 80, L.hud, 0.62);
     ctx.world.spawn({ x: x, y: y, tags: ['button', 'stage-' + (n + 1)] });
     face.onTap(() => {
-      ctx.audio.play('tap');
+      hear(ctx, 'tap', { volume: 0.85 });
       for (const a of [face, label]) void a.tween({ scaleX: 1.06, scaleY: 1.06 }, 0.09);
       ctx.time.after(0.12, () => ctx.goto('play', { stage: n + 1 }));
     });
@@ -98,13 +99,8 @@ export default defineGame({
   screen: { width: 720, height: 1360, orientation: 'portrait' },
   assets: {
     images: IMAGES,
-    sounds: {
-      tap: 'tap.wav', move: 'move.wav', turn: 'turn.wav', nope: 'nope.wav', land: 'land.wav', drop: 'drop.wav',
-      bridge1: 'bridge1.wav', bridge2: 'bridge2.wav', bridge3: 'bridge3.wav', bridge4: 'bridge4.wav', birds: 'birds.wav',
-      cloud: 'cloud.wav', moon: 'moon.wav', faster: 'faster.wav', win: 'win.wav', lose: 'lose.wav',
-      star1: 'star1.wav', star2: 'star2.wav', star3: 'star3.wav',
-    },
-    music: { river: 'river.wav' },
+    sounds: SOUNDS,
+    music: MUSIC,
     fonts: { sign: 'sign.ttf', 'sign-zh': 'sign-zh.ttf', body: 'body.ttf' },
   },
   actions: {

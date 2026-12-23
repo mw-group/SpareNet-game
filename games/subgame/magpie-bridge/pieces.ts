@@ -4,6 +4,7 @@ import type { Actor, Ctx } from '../../../engine/api/core';
 import * as FX from './effects';
 import { CREAM, Group, H, INK, L, Stage, W } from './kit';
 import { look } from './look';
+import { hear } from './sounds';
 
 export interface Progress { stars: number[]; open: number; best: number; bridges: number }
 export const progress = (ctx: Ctx): Progress => ctx.save.get<Progress>('progress', { stars: [], open: 1, best: 0, bridges: 0 });
@@ -12,7 +13,7 @@ let musicOn = false;
 export function startMusic(ctx: Ctx): void {
   if (musicOn) return;
   musicOn = true;
-  ctx.audio.music('river', { volume: 0.35 });
+  ctx.audio.music('river', { volume: 0.42 });
 }
 
 export function sky(s: Stage, picture = 'bg-sky'): void {
@@ -38,7 +39,7 @@ export class Lover {
     this.g.parts[0].a.onTap(() => {
       if (this.jump < 1) return;
       this.hop();
-      s.ctx.audio.play('star1', { volume: 0.4 });
+      hear(s.ctx, 'star1', { volume: 0.4 });
       s.fx.burst(FX.fond, this.g.x, this.g.y + 40 * scale, { layer: layer + 1 });
     });
   }

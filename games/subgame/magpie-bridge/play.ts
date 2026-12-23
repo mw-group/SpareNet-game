@@ -6,6 +6,7 @@ import { BLUE, clamp, CREAM, easeBack, easeIn, GOLD, easeOut, GREY, Group, INK, 
 import { CELL, cellX, cellY, FLOOR, hueOf, look, stoneLook, TOP } from './look';
 import { Bird, Lover, Panel, progress, sky, startMusic } from './pieces';
 import { cellsOf, CLOUD, COLS, endless, FLOCK, LEVELS, River, ROWS, type Beat, type Spot } from './rules';
+import { hear } from './sounds';
 
 const PADS_Y = -608;
 
@@ -17,7 +18,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
   const stageNo = (data as { stage?: number } | undefined)?.stage ?? 1;
   const free = stageNo === 0;
   const river = new River(free ? endless(0) : LEVELS[stageNo - 1], () => ctx.random.next());
-  const sound = (name: string, volume = 1): void => ctx.audio.play(name, { volume: volume });
+  const sound = (name: string, volume = 0.95): void => hear(ctx, name, { volume: volume });
   startMusic(ctx);
   ctx.platform.event('level_start', { level: free ? 'endless' : stageNo });
 
@@ -309,7 +310,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
           v.halo.scaleX = v.halo.scaleY = 1 + 0.25 * on;
         }
       });
-      sound('birds');
+      sound('birds', 0.8);
       flyAway(all);
       feedMoon(all);
       for (const who of lovers) who.hop();
@@ -333,7 +334,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
         await s.run(0.26, (k) => {
           for (const f of b.falls) place(views.get(f.id)!, cellX(f.col), cellY(mix(f.from, f.to, easeIn(k))));
         });
-        sound('land', 0.7);
+        sound('land', 0.85);
         nudge(b.falls.map((f) => ({ col: f.col, row: f.to })));
         for (const f of b.falls) { const v = views.get(f.id); if (v) v.press = 1; }
       }
@@ -392,7 +393,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
     if (!river.move(dx, 0)) { if (Math.abs(pose.x) < 2) pose.x = dx * 9; return false; }
     if (shifts++ < 12) rest = 0;
     follow();
-    sound('move', 0.5);
+    sound('move', 0.8);
     return true;
   };
   const down = (): boolean => {
