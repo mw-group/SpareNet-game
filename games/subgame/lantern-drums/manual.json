@@ -1,0 +1,68 @@
+{
+  "en": {
+    "goal": "Lanterns slide down two ropes to your drum. Strike each one at the moment it reaches its ring: it lights up, rises, and the dark lane grows bright.",
+    "steps": [
+      "Orange lanterns come from the left: beat with the left hand. Blue ones come from the right: beat with the right hand.",
+      "Strike when the lantern sits in the straw ring. Go by the music more than by the eyes.",
+      "Golden lanterns come on both ropes at once: use both hands together. One hand counts as well, both bring extra points.",
+      "Pink beads are a drum roll: keep drumming with any hand until they end.",
+      "At the end up to three great lanterns are lit, at 60, 80 and 95 percent of light."
+    ],
+    "controls": [
+      { "input": "Tap the left or right half of the screen", "does": "Left or right hand" },
+      { "input": "D or F, J or K", "does": "Left hand, right hand" },
+      { "input": "Gamepad: X and B, or the stick to left and right", "does": "Left hand, right hand" },
+      { "input": "Two at one device", "does": "Everybody has his own half: D and F against J and K, or a second gamepad with X and A" },
+      { "input": "Esc or P", "does": "Pause" }
+    ],
+    "tips": [
+      "Bluetooth headphones play a little late. Open Sound timing once and tap along with the ticks.",
+      "The wrong hand on a lantern ends your row. Drumming into a rest costs nothing.",
+      "Lanterns too close together? Choose a faster lantern speed: they come quicker but stand further apart."
+    ]
+  },
+  "ja": {
+    "goal": "2本の綱をちょうちんがすべってきます。輪に入った瞬間に太鼓を打つと灯りがともって空へのぼり、暗い通りが明るくなっていきます。",
+    "steps": [
+      "だいだい色は左から来るので左手、水色は右から来るので右手で打ちます。",
+      "ちょうちんがわらの輪に重なったときが打ちどき。目より、曲のリズムにのるのがコツです。",
+      "金のちょうちんは左右いっしょに来ます。両手で打ちましょう。片手でも灯りますが、両手なら点が増えます。",
+      "桃色の玉がつづいたら連打。どちらの手でも、終わるまで打ちつづけます。",
+      "曲の終わりに、明るさ60%、80%、95%で大ちょうちんが1つずつ灯ります。"
+    ],
+    "controls": [
+      { "input": "画面の左半分・右半分をタップ", "does": "左手・右手で打つ" },
+      { "input": "D か F、J か K", "does": "左手、右手" },
+      { "input": "ゲームパッド：X と B、またはスティックを左右に", "does": "左手、右手" },
+      { "input": "1台でふたり", "does": "画面を半分ずつ使う。キーは D・F と J・K、2台目のパッドは X と A" },
+      { "input": "Esc か P", "does": "ひと休み" }
+    ],
+    "tips": [
+      "Bluetoothのイヤホンは音が少し遅れます。はじめに「音のタイミング」で合わせておきましょう。",
+      "手をまちがえると、れんだが切れます。何も来ないところで打つのは自由です。",
+      "ちょうちんが重なって見にくいときは、速さを上げると間があきます。"
+    ]
+  },
+  "zh": {
+    "goal": "灯笼顺着两根绳子滑向你的鼓。滑进草圈的那一刻敲下去，灯就亮了，升上天空，漆黑的巷子一点点亮起来。",
+    "steps": [
+      "橙色灯笼从左边来，用左手敲；水蓝色灯笼从右边来，用右手敲。",
+      "灯笼和草圈重合时就敲。跟着音乐走，比盯着看更准。",
+      "金色灯笼两边一起来，两只手同时敲。只敲一下也会亮，两只手一起敲另外加分。",
+      "看到一串粉色小珠子就连着敲，哪只手都行，敲到珠子没了为止。",
+      "一首歌结束时，亮度到 60%、80%、95%，各点亮一盏大灯笼。"
+    ],
+    "controls": [
+      { "input": "点屏幕的左半边或右半边", "does": "左手敲、右手敲" },
+      { "input": "D 或 F，J 或 K", "does": "左手，右手" },
+      { "input": "手柄：X 和 B，或摇杆向左向右", "does": "左手，右手" },
+      { "input": "两个人用一台设备", "does": "一人一半屏幕。键盘是 D、F 对 J、K，第二个手柄用 X 和 A" },
+      { "input": "Esc 或 P", "does": "暂停" }
+    ],
+    "tips": [
+      "蓝牙耳机的声音会慢一点，先到“校准声音”里跟着敲几下。",
+      "敲错了手，连击会断；没有灯笼的时候随便敲，不扣分。",
+      "灯笼挤在一起看不清？把灯笼速度调快，它们之间就会拉开。"
+    ]
+  }
+}

@@ -1,0 +1,196 @@
+{
+ "style": "",
+ "items": [
+  {
+   "name": "lamp-l",
+   "file": "assets/img/lamp-l.png",
+   "size": [
+    92,
+    92
+   ],
+   "plain": true,
+   "transparent": true,
+   "prompt": "A round paper lantern, almost a ball, glowing strong orange-vermilion (#ff7a2e) from within, thin bamboo ribs, a small dark wooden cap at top and bottom, a short hook on top. Very bright, simple, readable at small size. Hand-painted game art in thick soft gouache with visible brush grain, rounded simple shapes, clear outline-free silhouette, warm lamp light against deep indigo night colours. Original design. Only this one object, centred, seen completely, no text, no letters, no writing, no people, no animals, no scenery, no logo."
+  },
+  {
+   "name": "lamp-r",
+   "file": "assets/img/lamp-r.png",
+   "size": [
+    80,
+    100
+   ],
+   "plain": true,
+   "transparent": true,
+   "prompt": "A tall slim six-sided paper lantern shaped like a standing lozenge, pointed at top and bottom, glowing pale icy turquoise (#8df0ff) from within, thin white frame, a short hook on top. Very bright, simple, readable at small size. Hand-painted game art in thick soft gouache with visible brush grain, rounded simple shapes, clear outline-free silhouette, warm lamp light against deep indigo night colours. Original design. Only this one object, centred, seen completely, no text, no letters, no writing, no people, no animals, no scenery, no logo."
+  },
+  {
+   "name": "lamp-b",
+   "file": "assets/img/lamp-b.png",
+   "size": [
+    128,
+    118
+   ],
+   "plain": true,
+   "transparent": true,
+   "prompt": "A big proud festival lantern like a wide golden flower of eight broad paper petals, glowing bright gold-yellow (#ffd54a) from within with a white-hot centre, a red rope loop on top. Very bright, simple, readable at small size. Hand-painted game art in thick soft gouache with visible brush grain, rounded simple shapes, clear outline-free silhouette, warm lamp light against deep indigo night colours. Original design. Only this one object, centred, seen completely, no text, no letters, no writing, no people, no animals, no scenery, no logo."
+  },
+  {
+   "name": "bead",
+   "file": "assets/img/bead.png",
+   "size": [
+    46,
+    46
+   ],
+   "plain": true,
+   "transparent": true,
+   "prompt": "A tiny round paper lamp like a glowing pearl, pink-magenta (#ff6fa8), soft white centre, no cap. Very simple. Hand-painted game art in thick soft gouache with visible brush grain, rounded simple shapes, clear outline-free silhouette, warm lamp light against deep indigo night colours. Original design. Only this one object, centred, seen completely, no text, no letters, no writing, no people, no animals, no scenery, no logo."
+  },
+  {
+   "name": "ring",
+   "file": "assets/img/ring.png",
+   "size": [
+    116,
+    116
+   ],
+   "plain": true,
+   "transparent": true,
+   "prompt": "A flat open ring twisted from thick pale straw rope, seen exactly from the front, the middle completely empty and see-through, two small red cords tied round it at left and right. Hand-painted game art in thick soft gouache with visible brush grain, rounded simple shapes, clear outline-free silhouette, warm lamp light against deep indigo night colours. Original design. Only this one object, centred, seen completely, no text, no letters, no writing, no people, no animals, no scenery, no logo."
+  },
+  {
+   "name": "drum",
+   "file": "assets/img/drum.png",
+   "size": [
+    300,
+    210
+   ],
+   "plain": true,
+   "transparent": true,
+   "prompt": "A huge old Japanese festival drum lying on a low dark wooden stand, its round pale leather face turned up and towards the viewer so that the face is a wide clean ellipse, body of dark red-brown wood with two rows of brass studs round the rim, a thick white-and-red twisted cord round the body. The leather face is plain and empty. Hand-painted game art in thick soft gouache with visible brush grain, rounded simple shapes, clear outline-free silhouette, warm lamp light against deep indigo night colours. Original design. Only this one object, centred, seen completely, no text, no letters, no writing, no people, no animals, no scenery, no logo."
+  },
+  {
+   "name": "stick",
+   "file": "assets/img/stick.png",
+   "size": [
+    34,
+    190
+   ],
+   "plain": true,
+   "transparent": true,
+   "prompt": "One single thick wooden drumstick of pale oak standing upright, rounded thick end at the top, a strip of indigo cloth wound round the grip at the bottom. Hand-painted game art in thick soft gouache with visible brush grain, rounded simple shapes, clear outline-free silhouette, warm lamp light against deep indigo night colours. Original design. Only this one object, centred, seen completely, no text, no letters, no writing, no people, no animals, no scenery, no logo."
+  },
+  {
+   "name": "great-on",
+   "file": "assets/img/great-on.png",
+   "size": [
+    150,
+    180
+   ],
+   "plain": true,
+   "transparent": true,
+   "prompt": "A very large magnificent festival lantern, barrel-shaped, glowing deep gold and orange from within, black lacquer rims with brass, a long red tassel below, a painted wave pattern round the paper. Hand-painted game art in thick soft gouache with visible brush grain, rounded simple shapes, clear outline-free silhouette, warm lamp light against deep indigo night colours. Original design. Only this one object, centred, seen completely, no text, no letters, no writing, no people, no animals, no scenery, no logo."
+  },
+  {
+   "name": "great-off",
+   "file": "assets/img/great-off.png",
+   "size": [
+    150,
+    180
+   ],
+   "plain": true,
+   "transparent": true,
+   "prompt": "A very large festival lantern, barrel-shaped, not lit, its paper dark slate blue-grey and dull, black lacquer rims, a long grey tassel below, a faint wave pattern round the paper. Hand-painted game art in thick soft gouache with visible brush grain, rounded simple shapes, clear outline-free silhouette, warm lamp light against deep indigo night colours. Original design. Only this one object, centred, seen completely, no text, no letters, no writing, no people, no animals, no scenery, no logo."
+  },
+  {
+   "name": "btn-main",
+   "file": "assets/img/btn-main.png",
+   "size": [
+    300,
+    72
+   ],
+   "plain": true,
+   "transparent": true,
+   "prompt": "A long low button plate: a wooden festival board lacquered in vermilion (#d8452c), softly rounded corners, a thin inlaid brass line all the way round, one long soft highlight along the top, plain in the middle. Hand-painted game art in thick soft gouache with visible brush grain, rounded simple shapes, clear outline-free silhouette, warm lamp light against deep indigo night colours. Original design. Only this one object, centred, seen completely, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+   "skin": [
+    34,
+    28,
+    34,
+    28
+   ]
+  },
+  {
+   "name": "btn-side",
+   "file": "assets/img/btn-side.png",
+   "size": [
+    300,
+    72
+   ],
+   "plain": true,
+   "transparent": true,
+   "prompt": "A long low button plate: a wooden festival board lacquered in deep indigo (#2c3f86), softly rounded corners, a thin inlaid brass line all the way round, one long soft highlight along the top, plain in the middle. Hand-painted game art in thick soft gouache with visible brush grain, rounded simple shapes, clear outline-free silhouette, warm lamp light against deep indigo night colours. Original design. Only this one object, centred, seen completely, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+   "skin": [
+    34,
+    28,
+    34,
+    28
+   ]
+  },
+  {
+   "name": "panel",
+   "file": "assets/img/panel.png",
+   "size": [
+    440,
+    330
+   ],
+   "plain": true,
+   "transparent": true,
+   "prompt": "A large flat square of dark indigo cloth (#1b2350) stretched in a slim frame of smoked cedar wood with small brass corner caps, the cloth plain and calm, only a barely visible woven texture. Hand-painted game art in thick soft gouache with visible brush grain, rounded simple shapes, clear outline-free silhouette, warm lamp light against deep indigo night colours. Original design. Only this one object, centred, seen completely, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+   "skin": [
+    48,
+    48,
+    48,
+    48
+   ],
+   "density": 2
+  },
+  {
+   "name": "plaque",
+   "file": "assets/img/plaque.png",
+   "size": [
+    300,
+    56
+   ],
+   "plain": true,
+   "transparent": true,
+   "prompt": "A slim name board of smoked dark cedar wood, softly rounded ends, very fine grain, plain in the middle. Hand-painted game art in thick soft gouache with visible brush grain, rounded simple shapes, clear outline-free silhouette, warm lamp light against deep indigo night colours. Original design. Only this one object, centred, seen completely, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+   "skin": [
+    28,
+    22,
+    28,
+    22
+   ]
+  },
+  {
+   "name": "lane",
+   "file": "assets/img/lane.png",
+   "size": [
+    1080,
+    608
+   ],
+   "plain": true,
+   "transparent": false,
+   "prompt": "A wide view down over a small Japanese hillside town on a summer festival night, seen from a high wooden platform: a stone-stepped lane runs from the middle of the lower edge away to a hill with dark trees, low old wooden houses with tiled roofs on both sides, warm light in windows and doors, small festival stalls with cloth roofs far below, a calm river and a bridge to the right in the distance, a large quiet deep-blue night sky with soft stars over the upper half. The upper middle and the whole centre are calm and free of detail; detail only near the left and right edges and along the lane. No lantern strings, no ropes, no fireworks, no people close by, only tiny soft figures far away. Hand-painted game art in thick soft gouache with visible brush grain, rounded simple shapes, clear outline-free silhouette, warm lamp light against deep indigo night colours. Original design. No text, no letters, no writing, no logo."
+  },
+  {
+   "name": "art-firstlight",
+   "file": "assets/img/art-firstlight.png",
+   "size": [
+    240,
+    240
+   ],
+   "plain": true,
+   "transparent": false,
+   "density": 2,
+   "prompt": "Square picture for a song: one single round orange paper lantern glowing over a dark blue empty stone lane at dusk, the first of the evening, its light falling warmly on the steps, everything else calm deep blue. Hand-painted game art in thick soft gouache with visible brush grain, rounded simple shapes, clear outline-free silhouette, warm lamp light against deep indigo night colours. Original design. No text, no letters, no writing, no people, no logo."
+  }
+ ]
+}

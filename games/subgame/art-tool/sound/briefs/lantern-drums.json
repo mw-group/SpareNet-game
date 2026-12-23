@@ -1,0 +1,35 @@
+{
+ "title": "Lantern Drums",
+ "zh": "点灯太鼓",
+ "game": "A rhythm game at a small Japanese summer festival. The evening begins in the dark: the paper lanterns of the hillside town are not lit yet. You stand at the big festival drum. Lanterns slide down two ropes towards you, one from the left, one from the right, and you strike at the moment each one arrives: the left hand beats the deep skin of the drum, the right hand its hard bright rim, sometimes both together, sometimes a roll. A lantern struck in time lights up and rises into the sky, and lamp by lamp the festival comes alive. One song is one evening of 60 to 90 seconds.",
+ "player": "Anybody, from a child of six to somebody who plays rhythm games every day. They tap on a phone with two thumbs. They must feel the beat in the body within the first four seconds and catch themselves nodding.",
+ "mood": "Warm night air, a crowd in light summer robes, food smoke, laughter, the pull of the drum. Proud and joyful, never cheap. A real festival band that has played together for years and enjoys it.",
+ "music": [
+  {
+   "name": "firstlight",
+   "seconds": 76,
+   "what": "The first song, the one that has to win the player. The first lanterns go up over the lane and people come out of their houses. Bright, inviting, about as quick as a brisk happy walk (112 to 128 beats a minute, one steady tempo from beginning to end). It has a tune one hums on the way home. It tells a small evening: two bars that give the beat unmistakably, a light first part in which the band invites, a second part that moves forward, a calm middle in which one hears the night and the crickets, almost only the pulse left, then the tune comes back bigger with everybody in it, and a real final stroke together. The band leaves the place of the big festival drum EMPTY: this is the part the player beats, with sounds of its own (see the effects). The music must sound good without it, but one must feel that it is missing, and with it everything must fall into place.",
+   "zh": "第一首：初点灯"
+  },
+  {
+   "name": "evening",
+   "seconds": 48,
+   "what": "Title and choosing a song. This one loops. The lane before the festival, still blue dusk, somebody tries a few notes of the tune of the first song from far away. Quiet, expectant, pleasant to stay in.",
+   "zh": "标题和选歌"
+  }
+ ],
+ "note": "IMPORTANT, different from the usual delivery: 'firstlight' does NOT loop. It begins with a clear sound exactly at the first sample (time 0 is the first beat of the first bar) and ends with its last stroke ringing out to silence, all within the file. Its tempo never changes by a single sample, no swing that moves the main beats. Only 'evening' loops.\n\nALSO DELIVER THE PART OF THE PLAYER, written by you as the composer, because only you know the piece: out/firstlight.part.json = {\"bpm\": number, \"beatsPerBar\": number, \"bars\": number, \"sections\": [{\"bar\": 0, \"name\": \"...\"}], \"notes\": [{\"beat\": number, \"hand\": \"L\" | \"R\" | \"B\", \"rank\": 1 | 2 | 3}], \"rolls\": [{\"beat\": number, \"beats\": number, \"rank\": 1 | 2 | 3}]}. 'beat' counts from 0 at the first sample; it may only lie on quarters, eighths, sixteenths or eighth triplets. L is the deep skin, R the bright rim, B both together for the great accents. It is a real drum part that converses with the tune: it answers phrases, repeats motifs so that one recognises them, breathes, and leaves rests. The first note comes after the two opening bars. Rank says who plays the note: notes of rank 1 alone must be a complete, musical, very easy part (hardly more than one stroke a second, on the beat, simple changes of hand, no B before the end); ranks 1 and 2 together a flowing middling part (about two strokes a second, eighths); all three ranks the full part for good players (three to four strokes a second, up to about six in short passages, sixteenth figures). No two notes closer than a sixteenth. Never two notes on the same beat (use B). At most three rolls of one to two bars, with no other notes inside. In check.py, prove these rules and also mix the part with the effects skin, rim and both onto the song as out/firstlight.demo.wav, so that one can hear how it is when somebody plays perfectly (this file may be louder, but must not clip).",
+ "effects": [
+  { "name": "skin", "count": 3, "seconds": 0.45, "often": "up to four times a second, hundreds of times a song", "what": "The player strikes the big festival drum in the middle. The most important sound of the game: deep, round, physical, one should feel it in the stomach, and it must still be there on a small phone speaker. Begins at once, exact as a click, gone before the next one gets muddy. Always the same hit in slightly different ways.", "zh": "左手：鼓面" },
+  { "name": "rim", "count": 3, "seconds": 0.25, "often": "up to four times a second, hundreds of times a song", "what": "The player strikes the hard wooden edge of the same drum. Dry, bright, crisp, unmistakably the other hand, never piercing.", "zh": "右手：鼓边" },
+  { "name": "both", "seconds": 0.49, "often": "about ten times a song", "what": "Both hands at once with the whole body: the great accent. Skin and rim together, larger than either.", "zh": "双手" },
+  { "name": "glow", "count": 3, "seconds": 0.3, "often": "with every perfectly timed stroke, on top of the drum", "what": "A lantern catches light. A tiny warm sparkle, very soft, so that one only misses it when it is not there.", "zh": "灯亮（正好）" },
+  { "name": "slip", "count": 2, "seconds": 0.18, "often": "now and then", "what": "A lantern slides past unlit. Small, dull, soft, not a reproach.", "zh": "漏掉" },
+  { "name": "streak", "seconds": 0.48, "often": "every fiftieth lantern in a row", "what": "The people in the lane notice you: a short lift, warm and proud, that fits over any chord of the song.", "zh": "连击五十" },
+  { "name": "tick", "seconds": 0.08, "often": "in the timing test, twice a second", "what": "The clear, exact click by which the player sets the timing of his headphones. Neutral, pleasant to hear thirty times.", "zh": "校准的拍子" },
+  { "name": "tap", "seconds": 0.1, "often": "at every button", "what": "Touching a wooden festival tag.", "zh": "按钮" },
+  { "name": "choose", "seconds": 0.45, "often": "once before each song", "what": "The song is chosen, the sticks are raised: here we go.", "zh": "选定" },
+  { "name": "finish", "seconds": 2.2, "often": "at the end of each song", "what": "The evening is over and the whole lane is lit; people clap and laugh. Contentment, whether one played well or not.", "zh": "结算" },
+  { "name": "lamp", "count": 3, "rising": true, "seconds": 0.5, "often": "one after the other on the result, for one, two, three great lanterns", "what": "Each of the three great lanterns of the result lights up, each a step more glorious than the one before; the third is the reward.", "zh": "评价灯笼（依次升高）" }
+ ]
+}
