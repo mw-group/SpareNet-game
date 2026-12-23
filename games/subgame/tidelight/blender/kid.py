@@ -2,7 +2,7 @@
 
     /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P kid.py -- [--look folder]
 
-Writes assets/kid.glb. Clips: stand, run, jump, slide, fly, caught. All repeat.
+Writes assets/kid.glb. Clips: stand, run, cheer, jump, slide, fly, caught repeat; stumble runs once.
 """
 
 import math
@@ -137,6 +137,19 @@ def motions(arm):
         p['hips'] = dict(move=(0, 0.045 * math.cos(2 * k) + 0.02, 0), turn=(0, -6 * a, 0))
         return p
     loop('run', 0.6, run, 12)
+    # The same steps with one fist up: a lighthouse is lit, a gift is caught. Same length, so the legs keep their beat.
+    loop('cheer', 0.6, lambda k: join(run(k), T(chest=(4, 6 * math.sin(k), -5), head=(-16, -5 * math.sin(k), 4), armR=(-24, 0, 142 + 9 * math.sin(2 * k)), foreR=(-10, 0, 16 + 12 * math.sin(2 * k)))), 12)
+
+    # Hit: thrown forward, arms rowing, three short steps to find the balance again.
+    def trip(t):
+        k, bend = tau * 1.5 * t, math.sin(math.pi * min(1, t * 1.15)) ** 0.7 if t < 0.87 else 0.0
+        a, b, row = math.sin(k), math.cos(k), tau * 1.6 * t
+        p = join(T(chest=(13 + 34 * bend, 14 * a * bend, 12 * math.sin(row) * bend), head=(-9 - 22 * bend, 0, -9 * math.sin(row) * bend),
+                   legL=(-46 * a - 12, 0, -7 * bend), legR=(46 * a - 12, 0, 7 * bend), shinL=(22 + 50 * max(0, b), 0, 0), shinR=(22 + 50 * max(0, -b), 0, 0),
+                   armL=(-60 * bend + 60 * math.sin(row) * bend, 0, 8 - 80 * bend), armR=(-60 * bend - 60 * math.sin(row) * bend, 0, -8 + 80 * bend), foreL=(-40, 0, 0), foreR=(-40, 0, 0)), wind(k, 24 + 20 * bend, 16))
+        p['hips'] = dict(move=(0, -0.1 * bend, 0.04 * bend), turn=(6 * bend, 0, 0))
+        return p
+    motion(arm, 'stumble', [(0.7 * i / 14, trip(i / 14)) for i in range(15)], False)
     loop('jump', 0.5, lambda k: join(T(chest=(8, 0, 0), head=(-12, 0, 0), legL=(-68, 0, 0), shinL=(74, 0, 0), legR=(18, 0, 0), shinR=(48, 0, 0), armL=(-148, 0, -22), armR=(-120, 0, 26), foreL=(-24, 0, 0), foreR=(-30, 0, 0)), wind(k, -18, 14)))
 
     def slide(k):
@@ -170,4 +183,4 @@ path = os.path.join(here, '..', 'assets', 'kid.glb')
 save(path)
 print('MADE kid', os.path.getsize(path) // 1024, 'KB', count([o for o in bpy.data.objects if o.type == 'MESH']), 'faces')
 if look:
-    picture(os.path.join(look, 'kid.png'), arm, [('run', 0, 180), ('run', 0.15, 180), ('run', 0.15, 90), ('run', 0.3, 90), ('run', 0.45, 90), ('jump', 0, 120), ('jump', 0, 180), ('slide', 0, 90), ('slide', 0, 180), ('fly', 0, 150), ('stand', 0.5, 20), ('caught', 0.2, 180)], (0, 35, 90, 180), 3.0, 1.2, 300, 0, 2.2)
+    picture(os.path.join(look, 'kid.png'), arm, [('run', 0, 180), ('run', 0.15, 180), ('run', 0.15, 90), ('run', 0.3, 90), ('run', 0.45, 90), ('jump', 0, 120), ('jump', 0, 180), ('slide', 0, 90), ('slide', 0, 180), ('fly', 0, 150), ('stand', 0.5, 20), ('cheer', 0.15, 160), ('stumble', 0.2, 90), ('stumble', 0.35, 160), ('caught', 0.2, 180)], (0, 35, 90, 180), 3.0, 1.2, 300, 0, 2.2)

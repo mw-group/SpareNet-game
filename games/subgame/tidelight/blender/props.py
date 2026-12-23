@@ -250,6 +250,14 @@ def scuttle(arm):
                 pose['legs' + n + str(j)] = dict(turn=(0, 14 * w, 13 * s * max(0, w)))
         frames.append((0.5 * i / 8, pose))
     motion(arm, 'walk', frames, True)
+    # Somebody comes near: claws up and snapping, eyes high. The legs go on walking.
+    up = []
+    for t, p in frames:
+        k = 2 * math.pi * t / 0.5
+        q = dict(p)
+        q.update(body=dict(move=(0, 0.06, 0), turn=(-10, 0, 2.5 * math.sin(k))), eyes=dict(turn=(-8, 0, 0)), clawL=dict(turn=(-24 - 16 * math.cos(k), 0, -34 - 10 * math.sin(k))), clawR=dict(turn=(-24 + 16 * math.cos(k), 0, 34 - 10 * math.sin(k))))
+        up.append((t, q))
+    motion(arm, 'snap', up, True)
 
 
 # ── to take ──

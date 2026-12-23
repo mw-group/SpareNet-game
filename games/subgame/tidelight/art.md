@@ -13,6 +13,7 @@
 
 ## 模型（Blender）
 
-- 主角 `blender/kid.py`（带骨骼，动作 stand / run / jump / slide / fly / caught），道路、障碍、礼物、海上景物 `blender/props.py`；共用的做法在 `../art-tool/blender/`（sculpt.py 做圆润的，forge.py 做有棱角的）。
+- 主角 `blender/kid.py`（带骨骼，动作 stand / run / cheer / jump / slide / stumble / fly / caught），道路、障碍、礼物、海上景物 `blender/props.py`；共用的做法在 `../art-tool/blender/`（sculpt.py 做圆润的，forge.py 做有棱角的）。
 - 重做一个：`/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P games/subgame/tidelight/blender/props.py -- crab --look 预览图文件夹`，不写名字就全部重做；结果写进 `assets/*.glb`，再重新编译。
 - 半透明和发光的东西（水面、气泡、光晕、影子、灯塔光束）仍在 `models.ts` 里用简单形状拼。
+- 会动的地方：起跳和换道时向反方向扬沙，每一步有一点沙，落地屈膝；被撞时踉跄三步；拿到礼物、点亮灯塔时举起一只手跑；船被踩到会沉一下并溅水；渔网从下面滑过时晃动；螃蟹在孩子靠近时举起钳子（动作 snap）。

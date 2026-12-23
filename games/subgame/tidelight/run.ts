@@ -3,7 +3,7 @@ import type { Ctx } from '../../../engine/api/core';
 import { stage3d, type Mood, type Stage3D, type Thing } from '../../../engine/api/stage3d';
 import type { Effect, Emitter, Fx, Tune } from '../../../engine/api/fx';
 import { Course, GRAVITY, JUMP, type Gift, type Obstacle } from './course';
-import { DROWN, HIT, LAMP, LAND, POP, SLIDE, SPRAY, TAKE, WIND, gift, splash } from './effects';
+import { CLEAR, DROWN, HIT, LAMP, LAND, POP, PUSH, SLIDE, SPRAY, STEP, TAKE, WIND, gift, splash } from './effects';
 import { GIFT } from './look';
 import { LANE, MODELS, TILE, makeModels } from './models';
 import { Runner, type Pose } from './runner';
@@ -35,7 +35,7 @@ export interface Listener {
   over(): void;
 }
 
-interface Placed extends Obstacle { thing: Thing | null; gone: number; vx: number; vy: number; ridden: boolean }
+interface Placed extends Obstacle { thing: Thing | null; gone: number; vx: number; vy: number; ridden: boolean; /** Seconds since the runner landed on it, slid under it or came near. */ met: number }
 interface Shown { x: number; y: number; z: number; thing: Thing; pulled: boolean }
 
 /** Things of one model that are used again and again. */
@@ -158,6 +158,8 @@ export class Run {
   private sliding = 0;
   private wantJump = 0;
   private wantSlide = 0;
+  /** Seconds left of a fist in the air. */
+  private joy = 0;
   private hurt = 0;
   private slow = 0;
   private time = 0;
@@ -204,7 +206,11 @@ export class Run {
   steer(d: -1 | 1): void {
     if (this.over) return;
     const to = Math.max(-1, Math.min(1, this.lane + d));
-    if (to !== this.lane) { this.lane = to; this.on.sound('step', 0.5); }
+    if (to === this.lane) return;
+    this.lane = to; this.on.sound('step', 0.5);
+    if (this.flying || this.y > (this.ground ?? 0) + 0.1) return;
+    this.kid.sidestep();
+    this.show(PUSH(d > 0 ? 160 : 20), this.x - d * 0.2, this.y + 0.05, this.z);
   }
   jump(): void { if (!this.over) { this.wantJump = 0.16; this.wantSlide = 0; } }
   slide(): void { if (!this.over) { this.wantSlide = 0.3; this.wantJump = 0; } }
@@ -224,6 +230,7 @@ export class Run {
   private go(dt: number): void {
     const v = this.speed, before = this.z;
     this.z += v * dt;
+    this.joy -= dt;
     this.hurt -= dt; this.slow -= dt; this.wantJump -= dt; this.wantSlide -= dt; this.sliding -= dt;
     const gap = this.lane * LANE - this.x, move = Math.min(Math.abs(gap), dt * (13 + v * 0.35)) * Math.sign(gap);
     this.x += move;
@@ -239,7 +246,7 @@ export class Run {
       const on = this.ground !== null && this.y <= this.ground + 0.02 && this.vy <= 0;
       if (on) {
         this.y = this.ground!; this.vy = 0;
-        if (this.wantJump > 0) { this.vy = JUMP; this.wantJump = 0; this.sliding = 0; this.tally.jump++; this.on.sound('jump', 0.7); }
+        if (this.wantJump > 0) { this.vy = JUMP; this.wantJump = 0; this.sliding = 0; this.tally.jump++; this.on.sound('jump', 0.7); this.show(PUSH(270), this.x, this.y + 0.1, this.z); }
         else if (this.wantSlide > 0) { this.sliding = 0.62; this.wantSlide = 0; this.tally.slide++; this.on.sound('slide', 0.6); }
       } else {
         // Asking to duck in the air brings the runner down at once.
@@ -248,7 +255,7 @@ export class Run {
       }
       this.y += this.vy * dt;
       const floor = this.floor();
-      if (floor !== null && this.y < floor && this.vy <= 0) { if (this.vy < -6) this.dust(); this.y = floor; this.vy = 0; }
+      if (floor !== null && this.y < floor && this.vy <= 0) { if (this.vy < -6) this.dust(this.vy); this.y = floor; this.vy = 0; }
       // Under the edge of the road there is only water.
       if (this.y < -0.7) { this.show(splash(2), this.x, -0.6, this.z + 0.2); this.strike(null); this.sweep(this.z, this.z + v * 0.8); this.y = 0.1; this.vy = JUMP; }
     }
@@ -273,7 +280,7 @@ export class Run {
     for (const o of this.things) {
       if (o.gone || Math.abs(o.z - this.z) > o.hl) continue;
       if (o.kind === 'hole') top = null;
-      else if (o.deck && Math.abs(o.x - this.x) < o.hw + 0.25 && this.y > o.deck - 0.4) return o.deck;
+      else if (o.deck && Math.abs(o.x - this.x) < o.hw + 0.25 && this.y > o.deck - 0.4) return o.deck + (o.thing?.y ?? 0);
     }
     return top;
   }
@@ -282,9 +289,14 @@ export class Run {
     const low = this.y, high = this.y + (this.sliding > 0 ? 0.75 : 1.45);
     for (const o of this.things) {
       if (o.gone || o.kind === 'hole' || Math.abs(o.z - this.z) > o.hl + 0.25 || Math.abs(o.x - this.x) > o.hw + 0.24) continue;
-      if (o.deck && low > o.deck - 0.4) { if (!o.ridden && this.y < o.deck + 0.05) { o.ridden = true; this.tally.boat++; } continue; }
-      if (high < o.y0 || low > o.y1) continue;
-      if (this.hurt > 0 || this.flying) { if (o.deck === undefined) this.knock(o); continue; }
+      if (o.deck && low > o.deck - 0.4) { if (!o.ridden && this.y < o.deck + 0.05) { o.ridden = true; o.met = 0; this.tally.boat++; for (const d of [-1, 1]) this.show(splash(0.55), o.x + d * 1.15, 0.15, this.z + 0.8); } continue; }
+      if (high < o.y0 || low > o.y1) { if (o.met < 0) { o.met = 0; this.show(CLEAR, this.x, high < o.y0 ? 1.2 : 0.5, this.z + 0.3); } continue; }
+      if (this.hurt > 0 || this.flying) {
+        if (o.deck === undefined) this.knock(o);
+        // A boat stays solid even just after a hit: the child scrambles up onto it.
+        else if (!this.flying && this.vy < JUMP * 0.6) { this.vy = JUMP; this.sliding = 0; }
+        continue;
+      }
       this.knock(o);
       this.strike(o);
       if (this.over) return;
@@ -297,7 +309,7 @@ export class Run {
   private strike(o: Obstacle | null): void {
     this.hurt = 1.4;
     if (this.gifts.bubble > 0) { this.gifts.bubble = 0; this.on.sound('pop', 0.9); this.show(POP, this.x, this.y + 0.8, this.z); return; }
-    this.slow = 0.9;
+    this.slow = 0.9; this.joy = 0;
     this.tide += 0.36;
     this.chain = 0;
     this.on.sound(o ? 'hit' : 'splash', 0.9);
@@ -343,7 +355,7 @@ export class Run {
       const hit = Math.abs(dz) < 0.9 && Math.abs(p.x - this.x) < 1.1 && this.y < 1.9;
       if (hit) {
         this.gifts[p.kind] = this.giftTime[p.kind];
-        this.tally.gift++;
+        this.tally.gift++; this.joy = 0.75;
         this.on.sound('gift', 0.9); this.on.say(p.kind); this.show(gift(GIFT[p.kind]), p.x, 1.05, p.z);
         if (p.kind === 'kite') this.airLights();
       }
@@ -383,7 +395,7 @@ export class Run {
   private lightUp(): void {
     this.houseLit = 0.01;
     this.beam.visible = true;
-    this.tally.lamp++;
+    this.tally.lamp++; this.joy = 1.8;
     this.tally.score += 300 * this.factor;
     this.tide = Math.max(0, this.tide - 0.7);
     this.lamp = 0;
@@ -413,7 +425,7 @@ export class Run {
         if (o.kind === 'hole') this.shore.holes.add(Math.round(o.z / TILE));
         const thing = o.model ? this.shelf.take(o.model) : null;
         if (thing) { thing.x = o.x; thing.y = 0; thing.z = o.z; }
-        this.things.push({ ...o, thing, gone: 0, vx: 0, vy: 0, ridden: false });
+        this.things.push({ ...o, thing, gone: 0, vx: 0, vy: 0, ridden: false, met: -1 });
       }
       for (const l of row.lights) if (l.z > this.z + 12) this.addLight(l.x, l.y, l.z);
       if (row.gift) {
@@ -443,6 +455,7 @@ export class Run {
   private moveThings(dt: number): void {
     const t = this.time;
     this.things = this.things.filter((o) => {
+      if (o.met >= 0) o.met += dt;
       if (o.gone) {
         o.gone += dt;
         if (o.thing) { o.x += o.vx * dt; o.vy -= 20 * dt; o.thing.x = o.x; o.thing.y += o.vy * dt; o.thing.z += this.speed * 0.5 * dt; o.thing.rx += 300 * dt; o.thing.rz += o.vx * 40 * dt; }
@@ -450,7 +463,13 @@ export class Run {
         // Back and forth between its own lane and the middle one.
         const k = (Math.sin(t * 2.4 + o.z) + 1) / 2;
         o.x = -o.move * LANE * k; o.thing.x = o.x; o.thing.y = Math.sin(t * 6) ** 2 * 0.07; o.thing.rz = Math.sin(t * 6) * 4;
-      }
+        // It lifts its claws when the child comes near.
+        o.thing.play(o.z - this.z < 15 ? 'snap' : 'walk', { fade: 0.25 });
+      } else if (o.deck && o.thing) {
+        // A boat rocks a little, and dips when somebody lands on it.
+        const dip = o.met >= 0 ? Math.exp(-o.met * 3) * Math.sin(o.met * 8) : 0;
+        o.thing.y = -0.16 * dip + 0.03 * Math.sin(t * 1.7 + o.z); o.thing.rz = 1.4 * Math.sin(t * 1.3 + o.z); o.thing.rx = 3 * dip;
+      } else if (o.kind === 'net' && o.thing) o.thing.rx = 2 * Math.sin(t * 1.6 + o.z) + (o.met >= 0 ? -16 * Math.exp(-o.met * 2.5) * Math.sin(o.met * 7) : 0);
       if (o.z + o.hl > this.z - 9 && o.gone < 1.2) return true;
       if (o.thing) this.shelf.put(o.model, o.thing);
       return false;
@@ -466,7 +485,7 @@ export class Run {
     }
   }
 
-  private dust(): void { this.show(LAND, this.x, this.ground ?? 0, this.z); }
+  private dust(speed: number): void { this.kid.landed(); this.show(LAND, this.x, this.ground ?? 0, this.z, { scale: speed < -12 ? 1.5 : 1 }); }
 
   // ───── the picture ─────
 
@@ -481,11 +500,12 @@ export class Run {
   }
 
   private view(dt: number): void {
-    const pose: Pose = this.over ? 'caught' : this.flying ? 'fly' : this.y > (this.ground ?? -9) + 0.08 ? 'jump' : this.sliding > 0 ? 'slide' : 'run';
+    const pose: Pose = this.over ? 'caught' : this.flying ? 'fly' : this.y > (this.ground ?? -9) + 0.08 ? 'jump' : this.sliding > 0 ? 'slide' : this.slow > 0.2 ? 'stumble' : this.joy > 0 ? 'cheer' : 'run';
     this.kid.pose(dt, {
       x: this.x, y: this.y, z: this.z, pose, speed: this.speed, lean: this.lean, lamp: this.lamp, ground: this.flying ? 0 : this.ground,
       bubble: this.gifts.bubble > 0, blink: false,
     });
+    if (this.kid.stepped && this.ground !== null) this.show(STEP, this.x, this.y + 0.05, this.z - 0.1);
     const k = Math.min(1, dt * 7);
     this.camX += (this.x * 0.72 - this.camX) * k;
     this.camY += (this.y * 0.55 - this.camY) * Math.min(1, dt * 5);

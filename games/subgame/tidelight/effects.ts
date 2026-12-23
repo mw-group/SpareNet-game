@@ -20,6 +20,15 @@ export const splash = (size: number): ParticleDef[] => [
 export const LAND: ParticleDef[] = [
   { look: 'smoke', count: [5, 6], life: [0.3, 0.5], speed: [60, 170], angle: 90, spread: 175, drag: 5, area: 10, size: [16, 44], color: '#fff2dc', alpha: [0.55, 0.3, 0], spin: [10, 50] },
 ];
+/** One step on the sandy stones. */
+export const STEP: ParticleDef[] = [{ look: 'smoke', count: [1, 2], life: [0.22, 0.36], speed: [20, 70], angle: 110, spread: 120, drag: 4, area: 4, size: [8, 24], color: '#fff2dc', alpha: [0.38, 0.2, 0], spin: [10, 40] }];
+/** Pushing off, for a jump or to the side: sand flies the other way. */
+export const PUSH = (angle: number): ParticleDef[] => [
+  { look: 'smoke', count: [4, 5], life: [0.28, 0.46], speed: [90, 230], angle, spread: 60, drag: 4, area: 8, size: [12, 40], color: '#fff2dc', alpha: [0.55, 0.3, 0], spin: [10, 50] },
+  { look: 'soft', count: [3, 4], life: [0.3, 0.5], speed: [110, 240], angle, spread: 70, drag: 2, gravity: 500, size: [6, 4], color: '#e8cf9e', alpha: [0.9, 0.8, 0] },
+];
+/** Something was cleared in the last moment: a short breath of light. */
+export const CLEAR: ParticleDef[] = [{ image: 'w-glint', count: [4, 5], life: [0.35, 0.6], speed: [70, 190], angle: 90, spread: 140, drag: 2.2, size: [24, 6], color: [FOAM, SEA], alpha: [0.95, 0.8, 0], glow: true }];
 /** Behind the boots while sliding. */
 export const SLIDE: ParticleDef = { look: 'smoke', count: 1, life: [0.25, 0.45], speed: [40, 120], angle: 90, spread: 150, drag: 4, area: 14, size: [18, 50], color: '#fff2dc', alpha: [0.5, 0.3, 0], spin: [10, 50] };
 /** Something was hit: a coral burst of light, foam, a few splinters. */
