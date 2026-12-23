@@ -104,8 +104,8 @@ export function makeModels(s: Stage3D): void {
   for (const name of BOATS) s.model('+' + name, [file(name, [0, 0, 0])]);
   s.model('shine', [rod(0.7, 0.01, [0, 0, 0], '#ffffff40', { sides: 18, bright: true })], 'clear');
   TEAM.forEach((color, i) => s.model('arrow' + i, [{ kind: 'plate', points: [[-0.24, 0.2], [0.24, 0.2], [0, -0.16]], depth: 0.1, color, bright: true }]));
-  // Lines of light on the water, three to a model: each model placed is one more draw, twice with two viewers.
-  const lines = [[[0, 0], [0.62, 2.3], [-0.5, -2.6]], [[0, 0], [-0.7, 1.7], [0.4, -2.9]], [[0, 0], [0.45, 2.8], [-0.85, -1.5]]];
+  // Lines of light on the water, six to a model: each model placed is one more draw, twice with two viewers.
+  const lines = [[[0, 0], [0.62, 2.3], [-0.5, -2.6], [0.2, 7.4], [-0.75, 10.1], [0.55, 12.6]], [[0, 0], [-0.7, 1.7], [0.4, -2.9], [-0.35, 6.2], [0.65, 9.3], [-0.6, 13.1]], [[0, 0], [0.45, 2.8], [-0.85, -1.5], [0.1, 6.9], [0.8, 9.8], [-0.4, 11.9]]];
   lines.forEach((l, i) => s.model('streak' + i, l.map(([x, z]) => box([0.07, 0.01, 1.1], [x, 0, z], '#e2f7ff', { bright: true }))));
   s.model('foam', [rod(0.3, 0.01, [0, 0, 0], '#ffffff66', { sides: 14, bright: true }), rod(0.2, 0.012, [0.05, 0.004, 0.04], '#ffffff55', { sides: 12, bright: true })], 'clear');
 }

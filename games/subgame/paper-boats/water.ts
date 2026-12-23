@@ -63,7 +63,7 @@ export class Water {
       this.hulls.push({ crew, act: null, jolt: 9, from: 1, draft: 0, pull: 0, ahead: false, joint, paper, dream, tilt: 0, dip: 0, hop: 0, y: 0, foam: 0, stage: 0 });
     });
     this.arrows = eyes.map((i) => s.add('arrow' + i));
-    for (let i = 0; i < 15 * eyes.length; i++) this.streaks.push({ thing: s.add('streak' + (i % 3)), s: -99, x: 0 });
+    for (let i = 0; i < 8 * eyes.length; i++) this.streaks.push({ thing: s.add('streak' + (i % 3)), s: -99, x: 0 });
   }
 
   /** Put a model on the water at s, x. `along` turns it with the stream. */
@@ -129,8 +129,10 @@ export class Water {
       if (h.dream.visible) { this.set(h.dream, s, b.x + 0.2, h.y - m.y + 1.5 + Math.sin(this.time * 5) * 0.06); }
       h.foam -= dt * b.v;
       if (h.foam < 0 && Math.abs(b.s - this.near(b.s).s) < 45) {
-        h.foam = 1.1;
-        this.foam(b.s - 0.9, b.x + random.range(-0.25, 0.25), b.wake || b.on === 'white' ? 1.4 : 1);
+        // The others leave fewer patches, but larger ones.
+        const own = eyes.includes(i);
+        h.foam = own ? 1.1 : 1.9;
+        this.foam(b.s - 0.9, b.x + random.range(-0.25, 0.25), (b.wake || b.on === 'white' ? 1.4 : 1) * (own ? 1 : 1.3));
         if (b.on === 'white') this.show(SPRAY, i, 0.2, { scale: eyes.includes(i) ? 1 : 0.6 });
         if (b.on === 'sun' && b.wet > 0.05) this.show(STEAM, i, 0.6, { scale: eyes.includes(i) ? 1 : 0.6 });
       }
