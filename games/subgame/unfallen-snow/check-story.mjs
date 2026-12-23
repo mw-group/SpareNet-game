@@ -63,7 +63,7 @@ for (const f of asked) if (!sets.has(f)) bad(`nothing sets the flag ${f}`);
 
 // ───────── walking ─────────
 const flags = new Set(), has = (f) => flags.has(f), road = [], used = new Set(), visited = new Set();
-let party = ['iori'], place = CHAPTERS[0].start, chapter = 1, over = false, moves = 0, row = 0, long = [], gear = {}, bag = {}, choice = 0;
+let party = ['iori'], place = CHAPTERS[0].start, chapter = 1, over = false, moves = 0, row = 0, long = [], plan = [], gear = {}, bag = {}, choice = 0;
 const talk = (n, where) => { row = n; if (row > 9) { const l = long.filter((x) => x[0] === where)[0]; if (l) l[1] = Math.max(l[1], row); else long.push([where, row]); } };
 /** 'left' when the event went to another place, 'end' at the end. */
 function play(steps, where) {
@@ -100,7 +100,7 @@ while (!over && moves < 4000 && calm < 60) {
     const once = `d:${here}:${t.id}`;
     if ((t.foe || t.near) && flags.has(once)) continue;
     if (t.foe || t.near) flags.add(once);
-    used.add(`${here}/${t.id}`); row = 0; moves++;
+    used.add(`${here}/${t.id}`); row = 0; moves++; if (!plan.slice(-40).includes(t.id) || t.foe) plan.push(t.id);
     const r = play(t.do, `${here}/${t.id}`);
     if (over) break;
     if (r === 'left') { left = true; break; }
@@ -109,8 +109,8 @@ while (!over && moves < 4000 && calm < 60) {
   if (flags.size > before) { calm = 0; continue; }
   calm++;
   // Then on: a door or an edge, the ones less used first.
-  const outs = [...p.things.filter((t) => t.verb === 'enter' && t.do && holds(t.when, has)).map((t) => ({ key: `${here}/${t.id}`, go: () => play(t.do, `${here}/${t.id}`) })),
-    ...(p.ways ?? []).filter((w) => holds(w.when, has)).map((w) => ({ key: `${here}>${w.side}`, go: () => (w.do ? play(w.do, here) : come(w.to)) }))];
+  const outs = [...p.things.filter((t) => t.verb === 'enter' && t.do && holds(t.when, has)).map((t) => ({ key: `${here}/${t.id}`, go: () => { plan.push(t.id); return play(t.do, `${here}/${t.id}`); } })),
+    ...(p.ways ?? []).filter((w) => holds(w.when, has)).map((w) => ({ key: `${here}>${w.side}`, go: () => { plan.push((w.side === 'left' ? '<' : '>') + w.to); return w.do ? play(w.do, here) : come(w.to); } }))];
   if (!outs.length) { bad(`${here}: no way out`); break; }
   outs.sort((a, b) => (used[a.key] ?? 0) - (used[b.key] ?? 0));
   used[outs[0].key] = (used[outs[0].key] ?? 0) + 1;
@@ -122,6 +122,8 @@ for (const [id, p] of Object.entries(PLACES)) for (const t of p.things) if (t.do
 for (const [w, n] of long.sort((a, b) => b[1] - a[1])) console.log(`note: ${n} lines in a row in ${w}`);
 
 console.log(`${CHAPTERS.length} chapters, ${Object.keys(PLACES).length} places, ${road.length} fights, ${boxes} lines; en ${count.en} words, ja ${count.ja}, zh ${count.zh} characters`);
+// The way through as a list for a test player: things by name, edges with < or >.
+if (process.argv.includes('--plan')) console.log(plan.join(' '));
 if (process.argv.includes('--write')) {
   writeFileSync(new URL('./road.ts', import.meta.url), `// The Unfallen Snow: the fights on the way, in the order of the story, for check-fights.mjs.
 // Written by check-story.mjs --write from the chapters; do not change by hand.
