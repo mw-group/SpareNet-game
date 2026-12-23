@@ -137,7 +137,7 @@ export function HomeShelves() {
           : <div data-together-empty className="flex items-center gap-3 rounded-3xl border border-dashed border-line bg-card px-5 py-8 text-dim"><Users size={22} className="shrink-0 text-pri" />{t('The first games for two players are being made. They will appear here.', '2 人で遊べる最初のゲームを制作中です。できあがるとここに並びます。', '第一批双人游戏正在制作中，做好后会出现在这里。')}</div>}
       </Shelf>
       {by.quick.length >= 3 && <Shelf title={t('A quick round', 'さくっと一回', '来一局快的')} sub={t('One round takes three minutes or less', '1 回 3 分以内', '一局不超过 3 分钟')} to="/browse?len=short"><Tiles games={by.quick.slice(0, 8)} fact={(g) => <><Clock size={12} />{minutes(g, t)}</>} /></Shelf>}
-      {by.upright.length >= 3 && <Shelf title={t('One hand, upright', '片手でたて持ち', '竖屏单手玩')} sub={t('Made for a phone held upright', 'スマホをたてに持って遊ぶゲーム', '适合竖着拿手机玩')} to="/browse?o=portrait"><Mosaic games={by.upright} /></Shelf>}
+      {by.upright.length >= 3 && <Shelf title={t('One hand, upright', '片手でたて持ち', '竖屏单手玩')} sub={t('Made for a phone held upright', 'スマホをたてに持って遊ぶゲーム', '适合竖着拿手机玩')} to="/browse?o=portrait"><div className="grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-8" data-upright-grid>{by.upright.slice(0, 16).map((g, i) => <div key={g.id} className={cx('min-w-0', i >= 8 && 'hidden xl:block')}><GameCard game={g} /></div>)}</div></Shelf>}
       {by.genres.slice(0, 4).map((x) => (
         <Shelf key={x.c} title={categoryName(x.c, t)} to={'/browse?c=' + x.c}>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">{x.games.slice(0, 6).map((g) => <GameCard key={g.id} game={g} />)}</div>
