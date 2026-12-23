@@ -36,6 +36,12 @@ type P = [number, number, number];
 const box = (size: P, at: P, color: string, more: Partial<Extract<Part, { kind: 'box' }>> = {}): Part => ({ kind: 'box', size, at, color, ...more });
 const rod = (radius: number, height: number, at: P, color: string, more: Partial<Extract<Part, { kind: 'cylinder' }>> = {}): Part => ({ kind: 'cylinder', radius, height, at, color, ...more });
 
+/** What grows (or, below the town, is built) on each side, and what falls from it when someone walks into it. */
+export const TREES: { stiff?: boolean; leaves: string[] }[] = [
+  { leaves: ['#5fae4a', '#8fd45f', '#ee5a52'] }, { leaves: ['#4f9d5a', '#ff9ac0', '#fff0b0'] }, { leaves: ['#ffb3d1', '#ffd9e8', '#ffffff'] },
+  { leaves: ['#ffffff', '#e4f4ff', '#3f8f6a'] }, { leaves: ['#ee5a52', '#fff3dc', '#f7b0a0'] }, { stiff: true, leaves: ['#ffffff', '#ffe08a', '#d8cfe8'] },
+];
+
 /** Everything on one side that never moves, as one model. `cells` are the places, seen from the town's middle. */
 export function sideModel(s: Stage3D, name: string, side: number, cells: { c: V; dark: boolean; ground: Ground; door?: 'a' | 'b' | 'c' }[]): void {
   const [r, , f] = SIDE_FRAMES[side], list: Part[] = [];
@@ -45,7 +51,6 @@ export function sideModel(s: Stage3D, name: string, side: number, cells: { c: V;
     if (ground === 'w') return put('water', (i % 4) * 90);
     if (ground === 'i') return put('ice', (i % 2) * 180);
     put('ground' + side + (dark ? 1 : 0), side === 1 ? (i % 2) * 180 : ((i * 7) % 4) * 90);
-    if (ground === 't') put('tree' + side, side === 5 ? 0 : (i * 77) % 360, 0.92 + (i % 3) * 0.08);
     if (ground === 'p') put('pad');
     if (ground === 'g') put('posts');
     if (door) put('door-' + door);
@@ -57,6 +62,6 @@ export function coreModel(s: Stage3D, size: V): void { s.model('core', [box([siz
 
 /** Things that move or change their looks, made out of the files so that they take the light; their names begin with '+'. */
 export function makeModels(s: Stage3D): void {
-  for (const name of ['crate', 'bridge', 'button', 'buttonOn', 'gate', 'gateOpen', ...['a', 'b', 'c'].flatMap((k) => ['parcel-' + k, 'home-' + k])]) s.model('+' + name, [{ kind: 'glb', name }]);
+  for (const name of ['crate', 'bridge', 'button', 'buttonOn', 'gate', 'gateOpen', ...['a', 'b', 'c'].flatMap((k) => ['parcel-' + k, 'home-' + k]), ...NORMALS.map((_, i) => 'tree' + i)]) s.model('+' + name, [{ kind: 'glb', name }]);
   s.model('shadow', [0.3, 0.255, 0.2].map((radius, i) => rod(radius, 0.004, [0, 0.008 + i * 0.004, 0], '#2a235022', { sides: 18, bright: true })), 'clear');
 }

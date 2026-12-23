@@ -14,6 +14,8 @@ Card colours: `#5a4a9c` (violet) and `#8fd45f` (meadow green).
 - 邮局和信件。颜色：天空蓝、邮戳紫、信封米色、邮筒红。
 - 字：标题和大数字用 Mochiy Pop One（中文标题 站酷快乐体），按钮和说明用霞鹜文楷。文字改了以后运行 `node tools/fonts.mjs games/subgame/six-sided-town`。
 - 主按钮是邮筒红的珐琅牌，关卡卡片是邮票（四种票面颜色），成绩板是航空信封的红蓝边，下方三个按钮用图标：退一步、重来、看背面。
+- 挡住时谁挡的谁有反应：树歪一下掉叶子（每面颜色不同），栅栏晃，水面起波纹，推不动的包裹和它后面的东西都顶一下；写在 `globe.ts` 的 `bump()`、`alive()`。
+- 平时：树随风轻摆，送到的包裹上气球慢慢摆，站着五秒后邮递员会四处看或招手；退一步时大家滑回原位。
 - 特效：走路有小尘土，推箱子落地有灰，箱子落水溅水花并变成桥，包裹送到后光圈、彩纸和星点，门打开时有亮点，翻过棱边有星光。
 - 不震动画面，不快速闪烁，每个特效都短。
 - 样子写在 `skin.ts`，特效在 `effects.ts`，按钮和面板在 `panel.ts`。
@@ -22,6 +24,6 @@ Card colours: `#5a4a9c` (violet) and `#8fd45f` (meadow green).
 
 ## 模型（Blender）
 
-- 邮递员 `blender/man.py`（带骨骼，动作 stand / walk / push / cheer），地面、树、房子、包裹、箱子、按钮、栅栏、云 `blender/town.py`；共用的做法在 `../art-tool/blender/`。
+- 邮递员 `blender/man.py`（带骨骼，动作 stand / walk / push / cheer，以及只播一次的 over 翻过棱边、bump 被挡住后扶帽子、wave 招手、look 四处看），地面、树、房子、包裹、箱子、按钮、栅栏、云 `blender/town.py`；共用的做法在 `../art-tool/blender/`。
 - 重做：`/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P games/subgame/six-sided-town/blender/town.py -- crate --look 预览图文件夹`，不写名字就全部重做；结果写进 `assets/*.glb`，再重新编译。
 - 每一面的地面在 `look.ts` 里用这些小模型拼成一个模型（吃舞台灯光）。

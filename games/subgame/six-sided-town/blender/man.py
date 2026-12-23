@@ -2,7 +2,8 @@
 
     /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P man.py -- [--look folder]
 
-Writes assets/man.glb, 2.1 high; the game shows him at 0.4. Clips: stand, walk, push, cheer. All repeat.
+Writes assets/man.glb, 2.1 high; the game shows him at 0.4. Clips that repeat: stand, walk, push, cheer.
+Once: over (across an edge), bump (stopped short, a hand to the cap), wave, look (round himself).
 """
 
 import math
@@ -96,6 +97,19 @@ def motions(arm):
     loop(arm, 'push', 0.4, push)
     loop(arm, 'stand', 2.4, lambda k: T(chest=(1.5 * sin(k), 0, 0), head=(-1.5 * sin(k), 5 * sin(k), 0), armL=(0, 0, 4 + 2 * sin(k)), armR=(0, 0, -4 - 2 * sin(k))))
     loop(arm, 'cheer', 1.2, lambda k: T(chest=(-4, 0, 3 * sin(k)), head=(-8, 0, -4 * sin(k)), legL=(-8, 0, -8), legR=(-8, 0, 8), armL=(0, 0, -104 - 12 * sin(k)), armR=(0, 0, 104 - 12 * sin(k)), bag=(6, 0, 3 * sin(k))))
+    still = T(chest=(0, 0, 0), head=(0, 0, 0), legL=(0, 0, 0), legR=(0, 0, 0), armL=(0, 0, 4), armR=(0, 0, -4), bag=(0, 0, 0))
+    leap = T(chest=(14, 0, 0), head=(-10, 0, 0), legL=(-52, 0, 0), legR=(38, 0, 0), armL=(-20, 0, -78), armR=(-20, 0, 78), bag=(-26, 0, 0))
+    land = T(chest=(18, 0, 0), head=(-8, 0, 0), legL=(-24, 0, -5), legR=(-24, 0, 5), armL=(20, 0, -34), armR=(20, 0, 34), bag=(14, 0, 0))
+    land['hips'] = dict(move=(0, -0.07, 0))
+    motion(arm, 'over', [(0, still), (0.12, leap), (0.26, leap), (0.36, land), (0.5, still)], False)
+    # Stopped short: he sways back, then sets his cap straight.
+    back = T(chest=(-20, 0, 0), head=(-14, 0, 0), legL=(-18, 0, 0), legR=(14, 0, 0), armL=(-62, 0, -40), armR=(-62, 0, 40), bag=(-14, 0, 0))
+    cap = T(chest=(3, -6, 0), head=(12, 8, -6), legL=(0, 0, 0), legR=(0, 0, 0), armL=(0, 0, 6), armR=(-34, 0, 122), bag=(4, 0, 0))
+    motion(arm, 'bump', [(0, T(chest=(12, 0, 0), head=(8, 0, 0), legL=(-20, 0, 0), legR=(20, 0, 0), armL=(-50, 0, 0), armR=(-50, 0, 0), bag=(0, 0, 0))), (0.1, back), (0.24, back), (0.44, cap), (0.8, cap), (1.05, still)], False)
+    up = lambda a: T(chest=(-2, 0, -6), head=(-5, 0, -8), legL=(0, 0, 0), legR=(0, 0, 0), armL=(0, 0, 8), armR=(-10, 0, 98 + a), bag=(0, 0, 2))  # noqa: E731
+    motion(arm, 'wave', [(0, still), (0.3, up(0)), (0.55, up(22)), (0.85, up(-8)), (1.15, up(22)), (1.45, up(-8)), (1.7, up(6)), (2.05, still)], False)
+    see = lambda y: T(chest=(2, y * 0.35, 0), head=(-4, y, 0), legL=(0, 0, 0), legR=(0, 0, 0), armL=(0, 0, 6), armR=(0, 0, -6), bag=(0, 0, 0))  # noqa: E731
+    motion(arm, 'look', [(0, still), (0.4, see(44)), (1.1, see(44)), (1.6, see(-44)), (2.3, see(-44)), (2.7, still)], False)
 
 
 args = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
@@ -108,4 +122,4 @@ path = os.path.join(here, '..', 'assets', 'man.glb')
 save(path)
 print('MADE man', os.path.getsize(path) // 1024, 'KB', count([o for o in bpy.data.objects if o.type == 'MESH']), 'faces')
 if look:
-    picture(os.path.join(look, 'man.png'), arm, [('walk', 0.1, 20), ('walk', 0.1, 90), ('push', 0.1, 90), ('cheer', 0.3, 0), ('push', 0.1, 180), ('stand', 0.6, 30)], (0, 35, 90, 180, 205, 325), 2.6, 1.05, 300, 0, 3.0)
+    picture(os.path.join(look, 'man.png'), arm, [('walk', 0.1, 20), ('walk', 0.1, 90), ('push', 0.1, 90), ('cheer', 0.3, 0), ('over', 0.2, 90), ('bump', 0.15, 60), ('bump', 0.6, 20), ('wave', 0.55, 0), ('look', 0.8, 0)], (0, 35, 90, 180, 205, 325), 2.6, 1.05, 300, 0, 3.0)
