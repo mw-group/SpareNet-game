@@ -136,25 +136,31 @@ class Puffs {
 
 /** Blocks full of drops around a viewer. They stand still beside the road (only falling), so riding fast lets them fly past. */
 class Weather {
-  private blocks: Thing[] = []; private fall = 0;
+  private blocks: Thing[] = []; private fall = 0; private spots: [number, number, number][][] = [];
   constructor(s: Stage3D, private kind: 'rain' | 'snow', viewers: number) {
-    const parts: Part[] = [], B = Weather.BLOCK;
+    const B = Weather.BLOCK, G = Weather.GROUPS;
     let seed = 7; const next = (): number => { seed = (Math.imul(seed, 1103515245) + 12345) >>> 0; return seed / 4294967296; };
-    for (let i = 0; i < (kind === 'rain' ? 60 : 66); i++) {
-      const at: [number, number, number] = [(next() - 0.5) * B, (next() - 0.5) * B, (next() - 0.5) * B], k = 0.6 + next() * 0.7;
-      parts.push(kind === 'rain' ? { kind: 'box', size: [0.018, 0.75 * k, 0.018], color: '#cfe0f280', bright: true, at } : { kind: 'box', size: [0.05 * k, 0.05 * k, 0.05 * k], turn: [45, 30, 0], color: '#ffffffd8', bright: true, at });
+    for (let g = 0; g < G; g++) {
+      const parts: Part[] = [], spots: [number, number, number][] = [];
+      for (let i = 0; i < 21; i++) {
+        const at: [number, number, number] = [(next() - 0.5) * B, (next() - 0.5) * B, (next() - 0.5) * B], k = 0.6 + next() * 0.7;
+        spots.push(at);
+        parts.push(kind === 'rain' ? { kind: 'box', size: [0.018, 0.75 * k, 0.018], color: '#cfe0f280', bright: true, at } : { kind: 'box', size: [0.05 * k, 0.05 * k, 0.05 * k], turn: [45, 30, 0], color: '#ffffffd8', bright: true, at });
+      }
+      s.model(`drops-${g}`, parts, 'clear'); this.spots.push(spots);
     }
-    s.model('drops', parts, 'clear');
-    for (let i = 0; i < viewers * 8; i++) this.blocks.push(s.add('drops'));
+    for (let i = 0; i < viewers * 8 * G; i++) this.blocks.push(s.add(`drops-${i % G}`));
   }
-  static readonly BLOCK = 15;
+  static readonly BLOCK = 15; static readonly GROUPS = 3;
   update(eyes: { x: number; y: number; z: number }[], dt: number): void {
-    const B = Weather.BLOCK;
+    const B = Weather.BLOCK, G = Weather.GROUPS, tall = this.kind === 'rain' ? 0.5 : 0, close = this.kind === 'rain' ? 0.7 : 0.9;
     this.fall = (this.fall + dt * (this.kind === 'rain' ? 17 : 2.2)) % B;
     eyes.forEach((e, v) => {
-      for (let i = 0; i < 8; i++) {
-        const t = this.blocks[v * 8 + i], cell = (p: number, n: number): number => (Math.floor(p / B - 0.5) + n) * B + B / 2;
-        t.x = cell(e.x, i & 1) + 0; t.y = cell(e.y + this.fall, (i >> 1) & 1) - this.fall; t.z = cell(e.z, i >> 2);
+      for (let i = 0; i < 8 * G; i++) {
+        const n = Math.floor(i / G), t = this.blocks[v * 8 * G + i], cell = (p: number, k: number): number => (Math.floor(p / B - 0.5) + k) * B + B / 2;
+        t.x = cell(e.x, n & 1) + 0; t.y = cell(e.y + this.fall, (n >> 1) & 1) - this.fall; t.z = cell(e.z, n >> 2);
+        // A drop right before the eye would flash up as a bar over half the picture: its group is left out just then.
+        t.visible = !this.spots[i % G].some((q) => eyes.some((o) => Math.hypot(t.x + q[0] - o.x, Math.max(0, Math.abs(t.y + q[1] - o.y) - tall), t.z + q[2] - o.z) < close));
       }
     });
   }
@@ -242,7 +248,7 @@ export class View {
   /** Everything beside the road, put together in pieces of one draw each. */
   private scenery(ctx: Ctx, id: TrackId): void {
     const set = ctx.data<SetOf>(`set-${id}`), s = this.stage, lamp = this.air.lamps;
-    if (lamp) s.card('pool', { image: 'soft', height: 19, origin: 'middle', paint: 'glow', color: lamp + 'a0' });
+    if (lamp) s.card('pool', { image: 'soft', height: 19, origin: 'middle', paint: 'glow', color: lamp + 'e0' });
     set.parts.forEach((part, i) => {
       // Each piece has its own middle, so that what lies outside the picture is not drawn.
       const x0 = part.reduce((a, p) => a + p[1], 0) / part.length, z0 = part.reduce((a, p) => a + p[3], 0) / part.length;
@@ -293,7 +299,7 @@ export class View {
     if (!rate || !this.puffs.time(i, rate * (this.eyes.includes(i) ? 1 : 0.6), dt)) return;
     const m = markAt(t, p.s), at = place(m, p.d), a = m.turn + p.yaw + p.out, side = (Math.random() - 0.5) * 1.6 - r.slide * 1.8;
     const kind = r.off || ground === 'dirt' ? 'soil' : ground === 'snow' ? 'snow' : ground === 'wet' ? 'spray' : 'smoke';
-    this.puffs.puff(kind, at.x - Math.sin(a) * 0.95, at.y - 0.05, at.z - Math.cos(a) * 0.95, Math.sin(a) * r.v * 0.3 + Math.cos(a) * side, 0.7 + Math.random() * 0.9, Math.cos(a) * r.v * 0.3 - Math.sin(a) * side, kind === 'smoke' ? 0.7 + hard * 0.25 : 0.65 + hard * 0.4, kind === 'spray' ? 0.42 : 0.6 + Math.random() * 0.4);
+    this.puffs.puff(kind, at.x - Math.sin(a) * 0.95, at.y - 0.05, at.z - Math.cos(a) * 0.95, Math.sin(a) * r.v * 0.3 + Math.cos(a) * side, 0.7 + Math.random() * 0.9, Math.cos(a) * r.v * 0.3 - Math.sin(a) * side, kind === 'smoke' ? 0.42 + hard * 0.16 : 0.65 + hard * 0.4, kind === 'spray' ? 0.42 : kind === 'smoke' ? 0.45 : 0.6 + Math.random() * 0.4);
   }
   /** A ring of puffs: landing, wall, crash. */
   burst(i: number, n: number, size: number): void {
