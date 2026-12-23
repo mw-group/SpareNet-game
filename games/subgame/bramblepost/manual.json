@@ -1,0 +1,92 @@
+{
+  "en": {
+    "goal": "Ten years ago the post stopped, and brambles grew wherever a letter was not delivered. You are the new courier: carry the late letters to the people who still wait, and open the road to the north.",
+    "steps": [
+      "Walk in any direction. What you can see, you can reach: on foot, climbing, swimming or under the kite.",
+      "Speak with the postmistress first. The star on the strip above then shows where the story goes on; envelopes show who still waits for a letter.",
+      "Walk against a wall or bare rock to climb. The green bar beside you is your breath; it comes back when you stand.",
+      "Brambles warn before every blow, and the ground turns red. Step or dodge away, then strike back. The third blow in a row is the strongest.",
+      "Bark stops the blade: go round behind the stump, strike heavy, or blow the post horn.",
+      "Defeat the guards of a bramble heart, then break it. The brambles draw back for ever.",
+      "A letterbox heals you and keeps your journey. On the map you travel from letterbox to letterbox."
+    ],
+    "controls": [
+      { "input": "W A S D or arrow keys / left stick / ring on the left", "does": "Walk, climb, steer the kite" },
+      { "input": "Mouse / right stick / drag on the right half", "does": "Look around" },
+      { "input": "Space / A / boot", "does": "Jump; once more in the air opens the kite" },
+      { "input": "Left mouse button or J / X / blade", "does": "Strike; in the air: plunge down" },
+      { "input": "Right mouse button or K / Y / great blade", "does": "Heavy blow; hold and let go: a blow all around" },
+      { "input": "Shift / B / wind", "does": "Dodge; keep it held while walking: run" },
+      { "input": "Q or L / RB / horn", "does": "Blow the post horn, once you have it" },
+      { "input": "E or Enter / LB / tap the plate", "does": "Talk, open, rest at a letterbox" },
+      { "input": "M or Tab / RT / map button", "does": "Map" },
+      { "input": "Esc or P / LT / menu button", "does": "Take a rest" }
+    ],
+    "tips": [
+      "Dodge in the very last moment, and everything around you slows down.",
+      "Rings of wind on the ground lift the kite high up.",
+      "Paper birds are stray letters. They fly away twice, then they are tired. Four of them give you one more seal.",
+      "Climb in short pieces and rest on every ledge."
+    ]
+  },
+  "ja": {
+    "goal": "十年前に郵便が止まり、手紙の届かない場所にいばらが生えた。あなたは新しい配達人。まだ待っている人たちに遅れた手紙を届け、北への道を開こう。",
+    "steps": [
+      "どの方向へも歩いて行ける。見える場所には、歩く、登る、泳ぐ、凧で飛ぶ、のどれかでたどり着ける。",
+      "まず郵便局長と話そう。画面上の帯の星が物語の続きを、封筒が手紙を待つ人の方角を示す。",
+      "壁や岩肌へ向かって歩くと登れる。横に出る緑の棒は息の残り。立ち止まると戻る。",
+      "いばらは攻撃の前に合図し、地面が赤くなる。離れるかかわすかして、斬り返そう。続けて三回目がいちばん強い。",
+      "樹皮は刃を弾く。切り株の後ろへ回るか、重い一撃か、郵便ラッパで割ろう。",
+      "いばらの心は、見張りを倒してから断つ。いばらは二度と戻らない。",
+      "ポストは傷を癒やし、旅を記録する。地図からポストとポストの間を移動できる。"
+    ],
+    "controls": [
+      { "input": "WASD・矢印キー／左スティック／左の輪", "does": "歩く、登る、凧をあやつる" },
+      { "input": "マウス／右スティック／右半分をなぞる", "does": "見回す" },
+      { "input": "スペース／A／靴", "does": "跳ぶ。空中でもう一度押すと凧が開く" },
+      { "input": "左クリック・J／X／刃", "does": "斬る。空中では真下へ突く" },
+      { "input": "右クリック・K／Y／大きな刃", "does": "重い一撃。長押しして離すと回転斬り" },
+      { "input": "Shift／B／風", "does": "かわす。歩きながら押し続けると走る" },
+      { "input": "Q・L／RB／ラッパ", "does": "手に入れた郵便ラッパを吹く" },
+      { "input": "E・Enter／LB／表示をタップ", "does": "話す、開ける、ポストで休む" },
+      { "input": "M・Tab／RT／地図ボタン", "does": "地図" },
+      { "input": "Esc・P／LT／メニューボタン", "does": "ひと休み" }
+    ],
+    "tips": [
+      "ぎりぎりでかわすと、まわりの動きがゆっくりになる。",
+      "地面に風の輪が見えたら、凧で高く昇れる。",
+      "紙の鳥ははぐれ手紙。二回逃げると疲れてしまう。四通で封蝋がひとつ増える。",
+      "登るときは少しずつ。平らな場所で必ず息を整えよう。"
+    ]
+  },
+  "zh": {
+    "goal": "十年前邮路断了，信没送到的地方长满了荆棘。你是新来的邮差：把迟到的信送给还在等的人，打通向北的路。",
+    "steps": [
+      "想去哪就去哪。看得见的地方都到得了：走、爬、游，或者乘风筝。",
+      "先和邮局局长说话。之后上方长条里的星星指着故事的方向，信封指着还在等信的人。",
+      "朝墙或岩壁走就能攀爬。身边的绿条是体力，站着就会恢复。",
+      "荆棘怪出手前都有预兆，地面会变红。走开或闪避，再砍回去。连续第三下最重。",
+      "硬皮会弹开刀刃：绕到树桩背后，用重击，或者吹邮号。",
+      "先打倒守卫，再砍碎荆棘之心。荆棘从此不再回来。",
+      "邮筒能疗伤、保存旅程。打开地图，可以从一个邮筒去另一个邮筒。"
+    ],
+    "controls": [
+      { "input": "WASD 或方向键／左摇杆／左边的圆环", "does": "走动、攀爬、操纵风筝" },
+      { "input": "鼠标／右摇杆／在右半边滑动", "does": "环顾" },
+      { "input": "空格键／A／靴子", "does": "跳；在空中再按一次，打开风筝" },
+      { "input": "鼠标左键或 J／X／刀", "does": "挥砍；在空中：向下猛刺" },
+      { "input": "鼠标右键或 K／Y／大刀", "does": "重击；按住再松开：回旋斩" },
+      { "input": "Shift／B／风", "does": "闪避；走动时按住：快跑" },
+      { "input": "Q 或 L／RB／号角", "does": "拿到邮号以后吹响它" },
+      { "input": "E 或回车／LB／点一下提示牌", "does": "说话、打开、在邮筒休息" },
+      { "input": "M 或 Tab／RT／地图按钮", "does": "地图" },
+      { "input": "Esc 或 P／LT／菜单按钮", "does": "歇一会儿" }
+    ],
+    "tips": [
+      "在最后一刻闪开，周围的一切都会慢下来。",
+      "地上有一圈圈风的地方，能把风筝托得很高。",
+      "纸鸟是走失的信。它们飞走两次就累了。每集齐四封，多一枚封蜡。",
+      "攀爬要一段一段来，到平台上就歇口气。"
+    ]
+  }
+}

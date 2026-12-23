@@ -50,7 +50,7 @@ export const PADS: Record<string, Pad> = {
 export const ROADS: Road[] = [
   // From the station to the village, on to the tower, round the mesa up to its top.
   { wide: 1.9, points: [[-120, -118], [-96, -106], [-74, -84], [-56, -66], [-38, -52]] },
-  { wide: 1.9, points: [[-38, -52], [-16, -36], [8, -22], [34, -14, 13], [58, 2, 15], [74, 28, 19], [73, 56, 24], [55, 82, 29], [24, 92, 33.5], [-7, 80, 38], [-20, 54, 42], [-8, 42, 45], [8, 45, 46]] },
+  { wide: 1.9, points: [[-38, -52], [-16, -36], [8, -22], [34, -14, 12], [58, 2, 15], [74, 28, 19], [73, 56, 24], [55, 82, 29], [24, 92, 33.5], [-7, 80, 38], [-20, 54, 42], [-8, 42, 45], [8, 45, 46]] },
   { wide: 1.8, points: [[74, 28, 19], [96, 48], [112, 74], [130, 84]] },
   { wide: 1.7, points: [[55, 82, 29], [68, 112], [58, 142], [62, 172]] },
   { wide: 1.7, points: [[-38, -52], [-62, -28], [-92, -10], [-122, 4], [-142, 16]] },
@@ -65,10 +65,13 @@ function near(px: number, pz: number, road: Road): { d: number; y: number | null
   for (let i = 0; i + 1 < p.length; i++) {
     const [ax, az, ay] = p[i], [bx, bz, by] = p[i + 1], dx = bx - ax, dz = bz - az;
     const t = clamp(((px - ax) * dx + (pz - az) * dz) / (dx * dx + dz * dz), 0, 1), d = Math.hypot(px - ax - dx * t, pz - az - dz * t);
-    if (d < best) { best = d; y = ay !== undefined && by !== undefined ? mix(ay, by, t) : null; }
+    if (d < best) { best = d; y = ay === undefined && by === undefined ? null : mix(ay ?? footing(ax, az), by ?? footing(bx, bz), t); }
   }
   return { d: best, y };
 }
+/** Where a graded piece of road meets one that only follows the land, it begins at the height of the land. */
+const feet = new Map<string, number>();
+function footing(x: number, z: number): number { const k = x + ',' + z; let y = feet.get(k); if (y === undefined) feet.set(k, (y = Math.max(1.1, wildRoad(x, z)))); return y; }
 /** Metres to the middle of the nearest road. */
 export function roadAt(x: number, z: number): number { let d = 1e9; for (const r of ROADS) d = Math.min(d, near(x, z, r).d - r.wide); return d; }
 
@@ -103,13 +106,12 @@ function wild(x: number, z: number): number {
 export function heightAt(x: number, z: number): number {
   let h = wild(x, z);
   for (const p of Object.values(PADS)) { const d = Math.hypot(x - p.x, z - p.z); if (d < p.r + p.soft) h = mix(h, p.y, soft(p.r + p.soft, p.r, d)); }
-  for (const r of ROADS) {
-    const n = near(x, z, r);
-    if (n.d > r.wide + 7) continue;
-    if (n.y !== null) h = mix(h, n.y, soft(r.wide + 3.2, r.wide + 0.9, n.d));
-    // A road without a height of its own only smooths the ground it crosses, and never leads through water.
-    else h = mix(h, Math.max(1.1, wildRoad(x, z)), (h > 1 ? 0.75 : 1) * soft(r.wide + 6, r.wide, n.d));
-  }
+  const by = ROADS.map((r) => ({ r, n: near(x, z, r) })).filter((q) => q.n.d <= q.r.wide + 7);
+  // A road without a height of its own only smooths the ground it crosses, and never leads through water.
+  for (const { r, n } of by) if (n.y === null) h = mix(h, Math.max(1.1, wildRoad(x, z)), (h > 1 ? 0.75 : 1) * soft(r.wide + 6, r.wide, n.d));
+  // Where several graded roads meet, the nearest counts.
+  const graded = by.filter((q) => q.n.y !== null).sort((p, q) => q.n.d - p.n.d);
+  for (const { r, n } of graded) h = mix(h, n.y!, soft(r.wide + 3.2, r.wide + 0.9, n.d));
   return h;
 }
 /** The broad shape of the land under a road. */

@@ -45,7 +45,7 @@ const from = (pad: string, list: [model: string, dx: number, dz: number, ry: num
 
 /** Everything built by people. */
 export const BUILT: Piece[] = [
-  ...from('station', [['station', -3, 6, 150], ['fence', 7, 8, 70], ['fence', 8, 5, 70], ['cart', 5, 1, 30], ['crate', -8, 1, 12], ['crate', -8.3, 2.3, 40], ['hay', 8, -4, 0]]),
+  ...from('station', [['station', -3, 6, 150], ['fence', 7, 8, 70], ['fence', 8, 5, 70], ['cart', 11, 1, 30], ['crate', -8, 1, 12], ['crate', -8.3, 2.3, 40], ['hay', 8, -4, 0]]),
   ...from('village', [['house-a', -15, 12, 125], ['house-b', -2, 19, 180], ['house-c', 14, 14, 215], ['house-a', -19, -5, 80], ['house-b', 17, -11, 290], ['house-c', -6, -19, 8], ['mill', 24, 5, 230], ['well', 1, 1, 0], ['stall', 8, -4, 250], ['stall', -8, 5, 100],
     ['fence', -11, -16, 40], ['fence', -13.4, -14, 40], ['fence', 9, 20, 10], ['fence', 6, 20.5, 10], ['hay', 20, 13, 0], ['hay', 21.8, 12, 0], ['crate', 9.8, -7, 20], ['crate', -21, 1, 5], ['sign', 6, 7, 40]]),
   ...from('top', [['tower', 0, 0, 0], ['wall-low', -11, 8, 60], ['stub', 9, -9, 0], ['stub', -9, -10, 0], ['stub', 10, 9, 0]]),

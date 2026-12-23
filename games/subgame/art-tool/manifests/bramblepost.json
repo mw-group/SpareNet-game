@@ -258,6 +258,16 @@
    ],
    "prompt": "One big glossy mustard yellow star shaped badge seen straight from the front with a thick dark brown outline. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, friendly storybook, clean strong shapes, palette of letterbox red, post blue, mustard yellow, cream paper and moss green. No text, no letters, no numbers, no logo.",
    "plain": true
+  },
+  {
+   "name": "title",
+   "file": "assets/title.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "prompt": "A wide landscape painting that fills the whole picture: in the left third, seen from behind at the edge of a grassy hill in the first morning light, a young courier with a blue cap, a mustard yellow coat, a short letterbox red cape, a leather post bag and a letter opener as long as a sword on the back. Before the courier lies a wide green land: a winding pale road, a small village with orange and teal roofs and a windmill, a tall rocky crag with an old stone tower on top, dark violet brambles creeping over the far hills, a lighthouse by a calm sea at the right. A few letters folded into birds fly up in the wind. The upper right is calm open sky. Style: hand-painted 3D game art, painterly, friendly storybook, clean strong shapes, soft light. No text, no letters, no numbers, no logo."
   }
  ]
 }

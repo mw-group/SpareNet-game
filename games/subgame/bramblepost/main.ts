@@ -5,15 +5,18 @@
 // hero.ts     how the courier moves and strikes; foes.ts how the brambles do
 // world.ts    everything that happens; check-moves.mjs and check-story.mjs play it without a picture
 // scene.ts    what is seen, camera.ts the eye, play.ts hands and events, hud.ts the flat screen while playing
-// kit.ts      letters, buttons, panels; look.ts pictures and styles; words.ts every word; sounds.ts
+// menu.ts     the title and all sheets of paper; kit.ts letters, buttons, panels; look.ts pictures and styles
+// words.ts    every word on the screen; talk.ts what people say; sounds.ts is written by the sound tool
 
 import { defineGame, type Ctx } from "../../../engine/api/core";
-import { IMAGES, MODELS } from "./look";
+import { IMAGES, LATER, MODELS } from "./look";
+import { titleScene } from "./menu";
 import { playScene } from "./play";
+import { MUSIC, SOUNDS } from "./sounds";
 
 export default defineGame({
   screen: { width: 1280, height: 720, orientation: "landscape" },
-  assets: { images: IMAGES, models: MODELS },
+  assets: { images: IMAGES, models: MODELS, sounds: SOUNDS, music: MUSIC, later: LATER, fonts: { sign: "sign.ttf", "sign-zh": "sign-zh.ttf", body: "body.ttf" } },
   // The order gives the buttons of a gamepad: A, X, B, Y, RB, LB, RT, LT.
   actions: {
     move: { kind: "stick", label: "Move", keys: "both" },
@@ -26,7 +29,7 @@ export default defineGame({
     map: { kind: "button", label: "Map", keys: ["KeyM", "Tab"] },
     menu: { kind: "button", label: "Menu", keys: ["Escape", "KeyP"] },
   },
-  start: "play",
-  scenes: { play: { controls: ["move", "jump", "light", "dodge", "heavy", "horn"], ...playScene() } },
+  start: "title",
+  scenes: { title: { controls: "none", ...titleScene() }, play: { controls: ["move", "jump", "light", "dodge", "heavy", "horn"], ...playScene() } },
 });
 export type { Ctx };

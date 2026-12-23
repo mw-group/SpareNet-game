@@ -25,11 +25,16 @@ const SKIES: [at: number, top: Rgb, low: Rgb, tint: Rgb][] = ([
   [0, "#1c2a55", "#3d4f7e", "#7685b8"], [0.19, "#26376a", "#5a628e", "#808cba"], [0.245, "#5f7fc0", "#f3b48c", "#d9b6b4"], [0.31, "#5aa2e0", "#d6e6e0", "#fff6ea"], [0.5, "#4a9be4", "#cfe6ea", "#ffffff"],
   [0.68, "#5b9ed8", "#e6dfc4", "#fff2dc"], [0.76, "#6a74b4", "#f5a672", "#efb79c"], [0.82, "#3a4480", "#8d6f98", "#9a8cba"], [0.88, "#1c2a55", "#3d4f7e", "#7685b8"], [1, "#1c2a55", "#3d4f7e", "#7685b8"],
 ] as [number, string, string, string][]).map(([t, a, b, c]) => [t, rgb(a), rgb(b), rgb(c)]);
-export function light(clock: number): { sky: { top: string; horizon: string; bottom: string }; fog: { color: string; near: number; far: number }; tint: string } {
+export function light(clock: number, wet = 0): { sky: { top: string; horizon: string; bottom: string }; fog: { color: string; near: number; far: number }; tint: string } {
   let i = 0; while (i < SKIES.length - 2 && SKIES[i + 1][0] <= clock) i++;
   const a = SKIES[i], b = SKIES[i + 1], k = (clock - a[0]) / (b[0] - a[0]), mix = (n: 1 | 2 | 3): string => hex(a[n].map((v, q) => v + (b[n][q] - v) * k) as Rgb), low = mix(2);
-  return { sky: { top: mix(1), horizon: low, bottom: low }, fog: { color: low, near: 95, far: 460 }, tint: mix(3) };
+  if (!wet) return { sky: { top: mix(1), horizon: low, bottom: low }, fog: { color: low, near: 95, far: 460 }, tint: mix(3) };
+  // Rain draws a grey veil over sky and land.
+  const veil = (c: string, by: number): string => { const v = rgb(c), g = (v[0] + v[1] + v[2]) / 3; return hex(v.map((q) => q + (g * 0.94 - q) * by * wet) as Rgb); }, l = veil(low, 0.75);
+  return { sky: { top: veil(mix(1), 0.7), horizon: l, bottom: l }, fog: { color: l, near: 95 - 50 * wet, far: 460 - 170 * wet }, tint: veil(mix(3), 0.45) };
 }
+/** Quiet showers come and go; 0 is dry, 1 is rain. */
+export function rain(seconds: number): number { const t = seconds / 210, i = Math.floor(t), v = i > 0 && hash(i, 3, 21) > 0.72 ? 1 : 0; return v * Math.min(1, (t - i) * 9, (1 - t + i) * 9); }
 export const dark = (clock: number): boolean => clock < 0.235 || clock > 0.79;
 
 /** A crescent in x and y with its middle ahead (+y), `half` degrees to each side. */
@@ -39,7 +44,7 @@ function crescent(r: number, wide: number, half: number): [number, number][] {
   return [...out, ...back];
 }
 
-interface Figure { it: Thing; foe: Foe | null; clip: string; shadow: Thing; danger: Thing; bark: boolean }
+interface Figure { it: Thing; squash: number; foe: Foe | null; clip: string; shadow: Thing; danger: Thing; bark: boolean }
 interface Burst { it: Thing; kind: string; t: number; long: number; size: number }
 
 export class Scene {
@@ -53,6 +58,7 @@ export class Scene {
   private bursts: Burst[] = []; private rings: Burst[] = [];
   private spots = new Map<string, { s: Spot; it: Thing | null; extra?: Thing; swing: number; model: string }>();
   private strays: { body: Thing; l: Thing; r: Thing }[] = [];
+  private lit: { it: Thing; x: number; z: number }[] = []; private beam: Thing; private drops: Thing[] = []; wet = 0;
   private sails: Thing; private water: Thing; private winds: Thing[] = []; private moodT = 0;
   private now = 0;
   /** Who is talking right now. */
@@ -78,12 +84,12 @@ export class Scene {
     g.card("shade", { image: "shadow", height: 1, width: 1, origin: "middle", paint: "clear" });
     const flat = (name: string, points: [number, number][], color: string): void => g.model(name, [{ kind: "plate", points, depth: 0.012, color, bright: true }], "clear");
     const pie = (r: number, half: number): [number, number][] => { const q: [number, number][] = half < 180 ? [[0, 0]] : []; for (let i = 0; i <= 20; i++) { const a = ((i / 20) * 2 - 1) * half / DEG; if (half < 180 || i < 20) q.push([Math.sin(a) * r, Math.cos(a) * r]); } return q; };
-    flat("warn-sweep", pie(3.2, 72), "#ff5a7a70"); flat("warn-stomp", pie(3.7, 180), "#ff5a7a70"); flat("warn-leap", [[-0.32, 0.5], [0.32, 0.5], [0.32, 3.4], [0.7, 3.4], [0, 4.6], [-0.7, 3.4], [-0.32, 3.4]], "#ff5a7a70");
+    const RED = "#ff3048"; flat("warn-sweep", pie(3.2, 72), RED + "88"); flat("warn-stomp", pie(3.7, 180), RED + "80"); flat("warn-leap", [[-0.32, 0.5], [0.32, 0.5], [0.32, 3.4], [0.7, 3.4], [0, 4.6], [-0.7, 3.4], [-0.32, 3.4]], RED + "88");
     ["d0", "88", "40"].forEach((a, i) => { flat("slash" + i, crescent(2.35, 0.75, 84), "#fffbe8" + a); flat("great" + i, crescent(2.7, 1.0, 62), "#ffe9a0" + a); flat("round" + i, crescent(3.1, 0.9, 175), "#ffe9a0" + a); });
     this.slash = g.add(null, { visible: false }); this.slashIn = g.add("slash0", { parent: this.slash });
     // Clouds of leaves and sparks: every step of the flight is a model of its own.
     const cloud = (name: string, colors: string[], n: number, r: number, size: number): void => { for (let k = 0; k < 6; k++) { const parts: Part[] = []; for (let i = 0; i < n; i++) { const a = i * 2.4, up = -0.35 + 1.3 * hash(i, 3, 9), t = (k + 1) / 6, out = r * (1 - (1 - t) * (1 - t)) * (0.55 + 0.45 * hash(i, 5, 9)), s = size * (1 - t * 0.72) * (0.7 + 0.6 * hash(i, 8, 9)); parts.push({ kind: "plate", points: [[-s, 0], [0, -s * 0.6], [s, 0], [0, s * 0.6]], depth: 0.02, color: colors[i % colors.length], bright: true, at: [Math.sin(a) * out, up * out - 0.9 * t * t * r, Math.cos(a) * out], turn: [i * 50 + k * 34, i * 80 + k * 20, 0] }); } g.model(name + k, parts); } };
-    cloud("leaves", ["#84496a", "#4b2b40", "#e8508a", "#d78aa8"], 16, 1.5, 0.15); cloud("chips", ["#b98a5a", "#d6ab72", "#6b4a45"], 9, 1.1, 0.13); cloud("spark", ["#fffbe8", "#ffe36a"], 9, 0.95, 0.1); cloud("paper", ["#fff3d6", "#ffffff", "#f2c14a"], 12, 1.2, 0.12); cloud("petal", ["#ffd0e0", "#fff3d6", "#a4cc5c", "#e8508a"], 26, 6, 0.24);
+    cloud("leaves", ["#84496a", "#4b2b40", "#e8508a", "#d78aa8"], 18, 1.7, 0.23); cloud("chips", ["#b98a5a", "#d6ab72", "#6b4a45"], 10, 1.3, 0.2); cloud("spark", ["#fffbe8", "#ffe36a"], 10, 1.15, 0.15); cloud("paper", ["#fff3d6", "#ffffff", "#f2c14a"], 12, 1.4, 0.18); cloud("dust", ["#f3ecd0", "#dfe3b4", "#ffffff"], 8, 0.9, 0.16); cloud("petal", ["#ffd0e0", "#fff3d6", "#a4cc5c", "#e8508a"], 26, 6, 0.24);
     ["c0", "80", "38"].forEach((a, i) => { g.model("gust" + i, [{ kind: "ring", radius: 1, thick: 0.045, sides: 26, turn: [90, 0, 0], color: "#fffbe8" + a, bright: true }], "clear"); g.model("wave" + i, [{ kind: "ring", radius: 1, thick: 0.05, sides: 26, color: "#fffbe8" + a, bright: true }], "clear"); });
     for (let i = 0; i < 10; i++) this.bursts.push({ it: g.add("leaves0", { visible: false }), kind: "", t: 9, long: 1, size: 1 });
     for (let i = 0; i < 8; i++) this.rings.push({ it: g.add("gust0", { visible: false }), kind: "", t: 9, long: 1, size: 1 });
@@ -91,7 +97,7 @@ export class Scene {
     // The courier.
     this.shade = g.add("shade", { rx: 90, scale: 1.25 });
     this.hero = g.add("hero"); this.horn = g.add("horn", { parent: this.hero, x: 0.1, y: 1.22, z: 0.36, visible: false }); this.kite = g.add("kite", { parent: this.hero, y: 2.06, z: 0.22, visible: false });
-    for (const [kind, n] of [["thornling", 6], ["stump", 2]] as const) for (let i = 0; i < n; i++) this.packs[kind].push({ it: g.add(kind, { visible: false }), foe: null, clip: "", shadow: g.add("shade", { rx: 90, visible: false, scale: kind === "stump" ? 2.6 : 1.3 }), danger: g.add("warn-leap", { visible: false }), bark: true });
+    for (const [kind, n] of [["thornling", 6], ["stump", 2]] as const) for (let i = 0; i < n; i++) this.packs[kind].push({ it: g.add(kind, { visible: false }), squash: 0, foe: null, clip: "", shadow: g.add("shade", { rx: 90, visible: false, scale: kind === "stump" ? 2.6 : 1.3 }), danger: g.add("warn-leap", { visible: false }), bark: true });
 
     // Things with a story.
     for (const s of SPOTS) {
@@ -107,6 +113,17 @@ export class Scene {
       this.spots.set(s.id, o);
     }
     for (const s of world.strays) { const body = g.add("bird", { x: s.x, y: s.y, z: s.z, scale: 1.5 }), l = g.add("wing", { parent: body, x: 0.03, y: 0.04 }), r = g.add("wing", { parent: body, x: -0.03, y: 0.04 }); r.ry = 180; this.strays.push({ body, l, r }); }
+    // Lamps behind the windows at night, and the lamp of the lighthouse once it burns again.
+    // The houses stand mirrored as against their files.
+    const pane = (left: number, y: number, z: number, w: number, h: number, to = 0): Part[] => { const x = -left, turn = -to, a = turn / DEG, c = (q: number, up: number, color: string): Part => ({ kind: "plate", points: [[-w * q, -h * q], [w * q, -h * q], [w * q, h * q], [-w * q, h * q]], depth: 0.01, color, bright: true, at: [x + Math.sin(a) * up, y, z + Math.cos(a) * up], turn: [0, turn, 0] }); return [c(0.46, 0.1, "#ffd27ae0"), c(0.62, 0.14, "#ffb24a50"), c(0.95, 0.18, "#ff9a3a22")]; };
+    const house = (a: number, b: number, high: boolean): Part[] => [...pane(a * 0.42, 1.5, b, 0.8, 0.9), ...pane(0, 1.5, -b, 0.8, 0.9, 180), ...pane(a, 1.5, 0, 0.8, 0.9, 90), ...(high ? [...pane(a * 0.42, 3.3, b, 0.7, 0.8), ...pane(-a * 0.42, 3.3, b, 0.7, 0.8)] : [])];
+    const LIT: Record<string, Part[]> = { "house-a": house(3.5, 2.7, false), "house-b": house(2.8, 2.5, true), "house-c": house(4.4, 2.6, false), station: house(4, 2.8, false), mill: [...pane(0, 4.6, 2.62, 0.6, 0.8), ...pane(2.75, 3, 0, 0.6, 0.8, 90)], light: pane(0, 3.6, 2.66, 0.6, 0.7), hut: pane(2.18, 1.1, 0.6, 0.5, 0.5, 75) };
+    for (const p of world.houses) if (LIT[p.model]) { const n = "lit-" + p.model; g.model(n, LIT[p.model], "glow"); const it = g.add(n, { x: p.x, y: p.y, z: p.z, ry: p.ry, visible: false }); it.scale(p.size); this.lit.push({ it, x: p.x, z: p.z }); }
+    const lamp = world.houses.find((p) => p.model === "light")!, beam = (w: number, a: string): Part => ({ kind: "plate", points: [[-0.3, 0], [0.3, 0], [w, 70], [-w, 70]], depth: 0.02, color: "#fff0b8" + a, bright: true, turn: [90, 0, 0] });
+    g.model("beam", [beam(4, "58"), beam(8, "30"), { kind: "sphere", radius: 0.75, color: "#fff3c8e0", bright: true }], "glow"); this.beam = g.add("beam", { x: lamp.x, y: lamp.y + 12 * lamp.size, z: lamp.z, visible: false });
+    // Rain: thin threads in a box round the eye.
+    g.model("rain", Array.from({ length: 90 }, (_, i): Part => ({ kind: "box", size: [0.012, 0.42, 0.012], color: "#dfeaf266", bright: true, at: [(hash(i, 1, 31) - 0.5) * 16, hash(i, 2, 31) * 9, (hash(i, 3, 31) - 0.5) * 16] })), "clear");
+    for (let i = 0; i < 2; i++) this.drops.push(g.add("rain", { visible: false }));
     for (const v of world.place.vents) for (let i = 0; i < 3; i++) this.winds.push(g.add("wave1", { x: v.x, y: v.y, z: v.z }));
   }
   /** Placed files cannot change into one another, built models can. */
@@ -154,7 +171,7 @@ export class Scene {
   private cone = { x: 0, z: 0, yaw: 0, half: 60 };
   see(x: number, z: number, yaw: number, pitch: number, fov: number, aspect: number): void {
     const half = Math.atan(Math.tan(fov / 2 / DEG) * aspect) * DEG;
-    this.cone = { x, z, yaw, half: half + 3 + Math.max(0, Math.abs(pitch) - 22) * 1.6 };
+    this.cone = { x, z, yaw, half: half + 9 + Math.max(0, Math.abs(pitch) - 22) * 1.6 };
   }
   private seen(x: number, z: number, r: number): boolean {
     const c = this.cone, dx = x - c.x, dz = z - c.z, d = Math.hypot(dx, dz);
@@ -162,7 +179,10 @@ export class Scene {
     const a = Math.abs(((((Math.atan2(dx, dz) * DEG - c.yaw) % 360) + 540) % 360) - 180);
     return a < c.half + Math.asin(r / d) * DEG;
   }
+  private turn = 0;
   private streams(): void {
+    // Every third frame is enough: the cone is a little wider than the view.
+    if (this.turn++ % 3) return;
     const h = this.world.hero;
     for (const b of this.ground) { const d = Math.max(Math.abs(b.x - h.x), Math.abs(b.z - h.z)) - 50, near = d < (b.near ? 55 : 46), on = this.seen(b.x, b.z, 74); b.near = near; b.a.visible = near && on; b.b.visible = !near && on; }
     for (const c of this.cells) {
@@ -179,7 +199,7 @@ export class Scene {
     const b = BLOWS[name]; this.slashT = -b.from; this.slashLong = b.to - b.from + 0.1; this.slash.visible = false;
     const kind = name === "whirl" || name === "plunge" ? "round" : b.heavy || name === "cut3" ? "great" : "slash";
     this.slashIn.model(kind + "0"); this.slash.scale(1); (this.slash as Thing & { kind?: string }).kind = kind;
-    const upright = name === "cut3" || name === "cleave";
+    const upright = name === "cut3" || name === "cleave"; (this.slash as Thing & { low?: number }).low = upright ? 0.1 : 0.85;
     this.slashIn.rx = upright ? 0 : 90; this.slashIn.ry = upright ? 90 : 0; this.slashIn.rz = name === "cut1" ? 9 : name === "cut2" ? -9 : 0;
   }
   private lights(dt: number): void {
@@ -187,7 +207,7 @@ export class Scene {
     for (const b of this.rings) { if (b.t >= b.long) { b.it.visible = false; continue; } b.t += dt; if (b.t < 0) continue; const k = b.t / b.long; b.it.visible = true; b.it.model(b.kind + Math.min(2, Math.floor(k * 3))); b.it.scale(b.size * (0.25 + 0.75 * (1 - (1 - k) ** 2))); if (b.kind === "gust") { b.it.x += Math.sin(b.it.ry / DEG) * dt * 15; b.it.z += Math.cos(b.it.ry / DEG) * dt * 15; } }
     if (this.slashT < this.slashLong) {
       const h = this.world.hero; this.slashT += dt; const k = this.slashT / this.slashLong, kind = (this.slash as Thing & { kind?: string }).kind;
-      this.slash.visible = k >= 0 && k < 1; this.slash.x = h.x; this.slash.y = h.y + 0.85; this.slash.z = h.z; this.slash.ry = h.yaw;
+      this.slash.visible = k >= 0 && k < 1; this.slash.x = h.x; this.slash.y = h.y + ((this.slash as Thing & { low?: number }).low ?? 0.85); this.slash.z = h.z; this.slash.ry = h.yaw;
       if (k >= 0) { this.slashIn.model(kind + String(Math.min(2, Math.floor(k * 3)))); this.slash.scale(0.8 + 0.2 * Math.min(1, k * 2)); }
     } else this.slash.visible = false;
   }
@@ -247,6 +267,7 @@ export class Scene {
           default: if (kind === "thornling" && v > 2.4) { clip = "run"; speed = v / 4.1; } else if (v > 0.25) { clip = "walk"; speed = kind === "stump" ? v / 1.6 : v / 1.3; }
         }
         if (clip !== f.clip || (!loop && e.t < 0.02)) { f.it.play(clip, { loop, fade, speed, restart: !loop }); f.clip = clip; }
+        f.squash = soft(f.squash, 0, 13, dt); const q = f.squash; f.it.scale(1 + 0.24 * q, 1 - 0.22 * q, 1 + 0.24 * q);
         f.it.speed = stopped ? 0.05 : speed * (w.slow > 0 ? 0.3 : 1);
         f.it.x = e.x; f.it.y = e.y; f.it.z = e.z; f.it.ry = turnTo(f.it.ry, e.yaw, 700 * dt);
         if (kind === "stump" && f.bark !== e.bark > 0) { f.bark = e.bark > 0; f.it.show("shield", f.bark); }
@@ -277,16 +298,21 @@ export class Scene {
     this.sails.rz = w.did("heart-hill") ? (t * 24) % 360 : 0;
     w.strays.forEach((s, i) => { const o = this.strays[i], d = Math.hypot(s.x - h.x, s.z - h.z); o.body.visible = !s.gone && d < 90 && this.seen(s.x, s.z, 2); if (!o.body.visible) return; const fly = s.t < 1, f = fly ? Math.sin(t * 22) * 48 : 20 + Math.sin(t * 2.4 + i) * 14; o.body.x = s.x; o.body.y = s.y + (fly ? 0 : Math.sin(t * 1.9 + i) * 0.08); o.body.z = s.z; o.body.ry = fly ? Math.atan2(s.tx - s.fx, s.tz - s.fz) * DEG : (t * 12 + i * 40) % 360; o.l.rz = f; o.r.rz = -f; });
     w.place.vents.forEach((v, i) => { const on = Math.hypot(v.x - h.x, v.z - h.z) < 95 && this.seen(v.x, v.z, 4); for (let k = 0; k < 3; k++) { const o = this.winds[i * 3 + k]; o.visible = on; if (!on) continue; const p = (t * 0.22 + k / 3) % 1; o.y = v.y + 0.3 + p * 17; o.scale(1.2 + p * 2.2); } });
+    const night = dark(w.clock); for (const l of this.lit) l.it.visible = night && Math.hypot(l.x - h.x, l.z - h.z) < 150 && this.seen(l.x, l.z, 6);
+    this.beam.visible = night && w.did("heart-shore"); this.beam.ry = (t * 14) % 360;
+    this.wet = rain(w.deeds.time); this.drops.forEach((d, i) => { d.visible = this.wet > 0.15; d.x = h.x; d.z = h.z; d.y = h.y + 5.5 - ((t * 11 + i * 9) % 18); });
     this.water.x = (t * 0.35) % 16; this.water.z = (t * 0.2) % 16;
     this.got = Math.max(0, this.got - dt);
   }
+  /** Struck brambles give way for a moment. */
+  squash(foe: Foe, by: number): void { for (const f of this.packs[foe.kind]) if (f.foe === foe) f.squash = by; }
   /** A bell was struck, a heart was hit. */
   nudge(id: string): void { const o = this.spots.get(id); if (o) o.swing = 1; }
 
   update(dt: number, stopped: boolean): void {
     this.now += dt;
     this.streams(); this.courier(dt, stopped); this.brambles(dt, stopped); this.things(dt); this.lights(dt);
-    if ((this.moodT -= dt) <= 0) { this.moodT = 1; this.stage.mood(light(this.world.clock), 1); }
+    if ((this.moodT -= dt) <= 0) { this.moodT = 1; this.stage.mood(light(this.world.clock, this.wet), 1); }
   }
   tall(f: Foe): number { return SORTS[f.kind].tall; }
 }
