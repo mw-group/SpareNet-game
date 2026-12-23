@@ -49,7 +49,8 @@ export function relay() {
   const snapshot = (room: Room, me: Peer) => ({
     code: room.code, max: room.max, me: me.id, token: me.token, peers: open(room), phase: room.phase,
     round: room.round && { seed: room.round.seed, at: room.round.at, data: room.round.data, players: room.round.players },
-    n: room.n, now: Date.now(),
+    // The number of the last post item taken from this player: a page that was reloaded goes on counting from here.
+    n: room.n, now: Date.now(), taken: me.taken,
   });
   const write = (p: Peer, e: unknown, id?: number) => {
     if (!p.down) return;

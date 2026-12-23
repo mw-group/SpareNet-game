@@ -13,7 +13,7 @@ import { registerModule } from './runtime';
 
 /** What the relay tells: one JSON object per event. Ordered ones carry `n`. */
 type Wire = Record<string, unknown> & { k: string; n?: number };
-type Snapshot = { code: string; max: number; me: string; token: string; peers: WirePeer[]; phase: 'lobby' | 'playing'; round: WireRound | null; n: number; now: number; replay?: Wire[] };
+type Snapshot = { code: string; max: number; me: string; token: string; peers: WirePeer[]; phase: 'lobby' | 'playing'; round: WireRound | null; n: number; now: number; taken?: number; replay?: Wire[] };
 type WirePeer = { id: string; seat: number; name: string; ready: boolean; host: boolean; here: boolean };
 type WireRound = { seed: number; at: number; data: unknown; players: WirePeer[] };
 type Item = Record<string, unknown> & { k: string; c?: number };
@@ -186,6 +186,8 @@ class RoomImpl implements Room {
     this.phase = snap.phase;
     this.offset = snap.now - Date.now();
     this.lastN = snap.n;
+    // After a reload the relay still knows how far this player's items were numbered; starting below that, they would be taken for repeats and dropped.
+    this.count = snap.taken ?? 0;
     this.takePeers(snap.peers, snap.me);
     this.round = snap.round && this.roundOf(snap.round);
     for (const e of snap.replay ?? []) this.inbox.push({ e, due: 0 });
