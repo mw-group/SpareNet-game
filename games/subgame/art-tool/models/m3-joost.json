@@ -1,0 +1,22 @@
+{
+  "game": "bramblepost",
+  "what": "Joost, a ferryman whose ferry the sea has broken, about seventy, big, heavy, slow, with a chest like a barrel; he looks at the water as if it owed him something. A man of few words with a soft heart who has just learnt that somebody had always sat behind him and never dared to speak: weathered rosy tan face, pale blue eyes under white bushy brows raised a little in sadness and hope, a broad red nose, a big white full beard with sculpted waves and a mouth that softly smiles in it. A dark blue flat cap, white hair at the sides, a faded sea blue jacket open over a cream roll-neck jumper with a cable pattern, a coral neckerchief, a wide belt with a brass buckle, dark trousers, tall sea boots turned down. A string with a mesh knot hangs from a button. Beside him stands the last oar, taller than his shoulder, bleached wood with a teal painted blade tip; in the present figure it hangs on the bone 'root' and stands still: keep it there, at the same place.\nThey live in the same world as refs/concept.png and refs/sheet.png (the hero, already finished): the same hand made them. Match that style exactly: sculpted, rounded, hand-painted, large expressive head, hands and shoes a little large, clear warm colours, warm light from above left painted in, fine wear, seams and stitches in the texture. But this is another person: own face, own age, own build, own clothes, own posture. Nobody may mistake the two, not even as a dark outline. Heads fail most often, so look at yours from the front, 45 and 90 degrees at 1.7 metres: both pupils look the same way, round human ears, a natural hairline, and no paint stretched into streaks at temples, cheeks and jaw (paint from the side as well as from the front). The build has to show in profile too. What went wrong with the figures before: a face that looks angry though the person is kind; thick black film star lashes on old people and men; hard straight cuts between brow, temple, ear and hair where two pictures meet; a beard like a slab stuck on; skin too orange; a blurred grey band where two colours meet. Check these six before you finish.",
+  "size": "The player stands 2 metres in front of this person in talks and reads the face for several sentences, and walks up from 20 metres: the outline and the main colours must tell from afar who it is. In the game the texture is made smaller, to 512 x 512: the face and the big marks need clear, broad colours, and the head a generous share of the texture. Texture as JPEG of at most 1024 x 1024 and 260 KB; the whole file under 500 KB.",
+  "thin": "10 mm",
+  "gap": "4 mm",
+  "triangles": 3500,
+  "keep": "- refs/m3-joost.glb holds the present figure with its skeleton (18 bones) and its 3 motions idle, talk, wave (all loops). Import it, KEEP the armature, the names and rest pose of the bones and all motions exactly as they are, remove its old mesh, and bind your new one to that skeleton (at most 4 weights per corner, smooth weights at shoulders, elbows, hips and knees; nothing tears or collapses in any motion). Same total height as the old figure (1.94 m), joints where the bones are. Name the new mesh 'body', one mesh, one material named 'body'. Export all motions as actions, sampled, so that none is lost or changes its length: at the end compare names and lengths with the reference by reading both files.\n- refs/*.py are the scripts with which the hero was made (keeping skeleton and motions, checking, baking, the sheet). Take over what helps; the shapes must be new.",
+  "sheet": ", and below it the face large and five moments of the motions: idle, talk (two moments), wave (two moments)",
+  "refs": [
+    "bramblepost/assets/m3-joost.glb",
+    "art-tool/models/courier/concept.png",
+    "art-tool/build/codex-model/courier/out/sheet.png",
+    "art-tool/models/courier/preserve.py",
+    "art-tool/models/courier/inspectglb.py",
+    "art-tool/models/courier/checks.py",
+    "art-tool/models/courier/bake.py",
+    "art-tool/models/courier/rig.py",
+    "art-tool/models/courier/packing.py",
+    "art-tool/models/courier/sheet.py"
+  ]
+}

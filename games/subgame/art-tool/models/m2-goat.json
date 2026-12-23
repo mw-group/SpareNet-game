@@ -1,0 +1,22 @@
+{
+  "game": "bramblepost",
+  "what": "Pepper, a goat, 1.24 metres high with her horns, black in front and cream white behind, as if two goats had been put together. She belongs to the boy Nils, understands everything, eats letters of the alphabet and finds the way home when nobody else does. One ear is bent (it is what a letter in the story knows her by: 'the goat with the bent ear'), one horn is long, the other short. A narrow clever face with a white blaze and a pink nose, amber eyes with a dark lying pupil and heavy lids, a look as if she knew better, a little beard, thick shaggy wool in big sculpted locks on belly and hips, knobbly knees, neat dark hooves, a short tail that stands up. A red collar with a round bronze bell.\nThey live in the same world as refs/concept.png and refs/sheet.png (the hero, already finished): the same hand made them. Match that style exactly: sculpted, rounded, hand-painted, large expressive head, hands and shoes a little large, clear warm colours, warm light from above left painted in, fine wear, seams and stitches in the texture. This is an animal.",
+  "size": "The player stands 2 metres in front of this animal in talks and reads the face for several sentences, and walks up from 20 metres: the outline and the main colours must tell from afar what it is. In the game the texture is made smaller, to 512 x 512: the face and the big marks need clear, broad colours, and the head a generous share of the texture. Texture as JPEG of at most 1024 x 1024 and 260 KB; the whole file under 500 KB.",
+  "thin": "10 mm",
+  "gap": "4 mm",
+  "triangles": 2200,
+  "keep": "- refs/m2-goat.glb holds the present figure with its skeleton and its motions: idle, graze, walk, run, talk, hop. Import it, KEEP the armature, the names and rest pose of the bones and all motions exactly as they are, remove its old meshes, and bind your new ones to that skeleton (at most 4 weights per corner, smooth weights where limbs bend; nothing tears or collapses in any motion). Same outer size as the old figure within 5 percent, joints where the bones are. One mesh named 'goat', one material 'body'. Export all motions as actions, sampled, so that none is lost or changes its length: at the end compare names and lengths with the reference by reading both files.\n- refs/*.py are the scripts with which the hero was made (keeping skeleton and motions, checking, baking, the sheet). Take over what helps; the shapes must be new.",
+  "sheet": ", and below it the face large and seven moments of the motions: idle, graze, walk, run (two moments), talk, hop",
+  "refs": [
+    "bramblepost/assets/m2-goat.glb",
+    "art-tool/models/courier/concept.png",
+    "art-tool/build/codex-model/courier/out/sheet.png",
+    "art-tool/models/courier/preserve.py",
+    "art-tool/models/courier/inspectglb.py",
+    "art-tool/models/courier/checks.py",
+    "art-tool/models/courier/bake.py",
+    "art-tool/models/courier/rig.py",
+    "art-tool/models/courier/packing.py",
+    "art-tool/models/courier/sheet.py"
+  ]
+}

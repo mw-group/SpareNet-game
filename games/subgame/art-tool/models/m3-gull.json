@@ -1,0 +1,22 @@
+{
+  "game": "bramblepost",
+  "what": "The letter gull: a gull as big as a goat, wings 3.4 m across, a thief with a stolen post satchel. White and blue-grey, plump, with a big orange beak with a hook, black feather tips, orange webbed feet, a crown of thorny vine pressed on its head like a cap and dark brows that make it look greedy and offended; amber eyes. Its long wing feathers are partly torn letters: cream paper with lines of ink and a stamp here and there. The brown leather satchel hangs crosswise at its side, open, letters looking out. A comical, vain bird, not a monster. Wings thick enough to be seen from the edge, painted on both sides.\nIt lives in the same world as refs/concept.png and refs/sheet.png (the hero, already finished): the same hand made it. Match that style exactly: sculpted, rounded, hand-painted, clear colours, warm light from above left painted in. The brambles are the sorrow of letters that were never delivered: thick plum purple and wine red vines, dark at the root, with a few honey yellow thorns and small green leaves, and somewhere a piece of cream letter paper with a red wax seal. They are afraid and stubborn, not evil: no gore, no blood, no teeth, nothing disgusting. Children play this game. When struck they shake and give up; they are never cut open. The design is your own, no known creature of another game.",
+  "size": "Up to six of them move at once, seen from 4 to 12 metres, mostly from the front and from slightly above. The outline has to tell what it is and what it is about to do; the eyes are the brightest thing in it. In the game the texture is made smaller, to 512 x 512: the face and the big marks need clear, broad colours, and the head a generous share of the texture. Texture as JPEG of at most 512 x 512 for a small foe, 1024 x 1024 for a big one, 260 KB; the whole file under 550 KB.",
+  "thin": "14 mm",
+  "gap": "6 mm",
+  "triangles": 2500,
+  "keep": "- refs/m3-gull.glb holds the present figure with its skeleton and its motions: idle, walk, fly, dazed, notice, wind-dive, dive, rest, hit. Import it, KEEP the armature, the names and rest pose of the bones and all motions exactly as they are, remove its old meshes, and bind your new ones to that skeleton (at most 4 weights per corner, smooth weights where limbs bend; nothing tears or collapses in any motion). Same outer size as the old figure within 5 percent, joints where the bones are. One mesh named 'gull' with two materials: 'body' for everything, 'eyes_shine' for the shine of the eyes only. Export all motions as actions, sampled, so that none is lost or changes its length: at the end compare names and lengths with the reference by reading both files.\n- refs/*.py are the scripts with which the hero was made (keeping skeleton and motions, checking, baking, the sheet). Take over what helps; the shapes must be new.",
+  "sheet": ", and below it eight moments of the motions, among them the end of every warning (wind) and the middle of every blow",
+  "refs": [
+    "bramblepost/assets/m3-gull.glb",
+    "art-tool/models/courier/concept.png",
+    "art-tool/build/codex-model/courier/out/sheet.png",
+    "art-tool/models/courier/preserve.py",
+    "art-tool/models/courier/inspectglb.py",
+    "art-tool/models/courier/checks.py",
+    "art-tool/models/courier/bake.py",
+    "art-tool/models/courier/rig.py",
+    "art-tool/models/courier/packing.py",
+    "art-tool/models/courier/sheet.py"
+  ]
+}

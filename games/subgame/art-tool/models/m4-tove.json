@@ -1,0 +1,22 @@
+{
+  "game": "bramblepost",
+  "what": "Tove, a girl of about six, the only child ever born up on the pass, who has built herself a postman of snow because none ever came. Fearless, talks without a break, falls into every snowdrift and laughs: a round warm brown face with very red cold cheeks and nose, big dark brown eyes shining, brows up, a wide happy grin with a missing milk tooth. Dark brown hair in two short tufts beside the ears under an orange knitted cap with a cream fleece edge and a huge bobble. A thick ice blue snow suit coat like a little bell, with cream fleece hem and big buttons, a teal scarf that is much too long, wound twice, one end hanging to the knee, orange mittens hanging on a string and worn, short thick legs in blue trousers, big fur boots with snow on them. On her back a small home made leather post bag with a letter drawn on it in chalk. A child's body: large head, very short legs, as wide as tall in her clothes.\nThey live in the same world as refs/concept.png and refs/sheet.png (the hero, already finished): the same hand made them. Match that style exactly: sculpted, rounded, hand-painted, large expressive head, hands and shoes a little large, clear warm colours, warm light from above left painted in, fine wear, seams and stitches in the texture. But this is another person: own face, own age, own build, own clothes, own posture. Nobody may mistake the two, not even as a dark outline. Heads fail most often, so look at yours from the front, 45 and 90 degrees at 1.7 metres: both pupils look the same way, round human ears, a natural hairline, and no paint stretched into streaks at temples, cheeks and jaw (paint from the side as well as from the front). The build has to show in profile too. What went wrong with the figures before: a face that looks angry though the person is kind; thick black film star lashes on old people and men; hard straight cuts between brow, temple, ear and hair where two pictures meet; a beard like a slab stuck on; skin too orange; a blurred grey band where two colours meet. Check these six before you finish.",
+  "size": "The player stands 2 metres in front of this person in talks and reads the face for several sentences, and walks up from 20 metres: the outline and the main colours must tell from afar who it is. In the game the texture is made smaller, to 512 x 512: the face and the big marks need clear, broad colours, and the head a generous share of the texture. Texture as JPEG of at most 1024 x 1024 and 260 KB; the whole file under 500 KB.",
+  "thin": "10 mm",
+  "gap": "4 mm",
+  "triangles": 3500,
+  "keep": "- refs/m4-tove.glb holds the present figure with its skeleton (18 bones) and its 3 motions idle, talk, wave (all loops). Import it, KEEP the armature, the names and rest pose of the bones and all motions exactly as they are, remove its old mesh, and bind your new one to that skeleton (at most 4 weights per corner, smooth weights at shoulders, elbows, hips and knees; nothing tears or collapses in any motion). Same total height as the old figure (1.34 m), joints where the bones are. Name the new mesh 'body', one mesh, one material named 'body'. Export all motions as actions, sampled, so that none is lost or changes its length: at the end compare names and lengths with the reference by reading both files.\n- refs/*.py are the scripts with which the hero was made (keeping skeleton and motions, checking, baking, the sheet). Take over what helps; the shapes must be new.",
+  "sheet": ", and below it the face large and five moments of the motions: idle, talk (two moments), wave (two moments)",
+  "refs": [
+    "bramblepost/assets/m4-tove.glb",
+    "art-tool/models/courier/concept.png",
+    "art-tool/build/codex-model/courier/out/sheet.png",
+    "art-tool/models/courier/preserve.py",
+    "art-tool/models/courier/inspectglb.py",
+    "art-tool/models/courier/checks.py",
+    "art-tool/models/courier/bake.py",
+    "art-tool/models/courier/rig.py",
+    "art-tool/models/courier/packing.py",
+    "art-tool/models/courier/sheet.py"
+  ]
+}

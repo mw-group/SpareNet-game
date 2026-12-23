@@ -1,0 +1,22 @@
+{
+  "game": "bramblepost",
+  "what": "The paper owl: folded from letters that nobody has read, 1.55 m high, wings 3.2 m across. It steals recipes, throws folded pages like darts and dives like a paper plane. A plump round body of folded cream and pale lilac paper with clear creases, breast feathers made of small envelopes, the middle one still sealed with red wax, wings of envelopes with airmail edges in teal and coral, ears like folded corners. A wide round face, around the amber eyes two big postage stamps with a wavy edge like spectacles, a short folded orange beak, brows of thin vine, a small crown of thorns at the back of the head, feet of twisted bramble. A learned, offended librarian. The paper has thickness at its edges, folds are real edges in the shape, ink lines are painted (no readable words). Wings painted on both sides.\nIt lives in the same world as refs/concept.png and refs/sheet.png (the hero, already finished): the same hand made it. Match that style exactly: sculpted, rounded, hand-painted, clear colours, warm light from above left painted in. The brambles are the sorrow of letters that were never delivered: thick plum purple and wine red vines, dark at the root, with a few honey yellow thorns and small green leaves, and somewhere a piece of cream letter paper with a red wax seal. They are afraid and stubborn, not evil: no gore, no blood, no teeth, nothing disgusting. Children play this game. When struck they shake and give up; they are never cut open. The design is your own, no known creature of another game.",
+  "size": "Up to six of them move at once, seen from 4 to 12 metres, mostly from the front and from slightly above. The outline has to tell what it is and what it is about to do; the eyes are the brightest thing in it. In the game the texture is made smaller, to 512 x 512: the face and the big marks need clear, broad colours, and the head a generous share of the texture. Texture as JPEG of at most 512 x 512 for a small foe, 1024 x 1024 for a big one, 260 KB; the whole file under 550 KB.",
+  "thin": "14 mm",
+  "gap": "6 mm",
+  "triangles": 2700,
+  "keep": "- refs/m4-owl.glb holds the present figure with its skeleton and its motions: idle, walk, fly, dazed, notice, wind-throw, throw, wind-dive, dive, rest, hit. Import it, KEEP the armature, the names and rest pose of the bones and all motions exactly as they are, remove its old meshes, and bind your new ones to that skeleton (at most 4 weights per corner, smooth weights where limbs bend; nothing tears or collapses in any motion). Same outer size as the old figure within 5 percent, joints where the bones are. One mesh named 'owl' with two materials: 'body' for everything, 'eyes_shine' for the shine of the eyes only. The beak stays on the bone 'mouth'. Export all motions as actions, sampled, so that none is lost or changes its length: at the end compare names and lengths with the reference by reading both files.\n- refs/*.py are the scripts with which the hero was made (keeping skeleton and motions, checking, baking, the sheet). Take over what helps; the shapes must be new.",
+  "sheet": ", and below it eight moments of the motions, among them the end of every warning (wind) and the middle of every blow",
+  "refs": [
+    "bramblepost/assets/m4-owl.glb",
+    "art-tool/models/courier/concept.png",
+    "art-tool/build/codex-model/courier/out/sheet.png",
+    "art-tool/models/courier/preserve.py",
+    "art-tool/models/courier/inspectglb.py",
+    "art-tool/models/courier/checks.py",
+    "art-tool/models/courier/bake.py",
+    "art-tool/models/courier/rig.py",
+    "art-tool/models/courier/packing.py",
+    "art-tool/models/courier/sheet.py"
+  ]
+}

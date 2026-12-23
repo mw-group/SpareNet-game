@@ -1,0 +1,22 @@
+{
+  "game": "bramblepost",
+  "what": "Halvar, who has kept a cable railway on a high pass for thirty years strictly by the rules, about sixty, stout, upright like a signal post, in a uniform that has become a little tight. Pompous and touching, he announces delays to a single passenger, and he has a friend on the far side with whom he speaks only by bell: rosy cold cheeks, round nose, grey-brown full beard, well combed, moustache with turned up ends, serious round brown eyes under lifted brows, a mouth that tries hard to stay official and nearly smiles. A leather cap with cream fleece at the front and ear flaps, a small brass badge of a cabin on it. A long navy blue uniform coat with cream fleece at collar, cuffs and hem, brass buttons, a pocket watch on a thick chain, a coil of steel grey cable worn from one shoulder to the hip, a wrench hanging at the belt, thick mittens of leather with fleece, warm boots with fleece.\nThey live in the same world as refs/concept.png and refs/sheet.png (the hero, already finished): the same hand made them. Match that style exactly: sculpted, rounded, hand-painted, large expressive head, hands and shoes a little large, clear warm colours, warm light from above left painted in, fine wear, seams and stitches in the texture. But this is another person: own face, own age, own build, own clothes, own posture. Nobody may mistake the two, not even as a dark outline. Heads fail most often, so look at yours from the front, 45 and 90 degrees at 1.7 metres: both pupils look the same way, round human ears, a natural hairline, and no paint stretched into streaks at temples, cheeks and jaw (paint from the side as well as from the front). The build has to show in profile too. What went wrong with the figures before: a face that looks angry though the person is kind; thick black film star lashes on old people and men; hard straight cuts between brow, temple, ear and hair where two pictures meet; a beard like a slab stuck on; skin too orange; a blurred grey band where two colours meet. Check these six before you finish.",
+  "size": "The player stands 2 metres in front of this person in talks and reads the face for several sentences, and walks up from 20 metres: the outline and the main colours must tell from afar who it is. In the game the texture is made smaller, to 512 x 512: the face and the big marks need clear, broad colours, and the head a generous share of the texture. Texture as JPEG of at most 1024 x 1024 and 260 KB; the whole file under 500 KB.",
+  "thin": "10 mm",
+  "gap": "4 mm",
+  "triangles": 3500,
+  "keep": "- refs/m4-halvar.glb holds the present figure with its skeleton (18 bones) and its 3 motions idle, talk, wave (all loops). Import it, KEEP the armature, the names and rest pose of the bones and all motions exactly as they are, remove its old mesh, and bind your new one to that skeleton (at most 4 weights per corner, smooth weights at shoulders, elbows, hips and knees; nothing tears or collapses in any motion). Same total height as the old figure (1.81 m), joints where the bones are. Name the new mesh 'body', one mesh, one material named 'body'. Export all motions as actions, sampled, so that none is lost or changes its length: at the end compare names and lengths with the reference by reading both files.\n- refs/*.py are the scripts with which the hero was made (keeping skeleton and motions, checking, baking, the sheet). Take over what helps; the shapes must be new.",
+  "sheet": ", and below it the face large and five moments of the motions: idle, talk (two moments), wave (two moments)",
+  "refs": [
+    "bramblepost/assets/m4-halvar.glb",
+    "art-tool/models/courier/concept.png",
+    "art-tool/build/codex-model/courier/out/sheet.png",
+    "art-tool/models/courier/preserve.py",
+    "art-tool/models/courier/inspectglb.py",
+    "art-tool/models/courier/checks.py",
+    "art-tool/models/courier/bake.py",
+    "art-tool/models/courier/rig.py",
+    "art-tool/models/courier/packing.py",
+    "art-tool/models/courier/sheet.py"
+  ]
+}
