@@ -173,15 +173,15 @@ export class Play {
 
   // ───────── Panels ─────────
 
-  private put(m: Panel | BookPanel): void { this.closePicker(); this.menu?.close(); this.menu = m; }
-  private shut = (): void => { hear(this.ctx, 'tap'); this.menu?.close(); this.menu = null; };
+  private put(m: Panel | BookPanel): void { this.closePicker(); this.menu?.close(); this.menu = m; this.ctx.platform.mayLeave(false); }
+  private shut = (): void => { hear(this.ctx, 'tap'); this.menu?.close(); this.menu = null; this.ctx.platform.mayLeave(false); };
   private openBook(): void { hear(this.ctx, 'page'); this.put(new BookPanel(this.ctx, this.lang, this.box.known, this.shut)); }
   private pause(): void {
     const { ctx } = this, m = new Panel(ctx, 80); hear(ctx, 'tap');
     m.shade(); m.board(0, 0, 960, 680); m.title(0, 250, this.tr(UI.pause), 42);
     m.button(-210, 168, 370, 76, 'main', this.shut, this.tr(UI.go), 30); m.button(210, 168, 370, 76, 'side', () => { this.save(); this.leave(); }, this.tr(UI.toShelf), 26);
     [KEYS[ctx.input.device], ...HELP].forEach((l, i) => m.text(-425, 84 - i * 80, this.tr(l), 25, i ? PAL.soft : PAL.ink, 'left', 850));
-    m.back = this.shut; this.put(m);
+    m.back = this.shut; this.put(m); ctx.platform.mayLeave(true);
   }
   /** Only the box, for looking at it and for a picture to keep. */
   private look(on: boolean): void {
