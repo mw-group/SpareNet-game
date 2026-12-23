@@ -422,6 +422,11 @@ const EFFECT = {
     { look: 'soft', count: 1, life: 0.14, size: [44, 16], color: '#ffd08a', alpha: [0.9, 0] },
     { look: 'smoke', count: [2, 3], life: [0.3, 0.6], speed: [20, 70], angle: 90, spread: 160, drag: 2, size: [14, 36], color: '#7b6f6a', alpha: [0.4, 0], spin: [10, 40] },
   ],
+  /** A machine is about to fire: a light that swells where the shot will come from, never a flash. */
+  warn: [
+    { look: 'soft', count: 1, life: 0.6, size: [34, 130], sizeVary: 0, color: '#ff8a3a', alpha: [0.3, 0.75, 0.9, 0] },
+    { look: 'soft', count: 1, life: 0.6, size: [16, 56], sizeVary: 0, color: '#fff3b0', alpha: [0.4, 0.9, 1, 0] },
+  ],
   /** Dust under running boots. */
   tread: { look: 'smoke', count: 1, life: [0.3, 0.5], speed: [15, 45], angle: 90, spread: 80, drag: 2, area: 4, size: [10, 26], color: '#c9b48e', alpha: [0.32, 0.18, 0], spin: [10, 40] },
   splat: { look: 'drop', count: [4, 6], life: [0.2, 0.4], speed: [80, 220], angle: 90, spread: 140, gravity: 700, size: [12, 5], color: '#8ed04e', face: 'flight' },
@@ -1119,6 +1124,10 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     for (const q of s.parts) { q.visible = true; q.angle = kind === 'vine' ? angle : 0; q.x = x; q.y = y; }
     shots.push(s);
   };
+  /** Seconds of warning before anything shoots. */
+  const WARN = 0.6;
+  /** True in the frame in which a countdown passes the moment of its warning. */
+  const passes = (left: number, dt: number): boolean => left <= WARN && left + dt > WARN;
   const enemyFire = (x: number, y: number, angle: number, speed: number): void => { sparks.burst(EFFECT.spit, x, y); fire('enemy', x, y, angle, speed * 0.85, { life: 4.5 }); };
   const angleTo = (x: number, y: number): number => (Math.atan2(body.y - y, body.x - x) * 180) / Math.PI;
 
@@ -1262,7 +1271,8 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     boss.actTime += dt;
     const rest = (s: number): void => { act(''); boss.wait = angry ? s * 0.7 : s; };
     if (boss.act === 'fan') {
-      if (boss.actTime > 0.35 + boss.count * 0.6) {
+      if (boss.count < (angry ? 3 : 2) && passes(0.7 + boss.count * 0.75 - boss.actTime, dt)) sparks.burst(EFFECT.warn, front + boss.dir * 40, boss.y + 118);
+      if (boss.actTime > 0.7 + boss.count * 0.75) {
         boss.count++;
         const a = angleTo(front + boss.dir * 40, boss.y + 118);
         for (let i = -1; i <= 1; i++) enemyFire(front + boss.dir * 40, boss.y + 118, a + i * 17, 215);
@@ -1270,14 +1280,16 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       }
       if (boss.count >= (angry ? 3 : 2)) rest(1.2);
     } else if (boss.act === 'saw') {
-      if (!boss.saw && boss.count === 0) {
+      if (boss.actTime <= dt * 1.5) { sparks.burst(EFFECT.warn, boss.x + boss.dir * 112, boss.y + 34, { scale: 1.3 }); ctx.audio.play('alarm', { volume: 0.35 }); }
+      if (!boss.saw && boss.count === 0 && boss.actTime > 0.75) {
         boss.count = 1;
         boss.saw = { x: boss.x + boss.dir * 120, vx: boss.dir * 350, t: 0, look: new Look(ctx, 'boss1_saw', 5.8, [[0, 0, circle(31, PAL.steelLight)], ...[0, 30, 60].map((a): Piece => [0, 0, rect(54, 54, PAL.steelLight, 2), a]), [0, 0, circle(20, PAL.steel)], [0, 0, circle(8, PAL.lampHot)], [0, 12, rect(5, 14, PAL.steelDark, 2)]], false, ['saw']) };
         ctx.audio.play('saw', { volume: 0.7 });
       }
-      if (!boss.saw) rest(0.9);
+      if (!boss.saw && boss.count) rest(0.9);
     } else if (boss.act === 'rollers') {
-      if (boss.actTime > 0.3 + boss.count * 0.7) {
+      if (boss.count < 2 && passes(0.65 + boss.count * 0.8 - boss.actTime, dt)) sparks.burst(EFFECT.warn, boss.x + boss.dir * 122, boss.y + 24);
+      if (boss.actTime > 0.65 + boss.count * 0.8) {
         boss.count++;
         const f = addFoe('roller', clamp(boss.x + boss.dir * 130, arena + 40, arena + W - 40), boss.y, true);
         f.dir = boss.dir;
@@ -1302,6 +1314,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     boss.pods.forEach((hp, i) => {
       if (hp <= 0 || boss.act === 'beam') return;
       const p = podAt(i), before = boss.t - dt, every = 1.9;
+      if (passes(every - ((boss.t + i * 0.95) % every), dt)) sparks.burst(EFFECT.warn, p.x, p.y - 34, { scale: 0.8 });
       if (Math.floor((boss.t + i * 0.95) / every) !== Math.floor((before + i * 0.95) / every)) { enemyFire(p.x, p.y - 34, angleTo(p.x, p.y - 34), 230); ctx.audio.play('enemyshot', { volume: 0.5 }); }
     });
     if (boss.act === '') {
@@ -1316,6 +1329,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     if (boss.act === 'rain') {
       // Falling drops leave one gap to stand in; the gap moves with every row.
       const row = Math.floor(boss.actTime / 0.75);
+      if (boss.actTime <= dt * 1.5) sparks.burst(EFFECT.warn, boss.x, boss.y - 50, { scale: 1.6, color: '#7cc8f0' });
       if (row > boss.beamX && row <= 4) {
         boss.beamX = row;
         const gap = r.int(1, 7);
@@ -1335,10 +1349,13 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       if (on) { if (Math.abs(body.x - boss.x) < 42) hurt(boss.x); if (r.chance(dt * 40)) sparks.burst(EFFECT.spray, boss.x + r.range(-30, 30), arenaY + 6); }
       if (boss.actTime > 2.2) { for (const a of boss.beam) a.visible = false; rest(1); }
     } else if (boss.act === 'drones') {
+      if (boss.actTime <= dt * 1.5) for (const s of [-1, 1]) sparks.burst(EFFECT.warn, arenaMid() + s * (W / 2 - 24), arenaY + 190, { scale: 1.4 });
+      if (boss.actTime < 0.7) return;
       for (const s of [-1, 1]) { const f = addFoe('drone', arenaMid() + s * (W / 2 + 40), arenaY + 190, true); f.dir = -s; }
       rest(2.6);
     } else if (boss.act === 'ring') {
       const n = Math.floor(boss.actTime / 0.8);
+      if (boss.beamX < 3 && passes((boss.beamX + 1) * 0.8 - boss.actTime, dt)) sparks.burst(EFFECT.warn, boss.x, boss.y - 20, { scale: 1.7 });
       if (n > boss.beamX && n <= 3) {
         boss.beamX = n;
         for (let i = 0; i < 11; i++) enemyFire(boss.x, boss.y - 20, 180 + (i + (n % 2) / 2) * 18, 175);
@@ -1471,6 +1488,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
         if (f.kind === 'walker') {
           if (f.t % 0.6 < dt) f.dir = dist > 0 ? 1 : -1;
           vx = Math.abs(dist) < 190 || f.cool < 0.45 ? 0 : f.dir * (f.wave ? 85 : 55);
+          if (near && playing && passes(f.cool, dt)) sparks.burst(EFFECT.warn, f.x + f.dir * 34, f.y + 42, { scale: 0.6 });
           if (f.cool <= 0 && near && playing) { f.cool = r.range(2.3, 3.2); f.kick = 1; enemyFire(f.x + f.dir * 38, f.y + 42, f.dir > 0 ? 0 : 180, 235); ctx.audio.play('enemyshot', { volume: 0.4 }); }
         }
         const floor = floorAt(f.x, f.y + 4), ahead = f.x + f.dir * 30, step = groundAt(ahead), landed = f.y <= floor + 0.5 && f.vy <= 0;
@@ -1488,6 +1506,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       if (f.kind === 'turret') {
         const want = angleTo(f.x, f.y + 32);
         f.aim += (((want - f.aim + 540) % 360) - 180) * ease(5, dt);
+        if (near && playing && passes(f.cool, dt)) sparks.burst(EFFECT.warn, f.x + Math.cos((f.aim * Math.PI) / 180) * 32, f.y + 32 + Math.sin((f.aim * Math.PI) / 180) * 32, { scale: 0.6 });
         if (f.cool <= 0 && near && playing) {
           f.cool = r.range(1.7, 2.3);
           f.kick = 1;
@@ -1500,6 +1519,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
         if (!f.wave) f.dir = dist > 20 ? 1 : dist < -20 ? -1 : f.dir;
         f.x += f.dir * (f.wave ? 125 : 60) * dt;
         f.y = f.home + Math.sin(f.t * 2.4) * 24;
+        if (Math.abs(dist) < 200 && playing && passes(f.cool, dt)) sparks.burst(EFFECT.warn, f.x, f.y - 24, { scale: 0.5, color: '#7cc8f0' });
         if (f.cool <= 0 && Math.abs(dist) < 200 && playing) { f.cool = r.range(1.6, 2.3); f.kick = 1; sparks.burst(EFFECT.spray, f.x, f.y - 26); fire('drop', f.x, f.y - 26, -90, 60, { g: 480, life: 3 }); }
       }
       if (f.kind === 'pod') { f.x += Math.sin(f.t * 1.1) * 40 * dt; f.y = f.home + Math.sin(f.t * 2) * 16; }
