@@ -35,7 +35,7 @@ The engine alone takes about 6 ms of the script at this speed. Draws and triangl
 
 ## Numbers
 
-Measured 12-23 22:40 in Chrome without a graphics card, 844x390, processor slowed four times. Draws and triangles are exact; the milliseconds include that slow drawing and are only good for comparing one place with another.
+Measured 12-23 about 22:32 in Chrome without a graphics card, 844x390, processor slowed four times. Draws and triangles are exact; the milliseconds include that slow drawing and are only good for comparing one place with another.
 
 | Land 4 | draws | triangles | script, middle |
 |---|---|---|---|
