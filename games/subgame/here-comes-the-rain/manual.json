@@ -4,6 +4,7 @@
     "steps": [
       "Put tools next to the gutters. Each costs coins; water that you dry up pays coins.",
       "Tap a tool on the roof to upgrade it or to sell it.",
+      "What already stands on the roof helps too. Tap it; afterwards it rests for a while. The cat bats the first drop back, the chimney dries the water nearby with hot smoke, the flower pot drinks with its vine, and in the light of an open roof window the tools around work twice as fast for 7 seconds.",
       "From the third roof on there are gates that send the water another way. Water that runs over a wheel pays extra coins, but comes out faster.",
       "Water that reaches the house makes the town wetter. When it is soaked you have lost; when the last shower is over you have won. The drier the town, the more stars."
     ],
@@ -15,6 +16,10 @@
       {
         "input": "Tap a tool or a gate on the roof",
         "does": "Upgrade or sell; turn the gate"
+      },
+      {
+        "input": "Tap the cat, a chimney, a flower pot or a roof window",
+        "does": "It lends a hand once"
       },
       {
         "input": "1 2 3 4",
@@ -29,6 +34,10 @@
         "does": "Turn all gates; turn the second gate"
       },
       {
+        "input": "R",
+        "does": "Ask every helper that is ready"
+      },
+      {
         "input": "F, or the ×1 button",
         "does": "Change the speed"
       },
@@ -39,7 +48,8 @@
     ],
     "tips": [
       "Umbrella: quick, but weak against ice and mud. Sponge: slows water and soaks up mud. Stove: dries everything near it and melts ice. Fan: blows the first drops back.",
-      "Bringing a shower early pays a few coins for the seconds you give up."
+      "Bringing a shower early pays a few coins for the seconds you give up.",
+      "You can see who is ready: the cat is awake, the chimney smokes, the window shines, the plant has grown back."
     ]
   },
   "ja": {
@@ -47,6 +57,7 @@
     "steps": [
       "といのそばに道具を置きます。道具にはコインがかかり、水をかわかすとコインがもらえます。",
       "屋根の道具をタップすると、強化したり売ったりできます。",
+      "屋根にあるものもタップすると助けてくれます。使ったあとは少し休みます。猫は先頭の水をはじき返し、えんとつは熱いけむりで近くの水をかわかし、植木ばちはつるで水を飲み、天窓が開くとまわりの道具が7秒のあいだ2倍速く働きます。",
       "3つ目の屋根からは、水の道を変える門があります。水車を通った水はコインを多くくれますが、流れが速くなります。",
       "水が家に着くと町がぬれます。びしょぬれになると負け、最後の雨を乗りきると勝ちです。町がかわいているほど星がふえます。"
     ],
@@ -58,6 +69,10 @@
       {
         "input": "屋根の道具や門をタップ",
         "does": "強化・売却、門の切りかえ"
+      },
+      {
+        "input": "猫、えんとつ、植木ばち、天窓をタップ",
+        "does": "一度助けてもらう"
       },
       {
         "input": "1 2 3 4",
@@ -72,6 +87,10 @@
         "does": "G で全部の門、H で2つ目の門を切りかえる"
       },
       {
+        "input": "R",
+        "does": "用意のできたものみんなに助けてもらう"
+      },
+      {
         "input": "F、または ×1 ボタン",
         "does": "速さを変える"
       },
@@ -82,7 +101,8 @@
     ],
     "tips": [
       "かさは速いけれど氷と泥が苦手。スポンジは水をおそくして泥を吸う。ストーブはまわりをまとめてかわかし、氷に強い。せんぷうきは先頭の水を吹きもどします。",
-      "雨を早くよぶと、ちぢめた秒数だけコインが少しもらえます。"
+      "雨を早くよぶと、ちぢめた秒数だけコインが少しもらえます。",
+      "猫が起きている、えんとつからけむりが出ている、天窓が明るい、植木ばちが茂っている。それが、たのめる合図です。"
     ]
   },
   "zh": {
@@ -90,6 +110,7 @@
     "steps": [
       "把工具放在水槽旁边。放工具要花金币，弄干水会得到金币。",
       "点一下屋顶上的工具，可以升级或卖掉。",
+      "屋顶上原来的东西也能帮忙，点一下就行，用过要歇一会儿：猫把最前面的水拍回去；烟囱喷热烟，烤干附近的水；花盆伸出藤蔓喝水；天窗打开后，周围的工具在7秒内快一倍。",
       "从第三个屋顶起有闸门，可以让水换一条路。水冲过水车会多给金币，但是水会流得更快。",
       "水流到房子，小镇就会变湿。湿透了就输，撑过最后一场雨就赢。小镇越干，星星越多。"
     ],
@@ -101,6 +122,10 @@
       {
         "input": "点屋顶上的工具或闸门",
         "does": "升级、卖掉；切换闸门"
+      },
+      {
+        "input": "点猫、烟囱、花盆或天窗",
+        "does": "让它帮一次忙"
       },
       {
         "input": "1 2 3 4",
@@ -115,6 +140,10 @@
         "does": "G 切换全部闸门，H 切换第二个闸门"
       },
       {
+        "input": "R",
+        "does": "让所有准备好的帮手一起帮忙"
+      },
+      {
         "input": "F，或 ×1 按钮",
         "does": "改变速度"
       },
@@ -125,7 +154,8 @@
     ],
     "tips": [
       "雨伞快，但怕冰和泥；海绵让水变慢，会吸泥水；暖炉把周围一起烤干，专治冰雹；风扇把最前面的水吹回去。",
-      "提前叫雨，会按省下的秒数给一点金币。"
+      "提前叫雨，会按省下的秒数给一点金币。",
+      "看样子就知道能不能帮忙：猫醒着、烟囱冒烟、天窗亮着、花盆长满，就可以点。"
     ]
   }
 }

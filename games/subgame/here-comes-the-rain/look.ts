@@ -14,7 +14,7 @@ export const PAL = {
 };
 export const LAYER = { roof: -20, pipe: -10, floor: 0, water: 4, tool: 8, over: 14, fx: 16, rain: 18, hud: 30, menu: 50 };
 
-export const SIZES: Record<string, [number, number]> = { umbrella: [58, 58], sponge: [54, 54], stove: [54, 54], fan: [58, 58], mist: [26, 26], drop: [32, 36], big: [46, 50], hail: [34, 34], mud: [40, 36], storm: [70, 72], wheel: [64, 64], house: [76, 84], cloud: [92, 66], cat: [50, 50], chimney: [50, 50], skylight: [50, 50], plant: [50, 50] };
+export const SIZES: Record<string, [number, number]> = { umbrella: [58, 58], sponge: [54, 54], stove: [54, 54], fan: [58, 58], mist: [26, 26], drop: [32, 36], big: [46, 50], hail: [34, 34], mud: [40, 36], storm: [70, 72], wheel: [64, 64], house: [76, 84], cloud: [92, 66], cat: [50, 50], chimney: [50, 50], skylight: [50, 50], plant: [50, 50], 'cat-sit': [54, 54], 'cat-tail': [13, 37], 'cat-jump': [78, 50], 'skylight-open': [74, 54], vine: [60, 16], 'umbrella-shut': [26, 60], foot: [16, 12], sun: [96, 96] };
 export const READY: string[] = Object.keys(SIZES);
 /** Four roofs: red tiles, slate, moss, late evening. */
 export const ROOF_PICTURES = ['roof-red', 'roof-slate', 'roof-moss', 'roof-night'];
@@ -111,19 +111,6 @@ export function roof(ctx: Ctx, theme: number): void {
   for (let c = 1; c < COLS; c++) fine(cellX(c) - CELL / 2, UP, 2, ROWS * CELL);
 }
 
-/** Things that stand on the roof and take up a cell. */
-export function obstacle(ctx: Ctx, c: number, r: number, wish?: string): void {
-  const x = cellX(c), y = cellY(r) + UP, kind = wish ?? ['chimney', 'skylight', 'plant'][(c * 7 + r * 5) % 3];
-  const parts: Part[] = kind === 'chimney'
-    ? [rect(46, 46, '#6b3b33', 0, -2, 0, 6), rect(46, 42, '#a35a49', 0, 2, 0, 6), rect(28, 26, '#2a1f24', 0, 2, 0, 5), rect(46, 3, '#874639', 0, 18), rect(46, 3, '#874639', 0, -14)]
-    : kind === 'skylight'
-      ? [rect(48, 48, '#4a4238', 0, 0, 0, 5), rect(40, 40, '#ffdf8a', 0, 0, 0, 3), rect(40, 4, '#4a4238'), rect(4, 40, '#4a4238'), rect(12, 12, '#fff3cc', -11, 11, 0, 2)]
-      : kind === 'cat'
-        ? [disc(21, '#3a3a48'), rect(8, 30, '#3a3a48', 19, -6, 35, 4), disc(13, '#4a4a5c', -8, 7), rect(9, 9, '#4a4a5c', -17, 17, 20, 1), rect(9, 9, '#4a4a5c', -1, 19, 60, 1), rect(6, 2, '#ffe07a', -13, 7, 10, 1), rect(6, 2, '#ffe07a', -3, 8, -10, 1), disc(1.6, '#ff9eb0', -8, 3), disc(5, '#f4efe6', 9, -13)]
-        : [rect(36, 36, '#8c4f33', 0, -2, 0, 8), rect(28, 28, '#4a2f22', 0, 0, 0, 7), disc(11, '#4f9a55', -8, 6), disc(11, '#5fae62', 8, 7), disc(10, '#478c4d', 1, -7), disc(4, '#ff9eb0', -4, 4), disc(4, '#ffe07a', 9, 3)];
-  new Figure(ctx, kind, parts, LAYER.floor, x, y);
-}
-
 /** Gutters, clouds, wheels and the house. Returns what moves. */
 export function plumbing(ctx: Ctx, g: Game): { wheels: Map<string, Figure>; clouds: Figure[]; house: Figure } {
   const put = (x: number, y: number, width: number, height: number, color: Color, layer: number, radius = 0): void => { ctx.world.spawn({ x, y: y + UP, shape: { kind: 'rect', width, height, color, radius }, layer }); };
@@ -182,6 +169,59 @@ export class GateView {
     this.arrow.set(this.gate.x, this.gate.y + UP, 1, this.angle);
     this.board.x = this.gate.x + Math.cos(shut) * 38; this.board.y = this.gate.y + UP + Math.sin(shut) * 38; this.board.angle = (shut * 180) / Math.PI;
   }
+}
+
+/** How each kind of water gets along: on feet, floating, hopping or creeping. */
+const GAIT: Record<WaterKind, 'feet' | 'float' | 'hop' | 'creep'> = { mist: 'float', drop: 'feet', big: 'feet', hail: 'hop', mud: 'creep', storm: 'feet' };
+const GLIDE = 0.4; // seconds it takes to roll back when it is blown or knocked back
+
+/** One water on its way. It walks as far as it really gets, so a sponge makes it take slow steps. */
+export class Walker {
+  private body: Figure;
+  private feet: Actor[] = [];
+  private stride: number;
+  private born = 0;
+  private hurt = 0;
+  private roll = 0;
+  private from = { x: 0, y: 0 };
+  private push = { x: 0, y: 0 };
+  private was: { x: number; y: number };
+  private lean = 0;
+  constructor(ctx: Ctx, private kind: WaterKind, x: number, y: number, layer = LAYER.water) {
+    if (GAIT[kind] === 'feet') this.feet = [0, 1].map(() => ctx.world.spawn({ x, y, image: 'foot', size: { width: SIZES.foot[0], height: SIZES.foot[1] }, layer }));
+    this.body = waterFigure(ctx, kind, x, y, layer);
+    this.stride = ctx.random.next() * 6;
+    this.was = { x, y };
+  }
+  /** Something struck it, from this side. */
+  hit(fromX: number, fromY: number): void { const dx = this.was.x - fromX, dy = this.was.y - fromY, d = Math.hypot(dx, dy) || 1; this.hurt = 0.2; this.push = { x: dx / d, y: dy / d }; }
+  update(dt: number, x: number, y: number, small: number): void {
+    const [w, h] = SIZES[this.kind], gait = GAIT[this.kind], dx = x - this.was.x, dy = y - this.was.y, far = Math.hypot(dx, dy), size = w / SIZES.drop[0];
+    if (far > 400) this.body.set(x, y); // begins again at the other side
+    else if (far > 32) { this.roll = GLIDE; this.from = { x: this.body.x, y: this.body.y }; } // blown back: it rolls there
+    else { this.stride += (far / (15 * Math.sqrt(size))) * Math.PI; this.lean += ((far > 0.01 ? dx / far : 0) - this.lean) * Math.min(1, dt * 6); }
+    this.was = { x, y };
+    this.born = Math.min(1, this.born + dt / 0.35); this.hurt = Math.max(0, this.hurt - dt); this.roll = Math.max(0, this.roll - dt);
+    const step = Math.sin(this.stride), up = step * step, knock = Math.sin((this.hurt / 0.2) * Math.PI), k = 1 - this.roll / GLIDE, back = k * k * (3 - 2 * k);
+    let px = x, py = y, turn = 0, wide = 1 + knock * 0.12, tall = 1 - knock * 0.12;
+    if (gait === 'feet') { py += 2.6 * size * up; turn = -5 * this.lean + 4 * Math.sin(this.stride); }
+    else if (gait === 'float') { py += 3 * Math.sin(this.stride * 0.6); wide += 0.08 * Math.sin(this.stride * 0.9); tall -= 0.08 * Math.sin(this.stride * 0.9); }
+    else if (gait === 'hop') { py += 7 * up; turn = 14 * Math.sin(this.stride); const land = (1 - up) ** 4; wide += 0.1 * land; tall -= 0.12 * land; }
+    else { const s = Math.sin(this.stride * 1.1); wide += 0.17 * s; tall -= 0.15 * s; py -= h * 0.06 * s; }
+    if (this.roll > 0) { px = this.from.x + (x - this.from.x) * back; py = this.from.y + (y - this.from.y) * back + 10 * Math.sin(back * Math.PI); turn = 360 * back * (this.from.x > x ? 1 : -1); }
+    px += this.push.x * knock * 4; py += this.push.y * knock * 4;
+    const scale = small * (0.25 + 0.75 * this.born);
+    this.body.set(px, py, scale * tall, turn, wide / tall);
+    this.feet.forEach((f, i) => {
+      const s = Math.sin(this.stride + i * Math.PI), lift = Math.max(0, Math.cos(this.stride + i * Math.PI)), side = i ? 1 : -1, along = Math.abs(this.lean);
+      f.visible = this.roll === 0;
+      f.x = px + (side * w * 0.2 * (1 - 0.5 * along) + s * w * 0.2 * this.lean) * scale;
+      f.y = y - h * 0.46 * scale + (lift * 5 * size * 0.8 + (1 - along) * s * 2) * scale;
+      f.scaleX = (this.lean < -0.2 || (along <= 0.2 && i === 0) ? -1 : 1) * scale * Math.min(1.8, size); f.scaleY = scale * Math.min(1.8, size);
+      f.angle = lift * 14 * (this.lean < 0 ? -1 : 1);
+    });
+  }
+  kill(): void { this.body.kill(); for (const f of this.feet) f.kill(); }
 }
 
 /** Thin rain in front of everything on the roof. It gets heavier while a shower comes down. */

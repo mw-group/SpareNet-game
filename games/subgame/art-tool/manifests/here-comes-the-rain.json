@@ -382,6 +382,90 @@
       "plain": true,
       "density": 2,
       "prompt": "A roof of muted violet tiles (#5c568c) in late evening light. All in straight, even rows parallel to the picture edges, seen exactly from above, filling the whole picture. Hand-painted storybook game background, wet from the rain with soft shine, calm and low in contrast so that small figures on top stand out. Original design. No text, no letters, no people, no animals, no windows, no chimneys, no gutters, no border."
+    },
+    {
+      "name": "cat-sit",
+      "file": "assets/img/cat-sit.png",
+      "size": [
+        58,
+        58
+      ],
+      "prompt": "The same dark grey cat as in the reference picture, awake now: it crouches and looks up attentively with round amber eyes, front paws side by side, seen from the front and a little from above. The whole cat, but without its tail. It will be one part of a jointed paper puppet: only the cat without the tail, nothing else.",
+      "ref": "cat",
+      "refUse": "part"
+    },
+    {
+      "name": "cat-tail",
+      "file": "assets/img/cat-tail.png",
+      "size": [
+        14,
+        40
+      ],
+      "prompt": "The tail of the dark grey cat in the reference picture, alone: one furry tail standing upright, softly curved at the tip, thick end at the bottom. It will be one part of a jointed paper puppet: only this part, nothing else.",
+      "ref": "cat",
+      "refUse": "part"
+    },
+    {
+      "name": "cat-jump",
+      "file": "assets/img/cat-jump.png",
+      "size": [
+        78,
+        50
+      ],
+      "prompt": "The same dark grey cat as in the reference picture, awake and in the middle of a long leap to the right, seen exactly from the side: body stretched out, both front paws reaching forward to the right, hind legs stretched back to the left, tail streaming behind, amber eyes, playful. Only this one cat.",
+      "ref": "cat",
+      "refUse": "part"
+    },
+    {
+      "name": "skylight-open",
+      "file": "assets/img/skylight-open.png",
+      "size": [
+        74,
+        54
+      ],
+      "prompt": "The same wooden roof window as in the reference picture, seen from straight above, now standing open: its two glazed wings are folded out flat to the left and to the right, and in the middle the open square glows with warm golden light from the room below.",
+      "ref": "skylight",
+      "refUse": "part"
+    },
+    {
+      "name": "vine",
+      "file": "assets/img/vine.png",
+      "size": [
+        60,
+        16
+      ],
+      "prompt": "One fresh green vine tendril lying exactly horizontally, a slightly wavy stem with small pairs of leaves along it and one small pink flower bud at its right end. Only this one tendril.",
+      "ref": "plant",
+      "refUse": "part"
+    },
+    {
+      "name": "umbrella-shut",
+      "file": "assets/img/umbrella-shut.png",
+      "size": [
+        26,
+        60
+      ],
+      "prompt": "The same red and cream umbrella as in the reference picture, now folded shut, seen from the side, standing exactly upright with the tip at the top and a curved wooden handle at the bottom, cloth neatly wrapped.",
+      "ref": "umbrella",
+      "refUse": "part"
+    },
+    {
+      "name": "foot",
+      "file": "assets/img/foot.png",
+      "size": [
+        16,
+        12
+      ],
+      "prompt": "One small rounded cartoon shoe, plain white with a very soft light grey shading, seen from the side, toe pointing right. Only one shoe, smooth, no laces, no sole pattern, no leg."
+    },
+    {
+      "name": "sun",
+      "file": "assets/img/sun.png",
+      "size": [
+        96,
+        96
+      ],
+      "prompt": "A friendly round golden sun with short soft rounded rays all around, two small dark dot eyes and a gentle smile, glowing warmly."
     }
   ]
 }

@@ -2,11 +2,12 @@
 import type { Actor, Ctx } from '../../../engine/api/core';
 import type { Fx } from '../../../engine/api/fx';
 import type { Bar } from '../../../engine/api/skin';
-import { COIN, FLOOD, GAIN, PLACE, STAR, STEAM, TOUCH, WIN, burst, gust, heat, strike } from './effects';
+import { CANNOT, COIN, FLOOD, GAIN, PAID, PLACE, POUR, SOLD, STAR, STEAM, SUNNY, TOUCH, WIN, burst, gust, heat, strike, suck } from './effects';
+import { HelperView } from './helpers';
 import { LEVELS } from './levels';
-import { Figure, GateView, H, LAYER, PAL, Rain, UP, W, obstacle, plumbing, roof, themeOf, toolFigure, waterColor, waterFigure } from './look';
+import { Figure, GateView, H, LAYER, PAL, Rain, SIZES, UP, W, Walker, plumbing, roof, themeOf, toolFigure, waterColor, waterFigure } from './look';
 import { Panel, dress, type Button } from './panel';
-import { CELL, COLS, DRY, Game, ROWS, TOOLS, cellOf, cellX, cellY, starsFor, type Tool, type ToolKind, type Water } from './rules';
+import { CELL, COLS, DRY, Game, HELP, ROWS, TOOLS, cellX, cellY, starsFor, type Tool, type ToolKind, type Water } from './rules';
 import { TEXT, langOf, type Words } from './text';
 
 const BAR = -H / 2 + 38;
@@ -15,8 +16,15 @@ const STEP = 1 / 60; // longest step of the rules, seconds
 export interface Stars { stars: number[]; dry: number[] }
 export const loadStars = (ctx: Ctx): Stars => ctx.save.get<Stars>('roofs', { stars: [], dry: [] });
 
-interface ToolView { fig: Figure; pips: Actor[]; bump: number; spin: number; turn: number }
-interface WaterView { fig: Figure; wobble: number }
+interface ToolView {
+  fig: Figure; pips: Actor[]; bump: number; spin: number; turn: number;
+  /** Seconds since it was set down: it comes down from a little above. */
+  age: number;
+  /** An umbrella folds up when no water is near; 1 is open. */
+  shut: Actor | null; open: number; near: boolean; look: number;
+  /** Stove: how much its embers glow. */
+  ember: Actor | null;
+}
 interface Card { kind: ToolKind; button: Button; price: Actor; rich: boolean | null; lit: boolean; fig: Figure }
 
 export class Play {
@@ -30,11 +38,14 @@ export class Play {
   private picked: ToolKind | null = null;
   private chosen: Tool | null = null;
   private tools = new Map<Tool, ToolView>();
-  private water = new Map<Water, WaterView>();
+  private water = new Map<Water, Walker>();
+  private helpers: HelperView[];
   private gates: GateView[];
   private wheels: Map<string, Figure>;
   private wheelTurn = new Map<string, { angle: number; speed: number }>();
   private clouds: Figure[];
+  private pouring: number[];
+  private sun: Actor | null = null;
   private house: Figure;
   private rain: Rain;
   private fire: Fx;
@@ -48,7 +59,7 @@ export class Play {
   private speed = 1;
   private shake = 0;
   private quiet: Record<string, number> = {};
-  private told = new Set<ToolKind>();
+  private told = new Set<string>();
   private revived = false;
   private ending = 0;
   private coin!: Actor; private dryText!: Actor; private dryBar!: Bar; private dryColor = ''; private showerText!: Actor; private callText!: Actor; private call!: Button; private callParts: (Actor | Figure)[] = []; private speedText!: Actor;
@@ -59,9 +70,10 @@ export class Play {
     const g = (this.game = new Game(LEVELS[n]));
     this.fire = dress(ctx);
     roof(ctx, themeOf(n));
-    (LEVELS[n].blocked ?? []).forEach((b, i) => obstacle(ctx, ...cellOf(b), n === 1 && i === 0 ? 'cat' : n === 3 ? 'chimney' : undefined));
+    this.helpers = g.helpers.map((h) => new HelperView(ctx, this.fire, h));
     const p = plumbing(ctx, g);
     this.wheels = p.wheels; this.clouds = p.clouds; this.house = p.house;
+    this.pouring = p.clouds.map(() => 0);
     for (const k of p.wheels.keys()) this.wheelTurn.set(k, { angle: 0, speed: 0 });
     this.gates = g.gates.map((q) => new GateView(ctx, g, q));
     this.rain = new Rain(ctx);
@@ -203,12 +215,20 @@ export class Play {
     const cell = this.cellAt(x, y), kind = this.picked;
     if (!cell || !kind) return;
     const t = this.game.build(kind, ...cell);
-    if (!t) { this.sound('no', 0.6, 0.2); return; }
-    this.tools.set(t, { fig: toolFigure(this.ctx, kind, t.x, t.y + UP), pips: [], bump: 0.3, spin: 0, turn: 0 });
+    if (!t) { this.cannot(cellX(cell[0]), cellY(cell[1]) + UP, this.game.free(...cell)); return; }
+    this.tools.set(t, { fig: toolFigure(this.ctx, kind, t.x, t.y + UP), pips: [], bump: 0, spin: 0, turn: 0, age: 0, open: 1, near: true, look: 1.5,
+      shut: kind === 'umbrella' ? this.ctx.world.spawn({ x: t.x, y: t.y + UP, image: 'umbrella-shut', size: { width: SIZES['umbrella-shut'][0], height: SIZES['umbrella-shut'][1] }, layer: LAYER.tool }) : null,
+      ember: kind === 'stove' ? this.ctx.world.spawn({ x: t.x, y: t.y + UP, shape: { kind: 'circle', radius: 13, color: '#ffb04a' }, layer: LAYER.tool + 1 }) : null });
     this.sound('build');
-    this.fire.burst(PLACE, t.x, t.y + UP);
     // Stay with the same tool only while there is money for another one.
     this.pick(this.game.money >= TOOLS[kind][0].cost ? null : kind);
+  }
+
+  /** Says without words why nothing was set down: the place is taken, or the coins are not enough. */
+  private cannot(x: number, y: number, poor: boolean): void {
+    this.sound('no', 0.6, 0.2);
+    this.fire.burst(CANNOT, x, y);
+    if (poor && this.coin.scaleX < 1.02) void this.coin.tween({ scaleX: 1.3, scaleY: 1.3 }, 0.14, 'out').then(() => this.coin.tween({ scaleX: 1, scaleY: 1 }, 0.25));
   }
 
   private openTool(t: Tool): void {
@@ -219,11 +239,11 @@ export class Play {
     if (cost !== null) p.keep(this.circle(t.x, t.y + UP, TOOLS[t.kind][t.level + 1].range)).alpha = 0.08;
     const x = Math.max(-W / 2 + 142, Math.min(W / 2 - 142, t.x)), y = t.y > 40 ? t.y + UP - 72 : t.y + UP + 72, can = cost !== null && g.money >= cost;
     p.board(x, y, 288, 84, 'plaque');
-    const up = p.button(x - 67, y, 130, 62, 'main', () => { if (g.upgrade(t)) { this.sound('upgrade'); this.tools.get(t)!.bump = 0.35; this.pips(t); this.fire.burst(GAIN, t.x, t.y + UP); this.openTool(t); } else this.sound('no', 0.6, 0.2); });
+    const up = p.button(x - 67, y, 130, 62, 'main', () => { if (g.upgrade(t)) { this.sound('upgrade'); this.tools.get(t)!.bump = 0.35; this.pips(t); this.fire.burst(GAIN, t.x, t.y + UP); this.openTool(t); } else this.cannot(t.x, t.y + UP, cost !== null); });
     if (!can) up.parts[0].alpha = 0.5;
     p.text(up.x, cost === null ? y : y + 13, cost === null ? this.w.full : this.w.upgrade, 19);
     if (cost !== null) { p.picture(up.x - 22, y - 12, 'ic-coin', 20); p.text(up.x + 8, y - 12, String(cost), 20, can ? PAL.gold : PAL.no, 'center', undefined, { font: 'number' }); }
-    const sell = p.button(x + 67, y, 130, 62, 'side', () => { const pay = g.worth(t); g.sell(t); this.sound('sell'); this.word(t.x, t.y + UP, `+${pay}`, PAL.gold); const v = this.tools.get(t)!; v.fig.kill(); for (const a of v.pips) a.kill(); this.tools.delete(t); this.closeTool(); });
+    const sell = p.button(x + 67, y, 130, 62, 'side', () => { const pay = g.worth(t); g.sell(t); this.sound('sell'); this.word(t.x, t.y + UP, `+${pay}`, PAL.gold); this.fire.burst(SOLD, t.x, t.y + UP); const v = this.tools.get(t)!; v.fig.kill(); v.shut?.kill(); v.ember?.kill(); for (const a of v.pips) a.kill(); this.tools.delete(t); this.closeTool(); });
     p.text(sell.x, y + 13, this.w.sell, 19); p.picture(sell.x - 22, y - 12, 'ic-coin', 20); p.text(sell.x + 8, y - 12, String(g.worth(t)), 20, PAL.gold, 'center', undefined, { font: 'number' });
   }
   private closeTool(): void { if (!this.chosen) return; this.popup?.close(); this.popup = null; this.chosen = null; this.ring?.kill(); this.ring = null; }
@@ -237,11 +257,27 @@ export class Play {
   private callRain(): void {
     const g = this.game, before = g.shower, bonus = g.call();
     if (g.shower === before) return;
+    this.tip?.close(); this.tip = null; // what is said must not hide the first drops
     if (bonus > 0) { this.word(136, BAR + 56, `+${bonus}`, PAL.gold); this.sound('coin'); }
     this.onEvents();
   }
   private faster(): void { this.speed = this.speed === 1 ? 2 : this.speed === 2 ? 3 : 1; this.speedText.setText('×' + this.speed); this.sound('tap', 0.6); }
   private turn(v: GateView): void { if (this.game.turn(v.gate)) { this.sound('gate'); this.fire.burst(PLACE, v.gate.x, v.gate.y + UP); } }
+
+  /** Something that stands on the roof is asked for help. */
+  private help(v: HelperView, quiet = false): void {
+    const { helper: h } = v;
+    if (this.game.help(h)) { this.sound(h.kind === 'chimney' ? 'heat' : h.kind === 'cat' ? 'blow' : h.kind === 'plant' ? 'dry' : 'upgrade', 0.6); this.onEvents(); return; }
+    if (quiet) return;
+    // Not now: it nods and shows how far it reaches.
+    v.no(); this.sound('tap', 0.5);
+    const a = this.circle(h.x, h.y + UP, HELP.range);
+    void a.tween({ alpha: 0 }, 0.9).then(() => a.kill());
+    if (this.told.has(h.kind)) return;
+    this.told.add(h.kind);
+    const [name, what] = this.w.helpers[h.kind];
+    this.say(`${name}: ${what}`, 4);
+  }
 
   private touch(): void {
     const p = this.ctx.input.pointer, { x, y } = p, released = !p.down && (this.wasDown || p.pressed); // a very quick tap goes down and up within one frame
@@ -258,6 +294,8 @@ export class Play {
       if (gate) { this.turn(this.gates.find((v) => v.gate === gate)!); return; }
       const tool = near([...this.tools.keys()], 32);
       if (tool) { if (this.picked) this.pick(null); if (this.chosen === tool) this.closeTool(); else { this.closeTool(); this.openTool(tool); this.sound('tap', 0.6); } return; }
+      const helper = near(this.game.helpers, 32);
+      if (helper) { if (this.picked) this.pick(null); this.closeTool(); this.help(this.helpers.find((v) => v.helper === helper)!); return; }
       this.closeTool();
       if (this.picked) this.holding = true;
     }
@@ -272,6 +310,7 @@ export class Play {
     if (input.pressed('call')) this.callRain();
     if (input.pressed('fast')) this.faster();
     if (input.pressed('gate')) this.gates.forEach((v) => this.turn(v));
+    if (input.pressed('help')) for (const v of this.helpers) this.help(v, true);
     if (input.pressed('gate2') && this.gates[1]) this.turn(this.gates[1]);
   }
 
@@ -286,25 +325,37 @@ export class Play {
     const time = Math.min(0.2, dt * this.speed), steps = Math.max(1, Math.ceil(time / STEP - 0.1));
     for (let k = 0; k < steps && !this.game.over; k++) { this.game.step(time / steps); this.onEvents(); }
     this.draw(dt);
-    if (this.game.over && (this.ending += dt) > 1.1) this.finish();
+    if (this.game.over && (this.ending += dt) > (this.game.over === 'win' ? 2.4 : 1.1)) this.finish();
   }
 
   private onEvents(): void {
     const { fire } = this;
     for (const e of this.game.events) {
-      if (e.what === 'hit') { const dx = e.water.x - e.tool.x, dy = e.water.y - e.tool.y; fire.burst(strike((Math.atan2(dy, dx) * 180) / Math.PI, Math.hypot(dx, dy)), e.tool.x, e.tool.y + UP); fire.burst(TOUCH, e.water.x, e.water.y + UP); this.bump(e.tool, 0.16); this.sound('hit', 0.35, 0.09); }
-      else if (e.what === 'heat') { fire.burst(heat(TOOLS.stove[e.tool.level].range), e.tool.x, e.tool.y + UP); this.bump(e.tool, 0.2); this.sound('heat', 0.4, 0.16); for (const w of this.game.near(e.tool)) fire.burst(STEAM, w.x, w.y + UP); }
-      else if (e.what === 'soak') this.bump(e.tool, 0.12);
-      else if (e.what === 'blow') { fire.burst(gust((e.tool.aim * 180) / Math.PI), e.tool.x, e.tool.y + UP); const v = this.tools.get(e.tool); if (v) v.spin = 1100; this.sound('blow', 0.5, 0.15); }
-      else if (e.what === 'dry') { fire.burst(burst(waterColor[e.water.kind], e.water.kind === 'storm' ? 2.4 : e.water.kind === 'big' ? 1.4 : 1), e.water.x, e.water.y + UP); this.sound(e.water.kind === 'storm' ? 'thunder' : 'dry', 0.5, 0.06); }
+      if (e.what === 'hit') { const dx = e.water.x - e.tool.x, dy = e.water.y - e.tool.y; fire.burst(strike((Math.atan2(dy, dx) * 180) / Math.PI, Math.hypot(dx, dy)), e.tool.x, e.tool.y + UP); fire.burst(TOUCH, e.water.x, e.water.y + UP); this.bump(e.tool, 0.2); this.water.get(e.water)?.hit(e.tool.x, e.tool.y); this.sound('hit', 0.35, 0.09); }
+      else if (e.what === 'heat') { fire.burst(heat(TOOLS.stove[e.tool.level].range), e.tool.x, e.tool.y + UP); this.bump(e.tool, 0.2); this.sound('heat', 0.4, 0.16); for (const w of this.game.near(e.tool)) { fire.burst(STEAM, w.x, w.y + UP); this.water.get(w)?.hit(e.tool.x, e.tool.y); } }
+      else if (e.what === 'soak') {
+        this.bump(e.tool, 0.2);
+        // Drops fly from the nearest water into the sponge.
+        for (const w of this.game.near(e.tool).slice(0, 3)) { const dx = e.tool.x - w.x, dy = e.tool.y - w.y; fire.burst(suck((Math.atan2(dy, dx) * 180) / Math.PI, Math.hypot(dx, dy), waterColor[w.kind]), w.x, w.y + UP); }
+      } else if (e.what === 'help') { this.helpers.find((v) => v.helper === e.helper)!.use(e.met); if (e.helper.kind === 'chimney') for (const w of e.met) fire.burst(STEAM, w.x, w.y + UP); }
+      else if (e.what === 'blow') { fire.burst(gust((e.tool.aim * 180) / Math.PI), e.tool.x, e.tool.y + UP); const v = this.tools.get(e.tool); if (v) { v.spin = 1100; v.bump = 0.3; } this.sound('blow', 0.5, 0.15); }
+      else if (e.what === 'dry') { fire.burst(burst(waterColor[e.water.kind], e.water.kind === 'storm' ? 2.4 : e.water.kind === 'big' ? 1.4 : 1), e.water.x, e.water.y + UP); fire.burst(PAID, e.water.x, e.water.y + UP + 14); this.sound(e.water.kind === 'storm' ? 'thunder' : 'dry', 0.5, 0.06); }
       else if (e.what === 'wheel') { const k = [...this.wheels].find(([, f]) => f.x === e.x)?.[0]; if (k) this.wheelTurn.get(k)!.speed = Math.min(620, this.wheelTurn.get(k)!.speed + 260); fire.burst(COIN, e.x, e.y + UP); this.word(e.x, e.y + UP + 26, `+${e.pay}`, PAL.gold); this.sound('coin', 0.5, 0.1); }
       else if (e.what === 'wet') { fire.burst(FLOOD, this.house.x, this.house.y); this.word(this.house.x - 10, this.house.y + 40, `-${e.water.def.wet}`, PAL.no, 26); this.shake = 0.35; this.sound('wet', 0.8, 0.12); }
-      else if (e.what === 'shower') { this.sound('shower', 0.8); }
-      else if (e.what === 'win') { this.sound('win'); fire.burst(WIN, this.house.x, this.house.y + 10); }
+      else if (e.what === 'shower') { this.sound('shower', 0.8); this.pouring.fill(0.7); }
+      else if (e.what === 'win') { this.sound('win'); this.sunrise(); fire.burst(WIN, this.house.x, this.house.y + 10); }
       else if (e.what === 'lose') this.sound('lose');
     }
     this.game.events = [];
   }
+  /** The clouds drift away and the sun comes up behind the house. */
+  private sunrise(): void {
+    const x = this.house.x - 30, y = this.house.y + 34, a = (this.sun = this.ctx.world.spawn({ x, y: y - 30, image: 'sun', size: { width: SIZES.sun[0], height: SIZES.sun[1] }, layer: LAYER.over - 1 }));
+    a.alpha = 0; a.scaleX = a.scaleY = 0.6;
+    void a.tween({ y: y + 14, alpha: 1, scaleX: 1.15, scaleY: 1.15 }, 1.3, 'out');
+    this.fire.burst(SUNNY, x, y);
+  }
+
   /** A number that rises and fades. */
   private word(x: number, y: number, text: string, color: string, size = 24): void {
     const a = this.ctx.world.spawn({ x, y, text: { text, size, color, font: 'number', outline: { color: PAL.ink, width: 4 } }, layer: LAYER.fx + 1 });
@@ -314,26 +365,53 @@ export class Play {
 
   private draw(dt: number): void {
     const g = this.game;
-    for (const [t, v] of this.tools) {
-      v.bump = Math.max(0, v.bump - dt); v.spin = Math.max(t.kind === 'fan' ? 90 : 0, v.spin - dt * 900);
-      if (t.kind === 'fan') v.turn += v.spin * dt; else if (t.kind === 'umbrella') v.turn += v.bump * 600 * dt;
-      v.fig.set(t.x, t.y + UP, 1 + Math.sin(Math.min(1, v.bump / 0.2) * Math.PI) * 0.12, v.turn, t.kind === 'sponge' ? 1 - v.bump * 0.8 : 1);
-    }
+    for (const [t, v] of this.tools) this.drawTool(t, v, dt);
     for (const w of g.water) {
       let v = this.water.get(w);
-      if (!v) this.water.set(w, (v = { fig: waterFigure(this.ctx, w.kind, w.x, w.y + UP), wobble: this.ctx.random.next() * 6 }));
-      const small = 0.62 + 0.38 * Math.max(0, w.left / w.full);
-      v.wobble += dt * 7;
-      v.fig.set(w.x, w.y + UP, small, w.kind === 'hail' ? Math.sin(v.wobble) * 8 : 0, 1 + Math.sin(v.wobble) * 0.05);
+      if (!v) {
+        this.water.set(w, (v = new Walker(this.ctx, w.kind, w.x, w.y + UP)));
+        const i = this.clouds.findIndex((c) => Math.hypot(c.x - w.x, c.y - w.y - UP) < 70);
+        if (i >= 0) { this.pouring[i] = 0.5; this.fire.burst(POUR, w.x, w.y + UP); }
+      }
+      v.update(dt * this.speed, w.x, w.y + UP, 0.62 + 0.38 * Math.max(0, w.left / w.full));
     }
-    for (const [w, v] of this.water) if (w.gone || g.water.indexOf(w) < 0) { v.fig.kill(); this.water.delete(w); }
+    for (const [w, v] of this.water) if (w.gone || g.water.indexOf(w) < 0) { v.kill(); this.water.delete(w); }
+    for (const v of this.helpers) v.update(dt * this.speed);
+    if (this.sun) this.sun.angle += dt * 8;
     for (const [k, f] of this.wheels) { const s = this.wheelTurn.get(k)!; s.speed = Math.max(0, s.speed - dt * 260); s.angle -= s.speed * dt; f.set(f.x, f.y, 1, s.angle); }
     for (const v of this.gates) v.update(dt, this.time);
-    this.clouds.forEach((c, i) => c.set(c.x, c.y, 1 + 0.03 * Math.sin(this.time * 2 + i)));
+    this.clouds.forEach((c, i) => {
+      // A cloud draws itself together to let a drop go; when the rain is over it drifts off.
+      const p = (this.pouring[i] = Math.max(0, this.pouring[i] - dt)), squeeze = Math.sin(Math.min(1, p / 0.5) * Math.PI), away = g.over === 'win' ? this.ending * this.ending * 26 : 0;
+      c.set(c.x, c.y + 2 * Math.sin(this.time * 1.3 + i), 1 + 0.03 * Math.sin(this.time * 2 + i) - 0.1 * squeeze, 0, 1 + 0.16 * squeeze);
+      c.y -= 2 * Math.sin(this.time * 1.3 + i);
+      if (away) { c.set(c.x + (c.x < 0 ? -1 : 1) * away * dt * 4, c.y + away * dt * 2); c.fade(Math.max(0, 1 - this.ending / 2)); }
+    });
     this.shake = Math.max(0, this.shake - dt);
     this.house.set(this.house.x, this.house.y, 1 - Math.sin((this.shake / 0.35) * Math.PI) * 0.08);
     this.rain.update(dt, g.water.length ? Math.min(1, 0.4 + g.water.length / 24) : 0.15);
     this.refresh();
+  }
+
+  private drawTool(t: Tool, v: ToolView, dt: number): void {
+    v.bump = Math.max(0, v.bump - dt); v.spin = Math.max(t.kind === 'fan' ? 90 : 0, v.spin - dt * 900);
+    const landed = v.age >= 0.22; v.age += dt;
+    if (!landed && v.age >= 0.22) { this.fire.burst(PLACE, t.x, t.y + UP); v.bump = 0.2; }
+    if ((v.look -= dt) <= 0) { v.look = 0.15; const near = this.game.near(t).length > 0; if (v.near && !near && t.kind === 'umbrella') v.look = 1.2; v.near = near; }
+    const act = Math.sin(Math.min(1, v.bump / 0.2) * Math.PI), high = 1 - Math.min(1, v.age / 0.22), lit = this.game.lit(t);
+    // Umbrellas reach out for the drop, the fan leans back from its own wind.
+    const lean = t.kind === 'umbrella' ? 11 * act : t.kind === 'fan' ? -6 * act : 0, x = t.x + Math.cos(t.aim) * lean, y = t.y + UP + Math.sin(t.aim) * lean + high * high * 46;
+    if (t.kind === 'fan') v.turn += v.spin * dt * (lit ? 2 : 1); else if (t.kind === 'umbrella') v.turn += (v.near ? 26 + act * 260 : 0) * dt;
+    let scale = 1 + act * 0.12 + high * 0.25;
+    if (v.shut) {
+      v.open += ((v.near ? 1 : 0) - v.open) * Math.min(1, dt * (v.near ? 16 : 7));
+      const o = v.open;
+      v.shut.visible = o < 0.6; v.shut.alpha = Math.min(1, (0.6 - o) * 4); v.shut.x = x; v.shut.y = y; v.shut.scaleX = 1 + o * 0.8; v.shut.scaleY = 1 - o * 0.3; v.shut.angle = -14 + 2 * Math.sin(this.time * 1.2 + t.x);
+      v.fig.show(o > 0.35); scale *= 0.3 + 0.7 * o;
+    }
+    const breath = t.kind === 'sponge' ? (v.near ? 0.05 : 0.02) * Math.sin(this.time * (v.near ? 6 : 1.6) + t.x) : 0;
+    v.fig.set(x, y, scale * (1 + breath), v.turn, t.kind === 'sponge' ? 1 - act * 0.14 - 2 * breath : 1);
+    if (v.ember) { v.ember.x = x; v.ember.y = y; v.ember.alpha = (v.near ? 0.32 : 0.14) + 0.08 * Math.sin(this.time * 2.2 + t.y) + 0.3 * act; v.ember.scaleX = v.ember.scaleY = 1 + 0.25 * act; }
   }
 
   // ───── menus ─────

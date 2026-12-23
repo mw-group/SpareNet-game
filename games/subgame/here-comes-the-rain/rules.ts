@@ -41,6 +41,20 @@ export const TOOLS: Record<ToolKind, ToolLevel[]> = {
 export const TOOL_KINDS = Object.keys(TOOLS) as ToolKind[];
 const SELL = 0.7;
 
+/** Things that stand on the roof anyway. Tapped, each lends a hand once and then rests for `every` seconds. */
+export type HelperKind = 'cat' | 'chimney' | 'skylight' | 'plant';
+export const HELP = { range: 190, light: 7, arrive: 0.3 };
+export const HELPERS: Record<HelperKind, { every: number; hit: number }> = {
+  // Leaps at the foremost water and knocks it back.
+  cat: { every: 18, hit: 25 },
+  // One big breath of hot smoke over everything near it. Ice cannot stand it.
+  chimney: { every: 24, hit: 24 },
+  // Opens: in its light the tools around work twice as fast for a while.
+  skylight: { every: 26, hit: 0 },
+  // Drinks up the foremost water.
+  plant: { every: 18, hit: 75 },
+};
+
 export type WaterKind = 'mist' | 'drop' | 'big' | 'hail' | 'mud' | 'storm';
 export interface WaterDef { water: number; speed: number; pay: number; wet: number; radius: number; armour?: number; splits?: { into: WaterKind; n: number } }
 export const WATER: Record<WaterKind, WaterDef> = {
@@ -70,7 +84,7 @@ export interface LevelDef {
   gates?: Record<string, GateDef>;
   /** A wheel turns when water runs over it and pays for that. */
   wheels?: string[];
-  /** Cells with something in the way: chimneys, windows, plants. */
+  /** Things on the roof that take up a cell and help when tapped: "column,row kind". */
   blocked?: string[];
   tools: ToolKind[];
   /** One text per rain shower: "4 drop/1.1, 8 mist/0.5 #1" = number, kind, seconds between two, source (default 0). */
@@ -119,11 +133,13 @@ export interface Water {
   slow: number; rush: number; wheels: string[]; gone: boolean;
 }
 export interface Tool { id: number; kind: ToolKind; level: number; c: number; r: number; x: number; y: number; wait: number; spent: number; aim: number }
+export interface Helper { kind: HelperKind; c: number; r: number; x: number; y: number; /** Seconds until it can help again. */ wait: number; /** Seconds its light still shines. */ on: number; /** Seconds until paw, vine or smoke arrives, and whom it meets. */ due: number; met: Water[] }
 export interface Gate { name: string; x: number; y: number; c: number; r: number; def: GateDef; open: 'a' | 'b'; wait: number }
 export type Happening =
   | { what: 'hit'; tool: Tool; water: Water }
   | { what: 'heat' | 'blow' | 'soak'; tool: Tool }
   | { what: 'dry'; water: Water }
+  | { what: 'help'; helper: Helper; met: Water[] }
   | { what: 'wheel'; x: number; y: number; pay: number }
   | { what: 'wet'; water: Water }
   | { what: 'shower'; n: number }
@@ -149,6 +165,7 @@ export class Game {
   readonly gates: Gate[] = [];
   readonly water: Water[] = [];
   readonly tools: Tool[] = [];
+  readonly helpers: Helper[] = [];
   readonly wet = new Set<string>();
   readonly closed = new Set<string>();
   readonly wheels: { key: string; x: number; y: number }[];
@@ -176,7 +193,11 @@ export class Game {
       this.town.x = cellX(tc); this.town.y = cellY(tr);
       this.closed.add(`${tc},${tr}`);
     }
-    for (const b of level.blocked ?? []) this.closed.add(b);
+    for (const b of level.blocked ?? []) {
+      const [cell, kind] = b.split(' ') as [string, HelperKind], [c, r] = cellOf(cell);
+      this.closed.add(cell);
+      this.helpers.push({ kind, c, r, x: cellX(c), y: cellY(r), wait: 0, on: 0, due: 0, met: [] });
+    }
     this.wheels = (level.wheels ?? []).map((key) => { const [c, r] = cellOf(key); return { key, x: cellX(c), y: cellY(r) }; });
     for (const text of level.rain) shower(text, level.sources);
   }
@@ -208,6 +229,30 @@ export class Game {
     if (this.over || g.wait > 0) return false;
     g.open = g.open === 'a' ? 'b' : 'a'; g.wait = 1;
     return true;
+  }
+  /** What a helper could reach now. */
+  reach(h: Helper): Water[] { return this.water.filter((w) => !w.gone && Math.hypot(w.x - h.x, w.y - h.y) <= HELP.range); }
+  /** Is `t` in the light of an open roof window? */
+  lit(t: Tool): boolean { return this.helpers.some((h) => h.on > 0 && Math.hypot(t.x - h.x, t.y - h.y) <= HELP.range); }
+  /** A helper lends a hand. False when it still rests or has nothing to do. */
+  help(h: Helper): boolean {
+    if (this.over || h.wait > 0) return false;
+    let met = this.reach(h);
+    if (h.kind === 'skylight' ? !this.tools.some((t) => Math.hypot(t.x - h.x, t.y - h.y) <= HELP.range) || !this.water.length : !met.length) return false;
+    h.wait = HELPERS[h.kind].every;
+    if (h.kind === 'skylight') { h.on = HELP.light; met = []; }
+    else if (h.kind !== 'chimney') met = [met.reduce((best, w) => (this.distance(w) < this.distance(best) ? w : best))];
+    h.met = met; h.due = HELP.arrive;
+    this.events.push({ what: 'help', helper: h, met });
+    return true;
+  }
+  private arrive(h: Helper): void {
+    const full = HELPERS[h.kind].hit * (1 + this.level.growth * Math.max(0, this.shower - 1));
+    for (const w of h.met) if (!w.gone) {
+      if (h.kind === 'cat') { w.along = Math.max(0, w.along - (w.kind === 'storm' ? 40 : 150)); w.steady = 1.2; this.place(w); }
+      this.hurt(w, h.kind === 'chimney' && w.kind === 'hail' ? full * 2 : full, true);
+    }
+    h.met = [];
   }
   /** Let the next shower come now. Pays a little for the seconds given up. */
   call(): number {
@@ -245,10 +290,11 @@ export class Game {
       if (this.countdown <= 0) this.begin();
     }
     for (const g of this.gates) g.wait -= dt;
+    for (const h of this.helpers) { h.wait = Math.max(0, h.wait - dt); h.on = Math.max(0, h.on - dt); if (h.due > 0 && (h.due -= dt) <= 0) this.arrive(h); }
     for (const w of this.water) w.slow = 0;
     for (const t of this.tools) if (t.kind === 'sponge') for (const w of this.near(t)) if (w.kind !== 'hail') w.slow = Math.max(w.slow, TOOLS.sponge[t.level].power * (w.kind === 'storm' ? 0.5 : 1));
     for (const w of [...this.water]) { w.steady -= dt; this.flow(w, w.def.speed * w.rush * (1 - w.slow) * dt); }
-    for (const t of this.tools) this.work(t, dt);
+    for (const t of this.tools) this.work(t, this.lit(t) ? dt * 2 : dt);
     for (let i = this.water.length - 1; i >= 0; i--) if (this.water[i].gone) this.water.splice(i, 1);
     if (this.dry <= 0) { this.dry = 0; this.over = 'lose'; this.events.push({ what: 'lose' }); }
     else if (this.shower >= this.level.rain.length && !this.coming.length && !this.water.length) { this.over = 'win'; this.events.push({ what: 'win' }); }

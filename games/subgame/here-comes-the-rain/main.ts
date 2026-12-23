@@ -6,7 +6,7 @@
 // has everything that is drawn, panel.ts the buttons, text.ts the words. This file has the scenes.
 import { defineGame, type Ctx } from '../../../engine/api/core';
 import { LEVELS } from './levels';
-import { Figure, IMAGES, PAL, Rain, W, roof, toolFigure, waterFigure } from './look';
+import { IMAGES, PAL, Rain, W, Walker, roof, toolFigure } from './look';
 import { Panel, dress } from './panel';
 import { Play, loadStars } from './play';
 import { TOOL_KINDS, type WaterKind } from './rules';
@@ -16,12 +16,13 @@ import { TEXT, langOf } from './text';
 let menu: Panel | null = null;
 let rain: Rain | null = null;
 let play: Play | null = null;
-let falling: { fig: Figure; v: number }[] = [];
+/** On the title some water walks by along the top of the board. */
+let falling: { fig: Walker; x: number }[] = [];
 const sfx = ['tap', 'no', 'build', 'upgrade', 'sell', 'hit', 'heat', 'blow', 'dry', 'wet', 'coin', 'gate', 'shower', 'thunder', 'win', 'lose'];
 
 function menuStep(ctx: Ctx, dt: number): void {
   rain?.update(dt, 0.6);
-  for (const f of falling) { f.fig.set(f.fig.x, f.fig.y < -330 ? 330 : f.fig.y - f.v * dt); }
+  for (const f of falling) { f.x += 46 * dt; if (f.x > 540) f.x -= 1080; f.fig.update(dt, f.x, 247, 0.8); }
   if (!menu) return;
   menu.update(dt);
   const p = ctx.input.pointer;
@@ -41,7 +42,7 @@ export default defineGame({
     up: { kind: 'button', label: '↑', keys: ['ArrowUp'] }, down: { kind: 'button', label: '↓', keys: ['ArrowDown'] },
     ok: { kind: 'button', label: 'OK', keys: ['Enter'] }, pause: { kind: 'button', label: 'II', keys: ['Escape', 'KeyP'] },
     call: { kind: 'button', label: 'C', keys: ['Space'] }, fast: { kind: 'button', label: 'F', keys: ['KeyF'] },
-    gate: { kind: 'button', label: 'G', keys: ['KeyG'] }, gate2: { kind: 'button', label: 'H', keys: ['KeyH'] },
+    gate: { kind: 'button', label: 'G', keys: ['KeyG'] }, gate2: { kind: 'button', label: 'H', keys: ['KeyH'] }, help: { kind: 'button', label: 'R', keys: ['KeyR'] },
     tool1: { kind: 'button', label: '1', keys: ['Digit1'] }, tool2: { kind: 'button', label: '2', keys: ['Digit2'] }, tool3: { kind: 'button', label: '3', keys: ['Digit3'] }, tool4: { kind: 'button', label: '4', keys: ['Digit4'] },
   },
   start: 'title',
@@ -53,7 +54,7 @@ export default defineGame({
         dress(ctx);
         ctx.audio.music('roof', { volume: 0.45 });
         roof(ctx, 3);
-        falling = (['drop', 'mist', 'big', 'mud', 'hail', 'mist', 'drop', 'big'] as WaterKind[]).map((k, i) => ({ fig: waterFigure(ctx, k, -420 + i * 120, ctx.random.range(-250, 300)), v: ctx.random.range(60, 120) }));
+        falling = (['drop', 'mist', 'big', 'mud', 'hail', 'mist', 'drop', 'big'] as WaterKind[]).map((k, i) => ({ fig: new Walker(ctx, k, -480 + i * 135, 247, 52), x: -480 + i * 135 }));
         rain = new Rain(ctx);
         const m = (menu = new Panel(ctx));
         m.board(0, 122, 840, 230);

@@ -42,3 +42,11 @@ small lit house; a wooden water wheel in the middle; calm evening sky at the top
 - 样子写在 `skin.ts`，特效在 `effects.ts`，按钮和面板在 `panel.ts`。
 
 图片（提示词在 `../art-tool/manifests/here-comes-the-rain.json`）：`btn-main`、`btn-side`、`tile`、`panel`、`plaque`、`strip`、`bar`、`star`、`ic-coin`、`ic-house`、`w-gust`、`w-steam`、`roof-red`、`roof-slate`、`roof-moss`、`roof-night`。`w-splash`、`w-foam`、`w-glint`、`w-drop` 与《潮光》相同，是白色特效图，颜色由游戏上。
+
+## 会动的角色和会帮忙的屋顶
+
+- 水滴用脚走（`look.ts` 的 `Walker`）：普通、大滴和暴风雨有两只白鞋（`foot`），步子按真正走过的距离算，所以被海绵拖慢时也慢慢走；水雾飘，冰雹跳，泥水一伸一缩地爬；被吹回或拍回时滚回去。
+- 雨伞没水时收起（`umbrella-shut`），水来了打开，接水时向水滴探出去；海绵呼吸并把水珠吸过来；炉火有明暗；风扇吹风时往后仰。
+- 屋顶上的猫、烟囱、天窗、花盆点一下会帮忙，规则在 `rules.ts` 的 `HELPERS`，动作在 `helpers.ts`。能不能用从样子就看得出：猫醒着（`cat-sit`、`cat-tail`，跳起来是 `cat-jump`）、烟囱冒烟、天窗亮着（打开是 `skylight-open`）、花盆长满（藤蔓 `vine`）。
+- 过关时云飘走，太阳（`sun`）从房子后面升起。
+- 位置和种类写在 `levels.ts` 的 `blocked`：`"列,行 种类"`。
