@@ -44,7 +44,7 @@ test('a studio game that is already in the database follows the seed list, but k
 
 test('filters: category, search, featured', async () => {
   const { call } = await world();
-  assert.equal((await call('GET', '/api/games?category=action')).body.games.length, 3);
+  assert.equal((await call('GET', '/api/games?category=action')).body.games.length, 4);
   assert.equal((await call('GET', '/api/games?q=falling%20stars')).body.games[0].id, 'meteor');
   assert.equal((await call('GET', '/api/games?q=%25')).body.games.length, 0);
   assert.equal((await call('GET', '/api/games?featured=1')).body.games.length, 38);
