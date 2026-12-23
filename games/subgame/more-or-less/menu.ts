@@ -1,13 +1,13 @@
 // The menus: title, rules of a game at one device, how to play.
 
-import type { Ctx, SceneDef } from '../../../engine/api/core';
+import type { Ctx, SceneDef, UIInput } from '../../../engine/api/core';
 import { net } from '../../../engine/api/net';
 import { sketch, type Sketch } from '../../../engine/api/sketch';
 import { CATS } from './cast';
 import { said, type Mix } from './deck';
 import { doodles, type Doodle } from './doodles';
 import { COLORS, has } from './look';
-import type { Setup } from './match';
+import type { Seat, Setup } from './match';
 import { langOf, LIGHT, Page, rect, type Lang } from './ui';
 import { HOW, TEXT, TONGUES, type Tongue } from './words';
 
@@ -70,16 +70,34 @@ export const setup: SceneDef = {
   enter(ctx) {
     door(ctx); ctx.audio.music('kitchen', { volume: 0.45 });
     const l = langOf(ctx), p = (page = new Page(ctx));
-    let n = ctx.save.get<number>('mol.people', 4), rules = rulesOf(ctx);
+    let n = ctx.save.get<number>('mol.people', 4), rules = rulesOf(ctx), field: UIInput | null = null;
+    // Who plays: a cat and, if they like, a name of their own. It stays on this device.
+    const crew = ctx.save.get<Seat[]>('mol.crew', CATS.map((_, i) => ({ seat: i, cat: i })));
+    const name = (s: Seat): { text: string; font: string } => (s.name ? { text: s.name, font: 'device' } : { text: CATS[s.cat].name[l], font: 'sign' });
+    const edit = (i: number, keep?: { at: number; used: boolean }): void => {
+      const me = crew[i], q = name(me); p.clear(); field?.remove();
+      const end = (): void => { field?.remove(); field = null; ctx.save.set('mol.crew', crew); draw(); };
+      p.plate(0, 60, 516, 620);
+      p.cat(0, 240, me.cat, 170); p.text(0, 134, q.text, 24, { font: q.font });
+      field = ctx.ui.input({ anchor: 'center', dx: 0, dy: 74, width: 340, height: 52, size: 22, max: 10, value: me.name ?? '', placeholder: TEXT.name[l], color: COLORS.ink, background: '#fffdf8', onEnter: end, onChange: (t) => { me.name = t.trim() || undefined; } });
+      CATS.forEach((_, c) => {
+        const x = ((c % 4) - 1.5) * 112, y = -20 - Math.floor(c / 4) * 100;
+        // A cat that somebody else has changes places with this one.
+        p.button(x, y, 98, 90, '', () => { const other = crew.find((o) => o.cat === c)!; other.cat = me.cat; me.cat = c; edit(i, p.focus.state); }, c === me.cat ? 'keyOn' : 'bare'); p.cat(x, y, c, 78, 8);
+      });
+      p.button(0, -206, 240, 62, TEXT.done[l], end, 'primary');
+      p.focus.start(keep?.at ?? me.cat, keep?.used);
+    };
     const draw = (): void => {
       const s = p.focus.state; p.clear();
       p.text(0, 424, TEXT.table[l], 32, LIGHT);
       p.plate(0, 40, 516, 660);
       p.text(0, 336, TEXT.people[l], 22); p.keys(0, 290, 62, [3, 4, 5, 6, 7, 8].map((q) => [q, String(q)]), n, (q) => { n = q; ctx.save.set('mol.people', q); draw(); }, 48);
-      for (let i = 0; i < n; i++) { const row = Math.floor(i / 4), inRow = Math.min(4, n - row * 4), x = ((i % 4) - (inRow - 1) / 2) * 112, y = (n > 4 ? 206 : 160) - row * 110; p.cat(x, y, i, 82); p.text(x, y - 50, CATS[i].name[l], 16); }
+      for (let i = 0; i < n; i++) { const row = Math.floor(i / 4), inRow = Math.min(4, n - row * 4), x = ((i % 4) - (inRow - 1) / 2) * 112, y = (n > 4 ? 206 : 160) - row * 110; const q = name(crew[i]); p.button(x, y - 8, 106, 106, '', () => edit(i), 'bare'); p.cat(x, y, crew[i].cat, 82, 8); p.text(x, y - 50, q.text, 16, { font: q.font, width: 108 }); }
+      p.text(0, n > 4 ? 28 : 78, TEXT.rename[l], 14, { font: 'text', color: COLORS.pale });
       knobs(p, -24, 58, rules, l, (r) => { rules = r; ctx.save.set('mol.rules', r); draw(); });
       const go = p.items.length;
-      p.button(84, -358, 320, 72, TEXT.start[l], () => ctx.goto('play', { ...rules, way: 'table', seed: 1 + Math.floor(ctx.random.next() * 1e6), seats: Array.from({ length: n }, (_, i) => ({ seat: i, cat: i })) } satisfies Setup), 'primary');
+      p.button(84, -358, 320, 72, TEXT.start[l], () => ctx.goto('play', { ...rules, way: 'table', seed: 1 + Math.floor(ctx.random.next() * 1e6), seats: crew.slice(0, n) } satisfies Setup), 'primary');
       p.button(-172, -358, 140, 60, TEXT.back[l], () => ctx.goto('title'), 'small');
       p.focus.start(s.used ? s.at : go, s.used);
     };

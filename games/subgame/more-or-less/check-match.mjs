@@ -26,6 +26,19 @@ for (let g = 0; g < 400; g++) {
   must(a.phase === 'end', `game ${g} does not end`); games++; if (!a.gone.size) must(a.sheets.length === n * set.laps, `game ${g}: ${a.sheets.length} drawings`);
   must(!give({ k: 'hit', seat: 0, at: t }), 'a hit after the end counts'); const p = a.order.map((s) => a.points.get(s)); if (p[0] - p[1] < 60) close++;
 }
+{
+  // The bin and the way back; the wrong cat; two players are not always even.
+  const seats = [0, 1, 2].map((i) => ({ seat: i, cat: i })), base = { tongue: 'en', mix: 0, laps: 1, seconds: 80, seed: 3 }, line = (n) => ({ c: '#000', w: 5, p: [n, 0, n, 9] });
+  const m = new Match({ ...base, way: 'table', seats }, 0); m.take({ k: 'ready' }); m.take({ k: 'pick', word: m.choice[0], at: 1 });
+  for (const e of [{ k: 'stroke', s: line(1) }, { k: 'stroke', s: line(2) }, { k: 'clear' }, { k: 'stroke', s: line(3) }, { k: 'undo' }, { k: 'undo' }]) m.take(e);
+  must(m.sheet.strokes.length === 2 && m.sheet.strokes[1].p[0] === 2, 'the bin cannot be taken back'); must(m.take({ k: 'undo' }) && m.sheet.strokes.length === 1, 'no step back after the bin');
+  m.take({ k: 'hit', seat: 1, at: 21 }); must(m.phase === 'show' && m.points.get(1) > 0 && m.points.get(0) > 0, 'no points'); must(m.take({ k: 'back', turn: 0, at: 30 }), 'the wrong cat stays');
+  must(m.phase === 'draw' && m.since === 10 && [...m.points.values()].every((v) => v === 0) && m.sheet.strokes.length === 1, 'the wrong cat keeps something');
+  m.take({ k: 'hit', seat: 2, at: 31 }); must(m.points.get(2) > 0 && m.points.get(1) === 0, 'the right cat gets nothing');
+  const two = new Match({ ...base, way: 'line', seats: seats.slice(0, 2) }, 0);
+  two.take({ k: 'pick', word: two.choice[0], at: 0 }); two.take({ k: 'hit', seat: 1, at: 10 }); two.take({ k: 'go', turn: 0, at: 12 }); two.take({ k: 'pick', word: two.choice[0], at: 12 }); two.take({ k: 'hit', seat: 0, at: 62 });
+  must(two.points.get(1) > two.points.get(0), 'the quicker of two does not win');
+}
 must(worth(0, true) === 120 && worth(1, false) === 50, 'points');
 console.log(`${games} games, ${close} of them close at the end, ${DECK.length} words, ${bad ? `${bad} faults` : 'all right'}`);
 process.exit(bad ? 1 : 0);

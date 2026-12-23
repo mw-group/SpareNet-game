@@ -23,7 +23,8 @@ function show(l: Lang): void {
     p.text(0, 372, `${m.points.get(0)} ${TEXT.points[l]}`, 44, { ...LIGHT, color: '#ffe08a' }); p.text(0, 326, record, 20, LIGHT);
   } else {
     const order = m.order, step = Math.min(118, 520 / order.length);
-    order.forEach((seat, i) => { const w = who(m, seat, l), x = (i - (order.length - 1) / 2) * step, size = Math.min(i ? 66 : 84, step); if (!i) p.plate(x, 352, step - 4, 126, 'rowOn', 0); p.cat(x, 366, w.cat, size); if (!i && has('i_crown')) p.picture(x, 408, 'i_crown', 40, 40, 9); p.text(x, 317, w.text, step < 80 ? 12 : 16, { font: w.font, width: step, ...(i ? LIGHT : {}) }); p.text(x, 299, String(m.points.get(seat)), 20, i ? LIGHT : {}); });
+    const best = m.points.get(order[0])!;
+    order.forEach((seat, i) => { const w = who(m, seat, l), first = m.points.get(seat) === best, x = (i - (order.length - 1) / 2) * step, size = Math.min(first ? 84 : 66, step); if (first) p.plate(x, 352, step - 4, 126, 'rowOn', 0); p.cat(x, 366, w.cat, size); if (first && has('i_crown')) p.picture(x, 408, 'i_crown', 40, 40, 9); p.text(x, 317, w.text, step < 80 ? 12 : 16, { font: w.font, width: step, ...(first ? {} : LIGHT) }); p.text(x, 299, String(m.points.get(seat)), 20, first ? {} : LIGHT); });
     if (room) p.text(0, 262, TEXT.heart[l], 17, { ...LIGHT, font: 'text' });
   }
   const given = list.reduce((n, q) => n + q.hearts.filter((h) => h === me).length, 0), most = Math.max(1, ...list.map((q) => q.hearts.length));
@@ -33,6 +34,8 @@ function show(l: Lang): void {
     p.plate(at.x, at.y - 18, W + 12, H + 48, 'paper', -20);
     if (has(i % 2 ? 'mag_star' : 'mag_fish')) p.picture(at.x, at.y + H / 2 + 6, i % 2 ? 'mag_star' : 'mag_fish', i % 2 ? 34 : 44, 34, 20);
     p.text(at.x - W / 2 + 6, at.y - H / 2 - 14, said(q.word, l), 19, { align: 'left', width: 150 });
+    // Alone: what each drawing brought.
+    if (solo) p.text(at.x + W / 2 - 4, at.y - H / 2 - 14, q.hits ? `+${q.won}` : '–', 21, { align: 'right', width: 80, color: q.hits ? COLORS.teal : COLORS.pale });
     if (!solo) p.cat(at.x + 36, at.y - H / 2 - 14, who(m, q.seat, l).cat, 34);
     if (!room) return;
     const mine = q.hearts.includes(me), can = q.seat !== me && (mine || given < HEARTS), tap = (): void => { if (can) room!.send('e', { k: 'heart', seat: me, turn: from + i } satisfies Event); };

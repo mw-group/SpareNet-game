@@ -21,13 +21,14 @@ export type Event =
   | { k: 'stroke'; s: Stroke } | { k: 'undo' } | { k: 'clear' }
   | { k: 'try'; seat: number; text: string }
   | { k: 'hit'; seat: number; at: number }
+  | { k: 'back'; turn: number; at: number } // table only: the wrong cat was tapped, the drawing goes on
   | { k: 'stop'; turn: number; at: number }
   | { k: 'go'; turn: number; at: number }
   | { k: 'gone'; seat: number; at: number }
   | { k: 'heart'; seat: number; turn: number };
 
 export type Phase = 'pass' | 'pick' | 'draw' | 'show' | 'end';
-export interface Sheet { seat: number; word: number; strokes: Stroke[]; hearts: number[]; hits: number }
+export interface Sheet { seat: number; word: number; strokes: Stroke[]; hearts: number[]; hits: number; /** Points the guessers got for it. */ won: number }
 export interface Line { seat: number; text: string; what: 'try' | 'hit' | 'word' | 'gone' }
 
 export const PICK = 15, SHOW = 7, HEARTS = 2;
@@ -40,6 +41,8 @@ export class Match {
   /** Points of this turn. */
   gains = new Map<number, number>(); hits: number[] = [];
   sheets: Sheet[] = []; lines: Line[] = [];
+  /** Drawings thrown into the bin in this turn: one step back brings them out again. */
+  wiped: Stroke[][] = []; private spent = 0;
   readonly offers: number[][]; readonly turns: number;
   readonly set: Setup;
   constructor(set: Setup, at: number) {
@@ -74,11 +77,11 @@ export class Match {
       case 'ready': if (this.phase !== 'pass') return false; this.phase = 'pick'; return true;
       case 'pick':
         if (this.phase !== 'pick') return false;
-        this.word = e.word; this.phase = 'draw'; this.since = e.at; this.hits = []; this.gains = new Map(); this.lines = [];
-        this.sheets.push({ seat: this.drawer, word: e.word, strokes: [], hearts: [], hits: 0 }); return true;
+        this.word = e.word; this.phase = 'draw'; this.since = e.at; this.hits = []; this.gains = new Map(); this.lines = []; this.wiped = [];
+        this.sheets.push({ seat: this.drawer, word: e.word, strokes: [], hearts: [], hits: 0, won: 0 }); return true;
       case 'stroke': if (this.phase !== 'draw') return false; this.sheet!.strokes.push(e.s); return true;
-      case 'undo': if (this.phase !== 'draw') return false; this.sheet!.strokes.pop(); return true;
-      case 'clear': if (this.phase !== 'draw') return false; this.sheet!.strokes = []; return true;
+      case 'undo': if (this.phase !== 'draw') return false; if (this.sheet!.strokes.length) this.sheet!.strokes.pop(); else this.sheet!.strokes = this.wiped.pop() ?? []; return true;
+      case 'clear': if (this.phase !== 'draw' || !this.sheet!.strokes.length) return false; this.wiped.push(this.sheet!.strokes); this.sheet!.strokes = []; return true;
       case 'try': if (this.phase !== 'draw' || this.hits.includes(e.seat)) return false; this.lines.push({ seat: e.seat, text: e.text, what: 'try' }); return true;
       case 'hit': {
         if (this.phase !== 'draw' || this.hits.includes(e.seat) || e.seat === this.drawer) return false;
@@ -87,6 +90,10 @@ export class Match {
         if (this.set.way !== 'line' || this.guessers.every((s) => this.hits.includes(s))) this.close(e.at);
         return true;
       }
+      case 'back':
+        if (this.set.way !== 'table' || this.phase !== 'show' || e.turn !== this.turn || !this.hits.length) return false;
+        this.gains.forEach((v, s) => this.points.set(s, this.points.get(s)! - v));
+        this.gains = new Map(); this.hits = []; this.lines = []; this.sheet!.hits = this.sheet!.won = 0; this.phase = 'draw'; this.since = e.at - this.spent; return true;
       case 'stop': if (this.phase !== 'draw' || e.turn !== this.turn) return false; this.close(e.at); return true;
       case 'go': if (this.phase !== 'show' || e.turn !== this.turn) return false; this.next(e.at); return true;
       case 'gone': {
@@ -104,10 +111,11 @@ export class Match {
       }
     }
   }
-  /** The time is over or all have it: points. Whoever drew gets the average of what the others got. */
+  /** The time is over or all have it: points. Whoever drew gets the average of what the others got; of two players only half of it, or they would always be even. */
   private close(at: number): void {
-    const n = this.set.way === 'table' ? 1 : this.guessers.length, sum = [...this.gains.values()].reduce((a, b) => a + b, 0);
-    if (this.set.way !== 'solo' && n && sum) this.gains.set(this.drawer, Math.round(sum / n / 5) * 5);
+    const n = this.set.way === 'table' ? 1 : this.guessers.length, sum = [...this.gains.values()].reduce((a, b) => a + b, 0), part = this.set.seats.length === 2 ? 0.5 : 1;
+    this.sheet!.won = sum; this.spent = at - this.since;
+    if (this.set.way !== 'solo' && n && sum) this.gains.set(this.drawer, Math.round((sum * part) / n / 5) * 5);
     this.gains.forEach((v, s) => this.points.set(s, (this.points.get(s) ?? 0) + v));
     this.phase = 'show'; this.since = at;
   }

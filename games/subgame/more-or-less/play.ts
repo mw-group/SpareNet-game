@@ -34,7 +34,7 @@ class Table {
   private seen: { phase: Phase | ''; turn: number; strip: string; people: string; lines: number } = { phase: '', turn: -1, strip: '', people: '', lines: -1 };
   private time = 0; private asked = { key: '', at: 0 }; private pen = { color: INKS[0], width: 0, rubber: false }; private strokeAt = 0; private wasLive = false; private sharedAt = 0; private newest = 0;
   private flash: Actor | null = null; private flashT = 0; private menu = false; private peek = false; private cable: Actor | null = null;
-  private auto: { strokes: Stroke[]; n: number; p: number; wait: number } | null = null; private drawings = new Map<number, Stroke[]>();
+  private auto: { strokes: Stroke[]; n: number; p: number; wait: number } | null = null; private doneAt = 0; private wiped: Stroke[][] = []; private drawings = new Map<number, Stroke[]>();
   private scratch: { volume: number; stop(): void } | null = null;
 
   constructor(private ctx: Ctx, set: Setup, at: number, room: Room | null) {
@@ -74,7 +74,7 @@ class Table {
   private take(e: Event): void {
     const m = this.match, was = m.phase, live = this.seen.turn === m.turn;
     if (!m.take(e)) return;
-    if (e.k === 'undo' || e.k === 'clear') { if (!this.mine && live && was === 'draw') { if (e.k === 'undo') this.board.undo(); else this.board.clear(); this.board.preview(m.drawer, null); } return; }
+    if (e.k === 'undo' || e.k === 'clear') { if (!this.mine && live && was === 'draw') { this.board.set([...m.sheet!.strokes]); this.board.preview(m.drawer, null); } return; }
     // What a player hears again after a reload happened long ago: no sounds for it.
     if (!live || ('at' in e && this.now() - e.at > 4)) return;
     if (e.k === 'try' && e.seat !== this.me) hear(this.ctx, 'pop', { volume: 0.4 });
@@ -132,7 +132,7 @@ class Table {
   /** Alone: the computer draws, line by line, as a hand would. */
   private robot(dt: number): void {
     const a = this.auto; if (!a || this.menu || this.match.phase !== 'draw') return;
-    if (a.n >= a.strokes.length) return;
+    if (a.n >= a.strokes.length) { this.doneAt ||= this.now(); return; }
     if ((a.wait -= dt) > 0) return;
     const s = a.strokes[a.n]; a.p += dt * 26;
     const k = Math.min(s.p.length, Math.floor(a.p) * 2);
@@ -144,7 +144,7 @@ class Table {
     const m = this.match, b = this.body, fresh = m.turn !== this.seen.turn || this.seen.phase === 'pass' || this.seen.phase === '';
     this.seen.phase = m.phase; this.seen.turn = m.turn; this.seen.strip = ''; this.seen.lines = -1; this.shown = -1;
     b.clear(); this.field?.remove(); this.field = null; this.board.pen = null; this.peek = false;
-    this.board.preview(m.drawer, null); this.board.preview('robot', null);
+    this.board.preview(m.drawer, null); this.board.preview('robot', null); this.doneAt = 0; this.wiped = m.wiped.map((q) => [...q]);
     if (m.phase === 'pass' || m.phase === 'pick') this.board.clear(); else this.board.set([...m.sheet!.strokes]);
     if (fresh && m.phase !== 'show') hear(this.ctx, 'turn', { volume: 0.5 });
     if (m.phase === 'pass') this.passing(); else if (m.phase === 'pick') this.picking(); else if (m.phase === 'draw') this.drawing(); else if (m.phase === 'show') this.showing();
@@ -175,6 +175,7 @@ class Table {
     if (m.hits.includes(this.me)) { this.won(); return; }
     this.field = this.ctx.ui.input({ anchor: 'center', dx: -56, dy: -122, width: 396, height: 52, size: 24, max: 40, placeholder: TEXT.guess[l], color: COLORS.ink, background: '#fffdf8', onEnter: () => this.guess() });
     b.button(204, -122, 104, 54, TEXT.send[l], () => this.guess(), 'small');
+    if (m.set.way === 'solo') b.button(0, -436, 200, 52, TEXT.skip[l], () => this.tell({ k: 'stop', turn: m.turn, at: this.now() }), 'small');
     if (this.ctx.input.device !== 'touch') this.field.focus();
   }
   private won(): void {
@@ -204,8 +205,11 @@ class Table {
     });
     WIDTHS.forEach((w, i) => { const x = 110 + i * 54, on = !p.rubber && p.width === i; b.button(x, -123, 50, 50, '', () => { p.width = i; p.rubber = false; again(); }, on ? 'keyOn' : 'key'); b.add(rect(this.ctx, x, -122, w + 3, w + 3, COLORS.ink, 72, (w + 3) / 2)); });
     b.sign(110, -177, 'i_eraser', 50, 'E', () => { p.rubber = !p.rubber; again(); }, p.rubber ? 'keyOn' : 'key');
-    b.sign(164, -177, 'i_undo', 50, '<', () => { if (!m.sheet?.strokes.length && !this.board.strokes.length) return; this.board.undo(); hear(this.ctx, 'undo', { volume: 0.5 }); if (this.room) this.room.send('e', { k: 'undo' }); else m.take({ k: 'undo' }); });
-    b.sign(218, -177, 'i_bin', 50, 'X', () => { this.board.clear(); hear(this.ctx, 'wipe', { volume: 0.5 }); if (this.room) this.room.send('e', { k: 'clear' }); else m.take({ k: 'clear' }); });
+    b.sign(164, -177, 'i_undo', 50, '<', () => {
+      // After the bin one step back brings the whole drawing out again.
+      if (this.board.strokes.length) this.board.undo(); else if (this.wiped.length) this.board.set(this.wiped.pop()!); else return;
+      hear(this.ctx, 'undo', { volume: 0.5 }); if (this.room) this.room.send('e', { k: 'undo' }); else m.take({ k: 'undo' }); });
+    b.sign(218, -177, 'i_bin', 50, 'X', () => { if (!this.board.strokes.length) return; this.wiped.push([...this.board.strokes]); this.board.clear(); hear(this.ctx, 'wipe', { volume: 0.5 }); if (this.room) this.room.send('e', { k: 'clear' }); else m.take({ k: 'clear' }); });
     if (m.set.way !== 'table') return;
     // At one device the others call out, and whoever was first is tapped.
     b.text(0, -232, TEXT.who[this.l], 18, { ...LIGHT, width: 520 });
@@ -219,10 +223,12 @@ class Table {
     b.plate(0, -278, 512, 344);
     b.text(0, -146, told(id, l), 36, { color: COLORS.red }); b.text(0, -180, others, 17, { font: 'device', color: COLORS.pale });
     const gains = [...m.gains].sort((p, q) => q[1] - p[1]);
-    b.text(0, -206, gains.length ? (m.hits.length > 1 && m.hits.length === m.guessers.length ? TEXT.everybody[l] : solo ? TEXT.right[l] : w!.text.length ? `${TEXT.drawnBy[l]} ${w!.text}` : '') : TEXT.nobody[l], 18, { font: w?.font ?? 'text' });
+    b.text(0, -206, gains.length ? (m.hits.length > 1 && m.hits.length === m.guessers.length ? TEXT.everybody[l] : solo ? TEXT.right[l] : w!.text.length ? `${TEXT.drawnBy[l]} ${w!.text}` : '') : TEXT[solo ? 'missed' : 'nobody'][l], 18, { font: w?.font ?? 'text' });
     const tall = m.set.way !== 'line', n = gains.length, cols = n > 4 ? 4 : n;
     gains.forEach(([s, v], i) => { const row = Math.floor(i / 4), inRow = Math.min(cols, n - row * 4), x = ((i % 4) - (inRow - 1) / 2) * 116, y = (n > 4 ? -258 : -282) - row * 92, q = who(m, s, l); b.cat(x, y, q.cat, n > 4 ? 62 : 88); b.text(x, y - (n > 4 ? 42 : 58), `+${v}`, n > 4 ? 20 : 25, { color: COLORS.teal }); if (s === m.drawer && has('i_pen')) b.picture(x + 32, y + 26, 'i_pen', 30, 30, 8); });
-    if (tall) b.button(0, -404, 240, 60, TEXT.next[l], () => this.tell({ k: 'go', turn: m.turn, at: this.now() }), 'primary');
+    const back = m.set.way === 'table' && n > 0;
+    if (tall) b.button(back ? 124 : 0, -404, back ? 200 : 240, 60, TEXT.next[l], () => this.tell({ k: 'go', turn: m.turn, at: this.now() }), 'primary');
+    if (back) b.button(-108, -404, 244, 54, TEXT.wrong[l], () => this.tell({ k: 'back', turn: m.turn, at: this.now() }), 'small');
   }
 
   // ───────── Rows that follow the match ─────────
@@ -245,7 +251,9 @@ class Table {
     });
   }
   private drawStrip(now: number): void {
-    const m = this.match, l = this.l, part = m.phase === 'draw' ? (now - m.since) / m.set.seconds : 0, open = part > 0.78 ? 2 : part > 0.55 ? 1 : 0;
+    const m = this.match, l = this.l, part = m.phase === 'draw' ? (now - m.since) / m.set.seconds : 0, idle = this.doneAt && m.phase === 'draw' ? now - this.doneAt : 0;
+    // Alone the letters come as soon as the computer has nothing more to draw.
+    const open = part > 0.78 || idle > 8 ? 2 : part > 0.55 || idle > 2 ? 1 : 0;
     const table = m.set.way === 'table', knows = m.phase === 'draw' && (table ? this.peek : this.mine || m.hits.includes(this.me));
     const word = m.phase !== 'draw' ? '' : knows ? (this.mine ? told(m.word, l) : said(m.word, m.set.tongue)) : table ? '?' : blanks(m.word, m.set.tongue, open, m.set.seed + m.turn), key = `${m.phase}${word}${m.turn}${knows}`;
     if (key === this.seen.strip) return;
@@ -266,7 +274,7 @@ class Table {
     if (m.lines.length === this.seen.lines) return;
     this.seen.lines = m.lines.length; p.clear();
     if (m.phase !== 'draw' || m.set.way === 'table') return;
-    const top = this.mine ? -222 : -166, room = top + 470, rows = Math.floor(room / 31), list = m.lines.slice(-rows);
+    const top = this.mine ? -222 : -166, room = top + (m.set.way === 'solo' ? 402 : 470), rows = Math.floor(room / 31), list = m.lines.slice(-rows);
     p.plate(0, top - room / 2, 512, room, 'row');
     if (!list.length) p.text(0, top - 30, TEXT[this.mine ? 'watch' : 'often'][l], 19, { font: 'text', color: COLORS.pale });
     list.forEach((q, i) => {
