@@ -1,0 +1,23 @@
+# Eight new games, ordered by the user on 12-24 01:23 JST ("六款全部开始" on a decision card, casual changed to three classics)
+
+Rules, tools and tests: GUIDE.md, all of it. Also engine/NEWS.md (new: dialog keys, input size; a safe area for phones will come).
+Every game: three languages, manual.json, cover, sounds by Codex (briefs tell the game's needs), keyboard + mouse + touch + pad, calm
+pictures (nothing shakes, flashes or strobes), original names, figures and art, own folder only, local commits in Chinese.
+Lessons of the outsider check, to be right from the start: help comes when it is needed and is also in the pause menu; no praise for
+0 stars; the end page says what to do next; quick taps in a dialog never hit what lies behind; small text in the plain font; nobody
+wins without doing anything.
+Notes to 00: first playable (so that I look), ready to list, or blocked. Nothing in between.
+
+3D: only through `art-tool/model.mjs` (figures and buildings made by Codex, see art-tool/models/courier.json and bramblepost/MODELS.md for
+style, budgets and acceptance). His permission covers the games rooftop-encore and night-porter as well as bramblepost, no others.
+
+| Id | Who | Category | Screen | What |
+|---|---|---|---|---|
+| rooftop-encore | 08 | rhythm | landscape | Dance battle on a rooftop stage of a cyberpunk night city: neon, holograms, a glowing floor. His words: "要求带有赛博朋克的科技感。角色在中间跳舞 可以多人连线比拼". The 3D dancer in the middle dances to the music. A row of arrows (4 directions, later 8) appears for each bar; press them in order, then strike once on the beat: perfect, good, fair, miss. Rows of perfects make the dance richer. Alone, against the computer, or 2 to 4 online by room code with all dancers on the stage and scores live. Light follows the beat SLOWLY, no strobe. Two dancers (a woman, a man), some outfits. The hard part is dancing that looks natural: weight, hips, arms, on the beat, moves that flow into each other. FIRST only this: one dancer, one song of 60 to 90 s, playable alone. Then a note to 00, the user looks at it before more is made. Then 2 songs, later 8. Genre only: no name, song, look or logo of a known dance game. |
+| klondike | 05 | casual | landscape | Pure classic solitaire, his words "纯 纸牌游戏": no twist, no story. Draw one or draw three, undo without end, hint, automatic finish, time and moves, statistics. Cards of our own drawing, large and readable on a phone held sideways, drag and tap-to-move both, smooth card movement. Tell whether a deal can be won (deal only solvable ones as a setting). |
+| spider | 05 | casual | landscape | Pure spider solitaire: 1, 2 or 4 suits, ten columns, the same card kit as klondike (own copy in the folder), undo, hint, statistics. |
+| minesweeper | 06 | casual | landscape | Pure minesweeper: beginner 9x9 10, intermediate 16x16 40, expert 30x16 99, own size. First click never a mine and opens an area. Flag by right click, long press or a flag switch; chord on numbers. On a phone the expert board can be moved and zoomed, no wrong taps. Best times. A setting "no guessing" that makes boards solvable by logic. Fine material for cells and numbers. |
+| cloud-tailor | 04 | dressup | portrait | A tailor's shop on the clouds. Guests tell where they go and how they feel; choose cut, cloth, pattern and trimmings, dress them, take a picture for the album. Clothes must really look good in every combination: that is the game. Free dressing mode without guests. People of all kinds, nothing revealing. |
+| small-weather | 09 | raising | portrait | Raise a small cloud for 30 days. How it is treated (walks, food, music, comfort, scolding) makes it a different weather with its own look and temper; about 10 grown forms, small stories, a book of forms. A life takes about 20 minutes, can be left and continued. No punishing by real time. |
+| night-porter | 02 | horror | landscape | 3D, first person. One night alone as porter of an empty hotel: walk the rounds with a lamp, look after the rooms until dawn; each round something is not as it was, and one must notice and do the right thing. Fear by quiet, sound and expectation: no blood, no flicker, no loud sudden screens. About 30 minutes, several endings. Rating 12 or 15. |
+| glass-acre | 01 | sandbox | landscape | A world in a glass box: pour sand, water and earth, plant, light, build small houses and bridges; materials behave, plants grow, small animals move in by themselves when they like the place. No goal, no loss; a book of who lives here, save several boxes, a picture to share. Must stay smooth on a phone. (01 also does the full rebuild after the safe area.) |
