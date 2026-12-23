@@ -122,9 +122,10 @@ export function savesPanel(d: Desk): void {
 }
 
 export function menuPanel(d: Desk): void {
-  const { s } = d, box = new Panel(s, 560, s.say('paused'), 560);
-  box.button(0, 130, 380, 90, s.say('resume'), 'red', 'resume', () => box.close());
-  box.button(0, 18, 380, 90, s.say('help'), 'blue', 'help', () => { box.close(); helpPanel(s, () => undefined); });
+  const { s } = d, box = new Panel(s, 560, s.say('paused'), 560), on = (): void => s.ctx.platform.mayLeave(false);
+  s.ctx.platform.mayLeave(true);
+  box.button(0, 130, 380, 90, s.say('resume'), 'red', 'resume', () => { box.close(); on(); });
+  box.button(0, 18, 380, 90, s.say('help'), 'blue', 'help', () => { box.close(); helpPanel(s, on); });
   box.button(0, -94, 380, 90, s.say('toTitle'), 'blue', 'title', () => { box.close(); d.leave(); });
 }
 
