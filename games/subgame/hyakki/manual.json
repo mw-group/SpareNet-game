@@ -6,7 +6,10 @@
       "Collect the souls that banished yokai leave behind. They raise your level.",
       "At each new level choose one of three: a new talisman or skill, or a stronger one that you already have.",
       "What stands in the yard blocks the way, and most yokai must walk around it too. Come close to a stone lantern that is out and it catches fire: it throws back and burns the yokai near it, then goes out after a while.",
-      "A touch by a yokai costs health. The run ends when none is left."
+      "A touch by a yokai costs health. The run ends when none is left.",
+      "Two on one device: Red uses W A S D and Blue the arrow keys, or each has a gamepad. On a touch screen Red drags on the left half and Blue on the right half.",
+      "Two online: one opens a room, the other enters the room code or opens the link.",
+      "For two there are more yokai, and stronger ones. Every soul counts for both, so you reach each level together, but each chooses their own powers. If your partner falls, stand beside them for three seconds to help them up. If both are down, the night is lost. Nights for two have a ranking of their own."
     ],
     "controls": [
       {
@@ -28,7 +31,8 @@
       "Walk through the shrine gate: the ink in the air vanishes, yokai near it are thrown back and you run faster for a moment. Yokai on foot cannot pass the gate.",
       "Lead lantern and umbrella yokai to the well and they fall in. After five of them a large soul rises from it.",
       "Go near the jizo statue when you are hurt to get a little health back. Rocks, lanterns and the well stop ink shots.",
-      "When the Lord of the Night charges, stand behind a stone lantern or a mossy rock. If he runs into it he is dazed and takes more damage."
+      "When the Lord of the Night charges, stand behind a stone lantern or a mossy rock. If he runs into it he is dazed and takes more damage.",
+      "Do not drift too far apart, so that you can reach your partner in time."
     ]
   },
   "ja": {
@@ -38,7 +42,10 @@
       "はらった妖怪が落とす魂を集めると、レベルが上がります。",
       "レベルが上がるたびに、3つの中から1つを選びます。新しい札や技をふやすことも、今あるものを強くすることもできます。",
       "庭に立っているものは通れません。歩く妖怪もよけて通ります。消えた石灯籠に近づくと火がともり、まわりの妖怪をはじいて焼きます。しばらくすると消えます。",
-      "妖怪にふれると体力がへります。体力がなくなると終わりです。"
+      "妖怪にふれると体力がへります。体力がなくなると終わりです。",
+      "1台で2人：赤は W A S D、青は矢印キー、またはゲームパッドを1人に1台。タッチ画面では、赤が左半分、青が右半分をドラッグします。",
+      "ネットで2人：1人がルームをひらき、もう1人がルーム番号を入力するか、リンクを開きます。",
+      "2人のときは妖怪がふえ、強くなります。拾った魂は2人のものになり、レベルは同時に上がり、力はそれぞれが選びます。相棒が倒れたら、そばに3秒立つと起こせます。2人とも倒れると負けです。2人の成績には専用のランキングがあります。"
     ],
     "controls": [
       {
@@ -60,7 +67,8 @@
       "鳥居をくぐると、飛んでいる墨が消え、近くの妖怪がはじかれ、しばらく足が速くなります。歩く妖怪は鳥居を通れません。",
       "提灯と傘の妖怪は、井戸にさそいこむと落ちます。5体落ちると大きな魂が出てきます。",
       "けがをしたときにお地蔵さまに近づくと、体力が少しもどります。岩、灯籠、井戸は墨の弾をふせぎます。",
-      "夜の主が突進してきたら、石灯籠か苔のついた岩のうしろへ。ぶつかると目を回し、そのあいだは大きなダメージをあたえられます。"
+      "夜の主が突進してきたら、石灯籠か苔のついた岩のうしろへ。ぶつかると目を回し、そのあいだは大きなダメージをあたえられます。",
+      "2人ではなれすぎないようにしましょう。相棒が倒れたとき、すぐに助けられます。"
     ]
   },
   "zh": {
@@ -70,7 +78,10 @@
       "捡起被驱散的妖怪留下的魂，等级就会上升。",
       "每升一级，从三个里选一个：新的符或本领，或者把已有的变强。",
       "院子里立着的东西挡路，在地上走的妖怪也得绕开。靠近熄灭的石灯笼就会点着，烧到周围的妖怪并把它们弹开，过一会儿熄灭。",
-      "碰到妖怪会掉体力，体力没有了就结束。"
+      "碰到妖怪会掉体力，体力没有了就结束。",
+      "同一台设备 2 人：红衣用 W A S D、青衣用方向键，或者每人一个手柄；在触屏上，红衣在屏幕左半边拖动，青衣在右半边。",
+      "网上 2 人：一个人开房间，另一个人输入房间号或打开链接。",
+      "两人时妖怪更多也更强。捡到的魂两人都算，等级一起升，本领各选各的。同伴倒下了，在旁边站三秒就能扶起来；两人都倒下，这一夜就输了。两人的成绩有单独的排行榜。"
     ],
     "controls": [
       {
@@ -92,7 +103,8 @@
       "穿过鸟居：空中的墨弹消失，身边的妖怪被弹开，脚步变快一会儿。在地上走的妖怪过不了鸟居。",
       "把灯笼妖和伞妖引到水井边，它们会掉进去。掉进五只，井里会浮出一个大魂。",
       "受伤时走近地藏能恢复一点体力。石头、灯笼和水井能挡住墨弹。",
-      "夜之主冲过来时躲到石灯笼或长青苔的石头后面，它撞上去会晕一会儿，这时受到的伤害更大。"
+      "夜之主冲过来时躲到石灯笼或长青苔的石头后面，它撞上去会晕一会儿，这时受到的伤害更大。",
+      "两人不要离得太远，同伴倒下时才来得及去扶。"
     ]
   }
 }

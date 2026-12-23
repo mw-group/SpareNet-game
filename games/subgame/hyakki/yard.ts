@@ -30,33 +30,40 @@ export interface Prop {
   x: number; y: number; ground: number;
   /** Seconds it goes on working, seconds until it can be used again, and how many yokai the well has taken. */
   on: number; rest: number; taken: number; tick: number;
+  /** Which hero lit it. */
+  by: number;
 }
-/** Things stand in cells, one to a cell at most, so there is always a way through. The field repeats after COLS × ROWS cells. */
-const COLS = 3, ROWS = 4;
-export const YARD_W = 960, YARD_H = 1200;
+/**
+ * Things stand in cells of 320 × 300, one to a cell at most, so there is always a way through. The field repeats after
+ * COLS × ROWS cells. Two heroes may walk apart, so theirs is larger and holds more of everything.
+ */
+export interface Field { cols: number; rows: number; first: number; more: Partial<Record<PropKind, number>> }
+export const ONE: Field = { cols: 3, rows: 4, first: 7, more: {} };
+export const TWO: Field = { cols: 4, rows: 8, first: 17, more: { stoneLantern: 8, torii: 2, well: 2, jizo: 2, mossrock: 8, stump: 6 } };
+const CELL_W = 320, CELL_H = 300;
 
-export function layYard(random: { range(a: number, b: number): number; shuffle<T>(list: T[]): T[] }): Prop[] {
+export function layYard(random: { range(a: number, b: number): number; shuffle<T>(list: T[]): T[] }, field = ONE): Prop[] {
+  const { cols, rows, first, more } = field;
   const kinds: PropKind[] = [];
-  for (const k of Object.keys(PROPS) as PropKind[]) for (let i = 0; i < PROPS[k].count; i++) kinds.push(k);
-  // Cell 7 lies just above the start: the first thing the player meets is a lantern.
+  for (const k of Object.keys(PROPS) as PropKind[]) for (let i = 0; i < (more[k] ?? PROPS[k].count); i++) kinds.push(k);
+  // The first cell lies just above the start: the first thing the player meets is a lantern.
   const rest = random.shuffle(kinds.slice(1));
-  const cw = YARD_W / COLS, ch = YARD_H / ROWS;
   const list: Prop[] = [];
-  for (let cell = 0; cell < COLS * ROWS; cell++) {
-    const kind = cell === 7 ? kinds[0] : rest.pop();
+  for (let cell = 0; cell < cols * rows; cell++) {
+    const kind = cell === first ? kinds[0] : rest.pop();
     if (!kind) continue;
-    const col = cell % COLS, row = Math.floor(cell / COLS);
+    const col = cell % cols, row = Math.floor(cell / cols);
     const def = PROPS[kind];
-    const x = (col - 1 + (row % 2 ? 0.5 : 0)) * cw + random.range(-46, 46), ground = (row - 1.5) * ch + random.range(-30, 30);
-    list.push({ kind, def, x, y: ground + def.foot, ground, on: 0, rest: 0, taken: 0, tick: 0 });
+    const x = (col - 1 + (row % 2 ? 0.5 : 0)) * CELL_W + random.range(-46, 46), ground = (row - (rows - 1) / 2) * CELL_H + random.range(-30, 30);
+    list.push({ kind, def, x, y: ground + def.foot, ground, on: 0, rest: 0, taken: 0, tick: 0, by: 0 });
   }
   return list;
 }
 
 const wrap = (v: number, mid: number, span: number): number => v - Math.round((v - mid) / span) * span;
 /** Keeps every thing within half a field of the camera. */
-export function placeYard(list: Prop[], cx: number, cy: number): void {
-  for (const p of list) { p.x = wrap(p.x, cx, YARD_W); p.y = wrap(p.y, cy, YARD_H); p.ground = p.y - p.def.foot; }
+export function placeYard(list: Prop[], cx: number, cy: number, field = ONE): void {
+  for (const p of list) { p.x = wrap(p.x, cx, field.cols * CELL_W); p.y = wrap(p.y, cy, field.rows * CELL_H); p.ground = p.y - p.def.foot; }
 }
 
 const spot = { x: 0, y: 0 };
