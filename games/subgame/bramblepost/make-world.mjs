@@ -1,6 +1,6 @@
 // Makes the ground of Bramblepost out of land.ts and things.ts: blocks of 100 m at two levels of detail with their light and
 // colours, and the map. Run after every change of those two files:
-//   node make-world.mjs [land]     (land: 1 or 2; Node 22.18 or newer reads .ts files by itself)
+//   node make-world.mjs [land]     (land: 1, 2 or 3; Node 22.18 or newer reads .ts files by itself)
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { deflateSync } from 'node:zlib';
 import { registerHooks } from 'node:module';
@@ -16,7 +16,7 @@ const { nature, built, SHAPES } = await import('./things.ts');
 const g = new Ground(), N = g.n, trees = nature(g), houses = built(g);
 const rgb = (t) => [1, 3, 5].map((i) => parseInt(t.slice(i, i + 2), 16) / 255), mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 // The second land is grey, violet and moss green.
-const PALETTE = { 2: { grass: '#7f9455', grass2: '#9aa862', deep2: '#5f7f52', gold: '#b9a566', heath: '#b0949c', heath2: '#bda39c', heather: '#ab919c', long: '#9a8a86', dry: '#a3a468', dry2: '#8f9c60', wood: '#6b7d48', wood2: '#8a8f4e', path: '#b8ada0', rock: '#9aa1a9', rock2: '#7d848f', sand: '#8d7d6c', wet: '#5f564f', deep: '#35505c', slate: '#949ca8', stone: '#a5a9b0' } };
+const PALETTE = { 3: { grass: '#a9bd6a', grass2: '#c3cc7c', deep2: '#8fae66', gold: '#e6cf86', long: '#b9b06a', dry: '#dcc98a', dry2: '#cbbf7a', wood: '#9aa860', wood2: '#b5ad6c', path: '#d8bd90', rock: '#b3a184', rock2: '#97907c', sand: '#ecdcae', wet: '#c9b98c', deep: '#3f9a98', stone: '#c9b68c' }, 2: { grass: '#7f9455', grass2: '#9aa862', deep2: '#5f7f52', gold: '#b9a566', heath: '#b0949c', heath2: '#bda39c', heather: '#ab919c', long: '#9a8a86', dry: '#a3a468', dry2: '#8f9c60', wood: '#6b7d48', wood2: '#8a8f4e', path: '#b8ada0', rock: '#9aa1a9', rock2: '#7d848f', sand: '#8d7d6c', wet: '#5f564f', deep: '#35505c', slate: '#949ca8', stone: '#a5a9b0' } };
 const C = Object.fromEntries(Object.entries({ grass: '#7fb34a', grass2: '#a9cf58', deep2: '#569a50', gold: '#e2d267', heather: '#a48fb0', long: '#8aa845', dry: '#bfd05c', dry2: '#a6c655', wood: '#6c9c4e', wood2: '#8fa852', path: '#cfae7c', rock: '#9a9088', rock2: '#7f7a80', sand: '#e2cf9c', wet: '#a99a72', deep: '#3f7f86', field: '#a98352', thorn: '#5b4350', stone: '#b9ae98', heath: '#8f62a0', heath2: '#a97fb4', peat: '#6b5a4c', slate: '#8c97ac', ...PALETTE[id] }).map(([k, v]) => [k, rgb(v)]));
 
 // Light: the sun stands in the south-west, not too high; hills throw soft shadows.
@@ -30,9 +30,9 @@ function shadow(x, y, z) {
 const dark = new Float32Array(N * N);
 for (const p of [...trees, ...houses]) {
   const s = SHAPES[p.model]; if (!s) continue;
-  const tree = /oak|pine|birch|old|bent/.test(p.model), r = (tree ? { oak: 3.1, pine: 2.2, birch: 2.2, old: 9, 'm2-bent': 2.2 }[p.model] : Math.max(...s.map((q) => Math.hypot(q[1], q[2]) + Math.max(q[3], q[4]))) + 0.6) * p.size;
+  const tree = /oak|pine|birch|old|bent/.test(p.model), r = (tree ? { oak: 3.1, pine: 2.2, birch: 2.2, old: 9, 'm2-bent': 2.2, 'm3-pine': 2.8 }[p.model] : Math.max(...s.map((q) => Math.hypot(q[1], q[2]) + Math.max(q[3], q[4]))) + 0.6) * p.size;
   // A low sun: everything throws a long shade over the ground to the north-east.
-  const flat = Math.hypot(L[0], L[2]), ux = -L[0] / flat, uz = -L[2] / flat, tall = (tree ? { oak: 6, pine: 7, birch: 6, old: 11, 'm2-bent': 5 }[p.model] : Math.max(...s.map((q) => q[7] ?? q[6]))) * p.size;
+  const flat = Math.hypot(L[0], L[2]), ux = -L[0] / flat, uz = -L[2] / flat, tall = (tree ? { oak: 6, pine: 7, birch: 6, old: 11, 'm2-bent': 5, 'm3-pine': 5.5 }[p.model] : Math.max(...s.map((q) => q[7] ?? q[6]))) * p.size;
   const far = Math.min(24, (tall * flat) / L[1]), wide = r * (tree ? 0.72 : 0.8), reach = far + r + 2;
   if (p.model === 'bridge' || p.model === 'pier' || p.model === 'briar') continue;
   for (let j = Math.floor((p.z - reach + EDGE) / CELL); j <= (p.z + reach + EDGE) / CELL; j++) for (let i = Math.floor((p.x - reach + EDGE) / CELL); i <= (p.x + reach + EDGE) / CELL; i++) {
@@ -120,7 +120,7 @@ for (let v = 0; v < M; v++) for (let u = 0; u < M; u++) {
 const spot = (u, v, r, c, a = 1) => { for (let j = Math.max(0, Math.floor(v - r)); j <= Math.min(M - 1, v + r); j++) for (let i = Math.max(0, Math.floor(u - r)); i <= Math.min(M - 1, u + r); i++) { const d = Math.hypot(i + 0.5 - u, j + 0.5 - v); if (d > r) continue; const o = j * (M * 4 + 1) + 1 + i * 4, k = a * soft(r, r - 1.2, d); for (let q = 0; q < 3; q++) px[o + q] = Math.round(px[o + q] * (1 - k) + c[q] * 255 * k); } };
 const uv = (p) => [((p.x + EDGE) / (2 * EDGE)) * M, ((EDGE - p.z) / (2 * EDGE)) * M];
 for (const p of trees) if (/oak|pine|birch|bent/.test(p.model)) { const [u, v] = uv(p); spot(u, v, 3.4, rgb('#5f7a4a'), 0.75); spot(u - 0.8, v - 1, 1.8, rgb('#8aa564'), 0.8); }
-for (const p of houses) if (/house|station|mill|tower|light|hut|hall$|wall|winder|pump|slab-c/.test(p.model)) { const [u, v] = uv(p), wall = /wall|slab/.test(p.model); spot(u, v, wall ? 3 : 6, INK); spot(u, v, wall ? 1.6 : 4.4, rgb(p.model === 'briar' ? '#7d4660' : /wall|hall|tower|winder|pump|slab/.test(p.model) ? '#d8c9ac' : '#d2694a')); }
+for (const p of houses) if (/house|station|mill|tower|light|hut|hall$|wall|winder|pump|slab-c|seamark|room|gate|wreck/.test(p.model)) { const [u, v] = uv(p), wall = /wall|slab/.test(p.model); spot(u, v, wall ? 3 : 6, INK); spot(u, v, wall ? 1.6 : 4.4, rgb(p.model === 'briar' ? '#7d4660' : /wall|hall|tower|winder|pump|slab|seamark|room|gate|wreck/.test(p.model) ? '#d8c9ac' : '#d2694a')); }
 png('map' + tag, M, px);
 
 // The grain of the ground: short soft strokes, nearly white, the same at both ends so that it can be repeated.
