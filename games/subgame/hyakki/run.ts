@@ -21,7 +21,7 @@ import { around, behind, blocks, layYard, ONE, placeYard, slide, TWO, type Prop 
 /** How much more comes for two: time between new yokai, how many at once, their health, that of the great ones, and the souls for a level. */
 const MANY = { every: 0.6, cap: 1.6, hp: 1.3, elite: 1.5, boss: 1.9, need: 1.75 };
 /** How far two may be apart, at one device and over the network. */
-const ROPE = { near: { x: 540, y: 900 }, far: { x: 500, y: 840 } };
+const ROPE = { near: { x: 540, y: 850 }, far: { x: 500, y: 840 } };
 /** Standing this close for so many seconds helps the other up. */
 const HELP_REACH = 74, HELP_SECONDS = 3;
 /** Seconds to choose a power while somebody waits at another machine. */
@@ -1084,7 +1084,8 @@ export class Run {
     const cam = this.ctx.camera, to = this.two && !this.link ? this.middle() : this.me;
     const k = 1 - Math.exp(-dt * 9);
     cam.x += (to.x - cam.x) * k;
-    cam.y += (to.y - cam.y) * k;
+    // Two at one device may stand at opposite edges: the upper one is kept clear of the plates.
+    cam.y += (to.y + (this.two && !this.link ? 45 : 0) - cam.y) * k;
     for (const g of this.ground) { g.a.x = g.x = wrap(g.x, cam.x, 1536); g.a.y = g.y = wrap(g.y, cam.y, 2048); }
     this.dark.x = this.red.x = this.flies.x = cam.x; this.dark.y = this.red.y = this.flies.y = cam.y;
     if (this.red.alpha > 0) this.red.alpha = Math.max(0, this.red.alpha - dt * 1.6);
