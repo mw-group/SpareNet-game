@@ -107,7 +107,9 @@ const taken = {};
 for (const p of all) {
   const on = p.lands ?? lands;
   let found = null;
-  for (let y = 0; y < SIZE && !found; y += p.size) for (let x = 0; x < SIZE && !found; x += p.size) if (on.every((l) => (taken[l] ??= []).every((q) => x >= q.x + q.size || q.x >= x + p.size || y >= q.y + q.size || q.y >= y + p.size))) found = { x, y };
+  // Quarter by quarter, so that small ones fill one corner and leave whole quarters for the large.
+  const side = SIZE / p.size, bits = (k) => { let v = 0; for (let b = 0; b < 8; b++) v |= ((k >> (2 * b)) & 1) << b; return v; };
+  for (let k = 0; k < side * side && !found; k++) { const x = bits(k) * p.size, y = bits(k >> 1) * p.size; if (on.every((l) => (taken[l] ??= []).every((q) => x >= q.x + q.size || q.x >= x + p.size || y >= q.y + q.size || q.y >= y + p.size))) found = { x, y }; }
   if (!found) stop(`no room left on the sheet for ${p.from} (${p.size})`);
   Object.assign(p, found);
   // The white corner belongs to nobody.

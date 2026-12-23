@@ -4,7 +4,12 @@
   "sets": [
     {"from": "art-tool/models/courier/out", "own": 1024, "files": {"hero": "courier"}},
     {"from": "art-tool/models/pim/out", "own": 512, "files": {"pim": "pim"}},
+    {"from": "art-tool/models/tobit/out", "own": 512, "files": {"tobit": "tobit"}},
+    {"from": "art-tool/models/odila/out", "own": 512, "files": {"odila": "odila"}},
     {"from": "art-tool/models/village-house/out", "sheet": 1024, "far": 256, "lands": [1], "files": {"house-a": "village-house", "far-house-a": "village-house-far"}},
-    {"from": "art-tool/models/l1-houses/out", "sheet": 1024, "lands": [1], "files": {"house-b": "house-b", "far-house-b": "house-b-far", "house-c": "house-c", "far-house-c": "house-c-far", "station": "station", "far-station": "station-far", "hut": "hut", "far-hut": "hut-far", "stall": "stall"}}
+    {"from": "art-tool/models/l1-houses/out", "sheet": 1024, "lands": [1], "files": {"house-b": "house-b", "far-house-b": "house-b-far", "house-c": "house-c", "far-house-c": "house-c-far", "station": "station", "far-station": "station-far", "hut": "hut", "far-hut": "hut-far", "stall": "stall"}},
+    {"from": "art-tool/models/l1-hall/out", "sheet": 1024, "lands": [1], "files": {"tower": "tower", "far-tower": "tower-far", "hall": "hall", "far-hall": "hall-far", "mill": "mill", "far-mill": "mill-far", "sails": "sails", "far-sails": "sails-far", "light": "light", "far-light": "light-far", "hall-roof": "hall-roof", "door-hall": "door-hall"}},
+    {"from": "art-tool/models/l1-trees/out", "sheet": 512, "files": {"oak": "oak", "far-oak": "oak-far", "pine": "pine", "far-pine": "pine-far", "birch": "birch", "far-birch": "birch-far", "old": "old", "far-old": "old-far", "snag": "snag", "far-snag": "snag-far", "briar": "briar", "far-briar": "briar-far", "bush": "bush"}},
+    {"from": "art-tool/models/l1-stones/out", "sheet": 512, "files": {"wall-long": "wall-long", "far-wall-long": "wall-long-far", "wall-end": "wall-end", "far-wall-end": "wall-end-far", "rock-c": "rock-c", "far-rock-c": "rock-c-far", "bridge": "bridge", "far-bridge": "bridge-far", "pier": "pier", "far-pier": "pier-far", "gate": "gate", "far-gate": "gate-far", "wall-low": "wall-low", "pillar": "pillar", "stub": "stub", "plinth": "plinth", "menhir": "menhir", "rock-a": "rock-a", "rock-b": "rock-b", "fence": "fence", "sign": "sign"}}
   ]
 }

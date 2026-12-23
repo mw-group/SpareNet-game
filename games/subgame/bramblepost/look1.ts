@@ -9,9 +9,10 @@ import type { World } from './world';
 const DEG = 180 / Math.PI;
 export function view(s: Scene, w: World): View {
   const g = s.stage, mill = w.houses.find((p) => p.model === 'mill')!, a = mill.ry / DEG, out = 3.45 * mill.size;
-  const sails = g.add('sails', { x: mill.x + Math.sin(a) * out, y: mill.y + 8.6 * mill.size, z: mill.z + Math.cos(a) * out, ry: mill.ry });
+  const sails = g.add(s.wrap('sails'), { x: mill.x + Math.sin(a) * out, y: mill.y + 8.6 * mill.size, z: mill.z + Math.cos(a) * out, ry: mill.ry });
   const lamp = w.houses.find((p) => p.model === 'light')!, ray = (wide: number, alpha: string): Part => ({ kind: 'plate', points: [[-0.3, 0], [0.3, 0], [wide, 70], [-wide, 70]], depth: 0.02, color: '#fff0b8' + alpha, bright: true, turn: [90, 0, 0] });
   g.model('beam', [ray(4, '58'), ray(8, '30'), { kind: 'sphere', radius: 0.75, color: '#fff3c8e0', bright: true }], 'glow'); const beam = g.add('beam', { x: lamp.x, y: lamp.y + 12 * lamp.size, z: lamp.z, visible: false });
+  let far = false;
   return {
     lit(pane) {
       const house = (b: number, c: number, high: boolean, x: number): Part[] => [...pane(x, 1.5, c, 0.8, 0.9), ...pane(0, 1.5, -c, 0.8, 0.9, 180), ...pane(b, 1.5, 0, 0.8, 0.9, 90), ...(high ? [...pane(x, 3.3, c, 0.7, 0.8), ...pane(-x, 3.3, c, 0.7, 0.8)] : [])];
@@ -25,6 +26,7 @@ export function view(s: Scene, w: World): View {
       return r > (wood ? 0.9 : 0.965) || (long > 0.05 && r > 0.86) ? ['tuft', 0.9 + roll * 0.55, color] : null;
     },
     update() {
+      const away = Math.hypot(sails.x - w.hero.x, sails.z - w.hero.z) > (far ? 72 : 80); if (away !== far) { far = away; sails.model(s.wrap(far ? 'far-sails' : 'sails')); }
       sails.rz = w.did('heart-hill') ? (s.now * 24) % 360 : 0;
       show(beam, dark(w.clock) && w.did('heart-shore')); beam.ry = (s.now * 14) % 360;
     },

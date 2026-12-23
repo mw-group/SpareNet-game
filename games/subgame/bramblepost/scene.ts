@@ -15,10 +15,10 @@ import { briarOf, type World } from "./world";
 const DEG = 180 / Math.PI;
 const CELL = 50, CELLS = (2 * EDGE) / CELL, TURF = 16;
 /** Nearer than this the full scenery is shown, beyond it only what is large. */
-const NEAR = 50, FAR_SHAPE: Record<string, string> = { oak: "far-oak", pine: "far-pine", birch: "far-birch", snag: "far-snag", "house-a": "far-house-a", "house-b": "far-house-b", "house-c": "far-house-c", station: "far-station", hut: "far-hut", "m2-slab-c": "m2-far-slab" };
+const NEAR = 50, FAR_SHAPE: Record<string, string> = { "m2-slab-c": "m2-far-slab" };
 const FAR_TOO = /^(rock-c|old|house|station|mill|tower|light|hall|wall-long|wall-end|hut|bridge|pier|menhir|briar|m2-slab-a|m2-pump|m2-mouth|m2-wall-(long|end)|m2-crane|m2-gatepost|m2-heap)/;
 /** What stands far away in the place of a model: a file of its own, or the model itself if it is large. */
-const farOf = (m: string, more?: RegExp): string => { const q = m.replace(/^(m\d-)/, "$1far-"); return FAR_SHAPE[m] ?? (q !== m && MODELS[q] ? q : FAR_TOO.test(m) || more?.test(m) ? m : ""); };
+const farOf = (m: string, more?: RegExp): string => { const q = /^m\d-/.test(m) ? m.replace(/^(m\d-)/, "$1far-") : "far-" + m; return FAR_SHAPE[m] ?? (q !== m && MODELS[q] ? q : FAR_TOO.test(m) || more?.test(m) ? m : ""); };
 /** The figure of every kind of foe, how many of a kind are drawn at the same time, metres per second at which its walk looks right. */
 const FIGURES: Record<FoeKind, [model: string, most: number, stride: number]> = { thornling: ["thornling", 6, 1.3], stump: ["stump", 2, 1.6], crab: ["m2-crab", 3, 1.9], lantern: ["m2-lantern", 3, 1.3], pincer: ["m3-crab", 3, 1.9], gull: ["m3-gull", 4, 1.3], boar: ["m4-boar", 3, 1.9], owl: ["m4-owl", 3, 1.3] };
 /** The marks on the ground before a blow; a kind of blow without one of its own gets that of the leap. */
@@ -70,7 +70,7 @@ export class Scene {
   hero: Thing; private horn: Thing; private kite: Thing; private shade: Thing; private heroClip = ""; private leanX = 0; private leanZ = 0; private lastYaw = 0;
   private slash: Thing; private slashIn: Thing; private slashT = 9; private slashLong = 0.2;
   private ground: { by: Thing[]; x: number; z: number; now: number }[] = [];
-  private clouds: { it: Thing; a: number; y: number; far: number }[] = []; private flock: { body: Thing; l: Thing; r: Thing }[] = []; private briars: { it: Thing; id: string; x: number; z: number; y: number; sink: number }[] = [];
+  private clouds: { it: Thing; a: number; y: number; far: number }[] = []; private flock: { body: Thing; l: Thing; r: Thing }[] = []; private briars: { it: Thing; id: string; x: number; z: number; y: number; sink: number; far: boolean }[] = [];
   private cells: { x: number; z: number; pieces: Piece[]; near: Thing | null; far: Thing | null; hasNear: boolean; hasFar: boolean; shown: boolean }[] = [];
   /** Four cells drawn as one, where all four are far away. */
   private blocks: { x: number; z: number; cells: Scene["cells"]; it: Thing | null; has: boolean }[] = [];
@@ -134,10 +134,10 @@ export class Scene {
       if (s.kind === "person") { o.it = g.add(s.model ?? (land === 1 ? s.id : `m${land}-${s.id === "pepper" ? "goat" : s.id}`), { x: s.x, y, z: s.z, ry }); o.extra = g.add("shade", { x: s.x, y: y + 0.04, z: s.z, rx: 90, scale: 1.2 }); }
       if (s.kind === "read" && s.model) o.it = g.add(s.model, { x: s.x, y, z: s.z, ry });
       if (s.kind === "dummy") o.it = g.add("dummy", { x: s.x, y, z: s.z, ry });
-      if (s.kind === "heart" && !world.did(s.id)) { const [bx, by, bz, bry, size] = briarOf(s, world.ground), it = g.add("briar", { x: bx, y: by, z: bz, ry: bry }); it.scale(size); this.briars.push({ it, id: s.id, x: bx, z: bz, y: by, sink: 0 }); }
+      if (s.kind === "heart" && !world.did(s.id)) { const [bx, by, bz, bry, size] = briarOf(s, world.ground), it = g.add(this.wrap("briar"), { x: bx, y: by, z: bz, ry: bry }); it.scale(size); this.briars.push({ it, id: s.id, x: bx, z: bz, y: by, sink: 0, far: false }); }
       if (s.kind === "bell") { o.it = g.add("bell", { x: s.x, y, z: s.z, ry }); o.extra = g.add("bell-cup", { x: s.x, y: y + 1.84, z: s.z, ry }); }
       if (s.kind === "heart") { o.model = world.did(s.id) ? "bloom" : "heart"; o.it = g.add(this.wrap(o.model), { x: s.x, y, z: s.z }); }
-      if (s.kind === "door" || s.kind === "gate") { o.it = g.add(s.kind === "door" ? "door-hall" : "gate", { x: s.x, y, z: s.z, ry }); if (world.did(s.id)) o.it.visible = false; }
+      if (s.kind === "door" || s.kind === "gate") { o.it = g.add(this.wrap(s.kind === "door" ? "door-hall" : "gate"), { x: s.x, y, z: s.z, ry }); if (world.did(s.id)) o.it.visible = false; }
       if (s.kind === "horn") { o.it = g.add("horn", { x: s.x, y: y + 1.1, z: s.z, visible: !world.deeds.horn }); o.it.scale(2.2); }
       o.it ??= this.view.spot?.(s, y) ?? null; this.spots.set(s.id, o);
     }
@@ -151,7 +151,7 @@ export class Scene {
     // The houses stand mirrored as against their files.
     // The painted houses have warm panes of their own: they need only a breath of light on top.
     const core = land === 1 ? "#ffb85060" : "#ffd27ae0";
-    const pane = (left: number, y: number, z: number, w: number, h: number, to = 0): Part[] => { const x = -left, turn = -to, a = turn / DEG, c = (q: number, up: number, color: string): Part => ({ kind: "plate", points: [[-w * q, -h * q], [w * q, -h * q], [w * q, h * q], [-w * q, h * q]], depth: 0.01, color, bright: true, at: [x + Math.sin(a) * up, y, z + Math.cos(a) * up], turn: [0, turn, 0] }); return [c(0.46, 0.1, core), c(0.62, 0.14, "#ffb24a50"), c(0.95, 0.18, "#ff9a3a22")]; };
+    const pane = (left: number, y: number, z: number, w: number, h: number, to = 0): Part[] => { const x = -left, turn = -to, a = turn / DEG, c = (q: number, up: number, color: string): Part => ({ kind: "plate", points: [[-w * q, -h * q], [w * q, -h * q], [w * q, h * q], [-w * q, h * q]], depth: 0.01, color, bright: true, at: [x + Math.sin(a) * up, y, z + Math.cos(a) * up], turn: [0, turn, 0] }); return land === 1 ? [c(0.46, 0.1, core)] : [c(0.46, 0.1, core), c(0.62, 0.14, "#ffb24a50"), c(0.95, 0.18, "#ff9a3a22")]; };
     const LIT = this.view.lit?.(pane) ?? {};
     for (const p of world.houses) if (LIT[p.model]) { const n = "lit-" + p.model; g.model(n, LIT[p.model], "glow"); const it = g.add(n, { x: p.x, y: p.y, z: p.z, ry: p.ry, visible: false }); it.scale(p.size); this.lit.push({ it, x: p.x, z: p.z }); }
     if (world.did("home5")) this.roses = new Roses(this, world, true);
@@ -162,8 +162,8 @@ export class Scene {
   }
   /** The brambles open into roses. */
   bloom(): void { this.roses ??= new Roses(this, this.world, false); }
-  /** Placed files cannot change into one another, built models can. */
-  private wrap(name: string): string { this.stage.model("+" + name, [{ kind: "glb", name, bright: true }]); return "+" + name; }
+  /** Placed files cannot change into one another, built models can; and only these take their texture from the sheet. */
+  wrap(name: string): string { this.stage.model("+" + name, [{ kind: "glb", name, bright: true }], PAINTED.has(name) ? this.sheet : {}); return "+" + name; }
 
   // ───────── the land ─────────
   /** What lies on the blocks: the land's one sheet of textures, if it has one. */
@@ -357,7 +357,7 @@ export class Scene {
       const a = t * 0.13 - i * 0.16 - (i % 2) * 0.05, R = 46 + (i % 3) * 5, [fx, fz] = region().flock ?? [0, 0], x = fx + Math.sin(a) * R, z = fz + Math.cos(a) * R, on = Math.hypot(x - h.x, z - h.z) < 190 && this.seen(x, z, 4); o.body.visible = on; if (!on) return;
       const beat = Math.sin(t * 3.4 + i * 1.3) * 26 * Math.max(0, Math.sin(t * 0.5 + i)) + 14; o.body.x = x; o.body.z = z; o.body.y = 35 + i * 1.6 + Math.sin(t * 0.4 + i) * 2; o.body.ry = a * DEG + 90; o.body.rz = -14; o.l.rz = beat; o.r.rz = -beat;
     });
-    for (const b of this.briars) { const d = Math.hypot(b.x - h.x, b.z - h.z); if (w.did(b.id)) { b.sink += dt * 3.2; b.it.y = b.y - b.sink; } b.it.visible = b.sink < 18 && d < 430 && this.seen(b.x, b.z, 9); }
+    for (const b of this.briars) { const d = Math.hypot(b.x - h.x, b.z - h.z); if (w.did(b.id)) { b.sink += dt * 3.2; b.it.y = b.y - b.sink; } b.it.visible = b.sink < 18 && d < 430 && this.seen(b.x, b.z, 9); const far = d > (b.far ? 58 : 66); if (far !== b.far) { b.far = far; b.it.model(this.wrap(far ? "far-briar" : "briar")); } }
     this.sparks.forEach((o, i) => { const s = w.sparks[i]; show(o, !!s); if (s) { o.x = s.x; o.y = s.y; o.z = s.z; o.scale(s.mine ? 1.7 : 1.35); } });
     w.strays.forEach((s, i) => { const o = this.strays[i], d = Math.hypot(s.x - h.x, s.z - h.z); o.body.visible = !s.gone && d < 90 && this.seen(s.x, s.z, 2); if (!o.body.visible) return; const fly = s.t < 1, f = fly ? Math.sin(t * 22) * 48 : 20 + Math.sin(t * 2.4 + i) * 14; o.body.x = s.x; o.body.y = s.y + (fly ? 0 : Math.sin(t * 1.9 + i) * 0.08); o.body.z = s.z; o.body.ry = fly ? Math.atan2(s.tx - s.fx, s.tz - s.fz) * DEG : (t * 12 + i * 40) % 360; o.l.rz = f; o.r.rz = -f; });
     w.place.vents.forEach((v, i) => { const on = Math.hypot(v.x - h.x, v.z - h.z) < 95 && this.seen(v.x, v.z, 4); for (let k = 0; k < 3; k++) { const o = this.winds[i * 3 + k]; o.visible = on; if (!on) continue; const p = (t * 0.22 + k / 3) % 1; o.y = v.y + 0.3 + p * 17; o.scale(1.2 + p * 2.2); } });
