@@ -8,6 +8,7 @@ import { fx, type Emitter, type Fx } from '../../../engine/api/fx';
 import { grid, type Cell } from '../../../engine/api/grid';
 import { skin, type Skin } from '../../../engine/api/skin';
 import * as FX from './effects';
+import { Keys, NAV } from './keys';
 import { hear, MUSIC, SOUNDS } from './sounds';
 
 // ───────── Rules ─────────
@@ -544,6 +545,7 @@ const WORDS: Record<string, Line> = {
   ranking: ['Ranking', 'ランキング', '排行榜'],
   night: ['Night #', '第#夜', '第 # 夜'],
   moves: ['moves', 'のこり', '剩余步数'],
+  keys: ['Arrows: choose. Enter: lift. Arrow: swap.', '矢印で選び、Enterで持ち上げ、矢印で入れかえ。', '方向键选择，回车拿起，再按方向键交换。'],
   paused: ['Taking a break', 'ひと休み', '休息一下'],
   resume: ['Back to work', 'つづける', '继续'],
   retry: ['Try again', 'もう一度', '再来一次'],
@@ -700,14 +702,17 @@ class Stage {
   private tickers: ((dt: number) => void)[] = [];
   fx: Fx;
   private sk: Skin;
+  /** The keyboard on buttons. */
+  keys: Keys;
 
   constructor(ctx: Ctx) {
     this.ctx = ctx;
+    this.keys = new Keys(ctx, L.panel);
     this.fx = fx(ctx, { layer: L.effect, limit: 420 });
     this.sk = skin(ctx);
     const l = ctx.platform.lang.slice(0, 2);
     this.lang = l === 'ja' || l === 'zh' ? l : 'en';
-    ctx.world.spawn({ x: 0, y: 0, update: (_self, dt) => this.tick(dt) });
+    ctx.world.spawn({ x: 0, y: 0, update: (_self, dt) => { this.keys.update(dt); this.tick(dt); } });
   }
 
   say(key: string, value: string | number = ''): string {
@@ -801,14 +806,16 @@ class Stage {
     // The marker only tells an automatic playtest where the button is.
     const mark = this.ctx.world.spawn({ x: x, y: y, tags: ['button', tag] });
     let used = false;
-    face.onTap(() => {
+    const go = (): void => {
       if (used) return;
       used = true;
       hear(this.ctx, 'tap', { volume: 0.85 });
       const press = (k: number): void => { face.scaleX = face.scaleY = text.scaleX = text.scaleY = 1 - 0.06 * k; };
       void this.run(0.07, press).then(() => this.run(0.09, (k) => press(1 - k)))
         .then(() => { used = false; if (face.alive) fn(); });
-    });
+    };
+    face.onTap(go);
+    this.keys.add(face, tag, w, h, go);
     return [face, text, mark];
   }
 }
@@ -849,6 +856,8 @@ function total(p: Progress): number {
 
 function titleScene(ctx: Ctx): void {
   const s = new Stage(ctx);
+  s.keys.free = true;
+  s.keys.sheet = Infinity;
   startMusic(ctx);
   street(s, 0);
   const saved = progress(ctx);
@@ -886,10 +895,13 @@ function titleScene(ctx: Ctx): void {
 
 function nightsScene(ctx: Ctx): void {
   const s = new Stage(ctx);
+  s.keys.free = true;
+  s.keys.sheet = Infinity;
   street(s, 0.35);
   s.pic('awning', 0, 616, L.stall, 1.14);
   s.skin('sign', 0, 530, 420, 100, L.panel - 1);
   const saved = progress(ctx);
+  s.keys.first = 'night-' + clamp(saved.open, 1, LEVELS.length);
   s.sign(0, 533, s.say('nights'), 44, CREAM, L.panel);
   LEVELS.forEach((_, n) => {
     const x = -249 + (n % 4) * 166;
@@ -901,11 +913,13 @@ function nightsScene(ctx: Ctx): void {
     const stars = saved.stars[n] || 0;
     for (let i = 0; i < 3; i++) s.pic(i < stars ? 'star' : 'star-off', x - 32 + i * 32, y - 78, L.panel, 0.26);
     ctx.world.spawn({ x: x, y: y, tags: ['button', 'night-' + (n + 1)] });
-    lamp.onTap(() => {
+    const go = (): void => {
       hear(ctx, 'tap', { volume: 0.85 });
       for (const a of [lamp, label]) void a.tween({ scaleX: 1.12, scaleY: 1.12 }, 0.09);
       ctx.time.after(0.12, () => ctx.goto('play', { level: n + 1 }));
-    });
+    };
+    lamp.onTap(go);
+    s.keys.add(lamp, 'night-' + (n + 1), 118, 128, go);
   });
   s.button(0, -560, 260, 84, s.say('back'), 'indigo', L.panel, 'back', () => ctx.goto('title'));
 }
@@ -1535,16 +1549,19 @@ function playScene(ctx: Ctx, data?: unknown): void {
     menuOpen = true;
     dropHint();
     select(-1);
-    const parts = panel(470, s.say('paused'));
+    const parts = panel(ctx.input.device === 'keys' ? 530 : 470, s.say('paused'));
     const close = (): void => { for (const a of parts) a.kill(); menuOpen = false; };
     parts.push(...s.button(0, 100, 400, 88, s.say('resume'), 'red', L.panel, 'resume', close));
     parts.push(...s.button(0, -20, 400, 88, s.say('retry'), 'gold', L.panel, 'retry', () => ctx.goto('play', { level: levelNo })));
     parts.push(...s.button(0, -140, 400, 88, s.say('nights'), 'indigo', L.panel, 'nights', () => ctx.goto('nights')));
+    if (ctx.input.device === 'keys') parts.push(s.text(0, -212, s.say('keys'), 24, '#8a7460', L.panel));
     pop(parts);
   };
   const pauseFace = s.pic('btn-pause', 310, 634, L.card);
   ctx.world.spawn({ x: 312, y: 634, tags: ['button', 'pause'] });
-  pauseFace.onTap(() => { sound('tap'); pauseMenu(); });
+  const breakOff = (): void => { sound('tap'); pauseMenu(); };
+  pauseFace.onTap(breakOff);
+  s.keys.add(pauseFace, 'pause', 76, 76, breakOff);
 
   const win = async (): Promise<void> => {
     ended = true;
@@ -1649,6 +1666,28 @@ function playScene(ctx: Ctx, data?: unknown): void {
     else { dropHint(); select(i); }
   });
 
+  // The arrows move a paler ring over the counter, Enter or Space lifts what is in it, an arrow then swaps it that way.
+  const cursor = s.pic('pick', 5000, 0, L.effect - 2);
+  cursor.alpha = 0.6;
+  let here = -1;
+  s.each(() => {
+    const input = ctx.input, on = (name: string): boolean => input.pressed('nav-' + name);
+    if (input.device === 'touch' || input.pointer.pressed) { here = -1; cursor.x = 5000; return; }
+    if (ended || menuOpen) return;
+    const x = (on('right') ? 1 : 0) - (on('left') ? 1 : 0), y = (on('down') ? 1 : 0) - (on('up') ? 1 : 0);
+    if (!x && !y && !on('ok')) return;
+    if (here < 0) here = selected >= 0 ? selected : cellOf(COLS >> 1, ROWS >> 1);
+    else if (x || y) {
+      const col = clamp(colOf(here) + x, 0, COLS - 1), row = clamp(rowOf(here) + (x ? 0 : y), 0, ROWS - 1), to = cellOf(col, row);
+      if (to !== here && selected === here) void attempt(here, to);
+      here = to;
+    } else if (!busy) {
+      if (selected === here || !night.kitchen.canMove(here)) { select(-1); if (!night.kitchen.canMove(here)) knock(here); } else { dropHint(); select(here); }
+    }
+    cursor.x = spot(here).x;
+    cursor.y = spot(here).y;
+  });
+
   void showOrder();
   ctx.time.after(1, () => { busy = false; });
   if (level.tip) {
@@ -1664,12 +1703,12 @@ export default defineGame({
     sounds: SOUNDS,
     music: MUSIC,
   },
-  // Everything is played with the pointer, so no action keys and no on-screen pads.
-  actions: {},
+  // Everything can be done with the pointer; the keys are extra, so no pads are drawn.
+  actions: NAV,
   start: 'title',
   scenes: {
-    title: { enter: titleScene },
-    nights: { enter: nightsScene },
-    play: { enter: playScene },
+    title: { enter: titleScene, controls: 'none' },
+    nights: { enter: nightsScene, controls: 'none' },
+    play: { enter: playScene, controls: 'none' },
   },
 });
