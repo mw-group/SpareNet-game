@@ -84,7 +84,47 @@ function create(rt: Runtime, opts: StoryOpts = {}) {
     });
   }
 
+  // Lists and pages also answer to the keyboard and the gamepad: the arrow keys, W and S, and the game's first
+  // stick (which brings its own keys, the gamepad's stick and its cross) move; any button of the game, Enter or
+  // Space confirm; Escape or Backspace go back where a list offers that.
+  let cursor = -1, mark: UIBar | null = null, held = 0, wait = 0;
+  const firstStick = Object.entries(rt.def.actions).find(([, a]) => a.kind === 'stick')?.[0];
+  /** -1 or 1 once when a direction is pushed, and again and again while it is held. */
+  function step(dt: number, back: string[], on: string[], axis: 'x' | 'y'): number {
+    const v = firstStick ? rt.ctx.input.stick(firstStick)[axis] : 0, dir = v > 0.5 ? 1 : v < -0.5 ? -1 : 0;
+    if (dir !== held) { held = dir; wait = 0.4; if (dir) return dir; }
+    if (dir) {
+      wait -= dt;
+      if (wait > 0) return 0;
+      wait = 0.16;
+      return dir;
+    }
+    // The plain keys count only while the stick rests: a game whose stick uses the same keys would move twice.
+    for (const k of back) if (rt.keyPressed(k)) return -1;
+    for (const k of on) if (rt.keyPressed(k)) return 1;
+    return 0;
+  }
+  function point(at: number) {
+    cursor = at;
+    mark?.remove();
+    mark = null;
+    if (!choice || at < 0) return;
+    const w = Math.max(6, Math.round(size * 0.42));
+    mark = ui.bar({ anchor: 'center', dx: -choice.rowW / 2 + w / 2, dy: choice.rows[at].y, width: w, height: choice.rowH, color: opts.nameInk ?? '#ffd54a', value: 1 });
+  }
+  /** The next row that can be picked, going up or down from the marked one and round the ends. */
+  function next(by: number): number {
+    if (!choice) return -1;
+    const n = choice.rows.length;
+    let at = cursor < 0 ? (by > 0 ? -1 : n) : cursor;
+    for (let i = 0; i < n; i++) { at = (at + by + n) % n; if (!choice.dead[at]) return at; }
+    return -1;
+  }
+  /** A list opens with its first row marked, except on a touch screen, where a mark would only be in the way. */
+  function opened() { cursor = -1; held = 0; if (rt.ctx.input.device !== 'touch') point(next(1)); }
+
   function endChoice() {
+    point(-1);
     if (!choice) return;
     for (const r of choice.rows) { r.bar.remove(); r.text.remove(); }
     for (const item of choice.extra) item.remove();
@@ -194,7 +234,7 @@ function create(rt: Runtime, opts: StoryOpts = {}) {
       // The answers sit in the space above the box.
       const middle = (margin + boxH) / 2 + (prompt !== undefined ? 0 : -boxH / 4);
       const made = rowsOf(list, middle, H);
-      const picked = await new Promise<number>((done) => { choice = { ...made, done, back: -1, dead: [], extra: [] }; });
+      const picked = await new Promise<number>((done) => { choice = { ...made, done, back: -1, dead: [], extra: [] }; opened(); });
       endChoice();
       showBox(false);
       remember(undefined, '> ' + list[picked]);
@@ -211,7 +251,7 @@ function create(rt: Runtime, opts: StoryOpts = {}) {
       if (o.title) extra.push(ui.text({ anchor: 'top', dy: -(margin + Math.round(size * 0.6)), text: o.title, size: Math.round(size * 1.1), color: opts.nameInk ?? '#ffd54a', font }));
       const made = rowsOf(labels, -titleH / 2, H - margin * 2 - titleH, dead);
       swallow = true;
-      const picked = await new Promise<number>((done) => { choice = { ...made, done, back: o.back !== undefined ? labels.length - 1 : -1, dead, extra }; });
+      const picked = await new Promise<number>((done) => { choice = { ...made, done, back: o.back !== undefined ? labels.length - 1 : -1, dead, extra }; opened(); });
       endChoice();
       return picked;
     },
@@ -246,17 +286,29 @@ function create(rt: Runtime, opts: StoryOpts = {}) {
       const pressed = p.pressed || buttons().some((b) => input.pressed(b));
       if (swallow) { swallow = false; return; }
 
+      const enter = rt.keyPressed('Enter') || rt.keyPressed('NumpadEnter') || rt.keyPressed('Space');
       if (choice) {
-        if (!p.pressed) return;
-        // UI items do not move with the camera; bring the pointer into screen coordinates.
-        const cam = rt.ctx.camera, sx = (p.x - cam.x) * cam.zoom, sy = (p.y - cam.y) * cam.zoom;
-        const hit = choice.rows.findIndex((r) => Math.abs(sx) <= choice!.rowW / 2 && Math.abs(sy - r.y) <= choice!.rowH / 2);
-        if (hit >= 0 && !choice.dead[hit]) { const done = choice.done; swallow = true; done(hit === choice.back ? -1 : hit); }
+        const take = (hit: number) => { const c = choice!; swallow = true; c.done(hit === c.back ? -1 : hit); };
+        if (p.pressed) {
+          // UI items do not move with the camera; bring the pointer into screen coordinates.
+          const cam = rt.ctx.camera, sx = (p.x - cam.x) * cam.zoom, sy = (p.y - cam.y) * cam.zoom;
+          const hit = choice.rows.findIndex((r) => Math.abs(sx) <= choice!.rowW / 2 && Math.abs(sy - r.y) <= choice!.rowH / 2);
+          if (hit >= 0 && !choice.dead[hit]) take(hit);
+          return;
+        }
+        // The stick's y runs upward and the rows run downward.
+        const by = -step(dt, ['ArrowDown', 'KeyS'], ['ArrowUp', 'KeyW'], 'y');
+        if (by) { const at = next(by); if (at >= 0) point(at); return; }
+        if (choice.back >= 0 && (rt.keyPressed('Escape') || rt.keyPressed('Backspace'))) { take(choice.back); return; }
+        // The first confirming press on a list without a mark only brings the mark.
+        if (pressed || enter) { if (cursor < 0) point(next(1)); else take(cursor); }
         return;
       }
       if (book) {
-        if (p.pressed) { const cam = rt.ctx.camera; turn((p.x - cam.x) * cam.zoom < -W / 6 && book.at > 0 ? -1 : 1); }
-        else if (pressed) turn(1);
+        if (p.pressed) { const cam = rt.ctx.camera; turn((p.x - cam.x) * cam.zoom < -W / 6 && book.at > 0 ? -1 : 1); return; }
+        const by = step(dt, ['ArrowLeft', 'KeyA'], ['ArrowRight', 'KeyD'], 'x');
+        if (by < 0) { if (book.at > 0) turn(-1); }
+        else if (by > 0 || pressed || enter) turn(1);
         return;
       }
       if (!line) return;

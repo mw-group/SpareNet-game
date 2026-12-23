@@ -44,7 +44,12 @@ export interface Story {
    * The rest of the game keeps running meanwhile: hold your own actors still if they should wait.
    */
   say(lines: Line | Line[]): Promise<void>;
-  /** Offer two to four answers, with an optional line above them. Resolves to the index of the one picked. */
+  /**
+   * Offer two to four answers, with an optional line above them. Resolves to the index of the one picked.
+   * Picked by a tap or a click, or without them: the arrow keys, W and S, the game's first stick action or
+   * the gamepad's cross move a mark, any button action of the game (or Enter, Space) takes the marked row.
+   * `pick` and `pickSlot` work the same way.
+   */
   choose(options: string[], prompt?: Line): Promise<number>;
   /** Whether a line, a choice, a list or a page is on screen. */
   readonly busy: boolean;
@@ -54,13 +59,15 @@ export interface Story {
   /**
    * A list over the whole screen, for menus with up to six rows. Resolves to the index picked,
    * or to -1 when the player took the `back` row (shown only when `back` is given).
-   * Rows named in `dead` are shown dimmed and cannot be picked.
+   * Rows named in `dead` are shown dimmed and cannot be picked; the mark skips them.
+   * Escape or Backspace take the `back` row.
    */
   pick(options: string[], opts?: { title?: string; back?: string; dead?: boolean[] }): Promise<number>;
   /**
    * Long text in a panel over the whole screen, page by page: a letter, a case file, a chapter opening.
    * The text is cut into pages by the module; a blank line starts a new paragraph. Tapping the right
-   * part (or a button) turns forward, tapping the left part turns back; after the last page it closes.
+   * part (or a button, Enter, Space, the right arrow, the stick to the right) turns forward, tapping the
+   * left part (or the left arrow, the stick to the left) turns back; after the last page it closes.
    */
   read(text: string, opts?: { title?: string }): Promise<void>;
   /** What was said so far, oldest first (the newest 200): lines read and answers picked. Plain data. */
