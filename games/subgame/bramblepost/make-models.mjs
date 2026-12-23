@@ -8,6 +8,7 @@
 //
 // models.json: { "size": 2048, "sets": [ { "from": folder from games/subgame, "sheet": size of its place on the sheet,
 //   "lands": [1, ...] or none for all, "far": size for the far models' textures, "files": { "<name in assets>": "<file there>" } },
+//   "part": true takes only the piece of the texture that the files of the set use, for one thing out of a larger set
 //   { "from": …, "own": size of the texture inside the file, "files": … } ] }
 // Uses the picture library that comes with the Cocos CLI (COCOS_CLI or .tools/cocos-cli), nothing else.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -89,9 +90,22 @@ for (const set of plan.sets.filter((s) => s.own)) {
 
 // Things of the blocks: a place on the sheet for every texture. Sets of all lands come first and so have the same place everywhere.
 const places = new Map(), files = [];
+/** Cuts the square out of the texture that the file uses, and moves its picture coordinates to match. */
+async function part(f) {
+  const seen = new Map();
+  for (const mesh of f.json.meshes) for (const p of mesh.primitives) if (imageOf(f.json, p.material) >= 0) {
+    const a = f.json.accessors[p.attributes.TEXCOORD_0], v = f.json.bufferViews[a.bufferView];
+    for (let n = 0; n < a.count; n++) seen.set((v.byteOffset ?? 0) + (a.byteOffset ?? 0) + n * (v.byteStride ?? 8), 0);
+  }
+  const at = [...seen.keys()], us = at.map((o) => f.bin.readFloatLE(o)), vs = at.map((o) => f.bin.readFloatLE(o + 4)), { width } = await sharp(f.images[0]).metadata();
+  const u = Math.min(...us), v = Math.min(...vs), rim = 4, side = Math.min(width, Math.ceil(Math.max(Math.max(...us) - u, Math.max(...vs) - v) * width) + 2 * rim);
+  const left = Math.max(0, Math.min(width - side, Math.floor(u * width) - rim)), top = Math.max(0, Math.min(width - side, Math.floor(v * width) - rim));
+  f.images = [await sharp(f.images[0]).extract({ left, top, width: side, height: side }).png().toBuffer()];
+  at.forEach((o, i) => { f.bin.writeFloatLE((us[i] * width - left) / side, o); f.bin.writeFloatLE((vs[i] * width - top) / side, o + 4); });
+}
 for (const set of plan.sets.filter((s) => s.sheet)) for (const [name, file] of Object.entries(set.files)) {
   const f = open(join(games, set.from, file + '.glb')), far = /(^|-)far-/.test(name);
-  f.name = name;
+  f.name = name; if (set.part) await part(f);
   f.keys = f.images.map((bytes) => {
     const key = createHash('sha1').update(bytes).digest('hex');
     const p = places.get(key) ?? { bytes, lands: set.lands ?? null, size: far ? set.far ?? 256 : set.sheet, from: set.from };

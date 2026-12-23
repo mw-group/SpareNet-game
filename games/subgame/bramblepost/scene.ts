@@ -150,8 +150,8 @@ export class Scene {
     // Lamps behind the windows at night.
     // The houses stand mirrored as against their files.
     // The painted houses have warm panes of their own: they need only a breath of light on top.
-    const core = land === 1 ? "#ffb85060" : land < 4 ? "#ff8c20b0" : land < 5 ? "#ff7a1070" : "#ffd27ae0";
-    const pane = (left: number, y: number, z: number, w: number, h: number, to = 0): Part[] => { const x = -left, turn = -to, a = turn / DEG, c = (q: number, up: number, color: string): Part => ({ kind: "plate", points: [[-w * q, -h * q], [w * q, -h * q], [w * q, h * q], [-w * q, h * q]], depth: 0.01, color, bright: true, at: [x + Math.sin(a) * up, y, z + Math.cos(a) * up], turn: [0, turn, 0] }); return land < 5 ? [c(0.46, land < 4 ? 0.1 : 0.17, core)] : [c(0.46, 0.1, core), c(0.62, 0.14, "#ffb24a50"), c(0.95, 0.18, "#ff9a3a22")]; };
+    const core = land === 1 ? "#ffb85060" : land === 4 ? "#ff7a1070" : land === 5 ? "#ff5a0880" : "#ff8c20b0";
+    const pane = (left: number, y: number, z: number, w: number, h: number, to = 0): Part[] => { const x = -left, turn = -to, a = turn / DEG, c = (q: number, up: number, color: string): Part => ({ kind: "plate", points: [[-w * q, -h * q], [w * q, -h * q], [w * q, h * q], [-w * q, h * q]], depth: 0.01, color, bright: true, at: [x + Math.sin(a) * up, y, z + Math.cos(a) * up], turn: [0, turn, 0] }); return [c(0.46, land === 4 ? 0.17 : 0.1, core)]; };
     const LIT = this.view.lit?.(pane) ?? {};
     for (const p of world.houses) if (LIT[p.model]) { const n = "lit-" + p.model; g.model(n, LIT[p.model], "glow"); const it = g.add(n, { x: p.x, y: p.y, z: p.z, ry: p.ry, visible: false }); it.scale(p.size); this.lit.push({ it, x: p.x, z: p.z }); }
     if (world.did("home5")) this.roses = new Roses(this, world, true);

@@ -16,7 +16,7 @@ export class Roses {
   constructor(s: Scene, w: World, open: boolean) {
     this.s = s; this.t = open ? 99 : 0;
     const rose = (at: number[], tilt: number, yaw: number, scale: number): Part => ({ kind: 'glb', name: 'm5-rose', at, turn: [tilt, yaw, 0], scale, bright: true }) as Part;
-    const bush = (name: string, parts: Part[], x: number, y: number, z: number, ry: number, size: number, r: number, after: number): void => { s.stage.model('roses-' + name, parts); this.bushes.push({ it: s.stage.add('roses-' + name, { x, y, z, ry, visible: false }), x, z, r, size, after, full: false }); };
+    const bush = (name: string, parts: Part[], x: number, y: number, z: number, ry: number, size: number, r: number, after: number): void => { s.stage.model('roses-' + name, parts, s.sheet); this.bushes.push({ it: s.stage.add('roses-' + name, { x, y, z, ry, visible: false }), x, z, r, size, after, full: false }); };
     for (const q of SPOTS) {
       if (q.kind !== 'heart') continue;
       const parts: Part[] = [];

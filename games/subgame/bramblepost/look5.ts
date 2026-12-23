@@ -19,13 +19,12 @@ export function view(s: Scene, w: World): View {
   // The root in the gate: it sinks a little with each of the three hearts.
   const root = loose(w) > 2 ? null : g.add(s.one('m5-root-c'), { x: 0, y: F - 0.3, z: 59.2, scale: 1.05 }); let sunk = loose(w) * 1.3;
   // The clock over the gate stands still until somebody has come.
-  const hands = [1, 0.7].map((size, i) => g.add(s.one('m5-hand'), { x: 0, y: 26 + 9.6, z: 60 - 2.42 - i * 0.04, ry: 180, scale: size })); hands[0].rz = -120; hands[1].rz = 95; let clock = w.did('home5') ? 1 : 0;
-  // Two stools at the desk, a lamp, and until the end letters on the second stool, as high as somebody who sits.
+  g.model('clock-hand', [{ kind: 'glb', name: 'm5-hand', bright: true, color: '#7d4a3c' }], s.sheet);
+  const hands = [1, 0.7].map((size, i) => g.add('clock-hand', { x: 0, y: 26 + 9.6, z: 60 - 2.42 - i * 0.04, ry: 180, scale: size })); hands[0].rz = -120; hands[1].rz = 95; let clock = w.did('home5') ? 1 : 0;
+  // The desk brings its lamp and Jorun's stool. Here is the second stool, and until the end letters on the second stool, as high as somebody who sits.
   const stool: Part[] = [{ kind: 'cylinder', radius: 0.26, height: 0.06, color: '#8a5a44', at: [0, 0.5, 0] }, ...[0, 1, 2].map((i): Part => ({ kind: 'cylinder', radius: 0.035, height: 0.5, color: '#6d4536', at: [Math.sin(i * 2.1) * 0.17, 0.25, Math.cos(i * 2.1) * 0.17] }))];
-  g.model('stool', stool); g.add('stool', { x: DESK.x - 1, y: F, z: DESK.z + 0.9 }); g.add('stool', { x: DESK.x + 1.1, y: F, z: DESK.z - 0.6 });
+  g.model('stool', stool); g.add('stool', { x: DESK.x + 1.1, y: F, z: DESK.z - 0.6 });
   g.model('stack', Array.from({ length: 15 }, (_, i): Part => ({ kind: 'box', size: [0.4, 0.05, 0.28], color: i % 3 ? CREAM : '#e9d3ab', at: [Math.sin(i * 2) * 0.03, 0.56 + i * 0.056, Math.cos(i * 3) * 0.03], turn: [0, i * 31, 0] }))); const stack = g.add('stack', { x: DESK.x + 1.1, y: F, z: DESK.z - 0.6, visible: !w.did('home5') });
-  g.model('desk-lamp', [{ kind: 'cylinder', radius: 0.13, height: 0.05, color: '#a07a3c', at: [0, 0.025, 0] }, { kind: 'cylinder', radius: 0.025, height: 0.42, color: '#a07a3c', at: [0, 0.23, 0] }, { kind: 'cylinder', radius: 0.21, top: 0.1, height: 0.2, color: '#d8b06a', at: [0, 0.5, 0] }, { kind: 'sphere', radius: 0.08, color: '#fff0b8', bright: true, at: [0, 0.38, 0] }]);
-  const lamp = g.add('desk-lamp', { x: DESK.x, y: F + 1, z: DESK.z + 1 });
   g.model('bed', [{ kind: 'box', size: [1.3, 0.22, 2.1], color: '#a9743f', at: [0, 0.12, 0] }, { kind: 'box', size: [1.2, 0.16, 0.9], color: '#c08a4e', at: [0.03, 0.28, -0.4], turn: [4, 6, 0] }, { kind: 'box', size: [0.9, 0.16, 0.42], color: '#e8d9b8', at: [0, 0.3, 0.75], turn: [0, 4, 0] }]); g.add('bed', { x: -13, y: F, z: 113.6, ry: 96 });
   // A letter falls out of the pipe now and then, onto a pillow.
   g.model('drop', [{ kind: 'box', size: [0.34, 0.02, 0.24], color: CREAM, bright: true }]); const drop = g.add('drop', { visible: false }); let dropT = 0;
@@ -57,7 +56,7 @@ export function view(s: Scene, w: World): View {
       const t = s.now, here = near();
       if (root) { const n = loose(w); sunk = Math.min(n > 2 ? 9 : n * 1.3, sunk + dt * 1.6); show(root, sunk < 8.6 && Math.hypot(h.x, h.z - 60) < 300 && s.seen(0, 60, 5)); root.y = F - 0.3 - sunk; }
       if (clock) { hands[0].rz -= dt * 6; hands[1].rz -= dt * 0.5; } for (const it of hands) show(it, Math.hypot(h.x, h.z - 60) < 160 && h.z < 62 && s.seen(0, 58, 3));
-      show(lamp, here); dropT += dt; if (dropT > 3.4) dropT = 0; show(drop, here && dropT < 0.75); if (drop.visible) { drop.x = 11.6 - dropT * 0.9; drop.z = 82.2; drop.y = F + 1.3 - 2.2 * dropT * dropT * 0.8; drop.rx = dropT * 260; }
+      dropT += dt; if (dropT > 3.4) dropT = 0; show(drop, here && dropT < 0.75); if (drop.visible) { drop.x = 11.6 - dropT * 0.9; drop.z = 82.2; drop.y = F + 1.3 - 2.2 * dropT * dropT * 0.8; drop.rx = dropT * 260; }
       // Arms and marks.
       o.arms.forEach((a, i) => {
         const it = arms[i]; show(it, a.state !== 'gone'); if (a.state === 'gone') now[i] = ''; else { it.ry = a.yaw; act(i, it, ...clipOf(a), a.state === 'slam' || a.state === 'sweep' ? 0.03 : 0.12); }
