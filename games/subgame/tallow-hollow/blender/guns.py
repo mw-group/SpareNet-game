@@ -2,7 +2,7 @@
 
     /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P guns.py -- [name ...] [--look folder]
 
-Writes assets/hold-<name>.glb (with hands) and assets/gun-<name>.glb (lying about). The muzzle points are in models.ts.
+Writes assets/hold-<name>.glb (with hands) and assets/gun-<name>.glb (lying about). The muzzle points are in ../models.ts.
 """
 
 import math
@@ -18,9 +18,9 @@ from forge import Forge, count  # noqa: E402
 from sculpt import Clay, bake, picture, save  # noqa: E402
 
 WOOD, WOOD2 = '#8a4f2b', '#54301c'
-BRASS, BRASS2 = '#d3a048', '#8f6428'
-STEEL, STEEL2, IRON = '#8490a0', '#565f6d', '#3c414d'
-SKIN, SKIN2 = '#d3a07c', '#a8704f'
+BRASS, BRASS2 = '#b08243', '#73502a'
+STEEL, STEEL2, IRON = '#7c7974', '#514e4c', '#3b3937'
+SKIN, SKIN2 = '#c08c69', '#93603f'
 COAT, COAT2, CUFF = '#41526a', '#2a3547', '#d8c8a4'
 F = (90, 0, 0)  # what stands along y lies along the barrel, its top to the front
 
@@ -77,8 +77,8 @@ def guard(f, y, z, r=0.036, color=BRASS):
 def pistol(f):
     """A revolver of the night watch: brass frame, blue steel, walnut grip."""
     grip = [(0.036, 0.0), (0.03, -0.035), (0.034, -0.08), (0.05, -0.135), (0.044, -0.158), (-0.012, -0.158), (-0.024, -0.13), (-0.026, -0.07), (-0.03, -0.02), (-0.022, 0.012)]
-    f.plate((0, 0.0, -0.022), [(-x, y) for x, y in grip], 0.036, WOOD, 0.011, (0, 90, 0), WOOD2)
-    f.block((0, -0.155, -0.064), (0.038, 0.012, 0.058), BRASS, 0.005, (8, 0, 0))
+    f.plate((0, 0.0, -0.022), grip[::-1], 0.036, WOOD, 0.011, (0, 90, 0), WOOD2)
+    f.block((0, -0.158, -0.038), (0.038, 0.012, 0.058), BRASS, 0.005)
     f.lathe((0.0195, -0.06, -0.022), [(0.0085, 0), (0.0085, 0.003), (0.004, 0.005), (0, 0.005)], BRASS, 8, (0, 0, -90))
     f.lathe((-0.0195, -0.06, -0.022), [(0.0085, 0), (0.0085, 0.003), (0.004, 0.005), (0, 0.005)], BRASS, 8, (0, 0, 90))
     # Frame, open where the cylinder sits.
@@ -114,7 +114,7 @@ def coach(f):
         f.lathe((0.036 * s, 0.022, 0.03), [(0.017, 0), (0.017, 0.004), (0.01, 0.008), (0, 0.008)], STEEL2, 10, (0, 0, -90 * s))
         f.lathe((0.036 * s, 0.01, 0.11), [(0.01, 0), (0.01, 0.004), (0.005, 0.006), (0, 0.006)], STEEL2, 8, (0, 0, -90 * s))
         f.plate((0.03 * s, 0.075, -0.004), [(-x, y) for x, y in [(0.014, -0.045), (0.02, 0.012), (0.038, 0.034), (0.03, 0.046), (0.004, 0.034), (-0.02, 0.05), (-0.03, 0.04), (-0.006, 0.014), (-0.008, -0.045)]], 0.012, STEEL, 0.003, (0, 90, 0))
-        f.lathe((0.0325 * s, 0.07, 0.05), [(0.034, 0), (0.0345, 0.07), (0.029, 0.1), (0.0265, 0.6), (0.0295, 0.605), (0.0295, 0.628), (0.022, 0.63), (0.02, 0.58)], '#6f7b8b', 14, F, '#454d5a')
+        f.lathe((0.0325 * s, 0.07, 0.05), [(0.034, 0), (0.0345, 0.07), (0.029, 0.1), (0.0265, 0.6), (0.0295, 0.605), (0.0295, 0.628), (0.022, 0.63), (0.02, 0.58)], '#6d6a67', 14, F, '#454240')
         f.lathe((0.0325 * s, 0.07, 0.655), [(0.022, 0), (0, 0.001)], '#0b0b10', 12, F)
     f.block((0, 0.094, 0.36), (0.012, 0.012, 0.6), STEEL2, 0.003)
     f.lathe((0, 0.106, 0.655), [(0.007, 0), (0.006, 0.006), (0, 0.009)], '#ffe2a0', 8, shine=True)
@@ -127,7 +127,7 @@ def coach(f):
 
 def arc(f):
     """The arc lamp of the church tower: a coil in glass, a horn with a lens, a clock that shows how hot it is."""
-    f.plate((0, -0.0, -0.02), [(-x, y) for x, y in [(0.034, 0.0), (0.03, -0.05), (0.036, -0.13), (0.03, -0.15), (-0.02, -0.15), (-0.028, -0.12), (-0.024, -0.04), (-0.03, 0.0)]], 0.04, WOOD2, 0.011, (0, 90, 0), '#301c14')
+    f.plate((0, -0.0, -0.02), [(-0.03, 0.0), (-0.024, -0.04), (-0.028, -0.12), (-0.02, -0.15), (0.03, -0.15), (0.036, -0.13), (0.03, -0.05), (0.034, 0.0)], 0.04, WOOD2, 0.011, (0, 90, 0), '#301c14')
     f.block((0, -0.15, -0.026), (0.042, 0.012, 0.06), BRASS, 0.005)
     f.lathe((0, 0.065, -0.07), [(0.05, 0), (0.07, 0.004), (0.074, 0.015), (0.074, 0.11), (0.066, 0.12), (0.066, 0.135), (0.072, 0.14), (0.072, 0.15), (0.03, 0.152)], BRASS, 18, F, BRASS2)
     for z in (-0.045, -0.015, 0.015):

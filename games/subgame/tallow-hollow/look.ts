@@ -18,7 +18,7 @@ export const SIZES: Record<string, [width: number, height: number]> = {
   'bg-title': [1280, 720], ada: [200, 200], 'icon-heart': [64, 64], 'icon-pistol': [150, 80], 'icon-coach': [190, 70], 'icon-arc': [160, 90], 'icon-key': [60, 60], 'btn-menu': [76, 76], vignette: [1280, 720], glow: [128, 128],
 };
 /** Pictures that are cut in nine parts, laid over walls or stand in the place itself. */
-const OTHER = ['panel', 'paper', 'bar', 'btn-red', 'btn-gold', 'btn-blue', 't-cobble', 't-planks', 't-stone', 't-tile', 't-dirt', 't-iron', 't-concrete', 't-roof', 'w-brick', 'w-plaster', 'w-stone', 'w-metal', 'w-timber', 'door-wood', 'door-iron', 'door-gate', 'door-wax', 'window-lit', 'window-dark', 'window-church', 'poster-candle', 'flame'];
+const OTHER = ['panel', 'paper', 'bar', 'btn-red', 'btn-gold', 'btn-blue', 't-cobble', 't-planks', 't-stone', 't-tile', 't-dirt', 't-iron', 't-concrete', 't-roof', 'w-brick', 'w-plaster', 'w-stone', 'w-metal', 'w-timber', 'window-lit', 'window-dark', 'window-church', 'poster-candle', 'flame'];
 export const IMAGES: Record<string, string> = {};
 for (const name of [...Object.keys(SIZES), ...OTHER]) IMAGES[name] = name + '.png';
 

@@ -159,50 +159,6 @@
       "transparent": false
     },
     {
-      "name": "door-wood",
-      "file": "assets/door-wood.png",
-      "size": [
-        200,
-        330
-      ],
-      "prompt": "One closed heavy wooden house door seen straight from the front, lit evenly, upright, vertical dark brown planks, two black iron bands, a brass handle on the right, a narrow stone frame. The door fills the picture. Only this object, no people, no scenery. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
-      "plain": true,
-      "fill": true
-    },
-    {
-      "name": "door-iron",
-      "file": "assets/door-iron.png",
-      "size": [
-        200,
-        330
-      ],
-      "prompt": "One closed heavy riveted iron door seen straight from the front, lit evenly, upright, dull blue grey steel, a round handle in the middle, a little rust, a narrow frame. The door fills the picture. Only this object, no people, no scenery. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
-      "plain": true,
-      "fill": true
-    },
-    {
-      "name": "door-gate",
-      "file": "assets/door-gate.png",
-      "size": [
-        200,
-        330
-      ],
-      "prompt": "One closed wrought iron gate leaf seen straight from the front, lit evenly, upright, black vertical bars with a curled ornament and a small brass candle emblem in the middle. The gaps between the bars are empty and see-through. The gate fills the picture. Only this object, no people, no scenery. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
-      "plain": true,
-      "fill": true
-    },
-    {
-      "name": "door-wax",
-      "file": "assets/door-wax.png",
-      "size": [
-        200,
-        330
-      ],
-      "prompt": "One doorway completely blocked by a thick mass of hardened pale yellow candle wax seen straight from the front, lit evenly, upright, long drips running down, folds and drops, faint warm glow inside. The wax fills the picture. Only this object, no people, no scenery. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
-      "plain": true,
-      "fill": true
-    },
-    {
       "name": "window-lit",
       "file": "assets/window-lit.png",
       "size": [
@@ -228,7 +184,7 @@
       "name": "window-church",
       "file": "assets/window-church.png",
       "size": [
-        150,
+        120,
         300
       ],
       "prompt": "One tall narrow church window with a pointed top seen straight from the front, lit evenly, coloured glass in deep blue, plum and amber showing a simple burning candle, dark lead lines, a stone frame. Only this object, no people, no scenery. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
@@ -275,36 +231,6 @@
         64
       ],
       "prompt": "One glossy round glass jar of golden honey with a small red heart on its label. Only this object, no people, no scenery. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
-      "plain": true
-    },
-    {
-      "name": "icon-pistol",
-      "file": "assets/icon-pistol.png",
-      "size": [
-        150,
-        80
-      ],
-      "prompt": "One old brass and wood signal pistol seen exactly from the side, the barrel to the left. Only this object, no people, no scenery. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
-      "plain": true
-    },
-    {
-      "name": "icon-coach",
-      "file": "assets/icon-coach.png",
-      "size": [
-        190,
-        70
-      ],
-      "prompt": "One short old double barrelled hunting gun with a wooden stock and brass fittings seen exactly from the side, the barrel to the left. Only this object, no people, no scenery. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
-      "plain": true
-    },
-    {
-      "name": "icon-arc",
-      "file": "assets/icon-arc.png",
-      "size": [
-        160,
-        90
-      ],
-      "prompt": "One invented hand lamp shaped like a gun, brass body, a glowing pale blue glass tube, a wide round lens at its front, seen exactly from the side, the lens to the left. Only this object, no people, no scenery. Style: hand-painted 3D adventure game art, painterly, rich but calm material texture, night palette of deep blue, plum and warm candle gold, clean shapes. No text, no letters, no numbers, no logo.",
       "plain": true
     },
     {

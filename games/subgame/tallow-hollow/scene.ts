@@ -7,7 +7,7 @@ import { stage3d, type Stage3D, type Thing } from '../../../engine/api/stage3d';
 import * as E from './effects';
 import { Figure3D } from './figures';
 import type { Screen } from './kit';
-import { buildModels, GUN_MODELS } from './models';
+import { buildModels, MUZZLE } from './models';
 import { buildPlace, MOODS } from './place';
 import { byHand, CELL, EYE, FOES, GUNS, mid, ORDER, type Area, type Event, type Gun, type World } from './rules';
 
@@ -44,18 +44,17 @@ export class View {
     const stage = (this.stage = stage3d(ctx, { sky: mood.sky, tint: mood.tint, fog: mood.fog, light: { dir: [-0.45, -0.8, 0.5], sun: 0.26, ambient: mood.ambient } }));
     stage.view.fov = 72;
     buildModels(stage);
-    for (const [name, high, wide] of [['window-lit', 1.9, 1.24], ['window-dark', 1.9, 1.24], ['window-church', 2.4, 1.2], ['poster-candle', 1.3, 0.98]] as const) stage.card(name, { image: name, height: high, width: wide, paint: 'cut' });
+    for (const [name, high, wide] of [['window-lit', 1.9, 1.24], ['window-dark', 1.9, 1.24], ['window-church', 2.5, 1], ['poster-candle', 1.3, 0.98]] as const) stage.card(name, { image: name, height: high, width: wide, paint: 'cut' });
     stage.card('flame', { image: 'flame', height: 0.24, paint: 'clear' });
     stage.card('halo', { image: 'glow', height: 0.7, width: 0.7, origin: 'middle', paint: 'glow', color: '#ffb45a' });
     stage.card('halo-cold', { image: 'glow', height: 0.7, width: 0.7, origin: 'middle', paint: 'glow', color: '#7fdcff' });
-    for (const look of ['wood', 'iron', 'gate', 'wax']) stage.card('door-' + look, { image: 'door-' + look, height: 3.14, width: CELL, paint: 'cut' });
     buildPlace(stage, area);
 
     this.doors = area.doors.map((d) => {
       // Two doors side by side open away from each other.
       const twin = area.doors.some((o) => (d.along ? o.x === d.x - 1 && o.z === d.z : o.z === d.z - 1 && o.x === d.x)), side = twin ? -1 : 1;
       const hinge = stage.add(null, { x: mid(d.x) - (d.along ? side : 0), z: mid(d.z) + (d.along ? 0 : side), ry: d.along ? 0 : 90 });
-      return { hinge: hinge, leaf: stage.add('door-' + d.look, { parent: hinge, x: side }), side: side, wax: d.look === 'wax', turn: d.along ? 0 : 90 };
+      return { hinge: hinge, leaf: stage.add('door-' + d.look, { parent: hinge, x: side, ry: side < 0 ? 180 : 0 }), side: side, wax: d.look === 'wax', turn: d.along ? 0 : 90 };
     });
 
     area.items.forEach((it, i) => {
@@ -70,9 +69,7 @@ export class View {
 
     this.hand = stage.add(null, { held: true, ...HAND });
     for (const g of ORDER) {
-      const root = stage.add('hold-' + g, { parent: this.hand, visible: false, ry: -3, ...(g === 'arc' ? { scale: 0.7, y: -0.05 } : {}) }), [x, y, z] = GUN_MODELS[g].muzzle;
-      stage.add('hold-hand', { parent: root });
-      if (g !== 'pistol') stage.add('hold-hand', { parent: root, x: -0.05, y: 0.07, z: g === 'coach' ? 0.36 : 0.12 });
+      const root = stage.add('hold-' + g, { parent: this.hand, visible: false, ry: -3, ...(g === 'arc' ? { scale: 0.7, y: -0.05 } : {}) }), [x, y, z] = MUZZLE[g];
       this.guns[g] = { root: root, muzzle: stage.add(g === 'arc' ? 'halo-cold' : 'halo', { face: 'viewer', parent: root, x: x, y: y, z: z + 0.05, visible: false }) };
     }
     this.beam = stage.add('beam', { held: true, visible: false });
@@ -122,7 +119,7 @@ export class View {
       if (it.what.startsWith('valve') && taken) it.thing.ry = Math.min(180, it.thing.ry + dt * 160);
       for (const f of it.flames) f.visible = taken;
     });
-    for (const f of this.figures) f.update(dt, time, Math.hypot(f.foe.x - p.x, f.foe.z - p.z));
+    for (const f of this.figures) f.update(dt, Math.hypot(f.foe.x - p.x, f.foe.z - p.z));
     this.balls.forEach((b, i) => {
       const at = s.balls[i];
       b.ball.visible = b.ring.visible = !!at;

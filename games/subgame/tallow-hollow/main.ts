@@ -8,9 +8,9 @@
 // maps.ts    the three areas
 // words.ts   every word in English, Japanese and Chinese
 // look.ts    every picture with its size, the style of buttons and panels
-// models.ts  the dead, guns, things and furniture, made of simple parts
+// models.ts  the list of models made in Blender (scripts in blender/) and a few plain shapes
 // place.ts   builds an area out of its plan, with the light of its lamps
-// figures.ts how the dead move
+// figures.ts which motion the dead make when
 // scene.ts   what is seen of the rules
 // effects.ts particles
 // hud.ts     health, ammunition, goal, radio
@@ -24,6 +24,7 @@ import * as E from './effects';
 import { L, Panel, Screen } from './kit';
 import { CREAM, GOLD, H, IMAGES, PALE, W } from './look';
 import { settings } from './menu';
+import { FILES } from './models';
 import { playScene, type PlayData, type Saved } from './play';
 import type { Level } from './rules';
 
@@ -64,6 +65,7 @@ export default defineGame({
   screen: { width: W, height: H, orientation: 'landscape' },
   assets: {
     images: IMAGES,
+    models: FILES,
     sounds: files(SOUNDS),
     music: files(MUSIC, 'music-'),
     fonts: { sign: 'sign.ttf', 'sign-zh': 'sign-zh.ttf', body: 'body.ttf' },

@@ -3,7 +3,6 @@
 // The plan is cut into squares; everything in one square with the same picture is one model.
 
 import type { Lamp as Light, Part, Stage3D } from '../../../engine/api/stage3d';
-import { PROPS } from './models';
 import { CELL, WALL, type Area, type Cell } from './rules';
 
 const SQUARE = 10;
@@ -101,10 +100,24 @@ export function buildPlace(stage: Stage3D, area: Area): void {
     });
   }
 
-  // Furniture has no picture of its own; it stands in the light like the walls.
+  // Furniture comes from Blender and stands in the light like the walls.
+  const same = (x: number, z: number, what: string): boolean => at(x, z)?.prop === what;
   for (const p of area.props) {
-    const ox = (p.x + 0.5) * CELL, oz = (p.z + 0.5) * CELL;
-    for (const part of PROPS[p.what]) { const o = part.at ?? [0, 0, 0]; put('', p.x, p.z, { ...part, at: [o[0] + ox, o[1], o[2] + oz] }); }
+    let ox = (p.x + 0.5) * CELL, oz = (p.z + 0.5) * CELL, turn = p.yaw ?? 0, size: [number, number, number] = [1, 1, 1], y = 0;
+    const r = (p.x * 73 + p.z * 151) % 100;
+    if (p.what === 'well' || p.what === 'vat') {
+      // Four cells in a square are one large basin.
+      const [w, e, s, n] = [same(p.x - 1, p.z, p.what), same(p.x + 1, p.z, p.what), same(p.x, p.z - 1, p.what), same(p.x, p.z + 1, p.what)];
+      if (w || s) continue;
+      if (e && n) { ox += CELL / 2; oz += CELL / 2; size = [1.96, 1, 1.96]; }
+    }
+    // Nothing that somebody put down stands quite straight.
+    if (p.what === 'barrel' || p.what === 'tree') turn += r * 3.6;
+    if (p.what === 'crate') { turn += (r % 7) - 3; size = [0.94, 1, 0.94]; }
+    if (p.what === 'stone' || p.what === 'cart') turn += (r % 15) - 7;
+    // The bell hangs under the roof, above every head.
+    if (p.what === 'bell') { size = [0.72, 0.72, 0.72]; y = WALL * 0.28; }
+    put('', p.x, p.z, { kind: 'glb', name: 'p-' + p.what, at: [ox, y, oz], turn: [0, turn, 0], scale: size });
   }
 
   let n = 0;

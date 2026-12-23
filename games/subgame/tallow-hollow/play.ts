@@ -23,6 +23,7 @@ export function playScene(): { enter(ctx: Ctx, data?: unknown): void; update(ctx
   let world: World, view: View, hud: Hud, s: Screen, tally: Tally, prefs = prefsOf;
   /** wait: until the first touch or click. note: a paper is held up. panel: a menu lies over the picture. */
   let mode: 'wait' | 'run' | 'note' | 'panel' | 'over' = 'wait', panel: Panel | null = null;
+  let sign: ReturnType<Screen['sign']> | null = null;
   let touch = false, wasCaught = false, latch = false, pressedAt = -1, set = { turn: 1, bob: false, help: true };
   let rest = 0, tired = 0, steps = 0, reloadAt = -1, hum = 0, hidden: Panel | null = null;
   let pending: Wish = still();
@@ -150,7 +151,7 @@ export function playScene(): { enter(ctx: Ctx, data?: unknown): void; update(ctx
       const boss = world.s.foes.some((f) => f.kind === 'chandler' && f.state !== 'idle' && alive(f));
       ctx.audio.music(boss ? 'boss' : area.id, { volume: 0.4, fade: 1.5 });
       s.fx.emitter(E.motes, { x: 0, y: 0, rate: 3 });
-      const title = s.sign(0, 60, s.say(area.id), 60, CREAM, L.hud + 3);
+      const title = (sign = s.sign(0, 185, s.say(area.id), 60, CREAM, L.hud + 3));
       void s.run(1, (k) => { title.alpha = 1 - k; }, 2.6).then(() => { if (title.alive) title.kill(); });
       ctx.input.capture(true);
       ctx.platform.event('level_start', { area: area.id, level: state.level });
@@ -213,6 +214,8 @@ export function playScene(): { enter(ctx: Ctx, data?: unknown): void; update(ctx
       }
       view.update(mode === 'run' || mode === 'over' ? dt : 0, set.bob, mode === 'run' && pending.fire);
       hud.sync(mode === 'run' || mode === 'over' ? dt : 0, touch);
+      // On a phone what is said stands at the top, so the name of the place goes below it.
+      if (sign?.alive) sign.y = touch ? 40 : 185;
     },
   };
 

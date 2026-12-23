@@ -365,8 +365,8 @@ def make(name, look):
     arm = person(o)
     if name == 'drip':
         # Thin and quick: bent far forward, long steps, arms trailing.
-        stand, _ = common(arm, t, w, 16, 16, 1.8)
-        shuffle(arm, t, w, 24, 38, (34, 26), 4, (40, 46), 0.62)
+        stand, _ = common(arm, t, w, 16, 12, 1.8)
+        shuffle(arm, t, w, 15, 38, (34, 26), 4, (40, 46), 0.62)
         claw(arm, t, w, 0.32, 0.1, 0.45, stand(0))
     elif name == 'crust':
         stand, _ = common(arm, t, w, 14, 9, 3)
