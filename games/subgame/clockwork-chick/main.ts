@@ -6,6 +6,7 @@ import { defineGame, type Actor, type Ctx, type ShapeDef, type SheetDef, type Te
 import { fx, type ParticleDef } from '../../../engine/api/fx';
 import { platformer } from '../../../engine/api/platformer';
 import { skin, type Face, type SkinStyle } from '../../../engine/api/skin';
+import { hear, MUSIC, SOUNDS } from './sounds';
 
 const W = 960;
 const H = 540;
@@ -445,10 +446,6 @@ class Look {
   kill(): void { for (const p of this.parts) p.a.kill(); }
 }
 
-const SOUNDS: Record<string, string> = Object.fromEntries([
-  'jump', 'land', 'wings', 'spin', 'pound', 'stomp', 'flip', 'crate', 'boing', 'paper', 'roll', 'gear', 'key', 'heart', 'clock', 'hurt', 'sweeper', 'win', 'fail', 'select',
-].map((n) => [n, n + '.wav']));
-const MUSIC: Record<string, string> = { shelf: 'shelf.wav', belt: 'belt.wav', tower: 'tower.wav', chase: 'chase.wav' };
 
 /** Load every sound early, silently, so the first jump is not late. */
 function warmSounds(ctx: Ctx): void {
@@ -692,7 +689,7 @@ class Menu {
     // The short wait keeps a jump pressed at the end of a level from choosing a button.
     if (this.done || this.age < 0.7) return;
     this.done = true;
-    this.ctx.audio.play('select');
+    hear(this.ctx, 'select');
     void it.back.tween({ scaleX: 0.92, scaleY: 0.86 }, 0.07);
     this.ctx.time.after(0.13, () => it.def.onPick());
   }
@@ -712,7 +709,7 @@ class Menu {
       if (dir && fresh && !this.done) {
         let i = this.index + dir;
         while (this.items[i]?.def.enabled === false) i += dir;
-        if (this.items[i]) { this.index = i; this.ctx.audio.play('land', { volume: 0.6 }); }
+        if (this.items[i]) { this.index = i; hear(this.ctx, 'land', { volume: 0.6 }); }
       }
     }
     this.items.forEach((it, i) => { it.ring.visible = i === this.index; it.ring.alpha = 0.75 + 0.25 * Math.sin(this.age * 6); });
@@ -737,7 +734,7 @@ function keyIcon(ctx: Ctx, x: number, y: number, layer: number, on: boolean, siz
 function enterTitle(ctx: Ctx, raw?: unknown): void {
   const lang = langOf(ctx), progress = loadProgress(ctx), wall = backdrop(ctx, 0), chick = new Chick(ctx);
   warmSounds(ctx);
-  ctx.audio.music('shelf', { volume: 0.35 });
+  ctx.audio.music('shelf', { volume: 0.48 });
   groundFloor(ctx, 0);
   const size = lang === 'en' ? 76 : 90;
   const title = label(ctx, 0, 180, TEXT.title[lang], size, PAL.gold, 60, {
@@ -808,7 +805,7 @@ function enterResult(ctx: Ctx, raw?: unknown): void {
   ctx.platform.event(r.won ? 'level_end' : 'game_over', { level: r.level + 1, score: total, time: Math.round(r.time) });
   // The ranking counts the sum of the best result of every level.
   ctx.platform.rank.submit(Math.max(progress.best.reduce((a, b) => a + b, 0), total));
-  if (r.won) ctx.audio.music(THEMES[theme].song, { volume: 0.3 });
+  if (r.won) ctx.audio.music(THEMES[theme].song, { volume: 0.42 });
 
   const th = THEMES[theme];
   groundFloor(ctx, theme);
@@ -819,7 +816,7 @@ function enterResult(ctx: Ctx, raw?: unknown): void {
   const count = label(ctx, 0, 150, '0', 54, PAL.text, 60, { font: 'num' });
   r.keys.forEach((on, i) => {
     keyIcon(ctx, (i - 1) * 58, 96, 53, false, 1.25);
-    if (on) ctx.time.after(0.9 + i * 0.25, () => { for (const a of keyIcon(ctx, (i - 1) * 58, 96, 54, true, 1.25)) { const s = a.scaleX; a.scaleX = a.scaleY = s * 1.8; void a.tween({ scaleX: s, scaleY: s }, 0.2, 'in'); } ctx.audio.play('key', { volume: 0.5 }); });
+    if (on) ctx.time.after(0.9 + i * 0.25, () => { for (const a of keyIcon(ctx, (i - 1) * 58, 96, 54, true, 1.25)) { const s = a.scaleX; a.scaleX = a.scaleY = s * 1.8; void a.tween({ scaleX: s, scaleY: s }, 0.2, 'in'); } hear(ctx, 'key', { volume: 0.5 }); });
   });
   label(ctx, 0, 54, `${TEXT.gears[lang]} ${r.gears} / ${r.total}    ${TEXT.time[lang]} ${Math.round(r.time)}${TEXT.sec[lang]}`, 19, PAL.dim);
   const note = !r.won ? TEXT.lostTip : last ? TEXT.ending : newBest ? TEXT.newBest : null;
@@ -927,7 +924,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   const startX = data.from ?? map.things.find((k) => k.kind === '@')!.x;
   const passed = (x: number): boolean => data.from !== undefined && x < data.from + 40;
   ctx.platform.event('level_start', { level: data.level + 1, from: data.from === undefined ? 'start' : 'clock' });
-  ctx.audio.music(th.song, { volume: 0.4 });
+  ctx.audio.music(th.song, { volume: 0.5 });
 
   // Static scenery is hidden while far from the camera, which keeps long levels cheap to draw.
   const scenery: { a: Actor; x: number; r: number; on: boolean }[] = [];
@@ -1230,7 +1227,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     invuln = SAFE_TIME;
     pound = 0;
     combo = 0;
-    ctx.audio.play('hurt');
+    hear(ctx, 'hurt');
     sparks.burst('hit', body.x, body.y);
     if (!falling) {
       stun = 0.28;
@@ -1238,7 +1235,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       body.vy = 360;
       rising = false;
     }
-    if (hearts <= 0) { setMode('dead'); ctx.audio.music(null); ctx.audio.play('fail'); }
+    if (hearts <= 0) { setMode('dead'); ctx.audio.music(null); hear(ctx, 'fail'); }
     showHud();
   };
 
@@ -1246,7 +1243,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     tops.splice(tops.indexOf(s), 1);
     s.a.kill();
     s.crate?.kill();
-    ctx.audio.play('crate', { volume: 0.6 });
+    hear(ctx, 'crate', { volume: 0.6 });
     const x = (s.l + s.r) / 2, y = (s.b + s.y) / 2;
     sparks.burst(EFFECT.crate, x, y);
     if (reward) { score += 20; showHud(); }
@@ -1254,7 +1251,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
 
   const topple = (f: Foe, points = true): void => {
     f.dead = true;
-    ctx.audio.play('stomp');
+    hear(ctx, 'stomp');
     sparks.burst(EFFECT.toy, f.x, f.y + 14);
     if (points) {
       const worth = SCORE[f.kind] * Math.min(8, 2 ** combo);
@@ -1279,7 +1276,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
 
   /** The floor shakes: beetles close by land on their backs. */
   const quake = (x: number, y: number): void => {
-    ctx.audio.play('pound');
+    hear(ctx, 'pound');
     sparks.burst(EFFECT.thud, x, y + 4);
     sparks.burst('shockwave', x, y + 6, { scale: 0.45, color: '#ffe9b0' });
     for (const f of foes) {
@@ -1288,7 +1285,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       if (f.kind === 'mouse') { f.vy = 210; continue; }
       f.flipped = 5;
       f.vy = 260;
-      ctx.audio.play('flip', { volume: 0.6 });
+      hear(ctx, 'flip', { volume: 0.6 });
     }
   };
 
@@ -1327,7 +1324,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       rising = true;
       chick.sx = 0.82;
       chick.sy = 1.2;
-      ctx.audio.play('jump', { volume: 0.5 });
+      hear(ctx, 'jump', { volume: 0.5 });
       sparks.burst('dust', body.x, foot + 3, { scale: 0.6, amount: 0.6 });
     }
     // Letting go early makes a short hop.
@@ -1336,12 +1333,12 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
 
     const wantsPound = ctx.input.pressed('pound') || (down && !wasDown);
     wasDown = down;
-    if (mode === 'play' && stun <= 0 && !pound && !standing && wantsPound && foot - floor > 20) { pound = 0.001; chick.flip(); ctx.audio.play('spin', { volume: 0.5 }); }
+    if (mode === 'play' && stun <= 0 && !pound && !standing && wantsPound && foot - floor > 20) { pound = 0.001; chick.flip(); hear(ctx, 'spin', { volume: 0.5 }); }
 
     // Holding jump on the way down lets the wings hum for a moment.
     pose.glide = mode === 'play' && !standing && !pound && stun <= 0 && body.vy < -GLIDE_FALL && glide > 0 && ctx.input.down('jump');
     if (pose.glide) {
-      if (glide === GLIDE_TIME) ctx.audio.play('wings', { volume: 0.4 });
+      if (glide === GLIDE_TIME) hear(ctx, 'wings', { volume: 0.4 });
       glide -= dt;
       body.vy = -GLIDE_FALL;
       if (r.chance(dt * 22)) sparks.burst(EFFECT.feather, body.x - pose.face * 16, body.y - 10);
@@ -1376,7 +1373,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       if ((p.t -= dt) > 0) continue;
       p.t = p.pause;
       addFoe('marble', p.x, p.y, -175);
-      ctx.audio.play('roll', { volume: 0.35 });
+      hear(ctx, 'roll', { volume: 0.35 });
     }
     for (const f of foes) {
       const ball = f.kind === 'marble';
@@ -1424,7 +1421,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       const above = body.vy < 30 && body.y - BODY_H / 2 > cy - 6;
       if (f.flipped > 0) { topple(f); if (above) bounce(430, 640); }
       else if (f.kind === 'beetle') {
-        if (above && pound) { f.flipped = 5; f.vy = 200; ctx.audio.play('flip', { volume: 0.6 }); bounce(480, 640); } else hurt(f.x);
+        if (above && pound) { f.flipped = 5; f.vy = 200; hear(ctx, 'flip', { volume: 0.6 }); bounce(480, 640); } else hurt(f.x);
       } else if (above) { topple(f); bounce(470, 720); }
       else hurt(f.x);
     }
@@ -1438,7 +1435,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       if (mode !== 'play' || body.vy > -20 || Math.abs(body.x - x) > 54 || foot > y + 16 || foot < y - 22) continue;
       p.dip = 26;
       bounce(620, 800);
-      ctx.audio.play('paper');
+      hear(ctx, 'paper');
       sparks.burst(EFFECT.puff, x, y);
       if (!p.scored) { p.scored = true; score += 30; say(x, y + 30, '+30', PAL.gold); showHud(); }
     }
@@ -1459,7 +1456,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       j.open = 0.7;
       j.shut.visible = false;
       j.out.visible = true;
-      ctx.audio.play('boing', { rate: hard ? 1.2 : 1 });
+      hear(ctx, 'boing', { rate: hard ? 1.2 : 1 });
       sparks.burst('confetti', j.x, j.y + 40, { amount: hard ? 0.6 : 0.3, scale: 0.7 });
     }
   };
@@ -1475,7 +1472,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       taken++;
       score += 10;
       // A row of gears climbs a scale.
-      ctx.audio.play('gear', { volume: 0.4, rate: 2 ** ([0, 2, 4, 7, 9, 12, 14, 16][Math.min(7, chime)] / 12) });
+      hear(ctx, 'gear', { volume: 0.4, rate: 2 ** ([0, 2, 4, 7, 9, 12, 14, 16][Math.min(7, chime)] / 12) });
       chime++;
       chimeTime = 0.6;
       sparks.burst(EFFECT.glint, g.x, g.y);
@@ -1487,9 +1484,9 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       if (!playing || !touches(p.x, p.y, 38, 42)) continue;
       p.taken = true;
       for (const q of p.parts) q.a.visible = false;
-      if (p.index >= 0) { keys[p.index] = true; score += 300; ctx.audio.play('key'); say(p.x, p.y + 34, '+300', PAL.gold, 28); sparks.burst('pickup', p.x, p.y, { scale: 1.6, amount: 1.6 }); }
-      else if (hearts < HEARTS) { hearts++; ctx.audio.play('heart'); say(p.x, p.y + 34, '+1', PAL.heart, 28); }
-      else { score += 100; ctx.audio.play('heart'); say(p.x, p.y + 34, '+100', PAL.gold); }
+      if (p.index >= 0) { keys[p.index] = true; score += 300; hear(ctx, 'key'); say(p.x, p.y + 34, '+300', PAL.gold, 28); sparks.burst('pickup', p.x, p.y, { scale: 1.6, amount: 1.6 }); }
+      else if (hearts < HEARTS) { hearts++; hear(ctx, 'heart'); say(p.x, p.y + 34, '+1', PAL.heart, 28); }
+      else { score += 100; hear(ctx, 'heart'); say(p.x, p.y + 34, '+100', PAL.gold); }
       showHud();
     }
     const foot = body.y - BODY_H / 2;
@@ -1503,7 +1500,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       c.off.visible = false;
       c.lit.visible = true;
       hearts = HEARTS;
-      ctx.audio.play('clock');
+      hear(ctx, 'clock');
       say(c.x, c.y + 96, TEXT.clock[lang], PAL.text, 22);
       sparks.burst('pickup', c.x, c.y + 60, { scale: 1.4 });
       showHud();
@@ -1513,7 +1510,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       pound = 0;
       invuln = 0;
       ctx.audio.music(null);
-      ctx.audio.play('win');
+      hear(ctx, 'win');
     }
   };
 
@@ -1525,7 +1522,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       if (!l.on && mode === 'play' && Math.abs(body.x - l.x) < 50 && Math.abs(foot - l.y) < 170) {
         l.on = true;
         sparks.burst(EFFECT.shine, l.light.x, l.light.y);
-        ctx.audio.play('gear', { volume: 0.25, rate: 0.7 });
+        hear(ctx, 'gear', { volume: 0.25, rate: 0.7 });
         score += 10;
         showHud();
       }
@@ -1560,8 +1557,8 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
         ...[0, 36, 72, 108, 144].map((a): Piece => [18, 62, rect(118, 20, a % 72 ? PAL.jackLid : '#f08a7e', 6), a, 'brush']), [18, 62, circle(20, PAL.steelDark)],
       ], true, ['sweeper']);
       announce(TEXT.chase[lang]);
-      ctx.audio.music('chase', { volume: 0.45 });
-      ctx.audio.play('sweeper');
+      ctx.audio.music('chase', { volume: 0.55 });
+      hear(ctx, 'sweeper');
     }
     s.t += dt;
     // The drawn picture has its brush at the right edge; the shapes are laid out around the brush.
@@ -1570,11 +1567,11 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       // Stuck at the step: it coughs, sinks and gives up.
       s.done = true;
       s.look!.place(px, s.y - 20, 1, 8);
-      ctx.audio.play('crate');
-      ctx.audio.play('spin');
+      hear(ctx, 'crate');
+      hear(ctx, 'spin');
       sparks.burst(EFFECT.cloud, s.x - 50, s.y + 180);
       announce(TEXT.safe[lang]);
-      ctx.audio.music(th.song, { volume: 0.4 });
+      ctx.audio.music(th.song, { volume: 0.5 });
       score += 500;
       showHud();
       return;
@@ -1586,7 +1583,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       s.x += speed * dt;
       const g = floorAt(s.x + 40, Infinity, true);
       if (g > 0) s.y += (g - s.y) * ease(4, dt);
-      if (Math.floor(s.t / 0.42) !== Math.floor((s.t - dt) / 0.42)) { ctx.audio.play('sweeper', { volume: clamp(1 - gap / 900, 0.1, 0.5) }); }
+      if (Math.floor(s.t / 0.42) !== Math.floor((s.t - dt) / 0.42)) { hear(ctx, 'sweeper', { volume: clamp(1 - gap / 900, 0.1, 0.5) }); }
       if (mode === 'play' && gap < 6) { hurt(front - 100); body.vx = 420; s.back = 0.7; }
       for (const q of [...tops]) if (q.crate && q.l < front - 6) smash(q, false);
       for (const f of foes) if (!f.dead && f.x < front) { f.dead = true; f.parts = -1; f.look.visible = false; }
@@ -1664,7 +1661,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       falling(dt);
 
       const foot = body.y - BODY_H / 2, grounded = mover.grounded && body.vy <= 0 && !pound;
-      if (grounded && !wasGrounded) { chick.sx = 1.18; chick.sy = 0.82; ctx.audio.play('land', { volume: 0.3 }); sparks.burst('dust', body.x, foot + 3, { scale: 0.7, amount: 0.7 }); }
+      if (grounded && !wasGrounded) { chick.sx = 1.18; chick.sy = 0.82; hear(ctx, 'land', { volume: 0.3 }); sparks.burst('dust', body.x, foot + 3, { scale: 0.7, amount: 0.7 }); }
       liven(dt);
       wasGrounded = grounded;
       if (grounded && Math.abs(body.vx) > 170 && (patter -= dt) <= 0) { patter = 0.15; sparks.burst(EFFECT.patter, body.x - pose.face * 12, foot + 3); }
