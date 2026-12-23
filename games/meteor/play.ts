@@ -197,6 +197,10 @@ export function playScene(ctx: Ctx, data?: unknown): void {
       v.main.x = t.x;
       v.main.y = t.y;
       for (const a of v.more) { a.x = t.x; a.y = t.y; }
+      // It comes out of the haze under the counter, so that nothing passes over the numbers.
+      const seen = clamp((560 - t.y) / 70, 0, 1);
+      if (v.main.alpha !== seen) { v.main.alpha = seen; for (const a of v.more) a.alpha = seen; }
+      if (v.tail) v.tail.on = seen > 0.5;
       if (isStone(t.kind)) v.main.angle -= dt * (t.kind === 'big' ? 14 : 40) * Math.sign(t.vx || 1) * (t.slide > 0 ? 0 : 1);
       else v.main.angle = 9 * Math.sin(t.t * 2.1 + t.sway);
       if (v.mark) {
