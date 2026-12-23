@@ -1,6 +1,8 @@
 // The game itself. Games are web pages, so this screen is a web view and nothing else: it takes the
 // whole screen but for the camera cut-out, the round corners and the home bar, turns the phone the way the game was made for, and gives everything back on leaving.
 // ignore: deprecated_member_use
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -27,6 +29,10 @@ class _PlayScreenState extends State<PlayScreen> {
   final _links = Links(site: Config.site, play: Config.playBase);
   bool _ready = false;
   String? _failure;
+  // Whether a swipe may close the game now. The game says so itself (title screen, paused); until it has said
+  // anything, as while it loads or when the page failed, the way out is open.
+  bool _mayLeave = true;
+  double _pulled = 0;
 
   @override
   void initState() {
@@ -40,6 +46,7 @@ class _PlayScreenState extends State<PlayScreen> {
     _web = WebViewController.fromPlatformCreationParams(params)
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setBackgroundColor(Colors.black)
+      ..addJavaScriptChannel('NendoryShell', onMessageReceived: (m) => _onGameMessage(m.message))
       ..setNavigationDelegate(NavigationDelegate(
         onNavigationRequest: _onNavigation,
         onPageFinished: (_) { if (mounted) setState(() => _ready = true); },
@@ -73,8 +80,14 @@ class _PlayScreenState extends State<PlayScreen> {
     }
   }
 
+  /// The game's own word on whether the player may leave: `{"mw":"leave","data":{"ok":true}}`. Anything else is ignored.
+  void _onGameMessage(String text) {
+    final ok = leaveSaid(text);
+    if (ok != null && ok != _mayLeave && mounted) setState(() { _mayLeave = ok; _pulled = 0; });
+  }
+
   void _retry() {
-    setState(() { _failure = null; _ready = false; });
+    setState(() { _failure = null; _ready = false; _mayLeave = true; });
     _web.loadRequest(Uri.parse(widget.game.playUrl));
   }
 
@@ -102,21 +115,42 @@ class _PlayScreenState extends State<PlayScreen> {
               ),
             ),
           ),
-        // The way out. Small and faint, in the corner a game uses least; iPhones have no back button.
-        Positioned(
-          top: 0, left: 0,
-          child: SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.all(6),
-              child: Material(
-                color: const Color(0x66000000),
-                shape: const CircleBorder(),
-                child: IconButton(tooltip: t('play.close'), visualDensity: VisualDensity.compact, icon: const Icon(Icons.close, size: 20, color: Colors.white70), onPressed: () => Navigator.of(context).maybePop()),
+        // The way out: a swipe in from the left edge, as everywhere on an iPhone, and only when the game says a
+        // player may leave. In the middle of play the strip is not there at all, so every touch is the game's.
+        if (_mayLeave || _failure != null)
+          Positioned(
+            left: 0, top: 0, bottom: 0,
+            width: MediaQuery.paddingOf(context).left + leaveStrip,
+            child: GestureDetector(
+              key: const Key('leave-strip'),
+              behavior: HitTestBehavior.translucent,
+              onHorizontalDragStart: (_) => _pulled = 0,
+              onHorizontalDragUpdate: (d) => _pulled += d.delta.dx,
+              onHorizontalDragEnd: (d) {
+                if (_pulled >= leavePull || (d.primaryVelocity ?? 0) > 700) Navigator.of(context).maybePop();
+                _pulled = 0;
+              },
+              // A faint mark says where to pull.
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: Container(width: 4, height: 44, margin: const EdgeInsets.only(right: 8), decoration: BoxDecoration(color: const Color(0x59FFFFFF), borderRadius: BorderRadius.circular(2))),
               ),
             ),
           ),
-        ),
       ]),
     );
   }
+}
+
+/// How wide the strip at the left edge is that takes the swipe, and how far a finger must go.
+const double leaveStrip = 28;
+const double leavePull = 70;
+
+/// What a message of the game says about leaving: true or false, or null when it is about something else.
+bool? leaveSaid(String text) {
+  try {
+    final m = jsonDecode(text);
+    if (m is Map && m['mw'] == 'leave' && m['data'] is Map && m['data']['ok'] is bool) return m['data']['ok'] as bool;
+  } catch (_) {/* not ours */}
+  return null;
 }
