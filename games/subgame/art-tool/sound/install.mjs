@@ -35,7 +35,7 @@ function mono(file, to) {
 const mp3 = [], wav = [];
 for (const n of [...music, ...effects]) {
   const file = join(from, 'out', n + '.wav'), isMusic = music.includes(n);
-  if (isMusic || seconds(file) > 0.5) { run('/opt/homebrew/bin/lame', ['--quiet', '-m', 'j', '-b', isMusic ? kbps : '80', file, join(sfx, n + '.mp3')]); if (!isMusic) mp3.push(n); }
+  if (isMusic || (seconds(file) > 0.5 && !loops.has(n))) { run('/opt/homebrew/bin/lame', ['--quiet', '-m', 'j', '-b', isMusic ? kbps : '80', file, join(sfx, n + '.mp3')]); if (!isMusic) mp3.push(n); }
   else { if (!mono(file, join(sfx, n + '.wav'))) copyFileSync(file, join(sfx, n + '.wav')); wav.push(n); }
 }
 for (const f of ['make.py', 'check.py']) if (existsSync(join(from, f))) copyFileSync(join(from, f), join(home, 'sound', f));

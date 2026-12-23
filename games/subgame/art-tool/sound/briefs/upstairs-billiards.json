@@ -1,0 +1,233 @@
+{
+ "title": "Upstairs Billiards",
+ "zh": "二楼台球房",
+ "game": "Billiards on one table with green cloth in a small old room above a rainy street, late in the evening. Eight ball, nine ball, practice and trick shots, alone against three regular guests or with a friend. One aims slowly, strikes, and then watches the balls run and listens to them.",
+ "player": "Someone who wants half an hour of calm concentration. He should trust what he hears: how hard a ball was hit must be clear with closed eyes.",
+ "mood": "Warm light over the cloth, rain on the windows, quiet company. Real and near, no toy.",
+ "music": [
+  {
+   "name": "title",
+   "seconds": 64,
+   "what": "You come up the stairs and the room opens before you: warm, a little nostalgic, inviting.",
+   "zh": "标题曲"
+  },
+  {
+   "name": "room",
+   "seconds": 120,
+   "what": "Plays very quietly while people aim and think, for an hour. The evening in this room: relaxed, a little sly, with plenty of silence so that the balls can be heard. It must never hurry anybody.",
+   "zh": "台球房的晚上"
+  }
+ ],
+ "note": "The knocks of the balls, the cushion and the pocket are real objects in a real small room, not notes. Balls of a kind differ only a little from each other.",
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "often": "on every button",
+   "what": "You touch a button.",
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "The white ball cannot lie here, or it is not allowed. A kind no.",
+   "zh": "不行"
+  },
+  {
+   "name": "chalk",
+   "seconds": 0.5,
+   "often": "every 30 s",
+   "what": "Before the shot you rub blue chalk on the leather tip of the cue. A small ritual that calms.",
+   "zh": "擦巧粉",
+   "count": 2
+  },
+  {
+   "name": "cue-soft",
+   "seconds": 0.14,
+   "often": "every 15 s",
+   "what": "The leather tip pushes the white ball gently: control, a whisper of a shot.",
+   "zh": "轻推",
+   "count": 2
+  },
+  {
+   "name": "cue-mid",
+   "seconds": 0.16,
+   "often": "every 15 s",
+   "what": "The tip strikes the white ball with an everyday, sure stroke. Dry and clean.",
+   "zh": "出杆",
+   "count": 3
+  },
+  {
+   "name": "cue-hard",
+   "seconds": 0.22,
+   "often": "every minute",
+   "what": "The tip strikes with full power, the break: the whole cue shoots through.",
+   "zh": "重击",
+   "count": 2
+  },
+  {
+   "name": "ball-soft",
+   "seconds": 0.1,
+   "often": "many times in a shot",
+   "what": "Two balls touch very gently, at the end of their way. Hard polished balls, close to the ear, tiny.",
+   "zh": "球轻碰",
+   "count": 3
+  },
+  {
+   "name": "ball-mid",
+   "seconds": 0.12,
+   "often": "many times in a shot",
+   "what": "Two hard polished balls hit each other at a normal speed: the sound everyone knows from a billiard room. This is the heart of the game, it must be believable and pleasant a thousand times.",
+   "zh": "球相撞",
+   "count": 4
+  },
+  {
+   "name": "ball-hard",
+   "seconds": 0.16,
+   "often": "every shot",
+   "what": "Two balls crash together at high speed. Sharp, heavy, satisfying.",
+   "zh": "球猛撞",
+   "count": 3
+  },
+  {
+   "name": "break",
+   "seconds": 1.0,
+   "often": "every 3 minutes",
+   "what": "The white ball smashes into the full triangle of fifteen balls: one big crack and at once a shower of quick knocks as the balls burst apart over the table.",
+   "zh": "开球炸开"
+  },
+  {
+   "name": "cushion-soft",
+   "seconds": 0.16,
+   "often": "several times in a shot",
+   "what": "A slow ball meets the rubber cushion under the cloth and comes back. Muffled.",
+   "zh": "轻碰库边",
+   "count": 2
+  },
+  {
+   "name": "cushion-hard",
+   "seconds": 0.22,
+   "often": "several times in a shot",
+   "what": "A fast ball is thrown back by the cushion; the heavy wooden table answers a little.",
+   "zh": "重碰库边",
+   "count": 3
+  },
+  {
+   "name": "pocket-soft",
+   "seconds": 0.55,
+   "often": "every 20 s",
+   "what": "A ball just tips over the edge and falls into the leather pocket, and lies still. Yes!",
+   "zh": "慢慢落袋",
+   "count": 2
+  },
+  {
+   "name": "pocket-hard",
+   "seconds": 0.55,
+   "often": "every 20 s",
+   "what": "A ball shoots into the back of the leather pocket and drops onto the others that lie there. Full success.",
+   "zh": "打进球袋",
+   "count": 3
+  },
+  {
+   "name": "scratch",
+   "seconds": 0.8,
+   "often": "now and then",
+   "what": "The white ball itself disappears into the pocket. Oh no; the turn is gone.",
+   "zh": "白球落袋"
+  },
+  {
+   "name": "foul",
+   "seconds": 0.7,
+   "often": "now and then",
+   "what": "A rule was broken, the other one gets the white ball in the hand. A sober notice, not a punishment.",
+   "zh": "犯规"
+  },
+  {
+   "name": "place",
+   "seconds": 0.18,
+   "often": "now and then",
+   "what": "You put the white ball down on the cloth with your fingers.",
+   "zh": "放白球",
+   "count": 2
+  },
+  {
+   "name": "rack",
+   "seconds": 1.2,
+   "often": "every 5 minutes",
+   "what": "The balls are pushed together in the wooden triangle and the triangle is lifted off: ready for the break.",
+   "zh": "摆球"
+  },
+  {
+   "name": "turn",
+   "seconds": 0.6,
+   "often": "every 30 s",
+   "what": "It is your turn at the table. A friendly nod, never pushing.",
+   "zh": "轮到你"
+  },
+  {
+   "name": "call",
+   "seconds": 0.3,
+   "often": "now and then",
+   "what": "You name the pocket for the last ball. Now it counts.",
+   "zh": "指定球袋"
+  },
+  {
+   "name": "good",
+   "seconds": 0.7,
+   "often": "now and then",
+   "what": "A beautiful shot: a long way, over a cushion, or two balls at once. The people at the bar are pleased, one murmurs.",
+   "zh": "漂亮的一杆"
+  },
+  {
+   "name": "late",
+   "seconds": 0.2,
+   "often": "every second in the last ten seconds",
+   "what": "The time for the shot runs out. A quiet reminder each second.",
+   "zh": "时间快到"
+  },
+  {
+   "name": "frame",
+   "seconds": 2.0,
+   "often": "every 5 minutes",
+   "what": "This frame is yours, the next one follows. A warm small triumph.",
+   "zh": "赢一局"
+  },
+  {
+   "name": "win",
+   "seconds": 3.2,
+   "often": "once",
+   "what": "The whole match is yours. The room is happy with you.",
+   "zh": "赢得比赛"
+  },
+  {
+   "name": "lose",
+   "seconds": 2.2,
+   "often": "once",
+   "what": "The other one was better tonight. Friendly; come again.",
+   "zh": "输了"
+  },
+  {
+   "name": "solved",
+   "seconds": 1.6,
+   "often": "every minute",
+   "what": "A trick shot puzzle is solved.",
+   "zh": "球题完成"
+  },
+  {
+   "name": "star",
+   "seconds": 0.35,
+   "often": "3 times in a row",
+   "what": "A star of the puzzle lights up.",
+   "zh": "星星",
+   "count": 3
+  },
+  {
+   "name": "join",
+   "seconds": 0.7,
+   "often": "now and then",
+   "what": "A friend comes through the door of the room: the other player is here.",
+   "zh": "朋友来了"
+  }
+ ]
+}

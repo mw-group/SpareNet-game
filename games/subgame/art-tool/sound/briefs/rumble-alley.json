@@ -1,0 +1,31 @@
+{
+ "title": "Rumble Alley",
+ "game": "Ten-pin bowling in 3D, alone or two to four players in turns. Badger, hare, bear and toad bowl on four odd alleys: in an old boathouse at the harbour at dusk, in an ice cave under northern lights, at a diner in the desert at night, in a glasshouse in the morning. You swipe to throw, the ball rolls two to three seconds down a long wooden lane while you hold your breath, then ten pins fly, or one stubborn pin wobbles and stays. A bar sweeps the lane, new pins are set, the next player steps up. A game takes five to ten minutes.",
+ "player": "Friends and families around one phone or online, all ages. He should feel the weight of the ball, the tension while it rolls and the pure joy of everything falling at once; and laugh with the others when it goes wrong.",
+ "mood": "An evening out with friends at a slightly crazy old bowling club. Warm, easy-going, a bit of swagger. The pins are the star; everything else makes room for them.",
+ "music": [
+  { "name": "lobby", "seconds": 50, "what": "Title and choosing who bowls and where. You come through the door of the club: friends are waiting, tonight will be good. It has the tune one remembers.", "zh": "大厅的曲子" },
+  { "name": "warm", "seconds": 80, "what": "Plays during the game at the harbour at dusk and in the morning glasshouse, for up to ten minutes. Relaxed and swinging, in the background; it must leave room for the rolling ball and never tire.", "zh": "船屋和花房的曲子" },
+  { "name": "night", "seconds": 80, "what": "Plays during the game in the ice cave and in the desert at night. Cooler and wider, mysterious lights, the same club after midnight; just as unobtrusive.", "zh": "冰洞和沙漠的曲子" }
+ ],
+ "effects": [
+  { "name": "tap", "seconds": 0.12, "often": "on every button", "what": "You touch a button.", "zh": "按钮" },
+  { "name": "turn", "seconds": 0.6, "often": "every quarter of a minute", "what": "The next player steps up: \"your turn\". Friendly, small.", "zh": "轮到下一位" },
+  { "name": "drop", "seconds": 0.45, "often": "every throw", "what": "The heavy ball leaves the hand and touches down on the wooden lane, gently but with its six kilos.", "count": 3, "zh": "球落到球道" },
+  { "name": "roll", "seconds": 3.0, "often": "every throw, runs in a loop", "loop": true, "what": "The ball rolls down the lane: a deep, warm, even rumble on wood that one feels in the stomach. This file is a LOOP without any seam and without fading in or out; the game changes its speed and loudness with the ball, so there must be no single event in it that would be noticed when it comes round again.", "zh": "球在滚（循环）" },
+  { "name": "gutter", "seconds": 0.9, "often": "now and then", "what": "The ball falls into the gutter beside the lane and rattles away. Oh no. A little comical, not punishing.", "count": 2, "zh": "掉进球沟" },
+  { "name": "pin", "seconds": 0.35, "often": "many times in a second, several at once", "what": "A single pin is knocked by the ball or by another pin. Hard maple on maple, bright and hollow. The game plays many of these, soft and loud, on top of the big crash.", "count": 5, "zh": "瓶子相碰" },
+  { "name": "crash", "seconds": 1.3, "often": "most throws", "what": "The ball breaks into the full group of pins and they burst apart. THE moment of the game; the player waits for it all the time, it must be deeply satisfying: first the hit, then the wood flying and tumbling.", "count": 3, "zh": "撞进一排瓶子" },
+  { "name": "thud", "seconds": 0.6, "often": "every throw, a moment after the crash", "what": "The ball lands behind the pins against the padded back wall. Far, dull, soft.", "count": 2, "zh": "球落到后面" },
+  { "name": "sweep", "seconds": 0.9, "often": "every throw", "what": "The bar comes down and pushes the fallen pins away. Old, well-oiled machine, modest.", "zh": "扫瓶" },
+  { "name": "set", "seconds": 0.7, "often": "every throw", "what": "The machine puts the pins on the lane again, all at once. Neat and tidy, ready for the next one.", "zh": "摆瓶" },
+  { "name": "strike", "seconds": 2.2, "often": "a few times in a game", "what": "All ten with one ball! The whole club jumps up. The big one: proud, fast, brilliant.", "zh": "全倒" },
+  { "name": "more", "seconds": 2.6, "often": "rare", "what": "The second, third, fourth strike in a row: even higher than the one before. Three files, each more triumphant.", "count": 3, "rising": true, "zh": "连续全倒" },
+  { "name": "spare", "seconds": 1.4, "often": "a few times in a game", "what": "The rest cleared with the second ball. Relief and a pat on the back; clearly less than a strike.", "zh": "补中" },
+  { "name": "open", "seconds": 0.9, "often": "a few times in a game", "what": "Some pins are still standing after both balls. Well, next time. Light shrug.", "zh": "没清完" },
+  { "name": "split", "seconds": 0.9, "often": "now and then", "what": "Two pins are left, far apart. A raised eyebrow: this will be hard.", "zh": "分瓶" },
+  { "name": "win", "seconds": 3.2, "often": "once", "what": "The game is over and you have won, or reached a new best. The club celebrates you.", "zh": "赢了" },
+  { "name": "end", "seconds": 2.2, "often": "once", "what": "The game is over and somebody else has won, or it was an ordinary evening. Good game, one more?", "zh": "打完了" }
+ ],
+ "zh": "轰隆球馆"
+}

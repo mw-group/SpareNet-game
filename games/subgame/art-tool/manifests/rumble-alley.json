@@ -249,6 +249,18 @@
    "prompt": "A giant old glass greenhouse in the morning: white iron arches, sunbeams through misty glass, enormous leaves, hanging orange and pink flowers, a small stone fountain far at the back. Wide painted view for a game, storybook quality, soft rounded shapes, clear depth, calm in the middle, no people, no animals, no text, no letters, no logo, no border. Original design."
   },
   {
+   "name": "sign",
+   "file": "assets/img/sign.png",
+   "size": [
+    340,
+    100
+   ],
+   "plain": true,
+   "density": 2,
+   "transparent": true,
+   "prompt": "A long low painted wooden sign board with rounded ends, dark cherry red with a cream border and a thin brass rim: in the middle a big glossy bowling ball with a swirl and little cream wings, on each side three white bowling pins with red neck stripes leaning playfully outwards, small brass light bulbs along the edge. Hand-painted storybook game art, real material with fine brush texture, soft light from above. Original design. Only this board, no text, no letters, no writing, no people, no animals, no scenery, no logo."
+  },
+  {
    "name": "cover",
    "file": "cover.png",
    "size": [
