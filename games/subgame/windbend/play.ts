@@ -151,7 +151,7 @@ function sheet(ctx: Ctx, g: Game): void {
 /** The end of a tour. */
 function standing(ctx: Ctx, g: Game, points: number[]): void {
   const { setup, lang: l } = g, order = points.map((_, i) => i).sort((a, b) => points[b] - points[a]);
-  g.page?.clear();
+  g.page?.clear(); ctx.platform.mayLeave(false);
   const p = (g.page = new Page(ctx, 150)), top = 40 + order.length * 20 + 60;
   p.add(rect(ctx, 0, 0, 1500, 900, '#0b2028', 146)).alpha = 0.38;
   p.plate(0, 0, 520, top * 2);
@@ -173,7 +173,8 @@ function who(g: Game, i: number): string {
 
 function pause(ctx: Ctx, g: Game): void {
   if (g.page || g.ended) return;
-  const l = g.lang, p = (g.page = new Page(ctx, 150)), close = (): void => { p.clear(); g.page = null; };
+  const l = g.lang, p = (g.page = new Page(ctx, 150)), close = (): void => { p.clear(); g.page = null; ctx.platform.mayLeave(false); };
+  ctx.platform.mayLeave(true);
   p.add(rect(ctx, 0, 0, 1500, 900, '#0b2028', 146)).alpha = 0.45;
   p.plate(0, 0, 380, 330);
   p.text(0, 122, TEXT[g.link ? 'menu' : 'pause'][l], 30);
@@ -200,7 +201,8 @@ export const race: SceneDef = {
     }
     const g = (now = begin(ctx, data));
     ctx.audio.music(g.view.air.music, { volume: 0.34 });
-    if (g.setup.mode !== 'two') skin(ctx, METAL).button({ x: -442, y: 230, width: 46, height: 44, label: 'II', style: 'dot', layer: 75, onTap: () => pause(ctx, g) });
+    const both = g.setup.mode === 'two';
+    skin(ctx, METAL).button({ x: both ? 0 : -442, y: both ? 238 : 230, width: both ? 34 : 46, height: both ? 36 : 44, label: 'II', style: 'dot', layer: 75, onTap: () => pause(ctx, g) });
     const name = write(ctx, 0, 66, TRACKS[g.setup.track][g.lang], 30, { ...LIGHT, layer: 91 });
     ctx.time.after(2.6, () => { void name.tween({ alpha: 0 }, 0.4).then(() => { if (name.alive) name.kill(); }); });
     if (g.link) g.link.onNews = (what, peer) => g.huds[0].say(what === 'gone' ? `${called(peer?.name, g.lang) || '?'} ${TEXT.gone[g.lang]}` : what === 'back' ? 'OK' : TEXT[what === 'down' ? 'down' : 'offline'][g.lang], 22, '#ffb08a', 2.4);
@@ -210,7 +212,7 @@ export const race: SceneDef = {
   update(ctx, dt) {
     const g = now; if (!g) return;
     const { race: r, view, link, setup } = g;
-    if (ctx.input.pressed('pause') && !g.ended) { if (g.page) { g.page.clear(); g.page = null; } else { pause(ctx, g); return; } }
+    if (ctx.input.pressed('pause') && !g.ended) { if (g.page) { g.page.clear(); g.page = null; ctx.platform.mayLeave(false); } else { pause(ctx, g); return; } }
     g.page?.focus.update();
     if (now !== g) return;
     // A window stops the race, but not one with friends.
