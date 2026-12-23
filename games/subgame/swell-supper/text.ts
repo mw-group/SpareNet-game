@@ -6,7 +6,7 @@ export function langOf(ctx: Ctx): Lang { const l = ctx.platform.lang.slice(0, 2)
 
 export const TEXT = {
   zh: {
-    title: '满船开饭', subtitle: '船一晃，菜就自己跑了', solo: '和帮手一起', local: '同一台设备', online: '网上一起做', rank: '排行榜', back: '返回', people: '几个人', pick: '去哪间厨房', start: '开火',
+    title: '满船开饭', subtitle: '船一晃，菜就自己跑了', solo: '和帮手一起', local: '同一台设备', online: '网上一起做', rank: '排行榜', back: '返回', people: '几个人', pick: '去哪间厨房', start: '开火', loading: '厨房准备中…',
     kitchens: ['出港', '长台子', '米饭香', '洗碗轮班', '炸鱼薯条', '滚来的木桶', '船头船尾', '夜航炖锅', '环形走廊', '两间舱', '窄过道', '风浪天', '三条滑道', '虾与木桶', '船长生日'],
     tips: [
       '按菜单做：鱼和葱切好，装盘，端到窗口', '左右两间不通。把菜放在长台上，船一斜就滑过去了', '米放进锅里煮。中间台子两头是空的，东西会掉下去', '盘子用完要洗：脏盘子放进水池，站在前面就开始洗', '炸好的要快点拿，放久了会糊',
@@ -22,7 +22,7 @@ export const TEXT = {
     troubles: { 'no-room': '没有这个房间', full: '船满了', playing: '他们已经开火了，等下一轮', offline: '连不上，请检查网络' } as Record<string, string>,
   },
   ja: {
-    title: 'なみなみ食堂', subtitle: '船がかたむくと、お皿がすべってくる', solo: 'お手伝いさんと', local: '1台でいっしょに', online: 'ネットでいっしょに', rank: 'ランキング', back: 'もどる', people: '人数', pick: 'どの厨房へ', start: '火をつける',
+    title: 'なみなみ食堂', subtitle: '船がかたむくと、お皿がすべってくる', solo: 'お手伝いさんと', local: '1台でいっしょに', online: 'ネットでいっしょに', rank: 'ランキング', back: 'もどる', people: '人数', pick: 'どの厨房へ', start: '火をつける', loading: '厨房を準備中…',
     kitchens: ['出港', '長い台', 'ごはんの湯気', '皿洗い当番', '魚とポテト', 'ころがる樽', '前と後ろ', '夜の煮こみ', 'ぐるり通路', 'ふたつの船室', 'せまい通路', '波の高い日', '三本のすべり台', 'えびと樽', '船長の誕生日'],
     tips: [
       '注文どおりに。魚とねぎを切って、お皿にのせて、窓口へ', '部屋は行き来できません。長い台に置けば、船がかたむいてとどきます', 'お米は鍋へ。まんなかの台は両はしが開いていて、物が落ちます', 'お皿は洗って使います。流しに入れて前に立つだけ', '揚がったら早めに取って。置きすぎるとこげます',
@@ -38,7 +38,7 @@ export const TEXT = {
     troubles: { 'no-room': 'そのルームはありません', full: '満員です', playing: 'もう始まっています。次の回で', offline: 'つながりません。通信を確認してください' } as Record<string, string>,
   },
   en: {
-    title: 'Swell Supper', subtitle: 'The ship leans and dinner slides', solo: 'With a helper', local: 'On one device', online: 'Together online', rank: 'Ranking', back: 'Back', people: 'Cooks', pick: 'Which galley', start: 'Light the stove',
+    title: 'Swell Supper', subtitle: 'The ship leans and dinner slides', solo: 'With a helper', local: 'On one device', online: 'Together online', rank: 'Ranking', back: 'Back', people: 'Cooks', pick: 'Which galley', start: 'Light the stove', loading: 'Getting the galley ready…',
     kitchens: ['Casting off', 'The long counter', 'Rice on the boil', 'Dish duty', 'Fish and chips', 'Loose barrels', 'Bow to stern', 'Night stew', 'Round the gangway', 'Two cabins', 'Tight aisle', 'Rough weather', 'Three slides', 'Prawns and barrels', "Captain's birthday"],
     tips: [
       'Follow the slips: cut fish and leek, put them on a plate, take it to the hatch', 'The rooms are not joined. Put things on the long counter and let the ship slide them over', 'Rice goes into the pot. The counter in the middle is open at its ends: things fall off', 'Plates have to be washed: put one into the sink and stand in front of it', 'Take fried things out in time, they burn if they stay',

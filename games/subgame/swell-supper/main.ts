@@ -35,9 +35,13 @@ function step(ctx: Ctx, dt: number): void {
 const tap = (ctx: Ctx): void => hear(ctx, 'tap', { volume: 0.7 });
 const open = (n: number, stars: number[]): boolean => n === 0 || (stars[n - 1] ?? 0) > 0 || (stars[n] ?? 0) > 0;
 
+/** The models come while the title is being looked at; a round waits for them. */
+const stock = (ctx: Ctx): Promise<void> => ctx.load(Object.keys(MODELS));
+let round = 0;
+
 export default defineGame({
   screen: { width: W, height: H, orientation: 'landscape' },
-  assets: { images: IMAGES, models: MODELS, fonts: FONTS, sounds: SOUNDS, music: MUSIC },
+  assets: { images: IMAGES, models: MODELS, fonts: FONTS, sounds: SOUNDS, music: MUSIC, later: Object.keys(MODELS) },
   actions: {
     move: { kind: 'stick', label: 'WASD', keys: 'wasd', player: 1 }, move2: { kind: 'stick', label: '← →', keys: 'arrows', player: 2 },
     act: { kind: 'button', label: 'OK', keys: ['Space', 'KeyF'], player: 1 }, act2: { kind: 'button', label: 'OK', keys: ['Enter', 'ShiftRight', 'Slash'], player: 2 },
@@ -51,6 +55,7 @@ export default defineGame({
     title: {
       controls: 'none',
       enter(ctx: Ctx) {
+        stock(ctx).catch(() => undefined);
         if (net(ctx).invited && !asked) { asked = true; ctx.goto('online'); return; }
         const lang = langOf(ctx), w = TEXT[lang];
         dress(ctx, 20);
@@ -126,9 +131,17 @@ export default defineGame({
 
     play: {
       controls: 'none',
-      enter(ctx: Ctx, data?: unknown) { const setup = data as Setup; choice.place = setup.level; play = new Play(ctx, setup, setup.mode === 'online' ? net(ctx).room : null); },
+      enter(ctx: Ctx, data?: unknown) {
+        const setup = data as Setup, mine = ++round, w = TEXT[langOf(ctx)];
+        choice.place = setup.level;
+        const line = ctx.world.spawn({ x: 0, y: 0, text: { text: w.loading, size: 26, font: 'text', color: PAL.paper } });
+        const go = (): void => { if (mine !== round) return; line.kill(); play = new Play(ctx, setup, setup.mode === 'online' ? net(ctx).room : null); };
+        // Without a line it is tried again every two seconds.
+        const fetch = (): void => { stock(ctx).then(go, () => { if (mine === round) ctx.time.after(2, fetch); }); };
+        fetch();
+      },
       update(_ctx: Ctx, dt: number) { play?.update(dt); },
-      leave() { play = null; },
+      leave() { round++; play = null; },
     },
   },
 });
