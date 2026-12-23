@@ -9,6 +9,7 @@ import { defineGame, type Ctx } from '../../../engine/api/core';
 import type { Emitter } from '../../../engine/api/fx';
 import { MOTES, PEARLS, gift } from './effects';
 import { FONTS, GILT, IMAGES, PAL, dress, type Kit } from './look';
+import { MODELS } from './models';
 import { H, Hud, Menu, W } from './panels';
 import { Run, Shore, type Count, type Listener, type Tally } from './run';
 import { Runner } from './runner';
@@ -174,6 +175,7 @@ export default defineGame({
   screen: { width: W, height: H, orientation: 'portrait' },
   assets: {
     images: IMAGES,
+    models: MODELS,
     fonts: FONTS,
     sounds: Object.fromEntries(['light1', 'light2', 'light3', 'light4', 'light5', 'light6', 'step', 'jump', 'slide', 'hit', 'splash', 'pop', 'gift', 'ready', 'lamp', 'goal', 'wave', 'tap'].map((n) => [n, `sfx/${n}.wav`])),
     music: { run: 'sfx/run.wav' },

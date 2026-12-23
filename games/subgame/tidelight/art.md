@@ -10,3 +10,9 @@
 
 图片（提示词在 `../art-tool/manifests/tidelight.json`）：
 `btn-main`、`btn-side`、`panel`、`plaque`、`bar`、`banner`（九宫格）；`ic-light`、`ic-tide`、`ic-lamp`、`ic-shell`、`ic-bubble`、`ic-kite` 是小图标；`w-splash`、`w-foam`、`w-glint`、`w-drop` 是白色特效图，颜色由游戏上。
+
+## 模型（Blender）
+
+- 主角 `blender/kid.py`（带骨骼，动作 stand / run / jump / slide / fly / caught），道路、障碍、礼物、海上景物 `blender/props.py`；共用的做法在 `../art-tool/blender/`（sculpt.py 做圆润的，forge.py 做有棱角的）。
+- 重做一个：`/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P games/subgame/tidelight/blender/props.py -- crab --look 预览图文件夹`，不写名字就全部重做；结果写进 `assets/*.glb`，再重新编译。
+- 半透明和发光的东西（水面、气泡、光晕、影子、灯塔光束）仍在 `models.ts` 里用简单形状拼。

@@ -44,6 +44,7 @@ class Shelf {
   constructor(private stage: Stage3D) {}
   take(model: string): Thing {
     const t = this.free[model]?.pop() ?? this.stage.add(model);
+    if (model === 'crab') t.play('walk');
     t.visible = true; t.rx = t.ry = t.rz = 0; t.scale(1);
     return t;
   }
@@ -89,7 +90,7 @@ export class Shore {
       t.thing.z = at * TILE;
       for (const d of [-1, 1]) { const f = this.shelf.take('foam'); f.x = d * (LANE * 1.5 + 0.7); f.z = at * TILE; f.y = -1; t.foam.push(f); t.extras.push(['foam', f]); }
       if (at % 3 === 0) for (const d of [-1, 1]) {
-        for (const m of ['post', 'postLamp']) { const p = this.shelf.take(m); p.x = d * (LANE * 1.5 + 0.35); p.z = at * TILE; t.extras.push([m, p]); }
+        const p = this.shelf.take('post'); p.x = d * (LANE * 1.5 + 0.35); p.z = at * TILE; t.extras.push(['post', p]);
       }
       this.tiles.push(t);
     }
