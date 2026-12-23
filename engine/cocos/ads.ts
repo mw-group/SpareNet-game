@@ -4,6 +4,8 @@
 // provider. Without that file, or with a provider this build does not know, nothing is shown and
 // the game simply goes on. Known today: 'adsense' (Google's H5 Games Ads, Ad Placement API).
 
+import { playConfig, type PlayConfig } from './config';
+
 export interface AdsDriver {
   /** A full-screen ad if one is due. Resolves when the game may go on, shown or not. */
   break(): Promise<void>;
@@ -13,7 +15,7 @@ export interface AdsDriver {
   readonly rewardReady: boolean;
 }
 
-interface AdsConfig { provider?: string; client?: string; test?: boolean; frequency?: string; host?: string }
+type AdsConfig = NonNullable<PlayConfig['ads']>;
 /** What the provider's script understands; see https://developers.google.com/ad-placement/apis */
 interface Placement {
   type?: 'start' | 'next' | 'reward' | 'pause' | 'browse';
@@ -34,9 +36,9 @@ export function createAds(hold: (on: boolean) => void): AdsDriver {
   if (typeof window === 'undefined' || typeof document === 'undefined') return NONE;
   let driver: AdsDriver = NONE;
   // The game does not wait for this: until the answer is there, no ads are shown.
-  fetch(new URL('../config.json', location.href).href).then((r) => (r.ok ? r.json() : null)).then((c: { ads?: AdsConfig } | null) => {
-    if (c?.ads?.provider === 'adsense' && /^ca-pub-\d{6,20}$/.test(c.ads.client ?? '')) driver = adsense(c.ads, hold);
-  }).catch(() => { /* no file: no ads */ });
+  void playConfig().then((c) => {
+    if (c.ads?.provider === 'adsense' && /^ca-pub-\d{6,20}$/.test(c.ads.client ?? '')) driver = adsense(c.ads, hold);
+  });
   return {
     break: () => driver.break(),
     reward: () => driver.reward(),

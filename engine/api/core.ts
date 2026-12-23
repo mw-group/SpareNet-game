@@ -448,7 +448,12 @@ export interface Platform {
   readonly ads: Ads;
   readonly pay: Pay;
   readonly rank: Rank;
-  /** Tell the platform how far the game has progressed; used for statistics and automatic playtests. */
+  /**
+   * Tells the platform about a moment of the game, for statistics and automatic playtests: a level begun or ended,
+   * a game over, a choice the player made. `name` is short, in small letters with underscores; `data` holds a few
+   * short texts, numbers or yes/no values (at most eight, longer texts are cut), never anything about the person
+   * playing. Opening, loading time, scene changes, time played and faults are noted by the engine itself.
+   */
   event(name: 'level_start' | 'level_end' | 'game_over' | string, data?: Record<string, unknown>): void;
   /** Current language, for example 'ja', 'en', 'zh'. */
   readonly lang: string;

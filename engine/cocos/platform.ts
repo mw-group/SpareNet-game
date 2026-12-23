@@ -38,7 +38,7 @@ export function createPlatform(rt: Runtime): Platform {
       submit: (score, board) => emit('rank_submit', { score, board }),
       show: (board) => emit('rank_show', { board }),
     },
-    event: (name, data) => emit('event', { name, ...data }),
+    event: (name, data) => { emit('event', { name, ...data }); rt.analytics.event(name, data); },
     mayLeave: (on) => { rt.leaveAsked = !!on; },
     photo: async (opts) => {
       const blob = await rt.snapshot(opts?.rect);

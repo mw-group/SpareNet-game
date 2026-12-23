@@ -16,6 +16,7 @@ import { Controls } from './controls';
 import { Loops } from './loops';
 import { GAME_ID } from './gameid';
 import { createPlatform } from './platform';
+import { Analytics } from './analytics';
 
 /** A type module instance living for one scene. */
 export interface ModuleInstance {
@@ -586,6 +587,8 @@ export class Runtime {
   private json: Record<string, unknown> = {};
   /** 0 to 1 while assets load, 1 when the game runs. */
   loaded = 0;
+  /** Statistics of play; see analytics.ts. */
+  readonly analytics = new Analytics();
   private pointer = { x: 0, y: 0, down: false, pressed: false, raw: null as Vec2 | null, justDown: false };
   /** Every finger that is on the screen and not on a control, by its id; `fingers` is what the game reads in this frame. */
   private touches = new Map<number, { raw: Vec2; down: boolean; fresh: boolean }>();
@@ -1540,6 +1543,7 @@ export class Runtime {
     if (this.captured && (this.paused || this.modal)) this.lockMouse(false);
     this.dialogKeys();
     this.tellLeave();
+    this.analytics.frame(rawDt, this.sceneName, this.loaded, this.paused);
     this.placeFields();
     this.placeTurnHint();
     this.controls.endFrame();
@@ -1582,6 +1586,6 @@ function toKeyCode(code: string): number {
 export class RuntimeDriver extends Component {
   rt: Runtime | null = null;
   update(dt: number) {
-    try { this.rt?.update(dt); } catch (e) { console.error('[mw] frame failed', e); }
+    try { this.rt?.update(dt); } catch (e) { console.error('[mw] frame failed', e); this.rt?.analytics.fault(e instanceof Error ? e.message : String(e)); }
   }
 }
