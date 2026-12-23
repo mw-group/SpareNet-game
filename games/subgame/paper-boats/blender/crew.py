@@ -229,7 +229,7 @@ if __name__ == '__main__':
         if hand:
             oars(clay, hand)
         rig = skeleton(name, CREW if hand else DUCK)
-        parts = [bake(clay, 'soft', 0.0125 if hand else 0.024, 1700, noise=0.01, shade=0.7, crisp=True)]
+        parts = [bake(clay, 'soft', 0.0125 if hand else 0.024, 1200, noise=0.01, shade=0.7, crisp=True)]
         if not hand:
             f = Forge(3)
             f.lathe((0, 0.012, 0), [(0.98, 0), (0.84, 0.02), (0.82, 0)], FOAM, 20, shine=True, vary=0)

@@ -76,7 +76,7 @@ export class Water {
     // After the first picture only one new piece a frame, so that the game never stops for a moment.
     for (let n = this.held.length ? 1 : 999; n > 0 && this.queue.length && this.queue[0].s < me.s + FAR; n--) this.held.push(...this.queue.shift()!.make());
     this.held = this.held.filter((h) => {
-      if (h.end < me.s - 14) { h.thing.remove(); h.more?.forEach((q) => q.remove()); return false; }
+      if (h.end < me.s - 14) { h.thing.remove(); h.more?.forEach((q) => q.remove()); if (h === this.goal) this.goal = null; return false; }
       const b = h.bar;
       if (b?.kind === 'duck') {
         // It turns round at the end of its way, and flaps when a boat runs into it.
@@ -118,8 +118,6 @@ export class Water {
       h.foam -= dt * b.v;
       if (h.foam < 0 && Math.abs(b.s - me.s) < 45) {
         h.foam = 1.1;
-        // Pulled hard to the side, the water breaks along the outer edge.
-        if (Math.abs(b.vx) > 2.6) this.foam(b.s - 0.2, b.x - Math.sign(b.vx) * 0.6, 1.1);
         this.foam(b.s - 0.9, b.x + random.range(-0.25, 0.25), b.wake || b.on === 'white' ? 1.4 : 1);
         if (b.on === 'white') this.show(SPRAY, i, 0.2, { scale: i === eye ? 1 : 0.6 });
         if (b.on === 'sun' && b.wet > 0.05) this.show(STEAM, i, 0.6, { scale: i === eye ? 1 : 0.6 });
@@ -190,6 +188,8 @@ export class Water {
     const b = this.race.boats[n.boat], h = this.hulls[n.boat], hit = (q: Hull, from: number, much = 0): void => { q.jolt = much; q.from = from; q.act = { clip: 'hit', left: 0.75 }; };
     if (n.what === 'pad') { this.show(RING, n.boat, 0.1); return; }
     if (n.what === 'knock') {
+      // Side by side they touch again and again: one answer a second is enough.
+      if (h.jolt < 1 || this.hulls[n.other].jolt < 1) return;
       const o = this.race.boats[n.other], side = o.x > b.x ? 1 : -1;
       h.jolt = this.hulls[n.other].jolt = 0; h.from = side; this.hulls[n.other].from = -side;
       h.act = { clip: side > 0 ? 'glanceR' : 'glanceL', left: 0.95 }; this.hulls[n.other].act = { clip: side > 0 ? 'glanceL' : 'glanceR', left: 0.95 };
