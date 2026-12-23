@@ -34,7 +34,7 @@ export const page: Case = {
       ['nao*', 'I was on the stairs, you can see the library door from there. A lamp, and the sewing basket, and somebody who only came up to my shoulder. That\'s Mrs. Kasai or Taichi, and I don\'t want it to be either!', '階段にいたんです。書庫の戸が見えるので。ランプと、裁縫箱と、わたしの肩までの人。それだと、おかみさんか太一くんで……どっちもいやなんです！', '我在楼梯上，那儿看得见书房的门。一盏灯，一个针线篮，一个只到我肩膀的人。那就只能是老板娘或者太一，可我不希望是他们俩任何一个！'],
       ['nao', 'And then nobody until half past four. I would have heard. I was very awake because of no. 5.', 'そのあと4時半まで、だれも来ませんでした。来たらわかります。五番のおかげで、すごく目がさえてたので。', '之后到四点半，再没有人来过。来了我会听见的，第五题让我清醒得很。']] },
     { id: 'x3_genji', strikes: 's3_genji', by: ['edge', 'cold', 's3_minase'], gives: ['s3_genji2'], talk: [
-      ['me', 'Torn with bare hands, at two, and burnt? The edge is as straight as a ruler. The stove is cold. And at two Ms. Minase sat in front of that book.', '2時に素手で破って、燃やした？切り口は定規のようにまっすぐで、竈は冷えきっています。それに2時なら、水瀬さんがあの本の前にいました。', '两点钟，徒手撕下来，烧了？裁口直得像尺子，炉灶是冷的，而且两点钟的时候，水濑小姐就坐在那本书前面。'],
+      ['me', 'Torn with bare hands, at two, and burnt? The edge is as straight as a ruler. The stove is cold. And at two Ms. Minase sat in front of that book.', '2時に素手で破って、燃やした？切り口は定規のようにまっすぐで、かまどは冷えきっています。それに2時なら、水瀬さんがあの本の前にいました。', '两点钟，徒手撕下来，烧了？裁口直得像尺子，炉灶是冷的，而且两点钟的时候，水濑小姐就坐在那本书前面。'],
       ['genji*', 'You could have let it be. It was a good enough soup.', 'ほっときゃいいものを。あれで十分、食える汁だったろうが。', '你就不能放过去吗？这碗汤，凑合也能喝了。'],
       ['genji*', 'I am number twelve. I had a restaurant and lost it, and I walked up the pass so that nobody would see me. Then I heard a child crying. One cannot very well vanish with a child on one\'s back.', '十二人目は、おれだ。店をつぶして、だれにも見られたくなくて峠を上がった。そしたら子どもの泣き声がした。子どもをおぶったまま、消えるわけにもいかねえだろう。', '第十二个就是我。馆子开垮了，我不想见人，就往山上走。然后听见有孩子在哭。背上背着个孩子，人总不能就这么没了吧。'],
       ['genji*', 'What I was stands on that page. I do not want the girl to read it. But I did not take it. If somebody must have done it, let it be me.', 'あのページには、おれが何だったかが書いてある。あの子に読まれたくはねえ。だが、取ったのはおれじゃねえ。だれかのせいにするなら、おれにしとけ。', '我从前是个什么人，那一页上写着，我不想让那孩子读到。可页子不是我拿的。要是非得有个人认，就算在我头上。']] },
@@ -65,7 +65,7 @@ export const page: Case = {
       { id: 'taichi', name: ['Taichi', '太一', '太一'], no: ['He was not born yet, twenty-nine years ago.', '二十九年前、まだ生まれていない。', '二十九年前，他还没有出生。'] },
       { id: 'genji', name: ['Genji', '源治', '源治'] }] },
     { ask: ['Where is it?', '今どこに？', '在哪里？'], right: 'newbook', options: [
-      { id: 'stove', name: ['the ashes of the stove', '竈の灰の中', '炉灶的灰里'], no: ['No paper has burnt there tonight.', '今夜、あそこで紙は燃えていない。', '今晚那里没有烧过纸。'] },
+      { id: 'stove', name: ['the ashes of the stove', 'かまどの灰の中', '炉灶的灰里'], no: ['No paper has burnt there tonight.', '今夜、あそこで紙は燃えていない。', '今晚那里没有烧过纸。'] },
       { id: 'basket', name: ['the sewing basket', '裁縫箱の中', '针线篮里'], no: ['You have taken out everything, down to the last button.', 'ボタン一つまで、全部出して見た。', '你已经把东西全拿出来看过，连纽扣也没放过。'] },
       { id: 'knives', name: ['Genji\'s knife roll', '源治の包丁の巻き布', '源治的刀卷里'], no: ['Seven knives, a whetstone, nothing else.', '包丁七本と砥石。ほかには何もない。', '七把刀，一块磨刀石，没有别的。'] },
       { id: 'bell', name: ['the snow bell', '雪鈴の中', '雪铃里'], no: ['Mr. Ishimori has just looked inside.', '石森が、さっき中をのぞいたばかりだ。', '石森先生刚刚看过里面。'] },

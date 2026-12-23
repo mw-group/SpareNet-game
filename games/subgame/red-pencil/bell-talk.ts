@@ -19,7 +19,7 @@ export const topics: Topic[] = [
     ['tomi', 'I told nobody. I only left the paper on the desk, where anyone can count the zeros.', 'だれにも言っちゃいないよ。帳場に置いといただけさ。ゼロの数くらい、だれでも数えられる。', '我谁也没告诉。只是把纸放在柜台上，有几个零谁都数得出来。']] },
   // ── Genji: gruff, everything is food ──
   { id: 'g1_night', who: 'genji', ask: ['The fifteen minutes', '暗かった15分のこと', '那十五分钟'], gives: ['s_genji'], says: [
-    ['genji', 'What about them? Twenty-nine years I have stood at this stove. Dark or not, soup is soup.', 'それがどうした。この竈の前に二十九年だ。暗かろうが汁は汁だ。', '那又怎么样？我在这口灶前站了二十九年。黑不黑，汤总是汤。'],
+    ['genji', 'What about them? Twenty-nine years I have stood at this stove. Dark or not, soup is soup.', 'それがどうした。このかまどの前に二十九年だ。暗かろうが汁は汁だ。', '那又怎么样？我在这口灶前站了二十九年。黑不黑，汤总是汤。'],
     ['genji', 'I stirred from the first minute to the last. Never put the ladle down. Write that in your little book.', 'はじめからしまいまでかきまぜてた。おたまは一度も置いてねえ。その手帳に書いとけ。', '我从头搅到尾，勺子一次没放下过。写进你那小本子里去。']] },
   { id: 'g1_bell', who: 'genji', ask: ['The snow bell', '雪鈴のこと', '说说雪铃'], says: [
     ['genji', 'Loud thing. You move it, it shouts. Like a lid on a boiling pot.', 'やかましいやつだ。動かしゃ騒ぐ。煮立った鍋のふたみてえなもんだ。', '吵死人的东西。一动就叫，跟滚锅上的盖子似的。'],
@@ -91,6 +91,6 @@ export const topics: Topic[] = [
     ['taichi', 'Super quiet! Snow eats noise. We learned it at school. It has holes and the noise falls into the holes.', 'すっごく静か！雪は音を食べるんだよ。学校でならった。穴がいっぱいあって、音がそこに落ちるんだって。', '超级安静！雪会吃掉声音。学校里教的。雪里有好多小洞，声音就掉进洞里去了。'],
     ['taichi', '...Why are you writing that down?', '……なんでそれ、書いてるの？', '……你为什么要把这个写下来？']] },
   { id: 'c1_rabbit', who: 'taichi', need: ['x_taichi', 'photo'], ask: ['At 7:15 there was no rabbit', '7時15分に、うさぎはいなかった', '七点十五分还没有兔子'], says: [
-    ['taichi*', 'He is new. He came in the dark.', 'あの子は新しいんだ。暗いときに来たの。', '它是新来的。黑着的时候来的。'],
+    ['taichi*', 'He is new. He came in the dark.', '新しく来た子なんだ。暗いときにね。', '它是新来的。黑着的时候来的。'],
     ['taichi*', 'You mustn\'t pat him! He is... he is full.', 'なでちゃだめだよ！あの子は……おなかいっぱいなんだから。', '你不能拍它！它……它吃得很饱。']] },
 ];

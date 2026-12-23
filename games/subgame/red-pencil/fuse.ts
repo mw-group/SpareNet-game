@@ -41,7 +41,7 @@ export const fuse: Case = {
     { id: 'x2_nao', strikes: 's2_nao', by: ['chores', 's2_minase2'], gives: ['s2_nao2'], talk: [
       ['me', '"Crane 7:36, nobody there, knocked three times, left it at the door. Don\'t tell." Two exclamation marks, Nao.', '「鶴の間 7時36分、だれもいない、ノック3回、戸の前に置いた、ないしょ」。びっくりマークが二つ、だよ。', '“鹤间，七点三十六分，没人，敲了三下，放门口了，别说出去。”还有两个感叹号呢，奈绪。'],
       ['nao*', 'Aaah, the list! I forgot the list! That\'s two hundred and eight, isn\'t it?', 'ああっ、メモ！メモ忘れてた！これで二百八ですよね？', '啊啊，清单！我忘了清单！这就是第二百零八个了吧？'],
-      ['nao*', 'It\'s supposed to go into the hands. But the room was dark, nobody there, and that three-legged thing was gone from the corner too. So I put it at the door. And then I said the wrong thing so it would be the right thing.', '手わたしがきまりなのに。でも部屋はまっ暗で、だれもいなくて、すみっこの三本足のあれもなくて。だから戸の前に。で、ちゃんとしたことにしたくて、うそを。', '规矩是要亲手交的。可房间黑着，没人，墙角那个三条腿的东西也不见了，我就放在门口。然后为了显得没做错，我就说错了。']] },
+      ['nao*', 'It\'s supposed to go into the hands. But the room was dark, nobody there, and that three-legged thing was gone from the corner too. So I put it at the door. And then I said the wrong thing so it would be the right thing.', '手わたしがきまりなのに。でも部屋はまっ暗で、だれもいなくて、すみっこの三本足のあれもなくて。だから戸の前に。で、ちゃんとしたことにしたくて、うそを。', '规矩是要亲手交的。可房间黑着，没人，墙角那个三条腿的东西也不见了，我就放在门口。然后为了显得规矩都照办了，我就撒了谎。']] },
     { id: 'x2_minase', strikes: 's2_minase', by: ['log', 's2_taichi', 'chores', 's2_nao2'], gives: ['s2_minase2'], talk: [
       ['me', 'Frame 24, 19:36, large flakes. At 19:36 there was no snow falling, Ms. Minase. It stopped at half past seven.', '24枚目、19時36分、大きな雪片。水瀬さん、19時36分に雪は降っていません。7時半にやんでいます。', '第24张，19点36分，雪片很大。水濑小姐，19点36分根本没有下雪。七点半就停了。'],
       ['minase*', '...I write down every time. That one I wrote down wrong on purpose. It is the only one.', '……時刻は全部書く。あれだけは、わざとまちがえて書いた。一つだけ。', '……每个时刻我都记。只有那一个，是我故意写错的。就那一个。'],
@@ -52,7 +52,7 @@ export const fuse: Case = {
   slots: [
     { ask: ['Who?', 'だれが？', '是谁？'], right: 'minase', options: [
       { id: 'tomi', name: ['Tomi', 'とみ', '阿富'], no: ['She sat at the desk with Mr. Ishimori until 7:38, and neither got up.', '7時38分まで石森と帳場にいて、一度も立っていない。', '她和石森在柜台坐到七点三十八分，谁也没起身。'] },
-      { id: 'genji', name: ['Genji', '源治', '源治'], no: ['At half past seven he stood at the stove with Nao and wrote down the weather.', '7時半には、なおと竈の前で天気を書いていた。', '七点半他和奈绪在灶边，正在记天气。'] },
+      { id: 'genji', name: ['Genji', '源治', '源治'], no: ['At half past seven he stood at the stove with Nao and wrote down the weather.', '7時半には、なおとかまどの前で天気を書いていた。', '七点半他和奈绪在灶边，正在记天气。'] },
       { id: 'nao', name: ['Nao', 'なお', '奈绪'], no: ['Until 7:33 she was filling hot-water bottles beside Genji.', '7時33分まで、源治のそばで湯たんぽに湯を入れていた。', '七点三十三分以前，她一直在源治旁边灌汤婆子。'] },
       { id: 'ishimori', name: ['Mr. Ishimori', '石森', '石森'], no: ['He sat across from Tomi until 7:38. And his stick makes one hole, not three.', '7時38分までとみの向かいにいた。それに、彼の杖の穴は一つだ。', '他在阿富对面坐到七点三十八分。而且他的手杖只留一个洞。'] },
       { id: 'minase', name: ['Ms. Minase', '水瀬', '水濑'] },

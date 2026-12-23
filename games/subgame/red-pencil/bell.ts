@@ -40,7 +40,7 @@ export const bell: Case = {
       ['ishimori', 'Before dinner, then. For one minute. One must know what one is buying. There is a contract on the desk; the ink is older than my embarrassment.', 'では、夕食前に一分ほど。買う品は確かめませんと。証文は帳場にございます。わたくしの恥よりは、古いインクで。', '那么，晚饭前，仅一分钟。买东西总得验货。字据就在柜台上，墨迹可比鄙人的窘态要早。'],
       ['ishimori', 'The clapper is riveted in. One step with it and it wakes the valley. My trunk? Please, open it: shirts, and a vacant place for tomorrow.', '舌は鋲留めでした。一歩歩けば谷じゅうが目を覚まします。鞄？どうぞお開けを。シャツと、あすのための空きだけです。', '铃舌是铆死的，走一步就能吵醒整个山谷。箱子？请便。只有衬衫，和一块为明天留的空位。']] },
     { id: 'x_nao', strikes: 's_nao', by: ['s_note'], gives: ['s_nao2'], talk: [
-      ['me', 'At 7:46 you felt a bare hook. At 7:46 Mr. Ishimori heard the bell. It cannot have been both.', '7時46分、あなたは空の鉤をさわった。同じ7時46分、石森さんは鈴の音を聞いた。両方は、ありえません。', '七点四十六分，你摸到的是空钩子。同样是七点四十六分，石森先生听见了铃声。这两件事不能都是真的。'],
+      ['me', 'At 7:46 you felt a bare hook. At 7:46 Mr. Ishimori heard the bell. It cannot have been both.', '7時46分、あなたは空の鉤にさわった。同じ7時46分、石森さんは鈴の音を聞いた。両方は、ありえません。', '七点四十六分，你摸到的是空钩子。同样是七点四十六分，石森先生听见了铃声。这两件事不能都是真的。'],
       ['nao*', 'Oh no. I\'m so bad at this.', 'ああもう。わたし、こういうのほんとにだめで。', '完了。我真的不会撒谎。'],
       ['nao*', 'It was there! I bumped it, it went ting, and I held it till it was quiet. Then I sat with Mr. Ishimori. When the lamps came... there was a stool under the hook. All wet.', '鈴、ありました！ぶつかって、ちりんって鳴って、止まるまで押さえてました。それから石森さんのところに。明かりがついたら……鉤の下に踏み台があって。びしょびしょで。', '铃在的！我撞上了，叮的一声，我捂到它不响为止。后来我就坐到石森先生那边。等灯亮了……钩子下面有张凳子，湿漉漉的。'],
       ['nao*', 'I put it back in the library before anyone could see. Because I thought... no. I won\'t say what I thought.', 'だれかに見られる前に、書庫に戻しました。だって、もしかしてって……ううん。それは言いません。', '我趁没人看见，把它搬回了书房。因为我想……不，我想什么我不说。']] },

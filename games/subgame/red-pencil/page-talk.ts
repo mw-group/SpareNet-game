@@ -19,7 +19,7 @@ export const topics: Topic[] = [
   { id: 'g3_page', who: 'genji', ask: ['Do you know about the missing page?', 'なくなったページのことを', '那一页不见了，您知道吗？'], gives: ['s3_genji'], says: [
     ['genji', 'It was me.', 'おれだ。', '是我干的。'],
     ['me', 'I had not finished asking.', 'まだ聞きおわっていません。', '我还没有问完呢。'],
-    ['genji', 'At two o\'clock I tore it out, with these hands, and burnt it in the stove. That is all. Close your book.', '2時に、この手でびりっと破って、竈で燃やした。それだけだ。もう手帳をしまえ。', '两点钟，我用这双手把它撕下来，塞进炉灶烧了。就这么回事。合上你的本子吧。']] },
+    ['genji', 'At two o\'clock I tore it out, with these hands, and burnt it in the stove. That is all. Close your book.', '2時に、この手でびりっと破って、かまどで燃やした。それだけだ。もう手帳をしまえ。', '两点钟，我用这双手把它撕下来，塞进炉灶烧了。就这么回事。合上你的本子吧。']] },
   { id: 'g3_breakfast', who: 'genji', ask: ['Is there breakfast?', '朝ごはんは？', '有早饭吗？'], says: [
     ['genji', 'Five in the morning is not breakfast. It is a mistake with an egg in it.', '朝の5時は朝飯じゃねえ。玉子の入った手ちがいだ。', '早上五点吃的不叫早饭，叫加了鸡蛋的差错。'],
     ['genji', '...Sit down. You have not eaten since the soup.', '……座れ。あの汁から何も食ってねえだろう。', '……坐下。你从那碗汤以后就没吃过东西。']] },

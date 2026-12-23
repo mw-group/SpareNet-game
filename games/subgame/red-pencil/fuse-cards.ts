@@ -39,7 +39,7 @@ export const cards: Card[] = [
     text: ['"The storehouse key? Hung on its hook by the back door all evening. I had it in view like a pan of hot oil."', '「蔵の鍵か。ひと晩じゅう裏口の鉤にかかってた。揚げ鍋みてえに、目を離さなかったぞ」', '“仓库钥匙？整个晚上都挂在后门的钩子上。我像盯油锅一样盯着它。”'] },
   { id: 's2_genji2', kind: 'say', who: 'genji', name: ['The open back door', '開いていた裏口', '开着的后门'],
     text: ['"At 7:42, when I went to the cat, the hook was empty and the back door stood open a hand\'s breadth. Somebody had just come in."', '「7時42分、猫のとこへ出たとき、鉤は空で、裏口が手のひら一つ分開いてた。だれかが入ってきたばかりだったんだ」', '“七点四十二分我去喂猫，钩子是空的，后门开着一掌宽。有人刚刚进来过。”'] },
-  { id: 's2_stove', kind: 'say', who: 'genji', name: ['Nao at the stove', '竈のそばのなお', '灶边的奈绪'],
+  { id: 's2_stove', kind: 'say', who: 'genji', name: ['Nao at the stove', 'かまどのそばのなお', '灶边的奈绪'],
     text: ['"From 7:15 to 7:33 Nao stood here with me and filled hot-water bottles. Spilled four times. The half-past weather came on, I wrote it down over her puddles."', '「7時15分から33分まで、なおがここで湯たんぽに湯を入れてた。四回こぼした。その水たまりの上で、30分の天気を書いた」', '“七点十五到三十三分，奈绪就在我旁边灌汤婆子，洒了四回。半点的天气预报，我是踩着她的水洼记下来的。”'] },
   { id: 's2_dinner', kind: 'say', who: 'genji', name: ['Eight plates', '八枚の皿', '八个盘子'],
     text: ['"Dinner was at half past six. Eight plates went out, eight people ate, eight plates came back. All of you were there until seven."', '「晩飯は6時半だ。皿を八枚出して、八人食って、八枚戻った。7時まで全員いた」', '“六点半开饭。端出去八个盘子，八个人吃，收回来八个盘子。七点以前你们一个不少。”'] },
