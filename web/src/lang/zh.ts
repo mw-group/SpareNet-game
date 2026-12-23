@@ -439,7 +439,7 @@ export const zh: Texts = {
   'player.theGameYouMake': '你做的游戏版权归你。收益的 85% 归创作者。',
   'player.openTheStudio': '打开创作台',
   'player.signInToSee': '登录后可以看到你收藏的游戏。',
-  'player.nothingSavedYetUse': '还没有收藏。在游戏页面点书签就能收藏。',
+  'player.nothingSavedYetUse': '还没有收藏。在游戏页面点“收藏”按钮就能加入。',
   'player.en': 'zh',
   'player.historyCleared': '历史已清空',
   'player.clearHistory': '清空历史',
@@ -778,4 +778,5 @@ export const zh: Texts = {
   'adminOps.voucherMade': '生成代金券',
   'adminOps.voucherUsed': '使用代金券',
   'adminOps.voucherCancelled': '作废代金券',
+  'player.seeAllSaved': '全部（{n}）',
 };

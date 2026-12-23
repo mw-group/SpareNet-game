@@ -777,6 +777,7 @@ export const en = {
   'adminOps.voucherMade': 'Vouchers made',
   'adminOps.voucherUsed': 'Voucher used',
   'adminOps.voucherCancelled': 'Voucher cancelled',
+  'player.seeAllSaved': 'See all ({n})',
 };
 
 export type Key = keyof typeof en;
