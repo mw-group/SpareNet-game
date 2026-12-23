@@ -19,8 +19,8 @@ export interface Mark {
   half: number; soft: number;
 }
 
-/** What the wheels roll on: paper and mats hold well, wood slides a little, ink a lot, glue slows, a stroke of the marker pushes. */
-export type Ground = 'road' | 'wood' | 'ink' | 'glue' | 'dash';
+/** What the wheels roll on: paper and mats hold well, wood slides a little, ink a lot, glue slows, a stroke of the marker pushes, a ruler laid over the felt carries as well as the road. */
+export type Ground = 'road' | 'wood' | 'ink' | 'glue' | 'dash' | 'plank';
 /** A spot of another surface: from and to along the road, left and right of the middle (over the whole road without them). */
 export interface Patch { from: number; to: number; ground: Ground; left?: number; right?: number }
 /** A ramp: it climbs `high` metres over `run` metres and then ends. */
@@ -39,6 +39,8 @@ export interface Plan {
   parcels: number[];
   ramps?: Ramp[];
   patches?: Patch[];
+  /** Star stickers that stand on the road, metres along and right of the middle; survey() puts them there. */
+  stars?: { s: number; d: number }[];
   /** How much the road leans into its bends, 0 to 1. */
   banked?: number;
 }
@@ -111,7 +113,30 @@ export function survey(plan: Plan): Track {
   const track: Track = { plan, marks, length, line: [], pace: [] };
   track.line = best(track);
   track.pace = paces(track);
+  dress(track);
   return track;
+}
+
+/** Short cuts and stars: rulers over the felt inside the sharpest bends, and rows of three stars between the parcels. */
+function dress(t: Track): void {
+  const { plan, marks: m, length } = t, n = m.length, bends: { from: number; to: number; sharp: number; side: number }[] = [];
+  for (let i = 0; i < n; i++) {
+    const on = (k: number): boolean => Math.abs(m[wrap(k, n)].bend) > 1 / 36 && Math.sign(m[wrap(k, n)].bend) === Math.sign(m[i].bend);
+    if (!on(i) || on(i - 1)) continue;
+    let k = i, sharp = 0; while (on(k) && k - i < 40) { sharp += Math.abs(m[wrap(k, n)].bend); k++; }
+    const from = i * STEP - 3, to = k * STEP + 1;
+    if (from > 4 && to < length - 4 && m.slice(Math.max(0, i - 3), k + 3).every((q) => q.y < 0.3 && q.soft > 2.3)) bends.push({ from, to, sharp, side: Math.sign(m[i].bend) });
+  }
+  const cuts = bends.sort((a, b) => b.sharp - a.sharp).slice(0, 3).map((b): Patch => { const h = m[Math.floor(b.from / STEP)].half, c = h + plan.soft / 2 - 0.25, w = Math.min(1.5, plan.soft / 2 - 0.3); return { from: b.from, to: b.to, ground: 'plank', left: b.side * c - w, right: b.side * c + w }; });
+  plan.patches = [...(plan.patches ?? []), ...cuts];
+  plan.stars = [];
+  plan.parcels.forEach((at, i) => {
+    const next = plan.parcels[(i + 1) % plan.parcels.length] + (i + 1 === plan.parcels.length ? length : 0);
+    for (const part of [0.36, 0.72]) for (let k = 0; k < 3; k++) {
+      const s = wrap(at + (next - at) * part + k * 5, length), wide = m[Math.floor(s / STEP) % n].half - 2, d = Math.max(-wide, Math.min(wide, numberAt(t.line, s) * (part < 0.5 ? 1 : -0.7) + (k - 1) * 0.8));
+      if (!['ink', 'glue', 'dash'].includes(groundAt(t, s, d))) plan.stars!.push({ s, d });
+    }
+  });
 }
 
 /** The line with the widest bends that stays on the road. */
@@ -132,8 +157,8 @@ function best(t: Track): number[] {
 }
 
 /** How well the wheels hold, and how fast it goes there, compared with paper. */
-export const GRIP: Record<Ground, number> = { road: 1, wood: 0.8, ink: 0.3, glue: 1.1, dash: 1 };
-export const FAST: Record<Ground, number> = { road: 1, wood: 1, ink: 0.9, glue: 0.55, dash: 1.1 };
+export const GRIP: Record<Ground, number> = { road: 1, wood: 0.8, ink: 0.3, glue: 1.1, dash: 1, plank: 1 };
+export const FAST: Record<Ground, number> = { road: 1, wood: 1, ink: 0.9, glue: 0.55, dash: 1.1, plank: 1 };
 /** How quickly a kart turns, radians a second, at speed v. */
 export const turning = (v: number): number => 1.72 - 0.42 * Math.min(1, Math.max(0, (v - 8) / 20));
 
@@ -161,7 +186,7 @@ export const numberAt = (list: number[], s: number): number => { const n = list.
 export function groundAt(t: Track, s: number, d: number): Ground {
   const u = wrap(s, t.length);
   for (const p of t.plan.patches ?? []) if (u >= p.from && u < p.to && d >= (p.left ?? -99) && d <= (p.right ?? 99)) {
-    if (p.left === undefined || p.ground === 'dash') return p.ground;
+    if (p.left === undefined || p.ground === 'dash' || p.ground === 'plank') return p.ground;
     // A spilt puddle is round.
     const x = (u - (p.from + p.to) / 2) / ((p.to - p.from) / 2), y = (d - (p.left + p.right!) / 2) / ((p.right! - p.left) / 2);
     if (x * x + y * y < 1) return p.ground;

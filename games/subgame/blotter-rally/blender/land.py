@@ -14,10 +14,11 @@ import sys
 
 import numpy as np
 
-from desk import BRIGHT, DESK, LOOK, OUT, SHEET, Stones, Track, atlas, mix, noise, rgb
+from desk import BRIGHT, DESK, LOOK, OUT, ROOMS, SHEET, Stones, Track, atlas, mix, noise, rgb
 from things import POOL, scatter, shadows
 
 CHUNK = 32
+EDGE, WALL, FLOOR = 60, 150, -112  # from the road to the edge of the desk and to the wall; how far below the floor lies
 
 
 class Land(Stones):
@@ -28,8 +29,55 @@ class Land(Stones):
     def desk(self):
         t = self.t
         x0, x1, z0, z1 = t.box
-        xs, zs = (np.arange(math.floor((a - 210) / 96) * 96, b + 306, 16) for a, b in ((x0, x1), (z0, z1)))
+        xs, zs = np.arange(x0 - EDGE, x1 + WALL + 12, 16), np.arange(z0 - 260, z1 + 276, 16)
         self.net(xs, zs, DESK, lambda x, z: rgb(t.look["desk"]) * ((1 + 0.07 * noise(x, z, 60, 4) + 0.04 * noise(x, z, 22, 5)) * self.light(x, z))[..., None], self.wood, lambda x, z: np.stack([z, x], -1) / 42)
+
+    def room(self):
+        """The desk stands at a wall; on its open side the floor lies far below, and there is a window."""
+        t, f = self.t, self.f
+        x0, x1, z0, z1 = t.box
+        wall, floor, sky, cloth = ROOMS[t.name]
+        wall, floor, cloth = rgb(wall), rgb(floor), rgb(cloth)
+        cz, edge, far, back = (z0 + z1) / 2, x0 - EDGE, x0 - EDGE - 210, x1 + WALL
+        keep = self.paper, self.white, self.bright
+        self.paper, self.white, self.bright = f.material("room", None, True), [0, 0], 1
+        f.whole.add(self.paper)
+
+        def sheet(x, za, zb, ya, yb, c, m=1, n=1):
+            z, y = np.meshgrid(np.linspace(za, zb, m + 1), np.linspace(ya, yb, n + 1), indexing="ij")
+            ids = np.arange(z.size).reshape(z.shape)
+            a, b, d, e = (q.ravel() for q in (ids[:-1, :-1], ids[1:, :-1], ids[1:, 1:], ids[:-1, 1:]))
+            self.plain(np.stack([np.full(z.size, x), y.ravel(), z.ravel()], 1), np.clip(c(z, y) if callable(c) else np.broadcast_to(c, (*z.shape, 3)), 0, 1).reshape(-1, 3), np.concatenate([np.stack([a, b, d], 1), np.stack([a, d, e], 1)]))
+        glow = lambda z, y: wall * (0.8 + 0.42 * np.exp(-((z - cz) / 170) ** 2 - ((y - 50) / 130) ** 2))[..., None]  # noqa: E731
+        sheet(far, cz - 620, cz + 620, FLOOR, 170, glow, 24, 6)
+        sheet(back, cz - 620, cz + 620, DESK - 4, 170, lambda z, y: wall * (0.92 + 0.12 * np.clip(y / 170, 0, 1))[..., None], 24, 3)
+        z, w = np.linspace(cz - 620, cz + 620, 21), rgb("#f6efe0") * (0.55 if t.name == "lamp" else 1)
+        for a, b in zip(z[:-1], z[1:]):  # the floor in broad boards
+            self.quad(*(np.array(q, float) for q in ((far, FLOOR, a), (edge + 60, FLOOR, a), (edge + 60, FLOOR, b), (far, FLOOR, b))), floor * (0.94 if round((a - z[0]) / 62) % 2 else 1.05))
+        sheet(edge, z0 - 260, z1 + 270, DESK - 7, DESK, rgb(t.look["desk"]) * 0.62, 10, 1)
+        # The window with its bars and curtains.
+        sheet(far + 2, cz - 118, cz + 118, -34, 142, w)
+        for k in range(3):
+            a = cz - 108 + k * 74
+            for lo, hi in ((-24, 74), (82, 132)):
+                sheet(far + 3, a, a + 68, lo, hi, lambda z, y: mix(rgb(sky[1]), rgb(sky[0]), np.clip((y + 24) / 156, 0, 1)))
+        for s in (-1, 1):
+            for k in range(7):
+                a = cz + s * (104 + k * 9)
+                sheet(far + 6 + 2 * (k % 2), a, a + s * 9, -44, 150, cloth * (0.86 if k % 2 else 1.04))
+        # A chair looks over the edge; papers are pinned to the wall.
+        wood = floor * 1.25 + 0.04
+        for s in (-1, 1):
+            self.block(edge - 40, FLOOR, cz + 95 + s * 34, 0, 7, 150, 7, wood)
+        for h in (-2, 14, 30):
+            self.block(edge - 40, h, cz + 95, 0, 4, 9, 64, wood * 1.06)
+        rng = np.random.default_rng(5)
+        for k in range(16):
+            a, y, b = cz - 300 + k * 40 + rng.uniform(-8, 8), rng.uniform(34, 92), rng.uniform(13, 21)
+            c = rgb(BRIGHT[k % 6]) if k % 3 == 0 else rgb("#fff8e6")
+            sheet(back - 1, a - b, a + b, y - b * 1.2, y + b * 1.2, c * (0.6 if t.name == "lamp" else 0.96))
+            sheet(back - 1.6, a - 1.6, a + 1.6, y + b * 1.2 - 5, y + b * 1.2 - 2, rgb("#e8574a"))
+        self.paper, self.white, self.bright = keep
 
     def rug(self, a, b, c, d, color, y=SHEET):
         n, m = max(2, round((b - a) / 24)), max(2, round((d - c) / 24))
@@ -243,6 +291,14 @@ class Land(Stones):
                     for g in (-1, 1):
                         self.quad(point(a, m + g * w, 0.07), point(a + 1.7, m + g * w, 0.07), point(a + 2.6, m, 0.07), point(a + 0.9, m, 0.07), rgb("#ff7f3f" if t.name != "lamp" else "#ffb04a"))
                 continue
+            if p["ground"] == "plank":  # a ruler over the felt
+                m0, n = max(2, int((p["to"] - p["from"]) / 2)), 0
+                for q in range(m0):
+                    a, b = p["from"] + (p["to"] - p["from"]) * q / m0, p["from"] + (p["to"] - p["from"]) * (q + 1) / m0
+                    self.quad(point(a, p["left"], 0.04), point(b, p["left"], 0.04), point(b, p["right"], 0.04), point(a, p["right"], 0.04), rgb("#f4c65a") * (1 if q % 2 else 0.94))
+                    e = p["left"] if m < 0 else p["right"]
+                    self.quad(point(a, e, 0.06), point(a + 0.22, e, 0.06), point(a + 0.22, e - math.copysign(1.1 if q % 5 == 0 else 0.6, m), 0.06), point(a, e - math.copysign(1.1 if q % 5 == 0 else 0.6, m), 0.06), rgb("#6b4a22"))
+                continue
             n, ink = 26, p["ground"] == "ink"
             wave = [1 + 0.07 * math.sin(i * 1.45 + s) for i in range(n)]
             ring = lambda k, up: [point(s + math.cos(i / n * 6.2832) * l * k * wave[i], m + math.sin(i / n * 6.2832) * w * k * wave[i], up) for i in range(n)]  # noqa: E731
@@ -254,10 +310,11 @@ class Land(Stones):
 for name in [a for a in sys.argv[1:] if a in LOOK] or list(LOOK):
     land = Land(Track(name))
     land.desk()
+    land.room()
     land.under()
     land.road()
     things = scatter(land.t)
-    shadows(land.f, things)
+    shadows(land.f, things, land.t)
     path = os.path.join(OUT, f"land-{name}.glb")
     land.f.save(path)
     kinds, parts = sorted({q[0] for q in things}), {}

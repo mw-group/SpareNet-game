@@ -8,7 +8,7 @@ import { BUTTONS } from './words';
 export const COLORS = { ink: '#26304a', cream: '#fffaf0', orange: '#e8574a', petrol: '#3f7fc4', gold: '#ffc43c', pale: '#66718c' };
 
 /** Pictures painted for the game (art-tool/manifests/blotter-rally.json), and maps drawn by make-maps.py. */
-const PAINTED: string[] = [];
+const PAINTED: string[] = ['panel', 'btn', 'btn_main', 'cup', 'post_mat', 'post_books', 'post_ink', 'post_paint', 'post_atlas', 'post_lamp'];
 const MADE = ['soft', 'dust', 't_eraser', 't_plane', 't_note', 't_ink', 't_band', 't_clip', 't_bubble', 't_key', 'map-mat', 'map-books', 'map-ink', 'map-paint', 'map-atlas', 'map-lamp'];
 export const IMAGES: Record<string, string> = Object.fromEntries([...PAINTED, ...MADE].map((n) => [n, `${n}.png`]));
 export const has = (name: string): boolean => name in IMAGES;
@@ -20,12 +20,12 @@ export interface Air {
   music: 'morning' | 'journey' | 'midnight';
 }
 export const AIR: Record<TrackId, Air> = {
-  mat: { mood: { sky: { top: '#8fc3dc', horizon: '#fbeed2', bottom: '#e9cfa6' }, fog: { color: '#f7e6c6', near: 80, far: 330 } }, fluff: '#a8dcc0', music: 'morning' },
-  books: { mood: { sky: { top: '#a8604a', horizon: '#f6cf9c', bottom: '#c98a5c' }, fog: { color: '#efc292', near: 80, far: 330 }, tint: '#fff0dc' }, fluff: '#e08a80', music: 'journey' },
-  ink: { mood: { sky: { top: '#7f9fc8', horizon: '#e8eef4', bottom: '#cdbba4' }, fog: { color: '#e2e6ea', near: 80, far: 330 } }, fluff: '#e6eef8', music: 'journey' },
-  paint: { mood: { sky: { top: '#78bfb4', horizon: '#fdf3d8', bottom: '#e6d2b0' }, fog: { color: '#f8ecd0', near: 80, far: 330 } }, fluff: '#c4dde8', music: 'morning' },
-  atlas: { mood: { sky: { top: '#5d7f9c', horizon: '#ffdca0', bottom: '#d0a070' }, fog: { color: '#f8d29a', near: 80, far: 330 }, tint: '#fff2dc' }, fluff: '#f4e8c4', music: 'journey' },
-  lamp: { mood: { sky: { top: '#0f1226', horizon: '#39345c', bottom: '#1c1a30' }, fog: { color: '#2c2848', near: 40, far: 250 }, tint: '#c2bce8' }, fluff: '#6d6690', music: 'midnight' },
+  mat: { mood: { sky: { top: '#5f9fb8', horizon: '#a9cfcb', bottom: '#8fb9b4' }, fog: { color: '#b9d8d0', near: 110, far: 640 } }, fluff: '#a8dcc0', music: 'morning' },
+  books: { mood: { sky: { top: '#8a4636', horizon: '#dc9468', bottom: '#b9714e' }, fog: { color: '#e8a778', near: 110, far: 640 }, tint: '#fff0dc' }, fluff: '#e08a80', music: 'journey' },
+  ink: { mood: { sky: { top: '#5d7fae', horizon: '#a9bdd6', bottom: '#8fa5c2' }, fog: { color: '#b9cbe0', near: 110, far: 640 } }, fluff: '#e6eef8', music: 'journey' },
+  paint: { mood: { sky: { top: '#4f9c90', horizon: '#a5d0b8', bottom: '#8abba4' }, fog: { color: '#b8dcc6', near: 110, far: 640 } }, fluff: '#c4dde8', music: 'morning' },
+  atlas: { mood: { sky: { top: '#48687f', horizon: '#9db4b6', bottom: '#869fa6' }, fog: { color: '#c3c9b4', near: 110, far: 640 }, tint: '#fff2dc' }, fluff: '#f4e8c4', music: 'journey' },
+  lamp: { mood: { sky: { top: '#0f1226', horizon: '#39345c', bottom: '#1c1a30' }, fog: { color: '#2c2848', near: 60, far: 460 }, tint: '#c2bce8' }, fluff: '#6d6690', music: 'midnight' },
 };
 
 /** A painted plate, stretched between its corners. Files are three times the size on the screen. */

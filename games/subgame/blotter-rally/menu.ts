@@ -157,7 +157,7 @@ export const help: SceneDef = {
       p.text(-448, 232, TEXT.help[l], l === 'en' ? 28 : 32, { ...LIGHT, align: 'left' });
       p.keys(-80, 232, 150, [[false, TEXT.driving[l]], [true, TEXT.things[l]]], things, (on) => build(on, p.focus.state), 42);
       p.button(408, 232, 110, 42, TEXT.back[l], () => ctx.goto('title'), 'small');
-      if (!things) HOW.forEach(([head, text], i) => { const y = 142 - i * 100; p.plate(0, y, 900, 90); p.text(-424, y, head[l], 23, { align: 'left', width: 180, color: COLORS.orange }); p.text(-236, y, say(text[l]), 18, { font: 'text', align: 'left', width: 650 }); });
+      if (!things) HOW.forEach(([head, text], i) => { const y = 152 - i * 86; p.plate(0, y, 900, 78); p.text(-424, y, head[l], 23, { align: 'left', width: 180, color: COLORS.orange }); p.text(-236, y, say(text[l]), 17, { font: 'text', align: 'left', width: 650 }); });
       else (Object.keys(THING_HOW) as Thing[]).forEach((id, i) => {
         const x = i % 2 ? 228 : -228, y = 142 - Math.floor(i / 2) * 100;
         p.plate(x, y, 444, 90); p.picture(x - 174, y, `t_${id}`, 66, 66, 6);

@@ -15,8 +15,8 @@ const mix = (a: number, b: number, t: number): number => a + (b - a) * t;
 /** How far something eases towards its goal in dt seconds. */
 const ease = (rate: number, dt: number): number => 1 - Math.exp(-rate * dt);
 
-export const RIDER_FILES = Object.fromEntries([...CAST.map((c) => [`kart-${c.id}`, `kart-${c.id}.glb`]), ...['axle', 'parcel', 'flyer', 'sticky', 'windup'].map((n) => [n, `${n}.glb`])]);
-const KINDS = 'arrow-l arrow-r bookpile bookrow brushes button calc clip clock coins cookie crane die die2 envelope eraser gate globe inkwell jar lamp lens marble marble2 mug notes notes2 pan pan2 pan3 pencil pencil2 pin plant scissors sharpener stamp stapler tape tapeup tube'.split(' ');
+export const RIDER_FILES = Object.fromEntries([...CAST.map((c) => [`kart-${c.id}`, `kart-${c.id}.glb`]), ...['axle', 'star', 'parcel', 'flyer', 'sticky', 'windup'].map((n) => [n, `${n}.glb`])]);
+const KINDS = 'arch arrow-l arrow-r bookpile bookrow brushes button calc clip clock coins cookie crane die die2 envelope eraser gate globe inkwell jar keyboard lamp lens marble marble2 mug notes notes2 pan pan2 pan3 pencil pencil2 phone pin plant scissors sharpener stamp stapler tape tapeup tube'.split(' ');
 const IDS: TrackId[] = ['mat', 'books', 'ink', 'paint', 'atlas', 'lamp'];
 export const LAND_FILES = Object.fromEntries([...IDS.map((t) => [`land-${t}`, `land-${t}.glb`]), ...KINDS.map((k) => [k, `${k}.glb`])]);
 export const SET_FILES = Object.fromEntries(IDS.map((t) => [`set-${t}`, `set-${t}.json`]));
@@ -27,7 +27,7 @@ export const landHere = (id: TrackId): boolean => HERE.has(id);
 export async function fetchLand(ctx: Ctx, id: TrackId): Promise<void> { if (!HERE.has(id)) { await ctx.load([`land-${id}`, `set-${id}`]); HERE.add(id); } }
 type Spot = { x: number; y: number; z: number };
 /** Low things that nobody makes out from far away. */
-const SMALL = /^(clip|die2?|pin|sharpener|button|stamp|marble2?|coins|eraser)$/, SMALL_FAR = 95;
+const SMALL = /^(clip|die2?|pin|sharpener|button|stamp|marble2?|coins|eraser)$/, SMALL_FAR = 105;
 interface SetOf { kinds: string[]; parts: [number, number, number, number, number, number][][] }
 
 /** Where a kart is drawn; the race goes in whole steps, the picture between them. */
@@ -88,7 +88,7 @@ export class Figure {
     root.rx = this.nod;
     const bank = r.slide ? r.slide * 0.75 + r.hands.steer * 0.25 : clamp(r.hands.steer, -1, 1) * clamp(r.v / 16, 0, 1) * 0.7;
     this.lean += (bank - this.lean) * ease(9, dt);
-    root.rz = -m.bank * DEG * Math.cos(p.yaw + p.out);
+    root.rz = -m.bank * DEG * Math.cos(p.yaw + p.out) + this.lean * 4;
     const q = this.squash * this.squash * 0.16; root.scale(1 + q * 0.5, 1 - q, 1 + q * 0.5);
     this.shadow.x = low.x; this.shadow.y = low.y; this.shadow.z = low.z; this.shadow.ry = root.ry; this.shadow.rx = 90 - slope * DEG;
     this.shadow.scale(clamp(1 - p.up * 0.12, 0.45, 1));
@@ -101,7 +101,7 @@ export class Figure {
 
     // Wheels turning at their true speed seem to jump: from some speed on they only roll calmly.
     this.turn = (this.turn + Math.min((r.v / 0.32) * DEG, 520) * dt) % 360;
-    this.axles.forEach((a, i) => { a.visible = far < 60; a.rx = this.turn; if (i === 0) a.ry = clamp(this.lean * 20, -20, 20); });
+    this.axles.forEach((a, i) => { a.visible = far < 45; a.rx = this.turn; if (i === 0) a.ry = clamp(this.lean * 28, -26, 26); });
 
     this.glow += ((r.slide && !r.air ? 0.5 + r.level * 0.28 : 0) - this.glow) * ease(12, dt);
     this.sparks.forEach((s, i) => { s.visible = this.glow > 0.06; if (s.visible) { s.model(`spark-${r.level}`); s.scale(this.glow * (1 + 0.12 * Math.sin(this.t * 9 + i * 2))); } });
@@ -123,8 +123,8 @@ function makeThings(s: Stage3D): void {
   s.card('shadow', { image: 'soft', height: 2.7, width: 1.9, origin: 'middle', paint: 'clear', color: '#24180fc8' });
   ['#fff6dc', '#59c8ff', '#ffb52e', '#ff5a78'].forEach((c, i) => s.card(`spark-${i}`, { image: 'soft', height: 1.15, origin: 'middle', paint: 'glow', color: c }));
   s.model('jet', [
-    { kind: 'cylinder', radius: 0.24, top: 0.02, height: 1.7, sides: 10, color: '#ff9a3c80', bright: true, turn: [-90, 0, 0], at: [0, 0, -0.85] },
-    { kind: 'cylinder', radius: 0.13, top: 0.01, height: 1.1, sides: 8, color: '#fff2bcc8', bright: true, turn: [-90, 0, 0], at: [0, 0, -0.55] }], 'glow');
+    { kind: 'cylinder', radius: 0.27, top: 0.05, height: 1.05, sides: 10, color: '#ff9a3c80', bright: true, turn: [-90, 0, 0], at: [0, 0, -0.52] },
+    { kind: 'cylinder', radius: 0.15, top: 0.03, height: 0.62, sides: 8, color: '#fff2bcc8', bright: true, turn: [-90, 0, 0], at: [0, 0, -0.3] }], 'glow');
   s.model('bubble', [{ kind: 'sphere', radius: 1.35, detail: 10, smooth: true, scale: [0.95, 0.9, 1.05], color: '#bfe8ff48', bright: true }], 'clear');
   s.model('stars', [0, 1, 2].map((i): Part => ({ kind: 'box', size: [0.24, 0.24, 0.07], color: i % 2 ? '#fff2b0' : '#ffd23c', bright: true, turn: [0, i * 120, 45], at: [Math.sin(i * 2.094) * 0.5, 0, Math.cos(i * 2.094) * 0.5] })), 'shine');
   s.model('string', [{ kind: 'box', size: [0.09, 0.09, 1], color: '#43c0c8', bright: true, at: [0, 0, 0.5] }], 'shine');
@@ -224,16 +224,18 @@ export class View {
   private was: Pose[]; private now: Pose[]; private drawn: Pose[];
   private chasers: Chaser[]; private puffs: Puffs; private streaks: Streaks[];
   private pieces: { t: Thing; x0: number; x1: number; z0: number; z1: number; far: number }[] = []; private due = 0;
+  private stars: { t: Thing; x: number; y: number; z: number; size: number }[] = [];
   private boxes: { t: Thing; row: number; box: number; x: number; y: number; z: number; size: number }[] = []; private flying = new Map<number, { t: Thing; s: number; d: number; up: number }>(); private hooks: (Thing | null)[] = []; private t = 0;
   /** `eyes`: the drivers whom the viewers follow, one or two. */
   constructor(ctx: Ctx, readonly race: Race, id: TrackId, cast: RiderId[], private eyes: number[]) {
-    const air = (this.air = AIR[id]), s = (this.stage = stage3d(ctx, { ...air.mood, light: { dir: [0.5, -0.7, 0.4], sun: 0.36, ambient: 0.74 } })), two = eyes.length > 1, t = race.track;
+    const air = (this.air = AIR[id]), s = (this.stage = stage3d(ctx, { ...air.mood, light: { dir: [0.55, -0.62, -0.5], sun: 0.5, ambient: 0.66 } })), two = eyes.length > 1, t = race.track;
     if (two) s.split('columns');
     s.add(`land-${id}`);
     this.scenery(ctx, id);
     cast.forEach((c) => this.figures.push(new Figure(s, c)));
     this.puffs = new Puffs(s, { fluff: air.fluff, spray: '#3a50a8', smoke: '#fffaf0', paper: '#e0b47c' });
     t.plan.parcels.forEach((at, row) => { const m = markAt(t, at); BOXES.forEach((q, box) => { const p = place(m, q * m.half); this.boxes.push({ t: s.add('parcel', { x: p.x, y: p.y, z: p.z, visible: false }), row, box, ...p, size: 1 }); }); });
+    this.stars = (t.plan.stars ?? []).map((q) => { const p = place(markAt(t, q.s), q.d); return { t: s.add('star', { x: p.x, y: p.y + 0.75, z: p.z, visible: false }), ...p, size: 1 }; });
     this.chasers = eyes.map(() => new Chaser(two ? 66 : 58));
     this.streaks = eyes.map(() => new Streaks(s, t, two ? 6 : 9));
     this.was = race.riders.map(pose); this.now = this.was.map((p) => ({ ...p })); this.drawn = this.now;
@@ -268,7 +270,7 @@ export class View {
     this.drawn = this.now.map((p, i) => between(this.was[i], p, part, t.length));
     this.eyes.forEach((who, n) => { const r = race.riders[who]; this.chasers[n].update(stage.views[n], t, r, this.drawn[who], dt, race); this.streaks[n].update(this.drawn[who].s, r.v, r.burst > 0 || r.key > 0 ? 1 : 0); });
     if (this.due-- <= 0) { this.due = 12; this.thin(); }
-    const haze = this.air.mood.fog?.far ?? 340, near = (x: number, z: number): number => Math.min(...this.chasers.map((c) => c.far(x, z)));
+    const haze = 200, near = (x: number, z: number): number => Math.min(...this.chasers.map((c) => c.far(x, z)));
     race.riders.forEach((r, i) => {
       const p = this.drawn[i], at = place(markAt(t, p.s), p.d), far = near(at.x, at.z);
       this.figures[i].draw(t, r, p, dt, race, far < haze ? far : Infinity);
@@ -282,6 +284,12 @@ export class View {
       if (b.t.visible !== on) b.t.visible = on;
       if (on) { b.t.ry = this.t * 50 + b.box * 40; b.t.y = b.y + 0.14 + 0.1 * Math.sin(this.t * 2 + b.box); b.t.scale(Math.max(0.01, b.size)); }
     }
+    this.stars.forEach((b, i) => {
+      const gone = race.picked[i] > race.time, on = !gone && near(b.x, b.z) < 62;
+      b.size = gone ? 0 : Math.min(1, b.size + dt * 3);
+      if (b.t.visible !== on) b.t.visible = on;
+      if (on) { b.t.ry = this.t * 110 + i * 40; b.t.scale(Math.max(0.01, b.size)); }
+    });
     this.things(dt);
     this.puffs.update(dt);
   }
@@ -319,7 +327,7 @@ export class View {
     if (r.air || r.v < 6) return;
     const t = this.race.track, p = this.drawn[i];
     if (!this.eyes.some((e) => Math.abs(gap(t.length, this.drawn[e].s, p.s)) < 50)) return;
-    const wet = r.ground === 'ink', hard = (r.slide ? 0.8 : 0) + r.hands.brake * 0.5 + (r.spin ? 1 : 0), rate = wet ? 16 : r.off ? 11 : hard * 13 + (r.burst > 0 ? 9 : 0);
+    const wet = r.ground === 'ink', hard = (r.slide ? 0.8 : 0) + r.hands.brake * 0.5 + (r.spin ? 1 : 0), rate = wet ? 16 : r.off ? 11 : hard * 13 + (r.burst > 0 ? 9 : r.v > 12 && this.eyes.includes(i) ? 3.5 : 0);
     if (!rate || !this.puffs.time(i, rate * (this.eyes.includes(i) ? 1 : 0.55), dt)) return;
     const m = markAt(t, p.s), at = place(m, p.d), a = m.turn + p.yaw + p.out, c = Math.random() < 0.5 ? -0.5 : 0.5, side = (Math.random() - 0.5) * 1.6 - r.slide * 1.5;
     this.puffs.puff(wet ? 'spray' : r.off ? 'fluff' : 'smoke', at.x - Math.sin(a) * 0.8 + Math.cos(a) * c, at.y + 0.02, at.z - Math.cos(a) * 0.8 - Math.sin(a) * c, Math.sin(a) * r.v * 0.25 + Math.cos(a) * side, 0.7 + Math.random() * 0.8, Math.cos(a) * r.v * 0.25 - Math.sin(a) * side, wet ? 0.5 : 0.45 + hard * 0.2, wet ? 0.4 : 0.45 + Math.random() * 0.2);

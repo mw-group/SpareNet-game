@@ -85,5 +85,6 @@ export const HOW: [Words, Words][] = ([
   [['Drive', '走る', '开车'], ['The kart goes by itself. Steer with ← → and stay on the paper: felt and glue are slow, ink is slippery, orange strokes push.', '車はひとりでに進みます。← → で曲がり、紙の上を走ろう。フェルトとのりは遅く、インクはすべり、オレンジの線で加速。', '车会自己往前开。用 ← → 转向，别离开纸路：毛毡和胶水会变慢，墨水打滑，橙色笔画会加速。']],
   [['Drift', 'ドリフト', '漂移'], ['Hold SPACE while turning. The sparks go blue, orange, red: let go, and the longer you drifted, the stronger the push.', '曲がりながらスペースを押しつづけると、火花が青、オレンジ、赤に。放すと、長いほど強く加速。', '转弯时按住空格漂移，火花会变蓝、变橙、变红。松开就冲刺，漂得越久冲得越猛。']],
   [['Parcels', '小包', '包裹'], ['Drive through a parcel and press E to use what was inside. Whoever is far behind finds better things.', '小包を通るとアイテムが出ます。E でつかおう。後ろにいるほど、いいものが出ます。', '开过包裹就能拿到道具，按 E 使用。落在后面越多，拿到的越好。']],
+  [['Stars', '星', '星星'], ['Five star stickers give a push. The yellow rulers inside sharp bends are short cuts.', '星のシールを五つ集めると加速。急カーブの内側にある黄色い定規は近道です。', '集满五颗星星贴纸就冲一下。急弯内侧的黄色尺子是近道。']],
   [['Quick start', 'スタート', '起步'], ['Press SPACE just as the last light comes on, not earlier.', '最後のランプがつくころにスペース。早すぎてはいけません。', '最后一盏灯亮起时按空格，别太早。']],
 ] as [W, W][]).map(([a, b]) => [w(a), w(b)]);

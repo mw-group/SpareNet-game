@@ -90,6 +90,7 @@ function tell(ctx: Ctx, g: Game, e: News): void {
     case 'bump': { const m = me || g.setup.mine.includes(e.other); if (m && g.hush <= 0) { g.hush = 0.25; hear(ctx, 'bump', { volume: 0.25 + e.hard * 0.4 }); } break; }
     case 'wall': if (me && e.hard > 0.12) hear(ctx, 'wall', { volume: 0.2 + e.hard * 0.5 }); if (e.hard > 0.3) g.view.burst(e.rider, 5, 0.7); break;
     case 'parcel': if (me) hear(ctx, 'parcel', { volume: 0.4 }); g.view.burst(e.rider, 7, 0.6, 'paper'); break;
+    case 'star': if (me) hear(ctx, 'score', { volume: 0.16, rate: 1.05 + e.count * 0.08 }); break;
     case 'got': if (me) { hear(ctx, 'got', { volume: 0.4 }); if (ctx.save.get<number>('blot.used', 0) < 10) hud.say(THING_NAMES[e.thing][l], 20, '#ffe9b0', 1.8); } break;
     case 'use':
       if (me) ctx.save.set('blot.used', ctx.save.get<number>('blot.used', 0) + 1);

@@ -94,12 +94,16 @@ def atlas(n=1024):
 
 # How each track looks.
 LOOK = {
-    "mat": dict(desk="#b98350", road="#f3e8cd", worn="#e2d2ae", line="#7fae8a", edge="#fffaf0", soft="#57a583", cloth="paper", under="mat", rise="ruler", wall="pencils"),
-    "books": dict(desk="#8a5a3a", road="#efe2c4", worn="#dccaa2", line="#c98a6a", edge="#fffaf0", soft="#a94b45", cloth="paper", under="pad", rise="books", wall="rulers"),
-    "ink": dict(desk="#a8794e", road="#f2f6fb", worn="#d5dfec", line="#8fb0d8", edge="#ffffff", soft="#c9d5e4", cloth="graph", under="letters", rise="ruler", wall="erasers"),
-    "paint": dict(desk="#9c7350", road="#e2b77e", worn="#c9995f", line="#b98650", edge="#fbeed3", soft="#8fb4c4", cloth="plank", under="splash", rise="ruler", wall="crayons"),
-    "atlas": dict(desk="#7c5238", road="#d2a877", worn="#bd8f5c", line="#c9463c", edge="#f7ead0", soft="#e9dcb8", cloth="paper", under="atlas", rise="folds", wall="string"),
+    "mat": dict(desk="#b98350", road="#e6d2a2", worn="#ceb680", line="#7fae8a", edge="#fffaf0", soft="#4c9a78", cloth="paper", under="mat", rise="ruler", wall="pencils"),
+    "books": dict(desk="#8a5a3a", road="#e4cd9a", worn="#cbb078", line="#c98a6a", edge="#fffaf0", soft="#a94b45", cloth="paper", under="pad", rise="books", wall="rulers"),
+    "ink": dict(desk="#a8794e", road="#dde6f2", worn="#bccadf", line="#8fb0d8", edge="#ffffff", soft="#c9d5e4", cloth="graph", under="letters", rise="ruler", wall="erasers"),
+    "paint": dict(desk="#9c7350", road="#dba968", worn="#bd884a", line="#b98650", edge="#fbeed3", soft="#8fb4c4", cloth="plank", under="splash", rise="ruler", wall="crayons"),
+    "atlas": dict(desk="#7c5238", road="#cb985e", worn="#b07c46", line="#c9463c", edge="#f7ead0", soft="#e9dcb8", cloth="paper", under="atlas", rise="folds", wall="string"),
     "lamp": dict(desk="#39343f", road="#474a63", worn="#393b52", line="#ffd98a", edge="#ffc65c", soft="#2c2a3a", cloth="felt", under="night", rise="ruler", wall="tape"),
+}
+ROOMS = {  # the wall, the floor, the window, the curtains
+    "mat": ("#7fb3ae", "#a4703f", ("#dff2fb", "#fffbe8"), "#e8c25a"), "books": ("#b5694a", "#6e4229", ("#ffd9a0", "#fff0c8"), "#7a3a34"), "ink": ("#7690b8", "#7a624c", ("#eaf4ff", "#ffffff"), "#d9dfe8"),
+    "paint": ("#7fb59e", "#9a7350", ("#e6f6f0", "#fffbe8"), "#e8877a"), "atlas": ("#6f8c9a", "#7a5236", ("#ffdc9a", "#fff2cc"), "#b8593f"), "lamp": ("#322c52", "#221c30", ("#26386e", "#3f5a9c"), "#4a3a66"),
 }
 BRIGHT = ["#e8574a", "#f2b33d", "#3f9bd0", "#57b072", "#9a6fd0", "#f08a4b"]
 

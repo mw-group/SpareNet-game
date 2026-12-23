@@ -8,7 +8,7 @@ export type Level = 0 | 1 | 2;
 const SKILL: { pace: number; cap: number; gas: number; stray: number; slide: number; think: number; wait: number }[] = [
   { pace: 0.85, cap: 0.885, gas: 1, stray: 1.7, slide: 0, think: 3.5, wait: 0.4 },
   { pace: 0.95, cap: 0.925, gas: 1, stray: 0.9, slide: 0.55, think: 2, wait: 0.2 },
-  { pace: 1, cap: 0.975, gas: 1, stray: 0.35, slide: 1, think: 0.9, wait: 0.06 },
+  { pace: 1, cap: 0.94, gas: 1, stray: 0.35, slide: 1, think: 0.9, wait: 0.06 },
 ];
 const clamp = (v: number, a: number, b: number): number => Math.max(a, Math.min(b, v));
 

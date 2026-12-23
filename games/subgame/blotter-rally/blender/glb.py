@@ -5,7 +5,7 @@ import struct
 
 import numpy as np
 
-SIDE = 96  # metres, one square
+SIDE = 150  # metres, one square
 WIDE, HIGH = 800, 160  # half the size of the box all positions are measured in, metres
 
 
@@ -14,6 +14,7 @@ class File:
         self.middle, self.lots = middle, {}
         self.bin, self.views, self.acc, self.meshes, self.nodes = b'', [], [], [], []
         self.mats, self.images, self.faces = [], [], 0
+        self.whole = set()  # materials that stay one piece: what is far away on every side
 
     def view(self, data, target=None):
         self.bin += b'\0' * (-len(self.bin) % 4)
@@ -44,6 +45,9 @@ class File:
             f = np.concatenate([q[3] + s for q, s in zip(lots, start)])
             e = p[f]
             f = f[np.linalg.norm(np.cross(e[:, 1] - e[:, 0], e[:, 2] - e[:, 0]), axis=1) > 1e-6]  # nothing without a surface
+            if mat in self.whole:
+                self.piece(self.mats[mat]['name'], p, c, uv, f, mat)
+                continue
             where = np.floor(p[f].mean(1)[:, [0, 2]] / side).astype(int)
             for key in np.unique(where, axis=0):
                 self.piece(f"{self.mats[mat]['name']}{key[0]}_{key[1]}", p, c, uv, f[(where == key).all(1)], mat)

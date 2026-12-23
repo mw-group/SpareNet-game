@@ -308,6 +308,38 @@ def lens(f, c):
     f.pipe([(0, 1, -6.2), (0, 1, -15)], [1.1, 1.5], "#7a4a2c", 9)
 
 
+def keyboard(f, c):
+    f.block((0, 0.5, 0), (46, 1, 17), "#dfe3ea", 0.4, color2="#c9ced8")
+    for row in range(5):
+        x, k = -21.6, 0
+        wide = [[2.4] * 14 + [5], [3.6] + [2.4] * 13, [4.2] + [2.4] * 11 + [5], [5.4] + [2.4] * 10 + [5.6], [3, 3, 3, 14.4, 3, 3, 3, 2.4]][row]
+        for w in wide:
+            col = RED if row == 0 and k == 0 else GOLD if k == len(wide) - 1 and row == 2 else "#8f9ab0" if w > 2.5 and row != 4 else "#fbfaf6"
+            f.block((x + w / 2, 1.5, -6.2 + row * 3.1), (w, 1.5, 2.6), col, 0, color2=col)
+            x += w + 0.48
+            k += 1
+
+
+def phone(f, c):
+    f.block((0, 0.6, 0), (12.6, 1.2, 25), DARK, 0.5)
+    f.block((0, 1.22, 0), (11.4, 0.08, 23), "#2b5f9a", 0, color2="#59a5d8")
+    for i in range(12):
+        f.block((-3.9 + (i % 4) * 2.6, 1.3, -7.6 + (i // 4) * 3.4), (1.8, 0.06, 1.8), (RED, GOLD, GREEN, CREAM, PINK, "#8a63c4")[(i * 5) % 6], 0)
+    f.block((0, 1.3, 9.4), (10, 0.05, 2.8), "#cfe6f5", 0)
+
+
+def arch(f, c):
+    """A pencil across the road on two piles of books; twenty metres from the middle to each pile."""
+    for s in (-1, 1):
+        for k, (w, h, d, col) in enumerate(((13, 3.2, 17, "#2f5f8a"), (12, 2.8, 15, "#c0483f"), (11.4, 3, 14, "#e0a03a"))):
+            book(f, (s * 20 + 0.4 * (k % 2), k * 3 + 0.0, 0), w, h, d, (col, "#3f7a55", "#5b4a86", col)[(k * s) % 3] if s > 0 else col, s * (4 - 5 * k))
+    stick(f, (-26, 10.4, 0), 53, 1.5, GOLD, (0, 0, -90))
+
+
+def star(f, c):
+    f.plate((0, 0, 0), [(r * math.sin(a), r * math.cos(a)) for r, a in ((0.62 if i % 2 == 0 else 0.29, i * TAU / 10) for i in range(10))], 0.16, "#ffd23c", 0.03, turn=(0, 0, 0), color2="#ffb01f", vary=0)
+
+
 def arrow(way):
     def make(f, c):
         f.block((0, 1.5, 0.1), (3, 3, 0.12), "#ffe066", 0, turn=(-9, 0, 0), color2="#ffd23c", vary=0)
@@ -373,6 +405,7 @@ TABLE = {
     "envelope": (envelope, 0, 30), "inkwell": (inkwell, 0, 16), "sharpener": (sharpener, 0, 8), "pan": (pan("#e8574a", "#f58a76"), 0, 12), "pan2": (pan("#3f7fc4", "#7ab0e6"), 0, 12), "pan3": (pan("#f2b33d", "#ffd98a"), 0, 12), "tube": (tube, 0, 22),
     "brushes": (brushes, 0, 40), "marble": (marble("#3f9a72", "#a8e6c0"), 0, 5), "marble2": (marble("#4a7fd0", "#bcd6ff"), 0, 5), "notes": (notes("#f7d85a", "#fff0a0"), 0, 15), "notes2": (notes("#f29ab0", "#ffd0da"), 0, 15), "button": (button, 0, 7),
     "cookie": (cookie, 420, 14), "pin": (pin, 0, 7), "clock": (clock, 0, 22), "calc": (calc, 0, 26), "crane": (crane, 0, 12), "pencil": (pencil(RED), 0, 36), "pencil2": (pencil(GREEN), 0, 36), "lens": (lens, 0, 32),
+    "keyboard": (keyboard, 0, 50), "phone": (phone, 0, 30), "arch": (arch, 0, 60), "star": (star, 0, 2),
     "arrow-l": (arrow(-1), 0, 5), "arrow-r": (arrow(1), 0, 5), "gate": (gate, 0, 26),
 }
 run(TABLE, os.path.join(here, "..", "assets"), high=8)

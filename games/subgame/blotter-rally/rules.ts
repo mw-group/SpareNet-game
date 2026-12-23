@@ -57,10 +57,11 @@ export type News =
   | { what: 'hop' | 'slide' | 'off' | 'jump' | 'lap' | 'done' | 'draft' | 'stall' | 'free' | 'pop' | 'noted' | 'soaked' | 'keyed' | 'keyoff'; rider: number }
   | { what: 'land'; rider: number; hard: number }
   | { what: 'charge'; rider: number; level: number }
-  | { what: 'burst'; rider: number; power: number; from: 'slide' | 'start' | 'dash' | 'band' | 'trick' }
+  | { what: 'burst'; rider: number; power: number; from: 'slide' | 'start' | 'dash' | 'band' | 'trick' | 'stars' }
   | { what: 'wall'; rider: number; hard: number }
   | { what: 'bump'; rider: number; other: number; hard: number }
   | { what: 'parcel'; rider: number; row: number; box: number }
+  | { what: 'star'; rider: number; star: number; count: number }
   | { what: 'got'; rider: number; thing: Thing }
   | { what: 'use'; rider: number; thing: Thing; drop: Drop | null; aim: number }
   | { what: 'hit'; rider: number; drop: number; by: number; kind: Drop['kind'] | 'key' };
@@ -84,6 +85,8 @@ export interface Rider {
   bubble: boolean;
   /** What is held; `roll` seconds until it can be seen. */
   thing: Thing | null; roll: number;
+  /** Star stickers collected towards the next push. */
+  stars: number;
   /** Seconds since the last push of a marker stroke, so that each pushes once; since the button was last up. */
   dashed: number; held: boolean;
   off: boolean; ground: Ground;
@@ -100,6 +103,7 @@ export const LENGTH = 1.9, WIDTH = 1.45;
 /** Seconds in a slide at which the sparks change, and how long the push then lasts. */
 export const LEVELS = [0.75, 1.6, 2.7], PUSH = [0.55, 1.05, 1.8];
 /** Seconds until a taken parcel stands there again; how far left and right the parcels of a row stand. */
+export const STARS = 5, STAR_BACK = 5;
 export const PARCEL_BACK = 4, BOXES = [-0.62, -0.21, 0.21, 0.62];
 export const SPIN = 1.15, NOTE = 3.2, KEY = 5, HOOK = 1.7;
 
@@ -117,6 +121,8 @@ export class Race {
   drops: Drop[] = [];
   /** Until which race time each parcel is away, by row and place. */
   readonly away: number[][];
+  /** The same for the stars; every machine only knows of the karts it moves. */
+  readonly picked: number[];
   news: News[] = [];
   readonly track: Track;
   private made: number[] = []; private seed: number; private touched = new Map<number, number>();
@@ -124,10 +130,11 @@ export class Race {
   constructor(track: Track, karts: KartId[], helps: number[] = [], seed = 1) {
     this.track = track; this.seed = (seed * 7919 + 17) >>> 0;
     this.away = track.plan.parcels.map(() => BOXES.map(() => -9));
+    this.picked = (track.plan.stars ?? []).map(() => -9);
     karts.forEach((id, i) => {
       // Two in a row, behind the line.
       const back = 6 + Math.floor(i / 2) * 5 + (i % 2) * 2, m = markAt(track, -back);
-      this.riders.push({ kart: KARTS[id], s: wrap(-back, track.length), d: (i % 2 ? 1 : -1) * m.half * 0.42, v: 0, yaw: 0, way: 0, up: 0, vy: 0, air: 0, shove: 0, slide: 0, out: 0, charge: 0, level: 0, burst: 0, draft: 0, spin: 0, note: 0, key: 0, hook: 0, safe: 0, aim: -1, bubble: false, thing: null, roll: 0, dashed: 9, held: false, off: false, ground: 'road', lap: 0, laps: [], time: 0, help: helps[i] ?? 0, hands: IDLE, ready: 0 });
+      this.riders.push({ kart: KARTS[id], s: wrap(-back, track.length), d: (i % 2 ? 1 : -1) * m.half * 0.42, v: 0, yaw: 0, way: 0, up: 0, vy: 0, air: 0, shove: 0, slide: 0, out: 0, charge: 0, level: 0, burst: 0, draft: 0, spin: 0, note: 0, key: 0, hook: 0, safe: 0, aim: -1, bubble: false, thing: null, roll: 0, stars: 0, dashed: 9, held: false, off: false, ground: 'road', lap: 0, laps: [], time: 0, help: helps[i] ?? 0, hands: IDLE, ready: 0 });
       this.made.push(0);
     });
   }
@@ -165,7 +172,7 @@ export class Race {
     }
     if (this.time < dt * 1.5 && r.ready > 0.08) { if (r.ready < 0.62) { r.burst = 1; say({ what: 'burst', rider: i, power: 0.6, from: 'start' }); } else if (r.ready > 1.6) { r.spin = 0.7; say({ what: 'stall', rider: i }); } }
 
-    const ground = (r.ground = groundAt(t, r.s, r.d)), away = Math.abs(r.d) - m.half, off = away > 0.3 && !r.air;
+    const ground = (r.ground = groundAt(t, r.s, r.d)), away = Math.abs(r.d) - m.half, off = away > 0.3 && !r.air && ground !== 'plank';
     if (off && !r.off) say({ what: 'off', rider: i });
     r.off = off;
     const strong = r.key > 0, grip = strong || r.air ? 1 : GRIP[ground];
@@ -216,6 +223,12 @@ export class Race {
     if (!r.time) t.plan.parcels.forEach((at, row) => {
       if (Math.abs(gap(t.length, r.s, at)) > 1.5 || r.up > 1.6) return;
       BOXES.forEach((q, box) => { if (this.away[row][box] < this.time && Math.abs(r.d - q * m.half) < 1.45) { this.away[row][box] = this.time + PARCEL_BACK; say({ what: 'parcel', rider: i, row, box }); if (!r.thing) { r.thing = this.draw(i); r.roll = 1.1; } } });
+    });
+    // Five star stickers make one push.
+    if (!r.time) t.plan.stars?.forEach((q, n) => {
+      if (this.picked[n] > this.time || Math.abs(gap(t.length, r.s, q.s)) > 1.4 || Math.abs(r.d - q.d) > 1.35 || r.up > 1.4) return;
+      this.picked[n] = this.time + STAR_BACK; r.stars++; say({ what: 'star', rider: i, star: n, count: r.stars });
+      if (r.stars >= STARS) { r.stars = 0; r.burst = Math.max(r.burst, 1.2); say({ what: 'burst', rider: i, power: 0.7, from: 'stars' }); }
     });
     if (r.roll > 0) { r.roll -= dt; if (r.roll <= 0) { r.roll = 0; say({ what: 'got', rider: i, thing: r.thing! }); } }
     if (h.use && r.thing && !r.roll && !r.spin) this.use(r, i, h.back);
@@ -383,5 +396,5 @@ export class Race {
     this.riders.forEach((r, i) => { if (!r.time) r.time = this.time + Math.max(0.5, (all - this.way(i)) / 23); });
   }
   /** Put a kart where another machine says it is. */
-  tell(i: number, w: Told): void { const r = this.riders[i]; this.told.add(i); Object.assign(r, w); r.off = Math.abs(w.d) > markAt(this.track, w.s).half + 0.3 && w.up < 0.05; r.ground = groundAt(this.track, w.s, w.d); r.air = w.up > 0.05 ? Math.max(r.air, TICK) : 0; }
+  tell(i: number, w: Told): void { const r = this.riders[i]; this.told.add(i); Object.assign(r, w); r.off = Math.abs(w.d) > markAt(this.track, w.s).half + 0.3 && w.up < 0.05; r.ground = groundAt(this.track, w.s, w.d); if (r.ground === 'plank') r.off = false; r.air = w.up > 0.05 ? Math.max(r.air, TICK) : 0; }
 }

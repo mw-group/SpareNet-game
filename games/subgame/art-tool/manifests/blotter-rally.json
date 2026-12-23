@@ -186,6 +186,16 @@
    ],
    "transparent": false,
    "prompt": "A dark blue road with glowing amber edges that winds over a desk at night, one big desk lamp throws a round pool of warm light, books and a clock as dark shapes behind. Fills the whole picture to the edges, no people, no vehicles, no border."
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "prompt": "A tiny red go-kart made from a metal pencil sharpener, driven by a yellow pencil stub with a friendly face, small arms and a pointed graphite tip, drifting towards the viewer on a paper road over a green cutting mat; behind it a white gummy bear in a matchbox kart and an ink-blue penguin in a blue kart; the road is lined with giant coloured pencils, and gigantic book stacks, a red mug and a jar of pencils tower in the sunny background of a huge writing desk. Lively, funny, seen from very low, everything in the picture inside the frame, calm space at the top left."
   }
  ]
 }

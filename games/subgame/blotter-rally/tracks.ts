@@ -13,7 +13,7 @@ export const PLANS: Record<TrackId, Plan> = {
   mat: {
     id: 'mat', half: 7.4, ground: 'road', laps: 3, soft: 4, banked: 0,
     points: [[0, 0, 0], [0, 55, 0], [10, 98, 0], [44, 116, 0], [76, 96, 0], [86, 58, 0], [112, 30, 0], [148, 42, 0], [152, 82, 0], [146, 122, 0], [172, 148, 0], [208, 132, 0], [214, 88, 0], [208, 36, 0], [186, -8, 0], [142, -26, 0], [98, -18, 0], [58, -40, 0], [20, -46, 0], [2, -28, 0]],
-    ramps: [{ at: 415, run: 12, high: 1.7 }], patches: [dash(30, -3), dash(235, 2.5), dash(560, 0)], parcels: [70, 290, 500],
+    ramps: [{ at: 415, run: 12, high: 1.7 }, { at: 523, run: 12, high: 1.5 }], patches: [dash(30, -3), dash(235, 2.5), dash(560, 0)], parcels: [70, 290, 500],
   },
   // Up and down over stacks of books; the bookmarks hang into the road.
   books: {
@@ -31,7 +31,7 @@ export const PLANS: Record<TrackId, Plan> = {
   paint: {
     id: 'paint', half: 6.8, ground: 'wood', laps: 3, soft: 3, banked: 0.3,
     points: [[0, 0, 0], [0, 50, 0], [18, 86, 0], [56, 92, 0], [84, 64, 0], [104, 22, 0], [126, -20, 0], [162, -40, 0], [200, -22, 0], [206, 20, 0], [180, 50, 1.5], [142, 48, 5.6], [98, 38, 6.4], [56, 24, 4.6], [50, -14, 1], [70, -50, 0], [48, -80, 0], [10, -76, 0], [-4, -40, 0]],
-    patches: [spot('glue', 92, 3.6, 13, 5), spot('glue', 262, -3.6, 13, 5), spot('glue', 480, 3.4, 12, 5), dash(150, 0), dash(330, 2), dash(560, -2)], parcels: [60, 215, 345, 520],
+    ramps: [{ at: 184, run: 11, high: 1.5 }], patches: [spot('glue', 92, 3.6, 13, 5), spot('glue', 262, -3.6, 13, 5), spot('glue', 480, 3.4, 12, 5), dash(150, 0), dash(330, 2), dash(560, -2)], parcels: [60, 215, 345, 520],
   },
   // An old atlas, letters and stamps: long sweeps past the globe, over folds of the map.
   atlas: {
@@ -43,7 +43,7 @@ export const PLANS: Record<TrackId, Plan> = {
   lamp: {
     id: 'lamp', half: 6.2, ground: 'road', laps: 3, soft: 2.6, banked: 0,
     points: [[0, 0, 0], [0, 46, 0], [14, 76, 0], [46, 78, 0], [62, 48, 0], [90, 32, 0], [116, 48, 0], [116, 86, 0], [140, 112, 0], [174, 94, 0], [176, 54, 1.4], [164, 12, 5.6], [152, -30, 5.6], [128, -64, 2.6], [92, -72, 0], [72, -42, 0], [94, -14, 0], [128, -6, 0], [168, -12, 0], [208, -4, 0], [232, -40, 0], [210, -88, 0], [154, -112, 0], [92, -114, 0], [30, -104, 0], [-2, -58, 0]],
-    patches: [dash(34), dash(300, 0), dash(640, 0), spot('ink', 520, -2.6, 12, 5)], parcels: [90, 260, 450, 620],
+    ramps: [{ at: 890, run: 13, high: 1.8 }], patches: [dash(34), dash(300, 0), dash(640, 0), spot('ink', 520, -2.6, 12, 5)], parcels: [90, 260, 450, 620],
   },
 };
 export const ORDER: TrackId[] = ['mat', 'books', 'ink', 'paint', 'atlas', 'lamp'];

@@ -15,7 +15,7 @@ const clamp = (v: number, a: number, b: number): number => Math.max(a, Math.min(
 /** What a person holds and what sticks on their face, place, round, time. */
 export class Hud {
   private lang: Lang; private place: Actor; private of: Actor; private lap: Actor; private time: Actor; private best: Actor; private slot: Actor; private icon: Actor | null = null; private shown: Thing | null = null; private spun = 0;
-  private hint: Actor | null = null; private bar: Actor; private barBack: Actor; private words: { a: Actor; t: number; life: number }[] = []; private seen: Record<string, string> = {}; private level = 0; private placeWas = 0; private tick = 0; private bump = 0; private pop = 0; private note: Actor | null = null; private noteT = 0; private useHint: Actor | null = null;
+  private hint: Actor | null = null; private bar: Actor; private barBack: Actor; private words: { a: Actor; t: number; life: number }[] = []; private seen: Record<string, string> = {}; private level = 0; private placeWas = 0; private tick = 0; private bump = 0; private pop = 0; private note: Actor | null = null; private noteT = 0; private useHint: Actor | null = null; private ask: Actor; private dots: Actor[]; private stars = -1; private starPop = 0;
   /** `x` is the middle of this player's part of the screen, `w` its width. */
   constructor(private ctx: Ctx, private race: Race, private me: number, private x: number, private w: number, private keys: (() => string) | null, private useKey: (() => string) | null) {
     const lang = (this.lang = langOf(ctx)), l = x - w / 2 + 18, r = x + w / 2 - 18, s = skin(ctx, METAL), pause = w > 600 ? 54 : 0;
@@ -27,6 +27,9 @@ export class Hud {
     this.time = write(ctx, r - 65, 242, '0:00.00', 20, { ...LIGHT, layer: 72 });
     this.best = write(ctx, r - 65, 216, '', 14, { ...LIGHT, layer: 72, color: '#cfe6ff' });
     this.slot = s.panel({ x: x + 4, y: 222, width: 78, height: 78, style: 'slot', layer: 70 });
+    this.ask = write(ctx, x + 4, 222, '?', 40, { color: '#cdb98a', layer: 72 }); this.ask.alpha = 0.55;
+    s.panel({ x: l + pause + 52, y: 185, width: 104, height: 22, style: 'glass', layer: 70 });
+    this.dots = [0, 1, 2, 3, 4].map((i) => ctx.world.spawn({ x: l + pause + 14 + i * 19, y: 185, layer: 72, shape: { kind: 'circle', radius: 7, color: COLORS.gold } }));
     const low = -246;
     this.barBack = rect(ctx, x, low, 170, 11, '#26304ab0', 71, 5);
     this.bar = rect(ctx, x, low, 164, 7, COLORS.gold, 72, 3);
@@ -56,6 +59,9 @@ export class Hud {
     // Every new text is a picture sent to the screen: ten a second are enough for the eye.
     this.tick += dt; if (r.time || this.tick > 0.1) { this.tick = 0; this.set(this.time, 'time', clock(r.time || Math.max(0, race.time))); }
     if (r.laps.length) { const each = r.laps.map((t, i) => t - (r.laps[i - 1] ?? 0)); this.set(this.best, 'best', `${TEXT.best[lang]} ${clock(Math.min(...each))}`); }
+    if (r.stars !== this.stars) { this.dots.forEach((d, i) => { d.alpha = i < r.stars ? 1 : 0.3; }); if (r.stars) this.starPop = 1; this.stars = r.stars; }
+    if (this.starPop) { this.starPop = Math.max(0, this.starPop - dt * 4); const d = this.dots[r.stars - 1]; if (d) d.scaleX = d.scaleY = 1 + this.starPop * 0.8; }
+    this.ask.visible = !r.thing;
     if (this.hint && this.keys) this.set(this.hint, 'hint', this.keys());
     if (this.hint && race.time > 4) { this.hint.alpha = Math.max(0, 1 - (race.time - 4) * 2.5); if (race.time > 4.5) { this.hint.kill(); this.hint = null; } }
 
