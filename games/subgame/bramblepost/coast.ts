@@ -28,7 +28,7 @@ export class Coast {
   /** 0 low, 1 full, and where it is going. */
   tide: number; up: boolean; private clock = 0; private quick = false;
   doors: Door[];
-  boat: { x: number; y: number; z: number; yaw: number; v: number }; aboard = false; private dip = 0; private stuck = 0;
+  boat: { x: number; y: number; z: number; yaw: number; v: number }; aboard = false; /** 0 to 1.15, one stroke of the oars. */ dip = 0; private stuck = 0;
   private spot: Spot = { id: 'boat', kind: 'boat', x: 0, z: 0, y: 0 };
   private w: World;
   constructor(w: World, tide: number) {

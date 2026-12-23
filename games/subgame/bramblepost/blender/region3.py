@@ -115,8 +115,14 @@ def rowboat(f, c):
     for z in (-1.0, 0.35):
         f.block((0, 0.5, z), (1.36, 0.07, 0.32), BLEACH, 0)
     for s in (-1, 1):
-        f.pipe([(0.95 * s, 0.8, -0.9), (0.62 * s, 0.66, 1.3)], 0.035, BLEACH, 4)
-        f.plate((1.02 * s, 0.84, -1.35), [(-0.09, -0.45), (0.09, -0.45), (0.05, 0.45), (-0.05, 0.45)], 0.03, BLEACH, 0, (84, -9 * s, 0))
+        f.block((0.84 * s, 0.78, 0.1), (0.1, 0.12, 0.2), BLEACH, 0)
+
+
+def oar(f, c):
+    """One oar, handle behind, blade in front; its origin lies in the rowlock."""
+    f.pipe([(0, 0, -0.42), (0, 0, 1.2)], 0.035, BLEACH, 5)
+    f.pipe([(0, 0, -0.5), (0, 0, -0.3)], 0.048, WET, 5)
+    f.block((0, 0, 1.45), (0.035, 0.2, 0.62), CREAM, 0)
 
 
 def wreck(f, c):
@@ -387,7 +393,7 @@ SOFT = dict(soft=True)
 if __name__ == "__main__":
     run({
         'm3-house-a': (stilt_house(2.7, 2.0, 2.5, 4.6, '#7fc0b4', '#8fcabd', '#d9b65e', '#c29f4c'), 0, 11), 'm3-house-b': (stilt_house(3.6, 2.1, 2.4, 4.5, '#efe3c8', '#e2d2ae', '#4f9aa0', '#418890'), 0, 12.5),
-        'm3-rowboat': (rowboat, 0, 5), 'm3-wreck': (wreck, 0, 13), 'm3-net': (netrack, 0, 5), 'm3-seamark': (seamark, 0, 21), 'm3-bell': (bell, 0, 3), 'm3-jetty': (jetty, 0, 9.5),
+        'm3-rowboat': (rowboat, 0, 5), 'm3-oar': (oar, 0, 2), 'm3-wreck': (wreck, 0, 13), 'm3-net': (netrack, 0, 5), 'm3-seamark': (seamark, 0, 21), 'm3-bell': (bell, 0, 3), 'm3-jetty': (jetty, 0, 9.5),
         'm3-wall-long': (toll(6, 3.4, 1, 5), 0, 7), 'm3-wall-low': (toll(5, 1.5, 1, 4), 0, 6), 'm3-wall-end': (toll(3.2, 4.6, 1, 2), 0, 6.5), 'm3-gate': (toll_gate, 0, 9), 'm3-shutter': (tidegate, 0, 3.6),
         'm3-room': (room, 0, 8.5), 'm3-wheel': (tidewheel, 0, 2.4), 'm3-stake': (stake, 0, 4), 'm3-roll': (netroll, 0, 2), 'm3-tidepost': (tidepost, 0, 4.4), 'm3-buoy': (buoy, 0, 3), 'm3-trap': (trap, 0, 2),
         'm3-stack-a': (stack(1.7, 3.2, 4, 1), 0, 6), 'm3-stack-b': (stack(3.0, 6.4, 6, 3), 0, 11), 'm3-stack-c': (stack(1.2, 1.3, 2, 5), 0, 3.6), 'm3-snail': (spiral, 0, 2.2), 'm3-shells': (fan, 0, 1.8), 'm3-drift': (driftwood, 0, 4.4),

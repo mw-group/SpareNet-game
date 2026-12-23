@@ -15,10 +15,10 @@ const ROOF = { x: -21, z: -46 };
 export function view(s: Scene, w: World): View {
   const g = s.stage, h = w.hero, c = coast(w), house = SPOTS.find((q) => q.id === 'femke')!; let ring = 0, roll = 0;
   const near = (q: { x: number; z: number }, far: number, r = 3): boolean => Math.hypot(q.x - h.x, q.z - h.z) < far && s.seen(q.x, q.z, r), put = (it: Thing, on: boolean): boolean => { show(it, on); return on; };
-  const bell = g.add('m3-bell', { x: MARK.x - 1.54, y: MARK.y + 14.6, z: MARK.z }), boat = g.add('m3-rowboat', { visible: false });
+  const bell = g.add('m3-bell', { x: MARK.x - 1.54, y: MARK.y + 14.6, z: MARK.z }), boat = g.add('m3-rowboat', { visible: false }), oars = [1, -1].map((side) => ({ side, it: g.add('m3-oar', { visible: false }) })); let reach = -78, sink = 2;
   const shutters = c.doors.map((d) => ({ d, it: g.add('m3-shutter', { x: d.x, y: d.room.y + 1.38, z: d.z, ry: d.room.ry }) }));
   // Smoke over a roof, lamps along the outermost rocks and one far out at sea.
-  g.model('puff', [{ kind: 'sphere', radius: 0.5, color: '#f4f0ea70', bright: true }], 'clear');
+  g.model('puff', [{ kind: 'sphere', radius: 0.5, color: '#efe8ddb0', bright: true }], 'clear');
   const smoke = [0, 1, 2, 3].map(() => g.add('puff', { x: ROOF.x, z: ROOF.z, visible: false }));
   const lamp = (r: number): Part[] => [{ kind: 'sphere', radius: r, color: '#fff0c0', bright: true }, { kind: 'sphere', radius: r * 2.1, color: '#ffb24a48', bright: true }];
   g.model('rocklamp', lamp(0.2), 'glow'); g.model('shiplamp', lamp(0.8), 'glow');
@@ -51,9 +51,14 @@ export function view(s: Scene, w: World): View {
       if (put(boat, c.floats && near(b, 150))) {
         const afloat = c.aboard || w.place.sea - w.ground.at(b.x, b.z) > 0.3 ? 1 : 0; roll += (afloat - roll) * Math.min(1, dt * 2);
         boat.x = b.x; boat.z = b.z; boat.y = b.y + 0.04 * Math.sin(t * 1.3) * roll; boat.ry = b.yaw; boat.rz = Math.sin(t * 0.9) * 1.6 * roll; boat.rx = -b.v * 0.35;
+        // Half of a stroke goes back through the water, half of it forward over it; left alone the oars lie along the sides.
+        const k = c.dip / 1.15, rows = c.aboard && b.v > 1.5, to = !c.aboard ? -78 : rows ? 38 * Math.cos(k * 2 * Math.PI) : 0, deep = !c.aboard ? 2 : rows && k < 0.5 ? 27 : 13, ease = Math.min(1, dt * 12), a = b.yaw / DEG;
+        reach += (to - reach) * ease; sink += (deep - sink) * ease;
+        for (const { side, it } of oars) { const x = 0.84 * side, z = 0.1; it.x = b.x + Math.cos(a) * x + Math.sin(a) * z; it.z = b.z - Math.sin(a) * x + Math.cos(a) * z; it.y = boat.y + 0.84; it.ry = b.yaw + side * (90 - reach); it.rx = sink; }
       }
+      for (const { it } of oars) show(it, boat.visible);
       const home = w.did('thanks-femke') && near(ROOF, 170, 8);
-      smoke.forEach((o, i) => { if (!put(o, home)) return; const k = (t * 0.12 + i / 4) % 1; o.y = 10.2 + k * 6; o.x = ROOF.x + Math.sin(t * 0.3 + i) * 0.3 + k * 1.6; o.z = ROOF.z + k * 0.8; o.scale(0.35 + k * 1.1); });
+      smoke.forEach((o, i) => { if (!put(o, home)) return; const k = (t * 0.12 + i / 4) % 1; o.y = 10.2 + k * 6; o.x = ROOF.x + Math.sin(t * 0.3 + i) * 0.3 + k * 1.6; o.z = ROOF.z + k * 0.8; o.scale((0.7 + k * 1.7) * Math.min(1, (1 - k) * 4)); });
       const lit = dark(w.clock) && w.did('thanks-mirre'); for (const l of lights) show(l.it, lit && near(l, 190));
       // The ship answers: on, off, on, as slowly as somebody lifts a blanket.
       if (put(ship, lit)) ship.scale(0.02 + 0.98 * Math.min(1, Math.max(0, 0.5 + 1.6 * Math.sin(t * 0.7))));

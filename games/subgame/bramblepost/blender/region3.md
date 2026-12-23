@@ -55,3 +55,11 @@ Far forms: `m3-far-house-a`, `m3-far-house-b`, `m3-far-pine`, `m3-far-seamark`.
   game. About 1.8 m high, 2.2 m wide.
 - `m3-gull`: `idle`, `walk` (on the ground), `fly`, `dazed` (loops), `notice` and `wind-dive` 0.8 (both begin from flying), `dive`, `rest` (ends standing), `hit`. In
   `fly` the feet are drawn up but the body stays 0.8 m over the origin; the game lifts it. Wings 2.9 m.
+
+## Added while the land was built
+
+- `m3-oar`: one oar, origin in the rowlock, blade towards +z; used twice, turned by look3.ts. The rowlocks of `m3-rowboat` are at (±0.84, 0.84, 0.1).
+- `m3-room`: a vaulted room of the toll house, open in front (+z); `m3-shutter` closes it and rolls aside by 2.72 m.
+- `m3-wheel`: the wheel in a room, gold because it is used. `m3-tidepost`: the post that calls the sea, gold cap.
+- `m3-stake`: a leaning stake, `m3-roll`: a rolled net on the ground.
+- The solids of all of them are in shapes3.ts.
