@@ -67,7 +67,7 @@ export function playScene(): { enter(ctx: Ctx, data?: unknown): void; update(ctx
     else if (e.t === 'say') hud.say(e.line);
     else if (e.t === 'take') hud.tell(s.say(e.what, e.amount));
     else if (e.t === 'candle') { store(ctx); hud.tell(s.say('saved')); }
-    else if (e.t === 'locked') { const d = world.area.doors[e.door]; hud.tell(s.say(d.look === 'wax' ? 'needWax' : d.flags ? 'needFlag' : 'needKey')); }
+    else if (e.t === 'locked') { const d = world.area.doors[e.door]; if (d.key === 'gun-pistol') hud.sayNow('unarmed'); else hud.tell(s.say(d.look === 'wax' ? 'needWax' : d.flags ? 'needFlag' : 'needKey')); }
     else if (e.t === 'note') {
       mode = 'note';
       panel = new Panel(s, 620, 460, '', 'paper');

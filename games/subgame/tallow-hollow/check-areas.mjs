@@ -46,7 +46,7 @@ for (const a of AREAS) {
 
 /** One area played by a machine with human limits. */
 function play(world, random, skill) {
-  const { area: a, s } = world, p = s.player, dt = 1 / 60, open = (d) => { const o = a.doors[d]; return !o.flags && (!o.key || p.keys.includes(o.key)); };
+  const { area: a, s } = world, p = s.player, dt = 1 / 60, open = (d) => !world.shut(a.doors[d]);
   let calm = 0, last = null, stuck = 0, lx = 0, lz = 0, side = 1, err = 0, goal = null, plan = 0, back = null;
   while (!s.over && s.time < 1500) {
     const wish = still(), px = cellOf(p.x), pz = cellOf(p.z);

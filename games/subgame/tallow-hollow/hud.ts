@@ -42,12 +42,19 @@ export class Hud {
   private hurt = 0;
   private hits: { a: Actor; from: [number, number]; t: number }[] = [];
   private boss: { bar: Bar; parts: Actor[] } | null = null;
-  /** Shown once at the start, how to play. */
+  /** How to play, one thing after the other: walk, look around, fire once there is a gun, and the rest. */
   private how: Actor;
-  private howFor = 13;
+  private step = 1;
+  private stepFor = 0;
+  private from: [number, number, number, number];
+  private plate: Actor;
 
   constructor(s: Screen, world: World, view: View, onPause: () => void) {
     this.s = s; this.world = world; this.view = view;
+    const { x, z, yaw, guns } = world.s.player;
+    this.from = [x, z, yaw, world.s.shots];
+    // Whoever has a gun already knows how to play.
+    if (guns.length) this.step = 5;
     const t = L.hud + 2;
     s.skin.panel({ x: LEFT + 176, y: TOP - 46, width: 316, height: 64, style: 'bar', layer: L.hud });
     s.pic('icon-heart', LEFT + 48, TOP - 46, t, 0.72);
@@ -60,7 +67,7 @@ export class Hud {
     const menu = s.pic('btn-menu', W / 2 - 50, TOP - 48, t, 0.9);
     s.ctx.world.spawn({ x: menu.x, y: menu.y, tags: ['button', 'pause'] });
     menu.onTap(onPause);
-    s.skin.panel({ x: W / 2 - 236, y: TOP - 46, width: 272, height: 64, style: 'bar', layer: L.hud });
+    this.plate = s.skin.panel({ x: W / 2 - 236, y: TOP - 46, width: 272, height: 64, style: 'bar', layer: L.hud });
     for (const g of ORDER) this.icons[g] = s.pic('icon-' + g, W / 2 - 304, TOP - 45, t, g === 'coach' ? 0.54 : 0.62);
     this.clip = s.sign(W / 2 - 200, TOP - 44, '', 34, CREAM, t);
     this.ammo = s.sign(W / 2 - 146, TOP - 47, '', 22, PALE, t);
@@ -77,13 +84,15 @@ export class Hud {
     const [fw] = SIZES.ada;
     this.voice = [s.skin.panel({ x: 0, y: -TOP + 88, width: 780, height: 128, layer: L.hud }), (this.face = s.pic('ada', -326, -TOP + 88, t, 96 / fw)), s.left(-256, -TOP + 126, s.say('ada'), 21, GOLD, t), (this.line = s.left(-256, -TOP + 76, '', 23, CREAM, t, 596))];
     this.notice = s.text(0, 128, '', 26, CREAM, t);
-    this.how = s.text(0, 72, '', 22, CREAM, t);
+    this.how = s.text(0, -215, '', 23, CREAM, t);
     this.edge = s.pic('vignette', 0, 0, L.hud - 1);
     this.edge.alpha = 0;
     this.sync(0, false);
   }
 
   say(line: string): void { for (const l of RADIO[line] ?? []) this.queue.push(this.s.pick(l)); }
+  /** Words that answer what the player just did; not again while they are heard. */
+  sayNow(line: string): void { if (this.talk <= 0) this.say(line); }
   /** Saved words are not said again after going back to a candle. */
   hush(): void { this.queue = []; this.talk = 0; }
   tell(text: string, seconds = 2.2): void { this.s.set(this.notice, text); this.noticeFor = seconds; }
@@ -103,6 +112,7 @@ export class Hud {
     this.keys.visible = this.keyText.visible = p.keys.length > 0;
     if (p.keys.length) s.set(this.keyText, p.keys.map((k) => s.say(k)).join('   '));
     const g = p.gun, has = p.guns.length > 0;
+    this.plate.visible = has;
     for (const k of ORDER) this.icons[k].visible = has && k === g;
     s.set(this.clip, !has ? '' : g === 'arc' ? String(Math.ceil(p.ammo.arc)) : String(p.clip[g]));
     s.set(this.ammo, !has || g === 'arc' ? '' : '/ ' + p.ammo[g]);
@@ -118,7 +128,7 @@ export class Hud {
     let hint = '';
     if (at?.door !== undefined) {
       const d = world.area.doors[at.door];
-      hint = d.look === 'wax' ? s.say('needWax') : d.flags ? s.say('needFlag') : d.key && !p.keys.includes(d.key) ? s.say('needKey') : s.say('use') + (touch ? '' : '   E');
+      hint = d.look === 'wax' ? s.say('needWax') : d.flags ? s.say('needFlag') : world.shut(d) ? s.say(d.key === 'gun-pistol' ? 'needGun' : 'needKey') : s.say('use') + (touch ? '' : '   E');
     } else if (at) {
       const what = world.area.items[at.item!].what;
       hint = s.say(what.startsWith('note') ? 'read' : what.startsWith('valve') ? 'turn' : 'light') + (touch ? '' : '   E');
@@ -154,7 +164,7 @@ export class Hud {
     this.noticeFor -= dt;
     this.notice.visible = this.noticeFor > 0;
     this.notice.alpha = Math.min(1, this.noticeFor * 2);
-    if (this.howFor > 0) { this.howFor -= dt; s.set(this.how, s.say(touch ? 'touch' : 'move')); this.how.alpha = this.howFor > 9.4 ? 0 : Math.max(0, Math.min(1, this.howFor)); }
+    this.teach(dt, touch, talking);
 
     // Red at the edges after a blow, and faintly while there is little life left.
     this.hurt = Math.max(0, this.hurt - dt * 0.9);
@@ -173,5 +183,19 @@ export class Hud {
       if (!this.boss) this.boss = { bar: s.skin.bar({ x: x, y: y, width: 420, height: 22, value: 1, color: RED, layer: L.hud + 2 }), parts: [s.sign(x, y + 28, s.say('chandler'), 24, GOLD, L.hud + 2)] };
       this.boss.bar.value = Math.max(0, big.hp / (FOES.chandler.hp * LEVELS[high].foe));
     } else if (this.boss) { this.boss.bar.remove(); for (const a of this.boss.parts) a.kill(); this.boss = null; }
+  }
+
+  /** The line at the bottom that teaches the controls. Each stays until it was done, and makes room for Ada. */
+  private teach(dt: number, touch: boolean, talking: boolean): void {
+    if (this.step > 4) { this.how.visible = false; return; }
+    const { x, z, yaw, guns } = this.world.s.player, [fx, fz, turn, shots] = this.from;
+    const done = this.step === 1 ? Math.hypot(x - fx, z - fz) > 1.5 : this.step === 2 ? Math.abs(yaw - turn) > 20 : this.step === 3 ? this.world.s.shots > shots : this.stepFor > 7;
+    const ready = this.step < 3 || guns.length > 0;
+    if (ready && !(talking && !touch)) this.stepFor += dt;
+    if (done && this.stepFor > 1.5) { this.step++; this.stepFor = 0; this.from = [x, z, yaw, this.world.s.shots]; }
+    // On a phone every button carries its name.
+    if (touch && this.step === 4) this.step = 5;
+    this.how.visible = ready && this.step < 5 && !(talking && !touch);
+    if (this.how.visible) { this.s.set(this.how, this.s.say((touch ? 'thumb' : 'how') + this.step)); this.how.alpha = Math.min(1, this.stepFor * 2.5); }
   }
 }

@@ -58,7 +58,7 @@ class Builder {
 const town = new Builder('town', 36, 34, 'station', [18, 2, 0]);
 town.room('out-planks', 14, 1, 8, 5).room('wood', 13, 7, 10, 6).room('wood', 8, 8, 4, 4).room('out-cobble', 4, 14, 28, 5).room('out-cobble', 13, 19, 10, 8)
   .room('tile', 24, 20, 8, 5).room('wood', 4, 20, 8, 5).room('stone', 4, 26, 8, 4).room('wood', 24, 7, 9, 6).room('wood', 28, 2, 5, 4).room('out-cobble', 4, 9, 3, 5).room('out-dirt', 16, 28, 4, 4);
-town.door('wood', 18, 6).door('wood', 18, 13, { say: 'street', goal: 'office' }).door('wood', 12, 9).door('wood', 26, 19).door('wood', 8, 19).door('wood', 7, 25)
+town.door('wood', 18, 6).door('wood', 18, 13, { key: 'gun-pistol', say: 'street', goal: 'office' }).door('wood', 12, 9).door('wood', 26, 19).door('wood', 8, 19).door('wood', 7, 25)
   .door('iron', 28, 13, { key: 'key-inn', say: 'inn' }).door('wood', 30, 6).door('gate', 17, 27, { key: 'key-gate' }).door('gate', 18, 27, { key: 'key-gate' });
 town.put('cabin', [17, 1], [18, 1]).put('crate', [14, 5], [15, 5], [21, 4]).put('bench', [20, 2]).put('counter', [14, 8], [15, 8], [16, 8]).put('bench', [20, 9], [21, 9], [20, 11], [21, 11]).put('shelf', [8, 11], [9, 11]).put('table', [9, 8])
   .put('well', [17, 22], [18, 22], [17, 23], [18, 23]).put('cart', [9, 16], [25, 15]).put('crate', [30, 18], [31, 18], [31, 17], [5, 14]).put('barrel', [12, 18], [23, 14], [13, 26]).put('tree', [13, 21], [22, 24])

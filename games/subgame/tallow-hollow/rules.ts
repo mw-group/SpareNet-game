@@ -256,6 +256,9 @@ export class World {
     this.events.push({ t: 'flag', what: what, item: item });
     this.area.doors.forEach((d, i) => { if (d.flags && !this.s.opened.includes(i) && d.flags.every((f) => this.s.flags.includes(f))) this.open(i); });
   }
+  /** Whether a door asks for something the player does not have. A gun can be the key too. */
+  shut(d: Door): boolean { const p = this.s.player; return !!d.flags || (!!d.key && !p.keys.includes(d.key) && !p.guns.some((g) => 'gun-' + g === d.key)); }
+
   private open(i: number): void { this.s.opened.push(i); this.events.push({ t: 'door', door: i }); this.tell(this.area.doors[i]); }
 
   private use(): void {
@@ -263,7 +266,7 @@ export class World {
     if (!at) return;
     if (at.door !== undefined) {
       const d = this.area.doors[at.door];
-      if (d.flags || (d.key && !p.keys.includes(d.key))) this.events.push({ t: 'locked', door: at.door });
+      if (this.shut(d)) this.events.push({ t: 'locked', door: at.door });
       else this.open(at.door);
       return;
     }
