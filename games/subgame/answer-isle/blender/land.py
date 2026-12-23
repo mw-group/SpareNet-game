@@ -116,13 +116,13 @@ for k in [int(a) for a in args if a in '0123'] or range(4):
     def crosses(v, lo, hi):
         a = np.stack([v[:-1, :-1], v[:-1, 1:], v[1:, :-1], v[1:, 1:]])
         return (a.min(0) < hi) & (a.max(0) > lo)
-    fine = (crosses(way, -0.2, 0.2)) | crosses(Y - e, -0.06, 0.06)
+    fine = (crosses(way, -0.12, 0.12)) | crosses(Y - e, -0.06, 0.06)
     faces, more, CUT = [], [], 2
     # Deep under water nobody sees the small squares: nine of them become one.
     wide = np.zeros((NZ, NX), bool)
     for j in range(0, NZ - 3, 3):
         for i in range(0, NX - 3, 3):
-            if (Y[j:j + 4, i:i + 4] < -1.1).all():
+            if (Y[j:j + 4, i:i + 4] < -0.8).all():
                 wide[j:j + 3, i:i + 3] = True
                 if keep[j:j + 4, i:i + 4].any():
                     a, b, c, d = (p * NX + r for p, r in ((j, i), (j, i + 3), (j + 3, i + 3), (j + 3, i)))

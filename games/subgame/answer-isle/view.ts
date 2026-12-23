@@ -87,7 +87,7 @@ export class View {
   readonly hero: Walker;
   readonly folk = new Map<Who, Walker>();
   private things = new Map<string, Thing>();
-  private zones: { thing: Thing; x0: number; x1: number; z0: number; z1: number }[] = [];
+  private zones: { thing: Thing; small: boolean; x0: number; x1: number; z0: number; z1: number }[] = [];
   private crops: Crop[] = [];
   private drift: Thing[] = [];
   private shells: Thing[] = [];
@@ -121,13 +121,14 @@ export class View {
   /** What a picture other than 'walk' looks at. */
   private target: { x: number; y: number; z: number } | null = null;
   /** Where the eye stands in a conversation: beside the two, so that neither hides the other. */
-  private side: Spot = { x: 0, z: -8.2 };
+  private side = { x: 0, y: 4.6, z: -8.2 };
   /** Two people talk. */
   between(a: Spot, b: Spot, y: number): void {
     const dx = b.x - a.x, dz = b.z - a.z, l = Math.hypot(dx, dz) || 1, s = dx < 0 || (dx === 0 && dz > 0) ? -1 : 1;
     // Across the line between them, and a little from the front, where the picture is always taken from.
-    const x = (s * dz) / l, z = (-s * dx) / l - 0.75, k = 8.2 / Math.hypot(x, z);
-    this.side = { x: x * k, z: z * k };
+    const x = (s * dz) / l, z = (-s * dx) / l - 0.75, wide = Math.max(1, (l / 2 + 0.95) / 1.5), k = (8.2 * wide) / Math.hypot(x, z);
+    // The further apart they stand, the further back the eye: both have to be in the picture.
+    this.side = { x: x * k, y: 4.6 * wide, z: z * k };
     this.shoot('talk', { x: (a.x + b.x) / 2, y, z: (a.z + b.z) / 2 });
   }
 
@@ -139,13 +140,14 @@ export class View {
     st.model('+land', [{ kind: 'glb', name: 'land' + s }]);
     st.add('+land');
     // Everything that grows, in twelve pieces, so that what lies outside of the picture is not drawn; shadows under it in another.
-    const green = (x: number, z: number): Part[] => zones[(x < -5 ? 0 : x < 5 ? 1 : 2) + (z < -9 ? 0 : z < 0 ? 3 : z < 9 ? 6 : 9)];
-    const zones: Part[][] = Array.from({ length: 12 }, () => []), shade: Part[] = [];
+    // The small things in the grass are pieces of their own: from far away nobody sees them.
+    const green = (x: number, z: number, small = 12): Part[] => zones[small + (x < -5 ? 0 : x < 5 ? 1 : 2) + (z < -9 ? 0 : z < 0 ? 3 : z < 9 ? 6 : 9)];
+    const zones: Part[][] = Array.from({ length: 24 }, () => []), shade: Part[] = [];
     // Three discs, each smaller than the one below: the edge is soft. The sun stands on the left, so it falls to the right.
     const dark = (x: number, z: number, r: number): void => { const a = x + r * 0.34, b = z + r * 0.2; [1.12, 0.86, 0.58].forEach((k, i) => shade.push({ kind: 'cylinder', radius: r * k, height: 0.002, at: [a, ground(a, b) + 0.05 + i * 0.006, b], color: '#24365012', sides: 16, bright: true })); };
     for (const [kind, x, z, size] of GROWTH) {
       const name = kind === 'leaf' || kind === 'bush' ? kind + s : kind === 'pine' ? (s === 3 ? 'pine3' : 'pine0') : kind;
-      green(x, z).push({ kind: 'glb', name, at: [x, ground(x, z) - 0.02, z], turn: [0, (x * 73 + z * 41) % 360, 0], scale: size * (kind === 'leaf' ? 1.25 : kind === 'pine' ? 1.2 : 1) });
+      green(x, z, 0).push({ kind: 'glb', name, at: [x, ground(x, z) - 0.02, z], turn: [0, (x * 73 + z * 41) % 360, 0], scale: size * (kind === 'leaf' ? 1.25 : kind === 'pine' ? 1.2 : 1) });
       if (kind !== 'reed') dark(x, z, (kind === 'leaf' ? 1.1 : kind === 'pine' ? 0.95 : 0.65) * size);
     }
     // Small things in the grass: tufts, patches of the season, pebbles.
@@ -167,7 +169,7 @@ export class View {
       if (!parts.length) return;
       const at = parts.map((p) => (p as unknown as { at: number[] }).at), side = (k: number, f: (...v: number[]) => number): number => f(...at.map((a) => a[k]));
       st.model('green' + i, parts);
-      this.zones.push({ thing: st.add('green' + i), x0: side(0, Math.min), x1: side(0, Math.max), z0: side(2, Math.min), z1: side(2, Math.max) });
+      this.zones.push({ thing: st.add('green' + i), small: i >= 12, x0: side(0, Math.min), x1: side(0, Math.max), z0: side(2, Math.min), z1: side(2, Math.max) });
     });
     for (const [id, r] of [['hut', 2.3], ['oto', 1.9], ['shed', 1.6]] as const) dark(PLACES[id].x, PLACES[id].z, r);
     st.model('shade', shade, 'clear'); st.add('shade');
@@ -351,7 +353,7 @@ export class View {
     this.ferry.x = 4.2; this.ferry.z = -27.5 - this.ferryOut; this.ferry.y = sea - 0.62;
     this.ferry.visible = (isle.has('pier') || this.passing) && this.ferryOut < 90;
     const boat = this.things.get('bibiboat'); if (boat) boat.y = Math.max(sea - 0.18, ground(boat.x, boat.z) + 0.02);
-    for (const q of this.zones) q.thing.visible = this.seen(q.x0, q.z0, q.x1, q.z1);
+    for (const q of this.zones) q.thing.visible = !(q.small && (this.shot === 'title' || this.shot === 'far')) && this.seen(q.x0, q.z0, q.x1, q.z1);
     for (const [t, k] of this.kept) t.visible = k.on && this.seen(k.x - k.r, k.z - k.r, k.x + k.r, k.z + k.r);
     // A house between the eye and the hero goes down into the ground for as long as it would hide the hero.
     for (const [id, high] of Object.entries(HIGH)) {
@@ -375,7 +377,7 @@ export class View {
     const [sx, sy, sz, fov] = SHOTS[this.shot], talk = this.shot === 'talk';
     // On the beach behind the ferry the eye rises, or the ship would stand in front of the hero.
     const hid = this.shot === 'walk' && this.ferry.visible ? Math.max(0, Math.min(1, (-15.5 - hero.z) / 3)) * Math.max(0, Math.min(1, (5 - Math.abs(hero.x - this.ferry.x)) / 1.6)) : 0;
-    const ox = talk ? this.side.x : sx, oy = sy + hid * 5.4, oz = talk ? this.side.z : sz + hid * 7, to = this.shot !== 'walk' && this.target ? this.target : { x: hero.x, y: hero.y + 0.8, z: hero.z + 1.7 }, k = 1 - Math.exp(-dt * (this.shot === 'walk' ? 5 : 3.2));
+    const ox = talk ? this.side.x : sx, oy = talk ? this.side.y : sy + hid * 5.4, oz = talk ? this.side.z : sz + hid * 7, to = this.shot !== 'walk' && this.target ? this.target : { x: hero.x, y: hero.y + 0.8, z: hero.z + 1.7 }, k = 1 - Math.exp(-dt * (this.shot === 'walk' ? 5 : 3.2));
     cam.x += (to.x - cam.x) * k; cam.y += (to.y - cam.y) * k; cam.z += (to.z - cam.z) * k;
     cam.ex += (ox - cam.ex) * k; cam.ey += (oy - cam.ey) * k; cam.ez += (oz - cam.ez) * k; cam.fov += (fov - cam.fov) * k;
     this.stage.view.fov = cam.fov;
