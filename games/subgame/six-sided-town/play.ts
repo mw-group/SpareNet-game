@@ -9,6 +9,7 @@ import { Panel, dress } from './panel';
 import { NORMALS, Town, minus, type V } from './rules';
 import type { Frame } from './space';
 import { TEXT, langOf, type Words } from './text';
+import { hear } from './sounds';
 
 export interface Saved { best: number[]; stars: number[] }
 export const loadSaved = (ctx: Ctx): Saved => ctx.save.get<Saved>('towns', { best: [], stars: [] });
@@ -76,7 +77,7 @@ export class Play {
     this.note = this.bar.swap(this.note, 0, H / 2 - 129, text || ' ', 24, PAL.gold, 470);
     this.note.visible = !!text;
   }
-  private tap(): void { this.ctx.audio.play('tap', { volume: 0.7 }); }
+  private tap(): void { hear(this.ctx, 'tap', { volume: 0.7 }); }
 
   update(dt: number): void {
     const { input } = this.ctx, p = input.pointer, { globe } = this;
@@ -167,7 +168,7 @@ export class Play {
     this.globe.rewind(this.faces.pop()!);
     this.want = null; this.held = -1e9;
     this.show();
-    this.ctx.audio.play('undo', { volume: 0.5 });
+    hear(this.ctx, 'undo', { volume: 0.5 });
   }
   private look(): void {
     if (this.script.length) return;
@@ -199,7 +200,7 @@ export class Play {
     this.over = 0;
     this.say('');
     this.globe.celebrate();
-    this.ctx.audio.play('win', { volume: 0.9 });
+    hear(this.ctx, 'win', { volume: 0.9 });
     for (const a of this.bar.all) a.visible = false;
     this.bar.open = false;
   }

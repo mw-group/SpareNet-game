@@ -27,3 +27,9 @@ Card colours: `#5a4a9c` (violet) and `#8fd45f` (meadow green).
 - 邮递员 `blender/man.py`（带骨骼，动作 stand / walk / push / cheer，以及只播一次的 over 翻过棱边、bump 被挡住后扶帽子、wave 招手、look 四处看），地面、树、房子、包裹、箱子、按钮、栅栏、云 `blender/town.py`；共用的做法在 `../art-tool/blender/`。
 - 重做：`/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P games/subgame/six-sided-town/blender/town.py -- crate --look 预览图文件夹`，不写名字就全部重做；结果写进 `assets/*.glb`，再重新编译。
 - 每一面的地面在 `look.ts` 里用这些小模型拼成一个模型（吃舞台灯光）。
+
+## 声音
+
+标题和选关是 `sky`，关卡里是 `town`。
+
+声音由 Codex 按 `../art-tool/sound/briefs/six-sided-town.json` 里写的需求设计，全部由 `sound/make.py` 算出来，没有素材。改需求或要求改进：`../art-tool/sound/README.md`。播放用 `sounds.ts` 的 `hear()`，常响的音效有几个变化，自动换着放。

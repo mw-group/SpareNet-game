@@ -14,11 +14,11 @@ import { Play, loadSaved, openTowns } from './play';
 import { Town } from './rules';
 import { FONTS, IMAGES } from './skin';
 import { TEXT, langOf } from './text';
+import { hear, MUSIC, SOUNDS } from './sounds';
 
 let menu: Panel | null = null;
 let play: Play | null = null;
 let globe: Globe | null = null;
-const sfx = ['tap', 'step1', 'step2', 'over', 'push', 'slide', 'bump', 'splash', 'open', 'shut', 'home', 'undo', 'win'];
 
 function menuStep(ctx: Ctx, dt: number): void {
   globe?.spin(dt); globe?.update(dt);
@@ -30,7 +30,7 @@ function menuStep(ctx: Ctx, dt: number): void {
 
 export default defineGame({
   screen: { width: W, height: H, orientation: 'portrait' },
-  assets: { images: IMAGES, models: MODELS, fonts: FONTS, sounds: Object.fromEntries(sfx.map((n) => [n, `sfx/${n}.wav`])), music: { town: 'sfx/town.wav' } },
+  assets: { images: IMAGES, models: MODELS, fonts: FONTS, sounds: SOUNDS, music: MUSIC },
   actions: {
     left: { kind: 'button', label: '←', keys: ['ArrowLeft', 'KeyA'] }, right: { kind: 'button', label: '→', keys: ['ArrowRight', 'KeyD'] },
     up: { kind: 'button', label: '↑', keys: ['ArrowUp', 'KeyW'] }, down: { kind: 'button', label: '↓', keys: ['ArrowDown', 'KeyS'] },
@@ -43,14 +43,14 @@ export default defineGame({
       controls: 'none',
       enter(ctx: Ctx) {
         const lang = langOf(ctx), w = TEXT[lang], size = lang === 'zh' ? 128 : lang === 'ja' ? 84 : 54, def = LEVELS[13], fire = dress(ctx, 20);
-        ctx.audio.music('town', { volume: 0.4 });
+        ctx.audio.music('sky', { volume: 0.5 });
         globe = new Globe(ctx, new Town(def), def.size, 0, fire);
         fire.emitter(AIR, { x: 0, y: 0, rate: 4, layer: 10 });
         const m = (menu = new Panel(ctx));
         m.title(0, 362, w.title, size, { outline: { color: PAL.ink, width: 9 }, spacing: lang === 'zh' ? 5 : 0 });
         m.board(0, 266, 450, 52, 'plaque'); m.text(0, 267, w.subtitle, 24, PAL.gold);
-        m.button(0, -304, 340, 80, 'main', () => { ctx.audio.play('tap'); ctx.goto('map'); }, w.start, 36);
-        m.button(0, -394, 340, 74, 'side', () => { ctx.audio.play('tap'); ctx.platform.rank.show(); }, w.rank);
+        m.button(0, -304, 340, 80, 'main', () => { hear(ctx, 'tap'); ctx.goto('map'); }, w.start, 36);
+        m.button(0, -394, 340, 74, 'side', () => { hear(ctx, 'tap'); ctx.platform.rank.show(); }, w.rank);
       },
       update: menuStep,
       leave() { globe = null; menu = null; },
@@ -59,16 +59,16 @@ export default defineGame({
       controls: 'none',
       enter(ctx: Ctx) {
         const w = TEXT[langOf(ctx)], saved = loadSaved(ctx), open = openTowns(saved), fire = dress(ctx, 20), colors = ['#3f8f35', '#b0508c', '#22808a', '#5a45a5'];
-        ctx.audio.music('town', { volume: 0.4 });
+        ctx.audio.music('sky', { volume: 0.5 });
         ctx.world.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: W * 4, height: H * 1.5, color: '#bfe3f7' }, layer: -6 });
         ctx.world.spawn({ x: 0, y: 0, image: 'map-bg', size: { width: W, height: H }, layer: -5 });
         fire.emitter(AIR, { x: 0, y: 0, rate: 4 });
         const m = (menu = new Panel(ctx));
         m.board(42, H / 2 - 62, 396, 74, 'plaque'); m.title(42, H / 2 - 61, w.map, 33);
-        m.button(-W / 2 + 60, H / 2 - 62, 88, 74, 'side', () => { ctx.audio.play('tap'); ctx.goto('title'); }, '←', 34);
+        m.button(-W / 2 + 60, H / 2 - 62, 88, 74, 'side', () => { hear(ctx, 'tap'); ctx.goto('title'); }, '←', 34);
         LEVELS.forEach((_, i) => {
           const x = -186 + (i % 4) * 124, y = 318 - Math.floor(i / 4) * 124, on = i < open;
-          const b = m.button(x, y, 116, 116, 'tile', () => { ctx.audio.play('tap'); ctx.goto('play', { level: i }); });
+          const b = m.button(x, y, 116, 116, 'tile', () => { hear(ctx, 'tap'); ctx.goto('play', { level: i }); });
           b.on = on;
           b.parts.push(m.text(x, y + 14, String(i + 1), 44, on ? colors[Math.floor(i / 6)] : '#8d86ae', 'center', undefined, { font: 'number', shadow: undefined }));
           if (!on) b.parts[0].alpha = 0.55;

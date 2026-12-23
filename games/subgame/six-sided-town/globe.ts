@@ -6,6 +6,7 @@ import { BACK, BUMP, DONE, EDGE, LAND, OPEN, PRESS, RIPPLE, SINK, SLIDE, STEP, h
 import { KINDS, LIGHT, MAN, MOODS, RISE, TREES, coreModel, makeModels, sideModel } from './look';
 import { NORMALS, Town, add, minus, type Move, type Trip, type V } from './rules';
 import { about, angles, back, between, cross, dot, frame, mix, moved, times, turnOf, type Frame, type Q } from './space';
+import { hear } from './sounds';
 
 const FLAT = 0.2;
 const OVER = 0.38;
@@ -132,7 +133,7 @@ export class Globe {
       if (on !== p.on) { p.on = on; if (on && !quiet) this.show(PRESS, p.place); }
       p.thing.model(on ? '+buttonOn' : '+button');
     }
-    if (town.open !== this.open) { this.open = town.open; ctx.audio.play(this.open ? 'open' : 'shut', { volume: 0.6 }); this.gateAt.forEach((i) => this.show(this.open ? OPEN : LAND, i)); }
+    if (town.open !== this.open) { this.open = town.open; hear(ctx, this.open ? 'open' : 'shut', { volume: 0.6 }); this.gateAt.forEach((i) => this.show(this.open ? OPEN : LAND, i)); }
     for (const g of this.gates) g.model(this.open ? '+gateOpen' : '+gate');
   }
 
@@ -152,14 +153,14 @@ export class Globe {
     this.manAhead = d;
     if (over) { this.face = this.face.map((v) => carry(v, from.n, d)) as Frame; this.look(back(turnOf(this.face)), 0.55); }
     this.show(over ? EDGE : STEP, m.from);
-    this.ctx.audio.play(m.pushed ? (m.pushed.path.length > 2 ? 'slide' : 'push') : over ? 'over' : 'step' + (1 + (this.town.steps % 2)), { volume: m.pushed ? 0.55 : 0.4 });
+    hear(this.ctx, m.pushed ? (m.pushed.path.length > 2 ? 'slide' : 'push') : over ? 'over' : 'step', { volume: m.pushed ? 0.55 : 0.4 });
   }
   /** The way is blocked: what stands in it shows that it was hit, and so does what holds a parcel from behind. */
   bump(way: number): void {
     const { town } = this, { to, way: turn } = town.surface, next = to[town.man * 6 + way];
     this.manAhead = NORMALS[way]; this.undone = null; this.settle();
     this.act = { clip: 'bump', t: 0 };
-    this.ctx.audio.play('bump', { volume: 0.5 });
+    hear(this.ctx, 'bump', { volume: 0.5 });
     const k = town.thingAt(next), w = turn[town.man * 6 + way];
     if (k < 0) { this.hit(next, w); return; }
     this.nudge(k, w);
@@ -224,9 +225,9 @@ export class Globe {
         if (m.pushed) {
           const q = town.things[m.pushed.thing];
           this.rests[m.pushed.thing].land = 0;
-          if (m.pushed.sank) { this.ctx.audio.play('splash', { volume: 0.7 }); this.show(SINK, q.at); }
+          if (m.pushed.sank) { hear(this.ctx, 'splash', { volume: 0.7 }); this.show(SINK, q.at); }
           else if (!town.home(q)) this.show(LAND, q.at);
-          else { this.ctx.audio.play('home', { volume: 0.8 }); this.show(home(KINDS[q.kind as 'a']), q.at); }
+          else { hear(this.ctx, 'home', { volume: 0.8 }); this.show(home(KINDS[q.kind as 'a']), q.at); }
         }
         this.settle(); this.refresh();
       }
