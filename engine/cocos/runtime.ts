@@ -470,7 +470,7 @@ export class Runtime {
   private musicVolume = 1;
   private clips: Record<string, AudioClip | null> = {};
   /** How to fetch each asset, by "kind:name"; `fetched` holds those that are there, `fetching` who waits for one on its way. */
-  private loaders = new Map<string, (next: () => void) => void>();
+  private loaders = new Map<string, (next: (ok?: boolean) => void) => void>();
   private fetched = new Set<string>();
   private fetching = new Map<string, (() => void)[]>();
   /** How to let a fetched asset go again, by "kind:name": only for the kinds ctx.release frees. */
@@ -528,7 +528,8 @@ export class Runtime {
     if (!job) { then(); return; }
     const list = [then];
     this.fetching.set(key, list);
-    job(() => { this.fetching.delete(key); this.fetched.add(key); for (const fn of list) fn(); });
+    // A file that failed is not remembered as there: the next one who asks tries again (a song after the network came back).
+    job((ok) => { this.fetching.delete(key); if (ok !== false) this.fetched.add(key); for (const fn of list) fn(); });
   }
 
   /** ctx.load: every asset of these names, whatever its kind. */
@@ -568,7 +569,7 @@ export class Runtime {
   private loadAssets(done: () => void) {
     const a = this.def.assets;
     const bare = (file: string) => file.replace(/\.[a-z0-9]+$/i, '');
-    const add = (kind: string, name: string, job: (next: () => void) => void) => this.loaders.set(kind + ':' + name, job);
+    const add = (kind: string, name: string, job: (next: (ok?: boolean) => void) => void) => this.loaders.set(kind + ':' + name, job);
     const failed = (kind: string, name: string, file: string) => console.error(`[mw] ${kind} "${name}" could not be loaded from ${file}`);
 
     for (const [name, file] of Object.entries(a.images ?? {})) add('images', name, (next) => {
@@ -603,7 +604,7 @@ export class Runtime {
         resources.load(bare(file), AudioClip, (err, clip) => {
           if (err) failed(kind, name, file);
           this.clips[kind + ':' + name] = err ? null : clip;
-          next();
+          next(!err);
         });
       });
     }

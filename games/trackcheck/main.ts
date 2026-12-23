@@ -13,7 +13,7 @@ let told = '';
 export default defineGame({
   screen: { width: 640, height: 360, orientation: 'landscape' },
   assets: { music: { song: 'sfx/song.wav' } },
-  actions: {},
+  actions: { again: { kind: 'button', label: 'Again', keys: ['KeyR'] } },
   start: 'play',
   scenes: {
     play: {
@@ -24,8 +24,10 @@ export default defineGame({
         say('asked', { state: song.state, time: song.time, length: song.length });
         say('unknown name', { state: ctx.audio.track('nothing').state });
       },
-      update() {
+      update(ctx) {
         if (!song) return;
+        // Asked once more, for a song that did not arrive the first time.
+        if (ctx.input.pressed('again')) { song = ctx.audio.track('song', { trim: true, volume: 0.5 }); told = ''; say('asked again', { state: song.state }); }
         page.__times?.push(song.time);
         if (song.state !== told) { told = song.state; say('state', { state: told, time: Math.round(song.time * 1000) / 1000, length: Math.round(song.length * 1000) / 1000 }); }
       },

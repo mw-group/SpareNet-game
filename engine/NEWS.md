@@ -7,6 +7,7 @@
 
 | 提交 | 内容 | 用法 | 验证 |
 |---|---|---|---|
+| 本次提交 | 声音加载失败后可以重试 | 无需改动。音效、音乐、曲子因为断网没取到时，引擎不再把失败记成“已经有了”：下一次 `ctx.audio.track`、`music`、`loop` 或 `ctx.load` 会重新去取，游戏里的“再试一次”按钮可以直接再调一次。（8 号线程报告） | 云端浏览器，games/trackcheck（按 R 再要一次）：先拦掉声音文件，放开后再要，发出了新的请求并正常播完。 |
 | a8fa1fcd | 构建排队 | `node tools/build.mjs`（build-all.mjs 也经过它）开工前先到 games/subgame/art-tool/heavy.mjs 排队：整台机器同时最多两个重活。无需改动；已经套在 heavy.mjs 里运行的不会再排一次。 | 云端同时起三个构建：两个先跑，第三个提示排队后接着跑；没有 heavy.mjs 时照常构建。 |
 | dabea4b | 按键的真实时刻 | `ctx.input.age('hit')`：本帧这次按下实际发生在多少秒之前（按键和触摸总是落在两帧之间）。节奏判定写成 `if (input.pressed('hit')) judge(song.time - input.age('hit'))`。不带名字的 `ctx.input.age()` 是最新一次手指或鼠标按下。本帧没有按下时是 0；手柄也是 0（浏览器不告诉手柄按下的时刻）；屏幕上的虚拟按钮按最近一次触摸算。 | 云端浏览器，games/agecheck：页面卡住 160 毫秒期间按键、点鼠标、触摸，报出的时间差分别是 118、119、138 毫秒（应为约 120），平时 3 到 16 毫秒。真手机没有测。 |
 | 0ce7dd1d | 场景进行中归还内存（开放世界） | `stage.drop(name)`：放掉一个 model()、card() 造出的模型，或一个 assets.models 文件在舞台上准备好的网格和材质。先把显示它的东西全部 remove()，还有一个在场就会抛错；之后名字空出来，model() 可以重造，文件再次 add 时重新准备。`ctx.release(names)`：把已加载的文件数据放掉，只对 assets.models 和 assets.data 有效（图片、声音、字体不动）；放之前会让 3D 舞台先 drop，同样有东西在场就抛错；`await ctx.load([name])` 可以再取回来。大地图按区域加载：区域用到的文件写进 `assets.later`，进区域 `await ctx.load`，离开后 remove、release。 | 云端浏览器，games/modelcheck：有东西在场时 drop 和 release 都抛错；移走后放掉成功，再 add 报没有这个模型；重新 load 后能再放上去，截图看过。释放前后的内存数字没有量。 |

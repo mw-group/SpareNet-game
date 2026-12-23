@@ -250,7 +250,7 @@ export class Loops {
     let b = this.buffers.get(url);
     if (!b) {
       b = fetch(url).then((r) => r.arrayBuffer()).then((bytes) => ac.decodeAudioData(bytes))
-        .catch((e) => { console.error('[mw] sound could not be read', url, e); return null; });
+        .catch((e) => { console.error('[mw] sound could not be read', url, e); this.buffers.delete(url); return null; });
       this.buffers.set(url, b);
     }
     return b;
