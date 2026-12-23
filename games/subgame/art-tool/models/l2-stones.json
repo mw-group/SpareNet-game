@@ -1,0 +1,82 @@
+{
+  "game": "bramblepost",
+  "what": "Slate rocks, walls and a bridge of a high moor, in an open world adventure about delivering lost letters. THE LAND: Slatemoor, the second land of the game: high, windy moors where slate was quarried and peat was cut, half forgotten since the post stopped coming. Blue grey slate that splits in slanting layers, violet and rusty heather, moss green, whitewashed walls, dark peat, old copper gone green. Quieter and more melancholy than the green valley of the samples, yet lovingly made and warm where people live; the same hand, the same roundness, the same paint. refs/style-village.jpg shows the accepted houses of the first land. STYLE: refs/style-house.jpg and refs/style-courier.jpg are the accepted samples of this game. Everything you make stands beside them and must look as if the same artist made it on the same day: rounded, sculpted, hand-painted, storybook warm; light from above left and soft shade in the hollows painted in; large calm shapes first, then a few well placed details; saturated but never neon colours. TIME: other people wait for this computer. No call of Blender may take longer than 3 minutes: numpy instead of Python loops over pixels, bake at the final size with few samples, build one model per call where you can. USE OF THE TEXTURE: the set has one 1024 x 1024 picture for many square metres, so do NOT unwrap every wall once for itself: that gives blurred walls. Work as studios do with a trim sheet: paint a few excellent pieces of material (listed below) and let many faces of all models of the set use the same pieces, turned, mirrored and shifted so that no repetition is noticed. Whatever a player can stand beside must have at least 70 pixels per metre. Soft shade that belongs to one place (under eaves, at the foot of a wall) comes from pieces painted with that shade in them. Pieces to paint: large split faces of slate with slanting layers and lichen, sunlit edges, dry stone wall (plain, broken top, mossy, dark foot), cobbles, broken slate, cut peat. The game shrinks this picture to 512 x 512: judge your renders with it at that size. Lessons from the first land: no roof, wall or crown may look chopped straight; paint in calm patches, not in many sharp lines; stems and posts have at least five sides; pieces of a masonry pattern never end in a hard straight cut, use corner stones.",
+  "size": "The player, 1.7 m tall, walks right up to these things, and sees them up to 200 metres away. Everything must stay calm when the camera moves: nothing thin or busy that breaks into dancing pixels from afar. Rocks, walls and bridge are climbed and walked on. The slabs stand in large numbers, so their triangles must be kept.",
+  "thin": "6 cm",
+  "gap": "2 cm",
+  "keep": "- The reference .glb files show role, size, origin and direction of every model: keep the direction and the places of everything that is named in the list EXACTLY as they are there (some do not look towards -Y; follow the reference). The rules of the game walk, climb and bump on simple boxes that follow the outside of the old shapes: flat tops stay flat and at the same height within 5 cm, walls stay where they are within 10 cm. What goes into the ground in the reference goes equally deep and is open underneath.\n- No transparency anywhere: leaves, ivy and grass are solid shapes with painted detail. One material for the whole set, named 'set', besides the lit panes where they are named.\n- The mesh of every file is named 'hard'.\n- The walls of the bridge's deck: one walks up its curve; keep the height of the deck at every metre.",
+  "models": [
+    {
+      "name": "m2-slab-a",
+      "what": "Four tall sheets of slate that lean against each other, taller than two men, like books on a shelf.",
+      "triangles": 170,
+      "far": "one simple closed shell of at most 24 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m2-slab-b",
+      "what": "Three lower sheets of slate.",
+      "triangles": 120
+    },
+    {
+      "name": "m2-slab-c",
+      "what": "A mighty stack of six upright sheets, 6 m high, a natural monument.",
+      "triangles": 260,
+      "far": "one simple closed shell of at most 24 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m2-heap",
+      "what": "A flat heap of broken slate from the quarry, in three gentle steps one can walk up, heather at its edge.",
+      "triangles": 260,
+      "far": "one simple closed shell of at most 40 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m2-peat",
+      "what": "A round, neatly stacked pile of cut peat with a cap of turf.",
+      "triangles": 160
+    },
+    {
+      "name": "m2-arch",
+      "what": "An old humpbacked bridge of slate over a brook, 12 m, with low parapets, a cobbled deck and a fine arch below.",
+      "triangles": 1100,
+      "far": "one simple closed shell of at most 100 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m2-wall-long",
+      "what": "A long ruined wall of dry laid slate, one mass, with a naturally broken, walkable top.",
+      "triangles": 520,
+      "far": "one simple closed shell of at most 50 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m2-wall-low",
+      "what": "A low piece of it.",
+      "triangles": 320
+    },
+    {
+      "name": "m2-wall-end",
+      "what": "A tall end of it with the beginning of a pointed arch.",
+      "triangles": 460,
+      "far": "one simple closed shell of at most 40 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m2-pier",
+      "what": "A square pier of the same slate with a flat cap.",
+      "triangles": 260
+    }
+  ],
+  "refs": [
+    "bramblepost/assets/m2-slab-a.glb",
+    "bramblepost/assets/m2-slab-b.glb",
+    "bramblepost/assets/m2-slab-c.glb",
+    "bramblepost/assets/m2-far-slab.glb",
+    "bramblepost/assets/m2-heap.glb",
+    "bramblepost/assets/m2-peat.glb",
+    "bramblepost/assets/m2-arch.glb",
+    "bramblepost/assets/m2-wall-long.glb",
+    "bramblepost/assets/m2-wall-low.glb",
+    "bramblepost/assets/m2-wall-end.glb",
+    "bramblepost/assets/m2-pier.glb",
+    "art-tool/models/style-house.jpg",
+    "art-tool/models/style-courier.jpg",
+    "art-tool/models/style-village.jpg"
+  ]
+}

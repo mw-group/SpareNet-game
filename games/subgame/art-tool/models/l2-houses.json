@@ -1,0 +1,60 @@
+{
+  "game": "bramblepost",
+  "what": "The buildings of a slate quarrying village on a high moor, in an open world adventure about delivering lost letters. THE LAND: Slatemoor, the second land of the game: high, windy moors where slate was quarried and peat was cut, half forgotten since the post stopped coming. Blue grey slate that splits in slanting layers, violet and rusty heather, moss green, whitewashed walls, dark peat, old copper gone green. Quieter and more melancholy than the green valley of the samples, yet lovingly made and warm where people live; the same hand, the same roundness, the same paint. refs/style-village.jpg shows the accepted houses of the first land. STYLE: refs/style-house.jpg and refs/style-courier.jpg are the accepted samples of this game. Everything you make stands beside them and must look as if the same artist made it on the same day: rounded, sculpted, hand-painted, storybook warm; light from above left and soft shade in the hollows painted in; large calm shapes first, then a few well placed details; saturated but never neon colours. TIME: other people wait for this computer. No call of Blender may take longer than 3 minutes: numpy instead of Python loops over pixels, bake at the final size with few samples, build one model per call where you can. USE OF THE TEXTURE: the set has one 1024 x 1024 picture for many square metres, so do NOT unwrap every wall once for itself: that gives blurred walls. Work as studios do with a trim sheet: paint a few excellent pieces of material (listed below) and let many faces of all models of the set use the same pieces, turned, mirrored and shifted so that no repetition is noticed. Whatever a player can stand beside must have at least 70 pixels per metre. Soft shade that belongs to one place (under eaves, at the foot of a wall) comes from pieces painted with that shade in them. Pieces to paint: thick roof slates in blue grey with violet and moss tones, whitewashed rubble wall (plain, dark under the eaves, damp foot), blue grey dry stone, dark tarred timber, planks, doors, small quiet windows, green copper, iron, stacked peat. Lessons from the first land: no roof, wall or crown may look chopped straight; paint in calm patches, not in many sharp lines; stems and posts have at least five sides; pieces of a masonry pattern never end in a hard straight cut, use corner stones.",
+  "size": "The player, 1.7 m tall, walks right up to these things, and sees them up to 200 metres away. Everything must stay calm when the camera moves: nothing thin or busy that breaks into dancing pixels from afar.",
+  "thin": "7 cm",
+  "gap": "2 cm",
+  "keep": "- The reference .glb files show role, size, origin and direction of every model: keep the direction and the places of everything that is named in the list EXACTLY as they are there (some do not look towards -Y; follow the reference). The rules of the game walk, climb and bump on simple boxes that follow the outside of the old shapes: flat tops stay flat and at the same height within 5 cm, walls stay where they are within 10 cm. What goes into the ground in the reference goes equally deep and is open underneath.\n- No transparency anywhere: leaves, ivy and grass are solid shapes with painted detail. One material for the whole set, named 'set', besides the lit panes where they are named.\n- The mesh of every file is named 'hard'.\n- The windows are quiet, unlit panes, part of 'hard', at the places of the reference. Doors, ledges, posts, axles and hubs at the places of the reference.",
+  "models": [
+    {
+      "name": "m2-house-a",
+      "what": "A quarryman's cottage: low, whitewashed, hunched against the wind, a heavy roof of thick slates held down at the edge with stones on ropes, a strong stone chimney, a teal door, and against one end the peat stack that the reference has.",
+      "triangles": 2300,
+      "far": "one simple closed shell of at most 130 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m2-house-b",
+      "what": "The longhouse of the moor: house, stable and workshop under one long slate roof that dips in the middle, a wide stable door and a small house door in rust orange, a bench, the peat stack at the end.",
+      "triangles": 2500,
+      "far": "one simple closed shell of at most 140 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m2-winder",
+      "what": "The winding tower of the quarry, the landmark of the land, seen from everywhere: three square storeys of dark timber frame and slate stone, each narrower than the one below, with projecting flat ledges at 11.6 m and 17.5 m where one rests, a flat top with one lamp post in its corner, four guy posts round the foot. Bold, a little crooked, green copper trim. The great wheel is a file of its own.",
+      "triangles": 2800,
+      "far": "one simple closed shell of at most 190 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m2-wheel",
+      "what": "The great winding wheel of that tower: six curved wooden spokes, an iron rim with a groove and a rope, a copper hub.",
+      "triangles": 420,
+      "far": "one simple closed shell of at most 70 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m2-pump",
+      "what": "The old beam pump that keeps the quarry dry: a stone base, a fat riveted copper boiler gone green, a cylinder, a sturdy A-frame that carries the beam (which is a file of its own).",
+      "triangles": 1200,
+      "far": "one simple closed shell of at most 110 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m2-beam",
+      "what": "The rocking beam of that pump: one heavy, swelling timber with iron bands, a curved head and a rod hanging from it; the origin is the hinge.",
+      "triangles": 260
+    }
+  ],
+  "refs": [
+    "bramblepost/assets/m2-house-a.glb",
+    "bramblepost/assets/m2-house-b.glb",
+    "bramblepost/assets/m2-winder.glb",
+    "bramblepost/assets/m2-wheel.glb",
+    "bramblepost/assets/m2-pump.glb",
+    "bramblepost/assets/m2-beam.glb",
+    "bramblepost/assets/m2-far-house-a.glb",
+    "bramblepost/assets/m2-far-house-b.glb",
+    "bramblepost/assets/m2-far-winder.glb",
+    "art-tool/models/style-house.jpg",
+    "art-tool/models/style-courier.jpg",
+    "art-tool/models/style-village.jpg",
+    "art-tool/models/village-house/surfaces.png"
+  ]
+}

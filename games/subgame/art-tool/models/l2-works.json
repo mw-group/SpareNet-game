@@ -1,0 +1,96 @@
+{
+  "game": "bramblepost",
+  "what": "The things of an old slate quarry on a high moor, in an open world adventure about delivering lost letters: what quarrymen pushed, turned, lifted and lit. THE LAND: Slatemoor, the second land of the game: high, windy moors where slate was quarried and peat was cut, half forgotten since the post stopped coming. Blue grey slate that splits in slanting layers, violet and rusty heather, moss green, whitewashed walls, dark peat, old copper gone green. Quieter and more melancholy than the green valley of the samples, yet lovingly made and warm where people live; the same hand, the same roundness, the same paint. refs/style-village.jpg shows the accepted houses of the first land. STYLE: refs/style-house.jpg and refs/style-courier.jpg are the accepted samples of this game. Everything you make stands beside them and must look as if the same artist made it on the same day: rounded, sculpted, hand-painted, storybook warm; light from above left and soft shade in the hollows painted in; large calm shapes first, then a few well placed details; saturated but never neon colours. TIME: other people wait for this computer. No call of Blender may take longer than 3 minutes: numpy instead of Python loops over pixels, bake at the final size with few samples, build one model per call where you can. USE OF THE TEXTURE: the set has one 1024 x 1024 picture for many square metres, so do NOT unwrap every wall once for itself: that gives blurred walls. Work as studios do with a trim sheet: paint a few excellent pieces of material (listed below) and let many faces of all models of the set use the same pieces, turned, mirrored and shifted so that no repetition is noticed. Whatever a player can stand beside must have at least 70 pixels per metre. Soft shade that belongs to one place (under eaves, at the foot of a wall) comes from pieces painted with that shade in them. Pieces to paint: worn blue grey slate and stone, dark tarred timber, grey planks, rusty iron with a few bright edges, green copper, gold for what the player can use, rope, dark water stains. The game shrinks this picture to 512 x 512: judge your renders with it at that size. Lessons from the first land: no roof, wall or crown may look chopped straight; paint in calm patches, not in many sharp lines; stems and posts have at least five sides; pieces of a masonry pattern never end in a hard straight cut, use corner stones.",
+  "size": "Seen from 1 to 60 metres; the player stands right beside them and on some of them.",
+  "thin": "4 cm",
+  "gap": "1 cm",
+  "keep": "- The reference .glb files show role, size, origin and direction of every model: keep the direction and the places of everything that is named in the list EXACTLY as they are there (some do not look towards -Y; follow the reference). The rules of the game walk, climb and bump on simple boxes that follow the outside of the old shapes: flat tops stay flat and at the same height within 5 cm, walls stay where they are within 10 cm. What goes into the ground in the reference goes equally deep and is open underneath.\n- No transparency anywhere: leaves, ivy and grass are solid shapes with painted detail. One material for the whole set, named 'set', besides the lit panes where they are named.\n- The mesh of every file is named 'hard'.\n- Gold is used ONLY on m2-sluice-wheel: gold means that the player can use a thing.\n- rail and trough are 6 m long and are set end to end: their ends must match each other exactly and carry no end piece. No water in the trough, the game adds it.\n- flame is a mesh 'hard-light' with a material 'lit_shine' using the same texture.",
+  "models": [
+    {
+      "name": "m2-mouth",
+      "what": "The mouth of the mine in the hillside: great slanting slabs of slate round a heavy timber frame, boarded up deep inside in the dark, moss and heather on top.",
+      "triangles": 1500,
+      "far": "one simple closed shell of at most 110 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m2-tub",
+      "what": "A quarry tub on four small iron wheels, wooden with iron bands, empty: one looks into it.",
+      "triangles": 520
+    },
+    {
+      "name": "m2-tub-full",
+      "what": "The same tub heaped with broken slate and one forgotten mail bag.",
+      "triangles": 620
+    },
+    {
+      "name": "m2-rail",
+      "what": "Six metres of narrow, slightly wavy track: two rails on rough sleepers, half sunk in gravel.",
+      "triangles": 96
+    },
+    {
+      "name": "m2-crane",
+      "what": "A small wooden quarry crane on a stone foot: a strong mast, a jib, rope and a hook with a slab of slate.",
+      "triangles": 460,
+      "far": "one simple closed shell of at most 60 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m2-saw",
+      "what": "A saw bench for slate: a stone table on two feet, a big round blade in a wooden guard, half a slab still on it.",
+      "triangles": 420
+    },
+    {
+      "name": "m2-lamp",
+      "what": "A lamp post for foggy days: slate foot, a bent wooden post, a copper lantern with a little roof, unlit.",
+      "triangles": 260
+    },
+    {
+      "name": "m2-flame",
+      "what": "The warm flame inside that lantern.",
+      "triangles": 32
+    },
+    {
+      "name": "m2-trough",
+      "what": "Six metres of raised wooden water channel with thick sides, tarred, held by iron clasps.",
+      "triangles": 220
+    },
+    {
+      "name": "m2-sluice",
+      "what": "The frame of a sluice across that channel: two posts and a heavy lintel, and beside it the small post that carries the wheel.",
+      "triangles": 380
+    },
+    {
+      "name": "m2-sluice-wheel",
+      "what": "The golden hand wheel that opens the sluice: four curved spokes, worn bright by hands.",
+      "triangles": 300
+    },
+    {
+      "name": "m2-board",
+      "what": "The gate board of the sluice: planks with iron bands and two rods upwards.",
+      "triangles": 200
+    },
+    {
+      "name": "m2-gatepost",
+      "what": "The gate of the quarry: two massive slate piers and a heavy lintel with carved crossed tools and a small horn, no writing.",
+      "triangles": 700,
+      "far": "one simple closed shell of at most 60 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    }
+  ],
+  "refs": [
+    "bramblepost/assets/m2-mouth.glb",
+    "bramblepost/assets/m2-tub.glb",
+    "bramblepost/assets/m2-tub-full.glb",
+    "bramblepost/assets/m2-rail.glb",
+    "bramblepost/assets/m2-crane.glb",
+    "bramblepost/assets/m2-saw.glb",
+    "bramblepost/assets/m2-lamp.glb",
+    "bramblepost/assets/m2-flame.glb",
+    "bramblepost/assets/m2-trough.glb",
+    "bramblepost/assets/m2-sluice.glb",
+    "bramblepost/assets/m2-sluice-wheel.glb",
+    "bramblepost/assets/m2-board.glb",
+    "bramblepost/assets/m2-gatepost.glb",
+    "art-tool/models/style-house.jpg",
+    "art-tool/models/style-courier.jpg",
+    "art-tool/models/style-village.jpg"
+  ]
+}
