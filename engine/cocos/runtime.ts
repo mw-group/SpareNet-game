@@ -233,14 +233,24 @@ export class ActorImpl implements Actor {
     if (frame) this.show(frame);
   }
 
+  /** The picture or sheet shown now, by name. */
+  imageName: string | null = null;
+
   setImage(name: string): void {
     this.anim = null;
+    this.imageName = name;
     const frames = this.rt.sheets[name];
     const frame = frames ? frames[0] : this.rt.images[name];
     this.sheet = frames ? name : null;
     // All assets are loaded before the first scene, so a missing entry means a missing or misspelt file.
     if (frame) this.show(frame);
     else if (!this._w) this.placeholder(name);
+  }
+
+  /** Takes the picture off the actor; its size stays. */
+  clearImage() {
+    const sprite = this.node.getChildByName('image')?.getComponent(Sprite);
+    if (sprite) sprite.spriteFrame = null;
   }
 
   private show(frame: SpriteFrame) {
@@ -259,7 +269,8 @@ export class ActorImpl implements Actor {
       this.node.addChild(holder);
     }
     const w = frame.originalSize.width, h = frame.originalSize.height;
-    const fw = this.fit && w > 0 && h > 0 ? this.fit.width : w, fh = this.fit && w > 0 && h > 0 ? this.fit.height : h;
+    const want = this.fit ?? shownSize.get(frame);
+    const fw = want && w > 0 && h > 0 ? want.width : w, fh = want && w > 0 && h > 0 ? want.height : h;
     // How many screen pixels one pixel of the picture gets; below a half, a smaller copy looks better.
     const shown = w > 0 ? (fw / w) * view.getScaleX() : 1;
     const use = halved(frame, shown > 0 && shown <= 0.5 ? Math.floor(Math.log2(1 / shown)) : 0);
@@ -391,6 +402,8 @@ export function applyText(label: Label, t: TextDef): void {
  * Only whole pictures: in the small copies of a sprite sheet neighbouring frames would run into each other.
  */
 const wholePictures = new WeakSet<SpriteFrame>();
+/** Pictures made from pixels that are shown at another size than their pixels: the size an actor gives them when it asks for none. */
+export const shownSize = new WeakMap<SpriteFrame, { width: number; height: number }>();
 const smaller = new WeakMap<SpriteFrame, (SpriteFrame | null)[]>();
 const MAX_HALVINGS = 3;
 
@@ -1014,6 +1027,11 @@ export class Runtime {
         return inst.api as T;
       },
     };
+  }
+
+  /** A picture was made anew, replaced or taken away: the actors that show it show the present one. */
+  imageChanged(name: string) {
+    for (const a of this.actors) if (a.alive && a.imageName === name) { if (this.images[name]) a.setImage(name); else a.clearImage(); }
   }
 
   spawn(def: ActorDef): ActorImpl {

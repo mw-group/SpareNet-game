@@ -13,6 +13,7 @@ import './fx';
 import './net';
 import './skin';
 import './sketch';
+import './paint';
 import './extras';
 
 _decorator.ccclass('MwRuntimeDriver')(RuntimeDriver);
