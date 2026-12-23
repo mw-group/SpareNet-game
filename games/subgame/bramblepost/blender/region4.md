@@ -20,8 +20,8 @@ as `'ridge'`: the same solid as `'roof'` turned by 90 degrees (`a` is half the w
     ['box', 0, 0, 4, 3.6, 8.9, 9.9], ['box', 0, 0, 3.3, 3.6, 9.9, 10.9], ['box', 0, 0, 2.7, 3.6, 10.9, 11.9], ['box', 0, 0, 2.45, 3.8, 11.9, 12.22]],
   // Hangs from its grip, which is the origin: a flat roof to stand on at -1.3 m, inside a floor at -3.47 m, open at both ends.
   'm4-cabin': [['box', 0, 0, 0.95, 1.25, -1.46, -1.3], ['box', 0, 0, 0.9, 1.2, -3.63, -3.47], ['box', 0.86, 0, 0.07, 1.15, -3.5, -2.5], ['box', -0.86, 0, 0.07, 1.15, -3.5, -2.5]],
-  // A platform of 3 x 3 m at 6.2 m; the cable lies at 9.6 m, 1.7 m to each side.
-  'm4-mast': [['box', 0, 0, 1.05, 1.05, -0.8, 5.9], ['box', 0, 0, 1.5, 1.5, 5.9, 6.2], ['box', 0, 0, 0.6, 0.6, 6.2, 9.2], ['box', 0, 0, 2, 0.3, 9.12, 9.62]],
+  // A platform of 3 x 3 m at 6.2 m; the cable lies at 9.6 m, 2.7 m to each side.
+  'm4-mast': [['box', 0, 0, 1.05, 1.05, -0.8, 5.9], ['box', 0, 0, 1.5, 1.5, 5.9, 6.2], ['box', 0, 0, 0.6, 0.6, 6.2, 9.2], ['box', 0, 0, 3, 0.3, 9.12, 9.62]],
   'm4-lever-base': [['box', 0, 0, 0.48, 0.55, -0.1, 1]],
   'm4-wall-long': [['box', 0, 0, 3.04, 0.54, -1, 3.35]], 'm4-wall-low': [['box', 0, 0, 2.54, 0.54, -1, 1.45]], 'm4-wall-end': [['box', 0, 0, 1.64, 0.54, -1, 4.55]], 'm4-pillar': [['box', 0, 0, 0.6, 0.6, -1, 4], ['box', 0, 0, 0.75, 0.75, 4, 4.46]],
   // Room for a cabin: 3.4 m wide, 5 m high; the cable runs through at 4.7 m under the lintel.

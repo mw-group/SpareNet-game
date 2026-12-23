@@ -192,19 +192,19 @@ def mast(f, c):
                 f.pipe([(s * r(y0), y0, -d * r(y0)), (s * r(y1), y1, d * r(y1))], 0.06, WOOD2, 3)
     f.block((0, 6.0, 0), (3.0, 0.18, 3.0), WOOD, 0.02)
     f.block((0, 6.14, 0), (2.8, 0.12, 2.8), SNOW, 0.05, vary=0.02)
-    f.block((0, 9.3, 0), (4.0, 0.36, 0.6), BEAM, 0.03)
-    f.block((0, 9.54, 0), (2.6, 0.16, 0.62), SNOW, 0.05)
+    f.block((0, 9.3, 0), (6.0, 0.36, 0.6), BEAM, 0.03)
+    f.block((0, 9.54, 0), (3.6, 0.16, 0.62), SNOW, 0.05)
     for s in (-1, 1):
-        f.pipe([(0.5 * s, 8.3, 0), (1.6 * s, 9.2, 0)], 0.1, BEAM, 4)
+        f.pipe([(0.5 * s, 7.9, 0), (2.3 * s, 9.2, 0)], 0.1, BEAM, 4)
         for z in (-0.4, 0.4):
-            f.lathe((1.7 * s, 9.42, z), [(0.2, -0.09), (0.13, 0), (0.2, 0.09)], IRON, 8, (0, 0, 90), smooth=False)
+            f.lathe((2.7 * s, 9.42, z), [(0.2, -0.09), (0.13, 0), (0.2, 0.09)], IRON, 8, (0, 0, 90), smooth=False)
 
 
 def far_mast(f, c):
     for s in (-1, 1):
         f.pipe([(1.2 * s, 0, 0), (0.4 * s, 9.3, 0)], 0.22, BEAM, 3)
     f.block((0, 6.0, 0), (3.0, 0.3, 3.0), SNOW, 0)
-    f.block((0, 9.4, 0), (4.0, 0.4, 0.6), BEAM, 0)
+    f.block((0, 9.4, 0), (6.0, 0.4, 0.6), BEAM, 0)
 
 
 def lever_base(f, c):
@@ -406,6 +406,21 @@ def far_fir(f, c):
     f.lathe((0, 0, 0), [(1.6, 0.8), (0.9, 2.8), (0, 6.0)], SNOW2, 5, smooth=False, color2='#2c6350')
 
 
+def peaks(f, c):
+    """The mountains behind the land, one ring, open to the north; the one at -x carries the far station (at 262, 71, 30 in the game)."""
+    ring = [(48, 330, 118, 95), (68, 352, 140, 105), (112, 340, 150, 100), (132, 330, 112, 96), (152, 345, 156, 112), (172, 335, 124, 100), (193, 350, 165, 110), (214, 335, 130, 100), (236, 350, 150, 112), (256, 330, 116, 90), (292, 345, 146, 108), (314, 332, 108, 92)]
+    for i, (a, d, h, r) in enumerate(ring):
+        x, z = -d * sin(a * pi / 180), d * cos(a * pi / 180)
+        f.lathe((x, 0, z), [(r, -10), (r * 0.62, h * 0.34), (r * 0.34, h * 0.68)], STONE if i % 2 else STONE3, 7, (0, 33 * i, 0), smooth=False, squash=0.8, vary=0.1)
+        f.lathe((x, 0, z), [(r * 0.68, h * 0.26), (r * 0.36, h * 0.67), (r * 0.12, h * 0.94), (0, h)], SNOW, 7, (0, 33 * i + 20, 0), color2=SNOW2, smooth=False, squash=0.8, vary=0.03)
+        for k, (da, size) in enumerate(((13, 0.62), (-12, 0.48))):
+            x2, z2, R, H = -(d + 12) * sin((a + da + 3 * sin(i * 2.1)) * pi / 180), (d + 12) * cos((a + da + 3 * sin(i * 2.1)) * pi / 180), r * 0.85, h * (size + 0.1 * sin(i * 1.7 + k))
+            f.lathe((x2, 0, z2), [(R, -10), (R * 0.55, H * 0.42), (R * 0.2, H * 0.84), (0, H * 0.95)], STONE2 if k else STONE3, 6, (0, 47 * i + 20 * k, 0), smooth=False, squash=0.9, vary=0.1)
+            f.lathe((x2, 0, z2), [(R * 0.5, H * 0.52), (R * 0.2, H * 0.85), (0, H)], SNOW, 6, (0, 47 * i + 20 * k + 24, 0), color2=SNOW2, smooth=False, squash=0.9, vary=0.03)
+    f.lathe((-266, 0, 30), [(74, -10), (40, 34), (15, 66), (13, 71), (0, 71)], STONE2, 7, (0, 12, 0), smooth=False, vary=0.1)
+    f.lathe((-266, 0, 30), [(44, 28), (17, 65), (14, 71.3), (0, 71.3)], SNOW, 7, (0, 30, 0), color2=SNOW2, smooth=False, vary=0.03)
+
+
 def tuft(f, c):
     """Dry grass that looks out of the snow."""
     f.lathe((0, -0.05, 0), [(0.34, 0), (0.2, 0.1), (0, 0.13)], SNOW, 7, color2=SNOW2)
@@ -433,6 +448,6 @@ if __name__ == '__main__':
         'm4-wall-long': (ruin(6, 3.4, 1, 5), 0, 7), 'm4-wall-low': (ruin(5, 1.5, 1, 4), 0, 6), 'm4-wall-end': (ruin(3.2, 4.6, 1, 2), 0, 6.5), 'm4-pillar': (pillar, 0, 6), 'm4-gate': (gate, 0, 9.5),
         'm4-fall': (fall, 0, 12), 'm4-icicles': (icerow, 0, 5), 'm4-rock-a': (crag(1.6, 2.6, 3, 1), 0, 5), 'm4-rock-b': (crag(2.9, 6.2, 6, 3), 0, 10), 'm4-rock-c': (crag(1.1, 1.1, 2, 5), 0, 3.4), 'm4-drift': (drift, 0, 4.2),
         'm4-cairn': (cairn, 0, 3.4), 'm4-flags': (flags, 0, 7), 'm4-whirl': (whirl, 0, 4), 'm4-whirl-sails': (whirl_sails, 0, 3), 'm4-sock': (sock, 0, 2.6), 'm4-sled': (sled, 0, 3), 'm4-snowman': (snowman, 0, 2.8), 'm4-fence': (fence, 0, 4.6),
-        'm4-fir': (fir, 0, 8), 'm4-tuft': (tuft, 0, 1.1), 'm4-star': (star, 0, 0.8),
+        'm4-fir': (fir, 0, 8), 'm4-tuft': (tuft, 0, 1.1), 'm4-peaks': (peaks, 0, 760), 'm4-star': (star, 0, 0.8),
         'm4-far-house-a': (far_chalet(2.7, 2.3, 4.6, 6.7), 0, 11), 'm4-far-house-b': (far_chalet(3.4, 2.6, 4.6, 7.2), 0, 12.5), 'm4-far-station': (far_station, 0, 20), 'm4-far-mast': (far_mast, 0, 13), 'm4-far-fall': (far_fall, 0, 12), 'm4-far-fir': (far_fir, 0, 8),
     }, os.path.join(here, '..', 'assets'), view=332)
