@@ -7,11 +7,17 @@ import { DRIFT, type MoteId, type PlaceId, type TuneId } from './rules';
 import { hear, MUSIC } from './sounds';
 import { pick, WORDS } from './words';
 
-/** A line of help on a strip of paper, gone after a while. */
+let strip: Actor[] = [];
+/** Takes the strip with the help away. */
+export function hush(): void { for (const a of strip) if (a.alive) a.kill(); strip = []; }
+/** A line of help on a strip of paper, gone after a while. There is never more than one. */
 export function hint(s: Stage, text: string, y: number, layer: number, hold = 4.5): void {
   const size = 27, lines = s.wrapped(text, size, 560), n = lines.split('\n').length;
   const all: Actor[] = [s.panel('ui-paper', 0, y, 640, 56 + n * 36, layer), s.text(0, y, lines, size, INK, layer + 1)];
-  void s.run(0.3, (k) => { for (const a of all) a.alpha = k; }).then(() => s.run(0.5, (k) => { for (const a of all) a.alpha = 1 - k; }, hold)).then(() => { for (const a of all) a.kill(); });
+  hush();
+  strip = all;
+  const fade = (alpha: number): void => { for (const a of all) if (a.alive) a.alpha = alpha; };
+  void s.run(0.3, fade).then(() => s.run(0.5, (k) => fade(1 - k), hold)).then(() => { for (const a of all) if (a.alive) a.kill(); });
 }
 
 const WALK = 14;

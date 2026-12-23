@@ -10,7 +10,7 @@ import { BIG, CARES, CHILD, DAYS, diaryKey, feed, FOOD_IDS, give, leave, PLACE_I
 import { hear, MUSIC } from './sounds';
 import { loadBook, saveBook, saveLife, type Book } from './state';
 import { talk } from './talk';
-import { caress, drift, hint, solo, tune } from './trips';
+import { caress, drift, hint, hush, solo, tune } from './trips';
 import { CARE, DIARY, FOOD, FOOD_NOTE, NAMES, PLACE_NOTE, PLACES, SOLO, TUNE, TUNE_NOTE, type Line } from './words';
 
 export class Home {
@@ -206,7 +206,7 @@ export class Home {
       h.add(s.sign(0, -350, s.say(eve ? 'askEve' : 'askDay'), 34, CREAM, L.hud));
       CARES.forEach((id, i) => {
         const x = -280 + i * 140, wish = this.l.wish === id;
-        const b = h.add(s.button({ x: x, y: -470, w: 132, h: 164, label: '', layer: L.hud, tag: 'care-' + id, main: wish, go: () => { h.clear(); done(id); } }));
+        const b = h.add(s.button({ x: x, y: -470, w: 132, h: 164, label: '', layer: L.hud, tag: 'care-' + id, main: wish, go: () => { hush(); h.clear(); done(id); } }));
         b.all.push(s.pic('i-' + id, x, -448, L.hud + 1, 0.66), s.text(x, -522, s.line(CARE[id]), Math.min(25, 108 / Math.max(1, s.line(CARE[id]).length * (s.lang === 'en' ? 0.56 : 1))), wish ? CREAM : INK, L.hud + 2));
       });
       const round = (x: number, tag: string, go: () => void): Button => h.add(s.button({ x: x, y: 578, w: 92, h: 88, label: '', layer: L.hud, tag: tag, plain: true, go: go }));
