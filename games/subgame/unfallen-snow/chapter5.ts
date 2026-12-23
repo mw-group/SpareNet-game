@@ -83,18 +83,18 @@ export const CHAPTER5: Chapter = {
         { goal: ['Talk to the bridge builder', '橋大工と話す', '跟造桥的姑娘说说话'] },
       ] }],
       things: [
-        { id: 'soup5', x: 230, z: 0, verb: 'look', do: [
+        { id: 'soup5', x: 110, z: 0, verb: 'look', do: [
           { when: 'soup5', then: [['iori', 'There are pencil shavings in it. It\'s very good.', 'えんぴつの削りかすが入ってる。すごく、おいしい。', '汤里有铅笔屑。非常好喝。']], else: [
             ['iori', 'Fish, and something that could be glue.', '魚と、あと、にかわみたいなもの。', '有鱼，还有点像胶水的东西。'],
             ['lune', 'Barley! It\'s barley!', '麦！　麦だから！', '是大麦！大麦！'],
             { give: 'soup', n: 2 }, { set: 'soup5' },
           ] },
         ] },
-        { id: 'models5', x: 610, z: 0, verb: 'look', do: [
-          ['', 'Eleven little bridges stand on a shelf. All of them are broken, each in a different place. The twelfth is whole.', '棚に、小さな橋が十一。ぜんぶ、ちがうところで折れている。十二番めだけが、無傷だった。', '架子上有十一座小桥，全是断的，断的地方各不相同。只有第十二座是好的。'],
+        { id: 'models5', x: 420, z: 0, verb: 'look', do: [
+          ['', 'Twelve little bridges stand on the shelves. Under eleven of them somebody has written in pencil: "Fell." Under the twelfth there is nothing yet.', '棚に、小さな橋が十二。十一の下には、えんぴつで「落ちた」と書いてある。十二番めの下には、まだ何もない。', '架子上有十二座小桥。其中十一座底下用铅笔写着“塌了”，第十二座底下还什么都没写。'],
           ['lune', 'One a year. I built each one, and then I poured water on it until I knew.', '一年にひとつ。つくっては、水をかけた。どこで折れるか、わかるまで。', '一年一座。造好了就往上浇水，一直浇到我看明白为止。'],
         ] },
-        { id: 'post5', x: 1010, z: 0, verb: 'look', do: [
+        { id: 'post5', x: 745, z: 0, verb: 'look', do: [
           { when: 'm-oldbridge', then: [['iori', '(One out of nine hundred. It was the right one.)', '（九百本のうちの、一本。大事な一本だ。）', '（九百根里的一根。偏偏就是这一根。）']], else: [
             ['iori', 'An old post, right in the way. Somebody has burned a number into it. 406.', 'こんなまんなかに、古い杭が。焼き印がある。四〇六。', '一根旧木桩，就杵在正当中。上面烙着号码，四〇六。'],
             ['lune', 'Mind your head on it, everybody does. It stays there. It\'s from the bridge before.', '頭、ぶつけないでよ。みんなやるから。それは、動かさない。前の橋の杭なの。', '小心别撞到头，谁都撞过。这根不能挪，是从前那座桥上的。'],
@@ -102,7 +102,7 @@ export const CHAPTER5: Chapter = {
             { memory: 'm-oldbridge' },
           ] },
         ] },
-        { id: 'lune5a', x: 820, z: 0.3, pic: 'n-lune', tall: 270, left: true, verb: 'talk', when: '!tonight5', do: [
+        { id: 'lune5a', x: 1000, z: 0.3, pic: 'n-lune', tall: 270, left: true, verb: 'talk', when: '!tonight5', do: [
           ['lune', 'So. A girl and a postman without a man, out of the river, in December. Whose idea was that?', 'で？　十二月に、川から、女の子と、中身のない郵便屋さん。だれの思いつき？', '说吧。十二月里，从河里漂来一个姑娘，外加一个没有人的邮差。谁出的主意？'],
           ['iori', 'We were four. Piri… stayed behind. And Doran had me by the hand, but there was the wheel, and the whole city.', '四人だったんです。ピリは……残って。ドランさんは、手をつかんでくれてた。でも、水門の輪があって、街があって。', '我们本来是四个人。琵莉……留下了。多朗抓着我的手，可他还得按着闸轮，后面是一整座城。'],
           { music: null }, { wait: 0.6 },
@@ -135,7 +135,7 @@ export const CHAPTER5: Chapter = {
       ] }],
       things: [
         { id: 'door5b', x: 250, z: 0, verb: 'enter', do: [{ go: 'workshop', at: 1280 }] },
-        { id: 'boatman5', x: 560, z: 0.25, pic: 'n-boatman', tall: 256, verb: 'talk', do: [
+        { id: 'boatman5', x: 900, z: 0.25, pic: 'n-boatman', tall: 256, verb: 'talk', do: [
           { when: 'roll5', then: [
             { when: 'flood5', then: [['boatman', 'Going back up today. Any answer for the baker?', '今日、のぼるよ。パン屋さんに、返事はあるかい。', '我今天回上游。要给面包师捎个回信吗？'], ['iori', 'Tell her he had two helpings.', '「おかわりしてました」って、伝えてください。', '请告诉她，那个人吃了两份。']],
               else: [['boatman', 'Whoever looks cold, it said. Don\'t look at me, I\'ve eaten.', '「寒そうな人に」だろ。おれを見るなよ、もう食った。', '信上说给觉得冷的人。别看我，我吃过了。']] },
@@ -154,7 +154,7 @@ export const CHAPTER5: Chapter = {
             { give: 'tea', n: 2 }, { set: 'roll5' },
           ] },
         ] },
-        { id: 'netta5', x: 860, z: 0.15, pic: 'n-netta', tall: 246, left: true, verb: 'talk', do: [
+        { id: 'netta5', x: 560, z: 0.15, pic: 'n-netta', tall: 246, left: true, verb: 'talk', do: [
           { when: 'hawser5', then: [
             { when: 'flood5', then: [['netta', 'Still standing! I\'ve won four pairs of socks off my brother.', '立ってる、立ってる！　兄貴との賭けに勝って、靴下四足だよ。', '还立着呢！我跟我哥打赌，赢了四双袜子。']], else: [['netta', 'Need anything else? It\'s going to be a long night, and I don\'t mean the good kind.', 'ほかに、いるものは？　長い夜になるよ。楽しくないほうの。', '还要点什么？今晚会很长，不是好玩的那种长。']] },
           ], else: [
@@ -173,7 +173,7 @@ export const CHAPTER5: Chapter = {
           ] },
           { shop: ['tea', 'soup', 'salts', 'cordage', 'shawl', 'needle3', 'mallet3', 'spool2', 'stamp2', 'coat3', 'button'] },
         ] },
-        { id: 'seats5', x: 1160, z: 0.6, foe: ['seat', 'seat'], pic: 'f-seat', tall: 170, near: 120, when: '!flood5', do: [
+        { id: 'seats5', x: 1190, z: 0.6, foe: ['seat', 'seat'], pic: 'f-seat', tall: 170, near: 120, when: '!flood5', do: [
           ['pell', 'Two seats, both saved. For each other, I fear. It must have been going on for years.', 'お席が、ふたつ。どうやら、おたがいのために、とってあるようでございます。もう何年も。', '两个座位，都是占着的。恐怕是在给对方占，占了好多年了。'],
           { fight: ['seat', 'seat'], cordless: true }, { give: 'salts' },
         ] },
@@ -441,7 +441,7 @@ export const CHAPTER5: Chapter = {
           ] },
           { set: 'oathdone' }, { music: 'still' }, { goal: ['Look for Piri\'s knot', 'ピリの結び目をさがす', '找琵莉的结'] },
         ] },
-        { id: 'name5', x: 800, z: 0.1, verb: 'look', when: 'oathdone', do: [
+        { id: 'name5', x: 600, z: 0.1, verb: 'look', when: 'oathdone', do: [
           { when: 'name5', then: [['piri', 'I looked again. It still says goose.', 'もう一回見たけど、やっぱりガチョウって書いてある。', '我又看了一遍，上面还是写着鹅。']], else: [
             ['iori', 'Piri. This one has a label.', 'ピリ。これ、名札がついてる。', '琵莉，这个上面有标签。'],
             ['', '"Piri, aged six. Pledged against eleven coins and a goose."', '「ピリ、六歳。銅貨十一枚とガチョウ一羽のかたに」', '“琵莉，六岁。抵十一个铜板，外加一只鹅。”'],
@@ -455,7 +455,7 @@ export const CHAPTER5: Chapter = {
             { give: 'pricetag' }, { set: 'name5' }, { goal: ['Go through the mountain gate', '山の門をくぐる', '穿过山门'] },
           ] },
         ] },
-        { id: 'light5', x: 1130, z: 0.4, near: 130, when: 'name5', do: [
+        { id: 'light5', x: 850, z: 0.4, near: 130, when: 'name5', do: [
           ['pell', 'Miss Iori. Forgive me. Would you hold your wrist just so? A little nearer to my bag.', 'イオリさま。失礼ですが、お手を、そのまま。もうすこし、かばんのほうへ。', '伊织小姐，恕我冒昧，您的手腕能不能别动？再靠近我的邮包一点。'],
           { thread: true },
           ['', 'In the light of the red cord, the washed-out ink comes back, one stroke after another. "To be opened by Iori."', '赤いひもの明かりで、流れたインクが、一画ずつ、もどってきた。「イオリさま」。', '在红绳的光里，被水浸花的墨迹一笔一笔回来了：“伊织收。”'],
@@ -467,14 +467,16 @@ export const CHAPTER5: Chapter = {
           ['pell', 'When we are back. …Very good, miss.', '帰ってきたら。……かしこまりました。', '等我们回去。……遵命，小姐。'],
           { set: 'gateopen' }, { goal: ['Go up Mount Hush', '默山へのぼる', '上默山'] },
         ] },
+        { id: 'steps5', x: 1035, z: 0, verb: 'enter', when: 'oathdone', do: [
+          { when: '!gateopen', then: [['iori', 'Not yet. We came to fetch something.', 'まだ。取りにきたものが、あるから。', '还不行，我们是来拿东西的。']], else: [
+            ['piri', 'Snow. Stairs. Wonderful. Who\'s got the blankets?', '雪。階段。さいこう。毛布、だれが持ってる？', '雪，台阶，太棒了。毯子在谁那儿？'],
+            ['doran', 'You.', 'おまえだ。', '在你那儿。'],
+            { dark: 1 }, { end: true },
+          ] },
+        ] },
       ],
       ways: [
         { side: 'left', to: 'archive5', at: 1840 },
-        { side: 'right', to: 'mountgate', at: 1350, when: 'gateopen', do: [
-          ['piri', 'Snow. Stairs. Wonderful. Who\'s got the blankets?', '雪。階段。さいこう。毛布、だれが持ってる？', '雪，台阶，太棒了。毯子在谁那儿？'],
-          ['doran', 'You.', 'おまえだ。', '在你那儿。'],
-          { dark: 1 }, { end: true },
-        ], no: [['iori', 'Not yet. We came for something.', 'まだ。取りにきたものが、あるから。', '还不行，我们是来拿东西的。']] },
       ],
     },
   },
