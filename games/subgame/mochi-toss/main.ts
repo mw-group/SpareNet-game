@@ -381,7 +381,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   put(ctx, W / 2 - 40, TOP, 42, rect(5, 16, PAL.text, 2));
   put(ctx, W / 2 - 28, TOP, 42, rect(5, 16, PAL.text, 2));
   const halt = (): void => {
-    void ctx.ui.dialog({ title: TEXT.paused[lang], text: name, buttons: [TEXT.resume[lang], TEXT.clear[lang], TEXT.toTitle[lang]] }).then((i) => {
+    void ctx.ui.dialog({ title: TEXT.paused[lang], text: name, buttons: [TEXT.resume[lang], TEXT.clear[lang], TEXT.toTitle[lang]], back: 0 }).then((i) => {
       if (i === 1) ctx.goto('play', { level: data.level, aims: [], rolls, hints } satisfies PlayData);
       if (i === 2) ctx.goto('title', { level: data.level });
     });
