@@ -209,8 +209,10 @@ else rmSync(join(assets, 'resources'), { recursive: true, force: true });
 
 // 3. Build and collect.
 // Build options. No engine splash screen: the site shows its own loading screen around the game.
+// No source maps: by default they are written into the scripts themselves, which made every game about
+// 12 MB bigger to download and handed out the engine's source with it.
 const config = join(work, 'build-config.json');
-writeFileSync(config, JSON.stringify({ useSplashScreen: false }, null, 2) + '\n');
+writeFileSync(config, JSON.stringify({ useSplashScreen: false, sourceMaps: false }, null, 2) + '\n');
 const ms = cocos(['build', '--project', project, '--platform', 'web-mobile', '--build-config', config], 'build');
 const built = join(project, 'build', 'web-mobile');
 if (!existsSync(join(built, 'index.html'))) fail('build finished but produced no index.html');
