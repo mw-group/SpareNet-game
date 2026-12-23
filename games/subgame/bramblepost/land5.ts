@@ -69,11 +69,12 @@ function kind(x: number, z: number, y: number, steep: number): Kind {
 const F = HALL.y, hall = (model: string, x: number, z: number, ry: number, y = F, size = 1): Piece => ({ model, x, y, z, ry, size });
 const nine = [0, 1, 2, 3, 4, 5, 6, 7, 8];
 const BUILT: Piece[] = [
-  ...from(PADS, 'entry', [['m5-root-a', 0, 12, 0], ['m5-root-b', -8, 4, 30], ['m5-root-b', 8, 6, 200, 0.8]]),
-  { model: 'm5-root-a', x: 12.5, y: 0, z: -79, ry: 335, size: 1 }, { model: 'm5-root-a', x: -10, y: 0, z: -139, ry: 48, size: 0.9 },
+  // At the rim of a place the ground falls away: these stand on it by themselves, not at the height of the place.
+  { model: 'm5-root-a', x: -30, y: 18.75, z: -166, ry: 0, size: 1 }, { model: 'm5-root-b', x: -39, y: 19.77, z: -173.5, ry: 30, size: 1 }, { model: 'm5-root-b', x: -22, y: 19.6, z: -172, ry: 200, size: 0.8 },
+  { model: 'm5-root-a', x: 10, y: 22.4, z: -77.5, ry: 335, size: 1 }, { model: 'm5-root-a', x: -10, y: 16.32, z: -139, ry: 48, size: 0.9 },
   // The first letter lies alone, then three, then there is no counting them.
   ...([[-29, -166, 1], [-25, -151, 1], [-15, -145, 1], [-6, -134, 1.1], [7, -121, 1.2]] as const).map(([x, z, s], i): Piece => ({ model: 'm5-loose', x, y: 0, z, ry: i * 77, size: s })),
-  ...([[9, -82], [18, -70], [9, -53], [-3, -45]] as const).map(([x, z], i): Piece => ({ model: 'm5-heap-a', x, y: 0, z, ry: i * 60, size: 0.9 + i * 0.12 })),
+  ...([[9, -82], [17, -69.5], [9, -53], [-3, -45]] as const).map(([x, z], i): Piece => ({ model: 'm5-heap-a', x, y: 0, z, ry: i * 60, size: 0.9 + i * 0.12 })),
   ...from(PADS, 'grove', [['m5-wall-low', -11, 6, 70], ['m5-pillar', -8, 10, 0], ['m5-pillar', 10, 8, 0, 0.7], ['m5-trolley', 7, 3, 40], ['m5-heap-a', 5.4, 4.4, 0]]),
   ...from(PADS, 'brink', [['m5-pillar', -6, 3, 0, 0.8], ['m5-pillar', 6, 3, 0], ['m5-wall-low', 11, -1, 20]]),
   ...from(PADS, 'far', [['m5-pillar', -5.5, -3, 0], ['m5-pillar', 5.5, -3, 0, 0.7]]),
@@ -127,8 +128,8 @@ function nature(g: Ground, put: Put, free: (x: number, z: number, room: number) 
     if ((z > 178 && y > 34) || (old > 13 && old < 30 && z > 122)) { if (p < 0.5) put(r(5) < 0.3 ? 'm5-root-b' : 'snag', x, z, ry, 1.1 + r(4) * 0.9, -0.3); continue; }
     if (steep > 0.9 || (Math.abs(x) < 19 && z > 54 && z < 120)) continue;
     if (y > 12 && p < 0.01 + 0.55 * w && free(x, z, 2.6)) { put('m5-tree', x, z, ry, 0.85 + r(4) * 0.5, -0.1); continue; }
-    if (q < 0.012 && free(x, z, 2.6)) put(q < 0.006 ? 'm5-root-b' : 'rock-a', x, z, ry, 0.7 + r(4) * 0.5, -0.2);
-    else if (z > -70 && q < 0.012 + 0.02 * soft(-70, 80, z) && free(x, z, 2)) put('m5-heap-a', x, z, ry, 0.7 + r(4) * 0.5);
+    if (q < 0.012 && free(x, z, 2.6)) put(q < 0.006 ? 'm5-root-b' : 'rock-a', x, z, ry, 0.7 + r(4) * 0.5, -0.2 - steep * 0.6);
+    else if (z > -70 && q < 0.012 + 0.02 * soft(-70, 80, z) && free(x, z, 2)) put('m5-heap-a', x, z, ry, 0.7 + r(4) * 0.5, -0.5 * steep);
     else if (w > 0.3 && q > 0.95 && free(x, z, 1.4)) put('m5-sapling', x, z, ry, 0.8 + r(4) * 0.5);
   }
 }

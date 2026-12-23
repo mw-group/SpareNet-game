@@ -92,19 +92,21 @@ function kind(x: number, z: number, y: number, steep: number): Kind {
 const S = PADS.station, HALL = S.y + 5.35, STATION = { x: ROPE[0][0], z: LINE_Z };
 /** Snowmen up the road, each a little smaller: Tove has practised. */
 const ROW: Piece[] = [[43, -132], [37, -123], [31, -112], [26.6, -101], [21.5, -91]].map(([x, z], i) => ({ model: 'm4-snowman', x: x - 3.4, y: 0, z, ry: 120 + i * 9, size: 1.1 - i * 0.13 }));
+/** Where the ground falls away at the rim of a place: these stand on it by themselves, not at the height of the place. */
+const RIM: Piece[] = [{ model: 'm4-flags', x: -13, y: 60.01, z: 85, ry: 20, size: 1 }, { model: 'm4-flags', x: -44.4, y: 44.25, z: -80, ry: 90, size: 0.8 }, { model: 'm4-fence', x: -47.5, y: 44.99, z: -74.1, ry: 0, size: 1 }, { model: 'm4-rock-b', x: -157, y: 13.79, z: -155, ry: 40, size: 0.7 }, { model: 'm4-rock-a', x: -17, y: 61.89, z: 78, ry: 0, size: 1 }];
 const BUILT: Piece[] = [
-  ...from(PADS, 'entry', [['m4-rock-a', -8, 5, 0], ['m4-rock-c', 7, 6, 40], ['m4-flags', 0, 11, 0]]), ...ROW,
+  ...from(PADS, 'entry', [['m4-rock-a', -8, 5, 0], ['m4-rock-c', 7, 6, 40], ['m4-flags', 0, 11, 0]]), ...ROW, ...RIM,
   // Three houses round a well-trodden place; the bakery stands above its spring.
   ...from(PADS, 'hamlet', [['m4-house-b', 14, -4, 285], ['m4-house-a', -13, 8, 130], ['m4-house-a', -9, -13, 40, 0.92], ['m4-fence', 5, 16, 10], ['m4-fence', 9.2, 15, 15], ['m4-fence', -18, -2, 90], ['m4-drift', -15, 0, 20], ['m4-drift', 17, 7, 100], ['sign', 3.4, -17, 0]]),
   ...from(PADS, 'spring', [['m4-rock-a', -6.5, 5, 30], ['m4-rock-c', 7, 4, 0], ['m4-rock-a', 7.5, -5, 80, 0.9], ['m4-icicles', -5.6, 3.4, 130]]),
-  ...from(PADS, 'summit', [['m4-fence', 3, 6.4, 0], ['m4-fence', -1.4, 6.4, 0], ['m4-flags', 5.6, 0, 90, 0.8]]),
-  ...from(PADS, 'foot', [['m4-drift', -9, 4, 30, 1.6], ['m4-drift', -7, 9, 80, 1.4], ['m4-rock-a', 9, -9, 0], ['m4-rock-b', -12, -8, 40, 0.7]]),
+  ...from(PADS, 'summit', [['m4-fence', -1.4, 6.4, 0]]),
+  ...from(PADS, 'foot', [['m4-drift', -9, 4, 30, 1.6], ['m4-drift', -7, 9, 80, 1.4], ['m4-rock-a', 9, -9, 0]]),
   // The old station: the hall still stands; round it the walls of what was a hotel once.
   { model: 'm4-station', ...STATION, y: S.y, ry: 90, size: 1 },
   ...from(PADS, 'station', [['m4-gate', -8, -13, 20], ['m4-wall-long', -14, -8, 70], ['m4-wall-end', -14.6, -1, 90], ['m4-wall-low', -13.5, 7, 80], ['m4-pillar', -9, 12, 0], ['m4-pillar', -2, 13.5, 0, 0.8], ['m4-wall-low', 6.5, 12.6, 350], ['m4-drift', -10, 4, 20]]),
   // Three benches in a row, swept clean of snow.
   ...[0, 1, 2].map((i): Piece => ({ model: 'crate', x: S.x - 5 + i * 2, y: 0, z: S.z - 8.6, ry: 90 + i * 17, size: 0.7 })),
-  ...from(PADS, 'saddle', [['m4-cairn', 4, 2.5, 0, 1.2], ['m4-cairn', 6.2, 1.4, 60, 0.6], ['m4-flags', -5, 5, 20], ['m4-rock-a', -8, -3, 0]]),
+  ...from(PADS, 'saddle', [['m4-cairn', 4, 2.5, 0, 1.2], ['m4-cairn', 6.2, 1.4, 60, 0.6]]),
   ...from(PADS, 'shelf', [['m4-rock-c', -6, 5, 0], ['m4-flags', -3, -7.4, 0, 0.9]]),
   ...from(PADS, 'fall', [['m4-rock-a', -7, -8, 20], ['m4-rock-b', -8.4, 9.6, 0, 0.8], ['m4-icicles', -13.6, -5.4, 90]]), { model: 'm4-fall', x: -127.6, y: 50, z: 22, ry: 90, size: 1 },
   ...from(PADS, 'whirls', [['m4-rock-b', 4, 6, 60], ['m4-rock-a', -8, 3, 0], ['m4-rock-c', -3, -9, 0]]),
@@ -145,9 +147,11 @@ function nature(g: Ground, put: Put, free: (x: number, z: number, room: number) 
     const r = (k: number): number => hash(i, j, 700 + k), x = -EDGE + 4 + (i + 0.15 + r(0) * 0.7) * step, z = -EDGE + 4 + (j + 0.15 + r(1) * 0.7) * step, y = g.at(x, z), s = g.slope(x, z, 1.2), steep = Math.hypot(s.x, s.z), w = woods(x, z), ry = r(2) * 360, p = r(3), q = r(6);
     if (z > 180 && Math.abs(x + 30) > 12 && y > 25) { if (p < 0.5) put('snag', x, z, ry, 1.1 + r(4) * 0.9, -0.3); continue; }
     if (steep > 0.9) continue;
+    // How much lower the ground lies `far` metres away: things with a broad foot sink by it, so that no edge hangs in the air.
+    const dip = (far: number): number => y - Math.min(g.at(x + far, z), g.at(x - far, z), g.at(x, z + far), g.at(x, z - far));
     if (p < 0.012 + 0.56 * w && free(x, z, 2.8)) { put('m4-fir', x, z, ry, 0.8 + r(4) * 0.6, -0.1); continue; }
-    if (q < 0.016 && free(x, z, 3)) put(q < 0.004 ? 'm4-rock-b' : q < 0.009 ? 'm4-rock-a' : 'm4-rock-c', x, z, ry, 0.55 + r(4) * 0.5, -0.2);
-    else if (q < 0.05 && steep < 0.5 && free(x, z, 1.8)) put('m4-drift', x, z, ry, 0.7 + r(4) * 0.6, -0.08);
+    if (q < 0.016 && free(x, z, 3)) put(q < 0.004 ? 'm4-rock-b' : q < 0.009 ? 'm4-rock-a' : 'm4-rock-c', x, z, ry, 0.55 + r(4) * 0.5, -0.2 - dip(1.6) * 0.7);
+    else if (q < 0.05 && steep < 0.5 && free(x, z, 1.8) && dip(2) < 0.9) put('m4-drift', x, z, ry, 0.7 + r(4) * 0.6, -0.08 - dip(2) * 0.8);
   }
 }
 

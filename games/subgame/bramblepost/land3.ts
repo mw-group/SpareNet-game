@@ -17,7 +17,7 @@ const PADS: Record<string, Pad> = {
   slip: { x: -62, z: -77, r: 8, soft: 7, y: 1.95 },
   bank: { x: -36, z: -16, r: 9, soft: 9, y: 0.95 },
   rocks: { x: -158, z: 14, r: 10, soft: 10, y: 0.9 },
-  seamark: { x: 34, z: -4, r: 8, soft: 6, y: 0 },
+  seamark: { x: 34, z: -4, r: 8, soft: 6, y: 0.14 },
   perch: { x: 51, z: -13, r: 5, soft: 5, y: 2.3 },
   toll: { x: -92, z: 6, r: 15, soft: 7, y: 2.2 },
   ebb: { x: -71.5, z: 1, r: 5.5, soft: 4, y: 0.1 },
@@ -89,26 +89,28 @@ function kind(x: number, z: number, y: number, steep: number): Kind {
 
 const jetty = (x: number, z: number, ry: number, y = 0.01): Piece => ({ model: 'm3-jetty', x, y, z, ry, size: 1 });
 const BUILT: Piece[] = [
-  ...from(PADS, 'entry', [['m3-stack-a', -9, 6, 0, 0.8], ['m3-stack-c', 8, 8, 60, 1.1], ['m3-buoy', 6.6, 3, 20]]),
+  ...from(PADS, 'entry', [['m3-buoy', 6.6, 3, 20]]),
+  // At the rim of a place the ground falls away: these stand on it by themselves, not at the height of the place.
+  { model: 'm3-stack-a', x: 3, y: 13.83, z: -174, ry: 0, size: 0.8 }, { model: 'm3-stack-c', x: 17, y: 13.62, z: -171, ry: 60, size: 1.1 }, { model: 'm3-drift', x: -104, y: 3.21, z: -83, ry: 20, size: 1 }, { model: 'm3-drift', x: 48.2, y: 1.79, z: -15.6, ry: 60, size: 0.8 }, { model: 'm3-trap', x: 94.5, y: 1.7, z: -22, ry: 30, size: 1 },
   ...from(PADS, 'dune', [['m3-net', -10.5, 5, 25], ['m3-net', -9, -8, 100], ['m3-rowboat', 9, 3, 30], ['m3-trap', 6, -5, 20], ['m3-trap', 7.2, -4.2, 70], ['m3-trap', 6.5, -4.6, 40, 0.9], ['m3-buoy', -4.5, -8, 0], ['m3-drift', 11, -3, 80], ['sign', 7.5, 9.5, 0]]),
   // Houses that stand in the water twice a day. One gets from deck to deck on planks laid over jetties.
   ...from(PADS, 'stilts', [['m3-house-b', -9, 4, 165], ['m3-house-a', 4, 8, 190], ['m3-house-a', 13, -3, 250], ['m3-house-b', -15, -9, 80], ['m3-trap', -2, -4, 10], ['m3-trap', -3.2, -3.4, 60], ['m3-buoy', 7, -9, 0]]).map((p) => (p.model === 'm3-buoy' ? { ...p, y: 0.2 } : p)),
   // From the beach to Femke's deck.
   jetty(-19.05, -53.2, 165), jetty(-17, -60.9, 165), jetty(-14.9, -68.6, 165), jetty(-40.5, -75, 0), jetty(PADS.toll.x + 4, 25.5, 0), jetty(93.2, -13.5, 330), jetty(-58, 88, 0), jetty(48, 148.5, 0),
   { model: 'm3-seamark', ...MARK, ry: 0, size: 1 },
-  ...from(PADS, 'perch', [['m3-stack-c', 3.4, 2, 0, 0.9], ['m3-drift', -2.8, -2.6, 60, 0.8]]),
+  ...from(PADS, 'perch', [['m3-stack-c', 3.4, 2, 0, 0.9]]),
   // The toll house: an open court with two rooms, a third below at the water.
   ...ROOMS.map((r): Piece => ({ model: 'm3-room', x: r.x, y: r.y, z: r.z, ry: r.ry, size: 1 })),
   ...from(PADS, 'toll', [['m3-gate', 11, -7, 300], ['m3-wall-long', 3, -12, 10], ['m3-wall-end', -3.6, -12, 0], ['m3-wall-low', -9, -9, 330], ['m3-wall-long', 12, 5, 90], ['m3-wall-low', 9, 11.5, 40], ['m3-wall-end', -9, 11.5, 320], ['m3-trap', 5, 8, 20], ['m3-buoy', -4, -8, 0]]),
-  ...from(PADS, 'mirre', [['m3-house-a', -3, -4, 40], ['m3-net', 6, 2, 30], ['m3-snail', 4, -4, 0], ['m3-drift', -6, 5, 20]]).map((p) => (p.model === 'm3-house-a' ? { ...p, y: p.y - 2.2 } : p)),
+  ...from(PADS, 'mirre', [['m3-house-a', -3, -4, 40], ['m3-net', 6, 2, 30], ['m3-snail', 4, -4, 0]]).map((p) => (p.model === 'm3-house-a' ? { ...p, y: p.y - 2.2 } : p)),
   // Mirre's bottles: a week in every row. The old ferry, or most of it. Joost's slip with his last boat.
   ...Array.from({ length: 21 }, (_, i): Piece => ({ model: i % 7 === 2 ? 'm3-trap' : 'm3-shells', x: -90 + (i % 7) * 1.5, y: 0, z: -79 + Math.floor(i / 7) * 2.2, ry: i * 47, size: i % 7 === 2 ? 0.6 : 0.8 })),
-  { model: 'm3-wreck', x: -156, y: 2.2, z: -57, ry: 60, size: 1.15 }, { model: 'm3-drift', x: -141, y: 0, z: -72, ry: 10, size: 1 },
+  { model: 'm3-wreck', x: -156, y: 2, z: -57, ry: 60, size: 1.15 }, { model: 'm3-drift', x: -141, y: 0, z: -72, ry: 10, size: 1 },
   ...from(PADS, 'slip', [['m3-net', -8, -5, 20], ['m3-net', 7, -7, 330], ['m3-drift', -4, 6, 80], ['m3-drift', 3, 6, 100]]),
   ...from(PADS, 'rocks', [['m3-stack-b', -9, 5, 0, 0.9], ['m3-stack-a', 9, 6, 60], ['m3-stack-a', -8, -7, 100, 0.9], ['m3-stack-c', 8, -7, 0], ['m3-stack-b', 2, 13, 200, 1.1]]),
   // Two seats at the jetty; shells lie round only one of them.
   { model: 'm3-trap', x: -43.2, y: 0, z: -82.5, ry: 5, size: 1 }, { model: 'm3-trap', x: -44.6, y: 0, z: -82.3, ry: 350, size: 1 }, { model: 'm3-shells', x: -43.4, y: 0, z: -81.4, ry: 90, size: 0.7 },
-  ...from(PADS, 'foot', [['m3-stack-c', 3.6, -3, 0], ['m3-trap', -3.5, -2, 30]]),
+  ...from(PADS, 'foot', [['m3-stack-c', 3.6, -3, 0]]),
   ...from(PADS, 'crag', Array.from({ length: 5 }, (_, i): [string, number, number, number, number] => ['m3-stack-a', Math.sin(i * 1.05 + 2.4) * 9.6, Math.cos(i * 1.05 + 2.4) * 9.6, i * 70, 0.8 + ((i * 3) % 5) * 0.1])),
   ...from(PADS, 'reef', [['m3-wall-end', -8, 5, 40], ['m3-wall-low', -5, 9, 20], ['m3-stack-a', 9, 4, 0, 0.9]]),
   ...from(PADS, 'landing', [['m3-rowboat', -6, -2, 100], ['m3-net', 6, 2, 60], ['m3-stack-a', 9, 6, 0]]),
@@ -163,8 +165,8 @@ function nature(g: Ground, put: Put, free: (x: number, z: number, room: number) 
       continue;
     }
     if (y > 3 && p < 0.014 + 0.6 * w && free(x, z, 2.8)) { put('m3-pine', x, z, ry, 0.8 + r(4) * 0.45, -0.1); continue; }
-    if (q < 0.014 && free(x, z, 2.6)) put(q < 0.005 ? 'm3-stack-a' : 'm3-stack-c', x, z, ry, 0.6 + r(4) * 0.5, -0.2);
-    else if (y < 3.2 && q < 0.04 && free(x, z, 2.2)) put('m3-drift', x, z, ry, 0.7 + r(4) * 0.4);
+    if (q < 0.014 && free(x, z, 2.6)) put(q < 0.005 ? 'm3-stack-a' : 'm3-stack-c', x, z, ry, 0.6 + r(4) * 0.5, -0.2 - steep * 0.7);
+    else if (y < 3.2 && q < 0.04 && free(x, z, 2.2)) put('m3-drift', x, z, ry, 0.7 + r(4) * 0.4, -0.7 * steep);
     else if (y > 3 && w > 0.3 && q < 0.3 && free(x, z, 1.4)) put('fern', x, z, ry, 0.8 + r(4) * 0.4);
   }
 }
