@@ -1,0 +1,23 @@
+{
+ "title": "The Tailor Above the Clouds",
+ "zh": "云上裁缝铺",
+ "game": "A dressing-up game. You have taken over a small wooden tailor's shop that stands on a cloud. Guests come up in a basket on a rope, tell where they are going and how they feel, and you choose cut, cloth, pattern, colours and trimmings, dress them, and take a picture at the place they are going to. Twelve guests, young and old, thin and stout, each with a small human story. There is also a free mode without guests.",
+ "player": "Someone who likes clothes and quiet evenings, taps a lot of swatches to see how they look, and stays for half an hour. Nothing is counted down, nothing can be lost.",
+ "mood": "High, bright, airy, unhurried; the care of somebody who works with their hands. Friendly humour, now and then a lump in the throat. Never sugary, never childish.",
+ "music": [
+  { "name": "shop", "seconds": 90, "what": "The shop: title, listening to guests, and above all the long quiet time of choosing cloth. Morning light over the clouds, hands busy, the head free. It is heard over and over for half an hour and must leave the player's own thoughts room; it must not annoy after the tenth time.", "zh": "云上的早晨" },
+  { "name": "out", "seconds": 60, "what": "The guest stands dressed at the place they longed to go to, and the picture is taken; also the album. The same shop, but the door has opened: wide, moved, happy, a little proud.", "zh": "出门去" }
+ ],
+ "effects": [
+  { "name": "tap", "seconds": 0.1, "often": "on every button", "what": "A fingertip on a padded cloth label. Small, soft, friendly.", "zh": "按钮" },
+  { "name": "cloth", "seconds": 0.35, "often": "every 3 s, the most frequent sound of the game", "what": "Another cloth or colour is laid on the guest: a length of cloth is shaken out softly. Light and pleasant, one never gets tired of it.", "count": 4, "zh": "换布料" },
+  { "name": "wear", "seconds": 0.45, "often": "every 10 s", "what": "The guest slips into another garment: a soft rustle and it sits.", "count": 3, "zh": "换衣服" },
+  { "name": "off", "seconds": 0.3, "often": "now and then", "what": "A garment goes back on the hanger.", "zh": "脱下" },
+  { "name": "word", "seconds": 0.2, "often": "every 4 s while somebody talks", "what": "The next thing somebody says. Almost not there.", "count": 3, "zh": "下一句话" },
+  { "name": "glad", "seconds": 0.8, "often": "two or three times for every guest", "what": "The guest has just noticed that one of their wishes is met: a small inner yes, warm, a little surprised. The best moment while dressing.", "zh": "合心意" },
+  { "name": "lift", "seconds": 1.8, "often": "once for every guest", "what": "The basket lift arrives at the edge of the cloud with the next guest: rope, wood, and the little shop bell at the door. Curiosity.", "zh": "客人来了" },
+  { "name": "photo", "seconds": 0.7, "often": "once for every guest", "what": "An old friendly wooden camera takes the picture. A precious moment, kept.", "zh": "拍照" },
+  { "name": "button", "seconds": 0.5, "often": "one to three times in a row at the end of a guest", "what": "One golden button is sewn onto the page as a sign of thanks. Each is heard a little higher than the one before (the game does that).", "zh": "金纽扣" },
+  { "name": "gift", "seconds": 1.6, "often": "once for every guest", "what": "A parcel comes back from the guest with a new cloth in it: string opened, paper, delight.", "zh": "收到新布料" }
+ ]
+}

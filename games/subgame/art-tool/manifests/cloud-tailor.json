@@ -1,0 +1,906 @@
+{
+ "style": "Soft hand-painted storybook fashion illustration, smooth gouache shading with clear gentle folds, even soft light from the upper left, clean silhouette. No outline, no text, no letters, no logo, no border, no cast shadow on the ground. Original design.",
+ "items": [
+  {
+   "name": "dummy",
+   "file": "../art-tool/build/cloud-tailor/fit/dummy.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "A full-length tailor's dummy of an adult person seen exactly from the front, standing upright and perfectly symmetrical: feet a little apart and pointing slightly outwards, both arms straight and held away from the body at about twenty degrees, open flat hands, slim neutral build, small plain egg-shaped head without a face, natural proportions about seven heads tall. The whole dummy, head, hands and feet included, is one flat, evenly lit, very saturated pure green (#00d040), smooth and matte with only the faintest shading. It wears nothing and has no details, no joints, no stand."
+  },
+  {
+   "name": "t-blouse",
+   "file": "../art-tool/build/cloud-tailor/fit/t-blouse.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "The same green tailor's dummy in exactly the same place, size and pose, now wearing only this one garment: a blouse with a small round collar, buttons down the front, short puffed sleeves gathered above the elbow, ending just below the waist with a neat straight hem. The garment is made of plain, unpatterned, very light warm grey cotton (almost white, with soft grey folds and seams), no other colour on it. Wherever the garment does not cover the dummy, the dummy stays the same flat pure green, also inside the neck opening and the sleeve ends. No green light on the cloth.",
+   "ref": "dummy",
+   "refUse": "same"
+  },
+  {
+   "name": "b-circle",
+   "file": "../art-tool/build/cloud-tailor/fit/b-circle.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "The same green tailor's dummy in exactly the same place, size and pose, now wearing only this one garment: a wide swinging circle skirt from the natural waist to just below the knee, with a narrow waistband and deep soft folds. The garment is made of plain, unpatterned, very light warm grey cotton (almost white, with soft grey folds and seams), no other colour on it. Wherever the garment does not cover the dummy, the dummy stays the same flat pure green, also inside the neck opening and the sleeve ends. No green light on the cloth.",
+   "ref": "dummy",
+   "refUse": "same"
+  },
+  {
+   "name": "d-gown",
+   "file": "../art-tool/build/cloud-tailor/fit/d-gown.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "The same green tailor's dummy in exactly the same place, size and pose, now wearing only this one garment: an elegant floor-length evening gown with a modest boat neckline, long narrow sleeves, a fitted waist and a skirt that widens softly down to the ankles. The garment is made of plain, unpatterned, very light warm grey cotton (almost white, with soft grey folds and seams), no other colour on it. Wherever the garment does not cover the dummy, the dummy stays the same flat pure green, also inside the neck opening and the sleeve ends. No green light on the cloth.",
+   "ref": "dummy",
+   "refUse": "same"
+  },
+  {
+   "name": "o-coat",
+   "file": "../art-tool/build/cloud-tailor/fit/o-coat.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "The same green tailor's dummy in exactly the same place, size and pose, now wearing only this one garment: a long tailored coat worn open at the front, wide lapels, long sleeves, reaching to mid-calf, the front of the body stays visible green between the two open sides. The garment is made of plain, unpatterned, very light warm grey cotton (almost white, with soft grey folds and seams), no other colour on it. Wherever the garment does not cover the dummy, the dummy stays the same flat pure green, also inside the neck opening and the sleeve ends. No green light on the cloth.",
+   "ref": "dummy",
+   "refUse": "same"
+  },
+  {
+   "name": "t-shirt",
+   "file": "../art-tool/build/cloud-tailor/fit/t-shirt.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "The same green tailor's dummy in exactly the same place, size and pose, now wearing only this one garment: a loose classic shirt with a pointed collar, a buttoned front, long sleeves with cuffs, ending at the hips with a gently curved hem. The garment is made of plain, unpatterned, very light warm grey cotton (almost white, with soft grey folds and seams), no other colour on it. Wherever the garment does not cover the dummy, the dummy stays the same flat pure green, also inside the neck opening and the sleeve ends. No green light on the cloth.",
+   "ref": "dummy",
+   "refUse": "same"
+  },
+  {
+   "name": "t-sweater",
+   "file": "../art-tool/build/cloud-tailor/fit/t-sweater.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "The same green tailor's dummy in exactly the same place, size and pose, now wearing only this one garment: a chunky knitted pullover with a round neck, long slightly loose sleeves and ribbed edges, ending at the hips; the knitted stitches are softly visible. The garment is made of plain, unpatterned, very light warm grey cotton (almost white, with soft grey folds and seams), no other colour on it. Wherever the garment does not cover the dummy, the dummy stays the same flat pure green, also inside the neck opening and the sleeve ends. No green light on the cloth.",
+   "ref": "dummy",
+   "refUse": "same"
+  },
+  {
+   "name": "t-roll",
+   "file": "../art-tool/build/cloud-tailor/fit/t-roll.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "The same green tailor's dummy in exactly the same place, size and pose, now wearing only this one garment: a fine close-fitting pullover with a high rolled collar and long narrow sleeves, ending at the hips. The garment is made of plain, unpatterned, very light warm grey cotton (almost white, with soft grey folds and seams), no other colour on it. Wherever the garment does not cover the dummy, the dummy stays the same flat pure green, also inside the neck opening and the sleeve ends. No green light on the cloth.",
+   "ref": "dummy",
+   "refUse": "same"
+  },
+  {
+   "name": "t-vest",
+   "file": "../art-tool/build/cloud-tailor/fit/t-vest.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "The same green tailor's dummy in exactly the same place, size and pose, now wearing only this one garment: a sleeveless tailored waistcoat, closed with five buttons, with a V-neck and two small pockets, ending in two soft points below the waist. The garment is made of plain, unpatterned, very light warm grey cotton (almost white, with soft grey folds and seams), no other colour on it. Wherever the garment does not cover the dummy, the dummy stays the same flat pure green, also inside the neck opening and the sleeve ends. No green light on the cloth.",
+   "ref": "dummy",
+   "refUse": "same"
+  },
+  {
+   "name": "t-wrap",
+   "file": "../art-tool/build/cloud-tailor/fit/t-wrap.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "The same green tailor's dummy in exactly the same place, size and pose, now wearing only this one garment: a crossed wrap top whose two front sides overlap in a V, tied with a narrow sash at the waist, with wide straight three-quarter sleeves, ending at the hips. The garment is made of plain, unpatterned, very light warm grey cotton (almost white, with soft grey folds and seams), no other colour on it. Wherever the garment does not cover the dummy, the dummy stays the same flat pure green, also inside the neck opening and the sleeve ends. No green light on the cloth.",
+   "ref": "dummy",
+   "refUse": "same"
+  },
+  {
+   "name": "t-smock",
+   "file": "../art-tool/build/cloud-tailor/fit/t-smock.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "The same green tailor's dummy in exactly the same place, size and pose, now wearing only this one garment: a loose smock blouse with a small gathered round neckline, long full balloon sleeves gathered at the wrists, ending at the hips. The garment is made of plain, unpatterned, very light warm grey cotton (almost white, with soft grey folds and seams), no other colour on it. Wherever the garment does not cover the dummy, the dummy stays the same flat pure green, also inside the neck opening and the sleeve ends. No green light on the cloth.",
+   "ref": "dummy",
+   "refUse": "same"
+  },
+  {
+   "name": "t-ruffle",
+   "file": "../art-tool/build/cloud-tailor/fit/t-ruffle.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "The same green tailor's dummy in exactly the same place, size and pose, now wearing only this one garment: an elegant blouse with a high standing collar, a soft vertical ruffle down the front, long sleeves with ruffled cuffs, ending just below the waist. The garment is made of plain, unpatterned, very light warm grey cotton (almost white, with soft grey folds and seams), no other colour on it. Wherever the garment does not cover the dummy, the dummy stays the same flat pure green, also inside the neck opening and the sleeve ends. No green light on the cloth.",
+   "ref": "dummy",
+   "refUse": "same"
+  },
+  {
+   "name": "b-pleat",
+   "file": "../art-tool/build/cloud-tailor/fit/b-pleat.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "The same green tailor's dummy in exactly the same place, size and pose, now wearing only this one garment: a knee-length skirt with crisp narrow knife pleats all round and a narrow waistband. The garment is made of plain, unpatterned, very light warm grey cotton (almost white, with soft grey folds and seams), no other colour on it. Wherever the garment does not cover the dummy, the dummy stays the same flat pure green, also inside the neck opening and the sleeve ends. No green light on the cloth.",
+   "ref": "dummy",
+   "refUse": "same"
+  },
+  {
+   "name": "b-long",
+   "file": "../art-tool/build/cloud-tailor/fit/b-long.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "The same green tailor's dummy in exactly the same place, size and pose, now wearing only this one garment: a long gathered skirt from the natural waist down to the ankles, soft and full, with a narrow waistband. The garment is made of plain, unpatterned, very light warm grey cotton (almost white, with soft grey folds and seams), no other colour on it. Wherever the garment does not cover the dummy, the dummy stays the same flat pure green, also inside the neck opening and the sleeve ends. No green light on the cloth.",
+   "ref": "dummy",
+   "refUse": "same"
+  },
+  {
+   "name": "b-straight",
+   "file": "../art-tool/build/cloud-tailor/fit/b-straight.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "The same green tailor's dummy in exactly the same place, size and pose, now wearing only this one garment: a straight narrow skirt from the natural waist to the middle of the calves, with a narrow waistband. The garment is made of plain, unpatterned, very light warm grey cotton (almost white, with soft grey folds and seams), no other colour on it. Wherever the garment does not cover the dummy, the dummy stays the same flat pure green, also inside the neck opening and the sleeve ends. No green light on the cloth.",
+   "ref": "dummy",
+   "refUse": "same"
+  },
+  {
+   "name": "b-wide",
+   "file": "../art-tool/build/cloud-tailor/fit/b-wide.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "The same green tailor's dummy in exactly the same place, size and pose, now wearing only this one garment: wide flowing trousers from the natural waist to the ankles, with a narrow waistband and one pressed fold down each leg. The garment is made of plain, unpatterned, very light warm grey cotton (almost white, with soft grey folds and seams), no other colour on it. Wherever the garment does not cover the dummy, the dummy stays the same flat pure green, also inside the neck opening and the sleeve ends. No green light on the cloth.",
+   "ref": "dummy",
+   "refUse": "same"
+  },
+  {
+   "name": "b-slim",
+   "file": "../art-tool/build/cloud-tailor/fit/b-slim.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "The same green tailor's dummy in exactly the same place, size and pose, now wearing only this one garment: slim straight trousers from the natural waist to the ankles, with a narrow waistband and slanting pockets. The garment is made of plain, unpatterned, very light warm grey cotton (almost white, with soft grey folds and seams), no other colour on it. Wherever the garment does not cover the dummy, the dummy stays the same flat pure green, also inside the neck opening and the sleeve ends. No green light on the cloth.",
+   "ref": "dummy",
+   "refUse": "same"
+  },
+  {
+   "name": "b-knicker",
+   "file": "../art-tool/build/cloud-tailor/fit/b-knicker.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "The same green tailor's dummy in exactly the same place, size and pose, now wearing only this one garment: full knickerbocker trousers from the natural waist, gathered into bands just below the knees. The garment is made of plain, unpatterned, very light warm grey cotton (almost white, with soft grey folds and seams), no other colour on it. Wherever the garment does not cover the dummy, the dummy stays the same flat pure green, also inside the neck opening and the sleeve ends. No green light on the cloth.",
+   "ref": "dummy",
+   "refUse": "same"
+  },
+  {
+   "name": "b-tier",
+   "file": "../art-tool/build/cloud-tailor/fit/b-tier.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "The same green tailor's dummy in exactly the same place, size and pose, now wearing only this one garment: a skirt of three gathered tiers, one below the other, from the natural waist to the middle of the calves, with a narrow waistband. The garment is made of plain, unpatterned, very light warm grey cotton (almost white, with soft grey folds and seams), no other colour on it. Wherever the garment does not cover the dummy, the dummy stays the same flat pure green, also inside the neck opening and the sleeve ends. No green light on the cloth.",
+   "ref": "dummy",
+   "refUse": "same"
+  },
+  {
+   "name": "d-shirt",
+   "file": "../art-tool/build/cloud-tailor/fit/d-shirt.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "The same green tailor's dummy in exactly the same place, size and pose, now wearing only this one garment: a shirt dress with a small pointed collar, a buttoned front, elbow-length sleeves, a belt of the same cloth at the waist and an A-line skirt to just below the knees. The garment is made of plain, unpatterned, very light warm grey cotton (almost white, with soft grey folds and seams), no other colour on it. Wherever the garment does not cover the dummy, the dummy stays the same flat pure green, also inside the neck opening and the sleeve ends. No green light on the cloth.",
+   "ref": "dummy",
+   "refUse": "same"
+  },
+  {
+   "name": "d-robe",
+   "file": "../art-tool/build/cloud-tailor/fit/d-robe.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "The same green tailor's dummy in exactly the same place, size and pose, now wearing only this one garment: a long crossed robe whose two front sides overlap in a V, with wide hanging straight sleeves to the wrists and a broad sash at the waist, reaching to the ankles. The garment is made of plain, unpatterned, very light warm grey cotton (almost white, with soft grey folds and seams), no other colour on it. Wherever the garment does not cover the dummy, the dummy stays the same flat pure green, also inside the neck opening and the sleeve ends. No green light on the cloth.",
+   "ref": "dummy",
+   "refUse": "same"
+  },
+  {
+   "name": "d-swing",
+   "file": "../art-tool/build/cloud-tailor/fit/d-swing.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "The same green tailor's dummy in exactly the same place, size and pose, now wearing only this one garment: a simple swinging dress falling loosely from the shoulders to the knees like a bell, with a small round neck and short straight sleeves. The garment is made of plain, unpatterned, very light warm grey cotton (almost white, with soft grey folds and seams), no other colour on it. Wherever the garment does not cover the dummy, the dummy stays the same flat pure green, also inside the neck opening and the sleeve ends. No green light on the cloth.",
+   "ref": "dummy",
+   "refUse": "same"
+  },
+  {
+   "name": "d-tier",
+   "file": "../art-tool/build/cloud-tailor/fit/d-tier.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "The same green tailor's dummy in exactly the same place, size and pose, now wearing only this one garment: a romantic dress with a square neckline, short puffed sleeves, a fitted bodice and a skirt of four gathered tiers to the ankles. The garment is made of plain, unpatterned, very light warm grey cotton (almost white, with soft grey folds and seams), no other colour on it. Wherever the garment does not cover the dummy, the dummy stays the same flat pure green, also inside the neck opening and the sleeve ends. No green light on the cloth.",
+   "ref": "dummy",
+   "refUse": "same"
+  },
+  {
+   "name": "d-overall",
+   "file": "../art-tool/build/cloud-tailor/fit/d-overall.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "The same green tailor's dummy in exactly the same place, size and pose, now wearing only this one garment: a one-piece overall with long wide trouser legs, a buttoned front, a small collar, long sleeves with cuffs and a belt of the same cloth at the waist. The garment is made of plain, unpatterned, very light warm grey cotton (almost white, with soft grey folds and seams), no other colour on it. Wherever the garment does not cover the dummy, the dummy stays the same flat pure green, also inside the neck opening and the sleeve ends. No green light on the cloth.",
+   "ref": "dummy",
+   "refUse": "same"
+  },
+  {
+   "name": "o-jacket",
+   "file": "../art-tool/build/cloud-tailor/fit/o-jacket.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "The same green tailor's dummy in exactly the same place, size and pose, now wearing only this one garment: a short fitted jacket worn open at the front, with small lapels and long sleeves, ending at the waist; the front of the body stays visible green between the two open sides. The garment is made of plain, unpatterned, very light warm grey cotton (almost white, with soft grey folds and seams), no other colour on it. Wherever the garment does not cover the dummy, the dummy stays the same flat pure green, also inside the neck opening and the sleeve ends. No green light on the cloth.",
+   "ref": "dummy",
+   "refUse": "same"
+  },
+  {
+   "name": "o-cape",
+   "file": "../art-tool/build/cloud-tailor/fit/o-cape.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "The same green tailor's dummy in exactly the same place, size and pose, now wearing only this one garment: a wide travelling cape with a small collar, closed down the front with three buttons, falling from the shoulders to the knees and covering the arms down to the hands. The garment is made of plain, unpatterned, very light warm grey cotton (almost white, with soft grey folds and seams), no other colour on it. Wherever the garment does not cover the dummy, the dummy stays the same flat pure green, also inside the neck opening and the sleeve ends. No green light on the cloth.",
+   "ref": "dummy",
+   "refUse": "same"
+  },
+  {
+   "name": "o-cardigan",
+   "file": "../art-tool/build/cloud-tailor/fit/o-cardigan.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "The same green tailor's dummy in exactly the same place, size and pose, now wearing only this one garment: a long soft knitted cardigan worn open at the front, long sleeves, two patch pockets, reaching to the knees; the front of the body stays visible green between the two open sides. The garment is made of plain, unpatterned, very light warm grey cotton (almost white, with soft grey folds and seams), no other colour on it. Wherever the garment does not cover the dummy, the dummy stays the same flat pure green, also inside the neck opening and the sleeve ends. No green light on the cloth.",
+   "ref": "dummy",
+   "refUse": "same"
+  },
+  {
+   "name": "o-shawl",
+   "file": "../art-tool/build/cloud-tailor/fit/o-shawl.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "The same green tailor's dummy in exactly the same place, size and pose, now wearing only this one garment: a large soft triangular shawl laid round the shoulders and upper arms, its two ends hanging down in front of the chest, with a short fringe. The garment is made of plain, unpatterned, very light warm grey cotton (almost white, with soft grey folds and seams), no other colour on it. Wherever the garment does not cover the dummy, the dummy stays the same flat pure green, also inside the neck opening and the sleeve ends. No green light on the cloth.",
+   "ref": "dummy",
+   "refUse": "same"
+  },
+  {
+   "name": "s-boots",
+   "file": "../art-tool/build/cloud-tailor/fit/s-boots.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "The same green tailor's dummy in exactly the same place, size and pose, now wearing only this one garment: a pair of ankle boots with laces and a low heel. Nothing else is worn: legs and body stay green. The garment is made of plain, unpatterned, very light warm grey cotton (almost white, with soft grey folds and seams), no other colour on it. Wherever the garment does not cover the dummy, the dummy stays the same flat pure green, also inside the neck opening and the sleeve ends. No green light on the cloth.",
+   "ref": "dummy",
+   "refUse": "same"
+  },
+  {
+   "name": "s-tall",
+   "file": "../art-tool/build/cloud-tailor/fit/s-tall.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "The same green tailor's dummy in exactly the same place, size and pose, now wearing only this one garment: a pair of soft tall boots reaching to just below the knees, with a low heel. Nothing else is worn: legs and body stay green. The garment is made of plain, unpatterned, very light warm grey cotton (almost white, with soft grey folds and seams), no other colour on it. Wherever the garment does not cover the dummy, the dummy stays the same flat pure green, also inside the neck opening and the sleeve ends. No green light on the cloth.",
+   "ref": "dummy",
+   "refUse": "same"
+  },
+  {
+   "name": "s-strap",
+   "file": "../art-tool/build/cloud-tailor/fit/s-strap.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "The same green tailor's dummy in exactly the same place, size and pose, now wearing only this one garment: a pair of low round-toed shoes with one strap over the instep. Nothing else is worn: legs and body stay green. The garment is made of plain, unpatterned, very light warm grey cotton (almost white, with soft grey folds and seams), no other colour on it. Wherever the garment does not cover the dummy, the dummy stays the same flat pure green, also inside the neck opening and the sleeve ends. No green light on the cloth.",
+   "ref": "dummy",
+   "refUse": "same"
+  },
+  {
+   "name": "s-lace",
+   "file": "../art-tool/build/cloud-tailor/fit/s-lace.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "The same green tailor's dummy in exactly the same place, size and pose, now wearing only this one garment: a pair of classic flat lace-up shoes. Nothing else is worn: legs and body stay green. The garment is made of plain, unpatterned, very light warm grey cotton (almost white, with soft grey folds and seams), no other colour on it. Wherever the garment does not cover the dummy, the dummy stays the same flat pure green, also inside the neck opening and the sleeve ends. No green light on the cloth.",
+   "ref": "dummy",
+   "refUse": "same"
+  },
+  {
+   "name": "h-brim",
+   "file": "../art-tool/build/cloud-tailor/fit/h-brim.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "The same green tailor's dummy in exactly the same place, size and pose, now wearing only this one garment: a wide-brimmed sun hat with a round crown and a ribbon band, sitting on top of the head and leaving the front of the face free. Nothing else is worn. The garment is made of plain, unpatterned, very light warm grey cotton (almost white, with soft grey folds and seams), no other colour on it. Wherever the garment does not cover the dummy, the dummy stays the same flat pure green, also inside the neck opening and the sleeve ends. No green light on the cloth.",
+   "ref": "dummy",
+   "refUse": "same"
+  },
+  {
+   "name": "h-beret",
+   "file": "../art-tool/build/cloud-tailor/fit/h-beret.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "The same green tailor's dummy in exactly the same place, size and pose, now wearing only this one garment: a soft round beret, sitting on top of the head slightly to one side, leaving the face free. Nothing else is worn. The garment is made of plain, unpatterned, very light warm grey cotton (almost white, with soft grey folds and seams), no other colour on it. Wherever the garment does not cover the dummy, the dummy stays the same flat pure green, also inside the neck opening and the sleeve ends. No green light on the cloth.",
+   "ref": "dummy",
+   "refUse": "same"
+  },
+  {
+   "name": "h-knit",
+   "file": "../art-tool/build/cloud-tailor/fit/h-knit.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "The same green tailor's dummy in exactly the same place, size and pose, now wearing only this one garment: a knitted cap with a folded edge, sitting on the head down to the forehead, leaving the face free. Nothing else is worn. The garment is made of plain, unpatterned, very light warm grey cotton (almost white, with soft grey folds and seams), no other colour on it. Wherever the garment does not cover the dummy, the dummy stays the same flat pure green, also inside the neck opening and the sleeve ends. No green light on the cloth.",
+   "ref": "dummy",
+   "refUse": "same"
+  },
+  {
+   "name": "h-felt",
+   "file": "../art-tool/build/cloud-tailor/fit/h-felt.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "The same green tailor's dummy in exactly the same place, size and pose, now wearing only this one garment: a felt hat with a dented crown, a medium brim and a ribbon band, sitting on top of the head, leaving the face free. Nothing else is worn. The garment is made of plain, unpatterned, very light warm grey cotton (almost white, with soft grey folds and seams), no other colour on it. Wherever the garment does not cover the dummy, the dummy stays the same flat pure green, also inside the neck opening and the sleeve ends. No green light on the cloth.",
+   "ref": "dummy",
+   "refUse": "same"
+  },
+  {
+   "name": "n-scarf",
+   "file": "../art-tool/build/cloud-tailor/fit/n-scarf.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "The same green tailor's dummy in exactly the same place, size and pose, now wearing only this one garment: a long knitted scarf wound once round the neck, both ends hanging down in front to the waist. Nothing else is worn. The garment is made of plain, unpatterned, very light warm grey cotton (almost white, with soft grey folds and seams), no other colour on it. Wherever the garment does not cover the dummy, the dummy stays the same flat pure green, also inside the neck opening and the sleeve ends. No green light on the cloth.",
+   "ref": "dummy",
+   "refUse": "same"
+  },
+  {
+   "name": "n-bow",
+   "file": "../art-tool/build/cloud-tailor/fit/n-bow.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "The same green tailor's dummy in exactly the same place, size and pose, now wearing only this one garment: a large soft silk bow tied at the throat, its two loops as wide as the neck is high, two short ends hanging down. Nothing else is worn. The garment is made of plain, unpatterned, very light warm grey cotton (almost white, with soft grey folds and seams), no other colour on it. Wherever the garment does not cover the dummy, the dummy stays the same flat pure green, also inside the neck opening and the sleeve ends. No green light on the cloth.",
+   "ref": "dummy",
+   "refUse": "same"
+  },
+  {
+   "name": "p-linnet",
+   "file": "../art-tool/build/cloud-tailor/fit/p-linnet.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "A person drawn in exactly the same pose, place, size and proportions of the body as the green dummy in the picture, seen from the front, the arms held away from the body in the same way: a slim woman of about twenty-five with light brown skin, freckles, dark red hair pinned up in a loose bun. wearing only plain simple underclothes for a fitting at the tailor's: a cream sleeveless scoop-neck undershirt and loose cream shorts to the middle of the thighs. Barefoot, empty open hands. The hair is short or pinned up close to the head and does not touch the shoulders. A friendly calm face looking at the viewer, mouth closed. Natural skin and hair colours, nothing green.",
+   "ref": "dummy",
+   "refUse": "cast"
+  },
+  {
+   "name": "p-baltasar",
+   "file": "../art-tool/build/cloud-tailor/fit/p-baltasar.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "A person drawn in exactly the same pose, place, size and proportions of the body as the green dummy in the picture, seen from the front, the arms held away from the body in the same way: a stout round-bellied man of about sixty with broad hips and full arms, pink skin, a short grey beard and thin grey hair. wearing only plain simple underclothes for a fitting at the tailor's: a cream sleeveless scoop-neck undershirt and loose cream shorts to the middle of the thighs. Barefoot, empty open hands. The hair is short or pinned up close to the head and does not touch the shoulders. A friendly calm face looking at the viewer, mouth closed. Natural skin and hair colours, nothing green.",
+   "ref": "dummy",
+   "refUse": "cast"
+  },
+  {
+   "name": "p-imara",
+   "file": "../art-tool/build/cloud-tailor/fit/p-imara.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "A person drawn in exactly the same pose, place, size and proportions of the body as the green dummy in the picture, seen from the front, the arms held away from the body in the same way: a tall slender woman of about seventy with deep brown skin, very short white hair, high cheekbones and an upright bearing. wearing only plain simple underclothes for a fitting at the tailor's: a cream sleeveless scoop-neck undershirt and loose cream shorts to the middle of the thighs. Barefoot, empty open hands. The hair is short or pinned up close to the head and does not touch the shoulders. A friendly calm face looking at the viewer, mouth closed. Natural skin and hair colours, nothing green.",
+   "ref": "dummy",
+   "refUse": "cast"
+  },
+  {
+   "name": "k-flower",
+   "file": "../art-tool/build/cloud-tailor/fit/k-flower.png",
+   "size": [
+    512,
+    512
+   ],
+   "prompt": "A seamless textile pattern in flat silhouettes on a pure black ground: scattered five-petalled blossoms in several sizes in pure red (#ff0000), small leaves and thin curved stems between them in pure blue (#0000ff). Only these three flat colours, crisp edges, no shading, airy spacing, about eight blossoms across the picture.",
+   "wrap": true,
+   "transparent": false,
+   "plain": true
+  },
+  {
+   "name": "p-teo",
+   "file": "../art-tool/build/cloud-tailor/fit/p-teo.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "A person drawn in exactly the same pose, place, size and proportions of the body as the green dummy in the picture, seen from the front, the arms held away from the body in the same way: an athletic man of about thirty with warm brown skin, short curly black hair and a cheerful face; his left leg below the knee is a slim modern walking prosthesis with a plain foot, in exactly the place of the dummy's leg. wearing only plain simple underclothes for a fitting at the tailor's: a cream sleeveless scoop-neck undershirt and loose cream shorts to the middle of the thighs. Barefoot, empty open hands. The hair is short or pinned up close to the head and does not touch the shoulders. A friendly calm face looking at the viewer, mouth closed. Natural skin and hair colours, nothing green.",
+   "ref": "dummy",
+   "refUse": "cast"
+  },
+  {
+   "name": "p-halla",
+   "file": "../art-tool/build/cloud-tailor/fit/p-halla.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "A person drawn in exactly the same pose, place, size and proportions of the body as the green dummy in the picture, seen from the front, the arms held away from the body in the same way: a large heavy woman of about fifty-five with full round arms, a broad belly and wide hips, weather-tanned fair skin, short wavy blond-grey hair, laughter lines. wearing only plain simple underclothes for a fitting at the tailor's: a cream sleeveless scoop-neck undershirt and loose cream shorts to the middle of the thighs. Barefoot, empty open hands. The hair is short or pinned up close to the head and does not touch the shoulders. A friendly calm face looking at the viewer, mouth closed. Natural skin and hair colours, nothing green.",
+   "ref": "dummy",
+   "refUse": "cast"
+  },
+  {
+   "name": "p-wen",
+   "file": "../art-tool/build/cloud-tailor/fit/p-wen.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "A person drawn in exactly the same pose, place, size and proportions of the body as the green dummy in the picture, seen from the front, the arms held away from the body in the same way: a lean East Asian man of about forty-five who is blind: his eyes are gently closed, short black hair with grey temples, an attentive soft smile. wearing only plain simple underclothes for a fitting at the tailor's: a cream sleeveless scoop-neck undershirt and loose cream shorts to the middle of the thighs. Barefoot, empty open hands. The hair is short or pinned up close to the head and does not touch the shoulders. A friendly calm face looking at the viewer, mouth closed. Natural skin and hair colours, nothing green.",
+   "ref": "dummy",
+   "refUse": "cast"
+  },
+  {
+   "name": "p-oskar",
+   "file": "../art-tool/build/cloud-tailor/fit/p-oskar.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "A person drawn in exactly the same pose, place, size and proportions of the body as the green dummy in the picture, seen from the front, the arms held away from the body in the same way: a lanky shy young man of about twenty-two with pale skin, tousled light brown hair, big ears and a hesitant smile. wearing only plain simple underclothes for a fitting at the tailor's: a cream sleeveless scoop-neck undershirt and loose cream shorts to the middle of the thighs. Barefoot, empty open hands. The hair is short or pinned up close to the head and does not touch the shoulders. A friendly calm face looking at the viewer, mouth closed. Natural skin and hair colours, nothing green.",
+   "ref": "dummy",
+   "refUse": "cast"
+  },
+  {
+   "name": "p-suzu",
+   "file": "../art-tool/build/cloud-tailor/fit/p-suzu.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "A person drawn in exactly the same pose, place, size and proportions of the body as the green dummy in the picture, seen from the front, the arms held away from the body in the same way: a small slight Japanese woman of about eighty with fine wrinkles, white hair pinned up in a neat bun and bright eyes. wearing only plain simple underclothes for a fitting at the tailor's: a cream sleeveless scoop-neck undershirt and loose cream shorts to the middle of the thighs. Barefoot, empty open hands. The hair is short or pinned up close to the head and does not touch the shoulders. A friendly calm face looking at the viewer, mouth closed. Natural skin and hair colours, nothing green.",
+   "ref": "dummy",
+   "refUse": "cast"
+  },
+  {
+   "name": "p-kofi",
+   "file": "../art-tool/build/cloud-tailor/fit/p-kofi.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "A person drawn in exactly the same pose, place, size and proportions of the body as the green dummy in the picture, seen from the front, the arms held away from the body in the same way: a broad-shouldered West African man of about sixty with very dark skin, a shaved head, a short white beard and a calm look. wearing only plain simple underclothes for a fitting at the tailor's: a cream sleeveless scoop-neck undershirt and loose cream shorts to the middle of the thighs. Barefoot, empty open hands. The hair is short or pinned up close to the head and does not touch the shoulders. A friendly calm face looking at the viewer, mouth closed. Natural skin and hair colours, nothing green.",
+   "ref": "dummy",
+   "refUse": "cast"
+  },
+  {
+   "name": "p-ren",
+   "file": "../art-tool/build/cloud-tailor/fit/p-ren.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "A person drawn in exactly the same pose, place, size and proportions of the body as the green dummy in the picture, seen from the front, the arms held away from the body in the same way: a slender androgynous person of about twenty-eight with light olive skin and short hair dyed copper orange, one eyebrow raised in fun. wearing only plain simple underclothes for a fitting at the tailor's: a cream sleeveless scoop-neck undershirt and loose cream shorts to the middle of the thighs. Barefoot, empty open hands. The hair is short or pinned up close to the head and does not touch the shoulders. A friendly calm face looking at the viewer, mouth closed. Natural skin and hair colours, nothing green.",
+   "ref": "dummy",
+   "refUse": "cast"
+  },
+  {
+   "name": "p-priya",
+   "file": "../art-tool/build/cloud-tailor/fit/p-priya.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "A person drawn in exactly the same pose, place, size and proportions of the body as the green dummy in the picture, seen from the front, the arms held away from the body in the same way: a sturdy South Asian woman of about thirty-eight with brown skin, strong arms, black hair in a tight bun and a confident look. wearing only plain simple underclothes for a fitting at the tailor's: a cream sleeveless scoop-neck undershirt and loose cream shorts to the middle of the thighs. Barefoot, empty open hands. The hair is short or pinned up close to the head and does not touch the shoulders. A friendly calm face looking at the viewer, mouth closed. Natural skin and hair colours, nothing green.",
+   "ref": "dummy",
+   "refUse": "cast"
+  },
+  {
+   "name": "p-veshka",
+   "file": "../art-tool/build/cloud-tailor/fit/p-veshka.png",
+   "size": [
+    700,
+    1400
+   ],
+   "prompt": "A person drawn in exactly the same pose, place, size and proportions of the body as the green dummy in the picture, seen from the front, the arms held away from the body in the same way: an old tailor woman of about seventy-six, thin and a little bony, with olive wrinkled skin, silver hair cropped short, a silver pin-like earring and a sharp but kind look. wearing only plain simple underclothes for a fitting at the tailor's: a cream sleeveless scoop-neck undershirt and loose cream shorts to the middle of the thighs. Barefoot, empty open hands. The hair is short or pinned up close to the head and does not touch the shoulders. A friendly calm face looking at the viewer, mouth closed. Natural skin and hair colours, nothing green.",
+   "ref": "dummy",
+   "refUse": "cast"
+  },
+  {
+   "name": "k-leaf",
+   "file": "../art-tool/build/cloud-tailor/fit/k-leaf.png",
+   "size": [
+    512,
+    512
+   ],
+   "prompt": "A seamless textile pattern in flat silhouettes on a pure black ground: scattered simple leaf sprigs turned in different directions, leaves in pure red (#ff0000), a few small round berries in pure blue (#0000ff), about nine sprigs across the picture. Only these three flat colours, crisp edges, no shading, airy spacing.",
+   "wrap": true,
+   "transparent": false,
+   "plain": true
+  },
+  {
+   "name": "k-bird",
+   "file": "../art-tool/build/cloud-tailor/fit/k-bird.png",
+   "size": [
+    512,
+    512
+   ],
+   "prompt": "A seamless textile pattern in flat silhouettes on a pure black ground: small flying swallows in several directions in pure red (#ff0000), tiny three-dot groups between them in pure blue (#0000ff), about ten birds across the picture. Only these three flat colours, crisp edges, no shading, airy spacing.",
+   "wrap": true,
+   "transparent": false,
+   "plain": true
+  },
+  {
+   "name": "k-star",
+   "file": "../art-tool/build/cloud-tailor/fit/k-star.png",
+   "size": [
+    512,
+    512
+   ],
+   "prompt": "A seamless textile pattern in flat silhouettes on a pure black ground: scattered hand-cut five-pointed stars of three sizes in pure red (#ff0000), tiny dots between them in pure blue (#0000ff), about twelve stars across the picture. Only these three flat colours, crisp edges, no shading, airy spacing.",
+   "wrap": true,
+   "transparent": false,
+   "plain": true
+  },
+  {
+   "name": "k-cloud",
+   "file": "../art-tool/build/cloud-tailor/fit/k-cloud.png",
+   "size": [
+    512,
+    512
+   ],
+   "prompt": "A seamless textile pattern in flat silhouettes on a pure black ground: small rounded curling clouds in pure red (#ff0000), thin short curved wind lines between them in pure blue (#0000ff), about nine clouds across the picture. Only these three flat colours, crisp edges, no shading, airy spacing.",
+   "wrap": true,
+   "transparent": false,
+   "plain": true
+  },
+  {
+   "name": "k-fish",
+   "file": "../art-tool/build/cloud-tailor/fit/k-fish.png",
+   "size": [
+    512,
+    512
+   ],
+   "prompt": "A seamless textile pattern in flat silhouettes on a pure black ground: small simple fish swimming in rows in alternate directions in pure red (#ff0000), tiny bubbles in pure blue (#0000ff), about ten fish across the picture. Only these three flat colours, crisp edges, no shading, airy spacing.",
+   "wrap": true,
+   "transparent": false,
+   "plain": true
+  },
+  {
+   "name": "k-wave",
+   "file": "../art-tool/build/cloud-tailor/fit/k-wave.png",
+   "size": [
+    512,
+    512
+   ],
+   "prompt": "A seamless textile pattern in flat silhouettes on a pure black ground: rows of overlapping rounded fish-scale waves drawn as concentric arcs in pure red (#ff0000) lines, one small dot in the middle of each scale in pure blue (#0000ff), eight scales across the picture. Only these three flat colours, crisp edges, no shading, airy spacing.",
+   "wrap": true,
+   "transparent": false,
+   "plain": true
+  },
+  {
+   "name": "title",
+   "file": "../art-tool/build/cloud-tailor/fit/title.png",
+   "size": [
+    760,
+    1400
+   ],
+   "prompt": "Hand-painted storybook gouache scenery in light airy colours, soft visible brushwork, slightly hazy and quiet in the middle where a person will stand later. Seen straight from the front at eye level, with empty even ground in the lowest quarter. Nobody there, no figures, no animals near, no text, no letters. High above a sea of clouds at early morning: a small crooked wooden tailor's shop with a round window and a big blue door stands on a soft white cloud, coloured lengths of cloth hang on a long washing line from its roof far into the sky, a rope lift with a basket at its side. The shop is in the lower half; the upper third is empty pale sky.",
+   "transparent": false
+  },
+  {
+   "name": "bg-shop",
+   "file": "../art-tool/build/cloud-tailor/fit/bg-shop.png",
+   "size": [
+    760,
+    1400
+   ],
+   "prompt": "Hand-painted storybook gouache scenery in light airy colours, soft visible brushwork, slightly hazy and quiet in the middle where a person will stand later. Seen straight from the front at eye level, with empty even ground in the lowest quarter. Nobody there, no figures, no animals near, no text, no letters. The inside of a small wooden tailor's shop: shelves with many rolled bolts of coloured cloth left and right, a big round window in the middle with bright clouds outside, a worn wooden floor, a cutting table at the left edge, warm morning light.",
+   "transparent": false
+  },
+  {
+   "name": "bg-fit",
+   "file": "../art-tool/build/cloud-tailor/fit/bg-fit.png",
+   "size": [
+    760,
+    1400
+   ],
+   "prompt": "Hand-painted storybook gouache scenery in light airy colours, soft visible brushwork, slightly hazy and quiet in the middle where a person will stand later. Seen straight from the front at eye level, with empty even ground in the lowest quarter. Nobody there, no figures, no animals near, no text, no letters. A quiet fitting corner in a tailor's shop: a plain wall in very pale blue-grey plaster, a simple large cream curtain at the left edge, a tall narrow window at the right edge, a low round wooden platform on the floor in the middle for the person to stand on. Very plain and calm behind the middle.",
+   "transparent": false
+  },
+  {
+   "name": "at-ridge",
+   "file": "../art-tool/build/cloud-tailor/fit/at-ridge.png",
+   "size": [
+    760,
+    1400
+   ],
+   "prompt": "Hand-painted storybook gouache scenery in light airy colours, soft visible brushwork, slightly hazy and quiet in the middle where a person will stand later. Seen straight from the front at eye level, with empty even ground in the lowest quarter. Nobody there, no figures, no animals near, no text, no letters. A lonely wind-measuring station on a bare mountain ridge in cold clear morning light: a small stone hut and a slim mast with turning cups far at the right, a sea of clouds below, first snow on the grass.",
+   "transparent": false
+  },
+  {
+   "name": "at-orchard",
+   "file": "../art-tool/build/cloud-tailor/fit/at-orchard.png",
+   "size": [
+    760,
+    1400
+   ],
+   "prompt": "Hand-painted storybook gouache scenery in light airy colours, soft visible brushwork, slightly hazy and quiet in the middle where a person will stand later. Seen straight from the front at eye level, with empty even ground in the lowest quarter. Nobody there, no figures, no animals near, no text, no letters. A wedding in a blossoming apple orchard: long tables with white cloths and glasses far at the sides, paper garlands between the trees, a flower arch in the middle distance, late afternoon sun.",
+   "transparent": false
+  },
+  {
+   "name": "at-concert",
+   "file": "../art-tool/build/cloud-tailor/fit/at-concert.png",
+   "size": [
+    760,
+    1400
+   ],
+   "prompt": "Hand-painted storybook gouache scenery in light airy colours, soft visible brushwork, slightly hazy and quiet in the middle where a person will stand later. Seen straight from the front at eye level, with empty even ground in the lowest quarter. Nobody there, no figures, no animals near, no text, no letters. The empty stage of an old concert hall: rows of music stands and chairs in a half circle behind, warm golden lamps, dark red curtain folds at both edges, a low conductor's step.",
+   "transparent": false
+  },
+  {
+   "name": "at-hill",
+   "file": "../art-tool/build/cloud-tailor/fit/at-hill.png",
+   "size": [
+    760,
+    1400
+   ],
+   "prompt": "Hand-painted storybook gouache scenery in light airy colours, soft visible brushwork, slightly hazy and quiet in the middle where a person will stand later. Seen straight from the front at eye level, with empty even ground in the lowest quarter. Nobody there, no figures, no animals near, no text, no letters. A round grassy hilltop at a harvest dance in golden evening light: straw bales and lanterns on poles at the sides, a trodden round dance floor of short grass, wide fields and mountains behind.",
+   "transparent": false
+  },
+  {
+   "name": "at-beach",
+   "file": "../art-tool/build/cloud-tailor/fit/at-beach.png",
+   "size": [
+    760,
+    1400
+   ],
+   "prompt": "Hand-painted storybook gouache scenery in light airy colours, soft visible brushwork, slightly hazy and quiet in the middle where a person will stand later. Seen straight from the front at eye level, with empty even ground in the lowest quarter. Nobody there, no figures, no animals near, no text, no letters. A wide pale sandy beach at noon with a calm turquoise sea, a small wooden bathing hut and a striped parasol far at the left, a few white clouds.",
+   "transparent": false
+  },
+  {
+   "name": "at-glasshouse",
+   "file": "../art-tool/build/cloud-tailor/fit/at-glasshouse.png",
+   "size": [
+    760,
+    1400
+   ],
+   "prompt": "Hand-painted storybook gouache scenery in light airy colours, soft visible brushwork, slightly hazy and quiet in the middle where a person will stand later. Seen straight from the front at eye level, with empty even ground in the lowest quarter. Nobody there, no figures, no animals near, no text, no letters. The inside of an old tall glasshouse full of large leaves and white and yellow flowers at both sides, a path of old tiles in the middle, soft green filtered light.",
+   "transparent": false
+  },
+  {
+   "name": "at-market",
+   "file": "../art-tool/build/cloud-tailor/fit/at-market.png",
+   "size": [
+    760,
+    1400
+   ],
+   "prompt": "Hand-painted storybook gouache scenery in light airy colours, soft visible brushwork, slightly hazy and quiet in the middle where a person will stand later. Seen straight from the front at eye level, with empty even ground in the lowest quarter. Nobody there, no figures, no animals near, no text, no letters. A night market in a narrow old street: stalls with coloured awnings at both sides, strings of warm lamps above, a tiny empty wooden stage in the middle, deep blue evening sky.",
+   "transparent": false
+  },
+  {
+   "name": "at-tram",
+   "file": "../art-tool/build/cloud-tailor/fit/at-tram.png",
+   "size": [
+    760,
+    1400
+   ],
+   "prompt": "Hand-painted storybook gouache scenery in light airy colours, soft visible brushwork, slightly hazy and quiet in the middle where a person will stand later. Seen straight from the front at eye level, with empty even ground in the lowest quarter. Nobody there, no figures, no animals near, no text, no letters. A quiet old tram stop by a small school in spring: a wooden shelter at the left, rails in the paving, cherry trees in blossom, a school gate far behind.",
+   "transparent": false
+  },
+  {
+   "name": "at-moon",
+   "file": "../art-tool/build/cloud-tailor/fit/at-moon.png",
+   "size": [
+    760,
+    1400
+   ],
+   "prompt": "Hand-painted storybook gouache scenery in light airy colours, soft visible brushwork, slightly hazy and quiet in the middle where a person will stand later. Seen straight from the front at eye level, with empty even ground in the lowest quarter. Nobody there, no figures, no animals near, no text, no letters. The open terrace of a small mountain observatory at night: a white dome with a big telescope at the right, a very large pale full moon and stars, dark fir tops with a few owls as tiny shapes far away.",
+   "transparent": false
+  },
+  {
+   "name": "at-kites",
+   "file": "../art-tool/build/cloud-tailor/fit/at-kites.png",
+   "size": [
+    760,
+    1400
+   ],
+   "prompt": "Hand-painted storybook gouache scenery in light airy colours, soft visible brushwork, slightly hazy and quiet in the middle where a person will stand later. Seen straight from the front at eye level, with empty even ground in the lowest quarter. Nobody there, no figures, no animals near, no text, no letters. A windy green meadow under a wide blue sky with many colourful paper kites of all shapes high up, their long tails waving, a few small tents far away.",
+   "transparent": false
+  },
+  {
+   "name": "at-airship",
+   "file": "../art-tool/build/cloud-tailor/fit/at-airship.png",
+   "size": [
+    760,
+    1400
+   ],
+   "prompt": "Hand-painted storybook gouache scenery in light airy colours, soft visible brushwork, slightly hazy and quiet in the middle where a person will stand later. Seen straight from the front at eye level, with empty even ground in the lowest quarter. Nobody there, no figures, no animals near, no text, no letters. A wooden airship landing stage on a high tower: the round bow of a big cream and copper airship at the right, ropes and brass engine parts, morning clouds behind.",
+   "transparent": false
+  },
+  {
+   "name": "btn-blue",
+   "file": "../art-tool/build/cloud-tailor/fit/btn-blue.png",
+   "size": [
+    270,
+    92
+   ],
+   "prompt": "Hand-painted gouache storybook style, soft light from the upper left. Only this object, seen straight from the front, no people, no scenery, no text. A wide rounded rectangular plate like a padded cloth label, dusty blue woven cotton with a neat cream running stitch along the edge and a slightly darker lower edge, about three times as wide as high, completely blank.",
+   "skin": [
+    40,
+    38,
+    40,
+    38
+   ]
+  },
+  {
+   "name": "btn-coral",
+   "file": "../art-tool/build/cloud-tailor/fit/btn-coral.png",
+   "size": [
+    270,
+    92
+   ],
+   "prompt": "Hand-painted gouache storybook style, soft light from the upper left. Only this object, seen straight from the front, no people, no scenery, no text. The same padded cloth label in warm coral red cotton, cream running stitch unchanged, completely blank.",
+   "ref": "btn-blue",
+   "refUse": "same",
+   "skin": [
+    40,
+    38,
+    40,
+    38
+   ]
+  },
+  {
+   "name": "btn-cream",
+   "file": "../art-tool/build/cloud-tailor/fit/btn-cream.png",
+   "size": [
+    270,
+    92
+   ],
+   "prompt": "Hand-painted gouache storybook style, soft light from the upper left. Only this object, seen straight from the front, no people, no scenery, no text. The same padded cloth label in cream linen, with a dusty blue running stitch, completely blank.",
+   "ref": "btn-blue",
+   "refUse": "same",
+   "skin": [
+    40,
+    38,
+    40,
+    38
+   ]
+  },
+  {
+   "name": "paper",
+   "file": "../art-tool/build/cloud-tailor/fit/paper.png",
+   "size": [
+    360,
+    360
+   ],
+   "prompt": "Hand-painted gouache storybook style, soft light from the upper left. Only this object, seen straight from the front, no people, no scenery, no text. A square sheet of fine cream pattern paper with very faint lighter dashes near the edges, softly rounded corners, completely blank, even colour in the middle.",
+   "skin": [
+    50,
+    50,
+    50,
+    50
+   ]
+  },
+  {
+   "name": "knob",
+   "file": "../art-tool/build/cloud-tailor/fit/knob.png",
+   "size": [
+    90,
+    90
+   ],
+   "prompt": "Hand-painted gouache storybook style, soft light from the upper left. Only this object, seen straight from the front, no people, no scenery, no text. One big round shiny golden coat button with four holes and a raised rim."
+  },
+  {
+   "name": "knob-off",
+   "file": "../art-tool/build/cloud-tailor/fit/knob-off.png",
+   "size": [
+    90,
+    90
+   ],
+   "prompt": "Hand-painted gouache storybook style, soft light from the upper left. Only this object, seen straight from the front, no people, no scenery, no text. The same round button, unfinished in plain pale grey wood without any shine.",
+   "ref": "knob",
+   "refUse": "same"
+  },
+  {
+   "name": "i-dice",
+   "file": "../art-tool/build/cloud-tailor/fit/i-dice.png",
+   "size": [
+    110,
+    110
+   ],
+   "prompt": "Hand-painted gouache storybook style, soft light from the upper left. Only this object, seen straight from the front, no people, no scenery, no text. A small loose heap of three little cloth swatches in different colours held by one pin."
+  },
+  {
+   "name": "i-camera",
+   "file": "../art-tool/build/cloud-tailor/fit/i-camera.png",
+   "size": [
+    110,
+    110
+   ],
+   "prompt": "Hand-painted gouache storybook style, soft light from the upper left. Only this object, seen straight from the front, no people, no scenery, no text. An old friendly wooden box camera with a brass lens."
+  },
+  {
+   "name": "i-tuck",
+   "file": "../art-tool/build/cloud-tailor/fit/i-tuck.png",
+   "size": [
+    110,
+    110
+   ],
+   "prompt": "Hand-painted gouache storybook style, soft light from the upper left. Only this object, seen straight from the front, no people, no scenery, no text. A pale shirt hem half tucked into the waistband of a blue skirt, as a simple round sign."
+  },
+  {
+   "name": "i-none",
+   "file": "../art-tool/build/cloud-tailor/fit/i-none.png",
+   "size": [
+    110,
+    110
+   ],
+   "prompt": "Hand-painted gouache storybook style, soft light from the upper left. Only this object, seen straight from the front, no people, no scenery, no text. An empty wooden clothes hanger."
+  },
+  {
+   "name": "basket",
+   "file": "../art-tool/build/cloud-tailor/fit/basket.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "Hand-painted gouache storybook style, soft light from the upper left. Only this object, seen straight from the front, no people, no scenery, no text. A big woven basket of a rope lift with a rope loop on top, a small cloth-wrapped parcel lying in it."
+  }
+ ]
+}

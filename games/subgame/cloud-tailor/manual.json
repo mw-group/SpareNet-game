@@ -1,0 +1,68 @@
+{
+  "en": {
+    "goal": "Dress twelve guests for the places they long to go to, take their pictures, and make the old shop on the cloud your own.",
+    "steps": [
+      "Listen. Everything a guest wishes for is in what they say; each has three wishes.",
+      "Choose a part of the outfit on the shelves below, then its cut, cloth, pattern, two colours and hem. Or simply touch what the guest is wearing.",
+      "A golden button lights up whenever a wish has come true. \"Ask\" makes the guest speak more plainly.",
+      "Press \"Ready!\" and take the picture. A parcel with new cloth comes back for your shelves."
+    ],
+    "controls": [
+      { "input": "Tap or click", "does": "Choose, read on, touch a garment" },
+      { "input": "Arrow keys or WASD, Enter", "does": "Move the frame and confirm" },
+      { "input": "Z", "does": "Undo" },
+      { "input": "Esc", "does": "Back" },
+      { "input": "Gamepad: stick, A, X, B", "does": "Choose, confirm, undo, back" }
+    ],
+    "tips": [
+      "There is no clock and no wrong choice. One wish is enough to go out; three make a golden day.",
+      "\"Dress for fun\" opens every garment, cloth and place at once, without any wishes.",
+      "The same skirt in velvet, linen or silk is three different skirts.",
+      "Guests in the album can be dressed again."
+    ]
+  },
+  "ja": {
+    "goal": "十二人のお客さんに、行きたい場所にぴったりの一着を。写真をとって、雲の上の古いお店を自分のお店にしましょう。",
+    "steps": [
+      "まず話を聞きます。願いは一人に三つ、ぜんぶ話の中にあります。",
+      "下の棚で場所をえらび、かたち、きじ、がら、ふたつの色、すそを決めます。着ている服にふれてもえらべます。",
+      "願いがかなうと金ボタンが光ります。「聞いてみる」で、はっきり教えてくれます。",
+      "「できた！」を押して写真をとりましょう。お礼の小包で、新しい布が届きます。"
+    ],
+    "controls": [
+      { "input": "タップ、クリック", "does": "えらぶ、読みすすむ、服にふれる" },
+      { "input": "矢印キーかWASD、Enter", "does": "枠を動かす、決める" },
+      { "input": "Z", "does": "一つ前にもどす" },
+      { "input": "Esc", "does": "もどる" },
+      { "input": "ゲームパッド：スティック、A、X、B", "does": "えらぶ、決める、一つ前、もどる" }
+    ],
+    "tips": [
+      "時間切れも、まちがいもありません。願いは一つでも出かけられます。三つなら最高の一日に。",
+      "「自由に着せかえ」では、服も布も場所も、はじめからぜんぶ使えます。",
+      "おなじスカートでも、ベルベット、麻、絹でまるで別のものになります。",
+      "アルバムのお客さんは、もう一度着せかえられます。"
+    ]
+  },
+  "zh": {
+    "goal": "给十二位客人配一身衣服，去他们想去的地方，拍下照片，把云上这间老铺子变成你自己的。",
+    "steps": [
+      "先听客人说话。每人有三个愿望，都藏在话里。",
+      "在下面的货架上选一件，再挑款式、料子、花纹、两种颜色和花边。直接点客人身上的衣服也行。",
+      "实现一个愿望，就亮起一颗金纽扣。点“问问”，客人会说得更明白。",
+      "点“好了！”，拍一张照片。客人会寄来包裹，货架上就多了新布料。"
+    ],
+    "controls": [
+      { "input": "点按、鼠标点击", "does": "选择、往下读、点身上的衣服" },
+      { "input": "方向键或 WASD、回车", "does": "移动选框、确定" },
+      { "input": "Z", "does": "撤销" },
+      { "input": "Esc", "does": "返回" },
+      { "input": "手柄：摇杆、A、X、B", "does": "选择、确定、撤销、返回" }
+    ],
+    "tips": [
+      "不赶时间，也没有错的搭配。实现一个愿望就能出门，三个都实现就是金色的一天。",
+      "“自由打扮”里，所有衣服、布料和地方一开始就全部可用。",
+      "同一条裙子，用丝绒、亚麻、丝绸做出来，是三条不同的裙子。",
+      "相册里的客人可以重新打扮。"
+    ]
+  }
+}
