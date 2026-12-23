@@ -93,8 +93,9 @@ function pause(ctx: Ctx): void {
   if (!g) return;
   g.leave();
   const p = open(ctx), lang = langOf(ctx), again = (): void => pause(ctx);
+  ctx.platform.mayLeave(true);
   // Changed cards or table: lay the same game out anew.
-  const go = (): void => { if (JSON.stringify(look(ctx)) !== shown) { g.leave(); ctx.goto('play', { saved: g.saved, fresh: false }); } else { page?.kill(); page = null; } };
+  const go = (): void => { if (JSON.stringify(look(ctx)) !== shown) { g.leave(); ctx.goto('play', { saved: g.saved, fresh: false }); } else { page?.kill(); page = null; ctx.platform.mayLeave(false); } };
   p.shade(); p.panel(0, 20, 600, 448);
   p.text(0, 196, say(T.paused, lang), 32, PAL.ink, { font: 'title' });
   const fact = p.text(0, 156, `${say(T.deal, lang, g.saved.n)}  ·  ${say(T[`known_${g.verdict}`], lang)}`, 19, PAL.soft, { room: 540 });
