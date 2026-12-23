@@ -44,6 +44,7 @@ const LAUNCH = [
   { id: 'sumlight', title: 'Sumlight', blurb: 'Climb a dark tower where every lock, bridge and spell is a formula, at the school year you choose, from first grade to the end of high school.', category: 'puzzle', orientation: 'portrait', a: '#2c1f4a', b: '#f0a63c', minutes: 12 },
   { id: 'lost-tower', title: 'The Lost-Property Tower', blurb: 'Thirty floors of lost things and no luck at all: every fight costs exactly what it says. Read the monsters, spend your keys well, beat the Demon King and bring the princess home.', category: 'strategy', orientation: 'portrait', a: '#2a2140', b: '#e0a94a', minutes: 30 },
   { id: 'unfallen-snow', title: 'The Unfallen Snow', blurb: 'Walk north with a girl who ties promises into cord, and find out why her mother never came home and why the snow has stopped falling.', category: 'story', orientation: 'landscape', a: '#3c5068', b: '#b3202a', minutes: 30 },
+  { id: 'bramblepost', title: 'Bramblepost', blurb: 'Ten years ago the mail stopped and the brambles grew over it. Walk, climb and glide through five open lands, carry the late letters home and cut the road free.', category: 'action', orientation: 'landscape', a: '#2f6aa8', b: '#c8322c', minutes: 45 },
 ];
 
 export async function seed(db: Db, opts: { demo?: boolean } = {}): Promise<void> {
