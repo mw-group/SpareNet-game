@@ -923,6 +923,7 @@ export class Runtime {
         get pointer() { return rt.pointer; },
         get pointers() { return rt.fingers; },
         age: (n) => rt.pressAge(n),
+        controls: (which) => rt.controls.show(which, true),
         get device() { return rt.device; },
         get pads() { return rt.bindings.padCount; },
         capture: (on) => rt.setCapture(on),

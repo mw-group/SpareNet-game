@@ -25,7 +25,7 @@ interface Pad {
   home: Vec2;
   /** False while the current scene does not use this control. */
   shown: boolean;
-  touch: number | null; value: Vec2; down: boolean; pressed: boolean; released: boolean;
+  touch: number | null; value: Vec2; down: boolean; pressed: boolean; released: boolean; letGo: boolean;
 }
 
 const LAYOUT_KEY = 'mw.controls.' + GAME_ID;
@@ -70,7 +70,7 @@ export class Controls {
     node.addComponent(UIOpacity);
     this.root.addChild(node);
     // Its picture is made when it first comes on screen: see refresh().
-    const pad: Pad = { name, label, kind, x, y, r, node, home, shown: true, touch: null, value: { x: 0, y: 0 }, down: false, pressed: false, released: false, stale: true };
+    const pad: Pad = { name, label, kind, x, y, r, node, home, shown: true, touch: null, value: { x: 0, y: 0 }, down: false, pressed: false, released: false, letGo: false, stale: true };
     return pad;
   }
 
@@ -126,18 +126,22 @@ export class Controls {
     }
   }
 
-  private let(pad: Pad) {
-    if (pad.down) pad.press?.(false);
+  private let(pad: Pad, tell = false) {
+    if (pad.down) { pad.press?.(false); if (tell && pad.kind === 'button') pad.letGo = true; }
     pad.touch = null; pad.down = false; pad.value = { x: 0, y: 0 };
     pad.knob?.setPosition(0, 0, 0);
   }
 
-  /** Choose the controls of the current scene: all of them, none, or the named actions. */
-  show(which: 'all' | 'none' | string[]): void {
+  /**
+   * Choose the controls of the current scene: all of them, none, or the named actions. With `tell` (a change
+   * in the middle of a scene) a button that was held counts as released in the next frame, so that the game
+   * hears of it wherever in its frame it asks; a new scene starts without such news.
+   */
+  show(which: 'all' | 'none' | string[], tell = false): void {
     for (const p of this.pads) {
       p.shown = which === 'all' || (which !== 'none' && which.includes(p.name));
       // A finger still resting on a control that goes away must not keep it pressed.
-      if (!p.shown) this.let(p);
+      if (!p.shown) this.let(p, tell);
     }
     this.refresh();
   }
@@ -206,7 +210,7 @@ export class Controls {
   stick(name: string): Vec2 { return this.pad(name)?.value ?? { x: 0, y: 0 }; }
 
   endFrame(): void {
-    for (const p of this.pads) { p.pressed = false; p.released = false; }
+    for (const p of this.pads) { p.pressed = false; p.released = p.letGo; p.letGo = false; }
   }
 
   // ───── arranging ─────

@@ -272,6 +272,13 @@ export interface Input {
    * Starts as 'touch' on a device with a touch screen, otherwise as 'keys'. Read it when you draw the help; it can change at any time.
    */
   readonly device: 'keys' | 'touch' | 'pad';
+  /**
+   * Change the on-screen touch controls in the middle of a scene: all of them, none, or only the named
+   * actions. For a map, a shop or a talk that opens over the play: `ctx.input.controls('none')` on opening,
+   * `ctx.input.controls('all')` on closing. A button held by a finger when it goes away counts as released in the next frame. The next
+   * scene starts with its own `controls` again. Keyboard and gamepad are not touched by this.
+   */
+  controls(which: 'all' | 'none' | string[]): void;
   /** How many gamepads are connected right now, 0 to 4. A gamepad counts once one of its buttons was pressed (browsers hide it until then). */
   readonly pads: number;
 }
