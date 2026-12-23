@@ -141,17 +141,17 @@ export class Scene {
       if (s.kind === "horn") { o.it = g.add(this.wrap("horn"), { x: s.x, y: y + 1.1, z: s.z, visible: !world.deeds.horn }); o.it.scale(2.2); }
       o.it ??= this.view.spot?.(s, y) ?? null; this.spots.set(s.id, o);
     }
-    for (const s of world.strays) { const body = g.add("bird", { x: s.x, y: s.y, z: s.z, scale: 1.5 }), l = g.add("wing", { parent: body, x: 0.03, y: 0.04 }), r = g.add("wing", { parent: body, x: -0.03, y: 0.04 }); r.ry = 180; this.strays.push({ body, l, r }); }
+    for (const s of world.strays) { const body = g.add(this.wrap("bird"), { x: s.x, y: s.y, z: s.z, scale: 1.5 }), l = g.add(this.wrap("wing"), { parent: body, x: 0.03, y: 0.04 }), r = g.add(this.wrap("wing"), { parent: body, x: -0.03, y: 0.04 }); r.ry = 180; this.strays.push({ body, l, r }); }
     if (this.view.spark) for (let i = 0; i < 6; i++) this.sparks.push(g.add(this.view.spark, { visible: false }));
     // Clouds sail slowly round the horizon, and letters that nobody ever caught turn high above the valley.
     ["cloud-a", "cloud-b", "cloud-c"].forEach((image, i) => g.card(image, { image, height: [120, 74, 60][i], origin: "middle", paint: "clear" }));
     ([[0.62, 0, 96, 1], [1.02, 1, 74, 1.1], [1.5, 2, 118, 1], [1.95, 0, 88, 0.8], [2.6, 1, 92, 1.2], [3.3, 0, 104, 1.05], [4.0, 2, 82, 1.2], [4.6, 1, 84, 1], [5.3, 0, 100, 0.9], [0.18, 1, 108, 0.9], [5.9, 2, 130, 1]] as const).forEach(([a, k, y, size]) => { const it = g.add(["cloud-a", "cloud-b", "cloud-c"][k], { face: "upright", scale: size }); this.clouds.push({ it, a, y, far: 455 }); });
-    for (let i = 0; i < 3; i++) { const body = g.add("bird", { scale: 3.4 }), l = g.add("wing", { parent: body, x: 0.03, y: 0.04 }), r = g.add("wing", { parent: body, x: -0.03, y: 0.04 }); r.ry = 180; this.flock.push({ body, l, r }); }
+    for (let i = 0; i < 3; i++) { const body = g.add(this.wrap("bird"), { scale: 3.4 }), l = g.add(this.wrap("wing"), { parent: body, x: 0.03, y: 0.04 }), r = g.add(this.wrap("wing"), { parent: body, x: -0.03, y: 0.04 }); r.ry = 180; this.flock.push({ body, l, r }); }
     // Lamps behind the windows at night.
     // The houses stand mirrored as against their files.
     // The painted houses have warm panes of their own: they need only a breath of light on top.
-    const core = land === 1 ? "#ffb85060" : "#ffd27ae0";
-    const pane = (left: number, y: number, z: number, w: number, h: number, to = 0): Part[] => { const x = -left, turn = -to, a = turn / DEG, c = (q: number, up: number, color: string): Part => ({ kind: "plate", points: [[-w * q, -h * q], [w * q, -h * q], [w * q, h * q], [-w * q, h * q]], depth: 0.01, color, bright: true, at: [x + Math.sin(a) * up, y, z + Math.cos(a) * up], turn: [0, turn, 0] }); return land === 1 ? [c(0.46, 0.1, core)] : [c(0.46, 0.1, core), c(0.62, 0.14, "#ffb24a50"), c(0.95, 0.18, "#ff9a3a22")]; };
+    const core = land === 1 ? "#ffb85060" : land === 2 ? "#ff8c20b0" : "#ffd27ae0";
+    const pane = (left: number, y: number, z: number, w: number, h: number, to = 0): Part[] => { const x = -left, turn = -to, a = turn / DEG, c = (q: number, up: number, color: string): Part => ({ kind: "plate", points: [[-w * q, -h * q], [w * q, -h * q], [w * q, h * q], [-w * q, h * q]], depth: 0.01, color, bright: true, at: [x + Math.sin(a) * up, y, z + Math.cos(a) * up], turn: [0, turn, 0] }); return land < 3 ? [c(0.46, 0.1, core)] : [c(0.46, 0.1, core), c(0.62, 0.14, "#ffb24a50"), c(0.95, 0.18, "#ff9a3a22")]; };
     const LIT = this.view.lit?.(pane) ?? {};
     for (const p of world.houses) if (LIT[p.model]) { const n = "lit-" + p.model; g.model(n, LIT[p.model], "glow"); const it = g.add(n, { x: p.x, y: p.y, z: p.z, ry: p.ry, visible: false }); it.scale(p.size); this.lit.push({ it, x: p.x, z: p.z }); }
     if (world.did("home5")) this.roses = new Roses(this, world, true);

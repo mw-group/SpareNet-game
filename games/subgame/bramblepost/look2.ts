@@ -10,8 +10,8 @@ import type { World } from './world';
 const DEG = 180 / Math.PI;
 export function view(s: Scene, w: World): View {
   const g = s.stage, h = w.hero, flames = new Map<string, Thing>(), sluices = new Map<string, { board: Thing; wheel: Thing; y: number; open: number }>(), mists: { it: Thing; x: number; z: number }[] = []; let rock = 0;
-  const pump = w.houses.find((p) => p.model === 'm2-pump')!, a = pump.ry / DEG, beam = g.add('m2-beam', { x: pump.x - Math.sin(a) * 0.1, y: pump.y + 4.3, z: pump.z - Math.cos(a) * 0.1, ry: pump.ry });
-  const tower = w.houses.find((p) => p.model === 'm2-winder')!, b = tower.ry / DEG, wheel = g.add('m2-wheel', { x: tower.x + Math.sin(b) * 3.2, y: tower.y + 14.3, z: tower.z + Math.cos(b) * 3.2, ry: tower.ry });
+  const pump = w.houses.find((p) => p.model === 'm2-pump')!, a = pump.ry / DEG, beam = g.add(s.wrap('m2-beam'), { x: pump.x - Math.sin(a) * 0.1, y: pump.y + 4.3, z: pump.z - Math.cos(a) * 0.1, ry: pump.ry });
+  const tower = w.houses.find((p) => p.model === 'm2-winder')!, b = tower.ry / DEG, wheel = g.add(s.wrap('m2-wheel'), { x: tower.x + Math.sin(b) * 3.2, y: tower.y + 14.3, z: tower.z + Math.cos(b) * 3.2, ry: tower.ry });
   g.model('flame', [{ kind: 'sphere', radius: 0.09, color: '#fff3c4', bright: true, at: [0, 0, 0] }, { kind: 'sphere', radius: 0.13, color: '#ffc04a', bright: true, at: [0, -0.01, 0] }, { kind: 'cylinder', radius: 0.1, top: 0, height: 0.26, color: '#ff9d3a', bright: true, at: [0, 0.17, 0] }]);
   const flame = g.add('flame', { visible: false });
   // Fog banks over the bog, seen from outside.
@@ -20,8 +20,8 @@ export function view(s: Scene, w: World): View {
   return {
     spark: 'm2-spark',
     lit: (pane) => ({
-      'm2-house-a': [...pane(1.62, 1.45, 2.65, 0.7, 0.75), ...pane(0, 1.45, -2.65, 0.7, 0.75, 180)], 'm2-house-b': [...pane(1.25, 1.45, 2.75, 0.7, 0.75), ...pane(3.6, 1.45, 2.75, 0.7, 0.75), ...pane(0, 1.45, -2.75, 0.7, 0.75, 180)], 'm2-winder': [...pane(2.6, 2.3, 3.75, 0.8, 1.2), ...pane(-2.6, 2.3, 3.75, 0.8, 1.2)],
-      'm2-lamp': [{ kind: 'sphere', radius: 0.17, color: '#ffd98a', bright: true, at: [0, 2.5, 0.4] }, { kind: 'sphere', radius: 0.3, color: '#ffb24a50', bright: true, at: [0, 2.5, 0.4] }],
+      'm2-house-a': [...pane(1.62, 1.45, 2.71, 0.7, 0.75), ...pane(0, 1.45, -2.71, 0.7, 0.75, 180)], 'm2-house-b': [...pane(1.25, 1.45, 2.81, 0.7, 0.75), ...pane(3.6, 1.45, 2.81, 0.7, 0.75), ...pane(0, 1.45, -2.81, 0.7, 0.75, 180)], 'm2-winder': [...pane(2.6, 2.3, 3.81, 0.8, 1.2), ...pane(-2.6, 2.3, 3.81, 0.8, 1.2)],
+      'm2-lamp': [{ kind: 'sphere', radius: 0.17, color: '#ff9a2ad0', bright: true, at: [0, 2.5, 0.4] }, { kind: 'sphere', radius: 0.3, color: '#ff8a2030', bright: true, at: [0, 2.5, 0.4] }],
     }),
     plant(kind, r, long, bloom, roll) {
       if (!['grass', 'dry', 'wood', 'heath', 'peat'].includes(kind)) return null;
@@ -31,8 +31,8 @@ export function view(s: Scene, w: World): View {
     },
     spot(q, y) {
       const at = { x: q.x, y, z: q.z, ry: q.ry ?? 0 };
-      if (q.kind === 'lamp') { flames.set(q.id, g.add('m2-flame', { ...at, visible: false })); return g.add('m2-lamp', at); }
-      if (q.kind === 'sluice') { const it = g.add('m2-sluice', at); sluices.set(q.id, { board: g.add('m2-board', at), wheel: g.add('m2-sluice-wheel', { parent: it, x: -1.55, y: 1.55, z: 0.6 }), y, open: 0 }); return it; }
+      if (q.kind === 'lamp') { flames.set(q.id, g.add(s.wrap('m2-flame'), { ...at, visible: false })); return g.add(s.wrap('m2-lamp'), at); }
+      if (q.kind === 'sluice') { const it = g.add(s.wrap('m2-sluice'), at); sluices.set(q.id, { board: g.add(s.wrap('m2-board'), at), wheel: g.add(s.wrap('m2-sluice-wheel'), { parent: it, x: -1.55, y: 1.55, z: 0.6 }), y, open: 0 }); return it; }
       return null;
     },
     update(dt) {
