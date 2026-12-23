@@ -50,7 +50,7 @@ export function talk(who: string, g: Game): { pages: Page[]; after?: () => void 
     };
     if (said === 2) return { pages: [{ who: 'bram', text: ['Come back when you are hungry. No, wait: come back when you have her with you. I will lay for three.', '腹がへったらまた来な。いや、姫さまを連れてきな。三人分、用意しとくから。', '饿了再来。不，等你把公主带回来再来，我摆三副碗筷。'] }] };
     return {
-      pages: said ? [{ who: 'cook', text: ['I am sure it is a short name. One could call it across a kitchen.', '短い名前なのは確かなんだ。厨房のはしから呼べるくらいの。', '肯定是个短名字，隔着一个厨房都喊得出来的那种。'] }] : [
+      pages: said ? [{ who: 'cook', text: ['I am sure it is a short name. One could call it across a kitchen.', '短い名前なのは確かなんだ。厨房のはしから呼べるくらいの。', '肯定是个短名字，在厨房那头喊一声，这头就能听见的那种。'] }] : [
         { who: 'cook', text: ['Have you seen my, my... It is long, one stirs with it. Ah, here, in my hand. Then I have lost something else.', 'なあ、あれを見なかったか。ほら、長くて、まぜるやつ。ああ、手に持ってた。じゃあ、なくしたのは別の物だな。', '你看见我的那个了吗？长长的，搅东西用的。啊，在手里呢。那我丢的是别的东西。'] },
         { who: 'cook', text: ['My name! That is it. It went with my coat. The old coat stand upstairs took it off me, and since then nobody has called me for dinner.', '名前だ！ そうだ、名前だよ。上着といっしょに、上のコート掛けに取られちまった。それからは、だれも飯に呼んでくれない。', '是名字！对，我的名字。跟外套一起，被楼上的老衣帽架收走了。从那以后，再没人喊我吃饭。'] },
       ],
@@ -60,7 +60,7 @@ export function talk(who: string, g: Game): { pages: Page[]; after?: () => void 
   if (who === 'hobb') {
     if (s.told.bear && said < 2) return {
       pages: [
-        { who: 'hobb', text: ['The bear is home? With whom? ...With a lady of eighty, and she knew it at once. Ha! That is the way with good seams, they hold.', 'くまが帰った？ だれのところへ？ ……八十のおばあさんで、ひと目でわかったって。はは！ いい縫い目ってのは、もつもんだ。', '小熊回家了？回到谁那儿？……一位八十岁的老太太，一眼就认出来了。哈！好针脚就是这样，牢靠着呢。'] },
+        { who: 'hobb', text: ['The bear is home? With whom? ...With a lady of eighty, and she knew it at once. Ha! That is the way with good seams, they hold.', 'くまが帰った？ だれのところへ？ ……八十のおばあさんで、ひと目でわかったって。はは！ いい縫い目ってのは、もつもんだ。', '大熊回家了？回到谁那儿？……一位八十岁的老太太，一眼就认出来了。哈！好针脚就是这样，牢靠着呢。'] },
         { who: 'hobb', text: ['Give me your shield. I line it with felt, the way I would line a cradle.', '盾を貸しな。内側にフェルトを張ってやる。ゆりかごに張るのと、おんなじやり方でな。', '把盾牌给我。我在里面衬一层毛毡，跟衬摇篮的法子一样。'] },
       ],
       after: () => { once(2); s.def += 5; },
@@ -94,7 +94,7 @@ export function talk(who: string, g: Game): { pages: Page[]; after?: () => void 
       ],
       after: () => { once(2); s.atk += 8; },
     };
-    if (said === 2) return { pages: [{ who: 'tock', text: ['Twelve minutes past already. Isn\'t it exciting?', 'もう十二分だよ。わくわくするね！', '已经四点十二分了，真让人激动！'] }] };
+    if (said === 2) return { pages: [{ who: 'tock', text: ['Twelve minutes past already. Isn\'t it exciting?', 'もう四時十二分だよ。わくわくするね！', '已经四点十二分了，真让人激动！'] }] };
     return { pages: said ? [{ who: 'tock', text: ['The metronomes hit twice, always twice. They cannot help it.', 'メトロノームは、いつも二回たたく。そういう性分なの。', '节拍器总要打两下，每次都是，它们改不了。'] }] : [
       { who: 'tock', text: ['Tock, clock-mender. I have mended every clock on these floors, and not one of them goes. It is very bad for business.', '時計直しのタクよ。このへんの時計はぜんぶ直したのに、ひとつも動かないの。商売あがったり。', '我是修钟的阿嗒。这几层的钟我全都修好了，可是没有一座肯走。生意都没法做了。'] },
       { who: 'tock', text: ['They are not broken, they are sulking. The big one told them to wait for somebody. Do have a word with it. Loudly, I should think.', 'こわれてるんじゃなくて、すねてるの。大時計に「あの子を待て」って言われてね。ちょっと話をつけてきて。たぶん、大きな声で。', '它们不是坏了，是在赌气。那座大钟叫它们等一个人。你去跟它说说吧，恐怕得大声点。'] },
