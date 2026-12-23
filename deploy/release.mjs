@@ -8,8 +8,8 @@
 // uploaded only when the result differs from what is online.
 //
 // Uses the Cloudflare login of wrangler on this computer. The website stays closed (503) until
-// its user name and password are set, which this script asks for; wrangler sends them straight
-// to Cloudflare, they are never stored here. The build service (builder/) is not part of this.
+// its user name and password are set. This script asks for them when it runs in a terminal, and
+// otherwise says how to set them; wrangler sends them straight to Cloudflare, they are never stored here. The build service (builder/) is not part of this.
 
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -17,6 +17,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { engineState } from '../tools/engine-state.mjs';
+import { WRANGLER } from './shared/wrangler.mjs';
 import { seed } from '../server/seed.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -57,11 +58,11 @@ function run(cmd, args, { cwd = here, env = {}, show = false, may = false } = {}
   if (r.status !== 0 && !may) fail(`"${[cmd.split('/').pop(), ...args].join(' ')}" failed:\n${out}`);
   return { ok: r.status === 0, out, text: r.stdout ?? '' };
 }
-const wrangler = (args, options) => run(join(here, 'node_modules', '.bin', 'wrangler'), args, options);
+const wrangler = (args, options) => run(WRANGLER, args, options);
 
 const [major, minor] = process.versions.node.split('.').map(Number);
 if (major < 22 || (major === 22 && minor < 18)) fail(`Node.js 22.18 or newer is needed; this is ${process.versions.node}.`);
-if (!existsSync(join(here, 'node_modules', '.bin', 'wrangler'))) fail('Run "npm install" in deploy/ first.');
+if (!WRANGLER) fail('Run "npm install" in deploy/ first.');
 if (!existsSync(join(root, 'web', 'node_modules'))) fail('Run "npm install" in web/ first.');
 
 say('checking the Cloudflare login');
@@ -113,20 +114,23 @@ wrangler(['deploy'], { cwd: siteDir });
 
 const listed = wrangler(['secret', 'list', '--format', 'json'], { cwd: siteDir }).text;
 const secrets = JSON.parse(listed.slice(listed.indexOf('['))).map((s) => s.name);
-for (const [name, what] of [['GATE_USER', 'user name'], ['GATE_PASS', 'password']]) {
-  if (secrets.includes(name)) continue;
+const missing = [['GATE_USER', 'user name'], ['GATE_PASS', 'password']].filter(([name]) => !secrets.includes(name));
+const closed = missing.length > 0 && !process.stdin.isTTY;
+if (closed) say(`still closed: set ${missing.map(([name]) => name).join(' and ')} with "wrangler secret put <name>" in deploy/site`);
+else for (const [name, what] of missing) {
   say(`choose the ${what} visitors must enter, type it and press Enter`);
   wrangler(['secret', 'put', name], { cwd: siteDir, show: true });
 }
 
 say(`checking ${SITE}`);
+const expected = closed ? 503 : 401;
 let status = 0;
-for (let i = 0; i < 36 && status !== 401; i++) {
+for (let i = 0; i < 36 && status !== expected; i++) {
   status = await fetch(SITE, { signal: AbortSignal.timeout(10_000) }).then((r) => r.status, () => 0);
   if (status === 200) fail(`${SITE} answers without a password. Take it offline: npx wrangler delete --name sparenets-game-site`);
-  if (status !== 401) await new Promise((r) => setTimeout(r, 5000));
+  if (status !== expected) await new Promise((r) => setTimeout(r, 5000));
 }
-console.log(status === 401 ? 'online, and it asks for the password' : `not reachable yet (last answer: ${status || 'none'}). A new address can take some minutes; try it in the browser later.`);
+console.log(status === expected ? (closed ? 'online, and closed until the password is set' : 'online, and it asks for the password') : `not reachable yet (last answer: ${status || 'none'}). A new address can take some minutes; try it in the browser later.`);
 
 const problems = [];
 if (!process.argv.includes('--site')) {

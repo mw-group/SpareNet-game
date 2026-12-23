@@ -44,8 +44,10 @@ npm run test:builder   # 编译服务；要先启动 Docker
 一条命令，重复运行也安全。它会建好桶 `game-builds` 和数据库 `game-db`、写入首发游戏、发布 `play/` 和 `site/`、让你输入访问用的用户名和密码，再编译并上传游戏：
 
 ```
-cd deploy && npm install && node release.mjs
+cd deploy && node release.mjs
 ```
+
+`wrangler` 用 `deploy/` 里装的，没有就用 `portal/` 里的，登录是同一个。在终端里运行时会问访问用的用户名和密码；不在终端里运行时不问，网站保持关闭，要另外在 `deploy/site` 里运行 `wrangler secret put GATE_USER` 和 `GATE_PASS`。
 
 游戏只在自己的文件或引擎改过时才重新编译，内容和线上相同就不再上传，所以中断后重跑会接着做。
 
