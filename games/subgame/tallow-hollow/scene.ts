@@ -10,6 +10,7 @@ import type { Screen } from './kit';
 import { buildModels, MUZZLE } from './models';
 import { buildPlace, MOODS, type Place } from './place';
 import { byHand, EYE, FOES, GUNS, mid, ORDER, type Area, type Event, type Gun, type World } from './rules';
+import { Sight } from './sight';
 import { gunOf, type Mate } from './together';
 
 const RAD = Math.PI / 180;
@@ -41,6 +42,7 @@ export class View {
   private lastZ: number;
   private melting = 0;
   private place: Place;
+  private sight: Sight;
   /** Lanterns that were hit: how far they swing, dying away. */
   private swings = new Map<number, { t: number; most: number; dir: number }>();
   /** Holes and cracks, the oldest makes room. */
@@ -67,6 +69,7 @@ export class View {
     stage.card('halo', { image: 'glow', height: 0.7, width: 0.7, origin: 'middle', paint: 'glow', color: '#ffb45a' });
     stage.card('halo-cold', { image: 'glow', height: 0.7, width: 0.7, origin: 'middle', paint: 'glow', color: '#7fdcff' });
     this.place = buildPlace(stage, area);
+    this.sight = new Sight(area, mood.fog.far + 2);
     for (let i = 0; i < 28; i++) this.marks.push(stage.add('hole', { visible: false }));
     for (let i = 0; i < 26; i++) this.bits.push({ thing: stage.add('case-pistol', { visible: false }), vx: 0, vy: 0, vz: 0, turn: 0, low: 0, t: 0 });
 
@@ -177,6 +180,17 @@ export class View {
     }
   }
 
+  /** What the walls hide, or the fog, is not drawn. */
+  private hide(x: number, z: number): void {
+    if (!this.sight.look(x, z)) return;
+    const { sight } = this;
+    // A picture on a wall is also hidden from everybody behind that wall.
+    for (const q of this.place.still) q.thing.visible = sight.cells(q.x, q.z, q.size) && (!q.face || (x - q.face.x) * q.face.nx + (z - q.face.z) * q.face.nz > -0.5);
+    for (const t of this.place.hung.values()) t.visible = sight.at(t.x, t.z);
+    for (const it of this.items) if (!it.lies) it.thing.visible = sight.at(it.thing.x, it.thing.z);
+    this.doors.forEach((d) => { if (!d.wax) d.hinge.visible = sight.at(d.hinge.x, d.hinge.z); });
+  }
+
   update(dt: number, bob: boolean, firing: boolean): void {
     const { s } = this.world, p = s.player, time = s.time;
     const [dx, dy, dz] = this.world.aim();
@@ -186,25 +200,26 @@ export class View {
     if (this.mate) this.low = Math.max(0, Math.min(1, this.low + (p.hp <= 0 ? dt : -dt) * 1.4));
     this.stage.view.look({ x: p.x, y: eye, z: p.z }, { x: p.x + dx, y: eye + dy, z: p.z + dz });
 
+    this.hide(p.x, p.z);
     this.doors.forEach((d, i) => {
       const k = s.swing[i], e = k * k * (3 - 2 * k);
-      if (d.wax) { d.leaf.scale(1 + 0.1 * e, Math.max(0.02, 1 - e), 1); d.leaf.visible = k < 0.99; } else d.hinge.ry = d.turn - d.side * 86 * e;
+      if (d.wax) { d.leaf.scale(1 + 0.1 * e, Math.max(0.02, 1 - e), 1); d.leaf.visible = k < 0.99 && this.sight.at(d.hinge.x, d.hinge.z); } else d.hinge.ry = d.turn - d.side * 86 * e;
     });
     this.items.forEach((it, i) => {
       const taken = s.taken.includes(i) || (it.lies && this.world.inside(this.world.area.items[i]));
-      if (it.lies) { it.thing.visible = !taken; it.thing.ry = (time * 34 + i * 50) % 360; it.thing.y = 0.06 + 0.03 * Math.sin(time * 1.4 + i); }
-      if (it.halo) { it.halo.visible = !taken; }
+      if (it.lies) { it.thing.visible = !taken && this.sight.at(it.thing.x, it.thing.z); it.thing.ry = (time * 34 + i * 50) % 360; it.thing.y = 0.06 + 0.03 * Math.sin(time * 1.4 + i); }
+      if (it.halo) { it.halo.visible = !taken && this.sight.at(it.thing.x, it.thing.z); }
       if (it.what.startsWith('valve') && taken) it.thing.ry = Math.min(180, it.thing.ry + dt * 160);
-      for (const f of it.flames) f.visible = taken;
+      for (const f of it.flames) f.visible = taken && it.thing.visible;
     });
-    for (const f of this.figures) f.update(dt, Math.hypot(f.foe.x - p.x, f.foe.z - p.z));
+    for (const f of this.figures) f.update(dt, this.sight.at(f.foe.x, f.foe.z) ? Math.hypot(f.foe.x - p.x, f.foe.z - p.z) : 99);
     if (this.friend && this.mate) {
       const m = this.mate;
       if (m.shots > this.shots) { this.friend.fired(); const a = m.yaw * RAD; this.spark(E.fire, m.x + Math.sin(a) * 0.9 + Math.cos(a) * 0.2, 1.3, m.z + Math.cos(a) * 0.9 - Math.sin(a) * 0.2); }
       this.shots = m.shots;
       this.friend.update(dt, gunOf(m));
     }
-    for (const [i, o] of this.place.loose) { const gone = this.world.broken(i); o.whole.visible = !gone; o.rest.visible = gone; }
+    for (const [i, o] of this.place.loose) { const gone = this.world.broken(i), on = this.sight.at(o.whole.x, o.whole.z); o.whole.visible = !gone && on; o.rest.visible = gone && on; }
     for (const [i, w] of this.swings) {
       // A slow pendulum that comes to rest.
       w.t += dt;

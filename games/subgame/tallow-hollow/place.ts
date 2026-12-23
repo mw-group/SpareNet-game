@@ -48,12 +48,14 @@ export interface Place {
   windows: { x: number; y: number; z: number; nx: number; nz: number; half: number; high: number }[];
   /** Barrels and crates by their number in area.props, with what is left of them. */
   loose: Map<number, { whole: Thing; rest: Thing }>;
+  /** What stands still, with the cells it belongs to (the first and how many each way); a flat picture also with the way it looks. */
+  still: { thing: Thing; x: number; z: number; size: number; face?: { x: number; z: number; nx: number; nz: number } }[];
   /** Lanterns and the bell, by the same number. */
   hung: Map<number, Thing>;
 }
 
 export function buildPlace(stage: Stage3D, area: Area): Place {
-  const place: Place = { windows: [], loose: new Map(), hung: new Map() };
+  const place: Place = { windows: [], loose: new Map(), still: [], hung: new Map() };
   const { w, h } = area, at = (x: number, z: number): Cell | null => (x < 0 || z < 0 || x >= w || z >= h ? null : area.cells[z * w + x]);
   /** Not rock: a floor, furniture or a door. */
   const open = (x: number, z: number): boolean => !!at(x, z)?.floor;
@@ -66,7 +68,8 @@ export function buildPlace(stage: Stage3D, area: Area): Place {
   };
   /** Pictures hung on walls: name, middle of the foot, and the direction the wall looks. */
   const hang = (name: string, x: number, y: number, z: number, nx: number, nz: number): void => {
-    stage.add(name, { x: x + nx * 0.07, y: y, z: z + nz * 0.07, ry: nx ? 90 : 0 });
+    const thing = stage.add(name, { x: x + nx * 0.07, y: y, z: z + nz * 0.07, ry: nx ? 90 : 0 });
+    place.still.push({ thing: thing, x: Math.floor((x + nx) / CELL), z: Math.floor((z + nz) / CELL), size: 1, face: { x: x, z: z, nx: nx, nz: nz } });
     if (name.startsWith('window')) place.windows.push({ x: x, y: y, z: z, nx: nx, nz: nz, half: name === 'window-church' ? 0.4 : 0.55, high: name === 'window-church' ? 2.4 : 1.8 });
   };
   /** The lamps whose light reaches a stretch of ground, seen from a point. */
@@ -160,7 +163,7 @@ export function buildPlace(stage: Stage3D, area: Area): Place {
     const lamps = lampsAt(x0, z0, x1, z1);
     const name = 'place' + n++;
     stage.model(name, heap.parts, heap.image ? { image: heap.image, tile: TILE[heap.image], lamps: lamps, cut: 1 } : { lamps: lamps, cut: 2 });
-    stage.add(name);
+    place.still.push({ thing: stage.add(name), x: heap.cx * SQUARE, z: heap.cz * SQUARE, size: SQUARE });
   }
   return place;
 }
