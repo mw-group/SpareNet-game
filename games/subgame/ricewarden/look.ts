@@ -4,7 +4,7 @@ import { MAPS } from './maps';
 import type { Bug, MapDef } from './rules';
 
 export const W = 1280, H = 720;
-const S = 58, LOW = -335, STEP = 0.55;
+const S = 58, LOW = -335, STEP = 0.9;
 /** What a picture of a hill shows, and the side of a piece of water, in game pixels. */
 export const HILL = { width: 1600, height: 900 }, PIECE = 72;
 
@@ -25,7 +25,7 @@ export const across = (n: number): number => n * S;
 const span = (from: number, to: number, fps: number): { frames: number[]; fps: number; loop: boolean } => ({ frames: Array.from({ length: to - from + 1 }, (_, i) => from + i), fps, loop: true });
 const one = (i: number): { frames: number[]; fps: number } => ({ frames: [i], fps: 1 });
 /** Row in the sheet and shown size. */
-export const BUG_LOOK: Record<Bug, [row: number, size: number]> = { hopper: [0, 46], locust: [1, 54], snail: [2, 56], beetle: [3, 58], moth: [4, 58], mole: [5, 58], bigsnail: [2, 118], biglocust: [1, 116], bigmole: [5, 122] };
+export const BUG_LOOK: Record<Bug, [row: number, size: number]> = { hopper: [0, 106], locust: [1, 122], snail: [2, 120], beetle: [3, 126], moth: [4, 126], mole: [5, 124], bigsnail: [2, 224], biglocust: [1, 224], bigmole: [5, 230] };
 
 export const SHEETS: Record<string, SheetDef> = {
   devices: {
@@ -36,12 +36,12 @@ export const SHEETS: Record<string, SheetDef> = {
     },
   },
   fields: { file: 'img/fields.png', frameWidth: 348, frameHeight: 198, anims: Object.fromEntries(['full', 'thin', 'poor', 'gone', 'dry', 'drypoor', 'water', 'pond'].map((n, i) => [n, one(i)])) },
-  bugs: { file: 'img/bugs.png', frameWidth: 128, frameHeight: 128, anims: Object.fromEntries((Object.keys(BUG_LOOK) as Bug[]).map((b) => [b, span(BUG_LOOK[b][0] * 4, BUG_LOOK[b][0] * 4 + 3, b === 'moth' ? 7 : 6)])) },
+  bugs: { file: 'img/bugs.png', frameWidth: 192, frameHeight: 192, anims: Object.fromEntries((Object.keys(BUG_LOOK) as Bug[]).map((b) => [b, span(BUG_LOOK[b][0] * 4, BUG_LOOK[b][0] * 4 + 3, b === 'moth' ? 7 : 6)])) },
   // The water of each hill: a frame for every cell of its ditches, then one for every fork and spring.
   ...Object.fromEntries(MAPS.map((_, i) => ['water' + (i + 1), { file: `hill/w${i + 1}.png`, frameWidth: 94, frameHeight: 94, anims: Object.fromEntries(Array.from({ length: 144 }, (_, k) => ['c' + k, one(k)])) }])),
 };
 export const IMAGES: Record<string, string> = {
-  ...Object.fromEntries(['streak', 'shade', 'drop', 'halo', 'disc', 'star', 'btn-main', 'tile', 'panel'].map((n) => [n, `img/${n}.png`])),
+  ...Object.fromEntries(['streak', 'shade', 'drop', 'halo', 'disc', 'star', 'ring', 'ring2', 'hand', 'ic-rice', 'btn-main', 'btn-side', 'tile', 'panel', 'plaque', 'bar'].map((n) => [n, `img/${n}.png`])),
   ...Object.fromEntries(MAPS.map((_, i) => ['hill' + (i + 1), `hill/${i + 1}.png`])),
 };
 /** Pictures that belong to one hill only. */

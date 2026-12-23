@@ -3,7 +3,7 @@ import { Game } from "./rules.ts";
 import { MAPS } from "./maps.ts";
 const S = 58;
 MAPS.forEach((map, m) => {
-  const g = new Game(map), bad = [], h = (x, y) => map.steps.reduce((z, b, k) => z + (y > b + 0.34 * Math.sin(x * 0.55 + k * 1.7) + 0.13 * Math.sin(x * 1.25 + k * 2.9) ? 0.55 : 0), 0);
+  const g = new Game(map), bad = [], h = (x, y) => map.steps.reduce((z, b, k) => z + (y > b + 0.34 * Math.sin(x * 0.55 + k * 1.7) + 0.13 * Math.sin(x * 1.25 + k * 2.9) ? 0.9 : 0), 0);
   const at = (x, y) => ({ x: x * S, y: -335 + y * S * 0.8 + h(x, y) * S * 0.6 }), far = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
   const gates = g.runs.filter((r) => r.gate).map((r) => { const p = g.spot(r, r.board); return { n: r.def.from + ">" + r.def.to, ...at(p.x, p.y) }; });
   const pads = map.pads.map(([x, y], i) => ({ n: "pad" + i, ...at(x, y), px: x, py: y }));

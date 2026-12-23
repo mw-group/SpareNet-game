@@ -129,6 +129,16 @@
       ],
       "plain": true,
       "prompt": "One small sheaf of ripe rice: golden drooping ears bound in the middle with a red cord. Hand-painted game icon, rounded friendly shape, clear at small size. Original design. Only this object on a transparent background, no text, no letters, no people, no scenery, no frame."
+    },
+    {
+      "name": "hand",
+      "file": "assets/img/hand.png",
+      "size": [
+        92,
+        92
+      ],
+      "plain": true,
+      "prompt": "One white cotton work glove, the glove pointing with its forefinger up to the upper left, the other fingers folded, a blue cuff at the lower right, a clean dark blue outline all round. Hand-painted game icon, rounded friendly shape, clear at small size. Original design. Only this object on a transparent background, no text, no letters, no scenery, no frame."
     }
   ]
 }

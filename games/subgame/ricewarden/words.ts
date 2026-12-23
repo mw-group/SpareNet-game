@@ -17,7 +17,7 @@ export interface Words {
   build: string; better: string; sell: string; top: string; poor: string; twoHint: string;
   devices: Record<Device, [name: string, does: string]>;
   bugs: Record<Bug, [name: string, how: string]>;
-  hints: { gate: string; wash: string; field: string; pad: string; pond: string; dry: string; jam: string };
+  hints: { sides: string; gate: string; wash: string; field: string; pad: string; pond: string; dry: string; jam: string };
   goesOn: string; leave: string; toRoom: string;
   create: string; join: string; code: string; share: string; connecting: string; waiting: string; host: string; ready: string; notReady: string; sayReady: string; allReady: string; someWait: string; hostStarts: string; broken: string; again: string; left: string; you: string; player: string;
   troubles: Record<string, string>;

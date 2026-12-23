@@ -7,6 +7,7 @@ import { reach, type Built, type Game, type News, type Node, type Run, type Walk
 import { PAL } from './skin';
 
 const LAYER = { hill: 0, pool: 1, water: 2, streak: 3, rice: 4, shade: 5, bug: 6, stand: 8, air: 22 };
+const GATE = 146;
 /** Things lower on the hill stand in front. */
 const front = (y: number): number => LAYER.stand + (12 - y);
 interface Streak { a: Actor; run: Run | null; at: number; side: number; life: number; bright: number }
@@ -47,7 +48,7 @@ export class View {
     }
     for (const run of game.runs) if (run.gate) {
       const p = this.board(run);
-      this.gates.push({ a: world.spawn({ x: p.x, y: p.y + 26, sheet: { name: 'devices', anim: 'shut' }, size: { width: 112, height: 112 }, layer: front(p.at) }), run, x: p.x, y: p.y });
+      this.gates.push({ a: world.spawn({ x: p.x, y: p.y + GATE * 0.232, sheet: { name: 'devices', anim: 'shut' }, size: { width: GATE, height: GATE }, layer: front(p.at) }), run, x: p.x, y: p.y });
     }
     this.stands = map.pads.map(() => null); this.pips = map.pads.map(() => []); this.ducks = map.pads.map(() => []);
     for (let i = 0; i < 90; i++) { const a = world.spawn({ x: 0, y: 0, image: 'streak', size: { width: 26, height: 7 }, layer: LAYER.streak }); a.visible = false; this.streaks.push({ a, run: null, at: 0, side: 0, life: 0, bright: 1 }); }
@@ -60,7 +61,7 @@ export class View {
   /** `part` is how far the picture is between the last two steps of the rules. */
   update(dt: number, part: number): void {
     this.time += dt;
-    this.water(dt);
+    this.water(dt); this.foam(dt);
     this.fields(dt);
     this.devices(dt);
     this.insects(dt, part);
@@ -95,6 +96,24 @@ export class View {
       s.a.alpha = s.bright * Math.min(1, s.life * 5, (1.5 - s.life) * 3);
     }
   }
+  /** Shows a board or takes it away, for the first hill, where they come one after the other. */
+  offer(run: Run, on: boolean): void { const g = this.gates.find((o) => o.run === run); if (g) void g.a.tween({ alpha: on ? 1 : 0 }, on && this.time > 1 ? 0.8 : 0.01); if (on) this.hidden.delete(run); else this.hidden.add(run); }
+  private hidden = new Set<Run>();
+  /** The head of the water that a freshly opened board lets go: it foams down the dry ditch. */
+  private fronts: { run: Run; t: number; due: number; at: number }[] = [];
+  private foam(dt: number): void {
+    for (const f of this.fronts) {
+      f.t += dt; f.due -= dt;
+      const { cells, length } = f.run, size = length / cells.length;
+      while (f.at < cells.length && cells[f.at] / size > 0.06) f.at++;
+      if (f.due > 0) continue;
+      f.due = 0.08;
+      const p = this.at(f.run, Math.min(length, (f.at + 0.4) * size));
+      this.fire.burst('splash', p.x, p.y, { scale: 0.75, amount: 0.5 });
+      if (f.at >= cells.length || !f.run.open) f.t = 9;
+    }
+    this.fronts = this.fronts.filter((f) => f.t < 3);
+  }
   /** A point of a ditch on the screen. */
   at(run: Run, at: number): { x: number; y: number; angle: number } {
     const way = this.ways[run.i], f = Math.max(0, Math.min(1, at / run.length)) * (way.length - 1), i = Math.min(way.length - 2, Math.floor(f)), t = f - i, a = way[i], b = way[i + 1];
@@ -113,7 +132,7 @@ export class View {
       // The ears lean slowly in the wind.
       p.rice.angle = Math.sin(this.time * 0.7 + node.i) * 0.5;
     }
-    for (const g of this.gates) { const look = g.run.open ? 'open' : 'shut'; if (g.a.state.look !== look) { g.a.state.look = look; g.a.play(look); g.a.scaleY = look === 'open' ? 0.92 : 1.06; void g.a.tween({ scaleY: 1 }, 0.25, 'out'); } g.a.alpha = g.run.stuck > 0 ? 0.6 : 1; }
+    for (const g of this.gates) { const look = g.run.open ? 'open' : 'shut'; if (g.a.state.look !== look) { g.a.state.look = look; g.a.play(look); g.a.scaleY = look === 'open' ? 0.92 : 1.06; void g.a.tween({ scaleY: 1 }, 0.25, 'out'); } if (!this.hidden.has(g.run) && g.a.state.stuck !== g.run.stuck > 0) { g.a.state.stuck = g.run.stuck > 0; g.a.alpha = g.run.stuck > 0 ? 0.6 : 1; } }
   }
 
   private devices(dt: number): void {
@@ -169,7 +188,10 @@ export class View {
       s.angle += w.gone ? turn : turn * Math.min(1, dt * 7);
       const flies = w.def.flies && !w.node && !w.gone, hop = (w.bug === 'locust' || w.bug === 'biglocust') && w.run && w.hop < 0.45 && w.hop > 0 && w.stun <= 0 && !w.gone ? Math.sin((w.hop / 0.45) * Math.PI) * 26 : 0;
       s.a.x = p.x; s.a.y = p.y + (flies ? 34 + Math.sin(this.time * 2.2 + w.id) * 4 : 0) + hop + (w.gone && w.why === 'device' ? w.gone * 14 : 0);
-      s.a.angle = s.angle;
+      // Each has its own way of walking: hoppers skip, beetles waddle, snails stretch.
+      const walks = w.run !== null && !w.gone && w.stun <= 0, pace = this.time * 5 + w.id * 1.7;
+      if (walks && w.bug === 'hopper') { const up = Math.sin(pace) ** 2; s.a.y += up * 7; }
+      s.a.angle = s.angle + (walks && (w.bug === 'beetle' || w.bug === 'mole') ? Math.sin(pace * 0.8) * 5 : 0);
       const fade = w.gone ? Math.max(0, 1 - w.gone / (w.why === 'water' ? 1.5 : 0.6)) : 1;
       s.a.alpha = w.gone ? fade : Math.min(1, s.a.alpha + dt * 4);
       const under = (w.bug === 'mole' || w.bug === 'bigmole') && w.run && w.stun <= 0 && w.slow <= 0 && !w.gone;
@@ -206,10 +228,13 @@ export class View {
   }
   show(n: News): void {
     const { fire, game: { map } } = this, p = onScreen(map, n.x, n.y), to = n.tx === undefined ? p : onScreen(map, n.tx, n.ty!);
-    if (n.what === 'splash') for (let i = 0; i < 3; i++) this.toss(p.x + (i - 1) * 12, p.y + 62, to.x + (i - 1) * 8, to.y, 13 - i * 2, 0.26 + i * 0.04, 34, () => { if (!i) fire.burst('splash', to.x, to.y, { scale: 0.42, amount: 0.6 }); });
+    if (n.what === 'gate') {
+      const run = this.game.runs[n.n!], g = this.gates.find((o) => o.run === run);
+      if (g && run.open && run.from.water > 0.15) { fire.burst('splash', g.x, g.y, { scale: 0.7 + Math.min(1, run.from.water * 0.12), amount: 1 }); this.fronts.push({ run, t: 0, due: 0, at: 0 }); }
+    } else if (n.what === 'splash') for (let i = 0; i < 3; i++) this.toss(p.x + (i - 1) * 12, p.y + 62, to.x + (i - 1) * 8, to.y, 13 - i * 2, 0.26 + i * 0.04, 34, () => { if (!i) fire.burst('splash', to.x, to.y, { scale: 0.42, amount: 0.6 }); });
     else if (n.what === 'shot') this.toss(p.x, p.y + 44, to.x, to.y, 26, 0.2, 14, () => fire.burst('splash', to.x, to.y, { scale: 0.8 }));
     else if (n.what === 'knock') this.ring(p.x, p.y + 8, across(n.n ?? 2));
-    else if (n.what === 'washed') fire.burst('splash', p.x, p.y, { scale: 0.5, amount: 0.7 });
+    else if (n.what === 'washed') fire.burst('splash', p.x, p.y, { scale: 0.95, amount: 0.8 });
     else if (n.what === 'beaten' || n.what === 'catch') fire.burst('dust', p.x, p.y, { scale: 0.7, color: '#fff4d8' });
     else if (n.what === 'bite') fire.burst('splash', p.x, p.y, { scale: 0.25, amount: 0.5 });
     else if (n.what === 'eat') fire.burst('leaves', p.x, p.y + 10, { scale: 0.55, amount: 0.3, color: ['#a9cf57', '#e8c04a'] });

@@ -41,8 +41,8 @@ export const price = (d: Device, level: number): number => Math.round(DEVICES[d]
 
 export interface BugDef { speed: number; grip: number; /** Water below this strength does nothing to it. */ stand: number; /** How strongly water carries it. */ light: number; eat: number; /** So much rice, of the 100 of a field, and it is full and leaves. */ belly: number; pay: number; flies?: boolean; big?: boolean }
 export const BUGS: Record<Bug, BugDef> = {
-  hopper: { speed: 0.75, grip: 3, stand: 0.25, light: 0.45, eat: 1.6, belly: 12, pay: 2 },
-  locust: { speed: 0.85, grip: 6, stand: 0.6, light: 0.3, eat: 3, belly: 20, pay: 3 },
+  hopper: { speed: 0.75, grip: 4.6, stand: 0.25, light: 0.45, eat: 2.4, belly: 19, pay: 3 },
+  locust: { speed: 0.85, grip: 7.6, stand: 0.6, light: 0.3, eat: 3.8, belly: 26, pay: 4 },
   snail: { speed: 0.42, grip: 14, stand: 99, light: 0, eat: 3, belly: 26, pay: 5 },
   beetle: { speed: 0.5, grip: 18, stand: 2, light: 0.16, eat: 3.5, belly: 30, pay: 6 },
   moth: { speed: 0.9, grip: 5, stand: 99, light: 0, eat: 2, belly: 16, pay: 3, flies: true },
@@ -243,6 +243,8 @@ export class Game {
     if (this.rice <= LOST) { this.result = 'lost'; this.tell('lost', 0, 0); }
   }
 
+  /** How many of a group really come, for the hardness and the number of players. */
+  howMany(g: Group): number { return BUGS[g.bug].big ? g.n : Math.max(1, Math.round(g.n * this.crowd * this.hard.many)); }
   private waves(): void {
     const { waves } = this.map;
     if (this.rest >= 0) {
@@ -253,7 +255,7 @@ export class Game {
       const w = waves[this.wave];
       this.sky = w.sky ?? 1;
       for (const g of w.groups) {
-        const n = BUGS[g.bug].big ? g.n : Math.max(1, Math.round(g.n * this.crowd * this.hard.many)), gap = (g.gap * g.n) / n, mouths = this.nodes.filter((o) => (g.mouth ? o.def.id === g.mouth : o.def.kind === 'mouth'));
+        const n = this.howMany(g), gap = (g.gap * g.n) / n, mouths = this.nodes.filter((o) => (g.mouth ? o.def.id === g.mouth : o.def.kind === 'mouth'));
         for (let i = 0; i < n; i++) this.queue.push({ bug: g.bug, at: g.at + i * gap, mouth: mouths[i % mouths.length] ?? null });
       }
       this.queue.sort((a, b) => a.at - b.at);

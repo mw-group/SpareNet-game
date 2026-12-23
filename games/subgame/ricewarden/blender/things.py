@@ -2,7 +2,7 @@
 
     Blender -b --factory-startup -P things.py -- [devices] [fields] [bugs] [--quick] [--out folder]
 
-Sheets: devices (112 px a frame), fields (232 x 132), bugs (64, seen from straight above, heading up). What each frame is
+Sheets: devices (112 px a frame), fields (232 x 132), bugs (72, seen from straight above, heading up). What each frame is
 stands in look.ts.
 """
 import math
@@ -64,7 +64,29 @@ def frame(maker, wide, high, foot, scale, above=False, shadow=True):
         sc.camera.matrix_world = Matrix.Translation((0, 0, 20))
     path = os.path.join(bpy.app.tempdir, 'f.png')
     H.shoot(path)
-    return H.read(path)
+    a = H.read(path)
+    # A shadow that runs out of the frame would end in a straight line: it fades away before the rim.
+    h, w = a.shape[:2]
+    y, x = np.mgrid[0:h, 0:w]
+    near = np.clip(np.minimum(np.minimum(x, w - 1 - x) / (w * 0.22), np.minimum(y, h - 1 - y) / (h * 0.12)), 0, 1)
+    dark = np.clip((0.12 - a[..., :3].max(2)) / 0.08, 0, 1) * (a[..., 3] < 0.97)
+    a[..., 3] *= 1 - dark * (1 - near)
+    return a
+
+
+def rimmed(a, wide=5, color='#3b2114'):
+    """A warm dark line all round, so that it is seen on green, earth and water alike."""
+    al = a[..., 3]
+    grown = al.copy()
+    for dy in range(-wide, wide + 1):
+        for dx in range(-wide, wide + 1):
+            if dx * dx + dy * dy <= wide * wide + 1:
+                grown = np.maximum(grown, np.roll(np.roll(al, dy, 0), dx, 1))
+    dark = np.array([int(color[i:i + 2], 16) / 255 for i in (1, 3, 5)])
+    out = np.empty_like(a)
+    out[..., :3] = a[..., :3] * al[..., None] + dark * (1 - al[..., None])
+    out[..., 3] = grown
+    return out
 
 
 def sheet(name, frames, columns):
@@ -72,6 +94,7 @@ def sheet(name, frames, columns):
     rows = math.ceil(len(frames) / columns)
     out = np.zeros((rows * h, columns * w, 4), np.float32)
     for i, a in enumerate(frames):
+        a = rimmed(a) if name == 'bugs' else a
         r, c = rows - 1 - i // columns, i % columns
         # Colours behind clear pixels must not be black, or edges turn dark.
         out[r * h:(r + 1) * h, c * w:(c + 1) * w] = a
@@ -175,10 +198,14 @@ def gate(shut):
             box((x, 0, 0.42), (0.13, 0.15, 0.95), '#7a5230')
             box((x, 0, 0.92), (0.17, 0.19, 0.07), '#c9a25c')
         box((0, 0, 0.86), (1.12, 0.12, 0.1), '#8d6037')
-        z = 0.2 if shut else 0.66
-        box((0, -0.03, z), (0.76, 0.07, 0.46), '#d8553a' if shut else '#e0b266')
-        for x in (-0.2, 0.2):
-            box((x, -0.07, z), (0.05, 0.03, 0.46), '#a53a26' if shut else '#b5853f')
+        # Down it fills the frame like a wall, up it stands high over the beam and the way below is free.
+        z = 0.38 if shut else 1.32
+        box((0, -0.06, z), (0.8, 0.08, 0.76), '#dc4f33')
+        for h in (-0.2, 0.2):
+            box((0, -0.12, z + h), (0.8, 0.05, 0.1), '#f0b45a')
+        if not shut:
+            for x in (-0.24, 0.24):
+                box((x, -0.02, 0.98), (0.05, 0.05, 0.3), '#c9a25c')
     return make
 
 
@@ -260,11 +287,11 @@ def feel(y, z, spread, length, color):
 
 
 def hopper(k):
-    legs(k, '#3d6a2f', 0.15, 0.09)
-    egg((0, -0.05, 0.14), (0.13, 0.24, 0.1), '#79d13f', 'shell', '#3f8f2f')
+    legs(k, '#8a4a1c', 0.15, 0.09)
+    egg((0, -0.05, 0.14), (0.13, 0.24, 0.1), '#ffd23a', 'shell', '#e09a22')
     for s in (-1, 1):
-        egg((s * 0.06, -0.12, 0.21), (0.075, 0.23, 0.035), '#c8f07e', 'shell')
-    egg((0, 0.19, 0.15), (0.13, 0.09, 0.09), '#5fb834', 'shell')
+        egg((s * 0.06, -0.12, 0.21), (0.075, 0.23, 0.035), '#fff3b8', 'shell')
+    egg((0, 0.19, 0.15), (0.13, 0.09, 0.09), '#ffb52e', 'shell')
     eyes(0.1, 0.22, 0.2, 0.045, '#7a1f2a')
 
 
@@ -272,13 +299,13 @@ def locust(k):
     legs(k, '#8a5a1f', 0.13, 0.08, pairs=(0.05, 0.17))
     for s in (-1, 1):
         q = 0.04 * math.sin(k / 4 * 2 * math.pi) * s
-        tube((s * 0.08, -0.05, 0.14), (s * 0.24, 0.1 + q, 0.26), 0.045, 0.028, '#d98f2c', 'shell', 8)
-        tube((s * 0.24, 0.1 + q, 0.26), (s * 0.25, -0.33 + q, 0.02), 0.022, 0.014, '#a8641c', 'shell', 8)
-    egg((0, -0.1, 0.14), (0.095, 0.33, 0.1), '#e8a838', 'shell', '#a8671f')
+        tube((s * 0.08, -0.05, 0.14), (s * 0.24, 0.1 + q, 0.26), 0.045, 0.028, '#c9562a', 'shell', 8)
+        tube((s * 0.24, 0.1 + q, 0.26), (s * 0.25, -0.33 + q, 0.02), 0.022, 0.014, '#93381a', 'shell', 8)
+    egg((0, -0.1, 0.14), (0.095, 0.33, 0.1), '#d9682f', 'shell', '#a3401c')
     for s in (-1, 1):
-        egg((s * 0.045, -0.17, 0.215), (0.06, 0.3, 0.03), '#c98a3a', 'shell')
-    egg((0, 0.17, 0.17), (0.11, 0.12, 0.1), '#f0bc4a', 'shell')
-    egg((0, 0.29, 0.17), (0.09, 0.08, 0.09), '#e8a838', 'shell')
+        egg((s * 0.045, -0.17, 0.215), (0.06, 0.3, 0.03), '#f0a05a', 'shell')
+    egg((0, 0.17, 0.17), (0.11, 0.12, 0.1), '#e2733a', 'shell')
+    egg((0, 0.29, 0.17), (0.09, 0.08, 0.09), '#d9682f', 'shell')
     eyes(0.075, 0.31, 0.21, 0.04)
     feel(0.35, 0.2, 0.12, 0.13, '#8a5a1f')
 
@@ -353,7 +380,7 @@ if __name__ == '__main__':
         list_ = [rice(1, green, 0.44), rice(0.62, gold, 0.4), rice(0.32, gold, 0.34), rice(0.3, straw, 0.12, 1), rice(1, dry, 0.36, 0.5), rice(0.45, dry, 0.32, 0.6), pool(H.FIELD, '#3d9dbb'), pool(H.POND, '#2b8fb5')]
         sheet('fields', [frame(m, 232, 132, 56, 1.5, shadow=i < 6) for i, m in enumerate(list_)], 2)
     if 'bugs' in want:
-        sheet('bugs', [frame(lambda: fn(k), 64, 64, 32, 2, above=True, shadow=False) for fn in (hopper, locust, snail, beetle, moth, mole) for k in range(4)], 8)
+        sheet('bugs', [frame(lambda: fn(k), 72, 72, 36, 8 / 3, above=True, shadow=False) for fn in (hopper, locust, snail, beetle, moth, mole) for k in range(4)], 8)
     if 'marks' in want:
         # Soft white marks, made of numbers alone.
         def mark(name, w, h, fn, tone=1.0):
@@ -365,3 +392,13 @@ if __name__ == '__main__':
         mark('drop', 32, 32, lambda x, y: np.clip((0.8 - np.hypot(x, y)) * 6, 0, 1))
         mark('halo', 160, 160, lambda x, y: np.clip(1 - np.abs(np.hypot(x, y) - 0.86) * 13, 0, 1))
         mark('disc', 256, 256, lambda x, y: np.where(np.hypot(x, y) < 0.985, 0.16 + 0.75 * H.smooth(0.955, 0.97, np.hypot(x, y)), 0) * np.clip((0.99 - np.hypot(x, y)) * 90, 0, 1))
+        # The ring round what keys and gamepad have chosen on the hill: a rounded square with a dark line on both sides.
+        def ring(x, y):
+            q = np.hypot(np.maximum(np.abs(x) - 0.5, 0), np.maximum(np.abs(y) - 0.5, 0)) + 0.5
+            return np.abs(q - 0.86) * 80
+        for name, tone in (('ring', '#ffd35e'), ('ring2', '#8fdcff')):
+            x, y = np.meshgrid((np.arange(160) + 0.5) / 80 - 1, (np.arange(160) + 0.5) / 80 - 1)
+            far = ring(x, y)
+            light, dark = [np.array([int(c[i:i + 2], 16) / 255 for i in (1, 3, 5)]) for c in (tone, '#3b2114')]
+            t = np.clip(6 - far, 0, 1)[..., None]
+            H.write(os.path.join(OUT, name + '.png'), np.dstack([light * t + dark * (1 - t), np.clip(9.5 - far, 0, 1)]))

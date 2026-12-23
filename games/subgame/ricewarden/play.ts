@@ -3,10 +3,10 @@ import type { Actor, Ctx } from '../../../engine/api/core';
 import type { Fx } from '../../../engine/api/fx';
 import type { Bar } from '../../../engine/api/skin';
 import type { Link } from './link';
-import { H, W } from './look';
+import { BUG_LOOK, H, W } from './look';
 import { MAPS } from './maps';
 import { Panel, dress } from './panel';
-import { DEVICES, Game, LEVELS, LOST, STEP, price, type Device, type News, type Order } from './rules';
+import { DEVICES, Game, LEVELS, LOST, STEP, price, type Bug, type Device, type News, type Order } from './rules';
 import { PAL } from './skin';
 import { hear } from './sounds';
 import { View } from './view';
@@ -31,7 +31,7 @@ export class Play {
   private over: Panel | null = null;
   private w: Words;
   private credit = 0; private fast = false; private paused = false;
-  private money!: Actor; private rice!: Bar; private wave!: Actor; private call: ReturnType<Panel['button']> | null = null;
+  private money!: Actor; private rice!: Bar; private wave!: Actor; private waveAt!: Actor; private call: ReturnType<Panel['button']> | null = null;
   private note: Actor | null = null; private plate: Actor; private noteLeft = 0; private noted = new Set<string>();
   private shown = { money: -1, rice: -1, wave: '', call: '' };
   private pointer: Actor | null = null; private pointAt = ''; private time = 0; private closing = -1;
@@ -77,37 +77,36 @@ export class Play {
     if (!quiet) hear(ctx, 'tap', { volume: 0.5 });
     const b = game.built[pad], p = this.view.pad(pad), list = game.map.devices, m = (h.menu = new Panel(ctx, 34, quiet ? 0 : 0.12));
     m.who = h.field.who; h.pad = pad; h.chosen = chosen;
-    const wide = b ? 470 : Math.max(450, list.length * 104 + 36), high = b ? 190 : chosen ? 276 : 170;
-    // Above the stone if there is room, else below, and always wholly on the screen.
-    const y = p.y + 60 + high < H / 2 - 100 ? p.y + 62 + high / 2 : p.y - 54 - high / 2, x = Math.max(-W / 2 + wide / 2 + 14, Math.min(W / 2 - wide / 2 - 14, p.x));
+    const what = chosen ?? list.find((d) => game.money >= price(d, 0)) ?? list[0];
+    // As small as what is in it, beside the stone: on the outer side if there is room, so that the ditch stays free.
+    const wide = b ? 392 : Math.max(364, list.length * 90 + 26), high = b ? 172 : 238, off = 54 + wide / 2, out = p.x < 0 ? -1 : 1;
+    const x = Math.abs(p.x + out * off) + wide / 2 < W / 2 - 12 ? p.x + out * off : p.x - out * off, y = Math.max(-H / 2 + high / 2 + 12, Math.min(H / 2 - 104 - high / 2, p.y + 12)), top = y + high / 2;
     m.board(x, y, wide, high);
     if (b) {
-      const [name, does] = w.devices[b.device], top = b.level + 1 >= LEVELS, cost = top ? 0 : price(b.device, b.level + 1), can = !top && game.money >= cost;
-      m.text(x, y + high / 2 - 34, `${name}  ${b.level + 1}/${LEVELS}`, 25, PAL.gold);
-      m.text(x, y + high / 2 - 74, does, 21, PAL.dim, 'center', wide - 30);
-      const up = m.button(x - 88, y - high / 2 + 46, 244, 62, can ? 'main' : 'side', () => { if (top) return; if (game.money < cost) { this.poor(); return; } this.ask({ do: 'better', pad }); this.shut(h); }, top ? w.top : `${w.better} ${cost}`, 24);
+      const [name, does] = w.devices[b.device], best = b.level + 1 >= LEVELS, cost = best ? 0 : price(b.device, b.level + 1), can = !best && game.money >= cost;
+      m.text(x, top - 32, `${name}  ${b.level + 1}/${LEVELS}`, 25, PAL.gold);
+      m.text(x, top - 70, does, 19, PAL.dim, 'center', wide - 36);
+      const up = m.button(x - 76, top - 128, 214, 62, can ? 'main' : 'side', () => { if (best) return; if (game.money < cost) { this.poor(); return; } this.ask({ do: 'better', pad }); this.shut(h); }, best ? w.top : `${w.better} ${cost}`, 23);
       if (!can) for (const a of up.parts) a.alpha = 0.6;
-      m.button(x + 128, y - high / 2 + 46, 158, 62, 'side', () => { this.ask({ do: 'sell', pad }); this.shut(h); }, `${w.sell} +${game.worth(b)}`, 20);
+      m.button(x + 112, top - 128, 142, 62, 'side', () => { this.ask({ do: 'sell', pad }); this.shut(h); }, `${w.sell} +${game.worth(b)}`, 19);
       h.disc = this.view.reach(pad, b.device, b.level);
-      return;
-    }
-    const row = y + high / 2 - 80;
-    list.forEach((d, i) => {
-      const bx = x + (i - (list.length - 1) / 2) * 104, cost = price(d, 0), can = game.money >= cost;
-      if (chosen === d) m.board(bx, row, 108, 138, 'mark', 1);
-      const t = m.button(bx, row, 98, 128, 'tile', () => { if (h.chosen === d) this.build(h, pad, d); else this.openPad(h, pad, d); });
-      const pic = m.keep(ctx.world.spawn({ x: bx, y: row + 22, sheet: { name: 'devices', anim: d === 'wheel' ? 'wheel0' : d === 'knocker' ? 'knocker1' : d }, size: { width: 96, height: 96 }, layer: m.base + 4 }));
-      t.parts.push(pic, m.text(bx, row - 44, String(cost), 24, can ? PAL.ink : '#b0402a', 'center', undefined, { font: 'number', shadow: undefined }));
-      if (!can) pic.alpha = 0.5;
-    });
-    if (chosen) {
-      const [name, does] = w.devices[chosen], can = game.money >= price(chosen, 0);
-      m.text(x - wide / 2 + 24, y - high / 2 + 92, name, 26, PAL.gold, 'left');
-      m.text(x - wide / 2 + 24, y - high / 2 + 44, does, 21, PAL.dim, 'left', wide - 186);
-      const go = m.button(x + wide / 2 - 82, y - high / 2 + 50, 130, 66, can ? 'main' : 'side', () => this.build(h, pad, chosen), w.build, 26);
+    } else {
+      const row = top - 76;
+      list.forEach((d, i) => {
+        const bx = x + (i - (list.length - 1) / 2) * 90, cost = price(d, 0), can = game.money >= cost;
+        if (what === d) m.board(bx, row, 94, 118, 'mark', 1);
+        const t = m.button(bx, row, 84, 108, 'tile', () => { if (what === d) this.build(h, pad, d); else this.openPad(h, pad, d); });
+        const pic = m.keep(ctx.world.spawn({ x: bx, y: row + 17, sheet: { name: 'devices', anim: d === 'wheel' ? 'wheel0' : d === 'knocker' ? 'knocker1' : d }, size: { width: 80, height: 80 }, layer: m.base + 4 }));
+        t.parts.push(pic, m.text(bx, row - 37, String(cost), 23, can ? PAL.ink : '#b0402a', 'center', undefined, { font: 'number', shadow: undefined }));
+        if (!can) pic.alpha = 0.5;
+        if (what === d) m.first = m.buttons.length - 1;
+      });
+      const [name, does] = w.devices[what], can = game.money >= price(what, 0), left = x - wide / 2 + 22;
+      m.text(left, top - 152, name, 25, PAL.gold, 'left');
+      m.text(left, top - 197, does, 19, PAL.dim, 'left', wide - 166);
+      const go = m.button(x + wide / 2 - 72, top - 182, 112, 62, can ? 'main' : 'side', () => this.build(h, pad, what), w.build, 25);
       if (!can) for (const a of go.parts) a.alpha = 0.6;
-      m.first = m.buttons.length - 1;
-      h.disc = this.view.reach(pad, chosen, 0);
+      h.disc = this.view.reach(pad, what, 0);
     }
     if (spot >= 0) m.resume(spot);
   }
@@ -122,12 +121,13 @@ export class Play {
   private numbers(): Panel {
     const { ctx } = this, m = new Panel(ctx, 28, 0), left = -W / 2 + 16, top = H / 2 - 14;
     m.board(left + 128, top - 46, 256, 92, 'plaque');
-    m.keep(ctx.world.spawn({ x: left + 48, y: top - 34, sheet: { name: 'fields', anim: 'thin' }, size: { width: 74, height: 42 }, layer: 31 }));
+    m.picture(left + 44, top - 27, 'ic-rice', 44);
     this.money = m.text(left + 136, top - 27, '0', 32, PAL.gold, 'center', undefined, { font: 'number' });
     this.rice = m.gauge(left + 128, top - 66, 224, PAL.bar, 1);
     // Below this mark the harvest is lost.
     m.plate(left + 28 + 200 * LOST, top - 66, 3, 20, PAL.bad, 1, 4);
-    this.wave = m.text(left + 270, top - 24, ' ', 22, PAL.paper, 'left');
+    this.waveAt = m.board(left + 360, top - 30, 196, 50, 'plaque'); this.waveAt.visible = false;
+    this.wave = m.text(left + 360, top - 29, ' ', 21, PAL.paper);
     m.button(W / 2 - 50, H / 2 - 48, 74, 66, 'side', () => this.pause(), 'II', 26);
     if (this.setup.mode !== 'online') {
       const b = m.button(W / 2 - 134, H / 2 - 48, 78, 66, 'side', () => { this.fast = !this.fast; hear(ctx, 'tap', { volume: 0.5 }); b.parts[1].setText(this.fast ? '×2' : '×1'); }, '×1', 26);
@@ -145,8 +145,9 @@ export class Play {
     const rice = Math.round(game.rice * 100);
     if (rice !== shown.rice) { shown.rice = rice; this.rice.value = game.rice; }
     const n = game.map.waves.length, wave = game.wave < 0 ? ' ' : game.wave + 1 >= n ? w.last : w.wave.replace('#', String(game.wave + 1)).replace('@', String(n));
-    if (wave !== shown.wave) { shown.wave = wave; this.wave.kill(); this.wave = this.hud.text(-W / 2 + 288, H / 2 - 40, wave, 22, PAL.paper, 'left', undefined, { outline: { color: PAL.ink, width: 4 } }); }
+    if (wave !== shown.wave) { shown.wave = wave; this.wave.kill(); this.wave = this.hud.text(-W / 2 + 376, H / 2 - 43, wave, 21, PAL.paper); this.waveAt.visible = wave !== ' '; }
     const call = game.result || game.rest <= 0 || game.wave + 1 >= n ? '' : game.wave < 0 ? w.begin : w.call.replace('#', String(Math.ceil(game.rest)));
+    if (!call !== !shown.call) this.forecast(!!call);
     if (call === shown.call) return;
     if (this.call && call) this.call.parts[1].setText(call);
     else {
@@ -156,6 +157,22 @@ export class Play {
     }
     shown.call = call;
   }
+
+  /** Under the button that calls the next wave: who will come. */
+  private forecast(on: boolean): void {
+    for (const a of this.coming.splice(0)) a.kill();
+    if (!on) return;
+    const { game, hud, ctx } = this, count = new Map<Bug, number>();
+    for (const g of game.map.waves[game.wave + 1].groups) count.set(g.bug, (count.get(g.bug) ?? 0) + game.howMany(g));
+    const list = [...count], wide = 104, y = H / 2 - 102;
+    this.coming.push(hud.board(0, y, list.length * wide + 24, 48, 'plaque'));
+    list.forEach(([bug, n], i) => {
+      const x = (i - (list.length - 1) / 2) * wide, size = BUG_LOOK[bug][1] > 200 ? 78 : 60;
+      this.coming.push(hud.keep(ctx.world.spawn({ x: x - 20, y, sheet: { name: 'bugs', anim: bug }, size: { width: size, height: size }, layer: 32 })));
+      this.coming.push(hud.text(x + 20, y, '×' + n, 22, PAL.paper, 'center', undefined, { font: 'number' }));
+    });
+  }
+  private coming: Actor[] = [];
 
   say(text: string, seconds: number): void {
     this.noteLeft = seconds;
@@ -167,14 +184,28 @@ export class Play {
 
   // ───────── Help that leaves when it is not needed ─────────
 
+  /** The first hill is learned in three steps: one gate, then the gates of the fields, then the stones. */
+  private lesson(): void {
+    const { game, view } = this, first = this.setup.level === 0 && this.setup.mode === 'one' && this.setup.hard < 2;
+    const now = !first ? 3 : game.wave < 0 ? 1 : game.wave === 0 && game.rest < 0 ? 1 : game.wave === 0 || (game.wave === 1 && game.rest < 0) ? 2 : 3;
+    if (now === this.learned) return;
+    this.learned = now;
+    const gated = game.runs.filter((r) => r.gate);
+    for (const h of this.hands) h.field.buttons.slice(0, -1).forEach((b, i) => { b.on = i < gated.length ? now > 1 || gated[i].to.def.kind === 'mouth' : now > 2; });
+    for (const r of gated) view.offer(r, now > 1 || r.to.def.kind === 'mouth');
+    if (first && now === 2) this.say(this.w.hints.sides, 9);
+  }
+  private learned = 0;
+
   private teach(): void {
     const { game, setup, w, ctx, view } = this, { hints } = w;
     let at = '', spot = { x: 0, y: 0 };
     if (setup.level === 0 && setup.mode === 'one') {
+      const learnt = this.learned > 2;
       const main = game.runs.find((r) => r.to.def.kind === 'mouth')!, near = game.bugs.some((b) => b.run === main && b.at < main.length - 1.2);
       if (game.wave === 0 && near && !main.open && !game.washed) { at = 'gate'; spot = view.board(main); if (this.noteLeft <= 0.2) this.say(pick(ctx, hints.gate), 0.5); }
       else if (game.wave === 0 && main.open) this.once('wash', hints.wash, 7);
-      else if (game.wave >= 0 && game.rest > 0 && !game.built.some(Boolean) && game.money >= DEVICES.wheel.cost && !this.hands[0].menu) { at = 'pad'; spot = view.pad(0); if (this.noteLeft <= 0.2) this.say(pick(ctx, hints.pad), 0.5); }
+      else if (learnt && game.wave >= 0 && !game.built.some(Boolean) && game.money >= DEVICES.wheel.cost && !this.hands[0].menu) { at = 'pad'; spot = view.pad(0); if (this.noteLeft <= 0.2) this.say(pick(ctx, hints.pad), 0.5); }
     }
     if (setup.level === 1 && game.wave === 0) this.once('pond', hints.pond, 9);
     if (game.wave >= 0 && game.fields.some((f) => f.rice > 0 && f.water < f.cap * 0.03)) this.once('dry', hints.dry, 5);
@@ -182,10 +213,10 @@ export class Play {
     if (this.noteLeft <= 0) for (const b of game.bugs) { const [name, how] = w.bugs[b.bug]; if (this.once('bug' + b.bug, name + (langOf(ctx) === 'en' ? ': ' : '：') + how, 6)) break; }
     if (at !== this.pointAt) {
       this.pointAt = at; this.pointer?.kill(); this.pointer = null;
-      if (at) this.pointer = ctx.world.spawn({ x: spot.x, y: spot.y + 6, image: 'halo', size: { width: 124, height: 110 }, layer: 27 });
+      if (at) this.pointer = ctx.world.spawn({ x: spot.x + 34, y: spot.y - 40, image: 'hand', size: { width: 92, height: 92 }, layer: 27 });
     }
-    // It breathes slowly, it does not blink.
-    if (this.pointer) this.pointer.scaleX = this.pointer.scaleY = 1 + 0.07 * Math.sin(this.time * 2.4);
+    // A hand that presses slowly on the place; it does not blink.
+    if (this.pointer) { const t = 6 + 6 * Math.sin(this.time * 2.6); this.pointer.x = spot.x + 34 + t; this.pointer.y = spot.y - 40 - t; }
   }
 
   // ───────── Every frame ─────────
@@ -197,6 +228,7 @@ export class Play {
     for (const h of this.hands) { h.field.update(dt); h.menu?.update(dt); }
     this.hud.update(dt); this.over?.update(dt);
     if (input.pressed('pause')) { if (this.hands.some((h) => h.menu)) this.hands.forEach((h) => this.shut(h)); else this.pause(); }
+    this.lesson();
     this.touch();
     if (link) link.advance(dt, () => this.step());
     else if (!this.paused && !game.result) { this.credit += Math.min(dt, 0.1) * (this.fast ? 2 : 1); while (this.credit >= STEP && !game.result) { this.credit -= STEP; this.step(); } }
@@ -216,7 +248,7 @@ export class Play {
     // The nearest thing under the finger, for they may stand close together.
     const h = hands.find((o) => !o.menu) ?? hands[0], list = h.field.buttons.slice(0, -1);
     let best: (typeof list)[number] | null = null, far = 1e9;
-    for (const b of list) { const dx = Math.abs(x - b.x), dy = Math.abs(y - b.y); if (dx < b.w / 2 + 8 && dy < b.h / 2 + 8 && dx + dy < far) { far = dx + dy; best = b; } }
+    for (const b of list) { if (!b.on) continue; const dx = Math.abs(x - b.x), dy = Math.abs(y - b.y); if (dx < b.w / 2 + 8 && dy < b.h / 2 + 8 && dx + dy < far) { far = dx + dy; best = b; } }
     // A gate may be moved while a menu is open; a finger on the grass closes the menus.
     if (best) best.fn(); else hands.forEach((o) => this.shut(o));
   }
@@ -247,7 +279,7 @@ export class Play {
       case 'eat': this.sound('eat', 0.4, 0.4); break;
       case 'build': case 'better': case 'sell': this.sound(n.what, 0.05, 0.6); break;
       case 'wither': this.sound('wither', 0.5, 0.6); break;
-      case 'wave': hear(ctx, 'wave', { volume: 0.6 }); ctx.audio.music('busy', { volume: 0.45 }); if (setup.level === 0 && n.n === 1) this.once('field', w.hints.field, 7); break;
+      case 'wave': this.hands.forEach((h) => this.shut(h)); hear(ctx, 'wave', { volume: 0.6 }); ctx.audio.music('busy', { volume: 0.45 }); break;
       case 'clear': if (game.wave + 1 < game.map.waves.length && (this.quiet.clear ?? 0) <= 0) { this.sound('clear', 1, 0.6); ctx.audio.music('calm', { volume: 0.45 }); this.say(w.calm, 3); } break;
       case 'won': case 'lost':
         hear(ctx, n.what, { volume: 0.7 }); ctx.audio.music(n.what === 'won' ? 'calm' : null, { volume: 0.4 });

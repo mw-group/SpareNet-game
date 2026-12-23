@@ -19,7 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 args = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 QUICK = '--quick' in args
 OUT = args[args.index('--out') + 1] if '--out' in args else os.path.join(HERE, '..', 'assets', 'hill')
-S, LOW, STEP = 58.0, -335.0, 0.55
+S, LOW, STEP = 58.0, -335.0, 0.9
 WIDE, HIGH = 1600, 900  # what one picture shows, in game pixels; wider than the screen for long phones
 SCALE = 1.3
 PIECE = 72  # side of one water piece in game pixels
@@ -281,11 +281,11 @@ def hill(n, m):
     fine = 0.06 if QUICK else 0.032
     xs, ys = np.arange(-15, 15, fine), np.arange(-4, 16.5, fine)
     x, y = np.meshgrid(xs, ys)
-    steps = [-2.6, -0.6] + m['steps'] + [m['steps'][-1] + 2, m['steps'][-1] + 3.6]
-    shift = -2  # the added steps in front must not change the numbers of the others
+    steps = [m['steps'][0] - 3.2] + m['steps'] + [m['steps'][-1] + 3.2]
+    shift = -1  # the added steps in front must not change the numbers of the others
 
     def base(a, b, width=0.1):
-        z = np.zeros_like(a) - 2 * STEP
+        z = np.zeros_like(a) - STEP
         for k, s in enumerate(steps):
             z += STEP * smooth(-width, width, b - edge(k + shift, s, a))
         return z
@@ -312,28 +312,22 @@ def hill(n, m):
     wall = smooth(0.14, 0.06, np.minimum(front, under))
     rough = noise(x, y, m['seed'])
     fineness = noise(x * 5, y * 5, m['seed'] + 1)
-    # Grass, with the curved rows of young rice on the level parts.
-    grass = mix(np.broadcast_to(linear('#8fae58'), x.shape + (3,)), np.broadcast_to(linear('#a8bb68'), x.shape + (3,)), np.clip(rough * 0.8 + 0.5, 0, 1))
-    rows = 0.5 + 0.5 * np.sin(front * 2 * math.pi / 0.2)
-    between = smooth(0.22, 0.32, front) * smooth(0.12, 0.3, under)
-    planted = between * smooth(0.55, 0.8, d) * (np.clip(rough * 3 + 1.1, 0, 1))
+    # Wide quiet meadows in pale green with a breath of planted rows: what matters lies on them and must be the strongest.
+    grass = mix(np.broadcast_to(linear('#a9bd78'), x.shape + (3,)), np.broadcast_to(linear('#b5c684'), x.shape + (3,)), np.clip(rough * 0.5 + 0.5, 0, 1))
+    rows = 0.5 + 0.5 * np.sin(front * 2 * math.pi / 0.34)
+    planted = smooth(0.4, 0.8, front) * smooth(0.3, 0.7, under) * smooth(1.2, 2.2, d) * np.clip(rough * 2 + 0.2, 0, 1)
     for p in m['places']:
         if p['kind'] in ('field', 'pond'):
-            planted *= smooth(1.12, 1.3, oval(x, y, (p['x'], p['y']), FIELD if p['kind'] == 'field' else POND))
+            planted *= smooth(1.4, 1.9, oval(x, y, (p['x'], p['y']), FIELD if p['kind'] == 'field' else POND))
     for px, py in m['pads']:
-        planted *= smooth(0.55, 0.75, np.hypot(x - px, y - py))
-    col = mix(grass, np.broadcast_to(linear('#6d9543'), grass.shape), planted * smooth(0.35, 0.75, rows) * 0.75)
-    col = mix(col, np.broadcast_to(linear('#aab07a'), grass.shape), planted * smooth(0.5, 0.1, rows) * 0.45)
-    z = z + planted * rows * 0.05 + rough * 0.015
-    # Some terraces far from the play stand under water and mirror the sky.
-    pools = smooth(0.17, 0.24, noise(x * 0.5, y * 0.9, m['seed'] + 7) + 0.25 * smooth(6, 9, np.abs(x)) - 0.05) * smooth(0.24, 0.3, front) * smooth(0.18, 0.26, under) * smooth(0.75, 0.85, d) * (planted > 0.02)
-    z = z - pools * 0.16
-    # A raised, light rim along every terrace, an earthen wall below it.
-    rim = smooth(0.2, 0.13, front) * smooth(0.0, 0.06, front)
-    z = z + rim * 0.05
-    col = mix(col, np.broadcast_to(linear('#c3cb86'), grass.shape), rim * 0.6)
-    earth = mix(np.broadcast_to(linear('#9c7850'), grass.shape), np.broadcast_to(linear('#7d5e41'), grass.shape), np.clip(fineness + 0.5, 0, 1))
-    col = mix(col, earth, wall)
+        planted *= smooth(0.8, 1.3, np.hypot(x - px, y - py))
+    col = mix(grass, np.broadcast_to(linear('#9db56c'), grass.shape), planted * smooth(0.3, 0.8, rows) * 0.6)
+    z = z + rough * 0.012
+    # The banks between the terraces are grown over, a little darker than the meadows, with a light upper rim.
+    rim = smooth(0.3, 0.12, front) * smooth(0.0, 0.06, front)
+    col = mix(col, np.broadcast_to(linear('#c9d59a'), grass.shape), rim * 0.5)
+    bank = mix(np.broadcast_to(linear('#93a765'), grass.shape), np.broadcast_to(linear('#a08f66'), grass.shape), np.clip(fineness * 0.6 + 0.3, 0, 1))
+    col = mix(col, bank, wall)
     # Pads: round flat stones where a device can stand.
     for px, py in m['pads']:
         e = np.hypot(x - px, (y - py))
@@ -360,12 +354,9 @@ def hill(n, m):
     bank = smooth(0.47, 0.41, d)
     stones = 0.5 + 0.5 * np.sin(x * 21 + 2 * np.sin(y * 9)) * np.sin(y * 21 + 2 * np.sin(x * 9))
     z = z + bank * 0.05 - smooth(0.33, 0.26, d) * 0.17
-    col = mix(col, mix(np.broadcast_to(linear('#8e8676'), grass.shape), np.broadcast_to(linear('#cdc5b2'), grass.shape), stones), bank)
-    col = mix(col, np.broadcast_to(linear('#94714c'), grass.shape) * (1 + 0.2 * fineness[..., None]), smooth(0.32, 0.26, d))
+    col = mix(col, mix(np.broadcast_to(linear('#8e8676'), grass.shape), np.broadcast_to(linear('#cdc5b2'), grass.shape), stones), bank * (1 - 0.92 * wall))  # no stones where the ground is steep: they would be drawn out into streaks
+    col = mix(col, np.broadcast_to(linear('#80573a'), grass.shape) * (1 + 0.12 * fineness[..., None]), smooth(0.32, 0.26, d))
     grid(xs, ys, z, np.clip(col, 0, 1), material('earth', 0.95, bump=0.35, scale=14), 'land')
-    tufts = pools * smooth(0.62, 0.9, rows) * (np.sin(x * 34 + 3 * np.sin(y * 7)) > -0.2)
-    mirror = mix(np.broadcast_to(linear('#a9c6c4'), grass.shape), np.broadcast_to(linear('#7fa85a'), grass.shape), tufts * 0.9)
-    grid(xs, ys, flat - 0.045 + tufts * 0.08, mirror, material('mirror', 0.2, spec=0.6), 'mirror', pools > 0.03)
     # What stands about: trees and huts at the rims, stones and bushes on the walls, never in the way.
     r = np.random.default_rng(m['seed'])
 
@@ -385,10 +376,10 @@ def hill(n, m):
         a = r.choice([-1, 1]) * r.uniform(8.6, 14) if i % 3 else r.uniform(-12, 12)
         b = r.uniform(-1, 14) if i % 3 else r.uniform(m['steps'][-1] + 1.2, 14.5)
         s = r.uniform(0.75, 1.25)
-        if room(a, b) > 1.3 * s and room(a, b + 1.2) > 0.9 and got < 34:
+        if room(a, b) > 1.3 * s and room(a, b + 1.2) > 0.9 and got < 20:
             tree(a, b, high(a, b), s, i)
             got += 1
-    for i in range(260):
+    for i in range(90):
         a, b = r.uniform(-14, 14), r.uniform(-2, 14)
         if room(a, b) < 0.55:
             continue
@@ -405,7 +396,8 @@ def hill(n, m):
     camera(WIDE, HIGH, 0, 0, SCALE)
     os.makedirs(OUT, exist_ok=True)
     tmp = os.path.join(bpy.app.tempdir, 'wet.png')
-    shoot(os.path.join(OUT, f'{n}.png'))
+    shoot(tmp)
+    write(os.path.join(OUT, f'{n}.png'), haze(read(tmp)))
     # The same with water in every ditch; only the water is kept.
     wet = d < 0.35
     slope = np.hypot(*np.gradient(z, fine))
@@ -414,7 +406,17 @@ def hill(n, m):
     blue = mix(np.broadcast_to(linear('#2f9fc4'), grass.shape), np.broadcast_to(linear('#f2fbff'), grass.shape), foam)
     grid(xs, ys, level + 0.012 * noise(x * 6, y * 6, 5), blue, material('water', 0.16, spec=0.9, bump=0.25, scale=9), 'wet', wet)
     shoot(tmp)
-    cut(n, m, read(tmp), lines, base)
+    cut(n, m, haze(read(tmp)), lines, base)
+
+
+def haze(a):
+    """Thin morning mist towards the rims of the picture."""
+    h, w = a.shape[:2]
+    X, Y = np.meshgrid((np.arange(w) + 0.5) / SCALE - WIDE / 2, (np.arange(h) + 0.5) / SCALE - HIGH / 2)
+    t = np.maximum(smooth(430, 760, np.abs(X)) * 0.6, np.maximum(smooth(200, 440, Y) * 0.5, smooth(-300, -450, Y) * 0.4))
+    a = a.copy()
+    a[..., :3] = a[..., :3] * (1 - t[..., None]) + np.array([0.89, 0.94, 0.87]) * t[..., None]
+    return a
 
 
 def cut(n, m, a, lines, base):

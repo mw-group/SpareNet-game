@@ -18,11 +18,11 @@ const cut = (image: string, edges: [number, number, number, number], file = 3): 
 export const STYLE: SkinStyle = {
   font: 'text',
   panels: {
-    main: cut('btn-main', [34, 26, 34, 26]), side: { color: '#3b6f88', color2: '#28546c', radius: 16, edge: 6, edgeColor: '#16384a', gloss: 0.15, border: { color: '#cfe6e8', width: 2 }, shadow: { color: '#00000050', dy: 4, blur: 6 } }, tile: cut('tile', [34, 34, 34, 34], 2), panel: cut('panel', [54, 54, 54, 54], 2),
-    plaque: { color: '#28495ae8', color2: '#1a3340e8', radius: 14, border: { color: '#e9cf96', width: 2 } }, frame: { color: '#14262e', radius: 8, border: { color: '#e9cf96', width: 2 } },
+    main: cut('btn-main', [34, 26, 34, 26]), side: cut('btn-side', [34, 26, 34, 26]), tile: cut('tile', [34, 34, 34, 34], 2), panel: cut('panel', [54, 54, 54, 54], 2),
+    plaque: cut('plaque', [22, 20, 22, 20]), frame: cut('bar', [16, 8, 16, 8]),
     // Behind what is chosen, 1 in warm and 2 in cool light; a ring where the hill must be seen through it.
     mark: { color: '#fff3c4', color2: '#ffc45e', radius: 20 }, mark2: { color: '#d9f4ff', color2: '#6cc8f0', radius: 20 },
-    ring: { color: '#ffe08a18', radius: 22, border: { color: '#ffd35e', width: 5 } }, ring2: { color: '#a8e2ff18', radius: 22, border: { color: '#8fdcff', width: 5 } },
+    ring: cut('ring', [28, 28, 28, 28], 2), ring2: cut('ring2', [28, 28, 28, 28], 2),
   },
   bar: { back: { color: '#14262e', radius: 3 }, fill: { radius: 3, gloss: 0.4 }, padding: 1 },
 };
