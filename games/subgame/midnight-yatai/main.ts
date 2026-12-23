@@ -949,7 +949,7 @@ function playScene(ctx: Ctx, data?: unknown): void {
   // ── moves lantern ──
   const lamp = lantern(s, LAMP.x, LAMP.y, 0.98, L.card);
   const movesText = s.sign(LAMP.x, LAMP.y - 4, String(night.moves), 56, '#ffffff', L.card);
-  s.sign(LAMP.x, LAMP.y - 88, s.say('moves'), 21, CREAM, L.card);
+  s.sign(LAMP.x, LAMP.y - 90, s.say('moves'), 27, CREAM, L.card);
   s.each(() => {
     const low = night.moves <= 5 && !ended;
     const k = low ? 1.04 + 0.03 * Math.sin(ctx.time.now * 2.5) : 1;
