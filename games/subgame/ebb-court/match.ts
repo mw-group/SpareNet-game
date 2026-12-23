@@ -121,16 +121,18 @@ export class Match {
     return true;
   }
   private leap(i: number, late: number): void { const m = this.men[i]; m.air = late; m.act = 'block'; m.actT = late; m.high = 0; this.news.push({ kind: 'jump', by: i }); }
+  /** 0 to 1: in a long rally arms and legs get heavy, so that it comes to an end by itself. */
+  private get tired(): number { return clamp((this.rally - 8) / 9, 0, 1); }
   private rnd(k: number): number { return (this.next() + this.next() + this.next() - 1.5) * 1.33 * k; }
 
   /** The ball leaves the hands of player i. */
   private touch(i: number, kind: Kind, grade: number, o: P3, aim: Wish): void {
-    const m = this.men[i], s = this.side(i), mate = this.men[this.partner(i)], e = [0.12, 0.38, 0.85, 1.15][grade], came = this.path ? speed(this.path) : 0;
+    const m = this.men[i], s = this.side(i), mate = this.men[this.partner(i)], tired = this.tired, e = [0.12, 0.38, 0.85, 1.15][grade] * (1 + tired * 1.3), came = this.path ? speed(this.path) : 0;
     let p: Path;
     if (kind === 'pass' || kind === 'dive') {
       const hard = Math.max(0, came - 8), wild = e * (0.75 + came * 0.06 + hard * 0.12), lift = [3.7, 3.55, 3.25, 3.5][grade];
       // A hard ball taken badly flies off the arms: flat and far, now and then right over the net.
-      const slip = Math.max(0, grade - 0.6) * Math.min(6, hard) * 0.055;
+      const slip = Math.max(0, grade - 0.6) * Math.min(6, hard) * 0.055 + tired * (0.27 + grade * 0.14);
       if (this.next() < slip) p = lob(o, s * (2.4 + this.rnd(4.2)), m.z + this.rnd(4.6), 1.9 + this.next() * 0.9);
       else p = lob(o, s * clamp(1.35 + this.rnd(wild * 1.2) + grade * 0.25, 0.7, 5.6), clamp(mate.z * 0.55 + m.z * 0.15 + this.rnd(wild * 1.3), -4, 4), lift);
     } else if (kind === 'set') {
@@ -139,7 +141,7 @@ export class Match {
     } else if (kind === 'spike') {
       const deep = aim.x > 0.4 ? LONG - 0.75 : aim.x < -0.4 ? 3 : 4.8, z = clamp(aim.z, -1, 1) * (WIDE - 0.55);
       const x = deep + this.rnd(0.22 + e * 1.15), slow = 0.37 + grade * 0.08 + Math.max(0, Math.abs(o.x) - 1) * 0.05;
-      p = drive(o, -s * Math.max(1.2, x), z + this.rnd(0.18 + e * 1.0), slow / (m.force * (1 + clamp(this.rally - 14, 0, 40) * 0.01)), 15, R + (grade < 2 || this.next() > 0.12 ? 0.1 : -0.35));
+      p = drive(o, -s * Math.max(1.2, x), z + this.rnd(0.18 + e * 1.0), slow / (m.force * (1 + tired * 0.35)), 15, R + (grade < 2 || this.next() > 0.12 ? 0.1 : -0.35));
     } else if (kind === 'tip') p = lob(o, -s * clamp(2.0 + (aim.x > 0.4 ? 2.4 : 0) + this.rnd(e * 0.6), 0.8, 6), clamp(aim.z, -1, 1) * 2.6 + this.rnd(e * 0.6), Math.max(NET + 0.75, o.y + 0.4));
     else { const deep = aim.soft ? 2.8 : aim.x < -0.4 ? 3.2 : 5.1; p = lob(o, -s * (deep + this.rnd(e * 0.9)), clamp(aim.z, -1, 1) * 2.4 + this.rnd(e * 0.8), aim.soft ? 3.5 : 4.3); }
     if (kind === 'spike') { const b = this.stopped(i, p); if (b) { this.away(i, kind, grade, o, p, b); return; } }
@@ -320,7 +322,7 @@ export class Match {
       // The button is pressed: the last step is done for the player.
       const back = plan.kind === 'spike' ? 0.3 : plan.kind === 'pass' ? 0.42 : 0.14; goTo(plan.x + s * back, plan.z, 1.25);
     } else if (plan && m.help && !(w.x || w.z)) goTo(plan.x + s * (plan.kind === 'spike' ? 0.6 : 0.2), plan.z, 0.86);
-    const q = Math.hypot(x, z), top_ = RUN * m.run * (m.air >= 0 ? 0.45 : 1), k = m.stuck > 0 ? 0 : (q > 1.25 ? 1.25 / q : 1) * top_;
+    const q = Math.hypot(x, z), top_ = RUN * m.run * (1 - this.tired * 0.16) * (m.air >= 0 ? 0.45 : 1), k = m.stuck > 0 ? 0 : (q > 1.25 ? 1.25 / q : 1) * top_;
     const pull = 1 - Math.exp(-dt * (m.air >= 0 ? 5 : 13));
     m.vx += (x * k - m.vx) * pull; m.vz += (z * k - m.vz) * pull;
     m.x += m.vx * dt; m.z += m.vz * dt;

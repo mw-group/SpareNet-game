@@ -216,9 +216,9 @@ export class View {
     [0, 1].forEach((t) => { this.marks[t].visible = this.closes[t].visible = t === shown; });
   }
   /** For fingers: the whole picture a little higher, so that the thumbs do not cover the court. */
-  low = false; private drop = 0;
+  low = 0; private drop = 0;
   private look(dt: number): void {
-    this.drop += ((this.low ? 0.85 : 0) - this.drop) * (dt ? ease(3, dt) : 1);
+    this.drop += (this.low - this.drop) * (dt ? ease(3, dt) : 1);
     const b = this.match.ball(), k = this.flip ? -1 : 1, v = this.stage.view, two = this.mine.length > 1, far = two ? 17.4 : 15.3;
     // A little from the own side, so that the net is seen as a net and not only as a line.
     const place = (c: number): void => { v.look({ x: c - 2.4 * k, y: two ? 6.3 : 5.7, z: -far * k }, { x: c + 0.2 * k, y: (two ? 1.9 : 2.0) - this.drop, z: 0.4 * k }); };

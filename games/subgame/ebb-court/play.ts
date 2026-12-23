@@ -12,10 +12,10 @@ import { closed } from './lobby';
 import { COLORS, has, PLACE, SKIN, TEAM, type PlaceId } from './look';
 import { Match, REST, TICK, type News, type Wish } from './match';
 import { hear } from './sounds';
-import { langOf, LIGHT, Page, rect, write, type Lang } from './ui';
+import { called, langOf, LIGHT, Page, rect, write, type Lang } from './ui';
 import { Thumbs } from './thumbs';
 import { View } from './view';
-import { TEXT } from './words';
+import { BUTTONS, TEXT } from './words';
 
 export interface Setup { mode: 'one' | 'against' | 'together' | 'net'; place: PlaceId; level: Level; goal: number; aid: boolean; /** Players 0 and 1 on the left, 2 and 3 on the right. */ who: number[] }
 type Seat = 'one' | 'left' | 'right';
@@ -93,7 +93,7 @@ function begin(ctx: Ctx, data: unknown): Game {
     const help = (x: number, text: string, size: number): void => { const a = write(ctx, x, -250, text, size, { ...LIGHT, font: 'text', layer: 72 }); a.visible = false; g.hints.push({ a, on }); };
     if (on === 'pad') help(0, TEXT.keysPad[lang], 18); else if (two) { help(-235, TEXT.keysLeft[lang], 16); help(235, TEXT.keysRight[lang], 16); } else help(0, TEXT.keysOne[lang], 18);
   }
-  view.low = ctx.input.device === 'touch';
+  view.low = ctx.input.device === 'touch' ? 0.85 : 0;
   return g;
 }
 /** The computer's player for man i, made when needed: also when a friend has left. */
@@ -147,14 +147,26 @@ function tell(ctx: Ctx, g: Game, e: News): void {
   }
 }
 
+/** What the server presses to hit, in the words of what is in the hands. */
+function hitKey(ctx: Ctx, g: Game, man: number): string {
+  const d = ctx.input.device, name = BUTTONS.hit[g.lang];
+  if (d === 'pad') return g.lang === 'en' ? 'A' : ' A ';
+  if (d === 'touch') return g.lang === 'zh' ? `“${name}”` : g.lang === 'ja' ? `「${name}」` : name;
+  const enter = g.mine.length > 1 && man === g.mine[1];
+  return { ja: enter ? 'Enter ' : 'スペース', en: enter ? 'ENTER' : 'SPACE', zh: enter ? '回车' : '空格' }[g.lang];
+}
+
 /** The bar of the own serve, beside the server: the light part is a good strength, the end is too far. */
 function serveBar(ctx: Ctx, g: Game): void {
   const m = g.match, on = m.phase === 'serve' && m.t > 0.5 && g.mine.includes(m.server) && !helper.play;
   if (!on) { if (g.bar) { Object.values(g.bar).forEach((a) => a.kill()); g.bar = null; } return; }
   // Beside the server, towards the net, where the eyes are anyway.
-  const man = m.men[m.server], at = g.view.on(man.x, 1.1, man.z)!, side = (man.team === 1) !== g.flip ? -1 : 1, x = Math.max(-350, Math.min(350, at.x + side * 160)), y = Math.max(-100, at.y + 10), w = 200;
-  if (!g.bar) g.bar = { back: rect(ctx, x, y, w + 10, 34, COLORS.ink, 72, 8), best: rect(ctx, x + w * 0.16, y, w * 0.34, 24, '#58c48a', 73, 4), fill: rect(ctx, x, y, w, 14, COLORS.gold, 74, 4), word: write(ctx, x, y + 34, TEXT.hold[g.lang], 20, { ...LIGHT, layer: 74 }) };
-  const k = Math.max(0.01, m.power); g.bar.fill.scaleX = k; g.bar.fill.x = x - w / 2 + (w * k) / 2;
+  const man = m.men[m.server], at = g.view.on(man.x, 1.1, man.z)!, side = (man.team === 1) !== g.flip ? -1 : 1, x = Math.max(-350, Math.min(350, at.x + side * 175)), y = Math.max(-100, at.y + 10), w = 200;
+  if (!g.bar) g.bar = { back: rect(ctx, x, y, w + 10, 34, COLORS.ink, 72, 8), best: rect(ctx, x + w * 0.16, y, w * 0.34, 24, '#58c48a', 73, 4), fill: rect(ctx, x, y, w, 14, COLORS.gold, 74, 4), word: write(ctx, x, y + 34, TEXT.hold[g.lang].replace('{hit}', hitKey(ctx, g, m.server)), 20, { ...LIGHT, layer: 74 }) };
+  // The picture may still be gliding to the server: the bar goes with it.
+  const b = g.bar, k = Math.max(0.01, m.power);
+  b.back.x = b.word.x = x; b.best.x = x + w * 0.16; b.back.y = b.best.y = b.fill.y = y; b.word.y = y + 34;
+  b.fill.scaleX = k; b.fill.x = x - w / 2 + (w * k) / 2;
 }
 
 function sheet(ctx: Ctx, g: Game): void {
@@ -181,8 +193,9 @@ function pause(ctx: Ctx, g: Game): void {
   if (g.page || g.ended) return;
   const l = g.lang, p = (g.page = new Page(ctx, 150)), close = (): void => { p.clear(); g.page = null; };
   p.add(rect(ctx, 0, 0, 1500, 900, '#0e1838', 146)).alpha = 0.45;
-  p.plate(0, 0, 400, 320); p.text(0, 116, TEXT.pause[l], 32);
+  p.plate(0, 0, 400, 320); p.text(0, 116, TEXT[g.link ? 'menu' : 'pause'][l], 32);
   p.button(0, 52, 280, 58, TEXT.resume[l], close, 'primary');
+  if (g.link) p.text(0, 90, TEXT.goesOn[l], 16, { font: 'text', color: COLORS.pale });
   if (g.link) p.button(0, -18, 230, 50, TEXT.leave[l], () => { g.link!.room.leave(); ctx.goto('title'); });
   else { p.button(-74, -18, 140, 48, TEXT.again[l], () => ctx.goto(g.setup.mode === 'one' ? 'play' : 'duel', g.setup), 'small'); p.button(74, -18, 140, 48, TEXT.leave[l], () => ctx.goto('setup', g.setup.mode === 'one' ? 'one' : 'two'), 'small'); }
   p.text(0, -66, TEXT.aid[l], 18, { color: COLORS.pale });
@@ -196,7 +209,7 @@ export const play: SceneDef = {
     const g = (now = begin(ctx, data));
     ctx.audio.music(PLACE[g.setup.place].music, { volume: 0.34 }); g.sea = ctx.audio.loop('sea', { volume: 0.22 });
     skin(ctx, SKIN).button({ x: -442, y: 236, width: 48, height: 46, label: 'II', style: 'dot', layer: 75, onTap: () => pause(ctx, g) });
-    if (g.link) g.link.onNews = (what, peer) => say(ctx, g, what === 'gone' ? `${peer?.name || '?'} ${TEXT.gone[g.lang]}` : what === 'back' ? 'OK' : TEXT[what === 'down' ? 'down' : 'offline'][g.lang], 24, '#ffd28a', 2.4);
+    if (g.link) g.link.onNews = (what, peer) => say(ctx, g, what === 'gone' ? `${called(peer?.name, g.lang) || '?'} ${TEXT.gone[g.lang]}` : what === 'back' ? 'OK' : TEXT[what === 'down' ? 'down' : 'offline'][g.lang], 24, '#ffd28a', 2.4);
     ctx.platform.event('level_start', { level: ['bank', 'wreck', 'lamps'].indexOf(g.setup.place) + 1 });
     g.view.draw(0.016, true);
   },
@@ -227,7 +240,7 @@ export const play: SceneDef = {
     m.men.forEach((q, i) => { if (g.up[i] && q.high <= 0.02) { const p = g.view.on(q.x, 0.05, q.z); if (p) g.fx.burst(PUFF(PLACE[g.setup.place].dust), p.x, p.y, { scale: 0.6 }); } g.up[i] = q.high > 0.12 || (g.up[i] && q.high > 0.02); });
     // The sea is heard more the nearer it comes.
     if (g.sea) g.sea.volume = 0.2 + 0.25 * g.view.sea;
-    g.view.low = ctx.input.device === 'touch';
+    g.view.low = ctx.input.device !== 'touch' ? 0 : (m.phase === 'serve' || m.phase === 'toss') && g.mine.includes(m.server) ? 1.75 : 0.85;
     g.view.draw(still ? 0 : dt, !still);
     const learn = m.score[0] + m.score[1] < 3 && !g.ended; for (const h of g.hints) h.a.visible = learn && h.on === ctx.input.device;
     g.board.update(); serveBar(ctx, g);

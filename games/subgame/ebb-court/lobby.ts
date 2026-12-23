@@ -8,11 +8,15 @@ import type { Start } from './link';
 import { COLORS, type PlaceId } from './look';
 import { choiceOf, keepChoice, places, Yard } from './menu';
 import { hear } from './sounds';
-import { langOf, LIGHT, Page, rect } from './ui';
+import { called, langOf, LIGHT, Page, rect } from './ui';
 import { TEXT } from './words';
 
 const LETTERS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 let page: Page | null = null, yard: Yard | null = null, busy = false, typed = '', word = '', count = 0;
+/** The match played last in this room: everybody keeps figure and side. */
+let last: Start | null = null;
+/** The room is drawn again a moment after news from the others, never while a finger is on a button: that press would be lost. */
+let again: (() => void) | null = null, calm = 0;
 /** What each seat has chosen: figure and team; and what the host has chosen. */
 let picks: Record<number, { who: number; team: number }> = {}, rules: { place: PlaceId; level: Level; goal: number } = { place: 'bank', level: 0, goal: 7 };
 
@@ -22,7 +26,7 @@ async function enter(ctx: Ctx, code: string | null): Promise<void> {
   busy = true; word = TEXT.connect[langOf(ctx)]; door(ctx);
   try {
     const n = net(ctx), room = code ? await n.join(code) : await n.create({ max: 4 });
-    busy = false; word = ''; picks = {}; count = 0;
+    busy = false; word = ''; picks = {}; last = null; count = 0;
     inside(ctx, room);
   } catch (e) { busy = false; word = TEXT[REASON[(e as NetError).reason] ?? 'offline'][langOf(ctx)]; door(ctx); }
 }
@@ -63,11 +67,13 @@ function table(room: Room): { seats: number[]; who: number[] } {
 
 function inside(ctx: Ctx, room: Room): void {
   const l = langOf(ctx), c = choiceOf(ctx);
-  const mine = (): { who: number; team: number } => (picks[room.me.seat] ??= { who: c.who[0], team: room.me.seat % 2 });
+  const kept = last ? last.seats.indexOf(room.me.seat) : -1;
+  const mine = (): { who: number; team: number } => (picks[room.me.seat] ??= kept >= 0 ? { who: last!.who[kept], team: kept >> 1 } : { who: c.who[0], team: room.me.seat % 2 });
   const tellAll = (): void => { room.send('pick', mine()); if (room.me.host) room.send('rules', rules); };
   if (room.me.host && !count) rules = { place: c.place, level: c.level, goal: c.goal };
+  const redraw = (): void => draw(page?.focus.state);
   const draw = (keep?: { at: number; used: boolean }): void => {
-    page?.clear();
+    page?.clear(); again = null;
     const p = (page = new Page(ctx)), s = p.focus, host = room.me.host, me = mine(), { seats, who } = table(room);
     const rule = (more: Partial<typeof rules>): void => { rules = { ...rules, ...more }; keepChoice(ctx, more); room.send('rules', rules); draw(s.state); };
     p.add(rect(ctx, -488, 0, 900, 700, '#14244a', 60)).alpha = 0.82;
@@ -85,7 +91,7 @@ function inside(ctx: Ctx, room: Room): void {
       const peer = room.peers.find((q) => q.seat === seats[i]), x = [50, 160, 296, 406][i];
       yard!.set(i, who[i], i > 1 ? 1 : 0);
       p.plate(x, 164, 106, 54, i > 1 ? 'blue' : 'coral');
-      p.text(x, 174, peer ? (peer.me ? TEXT.you[l] : peer.name || CAST[who[i]].name[l]).slice(0, 10) : TEXT.computer[l], 17, { ...LIGHT, width: 104, color: peer?.me ? COLORS.gold : COLORS.cream });
+      p.text(x, 174, peer ? (peer.me ? TEXT.you[l] : called(peer.name, l) || CAST[who[i]].name[l]).slice(0, 10) : TEXT.computer[l], 17, { ...LIGHT, width: 104, color: peer?.me ? COLORS.gold : COLORS.cream });
       if (peer) p.text(x, 152, peer.here ? TEXT[peer.ready ? 'ready' : 'notReady'][l] : '…', 15, { ...LIGHT, font: 'text' });
     });
     const set = (more: Partial<{ who: number; team: number }>): void => { picks[room.me.seat] = { ...mine(), ...more }; keepChoice(ctx, { who: [picks[room.me.seat].who, ...[0, 1, 2, 3, 4, 5].filter((q) => q !== picks[room.me.seat].who).slice(0, 3)] }); room.send('pick', picks[room.me.seat]); draw(s.state); };
@@ -95,9 +101,9 @@ function inside(ctx: Ctx, room: Room): void {
     p.button(-262, -150, 240, 46, TEXT.swap[l], () => set({ team: 1 - me.team }), 'small');
     const at = p.items.length, others = room.peers.filter((q) => !q.me), all = others.length > 0 && others.every((q) => q.ready && q.here);
     if (host) {
-      if (others.length) p.button(-262, -218, all ? 280 : 340, 62, all ? TEXT.start[l] : TEXT.waiting[l], () => { if (all) room.start({ ...rules, ...table(room) } satisfies Start); }, all ? 'primary' : undefined);
+      if (others.length) p.button(-262, -218, all ? 280 : 340, 62, all ? TEXT.start[l] : TEXT.notAll[l], () => { if (all) room.start({ ...rules, ...table(room) } satisfies Start); }, all ? 'primary' : undefined);
       else p.text(-262, -218, TEXT.waiting[l], 20, { ...LIGHT, color: '#ffd28a' });
-    } else p.button(-262, -218, 280, 62, TEXT[room.me.ready ? 'notReady' : 'ready'][l], () => { room.ready(!room.me.ready); }, room.me.ready ? undefined : 'primary');
+    } else p.button(-262, -218, 280, 62, TEXT[room.me.ready ? 'unready' : 'ready'][l], () => { room.ready(!room.me.ready); }, room.me.ready ? undefined : 'primary');
     p.focus.start(keep?.at ?? Math.min(at, p.items.length - 1), keep?.used);
   };
   room.on('pick', (d, from) => {
@@ -105,14 +111,15 @@ function inside(ctx: Ctx, room: Room): void {
     picks[from.seat] = d as { who: number; team: number };
     // Nobody plays the same figure twice: the one who came later takes the next free one.
     if (picks[from.seat].who === mine().who && from.seat < room.me.seat) { const taken = room.peers.filter((q) => !q.me).map((q) => picks[q.seat]?.who); picks[room.me.seat] = { ...mine(), who: CAST.findIndex((_, i) => !taken.includes(i)) }; room.send('pick', mine()); }
-    draw(page?.focus.state);
+    again = redraw;
   });
-  room.on('rules', (d, from) => { if (from.me) return; rules = d as typeof rules; draw(page?.focus.state); });
-  room.onPeers(() => { if (room.peers.length !== count) { if (count && room.peers.length > count) hear(ctx, 'join', { volume: 0.5 }); count = room.peers.length; tellAll(); } draw(page?.focus.state); });
-  room.onHost(() => draw());
-  room.onLine((s) => { if (s === 'lost') { word = TEXT.offline[l]; door(ctx); } });
-  room.onStart(() => ctx.goto('play'));
+  room.on('rules', (d, from) => { if (from.me) return; rules = d as typeof rules; again = redraw; });
+  room.onPeers(() => { if (room.peers.length !== count) { if (count && room.peers.length > count) hear(ctx, 'join', { volume: 0.5 }); count = room.peers.length; tellAll(); } again = redraw; });
+  room.onHost(() => { again = redraw; });
+  room.onLine((s) => { if (s === 'lost') { again = null; word = TEXT.offline[l]; door(ctx); } });
+  room.onStart((r) => { last = r.data as Start; ctx.goto('play'); });
   if (room.round) {
+    last = room.round.data as Start;
     // Back from the sheet before the host has closed the round: wait for that. After a reload: into the match.
     if (ended !== room.round.seed) { ctx.goto('play'); return; }
     if (room.me.host) room.finish();
@@ -132,6 +139,11 @@ export const lobby: SceneDef = {
     const n = net(ctx);
     if (n.room) inside(ctx, n.room); else if (n.invited) void enter(ctx, n.invited); else { word = ''; typed = ''; door(ctx); }
   },
-  update(_ctx, dt) { page?.focus.update(); yard?.update(dt); },
-  leave() { page = null; yard = null; },
+  update(ctx, dt) {
+    page?.focus.update();
+    calm = ctx.input.pointer.down ? 0 : calm + 1;
+    if (again && calm > 2) again();
+    yard?.update(dt);
+  },
+  leave() { page = null; yard = null; again = null; },
 };
