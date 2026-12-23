@@ -17,9 +17,9 @@ const ease = (t: number): number => { const k = Math.max(0, Math.min(1, t)); ret
 export function view(s: Scene, w: World): View {
   const g = s.stage, h = w.hero, o = heart(w);
   // The root in the gate: it sinks a little with each of the three hearts.
-  const root = loose(w) > 2 ? null : g.add('m5-root-c', { x: 0, y: F - 0.3, z: 59.2, scale: 1.05 }); let sunk = loose(w) * 1.3;
+  const root = loose(w) > 2 ? null : g.add(s.one('m5-root-c'), { x: 0, y: F - 0.3, z: 59.2, scale: 1.05 }); let sunk = loose(w) * 1.3;
   // The clock over the gate stands still until somebody has come.
-  const hands = [1, 0.7].map((size, i) => g.add('m5-hand', { x: 0, y: 26 + 9.6, z: 60 - 2.42 - i * 0.04, ry: 180, scale: size })); hands[0].rz = -120; hands[1].rz = 95; let clock = w.did('home5') ? 1 : 0;
+  const hands = [1, 0.7].map((size, i) => g.add(s.one('m5-hand'), { x: 0, y: 26 + 9.6, z: 60 - 2.42 - i * 0.04, ry: 180, scale: size })); hands[0].rz = -120; hands[1].rz = 95; let clock = w.did('home5') ? 1 : 0;
   // Two stools at the desk, a lamp, and until the end letters on the second stool, as high as somebody who sits.
   const stool: Part[] = [{ kind: 'cylinder', radius: 0.26, height: 0.06, color: '#8a5a44', at: [0, 0.5, 0] }, ...[0, 1, 2].map((i): Part => ({ kind: 'cylinder', radius: 0.035, height: 0.5, color: '#6d4536', at: [Math.sin(i * 2.1) * 0.17, 0.25, Math.cos(i * 2.1) * 0.17] }))];
   g.model('stool', stool); g.add('stool', { x: DESK.x - 1, y: F, z: DESK.z + 0.9 }); g.add('stool', { x: DESK.x + 1.1, y: F, z: DESK.z - 0.6 });
@@ -33,9 +33,9 @@ export function view(s: Scene, w: World): View {
   // The Unopened: two arms, the letter in its vines, red marks where something is about to strike.
   const flat = (name: string, points: [number, number][]): void => g.model(name, [{ kind: 'plate', points, depth: 0.012, color: '#ff304886', bright: true }], 'clear');
   flat('mark-slam', [[-0.8, 0.8], [0.8, 0.8], [0.8, 7.6], [0, 8.6], [-0.8, 7.6]]); flat('mark-fan', [[0, 0], ...Array.from({ length: 21 }, (_, i): [number, number] => { const a = ((i / 20) * 156 - 78) / DEG; return [Math.sin(a) * 7, Math.cos(a) * 7]; })]);
-  const marks = o.arms.map(() => g.add('mark-slam', { visible: false })), rounds = [0, 1, 2].map(() => ({ mark: g.add('warn-stomp', { visible: false }), it: g.add('m5-thorn', { visible: false }) }));
+  const marks = o.arms.map(() => g.add('mark-slam', { visible: false })), rounds = [0, 1, 2].map(() => ({ mark: g.add('warn-stomp', { visible: false }), it: g.add(s.one('m5-thorn'), { visible: false }) }));
   const arms = o.arms.map((a) => g.add('m5-arm', { x: a.x, y: F, z: a.z, ry: 180, visible: false }));
-  const big = g.add('m5-heart', { x: HEART.x, y: F, z: HEART.z, ry: 180, visible: false }), letter = g.add('m5-letter', { x: HEART.x, y: F + 1.5, z: HEART.z, ry: 180, scale: 1.5, visible: false }), odila = g.add('odila', { x: 0.6, y: F, z: 63.6, ry: 0, visible: false });
+  const big = g.add('m5-heart', { x: HEART.x, y: F, z: HEART.z, ry: 180, visible: false }), letter = g.add(s.one('m5-letter'), { x: HEART.x, y: F + 1.5, z: HEART.z, ry: 180, scale: 1.5, visible: false }), odila = g.add('odila', { x: 0.6, y: F, z: 63.6, ry: 0, visible: false });
   let jerk = 0, stage = -1; const now = ['', '', ''];
   /** Starts a clip when what somebody does has changed; one that runs once stays at its end. */
   const act = (i: number, it: Thing, clip: string, loop: boolean, fade: number): void => { if (now[i] === clip) return; now[i] = clip; it.play(clip, { loop, fade, restart: true }); };

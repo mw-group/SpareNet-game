@@ -15,7 +15,7 @@ const ROOF = { x: -21, z: -46 };
 export function view(s: Scene, w: World): View {
   const g = s.stage, h = w.hero, c = coast(w), house = SPOTS.find((q) => q.id === 'femke')!; let ring = 0, roll = 0;
   const near = (q: { x: number; z: number }, far: number, r = 3): boolean => Math.hypot(q.x - h.x, q.z - h.z) < far && s.seen(q.x, q.z, r), put = (it: Thing, on: boolean): boolean => { show(it, on); return on; };
-  const bell = g.add(s.wrap('m3-bell'), { x: MARK.x - 1.54, y: MARK.y + 14.6, z: MARK.z }), boat = g.add('m3-rowboat', { visible: false }), oars = [1, -1].map((side) => ({ side, it: g.add('m3-oar', { visible: false }) })); let reach = -78, sink = 2;
+  const bell = g.add(s.wrap('m3-bell'), { x: MARK.x - 1.54, y: MARK.y + 14.6, z: MARK.z }), boat = g.add(s.one('m3-rowboat'), { visible: false }), oars = [1, -1].map((side) => ({ side, it: g.add(s.one('m3-oar'), { visible: false }) })); let reach = -78, sink = 2;
   const shutters = c.doors.map((d) => ({ d, it: g.add(s.wrap('m3-shutter'), { x: d.x, y: d.room.y + 1.38, z: d.z, ry: d.room.ry }) }));
   // Smoke over a roof, lamps along the outermost rocks and one far out at sea.
   g.model('puff', [{ kind: 'sphere', radius: 0.5, color: '#efe8ddb0', bright: true }], 'clear');

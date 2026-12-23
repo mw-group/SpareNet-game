@@ -142,7 +142,7 @@ export class Scene {
       o.it ??= this.view.spot?.(s, y) ?? null; this.spots.set(s.id, o);
     }
     for (const s of world.strays) { const body = g.add(this.wrap("bird"), { x: s.x, y: s.y, z: s.z, scale: 1.5 }), l = g.add(this.wrap("wing"), { parent: body, x: 0.03, y: 0.04 }), r = g.add(this.wrap("wing"), { parent: body, x: -0.03, y: 0.04 }); r.ry = 180; this.strays.push({ body, l, r }); }
-    if (this.view.spark) for (let i = 0; i < 6; i++) this.sparks.push(g.add(this.view.spark, { visible: false }));
+    if (this.view.spark) for (let i = 0; i < 6; i++) this.sparks.push(g.add(this.one(this.view.spark), { visible: false }));
     // Clouds sail slowly round the horizon, and letters that nobody ever caught turn high above the valley.
     ["cloud-a", "cloud-b", "cloud-c"].forEach((image, i) => g.card(image, { image, height: [120, 74, 60][i], origin: "middle", paint: "clear" }));
     ([[0.62, 0, 96, 1], [1.02, 1, 74, 1.1], [1.5, 2, 118, 1], [1.95, 0, 88, 0.8], [2.6, 1, 92, 1.2], [3.3, 0, 104, 1.05], [4.0, 2, 82, 1.2], [4.6, 1, 84, 1], [5.3, 0, 100, 0.9], [0.18, 1, 108, 0.9], [5.9, 2, 130, 1]] as const).forEach(([a, k, y, size]) => { const it = g.add(["cloud-a", "cloud-b", "cloud-c"][k], { face: "upright", scale: size }); this.clouds.push({ it, a, y, far: 455 }); });

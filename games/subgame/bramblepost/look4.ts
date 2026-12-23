@@ -4,6 +4,7 @@
 import type { Part, Thing } from '../../../engine/api/stage3d';
 import { pass, running, sledgeThere } from './pass';
 import { CABIN, LINE_Z, MAST, ROPE, ropeAt, SLOPE, STRETCHES } from './rope';
+import { PAINTED } from './look';
 import { dark, show, soft, type Scene } from './scene';
 import type { Play } from './play';
 import type { View } from './views';
@@ -27,8 +28,8 @@ function sag(a: number[], b: number[], deep: number, thick: number, color: strin
 export function view(s: Scene, w: World): View {
   const g = s.stage, h = w.hero, o = pass(w), ground = w.ground;
   /** Several files worked into one model: one thing to draw. */
-  const one = (name: string, parts: Part[], look = {}): string => { g.model(name, parts, look); return name; };
-  const file = (name: string, more: object = {}): Part => ({ kind: 'glb', name, ...more }) as Part;
+  const one = (name: string, parts: Part[]): string => { g.model(name, parts, parts.some((q) => q.kind === 'glb' && PAINTED.has(q.name)) ? s.sheet : {}); return name; };
+  const file = (name: string, more: object = {}): Part => ({ kind: 'glb', name, bright: PAINTED.has(name), ...more }) as Part;
   const station = w.houses.find((p) => p.model === 'm4-station')!, hall = station.y + 5.35;
 
   // The two ropes, the wheel they run round, and the wind sock.
@@ -36,7 +37,7 @@ export function view(s: Scene, w: World): View {
   const rope: Part[] = [], knots = [ROPE[0], [-18, ropeAt(-18).y, ropeAt(-18).off - ASIDE], ...ROPE.slice(1).map(([x, y, off]) => [x, y, off - ASIDE])];
   for (let i = 0; i + 1 < knots.length; i++) for (const q of [1, -1]) rope.push(line([knots[i][0], knots[i][1], LINE_Z + q * knots[i][2]], [knots[i + 1][0], knots[i + 1][1], LINE_Z + q * knots[i + 1][2]], 0.045, '#4c5563'));
   g.add(one('m4-ropes', rope));
-  const wheel = g.add('m4-bullwheel', { x: ROPE[0][0], y: ROPE[0][1], z: LINE_Z, scale: 0.83 }), sock = g.add('m4-sock', { x: station.x - 3.3, y: station.y + 15.3, z: station.z + 1.9 });
+  const wheel = g.add(s.one('m4-bullwheel'), { x: ROPE[0][0], y: ROPE[0][1], z: LINE_Z, scale: 0.83 }), sock = g.add(s.one('m4-sock'), { x: station.x - 3.3, y: station.y + 15.3, z: station.z + 1.9 });
   g.add(s.wrap('bell'), { x: station.x + 1.2, y: hall, z: station.z - 2.62, ry: 90, scale: 0.6 }); const cup = g.add(s.wrap('bell-cup'), { x: station.x + 1.2, y: hall + 1.1, z: station.z - 2.62, ry: 90, scale: 0.6 }); let rung = 0, rings = 0, ringT = 0, play: Play | null = null;
   // Cabins: the fourth carries the most snow.
   one('m4-hung', [file('m4-cabin')]); one('m4-hung-snow', [file('m4-cabin'), file('m4-drift', { at: [0, CABIN.roof - 0.05, -0.75], scale: 0.42 })]);
@@ -64,7 +65,7 @@ export function view(s: Scene, w: World): View {
   const heavy = g.add(one('m4-roof-snow', [-1.6, 0.2, 2].flatMap((v) => [file('m4-drift', { at: [2.1, 5.9, v], turn: [0, v * 40, -36], scale: 0.95 }), file('m4-drift', { at: [-2.1, 5.9, v - 0.3], turn: [0, 180 + v * 40, 36], scale: 0.95 })])), { x: bakery.x, y: bakery.y, z: bakery.z, ry: bakery.ry, visible: !w.did('heart-spring') });
   g.model('m4-puff', [{ kind: 'sphere', radius: 0.5, detail: 6, smooth: true, color: '#f4f1ee70', bright: true }], 'clear');
   const [sx, sz] = bx(1.53, -1.04), smoke = [0, 1, 2, 3].map(() => g.add('m4-puff', { x: sx, z: sz, visible: false }));
-  const [cx, cz] = bx(-1.2, 5.2), flour = g.add(one('m4-flour', [file('crate', { bright: true }), file('crate', { at: [1.15, 0, 0.2], turn: [0, 20, 0], bright: true }), file('crate', { at: [0.5, 0.98, 0.1], turn: [0, 50, 0], scale: 0.9, bright: true })], s.sheet), { x: cx, y: ground.at(cx, cz), z: cz, ry: bakery.ry, visible: false });
+  const [cx, cz] = bx(-1.2, 5.2), flour = g.add(one('m4-flour', [file('crate', { bright: true }), file('crate', { at: [1.15, 0, 0.2], turn: [0, 20, 0], bright: true }), file('crate', { at: [0.5, 0.98, 0.1], turn: [0, 50, 0], scale: 0.9, bright: true })]), { x: cx, y: ground.at(cx, cz), z: cz, ry: bakery.ry, visible: false });
 
   const levers = new Map<string, { it: Thing; k: number; a: number }>(), sled = g.add(one('m4-sled-1', [file('m4-sled')]), { visible: false }); let spray = 0;
   return {
@@ -84,7 +85,7 @@ export function view(s: Scene, w: World): View {
     },
     spot(q, y) {
       const at = { x: q.x, y, z: q.z, ry: q.ry ?? 0 };
-      if (q.kind === 'lever') { const base = g.add('m4-lever-base', at), k = STRETCHES.findIndex((e) => e.lever === q.id); levers.set(q.id, { it: g.add('m4-lever', { parent: base, y: 1 }), k, a: 0 }); return base; }
+      if (q.kind === 'lever') { const base = g.add(s.one('m4-lever-base'), at), k = STRETCHES.findIndex((e) => e.lever === q.id); levers.set(q.id, { it: g.add(s.one('m4-lever'), { parent: base, y: 1 }), k, a: 0 }); return base; }
       return null;
     },
     update(dt) {
