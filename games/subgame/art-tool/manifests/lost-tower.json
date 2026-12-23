@@ -1,0 +1,1041 @@
+{
+ "style": "Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+ "items": [
+  {
+   "name": "b-menu",
+   "file": "assets/b-menu.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "A square game button with rounded corners seen straight from the front, lit evenly: royal blue lacquered wood with a brass rim and a thick darker lower edge, in its middle one large simple cream coloured sign: three short thick bars one above the other. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "hero",
+   "file": "assets/hero.png",
+   "size": [
+    72,
+    80
+   ],
+   "prompt": "A young lost-property clerk turned knight seen from a little above, facing right, large friendly head, tousled brown hair under a flat dark blue railway cap with one brass button, short royal blue coat with brass buttons, tan boots, a small round brass shield on the left arm, a short broad sword held upright in the right hand, standing ready. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "hero-hit",
+   "file": "assets/hero-hit.png",
+   "size": [
+    84,
+    80
+   ],
+   "prompt": "A young lost-property clerk turned knight seen from a little above, facing right, large friendly head, tousled brown hair under a flat dark blue railway cap with one brass button, short royal blue coat with brass buttons, tan boots, a small round brass shield on the left arm, lunging forward and thrusting a short broad sword to the right. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "ref": "hero",
+   "refUse": "cast"
+  },
+  {
+   "name": "mitten",
+   "file": "assets/mitten.png",
+   "size": [
+    70,
+    66
+   ],
+   "prompt": "A lost red knitted woollen mitten come to life as a small grumpy monster: it stands on its thumb and cuff, two round yellow eyes and a pouting mouth in the wool, a loose thread curling from it. Seen from the front and slightly above, whole figure, looking to the left.  Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "brolly",
+   "file": "assets/brolly.png",
+   "size": [
+    76,
+    70
+   ],
+   "prompt": "A lost black and yellow umbrella come to life as a bat monster: the open torn umbrella cloth is its wings, the curved wooden handle its tail, two sly orange eyes and tiny fangs under the cloth, flying. Seen from the front and slightly above, whole figure, looking to the left.  Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "boot",
+   "file": "assets/boot.png",
+   "size": [
+    68,
+    72
+   ],
+   "prompt": "A lost green rubber rain boot come to life as a stubborn monster: the sole has come loose in front and makes a wide mouth, two small angry eyes on the shaft, water sloshing out of the top. Seen from the front and slightly above, whole figure, looking to the left.  Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "scarf",
+   "file": "assets/scarf.png",
+   "size": [
+    74,
+    68
+   ],
+   "prompt": "A lost long striped scarf in orange and cream come to life as a snake monster: coiled up, head raised, fringe at the tail, white button eyes and a little red tongue. Seen from the front and slightly above, whole figure, looking to the left.  Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "hat",
+   "file": "assets/hat.png",
+   "size": [
+    72,
+    68
+   ],
+   "prompt": "A lost tall purple top hat come to life as a haughty monster: it walks on four thin black legs, the brim is a frowning brow over two glowing green eyes, a feather in the ribbon. Seen from the front and slightly above, whole figure, looking to the left.  Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "case",
+   "file": "assets/case.png",
+   "size": [
+    74,
+    68
+   ],
+   "prompt": "A lost brown leather suitcase come to life as a biting monster: the lid is open like jaws with white teeth, brass corners, two red eyes in the dark inside, a strap as a tongue. Seen from the front and slightly above, whole figure, looking to the left.  Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stand",
+   "file": "assets/stand.png",
+   "size": [
+    150,
+    164
+   ],
+   "prompt": "A large old wooden coat stand come to life as a boss monster: a tall wooden trunk with curling hooks as many arms, hung with heavy forgotten coats in moss green and wine red, a gnarled wooden face with glowing amber eyes, clawed wooden feet. Seen from the front and slightly above, whole figure, looking to the left.  Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "key-brass",
+   "file": "assets/key-brass.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "One big ornate old key of warm golden brass, lying diagonally, its head is shaped like a circle, thick and simple. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "door-brass",
+   "file": "assets/door-brass.png",
+   "size": [
+    76,
+    76
+   ],
+   "prompt": "One square closed door seen straight from the front, filling the whole square: thick wooden planks in a heavy frame of warm golden brass, in the middle a large round lock plate of warm golden brass with a raised sign in the shape of a circle and a keyhole. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "fill": true
+  },
+  {
+   "name": "key-green",
+   "file": "assets/key-green.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "One big ornate old key of emerald green enamel, lying diagonally, its head is shaped like a leaf, thick and simple. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "door-green",
+   "file": "assets/door-green.png",
+   "size": [
+    76,
+    76
+   ],
+   "prompt": "One square closed door seen straight from the front, filling the whole square: thick wooden planks in a heavy frame of emerald green enamel, in the middle a large round lock plate of emerald green enamel with a raised sign in the shape of a leaf and a keyhole. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "fill": true
+  },
+  {
+   "name": "key-violet",
+   "file": "assets/key-violet.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "One big ornate old key of violet enamel, lying diagonally, its head is shaped like a five-pointed star, thick and simple. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "door-violet",
+   "file": "assets/door-violet.png",
+   "size": [
+    76,
+    76
+   ],
+   "prompt": "One square closed door seen straight from the front, filling the whole square: thick wooden planks in a heavy frame of violet enamel, in the middle a large round lock plate of violet enamel with a raised sign in the shape of a five-pointed star and a keyhole. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "fill": true
+  },
+  {
+   "name": "gate",
+   "file": "assets/gate.png",
+   "size": [
+    76,
+    76
+   ],
+   "prompt": "One square closed gate seen straight from the front, filling the whole square: thick crossing dark iron bars in a stone frame, a small red glowing gem in the middle where the bars cross. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "fill": true
+  },
+  {
+   "name": "up",
+   "file": "assets/up.png",
+   "size": [
+    76,
+    76
+   ],
+   "prompt": "A short stone stair inside a square stone opening seen from the front and above, leading up into warm golden light, filling the square. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "fill": true
+  },
+  {
+   "name": "down",
+   "file": "assets/down.png",
+   "size": [
+    76,
+    76
+   ],
+   "prompt": "A short stone stair inside a square stone opening seen from the front and above, leading down into blue darkness, filling the square. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "fill": true
+  },
+  {
+   "name": "gem-red",
+   "file": "assets/gem-red.png",
+   "size": [
+    58,
+    58
+   ],
+   "prompt": "One big faceted ruby red gem in the shape of an upright pointed blade, bright highlights, a thin gold setting at its foot. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "gem-blue",
+   "file": "assets/gem-blue.png",
+   "size": [
+    58,
+    58
+   ],
+   "prompt": "One big faceted sapphire blue gem in the shape of a small shield, bright highlights, a thin gold setting round it. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "potion-s",
+   "file": "assets/potion-s.png",
+   "size": [
+    54,
+    60
+   ],
+   "prompt": "One small round glass bottle with a cork, filled with bright red juice, a highlight on the glass. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "potion-b",
+   "file": "assets/potion-b.png",
+   "size": [
+    60,
+    68
+   ],
+   "prompt": "One large pear-shaped glass bottle with a gold collar and a glass stopper, filled with glowing blue juice, small bubbles. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "sword2",
+   "file": "assets/sword2.png",
+   "size": [
+    66,
+    66
+   ],
+   "prompt": "One broad steel sword lying diagonally, point to the upper right, blue leather grip, a brass guard shaped like two small wings. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "shield2",
+   "file": "assets/shield2.png",
+   "size": [
+    62,
+    66
+   ],
+   "prompt": "One sturdy round-topped steel shield seen from the front, royal blue field with a big brass button in the middle, rivets on the rim. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "button1",
+   "file": "assets/button1.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "One large old coat button of dark red horn with four holes, a bit of black thread in the holes, worn golden rim. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "feather",
+   "file": "assets/feather.png",
+   "size": [
+    58,
+    62
+   ],
+   "prompt": "One large white and gold wing feather, softly glowing, standing slightly tilted. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "note",
+   "file": "assets/note.png",
+   "size": [
+    62,
+    54
+   ],
+   "prompt": "A small bird folded from cream letter paper, wings raised, a red wax seal on its breast. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "coin",
+   "file": "assets/coin.png",
+   "size": [
+    44,
+    44
+   ],
+   "prompt": "One thick gold coin seen from the front, a simple raised ring in the middle, no letters. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "light",
+   "file": "assets/light.png",
+   "size": [
+    44,
+    44
+   ],
+   "prompt": "One small glowing golden star-shaped spark of light with a soft halo. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "heart",
+   "file": "assets/heart.png",
+   "size": [
+    44,
+    44
+   ],
+   "prompt": "One plump glossy red heart. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "ic-sword",
+   "file": "assets/ic-sword.png",
+   "size": [
+    44,
+    44
+   ],
+   "prompt": "One short steel sword standing diagonally with a red grip, thick and simple. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "ic-shield",
+   "file": "assets/ic-shield.png",
+   "size": [
+    44,
+    44
+   ],
+   "prompt": "One small round-topped blue shield with a brass rim, thick and simple. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moth",
+   "file": "assets/moth.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "An old lady moth shopkeeper: a plump furry moth with big soft brown and cream wings folded like a shawl, round glasses, a tiny peddler's tray with bottles and trinkets hung from her neck. Seen from the front and slightly above, whole figure, friendly.  Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "lantern",
+   "file": "assets/lantern.png",
+   "size": [
+    68,
+    84
+   ],
+   "prompt": "An old talking street lantern: a crooked iron lamp post, waist-high, its glass lamp is a kind wrinkled face with a warm glowing nose and iron eyebrows. Seen from the front and slightly above, whole figure, friendly.  Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cook",
+   "file": "assets/cook.png",
+   "size": [
+    72,
+    84
+   ],
+   "prompt": "A big gentle cook man with a grey moustache, a tall crumpled white hat, a stained apron, wooden spoon in his hand, looking puzzled. Only this one man, no scenery, no ground. Seen from the front and slightly above, whole figure.  Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "king",
+   "file": "assets/king.png",
+   "size": [
+    72,
+    84
+   ],
+   "prompt": "A very old small king with a long white beard, a simple crown too large for his head, dark red travelling cloak, leaning on a stick, sad kind eyes. Only this one man, no scenery, no ground. Seen from the front and slightly above, whole figure.  Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "linnet",
+   "file": "assets/linnet.png",
+   "size": [
+    300,
+    360
+   ],
+   "prompt": "Portrait of a princess of about eighteen from the chest up, turned a little to the left: short copper red hair with a small feather in it, freckles, clever lively grey eyes, a determined half smile, a practical plum coloured dress with rolled sleeves and ink stains on the fingers of one hand holding a pen, a thin gold circlet pushed back. Only this one person, empty transparent background.  Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "gloam",
+   "file": "assets/gloam.png",
+   "size": [
+    300,
+    360
+   ],
+   "prompt": "Portrait of a demon king from the chest up, turned a little to the left: a huge figure sewn from midnight blue velvet with visible big stitches, two curved horns of black felt, one shining golden button eye and one empty eye with loose threads, a crown of bent keys and spoons, a cloak of hundreds of forgotten little things, sorrowful and threatening. Only this one figure, empty transparent background.  Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "wall1",
+   "file": "assets/wall1.png",
+   "size": [
+    76,
+    76
+   ],
+   "prompt": "One square block of an old cellar wall seen from the front and a little above, filling the whole square: a pale worn top slab and below it large blue grey stones with a little moss and a copper water pipe stain, even light. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "fill": true
+  },
+  {
+   "name": "floor1",
+   "file": "assets/floor1.png",
+   "size": [
+    684,
+    836
+   ],
+   "prompt": "The bare floor of an old cellar: large worn square flagstones in quiet warm grey green with a few thin cracks. Only bare flooring, a flat even pattern from edge to edge like a material sample, photographed straight down: no walls, no doors, no furniture, no plants, no objects, no edges, no frame. Medium brightness, very low contrast, even light everywhere. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "crack",
+   "file": "assets/crack.png",
+   "size": [
+    70,
+    70
+   ],
+   "prompt": "A few thin dark cracks spreading from one point like in an old stone, with two tiny missing chips. Only the cracks. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "frame",
+   "file": "assets/frame.png",
+   "size": [
+    720,
+    900
+   ],
+   "prompt": "A rectangular upright frame of carved dark wood with thin brass inlay seen straight from the front, a narrow border only, corners with small brass luggage tags, the whole middle completely empty and transparent.  Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "fill": true
+  },
+  {
+   "name": "panel",
+   "file": "assets/panel.png",
+   "size": [
+    360,
+    360
+   ],
+   "prompt": "A square plate seen straight from the front, lit evenly, completely blank: thick cream coloured old paper stitched with brown thread on a frame of dark walnut wood, small brass corners, the middle large, plain and light. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    50,
+    50,
+    50,
+    50
+   ]
+  },
+  {
+   "name": "btn-red",
+   "file": "assets/btn-red.png",
+   "size": [
+    270,
+    92
+   ],
+   "prompt": "A wide rounded rectangular game button seen straight from the front, lit evenly, completely blank, about three times as wide as high: glossy tomato red lacquered wood with a thin brass rim, a soft light reflection along the upper edge and a thick darker lower edge that gives it depth. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    44,
+    42,
+    44,
+    44
+   ]
+  },
+  {
+   "name": "btn-blue",
+   "file": "assets/btn-blue.png",
+   "size": [
+    270,
+    92
+   ],
+   "prompt": "A wide rounded rectangular game button seen straight from the front, lit evenly, completely blank, about three times as wide as high: glossy royal blue lacquered wood with a thin brass rim, a soft light reflection along the upper edge and a thick darker lower edge that gives it depth. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    44,
+    42,
+    44,
+    44
+   ],
+   "ref": "btn-red",
+   "refUse": "same"
+  },
+  {
+   "name": "btn-gold",
+   "file": "assets/btn-gold.png",
+   "size": [
+    270,
+    92
+   ],
+   "prompt": "A wide rounded rectangular game button seen straight from the front, lit evenly, completely blank, about three times as wide as high: glossy honey gold lacquered wood with a thin brass rim, a soft light reflection along the upper edge and a thick darker lower edge that gives it depth. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    44,
+    42,
+    44,
+    44
+   ],
+   "ref": "btn-red",
+   "refUse": "same"
+  },
+  {
+   "name": "bar",
+   "file": "assets/bar.png",
+   "size": [
+    300,
+    72
+   ],
+   "prompt": "One long low plate seen straight from the front, lit evenly, completely blank: dark walnut wood with a thin brass rim, rounded ends, plain. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    32,
+    30,
+    32,
+    30
+   ],
+   "fill": true
+  },
+  {
+   "name": "b-undo",
+   "file": "assets/b-undo.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "A square game button with rounded corners seen straight from the front, lit evenly: royal blue lacquered wood with a brass rim and a thick darker lower edge, in its middle one large simple cream coloured sign: a thick arrow curving back to the left. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "ref": "b-menu",
+   "refUse": "same"
+  },
+  {
+   "name": "b-book",
+   "file": "assets/b-book.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "A square game button with rounded corners seen straight from the front, lit evenly: royal blue lacquered wood with a brass rim and a thick darker lower edge, in its middle one large simple cream coloured sign: an open book with a small pointed monster face. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "ref": "b-menu",
+   "refUse": "same"
+  },
+  {
+   "name": "b-fly",
+   "file": "assets/b-fly.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "A square game button with rounded corners seen straight from the front, lit evenly: royal blue lacquered wood with a brass rim and a thick darker lower edge, in its middle one large simple cream coloured sign: a wing. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "ref": "b-menu",
+   "refUse": "same"
+  },
+  {
+   "name": "b-save",
+   "file": "assets/b-save.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "A square game button with rounded corners seen straight from the front, lit evenly: royal blue lacquered wood with a brass rim and a thick darker lower edge, in its middle one large simple cream coloured sign: a bookmark ribbon in a closed book. Only this one thing, no people, no scenery, no ground, no shadow on the ground. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "ref": "b-menu",
+   "refUse": "same"
+  },
+  {
+   "name": "bg-title",
+   "file": "assets/bg-title.png",
+   "size": [
+    760,
+    1400
+   ],
+   "prompt": "A very tall crooked fairy tale tower at dusk, an upright picture: the tower is grown together from piles of forgotten things, umbrellas, trunks, clocks, books, toy horses, chairs, with warm lit little windows, winding up into violet clouds, a single bright window at the very top with a tiny paper bird flying from it; at the foot a small figure in a blue coat and cap with a sword looks up. The upper third is calm evening sky.  Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1200,
+    675
+   ],
+   "prompt": "A young lost-property clerk turned knight in a royal blue coat and dark blue railway cap, with a short sword and a round brass shield, stands on the left on a stone stair and faces a crowd of comical monsters made of lost things on the right: a red mitten, an umbrella bat, a biting suitcase, a top hat on legs; behind them the huge dark shape of a velvet demon king with one golden button eye; far above a bright tower window. Empty calm space at the top.  Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "top",
+   "file": "assets/top.png",
+   "size": [
+    68,
+    70
+   ],
+   "prompt": "A lost wooden spinning top come to life as a small hot-headed monster: painted in teal and orange rings, leaning forward on its brass point while whirling, two narrow angry eyes and small fists of string. Seen from the front and slightly above, whole figure, looking to the left. Only this one thing, no people, no scenery, no ground, no shadow on the ground.  Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "soldier",
+   "file": "assets/soldier.png",
+   "size": [
+    64,
+    74
+   ],
+   "prompt": "A lost tin toy soldier come to life as a stubborn monster: bright red jacket and tall black hat, flat painted cheeks, a key in his back, a short wooden rifle on the shoulder, dented and proud. Seen from the front and slightly above, whole figure, looking to the left. Only this one thing, no people, no scenery, no ground, no shadow on the ground.  Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "jack",
+   "file": "assets/jack.png",
+   "size": [
+    72,
+    74
+   ],
+   "prompt": "A lost jack-in-the-box come to life as a cheeky monster: a purple box with yellow stars, out of it on a steel spring a grinning harlequin head with a green two-pointed hat and two boxing mittens. Seen from the front and slightly above, whole figure, looking to the left. Only this one thing, no people, no scenery, no ground, no shadow on the ground.  Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "horse",
+   "file": "assets/horse.png",
+   "size": [
+    78,
+    72
+   ],
+   "prompt": "A lost cream coloured wooden rocking horse come to life as a stormy monster: dapple grey spots, red saddle, wild wool mane, rearing on its curved rockers, flaring nostrils. Seen from the front and slightly above, whole figure, looking to the left. Only this one thing, no people, no scenery, no ground, no shadow on the ground.  Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "kite",
+   "file": "assets/kite.png",
+   "size": [
+    76,
+    74
+   ],
+   "prompt": "A lost diamond shaped paper kite come to life as a flying monster: sky blue and yellow, torn at one corner, two sly eyes, a toothy zigzag tear for a mouth, a long tail of ribbon bows like a whip. Seen from the front and slightly above, whole figure, looking to the left. Only this one thing, no people, no scenery, no ground, no shadow on the ground.  Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "blocks",
+   "file": "assets/blocks.png",
+   "size": [
+    76,
+    76
+   ],
+   "prompt": "A golem monster built from lost wooden building blocks: broad shoulders of big red, green, yellow and blue cubes and an arch, two square holes for glowing eyes, heavy fists. Seen from the front and slightly above, whole figure, looking to the left. Only this one thing, no people, no scenery, no ground, no shadow on the ground.  Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "bear",
+   "file": "assets/bear.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A huge lost teddy bear come to life as a boss monster: worn honey brown plush with patches and visible seams, one black glass eye, the other only a few loose threads, a big tear hanging, sitting broad with raised heavy paws, a faded blue ribbon round its neck. Seen from the front and slightly above, whole figure, looking to the left. Only this one thing, no people, no scenery, no ground, no shadow on the ground.  Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "blot",
+   "file": "assets/blot.png",
+   "size": [
+    72,
+    64
+   ],
+   "prompt": "A big ink blot come to life as a monster: a glossy blue black puddle rising into a blob with two pale round eyes and dripping arms, small splashes round it. Seen from the front and slightly above, whole figure, looking to the left. Only this one thing, no people, no scenery, no ground, no shadow on the ground.  Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "worm",
+   "file": "assets/worm.png",
+   "size": [
+    76,
+    66
+   ],
+   "prompt": "A fat green bookworm come to life as a monster: thick ringed caterpillar body wound round a small old book, tiny round spectacles, big chewing teeth, crumbs of paper. Seen from the front and slightly above, whole figure, looking to the left. Only this one thing, no people, no scenery, no ground, no shadow on the ground.  Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "quill",
+   "file": "assets/quill.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A bird monster made from a lost quill pen: body and tail one large white goose feather with grey stripes, a sharp golden pen nib as its beak dripping blue ink, thin legs. Seen from the front and slightly above, whole figure, looking to the left. Only this one thing, no people, no scenery, no ground, no shadow on the ground.  Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "lamp",
+   "file": "assets/lamp.png",
+   "size": [
+    68,
+    76
+   ],
+   "prompt": "A lost green desk reading lamp come to life as a snapping monster: a jointed brass neck bent forward to strike, the green glass shade a wide mouth with a bright yellow bulb glowing inside, two small eyes on the shade. Seen from the front and slightly above, whole figure, looking to the left. Only this one thing, no people, no scenery, no ground, no shadow on the ground.  Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "flap",
+   "file": "assets/flap.png",
+   "size": [
+    78,
+    66
+   ],
+   "prompt": "A lost large red leather book come to life as a flying monster: the open covers flap like wings, pages like rows of teeth, golden corner fittings, one eye on each cover. Seen from the front and slightly above, whole figure, looking to the left. Only this one thing, no people, no scenery, no ground, no shadow on the ground.  Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "globe",
+   "file": "assets/globe.png",
+   "size": [
+    70,
+    76
+   ],
+   "prompt": "A lost school globe come to life as a grim monster: blue and ochre earth ball with a deep frowning face made of the coasts, held in a brass ring with clawed brass feet. Seen from the front and slightly above, whole figure, looking to the left. Only this one thing, no people, no scenery, no ground, no shadow on the ground.  Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "index",
+   "file": "assets/index.png",
+   "size": [
+    164,
+    164
+   ],
+   "prompt": "A gigantic library card cabinet and book come to life as a boss monster: a tower of small dark wooden drawers with brass handles as body, some drawers open and spitting paper cards, on top a colossal open book as a head with two severe glowing violet eyes and a red ribbon tongue, long arms of paper strips. Seen from the front and slightly above, whole figure, looking to the left. Only this one thing, no people, no scenery, no ground, no shadow on the ground.  Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "watch",
+   "file": "assets/watch.png",
+   "size": [
+    72,
+    66
+   ],
+   "prompt": "A lost golden pocket watch come to life as a beetle monster: the watch case is the shell, half open like wing covers with small gears inside, six thin brass legs, two feelers like watch hands. Seen from the front and slightly above, whole figure, looking to the left. Only this one thing, no people, no scenery, no ground, no shadow on the ground.  Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "metronome",
+   "file": "assets/metronome.png",
+   "size": [
+    66,
+    76
+   ],
+   "prompt": "A lost wooden metronome come to life as a strict monster: pyramid shaped mahogany body with a stern face, the steel pendulum rod held like a stick in both hands, small bowed legs. Seen from the front and slightly above, whole figure, looking to the left. Only this one thing, no people, no scenery, no ground, no shadow on the ground.  Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "fiddle",
+   "file": "assets/fiddle.png",
+   "size": [
+    78,
+    72
+   ],
+   "prompt": "A lost violin come to life as a spider monster: the glossy orange brown violin body as belly, eight long thin legs made of violin bows, two f-shaped holes as eyes. Seen from the front and slightly above, whole figure, looking to the left. Only this one thing, no people, no scenery, no ground, no shadow on the ground.  Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "horn",
+   "file": "assets/horn.png",
+   "size": [
+    74,
+    74
+   ],
+   "prompt": "A lost brass trumpet come to life as a goose monster: long curved golden trumpet neck ending in the wide bell as an open honking beak, plump white goose body, angry orange feet. Seen from the front and slightly above, whole figure, looking to the left. Only this one thing, no people, no scenery, no ground, no shadow on the ground.  Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cymbals",
+   "file": "assets/cymbals.png",
+   "size": [
+    74,
+    64
+   ],
+   "prompt": "A pair of lost brass cymbals come to life as a clam monster: two big shining golden discs open like a shell, inside a dark pink soft face with two eyes, leather straps as small arms. Seen from the front and slightly above, whole figure, looking to the left. Only this one thing, no people, no scenery, no ground, no shadow on the ground.  Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "drum",
+   "file": "assets/drum.png",
+   "size": [
+    76,
+    72
+   ],
+   "prompt": "A lost copper kettledrum come to life as a round heavy monster: big hammered copper belly, white drum skin on top, two sleepy angry eyes, two felt-headed drumsticks in its fists. Seen from the front and slightly above, whole figure, looking to the left. Only this one thing, no people, no scenery, no ground, no shadow on the ground.  Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "clock",
+   "file": "assets/clock.png",
+   "size": [
+    140,
+    176
+   ],
+   "prompt": "A huge old grandfather clock come to life as a boss monster: tall dark walnut case with a carved crown, a big cream coloured dial as a sad stern face with two hands pointing at four and two, a heavy brass pendulum glowing in its open door, arms of iron clock chains with weights as fists. Seen from the front and slightly above, whole figure, looking to the left. Only this one thing, no people, no scenery, no ground, no shadow on the ground.  Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "crab",
+   "file": "assets/crab.png",
+   "size": [
+    76,
+    64
+   ],
+   "prompt": "A crab monster wearing a lost golden royal crown as its shell: red crab legs and two big claws, the crown set with green stones, two eyes on stalks between the points. Seen from the front and slightly above, whole figure, looking to the left. Only this one thing, no people, no scenery, no ground, no shadow on the ground.  Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "mask",
+   "file": "assets/mask.png",
+   "size": [
+    74,
+    76
+   ],
+   "prompt": "A floating monster made of a lost white carnival half mask with gold ornaments above an empty swirling purple velvet cape, white gloves floating at its sides. Seen from the front and slightly above, whole figure, looking to the left. Only this one thing, no people, no scenery, no ground, no shadow on the ground.  Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "chain",
+   "file": "assets/chain.png",
+   "size": [
+    74,
+    70
+   ],
+   "prompt": "A snake monster made of a lost necklace: body of thick gold links coiled up, a big teardrop shaped emerald as its head with two bright eyes and a small red tongue. Seen from the front and slightly above, whole figure, looking to the left. Only this one thing, no people, no scenery, no ground, no shadow on the ground.  Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "mirror",
+   "file": "assets/mirror.png",
+   "size": [
+    62,
+    78
+   ],
+   "prompt": "A lost oval silver hand mirror come to life as a vain monster: ornate silver frame with small arms on the hips, pale blue glass with a cold smiling face in it, the handle ends in two pointed feet. Seen from the front and slightly above, whole figure, looking to the left. Only this one thing, no people, no scenery, no ground, no shadow on the ground.  Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "armour",
+   "file": "assets/armour.png",
+   "size": [
+    72,
+    78
+   ],
+   "prompt": "An empty lost suit of knight armour come to life as a monster: dark steel with golden edges, helmet with a red plume and two small blue lights in the dark visor, a broad halberd in one hand. Seen from the front and slightly above, whole figure, looking to the left. Only this one thing, no people, no scenery, no ground, no shadow on the ground.  Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "queen",
+   "file": "assets/queen.png",
+   "size": [
+    62,
+    80
+   ],
+   "prompt": "A lost black marble chess queen come to life as a proud monster: tall slender polished black figure with a crown of small spikes, narrow golden eyes, a cold smile, a thin sceptre. Seen from the front and slightly above, whole figure, looking to the left. Only this one thing, no people, no scenery, no ground, no shadow on the ground.  Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "gloam-b",
+   "file": "assets/gloam-b.png",
+   "size": [
+    176,
+    180
+   ],
+   "prompt": "A demon king as a final boss: a towering billowing cloak of midnight blue velvet with frayed silver embroidery, much too large for whoever is in it, a high collar, two curved horns of twisted cloth, in the dark hood one round golden button as an eye and one small light, huge soft stuffed velvet hands with visible stitches, five empty button holes down the front. Seen from the front and slightly above, whole figure, looking to the left. Only this one thing, no people, no scenery, no ground, no shadow on the ground.  Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "hobb",
+   "file": "assets/hobb.png",
+   "size": [
+    72,
+    84
+   ],
+   "prompt": "A stocky old toymaker with rolled shirt sleeves, a big ginger beard with wood shavings in it, green apron full of tools, a small wooden doll arm in his hand, friendly. Only this one person, no scenery, no ground. Seen from the front and slightly above, whole figure.  Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "odile",
+   "file": "assets/odile.png",
+   "size": [
+    72,
+    84
+   ],
+   "prompt": "A tall thin elderly librarian lady with dark brown skin, silver hair in a bun, one pair of spectacles on her nose and two more on her forehead, long mustard yellow cardigan, a tall stack of books in her arms. Only this one person, no scenery, no ground. Seen from the front and slightly above, whole figure.  Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "tock",
+   "file": "assets/tock.png",
+   "size": [
+    72,
+    84
+   ],
+   "prompt": "A lively young woman clock-mender with short black hair, a magnifying glass on a headband, oil on her cheek, blue overalls with many pockets, a big gear under her arm, a small screwdriver in her hand. Only this one person, no scenery, no ground. Seen from the front and slightly above, whole figure.  Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "princess",
+   "file": "assets/princess.png",
+   "size": [
+    68,
+    84
+   ],
+   "prompt": "A princess of about eighteen with short copper red hair with a small feather in it, a thin gold circlet pushed back, freckles, a practical plum coloured dress with rolled sleeves and sturdy boots, a pen behind her ear, a small brown sparrow on her shoulder, waving. Only this one person, no scenery, no ground. Seen from the front and slightly above, whole figure.  Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "doll",
+   "file": "assets/doll.png",
+   "size": [
+    64,
+    80
+   ],
+   "prompt": "A small old handmade cloth boy doll sitting upright: blue velvet coat with five dark red horn buttons, worn linen face with one golden button eye and one stitched eye, shy smile, brown wool hair. Only this one thing, no people, no scenery, no ground, no shadow on the ground.  Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "wall2",
+   "file": "assets/wall2.png",
+   "size": [
+    76,
+    76
+   ],
+   "prompt": "One square block of a wall in a toy attic seen from the front and a little above, filling the whole square: a pale wooden top board and below it a front of warm pine planks painted in faded turquoise with a row of small yellow stars, even light. Only this one thing, no scenery, no ground, no shadow.  Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "fill": true
+  },
+  {
+   "name": "wall3",
+   "file": "assets/wall3.png",
+   "size": [
+    76,
+    76
+   ],
+   "prompt": "One square block of a library wall seen from the front and a little above, filling the whole square: a dark polished wooden top board and below it a shelf front tightly packed with old book spines in wine red, moss green and ochre without any writing, even light. Only this one thing, no scenery, no ground, no shadow.  Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "fill": true
+  },
+  {
+   "name": "wall4",
+   "file": "assets/wall4.png",
+   "size": [
+    76,
+    76
+   ],
+   "prompt": "One square block of a wall in a clock hall seen from the front and a little above, filling the whole square: a pale marble top slab and below it a dark blue green enamel panel with a brass frame and one big brass gear, even light. Only this one thing, no scenery, no ground, no shadow.  Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "fill": true
+  },
+  {
+   "name": "wall5",
+   "file": "assets/wall5.png",
+   "size": [
+    76,
+    76
+   ],
+   "prompt": "One square block of a treasury wall seen from the front and a little above, filling the whole square: a black marble top slab with a gold edge and below it deep violet quilted velvet with golden studs, even light. Only this one thing, no scenery, no ground, no shadow.  Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "fill": true
+  },
+  {
+   "name": "floor2",
+   "file": "assets/floor2.png",
+   "size": [
+    684,
+    836
+   ],
+   "prompt": "The bare floor of an old attic: broad sanded wooden boards in light honey brown, running from left to right, a few knots. Only bare flooring, a flat even pattern from edge to edge like a material sample, photographed straight down: no walls, no doors, no furniture, no plants, no objects, no edges, no frame. Medium brightness, very low contrast, even light everywhere. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "floor3",
+   "file": "assets/floor3.png",
+   "size": [
+    684,
+    836
+   ],
+   "prompt": "The bare floor of an old library: a worn carpet in quiet dusty rose and brown with a very faint large pattern of leaves. Only bare flooring, a flat even pattern from edge to edge like a material sample, photographed straight down: no walls, no doors, no furniture, no plants, no objects, no edges, no frame. Medium brightness, very low contrast, even light everywhere. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "floor4",
+   "file": "assets/floor4.png",
+   "size": [
+    684,
+    836
+   ],
+   "prompt": "The bare floor of a music hall: square parquet tiles in alternating light and slightly darker cool grey brown wood. Only bare flooring, a flat even pattern from edge to edge like a material sample, photographed straight down: no walls, no doors, no furniture, no plants, no objects, no edges, no frame. Medium brightness, very low contrast, even light everywhere. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "floor5",
+   "file": "assets/floor5.png",
+   "size": [
+    684,
+    836
+   ],
+   "prompt": "The bare floor of a treasury: large polished square marble tiles in quiet dusk violet and slate, thin gold joints. Only bare flooring, a flat even pattern from edge to edge like a material sample, photographed straight down: no walls, no doors, no furniture, no plants, no objects, no edges, no frame. Medium brightness, very low contrast, even light everywhere. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "end1",
+   "file": "assets/end1.png",
+   "size": [
+    640,
+    640
+   ],
+   "prompt": "A square picture: evening in a small lost-property office, on a wooden shelf between umbrellas and hats sits a small cloth doll in a blue velvet coat that hangs open without buttons, one golden button eye, looking towards a half open door with warm light; at the desk a young clerk in a royal blue coat and dark blue cap pauses with a pen and looks at it. Quiet, a little sad, warm lamp light. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "end2",
+   "file": "assets/end2.png",
+   "size": [
+    640,
+    640
+   ],
+   "prompt": "A square picture: on a winding stone stair in warm golden light an old king without his crown, white beard, red robe, out of breath, kneels and holds a small cloth doll in a neatly buttoned blue velvet coat with both hands against his cheek; two steps above a red-haired princess in a plum coloured dress and a young clerk in a royal blue coat and cap look on, moved. Through a window the night sky and paper birds flying. Style: hand-painted storybook fantasy game art for a phone game, polished and cheerful, rounded chunky shapes with a slightly darker painted edge, rich calm material texture, soft light from the upper left, strong silhouette that still reads at thumbnail size. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  }
+ ]
+}

@@ -1,0 +1,213 @@
+{
+ "title": "The Lost-Property Tower",
+ "zh": "失物魔王塔",
+ "game": "A young clerk of the lost-property office climbs a tower built of everything people ever lost and never fetched. The monsters are those things: a lone mitten, an umbrella that flies like a bat, a biting suitcase. The board is seen from above, one floor at a time; walking, fights, doors, keys, bottles, gems. Every fight can be counted out beforehand, so the player thinks a lot and acts seldom. A beaten monster remembers whose it was and goes home. At the top wait a Demon King, who is himself the oldest lost thing, and a princess who is not at all helpless.",
+ "player": "Someone who loves to plan, half an hour at a sitting, for many evenings. He should feel clever, a little daring, and touched now and then.",
+ "mood": "A storybook adventure with humour and a sad heart. Never grim. The tune has to stay pleasant for half an hour of thinking.",
+ "music": [
+  {
+   "name": "title",
+   "seconds": 50,
+   "what": "The title: the crooked tower at dusk, one lit window at the very top. The promise of a great adventure, and that somebody is waiting.",
+   "zh": "标题曲"
+  },
+  {
+   "name": "cellar",
+   "seconds": 96,
+   "what": "The first six floors, the old cloakroom cellars with dripping pipes. Curious, sly, a tiptoe march into the unknown; room to think.",
+   "zh": "地窖的曲子"
+  },
+  {
+   "name": "loft",
+   "seconds": 96,
+   "what": "Floors 7 to 12, the toy loft under a wooden roof: toys that waited too long. Playful on the surface, with a small ache underneath; still room to think.",
+   "zh": "玩具阁楼"
+  },
+  {
+   "name": "books",
+   "seconds": 96,
+   "what": "Floors 13 to 18, the hall of books that were never brought back. Hushed, clever, slightly spooky; somebody turns a page behind you. The player calculates hard here.",
+   "zh": "未还书库"
+  },
+  {
+   "name": "clocks",
+   "seconds": 100,
+   "what": "Floors 19 to 24, a hall of clocks and instruments that all stopped at ten past four. It should keep a wonderful pulse of its own and yet feel as if time held its breath.",
+   "zh": "停摆大厅"
+  },
+  {
+   "name": "hoard",
+   "seconds": 100,
+   "what": "Floors 25 to 30, the Demon King's collection and his lonely room. Grand and dangerous, close to the goal; now and then one hears that he is only a doll who was left behind.",
+   "zh": "魔王宝库"
+  },
+  {
+   "name": "home",
+   "seconds": 60,
+   "what": "The end. Somebody was looked for, and found, and goes home. It has to fit a quiet ending and a happy one.",
+   "zh": "结局"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "often": "on every button",
+   "what": "You touch a button.",
+   "zh": "按钮"
+  },
+  {
+   "name": "page",
+   "seconds": 0.3,
+   "often": "every minute",
+   "what": "Somebody begins to speak or turns to the next thing to say.",
+   "zh": "翻页说话"
+  },
+  {
+   "name": "step",
+   "seconds": 0.08,
+   "often": "up to 8 times a second",
+   "what": "One step on old stone. Barely there.",
+   "zh": "脚步",
+   "count": 4
+  },
+  {
+   "name": "nope",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "That does not work. A kind no.",
+   "zh": "不行"
+  },
+  {
+   "name": "locked",
+   "seconds": 0.3,
+   "often": "now and then",
+   "what": "The door is locked and you have no key for it.",
+   "zh": "门锁着"
+  },
+  {
+   "name": "strike",
+   "seconds": 0.2,
+   "often": "every second in a fight",
+   "what": "Your sword hits a monster made of cloth, leather or rubber. It should feel good.",
+   "zh": "剑打中",
+   "count": 4
+  },
+  {
+   "name": "finish",
+   "seconds": 0.35,
+   "often": "every 10 s",
+   "what": "The last blow. That was the one!",
+   "zh": "最后一击",
+   "count": 2
+  },
+  {
+   "name": "ouch",
+   "seconds": 0.2,
+   "often": "every second in a fight",
+   "what": "The monster hits you. It costs life, but it was expected.",
+   "zh": "挨打",
+   "count": 3
+  },
+  {
+   "name": "block",
+   "seconds": 0.2,
+   "often": "every few seconds",
+   "what": "The blow glances off your shield and costs nothing. A proud little moment.",
+   "zh": "挡住",
+   "count": 2
+  },
+  {
+   "name": "home",
+   "seconds": 0.7,
+   "often": "every 10 s",
+   "what": "The beaten thing remembers whose it is and goes home as rising light. Relief, almost tender.",
+   "zh": "怪物回家",
+   "count": 2
+  },
+  {
+   "name": "key",
+   "seconds": 0.35,
+   "often": "every 20 s",
+   "what": "You pick up a key. Keys are few and precious.",
+   "zh": "捡钥匙"
+  },
+  {
+   "name": "gem",
+   "seconds": 0.5,
+   "often": "every 30 s",
+   "what": "A gem makes you stronger for good.",
+   "zh": "捡宝石"
+  },
+  {
+   "name": "drink",
+   "seconds": 0.45,
+   "often": "every 20 s",
+   "what": "A bottle gives you life back.",
+   "zh": "喝药"
+  },
+  {
+   "name": "treasure",
+   "seconds": 1.4,
+   "often": "a few times in a climb",
+   "what": "A new sword, a shield, something rare. A proud small fanfare.",
+   "zh": "找到宝物"
+  },
+  {
+   "name": "door",
+   "seconds": 0.6,
+   "often": "every 30 s",
+   "what": "The key turns and the heavy door swings open.",
+   "zh": "开门"
+  },
+  {
+   "name": "crumble",
+   "seconds": 0.8,
+   "often": "rarely",
+   "what": "A cracked wall falls and shows a secret room.",
+   "zh": "墙塌了"
+  },
+  {
+   "name": "stairs",
+   "seconds": 0.6,
+   "often": "every minute",
+   "what": "Up or down to another floor.",
+   "zh": "上下楼"
+  },
+  {
+   "name": "fly",
+   "seconds": 0.8,
+   "often": "every few minutes",
+   "what": "The feather carries you to another floor in one breath.",
+   "zh": "羽毛飞行"
+  },
+  {
+   "name": "letter",
+   "seconds": 0.6,
+   "often": "every few minutes",
+   "what": "A letter folded into a bird unfolds in your hand; also when a bookmark is laid in.",
+   "zh": "收到信"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.4,
+   "often": "every few minutes",
+   "what": "Coins change hands and you are stronger.",
+   "zh": "购买"
+  },
+  {
+   "name": "undo",
+   "seconds": 0.35,
+   "often": "now and then",
+   "what": "Time goes back one move. No blame.",
+   "zh": "退一步"
+  },
+  {
+   "name": "victory",
+   "seconds": 3,
+   "often": "five times in the game",
+   "what": "The lord of a zone is beaten. The way up is free.",
+   "zh": "打倒首领"
+  }
+ ]
+}

@@ -1,0 +1,173 @@
+{
+  "en": {
+    "goal": "Climb thirty floors, beat the Demon King Gloam and bring Princess Linnet home.",
+    "steps": [
+      "Tap a place to walk there. Walk into a monster to fight it; walk over things to pick them up.",
+      "The number under a monster is the life the fight will cost you. There is no luck in this tower: it always costs exactly that. A cross means your sword cannot scratch it yet.",
+      "Red gems raise attack, blue gems raise defence, bottles give life. A new sword or shield waits in every zone.",
+      "Coloured doors need a key of the same shape. Keys are few, so choose what to open first.",
+      "Auntie Moth sells for gold and grows dearer each time. The Old Lantern asks for sparks, which beaten monsters leave behind.",
+      "Each of the five zones has a lord. Beat it and the way up is free."
+    ],
+    "controls": [
+      {
+        "input": "Tap or click",
+        "does": "Walk, fight, open, speak"
+      },
+      {
+        "input": "Arrow keys or W A S D",
+        "does": "One step"
+      },
+      {
+        "input": "Enter or Space",
+        "does": "Take the stairs you stand on, confirm"
+      },
+      {
+        "input": "Z or U",
+        "does": "Take back a step, as often as you like"
+      },
+      {
+        "input": "B",
+        "does": "Monster book"
+      },
+      {
+        "input": "F",
+        "does": "Fly to a floor you know (after you found the feather)"
+      },
+      {
+        "input": "K",
+        "does": "Bookmarks: four places to save"
+      },
+      {
+        "input": "P",
+        "does": "Menu"
+      },
+      {
+        "input": "Gamepad: left stick, A, X, B, Y, RB, LB, Start",
+        "does": "Walk, confirm, take back, close, monster book, fly, bookmarks, menu"
+      }
+    ],
+    "tips": [
+      "Look before you strike: a gem behind a door may make three fights cheaper.",
+      "The monster book tells how much more attack saves you a blow.",
+      "Walls with a crack hide a room. Lean on them.",
+      "Not every letter is written by the person who signed it. Look at the foot of the page.",
+      "The game saves by itself after every step. If a small paper bird says it sees no way up any more, you may let it take you back.",
+      "There are two endings. People you met on the way like to be visited again."
+    ]
+  },
+  "ja": {
+    "goal": "三十階の塔をのぼり、大魔王グロウムをたおして、リネット姫を連れて帰りましょう。",
+    "steps": [
+      "行きたい場所をタップすると歩きます。敵にぶつかると戦い、物の上を通ると拾います。",
+      "敵の下の数字は、戦いで減る体力です。この塔に運はなく、かならずその数だけ減ります。×は、まだ剣が通らないしるしです。",
+      "赤い宝石で攻撃、青い宝石で防御が上がり、薬で体力がふえます。どの区にも、新しい剣と盾がひとつずつあります。",
+      "色のついた扉は、同じ形の鍵で開きます。鍵は少ないので、どこから開けるかが大事です。",
+      "蛾のおばさんはお金で売ってくれますが、買うたびに高くなります。古い街灯は、たおした敵が残す灯と交換してくれます。",
+      "五つの区に、主が一体ずつ。たおせば、上への道がひらきます。"
+    ],
+    "controls": [
+      {
+        "input": "タップ・クリック",
+        "does": "歩く、戦う、開ける、話す"
+      },
+      {
+        "input": "矢印キー / W A S D",
+        "does": "一歩進む"
+      },
+      {
+        "input": "Enter / スペース",
+        "does": "足もとの階段を使う、決定"
+      },
+      {
+        "input": "Z / U",
+        "does": "一手もどす(何回でも)"
+      },
+      {
+        "input": "B",
+        "does": "魔物図鑑"
+      },
+      {
+        "input": "F",
+        "does": "行ったことのある階へ飛ぶ(羽根を見つけたあと)"
+      },
+      {
+        "input": "K",
+        "does": "しおり(四か所に記録)"
+      },
+      {
+        "input": "P",
+        "does": "メニュー"
+      },
+      {
+        "input": "ゲームパッド：左スティック、A、X、B、Y、RB、LB、Start",
+        "does": "歩く、決定、もどす、閉じる、図鑑、飛ぶ、しおり、メニュー"
+      }
+    ],
+    "tips": [
+      "なぐる前に見わたしましょう。扉の向こうの宝石ひとつで、三つの戦いが楽になることもあります。",
+      "魔物図鑑には、攻撃があといくつで一手早くなるかが出ます。",
+      "ひびの入った壁の向こうには、部屋があります。もたれてみてください。",
+      "手紙は、名前のとおりの人が書いたとはかぎりません。紙の下のほうを見てください。",
+      "一歩ごとに自動で記録されます。紙の鳥が「もう道が見えない」と言ったら、もどしてもらえます。",
+      "結末は二つあります。とちゅうで会った人は、また来てもらえるとよろこびます。"
+    ]
+  },
+  "zh": {
+    "goal": "爬上三十层高塔，打倒大魔王格洛姆，把琳奈公主接回家。",
+    "steps": [
+      "点一下想去的地方就会走过去。撞上怪物就开打，走过东西就会捡起来。",
+      "怪物脚下的数字，就是这一仗要掉的血。塔里没有运气，写多少就掉多少。打叉表示你的剑还砍不动它。",
+      "红宝石加攻击，蓝宝石加防御，药瓶加生命。每一区都有一把新剑和一面新盾。",
+      "彩色的门要用同样形状的钥匙开。钥匙不多，先开哪扇要想好。",
+      "蛾婆婆收金币，每买一次就贵一点。老路灯收灯火，打败怪物就会留下灯火。",
+      "五个区各有一个首领，打败它，上楼的路就通了。"
+    ],
+    "controls": [
+      {
+        "input": "点击屏幕或鼠标",
+        "does": "走路、打怪、开门、说话"
+      },
+      {
+        "input": "方向键或 W A S D",
+        "does": "走一步"
+      },
+      {
+        "input": "回车或空格",
+        "does": "走脚下的楼梯、确定"
+      },
+      {
+        "input": "Z 或 U",
+        "does": "退回一步，次数不限"
+      },
+      {
+        "input": "B",
+        "does": "怪物图鉴"
+      },
+      {
+        "input": "F",
+        "does": "飞到去过的楼层（找到羽毛以后）"
+      },
+      {
+        "input": "K",
+        "does": "存档，共四个位置"
+      },
+      {
+        "input": "P",
+        "does": "菜单"
+      },
+      {
+        "input": "手柄：左摇杆、A、X、B、Y、RB、LB、Start",
+        "does": "走路、确定、退回、关闭、怪物图鉴、飞行、存档、菜单"
+      }
+    ],
+    "tips": [
+      "动手之前先看一看：门后的一颗宝石，也许能让三场仗都便宜不少。",
+      "怪物图鉴会告诉你，攻击再加多少就能少挨一下。",
+      "有裂缝的墙后面藏着房间，靠上去试试。",
+      "信不一定是署名的人写的，看看信纸下角。",
+      "每走一步都会自动存档。要是纸鸟说它看不见上去的路了，可以让它带你退回去。",
+      "结局有两个。路上认识的人，都喜欢你再去看看他们。"
+    ]
+  }
+}
