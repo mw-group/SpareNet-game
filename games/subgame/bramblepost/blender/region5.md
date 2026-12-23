@@ -60,3 +60,14 @@ Far forms: `m5-far-front`, `m5-far-tree`. `m5-oldest` is only to be seen from fa
 ## People
 
 - `m5-jorun`: `idle`, `talk`, `wave`. Odila is `odila.glb`.
+
+## The Unopened (boss5.py)
+
+Clips, lengths and measures as in ../regions.md, last chapter. What the game has to know beyond that:
+
+- `m5-arm` (1108 triangles): lying it reaches 8.3 m, its back is 1.1 m high next to the root and 0.7 m further out; standing 6 m. The sweep
+  starts at -x and ends at +x; `sweep` begins exactly where `wind-sweep` ends, `slam` where `wind-slam` ends.
+- `m5-heart` (964 triangles and at most 134 for the wax): `it.show('wax-0' to 'wax-3', on)`, only one at a time; all four are visible
+  until the first call. The four long ends hang down to 0.3 m over the floor and lie flat beside it in `bow` and `open`.
+- `end`: the vines let go one by one from 0.3 to 2.4 s and are small on the floor at the end. The envelope does not grow pale by itself.
+- `m5-thorn` (200): origin at the floor, a little of it lies below. `m5-page` (36): flies along +z.
