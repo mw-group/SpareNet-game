@@ -11,9 +11,18 @@ export interface Part {
 }
 export interface Song { id: string; name: { ja: string; zh: string; en: string }; mood: { ja: string; zh: string; en: string } }
 
-export const SONGS: Song[] = [
+/** In the order of the evening, the easiest to get into first. A song appears as soon as its part is in parts.ts. */
+const EVENING: Song[] = [
   { id: 'firstlight', name: { ja: 'はじめの灯', zh: '第一盏灯', en: 'First Light' }, mood: { ja: '日が落ちて、最初のちょうちん', zh: '天刚黑，巷子里亮起第一盏灯', en: 'Dusk, and the first lantern goes up' } },
+  { id: 'ringdance', name: { ja: '輪になって', zh: '大家围成圈', en: 'Round the Tower' }, mood: { ja: 'おばあちゃんも、おまわりさんも、いっしょに', zh: '奶奶和警察也进来了，一起跳', en: 'Grandma, the policeman, everybody dances' } },
+  { id: 'riverlight', name: { ja: '川あかり', zh: '河上的灯', en: 'Lights on the River' }, mood: { ja: '小さな灯りが、流れていく', zh: '小小的灯，顺着河水漂远', en: 'Small lights drift away together' } },
+  { id: 'foxparade', name: { ja: '狐のおねり', zh: '狐狸的队伍', en: 'The Fox Parade' }, mood: { ja: 'お面をかぶった人？ それとも…', zh: '是戴面具的人，还是真狐狸？', en: 'People in masks? Or foxes?' } },
+  { id: 'stalls', name: { ja: '屋台でジュージュー', zh: '小吃摊滋滋响', en: 'Sizzle Street' }, mood: { ja: '鉄板の上で、みんなおなかがすいている', zh: '铁板冒着热气，大家都饿了', en: 'Hot plates, and everybody is hungry' } },
+  { id: 'goldfish', name: { ja: '金魚、もう一回！', zh: '金鱼，再来一次！', en: 'One More Goldfish!' }, mood: { ja: 'あみが破れた。でも、もう一回', zh: '纸网破了，再捞一次', en: 'The net tore. Once more!' } },
+  { id: 'shower', name: { ja: 'どしゃぶり', zh: '说下就下', en: 'Cloudburst' }, mood: { ja: '走れ、軒の下まで！', zh: '快跑，躲到屋檐下！', en: 'Run for the roofs!' } },
+  { id: 'skyfire', name: { ja: '空いっぱいの花', zh: '开满天的花', en: 'Sky in Bloom' }, mood: { ja: '今夜いちばんの、大花火', zh: '今晚最大的一场烟火', en: 'The greatest fireworks of the night' } },
 ];
+export const SONGS = EVENING.filter((s) => PARTS[s.id]);
 
 /** Level 0 to 2: the notes of rank 1, of 1 and 2, or all. */
 export function chartOf(song: Song, level: number): Chart {

@@ -32,7 +32,7 @@ let test: { clock: Clock; tap(off: number): void; failed(): void } | null = null
 
 export default defineGame({
   screen: { width: W, height: H, orientation: 'landscape' },
-  assets: { images: IMAGES, fonts: FONTS, sounds: SOUNDS, music: { ...MUSIC, metronome: 'sfx/metronome.wav' } },
+  assets: { images: IMAGES, fonts: FONTS, sounds: SOUNDS, music: { ...MUSIC, ...Object.fromEntries(SONGS.map((s) => [s.id, `sfx/${s.id}.mp3`])), metronome: 'sfx/metronome.wav' } },
   actions: {
     move: { kind: 'stick', label: '←→', keys: 'arrows' },
     // The order decides the gamepad: A, X, B for the first pad, A and X for the second.
@@ -75,6 +75,7 @@ export default defineGame({
         m.button(-416, 226, 92, 60, 'side', '←', 28, () => ctx.goto('title'));
         m.board(-238, -22, 400, 420); m.picture(-238, 26, 'art-' + song.id, 268);
         m.title(-238, -144, song.name[lang], 34, {}, 330); m.text(-238, -184, song.mood[lang], 17, { color: PAL.dim }, 330);
+        if (SONGS.length > 1) m.text(-238, 218, `${SONGS.indexOf(song) + 1} / ${SONGS.length}`, 26, { font: 'number', color: PAL.gold });
         if (SONGS.length > 1) for (const d of [-1, 1]) m.button(-238 + d * 168, 26, 52, 80, 'side', d < 0 ? '‹' : '›', 34, change(() => { s.song = (s.song + d + SONGS.length) % SONGS.length; }));
         m.board(214, 48, 470, 340);
         const row = (y: number, label: string, names: string[], at: number, set: (i: number) => void): void => {

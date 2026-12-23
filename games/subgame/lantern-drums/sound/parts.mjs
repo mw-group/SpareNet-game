@@ -1,16 +1,25 @@
 // Takes over what the composer delivered beside the sounds: writes parts.ts (who strikes when, for every song) and
-// assets/sfx/metronome.wav (the ticks of the timing test). Run it after art-tool/sound/install.mjs.
+// assets/sfx/metronome.wav (the ticks of the timing test), and puts the further songs (sound/order.mjs), each made in a
+// folder of its own, into assets/sfx and their programs into sound/songs. Run it after art-tool/sound/install.mjs, which
+// clears assets/sfx.
 //
 //   node games/subgame/lantern-drums/sound/parts.mjs
-import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const home = join(dirname(fileURLToPath(import.meta.url)), '..'), out = join(home, '../art-tool/build/codex-sound/lantern-drums/out');
-const parts = {};
-for (const f of readdirSync(out).filter((n) => n.endsWith('.part.json')).sort()) {
-  const id = f.slice(0, -10), p = JSON.parse(readFileSync(join(out, f), 'utf8')), round = (n) => Math.round(n * 10000) / 10000;
-  const wav = readFileSync(join(out, id + '.wav')), data = wav.indexOf('data');
+const home = join(dirname(fileURLToPath(import.meta.url)), '..'), work = join(home, '../art-tool/build/codex-sound'), out = join(work, 'lantern-drums/out');
+const parts = {}, found = readdirSync(work).filter((d) => /^lantern-drums/.test(d) && existsSync(join(work, d, 'out'))).flatMap((d) => readdirSync(join(work, d, 'out')).filter((n) => n.endsWith('.part.json')).map((f) => [d, f.slice(0, -10)]));
+for (const [d, id] of found) {
+  const from = join(work, d, 'out'), p = JSON.parse(readFileSync(join(from, id + '.part.json'), 'utf8')), round = (n) => Math.round(n * 10000) / 10000;
+  const wav = readFileSync(join(from, id + '.wav')), data = wav.indexOf('data');
+  if (d !== 'lantern-drums') {
+    const r = spawnSync('/opt/homebrew/bin/lame', ['--quiet', '-m', 'j', '-b', '96', join(from, id + '.wav'), join(home, 'assets/sfx', id + '.mp3')]);
+    if (r.status) throw new Error('lame: ' + r.stderr);
+    mkdirSync(join(home, 'sound/songs'), { recursive: true });
+    copyFileSync(join(work, d, 'make.py'), join(home, 'sound/songs', id + '.py'));
+  }
   parts[id] = { bpm: p.bpm, beatsPerBar: p.beatsPerBar, bars: p.bars, seconds: round(wav.readUInt32LE(data + 4) / wav.readUInt32LE(28)),
     notes: p.notes.map((n) => [round(n.beat), n.hand, n.rank]).sort((a, b) => a[0] - b[0]), rolls: p.rolls.map((r) => [round(r.beat), round(r.beats), r.rank]).sort((a, b) => a[0] - b[0]) };
 }

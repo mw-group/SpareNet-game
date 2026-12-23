@@ -246,6 +246,90 @@
    "plain": true,
    "transparent": false,
    "prompt": "A lively festival drummer girl of about twelve in a short indigo festival coat with a red headband, seen from the side and a little below, both thick wooden sticks swinging down on a huge old red-brown festival drum with a pale leather face; from the drum dozens of round orange and slim turquoise paper lanterns fly up in a sweeping arc into the deep blue night sky, and under them the windows of a small hillside town light up one after another, joyful and full of movement, calm open sky in the upper left for a title. Exactly one person, two arms, two sticks. Hand-painted game art in thick soft gouache with visible brush grain, rounded simple shapes, clear outline-free silhouette, warm lamp light against deep indigo night colours. Original design. No text, no letters, no writing, no logo, no border."
+  },
+  {
+   "name": "art-goldfish",
+   "file": "assets/img/art-goldfish.png",
+   "size": [
+    240,
+    240
+   ],
+   "plain": true,
+   "transparent": false,
+   "density": 2,
+   "prompt": "Square picture for a song: seen from above at a slight angle, a round blue wooden basin with a dozen lively red, orange and white goldfish darting about, one thin round paper scoop dipping in with a splash, big water drops flying, lamp light glittering on the ripples. Playful. No people, no hands. Hand-painted game art in thick soft gouache with visible brush grain, rounded simple shapes, clear outline-free silhouette, warm lamp light against deep indigo night colours. Original design. No text, no letters, no writing, no logo."
+  },
+  {
+   "name": "art-riverlight",
+   "file": "assets/img/art-riverlight.png",
+   "size": [
+    240,
+    240
+   ],
+   "plain": true,
+   "transparent": false,
+   "density": 2,
+   "prompt": "Square picture for a song: many small square paper lanterns glowing warm on a wide dark calm river at night, drifting away in a long gentle curve towards an arched bridge in the distance, their light mirrored in the water. Quiet and wide. No people. Hand-painted game art in thick soft gouache with visible brush grain, rounded simple shapes, clear outline-free silhouette, warm lamp light against deep indigo night colours. Original design. No text, no letters, no writing, no logo."
+  },
+  {
+   "name": "art-shower",
+   "file": "assets/img/art-shower.png",
+   "size": [
+    240,
+    240
+   ],
+   "plain": true,
+   "transparent": false,
+   "density": 2,
+   "prompt": "Square picture for a song: a sudden heavy summer rain at night over a festival lane, slanting white-blue streaks of rain, one red festival umbrella blown sideways, splashes jumping from the paving stones, a lantern swinging in the gust, dark storm clouds, dramatic. No people. Hand-painted game art in thick soft gouache with visible brush grain, rounded simple shapes, clear outline-free silhouette, warm lamp light against deep indigo night colours. Original design. No text, no letters, no writing, no logo."
+  },
+  {
+   "name": "art-foxparade",
+   "file": "assets/img/art-foxparade.png",
+   "size": [
+    240,
+    240
+   ],
+   "plain": true,
+   "transparent": false,
+   "density": 2,
+   "prompt": "Square picture for a song: a line of elegant walking foxes on their hind legs in white and red ceremonial robes, each carrying a slim turquoise lantern, coming down a path between dark tall cedar trunks, pale mist, a thin moon, mysterious. Foxes only, no humans. Hand-painted game art in thick soft gouache with visible brush grain, rounded simple shapes, clear outline-free silhouette, warm lamp light against deep indigo night colours. Original design. No text, no letters, no writing, no logo."
+  },
+  {
+   "name": "art-stalls",
+   "file": "assets/img/art-stalls.png",
+   "size": [
+    240,
+    240
+   ],
+   "plain": true,
+   "transparent": false,
+   "density": 2,
+   "prompt": "Square picture for a song: a sizzling hot iron plate at a night food stall from close by, round golden dumplings being flipped by two flying metal spatulas, sparks and big curls of steam, striped red and cream cloth roof above, warm orange glow. Lively and funny. No people, no hands. Hand-painted game art in thick soft gouache with visible brush grain, rounded simple shapes, clear outline-free silhouette, warm lamp light against deep indigo night colours. Original design. No text, no letters, no writing, no logo."
+  },
+  {
+   "name": "art-ringdance",
+   "file": "assets/img/art-ringdance.png",
+   "size": [
+    240,
+    240
+   ],
+   "plain": true,
+   "transparent": false,
+   "density": 2,
+   "prompt": "Square picture for a song: seen from high above, a great ring of small people in colourful summer robes dancing round a wooden tower with a drum on top, strings of orange lanterns running from the tower outwards in all directions like rays, warm golden ground, night around. Hand-painted game art in thick soft gouache with visible brush grain, rounded simple shapes, clear outline-free silhouette, warm lamp light against deep indigo night colours. Original design. No text, no letters, no writing, no logo."
+  },
+  {
+   "name": "art-skyfire",
+   "file": "assets/img/art-skyfire.png",
+   "size": [
+    240,
+    240
+   ],
+   "plain": true,
+   "transparent": false,
+   "density": 2,
+   "prompt": "Square picture for a song: huge fireworks opening over a dark river at night, one enormous golden chrysanthemum burst in the middle, smaller vermilion and turquoise ones beside it, golden sparks sinking and mirrored in the water, tiny roofs along the lower edge. Overwhelming. No people. Hand-painted game art in thick soft gouache with visible brush grain, rounded simple shapes, clear outline-free silhouette, warm lamp light against deep indigo night colours. Original design. No text, no letters, no writing, no logo."
   }
  ]
 }

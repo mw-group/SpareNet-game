@@ -29,4 +29,5 @@
 - 灯光：换了 lane.png 之后跑 `node pictures/lights.mjs`，由它从这一张画算出没点灯的巷子、每家的灯光和细圈
 - 声音：`../art-tool/sound/briefs/lantern-drums.json` → compose.mjs → install.mjs → `node sound/parts.mjs`
 - 字体：`node tools/fonts.mjs games/subgame/lantern-drums`，要用系统自带的 /usr/bin/python3（里面有 fonttools）
-- 加一首歌：在声音清单里加一段音乐和它的 `<名字>.part.json`，在 songs.ts 里加一行，画一张 `art-<名字>`，再跑 check-rules.mjs
+- 其余的曲子：每首单独作曲。`node sound/order.mjs <名字>` 写出要求（内容在 order.mjs 里）→ `nice -n 10 node ../art-tool/sound/compose.mjs lantern-drums-<名字>` → `node sound/parts.mjs`（收进 mp3、鼓谱和作曲程序 sound/songs/）→ check-rules.mjs
+- 加一首歌：order.mjs 加一段要求，songs.ts 加一行（鼓谱到了才会出现在选歌里），画一张 `art-<名字>`
