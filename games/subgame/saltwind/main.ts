@@ -6,9 +6,9 @@
 // missions.ts  the twelve jobs and their rules; pilot.ts flies them by itself (check-missions.mjs)
 // view.ts      the picture of the world; panel.ts the instruments, chart, marker and radio; boom.ts a crash
 // menu.ts      title, jobs, free flight, help; look.ts colours and plates; words.ts every word in three languages
-// blender/     makes the islands and aeroplanes; make-world.mjs, make-pictures.py, make-sounds.mjs the rest
+// blender/     makes the islands and aeroplanes; make-world.mjs, make-pictures.py the rest; sound/make.py the sounds
 
-import { defineGame, type Actor, type Ctx, type SceneDef } from '../../../engine/api/core';
+import { defineGame, type Actor, type Ctx, type Loop, type SceneDef } from '../../../engine/api/core';
 import { fx, type Fx, type ParticleDef } from '../../../engine/api/fx';
 import { skin } from '../../../engine/api/skin';
 import { BIT_FILES } from './boom';
@@ -17,12 +17,12 @@ import { COLORS, ENAMEL, HOURS, IMAGES } from './look';
 import { choice, Focus, free, help, jobs, open, saved, star, title, type Free, type Item } from './menu';
 import { MISSIONS, Trip, type News, type Weather } from './missions';
 import { Chart, Dials, langOf, Marker, Radio, rect, shout, write, type Lang } from './panel';
+import { hear, MUSIC, SOUNDS } from './sounds';
 import { BALLOONS, ISLE_FILES, PLANE_FILES, View, type Look } from './view';
 import { CRASHES, ENDS, JOBS, TEXT, TIPS, TOUCH, keyed } from './words';
 import { field, FIELDS, land } from './world';
 
 const STEP = 1 / 60;
-const SOUNDS = ['tap', 'ring', 'step', 'radio', 'chirp', 'thump', 'crash', 'boom', 'splash', 'stall', 'flaps', 'drop', 'chute', 'balloon', 'star', 'win', 'oh', 'stop', 'engine', 'wind', 'rain'];
 
 const SPARKLE: ParticleDef = { look: 'star', count: 14, life: [0.4, 0.8], speed: [80, 260], drag: 3, size: [22, 3], color: ['#fff6d8', '#ffc84a', '#ff9a3c'], pickColor: true, spin: [40, 160] };
 const HALO: ParticleDef = { look: 'ring', count: 1, life: 0.5, size: [60, 420], grow: 'out', color: '#ffe9a8', alpha: [0.7, 0], sizeVary: 0 };
@@ -51,16 +51,23 @@ class Rain {
   }
 }
 
-/** Engine, wind and rain: short swelling grains laid over each other; their speed gives the pitch. */
+/** Engine, wind and rain run all the time; how fast they run gives the pitch. */
 class Hum {
-  private engine = 0; private wind = 0; private rain = 0;
+  private loops: Record<string, Loop | null> = {};
   constructor(private ctx: Ctx) {}
-  update(dt: number, power: number, air: number, inside: boolean, rain: number): void {
-    this.engine -= dt; this.wind -= dt; this.rain -= dt;
-    const say = (n: string, volume: number, rate: number): void => { if (volume > 0.01) this.ctx.audio.play(n, { volume, rate }); };
-    if (this.engine <= 0) { const rate = 0.74 + power * 0.62 + clamp(air / 400, 0, 0.2); this.engine += 0.32 / rate; if (this.engine < 0) this.engine = 0; say('engine', power < 0 ? 0 : (0.1 + power * 0.15) * (inside ? 1.15 : 0.9), rate); }
-    if (this.wind <= 0) { this.wind = 0.6; say('wind', clamp((air - 12) / 90, 0, 1) * 0.3, 0.8 + clamp(air / 130, 0, 0.7)); }
-    if (this.rain <= 0) { this.rain = 0.6; say('rain', rain * 0.3, 1); }
+  private set(name: string, volume: number, rate: number): void {
+    const l = (this.loops[name] ??= volume > 0.004 ? this.ctx.audio.loop(name, { volume: 0, rate }) : null);
+    if (l) { l.volume = volume; l.rate = rate; }
+  }
+  private power = 0;
+  /** `power` below 0: the engine is off. `quiet`: under a window. */
+  update(dt: number, power: number, air: number, inside: boolean, rain: number, quiet = false): void {
+    const k = quiet ? 0.2 : 1;
+    // An engine takes a moment to follow the lever.
+    this.power += (Math.max(-0.4, power) - this.power) * (1 - Math.exp(-4 * dt));
+    this.set('engine', clamp(0.13 + this.power * 0.15, 0, 0.32) * (power < 0 ? clamp(1 + this.power * 2.5, 0, 1) : 1) * (inside ? 1.15 : 0.9) * k, 0.74 + this.power * 0.62 + clamp(air / 400, 0, 0.2));
+    this.set('wind', clamp((air - 12) / 90, 0, 1) * 0.3 * k, 0.8 + clamp(air / 130, 0, 0.7));
+    this.set('rain', rain * 0.28 * k, 1);
   }
 }
 
@@ -101,7 +108,7 @@ function read(ctx: Ctx, f: Flight, dt: number): void {
   const gas = (Math.abs(q.y) > 0.2 ? q.y : 0) + (i.down('gasUp') ? 1 : 0) - (i.down('gasDown') ? 1 : 0);
   h.throttle = clamp(h.throttle + clamp(gas, -1, 1) * dt * 0.7, 0, 1);
   h.brake = gas < -0.2 && h.throttle <= 0.02 && p.onGround ? 1 : 0;
-  if (i.pressed('flaps')) { h.flaps = ((h.flaps + 1) % 3) as 0 | 1 | 2; ctx.audio.play('flaps', { volume: 0.4 }); }
+  if (i.pressed('flaps')) { h.flaps = ((h.flaps + 1) % 3) as 0 | 1 | 2; hear(ctx, 'flaps', { volume: 0.4 }); }
   if (i.down('trimUp')) h.trim = clamp(h.trim + dt * 0.3, -1, 1);
   if (i.down('trimDown')) h.trim = clamp(h.trim - dt * 0.3, -1, 1);
   // Keys are all or nothing; the stick of an aeroplane is not.
@@ -117,7 +124,7 @@ function control(f: Flight): Hands {
 }
 
 function tell(ctx: Ctx, f: Flight, e: News): void {
-  const { lang, light, trip } = f, play = (n: string, volume = 0.6, rate = 1): void => ctx.audio.play(n, { volume, rate });
+  const { lang, light, trip } = f, play = (n: string, volume = 0.6, rate = 1): void => hear(ctx, n, { volume, rate });
   const here = f.view.spot(trip.plane.p) ?? { x: 0, y: -40 };
   switch (e.kind) {
     case 'ring': play('ring', 0.55, 1 + (e.n - 1) * 0.04); light.burst([HALO, SPARKLE], here.x, here.y); shout(ctx, `${e.n} / ${e.of}`, 120, '#ffe08a', 30); break;
@@ -236,7 +243,7 @@ function finish(ctx: Ctx, f: Flight): void {
       add(write(ctx, -160, y, word, 21, { align: 'left', layer: 161 })); add(write(ctx, 212, y, note, 18, { font: 'text', align: 'right', color: COLORS.pale, layer: 161 }));
       if (!lit) return;
       a.scaleX = a.scaleY = 0.01;
-      ctx.time.after(0.35 + i * 0.35, () => { if (!a.alive) return; ctx.audio.play('star', { volume: 0.5, rate: 1 + i * 0.12 }); f.light.burst(SPARKLE, -196 + ASIDE, y, { layer: 165, scale: 0.6 }); void a.tween({ scaleX: size, scaleY: size }, 0.3, 'back'); });
+      ctx.time.after(0.35 + i * 0.35, () => { if (!a.alive) return; hear(ctx, 'star', { volume: 0.5, rate: 1 + i * 0.12 }); f.light.burst(SPARKLE, -196 + ASIDE, y, { layer: 165, scale: 0.6 }); void a.tween({ scaleX: size, scaleY: size }, 0.3, 'back'); });
     });
     add(write(ctx, 0, -44, `${r.score}${TEXT.points[l]}`, 30, { color: COLORS.red, layer: 161 }));
     if (more) sheetPut(0, -104, 320, 60, TEXT.next[l], () => ctx.goto('play', { job: MISSIONS[n + 1].id }), 'primary');
@@ -249,7 +256,7 @@ const play: SceneDef = {
   controls: ['fly', 'gasUp', 'gasDown', 'flaps', 'view', 'drop'],
   enter(ctx, data) {
     const f = (now = begin(ctx, data));
-    ctx.audio.music('sky', { volume: 0.32 });
+    ctx.audio.music('sky', { volume: 0.45 });
     f.view.look = f.look;
     skin(ctx, ENAMEL).button({ x: -440, y: 236, width: 50, height: 44, label: 'II', style: 'dot', layer: 75, onTap: () => pause(ctx, f) });
     if (!f.job) f.radio.say(TIPS.free[f.lang], 8);
@@ -259,10 +266,9 @@ const play: SceneDef = {
   update(ctx, dt) {
     const f = now;
     if (!f) return;
-    const gone = f.trip.plane.end === 'crash';
-    if (f.window) { f.window.focus.update(); if (ctx.input.pressed('pause') && !gone) f.window?.end(); f.view.draw(1, gone ? dt : 0); return; }
+    const t = f.trip, p = t.plane, gone = p.end === 'crash';
+    if (f.window) { f.window.focus.update(); if (ctx.input.pressed('pause') && !gone) f.window?.end(); f.view.draw(1, gone ? dt : 0); f.hum.update(dt, p.end || !p.engine ? -1 : p.power, p.air, f.look === 'cockpit', HOURS[f.view.sky].rain, true); return; }
     if (ctx.input.pressed('pause')) { pause(ctx, f); return; }
-    const t = f.trip, p = t.plane;
     read(ctx, f, dt);
     if (ctx.input.pressed('view') && !gone) { f.look = f.look === 'chase' ? 'cockpit' : 'chase'; f.view.look = f.look; ctx.save.set('salt.look', f.look); }
     if (ctx.input.pressed('drop')) t.drop();
@@ -285,7 +291,7 @@ const play: SceneDef = {
     if (p.onGround && !rolling && f.hands.throttle > 0.5 && p.air > p.type.stall * 1.25) { f.pull -= dt; if (f.pull <= 0) { f.pull = 9; f.radio.say(keyed(TIPS.pull, f.lang, f.flip), 5, true); } }
     // Warnings: the wing lets go, or nothing but sea ahead.
     f.warn -= dt; f.beep -= dt; f.lost -= dt;
-    if ((p.stalled || (!f.easy && !p.onGround && p.air < p.type.stall * 1.08)) && !p.end && f.beep <= 0) { f.beep = 0.42; ctx.audio.play('stall', { volume: 0.4 }); if (p.stalled && f.warn <= 0) { f.warn = 3; shout(ctx, keyed(TEXT.stall, f.lang, f.flip), 100, '#ffb08a', 28); } }
+    if ((p.stalled || (!f.easy && !p.onGround && p.air < p.type.stall * 1.08)) && !p.end && f.beep <= 0) { f.beep = 0.5; hear(ctx, 'stall', { volume: 0.4 }); if (p.stalled && f.warn <= 0) { f.warn = 3; shout(ctx, keyed(TEXT.stall, f.lang, f.flip), 100, '#ffb08a', 28); } }
     if (Math.max(Math.abs(p.p[0]) - 7800, Math.abs(p.p[2]) - 7000) > 0 && f.lost <= 0) { f.lost = 25; f.radio.say(TEXT.far[f.lang], 6, true); }
     if (f.over > 0) { f.over -= dt; if (f.over <= 0) { if (t.result) finish(ctx, f); else if (gone) over(ctx, f); else if (p.end) down(ctx, f); } }
   },
@@ -297,7 +303,7 @@ function balloons(ctx: Ctx, f: Flight): void {
   BALLOONS.forEach((b, n) => {
     if (f.gold.has(n) || Math.hypot(b[0] - p[0], b[1] - p[1], b[2] - p[2]) > 17) return;
     f.gold.add(n); f.view.take(n); ctx.save.set('salt.gold', [...f.gold]);
-    ctx.audio.play('balloon', { volume: 0.6 });
+    hear(ctx, 'balloon', { volume: 0.6 });
     const at = f.view.spot(b) ?? { x: 0, y: 0 };
     f.light.burst([HALO, SPARKLE], at.x, at.y);
     shout(ctx, `${TEXT.balloons[f.lang]}  ${f.gold.size} / ${BALLOONS.length}`, 110);
@@ -309,8 +315,8 @@ export default defineGame({
   assets: {
     images: IMAGES,
     sheets: { horizon: { file: 'horizon.png', frameWidth: 240, frameHeight: 240, anims: Object.fromEntries(Array.from({ length: 49 }, (_, i) => [`p${i}`, { frames: [i], fps: 1 }])) } },
-    sounds: Object.fromEntries(SOUNDS.map((n) => [n, `${n}.wav`])),
-    music: { club: 'club.wav', sky: 'sky.wav' },
+    sounds: SOUNDS,
+    music: MUSIC,
     models: { ...PLANE_FILES, ...BIT_FILES, ...ISLE_FILES },
     fonts: { num: 'fonts/title.ttf', sign: { ja: 'fonts/sign.ttf', en: 'fonts/sign.ttf', zh: 'fonts/sign-zh.ttf' }, text: 'fonts/text.ttf', title: { ja: 'fonts/title.ttf', en: 'fonts/title.ttf', zh: 'fonts/sign-zh.ttf' } },
   },

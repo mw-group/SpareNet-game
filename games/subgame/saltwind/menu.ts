@@ -10,6 +10,7 @@ import { Pilot } from './pilot';
 import { BALLOONS, View } from './view';
 import { HOW, JOBS, LANDING, PLACE, PLANE, SKY, TEXT, keyed, type Words } from './words';
 import { field, FIELDS, type FieldId } from './world';
+import { hear } from './sounds';
 
 // ───────── What is remembered ─────────
 
@@ -58,7 +59,7 @@ export class Focus {
         const a = (q.x - from.x) * dx + (q.y - from.y) * dy, b = Math.abs((q.x - from.x) * dy) + Math.abs((q.y - from.y) * dx);
         if (n !== this.at && a > 8 && a + b * 2 < cost) { cost = a + b * 2; best = n; }
       });
-      if (best >= 0) { this.at = best; this.ctx.audio.play('tap', { volume: 0.25, rate: 1.3 }); this.show(); }
+      if (best >= 0) { this.at = best; hear(this.ctx, 'tap', { volume: 0.25, rate: 1.3 }); this.show(); }
     }
     if (i.pressed('ok') || i.pressed('drop') || i.pressed('gasUp')) {
       // Enter means the first button at once; the flying buttons may still be held from before and only show the frame.
@@ -70,7 +71,7 @@ export class Focus {
 
 /** A button for the finger and for the keys. */
 export function choice(ctx: Ctx, items: Item[], x: number, y: number, w: number, h: number, label: string, act: () => void, style?: string, layer = 110): ReturnType<ReturnType<typeof skin>['button']> {
-  items.push({ x, y, w, h, act: () => { ctx.audio.play('tap', { volume: 0.5 }); act(); } });
+  items.push({ x, y, w, h, act: () => { hear(ctx, 'tap', { volume: 0.5 }); act(); } });
   return skin(ctx, ENAMEL).button({ x, y, width: w, height: h, label, style, layer, onTap: act });
 }
 export function star(ctx: Ctx, x: number, y: number, size: number, lit: boolean, layer = 121): Actor {

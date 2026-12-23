@@ -7,6 +7,7 @@ import { COLORS, ENAMEL, has } from './look';
 import type { Trip } from './missions';
 import type { Look, View } from './view';
 import type { Words } from './words';
+import { hear } from './sounds';
 
 export type Lang = keyof Words;
 export const langOf = (ctx: Ctx): Lang => (ctx.platform.lang.startsWith('ja') ? 'ja' : ctx.platform.lang.startsWith('zh') ? 'zh' : 'en');
@@ -146,7 +147,7 @@ export class Radio {
     const y = 232 - lines * 12;
     this.parts = [skin(this.ctx, ENAMEL).panel({ x: -26, y, width, height: 18 + lines * 26, style: 'glass', layer: 70 }), write(this.ctx, -26, y, text, this.lang === 'en' ? 18 : 19, { font: 'text', color: COLORS.cream, width: width - 26, layer: 71 })];
     for (const p of this.parts) p.alpha = 0;
-    this.ctx.audio.play('radio', { volume: 0.35 });
+    hear(this.ctx, 'radio', { volume: 0.35 });
   }
 }
 
