@@ -42,7 +42,7 @@ export function playScene(): SceneDef {
     if (ctx.input.device === 'keys') { mode = 'wait'; pressedAt = -1; quiet = 0; }
   };
 
-  const showBook = (ctx: Ctx, then: () => void, page: 'rules' | 'order' | 'guests' = 'order'): void => { ears.play('page', 0.4); open(() => book(s, world.s.hour, page, () => { book.now = null; ears.play('page', 0.3); then(); })); void ctx; };
+  const showBook = (ctx: Ctx, then: () => void, page: 'rules' | 'order' | 'guests' | 'plan' = 'order'): void => { ears.play('page', 0.4); book.at = world.s; hud.learn(4); open(() => book(s, world.s.hour, page, () => { book.now = null; ears.play('page', 0.3); then(); })); void ctx; };
   const pause = (ctx: Ctx): void => {
     if (mode === 'over' || mode === 'panel' || busy) return;
     plate?.close(); plate = null;
@@ -163,7 +163,7 @@ export function playScene(): SceneDef {
         p.sign(-330, -58, s.say('e_' + over), 34, BROWN);
         p.text(-330, -112, s.say('tally', st.fixed).replace('$', String(st.missed + st.mistakes)).replace('%', String(st.home.length)), 17, INK, 330);
         p.text(-330, -172, s.say('endsSeen', seen.length), 18, INK, 380);
-        p.text(190, -122, text, s.lang === 'en' ? 18.5 : 20.5, INK, 640);
+        p.text(190, -122, text, s.lang === 'en' ? 20 : 21, INK, 650);
         p.text(180, -282, s.say(over === 'dawn' ? 'hintMore' : over === 'eight' ? 'hintEight' : 'hintDawn'), 17, BROWN, 640);
         if (over === 'eight') { p.button(-438, -262, 214, 70, s.say('again'), 'rose', 'again', () => { const kept = ctx.save.get<State | null>('night', null); if (kept) ctx.goto('play', { saved: kept } satisfies PlayData); else ctx.goto('title'); }); p.button(-215, -262, 200, 70, s.say('leave'), 'green', 'leave', () => ctx.goto('title')); }
         else p.button(-330, -262, 260, 74, s.say('leave'), 'rose', 'leave', () => ctx.goto('title'));
@@ -191,11 +191,14 @@ export function playScene(): SceneDef {
     async enter(ctx, data) {
       const turn = ++entered;
       ready = false;
+      s = new Screen(ctx);
+      // While the rooms are fetched: the house from outside and a line.
+      const wait = [s.pic('bg-title', 0, 0, 0), s.box(0, 0, 1280, 720, '#05060ab0', 1), s.sign(0, -10, s.say('arrive'), 30, CREAM, 2, { width: 1000 })];
       await ctx.load(LATER);
       if (turn !== entered) return;
+      for (const a of wait) a.kill();
       ready = true;
       const d = (data ?? {}) as PlayData;
-      s = new Screen(ctx);
       world = new World(d.saved ?? fresh(d.level ?? 1, () => ctx.random.next()), () => ctx.random.next());
       hands = new Hands(ctx, prefsOf(ctx)); ears = new Ears(ctx, world); view = new View(ctx, world);
       hud = new Hud(s, world, () => pause(ctx), () => { if (mode === 'run' || mode === 'wait') showBook(ctx, () => run(ctx)); });
@@ -232,6 +235,7 @@ export function playScene(): SceneDef {
         // The rules always run in steps of a sixtieth, whatever the screen does.
         rest = Math.min(rest + dt, 0.1);
         while (rest >= STEP && mode === 'run') { rest -= STEP; world.step(STEP, hands.wish); hands.done(); flush(ctx); }
+        hud.moved(dt, hands.walks, hands.wish.run, input.look, input.pressed('use') && !!aim);
         aim = world.ride ? null : world.aim();
         ears.update(dt, hands.walks, hands.wish.run);
       }

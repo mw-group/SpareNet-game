@@ -16,7 +16,7 @@ const EDGE = '#141a14';
 /** Pictures of the flat screen: width and height. */
 export const SIZES: Record<string, [width: number, height: number]> = {
   'bg-title': [1280, 720], 'end-out': [1280, 720], 'end-stay': [1280, 720], 'end-eight': [1280, 720], 'end-down': [1280, 720], 'btn-menu': [76, 76], 'btn-book': [76, 76], vignette: [1280, 720], glow: [128, 128],
-  'i-glasses': [84, 84], 'i-glove': [84, 84], 'i-photo': [84, 84], 'i-train': [84, 84], 'i-watch': [84, 84], 'i-score': [84, 84], 'i-ticket': [84, 84], 'i-key': [84, 84],
+  'i-glasses': [84, 84], 'i-glove': [84, 84], 'i-photo': [84, 84], 'i-train': [84, 84], 'i-watch': [84, 84], 'i-score': [84, 84], 'i-ticket': [84, 84],
 };
 /** Pictures that are cut in nine parts, and those of the house itself. */
 const NINE = ['panel', 'paper', 'btn-green', 'btn-rose', 'btn-cream'];

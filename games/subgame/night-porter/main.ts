@@ -39,7 +39,7 @@ function titleScene(ctx: Ctx): void {
   void ctx.load(LATER);
   s.fx.emitter(SNOW, { x: 0, y: H / 2 + 20, rate: 9 });
   const saved = ctx.save.get<State | null>('night', null);
-  s.sign(x, 226, s.say('title'), s.lang === 'en' ? 56 : s.lang === 'ja' ? 50 : 66, CREAM, L.hud, { width: 580 });
+  s.sign(x, 226, s.say('title'), s.lang === 'en' ? 50 : s.lang === 'ja' ? 50 : 66, CREAM, L.hud, { width: 600 });
   s.sign(x, 146, s.say('subtitle'), 26, GOLD, L.hud);
   let open: Panel | null = null;
   const free = (fn: () => void) => (): void => { if (!open) fn(); };

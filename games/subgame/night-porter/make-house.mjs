@@ -190,8 +190,15 @@ await doors.save('doors');
 const things = new File();
 for (const name of Object.keys(models).filter((n) => models[n].set === 'np-things')) {
   const c = corners(name, all);
-  // The arm goes on until it leaves the picture.
-  if (name === 'np-hand') for (const p of c.pos) if (p[2] < -0.2) { p[0] -= 0.13; p[1] -= 0.13; p[2] -= 0.38; }
+  // The forearm hangs down from the wrist and goes on until it leaves the picture.
+  if (name === 'np-hand') {
+    const middle = (l) => [0, 1, 2].map((k) => l.reduce((n, p) => n + p[k], 0) / l.length), unit = (v) => { const n = Math.hypot(...v); return v.map((q) => q / n); };
+    const end = c.pos.filter((p) => p[2] < -0.2), cuff = c.pos.filter((p) => p[2] >= -0.2 && p[2] < -0.08), e = middle(end), w = middle(cuff), was = unit(e.map((v, k) => v - w[k])), now = unit([-0.36, -0.86, -0.34]);
+    /** A turn from the old direction towards the new one, by a part of the way. */
+    const turn = (share) => { const axis = unit([was[1] * now[2] - was[2] * now[1], was[2] * now[0] - was[0] * now[2], was[0] * now[1] - was[1] * now[0]]), a = (Math.acos(was[0] * now[0] + was[1] * now[1] + was[2] * now[2]) * share) / 2; return [...axis.map((v) => v * Math.sin(a)), Math.cos(a)]; };
+    const move = (list, from, to, share, wide) => { const r = turn(share); for (const p of list) { const q = spin(p.map((v, k) => (v - from[k]) * wide), r); q.forEach((v, k) => { p[k] = to[k] + v; }); } };
+    move(end, e, w.map((v, k) => v + now[k] * 0.6), 1, 1.15); move(cuff, w, w, 0.5, 1);
+  }
   things.node(name.slice(3), things.mesh(name, c));
 }
 await things.save('things');

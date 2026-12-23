@@ -13,7 +13,7 @@ const RAD = Math.PI / 180;
 export const FIGURES = ['g-haas', 'g-adela', 'g-lund', 'g-timo', 'g-osk', 'g-ines', 'g-weil'];
 /** Which picture hangs where. */
 const ART: Record<string, string> = { S: 'art3', L: 'art0' };
-const HAND = { x: 0.37, y: -0.1, z: 0.8 };
+const HAND = { x: 0.42, y: -0.15, z: 0.88 };
 const lit = (s: string): boolean => s === 'on';
 const SKY = { top: '#05060c', horizon: '#0a0c16', bottom: '#05060a' };
 

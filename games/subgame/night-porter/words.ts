@@ -50,17 +50,24 @@ export const WORDS: Record<string, Line> = {
   saved: ['The bell marks the hour. Your night is kept.', 'ベルが時を刻みました。ここまでを記録しました。', '铃声报时，进度已保存。'], uneasy1: ['The house is restless.', '宿がざわついている。', '旅馆有些不安。'], uneasy2: ['The house is very restless. Your lamp burns low.', '宿がひどくざわついている。あかりが暗い。', '旅馆非常不安，你的灯也暗了。'],
   close: ['Close', '閉じる', '合上'], next: ['Turn the page', 'めくる', '翻页'],
   // The house book.
+  t_plan: ['Plan', '見取り図', '平面图'], here: ['You are here', '現在地', '你在这里'], lift: ['lift', 'EV', '电梯'], arrive: ['Snow since noon. The last guests have left…', '昼からの雪。最後のお客様が発ちました……', '中午起一直在下雪，最后一批客人走了……'],
   t_rules: ['House rules', '宿の決まり', '店规'], t_order: ['How it should be', 'いつもの姿', '平时的样子'], t_guests: ['Guests', 'お客様', '客人'], newRule: ['New in the house book', '帳面に書き足されていた', '手册里多了一条'],
   // The last hour.
   whichKey: ['Which key do you give?', 'どの鍵を渡しますか', '给哪一把钥匙？'], room: ['Room #', '#号室', '#号房'], looksUp: ['The guest looks at the key and nods.', 'お客様は鍵を見て、うなずいた。', '客人看了看钥匙，点了点头。'], looksDown: ['The guest looks at the key for a long time and takes it without a word.', 'お客様は鍵を長いあいだ見つめ、黙って受け取った。', '客人看了钥匙很久，一言不发地收下了。'],
   // The ends.
   e_dawn: ['Checked out', 'お見送り', '退房'], e_stay: ['Until next winter', 'また次の冬に', '明年冬天再见'], e_eight: ['The eighth key', '八つ目の鍵', '第八把钥匙'], e_down: ['Down the road', '雪道を下りて', '下山'],
   leaveSure: ['Leave the house now, in the middle of the night? Then nobody waits here any more.', '夜のさなかに、宿を出ていきますか。もう誰も、ここで待っていないことになります。', '真的要在半夜离开吗？那样，这里就再没有人等候了。'], leaveYes: ['Leave', '出ていく', '离开'], leaveNo: ['Stay on duty', '夜勤をつづける', '留下值夜'],
-  tally: ['Set right: #   Missed: $   Brought home: %/7', '直した：#　見すごした：$　届けた忘れ物：%/7', '处理妥当：#　漏掉：$　归还失物：%/7'], endsSeen: ['Endings seen: # of 4', '見た結末：#／4', '看过的结局：#/4'],
+  tally: ['Set right: #   Missed: $\nBrought home: %/7', '直した：#　見すごした：$\n届けた忘れ物：%/7', '处理妥当：#　漏掉：$\n归还失物：%/7'], endsSeen: ['Endings seen: # of 4', '見た結末：#／4', '看过的结局：#/4'],
   hintDawn: ['Another end is waiting: bring all seven things home and give every guest the right key.', '別の結末もあります。七つの忘れ物をすべて届け、全員に正しい鍵を渡してみましょう。', '还有别的结局：把七件失物全部归还，并给每位客人正确的钥匙。'], hintEight: ['You can go on from the last bell. Ring only when the house is still.', '前のベルからやり直せます。宿が落ち着いてからベルを鳴らしましょう。', '可以从上次摇铃重来。等一切都对了再按铃。'], hintMore: ['Other nights end differently. Try the darkest one.', '別の夜には別の結末が。いちばん暗い夜にも挑んでみましょう。', '换一夜，结局也会不同。可以试试最黑的夜。'],
 };
 
 /** Names of the places, for the bell. */
+/** What a new porter is shown at the edge until he has done it once: walking, looking, using, hurrying, the book. */
+export const HELP: Record<'keys' | 'touch' | 'pad', Line[]> = {
+  keys: [['W A S D  walk', 'W A S D　歩く', 'W A S D　走动'], ['Mouse  look around', 'マウス　見まわす', '鼠标　转头'], ['E  use, open, take', 'E　調べる・開ける・取る', 'E　动手、开门、拿东西'], ['Shift  hurry', 'Shift　急ぐ', 'Shift　快走'], ['B  house book and plan', 'B　帳面と見取り図', 'B　旅馆手册和平面图']],
+  touch: [['Stick on the left  walk', '左のスティック　歩く', '左边摇杆　走动'], ['Drag on the right  look around', '右側をなぞる　見まわす', '右边拖动　转头'], ['“Use”  open, take', '「調べる」　開ける・取る', '“动手”　开门、拿东西'], ['“Hurry”  walk faster', '「急ぐ」　早足', '“快走”　走快些'], ['Book above  rules and plan', '右上の本　決まりと見取り図', '右上的书　店规和平面图']],
+  pad: [['Left stick  walk', '左スティック　歩く', '左摇杆　走动'], ['Right stick  look around', '右スティック　見まわす', '右摇杆　转头'], ['A  use, open, take', 'A　調べる・開ける・取る', 'A　动手、开门、拿东西'], ['X  hurry', 'X　急ぐ', 'X　快走'], ['Y  house book and plan', 'Y　帳面と見取り図', 'Y　旅馆手册和平面图']],
+};
 export const PLACES: Record<string, Line> = {
   lobby: ['lobby', 'ロビー', '大厅'], lounge: ['lounge', '談話室', '休息室'], dining: ['dining room', '食堂', '餐厅'], hall0: ['ground floor corridor', '1階の廊下', '1楼走廊'], cloak: ['cloakroom', 'クローク', '衣帽间'], office: ['porter’s room', '番人の部屋', '门房'], linen: ['linen room', 'リネン室', '布草间'],
   hall1: ['first floor corridor', '2階の廊下', '2楼走廊'], alcove1: ['first floor alcove', '2階の窓辺', '2楼窗边'], hall2: ['second floor corridor', '3階の廊下', '3楼走廊'], alcove2: ['second floor alcove', '3階の窓辺', '3楼窗边'],

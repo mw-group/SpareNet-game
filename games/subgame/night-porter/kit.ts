@@ -36,6 +36,9 @@ export class Screen {
   /** Seconds since these buttons came up: whoever is still hammering a key must not press one at once. */
   private calm = 0;
   private many = 0;
+  /** Seconds since the topmost panel came up. */
+  private up = 0;
+  private topmost = -99;
 
   constructor(ctx: Ctx) {
     this.ctx = ctx;
@@ -64,11 +67,13 @@ export class Screen {
     if (!open.some((b) => b.face === this.at)) { this.at = null; this.calm = 0; }
     if (open.length !== this.many) { this.many = open.length; this.calm = 0; }
     this.calm += dt;
-    const press = pad ? input.pressed('use') : input.pressed('ok') && this.calm > 0.4;
+    if (top !== this.topmost) { this.topmost = top; this.up = 0; }
+    this.up += dt;
+    const press = pad ? input.pressed('use') && this.up > 0.25 : input.pressed('ok') && this.calm > 0.4;
     const fresh = push && !this.held;
     this.held = push;
     if (input.pointer.pressed) this.mouse = true; else if (push || press) this.mouse = false;
-    if ((this.menus || (top >= L.panel && this.calm > 0.3)) && input.pressed('out')) { open.find((b) => b.tag === 'back')?.go(); return; }
+    if ((this.menus || (top >= L.panel && this.up > 0.3)) && input.pressed('out')) { open.find((b) => b.tag === 'back')?.go(); return; }
     const keys = input.device === 'keys' && !this.mouse && (this.menus || top >= L.panel);
     if (!open.length || !(pad || keys)) { this.ring.visible = false; return; }
     if (keys && !this.at) this.at = open[0].face;
