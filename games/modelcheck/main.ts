@@ -8,7 +8,8 @@ import { defineGame } from '../../engine/api/core';
 import { stage3d, type Stage3D, type Thing } from '../../engine/api/stage3d';
 
 let s: { stage: Stage3D; x: number; z: number; yaw: number; pitch: number; t: number; told: boolean; striker: Thing; walker: Thing; crowd: Thing[] } | null = null;
-const say = (what: string, data: unknown): void => console.log('[check] ' + what + ' ' + JSON.stringify(data));
+// The game code knows no browser types, so the console is reached through the global object.
+const say = (what: string, data: unknown): void => (globalThis as { console?: { log(line: string): void } }).console?.log('[check] ' + what + ' ' + JSON.stringify(data));
 
 export default defineGame({
   screen: { width: 960, height: 540, orientation: 'landscape' },

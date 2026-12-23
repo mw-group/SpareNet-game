@@ -94,9 +94,10 @@ function copyAssets(from, to) {
     cpSync(source, join(to, name));
     kept.add(name);
   }
-  // A .glb left by an older way of building must not stay: the base engine would import it.
+  // What the game no longer has must not stay from an earlier build: an old x.wav would even win over a new x.mp3.
+  // The base engine writes a .meta beside every file; it stays only as long as its file does.
   for (const entry of readdirSync(to, { withFileTypes: true })) {
-    if (/\.glb(\.meta)?$/i.test(entry.name)) rmSync(join(to, entry.name), { recursive: true, force: true });
+    if (!kept.has(entry.name.replace(/\.meta$/i, ''))) rmSync(join(to, entry.name), { recursive: true, force: true });
   }
 }
 
@@ -175,6 +176,7 @@ writeFileSync(join(assets, 'engine', 'cocos', 'gameid.ts'), `export const GAME_I
 // Asset files (images, sounds) go where the engine loads them from.
 const gameAssets = assetsArg ? resolve(assetsArg) : join(dirname(gameFile), isMain ? 'assets' : name + '.assets');
 if (existsSync(gameAssets)) copyAssets(gameAssets, join(assets, 'resources'));
+else rmSync(join(assets, 'resources'), { recursive: true, force: true });
 
 // Cut fonts must hold every character the game shows; texts may have changed since they were cut.
 {
