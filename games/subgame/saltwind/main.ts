@@ -130,7 +130,7 @@ function tell(ctx: Ctx, f: Flight, e: News): void {
     case 'ring': play('ring', 0.55, 1 + (e.n - 1) * 0.04); light.burst([HALO, SPARKLE], here.x, here.y); shout(ctx, `${e.n} / ${e.of}`, 120, '#ffe08a', 30); break;
     case 'step': {
       const s = e.step;
-      if (s && 'tip' in s) { f.radio.say(keyed(TIPS[s.tip], lang, f.flip), 8, true); if (trip.at) play('step', 0.45); }
+      if (s && 'tip' in s) { f.radio.say((on) => keyed(TIPS[s.tip], lang, f.flip, on), s.kind === 'rise' ? 900 : 8, true); if (trip.at) play('step', 0.45); }
       break;
     }
     case 'touch': {
@@ -288,10 +288,10 @@ const play: SceneDef = {
     f.rain.update(HOURS[f.view.sky].rain, dt, f.look === 'cockpit' ? p.air : p.air * 0.6);
     f.hum.update(dt, p.end || !p.engine ? -1 : p.power, p.air, f.look === 'cockpit', HOURS[f.view.sky].rain);
     // Fast enough on the runway and still rolling: say once more which key lifts the nose.
-    if (p.onGround && !rolling && f.hands.throttle > 0.5 && p.air > p.type.stall * 1.25) { f.pull -= dt; if (f.pull <= 0) { f.pull = 9; f.radio.say(keyed(TIPS.pull, f.lang, f.flip), 5, true); } }
+    if (p.onGround && !rolling && f.hands.throttle > 0.5 && p.air > p.type.stall * 1.25) { f.pull -= dt; if (f.pull <= 0) { f.pull = 25; f.radio.say((on) => keyed(TIPS.pull, f.lang, f.flip, on), 900, true); } }
     // Warnings: the wing lets go, or nothing but sea ahead.
     f.warn -= dt; f.beep -= dt; f.lost -= dt;
-    if ((p.stalled || (!f.easy && !p.onGround && p.air < p.type.stall * 1.08)) && !p.end && f.beep <= 0) { f.beep = 0.5; hear(ctx, 'stall', { volume: 0.4 }); if (p.stalled && f.warn <= 0) { f.warn = 3; shout(ctx, keyed(TEXT.stall, f.lang, f.flip), 100, '#ffb08a', 28); } }
+    if ((p.stalled || (!f.easy && !p.onGround && p.air < p.type.stall * 1.08)) && !p.end && f.beep <= 0) { f.beep = 0.5; hear(ctx, 'stall', { volume: 0.4 }); if (p.stalled && f.warn <= 0) { f.warn = 3; shout(ctx, keyed(TEXT.stall, f.lang, f.flip, ctx.input.device), 100, '#ffb08a', 28); } }
     if (Math.max(Math.abs(p.p[0]) - 7800, Math.abs(p.p[2]) - 7000) > 0 && f.lost <= 0) { f.lost = 25; f.radio.say(TEXT.far[f.lang], 6, true); }
     if (f.over > 0) { f.over -= dt; if (f.over <= 0) { if (t.result) finish(ctx, f); else if (gone) over(ctx, f); else if (p.end) down(ctx, f); } }
   },

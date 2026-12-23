@@ -130,24 +130,32 @@ export class Marker {
 }
 
 /** What the club says, on a dark strip under the upper edge. */
+/** A sentence, or one that names the keys, buttons or sticks in the player's hands. */
+type Said = string | ((device: Ctx['input']['device']) => string);
 export class Radio {
-  private parts: Actor[] = []; private left = 0; private queue: [string, number][] = [];
+  private parts: Actor[] = []; private left = 0; private queue: [Said, number][] = []; private now: Said = ''; private device = '';
   constructor(private ctx: Ctx, private lang: Lang) {}
-  say(text: string, seconds = 7, now = false): void { if (now) { this.queue = []; this.left = 0; } this.queue.push([text, seconds]); }
+  say(text: Said, seconds = 7, now = false): void { if (now) { this.queue = []; this.left = 0; } this.queue.push([text, seconds]); }
   /** Say no more. */
   hush(): void { this.queue = []; this.left = 0; this.parts.forEach((p) => p.kill()); this.parts = []; }
   update(dt: number): void {
     this.left -= dt;
     const a = clamp(this.left * 2.5, 0, 1);
     for (const p of this.parts) p.alpha = Math.min(p.alpha + dt * 4, a);
+    const { device } = this.ctx.input;
+    if (this.left > 0 && device !== this.device) { this.device = device; if (typeof this.now !== 'string') this.show(this.now(device)); return; }
     if (this.left > 0 || !this.queue.length) return;
+    const [said, seconds] = this.queue.shift()!;
+    this.left = seconds; this.now = said; this.device = device;
+    this.show(typeof said === 'string' ? said : said(device));
+    hear(this.ctx, 'radio', { volume: 0.35 });
+  }
+  private show(text: string): void {
     this.parts.forEach((p) => p.kill());
-    const [text, seconds] = this.queue.shift()!, wide = text.length * (this.lang === 'en' ? 9.4 : 19.5) + 44, width = Math.min(584, wide), lines = wide > 584 ? 2 : 1;
-    this.left = seconds;
+    const wide = text.length * (this.lang === 'en' ? 9.4 : 19.5) + 44, width = Math.min(584, wide), lines = wide > 584 ? 2 : 1;
     const y = 232 - lines * 12;
     this.parts = [skin(this.ctx, ENAMEL).panel({ x: -26, y, width, height: 18 + lines * 26, style: 'glass', layer: 70 }), write(this.ctx, -26, y, text, this.lang === 'en' ? 18 : 19, { font: 'text', color: COLORS.cream, width: width - 26, layer: 71 })];
     for (const p of this.parts) p.alpha = 0;
-    hear(this.ctx, 'radio', { volume: 0.35 });
   }
 }
 

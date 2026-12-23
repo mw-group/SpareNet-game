@@ -105,10 +105,24 @@ export const JOBS: Record<string, { name: Words; note: Words }> = {
   storm: { name: w('嵐がくる前に', 'Before the storm', '赶在暴风雨前'), note: w('けむり山へ薬を届け、嵐の前に帰る。', 'Take medicine to Cinder Peak and be back before the storm.', '把药送到烟山，赶在暴风雨前回来。') },
 };
 
-/** The words with the names of the keys that climb and dive in place of {up} and {down}. `flip`: pull back to climb. */
-export function keyed(text: Words, lang: keyof Words, flip: boolean): string {
-  const above = { ja: '↑（スティックを上）', en: '↑ (stick up)', zh: '↑（摇杆往上推）' }[lang], below = { ja: '↓（スティックを下）', en: '↓ (stick down)', zh: '↓（摇杆往下拉）' }[lang];
-  return text[lang].replace('{up}', flip ? below : above).replace('{down}', flip ? above : below);
+/**
+ * The words with the names of what the player has in the hands: {up} and {down} for climbing and diving, and the keys
+ * for power, flaps and parcel. `flip`: pull back to climb.
+ */
+export function keyed(text: Words, lang: keyof Words, flip: boolean, device: 'keys' | 'touch' | 'pad' = 'keys'): string {
+  let t = text[lang];
+  const put = (from: string | RegExp, to: string): void => { t = t.replace(from, to); };
+  if (device === 'keys') { put('{up}', flip ? '↓' : '↑'); put('{down}', flip ? '↑' : '↓'); put(/([WS])／[▲▼]/g, '$1'); put(/([WS]) or [▲▼]/g, '$1'); put(/ ?／投下| or Drop|／投放/, ''); return t; }
+  // A stick is not pressed but pushed, so the sentence changes a little with it.
+  for (const [key, up] of [['{up}', !flip], ['{down}', flip]] as const) {
+    if (lang === 'ja') { const w = up ? '上' : '下'; put(`${key} を少し`, `スティックを少し${w}へ`); put(`${key} で`, `スティックを${w}に倒して`); put(key, `スティック${w}`); }
+    if (lang === 'en') { const w = up ? 'up' : 'down'; put(new RegExp(`([Pp])ress \\${key}`), `$1ush the stick ${w}`); put(key, `stick ${w}`); }
+    if (lang === 'zh') { const w = up ? '上' : '下'; put(`轻按 ${key}`, `摇杆轻轻往${w}推`); put(`按 ${key}`, `把摇杆往${w}推`); put(key, `摇杆往${w}`); }
+  }
+  if (device === 'touch') { put(/[WS]／([▲▼])/g, '$1'); put(/[WS] or ([▲▼])/g, '$1'); put('Fで', '「翼」で'); put('F for flaps', 'Flap for flaps'); put('F 放襟翼', '“襟翼”按钮放襟翼'); put(/Space ?／投下/, '「投下」'); put('Space or Drop', 'Drop'); put('按空格／投放', '按“投放”'); return t; }
+  const right = { ja: ['右スティック上', '右スティック下'], en: ['the right stick up', 'right stick down'], zh: ['右摇杆向上', '右摇杆向下'] }[lang];
+  put(/W／▲|W or ▲/, right[0]); put(/S／▼|S or ▼/, right[1]); put('Fで', 'Bで'); put('F for flaps', 'B for flaps'); put('F 放襟翼', 'B 放襟翼'); put(/Space ?／投下|Space or Drop|空格／投放/, 'RB');
+  return t;
 }
 
 /** What the club's radio says at each step. */
