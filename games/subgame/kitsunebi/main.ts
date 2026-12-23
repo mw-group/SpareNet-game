@@ -7,6 +7,7 @@ import { defineGame, type Actor, type Ctx, type ShapeDef, type SheetDef, type Te
 import { fx, type ParticleDef } from '../../../engine/api/fx';
 import { skin, type Face, type SkinStyle } from '../../../engine/api/skin';
 import { platformer } from '../../../engine/api/platformer';
+import { hear, MUSIC, SOUNDS } from './sounds';
 
 const W = 960;
 const H = 540;
@@ -452,11 +453,6 @@ function animate(a: Actor, anim: string): void {
   a.play(anim);
 }
 
-const SOUNDS: Record<string, string> = {
-  jump: 'jump.wav', leap: 'leap.wav', land: 'land.wav', stomp: 'stomp.wav', hurt: 'hurt.wav',
-  drum: 'drum.wav', lamp: 'lamp.wav', mask: 'mask.wav', goal: 'goal.wav', fail: 'fail.wav',
-  select: 'select.wav', fly1: 'fly1.wav', fly2: 'fly2.wav', fly3: 'fly3.wav', fly4: 'fly4.wav', fly5: 'fly5.wav',
-};
 
 /** Load every sound early, silently, so the first jump is not late. */
 function warmSounds(ctx: Ctx): void {
@@ -876,7 +872,7 @@ class Menu {
     // The short wait keeps a jump pressed at the end of a level from choosing a button.
     if (this.done || this.age < 0.5) return;
     this.done = true;
-    this.ctx.audio.play('select');
+    hear(this.ctx, 'select');
     void it.back.tween({ scaleX: 0.92, scaleY: 0.86 }, 0.07);
     this.ctx.time.after(0.13, () => it.def.onPick());
   }
@@ -899,7 +895,7 @@ class Menu {
         while (this.items[i]?.def.enabled === false) i += dir;
         if (this.items[i]) {
           this.index = i;
-          this.ctx.audio.play('land', { volume: 0.6 });
+          hear(this.ctx, 'land', { volume: 0.6 });
         }
       }
     }
@@ -945,7 +941,7 @@ function enterTitle(ctx: Ctx, raw?: unknown): void {
   // Reeds close to the viewer frame the screen.
   if (IMAGES.reeds) for (const s of [-1, 1]) { const a = stand(ctx, 'reeds', s * 400, -300, 30); a.scaleX = -s; }
   warmSounds(ctx);
-  ctx.audio.music('festival', { volume: 0.35 });
+  ctx.audio.music('festival', { volume: 0.48 });
 
   groundFloor(ctx, -214);
   const size = lang === 'en' ? 68 : 80;
@@ -1025,7 +1021,7 @@ function enterResult(ctx: Ctx, raw?: unknown): void {
   ctx.platform.event(r.won ? 'level_end' : 'game_over', { level: r.level + 1, score: total, time: Math.round(r.time) });
   // The ranking counts the sum of the best result of every level.
   ctx.platform.rank.submit(Math.max(progress.best.reduce((a, b) => a + b, 0), total));
-  if (r.won) ctx.audio.music('festival', { volume: 0.3 });
+  if (r.won) ctx.audio.music('festival', { volume: 0.42 });
 
   const cx = 30;
   groundFloor(ctx, -214);
@@ -1049,7 +1045,7 @@ function enterResult(ctx: Ctx, raw?: unknown): void {
     for (const a of on) a.visible = false;
     ctx.time.after(0.7 + m * 0.25, () => {
       for (const a of on) a.visible = true;
-      ctx.audio.play('fly' + (m + 2));
+      hear(ctx, 'fly' + (m + 2));
       sparks.burst('pickup', x, 62, { scale: 1.2 });
     });
   }
@@ -1142,7 +1138,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   const startX = data.from ?? map.things.find((k) => k.kind === '@')!.x;
 
   ctx.platform.event('level_start', { level: data.level + 1, from: data.from === undefined ? 'start' : 'lantern' });
-  ctx.audio.music('festival', { volume: 0.4 });
+  ctx.audio.music('festival', { volume: 0.5 });
 
   // Static scenery is hidden while far from the camera, which keeps long levels cheap to draw.
   const scenery: { a: Actor; x: number; r: number; on: boolean }[] = [];
@@ -1589,7 +1585,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     flame = 0;
     setMode('out');
     ctx.audio.music(null);
-    ctx.audio.play('fail');
+    hear(ctx, 'fail');
     const l = fox.lamp(pose);
     sparks.burst('smoke', l.x, l.y, { color: ['#9a90b8', '#5a5078'], scale: 0.8 });
   };
@@ -1606,7 +1602,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     body.vy = 420;
     rising = false;
     combo = 0;
-    ctx.audio.play('hurt');
+    hear(ctx, 'hurt');
     fox.flare = -0.5;
     sparks.burst(EFFECT.nudge, body.x, body.y, { amount: 1.5, scale: 1.2 });
     sparks.burst('hit', body.x, body.y, { scale: 1.2 });
@@ -1626,7 +1622,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     flame = Math.min(1, flame + FLAME_STOMP);
     addScore(50);
     say(f.x, f.y + 40, '+50', PAL.gold);
-    ctx.audio.play('stomp');
+    hear(ctx, 'stomp');
     sparks.burst('hit', f.x, f.y);
     sparks.burst(EFFECT.scraps, f.x, f.y, { color: f.kind === 'U' ? ['#7a4fa8', '#a983d6', '#e0344b'] : ['#c9d2f0', '#8b97c9'] });
     fox.flare = 0.6;
@@ -1642,7 +1638,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   const win = (): void => {
     setMode('won');
     ctx.audio.music(null);
-    ctx.audio.play('goal');
+    hear(ctx, 'goal');
     for (const a of goalLights) {
       a.visible = true;
       a.alpha = 0;
@@ -1683,7 +1679,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     flame -= COST_LEAP;
     fox.sx = 0.75;
     fox.sy = 1.3;
-    ctx.audio.play('leap', { volume: 0.8 });
+    hear(ctx, 'leap', { volume: 0.8 });
     sparks.burst(EFFECT.leap, body.x, foot);
   };
 
@@ -1700,7 +1696,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
         rising = true;
         fox.sx = 0.78;
         fox.sy = 1.28;
-        ctx.audio.play('jump', { volume: 0.7 });
+        hear(ctx, 'jump', { volume: 0.7 });
         sparks.burst('dust', body.x, foot + 3, { color: DUST, scale: 0.7, amount: 0.7 });
       } else if (pressed && !mover.grounded && leaps > 0) {
         // Just above the ground the press is meant for the landing, not for a leap.
@@ -1812,7 +1808,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       flame = Math.min(1, flame + FLAME_FIREFLY);
       fox.flare = Math.min(1, fox.flare + 0.45);
       addScore(10 * combo);
-      ctx.audio.play('fly' + combo, { volume: 0.55 });
+      hear(ctx, 'fly' + combo, { volume: 0.55 });
       sparks.burst(EFFECT.glint, x, y);
       if (combo > 1) say(x, y + 16, '+' + 10 * combo, PAL.firefly, 18);
     }
@@ -1830,7 +1826,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       for (const a of m.parts) a.kill();
       addScore(200);
       say(m.x, m.y + 30, '+200', PAL.gold, 28);
-      ctx.audio.play('mask');
+      hear(ctx, 'mask');
       sparks.burst('pickup', m.x, m.y, { scale: 1.6, amount: 1.6 });
     }
     for (const d of drums) {
@@ -1848,7 +1844,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       leaps = 1;
       fox.sx = 0.7;
       fox.sy = 1.4;
-      ctx.audio.play('drum');
+      hear(ctx, 'drum');
       sparks.burst('shockwave', d.x, d.y + 38, { scale: 0.45, color: '#ffe6a8' });
       sparks.burst('dust', d.x, d.y + 38, { color: '#ffe6c8' });
     }
@@ -1863,7 +1859,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
         a.alpha = 0;
         void a.tween({ alpha: 1 }, 0.35);
       }
-      ctx.audio.play('lamp');
+      hear(ctx, 'lamp');
       sparks.burst(EFFECT.kindle, l.x, l.y + 61);
       if (IMAGES.fx_flame) sparks.burst(EFFECT.flame, l.x, l.y + 74);
     }
@@ -1879,7 +1875,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       if (on && !spikes.some((s) => Math.abs(s.x - body.x) < 90 && Math.abs(s.y - on.y) < 60)) safe = { x: body.x, y: on.y };
     }
     if (mode === 'play' && foot < Math.max(-130, floorNear(map.blocks, body.x) - 480)) {
-      ctx.audio.play('hurt');
+      hear(ctx, 'hurt');
       setMode('fallen');
       spend(COST_FALL);
     }
@@ -1894,7 +1890,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
         leaps = 1;
         setMode('play');
         sparks.burst('magic', safe.x, safe.y + 20, { color: FOXFIRE });
-        ctx.audio.play('leap', { volume: 0.4 });
+        hear(ctx, 'leap', { volume: 0.4 });
       }
     }
   };
@@ -1915,7 +1911,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
             flame = Math.min(1, flame + FLAME_FIREFLY / 2);
             fox.flare = Math.min(1, fox.flare + 0.4);
             addScore(5);
-            ctx.audio.play('fly1', { volume: 0.35 });
+            hear(ctx, 'fly1', { volume: 0.35 });
           }
         }
       } else if (dx > b.reach + 90 && b.up > 0) b.used = false;
@@ -1943,7 +1939,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       const k = clamp(-fallSpeed / MAX_FALL, 0, 1);
       fox.sx = 1 + 0.32 * k;
       fox.sy = 1 - 0.34 * k;
-      ctx.audio.play('land', { volume: 0.35 + 0.4 * k });
+      hear(ctx, 'land', { volume: 0.35 + 0.4 * k });
       sparks.burst('dust', body.x, foot + 3, { color: DUST, scale: 0.6 + 0.6 * k });
       const cloth = cloths.find((c) => Math.abs(c.top.y + 7 - foot) < 6 && Math.abs(body.x - c.top.x) < (c.top.width + BODY_W) / 2);
       if (cloth) cloth.dip = 1;
@@ -2076,7 +2072,7 @@ const FONTS = {
 
 export default defineGame({
   screen: { width: W, height: H, orientation: 'landscape' },
-  assets: { fonts: FONTS, images: IMAGES, sheets: SHEETS, sounds: SOUNDS, music: { festival: 'festival.wav' } },
+  assets: { fonts: FONTS, images: IMAGES, sheets: SHEETS, sounds: SOUNDS, music: MUSIC },
   actions: {
     move: { kind: 'stick', label: 'Move', keys: 'both', axes: 'horizontal' },
     jump: { kind: 'button', label: 'Jump', keys: ['Space', 'KeyZ', 'ArrowUp', 'KeyW', 'Enter'] },
