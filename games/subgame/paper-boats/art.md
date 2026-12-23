@@ -14,6 +14,7 @@ Card colours: `#2b6f86` (stream) and `#ef5b45` (ladybird red).
 - 夏天的小溪和折纸。颜色：深水蓝绿、纸白、竹黄、纸船红。
 - 字：标题和大数字用 Potta One（中文标题 Ma Shan Zheng），按钮和说明用霞鹜文楷。文字改了以后运行 `node tools/fonts.mjs games/subgame/paper-boats`。
 - 按钮是折起四角的厚纸，关卡卡片是毛边水彩纸，成绩板是麻绳扎的竹框，得分和提示写在细竹边的小牌里，进度条是一截竹筒。
+- 船员用两片叶子当桨：划水、转弯时一边刹一边划、湿透了缩着头慢划、被撞时举桨后仰、有人超过时转头看、冲线后举桨欢呼。船被撞会歪一下再摆回来；荷叶被船压下去；鸭子被撞会扑翅膀掉毛；撞岸飞草屑；跟在别人船后有亮线；第一名冲线时彩旗晃动。
 - 特效：撞到溅起一圈水花，船尾留下水沫，冲进急流有水雾，晒太阳时冒白气，滑过荷叶和名次上升时有光点，到终点撒纸屑，得星时星星依次落下。
 - 不震动画面，不快速闪烁，每个特效都短。
 - 样子写在 `skin.ts`，特效在 `effects.ts`，按钮和面板在 `panel.ts`。
@@ -22,5 +23,6 @@ Card colours: `#2b6f86` (stream) and `#ef5b45` (ladybird red).
 
 ## 模型（Blender）
 
-- 四种颜色的纸船（每只三个湿度）、四位小船员、鸭子、石头、荷叶荷花、岸上的花草蘑菇、瓶盖、灯笼、终点彩旗：`blender/garden.py`；共用的做法在 `../art-tool/blender/`。水面、河岸、急流和光要跟着小溪弯，所以在 `look.ts` 里做。
-- 重做：`/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P games/subgame/paper-boats/blender/garden.py -- duck crew1 --look 预览图文件夹`，不写名字就全部重做；结果写进 `assets/*.glb`，再重新编译。
+- 四位小船员和鸭子带骨骼：`blender/crew.py`（同样的命令，换成这个文件名）。船员动作 wait / row / left / right / cold / cheer 循环，hit / glanceL / glanceR 播一次；鸭子 swim 循环，flap 播一次。什么时候播哪个写在 `water.ts` 的 `crew()` 和 `react()`。
+- 四种颜色的纸船（每只三个湿度）、石头、荷叶荷花、岸上的花草蘑菇、瓶盖、灯笼、终点彩旗：`blender/garden.py`；共用的做法在 `../art-tool/blender/`。水面、河岸、急流和光要跟着小溪弯，所以在 `look.ts` 里做。
+- 重做：`/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P games/subgame/paper-boats/blender/garden.py -- rock pad --look 预览图文件夹`，不写名字就全部重做；结果写进 `assets/*.glb`，再重新编译。

@@ -2,16 +2,17 @@
 import type { Ctx } from '../../../engine/api/core';
 import type { Effect, Fx, Tune } from '../../../engine/api/fx';
 import { stage3d, type Stage3D, type Thing } from '../../../engine/api/stage3d';
-import { SPRAY, STEAM, splash } from './effects';
+import { DRAFT, FEATHERS, GRASS, RING, SPRAY, STEAM, splash } from './effects';
 import { LIGHT, MOODS, fallModel, makeModels, reach, spotModel } from './look';
-import { duckAt, flowAt, markAt, type Bar, type Race, type Stream } from './rules';
+import { duckAt, flowAt, markAt, type Bar, type News, type Race, type Stream } from './rules';
 
 const DEG = 180 / Math.PI;
 const FAR = 78;
-interface Held { thing: Thing; end: number; bar?: Bar; model?: string; more?: Thing[] }
+interface Held { thing: Thing; end: number; bar?: Bar; more?: Thing[]; /** A duck: which way it looks, and seconds left of flapping. A pad: how far it is pressed down, and where. */ look?: number; fright?: number; down?: number; tipX?: number; tipZ?: number }
 /** A patch of foam left behind a boat. */
 interface Bit { thing: Thing; life: number; long: number; grow: number }
-interface Hull { joint: Thing; paper: Thing; dream: Thing; tilt: number; dip: number; hop: number; y: number; foam: number; stage: number }
+/** `act` is what the crew does for a moment, `jolt` the seconds since the last knock and `from` its side. */
+interface Hull { crew: Thing; act: { clip: string; left: number } | null; jolt: number; from: number; draft: number; pull: number; ahead: boolean; joint: Thing; paper: Thing; dream: Thing; tilt: number; dip: number; hop: number; y: number; foam: number; stage: number }
 
 export class Water {
   readonly stage: Stage3D;
@@ -23,6 +24,9 @@ export class Water {
   private free: Thing[] = [];
   private streaks: { thing: Thing; s: number; x: number }[] = [];
   private time = 0;
+  private goal: Held | null = null;
+  /** Seconds since the first boat went under the flags. */
+  private won = -1;
   private cam: { x: number; turn: number; y: number } | null = null;
 
   constructor(private ctx: Ctx, private t: Stream, mood: number, private race: Race, private fire: Fx) {
@@ -41,13 +45,13 @@ export class Water {
       thing.scale(b.kind === 'duck' ? 1 : b.r); if (b.kind !== 'duck') thing.ry = (b.phase * 60) % 360;
       return [{ thing, end: b.s + 2, bar: b, more: b.kind === 'pad' && i % 3 === 0 ? [this.put('padFlower', b.s, b.x)] : [] }];
     } }));
-    this.queue.push({ s: t.finish, make: () => [{ thing: this.put('goal', t.finish, 0, 0, true), end: t.finish + 3 }] });
+    this.queue.push({ s: t.finish, make: () => [(this.goal = { thing: this.put('goal', t.finish, 0, 0, true), end: t.finish + 3 })] });
     this.queue.sort((a, b) => a.s - b.s);
     race.boats.forEach((_, i) => {
       const joint = s.add(null), paper = s.add(`+boat${i}-0`, { parent: joint });
-      s.add('crew' + i, { parent: joint, y: 0.12, z: -1.02, scale: 1.1 }); s.add('shine', { parent: joint, y: 0.02, scale: 1 });
+      const crew = s.add('crew' + i, { parent: joint, y: 0.12, z: -1.02, scale: 1.1 }); s.add('shine', { parent: joint, y: 0.02, scale: 1 });
       const dream = s.add('dream', { y: 1.5, visible: false });
-      this.hulls.push({ joint, paper, dream, tilt: 0, dip: 0, hop: 0, y: 0, foam: 0, stage: 0 });
+      this.hulls.push({ crew, act: null, jolt: 9, from: 1, draft: 0, pull: 0, ahead: false, joint, paper, dream, tilt: 0, dip: 0, hop: 0, y: 0, foam: 0, stage: 0 });
     });
     this.arrow = s.add('arrow');
     for (let i = 0; i < 44; i++) this.streaks.push({ thing: s.add('streak'), s: -99, x: 0 });
@@ -74,8 +78,21 @@ export class Water {
     this.held = this.held.filter((h) => {
       if (h.end < me.s - 14) { h.thing.remove(); h.more?.forEach((q) => q.remove()); return false; }
       const b = h.bar;
-      if (b?.kind === 'duck') { const right = Math.cos(race.time * 0.75 + b.phase) > 0; this.set(h.thing, b.s, duckAt(b, race.time), Math.sin(this.time * 3) * 0.05, ((right ? 1 : -1) * Math.PI) / 2.3); }
-      else if (b?.kind === 'pad') h.thing.y = markAt(t, b.s).y + Math.sin(this.time * 1.6 + b.phase) * 0.03;
+      if (b?.kind === 'duck') {
+        // It turns round at the end of its way, and flaps when a boat runs into it.
+        const way = Math.cos(race.time * 0.75 + b.phase) > 0 ? 1 : -1;
+        h.look = (h.look ?? way) + (way - (h.look ?? way)) * Math.min(1, dt * 4);
+        h.fright = Math.max(0, (h.fright ?? 0) - dt);
+        this.set(h.thing, b.s, duckAt(b, race.time), Math.sin(this.time * 3) * 0.05, (h.look * Math.PI) / 2.3);
+        h.thing.play(h.fright ? 'flap' : 'swim', { loop: !h.fright, fade: 0.12 });
+      } else if (b?.kind === 'pad') {
+        // A boat on it presses it under, on the side where the boat is.
+        const on = race.boats.find((o) => Math.hypot(o.s - b.s, o.x - b.x) < b.r + 0.75), soft = Math.min(1, dt * (on ? 9 : 3.5));
+        h.down = (h.down ?? 0) + ((on ? 1 : 0) - (h.down ?? 0)) * soft;
+        h.tipX = (h.tipX ?? 0) + ((on ? (on.x - b.x) / b.r : 0) - (h.tipX ?? 0)) * soft; h.tipZ = (h.tipZ ?? 0) + ((on ? (on.s - b.s) / b.r : 0) - (h.tipZ ?? 0)) * soft;
+        const wave = Math.sin(this.time * 1.6 + b.phase);
+        for (const q of [h.thing, ...(h.more ?? [])]) { q.y = markAt(t, b.s).y + wave * 0.03 - h.down * 0.13; q.rx = h.tipZ * 11; q.rz = -h.tipX * 11 + wave * 1.5; }
+      }
       return true;
     });
 
@@ -87,8 +104,13 @@ export class Water {
       h.dip += (b.wet * 0.2 - h.dip) * Math.min(1, dt * 3);
       h.tilt += (b.vx * 5 - h.tilt) * Math.min(1, dt * 8);
       const rough = b.on === 'white' ? 3 : 1;
+      // A knock tips the boat over to one side and lets it swing out, and the paper gives a little.
+      h.jolt += dt;
+      const swing = h.jolt < 1.6 ? Math.sin(h.jolt * 7.5) * Math.exp(-2.6 * h.jolt) * 17 * h.from : 0, give = h.jolt < 0.3 ? Math.sin((h.jolt / 0.3) * Math.PI) : 0;
+      h.paper.scale(1 + give * 0.05, 1 - give * 0.08, 1 - give * 0.12);
       this.set(h.joint, s, b.x, h.y - m.y - 0.02 - h.dip + Math.sin(this.time * 3.1 + i * 2) * 0.04 * rough, Math.atan2(b.vx, Math.max(5, b.v)));
-      h.joint.rz = -h.tilt + Math.sin(this.time * 2.3 + i) * 2 * rough; h.joint.rx = Math.sin(this.time * 2.7 + i * 1.3) * 2.5 * rough + h.hop * 3;
+      h.joint.rz = -h.tilt + swing + Math.sin(this.time * 2.3 + i) * 2 * rough; h.joint.rx = Math.sin(this.time * 2.7 + i * 1.3) * 2.5 * rough + h.hop * 3;
+      this.crew(dt, i, eye);
       const k = b.wet < 0.3 ? 0 : b.wet < 0.65 ? 1 : 2;
       if (k !== h.stage) { h.stage = k; h.paper.model(`+boat${i}-${k}`); }
       h.dream.visible = !!dreams[i] && !b.time;
@@ -96,6 +118,8 @@ export class Water {
       h.foam -= dt * b.v;
       if (h.foam < 0 && Math.abs(b.s - me.s) < 45) {
         h.foam = 1.1;
+        // Pulled hard to the side, the water breaks along the outer edge.
+        if (Math.abs(b.vx) > 2.6) this.foam(b.s - 0.2, b.x - Math.sign(b.vx) * 0.6, 1.1);
         this.foam(b.s - 0.9, b.x + random.range(-0.25, 0.25), b.wake || b.on === 'white' ? 1.4 : 1);
         if (b.on === 'white') this.show(SPRAY, i, 0.2, { scale: i === eye ? 1 : 0.6 });
         if (b.on === 'sun' && b.wet > 0.05) this.show(STEAM, i, 0.6, { scale: i === eye ? 1 : 0.6 });
@@ -103,6 +127,9 @@ export class Water {
     });
     const mine = this.hulls[eye].joint;
     this.arrow.x = mine.x; this.arrow.y = mine.y + 2.25 + Math.sin(this.time * 4) * 0.1; this.arrow.z = mine.z; this.arrow.ry = this.cam ? this.cam.turn * DEG : 0; this.arrow.visible = !me.time;
+
+    if (this.won < 0) { if (race.boats.some((b) => b.time)) this.won = 0; } else this.won += dt;
+    if (this.goal && this.won >= 0) this.goal.thing.rx = Math.sin(this.won * 5) * 8 * Math.exp(-1.1 * this.won);
 
     for (const q of this.streaks) {
       if (q.s < me.s - 8 || q.s > me.s + 60) {
@@ -136,6 +163,46 @@ export class Water {
     this.stage.view.look({ x: px - sin * back, y: c.y + up, z: pz - cos * back }, { x: px + sin * to, y: c.y + 0.6 - wide * 1.4, z: pz + cos * to });
   }
 
+  /** What the one in the boat does: rests before the start, rows, steers, shivers when soaked, looks at who comes past. */
+  private crew(dt: number, i: number, eye: number): void {
+    const { race } = this, b = race.boats[i], me = race.boats[eye], h = this.hulls[i];
+    if (h.act && (h.act.left -= dt) <= 0) h.act = null;
+    if (i !== eye) {
+      const ahead = b.s > me.s;
+      if (ahead !== h.ahead && race.time > 1.5 && !me.time && Math.abs(b.x - me.x) < 4) {
+        // One goes past the other: both turn their heads.
+        const right = b.x > me.x, mine = this.hulls[eye];
+        mine.act ??= { clip: right ? 'glanceR' : 'glanceL', left: 0.95 }; h.act ??= { clip: right ? 'glanceL' : 'glanceR', left: 0.95 };
+      }
+      h.ahead = ahead;
+    }
+    const near = Math.abs(b.s - me.s) < 40, size = i === eye ? 1 : 0.6, hard = Math.abs(b.vx) > 1.6;
+    h.draft = b.wake && !b.time ? h.draft + dt : 0;
+    if (h.draft > 0.15 && near) { h.draft = 0.03; this.show(DRAFT, i, 0.5, { scale: size }); }
+    h.pull -= dt;
+    if (hard && h.pull < 0 && near && !b.time) { h.pull = 0.8; this.show(RING, i, 0, { scale: size * 0.8 }, -Math.sign(b.vx) * 1.1); }
+    const clip = b.time ? 'cheer' : h.act ? h.act.clip : race.time === 0 ? 'wait' : hard ? (b.vx > 0 ? 'right' : 'left') : b.wet > 0.65 ? 'cold' : 'row';
+    h.crew.play(clip, { loop: !h.act || !!b.time, fade: 0.14, speed: clip === 'row' ? 0.7 + b.v / 18 : 1 });
+  }
+  /** Something happened to a boat: who sits in it and what was hit show it. */
+  react(n: News): void {
+    if (n.what === 'finish' || n.what === 'glide') return;
+    const b = this.race.boats[n.boat], h = this.hulls[n.boat], hit = (q: Hull, from: number, much = 0): void => { q.jolt = much; q.from = from; q.act = { clip: 'hit', left: 0.75 }; };
+    if (n.what === 'pad') { this.show(RING, n.boat, 0.1); return; }
+    if (n.what === 'knock') {
+      const o = this.race.boats[n.other], side = o.x > b.x ? 1 : -1;
+      h.jolt = this.hulls[n.other].jolt = 0; h.from = side; this.hulls[n.other].from = -side;
+      h.act = { clip: side > 0 ? 'glanceR' : 'glanceL', left: 0.95 }; this.hulls[n.other].act = { clip: side > 0 ? 'glanceL' : 'glanceR', left: 0.95 };
+      this.show(RING, n.boat, 0.2, {}, side * 0.5);
+      return;
+    }
+    hit(h, b.vx >= 0 ? -1 : 1);
+    if (n.what === 'bank') this.show(GRASS, n.boat, 0.4, {}, Math.sign(b.x) * 0.7);
+    if (n.what !== 'bump') return;
+    const duck = this.held.find((q) => q.bar?.kind === 'duck' && Math.abs(q.bar.s - b.s) < 2.5);
+    if (duck && !duck.fright) { duck.fright = 1.2; this.show(FEATHERS, n.boat, 0.8); }
+  }
+
   private foam(s: number, x: number, grow: number): void {
     const m = markAt(this.t, Math.max(0, s)), thing = this.free.pop() ?? this.stage.add('foam');
     thing.visible = true; thing.scale(0.01);
@@ -143,10 +210,10 @@ export class Water {
     this.bits.push({ thing, life: 0.9, long: 0.9, grow });
   }
   /** Play an effect at a boat, smaller the further away it is. */
-  show(effect: Effect, i: number, up = 0.4, tune: Tune = {}): void {
-    const p = this.screen(i, up), far = Math.max(0, this.race.boats[i].s - this.race.boats[0].s);
+  show(effect: Effect, i: number, up = 0.4, tune: Tune = {}, side = 0): void {
+    const p = this.screen(i, up, side), far = Math.max(0, this.race.boats[i].s - this.race.boats[0].s);
     if (p && far < 40) this.fire.burst(effect, p.x, p.y, { ...tune, scale: (tune.scale ?? 1) * Math.min(1, 9 / (8 + far)) });
   }
-  /** Where a boat is on the screen. */
-  screen(i: number, up = 1): { x: number; y: number } | null { const j = this.hulls[i].joint; return this.stage.toScreen(j.x, j.y + up, j.z); }
+  /** Where a boat is on the screen, or a place `side` metres to the right of it. */
+  screen(i: number, up = 1, side = 0): { x: number; y: number } | null { const j = this.hulls[i].joint, a = j.ry / DEG; return this.stage.toScreen(j.x + Math.cos(a) * side, j.y + up, j.z - Math.sin(a) * side); }
 }

@@ -1,9 +1,9 @@
-"""The garden stream: folded boats and who sits in them, duck, lily pads, stones, flowers and grass on the banks.
+"""The garden stream: folded boats, lily pads, stones, flowers and grass on the banks.
 
     /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P garden.py -- [name ...] [--look folder]
 
-Writes assets/<name>.glb. One unit is about half the length of a paper boat. Boats, crew and duck look along +z and are
-mostly seen from behind.
+Writes assets/<name>.glb. One unit is about half the length of a paper boat. Boats look along +z and are
+mostly seen from behind. Crew and ducks have bones and are in crew.py.
 """
 
 import math
@@ -88,90 +88,9 @@ def boat(team, wet):
     return fn
 
 
-def eyes(c, x, y, z, s=0.05):
-    for d in (-1, 1):
-        c.egg((x * d, y, z), (s, s * 1.2, s * 0.7), '#ffffff', X, 0.002)
-        c.egg((x * d * 0.95, y, z + s * 0.55), (s * 0.55, s * 0.75, s * 0.4), INK, X, 0.002)
-
-
-def ladybird(f, c):
-    c.egg((0, 0.4, 0.4), (0.27, 0.24, 0.3), '#ee4035', X, 0.004, None, '#b52a26')
-    c.egg((0, 0.46, 0.66), (0.17, 0.16, 0.14), INK, X, 0.004)
-    c.rod((0, 0.652, 0.24), (0, 0.6, 0.62), 0.016, 0.016, INK, X, 0.002)
-    c.rod((0, 0.4, 0.1), (0, 0.655, 0.26), 0.016, 0.016, INK, X, 0.002)
-    for x, y, z in ((-0.13, 0.6, 0.33), (0.13, 0.6, 0.33), (-0.2, 0.52, 0.5), (0.2, 0.52, 0.5), (-0.13, 0.5, 0.16), (0.13, 0.5, 0.16), (-0.245, 0.4, 0.3), (0.245, 0.4, 0.3)):
-        c.egg((x, y, z), (0.05, 0.05, 0.05), INK, X, 0.002)
-    for d in (-1, 1):
-        c.rod((0.05 * d, 0.6, 0.68), (0.13 * d, 0.76, 0.72), 0.014, 0.012, INK, X, 0.002)
-        c.egg((0.135 * d, 0.77, 0.725), (0.032, 0.032, 0.032), INK, X, 0.002)
-    eyes(c, 0.08, 0.5, 0.78, 0.045)
-
-
-def snail(f, c):
-    c.rod((0, 0.2, 0.1), (0, 0.24, 0.62), 0.09, 0.12, '#f3dcb8', X, 0.06, '#dcb98c')
-    c.egg((0, 0.4, 0.7), (0.12, 0.15, 0.12), '#f3dcb8', X, 0.05)
-    # The shell is a coil that leans back, so its spiral shows from behind and above.
-    n, m = 34, turn(-38, 0, 0)
-    for i in range(n):
-        def p(k):
-            q, a = 0.215 * (1 - k / n) ** 0.85 + 0.004, k / n * 5.2 * math.pi + 0.8
-            v = m @ np.array([math.cos(a) * q * 1.05, 0.12 * (k / n) ** 1.3, math.sin(a) * q * 1.05])
-            return (v[0], 0.45 + v[1], 0.32 + v[2])
-        thick = lambda k: 0.03 + 0.055 * (1 - k / n)  # noqa: E731
-        c.rod(p(i), p(i + 1), thick(i), thick(i + 1), ('#c9743a', '#dd9354')[i // 3 % 2], X, 0.003)
-    c.egg((0, 0.43, 0.32), (0.2, 0.13, 0.2), '#6f3f22', X, 0.004)
-    for d in (-1, 1):
-        c.rod((0.05 * d, 0.5, 0.74), (0.1 * d, 0.7, 0.78), 0.022, 0.018, '#f3dcb8', X, 0.01)
-        c.egg((0.1 * d, 0.73, 0.785), (0.045, 0.045, 0.045), INK, X, 0.004)
-
-
-def bee(f, c):
-    for i in range(5):
-        z = 0.16 + i * 0.11
-        q = [0.13, 0.2, 0.225, 0.21, 0.17][i]
-        c.egg((0, 0.44, z), (q, q, 0.09), '#ffc21a' if i % 2 else INK, X, 0.006)
-    c.egg((0, 0.44, 0.36), (0.2, 0.2, 0.28), '#ffc21a', X, 0.004)
-    c.egg((0, 0.5, 0.7), (0.155, 0.15, 0.14), '#ffd24a', X, 0.01)
-    for d in (-1, 1):
-        c.egg((0.23 * d, 0.7, 0.36), (0.22, 0.03, 0.13), '#eaf7ff', X, 0.01, turn(0, 24 * d, 24 * d))
-        c.rod((0.05 * d, 0.62, 0.74), (0.12 * d, 0.78, 0.8), 0.014, 0.012, INK, X, 0.002)
-        c.egg((0.125 * d, 0.79, 0.805), (0.03, 0.03, 0.03), INK, X, 0.002)
-    c.rod((0, 0.44, 0.12), (0, 0.44, 0.0), 0.04, 0.008, INK, X, 0.004)
-    eyes(c, 0.075, 0.53, 0.815, 0.042)
-
-
-def caterpillar(f, c):
-    for i, (y, z, q) in enumerate(((0.28, 0.1, 0.13), (0.38, 0.24, 0.16), (0.47, 0.4, 0.17), (0.42, 0.56, 0.17))):
-        c.egg((0, y, z), (q, q, q * 0.82), '#5fbf45' if i % 2 else '#8ad65a', X, 0.01, None, '#3f9a35')
-        c.egg((0, y + q * 0.95, z), (0.04, 0.03, 0.04), '#ffd257', X, 0.004)
-    c.egg((0, 0.52, 0.74), (0.19, 0.18, 0.16), '#9be36a', X, 0.006)
-    for d in (-1, 1):
-        c.rod((0.07 * d, 0.66, 0.74), (0.12 * d, 0.8, 0.76), 0.015, 0.012, '#3f9a35', X, 0.002)
-        c.egg((0.125 * d, 0.81, 0.765), (0.036, 0.036, 0.036), '#ee4035', X, 0.002)
-        c.egg((0.13 * d, 0.47, 0.86), (0.04, 0.028, 0.02), '#ff9aa2', X, 0.003)
-    eyes(c, 0.085, 0.55, 0.88, 0.046)
-
-
 # ── on the water ──
 def ring(f, q):
     f.lathe((0, 0.012, 0), [(q, 0), (q * 0.86, 0.02), (q * 0.84, 0)], FOAM, 20, shine=True, vary=0)
-
-
-def duck(f, c):
-    c.egg((0, 0.36, 0), (0.66, 0.52, 0.86), '#ffd84a', X, 0.08, None, '#eeb325')
-    c.rod((0, 0.5, -0.6), (0, 0.86, -1.0), 0.3, 0.08, '#ffd84a', X, 0.1)
-    c.rod((0, 0.6, 0.42), (0, 0.95, 0.5), 0.34, 0.34, '#ffd84a', X, 0.1)
-    c.egg((0, 1.12, 0.52), (0.44, 0.42, 0.44), '#ffdf5c', X, 0.05)
-    c.rod((0, 1.5, 0.46), (0.03, 1.68, 0.3), 0.09, 0.03, '#ffdf5c', X, 0.05)
-    c.egg((0, 1.04, 0.98), (0.2, 0.07, 0.2), '#ff8a2b', X, 0.01)
-    c.egg((0, 0.96, 0.94), (0.15, 0.05, 0.15), '#e06a1c', X, 0.01)
-    for d in (-1, 1):
-        c.egg((0.62 * d, 0.46, -0.1), (0.15, 0.27, 0.5), '#f6c431', X, 0.03, turn(-14, 0, 0), '#dfa21c')
-        c.rod((0.68 * d, 0.5, -0.45), (0.66 * d, 0.62, -0.72), 0.1, 0.03, '#f6c431', X, 0.05)
-        c.egg((0.23 * d, 1.22, 0.87), (0.09, 0.11, 0.06), '#ffffff', X, 0.004)
-        c.egg((0.225 * d, 1.22, 0.915), (0.055, 0.075, 0.04), '#22222e', X, 0.003)
-        c.egg((0.33 * d, 1.04, 0.83), (0.09, 0.055, 0.05), '#ffab6b', X, 0.01)
-    ring(f, 0.98)
 
 
 def rock(f, c):
@@ -327,9 +246,8 @@ ALL = {}
 for i in range(4):
     for k in range(3):
         ALL[f'boat{i}-{k}'] = (boat(i, k), 0, 3.6)
-    ALL[f'crew{i}'] = ((ladybird, snail, bee, caterpillar)[i], 1000, 1.3, dict(step=0.0105, noise=0.01))
 ALL.update({
-    'duck': (duck, 1500, 3, dict(step=0.024, noise=0.01)), 'rock': (rock, 640, 3), 'pad': (pad, 0, 2.6), 'padFlower': (lotus, 900, 1.6), 'dream': (dream, 420, 1.6, dict(shine=True, soft=True)), 'goal': (goal, 160, 15),
+    'rock': (rock, 640, 3), 'pad': (pad, 0, 2.6), 'padFlower': (lotus, 900, 1.6), 'dream': (dream, 420, 1.6, dict(shine=True, soft=True)), 'goal': (goal, 160, 15),
     'grass0': (tuft(1, 8, 2.9, ['#6cc04f', '#7fd05c', '#5aae44']), 0, 4), 'grass1': (tuft(2, 6, 1.9, ['#82d163', '#6cc04f']), 0, 3), 'turf': (tuft(3, 6, 0.85, ['#8fdb6c', '#74c655']), 0, 1.8),
     'mushroom': (mushroom, 440, 3.2), 'flower0': (flower('#ffffff', '#e9eefc', '#ffb930'), 280, 3.4), 'flower1': (flower('#ffc2e0', '#ff86bd', '#ffe27a'), 280, 3.4), 'flower2': (flower('#cdbcff', '#9a80ec', '#ffd257'), 280, 3.4), 'flower3': (flower('#ffe27a', '#ffb62e', '#b8662a'), 280, 3.4),
     'pebbles': (pebbles, 420, 3), 'clover': (clover, 300, 2.2), 'cap': (cap, 0, 2.4), 'lantern': (lantern, 0, 4.6),

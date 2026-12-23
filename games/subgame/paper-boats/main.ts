@@ -24,7 +24,7 @@ function menuStep(ctx: Ctx, dt: number): void {
   if (show) {
     // Behind the title the four race by themselves.
     const { race, water, pilots } = show, d = Math.min(dt, 0.05);
-    race.step(d, pilots.map((p, i) => p.think(race, i, d)));
+    for (const n of race.step(d, pilots.map((p, i) => p.think(race, i, d)))) water.react(n);
     water.update(d, pilots.map((p) => p.dreaming > 0));
     if (race.boats[0].s > race.stream.finish) { ctx.goto('title'); return; }
   }

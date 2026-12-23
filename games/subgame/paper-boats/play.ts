@@ -2,7 +2,7 @@
 import type { Actor, Ctx } from '../../../engine/api/core';
 import type { Fx } from '../../../engine/api/fx';
 import type { Bar } from '../../../engine/api/skin';
-import { FINISH, LIFT, STAR, splash } from './effects';
+import { FINISH, LIFT, RING, STAR, splash } from './effects';
 import { H, PAL, TEAM, W } from './look';
 import { Panel, dress } from './panel';
 import { Pilot, Race, type News } from './rules';
@@ -102,7 +102,7 @@ export class Play {
     if (this.count > -0.8) {
       this.count -= dt;
       const n = Math.ceil(this.count);
-      if (n !== this.said && n <= 3) { this.said = n; if (n >= 0) { audio.play(n > 0 ? 'ready' : 'go', { volume: 0.7 }); this.big.setText(n > 0 ? String(n) : this.words.go); } }
+      if (n !== this.said && n <= 3) { this.said = n; if (n >= 0) { audio.play(n > 0 ? 'ready' : 'go', { volume: 0.7 }); if (!n) race.boats.forEach((_, i) => this.water.show(RING, i, 0, { scale: 1.3 })); this.big.setText(n > 0 ? String(n) : this.words.go); } }
       this.big.visible = this.count <= 3 && this.count > -0.8;
       this.big.scaleX = this.big.scaleY = n > 0 ? 0.8 + (this.count - n + 1) * 0.4 : 0.75;
     }
@@ -133,6 +133,7 @@ export class Play {
 
   private hear(n: News): void {
     const { audio } = this.ctx, b = this.race.boats[n.boat], me = this.race.boats[0], mine = n.boat === 0 || (n.what === 'knock' && n.other === 0), far = Math.abs(b.s - me.s);
+    this.water.react(n);
     if (far > 40) return;
     const loud = mine ? 0.8 : Math.max(0.05, 0.3 - far * 0.01);
     if (n.what === 'bump' || n.what === 'bank') {

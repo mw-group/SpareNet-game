@@ -15,6 +15,17 @@ export const SPRAY: ParticleDef[] = [
   { image: 'w-drop', count: [2, 3], life: [0.3, 0.55], speed: [90, 230], angle: 90, spread: 120, area: 18, gravity: 700, size: [12, 6], color: [FOAM, SEA], alpha: [0.95, 0.8, 0] },
   { look: 'smoke', count: 1, life: [0.35, 0.55], speed: [10, 50], angle: 90, spread: 160, area: 14, size: [26, 62], color: FOAM, alpha: [0.4, 0.25, 0], spin: [10, 40] },
 ];
+/** An oar pulled hard to steer, and a boat over a lily pad: a small ring on the water. */
+export const RING: ParticleDef[] = [
+  { image: 'w-foam', count: 1, life: 0.55, size: [26, 92], grow: 'out', color: FOAM, alpha: [0.6, 0.35, 0], spin: 15, sizeVary: 0.1 },
+  { image: 'w-drop', count: [3, 4], life: [0.3, 0.5], speed: [80, 180], angle: 90, spread: 90, gravity: 750, size: [11, 6], color: [FOAM, SEA], alpha: [1, 0.9, 0] },
+];
+/** Riding in the wake of the boat ahead: bright lines that stream past. */
+export const DRAFT: ParticleDef[] = [{ look: 'spark', count: 2, life: [0.25, 0.4], speed: [170, 260], angle: 270, spread: 16, area: 46, size: [34, 12], color: ['#ffffff', SEA], alpha: [0, 0.8, 0], face: 'flight' }];
+/** The bank: bits of grass fly up. */
+export const GRASS: ParticleDef[] = [{ look: 'leaf', count: [6, 8], life: [0.6, 1], speed: [90, 220], angle: 90, spread: 120, drag: 1.4, gravity: 300, area: 24, size: [20, 15], color: ['#7cc858', '#4f9d3f', '#a5e07a'], pickColor: true, alpha: [1, 1, 0], spin: [60, 200] }];
+/** A startled duck. */
+export const FEATHERS: ParticleDef[] = [{ look: 'leaf', count: [5, 6], life: [0.9, 1.5], speed: [60, 170], angle: 90, spread: 170, drag: 2, gravity: 90, area: 30, size: [19, 15], color: ['#fff1a8', '#ffffff', '#ffd84a'], pickColor: true, alpha: [1, 1, 0], spin: [40, 130] }];
 /** Warm air over paper that dries in the sun. */
 export const STEAM: ParticleDef[] = [
   { look: 'smoke', count: 1, life: [0.8, 1.2], speed: [30, 60], angle: 90, spread: 30, area: 12, size: [16, 48], color: '#fffbe8', alpha: [0, 0.5, 0], spin: [8, 30] },

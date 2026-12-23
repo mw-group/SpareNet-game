@@ -1,4 +1,4 @@
-// Colours and 3D models. Boats, crew, animals and plants were made in Blender (blender/garden.py) and lie in assets/*.glb;
+// Colours and 3D models. Boats and plants (blender/garden.py), crew and ducks with bones (blender/crew.py) were made in Blender and lie in assets/*.glb;
 // water, banks and light follow the stream and are built here. The world is a garden seen by a ladybird: one unit is about
 // the length of half a paper boat. The banks grow in one piece with the water.
 import type { Mood, Part, Stage3D } from '../../../engine/api/stage3d';
