@@ -1,0 +1,152 @@
+{
+ "title": "Small Weather",
+ "zh": "小小的天气",
+ "game": "A quiet raising game for the phone, about twenty minutes a life. A very small cloud comes in at the window of an attic room under a round green mountain. For thirty days the player feeds it (tea steam, icicles, candle glow), takes it for walks over the roofs, plays it the music box, strokes it, and answers its small mischief. Then it is grown, goes out of the window and is a weather for good: snow, evening glow, a small storm, one of twelve.",
+ "player": "Someone who wants to be kind to something small for a while, before sleeping or on the train. They should smile often, feel tender, and be a little sad and proud at the end.",
+ "mood": "Morning light in a room with an open window; a toy, a teacup, a curtain moving. Light, soft, dry-humoured, childlike but never childish or sugary. Everything small and close by. All pieces and sounds belong to one family, made of the same air.",
+ "music": [
+  {
+   "name": "title",
+   "seconds": 56,
+   "what": "The title: a small town asleep at the foot of its mountain, very early, one attic window open, a tiny cloud drifting about looking for a place to stay. Curious, hopeful, hardly awake.",
+   "zh": "标题曲"
+  },
+  {
+   "name": "home",
+   "seconds": 96,
+   "what": "The room, heard for most of the game: a day in which nothing important happens. The cloud hangs in the window, somebody makes tea. It must stay pleasant after the twentieth time, never insist, and leave much air for the small sounds.",
+   "zh": "房间"
+  },
+  {
+   "name": "walk",
+   "seconds": 48,
+   "what": "A walk of a quarter of a minute through the sky: the cloud flies over meadow, harbour and roofs and snaps up drops and sunbeams. Free, light-footed, a little out of breath from joy. Should be nice right from its first second.",
+   "zh": "散步"
+  },
+  {
+   "name": "last",
+   "seconds": 72,
+   "what": "The thirty-first morning. The cloud looks round once more, becomes a weather and goes out; afterwards a big quiet picture of it over the land. The melody of the room comes back, wider. Moved, proud, a lump in the throat, not mournful.",
+   "zh": "最后的早晨"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "often": "constantly",
+   "what": "A soft felt label is pressed.",
+   "zh": "按钮"
+  },
+  {
+   "name": "move",
+   "seconds": 0.1,
+   "often": "often",
+   "what": "The choice moves on to the next label, smaller than a press.",
+   "zh": "移动选择"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.25,
+   "often": "seldom",
+   "what": "That does not work now, kindly.",
+   "zh": "不行"
+  },
+  {
+   "name": "page",
+   "seconds": 0.35,
+   "often": "constantly",
+   "what": "A sheet of thick paper with a few words is laid down.",
+   "zh": "翻页",
+   "count": 3
+  },
+  {
+   "name": "poke",
+   "seconds": 0.35,
+   "often": "constantly",
+   "what": "The player pokes the little cloud with a finger: it gives way like a pillow filled with air and squeaks very slightly, pleased. A living thing, not a toy.",
+   "zh": "戳小云",
+   "count": 3
+  },
+  {
+   "name": "purr",
+   "seconds": 0.8,
+   "often": "often",
+   "what": "The cloud is being stroked and likes it very much: a round small sound of contentment, warm, almost a purr, almost a breath.",
+   "zh": "舒服地哼",
+   "count": 2
+  },
+  {
+   "name": "eat",
+   "seconds": 0.35,
+   "often": "often",
+   "what": "The cloud takes a bite of something airy: snap, gulp. Funny and tiny.",
+   "zh": "吃东西",
+   "count": 3
+  },
+  {
+   "name": "catch",
+   "seconds": 0.25,
+   "often": "constantly",
+   "what": "On the walk the cloud snaps up a floating drop or a sunbeam. One after another they follow quickly, so each is light and leaves no trail.",
+   "zh": "接住",
+   "count": 3
+  },
+  {
+   "name": "pling",
+   "seconds": 1.4,
+   "often": "often",
+   "what": "ONE single note of an old small music box on a wooden table, clear and true, exactly at the pitch C5 (523.25 Hz): the game makes a whole melody of it by playing it faster and slower. No second note, no chord.",
+   "zh": "八音盒的一个音"
+  },
+  {
+   "name": "granted",
+   "seconds": 0.9,
+   "often": "often",
+   "what": "It got exactly what it had wished for: a small bubbling of joy.",
+   "zh": "合心意"
+  },
+  {
+   "name": "keep",
+   "seconds": 1.4,
+   "often": "seldom",
+   "what": "A neighbour leaves a keepsake, it is put on the window sill. Grateful, a bit solemn.",
+   "zh": "纪念品"
+  },
+  {
+   "name": "night",
+   "seconds": 1.8,
+   "often": "often",
+   "what": "The lamp is turned down, the day is over, the cloud settles.",
+   "zh": "夜里"
+  },
+  {
+   "name": "morning",
+   "seconds": 1.2,
+   "often": "often",
+   "what": "The curtain is moved, a new day looks in.",
+   "zh": "早晨"
+  },
+  {
+   "name": "grow",
+   "seconds": 1.8,
+   "often": "seldom",
+   "what": "It has grown overnight and fills the window now: a soft puff and proud surprise.",
+   "zh": "长大了"
+  },
+  {
+   "name": "form",
+   "seconds": 3.2,
+   "often": "once a life",
+   "what": "The great moment: the cloud swells, takes a breath and becomes a weather. Wonder, opening, light. No bang.",
+   "zh": "变成天气"
+  },
+  {
+   "name": "wind",
+   "seconds": 2,
+   "often": "seldom",
+   "what": "It flies out of the window and away, smaller and smaller; the curtain settles.",
+   "zh": "飞走"
+  }
+ ]
+}

@@ -1,0 +1,771 @@
+{
+ "game": "small-weather",
+ "style": "Soft pastel chalk and gouache picture for a gentle phone game, lightly grained paper, big rounded simple shapes, soft daylight from the upper left, palette of cornflower blue, cream, butter yellow, coral pink and pale teal. No black outlines. No text, no letters, no logo, no border. Original design, not resembling any existing character or brand.",
+ "items": [
+  {
+   "name": "bg-room",
+   "file": "assets/bg-room.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A small cosy attic room seen straight from the front: in the upper two thirds one very wide open window with pale wooden frame and thin cream curtains drawn far aside, outside it a big calm pale blue sky, low down the roofs and chimneys of a little town and a round green mountain shaped like the brim of a hat; below the window a broad wooden window sill, under it a plain cream plank wall. The sky takes up the whole middle and is empty and calm. The lowest quarter is a plain warm wooden floor with a round teal rug, empty. No people, no animals, no cloud with a face.",
+   "transparent": false
+  },
+  {
+   "name": "bg-night",
+   "file": "assets/bg-night.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "The same attic room and window at night: the sky deep cornflower blue with a few small stars, a few yellow windows in the town, the room in soft blue dusk light with a warm small lamp glow at the right edge. No people, no animals, no cloud with a face.",
+   "transparent": false,
+   "ref": "bg-room",
+   "refUse": "same"
+  },
+  {
+   "name": "bg-meadow",
+   "file": "assets/bg-meadow.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A tall view over a wide green summer meadow with flowers at the bottom, a small windmill and hedges, above it a very big empty pale sky that fills three quarters of the picture. No people, no animals, no cloud with a face.",
+   "transparent": false
+  },
+  {
+   "name": "bg-harbour",
+   "file": "assets/bg-harbour.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A tall view over a small harbour with sailing boats, a quay with ropes and a striped lighthouse at the bottom, a dark teal sea behind, above it a very big empty windy pale sky that fills three quarters of the picture. No people, no animals, no cloud with a face.",
+   "transparent": false
+  },
+  {
+   "name": "bg-town",
+   "file": "assets/bg-town.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A tall view over the crowded warm red and cream roofs of a little town with many smoking chimneys, a bakery and washing lines at the bottom, above it a very big empty butter yellow afternoon sky that fills three quarters of the picture. No people, no animals, no cloud with a face.",
+   "transparent": false
+  },
+  {
+   "name": "bg-hill",
+   "file": "assets/bg-hill.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A tall view of a high mountain pass with grey rocks, a last patch of snow, thin fir trees and a wooden weather hut at the bottom, above it a very big empty clear cold blue sky that fills three quarters of the picture. No people, no animals, no cloud with a face.",
+   "transparent": false
+  },
+  {
+   "name": "bg-title",
+   "file": "assets/bg-title.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A small town of cream houses with coral roofs at the foot of a round green mountain shaped like the brim of a hat, early morning; in front at the bottom the open attic window of one house with a potted plant on the sill. The sky above is very big, calm and empty, going from pale teal to butter yellow, and fills two thirds of the picture. No people, no animals, no cloud with a face.",
+   "transparent": false
+  },
+  {
+   "name": "c-wisp",
+   "file": "assets/c-wisp.png",
+   "size": [
+    260,
+    200
+   ],
+   "prompt": "A very small fluffy newborn cloud of only four little puffs, creamy white with a pale blue lower rim, one tiny curl on top. A plump rounded cloud creature seen from the front, without any face: no eyes, no mouth; its front middle is smooth, light and empty, because a face will be laid over it. Soft but clear rim, readable at once as one shape. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "c-plain",
+   "file": "assets/c-plain.png",
+   "size": [
+    340,
+    260
+   ],
+   "prompt": "A young round cloud of six soft puffs, creamy white with a pale blue lower rim, two curls on top. A plump rounded cloud creature seen from the front, without any face: no eyes, no mouth; its front middle is smooth, light and empty, because a face will be laid over it. Soft but clear rim, readable at once as one shape. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "c-warm",
+   "file": "assets/c-warm.png",
+   "size": [
+    340,
+    260
+   ],
+   "prompt": "A young wide cloud, much broader than tall, of seven soft puffs side by side in warm rose, peach and butter yellow, like a cloud in evening sun, its top edge made of three equal low bumps, no curl and no point on top. A plump rounded cloud creature seen from the front, without any face: no eyes, no mouth; its front middle is smooth, light and empty, because a face will be laid over it. Soft but clear rim, readable at once as one shape. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "c-cold",
+   "file": "assets/c-cold.png",
+   "size": [
+    340,
+    260
+   ],
+   "prompt": "A young round cloud of six soft puffs in pale ice blue and white, its rim set with small frost crystals, two small icicles hanging below. A plump rounded cloud creature seen from the front, without any face: no eyes, no mouth; its front middle is smooth, light and empty, because a face will be laid over it. Soft but clear rim, readable at once as one shape. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "c-wet",
+   "file": "assets/c-wet.png",
+   "size": [
+    340,
+    260
+   ],
+   "prompt": "A young round heavy cloud of six soft puffs in cornflower blue grey, sagging a little at the bottom, a few big drops hanging from its lower rim. A plump rounded cloud creature seen from the front, without any face: no eyes, no mouth; its front middle is smooth, light and empty, because a face will be laid over it. Soft but clear rim, readable at once as one shape. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "c-wild",
+   "file": "assets/c-wild.png",
+   "size": [
+    340,
+    260
+   ],
+   "prompt": "A young cloud of tousled lavender grey puffs, its tips all blown up and to the side like ruffled hair, two small swirls at the sides. A plump rounded cloud creature seen from the front, without any face: no eyes, no mouth; its front middle is smooth, light and empty, because a face will be laid over it. Soft but clear rim, readable at once as one shape. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "w-fair",
+   "file": "assets/w-fair.png",
+   "size": [
+    420,
+    330
+   ],
+   "prompt": "A big friendly fair-weather cloud like a sheep, bright creamy white small round puffs all over, a thin golden sunlit rim. A plump rounded cloud creature seen from the front, without any face: no eyes, no mouth; its front middle is smooth, light and empty, because a face will be laid over it. Soft but clear rim, readable at once as one shape. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "w-rain",
+   "file": "assets/w-rain.png",
+   "size": [
+    420,
+    330
+   ],
+   "prompt": "A big soft spring rain cloud in light grey blue with a fresh pale green lower rim, fine threads of rain hanging below like a fringe. A plump rounded cloud creature seen from the front, without any face: no eyes, no mouth; its front middle is smooth, light and empty, because a face will be laid over it. Soft but clear rim, readable at once as one shape. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "w-thunder",
+   "file": "assets/w-thunder.png",
+   "size": [
+    420,
+    330
+   ],
+   "prompt": "A big towering summer thundercloud, piled up high in dark slate violet with warm butter yellow light inside its folds, a small yellow lightning bolt at each side. A plump rounded cloud creature seen from the front, without any face: no eyes, no mouth; its front middle is smooth, light and empty, because a face will be laid over it. Soft but clear rim, readable at once as one shape. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "w-snow",
+   "file": "assets/w-snow.png",
+   "size": [
+    420,
+    330
+   ],
+   "prompt": "A big round snow cloud, thick and white like a down quilt with pale blue shadows, large soft snowflakes sitting on its rim. A plump rounded cloud creature seen from the front, without any face: no eyes, no mouth; its front middle is smooth, light and empty, because a face will be laid over it. Soft but clear rim, readable at once as one shape. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "w-fog",
+   "file": "assets/w-fog.png",
+   "size": [
+    420,
+    330
+   ],
+   "prompt": "A big low wide fog cloud in pearl grey, soft layers like folded veils that fade out into thin streamers at both sides. A plump rounded cloud creature seen from the front, without any face: no eyes, no mouth; its front middle is smooth, light and empty, because a face will be laid over it. Soft but clear rim, readable at once as one shape. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "w-wind",
+   "file": "assets/w-wind.png",
+   "size": [
+    420,
+    330
+   ],
+   "prompt": "A slender fast wind cloud in pale teal and white, drawn out to the left into three long curling tails. A plump rounded cloud creature seen from the front, without any face: no eyes, no mouth; its front middle is smooth, light and empty, because a face will be laid over it. Soft but clear rim, readable at once as one shape. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "w-glow",
+   "file": "assets/w-glow.png",
+   "size": [
+    420,
+    330
+   ],
+   "prompt": "A big calm evening cloud in layers of coral pink, apricot and gold with a violet lower rim, as at sunset. A plump rounded cloud creature seen from the front, without any face: no eyes, no mouth; its front middle is smooth, light and empty, because a face will be laid over it. Soft but clear rim, readable at once as one shape. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "w-hail",
+   "file": "assets/w-hail.png",
+   "size": [
+    420,
+    330
+   ],
+   "prompt": "A big knobbly hail cloud in cool blue grey, hard round puffs like pebbles, white round hailstones stuck in its lower rim, a stubborn sturdy shape. A plump rounded cloud creature seen from the front, without any face: no eyes, no mouth; its front middle is smooth, light and empty, because a face will be laid over it. Soft but clear rim, readable at once as one shape. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "w-frost",
+   "file": "assets/w-frost.png",
+   "size": [
+    420,
+    330
+   ],
+   "prompt": "A slim elegant cloud in silvery white and ice blue, its rim made of fine glittering ice needles and small star crystals. A plump rounded cloud creature seen from the front, without any face: no eyes, no mouth; its front middle is smooth, light and empty, because a face will be laid over it. Soft but clear rim, readable at once as one shape. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "w-storm",
+   "file": "assets/w-storm.png",
+   "size": [
+    420,
+    330
+   ],
+   "prompt": "A compact round whirling storm cloud in dark teal and slate blue, wound up like a snail shell round its middle, short tousled arms all round. A plump rounded cloud creature seen from the front, without any face: no eyes, no mouth; its front middle is smooth, light and empty, because a face will be laid over it. Soft but clear rim, readable at once as one shape. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "w-rainbow",
+   "file": "assets/w-rainbow.png",
+   "size": [
+    420,
+    330
+   ],
+   "prompt": "A big bright white cloud with a complete soft rainbow rising in an arch from its left side over its top to its right side, a few drops of light below. A plump rounded cloud creature seen from the front, without any face: no eyes, no mouth; its front middle is smooth, light and empty, because a face will be laid over it. Soft but clear rim, readable at once as one shape. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "w-stars",
+   "file": "assets/w-stars.png",
+   "size": [
+    420,
+    330
+   ],
+   "prompt": "A thin transparent looking night cloud in deep blue and violet, little golden stars shining through it, a slim golden crescent moon resting on its top. A plump rounded cloud creature seen from the front, without any face: no eyes, no mouth; its front middle is smooth, light and empty, because a face will be laid over it. Soft but clear rim, readable at once as one shape. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "e-open",
+   "file": "assets/e-open.png",
+   "size": [
+    44,
+    56
+   ],
+   "prompt": "One single simple cartoon eye: a tall dark navy blue oval with one small round white highlight at the upper left. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "e-glad",
+   "file": "assets/e-glad.png",
+   "size": [
+    56,
+    36
+   ],
+   "prompt": "One single simple closed happy cartoon eye: one thick dark navy blue arc, curved upwards like a small hill, round ends. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "e-sleep",
+   "file": "assets/e-sleep.png",
+   "size": [
+    56,
+    32
+   ],
+   "prompt": "One single simple closed sleeping cartoon eye: one thick dark navy blue arc, curved downwards like a small bowl, round ends. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "e-cross",
+   "file": "assets/e-cross.png",
+   "size": [
+    56,
+    44
+   ],
+   "prompt": "One single simple cartoon eye that is squeezed shut in a sulk: a thick dark navy blue angle mark like the sign > with round ends. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "m-smile",
+   "file": "assets/m-smile.png",
+   "size": [
+    52,
+    28
+   ],
+   "prompt": "One single simple small cartoon mouth, smiling: one thick dark navy blue arc curved downwards like a bowl, round ends. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "m-open",
+   "file": "assets/m-open.png",
+   "size": [
+    56,
+    48
+   ],
+   "prompt": "One single simple small cartoon mouth, wide open with joy: a dark navy blue half circle, flat side up, with a coral pink tongue. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "m-oh",
+   "file": "assets/m-oh.png",
+   "size": [
+    32,
+    38
+   ],
+   "prompt": "One single simple small cartoon mouth in surprise: a small dark navy blue upright oval with a coral pink inside. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "m-sad",
+   "file": "assets/m-sad.png",
+   "size": [
+    52,
+    28
+   ],
+   "prompt": "One single simple small cartoon mouth, sad: one thick dark navy blue arc curved upwards like a small hill, round ends. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "m-wave",
+   "file": "assets/m-wave.png",
+   "size": [
+    60,
+    26
+   ],
+   "prompt": "One single simple small cartoon mouth, unsure: one thick dark navy blue wavy line, round ends. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "cheek",
+   "file": "assets/cheek.png",
+   "size": [
+    64,
+    44
+   ],
+   "prompt": "One soft blurred oval spot of coral pink pastel chalk, like a blushing cheek. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "f-dew",
+   "file": "assets/f-dew.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "A small glass bowl full of clear morning dew drops on a green leaf. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "f-tea",
+   "file": "assets/f-tea.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "A round teal teacup with steam curling up from it in one big soft swirl. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "f-candle",
+   "file": "assets/f-candle.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "A short fat butter yellow candle in a tin holder with a warm calm flame. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "f-ice",
+   "file": "assets/f-ice.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "Three clear pale blue icicles tied together with a cream ribbon like a bunch of carrots. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "f-fizz",
+   "file": "assets/f-fizz.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "A glass bottle of coral pink fizzy lemonade with big bubbles jumping out of its neck. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "f-camomile",
+   "file": "assets/f-camomile.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "A small cream bowl of dried camomile flowers with a wooden spoon. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "i-food",
+   "file": "assets/i-food.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "A cream porcelain bowl with a small silver spoon and a folded teal napkin. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "i-walk",
+   "file": "assets/i-walk.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "A small wooden reel with a long loose cream ribbon, like a lead for a kite. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "i-music",
+   "file": "assets/i-music.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "A small open wooden music box with a brass crank and a brass cylinder. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "i-stroke",
+   "file": "assets/i-stroke.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "One open friendly hand, palm down, in a teal knitted sleeve, seen from the side as if stroking something. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "i-alone",
+   "file": "assets/i-alone.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "A small open window with a cream curtain blowing out of it. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "i-book",
+   "file": "assets/i-book.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "A thick closed cornflower blue book with a golden sun and a white cloud on its cover and a coral ribbon. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "k-sun",
+   "file": "assets/k-sun.png",
+   "size": [
+    90,
+    90
+   ],
+   "prompt": "One round golden drop of sunlight with short soft rays. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "k-frost",
+   "file": "assets/k-frost.png",
+   "size": [
+    90,
+    90
+   ],
+   "prompt": "One single six-armed pale blue snow crystal, thick simple arms. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "k-dew",
+   "file": "assets/k-dew.png",
+   "size": [
+    90,
+    90
+   ],
+   "prompt": "One single big clear blue water drop with a white highlight. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "k-ember",
+   "file": "assets/k-ember.png",
+   "size": [
+    90,
+    90
+   ],
+   "prompt": "One single small glowing orange ember, like a tiny soft coal, with a warm rim. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "k-gust",
+   "file": "assets/k-gust.png",
+   "size": [
+    90,
+    90
+   ],
+   "prompt": "One single white and teal swirl of wind, a thick simple spiral. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "k-feather",
+   "file": "assets/k-feather.png",
+   "size": [
+    90,
+    90
+   ],
+   "prompt": "One single soft cream down feather, curved. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "k-note",
+   "file": "assets/k-note.png",
+   "size": [
+    90,
+    90
+   ],
+   "prompt": "One single golden musical note, thick and round. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "s-kite",
+   "file": "assets/s-kite.png",
+   "size": [
+    130,
+    130
+   ],
+   "prompt": "A small mended diamond-shaped paper kite in coral and cream with a short tail of bows. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "s-peg",
+   "file": "assets/s-peg.png",
+   "size": [
+    130,
+    130
+   ],
+   "prompt": "A big old wooden clothes peg with a tiny white cloth bow. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "s-button",
+   "file": "assets/s-button.png",
+   "size": [
+    130,
+    130
+   ],
+   "prompt": "One shiny silver coat button beside one black crow feather, tied together with thread. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "s-compass",
+   "file": "assets/s-compass.png",
+   "size": [
+    130,
+    130
+   ],
+   "prompt": "An old brass ship's compass with open lid. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "s-glass",
+   "file": "assets/s-glass.png",
+   "size": [
+    130,
+    130
+   ],
+   "prompt": "An old brass barometer with a round white dial without numbers and a blue needle. Only this one object, no scenery, no ground, no shadow, no other objects."
+  },
+  {
+   "name": "p-quill",
+   "file": "assets/p-quill.png",
+   "size": [
+    300,
+    340
+   ],
+   "prompt": "A slim woman of seventy with short white hair, round glasses pushed up on her forehead, a cornflower blue raincoat and a pencil behind her ear, attentive amused look. Bust portrait from the chest up, three-quarter view, facing right, straight flat lower edge, plain empty transparent background. Only this one figure.",
+   "align": "bottom"
+  },
+  {
+   "name": "p-tam",
+   "file": "assets/p-tam.png",
+   "size": [
+    300,
+    340
+   ],
+   "prompt": "A boy of nine with freckles, messy ginger hair, a coral striped jumper with a patch on the elbow and a ball of string in his hand, eager look. Bust portrait from the chest up, three-quarter view, facing right, straight flat lower edge, plain empty transparent background. Only this one figure.",
+   "align": "bottom"
+  },
+  {
+   "name": "p-rook",
+   "file": "assets/p-rook.png",
+   "size": [
+    300,
+    340
+   ],
+   "prompt": "A broad woman of fifty with a yellow headscarf, rosy cheeks, rolled up sleeves, a cream apron with clothes pegs clipped along its edge, one hand on her hip. Bust portrait from the chest up, three-quarter view, facing right, straight flat lower edge, plain empty transparent background. Only this one figure.",
+   "align": "bottom"
+  },
+  {
+   "name": "p-low",
+   "file": "assets/p-low.png",
+   "size": [
+    300,
+    340
+   ],
+   "prompt": "A heavy old sea captain of seventy-five with a grey beard, a dark teal seaman's jacket, a knitted cap, a kind and worried look. Bust portrait from the chest up, three-quarter view, facing right, straight flat lower edge, plain empty transparent background. Only this one figure.",
+   "align": "bottom"
+  },
+  {
+   "name": "p-soot",
+   "file": "assets/p-soot.png",
+   "size": [
+    300,
+    340
+   ],
+   "prompt": "A small tidy crow with blue black feathers, a tilted head, bright clever eyes and a silver button held in its beak. Bust portrait from the chest up, three-quarter view, facing right, straight flat lower edge, plain empty transparent background. Only this one figure.",
+   "align": "bottom"
+  },
+  {
+   "name": "z-fair",
+   "file": "assets/z-fair.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A sunny early summer day over the little town with coral roofs below the round green mountain: a clear blue sky with many small white clouds like a flock of sheep, their shadows wandering over the hills. A quiet wide picture, full of light and feeling, the lower quarter calm and simple because words will stand there. No people, no animals, no cloud with a face.",
+   "transparent": false
+  },
+  {
+   "name": "z-rain",
+   "file": "assets/z-rain.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "Fine soft spring rain over the little town with coral roofs and its gardens: fresh pale green trees, wet shining roofs, rings in a pond, light grey sky with one bright gap. A quiet wide picture, full of light and feeling, the lower quarter calm and simple because words will stand there. No people, no animals, no cloud with a face.",
+   "transparent": false
+  },
+  {
+   "name": "z-thunder",
+   "file": "assets/z-thunder.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A mighty summer thundercloud piled up high over yellow wheat fields and a tiny town in the evening, lit gold from the side, one distant bolt of lightning, dark violet sky, warm and grand, not frightening. A quiet wide picture, full of light and feeling, the lower quarter calm and simple because words will stand there. No people, no animals, no cloud with a face.",
+   "transparent": false
+  },
+  {
+   "name": "z-snow",
+   "file": "assets/z-snow.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "Thick quiet snow falling at dusk on the little town with coral roofs, deep snow on the roofs, warm yellow windows, footprints in a lane. A quiet wide picture, full of light and feeling, the lower quarter calm and simple because words will stand there. No people, no animals, no cloud with a face.",
+   "transparent": false
+  },
+  {
+   "name": "z-fog",
+   "file": "assets/z-fog.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "Morning fog in the valley: only the church tower, a few chimneys and tree tops look out of a soft pearl grey sea of mist, a pale round sun behind it. A quiet wide picture, full of light and feeling, the lower quarter calm and simple because words will stand there. No people, no animals, no cloud with a face.",
+   "transparent": false
+  },
+  {
+   "name": "z-wind",
+   "file": "assets/z-wind.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A bright windy autumn day on a hill above the sea: bent grass, flying leaves, washing and one coral kite high up in a racing sky with long torn clouds. A quiet wide picture, full of light and feeling, the lower quarter calm and simple because words will stand there. No people, no animals, no cloud with a face.",
+   "transparent": false
+  },
+  {
+   "name": "z-glow",
+   "file": "assets/z-glow.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A great sunset over the harbour: coral, apricot and gold clouds in long layers, mirrored in calm water, small boats dark against it. A quiet wide picture, full of light and feeling, the lower quarter calm and simple because words will stand there. No people, no animals, no cloud with a face.",
+   "transparent": false
+  },
+  {
+   "name": "z-hail",
+   "file": "assets/z-hail.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "White hailstones bouncing on a village lane and in overturned buckets, dark blue grey sky with sunlight breaking in from the side, green leaves shining, cheerful and wild. A quiet wide picture, full of light and feeling, the lower quarter calm and simple because words will stand there. No people, no animals, no cloud with a face.",
+   "transparent": false
+  },
+  {
+   "name": "z-frost",
+   "file": "assets/z-frost.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A very clear freezing morning on the mountain: millions of tiny ice crystals glitter and float in low golden sunlight, white frosted fir trees, pale blue shadows. A quiet wide picture, full of light and feeling, the lower quarter calm and simple because words will stand there. No people, no animals, no cloud with a face.",
+   "transparent": false
+  },
+  {
+   "name": "z-storm",
+   "file": "assets/z-storm.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "Seen from high above the open sea: a small perfectly round spiral storm cloud travels over dark teal water with white waves, in its middle one round calm eye full of sunlight. A quiet wide picture, full of light and feeling, the lower quarter calm and simple because words will stand there. No people, no animals, no cloud with a face.",
+   "transparent": false
+  },
+  {
+   "name": "z-rainbow",
+   "file": "assets/z-rainbow.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A complete bright soft rainbow over the little town with coral roofs and the round green mountain just after rain, shining wet fields, dark cloud leaving at one side, golden sunlight from the other. A quiet wide picture, full of light and feeling, the lower quarter calm and simple because words will stand there. No people, no animals, no cloud with a face.",
+   "transparent": false
+  },
+  {
+   "name": "z-stars",
+   "file": "assets/z-stars.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A perfectly clear night over the sleeping little town and the round mountain: an enormous sky full of stars with the milky way, one thin silver veil of cloud, a slim crescent moon. A quiet wide picture, full of light and feeling, the lower quarter calm and simple because words will stand there. No people, no animals, no cloud with a face.",
+   "transparent": false
+  },
+  {
+   "name": "ui-paper",
+   "file": "assets/ui-paper.png",
+   "size": [
+    360,
+    240
+   ],
+   "prompt": "A sheet of thick cream paper with rounded corners and a soft wavy pale blue chalk line near the rim.",
+   "skin": [
+    50,
+    50,
+    50,
+    50
+   ]
+  },
+  {
+   "name": "ui-button",
+   "file": "assets/ui-button.png",
+   "size": [
+    270,
+    100
+   ],
+   "prompt": "A cushion-like cream felt label with very round corners, a soft pale blue lower edge.",
+   "skin": [
+    48,
+    44,
+    48,
+    44
+   ]
+  },
+  {
+   "name": "ui-button-main",
+   "file": "assets/ui-button-main.png",
+   "size": [
+    270,
+    100
+   ],
+   "prompt": "A cushion-like cornflower blue felt label with very round corners, a soft darker blue lower edge.",
+   "skin": [
+    48,
+    44,
+    48,
+    44
+   ]
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "One small round creamy white cloud with a happy simple face, two dark oval eyes, a small smile and pink cheeks, floats in through a wide open attic window; on the window sill a teal teacup, whose steam it sniffs at; outside a little town with coral roofs, a round green mountain and a pale morning sky; calm empty space at the upper left. Exactly one cloud with a face, no people.",
+   "transparent": false
+  }
+ ]
+}

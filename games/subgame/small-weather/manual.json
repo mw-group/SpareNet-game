@@ -1,0 +1,122 @@
+{
+  "en": {
+    "goal": "A small cloud has come in at your window. Raise it for thirty days, and see which of twelve weathers it becomes.",
+    "steps": [
+      "Choose a name for your cloud.",
+      "In the morning something often happens. Choose how you answer: scold, laugh, comfort. It all counts.",
+      "Twice a day do something for it: food, a walk, music, stroking, or simply leaving it alone.",
+      "The three small scales above show where it is heading: cold or warm, dry or wet, calm or wild.",
+      "After thirty days it goes out and is a weather for good. It gets a page in the book of weathers."
+    ],
+    "controls": [
+      {
+        "input": "Finger or mouse",
+        "does": "Choose, stroke the cloud, lead it on its walk"
+      },
+      {
+        "input": "Arrow keys or W A S D",
+        "does": "Move the choice, steer the walk, stroke"
+      },
+      {
+        "input": "Enter, Space or E",
+        "does": "Choose, read on, strike a note"
+      },
+      {
+        "input": "Esc, Backspace or X",
+        "does": "Pause, back"
+      },
+      {
+        "input": "Gamepad: left stick, A, B",
+        "does": "Steer, choose, pause"
+      }
+    ],
+    "tips": [
+      "There is no wrong weather and nothing to lose.",
+      "The bubble shows what it would like today. Granting it makes it trust you and be glad.",
+      "Stroke or poke it whenever you like, that does not cost anything.",
+      "Each cloud has one favourite food. Find it out.",
+      "A cloud that is left alone becomes more of what it already is.",
+      "The game saves after every step. No time passes while you are away."
+    ]
+  },
+  "ja": {
+    "goal": "小さな雲が窓から入ってきました。三十日のあいだ育てて、十二の天気のうち、どれになるかを見とどけましょう。",
+    "steps": [
+      "雲の名前を選びます。",
+      "朝には、よく何かが起こります。しかる、笑う、なぐさめる。どう答えるかで、雲は変わります。",
+      "一日に二回、世話をします。ごはん、さんぽ、音楽、なでる、そっとしておく。",
+      "上にある三つの小さな目もりは、どんな天気に向かっているかを表します。冷たいか温かいか、かわいているか、しめっているか、静かか元気か。",
+      "三十日たつと外へ出ていき、ずっとその天気になります。天気の本に、新しいページができます。"
+    ],
+    "controls": [
+      {
+        "input": "指またはマウス",
+        "does": "選ぶ、雲をなでる、さんぽで雲をみちびく"
+      },
+      {
+        "input": "矢印キーまたは W A S D",
+        "does": "選ぶものを変える、さんぽで動かす、なでる"
+      },
+      {
+        "input": "Enter、スペース、E",
+        "does": "決める、先を読む、音を鳴らす"
+      },
+      {
+        "input": "Esc、Backspace、X",
+        "does": "ひとやすみ、もどる"
+      },
+      {
+        "input": "ゲームパッド：左スティック、A、B",
+        "does": "動かす、決める、ひとやすみ"
+      }
+    ],
+    "tips": [
+      "悪い天気はありません。失敗もありません。",
+      "吹き出しは、今日してほしいこと。かなえると、なついて、喜びます。",
+      "なでたり、つついたりは、いつでも好きなだけできます。",
+      "雲には、それぞれ大好物がひとつあります。",
+      "そっとしておくと、いまの性格がもっと強くなります。",
+      "ひとつ終わるごとに保存されます。遊んでいないあいだ、時間は進みません。"
+    ]
+  },
+  "zh": {
+    "goal": "一朵小云从窗口飘了进来。把它养大，一共三十天，看看它会变成十二种天气里的哪一种。",
+    "steps": [
+      "先给小云挑个名字。",
+      "早上常会出点小事。训它、笑出来、安慰它，怎么回应都会影响它。",
+      "每天照顾它两回：喂吃的、散步、听音乐、摸摸它，或者干脆随它去。",
+      "上方三条小刻度表示它正往哪边长：冷或暖，干或湿，静或闹。",
+      "三十天后它会出门去，从此一直是那种天气，天气之书里也会多出一页。"
+    ],
+    "controls": [
+      {
+        "input": "手指或鼠标",
+        "does": "选择，抚摸小云，散步时带着它飞"
+      },
+      {
+        "input": "方向键或 W A S D",
+        "does": "移动选择，散步时操纵，抚摸"
+      },
+      {
+        "input": "回车、空格或 E",
+        "does": "确定，往下读，敲响音符"
+      },
+      {
+        "input": "Esc、退格或 X",
+        "does": "歇一会儿，返回"
+      },
+      {
+        "input": "手柄：左摇杆、A、B",
+        "does": "操纵，确定，歇一会儿"
+      }
+    ],
+    "tips": [
+      "没有哪种天气是不好的，也不会输。",
+      "气泡里是它今天想要的。满足它，它会更信任你，也更开心。",
+      "随时可以摸摸它、戳戳它，不算次数。",
+      "每朵云都有一样最爱吃的，找找看是什么。",
+      "随它去的时候，它会变得更像它自己。",
+      "每做完一步都会自动保存。不玩的时候，时间不会走。"
+    ]
+  }
+}

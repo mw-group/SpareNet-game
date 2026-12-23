@@ -1,0 +1,22 @@
+{
+  "sign": {
+    "from": "mochiypop",
+    "to": "sign.ttf",
+    "files": [
+      "words.ts",
+      "forms.ts"
+    ]
+  },
+  "sign-zh": {
+    "from": "zcoolkuaile",
+    "to": "sign-zh.ttf",
+    "files": [
+      "words.ts",
+      "forms.ts"
+    ]
+  },
+  "body": {
+    "from": "lxgwwenkai",
+    "to": "body.ttf"
+  }
+}
