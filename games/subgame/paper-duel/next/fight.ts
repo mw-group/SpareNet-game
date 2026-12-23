@@ -12,7 +12,7 @@ import { cardName, cardText, ENEMY_WORDS, planText, wrap } from '../words';
 const PLACE_X = [-230, 0, 230];
 const PLACE_Y = 112;
 const HAND_Y = -415;
-const FOE = { x: -90, y: 474 };
+const FOE = { x: -90, y: 466 };
 const STRIP_Y = -92;
 
 interface BeastView { card: Card; group: Group; str: Actor; might: Actor; creases: Group | null; count: number; tag: Actor }
@@ -25,7 +25,7 @@ export function fightScene(ctx: Ctx, data?: unknown): void {
   const enemy = enemyOf(run.enemies[run.at]);
   const battle = new Battle(run.deck, enemy, run.heart, run.level, () => ctx.random.next());
   const sound = (name: string, volume = 1): void => ctx.audio.play(name, { volume: volume });
-  const foeScale = enemy.tier === 4 ? 2 : 1.8;
+  const foeScale = enemy.tier === 4 ? 1.9 : 1.7;
   let table: Table = battle.table();
   let busy = true;
   let covered = false;
@@ -35,7 +35,7 @@ export function fightScene(ctx: Ctx, data?: unknown): void {
   deskTop(s, true);
   road(s, run);
   const number = battlesDone(run.at) + 1;
-  s.sign(FOE.x, 578, (enemy.tier === 4 ? s.say('last') : s.say('battle', number)) + '  ·  ' + s.pick(ENEMY_WORDS[enemy.id].name), 28, CREAM, L.hud);
+  s.sign(FOE.x, 586, (enemy.tier === 4 ? s.say('last') : s.say('battle', number)) + '  ·  ' + s.pick(ENEMY_WORDS[enemy.id].name), 28, CREAM, L.hud);
   s.dot(FOE.x, 388, 92, '#00000048', L.desk).scaleY = 0.17;
   const foe = new Group(ctx, look(enemy.id), FOE.x, FOE.y, L.beast);
   foe.scale = foeScale;
