@@ -45,7 +45,7 @@ export function playScene(): { enter(ctx: Ctx, data?: unknown): void; update(ctx
       mode = 'note';
       panel = new Panel(s, 620, 460, '', 'paper');
       panel.text(0, 24, s.pick(NOTES[e.id]), 27, INK, 480);
-      panel.text(0, -178, s.say('close') + (touch ? '' : '   E'), 21, INK);
+      panel.text(0, -178, s.say('close') + s.key(), 26, INK);
       tired = 0.35;
     }
   };
@@ -69,9 +69,10 @@ export function playScene(): { enter(ctx: Ctx, data?: unknown): void; update(ctx
     p.button(0, -102, 360, 78, s.say('again'), 'blue', 'again', () => retry(ctx));
     p.button(0, -192, 360, 78, s.say('leave'), 'blue', 'leave', () => ctx.goto('title'));
   };
-  const resume = (ctx: Ctx): void => { mode = 'run'; latch = true; wasCaught = false; ctx.input.capture(true); if (!touch) begin(); };
+  const resume = (ctx: Ctx): void => { mode = 'run'; latch = true; wasCaught = false; ctx.input.capture(true); begin(); };
   /** On a computer the mouse has to be caught by a click before one can look around. */
   const begin = (): void => {
+    if (s.ctx.input.device !== 'keys') { mode = 'run'; return; }
     mode = 'wait'; pressedAt = -1;
     hidden = new Panel(s, 640, 120, '');
     hidden.sign(0, 0, s.say('click'), 30, CREAM);
@@ -130,18 +131,19 @@ export function playScene(): { enter(ctx: Ctx, data?: unknown): void; update(ctx
       ctx.input.capture(true);
       ctx.platform.event('level_start', { area: area.id, level: state.level });
       pending = still(); rest = 0; latch = true; wasCaught = false; panel = null; hidden = null;
-      if (touch) mode = 'run'; else begin();
+      begin();
       view.update(0, false, false);
     },
     update(ctx, dt) {
       const input = ctx.input;
-      if (input.captured) { touch = false; if (!wasCaught) latch = true; }
+      touch = input.device === 'touch';
+      if (input.captured && !wasCaught) latch = true;
       if (mode === 'wait') {
         const s1 = input.stick('move');
         if (input.pointer.pressed && pressedAt < 0) pressedAt = ctx.time.now;
         // A click that does not catch the mouse is a finger.
         const finger = pressedAt >= 0 && ctx.time.now - pressedAt > 0.5 && !input.captured;
-        if (input.captured || finger || Math.hypot(s1.x, s1.y) > 0.3) { if (finger) touch = true; mode = 'run'; latch = true; hidden?.close(); hidden = null; }
+        if (input.captured || finger || Math.hypot(s1.x, s1.y) > 0.3) { mode = 'run'; latch = true; hidden?.close(); hidden = null; }
       }
       if (wasCaught && !input.captured && mode === 'run') { wasCaught = false; pause(ctx); }
       wasCaught = input.captured;

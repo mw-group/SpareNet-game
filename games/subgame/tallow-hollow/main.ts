@@ -53,7 +53,7 @@ function levels(s: Screen, done: () => void): Panel {
   (['easy', 'normal', 'hard'] as const).forEach((name, i) => {
     const y = 108 - i * 104;
     p.button(-244, y, 260, 84, s.say(name), i === 1 ? 'red' : i ? 'gold' : 'blue', name, () => s.ctx.goto('play', { area: 'town', level: i as Level } satisfies PlayData));
-    p.left(-90, y, s.say(name + 'Text'), 23, PALE, 460);
+    p.left(-90, y, s.say(name + 'Text'), s.lang === 'en' ? 25 : 26, PALE, 490);
   });
   p.button(0, -206, 240, 72, s.say('back'), 'blue', 'back', () => { p.close(); done(); });
   return p;

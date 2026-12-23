@@ -62,9 +62,9 @@ export class Hud {
     s.pic('icon-heart', LEFT + 48, TOP - 46, t, 0.72);
     this.life = s.skin.bar({ x: LEFT + 178, y: TOP - 46, width: 190, height: 26, value: 1, layer: t });
     this.lifeText = s.sign(LEFT + 300, TOP - 45, '100', 25, CREAM, t);
-    this.goal = s.left(LEFT + 26, TOP - 104, '', 23, CREAM, t);
+    this.goal = s.left(LEFT + 26, TOP - 106, '', 27, CREAM, t);
     this.keys = s.pic('icon-key', LEFT + 44, TOP - 146, t, 0.72);
-    this.keyText = s.left(LEFT + 72, TOP - 146, '', 21, GOLD, t);
+    this.keyText = s.left(LEFT + 72, TOP - 146, '', 25, GOLD, t);
 
     const menu = s.pic('btn-menu', W / 2 - 50, TOP - 48, t, 0.9);
     s.ctx.world.spawn({ x: menu.x, y: menu.y, tags: ['button', 'pause'] });
@@ -81,12 +81,12 @@ export class Hud {
     this.prompt = s.text(0, -149, '', 25, CREAM, t);
     this.pointer = s.box(0, 0, 13, 13, GOLD, L.hud, 2);
     this.pointer.angle = 45;
-    this.pointerText = s.text(0, 0, '', 18, GOLD, L.hud);
+    this.pointerText = s.text(0, 0, '', 24, GOLD, L.hud);
 
     const [fw] = SIZES.ada;
     this.voice = [s.skin.panel({ x: 0, y: -TOP + 88, width: 780, height: 128, layer: L.hud }), (this.face = s.pic('ada', -326, -TOP + 88, t, 96 / fw)), s.left(-256, -TOP + 126, s.say('ada'), 21, GOLD, t), (this.line = s.left(-256, -TOP + 76, '', 23, CREAM, t, 596))];
     this.notice = s.text(0, 128, '', 26, CREAM, t);
-    this.how = s.text(0, -215, '', 23, CREAM, t);
+    this.how = s.text(0, -215, '', 30, CREAM, t);
     this.edge = s.pic('vignette', 0, 0, L.hud - 1);
     this.edge.alpha = 0;
     this.sync(0, false);
@@ -130,10 +130,10 @@ export class Hud {
     let hint = '';
     if (at?.door !== undefined) {
       const d = world.area.doors[at.door];
-      hint = d.look === 'wax' ? s.say('needWax') : d.flags ? s.say('needFlag') : world.shut(d) ? s.say(d.key === 'gun-pistol' ? 'needGun' : 'needKey') : s.say('use') + (touch ? '' : '   E');
+      hint = d.look === 'wax' ? s.say('needWax') : d.flags ? s.say('needFlag') : world.shut(d) ? s.say(d.key === 'gun-pistol' ? 'needGun' : 'needKey') : s.say('use') + s.key();
     } else if (at) {
       const what = world.area.items[at.item!].what;
-      hint = s.say(what.startsWith('note') ? 'read' : what.startsWith('valve') ? 'turn' : 'light') + (touch ? '' : '   E');
+      hint = s.say(what.startsWith('note') ? 'read' : what.startsWith('valve') ? 'turn' : 'light') + s.key();
     }
     if (hint !== this.hint) { this.hint = hint; s.set(this.prompt, hint); }
     this.prompt.visible = this.promptBack.visible = hint !== '';
@@ -202,6 +202,6 @@ export class Hud {
     // On a phone every button carries its name.
     if (touch && this.step === 4) this.step = 5;
     this.how.visible = ready && this.step < 5 && !(talking && !touch);
-    if (this.how.visible) { this.s.set(this.how, this.s.say((touch ? 'thumb' : 'how') + this.step)); this.how.alpha = Math.min(1, this.stepFor * 2.5); }
+    if (this.how.visible) { this.s.set(this.how, this.s.say((touch ? 'thumb' : this.s.ctx.input.device === 'pad' ? 'pad' : 'how') + this.step)); this.how.alpha = Math.min(1, this.stepFor * 2.5); }
   }
 }

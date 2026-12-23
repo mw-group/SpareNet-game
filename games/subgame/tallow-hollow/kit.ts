@@ -31,6 +31,8 @@ export class Screen {
     ctx.world.spawn({ x: 0, y: 0, update: (_self, dt) => this.tick(dt) });
   }
 
+  /** The key that opens and closes things, for whatever the player holds; a phone has a button with its name on it. */
+  key(): string { const d = this.ctx.input.device; return d === 'touch' ? '' : d === 'pad' ? '   X' : '   E'; }
   say(key: string, value: string | number = ''): string { return this.pick(WORDS[key]).replace('#', String(value)); }
   pick(line: Line): string { return pick(line, this.lang); }
   each(fn: (dt: number) => void): void { this.tickers.push(fn); }
