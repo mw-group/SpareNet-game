@@ -14,4 +14,8 @@ export const ROAD: { chapter: number; foes: string[]; party: HeroId[]; flags: st
   {chapter: 2, foes: ['stamptoad', 'snippet'], party: ['iori', 'doran', 'piri'], flags: []},
   {chapter: 2, foes: ['coatstand', 'snippet', 'snippet'], party: ['iori', 'doran', 'piri'], flags: []},
   {chapter: 2, foes: ['shears'], party: ['iori', 'doran', 'piri'], flags: []},
+  {chapter: 3, foes: ['milestone', 'kite'], party: ['iori', 'doran', 'piri'], flags: []},
+  {chapter: 3, foes: ['kite', 'kite', 'milestone'], party: ['iori', 'doran', 'piri'], flags: []},
+  {chapter: 3, foes: ['lateletters', 'lateletters', 'milestone'], party: ['iori', 'doran', 'piri'], flags: []},
+  {chapter: 3, foes: ['snowman'], party: ['iori', 'doran', 'piri', 'pell'], flags: []},
 ];

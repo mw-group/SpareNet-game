@@ -16,6 +16,9 @@ export const SIZES: Record<string, [width: number, height: number]> = {
   // Chapter 2.
   'bg-threeford': [2160, 720], 'bg-ansel': [1440, 720], 'bg-loft': [1440, 720], 'bg-office': [2160, 720], 'n-queue': [170, 262], 'n-baker': [180, 256], 'n-couple': [260, 268], 'n-sister': [150, 240], 'n-ansel': [180, 262],
   'p-corvin': [360, 420], 'f-snippet': [140, 120], 'f-stamptoad': [180, 150], 'f-coatstand': [220, 280], 'f-shears': [380, 350],
+  // Chapter 3.
+  'bg-flat': [2160, 720], 'bg-station': [1440, 720], 'bg-wall': [1440, 720], 'n-marit': [190, 262], 'n-aldo': [180, 240],
+  'f-milestone': [150, 150], 'f-kite': [170, 190], 'f-lateletters': [190, 170], 'f-snowman': [330, 340],
   // Things of the interface; the plates are cut in nine parts.
   'ui-paper': [360, 240], 'ui-button': [270, 92], 'ui-button-red': [270, 92], 'ui-bubble': [240, 140],
   'i-hit': [48, 48], 'i-shield': [48, 48], 'i-mend': [48, 48], 'i-word': [48, 48], 'i-snag': [48, 48], 'i-rest': [48, 48],

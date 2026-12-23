@@ -6,6 +6,7 @@
 import type { Line } from './words';
 import { CHAPTER1 } from './chapter1';
 import { CHAPTER2 } from './chapter2';
+import { CHAPTER3 } from './chapter3';
 
 /** Flags joined by '&'; '!' in front means the flag must not be set. '' is always true. */
 export type When = string;
@@ -81,7 +82,7 @@ export interface Place {
 }
 export interface Chapter { name: Line; start: string; at: number; places: Record<string, Place>; memories: Record<string, [name: Line, note: Line]> }
 
-export const CHAPTERS: Chapter[] = [CHAPTER1, CHAPTER2];
+export const CHAPTERS: Chapter[] = [CHAPTER1, CHAPTER2, CHAPTER3];
 export const PLACES: Record<string, Place> = {};
 export const MEMORIES: Record<string, [name: Line, note: Line]> = {};
 for (const c of CHAPTERS) { Object.assign(PLACES, c.places); Object.assign(MEMORIES, c.memories); }

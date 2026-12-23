@@ -89,4 +89,31 @@ export const FOES: Record<string, FoeDef> = {
       { k: 'hit', n: 9, at: 'all' }, { k: 'guard', n: 12 }, { k: 'hit', n: 16, at: 'strong' },
     ],
   },
+
+  // ───────── chapter 3 ─────────
+  milestone: {
+    name: ['Wandering Milestone', 'さまよう一里塚', '走路的里程碑'], promise: ['"We\'re nearly there."', '「もうすぐ着くよ」', '“快到了。”'],
+    hp: 70, pic: 'f-milestone', tall: 130, xp: 3, coins: 9,
+    moves: [{ k: 'guard', n: 14 }, { k: 'hit', n: 15, at: 'strong' }, { k: 'hit', n: 12, at: 'turn' }],
+  },
+  kite: {
+    name: ['Stringless Kite', '糸なし凧', '没线的风筝'], promise: ['"We\'ll fly it when it gets warmer."', '「あたたかくなったら、あげようね」', '“等天暖和了，我们去放。”'],
+    hp: 40, pic: 'f-kite', tall: 170, lift: 70, xp: 2, coins: 7,
+    moves: [{ k: 'hit', n: 9, at: 'weak' }, { k: 'hit', n: 6, at: 'all' }, { k: 'snag', n: 1 }],
+  },
+  lateletters: {
+    name: ['Late Letters', '遅れた手紙', '迟到的信'], promise: ['"I\'ll write as soon as I arrive."', '「着いたらすぐ、手紙を書くね」', '“我一到就给你写信。”'],
+    hp: 48, pic: 'f-lateletters', tall: 150, lift: 40, xp: 3, coins: 6,
+    moves: [{ k: 'hit', n: 7, at: 'all' }, { k: 'word', rounds: 2, want: 26, say: ['"More soon."', '「くわしくは、また」', '“余言后叙。”'], then: { heal: 24, knots: 2 } }, { k: 'hit', n: 12, at: 'turn' }],
+  },
+  snowman: {
+    name: ['The Night Watch', '夜番の雪だるま', '守夜雪人'], promise: ['"I\'ll wait here."', '「ここで待ってる」', '“我在这儿等。”'],
+    hp: 400, pic: 'f-snowman', tall: 330, xp: 10, coins: 80, boss: true, memory: 'm-snowman',
+    told: ['Aldo came back. He lives where the light is. He was going to come out again; it was only a very long minute.', 'アルドは帰ってきたよ。あの明かりのところに住んでる。ちゃんと出ていくつもりだったって。ただ、すごく長い「すぐ」だったって。', '阿尔多回来了，就住在亮灯的那边。他本来是要出来的，只是那个“马上”，实在是长了点。'],
+    moves: [
+      { k: 'hit', n: 11, at: 'all' }, { k: 'hit', n: 18, at: 'turn' },
+      { k: 'word', rounds: 3, want: 95, say: ['"I…will…look…for…you."', '「サガシニ……イクカラ」', '“我……去……找……你。”'], then: { all: 27 } },
+      { k: 'guard', n: 20 }, { k: 'hit', n: 20, at: 'strong' }, { k: 'mend', n: 24 }, { k: 'hit', n: 14, at: 'weak' },
+    ],
+  },
 };

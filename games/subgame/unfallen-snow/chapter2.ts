@@ -173,7 +173,7 @@ export const CHAPTER2: Chapter = {
       ],
       ways: [
         { side: 'left', to: 'ferry', at: 2050 },
-        { side: 'right', to: 'threeford', at: 2060, when: 'dawn2', do: [{ end: true }], no: [['iori', 'The north gate. Not before I\'ve found out about Mother.', '北の門。お母さんのことがわかるまでは、行けない。', '北门。没打听到妈妈的事以前，我不走。']] },
+        { side: 'right', to: 'flat', at: 110, when: 'dawn2', no: [['iori', 'The north gate. Not before I\'ve found out about Mother.', '北の門。お母さんのことがわかるまでは、行けない。', '北门。没打听到妈妈的事以前，我不走。']] },
       ],
     },
 

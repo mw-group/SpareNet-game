@@ -38,4 +38,10 @@ export const GOODS: Record<string, Good> = {
   glove: { kind: 'charm', gives: { shell: 3 }, name: ['The Cutler\'s Glove', '刃物師の手袋', '刀匠的手套'], note: ['Covered for 3 in every round.', '毎ラウンド、守り+3。', '每回合自带 3 点防护。'] },
   apron: { kind: 'charm', gives: { hp: 12 }, name: ['Baker\'s Apron', 'パン屋の前かけ', '面包师的围裙'], note: ['Life +12', '体力 +12', '体力 +12'] },
   tassel: { kind: 'charm', gives: { knots: 1 }, name: ['Faded Tassel', '色あせた房', '褪色的穗子'], note: ['Every fight begins with one more knot.', '戦いのはじめに結び目+1。', '每场战斗开始时多 1 个结。'] },
+  stamp1: { kind: 'weapon', who: 'pell', gives: {}, name: ['Date Stamp', '日付印', '日戳'], note: ['Still set to the day of the last round.', '最後の配達の日のまま。', '日期还停在最后一趟那天。'] },
+  stamp2: { kind: 'weapon', who: 'pell', price: 75, gives: { power: 3 }, name: ['Brass Seal', '真ちゅうの印', '黄铜印章'], note: ['Power +3', '力 +3', '力量 +3'] },
+  needle3: { kind: 'weapon', who: 'iori', price: 110, gives: { power: 6 }, name: ['Whalebone Needle', 'くじら骨の針', '鲸骨针'], note: ['Power +6', '力 +6', '力量 +6'] },
+  mallet3: { kind: 'weapon', who: 'doran', price: 120, gives: { power: 6 }, name: ['Ironwood Mallet', '鉄木の槌', '铁木锤'], note: ['Power +6', '力 +6', '力量 +6'] },
+  coat3: { kind: 'coat', price: 90, gives: { hp: 16 }, name: ['Sledge Coat', 'そり乗りの外套', '雪橇外套'], note: ['Life +16', '体力 +16', '体力 +16'] },
+  coal: { kind: 'charm', gives: { mend: 5, shell: 2 }, name: ['Warm Coal', 'あたたかい炭', '温热的煤块'], note: ['Healing +5. Covered for 2 in every round.', '回復+5。毎ラウンド、守り+2。', '治疗 +5，每回合自带 2 点防护。'] },
 };
