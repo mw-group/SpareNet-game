@@ -81,9 +81,11 @@ void main() {
   const launch = 'ios/Runner/Base.lproj/LaunchScreen.storyboard';
   edit(launch, (s) => s.replaceFirst('<color key="backgroundColor" red="1" green="1" blue="1" alpha="1"', '<color key="backgroundColor" red="0.043" green="0.051" blue="0.071" alpha="1"'));
 
-  // The icons that come with a new project carry the Flutter mark. Until the real icon exists they are plain dark squares.
+  // The icons that come with a new project carry the Flutter mark. The real ones are made from tool/icon.png
+  // by tool/icons.py and kept in git; only without that picture are they replaced by plain dark squares.
   var icons = 0;
-  for (final root in ['android/app/src/main/res', 'ios/Runner/Assets.xcassets/AppIcon.appiconset']) {
+  final roots = File('tool/icon.png').existsSync() ? <String>[] : ['android/app/src/main/res', 'ios/Runner/Assets.xcassets/AppIcon.appiconset'];
+  for (final root in roots) {
     final dir = Directory(root);
     if (!dir.existsSync()) continue;
     for (final f in dir.listSync(recursive: true).whereType<File>()) {
