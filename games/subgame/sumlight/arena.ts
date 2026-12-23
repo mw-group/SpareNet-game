@@ -76,7 +76,7 @@ export class Arena {
     this.pillars = room.kind === 'fight' ? PLANS[room.plan] : [];
     if (room.kind === 'fight' || room.kind === 'start') this.placePots();
     if (room.kind === 'start') this.add('start', 0, -20, '');
-    if (room.kind === 'spring') this.add('spring', 0, 20, '');
+    if (room.kind === 'spring') this.add('spring', 0, 20, '').lit = done;
     if (done) { this.wave = room.waves.length; if (room.kind === 'bridge') this.rows = 4; return; }
     if (room.kind === 'lock') this.pose(this.tutor.next(this.level()));
     if (room.kind === 'bridge') this.layRow(this.d.int(4, 18));
@@ -95,7 +95,7 @@ export class Arena {
     return t;
   }
   private placePots(): void {
-    const corners: [number, number][] = [[-196, 196], [196, 196], [-196, -386], [196, -386], [-160, 196], [160, -386]];
+    const corners: [number, number][] = [[-196, 178], [196, 178], [-196, -386], [196, -386], [-152, 180], [152, -386]];
     for (const [x, y] of this.d.shuffle(corners).slice(0, 3)) this.pots.push({ id: this.ids++, x, y, whole: true });
   }
 

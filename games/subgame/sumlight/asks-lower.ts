@@ -1,6 +1,6 @@
 // Questions of the three years of lower secondary school (years 7 to 9 in the program).
 import { f, put, s, year, type Fig, type Kind } from './ask-kit';
-import { br, fr, num, poly } from './maths';
+import { br, fr, gcd, num, poly } from './maths';
 
 export const LOWER: Kind[] = [];
 const y7 = year(LOWER, 7), y8 = year(LOWER, 8), y9 = year(LOWER, 9);
@@ -17,7 +17,7 @@ y7('negmul', ['Signs when multiplying', '正負のかけ算・わり算', '正�
 });
 y7('linear', ['Equations', '一次方程式', '一元一次方程'], ['Do the same on both sides until x stands alone.', '両辺に同じことをして、x だけにしよう。', '两边做同样的运算，直到只剩 x。'], (d, l) => {
   const x = d.int(-3 * l, 8) || 2, a = d.int(2, 5 + l), b = d.int(-9, 9) || 4, c = l > 1 ? d.int(1, a - 1) : 0, eq = `${poly([a, b])}=${c ? poly([c, a * x + b - c * x]) : num(a * x + b)}`;
-  return put(d, [f(eq), s('solveX')], x, [-x, x + 1, x - 1, a * x], [`${poly([a - c, 0])}=${(a - c) * x}`, `x=${x}`], { env: { x }, claim: { solve: eq, pick: 'only' } });
+  return put(d, [f(eq), s('solveX')], x, [-x, x + 1, x - 1, a * x], a - c === 1 ? [`${poly([a, 0])}-${poly([c, 0])}=x`, `x=${x}`] : [`${poly([a - c, 0])}=${(a - c) * x}`, `x=${x}`], { env: { x }, claim: { solve: eq, pick: 'only' } });
 });
 y7('subst', ['Putting a number in', '式の値', '代入求值'], ['Put the number in brackets where x stands.', 'x のところに、かっこをつけて数を入れよう。', '把数加上括号，放到 x 的位置。'], (d, l) => {
   const x = d.int(-5, -2), a = d.int(2, 4 + l), b = d.int(-9, 9) || 5;
@@ -53,7 +53,7 @@ y8('powers', ['Multiplying powers', '単項式のかけ算・わり算', '幂的
 });
 y8('dice', ['Two dice', 'さいころの確率', '骰子的概率'], ['Count the pairs that fit, out of 36.', '36 通りのうち、あてはまる組を数えよう。', '在 36 种情况里，数一数符合的。'], (d) => {
   const t = d.int(2, 12), n = 6 - Math.abs(7 - t);
-  return put(d, [s('dice', t)], fr(n, 36), [fr(1, 11), fr(n + 1, 36), fr(n + 2, 36), fr(n, 12), fr(1, 6)], ['6*6=36', ...(n > 1 ? [`frac(${n},36)=${fr(n, 36)}`] : [])], { claim: { dice: t } });
+  return put(d, [s('dice', t)], fr(n, 36), [fr(1, 11), fr(n + 1, 36), fr(n + 2, 36), fr(n, 12), fr(1, 6)], ['6*6=36', ...(gcd(n, 36) > 1 ? [`frac(${n},36)=${fr(n, 36)}`] : [])], { claim: { dice: t } });
 });
 y8('median', ['Median', '中央値', '中位数'], ['Put the numbers in order and take the middle one.', '小さい順に並べて、真ん中を見よう。', '从小到大排好，取中间那个。'], (d, l) => {
   const n = l > 2 ? 6 : 5, pool = d.shuffle([2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]).slice(0, n), up = [...pool].sort((a, b) => a - b), m = n % 2 ? up[2] : (up[2] + up[3]) / 2;

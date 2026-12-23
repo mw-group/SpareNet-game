@@ -1,0 +1,6 @@
+{
+  "title-ja": { "from": "pottaone", "to": "fonts/title-ja.ttf", "files": ["words.ts"] },
+  "title-zh": { "from": "zcoolkuaile", "to": "fonts/title-zh.ttf", "files": ["words.ts"] },
+  "text": { "from": "lxgwwenkai", "to": "fonts/text.ttf" },
+  "maths": { "from": "lxgwwenkai", "to": "fonts/maths.ttf", "files": ["formula.ts"] }
+}
