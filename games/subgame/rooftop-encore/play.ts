@@ -158,7 +158,7 @@ export class Play {
       const g = n.grade, color = { perfect: '#ffffff', good: PAL.good, fair: PAL.fair, miss: PAL.miss }[g];
       this.said.kill(); this.sub.kill();
       const text = g === 'miss' ? (n.why === 'none' && this.setup.level === 0 ? w.next : w.miss) : w[g];
-      this.said = words(ctx, -212, this.sayAt, text, g === 'perfect' ? 44 : 36, g === 'perfect' ? { font: 'title', ...GILT, outline: { color: '#a01468', width: 6 } } : { font: 'title', color, outline: { color: '#160b3a', width: 6 } }, 42);
+      this.said = words(ctx, -212, this.sayAt, text, g === 'perfect' ? 44 : 36, g === 'perfect' ? { font: 'title', ...GILT, outline: { color: '#a01468', width: 6 } } : { font: 'title', color, outline: { color: '#160b3a', width: 6 } }, 42, 184);
       this.sub = words(ctx, -212, this.sayAt - 30, g === 'perfect' ? '' : g === 'miss' ? { none: '', unfinished: w.unfinished, early: w.early, late: w.late }[n.why] : n.why === 'early' ? w.early : w.late, 18, { color: PAL.paper }, 42);
       const said = this.said, sub = this.sub;
       said.scaleX = said.scaleY = 0.9;
