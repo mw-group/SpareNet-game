@@ -10,6 +10,8 @@ import { randomUUID } from 'node:crypto';
 const SEAT_KEPT = 30;
 /** Seconds after which a host whose line is down hands the room to the next player. */
 const HOST_KEPT = 8;
+/** The most players one room can hold. */
+const MAX_PEERS = 8;
 /** Seconds between the start signal and the beginning of play. */
 const COUNTDOWN = 3;
 /** Events kept for players who were away for a moment. A running round keeps all of its moves. */
@@ -124,7 +126,7 @@ export function relay() {
 
     if (req.method === 'POST' && at === '/create') {
       const b = await body(req);
-      const max = Math.max(2, Math.min(4, Math.floor(Number(b.max)) || 4));
+      const max = Math.max(2, Math.min(MAX_PEERS, Math.floor(Number(b.max)) || 4));
       const room: Room = { code: newCode(), game: String(b.game ?? ''), max, host: '', peers: [], phase: 'lobby', round: null, n: 0, log: [] };
       const p = enter(room, cleanName(b.name));
       room.host = p.id;

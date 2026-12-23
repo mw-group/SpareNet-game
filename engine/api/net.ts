@@ -1,6 +1,6 @@
 // Middle engine API: playing together over the network (version 0, under review)
 //
-// Two to four players in one room. A room is opened by one player and joined by the others with
+// Two to eight players in one room (most games: two to four). A room is opened by one player and joined by the others with
 // a short code or an invite link. The room outlives scenes: open it in a lobby scene, keep
 // playing in the game scene. Handlers a scene registers are dropped when the scene ends.
 //
@@ -26,7 +26,7 @@ export interface Net {
   readonly invited: string | null;
   /** The room this player is in, or null. Still set after a scene change. */
   readonly room: Room | null;
-  /** Open a new room and become its host. `max` is 2 to 4 (default 4). */
+  /** Open a new room and become its host. `max` is 2 to 8 (default 4). Above 4, keep what each player shares small: everyone receives everyone's. */
   create(opts?: { name?: string; max?: number }): Promise<Room>;
   /** Join a room by its code. Rejects with a NetError. After a page reload the player gets the old seat back. */
   join(code: string, opts?: { name?: string }): Promise<Room>;
