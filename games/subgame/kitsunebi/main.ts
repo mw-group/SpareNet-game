@@ -1559,7 +1559,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     void ctx.ui.dialog({
       title: TEXT.paused[lang],
       text: LEVEL_NAMES[data.level][lang],
-      buttons: [TEXT.resume[lang], TEXT.restart[lang], TEXT.toTitle[lang]],
+      buttons: [TEXT.resume[lang], TEXT.restart[lang], TEXT.toTitle[lang]], back: 0,
     }).then((i) => {
       if (i === 1) ctx.goto('play', { level: data.level } satisfies PlayData);
       if (i === 2) ctx.goto('title', { level: data.level });
