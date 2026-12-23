@@ -54,6 +54,7 @@ const LAUNCH = [
   { id: 'klondike', title: 'Klondike', blurb: 'The classic game of patience: turn one card or three, undo without end, and play deals that can be won.', category: 'casual', orientation: 'landscape', a: '#1f6b3a', b: '#d9a441', minutes: 8 },
   { id: 'spider', title: 'Spider', blurb: 'Classic spider solitaire with one, two or four suits, endless undo and hints that look for a way to win.', category: 'casual', orientation: 'landscape', a: '#1c2f5c', b: '#7a2f63', minutes: 12 },
   { id: 'night-porter', title: 'Seven Keys Till Dawn', blurb: 'Spend one winter night as the porter of an empty mountain hotel: walk the rounds by lamplight, put right what is not as it was, and bring seven lost things home before dawn.', category: 'horror', orientation: 'landscape', a: '#1f3326', b: '#d98a3a', minutes: 30, rating: '12' },
+  { id: 'cloud-tailor', title: 'The Tailor Above the Clouds', blurb: 'Dress twelve guests for the places they long to go, choosing cut, cloth, pattern and hem, and keep their pictures in your album.', category: 'dressup', orientation: 'portrait', a: '#4f7fb0', b: '#d9574a', minutes: 15 },
 ];
 
 export async function seed(db: Db, opts: { demo?: boolean } = {}): Promise<void> {
