@@ -220,7 +220,8 @@ async function dyed(picture, from, dye) {
 for (const [name, from, dye] of FIGURES) {
   const path = [join(here, '../art-tool/models', from, 'out', from + '.glb'), join(here, '../art-tool/build/codex-model', from, 'out', from + '.glb')].find(existsSync);
   if (!path) missing.add(from);
-  const f = open(path ?? join(here, '../art-tool/build/codex-model/np-gentleman/out/np-gentleman.glb')) /* TEMPORARY */, chunks = [], views = [];
+  if (!path) continue;
+  const f = open(path), chunks = [], views = [];
   let at = 0;
   for (const [i, v] of f.json.bufferViews.entries()) {
     const im = f.json.images.find((q) => q.bufferView === i);

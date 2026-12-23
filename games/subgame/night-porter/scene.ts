@@ -123,6 +123,10 @@ export class View {
       figure.visible = i >= stood;
       return { figure: figure, x: x, z: z, tx: x, tz: z, ry: 0, walks: false, gone: i < stood };
     });
+    // The old porter waits by the door until everybody has gone.
+    const old = this.stage.add('g-matthias', { x: 14.75, z: 1, ry: -38 });
+    old.play('stand');
+    this.lantern.visible = false;
     this.next();
   }
   /** The one whose turn it is steps up to the desk. */
