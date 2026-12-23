@@ -73,7 +73,7 @@ export class Shore {
     // One of each is made ready now, so that nothing has to be built while the kid is running.
     for (const m of Object.keys(MODELS)) if (!['kid', 'tide', 'lighthouse'].includes(m)) this.shelf.put(m, this.shelf.take(m));
     this.sea = this.stage.add('sea', { y: -1.15 });
-    for (let i = 0; i < 32; i++) this.glints.push({ thing: this.stage.add(i % 3 ? 'glint' : 'gleam', { y: -1 }), x: 0, z: -99, t: 0 });
+    for (let i = 0; i < 11; i++) this.glints.push({ thing: this.stage.add(i % 3 ? 'glint' : 'gleam', { y: -1 }), x: 0, z: -99, t: 0 });
   }
 
   nextMood(seconds: number): void { this.mood = (this.mood + 1) % MOODS.length; this.stage.mood(MOODS[this.mood], seconds); }
@@ -90,8 +90,8 @@ export class Shore {
       const t = { thing: this.shelf.take(model), at, foam: [] as Thing[], extras: [[model, null as unknown as Thing]] as [string, Thing][] };
       t.extras[0][1] = t.thing;
       t.thing.z = at * TILE;
-      // One strip of foam runs along two tiles.
-      if (at % 2 === 0) for (const d of [-1, 1]) { const f = this.shelf.take('foam'); f.x = d * (LANE * 1.5 + 0.7); f.z = (at + 0.5) * TILE; f.y = -1; t.foam.push(f); t.extras.push(['foam', f]); }
+      // One strip of foam runs along four tiles.
+      if (at % 4 === 0) for (const d of [-1, 1]) { const f = this.shelf.take('foam'); f.x = d * (LANE * 1.5 + 0.7); f.z = (at + 1.5) * TILE; f.y = -1; t.foam.push(f); t.extras.push(['foam', f]); }
       if (at % 3 === 0) for (const d of [-1, 1]) {
         const p = this.shelf.take('post'); p.x = d * (LANE * 1.5 + 0.35); p.z = at * TILE; t.extras.push(['post', p]);
       }
@@ -113,7 +113,7 @@ export class Shore {
     for (const q of this.scenery) if (q.bob) { q.thing.y = -1.1 + Math.sin(this.time * 1.4 + q.bob) * 0.13; q.thing.rz = Math.sin(this.time * 1.1 + q.bob) * 5; }
     for (const g of this.glints) {
       g.t -= dt;
-      if (g.z < z - 6 || g.t < 0) { g.t = r.range(0.8, 2.6); g.x = r.range(5, 30) * (r.chance(0.5) ? 1 : -1); g.z = z + r.range(2, 70); g.thing.x = g.x; g.thing.z = g.z; }
+      if (g.z < z - 6 || g.t < 0) { g.t = r.range(0.8, 2.6); g.x = r.range(10, 27) * (r.chance(0.5) ? 1 : -1); g.z = z + r.range(2, 70); g.thing.x = g.x; g.thing.z = g.z; }
       g.thing.scale(Math.sin(Math.min(1, g.t) * Math.PI) * 1.2 + 0.02, 1, 1);
     }
   }
