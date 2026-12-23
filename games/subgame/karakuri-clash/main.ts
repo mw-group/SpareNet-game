@@ -668,7 +668,7 @@ function moveList(ctx: Ctx, id: FighterId, lang: Lang, pins: Pins): Actor[] {
 async function ask(ctx: Ctx): Promise<void> {
   const l = live, lang = langOf(ctx);
   if (!l || l.fight.phase === 'over') return;
-  const n = await ctx.ui.dialog({ title: TEXT.paused[lang], text: `${ROLES[l.data.a].name[lang]}  ―  ${ROLES[l.data.b].name[lang]}`, buttons: [TEXT.resume[lang], TEXT.other[lang], TEXT.toTitle[lang]] });
+  const n = await ctx.ui.dialog({ title: TEXT.paused[lang], text: `${ROLES[l.data.a].name[lang]}  ―  ${ROLES[l.data.b].name[lang]}`, buttons: [TEXT.resume[lang], TEXT.other[lang], TEXT.toTitle[lang]], back: 0 });
   if (n === 1) ctx.goto('select', { mode: l.data.mode });
   if (n === 2) ctx.goto('title');
 }
