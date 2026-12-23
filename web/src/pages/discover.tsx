@@ -74,13 +74,13 @@ function WideStrip({ games }: { games: Game[] }) {
   );
 }
 
-/** One large card and up to eight small ones beside it, two rows high. Kept low: it is one shelf among many. */
+/** One large card and up to eight small ones beside it, two rows high. The large card keeps that height when it stands alone. */
 function Mosaic({ games }: { games: Game[] }) {
   const t = useT();
   const [lead, ...rest] = games;
   const tile = (g: Game, big: boolean, late = false) => (
     <Link key={g.id} to={'/g/' + g.id} className={cx('group relative block overflow-hidden rounded-2xl border border-line transition hover:border-pri', big && 'col-span-2 row-span-2', late && 'hidden xl:block')}>
-      <Cover id={g.id} colors={g.cover} title="" className={cx('h-full w-full transition duration-300 group-hover:scale-[1.03]', big ? 'min-h-[180px]' : 'aspect-[16/10]')} />
+      <Cover id={g.id} colors={g.cover} title="" className={cx('h-full w-full transition duration-300 group-hover:scale-[1.03]', big ? 'aspect-[16/10] min-h-[180px]' : 'aspect-[16/10]')} />
       <RatingMark game={g} className="absolute right-2 top-2" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
       <div className={cx('absolute inset-x-0 bottom-0 text-white', big ? 'p-4' : 'p-2.5')}>
