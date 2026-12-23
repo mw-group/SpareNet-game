@@ -80,8 +80,11 @@ class _PlayScreenState extends State<PlayScreen> {
     }
   }
 
-  /// The game's own word on whether the player may leave: `{"mw":"leave","data":{"ok":true}}`. Anything else is ignored.
+  /// What the game tells the app. Its word on whether the player may leave: `{"mw":"leave","data":{"ok":true}}`;
+  /// its statistics of play: `{"mw":"track","data":{...}}`, passed on to the site. Anything else is ignored.
   void _onGameMessage(String text) {
+    final notes = trackSaid(text);
+    if (notes != null) { Scope.apiOf(context).track(widget.game.id, notes); return; }
     final ok = leaveSaid(text);
     if (ok != null && ok != _mayLeave && mounted) setState(() { _mayLeave = ok; _pulled = 0; });
   }
@@ -151,6 +154,15 @@ bool? leaveSaid(String text) {
   try {
     final m = jsonDecode(text);
     if (m is Map && m['mw'] == 'leave' && m['data'] is Map && m['data']['ok'] is bool) return m['data']['ok'] as bool;
+  } catch (_) {/* not ours */}
+  return null;
+}
+
+/// The statistics inside a game's message, or null when the message is something else.
+Map<String, dynamic>? trackSaid(String text) {
+  try {
+    final m = jsonDecode(text);
+    if (m is Map && m['mw'] == 'track' && m['data'] is Map && m['data']['events'] is List) return Map<String, dynamic>.from(m['data'] as Map);
   } catch (_) {/* not ours */}
   return null;
 }

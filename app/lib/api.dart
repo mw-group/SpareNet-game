@@ -60,13 +60,13 @@ class Api {
   final String _base;
   final HttpClient _http;
 
-  Future<Map<String, dynamic>> _send(String method, String path) async {
+  Future<Map<String, dynamic>> _send(String method, String path, {Object? body}) async {
     try {
       final request = await _http.openUrl(method, Uri.parse('$_base$path'));
       request.headers.set(HttpHeaders.acceptHeader, 'application/json');
       if (method == 'POST') {
         request.headers.contentType = ContentType.json;
-        request.write('{}');
+        request.write(jsonEncode(body ?? const {}));
       }
       final answer = await request.close();
       final text = await answer.transform(utf8.decoder).join();
@@ -103,5 +103,11 @@ class Api {
   /// One play is counted each time someone starts a game. A failure here must never stop the game.
   Future<void> played(String id) async {
     try { await _send('POST', '/games/$id/play'); } catch (_) {}
+  }
+
+  /// Statistics of play, as the game hands them over (see engine/cocos/analytics.ts). The game's name is ours,
+  /// not the one in the notes. A failure here must never disturb the game.
+  Future<void> track(String id, Map<String, dynamic> notes) async {
+    try { await _send('POST', '/track', body: {...notes, 'game': id}); } catch (_) {}
   }
 }

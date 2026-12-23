@@ -13,4 +13,12 @@ void main() {
     expect(leaveSaid('not json'), null);
     expect(leaveSaid('[1,2]'), null);
   });
+  test('a game hands over its statistics', () {
+    final notes = trackSaid('{"mw":"track","data":{"game":"dev","session":"abcdefgh12345678","via":"shell","events":[{"n":"open","t":1,"s":""}]}}');
+    expect(notes?['session'], 'abcdefgh12345678');
+    expect((notes?['events'] as List).length, 1);
+    expect(trackSaid('{"mw":"leave","data":{"ok":true}}'), null);
+    expect(trackSaid('{"mw":"track","data":{"events":"none"}}'), null);
+    expect(trackSaid('nothing'), null);
+  });
 }
