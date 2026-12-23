@@ -55,7 +55,7 @@ export const BUGS: Record<Bug, BugDef> = {
 export const HARDNESS = [
   { many: 0.62, grip: 0.55, money: 1.4, dry: 0.45 },
   { many: 1, grip: 0.85, money: 1.1, dry: 0.85 },
-  { many: 1, grip: 1.05, money: 1, dry: 1.05 },
+  { many: 1, grip: 0.97, money: 1.06, dry: 1 },
 ];
 /** Below this share of all rice the harvest is lost. */
 export const LOST = 1 / 3;
