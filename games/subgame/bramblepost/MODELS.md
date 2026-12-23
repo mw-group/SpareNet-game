@@ -56,3 +56,4 @@ The old files stay in git. Do not list, publish or push anything new. Only this 
 - l1-houses, f526752: house-b, house-c, station, hut, stall; far versions `<name>-far.glb`, painted from the same texture.
 - l1-hall, 558807b: tower, hall, hall-roof, door-hall, mill, sails, light; far versions of tower, hall, mill, sails, light. hall-roof has a ceiling.
 - l1-trees, a4da0c9: oak, pine, birch, old, snag, briar, bush; far versions of all but bush.
+- l1-stones, 2d0aaf8: walls, pillar, stub, plinth, menhir, rocks, bridge, pier, fence, sign, gate; far versions of wall-long, wall-end, rock-c, bridge, pier, gate.
