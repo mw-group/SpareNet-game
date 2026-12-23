@@ -1,6 +1,6 @@
 // Magpie Bridge, the river itself: the falling piece, bridges flying away, and what comes after.
 
-import type { Actor, Ctx } from '../../../../engine/api/core';
+import type { Actor, Ctx } from '../../../engine/api/core';
 import * as FX from './effects';
 import { BLUE, clamp, CREAM, easeBack, easeIn, GOLD, GREY, Group, INK, L, mix, PLUM, ROSE, Stage, TEAL } from './kit';
 import { CELL, cellX, cellY, FLOOR, hueOf, look, stoneLook, TOP } from './look';

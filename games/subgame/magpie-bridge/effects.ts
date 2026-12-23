@@ -1,6 +1,6 @@
 // What every event on the river looks like in particles: star dust, ripples, feathers, moonlight.
 // The night is dark, so most of it glows. Everything drifts like water and fades softly; nothing flickers.
-import type { ParticleDef } from '../../../../engine/api/fx';
+import type { ParticleDef } from '../../../engine/api/fx';
 
 /** A stone of the bridge turns into light. */
 export const lit = (hue: string): ParticleDef[] => [

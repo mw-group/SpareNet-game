@@ -6,12 +6,7 @@
 // The player looks at the piece in hand only and may place it anywhere it can be moved to; a "tired"
 // player puts one piece in four down at random. Falling speed is not part of this check.
 
-import { registerHooks } from 'node:module';
-
-registerHooks({
-  resolve: (name, context, next) => next(/engine\/api\/\w+$/.test(name) ? name + '.ts' : name, context),
-});
-const { COLS, LEVELS, River, ROWS, cellsOf, endless } = await import('./main.ts');
+import { COLS, LEVELS, River, ROWS, cellsOf, endless } from './rules.ts';
 
 const games = Number(process.argv[2] ?? 100);
 

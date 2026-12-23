@@ -1,6 +1,6 @@
 // Magpie Bridge, pieces shared by the scenes: the night sky, magpies, panels, the saved progress.
 
-import type { Actor, Ctx } from '../../../../engine/api/core';
+import type { Actor, Ctx } from '../../../engine/api/core';
 import * as FX from './effects';
 import { CREAM, Group, H, INK, L, Stage, W } from './kit';
 import { look } from './look';

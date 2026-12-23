@@ -1,8 +1,8 @@
 // Magpie Bridge, the tools of the scenes: colours, layers, groups of pictures, animation, buttons.
 
-import type { Actor, Ctx } from '../../../../engine/api/core';
-import { fx, type Fx } from '../../../../engine/api/fx';
-import { skin, type Skin } from '../../../../engine/api/skin';
+import type { Actor, Ctx } from '../../../engine/api/core';
+import { fx, type Fx } from '../../../engine/api/fx';
+import { skin, type Skin } from '../../../engine/api/skin';
 import { EDGES, SIZES, type Part } from './look';
 import { pick, WORDS, type Lang, type Line } from './words';
 
