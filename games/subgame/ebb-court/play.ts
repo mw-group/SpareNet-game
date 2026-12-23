@@ -191,7 +191,8 @@ function sheet(ctx: Ctx, g: Game): void {
 
 function pause(ctx: Ctx, g: Game): void {
   if (g.page || g.ended) return;
-  const l = g.lang, p = (g.page = new Page(ctx, 150)), close = (): void => { p.clear(); g.page = null; };
+  const l = g.lang, p = (g.page = new Page(ctx, 150)), close = (): void => { p.clear(); g.page = null; ctx.platform.mayLeave(false); };
+  ctx.platform.mayLeave(true);
   p.add(rect(ctx, 0, 0, 1500, 900, '#0e1838', 146)).alpha = 0.45;
   p.plate(0, 0, 400, 320); p.text(0, 116, TEXT[g.link ? 'menu' : 'pause'][l], 32);
   p.button(0, 52, 280, 58, TEXT.resume[l], close, 'primary');
@@ -215,7 +216,7 @@ export const play: SceneDef = {
   },
   update(ctx, dt) {
     const g = now; if (!g) return;
-    if (ctx.input.pressed('pause') && !g.ended) { if (g.page) { g.page.clear(); g.page = null; } else pause(ctx, g); }
+    if (ctx.input.pressed('pause') && !g.ended) { if (g.page) { g.page.clear(); g.page = null; ctx.platform.mayLeave(false); } else pause(ctx, g); }
     g.page?.focus.update();
     if (now !== g) return;
     const { match: m, link } = g;
@@ -245,7 +246,7 @@ export const play: SceneDef = {
     const learn = m.score[0] + m.score[1] < 3 && !g.ended; for (const h of g.hints) h.a.visible = learn && h.on === ctx.input.device;
     g.board.update(); serveBar(ctx, g);
     if (g.say && (g.say.t -= dt) <= 0) { const a = g.say.a; g.say = null; void a.tween({ alpha: 0 }, 0.25).then(() => { if (a.alive) a.kill(); }); }
-    if (m.phase === 'over' && !g.ended) { g.wait += dt; if (g.wait > 1.2) { g.ended = true; g.page?.clear(); g.page = null; if (link) { closed(link.round.seed); link.finish(); } sheet(ctx, g); } }
+    if (m.phase === 'over' && !g.ended) { g.wait += dt; if (g.wait > 1.2) { g.ended = true; g.page?.clear(); g.page = null; ctx.platform.mayLeave(false); if (link) { closed(link.round.seed); link.finish(); } sheet(ctx, g); } }
   },
   leave() { now = null; },
 };
