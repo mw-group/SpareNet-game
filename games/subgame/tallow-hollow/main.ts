@@ -13,6 +13,7 @@
 // figures.ts which motion the dead make when
 // scene.ts   what is seen of the rules
 // effects.ts particles
+// sounds.ts  which sound belongs to what happens
 // hud.ts     health, ammunition, goal, radio
 // kit.ts     words, buttons and panels on the flat screen
 // menu.ts    the settings
@@ -27,6 +28,7 @@ import { settings } from './menu';
 import { FILES } from './models';
 import { playScene, type PlayData, type Saved } from './play';
 import type { Level } from './rules';
+import { MUSIC, SOUNDS } from './sounds';
 
 function titleScene(ctx: Ctx): void {
   const s = new Screen(ctx);
@@ -57,17 +59,13 @@ function levels(s: Screen, done: () => void): Panel {
   return p;
 }
 
-const SOUNDS = ['tap', 'shot-pistol', 'shot-coach', 'arc', 'reload-pistol', 'reload-coach', 'click', 'swing', 'hit', 'clink', 'crack', 'melt', 'burst', 'splash', 'moan', 'moan-high', 'roar', 'bubble', 'hurt', 'find', 'heal', 'take', 'door', 'gate', 'locked', 'steam', 'kindle', 'paper', 'goal', 'radio', 'step', 'win', 'lose'];
-const MUSIC = ['title', 'town', 'works', 'tower', 'boss'];
-const files = (names: string[], pre = ''): Record<string, string> => Object.fromEntries(names.map((n) => [n, pre + n + '.wav']));
-
 export default defineGame({
   screen: { width: W, height: H, orientation: 'landscape' },
   assets: {
     images: IMAGES,
     models: FILES,
-    sounds: files(SOUNDS),
-    music: files(MUSIC, 'music-'),
+    sounds: SOUNDS,
+    music: MUSIC,
     fonts: { sign: 'sign.ttf', 'sign-zh': 'sign-zh.ttf', body: 'body.ttf' },
   },
   actions: {

@@ -7,8 +7,9 @@ import { L, Panel, prefsOf, Screen } from './kit';
 import { CREAM, INK, PALE, W } from './look';
 import { AREAS, areaOf } from './maps';
 import { settings } from './menu';
-import { alive, FOES, fresh, ORDER, still, TOUGH, World, type Event, type Gun, type Level, type State, type Wish } from './rules';
+import { alive, FOES, fresh, ORDER, still, World, type Event, type Gun, type Level, type State, type Wish } from './rules';
 import { View } from './scene';
+import { Ears } from './sounds';
 import { NOTES } from './words';
 
 export interface PlayData { area?: string; level?: Level; from?: State['player']; saved?: State; tally?: Tally }
@@ -20,51 +21,19 @@ const STEP = 1 / 60;
 const RAD = Math.PI / 180;
 
 export function playScene(): { enter(ctx: Ctx, data?: unknown): void; update(ctx: Ctx, dt: number): void } {
-  let world: World, view: View, hud: Hud, s: Screen, tally: Tally, prefs = prefsOf;
+  let world: World, ears: Ears, view: View, hud: Hud, s: Screen, tally: Tally, prefs = prefsOf;
   /** wait: until the first touch or click. note: a paper is held up. panel: a menu lies over the picture. */
   let mode: 'wait' | 'run' | 'note' | 'panel' | 'over' = 'wait', panel: Panel | null = null;
   let sign: ReturnType<Screen['sign']> | null = null;
   let touch = false, wasCaught = false, latch = false, pressedAt = -1, set = { turn: 1, bob: false, help: true };
-  let rest = 0, tired = 0, steps = 0, reloadAt = -1, hum = 0, hidden: Panel | null = null;
+  let rest = 0, tired = 0, bossOn = false, hidden: Panel | null = null;
   let pending: Wish = still();
-
-  const sound = (ctx: Ctx, e: Event): void => {
-    const p = world.s.player, near = (x: number, z: number): number => Math.max(0, 1 - Math.hypot(x - p.x, z - p.z) / 24);
-    const at = (name: string, x: number, z: number, volume = 1): void => { const v = near(x, z) * volume; if (v > 0.03) ctx.audio.play(name, { volume: v, rate: ctx.random.range(0.94, 1.06) }); };
-    const foe = 'foe' in e ? world.s.foes[e.foe] : null;
-    if (e.t === 'shot') ctx.audio.play('shot-' + e.gun, { volume: 0.7, rate: ctx.random.range(0.97, 1.03) });
-    else if (e.t === 'strike') ctx.audio.play('swing', { volume: 0.6 });
-    else if (e.t === 'reload') ctx.audio.play('reload-' + e.gun, { volume: 0.7 });
-    else if (e.t === 'swap' || e.t === 'loaded') ctx.audio.play('click', { volume: 0.5 });
-    else if (e.t === 'hit') at(e.wax ? 'clink' : 'hit', e.x, e.z, 0.8);
-    else if (e.t === 'wall') {
-      if (/^(lantern|bell|lamppost)$/.test(e.what)) ctx.audio.play('clink', { volume: near(e.x, e.z) * 0.5, rate: e.what === 'bell' ? 0.5 : 0.85 });
-      else if (e.prop >= 0 && world.area.props[e.prop].what in TOUGH) at('hit', e.x, e.z, 0.4);
-    } else if (e.t === 'broke') { if (e.what === 'crate') at('crack', e.x, e.z, 0.7); }
-    else if (e.t === 'crack') at('crack', foe!.x, foe!.z);
-    else if (e.t === 'dead') at('melt', foe!.x, foe!.z, 0.8);
-    else if (e.t === 'burst') at('burst', e.x, e.z);
-    else if (e.t === 'splash') at('splash', e.x, e.z, 0.9);
-    else if (e.t === 'throw') at('swing', e.x, e.z);
-    else if (e.t === 'wake') at(foe!.kind === 'chandler' ? 'roar' : foe!.kind === 'drip' ? 'moan-high' : 'moan', foe!.x, foe!.z, 0.8);
-    else if (e.t === 'rise') at('bubble', foe!.x, foe!.z, 0.8);
-    else if (e.t === 'swing') at('swing', foe!.x, foe!.z, 0.7);
-    else if (e.t === 'phase') ctx.audio.play('roar', { volume: 0.8 });
-    else if (e.t === 'hurt') ctx.audio.play('hurt', { volume: 0.6 });
-    else if (e.t === 'take') ctx.audio.play(e.what.startsWith('gun') || e.what.startsWith('key') ? 'find' : e.what === 'heal' ? 'heal' : 'take', { volume: 0.6 });
-    else if (e.t === 'door') ctx.audio.play(world.area.doors[e.door].look === 'wax' ? 'melt' : world.area.doors[e.door].look === 'wood' ? 'door' : 'gate', { volume: 0.7 });
-    else if (e.t === 'locked') ctx.audio.play('locked', { volume: 0.6 });
-    else if (e.t === 'flag') ctx.audio.play(e.what.startsWith('valve') ? 'steam' : 'kindle', { volume: 0.7 });
-    else if (e.t === 'candle') ctx.audio.play('kindle', { volume: 0.7 });
-    else if (e.t === 'note') ctx.audio.play('paper', { volume: 0.6 });
-    else if (e.t === 'goal') ctx.audio.play('goal', { volume: 0.4 });
-  };
 
   const store = (ctx: Ctx): void => ctx.save.set('candle', { state: world.copy(), tally: tally } satisfies Saved);
   const total = (): Tally => ({ time: tally.time + world.s.time, kills: tally.kills + world.s.kills, deaths: tally.deaths });
 
   const handle = (ctx: Ctx, e: Event): void => {
-    sound(ctx, e);
+    ears.hear(e);
     view.on(e);
     if (e.t === 'hit') { const f = world.s.foes[e.foe]; hud.hit(e.head, !alive(f)); }
     else if (e.t === 'hurt') hud.wound(e.amount, e.x, e.z);
@@ -123,7 +92,7 @@ export function playScene(): { enter(ctx: Ctx, data?: unknown): void; update(ctx
     const won = over === 'won';
     hud.hush();
     ctx.audio.music(null, { fade: 1.2 });
-    ctx.audio.play(won ? 'win' : 'lose', { volume: 0.7 });
+    ctx.audio.play(won ? 'win' : 'lose', { volume: won ? 0.8 : 0.65 });
     ctx.platform.event('level_end', { won: won, area: world.area.id, level: world.s.level, time: Math.round(t.time) });
     if (won) { ctx.save.set('candle', null); ctx.save.set('won', Math.max(ctx.save.get('won', -1), world.s.level)); }
     ctx.time.after(won ? 2.6 : 1.2, () => {
@@ -148,12 +117,13 @@ export function playScene(): { enter(ctx: Ctx, data?: unknown): void; update(ctx
       tally = d.tally ?? { time: 0, kills: 0, deaths: 0 };
       world = new World(area, state, () => ctx.random.next());
       set = prefs(ctx);
+      ears = new Ears(ctx, world);
       view = new View(ctx, s, area, world);
       hud = new Hud(s, world, view, () => pause(ctx));
       // The start of an area counts as a candle.
       if (!d.saved) store(ctx);
       const boss = world.s.foes.some((f) => f.kind === 'chandler' && f.state !== 'idle' && alive(f));
-      ctx.audio.music(boss ? 'boss' : area.id, { volume: 0.4, fade: 1.5 });
+      ctx.audio.music(boss ? 'boss' : area.id, { volume: 0.38, fade: 1.5 });
       s.fx.emitter(E.motes, { x: 0, y: 0, rate: 3 });
       const title = (sign = s.sign(0, 185, s.say(area.id), 60, CREAM, L.hud + 3));
       void s.run(1, (k) => { title.alpha = 1 - k; }, 2.6).then(() => { if (title.alive) title.kill(); });
@@ -207,14 +177,11 @@ export function playScene(): { enter(ctx: Ctx, data?: unknown): void; update(ctx
           for (const e of list) handle(ctx, e);
           if (world.s.over) finish(ctx);
         }
-        // Steps on the ground, and the hum of the lamp.
-        steps += len > 0.2 ? dt * (pending.run ? 2.9 : 2.1) : 0;
-        if (steps >= 1) { steps -= 1; ctx.audio.play('step', { volume: 0.22, rate: ctx.random.range(0.9, 1.1) }); }
-        hum -= dt;
-        if (p.gun === 'arc' && pending.fire && p.ammo.arc > 0 && hum <= 0) { hum = 0.2; ctx.audio.play('arc', { volume: 0.35 }); }
+        // Steps on the ground, the hum of the lamp, voices in the dark.
+        ears.update(dt, len, pending.run, p.gun === 'arc' && pending.fire && p.ammo.arc > 0);
         const boss = world.s.foes.find((f) => f.kind === 'chandler');
-        if (boss && boss.state !== 'idle' && alive(boss) && reloadAt < 0) { reloadAt = 1; ctx.audio.music('boss', { volume: 0.45, fade: 1 }); }
-        if (!boss || boss.state === 'idle') reloadAt = -1;
+        if (boss && boss.state !== 'idle' && alive(boss) && !bossOn) { bossOn = true; ctx.audio.music('boss', { volume: 0.42, fade: 1 }); }
+        if (!boss || boss.state === 'idle') bossOn = false;
       }
       view.update(mode === 'run' || mode === 'over' ? dt : 0, set.bob, mode === 'run' && pending.fire);
       hud.sync(mode === 'run' || mode === 'over' ? dt : 0, touch);

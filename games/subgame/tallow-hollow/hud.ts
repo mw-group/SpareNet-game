@@ -157,7 +157,7 @@ export class Hud {
       const text = this.queue.shift()!;
       s.set(this.line, text);
       this.talk = 2.4 + text.length * (s.lang === 'en' ? 0.055 : 0.14);
-      s.ctx.audio.play('radio', { volume: 0.5 });
+      s.ctx.audio.play('radio', { volume: 0.45 });
     }
     const talking = this.talk > 0;
     // Below the middle a thumb would lie on it, so with touch it moves up.
