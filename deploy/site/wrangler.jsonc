@@ -16,7 +16,7 @@
     "run_worker_first": true
   },
   // release.mjs adds the database_id after it has created the database.
-  "d1_databases": [{ "binding": "DB", "database_name": "game-db" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "game-db", "database_id": "17cb6adf-bef9-408e-ae27-1a5f9f63b711" }],
   "vars": {
     // "on": visitors must enter GATE_USER / GATE_PASS (both are secrets). "off": the site is public.
     "GATE": "on"
