@@ -1,0 +1,6 @@
+{
+  "title": { "from": "titan", "to": "fonts/title.ttf" },
+  "title-ja": { "from": "rocknroll", "to": "fonts/title-ja.ttf" },
+  "title-zh": { "from": "zcoolkuaile", "to": "fonts/title-zh.ttf" },
+  "text": { "from": "lxgwwenkai", "to": "fonts/text.ttf" }
+}

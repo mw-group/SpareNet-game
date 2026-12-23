@@ -64,6 +64,7 @@ export class Sim {
   /** Seconds since the ball reached the pins; -1 before. */
   since = -1;
   done = false;
+  private calm = 0;
 
   /** `standing`: which pins are up; `at`: where they stand, if not on their spots. */
   constructor(standing: boolean[] = Array(10).fill(true), at: [number, number][] = SPOTS) {
@@ -77,7 +78,7 @@ export class Sim {
     b.vz = t.speed / Math.sqrt(1 + t.aim * t.aim); b.vx = b.vz * t.aim; b.vy = 0;
     // It leaves the hand turning a little less than it rolls; the side spin only grips behind the oil.
     b.wx = (b.vz / BALL_R) * 0.45; b.wy = 0; b.wz = t.spin * 22;
-    this.time = 0; this.since = -1; this.done = false;
+    this.time = 0; this.since = -1; this.calm = 0; this.done = false;
   }
 
   /** Whether a pin counts as standing. */
@@ -111,8 +112,10 @@ export class Sim {
     if (this.since < 0) { if (b.z > HEAD - 0.12) this.since = 0; } else this.since += STEP;
     if (this.since > 1.2 && (b.pit || b.z > DECK_END)) {
       let quiet = true;
-      for (const p of pins) if (!p.gone && !p.still && p.z < DECK_END && p.rest < 0.25) quiet = false;
-      if (quiet || this.since > 6) this.done = true;
+      // A pin that still stands has to settle; fallen ones only have to be slow, nobody waits for their last trembling.
+      for (const p of pins) if (!p.gone && !p.still && p.z < DECK_END && (p.uy > 0.7 ? p.rest < 0.25 : p.vx * p.vx + p.vy * p.vy + p.vz * p.vz > 0.06)) quiet = false;
+      this.calm = quiet ? this.calm + STEP : 0;
+      if (this.calm > 0.2 || this.since > 6) this.done = true;
     }
     if (this.time > 25) this.done = true;
   }
