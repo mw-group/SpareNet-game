@@ -8,13 +8,20 @@ import bpy
 here = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [here, os.path.join(here, "..", "..", "art-tool", "blender")]
 import sculpt as S  # noqa: E402
+import people  # noqa: E402
 from people import person, resident_moves  # noqa: E402
+
+# Several of them stand together on a phone, so a person has about 1300 triangles: body, head, and eyes with brows and mouth.
+BODY, SKULL, MARKS = 640, 440, 220
 
 
 def resident(name, look):
     """A maker for someone who stands and talks; `look` is what person() of people.py wants to know."""
     def make():
-        arm = person(dict(look, name=name, faces=1300))
+        bake = people.bake
+        people.bake = lambda clay, part, step, faces, **k: bake(clay, part, step, MARKS if part == "marks" else faces, **k)
+        arm = person(dict(dict(faces=BODY, skull=SKULL), name=name, **look))
+        people.bake = bake
         resident_moves(arm)
         return arm, [("idle", 0, 40), ("talk", 0.4, 20), ("wave", 0.25, 0)], 2.3, 0.9
     return make
