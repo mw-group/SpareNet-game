@@ -186,7 +186,7 @@ function sheet(ctx: Ctx, g: Game): void {
 /** The end of a tour. */
 function standing(ctx: Ctx, g: Game, points: number[]): void {
   const { setup, lang: l } = g, order = points.map((_, i) => i).sort((a, b) => points[b] - points[a]);
-  g.page?.clear();
+  g.page?.clear(); ctx.platform.mayLeave(false);
   const p = (g.page = new Page(ctx, 150)), top = 40 + order.length * 20 + 60;
   p.add(rect(ctx, 0, 0, 1500, 900, '#1a2036', 146)).alpha = 0.38;
   p.plate(0, 0, 520, top * 2);
@@ -208,7 +208,8 @@ function who(g: Game, i: number): string {
 
 function pause(ctx: Ctx, g: Game): void {
   if (g.page || g.ended) return;
-  const l = g.lang, p = (g.page = new Page(ctx, 150)), close = (): void => { p.clear(); g.page = null; };
+  const l = g.lang, p = (g.page = new Page(ctx, 150)), close = (): void => { p.clear(); g.page = null; ctx.platform.mayLeave(false); };
+  ctx.platform.mayLeave(true);
   p.add(rect(ctx, 0, 0, 1500, 900, '#1a2036', 146)).alpha = 0.45;
   p.plate(0, 0, 380, 330);
   p.text(0, 122, TEXT[g.link ? 'menu' : 'pause'][l], 30);
@@ -247,7 +248,7 @@ export const race: SceneDef = {
   update(ctx, dt) {
     const g = now; if (!g) return;
     const { race: r, view, link, setup } = g;
-    if (ctx.input.pressed('pause') && !g.ended) { if (g.page) { g.page.clear(); g.page = null; } else { pause(ctx, g); return; } }
+    if (ctx.input.pressed('pause') && !g.ended) { if (g.page) { g.page.clear(); g.page = null; ctx.platform.mayLeave(false); } else { pause(ctx, g); return; } }
     g.page?.focus.update();
     if (now !== g) return;
     // A window stops the race, but not one with friends.
