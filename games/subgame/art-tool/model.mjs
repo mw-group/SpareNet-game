@@ -1,10 +1,13 @@
 // Lets the installed Codex CLI (the owner's subscription, no API) make 3D models with Blender, one run per model:
 //   node games/subgame/art-tool/model.mjs <brief ...> [--again "what to do better"]
-// A brief is art-tool/models/<name>.json: { what, size, thin, triangles, far, keep, sheet, refs: [paths from games/subgame] }.
+// A brief is art-tool/models/<name>.json: { game, what, size, thin, gap, triangles, far, keep, sheet, refs: [paths from games/subgame] }.
+// A set of things that belong together is made in one run and shares one texture, so that the game can draw them at once:
+// the brief then has models: [{ name, what, triangles, far? }] besides "what", which tells what they have in common.
+// Good examples: models/courier.json (figure with the old skeleton and motions), models/village-house.json.
 // Codex works and writes only in art-tool/build/codex-model/<name>/ (prompt.txt, run.log, make.py, out/).
 // Blender cannot start inside Codex's sandbox (it finds no graphics device and crashes), so Codex puts a request into jobs/ and
 // this program starts Blender, in a sandbox of its own: it writes only in the model's folder, has no network and cannot read keys.
-// The owner allowed that for the models in ALLOWED only; ask him before adding one.
+// The owner allowed that for the games in ALLOWED only (12-24 01:17, on a decision card); ask him before adding one.
 // Afterwards faces.mjs and a look in the game decide; nothing is copied into a game from here.
 import { spawn } from 'node:child_process';
 import { copyFileSync, createWriteStream, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs';
@@ -17,8 +20,14 @@ const args = process.argv.slice(2), at = args.indexOf('--again');
 const again = at >= 0 ? args.splice(at, 2)[1] : undefined;
 if (!args.length) { console.error('Usage: node model.mjs <brief ...> [--again "..."]'); process.exit(2); }
 
-const ALLOWED = ['courier', 'village-house'];
-if (args.some((a) => !ALLOWED.includes(a))) { console.error('Not allowed by the owner yet: ' + args.filter((a) => !ALLOWED.includes(a)).join(', ')); process.exit(2); }
+const ALLOWED = ['bramblepost'];
+const brief = (name) => ({ name, ...JSON.parse(readFileSync(join(here, 'models', name + '.json'), 'utf8')) });
+for (const a of args) if (!ALLOWED.includes(brief(a).game)) { console.error('Not allowed by the owner yet: ' + a); process.exit(2); }
+
+const files = (b) => (b.models ?? [{ name: b.name, far: b.far }]).flatMap((m) => [m.name + '.glb', ...(m.far ? [m.name + '-far.glb'] : [])]);
+const list = (b) => (b.models ? `\nTHE MODELS OF THIS SET\n${b.models.map((m) => `- ${m.name}: ${m.what} At most ${m.triangles} triangles.${m.far ? ' Far version: ' + m.far : ''}`).join('\n')}\nThey are one family: same hand, same materials. ALL files of the set use ONE and the same texture image (the same bytes and the
+same places in it), so that the engine can draw them together. Each stands alone on its own origin like its reference file of the
+same name, and has the same outer size within 5 percent, because the game's walls and paths follow the old shapes.\n` : '');
 
 const rules = (b, refs) => `You are the lead 3D artist of a small studio. Make one finished game model with Blender, at the quality of a
 polished commercial stylised adventure game. The present model in the game looks like simple solids stuck together; yours must
@@ -26,7 +35,7 @@ look like one designed, sculpted thing. Look at your own renders and improve unt
 
 WHAT IT IS
 ${b.what}
-
+${list(b)}
 HOW IT IS SEEN
 A bright, friendly 3D world on phones and computers, unlit: the engine shows exactly the colours of the file, no lights, no normal
 maps, no roughness. All light, shade, material feel and fine detail must be painted or baked into the colour texture.
@@ -39,13 +48,13 @@ HOW IT MUST BE BUILT (checked by a program afterwards)
   ${b.gap} while facing the same way. No hidden faces inside or underneath others: delete them.
 - Small detail (joints, planks, seams, stitches, buttons, strands of hair) belongs in the texture, not in tiny geometry.
   Triangles are for the silhouette. Nothing thinner than ${b.thin} in geometry.
-- At most ${b.triangles} triangles. One colour texture (Base Color) of at most 1024 x 1024, PNG or JPEG inside the file, with good
+- ${b.models ? 'Triangles: as listed above.' : `At most ${b.triangles} triangles.`} One colour texture (Base Color) of at most 1024 x 1024, JPEG of high quality inside the file (PNG only
+  where parts are cut out by transparency), with good
   use of its area and at least 8 pixels of margin between islands: the engine makes smaller versions of it for far away.
-- A second file for far away: ${b.far}
-- 1 unit = 1 metre, standing on the origin, front towards Blender's -Y, exported as .glb with +Y up, transforms applied, no
+${b.far ? `- A second file for far away: ${b.far}\n` : ''}- 1 unit = 1 metre, standing on the origin, front towards Blender's -Y, exported as .glb with +Y up, transforms applied, no
   Draco, no lamps, no cameras, no shape keys, with normals and UVs, no vertex colours (they would multiply).
 - Material names decide how the engine draws: a name ending in _shine ignores the colour of the hour; plain names are solid.
-${b.keep}
+${b.keep ?? ''}
 
 HOW TO WORK
 - Start Blender only like this: node blender.mjs make.py [arguments after --]
@@ -62,8 +71,8 @@ HOW TO WORK
 - Reference files (role, size and what must fit; do NOT copy their simple shapes): ${refs.join(', ')}
 
 DELIVER in out/
-- ${b.name}.glb and ${b.name}-far.glb
-- sheet.png: one picture, 1600 wide, front / side / back / three quarters, unlit as in the game${b.sheet ?? ''}
+- ${files(b).join(', ')}
+- sheet.png: one picture, 1600 wide, ${b.models ? 'every model of the set from two sides, with its name' : 'front / side / back / three quarters'}, unlit as in the game${b.sheet ?? ''}
 - notes.md: triangles, texture size, number of loose shells, what you are not satisfied with (honest, short)
 `;
 
@@ -100,7 +109,7 @@ function serve(dir) {
 }
 
 const run = (name) => new Promise((done) => {
-  const b = { name, ...JSON.parse(readFileSync(join(here, 'models', name + '.json'), 'utf8')) };
+  const b = brief(name);
   const dir = join(here, 'build/codex-model', name);
   mkdirSync(join(dir, 'out'), { recursive: true });
   mkdirSync(join(dir, 'refs'), { recursive: true });
@@ -116,6 +125,6 @@ const run = (name) => new Promise((done) => {
   child.stdout.pipe(log); child.stderr.pipe(log);
   child.stdin.end(prompt);
   child.on('error', (e) => { console.error(e.message); done(1); });
-  child.on('exit', (code) => { stop(); console.log(name, 'exit', code, existsSync(join(dir, 'out', name + '.glb')) ? 'model there' : 'NO MODEL'); done(code ?? 1); });
+  child.on('exit', (code) => { stop(); console.log(name, 'exit', code, files(b).every((f) => existsSync(join(dir, 'out', f))) ? 'all files there' : 'FILES MISSING: ' + files(b).filter((f) => !existsSync(join(dir, 'out', f))).join(' ')); done(code ?? 1); });
 });
 process.exit((await Promise.all(args.map(run))).some(Boolean) ? 1 : 0);

@@ -1,0 +1,41 @@
+# New models for Bramblepost, made by Codex with Blender
+
+The user saw two samples (/play/modelcompare/, left the present ones) and chose on 12-24 01:17 JST: change the whole of this game to
+the new kind, then decide about the other games. His words: models must not be "a few blocks and balls stacked together"; the
+flicker is to be solved in the models. His permission for Codex to run Blender covers THIS GAME ONLY.
+
+## Tool
+`node games/subgame/art-tool/model.mjs <brief ...> [--again "what to do better"]` (read its head). Briefs: `art-tool/models/<name>.json`.
+Samples of a brief: `courier.json` (figure, keeps the old skeleton and motions), `village-house.json` (building with a far version).
+A set (`models: [...]`) makes several things in one run with ONE shared texture. A run takes about 25 minutes. Results and log:
+`art-tool/build/codex-model/<brief>/`. Keep the scripts and concept pictures of an accepted run in `art-tool/models/<brief>/`, as with
+the samples. Never start Blender for Codex in another way; never write "xhigh" lower to save use: the user has plenty.
+
+## Style, the same everywhere
+Give every brief the two sample pictures as references of style: `art-tool/models/courier/concept.png` and
+`art-tool/models/village-house/concept.png`, and say so in "what": rounded, sculpted, hand-painted, warm light from above left baked in,
+plum purple, honey yellow, red, teal, fieldstone. Each land keeps its own colours (region2.md to region5.md, art.md).
+Say what a thing IS and what it is for, never which shapes to put together.
+
+## Budgets
+- Triangles: hero 6000, talkers 3500, common foes 2500, the last foe 6000 per part at most in view, houses 2500 (far 150), props 100 to 800.
+  The picture as a whole stays under 100k triangles and 130 draws; forecourt of land 5 comes down from 134k.
+- Textures: JPEG inside the file. One texture per set; at most four sets of things per land, 1024 each. Figures 512 to 1024 each.
+  New download per land at most 3 MB more than now, at most 1 MB more before the title.
+- Same names, sizes, origins, bones, motions, hideable parts and holders as the old file, so that rules, walls and shapes*.ts stay as they are.
+
+## Sets (one row = one run; order from top to bottom; land 1 first)
+| Who | Runs |
+|---|---|
+| 03, buildings and things, three runs at once | L1 houses and station (house-b, house-c, station, hut, stall, with far versions); L1 hall and tower (hall, hall-roof, door-hall, tower, light, mill, sails); L1 trees (oak, pine, birch, old, snag, stump, bush, far-*); L1 stones and walls (wall-*, plinth, pillar, stub, menhir, rock-*, bridge, gate, pier, sign, fence); L1 plants (flower-*, wheat, cabbage, mead, fern, reed, tuft, hay, bloom, briar); L1 things (letterbox, chest*, crate, cart, well, bell*, dummy, kite, horn). Then the same way lands 2, 3, 4, 5. |
+| 07, people and foes, two runs at once, one figure per run | odila, tobit, pim, hanne, runa, ansgar, maren; the foes of land 1; then people and foes land by land; last the Unopened (m5-arm, m5-hand, m5-heart, m5-thorn, m5-page). |
+| 10, putting them in | textured models in the blocks, hero and house-a first, then every accepted set; look, speed, flicker, download size. |
+
+## A set is accepted when
+1. faces.mjs: "always" 0; "far" explained or 0.
+2. You looked at sheet.png and at the model in the game's light beside the hero, and it belongs to the same world as the samples. If
+   not: `--again` with concrete words. Two rounds are normal.
+3. Figures: every motion looked at in at least one moment, nothing tears; names and lengths equal to the old file.
+4. Committed (scripts, concept, glb in the game's assets), and its row here marked with the commit.
+
+The old files stay in git. Do not list, publish or push anything new. Only this game.

@@ -1,4 +1,5 @@
 {
+  "game": "bramblepost",
   "what": "A village house in a cosy green valley, in an open world adventure about delivering lost letters. One and a half storeys, warm plastered walls with a slight storybook lean, a fieldstone base, dark timber at the corners and gable, a thick, softly sagging plum purple shingle roof with a ridge that curves a little, a stone chimney, a round-topped blue front door with a letter slot and a stone step, shuttered windows with flower boxes, some ivy climbing one corner. It looks lived in and loved, with a clear, charming silhouette from every side.",
   "size": "The player walks around it, seen from 2 metres (door, windows) up to 100 metres (a landmark on the horizon). It must stay calm when the camera moves: nothing thin or busy that breaks into dancing pixels from afar.",
   "thin": "6 cm",
