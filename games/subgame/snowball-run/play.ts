@@ -439,8 +439,9 @@ export class Play {
     this.tap();
     m.plate(0, 0, W * 3, H * 2, '#101a38b0', 0);
     m.board(0, 52, 470, 440);
+    this.ctx.platform.mayLeave(true);
     m.title(0, 196, w.pause, 50);
-    m.button(0, 100, 350, 80, 'main', () => { this.tap(); m.close(); this.menu = null; this.from = null; }, w.resume, 30);
+    m.button(0, 100, 350, 80, 'main', () => { this.tap(); m.close(); this.menu = null; this.from = null; this.ctx.platform.mayLeave(false); }, w.resume, 30);
     m.button(0, 10, 350, 74, 'side', () => { this.tap(); this.ctx.goto('play', this.level); }, w.retry);
     m.button(0, -76, 350, 74, 'side', () => { this.tap(); this.ctx.goto('map'); }, w.home);
   }
