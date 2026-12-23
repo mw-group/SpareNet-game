@@ -6,6 +6,7 @@ Writes assets/isle-<id>.glb: one object for everything that takes the light of t
 (windows, lamps along the strip), which the game shows from dusk on. The 0 of a model is the middle of its island at sea level;
 the scale is ten metres to the unit, as in the game's picture.
 A run over all islands also writes solids.ts, the places and sizes of what can be flown into; `--solids` writes only that.
+Afterwards `python3 ../../windbend/blender/pack.py ../assets/*.glb` makes the files light (a third of the size).
 """
 
 import json

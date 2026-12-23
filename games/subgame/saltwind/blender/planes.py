@@ -4,6 +4,7 @@
 
 Writes assets/<name>.glb. The nose looks along z, 0 is the middle of the aeroplane, one unit is a metre. A cockpit is
 seen from inside: its 0 is the pilot's eye. The pieces that fly about after a crash (bit-...) turn round their own middle.
+Afterwards `python3 ../../windbend/blender/pack.py ../assets/*.glb` makes the files light (a third of the size).
 """
 
 import math
