@@ -2,7 +2,7 @@
 // the pager and toasts. No browser-native select, confirm or alert is used anywhere.
 
 import { Check, ChevronDown, ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { useT } from './i18n';
 import { useSettings } from './store/settings';
@@ -202,12 +202,27 @@ export function Select({ value, options, onChange, label, up, className }: {
 
 // ───────── Modal ─────────
 
+/**
+ * Where dialogs and toasts are put. While one part of the page fills the screen (a game in full screen), the browser
+ * shows nothing outside that part, so they go inside it; otherwise at the end of the page.
+ */
+const fullScreenPart = (): Element | null => document.fullscreenElement ?? (document as { webkitFullscreenElement?: Element | null }).webkitFullscreenElement ?? null;
+function watchFullScreen(changed: () => void): () => void {
+  document.addEventListener('fullscreenchange', changed);
+  document.addEventListener('webkitfullscreenchange', changed);
+  return () => { document.removeEventListener('fullscreenchange', changed); document.removeEventListener('webkitfullscreenchange', changed); };
+}
+function usePortalRoot(): Element {
+  return useSyncExternalStore(watchFullScreen, fullScreenPart) ?? document.body;
+}
+
 /** A dialog that is also a form: Enter submits, Esc or a click on the backdrop closes. */
 export function Modal({ title, onClose, onSubmit, children, footer, wide }: {
   title: string; onClose: () => void; onSubmit?: () => void; children: ReactNode; footer?: ReactNode; wide?: boolean;
 }) {
   const t = useT();
   const downOnBackdrop = useRef(false);
+  const root = usePortalRoot();
   useEffect(() => {
     const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
     document.addEventListener('keydown', esc);
@@ -229,7 +244,7 @@ export function Modal({ title, onClose, onSubmit, children, footer, wide }: {
         {footer && <div className="flex flex-wrap justify-end gap-2 border-t border-line p-4">{footer}</div>}
       </form>
     </div>,
-    document.body,
+    root,
   );
 }
 
@@ -295,6 +310,7 @@ export function toast(text: string, bad = false) {
 export function ToastHost() {
   const items = useToasts((s) => s.items);
   const drop = useToasts((s) => s.drop);
+  const root = usePortalRoot();
   return createPortal(
     <div className="safe-top-4 pointer-events-none fixed inset-x-0 z-[60] flex flex-col items-center gap-2 px-4">
       {items.map((x) => (
@@ -304,7 +320,7 @@ export function ToastHost() {
         </button>
       ))}
     </div>,
-    document.body,
+    root,
   );
 }
 
