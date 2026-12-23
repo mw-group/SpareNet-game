@@ -12,6 +12,9 @@ export const NAMES: Record<string, Line> = {
   shop: ['Peddler Osk', '行商のオスク', '货郎奥斯'], fisher: ['Old Bettan', 'ベタンじいさん', '贝坦老爹'], bell: ['The Ferry Bell', '渡しの鐘', '渡铃'], queue: ['Man in the Queue', '列の男', '排队的人'], baker: ['Hedda the Baker', 'パン屋のヘッダ', '面包师海妲'], wim: ['Wim', 'ヴィム', '维姆'], ansa: ['Ansa', 'アンサ', '安莎'], ansel: ['Master Ansel', 'アンセル師匠', '安塞尔师父'],
   ada: ['Ada', 'アダ', '艾妲'], ide: ['Ide', 'イデ', '伊德'], buyer: ['Dripping Customer', 'びしょぬれの客', '湿透的客人'], stamp: ['Stamp Toad', 'はんこ蛙', '盖章蟾蜍'], shears: ['The Great Shears', '大ばさみ', '大剪'],
   marit: ['Marit', 'マリット', '玛丽特'], aldo: ['Aldo', 'アルド', '阿尔多'], snowman: ['The Night Watch', '夜番の雪だるま', '守夜雪人'],
+  porter: ['Ulla the Porter', '門番のウラ', '门房乌拉'], gatelock: ['The Seventh Lock', '七つめの錠', '第七把锁'], hourglass: ['Hourglass', '砂時計', '沙漏'],
+  netta: ['Netta the Netmender', '網屋のネッタ', '补网的内塔'], joren: ['Old Joren', 'ヨーレンじいさん', '约伦老爹'], pim: ['Pim', 'ピム', '皮姆'], boatman: ['Boatman', '船頭', '船夫'],
+  oldbridge: ['The Old Bridge', '古い橋', '旧桥'], oath: ['The Oath Without an Owner', '主なき誓い', '无主的誓言'],
   straw: ['Old Straw', 'わらの番人', '稻草老头'],
 };
 

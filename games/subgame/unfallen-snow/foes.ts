@@ -98,7 +98,7 @@ export const FOES: Record<string, FoeDef> = {
   },
   kite: {
     name: ['Stringless Kite', '糸なし凧', '没线的风筝'], promise: ['"We\'ll fly it when it gets warmer."', '「あたたかくなったら、あげようね」', '“等天暖和了，我们去放。”'],
-    hp: 40, pic: 'f-kite', tall: 170, lift: 70, xp: 2, coins: 7,
+    hp: 40, pic: 'f-kite', tall: 170, lift: 70, xp: 1, coins: 7,
     moves: [{ k: 'hit', n: 9, at: 'weak' }, { k: 'hit', n: 6, at: 'all' }, { k: 'snag', n: 1 }],
   },
   lateletters: {
@@ -108,12 +108,75 @@ export const FOES: Record<string, FoeDef> = {
   },
   snowman: {
     name: ['The Night Watch', '夜番の雪だるま', '守夜雪人'], promise: ['"I\'ll wait here."', '「ここで待ってる」', '“我在这儿等。”'],
-    hp: 400, pic: 'f-snowman', tall: 330, xp: 10, coins: 80, boss: true, memory: 'm-snowman',
+    hp: 400, pic: 'f-snowman', tall: 330, xp: 7, coins: 80, boss: true, memory: 'm-snowman',
     told: ['Aldo came back. He lives where the light is. He was going to come out again; it was only a very long minute.', 'アルドは帰ってきたよ。あの明かりのところに住んでる。ちゃんと出ていくつもりだったって。ただ、すごく長い「すぐ」だったって。', '阿尔多回来了，就住在亮灯的那边。他本来是要出来的，只是那个“马上”，实在是长了点。'],
     moves: [
       { k: 'hit', n: 11, at: 'all' }, { k: 'hit', n: 18, at: 'turn' },
       { k: 'word', rounds: 3, want: 95, say: ['"I…will…look…for…you."', '「サガシニ……イクカラ」', '“我……去……找……你。”'], then: { all: 27 } },
       { k: 'guard', n: 20 }, { k: 'hit', n: 20, at: 'strong' }, { k: 'mend', n: 24 }, { k: 'hit', n: 14, at: 'weak' },
+    ],
+  },
+
+  // ───────── chapter 4 ─────────
+  umbrella: {
+    name: ['Borrowed Umbrella', '借りっぱなしの傘', '借走的伞'], promise: ['"I\'ll bring it back tomorrow."', '「明日、返すね」', '“明天就还你。”'],
+    hp: 62, pic: 'f-umbrella', tall: 190, lift: 30, xp: 1, coins: 9,
+    moves: [{ k: 'hit', n: 14, at: 'turn' }, { k: 'guard', n: 14 }, { k: 'hit', n: 9, at: 'all' }],
+  },
+  hourglass: {
+    name: ['Five More Minutes', 'あと五分', '再等五分钟'], promise: ['"Five more minutes, then I\'ll play with you."', '「あと五分したら、遊んであげる」', '“再等五分钟，我就陪你玩。”'],
+    hp: 96, pic: 'f-hourglass', tall: 200, xp: 2, coins: 14,
+    moves: [{ k: 'word', rounds: 3, want: 46, say: ['"Five more minutes."', '「あと五分」', '“再等五分钟。”'], then: { all: 24 } }, { k: 'mend', n: 16 }, { k: 'hit', n: 17, at: 'strong' }, { k: 'snag', n: 1 }],
+  },
+  gatelock: {
+    name: ['The Seventh Lock', '七つめの錠', '第七把锁'], promise: ['"I\'ll hold back the water."', '「水は、わたしが止める」', '“水由我来挡。”'],
+    hp: 560, pic: 'f-gatelock', tall: 340, xp: 6, coins: 110, boss: true, memory: 'm-lock',
+    told: ['The children can swim. They have been able to for a hundred years. Orla said you may rest then.', '子どもたちは、もう泳げるよ。百年もまえから。そうしたら休んでいいって、オルラが言ってた。', '孩子们都会游泳了，会了一百年了。奥拉说过，到那时你就可以休息。'],
+    moves: [
+      { k: 'guard', n: 30 }, { k: 'hit', n: 22, at: 'strong' }, { k: 'hit', n: 14, at: 'all' },
+      { k: 'word', rounds: 2, want: 105, say: ['"Not one drop. Not one step."', '「ヒトシズクモ……ヒトアシモ」', '“一滴也不行。一步……也不行。”'], then: { all: 32, knots: 2 } },
+      { k: 'hit', n: 18, at: 'turn' }, { k: 'snag', n: 2 }, { k: 'hit', n: 20, at: 'weak' },
+    ],
+  },
+  // ───────── chapter 5 ─────────
+  seat: {
+    name: ['Saved Seat', 'とっておいた席', '留着的座位'], promise: ['"I\'ll save you a seat."', '「席、とっておくね」', '“我给你占个座。”'],
+    hp: 78, pic: 'f-seat', tall: 170, xp: 2, coins: 8,
+    moves: [{ k: 'hit', n: 12, at: 'turn' }, { k: 'guard', n: 10 }, { k: 'hit', n: 14, at: 'weak' }],
+  },
+  leakboat: {
+    name: ['Leaky Boat', '水もり舟', '漏水的小船'], promise: ['"I\'ll see to it in spring."', '「春になったら直すから」', '“等开春我就修。”'],
+    hp: 120, pic: 'f-leakboat', tall: 170, xp: 3, coins: 12,
+    moves: [{ k: 'hit', n: 8, at: 'all' }, { k: 'hit', n: 17, at: 'strong' }, { k: 'mend', n: 12 }],
+  },
+  oldbridge: {
+    name: ['The Old Bridge', '古い橋', '旧桥'], promise: ['"The bridge will hold."', '「橋はもつ」', '“桥不会断。”'],
+    hp: 380, pic: 'f-oldbridge', tall: 330, xp: 7, coins: 90, boss: true, memory: 'm-oldbridge',
+    told: ['One post did hold. Number four hundred and six. A girl was hanging on to it. She is standing on that rope over there, building the next one.', '一本、もったよ。四百六番。女の子が、つかまってた。その子が、いま、あそこで、つぎの橋をつくってる。', '有一根撑住了，四百零六号。一个小姑娘抱着它活了下来。她就在那边，在造下一座桥。'],
+    moves: [
+      { k: 'hit', n: 10, at: 'all' }, { k: 'hit', n: 19, at: 'turn' },
+      { k: 'word', rounds: 2, want: 85, say: ['"Nobody falls. I will hold it all."', '「ダレモ、落トサナイ。ゼンブ、支エル」', '“谁也不会掉下去。全由我来撑。”'], then: { all: 26 } },
+      { k: 'guard', n: 20 }, { k: 'hit', n: 22, at: 'strong' }, { k: 'snag', n: 1 },
+    ],
+  },
+  halfword: {
+    name: ['Half a Word', '言いかけ', '半句话'], promise: ['"I\'ll alw…"', '「ずっと、いっし……」', '“我永远……”'],
+    hp: 60, pic: 'f-halfword', tall: 120, lift: 30, xp: 1, coins: 5,
+    moves: [{ k: 'hit', n: 12, at: 'turn' }, { k: 'snag', n: 1 }, { k: 'hit', n: 14, at: 'weak' }],
+  },
+  drawer: {
+    name: ['Stuck Drawer', '開かずの引き出し', '打不开的抽屉'], promise: ['"I\'ll explain it to you later."', '「あとで、ちゃんと説明するから」', '“以后再跟你解释。”'],
+    hp: 170, pic: 'f-drawer', tall: 200, xp: 3, coins: 14,
+    moves: [{ k: 'guard', n: 26 }, { k: 'hit', n: 26, at: 'strong' }, { k: 'hit', n: 12, at: 'all' }],
+  },
+  oath: {
+    name: ['The Oath Without an Owner', '主なき誓い', '无主的誓言'], promise: ['"What is tied here I will keep until it is fetched."', '「取りにくる日まで、わたしが預かる」', '“我替你们保管，直到有人来取。”'],
+    hp: 680, pic: 'f-oath', tall: 350, xp: 12, coins: 120, boss: true, memory: 'm-oath',
+    told: ['Master Ansel gave you away, but his fingers go on tying you every day, in the empty air. The knot-house has a keeper again. I will keep you until you are fetched.', 'アンセル師匠は、あなたたちを手ばなした。でも、あの指は、いまも毎日、何もないところで結んでるよ。結び屋には、また結び手がいる。取りにくる日まで、わたしが預かる。', '安塞尔师父放下了你们，可他的手指每天还在空气里打着你们的结。结屋又有结匠了。在有人来取以前，由我替你们保管。'],
+    moves: [
+      { k: 'hit', n: 12, at: 'all' }, { k: 'hit', n: 23, at: 'turn' }, { k: 'snag', n: 2 },
+      { k: 'word', rounds: 3, want: 165, say: ['"Nobody will ever wait again."', '「モウ、ダレモ、待タナクテイイ」', '“再也没有人需要等。”'], then: { all: 32 } },
+      { k: 'hit', n: 14, at: 'all' }, { k: 'guard', n: 26 }, { k: 'hit', n: 27, at: 'strong' }, { k: 'mend', n: 28 }, { k: 'hit', n: 20, at: 'weak' },
     ],
   },
 };

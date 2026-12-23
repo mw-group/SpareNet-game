@@ -44,4 +44,11 @@ export const GOODS: Record<string, Good> = {
   mallet3: { kind: 'weapon', who: 'doran', price: 120, gives: { power: 6 }, name: ['Ironwood Mallet', '鉄木の槌', '铁木锤'], note: ['Power +6', '力 +6', '力量 +6'] },
   coat3: { kind: 'coat', price: 90, gives: { hp: 16 }, name: ['Sledge Coat', 'そり乗りの外套', '雪橇外套'], note: ['Life +16', '体力 +16', '体力 +16'] },
   coal: { kind: 'charm', gives: { mend: 5, shell: 2 }, name: ['Warm Coal', 'あたたかい炭', '温热的煤块'], note: ['Healing +5. Covered for 2 in every round.', '回復+5。毎ラウンド、守り+2。', '治疗 +5，每回合自带 2 点防护。'] },
+  spool3: { kind: 'weapon', who: 'piri', price: 115, gives: { power: 6 }, name: ['Silver Bobbins', '銀のボビン', '银线轴'], note: ['Power +6', '力 +6', '力量 +6'] },
+  stamp3: { kind: 'weapon', who: 'pell', price: 115, gives: { power: 6 }, name: ['Express Stamp', '速達印', '加急印章'], note: ['Power +6', '力 +6', '力量 +6'] },
+  button2: { kind: 'charm', price: 95, gives: { shell: 4 }, name: ['Silver Button', '銀ボタン', '银扣子'], note: ['Covered for 4 in every round.', '毎ラウンド、守り+4。', '每回合自带 4 点防护。'] },
+  bolt: { kind: 'charm', gives: { shell: 5, hp: 8 }, name: ['Orla\'s Bolt', 'オルラのかんぬき', '奥拉的锁舌'], note: ['Life +8. Covered for 5 in every round.', '体力+8。毎ラウンド、守り+5。', '体力 +8，每回合自带 5 点防护。'] },
+  splice: { kind: 'charm', gives: { shell: 4, power: 2 }, name: ['Rope Splice', '綱の継ぎ目', '缆绳接头'], note: ['Covered for 4 in every round. Power +2.', '毎ラウンド、守り+4。力+2。', '每回合自带 4 点防护，力量 +2。'] },
+  keephook: { kind: 'charm', gives: { word: 1, mend: 6 }, name: ["Ansel's Hook", 'アンセルの掛け金', '安塞尔的挂钩'], note: ['A kept word brings one more knot. Healing +6.', '守った約束ごとに、結び目がもう1つ。回復+6。', '每次说到做到多得 1 个结，治疗 +6。'] },
+  pricetag: { kind: 'charm', gives: { knots: 1, power: 3 }, name: ['Price Tag', '値札', '价签'], note: ['Eleven coins and a goose. Every fight begins with one more knot. Power +3.', '銅貨十一枚と、ガチョウ一羽。戦いのはじめに結び目+1。力+3。', '十一个铜板，外加一只鹅。每场战斗开始时多 1 个结，力量 +3。'] },
 };

@@ -224,7 +224,7 @@ export const CHAPTER3: Chapter = {
       ],
       ways: [
         { side: 'left', to: 'flat', at: 2050 },
-        { side: 'right', to: 'wall', at: 1350, when: 'wallclear', do: [{ end: true }], no: [['doran', 'Not at night. Sit down.', '夜はだめだ。すわってろ。', '夜里不能走，坐下。']] },
+        { side: 'right', to: 'sevenlocks', at: 110, when: 'wallclear', no: [['doran', 'Not at night. Sit down.', '夜はだめだ。すわってろ。', '夜里不能走，坐下。']] },
       ],
     },
   },
