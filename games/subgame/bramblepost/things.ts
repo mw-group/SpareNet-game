@@ -58,7 +58,7 @@ export const BUILT: Piece[] = [
     ['pillar', -7, -5, 0], ['pillar', 7, -5, 0], ['stub', -7, 1, 0], ['pillar', 7, 1, 0], ['stub', 0, -8, 0], ['plinth', -12, 2, 0, 1.4], ['pillar', 12, -8, 0, 0.8]]),
   ...from('stones', Array.from({ length: 7 }, (_, i): [string, number, number, number, number] => ['menhir', Math.sin(i * 0.9) * 7, Math.cos(i * 0.9) * 7, i * 51, 0.8 + ((i * 3) % 5) * 0.12])),
   { model: 'pier', x: 88, y: 0, z: -14, ry: 160, size: 1 }, { model: 'pier', x: 100, y: 0, z: -42, ry: 170, size: 1 },
-  { model: 'bridge', x: 141, y: 0, z: -98, ry: 14, size: 1.25 },
+  { model: 'bridge', x: 160, y: -0.3, z: -107.8, ry: 0, size: 1.4 },
   { model: 'cart', x: -88, y: 0, z: -90, ry: 200, size: 1 }, { model: 'sign', x: -98, y: 0, z: -103, ry: 60, size: 1 }, { model: 'sign', x: 32, y: 0, z: -18, ry: 20, size: 1 }, { model: 'sign', x: -64, y: 0, z: -24, ry: 300, size: 1 },
   { model: 'old', x: 142, y: 0, z: -30, ry: 0, size: 1 },
 ];
