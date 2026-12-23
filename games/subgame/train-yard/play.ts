@@ -9,6 +9,7 @@ import { along, engine, face, grooves, look, mark, station } from './look';
 import { cellX, cellY, layRails, mat, Panel, progress, showHelp, startMusic, total } from './pieces';
 import { AGAIN, busy, CAR, flip, HEARTS, over, planOf, pointsOf, present, startOf, starsOf, step, UNIT, type Cell, type News, type Side, type Train } from './rules';
 import { YARDS } from './yards';
+import { hear } from './sounds';
 
 const HUD_Y = 622;
 const TRAY = -372;
@@ -27,7 +28,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
   const coming = day.coming;
   const state = startOf(p);
   const saved = progress(ctx);
-  const sound = (name: string, volume = 1, rate = 1): void => ctx.audio.play(name, { volume: volume, rate: rate });
+  const sound = (name: string, volume = 1, rate = 1): void => hear(ctx, name, { volume: volume, rate: rate });
   /** The clock stands still while the player looks; a panel blocks everything. */
   let looking = true;
   let blocked = false;

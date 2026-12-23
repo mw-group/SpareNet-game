@@ -17,7 +17,7 @@ let musicOn = false;
 export function startMusic(ctx: Ctx): void {
   if (musicOn) return;
   musicOn = true;
-  ctx.audio.music('yard', { volume: 0.28 });
+  ctx.audio.music('yard', { volume: 0.45 });
 }
 
 /** A felt mat on the floor of the playroom. */
