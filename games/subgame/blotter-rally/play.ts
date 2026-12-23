@@ -60,7 +60,7 @@ function begin(ctx: Ctx, data: unknown): Game {
   } else setup = data as Setup;
   const { riders, mine, level, aid } = setup, kart = (id: RiderId) => CAST.find((c) => c.id === id)!.kart;
   race = new Race(track(setup.track), riders.map(kart), riders.map((_, i) => (mine.includes(i) && aid ? 1 : 0)), (link ? link.round.seed : ctx.random.int(1, 9999)) + mine[0]);
-  if (link) race.time = Math.max(-3.4, Math.min(link.time, 0));
+  if (link) race.time = link.late ? link.time : Math.max(-3.4, Math.min(link.time, 0));
   race.people = link ? link.start.riders.flatMap((r, i) => (r.seat >= 0 ? [i] : [])) : mine;
   const view = new View(ctx, race, setup.track, riders, mine), two = mine.length > 1;
   const seed = link ? link.round.seed % 97 : ctx.random.int(0, 96);

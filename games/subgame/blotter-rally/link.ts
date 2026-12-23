@@ -24,6 +24,8 @@ export class Link {
   private past: { at: number; w: Told }[][]; private shown: ({ way: number; d: number; yaw: number; way2: number; up: number; out: number } | null)[] = []; private due = 0; private away = new Set<number>(); private times: Record<number, number> = {};
   /** The final times once the host has closed the race. */
   result: number[] | null = null;
+  /** This page was loaded again in the middle of the race: the others are asked where everybody is, and until then nothing is told. */
+  late: boolean; private asked = 0;
   onNews: (what: 'gone' | 'down' | 'back' | 'lost', who?: Peer) => void = () => undefined;
   private sent = new Set<number>(); private firstDone = 0;
 
@@ -32,6 +34,9 @@ export class Link {
     this.mine = this.start.riders.findIndex((r) => r.seat === this.room.me.seat);
     this.past = this.start.riders.map(() => []);
     const { room } = this;
+    this.late = this.time > 2;
+    room.on('where', (_d, from) => { const race = this.race(); if (!from.me && race && !this.late) room.send('here', race.riders.map((_, i) => pack(i, race)), from); });
+    room.on('here', (d, from) => { const race = this.race(); if (!this.late || from.me || !race) return; this.late = false; for (const q of d as Row[]) if (this.own(q[0])) race.tell(q[0], open(q)); });
     room.onShare((s, _from, at) => { for (const q of s as Row[]) { const list = this.past[q[0]]; if (!list || this.own(q[0]) || (list.length && list[list.length - 1].at >= at)) continue; list.push({ at, w: open(q) }); if (list.length > 3) list.shift(); } });
     room.on('w', (m, from) => { if (!from.me) this.hear(m as Word); });
     room.on('done', (d) => { const { i, time } = d as { i: number; time: number }; this.times[i] ??= time; });
@@ -91,6 +96,7 @@ export class Link {
   /** After the steps of a frame. */
   after(dt: number): void {
     const race = this.race(), { room } = this;
+    if (this.late) { const n = Math.floor((this.asked += dt) / 0.7); if (n > 6) this.late = false; else if (n > Math.floor((this.asked - dt) / 0.7) || this.asked === dt) room.send('where'); return; }
     this.due -= dt;
     const own = race.riders.map((_, i) => i).filter((i) => this.own(i));
     if (this.due <= 0) { this.due = Math.max(-EVERY, this.due) + EVERY; room.share(own.map((i) => pack(i, race))); }
