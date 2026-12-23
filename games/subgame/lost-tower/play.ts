@@ -113,7 +113,7 @@ class Play implements Desk {
 
   /** Numbers begin at a fixed place. A text keeps the width it was made with, so a changed one is made anew. */
   private write(k: string, text: string): void {
-    const y = k === 'floor' || k.startsWith('key') ? 634 : 553, size = k === 'floor' ? (this.s.lang === 'en' ? 23 : 27) : k === 'hp' ? (text.length > 4 ? 27 : 34) : k.startsWith('key') ? 28 : 29;
+    const y = k === 'floor' || k.startsWith('key') ? 634 : 553, size = k === 'floor' ? (this.s.lang === 'en' ? 23 : 27) : k === 'hp' ? (text.length > 4 ? 26 : text.length > 3 ? 30 : 34) : k.startsWith('key') ? 28 : 29;
     this.hud[k]?.kill();
     this.hud[k] = this.s.sign(this.from[k], y, text, size, k === 'hp' ? '#ffb4a8' : CREAM, L.hud, 'left');
   }

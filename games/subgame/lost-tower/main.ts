@@ -32,7 +32,9 @@ function titleScene(ctx: Ctx): void {
   s.pic('bg-title', 0, 0, L.back);
   s.fx.emitter(FX.motes, { x: 0, y: 100, rate: 3, layer: L.effect });
   const name = s.sign(0, 508, s.say('title'), s.lang === 'en' ? 56 : s.lang === 'ja' ? 88 : 104, GOLD, L.hud);
-  s.text(0, s.lang === 'zh' ? 392 : 366, s.say('subtitle'), 28, CREAM, L.hud);
+  // The sky behind the small words is bright, so they stand on a dark ribbon.
+  const low = s.lang === 'zh' ? 392 : 366, words = s.text(0, low, s.say('subtitle'), 28, CREAM, L.hud);
+  s.box(0, low, words.width + 60, words.height + 26, '#2a1c3d', L.hud - 2, 26).alpha = 0.62;
   void s.run(0.5, (k) => { name.scaleX = name.scaleY = Math.max(0.01, easeBack(k)); });
   // The letter from the window above.
   const bird = s.pic('note', 0, 0, L.hud - 1, 0.7);
