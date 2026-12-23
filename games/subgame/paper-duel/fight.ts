@@ -492,10 +492,10 @@ export function fightScene(ctx: Ctx, data?: unknown): void {
   // ── panels ──
   const pause = (): void => {
     if (covered || battle.over) return;
-    covered = true;
+    covered = true; ctx.platform.mayLeave(true);
     const p = new Panel(s, 520, s.say('paused'));
-    p.button(0, 100, 420, 92, s.say('goOn'), RED, 'resume', () => { p.close(); covered = false; });
-    p.button(0, -20, 420, 80, s.say('help'), PLUM, 'help', () => { p.close(); showHelp(s, () => { covered = false; }); });
+    p.button(0, 100, 420, 92, s.say('goOn'), RED, 'resume', () => { p.close(); covered = false; ctx.platform.mayLeave(false); });
+    p.button(0, -20, 420, 80, s.say('help'), PLUM, 'help', () => { p.close(); showHelp(s, () => { covered = false; ctx.platform.mayLeave(false); }); });
     p.button(0, -130, 420, 80, s.say('toTitle'), PLUM, 'title', () => ctx.goto('title', 'home'));
   };
 

@@ -602,9 +602,10 @@ class Versus {
     if (this.panel || this.covered || this.duel.phase === 'over') return;
     const { s } = this;
     if (!this.room) this.covered = true;
-    const p = this.panel = new Panel(s, 520, s.say(this.room ? 'menu' : 'paused')), shut = (): void => { p.close(); this.panel = null; if (!this.room) this.covered = false; };
+    s.ctx.platform.mayLeave(true);
+    const p = this.panel = new Panel(s, 520, s.say(this.room ? 'menu' : 'paused')), shut = (): void => { p.close(); this.panel = null; if (!this.room) this.covered = false; s.ctx.platform.mayLeave(false); };
     p.button(0, 100, 420, 92, s.say('goOn'), RED, 'resume', shut);
-    p.button(0, -20, 420, 80, s.say('help'), PLUM, 'help', () => { p.close(); showDuelHelp(s, () => { this.panel = null; if (!this.room) this.covered = false; }); });
+    p.button(0, -20, 420, 80, s.say('help'), PLUM, 'help', () => { p.close(); showDuelHelp(s, () => { this.panel = null; if (!this.room) this.covered = false; s.ctx.platform.mayLeave(false); }); });
     p.button(0, -130, 420, 80, s.say(this.room ? 'leave' : 'toTitle'), PLUM, 'title', () => this.leave());
   }
   private leave(): void {
