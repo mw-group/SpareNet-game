@@ -23,7 +23,7 @@ export const SIZES: Record<string, [width: number, height: number]> = {
   'bg-capital': [2160, 720], 'bg-archive': [2160, 720], 'bg-lock': [2160, 720], 'n-corvin': [170, 276], 'n-porter': [180, 256],
   'f-umbrella': [170, 210], 'f-hourglass': [160, 220], 'f-gatelock': [360, 350],
   // Chapter 5.
-  'bg-bank': [2160, 720], 'bg-workshop': [1440, 720], 'bg-bay': [2160, 720], 'bg-bridge': [2160, 720], 'bg-gate': [1440, 720],
+  'bg-bank': [2160, 720], 'bg-workshop': [1440, 720], 'bg-bay': [2160, 720], 'bg-bridge': [2160, 720], 'bg-mountgate': [1440, 720],
   'n-lune': [180, 276], 'n-netta': [190, 256], 'n-joren': [180, 250], 'n-pim': [120, 180], 'n-boatman': [190, 264], 'p-lune': [360, 420],
   'f-seat': [170, 180], 'f-leakboat': [270, 180], 'f-oldbridge': [420, 340], 'f-halfword': [150, 130], 'f-drawer': [200, 210], 'f-oath': [420, 360],
   // Things of the interface; the plates are cut in nine parts.

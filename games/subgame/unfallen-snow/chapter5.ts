@@ -45,7 +45,7 @@ export const CHAPTER5: Chapter = {
           ['pell', 'Then we shall simply have to hit it. I do apologise in advance.', 'では、ただ、たたくしかございませんね。先に、おわびしておきます。', '那我们就只能直接打了。我先道个歉。'],
           { fight: ['seat'], cordless: true },
         ] },
-        { id: 'stone5', x: 1180, z: 0, verb: 'look', do: [
+        { id: 'stone5', x: 1030, z: 0, verb: 'look', do: [
           { when: 'truth5', then: [['pell', 'She did not press hard. I thought you might like to know it twice.', '強く押しては、おられませんでした。二度、お聞きになりたいかと思いまして。', '她写得一点都不用力。我想，这句话您也许愿意听两遍。']], else: [
             ['iori', 'Can we sit for a moment? Only a moment.', 'ちょっとだけ、すわってもいい？　ほんの、ちょっと。', '能坐一会儿吗？就一会儿。'],
             ['iori:sad', 'It was supposed to be me, Pell. Up there. I was the child.', '……あの山に行くのは、わたしだったんだって。子どもって、わたしのことだった。', '本来该上山的是我，佩尔。那个孩子就是我。'],
@@ -203,7 +203,7 @@ export const CHAPTER5: Chapter = {
         ] },
       ],
       ways: [
-        { side: 'right', to: 'bridge', at: 110, when: 'hawser5&crest5', no: [['iori', 'The hawser, and the hour. I can\'t turn up with half of it.', '長綱と、時間。半分だけ持っていくわけには、いかない。', '长缆和时辰，不能只带一半过去。']] },
+        { side: 'right', to: 'bridge', at: 360, when: 'hawser5&crest5', no: [['iori', 'The hawser, and the hour. I can\'t turn up with half of it.', '長綱と、時間。半分だけ持っていくわけには、いかない。', '长缆和时辰，不能只带一半过去。']] },
       ],
     },
 
@@ -232,7 +232,7 @@ export const CHAPTER5: Chapter = {
       ],
       things: [
         // The evening.
-        { id: 'doran5', x: 340, z: 0.35, pic: 'h-doran', verb: 'talk', when: '!doranWord', do: [
+        { id: 'doran5', x: 170, z: 0.35, pic: 'h-doran', verb: 'talk', when: '!doranWord', do: [
           { when: 'met5', then: [
             { when: 'roll5&!bakerletter', then: [
               ['iori', 'I\'ve got something for you. It\'s for whoever is standing on the landing and looks cold.', 'あなたに、とどけものです。船着き場で、寒そうに立ってる人にって。', '有样东西要给你。是给站在码头上、看着冷的人的。'],
@@ -256,7 +256,7 @@ export const CHAPTER5: Chapter = {
             { set: 'met5' }, { goal: ['Take the hawser to Lune', '長綱をルネにわたす', '把长缆交给露涅'] },
           ] },
         ] },
-        { id: 'pier5', x: 860, z: 0, verb: 'look', do: [
+        { id: 'pier5', x: 1070, z: 0, verb: 'look', do: [
           { when: 'flood5', then: [
             { when: 'bridgecalm', then: [['', 'The old timbers lie across the piers, upstream, and part the water. It looks as if they had always been meant to.', '古い材木は、橋脚の上手に横たわり、水を分けている。はじめから、そのためにあったみたいに。', '旧木料横在桥墩的上游，把水分开，好像本来就是派这个用场的。']], else: [['', 'Splinters hang in the ropes. Lune has already chalked numbers on the larger ones.', '綱に、木切れがひっかかっている。大きいのには、もうルネがチョークで番号をふっていた。', '绳子上挂着碎木头。大块的，露涅已经用粉笔编好了号。']] },
           ], else: [['', 'On every post there is a small number in chalk. She has started counting at 407.', 'どの杭にも、チョークで小さな番号。四〇七から、はじまっている。', '每根桩子上都用粉笔写着小小的号码，是从四〇七开始数的。']] },
@@ -265,7 +265,7 @@ export const CHAPTER5: Chapter = {
           ['lune', 'Ninety yards, and untangled! Right, we… Who\'s that down there who won\'t come on?', '五十尋、しかも、ほどけてる！　よし、これで……ねえ、あそこの、渡ってこない人、だれ？', '二十五丈，还理顺了！好，那就……那边那个不肯上桥的，是谁？'],
           ['iori', 'He says it\'s a good bridge.', '「いい橋だ」って言ってました。', '他说这是座好桥。'],
           ['', 'Lune looks for a long time. Then she puts the end of the rope over her shoulder and walks.', 'ルネは、長いこと見ていた。それから、綱の端を肩にかけて、歩きだした。', '露涅看了很久。然后她把绳头往肩上一搭，走了过去。'],
-          { walk: 'lune5b', to: 470 }, { walk: 'iori', to: 590 }, { music: null },
+          { walk: 'lune5b', to: 290 }, { walk: 'iori', to: 410 }, { music: null },
           ['lune', 'You there. The north cable has to be held from this end till the peak is past. By hand. The winch went down the river.', 'そこの人。北の綱を、水の山が過ぎるまで、こっちで持ってて。手で。巻き上げ機は、流されたから。', '那位。北边这根缆，得有人在这头拉着，拉到洪峰过去，用手拉。绞盘已经冲走了。'],
           ['doran', 'Get somebody else. I let go. Twice now.', 'ほかをあたれ。おれは、はなした。もう二回だ。', '找别人吧。我放过手，已经两次了。'],
           ['lune', 'I know about the first time. I was on the other end.', '一回めなら、知ってる。反対の端にいたの、わたしだから。', '头一次我知道。另一头就是我。'],
@@ -284,7 +284,7 @@ export const CHAPTER5: Chapter = {
           ['iori:firm', '(It isn\'t red. It\'s only a rope. There\'s just somebody at both ends.)', '（赤くない。ただの綱だ。ただ、両方の端に、人がいる。）', '（它不是红的，只是一根普通的绳子。只不过，两头都有人。）'],
           { set: 'cord5' }, { goal: ['Keep watch on the river side of the bridge', '橋の、川上を見はる', '到桥中间去，盯着上游'] },
         ] },
-        { id: 'lune5c', x: 470, z: 0.3, pic: 'n-lune', tall: 270, left: true, verb: 'talk', when: 'cord5&!flood5', do: [
+        { id: 'lune5c', x: 290, z: 0.3, pic: 'n-lune', tall: 270, left: true, verb: 'talk', when: 'cord5&!flood5', do: [
           ['lune', 'He\'s got the bank end round the post and the rest round his arm. Go on, all of you. If anything comes, I\'ll feel it in the rope.', '端は杭にまわして、あとは腕に巻いてる。みんな、行って。何か来たら、綱でわかるから。', '他把一头绕在桩子上，另一头缠在胳膊上。你们都去吧，有东西来，我从绳子上就能感觉到。'],
         ] },
         { id: 'old5', x: 1560, z: 0.35, foe: ['oldbridge'], pic: 'f-oldbridge', tall: 330, left: true, near: 330, when: 'cord5', wall: true, do: [
@@ -302,11 +302,11 @@ export const CHAPTER5: Chapter = {
           ] },
           { sound: 'ring' },
           ['joren', 'Eleven o\'clock! Here it comes! HOLD ON!', '十一時だ！　来るぞ！　つかまれえ！', '十一点！来了！抓紧！'],
-          { set: 'flood5' }, { dark: 1.4 }, { wait: 1 }, { go: 'bridge', at: 640 },
+          { set: 'flood5' }, { dark: 1.4 }, { wait: 1 }, { go: 'bridge', at: 460 },
         ] },
 
         // The morning.
-        { id: 'lune5d', x: 420, z: 0.3, pic: 'n-lune', tall: 270, verb: 'talk', when: 'flood5', do: [
+        { id: 'lune5d', x: 290, z: 0.3, pic: 'n-lune', tall: 270, verb: 'talk', when: 'flood5', do: [
           { when: 'letter5', then: [
             { when: 'bridgename', then: [['lune', 'I\'m carving the sign. He\'s been told he may hold the ladder.', 'いま、看板をほってるとこ。あの人には、はしごを持たせてあげる。', '我在刻桥牌。至于他，我准他扶梯子。']], else: [
               { when: 'idea1&idea2', then: [

@@ -703,8 +703,8 @@
    "transparent": false
   },
   {
-   "name": "bg-gate",
-   "file": "assets/bg-gate.png",
+   "name": "bg-mountgate",
+   "file": "assets/bg-mountgate.png",
    "size": [
     1440,
     720

@@ -130,7 +130,7 @@ export const FOES: Record<string, FoeDef> = {
   },
   gatelock: {
     name: ['The Seventh Lock', '七つめの錠', '第七把锁'], promise: ['"I\'ll hold back the water."', '「水は、わたしが止める」', '“水由我来挡。”'],
-    hp: 560, pic: 'f-gatelock', tall: 340, xp: 6, coins: 110, boss: true, memory: 'm-lock',
+    hp: 450, pic: 'f-gatelock', tall: 340, xp: 6, coins: 110, boss: true, memory: 'm-lock',
     told: ['The children can swim. They have been able to for a hundred years. Orla said you may rest then.', '子どもたちは、もう泳げるよ。百年もまえから。そうしたら休んでいいって、オルラが言ってた。', '孩子们都会游泳了，会了一百年了。奥拉说过，到那时你就可以休息。'],
     moves: [
       { k: 'guard', n: 30 }, { k: 'hit', n: 22, at: 'strong' }, { k: 'hit', n: 14, at: 'all' },
@@ -171,7 +171,7 @@ export const FOES: Record<string, FoeDef> = {
   },
   oath: {
     name: ['The Oath Without an Owner', '主なき誓い', '无主的誓言'], promise: ['"What is tied here I will keep until it is fetched."', '「取りにくる日まで、わたしが預かる」', '“我替你们保管，直到有人来取。”'],
-    hp: 680, pic: 'f-oath', tall: 350, xp: 12, coins: 120, boss: true, memory: 'm-oath',
+    hp: 620, pic: 'f-oath', tall: 350, xp: 12, coins: 120, boss: true, memory: 'm-oath',
     told: ['Master Ansel gave you away, but his fingers go on tying you every day, in the empty air. The knot-house has a keeper again. I will keep you until you are fetched.', 'アンセル師匠は、あなたたちを手ばなした。でも、あの指は、いまも毎日、何もないところで結んでるよ。結び屋には、また結び手がいる。取りにくる日まで、わたしが預かる。', '安塞尔师父放下了你们，可他的手指每天还在空气里打着你们的结。结屋又有结匠了。在有人来取以前，由我替你们保管。'],
     moves: [
       { k: 'hit', n: 12, at: 'all' }, { k: 'hit', n: 23, at: 'turn' }, { k: 'snag', n: 2 },
