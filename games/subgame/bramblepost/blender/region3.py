@@ -232,12 +232,55 @@ def tidegate(f, c):
     f.hoop((0, 0, 0.18), 0.4, 0.07, GOLD, (90, 0, 0), 10, 5)
 
 
+
+def room(f, c):
+    """A room of the toll house, 5 x 5 m inside: thick walls, a flat roof to stand on, a door for the round shutter at the front."""
+    for x, z, w, d in ((0, -2.75, 6, 0.5), (2.75, 0, 0.5, 6), (-2.75, 0, 0.5, 6)):
+        for i in range(4):
+            f.block((x, -0.8 + 1.1 * i, z), (w + 0.06 * (i % 2), 1.11, d + 0.06 * (i % 2)), (WET, '#7f8a6c')[i % 2] if i < 1 else (SAND, SAND2)[i % 2], 0, vary=0.06)
+    for s in (-1, 1):
+        for i in range(4):
+            f.block((2.18 * s, -0.8 + 1.1 * i, 2.75), (1.64 + 0.08 * (i % 2), 1.11, 0.56), (WET, '#7f8a6c')[i % 2] if i < 1 else (SAND, SAND2)[i % 2], 0, vary=0.06)
+        f.plate((1.36 * s, 2.86, 2.75), [(0, 0), (-1.0 * s, 0), (-0.45 * s, -0.3), (0, -0.9)], 0.56, SAND, 0)
+    f.block((0, 3.02, 2.75), (2.74, 0.42, 0.56), SAND2, 0)
+    f.block((0, 3.3, 0), (6.4, 0.9, 6.4), SAND2, 0.05, color2=SAND)
+    f.block((0, 3.72, 0), (5.7, 0.1, 5.7), '#c3a878', 0)
+    f.block((0, -0.1, 0), (5.2, 0.32, 5.9), '#b59a6c', 0)
+    f.block((0, 3.32, 3.24), (1.7, 0.5, 0.1), CREAM, 0.02)
+    f.lathe((0, 3.32, 3.3), [(0.17, -0.03), (0.17, 0.03)], SEA2, 8, (90, 0, 0), smooth=False)
+
+
+def tidewheel(f, c):
+    """An iron post with a chain drum and a gold wheel at the front, 1.1 m up."""
+    f.block((0, 0.1, 0), (0.9, 0.24, 0.7), GREY, 0.02)
+    f.block((0, 0.7, 0), (0.42, 1.2, 0.34), '#4d6068', 0.03)
+    f.lathe((0, 1.28, 0), [(0.3, 0), (0.24, 0.16), (0, 0.24)], '#3c4c54', 8, smooth=False)
+    f.hoop((0, 1.0, 0.3), 0.46, 0.06, GOLD, (90, 0, 0), 12, 5)
+    for i in range(3):
+        f.block((0, 1.0, 0.3), (0.07, 0.88, 0.06), GOLD, 0, (0, 0, i * 60))
+
+
+def netroll(f, c):
+    """A net rolled up and tied twice: somebody slept with the head on it."""
+    f.pipe([(-0.62, 0.22, 0), (-0.55, 0.22, 0), (0, 0.24, 0.02), (0.55, 0.22, 0), (0.64, 0.22, 0)], [0.1, 0.21, 0.23, 0.21, 0.1], '#3f8f92', 8)
+    for x in (-0.34, 0.36):
+        f.hoop((x, 0.23, 0.01), 0.23, 0.03, '#e8dcc0', (0, 0, 90), 8, 4)
+    f.lathe((0.7, 0.02, 0.24), [(0, 0), (0.12, 0.1), (0, 0.22)], '#e0573a', 6, smooth=False)
+
+
+def stake(f, c):
+    """Shows the way when the sea hides it: a crooked stake with a rag."""
+    f.pipe([(0, -0.5, 0), (0.03, 1.6, 0), (-0.02, 3.0, 0.03)], [0.1, 0.085, 0.06], WET, 5)
+    f.pipe([(0.03, 1.7, 0), (-0.02, 3.02, 0.03)], [0.09, 0.066], BLEACH2, 5)
+    f.plate((0, 2.72, 0.03), [(0.03, -0.2), (0.62, -0.12), (0.5, 0.02), (0.66, 0.16), (0.03, 0.2)], 0.03, '#e8804e', 0)
+
+
 def tidepost(f, c):
     """Painted in bands: shows how high the water will come."""
     f.block((0, -0.2, 0), (0.7, 0.8, 0.7), SAND, 0.05)
     for i in range(6):
         f.lathe((0, 0.2 + 0.5 * i, 0), [(0.17, 0), (0.17, 0.5)], CREAM if i % 2 else SEA2, 7, smooth=False)
-    f.lathe((0, 3.2, 0), [(0.17, 0), (0.28, 0.1), (0, 0.4)], SEA, 7, smooth=False)
+    f.lathe((0, 3.2, 0), [(0.17, 0), (0.3, 0.1), (0, 0.44)], GOLD, 7, smooth=False)
     f.hoop((0, 0.2 + TIDE - 0.2, 0), 0.22, 0.05, '#e8804e', (0, 0, 0), 9, 4)
 
 
@@ -346,7 +389,7 @@ if __name__ == "__main__":
         'm3-house-a': (stilt_house(2.7, 2.0, 2.5, 4.6, '#7fc0b4', '#8fcabd', '#d9b65e', '#c29f4c'), 0, 11), 'm3-house-b': (stilt_house(3.6, 2.1, 2.4, 4.5, '#efe3c8', '#e2d2ae', '#4f9aa0', '#418890'), 0, 12.5),
         'm3-rowboat': (rowboat, 0, 5), 'm3-wreck': (wreck, 0, 13), 'm3-net': (netrack, 0, 5), 'm3-seamark': (seamark, 0, 21), 'm3-bell': (bell, 0, 3), 'm3-jetty': (jetty, 0, 9.5),
         'm3-wall-long': (toll(6, 3.4, 1, 5), 0, 7), 'm3-wall-low': (toll(5, 1.5, 1, 4), 0, 6), 'm3-wall-end': (toll(3.2, 4.6, 1, 2), 0, 6.5), 'm3-gate': (toll_gate, 0, 9), 'm3-shutter': (tidegate, 0, 3.6),
-        'm3-tidepost': (tidepost, 0, 4.4), 'm3-buoy': (buoy, 0, 3), 'm3-trap': (trap, 0, 2),
+        'm3-room': (room, 0, 8.5), 'm3-wheel': (tidewheel, 0, 2.4), 'm3-stake': (stake, 0, 4), 'm3-roll': (netroll, 0, 2), 'm3-tidepost': (tidepost, 0, 4.4), 'm3-buoy': (buoy, 0, 3), 'm3-trap': (trap, 0, 2),
         'm3-stack-a': (stack(1.7, 3.2, 4, 1), 0, 6), 'm3-stack-b': (stack(3.0, 6.4, 6, 3), 0, 11), 'm3-stack-c': (stack(1.2, 1.3, 2, 5), 0, 3.6), 'm3-snail': (spiral, 0, 2.2), 'm3-shells': (fan, 0, 1.8), 'm3-drift': (driftwood, 0, 4.4),
         'm3-dune': (dune, 0, 1.8), 'm3-weed': (weed, 0, 1.4), 'm3-pine': (seapine, 260, 8, SOFT),
         'm3-far-house-a': (far_stilt(2.7, 2.0, 2.5, 4.6, '#7fc0b4', '#d9b65e'), 0, 11), 'm3-far-house-b': (far_stilt(3.6, 2.1, 2.4, 4.5, '#efe3c8', '#4f9aa0'), 0, 12.5), 'm3-far-pine': (far_seapine, 0, 8), 'm3-far-seamark': (far_seamark, 0, 21),

@@ -103,6 +103,8 @@ export const WORDS3: Record<string, Line> = {
   aground: ['The boat sits on sand', '舟が砂に乗り上げた', '船搁浅了'],
   tryBoat: ['Row with @. Out again: #', '@で漕ぐ。降りる：#', '用@划船，按#下船'],
   bell3: ['Ring the bell', '鐘を鳴らす', '敲钟'], ferry: ['Get in', '舟に乗る', '上船'], read: ['Read', '読む', '看看'],
+  // Headings of two things to read that are no boards.
+  wreck3: ['The old ferry', '古い渡し舟', '旧渡船'], bottle3: ['A letter in a bottle', '瓶の中の手紙', '瓶子里的信'],
   'box3-stilts': ['Stilt houses', '高床の村', '高脚屋'], 'box3-jetty': ['Ferry landing', '渡し場', '渡口'], 'box3-mark': ['Sea-mark', '海標', '老航标'], 'box3-toll': ['Toll house', '関所', '海关'], 'box3-slip': ['Old slip', '古い船台', '旧船台'], 'box3-bottles': ['Bottle beach', '瓶の浜', '瓶子滩'], 'box3-stairs': ['Cliff stairs', '崖の階段', '悬崖石阶'], 'box3-tenant': ['The occupant', 'お住まいの方', '住户'],
   end3: ['One thousand two hundred and five steps', '千二百五段', '一千二百零五级'],
   endText3: ['Above the cliff it smells of snow. The coast stays open behind you, and the ferry sails every morning.', '崖の上は雪の匂いがする。海岸へはいつでも戻れる。渡し舟は毎朝出ている。', '悬崖上面有雪的味道。海岸随时都能回来，渡船每天早上都开。'],
