@@ -1,0 +1,8 @@
+{
+  "size": 2048,
+  "quality": 82,
+  "sets": [
+    { "from": "art-tool/models/courier/out", "own": 1024, "files": { "hero": "courier" } },
+    { "from": "art-tool/models/village-house/out", "sheet": 1024, "far": 256, "lands": [1], "files": { "house-a": "village-house", "far-house-a": "village-house-far" } }
+  ]
+}
