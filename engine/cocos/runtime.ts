@@ -37,6 +37,18 @@ export function registerModule(name: string, factory: ModuleFactory): void {
 const MAX_DT = 1 / 30;
 /** Degrees of turning per pixel of mouse travel, per screen unit of finger travel, and per second of a fully pushed stick. */
 /** The kinds of asset a game lists, as they are named in its `assets`. */
+/** The share of its volume the music keeps while the game is paused. */
+const PAUSE_MUSIC = 0.35;
+/** How long a dialog ignores keys after it opens. */
+const DIALOG_WAIT_MS = 300;
+const DIALOG_KEYS: Record<string, 'up' | 'down' | 'ok' | 'back'> = {
+  ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', Enter: 'ok', NumpadEnter: 'ok', Space: 'ok', Escape: 'back',
+};
+const TURN_HINT: Record<string, string> = {
+  en: 'Turn your phone sideways for a bigger picture.',
+  ja: 'スマホを横向きにすると、大きな画面で遊べます。',
+  zh: '把手机横过来，画面会更大。',
+};
 const ASSET_KINDS = ['images', 'sheets', 'sounds', 'music', 'fonts', 'data', 'models'];
 const MOUSE_DEGREES = 0.12;
 const TOUCH_DEGREES = 0.22;
@@ -468,6 +480,8 @@ export class Runtime {
   private audio: AudioSource;
   private music: AudioSource;
   private musicVolume = 1;
+  /** How much of its volume the music keeps: it plays on during a pause, but softer. Moves there over a moment. */
+  private musicShare = 1;
   private clips: Record<string, AudioClip | null> = {};
   /** How to fetch each asset, by "kind:name"; `fetched` holds those that are there, `fetching` who waits for one on its way. */
   private loaders = new Map<string, (next: (ok?: boolean) => void) => void>();
@@ -718,7 +732,7 @@ export class Runtime {
       else if (type === 'pad_set') { const d = e.data as { action?: unknown; button?: unknown }; if (typeof d.action === 'string' && typeof d.button === 'number') this.bindings.setPad(d.action, d.button); this.tellSettings(); }
       else if (type === 'pad_listen') this.padListen = !!(e.data as { on?: unknown }).on;
       else if (type === 'keys_reset') { this.bindings.reset(); this.tellSettings(); }
-      else if (type === 'volume_set') { const v = Number((e.data as { value?: unknown }).value); if (Number.isFinite(v)) { this.bindings.setVolume(v); this.music.volume = this.musicVolume * this.bindings.volume; this.loops.master(this.bindings.volume); } }
+      else if (type === 'volume_set') { const v = Number((e.data as { value?: unknown }).value); if (Number.isFinite(v)) { this.bindings.setVolume(v); this.tuneMusic(); this.loops.master(this.bindings.volume); } }
     });
   }
 
@@ -751,6 +765,11 @@ export class Runtime {
       const press = (k: number) => { if (!this.keysDown.has(k)) this.keysPressed.add(k); this.keysDown.add(k); };
       // The engine hands key and touch events over at the next frame; the browser's own events carry the true moment.
       window.addEventListener('keydown', (e) => { if (!e.repeat) this.pressAt.set(toKeyCode(e.code), e.timeStamp); }, true);
+      window.addEventListener('keydown', (e) => {
+        if (!this.modalKeys || e.repeat) return;
+        const what = DIALOG_KEYS[e.code];
+        if (what) { this.modalQueue.push(what); e.preventDefault(); }
+      }, true);
       window.addEventListener('mousedown', (e) => { this.pressAt.set(900000 + e.button, e.timeStamp); this.touchAt = e.timeStamp; }, true);
       window.addEventListener('touchstart', (e) => { this.touchAt = e.timeStamp; }, { capture: true, passive: true });
       const lift = (k: number) => { if (this.keysDown.delete(k)) this.keysReleased.add(k); };
@@ -939,7 +958,7 @@ export class Runtime {
           // Music is fetched when it is first asked for and begins when it is there, unless the game has asked for other music by then.
           rt.fetch('music:' + name, () => {
             if (rt.musicWanted !== name) return;
-            rt.clip('music', name, (c) => { rt.music.clip = c; rt.musicVolume = opts?.volume ?? 1; rt.music.volume = rt.musicVolume * rt.bindings.volume; rt.music.play(); });
+            rt.clip('music', name, (c) => { rt.music.clip = c; rt.musicVolume = opts?.volume ?? 1; rt.tuneMusic(); rt.music.play(); });
           });
         },
         loop: (name, opts) => {
@@ -1011,6 +1030,8 @@ export class Runtime {
     return () => { t.dead = true; };
   }
 
+  private tuneMusic() { this.music.volume = this.musicVolume * this.bindings.volume * this.musicShare; }
+
   private clip(kind: 'sounds' | 'music', name: string, use: (c: AudioClip) => void) {
     const c = this.clips[kind + ':' + name];
     if (c) use(c);
@@ -1064,14 +1085,41 @@ export class Runtime {
   private placeFields() {
     if (this.fields.length === 0 || !game.canvas) return;
     const r = game.canvas.getBoundingClientRect(), all = view.getVisibleSize();
-    const k = r.width / all.width;
+    // The picture is fitted into the window by the smaller of the two ratios, so the fields are too.
+    const k = Math.min(r.width / all.width, r.height / all.height);
     for (const f of this.fields) {
       const s = f.el.style;
+      // A dialog lies over everything of the game, so also over its fields.
+      s.visibility = this.modal ? 'hidden' : '';
       s.left = `${r.left + r.width / 2 + (f.x - f.w / 2) * k}px`;
       s.top = `${r.top + r.height / 2 - (f.y + f.h / 2) * k}px`;
       s.width = `${f.w * k}px`; s.height = `${f.h * k}px`;
       s.fontSize = `${f.size * k}px`; s.borderRadius = `${10 * k}px`; s.padding = `0 ${12 * k}px`;
     }
+  }
+
+  /** A line under the picture on an upright phone when the game is made for a wide screen. Part of the page, not of the game's picture. */
+  private turnHint: HTMLDivElement | null = null;
+
+  private placeTurnHint() {
+    if (typeof window === 'undefined' || !game.canvas) return;
+    const { width, height } = this.def.screen;
+    const wanted = width > height && window.innerHeight > window.innerWidth * 1.2 && navigator.maxTouchPoints > 0;
+    if (!wanted) { if (this.turnHint) { this.turnHint.remove(); this.turnHint = null; } return; }
+    if (!this.turnHint) {
+      const el = this.turnHint = document.createElement('div');
+      el.dataset.mwTurnHint = '';
+      el.textContent = TURN_HINT[navigator.language.slice(0, 2)] ?? TURN_HINT.en;
+      Object.assign(el.style, {
+        position: 'fixed', left: '0', right: '0', textAlign: 'center', padding: '0 16px', pointerEvents: 'none', zIndex: '4',
+        color: 'rgba(255,255,255,0.78)', fontFamily: 'inherit', fontSize: '14px', lineHeight: '1.5',
+      });
+      document.body.appendChild(el);
+    }
+    const r = game.canvas.getBoundingClientRect();
+    const bottom = r.top + r.height / 2 + (height * Math.min(r.width / width, r.height / height)) / 2;
+    const top = `${Math.round(Math.min(bottom + 14, window.innerHeight - 40))}px`;
+    if (this.turnHint.style.top !== top) this.turnHint.style.top = top;
   }
 
   private uiNode(anchor: Anchor, dx = 0, dy = 0): Node {
@@ -1145,7 +1193,7 @@ export class Runtime {
 
   private hudTaps: { node: Node; fn: () => void }[] = [];
 
-  private dialog(d: { title: string; text?: string; buttons: string[] }): Promise<number> {
+  private dialog(d: { title: string; text?: string; buttons: string[]; back?: number }): Promise<number> {
     return new Promise((done) => {
       const { width, height } = this.def.screen;
       const wasPaused = this.paused;
@@ -1168,10 +1216,52 @@ export class Runtime {
         y -= 76;
         const b = this.child(shade, 'button'); b.setPosition(0, y + 12, 0);
         this.buttonLook(b, text, w - 64, 60, i === 0);
-        taps.push({ node: b, fn: () => { this.modal = null; shade.destroy(); this.paused = wasPaused; done(i); } });
+        taps.push({ node: b, fn: () => { this.modal = null; this.modalKeys = null; shade.destroy(); this.paused = wasPaused; done(i); } });
       });
+      // Keyboard and gamepad: a frame round the chosen button. It is there from the start unless the player uses a touch screen.
+      const mark = this.child(shade, 'mark');
+      const mg = mark.addComponent(Graphics);
+      mg.lineWidth = 4; mg.strokeColor = parseColor('#ffd54a');
+      mg.roundRect(-(w - 64) / 2 - 7, -37, w - 64 + 14, 74, 16); mg.stroke();
+      const keys = {
+        at: 0, shown: this.device !== 'touch', since: performance.now(), count: taps.length,
+        back: d.back ?? (taps.length === 1 ? 0 : -1),
+        show: () => { mark.active = keys.shown; const q = taps[keys.at].node.position; mark.setPosition(q.x, q.y, 0); },
+        pick: (i: number) => taps[i].fn(),
+      };
+      keys.show();
       this.modal = taps;
+      this.modalKeys = keys;
+      this.modalQueue.length = 0;
     });
+  }
+
+  /** The open dialog as the keyboard and the gamepad see it. */
+  private modalKeys: { at: number; shown: boolean; since: number; count: number; back: number; show(): void; pick(i: number): void } | null = null;
+  /** Keys pressed while a dialog is open, in the order they came. */
+  private modalQueue: ('up' | 'down' | 'ok' | 'back')[] = [];
+  /** Frames in which key presses are kept from the game, so that the press that closed a dialog does nothing else. */
+  private quiet = 0;
+
+  /**
+   * Runs at the end of a frame: the dialog's keys. Arrows, W and S or the d-pad choose, Enter, Space or the pad's A
+   * confirm, Escape, the pad's B or Start pick the dialog's `back` button if it has one.
+   */
+  private dialogKeys() {
+    const k = this.modalKeys;
+    const pad = k ? this.bindings.padAnyPressed() : -1;
+    if (pad === 12) this.modalQueue.push('up'); else if (pad === 13) this.modalQueue.push('down');
+    else if (pad === 0) this.modalQueue.push('ok'); else if (pad === 1 || pad === 9) this.modalQueue.push('back');
+    for (const what of this.modalQueue.splice(0)) {
+      if (!k || this.modalKeys !== k) break;
+      // A press that was meant for the game, made as the dialog opened, must not answer it.
+      if (performance.now() - k.since < DIALOG_WAIT_MS) continue;
+      if (what === 'back') { if (k.back >= 0 && k.back < k.count) { this.quiet = 2; k.pick(k.back); } continue; }
+      if (!k.shown) { k.shown = true; k.show(); continue; }
+      if (what === 'ok') { this.quiet = 2; k.pick(k.at); continue; }
+      k.at = (k.at + (what === 'up' ? k.count - 1 : 1)) % k.count;
+      k.show();
+    }
   }
 
   /** Text styles for the dialog's title and message, from the skin. */
@@ -1223,6 +1313,14 @@ export class Runtime {
 
     this.bindings.poll();
     if (this.bindings.padActive()) this.device = 'pad';
+    if (this.quiet > 0) { this.quiet--; this.keysPressed.clear(); }
+    // Music plays on during a pause, at a third of its volume; an advertisement stops it by itself.
+    const share = this.paused ? PAUSE_MUSIC : 1;
+    if (this.musicShare !== share) {
+      const step = rawDt * 2.5;
+      this.musicShare = Math.abs(share - this.musicShare) <= step ? share : this.musicShare + Math.sign(share - this.musicShare) * step;
+      this.tuneMusic();
+    }
     // What turned the view since the last frame: mouse and fingers as they came, the stick by time.
     const stick = this.bindings.padLook();
     this.lookNow = this.paused ? { x: 0, y: 0 } : { x: this.lookSum.x + stick.x * STICK_DEGREES.x * rawDt, y: this.lookSum.y + stick.y * STICK_DEGREES.y * rawDt };
@@ -1316,7 +1414,9 @@ export class Runtime {
     this.keysReleased.clear();
     // A dialog or a pause gives the mouse back; the player's next click on the game takes it again.
     if (this.captured && (this.paused || this.modal)) this.lockMouse(false);
+    this.dialogKeys();
     this.placeFields();
+    this.placeTurnHint();
     this.controls.endFrame();
   }
 

@@ -345,8 +345,12 @@ export interface UI {
   text(def: { anchor: Anchor; dx?: number; dy?: number } & TextDef): UIText;
   button(def: { anchor: Anchor; dx?: number; dy?: number; label: string; onTap: () => void }): UIItem;
   bar(def: { anchor: Anchor; dx?: number; dy?: number; width: number; height: number; color: Color; value: number }): UIBar;
-  /** A centred dialog with one to three buttons. Resolves to the index the player chose. The game is paused until then. */
-  dialog(def: { title: string; text?: string; buttons: string[] }): Promise<number>;
+  /**
+   * A centred dialog with one to three buttons. Resolves to the index the player chose. The game is paused until then.
+   * By keyboard: arrows or W and S choose, Enter or Space confirm; by gamepad: the d-pad and A. `back` is the button
+   * that Escape (the pad's B or Start) stands for, for example "Resume" or "Cancel"; a dialog with one button needs none.
+   */
+  dialog(def: { title: string; text?: string; buttons: string[]; back?: number }): Promise<number>;
   /**
    * A field the player types into: a name, a guess, a chat line. It is the device's own text field laid over
    * the game, so Chinese and Japanese input methods and the phone's keyboard work as everywhere else.
