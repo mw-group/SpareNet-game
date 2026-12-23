@@ -7,7 +7,7 @@
 import { defineGame } from '../../engine/api/core';
 import { stage3d, type Stage3D, type Thing } from '../../engine/api/stage3d';
 
-let s: { stage: Stage3D; x: number; z: number; yaw: number; pitch: number; t: number; told: boolean; striker: Thing; walker: Thing; crowd: Thing[] } | null = null;
+let s: { stage: Stage3D; x: number; z: number; yaw: number; pitch: number; t: number; told: boolean; striker: Thing; walker: Thing; crowd: Thing[]; crates: Thing[]; step: number } | null = null;
 // The game code knows no browser types, so the console is reached through the global object.
 const say = (what: string, data: unknown): void => (globalThis as { console?: { log(line: string): void } }).console?.log('[check] ' + what + ' ' + JSON.stringify(data));
 
@@ -53,8 +53,7 @@ export default defineGame({
         stage.add('flag', { parent: walker.joint('hold_top') });
 
         // A file model placed on its own keeps its colours as they are, and one held by the viewer.
-        stage.add('crate', { x: 4.5, z: 5 });
-        stage.add('crate', { held: true, x: 0.35, y: -0.32, z: 0.9, scale: 0.25, ry: 20 });
+        const crates = [stage.add('crate', { x: 4.5, z: 5 }), stage.add('crate', { held: true, x: 0.35, y: -0.32, z: 0.9, scale: 0.25, ry: 20 })];
 
         // Twenty more at the back, all walking: the number a horde needs.
         const crowd: Thing[] = [];
@@ -70,7 +69,7 @@ export default defineGame({
         try { idle.play('dance'); } catch (e) { threw = (e as Error).message; }
         say('unknown clip', threw);
         ctx.input.capture(true);
-        s = { stage, x: 0.8, z: 0, yaw: 0, pitch: -4, t: 0, told: false, striker, walker, crowd };
+        s = { stage, x: 0.8, z: 0, yaw: 0, pitch: -4, t: 0, told: false, striker, walker, crowd, crates, step: 0 };
       },
       update(ctx, dt) {
         const v = s!;
@@ -81,6 +80,27 @@ export default defineGame({
         const p = (v.pitch * Math.PI) / 180;
         v.stage.view.look({ x: v.x, y: 1.6, z: v.z }, { x: v.x + Math.sin(a) * Math.cos(p), y: 1.6 + Math.sin(p), z: v.z + Math.cos(a) * Math.cos(p) });
         v.t += dt;
+        // Giving memory back while the scene goes on: the crate file and a built model are let go and brought back.
+        const tried = (fn: () => void): string => { try { fn(); return 'ok'; } catch (e) { return (e as Error).message; } };
+        if (v.t > 2.2 && v.step === 0) {
+          v.step = 1;
+          say('drop while shown', { file: tried(() => v.stage.drop('crate')), built: tried(() => v.stage.drop('bulb')), release: tried(() => ctx.release(['crate'])) });
+          for (const c of v.crates) c.remove();
+        }
+        if (v.t > 2.4 && v.step === 1) {
+          v.step = 2;
+          v.stage.model('spare', [{ kind: 'box', size: [0.4, 0.4, 0.4], color: '#40c0ff' }]);
+          const spare = v.stage.add('spare', { x: 4.5, y: 0.2, z: 5 });
+          spare.remove();
+          say('let go', { file: tried(() => ctx.release(['crate'])), built: tried(() => v.stage.drop('spare')), unknown: tried(() => v.stage.drop('nothing')), placing: tried(() => v.stage.add('crate')) });
+        }
+        if (v.t > 2.8 && v.step === 2) {
+          v.step = 3;
+          void ctx.load(['crate']).then(() => {
+            v.stage.model('spare', [{ kind: 'box', size: [0.4, 0.4, 0.4], color: '#40c0ff' }]);
+            say('back', { file: tried(() => { v.crates = [v.stage.add('crate', { x: 4.5, z: 5 })]; }), built: tried(() => { v.stage.add('spare', { x: 5.4, y: 0.2, z: 5 }); }) });
+          });
+        }
         if (v.t > 0.5 && !v.told) { v.told = true; ctx.platform.event('ready'); say('running', { walker: v.walker.clip, time: v.walker.time > 0, crowd: v.crowd.length }); }
       },
     },

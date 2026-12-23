@@ -106,6 +106,12 @@ export interface Ctx {
    * Show something while waiting: the screen is not blocked.
    */
   load(names: string[]): Promise<void>;
+  /**
+   * Let loaded files go again, to keep a long game small: names of assets.models and assets.data only.
+   * Nothing on screen may still use them (on the 3D stage, remove the things; the stage then drops what it
+   * had prepared from the file, and throws if one still stands). `ctx.load([name])` brings a file back.
+   */
+  release(names: string[]): void;
   /** Start a type module for the current scene. Games call the module's own entry function instead (platformer(ctx), grid(ctx, ...)). */
   use<T>(module: string, opts?: unknown): T;
 }

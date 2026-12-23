@@ -151,6 +151,14 @@ export interface Stage3D {
   mood(next: Mood, seconds?: number): void;
   /** Build a model and give it a name. A name that already exists in this scene is left as it is. */
   model(name: string, parts: Part[], look?: Paint | ModelLook): void;
+  /**
+   * Give a model's memory back while the scene goes on: a name built with model() or card(), or a file of
+   * assets.models (what its placed copies share). For large lands that are built and left piece by piece.
+   * Remove every thing that shows the model first; with one still standing this throws. The name is free again
+   * afterwards: model() may build it anew, a file is prepared again when it is next placed.
+   * The file's own data stays loaded; `ctx.release([name])` lets that go as well.
+   */
+  drop(name: string): void;
   /** Make a flat picture a model. Place it with add(name, { face: 'upright' }) to have it turn towards the viewer. */
   card(name: string, def: CardDef): void;
   /**

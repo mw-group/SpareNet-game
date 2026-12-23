@@ -473,6 +473,10 @@ export class Runtime {
   private loaders = new Map<string, (next: () => void) => void>();
   private fetched = new Set<string>();
   private fetching = new Map<string, (() => void)[]>();
+  /** How to let a fetched asset go again, by "kind:name": only for the kinds ctx.release frees. */
+  private unloaders = new Map<string, () => void>();
+  /** Modules that keep something made from a file are told before the file goes. A throw stops the release. */
+  readonly releasing = new Set<(name: string) => void>();
   /** The music the game asked for last; it may still be on its way. */
   private musicWanted: string | null = null;
   private loops = new Loops();
@@ -525,6 +529,20 @@ export class Runtime {
   }
 
   /** ctx.load: every asset of these names, whatever its kind. */
+  private release(names: string[]): void {
+    for (const name of names) {
+      const keys = ['models:' + name, 'data:' + name].filter((key) => this.loaders.has(key));
+      if (keys.length === 0) { console.error(`[mw] release: the game lists no model or data named "${name}" (other kinds stay loaded)`); continue; }
+      for (const key of keys) {
+        if (this.fetching.has(key)) { console.error(`[mw] release: "${name}" is still on its way; let it arrive first`); continue; }
+        if (!this.fetched.has(key)) continue;
+        for (const tell of this.releasing) tell(name);
+        this.fetched.delete(key);
+        this.unloaders.get(key)?.();
+      }
+    }
+  }
+
   private loadNames(names: string[]): Promise<void> {
     const keys: string[] = [];
     for (const name of names) {
@@ -600,6 +618,16 @@ export class Runtime {
         if (err) failed('data', name, file); else this.json[name] = asset.json;
         next();
       });
+    });
+    for (const [name, file] of Object.entries(a.data ?? {})) this.unloaders.set('data:' + name, () => {
+      delete this.json[name];
+      resources.release(bare(file), JsonAsset);
+    });
+    for (const [name, file] of Object.entries(a.models ?? {})) this.unloaders.set('models:' + name, () => {
+      delete this.models[name];
+      for (const t of this.modelPictures[name] ?? []) t?.destroy();
+      delete this.modelPictures[name];
+      resources.release(file.replace(/\.glb$/i, '-glb'), BufferAsset);
     });
 
     for (const [name, file] of Object.entries(a.models ?? {})) add('models', name, (next) => {
@@ -934,6 +962,7 @@ export class Runtime {
       },
       goto: (scene, data) => { rt.pending = { name: scene, data }; },
       load: (names) => rt.loadNames(names),
+      release: (names) => rt.release(names),
       data: <T>(name: string) => {
         if (!(name in rt.json)) throw new Error(`assets.data has no entry "${name}" (or its file failed to load)`);
         return rt.json[name] as T;

@@ -9,7 +9,7 @@
 
 import {
   Camera as CcCamera, Color, FogInfo, ImageAsset, Mat4, Material, Mesh, MeshRenderer, Node, Quat, Rect, Skeleton, SkinnedMeshRenderer, SpriteFrame, Texture2D, Vec3,
-  director, gfx, utils, view,
+  director, gfx, isValid, utils, view,
 } from 'cc';
 import type { Color as HexColor, Vec2 } from '../api/core';
 import type { CardDef, Lamp, ModelLook, Mood, Paint, Part, PlayOptions, Stage3D, Stage3DOptions, Thing, ThingDef, Vec3 as V3, View3D } from '../api/stage3d';
@@ -385,6 +385,8 @@ class FigureImpl extends ThingImpl {
   private dirty = false;
   private joints: Record<string, ThingImpl> = {};
 
+  uses(kit: Kit): boolean { return this.kit === kit; }
+
   constructor(private owner: StageImpl, node: Node, def: ThingDef, private kit: Kit, private made: Node[], private parts: Record<string, Node[]>) {
     super(owner, node, null, def);
     this.pose = new Float32Array(kit.rest);
@@ -482,6 +484,9 @@ class StageImpl implements Stage3D {
   private facing: ThingImpl[] = [];
   private kits: Record<string, Kit> = {};
   private figures: FigureImpl[] = [];
+  /** What drop() took out of use: destroyed a frame or two later, when nothing is drawn with it any more. */
+  private trash: { destroy(): unknown }[][] = [[], []];
+  private onRelease = (name: string): void => this.drop(name);
   /** Base colours of materials that came with a file, by the key of the material. */
   private factors: Record<string, Rgba> = {};
   private hand: Node | null = null;
@@ -501,6 +506,7 @@ class StageImpl implements Stage3D {
     this.light = { dir: unit(opts.light?.dir ?? [0.4, -1, 0.6]), sun: opts.light?.sun ?? 0.55, ambient: opts.light?.ambient ?? 0.6 };
     this.root.layer = this.eye.layer = LAYER;
     scene.addChild(this.root);
+    rt.releasing.add(this.onRelease);
     this.root.addChild(this.eye);
 
     this.flat = rt.root.getComponentInChildren(CcCamera)!;
@@ -595,6 +601,37 @@ class StageImpl implements Stage3D {
       texture = this.textures[l.image] ??= repeating(frame);
     }
     this.models[name] = { mesh: maker.build(), paint: l.paint ?? 'solid', picture: l.image && 'tile:' + l.image, texture };
+  }
+
+  drop(name: string): void {
+    const built = this.models[name], kit = this.kits[name];
+    if (!built && !kit) return;
+    const still = (): never => { throw new Error(`stage3d: drop("${name}"): something on the stage still shows this model; remove it first`); };
+    if (built) {
+      // Removed things are destroyed at the end of the frame; until then they do not count.
+      const shown = director.getScene()!.getComponentsInChildren(MeshRenderer);
+      if (shown.some((r) => isValid(r.node, true) && r.mesh === built.mesh)) still();
+      delete this.models[name];
+      this.trash[0].push(built.mesh);
+    }
+    if (kit) {
+      if (this.figures.some((f) => f.uses(kit))) still();
+      delete this.kits[name];
+      for (const list of kit.meshes) this.trash[0].push(...list);
+      this.trash[0].push(...kit.skeletons);
+      // The materials that hold the file's pictures go too, since the pictures may be let go next.
+      for (const key of Object.keys(this.paints)) {
+        if (key.indexOf(`|file:${name}:`) < 0) continue;
+        this.trash[0].push(this.paints[key]);
+        delete this.paints[key];
+        delete this.factors[key];
+      }
+    }
+  }
+  private emptyTrash(all = false): void {
+    for (const item of this.trash[1]) item.destroy();
+    this.trash = [[], this.trash[0]];
+    if (all) this.emptyTrash();
   }
 
   card(name: string, def: CardDef): void {
@@ -847,6 +884,7 @@ class StageImpl implements Stage3D {
 
   update(dt: number): void {
     this.frame();
+    this.emptyTrash();
     // Things that went away with their parent drop out here.
     if (this.facing.some((t) => !t.node.isValid)) this.facing = this.facing.filter((t) => t.node.isValid);
     for (const t of this.facing) this.turn(t);
@@ -879,6 +917,8 @@ class StageImpl implements Stage3D {
     const scene = director.getScene();
     if (scene) scene.globals.fog.enabled = false;
     const skyMesh = this.sky.getComponent(MeshRenderer)?.mesh;
+    this.rt.releasing.delete(this.onRelease);
+    this.emptyTrash(true);
     this.root.destroy();
     skyMesh?.destroy();
     for (const m of Object.values(this.models)) m.mesh.destroy();
