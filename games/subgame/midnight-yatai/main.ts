@@ -1546,11 +1546,11 @@ function playScene(ctx: Ctx, data?: unknown): void {
 
   const pauseMenu = (): void => {
     if (menuOpen || ended) return;
-    menuOpen = true;
+    menuOpen = true; ctx.platform.mayLeave(true);
     dropHint();
     select(-1);
     const parts = panel(ctx.input.device === 'keys' ? 530 : 470, s.say('paused'));
-    const close = (): void => { for (const a of parts) a.kill(); menuOpen = false; };
+    const close = (): void => { for (const a of parts) a.kill(); menuOpen = false; ctx.platform.mayLeave(false); };
     parts.push(...s.button(0, 100, 400, 88, s.say('resume'), 'red', L.panel, 'resume', close));
     parts.push(...s.button(0, -20, 400, 88, s.say('retry'), 'gold', L.panel, 'retry', () => ctx.goto('play', { level: levelNo })));
     parts.push(...s.button(0, -140, 400, 88, s.say('nights'), 'indigo', L.panel, 'nights', () => ctx.goto('nights')));
