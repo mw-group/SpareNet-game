@@ -1,6 +1,6 @@
 // How everything looks. Every thing is made of shapes; naming its picture in READY switches that one thing to
-// its file in assets/. art.md lists size and content of each file. Boards, roads and posts have many
-// lengths, so they are always drawn here.
+// its file in assets/. art.md lists size and content of each file. Boards and roads have many lengths, so
+// their pictures are cut in nine parts (BOARDS); posts are always drawn here.
 import type { Actor, Ctx, ShapeDef, TextDef } from '../../../engine/api/core';
 import type { ParticleDef } from '../../../engine/api/fx';
 import { skin, type Face, type SkinStyle } from '../../../engine/api/skin';
@@ -52,6 +52,8 @@ const FACES: Record<string, Face> = {
   inset: { edge: 0, color: '#5a2d24', color2: '#74402f', radius: 12, gloss: 0, highlight: 0, border: { color: '#4a2320', width: 2 }, shadow: { color: '#00000000' } },
   choice: { edge: 0, color: '#ffe06640', color2: '#ffe06640', radius: 24, border: { color: '#ffe066', width: 4 }, shadow: { color: '#ffe066b0', dy: 0, blur: 12 } },
 };
+/** A picture face without anything of the drawn ones. */
+const PLAIN: Face = { edge: 0, gloss: 0, highlight: 0, border: { color: '#00000000', width: 0 }, shadow: { color: '#00000000' } };
 const SWEETS: SkinStyle = {
   font: 'sign',
   panels: FACES, panel: FACES.panel,
@@ -75,15 +77,23 @@ export function sweet(ctx: Ctx, style: string, x: number, y: number, width: numb
 
 // ───────── Pictures ─────────
 
-const READY: string[] = [];
+const READY = [
+  'ball', 'mochi', 'mochi_side', 'mochi_air', 'stone', 'lantern', 'box', 'lunchbox', 'rabbit', 'arm', 'tower',
+  'sky1', 'sky2', 'sky3', 'hills1', 'hills2', 'hills3', 'moon', 'grass', 'plank', 'road',
+];
 
 /** Display size of every picture. The files may be larger, for sharp screens. */
 export const SIZE: Record<string, [number, number]> = {
   ball: [36, 36], mochi: [48, 26], mochi_side: [40, 34], mochi_air: [32, 32], stone: [48, 48], lantern: [52, 62], box: [40, 40], lunchbox: [96, 66],
-  rabbit: [60, 84], arm: [84, 24], tower: [96, 200],
-  sky1: [1000, 580], sky2: [1000, 580], sky3: [1000, 580], hills1: [1000, 260], hills2: [1000, 260], hills3: [1000, 260], moon: [220, 220], grass: [1000, 60],
+  rabbit: [60, 84], arm: [78, 22], tower: [96, 200], plank: [144, 20], road: [144, 22],
+  sky1: [1000, 580], sky2: [1000, 580], sky3: [1000, 580], hills1: [1000, 320], hills2: [1000, 340], hills3: [1000, 420], moon: [150, 150], grass: [1000, 60],
 };
 export const IMAGES: Record<string, string> = Object.fromEntries(Object.keys(SIZE).filter((n) => READY.includes(n)).map((n) => [n, n + '.png']));
+
+/** Pictures that stretch: how far their corners reach in, in picture pixels, and the height the picture was drawn for. */
+const BOARDS: Record<string, { inset: [number, number, number, number]; height: number }> = {
+  plank: { inset: [48, 24, 48, 24], height: 60 }, road: { inset: [48, 27, 48, 27], height: 66 },
+};
 
 /** One shape of a look: offset from the middle of the thing, shape, own angle, name for motion. */
 type Part = [number, number, ShapeDef, number?, string?];
@@ -92,11 +102,15 @@ type Part = [number, number, ShapeDef, number?, string?];
 export class Look {
   readonly drawn: boolean;
   private parts: { a: Actor; ox: number; oy: number; rot: number; role: string }[] = [];
-  constructor(private ctx: Ctx, name: string, private layer: number, parts: Part[], size?: [number, number], oy = 0) {
+  constructor(private ctx: Ctx, name: string, private layer: number, parts: Part[], size?: [number, number], oy = 0, ox = 0) {
     this.drawn = Boolean(IMAGES[name]);
     if (this.drawn) {
       const [width, height] = size ?? SIZE[name];
-      this.parts.push({ a: ctx.world.spawn({ x: 0, y: 0, layer, image: name, size: { width, height } }), ox: 0, oy, rot: 0, role: 'picture' });
+      const board = BOARDS[name];
+      const a = board
+        ? skin(ctx, SWEETS).panel({ x: 0, y: 0, width, height, layer, style: { ...PLAIN, image: name, inset: board.inset, scale: height / board.height } })
+        : ctx.world.spawn({ x: 0, y: 0, layer, image: name, size: { width, height } });
+      this.parts.push({ a, ox, oy, rot: 0, role: 'picture' });
     } else for (const p of parts) this.add(p);
   }
   add([ox, oy, shape, rot = 0, role = '']: Part): void {
@@ -139,12 +153,12 @@ export function riceBall(ctx: Ctx, layer: number): Look { return new Look(ctx, '
 export function lookOf(ctx: Ctx, th: Thing): Look {
   const { w, h, r } = th;
   switch (th.look) {
-    case 'road': return new Look(ctx, 'road', 10, boardParts(w, h, PAL.wood, PAL.woodDark, PAL.woodLight));
+    case 'road': return new Look(ctx, 'road', 10, boardParts(w, h, PAL.wood, PAL.woodDark, PAL.woodLight), [w, h]);
     case 'post': return new Look(ctx, 'post', 8, [
       [0, 0, rect(w, h, PAL.postDark, 3)], [-1.5, 0, rect(w - 6, h, PAL.post, 2)], [0, h / 2 - 5, rect(w + 6, 10, PAL.postDark, 3)],
       ...Array.from({ length: Math.floor(h / 70) }, (_, i): Part => [0, h / 2 - 50 - i * 70, rect(w, 4, PAL.postDark)]),
     ]);
-    case 'plank': return new Look(ctx, 'plank', 12, boardParts(w, h, PAL.board, PAL.boardDark, PAL.boardLight));
+    case 'plank': return new Look(ctx, 'plank', 12, boardParts(w, h, PAL.board, PAL.boardDark, PAL.boardLight), [w, h]);
     case 'peg': return new Look(ctx, 'peg', 13, [[0, 0, circle(r, PAL.iron)], [-r * 0.25, r * 0.25, circle(r * 0.4, PAL.ironLight)]]);
     case 'box': {
       const k = Math.min(w, h);
@@ -156,7 +170,7 @@ export function lookOf(ctx: Ctx, th: Thing): Look {
     case 'stone': return new Look(ctx, 'stone', 12, [
       [0, 0, circle(r, PAL.stoneDark)], [-1, 1.5, circle(r - 2.5, PAL.stone)], [-r * 0.35, r * 0.4, circle(r * 0.28, PAL.stoneLight)],
       [-r * 0.25, 0, rect(r * 0.32, 2.5, PAL.ink, 1), -14], [r * 0.3, 0, rect(r * 0.32, 2.5, PAL.ink, 1), 14], [0, -r * 0.4, rect(r * 0.4, 2.5, PAL.ink, 1)],
-    ], [r * 2 + 2, r * 2 + 2]);
+    ], [r * 2.2, r * 2.2]);
     case 'lantern': return new Look(ctx, 'lantern', 14, [
       [0, 0, circle(r * 2.1, PAL.lanternLight + '1c')], [0, 0, rect(r * 2, r * 1.8, PAL.lantern, r * 0.85)], [0, 0, rect(r * 1.1, r * 1.8, PAL.lanternLight, r * 0.5)],
       ...[-0.5, 0, 0.5].map((k): Part => [0, k * r, rect(r * (k ? 1.8 : 2), 2, PAL.lanternDark)]),
@@ -221,7 +235,7 @@ export class Thrower {
     this.arm = new Look(ctx, 'arm', 7, [
       [ARM / 2 - 6, 0, rect(ARM + 12, 8, PAL.bambooDark, 4)], [ARM / 2 - 6, 1, rect(ARM + 10, 5, PAL.bamboo, 2)], [6, 0, rect(3, 9, PAL.bambooDark, 1)], [24, 0, rect(3, 9, PAL.bambooDark, 1)],
       [ARM, 4, rect(26, 8, PAL.woodDark, 4)],
-    ]);
+    ], undefined, 4, ARM / 2);
     this.cup = new Look(ctx, '', 7.2, [[0, 0, circle(6, PAL.iron)], [0, -14, rect(8, 22, PAL.woodDark, 2)]]);
     this.body = new Look(ctx, 'rabbit', 7.5, [
       [-7, 66, rect(9, 32, PAL.rabbitShade, 4), 10], [5, 67, rect(9, 32, PAL.rabbit, 4), -6], [5, 66, rect(4, 22, PAL.blush, 2), -6],
@@ -263,28 +277,30 @@ export function backdrop(ctx: Ctx, index: number): (dt: number) => void {
   const th = THEMES[index], r = ctx.random, n = index + 1;
   if (IMAGES['sky' + n]) ctx.world.spawn({ x: 0, y: 0, layer: -100, image: 'sky' + n, size: { width: 1000, height: 580 } });
   else th.sky.forEach((c, i) => { const top = 290 - i * 92, h = top + 290; put(ctx, 0, top - h / 2, -100 + i, rect(1000, h, c)); });
-  if (IMAGES.moon) ctx.world.spawn({ x: 250, y: 120, layer: -90, image: 'moon', size: { width: 220, height: 220 } });
-  else {
-    put(ctx, 250, 120, -90, circle(118, th.halo));
-    put(ctx, 250, 120, -89, circle(92, th.halo));
-    put(ctx, 250, 120, -88, circle(70, th.moon));
-  }
+  put(ctx, 250, 120, -90, circle(118, th.halo));
+  put(ctx, 250, 120, -89, circle(92, th.halo));
+  if (IMAGES.moon) ctx.world.spawn({ x: 250, y: 120, layer: -88, image: 'moon', size: { width: SIZE.moon[0], height: SIZE.moon[1] } });
+  else put(ctx, 250, 120, -88, circle(70, th.moon));
   const clouds = IMAGES['sky' + n] ? [] : [0, 1, 2, 3].map((i) => {
     const y = 210 - i * 46, k = r.range(0.7, 1.2), parts = [[0, 0, 120, 16], [-34, 8, 60, 16], [26, 9, 74, 18]].map(([ox, oy, w, h]) => ({ ox: ox * k, a: put(ctx, 0, y + oy * k, -84, rect(w * k, h * k, '#ffffff38', 8 * k)) }));
     return { x: -420 + i * 270, v: r.range(4, 9), parts };
   });
-  if (IMAGES['hills' + n]) ctx.world.spawn({ x: 0, y: -130, layer: -70, image: 'hills' + n, size: { width: 1000, height: 260 } });
+  if (IMAGES['hills' + n]) {
+    const [width, height] = SIZE['hills' + n];
+    ctx.world.spawn({ x: 0, y: -256 + height / 2, layer: -70, image: 'hills' + n, size: { width, height } });
+  }
   else {
     for (const [x, y, k] of [[-360, -260, 260], [60, -300, 300], [420, -250, 250]]) put(ctx, x, y, -70, circle(k, th.hills[0]));
     for (const [x, y, k] of [[-180, -330, 230], [250, -360, 270], [-470, -330, 220]]) put(ctx, x, y, -69, circle(k, th.hills[1]));
     for (const [x, y, k] of [[-330, -420, 240], [80, -450, 270], [470, -410, 240]]) put(ctx, x, y, -68, circle(k, th.hills[2]));
   }
   const reeds: { a: Actor; b: Actor; x: number; h: number; p: number }[] = [];
-  for (let i = 0; i < 16; i++) {
+  // The drawn hills have their own grasses.
+  for (let i = 0; i < 16 && !IMAGES['hills' + n]; i++) {
     const x = -470 + i * 63 + r.range(-20, 20), h = r.range(34, 66);
     reeds.push({ a: put(ctx, x, GRASS + h / 2 - 4, 3, rect(2.5, h, th.grassDark, 1)), b: put(ctx, x, GRASS + h, 3.1, rect(7, 24, th.reed, 3)), x, h, p: r.range(0, 6) });
   }
-  if (IMAGES.grass) ctx.world.spawn({ x: 0, y: GRASS - 20, layer: 4, image: 'grass', size: { width: 1000, height: 60 } });
+  if (IMAGES.grass) ctx.world.spawn({ x: 0, y: GRASS - 26, layer: 4, image: 'grass', size: { width: 1000, height: 60 } });
   else {
     put(ctx, 0, GRASS - 30, 4, rect(1000, 60, th.grassDark));
     put(ctx, 0, GRASS - 5, 4.1, rect(1000, 12, th.grass, 4));
