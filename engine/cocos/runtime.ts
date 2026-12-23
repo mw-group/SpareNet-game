@@ -13,6 +13,7 @@ import type {
 import { Bindings } from './bindings';
 import { parseGlb, type GlbModel } from './glb';
 import { Controls } from './controls';
+import { Loops } from './loops';
 import { GAME_ID } from './gameid';
 import { createPlatform } from './platform';
 
@@ -23,6 +24,8 @@ export interface ModuleInstance {
   update?(dt: number): void;
   /** Runs every frame with real time, also while the game is paused or its clock stands still. */
   frame?(rawDt: number): void;
+  /** Runs when the scene the instance was made for ends. */
+  end?(): void;
 }
 export type ModuleFactory = (rt: Runtime, opts: unknown) => ModuleInstance;
 
@@ -464,6 +467,7 @@ export class Runtime {
   private music: AudioSource;
   private musicVolume = 1;
   private clips: Record<string, AudioClip | null> = {};
+  private loops = new Loops();
   /** Loaded assets by the names the game gave them. Filled before the first scene starts. */
   images: Record<string, SpriteFrame> = {};
   sheets: Record<string, SpriteFrame[]> = {};
@@ -628,7 +632,7 @@ export class Runtime {
       else if (type === 'pad_set') { const d = e.data as { action?: unknown; button?: unknown }; if (typeof d.action === 'string' && typeof d.button === 'number') this.bindings.setPad(d.action, d.button); this.tellSettings(); }
       else if (type === 'pad_listen') this.padListen = !!(e.data as { on?: unknown }).on;
       else if (type === 'keys_reset') { this.bindings.reset(); this.tellSettings(); }
-      else if (type === 'volume_set') { const v = Number((e.data as { value?: unknown }).value); if (Number.isFinite(v)) { this.bindings.setVolume(v); this.music.volume = this.musicVolume * this.bindings.volume; } }
+      else if (type === 'volume_set') { const v = Number((e.data as { value?: unknown }).value); if (Number.isFinite(v)) { this.bindings.setVolume(v); this.music.volume = this.musicVolume * this.bindings.volume; this.loops.master(this.bindings.volume); } }
     });
   }
 
@@ -804,6 +808,7 @@ export class Runtime {
           rt.music.stop();
           if (name) rt.clip('music', name, (c) => { rt.music.clip = c; rt.musicVolume = opts?.volume ?? 1; rt.music.volume = rt.musicVolume * rt.bindings.volume; rt.music.play(); });
         },
+        loop: (name, opts) => { rt.loops.master(rt.bindings.volume); return rt.loops.start(rt.clips['sounds:' + name]?.nativeUrl || null, opts); },
       },
       ui: {
         text: (d) => rt.uiText(d),
@@ -987,6 +992,8 @@ export class Runtime {
     const next = this.pending!;
     this.pending = null;
     if (this.scene?.leave) this.scene.leave(this.ctx);
+    this.loops.stopAll();
+    for (const m of this.modules) m.end?.();
     for (const a of this.actors) a.kill();
     this.actors = []; this.tweens = []; this.timers = []; this.hits = []; this.modules = []; this.hudTaps = []; this.look = null; this.dialogText = null; this.setCapture(false); this.controls.dress(null);
     this.hud.destroyAllChildren();
@@ -1036,6 +1043,7 @@ export class Runtime {
       }
     }
 
+    this.loops.hold(this.paused);
     const dt = this.paused ? 0 : Math.min(rawDt, MAX_DT) * this.timeScale;
     if (dt > 0) {
       this.clock += dt;

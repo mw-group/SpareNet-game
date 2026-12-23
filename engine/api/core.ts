@@ -233,7 +233,26 @@ export interface Input {
 export interface Audio {
   play(sound: string, opts?: { volume?: number; rate?: number }): void;
   music(name: string | null, opts?: { volume?: number; fade?: number }): void;
+  /**
+   * Starts a sound that repeats without a gap until it is stopped, and can be changed while it runs:
+   * `const e = ctx.audio.loop('engine'); e.rate = 1.4; e.volume = 0.6; e.stop();`
+   * It stands still while the game is paused and ends with the scene. At most 8 run at once.
+   * Use a WAV file: an MP3 carries a short silence at its ends, which is heard as a gap.
+   */
+  loop(sound: string, opts?: { volume?: number; rate?: number }): Loop;
   // Master volume and mute belong to the platform's settings screen, not to the game.
+}
+
+/** A running sound from `audio.loop`. */
+export interface Loop {
+  /** 0 to 1. */
+  volume: number;
+  /** Speed and pitch together: 1 as recorded, 2 an octave up. 0.25 to 4. */
+  rate: number;
+  /** True once the sound is actually sounding (it has to be read first). */
+  readonly playing: boolean;
+  /** Fades out over `fade` seconds (0.08 if left out) and ends. */
+  stop(fade?: number): void;
 }
 
 // ───────── UI ─────────
