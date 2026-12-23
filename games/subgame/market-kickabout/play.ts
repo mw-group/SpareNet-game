@@ -179,7 +179,7 @@ class Play {
     const p = this.paused = new Panel(s, 560, 470, s.say(this.link ? 'menu' : 'paused'), close);
     p.button(0, 56, 340, 82, s.say('goOn'), 'red', 'go-on', close);
     p.button(0, -42, 340, 76, s.say('title2'), 'wood', 'leave', () => this.leave());
-    p.text(0, -140, s.say(this.setup.people.length > 1 && !this.link ? 'hintDuo' : this.keys('hintKeys')), 16, DUST, 440);
+    p.text(0, -140, this.setup.people.length > 1 && !this.link ? s.say('hintDuo') : s.say(this.keys('hintKeys')).replace(/^(.+?(?: {4}|\u3000).+?)(?: {4}|\u3000)/, '$1\n'), 16, DUST, 440);
     void ctx;
   }
   private leave(): void { const { ctx } = this; if (this.link) { ctx.save.set('yard', ''); this.link.room.leave(); } ctx.goto('title', 'home'); }
@@ -202,13 +202,15 @@ class Play {
     p.sign(-240, -26, String(sure.score[0]), 62, INK); p.sign(240, -26, String(sure.score[1]), 62, INK);
     p.text(0, -104, `${this.drive.match.shots[0]}    ${s.say('shots')}    ${this.drive.match.shots[1]}`, 22, DUST);
     const seed = ctx.random.int(1, 2e9);
-    p.button(-160, -204, 270, 78, s.say('title2'), 'wood', 'leave', () => this.leave());
+    s.settle();
+    // The button made first is the one the frame begins on, so the way out comes last.
     if (this.link) {
       const { room } = this.link;
       if (room.me.host) p.button(160, -204, 270, 82, s.say('again'), 'red', 'again', () => { this.link!.close(); room.start({ ...setup, seed: seed }); });
       else p.text(160, -204, s.say('hostPicks', s.say('player', room.host.seat + 1)), 18, DUST, 270);
     } else if (cup && won && night < 2) p.button(160, -204, 270, 82, s.say('next'), 'red', 'next', () => ctx.goto('play', make('cup', setup.stalls[0], setup.foes![night + 1], night + 1, seed, { night: night + 1, foes: setup.foes })));
     else p.button(160, -204, 270, 82, s.say('again'), 'red', 'again', () => ctx.goto('play', last ? make('cup', setup.stalls[0], setup.foes![0], 0, seed, { night: 0, foes: setup.foes }) : { ...setup, seed: seed }));
+    p.button(-160, -204, 270, 78, s.say('title2'), 'wood', 'leave', () => this.leave());
     if (first && ctx.platform.ads && !this.link) void ctx.platform.ads.break();
   }
 }

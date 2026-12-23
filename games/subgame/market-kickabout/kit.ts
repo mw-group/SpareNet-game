@@ -30,6 +30,8 @@ export class Screen {
   /** False while the sticks and buttons belong to the match. */
   browse = true;
   private fresh = false;
+  private quiet = 0;
+  private longest = 0;
 
   constructor(ctx: Ctx) {
     this.ctx = ctx;
@@ -57,6 +59,8 @@ export class Screen {
   }
 
   // ───────── The frame ─────────
+  /** Takes no key or gamepad button until a second has passed without one, at most three: whoever still hammers the shoot key at the whistle chooses nothing. */
+  settle(): void { this.quiet = 1; this.longest = 3; }
   /** Left stick, cross or arrows move the frame; pass, shoot or Enter presses the button in it; run or Escape goes back. */
   private steer(dt: number): void {
     const { input } = this.ctx;
@@ -64,6 +68,8 @@ export class Screen {
     if (!this.browse) { this.hideFrame(); this.at = null; this.fresh = true; return; }
     // The press that opened a panel must not also close it.
     if (this.fresh) { this.fresh = false; return; }
+    const press = ['ok', 'passA', 'passB', 'shootA', 'shootB'].some((n) => input.pressed(n));
+    if (this.quiet > 0 && this.longest > 0) { this.longest -= dt; this.quiet = press ? 1 : this.quiet - dt; return; }
     const top = this.spots.reduce((n, s) => Math.max(n, s.actor.visible ? s.layer : -1), -1), open = this.spots.filter((s) => s.layer === top && s.actor.visible);
     if (this.at && !open.includes(this.at)) { this.at = null; if (this.frame.length && open.length) this.focus(open[0]); }
     const a = input.stick('moveA'), b = input.stick('moveB'), x = a.x + b.x, y = a.y + b.y;
@@ -74,7 +80,6 @@ export class Screen {
         if (!this.at) this.focus(open[0] ?? null); else this.move(open, x, y);
       }
     } else this.held = -1;
-    const press = ['ok', 'passA', 'passB', 'shootA', 'shootB'].some((n) => input.pressed(n));
     if (press && this.at && this.frame.length) { const s = this.at; this.ctx.audio.play('tap'); s.fn(); } else if (press && open.length) this.focus(this.at ?? open[0]);
     if (input.pressed('menu') || input.pressed('runA')) this.backs[this.backs.length - 1]?.();
     if (input.pointer.pressed) this.hideFrame();
