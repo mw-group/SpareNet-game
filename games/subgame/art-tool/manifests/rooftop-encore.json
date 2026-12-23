@@ -1,0 +1,174 @@
+{
+ "style": "",
+ "items": [
+  {
+   "name": "facade-a",
+   "file": "assets/img/facade-a.png",
+   "size": [
+    512,
+    512
+   ],
+   "plain": true,
+   "transparent": false,
+   "wrap": true,
+   "prompt": "Seamless repeating picture of the front of a tall futuristic apartment tower at night, seen exactly from the front without perspective, eight storeys of narrow windows and slim balconies, dark blue-violet walls, about a third of the windows lit in soft amber, cyan or rose, each a little different, thin glowing cyan line running up at one place, pipes and small machines in shadow. Painted like a high-quality stylised animated science-fiction film: clean shapes, soft painted light, deep violet-blue night, cyan (#35f0ff) and magenta (#ff3da5) neon, a few warm amber windows. Original design. No text, no letters, no writing, no numbers, no logo."
+  },
+  {
+   "name": "facade-b",
+   "file": "assets/img/facade-b.png",
+   "size": [
+    512,
+    512
+   ],
+   "plain": true,
+   "transparent": false,
+   "wrap": true,
+   "prompt": "Seamless repeating picture of the front of a smooth futuristic office tower at night, seen exactly from the front without perspective, dark glass in a strict grid with thin metal ribs, only a few windows lit in cool blue and violet, one quiet horizontal band of soft magenta light. Painted like a high-quality stylised animated science-fiction film: clean shapes, soft painted light, deep violet-blue night, cyan (#35f0ff) and magenta (#ff3da5) neon, a few warm amber windows. Original design. No text, no letters, no writing, no numbers, no logo."
+  },
+  {
+   "name": "floor",
+   "file": "assets/img/floor.png",
+   "size": [
+    512,
+    512
+   ],
+   "plain": true,
+   "transparent": false,
+   "wrap": true,
+   "prompt": "Seamless repeating picture of a high-tech dance floor seen exactly from above: four large square plates of dark smoked glass, two by two, in a slim brushed metal frame, faint reflections of violet and cyan, tiny screws at the crossings, very dark and calm. Painted like a high-quality stylised animated science-fiction film: clean shapes, soft painted light, deep violet-blue night, cyan (#35f0ff) and magenta (#ff3da5) neon, a few warm amber windows. Original design. No text, no letters, no writing, no numbers, no logo."
+  },
+  {
+   "name": "skyline",
+   "file": "assets/img/skyline.png",
+   "size": [
+    1536,
+    512
+   ],
+   "plain": true,
+   "transparent": false,
+   "prompt": "A very wide far skyline of an enormous cyberpunk city at night, hundreds of slim towers in haze standing behind each other, highest in the middle, thin bridges between some, tiny warm and cyan windows, soft violet and rose haze between the layers, a large pale half-hidden moon-like ring of light far behind. The upper quarter is quiet deep violet night sky.  The lower edge drowns in violet haze. Painted like a high-quality stylised animated science-fiction film: clean shapes, soft painted light, deep violet-blue night, cyan (#35f0ff) and magenta (#ff3da5) neon, a few warm amber windows. Original design. No text, no letters, no writing, no numbers, no logo."
+  },
+  {
+   "name": "holo-a",
+   "file": "assets/img/holo-a.png",
+   "size": [
+    384,
+    512
+   ],
+   "plain": true,
+   "transparent": false,
+   "density": 1,
+   "prompt": "On a pure black background: a tall advertising hologram made only of light, a graceful giant jellyfish swimming upward, drawn with fine glowing cyan lines and soft magenta veils, faint horizontal scan lines. Everything that is not light is pure black (#000000). Painted like a high-quality stylised animated science-fiction film: clean shapes, soft painted light, deep violet-blue night, cyan (#35f0ff) and magenta (#ff3da5) neon, a few warm amber windows. Original design. No text, no letters, no writing, no numbers, no logo."
+  },
+  {
+   "name": "holo-b",
+   "file": "assets/img/holo-b.png",
+   "size": [
+    384,
+    512
+   ],
+   "plain": true,
+   "transparent": false,
+   "density": 1,
+   "prompt": "On a pure black background: a tall advertising hologram made only of light, a crane bird with spread wings folded from thin sheets of magenta and amber light, fine contour lines, faint horizontal scan lines. Everything that is not light is pure black (#000000). Painted like a high-quality stylised animated science-fiction film: clean shapes, soft painted light, deep violet-blue night, cyan (#35f0ff) and magenta (#ff3da5) neon, a few warm amber windows. Original design. No text, no letters, no writing, no numbers, no logo."
+  },
+  {
+   "name": "holo-c",
+   "file": "assets/img/holo-c.png",
+   "size": [
+    512,
+    256
+   ],
+   "plain": true,
+   "transparent": false,
+   "density": 1,
+   "prompt": "On a pure black background: a wide advertising hologram made only of light, a sound wave turning into rolling ocean waves, glowing cyan and violet lines, faint horizontal scan lines. Everything that is not light is pure black (#000000). Painted like a high-quality stylised animated science-fiction film: clean shapes, soft painted light, deep violet-blue night, cyan (#35f0ff) and magenta (#ff3da5) neon, a few warm amber windows. Original design. No text, no letters, no writing, no numbers, no logo."
+  },
+  {
+   "name": "arrow",
+   "file": "pictures/arrow.png",
+   "size": [
+    104,
+    104
+   ],
+   "plain": true,
+   "transparent": true,
+   "prompt": "One square key of a dance interface: a rounded square plate of dark smoked glass with a thin bright rim, in it one bold simple arrow pointing exactly UP, solid white with a cyan glow, large, readable at thumbnail size. Futuristic stage interface made of dark smoked glass and light, crisp, elegant, calm, with real material: slightly visible thickness, soft inner glow, no texture noise. Painted like a high-quality stylised animated science-fiction film: clean shapes, soft painted light, deep violet-blue night, cyan (#35f0ff) and magenta (#ff3da5) neon, a few warm amber windows. Original design. No text, no letters, no writing, no numbers, no logo. Only this one object, centred, seen completely from straight in front, nothing else."
+  },
+  {
+   "name": "btn-main",
+   "file": "assets/img/btn-main.png",
+   "size": [
+    300,
+    76
+   ],
+   "plain": true,
+   "transparent": true,
+   "skin": [
+    36,
+    28,
+    36,
+    28
+   ],
+   "prompt": "A long low button plate: dark magenta glass (#c21f78) lit from inside, cut corners at the upper left and lower right, a thin bright pink rim, one soft highlight along the top, plain in the middle. Futuristic stage interface made of dark smoked glass and light, crisp, elegant, calm, with real material: slightly visible thickness, soft inner glow, no texture noise. Painted like a high-quality stylised animated science-fiction film: clean shapes, soft painted light, deep violet-blue night, cyan (#35f0ff) and magenta (#ff3da5) neon, a few warm amber windows. Original design. No text, no letters, no writing, no numbers, no logo. Only this one object, centred, seen completely from straight in front, nothing else."
+  },
+  {
+   "name": "btn-side",
+   "file": "assets/img/btn-side.png",
+   "size": [
+    300,
+    76
+   ],
+   "plain": true,
+   "transparent": true,
+   "skin": [
+    36,
+    28,
+    36,
+    28
+   ],
+   "prompt": "A long low button plate: dark blue-violet smoked glass (#1c2050), cut corners at the upper left and lower right, a thin cyan rim of light, plain and calm in the middle. Futuristic stage interface made of dark smoked glass and light, crisp, elegant, calm, with real material: slightly visible thickness, soft inner glow, no texture noise. Painted like a high-quality stylised animated science-fiction film: clean shapes, soft painted light, deep violet-blue night, cyan (#35f0ff) and magenta (#ff3da5) neon, a few warm amber windows. Original design. No text, no letters, no writing, no numbers, no logo. Only this one object, centred, seen completely from straight in front, nothing else."
+  },
+  {
+   "name": "panel",
+   "file": "assets/img/panel.png",
+   "size": [
+    440,
+    330
+   ],
+   "plain": true,
+   "transparent": true,
+   "skin": [
+    52,
+    52,
+    52,
+    52
+   ],
+   "density": 2,
+   "prompt": "A large flat plate of very dark blue-violet smoked glass (#11132e), cut corners at the upper left and lower right, a thin dim cyan rim with two short brighter pieces, plain and calm in the middle. Futuristic stage interface made of dark smoked glass and light, crisp, elegant, calm, with real material: slightly visible thickness, soft inner glow, no texture noise. Painted like a high-quality stylised animated science-fiction film: clean shapes, soft painted light, deep violet-blue night, cyan (#35f0ff) and magenta (#ff3da5) neon, a few warm amber windows. Original design. No text, no letters, no writing, no numbers, no logo. Only this one object, centred, seen completely from straight in front, nothing else."
+  },
+  {
+   "name": "star-on",
+   "file": "assets/img/star-on.png",
+   "size": [
+    132,
+    132
+   ],
+   "plain": true,
+   "transparent": true,
+   "prompt": "A five-pointed star as a solid piece of crystal, glowing from inside in magenta that turns to warm amber in the middle, clean facets, bright rim. Futuristic stage interface made of dark smoked glass and light, crisp, elegant, calm, with real material: slightly visible thickness, soft inner glow, no texture noise. Painted like a high-quality stylised animated science-fiction film: clean shapes, soft painted light, deep violet-blue night, cyan (#35f0ff) and magenta (#ff3da5) neon, a few warm amber windows. Original design. No text, no letters, no writing, no numbers, no logo. Only this one object, centred, seen completely from straight in front, nothing else."
+  },
+  {
+   "name": "art-skyline",
+   "file": "assets/img/art-skyline.png",
+   "size": [
+    240,
+    240
+   ],
+   "plain": true,
+   "transparent": false,
+   "density": 2,
+   "prompt": "Square picture for a song: a lone young woman dancer with a sharp black and cyan bob, off-white jacket with cyan light bands and wide dark trousers, seen small from behind on the edge of a high roof, arms opening wide, before her the endless glowing night city. Painted like a high-quality stylised animated science-fiction film: clean shapes, soft painted light, deep violet-blue night, cyan (#35f0ff) and magenta (#ff3da5) neon, a few warm amber windows. Original design. No text, no letters, no writing, no numbers, no logo."
+  }
+ ]
+}

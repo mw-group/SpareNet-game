@@ -1,0 +1,106 @@
+{
+ "title": "Rooftop Encore",
+ "zh": "天台返场",
+ "game": "A dance battle on a rooftop stage high above a cyberpunk city at night: neon, holograms, a floor of light, wind, traffic of flying lamps far below. One dancer stands in the middle and dances to the song. For every bar a short row of arrows appears; the player presses them in order and then strikes ONCE, exactly on the fourth beat of the bar. The better he hits the beat, the richer the dancing becomes. Alone, against the computer, later 2 to 4 players online on one stage.",
+ "player": "Teenagers and adults who love dance music, on a phone speaker, with headphones or at a computer. They play one song for a minute or two, then again because they want a clean run. Many have never played such a game: they must hear plainly where the fourth beat is.",
+ "mood": "Night, height, cool air, the city breathing in light; confident, elegant, irresistible in the hips. The future, but played by people who love to dance: warm under the chrome. Proud, not aggressive.",
+ "music": [
+  {
+   "name": "skyline",
+   "seconds": 80,
+   "zh": "天际线",
+   "what": "THE song of the game, the first one everybody hears. It is a finished dance track one would put on one's own list: a groove that makes one's head nod within two bars, a tune that is still in one's ear the next day, a rise that makes one hold one's breath and a chorus that opens like the view over the edge of the roof. It tells a night: alone on the roof, first steps, the lights come on one after another, somebody watches, then all watch. The dancing has many sides, so the song needs them too: a cool loose verse to walk and rock to, a tight clipped part for sharp robotic poses, a wide chorus with big arms, a half-empty break in which every small movement counts, and a last chorus greater than the first. It ends with one clear final hit on which the dancer freezes in her last pose, and the city rings on."
+  }
+ ],
+ "note": "'skyline' does NOT loop. EXACTLY 120 beats a minute, four beats a bar, 40 bars, never changing by a single sample; time 0 is the first beat of the first bar and a clear sound starts exactly at the first sample. The last hit falls exactly on the first beat of bar 39 (counting from 0) and rings out to silence before the end of bar 40. Groove may lie between the beats, the main beats do not move. The first two bars let the player find the beat. Within every single bar the FOURTH beat, on which the player strikes, must be prepared and felt: the bar leans towards it, and it has its own unmistakable accent, in the quiet parts too, without becoming a drill. Bars go in phrases of four and eight; every eighth bar has a turn that leads on. No voices that imitate words. The music must be rich and full over the whole range and still clear on a phone speaker (bass must be audible there through its upper part).\n\nALSO DELIVER THE MAP OF THE SONG, because only you know the piece: out/skyline.map.json = {\"bpm\":120,\"beatsPerBar\":4,\"bars\":40,\"sections\":[{\"bar\":0,\"bars\":4,\"name\":\"...\",\"energy\":1 to 5,\"feel\":\"short: how a dancer should move here\"}],\"accents\":[{\"beat\":number,\"weight\":1 to 3,\"what\":\"short\"}]}. 'beat' counts quarters from 0. Accents are the moments a choreographer would hit with the body (at most two a bar, on quarters or eighths). In check.py prove from the finished WAV that the first sound begins in the first millisecond, that loud onsets lie on the grid to the end, that the fourth beat of every bar from bar 2 on has a clear onset, and the loudness course of the sections.\n\nThe effects sound while the song plays, dozens of times: they must sit INSIDE the music, in its key where they have pitch, and never cover the beat.",
+ "effects": [
+  {
+   "name": "press",
+   "count": 8,
+   "seconds": 0.09,
+   "often": "up to eight in a second or two, all the time",
+   "what": "An arrow pressed correctly: a tiny crisp confirmation under the finger. The eight files are the rising steps of a row: with each right arrow the tension grows a little towards the strike. Light as a fingertip on glass."
+  },
+  {
+   "name": "slip",
+   "seconds": 0.16,
+   "often": "now and then",
+   "what": "A wrong arrow: the row falls back to its start. One must know at once, without being scolded; soft, dull, a step beside."
+  },
+  {
+   "name": "perfect",
+   "count": 3,
+   "seconds": 0.7,
+   "often": "every two seconds for good players",
+   "what": "The strike exactly on the beat: the finest moment of the play, bright, clean, satisfying, the floor of light answers. It melts into the fourth beat as if it belonged to the song."
+  },
+  {
+   "name": "good",
+   "seconds": 0.45,
+   "often": "often",
+   "what": "The strike nearly on the beat: solid and friendly, clearly less than perfect."
+  },
+  {
+   "name": "fair",
+   "seconds": 0.3,
+   "often": "often for beginners",
+   "what": "The strike somewhat beside the beat: it counts, just; plain and small."
+  },
+  {
+   "name": "miss",
+   "seconds": 0.4,
+   "often": "now and then",
+   "what": "The bar went by without a valid strike: the light goes out of the step for a moment. Quiet, sinking, not a punishment."
+  },
+  {
+   "name": "streak",
+   "count": 4,
+   "seconds": 1.0,
+   "often": "rare, a few times a song",
+   "what": "Several perfects one after another: the stage lights up another step. Four rising grades; the highest gives goose flesh."
+  },
+  {
+   "name": "cheer",
+   "count": 2,
+   "seconds": 2.2,
+   "often": "rare",
+   "what": "The people on the neighbouring roofs approve: far, warm, airy, a wave of it over the street; no single voice stands out."
+  },
+  {
+   "name": "count",
+   "seconds": 0.2,
+   "often": "four times before a song",
+   "what": "The count-in: one exact short tick for each beat."
+  },
+  {
+   "name": "finish",
+   "seconds": 2.4,
+   "often": "once a song",
+   "what": "The result appears: a night well danced, one breathes out and looks at the city."
+  },
+  {
+   "name": "star",
+   "seconds": 0.6,
+   "often": "up to three on the result",
+   "what": "A star of the result lights up."
+  },
+  {
+   "name": "pick",
+   "seconds": 0.08,
+   "often": "in menus",
+   "what": "Moving between choices: nearly nothing, neat."
+  },
+  {
+   "name": "okay",
+   "seconds": 0.25,
+   "often": "in menus",
+   "what": "A choice is confirmed: it goes on."
+  },
+  {
+   "name": "back",
+   "seconds": 0.2,
+   "often": "in menus",
+   "what": "One step back, the counterpart of the confirmation."
+  }
+ ]
+}

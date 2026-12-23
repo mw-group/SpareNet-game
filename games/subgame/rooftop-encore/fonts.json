@@ -1,0 +1,6 @@
+{
+  "title": { "from": "rocknroll", "to": "fonts/title.ttf" },
+  "title-zh": { "from": "zcoolhuangyou", "to": "fonts/title-zh.ttf" },
+  "text": { "from": "notosansjp", "weight": 600, "to": "fonts/text.ttf" },
+  "text-zh": { "from": "notosanssc", "weight": 600, "to": "fonts/text-zh.ttf" }
+}

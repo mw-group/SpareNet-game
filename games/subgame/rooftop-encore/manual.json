@@ -1,0 +1,62 @@
+{
+  "en": {
+    "goal": "You dance on a roof high over the night city. Every bar brings a row of arrows and one beat to hit. The more exactly you hit it, the richer the dance and the brighter the city.",
+    "steps": [
+      "A row of arrows appears: press them in order, left to right.",
+      "Two lights run towards the ring. When they meet, on the fourth beat, strike once.",
+      "Perfect, great, okay or missed: that depends on how close to the beat you were. Several perfects in a row bring turns, kicks and drops.",
+      "Fill the bar at the top: stars shine at 45, 70 and 90 percent."
+    ],
+    "controls": [
+      { "input": "Arrow keys or W A S D", "does": "Press the arrows" },
+      { "input": "Space or Enter", "does": "Strike on the beat" },
+      { "input": "Touch: arrows on the left, right side of the screen", "does": "Press the arrows, strike" },
+      { "input": "Gamepad: d-pad or stick, A", "does": "Press the arrows, strike" },
+      { "input": "Esc or P", "does": "Pause" }
+    ],
+    "tips": [
+      "Finish the arrows early, then only listen: one, two, three, hit.",
+      "Bluetooth headphones play a little late. Open Sound timing once and tap along with the ticks."
+    ]
+  },
+  "ja": {
+    "goal": "夜の街を見おろす屋上で踊ります。1小節ごとに矢印の列がひとつ。最後に拍をぴたりと踏むほど、踊りは華やかに、街は明るくなります。",
+    "steps": [
+      "矢印の列が出たら、左から順番に押します。",
+      "2つの光が輪に向かって走ります。重なる瞬間、4拍目に1回だけ踏みます。",
+      "拍に近いほど高評価。パーフェクトがつづくと、ターンやキックが飛び出します。",
+      "上のゲージをためましょう。45%、70%、90%で星が光ります。"
+    ],
+    "controls": [
+      { "input": "矢印キー、または W A S D", "does": "矢印を押す" },
+      { "input": "スペース、または Enter", "does": "拍を踏む" },
+      { "input": "タッチ：左の矢印、画面の右側", "does": "矢印を押す、拍を踏む" },
+      { "input": "ゲームパッド：十字キーかスティック、A", "does": "矢印を押す、拍を踏む" },
+      { "input": "Esc か P", "does": "ひと息" }
+    ],
+    "tips": [
+      "矢印は早めに押しおえて、あとは耳をすまして。1・2・3・踏む！",
+      "Bluetoothのイヤホンは音が少し遅れます。はじめに「音のタイミング」で合わせておきましょう。"
+    ]
+  },
+  "zh": {
+    "goal": "你在高高的天台上跳舞，脚下是整座夜城。每一小节来一排箭头，最后踩准一拍。踩得越准，舞跳得越精彩，城市也越亮。",
+    "steps": [
+      "一排箭头出现后，从左到右按顺序按。",
+      "两束光向圆环跑来，碰到一起的那一刻，也就是第四拍，敲一下。",
+      "离拍子越近，评价越高。连着几个完美，就会跳出转身、踢腿和下蹲。",
+      "上面的光条越满越好：到 45%、70%、90%，各亮一颗星。"
+    ],
+    "controls": [
+      { "input": "方向键，或 W A S D", "does": "按箭头" },
+      { "input": "空格或回车", "does": "踩拍子" },
+      { "input": "触屏：左边的箭头，屏幕右侧", "does": "按箭头，踩拍子" },
+      { "input": "手柄：十字键或摇杆，A 键", "does": "按箭头，踩拍子" },
+      { "input": "Esc 或 P", "does": "暂停" }
+    ],
+    "tips": [
+      "箭头早点按完，剩下的交给耳朵：一、二、三、踩。",
+      "蓝牙耳机的声音会慢一点，先到“校准声音”里跟着敲几下。"
+    ]
+  }
+}
