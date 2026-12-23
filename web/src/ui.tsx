@@ -378,12 +378,12 @@ let medalsThere: boolean | null = null;
  * A place in a ranking: a medal picture for the first three (web/public/medals), the number for the rest,
  * and the number also for the first three as long as the pictures are missing.
  */
-export function Place({ n, size = 28, className }: { n: number; size?: number; className?: string }) {
+export function Place({ n, size = 28, fill, className }: { n: number; size?: number; fill?: boolean; className?: string }) {
   const [there, setThere] = useState(medalsThere);
-  const number = <span className={cx('num text-center font-semibold', n <= 3 ? 'text-pri' : 'text-mute', className)} style={{ minWidth: size }}>{n}</span>;
+  const number = <span className={cx('num text-center font-semibold', n <= 3 ? 'text-pri' : 'text-mute', className)} style={fill ? { display: 'block', width: '100%' } : { minWidth: size }}>{n}</span>;
   if (n > 3 || there === false) return number;
   return (
-    <span className="relative inline-flex shrink-0 items-center justify-center" style={{ width: size, height: size }} data-medal={MEDALS[n - 1]}>
+    <span className="relative inline-flex shrink-0 items-center justify-center" style={fill ? { width: '100%', aspectRatio: '1' } : { width: size, height: size }} data-medal={MEDALS[n - 1]}>
       {there === null && number}
       <img src={`/medals/${MEDALS[n - 1]}.png`} alt={String(n)} width={size} height={size} draggable={false}
         className={cx('absolute inset-0 h-full w-full object-contain', there === null && 'opacity-0')}
