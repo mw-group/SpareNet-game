@@ -1220,7 +1220,7 @@ export class Run {
     this.menus.push(m);
     return m;
   }
-  private closeMenus(): void { for (const m of this.menus) m.close(); this.menus = []; }
+  private closeMenus(): void { for (const m of this.menus) m.close(); this.menus = []; this.ctx.platform.mayLeave(false); }
   private resume(): void {
     this.closeMenus(); this.mode = 'play';
     this.showBoss(this.live.some((f) => f.on && f.kind === 'boss'));
@@ -1230,6 +1230,7 @@ export class Run {
   private openPause(): void {
     sfx(this.ctx, 'tap');
     const m = this.openMenu(330, 72, true);
+    this.ctx.platform.mayLeave(true);
     m.text(155, this.t.pause, 54, PAL.text, 0, { font: 'brush', ...GILT });
     m.button(55, this.t.resume, () => this.resume(), true);
     m.button(-32, this.t.retry, () => this.ctx.goto('play', this.two ? 'two' : 'one'), false, 0.04);
@@ -1509,6 +1510,7 @@ export class Run {
     }
     const m = this.lay(330, 72, true);
     if (now === 'rest') {
+      this.ctx.platform.mayLeave(true);
       m.text(155, this.t.pause, 54, PAL.text, 0, { font: 'brush', ...GILT });
       m.button(55, this.t.resume, () => this.link!.tell('rest', 0), true);
       m.button(-32, this.t.leave, () => { this.link!.room.leave(); this.ctx.goto('title'); }, false, 0.04);
