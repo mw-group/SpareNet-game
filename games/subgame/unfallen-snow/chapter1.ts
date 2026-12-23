@@ -237,8 +237,8 @@ export const CHAPTER1: Chapter = {
           ['iori', 'It stops here. As if somebody had drawn a line.', 'ここで止まってる。だれかが線を引いたみたいに。', '到这儿就停了，像有人画了一条线。'],
           { set: 'stone' },
         ] },
-        { id: 'pair', x: 760, z: 0.5, foe: ['lantern', 'looseend'], pic: 'f-lantern', tall: 150, near: 130, do: [
-          { fight: ['lantern', 'looseend'] },
+        { id: 'pair', x: 760, z: 0.5, foe: ['lantern'], pic: 'f-lantern', tall: 150, near: 130, do: [
+          { fight: ['lantern'] },
         ] },
         { id: 'chest', x: 1010, z: 0, verb: 'look', when: '!chest1', do: [
           ['', 'A travel box, neatly tied shut and left behind. The knot says: "For whoever is cold."', '旅の荷箱。きちんと結んで置いてある。結び目には「寒い人へ」とあった。', '一只旅行箱，扎得整整齐齐放在路边。结上写着：“给觉得冷的人。”'],

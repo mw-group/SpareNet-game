@@ -5,7 +5,7 @@ export const ROAD: { chapter: number; foes: string[]; party: HeroId[]; flags: st
   {chapter: 1, foes: ['looseend'], party: ['iori'], flags: []},
   {chapter: 1, foes: ['looseend', 'looseend'], party: ['iori'], flags: []},
   {chapter: 1, foes: ['strawman'], party: ['iori'], flags: []},
-  {chapter: 1, foes: ['lantern', 'looseend'], party: ['iori'], flags: []},
+  {chapter: 1, foes: ['lantern'], party: ['iori'], flags: []},
   {chapter: 1, foes: ['signpost'], party: ['iori'], flags: []},
   {chapter: 1, foes: ['lantern', 'lantern'], party: ['iori'], flags: []},
   {chapter: 1, foes: ['looseend', 'signpost'], party: ['iori', 'doran'], flags: []},

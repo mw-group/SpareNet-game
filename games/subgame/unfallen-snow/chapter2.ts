@@ -39,14 +39,14 @@ export const CHAPTER2: Chapter = {
       ],
       things: [
         // The day.
-        { id: 'queue', x: 420, z: 0.15, pic: 'n-queue', tall: 256, verb: 'talk', when: '!loft', do: [
+        { id: 'queue', x: 330, z: 0.15, pic: 'n-queue', tall: 256, verb: 'talk', when: '!loft', do: [
           ['queue', 'Back of the queue is over there. Oh, you\'re not here to be cut? What a pity. You look heavy.', '列の最後はあっちだよ。え、切りに来たんじゃないの？　もったいない。重たそうな顔してるのに。', '队尾在那边。哦，你不是来剪结的？可惜了，你看上去挺沉的。'],
           ['iori', 'What did you promise?', '何を約束したんですか。', '你答应过什么？'],
           ['queue', 'To visit my brother. Every spring I don\'t. Every spring it pinches. In ten minutes it won\'t pinch any more!', '兄に会いに行くって。毎年春になると、行かない。毎年春になると、ちくっとする。あと十分で、もうちくっとしないんだ！', '去看我哥哥。每年春天我都没去，每年春天心里都揪一下。再过十分钟，就再也不揪了！'],
           ['doran', 'Could also visit the brother.', '兄貴に会いに行く手もある。', '也可以去看看哥哥。'],
           ['queue', '…Ha! You\'re funny.', '……ははっ、おもしろい人だ。', '……哈！你真会说笑。'],
         ] },
-        { id: 'baker', x: 700, z: 0.1, pic: 'n-baker', tall: 250, verb: 'talk', when: '!loft', do: [
+        { id: 'baker', x: 540, z: 0.1, pic: 'n-baker', tall: 250, verb: 'talk', when: '!loft', do: [
           { when: 'baker1', then: [
             ['baker', 'The oven is hot. I got up at three to heat it. Every day at three! Do you happen to know why?', '窯は熱いの。三時に起きて火を入れたのよ。毎日三時に！　ねえ、どうしてだか知らない？', '炉子是热的。我三点就起来生火了。天天三点！你知不知道是为什么？'],
           ], else: [
@@ -59,7 +59,7 @@ export const CHAPTER2: Chapter = {
             { set: 'baker1' },
           ] },
         ] },
-        { id: 'couple', x: 960, z: 0.25, pic: 'n-couple', tall: 262, verb: 'talk', when: '!loft', do: [
+        { id: 'couple', x: 790, z: 0.25, pic: 'n-couple', tall: 262, verb: 'talk', when: '!loft', do: [
           ['wim', 'After you, please.', 'どうぞ、お先に。', '您先请。'],
           ['ansa', 'No, no, after you. Have we met?', 'いえいえ、そちらこそ。どこかでお会いしました？', '不不，您先。我们见过吗？'],
           ['wim', 'I don\'t believe so. But you have flour on your collar, may I? …Excuse me. I don\'t know what came over me.', 'いや、ないと思います。あ、えりに粉が。失礼……すみません、つい手が。', '应该没有。您领子上沾了面粉，我来……对不起，我也不知道怎么就伸手了。'],
@@ -68,8 +68,8 @@ export const CHAPTER2: Chapter = {
           ['ansa', 'What a coincidence.', 'まあ、偶然ですね。', '真巧啊。'],
           ['iori', '(They\'re both wearing the same mended gloves.)', '（ふたりとも、おなじ繕いかたの手袋をしてる。）', '（两个人戴着同样针脚补过的手套。）'],
         ] },
-        { id: 'ansel', x: 1250, z: 0, verb: 'enter', when: '!loft', do: [{ go: 'ansel', at: 160 }] },
-        { id: 'osk2', x: 1470, z: 0.15, pic: 'n-osk', tall: 260, left: true, verb: 'talk', do: [
+        { id: 'ansel', x: 1056, z: 0, verb: 'enter', when: '!loft', do: [{ go: 'ansel', at: 160 }] },
+        { id: 'osk2', x: 1400, z: 0.15, pic: 'n-osk', tall: 260, left: true, verb: 'talk', do: [
           { when: 'osk2', then: [], else: [
             ['shop', 'We meet again! One road, two feet, that\'s how it goes.', 'また会ったね！　道は一本、足は二本。そういうもんさ。', '又见面了！路只有一条，脚有两只，就是这么回事。'],
             ['shop', 'They wanted to cut me too. I said, madam, if I had no debts, who would come looking for me?', 'おれも切られるところだった。言ってやったよ。奥さん、借りがなくなったら、だれがおれをさがしてくれるんだい、って。', '他们也想给我剪。我说，太太，我要是谁也不欠，还有谁会来找我呢？'],
@@ -77,7 +77,7 @@ export const CHAPTER2: Chapter = {
           ] },
           { shop: ['tea', 'soup', 'salts', 'cordage', 'shawl', 'needle2', 'mallet2', 'spool2', 'coat2', 'button'] },
         ] },
-        { id: 'ada', x: 1690, z: 0.05, pic: 'n-sister', tall: 236, verb: 'talk', when: 'arrived2', do: [
+        { id: 'ada', x: 1590, z: 0.05, pic: 'n-sister', tall: 236, verb: 'talk', when: 'arrived2', do: [
           { when: 'sisters', then: [['ada', 'She put salt in my tea this morning. Salt! I haven\'t slept so well in weeks.', 'あの子ったら、けさ、お茶に塩を入れたのよ。塩を！　こんなによく眠れたの、何週間ぶりかしら。', '她今天早上往我茶里放盐。盐！我好几个星期没睡得这么香了。']], else: [
             { when: 'ada1', then: [
               { when: 'ide1', then: [
@@ -111,7 +111,7 @@ export const CHAPTER2: Chapter = {
             ] },
           ] },
         ] },
-        { id: 'ide', x: 1850, z: 0.05, pic: 'n-sister', tall: 236, left: true, verb: 'talk', when: 'arrived2', do: [
+        { id: 'ide', x: 1765, z: 0.05, pic: 'n-sister', tall: 236, left: true, verb: 'talk', when: 'arrived2', do: [
           { when: 'sisters', then: [['ide', 'I put salt in her tea. She\'ll get me back by supper. I can hardly wait.', 'あの人のお茶に塩を入れてやったわ。夕飯までには仕返しされるわね。もう、待ちきれない。', '我往她茶里放了盐。晚饭以前她准会报复我，我都等不及了。']], else: [
             { when: 'ada1', then: [
               ['iori', 'What do you think of your sister\'s cooking?', 'お姉さんの料理、どう思います？', '你觉得你姐姐做饭怎么样？'],
@@ -142,7 +142,7 @@ export const CHAPTER2: Chapter = {
         ] },
 
         // The morning after.
-        { id: 'baker2', x: 700, z: 0.1, pic: 'n-baker', tall: 250, verb: 'talk', when: 'dawn2', do: [
+        { id: 'baker2', x: 540, z: 0.1, pic: 'n-baker', tall: 250, verb: 'talk', when: 'dawn2', do: [
           { when: 'baker', then: [['baker', 'Take the rolls while they\'re warm. And come back when you\'re hungry. That\'s not a promise, that\'s an order.', 'あったかいうちに持っていって。おなかがすいたら、またおいで。これは約束じゃないわ、命令よ。', '趁热把面包拿走。肚子饿了就回来。这不是承诺，这是命令。']], else: [
             { when: 'bakerthread', then: [
               ['iori', 'Hedda. This was lying in the Office. I think it\'s yours.', 'ヘッダさん。役所に落ちてました。あなたのだと思います。', '海妲，这是在解约司里找到的。我想是你的。'],
@@ -164,12 +164,12 @@ export const CHAPTER2: Chapter = {
             ], else: [['baker', 'I got up at three again. It must have been important.', 'けさも三時に起きたの。きっと、大事なことだったのね。', '我今天又是三点起来的。那一定是件很要紧的事。']] },
           ] },
         ] },
-        { id: 'couple2', x: 960, z: 0.25, pic: 'n-couple', tall: 262, verb: 'talk', when: 'dawn2', do: [
+        { id: 'couple2', x: 790, z: 0.25, pic: 'n-couple', tall: 262, verb: 'talk', when: 'dawn2', do: [
           ['ansa', 'We\'ve decided to start again from the beginning. He\'s asked me to dance on Saturday.', 'わたしたち、最初からやりなおすことにしたの。土曜日に踊りませんかって、誘ってくれたのよ。', '我们决定从头开始。他约我星期六去跳舞。'],
           ['wim', 'She said she\'d think about it. I haven\'t been so nervous for… I don\'t know how long.', '考えとくって言われました。こんなに緊張するの、何年ぶりだろう。いや、わからないんですけど。', '她说要考虑一下。我好久没这么紧张了……到底多久，我也不知道。'],
           ['piri', '…Is that sad or sweet? I can\'t tell. I hate it when I can\'t tell.', '……これ、悲しいの？　いい話なの？　わかんない。わかんないの、いちばんいや。', '……这算难过还是算甜？我分不出来。我最讨厌分不出来了。'],
         ] },
-        { id: 'ansel2', x: 1250, z: 0, verb: 'enter', when: 'dawn2', do: [{ go: 'ansel', at: 160 }] },
+        { id: 'ansel2', x: 1056, z: 0, verb: 'enter', when: 'dawn2', do: [{ go: 'ansel', at: 160 }] },
       ],
       ways: [
         { side: 'left', to: 'ferry', at: 2050 },
@@ -212,7 +212,7 @@ export const CHAPTER2: Chapter = {
         { id: 'pegs', x: 520, z: 0, verb: 'look', do: [
           ['iori', 'There\'s a name burned under every peg. Forty years of names. He never had to look them up, Granny said.', '木くぎの下に、ひとつずつ名前が焼きつけてある。四十年ぶんの名前。師匠は一度も調べなかったって、ばあばが言ってた。', '每颗木钉下面都烙着一个名字，四十年的名字。婆婆说，他从来不用查。'],
         ] },
-        { id: 'chair', x: 1180, z: 0, verb: 'look', do: [
+        { id: 'chair', x: 1195, z: 0, verb: 'look', do: [
           { when: 'chair', then: [['iori', 'Two hooks, side by side. T, and S.', '並んだふたつの掛け金。Tと、S。', '两个并排的挂钩，一个 T，一个 S。']], else: [
             ['iori', 'Two small hooks by the window, T and S. This is where they hung their aprons.', '窓ぎわに小さな掛け金がふたつ。TとS。ここに前かけを掛けてたんだ。', '窗边有两个小挂钩，一个 T，一个 S。她们以前就把围裙挂在这儿。'],
             ['iori', 'And a third one. C. …Granny never said there were three of them.', 'もうひとつある。C。……三人いたなんて、ばあばは言わなかった。', '还有第三个，C。……婆婆从来没说过她们是三个人。'],
@@ -220,7 +220,7 @@ export const CHAPTER2: Chapter = {
           ] },
         ] },
       ],
-      ways: [{ side: 'left', to: 'threeford', at: 1250 }],
+      ways: [{ side: 'left', to: 'threeford', at: 1056 }],
     },
 
     // ───────── the ferry loft ─────────
@@ -267,7 +267,7 @@ export const CHAPTER2: Chapter = {
           ['piri', 'You talk to them! You TALK to them!', 'しゃべりかけてる！　あんた、あれにしゃべりかけてる！', '你跟它们说话！你居然跟它们说话！'],
           ['doran', 'You get used to it.', 'そのうち慣れる。', '习惯了就好。'],
         ] },
-        { id: 'hoist', x: 1290, z: 0, verb: 'enter', when: 'piri', do: [
+        { id: 'hoist', x: 1060, z: 0, verb: 'enter', when: 'piri', do: [
           { dark: 0.5 }, { go: 'office', at: 130 },
         ] },
       ],
@@ -299,26 +299,26 @@ export const CHAPTER2: Chapter = {
           ['piri', 'Did I say me? I said a friend. Look out!', 'あたしって言った？　友だちだよ、友だち。ほら来た！', '我说我了吗？我说的是一个朋友。小心！'],
           { fight: ['stamptoad', 'snippet'] },
         ] },
-        { id: 'basket', x: 860, z: 0, verb: 'look', do: [
+        { id: 'basket', x: 1010, z: 0, verb: 'look', do: [
           { when: 'bakerthread', then: [['iori', 'They\'re still warm. As if somebody had only just let go.', 'まだ、あたたかい。たったいま、だれかが手をはなしたみたいに。', '它们还是温的，好像有人刚刚才松手。']], else: [
             ['iori', 'Baskets full of cut cords. This one smells of yeast… Hedda. The baker.', '切られたひもが、かごいっぱいに。これ、イーストのにおい……パン屋のヘッダさんのだ。', '一筐一筐剪断的绳子。这根有股酵母味……是海妲，那个面包师。'],
             ['iori', 'I\'ll bring it back to her. She doesn\'t have to take it. But she ought to be asked.', '持っていってあげよう。受けとらなくてもいい。でも、聞くくらいはしなきゃ。', '我给她带回去。她不要也没关系，可总得有人问她一声。'],
             { set: 'bakerthread' }, { sound: 'got' },
           ] },
         ] },
-        { id: 'stand', x: 1060, z: 0.3, foe: ['coatstand', 'snippet', 'snippet'], pic: 'f-coatstand', tall: 262, near: 130, wall: true, do: [
+        { id: 'stand', x: 1200, z: 0.3, foe: ['coatstand', 'snippet', 'snippet'], pic: 'f-coatstand', tall: 262, near: 130, wall: true, do: [
           ['doran', 'That coat stand was over there before.', 'あの外套掛け、さっきは向こうにあったぞ。', '那个衣帽架，刚才还在那边。'],
           ['piri', 'Somebody said, "I\'ll just hang this here, I\'m not staying." I know people like that. I AM people like that.', 'だれかが言ったんだよ。「ちょっと掛けとくだけ、すぐ帰るから」って。そういう人、いるよね。っていうか、あたしだ。', '肯定有人说过：“我挂一下就走。”我认识这种人。我就是这种人。'],
           { fight: ['coatstand', 'snippet', 'snippet'] },
         ] },
-        { id: 'glove', x: 1240, z: 0, verb: 'look', do: [
+        { id: 'glove', x: 905, z: 0, verb: 'look', do: [
           { when: 'm-shears', then: [['iori', '"Rest it on Sundays." I don\'t think anybody ever did.', '「日曜日は休ませること」。たぶん、だれも守らなかったんだ。', '“星期天让它歇一歇。”恐怕从来没有人照做过。']], else: [
             ['iori', 'A leather glove, very old, nailed to the wall. There\'s a note in the thumb.', '壁に、とても古い革の手袋が打ちつけてある。親指のところに、紙が。', '墙上钉着一只很旧的皮手套，拇指里塞着一张纸条。'],
             ['', '"To whoever has the great shears after me. They have promised: never a finger. They keep it better than any person. Rest them on Sundays. Ines, cutler."', '『この大ばさみを引き継ぐ方へ。これは約束しました。指だけは、けっして切らない、と。人よりよく守ります。日曜日は休ませてやってください。刃物師イネス』', '“致接手这把大剪的人：它答应过，绝不剪到手。它比任何人都守信用。星期天请让它歇一歇。刀匠 伊内丝”'],
             { memory: 'm-shears' },
           ] },
         ] },
-        { id: 'wheel', x: 1470, z: 0, verb: 'look', do: [
+        { id: 'wheel', x: 1560, z: 0, verb: 'look', do: [
           { when: 'wheel', then: [['doran', 'I\'ve moored barges on less.', '荷舟だって、もっと細いので泊めてる。', '我系过的货船，绳子都没这么粗。']], else: [
             ['doran', 'They don\'t throw the threads away. Look at this.', '切ったひもを捨ててない。見ろ。', '剪下来的线没有扔掉。你看这个。'],
             ['', 'All the cut ends run together over a great wheel, and what comes off it is a rope as thick as Doran\'s arm.', '切られたひもはみな大きな輪に集まり、そこから、ドランの腕ほどもある綱になって出ていた。', '所有剪断的线头都汇到一个大轮子上，绞出来的是一根跟多朗胳膊一样粗的绳索。'],
@@ -362,7 +362,7 @@ export const CHAPTER2: Chapter = {
           { set: 'dawn2' }, { dark: 1 }, { wait: 0.5 }, { go: 'threeford', at: 420 },
         ] },
       ],
-      ways: [{ side: 'left', to: 'loft', at: 1180 }],
+      ways: [{ side: 'left', to: 'loft', at: 1060 }],
     },
   },
 };
