@@ -127,7 +127,7 @@ export default defineGame({
           ctx.platform.rank.submit(Object.values(s.best).reduce((sum, b) => sum + b.score, 0));
         }
         store(ctx, s);
-        ctx.platform.event('level_end', { song: song.id, results: rounds.map((r) => ({ level: r.level, light: r.light, score: r.score })) });
+        ctx.platform.event('level_end', { song: song.id, players: rounds.length, level: rounds[0].level, light: rounds[0].light, score: rounds[0].score });
         lane = new Lane(ctx);
         shine = Math.max(...rounds.map((r) => r.light));
         const m = (menu = new Panel(ctx));
