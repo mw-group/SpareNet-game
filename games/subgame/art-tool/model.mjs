@@ -2,17 +2,23 @@
 //   node games/subgame/art-tool/model.mjs <brief ...> [--again "what to do better"]
 // A brief is art-tool/models/<name>.json: { what, size, thin, triangles, far, keep, sheet, refs: [paths from games/subgame] }.
 // Codex works and writes only in art-tool/build/codex-model/<name>/ (prompt.txt, run.log, make.py, out/).
+// Blender cannot start inside Codex's sandbox (it finds no graphics device and crashes), so Codex puts a request into jobs/ and
+// this program starts Blender, in a sandbox of its own: it writes only in the model's folder, has no network and cannot read keys.
+// The owner allowed that for the models in ALLOWED only; ask him before adding one.
 // Afterwards faces.mjs and a look in the game decide; nothing is copied into a game from here.
 import { spawn } from 'node:child_process';
-import { copyFileSync, createWriteStream, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, createWriteStream, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const here = dirname(fileURLToPath(import.meta.url)), games = join(here, '..'), heavy = join(here, 'build/heavy');
+const here = dirname(fileURLToPath(import.meta.url)), games = join(here, '..');
 const args = process.argv.slice(2), at = args.indexOf('--again');
 const again = at >= 0 ? args.splice(at, 2)[1] : undefined;
 if (!args.length) { console.error('Usage: node model.mjs <brief ...> [--again "..."]'); process.exit(2); }
+
+const ALLOWED = ['courier', 'village-house'];
+if (args.some((a) => !ALLOWED.includes(a))) { console.error('Not allowed by the owner yet: ' + args.filter((a) => !ALLOWED.includes(a)).join(', ')); process.exit(2); }
 
 const rules = (b, refs) => `You are the lead 3D artist of a small studio. Make one finished game model with Blender, at the quality of a
 polished commercial stylised adventure game. The present model in the game looks like simple solids stuck together; yours must
@@ -42,9 +48,11 @@ HOW IT MUST BE BUILT (checked by a program afterwards)
 ${b.keep}
 
 HOW TO WORK
-- Start Blender only like this: ${process.execPath} ${join(here, 'heavy.mjs')} /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -t 4 -P make.py
-  (heavy.mjs waits for its turn, because the owner works on this computer; waiting some minutes is normal). Always -b, never a
-  window. Install and download nothing, use no network and no other folder. numpy is inside Blender's Python.
+- Start Blender only like this: node blender.mjs make.py [arguments after --]
+  It hands the script to a Blender 5.1 without a window (GPU rendering works there, Workbench and EEVEE), waits for its turn on
+  this computer (some minutes are normal), prints Blender's output and gives back its exit code. Blender can write only in this
+  folder. Do not start Blender yourself, it crashes in your sandbox. Install and download nothing, use no network and no other
+  folder. numpy is inside Blender's Python.
 - First draw a concept picture with the built-in image tool (front, side and back of one design on a plain ground), look at it,
   and model after it. The image tool may also paint texture material. The design is original: nothing from a known game or film.
 - Look at your work often: render front, back, sides, three quarters and the distance of the game, unlit (Workbench flat with
@@ -59,6 +67,38 @@ DELIVER in out/
 - notes.md: triangles, texture size, number of loose shells, what you are not satisfied with (honest, short)
 `;
 
+// What Codex calls. It only leaves a request and waits for the answer.
+const ASK = `import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+const [script, ...rest] = process.argv.slice(2), id = 'jobs/' + Date.now() + '-' + process.pid;
+if (!script || !existsSync(script)) { console.error('Usage: node blender.mjs script.py [arguments]'); process.exit(2); }
+writeFileSync(id + '.part', JSON.stringify({ script, args: rest }));
+renameSync(id + '.part', id + '.ask');
+while (!existsSync(id + '.done')) await new Promise((r) => setTimeout(r, 200));
+process.stdout.write(readFileSync(id + '.log', 'utf8'), () => process.exit(Number(readFileSync(id + '.done', 'utf8'))));
+`;
+
+/** Answers the requests of one model's folder until the returned function is called. */
+function serve(dir) {
+  const jobs = join(dir, 'jobs'), own = join(dir, 'tmp'), q = JSON.stringify;
+  mkdirSync(jobs, { recursive: true }); mkdirSync(own, { recursive: true });
+  writeFileSync(join(dir, 'blender.mjs'), ASK);
+  const secret = ['keys', '.ssh', '.codex', '.claude', '.sparenets', '.sparenet', 'Library/Keychains'].map((d) => `(subpath ${q(join(homedir(), d))})`).join(' ');
+  const profile = `(version 1)(allow default)(deny network*)(deny file-write*)(allow file-write* (subpath ${q(dir)}) (literal "/dev/null"))(deny file-read* ${secret})`;
+  let child;
+  const timer = setInterval(() => {
+    if (child) return;
+    const ask = readdirSync(jobs).filter((f) => f.endsWith('.ask')).sort()[0];
+    if (!ask) return;
+    const id = join(jobs, ask.slice(0, -4)), job = JSON.parse(readFileSync(id + '.ask', 'utf8'));
+    renameSync(id + '.ask', id + '.taken');
+    const log = createWriteStream(id + '.log');
+    child = spawn(process.execPath, [join(here, 'heavy.mjs'), '/usr/bin/sandbox-exec', '-p', profile, '/Applications/Blender.app/Contents/MacOS/Blender', '-b', '--factory-startup', '-t', '4', '--python-exit-code', '1', '-P', String(job.script), '--', ...job.args.map(String)], { cwd: dir, env: { PATH: process.env.PATH, HOME: homedir(), TMPDIR: own }, stdio: ['ignore', 'pipe', 'pipe'] });
+    child.stdout.pipe(log, { end: false }); child.stderr.pipe(log, { end: false });
+    child.on('close', (code) => { child = undefined; log.end(() => writeFileSync(id + '.done', String(code ?? 1))); });
+  }, 200);
+  return () => { clearInterval(timer); child?.kill('SIGTERM'); };
+}
+
 const run = (name) => new Promise((done) => {
   const b = { name, ...JSON.parse(readFileSync(join(here, 'models', name + '.json'), 'utf8')) };
   const dir = join(here, 'build/codex-model', name);
@@ -70,12 +110,12 @@ const run = (name) => new Promise((done) => {
   const own = join(homedir(), '.local/bin/codex'), codex = existsSync(own) ? own : 'codex';
   const env = { ...process.env };
   for (const key of ['OPENAI_API_KEY', 'CODEX_API_KEY', 'ANTHROPIC_API_KEY']) delete env[key];
-  // Besides its own folder it may write only the tickets of the queue for heavy work.
-  const child = spawn(codex, ['exec', '--ephemeral', '--skip-git-repo-check', '--ignore-user-config', '--sandbox', 'workspace-write', '--cd', dir, '--enable', 'image_generation', '-c', `sandbox_workspace_write.writable_roots=${JSON.stringify([heavy])}`, '-c', 'approval_policy="never"', '-c', 'web_search="disabled"', '--effort', 'xhigh', '-'], { env, stdio: ['pipe', 'pipe', 'pipe'] });
+  const stop = serve(dir);
+  const child = spawn(codex, ['exec', '--ephemeral', '--skip-git-repo-check', '--ignore-user-config', '--sandbox', 'workspace-write', '--cd', dir, '--enable', 'image_generation', '-c', 'approval_policy="never"', '-c', 'web_search="disabled"', '--effort', 'xhigh', '-'], { env, stdio: ['pipe', 'pipe', 'pipe'] });
   const log = createWriteStream(join(dir, 'run.log'));
   child.stdout.pipe(log); child.stderr.pipe(log);
   child.stdin.end(prompt);
   child.on('error', (e) => { console.error(e.message); done(1); });
-  child.on('exit', (code) => { console.log(name, 'exit', code, existsSync(join(dir, 'out', name + '.glb')) ? 'model there' : 'NO MODEL'); done(code ?? 1); });
+  child.on('exit', (code) => { stop(); console.log(name, 'exit', code, existsSync(join(dir, 'out', name + '.glb')) ? 'model there' : 'NO MODEL'); done(code ?? 1); });
 });
 process.exit((await Promise.all(args.map(run))).some(Boolean) ? 1 : 0);
