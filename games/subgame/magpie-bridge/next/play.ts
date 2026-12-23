@@ -25,6 +25,8 @@ export function playScene(ctx: Ctx, data?: unknown): void {
   const midY = (TOP + FLOOR) / 2;
   const high = TOP - FLOOR;
   s.pic('river', 0, midY, L.river);
+  // Darker water, so that the stones stand out.
+  s.box(0, midY, 652, high, '#0a0c2e', L.river + 1).alpha = 0.35;
   for (let c = 0; c < COLS; c += 2) s.box(cellX(c), midY, CELL, high, '#8fa2ff', L.river + 1).alpha = 0.06;
   // Star dust drifts slowly with the river.
   s.fx.emitter(FX.current, { x: 0, y: midY + 120, rate: 2.4, layer: L.river + 2 });
