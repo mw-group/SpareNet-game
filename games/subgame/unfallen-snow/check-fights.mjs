@@ -18,7 +18,7 @@ const worth = (b) => {
   if (b.over === 'lost') return -1e4;
   let v = b.knots * 3;
   for (const h of b.heroes) v += h.hp > 0 ? 25 + Math.min(h.hp, h.max) : 0;
-  for (const f of b.foes) if (f.hp > 0) v -= f.hp * 1.0 + 12 + (f.word ? 25 - f.word.hurt * 0.5 : 0);
+  for (const f of b.foes) if (f.hp > 0) v -= f.hp * 1.6 + 12 + (f.word ? 25 - f.word.hurt * 0.5 : 0);
   return v;
 };
 const after = (b) => { const c = b.copy(); c.end(); return worth(c); };

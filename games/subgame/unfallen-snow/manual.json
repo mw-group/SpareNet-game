@@ -1,0 +1,80 @@
+{
+  "en": {
+    "goal": "Walk north with Iori, find out why her mother never came home, and why it has not snowed in her village for ten years.",
+    "steps": [
+      "Tap a place to walk there. Tap people to talk, and tap the small floating lights to look at something.",
+      "The line in the upper left corner tells what to do next.",
+      "Fights go round by round. The mark over each foe shows whom it will hit and how hard. There is no luck in it.",
+      "Each of your people acts once per round. Strike and Guard cost nothing. Arts cost knots, shown on the red cord above.",
+      "Once per round one of you may give a word, such as \"Nobody gets hurt\". Keep it and you gain knots. Break it and you lose one, and the one who gave it is discouraged.",
+      "Foes give words too. Take enough life from them before the time is up, and they break their word and are stunned."
+    ],
+    "controls": [
+      { "input": "Tap or click", "does": "Walk, talk, choose, read on" },
+      { "input": "Arrow keys or W A S D", "does": "Walk, move the choice" },
+      { "input": "Enter, Space or E", "does": "Talk, look, choose, read on" },
+      { "input": "Esc, Backspace or X", "does": "Menu" },
+      { "input": "Gamepad: left stick, A, B", "does": "Walk, choose, menu" }
+    ],
+    "tips": [
+      "The game saves by itself after every talk, every fight and in every new place.",
+      "Look at everything. Somewhere on the way lies something each great foe has forgotten. Remind it, and it comes to rest at once.",
+      "You never have to fight the same foe twice, and you never have to train.",
+      "Beaten? Try again at once, or make the foes gentler. Nothing is lost.",
+      "In the menu you can read back every line, change what your people wear, and set the speed of the text.",
+      "What you mend for people on the way is not forgotten."
+    ]
+  },
+  "ja": {
+    "goal": "イオリといっしょに北へ歩き、母がなぜ帰らないのか、なぜ村に十年も雪が降らないのかをつきとめましょう。",
+    "steps": [
+      "行きたい場所をタップすると歩きます。人をタップすると話し、小さく浮かぶ光をタップすると調べます。",
+      "次にすることは、左上に書いてあります。",
+      "戦いはラウンド制です。敵の上の印に、だれをどれだけの強さで打つかが出ています。運の要素はありません。",
+      "仲間は一ラウンドに一回ずつ動けます。「たたく」と「身を守る」はただ。技には、上の赤いひもにある結び目を使います。",
+      "一ラウンドに一度、だれかひとりが約束できます。たとえば「だれも傷つけさせない」。守れば結び目が増え、破ればひとつ減って、約束した人は気落ちします。",
+      "敵も約束をします。期限までに十分な体力をけずれば、敵は約束を守れず、動けなくなります。"
+    ],
+    "controls": [
+      { "input": "タップまたはクリック", "does": "歩く、話す、選ぶ、先を読む" },
+      { "input": "矢印キー または W A S D", "does": "歩く、選択を動かす" },
+      { "input": "Enter、Space、E", "does": "話す、調べる、決定、先を読む" },
+      { "input": "Esc、Backspace、X", "does": "メニュー" },
+      { "input": "ゲームパッド：左スティック、A、B", "does": "歩く、決定、メニュー" }
+    ],
+    "tips": [
+      "会話や戦いのあと、新しい場所に入ったときに、自動で記録されます。",
+      "何でも調べてみましょう。大きな敵が忘れてしまったことが、道のどこかに残っています。思い出させれば、その場で静かになります。",
+      "同じ敵と二度戦うことも、強くなるために戦いをくり返すこともありません。",
+      "負けても、すぐにやりなおせます。敵を弱くすることもできます。失うものはありません。",
+      "メニューでは、会話を読みかえしたり、装備を替えたり、文字の速さを変えたりできます。",
+      "道で人のためにしたことは、忘れられません。"
+    ]
+  },
+  "zh": {
+    "goal": "跟着伊织一路往北走，弄清楚母亲为什么没有回家，村子里又为什么十年没有下雪。",
+    "steps": [
+      "点地面就走过去；点人说话，点飘着的小光点查看东西。",
+      "左上角写着接下来要做什么。",
+      "战斗一回合一回合地进行。敌人头上写着它这回合要打谁、打多少，没有任何运气成分。",
+      "每个同伴每回合行动一次。“打”和“防守”不花东西；技艺要花结，结就在上方那根红绳上。",
+      "每回合可以有一个人许下一个诺言，例如“谁也不会受伤”。做到了就多得结；没做到会少一个结，许诺的人还会泄气。",
+      "敌人也会许诺。在期限之前打掉它足够的体力，它就会食言，并且愣住。"
+    ],
+    "controls": [
+      { "input": "点按或点击", "does": "走路、说话、选择、看下一句" },
+      { "input": "方向键 或 W A S D", "does": "走路、移动选择" },
+      { "input": "回车、空格 或 E", "does": "说话、查看、确定、看下一句" },
+      { "input": "Esc、退格 或 X", "does": "菜单" },
+      { "input": "手柄：左摇杆、A、B", "does": "走路、确定、菜单" }
+    ],
+    "tips": [
+      "每次说完话、打完架、走进新地方，游戏都会自动存档。",
+      "什么都看一看。每个大敌人都忘了一件事，那件事就留在路上某个地方。说给它听，它马上就会安静下来。",
+      "同一个敌人不会打第二次，也不需要反复练级。",
+      "输了可以马上重来，也可以把敌人调弱一些，什么都不会丢。",
+      "在菜单里可以回看说过的话、换装备、调文字的速度。",
+      "你在路上替别人做过的事，不会被忘记。"
+    ]
+  }
+}

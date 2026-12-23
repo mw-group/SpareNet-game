@@ -6,7 +6,7 @@ import type { Move } from './foes';
 import { GOODS } from './goods';
 import { clamp, CREAM, easeOut, Figure, GOLD, Heap, HUE, INK, L, lengthOf, MOSS, SOFT, THREAD, wrap, type Stage } from './kit';
 import { explain, forceOf } from './menu';
-import { actOf, Battle, FOE, levelOf, MAX_KNOTS, vowOf, type Event, type Side } from './rules';
+import { actOf, amountOf, Battle, FOE, levelOf, MAX_KNOTS, vowOf, type Event, type Side } from './rules';
 import { hear } from './sounds';
 import { has, level, members, put, save, taste, things, type Game } from './state';
 import { ARTS, NAMES, VOWS_TEXT } from './words';
@@ -297,8 +297,7 @@ class Fight {
     if (s.ctx.input.device !== 'touch') s.lead(rows.filter((r) => !r.off)[0]?.tag ?? 'back');
   }
   private amount(id: string): number {
-    const st = this.b.heroes[this.who].stats;
-    return Math.round(id === 'stitch' ? 12 + st.power * 1.2 + st.mend : id === 'cover' ? st.guard * 1.6 : id === 'bridge' ? st.guard * 1.1 : id === 'mail' ? 8 + st.power + st.mend : st.guard);
+    return amountOf(id, this.b.heroes[this.who].stats);
   }
 
   /** Something was chosen: done at once, or a target is asked for. */
@@ -429,7 +428,7 @@ class Fight {
     const s = this.s, f = this.fig(w);
     if (w < FOE) { hear(s.ctx, 'down', { volume: 0.7 }); this.refresh(); await s.wait(0.3); return; }
     const d = this.b.foes[w - FOE].def;
-    hear(s.ctx, 'untie', { volume: 0.7 });
+    hear(s.ctx, d.boss ? 'calm' : 'down', { volume: 0.75 });
     s.fx.burst(FX.untie, f.x, f.mid);
     s.float(f.x, f.mid, s.line(d.promise), s.lang === 'en' ? 24 : 27, CREAM, d.boss ? 1.6 : 1.1);
     await s.run(d.boss ? 1.1 : 0.45, (k) => { f.alpha = 1 - k; f.scale = 1 + 0.05 * k; });

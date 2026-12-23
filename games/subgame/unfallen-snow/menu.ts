@@ -3,7 +3,7 @@
 import { Heap, HUE, INK, L, lengthOf, MOSS, SOFT, THREAD, wrap, type Stage } from './kit';
 import { MEMORIES } from './chapters';
 import { GOODS, type Good } from './goods';
-import { ACTS, statsOf } from './rules';
+import { ACTS, amountOf, statsOf } from './rules';
 import { hear } from './sounds';
 import { FORCE, has, level, put, save, taste, things, type Game } from './state';
 import type { Talk } from './talk';
@@ -74,13 +74,17 @@ export async function openMenu(s: Stage, g: Game, talk: Talk, page: Page = 'part
           heap.add(s.button({ x: 345, y: 96 - i * 80, w: 420, h: 70, label: s.line(GOODS[n].name), note: o && !free(n) ? s.say('worn', s.line(NAMES[o])) : s.line(GOODS[n].note), layer: top, tag: 'wear' + i, go: () => wear(n) }));
         });
       } else {
-        const arts = ACTS.filter((a) => a.who === id && a.level <= lv).map((a) => s.line(ARTS[a.id][0]));
-        const lines = wrap(arts.join('  ·  '), 25, 400).split('\n');
-        lines.forEach((t, i) => heap.add(s.text(345, 96 - i * 38, t, 25, INK, top)));
         const w = GOODS[g.gear[id].weapon];
-        if (w) wrap(s.line(w.note), 22, 400).split('\n').forEach((t, i) => heap.add(s.text(345, -70 - i * 32, t, 22, SOFT, top)));
+        if (w) wrap(s.line(w.note), 22, 400).split('\n').forEach((t, i) => heap.add(s.text(345, 96 - i * 32, t, 22, SOFT, top)));
       }
-      if (g.goal) heap.add(s.text(0, -262, s.line(g.goal), 25, THREAD, top));
+      // What this one can do, with its explanation.
+      ACTS.filter((a) => a.who === id && a.level <= lv).forEach((a, i) => {
+        const y = -172 - i * 38, note = s.line(ARTS[a.id][1]).replace('#', String(amountOf(a.id, st)));
+        heap.add(s.text(-540, y, s.line(ARTS[a.id][0]), 24, INK, top, 'left'));
+        heap.add(s.pic('knot', -330, y, top, 0.45));
+        heap.add(s.text(-306, y, String(a.cost), 22, THREAD, top));
+        heap.add(s.text(-280, y, note, Math.min(21, 800 / Math.max(1, lengthOf(note, 1))), SOFT, top, 'left'));
+      });
     } else if (page === 'bag') {
       const use = things(g, 'use');
       heap.add(s.text(-440, 215, s.say('coins', g.coins), 25, MOSS, top));

@@ -55,6 +55,9 @@ export const ACTS: Act[] = [
   { id: 'return', who: 'pell', cost: 2, need: 'foe', level: 1 },
   { id: 'express', who: 'pell', cost: 2, need: 'ally', level: 8 },
 ];
+/** The number in the explanation of an act. */
+export const amountOf = (id: string, st: Stats): number =>
+  Math.round(id === 'stitch' ? 12 + st.power * 1.2 + st.mend : id === 'cover' ? st.guard * 1.6 : id === 'bridge' ? st.guard * 1.1 : id === 'mail' ? 8 + st.power + st.mend : st.guard);
 export const actOf = (id: string): Act => ACTS.filter((a) => a.id === id)[0];
 
 export interface Word { id: string; who: HeroId; need: Need; knots: number; /** A story flag that must be set, or must not be. */ flag?: string; not?: string }
