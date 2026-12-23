@@ -18,6 +18,8 @@ export interface PadLook {
 
 interface Pad {
   label: string; press?: (down: boolean) => void;
+  /** Its picture is not the current look's yet. */
+  stale: boolean;
   name: string; kind: 'stick' | 'button'; x: number; y: number; r: number; node: Node; knob?: Node;
   /** Where the pad sits when the player has not moved it. */
   home: Vec2;
@@ -67,8 +69,8 @@ export class Controls {
     node.setPosition(x, y, 0);
     node.addComponent(UIOpacity);
     this.root.addChild(node);
-    const pad: Pad = { name, label, kind, x, y, r, node, home, shown: true, touch: null, value: { x: 0, y: 0 }, down: false, pressed: false, released: false };
-    this.draw(pad, null);
+    // Its picture is made when it first comes on screen: see refresh().
+    const pad: Pad = { name, label, kind, x, y, r, node, home, shown: true, touch: null, value: { x: 0, y: 0 }, down: false, pressed: false, released: false, stale: true };
     return pad;
   }
 
@@ -108,13 +110,20 @@ export class Controls {
   dress(look: PadLook | null): void {
     if (look === this.look) return;
     this.look = look;
-    for (const p of this.pads) { this.let(p); this.draw(p, look); }
+    for (const p of this.pads) { this.let(p); p.stale = true; }
+    this.refresh();
   }
   private look: PadLook | null = null;
 
   /** A pad is on screen when the device has touch and the scene uses it, and always while arranging. */
   private refresh() {
-    for (const p of this.pads) p.node.active = this.editing || (this.enabled && p.shown);
+    for (const p of this.pads) {
+      p.node.active = this.editing || (this.enabled && p.shown);
+      // A picture is drawn only for a control that is on screen. Drawn on a hidden one (every control on a
+      // computer without touch) and thrown away at the next scene, its labels were never given back by the
+      // base engine, and each change of scene left a little more to send to the graphics card in every frame.
+      if (p.node.active && p.stale) { p.stale = false; this.draw(p, this.look); }
+    }
   }
 
   private let(pad: Pad) {
