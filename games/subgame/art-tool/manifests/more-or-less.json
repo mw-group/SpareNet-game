@@ -1,0 +1,223 @@
+{
+ "style": "Hand-painted gouache with a little crayon texture on smooth paper: soft clear shapes, gentle shading, fresh friendly colours, light from the upper left, original design, only what is described above and nothing else, no text, no letters, no numbers, no logo, no watermark.",
+ "items": [
+  {
+   "name": "cat_loaf",
+   "file": "assets/cat_loaf.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "The round head and shoulders of a funny house cat that looks like a loaf of toast bread, golden brown crust as its outline; two triangular ears, short whiskers, big friendly eyes looking at the viewer, a tiny smile, seen exactly from the front, fills a square. Only this object, no scenery."
+  },
+  {
+   "name": "cat_pear",
+   "file": "assets/cat_pear.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "The round head and shoulders of a funny house cat that looks like a green pear, a small leaf and stem between its ears; two triangular ears, short whiskers, big friendly eyes looking at the viewer, a tiny smile, seen exactly from the front, fills a square. Only this object, no scenery."
+  },
+  {
+   "name": "cat_teapot",
+   "file": "assets/cat_teapot.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "The round head and shoulders of a funny house cat that looks like a round blue enamel teapot, a little lid as a hat and a spout at one side; two triangular ears, short whiskers, big friendly eyes looking at the viewer, a tiny smile, seen exactly from the front, fills a square. Only this object, no scenery."
+  },
+  {
+   "name": "cat_cactus",
+   "file": "assets/cat_cactus.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "The round head and shoulders of a funny house cat that looks like a round green cactus, short soft spines, a pink flower beside one ear; two triangular ears, short whiskers, big friendly eyes looking at the viewer, a tiny smile, seen exactly from the front, fills a square. Only this object, no scenery."
+  },
+  {
+   "name": "cat_cloud",
+   "file": "assets/cat_cloud.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "The round head and shoulders of a funny house cat that looks like a soft white cloud with a pale blue shadow; two triangular ears, short whiskers, big friendly eyes looking at the viewer, a tiny smile, seen exactly from the front, fills a square. Only this object, no scenery."
+  },
+  {
+   "name": "cat_sock",
+   "file": "assets/cat_sock.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "The round head and shoulders of a funny house cat that looks like a knitted sock with red and white stripes, a little loose thread at one ear; two triangular ears, short whiskers, big friendly eyes looking at the viewer, a tiny smile, seen exactly from the front, fills a square. Only this object, no scenery."
+  },
+  {
+   "name": "cat_potato",
+   "file": "assets/cat_potato.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "The round head and shoulders of a funny house cat that looks like a brown potato with a few small dents, sleepy eyes; two triangular ears, short whiskers, big friendly eyes looking at the viewer, a tiny smile, seen exactly from the front, fills a square. Only this object, no scenery."
+  },
+  {
+   "name": "cat_pumpkin",
+   "file": "assets/cat_pumpkin.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "The round head and shoulders of a funny house cat that looks like an orange pumpkin with soft ribs and a curly green stem; two triangular ears, short whiskers, big friendly eyes looking at the viewer, a tiny smile, seen exactly from the front, fills a square. Only this object, no scenery."
+  },
+  {
+   "name": "back",
+   "file": "assets/back.png",
+   "size": [
+    540,
+    960
+   ],
+   "transparent": false,
+   "prompt": "The door of an old mint green enamel refrigerator, seen exactly from the front, filling the whole picture to the edges: evenly plain, smooth and calm, a very soft shine, slightly darker towards the edges. Nothing on it, no handle, no magnets, no people, no border."
+  },
+  {
+   "name": "panel",
+   "file": "assets/panel.png",
+   "size": [
+    256,
+    192
+   ],
+   "skin": [
+    28,
+    28,
+    28,
+    28
+   ],
+   "prompt": "A sheet of thick white drawing paper used as a panel, seen exactly from the front: evenly plain and calm in the middle, a slightly wavy line of blue crayon all round close to the edge, softly rounded corners, no ornaments. Only this object, no scenery."
+  },
+  {
+   "name": "btn",
+   "file": "assets/btn.png",
+   "size": [
+    192,
+    64
+   ],
+   "skin": [
+    26,
+    18,
+    26,
+    22
+   ],
+   "prompt": "A long flat refrigerator magnet used as a button, seen exactly from the front: glossy teal enamel (#1f9e9a), evenly plain in the middle, well rounded corners, a soft light edge along the top, a thicker darker lower rim. Only this object, no scenery."
+  },
+  {
+   "name": "btn_main",
+   "file": "assets/btn_main.png",
+   "size": [
+    192,
+    64
+   ],
+   "skin": [
+    26,
+    18,
+    26,
+    22
+   ],
+   "prompt": "A long flat refrigerator magnet used as a button, seen exactly from the front: glossy coral red enamel (#ff6f59), evenly plain in the middle, well rounded corners, a soft light edge along the top, a thicker darker lower rim. Only this object, no scenery."
+  },
+  {
+   "name": "i_eraser",
+   "file": "assets/i_eraser.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A pink rubber eraser, slightly tilted. Only this object, no scenery."
+  },
+  {
+   "name": "i_undo",
+   "file": "assets/i_undo.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "One thick curved arrow of dark blue crayon that turns back to the left, very simple. Only this object, no scenery."
+  },
+  {
+   "name": "i_bin",
+   "file": "assets/i_bin.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A small grey wastepaper basket with two crumpled paper balls in it. Only this object, no scenery."
+  },
+  {
+   "name": "i_pen",
+   "file": "assets/i_pen.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "One short yellow pencil, tilted, its tip at the lower left. Only this object, no scenery."
+  },
+  {
+   "name": "i_heart",
+   "file": "assets/i_heart.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "One red heart-shaped refrigerator magnet, glossy. Only this object, no scenery."
+  },
+  {
+   "name": "i_crown",
+   "file": "assets/i_crown.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A small crown cut out of yellow paper, three points, seen from the front. Only this object, no scenery."
+  },
+  {
+   "name": "i_eye",
+   "file": "assets/i_eye.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "One closed eye drawn in dark blue crayon, a curved lid with four lashes, very simple. Only this object, no scenery."
+  },
+  {
+   "name": "mag_star",
+   "file": "assets/mag_star.png",
+   "size": [
+    44,
+    44
+   ],
+   "prompt": "One round yellow refrigerator magnet shaped like a lemon slice, glossy. Only this object, no scenery."
+  },
+  {
+   "name": "mag_fish",
+   "file": "assets/mag_fish.png",
+   "size": [
+    56,
+    44
+   ],
+   "prompt": "One small refrigerator magnet shaped like an orange fish, glossy, seen from the side. Only this object, no scenery."
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "prompt": "The door of a mint green refrigerator with a big sheet of white paper held by a lemon slice magnet and a fish magnet; on the paper a very clumsy childish crayon drawing of a cat that looks more like a potato with four stick legs. In front, seen from behind and from the side, three funny cats look at it in astonishment: one shaped like a loaf of toast, one like a green pear, one like a blue teapot with a lid as a hat; the pear cat holds a red crayon in its paw. Warm kitchen light, lively and funny, calm space at the top left."
+  }
+ ]
+}

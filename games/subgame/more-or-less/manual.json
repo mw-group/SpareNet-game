@@ -1,0 +1,143 @@
+{
+  "en": {
+    "goal": "One player draws a word, the others guess it. Collect the most points by guessing quickly and by drawing so that others see it.",
+    "steps": [
+      "Choose \"With friends online\" to open a room and tell your friends the five characters of the code, or send them the link. Two to eight people can play; three or more is best.",
+      "Choose \"Pass one device around\" when you sit together: the device goes to whoever draws next.",
+      "Choose \"Alone\" to guess eight drawings that the computer makes in front of you.",
+      "When it is your turn, pick one of three words and draw it. No letters and no numbers.",
+      "When others draw, type what you see and press Enter, as often as you like. Near misses are told to you.",
+      "At the end all drawings hang on the fridge. Online everybody gives two hearts to drawings of others."
+    ],
+    "controls": [
+      {
+        "input": "Finger, mouse or pen",
+        "does": "Draw on the sheet"
+      },
+      {
+        "input": "Colours, three dots",
+        "does": "Colour and width of the crayon"
+      },
+      {
+        "input": "Three keys beside them",
+        "does": "Eraser, one line back, everything away"
+      },
+      {
+        "input": "Keyboard, Enter",
+        "does": "Type a guess and send it"
+      },
+      {
+        "input": "Eye (one device)",
+        "does": "Hold it to see your word while nobody looks"
+      },
+      {
+        "input": "Arrows, Enter, gamepad",
+        "does": "Walk through menus and choose; drawing needs a finger or mouse"
+      },
+      {
+        "input": "Esc, or the button at the top right",
+        "does": "Leave the game"
+      }
+    ],
+    "tips": [
+      "A right guess brings 50 to 100 points, the first one 20 more. Whoever draws gets the average of what the others got.",
+      "The number of blanks shows how long the word is. Later a letter or two appear.",
+      "You may guess in English, Japanese or Chinese; the hints follow the language the host has set.",
+      "Nothing is kept: drawings and guesses stay in the room and are gone when everybody leaves."
+    ]
+  },
+  "ja": {
+    "goal": "ひとりがことばを絵にして、ほかの人が当てます。早く当てるほど、そして伝わる絵をかくほど得点が入ります。",
+    "steps": [
+      "「オンラインで友だちと」でへやをつくり、5文字のコードかリンクを友だちに送ります。2人から8人まで、3人以上がおすすめです。",
+      "いっしょにいるときは「1台をまわして遊ぶ」。つぎにかく人へ順番にわたします。",
+      "「ひとりで絵を当てる」では、目の前でコンピューターがかく8枚の絵を当てます。",
+      "自分の番が来たら3つのことばから1つ選んで絵をかきます。文字と数字はかけません。",
+      "ほかの人がかいているときは、見えたものを入力してEnter。何度でも答えられ、おしい答えは教えてくれます。",
+      "最後に全部の絵が冷蔵庫にならびます。オンラインでは、ほかの人の絵にハートを2つ送れます。"
+    ],
+    "controls": [
+      {
+        "input": "指・マウス・ペン",
+        "does": "紙に絵をかく"
+      },
+      {
+        "input": "色と3つの点",
+        "does": "クレヨンの色と太さ"
+      },
+      {
+        "input": "その横の3つのボタン",
+        "does": "消しゴム、1つもどす、全部消す"
+      },
+      {
+        "input": "キーボード、Enter",
+        "does": "答えを入力して送る"
+      },
+      {
+        "input": "目のボタン（1台のとき）",
+        "does": "おしている間だけ自分のことばが見える"
+      },
+      {
+        "input": "矢印キー、Enter、ゲームパッド",
+        "does": "メニューを選ぶ。絵は指かマウスでかきます"
+      },
+      {
+        "input": "Esc、右上のボタン",
+        "does": "ゲームをぬける"
+      }
+    ],
+    "tips": [
+      "正解は50〜100点、最初の人は20点プラス。かいた人にはみんなの得点の平均が入ります。",
+      "下線の数がことばの長さ。時間がたつと文字が1つか2つ見えます。",
+      "答えは日本語でも英語でも中国語でもOK。ヒントはホストが選んだ言語で出ます。",
+      "絵も答えも保存されません。へやを出るとなくなります。"
+    ]
+  },
+  "zh": {
+    "goal": "一个人把词画出来，其他人来猜。猜得快有分，画得让人看懂也有分，最后分数最高的人赢。",
+    "steps": [
+      "选“和朋友联网玩”开一个房间，把五位房间号或链接发给朋友。2 到 8 人都能玩，3 人以上最有意思。",
+      "大家坐在一起时选“一台设备轮流玩”，轮到谁画就把设备交给谁。",
+      "选“一个人猜画”，电脑会当场画出八幅画让你猜。",
+      "轮到你画时，从三个词里选一个画出来，不能写字和数字。",
+      "别人画的时候，看到什么就输入什么，按回车发送，猜多少次都行。很接近时会提示你。",
+      "最后所有的画都贴在冰箱上。联网时每人可以给别人的画送两颗心。"
+    ],
+    "controls": [
+      {
+        "input": "手指、鼠标或笔",
+        "does": "在纸上画画"
+      },
+      {
+        "input": "颜色和三个圆点",
+        "does": "蜡笔的颜色和粗细"
+      },
+      {
+        "input": "旁边的三个按钮",
+        "does": "橡皮、退回一笔、全部擦掉"
+      },
+      {
+        "input": "键盘、回车",
+        "does": "输入并发送答案"
+      },
+      {
+        "input": "眼睛（一台设备时）",
+        "does": "按住才能看到自己的词"
+      },
+      {
+        "input": "方向键、回车、手柄",
+        "does": "在菜单里移动和选择；画画要用手指或鼠标"
+      },
+      {
+        "input": "Esc 或右上角的按钮",
+        "does": "离开这一局"
+      }
+    ],
+    "tips": [
+      "猜对得 50 到 100 分，第一个猜对的再加 20 分。画的人得到大家得分的平均值。",
+      "横线的数量就是词的长度，过一会儿会露出一两个字。",
+      "用中文、日文或英文猜都可以，提示按房主选的语言显示。",
+      "什么都不会保存：画和答案只留在房间里，离开以后就没有了。"
+    ]
+  }
+}

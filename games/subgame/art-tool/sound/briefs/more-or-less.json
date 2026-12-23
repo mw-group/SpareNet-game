@@ -1,0 +1,130 @@
+{
+ "title": "More or Less a Cat",
+ "game": "A party game of drawing and guessing. One player draws a secret word with a finger, the others see every line at once and type what they think it is. The players are cats that look like a loaf of bread, a pear, a teapot, a sock. The drawings hang on a refrigerator door under magnets; at the end all of them are looked at once more and everybody gives a heart.",
+ "player": "Three to eight friends or a family, most of them bad at drawing and proud of it, laughing at every clumsy line; also one person alone with the drawings of the computer.",
+ "mood": "A warm kitchen on a rainy afternoon, crayons all over the table. Silly, kind, relaxed; nobody is laughed at, only with. Everything is small, near and made of paper, wax, tin and fur. While people think and draw it must never hurry or disturb them.",
+ "music": [
+  {
+   "name": "kitchen",
+   "seconds": 60,
+   "what": "The title, the room where friends gather, and the exhibition at the end. Friendly and a little clumsy, a tune that trips over its own feet and smiles.",
+   "zh": "标题、等朋友和最后的画展"
+  },
+  {
+   "name": "scribble",
+   "seconds": 90,
+   "what": "Somebody is drawing and the others think hard, for a minute at a time and many times in an evening. Light-footed, curious, keeps one company without asking for attention; people talk and type over it.",
+   "zh": "画画和猜的时候"
+  }
+ ],
+ "note": "The effect crayon is a steady sound that the game repeats without a gap while a line is being drawn, louder and softer with the speed of the hand. It must loop without a seam and without a recognisable pattern.",
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "often": "on every button",
+   "what": "You press a refrigerator magnet.",
+   "zh": "按钮"
+  },
+  {
+   "name": "crayon",
+   "seconds": 2.0,
+   "often": "while anybody draws, loops",
+   "what": "A wax crayon runs over rough paper, close to the ear, soft and pleasant for minutes.",
+   "zh": "蜡笔在纸上画",
+   "loop": true
+  },
+  {
+   "name": "pop",
+   "seconds": 0.18,
+   "often": "very often, every wrong guess of anybody",
+   "what": "A friend's guess appears in the list: a tiny friendly blip, hardly noticed. Two variants.",
+   "zh": "有人猜了一个",
+   "count": 2
+  },
+  {
+   "name": "close",
+   "seconds": 0.5,
+   "often": "now and then",
+   "what": "Your guess was almost right! So near that it tickles.",
+   "zh": "差一点就对"
+  },
+  {
+   "name": "right",
+   "seconds": 0.9,
+   "often": "several times a game",
+   "what": "You have got the word! A jump for joy.",
+   "zh": "猜对了"
+  },
+  {
+   "name": "other",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "Somebody else has got the word: a small nod of respect, and a gentle nudge for you.",
+   "zh": "别人猜对了"
+  },
+  {
+   "name": "turn",
+   "seconds": 1.0,
+   "often": "every minute",
+   "what": "It is your turn to draw: everybody looks at you, kindly.",
+   "zh": "轮到你画"
+  },
+  {
+   "name": "tick",
+   "seconds": 0.12,
+   "often": "once a second in the last ten seconds",
+   "what": "Time is getting short. Discreet, no alarm.",
+   "zh": "最后十秒"
+  },
+  {
+   "name": "over",
+   "seconds": 1.1,
+   "often": "every minute",
+   "what": "The time is over, the sheet is hung on the refrigerator door and the word is told.",
+   "zh": "公布答案"
+  },
+  {
+   "name": "all",
+   "seconds": 1.4,
+   "often": "now and then",
+   "what": "Everybody has guessed it before the time was over: the drawing was wonderful!",
+   "zh": "全都猜中"
+  },
+  {
+   "name": "wipe",
+   "seconds": 0.5,
+   "often": "now and then",
+   "what": "The whole sheet is crumpled up and a fresh one is laid down.",
+   "zh": "换一张纸"
+  },
+  {
+   "name": "undo",
+   "seconds": 0.2,
+   "often": "often while drawing",
+   "what": "One line is taken back.",
+   "zh": "撤销一笔"
+  },
+  {
+   "name": "heart",
+   "seconds": 0.35,
+   "often": "at the end, several times",
+   "what": "Somebody gives a drawing a heart.",
+   "zh": "送一颗心"
+  },
+  {
+   "name": "win",
+   "seconds": 2.6,
+   "often": "once a game",
+   "what": "The evening's winner is told: proud, silly, warm applause of paws.",
+   "zh": "公布冠军"
+  },
+  {
+   "name": "join",
+   "seconds": 0.5,
+   "often": "when a friend comes into the room",
+   "what": "Another cat comes in through the kitchen door.",
+   "zh": "朋友进来"
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+  "sign": { "from": "rocknroll", "to": "fonts/sign.ttf" },
+  "sign-zh": { "from": "lxgwwenkai", "to": "fonts/sign-zh.ttf" },
+  "title": { "from": "cherrybomb", "to": "fonts/title.ttf" },
+  "title-zh": { "from": "zcoolkuaile", "to": "fonts/title-zh.ttf" },
+  "text": { "from": "notosansjp", "to": "fonts/text.ttf", "weight": 600 },
+  "text-zh": { "from": "notosanssc", "to": "fonts/text-zh.ttf", "weight": 600 }
+}
