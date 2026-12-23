@@ -26,7 +26,7 @@ export const TEXT = {
   you: { en: 'You', ja: 'あなた', zh: '你' },
   name: { en: 'Your name', ja: 'なまえ', zh: '你的名字' },
   ready: { en: 'Ready', ja: '準備OK', zh: '准备好了' },
-  unready: { en: 'Wait, not yet', ja: 'ちょっと待って', zh: '等一下' },
+  unready: { en: 'Wait, not yet', ja: '準備を取り消す', zh: '取消准备' },
   notReady: { en: 'not ready', ja: '準備中', zh: '未准备' },
   start: { en: 'Start', ja: 'スタート', zh: '开始' },
   waiting: { en: 'Waiting for friends...', ja: '友だちを待っています…', zh: '等朋友进来…' },
