@@ -93,9 +93,7 @@ export default defineGame({
         const mode = data as Setup['mode'], w = TEXT[langOf(ctx)], many = mode === 'solo' ? 1 : choice.people, again = (): void => { tap(ctx); ctx.goto('setup', mode); };
         dress(ctx, 20);
         ctx.audio.music('lobby', { volume: 0.45 });
-        ctx.world.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: W * 4, height: H * 2, color: '#2a1a16' }, layer: -6 });
-        ctx.world.spawn({ x: 0, y: 176, image: 'alley' + choice.place, size: { width: 1152, height: 640 }, layer: -5 });
-        ctx.world.spawn({ x: 0, y: -330, shape: { kind: 'rect', width: W * 4, height: 420, color: '#2a1a16' }, layer: -4 });
+        ctx.world.spawn({ x: 0, y: 0, image: 'alley' + choice.place, size: { width: 1800, height: 1000 }, layer: -5 });
         const m = (menu = new Panel(ctx));
         m.button(-W / 2 + 56, H / 2 - 56, 84, 70, 'side', () => { tap(ctx); ctx.goto('title'); }, '←', 32);
         // Where: big picture behind, arrows beside its name.
@@ -112,15 +110,16 @@ export default defineGame({
           const label = mode === 'solo' ? w.names[a] : mode === 'club' ? (i ? w.names[a] : w.you) : w.player.replace('n', String(i + 1));
           m.text(x, -78, label, 22, i === 0 && mode === 'club' ? PAL.gold : PAL.paper);
         }
-        let y = -196;
+        let y = -204;
         if (mode !== 'solo') {
-          m.text(-236, y, w.people, 23, PAL.paper, 'left');
-          [2, 3, 4].forEach((n, i) => m.button(-20 + i * 108, y, 100, 64, n === many ? 'main' : 'side', () => { choice.people = n; again(); }, String(n), 28));
+          m.board(0, mode === 'club' ? -243 : -204, 520, mode === 'club' ? 190 : 112);
+          m.text(-216, y, w.people, 23, PAL.paper, 'left');
+          [2, 3, 4].forEach((n, i) => m.button(-34 + i * 104, y, 98, 62, n === many ? 'main' : 'side', () => { choice.people = n; again(); }, String(n), 28));
           y -= 78;
         }
         if (mode === 'club') {
-          m.text(-236, y, w.strength, 23, PAL.paper, 'left');
-          w.levels.forEach((t, i) => m.button(-34 + i * 122, y, 116, 64, i === choice.level ? 'main' : 'side', () => { choice.level = i; again(); }, t, 22));
+          m.text(-216, y, w.strength, 23, PAL.paper, 'left');
+          w.levels.forEach((t, i) => m.button(-34 + i * 104, y, 102, 62, i === choice.level ? 'main' : 'side', () => { choice.level = i; again(); }, t, 20));
           y -= 78;
         }
         m.first = m.buttons.length;

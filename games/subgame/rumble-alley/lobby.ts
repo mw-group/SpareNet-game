@@ -36,9 +36,7 @@ export class Lobby {
     this.mine = animal;
     dress(ctx, 20);
     ctx.audio.music('lobby', { volume: 0.45 });
-    ctx.world.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: W * 4, height: H * 2, color: '#2a1a16' }, layer: -6 });
     this.scenery();
-    ctx.world.spawn({ x: 0, y: -330, shape: { kind: 'rect', width: W * 4, height: 420, color: '#2a1a16' }, layer: -4 });
     const n = net(ctx);
     if (n.room) this.seated(n.room); else if (n.invited) void this.enter(n.invited); else this.door();
   }
@@ -56,7 +54,7 @@ export class Lobby {
 
   private scenery(): void {
     this.back?.kill();
-    this.back = this.ctx.world.spawn({ x: 0, y: 176, image: 'alley' + this.place, size: { width: 1152, height: 640 }, layer: -5 });
+    this.back = this.ctx.world.spawn({ x: 0, y: 0, image: 'alley' + this.place, size: { width: 1800, height: 1000 }, layer: -5 });
   }
   private tap(): void { hear(this.ctx, 'tap', { volume: 0.7 }); }
   private fresh(wait = 0.05): Panel { this.p?.close(); return (this.p = new Panel(this.ctx, 50, wait)); }
@@ -161,6 +159,7 @@ export class Lobby {
         m.text(x, -92, p.host ? w.host : p.ready ? w.ready : '…', 18, p.ready || p.host ? '#a9f0e2' : PAL.dim);
       }
       const others = room.peers.filter((p) => !p.host), go = others.length > 0 && others.every((p) => p.ready && p.here);
+      m.board(0, -197, 500, 66, 'plaque');
       m.text(0, -196, others.length === 0 ? w.waiting : host ? (go ? w.allReady : w.someWait) : room.me.ready ? w.hostStarts : w.change, 22, PAL.dim, 'center', 460);
       m.first = m.buttons.length;
       if (host) {
