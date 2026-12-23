@@ -7,7 +7,7 @@ import { SORTS } from './foes';
 import { L, type Screen } from './kit';
 import { CREAM, GOLD, INK, RED } from './look';
 import { SPOTS, type Spot } from './things';
-import { FLAME, type World } from './world';
+import type { World } from './world';
 
 const DEG = 180 / Math.PI, STRIP = 430, TOP = 326;
 /** First steps: what the player learns, in this order when there is room. */
@@ -29,7 +29,7 @@ export class Hud {
   constructor(s: Screen, w: World, stage: Stage3D, map: () => void, menu: () => void, use: () => void) {
     this.s = s; this.w = w; this.stage = stage; const keep = (a: Actor): Actor => { this.all.push(a); return a; };
     this.veil = s.box(0, 0, 2600, 1200, '#c2302a', L.mark - 2); this.veil.alpha = 0;
-    for (let i = 0; i < 11; i++) { const a = keep(s.pic('seal', -596 + i * 46, 322, L.hud, 0.48)); this.seals.push(a); }
+    for (let i = 0; i < 14; i++) { const a = keep(s.pic('seal', -596 + i * 46, 322, L.hud, 0.48)); this.seals.push(a); }
     this.purse = keep(s.pic('stamp', -596, 272, L.hud, 0.42)); this.stamps = keep(s.left(-570, 272, '0', 28, CREAM, L.hud, 120));
     this.breathBack = s.box(0, 0, 14, 84, '#2a1b1ccc', L.mark, 6); this.breath = s.box(0, 0, 8, 78, '#8fd45c', L.mark + 1, 3);
     this.flameBack = s.box(0, 0, 14, 84, '#2a1b1ccc', L.mark, 6); this.flame = s.box(0, 0, 8, 78, '#ffb648', L.mark + 1, 3);
@@ -92,8 +92,8 @@ export class Hud {
     // Breath stands beside the courier while it is not full.
     this.breathA = Math.max(0, Math.min(1, this.breathA + (h.breath < h.lungs - 0.5 ? dt * 6 : -dt * 2))); const long = h.lungs / 160, k = h.breath / h.lungs;
     if (this.breathA > 0 && this.over(this.breathBack, h.x, h.y + 1.15, h.z, 58)) { const b = this.breathBack, f = this.breath, full = 78 * long; b.scaleY = (full + 6) / 84; b.alpha = this.breathA; f.visible = true; f.x = b.x; f.scaleY = Math.max(0.02, k * long); f.y = b.y - (full * (1 - k)) / 2; f.alpha = this.breathA; const c = h.tired || k < 0.25; if (f.state.low !== c) { f.state.low = c; f.kill(); this.breath = s.box(f.x, f.y, 8, 78, c ? '#ff8a4a' : '#8fd45c', L.mark + 1, 3); this.breath.state.low = c; } } else this.breathBack.visible = this.breath.visible = false;
-    // The flame in the hand burns down on the other side.
-    if (w.flame > 0 && this.over(this.flameBack, h.x, h.y + 1.15, h.z, -58)) { const k2 = w.flame / FLAME, b = this.flameBack; this.flame.visible = true; this.flame.x = b.x; this.flame.scaleY = Math.max(0.02, k2); this.flame.y = b.y - 39 * (1 - k2); } else this.flameBack.visible = this.flame.visible = false;
+    // What the land measures, such as the flame in the hand, stands on the other side.
+    const k2 = w.bar; if (k2 > 0 && this.over(this.flameBack, h.x, h.y + 1.15, h.z, -58)) { const b = this.flameBack; this.flame.visible = true; this.flame.x = b.x; this.flame.scaleY = Math.max(0.02, k2); this.flame.y = b.y - 39 * (1 - k2); } else this.flameBack.visible = this.flame.visible = false;
     // Directions, in every second frame.
     const goal = w.goal, to = goal.spot ? SPOTS.find((q) => q.id === goal.spot)! : null; this.beat = !this.beat;
     if (this.beat) this.directions(heading, to);

@@ -2,13 +2,19 @@
 // bump into the solids listed here, scene.ts draws the pieces, make-world.mjs darkens the ground below them.
 
 import { FIELDS, hash, inField, PADS, roadAt, useShape, type Ground, type LandShape } from './land';
+import { COAST } from './shapes3';
+import { HIGH_PASS } from './shapes4';
+import type { Wish } from './hero';
+import type { Foe } from './foes';
+import type { News, World } from './world';
 
 /** Something one cannot walk through. `y1` is its flat top; with `ridge` it is a roof that falls from there to y1 at its long sides. */
 export interface Solid { round: boolean; x: number; z: number; /** radius, or half sizes */ a: number; b: number; ry: number; y0: number; y1: number; ridge?: number; /** Cannot be climbed. */ slick?: boolean; /** Leaves round a trunk: radius, from, to. Only the eye minds them. */ leaf?: [number, number, number]; /** Taken away by the game, as a door that opens. */ id?: string; gone?: boolean }
 /** One piece of scenery: a model at a place. */
 export interface Piece { model: string; x: number; y: number; z: number; ry: number; size: number }
 
-type Shape = [kind: 'box' | 'round' | 'roof', u: number, v: number, a: number, b: number, y0: number, y1: number, ridge?: number];
+/** A 'ridge' is a roof whose ridge runs from front to back instead of from side to side. */
+type Shape = [kind: 'box' | 'round' | 'roof' | 'ridge', u: number, v: number, a: number, b: number, y0: number, y1: number, ridge?: number];
 /** The solids of every model, in its own space: box and roof have half sizes, round has a radius. */
 export const SHAPES: Record<string, Shape[]> = {
   'house-a': [['box', 0, 0, 3.5, 2.7, -1, 2.9], ['roof', 0, 0, 3.9, 3.2, 2.7, 2.75, 5.7]],
@@ -52,27 +58,77 @@ export const SHAPES: Record<string, Shape[]> = {
   'm2-trough': [['box', 0, 0, 0.87, 3, -0.2, 0.3], ['box', 1.05, 0, 0.18, 3, -0.2, 0.95], ['box', -1.05, 0, 0.18, 3, -0.2, 0.95]],
   'm2-sluice': [['box', 1.1, 0, 0.18, 0.25, -0.2, 3.2], ['box', -1.1, 0, 0.18, 0.25, -0.2, 3.2], ['box', 0, 0, 1.5, 0.28, 2.82, 3.18], ['box', -1.55, 0.35, 0.25, 0.15, 0, 2.2]], 'm2-board': [['box', 0, 0, 0.9, 0.1, 0.15, 1.65]],
   'm2-pump': [['box', 0, 0, 1.7, 2.7, -0.5, 0.9], ['round', 0, 1.5, 1.1, 0, 0.9, 2.8], ['round', 0, -1.9, 0.55, 0, 0.9, 2.2], ['box', 0, -0.1, 0.7, 0.2, 0.9, 4.4]],
+  ...COAST, ...HIGH_PASS,
 };
 
 /** The crowns of the trees: radius, from, to. */
-const LEAVES: Record<string, [number, number, number]> = { oak: [2.1, 2.6, 6], pine: [1.9, 1.3, 7], birch: [1.4, 2.8, 6], 'm2-bent': [1.4, 2.8, 5] };
+const LEAVES: Record<string, [number, number, number]> = { oak: [2.1, 2.6, 6], pine: [1.9, 1.3, 7], birch: [1.4, 2.8, 6], 'm2-bent': [1.4, 2.8, 5], 'm3-pine': [2.3, 4.4, 5.8] };
 export const T = Math.PI / 180;
 export function solidsOf(model: string, x: number, y: number, z: number, ry: number, size = 1, id?: string): Solid[] {
   const c = Math.cos(ry * T), s = Math.sin(ry * T);
   return (SHAPES[model] ?? []).map(([kind, u, v, a, b, y0, y1, ridge]) => ({
-    round: kind === 'round', x: x + (u * c + v * s) * size, z: z + (v * c - u * s) * size, a: a * size, b: (b || a) * size, ry, y0: y + y0 * size, y1: y + y1 * size,
+    round: kind === 'round', x: x + (u * c + v * s) * size, z: z + (v * c - u * s) * size, a: (kind === 'ridge' ? b : a) * size, b: (kind === 'ridge' ? a : b || a) * size, ry: kind === 'ridge' ? ry + 90 : ry, y0: y + y0 * size, y1: y + y1 * size,
     ...(ridge !== undefined ? { ridge: y + ridge * size } : {}), ...(model === 'snag' || model === 'briar' ? { slick: true } : {}), ...(LEAVES[model] ? { leaf: [LEAVES[model][0] * size, y + LEAVES[model][1] * size, y + LEAVES[model][2] * size] as [number, number, number] } : {}), ...(id ? { id } : {}),
   }));
 }
 
-export type SpotKind = 'letterbox' | 'chest' | 'stray' | 'vent' | 'bell' | 'heart' | 'gate' | 'door' | 'person' | 'horn' | 'dummy' | 'lamp' | 'sluice' | 'read';
+/** Kinds every land knows: letterbox, chest, stray, vent, bell, heart, gate, door, person, horn, dummy, read. Any other kind belongs to the rules of a land. */
+export type SpotKind = string;
 /** A place where something happens. It stands on the ground, or at the height `y`. */
-export interface Spot { id: string; kind: SpotKind; x: number; z: number; y?: number; ry?: number; what?: string; /** Of things to read: what stands there, if BUILT does not have it already. The id is the key in talk.ts, `what` the heading in words.ts. */ model?: string }
-export type FoeKind = 'thornling' | 'stump' | 'crab' | 'lantern';
+export interface Spot { id: string; kind: SpotKind; x: number; z: number; y?: number; ry?: number; what?: string; /** Of people and letterboxes: their model, if it is not the usual one. Of things to read: what stands there, if BUILT does not have it already. The id is the key in talk.ts, `what` the heading in words.ts. */ model?: string }
+export type FoeKind = 'thornling' | 'stump' | 'crab' | 'lantern' | 'pincer' | 'gull' | 'boar' | 'owl';
 export interface Nest { id: string; x: number; z: number; foes: [FoeKind, number, number][]; /** They are there only after this was done. */ after?: string }
+/** What a land does that others do not; moor.ts is the example. `w.own` holds whatever its rules have to remember until one leaves. */
+export interface Rules {
+  /** Whom the letters of this land are for: they lie in its chest with `what: 'post'`. */
+  letters: string[];
+  /** What people ask for: the heart to break. Their words are then <id>-early, -letter, -ask, -thanks and -after. */
+  favours: Record<string, string>;
+  /** What has to be done before the horn opens a gate. */
+  needs: Record<string, string>;
+  /** Music round a pad: the first that fits. */
+  songs: [pad: string, radius: number, song: string][];
+  /** The line that leads on, a key of words.ts, and the spot it leads to; null when only letters or nothing is left. */
+  goal(w: World): { key: string; spot: string | null } | null;
+  /** The words somebody has now, a key of talk.ts; null for the usual ones. */
+  says?(w: World, id: string): string | null;
+  /** Somebody has spoken; `key` is what they said. */
+  told?(w: World, id: string, key: string): void;
+  /** Whether this person sharpens the blade now. */
+  smith?(w: World, id: string): boolean;
+  /** At the end of the making of the world, just before the courier is put down: solids of spots of its own, height of the sea, `w.own`. */
+  begin?(w: World): void;
+  /** After every step; `dt` is short while time stands still. */
+  step?(w: World, dt: number): void;
+  /** Instead of the courier's own step: true if that is done with (in a boat, in a cabin). */
+  move?(w: World, dt: number, wish: Wish): boolean;
+  /** The courier was put down somewhere else: by post or after a fall. */
+  moved?(w: World): void;
+  /** The courier was hurt. */
+  struck?(w: World): void;
+  /** Whether this foe keeps still now and sees nobody. */
+  quiet?(w: World, f: Foe): boolean;
+  /** Whether a spot is out of sight and out of reach now. */
+  hides?(w: World, s: Spot): boolean;
+  /** Things for the hand that are not in SPOTS, such as a boat. Their `y` must be given. */
+  also?(w: World): Spot[];
+  /** Whether the hand may use a spot of a kind of its own now; a number says from how far, 2.3 m is usual. Asked in every state of the courier. */
+  reach?(w: World, s: Spot): boolean | number;
+  /** What the hand would do there, a key of words.ts; null if the kind itself is the key. */
+  hand?(w: World, s: Spot): string | null;
+  use?(w: World, s: Spot): boolean;
+  /** The horn sounds; `before` tells whether a place lies before the courier, not farther than `far`, not more than `wide` degrees aside. */
+  horn?(w: World, before: (x: number, z: number, far: number, wide: number) => boolean): void;
+  /** How thick the fog lies at a place, 0 to 1. */
+  fog?(w: World, x: number, z: number): number;
+  /** A bar beside the courier, 0 to 1; 0 hides it. */
+  bar?(w: World): number;
+}
 /** Everything that belongs to one land. */
 export interface Region extends LandShape {
-  id: number; built: Piece[]; spots: Spot[]; nests: Nest[];
+  id: number; built: Piece[]; spots: Spot[]; nests: Nest[]; rules: Rules;
+  /** Colour of the water, with its thickness; what red, green and blue of the daylight are multiplied by; where letters nobody caught turn in the sky. */
+  sea?: string; cast?: [r: number, g: number, b: number]; flock?: [x: number, z: number];
   /** Trees, rocks and bushes: the same every time. */
   nature(g: Ground, put: Put, free: (x: number, z: number, room: number) => boolean): void;
   /** Pieces whose height is their own and not that of the ground below. */

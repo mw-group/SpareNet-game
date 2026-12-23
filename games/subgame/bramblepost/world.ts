@@ -3,14 +3,13 @@
 
 import { Foe, SORTS, type FoeNews } from './foes';
 import { apart, BLOWS, Hero, Place, STEP, still, type HeroEvent, type Wish } from './hero';
-import { Ground, hash, soft } from './land';
-import { bogAt } from './land2';
+import { Ground, hash } from './land';
 import { enter } from './regions';
-import { built, nature, NESTS, region, Solids, solidsOf, SPOTS, type Nest, type Piece, type Region, type Spot } from './things';
+import { built, nature, NESTS, region, Solids, solidsOf, SPOTS, type Nest, type Piece, type Region, type Rules, type Spot } from './things';
 
 /** What a player has done; this is what is kept. */
 export interface Deeds {
-  v: 1; /** The land one is in. */ land: number; /** Jorun's clasp for the kite. */ gust: boolean; x: number; y: number; z: number; yaw: number; seals: number; horn: boolean; blade: number; stamps: number; ribbons: number; clock: number; time: number;
+  v: 1; /** The land one is in. */ land: number; /** Jorun's clasp for the kite. */ gust: boolean; x: number; y: number; z: number; yaw: number; seals: number; horn: boolean; blade: number; stamps: number; ribbons: number; clock: number; time: number; /** The sea of the third land, 0 low, 1 high. */ tide: number;
   /** Everything done once: letters handed over, chests opened, hearts broken, people met. */
   done: string[];
   /** Letters in the bag, by the person they are for. */
@@ -18,24 +17,17 @@ export interface Deeds {
   /** Places seen from near. */
   seen: string[];
 }
-export const fresh = (): Deeds => ({ v: 1, land: 1, gust: false, x: -129.5, y: 23, z: -128, yaw: 65, seals: 5, horn: false, blade: 0, stamps: 0, ribbons: 0, clock: 0.3, time: 0, done: [], bag: [], seen: ['box-station'] });
+export const fresh = (): Deeds => ({ v: 1, land: 1, gust: false, x: -129.5, y: 23, z: -128, yaw: 65, seals: 5, horn: false, blade: 0, stamps: 0, ribbons: 0, clock: 0.3, time: 0, tide: 0, done: [], bag: [], seen: ['box-station'] });
 export const PRICE = [12, 30, 55, 120];
 /** Length of a day in seconds. */
 export const DAY = 900;
-/** Whom the letters of each land are for. */
-export const LETTERS: Record<number, string[]> = { 1: ['tobit', 'runa', 'maren', 'ansgar'], 2: ['berthe', 'ebba', 'nils', 'orlo'] };
-const GATE_NEEDS: Record<string, string> = { 'gate-north': 'chest-hall', 'gate-gorge': 'chest-mine' };
-/** The lamps that have to burn, how long a carried flame lives, and the order of the sluices. */
-export const LAMPS = ['lamp-1', 'lamp-2', 'lamp-3', 'lamp-4', 'lamp-5'], FLAME = 22, SLUICES = ['sluice-west', 'sluice-east', 'sluice-mid'];
-const DRY = -8;
-/** What each of them asks for: a broken heart. */
-const FAVOUR: Record<string, string> = { tobit: 'heart-hill', maren: 'heart-shore', runa: 'heart-wood', ebba: 'heart-bog', nils: 'heart-quarry', berthe: 'heart-slates' };
-
 export type News = HeroEvent | FoeNews
   | { t: 'hit'; foe: Foe; heavy: boolean; bark: boolean; x: number; y: number; z: number } | { t: 'straw'; spot: Spot; heavy: boolean } | { t: 'bark'; foe: Foe } | { t: 'killed'; foe: Foe } | { t: 'wound'; hurt: number } | { t: 'fine' } | { t: 'died' }
   | { t: 'near'; spot: Spot | null } | { t: 'talk' | 'read'; spot: Spot } | { t: 'rested'; spot: Spot } | { t: 'chest'; spot: Spot; what: string; n: number } | { t: 'gothorn' }
   | { t: 'bell'; spot: Spot; n: number } | { t: 'bells-out' } | { t: 'opened'; id: string } | { t: 'heart'; spot: Spot; left: number } | { t: 'healed'; spot: Spot } | { t: 'flit'; id: string } | { t: 'caught'; id: string; n: number } | { t: 'seal' } | { t: 'found'; id: string }
-  | { t: 'lamp'; spot: Spot; what: 'take' | 'lit' | 'cold'; left: number } | { t: 'flame-out' } | { t: 'sluice'; spot: Spot; n: number } | { t: 'sluice-wrong' } | { t: 'leave'; exit: Region['exits'][number] } | { t: 'back'; x: number; y: number; z: number } | { t: 'burnt'; x: number; y: number; z: number };
+  | Own | { t: 'leave'; exit: Region['exits'][number] } | { t: 'back'; x: number; y: number; z: number } | { t: 'burnt'; x: number; y: number; z: number };
+/** Something only one land knows: its rules send it with `w.say`, its view gives it sound and look. */
+export interface Own { t: 'own'; name: string; spot?: Spot; n?: number; x?: number; y?: number; z?: number }
 /** A light thrown by a lantern. Struck back it belongs to the courier. */
 export interface Spark { x: number; y: number; z: number; vx: number; vy: number; vz: number; t: number; from: Foe; mine: boolean }
 
@@ -49,22 +41,22 @@ export class World {
   ground: Ground; place: Place; hero: Hero; trees: Piece[]; houses: Piece[];
   foes: Foe[] = []; strays: Stray[] = []; deeds: Deeds; clock: number;
   bells: Record<string, number> = {}; hearts: Record<string, number> = {}; near: Spot | null = null;
-  /** Seconds the flame in the courier's hand still lives; the sluices opened so far; lights in the air. */
-  flame = 0; sluices: string[] = []; sparks: Spark[] = []; private left = false;
+  /** The rules of this land and what they remember. */
+  readonly rules: Rules; own: unknown = null;
+  /** Lights in the air. */
+  sparks: Spark[] = []; private left = false;
   /** Time stands almost still for a moment after a blow; foes are slow after a dodge in the last moment. */
   stop = 0; slow = 0;
   private news: News[] = []; private blows = 0; private blowT = 0; private strawAt = 0; private seed = 1; private wasNear = ''; private lookT = 0; private spotY: Record<string, number> = {}; private foeSteps = 0;
 
   constructor(deeds: Deeds, ground = (enter(deeds.land), new Ground())) {
-    this.ground = ground; this.deeds = deeds; this.clock = deeds.clock; this.mark('land-' + deeds.land);
+    this.rules = region().rules; this.ground = ground; this.deeds = deeds; this.clock = deeds.clock; this.mark('land-' + deeds.land);
     const solids = new Solids();
     this.trees = nature(ground); this.houses = built(ground);
     for (const p of [...this.trees, ...this.houses]) solids.add(solidsOf(p.model, p.x, p.y, p.z, p.ry, p.size));
     this.place = new Place(ground, solids);
-    if (deeds.land === 2 && this.did('drained')) this.place.sea = DRY;
     for (const s of SPOTS) {
       const y = this.yOf(s);
-      if (s.kind === 'lamp' || s.kind === 'sluice') solids.add(solidsOf('m2-' + s.kind, s.x, y, s.z, s.ry ?? 0));
       if (s.kind === 'letterbox') solids.add(solidsOf('letterbox', s.x, y, s.z, s.ry ?? 0));
       if (s.kind === 'vent') this.place.vents.push({ x: s.x, z: s.z, y });
       if (s.kind === 'chest') solids.add([{ round: false, x: s.x, z: s.z, a: 0.55, b: 0.4, ry: s.ry ?? 0, y0: y - 0.5, y1: y + 0.7 }]);
@@ -78,7 +70,7 @@ export class World {
       if (s.kind === 'stray' && !this.did(s.id)) this.strays.push({ spot: s, x: s.x, y: y + 0.9, z: s.z, fx: 0, fy: 0, fz: 0, tx: s.x, ty: y + 0.9, tz: s.z, t: 1, hops: 0, gone: false });
     }
     const h = (this.hero = new Hero(this.place));
-    this.outfit(); h.put(deeds.x, deeds.z, deeds.y); h.yaw = deeds.yaw; h.seals = Math.min(h.most, Math.max(1, deeds.seals)); h.breath = h.lungs;
+    this.outfit(); this.rules.begin?.(this); h.put(deeds.x, deeds.z, deeds.y); h.yaw = deeds.yaw; h.seals = Math.min(h.most, Math.max(1, deeds.seals)); h.breath = h.lungs;
     this.wake();
   }
   did(id: string): boolean { return this.deeds.done.includes(id); }
@@ -87,8 +79,12 @@ export class World {
   /** How many stray letters this land has. */
   get strayed(): number { return SPOTS.filter((s) => s.kind === 'stray').length; }
   /** What the hero owes to finds and presents. */
-  private outfit(): void { const h = this.hero, d = this.deeds; const n = (k: string): number => d.done.filter((q) => q.startsWith(k)).length; h.most = 5 + Math.floor(n('stray-') / 4) + Math.floor(n('stray2-') / 8); h.clasp = d.gust; h.lungs = 100 + 20 * d.ribbons; h.blade = d.blade; h.horn = d.horn; }
-  yOf(s: Spot): number { return (this.spotY[s.id] ??= s.y ?? this.ground.at(s.x, s.z)); }
+  private outfit(): void { const h = this.hero, d = this.deeds; const n = (k: string): number => d.done.filter((q) => q.startsWith(k)).length; h.most = 5 + Math.floor(n('stray-') / 4) + [2, 3, 4, 5].reduce((q, l) => q + Math.floor(n(`stray${l}-`) / 8), 0); h.clasp = d.gust; h.lungs = 100 + 20 * d.ribbons; h.blade = d.blade; h.horn = d.horn; }
+  yOf(s: Spot): number { return s.y ?? (this.spotY[s.id] ??= this.ground.at(s.x, s.z)); }
+  say(n: News): void { this.news.push(n); }
+  /** Foes that come only after something was done. */
+  appear(deed: string): void { for (const n of NESTS) if (n.after === deed) this.settle(n); }
+  hidden(s: Spot): boolean { return !!this.rules.hides?.(this, s); }
   private rnd = (): number => hash(this.seed++, 7, 3);
   private wake(): void {
     this.foes = []; this.sparks = [];
@@ -103,22 +99,7 @@ export class World {
 
   /** The line that leads on: a key of words.ts. */
   get goal(): { key: string; spot: string | null } {
-    if (this.deeds.land === 2) {
-      if (!this.did('met-berthe')) return { key: 'goal-berthe', spot: 'berthe' };
-      if (!this.did('met-orlo')) return { key: 'goal-orlo', spot: 'orlo' };
-      if (!this.did('fog')) { const h = this.hero, far = (id: string): number => { const s = SPOTS.find((q) => q.id === id)!; return Math.hypot(s.x - h.x, s.z - h.z); }; return { key: 'goal-lamps', spot: this.flame > 0 ? LAMPS.filter((l) => !this.did(l)).sort((a, b) => far(a) - far(b))[0] : ['lamp-0', ...LAMPS.filter((l) => this.did(l))].sort((a, b) => far(a) - far(b))[0] }; }
-      if (!this.did('chest-winder')) return { key: 'goal-winder', spot: 'chest-winder' };
-      if (!this.did('drained')) return this.deeds.bag.includes('berthe') ? { key: 'goal-letter-berthe', spot: 'berthe' } : { key: 'goal-sluices', spot: SLUICES[this.sluices.length] ?? 'sluice-west' };
-      if (!this.did('chest-mine')) return { key: 'goal-mine', spot: 'chest-mine' };
-      if (!this.did('gate-gorge')) return { key: 'goal-gorge', spot: 'gate-gorge' };
-      return { key: this.deeds.bag.length ? 'goal-letters' : 'goal-free', spot: null };
-    }
-    if (!this.did('odila')) return { key: 'goal-odila', spot: 'odila' };
-    if (!this.deeds.horn) return { key: 'goal-horn', spot: 'horn' };
-    if (!this.did('door-hall')) return { key: 'goal-bells', spot: 'door-hall' };
-    if (!this.did('chest-hall')) return { key: 'goal-hall', spot: 'chest-hall' };
-    if (!this.did('gate-north')) return { key: 'goal-gate', spot: 'gate-north' };
-    if (!this.deeds.bag.length && !this.did('land-2')) return { key: 'goal-north', spot: 'gate-north' };
+    const own = this.rules.goal(this); if (own) return own;
     return { key: this.deeds.bag.length ? 'goal-letters' : 'goal-free', spot: null };
   }
 
@@ -128,15 +109,14 @@ export class World {
     if (this.stop > 0) { this.stop -= STEP; dt = STEP * 0.06; }
     this.slow = Math.max(0, this.slow - STEP);
     this.aim(wish);
-    h.step(dt, wish);
+    if (!this.rules.move?.(this, dt, wish)) h.step(dt, wish);
     for (const e of h.news) this.heard(e);
     h.news = [];
     // Foes go in whole steps; while time is slow or stopped they leave some out.
     this.foeSteps += (dt / STEP) * (this.slow > 0 ? 0.3 : 1);
     if (this.foeSteps >= 1) { this.foeSteps -= 1; this.brambles(); }
     if (h.state === 'swing') this.cut();
-    this.flutter(dt); this.fly(dt); this.carry(dt);
-    if (this.deeds.land === 2 && this.did('drained') && this.place.sea > DRY) this.place.sea = Math.max(DRY, this.place.sea - dt * 1.3);
+    this.flutter(dt); this.fly(dt); this.rules.step?.(this, dt);
     if (!this.left) for (const e of region().exits) if (Math.hypot(e.x - h.x, e.z - h.z) < e.r && h.grounded) { this.left = true; this.news.push({ t: 'leave', exit: e }); }
     for (const id of Object.keys(this.bells)) if (this.bells[id] > 0) { this.bells[id] -= dt; if (this.bells[id] <= 0 && !this.did('door-hall')) this.news.push({ t: 'bells-out' }); }
     if ((this.lookT -= STEP) <= 0) { this.lookT = 0.12; this.around(); }
@@ -160,7 +140,7 @@ export class World {
   private wound(n: number, x: number, z: number, push = 7, always = false): void {
     const h = this.hero; if (always) h.safe = 0;
     if (!h.hurt(n, x, z, push)) return;
-    if (this.flame > 0) this.flame = Math.max(0.01, this.flame - 5);
+    this.rules.struck?.(this);
     this.stop = 0.07; this.news.push({ t: 'wound', hurt: n }); if (h.state === 'down') this.news.push({ t: 'died' });
   }
 
@@ -215,10 +195,11 @@ export class World {
     }
     for (const s of SPOTS) {
       if (s.kind === 'bell' && before(s.x, s.z, 13, 40)) this.ring(s);
-      if (s.kind === 'gate' && !this.did(s.id) && before(s.x, s.z, 18, 70) && this.did(GATE_NEEDS[s.id])) { this.mark(s.id); this.place.solids.open(s.id); this.news.push({ t: 'opened', id: s.id }); }
+      if (s.kind === 'gate' && !this.did(s.id) && before(s.x, s.z, 18, 70) && this.did(this.rules.needs[s.id])) { this.mark(s.id); this.place.solids.open(s.id); this.news.push({ t: 'opened', id: s.id }); }
     }
     for (const s of this.sparks) if (!s.mine && before(s.x, s.z, 9, 55)) this.parry(s);
     for (const s of this.strays) if (!s.gone && before(s.x, s.z, 11, 45)) this.catch(s);
+    this.rules.horn?.(this, before);
   }
   private ring(s: Spot): void {
     if (this.did('door-hall') || this.bells[s.id] > BELL_TIME - 0.5) return;
@@ -233,7 +214,7 @@ export class World {
     // Those who are already striking take their turns first.
     close.sort((a, b) => first(a) - first(b));
     const quiet = !this.did('looked') && this.deeds.time < 60;
-    for (const f of close) { f.asleep = quiet; f.step(this.place, h, close, tokens, news, this.rnd); }
+    for (const f of close) { if (f.alive && this.rules.quiet?.(this, f)) { f.vx = f.vz = 0; if (f.awake) f.to('idle'); continue; } f.asleep = quiet; f.step(this.place, h, close, tokens, news, this.rnd); }
     for (const n of news) {
       this.news.push(n);
       if (n.t === 'throw') { const e = n.foe, x = e.x + Math.sin(e.yaw / DEG) * 0.5, z = e.z + Math.cos(e.yaw / DEG) * 0.5, y = e.y + 1.35, dx = h.x - x, dy = h.y + 0.8 - y, dz = h.z - z, l = Math.hypot(dx, dy, dz) || 1; this.sparks.push({ x, y, z, vx: (dx / l) * 8.5, vy: (dy / l) * 8.5, vz: (dz / l) * 8.5, t: 0, from: e, mine: false }); }
@@ -264,31 +245,12 @@ export class World {
     });
   }
 
-  // ───────── lamps, fog and water of the second land ─────────
-  /** The flame dies with time and in the water. */
-  private carry(dt: number): void { if (this.flame <= 0) return; this.flame -= dt; if (this.hero.state === 'swim') this.flame = 0; if (this.flame <= 0) { this.flame = 0; this.news.push({ t: 'flame-out' }); } }
-  private lights: Spot[] | null = null;
-  /** How thick the fog lies at a place, 0 to 1: thick over the bog, thin round every lamp that burns. */
-  fogAt(x: number, z: number): number {
-    if (this.deeds.land !== 2 || this.did('fog')) return 0;
-    let v = bogAt(x, z); if (v <= 0) return 0;
-    for (const s of (this.lights ??= SPOTS.filter((q) => q.kind === 'lamp' && (q.id === 'lamp-0' || this.did(q.id))))) v *= 1 - 0.85 * soft(30, 13, Math.hypot(s.x - x, s.z - z));
-    return v;
-  }
+  /** How thick the fog lies at a place, 0 to 1. */
+  fogAt(x: number, z: number): number { return this.rules.fog?.(this, x, z) ?? 0; }
+  /** A bar beside the courier, 0 to 1. */
+  get bar(): number { return this.rules.bar?.(this) ?? 0; }
   /** What the hand would do at a thing: a key of words.ts. */
-  handOf(s: Spot): string { return s.kind !== 'lamp' ? s.kind : s.id === 'lamp-0' || this.did(s.id) ? 'lampTake' : this.flame > 0 ? 'lampLight' : 'lampCold'; }
-  private lamp(s: Spot): void {
-    const how = this.handOf(s);
-    if (how === 'lampTake') this.flame = FLAME;
-    if (how === 'lampLight') { this.mark(s.id); this.lights = null; this.flame = FLAME; }
-    const left = LAMPS.filter((l) => !this.did(l)).length; this.news.push({ t: 'lamp', spot: s, what: how === 'lampTake' ? 'take' : how === 'lampLight' ? 'lit' : 'cold', left });
-    if (!left && !this.did('fog')) { this.mark('fog'); this.flame = 0; this.news.push({ t: 'opened', id: 'fog' }); }
-  }
-  private sluice(s: Spot): void {
-    if (s.id !== SLUICES[this.sluices.length]) { this.sluices = []; this.news.push({ t: 'sluice-wrong' }); return; }
-    this.sluices.push(s.id); this.news.push({ t: 'sluice', spot: s, n: this.sluices.length });
-    if (this.sluices.length === 3) { this.mark('drained'); for (const n of NESTS) if (n.after === 'drained') this.settle(n); this.news.push({ t: 'opened', id: 'drained' }); }
-  }
+  handOf(s: Spot): string { return this.rules.hand?.(this, s) ?? s.kind; }
 
   private flutter(dt: number): void {
     const h = this.hero;
@@ -316,13 +278,15 @@ export class World {
 
   /** What is within reach of the hand. */
   private around(): void {
-    const h = this.hero; let best = 2.3; this.near = null;
-    for (const s of SPOTS) {
-      if (Math.hypot(s.x - h.x, s.z - h.z) < 17 && s.kind !== 'stray' && !this.deeds.seen.includes(s.id)) { this.deeds.seen.push(s.id); if (s.kind === 'letterbox') this.news.push({ t: 'found', id: s.id }); }
-      if (!(s.kind === 'letterbox' || s.kind === 'person' || s.kind === 'read' || (s.kind === 'chest' && !this.did(s.id)) || (s.kind === 'horn' && !this.deeds.horn) || s.kind === 'lamp' || (s.kind === 'sluice' && !this.did('drained') && !this.sluices.includes(s.id)))) continue;
-      const d = Math.hypot(s.x - h.x, s.z - h.z) * (s.kind === 'sluice' ? 0.72 : s.kind === 'read' ? 1.25 : 1); if (d < best && Math.abs(this.yOf(s) - h.y) < 1.8) { best = d; this.near = s; }
+    const h = this.hero, r = this.rules; let best = 2.3; this.near = null;
+    const busy = this.foes.some((f) => f.awake && Math.hypot(f.x - h.x, f.z - h.z) < 9), also = r.also?.(this) ?? [];
+    for (const s of also.length ? [...SPOTS, ...also] : SPOTS) {
+      if (this.hidden(s)) continue; const far = Math.hypot(s.x - h.x, s.z - h.z);
+      if (far < 17 && s.kind !== 'stray' && !this.deeds.seen.includes(s.id) && s.kind !== also[0]?.kind) { this.deeds.seen.push(s.id); if (s.kind === 'letterbox') this.news.push({ t: 'found', id: s.id }); }
+      if (busy || far > 12) continue;
+      const all = s.kind === 'letterbox' || s.kind === 'person' || s.kind === 'read' || (s.kind === 'chest' && !this.did(s.id)) || (s.kind === 'horn' && !this.deeds.horn), arm = all ? h.state === 'walk' && (s.kind === 'read' ? 1.84 : 2.3) : r.reach?.(this, s) ?? false; if (!arm) continue;
+      const d = (far * 2.3) / (arm === true ? 2.3 : arm); if (d < best && Math.abs(this.yOf(s) - h.y) < 1.8) { best = d; this.near = s; }
     }
-    if (h.state !== 'walk' || this.foes.some((f) => f.awake && Math.hypot(f.x - h.x, f.z - h.z) < 9)) this.near = null;
     const id = this.near?.id ?? ''; if (id !== this.wasNear) { this.wasNear = id; this.news.push({ t: 'near', spot: this.near }); }
   }
   /** The hand does what lies near. */
@@ -332,19 +296,16 @@ export class World {
     if (s.kind === 'person') this.news.push({ t: 'talk', spot: s });
     else if (s.kind === 'letterbox') { h.seals = h.most; h.breath = h.lungs; this.wake(); this.news.push({ t: 'rested', spot: s }); }
     else if (s.kind === 'read') { this.mark(s.id); this.news.push({ t: 'read', spot: s }); }
-    else if (s.kind === 'lamp') this.lamp(s);
-    else if (s.kind === 'sluice') this.sluice(s);
+    else if (this.rules.use?.(this, s)) { /* The land did it. */ }
     else if (s.kind === 'horn') { d.horn = true; this.outfit(); this.news.push({ t: 'gothorn' }); }
-    else { this.mark(s.id); const n = s.what === 'stamps' ? 15 : 1; if (s.what === 'stamps') d.stamps += n; if (s.what === 'ribbon') d.ribbons++; if (s.what === 'post') d.bag.push(...LETTERS[2]); if (s.what === 'gust') d.gust = true; if (s.what === 'blade') d.blade = Math.min(4, d.blade + 1); this.outfit(); h.breath = h.lungs; this.news.push({ t: 'chest', spot: s, what: s.what!, n }); }
+    else if (s.kind === 'chest') { this.mark(s.id); const n = s.what === 'stamps' ? 15 : 1; if (s.what === 'stamps') d.stamps += n; if (s.what === 'ribbon') d.ribbons++; if (s.what === 'post') d.bag.push(...this.rules.letters); if (s.what === 'gust') d.gust = true; if (s.what === 'blade') d.blade = Math.min(4, d.blade + 1); this.outfit(); h.breath = h.lungs; this.news.push({ t: 'chest', spot: s, what: s.what!, n }); }
     this.near = null; this.wasNear = '';
     return true;
   }
   /** The words with somebody are over: letters change hands, presents are given. Returns the stamps the player got. */
   talked(id: string): number {
-    const d = this.deeds, f = FAVOUR[id]; let stamps = 0;
-    // Odila lets go of the fifth letter, the one for herself.
-    if (id === 'odila' && this.says(id) === 'odila-6') this.mark('fifth');
-    if (id === 'odila' && !this.did('odila')) { this.mark('odila'); d.bag = [...LETTERS[1]]; }
+    const d = this.deeds, f = this.rules.favours[id]; let stamps = 0;
+    this.rules.told?.(this, id, this.says(id));
     if (d.bag.includes(id)) { d.bag = d.bag.filter((b) => b !== id); this.mark('letter-' + id); stamps = 10; }
     else if (f && this.did(f) && !this.did('thanks-' + id)) { this.mark('thanks-' + id); stamps = 15; }
     this.mark('met-' + id); d.stamps += stamps;
@@ -352,16 +313,9 @@ export class World {
   }
   /** Which words somebody has for the courier now: a key of words.ts. */
   says(id: string): string {
-    const d = this.deeds, f = FAVOUR[id];
-    if (id === 'odila') return !this.did('odila') ? 'odila-1' : !d.horn ? 'odila-2' : !this.did('chest-hall') ? 'odila-3' : !this.did('gate-north') ? 'odila-4' : !LETTERS[1].every((q) => this.did('letter-' + q)) ? 'odila-5' : this.did('fifth') ? 'odila-7' : 'odila-6';
-    if (id === 'berthe' && !this.did('met-berthe')) return 'berthe-1';
-    if (id === 'orlo' && !this.did('met-orlo')) return 'orlo-1';
-    if (d.bag.includes(id)) return id + '-letter';
-    if (id === 'berthe' && !this.did('letter-berthe')) return 'berthe-2';
-    if (id === 'berthe' && !this.did('drained')) return 'berthe-pump';
-    if (id === 'orlo') return !this.did('fog') ? 'orlo-2' : this.did('letter-orlo') ? 'orlo-after' : 'orlo-3';
+    const own = this.rules.says?.(this, id), f = this.rules.favours[id]; if (own) return own;
+    if (this.deeds.bag.includes(id)) return id + '-letter';
     if (f) return !this.did('letter-' + id) ? id + '-early' : !this.did(f) ? id + '-ask' : !this.did('thanks-' + id) ? id + '-thanks' : id + '-after';
-    if (id === 'ansgar') return !this.did('letter-ansgar') ? 'ansgar-early' : this.did('door-hall') ? 'ansgar-after' : 'ansgar-ask';
     return id;
   }
   sharpen(): boolean { const d = this.deeds, p = PRICE[d.blade]; if (p === undefined || d.stamps < p) return false; d.stamps -= p; d.blade++; this.outfit(); return true; }
@@ -372,6 +326,6 @@ export class World {
     this.post(best.id); this.wake();
   }
   /** Stand before a letterbox: after a fall, or by post from the map. */
-  post(id: string): void { const s = SPOTS.find((q) => q.id === id)!, h = this.hero, a = (s.ry ?? 0) / DEG; h.seals = h.most; h.breath = h.lungs; h.put(s.x + Math.sin(a) * 1.5, s.z + Math.cos(a) * 1.5, this.yOf(s)); h.yaw = a * DEG + 180; h.safe = 1.5; }
+  post(id: string): void { const s = SPOTS.find((q) => q.id === id)!, h = this.hero, a = (s.ry ?? 0) / DEG; h.seals = h.most; h.breath = h.lungs; h.put(s.x + Math.sin(a) * 1.5, s.z + Math.cos(a) * 1.5, this.yOf(s)); h.yaw = a * DEG + 180; h.safe = 1.5; this.rules.moved?.(this); }
 }
 export { still };

@@ -2,6 +2,7 @@
 // its roads, what stands on it and where something happens. The tools are in land.ts and things.ts.
 
 import { EDGE, hash, inField, near, mix, noise, roadAt, soft, type Field, type Ground, type Kind, type Pad, type Road } from './land';
+import { rules } from './valley';
 import { from, T, type Nest, type Piece, type Put, type Region, type Spot } from './things';
 
 const PADS: Record<string, Pad> = {
@@ -168,7 +169,7 @@ function nature(g: Ground, put: Put, free: (x: number, z: number, room: number) 
 }
 
 export const first: Region = {
-  id: 1, pads: PADS, roads: ROADS, fields: FIELDS, wild, kind, woods, lush, blooms, built: BUILT, spots: SPOTS, nests: NESTS, nature, own: /^(pier|bridge)$/,
+  id: 1, rules, flock: [-84, -84], pads: PADS, roads: ROADS, fields: FIELDS, wild, kind, woods, lush, blooms, built: BUILT, spots: SPOTS, nests: NESTS, nature, own: /^(pier|bridge)$/,
   start: { x: -129.5, y: 23, z: -128, yaw: 65 }, exits: [{ x: 62, z: 193, r: 6, to: 2, at: { x: 0, y: 20, z: -180, yaw: 0 } }],
   briars: { 'heart-wood': [-118, 132, 30], 'heart-hill': [80, -23, 120], 'heart-shore': [20, -155, 75] },
 };

@@ -3,6 +3,7 @@
 // and in the north a gorge that only the kite can cross.
 
 import { hash, mix, noise, roadAt, soft, EDGE, type Ground, type Kind, type Pad, type Road } from './land';
+import { BOG, rules } from './moor';
 import { from, type Nest, type Piece, type Put, type Region, type Spot } from './things';
 
 const PADS: Record<string, Pad> = {
@@ -38,7 +39,6 @@ const ROADS: Road[] = [
   // Down into the quarry, along its terraces.
   { wide: 2.1, points: [[-26, 16], round(61, 8, 26.5), round(53, 30, 22), round(50, 60, 18), round(50, 120, 18), round(48, 160, 17), round(43, 190, 13), round(36, 215, 9), round(35, 280, 9), round(31, 320, 5), round(25, 350, 0), round(18, 380, -5), round(10, 400, -6.8)] },
 ];
-const BOG = { x: 66, z: -12, r: 60 };
 
 /** The middle line of the gorge, and the islands on its floor. */
 const gorge = (x: number): number => 161 + (noise(x, 3, 60, 111) - 0.5) * 12, ISLES = [-120, -56, 10, 76, 136];
@@ -155,9 +155,7 @@ function nature(g: Ground, put: Put, free: (x: number, z: number, room: number) 
 }
 
 export const second: Region = {
-  id: 2, pads: PADS, roads: ROADS, fields: [], wild, kind, woods, lush, blooms, built: BUILT, spots: SPOTS, nests: NESTS, nature,
+  id: 2, rules, sea: '#4c7f98b0', cast: [0.95, 0.95, 1.05], flock: [6, -126], pads: PADS, roads: ROADS, fields: [], wild, kind, woods, lush, blooms, built: BUILT, spots: SPOTS, nests: NESTS, nature,
   start: { x: 0, y: 20, z: -180, yaw: 0 }, exits: [{ x: 0, z: -193, r: 6, to: 1, at: { x: 62, y: 27, z: 178, yaw: 180 } }],
   briars: { 'heart-bog': [112, -42, 40], 'heart-quarry': [-163, -10, 100], 'heart-slates': [138, 82, 10] },
 };
-/** How thick the fog of the bog would lie here if no lamp burned, 0 to 1. */
-export const bogAt = (x: number, z: number): number => soft(BOG.r + 14, BOG.r - 12, Math.hypot(x - BOG.x, z - BOG.z));
