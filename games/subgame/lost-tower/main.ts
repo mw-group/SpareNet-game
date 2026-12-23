@@ -82,8 +82,12 @@ function numbers(s: Stage, h: State, which: 1 | 2): void {
   box.pic(which === 2 ? 'king' : 'hero', -108, 236, 1.7); box.pic('doll', 0, 220, which === 2 ? 1.5 : 1.2); box.pic('princess', 108, 236, 1.7);
   const lines: [string, string][] = [['level', s.say('level' + h.level)], ['time', clock(h.time)], ['beaten', String(h.beaten)], ['hp', String(h.hp)]];
   lines.forEach(([k, v], i) => { box.text(-230, 96 - i * 52, s.say(k === 'level' ? 'strength' : k), 27, { align: 'left' }); box.sign(230, 96 - i * 52, v, 28, BROWN, 'right'); });
-  if (which === 1) box.text(0, -184, s.say('again'), 25, { width: 520 });
-  box.button(0, -318, 300, 90, s.say('toTitle'), 'red', 'title', () => s.ctx.goto('title'));
+  if (which === 1) {
+    // The climb goes on where it stood, so the other ending is only a walk away.
+    box.text(0, -186, h.buttons >= 5 ? s.say('almost') : s.say('lacking', 5 - h.buttons), 25, { width: 530 });
+    box.button(-150, -318, 284, 88, s.say('toTitle'), 'blue', 'title', () => s.ctx.goto('title'));
+    box.button(150, -318, 284, 88, s.say('intower'), 'red', 'tower', () => s.ctx.goto('play'));
+  } else box.button(0, -318, 300, 90, s.say('toTitle'), 'red', 'title', () => s.ctx.goto('title'));
   s.fx.burst('win', 0, 200, { layer: L.panel + 30 });
 }
 

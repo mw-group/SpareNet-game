@@ -60,6 +60,8 @@ class Play implements Desk {
   private rest: Actor | null = null;
   private resting = '';
   private aim = -1;
+  /** The flying button, dim until the feather is found. */
+  private wing: Actor[] = [];
   /** Hangs over the old king until he was spoken to. */
   private mark: Actor | null = null;
   private quick = false;
@@ -113,7 +115,11 @@ class Play implements Desk {
     const icons: [string, string, () => void][] = [
       ['b-undo', 'undo', () => this.undo()], ['b-book', 'book', () => bookPanel(this)], ['b-fly', 'fly', () => this.fly()], ['b-save', 'save', () => savesPanel(this)], ['b-menu', 'menu', () => menuPanel(this)],
     ];
-    icons.forEach(([n, tag, go], i) => s.icon(n, -272 + i * 136, -598, 1.06, L.hud, tag, () => this.open(go)));
+    icons.forEach(([n, tag, go], i) => {
+      const all = s.icon(n, -272 + i * 136, -588, 0.96, L.hud, tag, () => this.open(go));
+      const word = s.text(-272 + i * 136, -652, s.say('tag' + tag), 21, CREAM, L.hud);
+      if (tag === 'fly') this.wing = [...all, word];
+    });
     this.update();
   }
   private open(fn: () => void): void { this.path = []; if (!this.busy && !this.s.depth) fn(); }
@@ -122,7 +128,8 @@ class Play implements Desk {
   private write(k: string, text: string): void {
     const y = k === 'floor' || k.startsWith('key') ? 634 : 553, size = k === 'floor' ? (this.s.lang === 'en' ? 23 : 27) : k === 'hp' ? (text.length > 4 ? 26 : text.length > 3 ? 30 : 34) : k.startsWith('key') ? 28 : 29;
     this.hud[k]?.kill();
-    this.hud[k] = this.s.sign(this.from[k], y, text, size, k === 'hp' ? '#ffb4a8' : CREAM, L.hud, 'left');
+    if (k === 'floor' && this.s.lang === 'ja') { this.hud[k] = this.s.text(this.from[k], y, text, 26, CREAM, L.hud, { align: 'left' }); return; }
+    this.hud[k] = this.s.sign(this.from[k], y, text, /^(atk|def|gold|light)$/.test(k) && text.length > 2 ? 25 : size, k === 'hp' ? '#ffb4a8' : CREAM, L.hud, 'left');
   }
   private update(): void {
     const { s, g: { s: h } } = this;
@@ -136,6 +143,7 @@ class Play implements Desk {
     this.write('floor', s.say('floor', h.floor + 1) + '  ' + s.say(zoneName(h.floor)));
     for (const k of ['hp', 'atk', 'def', 'gold', 'light'] as const) put(k, h[k]);
     h.keys.forEach((n, i) => put('key' + i, n));
+    for (const a of this.wing) a.alpha = h.feather ? 1 : 0.45;
     this.board.numbers();
   }
 
@@ -215,6 +223,7 @@ class Play implements Desk {
     if (input.pointer.pressed) {
       const c = cellAt(input.pointer.x, input.pointer.y);
       if (c >= 0) this.goTo(c);
+      else if (Math.abs(input.pointer.y - 551) < 40) this.tell(s.say('what' + ['hp', 'atk', 'def', 'gold', 'light'][[-175, -45, 85, 210].filter((x) => input.pointer.x > x).length]));
     }
     if (input.pressed('undo')) { this.undo(); return; }
     if (input.pressed('book')) { this.open(() => bookPanel(this)); return; }
@@ -251,7 +260,12 @@ class Play implements Desk {
     else if (w.kind === 'beast') {
       const [n] = cost(g, w.beast);
       this.tell(this.s.pick(NAMES[w.beast.id]) + '  ·  ' + (n === '×' ? this.s.say('scratch', nextHit(g.s, w.beast, g.s.level)) : this.s.say('costs', n)));
-    } else hear(this.ctx, 'nope', { volume: 0.4 });
+    } else {
+      hear(this.ctx, 'nope', { volume: 0.4 });
+      this.tell(this.s.say('blocked'));
+      // The doors he could walk up to swell a little: one of them may be the way.
+      for (let d = 0; d < CELLS; d++) if (/^(door|gate)$/.test(g.here(d).kind) && g.way(d)) { const a = this.board.thing(d); if (a) void this.s.run(0.6, (k) => { if (a.alive) a.scaleX = a.scaleY = 1 + 0.12 * Math.sin(k * Math.PI); }); }
+    }
   }
 
   /** Keeps the position before something that cannot be walked back. */
@@ -312,7 +326,7 @@ class Play implements Desk {
     const text = w.kind === 'gem' ? '+' + e.amount + ' ' + s.say(w.good) : w.kind === 'bottle' ? '+' + e.amount : w.kind === 'key' ? s.say('key' + w.color) : w.kind === 'sword' ? '+' + e.amount + ' ' + s.say('atk') : w.kind === 'shield' ? '+' + e.amount + ' ' + s.say('def') : '';
     if (text) this.rise(x, y + 56, text, w.kind === 'bottle' ? GREEN : w.kind === 'gem' ? (w.good === 'atk' ? '#ffab9e' : '#b5d2ff') : GOLD, 24);
     hear(ctx, w.kind === 'key' ? 'key' : w.kind === 'gem' ? 'gem' : w.kind === 'bottle' ? 'drink' : w.kind === 'letter' ? 'letter' : 'treasure', { volume: 0.8 });
-    if (/^(sword|shield|button|feather)$/.test(w.kind)) { this.path = []; this.tell(s.say(w.kind) + (w.kind === 'button' ? '\n' + s.say('buttons', e.amount) : ''), 5); }
+    if (/^(sword|shield|button|feather)$/.test(w.kind)) { this.path = []; this.tell(w.kind === 'button' && e.amount >= 5 ? s.say('allbuttons') : s.say(w.kind) + (w.kind === 'button' ? '\n' + s.say('buttons', e.amount) : ''), 6); }
     if (w.kind === 'letter') { this.path = []; const pages = LETTERS[this.g.s.floor]; if (pages) ctx.time.after(0.3, () => talkPanel(this, pages, () => undefined)); }
   }
 

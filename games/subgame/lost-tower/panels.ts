@@ -28,12 +28,16 @@ export function talkPanel(d: { s: Stage }, pages: Page[], done: () => void, choi
   const box = new Panel(s, high, '', 690), [name, k] = FACES[p.who] ?? [p.who, 1.5];
   const face = box.pic(name, -238, 60, k);
   void s.run(0.3, (v) => { face.scaleX = face.scaleY = 0.9 + 0.1 * v; });
-  box.sign(-132, high / 2 - 62, s.pick(NAMES[p.who]), 29, BROWN, 'left');
+  title(s, box, -132, high / 2 - 62, s.pick(NAMES[p.who]), 29);
   hang(s, box, -132, high / 2 - 96, s.pick(p.text), s.lang === 'en' ? 25 : 27, 428);
   if (p.mark) footprint(s, box, -238, -84, p.mark);
   const shut = (then: () => void): void => { box.close(); then(); };
   if (choice && pages.length === 1) choice.forEach(([label, fn], i) => box.button(-158 + i * 316, -high / 2 + 72, 296, 84, label, i ? 'blue' : 'red', i ? 'stay' : 'goback', () => shut(() => { fn(); done(); })));
   else box.button(196, -high / 2 + 72, 230, 80, s.say(pages.length > 1 ? 'next' : 'ok'), 'red', 'ok', () => shut(() => (pages.length > 1 ? talkPanel(d, pages.slice(1), done, choice) : done())));
+}
+/** A name at the left. The heavy Japanese letters run together at this size, so Japanese takes the reading font. */
+function title(s: Stage, box: Panel, x: number, y: number, text: string, size: number): void {
+  if (s.lang === 'ja') box.text(x, y, text, size + 1, { color: '#6b3a1a', align: 'left' }); else box.sign(x, y, text, size, BROWN, 'left');
 }
 /** Who really wrote a letter: three toes of a sparrow, or the print of a button. */
 function footprint(s: Stage, box: Panel, x: number, y: number, mark: 'bird' | 'coat'): void {
@@ -58,8 +62,8 @@ export function traderPanel(d: Desk, who: 'moth' | 'lantern'): void {
   box.pic(who, -224, 262, 1.75);
   hang(s, box, -124, 358, s.pick(TRADERS[who][(moth ? h.bought : h.lit) ? 1 : 0]), s.lang === 'en' ? 24 : 26, 416);
   const price = moth ? mothPrice(h.bought) : lanternPrice(zone), have = moth ? h.gold : h.light;
-  box.pic(moth ? 'coin' : 'light', -84, 106, 0.9);
-  box.sign(-54, 108, `${price}  /  ${have}`, 30, INK, 'left');
+  box.pic(moth ? 'coin' : 'light', -98, 106, 0.9);
+  box.text(-68, 106, s.say('price', have).replace('$', String(price)), 28, { align: 'left', color: have < price ? '#b3261a' : INK });
   GOODS.forEach(([good, pic], i) => {
     const y = 18 - i * 112;
     box.pic(pic, -250, y, 0.98);
@@ -81,7 +85,7 @@ export function bookPanel(d: Desk): void {
     const y = high / 2 - 128 - i * 142, m = grown(b, g.s.level), [n, color] = cost(g, b), more = nextHit(g.s, b, g.s.level), [w, h] = SIZES[b.id];
     if (i % 2 === 0) { const a = s.box(0, y, 630, 136, '#b98a52', box.layer + 1, 18); a.alpha = 0.16; box.add(a); }
     box.pic(b.id, -258, y, Math.min(1.25, 104 / Math.max(w, h)));
-    box.sign(-196, y + 42, s.pick(NAMES[b.id]), 26, BROWN, 'left');
+    title(s, box, -196, y + 42, s.pick(NAMES[b.id]), 26);
     if (b.trait || b.lord) box.text(306, y + 42, s.say(b.trait ?? 'lord'), 22, { color: BROWN, align: 'right' });
     ([['heart', m.hp], ['ic-sword', m.atk], ['ic-shield', m.def], ['coin', b.gold], ['light', b.light]] as [string, number][]).forEach(([pic, v], k) => {
       const x = -184 + k * 104;
@@ -125,12 +129,12 @@ export function menuPanel(d: Desk): void {
 }
 
 export function helpPanel(s: Stage, done: () => void): void {
-  const box = new Panel(s, 1040, s.say('help'), 690);
-  (['hero', 'mitten', 'ic-sword', 'key-green', 'b-undo'] as const).forEach((pic, i) => {
-    const y = 370 - i * 156;
-    box.pic(pic, -262, y, pic === 'ic-sword' ? 1.7 : pic === 'b-undo' ? 0.86 : 1.15);
+  const box = new Panel(s, 1100, s.say('help'), 690);
+  (['hero', 'mitten', 'ic-sword', 'key-green', 'coin', 'b-undo'] as const).forEach((pic, i) => {
+    const y = 382 - i * 146;
+    box.pic(pic, -262, y, pic === 'ic-sword' || pic === 'coin' ? 1.7 : pic === 'b-undo' ? 0.86 : 1.15);
     if (pic === 'mitten') box.sign(-262, y - 40, '14', 26, '#ffffff');
-    box.text(-194, y, s.say('help' + (i + 1)), s.lang === 'en' ? 25 : 27, { align: 'left' });
+    box.text(-194, y, s.say('help' + [1, 2, 3, 4, 6, 5][i]), s.lang === 'en' ? 25 : 27, { align: 'left' });
   });
-  box.button(0, -446, 280, 86, s.say('ok'), 'red', 'ok', () => { box.close(); done(); });
+  box.button(0, -472, 280, 86, s.say('ok'), 'red', 'ok', () => { box.close(); done(); });
 }
