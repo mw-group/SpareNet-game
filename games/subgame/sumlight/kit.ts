@@ -19,10 +19,10 @@ export const SIZES: Record<string, [number, number]> = {
   'w-pointer': [60, 14], 'w-ruler': [88, 18], 'w-chalk': [36, 18], 'w-square': [52, 52], 'w-fan': [84, 50], 'w-compass': [96, 30], 'w-abacus': [66, 31], 'w-nib': [92, 24], bead: [18, 18],
   'c-heart': [64, 64], 'c-boots': [64, 64], 'c-cloak': [64, 64], 'c-lens': [64, 64], 'c-oil': [64, 64],
   stone: [104, 84], plank: [138, 66], lampOff: [64, 92], lampOn: [64, 92], weight: [88, 76], chest1: [92, 80], chest2: [96, 84], chest3: [104, 90], chestOpen: [100, 96], spring: [120, 110], brazier: [92, 110], pillar: [90, 120],
-  doorShut: [104, 78], doorOpen: [104, 78], heart: [30, 30], heartOff: [30, 30], spark: [24, 24], shot: [28, 28],
+  doorShut: [104, 78], doorOpen: [104, 78], heart: [42, 42], heartOff: [42, 42], spark: [24, 24], shot: [28, 28],
   floor0: [256, 256], floor1: [256, 256], floor2: [256, 256], floor3: [256, 256], floor4: [256, 256], wall: [256, 64], title: [540, 960], ending: [540, 960],
 };
-export const READY: string[] = 'bead blot boss0 boss1 boss2 boss3 boss4 brazier brazierOff btnMain btnSide chest1 chest2 chest3 chestOpen crate0 crate1 crate2 crate3 crate4 deco0 doorOpen doorShut floor0 floor1 floor2 floor3 floor4 glow0 glow1 glow2 glow3 glow4 heart heartOff heroArm heroBack heroBody heroLeg lampOff lampOn paper pillar plank pot0 pot1 pot2 pot3 pot4 quill seal shot slate smear soft spring stone twin w-abacus w-chalk w-compass w-fan w-pointer w-ruler wall weight'.split(' ');
+export const READY: string[] = 'bead blot boss0 boss1 boss2 boss3 boss4 brazier brazierOff btnMain btnSide c-boots c-cloak c-heart c-lens c-oil chest1 chest2 chest3 chestOpen crate0 crate1 crate2 crate3 crate4 deco0 deco1 deco2 deco3 deco4 doorOpen doorShut ending floor0 floor1 floor2 floor3 floor4 glow0 glow1 glow2 glow3 glow4 heart heartOff heroArm heroBack heroBody heroLeg lampOff lampOn paper pillar plank pot0 pot1 pot2 pot3 pot4 quill seal shot slate smear soft spark spring stone title twin w-abacus w-chalk w-compass w-fan w-pointer w-ruler wall weight'.split(' ');
 export const IMAGES: Record<string, string> = Object.fromEntries(READY.map((n) => [n, `img/${n}.png`]));
 export const has = (name: string): boolean => name in IMAGES;
 export const picture = (name: string, k = 1): { image: string; size: { width: number; height: number } } => ({ image: name, size: { width: SIZES[name][0] * k, height: SIZES[name][1] * k } });

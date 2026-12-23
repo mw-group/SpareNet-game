@@ -206,7 +206,7 @@ export class Arena {
         if (this.rows === 4) { this.things = this.things.filter((o) => o.kind !== 'plank'); this.solved(t, null); this.board = null; this.clear(); } else { this.say({ e: 'light', thing: t }); this.layRow(0); }
       } else {
         // The plank breaks and the lantern brings him back to where he stood.
-        this.missed(t, null, 0, this.things.filter((o) => o.kind === 'plank').map((o) => `${o.face}=${o.worth}`), 'planks');
+        this.missed(t, null, 0, this.things.filter((o) => o.kind === 'plank').sort((p, q) => Number(p.worth === this.board!.want) - Number(q.worth === this.board!.want)).map((o) => `${o.face}=${o.worth}`), 'planks');
         this.layRow(0);
       }
     } else if (t.kind === 'chest') {

@@ -35,7 +35,8 @@ function home(ctx: Ctx): void {
   p.text(0, 246, say(T.subtitle, lang), 24, PAL.cream, 480, { one: true, outline: { color: '#1c1838', width: 4 } });
   head.alpha = 0; void head.tween({ alpha: 1 }, 0.4);
   const go = (scene: string, data?: unknown) => (): void => { p.kill(); ctx.goto(scene, data); };
-  let y = -136;
+  // The apprentice of the picture stands below, the name above.
+  let y = 136;
   if (kept) { p.button(0, y, 330, 72, `${say(T.goOn, lang)}  ${yearName(kept.notes.grade, lang)}`, go('play', kept), 'main', 28); y -= 84; }
   else if (grade) { p.button(0, y, 330, 72, `${say(T.goFresh, lang)}  ${yearName(grade, lang)}`, () => { p.kill(); begin(ctx, grade, ctx.save.get<Mode>(MODE_KEY, 'calm')); }, 'main', 28); y -= 84; }
   const more = kept || grade > 0;

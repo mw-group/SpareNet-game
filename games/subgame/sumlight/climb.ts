@@ -97,7 +97,7 @@ export class Climb {
     if (IMG('wall')) for (const x of [-254, 254]) for (const y of [120, -136, -392]) keep(new Fig(ctx, 'wall', LAYER.floor + 1).put(x, y, 1, 1, 0.62, x < 0 ? -90 : 90));
     if (IMG('wall')) for (const x of [-256, 0, 256]) keep(new Fig(ctx, 'wall', LAYER.floor + 1).put(x, 232)); else keep(w.spawn({ x: 0, y: 236, shape: { kind: 'rect', width: W * 1.1, height: 56, color: WALLS[f] }, layer: LAYER.floor + 1 }));
     keep(w.spawn({ x: 0, y: -434, shape: { kind: 'rect', width: W * 1.1, height: 26, color: WALLS[f] }, layer: LAYER.wall }));
-    if (room.kind !== 'bridge') { const d = dice(room.seed + 3); for (let i = 0; i < 3; i++) keep(new Fig(ctx, 'deco' + f, LAYER.floor + 0.5, 0.8 + d.next() * 0.5).put(d.int(-150, 150), 150 - i * 190 - d.int(0, 60), d.chance(0.5) ? 1 : -1)); }
+    if (room.kind !== 'bridge') { const d = dice(room.seed + 3); for (let i = 0; i < 3; i++) keep(new Fig(ctx, 'deco' + f, LAYER.floor + 0.5, 0.8 + d.next() * 0.5).put(d.int(-140, 140), 130 - i * 190 - d.int(0, 60), d.chance(0.5) ? 1 : -1).alpha(0.62)); }
     if (room.kind === 'bridge') {
       const y = (GAP.top + GAP.bottom) / 2, h = GAP.top - GAP.bottom;
       keep(w.spawn({ x: 0, y, shape: { kind: 'rect', width: 462, height: h, color: '#0e0b22' }, layer: LAYER.mark }));
@@ -487,7 +487,7 @@ export class Climb {
       for (const h of this.hearts) { h.on.kill(); h.off.kill(); h.half.kill(); }
       this.hearts = []; this.shownFull = gear.full; this.shownHp = -1;
       const n = gear.full / 2, step = Math.min(33, 300 / n);
-      for (let i = 0; i < n; i++) { const x = -246 + i * step; this.hearts.push({ off: new Fig(ctx, 'heartOff', LAYER.hud).put(x, 453), on: new Fig(ctx, 'heart', LAYER.hud + 0.2).put(x, 453), half: ctx.world.spawn({ x: x + 8, y: 453, shape: { kind: 'rect', width: 16, height: 32, color: '#1c1838b0' }, layer: LAYER.hud + 0.5 }) }); }
+      for (let i = 0; i < n; i++) { const x = -244 + i * step; this.hearts.push({ off: new Fig(ctx, 'heartOff', LAYER.hud).put(x, 453), on: new Fig(ctx, 'heart', LAYER.hud + 0.2).put(x, 453), half: ctx.world.spawn({ x: x + 8, y: 453, shape: { kind: 'rect', width: 16, height: 32, color: '#1c1838b0' }, layer: LAYER.hud + 0.5 }) }); }
     }
     if (gear.hp !== this.shownHp) { this.shownHp = gear.hp; this.hearts.forEach((h, i) => { h.on.show(gear.hp > i * 2); h.half.visible = gear.hp === i * 2 + 1; }); }
     if (gear.score !== this.shownScore) { this.shownScore = gear.score; this.score.setText(String(Math.round(gear.score))); }
