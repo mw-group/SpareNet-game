@@ -134,9 +134,9 @@ export class Play {
   private showHud(on: boolean): void { for (const a of this.hud.all) a.visible = on; if (on) { this.shown.deed = '?'; this.look(); } }
 
   // ───────── Panels ─────────
-  private shut(): void { this.menu?.close(); this.menu = null; }
+  private shut(): void { this.menu?.close(); this.menu = null; this.ctx.platform.mayLeave(false); }
   private close = (): void => { hear(this.ctx, 'tap'); this.shut(); };
-  private put(m: Panel): void { this.menu?.close(); this.menu = m; this.view.hero.path = []; this.todo = null; }
+  private put(m: Panel): void { this.menu?.close(); this.ctx.platform.mayLeave(false); this.menu = m; this.view.hero.path = []; this.todo = null; }
   private say(title: string, lines: string[]): void { this.put(this.sheets.card(title, lines, [[this.tr(UI.ok), this.close]])); }
   private openBag(trade: boolean): void {
     const again = (): void => this.openBag(trade);
@@ -175,6 +175,7 @@ export class Play {
     hear(this.ctx, 'tap');
     const always = this.ctx.save.get('always', false);
     this.put(this.sheets.pause(always, () => { this.ctx.save.set('always', !always); this.view.sky(1); this.pause(); }, () => { this.save(); this.ctx.goto('title'); }, this.close));
+    this.ctx.platform.mayLeave(true);
   }
 
   // ───────── What can be done ─────────
