@@ -184,8 +184,9 @@ export class Play {
     const ad = ctx.platform.ads.rewardReady;
     m.plate(0, 0, W * 3, H * 2, '#17102eb0', 0);
     m.board(0, ad ? 38 : 82, 500, ad ? 556 : 456);
+    ctx.platform.mayLeave(true);
     m.title(0, 236, w.pause, 50);
-    m.button(0, 138, 390, 80, 'main', () => { this.tap(); m.close(); this.menu = null; this.from = null; }, w.resume, 30);
+    m.button(0, 138, 390, 80, 'main', () => { this.tap(); m.close(); this.menu = null; this.from = null; ctx.platform.mayLeave(false); }, w.resume, 30);
     m.button(0, 46, 390, 74, 'side', () => this.again(), w.retry);
     m.button(0, -40, 390, 74, 'side', () => { this.tap(); ctx.goto('map'); }, w.home);
     if (ad) m.button(0, -140, 390, 74, 'main', async () => {
