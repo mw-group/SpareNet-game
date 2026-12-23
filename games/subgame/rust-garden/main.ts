@@ -57,6 +57,8 @@ const TEXT = {
   tagline: { ja: '暴走した剪定機械から、温室をとりもどせ。', en: 'Take the glasshouse back from the runaway machines.', zh: '从失控的修剪机器手里，夺回温室。' },
   pick: { ja: 'ステージをえらんでスタート', en: 'Choose a stage', zh: '选择关卡开始' },
   keys: { ja: '移動：矢印 / WASD　ジャンプ：Space　うつ：J / X　止まってねらう：K / C', en: 'Move: arrows / WASD   Jump: Space   Fire: J / X   Stand and aim: K / C', zh: '移动：方向键 / WASD　跳跃：空格　射击：J / X　站定瞄准：K / C' },
+  pad: { ja: '移動：左スティック　うつ：A　ジャンプ：X　止まってねらう：B', en: 'Move: left stick   Fire: A   Jump: X   Stand and aim: B', zh: '移动：左摇杆　射击：A　跳跃：X　站定瞄准：B' },
+  touch: { ja: '左のスティックで移動、右のボタンでジャンプ・うつ・ねらう', en: 'Stick on the left to move, buttons on the right to jump, fire and aim', zh: '左边摇杆移动，右边按钮跳跃、射击、瞄准' },
   locked: { ja: 'まだ行けない', en: 'Locked', zh: '尚未开放' },
   best: { ja: '最高', en: 'Best', zh: '最高' },
   paused: { ja: 'ひとやすみ', en: 'Paused', zh: '暂停' },
@@ -674,6 +676,12 @@ const medalOf = (r: ResultData): string => (r.retries > 0 ? 'C' : r.hits <= 2 ? 
 
 // ───────── Title ─────────
 
+/** A line of help that names what the player has in the hands: keys, a gamepad or fingers; it changes with it at any time. */
+function follow(ctx: Ctx, line: Actor, texts: Record<'keys' | 'pad' | 'touch', Record<Lang, string>>, lang: Lang): void {
+  let is = '';
+  ctx.world.spawn({ x: 0, y: 0, update() { const now = ctx.input.device; if (now !== is && line.alive) { is = now; line.setText(texts[now][lang]); } } });
+}
+
 function enterTitle(ctx: Ctx, raw?: unknown): void {
   const lang = langOf(ctx), progress = loadProgress(ctx), sky = backdrop(ctx, 0), hero = new Hero(ctx);
   warmSounds(ctx);
@@ -686,7 +694,7 @@ function enterTitle(ctx: Ctx, raw?: unknown): void {
   });
   label(ctx, 0, 116, TEXT.tagline[lang], 22, PAL.text);
   label(ctx, 0, 84, TEXT.pick[lang], 19, PAL.gold);
-  label(ctx, 0, -246, TEXT.keys[lang], 18, PAL.text);
+  follow(ctx, label(ctx, 0, -246, TEXT.keys[lang], 18, PAL.text), { keys: TEXT.keys, pad: TEXT.pad, touch: TEXT.touch }, lang);
 
   const asked = (raw as { stage?: number } | undefined)?.stage;
   const menu = new Menu(ctx, STAGES.map((_, i) => ({
@@ -1074,13 +1082,14 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   const pauseButton = plate('round', W / 2 - 44, TOP, 52, 52, 41);
   pin(W / 2 - 51, TOP, 42, rect(6, 20, PAL.text, 2));
   pin(W / 2 - 37, TOP, 42, rect(6, 20, PAL.text, 2));
-  pauseButton.onTap(() => {
+  const pause = (): void => {
     if (mode !== 'play') return;
     void ctx.ui.dialog({ title: TEXT.paused[lang], text: STAGE_NAMES[data.stage][lang], buttons: [TEXT.resume[lang], TEXT.restart[lang], TEXT.toTitle[lang]] }).then((i) => {
       if (i === 1) ctx.goto('play', { stage: data.stage } satisfies PlayData);
       if (i === 2) ctx.goto('title', { stage: data.stage });
     });
-  });
+  };
+  pauseButton.onTap(pause);
   const banner = ctx.ui.text({ anchor: 'center', dy: 120, text: STAGE_NAMES[data.stage][lang], size: 54, gradient: ['#fffbe0', '#ffc44d'], ...inked(54) });
   ctx.time.after(1.6, () => { banner.visible = false; });
 
@@ -1716,6 +1725,9 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     }
   };
 
+  const camp = body.x;
+  let begun = false;
+
   const falling = (dt: number): void => {
     const foot = body.y - BODY_H / 2;
     if (mode === 'play' && foot < -90) {
@@ -1767,7 +1779,10 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     x: 0, y: 0,
     update(_self: Actor, dt: number) {
       t += dt;
-      if (mode === 'play') elapsed += dt;
+      if (ctx.input.pressed('pause')) pause();
+      // Nothing comes for a player who is still reading: the machines wait for the first step or shot.
+      begun ||= data.from !== undefined || Math.abs(body.x - camp) > 30 || ctx.input.down('fire');
+      if (mode === 'play' && begun) elapsed += dt;
       invuln -= dt;
       stun -= dt;
       moveLifts(dt);
@@ -1786,8 +1801,8 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       hero.alpha = mode === 'fallen' ? 0 : invuln > 0 && mode === 'play' ? 1 - 0.45 * Math.min(1, invuln * 3) : 1;
 
       shoot(dt);
-      runWaves(dt);
-      moveFoes(dt);
+      runWaves(begun ? dt : 0);
+      moveFoes(begun ? dt : 0);
       bossStep(dt);
       moveShots(dt);
       touchThings(dt);
@@ -1825,12 +1840,13 @@ export default defineGame({
     fire: { kind: 'button', label: 'Fire', keys: ['KeyJ', 'KeyX', 'Enter'] },
     jump: { kind: 'button', label: 'Jump', keys: ['Space', 'KeyZ'] },
     lock: { kind: 'button', label: 'Aim', keys: ['KeyK', 'KeyC', 'ShiftLeft'] },
+    pause: { kind: 'button', label: 'II', keys: ['Escape', 'KeyP'] },
   },
   start: 'title',
   scenes: {
     // Menus are tapped directly, so the touch pads would only cover them.
     title: { enter: enterTitle, controls: 'none' },
-    play: { enter: enterPlay },
+    play: { enter: enterPlay, controls: ['move', 'fire', 'jump', 'lock'] },
     result: { enter: enterResult, controls: 'none' },
   },
 });
