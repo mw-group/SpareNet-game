@@ -20,15 +20,15 @@ const PLACES: Place[] = [
 const SPIN = ['#ffffff', '#ff9d3c', '#5cc4ff'];
 export const spinOf = (top: number): number => (top > 0.5 ? 1 : top < -0.25 ? 2 : 0);
 /** The second in which the bat meets the ball in the clips of blender/people.py. */
-const MEET = 0.24;
+const MEET = 0.24, BACK = 0.12;
 /** The ball is drawn larger than it is, so that it can be followed on a small screen. */
-const SHOWN = 0.046, TRAIL = 14;
+const SHOWN = 0.062, TRAIL = 16;
 
 function makeModels(s: Stage3D): void {
   s.model('ball', [{ kind: 'sphere', radius: SHOWN, detail: 12, color: '#fffdf4' }]);
-  s.model('shade', [1, 0.8, 0.58].map((k, i): Part => ({ kind: 'cylinder', radius: k, height: 0.001, sides: 22, at: [0, i * 0.0015, 0], color: '#0c0a1838', bright: true })), 'clear');
+  s.model('shade', [1, 0.8, 0.58].map((k, i): Part => ({ kind: 'cylinder', radius: k, height: 0.001, sides: 22, at: [0, i * 0.0015, 0], color: '#0806145c', bright: true })), 'clear');
   SPIN.forEach((color, i) => {
-    s.model('trail' + i, [{ kind: 'sphere', radius: SHOWN * 0.82, detail: 6, color: color + '4c', bright: true }], 'clear');
+    s.model('trail' + i, [{ kind: 'sphere', radius: SHOWN * 0.82, detail: 6, color: color + '60', bright: true }], 'clear');
     s.model('mark' + i, [{ kind: 'ring', radius: 0.085, thick: 0.016, sides: 28, color, bright: true }, { kind: 'cylinder', radius: 0.03, height: 0.002, sides: 16, color, bright: true }]);
   });
   // The ring that closes round the point where the ball should be met.
@@ -53,8 +53,9 @@ export class Person {
   constructor(s: Stage3D, readonly who: number, bat: string | null) {
     this.thing = s.add('man' + who);
     // The file's left hand is the stage's right one.
-    if (bat) s.add(bat, { parent: this.thing.joint('handL'), y: -0.055, rx: 180, ry: 38, scale: 1.25 });
+    if (bat) s.add(bat, { parent: this.thing.joint('handL'), y: 0.05, ry: 38, scale: 1.95 });
     this.shadow = s.add('shade', { y: 0.028 }); this.shadow.scale(0.3);
+    this.thing.scale(0.9);
     this.thing.play('idle');
   }
   at(x: number, z: number): void { this.thing.x = this.shadow.x = x; this.thing.z = this.shadow.z = z; }
@@ -63,7 +64,22 @@ export class Person {
   rest(clip: string, speed = 1): void { if (this.base !== clip) { this.base = clip; if (this.busy <= 0) this.thing.play(clip, { fade: 0.16, speed }); } }
   /** One movement, begun `from` seconds into the clip, for `seconds`. */
   act(clip: string, seconds: number, from = 0): void { this.thing.play(clip, { loop: false, restart: true, fade: from > 0.05 ? 0.07 : 0.1 }); this.thing.time = from; this.busy = seconds; }
+  /** Takes the arm back for a stroke that is about to come and holds it there. */
+  wind(clip: string): void { if (this.wound === clip || this.busy > 0) return; this.act(clip, 0.9); this.wound = clip; this.held = true; }
+  /** The bat meets the ball in `left` seconds, however far the arm is by now. */
+  strike(clip: string, left: number): void {
+    const t = this.thing;
+    if (this.wound !== clip) { this.act(clip, 0.62, Math.max(0, MEET - left)); this.wound = ''; this.held = false; return; }
+    this.held = false; this.wound = '';
+    t.speed = Math.max(0.3, (MEET - t.time) / left); this.meets = left; this.busy = left + 0.44;
+  }
+  private wound = '';
+  private held = false;
+  private meets = 0;
   update(dt: number): void {
+    if (this.held && this.thing.time >= BACK) this.thing.speed = 0;
+    if (this.meets > 0 && (this.meets -= dt) <= 0) this.thing.speed = 1;
+    if (this.busy > 0 && this.busy <= dt) { this.wound = ''; this.held = false; }
     if (this.busy > 0 && (this.busy -= dt) <= 0) this.thing.play(this.base, { fade: 0.16 });
     this.turn += (this.face - this.turn) * Math.min(1, dt * 7);
     this.thing.ry = this.turn;
@@ -93,7 +109,7 @@ export class Court {
     const s = (this.stage = stage3d(ctx, { ...look.mood, light: { dir: [0.35, -1, 0.45], sun: look.light[0], ambient: look.light[1] } }));
     makeModels(s);
     s.card('view', { image: 'hall' + place, height: 8.2, width: 14.8, origin: 'middle' });
-    s.add('view', { y: 3.2, z: 13 }); s.add('view', { y: 3.2, z: -13, ry: 180 });
+    s.add('view', { y: 1.7, z: 13 }); s.add('view', { y: 1.7, z: -13, ry: 180 });
     s.add('room' + place); s.add('table');
     this.men = who.slice(0, 2).map((w, i) => new Person(s, w, 'bat' + i));
     this.men.forEach((m, i) => { m.look(i ? 180 : 0); m.at(0, i ? 2.2 : -2.2); });
@@ -118,7 +134,8 @@ export class Court {
     p.rest(!playing ? 'idle' : Math.abs(m.vx) > 0.55 ? 'run' : 'ready');
   }
   /** Begins the stroke so that the bat is there in `left` seconds. */
-  swing(side: number, clip: string, left: number): void { this.men[side].act(clip, 0.62, Math.max(0, MEET - left)); }
+  swing(side: number, clip: string, left: number): void { this.men[side].strike(clip, left); }
+  wind(side: number, clip: string): void { this.men[side].wind(clip); }
   serve(side: number): void { this.men[side].act('serve', 0.95); }
 
   /** The ball at `at`; `path` and `t` give the trail behind it. */
@@ -128,7 +145,7 @@ export class Court {
     this.ball.x = at.x; this.ball.y = at.y; this.ball.z = at.z;
     const over = Math.abs(at.x) < WIDE + 0.02 && Math.abs(at.z) < LONG + 0.02 && at.y > TABLE - 0.02, high = at.y - (over ? TABLE : 0);
     this.shade.x = at.x; this.shade.z = at.z; this.shade.y = over ? TABLE + 0.006 : 0.03;
-    this.shade.scale(0.046 + Math.min(0.05, high * 0.035), 1, 0.046 + Math.min(0.05, high * 0.035));
+    const wide = SHOWN * 1.1 + Math.min(0.05, high * 0.035); this.shade.scale(wide, 1, wide);
     for (let i = 0; i < TRAIL; i++) {
       const p = this.trail[i], back = t - (i + 1) * 0.013;
       p.visible = !!path && back > 0;
@@ -168,11 +185,11 @@ export class Court {
       // The upper half belongs to side 1.
       const side = one ? this.me : i ? 0 : 1, k = side ? -1 : 1, v: View3D = s.views[i] ?? s.view, c = this.cam[side];
       // Eased twice and only a little, so that the table hardly moves.
-      const want = this.men[side].thing.x * 0.3, e = dt ? Math.min(1, dt * 2.2) : 1;
+      const want = this.men[side].thing.x * 0.42, e = dt ? Math.min(1, dt * 2.2) : 1;
       c.z += (want - c.z) * e; c.x += (c.z - c.x) * Math.min(1, e * 1.5);
-      v.fov = one ? 42 : 45;
-      const x = c.x, y = one ? 4.3 : 3.7, z = one ? -5.9 : -4.6, down = one ? 0.62 : 0.66;
-      v.look({ x, y, z: z * k }, { x: x * 0.55, y: down, z: (one ? -0.1 : -0.15) * k });
+      v.fov = one ? 45 : 46;
+      const x = c.x, y = one ? 4.9 : 4.3, z = one ? -5.5 : -4.4, down = one ? 0.7 : 0.5;
+      v.look({ x, y, z: z * k }, { x: x * 0.55, y: down, z: (one ? 0.25 : -0.05) * k });
       v.roll = this.how === 'face' && side === 1 ? 180 : 0;
     }
   }

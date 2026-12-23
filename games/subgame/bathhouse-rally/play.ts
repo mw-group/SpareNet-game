@@ -37,11 +37,11 @@ class Player {
   /** Seconds from the best moment; above 0 is late. */
   off = 0;
   strokes = 0;
-  constructor(private ctx: Ctx, private rally: Rally, readonly side: number, private half: Half | null, private stick: string[], private button: string[], private trace: (x: number, y: number) => void) {}
+  constructor(private ctx: Ctx, private rally: Rally, readonly side: number, private half: Half | null, private stick: string[], private button: string[], private trace: (x: number, y: number) => void, private missed: () => void) {}
 
   private hit(stroke: Stroke): void {
     const r = this.rally, n = r.n, due = r.due;
-    if (!r.strike(this.side, stroke)) return;
+    if (!r.strike(this.side, stroke)) { this.missed(); return; }
     this.stroke = stroke; this.n = n; this.off = SWING - due; this.strokes++;
   }
   private set(s: Stroke): void { if (this.stroke) Object.assign(this.stroke, s); }
@@ -150,6 +150,8 @@ export class Play {
   private big: (Actor | null)[] = [null, null];
   private low: ({ panel: Panel; left: number } | null)[] = [null, null];
   private hinted = 0;
+  /** Who has just let a ball go by; a stroke right after it was too late. */
+  private lately = -1;
   private stepped = 0;
   private serving = -1;
   private served = 0;
@@ -166,16 +168,19 @@ export class Play {
     this.fire = dress(ctx, 30);
     this.court = new Court(ctx, setup.place, who, how, me);
     if (mode !== 'local') this.fire.emitter(AIR[setup.place], { x: 0, y: setup.place === 1 ? 260 : 0, rate: 1.6, layer: 5 });
+    const missed = (side: number) => (): void => { if (this.rally.phase === 'dead' && this.rally.t < 0.7 && this.lately === side) { this.lately = -1; this.pop(side, this.words.late, PAL.top); } };
     const trace = (x: number, y: number): void => { this.fire.burst(SWIPE, x, y, { layer: 36 }); };
     if (mode === 'local') {
       this.halves = [{ side: 0, x: 0, y: -H / 4, h: H / 2, turned: false }, { side: 1, x: 0, y: H / 4, h: H / 2, turned: setup.seats === 'face' }];
-      this.players[0] = new Player(ctx, this.rally, 0, this.halves[0], ['move'], ['hit'], trace);
-      this.players[1] = new Player(ctx, this.rally, 1, this.halves[1], ['move2'], ['hit2'], trace);
+      this.players[0] = new Player(ctx, this.rally, 0, this.halves[0], ['move'], ['hit'], trace, missed(0));
+      this.players[1] = new Player(ctx, this.rally, 1, this.halves[1], ['move2'], ['hit2'], trace, missed(1));
       // One score for each, on both sides of the middle line.
       this.tallies = this.halves.map((h) => new Tally(ctx, this.score, who, h.side, 0, h.turned ? 36 : h.side ? H / 2 - 40 : -36, h.turned));
     } else {
       this.halves = [{ side: me, x: 0, y: 0, h: H, turned: false }];
-      this.players[me] = new Player(ctx, this.rally, me, null, ['move', 'move2'], ['hit', 'hit2'], trace);
+      this.players[me] = new Player(ctx, this.rally, me, null, ['move', 'move2'], ['hit', 'hit2'], trace, missed(me));
+      // The first strength forgives a beginner more.
+      if (mode === 'solo') this.rally.ease[me] = [1.6, 1.2, 1][setup.level];
       if (mode === 'solo') this.hands[1 - me] = new Hand(this.rally, 1 - me, who[1 - me], setup.level, next);
       this.tallies = [new Tally(ctx, this.score, who, me, 0, H / 2 - 46, false)];
     }
@@ -233,6 +238,7 @@ export class Play {
   }
   private point(e: Extract<News, { kind: 'point' }>): void {
     const { ctx, words: w, score } = this, mine = this.players[e.side], big = Math.min(1, e.count / 14);
+    this.lately = e.why === 'miss' ? 1 - e.side : -1;
     this.longest = Math.max(this.longest, e.count); this.row = [0, 0];
     this.court.cheer(e.side, e.end !== 'point');
     hear(ctx, e.end !== 'point' ? 'match' : mine ? 'point' : 'lost', { volume: 0.7 });
@@ -320,6 +326,9 @@ export class Play {
     // The ring helps the people here, not the house.
     const turn = rally.turn;
     if (flying && turn >= 0 && this.players[turn] && rally.path!.land && rally.t > rally.path!.land.t - 0.12) court.cue(spot(rally.path!, rally.path!.best), rally.due); else court.cue(null);
+    // Whoever has to answer takes the arm back in time.
+    const next = rally.turn, high = flying && rally.path!.land ? spot(rally.path!, rally.path!.best).y - TABLE : 0;
+    if (flying && next >= 0 && rally.due < 0.3 && rally.due > -0.2) court.wind(next, high > 0.5 ? 'smash' : rally.men[next].fore ? 'fore' : 'back');
     this.steps(step);
     court.update(step);
     if (rally.phase === 'over' && !this.over) void this.end();
@@ -364,7 +373,8 @@ export class Play {
   }
   private watch(dt: number): void {
     const { rally, room, words: w } = this, h = this.halves[0];
-    rally.lag = clamp((room!.ping / 1000) * 2, 0.02, 0.9);
+    // Until the first answer has told how slow the line really is.
+    if (!rally.lag) rally.lag = clamp((room!.ping / 1000) * 2, 0.02, 0.9);
     // Nobody waits for ever: who does not serve for a long time, serves by himself.
     if (rally.phase === 'ready' && rally.turn === this.me && rally.t > 14) rally.strike(this.me, { aim: 0, deep: 0.6, pace: 0.3, top: 0.2, side: 0 });
     const waits = rally.far >= 0 && ((rally.phase === 'fly' && rally.turn === rally.far && rally.due < 0) || (rally.phase === 'ready' && rally.turn === rally.far && rally.t > 6));
@@ -411,7 +421,7 @@ export class Play {
     for (const i of [0, 1]) { const s = i ? 1 - left : left, x = i ? 170 : -170; m.picture(x, top - 150, 'face' + setup.who[s], 84); m.text(x, top - 204, this.name(s), 21, s === side ? PAL.gold : PAL.paper); }
     m.title(0, top - 146, `${score.games[left]} : ${score.games[1 - left]}`, 44, { font: 'number' });
     score.sheet.forEach((g, k) => { const y = top - 200 - k * 62; m.board(0, y, 210, 54, 'sheet', 1); m.text(0, y, `${g[left]} : ${g[1 - left]}`, 30, PAL.print, 'center', undefined, { ...PRINT, font: 'number' }); });
-    m.text(0, top - tall + 66, `${w.rallyBest} ${w.rally.replace('n', String(this.longest))}${record ? '  ' + w.newBest : ''}     ${w.perfects} ${local ? this.perfects.join(' : ') : this.perfects[this.me]}`, 21, record ? PAL.gold : PAL.dim, 'center', 460);
+    const line = m.text(0, top - tall + 66, `${w.rallyBest} ${w.rally.replace('n', String(this.longest))}${record ? '  ' + w.newBest : ''}     ${w.perfects} ${local ? this.perfects.join(' : ') : this.perfects[this.me]}`, 21, record ? PAL.gold : PAL.dim); line.scaleX = line.scaleY = Math.min(1, 410 / line.width);
     const y = -H / 2 + 64;
     m.button(-126, y, 240, 80, 'main', () => { this.tap(); if (this.room) ctx.goto('online'); else ctx.goto('play', setup); }, w.again, 28);
     m.button(126, y, 240, 80, 'side', () => { this.tap(); this.room?.leave(); ctx.goto('title', 'home'); }, w.home, 28);

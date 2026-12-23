@@ -61,8 +61,8 @@ export class Lobby {
   private door(bad = ''): void {
     const { w } = this, m = this.fresh();
     m.board(0, 20, 500, 480);
-    m.title(0, 196, w.online, 40);
-    m.text(0, 130, bad || w.share, 21, bad ? '#ffb08a' : PAL.dim, 'center', 410);
+    m.title(0, 172, w.online, 38);
+    m.text(0, 114, bad || w.share, 21, bad ? '#ffb08a' : PAL.dim, 'center', 410);
     m.button(0, 40, 380, 84, 'main', () => { this.tap(); void this.enter(null); }, w.create, 30);
     m.button(0, -56, 380, 84, 'side', () => { this.tap(); this.type(); }, w.join, 30);
     m.button(0, -150, 240, 68, 'side', () => this.home(), w.back, 26);
@@ -139,7 +139,7 @@ export class Lobby {
       m.board(0, 326, 330, 62, 'plaque'); { const t = m.title(0, 327, w.halls[this.place], 28); t.scaleX = t.scaleY = Math.min(1, 280 / t.width); }
       if (host) for (const d of [-1, 1]) m.button(216 * d, 326, 72, 66, 'side', () => { this.tap(); room.send('place', (this.place + d + 4) % 4); }, d < 0 ? '‹' : '›', 40);
       m.board(0, 62, 530, 392);
-      const line = m.text(0, 206, w.share, 18, PAL.dim); line.scaleX = line.scaleY = Math.min(1, 420 / line.width);
+      const line = m.text(0, 194, w.share, 18, PAL.dim); line.scaleX = line.scaleY = Math.min(1, 420 / line.width);
       for (let i = 0; i < 2; i++) {
         const x = i ? 126 : -126, p = room.peers.find((q) => q.seat === i);
         if (!p) { m.board(x, 84, 168, 160, 'tile', 1).alpha = 0.45; m.text(x, 84, '?', 60, PAL.dim); continue; }

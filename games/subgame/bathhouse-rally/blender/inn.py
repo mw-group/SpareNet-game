@@ -139,8 +139,8 @@ def rug(f, color, edge, inner):
 
 def lounge(f, c):
     h = Half(f)
-    boards(f, -4.4, 4.4, -7.6, 7.6, 0.24, ['#a5693c', '#9b6137', '#ad7143', '#94592f'], 2.4)
-    rug(f, '#4a2436', '#c9995a', '#5e3044')
+    boards(f, -4.4, 4.4, -7.6, 7.6, 0.24, ['#86654a', '#7f5f45', '#8d6b4f', '#785a42'], 2.4)
+    rug(f, '#2f2838', '#86694a', '#3a3246')
     for s in (-1, 1):
         # A raised floor with straw mats, posts and a low wall behind it.
         f.block((s * 3.55, 0.12, 0), (2.0, 0.24, 9.0), '#6b4226', 0.02)
@@ -229,7 +229,7 @@ def boiler(f, c):
     rng = np.random.default_rng(4)
     for i in range(-9, 9):
         for j in range(-15, 15):
-            f.block((i * 0.5 + 0.25, -0.05, j * 0.5 + 0.25), (0.488, 0.1, 0.488), ['#8c5a48', '#96624e', '#815243'][(i * 5 + j * 3) % 3], 0, vary=0.08)
+            f.block((i * 0.5 + 0.25, -0.05, j * 0.5 + 0.25), (0.488, 0.1, 0.488), ['#6b4b43', '#735148', '#63453e'][(i * 5 + j * 3) % 3], 0, vary=0.08)
     for s in (-1, 1):
         # Brick walls, low, with pipes running along.
         for k in range(5):

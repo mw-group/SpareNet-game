@@ -40,6 +40,9 @@ export class Rally {
   /** The side that plays on another machine, or -1. `lag`: seconds a message takes there and back. */
   far = -1;
   lag = 0;
+  /** How generous the timing is, for each side: 1 is normal. */
+  ease: [number, number] = [1, 1];
+  private real = 0;
   send: (s: Shot) => void = () => {};
   private queue: Shot[] = [];
   private wish: ({ stroke: Stroke; at: number; told: boolean } | null)[] = [null, null];
@@ -81,10 +84,14 @@ export class Rally {
     return true;
   }
   /** Something came over the network. */
-  heard(s: Shot): void { this.queue.push(s); }
+  heard(s: Shot): void {
+    // How much later than struck it came: that is the time the line takes there and back.
+    if (this.phase === 'fly' && s.n === this.n && 1 - this.from === this.far) { const late = clamp(this.real - s.u, 0, 0.8); this.lag = late > this.lag ? late : this.lag * 0.7 + late * 0.3; }
+    this.queue.push(s);
+  }
 
   private launch(side: number, ball: Ball, grade: number, pace: number, serve: boolean): void {
-    this.from = side; this.serve = serve; this.path = fly(ball, side, serve); this.phase = 'fly'; this.t = 0; this.told = 0; this.flown = 0; this.lost = null; this.wish = [null, null];
+    this.from = side; this.serve = serve; this.path = fly(ball, side, serve); this.phase = 'fly'; this.t = 0; this.told = 0; this.flown = 0; this.real = 0; this.lost = null; this.wish = [null, null];
     this.count++; this.n++;
     this.news.push({ kind: 'hit', side, at: { t: 0, x: ball.x, y: ball.y, z: ball.z }, grade, pace, ball, serve, count: this.count });
     // Back to the middle; the other one runs to where he can reach it.
@@ -92,13 +99,13 @@ export class Rally {
     const land = this.path.land;
     if (land) {
       const p = spot(this.path, this.path.best), r = 1 - side, k = r ? -1 : 1, m = this.men[r], right = (p.x - m.x) * k > -0.12;
-      this.go(r, p.x - k * (right ? REACH : -REACH * 1.1), Math.abs(p.z) + 0.22, right, 0.12);
+      this.go(r, p.x - k * (right ? REACH : -REACH * 0.82), Math.abs(p.z) + 0.22, right, 0.12);
     }
   }
   /** Meets the ball now. `late`: how far from the best moment, in seconds. */
   private meet(side: number, w: Stroke, late: number, serve: boolean): void {
     const at = serve ? this.held() : spot(this.path!, this.t), m = this.men[side], came = this.path;
-    const far = serve ? 0 : Math.max(0, Math.abs(p2(at.x - m.x, at.z - m.z)) - 0.62), grade = serve ? 1 : Math.abs(late) < 0.065 ? 0 : Math.abs(late) < 0.17 ? 1 : 2, hard = came ? came.top : 0;
+    const far = serve ? 0 : Math.max(0, Math.abs(p2(at.x - m.x, at.z - m.z)) - 0.62), grade = serve ? 1 : Math.abs(late) < 0.065 * this.ease[side] ? 0 : Math.abs(late) < 0.17 * this.ease[side] ? 1 : 2, hard = came ? came.top : 0;
     if (!serve && far > 0.62) { this.miss(side); return; }
     // The longer a rally lasts, the faster it gets. How hard a ball can be struck depends on how high it is: a high one can be smashed, a low one has to be lifted.
     const high = at.y - TABLE, top = clamp(w.top, -1, 1), heat = Math.min(0.4, Math.max(0, this.count - 4) * 0.014), pace = serve ? w.pace : Math.min(w.pace + heat, 0.42 + high * 1.35 + Math.max(0, top) * 0.15) * [1, 0.92, 0.68][grade] * (1 - Math.min(0.5, far));
@@ -144,7 +151,7 @@ export class Rally {
       if (shot) rate = this.t < shot.u ? 1.25 : 1;
       else { rate = p.best / (p.best + this.lag + 0.05); if (this.t > p.best) rate *= Math.max(0.04, 1 - (this.t - p.best) * 9); }
     }
-    this.t += dt * rate;
+    this.t += dt * rate; this.real += dt;
     this.marks(this.t);
     if (this.lost) { if (this.t > p.last) this.point(this.from, 'miss'); return; }
     if (!p.land) {

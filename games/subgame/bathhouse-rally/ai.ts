@@ -10,7 +10,7 @@ const MANNER = [
 ];
 /** Off in time (seconds), balls that are simply missed, the same against a fast one, force, how often they look where the other stands. */
 const LEVEL = [
-  { time: 0.15, miss: 0.06, fast: 0.32, pace: 0.6, look: 0.15 },
+  { time: 0.13, miss: 0.045, fast: 0.24, pace: 0.5, look: 0.08 },
   { time: 0.08, miss: 0.028, fast: 0.15, pace: 1, look: 0.6 },
   { time: 0.035, miss: 0.012, fast: 0.05, pace: 1.6, look: 0.95 },
 ];
@@ -33,7 +33,7 @@ export class Hand {
     }
     if (this.plan.miss || r.t < Math.min(this.plan.at, p.last - 0.12)) return;
     const foe = r.men[1 - side], k = side ? -1 : 1, away = foe.x * k > 0.05 ? -1 : foe.x * k < -0.05 ? 1 : this.next() < 0.5 ? -1 : 1;
-    const aim = this.next() < lv.look ? away * (0.4 + me.wide * 0.5 * this.next()) : g() * me.wide, short = this.next() < me.short * (0.4 + this.level * 0.4);
+    const aim = this.next() < lv.look ? away * (0.4 + me.wide * 0.5 * this.next()) : g() * me.wide * (this.level ? 1 : 0.55), short = this.next() < me.short * (0.4 + this.level * 0.4);
     r.strike(side, { aim: Math.max(-0.95, Math.min(0.95, aim)), deep: short ? 0.12 : 0.6 + this.next() * 0.28, pace: short ? 0.05 : me.pace * lv.pace * (0.7 + this.next() * 0.7), top: short ? -0.5 : me.top * (0.6 + this.next() * 0.4), side: me.side * g() });
   }
 }
