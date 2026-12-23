@@ -71,6 +71,7 @@ export const page: Case = {
       { id: 'bell', name: ['the snow bell', '雪鈴の中', '雪铃里'], no: ['Mr. Ishimori has just looked inside.', '石森が、さっき中をのぞいたばかりだ。', '石森先生刚刚看过里面。'] },
       { id: 'newbook', name: ['this year\'s guest book', '今年の宿帳', '今年的登记簿里'] }] },
   ],
+  must: ['newbook', 's3_count', 'basket', 's3_knives'],
   end: [
     ['me', 'Whoever hates a page burns it. Somebody took this one out with a ruler, and sewed it in again where guests are safe: in this year\'s book. The forty-ninth leaf, Mrs. Kasai.', 'ページが憎い人は、燃やします。この人は定規を当てて切り、客が守られる場所に綴じ直した。今年の宿帳です。四十九枚目ですね、葛西さん。', '恨一页纸的人会烧掉它。而这个人用尺子比着裁下来，又把它缝进了客人最安全的地方：今年的登记簿。第四十九页，葛西太太。'],
     ['tomi*', 'I gave a man my word. And then the girl came and asked. I could not break the one, and I could not lie to the other. So I moved the page. That is not lying. That is... bookkeeping.', '男に約束した。そこへ、あの子が来て、たずねた。約束は破れない。あの子にうそもつけない。だから、ページを動かした。うそじゃない。……帳簿の整理さ。', '我答应过一个男人。后来那女孩来了，来问我。我不能毁约，也不能对她撒谎。所以我把那一页挪了个地方。这不叫撒谎，这叫……整理账目。'],

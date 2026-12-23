@@ -69,6 +69,7 @@ export const fuse: Case = {
       { id: 'thrift', name: ['to save electricity', '電気代を節約するために', '为了省电费'], no: ['The oil for one evening costs as much as six days of electricity.', '一晩の油は、電気六日分の値段だ。', '一晚的灯油抵得上六天的电费。'] },
       { id: 'lamps', name: ['to see the nine lamps lit again', '九つのランプをもう一度見るために', '为了再看一次九盏灯亮起'] }] },
   ],
+  must: ['steps', 'box', 's2_oil', 'oldphoto'],
   end: [
     ['me', 'There are no footprints leading there, because the snow covered them. You went across before half past seven. You waited in there until 7:40. And you wanted nothing but to see this house in the light of its lamps.', '行きの足あとがないのは、雪が消したからです。7時半より前に渡り、蔵の中で待って、7時40分に回した。欲しかったのは、ランプの明かりに照らされたこの宿だけ。', '没有走向仓库的脚印，是因为雪把它盖住了。您在七点半以前过去，在里面等到七点四十分。您想要的，只是看一眼这座房子亮起灯来的样子。'],
     ['minase*', 'Yes.', 'そう。', '是的。'],

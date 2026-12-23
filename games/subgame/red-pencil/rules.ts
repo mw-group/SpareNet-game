@@ -86,8 +86,10 @@ export class Night {
   }
 
   get open(): Clash[] { return this.case.clashes.filter((x) => !this.has(x.id)); }
-  /** Every false sentence is struck out: the last sentence can be written. */
-  get clean(): boolean { return this.open.length === 0; }
+  /** What the last sentence speaks of and the player has not seen yet. */
+  get unseen(): string[] { return this.case.must.filter((id) => !this.has(id)); }
+  /** Every false sentence is struck out and everything needed is known: the last sentence can be written. */
+  get clean(): boolean { return this.open.length === 0 && this.unseen.length === 0; }
 
   /** Tries the last sentence. Returns the first choice the page speaks against, or null when it is right. */
   write(picks: string[]): Option | null {
@@ -113,6 +115,18 @@ export class Night {
     if (this.clean) return { kind: 'write' };
     // The room one stands in comes first.
     const rooms = [this.room, ...this.rooms().filter((r) => r !== this.room)];
+    if (!this.open.length) {
+      // Only the last sentence is left: what it needs comes before everything else.
+      const need = this.unseen;
+      for (const r of rooms) {
+        const thing = this.things(r).find((c) => need.includes(c.id));
+        if (thing) return { kind: 'find', room: r, card: thing };
+        for (const p of this.people(r)) {
+          const t = this.topics(p).find((q) => (q.gives ?? []).some((id) => need.includes(id)));
+          if (t) return { kind: 'ask', topic: t };
+        }
+      }
+    }
     for (const topicsWithCards of [true, false]) {
       for (const r of rooms) {
         const thing = this.things(r).find((c) => !this.has(c.id));

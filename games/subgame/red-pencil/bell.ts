@@ -71,6 +71,8 @@ export const bell: Case = {
       { id: 'cupboard', name: ['the lamp cupboard', 'ランプ戸棚の中', '灯柜里'], no: ['Tomi stood in front of it the whole time.', 'とみがずっとその前に立っていた。', '阿富一直站在它跟前。'] },
       { id: 'rabbit', name: ['the snow rabbit', '雪うさぎの中', '雪兔子里'] }] },
   ],
+  must: ['stool', 'hollow', 'rabbit', 'photo'],
+  finale: { from: 5, room: 'hall', pics: [['stand', 0, -110, 300], ['bell', 0, -14, 148]] },
   end: [
     ['me', 'It was packed with snow. A bell full of snow cannot ring. And in the yard sits a rabbit that was not there at 7:15, and that is far too fat.', '雪をつめたんです。雪でいっぱいの鈴は鳴りません。そして裏庭には、7時15分にはいなかった、やけに太ったうさぎがいる。', '里面塞满了雪。装满雪的铃是响不了的。而后院里有一只七点十五分还不在、胖得过分的兔子。'],
     ['taichi*', 'I only wanted to keep it till Mr. Ishimori goes home. If the bell is gone and it snows, who tells people where we are?', '石森さんが帰るまで、かくしておきたかっただけ。鈴がなくて雪がふったら、だれが「ここだよ」って言うの？', '我只是想藏到石森先生回家为止。铃没了，又下雪，谁来告诉大家“我们在这儿”呢？'],

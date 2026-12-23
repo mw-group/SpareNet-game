@@ -2,17 +2,20 @@
 import type { Actor, Ctx } from '../../../engine/api/core';
 import { CASES } from './cases';
 import { AMBER, CREAM, GREY, H, INK, L, RED, Sheet, Stage, W } from './kit';
-import { LATER, PERSON, SIZES, SPOTS } from './look';
+import { HAVE, LATER, PERSON, SIZES, SPOTS } from './look';
+import { IDLE } from './idle';
 import { choice, filled, Night, type Saved } from './rules';
 import { hear, MUSIC } from './sounds';
 import { lesson, stroke } from './stroke';
-import type { Card, Person, Say, Topic } from './types';
+import type { Card, Case, Person, Say, Topic } from './types';
 import { LESSON, ME, PEOPLE, ROOMS } from './words';
 
 /** Middle and size of the room picture. */
 const PIC = { y: 268, size: 724 };
 const FLOOR = PIC.y - PIC.size / 2;
 const PAGE = 5;
+/** Upper edge of the paper that somebody's words are on. */
+const WORDS_TOP = -158;
 
 export function showHelp(s: Stage, done: () => void): void {
   const before = s.sheet;
@@ -77,21 +80,29 @@ function night(ctx: Ctx, s: Stage, data?: unknown): void {
   };
 
   /** While somebody speaks, the buttons below the picture are out of sight. */
-  const cover = (): void => { s.box(0, FLOOR - 400, W + 60, 800, '#1a100c', L.top - 1); };
+  const cover = (): void => { s.pic('desk', 0, FLOOR - SIZES.desk[1] / 2, L.top - 2); s.box(0, FLOOR - 400, W + 60, 800, '#0b1020', L.top - 1).alpha = 0.3; };
 
   // ───────── Reading what is said ─────────
 
-  /** Shows one line after another over the room, with the face of whoever speaks. */
-  const read = (lines: Say[], done: () => void): void => {
+  /** Somebody seen large, standing behind the paper. */
+  const large = (name: string, who: Person): Actor => {
+    const k = 1.36;
+    return s.pic(name, 0, WORDS_TOP - 24 + (SIZES[who][1] * k) / 2, L.person, k);
+  };
+
+  /** Shows one line after another over the room, with the face of whoever speaks, or the thing that is looked at. */
+  const read = (lines: Say[], done: () => void, o: { thing?: string; finale?: Case['finale'] } = {}): void => {
     toast.kill();
     const sheet = new Sheet();
     let i = -1, inner = new Sheet(), face = '';
     s.depth++;
     const deep = s.depth;
     const faces = new Sheet();
+    let shade: Actor | null = null;
     within(sheet, () => {
       const all = s.box(0, 0, W + 200, H + 200, '#0b102001', L.top + 9);
-      s.box(0, 0, W + 200, H + 200, '#0b1020', L.shade).alpha = 0.62;
+      shade = s.box(0, 0, W + 200, H + 200, '#0b1020', L.shade);
+      shade.alpha = 0.62;
       cover();
       s.press([all], 0, 0, 'next', () => next(), { quiet: true, first: true });
     });
@@ -102,6 +113,7 @@ function night(ctx: Ctx, s: Stage, data?: unknown): void {
       if (i >= lines.length) {
         sheet.kill(); faces.kill();
         s.depth--;
+        s.calm = 0.5;
         done();
         return;
       }
@@ -110,23 +122,38 @@ function night(ctx: Ctx, s: Stage, data?: unknown): void {
       if (who && who !== 'me' && who !== face) {
         face = who;
         faces.kill();
-        within(faces, () => {
-          const [, h] = SIZES[person], k = 1.22;
-          void s.fade([s.pic(who.endsWith('*') ? person + '-b' : person, 0, -60 + (h * k) / 2, L.person, k)], 0.18);
-        });
+        within(faces, () => { void s.fade([large(who.endsWith('*') ? person + '-b' : person, person)], 0.18); });
       }
-      if (!who) { face = ''; faces.kill(); }
+      if (o.finale && i >= o.finale.from) {
+        if (face !== 'finale') {
+          face = 'finale';
+          faces.kill();
+          const f = o.finale;
+          if (shade) shade.alpha = 0;
+          within(faces, () => {
+            void s.fade([s.pic('bg-' + f.room, 0, PIC.y, L.shade + 1, PIC.size / 760), ...f.pics.map(([name, x, y, size], q) => s.pic(name, x, PIC.y + y, L.shade + 2 + q, size / SIZES[name][0]))], 0.8);
+          });
+        }
+      } else if (o.thing && HAVE.has(o.thing) && (!who || (who === 'me' && !face))) {
+        // What is looked at lies there large, on a slip of paper.
+        if (face !== 'thing') {
+          face = 'thing';
+          faces.kill();
+          const [w, h] = SIZES[o.thing], k = Math.min(430 / w, 430 / h), name = o.thing;
+          within(faces, () => { void s.fade([s.plate('paper', 0, 200, w * k + 90, h * k + 90, L.person), s.pic(name, 0, 200, L.person + 1, k)], 0.2); });
+        }
+      } else if (!who) { face = ''; faces.kill(); }
       hear(ctx, 'page', { volume: 0.3 });
       inner = new Sheet();
       within(inner, () => {
-        const size = s.lang ? 35 : 34, body = s.text(0, -165, text, size, who === 'me' ? '#2f4a7c' : INK, L.top + 2, { width: 590, align: 'left', top: true });
-        const h = Math.max(230, body.height + 120);
-        const all: Actor[] = [body.actor, s.plate('paper', 0, -98 - h / 2, 690, h, L.top)];
+        const body = s.text(0, WORDS_TOP - 70, text, 39, who === 'me' ? '#2f4a7c' : INK, L.top + 2, { width: 596, align: 'left', top: true, max: 8 });
+        const h = Math.max(330, body.height + 130);
+        const all: Actor[] = [body.actor, s.plate('paper', 0, WORDS_TOP - h / 2, 690, h, L.top)];
         if (who) {
           const name = s.t(who === 'me' ? ME : PEOPLE[person].name);
-          all.push(s.plate(who === 'me' ? 'btn-red' : 'btn-night', -190, -100, 250, 66, L.top + 3), s.print(-190, -98, name, 30, CREAM, L.top + 4, 210));
+          all.push(s.plate(who === 'me' ? 'btn-red' : 'btn-night', -190, WORDS_TOP - 2, 250, 66, L.top + 3), s.print(-190, WORDS_TOP, name, 30, CREAM, L.top + 4, 210));
         }
-        all.push(s.text(290, -98 - h + 34, `${i + 1}/${lines.length}`, 22, GREY, L.top + 2, { width: 90 }).actor);
+        all.push(s.text(290, WORDS_TOP - h + 34, `${i + 1}/${lines.length}`, 22, GREY, L.top + 2, { width: 90 }).actor);
         void s.fade(all, 0.14);
       });
     };
@@ -147,19 +174,21 @@ function night(ctx: Ctx, s: Stage, data?: unknown): void {
     s.print(-280, 654, n.clock, 32, AMBER, L.desk + 1, 130);
     s.button(292, 654, 110, 56, '?', L.desk + 1, 'help', () => showHelp(s, () => undefined), { size: 30 });
 
+    // Under everything else: things that are no clue, but have a word to say.
+    for (const q of IDLE[room]) s.press([s.box(q.x, PIC.y + q.y, q.w, q.h, '#00000001', L.room + 1)], q.w, q.h, 'idle-' + q.id, () => read([['', ...q.text]], () => undefined));
     for (const [r, name, x, y, size] of c.props ?? []) if (r === room) s.pic(name, x, PIC.y + y, L.thing - 1, size / SIZES[name][0]);
     for (const card of n.things(room)) {
       const seen = n.has(card.id), icon = card.icon ?? card.id, [w, h] = SIZES[icon] ?? [130, 130], k = (card.size ?? w) / w;
       const a = s.pic(icon, card.x!, PIC.y + card.y!, L.thing, k);
       if (!seen) {
         // Something new gives a slow, soft shine now and then.
-        const glow = s.fx.emitter({ look: 'star', life: [1.2, 1.8], speed: [4, 14], area: w * k * 0.35, size: [2, 26], color: '#ffe9b0', alpha: [0, 0.85, 0], glow: true }, { follow: a, rate: 1.3, layer: L.thing + 2 });
+        const glow = s.fx.emitter({ look: 'star', life: [1.4, 2], speed: [4, 14], area: w * k * 0.35, size: [6, 46], color: '#ffe9b0', alpha: [0, 0.85, 0], glow: true }, { follow: a, rate: 2, layer: L.thing + 2 });
         glow.on = true;
       }
       s.press([a], w * k, h * k, 'thing-' + card.id, () => {
         const fresh = n.look(card);
         keep();
-        read(card.look ?? [['', ...card.text]], () => { if (fresh.length) enterRoom(); noted(fresh); });
+        read(card.look ?? [['', ...card.text]], () => { if (fresh.length) enterRoom(); noted(fresh); }, { thing: icon });
       });
     }
 
@@ -191,9 +220,10 @@ function night(ctx: Ctx, s: Stage, data?: unknown): void {
 
     const total = c.clashes.length, struck = total - n.open.length;
     s.text(0, -426, s.say('struck', struck, total), 27, CREAM, L.desk + 1);
-    s.button(-110, -506, 440, 108, s.say('notebook'), L.desk + 1, 'notebook', () => notebook(), { look: 'red', size: 38, first: true });
-    s.button(230, -506, 220, 108, s.say('hint'), L.desk + 1, 'hint', hint, { size: 32 });
+    s.button(-139, -506, 382, 108, s.say('notebook'), L.desk + 1, 'notebook', () => notebook(), { look: 'red', size: 38, first: true });
+    s.button(195, -506, 274, 108, s.say('hint'), L.desk + 1, 'hint', hint, { size: 30 });
     if (n.clean) s.button(0, -618, 660, 92, s.say('write'), L.desk + 1, 'write', () => write(), { look: 'lit', size: 34 });
+    else if (!n.open.length) s.text(0, -616, s.say('unseen'), 29, AMBER, L.desk + 1, { width: 620 });
     else s.pic('pencil', 0, -618, L.desk + 1, 1.1);
   };
 
@@ -220,20 +250,20 @@ function night(ctx: Ctx, s: Stage, data?: unknown): void {
     s.sheet = sheet;
     s.box(0, 0, W + 200, H + 200, '#0b1020', L.shade).alpha = 0.55;
     cover();
-    const [, h] = SIZES[who], k = 1.22;
-    const body = s.pic(who, 0, -60 + (h * k) / 2, L.person, k);
-    void s.fade([body], 0.18);
-    const topics = n.topics(who), high = 84, tall = topics.length * high + 190;
-    s.plate('paper', 0, -98 - tall / 2, 700, tall, L.top);
-    s.plate('btn-night', -170, -100, 290, 66, L.top + 2);
-    s.print(-170, -98, s.t(PEOPLE[who].name), 32, CREAM, L.top + 3, 250);
-    s.text(150, -138, s.t(PEOPLE[who].what), 25, GREY, L.top + 1, { width: 330 });
+    void s.fade([large(who, who)], 0.18);
+    // With many questions the paper begins a little higher, so that it ends inside the picture.
+    const topics = n.topics(who), high = 84, tall = topics.length * high + 190, top = Math.max(WORDS_TOP, tall - 668);
+    s.plate('paper', 0, top - tall / 2, 700, tall, L.top);
+    s.plate('btn-night', -170, top - 2, 290, 66, L.top + 2);
+    s.print(-170, top, s.t(PEOPLE[who].name), 32, CREAM, L.top + 3, 250);
+    s.text(150, top - 40, s.t(PEOPLE[who].what), 25, GREY, L.top + 1, { width: 330 });
     topics.forEach((t, i) => {
-      const y = -200 - i * high, done = n.has(t.id);
-      s.button(0, y, 630, 76, s.t(t.ask), L.top + 1, 'ask-' + t.id, () => ask(t), { look: done ? 'slip' : 'night', size: 30, first: !done && !topics.slice(0, i).some((q) => !n.has(q.id)) });
-      if (done) s.line(-270, y, 30, L.top + 3, 4);
+      const y = top - 102 - i * high, done = n.has(t.id);
+      const face = s.button(0, y, 630, 76, s.t(t.ask), L.top + 1, 'ask-' + t.id, () => ask(t), { look: done ? 'slip' : 'night', size: 30, first: !done && !topics.slice(0, i).some((q) => !n.has(q.id)) });
+      // What was asked already goes pale. Red is kept for false lines.
+      if (done) for (const a of face) a.alpha = 0.6;
     });
-    s.button(0, -200 - topics.length * high - 4, 300, 74, s.say('leave'), L.top + 1, 'leave', close, { look: 'lit', size: 28, back: true, first: topics.every((q) => n.has(q.id)) });
+    s.button(0, top - 106 - topics.length * high, 300, 74, s.say('leave'), L.top + 1, 'leave', close, { look: 'lit', size: 28, back: true, first: topics.every((q) => n.has(q.id)) });
     const ask = (t: Topic): void => {
       const fresh = n.ask(t);
       keep();
@@ -248,12 +278,13 @@ function night(ctx: Ctx, s: Stage, data?: unknown): void {
   const chosen: string[] = [];
   let tab: 'say' | 'find' = 'say', page = 0;
   const notebook = (): void => {
-    const sheet = new Sheet();
+    // The two lines on top stay while the red line is drawn; everything below them has a sheet of its own.
+    const sheet = new Sheet(), lower = new Sheet();
     s.depth++;
     s.sheet = sheet;
-    const again = (): void => { sheet.kill(); s.depth--; notebook(); };
+    const again = (): void => { sheet.kill(); lower.kill(); s.depth--; notebook(); };
     toast.kill();
-    const close = (): void => { sheet.kill(); s.depth--; s.sheet = ground; enterRoom(); };
+    const close = (): void => { sheet.kill(); lower.kill(); s.depth--; s.sheet = ground; enterRoom(); };
     s.pic('desk', 0, 0, L.sheet);
     s.plate('paper', 0, 6, 712, 1336, L.sheet + 1);
     s.text(0, 632, s.t(c.question), 29, GREY, L.sheet + 2, { width: 620, max: 1 });
@@ -270,6 +301,7 @@ function night(ctx: Ctx, s: Stage, data?: unknown): void {
       middle[i] = y + 48 - s.text(-10, y + 48, s.t(card.text), 27, INK, L.sheet + 3, { width: 600, align: 'left', top: true, max: 4 }).height / 2;
       s.press([plate], 664, 176, 'slot-' + i, () => { chosen.splice(i, 1); again(); });
     });
+    s.sheet = lower;
     const b = s.button(0, 188, 600, 92, s.say('disagree'), L.sheet + 2, 'strike', () => strike(), { look: chosen.length === 2 ? 'red' : 'slip', size: 32, first: chosen.length === 2 });
     if (chosen.length < 2) for (const a of b) a.alpha = 0.55;
 
@@ -308,12 +340,12 @@ function night(ctx: Ctx, s: Stage, data?: unknown): void {
       const result = n.strike(chosen[0], chosen[1]);
       keep();
       if (result === 'same' || result === 'done') { tell(s.say(result), false, -480); return; }
-      if (result === 'wrong') { hear(ctx, 'wrong', { volume: 0.8 }); again(); tell(s.say('wrong'), true, -480); return; }
+      if (result === 'wrong') { hear(ctx, 'wrong', { volume: 0.8 }); chosen.length = 0; again(); tell(s.say('wrong'), true, -480); return; }
       // The red line is drawn through the false sentence, then its speaker is faced with it.
       const y = middle[chosen.indexOf(result.strikes)];
       s.sheet = sheet;
       s.depth++;
-      s.box(0, -205, 664, 860, '#f9e6c1', L.sheet + 12);
+      lower.kill();
       stroke(s, y, 600, 120, () => {
         chosen.length = 0;
         sheet.kill();
@@ -366,6 +398,8 @@ function night(ctx: Ctx, s: Stage, data?: unknown): void {
       sheet.kill();
       s.depth--;
       if (bad) {
+        // The clock in the room shows at once what that has cost.
+        enterRoom();
         hear(ctx, 'wrong', { volume: 0.8 });
         picks[c.slots.findIndex((q) => q.options.includes(bad))] = '';
         slot = Math.max(0, picks.findIndex((p) => !p));
@@ -376,8 +410,10 @@ function night(ctx: Ctx, s: Stage, data?: unknown): void {
       }
       hear(ctx, 'solved', { volume: 0.9 });
       ctx.audio.music('dawn', { volume: 0.5, fade: 1.5 });
-      s.sheet = ground;
-      read(c.end, () => ctx.goto('done', { index: index, pencils: n.pencils, clock: n.clock, lost: n.lost }));
+      // Everybody has come down to the hall.
+      n.room = 'hall';
+      enterRoom();
+      read(c.end, () => ctx.goto('done', { index: index, pencils: n.pencils, clock: n.clock, lost: n.lost }), { finale: c.finale });
     };
   };
 

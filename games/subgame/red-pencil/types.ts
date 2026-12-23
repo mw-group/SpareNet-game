@@ -83,5 +83,9 @@ export interface Case {
   /** The last sentence, with {0} {1} {2} for the gaps. */
   sentence: T;
   slots: Slot[];
+  /** Cards one must have seen before the last sentence can be written: nothing in it may be news to the player. */
+  must: string[];
   end: Say[];
+  /** From this line of the end on, a picture of its own: things in an empty room (name, place, width). */
+  finale?: { from: number; room: Room; pics: [name: string, x: number, y: number, size: number][] };
 }

@@ -82,6 +82,8 @@ export class Stage {
   sheet = new Sheet();
   /** Only what belongs to the topmost layer of sheets can be pressed. */
   depth = 0;
+  /** Seconds in which nothing answers: after a talk, so that tapping on does not open what lies beneath. */
+  calm = 0;
 
   constructor(ctx: Ctx) {
     this.ctx = ctx;
@@ -104,6 +106,7 @@ export class Stage {
     return new Promise((done) => { this.anims.push({ t: 0, wait: wait, span: span, fn: fn, done: done, sheet: this.sheet }); });
   }
   private tick(dt: number): void {
+    this.calm = Math.max(0, this.calm - dt);
     const playing = this.anims;
     this.anims = [];
     for (const a of playing) {
@@ -195,7 +198,7 @@ export class Stage {
     this.sheet.add(this.ctx.world.spawn({ x: face.x, y: face.y, tags: ['button', tag] }));
     let used = false;
     const act = (): void => {
-      if (used || deep !== this.depth || !face.alive) return;
+      if (used || this.calm > 0 || deep !== this.depth || !face.alive) return;
       used = true;
       if (!o.quiet) hear(this.ctx, 'tap', { volume: 0.7 });
       const scale = all.map((a) => a.scaleX), give = (k: number): void => all.forEach((a, i) => { if (a.alive) a.scaleX = a.scaleY = scale[i] * (1 - 0.05 * k); });
