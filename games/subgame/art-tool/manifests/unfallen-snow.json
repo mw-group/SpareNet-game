@@ -1,0 +1,435 @@
+{
+ "game": "unfallen-snow",
+ "style": "Gouache and coloured pencil picture book illustration on slightly rough paper, soft overcast light from the upper left, calm clear shapes, muted palette of slate blue, moss green, old wood brown and cream, warm ochre accents. No outlines in black. No text, no letters, no logo, no border. Original design, not resembling any existing character or brand.",
+ "items": [
+  {
+   "name": "bg-house",
+   "file": "assets/bg-house.png",
+   "size": [
+    1440,
+    720
+   ],
+   "prompt": "The inside of an old wooden workshop where knotted cords are kept: along the whole back wall high shelves with hundreds of small knotted cords hanging from pegs, a round iron stove with a kettle at the far left, a window with evening light, a workbench in the middle right, a wooden ladder up to an attic at the far right. Wooden floor boards. Seen straight from the side like a wide theatre stage. The lowest third of the picture is a flat, plain, empty walkway from the left edge to the right edge, calm and free of objects. No people, no animals. There is no red anywhere in the picture.",
+   "transparent": false
+  },
+  {
+   "name": "bg-village",
+   "file": "assets/bg-village.png",
+   "size": [
+    2160,
+    720
+   ],
+   "prompt": "A small mountain village street in late autumn, one wide row: a wooden knot-house with a round attic window at the far left, low stone and timber cottages with moss roofs, a little well, a notice board, a stubble field with a wooden pole behind a fence, and a water mill with its wheel at the far right. Dark mountains far behind, one very tall white mountain among them. Bare grass, no snow in the village. Seen straight from the side like a wide theatre stage. The lowest third of the picture is a flat, plain, empty walkway from the left edge to the right edge, calm and free of objects. No people, no animals. There is no red anywhere in the picture.",
+   "transparent": false
+  },
+  {
+   "name": "bg-slope",
+   "file": "assets/bg-slope.png",
+   "size": [
+    2160,
+    720
+   ],
+   "prompt": "A wide mountain path through tall dark cedar trees. At the far left the ground is mossy and green beside a mossy boundary stone; from there to the right the ground, the roots and the branches are covered with old hard snow. Mist between the trunks, pale sky. Seen straight from the side like a wide theatre stage. The lowest third of the picture is a flat, plain, empty walkway from the left edge to the right edge, calm and free of objects. No people, no animals. There is no red anywhere in the picture.",
+   "transparent": false
+  },
+  {
+   "name": "bg-ferry",
+   "file": "assets/bg-ferry.png",
+   "size": [
+    2160,
+    720
+   ],
+   "prompt": "An old river crossing in a snowy ravine: snowy bank with a tool shed at the left, then a long wooden plank bridge reaching from the left over a dark cold river to the right side of the picture, a tall weathered wooden bell frame without a bell standing right of the middle behind the bridge, misty cliffs behind. The bridge deck fills the whole lowest third from the middle to the right edge. Seen straight from the side like a wide theatre stage. The lowest third of the picture is a flat, plain, empty walkway from the left edge to the right edge, calm and free of objects. No people, no animals. There is no red anywhere in the picture.",
+   "transparent": false
+  },
+  {
+   "name": "bg-title",
+   "file": "assets/bg-title.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "A small wooden house with one lit round attic window at the right on a hillside of dry autumn grass, dusk. Behind it an enormous white snow mountain fills the left and the middle, and above its peak an immense cloud of snow is hanging, held back, not falling. A single thin red thread runs from the lit window through the evening air to the top of the mountain. Large calm sky in the upper half. No people.",
+   "transparent": false
+  },
+  {
+   "name": "h-iori",
+   "file": "assets/h-iori.png",
+   "size": [
+    190,
+    300
+   ],
+   "prompt": "A serious seventeen-year-old village craftswoman with chin-length dark brown hair, a wooden knitting needle stuck behind one ear, a thick ochre yellow scarf, a long slate blue wool coat down to the ankles with a cream work apron over it. In her right hand she holds one very long pale wooden knitting needle like a walking staff. A thin bright red cord is tied round her left wrist, the only red in the picture. Full figure seen in three-quarter view from the side, facing right, standing upright and still. The coat hides the legs completely: the figure ends at the straight lower hem of the coat, no legs, no feet, no shoes are visible. Only this one figure, no scenery, no ground, no shadow, no other people or objects.",
+   "align": "bottom"
+  },
+  {
+   "name": "h-doran",
+   "file": "assets/h-doran.png",
+   "size": [
+    230,
+    330
+   ],
+   "prompt": "A big broad-shouldered man of forty-one with a short grey-brown beard, tired kind eyes, a knitted moss green cap and a long heavy brown oilskin coat down to the ankles. He carries a large wooden post mallet on his shoulder. Full figure seen in three-quarter view from the side, facing right, standing upright and still. The coat hides the legs completely: the figure ends at the straight lower hem of the coat, no legs, no feet, no shoes are visible. Only this one figure, no scenery, no ground, no shadow, no other people or objects.",
+   "align": "bottom"
+  },
+  {
+   "name": "boot-iori",
+   "file": "assets/boot-iori.png",
+   "size": [
+    54,
+    60
+   ],
+   "prompt": "A sturdy dark brown laced ankle boot with a little cream wool at the top. One single boot, exactly from the side, toe pointing right, sole flat. Only this one object. There is no red anywhere in the picture.",
+   "density": 2
+  },
+  {
+   "name": "boot-doran",
+   "file": "assets/boot-doran.png",
+   "size": [
+    66,
+    70
+   ],
+   "prompt": "A heavy worn black-brown leather work boot. One single boot, exactly from the side, toe pointing right, sole flat. Only this one object. There is no red anywhere in the picture.",
+   "density": 2
+  },
+  {
+   "name": "n-tove",
+   "file": "assets/n-tove.png",
+   "size": [
+    170,
+    250
+   ],
+   "prompt": "A small wiry old woman of seventy-five with white hair in a knot held by two needles, round spectacles, a grey shawl, a dark green dress and a cream apron, hands folded round a cup. Full figure from head to shoes, three-quarter view, facing right, standing still. Only this one figure, no scenery, no ground, no shadow, no other people or objects. There is no red anywhere in the picture.",
+   "align": "bottom"
+  },
+  {
+   "name": "n-kit",
+   "file": "assets/n-kit.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "A nine-year-old village boy with tousled light brown hair, a missing front tooth, an oversized patched blue jacket and short boots. Full figure from head to shoes, three-quarter view, facing right, standing still. Only this one figure, no scenery, no ground, no shadow, no other people or objects. There is no red anywhere in the picture.",
+   "align": "bottom"
+  },
+  {
+   "name": "n-bettan",
+   "file": "assets/n-bettan.png",
+   "size": [
+    170,
+    250
+   ],
+   "prompt": "A thin old fisherman of eighty with a white moustache, a wide dark blue jersey, rubber boots and a fishing rod over his shoulder. Full figure from head to shoes, three-quarter view, facing right, standing still. Only this one figure, no scenery, no ground, no shadow, no other people or objects. There is no red anywhere in the picture.",
+   "align": "bottom"
+  },
+  {
+   "name": "n-osk",
+   "file": "assets/n-osk.png",
+   "size": [
+    230,
+    270
+   ],
+   "prompt": "A cheerful round peddler with a curled moustache, a patchwork waistcoat and an enormous wooden back frame loaded with pots, rolls of cloth and coils of cord. Full figure from head to shoes, three-quarter view, facing right, standing still. Only this one figure, no scenery, no ground, no shadow, no other people or objects. There is no red anywhere in the picture.",
+   "align": "bottom"
+  },
+  {
+   "name": "n-clerk",
+   "file": "assets/n-clerk.png",
+   "size": [
+    160,
+    260
+   ],
+   "prompt": "A very neat young office clerk with a small smile, a pale grey uniform coat with silver buttons, a flat grey cap, a leather folder under the arm and small silver scissors on a chain. Full figure from head to shoes, three-quarter view, facing right, standing still. Only this one figure, no scenery, no ground, no shadow, no other people or objects. There is no red anywhere in the picture.",
+   "align": "bottom"
+  },
+  {
+   "name": "n-hobb",
+   "file": "assets/n-hobb.png",
+   "size": [
+    190,
+    270
+   ],
+   "prompt": "A stout miller of sixty dusted with flour, grey whiskers, rolled up sleeves, a flour-white apron over a brown shirt, twisting his cap in both hands. Full figure from head to shoes, three-quarter view, facing right, standing still. Only this one figure, no scenery, no ground, no shadow, no other people or objects. There is no red anywhere in the picture.",
+   "align": "bottom"
+  },
+  {
+   "name": "n-marn",
+   "file": "assets/n-marn.png",
+   "size": [
+    170,
+    250
+   ],
+   "prompt": "A tall straight farmer woman of sixty with a grey braid, a dark blue headscarf, a brown skirt and folded arms, amused look. Full figure from head to shoes, three-quarter view, facing right, standing still. Only this one figure, no scenery, no ground, no shadow, no other people or objects. There is no red anywhere in the picture.",
+   "align": "bottom"
+  },
+  {
+   "name": "p-iori",
+   "file": "assets/p-iori.png",
+   "size": [
+    360,
+    420
+   ],
+   "prompt": "Portrait of a serious seventeen-year-old craftswoman with chin-length dark brown hair, a wooden knitting needle behind one ear, a thick ochre yellow scarf and a slate blue wool coat. Calm, attentive expression. Bust portrait from the chest up, three-quarter view, facing right, straight flat lower edge, plain empty transparent background. Only this one person.",
+   "align": "bottom",
+   "ref": "h-iori",
+   "refUse": "cast"
+  },
+  {
+   "name": "p-iori-sad",
+   "file": "assets/p-iori-sad.png",
+   "size": [
+    360,
+    420
+   ],
+   "prompt": "Portrait of a serious seventeen-year-old craftswoman with chin-length dark brown hair, a wooden knitting needle behind one ear, a thick ochre yellow scarf and a slate blue wool coat. Sad, eyes lowered, lips pressed together, no tears. Bust portrait from the chest up, three-quarter view, facing right, straight flat lower edge, plain empty transparent background. Only this one person.",
+   "align": "bottom",
+   "ref": "h-iori",
+   "refUse": "cast"
+  },
+  {
+   "name": "p-iori-firm",
+   "file": "assets/p-iori-firm.png",
+   "size": [
+    360,
+    420
+   ],
+   "prompt": "Portrait of a serious seventeen-year-old craftswoman with chin-length dark brown hair, a wooden knitting needle behind one ear, a thick ochre yellow scarf and a slate blue wool coat. Determined expression, looking straight ahead, slightly raised chin. Bust portrait from the chest up, three-quarter view, facing right, straight flat lower edge, plain empty transparent background. Only this one person.",
+   "align": "bottom",
+   "ref": "h-iori",
+   "refUse": "cast"
+  },
+  {
+   "name": "p-doran",
+   "file": "assets/p-doran.png",
+   "size": [
+    360,
+    420
+   ],
+   "prompt": "Portrait of a big man of forty-one with a short grey-brown beard, tired kind eyes, a knitted moss green cap and a heavy brown oilskin coat. Dry, closed expression. Bust portrait from the chest up, three-quarter view, facing right, straight flat lower edge, plain empty transparent background. Only this one person.",
+   "align": "bottom",
+   "ref": "h-doran",
+   "refUse": "cast"
+  },
+  {
+   "name": "p-tove",
+   "file": "assets/p-tove.png",
+   "size": [
+    360,
+    420
+   ],
+   "prompt": "Portrait of a wiry old woman of seventy-five with white hair in a knot held by two needles, round spectacles, a grey shawl and a cream apron. Stern but fond. Bust portrait from the chest up, three-quarter view, facing right, straight flat lower edge, plain empty transparent background. Only this one person.",
+   "align": "bottom",
+   "ref": "n-tove",
+   "refUse": "cast"
+  },
+  {
+   "name": "p-saya",
+   "file": "assets/p-saya.png",
+   "size": [
+    360,
+    420
+   ],
+   "prompt": "Portrait of a gentle woman of thirty-five with long dark brown hair loosely tied at the shoulder, laughter lines, a dark blue travelling cloak. She smiles although it is hard for her. A thin bright red cord lies over her fingers, the only red in the picture. Bust portrait from the chest up, three-quarter view, facing right, straight flat lower edge, plain empty transparent background. Only this one person.",
+   "align": "bottom"
+  },
+  {
+   "name": "f-looseend",
+   "file": "assets/f-looseend.png",
+   "size": [
+    130,
+    110
+   ],
+   "prompt": "A small tangled ball of frayed grey-blue yarn with two tiny button eyes and three loose ends lifted like legs and a tail, a little lost. Facing left. One single creature or object, no scenery, no ground, no shadow, no people. There is no red anywhere in the picture."
+  },
+  {
+   "name": "f-strawman",
+   "file": "assets/f-strawman.png",
+   "size": [
+    220,
+    270
+   ],
+   "prompt": "An old scarecrow walking by itself: a sack head with a stitched mouth and two dark holes for eyes, a torn straw hat, a faded blue farmer's jacket full of straw, long stick arms spread wide, a single wooden pole as leg, frayed cords hanging from the sleeves. Sad, not frightening. Facing left. One single creature or object, no scenery, no ground, no shadow, no people. There is no red anywhere in the picture.",
+   "align": "bottom"
+  },
+  {
+   "name": "f-lantern",
+   "file": "assets/f-lantern.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "An old unlit brass hand lantern with a cracked glass, floating, two dim pale eyes behind the glass, a frayed grey cord hanging from its ring like a tail. Facing left. One single creature or object, no scenery, no ground, no shadow, no people. There is no red anywhere in the picture."
+  },
+  {
+   "name": "f-signpost",
+   "file": "assets/f-signpost.png",
+   "size": [
+    190,
+    260
+   ],
+   "prompt": "A crooked wooden signpost that has come alive: one thick post with two blank arrow boards like arms pointing in wrong directions, a knothole face, roots like feet, moss and frayed cords. Facing left. One single creature or object, no scenery, no ground, no shadow, no people. There is no red anywhere in the picture.",
+   "align": "bottom"
+  },
+  {
+   "name": "f-ferrybell",
+   "file": "assets/f-ferrybell.png",
+   "size": [
+    330,
+    340
+   ],
+   "prompt": "A huge old green bronze bell that has come alive, leaning forward, its dark mouth half open with a heavy clapper like a tongue, two pale lights for eyes, thick wet frayed ropes hanging from its crown like arms, river weed and drops of water. Facing left. One single creature or object, no scenery, no ground, no shadow, no people. There is no red anywhere in the picture.",
+   "align": "bottom"
+  },
+  {
+   "name": "ui-paper",
+   "file": "assets/ui-paper.png",
+   "size": [
+    360,
+    240
+   ],
+   "prompt": "A sheet of thick cream handmade paper with soft deckled edges and a thin slate blue pencil line near the rim, a small stitched thread cross in each corner.",
+   "skin": [
+    52,
+    46,
+    52,
+    46
+   ]
+  },
+  {
+   "name": "ui-button",
+   "file": "assets/ui-button.png",
+   "size": [
+    270,
+    92
+   ],
+   "prompt": "A cream linen cloth label with rounded corners, a fine slate blue running stitch along the rim, slightly darker lower edge.",
+   "skin": [
+    44,
+    38,
+    44,
+    38
+   ]
+  },
+  {
+   "name": "ui-button-red",
+   "file": "assets/ui-button-red.png",
+   "size": [
+    270,
+    92
+   ],
+   "prompt": "A deep madder red felt label with rounded corners, a fine cream running stitch along the rim, slightly darker lower edge.",
+   "skin": [
+    44,
+    38,
+    44,
+    38
+   ]
+  },
+  {
+   "name": "ui-bubble",
+   "file": "assets/ui-bubble.png",
+   "size": [
+    240,
+    140
+   ],
+   "prompt": "A rounded plate of dark slate blue slate stone with a thin light chalk line near the rim, slightly rough edge.",
+   "skin": [
+    36,
+    34,
+    36,
+    34
+   ]
+  },
+  {
+   "name": "i-hit",
+   "file": "assets/i-hit.png",
+   "size": [
+    48,
+    48
+   ],
+   "prompt": "A wooden mallet striking down diagonally. One simple bold icon, readable when tiny, cream coloured with a slate blue shade. Only this one object."
+  },
+  {
+   "name": "i-shield",
+   "file": "assets/i-shield.png",
+   "size": [
+    48,
+    48
+   ],
+   "prompt": "A round wooden shield seen from the front. One simple bold icon, readable when tiny, cream coloured with a slate blue shade. Only this one object."
+  },
+  {
+   "name": "i-mend",
+   "file": "assets/i-mend.png",
+   "size": [
+    48,
+    48
+   ],
+   "prompt": "A sewing needle with a loop of thread forming a heart. One simple bold icon, readable when tiny, cream coloured with a slate blue shade. Only this one object."
+  },
+  {
+   "name": "i-word",
+   "file": "assets/i-word.png",
+   "size": [
+    48,
+    48
+   ],
+   "prompt": "A speech bubble with a small knot of cord in its middle. One simple bold icon, readable when tiny, cream coloured with a slate blue shade. Only this one object."
+  },
+  {
+   "name": "i-snag",
+   "file": "assets/i-snag.png",
+   "size": [
+    48,
+    48
+   ],
+   "prompt": "Small open scissors. One simple bold icon, readable when tiny, cream coloured with a slate blue shade. Only this one object."
+  },
+  {
+   "name": "i-rest",
+   "file": "assets/i-rest.png",
+   "size": [
+    48,
+    48
+   ],
+   "prompt": "A small crescent moon. One simple bold icon, readable when tiny, cream coloured with a slate blue shade. Only this one object."
+  },
+  {
+   "name": "knot",
+   "file": "assets/knot.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "One single tight decorative knot of thick bright red cord, round and symmetric, seen from the front. Only this one object."
+  },
+  {
+   "name": "knot-empty",
+   "file": "assets/knot-empty.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "One single loose open loop of thin grey cord, round, seen from the front. Only this one object. There is no red anywhere in the picture."
+  },
+  {
+   "name": "cord",
+   "file": "assets/cord.png",
+   "size": [
+    620,
+    40
+   ],
+   "prompt": "One single long straight horizontal bright red wool cord, reaching from the left edge to the right edge, a few fine loose fibres. Only this one cord.",
+   "thin": true
+  },
+  {
+   "name": "wrist",
+   "file": "assets/wrist.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "A young person's left forearm and open hand seen from above, slate blue wool sleeve pushed back, a thin bright red cord tied round the wrist with a small careful knot; fibres of the cord are fraying, and its free end floats up and pulls towards the upper right as if drawn by something. Only the arm and the cord, nothing else."
+  }
+ ]
+}

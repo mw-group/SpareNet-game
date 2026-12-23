@@ -1,0 +1,32 @@
+// The Unfallen Snow, the look: every picture with its width and height on screen at full size.
+// How each one was asked for: ../art-tool/manifests/unfallen-snow.json.
+
+export const SIZES: Record<string, [width: number, height: number]> = {
+  // Places. The ones of a chapter are fetched when it is entered.
+  'bg-title': [1280, 720], 'bg-house': [1440, 720], 'bg-village': [2160, 720], 'bg-slope': [2160, 720], 'bg-ferry': [2160, 720],
+  // The company, without feet: the feet walk by themselves.
+  'h-iori': [190, 300], 'h-doran': [230, 330], 'boot-iori': [54, 60], 'boot-doran': [66, 70],
+  // People of the villages.
+  'n-tove': [170, 250], 'n-kit': [120, 180], 'n-bettan': [170, 250], 'n-osk': [230, 270], 'n-clerk': [160, 260], 'n-hobb': [190, 270], 'n-marn': [170, 250],
+  // Faces for the talks.
+  'p-iori': [360, 420], 'p-iori-sad': [360, 420], 'p-iori-firm': [360, 420], 'p-doran': [360, 420], 'p-tove': [360, 420], 'p-saya': [360, 420],
+  // Foes.
+  'f-looseend': [130, 110], 'f-strawman': [220, 270], 'f-lantern': [130, 170], 'f-signpost': [190, 260], 'f-ferrybell': [330, 340],
+  // Things of the interface; the plates are cut in nine parts.
+  'ui-paper': [360, 240], 'ui-button': [270, 92], 'ui-button-red': [270, 92], 'ui-bubble': [240, 140],
+  'i-hit': [48, 48], 'i-shield': [48, 48], 'i-mend': [48, 48], 'i-word': [48, 48], 'i-snag': [48, 48], 'i-rest': [48, 48],
+  knot: [56, 56], 'knot-empty': [56, 56], cord: [620, 40], wrist: [420, 420],
+};
+/** How much of each edge stays as it is when a plate is stretched: left, top, right, bottom. */
+export const EDGES: Record<string, [number, number, number, number]> = {
+  'ui-paper': [52, 46, 52, 46], 'ui-button': [44, 38, 44, 38], 'ui-button-red': [44, 38, 44, 38], 'ui-bubble': [36, 34, 36, 34],
+};
+export const IMAGES: Record<string, string> = {};
+for (const name of Object.keys(SIZES)) IMAGES[name] = name + '.png';
+/** What the title does not need waits until a place asks for it. */
+export const LATER = Object.keys(SIZES).filter((n) => /^(bg-|n-|f-|p-|h-|boot-|wrist)/.test(n) && n !== 'bg-title' && n !== 'h-iori' && n !== 'boot-iori');
+
+/** Where the feet of a hero stand under the coat: distance from the middle, and how far the coat hangs over them. */
+export const FEET: Record<string, { apart: number; over: number }> = {
+  'h-iori': { apart: 26, over: 26 }, 'h-doran': { apart: 34, over: 30 }, 'h-piri': { apart: 26, over: 26 },
+};

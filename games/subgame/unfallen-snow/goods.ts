@@ -1,0 +1,37 @@
+// The Unfallen Snow, everything that can be carried: things to use, things to wear, and memories.
+
+import type { HeroId } from './rules';
+import type { Line } from './words';
+
+export interface Good {
+  name: Line;
+  note: Line;
+  kind: 'use' | 'weapon' | 'coat' | 'charm' | 'key';
+  /** Who can wear it; anyone when left out. */
+  who?: HeroId;
+  price?: number;
+  gives?: { hp?: number; power?: number; guard?: number; knots?: number; mend?: number; shell?: number; word?: number };
+  use?: { heal?: number; all?: number; raise?: number; knots?: number; shell?: number };
+}
+
+export const GOODS: Record<string, Good> = {
+  // ───────── to use in a fight ─────────
+  tea: { kind: 'use', price: 8, use: { heal: 28 }, name: ['Ginger Tea', 'しょうが茶', '姜茶'], note: ['Gives one person 28 life.', 'ひとりの体力を28回復。', '一个人恢复 28 点体力。'] },
+  soup: { kind: 'use', price: 20, use: { all: 24 }, name: ['Pot of Soup', '鍋いっぱいのスープ', '一锅热汤'], note: ['Gives everyone 24 life.', '全員の体力を24回復。', '所有人恢复 24 点体力。'] },
+  salts: { kind: 'use', price: 16, use: { raise: 0.5 }, name: ['Waking Salts', '気つけ塩', '醒神盐'], note: ['Someone who has fallen gets up again.', '倒れた仲間が起きあがる。', '倒下的同伴重新站起来。'] },
+  cordage: { kind: 'use', price: 14, use: { knots: 2 }, name: ['Good Cord', '上等のひも', '好绳子'], note: ['Two knots at once.', '結び目がすぐに2つ。', '马上得到 2 个结。'] },
+  shawl: { kind: 'use', price: 14, use: { shell: 8 }, name: ['Thick Shawl', '厚手のショール', '厚披肩'], note: ['Everyone is covered for 8 this round.', 'このラウンド、全員の守り+8。', '这回合所有人多 8 点防护。'] },
+
+  // ───────── to wear ─────────
+  needle1: { kind: 'weapon', who: 'iori', gives: {}, name: ['Apprentice Needle', '見習いの編み針', '学徒织针'], note: ['Worn smooth by nine years of practice.', '九年の練習で、つるつるになった。', '练了九年，磨得很光滑。'] },
+  needle2: { kind: 'weapon', who: 'iori', price: 60, gives: { power: 3 }, name: ['Ash Needle', 'トネリコの針', '白蜡木针'], note: ['Power +3', '力 +3', '力量 +3'] },
+  mallet1: { kind: 'weapon', who: 'doran', gives: {}, name: ['Post Mallet', '杭打ち槌', '桥桩锤'], note: ['It has driven nine hundred posts.', '九百本の杭を打ってきた。', '打过九百根桥桩。'] },
+  mallet2: { kind: 'weapon', who: 'doran', price: 70, gives: { power: 3 }, name: ['Banded Mallet', '鉄輪の槌', '铁箍锤'], note: ['Power +3', '力 +3', '力量 +3'] },
+  coat1: { kind: 'coat', gives: {}, name: ['Everyday Coat', 'ふだんの外套', '平常外套'], note: ['Warm enough for a village without snow.', '雪のない村なら、これで足りる。', '在没有雪的村子里够暖了。'] },
+  coat2: { kind: 'coat', price: 45, gives: { hp: 8 }, name: ['Felted Coat', 'フェルトの外套', '毡外套'], note: ['Life +8', '体力 +8', '体力 +8'] },
+  button: { kind: 'charm', price: 40, gives: { shell: 2 }, name: ['Horn Button', '角ボタン', '牛角扣'], note: ['Covered for 2 in every round.', '毎ラウンド、守り+2。', '每回合自带 2 点防护。'] },
+  thimble: { kind: 'charm', gives: { mend: 5 }, name: ["Granny's Thimble", 'ばあばの指ぬき', '婆婆的顶针'], note: ['Healing +5', '回復 +5', '治疗 +5'] },
+  millring: { kind: 'charm', gives: { power: 2 }, name: ['Millstone Ring', '石うすの輪', '磨盘环'], note: ['Power +2', '力 +2', '力量 +2'] },
+  bellrope: { kind: 'charm', gives: { word: 1 }, name: ['Bell Rope', '鐘のひも', '铃绳'], note: ['A kept word brings one more knot.', '守った約束ごとに、結び目がもう1つ。', '每次说到做到，多得 1 个结。'] },
+  tassel: { kind: 'charm', gives: { knots: 1 }, name: ['Faded Tassel', '色あせた房', '褪色的穗子'], note: ['Every fight begins with one more knot.', '戦いのはじめに結び目+1。', '每场战斗开始时多 1 个结。'] },
+};
