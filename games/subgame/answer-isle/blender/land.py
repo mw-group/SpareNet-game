@@ -178,9 +178,10 @@ for k in [int(a) for a in args if a in '0123'] or range(4):
     every, f = np.array(rows), np.array(tris)
     p = np.stack([-every[:, 0], every[:, 2], every[:, 1]], 1)
     corner = every[f.ravel()]
-    middle = every[f].mean(1)
-    onway = np.repeat(way_line(*middle.T[:3]) < 0, 3).astype(float)
-    ongrass = np.repeat(middle[:, 2] > grass_edge(middle[:, 0], middle[:, 1]), 3).astype(float)
+    # A triangle belongs to the side its three points lie on (those on the edge count as nothing).
+    of = lambda v: np.repeat(v[f].sum(1), 3)  # noqa: E731
+    onway = (of(way_line(*every.T[:3])) < 0).astype(float)
+    ongrass = (of(every[:, 2] - grass_edge(every[:, 0], every[:, 1])) > 0).astype(float)
     mesh = bpy.data.meshes.new('land')
     # The changed sign of x has turned every face over once already.
     mesh.from_pydata(S.to_blender(p).tolist(), [], f.tolist())
