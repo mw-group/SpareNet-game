@@ -203,7 +203,7 @@ def pose(hip=(0, 0, 0), hips=(0, 0, 0), spine=(0, 0, 0), head=(0, 0, 0), steer=0
             if goal is None:
                 goal = BONES['fork'][1] + fork @ (e - BONES['fork'][1]) if end == 'hand' else e
             q = (pole or {}).get(n)
-            p = V(*q) if q is not None else (V(0.8 * s, -0.5, -0.3) if end == 'hand' else V(0.45 * s, 0.35, 1))
+            p = V(*q) if q is not None else (V(0.8 * s, -0.5, -0.3) if end == 'hand' else V(0.16 * s, 0.4, 1))
             r = place(a)
             k, g = limb(r, V(*goal), p, np.linalg.norm(m - a), np.linalg.norm(e - m))
             w1 = swing(m - a, k - r)
@@ -218,7 +218,7 @@ def lean(k):
     a = abs(k)
     s = 1 if k > 0 else -1
     inner = 'R' if k > 0 else 'L'
-    return pose(hip=(0.17 * k, -0.05 * a, 0.0), hips=(2 * a, 10 * k, -9 * k), spine=(4 * a, 6 * k, -11 * k), head=(-26 + 4 * a, 14 * k, 30 * k), steer=5 * k, knee={inner: (1.5 * s, 0.1 + 0.3 * (1 - a), 1.1 - 0.5 * a)} if a > 0.05 else None)
+    return pose(hip=(0.17 * k, -0.04 - 0.02 * a, -0.06), hips=(9 - 4 * a, 10 * k, -9 * k), spine=(13 - 5 * a, 6 * k, -11 * k), head=(-26 + 4 * a, 14 * k, 30 * k), steer=5 * k, knee={inner: (0.16 * s + 1.2 * k, 0.1 + 0.3 * (1 - a), 1.1 - 0.5 * a)} if a > 0.05 else None)
 
 
 def ease(t):

@@ -1,0 +1,183 @@
+{
+ "style": "Hand-painted modern travel poster art: flat clean colour areas with soft edges, fine paper grain, light from the upper left, petrol blue, tangerine orange and cream, original design, only what is described above and nothing else, no text, no letters, no numbers, no logo, no watermark.",
+ "items": [
+  {
+   "name": "panel",
+   "file": "assets/panel.png",
+   "size": [
+    256,
+    192
+   ],
+   "skin": [
+    28,
+    28,
+    28,
+    28
+   ],
+   "prompt": "A plain plate of painted sheet metal used as a panel, seen exactly from the front: matt warm cream paint, evenly plain and calm in the middle, a broad petrol blue rim with one thin orange line inside it, softly rounded corners, a slightly darker lower rim. Only this object, no people, no scenery."
+  },
+  {
+   "name": "btn",
+   "file": "assets/btn.png",
+   "size": [
+    192,
+    64
+   ],
+   "skin": [
+    24,
+    18,
+    24,
+    22
+   ],
+   "prompt": "A long plate of painted sheet metal used as a button, seen exactly from the front: satin petrol blue paint (#1d5563), evenly plain in the middle, a thin cream line close to the edge, both ends rounded, a soft sheen along the top, a thicker darker lower rim. Only this object, no people, no scenery."
+  },
+  {
+   "name": "btn_main",
+   "file": "assets/btn_main.png",
+   "size": [
+    192,
+    64
+   ],
+   "skin": [
+    24,
+    18,
+    24,
+    22
+   ],
+   "prompt": "A long plate of painted sheet metal used as a button, seen exactly from the front: satin tangerine orange paint (#ee6c35), evenly plain in the middle, a thin cream line close to the edge, both ends rounded, a soft sheen along the top, a thicker dark rust red lower rim. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cup",
+   "file": "assets/cup.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "A small sports cup of polished brass with two round handles on a dark wooden foot, seen exactly from the front, nothing engraved. Only this object, no people, no scenery."
+  },
+  {
+   "name": "emblem",
+   "file": "assets/emblem.png",
+   "size": [
+    240,
+    120
+   ],
+   "prompt": "An emblem: a spoked motorcycle wheel in cream and petrol blue in the middle, from it one wide swept bird wing to the left and one to the right, each made of five smooth orange and cream feathers, thin brass outline, exactly symmetrical. Only this object, no people, no scenery."
+  },
+  {
+   "name": "dust",
+   "file": "assets/dust.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "One soft round puff of white dust seen from the front: many small round billows, pure white with very pale grey shading, uneven feathery rim that fades out, exactly centred. Only this puff on an empty transparent background, no people, no scenery."
+  },
+  {
+   "name": "spray",
+   "file": "assets/spray.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "One burst of fine white water spray seen from the front: a soft misty middle and many small round droplets flying outwards and upwards, pure white and very pale grey. Only this spray on an empty transparent background, no people, no scenery."
+  },
+  {
+   "name": "flame",
+   "file": "assets/flame.png",
+   "size": [
+    96,
+    192
+   ],
+   "prompt": "One long narrow jet of flame seen from the side, its broad round end at the bottom and its thin tip at the top: nearly white in the middle, then pale yellow, warm orange at the soft edge, no smoke. Only this flame on an empty transparent background, no people, no scenery."
+  },
+  {
+   "name": "cloud1",
+   "file": "assets/cloud1.png",
+   "size": [
+    256,
+    112
+   ],
+   "prompt": "One wide fair-weather cloud seen from the side: round billows on top in bright white, flat soft bottom in pale grey, soft feathery edges that fade out. Only this cloud on an empty transparent background, no people, no scenery."
+  },
+  {
+   "name": "cloud2",
+   "file": "assets/cloud2.png",
+   "size": [
+    256,
+    96
+   ],
+   "prompt": "One long thin cloud seen from the side, torn into three soft streaks, bright white, feathery edges that fade out. Only this cloud on an empty transparent background, no people, no scenery."
+  },
+  {
+   "name": "post_cape",
+   "file": "assets/post_cape.png",
+   "size": [
+    224,
+    140
+   ],
+   "transparent": false,
+   "prompt": "A winding coast road with white kerbs on green cliffs above a turquoise sea, a white lighthouse with a red band in the distance, round pines, small white clouds, bright noon. Fills the whole picture to the edges, no people, no vehicles, no border."
+  },
+  {
+   "name": "post_cedar",
+   "file": "assets/post_cedar.png",
+   "size": [
+    224,
+    140
+   ],
+   "transparent": false,
+   "prompt": "A narrow wet road that winds between huge old cedar trunks in pale green morning fog, ferns and mossy stones, a small wooden shrine gate at the roadside, soft light rays. Fills the whole picture to the edges, no people, no vehicles, no border."
+  },
+  {
+   "name": "post_mesa",
+   "file": "assets/post_mesa.png",
+   "size": [
+    224,
+    140
+   ],
+   "transparent": false,
+   "prompt": "A sandy track that sweeps between tall red rock pillars, a few round cactuses, a wide orange evening sky with a low sun, long violet shadows. Fills the whole picture to the edges, no people, no vehicles, no border."
+  },
+  {
+   "name": "post_harbour",
+   "file": "assets/post_harbour.png",
+   "size": [
+    224,
+    140
+   ],
+   "transparent": false,
+   "prompt": "A wet harbour road at night in the rain between stacks of plain red, blue and sand coloured cargo containers, warm lamps mirrored on the asphalt, a dark crane against a deep blue sky. Fills the whole picture to the edges, no people, no vehicles, no border."
+  },
+  {
+   "name": "post_pass",
+   "file": "assets/post_pass.png",
+   "size": [
+    224,
+    140
+   ],
+   "transparent": false,
+   "prompt": "A mountain road that climbs in hairpins through snowy slopes with dark fir trees, tall white peaks behind, light snowfall, pale blue sky, red marker poles at the roadside. Fills the whole picture to the edges, no people, no vehicles, no border."
+  },
+  {
+   "name": "post_terraces",
+   "file": "assets/post_terraces.png",
+   "size": [
+    224,
+    140
+   ],
+   "transparent": false,
+   "prompt": "A smooth road that sweeps in long bends through round terraces of green tea bushes, red maples, bamboo, a farmhouse with a tiled roof, golden late afternoon light and hazy hills. Fills the whole picture to the edges, no people, no vehicles, no border."
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "prompt": "Two motorbikes lean deep into the same bend on a coast road, racing from the left towards the right, seen from low in front and a little from the side: in front a tangerine orange bike with a rider in a cream jacket and petrol blue helmet with dark visor, close behind a petrol blue bike with a rider in a yellow jacket and white helmet; fine white dust behind the rear wheels, green cliffs, turquoise sea and a white lighthouse behind them, streaks of wind in the clouds, bright warm light, calm open sky along the top for a title. Exactly two motorbikes, each with exactly one rider and two wheels."
+  }
+ ]
+}

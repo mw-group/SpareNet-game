@@ -1,0 +1,208 @@
+{
+ "title": "Windbend",
+ "game": "A motorbike race for one to four friends on six country roads: cliffs by the sea, a cedar forest in the fog, red desert, a harbour in the rain at night, a snowy mountain pass and tea terraces in golden light. You lean into bends, let the rear wheel slide, jump over ramps and ride in the calm air behind others. Three rounds, about two and a half minutes.",
+ "player": "Two friends side by side on a sofa, or someone who wants three quick races after work. Fast, but in a flow: hands calm, eyes far ahead.",
+ "mood": "Wind in the jacket, warm engine, the smell of the sea and of wet cedar. A travel poster that moves. Speed without aggression.",
+ "music": [
+  {
+   "name": "garage",
+   "seconds": 60,
+   "what": "The garage with open doors in the morning: choosing bike, rider and track, waiting for friends. Relaxed, looking forward.",
+   "zh": "车库的曲子"
+  },
+  {
+   "name": "sun",
+   "seconds": 90,
+   "what": "Races by the sea, in the desert and on the tea terraces. Bright, driving, a long road under a big sky. It has to carry a race of two and a half minutes together with the engine and must leave room for it.",
+   "zh": "阳光赛道的曲子"
+  },
+  {
+   "name": "mist",
+   "seconds": 90,
+   "what": "Races in the foggy forest and over the snowy pass. Fast but light and a little mysterious; cold clear air.",
+   "zh": "雾和雪的曲子"
+  },
+  {
+   "name": "night",
+   "seconds": 90,
+   "what": "The race at the harbour, at night in the rain, lamps on wet asphalt. Cool, concentrated, quick pulse.",
+   "zh": "雨夜港口的曲子"
+  }
+ ],
+ "note": "Five effects are steady sounds that the game repeats without a gap while it changes their volume and pitch: engine, wind, tyre, gravel, rain. They have to loop without a seam and without a recognisable pattern. The engine is the heart of the game: it runs in every second of a race under the music, together with those of three others.",
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "often": "on every button",
+   "what": "You touch a button.",
+   "zh": "按钮"
+  },
+  {
+   "name": "engine",
+   "seconds": 2.0,
+   "often": "all the time on the ride, loops",
+   "what": "The engine of your motorbike as the rider hears it at a middle speed. The game moves its pitch from half to double with speed and gears, so it must stay pleasant and believable over that whole range, for an hour.",
+   "zh": "发动机"
+  },
+  {
+   "name": "wind",
+   "seconds": 4.0,
+   "often": "all the time, loops",
+   "what": "The air around the helmet; the game makes it grow with speed. It is what makes 200 km/h feel fast.",
+   "zh": "风"
+  },
+  {
+   "name": "tyre",
+   "seconds": 2.0,
+   "often": "many seconds in every bend, loops",
+   "what": "The rear wheel slides through a bend under control: rubber on asphalt. Exciting, never shrill, because it is heard all the time.",
+   "zh": "轮胎侧滑"
+  },
+  {
+   "name": "gravel",
+   "seconds": 2.5,
+   "often": "on sand, snow and grass, loops",
+   "what": "Wheels rolling fast over loose ground.",
+   "zh": "沙地雪地"
+  },
+  {
+   "name": "rain",
+   "seconds": 4.0,
+   "often": "on the rainy track, loops",
+   "what": "Rain on the helmet and on the wet road.",
+   "zh": "雨"
+  },
+  {
+   "name": "gear",
+   "seconds": 0.18,
+   "often": "every few seconds",
+   "what": "The rider shifts up a gear. Tiny, mechanical, satisfying.",
+   "zh": "换挡"
+  },
+  {
+   "name": "count",
+   "seconds": 0.5,
+   "often": "three times at the start of every race",
+   "what": "A start light goes on. Everybody holds their breath.",
+   "zh": "起跑灯"
+  },
+  {
+   "name": "go",
+   "seconds": 1.2,
+   "often": "at the start of every race",
+   "what": "Green! Off we go.",
+   "zh": "出发"
+  },
+  {
+   "name": "burst",
+   "seconds": 0.8,
+   "often": "every 5 to 10 seconds",
+   "what": "A good slide or stunt pays off: the bike shoots forward. The best feeling of the game.",
+   "zh": "冲刺"
+  },
+  {
+   "name": "draft",
+   "seconds": 0.6,
+   "often": "every 10 seconds",
+   "what": "You reach the calm air behind another bike and are pulled along.",
+   "zh": "尾流"
+  },
+  {
+   "name": "jump",
+   "seconds": 0.5,
+   "often": "every 20 seconds",
+   "what": "Wheels leave the ramp, weightless.",
+   "zh": "起跳"
+  },
+  {
+   "name": "land",
+   "seconds": 0.45,
+   "often": "every 20 seconds",
+   "what": "Both wheels touch down again, the springs take it.",
+   "zh": "落地",
+   "count": 2
+  },
+  {
+   "name": "stunt",
+   "seconds": 0.6,
+   "often": "every 20 seconds",
+   "what": "A trick in the air, a bold swing.",
+   "zh": "空中特技"
+  },
+  {
+   "name": "touch",
+   "seconds": 0.3,
+   "often": "every 10 seconds",
+   "what": "Two bikes rub shoulders. Light, no damage.",
+   "zh": "擦碰",
+   "count": 2
+  },
+  {
+   "name": "wall",
+   "seconds": 0.5,
+   "often": "now and then",
+   "what": "You brush along the wooden fence.",
+   "zh": "擦到护栏",
+   "count": 2
+  },
+  {
+   "name": "crash",
+   "seconds": 1.2,
+   "often": "now and then",
+   "what": "You fall off and slide along the ground. A fright, but comic rather than cruel; the rider gets up at once.",
+   "zh": "摔车"
+  },
+  {
+   "name": "up",
+   "seconds": 0.7,
+   "often": "after every fall",
+   "what": "Back on the bike, on we go.",
+   "zh": "重新上车"
+  },
+  {
+   "name": "pass",
+   "seconds": 0.5,
+   "often": "every 10 seconds",
+   "what": "You have overtaken somebody!",
+   "zh": "超车",
+   "count": 2
+  },
+  {
+   "name": "lap",
+   "seconds": 0.9,
+   "often": "every 50 seconds",
+   "what": "A new round begins.",
+   "zh": "新的一圈"
+  },
+  {
+   "name": "last",
+   "seconds": 1.8,
+   "often": "once in every race",
+   "what": "The last round. Now it counts.",
+   "zh": "最后一圈"
+  },
+  {
+   "name": "win",
+   "seconds": 3.0,
+   "often": "at the end of a race",
+   "what": "First over the line! The crowd on the fence is happy.",
+   "zh": "第一名"
+  },
+  {
+   "name": "done",
+   "seconds": 2.0,
+   "often": "at the end of a race",
+   "what": "Finished, not first. A friendly pat on the back.",
+   "zh": "到达终点"
+  },
+  {
+   "name": "join",
+   "seconds": 0.6,
+   "often": "when a friend comes into the online room",
+   "what": "Somebody arrives in the garage.",
+   "zh": "有人加入"
+  }
+ ],
+ "zh": "追风弯道"
+}

@@ -41,6 +41,8 @@ export class Rival {
     // The speed the next metres allow.
     let pace = 99;
     for (let q = 0; q <= 5; q++) pace = Math.min(pace, numberAt(t.pace, r.s + q * r.v * 0.09));
+    // Far ahead of the last person they take it easier, far behind they try harder: a race stays a race.
+    if (race.people.length) { const ahead = race.way(me) - Math.min(...race.people.map((p) => race.way(p))); pace *= 1 - clamp(ahead / 160, -0.4, 1) * [0.09, 0.07, 0.03][this.level]; }
     pace *= k.pace * Math.sqrt(r.bike.hold) * (1 + this.mood * 0.025);
     const free = r.v < pace - 0.6;
     const slope = lineBend(t, i), tight = Math.abs(slope) > 0.0085 && Math.abs(slope) < 0.045;

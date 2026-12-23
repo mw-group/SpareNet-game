@@ -109,11 +109,11 @@ class File:
         return len(self.mats) - 1
 
     def add(self, name, p, c, uv, f, mat):
-        """p, c (0 to 1, as seen), uv for every corner; f triangles, seen from above in the game when they turn clockwise there."""
+        """p, c (0 to 1, as seen), uv for every corner; f triangles, seen from above in the game when they turn the other way than a clock there."""
         if not len(f):
             return
         used, f = np.unique(np.asarray(f), return_inverse=True)
-        f = f.reshape(-1, 3)
+        f = f.reshape(-1, 3)[:, ::-1]
         p, c = np.asarray(p)[used], np.clip(np.asarray(c)[used], 0, 1)
         q = np.float32(p * [-1, 1, 1])  # the file is the mirror image of the stage
         lin = np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
@@ -147,8 +147,8 @@ class File:
 LOOK = {
     'cape': dict(tar='#5f636b', worn='#4a4d55', edge='#f4f1e6', dash='#f4f1e6', kerb=('#e2503c', '#f7f2e4'), verge='#8fb457', verge2='#c2b377', cloth='tar', ground='grass', fence='rail', fence_color=('#f2efe4', '#d5d2c6')),
     'cedar': dict(tar='#53585a', worn='#404547', edge='#dfe3d2', dash='#e8c860', kerb=('#3f7a55', '#e8ead8'), verge='#5a7a3e', verge2='#6d5b3c', cloth='tar', ground='grass', fence='wood', fence_color=('#8a6440', '#6e4e31')),
-    'mesa': dict(tar='#c98a58', worn='#a96f45', edge='#d79d6a', dash='#c98a58', kerb=('#d8b58a', '#b9774a'), verge='#d08e56', verge2='#b86f42', cloth='sand', ground='sand', fence='wood', fence_color=('#9a6a48', '#7c5338')),
-    'harbour': dict(tar='#3a4152', worn='#2f3546', edge='#c9d2e2', dash='#e8c24a', kerb=('#e8c24a', '#2c3140'), verge='#4a5060', verge2='#3f4555', cloth='tar', ground='plates', fence='wall', fence_color=('#7d8596', '#e0b43c')),
+    'mesa': dict(tar='#ecc896', worn='#cf9f6c', edge='#fbe6c0', dash='#ecc896', kerb=('#d8b58a', '#b9774a'), verge='#c9804a', verge2='#a85f38', cloth='sand', ground='sand', fence='wood', fence_color=('#9a6a48', '#7c5338')),
+    'harbour': dict(tar='#56607a', worn='#475069', edge='#c9d2e2', dash='#e8c24a', kerb=('#e8c24a', '#2c3140'), verge='#4a5060', verge2='#3f4555', cloth='tar', ground='plates', fence='wall', fence_color=('#7d8596', '#e0b43c')),
     'pass': dict(tar='#b9c6d8', worn='#97a6bd', edge='#d7e0ec', dash='#b9c6d8', kerb=('#d9523f', '#f4f7fb'), verge='#e9eff7', verge2='#d3deec', cloth='snow', ground='snow', fence='poles', fence_color=('#f3f7fc', '#d8e3f0')),
     'terraces': dict(tar='#6b665f', worn='#54504b', edge='#f6ebcf', dash='#f6ebcf', kerb=('#e39a35', '#f8efd8'), verge='#8bb04a', verge2='#b7a45a', cloth='tar', ground='grass', fence='stone', fence_color=('#b9a98c', '#988a70')),
 }
@@ -292,7 +292,7 @@ def road(t, f):
     plain = f.material('trim')
     both = f.material('fence', None, True)
     n = t.n
-    wet = {'wet': '#3c4350', 'dirt': '#b98a5e', 'snow': '#dfe8f3', 'road': k['tar']}
+    wet = {'wet': '#3c4350', 'dirt': '#d9ae78', 'snow': '#dfe8f3', 'road': k['tar']}
     for start in range(0, n, CHUNK):
         rows = np.arange(start, min(n, start + CHUNK) + 1)
         half = rows[::2] if (len(rows) - 1) % 2 == 0 else np.concatenate([rows[:-1:2], rows[-1:]])

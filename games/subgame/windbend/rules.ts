@@ -4,7 +4,7 @@
 // A rider is moved by a Hands record and nothing else. Who fills it in is none of the rules' business: a player
 // (hands.ts), the computer (rival.ts) or another machine, whose riders are not moved here at all but told (Told).
 
-import { gap, GRIP, groundAt, markAt, PULL, wrap, type Mark, type Track } from './track';
+import { gap, GRIP, groundAt, markAt, numberAt, PULL, wrap, type Mark, type Track } from './track';
 
 export const TICK = 1 / 60;
 const G = 9.8;
@@ -94,6 +94,8 @@ export interface Rider {
   hands: Hands;
   /** Was the throttle opened at the right moment before the start? */
   ready: number;
+  /** Seconds since the rider last steered. */
+  idle: number;
 }
 
 /** What another machine says about its rider. */
@@ -119,6 +121,8 @@ export class Race {
   readonly riders: Rider[] = [];
   /** Riders that another machine moves. */
   readonly told = new Set<number>();
+  /** Riders that people steer: the computer's riders wait for them a little when far ahead. */
+  people: number[] = [];
   news: News[] = [];
 
   readonly track: Track;
@@ -128,7 +132,7 @@ export class Race {
     bikes.forEach((id, i) => {
       // Two in a row, a little apart, behind the line.
       const back = 7 + i * 4.2, m = markAt(track, -back);
-      this.riders.push({ bike: BIKES[id], s: wrap(-back, track.length), d: (i % 2 ? 1 : -1) * m.half * 0.4, v: 0, yaw: 0, lean: 0, up: 0, vy: 0, air: 0, shove: 0, slide: 0, out: 0, charge: 0, burst: 0, draft: 0, stunt: 0, down: 0, safe: 0, shake: 0, off: false, lap: 0, laps: [], time: 0, help: helps[i] ?? 0, hands: IDLE, ready: 0 });
+      this.riders.push({ bike: BIKES[id], s: wrap(-back, track.length), d: (i % 2 ? 1 : -1) * m.half * 0.4, v: 0, yaw: 0, lean: 0, up: 0, vy: 0, air: 0, shove: 0, slide: 0, out: 0, charge: 0, burst: 0, draft: 0, stunt: 0, down: 0, safe: 0, shake: 0, off: false, lap: 0, laps: [], time: 0, help: helps[i] ?? 0, hands: IDLE, ready: 0, idle: 0 });
     });
   }
 
@@ -152,7 +156,16 @@ export class Race {
   private ride(r: Rider, i: number, want: Hands): void {
     const t = this.track, dt = TICK, m = markAt(t, r.s), say = (n: News): void => { this.news.push(n); };
     // After the finish the bike rolls on by itself.
-    const h = r.time ? { ...want, gas: Math.min(want.gas, 0.45), slide: false } : want;
+    let h = r.time ? { ...want, gas: Math.min(want.gas, 0.45), slide: false } : want;
+    // The riding aid also takes the speed out before a bend that would be too sharp for it.
+    if (r.help && this.time > 0 && !r.air && !r.down) {
+      let pace = 99;
+      for (let k = 1; k < 5; k++) pace = Math.min(pace, numberAt(t.pace, r.s + r.v * k * 0.14));
+      // Who does not steer at all is taken home safely, but slowly.
+      r.idle = Math.abs(want.steer) > 0.1 ? 0 : r.idle + dt;
+      const fast = r.v - pace * Math.sqrt(r.bike.hold) * (0.96 - 0.2 * clamp(r.idle - 2, 0, 1));
+      if (fast > 0) h = { ...h, gas: Math.min(h.gas, clamp(1 - fast * 0.5, 0, 1)), brake: Math.max(h.brake, clamp((fast - 1.5) * 0.22, 0, 0.9)) };
+    }
     r.hands = h;
     r.safe = Math.max(0, r.safe - dt); r.shake = Math.max(0, r.shake - dt); r.burst = Math.max(0, r.burst - dt);
     if (this.time < 0) {
@@ -185,11 +198,12 @@ export class Race {
     // ── lean and bend ──
     let steer = clamp(h.steer, -1, 1);
     const sharp = sharpest(b, r.v, grip, r.slide !== 0);
-    // The helping hand: the bike follows a part of the bend by itself and turns away from the fence.
-    if (r.help && !r.air) {
-      const ahead = markAt(t, r.s + r.v * 0.22), along = clamp((ahead.bend - r.yaw * 0.012) / sharp, -1, 1);
-      steer = clamp(steer * (1 - 0.25 * r.help) + along * 0.62 * r.help * (steer * along < -0.05 ? 0.35 : 1), -1, 1);
-      if (away > -1.4) steer = clamp(steer - Math.sign(r.d) * r.help * clamp((away + 1.4) * 0.3, 0, 0.5), -1, 1);
+    // The helping hand: the bike follows most of the bend by itself, the rider says how far to the side it should
+    // point, and it turns away from the fence. In a slide the rider has it alone.
+    if (r.help && !r.air && !r.slide) {
+      const ahead = markAt(t, r.s + r.v * 0.2), point = steer * 0.34 - (away > -1.6 ? Math.sign(r.d) * clamp((away + 1.6) * 0.09, 0, 0.26) : 0);
+      const own = (ahead.bend * 0.62 + ((point - r.yaw) * 2.6) / Math.max(r.v, 9)) / sharp;
+      steer = clamp(steer * (1 - r.help) + own * r.help, -1, 1);
     }
     if (r.slide && !r.time) steer = clamp(r.slide * 0.62 + steer * 0.55, -1, 1);
     const goal = steer * LEAN * clamp(r.v / 16, 0.12, 1), rate = ((b.tilt * Math.PI) / 180) * (1.12 - 0.42 * clamp(r.v / 60, 0, 1)) * (r.air ? 0.25 : 1);
@@ -259,7 +273,7 @@ export class Race {
     r.d = side * end;
     if (hit <= 0) return;
     const hard = clamp(hit / 14, 0, 1);
-    if (hit > 13.5 && r.v > 24 && !r.safe) { this.fall(r, i); return; }
+    if (hit > (r.help ? 17 : 13.5) && r.v > 24 && !r.safe) { this.fall(r, i); return; }
     if (hard > 0.05) this.news.push({ what: 'wall', rider: i, hard });
     r.v *= 1 - 0.35 * hard; r.yaw = -side * 0.06 - r.yaw * 0.12; r.shove = -side * (1 + 4 * hard);
     if (r.slide) this.end(r, i, true);
