@@ -5,6 +5,8 @@ import { HOLES } from './holes';
 import * as FX from './effects';
 import { BLUE, clamp, CREAM, easeBack, easeIn, GOLD, GREEN, GREY, Group, INK, L, mix, PLUM, RED, Stage } from './kit';
 import { belt, brick, COATS, door, drum, honey, look, pit, puddle, tape, towel, train, type Part } from './look';
+import { Ghosts, listen, mateName, Sheet, tags } from './friends';
+import { party as current, tidy } from './party';
 import { Panel, progress, room, showHelp, startMusic, total } from './pieces';
 import { after, BOX, pointsOf, POWERS, shoot, SPARE, starsOf, startOf, step, STEP, trainAt, TURNS, type Box, type Coat, type Roll } from './rules';
 import { hear } from './sounds';
@@ -20,12 +22,14 @@ const EXTRA = 3;
 export function playScene(ctx: Ctx, data?: unknown): void {
   const s = new Stage(ctx);
   startMusic(ctx);
-  const index = (data as { hole: number }).hole;
+  // With friends the round says which hole it is; without, the one that was chosen.
+  const party = (data as { friends?: boolean }).friends ? current() : null, online = !!party?.room, built = party?.k ?? 0;
+  const index = party?.hole ?? (data as { hole: number }).hole;
   const hole = HOLES[index - 1];
   const saved = progress(ctx);
   const sound = (name: string, volume = 1, rate = 1): void => hear(ctx, name, { volume: volume, rate: rate });
-  let state = startOf(hole);
-  let strokes = 0;
+  let state = party ? party.man.state : startOf(hole);
+  let strokes = party ? party.man.strokes : 0;
   let limit = hole.par + SPARE;
   let roll: Roll | null = null;
   let busy = false;
@@ -106,7 +110,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
 
   // ── head-up display ──
   s.pic('bar', 0, HUD_Y + 14, L.hud - 2);
-  s.sign(-252, HUD_Y + 8, s.say('hole', index), 32, CREAM, L.hud);
+  s.sign(-252, HUD_Y + 8, party ? s.say('holeOf', `${party.k + 1} / ${party.holes.length}`) : s.say('hole', index), 32, CREAM, L.hud);
   s.text(-84, HUD_Y + 6, s.say('par', hole.par), 29, CREAM, L.hud);
   const strokeText = s.sign(100, HUD_Y + 8, s.say('strokes', 0), 31, GOLD, L.hud);
   const showStrokes = (): void => strokeText.setText(s.say('strokes', `${strokes} / ${limit}`));
@@ -116,7 +120,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
   const chip = s.skin('chip', 0, -508, 440, 60, L.hud);
   const chipDot = (Object.keys(COATS) as Coat[]).map((c) => ({ coat: c, art: new Group(ctx, look('ball-' + c), -188, -508, L.hud + 1) }));
   const chipText = s.text(20, -508, '', 27, INK, L.hud + 1);
-  s.text(0, -574, s.say('tip' + index), 27, CREAM, L.hud);
+  const tip = s.text(0, -574, s.say('tip' + index), 27, CREAM, L.hud);
 
   // ── the ball ──
   const balls = (Object.keys(COATS) as Coat[]).map((c) => ({ coat: c, art: new Group(ctx, look('ball-' + c), 0, 0, L.ball) }));
@@ -184,6 +188,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
     showStrokes();
     sound('hit', clamp(0.35 + (power / POWERS) * 0.65, 0.35, 1));
     s.fx.burst(FX.shot, state.x, state.y);
+    party?.stroke(state, turn, power);
     roll = shoot(state, turn, power);
     was = { x: roll.x, y: roll.y };
   };
@@ -213,8 +218,8 @@ export function playScene(ctx: Ctx, data?: unknown): void {
     });
   };
   s.each((dt) => {
-    rush.on = !!roll && !covered && Math.hypot(roll.vx, roll.vy) > 260;
-    if (!roll || covered) return;
+    rush.on = !!roll && (!covered || online) && Math.hypot(roll.vx, roll.vy) > 260;
+    if (!roll || (covered && !online)) return;
     debt = Math.min(debt + dt, 0.1);
     while (debt >= STEP && !roll.end) { debt -= STEP; was = { x: roll.x, y: roll.y }; step(hole, roll); if (roll.news) news(roll); }
     const jump = Math.hypot(roll.x - was.x, roll.y - was.y) > 20, k = roll.end || jump ? 1 : debt / STEP;
@@ -236,10 +241,14 @@ export function playScene(ctx: Ctx, data?: unknown): void {
       await s.run(0.22, (k) => { size = 1 - 0.6 * k; showBall(mix(x, hole.cup[0], k), mix(y, hole.cup[1], k), r.coat); });
       size = 0.01;
       showBall(hole.cup[0], hole.cup[1], r.coat);
+      if (party) { state = after(state, r); void carded(strokes, word(strokes)); return; }
       void won();
       return;
     }
-    state = after(state, r);
+    state = party ? tidy(after(state, r)) : after(state, r);
+    // Told at once, before the little scene at the pit.
+    const out = strokes >= limit;
+    if (party && !out) party.lie(state, r.end);
     if (r.end === 'pit') {
       sound('pit');
       s.fx.burst(FX.fell, x, y);
@@ -249,7 +258,8 @@ export function playScene(ctx: Ctx, data?: unknown): void {
       size = 1;
     }
     showBall(state.x, state.y, state.coat);
-    if (strokes >= limit) { void lost(); return; }
+    if (party && !out && !online) { pass(); return; }
+    if (out) { if (party) void carded(limit + 1, 'lost'); else void lost(); return; }
     busy = false;
     ready.y = -100;
   };
@@ -260,7 +270,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
     const p = ctx.input.pointer;
     const released = !p.down && wasDown;
     wasDown = p.down;
-    if (busy || covered) { from = null; hideAim(); return; }
+    if (busy || covered || (online && party!.room!.now() < party!.began)) { from = null; hideAim(); return; }
     if (p.pressed && p.down && p.y < HUD_Y - 70) { from = { x: p.x, y: p.y }; keys = false; }
     if (from) {
       const dx = from.x - p.x, dy = from.y - p.y, d = Math.hypot(dx, dy);
@@ -291,7 +301,9 @@ export function playScene(ctx: Ctx, data?: unknown): void {
 
   // ── panels ──
   const go = (n: number): void => { ctx.platform.event('level_start', { level: n }); ctx.goto('play', { hole: n }); };
+  let menu: Panel | null = null;
   const pause = (): void => {
+    if (party) { if (!sheet && !menu) friendsMenu(); return; }
     if (covered || size < 0.9) return;
     covered = true;
     const p = new Panel(s, 640, s.say('paused'));
@@ -300,6 +312,69 @@ export function playScene(ctx: Ctx, data?: unknown): void {
     p.button(0, -60, 420, 80, s.say('again'), GREEN, 'again', () => go(index));
     p.button(0, -170, 420, 80, s.say('toHoles'), GREEN, 'holes', () => ctx.goto('holes'));
   };
+
+  const word = (n: number): string => (n === 1 ? 'ace' : n < hole.par ? 'under' : n === hole.par ? 'even' : 'over');
+
+  // ── with friends ──
+  let sheet: Sheet | null = null, quiet = 0;
+  const ghosts = party ? new Ghosts(s, party, hole) : null;
+  const row = party ? tags(s, party) : null;
+  const friendsMenu = (): void => {
+    covered = true;
+    const p = menu = new Panel(s, online ? 520 : 560, s.say(online ? 'menu' : 'paused')), shut = (): void => { p.close(); menu = null; covered = false; };
+    p.button(0, 130, 420, 92, s.say('goOn'), RED, 'resume', shut);
+    p.button(0, 10, 420, 80, s.say('help'), GREEN, 'help', () => { shut(); if (!sheet) { covered = true; showHelp(s, () => { covered = !!sheet; }); } });
+    p.button(0, -100, 420, 80, s.say(online ? 'leave' : 'toTitle'), GREEN, 'leave', () => { party!.room?.leave(); ctx.goto('title'); });
+    if (online) p.text(0, -190, s.say('goesOn'), 25, GREY);
+  };
+  /** The own card is written; what follows depends on the others. */
+  const carded = async (score: number, how: string): Promise<void> => {
+    busy = true;
+    ready.y = 5000;
+    party!.card(score);
+    if (size < 0.9) showBall(5000, 5000, state.coat);
+    sound(how === 'lost' || how === 'timeUp' ? 'lose' : 'win', 0.7);
+    s.shout(0, 60, s.say(how), 56, CREAM, 1.1);
+    if (!online) { await s.run(1.5, () => undefined); if (!party!.complete) pass(); return; }
+    tip.setText(s.say(how === 'lost' ? 'outWait' : how === 'timeUp' ? 'timeWait' : 'inWait'));
+  };
+  /** One device: the next player's ball. */
+  const pass = (): void => {
+    party!.man.state = state;
+    party!.pass();
+    state = party!.man.state;
+    strokes = party!.man.strokes;
+    size = 1;
+    showStrokes();
+    showBall(state.x, state.y, state.coat);
+    ghosts!.rest();
+    s.shout(0, 60, s.say('turnOf', mateName(s, party!, party!.man)), 50, CREAM, 0.8);
+    busy = false;
+    ready.y = -100;
+  };
+  if (party) {
+    listen(s, party, ghosts!, (key) => tip.setText(s.say(key)));
+    if (party.done(party.man)) { busy = true; size = 0.01; showBall(5000, 5000, state.coat); ready.y = 5000; tip.setText(s.say('inWait')); }
+    s.shout(0, 60, online ? s.say('holeOf', party.k + 1) : s.say('turnOf', mateName(s, party, party.man)), 60, CREAM, 0.9);
+    s.each((dt) => {
+      party.tick();
+      if (party.k !== built) { ctx.goto('play', { friends: true }); return; }
+      ghosts!.busy = !!roll || size < 0.9;
+      ghosts!.step(dt);
+      row!(dt);
+      // After a reload the strokes so far arrive a moment after the scene was built.
+      if (!roll && !busy && strokes !== party.man.strokes) { state = party.man.state; strokes = party.man.strokes; showStrokes(); showBall(state.x, state.y, state.coat); }
+      const mine = party.done(party.man);
+      if (online && mine && !busy) { busy = true; from = null; hideAim(); showBall(5000, 5000, state.coat); tip.setText(s.say('inWait')); }
+      if (online && !mine && !roll && !busy && party.left <= 0) { from = null; hideAim(); void carded(limit + 1, 'timeUp'); }
+      if (!party.complete || sheet) return;
+      // Everybody is in: a breath, then the score sheet.
+      if ((quiet += dt) < 1.4) return;
+      menu?.close(); menu = null;
+      covered = true;
+      sheet = new Sheet(s, party);
+    });
+  }
 
   const won = async (): Promise<void> => {
     const stars = starsOf(hole, strokes), points = pointsOf(hole, strokes);
@@ -315,8 +390,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
     await s.run(0.7, () => undefined);
     sound('win');
     const last = index === HOLES.length;
-    const word = strokes === 1 ? 'ace' : strokes < hole.par ? 'under' : strokes === hole.par ? 'even' : 'over';
-    const p = new Panel(s, 680, s.say(word));
+    const p = new Panel(s, 680, s.say(word(strokes)));
     for (let i = 0; i < 3; i++) {
       const x = (i - 1) * 140, y = 200 + (i === 1 ? 24 : 0);
       p.art(look('nostar'), x, y, 1.9);
@@ -361,8 +435,8 @@ export function playScene(ctx: Ctx, data?: unknown): void {
     p.button(0, offered ? -120 : -60, 420, 80, s.say('toHoles'), GREEN, 'holes', () => { give(); ctx.goto('holes'); });
   };
 
-  if (index === 1 && !saved.seen) {
+  if ((index === 1 || party) && !saved.seen) {
     covered = true;
-    showHelp(s, () => { covered = false; saved.seen = true; ctx.save.set('progress', saved); });
+    showHelp(s, () => { covered = !!sheet; saved.seen = true; ctx.save.set('progress', saved); });
   }
 }

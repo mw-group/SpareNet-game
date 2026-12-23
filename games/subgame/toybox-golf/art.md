@@ -23,3 +23,10 @@
 一首曲子 `toys`。
 
 声音由 Codex 按 `../art-tool/sound/briefs/toybox-golf.json` 里写的需求设计，全部由 `sound/make.py` 算出来，没有素材。改需求或要求改进：`../art-tool/sound/README.md`。播放用 `sounds.ts` 的 `hear()`，常响的音效有几个变化，自动换着放。
+
+## 和朋友玩
+
+- `party.ts` 不画任何东西：轮到谁、每洞的杆数、联机时说什么。每台机器只决定自己的球停在哪里，再告诉别人；别人的球只是照着再滚一遍给人看，所以网络再慢也不会改变成绩。
+- `friends.ts` 是看得见的部分：选择页、输入房间号、房间、别人的淡色球、记分表。
+- 图：`pals`（标题按钮）、`one-device`、`online`、`peg-red`；蓝、绿、黄小钉由 `make-colours.py` 从红色变来。
+- 时间：第一个人进洞后其他人还有 45 秒，一洞最长 165 秒；超时记为杆数上限加一。

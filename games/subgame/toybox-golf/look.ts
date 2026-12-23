@@ -14,6 +14,7 @@ export const SIZES: Record<string, [width: number, height: number]> = {
   water: [160, 110], honey: [160, 110], tape: [160, 90], poles: [36, 50], pit: [180, 120], belt: [180, 130], door: [180, 34],
   star: [54, 54], nostar: [54, 54], panel: [360, 360], banner: [460, 104], tile: [240, 138], chip: [300, 60],
   'btn-red': [270, 92], 'btn-green': [270, 92], 'btn-blue': [270, 92], 'btn-plum': [270, 92], 'btn-yellow': [270, 92], 'btn-menu': [76, 76],
+  pals: [92, 92], 'peg-red': [44, 60], 'peg-blue': [44, 60], 'peg-green': [44, 60], 'peg-yellow': [44, 60], 'one-device': [132, 112], online: [132, 112],
 };
 
 /** How much of each edge stays as it is when a picture is stretched: left, top, right, bottom. */

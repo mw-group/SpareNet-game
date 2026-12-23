@@ -55,9 +55,11 @@ export class Panel {
     return a;
   }
 
-  sign(x: number, y: number, text: string, size: number, color = INK): void {
-    this.parts.push(this.s.sign(x, y, text, size, color, L.panel + 1));
+  sign(x: number, y: number, text: string, size: number, color = INK, layer = L.panel + 1): void {
+    this.parts.push(this.s.sign(x, y, text, size, color, layer));
   }
+
+  add(a: Actor): void { this.parts.push(a); }
 
   art(parts: Part[], x: number, y: number, scale = 1): Group {
     const g = new Group(this.s.ctx, parts, x, y, L.panel + 1);

@@ -5,7 +5,10 @@
       "Pull back, then let go. The further you pull, the harder the shot.",
       "The ball carries what it rolls through. Water makes it slide three times as far. Honey makes it slow, sticks it to walls and holds it on belts. Magnetic tape lets magnets pull it.",
       "A towel wipes the ball clean.",
-      "Buttons open doors, pipes lead behind walls, and trains move only while the ball rolls. Mind the pits."
+      "Buttons open doors, pipes lead behind walls, and trains move only while the ball rolls. Mind the pits.",
+      "With friends on one device, 2 to 4 players take turns on the same board. The peg above a ball shows whose it is. Balls never touch each other, and opened doors stay open for everybody.",
+      "Online, 2 to 4 friends play the same hole at the same time, each on their own board; the others' balls look pale. Open a room and tell your friends the code, or send them the link. Once somebody is in, the others have 45 seconds left.",
+      "A round has 3, 6 or 9 holes. Whoever needs the fewest strokes in all wins."
     ],
     "controls": [
       {
@@ -36,7 +39,10 @@
       "引っぱってはなすと打てます。長く引くほど強くなります。",
       "ボールは通ったものを身につけます。水で3倍遠くまですべり、はちみつでゆっくりになって壁にくっつき、ベルトにも流されません。磁石テープは磁石に引きよせられます。",
       "タオルでふくと元にもどります。",
-      "ボタンでとびらが開き、土管は壁の向こうへ続きます。列車はボールが転がる間だけ動きます。穴に注意しましょう。"
+      "ボタンでとびらが開き、土管は壁の向こうへ続きます。列車はボールが転がる間だけ動きます。穴に注意しましょう。",
+      "「みんなで遊ぶ」では、1台で2～4人が同じコースを順番に打ちます。ボールの上のピンの色で、だれのボールか分かります。ボールどうしはぶつからず、開いたとびらはみんなに開いたままです。",
+      "オンラインでは2～4人が同じホールを同時に打ちます。コースは一人ずつ別で、ほかの人のボールはうすく見えます。部屋を作って、コードかリンクを友だちに送りましょう。だれかがカップインすると、ほかの人の残り時間は45秒です。",
+      "1ラウンドは3、6、9ホール。合計の打数がいちばん少ない人の勝ちです。"
     ],
     "controls": [
       {
@@ -67,7 +73,10 @@
       "往后拉再松手就能击球，拉得越远打得越重。",
       "球会带上滚过的东西：水让它滑出三倍远；蜂蜜让它变慢、碰墙粘住，传送带也推不动；磁带让它被磁铁吸过去。",
       "毛巾能把球擦干净。",
-      "按钮能开门，管子通到墙后，火车只在球滚动时才动。小心别掉进坑里。"
+      "按钮能开门，管子通到墙后，火车只在球滚动时才动。小心别掉进坑里。",
+      "“和朋友玩”里，一台设备上 2 到 4 人轮流打同一个场地。球上方的小钉颜色表示是谁的球。球与球不会相撞，打开的门对所有人都一直开着。",
+      "联机时 2 到 4 人同时打同一洞，各打各的场地，别人的球显示得淡一些。开一个房间，把房间号或链接发给朋友。有人进洞后，其他人还有 45 秒。",
+      "一轮可选 3、6、9 洞，总杆数最少的人获胜。"
     ],
     "controls": [
       {

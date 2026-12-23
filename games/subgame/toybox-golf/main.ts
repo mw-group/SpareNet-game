@@ -8,11 +8,14 @@
 // kit.ts     colours, animation and buttons
 // pieces.ts  the room, panels, help and the saved progress
 // play.ts    the game scene
+// party.ts   a round with friends: turns, cards, what goes over the network, without any drawing
+// friends.ts what is seen of it: the choice, the room, the others' balls, the score sheet
 // main.ts    the title, the list of holes, and the game itself
 
 import { defineGame, type Ctx } from '../../../engine/api/core';
+import { codeScene, friendsScene, invitation, roomScene } from './friends';
 import { HOLES } from './holes';
-import { BLUE, CREAM, easeBack, GREY, Group, H, INK, L, PLUM, RED, Stage, W } from './kit';
+import { BLUE, CREAM, easeBack, GREEN, GREY, Group, H, INK, L, PLUM, RED, Stage, W } from './kit';
 import { brick, honey, IMAGES, look, puddle, tape } from './look';
 import { dust, nextHole, progress, room, showHelp, startMusic, total } from './pieces';
 import { playScene } from './play';
@@ -24,6 +27,8 @@ const start = (ctx: Ctx, hole: number): void => {
 };
 
 function titleScene(ctx: Ctx): void {
+  const code = invitation(ctx);
+  if (code) { ctx.goto('room', { code: code }); return; }
   const s = new Stage(ctx);
   startMusic(ctx);
   s.pic('bg-title', 0, 0, L.back);
@@ -54,11 +59,13 @@ function titleScene(ctx: Ctx): void {
   s.caption(0, 400, s.say('subtitle'), 29, L.hud);
 
   const hole = nextHole(saved);
-  s.button(0, -220, 460, 110, s.say('play', hole), RED, L.hud, 'start', () => start(ctx, hole));
-  s.button(0, -346, 460, 88, s.say('holes'), BLUE, L.hud, 'holes', () => ctx.goto('holes'));
-  s.button(-119, -458, 222, 80, s.say('help'), PLUM, L.hud, 'help', () => showHelp(s, () => undefined));
-  s.button(119, -458, 222, 80, s.say('ranking'), PLUM, L.hud, 'ranking', () => ctx.platform.rank.show());
-  s.text(0, -546, s.say('total', total(saved)), 29, CREAM, L.hud);
+  s.button(0, -214, 460, 110, s.say('play', hole), RED, L.hud, 'start', () => start(ctx, hole));
+  s.button(0, -340, 460, 92, s.say('friends'), BLUE, L.hud, 'friends', () => ctx.goto('friends'));
+  s.pic('pals', -190, -330, L.hud + 1);
+  s.button(0, -452, 460, 80, s.say('holes'), GREEN, L.hud, 'holes', () => ctx.goto('holes'));
+  s.button(-119, -550, 222, 80, s.say('help'), PLUM, L.hud, 'help', () => showHelp(s, () => undefined));
+  s.button(119, -550, 222, 80, s.say('ranking'), PLUM, L.hud, 'ranking', () => ctx.platform.rank.show());
+  s.text(0, -622, s.say('total', total(saved)), 29, CREAM, L.hud);
 }
 
 function holesScene(ctx: Ctx): void {
@@ -108,5 +115,8 @@ export default defineGame({
     title: { enter: titleScene, controls: 'none' },
     holes: { enter: holesScene, controls: 'none' },
     play: { enter: playScene, controls: 'none' },
+    friends: { enter: friendsScene, controls: 'none' },
+    code: { enter: codeScene, controls: 'none' },
+    room: { enter: roomScene, controls: 'none' },
   },
 });

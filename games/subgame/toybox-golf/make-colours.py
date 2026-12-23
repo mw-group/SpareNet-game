@@ -12,3 +12,5 @@ for name, to in (('green', c.GREEN), ('blue', c.BLUE), ('plum', c.PURPLE), ('yel
     c.colour('btn-red', 'btn-' + name, to)
 c.dull('star', 'nostar', (214, 224, 238))
 c.stripes('poles', 36, 50, [(12, '#e5383b'), (1, '#dfe5ee'), (12, '#2f6fe0')], True)
+for name, to in (('green', c.GREEN), ('blue', c.BLUE), ('yellow', c.YELLOW)):
+    c.colour('peg-red', 'peg-' + name, to)

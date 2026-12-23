@@ -172,7 +172,7 @@ export class Stage {
   sign(x: number, y: number, text: string, size: number, color: string, layer: number): Actor {
     return this.ctx.world.spawn({ x: x, y: y, layer: layer, text: {
       text: text, size: size, color: color, font: this.lang === 'zh' && /[^\x20-\x7e]/.test(text) ? 'sign-zh' : 'sign', align: 'center',
-      ...(color === INK || color === GREY ? {} : { outline: { color: EDGE, width: Math.max(2, Math.round(size / 12)) }, shadow: { color: '#0e1530aa', dy: -Math.max(2, Math.round(size / 16)), blur: 2 } }),
+      ...(color !== CREAM && color !== GOLD ? {} : { outline: { color: EDGE, width: Math.max(2, Math.round(size / 12)) }, shadow: { color: '#0e1530aa', dy: -Math.max(2, Math.round(size / 16)), blur: 2 } }),
     } });
   }
 

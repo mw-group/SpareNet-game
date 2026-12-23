@@ -518,6 +518,42 @@
    "prompt": "A miniature golf course built from bright red, blue, yellow and green plastic toy bricks on a cream building plate, seen from above at a slight angle, a golf ball covered in golden honey rolling towards a hole with a small red flag, a blue water puddle, a small orange toy train, a pink toy drum, soft daylight in a playroom, a wide picture. No people. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo.",
    "plain": true,
    "transparent": false
+  },
+  {
+   "name": "pals",
+   "file": "assets/pals.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "Two round glossy golf balls leaning against each other like good friends, one ivory with a red ribbon band round it, one ivory with a blue ribbon band round it, a tiny yellow flag on a stick behind them. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "peg-red",
+   "file": "assets/peg-red.png",
+   "size": [
+    44,
+    60
+   ],
+   "prompt": "One small glossy red plastic marker pin standing upright, seen exactly from the front: a round ball head on a short cone that narrows to a point at the bottom, like a playing piece of a board game. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "one-device",
+   "file": "assets/one-device.png",
+   "size": [
+    132,
+    112
+   ],
+   "prompt": "One toy tablet with a thick blue plastic frame lying a little tilted, its blank cream screen showing only a small green golf cup, four small glossy balls in red, blue, green and yellow sitting along its lower edge. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "online",
+   "file": "assets/online.png",
+   "size": [
+    132,
+    112
+   ],
+   "prompt": "Two toy tablets with thick plastic frames, one red and one blue, standing side by side with a gap between them, blank cream screens, joined by an arc of five small glowing golden balls above them. Only this object, no people, no scenery. Style: polished 3D toy render for a casual mobile game, thick glossy plastic and soft cloth, cheerful clean colours, soft daylight from the upper left, gentle highlights, clean edges. No text, no letters, no numbers, no logo."
   }
  ]
 }
