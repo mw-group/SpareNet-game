@@ -15,6 +15,7 @@ import { Figure } from './figure';
 import { COLORS, IMAGES, LACQUER, stageOf, TINT, type StageId } from './look';
 import { Fight, FULL_HP, FULL_METER, KEY, type Fig, type Happening, type Shot } from './rules';
 import { BUTTONS, HOW, LEVELS, ROLES, TEXT, THEATRE, type Words } from './words';
+import { hear, MUSIC, SOUNDS } from './sounds';
 
 const W = 960, H = 540;
 /** The floor of the stage, and how far the view may move to either side. */
@@ -32,8 +33,6 @@ const FONTS = {
   title: { ja: 'fonts/title.ttf', en: 'fonts/sign.ttf', zh: 'fonts/title-zh.ttf' },
 };
 
-const SOUNDS = ['light', 'heavy', 'big', 'guard', 'swing', 'whoosh', 'jump', 'land', 'dash', 'grab', 'slam', 'shot', 'burst', 'super', 'ko', 'gong', 'clap', 'tap', 'win', 'lose'] as const;
-type Sound = (typeof SOUNDS)[number];
 
 // ───────── Small helpers ─────────
 
@@ -117,7 +116,7 @@ class Show {
     this.draw(1);
   }
 
-  private play(name: Sound, volume = 0.7, rate = 1): void { if (!this.quiet) this.ctx.audio.play(name, { volume, rate }); }
+  private play(name: string, volume = 0.7, rate = 1): void { if (!this.quiet) hear(this.ctx, name, { volume, rate }); }
 
   /** Call after every step of the fight. */
   after(): void {
@@ -275,7 +274,7 @@ class Focus {
         const a = (q.x - from.x) * dx + (q.y - from.y) * dy, b = Math.abs((q.x - from.x) * dy) + Math.abs((q.y - from.y) * dx);
         if (n !== this.at && a > 8 && a + b * 2 < cost) { cost = a + b * 2; best = n; }
       });
-      if (best >= 0) { this.at = best; this.ctx.audio.play('tap', { volume: 0.25, rate: 1.3 }); this.show(); }
+      if (best >= 0) { this.at = best; hear(this.ctx, 'tap', { volume: 0.25, rate: 1.3 }); this.show(); }
     }
     if (PLAYERS.some((p) => i.pressed(p.light) || i.pressed(p.special)) || i.pressed('ok')) {
       if (!this.used) { this.used = true; this.show(); return false; }
@@ -289,7 +288,7 @@ class Focus {
 /** A button that both the finger and the keys can press. */
 function choice(ctx: Ctx, items: Item[], x: number, y: number, w: number, h: number, label: string, act: () => void, style?: string): void {
   skin(ctx, LACQUER).button({ x, y, width: w, height: h, label, style, layer: 110, onTap: act });
-  items.push({ x, y, w, h, act: () => { ctx.audio.play('tap', { volume: 0.5 }); act(); } });
+  items.push({ x, y, w, h, act: () => { hear(ctx, 'tap', { volume: 0.5 }); act(); } });
 }
 
 // ───────── Title ─────────
@@ -384,7 +383,7 @@ const select = {
     write(ctx, 0, 226, head[lang], 38, { color: COLORS.gold, font: 'title' });
     ORDER.forEach((id, i) => {
       const x = (i - 1.5) * 222, act = (): void => {
-        ctx.audio.play('clap', { volume: 0.5 });
+        hear(ctx, 'clap', { volume: 0.5 });
         if (mode === 'ladder') { ctx.save.set('karakuri.level', level); ctx.goto('board', newRun(id, level)); }
         else if (!first) ctx.goto('select', { mode, first: id });
         else ctx.goto('play', { mode, a: first, b: id, level: 0, stage: mode === 'train' ? 'theatre' : id } satisfies PlayData);
@@ -676,7 +675,7 @@ function finish(ctx: Ctx, l: Live, lang: Lang): void {
       // Health kept and rounds not given away count, harder computers more.
       const gain = Math.round((1000 + f.figs[0].hp + (f.figs[1].wins === 0 ? 500 : 0)) * (1 + d.level * 0.5)), total = run.score + gain;
       line = TEXT.score[lang]; score = total;
-      ctx.audio.play('win', { volume: 0.7 });
+      hear(ctx, 'win', { volume: 0.7 });
       l.show.confetti(ctx.camera.x);
       if (run.at === run.foes.length - 1) {
         head = TEXT.champion[lang];
@@ -688,13 +687,13 @@ function finish(ctx: Ctx, l: Live, lang: Lang): void {
       } else add(0, 30, 260, TEXT.next[lang], () => void ctx.platform.ads.break().then(() => ctx.goto('board', { ...run, at: run.at + 1, score: total })), 'primary');
     } else {
       line = f.winner === 2 ? '' : TEXT.lost[lang];
-      ctx.audio.play('lose', { volume: 0.6 });
+      hear(ctx, 'lose', { volume: 0.6 });
       if (run.score > ctx.save.get<number>('karakuri.best', 0)) ctx.save.set('karakuri.best', run.score);
       add(-130, 30, 240, TEXT.again[lang], again, 'primary');
       add(130, 30, 230, TEXT.toTitle[lang], () => { ctx.platform.event('game_over', { score: run.score, level: d.level + 1 }); if (run.score) ctx.platform.rank.submit(run.score); ctx.goto('title'); });
     }
   } else {
-    ctx.audio.play('win', { volume: 0.7 });
+    hear(ctx, 'win', { volume: 0.7 });
     l.show.confetti(ctx.camera.x);
     add(-196, 74, 170, TEXT.again[lang], again, 'primary');
     add(8, 74, 216, TEXT.other[lang], () => ctx.goto('select', { mode: d.mode }));
@@ -715,8 +714,8 @@ export default defineGame({
   screen: { width: W, height: H, orientation: 'landscape' },
   assets: {
     images: IMAGES,
-    sounds: Object.fromEntries(SOUNDS.map((n) => [n, `${n}.wav`])),
-    music: { song: 'song.wav', battle: 'battle.wav' },
+    sounds: SOUNDS,
+    music: MUSIC,
     fonts: FONTS,
   },
   actions: {
