@@ -357,13 +357,14 @@ def beam(f, c):
 
 
 SOFT = dict(soft=True)
-run({
-    'm2-house-a': (cottage(3.6, 2.6, 2.5, 5.0, '#8a4f9c', False), 0, 10), 'm2-house-b': (cottage(5.0, 2.7, 2.5, 5.2, '#4f8f82', True), 0, 12),
-    'm2-winder': (winder, 0, 25), 'm2-wheel': (wheel, 0, 6.5), 'm2-mouth': (mouth, 0, 13), 'm2-rail': (rail, 0, 7), 'm2-tub': (tub(False), 0, 2.8), 'm2-tub-full': (tub(True), 0, 2.8),
-    'm2-crane': (crane, 0, 7.5), 'm2-saw': (saw, 0, 3.6), 'm2-arch': (arch, 0, 14), 'm2-gatepost': (gatepost, 0, 7),
-    'm2-slab-a': (slab(2.6, 4.2, 4, 1), 0, 6), 'm2-slab-b': (slab(1.7, 2.2, 3, 2), 0, 4), 'm2-slab-c': (slab(4.6, 6.6, 6, 4), 0, 11), 'm2-heap': (heap, 0, 10), 'm2-peat': (peat, 0, 2.2), 'm2-lamp': (lamp, 0, 3.8), 'm2-flame': (flame, 0, 3.8),
-    'm2-heather-a': (heather(18, 0.62, 0.62), 0, 1.8), 'm2-heather-b': (heather(8, 0.36, 0.45), 0, 1.2), 'm2-cotton': (cotton, 0, 1.4), 'm2-gorse': (gorse, 90, 2.6, SOFT), 'm2-bent': (bent, 210, 7, SOFT),
-    'm2-wall-long': (ruin(6, 3.4, 1, 5), 0, 7), 'm2-wall-low': (ruin(5, 1.5, 1, 4), 0, 6), 'm2-wall-end': (ruin(3.2, 4.6, 1, 2), 0, 6.5), 'm2-pier': (pier, 0, 6),
-    'm2-trough': (trough, 0, 7), 'm2-sluice': (sluice, 0, 5), 'm2-sluice-wheel': (sluice_wheel, 0, 1.4), 'm2-board': (board, 0, 4), 'm2-pump': (pump, 0, 8), 'm2-beam': (beam, 0, 5.5),
-    'm2-far-house-a': (far_cottage(3.6, 2.6, 2.5, 5.0), 0, 10), 'm2-far-house-b': (far_cottage(5.0, 2.7, 2.5, 5.2), 0, 12), 'm2-far-bent': (far_bent, 0, 7), 'm2-far-slab': (far_slab, 0, 7), 'm2-far-winder': (far_winder, 0, 25),
-}, os.path.join(here, '..', 'assets'), view=332)
+if __name__ == "__main__":
+    run({
+        'm2-house-a': (cottage(3.6, 2.6, 2.5, 5.0, '#8a4f9c', False), 0, 10), 'm2-house-b': (cottage(5.0, 2.7, 2.5, 5.2, '#4f8f82', True), 0, 12),
+        'm2-winder': (winder, 0, 25), 'm2-wheel': (wheel, 0, 6.5), 'm2-mouth': (mouth, 0, 13), 'm2-rail': (rail, 0, 7), 'm2-tub': (tub(False), 0, 2.8), 'm2-tub-full': (tub(True), 0, 2.8),
+        'm2-crane': (crane, 0, 7.5), 'm2-saw': (saw, 0, 3.6), 'm2-arch': (arch, 0, 14), 'm2-gatepost': (gatepost, 0, 7),
+        'm2-slab-a': (slab(2.6, 4.2, 4, 1), 0, 6), 'm2-slab-b': (slab(1.7, 2.2, 3, 2), 0, 4), 'm2-slab-c': (slab(4.6, 6.6, 6, 4), 0, 11), 'm2-heap': (heap, 0, 10), 'm2-peat': (peat, 0, 2.2), 'm2-lamp': (lamp, 0, 3.8), 'm2-flame': (flame, 0, 3.8),
+        'm2-heather-a': (heather(18, 0.62, 0.62), 0, 1.8), 'm2-heather-b': (heather(8, 0.36, 0.45), 0, 1.2), 'm2-cotton': (cotton, 0, 1.4), 'm2-gorse': (gorse, 90, 2.6, SOFT), 'm2-bent': (bent, 210, 7, SOFT),
+        'm2-wall-long': (ruin(6, 3.4, 1, 5), 0, 7), 'm2-wall-low': (ruin(5, 1.5, 1, 4), 0, 6), 'm2-wall-end': (ruin(3.2, 4.6, 1, 2), 0, 6.5), 'm2-pier': (pier, 0, 6),
+        'm2-trough': (trough, 0, 7), 'm2-sluice': (sluice, 0, 5), 'm2-sluice-wheel': (sluice_wheel, 0, 1.4), 'm2-board': (board, 0, 4), 'm2-pump': (pump, 0, 8), 'm2-beam': (beam, 0, 5.5),
+        'm2-far-house-a': (far_cottage(3.6, 2.6, 2.5, 5.0), 0, 10), 'm2-far-house-b': (far_cottage(5.0, 2.7, 2.5, 5.2), 0, 12), 'm2-far-bent': (far_bent, 0, 7), 'm2-far-slab': (far_slab, 0, 7), 'm2-far-winder': (far_winder, 0, 25),
+    }, os.path.join(here, '..', 'assets'), view=332)

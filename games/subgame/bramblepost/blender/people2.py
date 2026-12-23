@@ -8,13 +8,12 @@ Bodies and motions come from people.py; here is only what they wear. L is the ri
 import os
 import sys
 
-import bpy
-
 here = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [here, os.path.join(here, "..", "..", "art-tool", "blender")]
 from foes import at, join, loop, moved, T  # noqa: E402
-from people import INK, PALE, S, TAN, WARM, WHITE, cos, hair, person, pi, resident_moves, sin  # noqa: E402
-from sculpt import Clay, bake, dress, picture, save, skeleton, turn, weld  # noqa: E402
+from people import INK, PALE, TAN, WARM, WHITE, cos, hair, pi, sin  # noqa: E402
+from produce import produce, resident  # noqa: E402
+from sculpt import Clay, bake, dress, skeleton, turn, weld  # noqa: E402
 
 DEEP, LAMP, LEATHER = "#454d63", "#ffd98a", "#7a4a2c"
 
@@ -160,24 +159,8 @@ def pepper():
     moved(arm, "talk", [(0, join(at(), head())), (0.18, cry), (0.3, join(cry, T(head=(-20, 0, -4)))), (0.42, cry), (0.55, join(cry, T(head=(-20, 0, 4)))), (0.9, join(at(), head()))])
     hop = join(at(0.34, 0, (-10, 0, 0)), T(foreL=(-40, 0, 0), foreR=(-30, 0, 0), hindL=(34, 0, 0), hindR=(40, 0, 0), forelowL=(60, 0, 0), forelowR=(50, 0, 0)), head(-10, 0, 40))
     moved(arm, "hop", [(0, join(at(), head())), (0.12, join(at(-0.09, 0, (4, 0, 0)), head(14, 0, 0))), (0.3, hop), (0.48, join(at(-0.06, 0, (5, 0, 0)), head(12, 0, 20))), (0.65, join(at(), head()))])
-    return arm
+    return arm, [("idle", 0.9, 40), ("graze", 0.4, 60), ("walk", 0.2, 80), ("run", 0.1, 80), ("run", 0.3, 80), ("talk", 0.3, 50), ("hop", 0.3, 80)], 1.7, 0.6
 
 
-args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-look = args[args.index("--look") + 1] if "--look" in args else None
-names = [*KINDS, "m2-goat"]
-for name in [a for a in args if a in names] or names:
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-    S.MATERIALS.clear()
-    if name in KINDS:
-        arm = person(dict(KINDS[name], name=name, faces=1300))
-        resident_moves(arm)
-        shots, size, mid = [("idle", 0, 40), ("talk", 0.4, 20), ("wave", 0.25, 0)], 2.3, 0.9
-    else:
-        arm = pepper()
-        shots, size, mid = [("idle", 0.9, 40), ("graze", 0.4, 60), ("walk", 0.2, 80), ("run", 0.1, 80), ("run", 0.3, 80), ("talk", 0.3, 50), ("hop", 0.3, 80)], 1.7, 0.6
-    path = os.path.join(here, "..", "assets", name + ".glb")
-    save(path)
-    print("MADE", name, os.path.getsize(path) // 1024, "KB", {o.name: len(o.data.polygons) for o in bpy.data.objects if o.type == "MESH"}, len(arm.data.bones), "bones")
-    if look:
-        picture(os.path.join(look, name + ".png"), arm, shots, (0, 35, 180), size, mid, 250, cols=6 if name in KINDS else 5)
+if __name__ == "__main__":
+    produce({**{n: resident(n, k) for n, k in KINDS.items()}, "m2-goat": pepper})

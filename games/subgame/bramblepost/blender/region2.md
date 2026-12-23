@@ -1,6 +1,6 @@
 # Slatemoor, the models
 
-Made by `region2.py` (things), `foes2.py` (foes), `people2.py` (people and goat); `region2_view.py` puts them together for one
+Made by `region2.py` (things), `foes2.py` (foes), `people2.py` (people and goat); `view.py` puts them together for one
 picture. All numbers here are as the pieces stand **in the game** (x already turned round). Files: `assets/m2-*.glb`.
 
 ## Solids, in the form of SHAPES

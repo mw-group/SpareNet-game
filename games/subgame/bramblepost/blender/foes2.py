@@ -6,14 +6,12 @@
 import os
 import sys
 
-import bpy
-
 here = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [here, os.path.join(here, "..", "..", "art-tool", "blender")]
-import foes  # noqa: E402
-from foes import DARK, GLOW, PAPER, ROSE, S, SPIKE, T, VINE, at, cos, join, loop, moved, pi, sin, spike  # noqa: E402
+from foes import DARK, GLOW, PAPER, ROSE, SPIKE, T, VINE, at, cos, join, loop, moved, pi, sin, spike  # noqa: E402
 from forge import Forge  # noqa: E402
-from sculpt import Clay, bake, dress, picture, save, skeleton, turn, weld  # noqa: E402
+from produce import produce  # noqa: E402
+from sculpt import Clay, bake, dress, skeleton, turn, weld  # noqa: E402
 
 SLATE, SLATE2, PALE, DEEP, MOSS = "#66718a", "#7f8aa0", "#a3abb8", "#454d63", "#76805f"
 
@@ -188,19 +186,5 @@ def spark():
     return None, [], 0.8, 0
 
 
-KINDS = {"m2-crab": crab, "m2-lantern": lantern, "m2-spark": spark}
 if __name__ == "__main__":
-    args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    look = args[args.index("--look") + 1] if "--look" in args else None
-    for name in [a for a in args if a in KINDS] or list(KINDS):
-        bpy.ops.wm.read_factory_settings(use_empty=True)
-        S.MATERIALS.clear()
-        arm, shots, size, mid = KINDS[name]()
-        path = os.path.join(here, "..", "assets", name + ".glb")
-        save(path)
-        print("MADE", name, os.path.getsize(path) // 1024, "KB", {o.name: len(o.data.polygons) for o in bpy.data.objects if o.type == "MESH"})
-        if look:
-            picture(os.path.join(look, name + ".png"), arm, shots, (0, 35, 180), size, mid, 300, cols=5)
-            if "shield" in bpy.data.objects:
-                bpy.data.objects["shield"].hide_render = True
-                picture(os.path.join(look, name + "-bare.png"), arm, [("idle", 0, 30), ("dazed", 0.3, 60)], (0,), size, mid, 300, cols=3)
+    produce({"m2-crab": crab, "m2-lantern": lantern, "m2-spark": spark})
