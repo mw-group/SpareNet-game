@@ -24,7 +24,7 @@ async function world(extra: Partial<Deps> = {}) {
 test('seed lists only real games, with no invented numbers', async () => {
   const { call } = await world();
   const r = await call('GET', '/api/games');
-  assert.deepEqual(r.body.games.map((g: any) => g.id).sort(), ['answer-isle', 'bathhouse-rally', 'blotter-rally', 'bluebreak', 'bramblepost', 'clockwork-chick', 'cloud-tailor', 'dew-dye', 'ebb-court', 'glass-acre', 'hedgehog-basket', 'here-comes-the-rain', 'hyakki', 'karakuri-clash', 'kitsunebi', 'klondike', 'lantern-drums', 'lost-tower', 'magpie-bridge', 'market-kickabout', 'meteor', 'midnight-yatai', 'minesweeper', 'mochi-toss', 'more-or-less', 'night-porter', 'paper-boats', 'paper-duel', 'red-pencil', 'ricewarden', 'rumble-alley', 'rust-garden', 'saltwind', 'six-sided-town', 'small-weather', 'snowball-run', 'spider', 'sumlight', 'swell-supper', 'tallow-hollow', 'tide-cards', 'tidelight', 'toybox-golf', 'train-yard', 'unfallen-snow', 'upstairs-billiards', 'windbend']);
+  assert.deepEqual(r.body.games.map((g: any) => g.id).sort(), ['answer-isle', 'bathhouse-rally', 'blotter-rally', 'bramblepost', 'clockwork-chick', 'dew-dye', 'ebb-court', 'hedgehog-basket', 'here-comes-the-rain', 'hyakki', 'karakuri-clash', 'kitsunebi', 'lost-tower', 'magpie-bridge', 'market-kickabout', 'meteor', 'midnight-yatai', 'mochi-toss', 'more-or-less', 'paper-boats', 'paper-duel', 'red-pencil', 'ricewarden', 'rumble-alley', 'rust-garden', 'saltwind', 'six-sided-town', 'snowball-run', 'sumlight', 'swell-supper', 'tallow-hollow', 'tide-cards', 'tidelight', 'toybox-golf', 'train-yard', 'unfallen-snow', 'upstairs-billiards', 'windbend']);
   for (const g of r.body.games) { assert.equal(g.plays, 0); assert.equal(g.likes, 0); }
 });
 
@@ -47,7 +47,7 @@ test('filters: category, search, featured', async () => {
   assert.equal((await call('GET', '/api/games?category=action')).body.games.length, 3);
   assert.equal((await call('GET', '/api/games?q=falling%20stars')).body.games[0].id, 'meteor');
   assert.equal((await call('GET', '/api/games?q=%25')).body.games.length, 0);
-  assert.equal((await call('GET', '/api/games?featured=1')).body.games.length, 47);
+  assert.equal((await call('GET', '/api/games?featured=1')).body.games.length, 38);
   assert.equal((await call('GET', '/api/games/nope')).status, 404);
 });
 
@@ -190,7 +190,7 @@ test('studio: idea to draft, review, listing, recommending, taking down', async 
   // A draft is invisible to everyone but its owner and the company.
   assert.equal((await call('GET', `/api/games/${id}`)).status, 404);
   assert.equal((await call('GET', `/api/games/${id}`, undefined, nova)).status, 200);
-  assert.equal((await call('GET', '/api/games')).body.games.length, 47);
+  assert.equal((await call('GET', '/api/games')).body.games.length, 38);
   // Not built yet, so it cannot be sent to review.
   assert.equal((await call('POST', `/api/studio/games/${id}/submit`, {}, nova)).status, 400);
   await db.run(`update games set playable = 1 where id = ?`, id);
@@ -204,10 +204,10 @@ test('studio: idea to draft, review, listing, recommending, taking down', async 
   assert.equal((await call('GET', `/api/games/${id}`, undefined, nova)).body.game.reviewNote, 'Shows a real brand logo.');
   await call('POST', `/api/studio/games/${id}/submit`, {}, nova);
   assert.equal((await call('POST', `/api/admin/games/${id}/review`, { verdict: 'approve' }, admin)).status, 200);
-  assert.equal((await call('GET', '/api/games')).body.games.length, 48);
+  assert.equal((await call('GET', '/api/games')).body.games.length, 39);
 
   assert.equal((await call('POST', `/api/admin/games/${id}/featured`, { on: true }, admin)).status, 200);
-  assert.equal((await call('GET', '/api/games?featured=1')).body.games.length, 48);
+  assert.equal((await call('GET', '/api/games?featured=1')).body.games.length, 39);
   assert.equal((await call('POST', `/api/admin/games/${id}/status`, { status: 'unlisted' }, admin)).status, 200);
   assert.equal((await call('GET', `/api/games/${id}`)).status, 404);
   assert.equal((await call('POST', `/api/admin/games/${id}/featured`, { on: true }, admin)).status, 400);
@@ -246,7 +246,7 @@ test('studio: idea to draft, review, listing, recommending, taking down', async 
   assert.equal((await call('GET', '/api/admin/prompts?mark=open', undefined, admin)).body.prompts.length, 2);
 
   const o = (await call('GET', '/api/admin/overview', undefined, admin)).body;
-  assert.deepEqual([o.review, o.listed], [0, 47]);
+  assert.deepEqual([o.review, o.listed], [0, 38]);
   const cr = (await call('GET', '/api/admin/creators', undefined, admin)).body.creators.find((c: any) => c.name === 'nova');
   assert.deepEqual([cr.games, cr.credit_micro], [1, INVITE_CREDIT_MICRO]);
   assert.equal((await call('GET', '/api/studio/credit', undefined, nova)).body.balanceMicro, INVITE_CREDIT_MICRO);
@@ -576,4 +576,39 @@ test('genres and tags: one shared list, old genres move, tags filter and can be 
   await db.run(`update games set category = 'platformer' where id = ?`, made.id);
   await seed(db, { demo: true });
   assert.equal(((await db.get(`select category from games where id = ?`, made.id)) as any).category, 'action');
+});
+
+test('statistics of play: notes are kept without an account, the creator reads the sums', async () => {
+  const { db, call, login } = await world({ country: () => 'JP' });
+  const send = (body: unknown, headers: Record<string, string> = {}) => call('POST', '/api/track', body, undefined, headers);
+  const batch = (events: unknown[], session = 'abcdefgh12345678', game = 'meteor') => ({ game, session, via: 'frame', events });
+  // From another address than the site's, as the play domain is: accepted, because nothing here needs a cookie.
+  const first = await send(batch([
+    { n: 'open', t: 5, s: '', d: { device: 'phone', lang: 'ja', width: 390, height: 844 } },
+    { n: 'loaded', t: 1800, s: '', d: { ms: 1800 } },
+    { n: 'scene', t: 1810, s: 'title' },
+    { n: 'scene', t: 5000, s: 'play', d: { from: 'title', sec: 3 } },
+    { n: 'level_start', t: 5100, s: 'play', d: { level: 1, secret: { deep: true }, long: 'x'.repeat(500) } },
+    { n: 'Bad Name', t: 1, s: '' },
+  ]), { origin: 'https://play.example' });
+  assert.equal(first.status, 200);
+  assert.equal(first.body.kept, 5);
+  await send(batch([{ n: 'time', t: 30000, s: 'play', d: { sec: 30 } }, { n: 'error', t: 31000, s: 'play', d: { message: 'boom' } }, { n: 'time', t: 40000, s: 'play', d: { sec: 12 } }]));
+  const visit = (await db.get(`select * from game_sessions where session = 'abcdefgh12345678'`)) as any;
+  assert.deepEqual([visit.game_id, visit.via, visit.country, visit.device, visit.lang, visit.load_ms, visit.seconds, visit.errors], ['meteor', 'frame', 'JP', 'phone', 'ja', 1800, 30, 1]);
+  const level = (await db.get(`select data from game_events where name = 'level_start'`)) as any;
+  assert.deepEqual(JSON.parse(level.data), { level: 1, long: 'x'.repeat(80) });
+  // The same visit name cannot write into another game; unknown games and broken names are refused.
+  assert.equal((await send(batch([{ n: 'scene', t: 1, s: 'x' }], 'abcdefgh12345678', 'hyakki'))).body.kept, 0);
+  assert.equal((await send(batch([], 'abcdefgh12345678', 'no-such-game'))).status, 404);
+  assert.equal((await send(batch([], 'short'))).status, 400);
+  // Only the creator and staff read the sums.
+  assert.equal((await call('GET', '/api/studio/games/meteor/stats')).status, 401);
+  assert.equal((await call('GET', '/api/studio/games/meteor/stats', undefined, await login('player@dev.local'))).status, 404);
+  const r = await call('GET', '/api/studio/games/meteor/stats', undefined, await login('admin@dev.local'));
+  assert.equal(r.status, 200);
+  assert.deepEqual(r.body.total, { visits: 1, seconds: 30, avg_seconds: 30, avg_load_ms: 1800, visits_with_errors: 1 });
+  assert.deepEqual(r.body.byDevice, [{ device: 'phone', visits: 1 }]);
+  assert.deepEqual(r.body.scenes.map((x: any) => x.scene).sort(), ['play', 'title']);
+  assert.deepEqual(r.body.events.map((x: any) => x.name).sort(), ['error', 'level_start']);
 });

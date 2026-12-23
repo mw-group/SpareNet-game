@@ -143,6 +143,60 @@ export async function handle(req: Request, deps: Deps): Promise<Response> {
   }
 }
 
+/** Notes of one visit to a game; see engine/cocos/analytics.ts for what is sent and schema.sql for what is kept. */
+async function track(req: Request, deps: Deps, now: string): Promise<Response> {
+  const { db } = deps;
+  const text = await req.text();
+  need(text.length <= 32_000, 413, 'too_large', 'The request is too large.');
+  let b: Record<string, unknown>;
+  try { b = JSON.parse(text || '{}'); } catch { throw new Fail(400, 'bad_json', 'The request body is not valid JSON.'); }
+  const game = str(b?.game, 64), session = str(b?.session, 32);
+  const events = Array.isArray(b?.events) ? b.events.slice(0, 40) : [];
+  need(/^[a-z0-9-]+$/.test(game) && /^[a-z0-9]{8,32}$/.test(session), 400, 'bad_track', 'These notes are not valid.');
+  // Many players can share one address, and one player sends a batch every ten seconds.
+  const ip = deps.ip ? deps.ip(req) : req.headers.get('cf-connecting-ip');
+  if (ip) {
+    const slot = Math.floor(Date.parse(now) / 60_000), key = `track:${ip}`;
+    await db.run(`insert into rate(key, slot, n) values (?, ?, 1) on conflict(key, slot) do update set n = n + 1`, key, slot);
+    const n = Number((await db.get(`select n from rate where key = ? and slot = ?`, key, slot))!.n);
+    if (n === 1) await db.run(`delete from rate where key = ? and slot < ?`, key, slot);
+    need(n <= 240, 429, 'slow_down', 'Too many requests. Please wait a moment and try again.');
+  }
+  need(await db.get(`select 1 from games where id = ?`, game), 404, 'no_game', 'This game does not exist.');
+  const via = ['frame', 'shell', 'direct'].includes(String(b.via)) ? String(b.via) : '';
+  await db.run(`insert or ignore into game_sessions(session, game_id, started_at, via, country) values (?, ?, ?, ?, ?)`, session, game, now, via, deps.country?.(req) ?? null);
+  // A visit belongs to one game: notes for another game under the same name are dropped.
+  if (!(await db.get(`select 1 from game_sessions where session = ? and game_id = ?`, session, game))) return json({ ok: true, kept: 0 });
+  let kept = 0;
+  for (const e of events) {
+    if (!e || typeof e !== 'object') continue;
+    const name = str((e as Row).n, 40), scene = str((e as Row).s, 40);
+    if (!/^[a-z0-9_]+$/.test(name)) continue;
+    const d = (e as Row).d && typeof (e as Row).d === 'object' ? ((e as Row).d as Record<string, unknown>) : {};
+    const t = Math.max(0, Math.min(86_400_000, Math.floor(Number((e as Row).t)) || 0));
+    const num = (v: unknown, max: number) => Math.max(0, Math.min(max, Math.floor(Number(v)) || 0));
+    kept++;
+    // Three kinds of note only describe the visit and are kept on its row, not as rows of their own.
+    if (name === 'open') {
+      const device = ['phone', 'tablet', 'desktop'].includes(String(d.device)) ? String(d.device) : '';
+      await db.run(`update game_sessions set device = ?, lang = ? where session = ?`, device, /^[a-z]{2}$/.test(String(d.lang)) ? String(d.lang) : '', session);
+    } else if (name === 'loaded') {
+      await db.run(`update game_sessions set load_ms = ? where session = ? and load_ms is null`, num(d.ms, 600_000), session);
+    } else if (name === 'time') {
+      await db.run(`update game_sessions set seconds = max(seconds, ?) where session = ?`, num(d.sec, 86_400), session);
+    } else {
+      if (name === 'error') await db.run(`update game_sessions set errors = errors + 1 where session = ?`, session);
+      const facts: Record<string, string | number | boolean> = {};
+      for (const [k, v] of Object.entries(d).slice(0, 8)) {
+        if (typeof v === 'string') facts[k.slice(0, 24)] = v.slice(0, 80);
+        else if (typeof v === 'boolean' || (typeof v === 'number' && Number.isFinite(v))) facts[k.slice(0, 24)] = v;
+      }
+      await db.run(`insert into game_events(game_id, session, at, t, name, scene, data) values (?, ?, ?, ?, ?, ?, ?)`, game, session, now, t, name, scene, JSON.stringify(facts));
+    }
+  }
+  return json({ ok: true, kept });
+}
+
 async function route(req: Request, deps: Deps): Promise<Response> {
   const { db } = deps;
   const url = new URL(req.url);
@@ -152,6 +206,10 @@ async function route(req: Request, deps: Deps): Promise<Response> {
   const is = (m: string, p: string) => method === m && path === p;
   const match = (m: string, pattern: RegExp) => (method === m ? pattern.exec(path) : null);
   let m: RegExpExecArray | null;
+
+  // Statistics of play come from games, which may run on another address than the site's (the play domain, the
+  // app), so this one route is answered before the check of the sender below. It reads no cookie and knows no account.
+  if (is('POST', '/api/track')) return track(req, deps, now);
 
   // Writes must come from our own pages: a cookie alone is not enough.
   if (method !== 'GET' && method !== 'HEAD') {
@@ -597,6 +655,22 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     const versions = await db.all(`select n, prompt, cost_micro, created_at from versions where game_id = ? order by n desc`, m[1]);
     const job = await db.get(`select id, kind, status, step, error from jobs where game_id = ? order by id desc limit 1`, m[1]);
     return json({ versions, job: job ?? null });
+  }
+  // Statistics of one game for its creator (and for staff): the last `days` days, counted from the notes of play.
+  if ((m = match('GET', /^\/api\/studio\/games\/([a-z0-9-]+)\/stats$/))) {
+    const u = signedIn();
+    const g = await db.get(`select owner_id from games where id = ?`, m[1]);
+    need(g && (g.owner_id === u.id || u.role === 'admin'), 404, 'no_game', 'This game does not exist.');
+    const days = Math.max(1, Math.min(90, Math.floor(Number(url.searchParams.get('days'))) || 30));
+    const since = new Date(Date.parse(now) - days * 86_400_000).toISOString();
+    const total = await db.get(`select count(*) as visits, coalesce(sum(seconds), 0) as seconds, coalesce(round(avg(case when seconds > 0 then seconds end)), 0) as avg_seconds,
+      coalesce(round(avg(load_ms)), 0) as avg_load_ms, coalesce(sum(errors > 0), 0) as visits_with_errors from game_sessions where game_id = ? and started_at >= ?`, m[1], since);
+    const byDay = await db.all(`select substr(started_at, 1, 10) as day, count(*) as visits, coalesce(sum(seconds), 0) as seconds from game_sessions where game_id = ? and started_at >= ? group by day order by day`, m[1], since);
+    const byDevice = await db.all(`select device, count(*) as visits from game_sessions where game_id = ? and started_at >= ? group by device order by visits desc`, m[1], since);
+    const byCountry = await db.all(`select coalesce(country, '') as country, count(*) as visits from game_sessions where game_id = ? and started_at >= ? group by country order by visits desc limit 20`, m[1], since);
+    const scenes = await db.all(`select scene, count(distinct session) as visits from game_events where game_id = ? and name = 'scene' and at >= ? group by scene order by visits desc limit 50`, m[1], since);
+    const events = await db.all(`select name, count(*) as times, count(distinct session) as visits from game_events where game_id = ? and name != 'scene' and at >= ? group by name order by times desc limit 50`, m[1], since);
+    return json({ days, total, byDay, byDevice, byCountry, scenes, events });
   }
   if ((m = match('POST', /^\/api\/studio\/games\/([a-z0-9-]+)\/unlist$/))) {
     const u = creator();

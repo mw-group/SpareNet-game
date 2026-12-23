@@ -258,6 +258,35 @@ create table if not exists job_events (
 );
 create index if not exists job_events_job on job_events(job_id, id);
 
+-- Statistics of play, sent by the engine (engine/cocos/analytics.ts). Nothing here says who played:
+-- a visit has a random name made by the game page and no account. One row per visit...
+create table if not exists game_sessions (
+  session    text primary key,
+  game_id    text not null references games(id),
+  started_at text not null,
+  via        text not null default '',     -- 'frame' (site), 'shell' (app), 'direct'
+  country    text,
+  device     text not null default '',     -- 'phone', 'tablet', 'desktop'
+  lang       text not null default '',
+  load_ms    integer,
+  seconds    integer not null default 0,   -- time really played
+  errors     integer not null default 0
+);
+create index if not exists game_sessions_game on game_sessions(game_id, started_at);
+
+-- ...and one row per moment worth keeping: scene changes, faults, and what the game itself names.
+create table if not exists game_events (
+  id      integer primary key autoincrement,
+  game_id text not null references games(id),
+  session text not null,
+  at      text not null,
+  t       integer not null default 0,      -- ms since the game was opened
+  name    text not null,
+  scene   text not null default '',
+  data    text not null default '{}'
+);
+create index if not exists game_events_game on game_events(game_id, name, at);
+
 -- Request counters for rate limits: one row per caller, kind of request and time window.
 create table if not exists rate (
   key  text not null,
