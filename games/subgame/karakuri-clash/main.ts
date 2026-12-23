@@ -666,7 +666,9 @@ function finish(ctx: Ctx, l: Live, lang: Lang): void {
   let head = f.winner === 2 ? TEXT.draw[lang] : ROLES[f.figs[f.winner as 0 | 1].def.id].name[lang] + TEXT.wins[lang];
   let line = '', score = 0;
   const again = (): void => ctx.goto('play', d);
-  pin.add(s.panel({ x: 0, y: 86, width: 560, height: 184, style: 'card', layer: 125 }));
+  // Two players get no line of text, so their sheet is lower and leaves the winner in view.
+  const lean = d.mode !== 'ladder' || !d.run;
+  pin.add(s.panel({ x: 0, y: lean ? 108 : 86, width: lean ? 610 : 560, height: lean ? 140 : 184, style: 'card', layer: 125 }));
   if (d.mode === 'ladder' && d.run) {
     const run = d.run;
     ctx.platform.event('level_end', { level: run.at + 1, won, score: run.score });
@@ -694,9 +696,9 @@ function finish(ctx: Ctx, l: Live, lang: Lang): void {
   } else {
     ctx.audio.play('win', { volume: 0.7 });
     l.show.confetti(ctx.camera.x);
-    add(-166, 30, 160, TEXT.again[lang], again, 'primary');
-    add(6, 30, 170, TEXT.other[lang], () => ctx.goto('select', { mode: d.mode }));
-    add(174, 30, 150, TEXT.toTitle[lang], () => ctx.goto('title'));
+    add(-196, 74, 170, TEXT.again[lang], again, 'primary');
+    add(8, 74, 216, TEXT.other[lang], () => ctx.goto('select', { mode: d.mode }));
+    add(202, 74, 150, TEXT.toTitle[lang], () => ctx.goto('title'));
   }
   pin.add(write(ctx, 0, 144, head, 44, { font: 'title', gradient: ['#fff6cf', '#f3a02e'], width: 500, layer: 136 }));
   if (line) pin.add(write(ctx, score ? -52 : 0, 94, line, 24, { layer: 136 }));
