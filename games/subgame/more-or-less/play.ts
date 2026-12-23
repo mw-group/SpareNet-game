@@ -83,6 +83,8 @@ class Table {
       hear(this.ctx, me || m.set.way === 'table' ? 'right' : 'other', { volume: 0.7 });
       if (me || m.set.way === 'table') fx(this.ctx).burst('confetti', 0, me ? -90 : -160);
     }
+    // Alone, what the hand had not reached yet is put in, so that the picture is whole on the fridge.
+    if (m.set.way === 'solo' && m.phase === 'show' && was === 'draw') m.sheet!.strokes = [...this.drawings.get(m.word)!];
     if (m.phase === 'show' && was === 'draw') hear(this.ctx, m.hits.length && m.hits.length === m.guessers.length ? 'all' : 'over', { volume: 0.6 });
   }
 

@@ -5,7 +5,7 @@ import { CATS } from './cast';
 
 export const COLORS = { ink: '#2f3b46', cream: '#fffaf0', red: '#e5554a', teal: '#2f8f86', gold: '#f3b52f', pale: '#6d7d86', mint: '#b9e0d2', paper: '#fffdf8' };
 /** Pictures painted for the game (art-tool/manifests/more-or-less.json). */
-const PAINTED: string[] = [...CATS.map((c) => `cat_${c.id}`)];
+const PAINTED: string[] = [...CATS.map((c) => `cat_${c.id}`), 'back', 'btn', 'btn_main', 'i_eraser', 'i_undo', 'i_bin'];
 export const IMAGES: Record<string, string> = Object.fromEntries(PAINTED.map((n) => [n, `${n}.png`]));
 export const has = (name: string): boolean => name in IMAGES;
 export const catPicture = (cat: number): string => `cat_${CATS[cat].id}`;
