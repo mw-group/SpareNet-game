@@ -164,7 +164,7 @@ function sheet(ctx: Ctx, f: Flight, height: number, fill: (add: (a: Actor) => Ac
   const buttons: { remove(): void }[] = [], add = (a: Actor): Actor => { actors.push(a); a.x += ASIDE; return a; };
   add(rect(ctx, 0, 0, 1500, 900, '#0f2436', 150)).alpha = 0.45;
   add(s.panel({ x: 0, y: 0, width: 490, height, layer: 151 }));
-  const end = (): void => { actors.forEach((a) => a.kill()); buttons.forEach((b) => b.remove()); focus.end(); f.window = null; };
+  const end = (): void => { actors.forEach((a) => a.kill()); buttons.forEach((b) => b.remove()); focus.end(); f.window = null; ctx.platform.mayLeave(false); };
   const put = (x: number, y: number, w: number, h: number, label: string, act: () => void, style?: string): void => { buttons.push(choice(ctx, items, x + ASIDE, y, w, h, label, act, style, 160)); };
   sheetPut = put;
   fill(add, items, end);
@@ -181,6 +181,7 @@ function pause(ctx: Ctx, f: Flight): void {
   if (f.window || f.over > 0) return;
   const l = f.lang;
   sheet(ctx, f, 380, (add, _items, close) => {
+    ctx.platform.mayLeave(true);
     add(write(ctx, 0, 140, TEXT.pause[l], 32, { layer: 161 }));
     sheetPut(0, 80, 300, 58, TEXT.resume[l], close, 'primary');
     sheetPut(-104, 12, 196, 50, TEXT.restart[l], () => anew(ctx, f));
