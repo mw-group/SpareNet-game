@@ -1,0 +1,74 @@
+{
+  "en": {
+    "goal": "Open every cell that hides no mine. The numbers tell you where the mines are.",
+    "steps": [
+      "Choose a board: Beginner 9 × 9 with 10 mines, Intermediate 16 × 16 with 40, Expert 30 × 16 with 99, or your own size.",
+      "Open any cell. The first one is never a mine and always clears an area.",
+      "A number counts the mines in the eight cells around it. Work out which cells are safe and open them.",
+      "Mark a cell you know to be a mine with a flag. A flagged cell cannot be opened by accident.",
+      "When a number has all its flags, press the number to open the rest around it.",
+      "With no-guess boards switched on, every step can be worked out."
+    ],
+    "controls": [
+      { "input": "Tap / left click", "does": "Open a cell; on a number, open around it" },
+      { "input": "Hold / right click", "does": "Set or remove a flag" },
+      { "input": "Drag, pinch or wheel", "does": "Move and zoom the board" },
+      { "input": "Arrows, Space, F", "does": "Move, open, flag" },
+      { "input": "H, N, Esc", "does": "Hint, new game, pause" },
+      { "input": "Gamepad: stick, A, X, Y, Start", "does": "Move, open, flag, hint, pause" }
+    ],
+    "tips": [
+      "If a number touches just as many closed cells as it says, all of them are mines.",
+      "Compare two numbers side by side: what one sees and the other does not often settles it.",
+      "A hint shows which numbers prove the next cell. Games with hints do not count for best times."
+    ]
+  },
+  "ja": {
+    "goal": "数字を手がかりに、地雷のないマスを全部開けましょう。",
+    "steps": [
+      "盤面を選びます。初級は9×9に地雷10個、中級は16×16に40個、上級は30×16に99個。大きさは自分でも決められます。",
+      "好きなマスを開けます。1手目に地雷はなく、かならずひろく開きます。",
+      "数字は、まわり8マスにある地雷の数です。安全だとわかったマスを開けていきます。",
+      "地雷だとわかったマスには旗を。旗のあるマスは、うっかり開くことがありません。",
+      "数字のまわりに旗がそろったら、その数字を押すと残りをまとめて開けます。",
+      "「運だめしなしの盤面」をオンにすると、どの一手も考えればわかります。"
+    ],
+    "controls": [
+      { "input": "タップ、左クリック", "does": "マスを開ける。数字の上では、まわりをまとめて開ける" },
+      { "input": "長押し、右クリック", "does": "旗を立てる、はずす" },
+      { "input": "ドラッグ、2本指、ホイール", "does": "盤面を動かす、拡大・縮小" },
+      { "input": "矢印、スペース、F", "does": "移動、開ける、旗" },
+      { "input": "H、N、Esc", "does": "ヒント、新しい盤面、ひと休み" },
+      { "input": "ゲームパッド：スティック、A、X、Y、Start", "does": "移動、開ける、旗、ヒント、ひと休み" }
+    ],
+    "tips": [
+      "数字と、となりの閉じたマスの数が同じなら、そこは全部地雷です。",
+      "となりあう2つの数字を見くらべて。片方だけが接しているマスが決め手になります。",
+      "ヒントは、どの数字からわかるのかも教えてくれます。使った回はベストタイムに入りません。"
+    ]
+  },
+  "zh": {
+    "goal": "根据数字判断雷在哪里，把没有雷的格子全部翻开。",
+    "steps": [
+      "选一种盘面：初级 9×9 有 10 颗雷，中级 16×16 有 40 颗，高级 30×16 有 99 颗，也可以自己定大小。",
+      "随便翻开一格。第一下不会有雷，而且一定会翻开一片。",
+      "数字是它周围八格里的雷数。推算出哪些格子安全，就翻开它们。",
+      "确定有雷的格子插上旗，插了旗就不会误翻。",
+      "数字周围的旗插够了，点这个数字，其余的格子会一起翻开。",
+      "打开“不用猜的盘面”，每一步都能推理出来。"
+    ],
+    "controls": [
+      { "input": "点按或左键", "does": "翻开一格；点数字则翻开它的周围" },
+      { "input": "长按或右键", "does": "插旗、拔旗" },
+      { "input": "拖动、两指、滚轮", "does": "移动和缩放盘面" },
+      { "input": "方向键、空格、F", "does": "移动、翻开、插旗" },
+      { "input": "H、N、Esc", "does": "提示、新的一盘、暂停" },
+      { "input": "手柄：摇杆、A、X、Y、Start", "does": "移动、翻开、插旗、提示、暂停" }
+    ],
+    "tips": [
+      "数字和它旁边没翻开的格子一样多时，那些格子全是雷。",
+      "把相邻的两个数字放在一起比：只被其中一个碰到的格子，常常就是答案。",
+      "提示会指出是哪些数字证明了下一格。用过提示的盘面不算最快纪录。"
+    ]
+  }
+}

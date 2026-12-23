@@ -1,0 +1,6 @@
+{
+  "title": { "from": "kaiseitokumin", "to": "fonts/title.ttf" },
+  "title-zh": { "from": "notoserifsc", "weight": 800, "to": "fonts/title-zh.ttf" },
+  "number": { "from": "ofl/lilitaone/LilitaOne-Regular.ttf", "to": "fonts/number.ttf" },
+  "text": { "from": "lxgwwenkai", "to": "fonts/text.ttf" }
+}

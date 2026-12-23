@@ -1,0 +1,23 @@
+{
+ "title": "Minesweeper",
+ "zh": "扫雷",
+ "game": "The pure classic. A field of closed tiles hides mines; an opened tile shows how many mines lie next to it, and from the numbers one works out where it is safe and where a flag belongs. A small field takes a minute, the large one five to ten. The field is a tray of glazed porcelain tiles over pale stone on a walnut table; flags are small red pennants on brass pins, the mines round iron balls with brass studs.",
+ "player": "Grown-ups who want to think quietly for a few minutes, and practised players who click three or four times a second. It should feel precise and pleasant to the fingers, like handling something well made. Never hectic, never childish.",
+ "mood": "A quiet room in the morning, a cup of tea, nobody in a hurry.",
+ "music": [
+  { "name": "quiet", "seconds": 120, "what": "Plays softly behind the thinking, for many games in a row. It must never pull attention away from counting: spacious, warm, with long rests, no tune that sticks after an hour, and no feeling of time running out.", "zh": "背景音乐" }
+ ],
+ "effects": [
+  { "name": "tap", "seconds": 0.1, "often": "on every button of the menus", "what": "You touch a button.", "zh": "按钮" },
+  { "name": "open", "seconds": 0.12, "often": "up to four times a second for minutes", "what": "One porcelain tile is lifted off the stone. The sound of the whole game: small, clean, a pleasure every time and never tiring.", "count": 6, "zh": "翻开一格" },
+  { "name": "area", "seconds": 0.7, "often": "a few times a game", "what": "A whole empty area opens at once, tile after tile running outwards from the finger. Relief, a small present.", "count": 3, "zh": "翻开一片" },
+  { "name": "flag", "seconds": 0.18, "often": "about once in two seconds", "what": "The brass pin of a flag is set on a tile. Decided: here lies one.", "count": 4, "zh": "插旗" },
+  { "name": "unflag", "seconds": 0.14, "often": "now and then", "what": "The flag is taken away again.", "count": 2, "zh": "拔旗" },
+  { "name": "no", "seconds": 0.15, "often": "now and then", "what": "Nothing can be opened here, the number does not have its flags yet. Quiet, not a reproach.", "zh": "不行" },
+  { "name": "lost", "seconds": 1.2, "often": "at the end of a lost game", "what": "A mine was under the tile. Not loud and no fright: something heavy and soft drops, the air goes out, a pity. The player is often listening closely at this moment, so nothing sudden.", "zh": "踩到雷" },
+  { "name": "reveal", "seconds": 0.1, "often": "up to 99 times within one second", "what": "One of the other mines shows itself, one after the other. Hardly audible each, together a soft patter.", "count": 4, "zh": "其他雷露出来" },
+  { "name": "won", "seconds": 2.2, "often": "at the end of a won game", "what": "The last safe tile is open and everything adds up. Quiet, deep satisfaction, a bright moment, not a fanfare.", "zh": "扫完" },
+  { "name": "best", "seconds": 1.8, "often": "rarely", "what": "Follows after the winning sound: faster than ever before. A sparkle of pride.", "zh": "新纪录" },
+  { "name": "hint", "seconds": 0.4, "often": "when asked for", "what": "A place is pointed out: look here.", "zh": "提示" }
+ ]
+}
