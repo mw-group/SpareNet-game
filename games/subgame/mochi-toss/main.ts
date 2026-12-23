@@ -13,7 +13,7 @@ import { LEVELS } from './levels';
 import { EFFECT, IMAGES, Look, PAL, THEMES, Thrower, W, H, backdrop, circle, clamp, label, lookOf, lunchBox, put, rect, riceBall, sweet, themeOf } from './look';
 import { Field, GRASS, GRAVITY, HAND, flight, launch, surface, type Aim, type Landing, type Thing } from './rules';
 import { hear, MUSIC, SOUNDS } from './sounds';
-import { NAMES, TEXT, TIPS, langOf } from './words';
+import { type Lang, NAMES, TEXT, TIPS, langOf } from './words';
 
 /** Load every sound early, silently, so the first throw is not late. */
 function warmSounds(ctx: Ctx): void {
@@ -96,6 +96,12 @@ function bead(ctx: Ctx, x: number, y: number, layer: number, on: boolean, size =
 
 // ───────── Title ─────────
 
+/** A line of help that names what the player has in the hands: keys, a gamepad or fingers; it changes with it at any time. */
+function follow(ctx: Ctx, line: Actor, texts: Record<'keys' | 'pad' | 'touch', Record<Lang, string>>, lang: Lang): void {
+  let is = '';
+  ctx.world.spawn({ x: 0, y: 0, update() { const now = ctx.input.device; if (now !== is && line.alive) { is = now; line.setText(texts[now][lang]); } } });
+}
+
 function enterTitle(ctx: Ctx, raw?: unknown): void {
   const lang = langOf(ctx), progress = loadProgress(ctx), open = openLevels(progress), wall = backdrop(ctx, 0), thrower = new Thrower(ctx);
   warmSounds(ctx);
@@ -106,7 +112,7 @@ function enterTitle(ctx: Ctx, raw?: unknown): void {
     gradient: ['#ffffff', '#ffd98a'], outline: { color: '#b93027', width: 10 }, shadow: { color: '#4e1214', dy: -7, blur: 2 },
   });
   label(ctx, 0, 122, TEXT.tagline[lang], 20, PAL.text);
-  label(ctx, 0, GRASS - 16, TEXT.keys[lang], 17, PAL.text);
+  follow(ctx, label(ctx, 0, GRASS - 16, TEXT.keys[lang], 17, PAL.text), { keys: TEXT.keys, pad: TEXT.pad, touch: TEXT.touch }, lang);
 
   const next = progress.used.findIndex((u) => !u), asked = (raw as { level?: number } | undefined)?.level;
   const at = (i: number): { x: number; y: number } => ({ x: -178 + (i % 5) * 104, y: 58 - Math.floor(i / 5) * 86 });
@@ -374,12 +380,13 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   const pause = sweet(ctx, 'round', W / 2 - 34, TOP, 44, 44, 41);
   put(ctx, W / 2 - 40, TOP, 42, rect(5, 16, PAL.text, 2));
   put(ctx, W / 2 - 28, TOP, 42, rect(5, 16, PAL.text, 2));
-  pause.onTap(() => {
+  const halt = (): void => {
     void ctx.ui.dialog({ title: TEXT.paused[lang], text: name, buttons: [TEXT.resume[lang], TEXT.clear[lang], TEXT.toTitle[lang]] }).then((i) => {
       if (i === 1) ctx.goto('play', { level: data.level, aims: [], rolls, hints } satisfies PlayData);
       if (i === 2) ctx.goto('title', { level: data.level });
     });
-  });
+  };
+  pause.onTap(halt);
   const tip = TIPS[data.level];
   const tipActors = tip && fresh ? [sweet(ctx, 'plate', 0, GRASS + 34, Math.min(920, 60 + tip[lang].length * (lang === 'en' ? 10.4 : 19.5)), 38, 40), label(ctx, 0, GRASS + 34, tip[lang], 18, PAL.text, 41)] : [];
 
@@ -448,6 +455,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     x: 0, y: 0,
     update(_self: Actor, dt: number) {
       clock += dt;
+      if (ctx.input.pressed('pause')) halt();
       if (planning()) {
         steer(dt);
         if (ctx.input.pressed('toss')) doToss();
@@ -514,6 +522,7 @@ export default defineGame({
     arc: { kind: 'button', label: 'High / low', keys: ['KeyX', 'KeyQ'] },
     undo: { kind: 'button', label: 'Undo', keys: ['KeyZ', 'Backspace'] },
     go: { kind: 'button', label: 'Roll', keys: ['Enter'] },
+    pause: { kind: 'button', label: 'II', keys: ['Escape', 'KeyP'] },
   },
   start: 'title',
   scenes: {

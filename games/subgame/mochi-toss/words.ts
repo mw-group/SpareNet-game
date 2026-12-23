@@ -17,6 +17,8 @@ export const TEXT = {
     en: 'Aim: mouse / arrows    Throw: Space    Roll: Enter',
     zh: '瞄准：鼠标 / 方向键　　投：Space　　放饭团：Enter',
   },
+  pad: { ja: 'ねらう：スティック　　なげる：A　　ころがす：Y', en: 'Aim: stick    Throw: A    Roll: Y', zh: '瞄准：摇杆　　投：A　　放饭团：Y' },
+  touch: { ja: 'ねらう所をタップして、「なげる」ボタン', en: 'Tap where to aim, then the Throw button', zh: '点一下要瞄准的地方，再点“投”按钮' },
   toss: { ja: 'なげる', en: 'Throw', zh: '投' },
   high: { ja: '高く', en: 'High', zh: '高抛' },
   low: { ja: '低く', en: 'Low', zh: '低抛' },
