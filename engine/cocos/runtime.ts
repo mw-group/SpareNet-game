@@ -822,7 +822,7 @@ export class Runtime {
     if (!def || def.kind !== 'stick') return { x: 0, y: 0 };
     const keys = def.keys ?? 'both', axes = def.axes ?? 'both';
     const k = this.keysDown;
-    const arrows = keys !== 'wasd', wasd = keys !== 'arrows';
+    const arrows = keys === 'arrows' || keys === 'both', wasd = keys === 'wasd' || keys === 'both';
     let x = 0, y = 0;
     if ((arrows && k.has(KeyCode.ARROW_LEFT)) || (wasd && k.has(KeyCode.KEY_A))) x -= 1;
     if ((arrows && k.has(KeyCode.ARROW_RIGHT)) || (wasd && k.has(KeyCode.KEY_D))) x += 1;
@@ -877,6 +877,7 @@ export class Runtime {
         get pointer() { return rt.pointer; },
         get pointers() { return rt.fingers; },
         get device() { return rt.device; },
+        get pads() { return rt.bindings.padCount; },
         capture: (on) => rt.setCapture(on),
         get captured() { return rt.captured; },
         get look() { return rt.lookNow; },

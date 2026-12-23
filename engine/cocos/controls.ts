@@ -46,8 +46,8 @@ export class Controls {
     let sticks = 0, buttons = 0;
     for (const name of Object.keys(def.actions)) {
       const a = def.actions[name];
-      // The second player has no place on a touch screen.
-      if (a.player === 2) continue;
+      // Only the first player has a place on a touch screen.
+      if ((a.player ?? 1) !== 1) continue;
       const r = a.kind === 'stick' ? 84 : 52;
       // Defaults: sticks from the bottom-left corner, buttons from the bottom-right corner going left and up.
       const home = a.kind === 'stick'

@@ -780,8 +780,8 @@ function GameSettings({ frame, tell, onClose, onArrange }: { frame: React.RefObj
                     <span className="min-w-24 flex-1 truncate font-medium">{a.label}</span>
                     {a.kind === 'stick' ? (
                       <span className="flex flex-wrap items-center gap-1.5 text-[13px] text-dim">
-                        {a.keys !== 'wasd' && <span className={chip}>← ↑ ↓ →</span>}
-                        {a.keys !== 'arrows' && <span className={chip}>W A S D</span>}
+                        {(a.keys === 'arrows' || a.keys === 'both') && <span className={chip}>← ↑ ↓ →</span>}
+                        {(a.keys === 'wasd' || a.keys === 'both') && <span className={chip}>W A S D</span>}
                         <span className={chip}>{a.pad === 0 ? t('player.leftStick') : a.pad === 1 ? t('player.rightStick') : '—'}</span>
                       </span>
                     ) : (

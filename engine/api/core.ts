@@ -206,12 +206,15 @@ export type HitShape = { kind: 'rect'; width: number; height: number } | { kind:
 
 export type ActionDef =
   /** A button, such as jump or fire. */
-  | { kind: 'button'; label: string; keys?: Key[]; player?: 1 | 2 }
+  | { kind: 'button'; label: string; keys?: Key[]; player?: 1 | 2 | 3 | 4 }
   /** A direction, such as movement. Arrow keys / WASD on desktop, a virtual stick on phones. */
-  | { kind: 'stick'; label: string; keys?: 'arrows' | 'wasd' | 'both'; axes?: 'both' | 'horizontal' | 'vertical'; player?: 1 | 2 };
+  | { kind: 'stick'; label: string; keys?: 'arrows' | 'wasd' | 'both' | 'none'; axes?: 'both' | 'horizontal' | 'vertical'; player?: 1 | 2 | 3 | 4 };
 // Two players at one screen: give the second player's actions `player: 2`. They then read the second gamepad
 // (the first player's read the first), and on the keyboard each side has its own keys, for example 'wasd' against
 // 'arrows'. Touch controls are drawn for player 1 only: on a phone the second fighter is the game's own.
+// Up to four players: `player: 3` and `player: 4` read the third and fourth gamepad. The keyboard has room for two
+// people at most, so give the others' sticks `keys: 'none'` and their buttons no keys; `ctx.input.pads` tells
+// how many gamepads are connected (the first connected one is player 1's, and so on).
 
 /**
  * A KeyboardEvent.code value, for example 'Space', 'KeyZ', 'Enter'. Also the mouse: 'Mouse0' (left button),
@@ -256,6 +259,8 @@ export interface Input {
    * Starts as 'touch' on a device with a touch screen, otherwise as 'keys'. Read it when you draw the help; it can change at any time.
    */
   readonly device: 'keys' | 'touch' | 'pad';
+  /** How many gamepads are connected right now, 0 to 4. A gamepad counts once one of its buttons was pressed (browsers hide it until then). */
+  readonly pads: number;
 }
 
 export interface Finger { readonly id: number; readonly x: number; readonly y: number; readonly down: boolean; readonly pressed: boolean }

@@ -20,7 +20,7 @@ export interface ActionInfo {
   name: string;
   label: string;
   kind: 'button' | 'stick';
-  /** KeyboardEvent.code values for a button; 'arrows', 'wasd' or 'both' for a stick. */
+  /** KeyboardEvent.code values for a button; 'arrows', 'wasd', 'both' or 'none' for a stick. */
   keys: string[] | string;
   /** Gamepad button number of a button action; for a stick 0 (left stick and cross) or 1 (right stick). */
   pad: number;
@@ -30,11 +30,13 @@ export interface ActionInfo {
 
 export class Bindings {
   private saved: Saved = {};
-  /** Button and stick actions per player (index 0 and 1), in the order the game declares them. */
+  /** Button and stick actions per player (index 0 to 3), in the order the game declares them. */
   private buttons: string[][];
   private sticks: string[][];
-  /** State of the first two gamepads; the plain fields below are the first one's. */
-  private pads: { now: boolean[]; before: boolean[]; axes: number[] }[] = [{ now: [], before: [], axes: [] }, { now: [], before: [], axes: [] }];
+  /** State of the first four gamepads; the plain fields below are the first one's. */
+  private pads: { now: boolean[]; before: boolean[]; axes: number[] }[] = [0, 1, 2, 3].map(() => ({ now: [], before: [], axes: [] }));
+  /** How many gamepads are connected. */
+  padCount = 0;
   private get now() { return this.pads[0].now; }
   private get before() { return this.pads[0].before; }
   padName: string | null = null;
@@ -43,10 +45,10 @@ export class Bindings {
     try { this.saved = JSON.parse(sys.localStorage.getItem(STORE) ?? '{}') as Saved; } catch { this.saved = {}; }
     const names = Object.keys(def.actions);
     const of = (kind: string, player: number) => names.filter((n) => def.actions[n].kind === kind && (def.actions[n].player ?? 1) === player);
-    this.buttons = [of('button', 1), of('button', 2)];
-    this.sticks = [of('stick', 1), of('stick', 2)];
+    this.buttons = [1, 2, 3, 4].map((p) => of('button', p));
+    this.sticks = [1, 2, 3, 4].map((p) => of('stick', p));
   }
-  /** 0 for the first player's actions, 1 for the second's. */
+  /** 0 for the first player's actions, 1 for the second's, up to 3. */
   private side(name: string): number { return (this.def.actions[name]?.player ?? 1) - 1; }
 
   private keep() { sys.localStorage.setItem(STORE, JSON.stringify(this.saved)); }
@@ -84,11 +86,13 @@ export class Bindings {
   poll() {
     this.pads = this.pads.map((p) => ({ now: [], before: p.now, axes: [] }));
     this.padName = null;
+    this.padCount = 0;
     if (typeof navigator === 'undefined' || !navigator.getGamepads) return;
     let found: (Gamepad | null)[] = [];
     try { found = Array.from(navigator.getGamepads()); } catch { return; }
-    // The first connected gamepad is player 1's, the next one player 2's.
-    const live = found.filter((p): p is Gamepad => !!p && p.connected).slice(0, 2);
+    // The first connected gamepad is player 1's, the next one player 2's, up to four.
+    const live = found.filter((p): p is Gamepad => !!p && p.connected).slice(0, 4);
+    this.padCount = live.length;
     live.forEach((pad, i) => {
       this.pads[i].now = pad.buttons.map((b) => b.pressed || b.value > 0.5);
       this.pads[i].axes = [...pad.axes];
