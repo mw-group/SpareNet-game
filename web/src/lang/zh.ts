@@ -466,7 +466,6 @@ export const zh: Texts = {
   'player.exitFullScreen': '退出全屏',
   'player.dragEachButtonTo': '把每个按键拖到拇指顺手的位置。游戏已暂停。',
   'player.reset': '恢复默认',
-  'player.keyboardMouseTouchAnd': '支持键盘、鼠标、触屏和手柄',
   'player.fullScreen': '全屏',
   'player.gameSettings': '游戏设置',
   'player.backToTheGame': '按键恢复默认',

@@ -466,7 +466,6 @@ export const ja: Texts = {
   'player.exitFullScreen': '全画面を終了',
   'player.dragEachButtonTo': '各ボタンを親指の位置までドラッグしてください。ゲームは一時停止中です。',
   'player.reset': 'リセット',
-  'player.keyboardMouseTouchAnd': 'キーボード・マウス・タッチ・ゲームパッド対応',
   'player.fullScreen': '全画面',
   'player.gameSettings': 'ゲーム設定',
   'player.backToTheGame': 'キーを初期設定に戻す',

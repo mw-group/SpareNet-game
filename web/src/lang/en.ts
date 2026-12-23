@@ -465,7 +465,6 @@ export const en = {
   'player.exitFullScreen': 'Exit full screen',
   'player.dragEachButtonTo': 'Drag each button to where your thumbs rest. The game is paused.',
   'player.reset': 'Reset',
-  'player.keyboardMouseTouchAnd': 'keyboard, mouse, touch and gamepad',
   'player.fullScreen': 'Full screen',
   'player.gameSettings': 'Game settings',
   'player.backToTheGame': 'Back to the game\'s own keys',

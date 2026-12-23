@@ -494,6 +494,8 @@ type BuildState = 'checking' | 'ready' | 'missing';
 // online they live on their own domain, given at build time as VITE_PLAY_ORIGIN.
 const PLAY = ((import.meta.env.VITE_PLAY_ORIGIN as string | undefined) ?? '/play').replace(/\/+$/, '');
 
+/** Forking a game comes in a late stage of the project; until then its button is not shown. */
+const FORK_BUTTON: boolean = false;
 /** The most games the home page's carousel turns through, however many are featured. */
 const FEATURED_MAX = 10;
 /** On a phone ten icon buttons share the player's bar in one row, so each is narrower there (text buttons keep their size). */
@@ -584,12 +586,16 @@ function Player({ game, onScore, onGate, actions }: { game: Game; onScore: () =>
   const enterFull = () => {
     setFull(true);
     showStrip(2500);
-    // Where the browser can also hide its own bars, ask it to. Phones that cannot (iPhone) still get the whole window.
-    document.documentElement.requestFullscreen?.().catch(() => {});
+    // The game's own part of the page goes full screen, not the page: nothing but the game is on the screen, and the
+    // browser's Esc leaves it whatever has the keyboard. Phones that cannot (iPhone) still get the whole window.
+    const el = box.current as (HTMLDivElement & { webkitRequestFullscreen?: () => Promise<void> | void }) | null;
+    try { void Promise.resolve((el?.requestFullscreen ?? el?.webkitRequestFullscreen)?.call(el)).catch(() => {}); } catch { /* the window is filled all the same */ }
   };
   const leaveFull = () => {
     setFull(false);
+    const doc = document as Document & { webkitFullscreenElement?: Element | null; webkitExitFullscreen?: () => void };
     if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+    else if (doc.webkitFullscreenElement) doc.webkitExitFullscreen?.();
   };
   useEffect(() => {
     if (!full) return;
@@ -597,10 +603,11 @@ function Player({ game, onScore, onGate, actions }: { game: Game; onScore: () =>
     document.body.style.overflow = 'hidden';
     const key = (e: KeyboardEvent) => { if (e.key === 'Escape' && !settings) leaveFull(); };
     // Leaving the browser's full screen with its own key or gesture leaves ours too.
-    const change = () => { if (!document.fullscreenElement) setFull(false); };
+    const change = () => { if (!document.fullscreenElement && !(document as { webkitFullscreenElement?: Element | null }).webkitFullscreenElement) setFull(false); };
     window.addEventListener('keydown', key);
     document.addEventListener('fullscreenchange', change);
-    return () => { document.body.style.overflow = before; window.removeEventListener('keydown', key); document.removeEventListener('fullscreenchange', change); window.clearTimeout(stripTimer.current); };
+    document.addEventListener('webkitfullscreenchange', change);
+    return () => { document.body.style.overflow = before; window.removeEventListener('keydown', key); document.removeEventListener('fullscreenchange', change); document.removeEventListener('webkitfullscreenchange', change); window.clearTimeout(stripTimer.current); };
   }, [full, settings]);
   // Inside the phone app the shell around the site turns the screen and hides the system bars (see app/lib/bridge.dart).
   // The phone's back button comes here as an event, so leaving full screen stays this page's own doing.
@@ -724,7 +731,7 @@ function Player({ game, onScore, onGate, actions }: { game: Game; onScore: () =>
               <Button size="sm" kind="primary" onClick={() => copyText(`${page}?room=${room.code}`, t('common.linkCopied'))}><Link2 size={15} />{t('player.copyInviteLink')}</Button>
               <Button size="sm" onClick={() => copyText(room.code, t('player.roomCodeCopied'))}>{t('player.copyRoomCode')}</Button>
             </span>
-          ) : <span className="hidden truncate text-[13px] text-mute sm:inline">{portrait ? t('common.portrait') : t('common.landscape')} · {t('player.keyboardMouseTouchAnd')}</span>}
+          ) : <span className="hidden truncate text-[13px] text-ink sm:inline" data-game-name>{game.title}</span>}
           <span className="flex shrink-0 items-center">
             {/* What a player does with the game itself (like, save, share, fork). On a phone a room's invite needs the width. */}
             {actions && !arranging && <span className={cx('items-center', room ? 'hidden sm:flex' : 'flex')} data-game-actions>{actions}</span>}
@@ -875,7 +882,7 @@ export function GamePage({ id }: { id: string }) {
       <IconButton label={state.favorite ? t('player.saved2') : t('player.save')} disabled={!listed} aria-pressed={state.favorite} onClick={() => toggle('favorite')} data-action="save"
         className={cx(BAR_SMALL, state.favorite && 'text-pri hover:text-pri')}><Bookmark size={19} fill={state.favorite ? 'currentColor' : 'none'} /></IconButton>
       <IconButton label={t('player.share2')} onClick={() => copyText(location.origin + '/g/' + game.id, t('common.linkCopied'))} data-action="share" className={BAR_SMALL}><Share2 size={19} /></IconButton>
-      <IconButton label="Fork" onClick={() => toast(t('player.forkingOpensInA'))} data-action="fork" className={BAR_SMALL}><GitFork size={19} /></IconButton>
+      {FORK_BUTTON && <IconButton label="Fork" onClick={() => toast(t('player.forkingOpensInA'))} data-action="fork" className={BAR_SMALL}><GitFork size={19} /></IconButton>}
     </>
   );
   return (
