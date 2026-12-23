@@ -114,11 +114,12 @@ function Tiles({ games, fact }: { games: Game[]; fact: (g: Game) => ReactNode })
  * The card grid every shelf shares: one row of six on a wide screen.
  * `eight` makes the cards smaller: eight in a row and at most two rows (one screenful of eight on narrow screens).
  */
-function CardGrid({ games, eight }: { games: Game[]; eight?: boolean }) {
+/** `eight` = eight cards a row on wide screens, two rows at most; `oneRow` keeps it to a single row at every width. */
+function CardGrid({ games, eight, oneRow }: { games: Game[]; eight?: boolean; oneRow?: boolean }) {
   if (!eight) return <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">{games.slice(0, 6).map((g) => <GameCard key={g.id} game={g} />)}</div>;
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-8" data-grid-eight>
-      {games.slice(0, 16).map((g, i) => <div key={g.id} className={cx('min-w-0', i >= 8 && 'hidden xl:block')}><GameCard game={g} /></div>)}
+      {games.slice(0, oneRow ? 8 : 16).map((g, i) => <div key={g.id} className={cx('min-w-0', oneRow ? (i >= 4 ? 'hidden xl:block' : i >= 2 && 'hidden sm:block') : i >= 8 && 'hidden xl:block')}><GameCard game={g} /></div>)}
     </div>
   );
 }
@@ -128,7 +129,7 @@ function RecentShelf() {
   const t = useT();
   const games = usePlayHistory().data?.games ?? [];
   if (!games.length) return null;
-  return <div data-recent><Shelf title={t('discover.playedRecently')} to="/history"><CardGrid games={games} eight /></Shelf></div>;
+  return <div data-recent><Shelf title={t('discover.playedRecently')} to="/history"><CardGrid games={games} eight oneRow /></Shelf></div>;
 }
 
 /** Everything below the editors' picks on the home page. All of it comes from the listed games; nothing is made up. */
