@@ -95,4 +95,78 @@ const bell = {
   answer: [['who', 'taichi'], ['how', 'snow'], ['where', 'rabbit']],
 };
 
-export const WORLDS = { bell };
+const fuse = {
+  vars: {
+    who: ['tomi', 'genji', 'nao', 'ishimori', 'minase', 'dobashi', 'taichi'],
+    when: ['three', 'falling', 'clear', 'dark'],   // when that person walked over to the storehouse
+    why: ['bell', 'sale', 'thrift', 'lamps'],
+    snowEnd: [450, 460],       // minute of the evening in which the last flake fell: 7:30 or 7:40
+    oneWay: yes,               // footprints come out of the storehouse, none go in
+    grown: yes,                // they are those of a grown person
+    three: yes,                // with three small holes beside them
+    taken740: yes,             // the fuse was taken out in the storehouse at 7:40
+    keyOnHook: yes, keyInDoor: yes,
+    dinner: yes,               // everybody was at the table from 6:30 to 7:00
+    desk: yes,                 // Tomi and Ishimori sat at the desk from 7:15 to 7:38
+    stove: yes,                // Genji and Nao were in the kitchen from 7:15 to 7:33
+    bath: yes, inBus: yes,     // Dobashi from 7:10 to 7:40
+    minaseRoom: yes,           // Minase was in her room at 7:36
+    minaseSale: yes,           // Minase knew that the bell was to be sold
+    minaseBell: yes,           // Minase cares for the bell
+    minaseLamps: yes,          // Minase remembers a night with nine lamps
+    ishiStore: yes,            // Ishimori has been in the storehouse
+    helped: yes,               // somebody planned the theft of the bell with Taichi
+    oilDear: yes,              // lamp oil costs more than electricity
+  },
+  rules: [
+    [['keyOnHook', 'keyInDoor'], (a, b) => !(a && b)],
+    [['bath', 'inBus'], (a, b) => !(a && b)],
+    // Falling snow covers footprints, a clear sky does not.
+    [['when', 'oneWay'], (t, o) => !((t === 'clear' || t === 'dark') && o)],
+    // Whoever took the fuse was in the storehouse at 7:40, and from the walk there until then nowhere else.
+    [['when', 'taken740'], (t, a) => !(t === 'dark' && a)],
+    [['when', 'dinner'], (t, d) => !(t === 'three' && d)],
+    [['who', 'when', 'desk'], (w, t, d) => !((w === 'tomi' || w === 'ishimori') && t !== 'clear' && t !== 'dark' && d)],
+    [['who', 'when', 'stove'], (w, t, d) => !((w === 'genji' || w === 'nao') && t !== 'clear' && t !== 'dark' && d)],
+    [['who', 'bath'], (w, b) => !(w === 'dobashi' && b)],
+    [['who', 'inBus'], (w, b) => !(w === 'dobashi' && b)],
+    [['who', 'minaseRoom'], (w, r) => !(w === 'minase' && r)],
+    [['who', 'grown'], (w, g) => !(w === 'taichi' && g)],
+    [['who', 'three'], (w, h) => !(w === 'ishimori' && h)],
+    // Reasons.
+    [['why', 'helped'], (y, h) => !(y === 'bell' && !h)],
+    [['who', 'why', 'minaseSale'], (w, y, s) => !(w === 'minase' && y === 'sale' && !s)],
+    [['why', 'oilDear'], (y, o) => !(y === 'thrift' && o)],
+  ],
+  claims: {
+    steps: [is('oneWay', true), is('grown', true), is('three', true)],
+    lock: [is('keyInDoor', true)],
+    box: [is('taken740', true)],
+    tag: [is('ishiStore', true)],
+    log: [is('snowEnd', 450)],
+    busdoor: [is('inBus', false)],
+    chores: [is('minaseRoom', false)],
+    oldphoto: [is('minaseLamps', true)],
+    s2_desk: [is('desk', true)],
+    s2_song: [is('bath', true)],
+    s2_oil: [is('oilDear', true)],
+    s2_genji: [is('keyOnHook', true)],
+    s2_genji2: [is('keyOnHook', false)],
+    s2_stove: [is('stove', true)],
+    s2_dinner: [is('dinner', true)],
+    s2_dobashi: [is('inBus', true)],
+    s2_dobashi2: [is('bath', true)],
+    s2_ishi: [is('ishiStore', false)],
+    s2_ishi2: [is('ishiStore', true)],
+    s2_nao: [is('minaseRoom', true)],
+    s2_nao2: [is('minaseRoom', false)],
+    s2_minase: [is('minaseRoom', true), is('snowEnd', 460)],
+    s2_minase2: [is('minaseRoom', false), is('minaseSale', false), is('minaseBell', false)],
+    s2_taichi: [is('snowEnd', 450)],
+    s2_taichi2: [is('helped', false)],
+  },
+  plain: [],
+  answer: [['who', 'minase'], ['when', 'falling'], ['why', 'lamps']],
+};
+
+export const WORLDS = { bell, fuse };
