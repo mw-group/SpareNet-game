@@ -54,3 +54,4 @@ The old files stay in git. Do not list, publish or push anything new. Only this 
 
 ## Accepted sets of buildings and things (03)
 - l1-houses, f526752: house-b, house-c, station, hut, stall; far versions `<name>-far.glb`, painted from the same texture.
+- l1-hall, 558807b: tower, hall, hall-roof, door-hall, mill, sails, light; far versions of tower, hall, mill, sails, light. hall-roof has a ceiling.
