@@ -161,8 +161,7 @@
     58,
     58
    ],
-   "prompt": "A drawing set square: a right-angled triangle frame of polished amber wood with brass corners and an open middle. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing.",
-   "hole": true
+   "prompt": "A drawing set square made as one thin wooden outline: three straight slats of polished amber wood joined into a right-angled triangle with a brass cap on each corner. The whole inside of the triangle is cut out and shows the plain background. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
   },
   {
    "name": "w-fan",
@@ -198,7 +197,7 @@
     92,
     24
    ],
-   "prompt": "A master's fountain pen like a short spear: midnight-blue lacquer shaft with gold bands and a large gold nib at the right end shining with light, lying perfectly horizontal. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
+   "prompt": "An elegant fountain pen for writing: midnight-blue lacquer barrel with thin gold bands on the left, a broad gold writing nib with a soft glow on the right, lying perfectly horizontal. Only this one object, as large as the canvas allows, no people, no scenery, no other objects, no writing."
   },
   {
    "name": "bead",
@@ -434,7 +433,7 @@
     256,
     256
    ],
-   "prompt": "Seamless game floor texture seen from directly above: dark teal wooden boards of a flooded old library with a thin sheen of water, very low contrast, even light.",
+   "prompt": "Seamless game floor texture seen from directly above: old dark teal wooden floor boards under a thin sheet of clear water, a few soft ripples of light, nothing lying on the boards, no books, no paper, no leaves, no symbols, very low contrast, even light.",
    "wrap": true,
    "transparent": false
   },
@@ -761,6 +760,16 @@
    "transparent": false,
    "plain": true,
    "prompt": "Wide key art for an adventure game. In a round dark tower hall a small apprentice in a teal cap and teal coat with an amber scarf stands in the middle, one arm raised, holding up a glowing lantern; warm golden light pours over the stone floor. Behind the apprentice a large old brass lantern has just caught fire. Fine golden circles, triangles and arcs of light float in the air. From the dark edges round violet ink creatures with big pale yellow eyes look on, more curious than evil. Strong contrast between warm light and indigo dark, the apprentice large and clear. No letters, no numbers, no writing. Hand-painted 2D storybook game art, soft gouache shading, clean dark indigo outlines, muted indigo, teal, parchment and amber colours. Original design. No logo, no border."
+  },
+  {
+   "name": "pit",
+   "file": "assets/img/pit.png",
+   "size": [
+    462,
+    332
+   ],
+   "transparent": false,
+   "prompt": "A deep still pool of midnight-blue and violet ink filling the whole picture, seen from directly above: slow round swirls, a few faint pale reflections of lantern light, darker towards the middle, low contrast. Nothing swims in it, no objects, no stars, no writing."
   }
  ]
 }

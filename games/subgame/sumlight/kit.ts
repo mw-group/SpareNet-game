@@ -13,7 +13,7 @@ export const PAL = { cream: '#fff6df', dim: '#c9c0dc', gold: '#ffcf6b', ink: '#2
 
 // Pictures and the size they are shown at; the files hold more pixels. What is not in READY yet is drawn with shapes.
 export const SIZES: Record<string, [number, number]> = {
-  soft: [256, 256], brazierOff: [92, 110], ...Object.fromEntries([0, 1, 2, 3, 4].flatMap((i): [string, [number, number]][] => [['pot' + i, [48, 54]], ['crate' + i, [62, 62]], ['glow' + i, [44, 58]], ['deco' + i, [150, 110]]])),
+  soft: [256, 256], pit: [462, 332], brazierOff: [92, 110], ...Object.fromEntries([0, 1, 2, 3, 4].flatMap((i): [string, [number, number]][] => [['pot' + i, [48, 54]], ['crate' + i, [62, 62]], ['glow' + i, [44, 58]], ['deco' + i, [150, 110]]])),
   heroBody: [63, 77], heroBack: [63, 77], heroArm: [31, 16], heroLeg: [18, 26],
   blot: [50, 44], quill: [48, 54], smear: [64, 48], seal: [58, 62], twin: [78, 62], boss0: [150, 136], boss1: [150, 126], boss2: [156, 140], boss3: [156, 146], boss4: [166, 160],
   'w-pointer': [60, 14], 'w-ruler': [88, 18], 'w-chalk': [36, 18], 'w-square': [52, 52], 'w-fan': [84, 50], 'w-compass': [96, 30], 'w-abacus': [66, 31], 'w-nib': [92, 24], bead: [18, 18],
@@ -22,7 +22,7 @@ export const SIZES: Record<string, [number, number]> = {
   doorShut: [104, 78], doorOpen: [104, 78], heart: [30, 30], heartOff: [30, 30], spark: [24, 24], shot: [28, 28],
   floor0: [256, 256], floor1: [256, 256], floor2: [256, 256], floor3: [256, 256], floor4: [256, 256], wall: [256, 64], title: [540, 960], ending: [540, 960],
 };
-export const READY: string[] = 'blot brazier brazierOff floor0 heroArm heroBack heroBody heroLeg lampOff lampOn plank shot slate soft stone wall weight'.split(' ');
+export const READY: string[] = 'bead blot boss0 boss1 boss2 boss3 boss4 brazier brazierOff btnMain btnSide chest1 chest2 chest3 chestOpen crate0 crate1 crate2 crate3 crate4 deco0 doorOpen doorShut floor0 floor1 floor2 floor3 floor4 glow0 glow1 glow2 glow3 glow4 heart heartOff heroArm heroBack heroBody heroLeg lampOff lampOn paper pillar plank pot0 pot1 pot2 pot3 pot4 quill seal shot slate smear soft spring stone twin w-abacus w-chalk w-compass w-fan w-pointer w-ruler wall weight'.split(' ');
 export const IMAGES: Record<string, string> = Object.fromEntries(READY.map((n) => [n, `img/${n}.png`]));
 export const has = (name: string): boolean => name in IMAGES;
 export const picture = (name: string, k = 1): { image: string; size: { width: number; height: number } } => ({ image: name, size: { width: SIZES[name][0] * k, height: SIZES[name][1] * k } });

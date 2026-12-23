@@ -101,17 +101,18 @@ export class Climb {
     if (room.kind === 'bridge') {
       const y = (GAP.top + GAP.bottom) / 2, h = GAP.top - GAP.bottom;
       keep(w.spawn({ x: 0, y, shape: { kind: 'rect', width: 462, height: h, color: '#0e0b22' }, layer: LAYER.mark }));
-      for (let i = 0; i < 5; i++) { const a = keep(w.spawn({ x: -180 + i * 90, y: y - 90 + (i % 3) * 80, shape: { kind: 'circle', radius: 26, color: '#3a2a6a' }, layer: LAYER.mark + 0.1 })); a.scaleY = 0.45; }
+      if (IMG('pit')) keep(new Fig(ctx, 'pit', LAYER.mark + 0.2).put(0, y)); else for (let i = 0; i < 5; i++) { const a = keep(w.spawn({ x: -180 + i * 90, y: y - 90 + (i % 3) * 80, shape: { kind: 'circle', radius: 26, color: '#3a2a6a' }, layer: LAYER.mark + 0.1 })); a.scaleY = 0.45; }
     }
     for (const [x, y, r] of this.arena.pillars) { const a = keep(w.spawn({ x, y: y - r * 0.5, shape: { kind: 'circle', radius: r * 1.15, color: '#0e0b2255' }, layer: LAYER.shadow })); a.scaleY = 0.6; keep(new Fig(ctx, 'pillar', depth(y), r / 36).put(x, y + r * 0.7)); }
     for (const way of Object.keys(room.exits) as Way[]) this.addDoor(way);
+    this.stale = false;
     this.dark.alpha = this.arena.open ? 0 : room.kind === 'start' ? 0.6 : 0.4;
     if (room.kind === 'start') { this.lamp = keep(new Fig(ctx, 'soft', LAYER.dark + 0.2, 1).put(0, 6).alpha(0)); this.core = keep(new Fig(ctx, 'soft', LAYER.air - 1, 0.7).put(0, 0).alpha(0)); } this.warm = done ? 1 : -1;
     this.kept.from = null;
     this.drawBoard(); this.drawMap(); this.dressHero();
     this.veil.alpha = 1; this.veil.visible = true; this.busy = 0.3;
     void this.veil.tween({ alpha: 0 }, 0.28);
-    if (room.kind === 'boss' && !done) { sfx(ctx, 'bossIn'); ctx.audio.music('boss', { volume: 0.5 }); this.shout(say(T['boss' + f] as [string, string, string], this.lang), 0, 60, 46, 1.6); }
+    if (room.kind === 'boss' && !done) { sfx(ctx, 'bossIn'); ctx.audio.music('boss', { volume: 0.5 }); this.shout(say(T['boss' + f] as [string, string, string], this.lang), 0, -40, 50, 1.6); }
     const lamp = room.kind === 'start' && f === 0, { device } = ctx.input, of = (t: [string, string, string]): string => say(t, this.lang).split('|')[['touch', 'keys', 'pad'].indexOf(device)];
     this.tell(lamp ? of(T.hintMove) : f === 0 && room.kind === 'fight' && !done ? (kept.at === 1 ? say(T.hintFight, this.lang, say(WEAPON_NAMES[gear.weapon][0], this.lang)) : of(T.hintDodge)) : this.arena.board ? (kept.at < 3 ? of(T.hintUse) : say(T.hintStill, this.lang)) : '', 7);
   }
@@ -165,7 +166,8 @@ export class Climb {
   // ───────── Pages over the game ─────────
 
   private open(p: Page): void { if (this.page !== p) this.page?.kill(); this.page = p; this.pad = null; }
-  private close(): void { this.page = null; this.busy = 0.12; this.shownHp = -1; }
+  private stale = false;
+  private close(): void { this.page = null; this.busy = 0.12; this.shownHp = -1; if (this.stale) { this.stale = false; this.drawBoard(); } }
   rest(): void {
     if (this.page || this.busy > 0.2) return;
     const book = (): void => this.open(bookSheet(this.ctx, this.lang, this.kept.notes, ofGrade(this.kept.notes.grade).map((k) => k.id), yearName(this.kept.notes.grade, this.lang), again));
@@ -204,7 +206,8 @@ export class Climb {
       case 'shoot': sfx(ctx, 'shoot'); break;
       case 'pot': sfx(ctx, 'pot'); sparks.burst('smoke', h.x, h.y, { color: ['#2f6a6a', '#5a9a94'], scale: 0.6, amount: 0.7, glow: false }); break;
       case 'take': sfx(ctx, h.kind === 'half' ? 'heal' : 'spark'); sparks.burst('pickup', h.x, h.y, { scale: 0.5, color: h.kind === 'half' ? ['#ff9a8a', '#ff6a5a'] : LIGHT }); break;
-      case 'board': this.drawBoard(); break;
+      // After a slip the old question stays on the slate until it is explained.
+      case 'board': if (this.wait) this.stale = true; else this.drawBoard(); break;
       case 'glow': sfx(ctx, 'spark'); sparks.burst('pickup', h.x, h.y + 10, { scale: 0.35, amount: 0.5, color: LIGHT }); break;
       // The best moment of the game: warm light flows out of the great lamp and fills the room.
       case 'lamp': this.warm = 0; sfx(ctx, 'light'); sparks.burst('win', h.thing.x, h.thing.y + 30, { color: LIGHT, scale: 0.9 }); sparks.burst('magic', h.thing.x, h.thing.y + 20, { color: LIGHT, scale: 1.6 }); this.shout(say(T.lit, lang), 0, 128, 54, 1.5); break;
@@ -442,14 +445,14 @@ export class Climb {
       if (!v || v.lit !== t.lit) {
         const old = v, flat = t.kind === 'plank';
         old?.fig.kill();
-        const fig = new Fig(ctx, name, flat ? LAYER.mark + 2 : depth(t.y));
+        const fig = new Fig(ctx, name, flat ? LAYER.dark + 1 : depth(t.y));
         // The face: on the thing itself, or on a small plate for a lamp.
         let tag = old?.tag ?? null, plate = old?.plate ?? null;
         if (!old && t.face) {
-          const at = this.face(t), size = t.kind === 'stone' ? 36 : 33;
-          if (t.kind === 'lamp') plate = sk.panel({ x: at.x, y: at.y, width: 122, height: 60, style: 'pill', layer: LAYER.tag });
+          const at = this.face(t), size = t.kind === 'stone' ? 36 : 33, high = t.kind === 'lamp' || t.kind === 'weight';
+          if (high) plate = sk.panel({ x: at.x, y: at.y, width: 122, height: at.h + 7, style: 'pill', layer: LAYER.tag });
           const wide = t.kind === 'stone' && arena.things.length > 3;
-          tag = new Formula(ctx, t.face, at.x, at.y, size, { w: wide ? 204 : at.w, h: at.h }, { color: t.kind === 'lamp' ? PAL.cream : PAL.ink, layer: flat ? LAYER.mark + 2.5 : t.kind === 'lamp' ? LAYER.tag + 0.5 : depth(t.y) + 0.004, lang });
+          tag = new Formula(ctx, t.face, at.x, at.y, size, { w: wide ? 204 : at.w, h: at.h }, { color: high ? PAL.cream : PAL.ink, layer: flat ? LAYER.dark + 1.5 : high ? LAYER.tag + 0.5 : depth(t.y) + 0.004, lang });
           // A long answer gets a board of its own on the stone.
           if (t.kind === 'stone' && tag.w > 86) plate = sk.panel({ x: at.x, y: at.y, width: tag.w + 26, height: 70, style: 'card', layer: depth(t.y) + 0.003 });
         }
@@ -474,7 +477,7 @@ export class Climb {
   private face(t: Thing): { x: number; y: number; w: number; h: number } {
     if (t.kind === 'stone') return { x: t.x, y: t.y + 13, w: 84, h: 62 };
     if (t.kind === 'plank') return { x: t.x, y: t.y, w: 104, h: 50 };
-    if (t.kind === 'weight') return { x: t.x, y: t.y + 9, w: 66, h: 46 };
+    if (t.kind === 'weight') return { x: t.x, y: t.y - 52, w: 108, h: 47 };
     return { x: t.x, y: t.y + 100, w: 104, h: 53 };
   }
 

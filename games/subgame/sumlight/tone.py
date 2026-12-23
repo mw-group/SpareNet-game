@@ -42,7 +42,7 @@ def unlit(source, name, box, wick):
     a[..., :3] = out * np.array([.80, .82, .95], np.float32)
     save(name, Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)))
 
-for i in range(5): calm(f'floor{i}', .45, .25, .92)
+for i, light in enumerate([.95, .95, 1, 1.3, 1.15]): calm(f'floor{i}', .45, .25, light)
 calm('wall', .55, .35, .62)
 unlit('brazier', 'brazierOff', (.12, .34, .88, .74), (.39, .36, .61, .645))
 unlit('lampOn', 'lampOff', (.05, .05, .95, .38), (.5, .2, .5, .2))
