@@ -1,0 +1,20 @@
+{
+ "title": "The Red Pencil",
+ "zh": "雪夜红铅笔",
+ "game": "A detective story to read. A proofreader is snowed in at an old Japanese mountain inn on the night the power fails. You walk through lamp-lit rooms, look at things, listen to seven people, and strike out with a red pencil the sentences that cannot be true. Three quiet cases without any violence: a hidden bell, a missing fuse, a page cut out of a guest book.",
+ "player": "Someone who reads and thinks, for twenty minutes at a time, often in the evening. The sound must leave room for reading and never push.",
+ "mood": "Snow outside, one lamp inside. Curious, warm, a little sad, with dry humour. Never frightening.",
+ "music": [
+  { "name": "inn", "seconds": 90, "what": "The whole game, over and over, while people read. Deep night in a snowed-in wooden house: calm, sparse, slightly puzzled, as if somebody were thinking. Much silence between the phrases. After an hour it must still not annoy.", "zh": "旅馆之夜" },
+  { "name": "dawn", "seconds": 40, "what": "The end of a case, after the truth has been told: relief, a warm kitchen, the snow is letting up. Same house, same melody if there is one, but now it knows the answer.", "zh": "真相大白" }
+ ],
+ "effects": [
+  { "name": "tap", "seconds": 0.1, "often": "on every button", "what": "A fingertip touches a wooden plate. Small, dry, friendly.", "zh": "按钮" },
+  { "name": "page", "seconds": 0.25, "often": "every 4 s, for every line somebody says", "what": "The next line of a talk. Paper moved very softly. Almost not there.", "count": 4, "zh": "翻一行" },
+  { "name": "note", "seconds": 0.6, "often": "every 20 s", "what": "Something new has been written into the notebook. A small discovery: one becomes curious.", "count": 2, "zh": "记进笔记本" },
+  { "name": "door", "seconds": 0.5, "often": "every 15 s", "what": "You go into another room of the old house through a light sliding paper door.", "count": 2, "zh": "进另一个房间" },
+  { "name": "strike", "seconds": 0.7, "often": "five times in a case, the best moment of the game", "what": "The red pencil draws one long firm line through a false sentence. One should feel the paper under it, and the satisfaction of being right.", "zh": "划掉假话" },
+  { "name": "wrong", "seconds": 0.7, "often": "now and then", "what": "The two sentences do not disagree after all; ten minutes of the night pass. A kind, slightly embarrassed no. Not a punishment.", "zh": "划错了" },
+  { "name": "solved", "seconds": 2.2, "often": "once in a case", "what": "The last sentence is true. The old snow bell of the inn finds its voice again: big, warm, far-carrying, ringing out slowly.", "zh": "雪铃响起" }
+ ]
+}

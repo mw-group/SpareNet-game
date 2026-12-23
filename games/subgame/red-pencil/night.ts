@@ -2,7 +2,7 @@
 import type { Actor, Ctx } from '../../../engine/api/core';
 import { CASES } from './cases';
 import { AMBER, CREAM, easeOut, GREY, H, INK, L, RED, Sheet, Stage, W } from './kit';
-import { SIZES } from './look';
+import { PERSON, SIZES, SPOTS } from './look';
 import { choice, filled, Night, type Saved } from './rules';
 import { hear, MUSIC } from './sounds';
 import type { Card, Person, Say, Topic } from './types';
@@ -61,7 +61,7 @@ export function nightScene(ctx: Ctx, data?: unknown): void {
       const words = s.text(0, y, text, 29, red ? RED : INK, L.sheet + 31, { width: 580 });
       const plate = s.plate('slip', 0, y, 650, words.height + 44, L.sheet + 30);
       const all = [plate, words.actor], mine = toast;
-      void s.fade(all, 0.2).then(() => s.run(0.4, (k) => { for (const a of all) a.alpha = 1 - k; }, 1.6 + text.length * 0.03)).then(() => mine.kill());
+      void s.fade(all, 0.2).then(() => s.run(0.4, (k) => { for (const a of all) if (a.alive) a.alpha = 1 - k; }, 1.6 + text.length * 0.03)).then(() => mine.kill());
     });
   };
   const noted = (cards: Card[]): void => {
@@ -154,7 +154,7 @@ export function nightScene(ctx: Ctx, data?: unknown): void {
 
     const people = n.people(room);
     people.forEach((p, i) => {
-      const x = people.length === 1 ? 0 : i ? 165 : -165, k = 0.56, h = SIZES[p][1] * k;
+      const x = SPOTS[room][people.length === 1 ? 0 : i + 1], k = PERSON, h = SIZES[p][1] * k;
       const body = s.pic(p, x, FLOOR - 26 + h / 2, L.person, k);
       const plate = s.plate(n.news(p) ? 'btn-lit' : 'btn-night', x, FLOOR - 52, 230, 68, L.desk + 2);
       const name = s.print(x, FLOOR - 50, s.t(PEOPLE[p].name), 30, n.news(p) ? INK : CREAM, L.desk + 3, 190);
@@ -238,6 +238,7 @@ export function nightScene(ctx: Ctx, data?: unknown): void {
     s.depth++;
     s.sheet = sheet;
     const again = (): void => { sheet.kill(); s.depth--; notebook(); };
+    toast.kill();
     const close = (): void => { sheet.kill(); s.depth--; s.sheet = ground; enterRoom(); };
     s.pic('desk', 0, 0, L.sheet);
     s.plate('paper', 0, 6, 712, 1336, L.sheet + 1);
@@ -322,6 +323,7 @@ export function nightScene(ctx: Ctx, data?: unknown): void {
   const picks: string[] = c.slots.map(() => '');
   let slot = 0;
   const write = (): void => {
+    toast.kill();
     const sheet = new Sheet();
     s.depth++;
     s.sheet = sheet;
@@ -370,6 +372,9 @@ export function nightScene(ctx: Ctx, data?: unknown): void {
       read(c.end, () => ctx.goto('done', { index: index, pencils: n.pencils, clock: n.clock, lost: n.lost }));
     };
   };
+
+  // N or X opens the notebook from the room.
+  ctx.world.spawn({ x: 0, y: 0, update: () => { if (ctx.input.pressed('book') && s.depth === 0) notebook(); } });
 
   // ───────── Beginning ─────────
 

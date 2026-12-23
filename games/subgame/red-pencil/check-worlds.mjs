@@ -169,4 +169,72 @@ const fuse = {
   answer: [['who', 'minase'], ['when', 'falling'], ['why', 'lamps']],
 };
 
-export const WORLDS = { bell, fuse };
+const page = {
+  vars: {
+    who: ['tomi', 'genji', 'nao', 'ishimori', 'minase', 'dobashi', 'taichi'],
+    whom: ['minase', 'dobashi', 'taichi', 'genji'],
+    where: ['stove', 'basket', 'knives', 'bell', 'newbook'],
+    cutAt: [1, 2, 3],          // before ten in the evening / between ten and three / after three
+    torn: yes,                 // by hand, not with a blade
+    fine: yes,                 // sewn up again with small neat knots
+    seen: ['nobody', 'small', 'tall'],   // whom Nao saw go into the library at 3:10
+    naoAwake: yes,             // Nao was up between three and half past four
+    onlyOne: yes,              // nobody else went in between three and half past four
+    tomiBed: yes, taichiBed: yes,        // in bed all night
+    guests: [11, 12],          // on the night of the lamps
+    tickets: [10, 11],         // passengers of the bus
+    stranger: yes,             // somebody came who had not been on the bus
+    dobashiThere: yes,         // Dobashi was on that bus
+    genjiTwelfth: yes,         // Genji came that night
+    genjiJanuary: yes,         // Genji has worked here since the day after
+    minaseReads: yes,          // Minase wants the page to be read
+    taichiKnots: yes,          // Taichi can tie neat knots
+    extra: yes,                // this year's guest book has one leaf too many
+  },
+  rules: [
+    [['guests', 'tickets', 'stranger'], (g, t, s) => g === t + (s ? 1 : 0)],
+    [['genjiTwelfth', 'stranger'], (g, s) => !(g && !s)],
+    // Who is small enough for the one with the sewing basket, and that one was the one, if the page went after three.
+    [['seen', 'tomiBed', 'taichiBed'], (s, a, b) => !(s === 'small' && a && b)],
+    [['who', 'cutAt', 'seen', 'onlyOne'], (w, t, s, o) => !(t === 3 && o && s === 'small' && w !== 'tomi' && w !== 'taichi')],
+    [['who', 'tomiBed', 'cutAt'], (w, b, t) => !(w === 'tomi' && b && t > 1)],
+    [['who', 'taichiBed', 'cutAt'], (w, b, t) => !(w === 'taichi' && b && t > 1)],
+    [['who', 'fine', 'taichiKnots'], (w, f, k) => !(w === 'taichi' && f && !k)],
+    // Whose secret the page can hold.
+    [['whom', 'minaseReads'], (w, r) => !(w === 'minase' && r)],
+    [['whom', 'dobashiThere'], (w, d) => !(w === 'dobashi' && d)],
+    [['whom'], (w) => w !== 'taichi'],
+    [['whom', 'genjiTwelfth'], (w, g) => !(w === 'genji' && !g)],
+    [['where', 'extra'], (p, e) => !(p === 'newbook' && !e)],
+  ],
+  claims: {
+    edge: [is('torn', false), is('fine', true)],
+    study: [is('naoAwake', true), [['seen'], (s) => s !== 'nobody']],
+    cold: [[['where'], (p) => p !== 'stove']],
+    ledger: [is('guests', 12)],
+    wages: [is('genjiJanuary', true)],
+    crew: [is('dobashiThere', true)],
+    bed: [is('tomiBed', false)],
+    basket: [[['where'], (p) => p !== 'basket']],
+    s3_tomi: [is('guests', 11)],
+    s3_tomi2: [is('guests', 12), is('stranger', true)],
+    s3_dobashi: [is('dobashiThere', false)],
+    s3_dobashi2: [is('dobashiThere', true), is('tickets', 11), is('guests', 12)],
+    s3_nao: [is('naoAwake', false)],
+    s3_nao2: [is('naoAwake', true), is('seen', 'small'), is('onlyOne', true)],
+    s3_genji: [is('who', 'genji'), is('cutAt', 2), is('torn', true), is('where', 'stove')],
+    s3_genji2: [is('genjiTwelfth', true), [['who'], (w) => w !== 'genji']],
+    s3_knives: [[['where'], (p) => p !== 'knives']],
+    s3_ishi: [[['cutAt'], (t) => t > 1]],
+    s3_bell: [[['where'], (p) => p !== 'bell']],
+    s3_count: [is('extra', true)],
+    s3_minase: [is('cutAt', 3), is('minaseReads', true)],
+    s3_taichi: [is('tomiBed', true), is('taichiBed', true)],
+    s3_taichi2: [is('tomiBed', false)],
+    s3_bow: [is('taichiKnots', false)],
+  },
+  plain: ['newbook'],
+  answer: [['who', 'tomi'], ['whom', 'genji'], ['where', 'newbook']],
+};
+
+export const WORLDS = { bell, fuse, page };

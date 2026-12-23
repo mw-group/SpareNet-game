@@ -1,0 +1,68 @@
+{
+  "en": {
+    "goal": "Find the lines that cannot be true, strike them out, and write the one last sentence that holds.",
+    "steps": [
+      "Walk through the rooms of the inn. Touch things to look at them and people to question them. Neither costs any time.",
+      "All that matters goes into your notebook: sentences somebody said, and findings you saw yourself.",
+      "In the notebook, choose a sentence and something that cannot be true together with it, and strike it out. Whoever said it will then tell you more.",
+      "When every false line is gone, fill the three gaps of the last sentence."
+    ],
+    "controls": [
+      { "input": "Tap or click", "does": "Look, ask, read on" },
+      { "input": "Arrow keys or WASD, Enter", "does": "Choose and confirm" },
+      { "input": "N", "does": "Open the notebook" },
+      { "input": "Esc", "does": "Back" },
+      { "input": "Gamepad: stick, A, X, B", "does": "Choose, confirm, notebook, back" }
+    ],
+    "tips": [
+      "Compare times, and who was where.",
+      "People who are found out tell the truth, and with it you catch the next one.",
+      "A wrong stroke costs ten minutes of the night, a hint five. You can never get stuck.",
+      "The night is saved after every step."
+    ]
+  },
+  "ja": {
+    "goal": "成り立たない一行を見つけて消し、最後に残る、たった一つの文を書きあげます。",
+    "steps": [
+      "宿の部屋をまわり、品にふれて調べ、人にふれて話を聞きます。どちらも時間はかかりません。",
+      "大事なことは手帳にたまります。人の「ことば」と、自分の目で見た「しるし」です。",
+      "手帳で、ことばと、それと食いちがうものを一つずつ選んで消します。見ぬかれた人は、続きを話してくれます。",
+      "うそが全部消えたら、最後の一文の三つの空らんをうめます。"
+    ],
+    "controls": [
+      { "input": "タップ、クリック", "does": "調べる、聞く、読みすすむ" },
+      { "input": "矢印キーかWASD、Enter", "does": "選ぶ、決める" },
+      { "input": "N", "does": "手帳をひらく" },
+      { "input": "Esc", "does": "もどる" },
+      { "input": "ゲームパッド：スティック、A、X、B", "does": "選ぶ、決める、手帳、もどる" }
+    ],
+    "tips": [
+      "時刻と、だれがどこにいたかを見くらべましょう。",
+      "見ぬかれた人は本当のことを話します。それが次のうそを見ぬく鍵になります。",
+      "まちがえると夜が10分、ヒントは5分すぎます。行きづまることはありません。",
+      "一手ごとに自動で保存されます。"
+    ]
+  },
+  "zh": {
+    "goal": "找出不可能成立的话，把它们划掉，最后写下唯一说得通的那句话。",
+    "steps": [
+      "在旅馆的各个房间里走动，点东西查看，点人物问话。这些都不花时间。",
+      "要紧的内容会自动记进笔记本：别人说过的“证词”，和你亲眼看到的“发现”。",
+      "在笔记本里选一句证词，再选一条与它矛盾的内容，把假话划掉。被识破的人会接着说出更多。",
+      "假话全部划掉以后，填好最后一句话的三个空。"
+    ],
+    "controls": [
+      { "input": "点按或单击", "does": "查看、问话、往下读" },
+      { "input": "方向键或 WASD、回车", "does": "选择、确定" },
+      { "input": "N", "does": "打开笔记本" },
+      { "input": "Esc", "does": "返回" },
+      { "input": "手柄：摇杆、A、X、B", "does": "选择、确定、笔记本、返回" }
+    ],
+    "tips": [
+      "多比较时间，以及谁在什么地方。",
+      "被识破的人会说真话，而真话能帮你识破下一个人。",
+      "划错一次，夜晚过去十分钟；要一次提示，过去五分钟。绝不会卡死。",
+      "每走一步都会自动保存。"
+    ]
+  }
+}

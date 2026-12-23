@@ -3,7 +3,7 @@ import type { Person, Room, T } from './types';
 
 export const WORDS: Record<string, T> = {
   title: ['The Red Pencil', '赤えんぴつと雪の宿', '雪夜红铅笔'],
-  subtitle: ['Seven stories in a snowed-in inn. Which lines are false?', '雪に閉ざされた宿、七人の話。どの一行がうそ？', '大雪封山的旅馆，七个人的说法，哪一句是假的？'],
+  subtitle: ['Seven people in a snowed-in inn.\nWhich of their lines are false?', '雪に閉ざされた宿、七人の話。\nうそは、どの一行？', '大雪封山的旅馆，七个人的说法。\n哪一句是假的？'],
   case: ['Case #', '第#話', '第#案'],
   begin: ['Begin', 'はじめる', '开始'],
   resume: ['Go on reading', 'つづきから', '继续'],

@@ -17,6 +17,7 @@ import { registerHooks } from 'node:module';
 registerHooks({ resolve: (name, context, next) => next(/^\.\.?\/(.*\/)?[\w-]+$/.test(name) ? name + '.ts' : name, context) });
 const { CASES } = await import('./cases.ts');
 const { Night } = await import('./rules.ts');
+const { PERSON, SIZES, SPOTS } = await import('./look.ts');
 const { WORLDS } = await import('./check-worlds.mjs');
 
 let faults = 0;
@@ -88,6 +89,20 @@ for (const c of CASES) {
     const later = c.clashes.some((x) => [[a, b], [b, a]].some(([p, q]) => x.strikes === p.id && (x.gives ?? []).includes(q.id)));
     if (!possible && !game && !later) fault(`${a.id} and ${b.id} cannot both be true, but the game calls that stroke wrong`);
     if (possible && game) fault(`the game counts ${a.id} against ${b.id}, but both could be true`);
+  }
+
+  // ── everything in a room can be seen: nothing behind a person, nothing over another thing, nothing off the picture ──
+  for (const room of Object.keys(c.rooms)) {
+    const people = c.people[room] ?? [], floor = -388;
+    const boxes = people.map((p, i) => { const [w, h] = SIZES[p], x = SPOTS[room][people.length === 1 ? 0 : i + 1]; return [p, x - w * PERSON * 0.4, floor, x + w * PERSON * 0.4, floor + h * PERSON]; });
+    for (const k of c.cards.filter((q) => q.room === room)) {
+      const [w, h] = SIZES[k.icon ?? k.id] ?? [0, 0], half = (k.size / w) * h / 2;
+      if (!w) { fault(`${k.id} has no size in look.ts`); continue; }
+      const box = [k.id, k.x - k.size / 2, k.y - half, k.x + k.size / 2, k.y + half];
+      if (box[1] < -350 || box[3] > 350 || box[2] < -330 || box[4] > 340) fault(`${k.id} hangs over the edge of the ${room}`);
+      for (const b of boxes) if (Math.min(b[3], box[3]) - Math.max(b[1], box[1]) > 12 && Math.min(b[4], box[4]) - Math.max(b[2], box[2]) > 12) fault(`${room}: ${k.id} and ${b[0]} cover each other`);
+      boxes.push(box);
+    }
   }
 
   // ── 2. one solution ──
