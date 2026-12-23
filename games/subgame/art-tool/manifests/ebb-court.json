@@ -1,0 +1,136 @@
+{
+ "style": "Hand-painted gouache art: clean flat colour areas with visible dry brush edges, fine paper grain, light from the upper left, sea blue, coral red, warm cream and sunny yellow, original design, only what is described above and nothing else, no text, no letters, no numbers, no logo, no watermark.",
+ "items": [
+  {
+   "name": "panel",
+   "file": "assets/panel.png",
+   "size": [
+    256,
+    192
+   ],
+   "skin": [
+    30,
+    30,
+    30,
+    30
+   ],
+   "prompt": "A plain board of sun-bleached painted driftwood used as a panel, seen exactly from the front: matt warm cream paint, evenly plain and calm in the middle, a broad sea blue painted rim, softly worn rounded corners, a slightly darker lower rim. Only this object, no people, no scenery."
+  },
+  {
+   "name": "btn",
+   "file": "assets/btn.png",
+   "size": [
+    192,
+    64
+   ],
+   "skin": [
+    26,
+    18,
+    26,
+    22
+   ],
+   "prompt": "A long board of painted driftwood used as a button, seen exactly from the front: satin sea blue paint (#2f86b4), evenly plain in the middle, a thin cream line close to the edge, slightly worn rounded corners, a soft sheen along the top, a thicker dark navy lower rim. Only this object, no people, no scenery."
+  },
+  {
+   "name": "btn_main",
+   "file": "assets/btn_main.png",
+   "size": [
+    192,
+    64
+   ],
+   "skin": [
+    26,
+    18,
+    26,
+    22
+   ],
+   "prompt": "A long board of painted driftwood used as a button, seen exactly from the front: satin coral red paint (#f2603f), evenly plain in the middle, a thin cream line close to the edge, slightly worn rounded corners, a soft sheen along the top, a thicker dark wine red lower rim. Only this object, no people, no scenery."
+  },
+  {
+   "name": "emblem",
+   "file": "assets/emblem.png",
+   "size": [
+    240,
+    120
+   ],
+   "prompt": "An emblem: a round ball with six broad stripes, alternately plum purple and bright yellow, in the middle, rising out of one curled sea blue wave with cream foam that sweeps to both sides, a thin navy outline. Only this object, no people, no scenery."
+  },
+  {
+   "name": "post_bank",
+   "file": "assets/post_bank.png",
+   "size": [
+    224,
+    140
+   ],
+   "transparent": false,
+   "prompt": "A white sandbank in shallow turquoise water on a bright morning, two palm trees, a stilt hut with a straw roof, a coral red and a teal canoe on the sand, small clouds. Fills the whole picture to the edges, no people, no border."
+  },
+  {
+   "name": "post_wreck",
+   "file": "assets/post_wreck.png",
+   "size": [
+    224,
+    140
+   ],
+   "transparent": false,
+   "prompt": "The bare wooden ribs of an old stranded ship on orange sand at sunset, tall red rocks, a rock arch far out in the pink sea, a wide apricot and violet sky. Fills the whole picture to the edges, no people, no border."
+  },
+  {
+   "name": "post_lamps",
+   "file": "assets/post_lamps.png",
+   "size": [
+    224,
+    140
+   ],
+   "transparent": false,
+   "prompt": "A long wooden pier on piles at night with round glowing paper lamps on poles, pale blue sand, calm dark blue sea with warm reflections, dark islands and a starry sky. Fills the whole picture to the edges, no people, no border."
+  },
+  {
+   "name": "sand",
+   "file": "assets/sand.png",
+   "size": [
+    256,
+    256
+   ],
+   "transparent": false,
+   "prompt": "Fine beach sand seen exactly from above: soft shallow wind ripples running from left to right, a few tiny shell crumbs, very low contrast, evenly lit, pale nearly white cream colour, repeats without a seam in both directions. Fills the whole picture to the edges, nothing else."
+  },
+  {
+   "name": "cloud1",
+   "file": "assets/cloud1.png",
+   "size": [
+    256,
+    112
+   ],
+   "prompt": "One wide fair-weather cloud seen from the side: round billows on top in bright white, flat soft bottom in pale grey, soft feathery edges that fade out. Only this cloud on an empty transparent background, no people, no scenery."
+  },
+  {
+   "name": "cloud2",
+   "file": "assets/cloud2.png",
+   "size": [
+    256,
+    96
+   ],
+   "prompt": "One long thin cloud seen from the side, torn into three soft streaks, bright white, feathery edges that fade out. Only this cloud on an empty transparent background, no people, no scenery."
+  },
+  {
+   "name": "cup",
+   "file": "assets/cup.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "A trophy: a big spiral sea shell in cream and gold standing on a dark driftwood foot, seen exactly from the front, nothing engraved. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "prompt": "A beach volleyball match on a white sandbank in a turquoise sea, seen from the side: at the net a girl with dark curly hair and brown skin in a coral red sleeveless shirt and long wine red shorts leaps high and is about to strike a big ball with plum purple and yellow stripes; on the other side of the net a bearded man in a blue sleeveless shirt with yellow stripes and navy shorts jumps with both hands up to block. Sand flies from their feet, straw hut and palms far behind, bright sky with room along the top for a title. Exactly two people, each with two arms and two legs, exactly one ball."
+  }
+ ]
+}

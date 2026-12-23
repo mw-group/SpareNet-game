@@ -1,0 +1,7 @@
+{
+  "num": { "from": "lilita", "to": "fonts/num.ttf" },
+  "sign": { "from": "pottaone", "to": "fonts/sign.ttf" },
+  "sign-zh": { "from": "zcoolhuangyou", "to": "fonts/sign-zh.ttf" },
+  "text": { "from": "notosansjp", "to": "fonts/text.ttf", "weight": 600 },
+  "text-zh": { "from": "notosanssc", "to": "fonts/text-zh.ttf", "weight": 600 }
+}

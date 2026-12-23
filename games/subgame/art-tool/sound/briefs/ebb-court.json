@@ -1,0 +1,177 @@
+{
+ "title": "Ebb Court",
+ "game": "Volleyball two against two on a sandbank that the tide leaves dry, for one to four friends. You receive, your partner sets the ball high for you, you leap and drive it over the net; or you throw yourself into the sand to save it. Three places: a white sandbar in the morning, a cove with a wrecked ship at sunset, a pier with paper lanterns at night. A match takes three to six minutes.",
+ "player": "Two friends on one sofa or far apart, also people who have never played volleyball. Quick to laugh, easily carried away by a long rally.",
+ "mood": "Salt on the skin, warm sand, shouting and laughing over the sound of small waves. A summer day nobody wants to end. Lively, never aggressive.",
+ "music": [
+  {
+   "name": "beach",
+   "seconds": 60,
+   "what": "Arriving at the beach: choosing players and place, waiting for friends. Sunny, relaxed, barefoot.",
+   "zh": "菜单的曲子"
+  },
+  {
+   "name": "day",
+   "seconds": 90,
+   "what": "The match on the white sandbar in the morning. Bouncy and bright, it keeps your feet moving; it has to leave room for the hits of the ball.",
+   "zh": "白沙洲的曲子"
+  },
+  {
+   "name": "dusk",
+   "seconds": 90,
+   "what": "The match at the wreck, the sun is going down. Warm, a little adventurous, wide.",
+   "zh": "沉船湾的曲子"
+  },
+  {
+   "name": "night",
+   "seconds": 90,
+   "what": "The match by lantern light. Cool and playful, a summer night party a little way off.",
+   "zh": "灯笼栈桥的曲子"
+  }
+ ],
+ "note": "The ball is touched about once a second for minutes, so the hits must tell apart by ear what happened (soft receive, high set, hard spike) and never tire. The sea is one steady sound that is repeated without a seam under everything.",
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "often": "on every button",
+   "what": "You touch a button.",
+   "zh": "按钮"
+  },
+  {
+   "name": "sea",
+   "seconds": 6.0,
+   "often": "all the time, loops",
+   "what": "Small waves run up a flat beach near by and draw back. Calm background, no gulls that would be noticed repeating.",
+   "zh": "海浪",
+   "loop": true
+  },
+  {
+   "name": "pass",
+   "seconds": 0.25,
+   "often": "every 2 to 3 seconds",
+   "what": "The ball drops onto both forearms and is played up softly. Round, controlled.",
+   "zh": "垫球",
+   "count": 3
+  },
+  {
+   "name": "set",
+   "seconds": 0.22,
+   "often": "every 2 to 3 seconds",
+   "what": "Ten fingertips send the ball up high. Light, quick, expectant.",
+   "zh": "传球",
+   "count": 3
+  },
+  {
+   "name": "spike",
+   "seconds": 0.4,
+   "often": "every 3 to 5 seconds",
+   "what": "A full swing at the top of the leap: the flat hand hits the ball with everything. The best moment of the game, it has to feel wonderful each time.",
+   "zh": "扣球",
+   "count": 3
+  },
+  {
+   "name": "serve",
+   "seconds": 0.35,
+   "often": "at the start of every rally",
+   "what": "The hand strikes the ball that was thrown up; it sails over the net.",
+   "zh": "发球"
+  },
+  {
+   "name": "toss",
+   "seconds": 0.4,
+   "often": "at the start of every rally",
+   "what": "The server throws the ball up. A breath held.",
+   "zh": "抛球"
+  },
+  {
+   "name": "block",
+   "seconds": 0.4,
+   "often": "now and then",
+   "what": "Two hands over the net stop the hard ball dead. A wall!",
+   "zh": "拦网",
+   "count": 2
+  },
+  {
+   "name": "net",
+   "seconds": 0.45,
+   "often": "now and then",
+   "what": "The ball runs into the net, which catches it and swings.",
+   "zh": "碰网"
+  },
+  {
+   "name": "sand",
+   "seconds": 0.5,
+   "often": "at the end of every rally",
+   "what": "The ball thuds into the sand and throws some up.",
+   "zh": "落地",
+   "count": 3
+  },
+  {
+   "name": "jump",
+   "seconds": 0.25,
+   "often": "every 3 to 5 seconds",
+   "what": "Bare feet push off from soft sand.",
+   "zh": "起跳",
+   "count": 2
+  },
+  {
+   "name": "dive",
+   "seconds": 0.7,
+   "often": "every 10 seconds",
+   "what": "Somebody throws himself flat into the sand and slides, and the ball is saved.",
+   "zh": "鱼跃",
+   "count": 2
+  },
+  {
+   "name": "perfect",
+   "seconds": 0.4,
+   "often": "several times in a rally",
+   "what": "You struck the ball in exactly the right moment. A small sparkle on top of the hit.",
+   "zh": "时机正好"
+  },
+  {
+   "name": "point",
+   "seconds": 1.0,
+   "often": "every 15 seconds",
+   "what": "The rally is won! Short joy, both clap hands.",
+   "zh": "得分"
+  },
+  {
+   "name": "lost",
+   "seconds": 0.8,
+   "often": "every 15 seconds",
+   "what": "The rally is lost. A shrug, nothing tragic.",
+   "zh": "失分"
+  },
+  {
+   "name": "match",
+   "seconds": 1.4,
+   "often": "once or twice in a match",
+   "what": "Match point. Now everybody concentrates.",
+   "zh": "赛点"
+  },
+  {
+   "name": "win",
+   "seconds": 3.0,
+   "often": "at the end of a match",
+   "what": "The match is won, the two fall into each other's arms, the friends on the beach cheer.",
+   "zh": "获胜"
+  },
+  {
+   "name": "lose",
+   "seconds": 2.0,
+   "often": "at the end of a match",
+   "what": "The match is lost, but it was a good day. Friendly, a wish for another one.",
+   "zh": "失败"
+  },
+  {
+   "name": "join",
+   "seconds": 0.6,
+   "often": "when a friend comes into the online room",
+   "what": "Somebody comes down to the beach.",
+   "zh": "有人加入"
+  }
+ ],
+ "zh": "退潮排球"
+}
