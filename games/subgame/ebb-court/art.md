@@ -2,7 +2,8 @@
 
 - **Players and scenery**: `blender/people.py` (six players in both team colours, `man0a` to `man5b`) and `blender/props.py`, with
   the shared helpers in `art-tool/blender`. `/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P
-  blender/props.py -- palm hut --look <folder>` makes only the named ones and a picture of each.
+  blender/props.py -- palm hut --look <folder>` makes only the named ones and a picture of each. After making
+  players run `python3 ../windbend/blender/pack.py assets/man*.glb` (a third of the size); not the scenery, which is lit in the game.
 - **The bank and the sea**: `dune` in `props.py` is flat where the court lies and falls gently to the shore. `Tide` in `view.ts`
   lifts the sea along that slope as the score grows. The slope stands in both files (`ground` in `view.ts`): change them together.
 - **Painted pictures** (boards, buttons, emblem, the three places, sand, clouds, cup, cover): `art-tool/manifests/ebb-court.json`,
