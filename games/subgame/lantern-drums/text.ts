@@ -13,7 +13,7 @@ export const TEXT = {
     perfect: '正好', good: '不错', miss: '漏了', early: '早了', late: '晚了', combo: '连击', loading: '乐手正在就位…',
     pause: '歇一会儿', resume: '继续', restart: '从头再来', songs: '回到选歌', again: '再来一次', light: '点亮了 #%', most: '最长连击', record: '新纪录！', win: '这边更亮！', tie: '一样亮',
     ends: ['灯亮起来了', '巷子里真热闹', '整条巷子都亮了', '满天灯火'],
-    timingHelp: '听着声音，跟着每一声“嗒”点这里', timingKeys: '听着声音，跟着每一声“嗒”按 F 或 J', timingWhy: '蓝牙耳机的声音会慢一点，在这里调好', more: '再点 # 下', found: '调好了', now: '# 毫秒', reset: '归零', done: '好了',
+    timingHelp: '听着声音，跟着每一声“嗒”点这里', timingKeys: '听着声音，跟着每一声“嗒”按 F 或 J', timingWhy: '蓝牙耳机的声音会慢一点，在这里调好', more: '再点 # 下', found: '调好了', uneven: '忽快忽慢，再来一轮', now: '# 毫秒', reset: '归零', done: '好了',
   },
   ja: {
     title: 'ともし太鼓', subtitle: 'ひと打ち、ひとつ灯る', solo: 'ひとりで打つ', duo: 'ふたりで打つ', timing: '音のタイミング', rank: 'ランキング',
@@ -22,7 +22,7 @@ export const TEXT = {
     perfect: 'ぴたり', good: 'よし', miss: 'のがした', early: '早い', late: '遅い', combo: 'れんだ', loading: '囃子方が支度中…',
     pause: 'ひと休み', resume: 'つづける', restart: 'はじめから', songs: '曲えらびへ', again: 'もう一度', light: '#% 灯った', most: '最長れんだ', record: '新記録！', win: 'こちらが明るい！', tie: '同じ明るさ',
     ends: ['灯りがともりはじめた', '通りがにぎわってきた', '通りじゅうに灯りがついた', '空いっぱいの灯り'],
-    timingHelp: '音をよく聞いて、「コツ」に合わせてここをタップ', timingKeys: '音をよく聞いて、「コツ」に合わせて F か J', timingWhy: 'Bluetoothのイヤホンは音が少し遅れます。ここで合わせられます', more: 'あと # 回', found: '合いました', now: '# ミリ秒', reset: '0にもどす', done: 'できた',
+    timingHelp: '音をよく聞いて、「コツ」に合わせてここをタップ', timingKeys: '音をよく聞いて、「コツ」に合わせて F か J', timingWhy: 'Bluetoothのイヤホンは音が少し遅れます。ここで合わせられます', more: 'あと # 回', found: '合いました', uneven: 'ばらつきました。もう一度', now: '# ミリ秒', reset: '0にもどす', done: 'できた',
   },
   en: {
     title: 'Lantern Drums', subtitle: 'One beat, one light', solo: 'Play alone', duo: 'Two together', timing: 'Sound timing', rank: 'Ranking',
@@ -31,7 +31,7 @@ export const TEXT = {
     perfect: 'Perfect', good: 'Good', miss: 'Missed', early: 'Early', late: 'Late', combo: 'in a row', loading: 'The band is getting ready…',
     pause: 'Taking a breath', resume: 'Go on', restart: 'From the start', songs: 'Choose a song', again: 'Once more', light: '#% alight', most: 'Longest run', record: 'New best!', win: 'Brighter!', tie: 'Equally bright',
     ends: ['The first lights are on', 'The lane is filling up', 'The whole lane is glowing', 'A sky full of lanterns'],
-    timingHelp: 'Listen, and tap here with every tick', timingKeys: 'Listen, and press F or J with every tick', timingWhy: 'Bluetooth sound arrives a little late. Set it right here', more: '# more', found: 'All set', now: '# ms', reset: 'Back to 0', done: 'Done',
+    timingHelp: 'Listen, and tap here with every tick', timingKeys: 'Listen, and press F or J with every tick', timingWhy: 'Bluetooth sound arrives a little late. Set it right here', more: '# more', found: 'All set', uneven: 'Too uneven, once more', now: '# ms', reset: 'Back to 0', done: 'Done',
   },
 };
 export type Words = typeof TEXT.en;

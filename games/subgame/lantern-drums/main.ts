@@ -187,16 +187,20 @@ export default defineGame({
           off.push(d);
           if (off.length < TAPS) { more.setText(fill(w.more, TAPS - off.length)); return; }
           const steady = off.slice(WARM).sort((a, b) => a - b);
+          off = [];
+          // Taps all over the place say nothing about the sound: ask for another round instead of setting a wrong value.
+          if (steady[6] - steady[1] > 0.14) { more.setText(w.uneven); return; }
           put(Math.round(steady[steady.length >> 1] * 1000) / 1000);
           more.setText(w.found);
-          off = [];
         } };
       },
       update(ctx: Ctx, dt: number) {
         lane?.update(dt, 0.2);
         menu?.update(dt);
-        const t = test?.clock.time ?? null, { input } = ctx;
-        if (!test || t === null) return;
+        if (!test) return;
+        if (test.clock.over) test.clock = new Clock(ctx, 'metronome');
+        const t = test.clock.time, { input } = ctx;
+        if (t === null) return;
         if (!input.pointers.some((f) => f.pressed && Math.abs(f.x) < 200 && Math.abs(f.y - 10) < 130) && !['d', 'f', 'j', 'k'].some((a) => input.pressed(a))) return;
         // Late sound may be nearly half a second behind: a tap counts from a fifth of a tick early to four fifths late.
         const beat = t % TICK;

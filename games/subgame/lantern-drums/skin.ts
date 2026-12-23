@@ -9,6 +9,8 @@ export const PAL = { night: '#0c1230', ink: '#141a3c', paper: '#fff6e2', gold: '
 export const IMAGES: Record<string, string> = Object.fromEntries(
   ['lane', 'lamp-l', 'lamp-r', 'lamp-b', 'bead', 'ring', 'drum', 'stick', 'great-on', 'great-off', 'btn-main', 'btn-side', 'panel', 'plaque', ...SONGS.map((s) => 'art-' + s.id)].map((n) => [n, `img/${n}.png`]),
 );
+// Until these three are painted, others stand in for them.
+Object.assign(IMAGES, { bead: 'img/lamp-b.png', plaque: 'img/btn-side.png', 'art-firstlight': 'img/lamp-l.png' });
 export const FONTS: Record<string, string | Record<string, string>> = {
   title: { ja: 'fonts/title.ttf', en: 'fonts/title.ttf', zh: 'fonts/title-zh.ttf' },
   number: 'fonts/title.ttf',

@@ -34,7 +34,7 @@ class Board {
     const s = place.size, duo = s < 1;
     this.left = place.cx - half + 24;
     this.bar = plates().bar({ x: this.left + 90, y: 248, width: 180, height: 16, value: 0, layer: 40 });
-    this.score = words(ctx, this.left + 194, 247, '0', 22, { font: 'number', align: 'left' });
+    this.score = words(ctx, this.left + 206, 247, '0', 22, { font: 'number', align: 'left' });
     this.combo = words(ctx, place.cx, 54, '', 60 * s, { font: 'number', ...GILT });
     this.under = words(ctx, place.cx, 54 - 44 * s, w.combo, 18, { color: PAL.gold });
     this.under.visible = false;
@@ -50,7 +50,7 @@ class Board {
   }
 
   /** The width of new digits is known one frame later, so the score is set to its left edge every frame. */
-  align(): void { this.score.x = this.left + 194 + this.score.width / 2; }
+  align(): void { this.score.x = this.left + 206 + this.score.width / 2; }
 
   /** A line above the drum that goes by itself. */
   say(text: string): void {
