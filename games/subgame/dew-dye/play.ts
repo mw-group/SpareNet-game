@@ -8,6 +8,7 @@ import { LEVELS } from './levels';
 import { DEW, look } from './look';
 import { branch, garden, Panel, progress, showHelp, startMusic, total } from './pieces';
 import { bugs, EXTRA, fieldOf, fly, FROM, land, LEAN, near, dye, PER_BUG, PER_SHOT, pointsOf, starsOf, TOP, xOf, yOf, type Flight } from './rules';
+import { hear } from './sounds';
 
 const HUD_Y = 622;
 /** Below this line the finger slides a knob; above it the finger points at the goal. */
@@ -27,7 +28,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
   const index = (data as { level: number }).level;
   const level = LEVELS[index - 1];
   const saved = progress(ctx);
-  const sound = (name: string, rate = 1, volume = 1): void => ctx.audio.play(name, { volume: volume, rate: rate });
+  const sound = (name: string, rate = 1, volume = 1): void => hear(ctx, name, { volume: volume, rate: rate });
   let field = fieldOf(level);
   let shots = level.shots;
   let used = 0;

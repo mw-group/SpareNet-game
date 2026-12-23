@@ -15,7 +15,7 @@ let musicOn = false;
 export function startMusic(ctx: Ctx): void {
   if (musicOn) return;
   musicOn = true;
-  ctx.audio.music('morning', { volume: 0.32 });
+  ctx.audio.music('morning', { volume: 0.45 });
 }
 
 /** Early light over the garden. */

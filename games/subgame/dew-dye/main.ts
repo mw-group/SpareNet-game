@@ -18,6 +18,7 @@ import { IMAGES, look } from './look';
 import { Bug } from './bug';
 import { air, branch, garden, nextLevel, progress, showHelp, startMusic, total } from './pieces';
 import { playScene } from './play';
+import { hear, MUSIC, SOUNDS } from './sounds';
 
 const start = (ctx: Ctx, level: number): void => {
   ctx.platform.event('level_start', { level: level });
@@ -91,20 +92,17 @@ function levelsScene(ctx: Ctx): void {
     }
     ctx.world.spawn({ x: x, y: y, tags: ['button', 'level-' + (i + 1)] });
     face.onTap(() => {
-      ctx.audio.play(open ? 'tap' : 'nope');
+      hear(ctx, open ? 'tap' : 'nope');
       if (open) start(ctx, i + 1);
     });
   });
   s.button(0, -560, 340, 88, s.say('toTitle'), MOSS, L.hud, 'title', () => ctx.goto('title'));
 }
 
-const sounds: Record<string, string> = {};
-for (const name of ['tap', 'nope', 'shoot', 'bounce', 'stick', 'dye', 'pop', 'fall', 'wake', 'swap', 'star', 'win', 'lose']) sounds[name] = name + '.wav';
-
 export default defineGame({
   screen: { width: W, height: H, orientation: 'portrait' },
   assets: {
-    images: IMAGES, sounds: sounds, music: { morning: 'morning.wav' },
+    images: IMAGES, sounds: SOUNDS, music: MUSIC,
     fonts: { sign: 'sign.ttf', 'sign-zh': 'sign-zh.ttf', body: 'body.ttf' },
   },
   actions: {

@@ -47,3 +47,9 @@
 ## 封面
 
 `cover.png`，1200×675，不进游戏。
+
+## 声音
+
+一首曲子 `morning`。露珠一串破的时候，同一个 `pop` 由游戏逐个提高音高。
+
+声音由 Codex 按 `../art-tool/sound/briefs/dew-dye.json` 里写的需求设计，全部由 `sound/make.py` 算出来，没有素材。改需求或要求改进：`../art-tool/sound/README.md`。播放用 `sounds.ts` 的 `hear()`，常响的音效有几个变化，自动换着放。
