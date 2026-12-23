@@ -183,9 +183,10 @@ export class Play {
     this.tap();
     m.plate(0, 0, W * 3, H * 2, '#0c2a38b0', 0);
     m.board(0, 60, 470, 440);
+    ctx.platform.mayLeave(true);
     m.title(0, 212, room ? w.menu : w.pause, 50);
     if (room) m.text(0, 166, w.goesOn, 21, PAL.dim, 'center', 400);
-    m.button(0, room ? 88 : 112, 350, 80, 'main', () => { this.tap(); m.close(); this.menu = null; for (const h of this.helms) h.drop(); }, w.resume, 30);
+    m.button(0, room ? 88 : 112, 350, 80, 'main', () => { this.tap(); m.close(); this.menu = null; for (const h of this.helms) h.drop(); ctx.platform.mayLeave(false); }, w.resume, 30);
     if (room) { m.button(0, -20, 350, 74, 'side', () => { this.tap(); room.leave(); ctx.goto('title', 'home'); }, w.leave); return; }
     m.button(0, 20, 350, 74, 'side', () => { this.tap(); ctx.goto('play', { ...setup, wax: false }); }, w.retry);
     m.button(0, -68, 350, 74, 'side', () => { this.tap(); if (setup.mode === 'two') ctx.goto('two'); else ctx.goto('map'); }, setup.mode === 'two' ? w.other : w.home);
@@ -239,7 +240,7 @@ export class Play {
   /** The result of a race between people: no stars, only the order. */
   private async together(): Promise<void> {
     const { ctx, words: w, level, race, room, link, setup } = this, people = (i: number): boolean => (link ? link.person(i) : i < 2);
-    this.menu?.close(); this.menu = null;
+    this.menu?.close(); this.menu = null; this.ctx.platform.mayLeave(false);
     if (room) Lobby.over = link!.round.seed;
     ctx.platform.event('level_complete', { level: level + 1, mode: setup.mode });
     await ctx.platform.ads.break();
