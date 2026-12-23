@@ -10,11 +10,30 @@
       "Practice leaves you alone with the table. The 30 trick shots give up to three stars each: fewer tries, more stars."
     ],
     "controls": [
-      { "input": "Drag on the table / arrow keys left and right / left stick", "does": "Aim" },
-      { "input": "Pull the cue at the right edge down and let go / hold and release Space / hold and release A", "does": "Shoot, with the power you see on the cue" },
-      { "input": "White ball at the lower left / W A S D / right stick", "does": "Choose where the tip hits: top, draw or side spin" },
-      { "input": "Eye button at the top right", "does": "Look from above or from behind the cue" },
-      { "input": "Drag the white ball, then “Put down”", "does": "Place it after a foul" }
+      {
+        "input": "Drag on the table / arrow keys left and right / left stick",
+        "does": "Aim"
+      },
+      {
+        "input": "Pull the cue at the right edge down and let go / hold and release Space / hold and release A",
+        "does": "Shoot, with the power you see on the cue"
+      },
+      {
+        "input": "White ball at the lower left / W A S D / right stick",
+        "does": "Choose where the tip hits: top, draw or side spin"
+      },
+      {
+        "input": "Eye button at the top right",
+        "does": "Look from above or from behind the cue"
+      },
+      {
+        "input": "Drag the white ball, then “Put down”",
+        "does": "Place it after a foul"
+      },
+      {
+        "input": "Left stick or cross and A (arrow keys and Enter); X or Enter at the table",
+        "does": "In the menus: choose a button and press it; at the table: open the menu"
+      }
     ],
     "tips": [
       "Hit the white ball low and it comes back, hit it high and it follows.",
@@ -34,11 +53,30 @@
       "練習では一人で好きなだけ打てます。曲球チャレンジは30問、少ない回数で成功するほど星が増えます（最大3つ）。"
     ],
     "controls": [
-      { "input": "台の上をドラッグ / 左右キー / 左スティック", "does": "狙う" },
-      { "input": "右はしのキューを下に引いて離す / スペースを押し続けて離す / Aを押し続けて離す", "does": "キューに出る強さで打つ" },
-      { "input": "左下の白い球 / W A S D / 右スティック", "does": "突く場所を選ぶ（押し、引き、ひねり）" },
-      { "input": "右上の目のボタン", "does": "上からの視点とキューの後ろの視点を切りかえる" },
-      { "input": "手球をドラッグして「置く」", "does": "ファウルのあと手球を置く" }
+      {
+        "input": "台の上をドラッグ / 左右キー / 左スティック",
+        "does": "狙う"
+      },
+      {
+        "input": "右はしのキューを下に引いて離す / スペースを押し続けて離す / Aを押し続けて離す",
+        "does": "キューに出る強さで打つ"
+      },
+      {
+        "input": "左下の白い球 / W A S D / 右スティック",
+        "does": "突く場所を選ぶ（押し、引き、ひねり）"
+      },
+      {
+        "input": "右上の目のボタン",
+        "does": "上からの視点とキューの後ろの視点を切りかえる"
+      },
+      {
+        "input": "手球をドラッグして「置く」",
+        "does": "ファウルのあと手球を置く"
+      },
+      {
+        "input": "左スティックか十字キーと A（矢印キーと Enter）。台では X か Enter",
+        "does": "メニューでボタンを選んで押す。台ではメニューを開く"
+      }
     ],
     "tips": [
       "手球の下を突くと戻り、上を突くと先へ進みます。",
@@ -58,11 +96,30 @@
       "自由练习时球台是你一个人的。花式球题有 30 道，用的次数越少，星星越多，每道最多三颗。"
     ],
     "controls": [
-      { "input": "在球台上拖动 / 左右方向键 / 左摇杆", "does": "瞄准" },
-      { "input": "把右边的球杆往下拉再松手 / 按住空格再松开 / 按住 A 再松开", "does": "按球杆上显示的力度出杆" },
-      { "input": "左下角的白球 / W A S D / 右摇杆", "does": "选击球点：高杆、低杆、左右旋转" },
-      { "input": "右上角的眼睛按钮", "does": "在俯视和球杆后方之间切换" },
-      { "input": "拖动白球，再点“放好”", "does": "犯规以后放白球" }
+      {
+        "input": "在球台上拖动 / 左右方向键 / 左摇杆",
+        "does": "瞄准"
+      },
+      {
+        "input": "把右边的球杆往下拉再松手 / 按住空格再松开 / 按住 A 再松开",
+        "does": "按球杆上显示的力度出杆"
+      },
+      {
+        "input": "左下角的白球 / W A S D / 右摇杆",
+        "does": "选击球点：高杆、低杆、左右旋转"
+      },
+      {
+        "input": "右上角的眼睛按钮",
+        "does": "在俯视和球杆后方之间切换"
+      },
+      {
+        "input": "拖动白球，再点“放好”",
+        "does": "犯规以后放白球"
+      },
+      {
+        "input": "左摇杆或十字键加 A（方向键加 Enter）；球桌上按 X 或 Enter",
+        "does": "在菜单里选择并按下按钮；在球桌上打开菜单"
+      }
     ],
     "tips": [
       "打白球的下面，它会退回来；打上面，它会跟着往前走。",

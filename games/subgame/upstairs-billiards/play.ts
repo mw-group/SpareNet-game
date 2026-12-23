@@ -74,6 +74,7 @@ export class Play {
   constructor(ctx: Ctx, setup: Setup, room: Room | null) {
     this.ctx = ctx;
     this.s = new Screen(ctx);
+    this.s.browse = false;
     this.m = new Match(setup);
     this.room = room;
     this.v = new Room3D(ctx);
@@ -226,6 +227,8 @@ export class Play {
     this.t += dt;
     if (this.step === 'aim' || this.step === 'think' || this.step === 'watch' || this.step === 'choice' || (this.step === 'wait' && this.wait > 9)) this.take();
     const step = this.step;
+    // Enter, or X of a gamepad: the menu. While the white ball is being placed it puts the ball down.
+    if (free && !this.putting && step !== 'end' && this.ctx.input.pressed('ok')) { this.pause(); return; }
     if (step === 'aim' && free) this.prepare(dt);
     else if (step === 'think') this.think();
     else if (step === 'address') this.address(dt);

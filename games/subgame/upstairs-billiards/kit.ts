@@ -1,4 +1,5 @@
-// Upstairs Billiards, the tools of the flat screen: words, letters, buttons, panels, animation.
+// Upstairs Billiards, the tools of the flat screen: words, letters, buttons, panels, animation, and the frame that
+// goes from button to button for people with a gamepad or a keyboard.
 
 import type { Actor, Ctx, TextDef } from '../../../engine/api/core';
 import { fx, type Fx } from '../../../engine/api/fx';
@@ -16,6 +17,8 @@ export interface Prefs { /** Speed of aiming. */ turn: number; /** How much of t
 export const prefsOf = (ctx: Ctx): Prefs => ({ turn: 1, guide: 2, cloth: 0, cue: 0, top: false, ...ctx.save.get<Partial<Prefs>>('prefs', {}) });
 export const setPrefs = (ctx: Ctx, change: Partial<Prefs>): void => ctx.save.set('prefs', { ...prefsOf(ctx), ...change });
 
+interface Spot { x: number; y: number; w: number; h: number; layer: number; tag: string; fn: () => void; actor: Actor }
+
 export class Screen {
   readonly ctx: Ctx;
   readonly lang: Lang;
@@ -23,6 +26,12 @@ export class Screen {
   readonly skin: Skin;
   private anims: { t: number; wait: number; span: number; fn: (k: number) => void; done: () => void }[] = [];
   private tickers: ((dt: number) => void)[] = [];
+  private spots: Spot[] = [];
+  private at: Spot | null = null;
+  private frame: Actor[] = [];
+  private held = 0;
+  /** False at the table: the sticks aim there, and the frame goes only over panels. */
+  browse = true;
 
   constructor(ctx: Ctx) {
     this.ctx = ctx;
@@ -39,6 +48,7 @@ export class Screen {
   /** Calls fn with 0 to 1 over `span` seconds. */
   run(span: number, fn: (k: number) => void, wait = 0): Promise<void> { return new Promise((done) => { this.anims.push({ t: 0, wait: wait, span: span, fn: fn, done: done }); }); }
   private tick(dt: number): void {
+    this.steer(dt);
     for (const fn of this.tickers) fn(dt);
     const playing = this.anims;
     this.anims = [];
@@ -46,6 +56,43 @@ export class Screen {
       if (a.wait > 0) a.wait -= dt; else { a.t = Math.min(1, a.t + dt / a.span); a.fn(a.t); }
       if (a.t >= 1) a.done(); else this.anims.push(a);
     }
+  }
+
+  // ───────── The frame ─────────
+  /** Left stick, cross or arrows move the frame; letting go of A, Space or Enter presses the button in it; B or Q goes back. */
+  private steer(dt: number): void {
+    const { input } = this.ctx;
+    this.spots = this.spots.filter((s) => s.actor.alive);
+    const top = this.spots.reduce((n, s) => Math.max(n, s.actor.visible ? s.layer : -1), -1), open = top >= L.panel || this.browse ? this.spots.filter((s) => s.layer === top && s.actor.visible) : [];
+    if (!open.length) { if (this.at) this.focus(null); return; }
+    if (this.at && !open.includes(this.at)) this.focus(open[0]);
+    const { x, y } = input.stick('turn');
+    if (Math.hypot(x, y) > 0.55) {
+      this.held -= dt;
+      if (this.held <= 0) { this.held = this.held < -0.5 ? 0.38 : 0.17; if (this.at) this.move(open, x, y); else this.focus(open[0]); }
+    } else this.held = -1;
+    if (input.released('shoot') || input.released('ok')) { if (this.at) { this.ctx.audio.play('tap'); this.at.fn(); } else this.focus(open[0]); return; }
+    if (input.pressed('stop') || input.pressed('fine')) open.find((s) => s.tag === 'back' || s.tag === 'go')?.fn();
+    if (input.pointer.pressed && this.at) this.focus(null);
+  }
+  private move(open: Spot[], x: number, y: number): void {
+    const from = this.at!; let best: Spot | null = null, d = 1e9;
+    for (const s of open) {
+      if (s === from) continue;
+      // Along the way counts less than aside of it.
+      const l = Math.hypot(x, y), dx = s.x - from.x, dy = s.y - from.y, on = (dx * x + dy * y) / l, off = Math.abs(dx * y - dy * x) / l;
+      if (on < 12 || off > on * 2.6) continue;
+      const e = on + off * 2.2;
+      if (e < d) { d = e; best = s; }
+    }
+    if (best) this.focus(best);
+  }
+  private focus(s: Spot | null): void {
+    for (const a of this.frame) if (a.alive) a.kill();
+    this.frame = []; this.at = s;
+    if (!s) return;
+    const w = s.w + 10, h = s.h + 10, t = 4;
+    for (const [x, y, fw, fh] of [[0, h / 2, w + t, t], [0, -h / 2, w + t, t], [w / 2, 0, t, h], [-w / 2, 0, t, h]]) this.frame.push(this.box(s.x + x, s.y + y, fw, fh, GOLD, s.layer + 1, 2));
   }
 
   pic(name: string, x: number, y: number, layer: number, scale = 1): Actor {
@@ -78,6 +125,7 @@ export class Screen {
   button(x: number, y: number, w: number, h: number, label: string, kind: Kind, tag: string, layer: number, fn: () => void): Actor[] {
     const color = CREAM, base = kind === 'green' ? STYLE.button! : { ...STYLE.button!, ...STYLE.buttons![kind] };
     const b = this.skin.button({ x: x, y: y, width: w, height: h, label: label, layer: layer, tags: ['button', tag], onTap: fn, style: { ...base, text: { ...base.text, color: color, size: this.fit(label, h * 0.42, w - 60), font: this.font(label) } } });
+    this.spots.push({ x: x, y: y, w: w, h: h, layer: layer, tag: tag, fn: fn, actor: b.actor });
     return [b.actor];
   }
 }
