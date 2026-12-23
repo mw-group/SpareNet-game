@@ -5,7 +5,7 @@ import type { Ctx } from "../../../engine/api/core";
 import { stage3d, type ModelLook, type Part, type Stage3D, type Thing } from "../../../engine/api/stage3d";
 import { SORTS, type Foe } from "./foes";
 import { BLOWS, turnTo } from "./hero";
-import { blooms, EDGE, hash, kindAt, lush } from "./land";
+import { blooms, EDGE, hash, kindAt, lush, mix, roadAt, soft as ease } from "./land";
 import { IMAGES, MODELS, PAINTED } from "./look";
 import { NESTS, region, SPOTS, type FoeKind, type Piece, type Spot } from "./things";
 import { Roses } from "./roses";
@@ -74,7 +74,7 @@ export class Scene {
   private cells: { x: number; z: number; pieces: Piece[]; near: Thing | null; far: Thing | null; hasNear: boolean; hasFar: boolean; shown: boolean }[] = [];
   /** Four cells drawn as one, where all four are far away. */
   private blocks: { x: number; z: number; cells: Scene["cells"]; it: Thing | null; has: boolean }[] = [];
-  private turf = new Map<number, { it: Thing | null; x: number; z: number }>();
+  private turf = new Map<number, { its: (Thing | null)[]; x: number; z: number }>();
   private packs: Record<string, Figure[]> = {};
   private sparks: Thing[] = [];
   /** What only this land shows; how thick the fog is round the courier. */
@@ -199,17 +199,20 @@ export class Scene {
     const ci = Math.floor((x + EDGE) / TURF), cj = Math.floor((z + EDGE) / TURF), g = this.stage, land = this.world.ground;
     for (let ring = 0; ring <= 2; ring++) for (let j = cj - ring; j <= cj + ring; j++) for (let i = ci - ring; i <= ci + ring; i++) {
       const key = j * 100 + i; if (i < 0 || j < 0 || i >= (2 * EDGE) / TURF || j >= (2 * EDGE) / TURF || this.turf.has(key)) continue;
-      const x0 = -EDGE + (i + 0.5) * TURF, z0 = -EDGE + (j + 0.5) * TURF, parts: Part[] = [];
+      const x0 = -EDGE + (i + 0.5) * TURF, z0 = -EDGE + (j + 0.5) * TURF, parts: Part[][] = [[], []];
       // Groups with quiet between them: long grass in broad patches, flowers of one kind together, hardly a blade elsewhere.
       for (let k = 0; k < 104; k++) {
         const px = x0 + (hash(i, j, 300 + k) - 0.5) * TURF, pz = z0 + (hash(i, j, 400 + k) - 0.5) * TURF, r = hash(i, j, 500 + k), long = lush(px, pz), bloom = blooms(px, pz);
         // What the ground is made of takes longest to find out, so it is asked last.
         if (r < 0.86 && bloom <= r * 1.15 && long * 0.62 <= r) continue;
-        const own = this.view.plant?.(kindAt(land, px, pz), r, long, bloom, hash(i, j, 600 + k), px, pz); if (!own) continue; const [m, size, color] = own;
-        parts.push({ kind: "glb", name: m, at: [px - x0, land.at(px, pz), pz - z0], turn: [0, r * 7200, 0], scale: size, bright: true, ...(color ? { color } : {}) });
+        const own = this.view.plant?.(kindAt(land, px, pz), r, long, bloom, hash(i, j, 600 + k), px, pz); if (!own) continue; const [m, size, color] = own, y = land.at(px, pz);
+        // Nothing grows through a pier or a wall. Beside a road all is low, and among the grass there are small tufts everywhere.
+        if (this.world.place.floor(px, pz, y + 3).y > y + 0.15) continue;
+        const low = mix(0.5, 1, ease(1, 8, roadAt(px, pz))) * (/tuft|mead|grass/.test(m) ? 0.42 + 0.43 * hash(i, j, 700 + k) : 0.9);
+        parts[k % 5 < 3 ? 0 : 1].push({ kind: "glb", name: m, at: [px - x0, y, pz - z0], turn: [0, r * 7200, 0], scale: size * low, bright: true, ...(color ? { color } : {}) });
       }
-      const name = `turf-${i},${j}`, it = parts.length ? (g.model(name, parts, this.sheet), g.add(name, { x: x0, z: z0 })) : null;
-      this.turf.set(key, { it, x: x0, z: z0 }); return true;
+      const its = parts.map((list, n) => { const name = `turf-${i},${j}-${n}`; return list.length ? (g.model(name, list, this.sheet), g.add(name, { x: x0, z: z0, visible: false })) : null; });
+      this.turf.set(key, { its, x: x0, z: z0 }); return true;
     }
     return false;
   }
@@ -240,7 +243,11 @@ export class Scene {
         const whole = b.has && b.cells.every((c) => !c.shown); show(b.it, whole && this.seen(b.x, b.z, 80));
         for (const c of b.cells) { const on = !whole && this.seen(c.x, c.z, 42); show(c.near, on && c.shown); show(c.far, on && !c.shown); }
       }
-    } else for (const t of this.turf.values()) show(t.it, Math.hypot(t.x - h.x, t.z - h.z) < 31 && this.seen(t.x, t.z, 12));
+    } else for (const t of this.turf.values()) {
+      // Far off the grass sinks slowly into the ground, first the greater half of it, then the rest: it never ends at a line.
+      const d = Math.hypot(t.x - h.x, t.z - h.z), on = d < 34 && this.seen(t.x, t.z, 12);
+      t.its.forEach((it, n) => { const end = n ? 34 : 25; if (it && on && d < end) it.y = -0.75 * ease(end - 12, end, d); show(it, on && d < end); });
+    }
   }
 
   // ───────── small lights ─────────
