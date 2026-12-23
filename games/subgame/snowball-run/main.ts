@@ -58,6 +58,7 @@ export default defineGame({
         time = 0;
         ctx.audio.music('slope', { volume: 0.4 });
         hill = new Hill(ctx, 0, meadow(), fire);
+        hill.beside = true;
         snowfall(fire);
         const m = (menu = new Panel(ctx));
         m.title(0, 312, w.title, size, { outline: { color: PAL.side, width: 10 } });

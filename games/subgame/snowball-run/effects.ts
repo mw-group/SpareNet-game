@@ -15,6 +15,20 @@ export const PLOUGH: ParticleDef[] = [
   { look: 'smoke', count: 1, life: [0.3, 0.5], speed: [50, 150], angle: 90, spread: 170, drag: 3, area: 26, size: [22, 60], color: SNOW, alpha: [0.8, 0.5, 0], spin: [10, 40] },
   { look: 'dot', count: 1, life: [0.3, 0.55], speed: [110, 260], angle: 90, spread: 130, area: 26, gravity: 700, size: [10, 5], color: SNOW, alpha: [1, 0.9, 0] },
 ];
+/** A turn: the ball throws snow outwards, along `angle`. */
+export const CURVE = (angle: number): ParticleDef[] => [
+  { look: 'smoke', count: [1, 2], life: [0.28, 0.45], speed: [90, 230], angle, spread: 46, drag: 3, area: 12, size: [14, 44], color: SNOW, alpha: [0.7, 0.4, 0], spin: [10, 40] },
+  { look: 'dot', count: [1, 2], life: [0.3, 0.5], speed: [150, 300], angle, spread: 50, area: 12, gravity: 600, size: [9, 4], color: SNOW, alpha: [1, 0.9, 0] },
+];
+/** The ball has reached a size at which it can do something else. */
+export const SIZE = (bigger: boolean): ParticleDef[] => [
+  { look: 'ring', count: 1, life: 0.6, size: bigger ? [110, 300] : [260, 90], grow: 'out', color: bigger ? '#fff3c4' : '#a9f0e2', alpha: [0.85, 0.5, 0], sizeVary: 0 },
+  { image: 'w-glint', count: [6, 8], life: [0.4, 0.8], speed: [90, 230], drag: 2.2, size: [26, 6], color: [SNOW, bigger ? GOLD : '#a9f0e2'], alpha: [1, 0.9, 0], glow: true },
+];
+/** Behind the runners of the sledge. */
+export const SLEDGE: ParticleDef[] = [{ look: 'smoke', count: 1, life: [0.25, 0.4], speed: [20, 60], angle: 100, spread: 120, area: 16, size: [8, 26], color: SNOW, alpha: [0.6, 0.35, 0], spin: [10, 40] }];
+/** Snow falls from a tree that the ground shook. */
+export const SHED: ParticleDef[] = [{ look: 'smoke', count: [4, 5], life: [0.5, 0.9], speed: [20, 70], angle: 270, spread: 80, area: 26, gravity: 160, size: [14, 34], color: SNOW, alpha: [0.8, 0.5, 0], spin: [10, 40] }];
 /** Warm stones melt the ball. */
 export const STEAM: ParticleDef[] = [
   { look: 'smoke', count: 1, life: [0.5, 0.9], speed: [40, 90], angle: 90, spread: 60, area: 34, size: [24, 70], color: '#fff4e6', alpha: [0, 0.55, 0], spin: [8, 30] },

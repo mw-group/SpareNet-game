@@ -2,7 +2,7 @@
 import type { Actor, Color, Ctx } from '../../../engine/api/core';
 import type { Effect, Fx, Tune } from '../../../engine/api/fx';
 import { stage3d, type Stage3D, type Thing } from '../../../engine/api/stage3d';
-import { CHEER, ICE, PLOUGH, STAR, STEAM, WOOD, powder, ring } from './effects';
+import { CHEER, CURVE, ICE, PLOUGH, SHED, SIZE, SLEDGE, STAR, STEAM, WOOD, powder, ring } from './effects';
 import { PLANS, build, marks, starsFor } from './levels';
 import { DROP, H, LEAN, MOODS, PAL, TILE, W, groundY, makeModels } from './look';
 import { Panel, dress } from './panel';
@@ -27,7 +27,7 @@ class Shelf {
   put(model: string, t: Thing): void { t.visible = false; (this.free[model] ??= []).push(t); }
 }
 
-interface Held { model: string; thing: Thing; z: number; block?: Block; bell?: Bell; lamp?: boolean }
+interface Held { model: string; thing: Thing; z: number; block?: Block; bell?: Bell; lamp?: boolean; /** A tree: seconds left of swaying. */ sway?: number }
 interface Puff { thing: Thing; y: number; life: number; long: number }
 
 /** Slope, ball and everything beside them. Also used behind the title. */
@@ -50,6 +50,16 @@ export class Hill {
   private time = 0;
   private snowman: Thing[] = [];
   private ended = 0;
+  /** The snowman's head on his sledge. He goes where the ball has gone, so the way is always free for him. */
+  private rider: Thing;
+  /** On the title he rides next to the ball. */
+  beside = false;
+  private path: { x: number; z: number }[] = [];
+  private riderAt = { x: 0, z: -4, tilt: 0 };
+  private feels: { clip: 'cheer' | 'shock'; left: number } | null = null;
+  private curve = 0;
+  private pulse = 0;
+  private can = -1;
 
   constructor(private ctx: Ctx, mood: number, private slope: Slope, private fire: Fx) {
     this.stage = stage3d(ctx, { ...MOODS[mood], light: { dir: [0.5, -1, 0.55], sun: 0.42, ambient: 0.68 } });
@@ -58,6 +68,8 @@ export class Hill {
     this.shadow = this.stage.add('shadow');
     this.ball = this.stage.add('ball');
     this.shade = this.stage.add('ballShade');
+    this.rider = this.stage.add('rider');
+    this.rider.play('ride');
     const put = (model: string, x: number, z: number, up = 0, lean = false): Held => { const thing = this.shelf.take(model); thing.x = x; thing.z = z; thing.y = groundY(z) + up; if (lean) thing.rx = LEAN; return { model, thing, z }; };
     for (const p of slope.patches) this.queue.push({ z: p.z0, make: () => [{ ...put(p.warm ? 'warm' : 'powder', p.x, (p.z0 + p.z1) / 2, 0, true), z: p.z1 }] });
     for (const b of slope.blocks) this.queue.push({ z: b.z - b.hl, make: () => {
@@ -82,7 +94,11 @@ export class Hill {
     this.ball.x = this.shade.x = g.x; this.ball.y = this.shade.y = y; this.ball.z = this.shade.z = z;
     this.ball.rx = this.turned % 360; this.ball.ry = Math.atan2(g.vx, Math.max(8, moving)) * 57.3;
     const wobble = g.safe > 0 ? 1 + Math.sin(this.time * 14) * 0.03 * g.safe : 1;
-    this.ball.scale(r * wobble); this.shade.scale(r * wobble);
+    this.pulse = Math.max(0, this.pulse - dt);
+    const full = r * wobble * (1 + 0.09 * Math.sin((this.pulse / 0.35) * Math.PI));
+    this.ball.scale(full); this.shade.scale(full);
+    this.follow(dt, g, moving);
+    if (!hidden && moving > 0.5) this.snow(dt, g, y, r);
     this.ball.visible = this.shade.visible = this.shadow.visible = !hidden;
     this.shadow.x = g.x + r * 0.25; this.shadow.z = z + r * 0.2; this.shadow.y = groundY(this.shadow.z) + 0.06; this.shadow.rx = LEAN; this.shadow.scale(r * 1.1);
 
@@ -95,7 +111,7 @@ export class Hill {
       for (const s of [-1, 1]) if (random.chance(0.75) && Math.abs(this.nextTree - this.slope.length - 28) > 17) {
         const thing = this.shelf.take('pine'), at = this.nextTree + random.range(-1.5, 1.5);
         thing.x = s * (9.6 + random.next() * random.next() * 20); thing.z = at; thing.y = groundY(at) + 0.2; thing.ry = random.range(0, 360); thing.scale(random.range(0.8, 1.5));
-        this.held.push({ model: 'pine', thing, z: at });
+        this.held.push({ model: 'pine', thing, z: at, sway: 0 });
       }
       this.nextTree += 4.5;
     }
@@ -118,6 +134,7 @@ export class Hill {
       if (kind === 'crate' || kind === 'fence' || kind === 'ice') look = '+' + kind + (g.r >= NEED[kind] ? 'Go' : '');
       else if (h.lamp) look = slim ? '+lampGo' : '+lampNo';
       if (look !== h.model) { h.model = look; h.thing.model(look); }
+      if (h.sway) { h.sway = Math.max(0, h.sway - dt); h.thing.rz = Math.sin(h.sway * 9) * 5 * h.sway; }
       if (h.bell) { h.thing.ry = this.time * 130 + h.z * 30; h.thing.y = groundY(h.z) + 0.75 + Math.sin(this.time * 4 + h.z) * 0.08; }
       return true;
     });
@@ -143,6 +160,43 @@ export class Hill {
     this.stage.view.look({ x: this.camX, y: groundY(z) + up, z: z - back }, { x: this.camX * 0.92, y: groundY(z + 8) + 0.6 - low, z: z + 8 });
   }
 
+  /** What the snowman feels about it. */
+  feel(clip: 'cheer' | 'shock', seconds: number): void { this.feels = { clip, left: seconds }; }
+
+  private follow(dt: number, g: { x: number; z: number; r: number; vx: number }, moving: number): void {
+    const { rider, path, riderAt: at } = this, last = path[path.length - 1];
+    if (!last || g.z - last.z > 0.25) path.push({ x: g.x, z: g.z });
+    // While the ball rolls he keeps his distance; when it stops he comes to rest behind it.
+    const z = Math.max(at.z, g.z - (this.beside ? 0.6 : 3.3 + this.size * 0.9));
+    while (path.length > 2 && path[1].z < z) path.shift();
+    const [a, b] = path, k = b ? Math.max(0, Math.min(1, (z - a.z) / (b.z - a.z))) : 0, want = this.beside ? g.x - 3 : b ? a.x + (b.x - a.x) * k : g.x;
+    const x = at.x + (want - at.x) * Math.min(1, dt * 14), side = dt > 0 ? (x - at.x) / dt : 0;
+    at.tilt += (Math.max(-1, Math.min(1, side / 9)) - at.tilt) * Math.min(1, dt * 7);
+    at.x = x; at.z = z;
+    rider.x = x; rider.z = z; rider.y = groundY(z) + 0.03; rider.scale(this.beside ? 1 : 0.8);
+    rider.rx = LEAN; rider.ry = at.tilt * 24; rider.rz = -at.tilt * 13;
+    if (this.feels && (this.feels.left -= dt) <= 0) this.feels = null;
+    const clip = this.feels?.clip ?? 'ride';
+    rider.play(clip, { loop: clip !== 'shock', fade: 0.18 });
+    if (moving > 4 && this.ctx.random.chance(dt * 9)) this.show(SLEDGE, x, rider.y, z - 0.8);
+  }
+
+  /** Snow thrown up in turns and along the edge, and a sign when the ball has a new size. */
+  private snow(dt: number, g: { x: number; z: number; r: number; vx: number; safe: number; slim: number }, y: number, r: number): void {
+    const edge = this.slope.half - g.r - 0.03, scrape = Math.abs(g.x) > edge, hard = Math.abs(g.vx) > 4.5;
+    this.curve -= dt;
+    if ((hard || scrape) && this.curve <= 0) {
+      this.curve = 0.07;
+      const d = scrape ? Math.sign(g.x) : Math.sign(g.vx);
+      // A turn throws snow to the outer side, the drift at the edge throws it back.
+      this.show(CURVE(d > 0 ? 150 : 30), g.x + (scrape ? d : -d) * r * 0.7, y - r * 0.75, g.z, { scale: 0.7 + r * 0.35 });
+    }
+    if (!g.slim) return;
+    const can = (g.r > g.slim ? 1 : 0) + (g.r >= NEED.fence ? 1 : 0) + (g.r >= NEED.ice ? 1 : 0);
+    if (this.can >= 0 && can !== this.can) { this.pulse = 0.35; this.show(SIZE(can > this.can), g.x, y, g.z); if (g.safe <= 0) this.feel('cheer', 0.7); }
+    this.can = can;
+  }
+
   private puff(x: number, z: number): void {
     const thing = this.shelf.take('puff'), y = groundY(z) + 0.3;
     thing.scale(0.02); thing.x = x; thing.y = y; thing.z = z;
@@ -156,16 +210,20 @@ export class Hill {
   break(b: Block): void {
     const effect = b.kind === 'ice' ? ICE : b.kind === 'rock' ? powder(0.7) : WOOD, wide = b.kind === 'fence' || b.kind === 'ice';
     for (const d of wide ? [-0.6, 0, 0.6] : [0]) this.show(effect, b.x + d * b.hw, groundY(b.z) + 0.8, b.z, { scale: wide ? 0.8 : 1 });
+    // A wall that comes down shakes the snow off the trees beside it.
+    if (wide) for (const h of this.held) if (h.sway !== undefined && Math.abs(h.thing.z - b.z) < 13 && Math.abs(h.thing.x) < 17) { h.sway = 1.4; this.show(SHED, h.thing.x, h.thing.y + 3, h.thing.z); }
   }
 
   /** The ball has come to rest and becomes the body: head and arms arrive. Returns true once, when the head lands. */
   dress(dt: number, x: number, z: number, r: number, fits: boolean): boolean {
-    if (!this.snowman.length) this.snowman = [this.stage.add('head'), this.stage.add('twig'), this.stage.add('twig')];
+    if (!this.snowman.length) { this.snowman = [this.stage.add('head'), this.stage.add('twig'), this.stage.add('twig')]; this.rider.show('man', false); }
     const before = this.ended;
     this.ended += dt;
-    const t = Math.min(1, this.ended / 0.5), top = groundY(z) + r * 1.85, [head, ...arms] = this.snowman;
+    // The head leaves the sledge and leaps onto the body, turning round to the player on the way.
+    const t = Math.min(1, this.ended / 0.5), from = this.riderAt, k = t * t * (3 - 2 * t), small = 0.63 + 0.37 * k, start = groundY(from.z) + 0.45, top = groundY(z) + r * 1.85, [head, ...arms] = this.snowman;
     const hop = this.ended > 0.5 ? Math.abs(Math.sin((this.ended - 0.5) * 7)) * 0.5 * Math.max(0, 1 - (this.ended - 0.5) * 1.2) : 0;
-    head.x = x; head.z = z; head.y = top + (1 - t * t) * 6 + hop;
+    head.x = from.x + (x - from.x) * k; head.z = from.z + (z - from.z) * k; head.y = start + (top - start) * k + Math.sin(t * Math.PI) * 2.6 + hop;
+    head.scale(small); head.ry = 180 * (1 - k);
     head.rz = fits ? Math.sin(this.time * 3) * 4 : 13;
     arms.forEach((a, i) => { const d = i ? 1 : -1; a.x = x + d * r * 0.82; a.z = z; a.y = groundY(z) + r * 1.25; a.rz = -d * (fits ? 48 + Math.sin(this.time * 9) * 16 : 105); a.visible = this.ended > 0.45; });
     return before < 0.5 && this.ended >= 0.5;
@@ -311,16 +369,19 @@ export class Play {
       this.chain = this.time - this.chainAt < 0.8 ? Math.min(5, this.chain + 1) : 0;
       this.chainAt = this.time;
       audio.play(s.bell.gold ? 'gold' : 'bell' + (this.chain + 1), { volume: 0.6 });
+      if (s.bell.gold) this.hill.feel('cheer', 0.7);
       this.hill.show(ring(s.bell.gold), s.bell.x, groundY(s.bell.z) + 0.8, s.bell.z);
       this.float(s.points, s.bell.x, s.bell.z, s.bell.gold);
     } else if (s.what === 'break') {
       audio.play(s.block.kind === 'ice' ? 'ice' : 'wood', { volume: s.block.kind === 'crate' ? 0.6 : 0.9 });
       this.hill.break(s.block);
+      if (s.block.kind !== 'crate') this.hill.feel('cheer', 1.4);
       this.float(s.points, g.x, s.block.z, s.points >= 50);
     } else if (s.what === 'dent' || s.what === 'burst') {
       audio.play(s.what === 'dent' ? 'dent' : 'burst', { volume: 0.9 });
       this.hill.show(powder(s.what === 'dent' ? 1 : 1.6), g.x, groundY(g.z) + g.r, g.z);
       if (s.block.kind !== 'wall') this.hill.break(s.block);
+      this.hill.feel('shock', 0.9);
       this.after = 0;
     } else audio.play('arrive', { volume: 0.8 });
   }

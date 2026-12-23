@@ -25,7 +25,7 @@ export const MOODS: Mood[] = [
 const CHANGE = ['fence', 'fenceGo', 'ice', 'iceGo', 'crate', 'crateGo', 'lampNo', 'lampGo'];
 /** The files from Blender, by the names the stage uses. */
 export const MODELS: Record<string, string> = Object.fromEntries([
-  'ground0', 'ground1', 'ground2', 'powder', 'warm', 'ball', ...CHANGE, 'wall', 'rock', 'bell', 'goldBell', 'pine', 'house0', 'house1', 'post', 'arch', 'head', 'twig',
+  'ground0', 'ground1', 'ground2', 'powder', 'warm', 'ball', ...CHANGE, 'wall', 'rock', 'bell', 'goldBell', 'pine', 'house0', 'house1', 'post', 'arch', 'head', 'twig', 'rider',
 ].map((name) => [name, name + '.glb']));
 
 type V = [number, number, number];

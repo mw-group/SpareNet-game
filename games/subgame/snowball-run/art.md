@@ -23,3 +23,5 @@ Card colours: `#3f8fe6` (morning sky) and `#e4593f` (village red).
 
 - 雪坡、雪球、栅栏、冰墙、木箱、石墙、铃铛、松树、村子、大门、雪人头：`blender/slope.py`；共用的做法在 `../art-tool/blender/`。名字带 `Go` 的是“够大了能撞开”的绿旗样子。
 - 重做：`/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P games/subgame/snowball-run/blender/slope.py -- fence fenceGo --look 预览图文件夹`，不写名字就全部重做；结果写进 `assets/*.glb`，再重新编译。
+- 雪橇上的雪人头：`blender/rider.py` → `rider.glb`（网格 man、sledge；动作 ride / cheer / shock）。他沿着雪球走过的路跟在后面，撞开栅栏时欢呼，雪球被撞时吓一跳，到终点从雪橇跳到身体上。
+- 会动的地方：转弯时雪球向外甩雪，贴着边时雪堆把雪弹回来；大小跨过一档时雪球鼓一下、亮一圈；大墙倒下时旁边的松树摇一摇、落雪。
