@@ -4,7 +4,7 @@
 import {
   AudioClip, AudioSource, BufferAsset, Color, Component, Graphics, HorizontalTextAlignment, Input, JsonAsset, KeyCode, Label, Node,
   Rect as CcRect, ResolutionPolicy, Size, ImageAsset, Sprite, SpriteFrame, TTFFont, Texture2D, UIOpacity, UITransform, Vec2 as CcVec2, game, input, resources, sys, view,
-  type EventKeyboard, type EventTouch, EffectAsset,
+  type EventKeyboard, type EventTouch, EffectAsset, director, Director,
 } from 'cc';
 import type {
   ActionDef, Actor, ActorDef, Anchor, Camera, Ctx, Ease, Finger, GameDef, HitShape, InputDef, Off, Rect, SceneDef, TextDef,
@@ -503,6 +503,37 @@ export class Runtime {
   /** How to let a fetched asset go again, by "kind:name": only for the kinds ctx.release frees. */
   /** Ways of painting that are not in every game (assets.effects). */
   readonly effects: Record<string, EffectAsset> = {};
+  private controlsNode!: Node;
+
+  /**
+   * The picture of the next frame as a PNG, without the on-screen controls: `rect` in screen coordinates
+   * (0, 0 is the middle, x and y its lower left corner), the whole screen without one. Null when it cannot be read.
+   */
+  snapshot(rect?: Rect): Promise<Blob | null> {
+    return new Promise((done) => {
+      const canvas = game.canvas;
+      if (!canvas || typeof document === 'undefined') { done(null); return; }
+      const shown = this.controlsNode.active;
+      this.controlsNode.active = false;
+      // The drawing is only safe to read in the moment after it was made.
+      director.once(Director.EVENT_AFTER_DRAW, () => {
+        this.controlsNode.active = shown;
+        try {
+          const { width, height } = this.def.screen;
+          const k = Math.min(canvas.width / width, canvas.height / height);
+          const r = rect ?? { x: -width / 2, y: -height / 2, width, height };
+          const x0 = Math.max(-width / 2, r.x), y0 = Math.max(-height / 2, r.y), x1 = Math.min(width / 2, r.x + r.width), y1 = Math.min(height / 2, r.y + r.height);
+          const w = Math.round((x1 - x0) * k), h = Math.round((y1 - y0) * k);
+          if (!(w >= 1 && h >= 1)) { done(null); return; }
+          const out = document.createElement('canvas');
+          out.width = w; out.height = h;
+          out.getContext('2d')!.drawImage(canvas, Math.round(canvas.width / 2 + x0 * k), Math.round(canvas.height / 2 - y1 * k), w, h, 0, 0, w, h);
+          out.toBlob((blob) => done(blob), 'image/png');
+        } catch { done(null); }
+      });
+    });
+  }
+
   private unloaders = new Map<string, () => void>();
   /** Modules that keep something made from a file are told before the file goes. A throw stops the release. */
   readonly releasing = new Set<(name: string) => void>();
@@ -539,7 +570,8 @@ export class Runtime {
     this.music = root.addComponent(AudioSource);
     this.music.loop = true;
     this.bindings = new Bindings(def);
-    this.controls = new Controls(this.child(root, 'controls'), def, def.screen);
+    this.controlsNode = this.child(root, 'controls');
+    this.controls = new Controls(this.controlsNode, def, def.screen);
     if (this.controls.enabled) this.device = 'touch';
     this.frameBars();
     this.bindInput();

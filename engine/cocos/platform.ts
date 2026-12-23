@@ -39,6 +39,25 @@ export function createPlatform(rt: Runtime): Platform {
       show: (board) => emit('rank_show', { board }),
     },
     event: (name, data) => emit('event', { name, ...data }),
+    photo: async (opts) => {
+      const blob = await rt.snapshot(opts?.rect);
+      if (!blob) return false;
+      const name = (opts?.name ?? 'picture').replace(/[^\p{L}\p{N}_ -]/gu, '').trim().slice(0, 60) || 'picture';
+      emit('photo', { name });
+      const file = new File([blob], name + '.png', { type: 'image/png' });
+      // Phones offer their share sheet (save to photos, send to someone); everywhere else the picture is downloaded.
+      const nav = navigator as Navigator & { canShare?: (d: { files: File[] }) => boolean };
+      if (rt.controls.enabled && nav.canShare?.({ files: [file] })) {
+        try { await nav.share({ files: [file] }); return true; }
+        catch (e) { if ((e as { name?: string }).name === 'AbortError') return false; /* not allowed here: download instead */ }
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = file.name; a.style.display = 'none';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30_000);
+      return true;
+    },
     lang: typeof navigator !== 'undefined' ? navigator.language.slice(0, 2) : 'en',
   };
 }

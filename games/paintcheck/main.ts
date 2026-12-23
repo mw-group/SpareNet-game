@@ -1,5 +1,5 @@
 // Check game for pictures made of pixels: `pixels` (a picture the game paints cell by cell) and `paint`
-// (reading a loaded picture's pixels and making named pictures from pixels).
+// (reading a loaded picture's pixels and making named pictures from pixels), and for ctx.platform.photo.
 
 import { defineGame } from '../../engine/api/core';
 import { pixels } from '../../engine/api/pixels';
@@ -24,6 +24,7 @@ export default defineGame({
     drop: { kind: 'button', label: 'Drop', keys: ['KeyD'] },
     next: { kind: 'button', label: 'Next scene', keys: ['KeyN'] },
     move: { kind: 'button', label: 'Move', keys: ['KeyM'] },
+    photo: { kind: 'button', label: 'Photo', keys: ['KeyP'] },
   },
   start: 'main',
   scenes: {
@@ -58,6 +59,8 @@ export default defineGame({
         if (ctx.input.pressed('replace')) { tool.write('made', flat(3, 5, [255, 0, 255, 255])); say('replaced', {}); }
         if (ctx.input.pressed('drop')) { tool.drop('made'); say('dropped', {}); }
         if (ctx.input.pressed('move')) { const p = held!; p.x = -150; p.scale = 0.5; say('moved', {}); }
+        // The left picture only, as a file for the player.
+        if (ctx.input.pressed('photo')) void ctx.platform.photo({ rect: { x: -300, y: -50, width: 200, height: 100 }, name: 'paint check' }).then((ok) => say('photo', { ok }));
         if (ctx.input.pressed('next')) ctx.goto('second');
       },
     },

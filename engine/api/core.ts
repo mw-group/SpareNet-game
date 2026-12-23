@@ -446,6 +446,14 @@ export interface Platform {
   event(name: 'level_start' | 'level_end' | 'game_over' | string, data?: Record<string, unknown>): void;
   /** Current language, for example 'ja', 'en', 'zh'. */
   readonly lang: string;
+  /**
+   * A picture of the game for the player to keep: the next frame as it is drawn, without the on-screen controls
+   * and without text fields. `rect` is a part of the screen in screen coordinates (0, 0 is the middle, x and y
+   * the lower left corner of the part), the whole screen without one. `name` becomes the file's name. On phones
+   * the share sheet opens (save, send); elsewhere the picture is downloaded. Resolves to false when the player
+   * closes the share sheet or the picture could not be made. Call it from a tap or a key press.
+   */
+  photo(opts?: { rect?: Rect; name?: string }): Promise<boolean>;
 }
 
 export interface Ads {
