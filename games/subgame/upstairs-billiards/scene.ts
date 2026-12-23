@@ -74,7 +74,11 @@ export class Room3D {
     this.cue = s.add('cue-' + CUES[p.cue], { visible: false });
   }
 
-  dress(cloth: number, cue: number): void { this.felt.model('felt-' + CLOTHS[cloth]); this.cue.model('cue-' + CUES[cue]); }
+  /** Models from files cannot be changed in place, so the old cloth and cue make room for new ones. */
+  dress(cloth: number, cue: number): void {
+    this.felt.remove(); this.felt = this.stage.add('felt-' + CLOTHS[cloth]);
+    this.cue.remove(); this.cue = this.stage.add('cue-' + CUES[cue], { visible: false });
+  }
 
   /** Put the balls of a new rack on the table. */
   rack(t: Table, twist = true): void {
