@@ -137,3 +137,11 @@ export interface Room {
 //    a little in the past (about 100 ms behind room.now()) and glide between the two newest states.
 //  - Start: count down to round.at on room.now(). Finish: each rider sends its own time with
 //    `send`; the host calls finish() with the order.
+//
+// Notes for lobbies:
+//  - Do not rebuild the lobby's buttons on every message from others. A button that is taken away and made
+//    again while a finger is on it loses that press, so a tap seems to do nothing. Change the texts of the
+//    buttons that are there, or wait with rebuilding while `ctx.input.pointer.down`.
+//  - A player who closes the page keeps the seat for 30 seconds (`online` turns false at once): the room
+//    cannot tell a closed page from a reload. Until then a newcomer may be told the room is full. A player
+//    who chooses "leave" in the game (`room.leave()`) frees the seat at once, so offer that button.

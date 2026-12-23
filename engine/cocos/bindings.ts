@@ -11,6 +11,8 @@ const STORE = `mw.input.${GAME_ID}`;
 /** Buttons handed to the game's button actions, in the order the game declares them: A, X, B, Y, RB, LB, RT, LT. */
 const PAD_ORDER = [0, 2, 1, 3, 5, 4, 7, 6];
 const DEAD = 0.25;
+/** The Start button of a standard gamepad. */
+const START = 9;
 
 interface Saved { keys?: Record<string, string[]>; pad?: Record<string, number>; volume?: number }
 
@@ -94,9 +96,18 @@ export class Bindings {
     if (live[0]) this.padName = live[0].id;
   }
 
-  padDown(name: string): boolean { const b = this.padButton(name), p = this.pads[this.side(name)]; return b >= 0 && !!p.now[b]; }
-  padPressed(name: string): boolean { const b = this.padButton(name), p = this.pads[this.side(name)]; return b >= 0 && !!p.now[b] && !p.before[b]; }
-  padReleased(name: string): boolean { const b = this.padButton(name), p = this.pads[this.side(name)]; return b >= 0 && !p.now[b] && !!p.before[b]; }
+  /**
+   * The pad buttons of an action: its own, and for an action named "pause" or "menu" also Start (button 9),
+   * because that is where players look for it, wherever the action stands in the game's list.
+   */
+  private padButtons(name: string): number[] {
+    const own = this.padButton(name), list = own >= 0 ? [own] : [];
+    if ((name === 'pause' || name === 'menu') && own !== START && this.def.actions[name]?.kind === 'button') list.push(START);
+    return list;
+  }
+  padDown(name: string): boolean { const p = this.pads[this.side(name)]; return this.padButtons(name).some((b) => !!p.now[b]); }
+  padPressed(name: string): boolean { const p = this.pads[this.side(name)]; return this.padButtons(name).some((b) => !!p.now[b] && !p.before[b]); }
+  padReleased(name: string): boolean { const p = this.pads[this.side(name)]; return this.padButtons(name).some((b) => !p.now[b] && !!p.before[b]); }
 
   /** The first stick action gets the left stick and the cross, the second the right stick. y is up. */
   padStick(name: string): Vec2 {
