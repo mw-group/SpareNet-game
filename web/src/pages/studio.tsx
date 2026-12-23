@@ -13,7 +13,7 @@ import { compact, useLang, useT, type Key, type T } from '../i18n';
 import { navigate } from '../router';
 import { Button, Card, Cover, Empty, Field, Modal, PageHead, Pager, Pill, Select, Stat, Table, cx, inputClass, toast, usePaged } from '../ui';
 
-interface Job { id: number; game_id: string; kind: string; status: 'queued' | 'running' | 'done' | 'failed'; step: string | null; error: string | null; started?: boolean }
+interface Job { id: number; game_id: string; kind: string; status: 'queued' | 'running' | 'done' | 'failed'; step: string | null; error: string | null }
 /** One line of what a job did. The server sends a code; the words are ours, in the reader's language. */
 interface JobEvent { id: number; step: string; code: string; data: Record<string, string | number>; at: string }
 
@@ -164,7 +164,7 @@ export function CreatePage() {
           <div className="flex min-w-0 items-center gap-3">
             {job.status === 'done' ? <Check size={20} className="shrink-0 text-ok" /> : job.status === 'failed' ? <CircleDashed size={20} className="shrink-0 text-err" /> : <Loader size={20} className="shrink-0 animate-spin text-pri" />}
             <span>
-              {job.status === 'queued' && t(job.started ? 'job.waitingInLine' : 'job.waitingForStart')}
+              {job.status === 'queued' && t('job.waitingInLine')}
               {job.status === 'running' && t('studio.yourGameIsBeing')}
               {job.status === 'done' && t('studio.yourGameIsReady')}
               {job.status === 'failed' && t(ERROR_TEXT[job.error ?? ''] ?? 'studio.theGenerationFailedNothing')}

@@ -1,8 +1,8 @@
 // The generation worker: takes the jobs the studio queued, runs the pipeline on them and keeps the books.
 //
 // Rules it enforces in code, not by anyone watching:
-// - A job runs only after a member of the company's staff has started it (jobs.go = 1). Queued jobs wait.
-// - Before every model call the most it can cost is reserved. The call is not made when the run would pass
+// - Queued jobs run one after the other, oldest first, without anyone starting them. What keeps the cost down are the limits:
+//   before every model call the most it can cost is reserved. The call is not made when the run would pass
 //   its limit, when all runs together would pass the total limit, or when the creator's credit would not cover it.
 // - What every call cost is written to the job at once, so the count survives a restart. Failed runs count too.
 // - A run that ends without a game charges the creator nothing and leaves the game as it was.
@@ -148,9 +148,9 @@ export function startWorker(o: WorkerOptions) {
     rmSync(backup, { recursive: true, force: true });
   }
 
-  /** Runs the oldest started job, if there is one. True when a job was run. */
+  /** Runs the oldest waiting job, if there is one. True when a job was run. */
   async function once(): Promise<boolean> {
-    const job = await db.get(`select id, user_id, game_id, kind from jobs where status = 'queued' and go = 1 and kind in ('generate', 'edit') and game_id is not null order by id limit 1`);
+    const job = await db.get(`select id, user_id, game_id, kind from jobs where status = 'queued' and kind in ('generate', 'edit') and game_id is not null order by id limit 1`);
     if (!job) return false;
     // Taken only if it is still waiting: a second worker on the same database gets nothing.
     if ((await db.run(`update jobs set status = 'running', step = 'plan', updated_at = ? where id = ? and status = 'queued'`, now(), job.id)) !== 1) return false;

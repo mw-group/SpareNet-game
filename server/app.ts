@@ -553,7 +553,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     await db.run(`insert into games(id, owner_id, title, blurb, category, tags, orientation, cover_a, cover_b, created_at, updated_at) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       id, u.id, title, '', category, tags, orientation, '#2a1f6b', '#0b0c10', now, now);
     await db.run(`insert into versions(game_id, n, prompt, created_at) values (?, 1, ?, ?)`, id, idea, now);
-    // The job is only queued here. The generation worker (gen/worker.ts) runs it once a member of staff has started it;
+    // The job is only queued here. The generation worker (gen/worker.ts) takes it when it is free;
     // this server never calls a model itself.
     await db.run(`insert into jobs(user_id, game_id, kind, created_at, updated_at) values (?, ?, 'generate', ?, ?)`, u.id, id, now, now);
     const job = await db.get(`select id from jobs where game_id = ? order by id desc limit 1`, id);
@@ -562,12 +562,12 @@ async function route(req: Request, deps: Deps): Promise<Response> {
   }
   if ((m = match('GET', /^\/api\/studio\/jobs\/(\d+)$/))) {
     const u = creator();
-    const job = await db.get(`select id, game_id, kind, status, step, error, go, updated_at from jobs where id = ? and user_id = ?`, Number(m[1]), u.id);
+    const job = await db.get(`select id, game_id, kind, status, step, error, updated_at from jobs where id = ? and user_id = ?`, Number(m[1]), u.id);
     need(job, 404, 'no_job', 'This job does not exist.');
     // The page asks again every moment with the number of the last line it has, and gets only what is new.
     const after = Number(url.searchParams.get('after')) || 0;
     const events = await db.all(`select id, step, code, data, at from job_events where job_id = ? and id > ? order by id limit 200`, Number(job.id), after);
-    return json({ job: { ...job, started: Number(job.go) > 0, go: undefined }, events: events.map((e) => ({ ...e, data: JSON.parse(String(e.data)) })) });
+    return json({ job, events: events.map((e) => ({ ...e, data: JSON.parse(String(e.data)) })) });
   }
   if ((m = match('POST', /^\/api\/studio\/games\/([a-z0-9-]+)\/submit$/))) {
     const u = creator();
@@ -837,21 +837,19 @@ async function route(req: Request, deps: Deps): Promise<Response> {
   }
   if (is('GET', '/api/admin/jobs')) {
     admin();
-    const jobs = await db.all(`select j.id, j.kind, j.status, j.step, j.error, j.go, j.cost_micro, j.created_at, j.updated_at, j.game_id, g.title, u.name as creator, u.email,
+    const jobs = await db.all(`select j.id, j.kind, j.status, j.step, j.error, j.cost_micro, j.created_at, j.updated_at, j.game_id, g.title, u.name as creator, u.email,
       (select body from prompts p where p.job_id = j.id and p.source = 'creator' order by p.id limit 1) as ask
       from jobs j join users u on u.id = j.user_id left join games g on g.id = j.game_id where j.kind in ('generate', 'edit') order by j.id desc limit 200`);
     const spent = Number((await db.get(`select coalesce(sum(cost_micro), 0) as n from jobs`))!.n);
-    return json({ jobs: jobs.map((j) => ({ ...j, started: Number(j.go) > 0, go: undefined })), spentMicro: spent,
+    return json({ jobs, spentMicro: spent,
       totalLimitMicro: Math.round(Number(await setting('gen_total_limit_usd')) * 1e6), runLimitMicro: Math.round(Number(await setting('run_limit_usd')) * 1e6) });
   }
-  if ((m = match('POST', /^\/api\/admin\/jobs\/(\d+)\/(start|cancel)$/))) {
+  // A queued job runs by itself as soon as the worker is free. Staff can take one out of the line before that.
+  if ((m = match('POST', /^\/api\/admin\/jobs\/(\d+)\/cancel$/))) {
     admin();
-    // Nothing is generated until someone of the company says so here: every run costs real money.
-    const hit = m[2] === 'start'
-      ? await db.run(`update jobs set go = 1, updated_at = ? where id = ? and status = 'queued' and go = 0`, now, Number(m[1]))
-      : await db.run(`update jobs set status = 'failed', error = 'cancelled', updated_at = ? where id = ? and status = 'queued'`, now, Number(m[1]));
-    need(hit === 1, 400, 'bad_status', 'Only a waiting job can be started or cancelled.');
-    await record(m[2] === 'start' ? 'job_start' : 'job_cancel', m[1]);
+    const hit = await db.run(`update jobs set status = 'failed', error = 'cancelled', updated_at = ? where id = ? and status = 'queued'`, now, Number(m[1]));
+    need(hit === 1, 400, 'bad_status', 'Only a waiting job can be cancelled.');
+    await record('job_cancel', m[1]);
     return json({ ok: true });
   }
   if (is('GET', '/api/admin/usage')) {

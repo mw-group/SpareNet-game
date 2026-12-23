@@ -243,8 +243,6 @@ create table if not exists jobs (
   error      text,
   created_at text not null,
   updated_at text not null,
-  -- 1 once a member of staff has started the job. The generation worker leaves every other job waiting.
-  go         integer not null default 0,
   -- What the model calls of this job cost us so far, whether it ended well or not.
   cost_micro integer not null default 0
 );

@@ -39,11 +39,11 @@ async function world(fake: FakeOptions = {}, build?: (id: string, dir: string) =
   const builds: string[] = [];
   const worker = startWorker({ db, root, models, studio, log: (l) => { if (process.env.GEN_TEST_LOG) console.log(l); }, build: build ?? (async (id) => { builds.push(id); return { ok: true, log: 'built' }; }) });
   const creator = await login('nova@dev.local'), admin = await login('admin@dev.local');
-  /** Queues a new game and, unless told otherwise, has the admin start it and the worker run it. */
+  /** Queues a new game and, unless told otherwise, has the worker run it. */
   const make = async (idea = 'Catch falling stars with a basket', run = true) => {
     const made = await call('POST', '/api/studio/games', { idea, category: 'arcade', orientation: 'portrait' }, creator);
     assert.equal(made.status, 201);
-    if (run) { assert.equal((await call('POST', `/api/admin/jobs/${made.body.job}/start`, {}, admin)).status, 200); assert.equal(await worker.once(), true); }
+    if (run) assert.equal(await worker.once(), true);
     return made.body as { id: string; job: number };
   };
   const job = async (id: number) => (await call('GET', `/api/studio/jobs/${id}`, undefined, creator)).body as { job: any; events: any[] };
@@ -51,15 +51,12 @@ async function world(fake: FakeOptions = {}, build?: (id: string, dir: string) =
   return { db, call, creator, admin, studio, models, builds, worker, make, job, balance };
 }
 
-test('a queued job waits until a member of staff starts it, then becomes a playable draft', async () => {
+test('a queued job runs without anyone starting it and becomes a playable draft', async () => {
   const w = await world();
   const before = await w.balance();
   const made = await w.make(undefined, false);
-  assert.equal(await w.worker.once(), false);
-  assert.equal((await w.job(made.job)).job.started, false);
+  assert.equal((await w.job(made.job)).job.status, 'queued');
   assert.equal(w.models.calls.length, 0);
-  assert.equal((await w.call('POST', `/api/admin/jobs/${made.job}/start`, {}, w.creator)).status, 403);
-  assert.equal((await w.call('POST', `/api/admin/jobs/${made.job}/start`, {}, w.admin)).status, 200);
   assert.equal(await w.worker.once(), true);
 
   const { job, events } = await w.job(made.job);
@@ -171,7 +168,6 @@ test('a change request makes a second version; a failed change leaves the game a
   const first = readFileSync(join(w.studio, made.id, 'main.ts'), 'utf8');
   let e = await w.call('POST', `/api/studio/games/${made.id}/edit`, { ask: 'Make the stars slower' }, w.creator);
   assert.equal(e.body.version, 2);
-  await w.call('POST', `/api/admin/jobs/${e.body.job}/start`, {}, w.admin);
   assert.equal(await w.worker.once(), true);
   let r = await w.job(e.body.job);
   assert.equal(r.job.status, 'done');
@@ -188,7 +184,6 @@ test('a change request makes a second version; a failed change leaves the game a
   w2.text = async (req) => (req.system.startsWith('# Changing') ? { text: bad, raw: [], model: req.model, costMicro: 10_000 } : usual(req));
   const credit = await w.balance();
   e = await w.call('POST', `/api/studio/games/${made.id}/edit`, { ask: 'Break everything please' }, w.creator);
-  await w.call('POST', `/api/admin/jobs/${e.body.job}/start`, {}, w.admin);
   await w.worker.once();
   r = await w.job(e.body.job);
   assert.equal(r.job.error, 'code');
@@ -201,11 +196,12 @@ test('a change request makes a second version; a failed change leaves the game a
 test('a job the program left half done ends as failed; a cancelled job never runs', async () => {
   const w = await world();
   const a = await w.make(undefined, false), b = await w.make('Another game about boats', false);
-  await w.db.run(`update jobs set status = 'running', go = 1 where id = ?`, a.job);
+  await w.db.run(`update jobs set status = 'running' where id = ?`, a.job);
   await w.worker.recover();
   assert.equal((await w.job(a.job)).job.error, 'interrupted');
   assert.equal((await w.call('POST', `/api/admin/jobs/${b.job}/cancel`, {}, w.admin)).status, 200);
-  assert.equal((await w.call('POST', `/api/admin/jobs/${b.job}/start`, {}, w.admin)).status, 400);
+  assert.equal((await w.call('POST', `/api/admin/jobs/${b.job}/cancel`, {}, w.creator)).status, 403);
+  assert.equal((await w.call('POST', `/api/admin/jobs/${b.job}/cancel`, {}, w.admin)).status, 400);
   assert.equal(await w.worker.once(), false);
 });
 
