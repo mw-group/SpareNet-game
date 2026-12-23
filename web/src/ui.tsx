@@ -179,7 +179,7 @@ export function Select({ value, options, onChange, label, up, className }: {
           <div className="flex items-center gap-2 border-b border-line px-3">
             <Search size={15} className="text-mute" />
             <input autoFocus value={query} onChange={(e) => { setQuery(e.target.value); setCursor(0); }} onKeyDown={key}
-              placeholder={t('Search', '検索', '搜索')} className="h-10 w-full min-w-28 bg-transparent outline-none placeholder:text-mute" />
+              placeholder={t('ui.search')} className="h-10 w-full min-w-28 bg-transparent outline-none placeholder:text-mute" />
           </div>
           <ul role="listbox" className="max-h-64 overflow-y-auto p-1">
             {shown.map((o, i) => (
@@ -190,7 +190,7 @@ export function Select({ value, options, onChange, label, up, className }: {
                 {o.value === value && <Check size={16} className="text-pri" />}
               </li>
             ))}
-            {!shown.length && <li className="px-3 py-3 text-mute">{t('Nothing found', '見つかりません', '没有找到')}</li>}
+            {!shown.length && <li className="px-3 py-3 text-mute">{t('ui.nothingFound')}</li>}
           </ul>
         </div>
       )}
@@ -221,7 +221,7 @@ export function Modal({ title, onClose, onSubmit, children, footer, wide }: {
         className={cx('pop-in flex max-h-[92vh] w-full flex-col rounded-t-2xl border border-line bg-panel shadow-[0_24px_70px_rgba(0,0,0,.6)] sm:rounded-2xl', wide ? 'sm:max-w-2xl' : 'sm:max-w-md')}>
         <div className="flex items-center justify-between gap-3 border-b border-line py-2 pl-5 pr-2">
           <h2 className="truncate text-lg font-semibold">{title}</h2>
-          <IconButton label={t('Close', '閉じる', '关闭')} onClick={onClose}><X size={20} /></IconButton>
+          <IconButton label={t('common.close')} onClick={onClose}><X size={20} /></IconButton>
         </div>
         <div className="overflow-y-auto p-5">{children}</div>
         {footer && <div className="flex flex-wrap justify-end gap-2 border-t border-line p-4">{footer}</div>}
@@ -259,7 +259,7 @@ export function Pager({ total, page, pages, size, setPage, setSize }: {
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-[13px] text-dim">
       <div className="flex items-center gap-2">
-        <span>{t(`${total} in total`, `全 ${total} 件`, `共 ${total} 条`)}</span>
+        <span>{t('ui.inTotal', { total })}</span>
         <span className="flex overflow-hidden rounded-lg border border-line">
           {SIZES.map((n) => (
             <button key={n} type="button" onClick={() => setSize(n)} className={cx('h-8 px-2.5', n === size ? 'bg-soft text-ink' : 'hover:bg-soft')}>{n}</button>
@@ -267,11 +267,11 @@ export function Pager({ total, page, pages, size, setPage, setSize }: {
         </span>
       </div>
       <div className="flex items-center gap-1">
-        <button type="button" disabled={page <= 1} onClick={() => setPage(page - 1)} aria-label={t('Previous', '前へ', '上一页')} className={cx(cell, 'hover:bg-soft disabled:opacity-40')}><ChevronLeft size={16} /></button>
+        <button type="button" disabled={page <= 1} onClick={() => setPage(page - 1)} aria-label={t('ui.previous')} className={cx(cell, 'hover:bg-soft disabled:opacity-40')}><ChevronLeft size={16} /></button>
         {list.map((p, i) => p === null
           ? <span key={'gap' + i} className={cx(cell, 'text-mute')}>…</span>
           : <button key={p} type="button" onClick={() => setPage(p)} className={cx(cell, 'num', p === page ? 'bg-pri text-pri-ink' : 'hover:bg-soft')}>{p}</button>)}
-        <button type="button" disabled={page >= pages} onClick={() => setPage(page + 1)} aria-label={t('Next', '次へ', '下一页')} className={cx(cell, 'hover:bg-soft disabled:opacity-40')}><ChevronRight size={16} /></button>
+        <button type="button" disabled={page >= pages} onClick={() => setPage(page + 1)} aria-label={t('ui.next')} className={cx(cell, 'hover:bg-soft disabled:opacity-40')}><ChevronRight size={16} /></button>
       </div>
     </div>
   );

@@ -2,7 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import './app.css';
 import { SessionProvider } from './account';
-import { LangProvider, useT } from './i18n';
+import { LangProvider, initial, loadLang, useT } from './i18n';
 import { AdminShell, PlayerShell, StudioShell } from './layouts';
 import { AllGamesPage, CreatorsPage, FeaturedPage, ReviewPage } from './pages/admin';
 import { LogPage, SettingsPage, UsagePage } from './pages/admin-ops';
@@ -20,7 +20,7 @@ document.title = SITE_NAME;
 
 function NotFound() {
   const t = useT();
-  return <Empty>{t('This page does not exist.', 'このページは存在しません。', '这个页面不存在。')} <Link to="/" className="text-pri">{t('Go home', 'ホームへ', '回到首页')}</Link></Empty>;
+  return <Empty>{t('main.thisPageDoesNot')} <Link to="/" className="text-pri">{t('main.goHome')}</Link></Empty>;
 }
 
 function Routes() {
@@ -40,15 +40,18 @@ function Routes() {
   return <PlayerShell>{page}</PlayerShell>;
 }
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <LangProvider>
-      <Router>
-        <SessionProvider>
-          <Routes />
-        </SessionProvider>
-        <ToastHost />
-      </Router>
-    </LangProvider>
-  </StrictMode>,
-);
+// The texts of the starting language are fetched before the first picture, so the page never opens in English and then changes.
+void loadLang(initial()).then(() => {
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <LangProvider>
+        <Router>
+          <SessionProvider>
+            <Routes />
+          </SessionProvider>
+          <ToastHost />
+        </Router>
+      </LangProvider>
+    </StrictMode>,
+  );
+});

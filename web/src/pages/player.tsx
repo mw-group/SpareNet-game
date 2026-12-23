@@ -20,7 +20,7 @@ import { Button, Card, Cover, coverUrl, Empty, IconButton, Modal, Pill, Place, S
 export function RatingMark({ game, className }: { game: Game; className?: string }) {
   const t = useT();
   if (!game.rating || game.rating === 'all') return null;
-  return <span data-rating={game.rating} title={t(`For ages ${game.rating} and up`, `${game.rating} 歳以上対象`, `适合 ${game.rating} 岁以上`)} className={cx('num z-[1] inline-flex h-7 items-center justify-center rounded-lg border border-white/25 bg-black/70 px-1.5 text-[13px] font-bold text-white', className)}>{game.rating}+</span>;
+  return <span data-rating={game.rating} title={t('player.forAgesAndUp', { rating: game.rating })} className={cx('num z-[1] inline-flex h-7 items-center justify-center rounded-lg border border-white/25 bg-black/70 px-1.5 text-[13px] font-bold text-white', className)}>{game.rating}+</span>;
 }
 
 export function GameCard({ game, rank }: { game: Game; rank?: number }) {
@@ -42,7 +42,7 @@ export function GameCard({ game, rank }: { game: Game; rank?: number }) {
     e.preventDefault();
     e.stopPropagation();
     navigator.clipboard?.writeText(location.origin + '/g/' + game.id).catch(() => {});
-    toast(t('Link copied', 'リンクをコピーしました', '链接已复制'));
+    toast(t('common.linkCopied'));
   };
   return (
     <Link to={'/g/' + game.id} className="group relative block min-w-0 hover:z-10">
@@ -55,7 +55,7 @@ export function GameCard({ game, rank }: { game: Game; rank?: number }) {
             style={{ background: 'radial-gradient(45% 45% at var(--shine-x, 50%) var(--shine-y, 50%), rgba(255,255,255,.22), transparent 70%)' }} />
           <RatingMark game={game} className={cx('absolute top-2', rank !== undefined ? 'left-11' : 'left-2')} />
           {rank !== undefined && <span className="num absolute left-2 top-2 inline-flex h-7 min-w-7 items-center justify-center rounded-full bg-black/60 px-2 text-sm font-semibold text-white">{rank}</span>}
-          <button type="button" onClick={share} aria-label={t('Share', 'シェア', '分享')} title={t('Share', 'シェア', '分享')}
+          <button type="button" onClick={share} aria-label={t('player.share')} title={t('player.share')}
             className="absolute right-2 top-2 hidden h-9 w-9 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/80 group-hover:inline-flex"><Share2 size={17} /></button>
           <span className="absolute bottom-2 left-2 inline-flex max-w-[calc(100%-1rem)] items-center gap-1.5 truncate rounded-full bg-black/55 px-2.5 py-1 text-xs text-white/90 backdrop-blur-sm">{categoryName(game.category, t)}</span>
         </div>
@@ -192,7 +192,7 @@ function FeaturedRow({ games }: { games: Game[] }) {
   const justDragged = useRef(false);
 
   return (
-    <section className="relative -mx-4 select-none overflow-hidden lg:-mx-8" aria-label={t("Editors' picks", '編集部おすすめ', '编辑推荐')}>
+    <section className="relative -mx-4 select-none overflow-hidden lg:-mx-8" aria-label={t('player.editorsPicks')}>
       <div ref={box} tabIndex={0}
         onKeyDown={(e) => { if (e.key === 'ArrowRight') { e.preventDefault(); by(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); by(-1); } }}
         onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
@@ -214,18 +214,18 @@ function FeaturedRow({ games }: { games: Game[] }) {
               <Cover id={x.id} colors={x.cover} title="" className="aspect-[16/10] w-full sm:aspect-[16/8]" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-4 sm:p-7">
-                <Pill tone="pri"><Star size={12} />{t("Editors' pick", '編集部おすすめ', '编辑推荐')}</Pill>
+                <Pill tone="pri"><Star size={12} />{t('player.editorsPick')}</Pill>
                 <h2 className="mt-2 truncate text-2xl font-semibold tracking-tight text-white sm:text-4xl">{x.title}</h2>
                 <p className="mt-1 line-clamp-2 max-w-xl text-sm text-white/80 sm:text-base">{x.blurb}</p>
-                <span className={cx('mt-3 inline-flex h-11 items-center gap-2 rounded-full bg-pri px-5 font-medium text-pri-ink transition-opacity', i === at ? 'opacity-100' : 'opacity-0')}><Play size={17} />{t('Play now', '今すぐプレイ', '立即开玩')}</span>
+                <span className={cx('mt-3 inline-flex h-11 items-center gap-2 rounded-full bg-pri px-5 font-medium text-pri-ink transition-opacity', i === at ? 'opacity-100' : 'opacity-0')}><Play size={17} />{t('player.playNow')}</span>
               </div>
             </a>
           </div>
         ))}
       </div>
       <div className={cx('pointer-events-none absolute inset-y-0 left-3 right-3 z-[1100] hidden items-center justify-between', n > 1 && 'sm:flex')}>
-        <IconButton label={t('Previous', '前へ', '上一个')} className="pointer-events-auto bg-black/55 text-white hover:bg-black/75" onClick={() => by(-1)}><ChevronLeft size={22} /></IconButton>
-        <IconButton label={t('Next', '次へ', '下一个')} className="pointer-events-auto bg-black/55 text-white hover:bg-black/75" onClick={() => by(1)}><ChevronRight size={22} /></IconButton>
+        <IconButton label={t('player.previous')} className="pointer-events-auto bg-black/55 text-white hover:bg-black/75" onClick={() => by(-1)}><ChevronLeft size={22} /></IconButton>
+        <IconButton label={t('player.next')} className="pointer-events-auto bg-black/55 text-white hover:bg-black/75" onClick={() => by(1)}><ChevronRight size={22} /></IconButton>
       </div>
       <div className={cx('mt-1 justify-center gap-1.5', n > 1 ? 'flex' : 'hidden')}>
         {games.map((x, i) => (
@@ -243,7 +243,7 @@ function Loaded({ from, empty, children }: { from: { data?: GameList; error?: Ap
   const t = useT();
   if (from.data) return <>{from.data.games.length || !empty ? children(from.data.games) : <Empty>{empty}</Empty>}</>;
   if (from.error) return <Empty>{errorText(from.error, t)}</Empty>;
-  return <div className="py-10 text-center text-dim">{t('Loading…', '読み込み中…', '加载中…')}</div>;
+  return <div className="py-10 text-center text-dim">{t('common.loading')}</div>;
 }
 
 /** Where the studio picks up the sentence typed on the home page. */
@@ -285,7 +285,7 @@ function IdeaBox({ games }: { games: Game[] }) {
   const [waiting, setWaiting] = useState(false);
   const send = (text = idea) => {
     const say = text.trim();
-    if (!say) { toast(t('Type what game you would like first.', 'まず、つくりたいゲームを書いてください。', '请先写下你想做的游戏。')); return; }
+    if (!say) { toast(t('player.typeWhatGameYou')); return; }
     try { sessionStorage.setItem(IDEA_KEY, say); } catch { /* private mode: the studio simply starts empty */ }
     if (me) { navigate('/studio'); return; }
     setWaiting(true);
@@ -295,10 +295,10 @@ function IdeaBox({ games }: { games: Game[] }) {
   useEffect(() => { if (waiting && me) { setWaiting(false); navigate('/studio'); } }, [waiting, me]);
   // One idea at a time stands in the empty box as a hint; Tab writes it in.
   const hints = [
-    t('A little fox carries a lantern through a night festival', '小さな狐が提灯を持って夜祭りを進むゲーム', '一只小狐狸提着灯笼穿过夜晚庙会的游戏'),
-    t('A cat that jumps across rooftops collecting fish', '屋根の上を跳んで魚を集める猫', '一只在屋顶上跳跃收集小鱼的猫'),
-    t('A puzzle where you connect pipes before the water arrives', '水が来る前にパイプをつなぐパズル', '在水流到之前接好水管的解谜游戏'),
-    t('A space shooter with three kinds of weapons', '武器が3種類ある宇宙シューティング', '有三种武器的太空射击游戏'),
+    t('player.aLittleFoxCarries'),
+    t('player.aCatThatJumps'),
+    t('player.aPuzzleWhereYou'),
+    t('player.aSpaceShooterWith'),
   ];
   const [at, setAt] = useState(0);
   useEffect(() => {
@@ -310,8 +310,8 @@ function IdeaBox({ games }: { games: Game[] }) {
     <section className="relative -mx-4 -mt-5 mb-6 px-4 pt-7 text-center sm:pb-4 sm:pt-12 lg:-mx-8 lg:px-8">
       <Backdrop games={games} />
       <div className="relative mx-auto max-w-3xl">
-      <h1 className="text-2xl font-semibold tracking-tight sm:text-4xl">{t('What game shall we make today?', '今日はどんなゲームをつくりますか？', '今天想做一个什么游戏？')}</h1>
-      <p className="mt-2 text-dim">{t('Describe it in one sentence. The game you make is yours.', '一文で説明するだけ。つくったゲームはあなたのものです。', '用一句话描述就行。你做的游戏版权归你。')}</p>
+      <h1 className="text-2xl font-semibold tracking-tight sm:text-4xl">{t('player.whatGameShallWe')}</h1>
+      <p className="mt-2 text-dim">{t('player.describeItInOne')}</p>
       <form onSubmit={(e) => { e.preventDefault(); send(); }}
         className="mt-6 rounded-3xl border border-line bg-card p-3 text-left shadow-[0_18px_60px_-24px_color-mix(in_srgb,var(--pri)_55%,transparent)]">
         <textarea value={idea} onChange={(e) => setIdea(e.target.value)} rows={4} maxLength={2000}
@@ -321,17 +321,17 @@ function IdeaBox({ games }: { games: Game[] }) {
             // Only in the empty box; otherwise Tab moves on as everywhere.
             if (e.key === 'Tab' && !e.shiftKey && !idea) { e.preventDefault(); setIdea(hints[at]); }
           }}
-          aria-label={t('Your game idea', 'ゲームのアイデア', '你的游戏想法')}
+          aria-label={t('player.yourGameIdea')}
           placeholder={hints[at]}
           className="block min-h-[7rem] w-full resize-none bg-transparent px-2 py-1.5 text-[17px] leading-relaxed outline-none placeholder:text-mute" />
         <div className="flex items-center justify-between gap-3 pl-2">
           <span className={cx('hidden items-center gap-1.5 text-[13px] text-mute transition-opacity md:flex', idea && 'opacity-0')}>
-            <kbd className="rounded-md border border-line bg-soft px-1.5 py-0.5 font-sans text-xs text-dim">Tab</kbd>{t('to use this idea', 'でこの例を入力', '键输入这句')}
+            <kbd className="rounded-md border border-line bg-soft px-1.5 py-0.5 font-sans text-xs text-dim">Tab</kbd>{t('player.toUseThisIdea')}
           </span>
-          <Button kind="primary" size="lg" type="submit" className="ml-auto"><Sparkles size={18} />{t('Create', 'つくる', '开始创作')}</Button>
+          <Button kind="primary" size="lg" type="submit" className="ml-auto"><Sparkles size={18} />{t('player.create')}</Button>
         </div>
       </form>
-      {!me && <p className="mt-3 text-[13px] text-mute">{t('You will be asked to sign in or register before creating. Playing needs no account.', 'つくる前にログインまたは登録をお願いします。遊ぶだけならアカウントは不要です。', '创作前需要登录或注册。只玩游戏不需要账号。')}</p>}
+      {!me && <p className="mt-3 text-[13px] text-mute">{t('player.youWillBeAsked')}</p>}
       </div>
     </section>
   );
@@ -357,10 +357,10 @@ export function HomePage() {
       <section className="mt-10 overflow-hidden rounded-3xl border border-line bg-card">
         <div className="flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div>
-            <h2 className="text-xl font-semibold">{t('Make your own game from one sentence', '一文からあなたのゲームをつくる', '用一句话做出你自己的游戏')}</h2>
-            <p className="mt-1 text-dim">{t('The game you make is yours. Creators keep 85% of what it earns.', 'つくったゲームはあなたのもの。収益の 85% が作者に入ります。', '你做的游戏版权归你。收益的 85% 归创作者。')}</p>
+            <h2 className="text-xl font-semibold">{t('player.makeYourOwnGame')}</h2>
+            <p className="mt-1 text-dim">{t('player.theGameYouMake')}</p>
           </div>
-          <Button kind="primary" size="lg" onClick={() => navigate('/studio')}>{t('Open the studio', 'スタジオを開く', '打开创作台')}</Button>
+          <Button kind="primary" size="lg" onClick={() => navigate('/studio')}>{t('player.openTheStudio')}</Button>
         </div>
       </section>
     </>
@@ -375,11 +375,11 @@ export function FavoritesPage() {
   const list = useApi<GameList>(me ? '/favorites' : null);
   return (
     <>
-      <h1 className="flex items-center gap-2 text-2xl font-semibold tracking-tight"><Bookmark size={24} className="text-pri" />{t('Saved games', '保存したゲーム', '我的收藏')}</h1>
+      <h1 className="flex items-center gap-2 text-2xl font-semibold tracking-tight"><Bookmark size={24} className="text-pri" />{t('common.savedGames')}</h1>
       <div className="mt-5">
         {me === null
-          ? <Empty>{t('Sign in to see the games you saved.', 'ログインすると保存したゲームが表示されます。', '登录后可以看到你收藏的游戏。')} <button type="button" className="text-pri" onClick={signIn}>{t('Sign in', 'ログイン', '登录')}</button></Empty>
-          : <Loaded from={list} empty={t('Nothing saved yet. Use the bookmark on a game page.', 'まだ保存したゲームはありません。ゲームページのブックマークから保存できます。', '还没有收藏。在游戏页面点书签就能收藏。')}>
+          ? <Empty>{t('player.signInToSee')} <button type="button" className="text-pri" onClick={signIn}>{t('common.signIn')}</button></Empty>
+          : <Loaded from={list} empty={t('player.nothingSavedYetUse')}>
               {(games) => <div className={GRID.replace('mt-5 ', '')}>{games.map((x) => <GameCard key={x.id} game={x} />)}</div>}
             </Loaded>}
       </div>
@@ -403,23 +403,23 @@ export function HistoryPage() {
   const { me, signIn } = useSession();
   const list = useApi<GameList>(me ? '/history' : null);
   const [clearing, setClearing] = useState(false);
-  const lang = t('en', 'ja', 'zh');
+  const lang = t('player.en');
   const forget = async (id?: string) => {
-    try { await api('/history' + (id ? '/' + id : ''), undefined, 'DELETE'); list.reload(); if (!id) toast(t('History cleared', '履歴を消去しました', '历史已清空')); } catch (e) { toast(errorText(e, t), true); }
+    try { await api('/history' + (id ? '/' + id : ''), undefined, 'DELETE'); list.reload(); if (!id) toast(t('player.historyCleared')); } catch (e) { toast(errorText(e, t), true); }
     setClearing(false);
   };
   const games = list.data?.games ?? [];
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="flex items-center gap-2 text-2xl font-semibold tracking-tight"><History size={24} className="text-pri" />{t('Play history', 'プレイ履歴', '游玩历史')}</h1>
-        {games.length > 0 && <Button size="sm" onClick={() => setClearing(true)} data-history-clear><Trash2 size={15} />{t('Clear history', '履歴を消去', '清空历史')}</Button>}
+        <h1 className="flex items-center gap-2 text-2xl font-semibold tracking-tight"><History size={24} className="text-pri" />{t('common.playHistory')}</h1>
+        {games.length > 0 && <Button size="sm" onClick={() => setClearing(true)} data-history-clear><Trash2 size={15} />{t('player.clearHistory')}</Button>}
       </div>
-      <p className="mt-1 text-dim">{t('The games you played while signed in, the last one first. Only you can see this.', 'ログイン中に遊んだゲームを新しい順に表示します。自分だけが見られます。', '你登录后玩过的游戏，最近玩的排在前面。只有你自己能看到。')}</p>
+      <p className="mt-1 text-dim">{t('player.theGamesYouPlayed')}</p>
       <div className="mt-5">
         {me === null
-          ? <Empty>{t('Sign in to keep a history of what you play.', 'ログインすると遊んだゲームの履歴が残ります。', '登录后会记下你玩过的游戏。')} <button type="button" className="text-pri" onClick={signIn}>{t('Sign in', 'ログイン', '登录')}</button></Empty>
-          : <Loaded from={list} empty={t('Nothing played yet. Games you play show up here.', 'まだ遊んだゲームはありません。遊ぶとここに表示されます。', '还没有玩过游戏。玩过的游戏会出现在这里。')}>
+          ? <Empty>{t('player.signInToKeep')} <button type="button" className="text-pri" onClick={signIn}>{t('common.signIn')}</button></Empty>
+          : <Loaded from={list} empty={t('player.nothingPlayedYetGames')}>
               {(rows) => (
                 <Card className="divide-y divide-line">
                   {rows.map((g) => (
@@ -429,12 +429,12 @@ export function HistoryPage() {
                         <Link to={'/g/' + g.id} className="block truncate text-lg font-medium hover:text-pri">{g.title}</Link>
                         <div className="mt-0.5 flex flex-wrap items-center gap-x-4 gap-y-0.5 text-[13px] text-dim">
                           <span className="inline-flex items-center gap-1"><Clock size={14} />{g.lastPlayed ? ago(g.lastPlayed, lang) : ''}</span>
-                          <span className="inline-flex items-center gap-1"><Gamepad2 size={14} />{t(g.timesPlayed === 1 ? 'Once' : `${g.timesPlayed} times`, `${g.timesPlayed} 回`, `玩了 ${g.timesPlayed} 次`)}</span>
-                          {g.best != null && <span className="inline-flex items-center gap-1"><Trophy size={14} />{t('Best', '自己ベスト', '最高分')} <span className="num text-ink">{g.best.toLocaleString()}</span></span>}
+                          <span className="inline-flex items-center gap-1"><Gamepad2 size={14} />{t(g.timesPlayed === 1 ? 'player.playedOnce' : 'player.playedTimes', { n: g.timesPlayed ?? 0 })}</span>
+                          {g.best != null && <span className="inline-flex items-center gap-1"><Trophy size={14} />{t('player.best')} <span className="num text-ink">{g.best.toLocaleString()}</span></span>}
                         </div>
                       </div>
-                      <Button kind="primary" size="sm" className="shrink-0" onClick={() => navigate('/g/' + g.id)}><Play size={15} /><span className="hidden sm:inline">{t('Play again', 'もう一度', '再玩')}</span></Button>
-                      <IconButton label={t('Remove from history', '履歴から削除', '从历史中移除')} onClick={() => forget(g.id)}><X size={18} /></IconButton>
+                      <Button kind="primary" size="sm" className="shrink-0" onClick={() => navigate('/g/' + g.id)}><Play size={15} /><span className="hidden sm:inline">{t('player.playAgain')}</span></Button>
+                      <IconButton label={t('player.removeFromHistory')} onClick={() => forget(g.id)}><X size={18} /></IconButton>
                     </div>
                   ))}
                 </Card>
@@ -442,9 +442,9 @@ export function HistoryPage() {
             </Loaded>}
       </div>
       {clearing && (
-        <Modal title={t('Clear history', '履歴を消去', '清空历史')} onClose={() => setClearing(false)} onSubmit={() => forget()}
-          footer={<><Button onClick={() => setClearing(false)}>{t('Cancel', 'キャンセル', '取消')}</Button><Button kind="primary" type="submit" data-history-yes>{t('Clear', '消去する', '清空')}</Button></>}>
-          <p>{t('Your whole play history will be forgotten. Your scores and saved games stay.', 'プレイ履歴がすべて消えます。スコアと保存したゲームは残ります。', '全部游玩历史都会被清除。你的分数和收藏会保留。')}</p>
+        <Modal title={t('player.clearHistory')} onClose={() => setClearing(false)} onSubmit={() => forget()}
+          footer={<><Button onClick={() => setClearing(false)}>{t('common.cancel')}</Button><Button kind="primary" type="submit" data-history-yes>{t('player.clear')}</Button></>}>
+          <p>{t('player.yourWholePlayHistory')}</p>
         </Modal>
       )}
     </>
@@ -456,19 +456,19 @@ export function RankPage() {
   const [by, setBy] = useState<'popular' | 'liked'>('popular');
   const list = useApi<GameList>(`/games?sort=${by}&limit=50`);
   const tabs = [
-    { id: 'popular' as const, label: t('Most played', 'プレイ数', '最多人玩') },
-    { id: 'liked' as const, label: t('Most liked', 'いいね数', '最多点赞') },
+    { id: 'popular' as const, label: t('common.mostPlayed') },
+    { id: 'liked' as const, label: t('common.mostLiked') },
   ];
   return (
     <>
-      <h1 className="flex items-center gap-2 text-2xl font-semibold tracking-tight"><Trophy size={24} className="text-pri" />{t('Rankings', 'ランキング', '排行榜')}</h1>
+      <h1 className="flex items-center gap-2 text-2xl font-semibold tracking-tight"><Trophy size={24} className="text-pri" />{t('common.rankings')}</h1>
       <div className="mt-4 inline-flex rounded-full border border-line bg-card p-1">
         {tabs.map((x) => (
           <button key={x.id} type="button" onClick={() => setBy(x.id)} className={cx('rounded-full px-4 py-1.5 text-[14px] font-medium', by === x.id ? 'bg-pri text-pri-ink' : 'text-dim hover:text-ink')}>{x.label}</button>
         ))}
       </div>
       <div className="mt-4">
-        <Loaded from={list} empty={t('No games are listed yet.', 'まだゲームが公開されていません。', '还没有上架的游戏。')}>
+        <Loaded from={list} empty={t('common.noGamesAreListed')}>
           {(games) => (
             <Card className="divide-y divide-line/60">
               {games.map((x, i) => (
@@ -532,10 +532,10 @@ function Player({ game, onScore, onGate }: { game: Game; onScore: () => void; on
       if (e.data.mw !== 'rank_submit') return;
       const score = Number(e.data.data?.score);
       if (!Number.isFinite(score)) return;
-      if (!me) { toast(t(`Score ${score}. Sign in to put it on the leaderboard.`, `スコア ${score}。ログインするとランキングに登録できます。`, `得分 ${score}。登录后可以上排行榜。`)); return; }
+      if (!me) { toast(t('player.scoreSignInTo', { score })); return; }
       const board = typeof e.data.data?.board === 'string' ? e.data.data.board : undefined;
       api<{ best: number }>(`/games/${game.id}/score`, { score, board }).then(
-        (r) => { toast(r.best > score ? t(`Score ${score}. Your best is ${r.best}.`, `スコア ${score}。自己ベストは ${r.best}。`, `得分 ${score}。你的最高分是 ${r.best}。`) : t(`Score ${score} is on the leaderboard`, `スコア ${score} をランキングに登録しました`, `得分 ${score} 已上排行榜`)); onScore(); },
+        (r) => { toast(r.best > score ? t('player.scoreYourBestIs', { score, best: r.best }) : t('player.scoreIsOnThe', { score })); onScore(); },
         (err) => toast(errorText(err, t), true),
       );
     };
@@ -550,7 +550,7 @@ function Player({ game, onScore, onGate }: { game: Game; onScore: () => void; on
   const [arranging, setArranging] = useState(false);
   const tell = (message: object) => frame.current?.contentWindow?.postMessage(message, '*');
   const arrange = (on: boolean) => {
-    if (on && !playing) { toast(t('Start the game first, then arrange the buttons.', '先にゲームを始めてから、ボタンを配置してください。', '请先开始游戏，再摆放按键。')); return; }
+    if (on && !playing) { toast(t('player.startTheGameFirst')); return; }
     tell({ mw: 'controls_edit', on });
     setArranging(on);
   };
@@ -599,7 +599,7 @@ function Player({ game, onScore, onGate }: { game: Game; onScore: () => void; on
 
   // The game stands still while its settings are open.
   const openSettings = () => {
-    if (!playing) { toast(t('Start the game first, then open its settings.', '先にゲームを始めてから、設定を開いてください。', '请先开始游戏，再打开设置。')); return; }
+    if (!playing) { toast(t('player.startTheGameFirst2')); return; }
     tell({ mw: 'pause', on: true });
     setSettings(true);
   };
@@ -607,13 +607,13 @@ function Player({ game, onScore, onGate }: { game: Game; onScore: () => void; on
   useEffect(() => { setSettings(false); }, [round, started, game.id]);
 
   const sideAds = portrait && !full;
-  const home = <IconButton label={t('Back to home', 'ホームへ戻る', '返回主页')} onClick={() => { leaveFull(); navigate('/'); }}><Home size={19} /></IconButton>;
+  const home = <IconButton label={t('player.backToHome')} onClick={() => { leaveFull(); navigate('/'); }}><Home size={19} /></IconButton>;
   // The game stands still while its manual is open, too.
   const [manual, setManual] = useState(false);
   const openManual = () => { if (playing) tell({ mw: 'pause', on: true }); setManual(true); };
   const closeManual = () => { setManual(false); if (playing) { tell({ mw: 'pause', on: false }); frame.current?.focus(); } };
-  const book = <IconButton label={t('Manual', '説明書', '游戏说明书')} onClick={openManual}><BookOpen size={19} /></IconButton>;
-  const gear = <IconButton label={t('Settings', '設定', '设置')} onClick={openSettings}><Settings size={19} /></IconButton>;
+  const book = <IconButton label={t('common.manual')} onClick={openManual}><BookOpen size={19} /></IconButton>;
+  const gear = <IconButton label={t('player.settings')} onClick={openSettings}><Settings size={19} /></IconButton>;
 
   // In full screen the game stays clear of the camera cut-out and the rounded corners.
   return (
@@ -636,22 +636,22 @@ function Player({ game, onScore, onGate }: { game: Game; onScore: () => void; on
               <div className="absolute inset-0"><Cover id={game.id} colors={game.cover} title="" className="h-full w-full" /></div>
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-black/45 p-6 text-center">
                 <div className="text-2xl font-semibold text-white sm:text-3xl">{game.title}</div>
-                {state === 'ready' && !game.gate && <Button kind="primary" size="lg" onClick={start}><Play size={18} />{t('Play', 'プレイ', '开始游戏')}</Button>}
+                {state === 'ready' && !game.gate && <Button kind="primary" size="lg" onClick={start}><Play size={18} />{t('player.play')}</Button>}
                 {/* A game with an age rating opens only for an account whose year of birth is old enough. */}
                 {state === 'ready' && game.gate && (
                   <div className="max-w-md rounded-2xl bg-black/70 px-5 py-4 text-white" data-gate={game.gate}>
-                    <div className="mb-2 flex items-center justify-center gap-2"><span className="num rounded-lg border border-white/30 px-1.5 py-0.5 text-sm font-bold">{game.rating}+</span><span className="font-semibold">{t(`For ages ${game.rating} and up`, `${game.rating} 歳以上対象`, `适合 ${game.rating} 岁以上`)}</span></div>
-                    {game.gate === 'sign_in' && <><p className="mb-3 text-sm text-white/85">{t('This game may show violence or blood. To play it you need an account with your year of birth.', 'このゲームには暴力や流血の表現が含まれることがあります。遊ぶには、生まれた年を登録したアカウントが必要です。', '这个游戏可能出现暴力或血腥画面。需要注册账号并填写出生年月才能玩。')}</p><Button kind="primary" onClick={signIn}>{t('Sign in or register', 'ログイン・新規登録', '登录或注册')}</Button></>}
-                    {game.gate === 'age_missing' && <><p className="mb-3 text-sm text-white/85">{t('Please tell us the year and month you were born. It is asked once and shown to nobody.', '生まれた年と月を教えてください。一度だけお聞きし、ほかの人には表示されません。', '请填写你的出生年月。只需填写一次，不会显示给别人。')}</p><div className="flex justify-center text-ink"><BirthFields onDone={async () => { await reloadMe(); onGate(); }} /></div></>}
-                    {game.gate === 'too_young' && <p className="text-sm text-white/85">{t('This game is for older players. There are many others to play.', 'このゲームは対象年齢に達してから遊べます。ほかにもたくさんのゲームがあります。', '这个游戏要到规定年龄才能玩。还有很多别的游戏可以玩。')}</p>}
+                    <div className="mb-2 flex items-center justify-center gap-2"><span className="num rounded-lg border border-white/30 px-1.5 py-0.5 text-sm font-bold">{game.rating}+</span><span className="font-semibold">{t('player.forAgesAndUp', { rating: game.rating })}</span></div>
+                    {game.gate === 'sign_in' && <><p className="mb-3 text-sm text-white/85">{t('player.thisGameMayShow')}</p><Button kind="primary" onClick={signIn}>{t('player.signInOrRegister')}</Button></>}
+                    {game.gate === 'age_missing' && <><p className="mb-3 text-sm text-white/85">{t('player.pleaseTellUsThe')}</p><div className="flex justify-center text-ink"><BirthFields onDone={async () => { await reloadMe(); onGate(); }} /></div></>}
+                    {game.gate === 'too_young' && <p className="text-sm text-white/85">{t('player.thisGameIsFor')}</p>}
                   </div>
                 )}
-                {state === 'checking' && <div className="text-white/70">{t('Loading…', '読み込み中…', '加载中…')}</div>}
+                {state === 'checking' && <div className="text-white/70">{t('common.loading')}</div>}
                 {state === 'missing' && (
                   <div className="max-w-sm rounded-2xl bg-black/60 px-4 py-3 text-sm text-white/85">
                     {game.playable
-                      ? t('This game has not been built on this computer yet. Build it with tools/build.mjs, then reload.', 'このゲームはまだこのコンピューターでビルドされていません。tools/build.mjs でビルドしてから再読み込みしてください。', '这个游戏还没有在这台电脑上构建。请用 tools/build.mjs 构建后刷新。')
-                      : t('This game is still being made and cannot be played yet.', 'このゲームはまだ制作中で、遊べません。', '这个游戏还在制作中，暂时不能玩。')}
+                      ? t('player.thisGameHasNot')
+                      : t('player.thisGameIsStill')}
                   </div>
                 )}
               </div>
@@ -664,11 +664,11 @@ function Player({ game, onScore, onGate }: { game: Game; onScore: () => void; on
             <div className={cx('absolute left-1/2 top-2 z-20 flex -translate-x-1/2 items-center gap-1 rounded-full border border-white/15 bg-black/75 p-1 text-white backdrop-blur transition-opacity duration-200', strip || arranging ? 'opacity-100' : 'pointer-events-none opacity-0')}
               onPointerEnter={() => showStrip()}>
               {home}
-              <IconButton label={t('Restart', 'リスタート', '重新开始')} disabled={!started} onClick={() => setRound(round + 1)}><RotateCcw size={19} /></IconButton>
+              <IconButton label={t('player.restart')} disabled={!started} onClick={() => setRound(round + 1)}><RotateCcw size={19} /></IconButton>
               {gear}
               {book}
-              {arranging && <Button size="sm" kind="primary" onClick={() => arrange(false)}>{t('Done', '完了', '完成')}</Button>}
-              <IconButton label={t('Exit full screen', '全画面を終了', '退出全屏')} onClick={leaveFull}><Minimize size={19} /></IconButton>
+              {arranging && <Button size="sm" kind="primary" onClick={() => arrange(false)}>{t('common.done')}</Button>}
+              <IconButton label={t('player.exitFullScreen')} onClick={leaveFull}><Minimize size={19} /></IconButton>
             </div>
           </>
         )}
@@ -679,18 +679,18 @@ function Player({ game, onScore, onGate }: { game: Game; onScore: () => void; on
         <div className="flex items-center justify-between gap-2 border-t border-white/10 bg-panel px-2 py-1">
           <div className="flex items-center">
             {home}
-            <IconButton label={t('Restart', 'リスタート', '重新开始')} disabled={!started} onClick={() => setRound(round + 1)}><RotateCcw size={19} /></IconButton>
+            <IconButton label={t('player.restart')} disabled={!started} onClick={() => setRound(round + 1)}><RotateCcw size={19} /></IconButton>
             {gear}
             {book}
           </div>
           {arranging ? (
             <span className="flex min-w-0 items-center gap-2">
-              <span className="truncate text-[13px] text-ink">{t('Drag each button to where your thumbs rest. The game is paused.', '各ボタンを親指の位置までドラッグしてください。ゲームは一時停止中です。', '把每个按键拖到拇指顺手的位置。游戏已暂停。')}</span>
-              <Button size="sm" onClick={() => tell({ mw: 'controls_reset' })}>{t('Reset', 'リセット', '恢复默认')}</Button>
-              <Button size="sm" kind="primary" onClick={() => arrange(false)}>{t('Done', '完了', '完成')}</Button>
+              <span className="truncate text-[13px] text-ink">{t('player.dragEachButtonTo')}</span>
+              <Button size="sm" onClick={() => tell({ mw: 'controls_reset' })}>{t('player.reset')}</Button>
+              <Button size="sm" kind="primary" onClick={() => arrange(false)}>{t('common.done')}</Button>
             </span>
-          ) : <span className="truncate text-[13px] text-mute">{portrait ? t('Portrait', '縦向き', '竖屏') : t('Landscape', '横向き', '横屏')} · {t('keyboard, mouse, touch and gamepad', 'キーボード・マウス・タッチ・ゲームパッド対応', '支持键盘、鼠标、触屏和手柄')}</span>}
-          <IconButton label={t('Full screen', '全画面', '全屏')} onClick={enterFull}><Maximize size={19} /></IconButton>
+          ) : <span className="truncate text-[13px] text-mute">{portrait ? t('common.portrait') : t('common.landscape')} · {t('player.keyboardMouseTouchAnd')}</span>}
+          <IconButton label={t('player.fullScreen')} onClick={enterFull}><Maximize size={19} /></IconButton>
         </div>
       )}
       {manual && <ManualDialog id={game.id} onClose={closeManual} />}
@@ -744,15 +744,15 @@ function GameSettings({ frame, tell, onClose, onArrange }: { frame: React.RefObj
 
   const chip = 'num inline-flex h-8 min-w-8 items-center justify-center rounded-lg border border-line bg-soft px-2 text-[13px]';
   return (
-    <Modal title={t('Game settings', 'ゲーム設定', '游戏设置')} onClose={onClose} wide
-      footer={<><Button onClick={() => tell({ mw: 'keys_reset' })}>{t('Back to the game\'s own keys', 'キーを初期設定に戻す', '按键恢复默认')}</Button><Button kind="primary" onClick={onClose}>{t('Done', '完了', '完成')}</Button></>}>
-      {!info ? <div className="py-8 text-center text-dim">{t('Loading…', '読み込み中…', '加载中…')}</div> : (
+    <Modal title={t('player.gameSettings')} onClose={onClose} wide
+      footer={<><Button onClick={() => tell({ mw: 'keys_reset' })}>{t('player.backToTheGame')}</Button><Button kind="primary" onClick={onClose}>{t('common.done')}</Button></>}>
+      {!info ? <div className="py-8 text-center text-dim">{t('common.loading')}</div> : (
         <div className="space-y-6">
           <section>
-            <h3 className="mb-1 font-semibold">{t('Keys and gamepad', 'キーとゲームパッド', '按键表')}</h3>
+            <h3 className="mb-1 font-semibold">{t('player.keysAndGamepad')}</h3>
             <p className="mb-2 text-[13px] text-dim">{info.pad
-              ? t(`Gamepad found: ${info.pad}`, `ゲームパッド接続中：${info.pad}`, `已连接手柄：${info.pad}`)
-              : t('No gamepad found. Connect one and press any of its buttons.', 'ゲームパッドが見つかりません。接続してボタンをどれか押してください。', '没有找到手柄。接上以后按一下手柄上的任意键。')}</p>
+              ? t('player.gamepadFound', { pad: info.pad })
+              : t('player.noGamepadFoundConnect')}</p>
             {info.actions.length ? (
               <div className="divide-y divide-line rounded-2xl border border-line">
                 {info.actions.map((a) => (
@@ -762,32 +762,32 @@ function GameSettings({ frame, tell, onClose, onArrange }: { frame: React.RefObj
                       <span className="flex flex-wrap items-center gap-1.5 text-[13px] text-dim">
                         {a.keys !== 'wasd' && <span className={chip}>← ↑ ↓ →</span>}
                         {a.keys !== 'arrows' && <span className={chip}>W A S D</span>}
-                        <span className={chip}>{a.pad === 0 ? t('Left stick', '左スティック', '左摇杆') : a.pad === 1 ? t('Right stick', '右スティック', '右摇杆') : '—'}</span>
+                        <span className={chip}>{a.pad === 0 ? t('player.leftStick') : a.pad === 1 ? t('player.rightStick') : '—'}</span>
                       </span>
                     ) : (
                       <span className="flex flex-wrap items-center gap-1.5">
                         <button type="button" onClick={() => setWait(wait?.action === a.name && wait.what === 'key' ? null : { action: a.name, what: 'key' })}
                           className={cx(chip, 'hover:border-pri', wait?.action === a.name && wait.what === 'key' && 'border-pri text-pri')}>
-                          {wait?.action === a.name && wait.what === 'key' ? t('Press a key…', 'キーを押す…', '请按一个键…') : (a.keys as string[]).length ? (a.keys as string[]).map(keyName).join(' / ') : '—'}
+                          {wait?.action === a.name && wait.what === 'key' ? t('player.pressAKey') : (a.keys as string[]).length ? (a.keys as string[]).map(keyName).join(' / ') : '—'}
                         </button>
                         <button type="button" onClick={() => setWait(wait?.action === a.name && wait.what === 'pad' ? null : { action: a.name, what: 'pad' })}
                           className={cx(chip, 'hover:border-pri', wait?.action === a.name && wait.what === 'pad' && 'border-pri text-pri')}>
                           <Gamepad2 size={14} className="mr-1.5" />
-                          {wait?.action === a.name && wait.what === 'pad' ? t('Press a button…', 'ボタンを押す…', '请按手柄键…') : a.pad >= 0 ? PAD_NAMES[a.pad] ?? String(a.pad) : '—'}
+                          {wait?.action === a.name && wait.what === 'pad' ? t('player.pressAButton') : a.pad >= 0 ? PAD_NAMES[a.pad] ?? String(a.pad) : '—'}
                         </button>
                       </span>
                     )}
                   </div>
                 ))}
               </div>
-            ) : <div className="rounded-2xl border border-line px-3 py-4 text-[14px] text-dim">{t('This game is played by pointing and tapping only; it has no keys to set.', 'このゲームはタップやクリックだけで遊びます。設定するキーはありません。', '这个游戏只用点击或触摸来玩，没有可设置的按键。')}</div>}
-            <p className="mt-2 text-[13px] text-mute">{t('Tap a key or a button in the table, then press the one you want.', '表のキーまたはボタンを選んでから、使いたいものを押してください。', '点一下表里的按键，再按下你想用的那个键。')}</p>
+            ) : <div className="rounded-2xl border border-line px-3 py-4 text-[14px] text-dim">{t('player.thisGameIsPlayed')}</div>}
+            <p className="mt-2 text-[13px] text-mute">{t('player.tapAKeyOr')}</p>
           </section>
           <section>
-            <h3 className="mb-2 font-semibold">{t('Touch buttons', 'タッチボタン', '触屏按键')}</h3>
+            <h3 className="mb-2 font-semibold">{t('player.touchButtons')}</h3>
             <div className="flex flex-wrap gap-2">
-              <Button onClick={onArrange}><SlidersHorizontal size={16} />{t('Arrange on screen', '画面上で配置する', '在屏幕上摆放')}</Button>
-              <Button onClick={() => { tell({ mw: 'controls_reset' }); toast(t('Touch buttons are back in their places', 'タッチボタンを初期位置に戻しました', '触屏按键已恢复默认位置')); }}>{t('Reset positions', '位置をリセット', '恢复默认位置')}</Button>
+              <Button onClick={onArrange}><SlidersHorizontal size={16} />{t('player.arrangeOnScreen')}</Button>
+              <Button onClick={() => { tell({ mw: 'controls_reset' }); toast(t('player.touchButtonsAreBack')); }}>{t('player.resetPositions')}</Button>
             </div>
           </section>
         </div>
@@ -807,7 +807,7 @@ export function GamePage({ id }: { id: string }) {
   const [mine, setMine] = useState<{ liked: boolean; favorite: boolean; likes: number } | null>(null);
   useEffect(() => { if (page.data) setMine({ liked: !!page.data.game.liked, favorite: !!page.data.game.favorite, likes: page.data.game.likes }); }, [page.data]);
 
-  if (!page.data) return page.error ? <Empty>{page.error.status === 404 ? t('This game was not found.', 'このゲームは見つかりませんでした。', '没有找到这个游戏。') : errorText(page.error, t)}</Empty> : <div className="py-16 text-center text-dim">{t('Loading…', '読み込み中…', '加载中…')}</div>;
+  if (!page.data) return page.error ? <Empty>{page.error.status === 404 ? t('player.thisGameWasNot') : errorText(page.error, t)}</Empty> : <div className="py-16 text-center text-dim">{t('common.loading')}</div>;
   const game = page.data.game;
   const state = mine ?? { liked: false, favorite: false, likes: game.likes };
   const listed = game.status === 'listed';
@@ -819,7 +819,7 @@ export function GamePage({ id }: { id: string }) {
     try {
       const r = await api<{ likes: number }>(`/games/${game.id}/${what}`, on ? {} : undefined, on ? 'POST' : 'DELETE');
       setMine((m) => (m ? { ...m, likes: r.likes } : m));
-      if (what === 'favorite') toast(on ? t('Saved', '保存しました', '已收藏') : t('Removed from saved games', '保存から外しました', '已取消收藏'));
+      if (what === 'favorite') toast(on ? t('player.saved') : t('player.removedFromSavedGames'));
     } catch (e) { setMine(state); toast(errorText(e, t), true); }
   };
 
@@ -828,7 +828,7 @@ export function GamePage({ id }: { id: string }) {
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
       <div className="min-w-0">
-        {!listed && <div className="mb-3 rounded-2xl border border-warn/40 bg-warn/10 px-4 py-3 text-[14px] text-warn">{t('Only you and the company can see this page: the game is not listed.', 'このページはあなたと運営だけが見られます。ゲームはまだ公開されていません。', '这个页面只有你和公司能看到：游戏还没有上架。')}</div>}
+        {!listed && <div className="mb-3 rounded-2xl border border-warn/40 bg-warn/10 px-4 py-3 text-[14px] text-warn">{t('player.onlyYouAndThe')}</div>}
         <Player game={game} onScore={() => setScored((n) => n + 1)} onGate={page.reload} />
         <div className="mt-3 hidden sm:block"><AdSlot place="game-below" size="728x90" /></div>
         <div className="mt-3 sm:hidden"><AdSlot place="game-below" size="320x50" /></div>
@@ -836,18 +836,18 @@ export function GamePage({ id }: { id: string }) {
           <div className="min-w-0">
             <h1 className="text-2xl font-semibold tracking-tight">{game.title}</h1>
             <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-dim">
-              <span>{t('by', '作者', '作者')} <span className="text-ink">{game.creator}</span></span>
+              <span>{t('player.by')} <span className="text-ink">{game.creator}</span></span>
               <Pill>{categoryName(game.category, t)}</Pill>
               <Pill tone={game.rating === 'all' ? 'neutral' : 'warn'}>{ratingName(game.rating, t)}</Pill>
               <span className="num flex items-center gap-1"><Users size={14} />{compact(game.plays)}</span>
-              <span className="num flex items-center gap-1"><Clock size={14} />{t(`${game.minutes} min`, `${game.minutes} 分`, `${game.minutes} 分钟`)}</span>
+              <span className="num flex items-center gap-1"><Clock size={14} />{t('common.min', { minutes: game.minutes })}</span>
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <Button kind={state.liked ? 'primary' : 'soft'} disabled={!listed} aria-pressed={state.liked} onClick={() => toggle('like')}><Heart size={17} fill={state.liked ? 'currentColor' : 'none'} /><span className="num">{compact(state.likes)}</span></Button>
-            <Button kind={state.favorite ? 'primary' : 'soft'} disabled={!listed} aria-pressed={state.favorite} onClick={() => toggle('favorite')}><Bookmark size={17} fill={state.favorite ? 'currentColor' : 'none'} />{state.favorite ? t('Saved', '保存済み', '已收藏') : t('Save', '保存', '收藏')}</Button>
-            <Button onClick={() => { navigator.clipboard?.writeText(location.origin + '/g/' + game.id).catch(() => {}); toast(t('Link copied', 'リンクをコピーしました', '链接已复制')); }}><Share2 size={17} />{t('Share', '共有', '分享')}</Button>
-            <Button onClick={() => toast(t('Forking opens in a later phase', 'フォークは今後のフェーズで公開します', 'Fork 功能在后续阶段开放'))}><GitFork size={17} />Fork</Button>
+            <Button kind={state.favorite ? 'primary' : 'soft'} disabled={!listed} aria-pressed={state.favorite} onClick={() => toggle('favorite')}><Bookmark size={17} fill={state.favorite ? 'currentColor' : 'none'} />{state.favorite ? t('player.saved2') : t('player.save')}</Button>
+            <Button onClick={() => { navigator.clipboard?.writeText(location.origin + '/g/' + game.id).catch(() => {}); toast(t('common.linkCopied')); }}><Share2 size={17} />{t('player.share2')}</Button>
+            <Button onClick={() => toast(t('player.forkingOpensInA'))}><GitFork size={17} />Fork</Button>
           </div>
         </div>
         <p className="mt-4 text-dim">{game.blurb}</p>
@@ -859,7 +859,7 @@ export function GamePage({ id }: { id: string }) {
         <AdSlot place="game-aside" size="300x250" />
         {!!more.length && (
           <div>
-            <h2 className="mb-3 font-semibold">{t('More games', 'ほかのゲーム', '更多游戏')}</h2>
+            <h2 className="mb-3 font-semibold">{t('player.moreGames')}</h2>
             <div className="grid grid-cols-2 gap-3">{more.map((x) => <GameCard key={x.id} game={x} />)}</div>
           </div>
         )}

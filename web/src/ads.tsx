@@ -28,9 +28,9 @@ export function AdSlot({ place, size, className }: { place: AdPlace; size: AdSiz
   if (!preview) return null;
   return (
     <div data-ad-place={place} className={cx('mx-auto flex flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-line bg-soft/40 text-center text-mute', className)} style={{ width: w, height: h, maxWidth: '100%' }}>
-      <span className="text-[12px] uppercase tracking-wider">{t('Ad place', '広告枠', '广告位')}</span>
+      <span className="text-[12px] uppercase tracking-wider">{t('ads.adPlace')}</span>
       <span className="num text-[13px]">{w} × {h}</span>
-      <span className="px-2 text-[11px]">{t('Only shown here while developing', '開発中のみ表示', '仅开发时显示')}</span>
+      <span className="px-2 text-[11px]">{t('ads.onlyShownHereWhile')}</span>
     </div>
   );
 }

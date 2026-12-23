@@ -21,14 +21,14 @@ function Shelf({ title, sub, to, children }: { title: string; sub?: string; to?:
           <h2 className="text-lg font-semibold">{title}</h2>
           {sub && <p className="mt-0.5 truncate text-[13px] text-dim">{sub}</p>}
         </div>
-        {to && <Link to={to} className="flex shrink-0 items-center gap-0.5 text-[13px] text-dim hover:text-ink">{t('See all', 'すべて見る', '查看全部')}<ChevronRight size={15} /></Link>}
+        {to && <Link to={to} className="flex shrink-0 items-center gap-0.5 text-[13px] text-dim hover:text-ink">{t('discover.seeAll')}<ChevronRight size={15} /></Link>}
       </div>
       {children}
     </section>
   );
 }
 
-const minutes = (g: Game, t: T) => t(`${g.minutes} min`, `${g.minutes} 分`, `${g.minutes} 分钟`);
+const minutes = (g: Game, t: T) => t('common.min', { minutes: g.minutes });
 
 /** Numbered list in columns: the place is the first thing the eye meets. */
 function TopList({ games }: { games: Game[] }) {
@@ -124,20 +124,20 @@ export function HomeShelves() {
     const together = games.filter((g) => g.players >= 2);
     return { fresh, liked, quick, upright, genres, together };
   }, [list.data]);
-  if (!list.data) return list.error ? <Empty>{errorText(list.error, t)}</Empty> : <div className="py-10 text-center text-dim">{t('Loading…', '読み込み中…', '加载中…')}</div>;
-  if (!games.length) return <Empty>{t('No games are listed yet.', 'まだゲームが公開されていません。', '还没有上架的游戏。')}</Empty>;
+  if (!list.data) return list.error ? <Empty>{errorText(list.error, t)}</Empty> : <div className="py-10 text-center text-dim">{t('common.loading')}</div>;
+  if (!games.length) return <Empty>{t('common.noGamesAreListed')}</Empty>;
   return (
     <>
-      <Shelf title={t('Popular now', 'いま人気', '当前热门')} sub={t('By number of plays', 'プレイ数の多い順', '按游玩次数排序')} to="/rank"><TopList games={games.slice(0, 9)} /></Shelf>
-      <Shelf title={t('New arrivals', '新着', '最新上架')} to="/browse?s=new"><WideStrip games={by.fresh.slice(0, 8)} /></Shelf>
-      {by.liked.length >= 3 && <Shelf title={t('Most liked', 'いいねの多いゲーム', '最多点赞')} to="/browse?s=liked"><div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">{by.liked.slice(0, 6).map((g) => <GameCard key={g.id} game={g} />)}</div></Shelf>}
-      <Shelf title={t('Play together', 'いっしょに遊ぶ', '多人同时游戏')} sub={t('Games for two or more people at the same time', '2 人以上で同時に遊べるゲーム', '两个人以上可以同时玩的游戏')} to={by.together.length ? '/browse?p=2' : undefined}>
+      <Shelf title={t('discover.popularNow')} sub={t('discover.byNumberOfPlays')} to="/rank"><TopList games={games.slice(0, 9)} /></Shelf>
+      <Shelf title={t('common.newArrivals')} to="/browse?s=new"><WideStrip games={by.fresh.slice(0, 8)} /></Shelf>
+      {by.liked.length >= 3 && <Shelf title={t('discover.mostLiked')} to="/browse?s=liked"><div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">{by.liked.slice(0, 6).map((g) => <GameCard key={g.id} game={g} />)}</div></Shelf>}
+      <Shelf title={t('discover.playTogether')} sub={t('discover.gamesForTwoOr')} to={by.together.length ? '/browse?p=2' : undefined}>
         {by.together.length
           ? <Mosaic games={by.together} />
-          : <div data-together-empty className="flex items-center gap-3 rounded-3xl border border-dashed border-line bg-card px-5 py-8 text-dim"><Users size={22} className="shrink-0 text-pri" />{t('The first games for two players are being made. They will appear here.', '2 人で遊べる最初のゲームを制作中です。できあがるとここに並びます。', '第一批双人游戏正在制作中，做好后会出现在这里。')}</div>}
+          : <div data-together-empty className="flex items-center gap-3 rounded-3xl border border-dashed border-line bg-card px-5 py-8 text-dim"><Users size={22} className="shrink-0 text-pri" />{t('discover.theFirstGamesFor')}</div>}
       </Shelf>
-      {by.quick.length >= 3 && <Shelf title={t('A quick round', 'さくっと一回', '来一局快的')} sub={t('One round takes three minutes or less', '1 回 3 分以内', '一局不超过 3 分钟')} to="/browse?len=short"><Tiles games={by.quick.slice(0, 8)} fact={(g) => <><Clock size={12} />{minutes(g, t)}</>} /></Shelf>}
-      {by.upright.length >= 3 && <Shelf title={t('One hand, upright', '片手でたて持ち', '竖屏单手玩')} sub={t('Made for a phone held upright', 'スマホをたてに持って遊ぶゲーム', '适合竖着拿手机玩')} to="/browse?o=portrait"><div className="grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-8" data-upright-grid>{by.upright.slice(0, 16).map((g, i) => <div key={g.id} className={cx('min-w-0', i >= 8 && 'hidden xl:block')}><GameCard game={g} /></div>)}</div></Shelf>}
+      {by.quick.length >= 3 && <Shelf title={t('discover.aQuickRound')} sub={t('discover.oneRoundTakesThree')} to="/browse?len=short"><Tiles games={by.quick.slice(0, 8)} fact={(g) => <><Clock size={12} />{minutes(g, t)}</>} /></Shelf>}
+      {by.upright.length >= 3 && <Shelf title={t('discover.oneHandUpright')} sub={t('discover.madeForAPhone')} to="/browse?o=portrait"><div className="grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-8" data-upright-grid>{by.upright.slice(0, 16).map((g, i) => <div key={g.id} className={cx('min-w-0', i >= 8 && 'hidden xl:block')}><GameCard game={g} /></div>)}</div></Shelf>}
       {by.genres.slice(0, 4).map((x) => (
         <Shelf key={x.c} title={categoryName(x.c, t)} to={'/browse?c=' + x.c}>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">{x.games.slice(0, 6).map((g) => <GameCard key={g.id} game={g} />)}</div>
@@ -211,87 +211,87 @@ export function SearchPage() {
   const panel = (
     <div className="space-y-5">
       <div>
-        <span className={label}>{t('Genre', 'ジャンル', '游戏类型')}</span>
+        <span className={label}>{t('discover.genre')}</span>
         <div className="flex flex-wrap gap-1.5">
           {CATEGORIES.map((c) => <button key={c} type="button" aria-pressed={f.cats.includes(c)} onClick={() => toggle(c)} className={chip(f.cats.includes(c))}>{categoryName(c, t)}</button>)}
         </div>
       </div>
       <div>
-        <span className={label}>{t('Published', '公開日', '发布日期')}</span>
+        <span className={label}>{t('discover.published')}</span>
         <Select value={f.days} onChange={(v) => set({ days: v })} options={[
-          { value: '', label: t('Any time', '指定なし', '不限') },
-          { value: '7', label: t('Last 7 days', '過去 7 日', '最近 7 天') },
-          { value: '30', label: t('Last 30 days', '過去 30 日', '最近 30 天') },
-          { value: '90', label: t('Last 3 months', '過去 3 か月', '最近 3 个月') },
-          { value: '365', label: t('Last year', '過去 1 年', '最近 1 年') },
+          { value: '', label: t('discover.anyTime') },
+          { value: '7', label: t('discover.last7Days') },
+          { value: '30', label: t('discover.last30Days') },
+          { value: '90', label: t('discover.last3Months') },
+          { value: '365', label: t('discover.lastYear') },
         ]} />
       </div>
       <div>
-        <span className={label}>{t('Screen', '画面の向き', '屏幕方向')}</span>
+        <span className={label}>{t('discover.screen')}</span>
         <div className="flex flex-wrap gap-1.5">
-          {([['', t('Any', '指定なし', '不限')], ['portrait', t('Upright', 'たて', '竖屏')], ['landscape', t('Wide', 'よこ', '横屏')]] as const).map(([v, text]) => (
+          {([['', t('discover.any')], ['portrait', t('discover.upright')], ['landscape', t('discover.wide')]] as const).map(([v, text]) => (
             <button key={v} type="button" aria-pressed={f.screen === v} onClick={() => set({ screen: v })} className={chip(f.screen === v)}>{v === 'portrait' && <Smartphone size={13} className="mr-1 inline" />}{text}</button>
           ))}
         </div>
       </div>
       <div>
-        <span className={label}>{t('Players', '人数', '人数')}</span>
+        <span className={label}>{t('discover.players')}</span>
         <div className="flex flex-wrap gap-1.5">
-          {([['', t('Any', '指定なし', '不限')], ['2', t('Two or more', '2 人以上', '两人以上')]] as const).map(([v, text]) => (
+          {([['', t('discover.any')], ['2', t('discover.twoOrMore')]] as const).map(([v, text]) => (
             <button key={v} type="button" aria-pressed={f.players === v} onClick={() => set({ players: v })} className={chip(f.players === v)}>{text}</button>
           ))}
         </div>
       </div>
       <div>
-        <span className={label}>{t('Age rating', '年齢区分', '年龄分级')}</span>
+        <span className={label}>{t('common.ageRating')}</span>
         <div className="flex flex-wrap gap-1.5">
-          {([['', t('Any', '指定なし', '不限')], ['all', t('All ages only', '全年齢のみ', '只看全年龄')], ['12', t('Up to 12+', '12+ まで', '12+ 及以下')], ['15', t('Up to 15+', '15+ まで', '15+ 及以下')]] as const).map(([v, text]) => (
+          {([['', t('discover.any')], ['all', t('discover.allAgesOnly')], ['12', t('discover.upTo12')], ['15', t('discover.upTo15')]] as const).map(([v, text]) => (
             <button key={v} type="button" aria-pressed={f.rating === v} onClick={() => set({ rating: v })} className={chip(f.rating === v)}>{text}</button>
           ))}
         </div>
       </div>
       <div>
-        <span className={label}>{t('Length of a round', '1 回の長さ', '一局时长')}</span>
+        <span className={label}>{t('discover.lengthOfARound')}</span>
         <div className="flex flex-wrap gap-1.5">
-          {([['', t('Any', '指定なし', '不限')], ['short', t('Up to 3 min', '3 分まで', '3 分钟以内')], ['medium', t('4 to 10 min', '4〜10 分', '4 到 10 分钟')], ['long', t('Over 10 min', '10 分より長い', '10 分钟以上')]] as const).map(([v, text]) => (
+          {([['', t('discover.any')], ['short', t('discover.upTo3Min')], ['medium', t('discover.n4To10Min')], ['long', t('discover.over10Min')]] as const).map(([v, text]) => (
             <button key={v} type="button" aria-pressed={f.length === v} onClick={() => set({ length: v })} className={chip(f.length === v)}>{text}</button>
           ))}
         </div>
       </div>
-      {active > 0 && <Button kind="ghost" onClick={clear}><X size={16} />{t('Clear all filters', '条件をすべて解除', '清除全部条件')}</Button>}
+      {active > 0 && <Button kind="ghost" onClick={clear}><X size={16} />{t('discover.clearAllFilters')}</Button>}
     </div>
   );
 
   return (
     <>
-      <h1 className="text-2xl font-semibold tracking-tight">{t('Find a game', 'ゲームをさがす', '找游戏')}</h1>
+      <h1 className="text-2xl font-semibold tracking-tight">{t('discover.findAGame')}</h1>
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <form onSubmit={(e) => { e.preventDefault(); set({ q: words.trim().slice(0, 60) }); }} className="relative min-w-0 flex-1 basis-64">
           <Search size={17} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-mute" />
           <input value={words} onChange={(e) => setWords(e.target.value)} maxLength={60} data-search-words
-            placeholder={t('Name, description or creator', 'タイトル、説明、作者名', '游戏名、简介或作者')} className={cx(inputClass, 'h-11 rounded-full pl-10 pr-10')} />
-          {words && <button type="button" aria-label={t('Clear', 'クリア', '清除')} onClick={() => setWords('')} className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-dim hover:bg-soft hover:text-ink"><X size={16} /></button>}
+            placeholder={t('discover.nameDescriptionOrCreator')} className={cx(inputClass, 'h-11 rounded-full pl-10 pr-10')} />
+          {words && <button type="button" aria-label={t('discover.clear')} onClick={() => setWords('')} className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-dim hover:bg-soft hover:text-ink"><X size={16} /></button>}
         </form>
-        <Select value={f.sort} onChange={(v) => set({ sort: v })} label={t('Sort', '並び順', '排序')} className="w-48" options={[
-          { value: 'popular', label: t('Most played', 'プレイ数', '最多人玩') },
-          { value: 'new', label: t('Newest', '新着順', '最新发布') },
-          { value: 'liked', label: t('Most liked', 'いいね数', '最多点赞') },
-          { value: 'short', label: t('Shortest round first', '短い順', '时长从短到长') },
-          { value: 'name', label: t('Name', '名前順', '按名称') },
+        <Select value={f.sort} onChange={(v) => set({ sort: v })} label={t('discover.sort')} className="w-48" options={[
+          { value: 'popular', label: t('common.mostPlayed') },
+          { value: 'new', label: t('discover.newest') },
+          { value: 'liked', label: t('common.mostLiked') },
+          { value: 'short', label: t('discover.shortestRoundFirst') },
+          { value: 'name', label: t('discover.name') },
         ]} />
-        <Button className="lg:hidden" kind={open || active ? 'primary' : 'soft'} onClick={() => setOpen(!open)}><SlidersHorizontal size={16} />{t('Filters', '絞り込み', '筛选')}{active > 0 && <span className="num">{active}</span>}</Button>
+        <Button className="lg:hidden" kind={open || active ? 'primary' : 'soft'} onClick={() => setOpen(!open)}><SlidersHorizontal size={16} />{t('discover.filters')}{active > 0 && <span className="num">{active}</span>}</Button>
       </div>
       <div className="mt-5 grid gap-6 lg:grid-cols-[260px_minmax(0,1fr)]">
         <aside className={cx('rounded-2xl border border-line bg-card p-4 lg:sticky lg:top-20 lg:block lg:self-start', !open && 'hidden')} data-filters>{panel}</aside>
         <div className="min-w-0">
           <div className="mb-3 text-[14px] text-dim" data-result-count>
-            {list.data ? t(`${games.length} ${games.length === 1 ? 'game' : 'games'}`, `${games.length} 件`, `共 ${games.length} 个游戏`) : list.error ? '' : t('Searching…', '検索中…', '搜索中…')}
+            {list.data ? t(games.length === 1 ? 'discover.gamesOne' : 'discover.gamesMany', { n: games.length }) : list.error ? '' : t('discover.searching')}
           </div>
           {list.error ? <Empty>{errorText(list.error, t)}</Empty>
             : list.data && !games.length ? (
               <Empty>
-                <p>{t('No game matches these filters.', 'この条件に合うゲームはありません。', '没有符合这些条件的游戏。')}</p>
-                {active > 0 && <Button className="mt-4" onClick={clear}>{t('Clear all filters', '条件をすべて解除', '清除全部条件')}</Button>}
+                <p>{t('discover.noGameMatchesThese')}</p>
+                {active > 0 && <Button className="mt-4" onClick={clear}>{t('discover.clearAllFilters')}</Button>}
               </Empty>
             ) : <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-6">{games.map((g) => <GameCard key={g.id} game={g} />)}</div>}
         </div>

@@ -32,11 +32,11 @@ function Body({ manual }: { manual: ManualText }) {
   return (
     <div className="space-y-5" data-manual>
       <section>
-        <h3 className={head}>{t('Goal', '目的', '目标')}</h3>
+        <h3 className={head}>{t('manual.goal')}</h3>
         <p className="text-ink">{manual.goal}</p>
       </section>
       <section>
-        <h3 className={head}>{t('How to play', '遊び方', '玩法')}</h3>
+        <h3 className={head}>{t('manual.howToPlay')}</h3>
         <ol className="space-y-2">
           {manual.steps.map((s, i) => (
             <li key={i} className="flex gap-3">
@@ -48,7 +48,7 @@ function Body({ manual }: { manual: ManualText }) {
       </section>
       {!!manual.controls?.length && (
         <section>
-          <h3 className={head}>{t('Controls', '操作', '操作')}</h3>
+          <h3 className={head}>{t('manual.controls')}</h3>
           <div className="overflow-hidden rounded-2xl border border-line">
             {manual.controls.map((c, i) => (
               <div key={i} className="flex flex-col gap-0.5 border-b border-line px-3 py-2 last:border-b-0 sm:flex-row sm:items-baseline sm:gap-4">
@@ -61,7 +61,7 @@ function Body({ manual }: { manual: ManualText }) {
       )}
       {!!manual.tips?.length && (
         <section>
-          <h3 className={head}>{t('Tips', 'コツ', '小窍门')}</h3>
+          <h3 className={head}>{t('manual.tips')}</h3>
           <ul className="space-y-1.5">
             {manual.tips.map((s, i) => <li key={i} className="flex gap-2 text-dim"><span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-pri" /><span className="min-w-0">{s}</span></li>)}
           </ul>
@@ -78,7 +78,7 @@ export function ManualCard({ id }: { id: string }) {
   if (!manual) return null;
   return (
     <section className="mt-6 rounded-3xl border border-line bg-card p-4 sm:p-5">
-      <h2 className="mb-4 flex items-center gap-2 text-lg font-semibold"><BookOpen size={19} className="text-pri" />{t('Manual', '説明書', '游戏说明书')}</h2>
+      <h2 className="mb-4 flex items-center gap-2 text-lg font-semibold"><BookOpen size={19} className="text-pri" />{t('common.manual')}</h2>
       <Body manual={manual} />
     </section>
   );
@@ -89,10 +89,10 @@ export function ManualDialog({ id, onClose }: { id: string; onClose: () => void 
   const t = useT();
   const manual = useManual(id);
   return (
-    <Modal title={t('Manual', '説明書', '游戏说明书')} onClose={onClose} wide footer={<Button kind="primary" onClick={onClose}>{t('Back to the game', 'ゲームに戻る', '回到游戏')}</Button>}>
-      {manual === undefined ? <div className="py-8 text-center text-dim">{t('Loading…', '読み込み中…', '加载中…')}</div>
+    <Modal title={t('common.manual')} onClose={onClose} wide footer={<Button kind="primary" onClick={onClose}>{t('manual.backToTheGame')}</Button>}>
+      {manual === undefined ? <div className="py-8 text-center text-dim">{t('common.loading')}</div>
         : manual ? <Body manual={manual} />
-        : <div className="py-8 text-center text-dim">{t('This game has no manual yet.', 'このゲームにはまだ説明書がありません。', '这个游戏还没有说明书。')}</div>}
+        : <div className="py-8 text-center text-dim">{t('manual.thisGameHasNo')}</div>}
     </Modal>
   );
 }

@@ -7,7 +7,7 @@ export type Category = 'action' | 'puzzle' | 'arcade' | 'platformer' | 'shooter'
 export type Rating = 'all' | '12' | '15' | '18';
 export const RATINGS: Rating[] = ['all', '12', '15', '18'];
 /** 'all' reads "All ages", the others "15+". */
-export const ratingName = (r: Rating, t: T) => (r === 'all' ? t('All ages', '全年齢', '全年龄') : r + '+');
+export const ratingName = (r: Rating, t: T) => (r === 'all' ? t('data.allAges') : r + '+');
 export type GameStatus = 'draft' | 'review' | 'listed' | 'rejected' | 'unlisted';
 
 export interface Game {
@@ -55,24 +55,24 @@ export const CATEGORIES: Category[] = ['action', 'puzzle', 'arcade', 'platformer
 
 export function categoryName(c: Category, t: T): string {
   switch (c) {
-    case 'action': return t('Action', 'アクション', '动作');
-    case 'puzzle': return t('Puzzle', 'パズル', '益智');
-    case 'arcade': return t('Arcade', 'アーケード', '街机');
-    case 'platformer': return t('Platformer', 'プラットフォーマー', '平台跳跃');
-    case 'shooter': return t('Shooter', 'シューティング', '射击');
-    case 'casual': return t('Casual', 'カジュアル', '休闲');
-    case 'strategy': return t('Strategy', 'ストラテジー', '策略');
-    case 'story': return t('Story', 'ストーリー', '剧情');
+    case 'action': return t('data.action');
+    case 'puzzle': return t('data.puzzle');
+    case 'arcade': return t('data.arcade');
+    case 'platformer': return t('data.platformer');
+    case 'shooter': return t('data.shooter');
+    case 'casual': return t('data.casual');
+    case 'strategy': return t('data.strategy');
+    case 'story': return t('data.story');
   }
 }
 
 export function statusName(s: GameStatus, t: T): string {
   switch (s) {
-    case 'draft': return t('Draft', '下書き', '草稿');
-    case 'review': return t('In review', '審査中', '审核中');
-    case 'listed': return t('Live', '公開中', '已上架');
-    case 'rejected': return t('Rejected', '差し戻し', '未通过');
-    case 'unlisted': return t('Unlisted', '非公開', '已下架');
+    case 'draft': return t('data.draft');
+    case 'review': return t('data.inReview');
+    case 'listed': return t('data.live');
+    case 'rejected': return t('data.rejected');
+    case 'unlisted': return t('data.unlisted');
   }
 }
 

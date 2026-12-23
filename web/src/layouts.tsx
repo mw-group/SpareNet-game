@@ -11,7 +11,7 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'rea
 import { AccountMenu, useSession } from './account';
 import { api, errorText, useApi } from './api';
 import { CATEGORIES, categoryName, usd } from './data';
-import { LANGS, useLang, useT, type Lang } from './i18n';
+import { LANGS, useLang, useT, type Key, type Lang } from './i18n';
 import { Link, navigate, usePath } from './router';
 import { Button, Card, IconButton, cx, inputClass, toast } from './ui';
 
@@ -35,7 +35,7 @@ function LangMenu() {
   const Now = FLAGS[lang];
   return (
     <div ref={box} className="relative shrink-0">
-      <button type="button" onClick={() => setOpen(!open)} aria-label={t('Language', '言語', '语言')} title={t('Language', '言語', '语言')} aria-haspopup="menu" aria-expanded={open}
+      <button type="button" onClick={() => setOpen(!open)} aria-label={t('layouts.language')} title={t('layouts.language')} aria-haspopup="menu" aria-expanded={open}
         className="flex h-10 w-10 items-center justify-center rounded-full">
         <span className="block h-[30px] w-[30px] overflow-hidden rounded-full shadow-[0_0_0_1px_rgba(255,255,255,.18)] transition hover:scale-[1.08]"><Now className="h-full w-full" /></span>
       </button>
@@ -58,17 +58,17 @@ function LangMenu() {
 }
 
 // The swatch is what the menu shows; the real colours of each theme live in app.css.
-const THEMES = [
-  { id: 'dark', swatch: '#0b0c10', en: 'Dark', ja: 'ダーク', zh: '深色' },
-  { id: 'light', swatch: '#f5f6fa', en: 'Light', ja: 'ライト', zh: '浅色' },
-  { id: 'red', swatch: '#f2545b', en: 'Red', ja: 'レッド', zh: '红色' },
-  { id: 'orange', swatch: '#ff8a3d', en: 'Orange', ja: 'オレンジ', zh: '橙色' },
-  { id: 'yellow', swatch: '#f5c542', en: 'Yellow', ja: 'イエロー', zh: '黄色' },
-  { id: 'green', swatch: '#34c77b', en: 'Green', ja: 'グリーン', zh: '绿色' },
-  { id: 'blue', swatch: '#4b8dff', en: 'Blue', ja: 'ブルー', zh: '蓝色' },
-  { id: 'purple', swatch: '#a36bff', en: 'Purple', ja: 'パープル', zh: '紫色' },
-  { id: 'pink', swatch: '#ff6fae', en: 'Pink', ja: 'ピンク', zh: '粉色' },
-] as const;
+const THEMES: { id: string; swatch: string; name: Key }[] = [
+  { id: 'dark', swatch: '#0b0c10', name: 'layouts.themeDark' },
+  { id: 'light', swatch: '#f5f6fa', name: 'layouts.themeLight' },
+  { id: 'red', swatch: '#f2545b', name: 'layouts.themeRed' },
+  { id: 'orange', swatch: '#ff8a3d', name: 'layouts.themeOrange' },
+  { id: 'yellow', swatch: '#f5c542', name: 'layouts.themeYellow' },
+  { id: 'green', swatch: '#34c77b', name: 'layouts.themeGreen' },
+  { id: 'blue', swatch: '#4b8dff', name: 'layouts.themeBlue' },
+  { id: 'purple', swatch: '#a36bff', name: 'layouts.themePurple' },
+  { id: 'pink', swatch: '#ff6fae', name: 'layouts.themePink' },
+];
 
 function savedTheme(): string {
   const saved = localStorage.getItem('mw.theme');
@@ -95,14 +95,14 @@ function ThemeMenu() {
   }, [open]);
   return (
     <div ref={box} className="relative shrink-0">
-      <IconButton label={t('Theme', 'テーマ', '主题')} onClick={() => setOpen(!open)}><Palette size={20} /></IconButton>
+      <IconButton label={t('layouts.theme')} onClick={() => setOpen(!open)}><Palette size={20} /></IconButton>
       {open && (
         <ul role="menu" className="absolute right-0 top-full z-40 mt-1 min-w-40 rounded-xl border border-line bg-panel p-1 shadow-[0_16px_48px_rgba(0,0,0,.45)]">
           {THEMES.map((x) => (
             <li key={x.id} role="menuitemradio" aria-checked={x.id === theme} onClick={() => { setTheme(x.id); setOpen(false); }}
               className={cx('flex cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 hover:bg-soft', x.id === theme && 'bg-soft font-medium text-pri')}>
               <span className="block h-5 w-5 shrink-0 rounded-full border border-mute/50" style={{ background: x.swatch }} />
-              {t(x.en, x.ja, x.zh)}
+              {t(x.name)}
             </li>
           ))}
         </ul>
@@ -138,21 +138,21 @@ function SiteFooter() {
   const t = useT();
   const { me } = useSession();
   const columns: { title: string; links: [to: string, label: string][]; wide?: boolean }[] = [
-    { title: t('Create', 'つくる', '创作'), links: [
-      ['/studio', t('Studio', 'スタジオ', '创作台')],
-      ['/studio/games', t('My games', 'マイゲーム', '我的游戏')],
-      ['/studio/assets', t('Assets', '素材', '素材')],
-      ['/studio/earnings', t('Earnings', '収益', '收益')],
+    { title: t('layouts.create'), links: [
+      ['/studio', t('common.studio')],
+      ['/studio/games', t('common.myGames')],
+      ['/studio/assets', t('layouts.assets')],
+      ['/studio/earnings', t('common.earnings')],
     ] },
-    { title: t('Play', 'あそぶ', '玩游戏'), links: [
-      ['/browse', t('All games', 'すべてのゲーム', '全部游戏')],
-      ['/browse?s=new', t('New arrivals', '新着', '最新上架')],
-      ['/rank', t('Rankings', 'ランキング', '排行榜')],
-      ['/favorites', t('Saved games', '保存したゲーム', '我的收藏')],
-      ['/history', t('Play history', 'プレイ履歴', '游玩历史')],
-      ['/friends', t('Friends', 'フレンド', '好友')],
+    { title: t('layouts.play'), links: [
+      ['/browse', t('common.allGames')],
+      ['/browse?s=new', t('common.newArrivals')],
+      ['/rank', t('common.rankings')],
+      ['/favorites', t('common.savedGames')],
+      ['/history', t('common.playHistory')],
+      ['/friends', t('common.friends')],
     ] },
-    { title: t('Genres', 'ジャンル', '类型'), wide: true, links: CATEGORIES.map((c) => ['/browse?c=' + c, categoryName(c, t)]) },
+    { title: t('layouts.genres'), wide: true, links: CATEGORIES.map((c) => ['/browse?c=' + c, categoryName(c, t)]) },
   ];
   return (
     // On phones the bottom tabs lie over the page, so the foot ends above them.
@@ -161,7 +161,7 @@ function SiteFooter() {
         <div className="grid grid-cols-2 gap-x-6 gap-y-9 md:grid-cols-[minmax(0,2.2fr)_1fr_1fr_1.6fr]">
           <div className="col-span-2 md:col-span-1">
             <Brand to="/" />
-            <p className="mt-4 max-w-sm leading-relaxed text-dim">{t('Create, play and share browser games. One sentence is enough to start.', 'ブラウザゲームをつくって、あそんで、シェア。はじまりは一文だけ。', '创作、游玩、分享浏览器游戏。一句话就能开始。')}</p>
+            <p className="mt-4 max-w-sm leading-relaxed text-dim">{t('layouts.createPlayAndShare')}</p>
           </div>
           {columns.map((c) => (
             <nav key={c.title} aria-label={c.title} className={cx(c.wide && 'col-span-2 md:col-span-1')}>
@@ -174,8 +174,8 @@ function SiteFooter() {
         </div>
         <div className="mt-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-line pt-6 text-[13px] text-mute">
           <span>© {new Date().getFullYear()} {SITE_NAME}</span>
-          <span>{t('Games here are made by their creators, who own them.', 'ここのゲームは作者がつくり、権利は作者にあります。', '这里的游戏由创作者创作，版权归创作者所有。')}</span>
-          {me?.role === 'admin' && <Link to="/admin" className="hover:text-ink">{t('Company console', '管理コンソール', '公司管理台')}</Link>}
+          <span>{t('layouts.gamesHereAreMade')}</span>
+          {me?.role === 'admin' && <Link to="/admin" className="hover:text-ink">{t('common.companyConsole')}</Link>}
         </div>
       </div>
     </footer>
@@ -193,9 +193,9 @@ export function PlayerShell({ children }: { children: ReactNode }) {
   const path = usePath();
   const [query, setQuery] = useState('');
   const tabs: { to: string; label: string; icon: LucideIcon }[] = [
-    { to: '/', label: t('Home', 'ホーム', '首页'), icon: Home },
-    { to: '/browse', label: t('Browse', 'さがす', '分类'), icon: Compass },
-    { to: '/rank', label: t('Rankings', 'ランキング', '排行'), icon: Trophy },
+    { to: '/', label: t('common.home'), icon: Home },
+    { to: '/browse', label: t('layouts.browse'), icon: Compass },
+    { to: '/rank', label: t('layouts.rankings'), icon: Trophy },
   ];
   const on = (to: string) => (to === '/' ? path === '/' : path.startsWith(to));
   const search = (e: React.FormEvent) => { e.preventDefault(); navigate('/browse' + (query.trim() ? '?q=' + encodeURIComponent(query.trim()) : '')); };
@@ -211,7 +211,7 @@ export function PlayerShell({ children }: { children: ReactNode }) {
           </nav>
           <form onSubmit={search} className="ml-auto hidden h-10 w-64 items-center gap-2 rounded-full border border-line bg-panel px-3.5 focus-within:border-pri lg:flex">
             <Search size={16} className="text-mute" />
-            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('Search games', 'ゲームを検索', '搜索游戏')} className="w-full bg-transparent outline-none placeholder:text-mute" />
+            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('layouts.searchGames')} className="w-full bg-transparent outline-none placeholder:text-mute" />
           </form>
           <div className="ml-auto flex items-center gap-1 lg:ml-0">
             <Tools />
@@ -223,7 +223,7 @@ export function PlayerShell({ children }: { children: ReactNode }) {
       <SiteFooter />
       {/* Phones get bottom tabs within thumb reach. */}
       <nav className="fixed inset-x-0 bottom-0 z-30 flex border-t border-line bg-bg/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
-        {[...tabs, { to: '/studio', label: t('Create', 'つくる', '创作'), icon: Sparkles }].map((x) => (
+        {[...tabs, { to: '/studio', label: t('layouts.create'), icon: Sparkles }].map((x) => (
           <Link key={x.to} to={x.to} className={cx('flex h-16 flex-1 flex-col items-center justify-center gap-1 text-[11px] font-medium', on(x.to) ? 'text-pri' : 'text-dim')}>
             <x.icon size={22} />{x.label}
           </Link>
@@ -288,7 +288,7 @@ function ConsoleShell({ tag, home, groups, side, children }: { tag: string; home
           <aside className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col border-r border-line bg-panel">
             <div className="flex h-16 items-center justify-between pl-4 pr-2">
               <Brand to={home} tag={tag} />
-              <IconButton label={t('Close', '閉じる', '关闭')} onClick={() => setDrawer(false)}><X size={20} /></IconButton>
+              <IconButton label={t('common.close')} onClick={() => setDrawer(false)}><X size={20} /></IconButton>
             </div>
             <div className="flex-1 overflow-y-auto"><SideMenu groups={groups} onPick={() => setDrawer(false)} /></div>
             {side && <div className="border-t border-line p-3">{side}</div>}
@@ -297,13 +297,13 @@ function ConsoleShell({ tag, home, groups, side, children }: { tag: string; home
       )}
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 flex h-16 items-center gap-2 border-b border-line bg-bg/85 px-3 backdrop-blur lg:px-6">
-          <IconButton label={t('Menu', 'メニュー', '菜单')} className="lg:hidden" onClick={() => setDrawer(true)}><Menu size={20} /></IconButton>
+          <IconButton label={t('layouts.menu')} className="lg:hidden" onClick={() => setDrawer(true)}><Menu size={20} /></IconButton>
           <div className="min-w-0 truncate text-dim">
             {crumb && <><span className="hidden sm:inline">{crumb.g.label}<span className="mx-2 text-mute">/</span></span><span className="text-ink">{crumb.i.label}</span></>}
           </div>
           <div className="ml-auto flex items-center gap-1">
             <Tools />
-            <Button kind="ghost" onClick={() => navigate('/')}><Home size={17} /><span className="hidden sm:inline">{t('Player site', 'プレイヤーサイト', '玩家前台')}</span></Button>
+            <Button kind="ghost" onClick={() => navigate('/')}><Home size={17} /><span className="hidden sm:inline">{t('layouts.playerSite')}</span></Button>
           </div>
         </header>
         <main className="w-full flex-1 px-4 py-6 lg:px-8"><PageIn>{children}</PageIn></main>
@@ -318,7 +318,7 @@ function Gate({ need, children }: { need: 'creator' | 'admin'; children: ReactNo
   const { me, signIn, reload } = useSession();
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
-  if (me === undefined) return <div className="py-16 text-center text-dim">{t('Loading…', '読み込み中…', '加载中…')}</div>;
+  if (me === undefined) return <div className="py-16 text-center text-dim">{t('common.loading')}</div>;
   if (me && (me.role === 'admin' || (need === 'creator' && me.role === 'creator'))) return <>{children}</>;
 
   const redeem = async (e: FormEvent) => {
@@ -328,7 +328,7 @@ function Gate({ need, children }: { need: 'creator' | 'admin'; children: ReactNo
     try {
       await api('/invites/redeem', { code: code.trim() });
       await reload();
-      toast(t('Welcome. Your $50 of creation credit is ready.', 'ようこそ。$50 の制作クレジットをご用意しました。', '欢迎加入。50 美元创作额度已到账。'));
+      toast(t('layouts.welcomeYour50Of'));
     } catch (err) { toast(errorText(err, t), true); } finally { setBusy(false); }
   };
 
@@ -336,22 +336,22 @@ function Gate({ need, children }: { need: 'creator' | 'admin'; children: ReactNo
     <Card className="mx-auto mt-6 max-w-lg p-6 text-center sm:p-8">
       {!me ? (
         <>
-          <h1 className="text-xl font-semibold">{need === 'admin' ? t('Company staff only', '社内スタッフ専用', '仅限公司员工') : t('Sign in to open the studio', 'スタジオを開くにはログインしてください', '登录后进入创作台')}</h1>
-          <p className="mt-2 text-dim">{need === 'admin' ? t('Sign in with a company account.', '社内アカウントでログインしてください。', '请用公司账号登录。') : t('Creating games is by invitation for now. Sign in, then enter your invitation code.', 'ゲームの制作は現在招待制です。ログイン後、招待コードを入力してください。', '目前创作采用邀请制。登录后输入你的邀请码。')}</p>
-          <Button kind="primary" size="lg" className="mt-5" onClick={signIn}>{t('Sign in', 'ログイン', '登录')}</Button>
+          <h1 className="text-xl font-semibold">{need === 'admin' ? t('layouts.companyStaffOnly') : t('layouts.signInToOpen')}</h1>
+          <p className="mt-2 text-dim">{need === 'admin' ? t('layouts.signInWithA') : t('layouts.creatingGamesIsBy')}</p>
+          <Button kind="primary" size="lg" className="mt-5" onClick={signIn}>{t('common.signIn')}</Button>
         </>
       ) : need === 'admin' ? (
         <>
-          <h1 className="text-xl font-semibold">{t('Company staff only', '社内スタッフ専用', '仅限公司员工')}</h1>
-          <p className="mt-2 text-dim">{t('This account cannot open the company console.', 'このアカウントでは管理コンソールを開けません。', '这个账号不能进入公司管理台。')}</p>
-          <Button className="mt-5" onClick={() => navigate('/')}>{t('Back to the games', 'ゲーム一覧へ戻る', '回到游戏首页')}</Button>
+          <h1 className="text-xl font-semibold">{t('layouts.companyStaffOnly')}</h1>
+          <p className="mt-2 text-dim">{t('layouts.thisAccountCannotOpen')}</p>
+          <Button className="mt-5" onClick={() => navigate('/')}>{t('layouts.backToTheGames')}</Button>
         </>
       ) : (
         <form onSubmit={redeem}>
-          <h1 className="text-xl font-semibold">{t('Enter your invitation code', '招待コードを入力', '输入邀请码')}</h1>
-          <p className="mt-2 text-dim">{t('Creating games is by invitation for now. Invited creators start with $50 of credit.', 'ゲームの制作は現在招待制です。招待されたクリエイターには $50 のクレジットが付きます。', '目前创作采用邀请制。受邀创作者初始赠送 50 美元额度。')}</p>
-          <input value={code} onChange={(e) => setCode(e.target.value)} autoFocus spellCheck={false} placeholder={t('Invitation code', '招待コード', '邀请码')} className={cx(inputClass, 'num mt-5 text-center')} />
-          <Button kind="primary" size="lg" type="submit" disabled={busy || !code.trim()} className="mt-3 w-full">{t('Join as a creator', 'クリエイターとして参加', '成为创作者')}</Button>
+          <h1 className="text-xl font-semibold">{t('layouts.enterYourInvitationCode')}</h1>
+          <p className="mt-2 text-dim">{t('layouts.creatingGamesIsBy2')}</p>
+          <input value={code} onChange={(e) => setCode(e.target.value)} autoFocus spellCheck={false} placeholder={t('common.invitationCode')} className={cx(inputClass, 'num mt-5 text-center')} />
+          <Button kind="primary" size="lg" type="submit" disabled={busy || !code.trim()} className="mt-3 w-full">{t('layouts.joinAsACreator')}</Button>
         </form>
       )}
     </Card>
@@ -363,25 +363,25 @@ export function StudioShell({ children }: { children: ReactNode }) {
   const { me } = useSession();
   const creator = !!me && me.role !== 'player';
   const groups: MenuGroup[] = [
-    { key: 'make', icon: Sparkles, label: t('Create', 'つくる', '创作'), items: [
-      { to: '/studio', label: t('New game', '新しいゲーム', '新游戏') },
-      { to: '/studio/games', label: t('My games', 'マイゲーム', '我的游戏') },
+    { key: 'make', icon: Sparkles, label: t('layouts.create'), items: [
+      { to: '/studio', label: t('common.newGame') },
+      { to: '/studio/games', label: t('common.myGames') },
     ] },
-    { key: 'assets', icon: Images, label: t('Assets', '素材', '素材'), items: [
-      { to: '/studio/assets', label: t('Asset library', '素材ライブラリ', '素材管理器') },
+    { key: 'assets', icon: Images, label: t('layouts.assets'), items: [
+      { to: '/studio/assets', label: t('common.assetLibrary') },
     ] },
-    { key: 'money', icon: Wallet, label: t('Earnings', '収益', '收益'), items: [
-      { to: '/studio/earnings', label: t('Credit and payouts', 'クレジットと支払い', '额度与结算') },
+    { key: 'money', icon: Wallet, label: t('common.earnings'), items: [
+      { to: '/studio/earnings', label: t('common.creditAndPayouts') },
     ] },
   ];
   const side = creator && (
     <div className="rounded-xl bg-soft p-3">
-      <div className="text-xs text-dim">{t('Creation credit', '制作クレジット', '创作额度')}</div>
+      <div className="text-xs text-dim">{t('common.creationCredit')}</div>
       <div className="num text-xl font-semibold">{usd(me.creditMicro)}</div>
-      <div className="mt-1 text-xs text-mute">{t('Invited creators start with $50.', '招待クリエイターは $50 から始まります。', '受邀创作者初始赠送 50 美元。')}</div>
+      <div className="mt-1 text-xs text-mute">{t('layouts.invitedCreatorsStartWith')}</div>
     </div>
   );
-  return <ConsoleShell tag={t('Studio', 'スタジオ', '创作台')} home="/studio" groups={groups} side={side}><Gate need="creator">{children}</Gate></ConsoleShell>;
+  return <ConsoleShell tag={t('common.studio')} home="/studio" groups={groups} side={side}><Gate need="creator">{children}</Gate></ConsoleShell>;
 }
 
 export function AdminShell({ children }: { children: ReactNode }) {
@@ -390,22 +390,22 @@ export function AdminShell({ children }: { children: ReactNode }) {
   const overview = useApi<{ review: number; comments: number }>(me?.role === 'admin' ? '/admin/overview' : null).data;
   const waiting = overview?.review;
   const groups: MenuGroup[] = [
-    { key: 'games', icon: LayoutGrid, label: t('Games', 'ゲーム', '游戏'), items: [
-      { to: '/admin', label: t('Review queue', '審査待ち', '待审核'), count: waiting },
-      { to: '/admin/games', label: t('All games', 'すべてのゲーム', '全部游戏') },
-      { to: '/admin/featured', label: t('Featured', 'おすすめ', '推荐位') },
+    { key: 'games', icon: LayoutGrid, label: t('layouts.games'), items: [
+      { to: '/admin', label: t('common.reviewQueue'), count: waiting },
+      { to: '/admin/games', label: t('common.allGames') },
+      { to: '/admin/featured', label: t('common.featured') },
     ] },
-    { key: 'people', icon: Users, label: t('People', 'ユーザー', '用户'), items: [
-      { to: '/admin/creators', label: t('Creators and invites', 'クリエイターと招待', '创作者与邀请') },
-      { to: '/admin/comments', label: t('Comments', 'コメント', '评论'), count: overview?.comments },
-      { to: '/admin/prompts', label: t('Prompts', 'プロンプト記録', '提示词记录') },
+    { key: 'people', icon: Users, label: t('layouts.people'), items: [
+      { to: '/admin/creators', label: t('common.creatorsAndInvites') },
+      { to: '/admin/comments', label: t('common.comments'), count: overview?.comments },
+      { to: '/admin/prompts', label: t('common.prompts') },
     ] },
-    { key: 'ops', icon: SlidersHorizontal, label: t('Service', '運用', '运营'), items: [
-      { to: '/admin/settings', label: t('Models and prices', 'モデルと価格', '模型与价格') },
-      { to: '/admin/usage', label: t('Usage', '利用状況', '用量') },
-      { to: '/admin/log', label: t('Log', '操作ログ', '操作日志') },
+    { key: 'ops', icon: SlidersHorizontal, label: t('layouts.service'), items: [
+      { to: '/admin/settings', label: t('common.modelsAndPrices') },
+      { to: '/admin/usage', label: t('common.usage') },
+      { to: '/admin/log', label: t('common.log') },
     ] },
   ];
-  const side = <div className="flex items-center gap-2 px-1 text-[13px] text-dim"><ShieldCheck size={16} />{t('Company staff only', '社内スタッフ専用', '仅限公司员工')}</div>;
-  return <ConsoleShell tag={t('Admin', '管理', '管理台')} home="/admin" groups={groups} side={side}><Gate need="admin">{children}</Gate></ConsoleShell>;
+  const side = <div className="flex items-center gap-2 px-1 text-[13px] text-dim"><ShieldCheck size={16} />{t('layouts.companyStaffOnly')}</div>;
+  return <ConsoleShell tag={t('layouts.admin')} home="/admin" groups={groups} side={side}><Gate need="admin">{children}</Gate></ConsoleShell>;
 }
