@@ -256,10 +256,10 @@ export function playScene(ctx: Ctx, data?: unknown): void {
   const go = (n: number): void => { ctx.platform.event('level_start', { level: n }); ctx.goto('play', { level: n }); };
   const pause = (): void => {
     if (blocked) return;
-    blocked = true;
+    blocked = true; ctx.platform.mayLeave(true);
     const p = new Panel(s, 640, s.say('paused'));
-    p.button(0, 170, 420, 92, s.say('goOn'), RED, 'resume', () => { p.close(); blocked = false; });
-    p.button(0, 50, 420, 80, s.say('help'), GREEN, 'help', () => { p.close(); showHelp(s, () => { blocked = false; }); });
+    p.button(0, 170, 420, 92, s.say('goOn'), RED, 'resume', () => { p.close(); blocked = false; ctx.platform.mayLeave(false); });
+    p.button(0, 50, 420, 80, s.say('help'), GREEN, 'help', () => { p.close(); showHelp(s, () => { blocked = false; ctx.platform.mayLeave(false); }); });
     p.button(0, -60, 420, 80, s.say('again'), GREEN, 'again', () => go(level));
     p.button(0, -170, 420, 80, s.say('toLevels'), GREEN, 'levels', () => ctx.goto('levels'));
   };
