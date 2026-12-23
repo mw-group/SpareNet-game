@@ -81,10 +81,11 @@ export function fightScene(ctx: Ctx, data?: unknown): void {
   heartIcon.refresh();
   const heartText = s.sign(-190, STRIP_Y + 1, '', 25, CREAM, L.hud + 3);
   const guard = badge(-58, STRIP_Y, 'shield');
+  s.box(55, STRIP_Y, 152, 56, '#4a2a16', L.hud - 1, 28).alpha = 0.75;
   const sheets = Array.from({ length: 6 }, () => s.pic('fold', 0, STRIP_Y, L.hud + 1));
   const showFolds = (n: number): void => {
     const total = clamp(n, FOLDS, sheets.length);
-    sheets.forEach((a, i) => { a.visible = i < total; a.x = 55 + (i - (total - 1) / 2) * (total > 4 ? 26 : 44); a.alpha = i < n ? 1 : 0.25; });
+    sheets.forEach((a, i) => { a.visible = i < total; a.x = 55 + (i - (total - 1) / 2) * (total > 4 ? 26 : 44); a.alpha = i < n ? 1 : 0.3; });
   };
   const endParts = s.button(238, STRIP_Y, 214, 76, s.say('endTurn'), RED, L.hud + 1, 'end', () => { void endTurn(); });
 

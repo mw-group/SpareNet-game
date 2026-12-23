@@ -1,7 +1,7 @@
 // Paper Duel, pieces shared by the scenes: the desk, cards, panels, the road, the saved run.
 
 import type { Actor, Ctx } from '../../../../engine/api/core';
-import { BLUE, BROWN, CREAM, Group, H, INK, L, PLUM, RED, Stage, W } from './kit';
+import { BLUE, BROWN, CREAM, Group, H, INK, RUST, L, PLUM, RED, Stage, W } from './kit';
 import * as FX from './effects';
 import { look } from './look';
 import { cardOf, costOf, ROAD, strengthOf, valueOf, type Card, type Run } from '../rules';
@@ -50,7 +50,7 @@ export function makeCard(s: Stage, c: Card, x: number, y: number, layer: number,
   g.add(new Group(s.ctx, [['i', 'coin', -54, 90]], x, y, layer));
   stick(s, g, -54, 90, String(costOf(c)), 27, INK, layer);
   const name = cardName(c, s.lang);
-  stick(s, g, 0, -41, name, Math.min(22, 236 / Math.max(8, name.length * (s.lang === 'en' ? 1 : 1.9))), c.up ? '#b5532a' : INK, layer);
+  stick(s, g, 0, -41, name, Math.min(22, 236 / Math.max(8, name.length * (s.lang === 'en' ? 1.12 : 1.9))), c.up ? RUST : INK, layer);
   const v = valueOf(c);
   if (def.animal) {
     g.add(new Group(s.ctx, [['i', 'tag-green', -30, -78, 58, 36], ['i', guards(c) ? 'tag-blue' : 'tag-red', 30, -78, 58, 36]], x, y, layer));

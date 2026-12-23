@@ -9,6 +9,7 @@ import { pick, WORDS, type Lang, type Line } from '../words';
 export const W = 720;
 export const H = 1360;
 export const INK = '#2b2a33';
+export const RUST = '#a3301c';
 export const CREAM = '#fffaf0';
 export const GOLD = '#ffc857';
 export const RED = '#d9483b';
@@ -174,7 +175,7 @@ export class Stage {
   sign(x: number, y: number, text: string, size: number, color: string, layer: number): Actor {
     return this.ctx.world.spawn({ x: x, y: y, layer: layer, text: {
       text: text, size: size, color: color, font: this.lang === 'zh' && /[^\x20-\x7e]/.test(text) ? 'sign-zh' : 'sign', align: 'center',
-      ...(color === INK || color === BROWN ? {} : { outline: { color: EDGE, width: Math.max(2, Math.round(size / 12)) }, shadow: { color: '#1a0a08aa', dy: -Math.max(2, Math.round(size / 16)), blur: 2 } }),
+      ...(color === INK || color === BROWN || color === RUST ? {} : { outline: { color: EDGE, width: Math.max(2, Math.round(size / 12)) }, shadow: { color: '#1a0a08aa', dy: -Math.max(2, Math.round(size / 16)), blur: 2 } }),
     } });
   }
 
