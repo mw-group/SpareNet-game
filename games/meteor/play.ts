@@ -78,7 +78,8 @@ export function playScene(ctx: Ctx, data?: unknown): void {
     if (state !== 'run' || panel) return;
     const p = open(new Panel(s, 620, s.say('paused')));
     p.button(0, 130, 380, 104, s.say('resume'), CORAL, 'resume', () => goOn?.());
-    goOn = () => { goOn = null; p.close(); panel = null; };
+    goOn = () => { goOn = null; p.close(); panel = null; ctx.platform.mayLeave(false); };
+    ctx.platform.mayLeave(true);
     p.button(0, 6, 380, 92, s.say('again'), TEAL, 'again', () => ctx.goto('play', { night: no }));
     p.button(0, -110, 380, 92, s.say('back'), TEAL, 'back', () => ctx.goto(free ? 'title' : 'book'));
     p.text(0, -226, s.say(ctx.input.device), 26, GREY);
