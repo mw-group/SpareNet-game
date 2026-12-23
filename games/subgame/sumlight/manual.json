@@ -1,0 +1,116 @@
+{
+  "en": {
+    "goal": "Climb the five floors of the dark tower, beat the ink master on each, and light the great lamp again.",
+    "steps": [
+      "Pick a school year from first grade to the last year of upper secondary. It sets the questions. Then pick how strong the ink is. The questions stay the same.",
+      "Walk from room to room. Your tool strikes ink creatures by itself when they are close enough. You steer and dodge.",
+      "Locked rooms ask for an answer: light the right stone, step on the right planks to cross the water, light the lamps from least to greatest, or put the right weights on the scale.",
+      "Each floor has a chest room, but only one of its three chests opens. The better the prize, the harder its question.",
+      "A floor ends with a large ink master. When it writes a formula in the air, light the stone with the right answer. That breaks its guard.",
+      "After a wrong answer you see how it is done. The same kind of question comes back a little later.",
+      "If you fall, the great lamp of the floor calls you back. Only on Fierce does the climb end there.",
+      "Your climb is kept after every room. You can stop and go on later."
+    ],
+    "controls": [
+      {
+        "input": "Drag anywhere",
+        "does": "Walk"
+      },
+      {
+        "input": "W A S D or the arrow keys, left stick",
+        "does": "Walk"
+      },
+      {
+        "input": "Tap, Space, or A on a gamepad",
+        "does": "Use what is glowing beside you, otherwise dodge"
+      },
+      {
+        "input": "Esc or P, Start on a gamepad, or the pause button",
+        "does": "Pause, change tools, open the notebook"
+      }
+    ],
+    "tips": [
+      "While a formula is open, stand still and time almost stops. Take as long as you like.",
+      "Creatures with a seal shrug off every blow until their question is answered.",
+      "The spring behind the third fight gives you one heart more.",
+      "Break the clay jars. Some hold sparks or a heart.",
+      "The notebook shows which kinds of questions you know and which will come back."
+    ]
+  },
+  "ja": {
+    "goal": "暗くなった塔を5階までのぼり、各階の墨の主に勝って、大きな灯をもう一度ともします。",
+    "steps": [
+      "小学1年から高校3年まで、問題の学年を選びます。つぎに敵の強さを選びます。強さを変えても問題は同じです。",
+      "部屋から部屋へ進みます。墨の生きものが近づくと、道具が自然に動いて攻撃します。あなたは歩いて、よけます。",
+      "錠のかかった部屋では答えがかぎになります。正しい石に灯をともす、正しい板をふんで水をわたる、小さい順に灯をともす、おもりを合わせてのせる、といったしかけです。",
+      "各階に宝箱の部屋があります。3つの箱のうち、開くのは1つだけ。よい品ほど問いがむずかしくなります。",
+      "階のおわりには大きな墨の主がいます。空中に式を書いたら、正しい答えの石に灯をともしましょう。守りがくずれます。",
+      "まちがえると、解き方が出ます。同じ種類の問題は、少しあとでもう一度出てきます。",
+      "倒れても、その階の大きな灯が呼びもどしてくれます。「てごわい」だけは、そこで終わりです。",
+      "部屋をぬけるたびに記録が残ります。やめても、つづきから遊べます。"
+    ],
+    "controls": [
+      {
+        "input": "画面のどこでもドラッグ",
+        "does": "歩く"
+      },
+      {
+        "input": "W A S D または矢印キー、左スティック",
+        "does": "歩く"
+      },
+      {
+        "input": "タップ、スペースキー、ゲームパッドのA",
+        "does": "光るもののそばでは使う。それ以外ではよける"
+      },
+      {
+        "input": "Esc、P、ゲームパッドのスタート、または一時停止ボタン",
+        "does": "ひと休み。道具の持ちかえとノートもここから"
+      }
+    ],
+    "tips": [
+      "式が出ているあいだは、立ちどまると時間もほとんど止まります。ゆっくり考えてだいじょうぶです。",
+      "封のついた敵には攻撃がききません。問いに答えると封が解けます。",
+      "3つめの戦いの部屋の奥にある泉で、ハートがひとつふえます。",
+      "つぼを割ってみましょう。星の光やハートが入っていることがあります。",
+      "ノートを見ると、得意な問題と、もうすぐまた出る問題がわかります。"
+    ]
+  },
+  "zh": {
+    "goal": "爬上熄了灯的五层塔，战胜每一层的墨怪头目，把大灯重新点亮。",
+    "steps": [
+      "先选题目的年级，从小学一年级到高中三年级都有。再选敌人的强弱，强弱不影响题目。",
+      "一个房间一个房间往前走。墨怪靠近时，手里的工具会自己出手，你负责走位和闪避。",
+      "上了锁的房间要用答案来开：点亮正确的石碑，踩对木板过水，从小到大点灯，或者选几个砝码凑出指定的数。",
+      "每层有一间宝箱房，三个箱子只能开一个。东西越好，题越难。",
+      "每层最后有一个大墨怪。它在空中写出算式时，点亮答案正确的石碑，就能破开它的防护。",
+      "答错了会看到解法，同类的题过一会儿会再出现。",
+      "倒下后，这一层的大灯会把你叫回来。只有“困难”会到此结束。",
+      "每过一个房间都会保存，随时可以停下，下次接着玩。"
+    ],
+    "controls": [
+      {
+        "input": "在屏幕任意位置拖动",
+        "does": "走动"
+      },
+      {
+        "input": "W A S D 或方向键，左摇杆",
+        "does": "走动"
+      },
+      {
+        "input": "点一下屏幕、空格键，或手柄 A 键",
+        "does": "旁边有发光的东西就使用，没有就闪避"
+      },
+      {
+        "input": "Esc 或 P、手柄开始键，或暂停按钮",
+        "does": "休息，也可以换工具、看笔记本"
+      }
+    ],
+    "tips": [
+      "算式出现时站着不动，时间几乎停住，可以慢慢想。",
+      "带封印的墨怪打不动，答对它的题，封印才会解开。",
+      "第三间战斗房后面有一眼泉，能让你多一颗心。",
+      "罐子可以打碎，里面可能有星光或红心。",
+      "笔记本里能看到哪些题你已经会了，哪些很快会再出现。"
+    ]
+  }
+}
