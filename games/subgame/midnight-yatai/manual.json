@@ -15,7 +15,8 @@
     ],
     "tips": [
       "Swap two special pieces with each other for a bigger effect.",
-      "Moves left over give more stars."
+      "Moves left over give more stars.",
+      "Touch a dish on the order to see where its ingredient lies on the board."
     ]
   },
   "ja": {
@@ -34,7 +35,8 @@
     ],
     "tips": [
       "特別なもの同士を入れかえると、効果がもっと大きくなります。",
-      "手数をのこすほど星が増えます。"
+      "手数をのこすほど星が増えます。",
+      "注文の食材にふれると、盤のどこにあるかがわかります。"
     ]
   },
   "zh": {
@@ -53,7 +55,8 @@
     ],
     "tips": [
       "把两个特殊食材互相交换，效果更大。",
-      "剩下的步数越多，星星越多。"
+      "剩下的步数越多，星星越多。",
+      "点一下订单上的食材，棋盘上的同种食材会鼓一下，告诉你在哪里。"
     ]
   }
 }

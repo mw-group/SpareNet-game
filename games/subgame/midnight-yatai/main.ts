@@ -854,7 +854,16 @@ function titleScene(ctx: Ctx): void {
 
   s.pic('title-stall', 0, 24, L.stall);
   const guests = [0, 3, 1].map((g, i) => new Group(ctx, look('happy' + g), -170 + i * 170, 30, L.guest));
-  guests.forEach((g, i) => { g.scale = 0.72; s.each(() => g.at(g.x, 24 + 2 * Math.sin(ctx.time.now * 1.1 + i * 1.7))); });
+  guests.forEach((g, i) => {
+    g.scale = 0.72;
+    let hop = 0;
+    g.parts[0].a.onTap(() => { hop = 1; ctx.audio.play('tap'); s.fx.burst(FX.arrive, g.x, 120, { layer: L.panel - 1 }); });
+    s.each((dt) => {
+      hop = Math.max(0, hop - dt * 2);
+      g.squash = 1 + 0.012 * Math.sin(ctx.time.now * 1.3 + i * 1.7) + 0.05 * Math.sin(hop * Math.PI);
+      g.at(g.x, 24 + (g.squash - 1) * 97 + 22 * Math.sin(hop * Math.PI));
+    });
+  });
   s.pic('counter', 0, -86, L.front, 0.86);
   for (let k = 0; k < KINDS; k++) s.pic('food' + k, -230 + k * 92, -56, L.front + 1, 0.86);
   s.fx.emitter(FX.steam(1, 120), { x: 40, y: 10, rate: 1.4, layer: L.front });
@@ -945,10 +954,21 @@ function playScene(ctx: Ctx, data?: unknown): void {
     const k = low ? 1.04 + 0.03 * Math.sin(ctx.time.now * 2.5) : 1;
     for (const a of [lamp, movesText]) a.scaleX = a.scaleY = k;
   });
+  // Touched, it swings once on its string and the line below the board says what the moves are good for.
+  lamp.onTap(() => {
+    sound('tap', 0.6);
+    tell('goal');
+    void s.run(1.6, (k) => { const a = 7 * Math.sin(k * Math.PI * 3) * (1 - k); lamp.angle = a; lamp.x = LAMP.x + a * 1.2; movesText.x = lamp.x; });
+  });
 
   // ── stars and hints under the board ──
   const starPics = [0, 1, 2].map((i) => { s.pic('star-off', -60 + i * 60, -552, L.card, 0.42); return s.pic('star', -60 + i * 60, -552, L.card + 1, 0.42); });
   const tipText = s.text(0, -624, level.tip ? s.say('tip_' + level.tip) : s.say('goal'), 28, CREAM, L.card);
+  /** The line under the board says something else for once. */
+  const tell = (key: string): void => {
+    tipText.setText(s.say(key));
+    void s.run(0.3, (k) => { tipText.scaleX = tipText.scaleY = 1 + 0.08 * Math.sin(k * Math.PI); });
+  };
   let shownStars = 3;
   const showMoves = (): void => {
     movesText.setText(String(night.moves));
@@ -962,11 +982,38 @@ function playScene(ctx: Ctx, data?: unknown): void {
   // ── guest and order card ──
   let guest: Group | null = null;
   let guestHop = 0;
+  /** Seconds the guest keeps smiling, whether they are eating, and how far they lean (degrees, now and wanted). */
+  let smile = 0;
+  let eating = false;
+  let lean = 0;
+  let steps = 0;
+  let guestX = GUEST.x;
+  const newGuest = (name: string, x: number): Group => {
+    const g = new Group(ctx, look(name), x, GUEST.y, L.guest);
+    g.parts[0].a.onTap(() => { if (menuOpen || ended) return; guestHop = Math.max(guestHop, 0.8); sound('tap', 0.6); });
+    return g;
+  };
+  const please = (seconds: number): void => {
+    if (!guest || ended) return;
+    if (smile <= 0) guest.parts[0].a.setImage('happy' + night.order.guest);
+    smile = Math.max(smile, seconds);
+  };
+
   let card: Actor[] = [];
   let goals: { icon: Group; count: Actor; item: number; shown: number; x: number; y: number }[] = [];
   s.each((dt) => {
     guestHop = Math.max(0, guestHop - dt * 3);
-    if (guest) guest.at(guest.x, GUEST.y + 2 * Math.sin(ctx.time.now * 1.2) + 26 * Math.sin(guestHop * Math.PI));
+    if (!guest) return;
+    if (smile > 0 && !eating && !night.won) { smile -= dt; if (smile <= 0) guest.parts[0].a.setImage('guest' + night.order.guest); }
+    // Leans over the counter while food flies to the order or the moves run low, and hangs the head when it is over.
+    const to = ended && !night.won ? 7 : flying > 0 ? -5 : night.moves <= 5 && !eating ? -3 : 0;
+    lean += (to - lean) * Math.min(1, dt * 5);
+    const now = ctx.time.now;
+    const chew = eating ? 0.022 * Math.sin(now * 7) : 0;
+    guest.squash = 1 + 0.012 * Math.sin(now * 1.5) + chew + 0.05 * Math.sin(guestHop * Math.PI) - (ended && !night.won ? 0.04 : 0);
+    guest.angle = lean + 2 * Math.sin(steps * Math.PI);
+    // The feet stay where they are: only the upper body moves.
+    guest.at(guestX - Math.sin((guest.angle * Math.PI) / 180) * 135, GUEST.y + (guest.squash - 1) * 135 + 26 * Math.sin(guestHop * Math.PI) + 9 * Math.abs(Math.sin(steps * Math.PI)));
   });
 
   const clearCard = (): void => {
@@ -979,9 +1026,11 @@ function playScene(ctx: Ctx, data?: unknown): void {
   const showOrder = async (): Promise<void> => {
     const order = night.order;
     if (guest) guest.kill();
-    guest = new Group(ctx, look('guest' + order.guest), -W / 2 - 120, GUEST.y, L.guest);
-    const g = guest;
-    void s.run(0.35, (k) => { g.at(mix(-W / 2 - 120, GUEST.x, easeOut(k)), g.y); });
+    guestX = -W / 2 - 120;
+    smile = 0;
+    guest = newGuest('guest' + order.guest, guestX);
+    // Three steps up to the stall.
+    void s.run(0.75, (k) => { guestX = mix(-W / 2 - 120, GUEST.x, easeOut(k)); steps = 3 * k; }).then(() => { steps = 0; });
     clearCard();
     card = [
       s.pic('order', CARD.x, CARD.y, L.card),
@@ -998,6 +1047,7 @@ function playScene(ctx: Ctx, data?: unknown): void {
       const icon = new Group(ctx, look(item === ICE ? 'ice2' : item === CRATE ? 'crate1' : 'food' + item), x, y, L.card + 1);
       icon.scale = 0.74;
       icon.refresh();
+      icon.parts[0].a.onTap(() => showWhere(item));
       return { icon: icon, count: s.sign(x, y - 62, String(night.left[n]), 34, INK, L.card + 1), item: item, shown: night.left[n], x: x, y: y };
     });
     await s.run(0.25, (k) => {
@@ -1015,6 +1065,7 @@ function playScene(ctx: Ctx, data?: unknown): void {
     if (g.shown === 0) {
       card.push(s.pic('star', g.x, g.y - 60, L.card + 1, 0.32));
       sound('goal'); s.fx.burst(FX.bloom, g.x, g.y, { layer: L.fly + 1 });
+      please(1.4);
     }
     guestHop = Math.max(guestHop, 0.6);
     void s.run(0.16, (k) => {
@@ -1093,9 +1144,54 @@ function playScene(ctx: Ctx, data?: unknown): void {
     void s.run(0.42, (k) => place(v, to.x, mix(to.y + 900, to.y, easeOut(k))), 0.1 + colOf(i) * 0.03 + (ROWS - rowOf(i)) * 0.025);
   });
 
+  /** A frozen or boxed cell was touched: it gives a little and the line below says how to open it. */
+  const knock = (cell: number): void => {
+    const g = covers.get(cell);
+    if (!g) return;
+    const p = spot(cell);
+    const v = viewAt(cell);
+    sound('nope', 0.6);
+    tell(night.kitchen.crate[cell] ? 'tip_crate' : 'tip_ice');
+    void s.run(0.3, (k) => {
+      const x = p.x + 5 * Math.sin(k * Math.PI * 2) * (1 - k);
+      g.at(x, p.y);
+      if (v && v.cell === cell) place(v, x, p.y);
+    });
+  };
+  /** Touching a dish on the order shows where its ingredient lies. */
+  const showWhere = (item: number): void => {
+    if (busy || ended || menuOpen) return;
+    dropHint();
+    sound('tap', 0.6);
+    const swell = (k: number): number => 1 + 0.2 * Math.sin(k * Math.PI);
+    if (item === ICE || item === CRATE) {
+      for (const [cell, g] of covers) if ((item === ICE) === (night.kitchen.ice[cell] > 0)) void s.run(0.7, (k) => { g.scale = swell(k); g.refresh(); });
+      return;
+    }
+    for (const v of views.values()) if (v.kind === item) void s.run(0.7, (k) => size(v, swell(k)));
+  };
+  /** A blast or a skewer pushes the food beside it away for a moment. */
+  const push = (from: { x: number; y: number }, across: boolean, along: boolean, clear: number, reach: number, by: number): void => {
+    for (const v of views.values()) {
+      if (covers.has(v.cell)) continue;
+      const p = spot(v.cell);
+      const dx = along ? p.x - from.x : 0;
+      const dy = across ? p.y - from.y : 0;
+      const d = Math.hypot(dx, dy);
+      if (d < clear || d > reach) continue;
+      const far = by * (1 - (d - clear) / (reach - clear) * 0.7);
+      void s.run(0.2, (k) => { if (views.get(night.kitchen.pieces[v.cell]?.id ?? -1) === v) place(v, p.x + (dx / d) * far * Math.sin(k * Math.PI), p.y + (dy / d) * far * Math.sin(k * Math.PI)); });
+    }
+  };
+
   // ── selection and hint ──
   const ring = s.pic('pick', 5000, 0, L.effect - 1);
   const select = (i: number): void => {
+    // The chosen piece is held up a little.
+    const old = selected >= 0 ? viewAt(selected) : undefined;
+    if (old && selected !== i) void s.run(0.12, (k) => size(old, mix(1.12, 1, k)));
+    const now = i >= 0 ? viewAt(i) : undefined;
+    if (now) void s.run(0.16, (k) => size(now, 1 + 0.12 * easeBack(k)));
     selected = i;
     if (i < 0) { ring.x = 5000; return; }
     const p = spot(i);
@@ -1165,11 +1261,13 @@ function playScene(ctx: Ctx, data?: unknown): void {
       const ends = across ? [{ x: -half, y: p.y }, { x: half, y: p.y }] : [{ x: p.x, y: BOARD_Y - half }, { x: p.x, y: BOARD_Y + half }];
       s.fx.burst(FX.streak(half * 2, across), across ? 0 : p.x, across ? p.y : BOARD_Y);
       for (const end of ends) runner(FX.afterglow, p, end, 0.24, 90);
+      push(p, across, !across, CELL * 0.6, CELL * 2.6, 8);
       sound('skewer');
     } else if (b.type === 'ember') {
       s.fx.burst(FX.coals((b.size + 0.6) * CELL), p.x, p.y);
       sound('ember');
       ctx.camera.shake(2, 0.12);
+      push(p, true, true, (b.size + 0.6) * CELL, (b.size + 3) * CELL, 12);
     } else {
       sound('pot');
       s.fx.burst(FX.lid, p.x, p.y);
@@ -1228,7 +1326,7 @@ function playScene(ctx: Ctx, data?: unknown): void {
       if (!x.left) tickGoal(CRATE);
     }
 
-    if (step.chain >= 3 && step.cleared.length) s.fx.burst(FX.warmth, 0, BOARD_Y);
+    if (step.chain >= 3 && step.cleared.length) { s.fx.burst(FX.warmth, 0, BOARD_Y); please(1.2); guestHop = Math.max(guestHop, 0.7); }
     const wanted = new Map<number, number>();
     for (const g of goals) wanted.set(g.item, night.left[goals.indexOf(g)]);
     let sumX = 0;
@@ -1309,6 +1407,9 @@ function playScene(ctx: Ctx, data?: unknown): void {
     const q = spot(b.cell);
     await s.run(there ? 0.13 : 0.11, (k) => {
       const e = there ? easeOut(k) : 1 - easeOut(k);
+      // The one that was moved passes in front.
+      a.body.scale = 1 + 0.12 * Math.sin(k * Math.PI);
+      b.body.scale = 1 - 0.1 * Math.sin(k * Math.PI);
       place(a, mix(p.x, q.x, e), mix(p.y, q.y, e));
       place(b, mix(q.x, p.x, e), mix(q.y, p.y, e));
     });
@@ -1325,6 +1426,7 @@ function playScene(ctx: Ctx, data?: unknown): void {
     const vb = viewAt(b);
     if (!va || !vb || !night.kitchen.canMove(a) || !night.kitchen.canMove(b)) {
       sound('nope');
+      for (const i of [a, b]) if (!night.kitchen.canMove(i)) knock(i);
       const v = va && night.kitchen.canMove(a) ? va : undefined;
       if (v) { const x = v.body.x; await s.run(0.2, (k) => place(v, x + 5 * Math.sin(k * Math.PI), v.body.y)); }
       busy = false;
@@ -1365,9 +1467,7 @@ function playScene(ctx: Ctx, data?: unknown): void {
 
   const serve = async (): Promise<void> => {
     await landed();
-    const g = guest!;
-    guest = new Group(ctx, look('happy' + night.order.guest), g.x, g.y, L.guest);
-    g.kill();
+    please(9);
     guestHop = 1;
     sound('serve');
     // The finished dish rises out of the order and stays a moment, steaming.
@@ -1376,15 +1476,13 @@ function playScene(ctx: Ctx, data?: unknown): void {
     s.fx.burst(FX.steam(4, 150), CARD.x, CARD.y + 40, { layer: L.fly + 3 });
     void s.run(0.3, (k) => { dish.scaleX = dish.scaleY = Math.max(0.01, easeBack(k)); })
       .then(() => s.run(0.32, (k) => { dish.x = mix(CARD.x, GUEST.x + 20, easeIn(k)); dish.y = mix(CARD.y, GUEST.y - 90, easeIn(k)); dish.scaleX = dish.scaleY = 1 - 0.45 * k; }, 0.45))
-      .then(() => { dish.kill(); s.fx.burst(FX.arrive, GUEST.x + 20, GUEST.y - 80, { amount: 2, layer: L.fly + 1 }); s.shout(GUEST.x + 30, GUEST.y + 110, s.say('yum'), 50, GOLD, 0.35); });
+      .then(() => { dish.kill(); s.fx.burst(FX.arrive, GUEST.x + 20, GUEST.y - 80, { amount: 2, layer: L.fly + 1 }); eating = true; s.shout(GUEST.x + 30, GUEST.y + 110, s.say('yum'), 50, GOLD, 0.35); });
     night.serve();
     scoreText.setText(String(night.score));
-    await s.run(1.5, () => undefined);
+    await s.run(1.8, () => undefined);
+    eating = false;
     if (night.won) return;
-    const leaving = guest;
-    guest = null;
-    await s.run(0.25, (k) => leaving.at(mix(GUEST.x, -W / 2 - 120, easeIn(k)), leaving.y));
-    leaving.kill();
+    await s.run(0.4, (k) => { guestX = mix(GUEST.x, -W / 2 - 120, easeIn(k)); steps = 2 * k; });
     await showOrder();
   };
 
@@ -1546,7 +1644,7 @@ function playScene(ctx: Ctx, data?: unknown): void {
     if (busy || ended || menuOpen) return;
     const near = selected >= 0 && Math.abs(colOf(i) - colOf(selected)) + Math.abs(rowOf(i) - rowOf(selected)) === 1;
     if (near) void attempt(selected, i);
-    else if (i === selected || !night.kitchen.canMove(i)) select(-1);
+    else if (i === selected || !night.kitchen.canMove(i)) { select(-1); if (!night.kitchen.canMove(i)) knock(i); }
     else { dropHint(); select(i); }
   });
 
