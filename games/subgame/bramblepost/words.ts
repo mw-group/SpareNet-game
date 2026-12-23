@@ -63,12 +63,12 @@ export const WORDS: Record<string, Line> = {
   // Map
   mapHint: ['Choose a letterbox to travel there', 'ポストを選ぶとそこへ移動', '选择邮筒就能过去'],
   mapFight: ['No travelling while brambles are after you', '追われている間は移動できない', '被荆棘怪追赶时不能移动'],
-  letters: ['Letters', '手紙', '信件'], strays: ['Stray letters', 'はぐれ手紙', '走失的信'], hearts: ['Bramble hearts', 'いばらの心', '荆棘之心'], ribbons: ['Ribbons', 'リボン', '丝带'], time: ['Time', '時間', '时间'],
+  letters: ['Letters', '手紙', '信件'], strays: ['Stray letters', 'はぐれ手紙', '走失的信'], hearts: ['Bramble hearts', 'いばらの心臓', '荆棘之心'], ribbons: ['Ribbons', 'リボン', '丝带'], time: ['Time', '時間', '时间'],
   'box-station': ['Hill post office', '丘の郵便局', '山坡邮局'], 'box-village': ['Mill village', '粉ひきの村', '磨坊村'], 'box-top': ['Tower crag', '塔の岩山', '高塔岩'], 'box-light': ['Lighthouse', '灯台', '灯塔'], 'box-sorting': ['Old sorting house', '古い仕分け所', '旧分拣所'], 'box-shepherd': ['Shepherd’s hut', '羊飼いの家', '牧羊人小屋'], 'box-gate': ['North road', '北の道', '北路'],
   // End of the first land
   end: ['The road goes on', '道は続く', '路还在向前'],
   endText: ['Behind the brambles lies the next valley, and a fifth letter. This land stays open: whoever still waits here is waiting for you.', 'いばらの向こうには次の谷と、五通目の手紙。この土地はまだ開いている。待っている人のところへ。', '荆棘后面是下一座山谷，还有第五封信。这片土地仍然开放：还在等信的人，正等着你。'],
-  walkOn: ['Walk on', 'まだ歩く', '继续走走'],
+  walkOn: ['Walk on', 'もう少し歩く', '继续走走'],
   // First steps: # is the key, the button or the place on the screen
   'try-move': ['Walk: #    Look around: @', '歩く：#　見回す：@', '走动：#　环顾：@'],
   'try-jump': ['Jump: #. Once more in the air opens the kite', '跳ぶ：#　空中でもう一度押すと凧が開く', '跳：#　在空中再按一次，打开风筝'],
