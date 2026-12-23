@@ -1,0 +1,445 @@
+{
+ "style": "",
+ "items": [
+  {
+   "name": "btn-main",
+   "file": "assets/img/btn-main.png",
+   "size": [
+    340,
+    76
+   ],
+   "plain": true,
+   "prompt": "A long low button plate of thick glossy enamel in warm orange-red (#dd5330), like the painted steel of an old ferry, softly domed, rounded ends, a slim rim of polished brass around it, one soft long highlight along the top. Hand-painted game interface art, real material with fine texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+   "transparent": true,
+   "skin": [
+    36,
+    28,
+    36,
+    28
+   ]
+  },
+  {
+   "name": "btn-side",
+   "file": "assets/img/btn-side.png",
+   "size": [
+    340,
+    76
+   ],
+   "plain": true,
+   "prompt": "A long low button plate of thick glossy enamel in deep sea teal (#1d6680), like the painted steel of an old ferry, softly domed, rounded ends, a slim rim of cream white enamel around it, one soft long highlight along the top. Hand-painted game interface art, real material with fine texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+   "transparent": true,
+   "skin": [
+    36,
+    28,
+    36,
+    28
+   ]
+  },
+  {
+   "name": "panel",
+   "file": "assets/img/panel.png",
+   "size": [
+    480,
+    480
+   ],
+   "plain": true,
+   "prompt": "A square panel of dark navy canvas cloth (#17324a), very calm and plain in the middle, laced with cream rope into a slim rounded frame of white painted steel with a small brass eyelet at each corner. Hand-painted game interface art, real material with fine texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+   "transparent": true,
+   "skin": [
+    54,
+    54,
+    54,
+    54
+   ],
+   "density": 2
+  },
+  {
+   "name": "plaque",
+   "file": "assets/img/plaque.png",
+   "size": [
+    280,
+    56
+   ],
+   "plain": true,
+   "prompt": "A long low sign plate of cream white enamel (#f7efdc), slightly domed, a thin navy painted line near the edge, two small brass screws at the far left and far right. Hand-painted game interface art, real material with fine texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+   "transparent": true,
+   "skin": [
+    26,
+    22,
+    26,
+    22
+   ]
+  },
+  {
+   "name": "ticket",
+   "file": "assets/img/ticket.png",
+   "size": [
+    150,
+    170
+   ],
+   "plain": true,
+   "prompt": "A blank upright order slip of cream paper (#fbf3df) with a softly zigzag torn lower edge and rounded upper corners, a thin teal printed line near the top edge, quite plain and empty in the middle. Hand-painted game interface art, real material with fine texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+   "transparent": true,
+   "skin": [
+    18,
+    24,
+    18,
+    24
+   ],
+   "density": 2
+  },
+  {
+   "name": "tile",
+   "file": "assets/img/tile.png",
+   "size": [
+    200,
+    200
+   ],
+   "plain": true,
+   "prompt": "A square shallow tray of cream white enamel with rounded corners and a slim navy rim, plain and calm in the middle. Hand-painted game interface art, real material with fine texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+   "transparent": true,
+   "skin": [
+    30,
+    30,
+    30,
+    30
+   ],
+   "density": 2
+  },
+  {
+   "name": "f-fish",
+   "file": "assets/img/f-fish.png",
+   "size": [
+    96,
+    96
+   ],
+   "plain": true,
+   "prompt": "One whole plump silver-blue fish with a small tail. Appetising hand-painted food illustration in thick gouache, simple bold shapes that stay clear at a very small size, warm soft light from above, seen from a steep angle. Original design. Only this object, no table, no text, no letters, no people, no scenery.",
+   "transparent": true,
+   "density": 2
+  },
+  {
+   "name": "f-tomato",
+   "file": "assets/img/f-tomato.png",
+   "size": [
+    96,
+    96
+   ],
+   "plain": true,
+   "prompt": "One round bright red tomato with a green star of leaves. Appetising hand-painted food illustration in thick gouache, simple bold shapes that stay clear at a very small size, warm soft light from above, seen from a steep angle. Original design. Only this object, no table, no text, no letters, no people, no scenery.",
+   "transparent": true,
+   "density": 2
+  },
+  {
+   "name": "f-potato",
+   "file": "assets/img/f-potato.png",
+   "size": [
+    96,
+    96
+   ],
+   "plain": true,
+   "prompt": "One yellow-brown potato with two or three eyes. Appetising hand-painted food illustration in thick gouache, simple bold shapes that stay clear at a very small size, warm soft light from above, seen from a steep angle. Original design. Only this object, no table, no text, no letters, no people, no scenery.",
+   "transparent": true,
+   "density": 2
+  },
+  {
+   "name": "f-leek",
+   "file": "assets/img/f-leek.png",
+   "size": [
+    96,
+    96
+   ],
+   "plain": true,
+   "prompt": "One short thick leek, white at the bottom and bright green at the top. Appetising hand-painted food illustration in thick gouache, simple bold shapes that stay clear at a very small size, warm soft light from above, seen from a steep angle. Original design. Only this object, no table, no text, no letters, no people, no scenery.",
+   "transparent": true,
+   "density": 2
+  },
+  {
+   "name": "f-rice",
+   "file": "assets/img/f-rice.png",
+   "size": [
+    96,
+    96
+   ],
+   "plain": true,
+   "prompt": "One small round cloth sack of white rice, open at the top, heaped with grains. Appetising hand-painted food illustration in thick gouache, simple bold shapes that stay clear at a very small size, warm soft light from above, seen from a steep angle. Original design. Only this object, no table, no text, no letters, no people, no scenery.",
+   "transparent": true,
+   "density": 2
+  },
+  {
+   "name": "f-egg",
+   "file": "assets/img/f-egg.png",
+   "size": [
+    96,
+    96
+   ],
+   "plain": true,
+   "prompt": "One large cream-white egg. Appetising hand-painted food illustration in thick gouache, simple bold shapes that stay clear at a very small size, warm soft light from above, seen from a steep angle. Original design. Only this object, no table, no text, no letters, no people, no scenery.",
+   "transparent": true,
+   "density": 2
+  },
+  {
+   "name": "f-prawn",
+   "file": "assets/img/f-prawn.png",
+   "size": [
+    96,
+    96
+   ],
+   "plain": true,
+   "prompt": "One curled orange-pink prawn with its tail. Appetising hand-painted food illustration in thick gouache, simple bold shapes that stay clear at a very small size, warm soft light from above, seen from a steep angle. Original design. Only this object, no table, no text, no letters, no people, no scenery.",
+   "transparent": true,
+   "density": 2
+  },
+  {
+   "name": "f-noodle",
+   "file": "assets/img/f-noodle.png",
+   "size": [
+    96,
+    96
+   ],
+   "plain": true,
+   "prompt": "One bundle of dry yellow noodles tied in the middle with a red string. Appetising hand-painted food illustration in thick gouache, simple bold shapes that stay clear at a very small size, warm soft light from above, seen from a steep angle. Original design. Only this object, no table, no text, no letters, no people, no scenery.",
+   "transparent": true,
+   "density": 2
+  },
+  {
+   "name": "dish0",
+   "file": "assets/img/dish0.png",
+   "size": [
+    140,
+    140
+   ],
+   "plain": true,
+   "prompt": "A white oval plate with thick slices of pink raw fish and a heap of finely cut green leek. Appetising hand-painted food illustration in thick gouache, simple bold shapes that stay clear at a very small size, warm soft light from above, seen from a steep angle. Original design. Only this object, no table, no text, no letters, no people, no scenery.",
+   "transparent": true,
+   "density": 2
+  },
+  {
+   "name": "dish1",
+   "file": "assets/img/dish1.png",
+   "size": [
+    140,
+    140
+   ],
+   "plain": true,
+   "prompt": "A white round plate with fat red tomato slices and rings of green leek. Appetising hand-painted food illustration in thick gouache, simple bold shapes that stay clear at a very small size, warm soft light from above, seen from a steep angle. Original design. Only this object, no table, no text, no letters, no people, no scenery.",
+   "transparent": true,
+   "density": 2
+  },
+  {
+   "name": "dish2",
+   "file": "assets/img/dish2.png",
+   "size": [
+    140,
+    140
+   ],
+   "plain": true,
+   "prompt": "A deep blue bowl of white rice covered with thick slices of pink raw fish. Appetising hand-painted food illustration in thick gouache, simple bold shapes that stay clear at a very small size, warm soft light from above, seen from a steep angle. Original design. Only this object, no table, no text, no letters, no people, no scenery.",
+   "transparent": true,
+   "density": 2
+  },
+  {
+   "name": "dish3",
+   "file": "assets/img/dish3.png",
+   "size": [
+    140,
+    140
+   ],
+   "plain": true,
+   "prompt": "A white round plate with one fried egg, sunny side up, beside three red tomato slices. Appetising hand-painted food illustration in thick gouache, simple bold shapes that stay clear at a very small size, warm soft light from above, seen from a steep angle. Original design. Only this object, no table, no text, no letters, no people, no scenery.",
+   "transparent": true,
+   "density": 2
+  },
+  {
+   "name": "dish4",
+   "file": "assets/img/dish4.png",
+   "size": [
+    140,
+    140
+   ],
+   "plain": true,
+   "prompt": "A white oval plate with two golden fried pieces of fish and a pile of golden fried potato sticks. Appetising hand-painted food illustration in thick gouache, simple bold shapes that stay clear at a very small size, warm soft light from above, seen from a steep angle. Original design. Only this object, no table, no text, no letters, no people, no scenery.",
+   "transparent": true,
+   "density": 2
+  },
+  {
+   "name": "dish5",
+   "file": "assets/img/dish5.png",
+   "size": [
+    140,
+    140
+   ],
+   "plain": true,
+   "prompt": "A deep white soup plate with clear golden broth, chunks of white fish, yellow potato pieces and green leek rings. Appetising hand-painted food illustration in thick gouache, simple bold shapes that stay clear at a very small size, warm soft light from above, seen from a steep angle. Original design. Only this object, no table, no text, no letters, no people, no scenery.",
+   "transparent": true,
+   "density": 2
+  },
+  {
+   "name": "dish6",
+   "file": "assets/img/dish6.png",
+   "size": [
+    140,
+    140
+   ],
+   "plain": true,
+   "prompt": "A deep orange bowl of white rice topped with a fried egg and red tomato slices. Appetising hand-painted food illustration in thick gouache, simple bold shapes that stay clear at a very small size, warm soft light from above, seen from a steep angle. Original design. Only this object, no table, no text, no letters, no people, no scenery.",
+   "transparent": true,
+   "density": 2
+  },
+  {
+   "name": "dish7",
+   "file": "assets/img/dish7.png",
+   "size": [
+    140,
+    140
+   ],
+   "plain": true,
+   "prompt": "A deep navy bowl of yellow noodles in broth with two pink prawns and green leek rings. Appetising hand-painted food illustration in thick gouache, simple bold shapes that stay clear at a very small size, warm soft light from above, seen from a steep angle. Original design. Only this object, no table, no text, no letters, no people, no scenery.",
+   "transparent": true,
+   "density": 2
+  },
+  {
+   "name": "dish8",
+   "file": "assets/img/dish8.png",
+   "size": [
+    140,
+    140
+   ],
+   "plain": true,
+   "prompt": "A white round plate with golden crisp fried prawns, golden fried potato sticks and red tomato slices. Appetising hand-painted food illustration in thick gouache, simple bold shapes that stay clear at a very small size, warm soft light from above, seen from a steep angle. Original design. Only this object, no table, no text, no letters, no people, no scenery.",
+   "transparent": true,
+   "density": 2
+  },
+  {
+   "name": "dish9",
+   "file": "assets/img/dish9.png",
+   "size": [
+    140,
+    140
+   ],
+   "plain": true,
+   "prompt": "A large festive cream plate with a gold rim, a nest of yellow noodles, golden fried prawns, a fried egg and green leek rings on top. Appetising hand-painted food illustration in thick gouache, simple bold shapes that stay clear at a very small size, warm soft light from above, seen from a steep angle. Original design. Only this object, no table, no text, no letters, no people, no scenery.",
+   "transparent": true,
+   "density": 2
+  },
+  {
+   "name": "b-cut",
+   "file": "assets/img/b-cut.png",
+   "size": [
+    64,
+    64
+   ],
+   "plain": true,
+   "prompt": "One broad kitchen knife with a wooden handle, lying at a slant. Flat bold game icon with a soft gouache texture and a thick cream outline all around, very clear at a very small size. Original design. Only this object, no text, no letters, no people, no scenery.",
+   "transparent": true,
+   "density": 2
+  },
+  {
+   "name": "b-pot",
+   "file": "assets/img/b-pot.png",
+   "size": [
+    64,
+    64
+   ],
+   "plain": true,
+   "prompt": "One round deep teal cooking pot with two handles, seen from the side, three small wisps of steam above it. Flat bold game icon with a soft gouache texture and a thick cream outline all around, very clear at a very small size. Original design. Only this object, no text, no letters, no people, no scenery.",
+   "transparent": true,
+   "density": 2
+  },
+  {
+   "name": "b-pan",
+   "file": "assets/img/b-pan.png",
+   "size": [
+    64,
+    64
+   ],
+   "plain": true,
+   "prompt": "One black frying pan with a wooden handle, seen at a slant, a small orange flame below it. Flat bold game icon with a soft gouache texture and a thick cream outline all around, very clear at a very small size. Original design. Only this object, no text, no letters, no people, no scenery.",
+   "transparent": true,
+   "density": 2
+  },
+  {
+   "name": "ic-solo",
+   "file": "assets/img/ic-solo.png",
+   "size": [
+    84,
+    84
+   ],
+   "plain": true,
+   "prompt": "One cook's ladle and one small steering wheel of a ship, crossed. Flat bold game icon with a soft gouache texture and a thick cream outline all around, very clear at a very small size. Original design. Only this object, no text, no letters, no people, no scenery.",
+   "transparent": true,
+   "density": 2
+  },
+  {
+   "name": "ic-group",
+   "file": "assets/img/ic-group.png",
+   "size": [
+    84,
+    84
+   ],
+   "plain": true,
+   "prompt": "Two steaming soup bowls side by side, one orange, one teal. Flat bold game icon with a soft gouache texture and a thick cream outline all around, very clear at a very small size. Original design. Only this object, no text, no letters, no people, no scenery.",
+   "transparent": true,
+   "density": 2
+  },
+  {
+   "name": "ic-net",
+   "file": "assets/img/ic-net.png",
+   "size": [
+    84,
+    84
+   ],
+   "plain": true,
+   "prompt": "Two small round ferries on a blue wave, joined by a dotted line in the air. Flat bold game icon with a soft gouache texture and a thick cream outline all around, very clear at a very small size. Original design. Only this object, no text, no letters, no people, no scenery.",
+   "transparent": true,
+   "density": 2
+  },
+  {
+   "name": "ic-star",
+   "file": "assets/img/ic-star.png",
+   "size": [
+    84,
+    84
+   ],
+   "plain": true,
+   "prompt": "One plump golden five-pointed star of polished brass. Flat bold game icon with a soft gouache texture and a thick cream outline all around, very clear at a very small size. Original design. Only this object, no text, no letters, no people, no scenery.",
+   "transparent": true,
+   "density": 2
+  },
+  {
+   "name": "ic-star0",
+   "file": "assets/img/ic-star0.png",
+   "size": [
+    84,
+    84
+   ],
+   "plain": true,
+   "prompt": "One empty five-pointed star shape, only a dull navy hollow with a thin pale rim. Flat bold game icon with a soft gouache texture and a thick cream outline all around, very clear at a very small size. Original design. Only this object, no text, no letters, no people, no scenery.",
+   "transparent": true,
+   "density": 2
+  },
+  {
+   "name": "ic-cup",
+   "file": "assets/img/ic-cup.png",
+   "size": [
+    84,
+    84
+   ],
+   "plain": true,
+   "prompt": "One golden cup with two handles and a small wave on it. Flat bold game icon with a soft gouache texture and a thick cream outline all around, very clear at a very small size. Original design. Only this object, no text, no letters, no people, no scenery.",
+   "transparent": true,
+   "density": 2
+  },
+  {
+   "name": "harbour",
+   "file": "assets/img/harbour.png",
+   "size": [
+    1280,
+    720
+   ],
+   "plain": true,
+   "prompt": "A small round old ferry with a cream hull, a teal stripe and an orange funnel sails to the right over a calm evening sea; warm light glows from the long row of galley windows, a thin line of cooking steam rises from a small chimney; low green islands with a few lights far behind; big soft peach and lilac clouds; the upper left of the picture is only calm sky and the ship is in the right half. Painted game scene in thick gouache with big calm shapes, warm and cosy, soft light. Original design. No text, no letters, no writing, no logo.",
+   "transparent": false
+  }
+ ]
+}
