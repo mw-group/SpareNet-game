@@ -34,8 +34,8 @@
         "does": "Slide to move, tap to turn, flick down to drop"
       },
       {
-        "input": "Gamepad: left stick, A, X, B",
-        "does": "Move the stones, turn, drop at once, use the moon"
+        "input": "Gamepad: left stick, A, X, B, Y",
+        "does": "Move the stones, turn, drop at once, use the moon, pause"
       }
     ],
     "tips": [
@@ -79,8 +79,8 @@
         "does": "スライドで移動、タップで回転、下にはじいて落とす"
       },
       {
-        "input": "ゲームパッド：左スティック、A、X、B",
-        "does": "移動、回転、すぐ落とす、月を使う"
+        "input": "ゲームパッド：左スティック、A、X、B、Y",
+        "does": "移動、回転、すぐ落とす、月を使う、ひと休み"
       }
     ],
     "tips": [
@@ -124,8 +124,8 @@
         "does": "左右滑动移动，点一下旋转，向下一划直接落下"
       },
       {
-        "input": "手柄：左摇杆、A、X、B",
-        "does": "移动、旋转、直接落下、使用月亮"
+        "input": "手柄：左摇杆、A、X、B、Y",
+        "does": "移动、旋转、直接落下、使用月亮、暂停"
       }
     ],
     "tips": [

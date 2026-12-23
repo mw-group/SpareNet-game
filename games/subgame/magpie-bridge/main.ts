@@ -86,11 +86,13 @@ function stagesScene(ctx: Ctx): void {
     if (!open) return;
     for (let i = 0; i < 3; i++) s.pic(i < (saved.stars[n] || 0) ? 'star' : 'nostar', x - 34 + i * 34, y - 80, L.hud, 0.62);
     ctx.world.spawn({ x: x, y: y, tags: ['button', 'stage-' + (n + 1)] });
-    face.onTap(() => {
+    const go = (): void => {
       hear(ctx, 'tap', { volume: 0.85 });
       for (const a of [face, label]) void a.tween({ scaleX: 1.06, scaleY: 1.06 }, 0.09);
       ctx.time.after(0.12, () => ctx.goto('play', { stage: n + 1 }));
-    });
+    };
+    face.onTap(go);
+    s.reach(face, go);
   });
   s.button(0, -560, 260, 84, s.say('back'), PLUM, L.hud, 'back', () => ctx.goto('title'));
 }
@@ -104,10 +106,11 @@ export default defineGame({
     fonts: { sign: 'sign.ttf', 'sign-zh': 'sign-zh.ttf', body: 'body.ttf' },
   },
   actions: {
-    // On a gamepad the first three get A, X and B; the stick moves.
+    // On a gamepad the first four get A, X, B and Y; the stick moves.
     turn: { kind: 'button', label: '⟳', keys: ['ArrowUp', 'KeyW', 'KeyX'] },
     drop: { kind: 'button', label: '⤓', keys: ['Space'] },
     moon: { kind: 'button', label: '☽', keys: ['KeyC', 'ShiftLeft'] },
+    pause: { kind: 'button', label: 'Ⅱ', keys: ['KeyP'] },
     left: { kind: 'button', label: '◀', keys: ['ArrowLeft', 'KeyA'] },
     right: { kind: 'button', label: '▶', keys: ['ArrowRight', 'KeyD'] },
     down: { kind: 'button', label: '▼', keys: ['ArrowDown', 'KeyS'] },

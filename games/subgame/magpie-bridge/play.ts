@@ -481,7 +481,9 @@ export function playScene(ctx: Ctx, data?: unknown): void {
   };
 
   s.each((dt) => {
-    if (paused || state === 'over' || state === 'wait') { grab = null; held = ''; return; }
+    s.menus = paused || state === 'over' || state === 'wait';
+    if (s.menus) { grab = null; held = ''; return; }
+    if (ctx.input.pressed('pause')) { pause(); return; }
     input(dt);
     if (state !== 'fall') return;
     sink += dt;

@@ -100,6 +100,13 @@ export class Stage {
   private tickers: ((dt: number) => void)[] = [];
   fx: Fx;
   private sk: Skin;
+  /** The buttons on the screen, for keys and a gamepad. */
+  private spots: { face: Actor; deep: number; ring: number; go: () => void }[] = [];
+  /** False while the stick and the buttons belong to the stones. */
+  menus = true;
+  private at: Actor | null = null;
+  private ring: Actor;
+  private held = true;
 
   constructor(ctx: Ctx) {
     this.ctx = ctx;
@@ -107,7 +114,9 @@ export class Stage {
     this.sk = skin(ctx);
     const l = ctx.platform.lang.slice(0, 2);
     this.lang = l === 'ja' || l === 'zh' ? l : 'en';
-    ctx.world.spawn({ x: 0, y: 0, update: (_self, dt) => this.tick(dt) });
+    this.ring = ctx.world.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: 100, height: 100, color: GOLD, radius: 26 } });
+    this.ring.visible = false;
+    ctx.world.spawn({ x: 0, y: 0, update: (_self, dt) => { this.walk(); this.tick(dt); } });
   }
 
   say(key: string, value: string | number = ''): string {
@@ -122,6 +131,33 @@ export class Stage {
   run(span: number, fn: (k: number) => void, wait = 0): Promise<void> {
     return new Promise((done) => { this.anims.push({ t: 0, wait: wait, span: span, fn: fn, done: done }); });
   }
+
+  /** Without a finger or a mouse: the stick walks from button to button, turning (gamepad) or dropping (keys) presses. Only the topmost panel counts. */
+  private walk(): void {
+    const input = this.ctx.input, st = input.stick('slide');
+    const push = Math.hypot(st.x, st.y) > 0.6, press = input.pressed(input.device === 'pad' ? 'turn' : 'drop');
+    this.spots = this.spots.filter((b) => b.face.alive);
+    const top = Math.max(-99, ...this.spots.map((b) => b.deep)), open = this.spots.filter((b) => b.deep === top);
+    if (!open.some((b) => b.face === this.at)) this.at = null;
+    const fresh = push && !this.held;
+    this.held = push;
+    if (!this.menus || !open.length || input.device === 'touch') { this.ring.visible = false; return; }
+    if ((fresh || press) && !this.at) { if (press) open[0].go(); else this.at = open[0].face; }
+    else if (press) open.find((b) => b.face === this.at)?.go();
+    else if (fresh && this.at) {
+      let best = 1e9;
+      const from = this.at;
+      for (const b of open) {
+        const dx = b.face.x - from.x, dy = b.face.y - from.y, along = dx * st.x + dy * st.y, side = Math.abs(dx * st.y - dy * st.x);
+        if (along > 20 && along + side * 2 < best) { best = along + side * 2; this.at = b.face; }
+      }
+    }
+    this.ring.visible = !!this.at;
+    if (this.at) { this.ring.x = this.at.x; this.ring.y = this.at.y; this.ring.layer = open.find((b) => b.face === this.at)!.ring; this.ring.scaleX = (this.at.width + 18) / 100; this.ring.scaleY = (this.at.height + 18) / 100; }
+  }
+
+  /** Lets keys and a gamepad reach something that can be tapped. */
+  reach(face: Actor, go: () => void): void { this.spots.push({ face: face, deep: face.layer, ring: face.layer - 0.5, go: go }); }
 
   private tick(dt: number): void {
     for (const fn of this.tickers) fn(dt);
@@ -202,14 +238,16 @@ export class Stage {
     // The marker only tells an automatic playtest where the button is.
     const mark = this.ctx.world.spawn({ x: face.x, y: face.y, tags: ['button', tag] });
     let used = false;
-    face.onTap(() => {
+    const go = (): void => {
       if (used) return;
       used = true;
       hear(this.ctx, 'tap', { volume: 0.85 });
       const press = (k: number): void => { for (const a of all) a.scaleX = a.scaleY = 1 - 0.06 * k; };
       void this.run(0.07, press).then(() => this.run(0.09, (k) => press(1 - k)))
         .then(() => { used = false; if (face.alive) fn(); });
-    });
+    };
+    face.onTap(go);
+    this.reach(face, go);
     return [...all, mark];
   }
 }
