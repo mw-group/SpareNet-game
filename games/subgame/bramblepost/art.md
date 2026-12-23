@@ -22,3 +22,12 @@
 - **Frame cost**: far tiles, plants and things are hidden by a cone in `scene.ts` (`streams`), each kind in its own
   one of three frames; four far cells are drawn as one block; new scenery is built in every second frame; the
   marks along the top strip move in every second frame.
+
+## The five lands
+
+- Ground, map: `node make-world.mjs [1 to 5]` after every change of a land file. Palettes by land stand at its top.
+- Models: `blender/region2.py` to `region5.py`, foes in `foes.py` to `foes4.py`, the last foe in `boss5.py`; sizes and moving parts in
+  `blender/region2.md` to `region5.md`. Story, people and the moves of the last foe: `regions.md`.
+- Clips that run once are played 1.25 times as fast (`ONCE` in scene.ts), because sculpt.py wrote them a quarter too long. If the
+  models of courier and foes are made again with a repaired sculpt.py, set `ONCE` to 1. The last foe is right already.
+- After changes: `node check-moves.mjs`, `node check-story.mjs good 1` (all lands in one go), `node check-story.mjs usual 1 5` (one land).

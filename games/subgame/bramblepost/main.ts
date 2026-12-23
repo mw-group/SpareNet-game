@@ -1,5 +1,8 @@
-// Bramblepost: a young courier carries letters through a land overgrown with brambles. One open land, walked in any direction.
+// Bramblepost: a young courier carries letters through five lands overgrown with brambles, each open in every direction.
 //
+// regions.ts  the list of the lands. Each has a shape (land1.ts to land5.ts, sizes of its models in shapes2.ts to shapes5.ts),
+//             rules of its own (valley, moor, coast, pass, heart), a view of its own (look1.ts to look5.ts, listed in views.ts),
+//             words (words.ts to words5.ts) and a way for the stand-ins (tour2.mjs to tour5.mjs); roses.ts blooms at the end
 // land.ts     the shape of the land, its roads and level places (make-world.mjs bakes it into models and the map)
 // things.ts   what stands on it, and the places where something happens
 // hero.ts     how the courier moves and strikes; foes.ts how the brambles do
