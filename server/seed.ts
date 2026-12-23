@@ -36,6 +36,8 @@ const LAUNCH = [
   { id: 'market-kickabout', title: 'Market Kickabout', blurb: 'Three a side in the covered market after closing time. The crates keep the ball in play. Alone, two on one device, or two to four online.', category: 'sports', orientation: 'landscape', a: '#7a2e24', b: '#e0a23c', minutes: 4, players: 4, online: true },
   { id: 'ebb-court', title: 'Ebb Court', blurb: 'Two-a-side volleyball on a sandbank the tide leaves dry. The sea climbs with the score. Alone, two on one screen, or two to four online.', category: 'sports', orientation: 'landscape', a: '#1f8aa0', b: '#f2a65a', minutes: 5, players: 4, online: true },
   { id: 'blotter-rally', title: 'Blotter Rally', blurb: 'Tiny karts race across a writing desk as big as a town. Six tracks, eight drivers. Alone, two on one screen, or two to four online.', category: 'sports', orientation: 'landscape', a: '#2f7f7a', b: '#e8584a', minutes: 5, players: 4, online: true },
+  { id: 'ricewarden', title: 'Ricewarden', blurb: 'Open the gates and let the water run downhill: wash the insects off your rice terraces before the harvest. Fifteen hills. Alone, two on one screen, or two online.', category: 'strategy', orientation: 'landscape', a: '#4f7a3a', b: '#c8452e', minutes: 6, players: 2, online: true },
+  { id: 'more-or-less', title: 'More or Less a Cat', blurb: 'One draws, the others type what they see: online with a room code, with one device passed around, or alone against drawings the computer makes.', category: 'casual', orientation: 'portrait', a: '#8fcbb8', b: '#e0564a', minutes: 8, players: 8, online: true },
 ];
 
 export async function seed(db: Db, opts: { demo?: boolean } = {}): Promise<void> {
