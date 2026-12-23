@@ -16,7 +16,7 @@ const plan = (process.env.FAKE_PLAN ?? 'ok').split(','), act = plan[Math.min(tur
 const refs = args.flatMap((a, i) => (a === '--image' ? [{ path: args[i + 1], there: existsSync(args[i + 1]) }] : []));
 appendFileSync(diary, JSON.stringify({ act, args, prompt, refs, env: Object.keys(process.env) }) + '\n');
 
-const say = (e) => console.log(JSON.stringify(e)), id = 'thread-' + turn;
+const say = (e) => console.log(JSON.stringify(e)), id = `thread-${turn}-${process.pid}`;
 const answer = (text) => { say({ type: 'item.completed', item: { id: 'm', type: 'agent_message', text } }); say({ type: 'turn.completed', usage: {} }); };
 say({ type: 'thread.started', thread_id: id });
 say({ type: 'turn.started' });

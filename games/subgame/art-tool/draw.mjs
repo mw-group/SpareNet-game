@@ -103,7 +103,8 @@ const childEnv = Object.fromEntries(Object.entries(process.env).filter(([k]) =>
   /^(HOME|PATH|USER|LOGNAME|SHELL|LANG|LC_\w+|TERM|TMPDIR|CODEX_HOME|https?_proxy|no_proxy|all_proxy|SSL_CERT_FILE|SSL_CERT_DIR|FAKE_\w+)$/i.test(k)));
 const codexHome = process.env.CODEX_HOME || join(homedir(), '.codex');
 let codex = '';
-let running = null;
+/** The Codex processes of this run. */
+const running = new Set();
 
 function checkCodex() {
   const run = (...args) => spawnSync(codex, args, { env: childEnv, encoding: 'utf8', timeout: 30_000 });
@@ -168,7 +169,7 @@ function generate(it, all) {
   const prompt = brief(it, refs);
   return new Promise((done) => {
     const child = spawn(codex, args, { env: childEnv, cwd, stdio: ['pipe', 'pipe', 'pipe'] });
-    running = child;
+    running.add(child);
     let out = '', err = '', late = false;
     const timer = setTimeout(() => { late = true; child.kill('SIGTERM'); setTimeout(() => child.kill('SIGKILL'), 5000).unref(); }, TIMEOUT);
     child.stdout.setEncoding('utf8').on('data', (d) => { out += d; });
@@ -179,6 +180,7 @@ function generate(it, all) {
     const end = (code, problem) => {
       if (over) return;
       over = true;
+      running.delete(child);
       clearTimeout(timer);
       rmSync(cwd, { recursive: true, force: true });
       mkdirSync(dirname(it.log), { recursive: true });
@@ -234,10 +236,10 @@ async function draw(it, all, tries) {
         error = `画出来了但不能用：${e.message}\n    原图留在 ${bad}`;
       }
     }
-    console.log(`  第 ${n} 次失败（${seconds} 秒）：${error}`);
+    console.log(`  ${it.name} 第 ${n} 次失败（${seconds} 秒）：${error}`);
     if (got.fatal) return { fatal: true };
     if (n >= tries || got.hopeless) return {};
-    console.log('  再试一次');
+    console.log(`  ${it.name} 再试一次`);
   }
 }
 
@@ -338,30 +340,45 @@ if (opt.wait) {
   if (!free.some(begin)) stop('另一次画图刚好先开始了。这次什么都没有画，请再运行一次。');
 }
 process.on('exit', () => rmSync(lock, { force: true })); // only the own place
-for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { running?.kill('SIGTERM'); console.error('\n已中断。画好的图都保留，再运行同一条命令会接着画。'); process.exit(130); });
+for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { for (const child of running) child.kill('SIGTERM'); console.error('\n已中断。画好的图都保留，再运行同一条命令会接着画。'); process.exit(130); });
 
 if (list.some((i) => !i.rotate && (opt.redo || !existsSync(i.raw)))) checkCodex();
-console.log(`要做 ${list.length} 张，一张一张来。`);
-const begun = Date.now(), failed = [];
-let made = 0, inRow = 0, quit = '';
-for (const [n, it] of list.entries()) {
-  console.log(`\n[${n + 1}/${list.length}] ${label(it)}`);
-  const need = it.ref ?? it.twin;
+// The pictures are made on the server, so several at a time cost this computer next to nothing.
+const EACH = Math.min(list.length, Number(process.env.ART_EACH) || 3);
+console.log(`要做 ${list.length} 张，${EACH > 1 ? `同时画 ${EACH} 张` : '一张一张来'}。`);
+const begun = Date.now(), failed = [], left = [...list], busy = new Map();
+let made = 0, inRow = 0, quit = '', begunOnes = 0;
+async function one(it) {
+  const at = `[${++begunOnes}/${list.length}] ${label(it)}`, need = it.ref ?? it.twin;
+  console.log(`\n${at}`);
   let result;
-  if (need && !existsSync(all.find((q) => q.name === need).raw)) { console.log(`  跳过：要先画好 ${need}`); failed.push(it.name); continue; }
+  if (need && !existsSync(all.find((q) => q.name === need).raw)) { console.log(`  ${it.name} 跳过：要先画好 ${need}`); failed.push(it.name); return; }
   if (it.rotate || (!opt.redo && existsSync(it.raw))) {
-    try { result = { ok: true, seconds: 0, notes: finish(it, all) }; } catch (e) { if (!(e instanceof Reject)) throw e; console.log('  不能用：' + e.message); result = {}; }
+    try { result = { ok: true, seconds: 0, notes: finish(it, all) }; } catch (e) { if (!(e instanceof Reject)) throw e; console.log(`  ${it.name} 不能用：${e.message}`); result = {}; }
   } else result = await draw(it, all, wantsMany ? 2 : 1);
   if (result.ok) {
     made++; inRow = 0;
-    console.log(`  完成，${result.seconds} 秒\n    成品 ${it.out}`);
+    console.log(`  ${it.name} 完成，${result.seconds} 秒\n    成品 ${it.out}`);
     if (!it.rotate) console.log(`    原图 ${it.raw}`);
     for (const note of result.notes) console.log('    ' + note);
-    continue;
+    return;
   }
   failed.push(it.name);
-  if (result.fatal) { quit = '额度或登录的问题，不再往下画。解决后运行同一条命令会接着画。'; break; }
-  if (++inRow >= 2) { quit = '连续两张都失败，不再往下画。'; break; }
+  if (result.fatal) quit = '额度或登录的问题，不再往下画。解决后运行同一条命令会接着画。';
+  else if (++inRow >= 2) quit ||= '连续两张都失败，不再往下画。';
+}
+while (busy.size || (left.length && !quit)) {
+  // A picture that is made after another one waits until that one is done. Those already begun are always finished: they are paid for.
+  const waits = (it) => { const need = it.ref ?? it.twin; return need && (busy.has(need) || left.some((q) => q !== it && q.name === need)); };
+  while (!quit && busy.size < EACH) {
+    const n = left.findIndex((it) => !waits(it));
+    if (n < 0) break;
+    const [it] = left.splice(n, 1);
+    busy.set(it.name, one(it).finally(() => busy.delete(it.name)));
+  }
+  // Two that wait for each other: skipped with a message instead of standing still.
+  if (!busy.size && left.length && !quit) { await one(left.shift()); continue; }
+  await Promise.race(busy.values());
 }
 console.log(`\n画好 ${made} 张，失败 ${failed.length} 张${failed.length ? `（${failed.join('、')}）` : ''}，用时 ${Math.round((Date.now() - begun) / 1000)} 秒。`);
 if (quit) stop(quit);

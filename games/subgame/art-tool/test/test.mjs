@@ -21,7 +21,7 @@ function scratch(t) {
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   mkdirSync(join(dir, 'home'));
   const run = (args, env = {}) => new Promise((done) => {
-    const p = spawn(process.execPath, [join(here, '..', 'draw.mjs'), ...args], { env: { ...process.env, ART_PLACES: '1', CODEX_HOME: join(dir, 'home'), ART_GAMES: join(dir, 'games'), ART_BUILD: join(dir, 'build'), ART_CODEX: join(here, 'fake-codex.mjs'), OPENAI_API_KEY: 'x', CODEX_API_KEY: 'x', OPENAI_BASE_URL: 'x', ...env } });
+    const p = spawn(process.execPath, [join(here, '..', 'draw.mjs'), ...args], { env: { ...process.env, ART_PLACES: '1', ART_EACH: '1', CODEX_HOME: join(dir, 'home'), ART_GAMES: join(dir, 'games'), ART_BUILD: join(dir, 'build'), ART_CODEX: join(here, 'fake-codex.mjs'), OPENAI_API_KEY: 'x', CODEX_API_KEY: 'x', OPENAI_BASE_URL: 'x', ...env } });
     let text = '';
     p.stdout.on('data', (d) => (text += d)); p.stderr.on('data', (d) => (text += d));
     p.on('close', (code) => done({ code, text }));
@@ -266,6 +266,19 @@ test('who waits for his own game does not hold up the others behind him', opts, 
   const a = await s.run(['--game', 'hyakki', '--only', 'boss', '--wait'], { ART_PLACES: '2', ART_WAIT_MS: '100', ART_TIMEOUT_MS: '9000' });
   assert.equal(a.code, 0, a.text);
   assert.equal(s.calls().length, 1);
+});
+
+test('three pictures of one game at a time, and one that needs another comes after it', opts, async (t) => {
+  const s = scratch(t), items = JSON.parse(readFileSync(join(here, '../manifests/kitsunebi.json'), 'utf8')).items;
+  const a = await s.run(['--game', 'kitsunebi', '--all'], { ART_EACH: '3' });
+  assert.equal(a.code, 0, a.text);
+  assert.match(a.text, /同时画 3 张/);
+  assert.equal(s.calls().length, items.filter((i) => !i.rotate).length);
+  assert.ok(s.calls().every((c) => c.refs.every((r) => r.there)));
+  const b = scratch(t), c = await b.run(['--game', 'hyakki', '--limit', '8'], { ART_EACH: '3', FAKE_PLAN: 'limit' });
+  assert.equal(c.code, 1);
+  assert.match(c.text, /不再往下画/);
+  assert.equal(b.calls().length, 3);
 });
 
 test('files made by hand, a second window and wrong options are left alone', opts, async (t) => {
