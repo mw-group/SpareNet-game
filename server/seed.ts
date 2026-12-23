@@ -46,6 +46,7 @@ const LAUNCH = [
   { id: 'lost-tower', title: 'The Lost-Property Tower', blurb: 'Thirty floors of lost things and no luck at all: every fight costs exactly what it says. Read the monsters, spend your keys well, beat the Demon King and bring the princess home.', category: 'rpg', orientation: 'portrait', a: '#2a2140', b: '#e0a94a', minutes: 30 },
   { id: 'unfallen-snow', title: 'The Unfallen Snow', blurb: 'Walk north with a girl who ties promises into cord, and find out why her mother never came home and why the snow has stopped falling.', category: 'rpg', orientation: 'landscape', a: '#3c5068', b: '#b3202a', minutes: 30 },
   { id: 'bramblepost', title: 'Bramblepost', blurb: 'Ten years ago the mail stopped and the brambles grew over it. Walk, climb and glide through five open lands, carry the late letters home and cut the road free.', category: 'arpg', orientation: 'landscape', a: '#2f6aa8', b: '#c8322c', minutes: 45 },
+  { id: 'lantern-drums', title: 'Lantern Drums', blurb: 'Strike the festival drum in time with the music and light up a dark lane, lantern by lantern. Eight songs. Alone, or two on one device.', category: 'rhythm', orientation: 'landscape', a: '#16264f', b: '#f0803c', minutes: 3, players: 2 },
 ];
 
 export async function seed(db: Db, opts: { demo?: boolean } = {}): Promise<void> {
