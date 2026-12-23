@@ -5,6 +5,7 @@
 // words.ts   every word in English, Japanese and Chinese
 // look.ts    every picture with its size on screen
 // effects.ts particles for every event
+// keys.ts    the keyboard on buttons
 // kit.ts     colours, animation and buttons
 // pieces.ts  the forest floor, panels, help and the saved progress
 // hog.ts     the hedgehog: walks, hops, points, rolls up
@@ -14,7 +15,8 @@
 import { defineGame, type Ctx } from '../../../engine/api/core';
 import { BOARDS } from './boards';
 import { BROWN, CREAM, easeBack, GREEN, Group, H, INK, L, PLUM, RED, Stage, W } from './kit';
-import { IMAGES, look } from './look';
+import { NAV } from './keys';
+import { IMAGES, look, SIZES } from './look';
 import { Hog } from './hog';
 import { falling, moss, nextLevel, progress, showHelp, startMusic, total } from './pieces';
 import { playScene } from './play';
@@ -27,6 +29,7 @@ const start = (ctx: Ctx, level: number): void => {
 
 function titleScene(ctx: Ctx): void {
   const s = new Stage(ctx);
+  s.keys.free = true;
   startMusic(ctx);
   s.pic('bg-title', 0, 0, L.back);
   falling(s);
@@ -62,9 +65,11 @@ function titleScene(ctx: Ctx): void {
 
 function levelsScene(ctx: Ctx): void {
   const s = new Stage(ctx);
+  s.keys.free = true;
   startMusic(ctx);
   moss(s);
   const saved = progress(ctx);
+  s.keys.first = 'level-' + nextLevel(saved);
   s.skin('banner', 0, 622, 520, 104, L.hud - 2);
   s.sign(0, 628, s.say('levels'), 46, CREAM, L.hud);
   BOARDS.forEach((_, i) => {
@@ -79,10 +84,12 @@ function levelsScene(ctx: Ctx): void {
       g.refresh();
     }
     ctx.world.spawn({ x: x, y: y, tags: ['button', 'level-' + (i + 1)] });
-    face.onTap(() => {
+    const go = (): void => {
       hear(ctx, open ? 'tap' : 'nope');
       if (open) start(ctx, i + 1);
-    });
+    };
+    face.onTap(go);
+    if (open) s.keys.add(face, 'level-' + (i + 1), ...SIZES['tile'], go);
   });
   s.button(0, -582, 340, 88, s.say('toTitle'), GREEN, L.hud, 'title', () => ctx.goto('title'));
 }
@@ -102,6 +109,7 @@ export default defineGame({
     turn: { kind: 'button', label: '1', keys: ['Digit1'] },
     pick: { kind: 'button', label: '2', keys: ['Digit2'] },
     sign: { kind: 'button', label: '3', keys: ['Digit3'] },
+    ...NAV,
   },
   start: 'title',
   // Everything can be done with the pointer; the keys are extra, so no pads are drawn.
