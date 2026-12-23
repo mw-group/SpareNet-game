@@ -303,9 +303,9 @@ export class Home {
   private menu(): void {
     const { s } = this, h = new Heap();
     if (s.deep) return;
-    s.deep++;
+    s.deep++; s.ctx.platform.mayLeave(true);
     const text = [1, 2, 3].map((i) => s.wrapped(this.word('help' + i), 25, 570)).join('\n\n'), n = text.split('\n').length, tall = n * 35 + 330;
-    const before = s.onBack, shut = (): void => { s.onBack = before; h.clear(); s.deep--; };
+    const before = s.onBack, shut = (): void => { s.onBack = before; h.clear(); s.deep--; s.ctx.platform.mayLeave(false); };
     s.onBack = shut;
     h.add(s.box(0, 0, 1700, 1700, '#27375f80', L.menu));
     h.add(s.panel('ui-paper', 0, 0, 680, tall, L.menu + 1));
