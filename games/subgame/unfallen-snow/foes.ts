@@ -45,7 +45,7 @@ export const FOES: Record<string, FoeDef> = {
   lantern: {
     name: ['Unlit Lantern', 'ともらず', '不亮的灯'], promise: ['"I\'ll leave a light on."', '「明かりをつけておくね」', '“我给你留着灯。”'],
     hp: 17, pic: 'f-lantern', tall: 150, lift: 40, xp: 1, coins: 5,
-    moves: [{ k: 'hit', n: 3, at: 'all' }, { k: 'mend', n: 5 }, { k: 'hit', n: 5, at: 'weak' }],
+    moves: [{ k: 'hit', n: 3, at: 'all' }, { k: 'mend', n: 4 }, { k: 'hit', n: 4, at: 'weak' }],
   },
   signpost: {
     name: ['Turned Signpost', 'そっぽ道しるべ', '指错路的路牌'], promise: ['"You can\'t miss it."', '「まっすぐ行けば着くよ」', '“一直走，准能到。”'],

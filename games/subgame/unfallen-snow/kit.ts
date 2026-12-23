@@ -144,7 +144,8 @@ export class Stage {
     else if (fresh && (this.steer || this.deep > 0)) this.move(st.x, st.y);
     const v = input.device === 'touch' || (!this.steer && !this.deep) ? null : this.at;
     this.ring.visible = !!v;
-    if (v) { this.ring.x = v.x; this.ring.y = v.y; this.ring.layer = v.layer - 1; this.ring.scaleX = (v.w + 12) / 100; this.ring.scaleY = (v.h + 12) / 100; }
+    // Behind a plate only its rim shows; behind a figure it is a soft light.
+    if (v) { this.ring.alpha = v.layer === L.fighter ? 0.3 : 1; this.ring.x = v.x; this.ring.y = v.y; this.ring.layer = v.layer - 1; this.ring.scaleX = (v.w + 12) / 100; this.ring.scaleY = (v.h + 12) / 100; }
   }
   private move(dx: number, dy: number): void {
     const open = this.open();
