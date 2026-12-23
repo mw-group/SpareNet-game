@@ -11,8 +11,9 @@ import { dark, Scene } from './scene';
 import { hear } from './sounds';
 import { TALK } from './talk';
 import { PADS } from './land';
+import { LANDS, MODELS, needs } from './look';
 import { SPOTS, type Spot } from './things';
-import { fresh, World, type Deeds, type News } from './world';
+import { FLAME, fresh, World, type Deeds, type News } from './world';
 
 const DEG = 180 / Math.PI;
 /** What a finger finds on the screen during the walk. */
@@ -50,7 +51,7 @@ export class Play {
       this.talk = null; const got = w.talked(q.id); this.scene.talker = ''; this.eye.talk = null;
       if (got) { hear(this.ctx, 'stamp'); this.hud.tell(s.say('gotStamps', got)); }
       this.save();
-      if (q.id === 'hanne') { s.browse = true; smith(s, w, this.go, () => { hear(this.ctx, 'sharp'); this.hud.tell(s.say('sharpened')); this.save(); }); } else this.go();
+      if (q.id === 'hanne' || (q.id === 'berthe' && w.did('drained'))) { s.browse = true; smith(s, w, this.go, () => { hear(this.ctx, 'sharp'); this.hud.tell(s.say('sharpened')); this.save(); }); } else this.go();
       if (key === 'odila-1') this.hud.teach('try-sprint');
     });
   }
@@ -100,16 +101,17 @@ export class Play {
     const w = this.world, h = w.hero, u = this.hud; this.moved += Math.min(1, Math.hypot(h.x - this.lastX, h.z - this.lastZ)); this.lastX = h.x; this.lastZ = h.z;
     if (!w.did('try-move') && this.moved > 7) u.learned('try-move');
     // The straw men teach the blade, the board teaches the kite.
-    if (!w.did('try-light') && Math.hypot(h.x + 124, h.z + 116.5) < 6.5) u.teach('try-light');
-    if (!w.did('try-jump') && (Math.hypot(h.x + 113, h.z + 125) < 8 || (this.moved > 90 && w.did('try-move')))) u.teach('try-jump');
+    const first = w.deeds.land === 1; if (h.state === 'glide' && h.clasp) u.teach('try-gust');
+    if (first && !w.did('try-light') && Math.hypot(h.x + 124, h.z + 116.5) < 6.5) u.teach('try-light');
+    if (first && !w.did('try-jump') && (Math.hypot(h.x + 113, h.z + 125) < 8 || (this.moved > 90 && w.did('try-move')))) u.teach('try-jump');
     // Brambles leave the courier in peace until the walk and the look around are learned and the hints about them are gone.
     if (!w.did('looked')) { const l = this.ctx.input.look; this.looked += Math.abs(l.x) + Math.abs(l.y); if (this.looked > 70 && this.moved > 25 && w.deeds.time > 14) w.mark('looked'); }
     if (h.state === 'glide') u.learned('try-jump');
-    if (h.state === 'climb') u.learned('try-climb'); else if (h.x > -40 && h.x < 60 && h.z > 0 && h.z < 95 && h.y < 40 && !w.deeds.horn) u.teach('try-climb');
+    if (h.state === 'climb') u.learned('try-climb'); else if (first && h.x > -40 && h.x < 60 && h.z > 0 && h.z < 95 && h.y < 40 && !w.deeds.horn) u.teach('try-climb');
   }
   private music(dt: number): void {
     const w = this.world, h = w.hero, near = (p: string, r: number): boolean => Math.hypot(PADS[p].x - h.x, PADS[p].z - h.z) < r;
-    const want = w.foes.some((f) => f.awake && f.state !== 'home' && Math.hypot(f.x - h.x, f.z - h.z) < 17) ? 'fight' : near('sorting', 30) ? 'ruin' : near('village', 40) ? 'village' : dark(w.clock) ? 'night' : 'meadow';
+    const want = w.foes.some((f) => f.awake && f.state !== 'home' && Math.hypot(f.x - h.x, f.z - h.z) < 17) ? 'fight' : near(w.deeds.land === 1 ? 'sorting' : 'pump', 30) ? 'ruin' : near(w.deeds.land === 1 ? 'village' : 'moor', 40) ? 'village' : dark(w.clock) ? 'night' : 'meadow';
     if (want === this.song) { this.songT = 0; return; }
     this.songT += dt; if (this.song && this.songT < (want === 'fight' ? 0.4 : this.song === 'fight' ? 4 : 2)) return;
     this.song = want; this.songT = 0; this.ctx.audio.music(want, { volume: want === 'fight' ? 0.75 : 0.62, fade: want === 'fight' ? 0.5 : 2 });
@@ -128,8 +130,8 @@ export class Play {
       case 'straw': { const o = n.spot, y = w.yOf(o) + 1; this.sound(n.heavy ? 'smash' : 'hit'); s.nudge(o.id); s.burst('spark', o.x, y, o.z, n.heavy ? 1.4 : 1, 0.32); s.burst('chips', o.x, y, o.z, 0.9, 0.5); if (++this.hits >= 3) u.learned('try-light'); break; }
       case 'open': u.learned('try-jump'); this.sound('open'); this.air ??= this.ctx.audio.loop('air', { volume: 0 }); this.air.volume = 0.5; break;
       case 'fold': this.sound('fold'); if (this.air) this.air.volume = 0; break;
-      case 'splash': this.sound('splash'); if (this.air) this.air.volume = 0; s.ring('wave', h.x, 0.05, h.z, 0, 2.4, 0.7); break;
-      case 'stroke': this.sound('stroke', undefined, 0.7); s.ring('wave', h.x, 0.05, h.z, 0, 1.3, 0.8); break;
+      case 'splash': this.sound('splash'); if (this.air) this.air.volume = 0; s.ring('wave', h.x, w.place.sea + 0.05, h.z, 0, 2.4, 0.7); break;
+      case 'stroke': this.sound('stroke', undefined, 0.7); s.ring('wave', h.x, w.place.sea + 0.05, h.z, 0, 1.3, 0.8); break;
       case 'dodge': this.sound('dodge'); u.learned('try-dodge'); s.burst('dust', h.x, h.y + 0.1, h.z, 0.9, 0.4); break;
       case 'full': this.sound('full'); s.ring('wave', h.x, h.y + 0.15, h.z, 0, 1.5, 0.3); break;
       case 'blow': s.swing(n.name); this.sound(n.name === 'whirl' || n.name === 'cleave' || n.name === 'plunge' ? 'great' : 'swing', undefined, 0.8); if (n.name === 'whirl') u.learned('try-heavy'); if (n.name === 'plunge') { s.ring('wave', h.x, h.y + 0.15, h.z, 0, 3.4, 0.35); s.burst('dust', h.x, h.y + 0.1, h.z, 1.8, 0.5); this.sound('slam', undefined, 0.6); } break;
@@ -140,34 +142,51 @@ export class Play {
       case 'sank': u.wound(); break;
       // Brambles
       case 'notice': this.sound('notice', n.foe); u.teach('try-light'); break;
-      case 'wind': this.sound(n.foe.kind === 'stump' ? 'groan' : 'wind', n.foe); if (w.did('try-light')) u.teach('try-dodge'); break;
+      case 'wind': this.sound(SORTS[n.foe.kind].heavy ? 'groan' : 'wind', n.foe); if (n.foe.act === 'throw') u.teach('try-parry'); else if (w.did('try-light')) u.teach('try-dodge'); break;
+      case 'throw': this.sound('dodge', n.foe, 0.8, 1.5); break;
+      case 'back': this.sound('crack', n, 0.9, 1.3); s.burst('spark', n.x, n.y, n.z, 1.5, 0.35); u.learned('try-parry'); break;
+      case 'burnt': this.sound('bark', n, 0.5, 1.3); s.burst('spark', n.x, n.y, n.z, 1.1, 0.35); break;
+      case 'gust': this.sound('open', undefined, 1, 1.25); this.sound('dodge', undefined, 0.8, 0.8); u.learned('try-gust'); for (let i = 0; i < 3; i++) s.ring('gust', h.x, h.y + 1, h.z, h.yaw + 180, 1.2 + i * 0.3, 0.45, i * 0.07); break;
       case 'pounce': this.sound('swing', n.foe, 0.6, 0.8); break;
       case 'sweep': this.sound('great', n.foe, 0.8, 0.8); break;
       case 'stomp': this.sound('slam', n.foe); s.ring('wave', n.foe.x, n.foe.y + 0.2, n.foe.z, 0, 4, 0.4, 0.05); s.burst('dust', n.foe.x, n.foe.y + 0.1, n.foe.z, 2.4, 0.6); break;
       case 'thud': this.sound('land', n.foe, 0.6); break;
       case 'hit':
         s.burst(n.bark ? 'chips' : 'spark', n.x, n.y, n.z, n.heavy ? 1.5 : 1.05, 0.32); s.squash(n.foe, n.bark ? 0.4 : n.heavy ? 1.3 : 1); if (!n.bark && n.foe.hp > 0) s.burst('leaves', n.x, n.y, n.z, 0.8, 0.45);
-        this.sound(n.bark ? 'bark' : n.heavy ? 'smash' : 'hit'); if (n.bark) u.teach('try-bark'); else { this.hits++; if (n.foe.kind === 'stump') u.learned('try-bark'); if (this.hits === 3) u.learned('try-light'); }
+        this.sound(n.bark ? 'bark' : n.heavy ? 'smash' : 'hit'); if (n.bark) u.teach('try-bark'); else { this.hits++; if (SORTS[n.foe.kind].heavy) u.learned('try-bark'); if (this.hits === 3) u.learned('try-light'); }
         break;
       case 'bark': this.sound('crack'); s.burst('chips', n.foe.x, n.foe.y + 1.1, n.foe.z, 2.4, 0.7); break;
-      case 'killed': this.sound('fall', n.foe); s.burst('leaves', n.foe.x, n.foe.y + SORTS[n.foe.kind].tall * 0.5, n.foe.z, n.foe.kind === 'stump' ? 2.4 : 1.6, 0.8); s.burst('paper', n.foe.x, n.foe.y + 0.8, n.foe.z, 1, 0.9); if (w.did('try-light') && w.did('try-dodge') && !w.foes.some((f) => f.awake)) u.teach('try-heavy'); break;
+      case 'killed': this.sound('fall', n.foe); s.burst('leaves', n.foe.x, n.foe.y + SORTS[n.foe.kind].tall * 0.5, n.foe.z, SORTS[n.foe.kind].heavy ? 2.4 : 1.6, 0.8); s.burst('paper', n.foe.x, n.foe.y + 0.8, n.foe.z, 1, 0.9); if (w.did('try-light') && w.did('try-dodge') && !w.foes.some((f) => f.awake)) u.teach('try-heavy'); break;
       // Things and people
       case 'near': break;
       case 'talk': this.speak(n.spot); break;
+      case 'read': this.halt(); this.s.browse = false; hear(this.ctx, 'page'); this.talk = new Talk(this.s, say(n.spot.what ?? 'board'), (TALK[n.spot.id] ?? []).map((l) => this.s.pick(l)), () => { this.talk = null; this.go(); }); break;
       case 'rested': this.sound('rest'); u.tell(say('rested')); s.ring('wave', h.x, h.y + 0.2, h.z, 0, 2.6, 0.7); this.save(); break;
       case 'found': this.sound('stamp'); u.tell(say('found') + '  ' + say(n.id)); break;
-      case 'chest': this.sound('chest'); s.got = 1.5; s.burst('paper', n.spot.x, w.yOf(n.spot) + 0.8, n.spot.z, 1, 1); this.sound('find', undefined, 0.8); u.card(n.what === 'stamps' ? 'stamp' : n.what === 'blade' ? 'do-heavy' : 'do-jump', say(n.what, n.n), say(n.what + 'Text')); this.save(); break;
+      case 'chest': this.sound('chest'); s.got = 1.5; s.burst('paper', n.spot.x, w.yOf(n.spot) + 0.8, n.spot.z, 1, 1); this.sound('find', undefined, 0.8); u.card(({ stamps: 'stamp', blade: 'do-heavy', post: 'letter' } as Record<string, string>)[n.what] ?? 'do-jump', say(n.what, n.n), say(n.what + 'Text', n.what === 'gust' ? this.s.key('dodge') : '')); this.save(); break;
       case 'gothorn': s.got = 1.8; this.sound('horn'); u.card('do-horn', say('gothorn'), say('gothornText', this.s.key('horn'))); this.save(); break;
       case 'bell': this.sound('bell', undefined, 1, 0.9 + n.n * 0.1); s.nudge(n.spot.id); s.ring('wave', n.spot.x, w.yOf(n.spot) + 1.4, n.spot.z, 0, 4, 0.7); u.tell(say('bells', n.n)); break;
       case 'bells-out': u.tell(say('bellsOut'), 3.5); break;
-      case 'opened': this.sound('gate'); if (n.id === 'gate-north') { this.endT = 4.2; const g = SPOTS.find((q) => q.id === n.id)!; for (let i = -1; i < 2; i++) s.burst('petal', g.x + i * 8, w.yOf(g) + 3, g.z - 2, 1.2, 2); } else u.tell(say('opened1'), 3.5); this.save(); break;
+      case 'opened': this.sound(n.id === 'fog' ? 'healed' : 'gate'); if (n.id === 'fog' || n.id === 'drained') u.tell(say('opened-' + n.id), 4.5); else if (n.id.startsWith('gate-')) { this.endT = 4.2; const g = SPOTS.find((q) => q.id === n.id)!; for (let i = -1; i < 2; i++) s.burst('petal', g.x + i * 8, w.yOf(g) + 3, g.z - 2, 1.2, 2); } else u.tell(say('opened1'), 3.5); this.save(); break;
       case 'heart': s.nudge(n.spot.id); s.burst('leaves', n.spot.x, w.yOf(n.spot) + 1.2, n.spot.z, 1.4, 0.5); this.sound(n.left < 0 ? 'bark' : 'smash'); if (n.left < 0) u.tell(say('guarded')); break;
       case 'healed': this.sound('healed'); for (let i = 0; i < 3; i++) s.burst('petal', n.spot.x + (i - 1) * 3, w.yOf(n.spot) + 1, n.spot.z + (i % 2) * 3, 1 + i * 0.4, 1.8); u.tell(say('healed'), 3.5); this.save(); break;
       case 'flit': { const q = w.strays.find((x) => x.spot.id === n.id); this.sound('bird', q); break; }
-      case 'caught': { const q = w.strays.find((x) => x.spot.id === n.id); if (q) s.burst('paper', q.x, q.y, q.z, 1.1, 0.8); this.sound('catch'); u.tell(say('stray', n.n)); this.save(); break; }
-      case 'seal': this.sound('find'); u.card('seal', say('seal'), say('sealText')); break;
+      case 'caught': { const q = w.strays.find((x) => x.spot.id === n.id); if (q) s.burst('paper', q.x, q.y, q.z, 1.1, 0.8); this.sound('catch'); u.tell(this.s.say('stray', n.n, w.strayed)); this.save(); break; }
+      case 'seal': this.sound('find'); u.card('seal', say('seal'), say(w.deeds.land === 1 ? 'sealText' : 'sealText2')); break;
+      // Slatemoor
+      case 'lamp': {
+        const o = n.spot, y = w.yOf(o) + 2.4; if (n.what === 'cold') { this.sound('bark', undefined, 0.5); u.tell(say('flameNone'), 3.5); break; }
+        s.burst('spark', o.x, y, o.z, 1.3, 0.5); this.sound('full'); if (n.what === 'take') { u.tell(say('flameHave', FLAME), 3); break; }
+        this.sound('bell', undefined, 0.8, 1.35 - n.left * 0.06); s.ring('wave', o.x, y, o.z, 0, 1.8, 0.7); if (n.left) u.tell(say('lampsLeft', n.left), 3); this.save(); break;
+      }
+      case 'flame-out': this.sound('fold'); if (!w.did('fog')) u.tell(say('flameOut')); break;
+      case 'sluice': this.sound('groan', undefined, 0.7, 0.9 + n.n * 0.1); this.sound('splash'); s.burst('dust', n.spot.x, w.yOf(n.spot) + 0.4, n.spot.z, 1.4, 0.6); if (n.n < 3) u.tell(say('sluices', n.n)); break;
+      case 'sluice-wrong': this.sound('slam'); u.tell(say('sluiceWrong'), 4.5); break;
+      case 'leave': this.travel(n.exit.to, n.exit.at); break;
     }
   }
+  /** Over the border: what was done goes along, the other land is built behind the curtain. */
+  private travel(to: number, at: { x: number; y: number; z: number; yaw: number }): void { this.halt(); this.s.browse = false; hear(this.ctx, 'page'); this.ctx.save.set('deeds', { ...this.world.keep(), land: to, ...at }); this.ctx.goto('play'); }
   help(): void { this.halt(); help(this.s, this.go); }
 }
 
@@ -177,7 +196,10 @@ export function playScene(): SceneDef {
     async enter(ctx, data) {
       play = null; const old = (data as { fresh?: boolean } | undefined)?.fresh ? null : ctx.save.get<Deeds | null>('deeds', null), curtain = new Screen(ctx); curtain.browse = false; const lid = cover(curtain);
       await ctx.time.wait(0.05);
-      const p = new Play(ctx, old ? { ...fresh(), ...old } : fresh()), h = p.world.hero; let n = 0;
+      const deeds: Deeds = old ? { ...fresh(), ...old } : fresh();
+      // The files of the other lands go, those of this one come.
+      ctx.release(Object.entries(LANDS).filter(([id]) => +id !== deeds.land).flatMap(([, l]) => l).filter((k) => MODELS[k])); await ctx.load(needs(deeds.land));
+      const p = new Play(ctx, deeds), h = p.world.hero; let n = 0;
       while (p.scene.work(h.x, h.z, 105)) if (++n % 3 === 0) await ctx.time.wait(0.001);
       p.start(); play = p; lid.lift();
     },

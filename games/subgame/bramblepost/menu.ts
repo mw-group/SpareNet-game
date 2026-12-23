@@ -3,14 +3,12 @@
 import type { Actor, Ctx, SceneDef } from '../../../engine/api/core';
 import type { ParticleDef } from '../../../engine/api/fx';
 import { L, Panel, Screen } from './kit';
-import { CREAM, DUST, GOLD, INK, LATER, RED } from './look';
+import { CREAM, DUST, GOLD, INK, needs, RED } from './look';
 import { SPOTS } from './things';
-import { PRICE, type Deeds, type World } from './world';
+import { LETTERS, PRICE, type Deeds, type World } from './world';
 
 const petals: ParticleDef = { look: 'paper', life: [7, 11], area: 700, speed: [18, 46], angle: 20, spread: 40, gravity: -3, size: [9, 13], color: ['#fff6e0', '#ffffff', '#ffd9a0'], pickColor: true, alpha: [0, 0.8, 0.7, 0], spin: [-60, 60] };
 
-/** Fetched once: later visits to the title find everything there. */
-let fetched: Promise<void> | null = null, there = false;
 export function titleScene(): SceneDef {
   let s: Screen, bg: Actor, leaving = false, wind = 0;
   return {
@@ -23,12 +21,12 @@ export function titleScene(): SceneDef {
         if (leaving) return; leaving = true; s.browse = false;
         for (const b of ctx.world.find('button')) b.visible = false;
         const wait = s.text(x, -60, s.say('opening'), 28, CREAM, 10);
-        void load(ctx).then(() => { if (wait.alive) ctx.goto('play', { fresh }); });
+        void ctx.load(needs(fresh ? 1 : (old?.land ?? 1))).then(() => { if (wait.alive) ctx.goto('play', { fresh }); });
       };
       let y = 46; const put = (label: string, kind: 'red' | 'blue' | 'paper', tag: string, fn: () => void): void => { s.button(x, y, 330, 84, s.say(label), kind, tag, 10, fn); y -= 100; };
       if (old) { put('goOn', 'red', 'go', () => go(false)); put('fresh', 'blue', 'fresh', () => sure(s, () => go(true))); } else put('start', 'red', 'go', () => go(true));
       put('help', 'paper', 'help', () => help(s));
-      void load(ctx);
+      void ctx.load(needs(old?.land ?? 1));
     },
     update(ctx, dt) {
       // The picture moves a little, as if one breathed.
@@ -37,8 +35,6 @@ export function titleScene(): SceneDef {
     },
   };
 }
-function load(ctx: Ctx): Promise<void> { return there ? Promise.resolve() : (fetched ??= ctx.load(LATER).then(() => { there = true; })); }
-
 function sure(s: Screen, yes: () => void): void {
   const p = new Panel(s, 640, 340, s.say('fresh'), () => p.close());
   p.text(0, 24, s.say('freshSure'), 28, INK, 520); p.button(-140, -84, 240, 80, s.say('back'), 'paper', 'back', () => p.close()); p.button(140, -84, 240, 80, s.say('start'), 'red', 'yes', () => { p.close(); yes(); });
@@ -66,7 +62,7 @@ const SIDE = 580;
 /** The land on paper: 400 metres are SIDE wide. */
 export function chart(s: Screen, w: World, close: () => void, travel: (id: string) => void): Panel {
   const p = new Panel(s, 1200, 690, '', () => { p.close(); close(); }), mx = -268, k = SIDE / 400, h = w.hero, d = w.deeds, safe = !w.foes.some((f) => f.awake && Math.hypot(f.x - h.x, f.z - h.z) < 20);
-  p.pic('map', mx, 0, SIDE / 600);
+  p.pic(d.land === 1 ? 'map' : 'map' + d.land, mx, 0, SIDE / 600);
   const at = (q: { x: number; z: number }): [number, number] => [mx + q.x * k, q.z * k], goal = w.goal, x = 330;
   for (const q of SPOTS) {
     const [px, py] = at(q);
@@ -78,8 +74,8 @@ export function chart(s: Screen, w: World, close: () => void, travel: (id: strin
   const [hx, hy] = at(h), me = p.pic('m-hero', hx, hy, 0.62, 5); me.angle = -h.yaw;
   p.sign(x, 268, s.say('map'), 44, INK);
   p.text(x, 204, s.say(goal.key), 25, RED, 400);
-  const letters = 4 - d.bag.length, met = w.did('odila'), hearts = ['heart-wood', 'heart-hill', 'heart-shore'].filter((q) => w.did(q)).length, minutes = Math.floor(d.time / 60);
-  const rows: [string, string, string][] = [['letter', s.say('letters'), met ? `${letters} / 4` : '0 / 4'], ['bird', s.say('strays'), `${w.caught} / 12`], ['do-heavy', s.say('hearts'), `${hearts} / 3`], ['do-jump', s.say('ribbons'), `${d.ribbons} / 3`], ['stamp', s.say('time'), `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, '0')}`]];
+  const mine = LETTERS[d.land], letters = mine.filter((q) => w.did('letter-' + q)).length, all = SPOTS.filter((q) => q.kind === 'heart'), hearts = all.filter((q) => w.did(q.id)).length, minutes = Math.floor(d.time / 60);
+  const rows: [string, string, string][] = [['letter', s.say('letters'), `${letters} / ${mine.length}`], ['bird', s.say('strays'), `${w.caught} / ${w.strayed}`], ['do-heavy', s.say('hearts'), `${hearts} / ${all.length}`], ['do-jump', s.say('ribbons'), `${d.ribbons} / ${w.did('land-2') ? 4 : 3}`], ['stamp', s.say('time'), `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, '0')}`]];
   rows[4][0] = 'm-box';
   rows.forEach(([icon, name, n], i) => { const y = 124 - i * 52; p.pic(icon, x - 184, y, icon === 'm-box' ? 0.6 : 0.44); p.left(x - 150, y, name, 26, INK, 230); p.sign(x + 150, y, n, 27, INK); });
   p.text(x, -172, s.say(safe ? 'mapHint' : 'mapFight'), 22, DUST, 400);
@@ -100,9 +96,9 @@ export function broken(s: Screen, up: () => void): void {
 }
 
 export function onward(s: Screen, w: World, close: () => void): void {
-  const end = (): void => { p.close(); close(); }, p = new Panel(s, 860, 470, s.say('end'), end);
-  p.text(0, 62, s.say('endText'), 28, INK, 720);
-  p.pic('letter', -190, -62, 0.6); p.sign(-116, -62, `${4 - w.deeds.bag.length} / 4`, 30, INK); p.pic('bird', 90, -62, 0.6); p.sign(172, -62, `${w.caught} / 12`, 30, INK);
+  const n = w.deeds.land === 1 ? '' : w.deeds.land, mine = LETTERS[w.deeds.land], end = (): void => { p.close(); close(); }, p = new Panel(s, 860, 470, s.say('end' + n), end);
+  p.text(0, 62, s.say('endText' + n), 28, INK, 720);
+  p.pic('letter', -190, -62, 0.6); p.sign(-116, -62, `${mine.filter((q) => w.did('letter-' + q)).length} / ${mine.length}`, 30, INK); p.pic('bird', 90, -62, 0.6); p.sign(172, -62, `${w.caught} / ${w.strayed}`, 30, INK);
   p.button(0, -148, 300, 84, s.say('walkOn'), 'red', 'on', end);
 }
 

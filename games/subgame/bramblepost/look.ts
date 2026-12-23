@@ -10,18 +10,25 @@ export const INK = '#3d2a24', CREAM = '#fff6e0', GOLD = '#ffd25a', RED = '#c23a2
 export const SIZES: Record<string, [width: number, height: number]> = {
   seal: [96, 96], 'seal-off': [96, 96], stamp: [96, 96], letter: [96, 96], bird: [96, 96], 'btn-map': [96, 96], 'btn-menu': [96, 96],
   'do-jump': [96, 96], 'do-light': [96, 96], 'do-dodge': [96, 96], 'do-heavy': [96, 96], 'do-horn': [96, 96], 'do-use': [96, 96],
-  'm-box': [64, 64], 'm-hero': [64, 64], 'm-goal': [64, 64], title: [1280, 720], map: [600, 600],
+  'm-box': [64, 64], 'm-hero': [64, 64], 'm-goal': [64, 64], title: [1280, 720], map: [600, 600], map2: [600, 600], mist: [256, 256],
 };
 const OTHER = ['btn-red', 'btn-blue', 'btn-paper', 'panel', 'plate', 'talk', 'grain', 'waves', 'shadow', 'cloud-a', 'cloud-b', 'cloud-c'];
 export const IMAGES: Record<string, string> = {};
 for (const n of [...Object.keys(SIZES), ...OTHER]) IMAGES[n] = n + '.png';
 
 export const MODELS: Record<string, string> = {};
-const names = 'hero odila tobit pim hanne runa ansgar maren thornling stump kite horn oak pine birch old bush fern reed wheat cabbage tuft mead briar dummy flower-a flower-b flower-c snag rock-a rock-b rock-c house-a house-b house-c station mill sails tower light wall-long wall-low wall-end pillar stub plinth hall hall-roof menhir well cart stall fence hut crate hay letterbox sign bridge pier chest chest-open bell bell-cup heart bloom door-hall gate bird wing far-oak far-pine far-birch far-snag far-house-a far-house-b far-house-c';
-for (const n of names.split(' ')) MODELS[n] = n + '.glb';
-for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) for (const l of 'amb') MODELS[`land-${i}${j}${l}`] = `land-${i}${j}${l}.glb`;
-/** Not needed for the title: fetched while it is shown. */
-export const LATER = [...Object.keys(MODELS), 'grain', 'waves', 'shadow', 'map', 'cloud-a', 'cloud-b', 'cloud-c'];
+const add = (list: string): string[] => list.split(' ').map((n) => { MODELS[n] = n + '.glb'; return n; });
+const tiles = (tag: string): string[] => { const out: string[] = []; for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) for (const l of 'amb') out.push(`land${tag}-${i}${j}${l}`); return add(out.join(' ')); };
+/** What every land needs. */
+const COMMON = [...add('hero thornling kite horn fern reed tuft briar snag rock-a rock-b rock-c pier fence sign hay chest chest-open letterbox heart bloom gate bird wing far-snag'), 'grain', 'waves', 'shadow', 'cloud-a', 'cloud-b', 'cloud-c'];
+/** What only one land needs; it is given back on the way into another. */
+export const LANDS: Record<number, string[]> = {
+  1: ['map', ...tiles(''), ...add('odila tobit pim hanne runa ansgar maren stump oak pine birch old bush wheat cabbage mead dummy flower-a flower-b flower-c house-a house-b house-c station mill sails tower light wall-long wall-low wall-end pillar stub plinth hall hall-roof menhir well cart stall hut crate bridge bell bell-cup door-hall far-oak far-pine far-birch far-house-a far-house-b far-house-c')],
+  2: ['map2', 'mist', ...tiles('2'), ...add('m2-berthe m2-ebba m2-nils m2-orlo m2-goat m2-crab m2-lantern m2-spark m2-house-a m2-house-b m2-winder m2-wheel m2-mouth m2-tub m2-tub-full m2-rail m2-crane m2-saw m2-gatepost m2-slab-a m2-slab-b m2-slab-c m2-heap m2-peat m2-lamp m2-flame m2-gorse m2-bent m2-heather-a m2-heather-b m2-cotton m2-wall-long m2-wall-low m2-wall-end m2-pier m2-trough m2-sluice m2-sluice-wheel m2-board m2-pump m2-beam m2-far-house-a m2-far-house-b m2-far-bent m2-far-slab m2-far-winder')],
+};
+/** Not needed for the title: fetched while it is shown, or on the way into a land. */
+export const needs = (land: number): string[] => [...COMMON, ...(LANDS[land] ?? LANDS[1])];
+export const LATER = [...COMMON, ...Object.values(LANDS).flat()];
 
 /** The files hold three pixels for every pixel on screen. */
 const cut = (l: number, t: number, r: number, b: number): [number, number, number, number] => [l * 3, t * 3, r * 3, b * 3];

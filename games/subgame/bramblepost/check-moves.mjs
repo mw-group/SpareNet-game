@@ -1,6 +1,6 @@
 // Plays the moves of Bramblepost without a picture: node check-moves.mjs
 import { registerHooks } from 'node:module';
-registerHooks({ resolve: (s, c, next) => next(/^\.\/[a-z-]+$/.test(s) ? s + '.ts' : s, c) });
+registerHooks({ resolve: (s, c, next) => next(/^\.\/[a-z0-9-]+$/.test(s) ? s + '.ts' : s, c) });
 const { World, fresh, still } = await import('./world.ts');
 const { Ground } = await import('./land.ts'); const ground = new Ground();
 let bad = 0; const ok = (name, good, more = '') => { if (!good) bad++; console.log((good ? 'ok   ' : 'FAIL ') + name, more); };

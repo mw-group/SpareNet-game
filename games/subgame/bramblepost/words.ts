@@ -1,5 +1,9 @@
 // Bramblepost, every word on the screen in English, Japanese and Chinese. What people say stands in talk.ts.
 
+import { WORDS3 } from './words3';
+import { WORDS4 } from './words4';
+import { WORDS5 } from './words5';
+
 export type Lang = 'en' | 'ja' | 'zh';
 export type Line = [en: string, ja: string, zh: string];
 export const pick = (line: Line, lang: Lang): string => line[lang === 'en' ? 0 : lang === 'ja' ? 1 : 2];
@@ -26,10 +30,21 @@ export const WORDS: Record<string, Line> = {
   'goal-bells': ['Ring all three bells of the old sorting house', '古い仕分け所の鐘を三つとも鳴らす', '敲响旧分拣所的三口钟'],
   'goal-hall': ['Look inside the sorting hall', '仕分け所の広間へ入る', '进分拣大厅看看'],
   'goal-gate': ['Blow the horn before the bramble wall in the north', '北のいばらの壁の前でラッパを吹く', '到北边的荆棘墙前吹响邮号'],
+  'goal-north': ['Follow the road north, through the broken brambles', '北の道を、開いたいばらの先へ', '沿着北路，穿过敞开的荆棘'],
+  'goal-berthe': ['Look for somebody in the slate village', '石板の村で人を探す', '到石板村里找人打听'],
+  'goal-orlo': ['Visit the lamp keeper at the edge of the bog', '沼のほとりの灯守を訪ねる', '拜访沼泽边的守灯人'],
+  'goal-lamps': ['Carry the flame from lamp to lamp through the fog', '灯から灯へ、霧の中を火を運ぶ', '带着火苗，一盏一盏点亮雾里的灯'],
+  'goal-winder': ['Climb the winding tower and fetch the lost post bag', '巻き上げ塔に登り、失われた郵便かばんを取る', '爬上卷扬塔，取回遗落的邮包'],
+  'goal-letter-berthe': ['Bring Berthe her letter', 'ベルテに手紙を届ける', '把信交给贝尔特'],
+  'goal-sluices': ['Open the sluices of the pump house: west, east, middle', '揚水場の水門を開ける：西、東、真ん中', '打开水泵房的水闸：西、东、中间'],
+  'goal-mine': ['Look into the mouth of the mine, down in the quarry', '採石場の底、坑道の入口を調べる', '到采石坑底，看看矿洞口'],
+  'goal-gorge': ['Glide over the gorge and blow the horn on the far side', '峡谷を凧で越え、向こう側でラッパを吹く', '乘风筝越过峡谷，在对岸吹响邮号'],
   'goal-letters': ['Deliver the letters in your bag', 'かばんの手紙を届ける', '把包里的信送到'],
   'goal-free': ['Look for what the land still hides', 'この土地に眠るものを探す', '找找这片土地还藏着什么'],
   // What the hand can do
   person: ['Talk', '話す', '说话'], letterbox: ['Rest and keep', '休んで記録', '休息并保存'], chest: ['Open', '開ける', '打开'], horn: ['Take', '取る', '拿起'],
+  read: ['Read', '読む', '看看'], board: ['A board', '立て札', '木牌'], leaf: ['A leaf of paper', '紙切れ', '一张纸'], look: ['Looked at closely', 'よく見ると', '仔细一看'],
+  lampTake: ['Take a flame', '火をもらう', '取火'], lampLight: ['Light the lamp', '灯をともす', '点灯'], lampCold: ['A cold lamp', '消えた灯', '熄灭的灯'], sluice: ['Open the sluice', '水門を開ける', '打开水闸'],
   // Things found
   gothorn: ['The post horn', '郵便ラッパ', '邮号'],
   gothornText: ['#: blow it. It throws brambles back, wakes bells and bursts the bark of stumps.', '#で吹く。いばらを吹き飛ばし、鐘を起こし、切り株の樹皮を割る。', '按#吹响。它能吹退荆棘、唤醒大钟、震碎树桩的硬皮。'],
@@ -39,9 +54,23 @@ export const WORDS: Record<string, Line> = {
   ribbonText: ['The bag sits better: more breath for climbing, gliding and swimming.', 'かばんが体になじむ。登る、滑空する、泳ぐための息が増えた。', '邮包背得更稳：攀爬、滑翔、游泳的体力增加了。'],
   stamps: ['# postage stamps', '切手 # 枚', '# 张邮票'],
   stampsText: ['Hanne in the village takes them for sharpening your blade.', '村のハンネに渡すと刃を研いでくれる。', '村里的汉娜收邮票，帮你磨刀。'],
+  post: ['A post bag, ten years old', '十年前の郵便かばん', '十年前的邮包'],
+  postText: ['Four letters, dry as on the first day: for Berthe, Orlo, Ebba and Nils.', '手紙が四通、少しも濡れていない。ベルテ、オルロ、エッバ、ニルス宛て。', '四封信，一点没受潮：给贝尔特、奥洛、艾芭和尼尔斯。'],
+  gust: ['Jorun’s clasp', 'ヨルンの留め金', '约伦的扣环'],
+  gustText: ['Once in every flight, #: the kite catches a gust and shoots ahead.', '滑空中に一度だけ、#で突風をつかみ、前へ飛び出す。', '每次滑翔可用一次：按#，风筝抓住一阵强风向前冲。'],
+  // Slatemoor: lamps, sluices
+  flameHave: ['The flame lives # seconds. Quick, to the next lamp', '火は # 秒もつ。次の灯へ急ごう', '火苗能撑 # 秒，快去下一盏灯'],
+  flameNone: ['It needs a flame. Fetch one from a lamp that burns', '火が要る。燃えている灯からもらおう', '需要火苗。去亮着的灯那里取'],
+  flameOut: ['The flame has gone out', '火が消えた', '火苗熄灭了'],
+  lampsLeft: ['The lamp burns. Still dark: #', '灯がともった。残り # つ', '灯亮了，还剩 # 盏'],
+  'opened-fog': ['The fog lifts. The tower can be seen', '霧が晴れた。塔が見える', '雾散了，看得见塔了'],
+  sluices: ['Sluice # of 3', '水門 # / 3', '水闸 # / 3'],
+  sluiceWrong: ['They all fall shut. West, then east, then the middle', '水門がすべて閉じた。西、東、真ん中の順に', '闸门全落下了。先西，再东，最后中间'],
+  'opened-drained': ['The pump is running. The quarry falls dry', 'ポンプが動きだした。採石場の水が引いていく', '水泵转起来了，采石坑的水在退'],
   seal: ['One more wax seal', '封蝋がひとつ増えた', '多了一枚封蜡'],
   sealText: ['Four stray letters are home again. You can bear one more blow.', 'はぐれ手紙が四通戻った。もう一撃多く耐えられる。', '四封走失的信回来了，你能多挨一下。'],
-  stray: ['Stray letter # of 12', 'はぐれ手紙 # / 12', '走失的信 # / 12'],
+  sealText2: ['Eight stray letters are home again. You can bear one more blow.', 'はぐれ手紙が八通戻った。もう一撃多く耐えられる。', '八封走失的信回来了，你能多挨一下。'],
+  stray: ['Stray letter # of @', 'はぐれ手紙 # / @', '走失的信 # / @'],
   found: ['Letterbox found', 'ポストを見つけた', '发现邮筒'],
   rested: ['Rested. Your journey is kept.', 'ひと休み。旅を記録した。', '休息好了，旅程已保存。'],
   bells: ['# of 3 bells ring', '鐘 # / 3', '钟声 # / 3'],
@@ -65,9 +94,12 @@ export const WORDS: Record<string, Line> = {
   mapFight: ['No travelling while brambles are after you', '追われている間は移動できない', '被荆棘怪追赶时不能移动'],
   letters: ['Letters', '手紙', '信件'], strays: ['Stray letters', 'はぐれ手紙', '走失的信'], hearts: ['Bramble hearts', 'いばらの心臓', '荆棘之心'], ribbons: ['Ribbons', 'リボン', '丝带'], time: ['Time', '時間', '时间'],
   'box-station': ['Hill post office', '丘の郵便局', '山坡邮局'], 'box-village': ['Mill village', '粉ひきの村', '磨坊村'], 'box-top': ['Tower crag', '塔の岩山', '高塔岩'], 'box-light': ['Lighthouse', '灯台', '灯塔'], 'box-sorting': ['Old sorting house', '古い仕分け所', '旧分拣所'], 'box-shepherd': ['Shepherd’s hut', '羊飼いの家', '牧羊人小屋'], 'box-gate': ['North road', '北の道', '北路'],
+  'box2-moor': ['Slate village', '石板の村', '石板村'], 'box2-orlo': ['Lamp keeper’s hut', '灯守の小屋', '守灯人小屋'], 'box2-winder': ['Winding tower', '巻き上げ塔', '卷扬塔'], 'box2-goats': ['Goat pasture', '山羊の牧場', '山羊牧场'], 'box2-pump': ['Pump house', '揚水場', '水泵房'], 'box2-peat': ['Peat cutting', '泥炭掘り場', '泥炭场'], 'box2-brink': ['Edge of the gorge', '峡谷の縁', '峡谷边'],
   // End of the first land
   end: ['The road goes on', '道は続く', '路还在向前'],
-  endText: ['Behind the brambles lies the next valley, and a fifth letter. This land stays open: whoever still waits here is waiting for you.', 'いばらの向こうには次の谷と、五通目の手紙。この土地はまだ開いている。待っている人のところへ。', '荆棘后面是下一座山谷，还有第五封信。这片土地仍然开放：还在等信的人，正等着你。'],
+  endText: ['The road north leads to Slatemoor. Set out whenever you like; you can come back at any time. Whoever still waits for a letter here is waiting for you.', '北の道はスレートムーアへ続く。いつ出発してもいいし、いつでも戻れる。ここで手紙を待つ人も、まだあなたを待っている。', '北边的路通往石板荒原。想什么时候出发都行，也随时可以回来。这里还在等信的人，正等着你。'],
+  end2: ['Over the gorge', '峡谷の向こう', '越过峡谷'],
+  endText2: ['From up here one sees the sea. The road to the coast is not open yet. Until then Slatemoor is yours, and so is the first valley.', 'ここからは海が見える。海岸への道はまだ開いていない。それまでは、この荒れ野も最初の谷も自由に歩ける。', '从这儿能望见大海。通往海岸的路还没有开放。在那之前，石板荒原和第一座山谷都随你走。'],
   walkOn: ['Walk on', 'もう少し歩く', '继续走走'],
   // First steps: # is the key, the button or the place on the screen
   'try-move': ['Walk: #    Look around: @', '歩く：#　見回す：@', '走动：#　环顾：@'],
@@ -77,6 +109,8 @@ export const WORDS: Record<string, Line> = {
   'try-dodge': ['Dodge: #, when the ground turns red', 'かわす：#　地面が赤くなったら', '闪避：#　地面变红的时候'],
   'try-heavy': ['Hold # and let go: a blow all around', '#を長押しして離すと回転斬り', '按住#再松开：回旋斩'],
   'try-bark': ['Bark stops the blade. Strike from behind, or strike heavy: #', '樹皮は刃を弾く。後ろから斬るか、重い一撃：#', '硬皮会弹开刀刃。绕到背后，或者重击：#'],
+  'try-gust': ['In the air, #: one gust ahead', '空中で#：一度だけ突風', '在空中按#：一次冲风'],
+  'try-parry': ['A flying light can be struck back: #', '飛んでくる光は打ち返せる：#', '飞来的光球可以打回去：#'],
   'try-sprint': ['Keep # held while walking: run', '歩きながら#を押し続けると走る', '走动时按住#：快跑'],
   // How to play
   help1: ['Walk wherever you like. Every place you can see can be reached.', 'どこへでも行ける。見える場所にはすべてたどり着ける。', '想去哪就去哪，看得见的地方都能走到。'],
@@ -91,4 +125,6 @@ export const WORDS: Record<string, Line> = {
   click: ['Click to look around with the mouse', 'クリックするとマウスで見回せる', '点一下，就能用鼠标环顾'],
   north: ['N', '北', '北'], east: ['E', '東', '东'], south: ['S', '南', '南'], west: ['W', '西', '西'],
   odila: ['Odila', 'オディラ', '奥蒂拉'], tobit: ['Tobit', 'トビト', '托比特'], pim: ['Pim', 'ピム', '皮姆'], hanne: ['Hanne', 'ハンネ', '汉娜'], runa: ['Runa', 'ルーナ', '露娜'], ansgar: ['Ansgar', 'アンスガー', '安斯加'], maren: ['Maren', 'マーレン', '玛伦'],
+  berthe: ['Berthe', 'ベルテ', '贝尔特'], orlo: ['Orlo', 'オルロ', '奥洛'], ebba: ['Ebba', 'エッバ', '艾芭'], nils: ['Nils', 'ニルス', '尼尔斯'], pepper: ['Pepper', 'ペッパー', '胡椒'],
 };
+Object.assign(WORDS, WORDS3, WORDS4, WORDS5);

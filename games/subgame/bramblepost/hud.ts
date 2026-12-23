@@ -7,16 +7,16 @@ import { SORTS } from './foes';
 import { L, type Screen } from './kit';
 import { CREAM, GOLD, INK, RED } from './look';
 import { SPOTS, type Spot } from './things';
-import type { World } from './world';
+import { FLAME, type World } from './world';
 
 const DEG = 180 / Math.PI, STRIP = 430, TOP = 326;
 /** First steps: what the player learns, in this order when there is room. */
-const STEPS: Record<string, string> = { 'try-move': 'move', 'try-jump': 'jump', 'try-light': 'light', 'try-dodge': 'dodge', 'try-heavy': 'heavy', 'try-bark': 'heavy', 'try-climb': 'move', 'try-sprint': 'dodge' };
+const STEPS: Record<string, string> = { 'try-move': 'move', 'try-jump': 'jump', 'try-light': 'light', 'try-dodge': 'dodge', 'try-heavy': 'heavy', 'try-bark': 'heavy', 'try-climb': 'move', 'try-sprint': 'dodge', 'try-gust': 'dodge', 'try-parry': 'light' };
 
 export class Hud {
   private s: Screen; private w: World; private stage: Stage3D;
   private seals: Actor[] = []; private stamps: Actor; private purse: Actor; private had = -1; private purseT = 0;
-  private breathBack: Actor; private breath: Actor; private breathA = 0;
+  private breathBack: Actor; private breath: Actor; private breathA = 0; private flameBack: Actor; private flame: Actor;
   private strip: Actor; private ways: { a: Actor; yaw: number }[] = []; private star: Actor; private goalMark: Actor; private envelopes: Actor[] = []; private boxes: Actor[] = [];
   private goalPlate: Actor; private goal: Actor; private goalT = 14; private goalKey = ''; private stood = 0;
   private hand: Actor; private handIcon: Actor; private handText: Actor;
@@ -29,9 +29,10 @@ export class Hud {
   constructor(s: Screen, w: World, stage: Stage3D, map: () => void, menu: () => void, use: () => void) {
     this.s = s; this.w = w; this.stage = stage; const keep = (a: Actor): Actor => { this.all.push(a); return a; };
     this.veil = s.box(0, 0, 2600, 1200, '#c2302a', L.mark - 2); this.veil.alpha = 0;
-    for (let i = 0; i < 8; i++) { const a = keep(s.pic('seal', -596 + i * 46, 322, L.hud, 0.48)); this.seals.push(a); }
+    for (let i = 0; i < 11; i++) { const a = keep(s.pic('seal', -596 + i * 46, 322, L.hud, 0.48)); this.seals.push(a); }
     this.purse = keep(s.pic('stamp', -596, 272, L.hud, 0.42)); this.stamps = keep(s.left(-570, 272, '0', 28, CREAM, L.hud, 120));
     this.breathBack = s.box(0, 0, 14, 84, '#2a1b1ccc', L.mark, 6); this.breath = s.box(0, 0, 8, 78, '#8fd45c', L.mark + 1, 3);
+    this.flameBack = s.box(0, 0, 14, 84, '#2a1b1ccc', L.mark, 6); this.flame = s.box(0, 0, 8, 78, '#ffb648', L.mark + 1, 3);
     this.strip = keep(s.plate(0, TOP, STRIP + 60, 46, L.hud));
     for (const [k, yaw] of [['north', 0], ['east', 90], ['south', 180], ['west', 270]] as const) this.ways.push({ a: keep(s.sign(0, TOP, s.say(k), 24, CREAM, L.hud + 1)), yaw });
     for (let i = 0; i < 7; i++) this.boxes.push(keep(s.pic('m-box', 0, TOP, L.hud + 1, 0.42)));
@@ -82,15 +83,17 @@ export class Hud {
     const { s, w } = this, h = w.hero, d = w.deeds;
     if (shown !== this.wasShown) { this.wasShown = shown; for (const a of this.all) a.visible = shown; this.beat = false; }
     this.veilA = Math.max(0, this.veilA - dt * 0.35); this.veil.alpha = this.veilA; this.veil.visible = this.veilA > 0;
-    if (!shown) { for (const a of [this.breathBack, this.breath, this.goalMark, this.goalPlate, this.goal, this.hand, this.handIcon, this.handText, this.note, this.noteText, this.step, this.stepText, ...this.bars.flatMap((b) => [b.back, b.fill])]) a.visible = false; for (const a of this.cards) a.visible = false; return; }
+    if (!shown) { for (const a of [this.breathBack, this.breath, this.flameBack, this.flame, this.goalMark, this.goalPlate, this.goal, this.hand, this.handIcon, this.handText, this.note, this.noteText, this.step, this.stepText, ...this.bars.flatMap((b) => [b.back, b.fill])]) a.visible = false; for (const a of this.cards) a.visible = false; return; }
     for (const a of this.cards) a.visible = true;
     // Seals, stamps.
-    this.seals.forEach((a, i) => { a.visible = i < h.most; const on = i < h.seals; if (a.state.on !== on) { a.state.on = on; a.setImage(on ? 'seal' : 'seal-off'); } });
+    this.seals.forEach((a, i) => { a.visible = i < h.most; a.x = -596 + i * Math.min(46, 330 / (h.most - 1)); const on = i < h.seals; if (a.state.on !== on) { a.state.on = on; a.setImage(on ? 'seal' : 'seal-off'); } });
     if (this.had !== d.stamps) { if (this.had >= 0) this.purseT = 0.3; this.had = d.stamps; s.set(this.stamps, String(d.stamps)); }
     this.purseT = Math.max(0, this.purseT - dt); const big = 1 + Math.sin((this.purseT / 0.3) * Math.PI) * 0.2; this.purse.scaleX = this.purse.scaleY = big;
     // Breath stands beside the courier while it is not full.
     this.breathA = Math.max(0, Math.min(1, this.breathA + (h.breath < h.lungs - 0.5 ? dt * 6 : -dt * 2))); const long = h.lungs / 160, k = h.breath / h.lungs;
     if (this.breathA > 0 && this.over(this.breathBack, h.x, h.y + 1.15, h.z, 58)) { const b = this.breathBack, f = this.breath, full = 78 * long; b.scaleY = (full + 6) / 84; b.alpha = this.breathA; f.visible = true; f.x = b.x; f.scaleY = Math.max(0.02, k * long); f.y = b.y - (full * (1 - k)) / 2; f.alpha = this.breathA; const c = h.tired || k < 0.25; if (f.state.low !== c) { f.state.low = c; f.kill(); this.breath = s.box(f.x, f.y, 8, 78, c ? '#ff8a4a' : '#8fd45c', L.mark + 1, 3); this.breath.state.low = c; } } else this.breathBack.visible = this.breath.visible = false;
+    // The flame in the hand burns down on the other side.
+    if (w.flame > 0 && this.over(this.flameBack, h.x, h.y + 1.15, h.z, -58)) { const k2 = w.flame / FLAME, b = this.flameBack; this.flame.visible = true; this.flame.x = b.x; this.flame.scaleY = Math.max(0.02, k2); this.flame.y = b.y - 39 * (1 - k2); } else this.flameBack.visible = this.flame.visible = false;
     // Directions, in every second frame.
     const goal = w.goal, to = goal.spot ? SPOTS.find((q) => q.id === goal.spot)! : null; this.beat = !this.beat;
     if (this.beat) this.directions(heading, to);
@@ -100,7 +103,7 @@ export class Hud {
     const g = Math.min(1, this.goalT * 2, Math.max(0, 1 - this.noteT * 3)); this.goalPlate.visible = this.goal.visible = g > 0; this.goalPlate.alpha = this.goal.alpha = g;
     // What the hand can do here.
     const n = w.near, free = !this.cards.length; this.hand.visible = this.handIcon.visible = this.handText.visible = !!n && free;
-    if (n) { const what = s.say(n.kind), t = s.ctx.input.device === 'touch' ? what : `${s.key('use')}   ${what}`; s.set(this.handText, t); this.fitPlate(this.hand, 'hand', t + '......', 28); const wide = this.hand.width * 0.5; this.handIcon.x = -Math.min(170, Math.max(70, wide - 34)); this.handText.x = 22; }
+    if (n) { const what = s.say(w.handOf(n)), t = s.ctx.input.device === 'touch' ? what : `${s.key('use')}   ${what}`; s.set(this.handText, t); this.fitPlate(this.hand, 'hand', t + '......', 28); const wide = this.hand.width * 0.5; this.handIcon.x = -Math.min(170, Math.max(70, wide - 34)); this.handText.x = 22; }
     // Lines, cards, first steps.
     this.noteT = Math.max(0, this.noteT - dt); const q = Math.min(1, this.noteT * 3); this.note.visible = this.noteText.visible = q > 0; this.note.alpha = this.noteText.alpha = q;
     if (this.cards.length) { this.cardT -= dt; if (this.cardT < 0.3) for (const a of this.cards) a.alpha = Math.max(0, this.cardT / 0.3); if (this.cardT <= 0) { for (const a of this.cards) a.kill(); this.cards = []; } } else if (this.queue.length) this.showCard();

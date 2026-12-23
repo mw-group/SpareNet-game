@@ -4,24 +4,26 @@
 import { apart, STEP, turnTo, type Hero, type Place } from './hero';
 import type { FoeKind } from './things';
 
-export interface Sort { wide: number; tall: number; hp: number; bark: number; pace: number; sight: number; stamps: number }
+export interface Sort { wide: number; tall: number; hp: number; bark: number; pace: number; sight: number; stamps: number; /** Slow and strong, with bark or slate before it. */ heavy?: boolean; /** Hangs in the air a little above ground and water. */ floats?: boolean }
 export const SORTS: Record<FoeKind, Sort> = {
   thornling: { wide: 0.45, tall: 0.9, hp: 3, bark: 0, pace: 4.1, sight: 13, stamps: 1 },
-  stump: { wide: 0.85, tall: 2.1, hp: 9, bark: 4, pace: 1.7, sight: 14, stamps: 4 },
+  stump: { wide: 0.85, tall: 2.1, hp: 9, bark: 4, pace: 1.7, sight: 14, stamps: 4, heavy: true },
+  crab: { wide: 0.95, tall: 1.5, hp: 8, bark: 5, pace: 2.4, sight: 14, stamps: 4, heavy: true },
+  lantern: { wide: 0.42, tall: 1.8, hp: 3, bark: 0, pace: 3.3, sight: 17, stamps: 2, floats: true },
 };
-export type FoeState = 'idle' | 'stroll' | 'notice' | 'seek' | 'wind' | 'leap' | 'sweep' | 'stomp' | 'rest' | 'hit' | 'dazed' | 'home' | 'dead';
-export type FoeNews = { t: 'notice' | 'wind' | 'pounce' | 'sweep' | 'stomp' | 'thud'; foe: Foe } | { t: 'strike'; foe: Foe; hurt: number };
+export type FoeState = 'idle' | 'stroll' | 'notice' | 'seek' | 'wind' | 'leap' | 'sweep' | 'stomp' | 'throw' | 'rest' | 'hit' | 'dazed' | 'home' | 'dead';
+export type FoeNews = { t: 'notice' | 'wind' | 'pounce' | 'sweep' | 'stomp' | 'throw' | 'thud'; foe: Foe } | { t: 'strike'; foe: Foe; hurt: number };
 
 const DEG = 180 / Math.PI;
 export class Foe {
-  x: number; y = 0; z: number; vx = 0; vy = 0; vz = 0; yaw: number; hp: number; bark: number; state: FoeState = 'idle'; t = 0; wait: number; air = false; act: 'leap' | 'sweep' | 'stomp' = 'leap'; struck = false; walked = 0; side = 1; blowId = -1; goneFor = 0;
+  x: number; y = 0; z: number; vx = 0; vy = 0; vz = 0; yaw: number; hp: number; bark: number; state: FoeState = 'idle'; t = 0; wait: number; air = false; act: 'leap' | 'sweep' | 'stomp' | 'throw' = 'leap'; struck = false; walked = 0; side = 1; blowId = -1; goneFor = 0;
   id: number; kind: FoeKind; nest: string; home: { x: number; z: number };
   constructor(id: number, kind: FoeKind, nest: string, x: number, z: number) { this.id = id; this.kind = kind; this.nest = nest; this.x = x; this.z = z; this.home = { x, z }; this.yaw = (id * 97) % 360; this.hp = SORTS[kind].hp; this.bark = SORTS[kind].bark; this.wait = 1 + (id % 5) * 0.7; this.side = id % 2 ? 1 : -1; }
   get alive(): boolean { return this.state !== 'dead'; }
   get awake(): boolean { return this.alive && this.state !== 'idle' && this.state !== 'stroll' && this.state !== 'home'; }
   to(s: FoeState): void { this.state = s; this.t = 0; }
   /** Seconds of warning before the blow. */
-  get warn(): number { return this.act === 'leap' ? 0.6 : this.act === 'sweep' ? 0.85 : 1.05; }
+  get warn(): number { return this.act === 'leap' ? 0.6 : this.act === 'sweep' ? 0.85 : this.act === 'throw' ? 0.9 : 1.05; }
 
   step(place: Place, hero: Hero, others: Foe[], tokens: { n: number }, news: FoeNews[], rnd: () => number): void {
     const dt = STEP, sort = SORTS[this.kind];
@@ -38,19 +40,23 @@ export class Foe {
         if (off > 32 || (!seen && this.t > 5) || d > 26) { this.to('home'); break; }
         if (seen && this.t > 5) this.t = 0;
         this.wait -= dt;
-        if (this.kind === 'thornling') {
+        if (this.kind === 'lantern') {
+          // It keeps its distance, drifts round and throws light.
+          if (seen && d < 13 && this.wait <= 0 && tokens.n > 0) { tokens.n--; this.act = 'throw'; this.to('wind'); news.push({ t: 'wind', foe: this }); break; }
+          if (d < 4.8) { face = way + 165 * this.side; v = sort.pace; } else if (d < 8.5) { face = way + 95 * this.side; v = sort.pace * 0.4; } else v = sort.pace;
+        } else if (this.kind === 'thornling') {
           const near = d < 5 && Math.abs(hero.y - this.y) < 1.6;
           if (near && this.wait <= 0 && tokens.n > 0) { tokens.n--; this.act = 'leap'; this.to('wind'); news.push({ t: 'wind', foe: this }); break; }
           // Who waits for a turn walks round at a distance.
           if (d < 4.2) { face = way + 100 * this.side; v = sort.pace * (d < 3 ? 0.75 : 0.45); if (d < 3) face = way + 150 * this.side; } else v = sort.pace;
-        } else if (d < 3.1 && Math.abs(hero.y - this.y) < 1.8) {
+        } else if (d < (this.kind === 'crab' ? 2.8 : 3.1) && Math.abs(hero.y - this.y) < 1.8) {
           if (this.wait <= 0 && tokens.n > 0) { tokens.n--; this.act = apart(way, this.yaw) > 70 ? 'stomp' : 'sweep'; this.to('wind'); news.push({ t: 'wind', foe: this }); }
         } else v = sort.pace;
-        turn = this.kind === 'stump' ? 95 : 420;
+        turn = this.kind === 'stump' ? 95 : this.kind === 'crab' ? 125 : 420;
         break;
       }
       case 'wind':
-        tokens.n--; turn = this.act === 'leap' ? 300 : this.t < 0.45 && this.act === 'sweep' ? 90 : 0;
+        tokens.n--; turn = this.act === 'leap' || (this.act === 'throw' && this.t < 0.75) ? 300 : this.t < 0.45 && this.act === 'sweep' ? 90 : 0;
         if (this.t >= this.warn) {
           this.to(this.act); this.struck = false; news.push({ t: this.act === 'leap' ? 'pounce' : this.act, foe: this });
           if (this.act === 'leap') { const far = Math.min(6.2, Math.max(2.5, d + 0.7)); this.vx = Math.sin(this.yaw / DEG) * (far / 0.46); this.vz = Math.cos(this.yaw / DEG) * (far / 0.46); this.vy = 5.2; this.air = true; }
@@ -61,9 +67,14 @@ export class Foe {
         if (!this.struck && d < 1.05 && Math.abs(hero.y - this.y) < 1.3) { this.struck = true; news.push({ t: 'strike', foe: this, hurt: 1 }); }
         if (!this.air && this.t > 0.15) { news.push({ t: 'thud', foe: this }); this.rest(0.85, rnd); }
         break;
+      case 'throw':
+        tokens.n--; face = this.yaw;
+        if (!this.struck && this.t > 0.08) { this.struck = true; news.push({ t: 'throw', foe: this }); }
+        if (this.t > 0.5) this.rest(1.3, rnd);
+        break;
       case 'sweep':
         tokens.n--; face = this.yaw;
-        if (!this.struck && this.t > 0.06 && this.t < 0.26 && d < 3.2 && apart(way, this.yaw) < 72 && Math.abs(hero.y - this.y) < 1.4) { this.struck = true; news.push({ t: 'strike', foe: this, hurt: 1 }); }
+        if (!this.struck && this.t > 0.06 && this.t < 0.26 && d < (this.kind === 'crab' ? 2.9 : 3.2) && apart(way, this.yaw) < 72 && Math.abs(hero.y - this.y) < 1.4) { this.struck = true; news.push({ t: 'strike', foe: this, hurt: 1 }); }
         if (this.t > 0.5) this.rest(1.15, rnd);
         break;
       case 'stomp':
@@ -71,9 +82,9 @@ export class Foe {
         if (!this.struck && this.t > 0.04 && this.t < 0.2 && d < 3.7 && hero.y - this.y < 0.7) { this.struck = true; news.push({ t: 'strike', foe: this, hurt: 2 }); }
         if (this.t > 0.5) this.rest(1.4, rnd);
         break;
-      case 'rest': turn = 60; if (this.t > this.wait) { this.to('seek'); this.wait = 0.5 + rnd() * (this.kind === 'stump' ? 0.6 : 1.3); this.side = rnd() < 0.5 ? -1 : 1; } break;
-      case 'hit': face = this.yaw; if (this.t > (this.kind === 'stump' ? 0.3 : 0.45)) { this.to('seek'); this.wait = 0.25 + rnd() * 0.5; } break;
-      case 'dazed': face = this.yaw; if (this.t > this.wait) { this.to('seek'); this.wait = 0.5; if (this.kind === 'stump') this.bark = Math.max(this.bark, 2); } break;
+      case 'rest': turn = 60; if (this.t > this.wait) { this.to('seek'); this.wait = 0.5 + rnd() * (sort.heavy ? 0.6 : 1.3); this.side = rnd() < 0.5 ? -1 : 1; } break;
+      case 'hit': face = this.yaw; if (this.t > (sort.heavy ? 0.3 : 0.45)) { this.to('seek'); this.wait = 0.25 + rnd() * 0.5; } break;
+      case 'dazed': face = this.yaw; if (this.t > this.wait) { this.to('seek'); this.wait = 0.5; if (sort.heavy) this.bark = Math.max(this.bark, 2); } break;
     }
     this.yaw = turnTo(this.yaw, face, turn * dt);
     // Walking is a wish, being thrown is not.
@@ -84,8 +95,8 @@ export class Foe {
     place.push(this, this.y, sort.wide, sort.tall);
     const s = place.ground.slope(this.x, this.z), f = place.floor(this.x, this.z, this.y).y;
     // They do not go into the water and not up walls.
-    if (f < 0.1 || (Math.hypot(s.x, s.z) > 1.3 && this.vx * s.x + this.vz * s.z > 0)) { this.x = px; this.z = pz; if (this.state === 'stroll') this.to('idle'); }
-    const g = place.floor(this.x, this.z, this.y).y;
+    if ((f < place.sea + 0.1 && !sort.floats) || (Math.hypot(s.x, s.z) > 1.3 && this.vx * s.x + this.vz * s.z > 0)) { this.x = px; this.z = pz; if (this.state === 'stroll') this.to('idle'); }
+    const g = Math.max(place.floor(this.x, this.z, this.y).y, sort.floats ? place.sea : -99);
     if (this.air || this.y > g + 0.3) { this.vy -= 22 * dt; this.y += this.vy * dt; this.air = true; if (this.y <= g) { this.y = g; this.vy = 0; this.air = false; this.vx *= 0.35; this.vz *= 0.35; } } else this.y = g;
   }
   /** Asleep they notice nobody: the first steps of a journey are quiet. */

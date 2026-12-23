@@ -59,7 +59,7 @@ export class Eye {
     const p = pitch / DEG, ex = tx - Math.sin(a) * Math.cos(p) * dist, ey = ty + Math.sin(p) * dist, ez = tz - Math.cos(a) * Math.cos(p) * dist;
     const k = this.clear(tx, ty, tz, ex, ey, ez) * dist;
     this.room = k < this.room ? soft(this.room, k, 26, dt) : soft(this.room, k, 3, dt);
-    const q = this.room / dist, x = tx + (ex - tx) * q, z = tz + (ez - tz) * q, y = Math.max(ty + (ey - ty) * q, w.ground.at(x, z) + 0.35, 0.35);
+    const q = this.room / dist, x = tx + (ex - tx) * q, z = tz + (ez - tz) * q, y = Math.max(ty + (ey - ty) * q, w.ground.at(x, z) + 0.35, w.place.sea + 0.35) + Math.max(0, 2.5 - this.room) * 0.8;
     this.seen = { x, z, yaw, pitch, fov: this.fov };
     this.stage.view.fov = this.fov; this.stage.view.look({ x, y, z }, { x: tx, y: ty, z: tz });
   }

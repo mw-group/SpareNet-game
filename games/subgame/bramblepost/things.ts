@@ -1,7 +1,7 @@
 // Bramblepost, what stands on the land: trees, rocks, houses, walls, and the places where something happens. The rules
 // bump into the solids listed here, scene.ts draws the pieces, make-world.mjs darkens the ground below them.
 
-import { EDGE, FIELDS, hash, inField, noise, PADS, roadAt, soft, woods, type Ground } from './land';
+import { FIELDS, hash, inField, PADS, roadAt, useShape, type Ground, type LandShape } from './land';
 
 /** Something one cannot walk through. `y1` is its flat top; with `ridge` it is a roof that falls from there to y1 at its long sides. */
 export interface Solid { round: boolean; x: number; z: number; /** radius, or half sizes */ a: number; b: number; ry: number; y0: number; y1: number; ridge?: number; /** Cannot be climbed. */ slick?: boolean; /** Leaves round a trunk: radius, from, to. Only the eye minds them. */ leaf?: [number, number, number]; /** Taken away by the game, as a door that opens. */ id?: string; gone?: boolean }
@@ -31,11 +31,32 @@ export const SHAPES: Record<string, Shape[]> = {
   oak: [['round', 0, 0, 0.42, 0, -1, 4.5]], pine: [['round', 0, 0, 0.36, 0, -1, 7]], birch: [['round', 0, 0, 0.26, 0, -1, 5]], old: [['round', 0, 0, 1.3, 0, -1, 9]],
   'rock-a': [['round', 0, 0, 1.25, 0, -1, 1.25]], 'rock-b': [['round', 0, 0, 0.85, 0, -1, 0.8]], 'rock-c': [['round', 0, 0, 2.1, 0, -1, 3]],
   snag: [['round', 0, 0, 1.5, 0, -1, 1.7]],
+  // Slatemoor: worked out beside the models, blender/region2.md.
+  'm2-house-a': [['box', 0, 0, 3.65, 2.65, -1, 2.5], ['roof', 0, 0, 3.9, 3.05, 2.4, 2.45, 5], ['box', -3.95, -0.5, 0.28, 1, -0.5, 0.9]],
+  'm2-house-b': [['box', 0, 0, 5.05, 2.75, -1, 2.5], ['roof', 0, 0, 5.3, 3.15, 2.4, 2.45, 5.2], ['box', -5.35, -0.5, 0.28, 1, -0.5, 0.9]],
+  // Three steps with ledges of 1.3 and 1.2 m; the top is 4.6 x 4.6 m, only the lamp post stands in its corner.
+  'm2-winder': [['box', 0, 0, 4.2, 3.9, -1, 5.32], ['box', 0, 0, 2.95, 2.95, 5.3, 11.4], ['box', 0, 0, 3.2, 3.2, 11.4, 11.61], ['box', 0, 0, 2.05, 2.05, 11.6, 17.3], ['box', 0, 0, 2.3, 2.3, 17.3, 17.51], ['round', 1.75, -1.75, 0.15, 0, 17.5, 20.5],
+    ['round', 5.4, 4.8, 0.3, 0, -1, 1.5], ['round', -5.4, 4.8, 0.3, 0, -1, 1.5], ['round', 5.4, -4.8, 0.3, 0, -1, 1.5], ['round', -5.4, -4.8, 0.3, 0, -1, 1.5]],
+  'm2-mouth': [['box', 3, -1.6, 1.4, 2.1, -1, 4], ['box', -3, -1.8, 1.4, 2.1, -1, 4.6], ['box', 0, -2, 2.6, 1.9, 3.5, 5.4], ['box', -0.6, -2.6, 1.5, 1.3, 5.4, 6.3], ['box', 0, -0.9, 1.6, 0.15, -1, 3.6], ['box', 4.6, 0, 1, 1.4, -1, 1.7], ['box', -4.7, -0.2, 1, 1.4, -1, 1.9]],
+  'm2-tub': [['box', 0, 0, 0.68, 1, -0.2, 1.27]], 'm2-tub-full': [['box', 0, 0, 0.68, 1, -0.2, 1.5]],
+  'm2-crane': [['box', 0, 0, 1, 1, -1, 0.35], ['round', 0, 0, 0.18, 0, 0, 4.9]], 'm2-saw': [['box', 0, 0, 1.4, 0.55, -0.3, 1.2]],
+  // One box for each metre of the bridge, 0.33 m is the highest step between two; then the two parapets.
+  'm2-arch': Array.from({ length: 12 }, (_, i) => i - 5.5).flatMap((z): Shape[] => { const y = 1.98 - (z / 6) ** 2, low = Math.abs(z) < 3.6 ? y - 0.6 : -1.3; return [['box', 0, z, 1.25, 0.5, low, y], ['box', 1.42, z, 0.18, 0.5, low, y + 0.55], ['box', -1.42, z, 0.18, 0.5, low, y + 0.55]]; }),
+  'm2-gatepost': [['box', 1.5, 0, 0.35, 0.65, -1, 4.4], ['box', -1.5, 0, 0.35, 0.65, -1, 4.4], ['box', 0, 0, 2.3, 0.75, 4.35, 4.95]],
+  'm2-slab-a': [['box', -0.06, -0.93, 0.82, 0.33, -0.5, 3.95], ['box', 0.40, -0.31, 1.05, 0.33, -0.5, 2.99], ['box', -0.27, 0.31, 1.05, 0.33, -0.5, 4.20], ['box', -0.17, 0.93, 0.82, 0.33, -0.5, 3.25]],
+  'm2-slab-b': [['box', 0.08, -0.62, 0.61, 0.33, -0.5, 2.12], ['box', -0.27, 0.00, 0.77, 0.33, -0.5, 2.20], ['box', 0.15, 0.62, 0.61, 0.33, -0.5, 1.75]],
+  'm2-slab-c': [['box', 0.39, -1.55, 1.03, 0.33, -0.5, 5.99], ['box', -0.73, -0.93, 1.45, 0.33, -0.5, 5.03], ['box', 0.21, -0.31, 1.86, 0.33, -0.5, 6.60], ['box', 0.55, 0.31, 1.86, 0.33, -0.5, 6.60], ['box', -0.67, 0.93, 1.45, 0.33, -0.5, 6.16], ['box', 0.01, 1.55, 1.03, 0.33, -0.5, 6.11]],
+  'm2-heap': [['round', 0, 0, 3.7, 0, -0.6, 0.6], ['round', 0, 0, 2.6, 0, 0.6, 1.4], ['round', 0, 0, 1.4, 0, 1.4, 2.3]], 'm2-peat': [['round', 0, 0, 0.78, 0, -0.3, 1.1]],
+  'm2-lamp': [['box', 0, 0, 0.4, 0.4, -0.5, 0.3], ['round', 0, 0, 0.1, 0, 0.3, 2.6]], 'm2-gorse': [['round', 0, 0, 0.8, 0, -0.3, 0.9]], 'm2-bent': [['round', 0, 0, 0.22, 0, -0.4, 1.6]],
+  'm2-wall-long': [['box', 0, 0, 3.05, 0.55, -1, 3.2]], 'm2-wall-low': [['box', 0, 0, 2.55, 0.55, -1, 1.3]], 'm2-wall-end': [['box', 0, 0, 1.65, 0.55, -1, 4.4]], 'm2-pier': [['box', 0, 0, 0.55, 0.55, -1, 4.4]],
+  'm2-trough': [['box', 0, 0, 0.87, 3, -0.2, 0.3], ['box', 1.05, 0, 0.18, 3, -0.2, 0.95], ['box', -1.05, 0, 0.18, 3, -0.2, 0.95]],
+  'm2-sluice': [['box', 1.1, 0, 0.18, 0.25, -0.2, 3.2], ['box', -1.1, 0, 0.18, 0.25, -0.2, 3.2], ['box', 0, 0, 1.5, 0.28, 2.82, 3.18], ['box', -1.55, 0.35, 0.25, 0.15, 0, 2.2]], 'm2-board': [['box', 0, 0, 0.9, 0.1, 0.15, 1.65]],
+  'm2-pump': [['box', 0, 0, 1.7, 2.7, -0.5, 0.9], ['round', 0, 1.5, 1.1, 0, 0.9, 2.8], ['round', 0, -1.9, 0.55, 0, 0.9, 2.2], ['box', 0, -0.1, 0.7, 0.2, 0.9, 4.4]],
 };
 
 /** The crowns of the trees: radius, from, to. */
-const LEAVES: Record<string, [number, number, number]> = { oak: [2.1, 2.6, 6], pine: [1.9, 1.3, 7], birch: [1.4, 2.8, 6] };
-const T = Math.PI / 180;
+const LEAVES: Record<string, [number, number, number]> = { oak: [2.1, 2.6, 6], pine: [1.9, 1.3, 7], birch: [1.4, 2.8, 6], 'm2-bent': [1.4, 2.8, 5] };
+export const T = Math.PI / 180;
 export function solidsOf(model: string, x: number, y: number, z: number, ry: number, size = 1, id?: string): Solid[] {
   const c = Math.cos(ry * T), s = Math.sin(ry * T);
   return (SHAPES[model] ?? []).map(([kind, u, v, a, b, y0, y1, ridge]) => ({
@@ -44,104 +65,46 @@ export function solidsOf(model: string, x: number, y: number, z: number, ry: num
   }));
 }
 
-/** The middle of a place, with everything around it told from there. */
-const from = (pad: string, list: [model: string, dx: number, dz: number, ry: number, size?: number][]): Piece[] => list.map(([model, dx, dz, ry, size]) => ({ model, x: PADS[pad].x + dx, y: PADS[pad].y, z: PADS[pad].z + dz, ry, size: size ?? 1 }));
-
-/** Everything built by people. */
-export const BUILT: Piece[] = [
-  ...from('station', [['station', -7.5, 8, 142], ['fence', 5, -12.5, 20], ['fence', 8, -11, 35], ['cart', 4.5, 10.5, 15], ['crate', -10.5, 2.4, 12], ['crate', -11, 3.8, 40], ['hay', -11, -4, 0]]),
-  ...from('village', [['house-a', -15, 12, 125], ['house-b', -2, 19, 180], ['house-c', 14, 14, 215], ['house-a', -19, -5, 80], ['house-b', 17, -11, 290], ['house-c', -6, -19, 8], ['mill', 24, 5, 230], ['well', 1, 1, 0], ['stall', 8, -4, 250], ['stall', -8, 5, 100],
-    ['fence', -11, -16, 40], ['fence', -13.4, -14, 40], ['fence', 9, 20, 10], ['fence', 6, 20.5, 10], ['hay', 20, 13, 0], ['hay', 21.8, 12, 0], ['crate', 9.8, -7, 20], ['crate', -21, 1, 5], ['sign', 6, 7, 40]]),
-  ...from('top', [['tower', 0, 0, 0], ['wall-low', -11, 8, 60], ['stub', 9, -9, 0], ['stub', -9, -10, 0], ['stub', 10, 9, 0]]),
-  ...from('light', [['light', 0, 0, 0], ['hut', -7.5, 4, 120], ['crate', -4, -5, 20]]),
-  ...from('hermit', [['hut', 2, 2, 200], ['crate', -2.6, 2.4, 30]]),
-  ...from('shepherd', [['house-c', 1, 5, 175], ['fence', 8, 0, 90], ['fence', 8, -3, 90], ['fence', 6.6, -4.6, 0], ['fence', 3.6, -4.6, 0], ['hay', 6, 0, 0]]),
-  ...from('sorting', [
-    ['hall', 0, 12, 0], ['hall-roof', 0, 12, 0],
-    ['wall-long', -14, -14, 0], ['wall-low', -8, -14, 0], ['wall-long', 14, -14, 0], ['wall-low', 8, -14.2, 0], ['wall-end', -17, -8, 90], ['wall-long', -17, -1, 90], ['wall-long', -17, 6, 90], ['wall-end', 17, -9, 90], ['wall-long', 17, 1, 90], ['wall-low', 17, 8, 90],
-    ['pillar', -7, -5, 0], ['pillar', 7, -5, 0], ['stub', -7, 1, 0], ['pillar', 7, 1, 0], ['stub', 0, -8, 0], ['plinth', -12, 2, 0, 1.4], ['pillar', 12, -8, 0, 0.8]]),
-  ...from('stones', Array.from({ length: 7 }, (_, i): [string, number, number, number, number] => ['menhir', Math.sin(i * 0.9) * 7, Math.cos(i * 0.9) * 7, i * 51, 0.8 + ((i * 3) % 5) * 0.12])),
-  // The jumping board of the post office: from here the kite goes far over the land.
-  { model: 'pier', x: -112.5, y: 22.25, z: -125.2, ry: 100, size: 1 },
-  // Brambles as high as houses look over the northern and western walls.
-  ...([[-176, 182, 20, 1.5], [-128, 186, 70, 1.2], [-84, 183, 140, 1.6], [-40, 187, 10, 1.25], [4, 184, 95, 1.5], [30, 189, 40, 1.1], [98, 185, 160, 1.45], [140, 187, 60, 1.2], [180, 180, 110, 1.6], [-193, 128, 30, 1.4], [-190, 74, 100, 1.2], [-194, 22, 160, 1.5], [-191, -30, 60, 1.2]] as const).map(([x, z, ry, size]) => ({ model: 'briar', x, y: 0, z, ry, size })),
-  { model: 'pier', x: 88, y: 0, z: -14, ry: 160, size: 1 }, { model: 'pier', x: 100, y: 0, z: -42, ry: 170, size: 1 },
-  { model: 'bridge', x: 160, y: -0.3, z: -107.8, ry: 0, size: 1.4 },
-  { model: 'cart', x: -88, y: 0, z: -90, ry: 200, size: 1 }, { model: 'sign', x: -98, y: 0, z: -103, ry: 60, size: 1 }, { model: 'sign', x: 32, y: 0, z: -18, ry: 20, size: 1 }, { model: 'sign', x: -64, y: 0, z: -24, ry: 300, size: 1 },
-  { model: 'old', x: 142, y: 0, z: -30, ry: 0, size: 1 },
-];
-
-export type SpotKind = 'letterbox' | 'chest' | 'stray' | 'vent' | 'bell' | 'heart' | 'gate' | 'door' | 'person' | 'horn' | 'dummy';
+export type SpotKind = 'letterbox' | 'chest' | 'stray' | 'vent' | 'bell' | 'heart' | 'gate' | 'door' | 'person' | 'horn' | 'dummy' | 'lamp' | 'sluice' | 'read';
 /** A place where something happens. It stands on the ground, or at the height `y`. */
-export interface Spot { id: string; kind: SpotKind; x: number; z: number; y?: number; ry?: number; what?: string }
-export const SPOTS: Spot[] = [
-  { id: 'box-station', kind: 'letterbox', x: -119.4, z: -127.6, ry: 280 }, { id: 'box-village', kind: 'letterbox', x: -31, z: -46, ry: 200 }, { id: 'box-top', kind: 'letterbox', x: 14, z: 39, ry: 200 },
-  { id: 'box-light', kind: 'letterbox', x: 150, z: -137, ry: 250 }, { id: 'box-sorting', kind: 'letterbox', x: 126, z: 70, ry: 180 }, { id: 'box-shepherd', kind: 'letterbox', x: -141, z: 12, ry: 140 }, { id: 'box-gate', kind: 'letterbox', x: 57, z: 164, ry: 160 },
-  { id: 'odila', kind: 'person', x: -122.8, z: -123.4, ry: 240 }, { id: 'tobit', kind: 'person', x: -19, z: -50, ry: 230 }, { id: 'pim', kind: 'person', x: -36, z: -48, ry: 150 }, { id: 'hanne', kind: 'person', x: -31.5, z: -57.5, ry: 300 },
-  { id: 'runa', kind: 'person', x: -145, z: 16, ry: 160 }, { id: 'ansgar', kind: 'person', x: 103, z: -49.5, ry: 200 }, { id: 'maren', kind: 'person', x: 153, z: -141, ry: 270 },
-  { id: 'dummy-1', kind: 'dummy', x: -125.2, z: -117.4, ry: 200 }, { id: 'dummy-2', kind: 'dummy', x: -122.4, z: -115.4, ry: 215 },
-  { id: 'horn', kind: 'horn', x: 22, z: 48, y: 66.4 },
-  { id: 'chest-top', kind: 'chest', x: 25.5, z: 44.5, ry: 220, y: 53, what: 'stamps' }, { id: 'chest-wood', kind: 'chest', x: -118, z: 118, ry: 140, what: 'ribbon' }, { id: 'chest-hill', kind: 'chest', x: 71, z: -5, ry: 230, what: 'stamps' },
-  { id: 'chest-shore', kind: 'chest', x: 34, z: -146, ry: 0, what: 'ribbon' }, { id: 'chest-hall', kind: 'chest', x: 132, z: 107.4, ry: 180, what: 'blade' }, { id: 'chest-crag', kind: 'chest', x: 168, z: 24, ry: 250, what: 'ribbon' }, { id: 'chest-west', kind: 'chest', x: -168, z: -62, ry: 90, what: 'stamps' },
-  { id: 'heart-wood', kind: 'heart', x: -112, z: 113 }, { id: 'heart-hill', kind: 'heart', x: 67, z: -8 }, { id: 'heart-shore', kind: 'heart', x: 35, z: -139 },
-  // On the high plinth, on a pillar and on the wall of the sorting house.
-  { id: 'bell-1', kind: 'bell', x: 120, z: 94, y: 20.54 }, { id: 'bell-2', kind: 'bell', x: 144, z: 84, y: 22.52 }, { id: 'bell-3', kind: 'bell', x: 149, z: 93, y: 22.4 },
-  { id: 'door-hall', kind: 'door', x: 132, z: 99, ry: 0 }, { id: 'gate-north', kind: 'gate', x: 62, z: 181, ry: 0 },
-  { id: 'vent-0', kind: 'vent', x: -92, z: -128 }, { id: 'vent-1', kind: 'vent', x: -8, z: 14 }, { id: 'vent-2', kind: 'vent', x: 98, z: 66 }, { id: 'vent-3', kind: 'vent', x: -96, z: 26 }, { id: 'vent-4', kind: 'vent', x: 150, z: -122 }, { id: 'vent-5', kind: 'vent', x: -8, z: 128 },
-  // Letters that got away: folded birds which fly up when somebody comes near, and settle a little further on.
-  { id: 'stray-1', kind: 'stray', x: -104, z: -128 }, { id: 'stray-2', kind: 'stray', x: -92, z: 44 }, { id: 'stray-3', kind: 'stray', x: -62, z: 58 }, { id: 'stray-4', kind: 'stray', x: -20, z: 148 },
-  { id: 'stray-5', kind: 'stray', x: 142, z: -26 }, { id: 'stray-6', kind: 'stray', x: 84, z: 124 }, { id: 'stray-7', kind: 'stray', x: 60, z: -92 }, { id: 'stray-8', kind: 'stray', x: -158, z: -92 },
-  { id: 'stray-9', kind: 'stray', x: -156, z: 92 }, { id: 'stray-10', kind: 'stray', x: -40, z: -128 }, { id: 'stray-11', kind: 'stray', x: 22, z: 16 }, { id: 'stray-12', kind: 'stray', x: 134, z: 40 },
-];
-
-export type FoeKind = 'thornling' | 'stump';
-export interface Nest { id: string; x: number; z: number; foes: [FoeKind, number, number][] }
-/** Where the brambles live. A camp with a heart comes back until the heart is broken; the others after a rest at a letterbox. */
-export const NESTS: Nest[] = [
-  { id: 'heart-wood', x: -112, z: 112, foes: [['thornling', -5, 3], ['thornling', 5, 4], ['thornling', 1, -6], ['stump', 0, 5]] },
-  { id: 'heart-hill', x: 66, z: -8, foes: [['thornling', -4, -4], ['thornling', 5, -3], ['thornling', -3, 5]] },
-  { id: 'heart-shore', x: 34, z: -138, foes: [['thornling', -5, 1], ['thornling', 5, 2], ['stump', 0, -5]] },
-  { id: 'way-0', x: -99, z: -108, foes: [['thornling', 0, 0]] }, { id: 'way-1', x: -78, z: -80, foes: [['thornling', 0, 0], ['thornling', 4, 3]] }, { id: 'way-2', x: -100, z: -20, foes: [['thornling', 2, 0], ['thornling', -3, 2]] }, { id: 'way-3', x: 98, z: 62, foes: [['thornling', 0, 0], ['thornling', 4, 3]] },
-  { id: 'court', x: 132, z: 86, foes: [['thornling', -5, 2], ['thornling', 6, -3]] }, { id: 'hall', x: 132, z: 95, foes: [['stump', 0, 0]] }, { id: 'north', x: 62, z: 146, foes: [['stump', 0, 0], ['thornling', 5, 2], ['thornling', -5, 2]] },
-  { id: 'crag', x: 168, z: 60, foes: [['thornling', 0, 0], ['thornling', 4, -3]] }, { id: 'west', x: -152, z: -40, foes: [['thornling', 0, 0], ['thornling', 3, 3]] }, { id: 'stones', x: -50, z: 74, foes: [['stump', 0, 0]] },
-];
-
-/** Trees, rocks and bushes of the region: the same every time. */
+export interface Spot { id: string; kind: SpotKind; x: number; z: number; y?: number; ry?: number; what?: string; /** Of things to read: what stands there, if BUILT does not have it already. The id is the key in talk.ts, `what` the heading in words.ts. */ model?: string }
+export type FoeKind = 'thornling' | 'stump' | 'crab' | 'lantern';
+export interface Nest { id: string; x: number; z: number; foes: [FoeKind, number, number][]; /** They are there only after this was done. */ after?: string }
+/** Everything that belongs to one land. */
+export interface Region extends LandShape {
+  id: number; built: Piece[]; spots: Spot[]; nests: Nest[];
+  /** Trees, rocks and bushes: the same every time. */
+  nature(g: Ground, put: Put, free: (x: number, z: number, room: number) => boolean): void;
+  /** Pieces whose height is their own and not that of the ground below. */
+  own?: RegExp;
+  /** Where one arrives for the first time. */
+  start: { x: number; y: number; z: number; yaw: number };
+  /** Ways into other lands: whoever stands there goes on to `to`, to the place `at`. */
+  exits: { x: number; z: number; r: number; to: number; at: { x: number; y: number; z: number; yaw: number } }[];
+  /** The high brambles of a heart: place and turn. */
+  briars: Record<string, [x: number, z: number, ry: number]>;
+}
+export type Put = (model: string, x: number, z: number, ry: number, size: number, dy?: number) => void;
+let now: Region;
+export let SPOTS: Spot[] = [], NESTS: Nest[] = [];
+export function useRegion(r: Region): void { now = r; useShape(r); SPOTS = r.spots; NESTS = r.nests; }
+export const region = (): Region => now;
+/** What grows and lies about. */
 export function nature(g: Ground): Piece[] {
-  const out: Piece[] = [], put = (model: string, x: number, z: number, ry: number, size: number, dy = 0): void => { out.push({ model, x, y: g.at(x, z) + dy, z, ry, size }); };
-  const free = (x: number, z: number, room: number): boolean => {
+  const out: Piece[] = [], put: Put = (model, x, z, ry, size, dy = 0) => { out.push({ model, x, y: g.at(x, z) + dy, z, ry, size }); };
+  now.nature(g, put, (x, z, room) => {
     if (roadAt(x, z) < room) return false;
     for (const k of Object.keys(PADS)) { const p = PADS[k]; if (Math.hypot(x - p.x, z - p.z) < p.r + 1.5 + room * 0.5) return false; }
     for (const f of FIELDS) if (inField(f, x, z, room)) return false;
     for (const s of SPOTS) if (Math.hypot(x - s.x, z - s.z) < room + 2) return false;
     return true;
-  };
-  const step = 5.2, n = Math.floor((2 * EDGE - 8) / step);
-  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
-    const r = (k: number): number => hash(i, j, 100 + k), x = -EDGE + 4 + (i + 0.15 + r(0) * 0.7) * step, z = -EDGE + 4 + (j + 0.15 + r(1) * 0.7) * step, y = g.at(x, z), s = g.slope(x, z, 1.2), steep = Math.hypot(s.x, s.z), w = woods(x, z), ry = r(2) * 360, p = r(3);
-    if (z > 176 && Math.abs(x - 62) > 13 && y > 30) { if (p < 0.5) put('snag', x, z, ry, 1.1 + r(4) * 0.9, -0.3); continue; }
-    if (y < 0.1) { if (y > -0.9 && noise(x, z, 18, 40) > 0.45 && p < 0.75) put('reed', x, z, ry, 0.8 + r(4) * 0.5); continue; }
-    if (steep > 0.95) { if (p < 0.05 && steep < 1.6) put('rock-b', x, z, ry, 0.8 + r(4) * 0.7, -0.2); continue; }
-    // Nothing high stands before the post office: the whole land lies open from its door.
-    const vx = x + 131, vz = z + 127, open = Math.hypot(vx, vz) < 62 && Math.abs(Math.atan2(vx, vz) / T - 66) < 58;
-    if (!open && y > 1.6 && p < 0.026 + 0.72 * w + 0.05 * soft(0.62, 0.8, noise(x, z, 30, 41)) && free(x, z, 2.6)) {
-      const high = soft(12, 26, y) + (noise(x, z, 40, 42) - 0.5), k = r(5);
-      put(high > 0.45 ? (k < 0.86 ? 'pine' : 'birch') : k < 0.62 ? 'oak' : k < 0.85 ? 'birch' : 'pine', x, z, ry, 0.8 + r(4) * 0.5, -0.1);
-      continue;
-    }
-    const q = r(6);
-    if (q < 0.022 && free(x, z, 2.2)) put(q < 0.005 ? 'rock-c' : q < 0.012 ? 'rock-a' : 'rock-b', x, z, ry, 0.75 + r(4) * 0.6, -0.15);
-    else if (y > 1.6 && q < 0.07 + 0.3 * w && free(x, z, 1.4)) put(w > 0.4 && r(7) < 0.7 ? 'fern' : 'bush', x, z, ry, 0.75 + r(4) * 0.5);
-  }
-  for (const f of FIELDS) {
-    const c = Math.cos(f.ry * T), s = Math.sin(f.ry * T), gap = f.crop === 'wheat' ? 1.5 : 1.35;
-    for (let v = -f.d / 2 + 0.8; v < f.d / 2 - 0.5; v += gap) for (let u = -f.w / 2 + 0.8; u < f.w / 2 - 0.5; u += gap) { const x = f.x + u * c + v * s, z = f.z + v * c - u * s; put(f.crop, x, z, f.ry + (f.crop === 'wheat' ? 0 : hash(u * 9, v * 9) * 360), 0.9 + hash(u * 10, v * 10, 3) * 0.25); }
-  }
+  });
   return out;
 }
-
 /** What people built, set on the ground where no height is given. */
-export function built(g: Ground): Piece[] { return BUILT.map((p) => (p.y ? p : { ...p, y: p.model === 'pier' || p.model === 'bridge' ? 0 : g.at(p.x, p.z) })); }
+export function built(g: Ground): Piece[] { return now.built.map((p) => (p.y ? p : { ...p, y: now.own?.test(p.model) ? 0 : g.at(p.x, p.z) })); }
+/** The middle of a place, with everything around it told from there. */
+export const from = (pads: LandShape['pads'], pad: string, list: [model: string, dx: number, dz: number, ry: number, size?: number][]): Piece[] => list.map(([model, dx, dz, ry, size]) => ({ model, x: pads[pad].x + dx, y: pads[pad].y, z: pads[pad].z + dz, ry, size: size ?? 1 }));
 
 /** Finds solids near a point quickly. */
 export class Solids {

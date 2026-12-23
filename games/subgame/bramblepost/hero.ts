@@ -32,7 +32,7 @@ export const BLOWS: Record<string, Blow> = {
 /** How long the heavy blow has to be held for the great one. */
 export const FULL = 0.7;
 
-export type HeroEvent = { t: 'step' | 'jump' | 'land' | 'vault' | 'dodge' | 'open' | 'fold' | 'grip' | 'splash' | 'stroke' | 'tired' | 'horn' | 'full' | 'leap'; hard?: number } | { t: 'blow'; name: string } | { t: 'fell'; hurt: number } | { t: 'sank' };
+export type HeroEvent = { t: 'step' | 'jump' | 'land' | 'vault' | 'dodge' | 'open' | 'fold' | 'grip' | 'splash' | 'stroke' | 'tired' | 'horn' | 'full' | 'leap' | 'gust'; hard?: number } | { t: 'blow'; name: string } | { t: 'fell'; hurt: number } | { t: 'sank' };
 
 const clamp = (v: number, a: number, b: number): number => (v < a ? a : v > b ? b : v);
 export const turnTo = (now: number, to: number, most: number): number => { const d = ((((to - now + 180) % 360) + 360) % 360) - 180; return now + clamp(d, -most, most); };
@@ -44,6 +44,8 @@ export class Place {
   ground: Ground; solids: Solids;
   /** Columns of rising wind. */
   vents: { x: number; z: number; y: number }[] = [];
+  /** How high the water stands. */
+  sea = 0;
   constructor(ground: Ground, solids: Solids) { this.ground = ground; this.solids = solids; }
   /** The highest thing one can stand on here without climbing. `on` tells whether it is built. */
   floor(x: number, z: number, y: number): { y: number; built: boolean } {
@@ -99,12 +101,15 @@ export class Hero {
   dry = { x: 0, y: 0, z: 0 }; private dryFor = 0;
   /** Where a blow or the eye is drawn to; set by the world. */
   aim: { x: number; z: number } | null = null;
+  /** Jorun's clasp: once in a flight a gust lifts the kite. */
+  clasp = false; private gusts = 1; gusting = 0;
   news: HeroEvent[] = [];
   place: Place;
   constructor(place: Place) { this.place = place; }
 
   put(x: number, z: number, y?: number): void { this.x = x; this.z = z; this.y = y ?? this.place.floor(x, z, 999).y; this.vx = this.vy = this.vz = 0; this.fallTop = this.y; this.dry = { x, y: this.y, z }; this.to('walk'); this.grounded = true; }
   private to(s: State): void { this.state = s; this.t = 0; if (s !== 'climb') this.wall = null; if (s !== 'charge') this.charge = 0; }
+  private get float(): number { return this.place.sea - FLOAT; }
   get speed(): number { return Math.hypot(this.vx, this.vz); }
   /** Whether a new deed may begin now. */
   private get free(): boolean { return this.state === 'walk' || (this.state === 'swing' && this.t >= BLOWS[this.blow].free) || (this.state === 'dodge' && this.t > 0.3) || (this.state === 'horn' && this.t > 0.42); }
@@ -136,6 +141,7 @@ export class Hero {
       case 'hurt': this.slide(dt, this.vx * 0.9, this.vz * 0.9); if (this.t >= 0.36) this.to('walk'); break;
       case 'down': this.slide(dt, 0, 0); break;
     }
+    if (this.grounded || this.state === 'climb') this.gusts = 1;
     // Breath comes back on firm ground.
     if (this.state === 'climb' || this.state === 'glide' || this.state === 'swim' || this.sprinting) this.rest = 0; else this.rest += dt;
     if (this.rest > 0.35 && (this.grounded || this.breath < 1)) this.breath = Math.min(this.lungs, this.breath + 42 * dt);
@@ -143,7 +149,7 @@ export class Hero {
     if (this.tired && this.breath > this.lungs * 0.35) this.tired = false;
     this.breath = Math.max(0, this.breath);
     const m = EDGE - 3; this.x = clamp(this.x, -m, m); this.z = clamp(this.z, -m, m);
-    if (this.grounded && !this.built && this.state === 'walk' && this.y > 0.4 && !this.sliding) { this.dryFor += dt; if (this.dryFor > 0.6) { this.dryFor = 0; this.dry = { x: this.x, y: this.y, z: this.z }; } }
+    if (this.grounded && !this.built && this.state === 'walk' && this.y > this.place.sea + 0.4 && !this.sliding) { this.dryFor += dt; if (this.dryFor > 0.6) { this.dryFor = 0; this.dry = { x: this.x, y: this.y, z: this.z }; } }
   }
 
   /** Buttons: what begins now, and what is kept in mind for the end of the running blow. */
@@ -152,6 +158,7 @@ export class Hero {
     if (s === 'down' || s === 'hurt' || s === 'vault' || s === 'swim') return;
     if (w.light) { if (s === 'air' && !this.diving && this.y - this.place.ground.at(this.x, this.z) > 1.1) { this.diving = true; this.vy = Math.max(this.vy, 3.4); this.news.push({ t: 'leap' }); return; } if (s === 'glide') { this.fold(); return; } this.next = 'light'; }
     if (w.heavy) this.next = 'heavy';
+    if (s === 'glide' && w.dodge && this.clasp && this.gusts > 0) { this.gusts--; this.gusting = 0.75; this.breath -= 8; if (len > 0.1) this.yaw = way; this.news.push({ t: 'gust' }); return; }
     if (w.dodge && (this.free || s === 'swing' || s === 'charge') && !this.tired) {
       if (len > 0.1) this.yaw = way;
       this.breath -= 12; this.to('dodge'); this.safe = Math.max(this.safe, 0.32); this.next = ''; this.news.push({ t: 'dodge' }); return;
@@ -205,14 +212,14 @@ export class Hero {
   private feet(dt: number): void {
     const f = this.place.floor(this.x, this.z, this.y);
     this.built = f.built;
-    if (f.y < -FLOAT) { if (this.y < -FLOAT + 0.35 && f.y < -FLOAT - 0.1) { this.dive(0); return; } }
+    if (f.y < this.float) { if (this.y < this.float + 0.35 && f.y < this.float - 0.1) { this.dive(0); return; } }
     if (f.y >= this.y - 0.42) { this.y += (f.y - this.y) * Math.min(1, dt * 22); if (Math.abs(f.y - this.y) > 0.35) this.y = f.y; this.grounded = true; this.lastGround = 0; this.fallTop = this.y; } else { this.grounded = false; this.vy = 0; this.fallTop = this.y; this.to('air'); this.rising = false; }
   }
   private walk(dt: number, w: Wish, len: number, way: number): void {
     const g = this.place.ground;
     this.sprinting = w.sprint && len > 0.6 && !this.tired;
     if (this.sprinting) this.breath -= 9 * dt;
-    const v = (this.sprinting ? SPRINT : WALK) * len * (this.y < -0.25 ? clamp(1 + this.y * 0.6, 0.5, 1) : 1);
+    const v = (this.sprinting ? SPRINT : WALK) * len * (this.y < this.place.sea - 0.25 ? clamp(1 + (this.y - this.place.sea) * 0.6, 0.5, 1) : 1);
     if (len > 0.05) this.yaw = turnTo(this.yaw, way, (this.speed < 1 ? 900 : 620) * dt);
     let vx = w.x * v / Math.max(len, 0.001), vz = w.z * v / Math.max(len, 0.001);
     if (this.jumpFor > 0 && !(this.sliding && this.tired)) { this.jump(); return; }
@@ -279,7 +286,7 @@ export class Hero {
       if (l > STEEP) { this.x = px; this.z = pz; if (!this.diving && !this.tired && this.breath > 4 && this.vx * s.x + this.vz * s.z > 0.5) { this.grip(null, -s.x / l, -s.z / l); return; } this.vx *= 0.2; this.vz *= 0.2; }
     }
     const f = this.place.floor(this.x, this.z, this.y + (this.vy <= 0 ? -this.vy * dt : 0));
-    if (f.y < -FLOAT && this.y <= -FLOAT + 0.2) { this.dive(-this.vy); return; }
+    if (f.y < this.float && this.y <= this.float + 0.2) { this.dive(-this.vy); return; }
     if (this.y <= f.y && this.vy <= 0.5) {
       const hard = -this.vy, fell = this.fallTop - f.y; this.y = f.y; this.vy = 0; this.grounded = true; this.built = f.built; this.lastGround = 0; this.fallTop = this.y;
       const plunge = this.diving; this.diving = false;
@@ -297,9 +304,9 @@ export class Hero {
     for (const c of this.place.vents) { const d = Math.hypot(this.x - c.x, this.z - c.z); if (d < 4 && this.y < c.y + 30) lift = Math.max(lift, Math.min(1, (4 - d) / 1.5) * Math.min(1, (c.y + 30 - this.y) / 5)); }
     if (!lift) this.breath -= 5.5 * dt;
     if (len > 0.1) this.yaw = turnTo(this.yaw, way, 130 * dt);
-    const v = GLIDE * (0.35 + 0.65 * len), k = Math.min(1, dt * 2.6);
+    this.gusting = Math.max(0, this.gusting - dt); const gust = this.gusting > 0, v = gust ? 13.5 : GLIDE * (0.35 + 0.65 * len), k = Math.min(1, dt * (gust ? 6 : 2.6));
     this.vx += (Math.sin(this.yaw / DEG) * v - this.vx) * k; this.vz += (Math.cos(this.yaw / DEG) * v - this.vz) * k;
-    this.vy += ((lift ? -SINK + lift * 9 : -SINK) - this.vy) * Math.min(1, dt * 5);
+    this.vy += ((gust ? 9 : lift ? -SINK + lift * 9 : -SINK) - this.vy) * Math.min(1, dt * 5);
     this.fallTop = this.y;
     this.fly(dt);
   }
@@ -330,7 +337,7 @@ export class Hero {
       this.y = g.at(this.x, this.z); this.fallTop = this.y;
       this.yaw = Math.atan2(-wall.nx, -wall.nz) * DEG;
       if (l < STEEP * 0.82 || (up < -0.3 && l < STEEP)) { this.grounded = true; this.to('walk'); this.vx = -wall.nx * 2; this.vz = -wall.nz * 2; } else if (hit && this.wallAt(hit)) return;
-      if (this.y < -FLOAT) this.dive(0);
+      if (this.y < this.float) this.dive(0);
       return;
     }
     const s = wall.s;
@@ -349,16 +356,16 @@ export class Hero {
     if (this.y <= f.y + 0.02) { this.y = f.y; if (up < -0.2) { this.grounded = true; this.to('walk'); } }
   }
 
-  private dive(hard: number): void { this.to('swim'); this.diving = false; this.y = -FLOAT; this.vy = 0; this.grounded = false; this.news.push({ t: 'splash', hard }); }
+  private dive(hard: number): void { this.to('swim'); this.diving = false; this.y = this.float; this.vy = 0; this.grounded = false; this.news.push({ t: 'splash', hard }); }
   private swim(dt: number, len: number, way: number): void {
     this.breath -= (len > 0.1 ? 5 : 2) * dt;
     if (len > 0.1) this.yaw = turnTo(this.yaw, way, 260 * dt);
     const k = Math.min(1, dt * 3.5); this.vx += (Math.sin(this.yaw / DEG) * SWIM * len - this.vx) * k; this.vz += (Math.cos(this.yaw / DEG) * SWIM * len - this.vz) * k;
-    this.x += this.vx * dt; this.z += this.vz * dt; this.y = -FLOAT; this.fallTop = 0;
+    this.x += this.vx * dt; this.z += this.vz * dt; this.y = this.fallTop = this.float;
     const hit = this.place.push(this, this.y, WIDE, TALL, 0.4), g = this.place.ground;
     if (hit && len > 0.3) { const top = this.over(hit, 2.3); if (top !== null) { this.vault(top, hit); return; } }
     const y = g.at(this.x, this.z);
-    if (y > -FLOAT + 0.05) {
+    if (y > this.float + 0.05) {
       const s = g.slope(this.x, this.z), l = Math.hypot(s.x, s.z);
       if (l > STEEP) { if (len > 0.3 && !this.tired) this.grip(null, -s.x / l, -s.z / l); } else { this.y = y; this.grounded = true; this.built = false; this.to('walk'); return; }
     }
