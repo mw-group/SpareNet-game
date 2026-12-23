@@ -77,6 +77,8 @@ export class Match {
   starts: Team = 0; winner = -1;
   /** Which figure each person moves, and which buttons were held in the tick before (bits). */
   at: number[] = []; held: number[] = [];
+  /** People whose line is gone: the computer plays their figures until they are back. */
+  away: number[] = [];
   private roll: number;
   news: News[] = [];
   /** Which way a shot is going to cross the goal line; worked out once per kick for the keepers. */
@@ -88,7 +90,7 @@ export class Match {
     this.roll = (setup.seed % 2147483646) + 1;
     this.starts = (setup.seed % 2) as Team;
     for (let i = 0; i < 8; i++) this.men.push({ i: i, team: (i >> 2) as Team, post: i & 3, x: 0, z: 0, vx: 0, vz: 0, face: 0, act: FREE, t: 0, cool: 0, charge: 0, breath: 1, gx: 0, gz: 0, think: 0, dz: 0 });
-    setup.people.forEach((t, p) => { this.at[p] = this.pick(t, p, true); this.held[p] = 0; });
+    setup.people.forEach((t, p) => { this.at[p] = this.pick(t, p, true); this.held[p] = 0; this.away[p] = 0; });
     this.line();
   }
 
@@ -113,7 +115,7 @@ export class Match {
       m.vx = m.vz = 0; m.face = s > 0 ? 0 : Math.PI; m.act = FREE; m.t = m.cool = m.charge = m.think = 0;
     }
     this.setup.people.forEach((t, p) => { this.at[p] = -1; });
-    this.setup.people.forEach((t, p) => { this.at[p] = this.pick(t, p, true); });
+    this.setup.people.forEach((t, p) => { if (!this.away[p]) this.at[p] = this.pick(t, p, true); });
   }
   /** The figure a person should move now: the nearest to the ball that nobody else moves. Keepers mind themselves. */
   private pick(t: Team, p: number, fresh = false): number {
@@ -161,6 +163,8 @@ export class Match {
     this.setup.people.forEach((team, p) => {
       const pad = pads[p] ?? REST, bits = (pad.pass ? 1 : 0) | (pad.shoot ? 2 : 0), down = bits & ~this.held[p], up = this.held[p] & ~bits;
       this.held[p] = bits;
+      if (this.away[p]) { this.at[p] = -1; return; }
+      if (this.at[p] < 0) this.at[p] = this.pick(team, p, true);
       if (this.phase !== PLAY) return;
       const own = this.owner >= 0 ? this.men[this.owner] : null;
       // The ball chooses: whoever of the team gets it is moved by a person, if one is free to.
@@ -181,7 +185,7 @@ export class Match {
       }
     });
   }
-  private first(t: Team): number { return this.setup.people.indexOf(t); }
+  private first(t: Team): number { return this.setup.people.findIndex((u, p) => u === t && !this.away[p]); }
   /** The person of this team whose figure is nearest to the ball: he gets the one who has it. */
   private nearest(t: Team): number {
     let best = -1, d = 1e9;
@@ -363,14 +367,25 @@ export class Match {
     this.owner = -1; this.last = m.i; this.danger = 0;
     m.act = KICK; m.t = 0; m.cool = 0.34; m.charge = 0; m.think = 0.3; m.face = Math.atan2(vz, vx);
   }
-  /** To the team mate the stick points at, a little ahead of where he runs. */
-  pass(m: Man, x: number, z: number, high: boolean, whom?: Man): void {
-    const s = this.skill(m.team), mine = this.person(m.i) >= 0, a = Math.hypot(x, z) > 0.25 ? Math.atan2(z, x) : m.face;
-    let to = whom ?? null, v = -1e9;
-    if (!to) for (const o of this.men) if (o.team === m.team && o !== m && o.post) {
+  /** The team mate who would get a pass in this direction. */
+  mate(m: Man, a: number): Man | null {
+    let to: Man | null = null, v = -1e9;
+    for (const o of this.men) if (o.team === m.team && o !== m && o.post) {
       const g = this.far(m, o.x, o.z), e = -Math.abs(near(a, Math.atan2(o.z - m.z, o.x - m.x))) * 3.4 - g * 0.12 + Math.min(1, this.clear(m.team, m.x, m.z, o.x, o.z));
       if (e > v) { v = e; to = o; }
     }
+    return to;
+  }
+  /** The corner a shot goes for, from -1 to 1: the one the stick chooses, else the one less blocked by keeper and defenders. */
+  corner(m: Man, z: number): number {
+    if (Math.abs(z) > 0.25) return clamp(z * 1.2, -1, 1);
+    const w = way(m.team), k0 = this.men[foe(m.team) * 4], gap = (q: number): number => Math.min(1, this.clear(m.team, m.x, m.z, w * LONG, q * GOAL * 0.75, false)) + Math.min(1.6, Math.abs(k0.z - q * GOAL * 0.75)) * 0.7;
+    return gap(1) > gap(-1) ? 0.72 : -0.72;
+  }
+  /** To the team mate the stick points at, a little ahead of where he runs. */
+  pass(m: Man, x: number, z: number, high: boolean, whom?: Man): void {
+    const s = this.skill(m.team), mine = this.person(m.i) >= 0, a = Math.hypot(x, z) > 0.25 ? Math.atan2(z, x) : m.face;
+    const to = whom ?? this.mate(m, a);
     if (!to) return;
     let tx = to.x, tz = to.z, t = 0.4, speed = 9;
     for (let k = 0; k < 3; k++) { const g = Math.hypot(tx - m.x, tz - m.z); speed = clamp(5.2 + g * 0.95, 6, 15); t = high ? 0.35 + g * 0.075 : -Math.log(Math.max(0.2, 1 - (g * DRAG) / speed)) / DRAG; tx = clamp(to.x + to.vx * t * 0.75, -LONG + 0.5, LONG - 0.5); tz = clamp(to.z + to.vz * t * 0.75, -WIDE + 0.5, WIDE - 0.5); }
@@ -385,10 +400,8 @@ export class Match {
   }
   /** Drawn back longer: harder and higher. The stick chooses the corner. */
   shoot(m: Man, _x: number, z: number, charge: number): void {
-    const s = this.skill(m.team), w = way(m.team), mine = this.person(m.i) >= 0, k = clamp(charge / 0.62, mine ? 0.34 : 0.12, 1.25), d = Math.hypot(w * LONG - m.x, m.z), k0 = this.men[foe(m.team) * 4];
-    // Without a corner chosen: the one that is less blocked by keeper and defenders.
-    const gap = (q: number): number => Math.min(1, this.clear(m.team, m.x, m.z, w * LONG, q * GOAL * 0.75, false)) + Math.min(1.6, Math.abs(k0.z - q * GOAL * 0.75)) * 0.7;
-    const side = Math.abs(z) > 0.25 ? clamp(z * 1.2, -1, 1) : gap(1) > gap(-1) ? 0.72 : -0.72, tight = this.open(m, m.x, m.z) < 0.8 ? 1.5 : 1;
+    const s = this.skill(m.team), w = way(m.team), mine = this.person(m.i) >= 0, k = clamp(charge / 0.62, mine ? 0.34 : 0.12, 1.25), d = Math.hypot(w * LONG - m.x, m.z);
+    const side = this.corner(m, z), tight = this.open(m, m.x, m.z) < 0.8 ? 1.5 : 1;
     const speed = 9.5 + 9.5 * Math.min(1, k), over = Math.max(0, k - 1.02), err = (mine ? 0.035 + over * 0.35 : s.miss) * tight;
     const tz = side * (GOAL - 0.34) + (this.rnd() + this.rnd() - 1) * err * d, high = clamp(0.12 + k * 0.95 + over * 3 + (this.rnd() - 0.5) * err * 3, 0.1, 3.4);
     const b = this.ball, curl = -Math.sign(tz - b.z || 1) * Math.min(3.2, d * 0.35) * (Math.abs(z) > 0.25 ? 1 : 0.4), dx = w * LONG - b.x, l = Math.hypot(dx, tz - b.z) || 1, t = l / speed;
@@ -505,7 +518,7 @@ export class Match {
   // ───────── Over the net ─────────
   pack(): number[] {
     const r = (v: number): number => Math.round(v * 1000) / 1000, b = this.ball, out: number[] = [this.tick, this.phase, r(this.wait), r(this.clock), this.golden, this.score[0], this.score[1], this.starts, this.winner, this.owner, this.last, this.aimed, this.roll, r(this.danger), this.shots[0], this.shots[1], r(b.x), r(b.y), r(b.z), r(b.vx), r(b.vy), r(b.vz), r(b.curl)];
-    this.setup.people.forEach((_, p) => out.push(this.at[p], this.held[p]));
+    this.setup.people.forEach((_, p) => out.push(this.at[p], this.held[p], this.away[p]));
     for (const m of this.men) out.push(r(m.x), r(m.z), r(m.vx), r(m.vz), r(m.face % (2 * Math.PI)), m.act, r(m.t), r(m.cool), r(m.charge), r(m.breath), r(m.gx), r(m.gz), r(m.think), m.dz);
     return out;
   }
@@ -513,7 +526,7 @@ export class Match {
     let i = 0; const n = (): number => q[i++], b = this.ball;
     this.tick = n(); this.phase = n(); this.wait = n(); this.clock = n(); this.golden = n(); this.score = [n(), n()]; this.starts = n() as Team; this.winner = n(); this.owner = n(); this.last = n(); this.aimed = n(); this.roll = n(); this.danger = n(); this.shots = [n(), n()];
     b.x = n(); b.y = n(); b.z = n(); b.vx = n(); b.vy = n(); b.vz = n(); b.curl = n();
-    this.setup.people.forEach((_, p) => { this.at[p] = n(); this.held[p] = n(); });
+    this.setup.people.forEach((_, p) => { this.at[p] = n(); this.held[p] = n(); this.away[p] = n(); });
     for (const m of this.men) { m.x = n(); m.z = n(); m.vx = n(); m.vz = n(); m.face = n(); m.act = n(); m.t = n(); m.cool = n(); m.charge = n(); m.breath = n(); m.gx = n(); m.gz = n(); m.think = n(); m.dz = n(); }
   }
 }

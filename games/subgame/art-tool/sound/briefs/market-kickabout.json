@@ -1,0 +1,273 @@
+{
+ "title": "Market Kickabout",
+ "zh": "菜市场足球",
+ "game": "Small football in a covered market after closing time. The fishmongers, the greengrocers, the bakers and the flower sellers play three against three with keepers between the stalls, in aprons and rubber boots, on wet stone under paper lanterns; crates are the boards, so the ball never goes out. A match lasts three minutes and ends with a result, alone, two at one screen or with friends over the net.",
+ "player": "Someone who has five minutes and wants to laugh, shout and play one more. No football expert: he must hear who has the ball, that a shot is dangerous, that a goal is near.",
+ "mood": "The happiest half hour of a long working day: tired people suddenly turn into children. Warm, cheeky, quick, never aggressive.",
+ "music": [
+  {
+   "name": "title",
+   "seconds": 60,
+   "what": "The shutters go down, somebody puts a ball on the stone, others tie their aprons. Good mood that makes one want to stand up and play.",
+   "zh": "标题曲"
+  },
+  {
+   "name": "match",
+   "seconds": 96,
+   "what": "Plays under the whole match again and again. It pushes forward and is fun, light on its feet; the kicks and the people must stay easy to hear over it. It must not tire after ten matches.",
+   "zh": "比赛"
+  },
+  {
+   "name": "last",
+   "seconds": 40,
+   "what": "The same tune for the last thirty seconds and the next-goal-wins time: faster heart, everything is at stake, still cheerful.",
+   "zh": "最后时刻"
+  }
+ ],
+ "note": "The hits of ball, wood, stone and gloves are real things in a big hall with a high roof, not notes. Voices never say words.",
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "often": "on every button",
+   "what": "You touch a button on the menu.",
+   "zh": "按钮"
+  },
+  {
+   "name": "pass",
+   "seconds": 0.16,
+   "often": "every 3 seconds",
+   "what": "A short sure push of the ball with the side of a boot to a team mate.",
+   "zh": "传球",
+   "count": 3
+  },
+  {
+   "name": "lob",
+   "seconds": 0.22,
+   "often": "now and then",
+   "what": "The ball is chipped up into the air, over the heads.",
+   "zh": "挑传",
+   "count": 2
+  },
+  {
+   "name": "shot-soft",
+   "seconds": 0.2,
+   "often": "every 15 s",
+   "what": "A shot with little power: the boot meets a cloth covered rubber ball.",
+   "zh": "轻射",
+   "count": 2
+  },
+  {
+   "name": "shot-hard",
+   "seconds": 0.32,
+   "often": "every 15 s",
+   "what": "A full shot. The best moment of the hands: one hears that this one is dangerous.",
+   "zh": "重射",
+   "count": 3
+  },
+  {
+   "name": "dribble",
+   "seconds": 0.08,
+   "often": "twice a second while running with the ball",
+   "what": "The ball is nudged along at the feet. Tiny, hardly there.",
+   "zh": "带球",
+   "count": 4
+  },
+  {
+   "name": "bounce",
+   "seconds": 0.14,
+   "often": "every 5 s",
+   "what": "The ball drops on wet stone.",
+   "zh": "落地",
+   "count": 3
+  },
+  {
+   "name": "board-soft",
+   "seconds": 0.16,
+   "often": "every 5 s",
+   "what": "The ball touches the wooden crates at the edge and comes back.",
+   "zh": "轻碰箱板",
+   "count": 3
+  },
+  {
+   "name": "board-hard",
+   "seconds": 0.32,
+   "often": "every 10 s",
+   "what": "A hard ball crashes against the wooden crates and market stalls; things on them rattle a little.",
+   "zh": "重撞箱板",
+   "count": 3
+  },
+  {
+   "name": "net",
+   "seconds": 0.35,
+   "often": "now and then",
+   "what": "The ball flies high into the hanging net over the boards and drops.",
+   "zh": "碰到挂网"
+  },
+  {
+   "name": "post",
+   "seconds": 0.7,
+   "often": "every minute",
+   "what": "The pole of the goal is hit. So close! Everyone holds the breath.",
+   "zh": "门柱",
+   "count": 2
+  },
+  {
+   "name": "take",
+   "seconds": 0.12,
+   "often": "every 5 s",
+   "what": "A player brings a flying ball under control.",
+   "zh": "停球",
+   "count": 2
+  },
+  {
+   "name": "win",
+   "seconds": 0.22,
+   "often": "every 8 s",
+   "what": "A player takes the ball off another one: a clean steal.",
+   "zh": "抢断",
+   "count": 2
+  },
+  {
+   "name": "slide",
+   "seconds": 0.55,
+   "often": "every 10 s",
+   "what": "Someone slides over the wet stone on the hip to reach the ball.",
+   "zh": "滑铲",
+   "count": 2
+  },
+  {
+   "name": "fall",
+   "seconds": 0.4,
+   "often": "every 20 s",
+   "what": "Someone is tripped and sits down on the stone. Harmless, a little funny.",
+   "zh": "摔倒",
+   "count": 2
+  },
+  {
+   "name": "catch",
+   "seconds": 0.25,
+   "often": "every 15 s",
+   "what": "The keeper holds the ball safe in thick gloves.",
+   "zh": "守门员接住",
+   "count": 2
+  },
+  {
+   "name": "parry",
+   "seconds": 0.28,
+   "often": "every 30 s",
+   "what": "The keeper only just punches the ball away.",
+   "zh": "扑出",
+   "count": 2
+  },
+  {
+   "name": "step",
+   "seconds": 0.07,
+   "often": "several times a second",
+   "what": "One quick step of rubber boots on wet stone, very soft.",
+   "zh": "脚步",
+   "count": 4
+  },
+  {
+   "name": "ready",
+   "seconds": 0.3,
+   "often": "now and then",
+   "what": "Your shot is fully drawn back: now is the moment to let go.",
+   "zh": "蓄满力"
+  },
+  {
+   "name": "whistle",
+   "seconds": 0.55,
+   "often": "every minute",
+   "what": "The kick off: play! A market whistle, friendly, not shrill.",
+   "zh": "开球哨"
+  },
+  {
+   "name": "goal",
+   "seconds": 3.2,
+   "often": "every 40 s",
+   "what": "GOAL for you! The whole market cheers, pans are banged. The greatest moment of the game.",
+   "zh": "进球",
+   "count": 2
+  },
+  {
+   "name": "conceded",
+   "seconds": 1.8,
+   "often": "every 40 s",
+   "what": "The other stall has scored. A pity, but play goes on at once.",
+   "zh": "丢球"
+  },
+  {
+   "name": "late",
+   "seconds": 0.25,
+   "often": "every second in the last ten seconds",
+   "what": "The last ten seconds of the match run down.",
+   "zh": "最后十秒"
+  },
+  {
+   "name": "golden",
+   "seconds": 1.2,
+   "often": "now and then",
+   "what": "The time is over and it is level: the next goal decides. Tension.",
+   "zh": "决胜球"
+  },
+  {
+   "name": "end",
+   "seconds": 1.4,
+   "often": "once",
+   "what": "The match is over: the closing whistle, longer than the first.",
+   "zh": "终场哨"
+  },
+  {
+   "name": "victory",
+   "seconds": 3.5,
+   "often": "once",
+   "what": "Your stall has won the evening.",
+   "zh": "获胜"
+  },
+  {
+   "name": "defeat",
+   "seconds": 2.4,
+   "often": "once",
+   "what": "The others were better tonight. Friendly; one wants to play again at once.",
+   "zh": "输了"
+  },
+  {
+   "name": "draw",
+   "seconds": 1.8,
+   "often": "once",
+   "what": "Nobody won; both teams shake hands and laugh.",
+   "zh": "平局"
+  },
+  {
+   "name": "join",
+   "seconds": 0.7,
+   "often": "now and then",
+   "what": "A friend comes through the market gate: another player is here.",
+   "zh": "朋友来了"
+  },
+  {
+   "name": "count",
+   "seconds": 0.3,
+   "often": "three times",
+   "what": "Three, two, one before the match begins.",
+   "zh": "倒数"
+  },
+  {
+   "name": "market",
+   "seconds": 12,
+   "often": "all the time, very quietly",
+   "what": "The covered market in the evening round the yard: a few people at the boards, distant voices without words, water dripping, a cart far away. It repeats without a seam.",
+   "zh": "市场环境声",
+   "loop": true
+  },
+  {
+   "name": "crowd",
+   "seconds": 8,
+   "often": "swells when a goal is near",
+   "what": "The people at the boards grow excited as an attack comes close; murmuring and calling without words. It repeats without a seam, the game changes how loud it is.",
+   "zh": "围观的人兴奋起来",
+   "loop": true
+  }
+ ]
+}

@@ -1,0 +1,253 @@
+{
+ "game": "market-kickabout",
+ "style": "Style: hand-painted 3D game art, painterly, friendly and lively, clean strong shapes, evening market palette of tomato red, sea blue, leaf green, warm wood and lantern orange. No text, no letters, no numbers, no logo.",
+ "items": [
+  {
+   "name": "btn-red",
+   "file": "assets/btn-red.png",
+   "size": [
+    270,
+    92
+   ],
+   "prompt": "A wide rounded rectangular game button seen straight from the front, lit evenly, about three times as wide as high: a thick enamelled metal sign in glossy tomato red with a cream enamel line running round inside its edge and a small rivet at every corner, a soft light reflection along the upper edge and a thick darker lower edge that gives it depth, completely blank. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, friendly and lively, clean strong shapes, evening market palette of tomato red, sea blue, leaf green, warm wood and lantern orange. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    46,
+    42,
+    46,
+    44
+   ]
+  },
+  {
+   "name": "btn-blue",
+   "file": "assets/btn-blue.png",
+   "size": [
+    270,
+    92
+   ],
+   "prompt": "A wide rounded rectangular game button seen straight from the front, lit evenly, about three times as wide as high: a thick enamelled metal sign in glossy sea blue with a cream enamel line running round inside its edge and a small rivet at every corner, a soft light reflection along the upper edge and a thick darker lower edge that gives it depth, completely blank. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, friendly and lively, clean strong shapes, evening market palette of tomato red, sea blue, leaf green, warm wood and lantern orange. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    46,
+    42,
+    46,
+    44
+   ]
+  },
+  {
+   "name": "btn-wood",
+   "file": "assets/btn-wood.png",
+   "size": [
+    270,
+    92
+   ],
+   "prompt": "A wide rounded rectangular game button seen straight from the front, lit evenly, about three times as wide as high: a thick plank from a market crate, warm honey brown with visible grain, rounded worn corners, a nail head at every corner, a soft light reflection along the upper edge and a thick darker lower edge that gives it depth, completely blank. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, friendly and lively, clean strong shapes, evening market palette of tomato red, sea blue, leaf green, warm wood and lantern orange. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    46,
+    42,
+    46,
+    44
+   ]
+  },
+  {
+   "name": "panel",
+   "file": "assets/panel.png",
+   "size": [
+    360,
+    360
+   ],
+   "prompt": "A square notice board seen straight from the front, lit evenly: a frame of worn market crate planks with a nail at every corner, filled with one large clean sheet of cream coloured wrapping paper with a faint fibre texture. The middle is large, plain and light. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, friendly and lively, clean strong shapes, evening market palette of tomato red, sea blue, leaf green, warm wood and lantern orange. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    52,
+    52,
+    52,
+    52
+   ]
+  },
+  {
+   "name": "plate",
+   "file": "assets/plate.png",
+   "size": [
+    300,
+    72
+   ],
+   "prompt": "One long low plate seen straight from the front, lit evenly: a very dark green slate board with a thin frame of worn wood, rounded ends, plain and completely blank. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, friendly and lively, clean strong shapes, evening market palette of tomato red, sea blue, leaf green, warm wood and lantern orange. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    34,
+    30,
+    34,
+    30
+   ],
+   "fill": true
+  },
+  {
+   "name": "btn-menu",
+   "file": "assets/btn-menu.png",
+   "size": [
+    76,
+    76
+   ],
+   "prompt": "A square game button with rounded corners seen straight from the front, lit evenly: a glossy enamelled metal sign in deep sea blue with a cream line round its edge, three short thick cream bars one above the other in its middle, the menu symbol. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, friendly and lively, clean strong shapes, evening market palette of tomato red, sea blue, leaf green, warm wood and lantern orange. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "badge-fish",
+   "file": "assets/badge-fish.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "A round enamel badge seen straight from the front, lit evenly: a glossy sea blue disc with a thick cream rim, in its middle one jumping plump fish, big, simple and bold. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, friendly and lively, clean strong shapes, evening market palette of tomato red, sea blue, leaf green, warm wood and lantern orange. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "badge-greens",
+   "file": "assets/badge-greens.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "A round enamel badge seen straight from the front, lit evenly: a glossy leaf green disc with a thick cream rim, in its middle one orange carrot with fresh green leaves, big, simple and bold. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, friendly and lively, clean strong shapes, evening market palette of tomato red, sea blue, leaf green, warm wood and lantern orange. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "badge-bakery",
+   "file": "assets/badge-bakery.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "A round enamel badge seen straight from the front, lit evenly: a glossy warm orange disc with a thick cream rim, in its middle one golden round loaf of bread with cuts on top, big, simple and bold. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, friendly and lively, clean strong shapes, evening market palette of tomato red, sea blue, leaf green, warm wood and lantern orange. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "badge-flowers",
+   "file": "assets/badge-flowers.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "A round enamel badge seen straight from the front, lit evenly: a glossy magenta disc with a thick cream rim, in its middle one pink tulip with two green leaves, big, simple and bold. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, friendly and lively, clean strong shapes, evening market palette of tomato red, sea blue, leaf green, warm wood and lantern orange. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "do-pass",
+   "file": "assets/do-pass.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A round game button seen straight from the front, lit evenly: a glossy enamelled disc with a cream rim, sea blue, in its middle a small patchwork ball with a curved cream arrow leading away from it. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, friendly and lively, clean strong shapes, evening market palette of tomato red, sea blue, leaf green, warm wood and lantern orange. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "do-shoot",
+   "file": "assets/do-shoot.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A round game button seen straight from the front, lit evenly: a glossy enamelled disc with a cream rim, tomato red, in its middle a small patchwork ball flying fast to the upper right with three thick cream speed lines behind it. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, friendly and lively, clean strong shapes, evening market palette of tomato red, sea blue, leaf green, warm wood and lantern orange. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "do-run",
+   "file": "assets/do-run.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A round game button seen straight from the front, lit evenly: a glossy enamelled disc with a cream rim, leaf green, in its middle one cream rubber boot with two thick cream speed lines behind its heel. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, friendly and lively, clean strong shapes, evening market palette of tomato red, sea blue, leaf green, warm wood and lantern orange. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cup",
+   "file": "assets/cup.png",
+   "size": [
+    230,
+    260
+   ],
+   "prompt": "One proud market trophy: a polished copper cooking pot with two handles standing like a cup on a foot of crate wood, a patchwork ball of cream, red, blue and yellow cloth lying in it, a red ribbon round the foot, softly shining. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, friendly and lively, clean strong shapes, evening market palette of tomato red, sea blue, leaf green, warm wood and lantern orange. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cup-off",
+   "file": "assets/cup-off.png",
+   "size": [
+    230,
+    240
+   ],
+   "prompt": "One old patchwork cloth ball of cream, red, blue and yellow patches, a little flat, resting beside one tired brown boot, seen from the side, quiet and kindly funny. Only this object, no people, no scenery. Style: hand-painted 3D game art, painterly, friendly and lively, clean strong shapes, evening market palette of tomato red, sea blue, leaf green, warm wood and lantern orange. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "sign-fish",
+   "file": "blender/tex/sign-fish.png",
+   "size": [
+    512,
+    128
+   ],
+   "prompt": "A long low painted wooden shop sign seen straight from the front, lit evenly, cream coloured boards with a faint grain, painted on it by hand: three simple bold fish swimming one behind the other, deep blue. Nothing else. The picture fills the whole frame. Style: hand-painted 3D game art, painterly, friendly and lively, clean strong shapes, evening market palette of tomato red, sea blue, leaf green, warm wood and lantern orange. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "sign-greens",
+   "file": "blender/tex/sign-greens.png",
+   "size": [
+    512,
+    128
+   ],
+   "prompt": "A long low painted wooden shop sign seen straight from the front, lit evenly, cream coloured boards with a faint grain, painted on it by hand: a carrot, a cabbage and an aubergine side by side, bold and simple. Nothing else. The picture fills the whole frame. Style: hand-painted 3D game art, painterly, friendly and lively, clean strong shapes, evening market palette of tomato red, sea blue, leaf green, warm wood and lantern orange. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "sign-bakery",
+   "file": "blender/tex/sign-bakery.png",
+   "size": [
+    512,
+    128
+   ],
+   "prompt": "A long low painted wooden shop sign seen straight from the front, lit evenly, cream coloured boards with a faint grain, painted on it by hand: a long loaf, a pretzel and a round roll side by side, bold and simple, golden brown. Nothing else. The picture fills the whole frame. Style: hand-painted 3D game art, painterly, friendly and lively, clean strong shapes, evening market palette of tomato red, sea blue, leaf green, warm wood and lantern orange. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "sign-flowers",
+   "file": "blender/tex/sign-flowers.png",
+   "size": [
+    512,
+    128
+   ],
+   "prompt": "A long low painted wooden shop sign seen straight from the front, lit evenly, cream coloured boards with a faint grain, painted on it by hand: three bold simple tulips, pink, yellow and red, lying side by side with green leaves. Nothing else. The picture fills the whole frame. Style: hand-painted 3D game art, painterly, friendly and lively, clean strong shapes, evening market palette of tomato red, sea blue, leaf green, warm wood and lantern orange. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "window0",
+   "file": "blender/tex/window0.png",
+   "size": [
+    420,
+    320
+   ],
+   "prompt": "The view out of a wide factory window at dusk: the tiled roofs and chimneys of an old harbour town, a few warm lit windows, the first stars in a deep blue sky with a last streak of orange at the horizon, simple painted shapes. The picture fills the whole frame. Style: hand-painted 3D game art, painterly, friendly and lively, clean strong shapes, evening market palette of tomato red, sea blue, leaf green, warm wood and lantern orange. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "window1",
+   "file": "blender/tex/window1.png",
+   "size": [
+    420,
+    320
+   ],
+   "prompt": "The view out of a wide factory window at dusk: the masts of fishing boats and a small lighthouse with a warm light, a thin moon in a deep blue sky with a last streak of orange at the horizon, simple painted shapes. The picture fills the whole frame. Style: hand-painted 3D game art, painterly, friendly and lively, clean strong shapes, evening market palette of tomato red, sea blue, leaf green, warm wood and lantern orange. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  }
+ ]
+}
