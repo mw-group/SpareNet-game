@@ -3,8 +3,9 @@
 import type { Actor, Ctx } from '../../../engine/api/core';
 import { Card } from './cards';
 import { DEALS } from './deals';
-import { BLUE, CREAM, Group, H, INK, L, RED, Stage, W } from './kit';
-import { look, suit, type Part } from './look';
+import * as FX from './effects';
+import { CREAM, Group, H, INK, L, RED, Stage, W } from './kit';
+import { look, SIZES, suit, type Part } from './look';
 
 /** `best` holds points, `stars` stars, both by level. */
 export interface Progress { open: number; best: number[]; stars: number[]; seen: boolean }
@@ -21,24 +22,28 @@ export function startMusic(ctx: Ctx): void {
 
 /** Sand with a few things that the sea left there. */
 export function beach(s: Stage): void {
-  s.box(0, 0, W + 40, H + 40, '#f6e2b5', L.back);
-  s.box(0, 560, W + 40, 260, '#fbedca', L.back);
-  const spots: [number, number, number][] = [[-300, 420, 9], [-250, 500, 6], [310, 300, 8], [250, 520, 7], [-330, 120, 7], [320, 60, 6], [60, 470, 5], [-40, -40, 6], [180, 180, 5], [-200, 260, 5]];
-  for (const [x, y, r] of spots) s.dot(x, y, r, '#e6cb92', L.back);
+  s.pic('bg-beach', 0, 0, L.back);
 }
 
-/** The sea: a see-through sheet with a wavy edge. `at` gives the height of its edge. */
-export function sea(s: Stage, layer: number, bottom: number, at: () => number): void {
-  const sheet = s.box(0, 0, W + 60, 100, '#1fa3d8', layer);
-  sheet.alpha = 0.42;
-  const foam = Array.from({ length: 13 }, (_, i) => s.dot(-372 + i * 62, 0, 20, '#ffffff', layer));
-  const under = Array.from({ length: 13 }, (_, i) => s.dot(-341 + i * 62, 0, 20, '#8bd6f2', layer));
+/** Dust in the sun, for the title. */
+export function dust(s: Stage): void {
+  s.fx.emitter(FX.motes, { x: 0, y: 260, rate: 3, layer: L.floor });
+}
+
+/** The sea: a see-through sheet with foam along its edge. `at` gives the height of the edge. */
+export function sea(s: Stage, layer: number, at: () => number): void {
+  const sheet = s.pic('sea', 0, 0, layer);
+  sheet.alpha = 0.55;
+  const far = s.pic('foam', 0, 0, layer), foam = s.pic('foam', 0, 0, layer);
+  far.scaleX = -1;
+  far.alpha = 0.45;
+  const rise = s.fx.emitter(FX.bubbles, { x: 0, y: 0, rate: 1.6, layer: layer });
   s.each(() => {
     const top = at(), t = s.ctx.time.now;
-    sheet.y = (top + bottom) / 2;
-    sheet.scaleY = Math.max(0.001, (top - bottom) / 100);
-    foam.forEach((d, i) => { d.y = top - 6 + 5 * Math.sin(t * 1.7 + i * 0.9); d.scaleY = 0.42; d.alpha = 0.85; });
-    under.forEach((d, i) => { d.y = top - 14 + 4 * Math.sin(t * 1.3 + i * 1.3); d.scaleY = 0.5; d.alpha = 0.6; });
+    sheet.y = top - SIZES.sea[1] / 2;
+    foam.x = 30 * Math.sin(t * 0.5); foam.y = top - 8 + 3 * Math.sin(t * 0.9);
+    far.x = 30 * Math.sin(t * 0.37 + 2); far.y = top - 26 + 4 * Math.sin(t * 0.7 + 1);
+    rise.y = top - 240;
   });
 }
 
@@ -48,7 +53,7 @@ export class Panel {
   private shade: Actor;
   private s: Stage;
 
-  constructor(s: Stage, height: number, title: string, color: string, width = 600) {
+  constructor(s: Stage, height: number, title: string, width = 600) {
     this.s = s;
     this.shade = s.box(0, 0, W + 40, H + 40, '#23304d', L.shade);
     this.shade.alpha = 0;
@@ -57,8 +62,8 @@ export class Panel {
     this.shade.onTap(() => undefined);
     const top = height / 2;
     this.parts = [
-      s.box(0, -9, width, height, '#00000040', L.panel, 26), s.box(0, 0, width, height, CREAM, L.panel, 26),
-      s.box(0, top, width - 110, 88, color, L.panel, 20), s.text(0, top, title, title.length > 20 ? 34 : 42, '#ffffff', L.panel + 1),
+      s.skin('panel', 0, 0, width, height, L.panel),
+      s.skin('banner', 0, top - 4, width - 60, 110, L.panel), s.sign(0, top + 2, title, title.length > 20 ? 34 : 44, CREAM, L.panel + 1),
     ];
   }
 
@@ -66,6 +71,10 @@ export class Panel {
     const a = this.s.text(x, y, text, size, color, L.panel + 1);
     this.parts.push(a);
     return a;
+  }
+
+  sign(x: number, y: number, text: string, size: number, color = INK): void {
+    this.parts.push(this.s.sign(x, y, text, size, color, L.panel + 1));
   }
 
   art(parts: Part[], x: number, y: number, scale = 1): Group {
@@ -88,7 +97,7 @@ export class Panel {
 }
 
 export function showHelp(s: Stage, done: () => void): void {
-  const p = new Panel(s, 1080, s.say('help'), BLUE, 690);
+  const p = new Panel(s, 1100, s.say('help'), 696);
   const size = s.lang === 'en' ? 23 : 25;
   const card = (c: number, x: number, y: number, k: number): void => {
     const g = new Card(s, c, x, y, L.panel + 1);
@@ -96,19 +105,19 @@ export function showHelp(s: Stage, done: () => void): void {
     g.refresh();
     p.groups.push(g);
   };
-  const arrow = (x: number, y: number, up: boolean): Part[] => [['r', x - 9, y, 26, 8, BLUE, 3, up ? 45 : -45], ['r', x + 9, y, 26, 8, BLUE, 3, up ? -45 : 45]];
+  const arrow = (x: number, y: number, up: boolean): Part => ['i', up ? 'arrow-up' : 'arrow-down', x, y];
   const rows = [380, 212, 44, -124, -292];
   rows.forEach((y, i) => p.text(92, y, s.say('help' + (i + 1)), size));
   // 6 takes 7 or 5; spade up, heart down; a wet card; the stock; the bucket.
   card(18, -276, rows[0], 0.78); card(6, -186, rows[0], 0.78);
-  p.art([...suit(0, -40, 26), ...suit(2, 0, 26), ...arrow(42, 26, true), ...suit(1, -40, -26), ...suit(3, 0, -26), ...arrow(42, -26, false)], -232, rows[1], 1.15);
+  p.art([...suit(0, -40, 26), ...suit(2, 0, 26), arrow(42, 26, true), ...suit(1, -40, -26), ...suit(3, 0, -26), arrow(42, -26, false)], -232, rows[1], 1.15);
   const wet = new Card(s, 34, -232, rows[2], L.panel + 1);
   wet.scale = 0.88;
   wet.mark(false, true);
   wet.refresh();
   p.groups.push(wet);
-  p.art([['r', 0, -34, 170, 62, '#1fa3d899', 10], ['r', 0, -4, 170, 7, '#ffffff', 3]], -232, rows[2]);
+  p.art([['r', 0, -34, 150, 62, '#1fa3d899', 10], ['i', 'foam', 0, -4, 160, 16]], -232, rows[2]);
   p.art(look('back'), -232, rows[3], 0.88);
   p.art(look('bucket'), -232, rows[4], 1.1);
-  p.button(0, -440, 320, 92, s.say('ok'), RED, 'ok', () => { p.close(); done(); });
+  p.button(0, -448, 320, 92, s.say('ok'), RED, 'ok', () => { p.close(); done(); });
 }

@@ -12,15 +12,15 @@ export class Card extends Group {
   private blue: Actor;
 
   constructor(s: Stage, card: number, x: number, y: number, layer: number, tags: string[] = []) {
-    const face: Part[] = [['r', 0, -3, CARD_W, CARD_H, '#8a97a8', 12], ['r', 0, 0, CARD_W, CARD_H, '#d9e0e8', 12], ['r', 0, 0, CARD_W - 4, CARD_H - 4, '#ffffff', 11]];
-    if (card !== PEARL) for (const dy of [CARD_H / 4 - 1, -CARD_H / 4 + 1]) face.push(...suit(suitOf(card), 26, dy, 1.08));
+    const face: Part[] = [['r', 0, -5, CARD_W, CARD_H, '#1c2f4440', 14], ['i', 'card', 0, -2]];
+    if (card !== PEARL) for (const dy of [CARD_H / 4 - 1, -CARD_H / 4 + 1]) face.push(...suit(suitOf(card), 26, dy));
     super(s.ctx, face, x, y, layer, tags);
     if (card === PEARL) {
       const art = new Group(s.ctx, look('shell'), x, y, layer);
       this.add(art);
     } else for (const dy of [CARD_H / 4 - 1, -CARD_H / 4 + 1]) {
       const rank = RANKS[rankOf(card)];
-      const a = s.text(x, y, rank, rank === '10' ? 41 : 52, isRed(card) ? RED_SUIT : BLACK_SUIT, layer);
+      const a = s.sign(x, y, rank, rank === '10' ? 40 : 52, isRed(card) ? RED_SUIT : BLACK_SUIT, layer);
       this.parts.push({ a: a, x: rank === '10' ? -23 : -22, y: dy, angle: 0 });
     }
     this.dim = s.box(x, y, CARD_W, CARD_H, '#5b6b80', layer, 12);

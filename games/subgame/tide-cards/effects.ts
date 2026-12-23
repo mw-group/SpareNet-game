@@ -1,6 +1,6 @@
 // What every event on the beach looks like in particles: spray, foam, sand, a little gold.
 // The beach is bright, so only gold glows. Everything is slow like water; nothing flickers.
-import type { ParticleDef } from '../../../../engine/api/fx';
+import type { ParticleDef } from '../../../engine/api/fx';
 
 /** A card leaves the sand. */
 export const taken: ParticleDef[] = [

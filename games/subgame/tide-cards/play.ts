@@ -3,11 +3,12 @@
 import type { Ctx } from '../../../engine/api/core';
 import { Card } from './cards';
 import { DEALS } from './deals';
-import { BLUE, CREAM, easeBack, easeOut, GOLD, GREEN, Group, INK, L, mix, PLUM, RED, Stage, W } from './kit';
+import * as FX from './effects';
+import { CREAM, easeBack, easeOut, GOLD, GREEN, GREY, Group, INK, L, mix, PLUM, RED, Stage } from './kit';
 import { LAYOUTS } from './layouts';
-import { CARD_H, CARD_W, look, suit, type Part } from './look';
+import { CARD_H, CARD_W, look, suit } from './look';
 import { beach, Panel, progress, sea, showHelp, startMusic, total } from './pieces';
-import { bail, canTake, CHAIN, covers, deal, dry, EXTRA, free, isRed, MOST_BUCKETS, PEARL, pointsOf, startOf, starsOf, stockLeft, stuck, take, topRow, turn, type State } from './rules';
+import { bail, canTake, CHAIN, covers, deal, dry, EXTRA, free, MOST_BUCKETS, PEARL, pointsOf, startOf, starsOf, stockLeft, stuck, take, topRow, turn, type State } from './rules';
 
 const HUD_Y = 622;
 /** Distance between two rows and between two columns of the beach. */
@@ -47,45 +48,39 @@ export function playScene(ctx: Ctx, data?: unknown): void {
   beach(s);
   new Group(ctx, look('starfish'), 316, 486, L.floor);
   let edge = edgeAt(state.water);
-  sea(s, L.water, TRAY - 20, () => edge);
-  s.each((dt) => { edge += (edgeAt(state.water) - edge) * Math.min(1, dt * 7); });
+  sea(s, L.water, () => edge);
+  s.each((dt) => { edge += (edgeAt(state.water) - edge) * Math.min(1, dt * 4); });
 
   // ── the tray ──
-  s.box(0, (TRAY - 700) / 2, W + 40, 700 + TRAY, '#d9a45f', L.tray);
-  s.box(0, TRAY - 5, W + 40, 14, '#b77f3d', L.tray);
-  for (const y of [-300, -470, -640]) s.box(0, y, W + 40, 4, '#c79250', L.tray);
-  for (const p of [STOCK, PILE]) s.box(p.x, p.y, CARD_W * BIG + 14, CARD_H * BIG + 14, '#b77f3d', L.tray, 20);
+  s.pic('tray', 0, TRAY - 290, L.tray);
+  for (const p of [STOCK, PILE]) s.pic('slot', p.x, p.y, L.tray);
   // The two kinds of cards and what they do to the water.
-  const arrow = (x: number, up: boolean): Part[] => [['r', x - 7, 0, 21, 7, '#ffffff', 3, up ? 45 : -45], ['r', x + 7, 0, 21, 7, '#ffffff', 3, up ? -45 : 45]];
   for (const [x, up] of [[-172, true], [172, false]] as [number, boolean][]) {
-    s.box(x, -178, 326, 52, CREAM, L.tray + 1, 26);
-    s.box(x + 112, -178, 86, 40, BLUE, L.tray + 1, 20);
-    new Group(ctx, [...suit(up ? 0 : 1, -128, 0, 0.8), ...suit(up ? 2 : 3, -94, 0, 0.8), ...arrow(112, up)], x, -178, L.tray + 1);
+    s.skin('chip', x, -178, 330, 58, L.tray + 1);
+    new Group(ctx, [...suit(up ? 0 : 1, -126, 0, 0.85), ...suit(up ? 2 : 3, -90, 0, 0.85), ['i', up ? 'arrow-up' : 'arrow-down', 124, 0]], x, -178, L.tray + 1);
     s.text(x - 4, -178, s.say(up ? 'up' : 'down'), s.lang === 'en' ? 25 : 24, INK, L.tray + 1);
   }
 
   // ── head-up display ──
-  s.box(0, HUD_Y + 8, W + 40, 132, BLUE, L.hud - 2);
-  s.box(0, HUD_Y - 58, W + 40, 6, '#14719c', L.hud - 2);
-  s.text(-250, HUD_Y + 6, s.say('level', level), 32, CREAM, L.hud);
-  const leftText = s.text(0, HUD_Y + 6, '', 34, '#ffffff', L.hud);
-  s.button(296, HUD_Y + 6, 92, 64, '', '#14719c', L.hud, 'pause', () => pause());
-  for (const x of [287, 305]) s.box(x, HUD_Y + 6, 8, 28, CREAM, L.hud + 1, 3);
-  s.text(-96, 520, s.say('inRow'), 25, '#7a6238', L.floor);
-  const pips = Array.from({ length: CHAIN }, (_, i) => { s.dot(16 + i * 34, 520, 13, '#dcbf85', L.floor); const p = s.dot(16 + i * 34, 520, 13, GOLD, L.floor); return p; });
+  s.pic('bar', 0, HUD_Y + 14, L.hud - 2);
+  s.sign(-246, HUD_Y + 8, s.say('level', level), 33, CREAM, L.hud);
+  const leftText = s.sign(20, HUD_Y + 8, s.say('left', 0), 33, GOLD, L.hud);
+  s.icon('btn-menu', 300, HUD_Y + 6, 0.95, L.hud, 'pause', () => pause());
+  s.text(-96, 520, s.say('inRow'), 26, CREAM, L.floor);
+  const pips = Array.from({ length: CHAIN }, (_, i) => { s.pic('nopearl', 16 + i * 38, 520, L.floor); const p = s.pic('pearl', 16 + i * 38, 520, L.floor); return p; });
   const tip = level <= 2 ? 'tipA' : level <= 5 ? 'tipB' : d.stock.includes(PEARL) && level < 12 ? 'tipC' : 'tipD';
-  s.text(0, -632, s.say(tip), 25, '#6b4a1f', L.tray + 1);
+  s.text(0, -632, s.say(tip), 25, CREAM, L.tray + 1);
 
   // ── stock, bucket, undo ──
   const stockArt = [0, 1, 2].map((i) => { const g = new Group(ctx, look('back'), STOCK.x + 4 - i * 4, STOCK.y - 4 + i * 5, L.tray + 1); g.scale = BIG; g.refresh(); return g; });
-  const stockText = s.text(STOCK.x, STOCK.y - 124, '', 32, '#ffffff', L.tray + 1);
+  const stockText = s.sign(STOCK.x, STOCK.y - 126, '', 32, CREAM, L.tray + 1);
   const pail = new Group(ctx, look('bucket'), PAIL.x, PAIL.y + 6, L.tray + 1);
-  const pailText = s.text(PAIL.x, PAIL.y - 90, '', 30, '#ffffff', L.tray + 1);
+  const pailText = s.sign(PAIL.x, PAIL.y - 92, '', 30, CREAM, L.tray + 1);
   s.each(() => { pail.scale = state.buckets && state.water ? 1.5 + 0.02 * Math.sin(ctx.time.now * 2) : 1.4; pail.refresh(); });
   ctx.world.spawn({ x: STOCK.x, y: STOCK.y, tags: ['button', 'stock'] });
   ctx.world.spawn({ x: PAIL.x, y: PAIL.y, tags: ['button', 'pail'] });
   s.button(0, -520, 250, 72, '', PLUM, L.tray + 1, 'undo', () => undo());
-  const undoText = s.text(0, -520, '', 29, '#ffffff', L.tray + 3);
+  const undoText = s.sign(0, -517, s.say('undo', UNDOS), 31, CREAM, L.tray + 3);
 
   // ── cards ──
   let cards: (Card | null)[] = [];
@@ -119,12 +114,15 @@ export function playScene(ctx: Ctx, data?: unknown): void {
     const x = g.x, y = g.y, k0 = g.scale;
     g.layer = L.fly;
     pile.push(g);
-    void s.run(0.24, (k) => {
+    const light = s.fx.emitter(FX.wake, { x: x, y: y, rate: 60, layer: L.fly - 1 });
+    void s.run(0.28, (k) => {
       const e = easeOut(k);
       g.angle = spin * (1 - e);
       g.scale = mix(k0, BIG, e);
       g.at(mix(x, PILE.x, e), mix(y, PILE.y, e) + 70 * Math.sin(k * Math.PI));
+      light.x = g.x; light.y = g.y;
     }).then(() => {
+      light.stop();
       const n = pile.indexOf(g);
       if (n < 0) return;
       for (const old of pile.splice(0, n)) old.kill();
@@ -135,7 +133,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
     if (state.water === before) return;
     const up = state.water > before;
     sound(up ? 'up' : 'down', 0.8);
-    for (let i = 0; i < 4; i++) s.spark(x - 240 + i * 160, edgeAt(state.water), '#ffffff', 2, 180, 500);
+    for (let i = 0; i < 6; i++) s.fx.burst(FX.surf, -300 + i * 120, edgeAt(state.water), { amount: up ? 1 : 0.6 });
   };
   const remember = (): void => { past.push(state); calm = 0; };
 
@@ -145,9 +143,9 @@ export function playScene(ctx: Ctx, data?: unknown): void {
     if (!canTake(d, state, i, cover)) {
       const wet = !dry(d, state, i);
       sound(wet ? 'splash' : 'nope', 0.8);
-      if (wet) { s.spark(c.x, c.y - 30, '#8bd6f2', 8, 260, 700); s.shout(c.x, c.y + 40, s.say('wet'), 30, '#bfeaff', 0.2); }
+      if (wet) { s.fx.burst(FX.drops, c.x, c.y); s.shout(c.x, c.y + 40, s.say('wet'), 32, CREAM, 0.2); }
       const x = placeX(i);
-      void s.run(0.25, (k) => { if (cards[i] === c) c.at(x + 9 * Math.sin(k * Math.PI * 4) * (1 - k), c.y); });
+      void s.run(0.3, (k) => { if (cards[i] === c) c.at(x + 7 * Math.sin(k * Math.PI), c.y); });
       return;
     }
     remember();
@@ -155,14 +153,14 @@ export function playScene(ctx: Ctx, data?: unknown): void {
     state = take(d, state, i);
     cards[i] = null;
     sound('take', 1, 1 + 0.06 * Math.min(10, state.chain - 1));
-    s.spark(c.x, c.y, isRed(d.cards[i]) ? '#ff9ba0' : '#ffffff', 7, 260, 500);
+    s.fx.burst(FX.taken, c.x, c.y);
     if (state.chain > 1) s.shout(c.x, c.y + 40, '+' + 10 * Math.min(state.chain, 10), 32, GOLD, 0.15);
     c.mark(false, false);
     fly(c, c.x > 0 ? -25 : 25);
     if (state.chain % CHAIN === 0) {
       sound('bucket');
       s.shout(PAIL.x - 30, PAIL.y + 90, s.say('gotBucket'), 38, GOLD);
-      s.spark(PAIL.x, PAIL.y, GOLD, 14, 380, 600);
+      s.fx.burst(FX.gift, PAIL.x, PAIL.y);
     }
     flood(before, c.x);
     show();
@@ -187,7 +185,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
     const before = state.water;
     state = bail(state);
     sound('splash');
-    s.spark(PAIL.x, PAIL.y + 40, '#43b4e4', 16, 420, 900);
+    s.fx.burst(FX.poured, PAIL.x, PAIL.y + 30);
     flood(before, 0);
     show();
     check();
@@ -249,7 +247,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
     if (calm > 7) {
       calm = 3.5;
       const g = list.length ? cards[list[0]] : stockLeft(d, state) ? stockArt[2] : null;
-      if (g) void s.run(0.6, (k) => { if (g.parts.length && !blocked) { g.angle = 5 * Math.sin(k * Math.PI * 4) * (1 - k); g.refresh(); } });
+      if (g) void s.run(0.9, (k) => { if (g.parts.length && !blocked) { g.angle = 4 * Math.sin(k * Math.PI * 2); g.refresh(); } });
     }
   });
 
@@ -258,7 +256,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
   const pause = (): void => {
     if (blocked) return;
     blocked = true;
-    const p = new Panel(s, 640, s.say('paused'), BLUE);
+    const p = new Panel(s, 640, s.say('paused'));
     p.button(0, 170, 420, 92, s.say('goOn'), RED, 'resume', () => { p.close(); blocked = false; });
     p.button(0, 50, 420, 80, s.say('help'), GREEN, 'help', () => { p.close(); showHelp(s, () => { blocked = false; }); });
     p.button(0, -60, 420, 80, s.say('again'), GREEN, 'again', () => go(level));
@@ -279,23 +277,23 @@ export function playScene(ctx: Ctx, data?: unknown): void {
     ctx.platform.event('level_end', { level: level, won: true, score: points, stars: stars, rest: rest });
     // A crab walks over the empty beach.
     const crab = new Group(ctx, look('crab'), -500, 200, L.effect);
-    void s.run(2.2, (k) => crab.at(mix(-480, 480, k), 190 + 8 * Math.abs(Math.sin(k * 40))));
+    void s.run(2.2, (k) => crab.at(mix(-480, 480, k), 190 + 8 * Math.abs(Math.sin(k * 24))));
     await s.run(0.9, () => undefined);
     sound('win');
     const last = level === DEALS.length;
-    const p = new Panel(s, 700, s.say('won'), RED);
+    const p = new Panel(s, 700, s.say('won'));
     for (let i = 0; i < 3; i++) {
       const x = (i - 1) * 140, y = 206 + (i === 1 ? 24 : 0);
       p.art(look('nostar'), x, y, 1.9);
       if (i < stars) void s.run(0.25 + i * 0.28, () => undefined).then(() => {
         const g = p.art(look('star'), x, y, 0.01);
         sound('star', 1, 1 + i * 0.12);
-        s.spark(x, y, GOLD, 10, 420, 500);
+        s.fx.burst(FX.starLands, x, y, { layer: L.panel + 2 });
         return s.run(0.25, (k) => { g.scale = Math.max(0.01, 1.9 * easeBack(k)); g.refresh(); });
       });
     }
-    p.text(0, 100, s.say('saved', rest), 32, '#6c7a92');
-    p.text(0, 42, last ? s.say('all') : s.say('score', points) + (points > old && old ? '   ' + s.say('record') : ''), last ? 36 : 40);
+    p.text(0, 100, s.say('saved', rest), 30, GREY);
+    p.sign(0, 42, last ? s.say('all') : s.say('score', points) + (points > old && old ? '   ' + s.say('record') : ''), last ? 36 : 40);
     p.button(0, -68, 440, 100, last ? s.say('toLevels') : s.say('next'), RED, 'next', () => {
       void ctx.platform.ads.break().then(() => { if (last) ctx.goto('levels'); else go(level + 1); });
     });
@@ -309,7 +307,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
     const offered = !helped && ctx.platform.ads.rewardReady;
     const canUndo = undos > 0 && past.length > 0;
     const lines = [offered, canUndo, true, true].filter(Boolean).length;
-    const p = new Panel(s, 190 + lines * 118, s.say('lost'), PLUM);
+    const p = new Panel(s, 190 + lines * 118, s.say('lost'));
     const give = (): void => ctx.platform.event('level_end', { level: level, won: false, score: 0, left: state.left });
     let y = (190 + lines * 118) / 2 - 134;
     if (offered) {

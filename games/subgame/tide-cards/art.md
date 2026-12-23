@@ -1,31 +1,18 @@
-# 《潮汐接龙》图片清单
+# 《潮汐接龙》图片说明
 
-现在画面全部由程序用形状画出来，没有图片也能玩。图片做好后放进 `assets/`，再在 `look.ts` 的 `IMAGES` 里加一行（例如 `bucket: 'bucket.png'`），那一样东西就换成图片，其余的不受影响。
+画面全部是图片，提示词以 `art-tool/manifests/tide-cards.json` 为准；显示尺寸写在 `look.ts` 的 `SIZES` 里，文件做成 3 倍大（整屏背景按画出来的大小）。
 
-显示尺寸写在 `look.ts` 的 `SIZES` 里，文件做成 3 倍大。画布四边按显示尺寸留 2 像素空白，主体居中，全部透明背景。
-
-**牌面不做图片。** 数字和花色由程序画，在手机上才能保证清楚；海水、浪花和木托盘也由程序画。
-
-每条提示词都以东西本身开头，再接上这一段画风，最后一句不能省：
-
-> Smooth glossy 3D game icon, soft sunlight from the upper left, bright flat colours, clean edges, no outline, no text, no logo, no border, no ground shadow, transparent background, centred. Only this object, no people, no scenery.
-
-| 名字 / 文件 | 显示尺寸 | 提示词 |
-| --- | --- | --- |
-| `back` / back.png | 100×144 | The back of a playing card seen straight from the front, upright, rounded corners, a thin white edge, deep sea blue with one large pale blue crescent moon in the middle and four small pale dots near the corners. |
-| `shell` / shell.png | 78×70 | A single coral pink scallop shell seen from the front, five clear ribs, the narrow end at the bottom. |
-| `bucket` / bucket.png | 96×92 | A small red toy beach bucket seen from the front, full of clear blue water, a grey handle standing up. |
-| `starfish` / starfish.png | 66×66 | An orange starfish with five round arms seen from above, a few pale dots on it. |
-| `crab` / crab.png | 106×76 | A small round red crab seen from the front, two big claws held up, two eyes with black pupils. |
-| `star` / star.png | 50×50 | A plump golden eight-pointed star. |
-| `nostar` / nostar.png | 50×50 | A flat pale grey-blue eight-pointed star, the same shape as the golden one. |
-
-`back` 不接画风段里的 “centred” 一词，牌要占满画布（只留 2 像素）。`shell` 画在白色牌面中间，颜色要够深。
+- **画风**：清晨的沙滩，手绘质感：沙、海水、木板、麻绳、亚麻纸。光从左上来。海水是半透明的，能看见下面的牌。
+- **牌面**：纸牌和花色是图片，点数用游戏的招牌字体写，手机上也看得清。黑牌深蓝，红牌深红；上下两半各写一次，被盖住一半也认得出。
+- 绿、蓝、紫、金的按钮，暗星，退潮的箭头和沙坑由 `python3 make-colours.py` 做：重画 `btn-red.png`、`star.png` 或 `arrow-up.png` 以后运行一次。黑桃和梅花画出来偏蓝，也由它压成黑色。
+- 浪花 `foam.png` 的原图更细长，去掉空边后手工裁成 840×84；不要用 `--refit` 重做它。
+- 画空白的板和按钮时，画风那一句不能提海边，否则会把贝壳画上去。很细长的图（长宽比超过 7）画不准，要画高一些。
+- 粒子写在 `effects.ts`：水花、泡沫、沙粒、一点金光；慢，像水一样。用户的要求：不闪烁、不快速晃动、镜头不震。
 
 ## 封面（给网站用，不进游戏）
 
 | 文件 | 尺寸 | 透明 | 提示词 |
 | --- | --- | --- | --- |
-| cover.png | 1200×675 | 否 | Seven plain white playing cards with simple red hearts and black spades standing in golden beach sand, a gentle blue wave with white foam washing over the lower cards, a small red crab and an orange starfish next to them, a red toy bucket, warm morning light, empty space on the left for a title, no people, no text, no numbers. |
+| cover.png | 1200×675 | 否 | 见 `art-tool/manifests/tide-cards.json` 的 `cover` |
 
-封面不接上面的画风段。卡片颜色：`#1f8fc4`（海蓝）和 `#f6e2b5`（沙色）。
+卡片颜色：`#1f8fc4`（海蓝）和 `#f6e2b5`（沙色）。

@@ -14,7 +14,7 @@ export const WORDS: Record<string, Line> = {
   total: ['Total score #', '合計スコア #', '总得分 #'],
   level: ['Level #', 'レベル #', '第 # 关'],
   left: ['# cards left', 'のこり # 枚', '还剩 # 张'],
-  help1: ['Take a card one higher or one lower\nthan the open card. A and K are neighbours.', 'めくったカードより1つ大きいか\n1つ小さいカードを取る。AとKはとなり。', '拿走比翻开那张大一或小一的牌。\nA 和 K 也算相邻。'],
+  help1: ['Take a card one higher or one lower\nthan the open one. A goes with K.', 'めくったカードより1つ大きいか\n1つ小さいカードを取る。AとKはとなり。', '拿走比翻开那张大一或小一的牌。\nA 和 K 也算相邻。'],
   help2: ['A black card lifts the water by one row,\na red card lowers it by one row.', '黒いカードを取ると水が1段上がり、\n赤いカードを取ると1段下がる。', '拿黑牌，水涨一行；\n拿红牌，水退一行。'],
   help3: ['Wet cards cannot be taken.', 'ぬれたカードは取れない。', '泡到水的牌不能拿。'],
   help4: ['No card fits? Turn one from the stock.\nIt also lowers the water by one row.', '取れないときは山札をめくる。\n水も1段下がる。', '没有牌可拿就翻牌堆，\n水也会退一行。'],

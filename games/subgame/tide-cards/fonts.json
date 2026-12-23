@@ -1,5 +1,6 @@
 {
   "sign": { "from": "kaiseitokumin", "to": "sign.ttf" },
-  "sign-zh": { "from": "mashanzheng", "to": "sign-zh.ttf" },
+  "sign-zh": { "from": "notoserifsc", "weight": 900, "to": "sign-zh.ttf" },
+  "brush": { "from": "mashanzheng", "to": "brush.ttf", "files": [], "extra": "潮汐接龙" },
   "body": { "from": "lxgwwenkai", "to": "body.ttf" }
 }
