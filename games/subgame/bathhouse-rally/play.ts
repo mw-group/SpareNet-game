@@ -392,8 +392,9 @@ export class Play {
     this.tap();
     m.plate(0, 0, W * 3, H * 2, '#120c18a8', 0);
     m.board(0, 40, 470, 440);
+    this.ctx.platform.mayLeave(true);
     m.title(0, 186, w.pause, 48);
-    m.button(0, 92, 350, 80, 'main', () => { this.tap(); m.close(); this.menu = null; }, w.resume, 30);
+    m.button(0, 92, 350, 80, 'main', () => { this.tap(); m.close(); this.menu = null; this.ctx.platform.mayLeave(false); }, w.resume, 30);
     if (!this.room) m.button(0, 2, 350, 74, 'side', () => { this.tap(); this.ctx.goto('play', this.setup); }, w.again);
     m.button(0, this.room ? 0 : -84, 350, 74, 'side', () => { this.tap(); this.room?.leave(); this.ctx.goto('title', 'home'); }, w.home);
   }
@@ -401,7 +402,7 @@ export class Play {
   private async end(): Promise<void> {
     const { ctx, score, words: w, setup } = this, saved = loadSaved(ctx), side = score.winner, local = setup.mode === 'local', good = local || side === this.me, record = !local && this.longest > saved.rally;
     this.over = true;
-    this.quiet(); this.menu?.close(); this.menu = null;
+    this.quiet(); this.menu?.close(); this.menu = null; ctx.platform.mayLeave(false);
     if (this.room?.round) { Lobby.over = this.room.round.seed; if (this.room.me.host) this.room.finish({ sheet: score.sheet }); }
     saved.played++; if (good && !local) saved.wins++;
     if (record) { saved.rally = this.longest; ctx.platform.rank.submit(this.longest); }
