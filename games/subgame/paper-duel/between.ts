@@ -11,6 +11,7 @@ import { cardName, cardText, wrap } from './words';
 
 export function offerScene(ctx: Ctx, data?: unknown): void {
   const s = new Stage(ctx);
+  s.menu = true;
   startMusic(ctx);
   const run = data as Run;
   deskTop(s);
@@ -57,6 +58,7 @@ export function offerScene(ctx: Ctx, data?: unknown): void {
 
 export function deskScene(ctx: Ctx, data?: unknown): void {
   const s = new Stage(ctx);
+  s.menu = true;
   startMusic(ctx);
   const run = data as Run;
   deskTop(s);
@@ -99,6 +101,7 @@ export function deskScene(ctx: Ctx, data?: unknown): void {
 
 export function cardsScene(ctx: Ctx, data?: unknown): void {
   const s = new Stage(ctx);
+  s.menu = true;
   const { run, what } = data as { run: Run; what: 'improve' | 'remove' };
   const better = what === 'improve';
   deskTop(s);

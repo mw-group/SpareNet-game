@@ -21,6 +21,7 @@ export const WORDS: Record<string, Line> = {
   help3: ['Red marks show where the enemy\nwill hit. An animal there takes it.', '赤い印は敵がねらう場所。\nそこにいる動物が身代わりになる。', '红色标记是敌人要打的位置，\n那里的动物会替你挡下。'],
   help5: ['On an animal: heart = strength,\ndart = its hit, shield = your cover.', '動物の札：ハートは体力、\n紙飛行機は攻撃、盾は守り。', '小动物身上：红心是体力，\n纸飞机是攻击，盾牌是保护。'],
   help4: ['Fold a new animal over an old one:\neach crease adds 1 to its work.', '動物の上に折り重ねると折り目が付き、\n1つにつき はたらきが +1。', '把新动物折在旧动物上会多一道折痕，\n每道折痕让它的行动 +1。'],
+  helpKeys: ['Keys: 1 to 8 choose a card, Q W E a place.\nSpace ends the turn, Esc makes a break.', 'キー操作：1〜8で札、Q・W・Eで場所。\nスペースでターン終了、Escでひと休み。', '键盘：1 到 8 选牌，Q、W、E 选位置。\n空格结束回合，Esc 暂停。'],
   ok: ['Got it', 'わかった', '知道了'],
   endTurn: ['End turn', 'ターン終了', '结束回合'],
   choose: ['Choose a card. Tap an animal or the enemy to read about it.', 'カードを選ぼう。動物や敵をタップすると説明が出る。', '请选一张牌。点动物或敌人可以看说明。'],

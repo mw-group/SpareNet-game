@@ -113,6 +113,10 @@ export class Stage {
   // ── for a gamepad, or the arrow keys: the stick goes from one thing to the next ──
   /** Panels lying over each other; only what belongs to the topmost can be reached. */
   depth = 0;
+  /** A scene of buttons alone: with a keyboard the frame stands on the first one from the start. */
+  menu = false;
+  /** Only the mouse was used lately, so the frame stays away. */
+  private mouse = false;
   /** Things that move or come and go, asked for anew every time: the cards in the hand, the places. They come first. */
   moving: () => Spot[] = () => [];
   /** False while the scene plays something out: the frame waits. */
@@ -187,7 +191,7 @@ export class Stage {
   lead(x: number, y: number): void { this.at = null; this.last = { x: x, y: y }; }
   /** Closes the topmost panel the gentle way. */
   back(): boolean {
-    const b = this.spots.filter((v) => v.face.alive && v.deep === this.depth && this.depth > 0 && /^(resume|ok|back)$/.test(v.tag ?? ''))[0];
+    const b = this.spots.filter((v) => v.face.alive && v.deep === this.depth && (this.depth > 0 || this.menu) && /^(resume|ok|back)$/.test(v.tag ?? ''))[0];
     b?.go();
     return !!b;
   }
@@ -199,9 +203,10 @@ export class Stage {
     while (this.seen > this.depth) { const p = this.under[--this.seen] ?? null; this.at = null; this.last = this.last ?? p; }
     this.pushed = push;
     // A finger, a mouse or a number key takes over again.
+    if (input.pointer.pressed) this.mouse = true; else if (push || input.pressed('use')) this.mouse = false;
     if (input.device === 'touch' || input.pointer.pressed) { this.at = this.last = null; this.ring.visible = false; return; }
     if (!this.depth && !this.idle()) { this.ring.visible = false; return; }
-    if (same && (input.pressed('back') || (this.depth && input.pressed('menu')))) { if (this.back()) return; }
+    if (same && (input.pressed('back') || ((this.depth || this.menu) && input.pressed('menu')))) { if (this.back()) return; }
     this.spots = this.spots.filter((v) => v.face.alive);
     const open = [...(this.depth ? [] : this.moving()), ...this.spots.filter((v) => v.deep === this.depth)];
     const was = this.at;
@@ -210,7 +215,7 @@ export class Stage {
     if (!open.length) { this.at = null; this.ring.visible = false; return; }
     let come = false;
     if (!now && this.last) { now = this.near(open, this.last); come = true; }
-    else if (!now && (fresh || this.pad)) { now = open.filter((v) => v.tag !== 'pause')[0] ?? open[0]; come = true; }
+    else if (!now && (fresh || this.pad || (input.device === 'keys' && !this.mouse && (this.depth > 0 || this.menu)))) { now = open.filter((v) => v.tag !== 'pause')[0] ?? open[0]; come = true; }
     else if (now && press) {
       now.go();
       const next = now.next;

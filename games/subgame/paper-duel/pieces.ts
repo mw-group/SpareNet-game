@@ -142,16 +142,19 @@ export function showHelp(s: Stage, done: () => void): void { helpPanel(s, [['cre
 export function showDuelHelp(s: Stage, done: () => void): void { helpPanel(s, [['crease', 'duo1'], ['crane', 'duo2'], ['frog', 'help4'], ['plane', 'duo3'], ['soggy', 'duo4']], done); }
 
 function helpPanel(s: Stage, rows: [string, string][], done: () => void): void {
-  const p = new Panel(s, 980, s.say('help'), 680);
+  // With a keyboard there is one line more: what the keys do.
+  const keys = s.ctx.input.device === 'keys', up = keys ? 52 : 0;
+  const p = new Panel(s, 980 + 2 * up, s.say('help'), 680);
+  if (keys) p.text(-292, s.say('helpKeys'), 24);
   const icons = rows.map(([icon, text], i) => {
-    const y = 340 - i * 140;
+    const y = 340 + up - i * 140;
     p.parts.push(s.text(62, y, s.say(text), s.lang === 'en' ? 25 : 28, INK, L.panel + 1));
     const g = new Group(s.ctx, look(icon), -236, y, L.panel + 1);
     g.scale = 1.06;
     g.refresh();
     return g;
   });
-  p.button(0, -398, 320, 92, s.say('ok'), RED, 'ok', () => { p.close(); for (const g of icons) g.kill(); done(); });
+  p.button(0, -398 - up, 320, 92, s.say('ok'), RED, 'ok', () => { p.close(); for (const g of icons) g.kill(); done(); });
 }
 
 /** Save the run and go to wherever it stands. */

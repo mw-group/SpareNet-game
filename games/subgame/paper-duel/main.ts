@@ -31,6 +31,7 @@ function titleScene(ctx: Ctx, from?: unknown): void {
   const n = net(ctx), room = n.invited ?? ctx.save.get<string>('room', '');
   if (from === undefined && room && !n.room) { ctx.goto('lobby', room); return; }
   const s = new Stage(ctx);
+  s.menu = true;
   startMusic(ctx);
   deskTop(s);
   const saved = progress(ctx);
@@ -90,6 +91,7 @@ function titleScene(ctx: Ctx, from?: unknown): void {
 /** The end of a run, won or lost. */
 function overScene(ctx: Ctx, data?: unknown): void {
   const s = new Stage(ctx);
+  s.menu = true;
   const { run, won } = data as { run: Run; won: boolean };
   deskTop(s);
   const saved = progress(ctx);
@@ -149,7 +151,7 @@ export default defineGame({
   actions: {
     // The first four are A, X, B and Y of a gamepad; the stick is also the arrow keys.
     walk: { kind: 'stick', label: 'Choose', keys: 'arrows' },
-    use: key('OK', 'Enter'), end: key('End', 'Space'), back: key('Back', 'Backspace'), menu: key('Menu', 'KeyP'),
+    use: key('OK', 'Enter'), end: key('End', 'Space'), back: key('Back', 'Backspace'), menu: key('Menu', 'Escape', 'KeyP'),
     card1: key('1', 'Digit1'), card2: key('2', 'Digit2'), card3: key('3', 'Digit3'), card4: key('4', 'Digit4'),
     card5: key('5', 'Digit5'), card6: key('6', 'Digit6'), card7: key('7', 'Digit7'), card8: key('8', 'Digit8'),
     place1: key('Q', 'KeyQ'), place2: key('W', 'KeyW'), place3: key('E', 'KeyE'),
