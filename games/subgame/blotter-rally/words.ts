@@ -18,8 +18,8 @@ export const TEXT = all({
   back: ['Back', 'もどる', '返回'],
   start: ['Start', 'スタート', '开始'],
   tour: ['Cup', 'カップ', '杯赛'],
-  tourNote: ['All six desks, points for every place', '六つの机をつづけて走り、順位ごとに点', '连跑六张书桌，按名次积分'],
-  single: ['One race', '一戦', '单场'],
+  tourNote: ['All six desks, points for every place', '六つの机をつづけて走り、順位で点が入る', '连跑六张书桌，按名次积分'],
+  single: ['One race', '1レース', '单场'],
   rivals: ['Rivals', '相手', '对手'],
   easy: ['Easy', 'やさしい', '轻松'], middle: ['Normal', 'ふつう', '一般'], hard: ['Cheeky', 'てごわい', '难缠'],
   aid: ['Steering help', 'ハンドル補助', '转向辅助'],
@@ -65,11 +65,11 @@ export const KART_NAMES = all({
 });
 export const THING_NAMES: Record<Thing, Words> = all({
   eraser: ['Eraser', 'けしゴム', '橡皮'], plane: ['Paper plane', '紙ひこうき', '纸飞机'], note: ['Sticky note', 'ふせん', '便利贴'], ink: ['Drop of ink', 'インクのしずく', '墨水滴'],
-  band: ['Rubber band', '輪ゴム', '橡皮筋'], clip: ['Paper clip', 'クリップ', '回形针'], bubble: ['Bubble wrap', 'プチプチ', '气泡膜'], key: ['Wind-up key', 'ぜんまい', '发条钥匙'],
+  band: ['Rubber band', '輪ゴム', '橡皮筋'], clip: ['Paper clip', 'クリップ', '回形针'], bubble: ['Bubble wrap', '気泡シート', '气泡膜'], key: ['Wind-up key', 'ぜんまい', '发条钥匙'],
 });
 export const THING_HOW: Record<Thing, Words> = all({
   eraser: ['Skids ahead and spins whoever it meets. Hold ↓ to throw it back.', '前へすべり、当たるとスピン。↓ で後ろへ。', '往前滑，撞到谁谁打转。按住 ↓ 往后扔。'], plane: ['Flies to the kart ahead of you.', 'すぐ前の車へ飛んでいく。', '飞向你前面的那辆车。'],
-  note: ['Lies on the road and sticks to a face.', '道に置く。ふむと顔にはりつく。', '贴在路上，谁踩到就糊在脸上。'], ink: ['Makes a slippery puddle behind you.', '後ろにすべる水たまり。', '在身后留下一滩滑滑的墨水。'],
+  note: ['Lies on the road and sticks to a face.', '道に置く。ふむと顔にはりつく。', '贴在路上，谁踩到就糊在脸上。'], ink: ['Makes a slippery puddle behind you.', '後ろにインクだまり。ふむとすべる。', '在身后留下一滩滑滑的墨水。'],
   band: ['One big push.', 'ぐんと一気に加速。', '猛地弹出去。'], clip: ['Hooks the kart ahead and pulls you up to it.', '前の車につかまって追いつく。', '钩住前车，把你拉过去。'],
   bubble: ['Saves you from one hit.', '一回だけ守ってくれる。', '替你挡一次。'], key: ['Fast and unstoppable for five seconds.', '5秒間、速くて止まらない。', '五秒飞快，谁也拦不住。'],
 });
