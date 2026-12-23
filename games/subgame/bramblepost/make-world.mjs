@@ -72,9 +72,12 @@ for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
   if (y < 0.5) c = mix(c, C.wet, soft(0.5, -0.4, y));
   if (y < -0.3) c = mix(c, C.deep, soft(-0.3, -3, y));
   }
+  // Cliffs: broad lighter and darker masses, and wavy bands one above the other.
+  let mass = 1;
+  if (LAID[kind]?.[1] === 1) { const wave = Math.sin((y + noise(x, z, 24, 91) * 9) * 0.62); mass = 0.84 + 0.3 * noise(x, z, 33, 90) + 0.045 * wave; if (kind === 'rock') c = mix(c, C.rock2, soft(0.45, 0.7, noise(x, z, 41, 92)) * 0.6); }
   const s = g.slope(x, z, 1.4), l = Math.hypot(s.x, 1, s.z), n = [-s.x / l, 1 / l, -s.z / l], lit = Math.max(0, n[0] * L[0] + n[1] * L[1] + n[2] * L[2]);
   const sun = lit * shadow(x, y + 0.4, z), hollow = soft(2.5, -1.5, y - (g.at(x + 7, z) + g.at(x - 7, z) + g.at(x, z + 7) + g.at(x, z - 7)) / 4) * 0.16;
-  const k = (id === 4 ? 0.9 + 0.24 * sun : kind === 'wood' ? 0.8 + 0.42 * sun : id === 1 ? 0.66 + 0.58 * sun : id === 3 ? 0.93 + 0.3 * sun : 0.8 + 0.42 * sun) * (1 - Math.min(0.42, dark[j * N + i]) * (id === 4 ? 0.62 : 1)) * (1 - hollow) * (0.94 + 0.12 * b);
+  const k = (id === 4 ? 0.9 + 0.24 * sun : kind === 'wood' ? 0.8 + 0.42 * sun : id === 1 ? 0.66 + 0.58 * sun : id === 3 ? 0.93 + 0.3 * sun : 0.8 + 0.42 * sun) * (1 - Math.min(0.42, dark[j * N + i]) * (id === 4 ? 0.62 : 1)) * (1 - hollow) * (0.94 + 0.12 * b) * mass;
   // Shade is a little bluer than sunlight.
   // Snow throws light back: its shade is pale.
   const cold = (id === 4 ? 0.6 : 1) * Math.min(1, 1 - Math.min(1, sun * 1.7) + dark[j * N + i]);

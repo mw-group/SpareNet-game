@@ -93,7 +93,7 @@ export class Scene {
     this.world = world;
     const land = world.deeds.land, tag = land === 1 ? "" : land, L = light(world.clock, 0, region().cast), g = (this.stage = stage3d(ctx, { ...L, light: { dir: [0.62, -0.46, 0.6], sun: 0.56, ambient: 0.7 } }));
     for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) {
-      const x = -150 + i * 100, z = -150 + j * 100, put = (l: string): Thing => { const n = `land${tag}-${i}${j}${l}`; g.model("ground-" + n, [{ kind: "glb", name: n, bright: true }], { ground: { images: [land === 4 ? "g-snow" : "g-grass", "g-earth", "g-rock", "g-sand"], tile: [land === 4 ? 6.25 : 5, 5, 50 / 3, 5] } }); return g.add("ground-" + n, { x, z }); };
+      const x = -150 + i * 100, z = -150 + j * 100, put = (l: string): Thing => { const n = `land${tag}-${i}${j}${l}`; g.model("ground-" + n, [{ kind: "glb", name: n, bright: true }], { ground: { images: [land === 4 ? "g-snow" : "g-grass", "g-earth", "g-rock", "g-sand"], tile: [land === 4 ? 6.25 : 5, 5, 25, 5] } }); return g.add("ground-" + n, { x, z }); };
       this.ground.push({ by: [put("a"), put("m"), put("b")], x, z, now: 2 });
     }
     g.model("sea", [{ kind: "box", size: [1800, 0.04, 1800], color: region().sea ?? "#5fb0c0a8", bright: true }], { paint: "clear", image: "waves", tile: 16, cut: 75 });

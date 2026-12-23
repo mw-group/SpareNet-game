@@ -8,8 +8,8 @@ import { join, resolve } from 'node:path';
 import { statSync } from 'node:fs';
 const here = import.meta.dirname, sharp = createRequire(join(resolve(process.env.COCOS_CLI ?? join(here, '../../../.tools/cocos-cli')), 'package.json'))('sharp');
 /** How strong the strokes are (spread of the light over the picture), how much of the picture's own hue stays, and how broad
- *  a patch may be before it is evened out: the meadow lives from its cushions, so there only what is wider than they are goes. */
-const LOOK = { 'g-grass': [9, 0.5, 60], 'g-earth': [17, 0.6], 'g-rock': [24, 0.6], 'g-sand': [13, 0.6], 'g-snow': [10, 0.7] };
+ *  a patch may be before it is evened out (the rock shows itself in two sizes at once, so that no row of stones comes back): the meadow lives from its cushions, so there only what is wider than they are goes. */
+const LOOK = { 'g-grass': [9, 0.5, 60], 'g-earth': [17, 0.6], 'g-rock': [19, 0.5], 'g-sand': [13, 0.6], 'g-snow': [10, 0.7] };
 for (const [name, [spread, hue, broadest = 12]] of Object.entries(LOOK)) {
   const { data, info } = await sharp(join(here, 'ground', name + '.png')).removeAlpha().resize(1024, 1024).raw().toBuffer({ resolveWithObject: true });
   const n = info.width * info.height, S = info.width, light = new Float32Array(n), mean = [0, 0, 0];
@@ -30,7 +30,13 @@ for (const [name, [spread, hue, broadest = 12]] of Object.entries(LOOK)) {
   };
   const flat = new Float32Array(n);
   let dev = 0;
-  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { const i = y * S + x; flat[i] = light[i] - at(x, y); dev += flat[i] ** 2 / n; }
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { const i = y * S + x; flat[i] = light[i] - at(x, y); }
+  if (name === 'g-rock') {
+    // Large soft shapes with the same painting at half its size over them; the dark joints between the stones are eased.
+    const calm = Float32Array.from(flat, (v) => (v < 0 ? v * 0.62 : v));
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) flat[y * S + x] = calm[y * S + x] + 0.5 * calm[((2 * y + 300) % S) * S + ((2 * x + 170) % S)];
+  }
+  const even = flat.reduce((q, v) => q + v / n, 0); for (let i = 0; i < n; i++) { flat[i] -= even; dev += flat[i] ** 2 / n; }
   const k = spread / Math.sqrt(dev), all = 0.3 * mean[0] + 0.59 * mean[1] + 0.11 * mean[2], out = Buffer.alloc(n * 3), sum = [0, 0, 0], own = new Float32Array(n * 3);
   for (let i = 0; i < n; i++) for (let c = 0; c < 3; c++) { own[i * 3 + c] = 128 + flat[i] * k + (data[i * 3 + c] / (light[i] || 1) - mean[c] / all) * 128 * hue; sum[c] += own[i * 3 + c] / n; }
   for (let i = 0; i < n * 3; i++) out[i] = Math.max(0, Math.min(255, Math.round(own[i] + 128 - sum[i % 3])));
