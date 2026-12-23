@@ -35,7 +35,7 @@ export function playScene(): SceneDef {
   const open = (make: () => Panel): void => { shut(); mode = 'panel'; s.ctx.input.capture(false); s.ctx.input.controls('none'); panel = make(); };
   /** On a computer the mouse has to be caught by a click before one can look around. */
   const run = (ctx: Ctx): void => {
-    shut();
+    shut(); ctx.platform.mayLeave(false);
     if (world.s.hour === LAST) { mode = 'last'; ask(ctx); return; }
     hands.latch = true; wasCaught = false; ctx.input.controls(['move', 'use', 'run']); ctx.input.capture(true);
     mode = 'run';
@@ -48,6 +48,7 @@ export function playScene(): SceneDef {
     plate?.close(); plate = null;
     open(() => {
       const p = new Panel(s, 520, 600, s.say('paused'));
+      ctx.platform.mayLeave(true);
       p.button(0, 116, 360, 80, s.say('go'), 'rose', 'back', () => run(ctx));
       p.button(0, 26, 360, 74, s.say('book'), 'green', 'book', () => showBook(ctx, () => run(ctx)));
       p.button(0, -58, 360, 74, s.say('settings'), 'green', 'settings', () => { shut(); panel = settings(s, () => { hands.set = prefsOf(ctx); mode = 'run'; pause(ctx); }); });
