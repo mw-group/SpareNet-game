@@ -124,6 +124,36 @@ def region3():
     return (0, -15, 6.5), (3, 16, 4.0), (0.5, 0.72, 0.84)
 
 
+
+def region4():
+    global height
+    height = lambda x, y: 0.055 * max(0, y - 8) ** 1.25 + 0.0045 * (x - 2) ** 2 + 0.4 * math.sin(x * 0.21 + 1) * math.cos(y * 0.15)  # noqa: E731
+
+    def color(x, y, z):
+        way = math.exp(-((x - 2 + 4 * math.sin(y * 0.11)) / 2.0) ** 2)
+        return mix(mix((0.80, 0.88, 0.96), (0.62, 0.74, 0.88), 0.5 + 0.5 * math.sin(x * 0.27 + y * 0.2)), (0.55, 0.56, 0.62), 0.55 * way)
+    land(color, n=80)
+    put("m4-station", 9, 46, -20, 1.0); put("m4-bullwheel", 9, 46, -20, up=8.6); put("m4-sock", 9 + 0.7, 49.8, 20, up=15.3)
+    put("m4-mast", 1, 24, 160); put("m4-mast", 17, 26, 30)
+    put("m4-cabin", 12, 21, 25, up=8.4); put("m4-cabin", -4, 14, -20, up=6.5)
+    put("m4-house-a", -13, 17, 30); put("m4-house-b", -20, 27, 40); put("m4-house-a", 17, 13, -45); put("m4-sled", -7, 8.5, 50)
+    put("m4-fall", 28, 36, -30); put("m4-rock-b", 33, 34, 0, 1.4); put("m4-rock-b", 23.5, 38, 60, 1.3); put("m4-rock-a", 12, 5.5, 20); put("m4-rock-c", 9.4, 4.6, 80); put("m4-rock-a", -26, 14, 200, 1.2)
+    put("m4-gate", -27, 40, 30); put("m4-wall-long", -33.5, 36, 30); put("m4-wall-end", -21.5, 43, 30); put("m4-pillar", -24, 34)
+    put("m4-lever-base", 4.8, 8.6, 200); put("m4-lever", 4.8, 8.6, 200, up=1.0); put("m4-cairn", -1.4, 12); put("m4-flags", 11, 11, 15); put("m4-whirl", 7, 15.5); put("m4-whirl-sails", 7, 15.5, 10, up=3.0)
+    put("m4-snowman", -5.6, 3.6, 25); put("m4-fence", -13, 8, -20); put("m4-fence", -17, 9.4, -20); put("m4-drift", 6.5, 2, 20); put("m4-drift", -11, 3, 80)
+    for x, y, k in ((-9, 22, 1), (-17, 13, 1.1), (-24, 21, 1.3), (22, 19, 1.2), (25, 25, 1.4), (14, 30, 1), (-12, 34, 1.2), (20, 7, 1.1), (-30, 26, 1.5), (30, 16, 1.4)):
+        put("m4-fir", x, y, 30 * x, k)
+    for i in range(16):
+        put("m4-far-fir", -45 + 6 * i, 58 + 5 * math.sin(i * 2), 0, 1.4)
+    put("m4-halvar", 2.6, 4.2, 15, action="talk", second=0.4); put("m4-signe", -9.6, 10.6, 30, action="wave"); put("m4-tove", -4.1, 1.8, 30, action="idle")
+    put("m4-boar", 7.6, -1.5, -35, action="idle"); put("m4-owl", 4.5, 3, -20, up=3.4, action="fly")
+    for i in range(70):
+        a, r = i * 2.4, 3.3 * i ** 0.5
+        x, y = r * math.sin(a), 10 + r * math.cos(a)
+        if abs(x - 2 + 4 * math.sin(y * 0.11)) > 2.6 and y > -4:
+            put(("m4-tuft", "m4-tuft", "m4-star")[i % 3], x, y, i * 40, 1.1 + 0.3 * math.sin(i))
+    return (0, -15, 6.5), (1, 16, 4.6), (0.45, 0.66, 0.86)
+
 number, path = sys.argv[sys.argv.index("--") + 1:][:2]
 eye, aim, sky = globals()["region" + number]()
 s = bpy.context.scene
