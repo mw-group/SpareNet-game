@@ -33,6 +33,7 @@ const LAUNCH = [
   { id: 'rumble-alley', title: 'Rumble Alley', blurb: 'Ten-pin bowling with four animal friends in four alleys. Alone, two to four on one device, or online.', category: 'sports', orientation: 'portrait', a: '#3b2a5c', b: '#f2a03d', minutes: 6, players: 4, online: true },
   { id: 'upstairs-billiards', title: 'Upstairs Billiards', blurb: 'Eight-ball and nine-ball in a quiet room above the street. Play three regulars, a friend beside you, or a friend online; 30 trick shots.', category: 'sports', orientation: 'landscape', a: '#1d4a3a', b: '#c9833f', minutes: 8, players: 2, online: true },
   { id: 'bathhouse-rally', title: 'Bathhouse Rally', blurb: 'Table tennis at an old hot-spring inn. One swipe is one stroke. Play the people of the house, a friend across the phone, or a friend online.', category: 'sports', orientation: 'portrait', a: '#1f4a6b', b: '#e8663c', minutes: 5, players: 2, online: true },
+  { id: 'market-kickabout', title: 'Market Kickabout', blurb: 'Three a side in the covered market after closing time. The crates keep the ball in play. Alone, two on one device, or two to four online.', category: 'sports', orientation: 'landscape', a: '#7a2e24', b: '#e0a23c', minutes: 4, players: 4, online: true },
 ];
 
 export async function seed(db: Db, opts: { demo?: boolean } = {}): Promise<void> {
