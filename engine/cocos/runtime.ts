@@ -4,7 +4,7 @@
 import {
   AudioClip, AudioSource, BufferAsset, Color, Component, Graphics, HorizontalTextAlignment, Input, JsonAsset, KeyCode, Label, Node,
   Rect as CcRect, ResolutionPolicy, Size, ImageAsset, Sprite, SpriteFrame, TTFFont, Texture2D, UIOpacity, UITransform, Vec2 as CcVec2, game, input, resources, sys, view,
-  type EventKeyboard, type EventTouch,
+  type EventKeyboard, type EventTouch, EffectAsset,
 } from 'cc';
 import type {
   ActionDef, Actor, ActorDef, Anchor, Camera, Ctx, Ease, Finger, GameDef, HitShape, InputDef, Off, Rect, SceneDef, TextDef,
@@ -49,7 +49,7 @@ const TURN_HINT: Record<string, string> = {
   ja: 'スマホを横向きにすると、大きな画面で遊べます。',
   zh: '把手机横过来，画面会更大。',
 };
-const ASSET_KINDS = ['images', 'sheets', 'sounds', 'music', 'fonts', 'data', 'models'];
+const ASSET_KINDS = ['effects', 'images', 'sheets', 'sounds', 'music', 'fonts', 'data', 'models'];
 const MOUSE_DEGREES = 0.12;
 const TOUCH_DEGREES = 0.22;
 const STICK_DEGREES = { x: 170, y: 110 };
@@ -501,6 +501,8 @@ export class Runtime {
   private fetched = new Set<string>();
   private fetching = new Map<string, (() => void)[]>();
   /** How to let a fetched asset go again, by "kind:name": only for the kinds ctx.release frees. */
+  /** Ways of painting that are not in every game (assets.effects). */
+  readonly effects: Record<string, EffectAsset> = {};
   private unloaders = new Map<string, () => void>();
   /** Modules that keep something made from a file are told before the file goes. A throw stops the release. */
   readonly releasing = new Set<(name: string) => void>();
@@ -599,6 +601,9 @@ export class Runtime {
     const add = (kind: string, name: string, job: (next: (ok?: boolean) => void) => void) => this.loaders.set(kind + ':' + name, job);
     const failed = (kind: string, name: string, file: string) => console.error(`[mw] ${kind} "${name}" could not be loaded from ${file}`);
 
+    for (const name of a.effects ?? []) add('effects', name, (next) => {
+      resources.load('effects/' + name, EffectAsset, (err, effect) => { if (err) failed('effect', name, 'engine/effects'); else this.effects[name] = effect; next(); });
+    });
     for (const [name, file] of Object.entries(a.images ?? {})) add('images', name, (next) => {
       resources.load(bare(file) + '/spriteFrame', SpriteFrame, (err, frame) => {
         if (err) failed('image', name, file); else { wholePictures.add(frame); this.images[name] = frame; }

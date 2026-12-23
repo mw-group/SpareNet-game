@@ -9,14 +9,14 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
-/** Every .ts file under a folder, sorted, as paths from the repository root with forward slashes. */
+/** Every source file (.ts, or a shader of our own) under a folder, sorted, as paths from the repository root with forward slashes. */
 function sourcesOf(dir) {
   const found = [];
   const walk = (d) => {
     for (const entry of readdirSync(d, { withFileTypes: true })) {
       if (entry.name.startsWith('.')) continue;
       if (entry.isDirectory()) walk(join(d, entry.name));
-      else if (entry.name.endsWith('.ts')) found.push(relative(root, join(d, entry.name)).replace(/\\/g, '/'));
+      else if (entry.name.endsWith('.ts') || entry.name.endsWith('.effect')) found.push(relative(root, join(d, entry.name)).replace(/\\/g, '/'));
     }
   };
   walk(dir);
@@ -24,13 +24,13 @@ function sourcesOf(dir) {
 }
 
 /**
- * The engine as it lies on disk now: `hash` changes whenever any file of engine/api or engine/cocos changes,
+ * The engine as it lies on disk now: `hash` changes whenever any file of engine/api, engine/cocos or engine/effects changes,
  * `commit` is the last commit that touched the engine and `dirty` says whether it has changes that are not
  * committed (both null when git cannot say).
  */
 export function engineState() {
   const sum = createHash('sha1');
-  for (const file of [...sourcesOf(join(root, 'engine', 'api')), ...sourcesOf(join(root, 'engine', 'cocos'))]) {
+  for (const file of ['api', 'cocos', 'effects'].flatMap((part) => sourcesOf(join(root, 'engine', part)))) {
     sum.update(file + '\n');
     sum.update(readFileSync(join(root, file)));
   }

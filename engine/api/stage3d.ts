@@ -105,6 +105,16 @@ export interface ModelLook {
    * the glb files themselves are still not used by built models.
    */
   fit?: 'lay' | 'file';
+  /**
+   * Open ground painted with four repeating pictures that run into each other, in one draw. Needs effects: ['ground']
+   * in the game's assets. `images` are names in assets.images for grass, earth, rock and sand (or whatever a land has
+   * instead), square, powers of two, with a middle tone of 128 grey: they only make the corner colours lighter and
+   * darker. `tile` is the size of one repeat in units, one number or one for each picture; a size that divides the
+   * distance between neighbouring pieces of ground. How much of each lies on a corner comes from the glb file:
+   * earth and rock in its picture coordinates, sand in the fourth number of its corner colour, grass is the rest.
+   * Its normals must be the real ones: steep faces take the picture from the side.
+   */
+  ground?: { images: [string, string, string, string]; tile?: number | [number, number, number, number] };
   lamps?: Lamp[];
   /**
    * Cut large faces into pieces no longer than this many units. Lamp light and haze are worked out at the

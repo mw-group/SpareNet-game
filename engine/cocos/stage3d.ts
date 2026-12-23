@@ -9,7 +9,7 @@
 
 import {
   Camera as CcCamera, Color, FogInfo, ImageAsset, Mat4, Material, Mesh, MeshRenderer, Node, Quat, Rect, Skeleton, SkinnedMeshRenderer, SpriteFrame, Texture2D, Vec3,
-  director, gfx, isValid, utils, view,
+  director, gfx, isValid, utils, view, Vec4,
 } from 'cc';
 import type { Color as HexColor, Vec2 } from '../api/core';
 import type { CardDef, Lamp, ModelLook, Mood, Paint, Part, PlayOptions, Stage3D, Stage3DOptions, Thing, ThingDef, Vec3 as V3, View3D } from '../api/stage3d';
@@ -59,6 +59,8 @@ class MeshMaker {
   readonly colors: number[] = [];
   readonly indices: number[] = [];
   readonly uvs: number[] = [];
+  /** Kept for painted ground only. */
+  normals: number[] | null = null;
   private place: (p: P3) => P3 = (p) => p;
   private bright = false;
   private lamps: { at: P3; color: Rgba; radius: number; power: number }[];
@@ -83,6 +85,7 @@ class MeshMaker {
       r += c[0] * l.color[0] * a; g += c[1] * l.color[1] * a; b += c[2] * l.color[2] * a;
     }
     this.positions.push(p[0], p[1], -p[2]);
+    this.normals?.push(m[0], m[1], -m[2]);
     this.colors.push(Math.min(1, r), Math.min(1, g), Math.min(1, b), c[3]);
     if (this.sheet) { this.uvs.push(u0, v0); return; }
     // The picture lies flat on the face: floors and ceilings from above, walls from the side they face.
@@ -258,7 +261,7 @@ class MeshMaker {
   }
 
   build(): Mesh {
-    return utils.MeshUtils.createMesh({ positions: this.positions, colors: this.colors, uvs: this.uvs, indices: this.indices, primitiveMode: gfx.PrimitiveMode.TRIANGLE_LIST }, undefined, BOUNDS);
+    return utils.MeshUtils.createMesh({ positions: this.positions, colors: this.colors, uvs: this.uvs, normals: this.normals ?? undefined, indices: this.indices, primitiveMode: gfx.PrimitiveMode.TRIANGLE_LIST }, undefined, BOUNDS);
   }
 }
 
@@ -608,8 +611,10 @@ class StageImpl implements Stage3D {
   model(name: string, parts: Part[], look: Paint | ModelLook = 'solid'): void {
     if (this.models[name]) return;
     const l: ModelLook = typeof look === 'string' ? { paint: look } : look;
-    const maker = new MeshMaker(this.light.dir, this.light.sun, this.light.ambient, l.lamps, l.cut ?? 0, l.tile ?? 1, this.rt.models, l.fit === 'file' && !!l.image);
+    const maker = new MeshMaker(this.light.dir, this.light.sun, this.light.ambient, l.lamps, l.cut ?? 0, l.tile ?? 1, this.rt.models, (l.fit === 'file' && !!l.image) || !!l.ground);
+    if (l.ground) maker.normals = [];
     for (const p of parts) maker.add(p);
+    if (l.ground) { this.models[name] = { mesh: maker.build(), paint: 'solid', picture: this.groundPaint(l.ground) }; return; }
     let texture: Texture2D | undefined;
     if (l.image) {
       const frame = this.rt.images[l.image];
@@ -689,6 +694,26 @@ class StageImpl implements Stage3D {
     const fog = director.getScene()!.globals.fog;
     if (fog.enabled) { fog.fogColor = ccColor(l.fog); fog.fogStart = l.near; fog.fogEnd = l.far; }
     for (const key of Object.keys(this.paints)) if (!/^(shine|glow)/.test(key)) this.paints[key].setProperty('mainColor', ccColor(times(l.tint, this.factors[key])));
+  }
+
+  /** The material of painted ground, made once for its four pictures; returns the name it is found by. */
+  private groundPaint(g: NonNullable<ModelLook['ground']>): string {
+    const tile = typeof g.tile === 'number' || !g.tile ? [0, 1, 2, 3].map(() => (g.tile as number) ?? 5) : g.tile, picture = `ground:${g.images.join(',')}:${tile.join(',')}`;
+    if (this.paints['solid|' + picture]) return picture;
+    if (!this.rt.effects.ground) throw new Error("stage3d: painted ground needs effects: ['ground'] in the game's assets");
+    const m = (this.paints['solid|' + picture] = new Material());
+    m.initialize({ effectAsset: this.rt.effects.ground });
+    (['grass', 'earth', 'rock', 'sand'] as const).forEach((slot, i) => {
+      const frame = this.rt.images[g.images[i]];
+      if (!frame) throw new Error(`stage3d: there is no image "${g.images[i]}"`);
+      const t = (this.textures[g.images[i]] ??= repeating(frame));
+      // Ground is seen at a flat angle: without this it turns into one soft tone a few steps away.
+      t.setAnisotropy(4);
+      m.setProperty(slot, t);
+    });
+    m.setProperty('scale', new Vec4(1 / tile[0], 1 / tile[1], 1 / tile[2], 1 / tile[3]));
+    m.setProperty('mainColor', ccColor(this.now.tint));
+    return picture;
   }
 
   /** One material per way of painting and picture; every model that shares both shares it. */

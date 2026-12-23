@@ -1,0 +1,88 @@
+// Open ground painted with four repeating pictures (grass, earth, rock, sand), each as strong as the corner says.
+// Pictures are grey in the middle (128): they only make the corner's colour lighter and darker, so that the land keeps
+// its own colours and nothing changes in the distance, where the pictures melt into one tone.
+// Corners: colour as always, how much sand in its fourth number, earth and rock in the picture coordinates.
+CCEffect %{
+  techniques:
+  - name: opaque
+    passes:
+    - vert: ground-vs:vert
+      frag: ground-fs:frag
+      properties:
+        grass:     { value: grey }
+        earth:     { value: grey }
+        rock:      { value: grey }
+        sand:      { value: grey }
+        mainColor: { value: [1, 1, 1, 1], linear: true, editor: { type: color } }
+        scale:     { value: [0.2, 0.2, 0.2, 0.2] }
+}%
+
+CCProgram ground-vs %{
+  precision highp float;
+  #include <legacy/input>
+  #include <builtin/uniforms/cc-global>
+  #include <legacy/decode-base>
+  #include <legacy/local-batch>
+  #include <legacy/fog-vs>
+
+  in vec4 a_color;
+  out vec4 v_color;
+  out vec2 v_share;
+  out vec3 v_side;
+  out highp vec3 v_place;
+
+  vec4 vert () {
+    vec4 position;
+    CCVertInput(position);
+    mat4 matWorld;
+    CCGetWorldMatrix(matWorld);
+    vec4 world = matWorld * position;
+    v_place = world.xyz;
+    v_share = a_texCoord;
+    // How much the surface looks along each axis: a cliff takes its picture from the side it faces.
+    vec3 n = abs(a_normal); n = n * n * n;
+    v_side = n / (n.x + n.y + n.z);
+    v_color = a_color;
+    CC_TRANSFER_FOG(world);
+    return cc_matProj * (cc_matView * matWorld) * position;
+  }
+}%
+
+CCProgram ground-fs %{
+  precision highp float;
+  #include <legacy/output-standard>
+  #include <legacy/fog-fs>
+
+  in vec4 v_color;
+  in vec2 v_share;
+  in vec3 v_side;
+  in highp vec3 v_place;
+
+  uniform sampler2D grass;
+  uniform sampler2D earth;
+  uniform sampler2D rock;
+  uniform sampler2D sand;
+
+  uniform Constant {
+    vec4 mainColor;
+    vec4 scale;
+  };
+
+  vec4 frag () {
+    vec2 top = v_place.xz;
+    vec3 g = texture(grass, top * scale.x).rgb;
+    // The same meadow once more, larger and turned, so that the eye finds no pattern.
+    g *= 0.45 + 1.1 * texture(grass, vec2(top.y - top.x * 0.3, top.x + top.y * 0.3) * scale.x * 0.23).g;
+    vec3 e = texture(earth, top * scale.y).rgb;
+    vec3 s = texture(sand, top * scale.w).rgb;
+    vec3 r = texture(rock, v_place.zy * scale.z).rgb * v_side.x + texture(rock, top * scale.z).rgb * v_side.y + texture(rock, v_place.xy * scale.z).rgb * v_side.z;
+    // Where two meet, the high parts of each picture stand out of the other: tufts reach over the edge of a road.
+    vec4 w = vec4(max(0.0, 1.0 - v_share.x - v_share.y - v_color.a), v_share.x, v_share.y, v_color.a);
+    w *= 0.25 + vec4(g.g, e.g, r.g, s.g) * 1.5;
+    w *= w * w;
+    vec3 d = (g * w.x + e * w.y + r * w.z + s * w.w) / (w.x + w.y + w.z + w.w + 0.00001);
+    vec4 o = vec4(mainColor.rgb * SRGBToLinear(min(vec3(1.0), v_color.rgb * d * 2.0)), 1.0);
+    CC_APPLY_FOG(o);
+    return CCFragOutput(o);
+  }
+}%

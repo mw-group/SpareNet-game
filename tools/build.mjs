@@ -205,6 +205,13 @@ writeFileSync(join(assets, 'engine', 'cocos', 'gameid.ts'), `export const GAME_I
 const gameAssets = assetsArg ? resolve(assetsArg) : join(dirname(gameFile), isMain ? 'assets' : name + '.assets');
 if (existsSync(gameAssets)) copyAssets(gameAssets, join(assets, 'resources'));
 else rmSync(join(assets, 'resources'), { recursive: true, force: true });
+// Shaders of our own, only for the games that name them (assets.effects).
+for (const file of readdirSync(join(root, 'engine', 'effects'))) {
+  const wanted = new RegExp(`\\beffects:\\s*\\[[^\\]]*['"]${file.replace('.effect', '')}['"]`);
+  if (![...sources.values()].some((s) => wanted.test(readFileSync(s, 'utf8')))) continue;
+  mkdirSync(join(assets, 'resources', 'effects'), { recursive: true });
+  cpSync(join(root, 'engine', 'effects', file), join(assets, 'resources', 'effects', file));
+}
 
 // Cut fonts must hold every character the game shows; texts may have changed since they were cut.
 {
