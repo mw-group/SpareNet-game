@@ -12,12 +12,8 @@ import { physics } from '../../../engine/api/physics';
 import { LEVELS } from './levels';
 import { EFFECT, IMAGES, Look, PAL, THEMES, Thrower, W, H, backdrop, circle, clamp, label, lookOf, lunchBox, put, rect, riceBall, sweet, themeOf } from './look';
 import { Field, GRASS, GRAVITY, HAND, flight, launch, surface, type Aim, type Landing, type Thing } from './rules';
+import { hear, MUSIC, SOUNDS } from './sounds';
 import { NAMES, TEXT, TIPS, langOf } from './words';
-
-const SOUNDS: Record<string, string> = Object.fromEntries(
-  ['throw', 'stick', 'glue', 'undo', 'go', 'bump', 'creak', 'win', 'fail', 'select', 'move', 'hint'].map((n) => [n, n + '.wav']),
-);
-const MUSIC: Record<string, string> = { dusk: 'dusk.wav', moon: 'moon.wav' };
 
 /** Load every sound early, silently, so the first throw is not late. */
 function warmSounds(ctx: Ctx): void {
@@ -69,7 +65,7 @@ class Menu {
     const it = this.items[this.index];
     if (this.done || this.age < 0.5) return;
     this.done = true;
-    this.ctx.audio.play('select');
+    hear(this.ctx, 'select');
     void it.back.tween({ scaleX: 0.92, scaleY: 0.86 }, 0.07);
     this.ctx.time.after(0.13, () => it.def.onPick());
   }
@@ -84,7 +80,7 @@ class Menu {
     if (now !== this.held) {
       const fresh = this.held !== null, i = this.index + dx + dy * this.row;
       this.held = now;
-      if (fresh && !this.done && i !== this.index && this.items[i] && this.items[i].def.enabled !== false) { this.index = i; this.ctx.audio.play('move', { volume: 0.6 }); }
+      if (fresh && !this.done && i !== this.index && this.items[i] && this.items[i].def.enabled !== false) { this.index = i; hear(this.ctx, 'move', { volume: 0.6 }); }
     }
     this.items.forEach((it, i) => { it.ring.visible = i === this.index; });
     if (this.ctx.input.pressed('toss') || this.ctx.input.pressed('go')) this.pick();
@@ -103,7 +99,7 @@ function bead(ctx: Ctx, x: number, y: number, layer: number, on: boolean, size =
 function enterTitle(ctx: Ctx, raw?: unknown): void {
   const lang = langOf(ctx), progress = loadProgress(ctx), open = openLevels(progress), wall = backdrop(ctx, 0), thrower = new Thrower(ctx);
   warmSounds(ctx);
-  ctx.audio.music('dusk', { volume: 0.32 });
+  ctx.audio.music('dusk', { volume: 0.45 });
   const size = lang === 'en' ? 74 : 88;
   const title = label(ctx, 0, 192, TEXT.title[lang], size, PAL.white, 60, {
     font: 'sign',
@@ -171,7 +167,7 @@ function enterResult(ctx: Ctx, raw?: unknown): void {
   ctx.platform.event('level_end', { level: r.level + 1, score: r.score, time: Math.round(r.time), mochi: r.used });
   // The ranking counts the sum of the best result of every level.
   ctx.platform.rank.submit(progress.best.reduce((a, b) => a + b, 0));
-  ctx.audio.music(THEMES[theme].song, { volume: 0.28 });
+  ctx.audio.music(THEMES[theme].song, { volume: 0.42 });
 
   sweet(ctx, 'panel', 0, 108, 620, 266, 49);
   const head = label(ctx, 0, 196, TEXT.won[lang], 40, PAL.gold);
@@ -181,7 +177,7 @@ function enterResult(ctx: Ctx, raw?: unknown): void {
   for (let k = 0; k < level.mochi; k++) {
     const x = (k - (level.mochi - 1) / 2) * 46;
     bead(ctx, x, 84, 53, false, 1.6);
-    if (k < level.mochi - r.used + 1) ctx.time.after(0.7 + k * 0.22, () => { for (const a of bead(ctx, x, 84, 54, true, 1.6)) { a.scaleX = a.scaleY = 0.3; void a.tween({ scaleX: 1, scaleY: 1 }, 0.25, 'back'); } ctx.audio.play('stick', { volume: 0.5 }); });
+    if (k < level.mochi - r.used + 1) ctx.time.after(0.7 + k * 0.22, () => { for (const a of bead(ctx, x, 84, 54, true, 1.6)) { a.scaleX = a.scaleY = 0.3; void a.tween({ scaleX: 1, scaleY: 1 }, 0.25, 'back'); } hear(ctx, 'stick', { volume: 0.5 }); });
   }
   label(ctx, 0, 40, `${TEXT.used[lang]} ${r.used} / ${level.mochi}    ${TEXT.tries[lang]} ${r.rolls}`, 19, PAL.dim);
   const note = last ? TEXT.ending : newBest ? TEXT.newBest : null;
@@ -227,7 +223,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   const wall = backdrop(ctx, theme), thrower = new Thrower(ctx), sparks = fx(ctx, { layer: 30 }), box = lunchBox(ctx, level.goal.x, level.goal.y);
   const fresh = !data.aims;
   let rolls = data.rolls ?? 0, hints = data.hints ?? 0, quiet = true, over = 0, lid = 0, wobble = 0;
-  if (fresh) ctx.audio.music(THEMES[theme].song, { volume: 0.3 });
+  if (fresh) ctx.audio.music(THEMES[theme].song, { volume: 0.42 });
   if (fresh) ctx.platform.event('level_start', { level: data.level + 1 });
 
   /** Seconds since a mochi landed, how hard the ball was last squeezed, and how far a piece still rocks from a hit. Only for the eye. */
@@ -335,9 +331,9 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     if (!planning()) return;
     if (field.left <= 0) { say(0, 150, TEXT.empty[lang], PAL.text); return; }
     if (field.toss({ ...aim })) thrower.throwNow();
-    else ctx.audio.play('undo', { volume: 0.4 });
+    else hear(ctx, 'undo', { volume: 0.4 });
   };
-  const doArc = (): void => { aim.high = !aim.high; dirty = true; arc.text.setText(aim.high ? TEXT.high[lang] : TEXT.low[lang]); ctx.audio.play('move', { volume: 0.6 }); };
+  const doArc = (): void => { aim.high = !aim.high; dirty = true; arc.text.setText(aim.high ? TEXT.high[lang] : TEXT.low[lang]); hear(ctx, 'move', { volume: 0.6 }); };
   const doUndo = (): void => {
     const m = field.undo();
     if (!m) return;
@@ -346,7 +342,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     sparks.burst(EFFECT.flour, m.actor.x, m.actor.y);
     looks.delete(m);
     dirty = true;
-    ctx.audio.play('undo');
+    hear(ctx, 'undo');
   };
   let hurry = false;
   /** Asked for while a mochi is still in the air, it starts when that one has landed. */
@@ -358,7 +354,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   // One button for both, since a hidden button would still take the taps of the one behind it.
   const roll = button(388, 150, TEXT.go[lang], 'go', () => field.phase === 'plan' || field.phase === 'roll', () => (field.phase === 'roll' ? back() : doGo()));
   // After two failed rolls a hint may be asked for; each one shows the next throw of a plan that works.
-  const hintButton = button(-56, 100, TEXT.hint[lang], 'hint', () => planning() && rolls >= 2 && hints < level.aims.length, () => { hints++; ctx.audio.play('hint'); showHints(); });
+  const hintButton = button(-56, 100, TEXT.hint[lang], 'hint', () => planning() && rolls >= 2 && hints < level.aims.length, () => { hints++; hear(ctx, 'hint'); showHints(); });
   const marks: Actor[] = [];
   const showHints = (): void => {
     for (const a of marks) a.kill();
@@ -394,24 +390,24 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
 
   let lastBump = -1;
   function react(what: string, x: number, y: number, power: number): void {
-    if (what === 'throw') ctx.audio.play('throw');
+    if (what === 'throw') hear(ctx, 'throw');
     else if (what === 'stick' || what === 'glue') {
-      ctx.audio.play(what);
+      hear(ctx, what);
       sparks.burst(what === 'glue' ? EFFECT.glue : EFFECT.flour, x, y);
       const m = field.things[field.things.length - 1];
       if (field.phase === 'plan' && m.look === 'mochi') { ages.set(m, 0); for (const o of m.holds) if (!o.fixed) rock.set(o, 1); }
       dirty = true;
     } else if (what === 'gone') dirty = true;
-    else if (what === 'go') { ctx.audio.play('go'); ctx.audio.play('creak', { volume: 0.5 }); for (const a of tipActors) a.visible = false; }
-    else if (what === 'bump') { if (clock - lastBump > 0.12 && power > 0.12) { lastBump = clock; squeeze = Math.max(squeeze, power); ctx.audio.play('bump', { volume: power * 0.7 }); if (power > 0.25) sparks.burst(EFFECT.knock, x, y - 10, { amount: 0.5 + power }); } }
+    else if (what === 'go') { hear(ctx, 'go'); hear(ctx, 'creak', { volume: 0.5 }); for (const a of tipActors) a.visible = false; }
+    else if (what === 'bump') { if (clock - lastBump > 0.12 && power > 0.12) { lastBump = clock; squeeze = Math.max(squeeze, power); hear(ctx, 'bump', { volume: power * 0.7 }); if (power > 0.25) sparks.burst(EFFECT.knock, x, y - 10, { amount: 0.5 + power }); } }
     else if (what === 'won') {
       over = 1.5; lid = 0.01; thrower.cheer = true;
       ctx.audio.music(null);
-      ctx.audio.play('win');
+      hear(ctx, 'win');
       sparks.burst('win', x, y);
     } else if (what === 'lost') {
       over = 1.5;
-      ctx.audio.play('fail');
+      hear(ctx, 'fail');
       thrower.sad = true;
       if (y < GRASS + 40) sparks.burst(EFFECT.tumble, x, Math.max(y - 10, GRASS));
       say(0, 60, TEXT.lost[lang], PAL.gold);
