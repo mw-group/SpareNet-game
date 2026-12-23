@@ -10,6 +10,7 @@ import { defineGame, type Actor, type Color, type Ctx, type ShapeDef, type TextD
 import { fx, type Emitter, type Fx } from '../../../engine/api/fx';
 import { skin, type Bar, type Face, type Skin, type SkinStyle } from '../../../engine/api/skin';
 import * as E from './effects';
+import { hear, MUSIC as TUNES, SOUNDS } from './sounds';
 import { around, behind, blocks, layYard, placeYard, PROPS, slide, type Prop } from './yard';
 
 const W = 540;
@@ -396,12 +397,12 @@ let soundClock = 0;
 function sfx(ctx: Ctx, name: string, volume = 1, gap = 0.05): void {
   if (soundClock - (lastPlayed[name] ?? -9) < gap) return;
   lastPlayed[name] = soundClock;
-  ctx.audio.play(name, { volume });
+  hear(ctx, name, { volume });
 }
 
 type Piece = 'night1' | 'night2' | 'night3' | 'night4' | 'battle';
 /** Seconds of four bars: the pieces of the night go over into each other only there. */
-const FOUR_BARS: Record<Piece, number> = { night1: 960 / 112, night2: 960 / 112, night3: 960 / 112, night4: 960 / 112, battle: 960 / 138 };
+const FOUR_BARS: Record<Piece, number> = { night1: 960 / 112, night2: 960 / 112, night3: 960 / 112, night4: 960 / 112, battle: 960 / 128 };
 /** How long the drum roll in 'swell' and in 'boss' leads up to its stroke. */
 const SWELL = 60 / 56, ENTRY = 0.95, MUSIC = 0.45;
 /** Plays the music of a run: another piece every minute, denser each time. The music goes on while the game is paused, so it has its own clock. */
@@ -534,6 +535,9 @@ class Run {
 
   private level = 1;
   private xp = 0;
+  /** How many lights were gathered quickly one after the other: their sounds climb. */
+  private chain = 0;
+  private chainAt = -9;
   private queued = 0;
   private kills = 0;
   private bossDown = false;
@@ -1285,7 +1289,8 @@ class Run {
         if (g.kind === 'peach') { this.heal(30); continue; }
         fire.burst(E.SOUL, this.x, this.y, { scale: g.kind === 'gemBig' ? 1.7 : 1 });
         this.gain(g.value);
-        sfx(this.ctx, 'soul' + (1 + (this.xp % 3)), 0.55, 0.04);
+        this.chain = this.time - this.chainAt < 0.6 ? (this.chain + 1) % 5 : 0; this.chainAt = this.time;
+        sfx(this.ctx, 'soul' + (1 + this.chain), 0.55, 0.04);
         continue;
       }
       const s = Math.min(1, g.age * 6) * (1 + 0.1 * Math.sin(g.age * 6));
@@ -1625,11 +1630,8 @@ export default defineGame({
   assets: {
     images: IMAGES,
     fonts: FONTS,
-    sounds: Object.fromEntries([
-      ...['shot', 'hit', 'kill', 'soul1', 'soul2', 'soul3', 'tap', 'pick', 'hurt'].map((n) => [n, `sfx/${n}.wav`]),
-      ...['level', 'heal', 'thunder', 'boss', 'charge', 'swell', 'dawn', 'over', 'kindle', 'gate', 'splash', 'crash'].map((n) => [n, `sfx/${n}.mp3`]),
-    ]),
-    music: Object.fromEntries(['title', 'night1', 'night2', 'night3', 'night4', 'battle'].map((n) => [n, `sfx/${n}.mp3`])),
+    sounds: SOUNDS,
+    music: TUNES,
   },
   actions: {
     move: { kind: 'stick', label: 'Move', keys: 'both' },

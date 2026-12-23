@@ -82,7 +82,9 @@
 
 ## 声音
 
-全部由 `make-sounds.mjs` 算出来（做法见 `../art-tool/sound/README.md`），D 调都节音阶。标题曲 `title`；行进曲 `night1` 到 `night4` 每分钟换一段，越来越密，只在每四小节的头上换，用鼓的滚奏 `swell` 接过去；首领曲 `battle` 在他登场那一声大鼓上开始。改了乐谱以后：`node games/subgame/hyakki/make-sounds.mjs night2`（不写名字就全部重做），再重新编译。
+标题曲 `title`；行进曲 `night1` 到 `night4`（每分钟 112 拍，各 16 小节，和声一样）每分钟换一段，越来越热闹，只在每四小节的头上换，用 `swell` 接过去（1.07 秒处落在新曲的第一拍）；首领曲 `battle`（128 拍）在 `boss` 的 0.95 秒那一击上开始。改了速度要同时改 `main.ts` 的 `FOUR_BARS`。连着捡魂光时 `soul1` 到 `soul5` 一级一级升高。
+
+声音由 Codex 按 `../art-tool/sound/briefs/hyakki.json` 里写的需求设计，全部由 `sound/make.py` 算出来，没有素材。改需求或要求改进：`../art-tool/sound/README.md`。播放用 `sounds.ts` 的 `hear()`，常响的音效有几个变化，自动换着放。
 
 ## 动作
 
