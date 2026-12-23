@@ -37,6 +37,21 @@ export function registerModule(name: string, factory: ModuleFactory): void {
 const MAX_DT = 1 / 30;
 /** Degrees of turning per pixel of mouse travel, per screen unit of finger travel, and per second of a fully pushed stick. */
 /** The kinds of asset a game lists, as they are named in its `assets`. */
+/**
+ * Phones cut into the screen: a notch or an island at the top, round corners, a bar at the bottom. Where the game's
+ * page reaches under them, the whole picture is fitted into the part that is free, so that nothing a player reads
+ * or presses lies there. The browser says how much each edge takes (it says nothing when the page is not laid under
+ * them, which is the usual case); a page around the game can say it with the `safe_area` message instead.
+ */
+function keepInSafeArea(): void {
+  if (typeof document === 'undefined' || document.getElementById('mw-safe-area')) return;
+  const style = document.createElement('style');
+  style.id = 'mw-safe-area';
+  const side = (name: string): string => `var(--mw-safe-${name}, env(safe-area-inset-${name}, 0px))`;
+  style.textContent = `#GameDiv { box-sizing: border-box; padding: ${side('top')} ${side('right')} ${side('bottom')} ${side('left')}; background: #000; }`;
+  document.head.appendChild(style);
+}
+
 /** The share of its volume the music keeps while the game is paused. */
 const PAUSE_MUSIC = 0.35;
 /** How long a dialog ignores keys after it opens. */
@@ -563,6 +578,7 @@ export class Runtime {
   private keysReleased = new Set<number>();
 
   constructor(readonly root: Node, readonly def: GameDef) {
+    keepInSafeArea();
     view.setDesignResolutionSize(def.screen.width, def.screen.height, ResolutionPolicy.SHOW_ALL);
     this.world = this.child(root, 'world');
     this.hud = this.child(root, 'hud');
@@ -784,6 +800,15 @@ export class Runtime {
       else if (type === 'pause') { const on = !!(e.data as { on?: unknown }).on; if (on !== this.hostPaused) { this.hostPaused = on; if (on) { pausedBefore = this.paused; this.paused = true; } else this.paused = pausedBefore; } }
       else if (type === 'keys_set') { const d = e.data as { action?: unknown; keys?: unknown }; if (typeof d.action === 'string' && Array.isArray(d.keys)) this.bindings.setKeys(d.action, d.keys as string[]); this.tellSettings(); }
       else if (type === 'pad_set') { const d = e.data as { action?: unknown; button?: unknown }; if (typeof d.action === 'string' && typeof d.button === 'number') this.bindings.setPad(d.action, d.button); this.tellSettings(); }
+      // A page that lays the game under a notch or a home bar says how much of each edge is taken, in CSS pixels.
+      else if (type === 'safe_area') {
+        const d = e.data as Record<string, unknown>;
+        for (const side of ['top', 'right', 'bottom', 'left']) {
+          const v = Number(d[side]);
+          if (Number.isFinite(v)) document.documentElement.style.setProperty('--mw-safe-' + side, Math.max(0, Math.min(200, v)) + 'px');
+        }
+        window.dispatchEvent(new Event('resize'));
+      }
       else if (type === 'pad_listen') this.padListen = !!(e.data as { on?: unknown }).on;
       else if (type === 'keys_reset') { this.bindings.reset(); this.tellSettings(); }
       else if (type === 'volume_set') { const v = Number((e.data as { value?: unknown }).value); if (Number.isFinite(v)) { this.bindings.setVolume(v); this.tuneMusic(); this.loops.master(this.bindings.volume); } }
