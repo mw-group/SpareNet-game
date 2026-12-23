@@ -627,7 +627,7 @@ def main(quick):
     for x in (-1.2, 0, 1.2):
         for y in (-0.6, 0.6):
             box((x, y, -0.5), (0.14, 0.14, 0.6), Stuff('leg', (0.09, 0.03, 0.02), 0.9))
-    add_lamps()
+    add_lamps(1.45)
     n = 40 if quick else 500
     side = 1024 if quick else 2048
     bake(a, (side, side), n, 'hall', angle=45)

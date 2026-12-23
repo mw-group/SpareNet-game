@@ -76,8 +76,8 @@ export class Screen {
   }
 
   button(x: number, y: number, w: number, h: number, label: string, kind: Kind, tag: string, layer: number, fn: () => void): Actor[] {
-    const color = kind === 'gold' ? INK : CREAM, base = kind === 'green' ? STYLE.button! : { ...STYLE.button!, ...STYLE.buttons![kind] };
-    const b = this.skin.button({ x: x, y: y, width: w, height: h, label: label, layer: layer, tags: ['button', tag], onTap: fn, style: { ...base, text: { ...base.text, color: color, ...(color === INK ? { outline: undefined } : {}), size: this.fit(label, h * 0.42, w - 60), font: this.font(label) } } });
+    const color = CREAM, base = kind === 'green' ? STYLE.button! : { ...STYLE.button!, ...STYLE.buttons![kind] };
+    const b = this.skin.button({ x: x, y: y, width: w, height: h, label: label, layer: layer, tags: ['button', tag], onTap: fn, style: { ...base, text: { ...base.text, color: color, size: this.fit(label, h * 0.42, w - 60), font: this.font(label) } } });
     return [b.actor];
   }
 }

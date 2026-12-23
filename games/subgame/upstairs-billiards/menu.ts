@@ -15,7 +15,7 @@ export function settings(s: Screen, dress: (() => void) | null, done: () => void
     p.left(-308, y, s.say(name), 26, CREAM);
     const now = p.sign(166, y, value(), 26, GOLD);
     const tap = (d: number) => (): void => { by(d); now.setText(value()); dress?.(); };
-    p.button(32, y, 74, 62, '−', 'green', name + '-less', tap(-1));
+    p.button(32, y, 74, 62, '–', 'green', name + '-less', tap(-1));
     p.button(300, y, 74, 62, '+', 'green', name + '-more', tap(1));
   };
   const round = (key: 'guide' | 'cloth' | 'cue', n: number) => (d: number): void => setPrefs(ctx, { [key]: (prefsOf(ctx)[key] + d + n) % n });

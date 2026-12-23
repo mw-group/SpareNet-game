@@ -38,7 +38,7 @@ const button = (image: string, color: string) => ({ image: image, inset: cut(46,
 export const STYLE: SkinStyle = {
   font: 'sign',
   button: button('btn-green', CREAM),
-  buttons: { red: button('btn-red', CREAM), gold: button('btn-gold', INK) },
+  buttons: { red: button('btn-red', CREAM), gold: button('btn-gold', CREAM) },
   panel: { image: 'panel', inset: cut(52, 52, 52, 52), scale: 1 / 3 },
   panels: { plate: { image: 'plate', inset: cut(34, 30, 34, 30), scale: 1 / 3 } },
   dialog: { title: { color: GOLD, outline: { color: EDGE, width: 3 } }, text: { color: CREAM } },
