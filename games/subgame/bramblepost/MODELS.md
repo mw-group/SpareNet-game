@@ -36,6 +36,18 @@ Say what a thing IS and what it is for, never which shapes to put together.
 2. You looked at sheet.png and at the model in the game's light beside the hero, and it belongs to the same world as the samples. If
    not: `--again` with concrete words. Two rounds are normal.
 3. Figures: every motion looked at in at least one moment, nothing tears; names and lengths equal to the old file.
-4. Committed (scripts, concept, glb in the game's assets), and its row here marked with the commit.
+4. Committed as it came from the run in `art-tool/models/<brief>/` (scripts, concept, and the glb files in `out/`), and its row here
+   marked with the commit. NOT into the game's assets: 10 does that with `make-models.mjs`, which takes the textures out of the
+   things of the blocks and lays them on one sheet per land, and leaves people, foes and moving things their own small JPEG.
+
+## What the sheets ask of a set (10, 12-24)
+- Picture coordinates between 0 and 1, never repeated beyond the texture. One material with one texture per mesh. All files of a set
+  the same texture bytes; far models may share one small texture of their own (256).
+- On the sheet of land 1 the houses, the hall and the trees get 1024 each; stones, plants and things 512 each. So small things need
+  broad forms and colours, not fine lines. Stones, plants and things that several lands use lie on every land's sheet.
+- Light and shade must be in the texture: the game adds none to these models. Window panes stay a mesh of their own (`hard-light`,
+  material `lit_shine`) at the old places.
+- Triangles are the tight side: the first land already draws 100k to 108k with one new house. What stands in large numbers (trees,
+  rocks, grass, flowers, wheat, fences) should stay at the count of the old file or below; spend triangles on houses and the hall.
 
 The old files stay in git. Do not list, publish or push anything new. Only this game.
