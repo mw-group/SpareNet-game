@@ -507,7 +507,7 @@ class Chick {
 
   constructor(ctx: Ctx) {
     this.body = new Look(ctx, 'chick', 10, IMAGES.chick_body ? [
-      [-31, 25, 'chick_key', 0, 'key'], [-5, 8, 'chick_foot', 0, 'legB'], [9, 8, 'chick_foot', 0, 'legA'], [3, 32, 'chick_body', 0, 'body'], [-4, 28, 'chick_wing', 0, 'wing'],
+      [-26, 25, 'chick_key', 0, 'key'], [-5, 8, 'chick_foot', 0, 'legB'], [9, 8, 'chick_foot', 0, 'legA'], [3, 32, 'chick_body', 0, 'body'], [-4, 28, 'chick_wing', 0, 'wing'],
     ] : [
       // The key in its back turns while it moves; its two loops swap places to look like a rotation.
       [-22, 25, rect(18, 6, PAL.steelLight, 2), 0, 'body'], [-33, 34, circle(9, PAL.key), 0, 'keyA'], [-33, 16, circle(9, PAL.keyDark), 0, 'keyB'],
@@ -879,7 +879,7 @@ const SCORE: Record<FoeKind, number> = { mouse: 100, beetle: 150, marble: 50 };
 /** The turning wheels of the mouse, and its key, which is the chick's at half size. */
 const MOUSE_PARTS: Piece[] = [
   [-13, 6, circle(6, PAL.ink)], [-13, 6, rect(3, 9, PAL.steelLight, 1), 0, 'wheel'], [12, 6, circle(6, PAL.ink)], [12, 6, rect(3, 9, PAL.steelLight, 1), 0, 'wheel'],
-  [-10, 41, 'chick_key', -90, 'smallkey'], [2, 21, 'mouse_body'],
+  [-10, 36, 'chick_key', -90, 'smallkey'], [2, 21, 'mouse_body'],
 ];
 const BEETLE_LEGS: Piece[] = [[-14, 4, rect(6, 10, PAL.ink, 2), 0, 'legB'], [0, 4, rect(6, 10, PAL.ink, 2), 0, 'legA'], [14, 4, rect(6, 10, PAL.ink, 2), 0, 'legB']];
 
@@ -929,17 +929,17 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     const w = right - l, h = y - b, cx = l + w / 2, a = still(cx, y - h / 2, 0, rect(w, h, th.soil));
     pf.wall(a);
     tops.push({ l, r: right, y, b, solid: true, a });
-    const name = 'soil' + (data.level + 1);
+    const name = 'soil' + (level.theme + 1);
     if (b < 0 && SHEETS[name]) {
       const i = map.blocks.findIndex((k) => k.x === l), before = map.blocks[i - 1], after = map.blocks[i + 1], deep = SIZE[name][1] - TILE_ABOVE;
       // An end is rounded where nothing at least as high stands next to it.
       const open = [!(before && before.x + before.w >= l - 1 && before.top >= y), !(after && after.x <= right + 1 && after.top >= y)];
       const n = Math.round(w / T), first = Math.round(l / T);
       a.alpha = 0;
-      still(cx, y - deep + 3 - 260, 0.9, rect(w, 520, SOIL_END[data.level]));
+      still(cx, y - deep + 3 - 260, 0.9, rect(w, 520, SOIL_END[level.theme]));
       for (let c = 0; c < n; c++) {
         const x = l + (c + 0.5) * T;
-        keep(groundTile(ctx, data.level, x, y, first + c, c === 0 && open[0] ? 1 : c === n - 1 && open[1] ? 2 : 0), x, T / 2);
+        keep(groundTile(ctx, level.theme, x, y, first + c, c === 0 && open[0] ? 1 : c === n - 1 && open[1] ? 2 : 0), x, T / 2);
       }
       return;
     }
