@@ -51,10 +51,10 @@ export function deskScene(ctx: Ctx, data?: unknown): void {
   road(s, run);
   s.sign(0, 520, s.say('desk'), 56, CREAM, L.hud);
   s.text(0, 452, s.say('deskText'), 27, GOLD, L.hud);
-  const heart = new Group(ctx, look('heart'), -90, 360, L.hud);
+  const heart = new Group(ctx, look('heart'), -104, 360, L.hud);
   heart.scale = 0.9;
   heart.refresh();
-  s.sign(30, 360, `${run.heart} / ${HEART}`, 42, CREAM, L.hud);
+  s.sign(34, 360, `${run.heart} / ${HEART}`, 42, CREAM, L.hud);
   const rest = (): void => { ctx.audio.play('mend'); run.heart = Math.min(HEART, run.heart + REST); run.at++; follow(ctx, run); };
   const rows: [string, string, string, string, () => void][] = [
     ['rest', 'heart', s.say('rest', Math.min(REST, HEART - run.heart)), RED, rest],
