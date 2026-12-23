@@ -131,7 +131,7 @@ export class Scene {
       if (s.kind === "stray") continue;
       if (s.kind === "letterbox") o.it = g.add(s.model ?? this.wrap("letterbox"), { x: s.x, y, z: s.z, ry });
       if (s.kind === "chest") { o.model = world.did(s.id) ? "chest-open" : "chest"; o.it = g.add(this.wrap(o.model), { x: s.x, y, z: s.z, ry }); }
-      if (s.kind === "person") { o.it = g.add(s.model ?? (land === 1 ? s.id : `m${land}-${s.id === "pepper" ? "goat" : s.id}`), { x: s.x, y, z: s.z, ry }); o.extra = g.add("shade", { x: s.x, y: y + 0.04, z: s.z, rx: 90, scale: 1.2 }); }
+      if (s.kind === "person") { o.it = g.add(s.model ? this.one(s.model) : (land === 1 ? s.id : `m${land}-${s.id === "pepper" ? "goat" : s.id}`), { x: s.x, y, z: s.z, ry }); o.extra = g.add("shade", { x: s.x, y: y + 0.04, z: s.z, rx: 90, scale: 1.2 }); }
       if (s.kind === "read" && s.model) o.it = g.add(this.one(s.model), { x: s.x, y, z: s.z, ry });
       if (s.kind === "dummy") o.it = g.add(this.wrap("dummy"), { x: s.x, y, z: s.z, ry });
       if (s.kind === "heart" && !world.did(s.id)) { const [bx, by, bz, bry, size] = briarOf(s, world.ground), it = g.add(this.wrap("briar"), { x: bx, y: by, z: bz, ry: bry }); it.scale(size); this.briars.push({ it, id: s.id, x: bx, z: bz, y: by, sink: 0, far: false }); }
