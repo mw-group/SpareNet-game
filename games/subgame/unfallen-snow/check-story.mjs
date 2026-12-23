@@ -78,7 +78,7 @@ function play(steps, where) {
     else if (s.part) party = party.filter((p) => p !== s.part);
     else if (s.chapter) { chapter = s.chapter; row = 0; }
     else if (s.fight) { road.push({ chapter, foes: s.fight, party, flags: ['doranWord', 'piriWord'].filter(has), ...(s.cordless ? { cordless: true } : {}) }); row = 0; if (s.calm) flags.add(s.calm); }
-    else if (s.shop || s.walk) row = 0;
+    else if (s.shop || s.walk || s.hold || s.newword) row = 0;
     else if (s.go) { come(s.go); return 'left'; }
     else if (s.end) { over = true; return 'end'; }
   }

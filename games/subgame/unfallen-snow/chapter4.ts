@@ -82,7 +82,7 @@ export const CHAPTER4: Chapter = {
         { id: 'drawer', x: 700, z: 0, verb: 'look', do: [
           { when: 'truth1', then: [['iori', 'My name. In ink. I was seven.', 'わたしの名前。インクで。七つだった。', '我的名字，用墨水写的。那年我七岁。']], else: [
             { walk: 'corvin', to: 880 },
-            ['corvin', 'Every tenth year, one child goes up Mount Hush and stays with Winter. So that he keeps the snow gentle. It is a very old arrangement.', '十年に一度、子どもがひとり默山へ登り、冬のそばに残る。雪を、おだやかにしてもらうために。たいへん古い取り決めです。', '每十年，要有一个孩子上默山，留在冬的身边，这样他才会让雪下得温和。这是很老的规矩了。'],
+            ['corvin', 'The old books say: when the winters turn bad, one child goes up Mount Hush and stays with Winter. Nobody living had ever seen it done. Then the winters turned bad.', '古い書物に、こうあります。冬が荒れたら、子どもがひとり默山へ登り、冬のそばに残る。見たことのある者は、もういませんでした。そこへ、冬が荒れだしたのです。', '老书上写着：冬天变坏了，就要有一个孩子上默山，留在冬的身边。活着的人谁也没见过。后来，冬天真的变坏了。'],
             ['iori', '"Winter, winter, up on high, every year we send you one…"', '「冬さん、冬さん、山の上。毎年ひとり、のぼります……」', '“冬啊冬，住高山，每年一人上山来……”'],
             ['corvin', 'People stopped telling the children what the song means. They draw lots, quietly. This is the slip from ten years ago.', '歌の意味を、子どもに教えなくなりましてね。くじは、ひそかに引かれます。これが、十年まえの札です。', '后来大人不再告诉孩子这首歌是什么意思了。签是悄悄抽的。这是十年前的那一张。'],
             ['', 'A small grey card. In careful clerk\'s writing: "Iori, of the Knot-House, Hearthlee. Seven years."', '小さな灰色の札。役人のていねいな字で、「ヒダマリ村、結び屋のイオリ。七歳」。', '一张灰色的小卡片。小吏工工整整地写着：“向阳坪，结屋，伊织。七岁。”'],

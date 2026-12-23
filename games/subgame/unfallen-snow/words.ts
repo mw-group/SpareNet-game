@@ -62,7 +62,7 @@ export const WORDS: Record<string, Line> = {
   helpVow: ['Once a round, one of you may give a word. It costs no turn. Keep it, and you gain knots for strong arts. Break it, and whoever gave it is weak for a round.', '1ラウンドに一度、ひとりが約束できる。手番は使わない。守れば結び目が増えて、強い技に使える。破れば、言った人の力が次のラウンド半分になる。', '每回合可以有一个人许一个诺，不占行动。做到了得到结，结能放厉害的招式；没做到，许诺的人下回合力量减半。'],
   helpFoeVow: ['Foes give words too. Take enough from it before the time is up, and it will break its word.', '敵も約束をする。期限までに十分たたけば、約束を破らせることができる。', '敌人也会许诺。在期限之前打掉它足够的体力，它就会食言。'],
   // ───────── the end of what there is ─────────
-  toBe: ['The road goes on', '道はつづく', '路还长着'], toBeText: ['This is as far as the story is written for now.', '物語はいま、ここまで。', '故事现在写到这里。'],
+  toBe: ['The road goes on', '道はつづく', '路还长着'], fin: ['The End', 'おしまい', '完'], toBeText: ['This is as far as the story is written for now.', '物語はいま、ここまで。', '故事现在写到这里。'],
 };
 
 /** Arts and words: name and what they do. '#' becomes the number they have now. */

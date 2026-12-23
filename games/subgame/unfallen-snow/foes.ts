@@ -179,4 +179,30 @@ export const FOES: Record<string, FoeDef> = {
       { k: 'hit', n: 14, at: 'all' }, { k: 'guard', n: 26 }, { k: 'hit', n: 27, at: 'strong' }, { k: 'mend', n: 28 }, { k: 'hit', n: 20, at: 'weak' },
     ],
   },
+  // ───────── chapter 6 ─────────
+  sledge: {
+    name: ['One More Ride', 'あと一回のそり', '再滑一次'], promise: ['"One more ride, and then we\'ll go in."', '「あと一回すべったら、帰ろうね」', '“再滑一次，滑完就回家。”'],
+    hp: 105, pic: 'f-sledge', tall: 130, xp: 2, coins: 10,
+    moves: [{ k: 'hit', n: 17, at: 'strong' }, { k: 'rest' }, { k: 'hit', n: 11, at: 'all' }],
+  },
+  shovel: {
+    name: ['Early Shovel', '早起きの雪かき', '早起的雪铲'], promise: ['"I\'ll have it cleared before you\'re up."', '「起きるまえに、雪かきしておくよ」', '“你起床以前，我就把雪扫好。”'],
+    hp: 135, pic: 'f-shovel', tall: 220, xp: 3, coins: 14,
+    moves: [{ k: 'guard', n: 18 }, { k: 'hit', n: 20, at: 'turn' }, { k: 'word', rounds: 2, want: 62, say: ['"Before you\'re up."', '「起きるまえに」', '“你起床以前。”'], then: { all: 20 } }],
+  },
+  strand: {
+    name: ['Loose Strand', 'ちぎれ縄', '断股'], promise: ['"…and then I\'ll… you\'ll see… always…"', '「……したら、きっと……いつか……」', '“……等我……一定……到时候……”'],
+    hp: 88, pic: 'f-strand', tall: 120, lift: 34, xp: 2, coins: 7,
+    moves: [{ k: 'hit', n: 14, at: 'turn' }, { k: 'snag', n: 1 }, { k: 'hit', n: 16, at: 'weak' }],
+  },
+  greatrope: {
+    name: ['The Great Rope', '大綱', '巨绳'], promise: ['"I get up at three." "I\'ll never forgive you." "I\'ll mend your gloves."', '「三時に起きるよ」「ぜったい許さない」「手袋、つくろっておくね」', '“我三点起床。”“我永远不原谅你。”“手套我给你补好。”'],
+    hp: 760, pic: 'f-greatrope', tall: 370, xp: 14, coins: 0, boss: true, memory: 'm-rope',
+    told: ['Somebody still gets up at three. Somebody still hasn\'t forgiven her sister, and goes to tell her so every morning. And those gloves have been mended four times. You aren\'t a rope. You are all of theirs.', 'いまも、三時に起きてるよ。いまも許してなくて、毎朝そう言いに行ってる。手袋は、もう四回つくろってある。あなたは、綱じゃない。みんなの、ひもだよ。', '有人现在还是三点起床。有人到现在还没原谅姐姐，每天早上都要去告诉她一声。那双手套已经补过四回了。你不是一根大绳，你是大家的绳子。'],
+    moves: [
+      { k: 'hit', n: 14, at: 'all' }, { k: 'snag', n: 2 }, { k: 'hit', n: 25, at: 'turn' },
+      { k: 'word', rounds: 3, want: 180, say: ['"Till… tomorrow… for ever…"', '「マタ……アシタ……ズット……」', '“等……明天……永远……”'], then: { all: 34 } },
+      { k: 'hit', n: 16, at: 'all' }, { k: 'hit', n: 28, at: 'strong' }, { k: 'guard', n: 28 }, { k: 'mend', n: 30 }, { k: 'hit', n: 22, at: 'weak' },
+    ],
+  },
 };

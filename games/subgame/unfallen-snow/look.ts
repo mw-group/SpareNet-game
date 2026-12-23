@@ -26,6 +26,11 @@ export const SIZES: Record<string, [width: number, height: number]> = {
   'bg-bank': [2160, 720], 'bg-workshop': [1440, 720], 'bg-bay': [2160, 720], 'bg-bridge': [2160, 720], 'bg-mountgate': [1440, 720],
   'n-lune': [180, 276], 'n-netta': [190, 256], 'n-joren': [180, 250], 'n-pim': [120, 180], 'n-boatman': [190, 264], 'p-lune': [360, 420],
   'f-seat': [170, 180], 'f-leakboat': [270, 180], 'f-oldbridge': [420, 340], 'f-halfword': [150, 130], 'f-drawer': [200, 210], 'f-oath': [420, 360],
+  // Chapter 6 and the epilogue.
+  'bg-stairs': [2160, 720], 'bg-corridor': [2160, 720], 'bg-hut': [1440, 720], 'bg-summit': [1440, 720], 'bg-white': [2160, 720], 'bg-attic': [1440, 720], 'bg-autumn': [2160, 720],
+  'h-saya': [180, 296], 'boot-saya': [52, 58], 'n-winter': [200, 360], 'n-pellrest': [220, 300],
+  'p-winter': [360, 420], 'p-winter-glad': [360, 420], 'p-corvin-sad': [360, 420], 'p-saya-glad': [360, 420],
+  'f-sledge': [210, 150], 'f-shovel': [150, 240], 'f-strand': [180, 130], 'f-greatrope': [400, 360], 'x-snow': [1400, 460], 'x-newknot': [150, 150],
   // Things of the interface; the plates are cut in nine parts.
   'ui-paper': [360, 240], 'ui-button': [270, 92], 'ui-button-red': [270, 92], 'ui-bubble': [240, 140],
   'i-hit': [48, 48], 'i-shield': [48, 48], 'i-mend': [48, 48], 'i-word': [48, 48], 'i-snag': [48, 48], 'i-rest': [48, 48],
@@ -38,9 +43,9 @@ export const EDGES: Record<string, [number, number, number, number]> = {
 export const IMAGES: Record<string, string> = {};
 for (const name of Object.keys(SIZES)) IMAGES[name] = name + '.png';
 /** What the title does not need waits until a place asks for it. */
-export const LATER = Object.keys(SIZES).filter((n) => /^(bg-|n-|f-|p-|h-|boot-|wrist)/.test(n) && n !== 'bg-title' && n !== 'h-iori' && n !== 'boot-iori');
+export const LATER = Object.keys(SIZES).filter((n) => /^(bg-|n-|f-|p-|h-|x-|boot-|wrist)/.test(n) && n !== 'bg-title' && n !== 'h-iori' && n !== 'boot-iori');
 
 /** Where the feet of a hero stand under the coat: distance from the middle, and how far the coat hangs over them. */
 export const FEET: Record<string, { apart: number; over: number }> = {
-  'h-iori': { apart: 26, over: 26 }, 'h-doran': { apart: 34, over: 30 }, 'h-piri': { apart: 24, over: 26 }, 'h-pell': { apart: 34, over: 30 },
+  'h-iori': { apart: 26, over: 26 }, 'h-doran': { apart: 34, over: 30 }, 'h-piri': { apart: 24, over: 26 }, 'h-pell': { apart: 34, over: 30 }, 'h-saya': { apart: 22, over: 26 },
 };

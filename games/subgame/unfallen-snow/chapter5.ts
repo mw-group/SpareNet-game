@@ -471,7 +471,7 @@ export const CHAPTER5: Chapter = {
           { when: '!gateopen', then: [['iori', 'Not yet. We came to fetch something.', 'まだ。取りにきたものが、あるから。', '还不行，我们是来拿东西的。']], else: [
             ['piri', 'Snow. Stairs. Wonderful. Who\'s got the blankets?', '雪。階段。さいこう。毛布、だれが持ってる？', '雪，台阶，太棒了。毯子在谁那儿？'],
             ['doran', 'You.', 'おまえだ。', '在你那儿。'],
-            { dark: 1 }, { end: true },
+            { dark: 1 }, { go: 'stairs', at: 120 },
           ] },
         ] },
       ],

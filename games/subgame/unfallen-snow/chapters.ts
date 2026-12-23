@@ -9,6 +9,7 @@ import { CHAPTER2 } from './chapter2';
 import { CHAPTER3 } from './chapter3';
 import { CHAPTER4 } from './chapter4';
 import { CHAPTER5 } from './chapter5';
+import { CHAPTER6, CHAPTER7 } from './chapter6';
 
 /** Flags joined by '&'; '!' in front means the flag must not be set. '' is always true. */
 export type When = string;
@@ -40,7 +41,7 @@ export type Step =
   | { memory: string }
   | { shop: string[] }
   | { chapter: number }
-  /** The hand that holds the other one (hold.ts). */
+  /** The last trial, which is held and not won (hold.ts). */
   | { hold: true }
   /** A word of one's own is put together (newword.ts). */
   | { newword: true }
@@ -83,6 +84,10 @@ export interface Place {
   tint?: string;
   /** What drifts through the air. */
   air?: 'dust' | 'leaves' | 'snow' | 'threads' | 'mist';
+  /** It is snowing here since this holds; the event itself lets it begin with { snow }. */
+  snowWhen?: When;
+  /** A picture that hangs over the place while this holds, and rises out of sight afterwards. */
+  over?: { pic: string; y: number; when: When };
   things: Thing[];
   ways?: Way[];
   /** Played on coming in, each once, the first whose condition holds. */
@@ -90,7 +95,7 @@ export interface Place {
 }
 export interface Chapter { name: Line; start: string; at: number; places: Record<string, Place>; memories: Record<string, [name: Line, note: Line]> }
 
-export const CHAPTERS: Chapter[] = [CHAPTER1, CHAPTER2, CHAPTER3, CHAPTER4, CHAPTER5];
+export const CHAPTERS: Chapter[] = [CHAPTER1, CHAPTER2, CHAPTER3, CHAPTER4, CHAPTER5, CHAPTER6, CHAPTER7];
 export const PLACES: Record<string, Place> = {};
 export const MEMORIES: Record<string, [name: Line, note: Line]> = {};
 for (const c of CHAPTERS) { Object.assign(PLACES, c.places); Object.assign(MEMORIES, c.memories); }

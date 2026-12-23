@@ -6,9 +6,11 @@ import * as FX from './effects';
 import { fight } from './fight';
 import { FOES } from './foes';
 import { GOODS } from './goods';
+import { hold, holdPics } from './hold';
 import { clamp, CREAM, easeOut, Figure, GOLD, H, Heap, INK, L, lengthOf, Stage, THREAD, W } from './kit';
 import { SIZES } from './look';
 import { openMenu, openShop } from './menu';
+import { newword } from './newword';
 import type { HeroId } from './rules';
 import { hear, MUSIC } from './sounds';
 import { event, has, put, save, type Game } from './state';
@@ -22,6 +24,7 @@ interface Here extends Body { t: Thing; home: number; bare: boolean }
 /** Every picture a place can need, its fights and faces included. */
 function needs(p: Place, g: Game): string[] {
   const out = new Set<string>([p.pic]);
+  if (p.over) out.add(p.over.pic);
   const scan = (steps: Step[] | undefined): void => {
     for (const s of steps ?? []) {
       if (Array.isArray(s)) { const [who, mood] = s[0].split(':'); out.add('p-' + who); if (mood) out.add(`p-${who}-${mood}`); }
@@ -30,6 +33,8 @@ function needs(p: Place, g: Game): string[] {
       else if ('when' in s) { scan(s.then); scan(s.else); }
       else if ('join' in s) { out.add('h-' + s.join); out.add('boot-' + s.join); }
       else if ('thread' in s) out.add('wrist');
+      else if ('hold' in s) holdPics(g).forEach((n) => out.add(n));
+      else if ('newword' in s) { out.add('p-winter'); out.add('x-newknot'); }
     }
   };
   for (const t of p.things) { if (t.pic) { out.add(t.pic); out.add(t.pic.replace(/^h-/, 'boot-')); } scan(t.do); }
@@ -47,6 +52,7 @@ export class Walk {
   private place!: Place;
   private back: Heap = new Heap();
   private ground: Actor | null = null;
+  private above: Actor | null = null;
   private here: Here[] = [];
   private me!: Body;
   private mates: Body[] = [];
@@ -102,10 +108,11 @@ export class Walk {
     await this.ctx.load(needs(p, g));
     if (this.gone) return;
     this.place = p;
-    this.snow = 0;
+    this.snow = p.snowWhen && holds(p.snowWhen, (f) => has(g, f)) ? 3 : 0;
     g.place = id;
     g.x = x;
     this.back.clear();
+    this.above = null;
     this.signs.clear();
     for (const h of this.here) h.fig.kill();
     this.here = [];
@@ -156,6 +163,9 @@ export class Walk {
   /** Puts there what should be there now, and takes away what should not. */
   private fill(): void {
     const { s, g } = this;
+    const o = this.place.over, hangs = !!o && holds(o.when, (f) => has(g, f)), up = this.above;
+    if (o && hangs && !up) this.above = this.back.add(s.pic(o.pic, 0, o.y, L.air - 2, 1.06));
+    else if (up && !hangs) { const y = up.y; this.above = null; void s.run(5, (k) => { if (up.alive) up.y = y + 420 * k * k; }); }
     const should = (t: Thing): boolean => holds(t.when, (f) => has(g, f)) && !((t.foe || t.near) && has(g, `d:${g.place}:${t.id}`) && (!!t.foe || !t.verb));
     this.here = this.here.filter((h) => { if (should(h.t)) return true; h.fig.kill(); return false; });
     for (const t of this.place.things) if (should(t) && !this.here.some((h) => h.t === t)) {
@@ -369,6 +379,8 @@ export class Walk {
       await this.note(s.say('joins', s.line(NAMES[id])), 'join');
     } else if ('part' in x) { g.party = g.party.filter((id) => id !== x.part); this.company(this.me.x); }
     else if ('shop' in x) await openShop(s, g, x.shop);
+    else if ('hold' in x) { this.play('last'); this.hide(true); await hold(s, g); this.hide(false); this.play(null); }
+    else if ('newword' in x) await newword(s);
     else if ('chapter' in x) await this.title(x.chapter);
     else if ('thread' in x) await this.thread();
     else if ('fight' in x) {
@@ -448,7 +460,7 @@ export class Walk {
     g.chapter = n;
     if (!this.veil.visible || this.veil.alpha < 1) await this.dark(0.6);
     hear(this.ctx, 'chapter', { volume: 0.8 });
-    const a = [h.add(s.text(0, 66, s.say('chapter', n), 30, GOLD, L.talk)), h.add(s.sign(0, 4, s.line(c.name), 60, CREAM, L.talk)), h.add(s.box(0, -56, 420, 3, THREAD, L.talk))];
+    const a = [h.add(s.text(0, 66, n < CHAPTERS.length ? s.say('chapter', n) : '', 30, GOLD, L.talk)), h.add(s.sign(0, 4, s.line(c.name), 60, CREAM, L.talk)), h.add(s.box(0, -56, 420, 3, THREAD, L.talk))];
     await s.run(0.7, (k) => { a.forEach((v) => { v.alpha = k; }); a[2].scaleX = Math.max(0.01, easeOut(k)); });
     await s.wait(1.5);
     await s.run(0.5, (k) => a.forEach((v) => { v.alpha = 1 - k; }));
@@ -466,16 +478,22 @@ export class Walk {
     await s.wait(0.5);
   }
 
-  /** As far as the story goes for now. */
+  /** The end of the story, or as far as it goes for now. */
   private async theEnd(): Promise<void> {
     const { s, g } = this;
     g.x = this.place.width - 200;
     event.on = false;
     save(this.ctx, g);
-    await this.dark(0.8);
-    const h = new Heap();
-    h.add(s.sign(0, 70, s.say('toBe'), 56, CREAM, L.talk));
-    h.add(s.text(0, -6, s.say('toBeText'), 28, CREAM, L.talk));
+    const h = new Heap(), fin = has(g, 'fin');
+    await this.dark(fin ? 2.4 : 0.8);
+    if (fin) {
+      const a = [h.add(s.sign(0, 96, s.say('title'), 76, CREAM, L.talk)), h.add(s.box(0, 24, 420, 3, THREAD, L.talk)), h.add(s.text(0, -24, s.say('fin'), 30, CREAM, L.talk))];
+      await s.run(1.6, (k) => a.forEach((v) => { v.alpha = k; }));
+      await s.wait(2);
+    } else {
+      h.add(s.sign(0, 70, s.say('toBe'), 56, CREAM, L.talk));
+      h.add(s.text(0, -6, s.say('toBeText'), 28, CREAM, L.talk));
+    }
     s.ctx.platform.event('game_over', { chapter: g.chapter, level: g.xp });
     s.deep++;
     await new Promise<void>((done) => { h.add(s.button({ x: 0, y: -120, w: 340, h: 76, label: s.say('toTitle'), red: true, tag: 'totitle', layer: L.talk, go: () => done() })); });

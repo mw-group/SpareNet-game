@@ -29,7 +29,7 @@ function titleScene(ctx: Ctx): void {
   const fresh = (): void => { const c = CHAPTERS[0], n = newGame(c.start, c.at); save(ctx, n); ctx.platform.event('level_start', { chapter: 1 }); begin(n); };
   let y = -60;
   if (g) {
-    s.button({ x: -250, y: y, w: 400, h: 86, label: s.say('resume'), note: `${s.say('chapter', g.chapter)}  ·  ${s.say('level', level(g))}`, red: true, layer: L.hud, tag: 'resume', go: () => begin(g) });
+    s.button({ x: -250, y: y, w: 400, h: 86, label: s.say('resume'), note: `${g.chapter < CHAPTERS.length ? s.say('chapter', g.chapter) : s.line(CHAPTERS[g.chapter - 1].name)}  ·  ${s.say('level', level(g))}`, red: true, layer: L.hud, tag: 'resume', go: () => begin(g) });
     y -= 100;
   }
   s.button({ x: -250, y: y, w: 400, h: 82, label: s.say(g ? 'restart' : 'start'), red: !g, layer: L.hud, tag: 'start', go: () => {
