@@ -651,10 +651,11 @@ export class Runtime {
     };
     // Looking around. A caught mouse reports movement only; fingers turn the view by how far they travel.
     if (typeof document !== 'undefined') {
-      document.addEventListener('mousemove', (e) => {
+      // Capture phase: the engine's own canvas handler stops propagation, so a bubbling listener never sees a caught mouse move.
+      window.addEventListener('mousemove', (e) => {
         if (document.pointerLockElement !== game.canvas) return;
         this.lookSum.x += e.movementX * MOUSE_DEGREES; this.lookSum.y -= e.movementY * MOUSE_DEGREES;
-      });
+      }, true);
       // The browser hands the mouse over only in answer to a click.
       game.canvas?.addEventListener('mousedown', () => { if (this.wantLook && !this.paused && !this.modal && !document.pointerLockElement) this.lockMouse(true); });
       const press = (k: number) => { if (!this.keysDown.has(k)) this.keysPressed.add(k); this.keysDown.add(k); };
