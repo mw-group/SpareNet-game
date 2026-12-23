@@ -121,7 +121,7 @@ export class Page {
   private keys: Key[] = [];
   private mark: Actor | null = null;
   private at = -1; private held = true; private age = 0; private dead = false;
-  constructor(readonly ctx: Ctx, readonly lang: Lang, private up = 0) {}
+  constructor(readonly ctx: Ctx, readonly lang: Lang, readonly up = 0) {}
   keep<T extends { kill(): void }>(a: T): T { this.all.push(a); return a; }
   shade(alpha: string, color = '#0e0b22'): Actor { const a = this.keep(this.ctx.world.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: W * 1.6, height: H * 1.4, color: color + alpha }, layer: LAYER.shade + this.up })); a.alpha = 0; void a.tween({ alpha: 1 }, 0.18); return a; }
   panel(x: number, y: number, width: number, height: number, style = 'paper', lift = 0): Actor { return this.keep(sk.panel({ x, y, width, height, style, layer: LAYER.sheet + this.up + lift * 0.1 })); }

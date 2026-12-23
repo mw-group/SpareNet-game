@@ -12,7 +12,7 @@ import { CHARM_NAMES, say, STORY, T, WEAPON_NAMES, type Lang } from './words';
 export function write(p: Page, q: Ask, x: number, y: number, w: number, h: number, color: string): void {
   const { ctx, lang } = p, left = q.fig ? x - w / 4 + 6 : x, right = q.fig ? x + w / 4 - 4 : x, room = q.fig ? w / 2 - 14 : w, formulas = q.lines.filter((l) => l.f !== undefined).length;
   if (q.fig) draw(p, q.fig, left, y, w / 2 - 30, h - 14, color);
-  const made = q.lines.map((l) => (l.f !== undefined ? p.keep(new Formula(ctx, l.f, 0, 0, formulas > 1 ? 40 : q.lines.length > 1 ? 46 : 56, { w: room, h: h / Math.max(1, q.lines.length) - 2 }, { color, layer: LAYER.text, lang })) : p.flow(0, 0, say(SAY[l.s], lang, ...(l.a ?? [])), q.lines.length > 2 ? 24 : q.lines.length > 1 || q.fig ? 27 : 32, color, room)));
+  const made = q.lines.map((l) => (l.f !== undefined ? p.keep(new Formula(ctx, l.f, 0, 0, formulas > 1 ? 40 : q.lines.length > 1 ? 46 : 56, { w: room, h: h / Math.max(1, q.lines.length) - 2 }, { color, layer: LAYER.text + p.up, lang })) : p.flow(0, 0, say(SAY[l.s], lang, ...(l.a ?? [])), q.lines.length > 2 ? 24 : q.lines.length > 1 || q.fig ? 27 : 32, color, room)));
   const tall = made.map((m) => (m instanceof Formula ? m.h : m.height * m.scaleY)), gap = Math.min(16, (h - tall.reduce((a, b) => a + b, 0)) / (made.length + 1));
   let top = y + (tall.reduce((a, b) => a + b, 0) + gap * (made.length - 1)) / 2;
   made.forEach((m, i) => { const cy = top - tall[i] / 2; if (m instanceof Formula) m.move(right, cy); else { m.x = right; m.y = cy; } top -= tall[i] + gap; });
@@ -20,7 +20,7 @@ export function write(p: Page, q: Ask, x: number, y: number, w: number, h: numbe
 
 /** The drawing of a question, with its measures. */
 function draw(p: Page, g: Drawing, x: number, y: number, w: number, h: number, color: string): void {
-  const line = (x1: number, y1: number, x2: number, y2: number, t = 3): void => { const len = Math.hypot(x2 - x1, y2 - y1), a = p.keep(p.ctx.world.spawn({ x: (x1 + x2) / 2, y: (y1 + y2) / 2, shape: { kind: 'rect', width: len + t, height: t, color, radius: t / 2 }, layer: LAYER.text })); a.angle = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI; };
+  const line = (x1: number, y1: number, x2: number, y2: number, t = 3): void => { const len = Math.hypot(x2 - x1, y2 - y1), a = p.keep(p.ctx.world.spawn({ x: (x1 + x2) / 2, y: (y1 + y2) / 2, shape: { kind: 'rect', width: len + t, height: t, color, radius: t / 2 }, layer: LAYER.text + p.up })); a.angle = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI; };
   const label = (s: string | number, lx: number, ly: number): void => { p.text(lx, ly, String(s), 23, s === '?' ? PAL.gold : color, 120, { one: true, font: 'maths', bold: true }); };
   const arc = (cx: number, cy: number, r: number, from: number, to: number): void => { const n = Math.max(3, Math.round(Math.abs(to - from) / 14)); for (let i = 0; i < n; i++) { const a = ((from + ((to - from) * i) / n) * Math.PI) / 180, b = ((from + ((to - from) * (i + 1)) / n) * Math.PI) / 180; line(cx + Math.cos(a) * r, cy + Math.sin(a) * r, cx + Math.cos(b) * r, cy + Math.sin(b) * r, 2.5); } };
   if (g.k === 'rect') {
