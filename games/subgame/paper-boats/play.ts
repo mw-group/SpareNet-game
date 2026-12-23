@@ -9,6 +9,7 @@ import { Pilot, Race, type News } from './rules';
 import { STREAMS, build, rivals, starsFor } from './streams';
 import { TEXT, langOf, type Words } from './text';
 import { Water } from './water';
+import { hear } from './sounds';
 
 const STEP = 1 / 60; // longest step of the rules, seconds
 const TRACK = { x: 0, y: H / 2 - 104, w: 420 };
@@ -54,7 +55,7 @@ export class Play {
     this.race.boats[0].wax = wax;
     this.pilots = rivals(STREAMS[level].skill).map((n) => new Pilot(n, () => random.next()));
     this.fire = dress(ctx);
-    this.water = new Water(ctx, stream, Math.floor(level / 2), this.race, this.fire);
+    this.water = new Water(ctx, stream, Math.floor(level / 2), this.race, this.fire); this.water.sounding = true;
     this.want = this.race.boats[0].x;
     this.hints = [...(wax ? [w.waxed] : []), ...(w.hints[level + 1] ?? [])];
     ctx.audio.music('stream', { volume: 0.42 });
@@ -85,7 +86,7 @@ export class Play {
     this.note = this.bar.swap(this.note, 0, H / 2 - 155, text || ' ', 24, PAL.gold, 470);
     this.note.visible = !!text;
   }
-  private tap(): void { this.ctx.audio.play('tap', { volume: 0.7 }); }
+  private tap(): void { hear(this.ctx, 'tap', { volume: 0.7 }); }
 
   update(dt: number): void {
     const { input, audio } = this.ctx, p = input.pointer, { race } = this, me = race.boats[0];
@@ -102,7 +103,7 @@ export class Play {
     if (this.count > -0.8) {
       this.count -= dt;
       const n = Math.ceil(this.count);
-      if (n !== this.said && n <= 3) { this.said = n; if (n >= 0) { audio.play(n > 0 ? 'ready' : 'go', { volume: 0.7 }); if (!n) race.boats.forEach((_, i) => this.water.show(RING, i, 0, { scale: 1.3 })); this.big.setText(n > 0 ? String(n) : this.words.go); } }
+      if (n !== this.said && n <= 3) { this.said = n; if (n >= 0) { hear(this.ctx, n > 0 ? 'ready' : 'go', { volume: 0.7 }); if (!n) race.boats.forEach((_, i) => this.water.show(RING, i, 0, { scale: 1.3 })); this.big.setText(n > 0 ? String(n) : this.words.go); } }
       this.big.visible = this.count <= 3 && this.count > -0.8;
       this.big.scaleX = this.big.scaleY = n > 0 ? 0.8 + (this.count - n + 1) * 0.4 : 0.75;
     }
@@ -132,28 +133,28 @@ export class Play {
   }
 
   private hear(n: News): void {
-    const { audio } = this.ctx, b = this.race.boats[n.boat], me = this.race.boats[0], mine = n.boat === 0 || (n.what === 'knock' && n.other === 0), far = Math.abs(b.s - me.s);
+    const b = this.race.boats[n.boat], me = this.race.boats[0], mine = n.boat === 0 || (n.what === 'knock' && n.other === 0), far = Math.abs(b.s - me.s);
     this.water.react(n);
     if (far > 40) return;
     const loud = mine ? 0.8 : Math.max(0.05, 0.3 - far * 0.01);
     if (n.what === 'bump' || n.what === 'bank') {
-      audio.play('bump', { volume: loud }); this.water.show(splash(mine ? 1 : 0.6), n.boat, 0.2);
+      hear(this.ctx, 'bump', { volume: loud }); this.water.show(splash(mine ? 1 : 0.6), n.boat, 0.2);
       const duck = this.race.stream.bars.some((o) => o.kind === 'duck' && Math.abs(o.s - b.s) < 2.5);
-      if (duck) audio.play('quack', { volume: loud });
-    } else if (n.what === 'splash') { audio.play('splash', { volume: loud }); this.water.show(splash(1.1), n.boat, 0.1); }
-    else if (n.what === 'glide') { audio.play('glide', { volume: loud }); if (mine) this.water.show(LIFT, 0, 0.5, { scale: 0.7 }); }
-    else if (n.what === 'pad') audio.play('pad', { volume: loud });
-    else if (n.what === 'knock') audio.play('knock', { volume: loud });
-    else if (mine) { this.water.show(FINISH, 0, 1); audio.play(this.race.order[0] === 0 ? 'win' : 'end', { volume: 0.85 }); for (const a of this.bar.all) a.visible = false; this.bar.open = false; this.noteLeft = 0; }
+      if (duck) hear(this.ctx, 'quack', { volume: loud });
+    } else if (n.what === 'splash') { hear(this.ctx, 'splash', { volume: loud }); this.water.show(splash(1.1), n.boat, 0.1); }
+    else if (n.what === 'glide') { hear(this.ctx, 'glide', { volume: loud }); if (mine) this.water.show(LIFT, 0, 0.5, { scale: 0.7 }); }
+    else if (n.what === 'pad') hear(this.ctx, 'pad', { volume: loud });
+    else if (n.what === 'knock') hear(this.ctx, 'knock', { volume: loud });
+    else if (mine) { this.water.show(FINISH, 0, 1); hear(this.ctx, this.race.order[0] === 0 ? 'win' : 'end', { volume: 0.85 }); for (const a of this.bar.all) a.visible = false; this.bar.open = false; this.noteLeft = 0; }
   }
 
   private show(): void {
-    const { race, words: w } = this, me = race.boats[0], at = race.order.indexOf(0) + 1, { audio } = this.ctx;
+    const { race, words: w } = this, me = race.boats[0], at = race.order.indexOf(0) + 1;
     if (at !== this.shown) {
-      if (this.shown && !me.time && race.time > 1.5) { audio.play(at < this.shown ? 'up' : 'down', { volume: 0.4 }); if (at < this.shown) this.water.show(LIFT, 0, 0.6); this.place.scaleX = this.place.scaleY = 1.25; void this.place.tween({ scaleX: 1, scaleY: 1 }, 0.3, 'out'); }
+      if (this.shown && !me.time && race.time > 1.5) { hear(this.ctx, at < this.shown ? 'up' : 'down', { volume: 0.4 }); if (at < this.shown) this.water.show(LIFT, 0, 0.6); this.place.scaleX = this.place.scaleY = 1.25; void this.place.tween({ scaleX: 1, scaleY: 1 }, 0.3, 'out'); }
       this.shown = at; this.place.setText(w.place[at - 1]);
     }
-    if (me.wet > 0.3) this.damp = true; else if (this.damp && me.wet < 0.05) { this.damp = false; audio.play('dry', { volume: 0.5 }); this.water.show(LIFT, 0, 0.5); }
+    if (me.wet > 0.3) this.damp = true; else if (this.damp && me.wet < 0.05) { this.damp = false; hear(this.ctx, 'dry', { volume: 0.5 }); this.water.show(LIFT, 0, 0.5); }
     // The gauge is drawn again only when it has moved by a pixel or so.
     const wet = Math.round(me.wet * 100);
     if (wet !== this.soaked) { this.soaked = wet; this.gauge.value = me.wet; }

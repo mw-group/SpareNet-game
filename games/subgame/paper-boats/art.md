@@ -26,3 +26,9 @@ Card colours: `#2b6f86` (stream) and `#ef5b45` (ladybird red).
 - 四位小船员和鸭子带骨骼：`blender/crew.py`（同样的命令，换成这个文件名）。船员动作 wait / row / left / right / cold / cheer 循环，hit / glanceL / glanceR 播一次；鸭子 swim 循环，flap 播一次。什么时候播哪个写在 `water.ts` 的 `crew()` 和 `react()`。
 - 四种颜色的纸船（每只三个湿度）、石头、荷叶荷花、岸上的花草蘑菇、瓶盖、灯笼、终点彩旗：`blender/garden.py`；共用的做法在 `../art-tool/blender/`。水面、河岸、急流和光要跟着小溪弯，所以在 `look.ts` 里做。
 - 重做：`/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P games/subgame/paper-boats/blender/garden.py -- rock pad --look 预览图文件夹`，不写名字就全部重做；结果写进 `assets/*.glb`，再重新编译。
+
+## 声音
+
+标题和选关是 `garden`，比赛是 `stream`。自己的船每划一下响一次 `row`（`water.ts`），标题画面里不响。
+
+声音由 Codex 按 `../art-tool/sound/briefs/paper-boats.json` 里写的需求设计，全部由 `sound/make.py` 算出来，没有素材。改需求或要求改进：`../art-tool/sound/README.md`。播放用 `sounds.ts` 的 `hear()`，常响的音效有几个变化，自动换着放。

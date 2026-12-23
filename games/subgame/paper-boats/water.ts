@@ -5,6 +5,7 @@ import { stage3d, type Stage3D, type Thing } from '../../../engine/api/stage3d';
 import { DRAFT, FEATHERS, GRASS, RING, SPRAY, STEAM, splash } from './effects';
 import { LIGHT, MOODS, fallModel, makeModels, reach, spotModel } from './look';
 import { duckAt, flowAt, markAt, type Bar, type News, type Race, type Stream } from './rules';
+import { hear } from './sounds';
 
 const DEG = 180 / Math.PI;
 const FAR = 78;
@@ -24,6 +25,9 @@ export class Water {
   private free: Thing[] = [];
   private streaks: { thing: Thing; s: number; x: number }[] = [];
   private time = 0;
+  /** Whether the strokes of the own boat are heard: in a race, not behind the title. */
+  sounding = false;
+  private stroke = 0;
   private goal: Held | null = null;
   /** Seconds since the first boat went under the flags. */
   private won = -1;
@@ -180,7 +184,10 @@ export class Water {
     h.pull -= dt;
     if (hard && h.pull < 0 && near && !b.time) { h.pull = 0.8; this.show(RING, i, 0, { scale: size * 0.8 }, -Math.sign(b.vx) * 1.1); }
     const clip = b.time ? 'cheer' : h.act ? h.act.clip : race.time === 0 ? 'wait' : hard ? (b.vx > 0 ? 'right' : 'left') : b.wet > 0.65 ? 'cold' : 'row';
-    h.crew.play(clip, { loop: !h.act || !!b.time, fade: 0.14, speed: clip === 'row' ? 0.7 + b.v / 18 : 1 });
+    const speed = clip === 'row' ? 0.7 + b.v / 18 : 1;
+    h.crew.play(clip, { loop: !h.act || !!b.time, fade: 0.14, speed });
+    // The leaves of the own boat are heard, once in each stroke.
+    if (i === eye && this.sounding && clip === 'row' && (this.stroke += (dt * speed) / 0.95) >= 1) { this.stroke %= 1; hear(this.ctx, 'row', { volume: 0.5 }); }
   }
   /** Something happened to a boat: who sits in it and what was hit show it. */
   react(n: News): void {
