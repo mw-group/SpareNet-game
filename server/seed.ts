@@ -49,6 +49,7 @@ const LAUNCH = [
   { id: 'lantern-drums', title: 'Lantern Drums', blurb: 'Strike the festival drum in time with the music and light up a dark lane, lantern by lantern. Eight songs. Alone, or two on one device.', category: 'rhythm', orientation: 'landscape', a: '#16264f', b: '#f0803c', minutes: 3, players: 2 },
   { id: 'bluebreak', title: 'Bluebreak', blurb: 'Eight storms, one small plane: slip through the bullets, stop the great weather machines and bring back the blue sky. Alone, or two on one device.', category: 'shooter', orientation: 'portrait', a: '#2c5f9e', b: '#f08a2c', minutes: 25, players: 2 },
   { id: 'minesweeper', title: 'Minesweeper', blurb: 'The pure classic: open every safe cell by logic, with boards that never need a guess.', category: 'casual', orientation: 'landscape', a: '#2f6f66', b: '#c8a25a', minutes: 5 },
+  { id: 'glass-acre', title: 'Glass Acre', blurb: 'Pour earth, sand and water into a glass box, plant it, light it, and see which of 29 animals move in.', category: 'sandbox', orientation: 'landscape', a: '#5f8a4a', b: '#c79a4a', minutes: 15 },
 ];
 
 export async function seed(db: Db, opts: { demo?: boolean } = {}): Promise<void> {
