@@ -170,8 +170,10 @@ function night(ctx: Ctx, s: Stage, data?: unknown): void {
     void s.fade([s.pic('bg-' + room, 0, PIC.y, L.room, PIC.size / 760)], 0.25);
     // Plain strips above and below keep the picture's edges straight.
     s.box(0, 654, W + 60, 64, '#141c30', L.desk);
-    s.print(0, 654, s.t(ROOMS[room]), 34, CREAM, L.desk + 1, 300);
-    s.print(-280, 654, n.clock, 32, AMBER, L.desk + 1, 130);
+    s.print(0, 654, s.t(ROOMS[room]), 34, CREAM, L.desk + 1, 210);
+    s.print(172, 654, n.clock, 32, AMBER, L.desk + 1, 110);
+    // Everything is kept at each step, so one may leave at any time.
+    s.button(-268, 654, 158, 56, s.say('leaveCase'), L.desk + 1, 'to-title', () => { keep(); ctx.goto('title'); }, { size: 26, back: true });
     s.button(292, 654, 110, 56, '?', L.desk + 1, 'help', () => showHelp(s, () => undefined), { size: 30 });
 
     // Under everything else: things that are no clue, but have a word to say.
