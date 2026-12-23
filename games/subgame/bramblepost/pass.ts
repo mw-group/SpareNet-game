@@ -11,13 +11,13 @@ const DEG = 180 / Math.PI;
 const RUN = 4, PULL = 2.4, LAST = 176;
 const FROM = ROPE[0][0], LONG = ROPE[ROPE.length - 1][0] - FROM, BEND0 = Math.PI * ROPE[0][2], BEND1 = Math.PI * ROPE[ROPE.length - 1][2], LOOP = 2 * LONG + BEND0 + BEND1;
 /** Where one is after `s` metres of the loop: out on the south side, round the far wheel, back, round the wheel in the station. */
-function along(s: number): [x: number, off: number, back: boolean] {
-  if (s < LONG) return [FROM + s, -ropeAt(FROM + s).off, false];
-  if ((s -= LONG) < BEND1) { const a = (s / BEND1) * Math.PI, q = BEND1 / Math.PI; return [FROM + LONG + Math.sin(a) * q, -Math.cos(a) * q, true]; }
-  if ((s -= BEND1) < LONG) return [FROM + LONG - s, ropeAt(FROM + LONG - s).off, true];
-  const a = ((s - LONG) / BEND0) * Math.PI, q = BEND0 / Math.PI; return [FROM - Math.sin(a) * q, Math.cos(a) * q, true];
+function along(s: number): [x: number, off: number, back: boolean, turn: number] {
+  if (s < LONG) return [FROM + s, -ropeAt(FROM + s).off, false, 90];
+  if ((s -= LONG) < BEND1) { const a = (s / BEND1) * Math.PI, q = BEND1 / Math.PI; return [FROM + LONG + Math.sin(a) * q, -Math.cos(a) * q, true, 90 - a * DEG]; }
+  if ((s -= BEND1) < LONG) return [FROM + LONG - s, ropeAt(FROM + LONG - s).off, true, -90];
+  const a = ((s - LONG) / BEND0) * Math.PI, q = BEND0 / Math.PI; return [FROM - Math.sin(a) * q, Math.cos(a) * q, true, -90 - a * DEG];
 }
-export interface Cabin { x: number; y: number; z: number; /** Degrees it leans, for the eye. */ swing: number; stretch: number; at: number; /** Metres round the loop, once the cable runs. */ s: number; solids: Solid[] }
+export interface Cabin { x: number; y: number; z: number; /** Degrees it leans and which way it looks, for the eye. */ swing: number; turn: number; stretch: number; at: number; /** Metres round the loop, once the cable runs. */ s: number; solids: Solid[] }
 export interface Sledge { x: number; y: number; z: number; yaw: number; pitch: number; v: number; vy: number; t: number; aboard: boolean; slow: number; away: number }
 export interface Pass {
   cabins: Cabin[]; /** How far every stretch is off now, and which of its places it is on its way to. */ off: number[]; to: number[]; pulled: number[];
@@ -57,7 +57,7 @@ function cable(w: World, dt: number): void {
     o.way = (o.way + RUN * dt) % LOOP;
     o.cabins.forEach((c, i) => {
       if (!dt) c.s = slot(i); const late = ((slot(i) - c.s + LOOP * 1.5 - 30) % LOOP) - LOOP / 2 + 30, more = i ? Math.max(0.3, Math.min(1.6, 1 + late / 15)) : 1; c.s = (c.s + RUN * dt * more) % LOOP;
-      const [x, off, back] = along(c.s);
+      const [x, off, back, turn] = along(c.s); c.turn = turn;
       // Whoever stands on the roof goes along, as far as the ledge before the gate in the rock; there the cabin goes on alone.
       const on = rides(w, c), ax = c.x, ay = c.y, az = c.z; hang(w, c, x, off);
       if (on && Math.abs(x - ax) < 1) { if (x < LAST || back) h.x += x - ax; h.z += c.z - az; h.y += c.y - ay; }
@@ -127,8 +127,8 @@ export const rules: Rules = {
   begin(w) {
     w.place.sea = 5;
     const o: Pass = { cabins: [], off: [], to: [], pulled: [0, 0, 0], way: 0, runs: running(w), sledge: { x: 0, y: 0, z: 0, yaw: 0, pitch: 0, v: 0, vy: 0, t: 0, aboard: false, slow: 0, away: 0 } }; w.own = o;
-    STRETCHES.forEach((q, k) => { o.to[k] = w.did(good(k)) ? q.off.length - 1 : 0; o.off[k] = q.off[o.to[k]]; for (const at of q.at) o.cabins.push({ x: 0, y: 0, z: 0, swing: 0, stretch: k, at, s: 0, solids: [] }); });
-    o.cabins.push({ x: 0, y: 0, z: 0, swing: 0, stretch: -1, at: FOUR, s: 0, solids: [] });
+    STRETCHES.forEach((q, k) => { o.to[k] = w.did(good(k)) ? q.off.length - 1 : 0; o.off[k] = q.off[o.to[k]]; for (const at of q.at) o.cabins.push({ x: 0, y: 0, z: 0, swing: 0, turn: 90, stretch: k, at, s: 0, solids: [] }); });
+    o.cabins.push({ x: 0, y: 0, z: 0, swing: 0, turn: 90, stretch: -1, at: FOUR, s: 0, solids: [] });
     for (const c of o.cabins) hang(w, c, c.at + (o.off[c.stretch] ?? 0));
     for (const s of SPOTS) if (s.kind === 'lever') w.place.solids.add(solidsOf('m4-lever-base', s.x, w.yOf(s), s.z, s.ry ?? 0));
     w.place.solids.add(solidsOf('m4-mast', MAST.x - 0.35, MAST.y, MAST.z, MAST.ry));

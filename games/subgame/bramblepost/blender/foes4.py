@@ -55,14 +55,15 @@ def boar():
     f, g = Forge(4), Forge(5)
     for i, (z, h, l) in enumerate(((0.5, 0.34, 16), (0.26, 0.5, 4), (0.0, 0.44, -8), (-0.26, 0.34, -16), (-0.52, 0.26, -24))):
         y = 1.28 if z > -0.1 else 1.12
-        f.lathe((0.03 * (-1) ** i, y, z), [(0.13, 0), (0.15, h * 0.35), (0, h)], ICE2, 5, (l, 30 * i, 6 * (-1) ** i), ICE, shine=True, smooth=False)
+        f.lathe((0.03 * (-1) ** i, y, z), [(0.13, 0), (0.15, h * 0.35), (0, h)], ICE2, 5, (l, 30 * i, 6 * (-1) ** i), ICE, smooth=False)
         for s in (-1, 1):
-            f.lathe((0.17 * s, y - 0.05, z + 0.1), [(0.08, 0), (0.08, h * 0.25), (0, h * 0.62)], ICE2, 4, (l, 20 * i, -24 * s), ICE, shine=True, smooth=False)
+            f.lathe((0.17 * s, y - 0.05, z + 0.1), [(0.08, 0), (0.08, h * 0.25), (0, h * 0.62)], ICE2, 4, (l, 20 * i, -24 * s), ICE, smooth=False)
     for s in (-1, 1):
         g.pipe([(0.13 * s, 0.55, 1.12), (0.27 * s, 0.56, 1.26), (0.32 * s, 0.72, 1.4), (0.27 * s, 0.92, 1.46)], [0.065, 0.07, 0.05, 0.01], ICE2, 6, ICE, shine=True)
-    ice = [only(o, "body") for o in f.bake("comb", reach=0.1)] + [only(o, "head") for o in g.bake("tusks", reach=0.1)]
+    # The comb is a part of its own: it is what breaks off under heavy blows.
+    comb = [only(o, "body") for o in f.bake("shield", reach=0.1)]; ice = [only(o, "head") for o in g.bake("tusks", reach=0.1)]
     arm = skeleton("m4-boar", bones)
-    dress(arm, [weld([bake(c, "boar", 0.021, 1080, crisp=True, shade=0.5, noise=0.05), bake(eyes, "eyes", 0.01, 60, glow=True)] + ice)])
+    dress(arm, [weld([bake(c, "boar", 0.021, 1080, crisp=True, shade=0.5, noise=0.05), bake(eyes, "eyes", 0.01, 60, glow=True)] + ice)] + comb)
 
     def head(nod=0, side=0, tilt=0, jaw=0):
         return T(head=(nod, side, tilt), jaw=(jaw, 0, 0))

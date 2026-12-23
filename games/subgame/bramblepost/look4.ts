@@ -3,13 +3,15 @@
 
 import type { Part, Thing } from '../../../engine/api/stage3d';
 import { pass, running, sledgeThere } from './pass';
-import { CABIN, LINE_Z, MAST, ROPE, SLOPE, STRETCHES } from './rope';
+import { CABIN, LINE_Z, MAST, ROPE, ropeAt, SLOPE, STRETCHES } from './rope';
 import { dark, show, soft, type Scene } from './scene';
 import type { Play } from './play';
 import type { View } from './views';
 import type { World } from './world';
 
 const DEG = 180 / Math.PI;
+/** How far the rope runs beside the middle of the cabins. */
+const ASIDE = 0.75;
 /** A straight thin line between two points, as a part of a model that stands at 0, 0, 0. */
 function line(a: number[], b: number[], thick: number, color: string): Part {
   const x = b[0] - a[0], y = b[1] - a[1], z = b[2] - a[2], flat = Math.hypot(x, z);
@@ -30,11 +32,12 @@ export function view(s: Scene, w: World): View {
   const station = w.houses.find((p) => p.model === 'm4-station')!, hall = station.y + 5.35;
 
   // The two ropes, the wheel they run round, and the wind sock.
-  const rope: Part[] = [];
-  for (let i = 0; i + 1 < ROPE.length; i++) for (const q of [1, -1]) rope.push(line([ROPE[i][0], ROPE[i][1], LINE_Z + q * ROPE[i][2]], [ROPE[i + 1][0], ROPE[i + 1][1], LINE_Z + q * ROPE[i + 1][2]], 0.06, '#4c5563'));
+  // They run a little beside the middle of the cabins, or they would cut in two whoever stands on a roof with the eye behind.
+  const rope: Part[] = [], knots = [ROPE[0], [-18, ropeAt(-18).y, ropeAt(-18).off - ASIDE], ...ROPE.slice(1).map(([x, y, off]) => [x, y, off - ASIDE])];
+  for (let i = 0; i + 1 < knots.length; i++) for (const q of [1, -1]) rope.push(line([knots[i][0], knots[i][1], LINE_Z + q * knots[i][2]], [knots[i + 1][0], knots[i + 1][1], LINE_Z + q * knots[i + 1][2]], 0.045, '#4c5563'));
   g.add(one('m4-ropes', rope));
   const wheel = g.add('m4-bullwheel', { x: ROPE[0][0], y: ROPE[0][1], z: LINE_Z, scale: 0.83 }), sock = g.add('m4-sock', { x: station.x - 3.3, y: station.y + 15.3, z: station.z + 1.9 });
-  g.add('bell', { x: station.x + 1.2, y: hall, z: station.z - 2.62, ry: 90 }); const cup = g.add('bell-cup', { x: station.x + 1.2, y: hall + 1.84, z: station.z - 2.62, ry: 90 }); let rung = 0, rings = 0, ringT = 0, play: Play | null = null;
+  g.add('bell', { x: station.x + 1.2, y: hall, z: station.z - 2.62, ry: 90, scale: 0.6 }); const cup = g.add('bell-cup', { x: station.x + 1.2, y: hall + 1.1, z: station.z - 2.62, ry: 90, scale: 0.6 }); let rung = 0, rings = 0, ringT = 0, play: Play | null = null;
   // Cabins: the fourth carries the most snow.
   one('m4-hung', [file('m4-cabin')]); one('m4-hung-snow', [file('m4-cabin'), file('m4-drift', { at: [0, CABIN.roof - 0.05, -0.75], scale: 0.42 })]);
   const hung = (most: boolean, c: { x: number; y: number; z: number }): Thing => { const it = g.add(most ? 'm4-hung-snow' : 'm4-hung', { x: c.x, y: c.y, z: c.z, ry: 90 }); it.scale(1, 1, CABIN.long); return it; };
@@ -87,7 +90,7 @@ export function view(s: Scene, w: World): View {
     update(dt) {
       const t = s.now, runs = running(w), pulls = o.pulled.some((p) => p > 0), night = dark(w.clock);
       wheel.ry += dt * (runs ? 90 : pulls ? 40 : 0); sock.ry = Math.sin(t * 0.31) * 26 + Math.sin(t * 1.7) * 5; sock.rz = Math.sin(t * 2.3) * 3;
-      for (const { c, it } of cabins) { show(it, Math.hypot(c.x - h.x, c.z - h.z) < 170 && s.seen(c.x, c.z, 4)); it.x = c.x; it.y = c.y; it.z = c.z; it.rx = c.swing; }
+      for (const { c, it } of cabins) { show(it, Math.hypot(c.x - h.x, c.z - h.z) < 170 && s.seen(c.x, c.z, 4)); it.x = c.x; it.y = c.y; it.z = c.z; it.rx = c.swing; it.ry = c.turn; }
       for (const l of levers.values()) { const p = o.pulled[l.k]; l.a = soft(l.a, p > 0 ? 25 : -25, 9, dt); l.it.rx = l.a; }
       // Once the bell line is free the far side is heard here: three times, I am here.
       if (rings && (ringT -= dt) <= 0) { rings--; ringT = 0.8; rung = 1; play?.sound('bell', undefined, 0.8); }

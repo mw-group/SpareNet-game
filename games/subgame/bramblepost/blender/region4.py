@@ -160,11 +160,11 @@ def far_station(f, c):
 
 
 def cabin(f, c):
-    """Hangs from the cable: the grip is the origin. Open at both ends, its roof is flat and carries a courier."""
-    f.lathe((0, 0, 0.35), [(0.17, -0.05), (0.17, 0.05)], IRON, 8, (0, 0, 90), smooth=False)
-    f.lathe((0, 0, -0.35), [(0.17, -0.05), (0.17, 0.05)], IRON, 8, (0, 0, 90), smooth=False)
-    f.pipe([(0, -0.1, 0.35), (0.22, -0.4, 0.2), (0.22, -1.0, 0), (0, -1.3, 0)], 0.06, IRON, 5)
-    f.pipe([(0, -0.1, -0.35), (0.22, -0.4, -0.2)], 0.06, IRON, 5)
+    """Hangs from the cable: the grip is above one side, 0.75 beside the origin, so that nothing stands in the way of a courier on the flat roof. Open at both ends."""
+    f.lathe((0.75, 0, 0.35), [(0.17, -0.05), (0.17, 0.05)], IRON, 8, (0, 0, 90), smooth=False)
+    f.lathe((0.75, 0, -0.35), [(0.17, -0.05), (0.17, 0.05)], IRON, 8, (0, 0, 90), smooth=False)
+    f.pipe([(0.75, -0.1, 0.35), (0.9, -0.4, 0.2), (0.9, -1.32, 0)], 0.05, IRON, 5)
+    f.pipe([(0.75, -0.1, -0.35), (0.9, -0.4, -0.2), (0.9, -1.32, 0)], 0.05, IRON, 5)
     f.block((0, -1.38, 0), (1.9, 0.16, 2.5), TEAL, 0.04)
     f.block((0, -1.28, 0), (1.7, 0.06, 2.3), WOOD, 0.02)
     f.block((0, -3.55, 0), (1.8, 0.16, 2.4), WOOD2, 0.03)

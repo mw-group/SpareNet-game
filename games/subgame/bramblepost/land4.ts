@@ -95,7 +95,7 @@ const ROW: Piece[] = [[43, -132], [37, -123], [31, -112], [26.6, -101], [21.5, -
 const BUILT: Piece[] = [
   ...from(PADS, 'entry', [['m4-rock-a', -8, 5, 0], ['m4-rock-c', 7, 6, 40], ['m4-flags', 0, 11, 0]]), ...ROW,
   // Three houses round a well-trodden place; the bakery stands above its spring.
-  ...from(PADS, 'hamlet', [['m4-house-b', 14, -4, 285], ['m4-house-a', -13, 8, 130], ['m4-house-a', -9, -13, 40, 0.92], ['m4-fence', 5, 16, 10], ['m4-fence', 9.2, 15, 15], ['m4-fence', -18, -2, 90], ['hay', 9.5, 5.5, 0, 0.8], ['m4-drift', -15, 0, 20], ['m4-drift', 17, 7, 100], ['sign', 3.4, -17, 0]]),
+  ...from(PADS, 'hamlet', [['m4-house-b', 14, -4, 285], ['m4-house-a', -13, 8, 130], ['m4-house-a', -9, -13, 40, 0.92], ['m4-fence', 5, 16, 10], ['m4-fence', 9.2, 15, 15], ['m4-fence', -18, -2, 90], ['m4-drift', -15, 0, 20], ['m4-drift', 17, 7, 100], ['sign', 3.4, -17, 0]]),
   ...from(PADS, 'spring', [['m4-rock-a', -6.5, 5, 30], ['m4-rock-c', 7, 4, 0], ['m4-rock-a', 7.5, -5, 80, 0.9], ['m4-icicles', -5.6, 3.4, 130]]),
   ...from(PADS, 'summit', [['m4-fence', 3, 6.4, 0], ['m4-fence', -1.4, 6.4, 0], ['m4-flags', 5.6, 0, 90, 0.8]]),
   ...from(PADS, 'foot', [['m4-drift', -9, 4, 30, 1.6], ['m4-drift', -7, 9, 80, 1.4], ['m4-rock-a', 9, -9, 0], ['m4-rock-b', -12, -8, 40, 0.7]]),

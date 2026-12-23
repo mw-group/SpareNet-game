@@ -16,7 +16,7 @@ const { nature, built, SHAPES } = await import('./things.ts');
 const g = new Ground(), N = g.n, trees = nature(g), houses = built(g);
 const rgb = (t) => [1, 3, 5].map((i) => parseInt(t.slice(i, i + 2), 16) / 255), mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 // The second land is grey, violet and moss green.
-const PALETTE = { 4: { grass: '#cfd6d8', grass2: '#dfe4e2', deep2: '#bccbd0', gold: '#e4dcc4', long: '#c4cabd', dry: '#d8d6c6', dry2: '#cbd0c8', wood: '#c6d2dc', wood2: '#d6dee4', snow: '#e9f0f8', snow2: '#d3dfee', ice: '#a3cfe4', ice2: '#c3e2ee', path: '#cbbfb6', rock: '#a39d9c', rock2: '#8b8890', stone: '#b9b4b0' }, 3: { grass: '#a9bd6a', grass2: '#c3cc7c', deep2: '#8fae66', gold: '#e6cf86', long: '#b9b06a', dry: '#dcc98a', dry2: '#cbbf7a', wood: '#9aa860', wood2: '#b5ad6c', path: '#d8bd90', rock: '#b3a184', rock2: '#97907c', sand: '#ffeab6', wet: '#c9b184', deep: '#3f9a98', stone: '#c9b68c' }, 2: { grass: '#7f9455', grass2: '#9aa862', deep2: '#5f7f52', gold: '#b9a566', heath: '#b0949c', heath2: '#bda39c', heather: '#ab919c', long: '#9a8a86', dry: '#a3a468', dry2: '#8f9c60', wood: '#6b7d48', wood2: '#8a8f4e', path: '#b8ada0', rock: '#9aa1a9', rock2: '#7d848f', sand: '#8d7d6c', wet: '#5f564f', deep: '#35505c', slate: '#949ca8', stone: '#a5a9b0' } };
+const PALETTE = { 4: { grass: '#cfd6d8', grass2: '#dfe4e2', deep2: '#bccbd0', gold: '#e4dcc4', long: '#c4cabd', dry: '#d8d6c6', dry2: '#cbd0c8', wood: '#c6d2dc', wood2: '#d6dee4', snow: '#f1f5fa', snow2: '#dde7f2', ice: '#a3cfe4', ice2: '#c3e2ee', path: '#cbbfb6', rock: '#a39d9c', rock2: '#8b8890', stone: '#b9b4b0' }, 3: { grass: '#a9bd6a', grass2: '#c3cc7c', deep2: '#8fae66', gold: '#e6cf86', long: '#b9b06a', dry: '#dcc98a', dry2: '#cbbf7a', wood: '#9aa860', wood2: '#b5ad6c', path: '#d8bd90', rock: '#b3a184', rock2: '#97907c', sand: '#ffeab6', wet: '#c9b184', deep: '#3f9a98', stone: '#c9b68c' }, 2: { grass: '#7f9455', grass2: '#9aa862', deep2: '#5f7f52', gold: '#b9a566', heath: '#b0949c', heath2: '#bda39c', heather: '#ab919c', long: '#9a8a86', dry: '#a3a468', dry2: '#8f9c60', wood: '#6b7d48', wood2: '#8a8f4e', path: '#b8ada0', rock: '#9aa1a9', rock2: '#7d848f', sand: '#8d7d6c', wet: '#5f564f', deep: '#35505c', slate: '#949ca8', stone: '#a5a9b0' } };
 const C = Object.fromEntries(Object.entries({ grass: '#7fb34a', grass2: '#a9cf58', deep2: '#569a50', gold: '#e2d267', heather: '#a48fb0', long: '#8aa845', dry: '#bfd05c', dry2: '#a6c655', wood: '#6c9c4e', wood2: '#8fa852', path: '#cfae7c', rock: '#9a9088', rock2: '#7f7a80', sand: '#e2cf9c', wet: '#a99a72', deep: '#3f7f86', field: '#a98352', thorn: '#5b4350', stone: '#b9ae98', heath: '#8f62a0', heath2: '#a97fb4', peat: '#6b5a4c', slate: '#8c97ac', ...PALETTE[id] }).map(([k, v]) => [k, rgb(v)]));
 
 // Light: the sun stands in the south-west, not too high; hills throw soft shadows.
@@ -70,9 +70,10 @@ for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
   }
   const s = g.slope(x, z, 1.4), l = Math.hypot(s.x, 1, s.z), n = [-s.x / l, 1 / l, -s.z / l], lit = Math.max(0, n[0] * L[0] + n[1] * L[1] + n[2] * L[2]);
   const sun = lit * shadow(x, y + 0.4, z), hollow = soft(2.5, -1.5, y - (g.at(x + 7, z) + g.at(x - 7, z) + g.at(x, z + 7) + g.at(x, z - 7)) / 4) * 0.16;
-  const k = (kind === 'wood' ? 0.8 + 0.42 * sun : id === 1 ? 0.66 + 0.58 * sun : id === 3 ? 0.93 + 0.3 * sun : 0.8 + 0.42 * sun) * (1 - Math.min(0.42, dark[j * N + i])) * (1 - hollow) * (0.94 + 0.12 * b);
+  const k = (id === 4 ? 0.9 + 0.24 * sun : kind === 'wood' ? 0.8 + 0.42 * sun : id === 1 ? 0.66 + 0.58 * sun : id === 3 ? 0.93 + 0.3 * sun : 0.8 + 0.42 * sun) * (1 - Math.min(0.42, dark[j * N + i]) * (id === 4 ? 0.62 : 1)) * (1 - hollow) * (0.94 + 0.12 * b);
   // Shade is a little bluer than sunlight.
-  const cold = Math.min(1, 1 - Math.min(1, sun * 1.7) + dark[j * N + i]);
+  // Snow throws light back: its shade is pale.
+  const cold = (id === 4 ? 0.6 : 1) * Math.min(1, 1 - Math.min(1, sun * 1.7) + dark[j * N + i]);
   colors.set([c[0] * k * (1.05 - 0.17 * cold), c[1] * k * (1 - 0.05 * cold), c[2] * k * (0.97 + (id === 1 ? 0.3 : 0.12) * cold)].map((v) => Math.min(1, v)), (j * N + i) * 3);
 }
 
