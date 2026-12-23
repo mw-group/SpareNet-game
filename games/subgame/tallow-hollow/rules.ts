@@ -62,6 +62,8 @@ const POSTS: Record<string, { off: [number, number]; r: number; y0: number; y1: 
   lamppost: { off: [0.8, 0.8], r: 0.18, y0: 0, y1: 3.5, stops: 'all' }, candles: { off: [0.68, 0.66], r: 0.27, y0: 0, y1: 0.45, stops: 'player' },
   lantern: { off: [0, 0], r: 0.2, y0: 2.42, y1: 2.98, stops: '' }, bell: { off: [0, 0], r: 0.48, y0: 2.2, y1: 3.05, stops: '' },
 };
+/** Things to reach out for that stand on the floor: radius and height. Only the player walks round them. */
+const STANDS: [RegExp, r: number, high: number][] = [[/^great/, 1.15, 2.4], [/^candle/, 0.36, 1.1], [/^seal/, 0.42, 1.25], [/^valve/, 0.33, 1.2]];
 
 export interface Foe {
   id: number; kind: Kind; x: number; z: number; yaw: number; hp: number; wax: number; group?: string;
@@ -150,6 +152,7 @@ export class World {
       const full = (dx: number, dz: number): boolean => { const c = this.cell(p.x + dx, p.z + dz); return !c || c.high > 0; };
       if (span) this.boxes[at] = [mid(p.x) + (full(-1, 0) ? -1 : span[0]), mid(p.x) + (full(1, 0) ? 1 : span[1]), mid(p.z) + (full(0, -1) ? -1 : span[2]), mid(p.z) + (full(0, 1) ? 1 : span[3])];
     });
+    for (const it of area.items) for (const [what, r, high] of STANDS) if (what.test(it.what)) this.posts.push({ x: mid(it.x), z: mid(it.z), r: r, y0: 0, y1: high, stops: 'player', prop: -1, what: it.what });
   }
 
   copy(): State { return JSON.parse(JSON.stringify(this.s)) as State; }

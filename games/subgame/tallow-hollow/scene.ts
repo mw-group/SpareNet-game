@@ -15,7 +15,7 @@ const RAD = Math.PI / 180;
 /** Where the flame sits on a thing that can be lit. */
 const FLAMES: Record<string, [y: number, size: number]> = { candle: [1.16, 1.5], seal: [1.36, 2.4], great: [2.5, 3.4] };
 /** What flies off when a shot lands on it; everything else is stone. */
-const WOOD = /^(crate|barrel|counter|bench|table|shelf|pew|cart|tree|cabin|bed|door-wood)$/, IRON = /^(boiler|press|stove|lamppost|lantern|bell|vat|door-iron|door-gate)$/, WAXEN = /^(candles|door-wax)$/;
+const WOOD = /^(crate|barrel|counter|bench|table|shelf|pew|cart|tree|cabin|bed|door-wood)$/, IRON = /^(boiler|press|stove|lamppost|lantern|bell|vat|door-iron|door-gate)$/, WAXEN = /^(candles?|great|door-wax)$/;
 const HAND = { x: 0.2, y: -0.2, z: 0.44 };
 
 export class View {
