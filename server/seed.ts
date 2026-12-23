@@ -51,6 +51,8 @@ const LAUNCH = [
   { id: 'minesweeper', title: 'Minesweeper', blurb: 'The pure classic: open every safe cell by logic, with boards that never need a guess.', category: 'casual', orientation: 'landscape', a: '#2f6f66', b: '#c8a25a', minutes: 5 },
   { id: 'glass-acre', title: 'Glass Acre', blurb: 'Pour earth, sand and water into a glass box, plant it, light it, and see which of 29 animals move in.', category: 'sandbox', orientation: 'landscape', a: '#5f8a4a', b: '#c79a4a', minutes: 15 },
   { id: 'small-weather', title: 'Small Weather', blurb: 'A very small cloud drifts in at your window. Look after it for thirty days, and see which of twelve weathers it becomes.', category: 'raising', orientation: 'portrait', a: '#7fa6c9', b: '#e8b27a', minutes: 20 },
+  { id: 'klondike', title: 'Klondike', blurb: 'The classic game of patience: turn one card or three, undo without end, and play deals that can be won.', category: 'casual', orientation: 'landscape', a: '#1f6b3a', b: '#d9a441', minutes: 8 },
+  { id: 'spider', title: 'Spider', blurb: 'Classic spider solitaire with one, two or four suits, endless undo and hints that look for a way to win.', category: 'casual', orientation: 'landscape', a: '#1c2f5c', b: '#7a2f63', minutes: 12 },
 ];
 
 export async function seed(db: Db, opts: { demo?: boolean } = {}): Promise<void> {
