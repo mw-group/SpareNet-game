@@ -22,8 +22,8 @@ function titleScene(ctx: Ctx): void {
   if (MUSIC.title) ctx.audio.music('title', { volume: 0.42 });
   s.pic('bg-title', 0, 0, L.ground);
   s.fx.emitter(FX.motes, { x: 0, y: 120, rate: 3, layer: L.spark });
-  const name = s.sign(0, 540, s.say('title'), s.lang === 'en' ? 108 : s.lang === 'ja' ? 118 : 150, GOLD, L.hud);
-  s.text(0, 446, s.say('subtitle'), 28, CREAM, L.hud);
+  const name = s.sign(0, 548, s.say('title'), s.lang === 'en' ? 108 : s.lang === 'ja' ? 118 : 138, GOLD, L.hud);
+  s.text(0, 440, s.say('subtitle'), 28, CREAM, L.hud);
   void s.run(0.5, (k) => { name.scaleX = name.scaleY = Math.max(0.01, easeBack(k)); });
   let y = -176;
   s.button(0, y, 430, 106, s.say('start'), 'orange', L.hud, 'start', () => levelPanel(s, 1, false));
@@ -33,7 +33,7 @@ function titleScene(ctx: Ctx): void {
   s.button(-112, y - 206, 212, 84, s.say('help'), 'blue', L.hud, 'help', () => helpPanel(s));
   s.button(112, y - 206, 212, 84, s.say('ranking'), 'blue', L.hud, 'ranking', () => ctx.platform.rank.show());
   s.button(0, y - 302, 320, 80, s.say('test'), 'navy', L.hud, 'test', () => ctx.goto('load'));
-  if (old.best) s.sign(0, 398, `${s.say('best')} ${old.best}`, 26, CREAM, L.hud);
+  if (old.best) s.sign(0, 392, `${s.say('best')} ${old.best}`, 26, CREAM, L.hud);
 }
 
 /** The whole sky is blue. */
@@ -43,9 +43,9 @@ async function overScene(ctx: Ctx, data?: unknown): Promise<void> {
   if (MUSIC.blue) ctx.audio.music('blue', { volume: 0.45 });
   s.pic('bg-end', 0, 0, L.ground);
   s.fx.emitter(FX.motes, { x: 0, y: 120, rate: 5, layer: L.spark });
-  s.sign(0, 440, s.say('ended'), s.lang === 'en' ? 58 : 68, GOLD, L.hud);
-  s.text(0, 330, s.say('endtext'), 30, CREAM, L.hud);
-  if (f?.total) { s.sign(0, 210, s.say('score'), 30, CREAM, L.hud); s.sign(0, 156, String(f.total), 60, GOLD, L.hud); }
+  s.sign(0, 560, s.say('ended'), s.lang === 'en' ? 58 : 68, GOLD, L.hud);
+  s.text(0, 462, s.say('endtext'), 30, CREAM, L.hud);
+  if (f?.total) { s.sign(0, 378, s.say('score'), 28, CREAM, L.hud); s.sign(0, 328, String(f.total), 54, GOLD, L.hud); }
   s.button(0, -520, 380, 100, s.say('toTitle'), 'orange', L.hud, 'title', () => ctx.goto('title'));
   s.fx.burst('win', 0, 100, { layer: L.word });
 }
