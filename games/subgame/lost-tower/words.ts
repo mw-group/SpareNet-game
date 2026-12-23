@@ -29,6 +29,7 @@ export const WORDS: Record<string, Line> = {
   wave: ['The old king is waving to you.\nGo and talk to him.', '老いた王さまが手をふっている。\nそばへ行って話そう。', '老国王在向你招手，\n走过去和他说话吧。'],
   blow: ['hits for #', '一撃 #', '每下打 #'], lock: ['Opens with: $ (you have #)', '開ける鍵：$（手もち #）', '要用$打开（现有 # 把）'], trade: ['has things to sell', 'お店', '可以买东西'],
   cracked: ['There is a crack in this wall.', 'この壁にはひびがある。', '这面墙上有裂缝。'], up: ['Stairs up', '上への階段', '上楼的楼梯'], down: ['Stairs down', '下への階段', '下楼的楼梯'],
+  freed: ['The princess is free. Go to her.', 'お姫さまは自由だ。そばへ行こう。', '公主自由了，去她身边吧。'],
   way: ['The way up is open.', '上への道は開いている。', '往上的路已经通了。'],
   shut: ['It will not open. Somebody is guarding it.', '開かない。だれかが守っている。', '打不开，有怪物守着它。'],
   walled: ['This is as far as the tower goes today.', '今日のところ、塔はここまで。', '塔今天只盖到这里。'],

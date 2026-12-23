@@ -179,7 +179,7 @@ class Play implements Desk {
     const other = near.map((c) => this.about(g.here(c))).find((t) => t);
     if (other) return other;
     const id = lordOf(h.floor);
-    if (h.told[id]) return s.say('way');
+    if (h.told[id]) return s.say(id === 'gloam' ? 'freed' : 'way');
     return s.say('lord') + s.pick([': ', '：', '：']) + this.about(meets({ kind: 'beast', beast: BEASTS[id] }, h.told));
   }
   private watch(): void {
