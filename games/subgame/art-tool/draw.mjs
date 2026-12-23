@@ -282,7 +282,7 @@ if (!list.length) { console.log('没有要画的图。'); process.exit(0); }
 
 // Up to PLACES runs draw side by side, but never two of the same game: they would draw, and pay for, the same pictures twice.
 mkdirSync(buildDir, { recursive: true });
-const PLACES = Number(process.env.ART_PLACES) || 4, me = opt.game ?? TRIAL.game;
+const PLACES = Number(process.env.ART_PLACES) || 6, me = opt.game ?? TRIAL.game;
 const places = Array.from({ length: PLACES }, (_, i) => join(buildDir, i ? `running-${i + 1}.pid` : 'running.pid'));
 let lock = '';
 const alive = (pid) => { try { process.kill(pid, 0); return pid > 0; } catch (e) { return e.code === 'EPERM'; } };
@@ -344,7 +344,7 @@ for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { for (const child of
 
 if (list.some((i) => !i.rotate && (opt.redo || !existsSync(i.raw)))) checkCodex();
 // The pictures are made on the server, so several at a time cost this computer next to nothing.
-const EACH = Math.min(list.length, Number(process.env.ART_EACH) || 3);
+const EACH = Math.min(list.length, Number(process.env.ART_EACH) || 4);
 console.log(`要做 ${list.length} 张，${EACH > 1 ? `同时画 ${EACH} 张` : '一张一张来'}。`);
 const begun = Date.now(), failed = [], left = [...list], busy = new Map();
 let made = 0, inRow = 0, quit = '', begunOnes = 0;
