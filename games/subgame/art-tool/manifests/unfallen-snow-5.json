@@ -1,0 +1,177 @@
+{
+ "game": "unfallen-snow-5",
+ "style": "Gouache and coloured pencil picture book illustration on slightly rough paper, soft overcast light from the upper left, calm clear shapes, muted palette of slate blue, moss green, old wood brown and cream, warm ochre accents. No outlines in black. No text, no letters, no logo, no border. Original design, not resembling any existing character or brand.",
+ "items": [
+  {
+   "name": "bg-bank",
+   "file": "../unfallen-snow/assets/bg-bank.png",
+   "size": [
+    2160,
+    720
+   ],
+   "prompt": "A wide lonely river bank on a pale winter morning after a flood: behind the shingle a broad calm grey river with mist, bare old willows leaning over it, one big willow at the left with driftwood and broken planks caught in its branches, a flat boulder in the middle, at the far right in the distance a bay with small wooden houses on tall legs. Seen straight from the side like a wide theatre stage. The lowest third of the picture is a flat, plain, empty walkway of smooth pale grey river pebbles with a little snow, from the left edge to the right edge, calm and free of objects. No people, no animals. There is no red anywhere in the picture.",
+   "transparent": false
+  },
+  {
+   "name": "bg-workshop",
+   "file": "../unfallen-snow/assets/bg-workshop.png",
+   "size": [
+    1440,
+    720
+   ],
+   "prompt": "The inside of a bridge builder's wooden workshop: on the back wall a long shelf with twelve small wooden model bridges at the left middle, big sheets of plain paper with drawings of beams, saws and planes on hooks, a low bed of folded sailcloth and an iron stove with a pot at the far left, one thick old dark weathered wooden post standing upright from floor to ceiling right of the middle, a workbench, a door with a window at the far right, winter light. Seen straight from the side like a wide theatre stage. The lowest third of the picture is a flat, plain, empty walkway of wooden floor boards with wood shavings, from the left edge to the right edge, calm and free of objects. No people, no animals. There is no red anywhere in the picture.",
+   "transparent": false
+  },
+  {
+   "name": "bg-bay",
+   "file": "../unfallen-snow/assets/bg-bay.png",
+   "size": [
+    2160,
+    720
+   ],
+   "prompt": "One wide row of a small fishing village in a curved bay in winter: wooden houses standing on tall thin legs above dark water, joined by a broad wooden quay, nets hung up to dry, stacked fish baskets, moored boats, snow on the roofs, smoke from chimneys, a net mender's open stall left of the middle, high dark river water close under the quay, at the far right the first wooden pillars and ropes of a new bridge. Seen straight from the side like a wide theatre stage. The lowest third of the picture is a flat, plain, empty walkway of broad weathered wooden quay planks with a little snow, from the left edge to the right edge, calm and free of objects. No people, no animals. There is no red anywhere in the picture.",
+   "transparent": false
+  },
+  {
+   "name": "bg-bridge",
+   "file": "../unfallen-snow/assets/bg-bridge.png",
+   "size": [
+    2160,
+    720
+   ],
+   "prompt": "The broad deck of a brand new wooden bridge, the viewer stands on the bridge itself and looks across it. Directly behind the deck runs a sturdy new light wood railing with thick grey tarred ropes stretched along it up to tall new posts, behind the railing a very wide wild dark river in flood under a stormy evening sky. At the far left the bridge begins at a stone bank with one big old kerb stone, at the far right the bank with a road to a distant city with towers. Seen straight from the side like a wide theatre stage. The lowest third of the picture is a flat, plain, empty walkway of new light brown bridge planks laid side by side, a little snow in the cracks, from the left edge to the right edge, calm and free of objects. No people, no animals. There is no red anywhere in the picture.",
+   "transparent": false
+  },
+  {
+   "name": "bg-mountgate",
+   "file": "../unfallen-snow/assets/bg-mountgate.png",
+   "size": [
+    1440,
+    720
+   ],
+   "prompt": "A deep vaulted stone hall below a city: right of the middle an enormous ancient double gate of dark wood and stone, half open, behind it wide snowy stairs lead up into pale blue light, snow has blown in over the threshold, thick empty wooden shelves along the wall at the left, long pale grey cut threads lying in the corners. Seen straight from the side like a wide theatre stage. The lowest third of the picture is a flat, plain, empty walkway of old grey flagstones with a little snow, from the left edge to the right edge, calm and free of objects. No people, no animals. There is no red anywhere in the picture.",
+   "transparent": false
+  },
+  {
+   "name": "n-lune",
+   "file": "../unfallen-snow/assets/n-lune.png",
+   "size": [
+    180,
+    276
+   ],
+   "prompt": "A strong tall young woman of twenty with sunburnt cheeks and short black curly hair tied with a cloth band, a carpenter's pencil behind her ear, a heavy cream wool jersey with rolled up sleeves, brown work trousers with leather knees, a coil of grey rope over one shoulder and a wooden mallet in her belt, a direct look. Full figure from head to shoes, three-quarter view, facing right, standing still. Only this one figure, no scenery, no ground, no shadow, no other people or objects. There is no red anywhere in the picture.",
+   "align": "bottom"
+  },
+  {
+   "name": "n-netta",
+   "file": "../unfallen-snow/assets/n-netta.png",
+   "size": [
+    190,
+    256
+   ],
+   "prompt": "A broad merry net mender woman of fifty with a grey-blond plait, a moss green shawl, a striped slate blue apron and a big wooden netting needle, one hand on her hip. Full figure from head to shoes, three-quarter view, facing right, standing still. Only this one figure, no scenery, no ground, no shadow, no other people or objects. There is no red anywhere in the picture.",
+   "align": "bottom"
+  },
+  {
+   "name": "n-joren",
+   "file": "../unfallen-snow/assets/n-joren.png",
+   "size": [
+    180,
+    250
+   ],
+   "prompt": "A thin old fisherman of eighty-five with a white chin beard, a flat brown cap, a thick dark blue jacket and one hand on his right knee, listening to it with a raised finger. Full figure from head to shoes, three-quarter view, facing right, standing still. Only this one figure, no scenery, no ground, no shadow, no other people or objects. There is no red anywhere in the picture.",
+   "align": "bottom"
+  },
+  {
+   "name": "n-pim",
+   "file": "../unfallen-snow/assets/n-pim.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "A seven-year-old village girl with two short dark plaits, a much too large oilskin coat in ochre and rubber boots, curious face. Full figure from head to shoes, three-quarter view, facing right, standing still. Only this one figure, no scenery, no ground, no shadow, no other people or objects. There is no red anywhere in the picture.",
+   "align": "bottom"
+  },
+  {
+   "name": "n-boatman",
+   "file": "../unfallen-snow/assets/n-boatman.png",
+   "size": [
+    190,
+    264
+   ],
+   "prompt": "A sleepy young river boatman of twenty-five with a stubbly chin, a grey wool cap, a long brown coat, a leather bag and a small round bread wrapped in a cream cloth in his hands. Full figure from head to shoes, three-quarter view, facing right, standing still. Only this one figure, no scenery, no ground, no shadow, no other people or objects. There is no red anywhere in the picture.",
+   "align": "bottom"
+  },
+  {
+   "name": "p-lune",
+   "file": "../unfallen-snow/assets/p-lune.png",
+   "size": [
+    360,
+    420
+   ],
+   "prompt": "Portrait of a strong young woman of twenty with sunburnt cheeks and short black curly hair tied with a cloth band, a carpenter's pencil behind one ear, a heavy cream wool jersey. Direct, open look, the beginning of a smile. Bust portrait from the chest up, three-quarter view, facing right, straight flat lower edge, plain empty transparent background. Only this one person.",
+   "align": "bottom",
+   "ref": "n-lune",
+   "refUse": "cast"
+  },
+  {
+   "name": "f-seat",
+   "file": "../unfallen-snow/assets/f-seat.png",
+   "size": [
+    170,
+    180
+   ],
+   "prompt": "A small old three-legged wooden stool that has come alive and trots along by itself: a round worn seat with a folded grey scarf laid on it to keep the place, two knothole eyes on its edge, one leg lifted shyly. Facing left. One single creature or object, no scenery, no ground, no shadow, no people. There is no red anywhere in the picture.",
+   "align": "bottom"
+  },
+  {
+   "name": "f-leakboat",
+   "file": "../unfallen-snow/assets/f-leakboat.png",
+   "size": [
+    270,
+    180
+   ],
+   "prompt": "A small old wooden rowing boat that has come alive and drags itself along on its two oars like on crutches, a hole in its side from which water runs like a tear, two knothole eyes at the bow, river weed. Facing left. One single creature or object, no scenery, no ground, no shadow, no people. There is no red anywhere in the picture.",
+   "align": "bottom"
+  },
+  {
+   "name": "f-oldbridge",
+   "file": "../unfallen-snow/assets/f-oldbridge.png",
+   "size": [
+    420,
+    340
+   ],
+   "prompt": "A huge broken piece of an old wooden bridge that has come alive and rises out of the water like a tired giant: long dark weathered beams as shoulders and arms, broken posts like a crown, a face of two dark gaps between the planks, torn grey ropes and river weed hanging down, water running off. Sad and faithful, not frightening. Facing left. One single creature or object, no scenery, no ground, no shadow, no people. There is no red anywhere in the picture.",
+   "align": "bottom"
+  },
+  {
+   "name": "f-halfword",
+   "file": "../unfallen-snow/assets/f-halfword.png",
+   "size": [
+    150,
+    130
+   ],
+   "prompt": "A little floating creature made of one short piece of pale grey cord whose end is cut off cleanly, curled up like a small bird, with one single button eye and an open mouth as if it had been interrupted. Facing left. One single creature or object, no scenery, no ground, no shadow, no people. There is no red anywhere in the picture."
+  },
+  {
+   "name": "f-drawer",
+   "file": "../unfallen-snow/assets/f-drawer.png",
+   "size": [
+    200,
+    210
+   ],
+   "prompt": "A stubborn old wooden cabinet of drawers that has come alive and stands on four short bent legs, all drawers shut tight, one brass keyhole like a squinting eye and a brass handle like a tight closed mouth. Facing left. One single creature or object, no scenery, no ground, no shadow, no people. There is no red anywhere in the picture.",
+   "align": "bottom"
+  },
+  {
+   "name": "f-oath",
+   "file": "../unfallen-snow/assets/f-oath.png",
+   "size": [
+    420,
+    360
+   ],
+   "prompt": "A gigantic soft heap of thousands of cut cords and loose knots in pale grey, cream, slate blue and moss green, piled up into the shape of a stooping figure with many long rope arms, held together by one single thicker old brown cord wound round its middle, two hollow dark places for eyes. Lost and gentle, not frightening. Facing left. One single creature or object, no scenery, no ground, no shadow, no people. There is no red anywhere in the picture.",
+   "align": "bottom"
+  }
+ ]
+}

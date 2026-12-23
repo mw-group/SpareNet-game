@@ -38,12 +38,12 @@ export const CHAPTER5: Chapter = {
         { id: 'wait5', x: 700, z: 0.5, near: 110, wall: true, when: '!needle5', verb: 'look', do: [
           ['pell', 'If I may. Your needle, first? I am a coat, miss. I can be of help against rain.', 'おそれながら、まず針をさがしませんか。わたくしは外套でございます。お役に立てるのは、雨くらいで。', '容我多嘴，先把织针找到吧？我是一件大衣，小姐，我能帮忙挡的只有雨。'],
         ] },
-        { id: 'umbrella1', x: 860, z: 0.5, foe: ['umbrella'], pic: 'f-umbrella', tall: 190, near: 130, when: 'needle5', do: [
-          ['iori', '"I\'ll bring it back tomorrow." Poor thing. All right. I promise I\'ll set you…', '「あした返すね」。かわいそうに。大丈夫、わたしが、ほどいてあげるって約束……', '“明天就还你。”真可怜。好，我答应你，一定把你……'],
+        { id: 'seat1', x: 860, z: 0.5, foe: ['seat'], pic: 'f-seat', tall: 170, near: 130, when: 'needle5', do: [
+          ['iori', '"I\'ll save you a seat." And then nobody came to sit down. All right. I promise I\'ll set you…', '「席、とっておくね」。それきり、だれもすわりに来なかったんだ。大丈夫、わたしが、ほどいてあげるって約束……', '“我给你占个座。”后来谁也没有来坐。好，我答应你，一定把你……'],
           { wait: 0.7 },
           ['', 'Nothing draws tight. The words drop on the stones like any other words.', '何も、結ばれない。言葉は、ただの言葉みたいに、石の上に落ちた。', '什么也没有系紧。这句话跟普通的话一样，掉在了石头上。'],
           ['pell', 'Then we shall simply have to hit it. I do apologise in advance.', 'では、ただ、たたくしかございませんね。先に、おわびしておきます。', '那我们就只能直接打了。我先道个歉。'],
-          { fight: ['umbrella'], cordless: true },
+          { fight: ['seat'], cordless: true },
         ] },
         { id: 'stone5', x: 1180, z: 0, verb: 'look', do: [
           { when: 'truth5', then: [['pell', 'She did not press hard. I thought you might like to know it twice.', '強く押しては、おられませんでした。二度、お聞きになりたいかと思いまして。', '她写得一点都不用力。我想，这句话您也许愿意听两遍。']], else: [
@@ -104,7 +104,7 @@ export const CHAPTER5: Chapter = {
         ] },
         { id: 'lune5a', x: 820, z: 0.3, pic: 'n-lune', tall: 270, left: true, verb: 'talk', when: '!tonight5', do: [
           ['lune', 'So. A girl and a postman without a man, out of the river, in December. Whose idea was that?', 'で？　十二月に、川から、女の子と、中身のない郵便屋さん。だれの思いつき？', '说吧。十二月里，从河里漂来一个姑娘，外加一个没有人的邮差。谁出的主意？'],
-          ['iori', 'We were four. Piri… stayed behind. And Doran held them off so that we could get away.', '四人だったんです。ピリは……残って。ドランさんは、わたしたちを逃がすために、ひとりで。', '我们本来是四个人。琵莉……留下了。多朗替我们断后，好让我们脱身。'],
+          ['iori', 'We were four. Piri… stayed behind. And Doran had me by the hand, but there was the wheel, and the whole city.', '四人だったんです。ピリは……残って。ドランさんは、手をつかんでくれてた。でも、水門の輪があって、街があって。', '我们本来是四个人。琵莉……留下了。多朗抓着我的手，可他还得按着闸轮，后面是一整座城。'],
           { music: null }, { wait: 0.6 },
           ['', 'The plane stops in the middle of the board.', 'かんなが、板のまんなかで止まった。', '刨子在木板中间停住了。'],
           ['lune', 'Doran. Big? Says about four words a day?', 'ドラン。でっかくて、一日に四つくらいしか、しゃべらない？', '多朗。大个子？一天说不了四句话？'],
@@ -173,9 +173,9 @@ export const CHAPTER5: Chapter = {
           ] },
           { shop: ['tea', 'soup', 'salts', 'cordage', 'shawl', 'needle3', 'mallet3', 'spool2', 'stamp2', 'coat3', 'button'] },
         ] },
-        { id: 'boat5b', x: 1160, z: 0.6, foe: ['umbrella', 'umbrella'], pic: 'f-umbrella', tall: 190, near: 120, when: '!flood5', do: [
-          ['pell', 'Two more who were to be brought back tomorrow. They do find each other.', '「あした返す」のおふたりが、また。気が合うのでございましょうね。', '又来了两位“明天就还”的。它们倒是合得来。'],
-          { fight: ['umbrella', 'umbrella'], cordless: true }, { give: 'salts' },
+        { id: 'seats5', x: 1160, z: 0.6, foe: ['seat', 'seat'], pic: 'f-seat', tall: 170, near: 120, when: '!flood5', do: [
+          ['pell', 'Two seats, both saved. For each other, I fear. It must have been going on for years.', 'お席が、ふたつ。どうやら、おたがいのために、とってあるようでございます。もう何年も。', '两个座位，都是占着的。恐怕是在给对方占，占了好多年了。'],
+          { fight: ['seat', 'seat'], cordless: true }, { give: 'salts' },
         ] },
         { id: 'joren5', x: 1430, z: 0.2, pic: 'n-joren', tall: 240, verb: 'talk', do: [
           { when: 'crest5', then: [
@@ -243,11 +243,11 @@ export const CHAPTER5: Chapter = {
             ], else: [['doran', 'Go on across. I\'ll keep an eye on the bank.', '先に行け。おれは、岸を見てる。', '你们先过去。我看着这边的岸。']] },
           ], else: [
             ['iori', 'Doran!', 'ドランさん！', '多朗！'],
-            ['doran', '…You\'re alive.', '……生きてたか。', '……活着。'],
+            ['doran', '…You can\'t swim.', '……泳げないくせに。', '……你不会游泳。'],
+            ['iori', 'No. Pell floats.', 'はい。ペルさんが、浮くんです。', '不会。佩尔浮得起来。'],
             ['', 'He sits down on the kerb stone, rather suddenly, as if he had only wanted to look at his boots.', 'ドランは、ふいに縁石へ腰をおろした。靴でも見たくなった、というように。', '他忽然在路边石上坐了下来，好像只是想看看自己的靴子。'],
-            ['doran', 'Walked down along the river. Both banks. Thought I\'d find…', '川ぞいに歩いてきた。両岸を。見つかるのは、てっきり……', '我沿着河走下来，两边都走了。还以为会找到……'],
-            ['doran', 'Well. You\'re wet.', 'まあ、いい。ぬれてるな。', '算了。你身上是湿的。'],
-            ['iori', 'That was yesterday. Come on, they need somebody strong up there.', 'それは、きのうです。行きましょう。上で、力のある人がいるんです。', '那是昨天的事了。走吧，上面正缺个有力气的人。'],
+            ['doran', 'I got the wheel shut. Then I walked down. Both banks. I thought I\'d find…', '輪は、閉めた。それから川を下った。両岸を。見つかるのは、てっきり……', '轮子我关上了，然后顺着河走下来，两边都走了。还以为会找到……'],
+            ['iori', 'You found us. Come on, they need somebody strong up there.', '見つけてくれました。行きましょう。上で、力のある人がいるんです。', '你找到我们了。走吧，上面正缺个有力气的人。'],
             ['doran', 'Good bridge, that. Whoever built it knew what water does.', 'いい橋だ。水がなにをするか、わかってるやつの仕事だ。', '是座好桥。造它的人知道水会干什么。'],
             { ask: [['"Then come across."', '「なら、渡りましょう」', '“那你就过来啊。”'], ['Look at his feet.', '足もとを見る。', '看看他的脚。']], then: [
               [['doran', 'I\'ll stay on this side.', 'おれは、こっちにいる。', '我就待在这边。']],
@@ -267,8 +267,8 @@ export const CHAPTER5: Chapter = {
           ['', 'Lune looks for a long time. Then she puts the end of the rope over her shoulder and walks.', 'ルネは、長いこと見ていた。それから、綱の端を肩にかけて、歩きだした。', '露涅看了很久。然后她把绳头往肩上一搭，走了过去。'],
           { walk: 'lune5b', to: 470 }, { walk: 'iori', to: 590 }, { music: null },
           ['lune', 'You there. The north cable has to be held from this end till the peak is past. By hand. The winch went down the river.', 'そこの人。北の綱を、水の山が過ぎるまで、こっちで持ってて。手で。巻き上げ機は、流されたから。', '那位。北边这根缆，得有人在这头拉着，拉到洪峰过去，用手拉。绞盘已经冲走了。'],
-          ['doran', 'Get somebody else. I let go once.', 'ほかをあたれ。おれは、いっぺん、はなした。', '找别人吧。我放过一次手。'],
-          ['lune', 'I know. I was on the other end.', '知ってる。反対の端にいたの、わたしだから。', '我知道。另一头就是我。'],
+          ['doran', 'Get somebody else. I let go. Twice now.', 'ほかをあたれ。おれは、はなした。もう二回だ。', '找别人吧。我放过手，已经两次了。'],
+          ['lune', 'I know about the first time. I was on the other end.', '一回めなら、知ってる。反対の端にいたの、わたしだから。', '头一次我知道。另一头就是我。'],
           { wait: 1.6 },
           ['', 'He looks at her hands first. They are twelve years older. Then he looks at her face.', 'ドランは、まず、その手を見た。十二年ぶん、大きくなった手を。それから、顔を見た。', '他先看她的手，那双手大了十二岁。然后，他才看她的脸。'],
           ['lune', 'I caught hold of a post. I\'ve looked for you everywhere, ever since.', '杭に、つかまったの。それからずっと、あちこち、さがした。', '我抱住了一根桩子。后来我到处找你，一直在找。'],
@@ -406,14 +406,14 @@ export const CHAPTER5: Chapter = {
           ['piri', 'Oh, one of THOSE.', 'うわ、いちばんやなやつ。', '哦，原来是这种，最讨厌了。'],
           { fight: ['drawer', 'halfword', 'halfword'] }, { give: 'soup' },
         ] },
-        { id: 'stairs5', x: 1900, z: 0, verb: 'enter', do: [{ dark: 0.5 }, { go: 'gate', at: 130 }] },
+        { id: 'stairs5', x: 1900, z: 0, verb: 'enter', do: [{ dark: 0.5 }, { go: 'mountgate', at: 130 }] },
       ],
       ways: [{ side: 'left', to: 'bridge', at: 2050 }],
     },
 
     // ───────── the mountain gate ─────────
-    gate: {
-      name: ['The Mountain Gate', '山の門', '山门'], pic: 'bg-gate', width: 1440, floor: [-170, -315], music: 'uneasy', air: 'threads',
+    mountgate: {
+      name: ['The Mountain Gate', '山の門', '山门'], pic: 'bg-mountgate', width: 1440, floor: [-170, -315], music: 'uneasy', air: 'threads',
       first: [{ id: 'gate5', do: [
         ['', 'A gate as high as a house, half open. Snow lies on the lowest step. In front of it something is breathing with a great many voices.', '家ほども高い門が、半分ひらいている。いちばん下の段には、雪。そのまえで、何かが、たくさんの声で息をしていた。', '一道房子那么高的门，半开着，最下面一级台阶上积着雪。门前有个东西，正用许许多多的声音呼吸。'],
       ] }],
@@ -470,7 +470,7 @@ export const CHAPTER5: Chapter = {
       ],
       ways: [
         { side: 'left', to: 'archive5', at: 1840 },
-        { side: 'right', to: 'gate', at: 1350, when: 'gateopen', do: [
+        { side: 'right', to: 'mountgate', at: 1350, when: 'gateopen', do: [
           ['piri', 'Snow. Stairs. Wonderful. Who\'s got the blankets?', '雪。階段。さいこう。毛布、だれが持ってる？', '雪，台阶，太棒了。毯子在谁那儿？'],
           ['doran', 'You.', 'おまえだ。', '在你那儿。'],
           { dark: 1 }, { end: true },
