@@ -48,7 +48,7 @@ export const title: SceneDef = {
 export class Yard {
   readonly stage: Stage3D; private men: (Figure | null)[] = []; private ids: string[] = []; private tide: Tide;
   constructor(ctx: Ctx, place: PlaceId, private spots: { x: number; z: number }[], private aim: { x: number; y: number; far: number }) {
-    this.stage = scenery(ctx, place); this.tide = new Tide(this.stage); this.stage.view.fov = 30;
+    this.stage = scenery(ctx, place); this.tide = new Tide(this.stage, place); this.stage.view.fov = 30;
   }
   set(n: number, who: number | null, team: number): void {
     const id = who === null ? '' : who + '/' + team;
@@ -95,18 +95,18 @@ export const setup: SceneDef = {
       page?.clear();
       const p = (page = new Page(ctx)), c = choiceOf(ctx), aid = ctx.save.get<boolean>('ebb.aid', true);
       const set = (more: Partial<Choice>): void => { const s = p.focus.state; keepChoice(ctx, more); if (more.place && more.place !== shown) { ctx.goto('setup', data); return; } build(s); };
-      p.add(rect(ctx, -212, 0, 540, 700, '#14244a', 60)).alpha = 0.78;
+      p.add(rect(ctx, -388, 0, 900, 700, '#14244a', 60)).alpha = 0.78;
       p.text(-462, 236, TEXT[two ? 'two' : 'one'][l], 30, { ...LIGHT, align: 'left' });
-      places(ctx, p, -212, 142, 160, c.place, (place) => set({ place }));
+      places(ctx, p, -211, 142, 160, c.place, (place) => set({ place }));
       let y = 44;
       const row = (label: string, make: (y: number) => void): void => { p.text(-462, y, label, 19, { ...LIGHT, align: 'left', width: 200 }); make(y); y -= 53; };
-      if (two) row(TEXT.mode[l], (q) => p.keys(-116, q, 172, [[false, TEXT.against[l]], [true, TEXT.together[l]]], c.together, (together) => set({ together }), 40));
-      row(TEXT.rivals[l], (q) => p.keys(-116, q, 112, [[0, TEXT.easy[l]], [1, TEXT.middle[l]], [2, TEXT.hard[l]]], c.level, (level) => set({ level: level as Level }), 40));
-      row(TEXT.goal[l], (q) => p.keys(-116, q, 112, [[7, '7'], [11, '11'], [15, '15']], c.goal, (goal) => set({ goal }), 40, true));
-      row(TEXT.aid[l], (q) => p.keys(-116, q, 172, [[true, TEXT.on[l]], [false, TEXT.off[l]]], aid, (on) => { ctx.save.set('ebb.aid', on); build(p.focus.state); }, 40));
+      if (two) row(TEXT.mode[l], (q) => p.keys(-132, q, 172, [[false, TEXT.against[l]], [true, TEXT.together[l]]], c.together, (together) => set({ together }), 40));
+      row(TEXT.rivals[l], (q) => p.keys(-132, q, 112, [[0, TEXT.easy[l]], [1, TEXT.middle[l]], [2, TEXT.hard[l]]], c.level, (level) => set({ level: level as Level }), 40));
+      row(TEXT.goal[l], (q) => p.keys(-132, q, 112, [[7, '7'], [11, '11'], [15, '15']], c.goal, (goal) => set({ goal }), 40, true));
+      row(TEXT.aid[l], (q) => p.keys(-132, q, 172, [[true, TEXT.on[l]], [false, TEXT.off[l]]], aid, (on) => { ctx.save.set('ebb.aid', on); build(p.focus.state); }, 40));
       p.text(-212, y + 14, TEXT.aidNote[l], 15, { ...LIGHT, font: 'text', width: 490 });
       const at = p.items.length;
-      p.button(-140, -222, 280, 64, TEXT.start[l], () => { const s: Setup = { mode: two ? (c.together ? 'together' : 'against') : 'one', place: c.place, level: c.level, goal: c.goal, aid, who: team(c, two) }; ctx.goto('play', s); }, 'primary');
+      p.button(-140, -222, 280, 64, TEXT.start[l], () => { const s: Setup = { mode: two ? (c.together ? 'together' : 'against') : 'one', place: c.place, level: c.level, goal: c.goal, aid, who: team(c, two) }; ctx.goto(two ? 'duel' : 'play', s); }, 'primary');
       p.button(-376, -222, 150, 52, TEXT.back[l], () => ctx.goto('title'));
       // Whoever stands there, with arrows on both sides.
       (two ? [0, 1] : [0]).forEach((n) => {
@@ -133,10 +133,11 @@ function team(c: Choice, two: boolean): number[] {
   return two && !c.together ? [a, d, b, e] : [a, b, d, e];
 }
 
+let tide: Tide | null = null;
 export const help: SceneDef = {
   controls: 'none',
   enter(ctx) {
-    const l = langOf(ctx), p = (page = new Page(ctx)), s = scenery(ctx, 'bank');
+    const l = langOf(ctx), p = (page = new Page(ctx)), s = scenery(ctx, 'bank'); tide = new Tide(s, 'bank');
     s.view.fov = 40; s.view.look({ x: 0, y: 6, z: -16 }, { x: 0, y: 2.4, z: 4 });
     p.plate(0, 26, 860, 440);
     p.text(0, 208, TEXT.help[l], 34);
@@ -144,7 +145,7 @@ export const help: SceneDef = {
     p.text(0, -174, `${TEXT.keysOne[l]}`, 17, { font: 'text', color: COLORS.pale });
     p.button(0, -230, 200, 54, TEXT.back[l], () => ctx.goto('title'), 'primary'); p.focus.start(0);
   },
-  update() { page?.focus.update(); },
-  leave() { page = null; },
+  update(_ctx, dt) { page?.focus.update(); tide?.update(dt); },
+  leave() { page = null; tide = null; },
 };
 export type { Item };

@@ -9,7 +9,7 @@ export const COLORS = { ink: '#1d2b4f', cream: '#fff3dc', coral: '#f2553a', blue
 export const TEAM = ['#ff5a3c', '#2f63e6'];
 
 /** Pictures painted for the game (art-tool/manifests/ebb-court.json). */
-const PAINTED: string[] = [];
+const PAINTED: string[] = ['panel', 'btn', 'btn_main', 'emblem', 'post_bank', 'post_wreck', 'post_lamps', 'sand'];
 export const IMAGES: Record<string, string> = Object.fromEntries([...PAINTED, 'soft'].map((n) => [n, `${n}.png`]));
 export const has = (name: string): boolean => name in IMAGES;
 
@@ -17,14 +17,14 @@ export type PlaceId = keyof typeof PLACES;
 export const ORDER: PlaceId[] = ['bank', 'wreck', 'lamps'];
 /** A thing of the scenery: model, x, z, turn, size, height. */
 type Row = [name: string, x: number, z: number, ry?: number, size?: number, y?: number];
-export interface Place { mood: Mood; light: [number, number]; sand: string; wet: string; edge: string; sea: string; foam: string; lines: string; dust: string; shade: string; music: string; /** Lamps that lay light on the sand. */ glow?: string; set: Row[] }
+export interface Place { mood: Mood; light: [number, number]; sand: string; wet: string; edge: string; sea: string; foam: string; lines: string; dust: string; shade: string; music: string; /** Colour of the clouds. */ cloud?: string; /** Lamps that lay light on the sand. */ glow?: string; set: Row[] }
 export const PLACE: Record<PlaceId, Place> = {
   bank: {
-    mood: { sky: { top: '#2f9be0', horizon: '#d8f3f4', bottom: '#8fdcdc' }, fog: { color: '#d8f3f4', near: 58, far: 150 } }, light: [0.34, 0.78], sand: '#f4d79b', wet: '#d6b57c', edge: '#a9e6de', sea: '#2cb5bf', foam: '#ffffffb0', lines: '#1f7f97', dust: '#f6e6c2', shade: '#3a2a4a', music: 'day',
+    mood: { sky: { top: '#2f9be0', horizon: '#d8f3f4', bottom: '#8fdcdc' }, fog: { color: '#d8f3f4', near: 58, far: 150 } }, light: [0.34, 0.78], sand: '#f4d79b', wet: '#d6b57c', edge: '#a9e6de', sea: '#2cb5bf', foam: '#ffffffb0', lines: '#1f7f97', dust: '#f6e6c2', shade: '#3a2a4a', music: 'day', cloud: '#ffffff',
     set: [['hut', 10.5, 11, 200, 1.1], ['palm', -12.5, 9, 0, 1], ['palm2', -9.6, 11, 90, 1], ['palm2', 15.4, 9.5, 200, 1.1], ['canoe', -6.2, 9.4, 14, 1.05], ['canoe2', -3.0, 10.6, -8, 1], ['parasol', 4.6, 8.3, 10, 1], ['parasol2', 1.2, 9.3, -14, 1], ['bench', -10.2, 6.7, 24, 1], ['rock', -16, 6.5, 40, 1.1], ['rock', 14.6, 6.2, 190, 0.8], ['isle', -34, 74, 0, 1.6, -1], ['isle', 26, 92, 90, 2, -1], ['star', -8.8, -4.6, 20, 1.2], ['star', 9.4, 5.2, 70, 1]],
   },
   wreck: {
-    mood: { sky: { top: '#5a5fb4', horizon: '#ffc58f', bottom: '#f39a78' }, fog: { color: '#ffc794', near: 58, far: 150 }, tint: '#ffe9d4' }, light: [0.4, 0.7], sand: '#f0c08e', wet: '#c98f6a', edge: '#ffd6b0', sea: '#d0707a', foam: '#ffe9d0a0', lines: '#7a2c58', dust: '#f4c79a', shade: '#4a2140', music: 'dusk',
+    mood: { sky: { top: '#5a5fb4', horizon: '#ffc58f', bottom: '#f39a78' }, fog: { color: '#ffc794', near: 58, far: 150 }, tint: '#ffe9d4' }, light: [0.4, 0.7], sand: '#f0c08e', wet: '#c98f6a', edge: '#ffd6b0', sea: '#d0707a', foam: '#ffe9d0a0', lines: '#7a2c58', dust: '#f4c79a', shade: '#4a2140', music: 'dusk', cloud: '#ffdcc4',
     set: [['wreck', -3.5, 13, 9, 1.05, -0.3], ['rock2', 15.5, 11, 0, 1.25, -0.5], ['rock2', -17.5, 12, 120, 1.1, -0.5], ['rock', 9.4, 7.8, 60, 0.9], ['rock', -14, 6.4, 200, 0.8], ['bench', 6.6, 8.4, -14, 1], ['arch', 26, 58, -14, 1.5, -1], ['isle2', -38, 84, 30, 1.6, -1], ['canoe2', -11.6, 8.2, 24, 1], ['star', 8.9, -4.7, 10, 1.1]],
   },
   lamps: {

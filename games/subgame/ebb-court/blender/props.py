@@ -37,12 +37,16 @@ def net(f, c):
             f.hoop((0, y, s * 4.15), 0.085, 0.018, CREAM, around=9, sides=4)
         f.pipe([(0, 2.35, s * 4.15), (0, 0.0, s * 5.3)], 0.014, '#e9dcc0', 4)
         f.block((0, 0.04, s * 5.3), (0.1, 0.2, 0.1), DARK, 0.01)
-        f.plate((0.0, 2.68, s * 4.15), [(-0.02, -0.2), (0.38, 0.02), (-0.02, 0.2)], 0.02, RED if s > 0 else GOLD, 0)
         f.pipe([(0, 2.42, s * 4.15), (0, 2.92, s * 4.15)], 0.014, CREAM, 4)
     for y, h, col in ((2.16, 0.09, '#fffaf0'), (1.18, 0.06, '#fffaf0')):
         f.block((0, y, 0), (0.03, h, 8.2), col, 0.008, vary=0)
     for s in (-1, 1):
         f.block((0, 1.67, s * 3.62), (0.04, 1.02, 0.07), RED, 0.005, vary=0)
+
+
+def dune(f, c):
+    """The sandbank: flat where the court lies, falling very gently to the shore, so that the sea can climb it."""
+    f.lathe((0, 0, 0), [(19.6 * r, y) for r, y in ((1.5, -0.676), (1.2, -0.466), (1.0, -0.326), (0.86, -0.228), (0.74, -0.144), (0.62, -0.06), (0.001, -0.06))], '#ffffff', 56, squash=10 / 19.6, vary=0, shine=True)
 
 
 def mesh(f, c):
@@ -220,7 +224,7 @@ def crab(f, c):
 
 
 TABLE = {
-    'ball': (ball, 0, 3, dict(shine=True)), 'net': (net, 0, 11), 'mesh': (mesh, 0, 11), 'palm': (palm(1.6, 7.2, 0.4), 0, 12), 'palm2': (palm(-1.0, 5.6, 1.7), 0, 10), 'hut': (hut, 0, 9), 'canoe': (canoe('#e8543a'), 0, 6), 'canoe2': (canoe('#2f9aa0'), 0, 6),
+    'ball': (ball, 0, 3, dict(shine=True)), 'net': (net, 0, 11), 'mesh': (mesh, 0, 11), 'dune': (dune, 0, 60), 'palm': (palm(1.6, 7.2, 0.4), 0, 12), 'palm2': (palm(-1.0, 5.6, 1.7), 0, 10), 'hut': (hut, 0, 9), 'canoe': (canoe('#e8543a'), 0, 6), 'canoe2': (canoe('#2f9aa0'), 0, 6),
     'rock': (rock('#c9b79c', '#7f7468', 2.6, 1.7, 2.2, '#8aa35a'), 0, 4), 'rock2': (rock('#cf8258', '#84453c', 5.2, 6.5, 4.0), 0, 10), 'rock3': (rock('#5e6a86', '#343c58', 3.4, 2.4, 2.6), 0, 6), 'isle': (rock('#7ea86a', '#86806c', 16, 7, 9), 0, 24), 'isle2': (rock('#c97a5c', '#7c4346', 20, 11, 10), 0, 30), 'isle3': (rock('#33426a', '#232c4c', 20, 8, 10), 0, 30),
     'arch': (arch, 0, 20), 'wreck': (wreck, 0, 24), 'post': (post, 0, 6), 'pier': (pier, 0, 22), 'parasol': (parasol(CREAM, RED), 0, 5), 'parasol2': (parasol(CREAM, TEAL), 0, 5), 'bench': (bench, 0, 5), 'star': (star, 0, 1), 'crab': (crab, 420, 1),
 }

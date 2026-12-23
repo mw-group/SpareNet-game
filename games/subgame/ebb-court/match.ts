@@ -213,6 +213,9 @@ export class Match {
 
   update(dt: number, wishes: Wish[]): void {
     this.aim = wishes;
+    // After a reload the whole match so far comes at once, after a gap in the line a good part of it: only the newest counts.
+    if (this.queue.length > 3) this.queue = this.queue.slice(-1);
+    if (this.queue.length && this.queue[0].n > this.n) this.take();
     this.men.forEach((m, i) => { m.actT += dt; if (!this.far.has(i)) this.move(m, i, wishes[i], dt); else this.air(m, dt); });
     if (this.phase === 'serve' || this.phase === 'toss') this.serving(dt, wishes[this.server]);
     else if (this.phase === 'play') this.playing(dt, wishes);

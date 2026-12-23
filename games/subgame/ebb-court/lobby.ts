@@ -70,14 +70,14 @@ function inside(ctx: Ctx, room: Room): void {
     page?.clear();
     const p = (page = new Page(ctx)), s = p.focus, host = room.me.host, me = mine(), { seats, who } = table(room);
     const rule = (more: Partial<typeof rules>): void => { rules = { ...rules, ...more }; keepChoice(ctx, more); room.send('rules', rules); draw(s.state); };
-    p.add(rect(ctx, -262, 0, 440, 700, '#14244a', 60)).alpha = 0.82;
+    p.add(rect(ctx, -488, 0, 900, 700, '#14244a', 60)).alpha = 0.82;
     p.text(-462, 240, TEXT.room[l], 19, { ...LIGHT, align: 'left' });
     p.text(-240, 232, room.code, 46, { ...LIGHT, color: COLORS.gold, spacing: 8, font: 'num' });
     p.text(-262, 188, TEXT.share[l], 15, { ...LIGHT, font: 'text', width: 420 });
     places(ctx, p, -262, 108, 130, rules.place, host ? (place) => rule({ place }) : null);
     if (host) {
-      p.text(-462, 24, TEXT.rivals[l], 18, { ...LIGHT, align: 'left' }); p.keys(-196, 24, 94, [[0, TEXT.easy[l]], [1, TEXT.middle[l]], [2, TEXT.hard[l]]], rules.level, (level) => rule({ level: level as Level }), 40);
-      p.text(-462, -30, TEXT.goal[l], 18, { ...LIGHT, align: 'left' }); p.keys(-196, -30, 94, [[7, '7'], [11, '11'], [15, '15']], rules.goal, (goal) => rule({ goal }), 40, true);
+      p.text(-462, 24, TEXT.rivals[l], 18, { ...LIGHT, align: 'left' }); p.keys(-205, 24, 94, [[0, TEXT.easy[l]], [1, TEXT.middle[l]], [2, TEXT.hard[l]]], rules.level, (level) => rule({ level: level as Level }), 40);
+      p.text(-462, -30, TEXT.goal[l], 18, { ...LIGHT, align: 'left' }); p.keys(-205, -30, 94, [[7, '7'], [11, '11'], [15, '15']], rules.goal, (goal) => rule({ goal }), 40, true);
     } else p.text(-262, 10, TEXT.hostPicks[l], 18, { ...LIGHT, font: 'text' });
     p.button(404, 238, 116, 44, TEXT.leave[l], () => { room.leave(); ctx.goto('title'); }, 'small');
     // Everybody stands on the sand, coral on the left, blue on the right.

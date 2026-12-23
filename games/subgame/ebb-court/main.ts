@@ -10,7 +10,7 @@ import { defineGame } from '../../../engine/api/core';
 import { lobby } from './lobby';
 import { IMAGES } from './look';
 import { help, setup, title } from './menu';
-import { play } from './play';
+import { duel, play } from './play';
 import { MUSIC, SOUNDS } from './sounds';
 import { MODELS } from './view';
 
@@ -31,6 +31,6 @@ export default defineGame({
     ok: { kind: 'button', label: 'OK', keys: ['Enter'] },
     pause: { kind: 'button', label: 'II', keys: ['Escape', 'KeyP'] },
   },
-  scenes: { title, setup, help, lobby, play },
+  scenes: { title, setup, help, lobby, play, duel },
   start: 'title',
 });

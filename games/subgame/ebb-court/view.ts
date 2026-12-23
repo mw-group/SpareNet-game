@@ -4,10 +4,10 @@
 import type { Ctx } from '../../../engine/api/core';
 import { stage3d, type Part, type Stage3D, type Thing } from '../../../engine/api/stage3d';
 import { LONG, spot, WIDE, type P3 } from './ball';
-import { PLACE, TEAM, type Place, type PlaceId } from './look';
+import { has, PLACE, TEAM, type Place, type PlaceId } from './look';
 import type { Match, News } from './match';
 
-const FILES = ['ball', 'net', 'mesh', 'palm', 'palm2', 'hut', 'canoe', 'canoe2', 'rock', 'rock2', 'rock3', 'isle', 'isle2', 'isle3', 'arch', 'wreck', 'post', 'pier', 'parasol', 'parasol2', 'bench', 'star', 'crab', ...[0, 1, 2, 3, 4, 5].flatMap((n) => [`man${n}a`, `man${n}b`])];
+const FILES = ['ball', 'net', 'mesh', 'palm', 'palm2', 'hut', 'canoe', 'canoe2', 'rock', 'rock2', 'rock3', 'isle', 'isle2', 'isle3', 'arch', 'wreck', 'post', 'pier', 'parasol', 'parasol2', 'bench', 'star', 'crab', 'dune', ...[0, 1, 2, 3, 4, 5].flatMap((n) => [`man${n}a`, `man${n}b`])];
 export const MODELS: Record<string, string> = Object.fromEntries(FILES.map((n) => [n, `${n}.glb`]));
 const clamp = (v: number, a: number, b: number): number => Math.max(a, Math.min(b, v));
 const ease = (rate: number, dt: number): number => 1 - Math.exp(-rate * dt);
@@ -41,28 +41,75 @@ export function scenery(ctx: Ctx, id: PlaceId, flip = false): Stage3D {
   things(s, p);
   // The sea in rows of pieces, so that the haze lies right on it; it goes round behind the viewer too.
   const sea: Part[] = [];
-  for (let x = -4; x <= 4; x++) for (let z = -3; z <= 6; z++) sea.push({ kind: 'box', size: [30, 0.02, 20], at: [x * 30, -0.34, z * 20 * k], color: p.sea, bright: true });
-  s.model('sea', sea); s.add('sea');
-  // The bank: three flat rounds, drier towards the middle.
-  const round = (a: number, b: number, y: number, color: string): Part => ({ kind: 'plate', points: Array.from({ length: 44 }, (_, i): [number, number] => { const q = (i / 44) * Math.PI * 2, k = 1 + 0.035 * Math.sin(q * 3 + 1) + 0.025 * Math.sin(q * 7); return [Math.cos(q) * a * k, Math.sin(q) * b * k]; }), depth: 0.05, turn: [90, 0, 0], at: [0, y, 2.6 * k], color, bright: true });
-  s.model('bank', [round(23, 15.4, -0.24, p.edge), round(22.2, 14.7, -0.19, p.wet), round(20.6, 13.4, -0.13, p.wet), round(19.6, 12.6, -0.06, p.sand)]); s.add('bank');
+  for (let x = -4; x <= 4; x++) for (let z = -3; z <= 6; z++) sea.push({ kind: 'box', size: [30, 0.02, 20], at: [x * 30, -0.01, z * 20 * k], color: p.sea, bright: true });
+  s.model('sea', sea);
+  // The bank falls gently to the shore: when the sea rises a little, its edge comes nearer (see Tide).
+  s.model('sand', [{ kind: 'glb', name: 'dune', color: p.sand, bright: true }], has('sand') ? { image: 'sand', tile: 5 } : undefined); s.add('sand', { z: MID * k, ry: flip ? 180 : 0 });
+  const round = (color: string): Part => ({ kind: 'cylinder', radius: 1, height: 0.001, sides: 56, at: [0, 0, 0], color, bright: true });
+  s.model('foam', [round(p.foam)], 'clear'); s.model('shoal', [round(p.edge + '90')], 'clear');
+  s.model('swell', [{ kind: 'box', size: [1, 0.004, 0.16], at: [0, 0, 0], color: p.foam, bright: true }], 'clear');
+  if (p.cloud && has('cloud1')) {
+    s.card('cloudA', { image: 'cloud1', height: 9, origin: 'middle', paint: 'clear', color: p.cloud }); s.card('cloudB', { image: 'cloud2', height: 6.5, origin: 'middle', paint: 'clear', color: p.cloud });
+    for (const [name, x, y] of [['cloudA', -30, 17], ['cloudB', 6, 22], ['cloudA', 38, 14], ['cloudB', -58, 11]] as const) s.add(name, { x: x * k, y, z: 96 * k, face: 'upright' });
+  }
   const l: Part[] = [], line = (w: number, d: number, x: number, z: number): void => { l.push({ kind: 'box', size: [w, 0.012, d], at: [x, 0.0, z], color: p.lines, bright: true }); };
   for (const e of [-1, 1]) { line(LONG * 2 + 0.1, 0.1, 0, WIDE * e); line(0.1, WIDE * 2 + 0.1, LONG * e, 0); }
   s.model('lines', l); s.add('lines');
-  s.model('foam', [round(23.5, 15.8, 0, p.foam)], 'clear');
   // Everything that stands still is one model for each picture-half, so that it costs two draws.
-  const half = (left: boolean): Part[] => p.set.filter((q) => q[1] < 0 === left && Math.abs(q[2]) < 30).map(([name, x, z, ry = 0, size = 1, y = 0]) => ({ kind: 'glb', name, at: [x, y - 0.05, z], turn: [0, ry, 0], scale: size }));
+  const half = (left: boolean): Part[] => p.set.filter((q) => q[1] < 0 === left && Math.abs(q[2]) < 30 && !ALIVE.test(q[0])).map(([name, x, z, ry = 0, size = 1, y = 0]) => ({ kind: 'glb', name, at: [x, y + ground(x * k, z * k), z], turn: [0, ry, 0], scale: size }));
   s.model('setL', half(true)); s.add('setL'); s.model('setR', half(false)); s.add('setR');
   for (const [name, x, z, ry = 0, size = 1, y = 0] of p.set) if (Math.abs(z) >= 30) s.add(name, { x, y, z, ry, scale: size });
   if (p.glow) for (const [name, x, z, ry = 0] of p.set) if (name === 'post') s.add('pool', { x: x + (ry % 360 ? -0.7 : 0.7), z, y: 0.02 });
   return s;
 }
 
-/** The slow life of the place: foam that comes and goes. */
+/** Things of the scenery that move by themselves; they are not baked into one model with the rest. */
+const ALIVE = /^(palm2?|canoe2?)$/;
+/** The bank as blender/props.py makes it: half its size along x and z, the middle, and how high the sand lies at a place. */
+const WIDTH = 19.6, DEPTH = 10, MID = 1.6;
+const ground = (x: number, z: number): number => -0.06 - Math.max(0, Math.hypot(x / WIDTH, (z - MID) / DEPTH) - 0.62) * 0.7;
+
+/** The slow life of the place: the sea that breathes and climbs the bank as the match goes on, palms, boats, birds, flags. */
 export class Tide {
-  private foam: Thing; private t = 0;
-  constructor(s: Stage3D) { this.foam = s.add('foam', { y: -0.29 }); }
-  update(dt: number): void { this.t += dt; const k = 1 + 0.012 * Math.sin(this.t * 0.7); this.foam.scale(k, 1, k); }
+  private sea: Thing; private foam: Thing; private shoal: Thing; private swells: Thing[]; private palms: { a: Thing; n: number }[] = []; private boats: { a: Thing; g: number; n: number }[] = [];
+  private gulls: { body: Thing; left: Thing; right: Thing; n: number }[] = []; private flags: Thing[] = []; private t = 0; private level = 0; private k: number;
+  /** 0 = low water, 1 = the sea is right beside the court. */
+  high = 0;
+  constructor(s: Stage3D, id: PlaceId, flip = false, netFlags = false) {
+    const k = (this.k = flip ? -1 : 1), p = PLACE[id];
+    this.sea = s.add('sea'); this.shoal = s.add('shoal', { z: MID * k }); this.foam = s.add('foam', { z: MID * k });
+    this.swells = Array.from({ length: 7 }, () => s.add('swell'));
+    p.set.filter((q) => ALIVE.test(q[0])).forEach(([name, x, z, ry = 0, size = 1, y = 0], n) => {
+      const g = ground(x, z) + y, a = s.add(name, { x: x * k, y: g, z: z * k, ry: ry + (flip ? 180 : 0), scale: size });
+      if (name.startsWith('palm')) this.palms.push({ a, n }); else this.boats.push({ a, g, n });
+    });
+    if (!p.glow) {
+      s.model('gull', [{ kind: 'sphere', radius: 0.16, scale: [0.8, 0.8, 2.3], detail: 6, color: '#ffffff', bright: true }, { kind: 'cylinder', radius: 0.05, top: 0, height: 0.2, sides: 5, at: [0, 0, 0.44], turn: [90, 0, 0], color: '#f0a23c', bright: true }]);
+      for (const [name, e] of [['wingL', -1], ['wingR', 1]] as const) s.model(name, [{ kind: 'plate', points: [[0, 0.16], [0.62 * e, 0.12], [1.2 * e, -0.12], [0.55 * e, -0.1], [0, -0.14]], depth: 0.02, turn: [90, 0, 0], color: '#f2f5f8', bright: true }]);
+      this.gulls = [0, 1, 2].map((n) => ({ body: s.add('gull'), left: s.add('wingL'), right: s.add('wingR'), n }));
+    }
+    if (netFlags) [['flagA', '#e8543a', 1], ['flagB', '#ffc53d', -1]].forEach(([name, color, e]) => { s.model(name as string, [{ kind: 'plate', points: [[0, -0.2], [0.42, 0.02], [0, 0.2]], depth: 0.02, color: color as string, bright: true }]); this.flags.push(s.add(name as string, { y: 2.68, z: (e as number) * k * 4.15 })); });
+    this.update(0);
+  }
+  update(dt: number): void {
+    this.t += dt; const t = this.t, k = this.k;
+    this.level += (this.high - this.level) * (1 - Math.exp(-0.35 * dt));
+    // Water height, and from it how far out the edge lies.
+    const y = -0.46 + 0.365 * this.level + 0.012 * Math.sin(t * 0.8), edge = 0.62 + (-0.06 - y) / 0.7;
+    this.sea.y = y; const f = edge * (1.018 + 0.012 * Math.sin(t * 0.8 + 0.9)), w = edge * 1.1;
+    this.foam.y = y + 0.008; this.foam.scale(WIDTH * f, 1, DEPTH * f); this.shoal.y = y + 0.004; this.shoal.scale(WIDTH * w, 1, DEPTH * w);
+    // Long low waves that come in, grow and fade before the shore.
+    this.swells.forEach((q, n) => { const u = (t * 0.045 + n / 7) % 1, z = MID + DEPTH * edge * 1.12 + 3 + (1 - u) * 30; q.x = k * (((n * 37) % 50) - 25); q.y = y + 0.012; q.z = k * z; q.scale(Math.max(0.01, Math.sin(u * Math.PI)) * (7 + (n % 3) * 3), 1, 1 + (1 - u) * 1.5); });
+    for (const { a, n } of this.palms) a.rz = 1.5 * Math.sin(t * 0.75 + n * 2.1) + 0.5 * Math.sin(t * 1.7 + n);
+    for (const { a, g, n } of this.boats) { const up = Math.max(0, y + 0.02 - g); a.y = g + up; a.rz = Math.min(1, up * 12) * 1.8 * Math.sin(t * 0.9 + n); }
+    for (const { body, left, right, n } of this.gulls) {
+      const u = ((t * 0.02 + n * 0.29) % 1) * 2 - 1, e = n === 1 ? -1 : 1, x = u * 44 * e * k, h = 5.2 + n * 0.8 + 0.5 * Math.sin(t * 0.4 + n), z = (30 + n * 5) * k, ry = 90 * e * k;
+      const flap = 26 * Math.sin(t * 5.2 + n * 2) * Math.max(0.15, Math.sin(t * 0.5 + n * 2));
+      for (const a of [body, left, right]) { a.x = x; a.y = h; a.z = z; a.ry = ry; }
+      left.rz = -8 - flap; right.rz = 8 + flap;
+    }
+    this.flags.forEach((a, n) => { a.ry = 14 * Math.sin(t * 2.1 + n * 2) + 5 * Math.sin(t * 3.7 + n); });
+  }
 }
 
 export class Figure {
@@ -95,7 +142,7 @@ export class View {
   /** `flip`: seen from the other side, so that the own team is always on the left. */
   constructor(ctx: Ctx, private match: Match, place: PlaceId, who: number[], private mine: number[], private flip: boolean) {
     const s = (this.stage = scenery(ctx, place, flip));
-    this.tide = new Tide(s);
+    this.tide = new Tide(s, place, flip, true);
     s.add('net');
     this.men = who.map((w, i) => new Figure(s, w, i > 1 ? 1 : 0));
     this.feet = mine.map((i) => ({ i, ring: s.add('feet' + (i > 1 ? 1 : 0), { y: 0.02 }), over: s.add('over' + (i > 1 ? 1 : 0), { face: 'upright' }) }));
@@ -126,7 +173,7 @@ export class View {
 
   draw(dt: number, running: boolean): void {
     const g = this.match, b = g.ball()!, s = this.stage;
-    this.t += dt; this.tide.update(dt);
+    this.t += dt; this.tide.high = g.phase === 'over' ? 1 : Math.min(1, Math.max(...g.score) / g.goal); this.tide.update(dt);
     const over = g.phase === 'over';
     g.men.forEach((m, i) => {
       const f = this.men[i], v = Math.hypot(m.vx, m.vz), home = m.team ? -90 : 90, way = (Math.atan2(m.vx, m.vz) * 180) / Math.PI;
@@ -167,12 +214,22 @@ export class View {
     }
     [0, 1].forEach((t) => { this.marks[t].visible = this.closes[t].visible = t === shown; });
   }
+  /** For fingers: the whole picture a little higher, so that the thumbs do not cover the court. */
+  low = false; private drop = 0;
   private look(dt: number): void {
-    const b = this.match.ball(), k = this.flip ? -1 : 1, want = b && this.match.phase !== 'over' ? clamp(b.x, -7, 7) * 0.17 : 0, v = this.stage.view;
-    // Eased twice and only a little: the picture stays calm.
-    this.lead += (want - this.lead) * ease(2, dt); this.cam += (this.lead - this.cam) * ease(2.4, dt);
+    this.drop += ((this.low ? 0.85 : 0) - this.drop) * (dt ? ease(3, dt) : 1);
+    const b = this.match.ball(), k = this.flip ? -1 : 1, v = this.stage.view, two = this.mine.length > 1, far = two ? 17.4 : 15.3;
     // A little from the own side, so that the net is seen as a net and not only as a line.
-    v.fov = 28.6; v.look({ x: this.cam - 2.6 * k, y: 7.0, z: -17.2 * k }, { x: this.cam + 0.2 * k, y: 1.62, z: 0.35 * k });
+    const place = (c: number): void => { v.look({ x: c - 2.4 * k, y: two ? 6.3 : 5.7, z: -far * k }, { x: c + 0.2 * k, y: (two ? 1.9 : 2.0) - this.drop, z: 0.4 * k }); };
+    v.fov = 28.6;
+    let want = b && this.match.phase !== 'over' ? clamp(b.x, -7, 7) * 0.2 : 0;
+    // The own player is never lost: so far the picture may go to the side, and no farther.
+    let lo = -9, hi = 9;
+    for (const i of this.mine) { const m = this.match.men[i], d = far + m.z * k, half = d * 0.453, x = m.x * k, yaw = 0.165 * d - 2.4; lo = Math.max(lo, x - yaw - half * 0.84); hi = Math.min(hi, x - yaw + half * 0.8); }
+    want = lo > hi ? ((lo + hi) / 2) * k : clamp(want * k, lo, hi) * k;
+    // Eased twice and only a little: the picture stays calm.
+    if (!dt) this.lead = this.cam = want;
+    this.lead += (want - this.lead) * ease(3, dt); this.cam += (this.lead - this.cam) * ease(3.4, dt); place(this.cam);
   }
   on(x: number, y: number, z: number): { x: number; y: number } | null { return this.stage.toScreen(x, y, z); }
 }

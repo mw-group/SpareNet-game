@@ -33,6 +33,7 @@ export const TEXT = all({
   noRoom: ['No room with this code.', 'この部屋は見つかりません。', '没有这个房间。'], full: ['The room is full.', '満員です。', '房间已经满了。'], playing: ['They are playing right now. Try again in a moment.', 'いま試合中です。少しあとでどうぞ。', '他们正在比赛，过一会儿再试。'], offline: ['No connection.', 'つながりません。', '连不上网络。'],
   down: ['Your line is down …', '通信が切れました…', '你的网络断了……'], gone: ['has left', 'が抜けました', '离开了'], connect: ['Connecting …', 'つないでいます…', '正在连接……'], fill: ['The computer plays the free places.', '空いた場所はコンピューターが入ります。', '空位由电脑补上。'],
   keysOne: ['Arrows move   SPACE hit   SHIFT soft', '矢印 動く　スペース 打つ　Shift やわらかく', '方向键 移动　空格 击球　Shift 轻打'],
+  keysPad: ['Stick move   A hit   B soft', 'スティック 動く　A 打つ　B やわらかく', '摇杆 移动　A 击球　B 轻打'],
   keysLeft: ['WASD move   SPACE hit   E soft', 'WASD 動く　スペース 打つ　E やわらかく', 'WASD 移动　空格 击球　E 轻打'],
   keysRight: ['Arrows move   ENTER hit   / soft', '矢印 動く　Enter 打つ　/ やわらかく', '方向键 移动　回车 击球　/ 轻打'],
 });

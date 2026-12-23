@@ -13,6 +13,7 @@ import { COLORS, PLACE, SKIN, TEAM, type PlaceId } from './look';
 import { Match, REST, TICK, type News, type Wish } from './match';
 import { hear } from './sounds';
 import { langOf, LIGHT, Page, rect, write, type Lang } from './ui';
+import { Thumbs } from './thumbs';
 import { View } from './view';
 import { TEXT } from './words';
 
@@ -27,15 +28,16 @@ const FLASH = (color: string): ParticleDef[] => [{ look: 'ring', count: 1, life:
 /** What a person does with stick and buttons becomes a wish. A press between two steps is kept for the next one. */
 class Hands {
   private hit = false; private soft = false;
-  constructor(private ctx: Ctx, readonly seat: Seat, readonly me: number, private flip: boolean) {}
-  frame(): void { if (this.any('hit', 'pressed')) this.hit = true; if (this.any('soft', 'pressed')) this.soft = true; }
+  constructor(private ctx: Ctx, readonly seat: Seat, readonly me: number, private flip: boolean, private thumb: (() => ReturnType<Thumbs['read']>) | null = null) {}
+  frame(): void { if (this.any('hit', 'pressed')) this.hit = true; if (this.any('soft', 'pressed')) this.soft = true; const t = this.thumb?.(); if (t?.hit) this.hit = true; if (t?.soft) this.soft = true; }
   private any(name: string, how: 'pressed' | 'down'): boolean { const i = this.ctx.input; return (this.seat !== 'right' && i[how](name + 'A')) || (this.seat !== 'left' && i[how](name + 'B')); }
   read(): Wish {
     const i = this.ctx.input; let x = 0, y = 0;
     if (this.seat !== 'right') { const v = i.stick('moveA'); x += v.x; y += v.y; }
     if (this.seat !== 'left') { const v = i.stick('moveB'); x += v.x; y += v.y; }
+    const t = this.thumb?.(); if (t) { x += t.x; y += t.y; }
     const c = (v: number): number => (Math.abs(v) < 0.18 ? 0 : Math.max(-1, Math.min(1, v))), k = this.flip ? -1 : 1;
-    const w: Wish = { x: c(x) * k * (this.me > 1 ? -1 : 1), z: c(y) * k, hit: this.hit, soft: this.soft, hold: this.any('hit', 'down') || this.any('soft', 'down') };
+    const w: Wish = { x: c(x) * k * (this.me > 1 ? -1 : 1), z: c(y) * k, hit: this.hit, soft: this.soft, hold: this.any('hit', 'down') || this.any('soft', 'down') || !!t?.hold };
     this.hit = this.soft = false;
     return w;
   }
@@ -52,7 +54,7 @@ class Board {
       s.panel({ x: k * 40, y: 236, width: 72, height: 50, style: t ? 'blue' : 'coral', layer: 71 });
       this.nums.push(write(ctx, k * 40, 235, '0', 38, { ...LIGHT, font: 'num', layer: 73 }));
       const name = [0, 1].map((n) => CAST[who[t * 2 + n]].name[lang] + (mine.length === 1 && mine[0] === t * 2 + n ? ` (${TEXT.you[lang]})` : '')).join(' · ');
-      const a = write(ctx, k * 166, 236, name, 16, { ...LIGHT, font: 'text', layer: 73 }); if (a.width > 156) a.scaleX = a.scaleY = 156 / a.width;
+      const a = write(ctx, k * 173, 236, name, 16, { ...LIGHT, font: 'text', layer: 73 }); if (a.width > 146) a.scaleX = a.scaleY = 146 / a.width;
       this.balls.push(ctx.world.spawn({ x: k * 84, y: 236, layer: 74, shape: { kind: 'circle', radius: 6, color: COLORS.gold } }));
     }
   }
@@ -65,8 +67,8 @@ class Board {
 }
 
 interface Game {
-  setup: Setup; match: Match; view: View; board: Board; hands: Hands[]; bots: (Bot | null)[]; mine: number[]; link: Link | null; fx: Fx; page: Page | null; lang: Lang; flip: boolean;
-  rest: number; wait: number; ended: boolean; hint: Actor | null; bar: { back: Actor; fill: Actor; best: Actor; word: Actor } | null; say: { a: Actor; t: number } | null; stats: { long: number; spikes: number[]; saves: number[]; blocks: number[] }; last: { by: number; what: string }; first: boolean; again: number;
+  setup: Setup; match: Match; view: View; board: Board; hands: Hands[]; bots: (Bot | null)[]; mine: number[]; link: Link | null; thumbs: Thumbs | null; fx: Fx; page: Page | null; lang: Lang; flip: boolean;
+  rest: number; wait: number; ended: boolean; hints: { a: Actor; on: 'keys' | 'pad' }[]; bar: { back: Actor; fill: Actor; best: Actor; word: Actor } | null; say: { a: Actor; t: number } | null; stats: { long: number; spikes: number[]; saves: number[]; blocks: number[] }; last: { by: number; what: string }; up: boolean[];
 }
 let now: Game | null = null;
 /** For the automatic test matches: the computer plays for the people. */
@@ -81,16 +83,17 @@ function begin(ctx: Ctx, data: unknown): Game {
   const mine = link ? [link.mine] : setup.mode === 'one' ? [0] : setup.mode === 'against' ? [0, 2] : [0, 1], flip = !!link && link.mine > 1;
   match.men.forEach((m, i) => { const c = CAST[setup.who[i]]; m.run = c.run; m.force = c.force; m.help = mine.includes(i) && aid; });
   link?.join(match);
-  const view = new View(ctx, match, setup.place, setup.who, mine, flip), two = mine.length > 1;
+  const view = new View(ctx, match, setup.place, setup.who, mine, flip), two = mine.length > 1, thumbs = two ? new Thumbs(ctx, lang, mine.map((i) => i >> 1)) : null;
   const g: Game = {
-    setup, match, view, link, lang, flip, mine, fx: fx(ctx, { layer: 60 }), board: new Board(ctx, match, setup.who, lang, flip, mine),
-    hands: mine.map((i, n) => new Hands(ctx, two ? (n ? 'right' : 'left') : 'one', i, flip)), bots: [null, null, null, null],
-    page: null, rest: 0, wait: 0, ended: false, hint: null, bar: null, say: null, stats: { long: 0, spikes: [0, 0], saves: [0, 0], blocks: [0, 0] }, last: { by: 0, what: '' }, first: true, again: 0,
+    setup, match, view, link, thumbs, lang, flip, mine, fx: fx(ctx, { layer: 60 }), board: new Board(ctx, match, setup.who, lang, flip, mine),
+    hands: mine.map((i, n) => new Hands(ctx, two ? (n ? 'right' : 'left') : 'one', i, flip, thumbs && (() => thumbs.read(n)))), bots: [null, null, null, null],
+    page: null, rest: 0, wait: 0, ended: false, hints: [], bar: null, say: null, stats: { long: 0, spikes: [0, 0], saves: [0, 0], blocks: [0, 0] }, last: { by: 0, what: '' }, up: [],
   };
-  const played = ctx.save.get<number>('ebb.played', 0), finger = ((globalThis as { navigator?: { maxTouchPoints?: number } }).navigator?.maxTouchPoints ?? 0) > 0;
-  if (played < 5 && !finger) {
-    if (two) { write(ctx, -235, -250, TEXT.keysLeft[lang], 16, { ...LIGHT, font: 'text', layer: 72 }); write(ctx, 235, -250, TEXT.keysRight[lang], 16, { ...LIGHT, font: 'text', layer: 72 }); } else write(ctx, 0, -250, TEXT.keysOne[lang], 18, { ...LIGHT, font: 'text', layer: 72 });
+  if (ctx.save.get<number>('ebb.played', 0) < 5) for (const on of ['keys', 'pad'] as const) {
+    const help = (x: number, text: string, size: number): void => { const a = write(ctx, x, -250, text, size, { ...LIGHT, font: 'text', layer: 72 }); a.visible = false; g.hints.push({ a, on }); };
+    if (on === 'pad') help(0, TEXT.keysPad[lang], 18); else if (two) { help(-235, TEXT.keysLeft[lang], 16); help(235, TEXT.keysRight[lang], 16); } else help(0, TEXT.keysOne[lang], 18);
   }
+  view.low = ctx.input.device === 'touch';
   return g;
 }
 /** The computer's player for man i, made when needed: also when a friend has left. */
@@ -148,8 +151,9 @@ function tell(ctx: Ctx, g: Game, e: News): void {
 function serveBar(ctx: Ctx, g: Game): void {
   const m = g.match, on = m.phase === 'serve' && m.t > 0.5 && g.mine.includes(m.server) && !helper.play;
   if (!on) { if (g.bar) { Object.values(g.bar).forEach((a) => a.kill()); g.bar = null; } return; }
-  const man = m.men[m.server], at = g.view.on(man.x, 0, man.z)!, x = Math.max(-380, Math.min(380, at.x)), y = at.y - 34, w = 150;
-  if (!g.bar) g.bar = { back: rect(ctx, x, y, w + 8, 24, COLORS.ink, 72, 6), best: rect(ctx, x + w * 0.16, y, w * 0.34, 16, '#58c48a', 73, 3), fill: rect(ctx, x, y, w, 10, COLORS.gold, 74, 3), word: write(ctx, Math.max(-300, Math.min(300, x)), y - 26, TEXT.hold[g.lang], 18, { ...LIGHT, layer: 74 }) };
+  // Beside the server, towards the net, where the eyes are anyway.
+  const man = m.men[m.server], at = g.view.on(man.x, 1.1, man.z)!, side = (man.team === 1) !== g.flip ? -1 : 1, x = Math.max(-350, Math.min(350, at.x + side * 160)), y = Math.max(-100, at.y + 10), w = 200;
+  if (!g.bar) g.bar = { back: rect(ctx, x, y, w + 10, 34, COLORS.ink, 72, 8), best: rect(ctx, x + w * 0.16, y, w * 0.34, 24, '#58c48a', 73, 4), fill: rect(ctx, x, y, w, 14, COLORS.gold, 74, 4), word: write(ctx, x, y + 34, TEXT.hold[g.lang], 20, { ...LIGHT, layer: 74 }) };
   const k = Math.max(0.01, m.power); g.bar.fill.scaleX = k; g.bar.fill.x = x - w / 2 + (w * k) / 2;
 }
 
@@ -168,7 +172,7 @@ function sheet(ctx: Ctx, g: Game): void {
   ([['spikes', stats.spikes], ['saves', stats.saves], ['blocks', stats.blocks]] as const).forEach(([name, v], i) => { const y = 14 - i * 34; p.plate(0, y, 440, 30, 'row', 1); p.text(0, y, TEXT[name][l], 18, { font: 'text' }); p.text(-180, y, String(v[L]), 21, { font: 'num' }); p.text(180, y, String(v[1 - L]), 21, { font: 'num' }); });
   p.text(0, -90, `${TEXT.longest[l]}  ${stats.long}`, 19, { font: 'text', color: COLORS.pale });
   if (g.link) { p.button(-110, -148, 210, 56, TEXT.again[l], () => ctx.goto('lobby'), 'primary'); p.button(120, -148, 180, 50, TEXT.leave[l], () => { net(ctx).room?.leave(); ctx.goto('title'); }); }
-  else { p.button(-110, -148, 210, 56, TEXT.again[l], () => ctx.goto('play', setup), 'primary'); p.button(120, -148, 180, 50, TEXT.back[l], () => ctx.goto('setup', setup.mode === 'one' ? 'one' : 'two')); }
+  else { p.button(-110, -148, 210, 56, TEXT.again[l], () => ctx.goto(setup.mode === 'one' ? 'play' : 'duel', setup), 'primary'); p.button(120, -148, 180, 50, TEXT.back[l], () => ctx.goto('setup', setup.mode === 'one' ? 'one' : 'two')); }
   p.focus.start(0);
 }
 
@@ -179,7 +183,7 @@ function pause(ctx: Ctx, g: Game): void {
   p.plate(0, 0, 400, 320); p.text(0, 116, TEXT.pause[l], 32);
   p.button(0, 52, 280, 58, TEXT.resume[l], close, 'primary');
   if (g.link) p.button(0, -18, 230, 50, TEXT.leave[l], () => { g.link!.room.leave(); ctx.goto('title'); });
-  else { p.button(-74, -18, 140, 48, TEXT.again[l], () => ctx.goto('play', g.setup), 'small'); p.button(74, -18, 140, 48, TEXT.leave[l], () => ctx.goto('setup', g.setup.mode === 'one' ? 'one' : 'two'), 'small'); }
+  else { p.button(-74, -18, 140, 48, TEXT.again[l], () => ctx.goto(g.setup.mode === 'one' ? 'play' : 'duel', g.setup), 'small'); p.button(74, -18, 140, 48, TEXT.leave[l], () => ctx.goto('setup', g.setup.mode === 'one' ? 'one' : 'two'), 'small'); }
   p.text(0, -66, TEXT.aid[l], 18, { color: COLORS.pale });
   p.keys(0, -106, 120, [[true, TEXT.on[l]], [false, TEXT.off[l]]], g.setup.aid, (on) => { g.setup.aid = on; ctx.save.set('ebb.aid', on); g.mine.forEach((i) => { g.match.men[i].help = on; }); close(); pause(ctx, g); }, 40);
   p.focus.start(0);
@@ -204,7 +208,7 @@ export const play: SceneDef = {
     // A window stops the match, but not one with friends.
     const still = !!g.page && !g.ended && !link;
     if (!still) {
-      g.hands.forEach((h) => { if (!g.page) h.frame(); });
+      g.thumbs?.update(); g.hands.forEach((h) => { if (!g.page) h.frame(); });
       g.rest = Math.min(g.rest + dt, link ? 0.5 : 5 * TICK);
       while (g.rest >= TICK) {
         g.rest -= TICK;
@@ -219,10 +223,15 @@ export const play: SceneDef = {
       }
       link?.after(dt);
     }
+    m.men.forEach((q, i) => { if (g.up[i] && q.high <= 0.02) { const p = g.view.on(q.x, 0.05, q.z); if (p) g.fx.burst(PUFF(PLACE[g.setup.place].dust), p.x, p.y, { scale: 0.6 }); } g.up[i] = q.high > 0.12 || (g.up[i] && q.high > 0.02); });
+    g.view.low = ctx.input.device === 'touch';
     g.view.draw(still ? 0 : dt, !still);
+    const learn = m.score[0] + m.score[1] < 3 && !g.ended; for (const h of g.hints) h.a.visible = learn && h.on === ctx.input.device;
     g.board.update(); serveBar(ctx, g);
     if (g.say && (g.say.t -= dt) <= 0) { const a = g.say.a; g.say = null; void a.tween({ alpha: 0 }, 0.25).then(() => { if (a.alive) a.kill(); }); }
     if (m.phase === 'over' && !g.ended) { g.wait += dt; if (g.wait > 1.2) { g.ended = true; g.page?.clear(); g.page = null; if (link) { closed(link.round.seed); link.finish(); } sheet(ctx, g); } }
   },
   leave() { now = null; },
 };
+/** Two at one device: the same, but with controls of its own for fingers (thumbs.ts). */
+export const duel: SceneDef = { ...play, controls: 'none' };
