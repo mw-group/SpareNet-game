@@ -59,7 +59,7 @@ export class Walk {
   private goalHeap = new Heap();
   private prompt = new Heap();
   private promptFor = '';
-  private help: Actor | null = null;
+  private help: Heap | null = null;
   private walked = 0;
   private airWait = 0;
   private gone = false;
@@ -280,8 +280,8 @@ export class Walk {
     // The first steps are explained until they have been taken.
     if (!has(g, 'walked')) {
       const d = this.ctx.input.device, words = s.say(d === 'touch' ? 'helpWalk' : d === 'pad' ? 'helpWalkPad' : 'helpWalkKeys');
-      if (!this.help) this.help = s.sign(0, 190, words, 30, CREAM, L.hud);
-      if (this.walked > 260) { g.flags.walked = 1; this.help.kill(); this.help = null; }
+      if (!this.help) { this.help = new Heap(); this.help.add(s.box(0, 246, lengthOf(words, 27) + 56, 54, '#1a242ce6', L.hud, 16)); this.help.add(s.text(0, 247, words, 27, CREAM, L.hud + 1)); }
+      if (this.walked > 260) { g.flags.walked = 1; this.help.clear(); this.help = null; }
     }
   }
 
@@ -371,7 +371,11 @@ export class Walk {
       const was = this.place.music ?? null;
       this.play(x.music ?? 'fight');
       this.hide(true);
+      // The fighters stand higher than the walkway: the place rises, so that they have its ground under their feet.
+      const land = this.ground, rise = -40 - this.place.floor[0];
+      if (land) void s.run(0.4, (k) => { land.y = rise * easeOut(k); });
       const r = await fight(s, g, { foes: x.fight, cordless: x.cordless });
+      if (land) void s.run(0.4, (k) => { if (land.alive) land.y = rise * (1 - easeOut(k)); });
       this.hide(false);
       if (r === 'title') { this.leave(); return; }
       if (r === 'calm' && x.calm) g.flags[x.calm] = 1;

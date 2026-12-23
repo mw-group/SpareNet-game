@@ -287,7 +287,7 @@ export const CHAPTER1: Chapter = {
           ['doran', 'Bad habit.', '悪い癖だ。', '坏习惯。'],
           { goal: ['Cross the old ferry', '渡し場を越える', '从老渡口过河'] },
         ] },
-        { id: 'tools', x: 900, z: 0, verb: 'look', when: 'doran & !tools', do: [
+        { id: 'tools', x: 330, z: 0, verb: 'look', when: 'doran & !tools', do: [
           ['iori', 'There\'s a lunch box in the tool crate. Two cups.', '道具箱に、弁当箱が。湯のみがふたつ。', '工具箱里有个饭盒，两只杯子。'],
           ['doran', 'Take one. I never know why I pack two.', 'ひとつ持ってけ。なんで二つ入れるのか、自分でもわからん。', '拿一只吧。我也不知道自己为什么总装两只。'],
           { give: 'tea', n: 2 }, { set: 'tools' },
