@@ -142,7 +142,7 @@ export type Happening =
   | { what: 'help'; helper: Helper; met: Water[] }
   | { what: 'wheel'; x: number; y: number; pay: number }
   | { what: 'wet'; water: Water }
-  | { what: 'shower'; n: number }
+  | { what: 'shower'; n: number; storm: boolean }
   | { what: 'win' | 'lose' };
 
 export const DRY = 20;
@@ -266,7 +266,7 @@ export class Game {
     this.coming = shower(this.level.rain[this.shower], this.level.sources);
     this.shower++;
     this.clock = 0; this.countdown = null;
-    this.events.push({ what: 'shower', n: this.shower });
+    this.events.push({ what: 'shower', n: this.shower, storm: this.coming.some((b) => b.kind === 'storm') });
   }
 
   /** One more chance after the town got wet: what is up there is wiped away and the rain goes on. */

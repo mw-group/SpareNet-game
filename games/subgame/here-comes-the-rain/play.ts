@@ -9,6 +9,7 @@ import { Figure, GateView, H, LAYER, PAL, Rain, SIZES, UP, W, Walker, plumbing, 
 import { Panel, dress, type Button } from './panel';
 import { CELL, COLS, DRY, Game, HELP, ROWS, TOOLS, cellX, cellY, starsFor, type Tool, type ToolKind, type Water } from './rules';
 import { TEXT, langOf, type Words } from './text';
+import { hear } from './sounds';
 
 const BAR = -H / 2 + 38;
 const STEP = 1 / 60; // longest step of the rules, seconds
@@ -166,7 +167,7 @@ export class Play {
   private sound(name: string, volume = 1, gap = 0.07): void {
     if ((this.quiet[name] ?? -1) > this.time) return;
     this.quiet[name] = this.time + gap;
-    this.ctx.audio.play(name, { volume });
+    hear(this.ctx, name, { volume });
   }
 
   private pick(kind: ToolKind | null): void {
@@ -267,7 +268,7 @@ export class Play {
   /** Something that stands on the roof is asked for help. */
   private help(v: HelperView, quiet = false): void {
     const { helper: h } = v;
-    if (this.game.help(h)) { this.sound(h.kind === 'chimney' ? 'heat' : h.kind === 'cat' ? 'blow' : h.kind === 'plant' ? 'dry' : 'upgrade', 0.6); this.onEvents(); return; }
+    if (this.game.help(h)) { this.sound(h.kind === 'chimney' ? 'heat' : h.kind === 'cat' ? 'meow' : h.kind === 'plant' ? 'dry' : 'upgrade', 0.6); this.onEvents(); return; }
     if (quiet) return;
     // Not now: it nods and shows how far it reaches.
     v.no(); this.sound('tap', 0.5);
@@ -342,7 +343,7 @@ export class Play {
       else if (e.what === 'dry') { fire.burst(burst(waterColor[e.water.kind], e.water.kind === 'storm' ? 2.4 : e.water.kind === 'big' ? 1.4 : 1), e.water.x, e.water.y + UP); fire.burst(PAID, e.water.x, e.water.y + UP + 14); this.sound(e.water.kind === 'storm' ? 'thunder' : 'dry', 0.5, 0.06); }
       else if (e.what === 'wheel') { const k = [...this.wheels].find(([, f]) => f.x === e.x)?.[0]; if (k) this.wheelTurn.get(k)!.speed = Math.min(620, this.wheelTurn.get(k)!.speed + 260); fire.burst(COIN, e.x, e.y + UP); this.word(e.x, e.y + UP + 26, `+${e.pay}`, PAL.gold); this.sound('coin', 0.5, 0.1); }
       else if (e.what === 'wet') { fire.burst(FLOOD, this.house.x, this.house.y); this.word(this.house.x - 10, this.house.y + 40, `-${e.water.def.wet}`, PAL.no, 26); this.shake = 0.35; this.sound('wet', 0.8, 0.12); }
-      else if (e.what === 'shower') { this.sound('shower', 0.8); this.pouring.fill(0.7); }
+      else if (e.what === 'shower') { this.sound('shower', 0.8); this.pouring.fill(0.7); if (e.storm) this.ctx.time.after(1.2, () => this.sound('thunder', 0.9)); }
       else if (e.what === 'win') { this.sound('win'); this.sunrise(); fire.burst(WIN, this.house.x, this.house.y + 10); }
       else if (e.what === 'lose') this.sound('lose');
     }

@@ -12,13 +12,13 @@ import { Play, loadStars } from './play';
 import { TOOL_KINDS, type WaterKind } from './rules';
 import { FONTS } from './skin';
 import { TEXT, langOf } from './text';
+import { hear, MUSIC, SOUNDS } from './sounds';
 
 let menu: Panel | null = null;
 let rain: Rain | null = null;
 let play: Play | null = null;
 /** On the title some water walks by along the top of the board. */
 let falling: { fig: Walker; x: number }[] = [];
-const sfx = ['tap', 'no', 'build', 'upgrade', 'sell', 'hit', 'heat', 'blow', 'dry', 'wet', 'coin', 'gate', 'shower', 'thunder', 'win', 'lose'];
 
 function menuStep(ctx: Ctx, dt: number): void {
   rain?.update(dt, 0.6);
@@ -34,8 +34,8 @@ export default defineGame({
   assets: {
     images: IMAGES,
     fonts: FONTS,
-    sounds: Object.fromEntries(sfx.map((n) => [n, `sfx/${n}.wav`])),
-    music: { roof: 'sfx/roof.wav' },
+    sounds: SOUNDS,
+    music: MUSIC,
   },
   actions: {
     left: { kind: 'button', label: '←', keys: ['ArrowLeft'] }, right: { kind: 'button', label: '→', keys: ['ArrowRight'] },
@@ -52,7 +52,7 @@ export default defineGame({
       enter(ctx: Ctx) {
         const lang = langOf(ctx), w = TEXT[lang], size = lang === 'en' ? 66 : lang === 'ja' ? 104 : 136;
         dress(ctx);
-        ctx.audio.music('roof', { volume: 0.45 });
+        ctx.audio.music('attic', { volume: 0.5 });
         roof(ctx, 3);
         falling = (['drop', 'mist', 'big', 'mud', 'hail', 'mist', 'drop', 'big'] as WaterKind[]).map((k, i) => ({ fig: new Walker(ctx, k, -480 + i * 135, 247, 52), x: -480 + i * 135 }));
         rain = new Rain(ctx);
@@ -61,8 +61,8 @@ export default defineGame({
         m.title(0, 150, w.title, size, { outline: { color: PAL.ink, width: 8 }, spacing: lang === 'zh' ? 8 : 0 });
         m.text(0, 58, w.subtitle, 25, PAL.gold);
         TOOL_KINDS.forEach((k, i) => toolFigure(ctx, k, -135 + i * 90, -36, 51));
-        m.button(0, -122, 340, 80, 'main', () => { ctx.audio.play('tap'); ctx.goto('map'); }, w.start, 34);
-        m.button(0, -210, 340, 74, 'side', () => { ctx.audio.play('tap'); ctx.platform.rank.show(); }, w.rank);
+        m.button(0, -122, 340, 80, 'main', () => { hear(ctx, 'tap'); ctx.goto('map'); }, w.start, 34);
+        m.button(0, -210, 340, 74, 'side', () => { hear(ctx, 'tap'); ctx.platform.rank.show(); }, w.rank);
       },
       update: menuStep,
     },
@@ -72,17 +72,17 @@ export default defineGame({
       enter(ctx: Ctx) {
         const lang = langOf(ctx), w = TEXT[lang], { stars } = loadStars(ctx);
         dress(ctx);
-        ctx.audio.music('roof', { volume: 0.45 });
+        ctx.audio.music('attic', { volume: 0.5 });
         falling = [];
         roof(ctx, 1);
         rain = new Rain(ctx);
         const m = (menu = new Panel(ctx));
         m.board(0, 224, 420, 62, 'plaque');
         m.title(0, 225, w.map, 32);
-        m.button(-410, 224, 100, 64, 'side', () => { ctx.audio.play('tap'); ctx.goto('title'); }, '←', 32);
+        m.button(-410, 224, 100, 64, 'side', () => { hear(ctx, 'tap'); ctx.goto('title'); }, '←', 32);
         LEVELS.forEach((_, i) => {
           const x = -390 + (i % 6) * 156, y = 90 - Math.floor(i / 6) * 200, open = i === 0 || stars[i - 1] !== undefined;
-          const b = m.button(x, y, 148, 186, 'tile', () => { ctx.audio.play('tap'); ctx.goto('play', i); });
+          const b = m.button(x, y, 148, 186, 'tile', () => { hear(ctx, 'tap'); ctx.goto('play', i); });
           b.on = open;
           b.parts.push(m.title(x, y + 44, String(i + 1), 46, { font: 'number', ...(open ? {} : { gradient: ['#aab6cf', '#7685a6'] }) }));
           if (!open) b.parts[0].alpha = 0.7;

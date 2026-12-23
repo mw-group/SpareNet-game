@@ -50,3 +50,9 @@ small lit house; a wooden water wheel in the middle; calm evening sky at the top
 - 屋顶上的猫、烟囱、天窗、花盆点一下会帮忙，规则在 `rules.ts` 的 `HELPERS`，动作在 `helpers.ts`。能不能用从样子就看得出：猫醒着（`cat-sit`、`cat-tail`，跳起来是 `cat-jump`）、烟囱冒烟、天窗亮着（打开是 `skylight-open`）、花盆长满（藤蔓 `vine`）。
 - 过关时云飘走，太阳（`sun`）从房子后面升起。
 - 位置和种类写在 `levels.ts` 的 `blocked`：`"列,行 种类"`。
+
+## 声音
+
+标题和选关是 `attic`，关卡里是 `roof`。点猫是 `meow`；这一场雨里有暴风雨大水滴时，阵雨声之后响 `thunder`。
+
+声音由 Codex 按 `../art-tool/sound/briefs/here-comes-the-rain.json` 里写的需求设计，全部由 `sound/make.py` 算出来，没有素材。改需求或要求改进：`../art-tool/sound/README.md`。播放用 `sounds.ts` 的 `hear()`，常响的音效有几个变化，自动换着放。
