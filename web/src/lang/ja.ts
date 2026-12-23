@@ -406,6 +406,14 @@ export const ja: Texts = {
 
   // player
   'player.keptOnThisDevice': 'この端末だけに保存されています。ログインすると、どの端末でも履歴が残ります。',
+  'player.upToPlayers': '最大{n}人',
+  'player.online': 'オンライン対戦',
+  'player.room': 'ルーム {code}',
+  'player.inRoom': '{count}/{max}人',
+  'player.copyInviteLink': '招待リンクをコピー',
+  'player.copyRoomCode': 'ルームコードをコピー',
+  'player.roomCodeCopied': 'ルームコードをコピーしました',
+  'player.invitedToRoom': 'ルーム {code} に招待されています。プレイを押すと参加します。',
   'player.playedOnce': '1 回',
   'player.playedTimes': '{n} 回',
   'player.forAgesAndUp': '{rating} 歳以上対象',

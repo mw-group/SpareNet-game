@@ -281,6 +281,12 @@ export function Pager({ total, page, pages, size, setPage, setSize }: {
 
 // ───────── Toast ─────────
 
+/** Put a text on the clipboard and say so. */
+export function copyText(text: string, said: string) {
+  navigator.clipboard?.writeText(text).catch(() => {});
+  toast(said);
+}
+
 /** Show a short floating notice. Errors stay longer. */
 export function toast(text: string, bad = false) {
   useToasts.getState().push(text, bad);

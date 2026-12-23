@@ -6,7 +6,7 @@ import { api, errorText, refreshAll, useApi } from '../api';
 import { STATUS_TONE, categoryName, day, statusName, usd, RATINGS, ratingName, type Game, type GameStatus } from '../data';
 import { compact, useT, type T } from '../i18n';
 import { navigate } from '../router';
-import { Button, Card, Cover, Empty, Field, IconButton, Modal, PageHead, Pager, Pill, Select, Stat, Table, cx, inputClass, toast, usePaged } from '../ui';
+import { Button, Card, Cover, Empty, Field, IconButton, Modal, PageHead, Pager, Pill, Select, Stat, Table, copyText, cx, inputClass, toast, usePaged } from '../ui';
 
 type GameList = { games: Game[] };
 interface Overview { review: number; listed: number; creators: number; players: number; plays: number }
@@ -245,7 +245,7 @@ export function CreatorsPage() {
   const people = data.data?.creators ?? [];
   const open = (data.data?.invites ?? []).filter((x) => !x.used_at);
   const paged = usePaged(people);
-  const copy = (code: string) => { navigator.clipboard?.writeText(code).catch(() => {}); toast(t('admin.codeCopied')); };
+  const copy = (code: string) => copyText(code, t('admin.codeCopied'));
   const invite = async () => {
     if (email.trim() && !/^\S+@\S+\.\S+$/.test(email.trim())) { toast(t('admin.thatIsNotAn'), true); return; }
     try {

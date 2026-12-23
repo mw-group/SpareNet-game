@@ -42,10 +42,10 @@ export async function seed(db: Db, opts: { demo?: boolean } = {}): Promise<void>
       values (?, ?, ?, ?, ?, ?, ?, ?, 'listed', ?, 1, ?, ?, ?)`, g.id, STUDIO, g.title, g.blurb, g.category, g.orientation, g.a, g.b, LAUNCH.indexOf(g) + 1, g.minutes, now, now);
   }
 
-  // Facts about a game follow this list also for rows that are already there: players, age rating, designed size.
+  // Facts about a game follow this list also for rows that are already there: players, playing over the network, age rating, designed size.
   for (const row of LAUNCH) {
-    const g = row as { id: string; players?: number; rating?: string; screen?: number[] };
-    const facts: Record<string, string | number> = { players: g.players ?? 1, rating: g.rating ?? 'all', screen_w: g.screen?.[0] ?? 0, screen_h: g.screen?.[1] ?? 0 };
+    const g = row as { id: string; players?: number; online?: boolean; rating?: string; screen?: number[] };
+    const facts: Record<string, string | number> = { players: g.players ?? 1, online: g.online ? 1 : 0, rating: g.rating ?? 'all', screen_w: g.screen?.[0] ?? 0, screen_h: g.screen?.[1] ?? 0 };
     for (const [column, value] of Object.entries(facts)) await db.run(`update games set ${column} = ? where id = ? and owner_id = ? and ${column} <> ?`, value, g.id, STUDIO, value);
   }
 

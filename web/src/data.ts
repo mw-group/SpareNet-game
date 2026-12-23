@@ -25,6 +25,8 @@ export interface Game {
   minutes: number;
   /** How many people can play at the same time. */
   players: number;
+  /** The players can sit at different devices and meet in a room. */
+  online: boolean;
   /** The size the game was designed for, width and height; its frame on the site has exactly this shape. */
   screen: [number, number];
   /** From which age the game is meant. */

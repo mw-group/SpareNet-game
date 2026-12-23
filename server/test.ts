@@ -408,6 +408,10 @@ test('search: several genres, words, days, orientation, length of a round', asyn
   await db.run(`update games set players = 2 where id = 'meteor'`);
   assert.deepEqual((await ids('players=2&limit=100')).sort(), ['karakuri-clash', 'meteor']);
   assert.equal((await call('GET', '/api/games/meteor')).body.game.players, 2);
+  // Playing over the network is a fact of its own: off unless the game says so.
+  assert.equal((await call('GET', '/api/games/meteor')).body.game.online, false);
+  await db.run(`update games set online = 1 where id = 'meteor'`);
+  assert.equal((await call('GET', '/api/games/meteor')).body.game.online, true);
   // Designed size: the standard of the orientation unless the game names its own.
   assert.deepEqual((await call('GET', '/api/games/meteor')).body.game.screen, [540, 960]);
   assert.deepEqual((await call('GET', '/api/games/hedgehog-basket')).body.game.screen, [720, 1360]);

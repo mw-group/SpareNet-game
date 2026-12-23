@@ -122,7 +122,7 @@ function publicGame(g: Row, extra: Record<string, unknown> = {}) {
   return {
     id: g.id, title: g.title, blurb: g.blurb, category: g.category, orientation: g.orientation,
     cover: [g.cover_a, g.cover_b], status: g.status, featured: Number(g.featured) > 0, playable: g.playable === 1,
-    minutes: g.minutes, screen: screenOf(g), players: g.players ?? 1, rating: g.rating ?? 'all', plays: g.plays, likes: g.likes ?? 0, creator: g.creator ?? '', created: g.created_at, updated: g.updated_at,
+    minutes: g.minutes, screen: screenOf(g), players: g.players ?? 1, online: Number(g.online) > 0, rating: g.rating ?? 'all', plays: g.plays, likes: g.likes ?? 0, creator: g.creator ?? '', created: g.created_at, updated: g.updated_at,
     reviewNote: g.review_note ?? null, ...extra,
   };
 }

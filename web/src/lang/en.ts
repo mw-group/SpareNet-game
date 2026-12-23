@@ -405,6 +405,14 @@ export const en = {
 
   // player
   'player.keptOnThisDevice': 'Kept on this device only. Sign in to keep your history on every device.',
+  'player.upToPlayers': 'Up to {n} players',
+  'player.online': 'Online play',
+  'player.room': 'Room {code}',
+  'player.inRoom': '{count} of {max} here',
+  'player.copyInviteLink': 'Copy invite link',
+  'player.copyRoomCode': 'Copy room code',
+  'player.roomCodeCopied': 'Room code copied',
+  'player.invitedToRoom': 'You were invited to room {code}. Press Play to join.',
   'player.playedOnce': 'Once',
   'player.playedTimes': '{n} times',
   'player.forAgesAndUp': 'For ages {rating} and up',

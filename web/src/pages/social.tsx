@@ -9,7 +9,7 @@ import { day } from '../data';
 import { useT } from '../i18n';
 import { Link } from '../router';
 import { Avatar } from '../avatar';
-import { Button, Card, Empty, IconButton, Modal, PageHead, Pager, Pill, Place, Table, cx, inputClass, toast, usePaged } from '../ui';
+import { Button, Card, Empty, IconButton, Modal, PageHead, Pager, Pill, Place, Table, copyText, cx, inputClass, toast, usePaged } from '../ui';
 
 const tabClass = (on: boolean) => cx('rounded-full px-3 py-1 text-[13px] font-medium', on ? 'bg-pri text-pri-ink' : 'text-dim hover:text-ink');
 
@@ -189,7 +189,7 @@ export function FriendsPage() {
     } catch (e) { toast(errorText(e, t), true); }
     setBusy(false);
   };
-  const copy = (text: string, said: string) => { navigator.clipboard?.writeText(text).catch(() => {}); toast(said); };
+  const copy = copyText;
   return (
     <>
       <h1 className="flex items-center gap-2 text-2xl font-semibold tracking-tight"><Users size={24} className="text-pri" />{t('common.friends')}</h1>

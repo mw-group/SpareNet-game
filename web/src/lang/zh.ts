@@ -406,6 +406,14 @@ export const zh: Texts = {
 
   // player
   'player.keptOnThisDevice': '只保存在这台设备上。登录后在任何设备上都能保留记录。',
+  'player.upToPlayers': '最多{n}人',
+  'player.online': '联网对战',
+  'player.room': '房间 {code}',
+  'player.inRoom': '{count}/{max} 人',
+  'player.copyInviteLink': '复制邀请链接',
+  'player.copyRoomCode': '复制房间号',
+  'player.roomCodeCopied': '房间号已复制',
+  'player.invitedToRoom': '你被邀请进入房间 {code}，按开始游戏即可加入。',
   'player.playedOnce': '玩了 1 次',
   'player.playedTimes': '玩了 {n} 次',
   'player.forAgesAndUp': '适合 {rating} 岁以上',

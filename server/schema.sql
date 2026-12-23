@@ -56,6 +56,8 @@ create table if not exists games (
   minutes      integer not null default 3,
   -- How many people can play at the same time (on one screen, or over the network later).
   players      integer not null default 1,
+  -- 1 when those players can sit at different devices and meet in a room over the network.
+  online       integer not null default 0,
   -- From which age the game is meant: 'all', or 12, 15, 18 and older. A rated game needs an account with the year of birth.
   rating       text not null default 'all',
   -- The size the game was designed for, in its own points. 0 = the standard of its orientation (540x960 upright, 960x540 wide).

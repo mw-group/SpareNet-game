@@ -1,7 +1,7 @@
 // Player site: home, browse, rankings and the game page.
 
 import {
-  Bookmark, BookOpen, ChevronLeft, ChevronRight, Clock, Gamepad2, GitFork, Heart, History, Home, Maximize, Minimize, Play, RotateCcw, Settings, Share2, SlidersHorizontal, Sparkles, Star, Trash2, Trophy, Users, X,
+  Bookmark, BookOpen, ChevronLeft, ChevronRight, Clock, Gamepad2, GitFork, Heart, History, Home, Link2, Maximize, Minimize, Play, RotateCcw, Settings, Share2, SlidersHorizontal, Sparkles, Star, Trash2, Trophy, Users, X,
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ReactNode, type CSSProperties } from 'react';
 import { useSession } from '../account';
@@ -15,7 +15,7 @@ import { HomeShelves } from './discover';
 import { ManualCard, ManualDialog } from './manual';
 import { BirthFields } from './profile';
 import { Comments, RankCard } from './social';
-import { Button, Card, Cover, coverUrl, Empty, IconButton, Modal, Pill, Place, Select, cx, toast } from '../ui';
+import { Button, Card, Cover, coverUrl, Empty, IconButton, Modal, Pill, Place, Select, copyText, cx, toast } from '../ui';
 
 /** The age mark on a cover: "15+". Games for everyone carry none. */
 export function RatingMark({ game, className }: { game: Game; className?: string }) {
@@ -42,8 +42,7 @@ export function GameCard({ game, rank }: { game: Game; rank?: number }) {
   const share = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    navigator.clipboard?.writeText(location.origin + '/g/' + game.id).catch(() => {});
-    toast(t('common.linkCopied'));
+    copyText(location.origin + '/g/' + game.id, t('common.linkCopied'));
   };
   return (
     <Link to={'/g/' + game.id} className="group relative block min-w-0 hover:z-10">
@@ -502,6 +501,22 @@ function Player({ game, onScore, onGate }: { game: Game; onScore: () => void; on
   const [started, setStarted] = useState(false);
   const [round, setRound] = useState(0);
   const src = `${PLAY}/${game.id}/`;
+  // A game played over the network learns where its page is (for invite links) and which room the visitor was invited to.
+  const page = location.origin + '/g/' + game.id;
+  const invited = useMemo(() => (new URLSearchParams(location.search).get('room') ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8), [game.id]);
+  const frameSrc = game.online ? `${src}?from=${encodeURIComponent(page)}${invited ? '&room=' + invited : ''}` : src;
+  // The room the game is in, as the game tells it.
+  const [room, setRoom] = useState<{ code: string; count: number; max: number } | null>(null);
+  useEffect(() => {
+    const on = (e: MessageEvent) => {
+      if (e.source !== frame.current?.contentWindow || typeof e.data !== 'object' || !e.data || e.data.mw !== 'net_room') return;
+      const d = e.data.data;
+      setRoom(d && typeof d.code === 'string' ? { code: d.code.slice(0, 8), count: Number(d.count) || 1, max: Number(d.max) || 2 } : null);
+    };
+    window.addEventListener('message', on);
+    return () => window.removeEventListener('message', on);
+  }, []);
+  useEffect(() => { setRoom(null); }, [round, started, game.id]);
 
   useEffect(() => {
     setStarted(false);
@@ -628,12 +643,13 @@ function Player({ game, onScore, onGate }: { game: Game; onScore: () => void; on
       <div data-game-frame className="relative shrink-0 self-center bg-black shadow-[0_0_48px_rgba(0,0,0,.55)] ring-1 ring-white/10"
         style={{ width: `min(100cqw, 100cqh * ${gw} / ${gh})`, height: `min(100cqh, 100cqw * ${gh} / ${gw})` }}>
         {playing
-          ? <iframe key={round} ref={frame} src={src} title={game.title} allow="fullscreen; gamepad; autoplay" sandbox="allow-scripts allow-same-origin allow-pointer-lock" className="absolute inset-0 h-full w-full border-0" />
+          ? <iframe key={round} ref={frame} src={frameSrc} title={game.title} allow="fullscreen; gamepad; autoplay" sandbox="allow-scripts allow-same-origin allow-pointer-lock" className="absolute inset-0 h-full w-full border-0" />
           : (
             <>
               <div className="absolute inset-0"><Cover id={game.id} colors={game.cover} title="" className="h-full w-full" /></div>
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-black/45 p-6 text-center">
                 <div className="text-2xl font-semibold text-white sm:text-3xl">{game.title}</div>
+                {state === 'ready' && !game.gate && game.online && invited && <div className="max-w-md rounded-2xl bg-black/70 px-4 py-2 text-sm text-white" data-invited={invited}>{t('player.invitedToRoom', { code: invited })}</div>}
                 {state === 'ready' && !game.gate && <Button kind="primary" size="lg" onClick={start}><Play size={18} />{t('player.play')}</Button>}
                 {/* A game with an age rating opens only for an account whose year of birth is old enough. */}
                 {state === 'ready' && game.gate && (
@@ -686,6 +702,12 @@ function Player({ game, onScore, onGate }: { game: Game; onScore: () => void; on
               <span className="truncate text-[13px] text-ink">{t('player.dragEachButtonTo')}</span>
               <Button size="sm" onClick={() => tell({ mw: 'controls_reset' })}>{t('player.reset')}</Button>
               <Button size="sm" kind="primary" onClick={() => arrange(false)}>{t('common.done')}</Button>
+            </span>
+          ) : room ? (
+            <span className="flex min-w-0 items-center gap-2" data-room={room.code}>
+              <span className="num truncate text-[13px] text-ink">{t('player.room', { code: room.code })} · {t('player.inRoom', { count: room.count, max: room.max })}</span>
+              <Button size="sm" kind="primary" onClick={() => copyText(`${page}?room=${room.code}`, t('common.linkCopied'))}><Link2 size={15} />{t('player.copyInviteLink')}</Button>
+              <Button size="sm" onClick={() => copyText(room.code, t('player.roomCodeCopied'))}>{t('player.copyRoomCode')}</Button>
             </span>
           ) : <span className="truncate text-[13px] text-mute">{portrait ? t('common.portrait') : t('common.landscape')} · {t('player.keyboardMouseTouchAnd')}</span>}
           <IconButton label={t('player.fullScreen')} onClick={enterFull}><Maximize size={19} /></IconButton>
@@ -839,12 +861,14 @@ export function GamePage({ id }: { id: string }) {
               <Pill tone={game.rating === 'all' ? 'neutral' : 'warn'}>{ratingName(game.rating, t)}</Pill>
               <span className="num flex items-center gap-1"><Users size={14} />{compact(game.plays)}</span>
               <span className="num flex items-center gap-1"><Clock size={14} />{t('common.min', { minutes: game.minutes })}</span>
+              {game.players >= 2 && <Pill>{t('player.upToPlayers', { n: game.players })}</Pill>}
+              {game.online && <Pill tone="ok">{t('player.online')}</Pill>}
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <Button kind={state.liked ? 'primary' : 'soft'} disabled={!listed} aria-pressed={state.liked} onClick={() => toggle('like')}><Heart size={17} fill={state.liked ? 'currentColor' : 'none'} /><span className="num">{compact(state.likes)}</span></Button>
             <Button kind={state.favorite ? 'primary' : 'soft'} disabled={!listed} aria-pressed={state.favorite} onClick={() => toggle('favorite')}><Bookmark size={17} fill={state.favorite ? 'currentColor' : 'none'} />{state.favorite ? t('player.saved2') : t('player.save')}</Button>
-            <Button onClick={() => { navigator.clipboard?.writeText(location.origin + '/g/' + game.id).catch(() => {}); toast(t('common.linkCopied')); }}><Share2 size={17} />{t('player.share2')}</Button>
+            <Button onClick={() => copyText(location.origin + '/g/' + game.id, t('common.linkCopied'))}><Share2 size={17} />{t('player.share2')}</Button>
             <Button onClick={() => toast(t('player.forkingOpensInA'))}><GitFork size={17} />Fork</Button>
           </div>
         </div>
