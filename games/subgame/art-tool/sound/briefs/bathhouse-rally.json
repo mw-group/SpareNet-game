@@ -1,0 +1,164 @@
+{
+ "title": "Bathhouse Rally",
+ "zh": "汤屋乒乓",
+ "game": "Table tennis in 3D in an old hot-spring inn. After the bath the people of the house meet at the table in their light cotton robes and wooden sandals: the cheeky boy, the tiny grandmother who beats everybody, the huge boiler man, the quick young woman. You play alone, two at one device or two online, in the lounge in the evening, beside the open-air bath in the snow, in the boiler room, on the drying roof in the sunset. The ball flies about a second from bat to bat; you see it bounce and swipe at the right moment. Eleven points win. A game takes three to six minutes.",
+ "player": "Anybody, also people who never held a bat. They should fall into the rhythm of the rally: tock, tack, tock, tack. The longer it goes on, the more it tingles; then somebody smashes and it breaks loose.",
+ "mood": "Freshly bathed, red cheeks, a cold bottle of milk, good-natured rivalry. Cosy and funny, but the rally itself is taken seriously. The ball is the star: every hit and every bounce must be heard clearly, because players time their stroke by ear.",
+ "music": [
+  {
+   "name": "lobby",
+   "seconds": 50,
+   "what": "Title and choosing who plays and where. You slide the door open, warm steam and lamp light come towards you, somebody is already calling you to the table. It has the tune one remembers, with a wink.",
+   "zh": "大厅的曲子"
+  },
+  {
+   "name": "warm",
+   "seconds": 80,
+   "what": "Plays during the match in the lounge and on the drying roof, for up to ten minutes. Light-footed, cheerful, in the background. The clicks of the ball come at their own times, not in the beat of the music, so the music must be open and soft enough that the ball always stands in front.",
+   "zh": "休息厅和屋顶的曲子"
+  },
+  {
+   "name": "deep",
+   "seconds": 80,
+   "what": "Plays during the match beside the snowy bath and in the boiler room. Calmer and more mysterious, steam, night, embers; just as open and unobtrusive, with a little more tension.",
+   "zh": "雪中温泉和锅炉房的曲子"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "often": "on every button",
+   "what": "You touch a button.",
+   "zh": "按钮"
+  },
+  {
+   "name": "hit",
+   "seconds": 0.16,
+   "often": "every second",
+   "what": "The bat meets the ball in a normal stroke. Short, clear, round, with the feeling of rubber and wood behind it. The most frequent sound of the game: it must be a pleasure for a thousand times.",
+   "zh": "击球",
+   "count": 4
+  },
+  {
+   "name": "brush",
+   "seconds": 0.22,
+   "often": "every few seconds",
+   "what": "A stroke with a lot of spin: the bat brushes the ball more than it hits it. Softer, with a hiss of the rubber. One hears that this ball will behave differently.",
+   "zh": "带旋转的击球",
+   "count": 3
+  },
+  {
+   "name": "smash",
+   "seconds": 0.45,
+   "often": "every quarter of a minute",
+   "what": "A smash: all the force in one crack, the air tears. Short and sharp, thrilling, not painful in the ear.",
+   "zh": "扣杀",
+   "count": 2
+  },
+  {
+   "name": "bounce",
+   "seconds": 0.14,
+   "often": "every second",
+   "what": "The light ball bounces on the wooden table. Clearly different from the bat: lighter, hollow, dry. The player times his own stroke by this sound.",
+   "zh": "球弹在球台上",
+   "count": 4
+  },
+  {
+   "name": "net",
+   "seconds": 0.35,
+   "often": "now and then",
+   "what": "The ball hits the net and drops. Soft, a small disappointment.",
+   "zh": "球下网",
+   "count": 2
+  },
+  {
+   "name": "edge",
+   "seconds": 0.3,
+   "often": "rare",
+   "what": "The ball clips the edge of the table or the top of the net and jumps on in a surprising way. A tiny shock.",
+   "zh": "擦边"
+  },
+  {
+   "name": "floor",
+   "seconds": 0.9,
+   "often": "every quarter of a minute",
+   "what": "The ball is lost: it hops away over wooden floor boards, faster and faster, smaller and smaller.",
+   "zh": "球掉到地上",
+   "count": 2
+  },
+  {
+   "name": "step",
+   "seconds": 0.14,
+   "often": "every second",
+   "what": "A quick sideways step in light sandals on a wooden floor. Very quiet, only for life.",
+   "zh": "脚步",
+   "count": 4
+  },
+  {
+   "name": "whoosh",
+   "seconds": 0.25,
+   "often": "every quarter of a minute",
+   "what": "A bat swung through the air without meeting the ball. Oh.",
+   "zh": "挥空"
+  },
+  {
+   "name": "toss",
+   "seconds": 0.35,
+   "often": "every quarter of a minute",
+   "what": "The server throws the ball up from his open hand. The room holds its breath for a moment.",
+   "zh": "抛球"
+  },
+  {
+   "name": "perfect",
+   "seconds": 0.4,
+   "often": "every few seconds in a good rally",
+   "what": "The stroke was timed exactly right. A small reward on top of the hit, light as a spark. It must not cover the hit and never get on the nerves.",
+   "zh": "时机刚好",
+   "count": 3,
+   "rising": true
+  },
+  {
+   "name": "point",
+   "seconds": 0.8,
+   "often": "every quarter of a minute",
+   "what": "The point is yours. Short, bright, satisfied.",
+   "zh": "得分"
+  },
+  {
+   "name": "lost",
+   "seconds": 0.7,
+   "often": "every quarter of a minute",
+   "what": "The other one makes the point. Friendly, a shrug, no punishment.",
+   "zh": "丢分"
+  },
+  {
+   "name": "rally",
+   "seconds": 1.4,
+   "often": "now and then",
+   "what": "A long rally of more than ten strokes has just ended: the people around the table clap and laugh, whoever has won it.",
+   "zh": "长回合后的掌声"
+  },
+  {
+   "name": "match",
+   "seconds": 1.2,
+   "often": "once or twice in a game",
+   "what": "One more point and the game is won. Everybody leans forward. Tension, short.",
+   "zh": "赛点"
+  },
+  {
+   "name": "win",
+   "seconds": 3.0,
+   "often": "once",
+   "what": "You have won the match. A proud little feast with everybody in the house.",
+   "zh": "赢了比赛"
+  },
+  {
+   "name": "end",
+   "seconds": 2.2,
+   "often": "once",
+   "what": "The match is over and the other one has won, or two friends have finished playing. Warm and good-humoured: one more?",
+   "zh": "比赛结束"
+  }
+ ]
+}

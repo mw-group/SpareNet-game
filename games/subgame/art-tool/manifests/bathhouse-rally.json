@@ -1,0 +1,264 @@
+{
+ "style": "",
+ "items": [
+  {
+   "name": "btn-main",
+   "file": "assets/img/btn-main.png",
+   "size": [
+    340,
+    76
+   ],
+   "plain": true,
+   "prompt": "A long low button plate of thick vermilion lacquered wood (#c9412e), rounded ends, a softly carved wave line along the lower edge, a slim rim of pale cedar around it, one soft long highlight along the top. Hand-painted game interface art, real material with fine texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+   "transparent": true,
+   "skin": [
+    36,
+    28,
+    36,
+    28
+   ]
+  },
+  {
+   "name": "btn-side",
+   "file": "assets/img/btn-side.png",
+   "size": [
+    340,
+    76
+   ],
+   "plain": true,
+   "prompt": "A long low button plate of deep indigo lacquered wood (#24447c), rounded ends, a softly carved wave line along the lower edge, a slim rim of pale cedar around it, one soft long highlight along the top. Hand-painted game interface art, real material with fine texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+   "transparent": true,
+   "skin": [
+    36,
+    28,
+    36,
+    28
+   ]
+  },
+  {
+   "name": "tile",
+   "file": "assets/img/tile.png",
+   "size": [
+    200,
+    200
+   ],
+   "plain": true,
+   "prompt": "A square plate of pale smooth cypress wood with rounded corners and fine straight grain, a slim darker cedar rim, plain and calm in the middle. Hand-painted game interface art, real material with fine texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+   "transparent": true,
+   "skin": [
+    30,
+    30,
+    30,
+    30
+   ],
+   "density": 2
+  },
+  {
+   "name": "panel",
+   "file": "assets/img/panel.png",
+   "size": [
+    480,
+    480
+   ],
+   "plain": true,
+   "prompt": "A square panel of deep indigo dyed cotton cloth (#1d2f55), very calm and plain in the middle, stretched in a frame of round pale cedar poles, each corner tied with a neat knot of cream rope. Hand-painted game interface art, real material with fine texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+   "transparent": true,
+   "skin": [
+    54,
+    54,
+    54,
+    54
+   ],
+   "density": 2
+  },
+  {
+   "name": "plaque",
+   "file": "assets/img/plaque.png",
+   "size": [
+    280,
+    56
+   ],
+   "plain": true,
+   "prompt": "A long low sign plate of dark smoked cedar (#3b2a24), slightly domed, a thin cream painted line near the edge, two small copper nails at the far left and far right. Hand-painted game interface art, real material with fine texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+   "transparent": true,
+   "skin": [
+    26,
+    22,
+    26,
+    22
+   ]
+  },
+  {
+   "name": "sheet",
+   "file": "assets/img/sheet.png",
+   "size": [
+    300,
+    100
+   ],
+   "plain": true,
+   "prompt": "A blank strip of thick handmade cream paper (#fbf2de) with soft torn edges and faint fibres, quite plain in the middle. Hand-painted game interface art, real material with fine texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+   "transparent": true,
+   "skin": [
+    16,
+    16,
+    16,
+    16
+   ]
+  },
+  {
+   "name": "tag",
+   "file": "assets/img/tag.png",
+   "size": [
+    120,
+    120
+   ],
+   "plain": true,
+   "prompt": "A blank wooden locker tag of an old bathhouse: a thick square of pale cypress wood with rounded corners and a small round hole with a short red cord at the top, plain and empty in the middle, seen straight from the front. Hand-painted game interface art, real material with fine texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+   "transparent": true,
+   "density": 2
+  },
+  {
+   "name": "ic-solo",
+   "file": "assets/img/ic-solo.png",
+   "size": [
+    84,
+    84
+   ],
+   "plain": true,
+   "prompt": "One round table tennis bat with red rubber and a pale wooden handle, a white ball beside it, chubby and simple. Hand-painted game interface art, real material with fine texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+   "transparent": true
+  },
+  {
+   "name": "ic-two",
+   "file": "assets/img/ic-two.png",
+   "size": [
+    84,
+    84
+   ],
+   "plain": true,
+   "prompt": "Two table tennis bats crossed, one with red and one with deep blue rubber, pale wooden handles, a white ball above the crossing, chubby and simple. Hand-painted game interface art, real material with fine texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+   "transparent": true
+  },
+  {
+   "name": "ic-net",
+   "file": "assets/img/ic-net.png",
+   "size": [
+    84,
+    84
+   ],
+   "plain": true,
+   "prompt": "A small round globe of glossy indigo glass with cream continents and a thin copper ring around it, a tiny white table tennis ball circling it. Hand-painted game interface art, real material with fine texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+   "transparent": true
+  },
+  {
+   "name": "ic-cup",
+   "file": "assets/img/ic-cup.png",
+   "size": [
+    120,
+    120
+   ],
+   "plain": true,
+   "prompt": "A small golden wooden bath bucket with two handles like a trophy cup, on a dark lacquer foot, shining. Hand-painted game interface art, real material with fine texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+   "transparent": true
+  },
+  {
+   "name": "face0",
+   "file": "assets/img/face0.png",
+   "size": [
+    132,
+    132
+   ],
+   "plain": true,
+   "prompt": "A cheeky ten year old boy with short black hair, a small folded white towel on his head, an indigo cotton robe with big white dots, rosy cheeks, a gap in his teeth, a wide grin. Friendly hand-painted storybook character portrait, soft rounded shapes, clear bright colours, warm rim light, looks at the viewer, head and shoulders only, one person only, plain background without anything. Original character design, no text, no letters, no logo.",
+   "transparent": true
+  },
+  {
+   "name": "face1",
+   "file": "assets/img/face1.png",
+   "size": [
+    132,
+    132
+   ],
+   "plain": true,
+   "prompt": "A tiny lively grandmother with silver hair in a round bun with a red pin, a plum coloured cotton robe with white plum blossoms, small round glasses, a knowing smile. Friendly hand-painted storybook character portrait, soft rounded shapes, clear bright colours, warm rim light, looks at the viewer, head and shoulders only, one person only, plain background without anything. Original character design, no text, no letters, no logo.",
+   "transparent": true
+  },
+  {
+   "name": "face2",
+   "file": "assets/img/face2.png",
+   "size": [
+    132,
+    132
+   ],
+   "plain": true,
+   "prompt": "A huge gentle boiler man with a thick black beard and bushy eyebrows, a rolled red cloth around his forehead, a rust orange cotton robe with a cream stripe pattern, a warm broad smile. Friendly hand-painted storybook character portrait, soft rounded shapes, clear bright colours, warm rim light, looks at the viewer, head and shoulders only, one person only, plain background without anything. Original character design, no text, no letters, no logo.",
+   "transparent": true
+  },
+  {
+   "name": "face3",
+   "file": "assets/img/face3.png",
+   "size": [
+    132,
+    132
+   ],
+   "plain": true,
+   "prompt": "A slim quick young woman with dark brown hair in a high ponytail, a green cotton robe with cream leaves, one eyebrow raised, a confident smile. Friendly hand-painted storybook character portrait, soft rounded shapes, clear bright colours, warm rim light, looks at the viewer, head and shoulders only, one person only, plain background without anything. Original character design, no text, no letters, no logo.",
+   "transparent": true
+  },
+  {
+   "name": "hall0",
+   "file": "assets/img/hall0.png",
+   "size": [
+    720,
+    400
+   ],
+   "plain": true,
+   "prompt": "The lounge of an old wooden hot-spring inn in the evening: dark polished beams, round paper lamps glowing warm, a long indigo door curtain without any sign, a shelf with glass milk bottles, a big old wall clock, a window to a garden with stone lanterns. Wide painted view for a game, storybook quality, soft rounded shapes, clear depth, calm in the middle, no people, no animals, no text, no letters, no writing on signs, no logo, no border. Original design.",
+   "transparent": false
+  },
+  {
+   "name": "hall1",
+   "file": "assets/img/hall1.png",
+   "size": [
+    720,
+    400
+   ],
+   "plain": true,
+   "prompt": "An open-air hot spring in a snowy mountain valley at blue evening: steaming turquoise pool between round dark rocks, snow on pine trees, warm lanterns along a bamboo fence, big soft snowflakes, a wooden roof edge. Wide painted view for a game, storybook quality, soft rounded shapes, clear depth, calm in the middle, no people, no animals, no text, no letters, no writing on signs, no logo, no border. Original design.",
+   "transparent": false
+  },
+  {
+   "name": "hall2",
+   "file": "assets/img/hall2.png",
+   "size": [
+    720,
+    400
+   ],
+   "plain": true,
+   "prompt": "The boiler room below an old bathhouse: a giant round copper boiler with a glowing orange fire door, winding copper pipes with round gauges and wheels, stacked firewood, warm light and a little steam. Wide painted view for a game, storybook quality, soft rounded shapes, clear depth, calm in the middle, no people, no animals, no text, no letters, no writing on signs, no logo, no border. Original design.",
+   "transparent": false
+  },
+  {
+   "name": "hall3",
+   "file": "assets/img/hall3.png",
+   "size": [
+    720,
+    400
+   ],
+   "plain": true,
+   "prompt": "The flat drying roof of an old bathhouse on a late summer evening: rows of white and indigo towels on lines moving in the wind, a tall brick chimney, tiled roofs of a small seaside town, golden clouds, the sea far away. Wide painted view for a game, storybook quality, soft rounded shapes, clear depth, calm in the middle, no people, no animals, no text, no letters, no writing on signs, no logo, no border. Original design.",
+   "transparent": false
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "plain": true,
+   "prompt": "A white table tennis ball flies towards the viewer over the net of a table, a bright swirl of golden steam behind it; at the far end a cheeky ten year old boy with a small white towel on his head and an indigo robe with white dots has just struck it with a red bat in a wild jump, beside the table a tiny grandmother with a silver bun and a plum coloured robe laughs, a huge bearded man in a rust orange robe holds up a wooden bucket in joy; the lounge of an old wooden hot-spring inn with glowing round paper lamps, steam and warm evening light. Storybook quality painted key art for a game, dynamic, clear shapes, no text, no letters, no writing on signs, no logo, no border. Original design.",
+   "transparent": false
+  }
+ ]
+}

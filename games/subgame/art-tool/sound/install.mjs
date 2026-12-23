@@ -43,7 +43,7 @@ for (const n of [...music, ...effects]) {
 for (const f of ['make.py', 'check.py']) if (existsSync(join(from, f))) copyFileSync(join(from, f), join(home, 'sound', f));
 const quoted = (names, end) => names.map((n) => `  ${/^\w+$/.test(n) ? n : `'${n}'`}: 'sfx/${n}.${end}',`).join('\n');
 const tempo = existsSync(join(from, 'out/music.json')) ? JSON.parse(readFileSync(join(from, 'out/music.json'), 'utf8')) : {};
-const several = brief.effects.filter((e) => e.count && !e.rising).map((e) => `${e.name}: ${e.count}`).join(', ');
+const several = brief.effects.filter((e) => e.count && !e.rising).map((e) => `'${e.name}': ${e.count}`).join(', ');
 writeFileSync(join(home, 'sounds.ts'), `// Written by art-tool/sound/install.mjs: run it again instead of changing this file.
 // The sounds themselves are computed by sound/make.py; what each one is for stands in art-tool/sound/briefs/${game}.json.
 import type { Ctx } from '../../../engine/api/core';
