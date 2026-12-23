@@ -52,7 +52,14 @@ export class Focus {
   private was = { x: 0, y: 0 };
   private frame: Actor[] = [];
   private used = false;
-  constructor(private ctx: Ctx, private items: Item[]) {}
+  /** Whoever is still hammering a key when the choice comes up must not choose at once. */
+  private readonly born: number;
+  constructor(private ctx: Ctx, private items: Item[]) {
+    this.born = ctx.time.now;
+    // With keys or a gamepad the corners stand on the first choice from the start.
+    this.used = ctx.input.device !== 'touch';
+    this.show();
+  }
   /** Other things to choose from; the frame stays where it was when there is still something. */
   set(items: Item[]): void { this.items = items; this.at = Math.min(this.at, Math.max(0, items.length - 1)); this.show(); }
   private show(): void {
@@ -82,6 +89,7 @@ export class Focus {
       if (best >= 0) { this.at = best; hear(this.ctx, 'tap', { volume: 0.25, rate: 1.3 }); this.show(); }
     }
     if (PLAYERS.some((p) => i.pressed(p.light) || i.pressed(p.special)) || i.pressed('ok')) {
+      if (this.ctx.time.now - this.born < 0.5) return false;
       if (!this.used) { this.used = true; this.show(); return false; }
       this.items[this.at]?.act();
       return true;
