@@ -1,0 +1,22 @@
+{
+  "game": "bramblepost",
+  "what": "The thornling: the smallest and most common thing that grows from an undelivered letter, about knee to hip high (1 metre with its crown). A stubborn plump seed that has pushed itself out of the earth on two short root feet and has wound its vines into a body. It hops about, startles, crouches and then leaps at you head first. Two long whips of vine serve it as arms. On its head a crown of blunt curved thorns and a sprout with two fresh green leaves that nods with every step; on its back sticks a crumpled corner of the letter it grew from, with a red wax seal. A real face, grumpy and a little frightened: heavy brow of twisted vine, two large glowing amber eyes with a clear shape, a small pouting mouth line. The vines of the body run in one direction, coil over each other in the painting and in the big forms, with a dark glossy skin, lighter at the edges. Funny and touching when it sits down dazed.\nIt lives in the same world as refs/concept.png and refs/sheet.png (the hero, already finished): the same hand made it. Match that style exactly: sculpted, rounded, hand-painted, clear colours, warm light from above left painted in. The brambles are the sorrow of letters that were never delivered: thick plum purple and wine red vines, dark at the root, with a few honey yellow thorns and small green leaves, and somewhere a piece of cream letter paper with a red wax seal. They are afraid and stubborn, not evil: no gore, no blood, no teeth, nothing disgusting. Children play this game. When struck they shake and give up; they are never cut open. The design is your own, no known creature of another game.",
+  "size": "Up to six of them move at once, seen from 4 to 12 metres, mostly from the front and from slightly above. The outline has to tell what it is and what it is about to do; the eyes are the brightest thing in it. Texture as JPEG of at most 512 x 512 for a small foe, 1024 x 1024 for a big one, 260 KB; the whole file under 550 KB.",
+  "thin": "14 mm",
+  "gap": "6 mm",
+  "triangles": 2500,
+  "keep": "- refs/thornling.glb holds the present foe with its skeleton and its motions: idle, notice, walk, run, wind, leap, rest, hit, dazed. Import it, KEEP the armature, the names and rest pose of the bones and all motions exactly as they are, remove its old meshes, and bind your new ones to that skeleton (at most 4 weights per corner, smooth weights where limbs bend; nothing tears or collapses in any motion). Same outer size as the old foe within 5 percent, joints where the bones are. One mesh named 'seed' with two materials: 'body' for everything, 'eyes_shine' for the glowing eyes only. Export all motions as actions, sampled, so that none is lost or changes its length: at the end compare names and lengths with the reference by reading both files.\n- refs/*.py are the scripts with which the hero was made (keeping skeleton and motions, checking, baking, the sheet). Take over what helps; the shapes must be new.",
+  "sheet": ", and below it eight moments of the motions, among them the end of every warning (wind) and the middle of every blow",
+  "refs": [
+    "bramblepost/assets/thornling.glb",
+    "art-tool/models/courier/concept.png",
+    "art-tool/build/codex-model/courier/out/sheet.png",
+    "art-tool/models/courier/preserve.py",
+    "art-tool/models/courier/inspectglb.py",
+    "art-tool/models/courier/checks.py",
+    "art-tool/models/courier/bake.py",
+    "art-tool/models/courier/rig.py",
+    "art-tool/models/courier/packing.py",
+    "art-tool/models/courier/sheet.py"
+  ]
+}

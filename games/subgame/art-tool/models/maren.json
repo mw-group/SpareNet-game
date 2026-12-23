@@ -1,0 +1,22 @@
+{
+  "game": "bramblepost",
+  "what": "Maren, the lighthouse keeper, about forty, wind-tanned, straight and reserved. Ten years ago she let the lamp rest for one night and a ship turned back; she has never told anybody. She looks past your shoulder to the sea, then straight at you: grey-green eyes with shadows under them, a serious mouth that is about to soften. Dark brown hair in a chin-long bob, blown to one side, one grey streak. A big honey yellow oilskin coat to the knee, stiff, with a storm collar, wooden toggles, real folds and salt marks, a yellow sou'wester hat with a long neck flap, a navy striped pullover below, blue trousers in tall blue rubber boots, a small brass spyglass in a loop at the belt.\nThey live in the same world as refs/concept.png and refs/sheet.png (the hero, already finished): the same hand made them. Match that style exactly: sculpted, rounded, hand-painted, large expressive head, hands and shoes a little large, clear warm colours, warm light from above left painted in, fine wear, seams and stitches in the texture. But this is another person: own face, own age, own build, own clothes, own posture. Nobody may mistake the two, not even as a dark outline.",
+  "size": "The player stands 2 metres in front of this person in talks and reads the face for several sentences, and walks up from 20 metres: the outline and the main colours must tell from afar who it is. Texture as JPEG of at most 1024 x 1024 and 260 KB; the whole file under 500 KB.",
+  "thin": "10 mm",
+  "gap": "4 mm",
+  "triangles": 3500,
+  "keep": "- refs/maren.glb holds the present figure with its skeleton (18 bones) and its 3 motions idle, talk, wave (all loops). Import it, KEEP the armature, the names and rest pose of the bones and all motions exactly as they are, remove its old mesh, and bind your new one to that skeleton (at most 4 weights per corner, smooth weights at shoulders, elbows, hips and knees; nothing tears or collapses in any motion). Same total height as the old figure (1.67 m), joints where the bones are. Name the new mesh 'body', one mesh, one material named 'body'. Export all motions as actions, sampled, so that none is lost or changes its length: at the end compare names and lengths with the reference by reading both files.\n- refs/*.py are the scripts with which the hero was made (keeping skeleton and motions, checking, baking, the sheet). Take over what helps; the shapes must be new.",
+  "sheet": ", and below it the face large and five moments of the motions: idle, talk (two moments), wave (two moments)",
+  "refs": [
+    "bramblepost/assets/maren.glb",
+    "art-tool/models/courier/concept.png",
+    "art-tool/build/codex-model/courier/out/sheet.png",
+    "art-tool/models/courier/preserve.py",
+    "art-tool/models/courier/inspectglb.py",
+    "art-tool/models/courier/checks.py",
+    "art-tool/models/courier/bake.py",
+    "art-tool/models/courier/rig.py",
+    "art-tool/models/courier/packing.py",
+    "art-tool/models/courier/sheet.py"
+  ]
+}
