@@ -7,6 +7,7 @@ import { BLUE, clamp, CREAM, easeBack, easeIn, GOLD, GREEN, GREY, Group, INK, L,
 import { belt, brick, COATS, door, drum, honey, look, pit, puddle, tape, towel, train, type Part } from './look';
 import { Panel, progress, room, showHelp, startMusic, total } from './pieces';
 import { after, BOX, pointsOf, POWERS, shoot, SPARE, starsOf, startOf, step, STEP, trainAt, TURNS, type Box, type Coat, type Roll } from './rules';
+import { hear } from './sounds';
 
 const HUD_Y = 622;
 /** A pull this long is the hardest shot. */
@@ -22,7 +23,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
   const index = (data as { hole: number }).hole;
   const hole = HOLES[index - 1];
   const saved = progress(ctx);
-  const sound = (name: string, volume = 1, rate = 1): void => ctx.audio.play(name, { volume: volume, rate: rate });
+  const sound = (name: string, volume = 1, rate = 1): void => hear(ctx, name, { volume: volume, rate: rate });
   let state = startOf(hole);
   let strokes = 0;
   let limit = hole.par + SPARE;

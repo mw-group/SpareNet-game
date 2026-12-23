@@ -16,7 +16,7 @@ let musicOn = false;
 export function startMusic(ctx: Ctx): void {
   if (musicOn) return;
   musicOn = true;
-  ctx.audio.music('toys', { volume: 0.3 });
+  ctx.audio.music('toys', { volume: 0.45 });
 }
 
 /** The playroom carpet under every course and list. */
