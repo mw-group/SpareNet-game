@@ -1,0 +1,137 @@
+{
+ "style": "",
+ "items": [
+  {
+   "name": "btn-main",
+   "file": "assets/img/btn-main.png",
+   "size": [
+    340,
+    76
+   ],
+   "plain": true,
+   "prompt": "A long low button plate cut from one thick boat plank, painted in warm coral red (#e4614a, a little deeper below), the paint softly worn along the rounded edges so that pale wood shows, one small round bronze nail at each corner. Hand-painted storybook game interface art, real material with fine brush texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+   "skin": [
+    34,
+    26,
+    34,
+    26
+   ],
+   "density": 3
+  },
+  {
+   "name": "panel",
+   "file": "assets/img/panel.png",
+   "size": [
+    480,
+    480
+   ],
+   "plain": true,
+   "prompt": "A square panel of cream sailcloth (#fbf1da), very calm and plain in the middle, its hem folded over all round and held by a thin twisted light brown rope, one small bronze eyelet at each corner. Hand-painted storybook game interface art, real material with fine brush texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+   "skin": [
+    54,
+    54,
+    54,
+    54
+   ],
+   "density": 2
+  },
+  {
+   "name": "ic-crops",
+   "file": "assets/img/ic-crops.png",
+   "plain": true,
+   "prompt": "Twelve different vegetables and fruits in reading order. Row 1: two small red radishes with green leaves; three open green pea pods; one red strawberry; two green cucumbers. Row 2: one red tomato; one round green striped melon; two brown forest mushrooms; one purple sweet potato cut so that yellow flesh shows. Row 3: one orange pumpkin; two white and green leeks; one bunch of dark green spinach; one round pale green cabbage. Each cell holds a different object, all drawn at the same size in the same hand: hand-painted storybook game icons, rounded friendly shapes, warm clear colours, a thin darker outline, soft light from above, clear at small size. Original design. Only the objects on a transparent background, no text, no letters, no people, no scenery, no frames, no plates.",
+   "sheet": {
+    "cols": 4,
+    "rows": 3,
+    "cell": [
+     64,
+     64
+    ],
+    "baseline": 4
+   },
+   "density": 3
+  },
+  {
+   "name": "ic-goods",
+   "file": "assets/img/ic-goods.png",
+   "plain": true,
+   "prompt": "Twelve different things in reading order. Row 1: three weathered driftwood planks tied together; three grey round stones; one coil of light brown rope; three pieces of smooth sea glass in green and blue. Row 2: one pair of cream clams; one small red crab; one bunch of olive green kelp; two oranges with a leaf. Row 3: one thick bronze coin with an empty middle; one red heart of felt; one tin watering can in light blue; one small bronze bell. Each cell holds a different object, all drawn at the same size in the same hand: hand-painted storybook game icons, rounded friendly shapes, warm clear colours, a thin darker outline, soft light from above, clear at small size. Original design. Only the objects on a transparent background, no text, no letters, no people, no scenery, no frames, no plates.",
+   "sheet": {
+    "cols": 4,
+    "rows": 3,
+    "cell": [
+     64,
+     64
+    ],
+    "baseline": 4
+   },
+   "density": 3
+  },
+  {
+   "name": "ic-fish",
+   "file": "assets/img/ic-fish.png",
+   "plain": true,
+   "prompt": "Twelve different sea animals in reading order, every fish seen from the side with its head to the left. Row 1: a small sandy brown goby; a slim silver blue horse mackerel; a stout reddish brown rockfish with a spiny fin; a flat brown flounder. Row 2: a pink sea bream; a blue flying fish with long wing fins; a small orange octopus; a pale pink squid. Row 3: a blue green mackerel with dark stripes; a big silver fish with one yellow stripe; a small yellow seahorse; a round shining pale moonlight blue fish. Each cell holds a different object, all drawn at the same size in the same hand: hand-painted storybook game icons, rounded friendly shapes, warm clear colours, a thin darker outline, soft light from above, clear at small size. Original design. Only the objects on a transparent background, no text, no letters, no people, no scenery, no frames, no plates.",
+   "sheet": {
+    "cols": 4,
+    "rows": 3,
+    "cell": [
+     64,
+     64
+    ],
+    "baseline": 4
+   },
+   "density": 3
+  },
+  {
+   "name": "btn-side",
+   "file": "assets/img/btn-side.png",
+   "size": [
+    340,
+    76
+   ],
+   "plain": true,
+   "prompt": "A long low button plate cut from one thick boat plank, painted in deep sea blue (#2f7f9c, a little deeper below), the paint softly worn along the rounded edges so that pale wood shows, one small round bronze nail at each corner. Hand-painted storybook game interface art, real material with fine brush texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+   "skin": [
+    34,
+    26,
+    34,
+    26
+   ],
+   "density": 3
+  },
+  {
+   "name": "plaque",
+   "file": "assets/img/plaque.png",
+   "size": [
+    200,
+    64
+   ],
+   "plain": true,
+   "prompt": "A small long name board of dark blue green painted wood (#1f4a57), rounded corners, a thin rim of light brown twisted rope, very calm and plain in the middle. Hand-painted storybook game interface art, real material with fine brush texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+   "skin": [
+    22,
+    20,
+    22,
+    20
+   ],
+   "density": 3
+  },
+  {
+   "name": "ic-curios",
+   "file": "assets/img/ic-curios.png",
+   "plain": true,
+   "prompt": "Twelve different small old things washed up by the sea, in reading order. Row 1: a corked green bottle with a rolled paper inside; a tiny rusty red tin car; one big blue coat button; a small brass compass. Row 2: a white teacup with a blue rim and a chip; a wooden whistle on a string; an old brown photograph curled at the edges, its picture faded to nothing; a small iron key. Row 3: a glass marble with a yellow swirl; one old brown boot; a small plate of bronze with one broken end; a small wooden mallet. Each cell holds a different object, all drawn at the same size in the same hand: hand-painted storybook game icons, rounded friendly shapes, warm clear colours, a thin darker outline, soft light from above, clear at small size. Original design. Only the objects on a transparent background, no text, no letters, no people, no scenery, no frames, no plates.",
+   "sheet": {
+    "cols": 4,
+    "rows": 3,
+    "cell": [
+     64,
+     64
+    ],
+    "baseline": 4
+   },
+   "density": 3
+  }
+ ]
+}

@@ -1,0 +1,325 @@
+// The island on the screen: ground, water, houses, plants, people, light and weather. Reads the rules, never changes them.
+import type { Ctx, Vec2 } from '../../../engine/api/core';
+import type { Emitter, Fx, ParticleDef } from '../../../engine/api/fx';
+import { stage3d, type Part, type Stage3D, type Thing } from '../../../engine/api/stage3d';
+import { PEOPLE, STUFF, type Who } from './data';
+import { FIGURE, H, LIGHT, W, isDark, moodOf } from './look';
+import { BEDS, BRIDGE, DRIFT, FRUITS, GROWTH, PIER, PLACES, SHELLS, Ways, ground, type PlaceId, type Spot } from './map';
+import type { Isle } from './rules';
+
+const RAD = Math.PI / 180;
+export const turnTo = (dx: number, dz: number): number => Math.atan2(dx, dz) / RAD;
+const near = (a: number, b: number): number => ((((b - a) % 360) + 540) % 360) - 180;
+
+export const LAMPS: Spot[] = [{ x: 1.9, z: -15.4 }, { x: -1.7, z: -9.6 }, { x: 4.7, z: -5.9 }, { x: -4.8, z: -6 }, { x: 2.1, z: 2.2 }, { x: -3.6, z: 4.8 }, { x: 4.6, z: 9.4 }, { x: 10.8, z: 13 }];
+export const BENCHES: (Spot & { turn: number })[] = [{ x: -2.6, z: -14.2, turn: 180 }, { x: 2.7, z: 5.6, turn: 180 }, { x: 8.6, z: 13.2, turn: 150 }];
+/** Where a building stands, for the bubbles over it. */
+export const SITE_HEIGHT: Partial<Record<PlaceId, number>> = { pier: 1.2, board: 1.2, bell: 1.8, mud: 0.4 };
+
+const RAIN: ParticleDef = { look: 'spark', life: [0.5, 0.7], speed: [900, 1100], angle: 262, spread: 3, size: [40, 40], sizeVary: 0.2, color: '#eaf6ff', alpha: [0, 0.42, 0.42], face: 'flight' };
+const SNOW: ParticleDef = { look: 'dot', life: [6, 8], speed: [70, 130], angle: 262, spread: 26, size: [9, 9], sizeVary: 0.5, color: '#ffffff', alpha: [0, 0.9, 0.9, 0] };
+const LEAF: ParticleDef = { look: 'leaf', life: [4, 6], speed: [130, 200], angle: 196, spread: 24, size: [18, 18], sizeVary: 0.4, color: ['#a9c94f', '#e0a83c', '#ffc2d6'], pickColor: true, alpha: [0, 1, 1, 0], spin: [40, 120] };
+export const TWINKLE: ParticleDef = { look: 'star', count: 1, life: 1.4, size: [4, 26], color: '#fffbe0', alpha: [0, 0.95, 0], sizeVary: 0.1 };
+export const RIPPLE: ParticleDef = { look: 'ring', count: 1, life: 1.5, size: [10, 64], grow: 'out', color: '#ffffff', alpha: [0.6, 0], sizeVary: 0.1 };
+
+interface Crop { bed: Thing; plant: Thing; key: string }
+export class Walker {
+  path: Spot[] = [];
+  x: number; z: number; y = 0;
+  turn = 180;
+  /** Direction to turn to while standing. */
+  want: number | null = null;
+  /** A clip that runs once, or as long as it is asked for. */
+  clip = '';
+  private once = 0;
+  moving = false;
+  constructor(readonly thing: Thing, private ways: Ways, at: Spot, private speed: number, readonly shadow: Thing) { this.x = at.x; this.z = at.z; this.y = ways.height(at.x, at.z); }
+  act(clip: string, seconds: number): void { this.once = seconds; this.thing.play(clip, { loop: false, restart: true, fade: 0.1 }); }
+  face(at: Spot): void { this.want = turnTo(at.x - this.x, at.z - this.z); }
+  /** `push` is the direction of a stick, in the world. */
+  step(dt: number, sea: number, push?: Spot): void {
+    const { ways } = this;
+    let left = this.speed * dt, dx = 0, dz = 0;
+    this.moving = false;
+    if (push && Math.hypot(push.x, push.z) > 0.15) {
+      this.path = [];
+      const k = left / Math.max(1, Math.hypot(push.x, push.z));
+      const can = (x: number, z: number): boolean => ways.free(ways.cellAt(x, z), sea);
+      const nx = this.x + push.x * k, nz = this.z + push.z * k;
+      dx = push.x; dz = push.z;
+      if (can(nx, nz)) { this.x = nx; this.z = nz; } else if (can(nx, this.z)) this.x = nx; else if (can(this.x, nz)) this.z = nz;
+      this.moving = true;
+    } else while (this.path.length && left > 0) {
+      const p = this.path[0], d = Math.hypot(p.x - this.x, p.z - this.z);
+      if (d < 1e-3) { this.path.shift(); continue; }
+      const go = Math.min(left, d);
+      dx = p.x - this.x; dz = p.z - this.z;
+      this.x += (dx / d) * go; this.z += (dz / d) * go; left -= go;
+      this.moving = true;
+      if (go === d) this.path.shift();
+    }
+    if (this.moving) { this.want = turnTo(dx, dz); this.once = 0; }
+    if (this.want !== null) this.turn += near(this.turn, this.want) * Math.min(1, dt * 11);
+    const floor = Math.max(ways.height(this.x, this.z), sea - 0.34);
+    this.y += (floor - this.y) * Math.min(1, dt * 14);
+    this.once -= dt;
+    if (this.once <= 0) this.thing.play(this.moving ? 'walk' : this.clip || 'stand', { fade: 0.18, speed: this.moving ? this.speed / 2.5 : 1 });
+    const t = this.thing;
+    t.x = this.x; t.y = this.y; t.z = this.z; t.ry = this.turn;
+    this.shadow.x = this.x; this.shadow.z = this.z; this.shadow.y = this.y + 0.03;
+  }
+}
+
+/** How the picture is taken: where the eye stands from the place it looks at, and how wide. */
+const SHOTS = { walk: [0, 14.6, -13.4, 42], far: [0, 58, -42, 44], talk: [0, 4.6, -8.2, 38], fish: [0, 8.2, -11.5, 42], bell: [0, 5.4, -13.5, 42], title: [-15, 15, -40, 40] } as const;
+export type Shot = keyof typeof SHOTS;
+
+export class View {
+  readonly stage: Stage3D;
+  readonly ways: Ways;
+  readonly hero: Walker;
+  readonly folk = new Map<Who, Walker>();
+  private things = new Map<string, Thing>();
+  private crops: Crop[] = [];
+  private drift: Thing[] = [];
+  private shells: Thing[] = [];
+  private oranges: Thing[] = [];
+  private sea: Thing;
+  private foam: Thing;
+  private vane: Thing | null = null;
+  private glow: Thing;
+  private ring: Thing;
+  readonly buoy: Thing;
+  private line: Thing;
+  private rod: Thing;
+  private can: Thing;
+  private ferry: Thing;
+  ferryOut = 0; // metres the ferry has gone away
+  private grow: { thing: Thing; age: number }[] = [];
+  private weather: Emitter | null = null;
+  private twinkle = 0;
+  private time = 0;
+  private built = '';
+  private cam = { x: 0, y: 0, z: 0, ex: 0, ey: 14.6, ez: -13.4, fov: 42 };
+  shot: Shot = 'walk';
+  /** What a picture other than 'walk' looks at. */
+  target: { x: number; y: number; z: number } | null = null;
+
+  constructor(private ctx: Ctx, readonly isle: Isle, private fire: Fx, private hour: () => number) {
+    const s = isle.season, st = (this.stage = stage3d(ctx, { ...moodOf(hour(), isle.s.weather, s), light: LIGHT }));
+    const has = (id: string): boolean => isle.has(id);
+    this.ways = new Ways(has);
+    const model = (name: string): string => { st.model('+' + name, [{ kind: 'glb', name }]); return '+' + name; };
+    st.model('+land', [{ kind: 'glb', name: 'land' + s }]);
+    st.add('+land');
+    // Everything that grows, in one piece; shadows under it in another.
+    const green: Part[] = [], shade: Part[] = [];
+    const dark = (x: number, z: number, r: number): void => { shade.push({ kind: 'cylinder', radius: r, height: 0.004, at: [x, ground(x, z) + 0.05, z], color: '#24365022', sides: 14, bright: true }); };
+    for (const [kind, x, z, size] of GROWTH) {
+      const name = kind === 'leaf' || kind === 'bush' ? kind + s : kind === 'pine' ? (s === 3 ? 'pine3' : 'pine0') : kind;
+      green.push({ kind: 'glb', name, at: [x, ground(x, z) - 0.02, z], turn: [0, (x * 73 + z * 41) % 360, 0], scale: size * (kind === 'leaf' ? 1.25 : kind === 'pine' ? 1.2 : 1) });
+      if (kind !== 'reed') dark(x, z, (kind === 'leaf' ? 1.1 : kind === 'pine' ? 0.95 : 0.65) * size);
+    }
+    for (let i = 0; i < 130; i++) {
+      const x = -15 + ((i * 37.7) % 31), z = -14 + ((i * 53.3) % 37), y = ground(x, z);
+      if (y > 0.75 && !this.nearPath(x, z)) green.push({ kind: 'glb', name: 'tuft' + s, at: [x, y, z], turn: [0, i * 47, 0], scale: 0.8 + (i % 5) * 0.1 });
+    }
+    st.model('green', green); st.add('green');
+    for (const [id, r] of [['hut', 2.3], ['oto', 1.9], ['shed', 1.6]] as const) dark(PLACES[id].x, PLACES[id].z, r);
+    st.model('shade', shade, 'clear'); st.add('shade');
+    // Water: one clear sheet, a second a hand higher that only shows as a light line along the shore, and the deep below.
+    st.model('sea', [{ kind: 'box', size: [120, 0.001, 120], at: [-6, 0, 0], color: '#4cc3dd70', bright: true }], { paint: 'clear', cut: 6 });
+    st.model('foam', [{ kind: 'box', size: [70, 0.001, 70], at: [-8, 0, 0], color: '#ffffff4c', bright: true }], { paint: 'clear', cut: 10 });
+    st.model('deep', [{ kind: 'box', size: [420, 0.1, 420], at: [0, -3.3, 0], color: '#2b8fb8', bright: true }], { paint: 'solid', cut: 14 });
+    st.add('deep'); this.sea = st.add('sea'); this.foam = st.add('foam');
+    st.model('blob', [0.46, 0.36, 0.26].map((radius, i) => ({ kind: 'cylinder', radius, height: 0.002, at: [0, i * 0.004, 0], color: '#1c2c4820', sides: 18, bright: true }) as Part), 'clear');
+    st.model('ring', [{ kind: 'ring', radius: 0.8, thick: 0.07, at: [0, 0.06, 0], color: '#fff2a8', bright: true, sides: 28 }], 'shine');
+    st.model('glows', LAMPS.flatMap((p) => { const y = ground(p.x, p.z); return [{ kind: 'sphere', radius: 0.42, at: [p.x, y + 1.88, p.z], color: '#ffcf7050', bright: true } as Part, ...[1.9, 1.3, 0.7].map((radius, i) => ({ kind: 'cylinder', radius, height: 0.002, at: [p.x, y + 0.07 + i * 0.01, p.z], color: '#ffb84a26', bright: true, sides: 20 }) as Part)]; }), 'glow');
+    this.glow = st.add('glows', { visible: false });
+    this.ring = st.add('ring', { visible: false });
+    this.buoy = st.add(model('buoy'), { visible: false, scale: 1.7 });
+    st.model('line', [{ kind: 'box', size: [0.018, 0.018, 1], at: [0, 0, 0.5], color: '#ffffff', bright: true }]);
+    this.line = st.add('line', { visible: false });
+    // Houses.
+    for (const id of ['hut', 'oto', 'shed', 'board', 'shrine'] as const) { const p = PLACES[id === 'shrine' ? 'islet' : id]; st.add(model(id), { x: p.x, z: p.z, y: ground(p.x, p.z), ry: 180 }); }
+    st.add(model('rowboat'), { x: PLACES.boat.x, y: ground(PLACES.boat.x, PLACES.boat.z) + 0.02, z: PLACES.boat.z, ry: 70 });
+    for (const n of ['pier0', 'pier1', 'bridge', 'well0', 'well1', 'stall', 'guest', 'glass', 'pump', 'vane', 'bath', 'mud0', 'mud1', 'stump', 'frame', 'bell', 'site', 'fruit', 'oranges', 'ferry', 'bibiboat', 'bed0', 'bed1', 'sprout', 'young', 'can', 'rod']) model(n);
+    st.model('lamps', LAMPS.map((p) => ({ kind: 'glb', name: 'lamp', at: [p.x, ground(p.x, p.z), p.z] })));
+    st.model('benches', BENCHES.map((p) => ({ kind: 'glb', name: 'bench', at: [p.x, ground(p.x, p.z), p.z], turn: [0, p.turn, 0] })));
+    this.ferry = st.add('+ferry', { ry: 180, visible: false });
+    for (const [i, b] of BEDS.entries()) {
+      const y = ground(b.x, b.z), k = i < 12 ? 1 : 0.72;
+      this.crops.push({ bed: st.add('+bed0', { x: b.x, y, z: b.z, scale: k, visible: false }), plant: st.add('+sprout', { x: b.x, y: y + 0.02, z: b.z, scale: k, visible: false }), key: '' });
+    }
+    for (const n of [...STUFF, 'curio', 'clam', 'crab', 'kelp']) model('d-' + n);
+    for (const p of DRIFT) this.drift.push(st.add('+d-wood', { x: p.x, y: ground(p.x, p.z), z: p.z, ry: (p.x * 90) % 360, visible: false }));
+    for (const p of SHELLS) this.shells.push(st.add('+d-clam', { x: p.x, y: ground(p.x, p.z), z: p.z, ry: 180, scale: 1.25, visible: false }));
+    // People.
+    const at = this.ways.near(-6.4, -5, -9), spot = at >= 0 ? this.ways.spot(at) : { x: 0, z: -5 };
+    this.hero = new Walker(st.add('hero'), this.ways, spot, 4.3, st.add('blob'));
+    this.rod = st.add('+rod', { parent: this.hero.thing.joint('armR'), x: 0.2, y: -0.33, z: 0.05, rx: 118, visible: false });
+    this.can = st.add('+can', { parent: this.hero.thing.joint('armR'), x: 0.22, y: -0.5, z: 0.12, visible: false });
+    this.hero.y = this.ways.height(spot.x, spot.z);
+    this.refresh();
+    Object.assign(this.cam, { x: this.hero.x, y: this.hero.y + 0.8, z: this.hero.z });
+    this.sky();
+  }
+  private nearPath(x: number, z: number): boolean {
+    if (!this.ways.free(this.ways.cellAt(x, z), -9)) return true;
+    if (Math.abs(x) < 0.9 && z < -4) return true;
+    return BEDS.some((b) => Math.abs(b.x - x) < 1.3 && Math.abs(b.z - z) < 1.3);
+  }
+
+  /** Light and weather, whenever the hour or the weather has changed. */
+  sky(seconds = 0): void {
+    const { isle, fire } = this, w = isle.s.weather;
+    this.stage.mood(moodOf(this.hour(), w, isle.season), seconds);
+    this.glow.visible = isle.has('lamps') && isDark(this.hour());
+    this.weather?.stop(); this.weather = null;
+    if (w === 'rain') this.weather = fire.emitter(RAIN, { x: 40, y: H / 2 + 20, rate: 60, layer: 10, scale: 1 });
+    if (w === 'snow') this.weather = fire.emitter(SNOW, { x: 60, y: H / 2 + 20, rate: 14, layer: 10 });
+    if (w === 'wind') this.weather = fire.emitter(LEAF, { x: W / 2 + 40, y: 100, rate: 1.6, layer: 10 });
+  }
+
+  private put(name: string, model: string | null, at?: Spot & { y?: number; turn?: number }): Thing | null {
+    let t = this.things.get(name) ?? null;
+    if (!model) { if (t) t.visible = false; return t; }
+    if (!t) {
+      t = this.stage.add(model, { x: at!.x, y: at!.y ?? ground(at!.x, at!.z), z: at!.z, ry: at!.turn ?? 180 });
+      this.things.set(name, t);
+      if (this.built) { t.scale(0.01); this.grow.push({ thing: t, age: 0 }); }
+    } else { if (!t.visible && this.built) this.grow.push({ thing: t, age: 0 }); t.visible = true; t.model(model); }
+    return t;
+  }
+  /** Brings the island up to what the rules say: after a repair, a harvest, a new day. */
+  refresh(): void {
+    const { isle, stage } = this, s = isle.s, has = (id: string): boolean => isle.has(id);
+    const key = s.built.join() + '|' + (s.site?.id ?? '');
+    if (key !== this.built) {
+      this.ways.set(has);
+      const pier = { x: PIER.x, y: 0, z: PIER.from, turn: 180 };
+      this.put('pier0', has('pier') ? null : '+pier0', pier); if (has('pier')) this.put('pier1', '+pier1', pier);
+      if (has('bridge')) this.put('bridge', '+bridge', { x: (BRIDGE.from + BRIDGE.to) / 2, y: 0, z: BRIDGE.z, turn: 0 });
+      this.put('well', has('well') ? '+well1' : '+well0', PLACES.well);
+      for (const id of ['stall', 'guest', 'bath'] as const) if (has(id)) this.put(id, '+' + id, PLACES[id]);
+      if (has('glass')) this.put('glass', '+glass', { ...PLACES.glass, z: 5.4 });
+      if (has('pump') && !this.vane) { const p = this.put('pump', '+pump', PLACES.pump)!; this.vane = stage.add('+vane', { parent: p, y: 3.3, z: 0.38 }); }
+      if (has('lamps')) this.put('lamps', 'lamps', { x: 0, y: 0, z: 0, turn: 0 });
+      if (has('benches')) this.put('benches', 'benches', { x: 0, y: 0, z: 0, turn: 0 });
+      this.put('mud', has('raised') ? null : '+mud0', PLACES.mud);
+      this.put('up', has('raised') && !has('frame') ? '+mud1' : null, { x: 8.3, z: 16.6 });
+      this.put('stump', has('frame') ? null : '+stump', PLACES.bell);
+      if (has('frame')) { this.put('frame', '+frame', PLACES.bell); this.put('bell', '+bell', { x: PLACES.bell.x, z: PLACES.bell.z, y: ground(PLACES.bell.x, PLACES.bell.z) + 2.56 }); }
+      if (has('orchard')) FRUITS.forEach((f, i) => { this.put('tree' + i, '+fruit', f); this.oranges[i] ??= stage.add('+oranges', { x: f.x, y: ground(f.x, f.z), z: f.z, ry: 180, visible: false }); });
+      const site = s.site && { pier: 'pier', stall: 'stall', guest: 'guest', well: null, orchard: 'orchard', bath: 'bath', glass: 'glass', pump: 'pump', frame: null, bridge: 'bridge', benches: null, lamps: null, beds: null, raised: null }[s.site.id];
+      const old = this.things.get('site'); if (old) { old.remove(); this.things.delete('site'); }
+      if (site) { const p = PLACES[site as PlaceId]; const t = this.put('site', '+site', p)!; t.x = p.x; t.z = p.z; t.y = ground(p.x, p.z); }
+      if (has('pier')) { this.put('bibiboat', '+bibiboat', { x: -3.2, y: 0, z: -25, turn: 180 }); }
+      this.glow.visible = has('lamps') && isDark(this.hour());
+      this.built = key;
+    }
+    this.crops.forEach((c, i) => {
+      const b = s.beds[i], open = isle.bedOpen(i), g = isle.growth(i), ripe = isle.ripe(i);
+      const plant = !b.crop ? '' : ripe ? 'c-' + b.crop : g < 0.34 ? 'sprout' : 'young', k = `${open}${b.wet && !!b.crop}${plant}`;
+      if (k === c.key) return;
+      c.key = k;
+      c.bed.visible = open; c.bed.model(b.wet && b.crop ? '+bed1' : '+bed0');
+      c.plant.visible = !!plant;
+      if (plant) { stage.model('+' + plant, [{ kind: 'glb', name: plant }]); c.plant.model('+' + plant); this.grow.push({ thing: c.plant, age: 0.15 }); }
+    });
+    this.drift.forEach((t, i) => { const d = s.drift[i]; t.visible = !!d; if (d) t.model('+d-' + ((STUFF as readonly string[]).includes(d) ? d : 'curio')); });
+    this.shells.forEach((t, i) => { const d = s.shells[i]; t.visible = !!d; if (d) t.model('+d-' + d); });
+    this.oranges.forEach((t, i) => { t.visible = isle.fruitReady(i); });
+    for (const w of PEOPLE) {
+      const here = isle.here(w) && !(w === 'maro' && s.whistled);
+      let f = this.folk.get(w);
+      if (here && !f) {
+        const p = this.placeOf(w);
+        f = new Walker(stage.add(FIGURE[w]), this.ways, p, w === 'teo' ? 2.6 : 1.7, stage.add('blob'));
+        f.turn = 180; f.want = p.turn ?? 180; f.y = this.ways.height(p.x, p.z);
+        if (w === 'teo') f.thing.scale(0.76); else if (w === 'oto') f.thing.scale(0.9);
+        this.folk.set(w, f);
+      }
+      if (f) { f.thing.visible = f.shadow.visible = here; }
+    }
+    this.ferry.visible = has('pier') && this.ferryOut < 90;
+  }
+  /** Where somebody likes to be, by hour and tide. */
+  placeOf(w: Who): Spot & { turn?: number; clip?: string } {
+    const h = this.hour(), late = h >= 16 || h < 5, low = this.isle.isLow, { isle } = this;
+    let p: Spot & { turn?: number; clip?: string };
+    if (isle.told('lune4') && !isle.told('bell') && isle.s.day >= 23) p = { oto: { x: 5, z: 15.4 }, maro: { x: 0.8, z: -28 }, bibi: { x: 2.9, z: 15.3 }, teo: { x: 3.9, z: 14.4 }, ines: { x: 8.3, z: 16.4 }, rui: { x: 8.6, z: 14.9 }, pell: { x: 7.4, z: 13.8 }, lune: { x: 6.9, z: 15 } }[w];
+    else switch (w) {
+      case 'oto': p = late && isle.told('oto5') ? { x: 4.4, z: 15.6 } : late ? { x: 1.9, z: 4.6 } : { x: 1.7, z: 4.9 }; break;
+      case 'maro': p = { x: 0.8, z: -28 }; break;
+      case 'bibi': p = { x: -0.8, z: -24.6 }; break;
+      case 'teo': p = low ? { x: -13.4, z: -1.6 } : late ? { x: 1.8, z: -7 } : { x: 3.6, z: -15.6 }; break;
+      case 'ines': p = isle.s.site ? { x: PLACES.shed.x + 1.9, z: -0.2, clip: 'work' } : { x: -9.6, z: 0.7 }; break;
+      case 'rui': p = { x: 4, z: -10.4 }; break;
+      case 'pell': p = low ? { x: -15.6, z: 0.4 } : { x: -11.6, z: -3.6 }; break;
+      case 'lune': p = late ? { x: 0.8, z: -21.8 } : { x: 4.8, z: 7.2 }; break;
+    }
+    const c = this.ways.near(p.x, p.z, this.isle.sea), q = this.ways.spot(c);
+    return Math.hypot(q.x - p.x, q.z - p.z) < 0.6 ? p : { ...p, x: q.x, z: q.z };
+  }
+  /** Shows what the hero holds. */
+  hold(what: 'rod' | 'can' | ''): void { this.rod.visible = what === 'rod'; this.can.visible = what === 'can'; }
+  mark(at: Spot | null, size = 1): void { this.ring.visible = !!at; if (at) { this.ring.x = at.x; this.ring.z = at.z; this.ring.y = Math.max(this.ways.height(at.x, at.z), this.isle.sea) + 0.06; this.ring.scale(size); } }
+  /** The line from the tip of the rod to the float. */
+  cast(on: boolean): void { this.buoy.visible = this.line.visible = on; this.hold(on ? 'rod' : ''); }
+
+  update(dt: number, push?: Spot, still = false): void {
+    const { isle, hero, cam } = this, sea = isle.sea;
+    this.time += dt;
+    this.sea.y = sea; this.foam.y = sea + 0.035 + 0.03 * Math.sin(this.time * 0.9);
+    if (this.vane) this.vane.rz = -(this.time * (isle.s.weather === 'wind' ? 70 : 32)) % 360;
+    hero.step(dt, sea, push);
+    for (const [w, f] of this.folk) {
+      if (!f.thing.visible) continue;
+      if (!still) {
+        const p = this.placeOf(w);
+        if (!f.path.length && Math.hypot(p.x - f.x, p.z - f.z) > 0.9) f.path = this.ways.path(f, p, sea);
+        else if (!f.path.length) { f.clip = p.clip ?? ''; if (Math.hypot(hero.x - f.x, hero.z - f.z) < 3) f.face(hero); else f.want = p.turn ?? 180; }
+      }
+      f.step(dt, sea);
+    }
+    this.ferry.x = 4.2; this.ferry.z = -27.5 - this.ferryOut; this.ferry.y = sea - 0.62;
+    this.ferry.visible = isle.has('pier') && this.ferryOut < 90;
+    const boat = this.things.get('bibiboat'); if (boat) boat.y = Math.max(sea - 0.18, ground(boat.x, boat.z) + 0.02);
+    // New things rise out of the ground, softly and once.
+    this.grow = this.grow.filter((g) => { g.age += dt; const t = Math.min(1, g.age / 0.5), k = 1 - (1 - t) ** 3, full = this.crops.some((c, i) => i >= 12 && c.plant === g.thing) ? 0.72 : 1; g.thing.scale(k * full); return t < 1; });
+    // A twinkle now and then on what lies on the beach.
+    if ((this.twinkle -= dt) < 0 && this.shot === 'walk') {
+      this.twinkle = 0.5;
+      const lying = [...DRIFT.filter((_, i) => isle.s.drift[i]), ...(isle.isLow ? SHELLS.filter((_, i) => isle.s.shells[i]) : [])].filter((p) => Math.hypot(p.x - hero.x, p.z - hero.z) < 11);
+      if (lying.length) { const p = lying[Math.floor(this.time * 2) % lying.length], q = this.stage.toScreen(p.x, ground(p.x, p.z) + 0.35, p.z); if (q) this.fire.burst(TWINKLE, q.x, q.y, { layer: 11 }); }
+      if (hero.moving && hero.y < sea - 0.02) { const q = this.stage.toScreen(hero.x, sea, hero.z); if (q) this.fire.burst(RIPPLE, q.x, q.y, { layer: 9 }); }
+    }
+    // The eye glides after the hero.
+    const [ox, oy, oz, fov] = SHOTS[this.shot], to = this.shot !== 'walk' && this.target ? this.target : { x: hero.x, y: hero.y + 0.8, z: hero.z + 0.6 }, k = 1 - Math.exp(-dt * (this.shot === 'walk' ? 5 : 3.2));
+    cam.x += (to.x - cam.x) * k; cam.y += (to.y - cam.y) * k; cam.z += (to.z - cam.z) * k;
+    cam.ex += (ox - cam.ex) * k; cam.ey += (oy - cam.ey) * k; cam.ez += (oz - cam.ez) * k; cam.fov += (fov - cam.fov) * k;
+    this.stage.view.fov = cam.fov;
+    this.stage.view.look({ x: cam.x + cam.ex, y: cam.y + cam.ey, z: cam.z + cam.ez }, cam);
+    if (this.line.visible) {
+      // The tip of the rod, in front of the hero's hands and above.
+      const a = hero.turn * RAD, from = { x: hero.x + Math.sin(a) * 1.55, y: hero.y + 1.75, z: hero.z + Math.cos(a) * 1.55 }, b = this.buoy;
+      const dx = b.x - from.x, dy = b.y + 0.3 - from.y, dz = b.z - from.z, flat = Math.hypot(dx, dz);
+      Object.assign(this.line, from);
+      this.line.ry = turnTo(dx, dz); this.line.rx = Math.atan2(-dy, flat) / RAD; this.line.scale(1, 1, Math.hypot(flat, dy));
+    }
+  }
+  /** Puts the eye where it belongs at once. */
+  jump(): void { for (let i = 0; i < 4; i++) this.update(1); }
+
+  /** The place of the ground under a point of the screen. */
+  under(p: Vec2): Spot | null {
+    const c = this.cam, k = H / 2 / Math.tan((c.fov * RAD) / 2), l = Math.hypot(c.ex, c.ey, c.ez), f = [-c.ex / l, -c.ey / l, -c.ez / l];
+    // Right and up of the picture; the eye never leans.
+    const rl = Math.hypot(f[0], f[2]), r = [f[2] / rl, 0, -f[0] / rl], u = [(-f[1] * f[0]) / rl, rl, (-f[1] * f[2]) / rl];
+    const d = [0, 1, 2].map((i) => f[i] * k + r[i] * p.x + u[i] * p.y), n = Math.hypot(d[0], d[1], d[2]);
+    const at = [c.x + c.ex, c.y + c.ey, c.z + c.ez];
+    for (let t = 2; t < 140; t += 0.25) { const x = at[0] + (d[0] / n) * t, y = at[1] + (d[1] / n) * t, z = at[2] + (d[2] / n) * t; if (y <= Math.max(this.ways.height(x, z), this.isle.sea - 0.1)) return { x, z }; }
+    return null;
+  }
+}

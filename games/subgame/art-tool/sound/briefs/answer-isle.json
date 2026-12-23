@@ -1,0 +1,193 @@
+{
+ "title": "Answer Isle",
+ "game": "A quiet 3D game about living on a tiny island, ten minutes a day. You plant and harvest, fish from the pier, search the beach at low tide, mend what is broken, and little by little people come: an old woman who once rang the bell, a ferry captain, a trader, a boy, a carpenter, a cook, a woman who measures the tide, a piano tuner who lost her hearing on one side. Every evening the ferry whistles in passing, as if it asked whether anyone is there. At first nobody answers. In the end the old bell does.",
+ "player": "Somebody who comes home tired and wants ten good minutes. Often on a phone, often in the evening. Nothing here hurries or punishes, and the sound must never do so either.",
+ "mood": "Sea air, warm wood, slow talk, dry humour, a little old sadness that is getting better.",
+ "music": [
+  {
+   "name": "isle",
+   "seconds": 120,
+   "what": "Daily life on the island, minutes on end: walking through the garden, down to the beach. Like a sunny morning with nothing urgent. A small tune one could hum, with much room between, so that it does not tire after many days.",
+   "zh": "岛上的日常"
+  },
+  {
+   "name": "title",
+   "seconds": 60,
+   "what": "The title: the island seen from the sea, and the wish to go there. Quieter than the daily tune, related to it, with the two rising notes of the ferry in it like a question that stays open.",
+   "zh": "标题曲"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "often": "on every button",
+   "what": "You touch a button, a small painted piece of wood.",
+   "zh": "按钮"
+  },
+  {
+   "name": "page",
+   "seconds": 0.3,
+   "often": "now and then",
+   "what": "A line of the story that nobody says. A page is turned.",
+   "zh": "翻页"
+  },
+  {
+   "name": "talk",
+   "seconds": 0.25,
+   "often": "every 3 s in a conversation",
+   "what": "Somebody on the island begins to speak to you: not words, a friendly little sound of a person. Warm, never silly.",
+   "zh": "说话",
+   "count": 4
+  },
+  {
+   "name": "step",
+   "seconds": 0.12,
+   "often": "3 times a second while walking",
+   "what": "The hero walks over grass and sand. Hardly there at all.",
+   "zh": "脚步",
+   "count": 4
+  },
+  {
+   "name": "pick",
+   "seconds": 0.3,
+   "often": "every few seconds",
+   "what": "You pick something up from the beach. A small find, a small joy.",
+   "zh": "捡东西",
+   "count": 3
+  },
+  {
+   "name": "plant",
+   "seconds": 0.4,
+   "often": "every second when several beds are planted",
+   "what": "A seed goes into soft earth.",
+   "zh": "种下",
+   "count": 3
+  },
+  {
+   "name": "water",
+   "seconds": 0.7,
+   "often": "every second when several beds are watered",
+   "what": "Water from a can falls on dry earth, and it drinks.",
+   "zh": "浇水",
+   "count": 2
+  },
+  {
+   "name": "reap",
+   "seconds": 0.4,
+   "often": "every second when several beds are harvested",
+   "what": "You pull a vegetable out of the ground and hold it up.",
+   "zh": "收获",
+   "count": 3
+  },
+  {
+   "name": "coin",
+   "seconds": 0.4,
+   "often": "now and then, several in a row when selling",
+   "what": "A few coins from somebody who was glad to pay.",
+   "zh": "收钱"
+  },
+  {
+   "name": "cast",
+   "seconds": 0.9,
+   "often": "every 20 s while fishing",
+   "what": "The line flies out over the water and the float lands.",
+   "zh": "抛竿"
+  },
+  {
+   "name": "dip",
+   "seconds": 0.5,
+   "often": "every 20 s while fishing",
+   "what": "The float goes under. Now! It must be noticed at once by a dreaming person, but it must not frighten anybody.",
+   "zh": "浮标沉下"
+  },
+  {
+   "name": "hook",
+   "seconds": 0.4,
+   "often": "every 20 s while fishing",
+   "what": "The fish is on the line, the line is tight.",
+   "zh": "上钩"
+  },
+  {
+   "name": "tug",
+   "seconds": 0.45,
+   "often": "every 2 s while a fish fights",
+   "what": "The fish pulls: let go for a moment.",
+   "zh": "鱼在拉",
+   "count": 3
+  },
+  {
+   "name": "catch",
+   "seconds": 1.2,
+   "often": "every 30 s while fishing",
+   "what": "The fish comes out of the water and it is yours.",
+   "zh": "钓到"
+  },
+  {
+   "name": "slip",
+   "seconds": 0.7,
+   "often": "now and then",
+   "what": "It got away. A smile, no reproach.",
+   "zh": "溜走"
+  },
+  {
+   "name": "build",
+   "seconds": 1.1,
+   "often": "a few times a day",
+   "what": "You start to mend something old, with wood and simple tools.",
+   "zh": "动手修"
+  },
+  {
+   "name": "done",
+   "seconds": 2.4,
+   "often": "a few times a day",
+   "what": "Something that was broken for years stands again. The island is a little more alive.",
+   "zh": "修好了"
+  },
+  {
+   "name": "heart",
+   "seconds": 1.0,
+   "often": "a few times a day",
+   "what": "Somebody has told you a piece of their life and trusts you a little more.",
+   "zh": "更亲近"
+  },
+  {
+   "name": "tide",
+   "seconds": 2.5,
+   "often": "every 8 minutes",
+   "what": "The sea has drawn back and left things on the sand. An invitation to go and look.",
+   "zh": "退潮"
+  },
+  {
+   "name": "ferry",
+   "seconds": 2.6,
+   "often": "once a day, in the evening",
+   "what": "The ferry passes far out and whistles two notes, the second one higher. It is a question: is anyone there? Lonely and kind. The most important sound of the story.",
+   "zh": "渡轮鸣笛"
+  },
+  {
+   "name": "answer",
+   "seconds": 1.2,
+   "often": "once a day, one after the other",
+   "what": "Somebody on the island answers the ferry with whatever is at hand. Eight different people, eight quite different and slightly wrong voices, funny and touching together: a kitchen pot, a mallet on a shed, nine ladles, a small whistle, an old woman calling, a boat horn, a boy with a tin can, a low sung note.",
+   "zh": "岛上的回应",
+   "count": 8
+  },
+  {
+   "name": "bell",
+   "seconds": 6.0,
+   "often": "once, at the end of the story, then every evening",
+   "what": "After twenty-two years in the mud the great bell on the hill speaks again: one low, wide, calm word that goes out over the sea in the fog. It must give goose bumps, and then ring away for a long time.",
+   "zh": "大钟"
+  },
+  {
+   "name": "waves",
+   "seconds": 12.0,
+   "often": "all the time, very quiet under everything",
+   "what": "A calm sea on a small beach, heard from the garden.",
+   "zh": "海浪",
+   "loop": true
+  }
+ ],
+ "zh": "回铃岛"
+}
