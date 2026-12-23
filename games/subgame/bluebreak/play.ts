@@ -122,8 +122,8 @@ class Play {
 
   private pause(): void {
     if (this.stopped || this.ended) return;
-    this.stopped = true;
-    pausePanel(this.s, () => { this.stopped = false; }, this.f);
+    this.stopped = true; this.s.ctx.platform.mayLeave(true);
+    pausePanel(this.s, () => { this.stopped = false; this.s.ctx.platform.mayLeave(false); }, this.f);
   }
 
   // ───────── Hands ─────────
