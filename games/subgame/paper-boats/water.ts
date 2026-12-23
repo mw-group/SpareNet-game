@@ -63,7 +63,7 @@ export class Water {
       this.hulls.push({ crew, act: null, jolt: 9, from: 1, draft: 0, pull: 0, ahead: false, joint, paper, dream, tilt: 0, dip: 0, hop: 0, y: 0, foam: 0, stage: 0 });
     });
     this.arrows = eyes.map((i) => s.add('arrow' + i));
-    for (let i = 0; i < 44 * eyes.length; i++) this.streaks.push({ thing: s.add('streak'), s: -99, x: 0 });
+    for (let i = 0; i < 15 * eyes.length; i++) this.streaks.push({ thing: s.add('streak' + (i % 3)), s: -99, x: 0 });
   }
 
   /** Put a model on the water at s, x. `along` turns it with the stream. */
@@ -145,7 +145,7 @@ export class Water {
       if (q.s < me.s - 8 || q.s > me.s + 60) {
         q.s = me.s + (q.s < -50 ? random.range(-6, 58) : random.range(45, 58));
         const m = markAt(t, q.s);
-        q.x = random.chance(0.6) ? m.flow + random.range(-1.2, 1.2) : random.range(-m.half + 0.5, m.half - 0.5);
+        q.x = random.chance(0.6) ? m.flow + random.range(-1.2, 1.2) : random.range(-m.half + 1.4, m.half - 1.4);
         q.thing.scale(1, 1, 0.5);
       }
       const m = markAt(t, q.s), v = flowAt(m, q.x);
