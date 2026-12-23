@@ -557,9 +557,10 @@ export class Play {
   }
   private pause(): void {
     if (this.asking) return;
-    const s = this.s, p = (this.panel = new Panel(s, 520, 470, s.say('paused'))), shut = (): void => { p.close(); this.panel = null; };
+    const s = this.s, p = (this.panel = new Panel(s, 520, 470, s.say('paused'))), leave = (on: boolean): void => this.ctx.platform.mayLeave(on), shut = (): void => { p.close(); this.panel = null; leave(false); };
+    leave(true);
     p.button(0, 70, 320, 78, s.say('go'), 'red', 'go', shut);
-    p.button(0, -26, 320, 78, s.say('settings'), 'green', 'settings', () => { shut(); this.panel = settings(s, () => { const f = prefsOf(this.ctx); this.v.dress(f.cloth, f.cue); }, () => { this.panel = null; }); });
+    p.button(0, -26, 320, 78, s.say('settings'), 'green', 'settings', () => { shut(); leave(true); this.panel = settings(s, () => { const f = prefsOf(this.ctx); this.v.dress(f.cloth, f.cue); }, () => { this.panel = null; leave(false); }); });
     p.button(0, -122, 320, 78, s.say('leave'), 'gold', 'leave', () => { shut(); this.leave(); });
   }
   private leave(): void { this.ctx.save.set('table', ''); this.room?.leave(); this.ctx.goto('title', this.puzzle ? 'puzzles' : 'home'); }
