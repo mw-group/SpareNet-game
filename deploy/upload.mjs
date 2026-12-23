@@ -15,6 +15,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { contentType, worthPacking } from './shared/mime.ts';
+import { WRANGLER } from './shared/wrangler.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -26,6 +27,7 @@ const game = args[0];
 const valid = (id) => /^[a-z0-9][a-z0-9-]{0,63}$/.test(id ?? '');
 
 function fail(message) { console.error('upload: ' + message); process.exit(1); }
+if (!WRANGLER) fail('wrangler was not found. Run "npm install" in deploy/ first.');
 if (!valid(game) || (wanted !== undefined && !valid(wanted))) fail('usage: node upload.mjs <game> [--version <name>] [--dir <folder>]; names use a-z, 0-9 and "-"');
 const source = resolve(dir ?? join(here, '..', 'dist', game));
 if (!existsSync(join(source, 'index.html'))) fail(`${source} has no index.html. Build the game first.`);
@@ -37,7 +39,7 @@ const ATTEMPTS = 3;
 const PACKING = '1';
 
 const wrangler = (list) => {
-  const r = spawnSync(join(here, 'node_modules', '.bin', 'wrangler'), [...list, ...target], { cwd: join(here, 'play'), encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  const r = spawnSync(WRANGLER, [...list, ...target], { cwd: join(here, 'play'), encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
   if (r.error) fail(r.error.message);
   return { ok: r.status === 0, text: r.stdout ?? '', out: (r.stdout ?? '') + (r.stderr ?? '') };
 };
