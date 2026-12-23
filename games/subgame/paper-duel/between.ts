@@ -1,9 +1,9 @@
 // Paper Duel, the scenes between battles: choosing a card, the quiet desk, the deck.
 
 import type { Ctx } from '../../../engine/api/core';
-import { BLUE, CREAM, GOLD, Group, INK, L, RED, Stage } from './kit';
+import { BLUE, CREAM, GOLD, Group, INK, L, PLUM, RED, Stage } from './kit';
 import { look } from './look';
-import { BROWN, DARK_WOOD, deskTop, follow, makeCard, PLUM, road, startMusic, STRIP } from './pieces';
+import { deskTop, follow, makeCard, road, startMusic } from './pieces';
 import { costOf, HEART, REST, type Run } from './rules';
 import { cardName, cardText, wrap } from './words';
 
@@ -13,10 +13,9 @@ export function offerScene(ctx: Ctx, data?: unknown): void {
   const run = data as Run;
   deskTop(s);
   road(s, run);
-  s.text(0, 520, s.say('offer'), 52, CREAM, L.hud);
-  s.text(0, 450, `${s.say('heart')} ${run.heart} / ${HEART}   ·   ${s.say('score', run.score)}`, 28, DARK_WOOD, L.hud);
-  s.box(0, -190, 666, 156, INK, L.hud, 18);
-  s.box(0, -190, 658, 148, STRIP, L.hud, 15);
+  s.sign(0, 520, s.say('offer'), 54, CREAM, L.hud);
+  s.text(0, 450, `${s.say('heart')} ${run.heart} / ${HEART}   ·   ${s.say('score', run.score)}`, 28, GOLD, L.hud);
+  s.skin('note', 0, -190, 690, 168, L.hud);
   const info = s.text(0, -190, '', 26, INK, L.hud + 1);
   const cards = run.offer!;
   let chosen = 0;
@@ -30,12 +29,12 @@ export function offerScene(ctx: Ctx, data?: unknown): void {
     area.onTap(() => { ctx.audio.play('pick'); chosen = i; mark(); });
     return g;
   });
-  const rings = cards.map((_, i) => s.box(-226 + i * 226, 150, 238, 352, GOLD, L.desk, 24));
+  const rings = cards.map((_, i) => s.box(-226 + i * 226, 150, 232, 340, GOLD, L.desk, 28));
   s.each((dt) => {
     views.forEach((g, i) => {
       g.scale += ((i === chosen ? 1.45 : 1.25) - g.scale) * Math.min(1, dt * 12);
       g.at(-226 + i * 226, 145 + (i === chosen ? 5 : 0));
-      rings[i].alpha = i === chosen ? 0.85 + 0.08 * Math.sin(ctx.time.now * 1.5) : 0;
+      rings[i].alpha = i === chosen ? 0.85 : 0;
     });
   });
   mark();
@@ -50,15 +49,12 @@ export function deskScene(ctx: Ctx, data?: unknown): void {
   const run = data as Run;
   deskTop(s);
   road(s, run);
-  // A lamp's light on the wood.
-  s.dot(0, 60, 350, '#ffe7ae', L.back + 1).alpha = 0.22;
-  s.dot(0, 60, 250, '#ffe7ae', L.back + 1).alpha = 0.22;
-  s.text(0, 520, s.say('desk'), 54, CREAM, L.hud);
-  s.text(0, 452, s.say('deskText'), 27, DARK_WOOD, L.hud);
-  const heart = new Group(ctx, look('heart'), -90, 360, L.hud);
+  s.sign(0, 520, s.say('desk'), 56, CREAM, L.hud);
+  s.text(0, 452, s.say('deskText'), 27, GOLD, L.hud);
+  const heart = new Group(ctx, look('heart'), -104, 360, L.hud);
   heart.scale = 0.9;
   heart.refresh();
-  s.text(30, 360, `${run.heart} / ${HEART}`, 42, CREAM, L.hud);
+  s.sign(34, 360, `${run.heart} / ${HEART}`, 42, CREAM, L.hud);
   const rest = (): void => { ctx.audio.play('mend'); run.heart = Math.min(HEART, run.heart + REST); run.at++; follow(ctx, run); };
   const rows: [string, string, string, string, () => void][] = [
     ['rest', 'heart', s.say('rest', Math.min(REST, HEART - run.heart)), RED, rest],
@@ -67,11 +63,10 @@ export function deskScene(ctx: Ctx, data?: unknown): void {
   ];
   rows.forEach(([tag, icon, label, color, fn], i) => {
     const y = 180 - i * 172;
-    s.button(50, y, 480, 124, label, color, L.hud, tag, fn);
-    s.dot(-250, y, 70, BROWN, L.hud + 1);
-    s.dot(-250, y, 64, CREAM, L.hud + 1);
+    s.button(62, y, 470, 116, label, color, L.hud, tag, fn);
+    s.pic('title-sheet', -250, y, L.hud + 1, 0.24);
     const g = new Group(ctx, look(icon), -250, y, L.hud + 2);
-    g.scale = 0.9;
+    g.scale = 1;
     g.refresh();
   });
 }
@@ -81,11 +76,10 @@ export function cardsScene(ctx: Ctx, data?: unknown): void {
   const { run, what } = data as { run: Run; what: 'improve' | 'remove' };
   const better = what === 'improve';
   deskTop(s);
-  s.text(0, 625, s.say(better ? 'pickImprove' : 'pickRemove'), 44, CREAM, L.hud);
+  s.sign(0, 625, s.say(better ? 'pickImprove' : 'pickRemove'), 44, CREAM, L.hud);
   const list = run.deck.filter((c) => !better || !c.up);
   let chosen = -1;
-  s.box(0, -430, 686, 146, INK, L.hud, 18);
-  s.box(0, -430, 678, 138, STRIP, L.hud, 15);
+  s.skin('note', 0, -430, 700, 160, L.hud);
   const info = s.text(0, -430, '', 25, INK, L.hud + 1);
   const mark = (): void => {
     const c = list[chosen];

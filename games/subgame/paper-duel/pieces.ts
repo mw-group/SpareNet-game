@@ -1,15 +1,11 @@
 // Paper Duel, pieces shared by the scenes: the desk, cards, panels, the road, the saved run.
 
 import type { Actor, Ctx } from '../../../engine/api/core';
-import { BLUE, CREAM, GOLD, GREEN, Group, H, INK, L, RED, Stage, W, WOOD } from './kit';
+import { BLUE, BROWN, CREAM, Group, H, INK, RUST, L, PLUM, RED, Stage, W } from './kit';
+import * as FX from './effects';
 import { look } from './look';
 import { cardOf, costOf, ROAD, strengthOf, valueOf, type Card, type Run } from './rules';
 import { cardName } from './words';
-
-export const PLUM = '#6a5a94';
-export const STRIP = '#fff4dc';
-export const BROWN = '#8a5c36';
-export const DARK_WOOD = '#5c3d22';
 
 export interface Progress { open: number; best: number; seen: boolean }
 export const progress = (ctx: Ctx): Progress => ctx.save.get<Progress>('progress', { open: 1, best: 0, seen: false });
@@ -21,19 +17,16 @@ export function startMusic(ctx: Ctx): void {
   ctx.audio.music('desk', { volume: 0.35 });
 }
 
+/** The desk under everything. `wall` adds the night view and the books behind it, where the enemies stand. */
 export function deskTop(s: Stage, wall = false): void {
-  s.box(0, 0, W + 40, H + 40, WOOD, L.back);
-  for (let i = 0; i < 9; i++) s.box(0, -620 + i * 150, W + 40, 4, '#a97547', L.back);
-  for (let i = 0; i < 14; i++) s.box(s.ctx.random.range(-330, 330), -600 + i * 92, s.ctx.random.range(80, 240), 3, '#c79568', L.back, 1);
-  if (!wall) return;
-  s.box(0, 540, W + 40, 420, '#e9dcc3', L.back);
-  s.box(0, 330, W + 40, 12, BROWN, L.back);
-  s.box(0, 316, W + 40, 18, '#00000018', L.back);
+  s.pic('bg-desk', 0, 0, L.back);
+  if (wall) s.pic('bg-shelf', 0, 556, L.back);
+  s.fx.emitter(FX.motes, { x: 0, y: 260, rate: 2, layer: L.desk });
 }
 
 /** Words that move with a group. */
 export function stick(s: Stage, g: Group, x: number, y: number, text: string, size: number, color: string, layer: number): Actor {
-  const a = s.text(0, 0, text, size, color, layer);
+  const a = s.sign(0, 0, text, size, color, layer);
   g.parts.push({ a: a, x: x, y: y, angle: 0 });
   return a;
 }
@@ -51,25 +44,22 @@ export const guards = (c: Card): boolean => c.id === 'frog' || c.id === 'turtle'
 /** A card seen from the front. */
 export function makeCard(s: Stage, c: Card, x: number, y: number, layer: number, tags: string[] = []): Group {
   const def = cardOf(c.id);
-  const band = c.id === 'soggy' ? '#8b98a3' : def.animal ? GREEN : def.rare === 2 ? PLUM : BLUE;
-  const g = new Group(s.ctx, [
-    ['r', 3, -5, CARD_W, CARD_H, '#00000040', 14], ['r', 0, 0, CARD_W, CARD_H, band, 14], ['r', 0, 0, CARD_W - 10, CARD_H - 10, CREAM, 10],
-    ['r', 0, 34, CARD_W - 26, 112, def.rare === 2 ? '#e6daf3' : '#efe6d2', 8],
-  ], x, y, layer, tags);
-  draw(s, g, c.id, 0, 32, 1, layer);
-  g.add(new Group(s.ctx, [['c', -56, 92, 23, INK], ['c', -56, 92, 19, GOLD]], x, y, layer));
-  stick(s, g, -56, 92, String(costOf(c)), 28, INK, layer);
+  const face = c.id === 'soggy' ? 'card-grey' : def.animal ? 'card-green' : def.rare === 2 ? 'card-plum' : 'card-blue';
+  const g = new Group(s.ctx, [['r', 3, -6, CARD_W - 4, CARD_H - 4, '#00000048', 16], ['i', face]], x, y, layer, tags);
+  draw(s, g, c.id, 0, 30, 1.06, layer);
+  g.add(new Group(s.ctx, [['i', 'coin', -54, 90]], x, y, layer));
+  stick(s, g, -54, 90, String(costOf(c)), 27, INK, layer);
   const name = cardName(c, s.lang);
-  stick(s, g, 0, -43, name, Math.min(22, 250 / Math.max(8, name.length * (s.lang === 'en' ? 1 : 1.9))), c.up ? '#b5532a' : INK, layer);
+  stick(s, g, 0, -41, name, Math.min(22, 236 / Math.max(8, name.length * (s.lang === 'en' ? 1.12 : 1.9))), c.up ? RUST : INK, layer);
   const v = valueOf(c);
   if (def.animal) {
-    g.add(new Group(s.ctx, [['r', -33, -82, 52, 36, GREEN, 10], ['r', 33, -82, 52, 36, guards(c) ? BLUE : RED, 10]], x, y, layer));
-    stick(s, g, -33, -82, String(strengthOf(c)), 25, '#ffffff', layer);
-    stick(s, g, 33, -82, v + (c.id === 'rabbit' ? '×2' : ''), 25, '#ffffff', layer);
+    g.add(new Group(s.ctx, [['i', 'tag-green', -30, -78, 58, 36], ['i', guards(c) ? 'tag-blue' : 'tag-red', 30, -78, 58, 36]], x, y, layer));
+    stick(s, g, -30, -77, String(strengthOf(c)), 24, CREAM, layer);
+    stick(s, g, 30, -77, v + (c.id === 'rabbit' ? '×2' : ''), 24, CREAM, layer);
   } else if (c.id !== 'soggy' && c.id !== 'parade' && c.id !== 'weight') {
     const plain = c.id === 'plane' || c.id === 'hat' || c.id === 'glue';
-    g.add(new Group(s.ctx, [['r', 0, -82, 70, 36, band, 10]], x, y, layer));
-    stick(s, g, 0, -82, c.id === 'confetti' ? v + '×4' : c.id === 'unfold' ? '×' + v : (plain ? '' : '+') + v, 25, '#ffffff', layer);
+    g.add(new Group(s.ctx, [['i', def.rare === 2 ? 'tag-red' : 'tag-blue', 0, -78, 76, 38]], x, y, layer));
+    stick(s, g, 0, -77, c.id === 'confetti' ? v + '×4' : c.id === 'unfold' ? '×' + v : (plain ? '' : '+') + v, 24, CREAM, layer);
   }
   g.refresh();
   return g;
@@ -81,7 +71,7 @@ export class Panel {
   private shade: Actor;
   private s: Stage;
 
-  constructor(s: Stage, height: number, title: string, color: string, width = 600) {
+  constructor(s: Stage, height: number, title: string, width = 600) {
     this.s = s;
     this.shade = s.box(0, 0, W + 40, H + 40, '#1d1a24', L.shade);
     this.shade.alpha = 0;
@@ -90,8 +80,8 @@ export class Panel {
     this.shade.onTap(() => undefined);
     const top = height / 2;
     this.parts = [
-      s.box(0, -9, width, height, '#00000055', L.panel, 26), s.box(0, 0, width, height, CREAM, L.panel, 26),
-      s.box(0, top, width - 130, 88, color, L.panel, 22), s.text(0, top, title, s.lang === 'en' ? 40 : 42, '#ffffff', L.panel + 1),
+      s.skin('panel', 0, 0, width, height, L.panel),
+      s.skin('banner', 0, top - 4, width - 60, 108, L.panel), s.sign(0, top + 2, title, s.lang === 'en' ? 40 : 44, CREAM, L.panel + 1),
     ];
   }
 
@@ -110,13 +100,13 @@ export class Panel {
 }
 
 export function showHelp(s: Stage, done: () => void): void {
-  const p = new Panel(s, 800, s.say('help'), BLUE, 660);
+  const p = new Panel(s, 800, s.say('help'), 660);
   const rows: [string, string][] = [['crease', 'help1'], ['crane', 'help2'], ['heart', 'help3'], ['frog', 'help4']];
   const icons = rows.map(([icon, text], i) => {
     const y = 262 - i * 138;
-    p.parts.push(s.dot(-252, y, 52, '#ecdfc5', L.panel), s.text(56, y, s.say(text), s.lang === 'en' ? 23 : 25, INK, L.panel + 1));
-    const g = new Group(s.ctx, look(icon), -252, y, L.panel + 1);
-    g.scale = 0.84;
+    p.parts.push(s.text(62, y, s.say(text), s.lang === 'en' ? 23 : 25, INK, L.panel + 1));
+    const g = new Group(s.ctx, look(icon), -236, y, L.panel + 1);
+    g.scale = 1.06;
     g.refresh();
     return g;
   });
@@ -132,16 +122,15 @@ export function follow(ctx: Ctx, run: Run): void {
 
 export const battlesDone = (at: number): number => ROAD.slice(0, at).filter((r) => r.stop === 'fight').length;
 
-/** The road along the top: one mark for every stop. */
+/** The road along the top: one paper mark for every stop. */
 export function road(s: Stage, run: Run, y = 640): void {
-  s.box(0, y, W, 72, '#d8c6a4', L.hud);
-  const wide = (ROAD.length - 1) * 50;
-  s.box(-30, y, wide, 4, BROWN, L.hud, 2);
+  s.box(0, y, W, 76, '#1a1210', L.hud - 1).alpha = 0.55;
+  const wide = (ROAD.length - 1) * 52;
+  s.box(-32, y, wide, 3, '#c99a4a', L.hud - 1, 1);
   ROAD.forEach((r, i) => {
-    const color = i === run.at ? RED : i < run.at ? BROWN : '#f7efdd';
-    const size = r.tier === 4 ? 32 : 23;
-    const x = -30 - wide / 2 + i * 50, angle = r.stop === 'fight' ? 45 : 0;
-    s.box(x, y, size + 6, size + 6, BROWN, L.hud, 4, angle);
-    s.box(x, y, size, size, color, L.hud, 3, angle);
+    const x = -32 - wide / 2 + i * 52;
+    const now = i === run.at;
+    const mark = s.pic(now ? 'aim-hit' : r.tier === 4 ? 'aim-cut' : r.stop === 'fight' ? 'fold' : 'coin', x, y, L.hud, now ? 0.68 : r.tier === 4 ? 0.66 : r.stop === 'fight' ? 0.72 : 0.56);
+    if (i < run.at) mark.alpha = 0.4;
   });
 }

@@ -2,7 +2,8 @@
 //
 // rules.ts    cards, enemies, battles and runs, without any drawing
 // words.ts    every word in English, Japanese and Chinese
-// look.ts     cards and enemies drawn from shapes, replaced one by one by pictures
+// look.ts     every picture with its size on screen
+// effects.ts  particles for every event
 // kit.ts      colours, animation and buttons
 // pieces.ts   the desk, cards, panels and the saved run
 // fight.ts    the battle scene
@@ -12,9 +13,10 @@
 import { defineGame, type Ctx } from '../../../engine/api/core';
 import { cardsScene, deskScene, offerScene } from './between';
 import { fightScene } from './fight';
-import { BLUE, clamp, CREAM, easeBack, easeOut, GOLD, GREEN, Group, H, INK, L, RED, Stage, W } from './kit';
+import * as FX from './effects';
+import { BLUE, BROWN, clamp, CREAM, easeBack, easeOut, GOLD, GREEN, Group, H, INK, L, PLUM, RED, Stage, W } from './kit';
 import { IMAGES, look } from './look';
-import { battlesDone, DARK_WOOD, deskTop, follow, PLUM, progress, showHelp, startMusic } from './pieces';
+import { battlesDone, deskTop, follow, progress, showHelp, startMusic } from './pieces';
 import { LEVELS, newRun, type Run } from './rules';
 
 function titleScene(ctx: Ctx): void {
@@ -25,21 +27,18 @@ function titleScene(ctx: Ctx): void {
   const run = ctx.save.get<Run | null>('run', null);
 
   // A sheet of paper with the animals standing on it.
-  s.box(10, 200, 620, 560, '#00000022', L.desk, 6, -2);
-  s.box(0, 210, 620, 560, CREAM, L.desk, 6, -2);
-  s.box(0, 210, 616, 2, '#e2d8c2', L.desk, 0, -2);
-  s.box(0, 210, 2, 556, '#e2d8c2', L.desk, 0, -2);
+  s.pic('title-sheet', 0, 200, L.desk, 1.08);
   const cast: [string, number, number, number][] = [['dragon', 0, 150, 2.2], ['crane', -195, 150, 1.6], ['fox', 200, 120, 1.6], ['frog', -115, 5, 1.3], ['butterfly', 205, 255, 1], ['rabbit', 95, 0, 1.25]];
   cast.forEach(([name, x, y, scale], i) => {
     const g = new Group(ctx, look(name), x, y, L.beast);
     g.scale = scale;
-    s.each(() => { g.angle = 2 * Math.sin(ctx.time.now + i); g.at(x, y + 4 * Math.sin(ctx.time.now * 1.2 + i * 1.3)); });
+    // They breathe, one after the other, slowly enough not to pull at the eye.
+    s.each(() => { g.at(x, y + 3 * Math.sin(ctx.time.now * 0.8 + i * 1.3)); });
   });
   const size = s.lang === 'en' ? 96 : s.lang === 'ja' ? 86 : 122;
-  const back = s.text(4, 402, s.say('title'), size, '#e7b7a8', L.panel);
-  const name = s.text(0, 408, s.say('title'), size, RED, L.panel);
-  void s.run(0.5, (k) => { for (const a of [back, name]) a.scaleX = a.scaleY = Math.max(0.01, easeBack(k)); });
-  s.text(0, 322, s.say('subtitle'), 25, '#7a6a58', L.panel);
+  const name = s.sign(0, 560, s.say('title'), size, CREAM, L.panel);
+  void s.run(0.5, (k) => { name.scaleX = name.scaleY = Math.max(0.01, easeBack(k)); });
+  s.text(0, 400, s.say('subtitle'), 28, BROWN, L.panel);
 
   let level = clamp(run?.level ?? saved.open, 1, saved.open);
   const start = (): void => {
@@ -50,14 +49,14 @@ function titleScene(ctx: Ctx): void {
     if (saved.seen) start();
     else showHelp(s, () => { saved.seen = true; ctx.save.set('progress', saved); start(); });
   };
-  let y = -160;
+  let y = -180;
   if (run) { s.button(0, y, 440, 100, s.say('resume'), RED, L.panel, 'resume', () => follow(ctx, run)); y -= 118; }
   s.button(0, y, 440, 100, s.say('start'), run ? BLUE : RED, L.panel, 'start', begin);
   y -= 118;
 
   // Levels open one after the other.
-  const ring = s.box(0, y, 88, 88, RED, L.hud, 19);
-  const note = s.text(0, y - 68, '', 24, DARK_WOOD, L.panel);
+  const ring = s.box(0, y, 84, 84, GOLD, L.hud, 20);
+  const note = s.text(0, y - 68, '', 24, CREAM, L.panel);
   const mark = (): void => {
     ring.x = -176 + (level - 1) * 88;
     note.setText(s.say('level', level) + (saved.open < LEVELS ? '   ·   ' + s.say('locked', saved.open) : ''));
@@ -65,8 +64,9 @@ function titleScene(ctx: Ctx): void {
   for (let i = 0; i < LEVELS; i++) {
     const x = -176 + i * 88;
     const open = i < saved.open;
-    const face = s.box(x, y, 74, 74, open ? CREAM : '#9c7048', L.hud + 1, 14);
-    s.text(x, y, String(i + 1), 36, open ? INK : '#7d5836', L.hud + 2);
+    const face = s.pic('coin', x, y, L.hud + 1, 1.42);
+    if (!open) face.alpha = 0.35;
+    s.sign(x, y, String(i + 1), 34, INK, L.hud + 2).alpha = open ? 1 : 0.5;
     ctx.world.spawn({ x: x, y: y, tags: ['button', 'level-' + (i + 1)] });
     face.onTap(() => {
       ctx.audio.play(open ? 'tap' : 'nope');
@@ -77,7 +77,7 @@ function titleScene(ctx: Ctx): void {
   y -= 136;
   s.button(-114, y, 212, 76, s.say('help'), PLUM, L.panel, 'help', () => showHelp(s, () => undefined));
   s.button(114, y, 212, 76, s.say('ranking'), PLUM, L.panel, 'ranking', () => ctx.platform.rank.show());
-  s.text(0, 590, s.say('best', saved.best), 30, DARK_WOOD, L.panel);
+  if (saved.best) s.text(0, 650, s.say('best', saved.best), 28, GOLD, L.panel);
 }
 
 /** The end of a run, won or lost. */
@@ -98,21 +98,21 @@ function overScene(ctx: Ctx, data?: unknown): void {
   ctx.platform.event('game_over', { level: run.level, score: run.score });
   ctx.audio.play(won ? 'clear' : 'lose');
 
-  s.box(8, 192, 620, 760, '#00000022', L.desk, 8, 1.5);
-  s.box(0, 200, 620, 760, CREAM, L.desk, 8, 1.5);
-  s.text(0, 500, s.say(won ? 'clear' : 'lost'), s.lang === 'en' ? 46 : 50, won ? RED : PLUM, L.hud);
+  s.skin('panel', 0, 190, 650, 760, L.desk);
+  s.skin('banner', 0, 556, 600, 112, L.desk);
+  s.sign(0, 562, s.say(won ? 'clear' : 'lost'), s.lang === 'en' ? 42 : 48, CREAM, L.hud);
   const names = won ? ['dragon', 'crane', 'fox'] : ['soggy'];
   names.forEach((name, i) => {
     const x = (i - (names.length - 1) / 2) * 190;
     const g = new Group(ctx, look(name), x, 340, L.beast);
-    g.scale = 1.6;
-    s.each(() => { g.at(x, 330 + (won ? 20 * Math.abs(Math.sin(ctx.time.now * 3 + i)) : 0)); });
+    g.scale = 1.7;
+    s.each(() => { g.at(x, 372 + (won ? 5 * Math.sin(ctx.time.now * 1.1 + i) : 0)); });
   });
-  if (won) for (let i = 0; i < 6; i++) ctx.time.after(0.2 + i * 0.35, () => s.spark(ctx.random.range(-240, 240), ctx.random.range(380, 560), [GOLD, RED, BLUE][i % 3], 16, 520, 500));
-  s.text(0, 200, s.say('level', run.level) + (won ? '' : '   ·   ' + s.say('reached', battlesDone(run.at) + 1)), 28, '#7a6a58', L.hud);
-  const line = s.text(0, 120, s.say('score', 0), 60, INK, L.hud);
+  if (won) for (let i = 0; i < 6; i++) ctx.time.after(0.2 + i * 0.6, () => s.fx.burst(FX.confetti, ctx.random.range(-260, 260), 640));
+  s.text(0, 200, s.say('level', run.level) + (won ? '' : '   ·   ' + s.say('reached', battlesDone(run.at) + 1)), 28, BROWN, L.hud);
+  const line = s.sign(0, 130, s.say('score', 0), 60, INK, L.hud);
   void s.run(0.9, (k) => line.setText(s.say('score', Math.round(run.score * easeOut(k)))), 0.2);
-  s.text(0, 55, record ? s.say('record') : s.say('best', saved.best), 30, record ? RED : '#7a6a58', L.hud);
+  s.text(0, 55, record ? s.say('record') : s.say('best', saved.best), 30, record ? RED : BROWN, L.hud);
   if (opened) s.text(0, 0, s.say('opened', saved.open), 32, GREEN, L.hud);
   // The deck that was played, small.
   run.deck.slice(0, 20).forEach((c, i) => {
@@ -139,7 +139,10 @@ const key = (label: string, ...keys: string[]): { kind: 'button'; label: string;
 
 export default defineGame({
   screen: { width: W, height: H, orientation: 'portrait' },
-  assets: { images: IMAGES, sounds: sounds, music: { desk: 'desk.wav' } },
+  assets: {
+    images: IMAGES, sounds: sounds, music: { desk: 'desk.wav' },
+    fonts: { sign: 'sign.ttf', 'sign-zh': 'sign-zh.ttf', body: 'body.ttf' },
+  },
   actions: {
     card1: key('1', 'Digit1'), card2: key('2', 'Digit2'), card3: key('3', 'Digit3'), card4: key('4', 'Digit4'),
     card5: key('5', 'Digit5'), card6: key('6', 'Digit6'), card7: key('7', 'Digit7'), card8: key('8', 'Digit8'),

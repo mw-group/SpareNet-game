@@ -1,6 +1,6 @@
 // What every event of a duel looks like in particles: paper, glue, ink and a little gold.
 // Short, small and bright at the start, then falling or drifting away; nothing flickers.
-import type { ParticleDef } from '../../../../engine/api/fx';
+import type { ParticleDef } from '../../../engine/api/fx';
 
 const PAPER = ['#fffaf0', '#f1e6cf', '#dfe8f7'];
 
