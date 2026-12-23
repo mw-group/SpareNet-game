@@ -175,19 +175,19 @@ class Play {
     if (this.paused || this.over) return;
     const { s, ctx } = this;
     s.browse = true;
-    const close = (): void => { this.paused?.close(); this.paused = null; s.browse = false; };
+    const close = (): void => { this.paused?.close(); this.paused = null; s.browse = false; ctx.platform.mayLeave(false); };
     const p = this.paused = new Panel(s, 560, 470, s.say(this.link ? 'menu' : 'paused'), close);
     p.button(0, 56, 340, 82, s.say('goOn'), 'red', 'go-on', close);
     p.button(0, -42, 340, 76, s.say('title2'), 'wood', 'leave', () => this.leave());
     p.text(0, -140, this.setup.people.length > 1 && !this.link ? s.say('hintDuo') : s.say(this.keys('hintKeys')).replace(/^(.+?(?: {4}|\u3000).+?)(?: {4}|\u3000)/, '$1\n'), 16, DUST, 440);
-    void ctx;
+    ctx.platform.mayLeave(true);
   }
   private leave(): void { const { ctx } = this; if (this.link) { ctx.save.set('yard', ''); this.link.room.leave(); } ctx.goto('title', 'home'); }
   private board: Panel | null = null;
   private end(): void {
     const first = !this.ended; this.ended = true;
     if (this.over < 2.5) return;
-    this.paused?.close(); this.paused = null; this.board?.close();
+    this.paused?.close(); this.paused = null; this.ctx.platform.mayLeave(false); this.board?.close();
     const { s, ctx, setup } = this, sure = this.drive.sure, w = sure.winner, mine = setup.people[this.drive.mine[0]], won = w >= 0 && (setup.mode === 'duo' || w === mine), cup = setup.mode === 'cup', night = setup.night ?? 0;
     s.browse = true;
     const last = cup && won && night === 2;
