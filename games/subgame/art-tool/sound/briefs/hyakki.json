@@ -63,7 +63,8 @@
    "seconds": 0.45,
    "often": "up to 6 times a second",
    "what": "You gather a light that a yokai left. The sweetest of the frequent sounds: the player goes out of his way for it. The five files climb step by step, the game plays them upward while you collect quickly.",
-   "count": 5
+   "count": 5,
+   "rising": true
   },
   {
    "name": "tap",

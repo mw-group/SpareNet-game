@@ -21,7 +21,8 @@
    "seconds": 0.35,
    "often": "up to 6 times a second",
    "what": "You catch a drop of light. The main joy of the game. The six files climb step by step and are played upward in a row of drops.",
-   "count": 6
+   "count": 6,
+   "rising": true
   },
   {
    "name": "step",

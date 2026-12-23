@@ -27,7 +27,8 @@
    "seconds": 0.6,
    "often": "up to 2 times a second",
    "what": "The ball rolls through a bell. A little reward for good steering; six files that climb step by step.",
-   "count": 6
+   "count": 6,
+   "rising": true
   },
   {
    "name": "gold",
