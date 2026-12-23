@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Cut the drawn grounds into the tiles of the game: python3 cut-ground.py   (needs Pillow and NumPy)
 
-ground1.png becomes soil1.png and so on. A tile picture holds 16 columns of 48 shown pixels in five rows: middle, left end (cut in the
+ground1.png becomes soil1.png, and in the colours of RAMPS (dark to light) soil2.png and soil3.png for the other levels. A tile picture holds 16 columns of 48 shown pixels in five rows: middle, left end (cut in the
 even columns, then in the odd ones) and right end (the same) of a piece of ground. The ends have a round shoulder and fall into shade. The surface lies ABOVE shown pixels
 under the upper edge of a tile. Run it again after a ground has been drawn anew.
 """
@@ -13,10 +13,17 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 S, COLS, CELL, ABOVE = 2, 16, 48, 20
 
-for n in (1,):
-    if not os.path.exists(os.path.join(HERE, f'assets/ground{n}.png')):
-        continue
-    im = np.asarray(Image.open(os.path.join(HERE, f'assets/ground{n}.png')).convert('RGBA')).astype(np.float32)
+RAMPS = {
+    2: [(0, '#20242c'), (70, '#3b434f'), (125, '#667382'), (190, '#a9b8c6'), (255, '#eef6ff')],
+    3: [(0, '#24112a'), (70, '#4c2744'), (125, '#7f4a66'), (190, '#e09a9c'), (255, '#ffe6d8')],
+}
+
+for n in (1, 2, 3):
+    im = np.asarray(Image.open(os.path.join(HERE, 'assets/ground1.png')).convert('RGBA')).astype(np.float32)
+    if n in RAMPS:
+        light = im[..., :3] @ np.array([0.3, 0.59, 0.11], np.float32)
+        for i in range(3):
+            im[..., i] = np.interp(light, [v for v, _ in RAMPS[n]], [int(c[1 + 2 * i:3 + 2 * i], 16) for _, c in RAMPS[n]])
     h, w = im.shape[:2]
     filled = (im[..., 3] > 200).mean(axis=1)
     surface = int(np.argmax(filled > 0.5))

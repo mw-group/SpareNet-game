@@ -354,28 +354,32 @@ function tin(ctx: Ctx, style: string, x: number, y: number, width: number, heigh
 // Everything has a look made of shapes. Naming a picture in READY switches that one thing to
 // its file in assets/; the others keep their shapes. art.md lists size and content of each file.
 
-const READY: string[] = [];
+const READY = [
+  'chick_body', 'chick_foot', 'chick_wing', 'chick_key', 'mouse_body', 'beetle_body', 'marble', 'plane', 'crate', 'jack_shut', 'jack_open',
+  'clock_off', 'clock_on', 'music_box', 'sweeper', 'gear', 'key', 'heart', 'lamp', 'wall1', 'wall2', 'wall3', 'far1', 'far2', 'far3',
+  'near1', 'near2', 'near3', 'soil1', 'soil2', 'soil3', 'block',
+];
 
 /** Display size of every picture. The files may be larger, for sharp screens. */
 const SIZE: Record<string, [number, number]> = {
   chick_body: [48, 50], chick_foot: [18, 16], chick_wing: [22, 15], chick_key: [28, 42], mouse_body: [68, 34], beetle_body: [58, 42],
   marble: [40, 40], plane: [96, 40], crate: [48, 48], jack_shut: [58, 40], jack_open: [64, 104],
   clock_off: [60, 76], clock_on: [60, 76], music_box: [220, 100], sweeper: [300, 400], gear: [30, 30], key: [44, 44], heart: [40, 40], lamp: [120, 170],
-  wall1: [1000, 580], wall2: [1000, 580], wall3: [1000, 580], far1: [1680, 460], far2: [1680, 460], far3: [1620, 460], near1: [1680, 330], near2: [1680, 330], near3: [1680, 330],
-  soil1: [48, 152], block: [192, 96],
+  wall1: [1000, 580], wall2: [1000, 580], wall3: [1000, 580], far1: [1259, 366], far2: [1766, 461], far3: [1349, 443], near1: [1519, 324], near2: [1707, 253], near3: [1569, 291],
+  soil1: [48, 170], soil2: [48, 170], soil3: [48, 170], block: [192, 96],
 };
 
 const IMAGES: Record<string, string> = Object.fromEntries(Object.keys(SIZE).filter((n) => READY.includes(n) && !n.startsWith('soil')).map((n) => [n, n + '.png']));
 
-/** Ground: 16 columns in five rows: middle, left ends, right ends. cut-ground.py makes them from ground1.png. */
-const SHEETS: Record<string, SheetDef> = Object.fromEntries(['soil1'].filter((n) => READY.includes(n)).map((n) => [n, {
+/** Ground: 16 columns in five rows: middle, left ends, right ends. cut-ground.py makes them from ground1.png, one colour for each level. */
+const SHEETS: Record<string, SheetDef> = Object.fromEntries(['soil1', 'soil2', 'soil3'].filter((n) => READY.includes(n)).map((n) => [n, {
   file: n + '.png', frameWidth: SIZE[n][0] * 2, frameHeight: SIZE[n][1] * 2,
   anims: Object.fromEntries(Array.from({ length: 80 }, (_, i) => ['g' + i, { frames: [i], fps: 1 }])),
 }]));
 /** The surface lies this far under the upper edge of a ground tile. */
 const TILE_ABOVE = 20;
 /** The flat colours in which the ground tiles of the levels end. */
-const SOIL_END = ['#000001'];
+const SOIL_END = ['#532818', '#343b46', '#41213d'];
 
 /** One column of ground, 48 wide, with its surface at `top`. `end`: 1 the left end of a piece, 2 the right end. */
 function groundTile(ctx: Ctx, theme: number, x: number, top: number, column: number, end = 0): Actor {
@@ -563,11 +567,11 @@ function backdrop(ctx: Ctx, theme: number): (dt: number) => void {
   const drift = (x: number, y: number, layer: number, shape: ShapeDef, k: number, span: number, angle = 0, spin = 0): void => {
     far.push({ a: put(ctx, x, y, layer, shape, angle), x, y, k, span, spin });
   };
-  const strip = (name: string, y: number, layer: number, k: number): boolean => {
+  const strip = (name: string, bottom: number, layer: number, k: number): boolean => {
     if (!IMAGES[name]) return false;
     // Two copies of a wide repeating picture take turns, so there is never a gap.
     for (const i of [0, 1]) {
-      const a = picture(ctx, name, 0, y, layer);
+      const y = bottom + SIZE[name][1] / 2, a = picture(ctx, name, 0, y, layer);
       far.push({ a, x: i * a.width, y, k, span: a.width * 2, spin: 0 });
     }
     return true;
@@ -576,7 +580,7 @@ function backdrop(ctx: Ctx, theme: number): (dt: number) => void {
   if (IMAGES['wall' + n]) fixed.push({ a: picture(ctx, 'wall' + n, 0, 0, -100), x: 0, y: 0 });
   else th.wall.forEach((c, i) => { const top = H / 2 + 20 - i * 105, h = top + H / 2 + 20; pin(0, top - h / 2, -100 + i, rect(W + 40, h, c)); });
 
-  if (!strip('far' + n, -30, -90, 0.15)) {
+  if (!strip('far' + n, -250, -90, 0.15)) {
     if (theme === 0) for (let i = 0; i < 4; i++) {
       // Shelves with toys, and a lamp in every second bay.
       const x = i * 420;
@@ -614,7 +618,7 @@ function backdrop(ctx: Ctx, theme: number): (dt: number) => void {
       }
     }
   }
-  if (!strip('near' + n, -200, -70, 0.45)) for (let i = 0; i < 7; i++) {
+  if (!strip('near' + n, -320, -70, 0.45)) for (let i = 0; i < 7; i++) {
     // Building blocks and balls close by.
     const x = i * 240;
     drift(x, -250, -70, rect(118, 160, th.near, 8), 0.45, 1680);
