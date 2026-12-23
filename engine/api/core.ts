@@ -235,6 +235,13 @@ export interface Input {
   pressed(action: string): boolean;
   /** Whether the button was released in this frame. */
   released(action: string): boolean;
+  /**
+   * How many seconds ago the press of this frame really happened: a key or a touch arrives somewhere between
+   * two frames, and a game that judges timing (rhythm, reaction) wants that moment, not the frame's.
+   * `if (input.pressed('hit')) judge(song.time - input.age('hit'))`. Without a name: the newest finger or
+   * mouse press. 0 when nothing was pressed in this frame, and for gamepads, whose moment the browser does not tell.
+   */
+  age(action?: string): number;
   /** Direction; x and y are each between -1 and 1. */
   stick(action: string): Vec2;
   /**

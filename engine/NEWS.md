@@ -7,6 +7,7 @@
 
 | 提交 | 内容 | 用法 | 验证 |
 |---|---|---|---|
+| 本次提交 | 按键的真实时刻 | `ctx.input.age('hit')`：本帧这次按下实际发生在多少秒之前（按键和触摸总是落在两帧之间）。节奏判定写成 `if (input.pressed('hit')) judge(song.time - input.age('hit'))`。不带名字的 `ctx.input.age()` 是最新一次手指或鼠标按下。本帧没有按下时是 0；手柄也是 0（浏览器不告诉手柄按下的时刻）；屏幕上的虚拟按钮按最近一次触摸算。 | 云端浏览器，games/agecheck：页面卡住 160 毫秒期间按键、点鼠标、触摸，报出的时间差分别是 118、119、138 毫秒（应为约 120），平时 3 到 16 毫秒。真手机没有测。 |
 | 0ce7dd1d | 场景进行中归还内存（开放世界） | `stage.drop(name)`：放掉一个 model()、card() 造出的模型，或一个 assets.models 文件在舞台上准备好的网格和材质。先把显示它的东西全部 remove()，还有一个在场就会抛错；之后名字空出来，model() 可以重造，文件再次 add 时重新准备。`ctx.release(names)`：把已加载的文件数据放掉，只对 assets.models 和 assets.data 有效（图片、声音、字体不动）；放之前会让 3D 舞台先 drop，同样有东西在场就抛错；`await ctx.load([name])` 可以再取回来。大地图按区域加载：区域用到的文件写进 `assets.later`，进区域 `await ctx.load`，离开后 remove、release。 | 云端浏览器，games/modelcheck：有东西在场时 drop 和 release 都抛错；移走后放掉成功，再 add 报没有这个模型；重新 load 后能再放上去，截图看过。释放前后的内存数字没有量。 |
 | 25d9655 | 四人同机 | 动作上的 `player` 现在可以是 1 到 4：`player: 3` 读第三个手柄，`player: 4` 读第四个（按连接顺序）。键盘最多容纳两个人，其余玩家的摇杆写 `keys: 'none'`，按钮不写 keys。`ctx.input.pads` 是当前连接的手柄数（0 到 4；浏览器要等手柄按过一次键才认）。每个玩家各自的第一个摇杆动作对应左摇杆和十字键，按钮按声明顺序对应 A、X、B、Y、RB、LB、RT、LT。触屏按键只画玩家 1 的。 | 云端浏览器，games/padcheck，四个模拟手柄：各管各的玩家、键盘只动玩家 1 和 2、拔掉两个后玩家 3 和 4 停下，7 项通过。真手柄没有测。 |
 | bdcbf42 | 剧情部件（story 模块新增） | `const s = story(ctx)` 原有 `say`、`choose` 不变。新增：`await s.read(text, { title })` 整屏长文本，自动分页，点右侧或按键下一页，点左侧上一页，最后一页后关闭，空行分段；`await s.pick(options, { title, back, dead })` 整屏列表，最多六行，选了 back 返回 -1，dead 里为 true 的行变暗不能选；`s.log` 读过的台词和选过的答案（最新 200 条，纯数据），`s.setLog(list)` 从存档放回，`await s.showLog({ title })` 翻看；`const places = s.slots<T>(3)` 多个存档位，`places.put(i, label, data)`、`places.get(i)` 得到 `{ label, at, data }` 或 null、`places.erase(i)`；`await s.pickSlot(places, { title, back, none, empty: 'dead' })` 让玩家选存档位，读档时用 `empty: 'dead'` 让空位不能选。界面上的字（标题、返回、空位）都由游戏传入。 | 云端浏览器，games/storycheck，鼠标和触屏各 17 项通过，截图看过（英文、中文、日文混排分页）。列表和翻页目前只能点按，不能用键盘或手柄上下移动；覆盖存档前的确认由游戏自己做。 |
@@ -29,9 +30,8 @@
 按打算动手的顺序。做完会移到上面的表里。
 
 1. 3D 开放世界的其余部分（分块地面、远景、大量相同物体、不平地面、昼夜）：等 10 号线程提出具体需要。
-2. 俯视地图：分层、碰撞、镜头，先看现有的 grid 模块够不够。
-3. 按键到本帧的时间差 `ctx.input.age(action)`（节奏游戏想要，不急）。
-4. 切换场景后每帧上传给显卡的数据变多：基础部件、skin、fx 都测过不增长（games 之外的云端测试），需要出问题的游戏指出用了什么别的。
+2. 俯视地图模块：暂时不做。看过各线程的代码，爬塔、RPG、小岛几款都已经用自己的 kit 画地图。需要共用的地图模块（大地图卡、要分层碰撞）的线程请写明地图多大、几层、什么卡。
+3. 切换场景后每帧上传给显卡的数据变多：基础部件、skin、fx 都测过不增长（games 之外的云端测试），需要出问题的游戏指出用了什么别的。
 
 ## 提需求的方式
 

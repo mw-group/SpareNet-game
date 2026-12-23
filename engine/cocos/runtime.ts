@@ -497,6 +497,9 @@ export class Runtime {
   private device: 'keys' | 'touch' | 'pad' = 'keys';
   private keysDown = new Set<number>();
   private keysPressed = new Set<number>();
+  /** When each key last went down and when a finger or the mouse last did, on the clock of performance.now(). */
+  private pressAt = new Map<number, number>();
+  private touchAt = 0;
   private keysReleased = new Set<number>();
 
   constructor(readonly root: Node, readonly def: GameDef) {
@@ -745,6 +748,10 @@ export class Runtime {
       // The browser hands the mouse over only in answer to a click.
       game.canvas?.addEventListener('mousedown', () => { if (this.wantLook && !this.paused && !this.modal && !document.pointerLockElement) this.lockMouse(true); });
       const press = (k: number) => { if (!this.keysDown.has(k)) this.keysPressed.add(k); this.keysDown.add(k); };
+      // The engine hands key and touch events over at the next frame; the browser's own events carry the true moment.
+      window.addEventListener('keydown', (e) => { if (!e.repeat) this.pressAt.set(toKeyCode(e.code), e.timeStamp); }, true);
+      window.addEventListener('mousedown', (e) => { this.pressAt.set(900000 + e.button, e.timeStamp); this.touchAt = e.timeStamp; }, true);
+      window.addEventListener('touchstart', (e) => { this.touchAt = e.timeStamp; }, { capture: true, passive: true });
       const lift = (k: number) => { if (this.keysDown.delete(k)) this.keysReleased.add(k); };
       game.canvas?.addEventListener('mousedown', (e) => { if (e.button <= 2) press(900000 + e.button); });
       // Let go anywhere counts, also outside the picture.
@@ -840,6 +847,16 @@ export class Runtime {
     return false;
   }
 
+  private pressAge(name?: string): number {
+    if (typeof performance === 'undefined') return 0;
+    const since = (at: number) => Math.max(0, Math.min(0.25, (performance.now() - at) / 1000));
+    if (name === undefined) return this.pointer.pressed && this.touchAt ? since(this.touchAt) : 0;
+    const def = this.def.actions[name];
+    if (!def) return 0;
+    for (const code of this.keyCodes(def)) if (this.keysPressed.has(code) && this.pressAt.has(code)) return since(this.pressAt.get(code)!);
+    return this.controls.pressed(name) && this.touchAt ? since(this.touchAt) : 0;
+  }
+
   /** Whether a key (KeyboardEvent.code) went down in this frame. For modules. */
   keyPressed(code: string): boolean {
     return this.keysPressed.has(toKeyCode(code));
@@ -904,6 +921,7 @@ export class Runtime {
         stick: (n) => rt.stick(n),
         get pointer() { return rt.pointer; },
         get pointers() { return rt.fingers; },
+        age: (n) => rt.pressAge(n),
         get device() { return rt.device; },
         get pads() { return rt.bindings.padCount; },
         capture: (on) => rt.setCapture(on),
