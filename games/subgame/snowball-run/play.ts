@@ -4,7 +4,7 @@ import type { Effect, Fx, Tune } from '../../../engine/api/fx';
 import { stage3d, type Stage3D, type Thing } from '../../../engine/api/stage3d';
 import { CHEER, CURVE, ICE, PLOUGH, SHED, SIZE, SLEDGE, STAR, STEAM, WOOD, powder, ring } from './effects';
 import { PLANS, build, marks, starsFor } from './levels';
-import { DROP, H, LEAN, MOODS, PAL, TILE, W, groundY, makeModels } from './look';
+import { DROP, H, LEAN, MOODS, PAL, TILE, W, groundY, makeModels, WOOD_LONG, WOODS, type Tree } from './look';
 import { Panel, dress } from './panel';
 import { BIGGEST, NEED, Roll, SLIM, SMALLEST, type Bell, type Block, type Sign, type Slope } from './rules';
 import { TEXT, langOf, type Words } from './text';
@@ -28,7 +28,7 @@ class Shelf {
   put(model: string, t: Thing): void { t.visible = false; (this.free[model] ??= []).push(t); }
 }
 
-interface Held { model: string; thing: Thing; z: number; block?: Block; bell?: Bell; lamp?: boolean; /** A tree: seconds left of swaying. */ sway?: number }
+interface Held { model: string; thing: Thing; z: number; block?: Block; bell?: Bell; lamp?: boolean; /** A tree: seconds left of swaying. */ sway?: number; wood?: Tree[]; side?: number }
 interface Puff { thing: Thing; y: number; life: number; long: number }
 
 /** Slope, ball and everything beside them. Also used behind the title. */
@@ -44,6 +44,7 @@ export class Hill {
   private nextTile = -2;
   private nextTree = -6;
   private nextTrack = 0;
+  private trackEnd: { x: number; z: number } | null = null;
   private turned = 0;
   private camX = 0;
   private size = 0;
@@ -109,19 +110,24 @@ export class Hill {
       this.held.push({ model, thing, z: at + TILE / 2 });
     }
     while (this.nextTree < z + FAR) {
-      for (const s of [-1, 1]) if (random.chance(0.75) && Math.abs(this.nextTree - this.slope.length - 28) > 17) {
-        const thing = this.shelf.take('pine'), at = this.nextTree + random.range(-1.5, 1.5);
-        thing.x = s * (9.6 + random.next() * random.next() * 20); thing.z = at; thing.y = groundY(at) + 0.2; thing.ry = random.range(0, 360); thing.scale(random.range(0.8, 1.5));
-        this.held.push({ model: 'pine', thing, z: at, sway: 0 });
+      for (const s of [-1, 1]) {
+        const w = random.int(0, WOODS.length - 1), at = this.nextTree, model = `wood${w}${s}`, wood: Held = { model, thing: this.shelf.take(model), z: at + WOOD_LONG - 4.5, wood: WOODS[w], side: s };
+        wood.thing.x = 0; wood.thing.z = at; wood.thing.y = groundY(at);
+        this.held.push(wood);
+        // The end of the slope is kept free for the village.
+        if (Math.abs(at + WOOD_LONG / 2 - this.slope.length - 28) < 17 + WOOD_LONG / 2) this.fell(wood);
       }
-      this.nextTree += 4.5;
+      this.nextTree += WOOD_LONG;
     }
     while (this.queue.length && this.queue[0].z < z + FAR) this.held.push(...this.queue.shift()!.make());
     if (z - this.nextTrack > 4) this.nextTrack = z;
     while (moving > 0.5 && !hidden && z > this.nextTrack) {
-      const at = this.nextTrack - 0.2, thing = this.shelf.take('track');
-      this.nextTrack += 0.75;
-      thing.x = g.x - (g.vx / Math.max(8, moving)) * (z - at); thing.z = at; thing.y = groundY(at); thing.rx = LEAN; thing.scale(r * 1.05, 1, 1);
+      // From the end of the last piece to where the ball has been now, so that the two lines never break.
+      const end = this.nextTrack + 0.19, x = g.x - (g.vx / Math.max(8, moving)) * (z - end), last = this.trackEnd && end - this.trackEnd.z < 2.5 ? this.trackEnd : { x, z: end - 1.5 };
+      const at = (end + last.z) / 2, thing = this.shelf.take('track');
+      this.trackEnd = { x, z: end };
+      this.nextTrack += 1.5;
+      thing.x = (x + last.x) / 2; thing.z = at; thing.y = groundY(at); thing.rx = LEAN; thing.ry = Math.atan2(x - last.x, end - last.z) * 57.3; thing.scale(r * 1.05, 1, (Math.hypot(x - last.x, end - last.z) + 0.04) / 1.5);
       this.held.push({ model: 'track', thing, z: at });
       if (g.on === 'powder') this.show(PLOUGH, g.x, y - r * 0.7, z, { scale: 0.7 + r * 0.4 });
     }
@@ -208,10 +214,24 @@ export class Hill {
     const p = this.stage.toScreen(x, y, z);
     if (p) this.fire.burst(effect, p.x, p.y, tune);
   }
+  /** A wood becomes single trees, which can sway; the end of the slope takes none. */
+  private fell(h: Held): void {
+    const from = h.thing.z;
+    this.shelf.put(h.model, h.thing);
+    this.held = this.held.filter((q) => q !== h);
+    for (const t of h.wood!) {
+      const at = from + t.z;
+      if (Math.abs(at - this.slope.length - 28) <= 17) continue;
+      const thing = this.shelf.take('pine');
+      thing.x = h.side! * t.x; thing.z = at; thing.y = groundY(at) + 0.2; thing.ry = t.ry; thing.scale(t.k);
+      this.held.push({ model: 'pine', thing, z: at, sway: 0 });
+    }
+  }
   break(b: Block): void {
     const effect = b.kind === 'ice' ? ICE : b.kind === 'rock' ? powder(0.7) : WOOD, wide = b.kind === 'fence' || b.kind === 'ice';
     for (const d of wide ? [-0.6, 0, 0.6] : [0]) this.show(effect, b.x + d * b.hw, groundY(b.z) + 0.8, b.z, { scale: wide ? 0.8 : 1 });
     // A wall that comes down shakes the snow off the trees beside it.
+    if (wide) for (const h of this.held.filter((q) => q.wood && Math.abs(q.thing.z + WOOD_LONG / 2 - b.z) < 13 + WOOD_LONG / 2)) this.fell(h);
     if (wide) for (const h of this.held) if (h.sway !== undefined && Math.abs(h.thing.z - b.z) < 13 && Math.abs(h.thing.x) < 17) { h.sway = 1.4; this.show(SHED, h.thing.x, h.thing.y + 3, h.thing.z); }
   }
 
