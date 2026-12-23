@@ -64,3 +64,4 @@ The old files stay in git. Do not list, publish or push anything new. Only this 
 - l2-works, 44c1848d: m2-mouth 1478/110, m2-gatepost 673/60, m2-crane 456/60, m2-tub 434, m2-tub-full 569, m2-rail 96, m2-saw 384, m2-lamp 260, m2-flame 30 (lit_shine), m2-trough 216, m2-sluice 322, m2-board 198, m2-sluice-wheel 300. One picture 1024.
 - l2-stones, 3e04bcf5: m2-arch 1088/100, m2-wall-long 414/48, m2-wall-end 286/40, m2-wall-low 232, m2-pier 230, m2-slab-a 170/24, m2-slab-b 120, m2-slab-c 260/24, m2-heap 240/40, m2-peat 156.
 - l2-plants, 867ae2bb: m2-bent 229/32, m2-gorse 150, m2-heather-a 90, m2-heather-b 52, m2-cotton 69. All one mesh hard (m2-bent and m2-gorse had soft). Land 2 is complete.
+- l3-houses, 12f1d61b: m3-house-a 2393/150, m3-house-b 2400/150, m3-seamark 2668/168, m3-gate 972/68, m3-room 616, m3-shutter 286, m3-wheel 368, m3-bell 360.
