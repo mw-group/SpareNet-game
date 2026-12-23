@@ -15,6 +15,14 @@ export const ripple: ParticleDef[] = [
   { look: 'ring', count: 1, life: 0.55, size: [30, 104], grow: 'out', sizeVary: 0, color: '#9db4ff', alpha: [0.5, 0], glow: true },
   { look: 'soft', count: 3, life: [0.4, 0.7], speed: [30, 90], angle: 90, spread: 140, drag: 2, area: 20, size: [12, 3], color: '#dfe6ff', alpha: [0.8, 0], glow: true },
 ];
+/** Someone is glad to be touched. */
+export const fond: ParticleDef = { look: 'leaf', count: 4, life: [0.9, 1.3], speed: [24, 60], angle: 90, spread: 60, drag: 1, area: 14, size: [20, 12], color: ['#ff9db8', '#ffc7d6'], pickColor: true, alpha: [0, 1, 0] };
+/** A stone sinks to its place at once and leaves a line of light. */
+export const plunge: ParticleDef = { look: 'soft', life: [0.35, 0.6], speed: [2, 10], area: 10, size: [22, 4], color: ['#ffffff', '#9db4ff'], alpha: [0.55, 0], glow: true };
+/** The bank answers when stones of one colour hold on to it. */
+export const hold: ParticleDef = { look: 'star', count: 4, life: [0.7, 1.1], speed: [16, 60], drag: 1.5, area: 24, size: [20, 0], color: ['#ffffff', '#b8ffe6'], spin: [20, 60], glow: true };
+/** Something falls beside a cloud. */
+export const puff: ParticleDef = { look: 'smoke', count: 3, life: [0.6, 0.9], speed: [16, 50], drag: 1.6, area: 24, size: [26, 60], color: ['#c6cdf0', '#8088b8'], alpha: [0, 0.4, 0], spin: [4, 16] };
 /** A cloud is blown away. */
 export const blown: ParticleDef = { look: 'smoke', count: 7, life: [0.6, 1.1], speed: [30, 120], drag: 1.6, area: 20, size: [40, 100], color: ['#c6cdf0', '#8088b8'], alpha: [0, 0.6, 0], spin: [6, 26] };
 /** The falling stones change into moon stones. */

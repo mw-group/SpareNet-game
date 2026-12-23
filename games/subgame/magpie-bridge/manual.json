@@ -36,7 +36,8 @@
     ],
     "tips": [
       "When the moon is full, use it: your piece turns into moon stones, which join every colour.",
-      "Keep one side of the river for each colour."
+      "Keep one side of the river for each colour.",
+      "Tap the moon before it is full to see how many stones it has gathered."
     ]
   },
   "ja": {
@@ -76,7 +77,8 @@
     ],
     "tips": [
       "月が満ちたら使いましょう。落ちている星が、どの色ともつながる月の石になります。",
-      "色ごとに置く側を決めておきましょう。"
+      "色ごとに置く側を決めておきましょう。",
+      "満ちる前の月をタップすると、集まった星の数が見えます。"
     ]
   },
   "zh": {
@@ -116,7 +118,8 @@
     ],
     "tips": [
       "月亮圆了就用它，正在落下的星石会变成能连接任何颜色的月石。",
-      "给每种颜色留好固定的位置。"
+      "给每种颜色留好固定的位置。",
+      "月亮没圆时点一下，可以看到攒了多少颗星石。"
     ]
   }
 }

@@ -1,4 +1,4 @@
-// Magpie Bridge, pieces shared by the scenes: the night sky, magpies, panels, the saved progress.
+// Magpie Bridge, pieces shared by the scenes: the night sky, the two lovers, magpies, panels, the saved progress.
 
 import type { Actor, Ctx } from '../../../engine/api/core';
 import * as FX from './effects';
@@ -18,6 +18,47 @@ export function startMusic(ctx: Ctx): void {
 export function sky(s: Stage, picture = 'bg-sky'): void {
   s.pic(picture, 0, 0, L.back);
   s.fx.emitter(FX.sky, { x: 0, y: 260, rate: 1.6, layer: L.back + 1 });
+}
+
+/** The weaver or the herder: breathes, takes steps when it moves, leans, and hops for joy or when touched. */
+export class Lover {
+  private g: Group;
+  private x: number;
+  private walked = 0;
+  private pace = 0;
+  private jump = 1;
+  private lean = 0;
+  /** Where it wants to lean, in degrees: to the other one, or down in sorrow. */
+  leanTo = 0;
+
+  constructor(s: Stage, name: 'weaver' | 'herder', x: number, y: number, scale: number, layer: number) {
+    this.x = x;
+    this.g = new Group(s.ctx, look(name), x, y, layer);
+    this.g.scale = scale;
+    this.g.parts[0].a.onTap(() => {
+      if (this.jump < 1) return;
+      this.hop();
+      s.ctx.audio.play('star1', { volume: 0.4 });
+      s.fx.burst(FX.fond, this.g.x, this.g.y + 40 * scale, { layer: layer + 1 });
+    });
+  }
+
+  hop(): void { if (this.jump >= 1) this.jump = 0; }
+
+  /** `y` is where it stands, measured to the middle of the picture. */
+  at(x: number, y: number, dt: number, time: number): void {
+    const moved = Math.abs(x - this.x), g = this.g;
+    this.x = x;
+    this.walked += moved;
+    this.pace += ((dt > 0 ? Math.min(1, moved / dt / 30) : 0) - this.pace) * Math.min(1, dt * 8);
+    this.jump = Math.min(1, this.jump + dt / 0.55);
+    this.lean += (this.leanTo - this.lean) * Math.min(1, dt * 3);
+    const up = Math.sin(this.jump * Math.PI), step = Math.sin((this.walked * Math.PI) / 24);
+    g.squash = 1 + 0.018 * Math.sin(time * 1.7) + 0.06 * up;
+    g.angle = this.lean + 3 * step * this.pace;
+    // The feet stay on the ground while the body stretches.
+    g.at(x, y + 55 * g.scale * (g.squash - 1) + 26 * g.scale * up + 7 * g.scale * Math.abs(step) * this.pace);
+  }
 }
 
 /** A magpie with two pictures, wings up and wings down. */
@@ -44,6 +85,7 @@ export class Bird {
     for (const q of this.down.parts) q.a.visible = low;
   }
 
+  onTap(fn: () => void): void { for (const q of [this.up, this.down]) q.parts[0].a.onTap(fn); }
   fade(alpha: number): void { this.up.fade(alpha); this.down.fade(alpha); }
   kill(): void { this.up.kill(); this.down.kill(); }
 }

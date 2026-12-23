@@ -13,9 +13,9 @@
 // main.ts    the title, the list of stages, and the game itself
 
 import { defineGame, type Ctx } from '../../../engine/api/core';
-import { BLUE, clamp, CREAM, easeBack, GOLD, Group, INK, L, PLUM, ROSE, Stage } from './kit';
-import { IMAGES, look } from './look';
-import { Bird, progress, sky, startMusic } from './pieces';
+import { BLUE, clamp, CREAM, easeBack, GOLD, INK, L, PLUM, ROSE, Stage } from './kit';
+import { IMAGES } from './look';
+import { Bird, Lover, progress, sky, startMusic } from './pieces';
 import { playScene } from './play';
 import { LEVELS } from './rules';
 
@@ -26,18 +26,32 @@ function titleScene(ctx: Ctx): void {
   const saved = progress(ctx);
 
   // The two on their islands, and the bridge of birds between them.
-  for (const side of [-1, 1]) s.pic('island', side * 288, 6, L.river).scaleX = side;
-  const weaver = new Group(ctx, look('weaver'), -275, 118, L.stone);
-  const herder = new Group(ctx, look('herder'), 275, 118, L.stone);
-  weaver.scale = herder.scale = 1.35;
-  s.each(() => {
-    const t = ctx.time.now;
-    weaver.at(-275, 118 + 3 * Math.sin(t));
-    herder.at(275, 118 + 3 * Math.sin(t + 1.5));
-  });
+  // An island floats slowly and carries whoever stands on it; both can be touched, and so can every bird.
+  for (const side of [-1, 1]) {
+    const island = s.pic('island', side * 288, 6, L.river);
+    island.scaleX = side;
+    const who = new Lover(s, side < 0 ? 'weaver' : 'herder', side * 275, 118, 1.35, L.stone);
+    who.leanTo = -side * 2;
+    s.each((dt) => {
+      const float = 4 * Math.sin(ctx.time.now * 0.8 + side);
+      island.y = 6 + float;
+      who.at(side * 275, 118 + float, dt, ctx.time.now + side);
+    });
+  }
   for (let i = 0; i < 7; i++) {
     const b = new Bird(s, 0, 0, 0.9, L.stone + 1);
-    s.each(() => { b.at(-198 + i * 66, 62 + 46 * Math.sin((Math.PI * (i + 0.5)) / 7) + 3 * Math.sin(ctx.time.now * 1.2 + i), ctx.time.now * 0.9); });
+    // A touched bird flies one round and comes back to its place in the bridge.
+    let round = 1;
+    const off = (): void => { if (round >= 1) { round = 0; ctx.audio.play('birds', { volume: 0.4 }); } };
+    b.onTap(off);
+    let beats = 0;
+    s.each((dt) => {
+      round = Math.min(1, round + dt / 2.6);
+      const k = round * round * (3 - 2 * round), turn = k * Math.PI * 2, wide = Math.sin(k * Math.PI);
+      beats += dt * (0.9 + 1.7 * wide);
+      b.angle = 16 * Math.sin(turn);
+      b.at(-198 + i * 66 + 70 * Math.sin(turn), 62 + 46 * Math.sin((Math.PI * (i + 0.5)) / 7) + 3 * Math.sin(ctx.time.now * 1.2 + i) + 62 * (1 - Math.cos(turn)), beats);
+    });
   }
 
   const size = s.lang === 'en' ? 84 : s.lang === 'ja' ? 94 : 170;
