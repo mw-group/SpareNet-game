@@ -213,8 +213,23 @@ test('a run that waits its turn starts when the other one has ended', opts, asyn
   writeFileSync(join(s.dir, 'build/running.pid'), `${other.pid}\nrust-garden，24 张，07:00:00 开始\n`);
   const a = await s.run(['--game', 'hyakki', '--only', 'boss', '--wait'], { ART_WAIT_MS: '200' });
   assert.equal(a.code, 0, a.text);
-  assert.match(a.text, /排队：等这一次画完：rust-garden，24 张/);
+  assert.match(a.text, /排队：前面还有 0 个在等，正在画：rust-garden，24 张/);
   assert.equal(s.calls().length, 1);
+});
+
+test('runs that wait are served in the order they came, whoever looks more often', opts, async (t) => {
+  const s = scratch(t), other = spawn(process.execPath, ['-e', 'setTimeout(() => {}, 2500)']), ends = [];
+  mkdirSync(join(s.dir, 'build'));
+  writeFileSync(join(s.dir, 'build/running.pid'), `${other.pid}\nrust-garden，24 张，07:00:00 开始\n`);
+  const go = (name, ms) => s.run(['--game', 'hyakki', '--only', name, '--wait'], { ART_WAIT_MS: ms }).then((a) => { assert.equal(a.code, 0, a.text); ends.push(name); });
+  const first = go('boss', '900');
+  await new Promise((r) => setTimeout(r, 700));
+  const second = go('lantern', '50');
+  await new Promise((r) => setTimeout(r, 700));
+  assert.match((await s.run(['--game', 'hyakki', '--only', 'hero'])).text, /已经有一次画图在进行/);
+  await Promise.all([first, second]);
+  assert.deepEqual(ends, ['boss', 'lantern']);
+  assert.deepEqual(readdirSync(join(s.dir, 'build/queue')), []);
 });
 
 test('files made by hand, a second window and wrong options are left alone', opts, async (t) => {

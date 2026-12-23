@@ -6,7 +6,7 @@
 //   node games/subgame/art-tool/draw.mjs --game hyakki --only lantern,boss [--redo]
 //   node games/subgame/art-tool/draw.mjs --list                   what exists and what is missing, free
 //   node games/subgame/art-tool/draw.mjs --game hyakki --refit    finished files again from the originals, free
-//   ... --wait   when another run is going, wait for its end instead of stopping
+//   ... --wait   when another run is going, wait for its end instead of stopping; first come, first served
 //
 // Besides plain pictures and sheets a list may ask for: "skin": [left, top, right, bottom] (button, panel or bar
 // whose edges stay and whose middle is stretched), "white": true (particle or mark, tinted by the game) and
@@ -281,24 +281,50 @@ if (!list.length) { console.log('没有要画的图。'); process.exit(0); }
 // Two runs at once would draw, and pay for, the same pictures twice.
 mkdirSync(buildDir, { recursive: true });
 const lock = join(buildDir, 'running.pid');
-if (existsSync(lock)) {
+const alive = (pid) => { try { process.kill(pid, 0); return pid > 0; } catch (e) { return e.code === 'EPERM'; } };
+/** Whoever is drawing now, or null. What a run left behind that was ended by force is cleared away. */
+const drawing = () => {
+  let text = '';
+  try { text = readFileSync(lock, 'utf8'); } catch { return null; }
   // First line: the process. Second line: what it draws, for whoever has to wait.
-  for (let told = false; ; ) {
-    let text = '';
-    try { text = readFileSync(lock, 'utf8'); } catch { break; }
-    const pid = parseInt(text, 10);
-    let alive = false;
-    try { process.kill(pid, 0); alive = pid > 0; } catch (e) { alive = e.code === 'EPERM'; }
-    if (!alive) { rmSync(lock, { force: true }); break; }
-    const who = text.split('\n')[1] || '（没有写是哪个游戏）';
-    if (!opt.wait) stop(`已经有一次画图在进行：${who}，进程 ${pid}。\n这次什么都没有画，也没有花额度。等它结束再运行，或者加上 --wait 排队。不要删 running.pid，也不要结束那个进程。`);
-    if (!told) console.log(`排队：等这一次画完：${who}，进程 ${pid}`);
-    told = true;
-    await new Promise((r) => setTimeout(r, Number(process.env.ART_WAIT_MS) || 15_000));
+  const pid = parseInt(text, 10);
+  if (alive(pid)) return `${text.split('\n')[1] || '（没有写是哪个游戏）'}，进程 ${pid}`;
+  rmSync(lock, { force: true });
+  return null;
+};
+// Who waits takes a ticket, a file named after the time and the process: first come, first served.
+const queue = join(buildDir, 'queue'), ticket = `${String(Date.now()).padStart(15, '0')}-${process.pid}`;
+const waiting = () => (existsSync(queue) ? readdirSync(queue) : []).sort().filter((t) => {
+  if (alive(parseInt(t.split('-')[1], 10))) return true;
+  rmSync(join(queue, t), { force: true });
+  return false;
+});
+const begin = () => {
+  // 'wx' fails when another run was faster by a moment.
+  try { writeFileSync(lock, `${process.pid}\n${opt.game ?? TRIAL.game}，${list.length} 张，${new Date().toLocaleTimeString('sv')} 开始\n`, { flag: 'wx' }); return true; } catch { return false; }
+};
+if (opt.wait) {
+  mkdirSync(queue, { recursive: true });
+  writeFileSync(join(queue, ticket), '');
+  const leave = () => rmSync(join(queue, ticket), { force: true });
+  process.on('exit', leave);
+  const quitQueue = () => process.exit(130);
+  for (const s of ['SIGINT', 'SIGTERM']) process.on(s, quitQueue);
+  for (let told = ''; ; ) {
+    const who = drawing(), before = waiting().indexOf(ticket);
+    if (!who && before <= 0 && begin()) break;
+    const now = `排队：前面还有 ${Math.max(0, before)} 个在等${who ? `，正在画：${who}` : ''}`;
+    if (now !== told) console.log((told = now));
+    await new Promise((r) => setTimeout(r, Number(process.env.ART_WAIT_MS) || 2000));
   }
+  leave();
+  for (const s of ['SIGINT', 'SIGTERM']) process.off(s, quitQueue);
+} else {
+  const who = drawing(), n = waiting().length;
+  if (who) stop(`已经有一次画图在进行：${who}。\n这次什么都没有画，也没有花额度。等它结束再运行，或者加上 --wait 排队。不要删 running.pid，也不要结束那个进程。`);
+  if (n) stop(`有 ${n} 个画图在排队。这次什么都没有画，也没有花额度。加上 --wait 排在后面。`);
+  if (!begin()) stop('另一次画图刚好先开始了。这次什么都没有画，请再运行一次。');
 }
-// 'wx' fails when another run was faster by a moment.
-try { writeFileSync(lock, `${process.pid}\n${opt.game ?? TRIAL.game}，${list.length} 张，${new Date().toLocaleTimeString('sv')} 开始\n`, { flag: 'wx' }); } catch { stop('另一次画图刚好先开始了。这次什么都没有画，请再运行一次。'); }
 process.on('exit', () => rmSync(lock, { force: true }));
 for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { running?.kill('SIGTERM'); console.error('\n已中断。画好的图都保留，再运行同一条命令会接着画。'); process.exit(130); });
 
