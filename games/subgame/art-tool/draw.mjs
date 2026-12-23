@@ -280,7 +280,7 @@ if (!list.length) { console.log('没有要画的图。'); process.exit(0); }
 
 // Up to PLACES runs draw side by side, but never two of the same game: they would draw, and pay for, the same pictures twice.
 mkdirSync(buildDir, { recursive: true });
-const PLACES = Number(process.env.ART_PLACES) || 3, me = opt.game ?? TRIAL.game;
+const PLACES = Number(process.env.ART_PLACES) || 4, me = opt.game ?? TRIAL.game;
 const places = Array.from({ length: PLACES }, (_, i) => join(buildDir, i ? `running-${i + 1}.pid` : 'running.pid'));
 let lock = '';
 const alive = (pid) => { try { process.kill(pid, 0); return pid > 0; } catch (e) { return e.code === 'EPERM'; } };
@@ -297,7 +297,7 @@ const drawing = (place) => {
 /** Everybody who draws now, the free places, and whether this game may begin. */
 const look = () => {
   const now = places.map(drawing), busy = now.filter(Boolean);
-  return { who: busy.map((b) => b.text).join('；'), free: places.filter((_, i) => !now[i]), same: busy.some((b) => b.game === me) };
+  return { who: busy.map((b) => b.text).join('；'), free: places.filter((_, i) => !now[i]), games: new Set(busy.map((b) => b.game)) };
 };
 // Who waits takes a ticket, a file named after the time and the process: first come, first served.
 const queue = join(buildDir, 'queue'), ticket = `${String(Date.now()).padStart(15, '0')}-${process.pid}-${me}`;
@@ -318,12 +318,13 @@ if (opt.wait) {
   const quitQueue = () => process.exit(130);
   for (const s of ['SIGINT', 'SIGTERM']) process.on(s, quitQueue);
   for (let told = ''; ; ) {
-    const { who, free, same } = look(), all = waiting(), ahead = all.slice(0, Math.max(0, all.indexOf(ticket)));
+    const { who, free, games } = look(), all = waiting(), ahead = all.slice(0, Math.max(0, all.indexOf(ticket)));
     // Somebody ahead who waits for his own game's other run does not hold up the rest. Tickets without a name are from
     // the older tool, which knows only the first place.
-    const named = ahead.filter((t) => t.split('-').length > 2), before = ahead.length;
-    const place = free.find((f) => (f === places[0] ? ahead.length === 0 : named.length < free.length));
-    if (place && !same && !named.some((t) => t.endsWith(`-${me}`)) && begin(place)) break;
+    const old = ahead.some((t) => t.split('-').length === 2), before = ahead.length;
+    const next = new Set(ahead.map((t) => t.split('-').slice(2).join('-')).filter((g) => g && !games.has(g)));
+    const place = next.size < free.length && free.find((f) => f !== places[0] || !old);
+    if (place && !games.has(me) && !next.has(me) && begin(place)) break;
     const now = `排队：前面还有 ${before} 个在等${who ? `，正在画：${who}` : ''}`;
     if (now !== told) console.log((told = now));
     await new Promise((r) => setTimeout(r, Number(process.env.ART_WAIT_MS) || 2000));
@@ -331,8 +332,8 @@ if (opt.wait) {
   leave();
   for (const s of ['SIGINT', 'SIGTERM']) process.off(s, quitQueue);
 } else {
-  const { who, free, same } = look(), n = waiting().length;
-  if (!free.length || same) stop(`已经有一次画图在进行：${who}。\n这次什么都没有画，也没有花额度。等它结束再运行，或者加上 --wait 排队。不要删 running.pid，也不要结束那个进程。`);
+  const { who, free, games } = look(), n = waiting().length;
+  if (!free.length || games.has(me)) stop(`已经有一次画图在进行：${who}。\n这次什么都没有画，也没有花额度。等它结束再运行，或者加上 --wait 排队。不要删 running.pid，也不要结束那个进程。`);
   if (n) stop(`有 ${n} 个画图在排队。这次什么都没有画，也没有花额度。加上 --wait 排在后面。`);
   if (!free.some(begin)) stop('另一次画图刚好先开始了。这次什么都没有画，请再运行一次。');
 }

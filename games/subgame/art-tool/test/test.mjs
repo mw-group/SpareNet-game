@@ -257,6 +257,17 @@ test('three games draw side by side, a fourth and a second run of the same game 
   assert.equal(s.calls().length, 2);
 });
 
+test('who waits for his own game does not hold up the others behind him', opts, async (t) => {
+  const s = scratch(t), long = spawn(process.execPath, ['-e', 'setTimeout(() => {}, 60000)']);
+  t.after(() => long.kill());
+  mkdirSync(join(s.dir, 'build/queue'), { recursive: true });
+  writeFileSync(join(s.dir, 'build/running.pid'), `${long.pid}\nrust-garden，24 张，07:00:00 开始\n`);
+  for (const n of [1, 2]) writeFileSync(join(s.dir, `build/queue/00000000000000${n}-${long.pid}-rust-garden`), '');
+  const a = await s.run(['--game', 'hyakki', '--only', 'boss', '--wait'], { ART_PLACES: '2', ART_WAIT_MS: '100', ART_TIMEOUT_MS: '9000' });
+  assert.equal(a.code, 0, a.text);
+  assert.equal(s.calls().length, 1);
+});
+
 test('files made by hand, a second window and wrong options are left alone', opts, async (t) => {
   const s = scratch(t), hero = join(s.dir, 'games/hyakki/assets/img/hero.png');
   mkdirSync(dirname(hero), { recursive: true });

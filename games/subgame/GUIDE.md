@@ -31,7 +31,7 @@ TypeScript against `engine/api` only. P02-Game-00 looks at every game and lists 
   `node tools/stale.mjs` shows builds made with an older engine.
 - Manual: `manual.json` (en, ja, zh) → `node tools/manual.mjs <id>`; cover: `cover.png`.
 - Fonts: `fonts.json` → `node tools/fonts.mjs games/subgame/<id>` after every change of texts; read its "NOT in this font" lines.
-- Pictures: `node games/subgame/art-tool/draw.mjs --game <id> --only a,b --wait` (first come, first served; up to three games draw at once, each game one run at a time; at most 8 a turn).
+- Pictures: `node games/subgame/art-tool/draw.mjs --game <id> --only a,b --wait` (first come, first served; up to four games draw at once, each game one run at a time; at most 8 a turn).
 - Heavy work takes turns, or the owner's Mac becomes slow for him (load 115 and full swap at 19:58 on 12-23): start every Blender run, sound render and long check with `node games/subgame/art-tool/heavy.mjs <command> [arguments]` (two at once on the whole machine, low priority, waits by itself). One short job per turn: put the loop outside of it, not inside. Look at a game in the cloud browser, not on the Mac. Build only when there is something to look at.
 - Sounds: `art-tool/sound/README.md`; brief → `compose.mjs` → `install.mjs`.
 - Models: `docs/blender-models.md`, `art-tool/blender/*.py`,
