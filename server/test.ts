@@ -24,7 +24,7 @@ async function world(extra: Partial<Deps> = {}) {
 test('seed lists only real games, with no invented numbers', async () => {
   const { call } = await world();
   const r = await call('GET', '/api/games');
-  assert.deepEqual(r.body.games.map((g: any) => g.id).sort(), ['clockwork-chick', 'dew-dye', 'hedgehog-basket', 'here-comes-the-rain', 'hyakki', 'karakuri-clash', 'kitsunebi', 'magpie-bridge', 'meteor', 'midnight-yatai', 'mochi-toss', 'paper-boats', 'paper-duel', 'rust-garden', 'six-sided-town', 'snowball-run', 'tallow-hollow', 'tide-cards', 'tidelight', 'toybox-golf', 'train-yard']);
+  assert.deepEqual(r.body.games.map((g: any) => g.id).sort(), ['clockwork-chick', 'dew-dye', 'hedgehog-basket', 'here-comes-the-rain', 'hyakki', 'karakuri-clash', 'kitsunebi', 'magpie-bridge', 'meteor', 'midnight-yatai', 'mochi-toss', 'paper-boats', 'paper-duel', 'rust-garden', 'saltwind', 'six-sided-town', 'snowball-run', 'tallow-hollow', 'tide-cards', 'tidelight', 'toybox-golf', 'train-yard']);
   for (const g of r.body.games) { assert.equal(g.plays, 0); assert.equal(g.likes, 0); }
 });
 
@@ -150,10 +150,10 @@ test('studio: idea to draft, review, listing, recommending, taking down', async 
   assert.equal((await call('GET', `/api/games/${id}`, undefined, nova)).body.game.reviewNote, 'Shows a real brand logo.');
   await call('POST', `/api/studio/games/${id}/submit`, {}, nova);
   assert.equal((await call('POST', `/api/admin/games/${id}/review`, { verdict: 'approve' }, admin)).status, 200);
-  assert.equal((await call('GET', '/api/games')).body.games.length, 22);
+  assert.equal((await call('GET', '/api/games')).body.games.length, 23);
 
   assert.equal((await call('POST', `/api/admin/games/${id}/featured`, { on: true }, admin)).status, 200);
-  assert.equal((await call('GET', '/api/games?featured=1')).body.games.length, 22);
+  assert.equal((await call('GET', '/api/games?featured=1')).body.games.length, 23);
   assert.equal((await call('POST', `/api/admin/games/${id}/status`, { status: 'unlisted' }, admin)).status, 200);
   assert.equal((await call('GET', `/api/games/${id}`)).status, 404);
   assert.equal((await call('POST', `/api/admin/games/${id}/featured`, { on: true }, admin)).status, 400);
