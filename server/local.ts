@@ -14,6 +14,8 @@ export function openLocal(file: string): Db {
   if (!has('games', 'players')) db.exec('alter table games add column players integer not null default 1');
   if (!has('games', 'rating')) db.exec(`alter table games add column rating text not null default 'all'`);
   if (!has('users', 'birth')) db.exec('alter table users add column birth text');
+  if (!has('games', 'screen_w')) db.exec('alter table games add column screen_w integer not null default 0');
+  if (!has('games', 'screen_h')) db.exec('alter table games add column screen_h integer not null default 0');
   if (!has('users', 'bio')) db.exec(`alter table users add column bio text not null default ''`);
   return {
     all: async (sql, ...p) => db.prepare(sql).all(...p).map((r) => ({ ...r })) as never,

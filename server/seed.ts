@@ -9,22 +9,22 @@ const STUDIO = 'metaware-studio';
 const LAUNCH = [
   { id: 'meteor', title: 'Star Catcher', blurb: 'Dodge the falling meteors and catch the stars. Dash through danger to keep your combo.', category: 'arcade', orientation: 'portrait', a: '#3b2a8f', b: '#0b0e2a', minutes: 3 },
   { id: 'hyakki', title: 'Hyakki: Night Parade', blurb: 'Your talismans fly on their own. You just have to move. Dodge the parade, collect souls, pick new powers, and last five minutes until dawn, or banish the Lord of the Night.', category: 'action', orientation: 'portrait', a: '#141a33', b: '#f07a3c', minutes: 5 },
-  { id: 'midnight-yatai', title: 'Midnight Yatai', blurb: 'Match ingredients to cook for the guests of a tiny late-night food stall. 20 nights of orders, skewers, embers and one very big pot.', category: 'puzzle', orientation: 'portrait', a: '#d8432f', b: '#241a3f', minutes: 5 },
+  { id: 'midnight-yatai', title: 'Midnight Yatai', blurb: 'Match ingredients to cook for the guests of a tiny late-night food stall. 20 nights of orders, skewers, embers and one very big pot.', category: 'puzzle', orientation: 'portrait', a: '#d8432f', b: '#241a3f', minutes: 5, screen: [720, 1360] },
   { id: 'kitsunebi', title: 'Foxfire Festival', blurb: 'A small fox carries a lantern through a night festival. Follow the fireflies, stomp the ghosts and reach the shrine before the light goes out.', category: 'platformer', orientation: 'landscape', a: '#1f1c52', b: '#ffb84d', minutes: 5 },
-  { id: 'magpie-bridge', title: 'Magpie Bridge', blurb: 'Star stones sink into the Milky Way. Join the two banks with one colour and the stones fly off as a bridge of magpies.', category: 'puzzle', orientation: 'portrait', a: '#e8557f', b: '#181945', minutes: 5 },
+  { id: 'magpie-bridge', title: 'Magpie Bridge', blurb: 'Star stones sink into the Milky Way. Join the two banks with one colour and the stones fly off as a bridge of magpies.', category: 'puzzle', orientation: 'portrait', a: '#e8557f', b: '#181945', minutes: 5, screen: [720, 1360] },
   { id: 'tidelight', title: 'Tidelight', blurb: 'Run the old causeway ahead of the tide, gather light and wake the lighthouses.', category: 'arcade', orientation: 'portrait', a: '#2b2a6b', b: '#ffc79a', minutes: 5 },
-  { id: 'paper-duel', title: 'Paper Duel', blurb: 'Fold small animals and face what paper fears: turn-based card battles.', category: 'strategy', orientation: 'portrait', a: '#d9483b', b: '#5c3d22', minutes: 10 },
+  { id: 'paper-duel', title: 'Paper Duel', blurb: 'Fold small animals and face what paper fears: turn-based card battles.', category: 'strategy', orientation: 'portrait', a: '#d9483b', b: '#5c3d22', minutes: 10, screen: [720, 1360] },
   { id: 'rust-garden', title: 'Rust Garden', blurb: 'The hedge-cutters have gone wild. Take the glasshouse back with a seed cannon: two stages, three seed weapons, two giant machines.', category: 'action', orientation: 'landscape', a: '#2c5a4c', b: '#ff8a3d', minutes: 10 },
-  { id: 'dew-dye', title: 'Dew & Dye', blurb: 'Free the ladybugs asleep in the dew. Every shot dyes the drops it touches.', category: 'puzzle', orientation: 'portrait', a: '#57bd68', b: '#f0605f', minutes: 5 },
+  { id: 'dew-dye', title: 'Dew & Dye', blurb: 'Free the ladybugs asleep in the dew. Every shot dyes the drops it touches.', category: 'puzzle', orientation: 'portrait', a: '#57bd68', b: '#f0605f', minutes: 5, screen: [720, 1360] },
   { id: 'here-comes-the-rain', title: 'Here Comes the Rain', blurb: 'Guard the roofs, keep the town dry.', category: 'strategy', orientation: 'landscape', a: '#3a5480', b: '#e8604c', minutes: 10 },
   { id: 'clockwork-chick', title: 'Clockwork Chick', blurb: 'A wind-up tin chick hurries home across the toy workshop before cleaning time. Stomp, glide and pound through crates in seven short levels, with a giant sweeper on your heels.', category: 'platformer', orientation: 'landscape', a: '#2a6778', b: '#ffd23f', minutes: 10 },
-  { id: 'toybox-golf', title: 'Toybox Golf', blurb: 'The ball carries what it rolls through.', category: 'casual', orientation: 'portrait', a: '#2f86e0', b: '#ffc42e', minutes: 10 },
+  { id: 'toybox-golf', title: 'Toybox Golf', blurb: 'The ball carries what it rolls through.', category: 'casual', orientation: 'portrait', a: '#2f86e0', b: '#ffc42e', minutes: 10, screen: [720, 1360] },
   { id: 'snowball-run', title: 'Snowball Run', blurb: 'Grow big or stay small?', category: 'arcade', orientation: 'portrait', a: '#3f8fe6', b: '#e4593f', minutes: 5 },
-  { id: 'tide-cards', title: 'Tide Solitaire', blurb: 'Black cards bring the tide, red cards send it back.', category: 'puzzle', orientation: 'portrait', a: '#1f8fc4', b: '#f6e2b5', minutes: 5 },
+  { id: 'tide-cards', title: 'Tide Solitaire', blurb: 'Black cards bring the tide, red cards send it back.', category: 'puzzle', orientation: 'portrait', a: '#1f8fc4', b: '#f6e2b5', minutes: 5, screen: [720, 1360] },
   { id: 'six-sided-town', title: 'Six-Sided Town', blurb: 'Over the edge, down is a new way.', category: 'puzzle', orientation: 'portrait', a: '#5a4a9c', b: '#8fd45f', minutes: 5 },
-  { id: 'train-yard', title: 'Toy Train Yard', blurb: 'Every waggon makes the train longer.', category: 'puzzle', orientation: 'portrait', a: '#e5484d', b: '#cfe8c9', minutes: 5 },
+  { id: 'train-yard', title: 'Toy Train Yard', blurb: 'Every waggon makes the train longer.', category: 'puzzle', orientation: 'portrait', a: '#e5484d', b: '#cfe8c9', minutes: 5, screen: [720, 1360] },
   { id: 'paper-boats', title: 'Paper Boats', blurb: 'Fast water, thirsty paper.', category: 'arcade', orientation: 'portrait', a: '#2b6f86', b: '#ef5b45', minutes: 5 },
-  { id: 'hedgehog-basket', title: "Hedgehog's Basket", blurb: 'Two numbers tell what lies under the leaves.', category: 'puzzle', orientation: 'portrait', a: '#5d7d4a', b: '#ffd27a', minutes: 5 },
+  { id: 'hedgehog-basket', title: "Hedgehog's Basket", blurb: 'Two numbers tell what lies under the leaves.', category: 'puzzle', orientation: 'portrait', a: '#5d7d4a', b: '#ffd27a', minutes: 5, screen: [720, 1360] },
   { id: 'mochi-toss', title: 'Mochi Toss', blurb: 'Throw sticky mochi to glue a wobbly road together, then let the little rice ball roll home to its lunch box.', category: 'puzzle', orientation: 'landscape', a: '#f6a25e', b: '#fffaf0', minutes: 5 },
   { id: 'karakuri-clash', title: 'Karakuri Clash', blurb: 'Four jointed puppets fight for the top of the board.', category: 'action', orientation: 'landscape', a: '#a31f22', b: '#ffcf5a', minutes: 5, players: 2 },
   { id: 'tallow-hollow', title: 'Tallow Hollow', blurb: 'One night in a candle makers\' town where the wax walks. Find the keys, follow the voice on the radio and light the great candle.', category: 'shooter', orientation: 'landscape', a: '#1c2150', b: '#ffb347', minutes: 25, rating: '15' },
@@ -42,10 +42,12 @@ export async function seed(db: Db, opts: { demo?: boolean } = {}): Promise<void>
       values (?, ?, ?, ?, ?, ?, ?, ?, 'listed', ?, 1, ?, ?, ?)`, g.id, STUDIO, g.title, g.blurb, g.category, g.orientation, g.a, g.b, LAUNCH.indexOf(g) + 1, g.minutes, now, now);
   }
 
-  // The number of players is a fact about the game, so it follows this list also for rows that are already there.
-  for (const g of LAUNCH) await db.run(`update games set players = ? where id = ? and owner_id = ? and players <> ?`, (g as { players?: number }).players ?? 1, g.id, STUDIO, (g as { players?: number }).players ?? 1);
-
-  for (const g of LAUNCH) await db.run(`update games set rating = ? where id = ? and owner_id = ? and rating <> ?`, (g as { rating?: string }).rating ?? 'all', g.id, STUDIO, (g as { rating?: string }).rating ?? 'all');
+  // Facts about a game follow this list also for rows that are already there: players, age rating, designed size.
+  for (const row of LAUNCH) {
+    const g = row as { id: string; players?: number; rating?: string; screen?: number[] };
+    const facts: Record<string, string | number> = { players: g.players ?? 1, rating: g.rating ?? 'all', screen_w: g.screen?.[0] ?? 0, screen_h: g.screen?.[1] ?? 0 };
+    for (const [column, value] of Object.entries(facts)) await db.run(`update games set ${column} = ? where id = ? and owner_id = ? and ${column} <> ?`, value, g.id, STUDIO, value);
+  }
 
   if (!opts.demo) return;
   await user('dev-admin', 'admin@dev.local', 'admin', 'admin');

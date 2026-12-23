@@ -58,6 +58,10 @@ create table if not exists games (
   players      integer not null default 1,
   -- From which age the game is meant: 'all', or 12, 15, 18 and older. A rated game needs an account with the year of birth.
   rating       text not null default 'all',
+  -- The size the game was designed for, in its own points. 0 = the standard of its orientation (540x960 upright, 960x540 wide).
+  -- The site gives the game a frame of exactly this shape, so no bars appear beside it.
+  screen_w     integer not null default 0,
+  screen_h     integer not null default 0,
   plays        integer not null default 0,
   review_note  text,
   created_at   text not null,

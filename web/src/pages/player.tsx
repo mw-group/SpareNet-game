@@ -3,7 +3,7 @@
 import {
   Bookmark, BookOpen, ChevronLeft, ChevronRight, Clock, Gamepad2, GitFork, Heart, History, Home, Maximize, Minimize, Play, RotateCcw, Settings, Share2, SlidersHorizontal, Sparkles, Star, Trash2, Trophy, Users, X,
 } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode, type CSSProperties } from 'react';
 import { useSession } from '../account';
 import { AdSlot } from '../ads';
 import { api, errorText, useApi, type ApiError } from '../api';
@@ -608,6 +608,8 @@ function Player({ game, onScore, onGate }: { game: Game; onScore: () => void; on
   useEffect(() => { setSettings(false); }, [round, started, game.id]);
 
   const sideAds = portrait && !full;
+  // The frame has the game's own shape, so the game fills it and nothing is left beside it.
+  const [gw, gh] = game.screen?.[0] > 0 && game.screen?.[1] > 0 ? game.screen : portrait ? [540, 960] : [960, 540];
   const home = <IconButton label={t('player.backToHome')} onClick={() => { leaveFull(); navigate('/'); }}><Home size={19} /></IconButton>;
   // The game stands still while its manual is open, too.
   const [manual, setManual] = useState(false);
@@ -619,7 +621,8 @@ function Player({ game, onScore, onGate }: { game: Game; onScore: () => void; on
   // In full screen the game stays clear of the camera cut-out and the rounded corners.
   return (
     <div ref={box} className={full ? 'fixed inset-0 z-50 flex flex-col bg-black pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] pt-[env(safe-area-inset-top)]' : 'overflow-hidden rounded-3xl border border-line bg-black'}>
-      <div data-game-stage className={cx('relative mx-auto flex w-full items-stretch justify-center overflow-hidden [container-type:size]', full ? 'min-h-0 flex-1' : portrait ? 'aspect-[9/16] max-h-[74vh] lg:aspect-auto lg:h-[74vh]' : 'aspect-video max-h-[74vh]')}>
+      <div data-game-stage className={cx('relative mx-auto flex w-full items-stretch justify-center overflow-hidden [container-type:size]', full ? 'min-h-0 flex-1' : portrait ? '[aspect-ratio:var(--game-shape)] max-h-[74vh] lg:[aspect-ratio:auto] lg:h-[74vh]' : 'aspect-video max-h-[74vh]')}
+        style={{ '--game-shape': `${gw} / ${gh}` } as CSSProperties}>
       {/* Where the screen is wider or taller than the game, its own cover lies there, blurred and dark, in place of plain black. */}
       <div aria-hidden className="pointer-events-none absolute inset-0" data-game-backdrop>
         <div className="absolute -inset-[12%] opacity-70 blur-3xl saturate-150"><Cover id={game.id} colors={game.cover} title="" className="h-full w-full" /></div>
@@ -627,9 +630,9 @@ function Player({ game, onScore, onGate }: { game: Game; onScore: () => void; on
       </div>
       {/* An upright game leaves room on both sides of a wide screen; that room is for advertising, never the game itself. */}
       {sideAds && <div className="relative hidden min-w-0 flex-1 items-center justify-center overflow-hidden p-3 lg:flex"><AdSlot place="game-left" size="160x600" className="max-h-full" /></div>}
-      {/* A wide game keeps 16:9, the standard for wide games, and stands in the middle with a soft shadow around it. */}
-      <div data-game-frame className={cx('relative bg-black shadow-[0_0_48px_rgba(0,0,0,.55)] ring-1 ring-white/10', portrait ? 'h-full' : 'self-center', portrait && (sideAds ? 'w-full lg:aspect-[9/16] lg:w-auto' : 'w-full'))}
-        style={portrait ? undefined : { width: 'min(100cqw, 100cqh * 16 / 9)', height: 'min(100cqh, 100cqw * 9 / 16)' }}>
+      {/* The game stands in the middle in its own shape, as large as the room allows, with a soft shadow around it. */}
+      <div data-game-frame className="relative shrink-0 self-center bg-black shadow-[0_0_48px_rgba(0,0,0,.55)] ring-1 ring-white/10"
+        style={{ width: `min(100cqw, 100cqh * ${gw} / ${gh})`, height: `min(100cqh, 100cqw * ${gh} / ${gw})` }}>
         {playing
           ? <iframe key={round} ref={frame} src={src} title={game.title} allow="fullscreen; gamepad; autoplay" sandbox="allow-scripts allow-same-origin allow-pointer-lock" className="absolute inset-0 h-full w-full border-0" />
           : (
