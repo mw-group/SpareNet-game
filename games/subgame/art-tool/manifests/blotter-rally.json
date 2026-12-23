@@ -1,0 +1,191 @@
+{
+ "style": "Hand-painted gouache on smooth paper: soft clear shapes, gentle shading, fresh warm colours, light from the upper left, original design, only what is described above and nothing else, no text, no letters, no numbers, no logo, no watermark.",
+ "items": [
+  {
+   "name": "t_eraser",
+   "file": "assets/t_eraser.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "A white rubber eraser in a blue paper sleeve, seen slantwise from above, three short curved speed lines behind it. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t_plane",
+   "file": "assets/t_plane.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "A paper plane folded from white paper with a red stripe on its wing, flying up to the right. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t_note",
+   "file": "assets/t_note.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "One square yellow sticky note with a curled lower corner, seen from the front, a simple smiling face of two dots and a curve drawn on it in blue ink. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t_ink",
+   "file": "assets/t_ink.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "One big round drop of dark blue ink with a bright highlight, three small droplets beside it. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t_band",
+   "file": "assets/t_band.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "A red rubber band, twisted once into a loose figure of eight, thick and springy. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t_clip",
+   "file": "assets/t_clip.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "One big paper clip of shiny turquoise wire, seen from the front, tilted to the right. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t_bubble",
+   "file": "assets/t_bubble.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "A small square piece of clear bubble wrap with nine round shiny bubbles, pale blue, seen from the front. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t_key",
+   "file": "assets/t_key.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "A brass wind-up key of a clockwork toy with two round wings like a butterfly, seen from the front, tilted, warm shine. Only this object, no people, no scenery."
+  },
+  {
+   "name": "panel",
+   "file": "assets/panel.png",
+   "size": [
+    256,
+    192
+   ],
+   "skin": [
+    28,
+    28,
+    28,
+    28
+   ],
+   "prompt": "A plain index card of thick cream paper used as a panel, seen exactly from the front: evenly plain and calm in the middle, one thin blue line all round close to the edge, softly rounded corners, a slightly darker lower rim. Only this object, no people, no scenery."
+  },
+  {
+   "name": "btn",
+   "file": "assets/btn.png",
+   "size": [
+    192,
+    64
+   ],
+   "skin": [
+    24,
+    18,
+    24,
+    22
+   ],
+   "prompt": "A long flat slab of rubber eraser used as a button, seen exactly from the front: matt sky blue (#3f7fc4), evenly plain in the middle, well rounded corners, a soft light edge along the top, a thicker darker blue lower rim. Only this object, no people, no scenery."
+  },
+  {
+   "name": "btn_main",
+   "file": "assets/btn_main.png",
+   "size": [
+    192,
+    64
+   ],
+   "skin": [
+    24,
+    18,
+    24,
+    22
+   ],
+   "prompt": "A long flat slab of rubber eraser used as a button, seen exactly from the front: matt coral red (#e8574a), evenly plain in the middle, well rounded corners, a soft light edge along the top, a thicker darker red lower rim. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cup",
+   "file": "assets/cup.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "A small winner's cup made of a golden bottle cap standing on a white wooden thread spool, two handles of bent golden paper clip, seen exactly from the front. Only this object, no people, no scenery."
+  },
+  {
+   "name": "post_mat",
+   "file": "assets/post_mat.png",
+   "size": [
+    224,
+    140
+   ],
+   "transparent": false,
+   "prompt": "A cream paper road that winds across a green cutting mat with a fine white grid, coloured pencils lie along its edges as barriers, a yellow ruler as a ramp, a red mug and a plant pot far behind, morning sun. Fills the whole picture to the edges, no people, no vehicles, no border."
+  },
+  {
+   "name": "post_books",
+   "file": "assets/post_books.png",
+   "size": [
+    224,
+    140
+   ],
+   "transparent": false,
+   "prompt": "A cream paper road that climbs over tall stacks of old cloth-bound books in red, blue and green, wooden rulers along its edges, a row of upright books far behind, warm lamplight. Fills the whole picture to the edges, no people, no vehicles, no border."
+  },
+  {
+   "name": "post_ink",
+   "file": "assets/post_ink.png",
+   "size": [
+    224,
+    140
+   ],
+   "transparent": false,
+   "prompt": "A white squared-paper road over a wooden desk covered with letters, shiny dark blue ink puddles on it, white erasers with blue sleeves along its edges, a big blue ink bottle beside it. Fills the whole picture to the edges, no people, no vehicles, no border."
+  },
+  {
+   "name": "post_paint",
+   "file": "assets/post_paint.png",
+   "size": [
+    224,
+    140
+   ],
+   "transparent": false,
+   "prompt": "A light wooden plank road between round pans of red, blue and yellow watercolour, wax crayons along its edges, a wooden ruler as a bridge over the road, colour splashes on pale blue paper. Fills the whole picture to the edges, no people, no vehicles, no border."
+  },
+  {
+   "name": "post_atlas",
+   "file": "assets/post_atlas.png",
+   "size": [
+    224,
+    140
+   ],
+   "transparent": false,
+   "prompt": "A brown paper road with a red dashed line in long sweeps over a huge old map with pale green land and blue sea, a red and white string along its edges, a globe far behind. Fills the whole picture to the edges, no people, no vehicles, no border."
+  },
+  {
+   "name": "post_lamp",
+   "file": "assets/post_lamp.png",
+   "size": [
+    224,
+    140
+   ],
+   "transparent": false,
+   "prompt": "A dark blue road with glowing amber edges that winds over a desk at night, one big desk lamp throws a round pool of warm light, books and a clock as dark shapes behind. Fills the whole picture to the edges, no people, no vehicles, no border."
+  }
+ ]
+}

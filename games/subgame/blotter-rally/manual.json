@@ -1,0 +1,158 @@
+{
+  "en": {
+    "goal": "Race a tiny kart over a huge writing desk and cross the line first after three laps.",
+    "steps": [
+      "Choose \"Race\" to drive alone against seven computer drivers, \"Two players\" for two people at one screen, or \"Online with friends\" for two to four people on their own machines.",
+      "Pick a track, a driver and how strong the rivals are. \"Cup\" runs all six tracks one after the other and adds up points.",
+      "Press the drift button just as the last start light comes on for a quick start. Too early, and the kart stalls for a moment.",
+      "The kart drives by itself. Steer, and stay on the paper: felt and glue are slow, ink is slippery, and orange strokes push you forward.",
+      "Hold the drift button in a bend. The sparks turn blue, orange and red. Let go, and the kart shoots forward; the longer the drift, the stronger the push.",
+      "Drive through a parcel to get a thing, and use it at the right moment. Whoever is far behind finds better things.",
+      "Hold the drift button while you land from a big jump for another small push."
+    ],
+    "controls": [
+      {
+        "input": "← → or A D, left stick",
+        "does": "Steer"
+      },
+      {
+        "input": "Space (Shift), first button",
+        "does": "Hold while steering: drift"
+      },
+      {
+        "input": "E (Ctrl), second button",
+        "does": "Use the thing you hold. With ↓ the eraser goes backwards"
+      },
+      {
+        "input": "↓ or S",
+        "does": "Brake, and drive backwards when you stand"
+      },
+      {
+        "input": "Two players, left side",
+        "does": "A D steer, Space drift, E use; or the first gamepad"
+      },
+      {
+        "input": "Two players, right side",
+        "does": "← → steer, right Shift drift, right Ctrl use; or the second gamepad"
+      },
+      {
+        "input": "Esc or P",
+        "does": "Pause"
+      },
+      {
+        "input": "On a phone",
+        "does": "Stick on the left, drift and use buttons on the right; you can move them in the settings"
+      }
+    ],
+    "tips": [
+      "The steering help follows bends a little by itself. Switch it off once you want the kart to yourself.",
+      "Close behind another kart you pick up speed in its slipstream.",
+      "Online: one person opens a room and tells the others the five characters of the code. The host picks the track. Free places are filled by computer drivers.",
+      "Bubble wrap saves you from one hit, so keep it for the last lap."
+    ]
+  },
+  "ja": {
+    "goal": "大きなつくえの上を小さなカートで走り、3周して一番にゴールしよう。",
+    "steps": [
+      "「ひとりであそぶ」はコンピューター7人と、「ふたりであそぶ」は一つの画面で二人で、「友だちとオンライン」はそれぞれの端末で2〜4人で走ります。",
+      "コース、ドライバー、相手の強さをえらびます。「カップ」は六つのコースをつづけて走り、点を合計します。",
+      "最後のランプがつくころにドリフトのボタンを押すと好スタート。早すぎると一瞬止まってしまいます。",
+      "車はひとりでに進みます。ハンドルを切って紙の上を走りましょう。フェルトとのりは遅く、インクはすべり、オレンジの線で加速します。",
+      "カーブでドリフトのボタンを押しつづけると、火花が青、オレンジ、赤に変わります。放すと加速。長いほど強くなります。",
+      "小包を通るとアイテムが手に入ります。ここぞというときに使いましょう。後ろにいるほど、いいものが出ます。",
+      "大きなジャンプから着地するときにドリフトのボタンを押していると、少し加速します。"
+    ],
+    "controls": [
+      {
+        "input": "← → または A D、左スティック",
+        "does": "曲がる"
+      },
+      {
+        "input": "スペース（Shift）、1番目のボタン",
+        "does": "曲がりながら押しつづけてドリフト"
+      },
+      {
+        "input": "E（Ctrl）、2番目のボタン",
+        "does": "アイテムを使う。↓ と一緒だと、けしゴムは後ろへ"
+      },
+      {
+        "input": "↓ または S",
+        "does": "ブレーキ。止まっているときはバック"
+      },
+      {
+        "input": "二人で走るとき（左の人）",
+        "does": "A D で曲がる、スペースでドリフト、E で使う。または1台目のゲームパッド"
+      },
+      {
+        "input": "二人で走るとき（右の人）",
+        "does": "← → で曲がる、右Shift でドリフト、右Ctrl で使う。または2台目のゲームパッド"
+      },
+      {
+        "input": "Esc または P",
+        "does": "ポーズ"
+      },
+      {
+        "input": "スマートフォン",
+        "does": "左にスティック、右にドリフトとアイテム。位置は設定で変えられます"
+      }
+    ],
+    "tips": [
+      "ハンドルのアシストは、カーブに沿うのを少し助けます。慣れたら切ってみましょう。",
+      "前の車のすぐ後ろにつくと、風が弱まり速くなります。",
+      "オンラインでは一人が部屋をつくり、5文字のコードを友だちに伝えます。コースは部屋主がえらび、空いた場所はコンピューターが走ります。",
+      "プチプチは一回だけ守ってくれます。最後の周までとっておくのも手です。"
+    ]
+  },
+  "zh": {
+    "goal": "开着小小的卡丁车在一张巨大的书桌上比赛，三圈后第一个冲过终点。",
+    "steps": [
+      "“单人比赛”是你和七个电脑车手比，“双人同屏”是两个人用同一块屏幕，“和朋友联网”是二到四个人各用各的设备。",
+      "选赛道、选车手、选对手强弱。“杯赛”会连跑六条赛道，把积分加起来。",
+      "最后一盏灯亮起的一瞬按漂移键，能抢到好起步。太早了车会顿一下。",
+      "车会自己往前开。你来转向，别离开纸路：毛毡和胶水会变慢，墨水打滑，橙色笔画会加速。",
+      "转弯时按住漂移键，火花会变蓝、变橙、变红。松开车就往前冲，漂得越久冲得越猛。",
+      "开过包裹就能拿到道具，看准时机用。落在后面越多，拿到的越好。",
+      "从大跳台落地时按住漂移键，还能再冲一小下。"
+    ],
+    "controls": [
+      {
+        "input": "← → 或 A D，左摇杆",
+        "does": "转向"
+      },
+      {
+        "input": "空格（Shift），第一个键",
+        "does": "转弯时按住：漂移"
+      },
+      {
+        "input": "E（Ctrl），第二个键",
+        "does": "使用道具。同时按 ↓，橡皮会往后扔"
+      },
+      {
+        "input": "↓ 或 S",
+        "does": "刹车，停住时倒车"
+      },
+      {
+        "input": "双人时左边的人",
+        "does": "A D 转向，空格漂移，E 用道具；或第一个手柄"
+      },
+      {
+        "input": "双人时右边的人",
+        "does": "← → 转向，右 Shift 漂移，右 Ctrl 用道具；或第二个手柄"
+      },
+      {
+        "input": "Esc 或 P",
+        "does": "暂停"
+      },
+      {
+        "input": "手机上",
+        "does": "左边摇杆，右边是漂移和道具键，位置可以在设置里移动"
+      }
+    ],
+    "tips": [
+      "转向辅助会顺着弯道帮你转一点。熟练以后可以关掉。",
+      "紧跟在别人车后风小，会越来越快。",
+      "联网时一个人开房间，把五位房间码告诉朋友。赛道由房主选，空位由电脑车手补上。",
+      "气泡膜能替你挡一次，不妨留到最后一圈。"
+    ]
+  }
+}
