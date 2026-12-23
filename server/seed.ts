@@ -40,6 +40,7 @@ const LAUNCH = [
   { id: 'more-or-less', title: 'More or Less a Cat', blurb: 'One draws, the others type what they see: online with a room code, with one device passed around, or alone against drawings the computer makes.', category: 'casual', orientation: 'portrait', a: '#8fcbb8', b: '#e0564a', minutes: 8, players: 8, online: true },
   { id: 'swell-supper', title: 'Swell Supper', blurb: 'Cook together on a rocking ferry, where everything you put down may slide away. Fifteen galleys. With a helper, two to four on one device, or online.', category: 'casual', orientation: 'landscape', a: '#d9774a', b: '#1f6f73', minutes: 4, players: 4, online: true },
   { id: 'answer-isle', title: 'Answer Isle', blurb: 'Mend a small island ten minutes a day, until somebody answers the evening ferry again. Garden, fish, and get to know eight neighbours.', category: 'casual', orientation: 'portrait', a: '#4fb0c0', b: '#e2573f', minutes: 10 },
+  { id: 'red-pencil', title: 'The Red Pencil', blurb: 'Snowed in at a mountain inn, a proofreader strikes out the one line that cannot be true. Three gentle mysteries about seven guests, a silent bell and a missing page.', category: 'story', orientation: 'portrait', a: '#16305e', b: '#c23a30', minutes: 20 },
 ];
 
 export async function seed(db: Db, opts: { demo?: boolean } = {}): Promise<void> {
