@@ -253,19 +253,25 @@ export class Helper {
     // Too slow for climbing: the nose comes down by itself before the wing lets go.
     const slow = p.type.stall * (1 - h.flaps * 0.08), room = clamp((p.air / slow - 1.12) / 0.38, 0, 1);
     let path: number;
-    if (Math.abs(y) > 0.06) { this.hold = null; path = y > 0 ? y * (p.type.id === 'pepper' ? 20 : 14) : y * 24; } else {
+    // With the power off low over the ground, letting go means: settle down softly.
+    if (Math.abs(y) <= 0.06 && h.throttle < 0.08 && p.above < 25) { this.hold = null; path = -5; }
+    else if (Math.abs(y) > 0.06) { this.hold = null; path = y > 0 ? y * (p.type.id === 'pepper' ? 20 : 14) : y * 24; } else {
       this.hold ??= p.p[1] + p.climb * 1.2;
       path = clamp((this.hold - p.p[1]) * 0.35 - p.climb * 0.25, -8, 8);
     }
-    path = Math.min(path, -4 + room * 24);
-    return this.steer(p, x * steepest, path, h, dt);
+    path = Math.min(path, -4 + Math.max(room, p.above < 6 ? 0.2 : 0) * 24);
+    // Nor does it dive into the ground, nor into the land that rises ahead.
+    const over = (t: number): number => p.p[1] + p.v[1] * t * 0.5 - p.type.stand - ground(p.p[0] + p.v[0] * t, p.p[2] + p.v[2] * t).y;
+    path = Math.max(path, -(2.4 + Math.max(0, Math.min(p.above, over(1.5), over(3))) * 0.11));
+    // Close to the ground the wings stay nearly level, whatever the stick says.
+    return this.steer(p, x * steepest * clamp(p.above / 45, 0.22, 1), path, h, dt);
   }
   /** Lean to `bank` and follow a path that rises by `path` degrees. */
   steer(p: Plane, bank: number, path: number, h: Hands, dt = 1 / 60): Hands {
     const now = Math.atan2(p.climb, Math.max(5, p.speed)) / RAD, lean = clamp(p.bank, -75, 75);
     // Close to the ground the sink is softened, so that a landing with a steady hand is a good one.
     const high = p.above;
-    if (high < 14 && path < 0) path = Math.max(path, (-Math.atan2(0.55 + high * 0.22, Math.max(12, p.speed)) / RAD));
+    if (high < 14 && path < 0) path = Math.max(path, (-Math.atan2(0.5 + high * 0.28, Math.max(12, p.speed)) / RAD));
     const miss = clamp(path - now, -14, 14);
     this.sum = clamp(this.sum + miss * dt * 0.5, -5, 5);
     const angle = p.carry(h.flaps, 1 / Math.max(0.45, Math.cos(lean * RAD))) + miss * 0.62 + this.sum;
