@@ -132,9 +132,12 @@ export class Panel {
   }
 }
 
-export function showHelp(s: Stage, done: () => void): void {
+export function showHelp(s: Stage, done: () => void): void { helpPanel(s, [['crease', 'help1'], ['crane', 'help2'], ['heart', 'help3'], ['frog', 'help4'], ['shield', 'help5']], done); }
+/** The same for two people. */
+export function showDuelHelp(s: Stage, done: () => void): void { helpPanel(s, [['crease', 'duo1'], ['crane', 'duo2'], ['frog', 'help4'], ['plane', 'duo3'], ['soggy', 'duo4']], done); }
+
+function helpPanel(s: Stage, rows: [string, string][], done: () => void): void {
   const p = new Panel(s, 980, s.say('help'), 680);
-  const rows: [string, string][] = [['crease', 'help1'], ['crane', 'help2'], ['heart', 'help3'], ['frog', 'help4'], ['shield', 'help5']];
   const icons = rows.map(([icon, text], i) => {
     const y = 340 - i * 140;
     p.parts.push(s.text(62, y, s.say(text), s.lang === 'en' ? 25 : 28, INK, L.panel + 1));

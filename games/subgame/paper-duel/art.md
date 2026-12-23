@@ -19,3 +19,8 @@
 ## 声音
 
 声音由 Codex 按 `../art-tool/sound/briefs/paper-duel.json` 里写的需求设计，全部由 `sound/make.py` 算出来，没有素材。改需求或要求改进：`../art-tool/sound/README.md`。播放用 `sounds.ts` 的 `hear()`，常响的音效有几个变化，自动换着放。
+
+## Two people
+
+The match against a friend uses the same pictures and sounds. `duel.ts` holds its rules; after a change of its numbers run
+`node games/subgame/paper-duel/check-duel.mjs 4000`: no seat may win clearly more often (now 47 to 50 of 100 for whoever begins).

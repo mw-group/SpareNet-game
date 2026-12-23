@@ -469,7 +469,7 @@ export function fightScene(ctx: Ctx, data?: unknown): void {
     const p = new Panel(s, 520, s.say('paused'));
     p.button(0, 100, 420, 92, s.say('goOn'), RED, 'resume', () => { p.close(); covered = false; });
     p.button(0, -20, 420, 80, s.say('help'), PLUM, 'help', () => { p.close(); showHelp(s, () => { covered = false; }); });
-    p.button(0, -130, 420, 80, s.say('toTitle'), PLUM, 'title', () => ctx.goto('title'));
+    p.button(0, -130, 420, 80, s.say('toTitle'), PLUM, 'title', () => ctx.goto('title', 'home'));
   };
 
   const won = async (): Promise<void> => {

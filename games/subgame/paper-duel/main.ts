@@ -8,19 +8,28 @@
 // pieces.ts   the desk, cards, panels and the saved run
 // fight.ts    the battle scene
 // between.ts  the scenes between battles
+// duel.ts     the rules for two people, without any drawing
+// lobby.ts    the way to a friend: one device, a new room, a room code
+// versus.ts   the match of two people
 // main.ts     the title, the end of a run, and the game itself
 
 import { defineGame, type Ctx } from '../../../engine/api/core';
+import { net } from '../../../engine/api/net';
 import { cardsScene, deskScene, offerScene } from './between';
 import { fightScene } from './fight';
 import * as FX from './effects';
 import { BLUE, BROWN, clamp, CREAM, easeBack, easeOut, GOLD, GREEN, Group, H, INK, L, PLUM, RED, Stage, W } from './kit';
+import { lobbyScene } from './lobby';
 import { IMAGES, look } from './look';
 import { alive, battlesDone, deskTop, follow, progress, showHelp, startMusic } from './pieces';
 import { LEVELS, newRun, type Run } from './rules';
 import { hear, MUSIC, SOUNDS } from './sounds';
+import { versusScene } from './versus';
 
-function titleScene(ctx: Ctx): void {
+function titleScene(ctx: Ctx, from?: unknown): void {
+  // Someone who follows an invitation, or opened the page again in the middle of a match, goes straight to the room.
+  const n = net(ctx), room = n.invited ?? ctx.save.get<string>('room', '');
+  if (from === undefined && room && !n.room) { ctx.goto('lobby', room); return; }
   const s = new Stage(ctx);
   startMusic(ctx);
   deskTop(s);
@@ -45,14 +54,16 @@ function titleScene(ctx: Ctx): void {
     if (saved.seen) start();
     else showHelp(s, () => { saved.seen = true; ctx.save.set('progress', saved); start(); });
   };
-  let y = -180;
-  if (run) { s.button(0, y, 440, 100, s.say('resume'), RED, L.panel, 'resume', () => follow(ctx, run)); y -= 118; }
+  let y = run ? -172 : -190;
+  if (run) { s.button(0, y, 440, 100, s.say('resume'), RED, L.panel, 'resume', () => follow(ctx, run)); y -= 104; }
   s.button(0, y, 440, 100, s.say('start'), run ? BLUE : RED, L.panel, 'start', begin);
-  y -= 118;
+  y -= run ? 104 : 116;
+  s.button(0, y, 440, 90, s.say('friend1'), GREEN, L.panel, 'friend', () => ctx.goto('lobby'));
+  y -= run ? 116 : 134;
 
   // Levels open one after the other.
   const ring = s.box(0, y, 84, 84, GOLD, L.hud, 20);
-  const note = s.text(0, y - 68, '', 24, CREAM, L.panel);
+  const note = s.text(0, y - 60, '', 24, CREAM, L.panel);
   const mark = (): void => {
     ring.x = -176 + (level - 1) * 88;
     note.setText(s.say('level', level) + (saved.open < LEVELS ? '   ·   ' + s.say('locked', saved.open) : ''));
@@ -70,7 +81,7 @@ function titleScene(ctx: Ctx): void {
     });
   }
   mark();
-  y -= 136;
+  y -= run ? 116 : 130;
   s.button(-114, y, 212, 76, s.say('help'), PLUM, L.panel, 'help', () => showHelp(s, () => undefined));
   s.button(114, y, 212, 76, s.say('ranking'), PLUM, L.panel, 'ranking', () => ctx.platform.rank.show());
   if (saved.best) s.text(0, 650, s.say('best', saved.best), 28, GOLD, L.panel);
@@ -123,7 +134,7 @@ function overScene(ctx: Ctx, data?: unknown): void {
       follow(ctx, newRun(level, () => ctx.random.next()));
     });
   });
-  s.button(-109, -416, 202, 80, s.say('toTitle'), PLUM, L.hud, 'title', () => ctx.goto('title'));
+  s.button(-109, -416, 202, 80, s.say('toTitle'), PLUM, L.hud, 'title', () => ctx.goto('title', 'home'));
   s.button(109, -416, 202, 80, s.say('ranking'), PLUM, L.hud, 'ranking', () => ctx.platform.rank.show());
 }
 
@@ -149,6 +160,8 @@ export default defineGame({
     offer: { enter: offerScene, controls: 'none' },
     desk: { enter: deskScene, controls: 'none' },
     cards: { enter: cardsScene, controls: 'none' },
+    lobby: lobbyScene(),
+    versus: versusScene(),
     over: { enter: overScene, controls: 'none' },
   },
 });

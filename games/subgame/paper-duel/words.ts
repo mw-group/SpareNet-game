@@ -66,6 +66,55 @@ export const WORDS: Record<string, Line> = {
   toTitle: ['Title', 'タイトルへ', '回到标题'],
   paused: ['Paused', 'ひとやすみ', '暂停'],
   goOn: ['Continue', 'つづける', '继续'],
+  // Two people
+  friend1: ['Play a friend', '友達と対戦', '和朋友对战'],
+  duoTitle: ['Two at one desk', 'ふたりで対戦', '两个人对战'],
+  duoOne: ['On this device', 'この端末で交代に', '同一台设备轮流玩'],
+  duoGoOn: ['Go on with the match', '対戦のつづき', '继续上次的对战'],
+  create: ['Open a room', 'ルームをひらく', '开一个房间'],
+  join: ['I have a room code', 'ルームコードを入れる', '我有房间号'],
+  code: ['Room code', 'ルームコード', '房间号'],
+  share: ['Tell your friend this code, or send\nthe link from the game page.', 'このコードを友達に伝えてください。\nリンクはゲームのページから送れます。', '把房间号告诉朋友，\n也可以在游戏页面上发链接。'],
+  waiting: ['Waiting for a friend…', '友達を待っています…', '正在等朋友…'],
+  hostStarts: ['Your friend starts the match.', '友達が対戦をはじめます。', '由朋友开始对战。'],
+  bothHere: ['Both are here!', 'ふたりそろいました！', '两个人都到了！'],
+  connecting: ['Connecting…', '接続中…', '正在连接…'],
+  'no-room': ['No room with this code', 'このコードのルームはありません', '没有这个房间号'],
+  full: ['This room is full', 'このルームは満員です', '这个房间已经满了'],
+  playing: ['They are already playing', 'もう始まっています', '他们已经开始了'],
+  offline: ['No connection', 'つながりません', '连不上'],
+  startDuo: ['Start', 'はじめる', '开始'],
+  p1: ['Player 1', 'プレイヤー1', '玩家 1'],
+  p2: ['Player 2', 'プレイヤー2', '玩家 2'],
+  you: ['You', 'あなた', '你'],
+  friend: ['Friend', '友達', '朋友'],
+  pickOne: ['Take one card  #', 'カードを1枚  #', '选一张牌  #'],
+  sameCards: ['You both choose from the same cards.', 'ふたりとも同じカードから選びます。', '两个人从同样的牌里选。'],
+  friendPicks: ['Your friend is choosing…', '友達が選んでいます…', '朋友正在选牌…'],
+  passTo: ['Pass the device to', '端末をわたしてください', '请把设备交给'],
+  passNote: ['The cards stay covered until you are ready.', '準備ができるまでカードは見えません。', '准备好之前，手牌不会显示。'],
+  ready: ['I am ready', '準備できた', '准备好了'],
+  turnOf: ['Turn: #', '#の番', '#的回合'],
+  chooseDuel: ['Choose a card. Tap an animal to read about it.', 'カードを選ぼう。動物をタップすると説明が出る。', '请选一张牌。点小动物可以看说明。'],
+  friendThinks: ['Your friend is thinking. You can look at your cards.', '友達が考えています。自分のカードは見られます。', '朋友正在想，你可以先看自己的牌。'],
+  notYet: ['Wait for your turn.', '自分の番を待とう。', '等轮到你再出。'],
+  lineDown: ['Line lost, waiting…', '回線が切れました…', '断线了，正在等…'],
+  glued: ['Hits −#', '攻撃 −#', '攻击 −#'],
+  weighed: ['Held down', '動けない', '被压住了'],
+  resting: ['They cannot move', '今回は動けない', '这次动不了'],
+  worn: ['Paper wears out −#', '紙がすりへる −#', '纸磨损 −#'],
+  menu: ['Menu', 'メニュー', '菜单'],
+  leave: ['Leave the match', '対戦をやめる', '离开对战'],
+  duelWon: ['You won!', '勝利！', '你赢了！'],
+  duelLost: ['Your friend won', '友達の勝ち', '朋友赢了'],
+  winsDuel: ['# wins!', '#の勝ち！', '#赢了！'],
+  otherBegins: ['The other one begins next time.', '次は相手が先に始めます。', '下一局换另一个人先手。'],
+  hostAgain: ['Your friend can start another match.', '友達がもう一度はじめられます。', '朋友可以再开一局。'],
+  friendLeft: ['The other one has left.', '相手がいなくなりました。', '对方离开了。'],
+  duo1: ['You take turns, 3 folds each.\nWho begins has 2 folds the first time.', '交代で3折りずつ。\n先に始める人は最初だけ2折り。', '两人轮流，每回合 3 折。\n先手的第一回合只有 2 折。'],
+  duo2: ['An animal hits the place straight\nacross, or the heart if it is empty.', '動物は正面の場所を攻撃。\nだれもいなければ相手の心へ。', '小动物攻击正对面的位置，\n对面空着就直接打到对方的心。'],
+  duo3: ['Planes and confetti fly over the\nanimals and hit the heart.', '紙ひこうきと紙ふぶきは動物を\nとびこえて心に当たる。', '纸飞机和纸屑会越过小动物，\n直接打到对方的心。'],
+  duo4: ['From your 7th turn on the paper\nwears out: 1 heart, then 2, then 3…', '7ターン目から紙がすりへる。\n心が 1、2、3… とへっていく。', '从各自的第 7 回合起，纸会磨损：\n心先少 1，再少 2、3……'],
   giveUp: ['Give up this duel', 'この決闘をやめる', '放弃这局'],
 };
 
@@ -126,6 +175,22 @@ export function cardName(c: Card, lang: Lang): string {
 /** The full text of a card: cost and strength first, then what it does. */
 export function cardText(c: Card, lang: Lang): string {
   const what = pick(CARD_WORDS[c.id].text, lang).replace(/#/g, String(valueOf(c)));
+  return cardOf(c.id).animal ? pick(WORDS.strength, lang) + ' ' + strengthOf(c) + (lang === 'en' ? '. ' : '。') + what : what;
+}
+
+/** The cards that work differently when the enemy is a friend with animals. */
+const DUEL_WORDS: Record<string, Line> = {
+  hedgehog: ['When it is hit, it stings the friend\'s heart for #.', '攻撃されると、相手の心に # ダメージ。', '被打中时，对方的心受到 # 点伤害。'],
+  plane: ['# damage to the friend\'s heart.', '相手の心に # ダメージ。', '对方的心受到 # 点伤害。'],
+  confetti: ['# damage to the friend\'s heart, four times.', '相手の心に # ダメージを4回。', '对方的心受到 # 点伤害，四次。'],
+  glue: ['Their animals hit for # less next turn. Guard 3.', '相手の動物の次の攻撃 -#。守り 3。', '对方小动物下回合的攻击 -#，你获得 3 点防护。'],
+  unfold: ['Take an animal off the desk: it hits the place across with its strength ×#.', '動物1匹を机からもどし、正面に強さ ×# のダメージ。', '收回一只动物，对正对面造成其强度 ×# 的伤害。'],
+  weight: ['Their animals cannot move next turn. Once a match.', '相手の動物は次のターン動けない。1戦に1回。', '对方的小动物下回合动不了。每局一次。'],
+};
+export function duelText(c: Card, lang: Lang): string {
+  const own = DUEL_WORDS[c.id];
+  if (!own) return cardText(c, lang);
+  const what = pick(own, lang).replace(/#/g, String(valueOf(c)));
   return cardOf(c.id).animal ? pick(WORDS.strength, lang) + ' ' + strengthOf(c) + (lang === 'en' ? '. ' : '。') + what : what;
 }
 
