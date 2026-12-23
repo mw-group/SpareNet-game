@@ -36,8 +36,8 @@ export class Play {
 
   // ───────── sheets of paper ─────────
   private halt(): void { this.open = true; this.s.browse = true; this.ctx.input.controls('none'); this.ctx.input.capture(false); this.wasCaught = false; if (this.air) this.air.volume = 0; }
-  private go = (): void => { this.open = false; this.s.browse = false; this.ctx.input.controls(BUTTONS); this.ctx.input.capture(true); this.wish = still(); };
-  pause(): void { if (this.open || !this.ready || this.downT) return; this.halt(); this.save(); rest(this.s, { resume: this.go, map: () => { this.open = false; this.map(); }, title: () => { this.ctx.goto('title'); } }); }
+  private go = (): void => { this.open = false; this.ctx.platform.mayLeave(false); this.s.browse = false; this.ctx.input.controls(BUTTONS); this.ctx.input.capture(true); this.wish = still(); };
+  pause(): void { if (this.open || !this.ready || this.downT) return; this.halt(); this.save(); this.ctx.platform.mayLeave(true); rest(this.s, { resume: this.go, map: () => { this.open = false; this.ctx.platform.mayLeave(false); this.map(); }, title: () => { this.ctx.goto('title'); } }); }
   map(): void {
     if (this.open || !this.ready || this.downT) return; this.halt(); hear(this.ctx, 'page');
     chart(this.s, this.world, this.go, (id) => { this.world.post(id); this.eye.behind(); hear(this.ctx, 'page'); this.hud.tell(this.s.say(id)); this.save(); });
