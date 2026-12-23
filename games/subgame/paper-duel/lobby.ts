@@ -49,7 +49,7 @@ export function lobbyScene(): SceneDef {
         KEYS.forEach((row, j) => row.split('').forEach((c, i) => {
           const x = -252 + i * 84, y = 212 - j * 92, face = s.pic('coin', x, y, L.panel + 1, 1.5);
           q.parts.push(face, s.sign(x, y, c, 36, INK, L.panel + 2), ctx.world.spawn({ x: x, y: y, tags: ['button', 'key-' + c] }));
-          face.onTap(() => {
+          s.spot(face, () => {
             if (code.length >= LENGTH) return;
             hear(ctx, 'tap', { volume: 0.7 });
             code += c; draw();

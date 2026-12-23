@@ -28,7 +28,7 @@ export function offerScene(ctx: Ctx, data?: unknown): void {
     ctx.world.spawn({ x: x, y: 140, tags: ['button', 'pick-' + i] });
     const area = s.box(x, 140, 214, 340, '#ffffff', L.card + 1);
     area.alpha = 0.004;
-    area.onTap(() => { if (gone) return; hear(ctx, 'pick', { volume: 0.85 }); chosen = i; up = 0; mark(); });
+    s.spot(area, () => { if (gone) return; hear(ctx, 'pick', { volume: 0.85 }); chosen = i; up = 0; mark(); }, { w: 0, enter: true, next: 'take' });
     return g;
   });
   const rings = cards.map((_, i) => s.box(-226 + i * 226, 150, 232, 340, GOLD, L.desk, 28));
@@ -120,7 +120,7 @@ export function cardsScene(ctx: Ctx, data?: unknown): void {
     ctx.world.spawn({ x: x, y: y, tags: ['button', 'pick-' + i] });
     const area = s.box(x, y, 130, 194, '#ffffff', L.card + 1);
     area.alpha = 0.004;
-    area.onTap(() => { if (done) return; hear(ctx, 'pick', { volume: 0.85 }); chosen = i; up = 0; mark(); });
+    s.spot(area, () => { if (done) return; hear(ctx, 'pick', { volume: 0.85 }); chosen = i; up = 0; mark(); }, { w: 0, enter: true, next: 'yes' });
     return g;
   });
   const ring = s.box(0, 0, 140, 204, GOLD, L.desk, 18);

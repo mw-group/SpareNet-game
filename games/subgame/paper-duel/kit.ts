@@ -93,6 +93,15 @@ export const easeOut = (k: number): number => 1 - (1 - k) * (1 - k);
 export const easeIn = (k: number): number => k * k;
 export const easeBack = (k: number): number => 1 + 2.7 * Math.pow(k - 1, 3) + 1.7 * Math.pow(k - 1, 2);
 
+/** Something the stick can go to. `key` tells one from another; without `w` nothing is drawn round it. */
+export interface Spot {
+  key: unknown; x: number; y: number; w: number; h: number; layer: number; deep: number; go: () => void;
+  /** Done as soon as the stick comes here. */
+  enter?: () => void;
+  /** The button to go to once this one was pressed. */
+  next?: string; tag?: string;
+}
+
 /** Animation clock, pictures, buttons and words shared by all scenes. */
 export class Stage {
   ctx: Ctx;
@@ -101,6 +110,22 @@ export class Stage {
   private tickers: ((dt: number) => void)[] = [];
   fx: Fx;
   private sk: Skin;
+  // ── for a gamepad, or the arrow keys: the stick goes from one thing to the next ──
+  /** Panels lying over each other; only what belongs to the topmost can be reached. */
+  depth = 0;
+  /** Things that move or come and go, asked for anew every time: the cards in the hand, the places. They come first. */
+  moving: () => Spot[] = () => [];
+  /** False while the scene plays something out: the frame waits. */
+  idle: () => boolean = () => true;
+  private spots: (Spot & { face: Actor })[] = [];
+  /** What the frame is round, and where it was last. */
+  private at: Spot | null = null;
+  private last: { x: number; y: number } | null = null;
+  private pushed = false;
+  private seen = 0;
+  /** Where the frame was under each open panel. */
+  private under: ({ x: number; y: number } | null)[] = [];
+  private ring: Actor;
 
   constructor(ctx: Ctx) {
     this.ctx = ctx;
@@ -111,7 +136,9 @@ export class Stage {
     } });
     const l = ctx.platform.lang.slice(0, 2);
     this.lang = l === 'ja' || l === 'zh' ? l : 'en';
-    ctx.world.spawn({ x: 0, y: 0, update: (_self, dt) => this.tick(dt) });
+    this.ring = ctx.world.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: 100, height: 100, color: GOLD, radius: 14 } });
+    this.ring.visible = false;
+    ctx.world.spawn({ x: 0, y: 0, update: (_self, dt) => { this.tick(dt); this.walk(); } });
   }
 
   say(key: string, value: string | number = ''): string {
@@ -139,6 +166,78 @@ export class Stage {
       }
       if (a.t >= 1) a.done(); else this.anims.push(a);
     }
+  }
+
+  /** A hint in the words that fit what one plays with. */
+  hint(key: string): string { return this.say(this.pad && WORDS[key + 'Pad'] ? key + 'Pad' : key); }
+  /** A gamepad is in use, so the hints speak of its buttons. */
+  get pad(): boolean { return this.ctx.input.device === 'pad'; }
+  /** The frame is shown round something. */
+  get led(): boolean { return !!this.at; }
+
+  /** Takes taps on `face`, and lets the stick reach it too. */
+  spot(face: Actor, go: () => void, more: { w?: number; h?: number; enter?: boolean; next?: string; tag?: string } = {}): void {
+    face.onTap(go);
+    this.reach(face, go, more);
+  }
+  private reach(face: Actor, go: () => void, more: { w?: number; h?: number; enter?: boolean; next?: string; tag?: string } = {}): void {
+    this.spots.push({ key: face, face: face, x: face.x, y: face.y, w: more.w ?? face.width, h: more.h ?? face.height, layer: face.layer - 0.5, deep: this.depth, go: go, enter: more.enter ? go : undefined, next: more.next, tag: more.tag });
+  }
+  /** Puts the frame on what lies nearest to this point, now or as soon as something is there. */
+  lead(x: number, y: number): void { this.at = null; this.last = { x: x, y: y }; }
+  /** Closes the topmost panel the gentle way. */
+  back(): boolean {
+    const b = this.spots.filter((v) => v.face.alive && v.deep === this.depth && this.depth > 0 && /^(resume|ok|back)$/.test(v.tag ?? ''))[0];
+    b?.go();
+    return !!b;
+  }
+
+  private walk(): void {
+    const { input } = this.ctx, st = input.stick('walk'), push = Math.hypot(st.x, st.y) > 0.6, same = this.depth === this.seen, fresh = push && !this.pushed && same, press = same && input.pressed('use');
+    // What opened or closed a panel must not work in it as well.
+    while (this.seen < this.depth) { this.under[this.seen++] = this.at ?? this.last; this.at = this.last = null; }
+    while (this.seen > this.depth) { const p = this.under[--this.seen] ?? null; this.at = null; this.last = this.last ?? p; }
+    this.pushed = push;
+    // A finger, a mouse or a number key takes over again.
+    if (input.device === 'touch' || input.pointer.pressed) { this.at = this.last = null; this.ring.visible = false; return; }
+    if (!this.depth && !this.idle()) { this.ring.visible = false; return; }
+    if (same && (input.pressed('back') || (this.depth && input.pressed('menu')))) { if (this.back()) return; }
+    this.spots = this.spots.filter((v) => v.face.alive);
+    const open = [...(this.depth ? [] : this.moving()), ...this.spots.filter((v) => v.deep === this.depth)];
+    const was = this.at;
+    let now = was ? open.filter((v) => v.key === was.key)[0] ?? null : null;
+    if (was && !now) this.last = { x: was.x, y: was.y };
+    if (!open.length) { this.at = null; this.ring.visible = false; return; }
+    let come = false;
+    if (!now && this.last) { now = this.near(open, this.last); come = true; }
+    else if (!now && (fresh || this.pad)) { now = open.filter((v) => v.tag !== 'pause')[0] ?? open[0]; come = true; }
+    else if (now && press) {
+      now.go();
+      const next = now.next;
+      if (next) now = open.filter((v) => v.tag === next)[0] ?? now;
+      // Pressing may have moved the frame itself.
+      if (!this.at && this.last) return;
+    } else if (now && fresh) {
+      let best = 1e9;
+      const from = now;
+      for (const v of open) {
+        const dx = v.x - from.x, dy = v.y - from.y, along = dx * st.x + dy * st.y, side = Math.abs(dx * st.y - dy * st.x);
+        if (v.key !== from.key && along > 20 && along + side * 2 < best) { best = along + side * 2; now = v; }
+      }
+      come = now !== from;
+    }
+    this.at = now;
+    this.last = null;
+    this.ring.visible = !!now && now.w > 0;
+    if (!now) return;
+    if (come) { if (fresh) hear(this.ctx, 'pick', { volume: 0.35 }); now.enter?.(); }
+    this.ring.x = now.x; this.ring.y = now.y; this.ring.layer = now.layer;
+    this.ring.scaleX = (now.w + 16) / 100; this.ring.scaleY = (now.h + 16) / 100;
+  }
+  private near(open: Spot[], p: { x: number; y: number }): Spot {
+    let best = open[0], far = 1e9;
+    for (const v of open) { const d = Math.hypot(v.x - p.x, v.y - p.y); if (d < far) { far = d; best = v; } }
+    return best;
   }
 
   /** A picture at its listed size times `scale`. */
@@ -218,14 +317,15 @@ export class Stage {
     // The marker only tells an automatic playtest where the button is.
     const mark = this.ctx.world.spawn({ x: face.x, y: face.y, tags: ['button', tag] });
     let used = false;
-    face.onTap(() => {
+    const go = (): void => {
       if (used) return;
       used = true;
       hear(this.ctx, 'tap', { volume: 0.85 });
       const press = (k: number): void => { for (const a of all) a.scaleX = a.scaleY = 1 - 0.06 * k; };
       void this.run(0.07, press).then(() => this.run(0.09, (k) => press(1 - k)))
         .then(() => { used = false; if (face.alive) fn(); });
-    });
+    };
+    this.spot(face, go, { tag: tag });
     return [...all, mark];
   }
 }

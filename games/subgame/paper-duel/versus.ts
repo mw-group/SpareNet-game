@@ -169,6 +169,7 @@ class Versus {
     this.clearPick();
     const { s, ctx, duel: d, seat } = this, at = d.picked[seat].length, mine = d.picked[seat];
     this.chosenPick = 0;
+    if (s.pad || s.led) s.lead(-226, 200);
     const done = at >= DUEL.picks;
     const note = s.text(0, 512, s.say('sameCards'), 25, GOLD, L.hud);
     let down = false;
@@ -186,7 +187,7 @@ class Versus {
     const views = cards.map((c, i) => {
       const x = -226 + i * 226, g = makeCard(s, c, x, 195, L.card, ['card', c.id]), area = s.box(x, 200, 214, 340, '#ffffff', L.card + 1);
       area.alpha = 0.004;
-      area.onTap(() => { if (taken || this.covered) return; hear(ctx, 'pick', { volume: 0.85 }); this.chosenPick = i; up = 0; mark(); });
+      s.spot(area, () => { if (taken || this.covered) return; hear(ctx, 'pick', { volume: 0.85 }); this.chosenPick = i; up = 0; mark(); }, { w: 0, enter: true, next: 'take' });
       this.keep(area, ctx.world.spawn({ x: x, y: 195, tags: ['button', 'pick-' + i] }));
       this.pickParts.push(g);
       return g;
@@ -217,10 +218,11 @@ class Versus {
     const { s } = this;
     this.covered = true;
     this.seat = to;
+    s.depth++;
     const all: Actor[] = [s.pic('bg-desk', 0, 0, L.shade)];
     all[0].onTap(() => undefined);
     all.push(s.pic('card-back', 0, 210, L.panel, 1.5), s.sign(0, -30, s.say('passTo'), 34, CREAM, L.panel), s.sign(0, -100, this.name(to), 72, GOLD, L.panel), s.text(0, -180, s.say('passNote'), 25, CREAM, L.panel));
-    all.push(...s.button(0, -310, 440, 100, s.say('ready'), RED, L.panel, 'ready', () => { for (const a of all) if (a.alive) a.kill(); this.covered = false; then(); }));
+    all.push(...s.button(0, -310, 440, 100, s.say('ready'), RED, L.panel, 'ready', () => { for (const a of all) if (a.alive) a.kill(); s.depth--; this.covered = false; then(); }));
     hear(this.ctx, 'turn', { volume: 0.7 });
   }
 
@@ -412,10 +414,10 @@ class Versus {
       chosen = v;
       layHand();
       const mine = this.duel.now === low(), t = this.table[low()];
-      if (!v) { tell(s.say(mine ? 'chooseDuel' : 'friendThinks')); return; }
+      if (!v) { tell(s.hint(mine ? 'chooseDuel' : 'friendThinks')); return; }
       const need = cardOf(v.card.id).need;
       const how = !mine ? 'notYet' : costOf(v.card) > t.folds ? 'poor' : need === 'place' ? 'toPlace' : need === 'none' ? 'toUse' : t.desk.some((b) => b) ? 'toAnimal' : 'noAnimal';
-      tell(duelText(v.card, s.lang) + '\n' + s.say(how));
+      tell(duelText(v.card, s.lang) + '\n' + s.hint(how));
     };
 
     // ── showing what happened ──
@@ -547,8 +549,32 @@ class Versus {
         tell(cardName(b.card, s.lang) + (s.lang === 'en' ? ': ' : '：') + duelText(b.card, s.lang) + '\n' + s.say('strength') + ' ' + b.str + '   ' + s.say('crease') + ' ' + b.creases);
       }
     };
+    s.idle = () => !this.board || (!this.busy && !this.covered && !this.panel && this.duel.phase === 'play');
+    s.moving = () => (this.duel.phase !== 'play' ? [] : [
+      ...hand.map((v) => ({
+        key: v, x: v.x, y: v.y, w: CARD_W * v.scale, h: CARD_H * v.scale, layer: v === chosen ? L.lifted - 0.5 : L.card - 0.5, deep: 0,
+        enter: () => { if (v !== chosen) choose(v); },
+        go: () => {
+          if (v !== chosen) choose(v);
+          if (!myTurn()) return;
+          const i = this.duel.side[low()].hand.indexOf(v.card), to = PLACE_X.findIndex((_, k) => this.duel.canPlay(i, k));
+          if (cardOf(v.card.id).need !== 'none' && to >= 0) { s.lead(PLACE_X[to], ROW_Y[0]); return; }
+          use(v, -1);
+          if (!chosen) s.lead(v.toX, HAND_Y);
+        },
+      })),
+      ...ROW_Y.flatMap((y, r) => PLACE_X.map((x, i) => {
+        const aims = (): boolean => !r && !!chosen && cardOf(chosen.card.id).need !== 'none' && myTurn();
+        return {
+          key: 'place' + r + i, x: x, y: y, w: 212, h: 262, layer: L.desk - 0.5, deep: 0,
+          enter: () => { if (!aims()) press(x, y); },
+          go: () => { const v = chosen; press(x, y); if (v && !chosen && !r) s.lead(v.toX, HAND_Y); },
+        };
+      })),
+    ]);
     let wasDown = false;
     this.board = (): void => {
+      if (!this.covered && !this.panel && ctx.input.pressed('menu')) { this.menu(); return; }
       const p = ctx.input.pointer, released = !p.down && (wasDown || p.pressed);
       wasDown = p.down;
       if (this.busy || this.covered || this.panel || this.duel.phase !== 'play') { drag = null; return; }
@@ -560,9 +586,11 @@ class Versus {
         if (d.moved) { if (p.y > HAND_Y + CARD_H / 2 + 40) use(chosen, simple ? -1 : placeAt(p.x, p.y)); } else if (d.before === chosen && simple) use(chosen, -1);
         return;
       }
-      for (let i = 0; i < 8; i++) if (ctx.input.pressed('card' + (i + 1)) && hand[i]) { sound('pick', 0.6); choose(hand[i]); }
-      for (let i = 0; i < PLACES; i++) if (chosen && ctx.input.pressed('place' + (i + 1))) { use(chosen, cardOf(chosen.card.id).need === 'none' ? -1 : i); return; }
-      if (chosen && ctx.input.pressed('use')) { use(chosen, -1); return; }
+      if (s.pad) {
+        if (chosen && ctx.input.pressed('back')) s.lead(chosen.toX, HAND_Y);
+      } else for (let i = 0; i < 8; i++) if (ctx.input.pressed('card' + (i + 1)) && hand[i]) { sound('pick', 0.6); choose(hand[i]); }
+      if (!s.pad) for (let i = 0; i < PLACES; i++) if (chosen && ctx.input.pressed('place' + (i + 1))) { use(chosen, cardOf(chosen.card.id).need === 'none' ? -1 : i); return; }
+      if (chosen && !s.led && !s.pad && ctx.input.pressed('use')) { use(chosen, -1); return; }
       if (ctx.input.pressed('end') && myTurn()) { choose(null); this.act({ n: this.duel.count, kind: 'end' }); }
     };
     this.show(this.table);

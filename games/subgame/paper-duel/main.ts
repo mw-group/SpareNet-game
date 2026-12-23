@@ -75,7 +75,7 @@ function titleScene(ctx: Ctx, from?: unknown): void {
     if (!open) face.alpha = 0.35;
     s.sign(x, y, String(i + 1), 34, INK, L.hud + 2).alpha = open ? 1 : 0.5;
     ctx.world.spawn({ x: x, y: y, tags: ['button', 'level-' + (i + 1)] });
-    face.onTap(() => {
+    s.spot(face, () => {
       hear(ctx, open ? 'tap' : 'nope', { volume: 0.85 });
       if (open) { level = i + 1; mark(); }
     });
@@ -147,13 +147,15 @@ export default defineGame({
     fonts: { sign: 'sign.ttf', 'sign-zh': 'sign-zh.ttf', body: 'body.ttf' },
   },
   actions: {
+    // The first four are A, X, B and Y of a gamepad; the stick is also the arrow keys.
+    walk: { kind: 'stick', label: 'Choose', keys: 'arrows' },
+    use: key('OK', 'Enter'), end: key('End', 'Space'), back: key('Back', 'Backspace'), menu: key('Menu', 'KeyP'),
     card1: key('1', 'Digit1'), card2: key('2', 'Digit2'), card3: key('3', 'Digit3'), card4: key('4', 'Digit4'),
     card5: key('5', 'Digit5'), card6: key('6', 'Digit6'), card7: key('7', 'Digit7'), card8: key('8', 'Digit8'),
     place1: key('Q', 'KeyQ'), place2: key('W', 'KeyW'), place3: key('E', 'KeyE'),
-    use: key('OK', 'Enter'), end: key('End', 'Space'),
   },
   start: 'title',
-  // Everything can be done with the pointer; the keys are extra, so no pads are drawn.
+  // Everything can be done with the pointer; keys and gamepad are extra, so no pads are drawn.
   scenes: {
     title: { enter: titleScene, controls: 'none' },
     fight: { enter: fightScene, controls: 'none' },

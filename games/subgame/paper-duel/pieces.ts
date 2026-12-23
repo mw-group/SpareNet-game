@@ -103,9 +103,11 @@ export class Panel {
   parts: Actor[] = [];
   private shade: Actor;
   private s: Stage;
+  private open = true;
 
   constructor(s: Stage, height: number, title: string, width = 600) {
     this.s = s;
+    s.depth++;
     this.shade = s.box(0, 0, W + 40, H + 40, '#1d1a24', L.shade);
     this.shade.alpha = 0;
     void s.run(0.2, (k) => { if (this.shade.alive) this.shade.alpha = 0.66 * k; });
@@ -127,6 +129,9 @@ export class Panel {
   }
 
   close(): void {
+    if (!this.open) return;
+    this.open = false;
+    this.s.depth--;
     for (const a of this.parts) if (a.alive) a.kill();
     void this.s.run(0.15, (k) => { this.shade.alpha = 0.66 * (1 - k); }).then(() => this.shade.kill());
   }

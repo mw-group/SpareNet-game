@@ -31,6 +31,14 @@
       {
         "input": "Space",
         "does": "End the turn"
+      },
+      {
+        "input": "Gamepad: left stick, A, B",
+        "does": "Choose, confirm, go back"
+      },
+      {
+        "input": "Gamepad: X, Start",
+        "does": "End the turn, menu"
       }
     ],
     "tips": [
@@ -70,6 +78,14 @@
       {
         "input": "スペース",
         "does": "ターン終了"
+      },
+      {
+        "input": "ゲームパッド：左スティック、A、B",
+        "does": "えらぶ、決定、もどる"
+      },
+      {
+        "input": "ゲームパッド：X、Start",
+        "does": "ターン終了、メニュー"
       }
     ],
     "tips": [
@@ -109,6 +125,14 @@
       {
         "input": "空格",
         "does": "结束回合"
+      },
+      {
+        "input": "手柄：左摇杆、A、B",
+        "does": "选择、确定、返回"
+      },
+      {
+        "input": "手柄：X、Start",
+        "does": "结束回合、菜单"
       }
     ],
     "tips": [

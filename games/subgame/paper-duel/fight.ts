@@ -258,10 +258,10 @@ export function fightScene(ctx: Ctx, data?: unknown): void {
     if (v && v !== chosen) v.up = 0;
     chosen = v;
     layHand();
-    if (!v) { tell(s.say('choose')); return; }
+    if (!v) { tell(s.hint('choose')); return; }
     const need = cardOf(v.card.id).need;
     const how = costOf(v.card) > table.folds ? 'poor' : need === 'place' ? 'toPlace' : need === 'none' ? 'toUse' : table.desk.some((b) => b) ? 'toAnimal' : 'noAnimal';
-    tell(cardText(v.card, s.lang) + '\n' + s.say(how));
+    tell(cardText(v.card, s.lang) + '\n' + s.hint(how));
   };
 
   // ── showing what happened ──
@@ -439,8 +439,33 @@ export function fightScene(ctx: Ctx, data?: unknown): void {
       tell(s.pick(w.name) + colon + s.pick(w.text));
     }
   };
+  // For the stick: the hand, the places and the enemy. A card says what it does as soon as the frame is on it.
+  s.idle = () => !busy && !covered;
+  s.moving = () => [
+    ...hand.map((v) => ({
+      key: v, x: v.x, y: v.y, w: CARD_W * v.scale, h: CARD_H * v.scale, layer: v === chosen ? L.lifted - 0.5 : L.card - 0.5, deep: 0,
+      enter: () => { if (v !== chosen) choose(v); },
+      go: () => {
+        if (v !== chosen) choose(v);
+        const i = battle.hand.indexOf(v.card), to = PLACE_X.findIndex((_, k) => battle.canPlay(i, k));
+        if (cardOf(v.card.id).need !== 'none' && to >= 0) { s.lead(PLACE_X[to], PLACE_Y); return; }
+        use(v, -1);
+        if (!chosen) s.lead(v.toX, HAND_Y);
+      },
+    })),
+    ...PLACE_X.map((x, i) => {
+      const aims = (): boolean => !!chosen && cardOf(chosen.card.id).need !== 'none';
+      return {
+        key: 'place' + i, x: x, y: PLACE_Y, w: 212, h: 262, layer: L.desk - 0.5, deep: 0,
+        enter: () => { if (!aims()) press(x, PLACE_Y); },
+        go: () => { const v = chosen; press(x, PLACE_Y); if (v && !chosen && busy) s.lead(v.toX, HAND_Y); },
+      };
+    }),
+    { key: 'foe', x: FOE.x, y: FOE.y, w: 0, h: 0, layer: L.desk, deep: 0, enter: () => press(FOE.x, FOE.y), go: () => press(FOE.x, FOE.y) },
+  ];
   let wasDown = false;
   s.each(() => {
+    if (!covered && ctx.input.pressed('menu')) { pause(); return; }
     const p = ctx.input.pointer;
     const released = !p.down && (wasDown || p.pressed);
     wasDown = p.down;
@@ -456,9 +481,11 @@ export function fightScene(ctx: Ctx, data?: unknown): void {
       return;
     }
     // Keys: 1 to 8 choose a card, Q W E a place, Enter uses it, Space ends the turn.
-    for (let i = 0; i < 8; i++) if (ctx.input.pressed('card' + (i + 1)) && hand[i]) { sound('pick', 0.6); choose(hand[i]); }
-    for (let i = 0; i < PLACES; i++) if (chosen && ctx.input.pressed('place' + (i + 1))) { use(chosen, cardOf(chosen.card.id).need === 'none' ? -1 : i); return; }
-    if (chosen && ctx.input.pressed('use')) { use(chosen, -1); return; }
+    if (s.pad) {
+      if (chosen && ctx.input.pressed('back')) s.lead(chosen.toX, HAND_Y);
+    } else for (let i = 0; i < 8; i++) if (ctx.input.pressed('card' + (i + 1)) && hand[i]) { sound('pick', 0.6); choose(hand[i]); }
+    if (!s.pad) for (let i = 0; i < PLACES; i++) if (chosen && ctx.input.pressed('place' + (i + 1))) { use(chosen, cardOf(chosen.card.id).need === 'none' ? -1 : i); return; }
+    if (chosen && !s.led && !s.pad && ctx.input.pressed('use')) { use(chosen, -1); return; }
     if (ctx.input.pressed('end')) void endTurn();
   });
 
