@@ -72,3 +72,4 @@ The old files stay in git. Do not list, publish or push anything new. Only this 
 - l4-stones, 016d22bf: m4-gate 880/72, m4-wall-long 560/40, m4-wall-end 418/28, m4-wall-low 360, m4-pillar 302, m4-rock-a 170/24, m4-rock-b 329/40, m4-rock-c 110, m4-fall 686/32 (hard = snow, hard-light = ice), m4-icicles 72 (hard-light), m4-cairn 232, m4-peaks 1020.
 - l4-things, c9b51c0c: m4-snowman 457, m4-sled 416, m4-flags 220, m4-fence 197, m4-lever 70, m4-lever-base 258, m4-star 120, m4-whirl 105, m4-whirl-sails 158.
 - l4-plants, 9cd93d6a: m4-fir 229/36, m4-tuft 43, m4-drift 70. Land 4 is complete.
+- l5-hall, 9c0243a0: m5-front 3200/184, m5-hand 40, m5-wall-high 504/58, m5-wall-long 288/34, m5-wall-end 288/26, m5-wall-low 180, m5-arch 520/44, m5-floor 24, m5-stairs 298, m5-gallery 297, m5-pillar 228.
