@@ -48,7 +48,7 @@ y8('polygon', ['Angles of a polygon', '多角形の内角', '多边形内角和'
 });
 y8('powers', ['Multiplying powers', '単項式のかけ算・わり算', '幂的乘除'], ['Times: add the small numbers. Divide: subtract them.', 'かけ算は指数をたす。わり算は指数をひく。', '相乘时指数相加，相除时指数相减。'], (d, l) => {
   const a = d.int(2, 4 + l), b = d.int(2, 3 + l), p = d.int(2, 5), q = d.int(2, 5), t = (n: number, e: number): string => poly([n, ...Array(e).fill(0)]);
-  if (d.chance(0.55)) return put(d, [f(`${p}x^${a}*${q}x^${b}=_`)], t(p * q, a + b), [t(p * q, a * b), t(p + q, a + b), t(p * q, a + b + 1), t(p + q, a * b), t(p * q + 1, a + b)], [`${p}*${q}=${p * q}`, `x^${a}*x^${b}=x^(${a}+${b})`]);
+  if (d.chance(0.55)) return put(d, [f(`${p}x^${a}*${q}x^${b}=_`)], t(p * q, a + b), [t(p * q, a * b), t(p + q, a + b), t(p * q, a + b + 1), t(p + q, a * b), t(p * q + 1, a + b), t(p * q + 2, a + b)], [`${p}*${q}=${p * q}`, `x^${a}*x^${b}=x^(${a}+${b})`]);
   return put(d, [f(`${p * q}x^${a + b}:(${p}x^${b})=_`)], t(q, a), [t(q, a + 2 * b), t(p * q - p, a), t(q, a + 1), t(q + 1, a)], [`${p * q}:${p}=${q}`, `x^${a + b}:x^${b}=x^(${a + b}-${b})`]);
 });
 y8('dice', ['Two dice', 'さいころの確率', '骰子的概率'], ['Count the pairs that fit, out of 36.', '36 通りのうち、あてはまる組を数えよう。', '在 36 种情况里，数一数符合的。'], (d) => {
