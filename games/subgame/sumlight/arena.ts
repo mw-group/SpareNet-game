@@ -10,7 +10,7 @@ import { dice, value, type Dice } from './maths';
 export const FLOOR = { left: -226, right: 226, top: 226, bottom: -418 };
 export const DOORS: Record<Way, { x: number; y: number }> = { up: { x: 0, y: 236 }, down: { x: 0, y: -428 }, left: { x: -236, y: -96 }, right: { x: 236, y: -96 } };
 export const GAP = { top: 116, bottom: -212, row: 82, first: -171, width: 136, xs: [-150, 0, 150] };
-const HERO_R = 17, STONES: [number, number][][] = [[], [], [], [[-150, 40], [0, 80], [150, 40]], [[-160, -20], [-58, 74], [58, 74], [160, -20]]];
+const HERO_R = 17, STONES: [number, number][][] = [[], [], [], [[-150, 40], [0, 80], [150, 40]], [[-122, 76], [122, 76], [-122, -58], [122, -58]]];
 export const REACH = 74;
 
 export type Mode = 'calm' | 'usual' | 'brave';

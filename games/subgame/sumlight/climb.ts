@@ -426,7 +426,10 @@ export class Climb {
         if (!old && t.face) {
           const at = this.face(t), size = t.kind === 'stone' ? 36 : 33;
           if (t.kind === 'lamp') plate = sk.panel({ x: at.x, y: at.y, width: 122, height: 60, style: 'pill', layer: LAYER.tag });
-          tag = new Formula(ctx, t.face, at.x, at.y, size, { w: at.w, h: at.h }, { color: t.kind === 'lamp' ? PAL.cream : PAL.ink, layer: flat ? LAYER.mark + 2.5 : t.kind === 'lamp' ? LAYER.tag + 0.5 : depth(t.y) + 0.004, lang });
+          const wide = t.kind === 'stone' && arena.things.length > 3;
+          tag = new Formula(ctx, t.face, at.x, at.y, size, { w: wide ? 204 : at.w, h: at.h }, { color: t.kind === 'lamp' ? PAL.cream : PAL.ink, layer: flat ? LAYER.mark + 2.5 : t.kind === 'lamp' ? LAYER.tag + 0.5 : depth(t.y) + 0.004, lang });
+          // A long answer gets a board of its own on the stone.
+          if (t.kind === 'stone' && tag.w > 86) plate = sk.panel({ x: at.x, y: at.y, width: tag.w + 26, height: 70, style: 'card', layer: depth(t.y) + 0.003 });
         }
         v = { fig, tag, plate, lit: t.lit };
         this.things.set(t.id, v); this.room.push(fig); if (tag) this.room.push(tag); if (plate) this.room.push(plate);
@@ -434,7 +437,7 @@ export class Climb {
       }
       const lift = arena.near === t ? 3 : 0, y = t.y + (t.kind === 'lamp' ? 26 : t.kind === 'plank' ? 0 : t.kind === 'start' ? 24 : 12);
       v.fig.put(t.x, y + lift + (t.kind === 'weight' && t.lit ? 12 : 0)); v.fig.alpha(t.gone ? 0.35 : 1);
-      if (v.tag && !(v.plate)) { const at = this.face(t); if (v.tag.y !== at.y + lift + (t.kind === 'weight' && t.lit ? 12 : 0)) v.tag.move(at.x, at.y + lift + (t.kind === 'weight' && t.lit ? 12 : 0)); }
+      if (v.tag && !v.plate) { const at = this.face(t); if (v.tag.y !== at.y + lift + (t.kind === 'weight' && t.lit ? 12 : 0)) v.tag.move(at.x, at.y + lift + (t.kind === 'weight' && t.lit ? 12 : 0)); }
     }
     for (const [id, v] of this.things) if (!arena.things.some((t) => t.id === id)) { v.fig.kill(); v.tag?.kill(); v.plate?.kill(); this.things.delete(id); }
     // The thing at hand glows and says what a tap does.
@@ -463,7 +466,7 @@ export class Climb {
     }
     if (gear.hp !== this.shownHp) { this.shownHp = gear.hp; this.hearts.forEach((h, i) => { h.on.show(gear.hp > i * 2); h.half.visible = gear.hp === i * 2 + 1; }); }
     if (gear.score !== this.shownScore) { this.shownScore = gear.score; this.score.setText(String(Math.round(gear.score))); }
-    this.score.x = 202 - this.score.width / 2;
+    this.score.x = 190 - this.score.width / 2;
     for (const d of this.doors) if (d.open !== this.arena.open) { d.open = this.arena.open; d.fig.kill(); d.fig = new Fig(ctx, 'doorOpen', d.way === 'down' ? LAYER.wall + 0.5 : LAYER.floor + 2); const q = DOORS[d.way]; this.place(d.way, d.fig, q.x, q.y, d.way === 'left' || d.way === 'right'); sparks.burst('dust', q.x * 0.9, Math.min(q.y, 220), { scale: 0.7 }); }
   }
 }

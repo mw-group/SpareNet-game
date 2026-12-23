@@ -132,7 +132,8 @@ export class Page {
   /** Words without a fixed width, broken only where they are too long. */
   flow(x: number, y: number, text: string, size: number, color: Color = PAL.ink, room = 440, more: Partial<TextDef> = {}): Actor {
     const a = this.text(x, y, text, size, color, 9999, { ...more, one: true });
-    if (a.width <= room) return a;
+    // A little too wide shrinks; that looks better than one word alone in a second line.
+    if (a.width <= room * 1.2) { a.scaleX = a.scaleY = Math.min(1, room / a.width); return a; }
     a.kill();
     return this.text(x, y, text, size, color, room, more);
   }

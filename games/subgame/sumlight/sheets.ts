@@ -12,7 +12,7 @@ import { CHARM_NAMES, say, STORY, T, WEAPON_NAMES, type Lang } from './words';
 export function write(p: Page, q: Ask, x: number, y: number, w: number, h: number, color: string): void {
   const { ctx, lang } = p, left = q.fig ? x - w / 4 + 6 : x, right = q.fig ? x + w / 4 - 4 : x, room = q.fig ? w / 2 - 14 : w, formulas = q.lines.filter((l) => l.f !== undefined).length;
   if (q.fig) draw(p, q.fig, left, y, w / 2 - 30, h - 14, color);
-  const made = q.lines.map((l) => (l.f !== undefined ? p.keep(new Formula(ctx, l.f, 0, 0, formulas > 1 ? 40 : q.lines.length > 1 ? 46 : 56, { w: room, h: h / Math.max(1, q.lines.length) - 2 }, { color, layer: LAYER.text, lang })) : p.flow(0, 0, say(SAY[l.s], lang, ...(l.a ?? [])), q.lines.length > 2 ? 21 : 24, color, room)));
+  const made = q.lines.map((l) => (l.f !== undefined ? p.keep(new Formula(ctx, l.f, 0, 0, formulas > 1 ? 40 : q.lines.length > 1 ? 46 : 56, { w: room, h: h / Math.max(1, q.lines.length) - 2 }, { color, layer: LAYER.text, lang })) : p.flow(0, 0, say(SAY[l.s], lang, ...(l.a ?? [])), q.lines.length > 2 ? 24 : q.lines.length > 1 || q.fig ? 27 : 32, color, room)));
   const tall = made.map((m) => (m instanceof Formula ? m.h : m.height * m.scaleY)), gap = Math.min(16, (h - tall.reduce((a, b) => a + b, 0)) / (made.length + 1));
   let top = y + (tall.reduce((a, b) => a + b, 0) + gap * (made.length - 1)) / 2;
   made.forEach((m, i) => { const cy = top - tall[i] / 2; if (m instanceof Formula) m.move(right, cy); else { m.x = right; m.y = cy; } top -= tall[i] + gap; });
@@ -28,10 +28,10 @@ function draw(p: Page, g: Drawing, x: number, y: number, w: number, h: number, c
     line(cx - a, cy - b, cx + a, cy - b); line(cx + a, cy - b, cx + a, cy + b); line(cx + a, cy + b, cx - a, cy + b); line(cx - a, cy + b, cx - a, cy - b);
     label(g.w, cx, cy - b - 17); label(g.h, cx - a - 20, cy);
   } else if (g.k === 'tri') {
-    const k = Math.min((w - 30) / g.b, (h - 40) / g.h), a = (g.b * k) / 2, b = (g.h * k) / 2, cy = y + 12, tip = x - a * 0.3;
+    const k = Math.min((w - 30) / g.b, (h - 40) / g.h), a = Math.max(66, (g.b * k) / 2), b = Math.max(34, (g.h * k) / 2), cy = y + 12, tip = x - a * 0.3;
     line(x - a, cy - b, x + a, cy - b); line(x + a, cy - b, tip, cy + b); line(tip, cy + b, x - a, cy - b);
     for (let i = 0; i < 5; i++) line(tip, cy + b - (2 * b * (i + 0.15)) / 5, tip, cy + b - (2 * b * (i + 0.65)) / 5, 2);
-    label(g.b, x, cy - b - 17); label(g.h, tip + 20, cy - b * 0.35);
+    label(g.b, x, cy - b - 17); label(g.h, tip + 21, cy - b * 0.4);
   } else if (g.k === 'circle') { const r = Math.min(w, h) / 2 - 6; arc(x, y, r, 0, 360); line(x, y, x + r, y); label(g.r, x + r / 2, y + 16); }
   else if (g.k === 'line') {
     const a = w / 2 - 4, cy = y - h * 0.26, t = (g.a * Math.PI) / 180, l = Math.min(a, h * 0.7);
@@ -48,10 +48,12 @@ function draw(p: Page, g: Drawing, x: number, y: number, w: number, h: number, c
 
 /** The way to the right answer, short and kind. `done` runs when the player has read it. */
 export function explain(ctx: Ctx, lang: Lang, lines: string[], tip: string, done: () => void): Page {
-  const p = new Page(ctx, lang), rows = lines.slice(0, 4), h = 250 + rows.length * 62, top = h / 2;
+  const p = new Page(ctx, lang), last = Math.min(4, lines.length) - 1;
+  const rows = lines.slice(0, 4).map((l, i) => p.formula(l, 0, 0, 38, 420, 104, i === last ? '#1f6a48' : PAL.ink)), h = 242 + rows.reduce((s, r) => s + Math.max(34, r.h) + 22, 0), top = h / 2;
   p.shade('c0'); p.panel(0, 0, 480, h);
+  let y = top - 78;
+  for (const r of rows) { const tall = Math.max(34, r.h) + 22; r.move(0, y - tall / 2); y -= tall; }
   p.text(0, top - 44, say(T.almost, lang), 28, PAL.soft, 420, { one: true, bold: true });
-  rows.forEach((l, i) => p.formula(l, 0, top - 104 - i * 62, 36, 410, 56, i === rows.length - 1 ? '#1f6a48' : PAL.ink));
   p.flow(0, -top + 128, tip, 21, PAL.soft, 400);
   p.button(0, -top + 56, 220, 60, say(T.gotIt, lang), () => { p.kill(); done(); }, 'main');
   p.first(0);
