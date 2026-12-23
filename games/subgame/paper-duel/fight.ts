@@ -151,9 +151,9 @@ export function fightScene(ctx: Ctx, data?: unknown): void {
     const x = PLACE_X[place], y = PLACE_Y;
     const g = new Group(ctx, [['r', 5, -7, 176, 226, '#00000050', 16], ['i', 'card-green', 0, 0, 180, 232]], x, y, L.beast);
     draw(s, g, b.card.id, 0, 22, 1.42, L.beast + 1);
-    g.add(new Group(ctx, [['i', 'tag-green', -40, -84, 78, 44], ['i', guards(b.card) ? 'tag-blue' : 'tag-red', 40, -84, 78, 44]], x, y, L.beast + 2));
-    const str = stick(s, g, -40, -83, '', 29, CREAM, L.beast + 3);
-    const might = stick(s, g, 40, -83, '', 29, CREAM, L.beast + 3);
+    g.add(new Group(ctx, [['i', 'tag-green', -42, -84, 82, 44], ['i', guards(b.card) ? 'tag-blue' : 'tag-red', 42, -84, 82, 44], ['i', 'heart', -64, -84, 32, 32], ['i', guards(b.card) ? 'shield' : 'dart', 21, -84, guards(b.card) ? 29 : 36, guards(b.card) ? 31 : 20]], x, y, L.beast + 2));
+    const str = stick(s, g, -28, -83, '', 30, CREAM, L.beast + 3);
+    const might = stick(s, g, 58, -83, '', b.card.id === 'rabbit' ? 24 : 30, CREAM, L.beast + 3);
     return { card: b.card, group: g, str: str, might: might, creases: null, count: -1, tag: ctx.world.spawn({ x: x, y: y, tags: ['beast', 'b' + place, b.card.id] }), leap: 0, hop: 0, hurt: 0, fear: 0 };
   };
   const dropBeast = (place: number): void => {

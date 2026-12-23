@@ -84,13 +84,15 @@ export function makeCard(s: Stage, c: Card, x: number, y: number, layer: number,
   stick(s, g, 0, -41, name, Math.min(22, 236 / Math.max(8, name.length * (s.lang === 'en' ? 1.12 : 1.9))), c.up ? RUST : INK, layer);
   const v = valueOf(c);
   if (def.animal) {
-    g.add(new Group(s.ctx, [['i', 'tag-green', -30, -78, 58, 36], ['i', guards(c) ? 'tag-blue' : 'tag-red', 30, -78, 58, 36]], x, y, layer));
-    stick(s, g, -30, -77, String(strengthOf(c)), 24, CREAM, layer);
-    stick(s, g, 30, -77, v + (c.id === 'rabbit' ? '×2' : ''), 24, CREAM, layer);
+    g.add(new Group(s.ctx, [['i', 'tag-green', -34, -78, 66, 36], ['i', guards(c) ? 'tag-blue' : 'tag-red', 34, -78, 66, 36], ['i', 'heart', -53, -78, 26, 26], ['i', guards(c) ? 'shield' : 'dart', 16, -78, guards(c) ? 24 : 30, guards(c) ? 26 : 17]], x, y, layer));
+    stick(s, g, -23, -77, String(strengthOf(c)), 25, CREAM, layer);
+    stick(s, g, 47, -77, v + (c.id === 'rabbit' ? '×2' : ''), c.id === 'rabbit' ? 20 : 25, CREAM, layer);
   } else if (c.id !== 'soggy' && c.id !== 'parade' && c.id !== 'weight') {
     const plain = c.id === 'plane' || c.id === 'hat' || c.id === 'glue';
     g.add(new Group(s.ctx, [['i', def.rare === 2 ? 'tag-red' : 'tag-blue', 0, -78, 76, 38]], x, y, layer));
-    stick(s, g, 0, -77, c.id === 'confetti' ? v + '×4' : c.id === 'unfold' ? '×' + v : (plain ? '' : '+') + v, 24, CREAM, layer);
+    const mark = c.id === 'plane' ? 'dart' : c.id === 'hat' ? 'shield' : '';
+    if (mark) g.add(new Group(s.ctx, [['i', mark, -17, -78, mark === 'dart' ? 30 : 24, mark === 'dart' ? 17 : 26]], x, y, layer));
+    stick(s, g, mark ? 15 : 0, -77, c.id === 'confetti' ? v + '×4' : c.id === 'unfold' ? '×' + v : (plain ? '' : '+') + v, 24, CREAM, layer);
   }
   g.refresh();
   return g;
@@ -131,17 +133,17 @@ export class Panel {
 }
 
 export function showHelp(s: Stage, done: () => void): void {
-  const p = new Panel(s, 800, s.say('help'), 660);
-  const rows: [string, string][] = [['crease', 'help1'], ['crane', 'help2'], ['heart', 'help3'], ['frog', 'help4']];
+  const p = new Panel(s, 980, s.say('help'), 680);
+  const rows: [string, string][] = [['crease', 'help1'], ['crane', 'help2'], ['heart', 'help3'], ['frog', 'help4'], ['shield', 'help5']];
   const icons = rows.map(([icon, text], i) => {
-    const y = 262 - i * 138;
-    p.parts.push(s.text(62, y, s.say(text), s.lang === 'en' ? 23 : 25, INK, L.panel + 1));
+    const y = 340 - i * 140;
+    p.parts.push(s.text(62, y, s.say(text), s.lang === 'en' ? 25 : 28, INK, L.panel + 1));
     const g = new Group(s.ctx, look(icon), -236, y, L.panel + 1);
     g.scale = 1.06;
     g.refresh();
     return g;
   });
-  p.button(0, -312, 320, 92, s.say('ok'), RED, 'ok', () => { p.close(); for (const g of icons) g.kill(); done(); });
+  p.button(0, -398, 320, 92, s.say('ok'), RED, 'ok', () => { p.close(); for (const g of icons) g.kill(); done(); });
 }
 
 /** Save the run and go to wherever it stands. */
