@@ -584,7 +584,7 @@ function netFrame(ctx: Ctx, l: Live, link: Link, dt: number): void {
   l.hud.step(dt);
   if ((link.end || (duel?.winner != null && f.phase === 'over')) && !l.asked) {
     l.done += link.end ? 9 : dt;
-    if (l.done > 1.7) { l.asked = true; l.menu?.forEach((a) => a.kill()); l.menu = null; l.hud.note(''); l.hud.step(0); finishNet(ctx, l, link, lang); }
+    if (l.done > 1.7) { l.asked = true; l.menu?.forEach((a) => a.kill()); l.menu = null; ctx.platform.mayLeave(false); l.hud.note(''); l.hud.step(0); finishNet(ctx, l, link, lang); }
   }
   focus?.update();
 }
@@ -592,13 +592,13 @@ function netFrame(ctx: Ctx, l: Live, link: Link, dt: number): void {
 /** The menu of an online fight: the fight goes on behind it. */
 function menu(ctx: Ctx, l: Live): void {
   if (l.asked) return;
-  if (l.menu) { l.menu.forEach((a) => a.kill()); l.menu = null; focus = null; return; }
+  if (l.menu) { l.menu.forEach((a) => a.kill()); l.menu = null; focus = null; ctx.platform.mayLeave(false); return; }
   const lang = langOf(ctx), s = skin(ctx, LACQUER), pin = l.hud.pins, items: Item[] = [], out: Actor[] = [];
   out.push(pin.add(s.panel({ x: 0, y: 14, width: 470, height: 200, style: 'card', layer: 134 })), pin.add(write(ctx, 0, 66, TEXT.goesOn[lang], 24, { layer: 136, width: 400 })));
   const add = (x: number, label: string, act: () => void, style?: string): void => { out.push(pin.add(s.button({ x, y: -22, width: 190, height: 56, label, style, layer: 135, onTap: act }).actor)); items.push({ x: x + ctx.camera.x, y: -22, w: 190, h: 56, act }); };
   add(-104, TEXT.resume[lang], () => menu(ctx, l), 'primary');
   add(104, TEXT.leave[lang], () => { l.link!.room.leave(); ctx.goto('title'); });
-  l.menu = out;
+  l.menu = out; ctx.platform.mayLeave(true);
   focus = new Focus(ctx, items);
 }
 
