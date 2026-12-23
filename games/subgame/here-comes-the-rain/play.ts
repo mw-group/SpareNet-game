@@ -427,8 +427,9 @@ export class Play {
   private pause(): void {
     const m = this.cover(), w = this.w;
     m.board(0, 14, 500, 420);
+    this.ctx.platform.mayLeave(true);
     m.title(0, 162, w.pause, 46); m.text(0, 114, `${this.n + 1}. ${w.roofs[this.n]}`, 24, PAL.gold);
-    m.button(0, 56, 350, 74, 'main', () => { m.close(); this.menu = null; }, w.resume);
+    m.button(0, 56, 350, 74, 'main', () => { m.close(); this.menu = null; this.ctx.platform.mayLeave(false); }, w.resume);
     m.button(0, -30, 350, 74, 'side', () => this.ctx.goto('play', this.n), w.retry);
     m.button(0, -116, 350, 74, 'side', () => this.ctx.goto('map'), w.map);
   }
