@@ -1,7 +1,7 @@
 // The Tailor Above the Clouds, the fitting room: the person in the middle, the shelves below, the wishes above.
-import type { Actor, Ctx } from '../../../engine/api/core';
+import type { Ctx } from '../../../engine/api/core';
 import type { Place } from './figure';
-import { Doll } from './doll';
+import { Doll, Figure } from './doll';
 import { complete, GUESTS, met, type Guest } from './guests';
 import { CREAM, GREY, H, INK, L, RED, Sheet, Stage, W } from './kit';
 import { FITTING } from './look';
@@ -13,8 +13,10 @@ export interface FitData { guest?: number; free?: boolean }
 
 type Aspect = 'cut' | 'stuff' | 'pattern' | 'ground' | 'figure' | 'trim';
 const ASPECTS: readonly Aspect[] = ['cut', 'stuff', 'pattern', 'ground', 'figure', 'trim'];
-/** The person: middle and size on the screen. */
-const BODY = { x: 0, y: 92, w: 347, h: 694 };
+/** The person: where the feet are, and how tall with and without the wishes above. */
+const SOLE = -238, FAR = { guest: 694, free: 830 };
+/** How near one comes to what is being changed. */
+const NEAR: Record<Place, number> = { dress: 1, top: 1.32, outer: 1.18, bottom: 1.3, shoes: 1.9, hat: 1.9, neck: 1.7 };
 const NOTHING = 'none';
 
 const same = (a: Look, b: Look) => JSON.stringify(a) === JSON.stringify(b);
@@ -37,7 +39,6 @@ export function helpPage(s: Stage, done: () => void = () => undefined): void {
 
 export function fitScene(ctx: Ctx, data?: unknown): void {
   const s = new Stage(ctx), d = (data ?? {}) as FitData;
-  s.pic('bg-fit', 0, 249, L.back);
   const wait = s.text(0, 0, s.say('wait'), 34, INK, L.top);
   const ready = ctx.load(FITTING);
   void ready.then(() => { wait.actor.kill(); room(ctx, s, d); });
@@ -63,22 +64,41 @@ function room(ctx: Ctx, s: Stage, d: FitData): void {
   // ───────── The person ─────────
   const doll = new Doll(ctx, 'me');
   const all = s.sheet;
-  let figure: Actor | null = null;
+  let figure: Figure | null = null;
+  // The view: all of the person, or nearer to the head or to the feet. The wall moves along.
+  const far = free ? FAR.free : FAR.guest, home = SOLE + far * 586 / 1240, ceiling = free ? 600 : 452;
+  const wall = s.pic('bg-fit', 0, 249, L.back), wallScale = wall.scaleX;
+  const view = { y: home, high: far };
+  const aim = (): { y: number; high: number } => {
+    const high = far * NEAR[place];
+    if (place === 'shoes' || place === 'bottom' || place === 'dress') return { high, y: SOLE + high * 586 / 1240 };
+    return { high, y: ceiling - 14 - high * 600 / 1240 };
+  };
+  const see = (dt: number): void => {
+    const to = aim(), k = 1 - Math.exp(-dt * 5.5);
+    view.y += (to.y - view.y) * k; view.high += (to.high - view.high) * k;
+    const z = view.high / far;
+    wall.y = view.y + (249 - home) * z; wall.scaleX = wall.scaleY = wallScale * z;
+    if (figure) { figure.y = view.y; figure.high = view.high; }
+  };
+  s.box(0, ceiling + 300, W + 1400, 600, '#f3e6cc', L.desk - 1);
+  s.box(0, ceiling, W + 1400, 4, '#dcc9a2', L.desk - 1);
   const keep = (): void => save(ctx, (q) => { if (free) { q.freeWho = who; q.freeLook = look; } else q.now = { guest: guest!.id, look }; });
   const redraw = async (): Promise<void> => {
     keep();
     if (!(await doll.show(who, look))) return;
     if (!figure) {
       s.sheet = all;
-      figure = s.sheet.add(ctx.world.spawn({ x: BODY.x, y: BODY.y, image: 'me', size: { width: BODY.w, height: BODY.h }, layer: L.person }));
-      void s.fade([figure], 0.25);
+      const f = figure = new Figure(s, doll, 0, view.y, view.high, L.person);
+      f.alpha = 0;
+      void s.run(0.25, (k) => { f.alpha = k; });
     }
   };
   // Touching what is worn chooses it below.
-  const touch = s.box(BODY.x, BODY.y, BODY.w, BODY.h, '#ffffff01', L.person + 1);
+  const touch = s.box(0, (ceiling - 262) / 2, 420, ceiling + 262, '#ffffff01', L.person + 1);
   touch.onTap(() => {
-    if (s.depth || s.calm > 0) return;
-    const { x, y } = ctx.input.pointer, hit = doll.at((x - BODY.x) / BODY.w + 0.5, 0.5 - (y - BODY.y) / BODY.h);
+    if (s.depth || s.calm > 0 || !figure) return;
+    const [u, v] = figure.spot(ctx.input.pointer.x, ctx.input.pointer.y), hit = u > 0 && u < 1 && v > 0 && v < 1 ? doll.at(u, v) : null;
     if (!hit || hit === place) return;
     place = hit; aspect = 'cut';
     hear(ctx, 'tap', { volume: 0.6 });
@@ -124,12 +144,14 @@ function room(ctx: Ctx, s: Stage, d: FitData): void {
   };
   const after = (): void => {
     void redraw();
+    figure?.glance();
     if (guest) {
       const now = met(guest, look), i = now.findIndex((v, k) => v && !got[k]), changed = now.some((v, k) => v !== got[k]);
       got = now;
       if (i >= 0) {
         spoken++;
         hear(ctx, 'glad', { volume: 0.8 });
+        figure?.smile();
         speak(now.every(Boolean) ? s.t(guest.wishes[i].glad) + ' ' + s.say('allMet') : s.t(guest.wishes[i].glad), true);
       } else if (changed) { spoken++; wishes(); }
     }
@@ -160,7 +182,7 @@ function room(ctx: Ctx, s: Stage, d: FitData): void {
     hear(ctx, 'off', { volume: 0.6 });
     after();
   };
-  all.add(ctx.world.spawn({ x: 0, y: 0, update: () => { if (ctx.input.pressed('undo')) undo(); } }));
+  all.add(ctx.world.spawn({ x: 0, y: 0, update: (_a, dt) => { see(dt); if (ctx.input.pressed('undo')) undo(); } }));
 
   // ───────── Beside the person ─────────
   let edge = new Sheet();

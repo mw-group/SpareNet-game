@@ -56,7 +56,7 @@ export const clamp = (v: number, lo: number, hi: number): number => Math.max(lo,
 export const easeOut = (k: number): number => 1 - (1 - k) * (1 - k);
 
 /** Something the frame can go to. */
-interface Spot { face: Actor; w: number; h: number; go: () => void; deep: number; back: boolean; first: boolean }
+interface Spot { tag: string; face: Actor; w: number; h: number; go: () => void; deep: number; back: boolean; first: boolean }
 
 /** Actors that are shown and taken away together. */
 export class Sheet {
@@ -76,6 +76,8 @@ export class Stage {
   private anims: { t: number; wait: number; span: number; fn: (k: number) => void; done: () => void; sheet: Sheet }[] = [];
   private spots: Spot[] = [];
   private at: Actor | null = null;
+  /** Where the frame was: things that are made anew under it get it back. */
+  private was: { tag: string; x: number; y: number; deep: number } | null = null;
   private pushed = false;
   private ring: Actor;
   /** Where new things go. */
@@ -177,7 +179,7 @@ export class Stage {
   button(x: number, y: number, w: number, h: number, label: string, layer: number, tag: string, go: () => void, o: { look?: 'blue' | 'coral' | 'cream'; size?: number; back?: boolean; first?: boolean } = {}): Actor[] {
     const look = o.look ?? 'blue';
     const face = this.plate('btn-' + look, x, y, w, h, layer);
-    const text = this.print(x, y + 1, label, o.size ?? Math.min(32, h * 0.4), look === 'cream' ? INK : CREAM, layer + 1, w - 36);
+    const text = this.print(x, y + 1, label, o.size ?? Math.min(32, h * 0.4), look === 'cream' ? INK : CREAM, layer + 1, h < 60 ? w - 22 : w - 36);
     this.press([face, text], w, h, tag, go, o);
     return [face, text];
   }
@@ -196,7 +198,7 @@ export class Stage {
       void this.run(0.06, give).then(() => this.run(0.07, (k) => give(1 - k))).then(() => { used = false; if (face.alive) go(); });
     };
     if (!o.keys) face.onTap(act);
-    this.spots.push({ face: face, w: w, h: h, go: act, deep: deep, back: !!o.back, first: !!o.first });
+    this.spots.push({ tag: tag, face: face, w: w, h: h, go: act, deep: deep, back: !!o.back, first: !!o.first });
   }
 
   // The stick or the arrow keys carry a frame from one thing to the next; one button presses it, one goes back.
@@ -206,8 +208,13 @@ export class Stage {
     this.spots = this.spots.filter((v) => v.face.alive);
     const open = this.spots.filter((v) => v.deep === this.depth);
     if (input.pressed('back')) { const b = open.find((v) => v.back); if (b) { b.go(); return; } }
-    if (input.device === 'touch' || input.pointer.pressed) { this.at = null; this.ring.visible = false; return; }
+    if (input.device === 'touch' || input.pointer.pressed) { this.at = this.was = null; this.ring.visible = false; return; }
     let now = open.find((v) => v.face === this.at) ?? null;
+    const was = this.was;
+    if (!now && was && was.deep === this.depth && open.length) {
+      const far = (v: Spot): number => Math.hypot(v.face.x - was.x, v.face.y - was.y);
+      now = open.find((v) => v.tag === was.tag) ?? open.reduce((a, b) => (far(b) < far(a) ? b : a));
+    }
     const first = open.find((v) => v.first) ?? open[0] ?? null;
     if (!now) {
       // Without a frame the button works on the most likely thing: reading on with one key.
@@ -226,6 +233,7 @@ export class Stage {
     this.at = now?.face ?? null;
     this.ring.visible = !!now;
     if (!now) return;
+    this.was = { tag: now.tag, x: now.face.x, y: now.face.y, deep: now.deep };
     this.ring.x = now.face.x; this.ring.y = now.face.y; this.ring.layer = now.face.layer - 0.5;
     this.ring.scaleX = (now.w + 14) / 100; this.ring.scaleY = (now.h + 14) / 100;
   }

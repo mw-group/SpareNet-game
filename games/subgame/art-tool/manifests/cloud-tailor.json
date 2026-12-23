@@ -901,6 +901,16 @@
     240
    ],
    "prompt": "Hand-painted gouache storybook style, soft light from the upper left. Only this object, seen straight from the front, no people, no scenery, no text. A big woven basket of a rope lift with a rope loop on top, a small cloth-wrapped parcel lying in it."
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "prompt": "Key art for a cosy dressing-up game, hand-painted storybook gouache: on a wide white cloud high in a clear morning sky stands a small crooked wooden tailor's shop with a big blue door and a round window; a long washing line with coloured patterned cloths runs from its roof across the sky. In front, large in the picture, three very different adults stand side by side and proudly show their new clothes: a stout elderly man with a short grey beard in a plum waistcoat with a big golden bow and checked trousers, a tall elderly woman with deep brown skin and short white hair in a long lake-blue silk gown, a young man with a prosthetic lower leg in tartan knickerbockers and a fringed honey-coloured scarf. Warm, airy, joyful. No text, no letters."
   }
  ]
 }

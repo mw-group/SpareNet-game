@@ -97,6 +97,8 @@ export class Fitting {
   private rack: Rack;
   readonly who: string;
   readonly out = blank();
+  /** The bare person without the slivers that clothes would leave: what a hand is cut from. */
+  skin = new Uint8ClampedArray(0);
   /** Which place each pixel of the picture belongs to, for pressing on a garment: index into PLACES, plus 1. */
   readonly owner = new Uint8Array(WIDTH * HEIGHT);
 
@@ -188,6 +190,7 @@ export class Fitting {
         if (y < 300) for (let q = 0; q < y; q++) skin[(q * WIDTH + x) * 4 + 3] = 0;
       }
     }
+    this.skin = skin;
     over(o, skin);
     for (const l of lays) {
       over(o, l.data);

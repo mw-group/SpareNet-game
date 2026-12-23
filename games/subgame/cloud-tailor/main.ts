@@ -10,7 +10,7 @@
 // main.ts      the shop door, the talk, the picture, the parcel, the album
 // list.py cut.py people.py prepare.py   how the pictures were asked for and prepared
 import { defineGame, type Actor, type Ctx } from '../../../engine/api/core';
-import { Doll } from './doll';
+import { Doll, Figure, type Pose } from './doll';
 import { fitScene, helpPage, type FitData } from './fit';
 import { complete, GUESTS, met } from './guests';
 import { CREAM, GREY, H, INK, L, RED, Sheet, Stage, W } from './kit';
@@ -53,8 +53,12 @@ function talkScene(ctx: Ctx, data?: unknown): void {
     hear(ctx, 'lift', { volume: 0.8 });
     const doll = new Doll(ctx, 'me');
     await doll.show(g.id, g.own);
-    const a = s.sheet.add(ctx.world.spawn({ x: 0, y: 118, image: 'me', size: { width: 480, height: 960 }, layer: L.person }));
-    void s.fade([a], 0.6);
+    const a = new Figure(s, doll, 0, 118, 960, L.person);
+    a.alpha = 0;
+    void s.run(0.6, (k) => { a.alpha = k; });
+    // Made before the buttons: of two things under a finger the younger one gets it.
+    const all = s.box(0, 0, W + 1400, H + 600, '#ffffff01', L.top - 1);
+    s.press([all], 0, 0, 'next', () => next(), { quiet: true, first: true });
     s.button(-282, 640, 128, 58, s.say('back'), L.top, 'back', () => ctx.goto('title'), { size: 25, look: 'cream', back: true });
     s.plate('btn-cream', 0, 640, 410, 58, L.paper);
     s.print(0, 641, s.say('goingTo', s.t(g.place)), 24, INK, L.text, 380);
@@ -65,6 +69,7 @@ function talkScene(ctx: Ctx, data?: unknown): void {
       i++;
       if (i >= g.talk.length) { fit(); return; }
       hear(ctx, 'word', { volume: 0.4 });
+      if (i) a.glance();
       inner.kill(); inner = new Sheet();
       const before = s.sheet; s.sheet = inner;
       const body = s.text(0, -300, s.t(g.talk[i]), 36, INK, L.top + 2, { width: 590, align: 'left', top: true, max: 7 });
@@ -74,8 +79,6 @@ function talkScene(ctx: Ctx, data?: unknown): void {
       s.sheet = before;
       void s.fade(all, 0.16);
     };
-    const all = s.box(0, 0, W + 1400, H + 600, '#ffffff01', L.top - 1);
-    s.press([all], 0, 0, 'next', next, { quiet: true, first: true });
     next();
   });
 }
@@ -84,11 +87,14 @@ function talkScene(ctx: Ctx, data?: unknown): void {
 
 const FEET = 1206 / 1240;
 /** Somebody standing at a place, `high` tall, feet at `y`. */
-function stand(s: Stage, picture: string, y: number, high: number, layer: number): Actor[] {
+function stand(s: Stage, doll: Doll, y: number, high: number, layer: number): { shade: Actor; figure: Figure } {
   const shade = s.sheet.add(s.ctx.world.spawn({ x: 8, y: y + 8, shape: { kind: 'circle', radius: 50, color: '#2a304838' }, layer }));
   shade.scaleX = (high * 0.36) / 100; shade.scaleY = (high * 0.035) / 100;
-  return [shade, s.sheet.add(s.ctx.world.spawn({ x: 0, y: y + high * (FEET - 0.5), image: picture, size: { width: high / 2, height: high }, layer: layer + 1 }))];
+  return { shade, figure: new Figure(s, doll, 0, y + high * (FEET - 0.5), high, layer + 1) };
 }
+/** How everybody greets from a picture. */
+const POSES: readonly Pose[] = ['both', 'right', 'left', 'right', 'both', 'left', 'right', 'left', 'right', 'both', 'left', 'both'];
+const poseOf = (who: string): Pose => POSES[Math.max(0, GUESTS.findIndex((g) => g.id === who))];
 
 function photoScene(ctx: Ctx, data?: unknown): void {
   const s = new Stage(ctx), d = data as FitData, p = progress(ctx);
@@ -99,7 +105,7 @@ function photoScene(ctx: Ctx, data?: unknown): void {
   const knobs = g ? met(g, look).filter(Boolean).length : 0;
   music(ctx, 'out');
   const doll = new Doll(ctx, 'me');
-  let scenery: Actor | null = null;
+  let scenery: Actor | null = null, model: Figure | null = null;
   const place = async (): Promise<void> => {
     const want = at;
     await ctx.load([want]);
@@ -108,9 +114,13 @@ function photoScene(ctx: Ctx, data?: unknown): void {
     scenery = s.pic(want, 0, 0, L.room);
     void s.fade([scenery], 0.35).then(() => old?.kill());
   };
-  void Promise.all([ctx.load([at, 'i-camera', 'basket', 'knob']), doll.show(who, look)]).then(() => {
+  void Promise.all([ctx.load([at, 'i-camera', 'basket', 'knob']), doll.show(who, look, true)]).then(() => {
     void place();
-    void s.fade(stand(s, 'me', -302, 890, L.person), 0.5, 0.15);
+    const { shade, figure } = stand(s, doll, -302, 890, L.person);
+    model = figure;
+    figure.alpha = 0;
+    void s.fade([shade], 0.5, 0.15);
+    void s.run(0.5, (k) => { figure.alpha = k; }, 0.15).then(() => figure.greet(poseOf(who)));
     let bar = new Sheet();
     const before = s.sheet; s.sheet = bar;
     s.button(-282, 640, 128, 58, s.say('back'), L.paper, 'back', () => ctx.goto('fit', d), { size: 25, look: 'cream', back: true });
@@ -123,6 +133,7 @@ function photoScene(ctx: Ctx, data?: unknown): void {
 
   const shot = (): void => {
     hear(ctx, 'photo');
+    if (model) model.still = true;
     // The white rim of the print closes round the picture, slowly.
     const sides = [[0, 668, W + 1400, 60], [0, -668, W + 1400, 60], [-352, 0, 40, H + 600], [352, 0, 40, H + 600]].map(([x, y, w, h]) => s.box(x, y, w, h, '#fffdf6', L.shade));
     void s.fade(sides, 0.5);
@@ -141,17 +152,19 @@ function photoScene(ctx: Ctx, data?: unknown): void {
       if (index === q.next) q.next++;
     });
     ctx.platform.event('level_end', { level: index + 1, won: true, knobs });
-    const body = s.text(0, -412, s.t(g.there[Math.max(0, knobs - 1)]), 33, INK, L.top + 1, { width: 590, top: true, max: 5 });
-    const h = body.height + 196;
-    const all = [s.plate('paper', 0, -340 - h / 2, 690, h, L.top), body.actor];
+    const body = s.text(0, -412, s.t(g.there[Math.max(0, knobs - 1)]), 33, INK, L.top + 1, { width: 590, top: true, max: 4 });
+    // A long letter moves up a little, so that the button stays on the screen.
+    const h = body.height + 196, up = Math.max(0, h - 326);
+    body.actor.y += up;
+    const all = [s.plate('paper', 0, up - 340 - h / 2, 690, h, L.top), body.actor];
     void s.fade(all, 0.3, 1.1);
     for (let i = 0; i < 3; i++) {
-      const on = i < knobs, a = s.pic(on ? 'knob' : 'knob-off', (i - 1) * 84, -362, L.top + 1, 0.78);
+      const on = i < knobs, a = s.pic(on ? 'knob' : 'knob-off', (i - 1) * 84, up - 362, L.top + 1, 0.78);
       void s.fade([a], 0.25, 1.3 + i * 0.3);
       if (on) void s.run(0.05, () => undefined, 1.3 + i * 0.3).then(() => hear(ctx, 'button', { volume: 0.8, rate: 1 + i * 0.12 }));
     }
     s.calm = 1.3;
-    s.button(0, -340 - h + 58, 320, 84, s.say('onward'), L.top + 1, 'onward', () => ctx.goto('parcel', { index, firstTime }), { look: 'coral', size: 32, first: true });
+    s.button(0, up - 340 - h + 58, 320, 84, s.say('onward'), L.top + 1, 'onward', () => ctx.goto('parcel', { index, firstTime }), { look: 'coral', size: 32, first: true });
   };
 }
 
@@ -223,22 +236,27 @@ function albumScene(ctx: Ctx, data?: unknown): void {
   const show = async (): Promise<void> => {
     const f = pages[i];
     await ctx.load([f.at, 'knob', 'knob-off']);
-    if (!(await doll.show(f.who, f.look))) return;
+    if (!(await doll.show(f.who, f.look, true))) return;
     const before = s.sheet;
     sheet.kill(); sheet = new Sheet(); s.sheet = sheet;
     // The scenery keeps its shape; the print is as wide as its picture.
     const w = 520, h = 958, y = 100;
     const all: Actor[] = [s.box(0, y - 4, w + 48, h + 48, '#33405c30', L.thing, 6), s.box(0, y, w + 40, h + 40, '#fffdf6', L.thing + 1, 5)];
     all.push(s.sheet.add(ctx.world.spawn({ x: 0, y, image: f.at, size: { width: w, height: h }, layer: L.person - 1 })));
-    all.push(...stand(s, 'me', y - h / 2 + 118, 700, L.person));
+    const { shade, figure } = stand(s, doll, y - h / 2 + 118, 700, L.person);
+    figure.greet(poseOf(f.who), true);
+    all.push(shade);
+    void s.run(0.25, (k) => { figure.alpha = k; });
     void s.fade(all, 0.25);
     const g = GUESTS.find((v) => v.id === f.who)!, info = p.done[f.who];
     s.print(0, -424, f.guest >= 0 ? s.t(g.name) : s.say('forFun'), 32, INK, L.text, 420);
     if (f.guest >= 0) {
       s.text(0, -468, s.t(g.place), 26, GREY, L.text, { width: 560, max: 1 });
       for (let k = 0; k < 3; k++) s.pic(k < info.knobs ? 'knob' : 'knob-off', 220 + k * 40, -424, L.text, 0.38);
-      s.button(0, -540, 300, 76, s.say('again'), L.paper, 'again', () => { save(ctx, (q) => { q.now = null; }); ctx.goto('talk', f.guest); }, { size: 27, look: 'cream' });
-    } else s.button(0, -540, 300, 76, s.say('again'), L.paper, 'again', () => { save(ctx, (q) => { q.freeWho = f.who; q.freeAt = f.at; q.freeLook = f.look; }); ctx.goto('fit', { free: true }); }, { size: 27, look: 'cream' });
+      s.button(-93, -540, 178, 76, s.say('again'), L.paper, 'again', () => { save(ctx, (q) => { q.now = null; }); ctx.goto('talk', f.guest); }, { size: 27, look: 'cream' });
+    } else s.button(-93, -540, 178, 76, s.say('again'), L.paper, 'again', () => { save(ctx, (q) => { q.freeWho = f.who; q.freeAt = f.at; q.freeLook = f.look; }); ctx.goto('fit', { free: true }); }, { size: 27, look: 'cream' });
+    // The print with its white rim, as a file for the player.
+    s.button(93, -540, 178, 76, s.say('toFile'), L.paper, 'keep', () => { hear(ctx, 'photo'); void ctx.platform.photo({ rect: { x: -w / 2 - 20, y: y - h / 2 - 20, width: w + 40, height: h + 40 }, name: `cloud-tailor-${f.who}` }); }, { size: 27, look: 'cream' });
     if (pages.length > 1) {
       s.button(-250, -540, 130, 76, '<', L.paper, 'before', () => turn(-1), { size: 34 });
       s.button(250, -540, 130, 76, '>', L.paper, 'after', () => turn(1), { size: 34, first: true });
