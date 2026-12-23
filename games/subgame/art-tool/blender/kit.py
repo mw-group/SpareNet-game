@@ -13,10 +13,32 @@ import os
 import sys
 
 import bpy
+import numpy as np
 
 import sculpt as S
 from forge import Forge, count
 from sculpt import Clay, bake, picture, save
+
+
+def sheet(name, xs, zs, height, color, stuff='solid'):
+    """Land: a net of corners at (x, z) as high as `height(x, z)`, painted by `color(x, y, z, up)` with values from 0 to 1.
+    `up` is 1 where the land is level. Both take whole rows of numbers at once. Call it from a maker."""
+    x, z = (a.ravel() for a in np.meshgrid(np.asarray(xs, float), np.asarray(zs, float)))
+    y, e, w = height(x, z), 0.05, len(xs)
+    slope = np.hypot((height(x + e, z) - height(x - e, z)) / (2 * e), (height(x, z + e) - height(x, z - e)) / (2 * e))
+    faces = [(j * w + i, j * w + i + 1, (j + 1) * w + i + 1, (j + 1) * w + i) for j in range(len(zs) - 1) for i in range(w - 1)]
+    mesh = bpy.data.meshes.new(name)
+    mesh.from_pydata(S.to_blender(np.stack([x, y, z], 1)).tolist(), [], [f[::-1] for f in faces])
+    ob = bpy.data.objects.new(name, mesh)
+    bpy.context.collection.objects.link(ob)
+    S.finish(ob, color(x, y, z, 1 / np.sqrt(1 + slope ** 2)), {}, stuff)
+    return ob
+
+
+def blend(a, b, t):
+    """From colour a to colour b, one t for every corner."""
+    t = np.clip(t, 0, 1)[:, None]
+    return S.rgb(a) * (1 - t) + S.rgb(b) * t
 
 
 def run(table, out, scale=1.0, view=205, high=3.4):

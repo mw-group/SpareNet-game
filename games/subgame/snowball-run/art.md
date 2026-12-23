@@ -1,7 +1,6 @@
 # 《滚雪球》 / ころころ雪だま / Snowball Run: pictures
 
-The game is complete without pictures: `look.ts` builds every 3D model from simple parts.
-Only the cover for the site is still to be drawn. It does not go into the game.
+The cover for the site does not go into the game.
 
 | file | size | transparent | what |
 | --- | --- | --- | --- |
@@ -19,3 +18,8 @@ Card colours: `#3f8fe6` (morning sky) and `#e4593f` (village red).
 - 样子写在 `skin.ts`，特效在 `effects.ts`，按钮和面板在 `panel.ts`。
 
 图片（提示词在 `../art-tool/manifests/snowball-run.json`）：`btn-main`、`btn-side`、`tile`、`panel`、`plaque`、`bar`、`star`、`ic-snowman`、`ic-bell`、`ic-gate`、`ic-fence`、`ic-ice`、`map-bg`、`w-flake`、`w-powder`。`w-splash`、`w-foam`、`w-glint`、`w-drop` 与《潮光》相同，是白色特效图，颜色由游戏上。
+
+## 模型（Blender）
+
+- 雪坡、雪球、栅栏、冰墙、木箱、石墙、铃铛、松树、村子、大门、雪人头：`blender/slope.py`；共用的做法在 `../art-tool/blender/`。名字带 `Go` 的是“够大了能撞开”的绿旗样子。
+- 重做：`/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P games/subgame/snowball-run/blender/slope.py -- fence fenceGo --look 预览图文件夹`，不写名字就全部重做；结果写进 `assets/*.glb`，再重新编译。

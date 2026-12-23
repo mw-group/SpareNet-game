@@ -8,7 +8,7 @@ import { defineGame, type Ctx } from '../../../engine/api/core';
 import type { Fx } from '../../../engine/api/fx';
 import { FALL } from './effects';
 import { PLANS } from './levels';
-import { H, PAL, W } from './look';
+import { H, MODELS, PAL, W } from './look';
 import { Panel, dress } from './panel';
 import { Hill, Play, loadSaved } from './play';
 import type { Slope } from './rules';
@@ -39,7 +39,7 @@ const snowfall = (fire: Fx): void => { fire.emitter(FALL, { x: 0, y: H / 2 + 30,
 export default defineGame({
   screen: { width: W, height: H, orientation: 'portrait' },
   assets: {
-    images: IMAGES,
+    images: IMAGES, models: MODELS,
     fonts: FONTS,
     sounds: Object.fromEntries(sfx.map((n) => [n, `sfx/${n}.wav`])),
     music: { slope: 'sfx/slope.wav' },

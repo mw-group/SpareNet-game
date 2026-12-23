@@ -4,7 +4,7 @@ import type { Effect, Fx, Tune } from '../../../engine/api/fx';
 import { stage3d, type Stage3D, type Thing } from '../../../engine/api/stage3d';
 import { CHEER, ICE, PLOUGH, STAR, STEAM, WOOD, powder, ring } from './effects';
 import { PLANS, build, marks, starsFor } from './levels';
-import { DROP, H, LEAN, LIGHT, MOODS, PAL, TILE, W, groundY, makeModels } from './look';
+import { DROP, H, LEAN, MOODS, PAL, TILE, W, groundY, makeModels } from './look';
 import { Panel, dress } from './panel';
 import { BIGGEST, NEED, Roll, SLIM, SMALLEST, type Bell, type Block, type Sign, type Slope } from './rules';
 import { TEXT, langOf, type Words } from './text';
@@ -52,7 +52,7 @@ export class Hill {
   private ended = 0;
 
   constructor(private ctx: Ctx, mood: number, private slope: Slope, private fire: Fx) {
-    this.stage = stage3d(ctx, { ...MOODS[mood], light: LIGHT });
+    this.stage = stage3d(ctx, { ...MOODS[mood], light: { dir: [0.5, -1, 0.55], sun: 0.42, ambient: 0.68 } });
     makeModels(this.stage);
     this.shelf = new Shelf(this.stage);
     this.shadow = this.stage.add('shadow');
@@ -61,10 +61,10 @@ export class Hill {
     const put = (model: string, x: number, z: number, up = 0, lean = false): Held => { const thing = this.shelf.take(model); thing.x = x; thing.z = z; thing.y = groundY(z) + up; if (lean) thing.rx = LEAN; return { model, thing, z }; };
     for (const p of slope.patches) this.queue.push({ z: p.z0, make: () => [{ ...put(p.warm ? 'warm' : 'powder', p.x, (p.z0 + p.z1) / 2, 0, true), z: p.z1 }] });
     for (const b of slope.blocks) this.queue.push({ z: b.z - b.hl, make: () => {
-      const main = { ...put(b.kind, b.x, b.z, 0, b.kind === 'wall'), block: b, z: b.z + b.hl };
+      const main = { ...put(b.kind === 'rock' || b.kind === 'wall' ? b.kind : '+' + b.kind, b.x, b.z, 0, b.kind === 'wall'), block: b, z: b.z + b.hl };
       if (b.kind === 'rock') { main.thing.scale(b.hw / 0.9); main.thing.ry = b.x * 80; }
       if (b.kind !== 'wall') return [main];
-      return [main, { ...put('lampNo', b.x, b.z - 3.1, 2.95), lamp: true, z: b.z }];
+      return [main, { ...put('+lampNo', b.x, b.z - 3.1, 2.95), lamp: true, z: b.z }];
     } });
     for (const b of slope.bells) this.queue.push({ z: b.z, make: () => [{ ...put(b.gold ? 'goldBell' : 'bell', b.x, b.z, 0.75), bell: b }] });
     const end = slope.length;
@@ -115,8 +115,8 @@ export class Hill {
       // Flags and lamps tell what this ball can do.
       let look = h.model;
       const kind = h.block?.kind;
-      if (kind === 'crate' || kind === 'fence' || kind === 'ice') look = g.r >= NEED[kind] ? kind + 'Go' : kind;
-      else if (h.lamp) look = slim ? 'lampGo' : 'lampNo';
+      if (kind === 'crate' || kind === 'fence' || kind === 'ice') look = '+' + kind + (g.r >= NEED[kind] ? 'Go' : '');
+      else if (h.lamp) look = slim ? '+lampGo' : '+lampNo';
       if (look !== h.model) { h.model = look; h.thing.model(look); }
       if (h.bell) { h.thing.ry = this.time * 130 + h.z * 30; h.thing.y = groundY(h.z) + 0.75 + Math.sin(this.time * 4 + h.z) * 0.08; }
       return true;
