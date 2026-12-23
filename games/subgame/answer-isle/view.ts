@@ -175,7 +175,7 @@ export class View {
     st.model('line', [{ kind: 'box', size: [0.018, 0.018, 1], at: [0, 0, 0.5], color: '#ffffff', bright: true }]);
     this.line = st.add('line', { visible: false });
     // Houses.
-    for (const id of ['hut', 'oto', 'shed', 'board', 'shrine'] as const) { const p = PLACES[id === 'shrine' ? 'islet' : id]; st.add(model(id), { x: p.x, z: p.z, y: ground(p.x, p.z), ry: 180 }); }
+    for (const id of ['hut', 'oto', 'shed', 'board', 'shrine'] as const) { const p = PLACES[id === 'shrine' ? 'islet' : id]; this.keep(st.add(model(id), { x: p.x, z: p.z, y: ground(p.x, p.z), ry: 180 }), true, p, 3); }
     st.add(model('rowboat'), { x: PLACES.boat.x, y: ground(PLACES.boat.x, PLACES.boat.z) + 0.02, z: PLACES.boat.z, ry: 70 });
     for (const n of ['pier0', 'pier1', 'bridge', 'well0', 'well1', 'stall', 'guest', 'glass', 'pump', 'vane', 'bath', 'mud0', 'mud1', 'stump', 'frame', 'bell', 'site', 'fruit', 'oranges', 'ferry', 'bibiboat', 'bed0', 'bed1', 'sprout', 'young', 'can', 'rod']) model(n);
     st.model('lamps', LAMPS.map((p) => ({ kind: 'glb', name: 'lamp', at: [p.x, ground(p.x, p.z), p.z] })));
@@ -222,12 +222,13 @@ export class View {
 
   private put(name: string, model: string | null, at?: Spot & { y?: number; turn?: number }): Thing | null {
     let t = this.things.get(name) ?? null;
-    if (!model) { if (t) t.visible = false; return t; }
+    if (!model) { if (t) this.keep(t, false, t); return t; }
     if (!t) {
       t = this.stage.add(model, { x: at!.x, y: at!.y ?? ground(at!.x, at!.z), z: at!.z, ry: at!.turn ?? 180 });
       this.things.set(name, t);
+      this.keep(t, true, at!, name === 'lamps' || name === 'benches' || name.startsWith('pier') || name === 'bridge' ? 40 : 3.4);
       if (this.built) { t.scale(0.01); this.grow.push({ thing: t, age: 0 }); }
-    } else { if (!t.visible && this.built) this.grow.push({ thing: t, age: 0 }); t.visible = true; t.model(model); }
+    } else { if (!this.isOn(t) && this.built) this.grow.push({ thing: t, age: 0 }); this.keep(t, true, t); t.model(model); }
     return t;
   }
   /** Brings the island up to what the rules say: after a repair, a harvest, a new day. */
@@ -253,7 +254,7 @@ export class View {
       if (has('frame')) { this.put('frame', '+frame', PLACES.bell); this.put('bell', '+bell', { x: PLACES.bell.x, z: PLACES.bell.z, y: ground(PLACES.bell.x, PLACES.bell.z) + 2.56 }); }
       if (has('orchard')) FRUITS.forEach((f, i) => { this.put('tree' + i, '+fruit', f); this.oranges[i] ??= stage.add('+oranges', { x: f.x, y: ground(f.x, f.z), z: f.z, ry: 180, visible: false }); });
       const site = s.site && { pier: 'pier', stall: 'stall', guest: 'guest', well: null, orchard: 'orchard', bath: 'bath', glass: 'glass', pump: 'pump', frame: null, bridge: 'bridge', benches: null, lamps: null, beds: null, raised: null }[s.site.id];
-      const old = this.things.get('site'); if (old) { old.remove(); this.things.delete('site'); }
+      const old = this.things.get('site'); if (old) { this.kept.delete(old); old.remove(); this.things.delete('site'); }
       if (site) { const p = PLACES[site as PlaceId]; const t = this.put('site', '+site', p)!; t.x = p.x; t.z = p.z; t.y = ground(p.x, p.z); }
       if (has('pier')) { this.put('bibiboat', '+bibiboat', { x: -3.2, y: 0, z: -25, turn: 180 }); }
       this.glow.visible = has('lamps') && isDark(this.hour());
@@ -264,13 +265,13 @@ export class View {
       const plant = !b.crop ? '' : ripe ? 'c-' + b.crop : g < 0.34 ? 'sprout' : 'young', k = `${open}${b.wet && !!b.crop}${plant}`;
       if (k === c.key) return;
       c.key = k;
-      c.bed.visible = open; c.bed.model(b.wet && b.crop ? '+bed1' : '+bed0');
-      c.plant.visible = !!plant;
+      this.keep(c.bed, open, BEDS[i]); c.bed.model(b.wet && b.crop ? '+bed1' : '+bed0');
+      this.keep(c.plant, !!plant, BEDS[i]);
       if (plant) { stage.model('+' + plant, [{ kind: 'glb', name: plant }]); c.plant.model('+' + plant); this.grow.push({ thing: c.plant, age: 0.15 }); }
     });
-    this.drift.forEach((t, i) => { const d = s.drift[i]; t.visible = !!d; if (d) t.model('+d-' + ((STUFF as readonly string[]).includes(d) ? d : 'curio')); });
-    this.shells.forEach((t, i) => { const d = s.shells[i]; t.visible = !!d; if (d) t.model('+d-' + d); });
-    this.oranges.forEach((t, i) => { t.visible = isle.fruitReady(i); });
+    this.drift.forEach((t, i) => { const d = s.drift[i]; this.keep(t, !!d, DRIFT[i]); if (d) t.model('+d-' + ((STUFF as readonly string[]).includes(d) ? d : 'curio')); });
+    this.shells.forEach((t, i) => { const d = s.shells[i]; this.keep(t, !!d, SHELLS[i]); if (d) t.model('+d-' + d); });
+    this.oranges.forEach((t, i) => { this.keep(t, isle.fruitReady(i), FRUITS[i]); });
     for (const w of PEOPLE) {
       const here = isle.here(w) && !(w === 'maro' && s.whistled);
       let f = this.folk.get(w);
@@ -335,6 +336,7 @@ export class View {
     this.ferry.visible = (isle.has('pier') || this.passing) && this.ferryOut < 90;
     const boat = this.things.get('bibiboat'); if (boat) boat.y = Math.max(sea - 0.18, ground(boat.x, boat.z) + 0.02);
     for (const q of this.zones) q.thing.visible = this.seen(q.x0, q.z0, q.x1, q.z1);
+    for (const [t, k] of this.kept) t.visible = k.on && this.seen(k.x - k.r, k.z - k.r, k.x + k.r, k.z + k.r);
     // New things rise out of the ground, softly and once.
     this.grow = this.grow.filter((g) => { g.age += dt; const t = Math.min(1, g.age / 0.5), k = 1 - (1 - t) ** 3, full = this.crops.some((c, i) => i >= 12 && c.plant === g.thing) ? 0.72 : 1; g.thing.scale(k * full); return t < 1; });
     // A twinkle now and then on what lies on the beach.
@@ -358,6 +360,10 @@ export class View {
       this.line.ry = turnTo(dx, dz); this.line.rx = Math.atan2(-dy, flat) / RAD; this.line.scale(1, 1, Math.hypot(flat, dy));
     }
   }
+  /** What belongs on the island now; it is drawn only while it can be in the picture. */
+  private kept = new Map<Thing, Spot & { on: boolean; r: number }>();
+  private keep(t: Thing, on: boolean, at: Spot, r = 1): void { const k = this.kept.get(t); if (k) k.on = on; else this.kept.set(t, { on, x: at.x, z: at.z, r }); t.visible = on; }
+  private isOn(t: Thing): boolean { return this.kept.get(t)?.on ?? t.visible; }
   /** Whether something there, or in a field from there to x1, z1, can be in the picture. Generous: trees are tall and throw shadows. */
   private seen(x: number, z: number, x1 = x, z1 = z): boolean {
     const { cam, shot } = this;

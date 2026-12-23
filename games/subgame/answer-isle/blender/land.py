@@ -61,6 +61,11 @@ def way_edge(X, Z):
     return to_paths(X, Z) - 0.12 * noise(1.7, 9, X, Z) - 0.8
 
 
+def way_line(X, Z, Y):
+    """Negative on a path; paths end where the beach begins."""
+    return np.maximum(way_edge(X, Z), (0.62 - Y) * 2)
+
+
 def grass_edge(X, Z):
     return 0.86 + 0.1 * noise(1.7, 9, X, Z)
 
@@ -80,8 +85,8 @@ def paint(k, X, Z, Y, gx, gz, onway, ongrass):
     col = mix(col, c['sand'] * 0.9, np.exp(-(np.minimum(Y - e, 0) / 0.035) ** 2) * 0.7 * (1 - ongrass))
     col = mix(col, c['rock'], smooth(0.75, 1.15, slope) * (Y > 1.0) * 0.85)
     # The path: darker earth along its edge, and the grass beside it a little darker too.
-    path = way_edge(X, Z)
-    col = mix(col, col * 0.84, np.exp(-(np.maximum(path, 0) / 0.16) ** 2) * (1 - onway) * ongrass * (Y > 0.6))
+    path = way_line(X, Z, Y)
+    col = mix(col, col * 0.84, np.exp(-(np.maximum(path, 0) / 0.16) ** 2) * (1 - onway) * ongrass)
     col = mix(col, mix(np.broadcast_to(c['path'], col.shape), c['path'] * 0.88, np.exp(-(np.minimum(path, 0) / 0.14) ** 2)), onway)
     # Wet sand, mud with ripples, then the sea floor: it turns into the colour of deep water.
     wet = 1 - smooth(-0.1, 0.32, Y)
@@ -107,12 +112,12 @@ for k in [int(a) for a in args if a in '0123'] or range(4):
     keep = Y > -2.9
     gz, gx = np.gradient(Y, W['step'])
     # Where the edge of a path or of the grass runs, the ground is cut finer, so that the edge is clean.
-    way, e = way_edge(X, Z), grass_edge(X, Z)
+    way, e = way_line(X, Z, Y), grass_edge(X, Z)
     def crosses(v, lo, hi):
         a = np.stack([v[:-1, :-1], v[:-1, 1:], v[1:, :-1], v[1:, 1:]])
         return (a.min(0) < hi) & (a.max(0) > lo)
-    fine = (crosses(way, -0.2, 0.2) & (np.maximum(Y[:-1, :-1], Y[1:, 1:]) > 0.6)) | crosses(Y - e, -0.06, 0.06)
-    faces, more, CUT = [], [], 3
+    fine = (crosses(way, -0.2, 0.2)) | crosses(Y - e, -0.06, 0.06)
+    faces, more, CUT = [], [], 2
     for j in range(NZ - 1):
         for i in range(NX - 1):
             q = [(j, i), (j, i + 1), (j + 1, i + 1), (j + 1, i)]
@@ -138,24 +143,34 @@ for k in [int(a) for a in args if a in '0123'] or range(4):
     used, f = np.unique(np.array(faces), return_inverse=True)
     f = f.reshape(-1, 3)
     every = np.concatenate([np.stack([m.ravel() for m in (X, Z, Y, gx, gz)], 1), np.array(more)])[used]
-    # Points near an edge are moved onto it, so that the edge runs along sides of faces.
-    near, h = used >= NX * NZ, W['step'] / CUT * 0.52
-    for f0, floor in ((lambda x, z, y: way_edge(x, z), 0.6), (lambda x, z, y: y - grass_edge(x, z), -9)):
-        x, z, y, sx, sz = every.T
-        d = 0.02
-        v = f0(x, z, y)
-        ax = (f0(x + d, z, y + sx * d) - f0(x - d, z, y - sx * d)) / (2 * d)
-        az = (f0(x, z + d, y + sz * d) - f0(x, z - d, y - sz * d)) / (2 * d)
-        q = np.maximum(ax ** 2 + az ** 2, 1e-4)
-        mx, mz = -v * ax / q, -v * az / q
-        go = near & (np.hypot(mx, mz) < h) & (y > floor)
-        every[go, 0] += mx[go]
-        every[go, 1] += mz[go]
-        every[go, 2] += (sx * mx + sz * mz)[go]
+    # Triangles that an edge crosses are cut along it, so that the edge is a clean line.
+    rows, tris = [list(r) for r in every], f.tolist()
+    for f0 in (way_line, lambda x, z, y: y - grass_edge(x, z)):
+        side = f0(*np.array(rows).T[:3])
+        made, out = {}, []
+        def cut(i, j):
+            key = (min(i, j), max(i, j))
+            if key not in made:
+                t = side[key[0]] / (side[key[0]] - side[key[1]])
+                made[key] = len(rows)
+                rows.append([p + (q - p) * t for p, q in zip(rows[key[0]], rows[key[1]])])
+            return made[key]
+        for tri in tris:
+            up = [side[i] > 0 for i in tri]
+            if all(up) or not any(up):
+                out.append(tri)
+                continue
+            # Turned so that the first point is alone on its side.
+            o = up.index(True) if sum(up) == 1 else up.index(False)
+            p, q, r = tri[o], tri[(o + 1) % 3], tri[(o + 2) % 3]
+            m, n = cut(p, q), cut(p, r)
+            out += [[p, m, n], [m, q, r], [m, r, n]]
+        tris = out
+    every, f = np.array(rows), np.array(tris)
     p = np.stack([-every[:, 0], every[:, 2], every[:, 1]], 1)
     corner = every[f.ravel()]
     middle = every[f].mean(1)
-    onway = np.repeat((way_edge(middle[:, 0], middle[:, 1]) < 0) & (middle[:, 2] > 0.6), 3).astype(float)
+    onway = np.repeat(way_line(*middle.T[:3]) < 0, 3).astype(float)
     ongrass = np.repeat(middle[:, 2] > grass_edge(middle[:, 0], middle[:, 1]), 3).astype(float)
     mesh = bpy.data.meshes.new('land')
     # The changed sign of x has turned every face over once already.
