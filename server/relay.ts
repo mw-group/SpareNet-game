@@ -79,8 +79,9 @@ export function relay() {
     if (p.down) { write(p, { k: 'closed' }); p.down.end(); p.down = null; }
     room.peers = room.peers.filter((x) => x !== p);
     if (!room.peers.length) { rooms.delete(room.code); return; }
-    put(room, { k: 'gone', id: p.id, why, peers: open(room), host: room.host });
+    // The new host is named first: an event that says "gone" must never show a room without a host.
     if (room.host === p.id) passHost(room);
+    put(room, { k: 'gone', id: p.id, why, peers: open(room), host: room.host });
   };
   const lineDown = (room: Room, p: Peer) => {
     p.down = null;

@@ -14,7 +14,8 @@ const names = (room: Room): string => room.peers.map((p) => `${p.seat}:${p.name}
 export default defineGame({
   screen: { width: 960, height: 540, orientation: 'landscape' },
   assets: { sounds: { hum: 'sfx/hum.wav' } },
-  actions: {},
+  // L leaves the room by choice, to check what the others are told (the host handing over).
+  actions: { leave: { kind: 'button', label: 'Leave', keys: ['KeyL'] } },
   start: 'lobby',
   scenes: {
     lobby: {
@@ -41,6 +42,7 @@ export default defineGame({
         if (room.round) { ctx.goto('play'); return; }
         room.ready(true);
       },
+      update(ctx) { if (ctx.input.pressed('leave')) net(ctx).room?.leave(); },
     },
     play: {
       controls: 'none',
@@ -63,6 +65,7 @@ export default defineGame({
         if (room.me.seat < 2) for (let i = 0; i < 3; i++) ctx.time.after(0.3 + i * 0.2 + room.me.seat * 0.05, () => room.send('move', { i }));
         if (room.me.host) ctx.time.after(2, () => room.finish({ order: room.peers.map((p) => p.seat) }));
       },
+      update(ctx) { if (ctx.input.pressed('leave')) net(ctx).room?.leave(); },
     },
   },
 });

@@ -198,7 +198,13 @@ class RoomImpl implements Room {
     tellSite(this);
   }
 
-  get host(): Peer { return this.peers.find((p) => p.host) ?? this.me; }
+  /** The last host that was known, for the moment in which the list names none (the host just went). */
+  private led: Peer | null = null;
+  get host(): Peer {
+    const p = this.peers.find((q) => q.host);
+    if (p) this.led = p;
+    return p ?? this.led ?? this.me;
+  }
   now() { return Date.now() + this.offset; }
 
   private takePeers(list: WirePeer[], me?: string) {
