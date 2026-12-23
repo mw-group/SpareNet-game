@@ -15,7 +15,7 @@ export interface FightAsk { foes: string[]; cordless?: boolean }
 type End = 'won' | 'calm' | 'title' | 'again';
 /** Where the company and the foes stand. */
 const OURS: [number, number][][] = [[[-330, -92]], [[-265, -60], [-405, -118]], [[-240, -48], [-350, -92], [-470, -130]], [[-225, -40], [-315, -80], [-420, -112], [-520, -138]]];
-const THEIRS: [number, number][][] = [[[300, -100]], [[235, -62], [405, -112]], [[210, -50], [345, -92], [490, -128]], [[190, -40], [290, -80], [400, -108], [515, -134]]];
+const THEIRS: [number, number][][] = [[[300, -100]], [[235, -62], [405, -112]], [[210, -50], [345, -92], [490, -114]], [[190, -40], [290, -80], [400, -96], [515, -114]]];
 type Mode = 'top' | 'arts' | 'vows' | 'bag' | 'foe' | 'ally' | 'busy';
 interface Bar { set(v: number): void }
 

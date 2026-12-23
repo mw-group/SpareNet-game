@@ -127,12 +127,13 @@ export async function openMenu(s: Stage, g: Game, talk: Talk, page: Page = 'part
 }
 
 export async function openShop(s: Stage, g: Game, wares: string[]): Promise<void> {
-  let word = s.say('shopTitle');
+  const fit = 8, pages = Math.ceil(wares.length / fit);
+  let word = s.say('shopTitle'), page = 0;
   await sheet(s, '', (heap, again) => {
     const top = L.menu + 4;
     heap.add(s.text(-60, 278, word, 28, INK, top));
     heap.add(s.text(-450, 278, s.say('coins', g.coins), 26, MOSS, top));
-    wares.forEach((n, i) => {
+    wares.slice(page * fit, page * fit + fit).forEach((n, i) => {
       const good: Good = GOODS[n], col = i % 2, y = 180 - Math.floor(i / 2) * 118, x = col ? 285 : -285, price = good.price ?? 0;
       const got = g.bag[n] ?? 0;
       heap.add(s.button({
@@ -140,6 +141,8 @@ export async function openShop(s: Stage, g: Game, wares: string[]): Promise<void
         go: () => { g.coins -= price; put(g, n); word = s.say('sold'); hear(s.ctx, 'coin', { volume: 0.7 }); again(); },
       }));
     });
+    // More than one sheet holds: leaf through.
+    if (pages > 1) for (let i = 0; i < pages; i++) heap.add(s.button({ x: (i - (pages - 1) / 2) * 140, y: -276, w: 120, h: 66, label: String(i + 1), layer: top, tag: 'page' + i, red: i === page, go: () => { page = i; again(); } }));
   });
   save(s.ctx, g);
 }
