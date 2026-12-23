@@ -21,6 +21,11 @@ export class Screen {
   readonly skin: Skin;
   private anims: { t: number; wait: number; span: number; fn: (k: number) => void; done: () => void }[] = [];
   private tickers: ((dt: number) => void)[] = [];
+  /** The buttons on the screen, for a gamepad. */
+  private spots: { face: Actor; deep: number; ring: number; go: () => void }[] = [];
+  private at: Actor | null = null;
+  private ring: Actor;
+  private held = true;
 
   constructor(ctx: Ctx) {
     this.ctx = ctx;
@@ -28,7 +33,9 @@ export class Screen {
     this.skin = skin(ctx, STYLE);
     const l = ctx.platform.lang.slice(0, 2);
     this.lang = l === 'ja' || l === 'zh' ? l : 'en';
-    ctx.world.spawn({ x: 0, y: 0, update: (_self, dt) => this.tick(dt) });
+    this.ring = this.box(0, 0, 100, 100, GOLD, 0, 20);
+    this.ring.visible = false;
+    ctx.world.spawn({ x: 0, y: 0, update: (_self, dt) => { this.walk(); this.tick(dt); } });
   }
 
   /** The key that opens and closes things, for whatever the player holds; a phone has a button with its name on it. */
@@ -38,6 +45,30 @@ export class Screen {
   each(fn: (dt: number) => void): void { this.tickers.push(fn); }
   /** Calls fn with 0 to 1 over `span` seconds. */
   run(span: number, fn: (k: number) => void, wait = 0): Promise<void> { return new Promise((done) => { this.anims.push({ t: 0, wait: wait, span: span, fn: fn, done: done }); }); }
+  /** With a gamepad: the stick walks from button to button, A presses. Only the topmost panel counts. */
+  private walk(): void {
+    const input = this.ctx.input, st = input.stick('move');
+    const push = Math.hypot(st.x, st.y) > 0.6, press = input.pressed('fire');
+    this.spots = this.spots.filter((b) => b.face.alive);
+    const top = Math.max(-99, ...this.spots.map((b) => b.deep)), open = this.spots.filter((b) => b.deep === top);
+    if (!open.some((b) => b.face === this.at)) this.at = null;
+    const fresh = push && !this.held;
+    this.held = push;
+    if (!open.length || input.device !== 'pad') { this.ring.visible = false; return; }
+    if ((fresh || press) && !this.at) { if (press) open[0].go(); else this.at = open[0].face; }
+    else if (press) open.find((b) => b.face === this.at)?.go();
+    else if (fresh && this.at) {
+      let best = 1e9;
+      const from = this.at;
+      for (const b of open) {
+        const dx = b.face.x - from.x, dy = b.face.y - from.y, along = dx * st.x + dy * st.y, side = Math.abs(dx * st.y - dy * st.x);
+        if (along > 20 && along + side * 2 < best) { best = along + side * 2; this.at = b.face; }
+      }
+    }
+    this.ring.visible = !!this.at;
+    if (this.at) { this.ring.x = this.at.x; this.ring.y = this.at.y; this.ring.layer = open.find((b) => b.face === this.at)!.ring; this.ring.scaleX = (this.at.width + 18) / 100; this.ring.scaleY = (this.at.height + 18) / 100; }
+  }
+
   private tick(dt: number): void {
     for (const fn of this.tickers) fn(dt);
     const playing = this.anims;
@@ -78,6 +109,7 @@ export class Screen {
   button(x: number, y: number, w: number, h: number, label: string, kind: 'red' | 'gold' | 'blue', tag: string, layer: number, fn: () => void): Actor[] {
     const color = kind === 'gold' ? INK : CREAM, base = kind === 'blue' ? STYLE.button! : { ...STYLE.button!, ...STYLE.buttons![kind] };
     const b = this.skin.button({ x: x, y: y, width: w, height: h, label: label, layer: layer, tags: ['button', tag], onTap: fn, style: { ...base, text: { ...base.text, color: color, ...(color === INK ? { outline: undefined } : {}), size: this.fit(label, h * 0.42, w - 60), font: this.font(label) } } });
+    this.spots.push({ face: b.actor, deep: layer, ring: layer - 0.5, go: fn });
     return [b.actor];
   }
 }

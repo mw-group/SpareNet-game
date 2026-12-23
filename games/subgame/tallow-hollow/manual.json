@@ -43,6 +43,10 @@
       {
         "input": "Touch screen",
         "does": "Left thumb walks, right thumb looks around, buttons at the lower right"
+      },
+      {
+        "input": "Gamepad: sticks, A, X, B, Y, RB, LB",
+        "does": "Walk and look, fire, open or read, reload, change gun, run, menu"
       }
     ],
     "tips": [
@@ -96,6 +100,10 @@
       {
         "input": "タッチ画面",
         "does": "左の親指で歩き、右の親指で見まわす。ボタンは右下"
+      },
+      {
+        "input": "ゲームパッド：スティック、A、X、B、Y、RB、LB",
+        "does": "歩く・見まわす、撃つ、開ける・読む、装填、持ちかえ、走る、メニュー"
       }
     ],
     "tips": [
@@ -149,6 +157,10 @@
       {
         "input": "触屏",
         "does": "左手拇指走路，右手拇指转视角，按钮在右下角"
+      },
+      {
+        "input": "手柄：摇杆、A、X、B、Y、RB、LB",
+        "does": "走路和转视角、射击、打开或阅读、装弹、换枪、跑、菜单"
       }
     ],
     "tips": [

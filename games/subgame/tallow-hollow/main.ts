@@ -75,12 +75,12 @@ export default defineGame({
     reload: { kind: 'button', label: 'Reload', keys: ['KeyR'] },
     swap: { kind: 'button', label: 'Gun', keys: ['KeyQ'] },
     run: { kind: 'button', label: 'Run', keys: ['ShiftLeft', 'ShiftRight'] },
+    menu: { kind: 'button', label: 'Menu', keys: ['KeyP'] },
     wheel: { kind: 'button', label: 'Next', keys: ['WheelDown'] },
     back: { kind: 'button', label: 'Previous', keys: ['WheelUp'] },
     gun1: { kind: 'button', label: '1', keys: ['Digit1'] },
     gun2: { kind: 'button', label: '2', keys: ['Digit2'] },
     gun3: { kind: 'button', label: '3', keys: ['Digit3'] },
-    menu: { kind: 'button', label: 'Menu', keys: ['KeyP'] },
   },
   start: 'title',
   scenes: {
