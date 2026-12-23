@@ -28,7 +28,7 @@ export const TEXT = {
     troubles: { 'no-room': 'そのルームはありません', full: '満員です', playing: 'もう始まっています', offline: 'つながりません。通信を確認してください' } as Record<string, string>,
   },
   en: {
-    title: 'Bathhouse Rally', subtitle: 'A hot bath, then a quick game', solo: 'Play the house', local: 'Two, one device', online: 'Two online', rank: 'Ranking', longest: 'longest n',
+    title: 'Bathhouse Rally', subtitle: 'A hot bath, then a quick game', solo: 'Play the house', local: 'Two, one device', online: 'Two online', rank: 'Ranking', longest: 'best n',
     names: ['Tora', 'Granny Kiku', 'Stoker', 'Kaede'], manner: ['Quick and straight', 'Chops and drops', 'Strong, not so exact', 'Lots of spin'], levels: ['For fun', 'Serious', 'Landlord'], halls: ['Evening lounge', 'Snowy open-air bath', 'Boiler room', 'Drying roof at sunset'], you: 'You', first: 'P1', second: 'P2',
     who: 'You are', foe: 'Against', both: 'Who plays', strength: 'How strong', games: 'Games', one: 'One', three: 'Best of 3', seats: 'Seats', across: 'Face to face', beside: 'Side by side', go: 'Play', back: 'Back',
     serveYou: 'Your serve: swipe up', serveFoe: 'n serves', perfect: 'Perfect!', early: 'Early', late: 'Late', out: 'Out', net: 'Net', missed: 'Missed', rally: 'n strokes', gamePoint: 'Game point', matchPoint: 'Match point', gameTo: 'n takes the game', edge: 'Edge!',

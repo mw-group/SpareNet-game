@@ -404,14 +404,14 @@ export class Play {
     await ctx.platform.ads.break();
     hear(ctx, good ? 'win' : 'end', { volume: 0.85 });
     if (good) this.fire.burst(FEAST, 0, 40, { layer: 46 });
-    const m = (this.menu = new Panel(ctx, 50, 0.5)), rows = score.sheet.length, tall = 250 + rows * 62 + (local ? 0 : 0), top = H / 2 - 40;
+    const m = (this.menu = new Panel(ctx, 50, 0.5)), rows = score.sheet.length, tall = 296 + rows * 62, top = H / 2 - 30;
     m.board(0, top - tall / 2, 508, tall);
-    m.title(0, top - 58, w.wins.replace('n', this.name(side)), 46);
+    m.title(0, top - 78, w.wins.replace('n', this.name(side)), 46);
     const left = local ? 0 : this.me;
-    for (const i of [0, 1]) { const s = i ? 1 - left : left, x = i ? 170 : -170; m.picture(x, top - 128, 'face' + setup.who[s], 84); m.text(x, top - 180, this.name(s), 21, s === side ? PAL.gold : PAL.paper); }
-    m.title(0, top - 128, `${score.games[left]} : ${score.games[1 - left]}`, 44, { font: 'number' });
-    score.sheet.forEach((g, k) => { const y = top - 176 - k * 62; m.board(0, y, 210, 54, 'sheet', 1); m.text(0, y, `${g[left]} : ${g[1 - left]}`, 30, PAL.print, 'center', undefined, { ...PRINT, font: 'number' }); });
-    m.text(0, top - tall + 42, `${w.rallyBest} ${w.rally.replace('n', String(this.longest))}${record ? '  ' + w.newBest : ''}     ${w.perfects} ${local ? this.perfects.join(' : ') : this.perfects[this.me]}`, 21, record ? PAL.gold : PAL.dim, 'center', 460);
+    for (const i of [0, 1]) { const s = i ? 1 - left : left, x = i ? 170 : -170; m.picture(x, top - 150, 'face' + setup.who[s], 84); m.text(x, top - 204, this.name(s), 21, s === side ? PAL.gold : PAL.paper); }
+    m.title(0, top - 146, `${score.games[left]} : ${score.games[1 - left]}`, 44, { font: 'number' });
+    score.sheet.forEach((g, k) => { const y = top - 200 - k * 62; m.board(0, y, 210, 54, 'sheet', 1); m.text(0, y, `${g[left]} : ${g[1 - left]}`, 30, PAL.print, 'center', undefined, { ...PRINT, font: 'number' }); });
+    m.text(0, top - tall + 66, `${w.rallyBest} ${w.rally.replace('n', String(this.longest))}${record ? '  ' + w.newBest : ''}     ${w.perfects} ${local ? this.perfects.join(' : ') : this.perfects[this.me]}`, 21, record ? PAL.gold : PAL.dim, 'center', 460);
     const y = -H / 2 + 64;
     m.button(-126, y, 240, 80, 'main', () => { this.tap(); if (this.room) ctx.goto('online'); else ctx.goto('play', setup); }, w.again, 28);
     m.button(126, y, 240, 80, 'side', () => { this.tap(); this.room?.leave(); ctx.goto('title', 'home'); }, w.home, 28);

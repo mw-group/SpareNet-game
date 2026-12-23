@@ -92,7 +92,7 @@ export class Rally {
     const land = this.path.land;
     if (land) {
       const p = spot(this.path, this.path.best), r = 1 - side, k = r ? -1 : 1, m = this.men[r], right = (p.x - m.x) * k > -0.12;
-      this.go(r, p.x - k * (right ? REACH : -REACH * 0.8), Math.abs(p.z) + 0.22, right, 0.12);
+      this.go(r, p.x - k * (right ? REACH : -REACH * 1.1), Math.abs(p.z) + 0.22, right, 0.12);
     }
   }
   /** Meets the ball now. `late`: how far from the best moment, in seconds. */

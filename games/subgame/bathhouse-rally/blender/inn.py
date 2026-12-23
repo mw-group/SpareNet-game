@@ -128,9 +128,19 @@ def towels(h, x, z, y):
         h.block((x, y + 0.035 + i * 0.06, z), (0.36, 0.055, 0.26), color, 0.02)
 
 
+def rug(f, color, edge, inner):
+    f.block((0, 0.008, 0), (3.0, 0.024, 7.0), color, 0, vary=0)
+    for s in (-1, 1):
+        f.block((s * 1.38, 0.018, 0), (0.07, 0.01, 6.76), edge, 0, vary=0)
+        f.block((0, 0.018, s * 3.345), (2.76, 0.01, 0.07), edge, 0, vary=0)
+        for i in range(9):
+            f.block((s * 1.17, 0.018, -3.0 + i * 0.75), (0.2, 0.01, 0.2), inner, 0, turn=(0, 45, 0), vary=0)
+
+
 def lounge(f, c):
     h = Half(f)
     boards(f, -4.4, 4.4, -7.6, 7.6, 0.24, ['#a5693c', '#9b6137', '#ad7143', '#94592f'], 2.4)
+    rug(f, '#4a2436', '#c9995a', '#5e3044')
     for s in (-1, 1):
         # A raised floor with straw mats, posts and a low wall behind it.
         f.block((s * 3.55, 0.12, 0), (2.0, 0.24, 9.0), '#6b4226', 0.02)
@@ -157,7 +167,7 @@ def lounge(f, c):
     towels(h, 2.2, 6.2, 0.43)
     for z in (1.6, 4.7):
         paper_lamp(h, 3.0, z, 0.27, 0.15, 0.46)
-        round_lamp(h, -2.2, 2.75, z)
+    round_lamp(h, -2.35, 2.5, 5.6)
     h.block((3.6, 0.42, 3.1), (0.7, 0.05, 0.7), '#7a4527', 0.02)
     h.block((3.6, 0.34, 3.1), (0.5, 0.14, 0.5), '#5f3a22', 0.01)
     h.lathe((3.6, 0.445, 3.1), [(0.06, 0), (0.1, 0.05), (0.09, 0.1), (0.03, 0.12), (0.03, 0.14), (0, 0.14)], '#4d6e8c', 10)

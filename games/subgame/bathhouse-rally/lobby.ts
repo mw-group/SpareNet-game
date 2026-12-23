@@ -136,10 +136,10 @@ export class Lobby {
       m.board(34, H / 2 - 56, 360, 76, 'sheet');
       m.text(-128, H / 2 - 55, w.code, 21, PAL.faint, 'left', undefined, { shadow: undefined });
       m.text(92, H / 2 - 55, room.code.split('').join(' '), 38, PAL.red, 'center', undefined, { font: 'number', shadow: undefined });
-      m.board(0, 326, 330, 62, 'plaque'); m.title(0, 327, w.halls[this.place], 28);
+      m.board(0, 326, 330, 62, 'plaque'); { const t = m.title(0, 327, w.halls[this.place], 28); t.scaleX = t.scaleY = Math.min(1, 280 / t.width); }
       if (host) for (const d of [-1, 1]) m.button(216 * d, 326, 72, 66, 'side', () => { this.tap(); room.send('place', (this.place + d + 4) % 4); }, d < 0 ? '‹' : '›', 40);
-      m.board(0, 70, 520, 330);
-      const line = m.text(0, 204, w.share, 20, PAL.dim); line.scaleX = line.scaleY = Math.min(1, 450 / line.width);
+      m.board(0, 62, 530, 392);
+      const line = m.text(0, 206, w.share, 18, PAL.dim); line.scaleX = line.scaleY = Math.min(1, 420 / line.width);
       for (let i = 0; i < 2; i++) {
         const x = i ? 126 : -126, p = room.peers.find((q) => q.seat === i);
         if (!p) { m.board(x, 84, 168, 160, 'tile', 1).alpha = 0.45; m.text(x, 84, '?', 60, PAL.dim); continue; }
@@ -156,15 +156,15 @@ export class Lobby {
         m.text(x, -50, p.host ? w.host : p.ready ? w.ready : '…', 19, p.ready || p.host ? PAL.good : PAL.dim);
       }
       m.title(0, 84, 'VS', 34, { font: 'number' });
-      m.board(0, -148, 520, 88);
-      m.text(-226, -148, w.games, 22, PAL.paper, 'left');
+      m.board(0, -190, 530, 124);
+      m.text(-206, -190, w.games, 22, PAL.paper, 'left');
       [1, 3].forEach((n, i) => {
-        const x = -14 + i * 165, label = i ? w.three : w.one, on = this.best === n;
-        if (host) { const b = m.button(x, -148, 159, 62, on ? 'main' : 'side', () => { this.tap(); room.send('best', n); }, label, 21), t = b.parts[1]; if (t.width > 136) t.scaleX = t.scaleY = 136 / t.width; } else if (on) m.text(x, -148, label, 23, PAL.gold);
+        const x = -22 + i * 152, label = i ? w.three : w.one, on = this.best === n;
+        if (host) { const b = m.button(x, -190, 146, 62, on ? 'main' : 'side', () => { this.tap(); room.send('best', n); }, label, 21), t = b.parts[1]; if (t.width > 122) t.scaleX = t.scaleY = 122 / t.width; } else if (on) m.text(x, -190, label, 23, PAL.gold);
       });
       const others = room.peers.filter((p) => !p.host), go = others.length > 0 && others.every((p) => p.ready && p.here);
-      m.board(0, -246, 500, 62, 'plaque');
-      m.text(0, -245, others.length === 0 ? w.waiting : host ? (go ? w.allReady : w.someWait) : room.me.ready ? w.hostStarts : w.change, 22, PAL.dim, 'center', 460);
+      m.board(0, -290, 500, 58, 'plaque');
+      m.text(0, -289, others.length === 0 ? w.waiting : host ? (go ? w.allReady : w.someWait) : room.me.ready ? w.hostStarts : w.change, 22, PAL.dim, 'center', 460);
       m.first = m.buttons.length;
       if (host) {
         const b = m.button(0, -H / 2 + 100, 400, 92, go ? 'main' : 'side', () => {

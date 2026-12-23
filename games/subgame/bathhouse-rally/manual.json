@@ -1,0 +1,74 @@
+{
+  "en": {
+    "goal": "Play the ball back over the net until the other side fails. Eleven points win a game, with two points between.",
+    "steps": [
+      "Watch where the ball comes down. A ring closes round the point where your bat should meet it.",
+      "When the ring is small, swipe. The ball goes to the side you swipe to, and a quick swipe hits hard.",
+      "Swipe down for a chop with backspin, a short one drops just behind the net. Bend the swipe and the ball curves.",
+      "The player runs by himself. You only decide when and how to strike. The serve changes every two points."
+    ],
+    "controls": [
+      { "input": "Swipe up", "does": "Strike and serve; direction is the aim, speed the force" },
+      { "input": "Swipe down", "does": "Chop; a short swipe makes a short ball" },
+      { "input": "Tap", "does": "A safe stroke towards the side you tap" },
+      { "input": "Arrows or A D W S, with Space or Enter", "does": "Left and right aim, up hits hard, down chops" },
+      { "input": "Gamepad: stick and A", "does": "The same as the keys; the second gamepad is the second player" },
+      { "input": "Two at one device", "does": "Everybody swipes on his own half. Keys: A D W S and Space against arrows and Enter" },
+      { "input": "Esc or P", "does": "Pause" }
+    ],
+    "tips": [
+      "Trail and landing mark show the spin: orange is topspin and jumps forward, blue is backspin and stays short.",
+      "Exactly in time, the ball goes where you want it. Too early or too late it gets slow and inexact.",
+      "A high ball is a gift: a quick swipe up smashes it.",
+      "Online: one of you opens a table, the other types in the room code. Everybody strikes on his own device, so a slow line never takes a ball from you."
+    ]
+  },
+  "ja": {
+    "goal": "相手が返せなくなるまで、球をネットの向こうへ返します。11点で1ゲーム、2点差をつけた方の勝ちです。",
+    "steps": [
+      "球がどこではずむかを見ます。ラケットを当てる場所に白い輪が出て、だんだんちぢみます。",
+      "輪が小さくなったら、画面をはらいます。はらった方へ球がとび、速くはらうと強く打てます。",
+      "下にはらうと下回転のカット、短くはらうとネットぎわに落ちます。曲げてはらうと球も曲がります。",
+      "選手は自分で走ります。決めるのは、いつ、どう打つかだけ。サーブは2点ごとに交代します。"
+    ],
+    "controls": [
+      { "input": "上にはらう", "does": "打つ、サーブする。向きがねらい、速さが強さ" },
+      { "input": "下にはらう", "does": "カット。短くはらうと短い球" },
+      { "input": "タップ", "does": "タップした側へ安全に返す" },
+      { "input": "矢印、または A D W S と、スペースか Enter", "does": "左右でねらい、上で強打、下でカット" },
+      { "input": "ゲームパッド：スティックと A", "does": "キーと同じ。2台目は2人目が使う" },
+      { "input": "1台でふたり", "does": "自分の側の画面をはらう。キーは A D W S とスペース、矢印と Enter" },
+      { "input": "Esc、P", "does": "ひと休み" }
+    ],
+    "tips": [
+      "球の尾と落ちた印の色で回転がわかります。オレンジは上回転でのびる球、青は下回転で止まる球です。",
+      "ぴったりのタイミングなら、ねらった所へとびます。早すぎたり遅すぎたりすると、弱くて不正確になります。",
+      "高く上がった球はチャンス。速く上にはらうとスマッシュです。",
+      "ネットでは、ひとりが台をひらき、もうひとりがルーム番号を入力します。打つ判定は自分の画面で決まるので、通信が遅くても球を取り上げられません。"
+    ]
+  },
+  "zh": {
+    "goal": "把球打回对面，直到对方接不住。先得十一分并且多两分，就赢一局。",
+    "steps": [
+      "看球落在哪里。球拍该碰到球的地方会出现一个白圈，慢慢收拢。",
+      "白圈收小的时候，划一下屏幕。往哪边划，球就去哪边；划得快，打得重。",
+      "向下划是带下旋的削球，划得短，球就落在网前。划得弯，球也拐弯。",
+      "人会自己跑过去，你只管什么时候打、怎么打。每两分换一次发球。"
+    ],
+    "controls": [
+      { "input": "向上划", "does": "击球、发球；方向是落点，速度是力量" },
+      { "input": "向下划", "does": "削球；划得短就是短球" },
+      { "input": "点一下", "does": "稳稳打回你点的那一边" },
+      { "input": "方向键或 A D W S，加空格或回车", "does": "左右选落点，按着上打重球，按着下削球" },
+      { "input": "手柄：摇杆和 A 键", "does": "和键盘一样；第二个手柄归第二个人" },
+      { "input": "同机两个人", "does": "各划自己这一半；键盘是 A D W S 加空格，对方向键加回车" },
+      { "input": "Esc 或 P", "does": "暂停" }
+    ],
+    "tips": [
+      "球的尾巴和落点的颜色告诉你旋转：橙色是上旋，弹起来往前冲；蓝色是下旋，弹起来就停。",
+      "时机正好，球就去你要的地方；太早或太晚，球又慢又不准。",
+      "球弹得高就是机会，快快向上一划就是扣杀。",
+      "网上玩：一个人开球台，另一个人输入房间号。打没打到由自己的设备决定，网络慢也不会把你的球判没了。"
+    ]
+  }
+}

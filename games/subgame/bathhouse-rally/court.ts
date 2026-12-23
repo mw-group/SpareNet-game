@@ -54,7 +54,7 @@ export class Person {
     this.thing = s.add('man' + who);
     // The file's left hand is the stage's right one.
     if (bat) s.add(bat, { parent: this.thing.joint('handL'), y: -0.055, rx: 180, ry: 38, scale: 1.25 });
-    this.shadow = s.add('shade', { y: 0.008 }); this.shadow.scale(0.3);
+    this.shadow = s.add('shade', { y: 0.028 }); this.shadow.scale(0.3);
     this.thing.play('idle');
   }
   at(x: number, z: number): void { this.thing.x = this.shadow.x = x; this.thing.z = this.shadow.z = z; }
@@ -86,20 +86,19 @@ export class Court {
   private time = 0;
   private cam: { x: number; z: number }[] = [{ x: 0, z: 0 }, { x: 0, z: 0 }];
   drift = false;
-  private sideways = 0;
 
   /** `me`: the side one looks from while the picture is not split. */
   constructor(ctx: Ctx, readonly place: number, who: number[], readonly how: Look = 'one', readonly me = 0) {
     const look = PLACES[place];
     const s = (this.stage = stage3d(ctx, { ...look.mood, light: { dir: [0.35, -1, 0.45], sun: look.light[0], ambient: look.light[1] } }));
     makeModels(s);
-    s.card('view', { image: 'hall' + place, height: 12.4, width: 22.3, origin: 'middle' });
-    s.add('view', { y: 4.4, z: 15 }); s.add('view', { y: 4.4, z: -15, ry: 180 });
+    s.card('view', { image: 'hall' + place, height: 8.2, width: 14.8, origin: 'middle' });
+    s.add('view', { y: 3.2, z: 13 }); s.add('view', { y: 3.2, z: -13, ry: 180 });
     s.add('room' + place); s.add('table');
     this.men = who.slice(0, 2).map((w, i) => new Person(s, w, 'bat' + i));
     this.men.forEach((m, i) => { m.look(i ? 180 : 0); m.at(0, i ? 2.2 : -2.2); });
     // Who does not play watches from the side; not while everything is drawn twice.
-    if (how === 'one') this.crowd = who.slice(2).map((w, i) => { const p = new Person(s, w, null), k = i ? -1 : 1; p.at(1.95 * k, 0.5 * k + (me ? -0.5 : 0.5)); p.look(-90 * k); return p; });
+    if (how === 'one') this.crowd = who.slice(2).map((w, i) => { const p = new Person(s, w, null), k = i ? -1 : 1; p.at(1.3 * k, (me ? -1 : 1) * (3.3 + 0.3 * i)); p.look((me ? 0 : 180) + 18 * k * (me ? -1 : 1)); return p; });
     this.mark = s.add('mark0', { visible: false });
     this.shade = s.add('shade', { visible: false });
     s.add('tape');
@@ -128,7 +127,7 @@ export class Court {
     if (!at) { for (const p of this.trail) p.visible = false; return; }
     this.ball.x = at.x; this.ball.y = at.y; this.ball.z = at.z;
     const over = Math.abs(at.x) < WIDE + 0.02 && Math.abs(at.z) < LONG + 0.02 && at.y > TABLE - 0.02, high = at.y - (over ? TABLE : 0);
-    this.shade.x = at.x; this.shade.z = at.z; this.shade.y = over ? TABLE + 0.006 : 0.012;
+    this.shade.x = at.x; this.shade.z = at.z; this.shade.y = over ? TABLE + 0.006 : 0.03;
     this.shade.scale(0.046 + Math.min(0.05, high * 0.035), 1, 0.046 + Math.min(0.05, high * 0.035));
     for (let i = 0; i < TRAIL; i++) {
       const p = this.trail[i], back = t - (i + 1) * 0.013;
@@ -157,6 +156,13 @@ export class Court {
   bow(side: number): void { this.men[side].at(0, this.me ? 2.0 : -2.0); this.men[side].face = this.me ? 0 : 180; this.men[1 - side].at(1.9, side ? -2.3 : 2.3); }
 
   private look(dt: number): void {
+    if (this.drift) {
+      // Behind the menus: from the corner, going slowly to and fro.
+      const w = Math.sin(this.time * 0.16);
+      this.stage.view.fov = 42;
+      this.stage.view.look({ x: 2.1 + 0.3 * w, y: 4.1, z: -8.4 }, { x: 0.1, y: -0.35, z: 0 });
+      return;
+    }
     const s = this.stage, one = this.how === 'one';
     for (let i = 0; i < (one ? 1 : 2); i++) {
       // The upper half belongs to side 1.
@@ -164,10 +170,9 @@ export class Court {
       // Eased twice and only a little, so that the table hardly moves.
       const want = this.men[side].thing.x * 0.3, e = dt ? Math.min(1, dt * 2.2) : 1;
       c.z += (want - c.z) * e; c.x += (c.z - c.x) * Math.min(1, e * 1.5);
-      const wave = this.drift ? Math.sin(this.time * 0.2) * 1.5 + this.sideways : 0;
-      v.fov = one ? 45 : 39;
-      const x = c.x + wave, y = one ? 3.3 : 3.0, z = one ? -6.3 : -5.5, down = one ? 0.45 : 0.62;
-      v.look({ x, y, z: z * k }, { x: x * 0.55, y: down, z: (one ? 0.35 : 0.1) * k });
+      v.fov = one ? 42 : 45;
+      const x = c.x, y = one ? 4.3 : 3.7, z = one ? -5.9 : -4.6, down = one ? 0.62 : 0.66;
+      v.look({ x, y, z: z * k }, { x: x * 0.55, y: down, z: (one ? -0.1 : -0.15) * k });
       v.roll = this.how === 'face' && side === 1 ? 180 : 0;
     }
   }
