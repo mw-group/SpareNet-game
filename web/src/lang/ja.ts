@@ -779,4 +779,6 @@ export const ja: Texts = {
   'adminOps.voucherUsed': 'クーポン使用',
   'adminOps.voucherCancelled': 'クーポン取り消し',
   'player.seeAllSaved': 'すべて見る（{n}）',
+  'layouts.favorites': 'お気に入り',
+  'layouts.history': '履歴',
 };

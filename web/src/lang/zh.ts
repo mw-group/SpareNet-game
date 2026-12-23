@@ -779,4 +779,6 @@ export const zh: Texts = {
   'adminOps.voucherUsed': '使用代金券',
   'adminOps.voucherCancelled': '作废代金券',
   'player.seeAllSaved': '全部（{n}）',
+  'layouts.favorites': '收藏',
+  'layouts.history': '玩过',
 };

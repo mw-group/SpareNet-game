@@ -778,6 +778,8 @@ export const en = {
   'adminOps.voucherUsed': 'Voucher used',
   'adminOps.voucherCancelled': 'Voucher cancelled',
   'player.seeAllSaved': 'See all ({n})',
+  'layouts.favorites': 'Favorites',
+  'layouts.history': 'History',
 };
 
 export type Key = keyof typeof en;

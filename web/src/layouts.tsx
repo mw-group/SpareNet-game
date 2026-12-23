@@ -1,7 +1,7 @@
 // The two frames of the site: the player frame (top bar, bottom tabs on phones) and the
 // console frame (side menu) shared by the creator studio and the company admin.
 
-import {
+import { History, Heart,
   ChevronRight, Compass, Gamepad2, Home, Images, LayoutGrid, Menu, Palette, Search, ShieldCheck, SlidersHorizontal,
   Sparkles, Trophy, Users, Wallet, X, type LucideIcon,
 } from 'lucide-react';
@@ -189,6 +189,8 @@ export function PlayerShell({ children }: { children: ReactNode }) {
     { to: '/', label: t('common.home'), icon: Home },
     { to: '/browse', label: t('layouts.browse'), icon: Compass },
     { to: '/rank', label: t('layouts.rankings'), icon: Trophy },
+    { to: '/favorites', label: t('layouts.favorites'), icon: Heart },
+    { to: '/history', label: t('layouts.history'), icon: History },
   ];
   const on = (to: string) => (to === '/' ? path === '/' : path.startsWith(to));
   const search = (e: React.FormEvent) => { e.preventDefault(); navigate('/browse' + (query.trim() ? '?q=' + encodeURIComponent(query.trim()) : '')); };

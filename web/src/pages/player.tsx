@@ -529,7 +529,7 @@ type BuildState = 'checking' | 'ready' | 'missing';
 // online they live on their own domain, given at build time as VITE_PLAY_ORIGIN.
 const PLAY = ((import.meta.env.VITE_PLAY_ORIGIN as string | undefined) ?? '/play').replace(/\/+$/, '');
 
-function Player({ game, onScore, onGate }: { game: Game; onScore: () => void; onGate: () => void }) {
+function Player({ game, onScore, onGate, favorite }: { game: Game; onScore: () => void; onGate: () => void; favorite?: { on: boolean; toggle: () => void } }) {
   const t = useT();
   const { me, signIn, reload: reloadMe } = useSession();
   const frame = useRef<HTMLIFrameElement>(null);
@@ -747,7 +747,14 @@ function Player({ game, onScore, onGate }: { game: Game; onScore: () => void; on
               <Button size="sm" onClick={() => copyText(room.code, t('player.roomCodeCopied'))}>{t('player.copyRoomCode')}</Button>
             </span>
           ) : <span className="truncate text-[13px] text-mute">{portrait ? t('common.portrait') : t('common.landscape')} · {t('player.keyboardMouseTouchAnd')}</span>}
-          <IconButton label={t('player.fullScreen')} onClick={enterFull}><Maximize size={19} /></IconButton>
+          <span className="flex shrink-0 items-center">
+            {favorite && (
+              <IconButton label={favorite.on ? t('player.saved2') : t('player.save')} aria-pressed={favorite.on} onClick={favorite.toggle} className={favorite.on ? 'text-pri hover:text-pri' : undefined} data-favorite-heart>
+                <Heart size={19} fill={favorite.on ? 'currentColor' : 'none'} />
+              </IconButton>
+            )}
+            <IconButton label={t('player.fullScreen')} onClick={enterFull}><Maximize size={19} /></IconButton>
+          </span>
         </div>
       )}
       {manual && <ManualDialog id={game.id} onClose={closeManual} />}
@@ -888,7 +895,7 @@ export function GamePage({ id }: { id: string }) {
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
       <div className="min-w-0">
         {!listed && <div className="mb-3 rounded-2xl border border-warn/40 bg-warn/10 px-4 py-3 text-[14px] text-warn">{t('player.onlyYouAndThe')}</div>}
-        <Player game={game} onScore={() => setScored((n) => n + 1)} onGate={page.reload} />
+        <Player game={game} onScore={() => setScored((n) => n + 1)} onGate={page.reload} favorite={listed ? { on: state.favorite, toggle: () => { void toggle('favorite'); } } : undefined} />
         <div className="mt-3 hidden sm:block"><AdSlot place="game-below" size="728x90" /></div>
         <div className="mt-3 sm:hidden"><AdSlot place="game-below" size="320x50" /></div>
         <div className="mt-4 flex flex-wrap items-start justify-between gap-3">
