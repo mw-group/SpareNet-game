@@ -62,6 +62,8 @@ const TEXT = {
   title: { ja: 'ぜんまいピヨ', en: 'Clockwork Chick', zh: '发条小鸡' },
   tagline: { ja: 'おそうじの時間までに、オルゴールへ帰ろう。', en: 'Get home to the music box before cleaning time.', zh: '赶在大扫除之前，回到八音盒。' },
   keys: { ja: '移動：矢印 / WASD　ジャンプ・滑空：Space　ドスン：J / ↓（空中）', en: 'Move: arrows / WASD   Jump and glide: Space   Pound: J, or down in the air', zh: '移动：方向键 / WASD　跳跃、滑翔：空格　下砸：J，或空中按下' },
+  pad: { ja: '移動：左スティック　ジャンプ・滑空：X　ドスン：A', en: 'Move: left stick   Jump and glide: X   Pound: A', zh: '移动：左摇杆　跳跃、滑翔：X　下砸：A' },
+  touch: { ja: '左のスティックで移動、右のボタンでジャンプ・滑空・ドスン', en: 'Stick on the left to move, buttons on the right to jump, glide and pound', zh: '左边摇杆移动，右边按钮跳跃、滑翔、下砸' },
   locked: { ja: 'まだ行けない', en: 'Locked', zh: '尚未开放' },
   best: { ja: '最高', en: 'Best', zh: '最高' },
   paused: { ja: 'ひとやすみ', en: 'Paused', zh: '暂停' },
@@ -731,6 +733,12 @@ function keyIcon(ctx: Ctx, x: number, y: number, layer: number, on: boolean, siz
 
 // ───────── Title ─────────
 
+/** A line of help that names what the player has in the hands: keys, a gamepad or fingers; it changes with it at any time. */
+function follow(ctx: Ctx, line: Actor, texts: Record<'keys' | 'pad' | 'touch', Record<Lang, string>>, lang: Lang): void {
+  let is = '';
+  ctx.world.spawn({ x: 0, y: 0, update() { const now = ctx.input.device; if (now !== is && line.alive) { is = now; line.setText(texts[now][lang]); } } });
+}
+
 function enterTitle(ctx: Ctx, raw?: unknown): void {
   const lang = langOf(ctx), progress = loadProgress(ctx), wall = backdrop(ctx, 0), chick = new Chick(ctx);
   warmSounds(ctx);
@@ -742,7 +750,7 @@ function enterTitle(ctx: Ctx, raw?: unknown): void {
     gradient: ['#fff7c2', '#ffb42e'], outline: { color: '#b92a38', width: 10 }, shadow: { color: '#4e0f22', dy: -7, blur: 2 },
   });
   label(ctx, 0, 110, TEXT.tagline[lang], 22, PAL.text);
-  label(ctx, 0, -246, TEXT.keys[lang], 18, PAL.text);
+  follow(ctx, label(ctx, 0, -246, TEXT.keys[lang], 18, PAL.text), { keys: TEXT.keys, pad: TEXT.pad, touch: TEXT.touch }, lang);
 
   const asked = (raw as { level?: number } | undefined)?.level, x = (i: number): number => (i - (LEVELS.length - 1) / 2) * 130;
   const menu = new Menu(ctx, LEVELS.map((_, i) => ({
@@ -1197,13 +1205,14 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   const pauseButton = plate('round', W / 2 - 44, TOP, 52, 52, 41);
   pin(W / 2 - 51, TOP, 42, rect(6, 20, PAL.text, 2));
   pin(W / 2 - 37, TOP, 42, rect(6, 20, PAL.text, 2));
-  pauseButton.onTap(() => {
+  const pause = (): void => {
     if (mode !== 'play') return;
     void ctx.ui.dialog({ title: TEXT.paused[lang], text: LEVEL_NAMES[data.level][lang], buttons: [TEXT.resume[lang], TEXT.restart[lang], TEXT.toTitle[lang]] }).then((i) => {
       if (i === 1) ctx.goto('play', { level: data.level } satisfies PlayData);
       if (i === 2) ctx.goto('title', { level: data.level });
     });
-  });
+  };
+  pauseButton.onTap(pause);
   const banner = ctx.ui.text({ anchor: 'center', dy: 120, text: LEVEL_NAMES[data.level][lang], size: 54, gradient: ['#fff7c2', '#ffb42e'], ...inked(54) });
   let bannerRun = 0;
   const announce = (text: string): void => {
@@ -1653,6 +1662,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     x: 0, y: 0,
     update(_self: Actor, dt: number) {
       t += dt;
+      if (ctx.input.pressed('pause')) pause();
       if (mode === 'play') elapsed += dt;
       invuln -= dt;
       stun -= dt;
@@ -1717,12 +1727,13 @@ export default defineGame({
     move: { kind: 'stick', label: 'Move', keys: 'both' },
     pound: { kind: 'button', label: 'Pound', keys: ['KeyJ', 'KeyX', 'Enter'] },
     jump: { kind: 'button', label: 'Jump', keys: ['Space', 'KeyZ'] },
+    pause: { kind: 'button', label: 'II', keys: ['Escape', 'KeyP'] },
   },
   start: 'title',
   scenes: {
     // Menus are tapped directly, so the touch pads would only cover them.
     title: { enter: enterTitle, controls: 'none' },
-    play: { enter: enterPlay },
+    play: { enter: enterPlay, controls: ['move', 'pound', 'jump'] },
     result: { enter: enterResult, controls: 'none' },
   },
 });
