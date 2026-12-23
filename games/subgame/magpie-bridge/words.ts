@@ -48,5 +48,6 @@ export const WORDS: Record<string, Line> = {
   paused: ['Paused', 'ひとやすみ', '暂停'],
   resume: ['Continue', 'つづける', '继续'],
   keys: ['Arrow keys move and turn, Space drops,\nC calls the moon', '矢印キーで移動と回転、スペースで落とす、\nCで月', '方向键移动和旋转，空格直接落下，\nC 键使用月亮'],
+  pad: ['Stick moves the stones, A turns,\nX drops, B calls the moon', 'スティックで移動、Aで回転、\nXで落とす、Bで月', '摇杆移动，A 旋转，\nX 直接落下，B 使用月亮'],
   touch: ['Slide to move, tap to turn,\nflick down to drop', 'スライドで移動、タップで回転、\n下にはじいて落とす', '左右滑动移动，点一下旋转，\n向下一划直接落下'],
 };

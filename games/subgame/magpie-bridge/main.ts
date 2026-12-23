@@ -104,12 +104,14 @@ export default defineGame({
     fonts: { sign: 'sign.ttf', 'sign-zh': 'sign-zh.ttf', body: 'body.ttf' },
   },
   actions: {
-    left: { kind: 'button', label: '◀', keys: ['ArrowLeft', 'KeyA'] },
-    right: { kind: 'button', label: '▶', keys: ['ArrowRight', 'KeyD'] },
-    down: { kind: 'button', label: '▼', keys: ['ArrowDown', 'KeyS'] },
+    // On a gamepad the first three get A, X and B; the stick moves.
     turn: { kind: 'button', label: '⟳', keys: ['ArrowUp', 'KeyW', 'KeyX'] },
     drop: { kind: 'button', label: '⤓', keys: ['Space'] },
     moon: { kind: 'button', label: '☽', keys: ['KeyC', 'ShiftLeft'] },
+    left: { kind: 'button', label: '◀', keys: ['ArrowLeft', 'KeyA'] },
+    right: { kind: 'button', label: '▶', keys: ['ArrowRight', 'KeyD'] },
+    down: { kind: 'button', label: '▼', keys: ['ArrowDown', 'KeyS'] },
+    slide: { kind: 'stick', label: '◀▶' },
   },
   start: 'title',
   // The game draws its own buttons under the river, so the engine's pads stay hidden.

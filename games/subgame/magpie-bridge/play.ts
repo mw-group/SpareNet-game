@@ -445,6 +445,10 @@ export function playScene(ctx: Ctx, data?: unknown): void {
     const p = ctx.input.pointer;
     let holding = '';
     for (const name of ['left', 'right', 'down']) if (ctx.input.down(name)) holding = name;
+    if (ctx.input.device === 'pad') {
+      const st = ctx.input.stick('slide');
+      if (st.y < -0.6) holding = 'down'; else if (Math.abs(st.x) > 0.5) holding = st.x < 0 ? 'left' : 'right';
+    }
     for (const name of ['turn', 'drop', 'moon']) if (ctx.input.pressed(name)) act(name);
     const over = pads.find((q) => Math.abs(p.x - q.x) < q.w / 2 + 5 && Math.abs(p.y - PADS_Y) < 64);
     if (p.pressed) {
@@ -528,10 +532,9 @@ export function playScene(ctx: Ctx, data?: unknown): void {
       y -= 96;
     }
     if (tip) { y -= 74; p.text(0, y, s.say(tip), 28, INK); }
-    // How to play, by finger and by keys.
+    // How to play, for whatever the player holds.
     if (stageNo <= 1) {
-      p.text(0, y - 96, s.say('touch'), 24, GREY);
-      p.text(0, y - 178, s.say('keys'), 24, GREY);
+      p.text(0, y - 130, s.say(ctx.input.device), 31, INK);
     }
     p.button(0, -height / 2 + 76, 320, 92, s.say('go'), ROSE, 'go', () => {
       p.close();
