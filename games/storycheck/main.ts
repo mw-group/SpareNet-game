@@ -25,6 +25,29 @@ export default defineGame({
         s.clear();
         await s.say(picked === 1 ? 'You went right.' : 'You did not go right.');
         ctx.platform.event('done', { busy: s.busy });
+
+        // Second part: the paged panel, the list, the places to save in and the log.
+        const long = [
+          'The ferry left the pier at half past six, when the fog still lay on the water and the gulls had not yet made up their minds about the day.',
+          '',
+          'Nobody on board had asked for the letter. It was simply there, under the sugar bowl, addressed in a hand that none of them knew, and it grew heavier the longer it was left unopened.',
+          '',
+          '渡船在六点半离开码头，雾还压在水面上。没有人要过那封信，它就放在糖罐下面，信封上的字迹谁也不认识，越是不拆，越是觉得沉。',
+          '',
+          '手紙は砂糖つぼの下にあった。だれも頼んでいないのに、そこにあった。開けないでいるほど、重くなっていくようだった。',
+          '',
+          'By noon the cook had read it twice, the deckhand had read it once and pretended he had not, and the captain had put it in the drawer where she kept things that were going to matter later.',
+        ].join('\n');
+        await s.read(long + '\n\n' + long, { title: 'The letter under the sugar bowl' });
+        ctx.platform.event('read', { busy: s.busy });
+        const places = s.slots<{ chapter: number }>(3);
+        places.put(1, 'Chapter 2, the inn', { chapter: 2 });
+        const where = await s.pickSlot(places, { title: 'Load', back: 'Back', none: 'Empty', empty: 'dead' });
+        ctx.platform.event('slot', { where, chapter: places.get(where)?.data.chapter ?? null, log: s.log.length });
+        const menu = await s.pick(['One', 'Two', 'Three', 'Four', 'Five', 'Six'], { title: 'Six rows', back: 'Back' });
+        ctx.platform.event('menu', { menu });
+        await s.showLog({ title: 'Log' });
+        ctx.platform.event('logged', { busy: s.busy });
       },
     },
   },

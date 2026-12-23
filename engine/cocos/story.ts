@@ -1,8 +1,8 @@
 // Cocos implementation of the story module.
 // Built from the core's own UI items and actors, so it ports to another base engine unchanged.
 
-import type { UIBar, UIText } from '../api/core';
-import type { Line, Story, StoryOpts } from '../api/story';
+import type { UIBar, UIItem, UIText } from '../api/core';
+import type { Line, Said as Logged, Slot, Slots, Story, StoryOpts } from '../api/story';
 import { registerModule, type ActorImpl, type Runtime } from './runtime';
 
 type Said = { text: string; name?: string; portrait?: string | null; side?: 'left' | 'right' };
@@ -20,7 +20,11 @@ function create(rt: Runtime, opts: StoryOpts = {}) {
   let box: UIBar | null = null, nameText: UIText | null = null, bodyText: UIText | null = null, more: UIText | null = null;
   const portraits: Record<'left' | 'right', ActorImpl | null> = { left: null, right: null };
   let line: { chars: string[]; shown: number; done: () => void } | null = null;
-  let choice: { rows: { bar: UIBar; text: UIText; y: number }[]; rowW: number; rowH: number; done: (i: number) => void } | null = null;
+  let choice: { rows: { bar: UIBar; text: UIText; y: number }[]; rowW: number; rowH: number; done: (i: number) => void; back: number; dead: boolean[]; extra: UIItem[] } | null = null;
+  // The paged panel of read() and showLog().
+  let book: { pages: string[]; at: number; body: UIText; foot: UIText; items: UIItem[]; done: () => void } | null = null;
+  let log: Logged[] = [];
+  const remember = (name: string | undefined, text: string) => { log.push(name ? { name, text } : { text }); if (log.length > 200) log.shift(); };
   // The press that answered a choice or closed a line must not also act on what comes next.
   let swallow = false;
 
@@ -62,6 +66,7 @@ function create(rt: Runtime, opts: StoryOpts = {}) {
   }
 
   function start(said: Said): Promise<void> {
+    remember(said.name, said.text);
     ensure();
     showBox(true);
     if (said.portrait !== undefined) setPortrait(said.side ?? 'left', said.portrait);
@@ -82,8 +87,94 @@ function create(rt: Runtime, opts: StoryOpts = {}) {
   function endChoice() {
     if (!choice) return;
     for (const r of choice.rows) { r.bar.remove(); r.text.remove(); }
+    for (const item of choice.extra) item.remove();
     choice = null;
   }
+
+  // Rows to pick from, used by choose (above the box) and by pick (over the whole screen).
+  function rowsOf(labels: string[], middle: number, room: number, dead: boolean[] = []) {
+    const gap = Math.round(size * 0.5);
+    const rowH = Math.min(Math.round(size * 2.4), Math.floor((room - (labels.length - 1) * gap) / labels.length));
+    const rowW = Math.min(boxW, Math.round(W * 0.78));
+    const total = labels.length * rowH + (labels.length - 1) * gap;
+    const rows = labels.map((label, i) => {
+      const y = middle + total / 2 - rowH / 2 - i * (rowH + gap);
+      return {
+        y,
+        bar: ui.bar({ anchor: 'center', dy: y, width: rowW, height: rowH, color: dead[i] ? '#22284af2' : '#2b3566f2', value: 1 }),
+        text: ui.text({ anchor: 'center', dy: y, text: label, size: Math.round(Math.min(size * 0.95, rowH * 0.42)), color: dead[i] ? '#8088a8' : ink, font }),
+      };
+    });
+    return { rows, rowW, rowH };
+  }
+
+  // How many rows of text a paragraph takes, by a careful guess: wide letters (Chinese, Japanese, Korean)
+  // count as one letter size, the others as a good half. Guessing high only leaves a page a little emptier.
+  const wide = (ch: string) => (ch.codePointAt(0)! >= 0x2e80 ? 1 : ch === ' ' ? 0.35 : /[A-Z0-9MWmw]/.test(ch) ? 0.68 : 0.56);
+  function paginate(text: string, perRow: number, rowsPerPage: number): string[] {
+    const pages: string[] = [];
+    let page: string[] = [], used = 0;
+    // A page neither begins nor ends with an empty row.
+    const flush = () => { const text = page.join('\n').replace(/^\n+|\n+$/g, ''); if (text) pages.push(text); page = []; used = 0; };
+    for (const para of text.replace(/\r/g, '').split('\n')) {
+      if (!para && !page.length) continue;
+      // Cut the paragraph into rows the way the label will, roughly: at a space when there is one.
+      const rows: string[] = [];
+      let row = '', w = 0, lastSpace = -1;
+      for (const ch of Array.from(para)) {
+        const cw = wide(ch);
+        if (w + cw > perRow && row) {
+          if (lastSpace > 0 && ch !== ' ') { rows.push(row.slice(0, lastSpace)); row = row.slice(lastSpace + 1); w = Array.from(row).reduce((s, c) => s + wide(c), 0); }
+          else { rows.push(row); row = ''; w = 0; }
+          lastSpace = -1;
+          if (ch === ' ') continue;
+        }
+        if (ch === ' ') lastSpace = row.length;
+        row += ch; w += cw;
+      }
+      rows.push(row);
+      // A paragraph stays whole on a page when it fits; a longer one runs on to the next page.
+      if (used + rows.length > rowsPerPage && rows.length <= rowsPerPage) flush();
+      const glue = /[\u2e80-\uffff]/.test(para) ? '' : ' ';
+      let piece: string[] = [];
+      for (const r of rows) {
+        if (used >= rowsPerPage) { if (piece.length) page.push(piece.join(glue)); piece = []; flush(); }
+        piece.push(r); used++;
+      }
+      page.push(piece.join(glue));
+    }
+    flush();
+    return pages.length ? pages : [''];
+  }
+
+  function openBook(text: string, title: string | undefined, atEnd: boolean): Promise<void> {
+    const panelW = W - margin * 2, panelH = H - margin * 2;
+    const titleH = title ? Math.round(size * 1.6) : 0, footH = Math.round(size * 1.3);
+    const perRow = ((panelW - pad * 2) / size) * 0.94;
+    const rowsPerPage = Math.max(2, Math.floor((panelH - pad * 2 - titleH - footH) / Math.round(size * 1.2)));
+    const pages = paginate(text, perRow, rowsPerPage);
+    const items: UIItem[] = [ui.bar({ anchor: 'center', width: panelW, height: panelH, color: opts.color ?? '#101425f5', value: 1 })];
+    if (title) items.push(ui.text({ anchor: 'top-left', dx: margin + pad, dy: -(margin + pad), text: title, size: Math.round(size * 0.95), color: opts.nameInk ?? '#ffd54a', font, align: 'left' }));
+    const body = ui.text({ anchor: 'top-left', dx: margin + pad, dy: -(margin + pad + titleH), text: '', size, color: ink, font, align: 'left', width: panelW - pad * 2 });
+    const foot = ui.text({ anchor: 'bottom-right', dx: -margin - pad, dy: margin + Math.round(pad * 0.5), text: '', size: Math.round(size * 0.7), color: ink, font });
+    items.push(body, foot);
+    return new Promise((done) => {
+      book = { pages, at: atEnd ? pages.length - 1 : 0, body, foot, items, done };
+      turn(0);
+      swallow = true;
+    });
+  }
+  function turn(by: number) {
+    if (!book) return;
+    const at = book.at + by;
+    if (at >= book.pages.length) { const b = book; book = null; for (const item of b.items) item.remove(); swallow = true; b.done(); return; }
+    book.at = Math.max(0, at);
+    book.body.set(book.pages[book.at]);
+    book.foot.set(`${book.at + 1} / ${book.pages.length}  ▼`);
+  }
+
+  const two = (n: number) => (n < 10 ? '0' + n : '' + n);
+  const stamp = (at: number) => { const d = new Date(at); return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())} ${two(d.getHours())}:${two(d.getMinutes())}`; };
 
   const api: Story = {
     async say(lines) {
@@ -100,25 +191,49 @@ function create(rt: Runtime, opts: StoryOpts = {}) {
         bodyText!.set(said.text);
         line = null;
       }
-      const rowH = Math.round(size * 2.4), rowW = Math.min(boxW, Math.round(W * 0.78)), gap = Math.round(size * 0.5);
-      const total = list.length * rowH + (list.length - 1) * gap;
       // The answers sit in the space above the box.
       const middle = (margin + boxH) / 2 + (prompt !== undefined ? 0 : -boxH / 4);
-      const rows = list.map((label, i) => {
-        const y = middle + total / 2 - rowH / 2 - i * (rowH + gap);
-        return {
-          y,
-          bar: ui.bar({ anchor: 'center', dy: y, width: rowW, height: rowH, color: '#2b3566f2', value: 1 }),
-          text: ui.text({ anchor: 'center', dy: y, text: label, size: Math.round(size * 0.95), color: ink, font }),
-        };
-      });
-      const picked = await new Promise<number>((done) => { choice = { rows, rowW, rowH, done }; });
+      const made = rowsOf(list, middle, H);
+      const picked = await new Promise<number>((done) => { choice = { ...made, done, back: -1, dead: [], extra: [] }; });
       endChoice();
       showBox(false);
+      remember(undefined, '> ' + list[picked]);
       return picked;
     },
-    get busy() { return !!line || !!choice; },
+    get busy() { return !!line || !!choice || !!book; },
     clear() { setPortrait('left', null); setPortrait('right', null); },
+
+    async pick(options, o = {}) {
+      const labels = options.slice(0, 6), dead = (o.dead ?? []).slice(0, labels.length);
+      if (o.back !== undefined) labels.push(o.back);
+      const extra: UIItem[] = [ui.bar({ anchor: 'center', width: W, height: H, color: '#060814d9', value: 1 })];
+      const titleH = o.title ? Math.round(size * 2.2) : 0;
+      if (o.title) extra.push(ui.text({ anchor: 'top', dy: -(margin + Math.round(size * 0.6)), text: o.title, size: Math.round(size * 1.1), color: opts.nameInk ?? '#ffd54a', font }));
+      const made = rowsOf(labels, -titleH / 2, H - margin * 2 - titleH, dead);
+      swallow = true;
+      const picked = await new Promise<number>((done) => { choice = { ...made, done, back: o.back !== undefined ? labels.length - 1 : -1, dead, extra }; });
+      endChoice();
+      return picked;
+    },
+    read(text, o = {}) { return openBook(text, o.title, false); },
+    get log() { return log; },
+    setLog(list) { log = list.slice(-200).map((l) => (l.name ? { name: String(l.name), text: String(l.text) } : { text: String(l.text) })); },
+    showLog(o = {}) { return openBook(log.map((l) => (l.name ? `${l.name}: ${l.text}` : l.text)).join('\n\n'), o.title, true); },
+
+    slots<T>(count = 3, key = 'slot'): Slots<T> {
+      const save = rt.ctx.save;
+      return {
+        count,
+        get: (i) => save.get<Slot<T> | null>(`${key}.${i}`, null),
+        put: (i, label, data) => { if (i >= 0 && i < count) save.set(`${key}.${i}`, { label, at: Date.now(), data }); },
+        erase: (i) => save.set(`${key}.${i}`, null),
+      };
+    },
+    pickSlot(slots, o = {}) {
+      const found = Array.from({ length: Math.min(6, slots.count) }, (_, i) => slots.get(i));
+      const labels = found.map((s, i) => `${i + 1}   ` + (s ? `${s.label}   ${stamp(s.at)}` : o.none ?? '-'));
+      return api.pick(labels, { title: o.title, back: o.back, dead: o.empty === 'dead' ? found.map((s) => !s) : [] });
+    },
   };
 
   const buttons = () => opts.advance ?? Object.entries(rt.def.actions).filter(([, a]) => a.kind === 'button').map(([name]) => name);
@@ -136,7 +251,12 @@ function create(rt: Runtime, opts: StoryOpts = {}) {
         // UI items do not move with the camera; bring the pointer into screen coordinates.
         const cam = rt.ctx.camera, sx = (p.x - cam.x) * cam.zoom, sy = (p.y - cam.y) * cam.zoom;
         const hit = choice.rows.findIndex((r) => Math.abs(sx) <= choice!.rowW / 2 && Math.abs(sy - r.y) <= choice!.rowH / 2);
-        if (hit >= 0) { const done = choice.done; swallow = true; done(hit); }
+        if (hit >= 0 && !choice.dead[hit]) { const done = choice.done; swallow = true; done(hit === choice.back ? -1 : hit); }
+        return;
+      }
+      if (book) {
+        if (p.pressed) { const cam = rt.ctx.camera; turn((p.x - cam.x) * cam.zoom < -W / 6 && book.at > 0 ? -1 : 1); }
+        else if (pressed) turn(1);
         return;
       }
       if (!line) return;

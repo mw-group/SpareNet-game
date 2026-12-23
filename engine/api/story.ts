@@ -46,8 +46,56 @@ export interface Story {
   say(lines: Line | Line[]): Promise<void>;
   /** Offer two to four answers, with an optional line above them. Resolves to the index of the one picked. */
   choose(options: string[], prompt?: Line): Promise<number>;
-  /** Whether a line or a choice is on screen. */
+  /** Whether a line, a choice, a list or a page is on screen. */
   readonly busy: boolean;
   /** Take both portraits away. */
   clear(): void;
+
+  /**
+   * A list over the whole screen, for menus with up to six rows. Resolves to the index picked,
+   * or to -1 when the player took the `back` row (shown only when `back` is given).
+   * Rows named in `dead` are shown dimmed and cannot be picked.
+   */
+  pick(options: string[], opts?: { title?: string; back?: string; dead?: boolean[] }): Promise<number>;
+  /**
+   * Long text in a panel over the whole screen, page by page: a letter, a case file, a chapter opening.
+   * The text is cut into pages by the module; a blank line starts a new paragraph. Tapping the right
+   * part (or a button) turns forward, tapping the left part turns back; after the last page it closes.
+   */
+  read(text: string, opts?: { title?: string }): Promise<void>;
+  /** What was said so far, oldest first (the newest 200): lines read and answers picked. Plain data. */
+  readonly log: readonly Said[];
+  /** Put a log back, for example from a save. */
+  setLog(log: Said[]): void;
+  /** Show the log in the same paged panel, opened at its end. */
+  showLog(opts?: { title?: string }): Promise<void>;
+
+  /**
+   * Several places to save in, on top of ctx.save. `key` separates two sets in one game. Default count 3.
+   * Each place holds whatever plain data the game gives it, a label the game writes ("Chapter 2, the inn")
+   * and the moment it was written.
+   */
+  slots<T>(count?: number, key?: string): Slots<T>;
+  /**
+   * Let the player choose a place. Resolves to its index, or to -1 for `back`.
+   * With `empty: 'dead'` (for loading) empty places cannot be picked.
+   * `none` is the label of an empty place, default '-'. Asking before writing over a full one is the game's part.
+   */
+  pickSlot<T>(slots: Slots<T>, opts?: { title?: string; back?: string; none?: string; empty?: 'dead' | 'ok' }): Promise<number>;
+}
+
+export interface Said { name?: string; text: string }
+
+export interface Slot<T> {
+  label: string;
+  /** Milliseconds since 1970, as from Date.now(). */
+  at: number;
+  data: T;
+}
+
+export interface Slots<T> {
+  readonly count: number;
+  get(index: number): Slot<T> | null;
+  put(index: number, label: string, data: T): void;
+  erase(index: number): void;
 }
