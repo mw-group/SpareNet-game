@@ -105,6 +105,7 @@ export default defineGame({
   actions: {
     move: { kind: 'stick', label: 'Move', keys: 'both' },
     dash: { kind: 'button', label: 'Dash', keys: ['Space', 'Enter', 'KeyZ', 'ShiftLeft'] },
+    pause: { kind: 'button', label: 'Pause', keys: ['Escape', 'KeyP'] },
   },
   start: 'title',
   // One finger does everything, so the engine's own pads stay hidden.
