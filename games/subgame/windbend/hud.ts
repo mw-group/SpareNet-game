@@ -31,7 +31,7 @@ export class Hud {
     this.unit = write(ctx, x + 58, low - 10, 'km/h', 15, { ...LIGHT, layer: 72 });
     this.barBack = rect(ctx, x, low - 32, 190, 9, '#0f2a33b0', 71, 4);
     this.bar = rect(ctx, x, low - 32, 184, 5, COLORS.gold, 72, 2);
-    if (keys) this.hint = write(ctx, x, low + 58, keys(), w > 600 ? 19 : 16, { ...LIGHT, font: 'text', layer: 72, width: w - 20 });
+    if (keys) this.hint = write(ctx, x, low + 58, keys(), w > 600 ? 19 : 16, { ...LIGHT, font: 'text', layer: 72, align: 'center', width: ctx.input.device === 'touch' ? 330 : w - 20 }); // On a phone the buttons lie at both sides.
   }
   private set(a: Actor, key: string, text: string): void { if (this.seen[key] !== text) { this.seen[key] = text; a.setText(text); } }
 

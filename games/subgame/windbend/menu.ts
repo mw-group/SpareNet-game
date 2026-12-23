@@ -34,9 +34,11 @@ export const title: SceneDef = {
     p.text(x, 132, TEXT.title[l], size, { font: 'title', color: COLORS.cream, outline: { color: '#12333c', width: 10 }, shadow: { color: '#0a1d2466', dy: -5, blur: 4 } });
     p.text(x, 82, TEXT.sub[l], 15, { ...LIGHT, font: 'text', width: 420 });
     p.button(x, 24, 300, 62, TEXT.alone[l], () => ctx.goto('setup', 'one'), 'primary');
-    p.button(x, -48, 300, 54, TEXT.two[l], () => ctx.goto('setup', 'two'));
-    p.button(x, -114, 300, 54, TEXT.online[l], () => ctx.goto('lobby'));
-    p.button(x, -178, 220, 44, TEXT.help[l], () => ctx.goto('help'), 'small');
+    // A phone has room for one pair of hands: two on one screen need a keyboard or a gamepad.
+    const two = ctx.input.device !== 'touch' || ctx.input.pads > 0, y = two ? -114 : -48;
+    if (two) p.button(x, -48, 300, 54, TEXT.two[l], () => ctx.goto('setup', 'two'));
+    p.button(x, y, 300, 54, TEXT.online[l], () => ctx.goto('lobby'));
+    p.button(x, y - 64, 220, 44, TEXT.help[l], () => ctx.goto('help'), 'small');
     if (net(ctx).invited && !net(ctx).room) ctx.time.after(0.05, () => ctx.goto('lobby'));
   },
   update(_ctx, dt) {
