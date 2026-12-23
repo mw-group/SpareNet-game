@@ -52,6 +52,12 @@ export const MUSIC: Record<string, string> = {
   road: 'sfx/road.mp3',
   fight: 'sfx/fight.mp3',
   boss: 'sfx/boss.mp3',
+  town: 'sfx/town.mp3',
+  still: 'sfx/still.mp3',
+  city: 'sfx/city.mp3',
+  mountain: 'sfx/mountain.mp3',
+  last: 'sfx/last.mp3',
+  firstsnow: 'sfx/firstsnow.mp3',
 };
 
 /** Sounds that come often and so exist in several variants: name1, name2 and so on. */

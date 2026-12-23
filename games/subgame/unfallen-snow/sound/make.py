@@ -103,6 +103,7 @@ def wire(kind,n,variation):
         'pick':(.50,.139,.73,.000052,.109),
         'pizz':(.265,.26,.62,.00010,.225),
         'bass':(.515,.144,.69,.000064,.159),
+        'wool':(1.57,.36,1.48,.00004,.246),
         'glass':(1.68,.22,1.18,.0008,.185)
     }[kind]
     life = decay*(245/f)**.26*U(.94,1.06)
@@ -115,6 +116,10 @@ def wire(kind,n,variation):
         b = k*(1+stiff*k*k)**.5
         level = np.sin(k*pos*np.pi)/np.sin(pos*np.pi)/k**tilt
         level *= U(.83,1.16)/(1+(k*f/(1750 if kind=='felt' else 3500))**2)
+        if kind=='wool' and f<220:
+            # Give the stopped strings a quiet soundboard resonance near
+            # middle C. It carries the bass line through small speakers.
+            level *= .86+.75*np.exp(-((k*f-315)/127)**2)
         # Stop expensive high harmonics once they are below -94 dB.
         rate = (1+loss*(k-1)**1.48)/life
         stop = min(len(t),frames(11/rate))
@@ -128,11 +133,13 @@ def wire(kind,n,variation):
     s = t[:frames(.124)]
     x[:len(s)] += (noise(s,1380,1030)*(.105 if kind!='felt' else .061)
                    +.26*sin(TAU*188*s)+.14*sin(TAU*367*s))*exp(-53*s)
+    if kind=='wool':
+        return x*window(t,.039,.16)
     return x*window(t,.005 if kind in ('felt','bass') else .0022,.075)
 
 def pluck(kind,n,duration):
     x = wire(kind,n,int(rng.integers(3)))
-    release = dict(felt=.52,silk=.32,pick=.13,bass=.16,pizz=.085,glass=.6)[kind]
+    release = dict(wool=.78,felt=.52,silk=.32,pick=.13,bass=.16,pizz=.085,glass=.6)[kind]
     end = frames(duration+release)
     if end>=len(x): return x
     y = x[:end].copy()
@@ -145,6 +152,7 @@ def sing(kind,n,duration,from_note=None):
     # chamber strings, and a small, breath-driven free reed.
     f = hz(n)
     attack,release,vib,air = {
+        'reply':(.16,.28,.0036,.061),
         'hum':(.126,.22,.0046,.052),'pipe':(.079,.17,.0037,.097),
         'bow':(.14,.26,.0045,.075),'reed':(.056,.135,.002,.034),
         'cello':(.102,.19,.004,.075)
@@ -158,12 +166,16 @@ def sing(kind,n,duration,from_note=None):
     step = (1 + drift + scoop*exp(-t/(.34*attack)) + U(-.0016,.0016))
     phase = (np.cumsum(step,dtype=np.float64)*(TAU*f/SR)).astype(F)
     x = np.zeros_like(t)
-    count = {'hum':10,'pipe':9,'reed':15,'bow':18,'cello':23}[kind]
+    count = {'reply':12,'hum':10,'pipe':9,'reed':15,'bow':18,'cello':23}[kind]
     for k in range(1,min(count+1,int(9300/f)+1)):
         h = k*f
         if kind=='hum':
             w = (1.2*np.exp(-((h-282)/208)**2)+.35*np.exp(-((h-830)/230)**2)
                  +.23*np.exp(-((h-2150)/410)**2)+.11)/k**.91
+        elif kind=='reply':
+            # A slightly more open vowel, with air escaping between notes.
+            w = (.83*np.exp(-((h-415)/255)**2)+.55*np.exp(-((h-1030)/285)**2)
+                 +.17*np.exp(-((h-2650)/470)**2)+.14)/k**1.04
         elif kind=='pipe':
             w = (1,.30,.21,.086,.06,.037,.022,.012,.008)[k-1]
         elif kind=='reed':
@@ -220,9 +232,13 @@ def drum(kind,v):
 
 # bar counts, beats per bar and quarter notes per minute
 FORM = dict(title=(24,3,67.5),home=(28,4,80),uneasy=(18,4,60),
-            road=(36,4,96),fight=(40,4,120),boss=(48,3,90))
+            road=(36,4,96),fight=(40,4,120),boss=(48,3,90),
+            town=(42,3,90),still=(20,4,60),city=(28,4,840/11),
+            mountain=(40,3,80),last=(52,3,90),firstsnow=(24,3,1080/19))
 # Bass, then open inner voices. Slashes indicate the sounding bass note.
 HARMONY = {
+    'Bm/D':'D, F B D f','Gm':'G, D G B! d',
+    'Dm':'D, A D F! d','G/A':'A, G B D g','C7':'C! G B E g',
     'D':'D, A D F a','D9':'D, A E F d','D/F':'F, A D F a',
     'D/A':'A, F A d e','G':'G, D G B d','G6':'G, D G B e',
     'G7':'G, D B d f','G/B':'B, D G B d','G/D':'D, B D G d',
@@ -235,9 +251,9 @@ HARMONY = {
 }
 # D3 is 146.8 Hz. Keep bass between B1 and C#3 and spread chords above it.
 CHORD = {k:list(map(pitch,v.split())) for k,v in HARMONY.items()}
-PAN = dict(hum=-.035,pipe=.12,reed=-.19,cello=-.13,bow=.28,
+PAN = dict(wool=-.06,reply=.26,hum=-.035,pipe=.12,reed=-.19,cello=-.13,bow=.28,
            felt=-.23,silk=.31,pick=-.29,pizz=.22,bass=0,glass=.38)
-SUSTAIN = ('hum','pipe','reed','bow','cello')
+SUSTAIN = ('reply','hum','pipe','reed','bow','cello')
 
 class Score(Stage):
     def __init__(self,name):
@@ -518,6 +534,253 @@ def boss(s):
     s.bell(30,1.5,'B',3.2,.139,.36)
 
 
+# A finger passed around a rim. Two nearly coincident modes beat slowly
+# against one another. The breath is local to the player, out at the sides.
+def halo(s,bar,beat,key,beats,vol,pan):
+    t = axis(beats*s.q)
+    f = hz(pitch(key))
+    p = TAU*f*t
+    x = (.7*sin(p+.19*sin(4*t))+.33*sin(p+TAU*U(.27,.56)*t)
+         +.15*sin(p*2.006)+.075*sin(p*3.004)+.087*noise(t,f*2,.52*f))
+    s.put((bar*s.meter+beat)*s.q,x*window(t,t[-1]*.46,t[-1]*.51),vol,pan)
+
+def town(s):
+    changes = ("D G7 B7 A D/F G6 G/A D "
+               "G6 D/F Em Bm G D/A A7 D As A "
+               "B7 Fm G D/F Em Bm G/A A "
+               "G7 A/G Fm B7 Em D/F G6 A "
+               "D G7 B7 A D/F G6 A7 D").split()
+    # Take the last eighth out of the call. The queue keeps moving.
+    cut = ("A d:1.5 -:.5|B:1.5 A F:.5|A:.5 B A:.5 d|c A:.5 -:.5 F:.5 G:.5|"
+           "A d:.5 f -:.5|B d A|G:.5 B A c:.5|d:1.5")
+    s.line(0,'reed',.55,cut,gate=.71)
+    s.line(3,'pizz',.44,"-:1.5 A:.5 D:.5 F:.5")
+    s.line(7,'silk',.56,"-:1.5 F:.5 G:.5 A:.5"
+        "|B:1.5 d:.5 B|A:.5 f d:1.5|G:.5 B d:.5 g|f:2 d:.5 B:.5|"
+        "d G:.5 B:1.5|A:.5 d f:.5 d|c:1.5 B:.5 A|F:2",12,.92)
+    s.line(9,'pipe',.39,"-:2 A|B:.5 G:.5 E G|F:1.5|-:1.5 G:.5 B|A:2|G:.5 A B:.5 c|d:1.8")
+    # The oars keep time through the two-bar break in the market.
+    s.line(15,'silk',.315,"-:1.5 A d:.5|E:1.5 -:.5 A|E:1.5 -:.5 G",12,pan=-.22)
+    s.line(16,'pizz',.62,"A d:1.5 -:.5|c -:.5 A:.5 F",gate=.75)
+    s.line(18,'felt',.57,"F:.5 B d:1.5|c:1.5 A F:.5|G:.5 A:.5 B d|A:2 F|"
+           "G B:.5 d B:.5|A F:.5 B:1.5|G:.5 B d:1.5|c:1.5",12)
+    s.line(18,'cello',.34,"D:2 F|A:2|G:1.5 D:1.5|F:2|E B:2|D:2 F|G:2 B|A:2")
+    s.line(25,'pipe',.54,"-:2 A:.5 B:.5|d:1.5 f:.5 g|e:1.5 c A:.5|"
+           "c:.5 A c:.5 f|d:2 B|G B:.5 d:1.5|f:1.5 d:.5 A|B d:.5 g f:.5|e:1.5 c")
+    s.line(26,'pick',.4,"B:2 G|A:.5 c A:.5 E|F:2|-:1.5 B:.5 A:.5 F:.5|G:2|A:2|G B:2|A:2",12)
+    s.line(34,'silk',.565,cut,12,.87)
+    s.line(35,'reed',.43,"-:1.5 G:.5 B|F:1.5 D:1.5|E:.5 A c:.5 A|F:2 A|"
+           "G:.5 B G:.5 E|G E:.5 A:1.5|F:1.6")
+    for i,key in enumerate(changes):
+        ch = CHORD[key]
+        j = (i if i<16 else i-18)%8
+        s.part(i,'bass',.52,ch,['0..-1-','0..1.-','0..-12','0...1-'][j%4]
+               if j!=7 else '0..---',gate=.7)
+        if i in (16,17): continue
+        # Six eighths rocking between twos and threes, with a pair of dry
+        # scissors (the brush and the wooden rim) at the end of a phrase.
+        s.part(i,'pizz',.33,ch,['--2-3-','-3--1-','--3--2','-23---'][j%4],gate=.67,pan=.42)
+        if j!=7:
+            s.part(i,'silk' if i<8 or 18<=i<26 else 'felt',.29,ch,
+                   ['1.3.2.','-12.3.','1.-32.','1.23.-'][j%4],gate=1.14,pan=-.36)
+            if i<18 or i>=26:
+                s.beat(i,'brush',.21,'---7--' if j%2 else '--5-6-',-.31)
+                s.beat(i,'seed',.13,'-5--4-' if j<4 else '-4-5-3',.35)
+        if j in (3,7):
+            s.beat(i,'stick',.147,'---6-4',.21)
+            s.beat(i,'brush',.135,'----7-',.21)
+    s.note(41,.53,'felt','A',2.58,.212,-.24)
+    s.line(41,'pizz',.32,"-:2 D:.5 F:.5")
+
+def still(s):
+    # A low thumb keeps the distances irregular. All the motion on the
+    # outside of the lamp is slower than a breath.
+    changes = ("D9 G7 D/F As B7 G6 Em D/A "
+               "G7 Fm E7 B7 G6 D/F Em As G/D D9 G/D D").split()
+    s.line(0,'wool',.428,"-:.75 A:1.25 d:2|-:1.5 e:1.7|B:2 A:1.5|")
+    s.line(3,'felt',.19,"-:2 E:1.5|F:2 -:.5 A|G:2.5",12,pan=.19)
+    s.line(5,'hum',.26,"- B:2|A:1.5 -:.5 G:1.6|F:2.2",gate=.98)
+    s.line(8,'wool',.44,"- D B:2|A:2.5 F|G:1.5 B:.5 d:2|-:1.5 B:1.8")
+    s.line(12,'hum',.249,"-:.5 d f:2 e:.5|B:1.5 d A:1.5|G:2 B:1.5|A:1.75 -:.75 c:1.2|d:2.5",gate=.97)
+    s.line(16,'wool',.41,"-:2 G:1.7|F A:2|B:1.5 -:.5 A:1.6|F:2.4")
+    for i,key in enumerate(changes):
+        ch = CHORD[key]
+        s.note(i,.11 if i%3==1 else 0,'wool',ch[0],3.7,.347,0)
+        s.note(i,[.34,1.15,.63,.24,1.87][i%5],'wool',ch[1],2.9,.226,.2)
+        # Let an upper string resonate after the low note dies away.
+        s.note(i,1.48 if i%2 else 2.12,'wool',ch[1]+12,2.24,.182,.08)
+        if i in (2,4,7,9,11,15,18):
+            s.note(i,2.77,'felt',ch[2],2.5,.145,-.25)
+        if i in (3,7,11,17):
+            s.note(i,1.3,'bow',ch[2],2.95,.122,.07)
+    for i,n in enumerate("a f a e f d e a f d".split()):
+        halo(s,i*2,-1.6,n,9,.104,(-1)**i*.8)
+        halo(s,i*2,1.9,'d' if i not in (1,3,7) else 'A',8,.084,(-1)**(i+1)*.7)
+
+def city(s):
+    # One lock every four bars. The upper manual works seven strokes in
+    # eight spaces. The lower line keeps moving through the empty space.
+    changes = ("Bm B/A G7 Fs Em Bm/D A/C F "
+               "D9 G7 B7 A G6 Fm E7 Fs "
+               "Dm C7 Gm As Bm B/A G7 D/F Em G6 Fs F").split()
+    subject = ("A d:1.5 e:.5 c|B:1.5 A:.5 F:2|G:.5 B A:.5 d:1.5 B:.5|c:3")
+    s.line(0,'felt',.55,subject,12,.91)
+    s.line(2,'cello',.37,"D:2 G:2|F:2 C:1.5|E B:1.5 G:.5 E|F:3|A E A:2|A+:2.7")
+    s.line(4,'glass',.31,"-:2 B d|f:2 d:2|e:2 c:1.5|A+:2",12)
+    s.line(8,'reed',.5,subject.replace('G:.5 B','F:.5 B')+"|d f:1.5 e:.5 d|c:1.5 B:.5 A F|G B:.5 A:1.5 e|c:2 B:1.5",gate=.93)
+    s.line(10,'bow',.29,"F:2 D:2|E:3|G:2 B:2|A:3|B:2 G:2|F:3.5")
+    s.line(16,'cello',.51,"A d:1.5 e:.5 f!|E G:1.5 B:.5 G|D G:1.5 B!:.5 A|E A:2.5")
+    s.line(16,'glass',.33,"-:2 A f!|e:2 d c!|B!:2 G:1.5|A:3",12)
+    s.line(20,'bow',.48,"f:2 d:1.5 c:.5|B:1.5 A:.5 F:2|G B:.5 A:.5 d:2|A:3 F|"
+           "G B d:1.5 e:.5|g:2 f:1.5 d:.5|c:2 B:2|A+:2.8")
+    s.line(22,'felt',.39,"-:2 G B|A F A:2|B G E:2|D:2 G B|F:2 B:2|A+:2 C F",12)
+    for i,key in enumerate(changes):
+        ch = CHORD[key]
+        s.part(i,'wool',.515,ch,'0.......')
+        if i%4!=3 and not 16<=i<20:
+            s.part(i,'pizz',.31,ch,['1234321-','1324312-','1234132-'][i%4],gate=.77,pan=-.41)
+            s.part(i,'silk',.32,ch,'--3.2.1.' if i%2 else '1.2.3.--',gate=1.48,pan=.38)
+        else:
+            s.part(i,'felt',.31,ch,'1...2.3.',gate=1.33)
+        if i%4==0:
+            s.bell(i,0,'F' if i!=16 else 'D',4.1,.21,.37)
+            halo(s,i,2,'a' if i%8==0 else 'e',11,.105,-.62)
+        if i%4==3:
+            s.beat(i,'rim',.11,'------65',-.35)
+        if i<10 or 16<=i<20 or i>=24:
+            s.note(i,.6,'bow',ch[0],3.55,.199,.05)
+
+def mountain(s):
+    changes = ("D/A G/A D/A As B7 G7 Em As "
+               "D9 D/F G6 A Bm D/A G6 As "
+               "Em Bm/D C G/B D/A G6 Em As "
+               "B7 B/A G7 D/F Em D/F G6 A "
+               "D G7 B7 A D/F G6 G/D As").split()
+    # The stride belongs to all four players. Each takes the next few
+    # stairs, a little higher than the last, over the same quiet footfall.
+    s.line(0,'wool',.57,"A d:2|-:2 e|B:2 A|E:2.5|F B:2|d:2 B|G:2 E|A:2",12)
+    s.line(1,'glass',.231,"-:.5 G B:1.5||-:1.5 E A:.5",12)
+    s.line(7,'cello',.43,"-:2 A|D:1.5 F:.5 A|F A:2|G:1.5 B:.5 d|c:2 A|B d:2|A:2 F|G B d|e:2.5")
+    s.line(12,'glass',.26,"- B d|e:1.5 d:1.5|B:2 A|E:1.7",12)
+    s.line(16,'pipe',.48,"B:1.5 A:.5 G|F B:1.8|G:1.5 c!:.5 e|d:2 B|"
+           "A d:1.5 e:.5|B:1.5 A G:.5|E G B|A:2.4")
+    s.line(18,'wool',.33,"E:2 G|B:2|F:2 D|G D:2|E:1.5 G:1.5|E:2",12)
+    s.line(24,'bow',.44,"F B:2|A:2 F|G B d|A:2.5|B d:2|A d f|g:1.5 f:.5 d|e:2")
+    s.line(27,'cello',.31,"-:2 D|E G:2|F:2 D|G:2 B|A:2")
+    s.line(32,'hum',.5,"A d:1.5 e:.5|B:1.5 A F:.5|A:.5 B A:.5 d|c:2 A|"
+           "d f:1.5 e:.5|B d A|G:2 B|A:2.4",gate=.98)
+    s.line(32,'pipe',.223,"-:2 A|G B:2|F:1.5 A:1.5|E:2|F:2 A|G:2 B|d:2.5|e:1.8",12)
+    for i,key in enumerate(changes):
+        ch = CHORD[key]
+        s.part(i,'wool',.51,ch,'0..',pan=.02)
+        s.part(i,'felt',.251,ch,['-1.2.-','--1.3.','1.-2.-','--2.1.'][i%4],gate=1.52,pan=-.29)
+        s.beat(i,'heel',.225,'7-4-5-' if i%4!=3 else '7-4---',.04)
+        s.beat(i,'brush',.134,'-4---6' if i%2 else '---5--',.32)
+        if 8<=i<16 or 24<=i<39:
+            s.part(i,'silk',.206,ch,'--3.4.' if i%2 else '-2.3.-',gate=1.3,pan=.41)
+        if i%2==0:
+            halo(s,i,-1,'a' if i%4==0 else 'd',8,.17,.68 if i%4 else -.62)
+        if i%8==7:
+            halo(s,i,0,"e'",5.7,.092,.48)
+
+def last(s):
+    changes = ("Bm B/A G7 Fs "
+               "Bm G6 D/F A B7 G6 Em Fs "
+               "Bm D/A G7 As B7 Fm G6 A "
+               "Em Bm/D G6 D/A C G/B As A "
+               "G7 A/G Fm B7 Em D/F G6 A "
+               "B7 D/A G7 As "
+               "D G7 B7 A D/F G6 A7 D "
+               "G/D D9 G6 Fs").split()
+    # A single sheet gives way above the first downbeat. Let the wind
+    # through the gap between the final chord and the first low strings.
+    for side in [-1,1]:
+        t = axis(8.9)
+        snow = (.73*noise(t,164,90)+.41*noise(t,515,330)+.19*noise(t,2280,1250))
+        s.put(-1.1,snow*window(t,1.58,7.2),.105,side*.74)
+    s.line(0,'felt',.52,"f:1.5 d:.5 B|A:1.5 F D:.5|B G:2|F:2",12)
+    s.line(0,'bow',.34,"B:2.8|A:2.8|G:2.8|F:2.4")
+    s.line(4,'cello',.53,"A d:1.5 e:.5|B:2 A|F A d|c:2 A|"
+           "B:1.5 d:.5 F|G:2 B|E G B|F:2.5")
+    s.line(10,'silk',.39,"-:1.5 G:.5 B|c:2 B:.5 A:.5|F:2",12)
+    s.line(12,'reed',.49,"F B:1.5 d:.5|e:2 d|B d:1.5 f:.5|e:2 A|"
+           "d f:1.5 e:.5|c:2 A|G B A|c:2.4")
+    s.line(12,'cello',.32,"D:2 F|A:2 F|G:2 D|E:2.5|F:2 A|F:2 C|D G B|E:2.5")
+    s.line(20,'pipe',.56,"B e:1.5 f:.5|d:1.5 B A:.5|G B d|e:2 d|"
+           "c! e:1.5 g:.5|d:2 B|A d:1.5 e:.5|c:2 A")
+    s.line(22,'reed',.34,"- G B|A:2 F|G:2 E|G:2 D|E G A|E:2")
+    s.line(24,'bow',.41,"E:2 G|B:2 D|A:2 B|c:2.5|d f:1.5 e:.5|c:2 A|"
+           "F A c|d:2 F|G B:1.5 d:.5|A d:1.5 f:.5|g:2 d|e:2")
+    s.line(28,'cello',.39,"G:2 D|E:2 A|F:2 A|F D:2|E:2 G|F:2 A|G:2 B|A:2")
+    s.line(32,'reply',.43,"B:2 G|F:2 A|B d B|A:2|F B:2|A:2 F|G:2 B|A:2")
+    s.line(28,'silk',.346,"B:2 d|c A:2|F A:2|B:2 F",12)
+    s.line(34,'reed',.33,"G:2 B|E A:2|D:2 F|F A:2|G B d|E:2.5")
+    s.line(36,'pipe',.54,"d:2 f|e:1.5 d:.5 A|B d:2|e:1.5 d c:.5")
+    # Mother has the whole line here. The others pass its upper octave
+    # from desk to desk and keep their own moving parts underneath.
+    s.line(40,'hum',.865,SONG,gate=1,pan=-.11)
+    for j,inst in enumerate(('silk','pipe','felt','bow')):
+        s.line(40+2*j,inst,(.321,.317,.396,.385)[j],'|'.join(SONG.split('|')[2*j:2*j+2]),12,.96)
+    s.line(40,'reply',.45,"F:2 A|G:1.5 F D:.5|F:2 B|A:2 E|"
+           "A d:2|G B F|E G:.5 F A:.5|F:2.6",gate=.98)
+    s.line(40,'cello',.37,"D:2 F|G D:2|B,:2 F|E:2.5|F A:2|D:2 E|G E:2|D:2.8")
+    # A last, high strand enters on the answer and rings over the release.
+    s.line(44,'glass',.222,"-:1.5 A:1.5|B:2 d|e:2 c|d:2.85",12,pan=-.46)
+    s.line(48,'wool',.56,"B:2 A|F:2 D|G D:2|F:2",12)
+    s.line(48,'hum',.43,"G:1.5 B:1.5|A:2.3|G:1.6|F:1.6")
+    for i,key in enumerate(changes):
+        ch = CHORD[key]
+        s.part(i,'bass' if 4<=i<48 else 'wool',.61,ch,'0..1..' if 12<=i<47 else '0.....')
+        s.part(i,'felt',.35,ch,'1.2.3.' if 4<=i<47 else '1..2..',gate=1.38)
+        if 4<=i<47:
+            s.beat(i,'deep',.41,'8-----' if i%2==0 else '7---5-')
+        if 8<=i<47:
+            s.part(i,'silk',.29,ch,'-2.3.4' if i%2 else '-1.4.3',gate=1.48)
+        if 12<=i<48:
+            s.note(i,0,'bow',ch[0],2.91,.26,-.05)
+        if 16<=i<47:
+            s.beat(i,'brush',.33,'--7-5-',-.32)
+        if 20<=i<47:
+            s.part(i,'pick',.29,ch,['12-431','13-241','12-314','1-23-4'][i%4],gate=1.18)
+        if 24<=i<47:
+            s.beat(i,'skin',.32,'8--6--' if i%2 else '8---6-',.16)
+        if 28<=i<47:
+            s.beat(i,'seed',.21,'-5-6-7',.39)
+            s.part(i,'pizz',.34,ch,'--2--1' if i%2 else '---3-2',pan=-.37)
+        if 36<=i<48:
+            halo(s,i,-.5,'a' if i%2==0 else 'd',5,.18,(-1)**i*.7)
+        if i in (0,20,40,47):
+            s.bell(i,0,'B,' if i==0 else 'E' if i==20 else 'D',4.5,.32,-.15)
+
+def firstsnow(s):
+    changes = ("D G7 B7 A D/F G6 Em D "
+               "G7 D/F Em D/A G6 B7 G/A A "
+               "D9 G7 B7 A D/F G6 A7 D").split()
+    # Her first answer comes in the space where the singer took a breath
+    # in the title. She finishes the cadence after the singer lets go.
+    s.line(0,'hum',.69,SONG,gate=.98,pan=-.16)
+    s.line(3,'reply',.372,"-:2.25 A:.75|d:1.5 e:.5 -|B:1.5 A G:.5",gate=.94)
+    s.line(6,'reply',.46,"E:1.5 F G:.5|F:2.5",gate=.99)
+    s.line(8,'reply',.61,"B d:1.5 f:.5|A:1.5 F D:.5|G:.5 A B:.5 d|A:2|"
+           "B e:1.5 d:.5|F B A|G B:.5 d:1.5|c:2.3",gate=.98)
+    s.line(9,'hum',.484,"-:1.5 A:.5 d|e:2 B|F:1.5 A:1.5|G:2 B|D:2 F|E:2 G|A:2",gate=.98,pan=-.16)
+    s.line(16,'hum',.62,SONG,gate=1,pan=-.16)
+    s.line(16,'reply',.53,"- F:1.5 A:.5|G:1.5 F D:.5|F:.5 G F:.5 B|A:1.5 E:1.5|"
+           "F A:1.5 B:.5|G B F|E G:.5 F A:.5|F:1.5 A:.5 d",gate=.99)
+    for i,key in enumerate(changes):
+        ch = CHORD[key]
+        s.part(i,'wool',.54,ch,'0..')
+        if i%8!=7:
+            s.part(i,'felt',.27,ch,['-1.2..','--2.1.','-12.3.','1..2..'][i%4],gate=1.24)
+        if i in (5,9,13,16,18,20,21):
+            s.part(i,'silk',.202,ch,'--1.3.' if i%2 else '-2.1..',12,1.5,pan=.39)
+        if i in (7,11,15,23):
+            halo(s,i,-.5,'a',5,.117,-.62)
+    s.line(7,'glass',.175,"-:1.5 a:.5 f|d:2",12)
+    s.line(15,'glass',.161,"-:1.5 e:.5 c|A:2",12)
+    s.note(23,2.54,'glass',"d'",2.68,.15,.43)
+
+
 @lru_cache(maxsize=1)
 def weighting(n):
     # BS.1770 K weighting in the frequency domain.
@@ -598,7 +861,8 @@ def save(folder,name,x,target,music=False):
 def music(folder):
     global rng
     info = {}
-    for i,song in enumerate([title,home,uneasy,road,fight,boss]):
+    for i,song in enumerate([title,home,uneasy,road,fight,boss,
+                             town,still,city,mountain,last,firstsnow]):
         rng = np.random.default_rng(SEED+i)
         drum.cache_clear()
         wire.cache_clear()
@@ -613,17 +877,26 @@ def music(folder):
             [(0,0),(7,-.8),(12,0),(15,-1.8),(17,0)],
             [(0,-.4),(5,0),(9,1),(12,-.3),(18,1),(20,-1.5),(24,-1.8),(29,.6),(34,0)],
             [(0,0),(6,-.3),(11,1),(16,-.7),(22,.6),(24,-1.6),(27,-1.4),(29,1),(37,0)],
-            [(0,0),(7,-.6),(11,0),(19,1),(22,.8),(24,-3.6),(27,-3.3),(30,-2.4),(32,1),(40,.5),(47,0)]
+            [(0,0),(7,-.6),(11,0),(19,1),(22,.8),(24,-3.6),(27,-3.3),(30,-2.4),(32,1),(40,.5),(47,0)],
+            [(0,0),(6,.6),(9,-.8),(14,.8),(17,-1.3),(22,.1),(26,-1),(31,.5),(36,.8),(40,0)],
+            [(0,-.4),(4,.4),(8,-.45),(12,-.3),(16,-.7),(19,-.4)],
+            [(0,-.5),(6,.4),(12,-1),(16,.6),(19,0),(22,1),(26,-.5)],
+            [(0,-1),(7,0),(13,.25),(16,-1),(21,.5),(24,-.8),(30,.5),(35,.9),(39,-1)],
+            [(0,-2.6),(4,-2.7),(11,-2),(18,-1.33),(23,-.75),(24,-2.35),
+             (31,-.25),(36,.44),(39,.69),(42,.57),(46,1.98),(48,0),(51,-2.45)],
+            [(0,-1.3),(5,.1),(8,-1),(12,.3),(15,-2.4),(17,-.4),(21,1),(23,-1.3)]
         ]
         points = curves[i]+[(s.bars,curves[i][0][1])]
-        frames_per_bar = s.buf.shape[1]//s.bars
+        def bar_frame(bar):
+            return round(s.buf.shape[1]*bar/s.bars)
         for (bar,a),(end,b) in zip(points,points[1:]):
-            u = np.linspace(0,1,(end-bar)*frames_per_bar,endpoint=False,dtype=F)
-            s.buf[:,bar*frames_per_bar:end*frames_per_bar] *= 10**((a+(b-a)*smooth(u))/20)
-        tail,send = [(2.45,.32),(1.25,.21),(3.15,.41),(2.05,.28),(1.24,.21),(2.95,.34)][i]
+            u = np.linspace(0,1,bar_frame(end)-bar_frame(bar),endpoint=False,dtype=F)
+            s.buf[:,bar_frame(bar):bar_frame(end)] *= 10**((a+(b-a)*smooth(u))/20)
+        tail,send = [(2.45,.32),(1.25,.21),(3.15,.41),(2.05,.28),(1.24,.21),(2.95,.34),
+                     (1.48,.2),(2.65,.23),(3.05,.35),(4.6,.42),(3.24,.31),(2.85,.29)][i]
         x = s.room(tail,send)
         save(folder,name,x,-18,True)
-        info[name] = dict(bpm=FORM[name][2],beats_per_bar=s.meter,bars=s.bars,seconds=s.length)
+        info[name] = dict(bpm=FORM[name][2],beats_per_bar=s.meter,bars=s.bars,seconds=s.buf.shape[1]/SR)
         print(name,flush=True)
     (folder/'music.json').write_text(json.dumps(info,indent=2)+'\n')
 
