@@ -8,7 +8,7 @@ import { AIR, DUST, SHINE, SPARE, SWIPE, knock, strike } from './effects';
 import { Alley, Bowler } from './alley';
 import { Lobby } from './lobby';
 import { Match, result, type Outcome, type Seat, type Told } from './match';
-import { Panel, dress } from './panel';
+import { Panel, dress, hand } from './panel';
 import { BALL_R, HALF, HEAD, STEP, type Sim, type Throw } from './pins';
 import { sheet } from './rules';
 import { H, PAL, PRINT, W } from './skin';
@@ -350,6 +350,8 @@ export class Play {
   }
   private keys(dt: number): void {
     const { input } = this.ctx, side = input.stick('move').x, tilt = input.stick('aim').x;
+    if (side || tilt || input.pressed('ok')) hand.keys = true;
+    if (input.pointer.pressed) hand.keys = false;
     if (this.power < 0) {
       if (side) this.x = clamp(this.x + side * dt * 0.42, -EDGE, EDGE);
       if (tilt) this.slope = clamp(this.slope + tilt * dt * 0.028, -0.05, 0.05);
@@ -398,7 +400,7 @@ export class Play {
   private hint(dt: number): void {
     if (this.match.rolls[this.match.turn].length > 2 || this.note || this.power >= 0) return;
     void dt;
-    const w = this.words, { device } = this.ctx.input, list = device === 'pad' ? [w.padHint] : device === 'touch' ? w.hints : [w.hints[0], w.keyHint, ...w.hints.slice(1)];
+    const w = this.words, { device } = this.ctx.input, list = device === 'pad' ? [w.padHint] : device === 'touch' ? w.hints : hand.keys ? [w.keyHint] : [w.keyHint, ...w.hints];
     this.say(list[this.hinted++ % list.length], 3.6);
   }
 

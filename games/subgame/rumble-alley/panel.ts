@@ -11,6 +11,9 @@ let sk: Skin;
 /** Every scene puts on its own plates first. Returns the particles of the scene. */
 export function dress(ctx: Ctx, layer = 30): Fx { sk = skin(ctx, STYLE); return fx(ctx, { layer, limit: 360 }); }
 
+/** Somebody plays with the keys: how to swipe is of no use then. */
+export const hand = { keys: false };
+
 export class Panel {
   readonly all: Actor[] = [];
   readonly buttons: Button[] = [];
@@ -60,6 +63,7 @@ export class Panel {
   }
   /** Gives a press to the button under it. */
   press(x: number, y: number): boolean {
+    hand.keys = false;
     if (!this.open || this.wait > 0) return false;
     const b = this.buttons.find((q) => q.on && Math.abs(x - q.x) <= q.w / 2 + 3 && Math.abs(y - q.y) <= q.h / 2 + 3);
     if (!b) return false;
@@ -101,6 +105,7 @@ export class Panel {
       }
       this.mark(list[this.at]);
     }
+    if (input.pressed('ok')) hand.keys = true;
     if (input.pressed('ok')) this.push(list[this.at] ?? list[Math.min(this.first, list.length - 1)]);
   }
   update(dt: number): void { this.wait -= dt; }

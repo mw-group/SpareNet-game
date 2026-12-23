@@ -6,6 +6,8 @@ import { stage3d, type Mood, type Part, type Stage3D, type Thing } from '../../.
 import { BALL_R, DECK_END, GUTTER, HALF, HEAD, SPOTS, matrix, type Pin, type Sim } from './pins';
 
 export const MODELS: Record<string, string> = Object.fromEntries(['pin', 'bar', 'ball0', 'ball1', 'ball2', 'ball3', 'club0', 'club1', 'club2', 'club3', 'hall0', 'hall1', 'hall2', 'hall3'].map((n) => [n, n + '.glb']));
+/** The big rooms are fetched when they are needed, or while somebody looks at the title. */
+export const HALLS = ['hall0', 'hall1', 'hall2', 'hall3'];
 
 /** Harbour at dusk, ice cave, desert night, morning glasshouse. */
 interface Place { mood: Mood; lane: string[]; under: string; gutter: string; glow: string; light: [number, number] }
