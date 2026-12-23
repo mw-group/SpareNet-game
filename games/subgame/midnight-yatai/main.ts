@@ -1554,7 +1554,7 @@ function playScene(ctx: Ctx, data?: unknown): void {
     parts.push(...s.button(0, 100, 400, 88, s.say('resume'), 'red', L.panel, 'resume', close));
     parts.push(...s.button(0, -20, 400, 88, s.say('retry'), 'gold', L.panel, 'retry', () => ctx.goto('play', { level: levelNo })));
     parts.push(...s.button(0, -140, 400, 88, s.say('nights'), 'indigo', L.panel, 'nights', () => ctx.goto('nights')));
-    if (ctx.input.device === 'keys') parts.push(s.text(0, -212, s.say('keys'), 24, '#8a7460', L.panel));
+    if (ctx.input.device === 'keys') parts.push(s.text(0, -212, s.say('keys'), 25, INK, L.panel));
     pop(parts);
   };
   const pauseFace = s.pic('btn-pause', 310, 634, L.card);
