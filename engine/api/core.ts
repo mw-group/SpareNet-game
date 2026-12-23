@@ -299,6 +299,38 @@ export interface UI {
   bar(def: { anchor: Anchor; dx?: number; dy?: number; width: number; height: number; color: Color; value: number }): UIBar;
   /** A centred dialog with one to three buttons. Resolves to the index the player chose. The game is paused until then. */
   dialog(def: { title: string; text?: string; buttons: string[] }): Promise<number>;
+  /**
+   * A field the player types into: a name, a guess, a chat line. It is the device's own text field laid over
+   * the game, so Chinese and Japanese input methods and the phone's keyboard work as everywhere else.
+   * `onEnter` runs when the player confirms with Enter (or the keyboard's send key), not while an input method
+   * is still composing. While the field has the cursor, the keys typed do not reach the game's actions.
+   * It ends with the scene. `const guess = ctx.ui.input({ anchor: 'bottom', dy: 40, width: 360, onEnter: (t) => { send(t); guess.value = ''; } });`
+   */
+  input(def: InputDef): UIInput;
+}
+
+export interface InputDef {
+  anchor: Anchor; dx?: number; dy?: number;
+  /** Size in the game's points; height defaults to 44. */
+  width: number; height?: number;
+  /** Text size, default 22. */
+  size?: number;
+  /** Shown in grey while the field is empty. */
+  placeholder?: string;
+  /** The most characters it takes, default 60. */
+  max?: number;
+  value?: string;
+  color?: Color; background?: Color;
+  onEnter?: (text: string) => void;
+  onChange?: (text: string) => void;
+}
+export interface UIInput extends UIItem {
+  value: string;
+  /** Put the cursor into the field (on a phone the keyboard opens only when this follows a tap). */
+  focus(): void;
+  blur(): void;
+  /** True while the cursor is in the field. */
+  readonly focused: boolean;
 }
 
 export interface UIItem { visible: boolean; remove(): void }

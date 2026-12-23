@@ -7,8 +7,8 @@ import {
   type EventKeyboard, type EventTouch,
 } from 'cc';
 import type {
-  ActionDef, Actor, ActorDef, Anchor, Camera, Ctx, Ease, Finger, GameDef, HitShape, Off, Rect, SceneDef, TextDef,
-  UIBar, UIItem, UIText, Vec2,
+  ActionDef, Actor, ActorDef, Anchor, Camera, Ctx, Ease, Finger, GameDef, HitShape, InputDef, Off, Rect, SceneDef, TextDef,
+  UIBar, UIInput, UIItem, UIText, Vec2,
 } from '../api/core';
 import { Bindings } from './bindings';
 import { parseGlb, type GlbModel } from './glb';
@@ -904,6 +904,7 @@ export class Runtime {
         text: (d) => rt.uiText(d),
         button: (d) => rt.uiButton(d),
         bar: (d) => rt.uiBar(d),
+        input: (d) => rt.uiInput(d),
         dialog: (d) => rt.dialog(d),
       },
       save,
@@ -960,6 +961,62 @@ export class Runtime {
   }
 
   // ───── UI ─────
+
+  /** Text fields of the current scene: real fields of the page, laid over the canvas and kept in place every frame. */
+  private fields: { el: HTMLInputElement; x: number; y: number; w: number; h: number; size: number }[] = [];
+
+  private uiInput(d: InputDef): UIInput {
+    const [ax, ay] = ANCHORS[d.anchor];
+    const w = d.width, h = d.height ?? 44;
+    // The same rule as for other items: the field grows away from the screen edge it is anchored to.
+    const x = (ax * this.def.screen.width) / 2 + (d.dx ?? 0) - (ax * w) / 2, y = (ay * this.def.screen.height) / 2 + (d.dy ?? 0) - (ay * h) / 2;
+    const el = document.createElement('input');
+    el.type = 'text';
+    el.maxLength = d.max ?? 60;
+    el.value = d.value ?? '';
+    el.placeholder = d.placeholder ?? '';
+    el.autocomplete = 'off';
+    el.spellcheck = false;
+    el.enterKeyHint = 'send';
+    Object.assign(el.style, {
+      position: 'fixed', boxSizing: 'border-box', margin: '0', outline: 'none', border: '2px solid rgba(255,255,255,0.35)',
+      color: d.color ?? '#ffffff', background: d.background ?? 'rgba(0,0,0,0.55)', fontFamily: 'inherit', textAlign: 'left', zIndex: '5',
+    });
+    // Keys typed into the field belong to the field: they must not move the hero or pause the game.
+    const own = (e: Event) => e.stopPropagation();
+    el.addEventListener('keydown', (e) => {
+      e.stopPropagation();
+      if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); d.onEnter?.(el.value); }
+    });
+    for (const type of ['keyup', 'keypress', 'mousedown', 'mouseup', 'touchstart', 'touchend', 'pointerdown', 'pointerup']) el.addEventListener(type, own);
+    el.addEventListener('input', () => d.onChange?.(el.value));
+    document.body.appendChild(el);
+    const field = { el, x, y, w, h, size: d.size ?? 22 };
+    this.fields.push(field);
+    this.placeFields();
+    const rt = this;
+    return {
+      get value() { return el.value; }, set value(v: string) { el.value = v; },
+      get visible() { return el.style.display !== 'none'; }, set visible(v: boolean) { el.style.display = v ? '' : 'none'; },
+      get focused() { return document.activeElement === el; },
+      focus() { el.focus(); }, blur() { el.blur(); },
+      remove() { el.remove(); rt.fields = rt.fields.filter((f) => f !== field); },
+    };
+  }
+
+  /** Keep every text field over its place in the picture, whatever the size of the window. */
+  private placeFields() {
+    if (this.fields.length === 0 || !game.canvas) return;
+    const r = game.canvas.getBoundingClientRect(), all = view.getVisibleSize();
+    const k = r.width / all.width;
+    for (const f of this.fields) {
+      const s = f.el.style;
+      s.left = `${r.left + r.width / 2 + (f.x - f.w / 2) * k}px`;
+      s.top = `${r.top + r.height / 2 - (f.y + f.h / 2) * k}px`;
+      s.width = `${f.w * k}px`; s.height = `${f.h * k}px`;
+      s.fontSize = `${f.size * k}px`; s.borderRadius = `${10 * k}px`; s.padding = `0 ${12 * k}px`;
+    }
+  }
 
   private uiNode(anchor: Anchor, dx = 0, dy = 0): Node {
     const n = this.child(this.hud, 'ui');
@@ -1088,6 +1145,8 @@ export class Runtime {
     for (const a of this.actors) a.kill();
     this.actors = []; this.tweens = []; this.timers = []; this.hits = []; this.modules = []; this.hudTaps = []; this.look = null; this.dialogText = null; this.setCapture(false); this.controls.dress(null);
     this.hud.destroyAllChildren();
+    for (const f of this.fields) f.el.remove();
+    this.fields = [];
     this.clock = 0; this.timeScale = 1;
     this.cam.x = 0; this.cam.y = 0; this.cam.zoom = 1; this.cam.target = null; this.cam.shakeLeft = 0;
     const scene = this.def.scenes[next.name];
@@ -1201,6 +1260,7 @@ export class Runtime {
     this.keysReleased.clear();
     // A dialog or a pause gives the mouse back; the player's next click on the game takes it again.
     if (this.captured && (this.paused || this.modal)) this.lockMouse(false);
+    this.placeFields();
     this.controls.endFrame();
   }
 
