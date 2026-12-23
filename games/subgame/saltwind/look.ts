@@ -6,9 +6,9 @@ import type { Sky } from './missions';
 import { BUTTONS } from './words';
 
 /** Pictures painted for the game. One that is missing is drawn from plain shapes. */
-const PAINTED: string[] = ['panel', 'btn', 'btn_main', 'dash', 'badge', 'star', 'paper', 'cloud1', 'cloud2', 'cloud3'];
+const PAINTED: string[] = ['panel', 'btn', 'btn_main', 'dash', 'badge', 'star', 'paper', 'cloud1', 'cloud2', 'cloud3', 'fire1', 'fire2', 'smoke1', 'smoke2'];
 /** Pictures drawn by make-pictures.py. */
-const EXACT = ['dial_speed', 'dial_height', 'dial_climb', 'dial_back', 'dial_card', 'dial_plane', 'dial_horizon', 'needle', 'chart', 'waves'];
+const EXACT = ['dial_speed', 'dial_height', 'dial_climb', 'dial_back', 'dial_card', 'dial_plane', 'dial_horizon', 'needle', 'chart', 'waves', 'shine'];
 export const IMAGES: Record<string, string> = Object.fromEntries([...PAINTED, ...EXACT].map((n) => [n, `${n}.png`]));
 export const has = (name: string): boolean => name in IMAGES;
 

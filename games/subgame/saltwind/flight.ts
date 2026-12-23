@@ -3,7 +3,8 @@
 //
 // Metres, seconds, degrees at the edges and radians inside. x east, y up, z north.
 
-import { POSTS, ground, type Field } from './world';
+import { SKIN, solidAt, type SolidKind } from './bump';
+import { ground, type Field } from './world';
 
 export type V3 = [number, number, number];
 export type PlaneId = 'clover' | 'walnut' | 'pepper';
@@ -43,7 +44,8 @@ export const FREE: Hands = { roll: 0, lift: 0, rudder: 0, throttle: 0, brake: 0,
 export interface Wind { /** Degrees it comes from, and how hard (m/s). */ from: number; speed: number; /** Unrest of the air, 0 to 1. */ rough: number }
 export const CALM: Wind = { from: 0, speed: 0, rough: 0 };
 
-export type End = null | 'sea' | 'hard' | 'hit' | 'over';
+/** How a flight ends early: down on the water, a landing too hard for the wheels, or a crash, which destroys the aeroplane. */
+export type End = null | 'sea' | 'hard' | 'crash';
 export interface Touch { sink: number; bank: number; field: Field | null; onStrip: boolean; /** Metres from the middle line. */ off: number }
 
 const G = 9.81, RAD = Math.PI / 180, STEP = 1 / 120;
@@ -72,6 +74,8 @@ export class Plane {
   w: V3 = [0, 0, 0];
   power = 0; engine = true; fuel = 1;
   onGround = false; end: End = null; time = 0;
+  /** What it crashed into, and where. */
+  struck: { kind: SolidKind | 'land' | 'sea'; at: V3 } | null = null;
   /** Set in the step in which the wheels met the ground; cleared by whoever reads it. */
   touch: Touch | null = null;
   /** Air speed, wing angle (degrees), load in g, and whether the wing has let go. */
@@ -102,7 +106,7 @@ export class Plane {
     this.p = [...p]; this.f = [Math.sin(a) * Math.cos(b), Math.sin(b), Math.cos(a) * Math.cos(b)];
     this.r = [Math.cos(a), 0, -Math.sin(a)]; this.u = unit(cross(this.f, this.r));
     this.v = [this.f[0] * speed, this.f[1] * speed, this.f[2] * speed];
-    this.w = [0, 0, 0]; this.end = null; this.touch = null; this.onGround = speed < 1; this.air = speed; this.stalled = false;
+    this.w = [0, 0, 0]; this.end = null; this.struck = null; this.touch = null; this.onGround = speed < 1; this.air = speed; this.stalled = false;
   }
   /** Standing at the start of a strip, `end` 1 for the far end looking back. */
   park(f: Field, end: 0 | 1 = 0, in_ = 30): void {
@@ -196,24 +200,32 @@ export class Plane {
 
   private meet(h: Hands): void {
     const t = this.type, g = ground(this.p[0], this.p[2]), floor = g.y + t.stand;
-    for (const o of POSTS) if (this.p[1] < o.top && Math.hypot(this.p[0] - o.x, this.p[2] - o.z) < o.r + t.half * 0.6) { this.end = 'hit'; return; }
+    if (this.bump()) return;
     if (this.p[1] > floor + 0.02) {
       if (this.onGround && this.p[1] > floor + 0.12) this.onGround = false;
       return;
     }
     const sink = -this.v[1];
-    if (g.on === 'sea') { this.end = 'sea'; this.p[1] = floor; return; }
+    if (g.on === 'sea') {
+      this.p[1] = floor;
+      // Flat and slow it stays afloat until the boat comes.
+      if (sink > 7 || Math.abs(this.bank) > 40 || this.pitch < -14) this.crash('sea', [this.p[0], 0, this.p[2]]); else this.end = 'sea';
+      return;
+    }
     if (!this.onGround) {
       const off = g.field ? this.across(g.field) : 0;
       this.touch = { sink, bank: this.bank, field: g.field, onStrip: g.on === 'strip', off };
       const slope = this.slope();
-      if (sink > t.gear || Math.abs(this.bank) > 28 || this.pitch < -9 || slope > 0.16) { this.end = slope > 0.16 || this.pitch < -20 ? 'hit' : 'hard'; return; }
+      if (sink > t.gear || Math.abs(this.bank) > 28 || this.pitch < -9 || slope > 0.16) {
+        if (sink > t.gear + 4 || Math.abs(this.bank) > 50 || this.pitch < -16 || (slope > 0.16 && this.speed > 12)) this.crash('land', [this.p[0], g.y, this.p[2]]); else this.end = 'hard';
+        return;
+      }
       this.onGround = true;
       // A firm landing springs back a little.
       this.v[1] = sink > 2.2 ? (sink - 1.6) * 0.32 : 0;
       this.w[0] *= 0.3; this.w[1] *= 0.3;
     } else {
-      if (g.on === 'land' && this.slope() > 0.2 && this.speed > 5) { this.end = 'hit'; return; }
+      if (g.on === 'land' && this.slope() > 0.2 && this.speed > 5) { if (this.speed > 14) this.crash('land', [this.p[0], g.y, this.p[2]]); else this.end = 'hard'; return; }
       if (this.v[1] < 0) this.v[1] = 0;
     }
     this.p[1] = Math.max(this.p[1], floor);
@@ -224,12 +236,32 @@ export class Plane {
     if (nose > 14) { this.turn(0, (14 - nose) * RAD * 0.2, 0); this.w[1] = Math.min(0, this.w[1]); }
     void h;
   }
+  private crash(kind: SolidKind | 'land' | 'sea', at: V3): void { this.end = 'crash'; this.struck = { kind, at }; }
+  /** Nose, wings and tail against everything that stands about. A step is shorter than a metre, so nothing is jumped over. */
+  private bump(): boolean {
+    const { p, f, r, u } = this;
+    for (const [n, q] of SKIN[this.type.id].entries()) {
+      const at: V3 = [p[0] + r[0] * q[0] + u[0] * q[1] + f[0] * q[2], p[1] + r[1] * q[0] + u[1] * q[1] + f[1] * q[2], p[2] + r[2] * q[0] + u[2] * q[1] + f[2] * q[2]];
+      const s = solidAt(at[0], at[1], at[2]);
+      if (s) {
+        // Rolling slowly up to a wall only stops it.
+        if (this.onGround && this.speed < 7) { this.p = add(this.p, this.v, -1.5 * STEP); this.v = [0, 0, 0]; return false; }
+        this.crash(s.kind, at);
+        return true;
+      }
+      if (n < 4 && !this.onGround && this.speed > 12) {
+        const g = ground(at[0], at[2]);
+        if (g.on === 'land' && at[1] < g.y - 0.4) { this.crash('land', [at[0], g.y, at[2]]); return true; }
+      }
+    }
+    return false;
+  }
   private slope(): number { const e = 8, [x, , z] = this.p; return Math.hypot(ground(x + e, z).y - ground(x - e, z).y, ground(x, z + e).y - ground(x, z - e).y) / (2 * e); }
   private across(f: Field): number { const a = f.heading * RAD; return (this.p[0] - f.x) * Math.cos(a) - (this.p[2] - f.z) * Math.sin(a); }
 
   /** Everything that changes, for going back to a moment. */
   save(): unknown { return JSON.parse(JSON.stringify({ p: this.p, v: this.v, f: this.f, r: this.r, u: this.u, w: this.w, power: this.power, engine: this.engine, fuel: this.fuel, onGround: this.onGround, time: this.time, air: this.air })); }
-  load_(s: unknown): void { Object.assign(this, JSON.parse(JSON.stringify(s))); this.end = null; this.touch = null; this.stalled = false; }
+  load_(s: unknown): void { Object.assign(this, JSON.parse(JSON.stringify(s))); this.end = null; this.struck = null; this.touch = null; this.stalled = false; }
 
   /** Wing angle that carries the weight at this speed, bank and flap setting (degrees). */
   carry(flaps: number, g = 1): number {

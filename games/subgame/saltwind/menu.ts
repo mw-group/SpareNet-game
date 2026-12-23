@@ -61,7 +61,8 @@ export class Focus {
       if (best >= 0) { this.at = best; this.ctx.audio.play('tap', { volume: 0.25, rate: 1.3 }); this.show(); }
     }
     if (i.pressed('ok') || i.pressed('drop') || i.pressed('gasUp')) {
-      if (!this.used) { this.used = true; this.show(); return; }
+      // Enter means the first button at once; the flying buttons may still be held from before and only show the frame.
+      if (!this.used && !i.pressed('ok')) { this.used = true; this.show(); return; }
       this.items[this.at]?.act();
     }
   }

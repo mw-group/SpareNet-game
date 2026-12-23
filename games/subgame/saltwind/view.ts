@@ -4,6 +4,8 @@
 
 import type { Ctx, Vec2 } from '../../../engine/api/core';
 import { stage3d, type Mood, type Stage3D, type Thing } from '../../../engine/api/stage3d';
+import { Boom } from './boom';
+import { solidAt } from './bump';
 import { clamp, type PlaneId, type V3 } from './flight';
 import { CLOUDS, HOURS } from './look';
 import type { Sky, Trip } from './missions';
@@ -61,8 +63,14 @@ export class View {
   private balloons: Thing[] = [];
   private was: Pose; private now: Pose;
   private yaw = 0; private nod = 0; private first = true;
+  /** Where the viewer looks, east and north. */
+  private gaze: [number, number] = [0, 1];
+  /** The point the outside view looks at. */
+  private aim: V3 = [0, 0, 0];
   private step = -1; private way: { f: Field; heading: number } | null = null;
   private turnOf = 0; private hidden = false;
+  /** After a crash: the explosion, and where the viewer stands and looks while it burns. */
+  private boom: Boom | null = null; private seat: { eye: V3; mark: V3; toEye: V3; toMark: V3 } | null = null;
 
   constructor(private ctx: Ctx, readonly trip: Trip, private easy: boolean, taken: Set<number> | null = null) {
     this.sky = trip.weather.sky;
@@ -140,6 +148,20 @@ export class View {
   showRings(on: boolean): void { this.hidden = !on; }
   take(n: number): void { if (this.balloons[n]) this.balloons[n].visible = false; }
 
+  /** The aeroplane breaks up. The viewer draws back a little, calmly, and watches. */
+  crash(): void {
+    const p = this.trip.plane, at: V3 = [...(p.struck?.at ?? p.p)], w = this.trip.weather.wind, a = (w.from + 180) * RAD;
+    this.boom = new Boom(this.stage, this.ctx.random, p.type.id, at, p.v, [Math.sin(a) * w.speed, 0, Math.cos(a) * w.speed], p.struck?.kind === 'sea');
+    const fit = FIT[p.type.id], way = Math.hypot(p.v[0], p.v[2]) > 3 ? Math.atan2(p.v[0], p.v[2]) : p.heading * RAD, far = fit.back * 1.3 + 32;
+    const eye: V3 = this.look === 'cockpit' ? [p.p[0] - Math.sin(way) * fit.back, p.p[1] + fit.up, p.p[2] - Math.cos(way) * fit.back] : [...this.eye];
+    // A place with a free view: a little to the side, higher if the land, a house or a tree is in the way.
+    const free = (e: V3): boolean => { for (let k = 0; k < 0.86; k += 0.04) { const q = mix(e, [at[0], at[1] + 5, at[2]], k); if (q[1] < ground(q[0], q[2]).y + 2 || solidAt(q[0], q[1], q[2])) return false; } return true; };
+    let toEye: V3 = [0, 0, 0];
+    search: for (let up = 11; up <= 95; up += 7) for (const side of [0.35, -0.35, 0.9, -0.9]) { toEye = [at[0] - Math.sin(way + side) * far, at[1] + up, at[2] - Math.cos(way + side) * far]; if (free(toEye)) break search; }
+    this.seat = { eye, mark: this.look === 'cockpit' ? [...at] : [...this.aim], toEye, toMark: [at[0], at[1] + 6, at[2]] };
+    this.look = 'chase';
+  }
+
   /** Call after every step of the flight. */
   after(): void { this.was = this.now; this.now = this.pose(); }
   /** The aeroplane has been put somewhere else: no gliding over there. */
@@ -151,20 +173,23 @@ export class View {
     const p = mix(a.p, b.p, part), f = unit(mix(a.f, b.f, part)), r = unit(mix(a.r, b.r, part)), u = unit(mix(a.u, b.u, part));
     const inside = this.look === 'cockpit';
     at(this.body, p); lay(this.body, r, u, f);
-    this.body.visible = !inside; this.inside.visible = inside;
+    this.body.visible = !inside && !this.boom; this.inside.visible = inside;
+    this.boom?.step(Math.min(dt, 0.05));
     // Turning blades would flicker: above a slow turn only the disc they draw is seen.
     const go = plane.engine ? 0.25 + plane.power : clamp(plane.air / 90, 0, 0.12);
     this.spin = (this.spin + go * 700 * dt) % 360;
     for (const q of this.props) { q.blades.rz = this.spin; q.disc.visible = go > 0.2; q.blades.visible = go < 0.6; }
 
     this.camera(p, f, r, u, dt);
-    for (const s of this.sea) { s.x = Math.round((this.eye[0] * S) / TILE) * TILE; s.z = Math.round((this.eye[2] * S) / TILE) * TILE; }
+    // See-through things are painted from far to near by their middles: the sea lies ahead of the viewer, so that it
+    // comes before the fire, the smoke and the rings over it.
+    for (const s of this.sea) { s.x = Math.round((this.eye[0] * S + this.gaze[0] * 440) / TILE) * TILE; s.z = Math.round((this.eye[2] * S + this.gaze[1] * 440) / TILE) * TILE; }
     for (const c of this.clouds) {
       const ex = this.eye[0] * S, ez = this.eye[2] * S;
       c.t.x = c.x + Math.round((ex - c.x) / 1800) * 1800; c.t.z = c.z + Math.round((ez - c.z) / 1800) * 1800;
     }
     const g = ground(p[0], p[2]), high = p[1] - g.y;
-    this.shadow.visible = !inside && high < 220;
+    this.shadow.visible = !inside && !this.boom && high < 220;
     if (this.shadow.visible) {
       // On a slope it lies as the ground does.
       const e = 6, sx = (ground(p[0] + e, p[2]).y - ground(p[0] - e, p[2]).y) / (2 * e), sz = (ground(p[0], p[2] + e).y - ground(p[0], p[2] - e).y) / (2 * e), n = unit([-sx, 1, -sz]);
@@ -175,15 +200,29 @@ export class View {
     this.job(p, dt);
   }
 
+  /** Look from the eye at a point. */
+  private see(m: V3): void {
+    const e = this.eye, x = m[0] - e[0], z = m[2] - e[2], l = Math.hypot(x, z) || 1;
+    this.gaze = [x / l, z / l];
+    this.stage.view.look({ x: e[0] * S, y: e[1] * S, z: e[2] * S }, { x: m[0] * S, y: m[1] * S, z: m[2] * S });
+  }
   private camera(p: V3, f: V3, r: V3, u: V3, dt: number): void {
     const v = this.stage.view, id = this.trip.plane.type.id, fit = FIT[id];
+    if (this.seat) {
+      const q = this.seat, k = 1 - Math.exp(-dt * 1.5);
+      q.eye = mix(q.eye, q.toEye, k); q.mark = mix(q.mark, q.toMark, k);
+      this.eye = [q.eye[0], Math.max(q.eye[1], ground(q.eye[0], q.eye[2]).y + 2.2), q.eye[2]];
+      v.fov = 56; v.roll *= 1 - k;
+      this.see(q.mark);
+      return;
+    }
     if (this.look === 'cockpit') {
       const e = fit.eye;
       this.eye = [p[0] + r[0] * e[0] + u[0] * e[1] + f[0] * e[2], p[1] + r[1] * e[0] + u[1] * e[1] + f[1] * e[2], p[2] + r[2] * e[0] + u[2] * e[1] + f[2] * e[2]];
       // Eyes rest a little below the line of the nose.
       const d = unit([f[0] - u[0] * 0.05, f[1] - u[1] * 0.05, f[2] - u[2] * 0.05]);
       v.fov = 58;
-      v.look({ x: this.eye[0] * S, y: this.eye[1] * S, z: this.eye[2] * S }, { x: (this.eye[0] + d[0] * 50) * S, y: (this.eye[1] + d[1] * 50) * S, z: (this.eye[2] + d[2] * 50) * S });
+      this.see([this.eye[0] + d[0] * 50, this.eye[1] + d[1] * 50, this.eye[2] + d[2] * 50]);
       v.roll = -Math.atan2(-r[1], u[1]) / RAD;
       return;
     }
@@ -194,7 +233,7 @@ export class View {
       v.fov = 46; v.roll = 0;
       const right: V3 = [-Math.cos(a), 0, Math.sin(a)];
       // The aeroplane keeps to the right half, beside the menu.
-      v.look({ x: this.eye[0] * S, y: this.eye[1] * S, z: this.eye[2] * S }, { x: (p[0] - right[0] * d * 0.24) * S, y: (p[1] + d * 0.05) * S, z: (p[2] - right[2] * d * 0.24) * S });
+      this.see([p[0] - right[0] * d * 0.24, p[1] + d * 0.05, p[2] - right[2] * d * 0.24]);
       return;
     }
     // From behind: turns and climbs are followed softly, the wings' lean hardly or not at all.
@@ -207,7 +246,8 @@ export class View {
     e[1] = Math.max(e[1], ground(e[0], e[2]).y + 2.2);
     this.eye = e;
     v.fov = 56; v.roll = -clamp(Math.atan2(-r[1], u[1]) / RAD, -70, 70) * this.lean;
-    v.look({ x: e[0] * S, y: e[1] * S, z: e[2] * S }, { x: (p[0] + dir[0] * back * 1.2) * S, y: (p[1] + dir[1] * back * 1.2 + fit.up * 0.55) * S, z: (p[2] + dir[2] * back * 1.2) * S });
+    const m = (this.aim = [p[0] + dir[0] * back * 1.2, p[1] + dir[1] * back * 1.2 + fit.up * 0.55, p[2] + dir[2] * back * 1.2]);
+    this.see(m);
   }
 
   /** Rings, the way down, the circle for the parcel. */

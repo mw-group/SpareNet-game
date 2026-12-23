@@ -1,5 +1,6 @@
 // Every word of the game in Japanese, English and Chinese.
 
+import type { SolidKind } from './bump';
 import type { End, PlaneId } from './flight';
 import type { Sky } from './missions';
 import type { FieldId } from './world';
@@ -41,6 +42,8 @@ export const TEXT = {
   carefulStar: w('ていねいに', 'With care', '飞得细心'),
   points: w('点', ' points', '分'),
   ring: w('輪', 'Ring', '圆环'),
+  over: w('ゲームオーバー', 'Game over', '游戏结束'),
+  toJobs: w('仕事の一覧へ', 'Back to the jobs', '回到任务'),
   stall: w('失速！ {down} で機首を下げて', 'Stall! Press {down}', '失速！按 {down} 低头'),
   far: w('ここから先は海だけ。もどろう。', 'Only sea from here on. Turn back.', '前面只有大海了，往回飞吧。'),
   good: w('届いた！', 'Delivered!', '送到了！'),
@@ -55,11 +58,21 @@ export const BUTTONS: Record<string, Words> = {
 export const TOUCH: [number, Words][] = [
   [0.8, w('羽のような着陸', 'Light as a feather', '像羽毛一样轻')], [1.8, w('いい着陸', 'A good landing', '落得很稳')], [3, w('すこし強かった', 'A little firm', '有点重')], [99, w('ドスン！', 'Thump!', '咚的一声！')],
 ];
-export const ENDS: Record<Exclude<End, null>, Words> = {
+export const ENDS: Record<Exclude<End, null | 'crash'>, Words> = {
   sea: w('海におりてしまった。ボートがむかえに来る。', 'Down in the sea. The boat is on its way.', '落到海里了，小船来接你。'),
   hard: w('着陸が強すぎた。', 'That landing was too hard.', '落地太重了。'),
-  hit: w('ぶつかってしまった。', 'You ran into something.', '撞上了。'),
-  over: w('ひっくり返ってしまった。', 'It turned over.', '翻倒了。'),
+};
+/** What the aeroplane crashed into. */
+export const CRASHES: Record<SolidKind | 'land' | 'sea', Words> = {
+  house: w('建物にぶつかった。', 'You flew into a building.', '撞上了建筑物。'),
+  tower: w('管制塔にぶつかった。', 'You flew into the control tower.', '撞上了塔台。'),
+  lighthouse: w('灯台にぶつかった。', 'You flew into the lighthouse.', '撞上了灯塔。'),
+  mill: w('風車にぶつかった。', 'You flew into the windmill.', '撞上了风车。'),
+  tree: w('木にぶつかった。', 'You flew into a tree.', '撞上了树。'),
+  rock: w('岩にぶつかった。', 'You flew into a rock.', '撞上了岩石。'),
+  needle: w('岩の柱にぶつかった。', 'You flew into a rock needle.', '撞上了石柱。'),
+  land: w('地面にぶつかった。', 'You flew into the ground.', '撞上了地面。'),
+  sea: w('海にぶつかった。', 'You flew into the sea.', '撞进了海里。'),
 };
 
 export const PLANE: Record<PlaneId, { name: Words; note: Words }> = {

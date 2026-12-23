@@ -133,6 +133,8 @@ export class Radio {
   private parts: Actor[] = []; private left = 0; private queue: [string, number][] = [];
   constructor(private ctx: Ctx, private lang: Lang) {}
   say(text: string, seconds = 7, now = false): void { if (now) { this.queue = []; this.left = 0; } this.queue.push([text, seconds]); }
+  /** Say no more. */
+  hush(): void { this.queue = []; this.left = 0; this.parts.forEach((p) => p.kill()); this.parts = []; }
   update(dt: number): void {
     this.left -= dt;
     const a = clamp(this.left * 2.5, 0, 1);

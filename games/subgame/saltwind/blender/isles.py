@@ -5,6 +5,7 @@
 Writes assets/isle-<id>.glb: one object for everything that takes the light of the hour, one that shines by itself
 (windows, lamps along the strip), which the game shows from dusk on. The 0 of a model is the middle of its island at sea level;
 the scale is ten metres to the unit, as in the game's picture.
+A run over all islands also writes solids.ts, the places and sizes of what can be flown into; `--solids` writes only that.
 """
 
 import json
@@ -33,6 +34,16 @@ SAND, SAND2, GRASS, GRASS2, MEADOW, ROCK, ROCK2, ASH, SNOW = (rgb(c) for c in ('
 WET, SEA = rgb('#8fdcc8'), rgb('#2b8fb0')
 
 
+# What stands about, in metres of the world: houses (x, foot, z, width, height of the walls, depth, turn, 1 with a pitched
+# roof), trees (x, foot, z, half width, height, shape) and boulders (x, foot, z, radius, height).
+SOLID = {'HOUSES': [], 'TREES': [], 'ROCKS': []}
+HERE = [0.0, 0.0]
+
+
+def stands(kind, x, y, z, *rest):
+    SOLID[kind].append([round(float(v), 1) for v in (x + HERE[0], y, z + HERE[1], *rest)])
+
+
 class Mesh:
     """Triangles with a colour at every corner."""
 
@@ -50,7 +61,9 @@ class Mesh:
         if not self.f:
             return None
         m = bpy.data.meshes.new(name)
-        m.from_pydata(to_blender(np.array(self.v, float) * SCALE).tolist(), [], self.f)
+        # A .glb file has its right hand where the game has its left: x changes its sign, and with it the order of the corners.
+        self.f, self.c = [f[::-1] for f in self.f], [c[::-1] for c in self.c]
+        m.from_pydata(to_blender(np.array(self.v, float) * SCALE * [-1, 1, 1]).tolist(), [], self.f)
         o = bpy.data.objects.new(name, m)
         bpy.context.collection.objects.link(o)
         layer = m.color_attributes.new('Col', 'FLOAT_COLOR', 'CORNER')
@@ -82,6 +95,7 @@ def tree(m, rng, x, y, z, s, kind):
         dark, light = rgb('#3f8044'), rgb('#7fb654')
     t = rng.uniform(0.88, 1.12)
     h, w = s * rng.uniform(0.85, 1.2), s
+    stands('TREES', x, y, z, w * {'fir': 0.36, 'palm': 0.5}.get(kind, 0.48), h, {'round': 0, 'fir': 1, 'palm': 2}[kind])
     if parts:
         for low, top, r in parts:
             pts = [(x + a * r * w, y + low * h, z + b * r * w) for a, b in ring] + [(x, y + top * h, z)]
@@ -119,6 +133,8 @@ def block(m, at, size, color, turn=0.0, top=None, roof=None, over=0.6):
     """A house or a shed: walls, and a flat or a pitched roof."""
     x, y, z = at
     w, h, d = size
+    if d > 1:
+        stands('HOUSES', x, y, z, w, h, d, turn, 1 if roof else 0)
     a = math.radians(turn)
     s, c = math.sin(a), math.cos(a)
 
@@ -350,6 +366,8 @@ def build(isle):
         a0 = rng.uniform(0, 6)
         ring = [(x - ox + math.sin(a0 + i * 1.257) * r, y - 0.6, z - oz + math.cos(a0 + i * 1.257) * r) for i in range(5)]
         top = (x - ox + rng.uniform(-0.5, 0.5), y + r * rng.uniform(0.5, 0.8), z - oz)
+        if rocky:
+            stands('ROCKS', x - ox, y, z - oz, r, r * 0.65)
         m.add(ring + [top], [[i, (i + 1) % 5, 5] for i in range(5)], [[c0 * 0.72, c0 * 0.72, c0 * 1.12]] * 5)
     # Trees stand in woods, not evenly.
     want, made, tries = isle['trees'], 0, 0
@@ -396,11 +414,29 @@ def build(isle):
     return m, shine
 
 
+def solids():
+    for isle in W['isles']:
+        HERE[:] = isle['x'], isle['z']
+        build(isle)
+    with open(os.path.join(here, '..', 'solids.ts'), 'w') as f:
+        f.write('// Written by blender/isles.py, do not edit: what stands on the islands and can be flown into. Metres.\n')
+        for name, note in (('HOUSES', 'x, foot, z, width, height of the walls, depth, turn (degrees), 1 with a pitched roof'), ('TREES', 'x, foot, z, half width, height, shape: 0 round, 1 fir, 2 palm'), ('ROCKS', 'x, foot, z, radius, height')):
+            rows = [','.join(f'{v:g}' for v in q) for q in SOLID[name]]
+            f.write(f'\n/** Each: {note}. */\nexport const {name}: readonly (readonly number[])[] = [\n')
+            for i in range(0, len(rows), 6):
+                f.write('  ' + ', '.join(f'[{r}]' for r in rows[i:i + 6]) + ',\n')
+            f.write('];\n')
+    print('MADE solids.ts', {k: len(v) for k, v in SOLID.items()})
+
+
 def main():
     args = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
     look = args[args.index('--look') + 1] if '--look' in args else None
+    some = [a for a in args if a in [i['id'] for i in W['isles']]]
+    if not some:
+        solids()
     for isle in W['isles']:
-        if [a for a in args if a in [i['id'] for i in W['isles']]] and isle['id'] not in args:
+        if '--solids' in args or (some and isle['id'] not in args):
             continue
         for part in (0, 1):
             bpy.ops.wm.read_factory_settings(use_empty=True)

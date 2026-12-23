@@ -2,25 +2,27 @@
 //
 // world.ts     where the islands lie and how high the ground is
 // flight.ts    how the aeroplanes fly, in steps of 1/60 second, and the helping hand of the easy handling
+// bump.ts      what can be flown into; solids.ts, written by blender/isles.py, says where it stands
 // missions.ts  the twelve jobs and their rules; pilot.ts flies them by itself (check-missions.mjs)
-// view.ts      the picture of the world; panel.ts the instruments, chart, marker and radio
+// view.ts      the picture of the world; panel.ts the instruments, chart, marker and radio; boom.ts a crash
 // menu.ts      title, jobs, free flight, help; look.ts colours and plates; words.ts every word in three languages
 // blender/     makes the islands and aeroplanes; make-world.mjs, make-pictures.py, make-sounds.mjs the rest
 
 import { defineGame, type Actor, type Ctx, type SceneDef } from '../../../engine/api/core';
 import { fx, type Fx, type ParticleDef } from '../../../engine/api/fx';
 import { skin } from '../../../engine/api/skin';
+import { BIT_FILES } from './boom';
 import { clamp, FREE, Helper, type Hands, type V3 } from './flight';
 import { COLORS, ENAMEL, HOURS, IMAGES } from './look';
 import { choice, Focus, free, help, jobs, open, saved, star, title, type Free, type Item } from './menu';
 import { MISSIONS, Trip, type News, type Weather } from './missions';
 import { Chart, Dials, langOf, Marker, Radio, rect, shout, write, type Lang } from './panel';
 import { BALLOONS, ISLE_FILES, PLANE_FILES, View, type Look } from './view';
-import { ENDS, JOBS, TEXT, TIPS, TOUCH, keyed } from './words';
+import { CRASHES, ENDS, JOBS, TEXT, TIPS, TOUCH, keyed } from './words';
 import { field, FIELDS, land } from './world';
 
 const STEP = 1 / 60;
-const SOUNDS = ['tap', 'ring', 'step', 'radio', 'chirp', 'thump', 'crash', 'splash', 'stall', 'flaps', 'drop', 'chute', 'balloon', 'star', 'win', 'oh', 'stop', 'engine', 'wind', 'rain'];
+const SOUNDS = ['tap', 'ring', 'step', 'radio', 'chirp', 'thump', 'crash', 'boom', 'splash', 'stall', 'flaps', 'drop', 'chute', 'balloon', 'star', 'win', 'oh', 'stop', 'engine', 'wind', 'rain'];
 
 const SPARKLE: ParticleDef = { look: 'star', count: 14, life: [0.4, 0.8], speed: [80, 260], drag: 3, size: [22, 3], color: ['#fff6d8', '#ffc84a', '#ff9a3c'], pickColor: true, spin: [40, 160] };
 const HALO: ParticleDef = { look: 'ring', count: 1, life: 0.5, size: [60, 420], grow: 'out', color: '#ffe9a8', alpha: [0.7, 0], sizeVary: 0 };
@@ -135,6 +137,12 @@ function tell(ctx: Ctx, f: Flight, e: News): void {
     case 'quit': play('stop', 0.6); break;
     case 'weather': f.view.weather(e.to.sky, e.seconds); break;
     case 'end':
+      if (e.end === 'crash') {
+        f.over = 2.8; f.view.crash(); f.look = 'chase'; f.radio.hush();
+        play('boom', 0.95); play('crash', 0.5);
+        if (trip.plane.struck?.kind === 'sea') play('splash', 0.7);
+        break;
+      }
       f.over = 1.3;
       if (e.end === 'sea') { play('splash', 0.8); light.burst(FOAM, here.x, here.y); } else { play('crash', 0.7); light.burst(DUST, here.x, here.y - 10); }
       break;
@@ -181,7 +189,7 @@ function pause(ctx: Ctx, f: Flight): void {
 }
 
 function down(ctx: Ctx, f: Flight): void {
-  const l = f.lang, end = f.trip.plane.end!;
+  const l = f.lang, end = f.trip.plane.end as 'sea' | 'hard';
   sheet(ctx, f, 250, (add, _items, close) => {
     add(write(ctx, 0, 74, ENDS[end][l], 24, { layer: 161, width: 450 }));
     sheetPut(0, 4, 320, 60, TEXT.retry[l], () => {
@@ -197,6 +205,17 @@ function down(ctx: Ctx, f: Flight): void {
     }, 'primary');
     sheetPut(-92, -70, 172, 46, TEXT.restart[l], () => anew(ctx, f), 'small');
     sheetPut(92, -70, 172, 46, TEXT.leave[l], () => leave(ctx, f), 'small');
+  });
+}
+
+/** After a crash the flight is over: from the beginning, or back to the list. */
+function over(ctx: Ctx, f: Flight): void {
+  const l = f.lang, kind = f.trip.plane.struck!.kind;
+  sheet(ctx, f, 270, (add) => {
+    add(write(ctx, 0, 82, TEXT.over[l], 40, { color: COLORS.red, layer: 161, width: 460 }));
+    add(write(ctx, 0, 34, CRASHES[kind][l], 20, { font: 'text', color: COLORS.pale, layer: 161, width: 450 }));
+    sheetPut(0, -24, 320, 60, TEXT.again[l], () => anew(ctx, f), 'primary');
+    sheetPut(0, -90, 260, 48, (f.job ? TEXT.toJobs : TEXT.leave)[l], () => leave(ctx, f), 'small');
   });
 }
 
@@ -240,11 +259,12 @@ const play: SceneDef = {
   update(ctx, dt) {
     const f = now;
     if (!f) return;
-    if (f.window) { f.window.focus.update(); if (ctx.input.pressed('pause')) f.window?.end(); f.view.draw(1, 0); return; }
+    const gone = f.trip.plane.end === 'crash';
+    if (f.window) { f.window.focus.update(); if (ctx.input.pressed('pause') && !gone) f.window?.end(); f.view.draw(1, gone ? dt : 0); return; }
     if (ctx.input.pressed('pause')) { pause(ctx, f); return; }
     const t = f.trip, p = t.plane;
     read(ctx, f, dt);
-    if (ctx.input.pressed('view')) { f.look = f.look === 'chase' ? 'cockpit' : 'chase'; f.view.look = f.look; ctx.save.set('salt.look', f.look); }
+    if (ctx.input.pressed('view') && !gone) { f.look = f.look === 'chase' ? 'cockpit' : 'chase'; f.view.look = f.look; ctx.save.set('salt.look', f.look); }
     if (ctx.input.pressed('drop')) t.drop();
     f.rest = Math.min(f.rest + dt, 5 * STEP);
     while (f.rest >= STEP) {
@@ -267,7 +287,7 @@ const play: SceneDef = {
     f.warn -= dt; f.beep -= dt; f.lost -= dt;
     if ((p.stalled || (!f.easy && !p.onGround && p.air < p.type.stall * 1.08)) && !p.end && f.beep <= 0) { f.beep = 0.42; ctx.audio.play('stall', { volume: 0.4 }); if (p.stalled && f.warn <= 0) { f.warn = 3; shout(ctx, keyed(TEXT.stall, f.lang, f.flip), 100, '#ffb08a', 28); } }
     if (Math.max(Math.abs(p.p[0]) - 7800, Math.abs(p.p[2]) - 7000) > 0 && f.lost <= 0) { f.lost = 25; f.radio.say(TEXT.far[f.lang], 6, true); }
-    if (f.over > 0) { f.over -= dt; if (f.over <= 0) { if (t.result) finish(ctx, f); else if (p.end) down(ctx, f); } }
+    if (f.over > 0) { f.over -= dt; if (f.over <= 0) { if (t.result) finish(ctx, f); else if (gone) over(ctx, f); else if (p.end) down(ctx, f); } }
   },
   leave() { now = null; },
 };
@@ -291,7 +311,7 @@ export default defineGame({
     sheets: { horizon: { file: 'horizon.png', frameWidth: 240, frameHeight: 240, anims: Object.fromEntries(Array.from({ length: 49 }, (_, i) => [`p${i}`, { frames: [i], fps: 1 }])) } },
     sounds: Object.fromEntries(SOUNDS.map((n) => [n, `${n}.wav`])),
     music: { club: 'club.wav', sky: 'sky.wav' },
-    models: { ...PLANE_FILES, ...ISLE_FILES },
+    models: { ...PLANE_FILES, ...BIT_FILES, ...ISLE_FILES },
     fonts: { num: 'fonts/title.ttf', sign: { ja: 'fonts/sign.ttf', en: 'fonts/sign.ttf', zh: 'fonts/sign-zh.ttf' }, text: 'fonts/text.ttf', title: { ja: 'fonts/title.ttf', en: 'fonts/title.ttf', zh: 'fonts/sign-zh.ttf' } },
   },
   actions: {

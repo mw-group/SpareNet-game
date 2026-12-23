@@ -3,7 +3,7 @@
     /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P planes.py -- [name ...] [--look folder]
 
 Writes assets/<name>.glb. The nose looks along z, 0 is the middle of the aeroplane, one unit is a metre. A cockpit is
-seen from inside: its 0 is the pilot's eye.
+seen from inside: its 0 is the pilot's eye. The pieces that fly about after a crash (bit-...) turn round their own middle.
 """
 
 import math
@@ -34,6 +34,7 @@ def wheel(f, x, y, z, r, leg=None, spat=None):
 
 
 def lamp(f, at, color):
+    # Red on the left wing. A .glb file has its right hand where the game has its left, so left is x > 0 here.
     f.lathe((at[0], at[1] - 0.05, at[2]), [(0.045, 0), (0.06, 0.05), (0.03, 0.1), (0, 0.11)], color, 6, shine=True)
 
 
@@ -52,7 +53,7 @@ def clover(f):
         f.pipe([(s * 0.56, -0.42, 0.2), (s * 2.6, 0.9, 0.28)], 0.04, CREAM, 6)
         f.pipe([(s * 0.56, -0.42, 0.0), (s * 2.6, 0.9, -0.22)], 0.03, CREAM, 6)
         wheel(f, s * 1.12, -1.08, 0.0, 0.26, (s * 0.5, -0.5, 0.0), G)
-        lamp(f, (s * 5.2, 1.04, 0.45), '#ff5a4a' if s < 0 else '#5dff9a')
+        lamp(f, (s * 5.2, 1.04, 0.45), '#ff5a4a' if s > 0 else '#5dff9a')
     wheel(f, 0, -1.12, 1.75, 0.22, (0, -0.4, 1.75), G)
     f.wing((0, 0.38, -3.6), (1.6, 0.42, -3.7), (0.95, 0.66), 0.09, Y, G, 0.72)
     f.wing((0, 0.35, -3.45), (0, 1.62, -3.95), (1.25, 0.66), 0.09, Y, G, 0.66, both=False)
@@ -74,7 +75,7 @@ def walnut(f):
         x = s * 2.7
         engine(f, x, T, B2)
         wheel(f, s * 1.75, -1.72, 0.1, 0.42, (s * 1.0, -0.9, 0.1))
-        lamp(f, (s * 9.0, 1.78, 0.5), '#ff5a4a' if s < 0 else '#5dff9a')
+        lamp(f, (s * 9.0, 1.78, 0.5), '#ff5a4a' if s > 0 else '#5dff9a')
     f.wing((0, 1.32, 0.1), (9.0, 1.78, 0.1), (2.5, 1.5), 0.13, B2, T, 0.84)
     f.block((0, 1.3, 0.0), (2.1, 0.3, 2.4), B2, 0.08)
     wheel(f, 0, -1.76, 3.5, 0.34, (0, -0.8, 3.5))
@@ -100,7 +101,7 @@ def pepper(f):
     f.wing((0, -0.28, 0.15), (4.2, 0.02, -0.05), (1.45, 0.8), 0.12, R, W, 0.72)
     for s in (1, -1):
         wheel(f, s * 1.15, -1.02, 0.35, 0.22, (s * 0.95, -0.25, 0.3), D)
-        lamp(f, (s * 4.2, 0.03, 0.1), '#ff5a4a' if s < 0 else '#5dff9a')
+        lamp(f, (s * 4.2, 0.03, 0.1), '#ff5a4a' if s > 0 else '#5dff9a')
     wheel(f, 0, -1.0, 1.85, 0.2, (0, -0.3, 1.8), D)
     f.wing((0, 0.24, -3.05), (1.45, 0.28, -3.2), (0.85, 0.5), 0.09, R, W, 0.65)
     f.wing((0, 0.25, -2.85), (0, 1.35, -3.4), (1.15, 0.55), 0.09, R, W, 0.62, both=False)
@@ -159,10 +160,35 @@ def in_pepper(f):
         f.wing((s * 0.6, -0.92, -0.1), (s * 4.2, -0.64, -0.3), (1.4, 0.8), 0.12, R, W, 0.72, both=False)
 
 
+# ── after a crash ──
+
+def bit_wing(f, half, chord, thick, color, tip):
+    f.wing((-half, 0, 0), (half, 0.08, 0), chord, thick, color, tip, 0.74, both=False)
+
+
+def bit_tail(f, long, w, h, fin, color, trim, twin=0.0):
+    f.loft([(-long, h * 0.5, w * 0.3, h * 0.4, 2.2), (-long * 0.2, h * 0.2, w * 0.7, h * 0.75, 2.3), (long * 0.8, 0, w, h, 2.6)], color, 12)
+    f.wing((0, h * 0.5, -long * 0.6), (long * 1.1, h * 0.55, -long * 0.7), (long * 0.7, long * 0.45), 0.09, color, trim, 0.7)
+    for s in ((1, -1) if twin else (0,)):
+        f.wing((s * twin, h * 0.4, -long * 0.55), (s * twin, h * 0.4 + fin, -long * 0.9), (long * 0.85, long * 0.45), 0.09, color, trim, 0.65, both=False)
+
+
+def bit_nose(f, long, w, h, color, belly, trim):
+    f.loft([(-long, 0, w, h, 3), (long * 0.1, -0.03, w * 0.95, h * 0.9, 2.7), (long * 0.8, -0.06, w * 0.66, h * 0.62, 2.3), (long, -0.06, w * 0.4, h * 0.4, 2.1)], color, 14, belly=belly, line=-0.3, line_color=trim)
+    f.lathe((0, -0.06, long), [(w * 0.34, 0), (w * 0.28, 0.12), (0, 0.3)], trim, 10, turn=F)
+
+
+BITS = {
+    'bit-clover-wing': (lambda f: bit_wing(f, 2.4, (1.45, 1.25), 0.135, '#f4b63a', '#2f7d5b'), 5), 'bit-clover-tail': (lambda f: bit_tail(f, 1.2, 0.34, 0.4, 1.2, '#f4b63a', '#2f7d5b'), 4), 'bit-clover-nose': (lambda f: bit_nose(f, 1.1, 0.56, 0.62, '#f4b63a', CREAM, '#2f7d5b'), 3),
+    'bit-walnut-wing': (lambda f: bit_wing(f, 3.9, (2.4, 1.6), 0.13, '#e9d7b0', '#2f6f86'), 8), 'bit-walnut-tail': (lambda f: bit_tail(f, 2.2, 0.8, 0.85, 1.7, '#e9d7b0', '#2f6f86', 2.4), 7), 'bit-walnut-nose': (lambda f: bit_nose(f, 1.9, 1.15, 1.2, '#e9d7b0', '#8a5a3a', '#2f6f86'), 5),
+    'bit-pepper-wing': (lambda f: bit_wing(f, 1.9, (1.35, 0.85), 0.12, '#d8362c', '#fff3dc'), 4), 'bit-pepper-tail': (lambda f: bit_tail(f, 1.0, 0.3, 0.36, 1.0, '#d8362c', '#fff3dc'), 3.4), 'bit-pepper-nose': (lambda f: bit_nose(f, 1.1, 0.44, 0.46, '#d8362c', '#7f1b1e', '#fff3dc'), 3),
+    'bit-wheel': (lambda f: wheel(f, 0, 0, 0, 0.3, (0.1, 0.8, 0)), 1.6),
+}
 ALL = {
     'clover': (clover, 11), 'walnut': (walnut, 18.6), 'pepper': (pepper, 9),
     'prop2': (lambda f: prop(f, 2, 0.95, 0.2, '#4b3a30', '#f6ecd2'), 2.2), 'prop3': (lambda f: prop(f, 3, 1.15, 0.24, '#3a3c44', '#f4b63a'), 2.6), 'prop4': (lambda f: prop(f, 3, 0.95, 0.24, '#2d2e36', '#fff3dc'), 2.2),
     'in-clover': (in_clover, 3), 'in-walnut': (in_walnut, 3), 'in-pepper': (in_pepper, 3),
+    **BITS,
 }
 
 

@@ -7,7 +7,7 @@
       "Fly through the yellow rings. Arrow marks and the chart show where the next place lies.",
       "To land, bring the power back to about half, set the flaps, and follow the green rings down. Two red and two white lights beside the runway mean the height is right.",
       "Over the runway take the power off, press ↑ a little to lift the nose and touch down softly. On the ground keep S or ▼ pressed to brake.",
-      "After a mishap you go on from the last ring or the last step."
+      "Flying into a building, a tree, a rock or a hillside, or hitting the ground or the sea hard, destroys the aeroplane: it explodes and the game is over. After a landing that was only too firm, or a soft one on the water, you go on from the last ring or the last step."
     ],
     "controls": [
       {
@@ -62,7 +62,7 @@
       "黄色い輪をくぐります。次の場所は矢印と海図でわかります。",
       "着陸はエンジンを半分くらいにし、フラップを出して、緑の輪を追って降ります。滑走路わきの灯りが赤二つ・白二つなら、ちょうどいい高さです。",
       "滑走路の上でエンジンを切り、↑ を軽く押して少し機首を上げ、やさしく接地します。地上では S か ▼ を押し続けるとブレーキです。",
-      "失敗しても、最後の輪や段階から続けられます。"
+      "建物・木・岩・山にぶつかったり、海や地面に激しく落ちたりすると飛行機は爆発し、ゲームオーバーです。強すぎた着陸や静かな着水なら、最後の輪や段階から続けられます。"
     ],
     "controls": [
       {
@@ -117,7 +117,7 @@
       "穿过黄色圆环。箭头和海图会告诉你下一个地方在哪里。",
       "降落时油门收到一半左右，放下襟翼，跟着绿色圆环往下飞。跑道旁边的灯两红两白，说明高度正好。",
       "到了跑道上方收掉油门，轻按 ↑ 稍微抬头，轻轻落地。在地上按住 S 或 ▼ 刹车。",
-      "出了意外，可以从最后一个圆环或最后一步继续。"
+      "撞上建筑物、树、岩石、山坡，或者重重摔到地面、海里，飞机会爆炸，游戏结束。只是落地太重或轻轻落在海上，可以从最后一个圆环或最后一步继续。"
     ],
     "controls": [
       {

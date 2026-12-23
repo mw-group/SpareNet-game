@@ -205,7 +205,18 @@ def waves():
     Image.fromarray(np.clip(v, 0, 255).astype(np.uint8)).convert('RGB').save(os.path.join(out, 'waves.png'))
 
 
+def shine():
+    """The light of an explosion: bright in the middle, gone at the rim."""
+    n = 256
+    y, x = np.mgrid[0:n, 0:n]
+    r = np.clip(np.hypot(x - n / 2 + 0.5, y - n / 2 + 0.5) / (n / 2), 0, 1)
+    k = (1 - r) ** 2 * (1 + 2 * r)
+    rgba = np.stack([np.full_like(k, 255), 190 + 60 * k, 90 + 140 * k ** 2, 255 * k], 2)
+    Image.fromarray(np.clip(rgba, 0, 255).astype(np.uint8), 'RGBA').save(os.path.join(out, 'shine.png'))
+
+
 dials()
 chart()
 waves()
+shine()
 print('pictures:', ', '.join(sorted(f for f in os.listdir(out) if f.endswith('.png'))))

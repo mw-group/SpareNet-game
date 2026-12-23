@@ -118,6 +118,42 @@
    "prompt": "One tall towering cumulus cloud seen from the side: round billows stacked high in bright white with pale blue grey shading on the right and below, soft flat bottom, soft feathery edges that fade out. Only this cloud on an empty transparent background, no people, no scenery."
   },
   {
+   "name": "fire1",
+   "file": "assets/fire1.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A round billowing ball of fire, seen from the front: many soft rounded puffs, nearly white and pale yellow in the middle, then warm yellow, orange, and deep red at the uneven rim, no smoke, no sparks, exactly centred. Only this object, no people, no scenery."
+  },
+  {
+   "name": "fire2",
+   "file": "assets/fire2.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "An uneven lump of flame seen from the front: five or six rounded fire puffs of different sizes grown together, bright yellow in their middles, orange outside, dark red in the folds, no smoke, no sparks, exactly centred. Only this object, no people, no scenery."
+  },
+  {
+   "name": "smoke1",
+   "file": "assets/smoke1.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A thick round puff of dark grey smoke, seen from the front: many soft rounded billows, lighter warm grey at the upper left, dark charcoal at the lower right, uneven soft rim, exactly centred. Only this object, no people, no scenery."
+  },
+  {
+   "name": "smoke2",
+   "file": "assets/smoke2.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A loose uneven puff of brownish grey smoke, seen from the front: seven soft rounded billows of different sizes, lighter at the top, darker below, exactly centred. Only this object, no people, no scenery."
+  },
+  {
    "name": "cover",
    "file": "cover.png",
    "size": [
