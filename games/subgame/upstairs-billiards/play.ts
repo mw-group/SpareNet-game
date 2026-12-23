@@ -97,8 +97,17 @@ export class Play {
     room.on('rest', (d) => { const r = d as Rest; this.rests.set(r.n, r); });
     room.onShare((d, from) => { if (!from.me) this.lent = d as Show; });
     room.onGone((p) => { if (this.m.winner === null) { this.m.give(p.id === room.round?.players[0].id ? 0 : 1); this.step = 'end'; this.over(); } });
-    room.onPeers(() => { this.lost = room.peers.length > 1 && !room.peers.every((p) => p.here) ? 'other' : ''; });
-    room.onLine((l) => { this.lost = l === 'down' ? 'me' : ''; if (l === 'lost') { this.m.give(this.m.setup.me); this.step = 'end'; this.over(); } });
+    room.onPeers(() => { this.missing(room.peers.length > 1 && !room.peers.every((p) => p.here) ? 'other' : ''); });
+    room.onLine((l) => { this.missing(l === 'down' ? 'me' : ''); if (l === 'lost') { this.m.give(this.m.setup.me); this.step = 'end'; this.over(); } });
+  }
+  /** Someone's line broke, or everyone is back: then the hint from before returns. */
+  private missing(who: '' | 'me' | 'other'): void {
+    if (this.lost && !who) {
+      const f = this.m.f;
+      if (this.step === 'aim') this.help();
+      else this.hud.help((this.step === 'watch' || this.step === 'choice') && !this.mine(f.turn) ? this.s.say('otherTurn', this.name(f.turn)) : '');
+    }
+    this.lost = who;
   }
   private act(move: Move): void { if (this.room) this.room.send('move', move); else this.inbox.push(move); }
 
@@ -446,8 +455,9 @@ export class Play {
   /** Both know how it lies: say what it means. */
   private settled(r: Report): void {
     if (this.puzzle) { this.proved(); return; }
-    const m = this.m, f = m.f, s = this.s, rest = this.rests.get(m.n);
+    const m = this.m, s = this.s, rest = this.rests.get(m.n);
     if (rest && m.adopt(rest)) this.ctx.platform.event('table_differs', { n: m.n });
+    const f = m.f;
     m.close();
     for (const id of r.back) this.v.rack(m.t, id < 0);
     let stay = 0.35;

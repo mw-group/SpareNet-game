@@ -1,0 +1,74 @@
+{
+  "en": {
+    "goal": "Win more frames than the other player. In eight-ball you clear your own group and then the eight. In nine-ball you always hit the lowest ball first, and whoever pots the nine wins.",
+    "steps": [
+      "Turn the cue until the line points where you want the ball to go. Then pull the cue at the right edge down and let go: the further you pull, the harder the shot.",
+      "Eight-ball: the first ball you pot after the break decides whether you play the solids (1 to 7) or the stripes (9 to 15). When your group is gone, tap a pocket and pot the eight there.",
+      "Nine-ball: hit the lowest ball on the table first. Any ball that falls after that counts, and the nine wins at once.",
+      "A foul (white ball potted, wrong ball first, nothing reaches a cushion) lets the other player put the white ball anywhere. In nine-ball three fouls in a row lose the frame.",
+      "Play a guest, two people at one device, or a friend online: open a table and pass on its number or the link.",
+      "Practice leaves you alone with the table. The 30 trick shots give up to three stars each: fewer tries, more stars."
+    ],
+    "controls": [
+      { "input": "Drag on the table / arrow keys left and right / left stick", "does": "Aim" },
+      { "input": "Pull the cue at the right edge down and let go / hold and release Space / hold and release A", "does": "Shoot, with the power you see on the cue" },
+      { "input": "White ball at the lower left / W A S D / right stick", "does": "Choose where the tip hits: top, draw or side spin" },
+      { "input": "Eye button at the top right", "does": "Look from above or from behind the cue" },
+      { "input": "Drag the white ball, then “Put down”", "does": "Place it after a foul" }
+    ],
+    "tips": [
+      "Hit the white ball low and it comes back, hit it high and it follows.",
+      "The short line behind the ball shows where it will go. In the settings you can make it longer or switch it off.",
+      "Stuck on a trick shot? After a few tries you can watch it done.",
+      "If your line breaks online, open the page again: the match goes on where it was."
+    ]
+  },
+  "ja": {
+    "goal": "相手より多くのラックを取れば勝ちです。エイトボールは自分のグループを全部入れてから8番を、ナインボールは一番小さい番号から当てて9番を入れます。",
+    "steps": [
+      "線が行かせたい方向を向くまで狙いを回し、右はしのキューを下に引いて離します。長く引くほど強く打ちます。",
+      "エイトボール：ブレイクのあと最初に入れた球で、ソリッド（1〜7）かストライプ（9〜15）かが決まります。全部入れたら、ポケットをタップしてそこに8番を入れます。",
+      "ナインボール：台の上で一番小さい番号に先に当てます。そのあとはどの球が落ちてもよく、9番が落ちればその場で勝ちです。",
+      "ファウル（手球が落ちる、違う球に先に当たる、どの球もクッションに届かない）をすると、相手が手球を好きな所に置けます。ナインボールでは三回続けてファウルするとそのラックは負けです。",
+      "常連との勝負、一台で二人、友達とのオンライン対戦ができます。オンラインでは台をひらいて、番号かリンクを友達に送ります。",
+      "練習では一人で好きなだけ打てます。曲球チャレンジは30問、少ない回数で成功するほど星が増えます（最大3つ）。"
+    ],
+    "controls": [
+      { "input": "台の上をドラッグ / 左右キー / 左スティック", "does": "狙う" },
+      { "input": "右はしのキューを下に引いて離す / スペースを押し続けて離す / Aを押し続けて離す", "does": "キューに出る強さで打つ" },
+      { "input": "左下の白い球 / W A S D / 右スティック", "does": "突く場所を選ぶ（押し、引き、ひねり）" },
+      { "input": "右上の目のボタン", "does": "上からの視点とキューの後ろの視点を切りかえる" },
+      { "input": "手球をドラッグして「置く」", "does": "ファウルのあと手球を置く" }
+    ],
+    "tips": [
+      "手球の下を突くと戻り、上を突くと先へ進みます。",
+      "球の先に出る短い線が、その球の行き先です。設定で長くしたり消したりできます。",
+      "曲球で行きづまったら、何回か打つとお手本を見られます。",
+      "オンラインで回線が切れても、ページを開き直せば続きから打てます。"
+    ]
+  },
+  "zh": {
+    "goal": "比对手多赢几局。八球要先打完自己那一组，再打进八号球；九球每次都要先碰台上号码最小的球，打进九号球就赢。",
+    "steps": [
+      "转动方向，让线指向想打的地方。再把右边的球杆往下拉，松手出杆，拉得越长打得越重。",
+      "八球：开球以后，第一颗打进的球决定你打全色球（1 到 7）还是花色球（9 到 15）。打完自己那一组，点一个袋口，把八号球打进那里。",
+      "九球：先碰台上号码最小的球，之后哪颗球进袋都算，九号球进袋马上赢下这一局。",
+      "犯规（白球落袋、先碰了别的球、碰球后没有球到库边）以后，对方可以把白球放在任何地方。九球里连续三次犯规就输掉这一局。",
+      "可以和熟客打，两个人用一台设备打，也可以和朋友联网打：开一张球台，把房间号或者链接发给朋友。",
+      "自由练习时球台是你一个人的。花式球题有 30 道，用的次数越少，星星越多，每道最多三颗。"
+    ],
+    "controls": [
+      { "input": "在球台上拖动 / 左右方向键 / 左摇杆", "does": "瞄准" },
+      { "input": "把右边的球杆往下拉再松手 / 按住空格再松开 / 按住 A 再松开", "does": "按球杆上显示的力度出杆" },
+      { "input": "左下角的白球 / W A S D / 右摇杆", "does": "选击球点：高杆、低杆、左右旋转" },
+      { "input": "右上角的眼睛按钮", "does": "在俯视和球杆后方之间切换" },
+      { "input": "拖动白球，再点“放好”", "does": "犯规以后放白球" }
+    ],
+    "tips": [
+      "打白球的下面，它会退回来；打上面，它会跟着往前走。",
+      "目标球前面的短线就是它要去的方向，在设置里可以加长，也可以关掉。",
+      "花式球题打不出来的时候，多试几次就能看示范。",
+      "联网时断了线，重新打开页面就能接着打。"
+    ]
+  }
+}
