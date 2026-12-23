@@ -81,3 +81,7 @@
 | `stick-row`、`stick-col` | 串（粗一些，代替 skewer-row/col） | 104×104 |
 | `dish0`～`dish9` | 十道做好的菜 | 170×130 |
 | `p-ice`、`p-wood`、`p-steam`、`p-petal` | 粒子：冰碴、木屑、蒸汽、花瓣 | 44、44、96、40 |
+
+## 声音
+
+声音由 Codex 按 `../art-tool/sound/briefs/midnight-yatai.json` 里写的需求设计，全部由 `sound/make.py` 算出来，没有素材。改需求或要求改进：`../art-tool/sound/README.md`。播放用 `sounds.ts` 的 `hear()`，常响的音效有几个变化，自动换着放。

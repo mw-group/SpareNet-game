@@ -8,6 +8,7 @@ import { fx, type Emitter, type Fx } from '../../../engine/api/fx';
 import { grid, type Cell } from '../../../engine/api/grid';
 import { skin, type Skin } from '../../../engine/api/skin';
 import * as FX from './effects';
+import { hear, MUSIC, SOUNDS } from './sounds';
 
 // ───────── Rules ─────────
 
@@ -803,7 +804,7 @@ class Stage {
     face.onTap(() => {
       if (used) return;
       used = true;
-      this.ctx.audio.play('tap');
+      hear(this.ctx, 'tap', { volume: 0.85 });
       const press = (k: number): void => { face.scaleX = face.scaleY = text.scaleX = text.scaleY = 1 - 0.06 * k; };
       void this.run(0.07, press).then(() => this.run(0.09, (k) => press(1 - k)))
         .then(() => { used = false; if (face.alive) fn(); });
@@ -831,7 +832,7 @@ let musicOn = false;
 function startMusic(ctx: Ctx): void {
   if (musicOn) return;
   musicOn = true;
-  ctx.audio.music('night', { volume: 0.35 });
+  ctx.audio.music('night', { volume: 0.42 });
 }
 
 interface Progress { best: number[]; stars: number[]; open: number }
@@ -857,7 +858,7 @@ function titleScene(ctx: Ctx): void {
   guests.forEach((g, i) => {
     g.scale = 0.72;
     let hop = 0;
-    g.parts[0].a.onTap(() => { hop = 1; ctx.audio.play('tap'); s.fx.burst(FX.arrive, g.x, 120, { layer: L.panel - 1 }); });
+    g.parts[0].a.onTap(() => { hop = 1; hear(ctx, 'tap', { volume: 0.85 }); s.fx.burst(FX.arrive, g.x, 120, { layer: L.panel - 1 }); });
     s.each((dt) => {
       hop = Math.max(0, hop - dt * 2);
       g.squash = 1 + 0.012 * Math.sin(ctx.time.now * 1.3 + i * 1.7) + 0.05 * Math.sin(hop * Math.PI);
@@ -901,7 +902,7 @@ function nightsScene(ctx: Ctx): void {
     for (let i = 0; i < 3; i++) s.pic(i < stars ? 'star' : 'star-off', x - 32 + i * 32, y - 78, L.panel, 0.26);
     ctx.world.spawn({ x: x, y: y, tags: ['button', 'night-' + (n + 1)] });
     lamp.onTap(() => {
-      ctx.audio.play('tap');
+      hear(ctx, 'tap', { volume: 0.85 });
       for (const a of [lamp, label]) void a.tween({ scaleX: 1.12, scaleY: 1.12 }, 0.09);
       ctx.time.after(0.12, () => ctx.goto('play', { level: n + 1 }));
     });
@@ -918,7 +919,7 @@ function playScene(ctx: Ctx, data?: unknown): void {
   const night = new Night(level, () => ctx.random.next());
   const board = grid<number>(ctx, { cols: COLS, rows: ROWS, cell: CELL, center: { x: 0, y: BOARD_Y } });
   const spot = (i: number): { x: number; y: number } => board.toWorld(colOf(i), rowOf(i));
-  const sound = (name: string, volume = 1): void => ctx.audio.play(name, { volume: volume });
+  const sound = (name: string, volume = 0.95): void => hear(ctx, name, { volume: volume });
 
   let busy = true;
   let ended = false;
@@ -1150,7 +1151,7 @@ function playScene(ctx: Ctx, data?: unknown): void {
     if (!g) return;
     const p = spot(cell);
     const v = viewAt(cell);
-    sound('nope', 0.6);
+    sound('nope', 0.8);
     tell(night.kitchen.crate[cell] ? 'tip_crate' : 'tip_ice');
     void s.run(0.3, (k) => {
       const x = p.x + 5 * Math.sin(k * Math.PI * 2) * (1 - k);
@@ -1291,7 +1292,7 @@ function playScene(ctx: Ctx, data?: unknown): void {
       v.body.kill();
       s.fx.burst(FX.arrive, to.x, to.y, { layer: L.fly + 1 });
       flying--;
-      sound('collect', 0.5);
+      sound('collect', 0.85);
       tickGoal(v.kind);
     });
   };
@@ -1396,7 +1397,7 @@ function playScene(ctx: Ctx, data?: unknown): void {
     }
     if (longest) {
       await s.run(longest + 0.02, () => undefined);
-      sound('land', 0.35);
+      sound('land', 0.8);
       await s.run(0.08, () => undefined);
     }
   };
@@ -1660,13 +1661,8 @@ export default defineGame({
   assets: {
     images: IMAGES,
     fonts: { sign: 'sign.ttf', 'sign-zh': 'sign-zh.ttf', body: 'body.ttf' },
-    sounds: {
-      tap: 'tap.wav', swap: 'swap.wav', nope: 'nope.wav', land: 'land.wav', collect: 'collect.wav', goal: 'goal.wav',
-      match1: 'match1.wav', match2: 'match2.wav', match3: 'match3.wav', match4: 'match4.wav', match5: 'match5.wav', match6: 'match6.wav',
-      special: 'special.wav', skewer: 'skewer.wav', ember: 'ember.wav', pot: 'pot.wav', ice: 'ice.wav', crate: 'crate.wav',
-      serve: 'serve.wav', shuffle: 'shuffle.wav', win: 'win.wav', lose: 'lose.wav', star1: 'star1.wav', star2: 'star2.wav', star3: 'star3.wav',
-    },
-    music: { night: 'night.wav' },
+    sounds: SOUNDS,
+    music: MUSIC,
   },
   // Everything is played with the pointer, so no action keys and no on-screen pads.
   actions: {},
