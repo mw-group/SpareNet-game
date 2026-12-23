@@ -41,7 +41,7 @@ export async function drift(s: Stage, c: Cloud, place: PlaceId, name: string, he
       bar.set(t / WALK);
       const st = ctx.input.stick('walk'), p = ctx.input.pointer;
       if (Math.hypot(st.x, st.y) > 0.2) { c.tx = clamp(c.tx + st.x * 620 * dt, -300, 300); c.ty = clamp(c.ty + st.y * 620 * dt, -400, 480); }
-      else if (p.down) { c.tx = clamp(p.x, -300, 300); c.ty = clamp(p.y + (ctx.input.device === 'touch' ? 70 : 0), -400, 480); }
+      else if (p.down || p.pressed) { c.tx = clamp(p.x, -300, 300); c.ty = clamp(p.y + (ctx.input.device === 'touch' ? 70 : 0), -400, 480); }
       if ((wait -= dt) < 0 && t < WALK - 2.4) {
         wait = 0.52;
         // Lanes far from the last one, so that one cannot have everything.

@@ -25,7 +25,7 @@ export const ROOM = LATER.filter((n) => !/^(bg-(meadow|harbour|town|hill)|z-|w-)
 
 /** Where the face sits on each cloud: from the middle of the picture, and how big. */
 export const FACE: Record<string, [x: number, y: number, size: number]> = {
-  'c-wisp': [0, -14, 0.85], 'c-plain': [0, -14, 1], 'c-warm': [0, -14, 1], 'c-cold': [0, 0, 1], 'c-wet': [0, 8, 1], 'c-wild': [0, -6, 1],
+  'c-wisp': [0, -14, 0.85], 'c-plain': [0, -14, 1], 'c-warm': [0, -4, 1], 'c-cold': [0, 0, 1], 'c-wet': [0, 8, 1], 'c-wild': [0, -6, 1],
   'w-fair': [0, 0, 1.1], 'w-rain': [0, 20, 1.1], 'w-thunder': [0, -48, 1.1], 'w-snow': [0, 0, 1.1], 'w-fog': [0, 0, 1.1], 'w-wind': [55, 0, 1.05],
   'w-glow': [0, 0, 1.1], 'w-hail': [0, 0, 1.1], 'w-frost': [0, 0, 1.1], 'w-storm': [0, 0, 1.05], 'w-rainbow': [0, -40, 1.1], 'w-stars': [0, -20, 1.1],
 };
