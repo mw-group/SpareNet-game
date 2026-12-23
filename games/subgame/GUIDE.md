@@ -34,6 +34,9 @@ TypeScript against `engine/api` only. P02-Game-00 looks at every game and lists 
 - Pictures: `node games/subgame/art-tool/draw.mjs --game <id> --only a,b --wait` (first come, first served; up to six games draw at once, each game one run at a time, four pictures of it at once; the user has quota enough, so give the whole list in one run).
 - Heavy work takes turns, or the owner's Mac becomes slow for him (load 115 and full swap at 19:58 on 12-23): start every Blender run, sound render and long check with `node games/subgame/art-tool/heavy.mjs <command> [arguments]` (two at once on the whole machine, low priority, waits by itself). One short job per turn: put the loop outside of it, not inside. Look at a game in the cloud browser, not on the Mac. Build only when there is something to look at.
 - Sounds: `art-tool/sound/README.md`; brief → `compose.mjs` → `install.mjs`.
+- **ALL new 3D models are made by Codex** (the user, 12-24 01:51 JST: "以后3d模型都让codex 去弄"), with `art-tool/model.mjs`: sculpted, one
+  continuous surface, painted texture, never boxes and balls stacked by a script of your own. Samples and budgets: `bramblepost/MODELS.md`.
+  The older scripts in `art-tool/blender` stay only for the games that already use them.
 - Models: `docs/blender-models.md`, `art-tool/blender/*.py`,
   `/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P script.py`
 - Engine news and the open wish list: `engine/NEWS.md`, read it before each build. Wishes go to P02 in one message
