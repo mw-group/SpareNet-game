@@ -105,10 +105,12 @@ const TEXT = {
     zh: '在灯火熄灭之前，赶到神社。',
   },
   pick: {
-    ja: 'タップ、または左右とジャンプでえらぶ',
-    en: 'Tap a stage, or use left / right and jump',
-    zh: '点一下关卡，或用左右和跳跃选择',
+    ja: 'クリック、または ← → と Space でえらぶ',
+    en: 'Click a stage, or use ← → and Space',
+    zh: '点一下关卡，或用 ← → 和空格选择',
   },
+  pickPad: { ja: 'スティックと A でえらぶ', en: 'Choose with the stick and A', zh: '用摇杆和 A 键选择' },
+  pickTouch: { ja: 'ステージをタップ', en: 'Tap a stage', zh: '点一下关卡' },
   locked: { ja: 'まだ行けない', en: 'Locked', zh: '尚未开放' },
   best: { ja: '最高', en: 'Best', zh: '最高' },
   paused: { ja: 'ひとやすみ', en: 'Paused', zh: '暂停' },
@@ -932,6 +934,12 @@ interface ResultData {
 
 // ───────── Title ─────────
 
+/** A line of help that names what the player has in the hands: keys, a gamepad or fingers; it changes with it at any time. */
+function follow(ctx: Ctx, line: Actor, texts: Record<'keys' | 'pad' | 'touch', Record<Lang, string>>, lang: Lang): void {
+  let is = '';
+  ctx.world.spawn({ x: 0, y: 0, update() { const now = ctx.input.device; if (now !== is && line.alive) { is = now; line.setText(texts[now][lang]); } } });
+}
+
 function enterTitle(ctx: Ctx, raw?: unknown): void {
   const lang = langOf(ctx);
   const progress = loadProgress(ctx);
@@ -950,7 +958,7 @@ function enterTitle(ctx: Ctx, raw?: unknown): void {
     gradient: ['#fffdf2', '#ffc766'], outline: { color: '#8e1628', width: 9 }, shadow: { color: '#2a0716', dy: -7, blur: 3 },
   });
   label(ctx, 0, 130, TEXT.tagline[lang], 22, PAL.lantern);
-  label(ctx, 30, -84, TEXT.pick[lang], 19, PAL.dim);
+  follow(ctx, label(ctx, 30, -84, TEXT.pick[lang], 19, PAL.dim), { keys: TEXT.pick, pad: TEXT.pickPad, touch: TEXT.pickTouch }, lang);
 
   const asked = (raw as { level?: number } | undefined)?.level;
   const menu = new Menu(ctx, LEVELS.map((_, i) => ({
@@ -1546,7 +1554,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   const pauseButton = plate('round', W / 2 - 44, TOP, 54, 54, 41);
   pin(W / 2 - 51, TOP, 42, rect(6, 20, PAL.text, 2));
   pin(W / 2 - 37, TOP, 42, rect(6, 20, PAL.text, 2));
-  pauseButton.onTap(() => {
+  const pause = (): void => {
     if (mode !== 'play') return;
     void ctx.ui.dialog({
       title: TEXT.paused[lang],
@@ -1556,7 +1564,8 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       if (i === 1) ctx.goto('play', { level: data.level } satisfies PlayData);
       if (i === 2) ctx.goto('title', { level: data.level });
     });
-  });
+  };
+  pauseButton.onTap(pause);
   const banner = ctx.ui.text({ anchor: 'center', dy: 80, text: LEVEL_NAMES[data.level][lang], size: 52, gradient: ['#fffdf2', '#ffc766'], ...inked(52) });
   ctx.time.after(1.6, () => { banner.visible = false; });
 
@@ -2021,6 +2030,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     x: 0, y: 0,
     update(_self: Actor, dt: number) {
       t += dt;
+      if (ctx.input.pressed('pause')) pause();
       modeTime += dt;
       invuln -= dt;
       stun -= dt;
@@ -2076,12 +2086,13 @@ export default defineGame({
   actions: {
     move: { kind: 'stick', label: 'Move', keys: 'both', axes: 'horizontal' },
     jump: { kind: 'button', label: 'Jump', keys: ['Space', 'KeyZ', 'ArrowUp', 'KeyW', 'Enter'] },
+    pause: { kind: 'button', label: 'II', keys: ['Escape', 'KeyP'] },
   },
   start: 'title',
   scenes: {
     // Menus are tapped directly, so the touch pads would only cover them.
     title: { enter: enterTitle, controls: 'none' },
-    play: { enter: enterPlay },
+    play: { enter: enterPlay, controls: ['move', 'jump'] },
     result: { enter: enterResult, controls: 'none' },
   },
 });
