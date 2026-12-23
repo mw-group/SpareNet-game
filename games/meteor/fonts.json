@@ -1,0 +1,6 @@
+{
+  "sign": { "from": "cherrybomb", "to": "sign.ttf" },
+  "sign-ja": { "from": "mochiypop", "to": "sign-ja.ttf" },
+  "sign-zh": { "from": "zcoolkuaile", "to": "sign-zh.ttf" },
+  "body": { "from": "lxgwwenkai", "to": "body.ttf" }
+}

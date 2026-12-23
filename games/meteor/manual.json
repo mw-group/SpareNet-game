@@ -1,56 +1,119 @@
 {
   "en": {
-    "goal": "Catch as many stars as you can before three meteors hit you.",
+    "goal": "Catch the falling stars. Each one flies back up to its place until a whole picture shines in the sky. Three hits by meteors end the night.",
     "steps": [
-      "Move left and right along the ground.",
-      "Touch a falling star to score. Stars caught quickly one after another build a combo of up to five times the points.",
-      "Stay away from the meteors. Each hit costs one heart and ends your combo.",
-      "Dash to get out of the way quickly; it is ready again after about a second. The round ends when all three hearts are gone."
+      "Run left and right so that the stars drop into the basket.",
+      "Every star you catch lights up one point of the picture above. When all points are lit, the night is won.",
+      "Red shadows on the ground show where a meteor will land. Dash to get away; while you dash nothing can hit you.",
+      "Catch stars quickly one after another: up to the fifth in a row each one brings more points. Too long a pause or a hit ends the row.",
+      "Every night has three stars to win: finish the picture, get hit once at most, and catch a long row."
     ],
     "controls": [
-      { "input": "A / D or the arrow keys, left stick", "does": "Move" },
-      { "input": "Space, Z or left Shift", "does": "Dash" },
-      { "input": "Touch screen", "does": "The stick on the left moves, the button on the right dashes" }
+      {
+        "input": "Arrow keys or A / D, left stick",
+        "does": "Run"
+      },
+      {
+        "input": "Space, Enter, Z or left Shift, A button",
+        "does": "Dash"
+      },
+      {
+        "input": "Touch: slide a finger",
+        "does": "The bear runs along with the finger"
+      },
+      {
+        "input": "Touch: tap beside the bear, or tap with a second finger",
+        "does": "Dash to that side"
+      },
+      {
+        "input": "Menus: arrow keys or stick, then Space or A",
+        "does": "Choose and press"
+      }
     ],
     "tips": [
-      "A combo lasts about two and a half seconds, so go for the next star at once.",
-      "More meteors fall the longer you last. Keep to the middle so that both sides stay open."
+      "Blue stars count as two, pink ones as three.",
+      "Bubbles hold an umbrella (takes one hit), a magnet (pulls stars) or a watch (slows the stones).",
+      "Big stones break apart, ice slides on, and fire keeps burning for a moment. A dash passes through all of them.",
+      "In a meteor shower run to the gap in the row; a star falls there too.",
+      "In the endless night a finished picture gives back one heart."
     ]
   },
   "ja": {
-    "goal": "隕石に3回当たる前に、星をできるだけたくさん集めます。",
+    "goal": "落ちてくる星を受けとめます。星は空へ帰り、すべてそろうと星座が光ります。隕石に3回当たると、その夜は終わりです。",
     "steps": [
-      "地面の上を左右に動きます。",
-      "落ちてくる星に触れると得点です。続けて取るとコンボになり、得点は最大5倍になります。",
-      "隕石には近づかないでください。当たるたびにハートが1つ減り、コンボも切れます。",
-      "危ないときはダッシュですばやく逃げます。ダッシュは約1秒後にまた使えます。ハートが3つともなくなると終わりです。"
+      "左右に走って、星をかごで受けとめます。",
+      "1こ受けとめるたびに、空の星座の点が1つ光ります。全部光ればその夜はクリアです。",
+      "地面の赤い影は、隕石が落ちる場所です。ダッシュで逃げましょう。ダッシュ中は何にも当たりません。",
+      "続けて受けとめると、5こ目まで1こごとの得点が上がります。間があくか、隕石に当たると途切れます。",
+      "どの夜にも3つの星があります。星座を完成させる、当たるのは1回まで、続けてたくさん受けとめる、の3つです。"
     ],
     "controls": [
-      { "input": "A / D または矢印キー、左スティック", "does": "移動" },
-      { "input": "スペース、Z、左Shift", "does": "ダッシュ" },
-      { "input": "タッチ画面", "does": "左のスティックで移動、右のボタンでダッシュ" }
+      {
+        "input": "矢印キー、A / D、左スティック",
+        "does": "走る"
+      },
+      {
+        "input": "スペース、Enter、Z、左Shift、Aボタン",
+        "does": "ダッシュ"
+      },
+      {
+        "input": "タッチ：指をすべらせる",
+        "does": "クマが指に合わせて走る"
+      },
+      {
+        "input": "タッチ：クマの横をタップ、または2本目の指でタップ",
+        "does": "その方向へダッシュ"
+      },
+      {
+        "input": "メニュー：矢印キーかスティック、スペースかAボタン",
+        "does": "選んで決定"
+      }
     ],
     "tips": [
-      "コンボは約2.5秒で切れます。取ったらすぐ次の星へ向かいましょう。",
-      "長く続くほど隕石が増えます。中央にいると左右どちらにも逃げられます。"
+      "青い星は2こぶん、ピンクの星は3こぶんです。",
+      "あわの中には、かさ（1回守る）、磁石（星が寄ってくる）、時計（隕石がゆっくりになる）が入っています。",
+      "大きな隕石は割れ、氷はすべり、火はしばらく燃えます。どれもダッシュで通りぬけられます。",
+      "流星群では、列のすき間へ走りましょう。そこには星も落ちてきます。",
+      "終わらない夜では、星座が完成するとハートが1つもどります。"
     ]
   },
   "zh": {
-    "goal": "在被陨石砸中三次之前，尽量多接星星。",
+    "goal": "接住掉下来的星星，它们会飞回天上，凑齐后整个星座就会亮起来。被陨石砸到三次，这一夜就结束。",
     "steps": [
-      "在地面上左右移动。",
-      "碰到落下的星星就得分。连续接到会形成连击，得分最高变成五倍。",
-      "躲开陨石。每被砸中一次少一颗心，连击也会中断。",
-      "来不及躲的时候用冲刺快速闪开，大约一秒后可以再用。三颗心都没有了，这一局就结束。"
+      "左右跑动，用头上的篮子接星星。",
+      "每接住一颗，天上的星座就亮一个点。全部点亮，这一夜就过关。",
+      "地上的红影是陨石要落下的地方。用冲刺躲开，冲刺的时候什么都砸不到。",
+      "连续接住会加分，到第五颗为止一颗比一颗多。隔太久或者被砸到，连接就断了。",
+      "每一夜有三颗奖励星：完成星座、最多被砸一次、连续接住足够多。"
     ],
     "controls": [
-      { "input": "A / D 或方向键，左摇杆", "does": "移动" },
-      { "input": "空格、Z 或左 Shift", "does": "冲刺" },
-      { "input": "触屏", "does": "左边的摇杆移动，右边的按键冲刺" }
+      {
+        "input": "方向键、A / D、左摇杆",
+        "does": "跑动"
+      },
+      {
+        "input": "空格、回车、Z、左 Shift、手柄 A 键",
+        "does": "冲刺"
+      },
+      {
+        "input": "触屏：手指左右滑动",
+        "does": "小熊跟着手指跑"
+      },
+      {
+        "input": "触屏：点小熊旁边，或用第二根手指点一下",
+        "does": "朝那边冲刺"
+      },
+      {
+        "input": "菜单：方向键或摇杆选择，空格或 A 键",
+        "does": "选中并按下"
+      }
     ],
     "tips": [
-      "连击大约两秒半就会断，接到一颗后马上去接下一颗。",
-      "坚持得越久陨石越多。站在中间，两边都有路可退。"
+      "蓝色流星一颗顶两颗，粉色的星一颗顶三颗。",
+      "泡泡里有小伞（挡一次）、磁铁（吸星星）或怀表（陨石变慢）。",
+      "大陨石会碎开，冰陨石会滑，火陨石会烧一会儿，都可以冲刺穿过去。",
+      "流星雨来的时候往空隙里跑，那里也会落下一颗星。",
+      "无尽之夜里，每完成一个星座恢复一颗心。"
     ]
   }
 }

@@ -1,7 +1,372 @@
 {
-  "style": "",
-  "items": [
-    { "name": "cover", "file": "../../meteor/cover.png", "size": [1280, 720], "transparent": false, "plain": true,
-      "prompt": "A small round mint green robot with a dark blue visor and stubby legs runs to the right over purple moon ground with craters and stretches up its arms to catch a big glowing yellow star; three orange fireballs with long bright trails fall diagonally through the sky around it, more small yellow stars fall between them, a big pale lilac moon stands low behind the hills, deep indigo night sky. One robot only, calm empty sky in the upper left for a title. Soft rounded toy-like 3D shapes, clear light, no people, no text, no letters, no logo, no border. Original design, not resembling any existing game." }
-  ]
+ "game": "meteor",
+ "style": "hand-painted gouache storybook game art, soft dusk light, warm apricot and coral against deep teal and slate blue, rounded friendly shapes, visible soft brush texture, clean edges. No text, no letters, no numbers, no logo.",
+ "items": [
+  {
+   "name": "bear",
+   "file": "../../meteor/assets/bear.png",
+   "sheet": {
+    "cols": 4,
+    "rows": 3,
+    "cell": [
+     170,
+     200
+    ],
+    "baseline": 6
+   },
+   "plain": true,
+   "prompt": "A small round brown bear cub standing on two legs, cream muzzle and belly, a long coral red knitted scarf, short mustard yellow trousers, holding a wide round woven wicker basket on top of its head with both paws raised. Same bear, same basket and same size in every frame, whole figure from the basket down to the feet always visible. Frames in reading order. Row 1: standing facing the viewer and looking up; the same with the chest slightly raised; the same with eyes closed; happily looking up with a wide open smile. Row 2: running to the right, seen from the side, four frames of one run cycle: left foot forward, passing, right foot forward, passing. Row 3: dashing to the right, leaning far forward with the scarf stretched out behind; startled and hurt, eyes squeezed shut, basket tilted; cheering with both feet off the ground and the basket held up high; sitting on the ground tired, the basket on its lap. No scenery, no other objects. Style: hand-painted gouache storybook game art, soft dusk light, warm apricot and coral against deep teal and slate blue, rounded friendly shapes, visible soft brush texture, clean edges. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "bg-meadow",
+   "file": "../../meteor/assets/bg-meadow.png",
+   "size": [
+    760,
+    1400
+   ],
+   "prompt": "A tall picture of an evening sky over quiet rolling meadow hills far away: deep teal at the top, soft slate blue, a glow of apricot and coral low at the horizon, a few small very faint stars, thin long clouds; along the lowest quarter soft dark hills, a tiny windmill far off. The upper two thirds are an even, calm, low-contrast evening sky, a quiet backdrop. No animals, nobody. Style: hand-painted gouache storybook game art, soft dusk light, warm apricot and coral against deep teal and slate blue, rounded friendly shapes, visible soft brush texture, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "bg-harbour",
+   "file": "../../meteor/assets/bg-harbour.png",
+   "size": [
+    760,
+    1400
+   ],
+   "prompt": "A tall picture of an evening sky over a calm sea bay: deep blue green at the top, soft lilac, a glow of peach pink low at the horizon, a few small very faint stars; along the lowest quarter the still sea with a soft light reflection, a small lighthouse on a far rock, tiny sailing boats. The upper two thirds are an even, calm, low-contrast evening sky, a quiet backdrop. No animals, nobody. Style: hand-painted gouache storybook game art, soft dusk light, warm apricot and coral against deep teal and slate blue, rounded friendly shapes, visible soft brush texture, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "bg-snow",
+   "file": "../../meteor/assets/bg-snow.png",
+   "size": [
+    760,
+    1400
+   ],
+   "prompt": "A tall picture of a clear winter night sky over snowy mountains: deep blue at the top, soft turquoise, a pale mint green aurora very faint and wide, a glow of soft pink low at the horizon; along the lowest quarter round snowy mountains and small dark fir trees, a tiny hut with one warm window. The upper two thirds are an even, calm, low-contrast evening sky, a quiet backdrop. No animals, nobody. Style: hand-painted gouache storybook game art, soft dusk light, warm apricot and coral against deep teal and slate blue, rounded friendly shapes, visible soft brush texture, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "bg-cloud",
+   "file": "../../meteor/assets/bg-cloud.png",
+   "size": [
+    760,
+    1400
+   ],
+   "prompt": "A tall picture of the night sky high above the clouds: deep plum violet at the top, dusky rose, soft gold low at the horizon, a very faint wide Milky Way; along the lowest quarter a sea of large soft rounded clouds and one far round stone observatory with a dome on a floating rock. The upper two thirds are an even, calm, low-contrast evening sky, a quiet backdrop. No animals, nobody. Style: hand-painted gouache storybook game art, soft dusk light, warm apricot and coral against deep teal and slate blue, rounded friendly shapes, visible soft brush texture, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "transparent": false
+  },
+  {
+   "name": "ground-meadow",
+   "file": "../../meteor/assets/ground-meadow.png",
+   "size": [
+    780,
+    300
+   ],
+   "prompt": "The top of a grassy hill: short teal green grass with a few tiny pale flowers along the level edge, dark brown earth with small round stones under it. A wide flat strip seen exactly from the side, its upper edge a straight level line running from the left end to the right end, both ends cut off straight, the front face below calm and dark. Only this strip, no animals, no people, nothing behind it. Style: hand-painted gouache storybook game art, soft dusk light, warm apricot and coral against deep teal and slate blue, rounded friendly shapes, visible soft brush texture, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "ground-harbour",
+   "file": "../../meteor/assets/ground-harbour.png",
+   "size": [
+    780,
+    300
+   ],
+   "prompt": "A wooden harbour pier: level weathered planks along the edge, thick round posts and ropes under them, dark still water below. A wide flat strip seen exactly from the side, its upper edge a straight level line running from the left end to the right end, both ends cut off straight, the front face below calm and dark. Only this strip, no animals, no people, nothing behind it. Style: hand-painted gouache storybook game art, soft dusk light, warm apricot and coral against deep teal and slate blue, rounded friendly shapes, visible soft brush texture, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "ground-snow",
+   "file": "../../meteor/assets/ground-snow.png",
+   "size": [
+    780,
+    300
+   ],
+   "prompt": "A snowy ledge: smooth thick white blue snow along the level edge, short rounded icicles, dark blue rock under it. A wide flat strip seen exactly from the side, its upper edge a straight level line running from the left end to the right end, both ends cut off straight, the front face below calm and dark. Only this strip, no animals, no people, nothing behind it. Style: hand-painted gouache storybook game art, soft dusk light, warm apricot and coral against deep teal and slate blue, rounded friendly shapes, visible soft brush texture, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "ground-cloud",
+   "file": "../../meteor/assets/ground-cloud.png",
+   "size": [
+    780,
+    300
+   ],
+   "prompt": "An old stone terrace: level pale rounded stone tiles along the edge with a thin brass inlay, soft lilac clouds pressing against the dark stone under it. A wide flat strip seen exactly from the side, its upper edge a straight level line running from the left end to the right end, both ends cut off straight, the front face below calm and dark. Only this strip, no animals, no people, nothing behind it. Style: hand-painted gouache storybook game art, soft dusk light, warm apricot and coral against deep teal and slate blue, rounded friendly shapes, visible soft brush texture, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "star",
+   "file": "../../meteor/assets/star.png",
+   "size": [
+    74,
+    74
+   ],
+   "prompt": "One plump five-pointed star with rounded points, warm glowing golden yellow, slightly thick like a cushion, soft highlight at the upper left, a tiny sleepy smiling face. Only this object, no people, no scenery. Style: hand-painted gouache storybook game art, soft dusk light, warm apricot and coral against deep teal and slate blue, rounded friendly shapes, visible soft brush texture, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "comet",
+   "file": "../../meteor/assets/comet.png",
+   "size": [
+    74,
+    74
+   ],
+   "prompt": "One plump five-pointed star with rounded points, bright clear aqua blue, slightly thick like a cushion, soft highlight at the upper left, a tiny lively winking face. Only this object, no people, no scenery. Style: hand-painted gouache storybook game art, soft dusk light, warm apricot and coral against deep teal and slate blue, rounded friendly shapes, visible soft brush texture, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "plum-star",
+   "file": "../../meteor/assets/plum-star.png",
+   "size": [
+    74,
+    74
+   ],
+   "prompt": "One plump five-pointed star with rounded points, glowing soft pink, slightly thick like a cushion, soft highlight at the upper left, a tiny laughing face. Only this object, no people, no scenery. Style: hand-painted gouache storybook game art, soft dusk light, warm apricot and coral against deep teal and slate blue, rounded friendly shapes, visible soft brush texture, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "rock",
+   "file": "../../meteor/assets/rock.png",
+   "size": [
+    90,
+    90
+   ],
+   "prompt": "One round lumpy dark charcoal meteor stone with a few craters, thin cracks glowing ember orange, a warm orange light along its lower edge. Only this object, no people, no scenery. Style: hand-painted gouache storybook game art, soft dusk light, warm apricot and coral against deep teal and slate blue, rounded friendly shapes, visible soft brush texture, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "rock-big",
+   "file": "../../meteor/assets/rock-big.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "One huge heavy round dark charcoal meteor boulder with several big craters, wide cracks glowing ember orange, a warm orange light along its lower edge, a grumpy sleepy face made of cracks. Only this object, no people, no scenery. Style: hand-painted gouache storybook game art, soft dusk light, warm apricot and coral against deep teal and slate blue, rounded friendly shapes, visible soft brush texture, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "rock-fire",
+   "file": "../../meteor/assets/rock-fire.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "One round meteor stone of glowing orange and red lava with a dark broken crust. Only this object, no people, no scenery. Style: hand-painted gouache storybook game art, soft dusk light, warm apricot and coral against deep teal and slate blue, rounded friendly shapes, visible soft brush texture, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "rock-ice",
+   "file": "../../meteor/assets/rock-ice.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "One round meteor of clear pale blue ice with white frost and faceted edges. Only this object, no people, no scenery. Style: hand-painted gouache storybook game art, soft dusk light, warm apricot and coral against deep teal and slate blue, rounded friendly shapes, visible soft brush texture, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "pebble",
+   "file": "../../meteor/assets/pebble.png",
+   "size": [
+    46,
+    46
+   ],
+   "prompt": "One small dark charcoal stone with one glowing orange crack. Only this object, no people, no scenery. Style: hand-painted gouache storybook game art, soft dusk light, warm apricot and coral against deep teal and slate blue, rounded friendly shapes, visible soft brush texture, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "heart",
+   "file": "../../meteor/assets/heart.png",
+   "size": [
+    62,
+    58
+   ],
+   "prompt": "One plump rounded heart, warm coral red, slightly thick like a cushion, soft highlight at the upper left. Only this object, no people, no scenery. Style: hand-painted gouache storybook game art, soft dusk light, warm apricot and coral against deep teal and slate blue, rounded friendly shapes, visible soft brush texture, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "umbrella",
+   "file": "../../meteor/assets/umbrella.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "One small open umbrella, coral and cream stripes, curved wooden handle, seen from the side. Only this object, no people, no scenery. Style: hand-painted gouache storybook game art, soft dusk light, warm apricot and coral against deep teal and slate blue, rounded friendly shapes, visible soft brush texture, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "lodestone",
+   "file": "../../meteor/assets/lodestone.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "One horseshoe magnet, coral red with cream tips, tiny golden sparkles at the tips. Only this object, no people, no scenery. Style: hand-painted gouache storybook game art, soft dusk light, warm apricot and coral against deep teal and slate blue, rounded friendly shapes, visible soft brush texture, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "clock",
+   "file": "../../meteor/assets/clock.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "One round brass pocket watch with a cream blank face and two short dark hands, a small ring on top. Only this object, no people, no scenery. Style: hand-painted gouache storybook game art, soft dusk light, warm apricot and coral against deep teal and slate blue, rounded friendly shapes, visible soft brush texture, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "bubble",
+   "file": "../../meteor/assets/bubble.png",
+   "size": [
+    104,
+    104
+   ],
+   "prompt": "One round transparent soap bubble with a thin bright pearly rim, soft reflections at the upper left, the middle almost completely clear. Only this object, no people, no scenery. Style: hand-painted gouache storybook game art, soft dusk light, warm apricot and coral against deep teal and slate blue, rounded friendly shapes, visible soft brush texture, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "btn-coral",
+   "file": "../../meteor/assets/btn-coral.png",
+   "size": [
+    270,
+    92
+   ],
+   "prompt": "A wide rounded rectangular game button seen straight from the front, lit evenly, about three times as wide as high: a thick soft pillow of coral red felt with fine wool texture, a neat stitched cream seam all round near the edge, a soft light along the upper edge and a thick darker lower edge that gives it depth, completely blank. Only this object, no people, no scenery. Style: hand-painted gouache storybook game art, soft dusk light, warm apricot and coral against deep teal and slate blue, rounded friendly shapes, visible soft brush texture, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    46,
+    42,
+    46,
+    44
+   ]
+  },
+  {
+   "name": "btn-teal",
+   "file": "../../meteor/assets/btn-teal.png",
+   "size": [
+    270,
+    92
+   ],
+   "prompt": "A wide rounded rectangular game button seen straight from the front, lit evenly, about three times as wide as high: a thick soft pillow of deep teal felt with fine wool texture, a neat stitched cream seam all round near the edge, a soft light along the upper edge and a thick darker lower edge that gives it depth, completely blank. Only this object, no people, no scenery. Style: hand-painted gouache storybook game art, soft dusk light, warm apricot and coral against deep teal and slate blue, rounded friendly shapes, visible soft brush texture, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    46,
+    42,
+    46,
+    44
+   ]
+  },
+  {
+   "name": "btn-gold",
+   "file": "../../meteor/assets/btn-gold.png",
+   "size": [
+    270,
+    92
+   ],
+   "prompt": "A wide rounded rectangular game button seen straight from the front, lit evenly, about three times as wide as high: a thick soft pillow of honey yellow felt with fine wool texture, a neat stitched cream seam all round near the edge, a soft light along the upper edge and a thick darker lower edge that gives it depth, completely blank. Only this object, no people, no scenery. Style: hand-painted gouache storybook game art, soft dusk light, warm apricot and coral against deep teal and slate blue, rounded friendly shapes, visible soft brush texture, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    46,
+    42,
+    46,
+    44
+   ]
+  },
+  {
+   "name": "panel",
+   "file": "../../meteor/assets/panel.png",
+   "size": [
+    360,
+    360
+   ],
+   "prompt": "A square sheet of cream coloured watercolour paper seen straight from the front, sewn onto a narrow frame of deep teal felt with a neat stitched cream seam, one small golden felt star at every corner. The paper is large, plain and completely blank. Only this object, no people, no scenery. Style: hand-painted gouache storybook game art, soft dusk light, warm apricot and coral against deep teal and slate blue, rounded friendly shapes, visible soft brush texture, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    56,
+    56,
+    56,
+    56
+   ]
+  },
+  {
+   "name": "banner",
+   "file": "../../meteor/assets/banner.png",
+   "size": [
+    460,
+    104
+   ],
+   "prompt": "A wide low ribbon sign seen straight from the front: coral red felt with a stitched cream seam and softly folded ends, the middle plain and completely blank. Only this object, no people, no scenery. Style: hand-painted gouache storybook game art, soft dusk light, warm apricot and coral against deep teal and slate blue, rounded friendly shapes, visible soft brush texture, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    84,
+    44,
+    84,
+    44
+   ]
+  },
+  {
+   "name": "plate",
+   "file": "../../meteor/assets/plate.png",
+   "size": [
+    300,
+    92
+   ],
+   "prompt": "A wide low rounded plate seen straight from the front: dark slate blue felt with a thin stitched pale seam near the edge, plain and completely blank. Only this object, no people, no scenery. Style: hand-painted gouache storybook game art, soft dusk light, warm apricot and coral against deep teal and slate blue, rounded friendly shapes, visible soft brush texture, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true,
+   "skin": [
+    36,
+    36,
+    36,
+    36
+   ]
+  },
+  {
+   "name": "btn-pause",
+   "file": "../../meteor/assets/btn-pause.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "A square rounded button of deep teal felt with a stitched cream seam and two short thick upright cream bars in the middle. Only this object, no people, no scenery. Style: hand-painted gouache storybook game art, soft dusk light, warm apricot and coral against deep teal and slate blue, rounded friendly shapes, visible soft brush texture, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "icon-dash",
+   "file": "../../meteor/assets/icon-dash.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "A round badge of honey yellow felt with a stitched cream seam, in the middle one cream running bear paw print with three short speed lines on its left. Only this object, no people, no scenery. Style: hand-painted gouache storybook game art, soft dusk light, warm apricot and coral against deep teal and slate blue, rounded friendly shapes, visible soft brush texture, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "medal",
+   "file": "../../meteor/assets/medal.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "A round flat medallion of deep slate blue felt with a stitched golden seam near the rim, the middle plain and completely blank. Only this object, no people, no scenery. Style: hand-painted gouache storybook game art, soft dusk light, warm apricot and coral against deep teal and slate blue, rounded friendly shapes, visible soft brush texture, clean edges. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cover",
+   "file": "../../meteor/cover.png",
+   "size": [
+    1200,
+    675
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "Game key art without any border: a small round brown bear cub with a cream muzzle, a long coral red scarf and mustard yellow trousers runs along a grassy hill at dusk, holding a wide wicker basket full of glowing golden stars on its head, looking up happily; plump golden smiling stars with rounded points fall around it, a few dark round meteor stones with glowing orange cracks and long warm tails fall in the distance, deep teal sky with an apricot glow at the horizon, empty calm sky at the top. Style: hand-painted gouache storybook game art, soft dusk light, warm apricot and coral against deep teal and slate blue, rounded friendly shapes, visible soft brush texture, clean edges. No text, no letters, no numbers, no logo."
+  }
+ ]
 }

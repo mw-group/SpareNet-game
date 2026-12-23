@@ -1,0 +1,183 @@
+{
+ "title": "Star Catcher",
+ "zh": "接星星",
+ "game": "A small bear with a wicker basket on its head runs left and right along the ground at dusk. Golden stars sail down slowly; he catches them and each one flies back up into the sky, until the stars form a picture, a constellation. Between the stars fall meteors: stones, big boulders, fire and ice. He dodges them or dashes right through. Twelve nights in four places, and an endless night.",
+ "player": "Anybody with two minutes, on a phone, often with children beside them. It must feel good to catch the next star, and the next.",
+ "mood": "A picture book read aloud at bedtime with a small adventure in it. Warm, brave, a little funny. It is never loud and never frightening.",
+ "music": [
+  {
+   "name": "title",
+   "seconds": 48,
+   "what": "The book is opened: the hill at dusk, the bear looks up. You feel at home and curious.",
+   "zh": "标题曲"
+  },
+  {
+   "name": "night",
+   "seconds": 96,
+   "what": "Plays while you run and catch. Light on its feet, moves you forward, can be heard for an hour, leaves room for the small sounds of the stars.",
+   "zh": "夜里奔跑"
+  },
+  {
+   "name": "shower",
+   "seconds": 72,
+   "what": "Plays in the later nights and in the endless night, where many meteors fall: the same little world, now a real adventure. Faster and braver, still friendly.",
+   "zh": "流星雨"
+  }
+ ],
+ "note": "The sound for catching a star is heard hundreds of times in an evening and comes in a chain that climbs in pitch; it must stay lovely and fit every one of the pieces of music.",
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "often": "on every button",
+   "what": "You touch a button made of soft felt.",
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "This night is not open yet. A kind no.",
+   "zh": "不行"
+  },
+  {
+   "name": "catch",
+   "seconds": 0.3,
+   "often": "every second, the heart of the game",
+   "what": "A golden star drops into your wicker basket. The most satisfying small thing in the game: soft, bright, a tiny gift. The game raises its pitch step by step while a chain grows.",
+   "zh": "接到星星",
+   "count": 3
+  },
+  {
+   "name": "comet",
+   "seconds": 0.45,
+   "often": "every 10 s",
+   "what": "You caught the fast blue star that shot across the sky. Quick reflexes, well done.",
+   "zh": "接到流星"
+  },
+  {
+   "name": "link",
+   "seconds": 0.6,
+   "often": "every few seconds",
+   "what": "The star you caught has flown up and taken its place in a picture in the sky. Quiet, far away, wonder.",
+   "zh": "星星回到天上",
+   "count": 2
+  },
+  {
+   "name": "heart",
+   "seconds": 0.7,
+   "often": "rarely",
+   "what": "You caught a heart: you are well again.",
+   "zh": "回血"
+  },
+  {
+   "name": "gift",
+   "seconds": 0.6,
+   "often": "every 20 s",
+   "what": "You caught a bubble with something helpful in it, and the help begins.",
+   "zh": "道具"
+  },
+  {
+   "name": "gift-end",
+   "seconds": 0.4,
+   "often": "every 20 s",
+   "what": "The help is used up. Only a gentle notice.",
+   "zh": "道具结束"
+  },
+  {
+   "name": "dash",
+   "seconds": 0.28,
+   "often": "every few seconds",
+   "what": "The small bear throws itself forward out of danger: light, quick, a rush of air and a woollen scarf.",
+   "zh": "冲刺",
+   "count": 2
+  },
+  {
+   "name": "through",
+   "seconds": 0.35,
+   "often": "every 15 s",
+   "what": "The bear dashed right through a falling meteor and nothing happened to it. Proud, cheeky, brave.",
+   "zh": "穿过陨石"
+  },
+  {
+   "name": "land",
+   "seconds": 0.35,
+   "often": "every second",
+   "what": "A stone the size of a football falls from the sky into soft ground a few metres away. Felt more than heard, never tiring.",
+   "zh": "陨石落地",
+   "count": 3
+  },
+  {
+   "name": "land-big",
+   "seconds": 0.8,
+   "often": "every 10 s",
+   "what": "A huge boulder comes down and breaks into pieces. Heavy, impressive, but round and not harsh.",
+   "zh": "大陨石落地",
+   "count": 2
+  },
+  {
+   "name": "fire",
+   "seconds": 0.6,
+   "often": "every 10 s",
+   "what": "A burning stone lands and the ground around it catches fire for a moment.",
+   "zh": "火陨石落地"
+  },
+  {
+   "name": "ice",
+   "seconds": 0.5,
+   "often": "every 10 s",
+   "what": "A lump of ice lands and slides away over the ground.",
+   "zh": "冰陨石滑开"
+  },
+  {
+   "name": "hurt",
+   "seconds": 0.5,
+   "often": "every 30 s",
+   "what": "A stone hits the basket: the bear is startled and loses a heart. Clear at once, but he is only bumped, never cruel.",
+   "zh": "被砸到"
+  },
+  {
+   "name": "block",
+   "seconds": 0.4,
+   "often": "rarely",
+   "what": "The little umbrella takes the hit for the bear and pops away. Phew.",
+   "zh": "雨伞挡住"
+  },
+  {
+   "name": "warn",
+   "seconds": 0.9,
+   "often": "once a minute",
+   "what": "Look up: a shower of meteors is about to begin. Excitement, not fear.",
+   "zh": "流星雨要来了"
+  },
+  {
+   "name": "drop",
+   "seconds": 0.25,
+   "often": "every few seconds",
+   "what": "A star reached the ground before you and goes out. A small sigh.",
+   "zh": "星星落地",
+   "count": 2
+  },
+  {
+   "name": "win",
+   "seconds": 3.2,
+   "often": "at the end of a night",
+   "what": "All the stars are back in their places; the lines light up one after another and a whole picture shines in the sky. Wonder and joy.",
+   "zh": "星座完成"
+  },
+  {
+   "name": "lose",
+   "seconds": 2.2,
+   "often": "at the end of a failed night",
+   "what": "The bear sits down, tired. Never mind, tomorrow there are stars again.",
+   "zh": "结束"
+  },
+  {
+   "name": "best",
+   "seconds": 1.2,
+   "often": "rarely",
+   "what": "A new record of your own.",
+   "zh": "新纪录"
+  }
+ ]
+}
