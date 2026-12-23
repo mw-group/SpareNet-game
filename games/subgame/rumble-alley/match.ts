@@ -26,6 +26,13 @@ export interface Outcome {
   over: boolean;
 }
 
+/** What stands after a throw, and where. Online the one who throws sends it along, and everybody keeps to it. */
+export interface Told { up: boolean[]; at: [number, number][] }
+export function result(sim: Sim): Told {
+  const up = sim.pins.map((p) => sim.stands(p));
+  return { up, at: sim.pins.map((p, i): [number, number] => (up[i] ? [p.x, p.z] : SPOTS[i])) };
+}
+
 export class Match {
   readonly rolls: Rolls[];
   /** Whose turn it is. */
@@ -45,10 +52,9 @@ export class Match {
   begin(t: Throw): Sim { const sim = new Sim(this.up, this.at); sim.roll(t); return sim; }
 
   /** Writes down what the finished throw has done and passes the turn on. */
-  finish(sim: Sim): Outcome {
+  finish(sim: Sim, told: Told | null = null): Outcome {
     const seat = this.turn, before = this.up.filter(Boolean).length, was = this.where(), rolls = this.rolls[seat];
-    this.up = sim.pins.map((p) => sim.stands(p));
-    this.at = sim.pins.map((p, i): [number, number] => (this.up[i] ? [p.x, p.z] : SPOTS[i]));
+    ({ up: this.up, at: this.at } = told ?? result(sim));
     const down = before - this.up.filter(Boolean).length, all = before === down;
     rolls.push(down);
     this.count++;

@@ -6,7 +6,8 @@ import type { Fx } from '../../../engine/api/fx';
 import { choose, toward } from './ai';
 import { AIR, DUST, SHINE, SPARE, SWIPE, knock, strike } from './effects';
 import { Alley, Bowler } from './alley';
-import { Match, type Outcome, type Seat } from './match';
+import { Lobby } from './lobby';
+import { Match, result, type Outcome, type Seat, type Told } from './match';
 import { Panel, dress } from './panel';
 import { BALL_R, HALF, HEAD, STEP, type Sim, type Throw } from './pins';
 import { sheet } from './rules';
@@ -84,6 +85,9 @@ class Board {
   show(on: boolean): void { for (const a of this.p.all) a.visible = on; }
 }
 
+/** A throw on its way over the network, with what it did on the machine that threw. */
+interface Sent { n: number; t: Throw; end: Told }
+
 type Phase = 'turn' | 'aim' | 'steps' | 'roll' | 'after' | 'tidy' | 'end';
 
 export class Play {
@@ -115,7 +119,10 @@ export class Play {
   private banner: Actor[] = [];
   private note: { panel: Panel; left: number } | null = null;
   private hinted = 0;
-  private waiting: Throw[] = [];
+  /** Throws that have come over the network and wait for their turn, and how many have come in all. */
+  private waiting: Sent[] = [];
+  private taken = 0;
+  private told: Told | null = null;
   private gone = new Set<number>();
   private idle = 0;
 
@@ -163,18 +170,20 @@ export class Play {
   }
   private get mine(): boolean { return this.seat.kind === 'me'; }
   private get driven(): boolean { return this.seat.kind === 'cpu' || (this.gone.has(this.match.turn) && !!this.room?.me.host); }
+  /** Seconds after which this machine throws for somebody who does not: first the one himself, then the others one by one. */
+  private get patience(): number { return this.mine ? 45 : 60 + this.room!.me.seat * 8; }
 
   private aimed(dt: number): void {
     const who = this.seat;
     this.idle += dt;
-    if (this.waiting.length) { this.steps(this.waiting.shift()!); return; }
+    if (this.waiting.length) { const s = this.waiting.shift()!; this.told = s.end; this.steps(s.t); return; }
+    // Online nobody waits for ever.
+    if (this.room && this.idle > this.patience) this.throw(choose(who.animal, 0, this.match.left, () => this.ctx.random.next()));
     if (this.mine) {
       this.finger1(); this.keys(dt);
       this.hint(dt);
       if (this.phase !== 'aim') return;
       this.alley.aim(true, this.x, this.slope);
-      // Online nobody waits for ever.
-      if (this.room && this.idle > 45) this.throw(choose(who.animal, 0, this.match.left, () => this.ctx.random.next()));
     } else if (this.driven) {
       const next = (this.next ??= choose(who.animal, who.level, this.match.left, () => this.ctx.random.next()));
       // They walk to their place and take a moment before they throw.
@@ -188,7 +197,14 @@ export class Play {
   /** A throw is decided here. Online it goes to everybody and is played when it comes back. */
   private throw(t: Throw): void {
     const clean: Throw = { x: clamp(t.x, -EDGE, EDGE), aim: clamp(t.aim, -0.09, 0.09), speed: clamp(t.speed, 5, 10.5), spin: clamp(t.spin, -1, 1) };
-    if (this.room) { if (this.idle < 1e5) this.room.send('throw', { n: this.match.count, t: clean }); this.idle = 1e6; this.alley.aim(false); return; }
+    if (this.room) {
+      if (this.idle > 1e5) return;
+      const sim = this.match.begin(clean);
+      while (!sim.done) sim.run(400);
+      this.room.send('throw', { n: this.match.count, t: clean, end: result(sim) } satisfies Sent);
+      this.idle = 1e6;
+      return;
+    }
     this.steps(clean);
   }
   private steps(t: Throw): void {
@@ -251,8 +267,8 @@ export class Play {
   private landed(): void {
     const { match, words: w, ctx } = this, who = this.bowler, sim = this.sim!;
     this.roll?.stop(0.1); this.roll = null;
-    const seat = match.turn, second = !match.where().fresh, o = (this.out = match.finish(sim));
-    if (this.room) this.room.send('sum', { n: match.count, sum: sim.checksum() });
+    const seat = match.turn, second = !match.where().fresh, o = (this.out = match.finish(sim, this.told));
+    this.told = null;
     this.phase = 'after'; this.time = 0;
     this.board.fresh(seat, true); this.board.lamp(o.up);
     const middle = this.alley.on(0, 0.3, HEAD) ?? { x: 0, y: 0 }, others = this.alley.club.filter((_, i) => i !== seat);
@@ -309,7 +325,7 @@ export class Play {
     this.from = null;
     if (f.length < 3) return;
     const t = this.read(f);
-    if (t) this.throw(t);
+    if (t) this.throw(this.human(t, 0.02));
   }
   /** Direction, speed and bend of a swipe become a throw. */
   private read(all: { x: number; y: number; t: number }[]): Throw | null {
@@ -327,6 +343,11 @@ export class Play {
     const spin = Math.abs(bow) < 0.022 ? 0 : clamp((bow - Math.sign(bow) * 0.022) * 7, -0.8, 0.8);
     return toward(this.x, this.x + (dx / dy) * 2.4, speed, spin);
   }
+  /** No hand does the same thing twice: `wide` is how far off, in metres at the pins. */
+  private human(t: Throw, wide: number): Throw {
+    const next = (): number => this.ctx.random.next() + this.ctx.random.next() + this.ctx.random.next() - 1.5;
+    return { ...t, aim: t.aim + (next() * 2 * wide) / HEAD, speed: t.speed + next() * 0.2 };
+  }
   private keys(dt: number): void {
     const { input } = this.ctx, side = (input.down('right') ? 1 : 0) - (input.down('left') ? 1 : 0), tilt = (input.down('aimRight') ? 1 : 0) - (input.down('aimLeft') ? 1 : 0);
     if (this.power < 0) {
@@ -340,7 +361,7 @@ export class Play {
     this.bend = clamp(this.bend - side * dt * 1.1, -0.8, 0.8);
     const wave = 1 - Math.abs(1 - ((this.power * 0.9) % 2));
     this.gauge(wave);
-    if (!input.down('ok')) { this.gauge(-1); this.power = -1; this.throw(toward(this.x, this.x + this.slope * HEAD, 5.8 + wave * 3.9, this.bend)); }
+    if (!input.down('ok')) { this.gauge(-1); this.power = -1; this.throw(this.human(toward(this.x, this.x + this.slope * HEAD, 5.8 + wave * 3.9, this.bend), 0.035)); }
   }
   private meter: { panel: Panel; bar: { value: number }; dot: Actor } | null = null;
   private gauge(v: number): void {
@@ -391,6 +412,7 @@ export class Play {
     const step = Math.min(dt, 0.1);
     this.time += step;
     if (this.note && (this.note.left -= dt) < 0) this.quiet();
+    if (this.waiting.length > 1 && (this.phase === 'turn' || this.phase === 'aim')) { this.catchUp(); this.alley.update(step); return; }
     if (this.phase === 'turn') { if (this.time > this.wait || this.waiting.length) { this.phase = 'aim'; this.time = 0; } }
     else if (this.phase === 'aim') this.aimed(step);
     else if (this.phase === 'steps') this.stepping();
@@ -402,12 +424,30 @@ export class Play {
   // ───── together over the network ─────
 
   private online(room: Room): void {
-    room.on('throw', (d, from) => {
-      const m = d as { n: number; t: Throw }, due = this.match.count + this.waiting.length + (this.phase === 'steps' || this.phase === 'roll' ? 1 : 0);
-      // One throw for each number; a second one that crossed it on the way is dropped by everybody alike.
-      if (m.n === due && (from.seat >= 0)) this.waiting.push(m.t);
+    const players = room.round!.players, w = this.words;
+    // One throw for each number: when two have thrown for the same turn, everybody keeps the one that came first.
+    room.on('throw', (d) => { const s = d as Sent; if (s.n === this.taken) { this.taken++; this.waiting.push(s); } });
+    const out = (id: string, quiet = false): void => {
+      const i = players.findIndex((q) => q.id === id);
+      if (i < 0 || this.gone.has(i)) return;
+      this.gone.add(i);
+      if (!quiet && this.phase !== 'end') this.say(w.left.replace('n', this.name(i)), 3);
+    };
+    for (const p of players) if (!room.peers.some((q) => q.id === p.id)) out(p.id, true);
+    room.onGone((peer) => out(peer.id));
+    room.onLine((s) => {
+      if (this.phase === 'end') return;
+      if (s === 'down') this.say(w.broken, 30); else if (s === 'back') this.say(w.again2, 1.5);
+      else { this.say(w.lost, 9); this.ctx.time.after(2.5, () => this.ctx.goto('title', 'home')); }
     });
-    room.onGone((peer) => { const i = room.round?.players.findIndex((q) => q.id === peer.id) ?? -1; if (i >= 0) this.gone.add(i); });
+  }
+  /** After a reload, or when the page slept: the throws that were missed are played without showing them. */
+  private catchUp(): void {
+    for (let k = 0; k < 3 && this.waiting.length > 1; k++) {
+      const s = this.waiting.shift()!, sim = this.match.begin(s.t);
+      if (this.match.finish(sim, s.end).over) { void this.end(); return; }
+    }
+    if (this.waiting.length < 2) this.turn(true);
   }
 
   // ───── panels ─────
@@ -422,13 +462,15 @@ export class Play {
     m.title(0, 186, w.pause, 48);
     m.button(0, 92, 350, 80, 'main', () => { this.tap(); m.close(); this.menu = null; this.from = null; }, w.resume, 30);
     if (!this.room) m.button(0, 2, 350, 74, 'side', () => { this.tap(); this.ctx.goto('play', this.setup); }, w.again);
-    m.button(0, this.room ? 0 : -84, 350, 74, 'side', () => { this.tap(); this.room?.leave(); this.ctx.goto('title'); }, w.home);
+    m.button(0, this.room ? 0 : -84, 350, 74, 'side', () => { this.tap(); this.room?.leave(); this.ctx.goto('title', 'home'); }, w.home);
   }
 
   private async end(): Promise<void> {
     const { ctx, match, words: w, setup } = this, saved = loadSaved(ctx), order = match.order(), me = match.seats.findIndex((s) => s.kind === 'me');
     this.phase = 'end';
     this.quiet();
+    this.menu?.close(); this.menu = null;
+    if (this.room?.round) { Lobby.over = this.room.round.seed; if (this.room.me.host) this.room.finish({ points: match.seats.map((_, i) => match.points(i)) }); }
     const mine = setup.mode === 'local' ? 0 : match.points(me), record = mine > saved.best, lead = match.points(order[0]), tie = order.length > 1 && match.points(order[1]) === lead, won = order.length > 1 && !tie && order[0] === me;
     saved.games++; if (won && setup.mode !== 'local') saved.wins++;
     if (record) saved.best = mine;
@@ -444,7 +486,6 @@ export class Play {
     const good = record || won || (setup.mode === 'local');
     hear(ctx, good ? 'win' : 'end', { volume: 0.85 });
     if (good) this.fire.burst(strike(4), 0, 60, { layer: 46 });
-    if (this.room?.me.host) this.room.finish({ points: match.seats.map((_, i) => match.points(i)) });
     const m = (this.menu = new Panel(ctx, 50, 0.5)), many = order.length, tall = many === 1 ? 330 : 226 + many * 78, top = H / 2 - 40, cy = top - tall / 2;
     m.board(0, cy, 508, tall);
     m.title(0, top - 58, many === 1 ? (lead === 300 ? w.perfect : w.done) : tie ? w.draw : w.wins.replace('n', this.name(order[0])), 44);
@@ -467,6 +508,6 @@ export class Play {
     }
     const y = -H / 2 + 64;
     m.button(-126, y, 240, 80, 'main', () => { this.tap(); if (this.room) ctx.goto('online'); else ctx.goto('play', setup); }, w.again, 28);
-    m.button(126, y, 240, 80, 'side', () => { this.tap(); this.room?.leave(); ctx.goto('title'); }, w.home, 28);
+    m.button(126, y, 240, 80, 'side', () => { this.tap(); this.room?.leave(); ctx.goto('title', 'home'); }, w.home, 28);
   }
 }

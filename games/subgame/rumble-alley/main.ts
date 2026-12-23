@@ -7,6 +7,8 @@
 import { defineGame, type Ctx } from '../../../engine/api/core';
 import { Alley, MODELS } from './alley';
 import { AIR } from './effects';
+import { net } from '../../../engine/api/net';
+import { Lobby } from './lobby';
 import type { Seat } from './match';
 import { Panel, dress } from './panel';
 import { Play, loadSaved, type Setup } from './play';
@@ -16,6 +18,9 @@ import { TEXT, langOf } from './text';
 
 let menu: Panel | null = null;
 let play: Play | null = null;
+let lobby: Lobby | null = null;
+/** An invitation is followed once; who then goes home stays there. */
+let asked = false;
 let hall: Alley | null = null;
 /** What was chosen last, kept while the page is open. */
 const choice = { people: 2, level: 1, place: -1, animals: [0, 1, 2, 3] };
@@ -40,7 +45,7 @@ function evening(ctx: Ctx, place: number, animals: number[]): void {
   const fire = dress(ctx, 20);
   hall = new Alley(ctx, place, animals);
   hall.drift = true;
-  hall.club.forEach((b, i) => { b.at([-0.62, 0.62, -1.5, 1.5][i], [-1.9, -1.7, -0.6, -0.5][i]); b.face([168, 194, 158, 200][i], true); b.play(['cheer', 'clap', 'idle', 'idle'][i]); });
+  hall.club.forEach((b, i) => { b.at([-0.98, 0.98, -1.2, 1.24][i], [0.5, 0.8, 3.4, 3.7][i]); b.face([168, 194, 158, 200][i], true); b.play(['cheer', 'clap', 'idle', 'idle'][i]); });
   fire.emitter(AIR[place], { x: 0, y: place === 1 ? 260 : 0, rate: 1.6, layer: 5 });
 }
 
@@ -58,6 +63,7 @@ export default defineGame({
     title: {
       controls: 'none',
       enter(ctx: Ctx) {
+        if (net(ctx).invited && !asked) { asked = true; ctx.goto('online'); return; }
         const lang = langOf(ctx), w = TEXT[lang], saved = loadSaved(ctx);
         if (choice.place < 0) choice.place = saved.place;
         evening(ctx, choice.place, choice.animals);
@@ -65,11 +71,16 @@ export default defineGame({
         const m = (menu = new Panel(ctx)), go = (mode: Setup['mode']) => () => { tap(ctx); ctx.goto('setup', mode); };
         m.title(0, 346, w.title, lang === 'zh' ? 116 : lang === 'ja' ? 76 : 80, { outline: { color: PAL.mainInk, width: 10 } });
         m.board(0, 250, 420, 50, 'plaque'); m.text(0, 251, w.subtitle, 24, PAL.gold);
-        const row = (y: number, icon: string, label: string, fn: () => void, kind = 'side'): void => { m.button(0, y, 384, 80, kind, fn, '', 0); m.picture(-142, y, icon, 56, 6); const a = m.text(24, y + 1, label, 28, PAL.paper); a.scaleX = a.scaleY = Math.min(1, 262 / a.width); };
-        row(-140, 'ic-solo', w.solo, go('solo'), 'main');
-        row(-228, 'ic-ball', w.versus, go('club'), 'main');
-        row(-316, 'ic-group', w.local, go('local'));
-        row(-404, 'ic-cup', saved.best ? `${w.rank}   ${w.best} ${saved.best}` : w.rank, () => { tap(ctx); ctx.platform.rank.show(); });
+        const row = (i: number, icon: string, label: string, fn: () => void, kind = 'side'): void => {
+          const y = -106 - i * 80, a = m.text(24, y + 1, label, 27, PAL.paper);
+          m.button(0, y, 384, 74, kind, fn, '', 0); m.picture(-142, y, icon, 54, 6);
+          a.scaleX = a.scaleY = Math.min(1, 262 / a.width);
+        };
+        row(0, 'ic-solo', w.solo, go('solo'), 'main');
+        row(1, 'ic-ball', w.versus, go('club'), 'main');
+        row(2, 'ic-group', w.local, go('local'));
+        row(3, 'ic-net', w.online, () => { tap(ctx); ctx.goto('online'); });
+        row(4, 'ic-cup', saved.best ? `${w.rank}   ${w.best} ${saved.best}` : w.rank, () => { tap(ctx); ctx.platform.rank.show(); });
       },
       update: menuStep,
       leave() { hall = null; menu = null; },
@@ -125,9 +136,17 @@ export default defineGame({
       leave() { menu = null; },
     },
 
+    /** Finding each other over the network. */
+    online: {
+      controls: 'none',
+      enter(ctx: Ctx) { if (choice.place < 0) choice.place = loadSaved(ctx).place; lobby = new Lobby(ctx, choice.place, choice.animals[0]); },
+      update(_ctx: Ctx, dt: number) { lobby?.update(dt); },
+      leave() { if (lobby) { lobby.leave(); choice.place = lobby.where; } lobby = null; },
+    },
+
     play: {
       controls: 'none',
-      enter(ctx: Ctx, data?: unknown) { play = new Play(ctx, data as Setup); },
+      enter(ctx: Ctx, data?: unknown) { const setup = data as Setup; play = new Play(ctx, setup, setup.mode === 'online' ? net(ctx).room : null); },
       update(_ctx: Ctx, dt: number) { play?.update(dt); },
       leave() { play = null; },
     },

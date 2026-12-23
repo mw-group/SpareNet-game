@@ -1,0 +1,68 @@
+{
+  "en": {
+    "goal": "Knock over all ten pins. After ten frames the highest score wins.",
+    "steps": [
+      "Drag sideways to choose where you stand.",
+      "Swipe up: the direction is the aim, a quicker swipe makes a faster ball, a bent swipe makes it curve.",
+      "You have two balls in each frame. All ten with the first one is a strike, the rest with the second a spare.",
+      "A strike also counts the next two balls, a spare the next one. Strikes in a row are worth most: a perfect game is 300."
+    ],
+    "controls": [
+      { "input": "Drag left or right", "does": "Choose where to stand" },
+      { "input": "Swipe up", "does": "Roll the ball" },
+      { "input": "← →", "does": "Choose where to stand; while holding Space: turn the ball so that it curves" },
+      { "input": "A / D", "does": "Turn the aim" },
+      { "input": "Hold Space, then let go", "does": "Set the power and roll" },
+      { "input": "Esc or P", "does": "Pause" }
+    ],
+    "tips": [
+      "Aim a little beside the front pin, not at its middle: that brings most strikes.",
+      "A curving ball comes in at an angle and throws the pins further sideways.",
+      "Online: one of you opens a lane, the others type in the room code. If somebody leaves, the club bowls on for them."
+    ]
+  },
+  "ja": {
+    "goal": "10本のピンを倒します。10フレームでいちばん点が高い人の勝ちです。",
+    "steps": [
+      "左右にドラッグして、立つ場所を決めます。",
+      "上にはらって投げます。向きがねらい、速くはらうと速い球、曲げてはらうと曲がる球になります。",
+      "1フレームに2回投げられます。1投目で全部倒すとストライク、2投目で残りを倒すとスペアです。",
+      "ストライクは次の2投、スペアは次の1投の本数も足されます。続けるほど高得点で、最高は300点です。"
+    ],
+    "controls": [
+      { "input": "左右にドラッグ", "does": "立つ場所を決める" },
+      { "input": "上にはらう", "does": "投げる" },
+      { "input": "← →", "does": "立つ場所を決める。スペースを押している間は球の曲がりを決める" },
+      { "input": "A / D", "does": "向きを変える" },
+      { "input": "スペースを押し続けて放す", "does": "力を決めて投げる" },
+      { "input": "Esc、P", "does": "ひと休み" }
+    ],
+    "tips": [
+      "先頭のピンの真ん中より、少し横をねらうとストライクが出やすくなります。",
+      "曲がる球はななめに入るので、ピンが横に広がって倒れます。",
+      "ネットでは、ひとりがレーンをひらき、ほかの人がルーム番号を入力します。だれかが抜けたら、CPUが続けて投げます。"
+    ]
+  },
+  "zh": {
+    "goal": "把十个瓶子全部打倒，打完十格，分数最高的人赢。",
+    "steps": [
+      "左右拖动，选好站的位置。",
+      "向上一划把球送出去：划的方向就是瞄准的方向，划得快球就快，划得弯球就拐弯。",
+      "每一格有两次机会。第一球全部打倒叫全倒，第二球收干净叫补中。",
+      "全倒会再加上后面两球的个数，补中会再加上后面一球的个数。连着全倒最值钱，一局最高 300 分。"
+    ],
+    "controls": [
+      { "input": "左右拖动", "does": "选站的位置" },
+      { "input": "向上划", "does": "把球送出去" },
+      { "input": "← →", "does": "选站的位置；按住空格时决定球往哪边拐" },
+      { "input": "A / D", "does": "转动瞄准的方向" },
+      { "input": "按住空格再松开", "does": "定力量，送球" },
+      { "input": "Esc 或 P", "does": "暂停" }
+    ],
+    "tips": [
+      "别对着最前面那个瓶子的正中间，往旁边偏一点更容易全倒。",
+      "拐弯的球是斜着进去的，瓶子会往两边倒得更开。",
+      "网上玩：一个人开球道，其他人输入房间号。有人走了，由电脑接着替他打。"
+    ]
+  }
+}

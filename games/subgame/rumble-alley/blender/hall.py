@@ -200,16 +200,16 @@ def desert(f, c):
     for i in range(24):
         for j in range(3):
             for s in (-1, 1):
-                f.block((s * (1.16 + j * 0.6), -0.05, 0.3 + i * 0.6), (0.59, 0.1, 0.59), '#f3e4cf' if (i + j) % 2 else '#33406e', 0, vary=0.05)
+                f.block((s * (1.16 + j * 0.6), -0.05, 0.3 + i * 0.6), (0.59, 0.1, 0.59), '#8a7399' if (i + j) % 2 else '#5a5288', 0, vary=0.05)
     for s in (-1, 1):
         for i in range(3):
             for j in range(3):
-                f.block((s * (1.16 + j * 0.6), -0.05, 14.7 + i * 3.0 + 0.7), (0.6, 0.1, 3.0), '#33406e', 0)
+                f.block((s * (1.16 + j * 0.6), -0.05, 14.7 + i * 3.0 + 0.7), (0.6, 0.1, 3.0), '#5a5288', 0)
         for i in range(8):
             f.block((s * 4.0, -0.07, 1.5 + i * 3.0), (2.5, 0.1, 3.0), '#c98a58', 0, vary=0.06, color2='#a9683f')
     for i in range(15):
         for j in range(-7, 8):
-            f.block((j * 0.6, -0.05, -0.36 - i * 0.6), (0.59, 0.1, 0.59), '#f3e4cf' if (i + j) % 2 else '#33406e', 0, vary=0.05)
+            f.block((j * 0.6, -0.05, -0.36 - i * 0.6), (0.59, 0.1, 0.59), '#8a7399' if (i + j) % 2 else '#5a5288', 0, vary=0.05)
     f.block((0, -0.045, -0.03), (9, 0.1, 0.05), '#1a1c3a', 0)
     for s in (-1, 1):
         for i in range(6):

@@ -13,6 +13,7 @@ import os
 import sys
 
 import bpy
+import numpy as np
 
 here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(here, '..', '..', 'art-tool', 'blender'))
@@ -44,16 +45,10 @@ def body(c, fur, shirt, shirt2, trousers, belly=1.0):
     c.egg((0, 0.76, 0), (0.235 * b, 0.23, 0.185 * b), shirt, 'chest', 0.05)
     c.egg((0, 0.6, 0.005), (0.25 * b, 0.13, 0.2 * b), shirt, 'chest', 0.04)
     c.egg((0, 0.5, 0), (0.235 * b, 0.11, 0.19 * b), trousers, 'hips', 0.03)
-    # Collar, a cream stripe down each side of the back, buttons in front.
+    # Collar, two cream wings.
     c.egg((0, 0.945, 0.0), (0.15, 0.035, 0.135), CREAM, 'chest', 0.012)
     for s in (-1, 1):
         c.egg((0.1 * s, 0.93, 0.09), (0.075, 0.03, 0.06), CREAM, 'chest', 0.01, turn(28, 0, 24 * s))
-    for y in (0.84, 0.74, 0.64):
-        c.egg((0, y, 0.187 * b - abs(y - 0.7) * 0.1), (0.018, 0.018, 0.014), CREAM, 'chest', 0.002)
-    # The sign of the club on the back: a cream disc with a pin on it.
-    c.egg((0, 0.77, -0.172 * b), (0.112, 0.112, 0.022), CREAM, 'chest', 0.002)
-    c.egg((0, 0.735, -0.19 * b), (0.034, 0.048, 0.016), SHOE, 'chest', 0.006)
-    c.rod((0, 0.77, -0.19 * b), (0, 0.835, -0.188 * b), 0.017, 0.021, SHOE, 'chest', 0.01)
     for n, s in SIDES:
         c.rod((0.2 * s * min(1.1, b), 0.88, 0), (0.275 * s, 0.72, 0), 0.088, 0.098, shirt, 'arm' + n, 0.03)
         c.egg((0.283 * s, 0.7, 0), (0.1, 0.026, 0.1), CREAM, 'arm' + n, 0.004, turn(0, 0, 17 * s))
@@ -69,6 +64,22 @@ def body(c, fur, shirt, shirt2, trousers, belly=1.0):
         c.egg((0.135 * s, 0.062, 0.135), (0.076, 0.055, 0.07), SHOE, 'shin' + n, 0.004)
         c.egg((0.131 * s, 0.07, -0.05), (0.074, 0.058, 0.055), SHOE, 'shin' + n, 0.004)
         c.box((0.133 * s, 0.014, 0.04), (0.08, 0.014, 0.145), SOLE, 'shin' + n, 0.004, 0.02)
+
+
+def badge(c, belly=1.0):
+    """The sign of the club on the back: a cream disc with a pin on it. Small and flat, so it is baked by itself."""
+    z = -0.18 * belly
+    c.egg((0, 0.77, z), (0.112, 0.112, 0.02), CREAM, 'chest', 0.002)
+    c.egg((0, 0.735, z - 0.013), (0.033, 0.047, 0.014), SHOE, 'chest', 0.008)
+    c.rod((0, 0.76, z - 0.013), (0, 0.825, z - 0.012), 0.014, 0.019, SHOE, 'chest', 0.012)
+
+
+def smooth(ob, c):
+    """Light falls as on the clay itself, not as on the few faces that are left of it."""
+    mesh = ob.data
+    p = sculpt.from_blender(np.array([v.co[:] for v in mesh.vertices]))
+    mesh.normals_split_custom_set_from_vertices(sculpt.to_blender(c.slope(p)).tolist())
+    return ob
 
 
 def eyes(c, x, y, z, s=0.034, white=False, color=INK):
@@ -273,6 +284,7 @@ def motions(arm):
     moves(arm, 'sad', [(i / 10, sad(i / 10)) for i in range(22)], False)
 
 
+BELLY = {'club0': 1.05, 'club1': 0.9, 'club2': 1.2, 'club3': 1.1}
 ALL = {'club0': badger, 'club1': hare, 'club2': bear, 'club3': toad}
 if __name__ == '__main__':
     args = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
@@ -283,7 +295,12 @@ if __name__ == '__main__':
         clay = Clay()
         ALL[name](clay)
         rig = skeleton(name, BONES)
-        parts = [bake(clay, 'soft', 0.0125, 4600, noise=0.012, shade=0.7, crisp=True, fine=('head',), care=0.3)]
+        sign = Clay()
+        badge(sign, BELLY[name])
+        parts = [smooth(bake(clay, 'soft', 0.0125, 4600, noise=0.012, shade=0.7, crisp=True, fine=('head',), care=0.3), clay), smooth(bake(sign, 'badge', 0.0055, 900, noise=0, shade=0, crisp=True), sign)]
+        with bpy.context.temp_override(active_object=parts[0], object=parts[0], selected_objects=parts, selected_editable_objects=parts):
+            bpy.ops.object.join()
+        parts = parts[:1]
         dress(rig, parts)
         motions(rig)
         path = os.path.join(here, '..', 'assets', name + '.glb')
