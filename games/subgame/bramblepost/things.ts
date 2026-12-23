@@ -62,7 +62,7 @@ export const SHAPES: Record<string, Shape[]> = {
 };
 
 /** The crowns of the trees: radius, from, to. */
-const LEAVES: Record<string, [number, number, number]> = { oak: [2.1, 2.6, 6], pine: [1.9, 1.3, 7], birch: [1.4, 2.8, 6], 'm2-bent': [1.4, 2.8, 5], 'm3-pine': [2.3, 4.4, 5.8] };
+const LEAVES: Record<string, [number, number, number]> = { oak: [2.1, 2.6, 6], pine: [1.9, 1.3, 7], birch: [1.4, 2.8, 6], 'm2-bent': [1.4, 2.8, 5], 'm3-pine': [2.3, 4.4, 5.8], 'm4-fir': [1.4, 1, 6] };
 export const T = Math.PI / 180;
 export function solidsOf(model: string, x: number, y: number, z: number, ry: number, size = 1, id?: string): Solid[] {
   const c = Math.cos(ry * T), s = Math.sin(ry * T);
@@ -169,12 +169,17 @@ export class Solids {
   static readonly SIZE = 10;
   private static none: Solid[] = [];
   private key(i: number, j: number): number { return (i + 500) * 1000 + j + 500; }
-  add(list: Solid[]): void {
-    const S = Solids.SIZE;
+  /** The cells a solid touches: from and to, in x and z. */
+  private range(s: Solid): [number, number, number, number] { const S = Solids.SIZE, r = Math.max(s.leaf?.[0] ?? 0, s.round ? s.a : Math.hypot(s.a, s.b)) + 1; return [Math.floor((s.x - r) / S), Math.floor((s.x + r) / S), Math.floor((s.z - r) / S), Math.floor((s.z + r) / S)]; }
+  private put(s: Solid): void { const [a, b, c, d] = this.range(s); for (let i = a; i <= b; i++) for (let j = c; j <= d; j++) { const k = this.key(i, j), q = this.cells.get(k); if (q) q.push(s); else this.cells.set(k, [s]); } }
+  add(list: Solid[]): void { for (const s of list) { this.all.push(s); this.put(s); } }
+  /** Moves solids that were added before: cabins, boats. */
+  shift(list: Solid[], dx: number, dy: number, dz: number): void {
     for (const s of list) {
-      this.all.push(s);
-      const r = Math.max(s.leaf?.[0] ?? 0, s.round ? s.a : Math.hypot(s.a, s.b)) + 1;
-      for (let i = Math.floor((s.x - r) / S); i <= Math.floor((s.x + r) / S); i++) for (let j = Math.floor((s.z - r) / S); j <= Math.floor((s.z + r) / S); j++) { const k = this.key(i, j), c = this.cells.get(k); if (c) c.push(s); else this.cells.set(k, [s]); }
+      const old = this.range(s); s.x += dx; s.z += dz; s.y0 += dy; s.y1 += dy; if (s.ridge !== undefined) s.ridge += dy;
+      const now = this.range(s); if (old.every((v, i) => v === now[i])) continue;
+      for (let i = old[0]; i <= old[1]; i++) for (let j = old[2]; j <= old[3]; j++) { const c = this.cells.get(this.key(i, j))!; c.splice(c.indexOf(s), 1); }
+      this.put(s);
     }
   }
   near(x: number, z: number): readonly Solid[] { return this.cells.get(this.key(Math.floor(x / Solids.SIZE), Math.floor(z / Solids.SIZE))) ?? Solids.none; }

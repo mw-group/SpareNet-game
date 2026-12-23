@@ -67,6 +67,8 @@ export function view(s: Scene, w: World): View {
   return {
     spark: 'm4-page',
     far: /^m4-(wall-long|wall-end|pillar|gate|rock-b)/,
+    // The owl walks only while nobody is about. The boar trots, and runs on for as long as it charges.
+    clip: (who, clip) => (!('nest' in who) ? null : who.kind === 'owl' ? (who.awake && who.lift > 0.3 && (clip === 'idle' || clip === 'walk') ? 'fly' : null) : who.kind === 'boar' && who.alive ? (who.state === 'charge' ? 'charge' : clip === 'walk' && Math.hypot(who.vx, who.vz) > 2.6 ? 'run' : null) : null),
     lit: (pane) => ({
       'm4-house-a': [...pane(1.13, 1.35, 2.37, 0.75, 0.75), ...pane(1.3, 3.55, 2.46, 0.7, 0.8), ...pane(-1.3, 3.55, 2.46, 0.7, 0.8), ...pane(0, 3.55, -2.46, 0.7, 0.8, 180)],
       'm4-house-b': [...pane(1.43, 1.35, 2.67, 0.75, 0.75), ...pane(1.63, 3.55, 2.76, 0.7, 0.8), ...pane(-1.63, 3.55, 2.76, 0.7, 0.8), ...pane(0, 3.55, -2.76, 0.7, 0.8, 180)],

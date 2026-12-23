@@ -271,6 +271,7 @@ export class Scene {
       case "horn": case "hurt": case "vault": case "dodge": case "down": clip = h.state; loop = false; fade = 0.05; break;
     }
     if (this.landed > 0) { this.landed -= dt; if (h.state === "walk" && v < 2.8) { clip = "land"; loop = false; fade = 0.05; } }
+    const pose = this.view.pose?.() ?? null; if (pose) { clip = pose; loop = true; speed = 1; fade = 0.15; }
     // The same blow twice in a row starts anew.
     const again = !loop && h.t < this.lastT;
     this.lastT = h.t;
@@ -281,7 +282,7 @@ export class Scene {
     const turn = Math.max(-1, Math.min(1, ((((h.yaw - this.lastYaw + 540) % 360) - 180) / Math.max(dt, 0.001)) / 260)); this.lastYaw = h.yaw;
     this.leanZ = soft(this.leanZ, (h.state === "glide" ? -26 : v > 4 && h.state === "walk" ? -9 : 0) * turn, 7, dt); this.leanX = soft(this.leanX, h.state === "glide" ? Math.max(-12, Math.min(18, -h.vy * 2.4)) : 0, 6, dt);
     it.ry = turnTo(it.ry, h.yaw, h.state === "swing" ? 2000 * dt : 1100 * dt); it.rz = this.leanZ; it.rx = this.leanX;
-    this.kite.visible = h.state === "glide"; this.horn.visible = h.state === "horn"; const armed = !(h.state === "climb" || h.state === "swim" || h.state === "glide" || this.talker !== ""); if (armed !== this.armed) { this.armed = armed; it.show("opener", armed); }
+    this.kite.visible = h.state === "glide"; this.horn.visible = h.state === "horn"; const armed = !(h.state === "climb" || h.state === "swim" || h.state === "glide" || this.talker !== "" || pose !== null); if (armed !== this.armed) { this.armed = armed; it.show("opener", armed); }
     // The shadow falls on what lies below.
     const f = this.world.place.floor(h.x, h.z, h.y), up = h.y - f.y; this.lay(this.shade, h.x, Math.max(f.y, this.world.place.sea + 0.02) + 0.05, h.z, f.built); this.shade.visible = h.state !== "climb" && h.state !== "swim" && up < 40; this.shade.scale(1.25 * Math.max(0.5, 1 - up * 0.02));
   }
@@ -326,7 +327,7 @@ export class Scene {
       if (s.kind === "person") {
         it.visible = on; o.extra!.visible = on && d < 40; if (!on) continue;
         const talk = this.talker === s.id, look = d < 6 || talk ? Math.atan2(h.x - s.x, h.z - s.z) * DEG : (s.ry ?? 0);
-        it.ry = turnTo(it.ry, look, 200 * dt); const clip = talk ? "talk" : d < 9 && d > 4.5 && !w.did("met-" + s.id) ? (s.id === "pepper" ? "hop" : "wave") : s.id === "pepper" ? "graze" : "idle"; it.play(this.view.clip?.(s, clip) ?? clip, { fade: 0.3 });
+        it.ry = turnTo(it.ry, look, 200 * dt); const clip = talk ? "talk" : d < 9 && d > 4.5 && !w.did("met-" + s.id) ? (s.id === "pepper" ? "hop" : "wave") : s.id === "pepper" ? "graze" : "idle"; if (it.clips.length) it.play(this.view.clip?.(s, clip) ?? clip, { fade: 0.3 });
       } else if (s.kind === "letterbox") it.visible = on;
       else if (s.kind === "chest") { it.visible = on; if (o.model === "chest" && w.did(s.id)) { o.model = "chest-open"; it.model(this.wrap(o.model)); } }
       else if (s.kind === "heart") {

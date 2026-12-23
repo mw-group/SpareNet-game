@@ -4,6 +4,7 @@ import type { Part, Thing } from '../../../engine/api/stage3d';
 import type { Foe } from './foes';
 import { view as valley } from './look1';
 import { view as moor } from './look2';
+import { view as pass } from './look4';
 import type { Play } from './play';
 import type { Scene } from './scene';
 import type { Spot } from './things';
@@ -17,6 +18,8 @@ export interface View {
   spot?(s: Spot, y: number): Thing | null;
   /** Another clip for a foe or a person than the usual `clip`; it plays as a loop. Null: the usual one. */
   clip?(who: Foe | Spot, clip: string): string | null;
+  /** A clip the courier takes instead of their own: on a sledge, in a boat. It plays as a loop, with empty hands. */
+  pose?(): string | null;
   /** The model of what foes throw. */
   spark?: string;
   /** Lights that belong to a model of BUILT and burn at night. */
@@ -30,4 +33,4 @@ export interface View {
   /** Sounds, bursts and lines for the events of its own. */
   tell?(n: Own, play: Play): void;
 }
-export const VIEWS: Record<number, (s: Scene, w: World) => View> = { 1: valley, 2: moor };
+export const VIEWS: Record<number, (s: Scene, w: World) => View> = { 1: valley, 2: moor, 4: pass };
