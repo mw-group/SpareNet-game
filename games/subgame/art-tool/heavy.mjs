@@ -1,5 +1,5 @@
 // Runs a heavy command (Blender, a sound render, a build, a long check) when it is its turn, so that ten threads at work
-// do not slow down the owner's own computer: at most two at once on the whole machine, first come, first served, low priority.
+// do not slow down the owner's own computer: at most three at once on the whole machine, first come, first served, low priority.
 //   node games/subgame/art-tool/heavy.mjs <command> [arguments]
 // The exit code is that of the command. In scripts: `const leave = await turn('build x'); ...; leave();`
 import { spawn } from 'node:child_process';
@@ -9,7 +9,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const dir = process.env.HEAVY_DIR ?? join(dirname(fileURLToPath(import.meta.url)), 'build/heavy');
-const PLACES = Number(process.env.HEAVY_PLACES) || 2;
+const PLACES = Number(process.env.HEAVY_PLACES) || 3;
 const alive = (pid) => { try { process.kill(pid, 0); return pid > 0; } catch (e) { return e.code === 'EPERM'; } };
 
 /** Waits for a free place and returns the function that gives it back; the end of the process gives it back too. */

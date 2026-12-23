@@ -60,7 +60,7 @@ HOW TO WORK
 - Start Blender only like this: node blender.mjs make.py [arguments after --]
   It hands the script to a Blender 5.1 without a window (GPU rendering works there, Workbench and EEVEE), waits for its turn on
   this computer (some minutes are normal), prints Blender's output and gives back its exit code. Blender can write only in this
-  folder. Do not start Blender yourself, it crashes in your sandbox. Install and download nothing, use no network and no other
+  folder. A run longer than 6 minutes is ended: work in steps and save between them. Do not start Blender yourself, it crashes in your sandbox. Install and download nothing, use no network and no other
   folder. numpy is inside Blender's Python.
 - First draw a concept picture with the built-in image tool (front, side and back of one design on a plain ground), look at it,
   and model after it. The image tool may also paint texture material. The design is original: nothing from a known game or film.
@@ -103,7 +103,11 @@ function serve(dir) {
     const log = createWriteStream(id + '.log');
     child = spawn(process.execPath, [join(here, 'heavy.mjs'), '/usr/bin/sandbox-exec', '-p', profile, '/Applications/Blender.app/Contents/MacOS/Blender', '-b', '--factory-startup', '-t', '4', '--python-exit-code', '1', '-P', String(job.script), '--', ...job.args.map(String)], { cwd: dir, env: { PATH: process.env.PATH, HOME: homedir(), TMPDIR: own }, stdio: ['ignore', 'pipe', 'pipe'] });
     child.stdout.pipe(log, { end: false }); child.stderr.pipe(log, { end: false });
-    child.on('close', (code) => { child = undefined; log.end(() => writeFileSync(id + '.done', String(code ?? 1))); });
+    // A script that runs into something endless must not hold a place in the queue: the time counts from its first output.
+    let late;
+    const begun = () => { late ??= setTimeout(() => { log.write('\nENDED: longer than 6 minutes. Do it in smaller steps, with fewer samples or a coarser mesh.\n'); child?.kill('SIGTERM'); }, 360_000); };
+    child.stdout.on('data', begun);
+    child.on('close', (code) => { clearTimeout(late); child = undefined; log.end(() => writeFileSync(id + '.done', String(code ?? 1))); });
   }, 200);
   return () => { clearInterval(timer); child?.kill('SIGTERM'); };
 }
