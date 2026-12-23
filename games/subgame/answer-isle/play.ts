@@ -1,18 +1,18 @@
 // A visit to the island: fingers and keys on one side, the rules on the other, the view in between.
 import type { Actor, Ctx, Loop } from '../../../engine/api/core';
 import type { Fx } from '../../../engine/api/fx';
-import { CROPS, DECOR_COST, DECOR_IDS, PEOPLE, STUFF, WORKS, type CropId, type Item, type Who, type WorkId } from './data';
+import { CROPS, DECOR_COST, DECOR_IDS, FISH, PEOPLE, SHELL_IDS, STUFF, WORKS, type CropId, type FishId, type Item, type Who, type WorkId } from './data';
 import { Angling } from './fish';
 import { H, PAL, W } from './look';
 import { BEDS, DECOR, DRIFT, FRUITS, PLACES, SHELLS, WATERS, ground, inland, type Spot, type WaterId } from './map';
 import { Panel, dress, icon, plate } from './panel';
-import { Isle, fresh, type Save } from './rules';
+import { Isle, fresh, type Save, type Wish } from './rules';
 import type { Line, Scene } from './scenes';
 import { Sheets } from './sheets';
 import { LABEL } from './skin';
 import { hear } from './sounds';
 import { RIPPLE, TWINKLE, View } from './view';
-import { ADORN, ANSWERS, CHAT, DO, FINALE, GOAL, HELP, ITEMS, NAMES, SEASONS, THANKS, UI, WEATHERS, WORK_WORDS, fill, langOf, type Deed, type Lang, type T3 } from './words';
+import { ADORN, ANSWERS, CHAT, DO, FINALE, GOAL, HELP, ITEMS, NAMES, SEASONS, THANKS, TIDE, UI, WEATHERS, WORK_WORDS, fill, langOf, type Deed, type Lang, type T3 } from './words';
 
 export const loadIsle = (ctx: Ctx): Save | null => { const s = ctx.save.get<Save | null>('isle', null); return s && s.v === 1 ? s : null; };
 /** The clock on the wall as an hour, unless the player wants daylight always. */
@@ -58,12 +58,14 @@ export class Play {
   private toasts: { a: Actor[]; age: number }[] = [];
   private queue: { item: string; text: string }[] = [];
   private gap = 0;
-  private coinText: Actor; private goalText: Actor; private tide: Actor; private deedPlate: Actor; private deedText: Actor;
+  private coinText: Actor; private goalText: Actor; private tide: Actor; private deedPlate: Actor; private deedIdle: Actor; private deedText: Actor;
   private shown = { coins: -1, goal: '', deed: '' };
   private pointer: Pointer;
   private bubbles: { who: Who; parts: Actor[]; kind: string }[] = [];
   private goalAt: Spot | null = null;
   private goalSign = 'heart';
+  /** The tide matters now: the old woman will say a word about it, once. */
+  private tideDue = false;
   private helpLeft = 0;
   private repeat: CropId | null = null;
   private waves: Loop;
@@ -96,11 +98,13 @@ export class Play {
     b.fit(8, top + 11, `${this.tr(UI.day, s.day)}  ${this.tr(SEASONS[this.isle.season])}`, 21, 170, PAL.light); b.fit(8, top - 13, this.tr(WEATHERS[s.weather]), 18, 170, PAL.pale);
     // The tide as a little glass: how high the water stands.
     b.rect(118, top, 16, 40, '#d8c8a0', 8, 5); this.tide = b.rect(118, top, 12, 36, '#3aa5c8', 6, 6);
+    b.area(114, top, 56, 64, () => { hear(ctx, 'tap'); this.toast('clam', this.tr(this.isle.isLow ? UI.tideLow : UI.tideHigh, this.isle.turnsIn)); });
     b.button(W / 2 - 44, top, 70, 62, 'side', () => this.pause()).parts.push(...[-7, 7].map((d) => b.rect(W / 2 - 44 + d, top, 7, 24, PAL.paper, 3, 5)));
     b.board(0, top - 62, 500, 48, 'plaque'); this.goalText = b.text(0, top - 62, ' ', 21);
     const low = -H / 2 + 56;
     ([[UI.bag, () => this.openBag(false)], [UI.book, () => this.openNotes()], [UI.far, () => this.toggleFar()]] as [T3, () => void][]).forEach(([w, fn], i) => b.button(-W / 2 + 62 + i * 104, low, 100, 64, 'side', () => { hear(ctx, 'tap'); fn(); }, this.tr(w), 23));
     this.deedPlate = b.button(W / 2 - 94, low + 8, 160, 84, 'main', () => this.act()).parts[0];
+    this.deedIdle = b.board(W / 2 - 94, low + 8, 160, 70, 'cell', 2);
     this.deedText = b.text(W / 2 - 94, low + 8, ' ', 28);
     this.pointer = new Pointer(ctx, 26);
     ctx.platform.event('level_start', { level: s.day });
@@ -109,6 +113,7 @@ export class Play {
     if (old && news.ripe) lines.push(this.tr(UI.ripeN, news.ripe));
     if (news.done) lines.push(this.tr(UI.doneW, this.tr(WORK_WORDS[news.done][0])));
     if (next) this.say(this.tr(UI.day, s.day), [`${this.tr(SEASONS[this.isle.season])}  ${this.tr(WEATHERS[s.weather])}`, ...(lines.length ? lines : [this.tr(UI.calm)])]);
+    else if (s.whistled && home) this.say(this.tr(UI.day, s.day), [this.tr(UI.stroll), this.tr(UI.enough), ...lines].slice(0, 3));
     else if (lines.length && home) this.say(this.tr(UI.away), lines);
     if (!this.isle.told('oto1')) { this.arrival = 0; this.view.passing = true; this.view.hero.turn = 180; this.view.shoot('land', { x: 1.8, y: 0.4, z: -20.5 }); this.view.jump(); this.showHud(false); }
     this.save();
@@ -260,6 +265,9 @@ export class Play {
   // ───────── People ─────────
   private meet(w: Who): void {
     const { isle, view } = this, f = view.folk.get(w)!;
+    // Not nose to nose: one of them would hide the other.
+    const h = view.hero, d = Math.hypot(h.x - f.x, h.z - f.z);
+    if (d < 1.25) { const x = f.x + (d > 0.05 ? (h.x - f.x) / d : 1) * 1.3, z = f.z + (d > 0.05 ? (h.z - f.z) / d : 0) * 1.3; if (view.ways.free(view.ways.cellAt(x, z), isle.sea)) { h.x = x; h.z = z; } }
     f.path = []; f.face(view.hero); view.hero.face(f);
     const c = isle.scene(w);
     if (c) {
@@ -288,7 +296,7 @@ export class Play {
   private speak(who: Who, lines: Line[], then: () => void): void {
     const f = this.view.folk.get(who), h = this.view.hero;
     this.view.mark(null);
-    if (f && this.finale < 0) this.view.between(h, f, (f.y + h.y) / 2 - 0.35);
+    if (f && this.finale < 0 && Math.hypot(h.x - f.x, h.z - f.z) < 4) this.view.between(h, f, (f.y + h.y) / 2 - 0.35);
     this.showHud(false);
     this.talk = { lines, at: -1, who, then, parts: [], age: 0 };
     this.line();
@@ -329,8 +337,9 @@ export class Play {
     const g = (this.gauge = new Panel(ctx, 40, 0)), y = -H / 2 + 120;
     g.board(0, y, 500, 176);
     // Upper bar: how near the fish is. Lower bar: how tight the line; its last part is red.
-    g.rect(0, y - 6, 420, 24, '#3b2f3a', 12, 2); g.rect(0, y - 46, 420, 24, '#3b2f3a', 12, 2); g.rect(164, y - 46, 86, 18, '#c2503f', 9, 3);
-    this.bars = { near: g.rect(0, y - 6, 414, 18, '#5cc06a', 9, 4), tight: g.rect(0, y - 46, 414, 10, '#ffc34d', 5, 4), word: g.fit(0, y + 46, this.tr(UI.waits), 24, 420) };
+    g.icon(-206, y - 5, 'bream', 46); g.icon(-206, y - 47, 'rope', 38);
+    g.rect(24, y - 6, 400, 24, '#3b2f3a', 12, 2); g.rect(24, y - 46, 400, 24, '#3b2f3a', 12, 2); g.rect(180, y - 46, 82, 18, '#c2503f', 9, 3);
+    this.bars = { near: g.rect(24, y - 6, 394, 18, '#5cc06a', 9, 4), tight: g.rect(24, y - 46, 394, 10, '#ffc34d', 5, 4), word: g.fit(0, y + 46, this.tr(UI.waits), 24, 420) };
     const x = g.button(W / 2 - 44, H / 2 - 48, 70, 62, 'side', () => this.stopFishing());
     for (const angle of [45, -45]) { const a = g.rect(W / 2 - 44, H / 2 - 48, 28, 6, PAL.paper, 3, 5); a.angle = angle; x.parts.push(a); }
   }
@@ -350,7 +359,7 @@ export class Play {
     if (a.state === 'reel') { const k = a.near * 0.62; view.buoy.x = spot.float.x + (spot.stand.x - spot.float.x) * k; view.buoy.z = spot.float.z + (spot.stand.z - spot.float.z) * k; }
     view.hero.clip = a.state === 'reel' && held ? 'reel' : 'fish';
     const tight = a.state === 'reel' ? Math.min(1, a.tight) : 0.02, near = a.state === 'reel' || a.state === 'got' ? a.near : 0.02;
-    b.near.scaleX = near; b.near.x = -207 + 207 * near; b.tight.scaleX = tight; b.tight.x = -207 + 207 * tight;
+    b.near.scaleX = near; b.near.x = -173 + 197 * near; b.tight.scaleX = tight; b.tight.x = -173 + 197 * tight;
     if (a.state !== was) {
       if (a.state === 'dip') { this.word(UI.bite, PAL.coral); hear(this.ctx, 'dip'); this.fire.burst(RIPPLE, q.x, q.y, { scale: 1.6 }); this.fire.burst('splash', q.x, q.y, { scale: 0.5, amount: 0.6 }); }
       if (a.state === 'wait') this.word(UI.waits);
@@ -407,14 +416,16 @@ export class Play {
   private toasting(dt: number): void {
     this.gap -= dt;
     if (this.queue.length && this.gap <= 0) {
-      const q = this.queue.shift()!, y = 40; this.gap = 0.42;
+      const q = this.queue.shift()!, y = this.menu ? H / 2 - 40 : 40; this.gap = 0.5;
       const word = this.ctx.world.spawn({ x: 22, y, text: { text: q.text, size: 25, color: PAL.ink, font: 'text' }, layer: 82 }), w = word.width + 86;
       this.toasts.push({ a: [plate(0, y, w, 52, 'bubble', 80), icon(this.ctx, -w / 2 + 36, y, q.item, 44, 82), word], age: 0 });
     }
-    this.toasts = this.toasts.filter((t) => {
+    // The newest stands lowest; the older ones make room for it.
+    const last = this.toasts.length - 1;
+    this.toasts = this.toasts.filter((t, i) => {
       t.age += dt;
       if (t.age > 2.4) { for (const a of t.a) a.kill(); return false; }
-      for (const a of t.a) { a.y = this.menu ? H / 2 - 40 : 40 + 190 * (1 - Math.exp(-t.age * 1.1)); a.alpha = Math.min(1, t.age * 8, (2.4 - t.age) * 3); }
+      for (const a of t.a) { a.y += ((this.menu ? H / 2 - 40 - (last - i) * 58 : 110 + (last - i) * 58) - a.y) * (1 - Math.exp(-dt * 7)); a.alpha = Math.min(1, t.age * 8, (2.4 - t.age) * 3); }
       return true;
     });
   }
@@ -432,8 +443,18 @@ export class Play {
     const can = isle.open().find((id) => isle.canBuild(id)); if (can) return { text: this.tr(GOAL.work, work(can)), at: PLACES[WORKS[can].place].use, sign: 'mallet' };
     if (!s.taught.includes('fish')) return { text: this.tr(GOAL.fish), at: WATERS.pier.stand, sign: 'sandgoby' };
     if (s.coins >= 60 && DECOR_IDS.some((d) => !isle.owns(d) && DECOR_COST[d] <= s.coins * (isle.open().length ? 0.25 : 1))) return { text: this.tr(ADORN), at: PLACES.hut.use, sign: 'x-flowers' };
+    // What somebody would like and what can be fetched now; then what lies about; then what has to be waited for.
+    const wants = s.wishes.filter((q) => !q.done), much = (q: Wish): string => `${item(q.item)} ${isle.count(q.item)}/${q.n}`, isShell = (q: Wish): boolean => (SHELL_IDS as readonly string[]).includes(q.item);
+    for (const q of wants) {
+      const lying = isShell(q) && isle.isLow ? SHELLS.filter((_, i) => s.shells[i] === q.item) : [];
+      if (lying.length) return { text: this.tr(GOAL.shell, much(q)), at: close(lying), sign: q.item };
+      const w = q.item in FISH ? (['pier', 'rocks'] as WaterId[]).find((k) => isle.fishAt(k).some((f) => f.id === (q.item as FishId))) : undefined;
+      if (w) return { text: this.tr(GOAL.angle, this.tr(NAMES[q.who]), much(q)), at: WATERS[w].stand, sign: q.item };
+    }
+    const drift = close(DRIFT.filter((_, i) => s.drift[i])); if (drift) return { text: this.tr(GOAL.drift), at: drift, sign: s.drift[DRIFT.indexOf(drift)] };
     if (s.whistled) return { text: this.tr(GOAL.day), at: null };
-    const want = s.wishes.find((q) => !q.done); if (want) return { text: this.tr(GOAL.wish, this.tr(NAMES[want.who]), `${item(want.item)} ${isle.count(want.item)}/${want.n}`), at: null };
+    const sunk = isle.isLow ? undefined : wants.find(isShell); if (sunk) { this.tideDue = true; return { text: this.tr(GOAL.tide, item(sunk.item), isle.turnsIn), at: null }; }
+    const want = wants.find((q) => !isShell(q)); if (want) return { text: this.tr(s.beds.some((b) => b.crop === want.item) ? GOAL.grow : GOAL.wish, this.tr(NAMES[want.who]), much(want)), at: null };
     const next = s.site ? undefined : isle.open()[0];
     if (!next) return { text: this.tr(GOAL.rest), at: null };
     const c = WORKS[next], lack = STUFF.filter((m) => (c.cost[m] ?? 0) > isle.count(m)).map((m) => `${item(m)} ${c.cost[m]! - isle.count(m)}`);
@@ -448,8 +469,9 @@ export class Play {
     this.goalAt = g.at; this.goalSign = g.sign ?? 'heart';
     if (shown.goal !== text) { shown.goal = text; this.goalText = this.swap(this.goalText, 0, top - 62, text, 21, 456); }
     const near = this.busy > 0 ? null : this.nearest(), word = near ? this.tr(DO[near.deed]) : '';
-    if (shown.deed !== word) { shown.deed = word; this.deedText = this.swap(this.deedText, W / 2 - 94, low, word, 28, 128, PAL.paper, { ...LABEL, outline: { color: PAL.coralInk, width: 4 } }); }
-    this.deedPlate.visible = !!near;
+    const idle = near?.deed === 'wait';
+    if (shown.deed !== word) { shown.deed = word; this.deedText = idle ? this.swap(this.deedText, W / 2 - 94, low, word, 24, 128, PAL.soft) : this.swap(this.deedText, W / 2 - 94, low, word, 28, 128, PAL.paper, { ...LABEL, outline: { color: PAL.coralInk, width: 4 } }); }
+    this.deedPlate.visible = !!near && !idle; this.deedIdle.visible = idle;
     view.mark(near && near.deed !== 'wait' && near.key !== 'hut' ? (near.deed === 'fish' || near.key.startsWith('work') || near.key === 'stall' ? near.use : near.at) : null, near?.key.startsWith('bed') ? 1.15 : 0.8);
     const k = Math.max(0.12, Math.min(1, (isle.sea + 0.55) / 0.67)); this.tide.scaleY = k; this.tide.y = top - 18 + 18 * k;
     // Bubbles over people who have something to say, or would like something that is in the bag.
@@ -470,7 +492,9 @@ export class Play {
       const on = !!q && q.y < H / 2 - 135 && this.busy <= 0;
       b.parts.forEach((a, i) => { a.visible = on; if (q) { a.x = q.x + (b.kind === 'scene' && i ? (i - 2) * 14 : 0); a.y = q.y; } });
     }
-    const g = this.goalAt, q = g && !quiet && !this.menu ? view.stage.toScreen(g.x, view.ways.height(g.x, g.z) + 0.4, g.z) : null;
+    const g = this.goalAt, { hero } = view;
+    // What lies behind the eye has no place in the picture: then the way from the hero shows the direction, at the lower edge.
+    const q = g && !quiet && !this.menu ? view.stage.toScreen(g.x, view.ways.height(g.x, g.z) + 0.4, g.z) ?? { x: (g.x - hero.x) * 200, y: Math.min(-2, g.z - hero.z) * 200 } : null;
     const near = !!g && Math.hypot(g.x - view.hero.x, g.z - view.hero.z) < 2;
     view.aim = q && !near ? g : null;
     if (!q || !g) { this.pointer.set(0, 0, 0, '', false); return; }
@@ -494,7 +518,7 @@ export class Play {
     if (this.evening >= 0) { this.endDay(dt); view.update(dt); this.follow(); return; }
     if (this.finale >= 0) { this.finale += dt; this.menu?.update(dt); view.update(dt, undefined, true); this.follow(); return; }
     if (this.menu) { this.menu.update(dt); view.update(dt); this.follow(); return; }
-    if (isle.play(dt)) { this.toast('wood', this.tr(UI.lowTide)); hear(ctx, 'tide'); view.refresh(); }
+    if (isle.play(dt)) { this.toast('wood', this.tr(UI.lowTide)); hear(ctx, 'tide'); view.refresh(); if (isle.has('pier')) this.tideDue = true; }
     if (this.angling) { this.angle(dt); view.update(dt); this.follow(); return; }
     if (this.helpLeft > 0) this.helpLeft -= dt;
     if (!isle.s.taught.includes('walk')) { isle.s.taught.push('walk'); this.helpLeft = 9; }
@@ -518,14 +542,19 @@ export class Play {
       const t = this.todo;
       if (t && !this.menu && (this.reach(t) || !hero.path.length)) {
         const still = this.targets().find((q) => q.key === t.key);
-        if (still && this.reach(still)) this.run(still); else { this.todo = null; if (/^shell|raised|islet/.test(t.key)) this.toast('kelp', this.tr(UI.tooHigh)); }
+        if (still && this.reach(still)) this.run(still); else { this.todo = null; if (/^shell|raised|islet/.test(t.key)) this.toast('kelp', this.tr(UI.tooHigh, isle.turnsIn)); }
       }
     }
     // The water rises: nobody is left standing in the sea.
     if (!hero.path.length && !view.ways.free(view.ways.cellAt(hero.x, hero.z), isle.sea)) { const q = view.ways.spot(view.ways.near(hero.x, hero.z, isle.sea)); if (Math.hypot(q.x - hero.x, q.z - hero.z) > 0.6) hero.path = [q]; }
     if ((this.tick -= dt) < 0) { this.tick = 0.15; this.look(); }
     view.update(dt, push); this.follow();
-    if (isle.whistleDue() && !this.todo && !this.menu && !this.talk && this.busy <= 0 && !hero.moving) this.startEvening();
+    if (this.todo || this.menu || this.talk || this.busy > 0 || hero.moving) return;
+    if (isle.whistleDue()) this.startEvening();
+    else if (this.tideDue && !isle.s.taught.includes('tide')) {
+      isle.s.taught.push('tide');
+      this.speak('oto', [TIDE[isle.isLow ? 'low' : 'high'], { by: '', ...TIDE.glass }], () => this.fire.burst(TWINKLE, 118, H / 2 - 48, { layer: 40, scale: 1.6 }));
+    }
   }
   private tap(x: number, y: number): void {
     const { view } = this;

@@ -46,7 +46,10 @@ export class Isle {
   // ── time ──
   get season(): Season { return (Math.floor((this.s.day - 1) / SEASON_DAYS) % 4) as Season; }
   /** Height of the water. */
-  get sea(): number { return (LOW + HIGH) / 2 + ((HIGH - LOW) / 2) * Math.max(-1, Math.min(1, -1.35 * Math.cos((this.s.tide - 0.5) * 2 * Math.PI))); }
+  private level(tide: number): number { return (LOW + HIGH) / 2 + ((HIGH - LOW) / 2) * Math.max(-1, Math.min(1, -1.35 * Math.cos((tide - 0.5) * 2 * Math.PI))); }
+  get sea(): number { return this.level(this.s.tide); }
+  /** Minutes of play until the sandbank is covered, or until it is dry again. */
+  get turnsIn(): number { const low = this.isLow; let t = 0; while (t < 1 && this.level(this.s.tide + t) < -0.35 === low) t += 0.01; return Math.max(1, Math.round((t * TIDE_SECONDS) / 60)); }
   get isLow(): boolean { return this.sea < -0.35; }
 
   /** Lets the wall clock go on: minutes that passed since the last call, also with the game closed. */

@@ -13,7 +13,7 @@ export const UI = {
   start: t('Go ashore', '島へわたる', '上岛'), go: t('Back to the island', '島へもどる', '回到岛上'),
   day: t('Day {0}', '{0}日目', '第 {0} 天'), away: t('While you were away', 'るすのあいだに', '你不在的时候'),
   ripeN: t('Beds that are ripe: {0}', '実った畑：{0}', '熟了的地：{0} 块'), doneW: t('Finished: {0}', 'できあがり：{0}', '修好了：{0}'), calm: t('Nothing was lost. It never is.', 'なにもなくなっていない。いつものとおり。', '什么都没少。这里从来不会少。'),
-  bag: t('Bag', 'かばん', '背包'), book: t('To do', 'やること', '记事本'), shelf: t('Found so far', '見つけたもの', '收集'), far: t('Map', '地図', '地图'),
+  bag: t('Bag', 'かばん', '背包'), book: t('To do', '手帳', '记事本'), shelf: t('Collection', '図鑑', '图鉴'), far: t('Map', '地図', '地图'),
   empty: t('Nothing in it yet', 'まだからっぽ', '还是空的'), wishes: t('Wishes today', '今日のたのまれごと', '今天的委托'), works: t('Repairs', 'なおすもの', '可以修的'), noWork: t('Nothing to mend today', '今日はなおすものがない', '今天没有要修的'),
   noWish: t('Visitors come when the pier stands', '桟橋ができたら、人がくる', '码头修好以后，才会有人来'), thanks: t('Done', 'わたした', '送到了'),
   sell: t('Sell', '売る', '卖出'), buy: t('Buy', '買う', '买材料'), all: t('Sell all', '全部売る', '全部卖掉'), half: t('Enough today: half price', '今日はもうたっぷり。半値', '今天收够了，半价'),
@@ -21,10 +21,12 @@ export const UI = {
   seeds: t('What shall grow here?', 'なにを植える？', '种点什么？'), poor: t('Not enough coins', 'お金がたりない', '钱不够'), short: t('Still missing something', 'まだたりないものがある', '还缺东西'),
   min: t('{0} min', '{0}分', '{0} 分钟'), hour: t('{0} h', '{0}時間', '{0} 小时'),
   pause: t('A pause', 'ひと休み', '歇一会儿'), resume: t('Go on', 'つづける', '继续'), help: t('How it works', 'あそびかた', '玩法'), always: t('Always daylight: {0}', 'いつも昼：{0}', '总是白天：{0}'), on: t('on', 'オン', '开'), off: t('off', 'オフ', '关'), toTitle: t('To the title', 'タイトルへ', '回到标题'), ok: t('All right', 'わかった', '好的'),
-  evening: t('The ferry whistles', '船の汽笛', '渡轮鸣笛'), enough: t('That was a good day. The island waits for you.', 'いい一日だった。島は待っている。', '今天过得不错。小岛会等你。'), more: t('Stay a little', 'もう少しいる', '再待一会儿'), bye: t('Until tomorrow', 'また明日', '明天见'),
+  evening: t('The ferry whistles', '船の汽笛', '渡轮鸣笛'), enough: t('Tomorrow on the island is your own tomorrow.', '島のあしたは、あなたのあした。', '岛上的明天，就是你的明天。'),
+  stroll: t('Today is done. Stay and wander as you like.', '今日はおしまい。あとは気ままに。', '今天的事做完了，随便走走吧。'), more: t('Stay a little', 'もう少しいる', '再待一会儿'), bye: t('Until tomorrow', 'また明日', '明天见'),
   deeds: t('Things done today: {0}', '今日したこと：{0}', '今天做了 {0} 件事'),
   bite: t('Now!', 'いま！', '就是现在！'), hold: t('Hold to reel in, let go when it pulls', '長おしで巻く。引いたらはなす', '按住收线，它一拉就松开'), waits: t('Wait until the float goes down', '浮きがしずむまで待つ', '等浮标沉下去'), slip: t('It slipped off', 'にげられた', '让它溜了'), first: t('The first one!', 'はじめて！', '第一次钓到！'),
-  lowTide: t('The water is low. Look on the beach', '潮が引いた。浜になにかある', '退潮了，去沙滩看看'), needWell: t('The well has no water yet', '井戸にはまだ水がない', '井里还没有水'), tooHigh: t('The water is too high now', 'いまは潮が高い', '现在潮水太高'),
+  lowTide: t('The water is low. Look on the beach', '潮が引いた。浜になにかある', '退潮了，去沙滩看看'), needWell: t('The well has no water yet', '井戸にはまだ水がない', '井里还没有水'), tooHigh: t('Too deep now. Low water in {0} min', 'いまは深い。あと約{0}分で引く', '现在水太深，约 {0} 分钟后退潮'),
+  tideLow: t('Low water, about {0} min more', '引き潮。あと約{0}分', '现在是退潮，还有约 {0} 分钟'), tideHigh: t('High water. Low in {0} min', '満ち潮。あと約{0}分で引く', '现在是涨潮，约 {0} 分钟后退'),
   end: t('Thank you for answering', 'こたえてくれて、ありがとう', '谢谢你的回应'), endText: t('The island is on the timetable again. Life goes on, as long as you like.', '島は時刻表にもどった。暮らしは、好きなだけつづく。', '小岛回到了时刻表上。日子还会继续，想过多久都行。'),
   decor: t('Make it nicer', '島をかざる', '装饰小岛'), stands: t('set up', '出ている', '摆着'), stored: t('put away', 'しまってある', '收着'),
   ring: t('Pull the rope', '綱を引く', '拉绳'), next: t('Go on', 'つぎへ', '继续'),
@@ -44,7 +46,9 @@ export type Deed = keyof typeof DO;
 export const GOAL = {
   oto: t('Say hello to the old lady', 'おばあさんにあいさつする', '去跟老奶奶打声招呼'), wood: t('Gather planks on the beach  {0}/5', '浜で板をひろう　{0}/5', '在沙滩捡木板 {0}/5'), pier: t('Mend the pier', '桟橋をなおす', '去修码头'), scene: t('{0} has something to tell you', '{0}が話したそうにしている', '{0}有话想说'),
   plant: t('Plant something in the garden', '畑になにか植える', '去菜地种点东西'), reap: t('Something is ripe', '実ったものがある', '有东西熟了'), fish: t('Try fishing from the pier', '桟橋で釣りをしてみる', '去码头钓鱼试试'), wish: t('Bring {1} to {0}', '{0}に{1}をとどける', '把{1}交给{0}'),
-  work: t('You can mend {0}', '{0}をなおせる', '可以修{0}了'), save: t('To mend {0}: still {1}', '{0}まで、あと{1}', '修{0}还差{1}'), bell: t('Fog. Everyone is on the hill', '霧だ。みんな丘の上にいる', '起雾了，大家都在山上'), rest: t('Nothing more to do. Enjoy the sea', '今日はもう、のんびりと', '没别的事了，看看海吧'), day: t('A new day comes when you visit again', 'つぎに来た日が、新しい一日', '下次再来，就是新的一天'),
+  work: t('You can mend {0}', '{0}をなおせる', '可以修{0}了'), save: t('To mend {0}: still {1}', '{0}まで、あと{1}', '修{0}还差{1}'), bell: t('Fog. Everyone is on the hill', '霧だ。みんな丘の上にいる', '起雾了，大家都在山上'), rest: t('Nothing more to do. Enjoy the sea', '今日はもう、のんびりと', '没别的事了，看看海吧'), day: t('Come back tomorrow for a new day', 'あした来れば、新しい一日', '明天再来，就是新的一天'),
+  shell: t('Sandbank in the west: {0}', '西の砂州でひろう：{0}', '去西边沙洲捡{0}'), tide: t('In {1} min on the west sandbank: {0}', '{0}は西の砂州に。潮が引くまで約{1}分', '{0}在西边沙洲，约 {1} 分钟后退潮'),
+  angle: t('Catch for {0}: {1}', '{0}にたのまれた魚：{1}', '给{0}钓{1}'), grow: t('For {0}, still growing: {1}', '{0}にわたす{1}は、まだ育ち中', '等{1}长好，交给{0}'), drift: t('Something lies on the beach', '浜になにか落ちている', '沙滩上有东西，去捡吧'),
 };
 
 export const ADORN: T3 = t('Coins to spare? Your house has ideas', 'コインがたまった。家で島のかざりを選べる', '金币有富余，回家挑件装饰吧');
@@ -56,7 +60,7 @@ export const HELP: Record<'touch' | 'keys' | 'pad', T3> = {
 export const RULES: T3[] = [
   t('Plants and repairs go on by the clock while you are away. What is ripe waits for you.', '畑も工事も、るすのあいだに時計どおり進む。実ったものは待っている。', '你不在的时候，庄稼和工程照着时钟继续。熟了的会等你。'),
   t('Each day you visit is one day of the island. Nobody minds if you stay away.', '来た日が、島のつぎの一日になる。来なくても、だれも困らない。', '你哪天来，岛上就过到新的一天。不来也没关系。'),
-  t('At low water the sea leaves things on the beach.', '潮が引くと、浜にものが流れつく。', '退潮时，海会在沙滩上留下东西。'),
+  t('Low water leaves things on the beach and bares the west sandbank. The little glass at the top shows the tide.', '潮が引くと、浜にものが残り、西の砂州が出る。上の小さなガラス管が、潮の高さ。', '退潮时，沙滩上会留下东西，西边的沙洲也会露出来。上面的小玻璃管就是潮水的高低。'),
 ];
 
 export const SEASONS: T3[] = [t('Spring', '春', '春'), t('Summer', '夏', '夏'), t('Autumn', '秋', '秋'), t('Winter', '冬', '冬')];
@@ -109,6 +113,12 @@ export const CHAT: Record<Who, T3[]> = {
 export const THANKS: Record<Who, T3> = {
   oto: t('Hm. Good. Take this, and do not argue.', 'ふん、いいね。とっときな。文句は聞かないよ。', '嗯，不错。拿着，别跟我推。'), maro: t('That goes into the log, under "good things".', '日誌の「よかったこと」に書いておくよ。', '这得写进日志，记在“好事”那一页。'), bibi: t('Oh! I would have paid double. Do not tell me I said that.', 'わあ！ 倍でも買ったのに。いまのは聞かなかったことにして。', '哇！出双倍我都买。刚才那句当没听见。'), teo: t('For me? All of it?', 'ぼくに？ ぜんぶ？', '给我的？全部？'),
   ines: t('Exactly what I needed. I think. Yes.', 'ちょうどほしかったもの。たぶん。うん、そう。', '正是我要的。大概。嗯，没错。'), rui: t('Look at that! Tonight nobody goes to bed hungry.', 'いいのが来た！ 今夜はだれもひもじくないぞ。', '瞧瞧这个！今晚谁也不会饿着睡。'), pell: t('Thank you. I shall enter it as a very good sample.', 'ありがとうございます。とてもよい標本、と記録します。', '谢谢。我会记成“非常好的样本”。'), lune: t('It even sounds fresh.', '音まで新鮮だわ。', '连声音都是新鲜的。'),
+};
+/** Once, when the tide first matters: called over from wherever she is, then what the screen has for it. */
+export const TIDE: Record<'low' | 'high' | 'glass', T3> = {
+  low: t('The water is out! Go and look at the sandbank in the west. Kelp, clams, crabs. The sea takes it back soon.', '潮が引いたよ！ 西の砂州を見ておいで。こんぶに、あさりに、かに。ぐずぐずしてると、海がしまっちまうよ。', '退潮了！去西边沙洲看看，海带、蛤蜊、螃蟹都有。别磨蹭，海一会儿就收回去。'),
+  high: t('Kelp? Clams? They are on the sandbank in the west, and that is under water now. Wait a little. The sea always goes out again.', 'こんぶも、あさりも、西の砂州だよ。いまは水の下。まあ待ちな。潮は、かならず引くから。', '海带、蛤蜊都在西边沙洲上，现在泡在水里呢。等等吧，潮水总会退的。'),
+  glass: t('The little glass at the top shows how high the water stands. Touch it to see when the tide turns.', '上の小さなガラス管は、潮の高さ。さわると、いつ潮が変わるかわかる。', '上面的小玻璃管，是潮水的高低。点一下，就知道还要等多久。'),
 };
 /** The evening in the fog, when the bell answers. */
 export const FINALE: T3[] = [

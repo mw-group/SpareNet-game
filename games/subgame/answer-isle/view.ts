@@ -78,6 +78,8 @@ export class Walker {
 /** How the picture is taken: where the eye stands from the place it looks at, and how wide. */
 /** Houses that are high enough to hide the hero, and how high they are. */
 const HIGH = { hut: 3.4, oto: 3.1, shed: 2.3, guest: 3.7, stall: 2.6 } as const;
+/** The rod in the hero's hand: where, how far it leans forwards and outwards, and how long it is. */
+const ROD = { x: 0.4, y: 0.68, z: 0.25, lean: 30, out: 25, long: 1.88 };
 const SHOTS = { walk: [0, 11.6, -14.2, 41], far: [0, 74, -54, 48], talk: [0, 4.6, -8.2, 38], fish: [0, 8.2, -11.5, 42], bell: [0, 5.4, -13.5, 42], title: [-15, 15, -40, 40], land: [-8.5, 8.5, -14, 46] } as const;
 export type Shot = keyof typeof SHOTS;
 
@@ -208,7 +210,8 @@ export class View {
     // People.
     const last = isle.s.at ?? { x: -6.4, z: -5 }, at = this.ways.near(last.x, last.z, isle.sea), spot = at >= 0 ? this.ways.spot(at) : { x: 0, z: -5 };
     this.hero = new Walker(st.add('hero'), this.ways, spot, 4.3, st.add('blob'));
-    this.rod = st.add('+rod', { parent: this.hero.thing.joint('armR'), x: 0.2, y: -0.33, z: 0.05, rx: 118, visible: false });
+    // It hangs on the whole figure, not on the arm: it leans outwards and forwards, clear of the face.
+    this.rod = st.add('+rod', { parent: this.hero.thing, x: ROD.x, y: ROD.y, z: ROD.z, rx: ROD.lean, rz: -ROD.out, visible: false });
     this.can = st.add('+can', { parent: this.hero.thing.joint('armR'), x: 0.22, y: -0.5, z: 0.12, visible: false });
     this.hero.y = this.ways.height(spot.x, spot.z);
     this.refresh();
@@ -383,8 +386,9 @@ export class View {
     this.stage.view.fov = cam.fov;
     this.stage.view.look({ x: cam.x + cam.ex, y: cam.y + cam.ey, z: cam.z + cam.ez }, cam);
     if (this.line.visible) {
-      // The tip of the rod, in front of the hero's hands and above.
-      const a = hero.turn * RAD, from = { x: hero.x + Math.sin(a) * 1.55, y: hero.y + 1.75, z: hero.z + Math.cos(a) * 1.55 }, b = this.buoy;
+      // From the tip of the rod.
+      const a = hero.turn * RAD, up = ROD.long * Math.cos(ROD.lean * RAD), side = ROD.x + up * Math.sin(ROD.out * RAD), on = ROD.z + ROD.long * Math.sin(ROD.lean * RAD), b = this.buoy;
+      const from = { x: hero.x + side * Math.cos(a) + on * Math.sin(a), y: hero.y + ROD.y + up * Math.cos(ROD.out * RAD), z: hero.z - side * Math.sin(a) + on * Math.cos(a) };
       const dx = b.x - from.x, dy = b.y + 0.3 - from.y, dz = b.z - from.z, flat = Math.hypot(dx, dz);
       Object.assign(this.line, from);
       this.line.ry = turnTo(dx, dz); this.line.rx = Math.atan2(-dy, flat) / RAD; this.line.scale(1, 1, Math.hypot(flat, dy));
