@@ -296,8 +296,9 @@ export class Play {
     this.served = rally.n + 1;
     const all = this.score.points[0] + this.score.points[1] + this.score.sheet.length * 20;
     for (const h of this.halves) {
-      const hints = setup.mode === 'local' ? (setup.seats === 'face' ? [w.faceHint, ...w.hints] : [w.twoHint, ...w.hints]) : [...w.hints, w.keyHint];
-      if (this.serving === h.side) this.say(h, w.serveYou, 30);
+      const { device } = this.ctx.input, how = device === 'pad' ? [w.padHint] : device === 'touch' ? w.hints : [w.hints[0], w.keyHint, ...w.hints.slice(1)];
+      const hints = setup.mode === 'local' ? (setup.seats === 'face' ? [w.faceHint, ...w.hints] : [w.twoHint, ...w.hints]) : how;
+      if (this.serving === h.side) this.say(h, w.serveYou.split('|')[device === 'touch' ? 0 : device === 'keys' ? 1 : 2], 30);
       else if (all < 9) this.say(h, hints[this.hinted++ % hints.length], 3.4);
       else this.say(h, w.serveFoe.replace('n', this.name(this.serving)), 1.4);
     }

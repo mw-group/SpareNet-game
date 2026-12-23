@@ -17,6 +17,7 @@ export class Panel {
   private frame: Actor | null = null;
   private at = -1;
   private wait = 0;
+  private stick = { x: 0, y: 0 };
   open = true;
   /** The button that keys begin with. */
   first = 0;
@@ -70,10 +71,25 @@ export class Panel {
     for (const a of b.parts) { a.scaleX = a.scaleY = 0.94; void a.tween({ scaleX: 1, scaleY: 1 }, 0.18, 'out'); }
     b.fn();
   }
-  /** Arrow keys walk over the buttons, Enter presses one. For menus only. */
+  /** Where the frame of keys and gamepad stands, -1 while nobody uses it. */
+  get spot(): number { return this.at; }
+  /** A menu that is drawn anew keeps the frame where it was. */
+  resume(at: number): void {
+    const list = this.buttons.filter((b) => b.on);
+    if (at < 0 || !list.length) return;
+    this.at = Math.min(at, list.length - 1);
+    // A stick that is still held must not walk on by itself.
+    this.stick = this.sticks();
+    this.mark(list[this.at]);
+  }
+  private mark(b: Button): void { this.frame?.kill(); this.frame = this.board(b.x, b.y, b.w + 12, b.h + 12, 'mark', 1); }
+  private sticks(): { x: number; y: number } { const { x, y } = this.ctx.input.stick('move'); return { x, y }; }
+  /** Arrow keys or a gamepad walk over the buttons, Enter presses one. For menus only. */
   keys(): void {
     if (!this.open || this.wait > 0) return;
-    const { input } = this.ctx, dx = (input.pressed('right') ? 1 : 0) - (input.pressed('left') ? 1 : 0), dy = (input.pressed('up') ? 1 : 0) - (input.pressed('down') ? 1 : 0), list = this.buttons.filter((b) => b.on);
+    const { input } = this.ctx, at = this.sticks(), was = this.stick, step = (v: number): number => (v > 0.5 ? 1 : v < -0.5 ? -1 : 0);
+    const dx = step(at.x) === step(was.x) ? 0 : step(at.x), dy = step(at.y) === step(was.y) ? 0 : step(at.y), list = this.buttons.filter((b) => b.on);
+    this.stick = at;
     if (!list.length) return;
     if (dx || dy) {
       const from = list[this.at];
@@ -83,9 +99,7 @@ export class Panel {
         list.forEach((b, i) => { const x = b.x - from.x, y = b.y - from.y, ahead = x * dx + y * dy, side = Math.abs(x * dy) + Math.abs(y * dx); if (ahead > 5 && ahead + side * 2 < far) { far = ahead + side * 2; best = i; } });
         if (best >= 0) this.at = best;
       }
-      const b = list[this.at];
-      this.frame?.kill();
-      this.frame = this.board(b.x, b.y, b.w + 12, b.h + 12, 'mark', 1);
+      this.mark(list[this.at]);
     }
     if (input.pressed('ok')) this.push(list[this.at] ?? list[Math.min(this.first, list.length - 1)]);
   }

@@ -19,6 +19,8 @@ import { TEXT, langOf } from './text';
 let menu: Panel | null = null;
 let play: Play | null = null;
 let lobby: Lobby | null = null;
+/** Where the frame of keys and gamepad stood before the choice was drawn anew. */
+let kept = -1;
 /** An invitation is followed once; who then goes home stays there. */
 let asked = false;
 let hall: Alley | null = null;
@@ -53,10 +55,8 @@ export default defineGame({
   screen: { width: W, height: H, orientation: 'portrait' },
   assets: { images: IMAGES, models: MODELS, fonts: FONTS, sounds: SOUNDS, music: MUSIC },
   actions: {
-    left: { kind: 'button', label: '←', keys: ['ArrowLeft'] }, right: { kind: 'button', label: '→', keys: ['ArrowRight'] },
-    up: { kind: 'button', label: '↑', keys: ['ArrowUp'] }, down: { kind: 'button', label: '↓', keys: ['ArrowDown'] },
+    move: { kind: 'stick', label: '← →', keys: 'arrows' }, aim: { kind: 'stick', label: 'A D', keys: 'wasd', axes: 'horizontal' },
     ok: { kind: 'button', label: 'OK', keys: ['Space', 'Enter'] }, pause: { kind: 'button', label: 'II', keys: ['Escape', 'KeyP'] },
-    aimLeft: { kind: 'button', label: '<', keys: ['KeyA'] }, aimRight: { kind: 'button', label: '>', keys: ['KeyD'] },
   },
   start: 'title',
   scenes: {
@@ -90,7 +90,7 @@ export default defineGame({
     setup: {
       controls: 'none',
       enter(ctx: Ctx, data?: unknown) {
-        const mode = data as Setup['mode'], w = TEXT[langOf(ctx)], many = mode === 'solo' ? 1 : choice.people, again = (): void => { tap(ctx); ctx.goto('setup', mode); };
+        const mode = data as Setup['mode'], w = TEXT[langOf(ctx)], many = mode === 'solo' ? 1 : choice.people, again = (): void => { tap(ctx); kept = menu?.spot ?? -1; ctx.goto('setup', mode); };
         dress(ctx, 20);
         ctx.audio.music('lobby', { volume: 0.45 });
         ctx.world.spawn({ x: 0, y: 0, image: 'alley' + choice.place, size: { width: 1800, height: 1000 }, layer: -5 });
@@ -130,6 +130,7 @@ export default defineGame({
           saved.place = choice.place; ctx.save.set('club', saved);
           ctx.goto('play', { mode, seats, place: choice.place } satisfies Setup);
         }, w.go, 38);
+        m.resume(kept); kept = -1;
       },
       update: menuStep,
       leave() { menu = null; },

@@ -130,11 +130,11 @@ export class Lobby {
 
   private table(room: Room): void {
     const { ctx, w } = this;
-    let there = room.peers.length;
+    let there = room.peers.length, drawn = false;
     const tell = (): void => { room.send('wish', this.mine); if (room.me.host) room.send('place', this.place); };
     const draw = (): void => {
       if (!this.live || room.phase !== 'lobby') return;
-      const m = this.fresh(0), host = room.me.host, who = this.animals(room);
+      const spot = this.p?.spot ?? -1, m = this.fresh(0), host = room.me.host, who = this.animals(room);
       m.button(-W / 2 + 56, H / 2 - 56, 84, 70, 'side', () => this.home(), '←', 32);
       m.board(34, H / 2 - 56, 360, 76, 'sheet');
       m.text(-128, H / 2 - 55, w.code, 21, PAL.faint, 'left', undefined, { shadow: undefined });
@@ -170,6 +170,8 @@ export class Lobby {
         }, w.go, 38);
         if (!go) for (const a of b.parts) a.alpha = 0.55;
       } else m.button(0, -H / 2 + 100, 400, 92, room.me.ready ? 'side' : 'main', () => { this.tap(); room.ready(!room.me.ready); }, room.me.ready ? w.notReady : w.ready, 34);
+      if (drawn) m.resume(spot);
+      drawn = true;
     };
     room.on('wish', (d, from) => { this.wish.set(from.id, d as number); draw(); });
     room.on('place', (d) => { if (this.place !== d) { this.place = d as number; this.scenery(); } draw(); });

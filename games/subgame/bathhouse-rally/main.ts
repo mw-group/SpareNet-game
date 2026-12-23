@@ -22,6 +22,8 @@ import { TEXT, langOf } from './text';
 let menu: Panel | null = null;
 let play: Play | null = null;
 let lobby: Lobby | null = null;
+/** Where the frame of keys and gamepad stood before the choice was drawn anew. */
+let kept = -1;
 let court: Court | null = null;
 /** The game without sound that goes on behind the title. */
 let demo: { rally: Rally; hands: Hand[] } | null = null;
@@ -102,7 +104,7 @@ export default defineGame({
     setup: {
       controls: 'none',
       enter(ctx: Ctx, data?: unknown) {
-        const mode = data as 'solo' | 'local', w = TEXT[langOf(ctx)], c = chosen(ctx), again = (): void => { tap(ctx); ctx.goto('setup', mode); };
+        const mode = data as 'solo' | 'local', w = TEXT[langOf(ctx)], c = chosen(ctx), again = (): void => { tap(ctx); kept = menu?.spot ?? -1; ctx.goto('setup', mode); };
         dress(ctx, 20);
         calm(ctx);
         ctx.world.spawn({ x: 0, y: 0, image: 'hall' + c.place, size: { width: 1800, height: 1000 }, layer: -5 });
@@ -136,13 +138,14 @@ export default defineGame({
         if (mode === 'solo') line(-170, w.strength, w.levels, c.level, (i) => { c.level = i; });
         else line(-170, w.seats, [w.across, w.beside], c.seats === 'face' ? 0 : 1, (i) => { c.seats = i ? 'same' : 'face'; });
         line(-246, w.games, [w.one, w.three], c.best === 1 ? 0 : 1, (i) => { c.best = i ? 3 : 1; });
-        const hint = m.text(0, -344, mode === 'local' && c.seats === 'same' ? w.twoHint : mode === 'local' ? w.faceHint : w.hints[0], 20, PAL.dim);
+        const hint = m.text(0, -344, mode === 'local' && c.seats === 'same' ? w.twoHint : mode === 'local' ? w.faceHint : ctx.input.device === 'pad' ? w.padHint : w.hints[0], 20, PAL.dim);
         m.board(0, -345, 500, 44, 'plaque'); hint.scaleX = hint.scaleY = Math.min(1, 460 / hint.width);
         m.first = m.buttons.length;
         m.button(0, -H / 2 + 64, 400, 88, 'main', () => {
           tap(ctx); keep(ctx);
           ctx.goto('play', { mode, who: four(c.who, c.foe), me: 0, place: c.place, level: c.level, best: c.best, seats: c.seats } satisfies Setup);
         }, w.go, 38);
+        m.resume(kept); kept = -1;
       },
       update: menuStep,
       leave() { menu = null; },

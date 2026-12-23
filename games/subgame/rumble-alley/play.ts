@@ -349,7 +349,7 @@ export class Play {
     return { ...t, aim: t.aim + (next() * 2 * wide) / HEAD, speed: t.speed + next() * 0.2 };
   }
   private keys(dt: number): void {
-    const { input } = this.ctx, side = (input.down('right') ? 1 : 0) - (input.down('left') ? 1 : 0), tilt = (input.down('aimRight') ? 1 : 0) - (input.down('aimLeft') ? 1 : 0);
+    const { input } = this.ctx, side = input.stick('move').x, tilt = input.stick('aim').x;
     if (this.power < 0) {
       if (side) this.x = clamp(this.x + side * dt * 0.42, -EDGE, EDGE);
       if (tilt) this.slope = clamp(this.slope + tilt * dt * 0.028, -0.05, 0.05);
@@ -398,7 +398,7 @@ export class Play {
   private hint(dt: number): void {
     if (this.match.rolls[this.match.turn].length > 2 || this.note || this.power >= 0) return;
     void dt;
-    const list = [...this.words.hints, this.words.keyHint];
+    const w = this.words, { device } = this.ctx.input, list = device === 'pad' ? [w.padHint] : device === 'touch' ? w.hints : [w.hints[0], w.keyHint, ...w.hints.slice(1)];
     this.say(list[this.hinted++ % list.length], 3.6);
   }
 

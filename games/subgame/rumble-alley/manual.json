@@ -8,12 +8,34 @@
       "A strike also counts the next two balls, a spare the next one. Strikes in a row are worth most: a perfect game is 300."
     ],
     "controls": [
-      { "input": "Drag left or right", "does": "Choose where to stand" },
-      { "input": "Swipe up", "does": "Roll the ball" },
-      { "input": "← →", "does": "Choose where to stand; while holding Space: turn the ball so that it curves" },
-      { "input": "A / D", "does": "Turn the aim" },
-      { "input": "Hold Space, then let go", "does": "Set the power and roll" },
-      { "input": "Esc or P", "does": "Pause" }
+      {
+        "input": "Drag left or right",
+        "does": "Choose where to stand"
+      },
+      {
+        "input": "Swipe up",
+        "does": "Roll the ball"
+      },
+      {
+        "input": "← →",
+        "does": "Choose where to stand; while holding Space: turn the ball so that it curves"
+      },
+      {
+        "input": "A / D",
+        "does": "Turn the aim"
+      },
+      {
+        "input": "Hold Space, then let go",
+        "does": "Set the power and roll"
+      },
+      {
+        "input": "Gamepad: left stick, right stick, A",
+        "does": "Stand, aim, hold for power; X pauses"
+      },
+      {
+        "input": "Esc or P",
+        "does": "Pause"
+      }
     ],
     "tips": [
       "Aim a little beside the front pin, not at its middle: that brings most strikes.",
@@ -30,12 +52,34 @@
       "ストライクは次の2投、スペアは次の1投の本数も足されます。続けるほど高得点で、最高は300点です。"
     ],
     "controls": [
-      { "input": "左右にドラッグ", "does": "立つ場所を決める" },
-      { "input": "上にはらう", "does": "投げる" },
-      { "input": "← →", "does": "立つ場所を決める。スペースを押している間は球の曲がりを決める" },
-      { "input": "A / D", "does": "向きを変える" },
-      { "input": "スペースを押し続けて放す", "does": "力を決めて投げる" },
-      { "input": "Esc、P", "does": "ひと休み" }
+      {
+        "input": "左右にドラッグ",
+        "does": "立つ場所を決める"
+      },
+      {
+        "input": "上にはらう",
+        "does": "投げる"
+      },
+      {
+        "input": "← →",
+        "does": "立つ場所を決める。スペースを押している間は球の曲がりを決める"
+      },
+      {
+        "input": "A / D",
+        "does": "向きを変える"
+      },
+      {
+        "input": "スペースを押し続けて放す",
+        "does": "力を決めて投げる"
+      },
+      {
+        "input": "ゲームパッド：左スティック、右スティック、A",
+        "does": "立つ場所、向き、長押しで力。Xでひと休み"
+      },
+      {
+        "input": "Esc、P",
+        "does": "ひと休み"
+      }
     ],
     "tips": [
       "先頭のピンの真ん中より、少し横をねらうとストライクが出やすくなります。",
@@ -52,12 +96,34 @@
       "全倒会再加上后面两球的个数，补中会再加上后面一球的个数。连着全倒最值钱，一局最高 300 分。"
     ],
     "controls": [
-      { "input": "左右拖动", "does": "选站的位置" },
-      { "input": "向上划", "does": "把球送出去" },
-      { "input": "← →", "does": "选站的位置；按住空格时决定球往哪边拐" },
-      { "input": "A / D", "does": "转动瞄准的方向" },
-      { "input": "按住空格再松开", "does": "定力量，送球" },
-      { "input": "Esc 或 P", "does": "暂停" }
+      {
+        "input": "左右拖动",
+        "does": "选站的位置"
+      },
+      {
+        "input": "向上划",
+        "does": "把球送出去"
+      },
+      {
+        "input": "← →",
+        "does": "选站的位置；按住空格时决定球往哪边拐"
+      },
+      {
+        "input": "A / D",
+        "does": "转动瞄准的方向"
+      },
+      {
+        "input": "按住空格再松开",
+        "does": "定力量，送球"
+      },
+      {
+        "input": "手柄：左摇杆、右摇杆、A 键",
+        "does": "站位、方向、按住蓄力；X 键暂停"
+      },
+      {
+        "input": "Esc 或 P",
+        "does": "暂停"
+      }
     ],
     "tips": [
       "别对着最前面那个瓶子的正中间，往旁边偏一点更容易全倒。",
