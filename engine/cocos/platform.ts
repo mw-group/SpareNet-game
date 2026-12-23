@@ -1,10 +1,12 @@
 // Platform functions (ads, payment, ranking, events).
-// This is the empty implementation: it works without any platform page around the game.
+// Payment and ranking are the empty implementation: they work without any platform page around the game.
+// Advertising is in ads.ts: shown when the place the game is served from names a provider, nothing otherwise.
 // Every call is also posted to the parent window, which is where the real platform page
 // (AdSense / Stripe on the web, a native bridge inside the apps) will answer later.
 
 import type { Platform } from '../api/core';
 import type { Runtime } from './runtime';
+import { createAds } from './ads';
 
 export interface PlatformLog { type: string; data?: unknown; at: number }
 
@@ -21,11 +23,12 @@ export function createPlatform(rt: Runtime): Platform {
     controls: rt.controls,
     get loaded() { return rt.loaded; },
   };
+  const ads = createAds((on) => rt.holdForAd(on));
   return {
     ads: {
-      break: async () => { emit('ad_break'); },
-      reward: async () => { emit('ad_reward'); return false; },
-      rewardReady: false,
+      break: async () => { emit('ad_break'); await ads.break(); },
+      reward: async () => { emit('ad_reward'); return ads.reward(); },
+      get rewardReady() { return ads.rewardReady; },
     },
     pay: {
       buy: async (productId) => { emit('buy', { productId }); return false; },

@@ -719,6 +719,22 @@ export class Runtime {
   /** While the settings panel waits for "press the button you want", newly pressed gamepad buttons are reported to it. */
   private padListen = false;
   private hostPaused = false;
+
+  private adHeld: { paused: boolean; music: boolean } | null = null;
+  /** An advertisement covers the game: it stands still and is silent until the ad is over. */
+  holdForAd(on: boolean): void {
+    if (on === !!this.adHeld) return;
+    if (on) {
+      this.adHeld = { paused: this.paused, music: this.music.playing };
+      this.paused = true;
+      this.music.pause();
+    } else {
+      const was = this.adHeld!;
+      this.adHeld = null;
+      this.paused = was.paused;
+      if (was.music) this.music.play();
+    }
+  }
   private padSeen: string | null = null;
   private tellSettings() {
     try { if (window.parent !== window) window.parent.postMessage({ mw: 'settings', data: this.bindings.describe() }, '*'); } catch { /* not embedded */ }
