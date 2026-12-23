@@ -24,12 +24,12 @@ export const CHAPTER3: Chapter = {
         { goal: ['Cross the Long Flat to the north', '長原を北へわたる', '往北穿过长原'] },
       ] }],
       things: [
-        { id: 'stones', x: 520, z: 0.5, foe: ['milestone', 'kite'], pic: 'f-milestone', tall: 130, near: 130, do: [
+        { id: 'stones', x: 660, z: 0.5, foe: ['milestone', 'kite'], pic: 'f-milestone', tall: 130, near: 130, do: [
           ['doran', 'That milestone\'s been walking beside us for a while.', 'あの一里塚、さっきからついてくるな。', '那块里程碑跟着我们走了好一阵了。'],
           ['iori', '"We\'re nearly there." How often do people say that to children?', '「もうすぐ着くよ」。大人は子どもに、何回そう言うんだろう。', '“快到了。”大人对孩子说过多少遍啊。'],
           { fight: ['milestone', 'kite'] },
         ] },
-        { id: 'marit', x: 840, z: 0.35, pic: 'n-marit', tall: 250, verb: 'talk', do: [
+        { id: 'marit', x: 920, z: 0.35, pic: 'n-marit', tall: 250, verb: 'talk', do: [
           { when: 'marit', then: [['marit', '"She has your nose." Forty times I\'ve read it. I\'m turning the sledge round. Who cares about turnips.', '「鼻が、母さんにそっくりです」。もう四十回は読んだよ。そりを、南へ向けるんだ。カブなんか知るもんか。', '“她的鼻子像您。”我读了四十遍了。我这就把雪橇掉头，谁还管什么芜菁。']], else: [
             { when: 'letter-marit', then: [
               ['iori', 'Are you Marit, of the third pole? This is for you. It\'s… a little late.', '三本めの棒の、マリットさん？　これ、あなた宛てです。すこし……おくれましたけど。', '您是第三根杆子的玛丽特吗？这是您的信。来得……晚了一点。'],
@@ -44,19 +44,19 @@ export const CHAPTER3: Chapter = {
             ] },
           ] },
         ] },
-        { id: 'kites', x: 1130, z: 0.6, foe: ['kite', 'kite', 'milestone'], pic: 'f-kite', tall: 170, near: 130, do: [
+        { id: 'kites', x: 1200, z: 0.6, foe: ['kite', 'kite', 'milestone'], pic: 'f-kite', tall: 170, near: 130, do: [
           ['piri', 'Kites. In this wind. Who\'s holding the strings?', '凧だ。この風に。糸、だれが持ってるの？', '风筝。这么大的风。是谁牵着线？'],
           ['iori', 'Nobody. "We\'ll fly it when it gets warmer."', 'だれも。「あたたかくなったら、あげようね」。', '没有人。“等天暖和了，我们去放。”'],
           { fight: ['kite', 'kite', 'milestone'] },
         ] },
-        { id: 'box', x: 1390, z: 0, verb: 'look', do: [
+        { id: 'box', x: 440, z: 0, verb: 'look', do: [
           { when: 'box', then: [['iori', 'It says: "Next collection: soon."', '「次の取り集め：まもなく」と書いてある。', '上面写着：“下次开箱：不久。”']], else: [
             ['iori', 'A letter box, out here. Somebody has cleared the snow off it this morning.', 'こんなところに、郵便箱。けさ、だれかが雪をはらってある。', '这种地方有个信箱，今天早上有人把上面的雪扫掉了。'],
             ['doran', 'No footprints.', '足あとがない。', '没有脚印。'],
             { coins: 25 }, { set: 'box' },
           ] },
         ] },
-        { id: 'station', x: 1610, z: 0, verb: 'enter', do: [{ go: 'station', at: 150 }] },
+        { id: 'station', x: 1485, z: 0, verb: 'enter', do: [{ go: 'station', at: 150 }] },
         { id: 'storm', x: 1960, z: 0.5, near: 150, when: '!pell', do: [
           ['doran', 'Sky\'s coming down. We won\'t get far tonight.', '空が落ちてくるぞ。今夜は、もう進めん。', '天要压下来了，今晚走不远。'],
           ['piri', 'There was a light back there. Even if it eats us, it\'ll be warm inside.', 'さっき、明かりがあったよ。食べられるにしても、中はあったかいでしょ。', '刚才那边有灯。就算被吃掉，肚子里好歹是暖和的。'],
@@ -110,7 +110,7 @@ export const CHAPTER3: Chapter = {
           { join: 'pell' }, { set: 'pell' }, { goal: ['Go on northwards with Pell', 'ペルといっしょに北へ', '跟佩尔一起继续往北'] },
           ['pell', 'Before we go, might I ask a favour? Three more, in the late box. I could never find the time. I do apologise.', 'お出かけのまえに、ひとつお願いが。遅れ箱に、あと三通ございまして。どうにも手がまわらず。申しわけございません。', '动身之前，能不能求您一件事？迟到箱里还有三封，我一直抽不出空来。非常抱歉。'],
         ] },
-        { id: 'late', x: 980, z: 0, verb: 'look', when: 'pell', do: [
+        { id: 'late', x: 890, z: 0, verb: 'look', when: 'pell', do: [
           { when: 'late', then: [['pell', 'Empty! I have never seen the bottom of it. It\'s blue.', '空っぽ！　底を見たのは、はじめてでございます。青かったのですねえ。', '空了！我从来没见过它的底，原来是蓝色的。']], else: [
             ['', '"Marit, by the third pole." "Whoever lives next door to the station." "The Bridge Keeper, Crescent Bay."', '「三本めの棒のそば、マリットさま」。「郵便の宿のとなりに、お住まいのかたへ」。「三日月浜、橋守さま」。', '“第三根杆子旁边，玛丽特收。”“邮站隔壁，住在那里的人收。”“月牙湾，守桥人收。”'],
             ['iori', 'The Bridge Keeper. Doran, isn\'t that…', '橋守さん……ドランさん、これって……', '守桥人……多朗，这不就是……'],
@@ -145,13 +145,13 @@ export const CHAPTER3: Chapter = {
             ] },
           ] },
         ] },
-        { id: 'counter', x: 1190, z: 0, verb: 'look', do: [
+        { id: 'counter', x: 1150, z: 0, verb: 'look', do: [
           { when: 'pell', then: [['pell', 'Parcels nobody fetched. After ten years they belong to the station. I\'ll make you a fair price, I have to write it down, you see.', '引きとり手のないお荷物でございます。十年で、宿のものになります。お安くいたしますよ。帳面につけねばなりませんので、ただとはまいりませんが。', '没有人来领的包裹，过了十年就归邮站了。我给您算便宜点，得记账，所以不能白送。'],
             { shop: ['tea', 'soup', 'salts', 'cordage', 'shawl', 'needle3', 'mallet3', 'spool2', 'stamp2', 'coat2', 'coat3', 'button'] }],
           else: [['iori', 'Parcels, all in rows. "Not fetched."', '荷物が、きちんと並んでる。「引きとりなし」。', '一排排的包裹，都写着“无人领取”。']] },
         ] },
       ],
-      ways: [{ side: 'left', to: 'flat', at: 1610 }],
+      ways: [{ side: 'left', to: 'flat', at: 1485 }],
     },
 
     // ───────── the night behind the wall ─────────

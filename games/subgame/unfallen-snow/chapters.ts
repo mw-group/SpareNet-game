@@ -40,6 +40,12 @@ export type Step =
   | { memory: string }
   | { shop: string[] }
   | { chapter: number }
+  /** The hand that holds the other one (hold.ts). */
+  | { hold: true }
+  /** A word of one's own is put together (newword.ts). */
+  | { newword: true }
+  /** The first snow: 1 a single flake, 2 a few, 3 it snows. */
+  | { snow: number }
   | { end: true };
 
 export interface Thing {

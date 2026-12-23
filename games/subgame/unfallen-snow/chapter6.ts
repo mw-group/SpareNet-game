@@ -127,10 +127,10 @@ export const CHAPTER6: Chapter = {
           { when: 'ropecalm', then: [['', 'Ten thousand threads remember whose they are. The rope opens like a hand.', '一万本の糸が、持ち主を思い出した。綱が、手のひらのように、ひらいた。', '一万根线想起了自己的主人。巨绳像手掌一样松开了。']], else: [['', 'The rope falls open, thread by thread.', '綱が、ひと糸ずつ、ほどけて落ちた。', '巨绳一根线一根线地散开，落了下来。']] },
           { set: 'rope6' }, { goal: ['See to Corvin', 'コルヴィンのようすを見る', '去看看柯文'] },
         ] },
-        { id: 'corvin', x: 1800, z: 0.35, pic: 'h-corvin', tall: 272, left: true, verb: 'talk', when: 'rope6 & !cord6', do: [
+        { id: 'corvin', x: 1800, z: 0.35, pic: 'n-corvin', tall: 268, left: true, verb: 'talk', when: 'rope6 & !cord6', do: [
           ['iori', 'This one isn\'t cut.', 'このひも、切れてない。', '这一根，不是剪断的。'],
           ['', 'A short blue cord. Both ends are whole. In the middle it is a little curled, where a knot has been.', '短い、青いひも。両端は、そのまま。まんなかだけ、結んであったところが、くるりと曲がっている。', '一根短短的蓝绳子，两头都是好的。中间有一点弯，那儿曾经打过结。'],
-          ['corvin', 'That is Mila\'s. "I\'ll be back before it gets light." I came at noon.', 'ミラの、ひもです。「明るくなるまえに、戻る」。わたしが着いたのは、昼でした。', '那是米拉的。“天亮以前我就回来。”我到家的时候，是中午。'],
+          ['corvin', 'That is Mila\'s. "I\'ll be back before it gets light." I came at noon.', 'ミラの、ひもです。「明るくなるまえに、帰る」。わたしが着いたのは、昼でした。', '那是米拉的。“天亮以前我就回来。”我到家的时候，是中午。'],
           ['iori', 'It\'s been untied. Properly. Somebody held your end for you.', 'これ、ほどいてあります。ちゃんと。だれかが、あなたの端を持ってくれたんです。', '它是解开的，好好解开的。有人替你拿着你那一头。'],
           { wait: 1.8 },
           ['corvin', 'There was nobody there.', '……だれも、いなかったはずです。', '……那天晚上，家里没有别人。'],
@@ -146,7 +146,7 @@ export const CHAPTER6: Chapter = {
 
     // ───────── Winter's house ─────────
     hut: {
-      name: ['Winter\'s House', '冬の家', '冬的家'], pic: 'bg-hut', width: 1440, floor: [-170, -310], scale: 1.12, music: null as unknown as undefined, air: 'dust',
+      name: ['Winter\'s House', '冬の家', '冬的家'], pic: 'bg-hut', width: 1440, floor: [-170, -310], scale: 1.12, air: 'dust',
       first: [{ id: 'hut', do: [
         { goal: null },
         ['saya', '…and the goose said, "But this isn\'t my hat."', '「……するとガチョウが言いました。『これ、わたしの帽子じゃないわ』」', '“……鹅说：‘这不是我的帽子呀。’”'],
@@ -183,7 +183,7 @@ export const CHAPTER6: Chapter = {
           ] },
         ] },
         { id: 'shelves6', x: 250, z: 0, verb: 'look', do: [
-          { when: 'shelves6', then: [['piri', 'I like the one who\'s scared of soup.', 'あたし、スープをこわがってる子が好き。', '我喜欢那个怕喝汤的。']], else: [
+          { when: 'shelves6', then: [['piri', 'There\'s a goose in all of them. They\'re following me.', 'どのお話にも、ガチョウがいる。あたし、つけられてるよ。', '每个故事里都有鹅。它们是在跟着我。']], else: [
             ['', 'Little figures made of snow. One for every evening, one for every story.', '雪でできた、小さな人形。ひと晩に、ひとつ。お話ひとつに、ひとつ。', '雪捏的小人。一个晚上一个，一个故事一个。'],
             ['pell', 'Three thousand six hundred and fifty-two.', '三千六百五十二、ございます。', '一共三千六百五十二个。'],
             ['doran', 'You counted them.', '数えたのか。', '你数了？'],
@@ -191,7 +191,7 @@ export const CHAPTER6: Chapter = {
             { set: 'shelves6' },
           ] },
         ] },
-        { id: 'corvin', x: 1240, z: 0.35, pic: 'h-corvin', tall: 272, left: true, verb: 'talk', do: [
+        { id: 'corvin', x: 1240, z: 0.35, pic: 'n-corvin', tall: 268, left: true, verb: 'talk', do: [
           { when: 'corvin6', then: [['corvin', '…', '……', '……']], else: [
             ['corvin', 'I shan\'t come in. I came here to tie him up.', '中へは入りません。わたしは、縛りに来た人間です。', '我就不进去了。我是来绑他的人。'],
             ['saya', 'Corvin. It was blue, wasn\'t it?', 'コルヴィン。青いひも、だったよね。', '柯文，是那根蓝绳子吧？'],
@@ -218,26 +218,26 @@ export const CHAPTER6: Chapter = {
 
     // ───────── the summit ─────────
     summit: {
-      name: ['The Top of the Mountain', '山のてっぺん', '山顶'], pic: 'bg-summit', width: 1440, floor: [-190, -315], music: null as unknown as undefined, air: 'snow',
+      name: ['The Top of the Mountain', '山のてっぺん', '山顶'], pic: 'bg-summit', width: 1440, floor: [-190, -315], air: 'snow', over: { pic: 'x-snow', y: 400, when: 'held6 & !new6' },
       first: [{ id: 'summit', do: [
         ['', 'Ten years of snow let go.', '十年ぶんの雪が、落ちはじめた。', '十年的雪，松开了。'],
         ['doran', 'Where do I take hold?', 'どこを持てばいい。', '我抓哪儿？'],
         ['iori:firm', 'The cord. All of you. Take the cord.', 'ひもを。みんな、このひもを持って。', '绳子。大家都抓住这根绳子。'],
-        { hold: true },
+        { hold: true }, { set: 'held6' },
         { wait: 1.2 },
         ['', 'It hangs there. It gets no heavier. It gets no lighter.', '雪は、そこで止まった。もう重くもならず、軽くもならない。', '雪停在那里，不再变重，也不变轻。'],
         ['winter', 'And now?', 'それで、どうするの？', '现在怎么办？'],
         ['piri', 'He\'s got a point.', 'だよね。', '问得好。'],
-        { set: 'held6' }, { goal: ['Give Winter an answer', '冬に、こたえる', '回答冬'] },
+        { goal: ['Give Winter an answer', '冬に、こたえる', '回答冬'] },
       ] }],
       things: [
         { id: 'saya', x: 480, z: 0.35, pic: 'h-saya', tall: 246, verb: 'talk', do: [
           { when: 'new6', then: [], else: [['saya', 'I can\'t say it for you. I\'ve already said two.', 'わたしは、言えないの。もう、ふたつも言っちゃったから。', '这句话我不能替你说。我已经说过两句了。']] },
         ] },
-        { id: 'corvin', x: 330, z: 0.2, pic: 'h-corvin', tall: 272, verb: 'talk', do: [
+        { id: 'corvin', x: 330, z: 0.2, pic: 'n-corvin', tall: 268, verb: 'talk', do: [
           { when: 'new6', then: [], else: [['corvin', 'I have a pair of silver scissors in my pocket. I should like not to be asked for them.', '懐に、銀のはさみがあります。どうか、貸せと言わないでください。', '我口袋里有一把银剪刀。但愿没有人问我要。']] },
         ] },
-        { id: 'winter', x: 1010, z: 0.35, pic: 'n-winter', tall: 330, left: true, verb: 'talk', when: 'held6 & !new6', do: [
+        { id: 'winter', x: 1010, z: 0.35, pic: 'n-winter', tall: 330, left: true, verb: 'talk', when: '!new6', do: [
           ['winter', 'If she cuts it, I\'m alone. If she doesn\'t, you are.', 'ひもを切れば、ぼくがひとりになる。切らなければ、きみが。', '剪断它，我就一个人了。不剪，就是你一个人。'],
           ['iori', 'I won\'t cut it. And I\'m not waiting any more.', '切らない。もう、待つのもやめる。', '我不剪，也不等了。'],
           { wait: 1.2 },
@@ -249,8 +249,12 @@ export const CHAPTER6: Chapter = {
           ['piri', 'I promise. …It tickles.', '約束する。……くすぐったい。', '我答应。……手心痒痒的。'],
           { sound: 'knot' }, { wait: 0.7 },
           ['pell', 'It will arrive.', 'かならず、届きます。', '一定送到。'],
-          { sound: 'knot' }, { wait: 2.6 },
-          ['corvin', '…I promise.', '……約束、します。', '……我答应。'],
+          { sound: 'knot' }, { wait: 1.6 },
+          ['winter', 'I came early, that year. I was alone.', 'あの年、早く降りすぎたんだ。ひとりだったから。', '那一年我来早了。我一个人。'],
+          { wait: 2.6 },
+          ['corvin', '…Then we had better see to it that you aren\'t.', '……では、もう、ひとりにしないことです。', '……那就别再让你一个人了。'],
+          { wait: 1.2 },
+          ['corvin', 'I promise.', '約束します。', '我答应。'],
           { sound: 'untie' }, { wait: 1.6 }, { set: 'new6' }, { goal: ['Talk to Winter once more', 'もう一度、冬と話す', '再跟冬说句话'] },
         ] },
         { id: 'winter2', x: 1010, z: 0.35, pic: 'n-winter', tall: 330, left: true, verb: 'talk', when: 'new6', do: [
@@ -274,7 +278,7 @@ export const CHAPTER7: Chapter = {
   places: {
     // ───────── the village, before ─────────
     eve7: {
-      name: ['Hearthlee', 'ヒダマリ村', '向阳坪'], pic: 'bg-village', width: 2160, floor: [-160, -315], tint: '#1f2a4438', music: null as unknown as undefined,
+      name: ['Hearthlee', 'ヒダマリ村', '向阳坪'], pic: 'bg-village', width: 2160, floor: [-160, -315], tint: '#1f2a4438',
       first: [{ id: 'eve7', do: [
         { dark: 0 }, { chapter: 7 }, { light: 2.2 }, { wait: 0.8 },
         ['winter', 'I\'ll stand here till she\'s inside.', 'あの人が家に入るまで、ここで待ってる。', '我站在这儿，等她进了家门。'],
@@ -301,7 +305,7 @@ export const CHAPTER7: Chapter = {
 
     // ───────── inside ─────────
     home7: {
-      name: ['The Knot-House', '結び屋', '结屋'], pic: 'bg-house', width: 1440, floor: [-170, -310], scale: 1.12, music: null as unknown as undefined, air: 'dust',
+      name: ['The Knot-House', '結び屋', '结屋'], pic: 'bg-house', width: 1440, floor: [-170, -310], scale: 1.12, air: 'dust',
       first: [
         { id: 'in7', do: [
           ['tove', 'Wipe your feet.', '足をふきな。', '把脚擦干净。'],
@@ -338,7 +342,7 @@ export const CHAPTER7: Chapter = {
 
     // ───────── the first snow ─────────
     first7: {
-      name: ['Hearthlee', 'ヒダマリ村', '向阳坪'], pic: 'bg-village', width: 2160, floor: [-160, -315], tint: '#1f2a4448', music: null as unknown as undefined,
+      name: ['Hearthlee', 'ヒダマリ村', '向阳坪'], pic: 'bg-village', width: 2160, floor: [-160, -315], tint: '#1f2a4448', snowWhen: 'f:first7:first7',
       first: [{ id: 'first7', do: [
         { light: 1.6 }, { wait: 2.4 },
         { snow: 1 }, { wait: 3 },
@@ -378,7 +382,7 @@ export const CHAPTER7: Chapter = {
       ] }],
       things: [
         { id: 'window7', x: 720, z: 0.2, verb: 'look', when: '!letter7', do: [
-          ['pell', '"Attic of the Knot-House, Hearthlee. The bed under the round window. Iori."', '「ヒダマリ村、結び屋の屋根裏。まるい窓の下のベッド。イオリさま」', '“向阳坪，结屋阁楼，圆窗下面的小床。伊织收。”'],
+          ['pell', '"Knot-House, the attic, under the round window. To be opened by Iori."', '「結び屋、屋根裏、丸窓の下。イオリさま」', '“结屋，阁楼，圆窗下。伊织收。”'],
           { sound: 'untie' }, { wait: 2.4 },
           ['', '"Iori: if the snow should get there first, take it that it was me."', '「イオリへ。もし雪のほうが先に着いたら、わたしが着いたと思ってね」', '“伊织：雪要是先到了，就当是我先到了。”'],
           { wait: 3 },
@@ -412,7 +416,7 @@ export const CHAPTER7: Chapter = {
         { goal: ['Say goodbye', 'みんなを、見送る', '送送大家'] },
       ] }],
       things: [
-        { id: 'corvin', x: 520, z: 0.25, pic: 'h-corvin', tall: 272, verb: 'talk', do: [
+        { id: 'corvin', x: 520, z: 0.25, pic: 'n-corvin', tall: 268, verb: 'talk', do: [
           ['corvin', 'I have promised your grandmother this path by nine o\'clock.', 'おばあさまに、この道を九時までにと、約束しました。', '我答应了您外婆，九点以前把这条路扫出来。'],
           ['corvin', 'It is five to. I\'m rather nervous.', 'いま、五分まえです。……緊張するものですね。', '现在差五分。我还挺紧张的。'],
           { set: 'c7' },
@@ -443,7 +447,7 @@ export const CHAPTER7: Chapter = {
 
     // ───────── the next autumn ─────────
     slope7: {
-      name: ['Cedar Slope', '杉の坂', '杉树坡'], pic: 'bg-autumn', width: 2160, floor: [-160, -315], music: null as unknown as undefined, air: 'leaves',
+      name: ['Cedar Slope', '杉の坂', '杉树坡'], pic: 'bg-autumn', width: 2160, floor: [-160, -315], air: 'leaves',
       first: [{ id: 'slope7', do: [
         ['', 'The next autumn.', '次の年の、秋。', '第二年秋天。'],
         { light: 2.4 }, { wait: 1.2 },

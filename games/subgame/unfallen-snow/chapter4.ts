@@ -35,7 +35,7 @@ export const CHAPTER4: Chapter = {
           ] },
           { shop: ['soup', 'tea', 'salts', 'cordage', 'shawl', 'needle3', 'mallet3', 'spool3', 'stamp3', 'coat3', 'button', 'button2'] },
         ] },
-        { id: 'plaque', x: 1010, z: 0, verb: 'look', do: [
+        { id: 'plaque', x: 1344, z: 0, verb: 'look', do: [
           { when: 'm-lock', then: [['doran', 'Holding back water till the children can swim. That\'s a decent job.', '子どもが泳げるようになるまで、水を止める。まっとうな仕事だ。', '把水挡住，挡到孩子们会游泳。是份正经差事。']], else: [
             ['iori', 'There\'s a plaque under the soot. "Orla, smith. To the seventh lock."', 'すすの下に、銘板がある。「鍛冶屋オルラより、七つめの錠へ」。', '煤灰底下有块铭牌。“铁匠奥拉，致第七把锁。”'],
             ['', '"Hold back the water until the children have learned to swim. You may rest then."', '「子どもたちが泳げるようになるまで、水を止めておくれ。そうしたら、休んでいい」', '“把水挡住，直到孩子们学会游泳。到那时你就可以休息了。”'],
@@ -43,12 +43,12 @@ export const CHAPTER4: Chapter = {
             { memory: 'm-lock' },
           ] },
         ] },
-        { id: 'glasses', x: 1330, z: 0.55, foe: ['hourglass', 'umbrella'], pic: 'f-hourglass', tall: 200, near: 130, do: [
+        { id: 'glasses', x: 1040, z: 0.55, foe: ['hourglass', 'umbrella'], pic: 'f-hourglass', tall: 200, near: 130, do: [
           ['iori', '"Five more minutes, then I\'ll play with you."', '「あと五分。そうしたら、遊んであげる」', '“再等五分钟，我就陪你玩。”'],
           ['hourglass', 'FIVE MORE MINUTES. FIVE MORE MINUTES.', 'アト五分。アト五分。', '再等……五分钟。再等……五分钟。'],
           { fight: ['hourglass', 'umbrella'] },
         ] },
-        { id: 'porter', x: 1590, z: 0.2, pic: 'n-porter', tall: 246, left: true, verb: 'talk', do: [
+        { id: 'porter', x: 1670, z: 0.2, pic: 'n-porter', tall: 246, left: true, verb: 'talk', do: [
           { when: 'porter', then: [['porter', 'Wipe your feet. He never says anything, but he sees it.', '足をふいてお入り。長官は何も言わないけど、見てるからね。', '把脚擦干净。他嘴上不说，眼睛可看着呢。']], else: [
             ['porter', 'To the Director? He\'s in. He\'s always in. He\'s got a house with a blue door, and I don\'t believe the key still turns.', '長官にご用？　おいでだよ。いつだって、おいでだ。青い戸の家があるんだけどね、鍵がまだ回るかどうか。', '找司长？在呢，他总是在。他家里有扇蓝色的门，我看那钥匙都转不动了。'],
             ['iori', 'Does nobody wait for him there?', 'だれも、待ってないんですか。', '家里没有人等他吗？'],
@@ -59,7 +59,7 @@ export const CHAPTER4: Chapter = {
             { set: 'porter' }, { give: 'soup' },
           ] },
         ] },
-        { id: 'archive', x: 1880, z: 0, verb: 'enter', do: [{ go: 'archive', at: 130 }] },
+        { id: 'archive', x: 2060, z: 0, verb: 'enter', do: [{ go: 'archive', at: 130 }] },
       ],
       ways: [{ side: 'left', to: 'wall', at: 1340 }],
     },
@@ -100,7 +100,7 @@ export const CHAPTER4: Chapter = {
             ] },
           ] },
         ] },
-        { id: 'window', x: 1330, z: 0, verb: 'look', when: 'truth1', do: [
+        { id: 'window', x: 1470, z: 0, verb: 'look', when: 'truth1', do: [
           { when: 'truth2', then: [['doran', 'Ten years of snow. All in one place.', '十年ぶんの雪が、ひとところに。', '十年的雪，全在一个地方。']], else: [
             { walk: 'corvin', to: 1480 },
             ['corvin', 'Your mother made two promises. To Winter she said, "I will stay with you." And to you?', 'お母さんは、約束をふたつしました。冬には、「ここにいて、そばにいる」と。では、あなたには？', '你母亲许了两个诺。她对冬说：“我留下来陪你。”那她对你说了什么？'],
@@ -114,7 +114,7 @@ export const CHAPTER4: Chapter = {
             { set: 'truth2' },
           ] },
         ] },
-        { id: 'table', x: 1690, z: 0, verb: 'look', when: 'truth2', do: [
+        { id: 'table', x: 1740, z: 0, verb: 'look', when: 'truth2', do: [
           { when: 'truth3', then: [['iori', 'The scissors are still there. Nobody has put them away.', 'はさみは、まだそこにある。だれも、片づけていない。', '剪刀还放在那里，没有人收走。']], else: [
             { walk: 'corvin', to: 1840 },
             ['', 'A pair of small silver scissors lies on a clean cloth.', 'きれいな布の上に、小さな銀のはさみが置いてあった。', '一块干净的布上，放着一把小小的银剪刀。'],
@@ -133,9 +133,9 @@ export const CHAPTER4: Chapter = {
             { set: 'truth3' }, { goal: ['Follow Piri down to the locks', 'ピリについて水門へおりる', '跟着琵莉下到水闸'] },
           ] },
         ] },
-        { id: 'stairs', x: 2010, z: 0, verb: 'enter', when: 'truth3', do: [{ dark: 0.5 }, { go: 'lock', at: 130 }] },
+        { id: 'stairs', x: 2070, z: 0, verb: 'enter', when: 'truth3', do: [{ dark: 0.5 }, { go: 'lock', at: 130 }] },
       ],
-      ways: [{ side: 'left', to: 'sevenlocks', at: 1880 }],
+      ways: [{ side: 'left', to: 'sevenlocks', at: 2000 }],
     },
 
     // ───────── under the city ─────────

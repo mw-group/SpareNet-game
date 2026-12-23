@@ -512,7 +512,7 @@
     1440,
     720
    ],
-   "prompt": "The inside of an old wooden country post office lit by one warm oil lamp: the back wall is one enormous rack of wooden pigeonholes full of neat bundles of blank envelopes, tidy stacks of blank envelopes up to the ceiling, a low iron stove with a kettle and an armchair at the left, a blue wooden box in the middle right, a long counter with rows of tied brown parcels at the right, one empty iron coat hook beside the door. Seen straight from the side like a wide theatre stage. The lowest third of the picture is a flat, plain, empty walkway of worn wooden floor boards, from the left edge to the right edge, calm and free of objects. No people, no animals. There is no red anywhere in the picture.",
+   "prompt": "The inside of an old wooden country post office lit by one warm oil lamp, behind the window at the left there is only a grey sky over a wide empty snow plain: the back wall is one enormous rack of wooden pigeonholes full of neat bundles of blank envelopes, tidy stacks of blank envelopes up to the ceiling, a low iron stove with a kettle and an armchair at the left, a blue wooden box in the middle right, a long counter with rows of tied brown parcels at the right, one empty iron coat hook beside the door. Seen straight from the side like a wide theatre stage. The lowest third of the picture is a flat, plain, empty walkway of worn wooden floor boards, from the left edge to the right edge, calm and free of objects. No people, no animals. There is no red anywhere in the picture.",
    "transparent": false
   },
   {
@@ -832,6 +832,18 @@
    ],
    "prompt": "A gigantic soft heap of thousands of cut cords and loose knots in pale grey, cream, slate blue and moss green, piled up into the shape of a stooping figure with many long rope arms, held together by one single thicker old brown cord wound round its middle, two hollow dark places for eyes. Lost and gentle, not frightening. Facing left. One single creature or object, no scenery, no ground, no shadow, no people. There is no red anywhere in the picture.",
    "align": "bottom"
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "ref": "h-iori",
+   "refUse": "cast",
+   "prompt": "The girl of the reference image, small and seen from behind in the lower middle of the picture, stands on a hill of dry autumn grass and looks up at an enormous white mountain. Above its peak an immense pale cloud of snow is hanging still in the evening sky, held back, not falling; one single flake floats down close to the girl's raised open hand. A single thin bright red thread runs from her wrist in a long gentle curve through the air up to the top of the mountain. On the left behind her a small wooden house with one lit round attic window. Quiet, wide, full of expectation, calm open sky in the upper left for a title. Exactly one person."
   },
   {
    "name": "ui-paper",

@@ -62,6 +62,8 @@ export class Walk {
   private help: Heap | null = null;
   private walked = 0;
   private airWait = 0;
+  /** The first snow, as an event lets it begin: 1 one flake, 2 a few, 3 it snows. */
+  private snow = 0;
   private gone = false;
   private hud: { kill(): void; all: Actor[] };
   private signs = new Heap();
@@ -100,6 +102,7 @@ export class Walk {
     await this.ctx.load(needs(p, g));
     if (this.gone) return;
     this.place = p;
+    this.snow = 0;
     g.place = id;
     g.x = x;
     this.back.clear();
@@ -286,11 +289,11 @@ export class Walk {
   }
 
   private drift(dt: number): void {
-    const air = this.place.air;
+    const air = this.snow > 1 ? 'snow' : this.place.air;
     if (!air || !FX.air[air]) return;
     this.airWait -= dt;
     if (this.airWait > 0) return;
-    this.airWait = air === 'mist' ? 1.6 : air === 'snow' ? 0.18 : 0.8;
+    this.airWait = air === 'mist' ? 1.6 : air === 'snow' ? (this.snow === 2 ? 0.9 : 0.18) : 0.8;
     const r = this.ctx.random;
     this.s.fx.burst(FX.air[air], r.range(-600, 640), air === 'snow' || air === 'leaves' ? r.range(60, 350) : r.range(-160, 240), { layer: L.air });
   }
@@ -352,6 +355,7 @@ export class Walk {
     else if ('light' in x) await this.light(x.light);
     else if ('sound' in x) hear(this.ctx, x.sound, { volume: 0.85 });
     else if ('music' in x && !('fight' in x)) this.play(x.music ?? null);
+    else if ('snow' in x) { this.snow = x.snow; this.airWait = 0; if (x.snow === 1) this.s.fx.burst(FX.air.snow, 40, 300, { layer: L.air }); }
     else if ('face' in x) { const b = this.whose(x.face); if (b) b.fig.left = x.left; }
     else if ('walk' in x) await this.go(x.walk, x.to);
     else if ('goal' in x) { g.goal = x.goal; this.showGoal(true); }
