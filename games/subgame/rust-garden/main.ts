@@ -6,6 +6,7 @@ import { fx, type ParticleDef } from '../../../engine/api/fx';
 import { skin, type Face, type SkinStyle } from '../../../engine/api/skin';
 import { defineGame, type Actor, type Ctx, type ShapeDef, type SheetDef, type TextDef } from '../../../engine/api/core';
 import { platformer } from '../../../engine/api/platformer';
+import { hear, MUSIC, SOUNDS } from './sounds';
 
 const W = 960;
 const H = 540;
@@ -367,10 +368,6 @@ class Look {
   kill(): void { for (const p of this.parts) p.a.kill(); }
 }
 
-const SOUNDS: Record<string, string> = Object.fromEntries([
-  'pea', 'pollen', 'walnut', 'vine', 'jump', 'land', 'clank', 'boom', 'bigboom', 'hurt', 'pickup', 'heart', 'flag', 'enemyshot', 'steam', 'alarm', 'saw', 'win', 'fail', 'select',
-].map((n) => [n, n + '.wav']));
-const MUSIC: Record<string, string> = { garden: 'garden.wav', boiler: 'boiler.wav', boss: 'boss.wav' };
 
 /** Load every sound early, silently, so the first shot is not late. */
 function warmSounds(ctx: Ctx): void {
@@ -639,7 +636,7 @@ class Menu {
     // The short wait keeps a shot fired at the end of a stage from choosing a button.
     if (this.done || this.age < 0.7) return;
     this.done = true;
-    this.ctx.audio.play('select');
+    hear(this.ctx, 'select');
     void it.back.tween({ scaleX: 0.92, scaleY: 0.86 }, 0.07);
     this.ctx.time.after(0.13, () => it.def.onPick());
   }
@@ -659,7 +656,7 @@ class Menu {
       if (dir && fresh && !this.done) {
         let i = this.index + dir;
         while (this.items[i]?.def.enabled === false) i += dir;
-        if (this.items[i]) { this.index = i; this.ctx.audio.play('land', { volume: 0.6 }); }
+        if (this.items[i]) { this.index = i; hear(this.ctx, 'land', { volume: 0.6 }); }
       }
     }
     this.items.forEach((it, i) => { it.ring.visible = i === this.index; it.ring.alpha = 0.75 + 0.25 * Math.sin(this.age * 6); });
@@ -680,7 +677,7 @@ const medalOf = (r: ResultData): string => (r.retries > 0 ? 'C' : r.hits <= 2 ? 
 function enterTitle(ctx: Ctx, raw?: unknown): void {
   const lang = langOf(ctx), progress = loadProgress(ctx), sky = backdrop(ctx, 0), hero = new Hero(ctx);
   warmSounds(ctx);
-  ctx.audio.music('garden', { volume: 0.35 });
+  ctx.audio.music('garden', { volume: 0.48 });
   groundFloor(ctx, 0);
   const size = lang === 'en' ? 78 : 92;
   const title = label(ctx, 0, 184, TEXT.title[lang], size, PAL.text, 60, {
@@ -743,7 +740,7 @@ function enterResult(ctx: Ctx, raw?: unknown): void {
   ctx.platform.event(r.won ? 'level_end' : 'game_over', { level: r.stage + 1, score: total, time: Math.round(r.time) });
   // The ranking counts the sum of the best result of every stage.
   ctx.platform.rank.submit(Math.max(progress.best.reduce((a, b) => a + b, 0), total));
-  if (r.won) ctx.audio.music('garden', { volume: 0.3 });
+  if (r.won) ctx.audio.music('garden', { volume: 0.42 });
 
   const th = THEMES[r.stage];
   groundFloor(ctx, r.stage);
@@ -762,7 +759,7 @@ function enterResult(ctx: Ctx, raw?: unknown): void {
       m.alpha = 1;
       m.scaleX = m.scaleY = 2.4;
       void m.tween({ scaleX: 1, scaleY: 1 }, 0.22, 'in');
-      ctx.audio.play('flag');
+      hear(ctx, 'flag');
       ctx.camera.shake(5, 0.2);
     });
   }
@@ -872,7 +869,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   const startX = data.from ?? map.things.find((k) => k.kind === '@')!.x;
   const song = data.stage ? 'boiler' : 'garden';
   ctx.platform.event('level_start', { level: data.stage + 1, from: data.from === undefined ? 'start' : 'flag' });
-  ctx.audio.music(song, { volume: 0.4 });
+  ctx.audio.music(song, { volume: 0.5 });
 
   // Static scenery is hidden while far from the camera, which keeps long stages cheap to draw.
   const scenery: { a: Actor; x: number; r: number; on: boolean }[] = [];
@@ -1093,7 +1090,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     void a.tween({ y: y + 48, alpha: 0 }, 0.8, 'out').then(() => a.kill());
   };
   const boom = (x: number, y: number, size = 1): void => {
-    ctx.audio.play(size > 1.4 ? 'bigboom' : 'boom', { volume: 0.7 });
+    hear(ctx, size > 1.4 ? 'bigboom' : 'boom', { volume: 0.7 });
     sparks.burst(EFFECT.wreck, x, y, { scale: 0.6 + 0.4 * size });
   };
   const setMode = (m: typeof mode): void => { mode = m; modeTime = 0; };
@@ -1104,7 +1101,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     hits++;
     invuln = SAFE_TIME;
     if (level > 1) level = 1; else weapon = 0;
-    ctx.audio.play('hurt');
+    hear(ctx, 'hurt');
     sparks.burst('hit', body.x, body.y, { color: ['#ffffff', '#ff9ab0', PAL.heart], glow: false });
     if (!falling) {
       stun = 0.24;
@@ -1112,7 +1109,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       body.vy = 330;
       rising = false;
     }
-    if (hearts <= 0) { setMode('dead'); ctx.audio.music(null); ctx.audio.play('fail'); }
+    if (hearts <= 0) { setMode('dead'); ctx.audio.music(null); hear(ctx, 'fail'); }
     showHud();
   };
 
@@ -1140,7 +1137,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     if (weapon === 2) { reload = 0.34; fire('walnut', m.x, m.y, ang + (pose.aim === 0 ? pose.face * 8 : 0), 560, { g: 900, dmg: up ? 5 : 3.4, bounces: up ? 4 : 2, r: 12, life: 2 }); }
     if (weapon === 3) { reload = up ? 0.2 : 0.28; fire('vine', m.x, m.y, ang, 1080, { dmg: 2, pierce: true, r: 9, life: 0.9 }); }
     hero.recoil();
-    ctx.audio.play(['pea', 'pollen', 'walnut', 'vine'][weapon], { volume: 0.35 });
+    hear(ctx, ['pea', 'pollen', 'walnut', 'vine'][weapon], { volume: 0.35 });
     sparks.burst(EFFECT.muzzle, m.x, m.y);
   };
 
@@ -1150,7 +1147,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     f.flash = 0.07;
     f.jolt = Math.sign(f.x - x) || 1;
     sparks.burst(EFFECT.strike, x, y);
-    if (f.hp > 0) { ctx.audio.play('clank', { volume: 0.35 }); return; }
+    if (f.hp > 0) { hear(ctx, 'clank', { volume: 0.35 }); return; }
     const cy = FOES[f.kind].air ? f.y : f.y + FOES[f.kind].h / 2;
     giveUp(f);
     boom(f.x, cy);
@@ -1184,8 +1181,8 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     for (const f of foes) if (!f.dead) giveUp(f);
     foes.length = 0;
     waves.length = 0;
-    ctx.audio.music('boss', { volume: 0.45 });
-    ctx.audio.play('alarm');
+    ctx.audio.music('boss', { volume: 0.55 });
+    hear(ctx, 'alarm');
     banner.set(TEXT.warning[lang]);
     banner.visible = true;
     ctx.time.after(1.7, () => { banner.visible = false; });
@@ -1226,7 +1223,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     boss.flash = 0.06;
     boss.jolt = Math.sign(boss.x - x) || 1;
     sparks.burst(EFFECT.strike, x, y, w.soak >= 1 ? {} : { color: PAL.steelLight });
-    ctx.audio.play('clank', { volume: w.soak >= 1 ? 0.5 : 0.25 });
+    hear(ctx, 'clank', { volume: w.soak >= 1 ? 0.5 : 0.25 });
     if (w.pod !== undefined) {
       boss.pods[w.pod] -= dmg;
       if (boss.pods[w.pod] > 0) return;
@@ -1266,7 +1263,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       const plan = angry ? ['charge', 'fan', 'saw', 'charge', 'rollers', 'fan'] : ['fan', 'saw', 'rollers'];
       const next = plan[boss.step++ % plan.length];
       act(next);
-      if (next === 'charge') ctx.audio.play('alarm', { volume: 0.7 });
+      if (next === 'charge') hear(ctx, 'alarm', { volume: 0.7 });
     }
     boss.actTime += dt;
     const rest = (s: number): void => { act(''); boss.wait = angry ? s * 0.7 : s; };
@@ -1276,15 +1273,15 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
         boss.count++;
         const a = angleTo(front + boss.dir * 40, boss.y + 118);
         for (let i = -1; i <= 1; i++) enemyFire(front + boss.dir * 40, boss.y + 118, a + i * 17, 215);
-        ctx.audio.play('enemyshot', { volume: 0.6 });
+        hear(ctx, 'enemyshot', { volume: 0.6 });
       }
       if (boss.count >= (angry ? 3 : 2)) rest(1.2);
     } else if (boss.act === 'saw') {
-      if (boss.actTime <= dt * 1.5) { sparks.burst(EFFECT.warn, boss.x + boss.dir * 112, boss.y + 34, { scale: 1.3 }); ctx.audio.play('alarm', { volume: 0.35 }); }
+      if (boss.actTime <= dt * 1.5) { sparks.burst(EFFECT.warn, boss.x + boss.dir * 112, boss.y + 34, { scale: 1.3 }); hear(ctx, 'alarm', { volume: 0.35 }); }
       if (!boss.saw && boss.count === 0 && boss.actTime > 0.75) {
         boss.count = 1;
         boss.saw = { x: boss.x + boss.dir * 120, vx: boss.dir * 350, t: 0, look: new Look(ctx, 'boss1_saw', 5.8, [[0, 0, circle(31, PAL.steelLight)], ...[0, 30, 60].map((a): Piece => [0, 0, rect(54, 54, PAL.steelLight, 2), a]), [0, 0, circle(20, PAL.steel)], [0, 0, circle(8, PAL.lampHot)], [0, 12, rect(5, 14, PAL.steelDark, 2)]], false, ['saw']) };
-        ctx.audio.play('saw', { volume: 0.7 });
+        hear(ctx, 'saw', { volume: 0.7 });
       }
       if (!boss.saw && boss.count) rest(0.9);
     } else if (boss.act === 'rollers') {
@@ -1293,15 +1290,15 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
         boss.count++;
         const f = addFoe('roller', clamp(boss.x + boss.dir * 130, arena + 40, arena + W - 40), boss.y, true);
         f.dir = boss.dir;
-        ctx.audio.play('clank');
+        hear(ctx, 'clank');
       }
       if (boss.count >= 2) rest(1.4);
     } else if (boss.act === 'charge') {
       if (boss.actTime < 1) { boss.vx = 0; return; }
-      if (boss.count === 0) { boss.count = 1; boss.vx = boss.dir * 540; ctx.audio.play('saw'); }
+      if (boss.count === 0) { boss.count = 1; boss.vx = boss.dir * 540; hear(ctx, 'saw'); }
       boss.x += boss.vx * dt;
       if (r.chance(dt * 26)) sparks.burst(EFFECT.exhaust, boss.x - boss.dir * 100, boss.y + 12);
-      if (boss.x < arena + 130 || boss.x > arena + W - 130) { boss.x = clamp(boss.x, arena + 130, arena + W - 130); boss.vx = 0; sparks.burst('dust', boss.x + boss.dir * 110, boss.y + 10, { scale: 2 }); ctx.audio.play('boom'); rest(1.5); }
+      if (boss.x < arena + 130 || boss.x > arena + W - 130) { boss.x = clamp(boss.x, arena + 130, arena + W - 130); boss.vx = 0; sparks.burst('dust', boss.x + boss.dir * 110, boss.y + 10, { scale: 2 }); hear(ctx, 'boom'); rest(1.5); }
     }
   };
 
@@ -1315,7 +1312,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       if (hp <= 0 || boss.act === 'beam') return;
       const p = podAt(i), before = boss.t - dt, every = 1.9;
       if (passes(every - ((boss.t + i * 0.95) % every), dt)) sparks.burst(EFFECT.warn, p.x, p.y - 34, { scale: 0.8 });
-      if (Math.floor((boss.t + i * 0.95) / every) !== Math.floor((before + i * 0.95) / every)) { enemyFire(p.x, p.y - 34, angleTo(p.x, p.y - 34), 230); ctx.audio.play('enemyshot', { volume: 0.5 }); }
+      if (Math.floor((boss.t + i * 0.95) / every) !== Math.floor((before + i * 0.95) / every)) { enemyFire(p.x, p.y - 34, angleTo(p.x, p.y - 34), 230); hear(ctx, 'enemyshot', { volume: 0.5 }); }
     });
     if (boss.act === '') {
       boss.wait -= dt;
@@ -1334,13 +1331,13 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
         boss.beamX = row;
         const gap = r.int(1, 7);
         for (let i = 0; i < 9; i++) if (Math.abs(i - gap) > 1) fire('drop', arena + 60 + i * 105, boss.y - 60 + (i % 2) * 24, -90, 90, { g: 260, life: 4 });
-        ctx.audio.play('steam', { volume: 0.4 });
+        hear(ctx, 'steam', { volume: 0.4 });
       }
       if (boss.actTime > 4.2) rest(0.9);
     } else if (boss.act === 'beam') {
       const [aim, wide, core] = boss.beam, on = boss.actTime > 1.1 && boss.actTime < 2.1;
       if (boss.actTime < 0.75) boss.x += clamp(body.x - boss.x, -330 * dt, 330 * dt);
-      if (!wide.visible && on) { ctx.audio.play('steam'); }
+      if (!wide.visible && on) { hear(ctx, 'steam'); }
       aim.visible = boss.actTime < 1.1;
       aim.alpha = 0.25 + 0.75 * Math.min(1, boss.actTime / 1.1);
       wide.visible = core.visible = on;
@@ -1359,7 +1356,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       if (n > boss.beamX && n <= 3) {
         boss.beamX = n;
         for (let i = 0; i < 11; i++) enemyFire(boss.x, boss.y - 20, 180 + (i + (n % 2) / 2) * 18, 175);
-        ctx.audio.play('enemyshot');
+        hear(ctx, 'enemyshot');
       }
       if (boss.actTime > 3) rest(1);
     }
@@ -1380,7 +1377,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
         for (const [i, p] of boss.podLooks.entries()) if (boss.pods[i] > 0) p.kill();
         boss.podLooks = [];
         for (const a of [...bossBar, bossName]) a.visible = false;
-        ctx.audio.play('win');
+        hear(ctx, 'win');
       }
       if (boss.look) boss.look.place(boss.x, boss.y - boss.end * (data.stage ? 26 : 5), data.stage ? 1 : boss.dir, boss.end * -4);
       return;
@@ -1438,7 +1435,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
         rising = true;
         hero.sx = 0.82;
         hero.sy = 1.2;
-        ctx.audio.play('jump', { volume: 0.5 });
+        hear(ctx, 'jump', { volume: 0.5 });
         sparks.burst('dust', body.x, foot + 3, { scale: 0.6, amount: 0.6 });
       }
     }
@@ -1489,7 +1486,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
           if (f.t % 0.6 < dt) f.dir = dist > 0 ? 1 : -1;
           vx = Math.abs(dist) < 190 || f.cool < 0.45 ? 0 : f.dir * (f.wave ? 85 : 55);
           if (near && playing && passes(f.cool, dt)) sparks.burst(EFFECT.warn, f.x + f.dir * 34, f.y + 42, { scale: 0.6 });
-          if (f.cool <= 0 && near && playing) { f.cool = r.range(2.3, 3.2); f.kick = 1; enemyFire(f.x + f.dir * 38, f.y + 42, f.dir > 0 ? 0 : 180, 235); ctx.audio.play('enemyshot', { volume: 0.4 }); }
+          if (f.cool <= 0 && near && playing) { f.cool = r.range(2.3, 3.2); f.kick = 1; enemyFire(f.x + f.dir * 38, f.y + 42, f.dir > 0 ? 0 : 180, 235); hear(ctx, 'enemyshot', { volume: 0.4 }); }
         }
         const floor = floorAt(f.x, f.y + 4), ahead = f.x + f.dir * 30, step = groundAt(ahead), landed = f.y <= floor + 0.5 && f.vy <= 0;
         if (vx && landed && (step > f.y + 6 || floorAt(ahead, f.y + 4) < f.y - 8)) {
@@ -1512,7 +1509,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
           f.kick = 1;
           const a = (f.aim * Math.PI) / 180;
           enemyFire(f.x + Math.cos(a) * 30, f.y + 32 + Math.sin(a) * 30, f.aim, 225);
-          ctx.audio.play('enemyshot', { volume: 0.4 });
+          hear(ctx, 'enemyshot', { volume: 0.4 });
         }
       }
       if (f.kind === 'drone') {
@@ -1580,7 +1577,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       s.y += s.vy * dt;
       const ground = groundAt(s.x);
       if (s.y < ground) {
-        if (s.bounces > 0 && s.y > ground - 40) { s.bounces--; s.y = ground + 2; s.vy = Math.abs(s.vy) * 0.72; ctx.audio.play('land', { volume: 0.25 }); }
+        if (s.bounces > 0 && s.y > ground - 40) { s.bounces--; s.y = ground + 2; s.vy = Math.abs(s.vy) * 0.72; hear(ctx, 'land', { volume: 0.25 }); }
         else { s.life = 0; sparks.burst(EFFECT.splat, s.x, s.y, s.mine ? {} : { color: PAL.shot }); }
       }
       if (Math.abs(s.x - ctx.camera.x) > W / 2 + 40 || Math.abs(s.y - ctx.camera.y) > H / 2 + 60) s.life = 0;
@@ -1615,7 +1612,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     p.a.kill();
     p.top!.a.kill();
     tops.splice(tops.indexOf(p.top!), 1);
-    ctx.audio.play('boom', { volume: 0.35 });
+    hear(ctx, 'boom', { volume: 0.35 });
     sparks.burst(EFFECT.crock, p.x, p.y + 30);
     // A hurt gardener finds a heart in it, a healthy one some points.
     if (hearts <= 3) dropPickup(0, p.x, p.y + 40);
@@ -1635,8 +1632,8 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     }
     if (p.kind === 'pipe') {
       sparks.burst(EFFECT.strike, s.x, s.y);
-      ctx.audio.play('clank', { volume: 0.25 });
-      if (s.mine && p.cool <= 0) { p.cool = 3.5; p.leak = 1.2; p.done.clear(); ctx.audio.play('steam', { volume: 0.35 }); }
+      hear(ctx, 'clank', { volume: 0.25 });
+      if (s.mine && p.cool <= 0) { p.cool = 3.5; p.leak = 1.2; p.done.clear(); hear(ctx, 'steam', { volume: 0.35 }); }
       return false;
     }
     p.hp -= s.dmg;
@@ -1682,13 +1679,13 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       p.taken = true;
       p.look.kill();
       if (p.kind === 0) {
-        ctx.audio.play('heart');
+        hear(ctx, 'heart');
         sparks.burst(EFFECT.bloom, p.x, p.y, { scale: 0.7, amount: 0.6 });
         if (hearts < HEARTS) { hearts++; say(p.x, p.y + 30, '+1', PAL.heart, 28); } else { score += 200; say(p.x, p.y + 30, '+200', PAL.gold); }
       } else {
         level = weapon === p.kind ? 2 : Math.max(1, weapon ? level : 1);
         weapon = p.kind;
-        ctx.audio.play('pickup');
+        hear(ctx, 'pickup');
         say(p.x, p.y + 34, WEAPON_NAMES[weapon][lang] + (level > 1 ? ' +' : ''), PAL.text, 26);
         sparks.burst('pickup', p.x, p.y, { scale: 1.2, color: ['#ffffff', SEED_COLORS[weapon]], glow: false });
       }
@@ -1698,7 +1695,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       j.t += dt;
       // Two puffs announce the jet, then it blows for a second.
       const beat = j.t % 2.7, on = beat > 1.55, near = Math.abs(j.x - ctx.camera.x) < W / 2 + 40;
-      if (on && !j.on && near) ctx.audio.play('steam', { volume: 0.3 });
+      if (on && !j.on && near) hear(ctx, 'steam', { volume: 0.3 });
       j.on = on;
       j.column.visible = on && near;
       if (on && near) { j.column.scaleX = 0.94 + 0.06 * Math.sin(j.t * 9); if (r.chance(dt * 26)) sparks.burst(EFFECT.steam, j.x, j.y + r.range(20, 130)); }
@@ -1712,7 +1709,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       c.off.visible = false;
       c.lit.visible = true;
       hearts = HEARTS;
-      ctx.audio.play('flag');
+      hear(ctx, 'flag');
       say(c.x, c.y + 120, TEXT.flag[lang], PAL.text, 22);
       sparks.burst(EFFECT.bloom, c.x, c.y + 90);
       showHud();
@@ -1722,7 +1719,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   const falling = (dt: number): void => {
     const foot = body.y - BODY_H / 2;
     if (mode === 'play' && foot < -90) {
-      ctx.audio.play('land');
+      hear(ctx, 'land');
       hurt(body.x, true);
       if (hearts > 0) setMode('fallen');
     }
@@ -1779,7 +1776,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       if (!boss.on && body.x > arena + 170) { startBoss(); act('enter'); }
 
       const grounded = mover.grounded && body.vy <= 0;
-      if (grounded && !wasGrounded) { hero.sx = 1.15; hero.sy = 0.85; ctx.audio.play('land', { volume: 0.35 }); sparks.burst('dust', body.x, body.y - BODY_H / 2 + 3, { scale: 0.7, amount: 0.7 }); }
+      if (grounded && !wasGrounded) { hero.sx = 1.15; hero.sy = 0.85; hear(ctx, 'land', { volume: 0.35 }); sparks.burst('dust', body.x, body.y - BODY_H / 2 + 3, { scale: 0.7, amount: 0.7 }); }
       wasGrounded = grounded;
       if (grounded && Math.abs(body.vx) > 180 && (tread -= dt) <= 0) { tread = 0.17; sparks.burst(EFFECT.tread, body.x - pose.face * 12, body.y - BODY_H / 2 + 3); }
       Object.assign(pose, { x: body.x, foot: body.y - BODY_H / 2, vx: body.vx, vy: body.vy, grounded, hurt: stun > 0 });
