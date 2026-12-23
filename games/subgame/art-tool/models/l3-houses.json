@@ -1,0 +1,67 @@
+{
+  "game": "bramblepost",
+  "thin": "5 cm",
+  "gap": "2 cm",
+  "what": "The buildings of a half drowned fishing village, in an open world adventure about delivering lost letters. THE LAND: the drowned coast, the third land: wide flats, sand and salt meadows where the sea comes and goes and has taken half a village. Silver grey driftwood, bleached planks, warm yellow sand, sandstone in soft layers, turquoise shutters faded by salt, rust, rope, shells, weed. Light and airy, a little sad, a little funny; the same hand, roundness and paint as the samples. Whatever stands in the sea is wet, dark and green with weed up to 1.6 m above the foot of the model. refs/style-village.jpg shows accepted houses of the first land. STYLE: refs/style-house.jpg and refs/style-courier.jpg are the accepted samples of this game. Everything you make stands beside them and must look as if the same artist made it on the same day: rounded, sculpted, hand-painted, storybook warm; light from above left and soft shade in the hollows painted in; large calm shapes first, then a few well placed details; saturated but never neon colours. TIME: other people wait for this computer. No call of Blender may take longer than 3 minutes: numpy instead of Python loops over pixels, bake at the final size with few samples, build one model per call where you can. USE OF THE TEXTURE: the set has one 1024 x 1024 picture for many square metres, so do NOT unwrap every wall once for itself: that gives blurred walls. Work as studios do with a trim sheet: paint a few excellent pieces of material (listed below) and let many faces of all models of the set use the same pieces, turned, mirrored and shifted so that no repetition is noticed. Whatever a player can stand beside must have at least 70 pixels per metre. Soft shade that belongs to one place (under eaves, at the foot of a wall) comes from pieces painted with that shade in them. Pieces to paint: bleached plank wall, driftwood posts (dry, and wet with weed), roof of grey wooden shingles and of old reed, sandstone blocks (plain, wet, sunlit top), turquoise and coral doors, quiet windows, nets, rusty iron, old bronze and gold. Lessons from the first land: no roof, wall or crown may look chopped straight; paint in calm patches, not in many sharp lines; stems and posts have at least five sides; pieces of a masonry pattern never end in a hard straight cut, use corner stones; a room one can enter has a ceiling.",
+  "size": "The player, 1.7 m tall, walks right up to these things, and sees them up to 200 metres away. Everything must stay calm when the camera moves: nothing thin or busy that breaks into dancing pixels from afar.",
+  "keep": "- The reference .glb files show role, size, origin and direction of every model: keep the direction and the places of everything that is named in the list EXACTLY as they are there (some do not look towards -Y; follow the reference). The rules of the game walk, climb and bump on simple boxes that follow the outside of the old shapes: flat tops stay flat and at the same height within 5 cm, walls stay where they are within 10 cm. What goes into the ground in the reference goes equally deep and is open underneath.\n- No transparency anywhere: leaves, ivy and grass are solid shapes with painted detail. One material for the whole set, named 'set', besides the lit panes where they are named.\n- The mesh of every file is named 'hard'.\n- Windows are quiet, unlit panes, part of 'hard'. Decks, ladders, ledges, openings and hubs exactly as in the reference; seamark leans as in the reference.\n- Gold only on bell and wheel: gold means that the player can use a thing.",
+  "models": [
+    {
+      "name": "m3-house-a",
+      "what": "A fisherman's house on six stilts: a deck with a ladder, bleached plank walls, a shaggy reed roof weighed down with net and glass floats, a turquoise door, a life ring.",
+      "triangles": 2400,
+      "far": "one simple closed shell of at most 150 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m3-house-b",
+      "what": "The bigger stilt house of the ferry family: a deck, two windows, a roof of silver grey shingles that sags at one end, a coral red brown door, fish drying on a line (one sculpted piece).",
+      "triangles": 2500,
+      "far": "one simple closed shell of at most 150 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m3-seamark",
+      "what": "The leaning sea mark, the landmark of the coast: a square sandstone tower that has sunk and tilted, three storeys with broad flat ledges, an open bell room on four corner piers, a flat top; the foot wet and grown with weed and shells, a faded coral band round the middle.",
+      "triangles": 2700,
+      "far": "one simple closed shell of at most 170 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m3-bell",
+      "what": "The great bell that hangs in the bell room, golden bronze with a band of waves, clapper; its origin is where it hangs.",
+      "triangles": 380
+    },
+    {
+      "name": "m3-gate",
+      "what": "The gate of the old toll house: two heavy sandstone piers, a lintel with a carved ship and a horn, a stepped gable.",
+      "triangles": 1000,
+      "far": "one simple closed shell of at most 70 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m3-room",
+      "what": "A vaulted strong room of the toll house in the rock, open in front: walls, floor, vault, shelves with a few forgotten parcels.",
+      "triangles": 620
+    },
+    {
+      "name": "m3-shutter",
+      "what": "The round shutter that closes such a room and rolls aside like a wheel: thick wet planks, iron rim, a carved spiral shell.",
+      "triangles": 300
+    },
+    {
+      "name": "m3-wheel",
+      "what": "A golden hand wheel on a stout post, to open the shutters.",
+      "triangles": 380
+    }
+  ],
+  "refs": [
+    "bramblepost/assets/m3-house-a.glb",
+    "bramblepost/assets/m3-house-b.glb",
+    "bramblepost/assets/m3-seamark.glb",
+    "bramblepost/assets/m3-bell.glb",
+    "bramblepost/assets/m3-gate.glb",
+    "bramblepost/assets/m3-room.glb",
+    "bramblepost/assets/m3-shutter.glb",
+    "bramblepost/assets/m3-wheel.glb",
+    "art-tool/models/style-house.jpg",
+    "art-tool/models/style-courier.jpg",
+    "art-tool/models/style-village.jpg"
+  ]
+}

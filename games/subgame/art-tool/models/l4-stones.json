@@ -1,0 +1,93 @@
+{
+  "game": "bramblepost",
+  "thin": "5 cm",
+  "gap": "2 cm",
+  "what": "Rock, walls, ice and the far mountains of a snowy pass, in an open world adventure about delivering lost letters. THE LAND: the high pass, the fourth land: deep snow, warm grey rock, a cable railway that has stood still for ten years, chalets with smoking chimneys. Snow is soft, thick, dull white with pale blue and lilac shade, never glittering; timber is warm and dark; doors, shutters and cloth in red brown, mustard and pine green glow against the white. Quiet, cold outside, very warm where people live; the same hand, roundness and paint as the samples. Snow lies on everything flat as thick rounded cushions with hanging lips. refs/style-village.jpg shows accepted houses of the first land. STYLE: refs/style-house.jpg and refs/style-courier.jpg are the accepted samples of this game. Everything you make stands beside them and must look as if the same artist made it on the same day: rounded, sculpted, hand-painted, storybook warm; light from above left and soft shade in the hollows painted in; large calm shapes first, then a few well placed details; saturated but never neon colours. TIME: other people wait for this computer. No call of Blender may take longer than 3 minutes: numpy instead of Python loops over pixels, bake at the final size with few samples, build one model per call where you can. USE OF THE TEXTURE: the set has one 1024 x 1024 picture for many square metres, so do NOT unwrap every wall once for itself: that gives blurred walls. Work as studios do with a trim sheet: paint a few excellent pieces of material (listed below) and let many faces of all models of the set use the same pieces, turned, mirrored and shifted so that no repetition is noticed. Whatever a player can stand beside must have at least 70 pixels per metre. Soft shade that belongs to one place (under eaves, at the foot of a wall) comes from pieces painted with that shade in them. Pieces to paint: warm grey rock in broad planes, snow (sunlit, shaded, lip), masonry (plain, broken top, snowy, foot), clear blue ice with depth, distant hazy mountain. The game shrinks this picture to 512 x 512: judge your renders with it at that size. Lessons from the first land: no roof, wall or crown may look chopped straight; paint in calm patches, not in many sharp lines; stems and posts have at least five sides; pieces of a masonry pattern never end in a hard straight cut, use corner stones; a room one can enter has a ceiling.",
+  "size": "The player, 1.7 m tall, walks right up to these things, and sees them up to 200 metres away. Everything must stay calm when the camera moves: nothing thin or busy that breaks into dancing pixels from afar. Rocks and walls are climbed.",
+  "keep": "- The reference .glb files show role, size, origin and direction of every model: keep the direction and the places of everything that is named in the list EXACTLY as they are there (some do not look towards -Y; follow the reference). The rules of the game walk, climb and bump on simple boxes that follow the outside of the old shapes: flat tops stay flat and at the same height within 5 cm, walls stay where they are within 10 cm. What goes into the ground in the reference goes equally deep and is open underneath.\n- No transparency anywhere: leaves, ivy and grass are solid shapes with painted detail. One material for the whole set, named 'set', besides the lit panes where they are named.\n- The mesh of every file is named 'hard'.\n- fall: the frozen water is a mesh 'hard-light' with a material 'lit_shine' using the same texture, the snow on top belongs to 'hard'; icicles are only 'hard-light'. Only these two show clear blue ice.\n- peaks is the ring of mountains round the whole land, 450 m away: only the side that looks inwards, the same ring and heights as the reference, painted hazy and pale.",
+  "models": [
+    {
+      "name": "m4-wall-long",
+      "what": "A long ruined wall with a thick cushion of snow on its walkable top.",
+      "triangles": 560,
+      "far": "one simple closed shell of at most 50 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m4-wall-low",
+      "what": "A low piece of it.",
+      "triangles": 360
+    },
+    {
+      "name": "m4-wall-end",
+      "what": "A tall end of it with the beginning of an arch.",
+      "triangles": 480,
+      "far": "one simple closed shell of at most 40 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m4-pillar",
+      "what": "A square pillar of the same stone with a snow cap.",
+      "triangles": 320
+    },
+    {
+      "name": "m4-gate",
+      "what": "A high gate through which the cable cars pass: two strong piers, a lintel with a carved star and horn, snow.",
+      "triangles": 900,
+      "far": "one simple closed shell of at most 80 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m4-fall",
+      "what": "A frozen waterfall 9 m high: thick, rounded columns and curtains of ice, darker blue inside, snow on the brim.",
+      "triangles": 700,
+      "far": "one simple closed shell of at most 40 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m4-icicles",
+      "what": "A row of icicles, five or six, thick, of different length.",
+      "triangles": 72
+    },
+    {
+      "name": "m4-rock-a",
+      "what": "A rock with a snow cap, 2.6 m.",
+      "triangles": 170,
+      "far": "one simple closed shell of at most 24 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m4-rock-b",
+      "what": "A great crag of 6 m in three steps, snow on every step.",
+      "triangles": 330,
+      "far": "one simple closed shell of at most 40 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m4-rock-c",
+      "what": "A waist high rock with snow.",
+      "triangles": 110
+    },
+    {
+      "name": "m4-cairn",
+      "what": "A cairn of balanced stones that marks the way, with a little flag.",
+      "triangles": 240
+    },
+    {
+      "name": "m4-peaks",
+      "what": "The ring of snow mountains round the land: great calm shapes, a few sharp summits, long slopes, blue shade.",
+      "triangles": 1400
+    }
+  ],
+  "refs": [
+    "bramblepost/assets/m4-wall-long.glb",
+    "bramblepost/assets/m4-wall-low.glb",
+    "bramblepost/assets/m4-wall-end.glb",
+    "bramblepost/assets/m4-pillar.glb",
+    "bramblepost/assets/m4-gate.glb",
+    "bramblepost/assets/m4-fall.glb",
+    "bramblepost/assets/m4-icicles.glb",
+    "bramblepost/assets/m4-rock-a.glb",
+    "bramblepost/assets/m4-rock-b.glb",
+    "bramblepost/assets/m4-rock-c.glb",
+    "bramblepost/assets/m4-cairn.glb",
+    "bramblepost/assets/m4-peaks.glb",
+    "art-tool/models/style-house.jpg",
+    "art-tool/models/style-courier.jpg",
+    "art-tool/models/style-village.jpg"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "game": "bramblepost",
+  "thin": "3 cm",
+  "gap": "1 cm",
+  "what": "What grows on a windy coast, in an open world adventure about delivering lost letters. THE LAND: the drowned coast, the third land: wide flats, sand and salt meadows where the sea comes and goes and has taken half a village. Silver grey driftwood, bleached planks, warm yellow sand, sandstone in soft layers, turquoise shutters faded by salt, rust, rope, shells, weed. Light and airy, a little sad, a little funny; the same hand, roundness and paint as the samples. Whatever stands in the sea is wet, dark and green with weed up to 1.6 m above the foot of the model. STYLE: refs/style-house.jpg and refs/style-courier.jpg are the accepted samples of this game. Everything you make stands beside them and must look as if the same artist made it on the same day: rounded, sculpted, hand-painted, storybook warm; light from above left and soft shade in the hollows painted in; large calm shapes first, then a few well placed details; saturated but never neon colours. TIME: other people wait for this computer. No call of Blender may take longer than 3 minutes: numpy instead of Python loops over pixels, bake at the final size with few samples, build one model per call where you can. Each plant is one well composed clump with a clear rounded outline and calm patches of colour. Crowns are round, plump, lopsided clouds from every side and from below. The feet take the colour of the sand (#ffeab6) and the meadow (#a9bd6a). USE OF THE TEXTURE: one 512 x 512 picture for the set.",
+  "size": "Up to 100 pines and 60 weeds round the player at once; the numbers of triangles must be kept. Seen from 1 to 100 metres.",
+  "keep": "- The reference .glb files show role, size, origin and direction of every model: keep the direction and the places of everything that is named in the list EXACTLY as they are there (some do not look towards -Y; follow the reference). The rules of the game walk, climb and bump on simple boxes that follow the outside of the old shapes: flat tops stay flat and at the same height within 5 cm, walls stay where they are within 10 cm. What goes into the ground in the reference goes equally deep and is open underneath.\n- No transparency anywhere: leaves, ivy and grass are solid shapes with painted detail. One material for the whole set, named 'set', besides the lit panes where they are named.\n- The mesh of every file is named 'hard'.\n- Grass and weed may have single sheets (double sided material); the pine is closed. Its trunk stays where it is.",
+  "models": [
+    {
+      "name": "m3-pine",
+      "what": "An umbrella pine bent by sea wind: a leaning trunk in reddish bark, a flat, broad, cloud-like crown in two or three layers.",
+      "triangles": 250,
+      "far": "one simple closed shell of at most 36 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m3-dune",
+      "what": "A clump of dune grass, pale green and straw, bending one way.",
+      "triangles": 48
+    },
+    {
+      "name": "m3-weed",
+      "what": "Sea weed that stands up under water and lies low when it is dry: a few broad wavy ribbons, olive and wine red.",
+      "triangles": 90
+    }
+  ],
+  "refs": [
+    "bramblepost/assets/m3-pine.glb",
+    "bramblepost/assets/m3-dune.glb",
+    "bramblepost/assets/m3-weed.glb",
+    "art-tool/models/style-house.jpg",
+    "art-tool/models/style-courier.jpg",
+    "art-tool/models/style-village.jpg"
+  ]
+}

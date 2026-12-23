@@ -1,0 +1,62 @@
+{
+  "game": "bramblepost",
+  "thin": "5 cm",
+  "gap": "2 cm",
+  "what": "The buildings and the cable railway of a mountain village in deep snow, in an open world adventure about delivering lost letters. THE LAND: the high pass, the fourth land: deep snow, warm grey rock, a cable railway that has stood still for ten years, chalets with smoking chimneys. Snow is soft, thick, dull white with pale blue and lilac shade, never glittering; timber is warm and dark; doors, shutters and cloth in red brown, mustard and pine green glow against the white. Quiet, cold outside, very warm where people live; the same hand, roundness and paint as the samples. Snow lies on everything flat as thick rounded cushions with hanging lips. refs/style-village.jpg shows accepted houses of the first land. STYLE: refs/style-house.jpg and refs/style-courier.jpg are the accepted samples of this game. Everything you make stands beside them and must look as if the same artist made it on the same day: rounded, sculpted, hand-painted, storybook warm; light from above left and soft shade in the hollows painted in; large calm shapes first, then a few well placed details; saturated but never neon colours. TIME: other people wait for this computer. No call of Blender may take longer than 3 minutes: numpy instead of Python loops over pixels, bake at the final size with few samples, build one model per call where you can. USE OF THE TEXTURE: the set has one 1024 x 1024 picture for many square metres, so do NOT unwrap every wall once for itself: that gives blurred walls. Work as studios do with a trim sheet: paint a few excellent pieces of material (listed below) and let many faces of all models of the set use the same pieces, turned, mirrored and shifted so that no repetition is noticed. Whatever a player can stand beside must have at least 70 pixels per metre. Soft shade that belongs to one place (under eaves, at the foot of a wall) comes from pieces painted with that shade in them. Pieces to paint: snow (sunlit, shaded, edge), dark warm timber wall, carved balcony boards with hearts and stars, whitewashed stone, warm grey masonry, shingles showing under the snow, doors, quiet windows with shutters, iron, riveted red and cream painted metal, cloth. Lessons from the first land: no roof, wall or crown may look chopped straight; paint in calm patches, not in many sharp lines; stems and posts have at least five sides; pieces of a masonry pattern never end in a hard straight cut, use corner stones; a room one can enter has a ceiling.",
+  "size": "The player, 1.7 m tall, walks right up to these things, and sees them up to 200 metres away. Everything must stay calm when the camera moves: nothing thin or busy that breaks into dancing pixels from afar.",
+  "keep": "- The reference .glb files show role, size, origin and direction of every model: keep the direction and the places of everything that is named in the list EXACTLY as they are there (some do not look towards -Y; follow the reference). The rules of the game walk, climb and bump on simple boxes that follow the outside of the old shapes: flat tops stay flat and at the same height within 5 cm, walls stay where they are within 10 cm. What goes into the ground in the reference goes equally deep and is open underneath.\n- No transparency anywhere: leaves, ivy and grass are solid shapes with painted detail. One material for the whole set, named 'set', besides the lit panes where they are named.\n- The mesh of every file is named 'hard'.\n- Windows are quiet, unlit panes, part of 'hard'. Roof ridges, balconies, ledges, halls, floors, platforms, cable places and hubs exactly as in the reference.",
+  "models": [
+    {
+      "name": "m4-house-a",
+      "what": "A small chalet with its gable to the front: stone below, dark timber above, a carved balcony over the door, a heavy cushion of snow on the wide roof, firewood under the eaves, a stone chimney.",
+      "triangles": 2400,
+      "far": "one simple closed shell of at most 160 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m4-house-b",
+      "what": "The big chalet of the baker: as cosy, broader, with a painted gable, and beside it the round bread oven of stone with its own chimney and a cap of snow melted at the edge.",
+      "triangles": 2600,
+      "far": "one simple closed shell of at most 170 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m4-station",
+      "what": "The top station of the cable railway, the landmark of the pass: a strong stone base with a ledge all round, above it an open hall of timber through which the cabins glide, a stepped roof with a flat top under snow, a short mast for the wind sock, a big carved horn over the opening.",
+      "triangles": 3000,
+      "far": "one simple closed shell of at most 190 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m4-bullwheel",
+      "what": "The great flat wheel in that hall round which the cable runs: iron rim with a groove, six thick spokes, red and cream paint worn.",
+      "triangles": 420
+    },
+    {
+      "name": "m4-sock",
+      "what": "The wind sock of the station: striped mustard and cream cloth, blown out, on a ring.",
+      "triangles": 150
+    },
+    {
+      "name": "m4-cabin",
+      "what": "A cable car cabin like a rounded, friendly lantern: red brown and cream painted wood and metal, open at both ends, benches inside, a flat roof one can stand on, a strong hanger up to the grip.",
+      "triangles": 1000,
+      "far": "one simple closed shell of at most 70 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m4-mast",
+      "what": "A mast of the railway: a tapering timber trestle on a stone foot, a railed platform one stands on, above it the crossbeam with rollers for the cable.",
+      "triangles": 1100,
+      "far": "one simple closed shell of at most 80 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    }
+  ],
+  "refs": [
+    "bramblepost/assets/m4-house-a.glb",
+    "bramblepost/assets/m4-house-b.glb",
+    "bramblepost/assets/m4-station.glb",
+    "bramblepost/assets/m4-bullwheel.glb",
+    "bramblepost/assets/m4-sock.glb",
+    "bramblepost/assets/m4-cabin.glb",
+    "bramblepost/assets/m4-mast.glb",
+    "art-tool/models/style-house.jpg",
+    "art-tool/models/style-courier.jpg",
+    "art-tool/models/style-village.jpg"
+  ]
+}

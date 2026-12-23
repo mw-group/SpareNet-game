@@ -1,0 +1,34 @@
+{
+  "game": "bramblepost",
+  "thin": "4 cm",
+  "gap": "1 cm",
+  "what": "Firs, snow drifts and winter grass of a mountain pass, in an open world adventure about delivering lost letters. THE LAND: the high pass, the fourth land: deep snow, warm grey rock, a cable railway that has stood still for ten years, chalets with smoking chimneys. Snow is soft, thick, dull white with pale blue and lilac shade, never glittering; timber is warm and dark; doors, shutters and cloth in red brown, mustard and pine green glow against the white. Quiet, cold outside, very warm where people live; the same hand, roundness and paint as the samples. Snow lies on everything flat as thick rounded cushions with hanging lips. STYLE: refs/style-house.jpg and refs/style-courier.jpg are the accepted samples of this game. Everything you make stands beside them and must look as if the same artist made it on the same day: rounded, sculpted, hand-painted, storybook warm; light from above left and soft shade in the hollows painted in; large calm shapes first, then a few well placed details; saturated but never neon colours. TIME: other people wait for this computer. No call of Blender may take longer than 3 minutes: numpy instead of Python loops over pixels, bake at the final size with few samples, build one model per call where you can. Each is one well composed shape with calm patches of colour. USE OF THE TEXTURE: one 512 x 512 picture for the set. The feet take the colour of the snow on the ground (#f1f5fa, #dde7f2).",
+  "size": "Up to 80 firs round the player at once; the numbers of triangles must be kept. Seen from 1 to 100 metres.",
+  "keep": "- The reference .glb files show role, size, origin and direction of every model: keep the direction and the places of everything that is named in the list EXACTLY as they are there (some do not look towards -Y; follow the reference). The rules of the game walk, climb and bump on simple boxes that follow the outside of the old shapes: flat tops stay flat and at the same height within 5 cm, walls stay where they are within 10 cm. What goes into the ground in the reference goes equally deep and is open underneath.\n- No transparency anywhere: leaves, ivy and grass are solid shapes with painted detail. One material for the whole set, named 'set', besides the lit panes where they are named.\n- The mesh of every file is named 'hard'.\n- The grass may have single sheets (double sided material).",
+  "models": [
+    {
+      "name": "m4-fir",
+      "what": "A mountain fir heavy with snow: four or five drooping layers of boughs that interlock, tips at different heights, thick snow on each, dark blue green below; a slight bend.",
+      "triangles": 230,
+      "far": "one simple closed shell of at most 36 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m4-drift",
+      "what": "A low drift of wind-blown snow with a soft crest, running out flat at its edge.",
+      "triangles": 70
+    },
+    {
+      "name": "m4-tuft",
+      "what": "A few straw coloured winter grasses that look out of the snow.",
+      "triangles": 44
+    }
+  ],
+  "refs": [
+    "bramblepost/assets/m4-fir.glb",
+    "bramblepost/assets/m4-drift.glb",
+    "bramblepost/assets/m4-tuft.glb",
+    "art-tool/models/style-house.jpg",
+    "art-tool/models/style-courier.jpg",
+    "art-tool/models/style-village.jpg"
+  ]
+}

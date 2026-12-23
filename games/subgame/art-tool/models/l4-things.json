@@ -1,0 +1,69 @@
+{
+  "game": "bramblepost",
+  "thin": "4 cm",
+  "gap": "1 cm",
+  "what": "Things that stand and move in a snowy mountain village, in an open world adventure about delivering lost letters. THE LAND: the high pass, the fourth land: deep snow, warm grey rock, a cable railway that has stood still for ten years, chalets with smoking chimneys. Snow is soft, thick, dull white with pale blue and lilac shade, never glittering; timber is warm and dark; doors, shutters and cloth in red brown, mustard and pine green glow against the white. Quiet, cold outside, very warm where people live; the same hand, roundness and paint as the samples. Snow lies on everything flat as thick rounded cushions with hanging lips. refs/style-village.jpg shows accepted houses of the first land. STYLE: refs/style-house.jpg and refs/style-courier.jpg are the accepted samples of this game. Everything you make stands beside them and must look as if the same artist made it on the same day: rounded, sculpted, hand-painted, storybook warm; light from above left and soft shade in the hollows painted in; large calm shapes first, then a few well placed details; saturated but never neon colours. TIME: other people wait for this computer. No call of Blender may take longer than 3 minutes: numpy instead of Python loops over pixels, bake at the final size with few samples, build one model per call where you can. USE OF THE TEXTURE: the set has one 1024 x 1024 picture for many square metres, so do NOT unwrap every wall once for itself: that gives blurred walls. Work as studios do with a trim sheet: paint a few excellent pieces of material (listed below) and let many faces of all models of the set use the same pieces, turned, mirrored and shifted so that no repetition is noticed. Whatever a player can stand beside must have at least 70 pixels per metre. Soft shade that belongs to one place (under eaves, at the foot of a wall) comes from pieces painted with that shade in them. Pieces to paint: snow, warm timber, iron, coloured cloth (mustard, red brown, pine green, cream), gold for the lever only. The game shrinks this picture to 512 x 512: judge your renders with it at that size. Lessons from the first land: no roof, wall or crown may look chopped straight; paint in calm patches, not in many sharp lines; stems and posts have at least five sides; pieces of a masonry pattern never end in a hard straight cut, use corner stones; a room one can enter has a ceiling.",
+  "size": "Seen from 1 to 60 metres; the player stands right beside them.",
+  "keep": "- The reference .glb files show role, size, origin and direction of every model: keep the direction and the places of everything that is named in the list EXACTLY as they are there (some do not look towards -Y; follow the reference). The rules of the game walk, climb and bump on simple boxes that follow the outside of the old shapes: flat tops stay flat and at the same height within 5 cm, walls stay where they are within 10 cm. What goes into the ground in the reference goes equally deep and is open underneath.\n- No transparency anywhere: leaves, ivy and grass are solid shapes with painted detail. One material for the whole set, named 'set', besides the lit panes where they are named.\n- The mesh of every file is named 'hard'.\n- lever turns round its origin; whirl-sails turns round the upright axis through its origin. Gold only on lever: the player can use it.",
+  "models": [
+    {
+      "name": "m4-lever",
+      "what": "A golden lever with a round grip.",
+      "triangles": 70
+    },
+    {
+      "name": "m4-lever-base",
+      "what": "The box it stands in: iron and wood, a dial with an arrow, no writing, a snow cap.",
+      "triangles": 260
+    },
+    {
+      "name": "m4-flags",
+      "what": "A line of small coloured pennants between two poles.",
+      "triangles": 220
+    },
+    {
+      "name": "m4-fence",
+      "what": "A mountain fence of split wood, 4 m, half in snow.",
+      "triangles": 200
+    },
+    {
+      "name": "m4-whirl",
+      "what": "A carved post for a wind wheel, with a stone foot.",
+      "triangles": 110
+    },
+    {
+      "name": "m4-whirl-sails",
+      "what": "The flat wind wheel on that post: four cupped cloth sails in mustard and red brown.",
+      "triangles": 160
+    },
+    {
+      "name": "m4-sled",
+      "what": "A wooden sled with curved runners, a mail bag and two parcels tied on.",
+      "triangles": 420
+    },
+    {
+      "name": "m4-snowman",
+      "what": "A snowman made by a child as a postman: a cap, a satchel, a scarf, twig arms, holding up a letter.",
+      "triangles": 460
+    },
+    {
+      "name": "m4-star",
+      "what": "A star of straw and wood on a stick, to look for and find.",
+      "triangles": 120
+    }
+  ],
+  "refs": [
+    "bramblepost/assets/m4-lever.glb",
+    "bramblepost/assets/m4-lever-base.glb",
+    "bramblepost/assets/m4-flags.glb",
+    "bramblepost/assets/m4-fence.glb",
+    "bramblepost/assets/m4-whirl.glb",
+    "bramblepost/assets/m4-whirl-sails.glb",
+    "bramblepost/assets/m4-sled.glb",
+    "bramblepost/assets/m4-snowman.glb",
+    "bramblepost/assets/m4-star.glb",
+    "art-tool/models/style-house.jpg",
+    "art-tool/models/style-courier.jpg",
+    "art-tool/models/style-village.jpg"
+  ]
+}

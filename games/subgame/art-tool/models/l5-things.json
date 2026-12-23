@@ -1,0 +1,77 @@
+{
+  "game": "bramblepost",
+  "thin": "4 cm",
+  "gap": "1 cm",
+  "what": "What is left in the halls of the great head post office, in an open world adventure about delivering lost letters. THE LAND: the heart of the brambles, the last land: the great head post office of the realm, in ruins, drowned in letters nobody delivered, held by brambles. Cream paper, wine red, dull brass, pale rose stone, dusty rose earth, evening light. Solemn and beautiful, more melancholy than frightening; the same hand, roundness and paint as the samples. Bright gold is only the wax of m5-letter. refs/style-village.jpg shows accepted houses of the first land. STYLE: refs/style-house.jpg and refs/style-courier.jpg are the accepted samples of this game. Everything you make stands beside them and must look as if the same artist made it on the same day: rounded, sculpted, hand-painted, storybook warm; light from above left and soft shade in the hollows painted in; large calm shapes first, then a few well placed details; saturated but never neon colours. TIME: other people wait for this computer. No call of Blender may take longer than 3 minutes: numpy instead of Python loops over pixels, bake at the final size with few samples, build one model per call where you can. USE OF THE TEXTURE: the set has one 1024 x 1024 picture for many square metres, so do NOT unwrap every wall once for itself: that gives blurred walls. Work as studios do with a trim sheet: paint a few excellent pieces of material (listed below) and let many faces of all models of the set use the same pieces, turned, mirrored and shifted so that no repetition is noticed. Whatever a player can stand beside must have at least 70 pixels per metre. Soft shade that belongs to one place (under eaves, at the foot of a wall) comes from pieces painted with that shade in them. Pieces to paint: dark polished wood, pigeonholes with letters, cream envelopes and parcels with wine red seals in heaps (painted, only the biggest are shapes), dull brass, green lamp glass, leather, rope, golden wax for m5-letter. The game shrinks this picture to 512 x 512: judge your renders with it at that size. Lessons from the first land: no roof, wall or crown may look chopped straight; paint in calm patches, not in many sharp lines; stems and posts have at least five sides; pieces of a masonry pattern never end in a hard straight cut, use corner stones; a room one can enter has a ceiling.",
+  "size": "Seen from 1 to 60 metres; the player stands right beside them. Heaps are walked over. Fifteen shelves and eleven heaps stand in one view: their triangles must be kept.",
+  "keep": "- The reference .glb files show role, size, origin and direction of every model: keep the direction and the places of everything that is named in the list EXACTLY as they are there (some do not look towards -Y; follow the reference). The rules of the game walk, climb and bump on simple boxes that follow the outside of the old shapes: flat tops stay flat and at the same height within 5 cm, walls stay where they are within 10 cm. What goes into the ground in the reference goes equally deep and is open underneath.\n- No transparency anywhere: leaves, ivy and grass are solid shapes with painted detail. One material for the whole set, named 'set', besides the lit panes where they are named.\n- The mesh of every file is named 'hard'.\n- letter: its two sides are seen close up in the last scene; the origin is its middle.",
+  "models": [
+    {
+      "name": "m5-shelf",
+      "what": "A tall shelf of pigeonholes, 4.3 m high, full of old letters, one corner broken.",
+      "triangles": 360,
+      "far": "one simple closed shell of at most 30 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m5-shelf-low",
+      "what": "A low one.",
+      "triangles": 220
+    },
+    {
+      "name": "m5-desk",
+      "what": "The desk of the postmistress with a stool, a stamp, an inkwell and piled letters.",
+      "triangles": 520
+    },
+    {
+      "name": "m5-chute",
+      "what": "A brass letter chute that comes down from the ceiling with a funnel above and a wide mouth below.",
+      "triangles": 340
+    },
+    {
+      "name": "m5-trolley",
+      "what": "A sorting trolley with wheels, a canvas bag hanging in its frame, full of letters.",
+      "triangles": 360
+    },
+    {
+      "name": "m5-lamp",
+      "what": "A hanging brass lamp with a green glass shade on a chain drawn as one rod.",
+      "triangles": 240
+    },
+    {
+      "name": "m5-heap-a",
+      "what": "A waist wide, low drift of letters.",
+      "triangles": 200
+    },
+    {
+      "name": "m5-heap-b",
+      "what": "A great hill of letters and parcels, 1.4 m high, soft like a dune.",
+      "triangles": 420,
+      "far": "one simple closed shell of at most 40 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m5-loose",
+      "what": "A few letters scattered on the floor.",
+      "triangles": 60
+    },
+    {
+      "name": "m5-letter",
+      "what": "THE letter, delivered ten years late: a thick cream envelope with a big seal of bright golden wax, held upright by two thin bramble vines that let go of it, one small rose.",
+      "triangles": 260
+    }
+  ],
+  "refs": [
+    "bramblepost/assets/m5-shelf.glb",
+    "bramblepost/assets/m5-shelf-low.glb",
+    "bramblepost/assets/m5-desk.glb",
+    "bramblepost/assets/m5-chute.glb",
+    "bramblepost/assets/m5-trolley.glb",
+    "bramblepost/assets/m5-lamp.glb",
+    "bramblepost/assets/m5-heap-a.glb",
+    "bramblepost/assets/m5-heap-b.glb",
+    "bramblepost/assets/m5-loose.glb",
+    "bramblepost/assets/m5-letter.glb",
+    "art-tool/models/style-house.jpg",
+    "art-tool/models/style-courier.jpg",
+    "art-tool/models/style-village.jpg"
+  ]
+}

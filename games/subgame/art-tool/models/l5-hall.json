@@ -1,0 +1,86 @@
+{
+  "game": "bramblepost",
+  "thin": "5 cm",
+  "gap": "2 cm",
+  "what": "The ruin of the great head post office, in an open world adventure about delivering lost letters. THE LAND: the heart of the brambles, the last land: the great head post office of the realm, in ruins, drowned in letters nobody delivered, held by brambles. Cream paper, wine red, dull brass, pale rose stone, dusty rose earth, evening light. Solemn and beautiful, more melancholy than frightening; the same hand, roundness and paint as the samples. Bright gold is only the wax of m5-letter. refs/style-village.jpg shows accepted houses of the first land. STYLE: refs/style-house.jpg and refs/style-courier.jpg are the accepted samples of this game. Everything you make stands beside them and must look as if the same artist made it on the same day: rounded, sculpted, hand-painted, storybook warm; light from above left and soft shade in the hollows painted in; large calm shapes first, then a few well placed details; saturated but never neon colours. TIME: other people wait for this computer. No call of Blender may take longer than 3 minutes: numpy instead of Python loops over pixels, bake at the final size with few samples, build one model per call where you can. USE OF THE TEXTURE: the set has one 1024 x 1024 picture for many square metres, so do NOT unwrap every wall once for itself: that gives blurred walls. Work as studios do with a trim sheet: paint a few excellent pieces of material (listed below) and let many faces of all models of the set use the same pieces, turned, mirrored and shifted so that no repetition is noticed. Whatever a player can stand beside must have at least 70 pixels per metre. Soft shade that belongs to one place (under eaves, at the foot of a wall) comes from pieces painted with that shade in them. Pieces to paint: pale rose stone blocks (plain, sunlit, dark foot, broken top), carved mouldings, wine red banner and tiles, dull brass, dark polished wood, clock face without figures, floor tiles in cream and wine red, bramble shoots creeping over stone. Lessons from the first land: no roof, wall or crown may look chopped straight; paint in calm patches, not in many sharp lines; stems and posts have at least five sides; pieces of a masonry pattern never end in a hard straight cut, use corner stones; a room one can enter has a ceiling.",
+  "size": "The player, 1.7 m tall, walks right up to these things, and sees them up to 200 metres away. Everything must stay calm when the camera moves: nothing thin or busy that breaks into dancing pixels from afar. Walls, ledges, galleries and floors are walked on and climbed. Twenty high walls and forty-five floors stand in one view: their triangles must be kept.",
+  "keep": "- The reference .glb files show role, size, origin and direction of every model: keep the direction and the places of everything that is named in the list EXACTLY as they are there (some do not look towards -Y; follow the reference). The rules of the game walk, climb and bump on simple boxes that follow the outside of the old shapes: flat tops stay flat and at the same height within 5 cm, walls stay where they are within 10 cm. What goes into the ground in the reference goes equally deep and is open underneath.\n- No transparency anywhere: leaves, ivy and grass are solid shapes with painted detail. One material for the whole set, named 'set', besides the lit panes where they are named.\n- The mesh of every file is named 'hard'.\n- Walls, floor and gallery are set side by side: ends match each other without a gap and without a visible seam. Heights of floor, steps, ledges and boards exactly as in the reference.\n- hand turns round its origin, on the clock of front. Windows are quiet, unlit panes, part of 'hard'.",
+  "models": [
+    {
+      "name": "m5-front",
+      "what": "The front of the head post office, the landmark: a mighty gate between two wings, above it a tower with a great stopped clock, broad cornices, a flat top, a carved envelope with wings over the gate, steps; torn wine red banners, brambles creeping up one side.",
+      "triangles": 3200,
+      "far": "one simple closed shell of at most 220 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m5-hand",
+      "what": "A hand of that clock, a brass quill.",
+      "triangles": 40
+    },
+    {
+      "name": "m5-wall-high",
+      "what": "A piece of the high hall wall, 6 m wide, 7 m high, with a ledge half way and a great round window above it.",
+      "triangles": 520,
+      "far": "one simple closed shell of at most 60 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m5-wall-long",
+      "what": "A piece of the wall broken off at 3.4 m, with a walkable top.",
+      "triangles": 420,
+      "far": "one simple closed shell of at most 40 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m5-wall-low",
+      "what": "A low rest of it.",
+      "triangles": 200
+    },
+    {
+      "name": "m5-wall-end",
+      "what": "A tall broken end of it.",
+      "triangles": 400,
+      "far": "one simple closed shell of at most 36 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m5-pillar",
+      "what": "A round column with a carved capital of envelopes and leaves.",
+      "triangles": 230
+    },
+    {
+      "name": "m5-arch",
+      "what": "A stone arch between two rooms.",
+      "triangles": 520,
+      "far": "one simple closed shell of at most 50 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m5-floor",
+      "what": "A piece of the tiled floor, 6 x 6 m, some tiles cracked, all painted, flat on top.",
+      "triangles": 28
+    },
+    {
+      "name": "m5-gallery",
+      "what": "A wooden gallery along a wall with a brass rail and turned posts; its underside is seen.",
+      "triangles": 300
+    },
+    {
+      "name": "m5-stairs",
+      "what": "A broad flight of ten steps up to it, with stone cheeks.",
+      "triangles": 300
+    }
+  ],
+  "refs": [
+    "bramblepost/assets/m5-front.glb",
+    "bramblepost/assets/m5-hand.glb",
+    "bramblepost/assets/m5-wall-high.glb",
+    "bramblepost/assets/m5-wall-long.glb",
+    "bramblepost/assets/m5-wall-low.glb",
+    "bramblepost/assets/m5-wall-end.glb",
+    "bramblepost/assets/m5-pillar.glb",
+    "bramblepost/assets/m5-arch.glb",
+    "bramblepost/assets/m5-floor.glb",
+    "bramblepost/assets/m5-gallery.glb",
+    "bramblepost/assets/m5-stairs.glb",
+    "art-tool/models/style-house.jpg",
+    "art-tool/models/style-courier.jpg",
+    "art-tool/models/style-village.jpg"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "game": "bramblepost",
+  "thin": "5 cm",
+  "gap": "1 cm",
+  "what": "What fishermen, ferrymen and the sea left on the shore, in an open world adventure about delivering lost letters. THE LAND: the drowned coast, the third land: wide flats, sand and salt meadows where the sea comes and goes and has taken half a village. Silver grey driftwood, bleached planks, warm yellow sand, sandstone in soft layers, turquoise shutters faded by salt, rust, rope, shells, weed. Light and airy, a little sad, a little funny; the same hand, roundness and paint as the samples. Whatever stands in the sea is wet, dark and green with weed up to 1.6 m above the foot of the model. refs/style-village.jpg shows accepted houses of the first land. STYLE: refs/style-house.jpg and refs/style-courier.jpg are the accepted samples of this game. Everything you make stands beside them and must look as if the same artist made it on the same day: rounded, sculpted, hand-painted, storybook warm; light from above left and soft shade in the hollows painted in; large calm shapes first, then a few well placed details; saturated but never neon colours. TIME: other people wait for this computer. No call of Blender may take longer than 3 minutes: numpy instead of Python loops over pixels, bake at the final size with few samples, build one model per call where you can. USE OF THE TEXTURE: the set has one 1024 x 1024 picture for many square metres, so do NOT unwrap every wall once for itself: that gives blurred walls. Work as studios do with a trim sheet: paint a few excellent pieces of material (listed below) and let many faces of all models of the set use the same pieces, turned, mirrored and shifted so that no repetition is noticed. Whatever a player can stand beside must have at least 70 pixels per metre. Soft shade that belongs to one place (under eaves, at the foot of a wall) comes from pieces painted with that shade in them. Pieces to paint: bleached planks, driftwood, wet weedy wood, rope, net (as painted, solid cloth with knots, no holes), cork and glass floats, rusty iron, faded turquoise, coral and cream paint, gold for the cap of tidepost. The game shrinks this picture to 512 x 512: judge your renders with it at that size. Lessons from the first land: no roof, wall or crown may look chopped straight; paint in calm patches, not in many sharp lines; stems and posts have at least five sides; pieces of a masonry pattern never end in a hard straight cut, use corner stones; a room one can enter has a ceiling.",
+  "size": "Seen from 1 to 60 metres; the player stands right beside them. Jetty and wreck are walked on.",
+  "keep": "- The reference .glb files show role, size, origin and direction of every model: keep the direction and the places of everything that is named in the list EXACTLY as they are there (some do not look towards -Y; follow the reference). The rules of the game walk, climb and bump on simple boxes that follow the outside of the old shapes: flat tops stay flat and at the same height within 5 cm, walls stay where they are within 10 cm. What goes into the ground in the reference goes equally deep and is open underneath.\n- No transparency anywhere: leaves, ivy and grass are solid shapes with painted detail. One material for the whole set, named 'set', besides the lit panes where they are named.\n- The mesh of every file is named 'hard'.\n- jetty is set end to end with others: its ends match.\n- Rowboat: the rowlocks stay at (0.84, 0.84, 0.1) and (-0.84, 0.84, 0.1) of the reference; oar: the origin is where it lies in the rowlock.",
+  "models": [
+    {
+      "name": "m3-jetty",
+      "what": "Eight metres of a crooked jetty: a level deck, six posts with rope and weed.",
+      "triangles": 420,
+      "far": "one simple closed shell of at most 50 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m3-rowboat",
+      "what": "A small broad rowing boat, turquoise outside, two benches, a coil of rope; one looks into it.",
+      "triangles": 480
+    },
+    {
+      "name": "m3-oar",
+      "what": "One of its oars.",
+      "triangles": 60
+    },
+    {
+      "name": "m3-wreck",
+      "what": "The wreck of a mail ship half buried in sand: curved ribs, a piece of the hull with a faded painted horn, a broken mast.",
+      "triangles": 1100,
+      "far": "one simple closed shell of at most 90 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m3-net",
+      "what": "A fishing net hung to dry between two posts, sagging, with floats.",
+      "triangles": 380
+    },
+    {
+      "name": "m3-roll",
+      "what": "A rolled up net with floats on the ground.",
+      "triangles": 180
+    },
+    {
+      "name": "m3-buoy",
+      "what": "A fat striped buoy with a little bell cage, coral and cream.",
+      "triangles": 260
+    },
+    {
+      "name": "m3-trap",
+      "what": "A lobster trap of bent wood, with rope.",
+      "triangles": 180
+    },
+    {
+      "name": "m3-stake",
+      "what": "A leaning, weathered stake with a rope end.",
+      "triangles": 70
+    },
+    {
+      "name": "m3-tidepost",
+      "what": "The tide post that calls the sea: a carved post on a stone foot, wave rings, a clear ring at 1.6 m, a golden cap.",
+      "triangles": 420
+    }
+  ],
+  "refs": [
+    "bramblepost/assets/m3-jetty.glb",
+    "bramblepost/assets/m3-rowboat.glb",
+    "bramblepost/assets/m3-oar.glb",
+    "bramblepost/assets/m3-wreck.glb",
+    "bramblepost/assets/m3-net.glb",
+    "bramblepost/assets/m3-roll.glb",
+    "bramblepost/assets/m3-buoy.glb",
+    "bramblepost/assets/m3-trap.glb",
+    "bramblepost/assets/m3-stake.glb",
+    "bramblepost/assets/m3-tidepost.glb",
+    "art-tool/models/style-house.jpg",
+    "art-tool/models/style-courier.jpg",
+    "art-tool/models/style-village.jpg"
+  ]
+}

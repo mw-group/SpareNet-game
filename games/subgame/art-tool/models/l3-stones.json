@@ -1,0 +1,73 @@
+{
+  "game": "bramblepost",
+  "thin": "5 cm",
+  "gap": "1 cm",
+  "what": "Sandstone, walls, shells and driftwood of a coast, in an open world adventure about delivering lost letters. THE LAND: the drowned coast, the third land: wide flats, sand and salt meadows where the sea comes and goes and has taken half a village. Silver grey driftwood, bleached planks, warm yellow sand, sandstone in soft layers, turquoise shutters faded by salt, rust, rope, shells, weed. Light and airy, a little sad, a little funny; the same hand, roundness and paint as the samples. Whatever stands in the sea is wet, dark and green with weed up to 1.6 m above the foot of the model. refs/style-village.jpg shows accepted houses of the first land. STYLE: refs/style-house.jpg and refs/style-courier.jpg are the accepted samples of this game. Everything you make stands beside them and must look as if the same artist made it on the same day: rounded, sculpted, hand-painted, storybook warm; light from above left and soft shade in the hollows painted in; large calm shapes first, then a few well placed details; saturated but never neon colours. TIME: other people wait for this computer. No call of Blender may take longer than 3 minutes: numpy instead of Python loops over pixels, bake at the final size with few samples, build one model per call where you can. USE OF THE TEXTURE: the set has one 1024 x 1024 picture for many square metres, so do NOT unwrap every wall once for itself: that gives blurred walls. Work as studios do with a trim sheet: paint a few excellent pieces of material (listed below) and let many faces of all models of the set use the same pieces, turned, mirrored and shifted so that no repetition is noticed. Whatever a player can stand beside must have at least 70 pixels per metre. Soft shade that belongs to one place (under eaves, at the foot of a wall) comes from pieces painted with that shade in them. Pieces to paint: wind carved sandstone in soft bands (sunlit, shaded, wet with weed), masonry of sandstone blocks (plain, broken top, wet foot), shells, pearl, silver driftwood. The game shrinks this picture to 512 x 512: judge your renders with it at that size. Lessons from the first land: no roof, wall or crown may look chopped straight; paint in calm patches, not in many sharp lines; stems and posts have at least five sides; pieces of a masonry pattern never end in a hard straight cut, use corner stones; a room one can enter has a ceiling.",
+  "size": "The player, 1.7 m tall, walks right up to these things, and sees them up to 200 metres away. Everything must stay calm when the camera moves: nothing thin or busy that breaks into dancing pixels from afar. Stacks and walls are climbed. Shells stand in large numbers.",
+  "keep": "- The reference .glb files show role, size, origin and direction of every model: keep the direction and the places of everything that is named in the list EXACTLY as they are there (some do not look towards -Y; follow the reference). The rules of the game walk, climb and bump on simple boxes that follow the outside of the old shapes: flat tops stay flat and at the same height within 5 cm, walls stay where they are within 10 cm. What goes into the ground in the reference goes equally deep and is open underneath.\n- No transparency anywhere: leaves, ivy and grass are solid shapes with painted detail. One material for the whole set, named 'set', besides the lit panes where they are named.\n- The mesh of every file is named 'hard'.",
+  "models": [
+    {
+      "name": "m3-stack-a",
+      "what": "A sandstone stack of 3 m, narrow in the waist like an hourglass, carved by wind and water.",
+      "triangles": 170,
+      "far": "one simple closed shell of at most 24 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m3-stack-b",
+      "what": "A mighty stack of 6.4 m with an overhanging head and a tuft of dune grass on top.",
+      "triangles": 300,
+      "far": "one simple closed shell of at most 40 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m3-stack-c",
+      "what": "A low sandstone lump in two layers.",
+      "triangles": 80
+    },
+    {
+      "name": "m3-wall-long",
+      "what": "A long ruined wall of pale sandstone, one mass, with a naturally broken, walkable top.",
+      "triangles": 520,
+      "far": "one simple closed shell of at most 50 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m3-wall-low",
+      "what": "A low piece of it.",
+      "triangles": 320
+    },
+    {
+      "name": "m3-wall-end",
+      "what": "A tall end of it with the beginning of an arch.",
+      "triangles": 460,
+      "far": "one simple closed shell of at most 40 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m3-shells",
+      "what": "A few big sea shells in the sand, a scallop, a turret and a cockle.",
+      "triangles": 90
+    },
+    {
+      "name": "m3-snail",
+      "what": "A giant empty sea snail shell, knee high, pearly inside.",
+      "triangles": 240
+    },
+    {
+      "name": "m3-drift",
+      "what": "A big bleached driftwood trunk with a forked branch.",
+      "triangles": 90
+    }
+  ],
+  "refs": [
+    "bramblepost/assets/m3-stack-a.glb",
+    "bramblepost/assets/m3-stack-b.glb",
+    "bramblepost/assets/m3-stack-c.glb",
+    "bramblepost/assets/m3-wall-long.glb",
+    "bramblepost/assets/m3-wall-low.glb",
+    "bramblepost/assets/m3-wall-end.glb",
+    "bramblepost/assets/m3-shells.glb",
+    "bramblepost/assets/m3-snail.glb",
+    "bramblepost/assets/m3-drift.glb",
+    "art-tool/models/style-house.jpg",
+    "art-tool/models/style-courier.jpg",
+    "art-tool/models/style-village.jpg"
+  ]
+}

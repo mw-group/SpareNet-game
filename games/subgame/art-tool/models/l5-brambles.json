@@ -1,0 +1,67 @@
+{
+  "game": "bramblepost",
+  "thin": "4 cm",
+  "gap": "2 cm",
+  "what": "The brambles and trees of the heart of the brambles, in an open world adventure about delivering lost letters. THE LAND: the heart of the brambles, the last land: the great head post office of the realm, in ruins, drowned in letters nobody delivered, held by brambles. Cream paper, wine red, dull brass, pale rose stone, dusty rose earth, evening light. Solemn and beautiful, more melancholy than frightening; the same hand, roundness and paint as the samples. Bright gold is only the wax of m5-letter. STYLE: refs/style-house.jpg and refs/style-courier.jpg are the accepted samples of this game. Everything you make stands beside them and must look as if the same artist made it on the same day: rounded, sculpted, hand-painted, storybook warm; light from above left and soft shade in the hollows painted in; large calm shapes first, then a few well placed details; saturated but never neon colours. TIME: other people wait for this computer. No call of Blender may take longer than 3 minutes: numpy instead of Python loops over pixels, bake at the final size with few samples, build one model per call where you can. Stems are round and living, at least six-sided, they swell, thin and twist in smooth arcs; bark in long twisting ridges, plum purple to wine red, dusty rose thorns like curved claws with a broad base, open round roses. Crowns are round, plump, lopsided clouds of leaves from every side and from below. USE OF THE TEXTURE: one 1024 x 1024 picture for the set, shared by all: bark, leaves in dusty rose and rust, roses, petals, grass.",
+  "size": "Up to 100 trees and 20 roots round the player at once; the numbers of triangles must be kept. Seen from 1 to 200 metres.",
+  "keep": "- The reference .glb files show role, size, origin and direction of every model: keep the direction and the places of everything that is named in the list EXACTLY as they are there (some do not look towards -Y; follow the reference). The rules of the game walk, climb and bump on simple boxes that follow the outside of the old shapes: flat tops stay flat and at the same height within 5 cm, walls stay where they are within 10 cm. What goes into the ground in the reference goes equally deep and is open underneath.\n- No transparency anywhere: leaves, ivy and grass are solid shapes with painted detail. One material for the whole set, named 'set', besides the lit panes where they are named.\n- The mesh of every file is named 'hard'.\n- The roots are walls and gates of the game: they fill the same space as in the reference; root-a leaves the same way free, root-c is closed.\n- oldest is only seen from far away, 34 m wide and 47 m high.\n- Grass may have single sheets (double sided material).",
+  "models": [
+    {
+      "name": "m5-tree",
+      "what": "A young tree with dusty rose leaves, bent by brambles that have grown round its trunk.",
+      "triangles": 250,
+      "far": "one simple closed shell of at most 32 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m5-sapling",
+      "what": "A sapling with a few rose leaves.",
+      "triangles": 80
+    },
+    {
+      "name": "m5-grass",
+      "what": "A tuft of dry rose brown grass.",
+      "triangles": 40
+    },
+    {
+      "name": "m5-root-a",
+      "what": "A giant vine that arches over the way like a gate, a thinner one wound round it, thorns, roses at the top.",
+      "triangles": 760,
+      "far": "one simple closed shell of at most 90 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m5-root-b",
+      "what": "A giant vine that rises out of the ground and coils up into a hook, 8 m high.",
+      "triangles": 260,
+      "far": "one simple closed shell of at most 40 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m5-root-c",
+      "what": "A closed wall of thick, woven vines, 7 m wide.",
+      "triangles": 640,
+      "far": "one simple closed shell of at most 60 triangles with the same outline and average colours, painted from a small corner of the SAME shared texture; the change at 60 metres must not be noticed."
+    },
+    {
+      "name": "m5-oldest",
+      "what": "The oldest bramble, on the horizon: a colossal knot of vines that rises like a tower or a hand towards the sky, roses as big as houses.",
+      "triangles": 1100
+    },
+    {
+      "name": "m5-rose",
+      "what": "A single wild rose, the thing one plants and finds: a strong bent stem, three leaves, one large, open rose. Seen close up.",
+      "triangles": 210
+    }
+  ],
+  "refs": [
+    "bramblepost/assets/m5-tree.glb",
+    "bramblepost/assets/m5-sapling.glb",
+    "bramblepost/assets/m5-grass.glb",
+    "bramblepost/assets/m5-root-a.glb",
+    "bramblepost/assets/m5-root-b.glb",
+    "bramblepost/assets/m5-root-c.glb",
+    "bramblepost/assets/m5-oldest.glb",
+    "bramblepost/assets/m5-rose.glb",
+    "art-tool/models/style-house.jpg",
+    "art-tool/models/style-courier.jpg",
+    "art-tool/models/style-village.jpg"
+  ]
+}
