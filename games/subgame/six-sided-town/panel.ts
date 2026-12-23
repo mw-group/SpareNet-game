@@ -1,9 +1,16 @@
-// Buttons, plates and words for finger, mouse and keys. One press goes to one thing only: the newest panel
-// that is open gets it first, so nothing below a menu reacts.
+// Buttons, plates, pictures and words for finger, mouse and keys. One press goes to one thing only: the newest
+// panel that is open gets it first, so nothing below a menu reacts. skin.ts says what the plates look like.
 import type { Actor, Color, Ctx } from '../../../engine/api/core';
+import { fx, type Fx } from '../../../engine/api/fx';
+import { skin, type Skin } from '../../../engine/api/skin';
 import { PAL } from './look';
+import { GILT, LABEL, SHADE, STYLE, type Letters } from './skin';
 
-export interface Button { x: number; y: number; w: number; h: number; fn: () => void; box: Actor; on: boolean }
+export interface Button { x: number; y: number; w: number; h: number; fn: () => void; parts: Actor[]; on: boolean }
+
+let sk: Skin;
+/** Every scene puts on its own plates first. Returns the particles of the scene. */
+export function dress(ctx: Ctx, layer = 30): Fx { sk = skin(ctx, STYLE); return fx(ctx, { layer, limit: 360 }); }
 
 export class Panel {
   readonly all: Actor[] = [];
@@ -12,24 +19,35 @@ export class Panel {
   private at = -1;
   private wait = 0;
   open = true;
+  /** The button that keys begin with. */
+  first = 0;
   constructor(protected ctx: Ctx, readonly base = 50, delay = 0.2) { this.wait = delay; }
   keep<T extends Actor>(a: T): T { this.all.push(a); return a; }
+  /** A flat colour: shades, lines and the zones of a gauge. */
   plate(x: number, y: number, width: number, height: number, color: Color, radius = 14, up = 0): Actor { return this.keep(this.ctx.world.spawn({ x, y, shape: { kind: 'rect', width, height, color, radius }, layer: this.base + up })); }
+  /** A painted plate, named in STYLE.panels. */
+  board(x: number, y: number, width: number, height: number, style = 'panel', up = 0): Actor { return this.keep(sk.panel({ x, y, width, height, style, layer: this.base + up })); }
   dot(x: number, y: number, radius: number, color: Color, up = 3): Actor { return this.keep(this.ctx.world.spawn({ x, y, shape: { kind: 'circle', radius, color }, layer: this.base + up })); }
-  text(x: number, y: number, text: string, size: number, color: Color = PAL.paper, align: 'left' | 'center' | 'right' = 'center', width?: number): Actor {
-    const a = this.keep(this.ctx.world.spawn({ x, y, text: { text, size, color, width }, layer: this.base + 5 }));
+  picture(x: number, y: number, image: string, size: number, up = 4): Actor { return this.keep(this.ctx.world.spawn({ x, y, image, size: { width: size, height: size }, layer: this.base + up })); }
+  text(x: number, y: number, text: string, size: number, color: Color = PAL.paper, align: 'left' | 'center' | 'right' = 'center', width?: number, more: Letters = {}): Actor {
+    const a = this.keep(this.ctx.world.spawn({ x, y, text: { text, size, color, width, align, font: 'text', shadow: SHADE, ...more }, layer: this.base + 5 }));
     if (align !== 'center') a.x += (align === 'left' ? 1 : -1) * a.width / 2;
     return a;
   }
-  star(x: number, y: number, r: number, lit: boolean): void {
-    // Two squares and a disc make a small eight-pointed star.
-    const c = lit ? PAL.gold : '#4a5876';
-    for (const angle of [0, 45]) this.keep(this.ctx.world.spawn({ x, y, shape: { kind: 'rect', width: r * 1.5, height: r * 1.5, color: c, radius: r * 0.25 }, layer: this.base + 4 })).angle = angle;
-    if (lit) this.dot(x - r * 0.25, y + r * 0.25, r * 0.3, '#fff3c4', 5);
+  /** New words in place of `old`, a little smaller where they would not fit into `room`. */
+  swap(old: Actor | null, x: number, y: number, text: string, size: number, color: Color, room: number): Actor {
+    if (old) { this.all.splice(this.all.indexOf(old), 1); old.kill(); }
+    const a = this.text(x, y, text, size, color);
+    a.scaleX = a.scaleY = Math.min(1, room / a.width);
+    return a;
   }
-  button(x: number, y: number, w: number, h: number, color: Color, fn: () => void, label = '', size = 26): Button {
-    const b: Button = { x, y, w, h, fn, on: true, box: this.plate(x, y, w, h, color, Math.min(16, h / 3), 2) };
-    if (label) this.text(x, y, label, size);
+  /** Big letters in the hand of the game. */
+  title(x: number, y: number, text: string, size: number, more: Letters = {}): Actor { return this.text(x, y, text, size, PAL.paper, 'center', undefined, { font: 'title', ...GILT, ...more }); }
+  star(x: number, y: number, r: number, lit: boolean): Actor { const a = this.picture(x, y, 'star', r * 2.5); a.alpha = lit ? 1 : 0.22; return a; }
+  /** `kind` is a plate of STYLE.panels. */
+  button(x: number, y: number, w: number, h: number, kind: string, fn: () => void, label = '', size = 28): Button {
+    const b: Button = { x, y, w, h, fn, on: true, parts: [this.board(x, y, w, h, kind, 2)] };
+    if (label) b.parts.push(this.text(x, y + 1, label, size, PAL.paper, 'center', undefined, { ...LABEL, outline: { color: kind === 'main' ? PAL.mainInk : PAL.ink, width: 4 } }));
     this.buttons.push(b);
     return b;
   }
@@ -38,8 +56,13 @@ export class Panel {
     if (!this.open || this.wait > 0) return false;
     const b = this.buttons.find((q) => q.on && Math.abs(x - q.x) <= q.w / 2 + 3 && Math.abs(y - q.y) <= q.h / 2 + 3);
     if (!b) return false;
-    b.fn();
+    this.push(b);
     return true;
+  }
+  /** The plate gives a little under the finger. */
+  private push(b: Button): void {
+    for (const a of b.parts) { a.scaleX = a.scaleY = 0.94; void a.tween({ scaleX: 1, scaleY: 1 }, 0.18, 'out'); }
+    b.fn();
   }
   /** Arrow keys walk over the buttons, Enter presses one. For menus only. */
   keys(): void {
@@ -48,7 +71,7 @@ export class Panel {
     if (!list.length) return;
     if (dx || dy) {
       const from = list[this.at];
-      if (!from) this.at = 0;
+      if (!from) this.at = Math.min(this.first, list.length - 1);
       else {
         let best = -1, far = 1e9;
         list.forEach((b, i) => { const x = b.x - from.x, y = b.y - from.y, ahead = x * dx + y * dy, side = Math.abs(x * dy) + Math.abs(y * dx); if (ahead > 5 && ahead + side * 2 < far) { far = ahead + side * 2; best = i; } });
@@ -56,9 +79,9 @@ export class Panel {
       }
       const b = list[this.at];
       this.frame?.kill();
-      this.frame = this.plate(b.x, b.y, b.w + 10, b.h + 10, PAL.gold, Math.min(20, b.h / 3 + 5), 1);
+      this.frame = this.board(b.x, b.y, b.w + 12, b.h + 12, 'mark', 1);
     }
-    if (input.pressed('ok')) (list[this.at] ?? list[0]).fn();
+    if (input.pressed('ok')) this.push(list[this.at] ?? list[Math.min(this.first, list.length - 1)]);
   }
   update(dt: number): void { this.wait -= dt; }
   close(): void { this.open = false; this.frame = null; for (const a of this.all) a.kill(); }

@@ -1,9 +1,11 @@
 // One town: fingers and keys go to the rules, the globe shows what the rules did.
 import type { Actor, Ctx } from '../../../engine/api/core';
+import type { Fx } from '../../../engine/api/fx';
+import { STAR } from './effects';
 import { Globe } from './globe';
 import { LEVELS, marks, starsFor } from './levels';
 import { H, PAL, W } from './look';
-import { Panel } from './panel';
+import { Panel, dress } from './panel';
 import { NORMALS, Town, minus, type V } from './rules';
 import type { Frame } from './space';
 import { TEXT, langOf, type Words } from './text';
@@ -22,7 +24,8 @@ export class Play {
   private words: Words;
   private bar: Panel;
   private count: Actor;
-  private stars: Actor[][] = [];
+  private stars: Actor[] = [];
+  private fire: Fx;
   private note: Actor;
   private plate: Actor;
   private noteLeft = 0;
@@ -41,30 +44,27 @@ export class Play {
   constructor(private ctx: Ctx, private level: number, help = false) {
     const w = (this.words = TEXT[langOf(ctx)]), def = LEVELS[level];
     this.town = new Town(def);
-    this.globe = new Globe(ctx, this.town, def.size, Math.floor(level / 6));
+    this.fire = dress(ctx);
+    this.globe = new Globe(ctx, this.town, def.size, Math.floor(level / 6), this.fire);
     ctx.audio.music('town', { volume: 0.4 });
     ctx.platform.event('level_start', { level: level + 1 });
     const b = (this.bar = new Panel(ctx, 38, 0)), top = H / 2 - 52;
-    b.plate(-50, top, 400, 76, PAL.bar, 22);
-    b.dot(-206, top, 27, PAL.side, 1); b.text(-206, top, String(level + 1), 28);
-    b.text(-118, top + 17, w.steps, 17, PAL.dim);
-    this.count = b.text(-118, top - 12, '0', 34);
+    b.board(-48, top, 408, 78, 'plaque');
+    b.dot(-210, top, 25, PAL.main, 1); b.text(-210, top, String(level + 1), 27, PAL.paper, 'center', undefined, { font: 'number' });
+    b.text(-126, top + 20, w.steps, 18, PAL.dim);
+    this.count = b.title(-126, top - 11, '0', 34, { font: 'number' });
     marks(level).forEach((m, i) => {
-      const x = -30 + i * 78, before = b.all.length;
-      b.star(x, top + 13, 13, true);
-      this.stars.push(b.all.slice(before));
-      b.text(x, top - 20, `≤${m}`, 18, PAL.dim);
+      const x = -36 + i * 76;
+      this.stars.push(b.star(x, top + 11, 15, true));
+      b.text(x, top - 22, `≤${m}`, 18, PAL.dim);
     });
-    b.button(W / 2 - 50, top, 80, 76, PAL.bar, () => this.pause());
-    for (const d of [-9, 9]) b.plate(W / 2 - 50 + d, top, 8, 28, PAL.paper, 3, 5);
+    b.button(W / 2 - 50, top, 76, 78, 'plaque', () => this.pause());
+    for (const d of [-9, 9]) b.plate(W / 2 - 50 + d, top, 8, 28, '#ffe3a6', 3, 5);
     // Undo, look round, start over.
     const low = -H / 2 + 62;
-    b.button(-150, low, 124, 84, PAL.side, () => this.undo(), '↶', 46);
-    b.button(0, low, 124, 84, PAL.side, () => this.look());
-    b.plate(0, low, 58, 34, PAL.paper, 17, 4); b.dot(0, low, 13, PAL.ink, 5); b.dot(4, low + 4, 4, PAL.paper, 6);
-    b.button(150, low, 124, 84, PAL.side, () => this.again(), '↻', 46);
-    this.plate = b.plate(0, H / 2 - 128, 516, 52, PAL.bar, 18);
-    this.note = b.text(0, H / 2 - 128, ' ', 23, PAL.gold);
+    ([[-150, 'ic-undo', () => this.undo()], [0, 'ic-look', () => this.look()], [150, 'ic-again', () => this.again()]] as [number, string, () => void][]).forEach(([x, name, fn]) => { const q = b.button(x, low, 130, 84, 'side', fn); q.parts.push(b.picture(x, low + 1, name, 54)); });
+    this.plate = b.board(0, H / 2 - 130, 516, 56, 'plaque');
+    this.note = b.text(0, H / 2 - 129, ' ', 24, PAL.gold);
     this.say('');
     if (help) { this.helped = true; const all = [...def.answer].map(Number); this.script = all.slice(0, Math.ceil(all.length / 2)); }
     else if (w.hints[level + 1]) this.say(w.hints[level + 1], 14);
@@ -72,8 +72,9 @@ export class Play {
 
   private say(text: string, seconds = 0): void {
     this.noteLeft = seconds;
-    this.plate.visible = this.note.visible = !!text;
-    if (text) this.note.setText(text);
+    this.plate.visible = !!text;
+    this.note = this.bar.swap(this.note, 0, H / 2 - 129, text || ' ', 24, PAL.gold, 470);
+    this.note.visible = !!text;
   }
   private tap(): void { this.ctx.audio.play('tap', { volume: 0.7 }); }
 
@@ -158,7 +159,7 @@ export class Play {
   }
   private show(): void {
     this.count.setText(String(this.town.steps));
-    marks(this.level).forEach((m, i) => { for (const a of this.stars[i]) a.alpha = this.town.steps <= m ? 1 : 0.18; });
+    marks(this.level).forEach((m, i) => { this.stars[i].alpha = this.town.steps <= m ? 1 : 0.22; });
   }
 
   private undo(): void {
@@ -179,12 +180,14 @@ export class Play {
   pause(): void {
     const { ctx, words: w, level } = this, m = (this.menu = new Panel(ctx));
     this.tap();
-    m.plate(0, 0, W * 3, H * 2, '#2a2350b8', 0);
-    m.text(0, 220, w.pause, 46);
-    m.button(0, 115, 380, 76, PAL.main, () => { this.tap(); m.close(); this.menu = null; this.from = null; }, w.resume, 30);
-    m.button(0, 22, 380, 68, PAL.side, () => this.again(), w.retry);
-    m.button(0, -66, 380, 68, PAL.side, () => { this.tap(); ctx.goto('map'); }, w.home);
-    if (ctx.platform.ads.rewardReady) m.button(0, -166, 380, 68, '#2f7f7a', async () => {
+    const ad = ctx.platform.ads.rewardReady;
+    m.plate(0, 0, W * 3, H * 2, '#17102eb0', 0);
+    m.board(0, ad ? 38 : 82, 500, ad ? 556 : 456);
+    m.title(0, 236, w.pause, 50);
+    m.button(0, 138, 390, 80, 'main', () => { this.tap(); m.close(); this.menu = null; this.from = null; }, w.resume, 30);
+    m.button(0, 46, 390, 74, 'side', () => this.again(), w.retry);
+    m.button(0, -40, 390, 74, 'side', () => { this.tap(); ctx.goto('map'); }, w.home);
+    if (ad) m.button(0, -140, 390, 74, 'main', async () => {
       m.open = false;
       const seen = await ctx.platform.ads.reward();
       m.open = true;
@@ -212,13 +215,16 @@ export class Play {
     ctx.platform.event('level_complete', { level: level + 1, score: town.steps });
     await ctx.platform.ads.break();
     const last = level + 1 >= LEVELS.length, y = -H / 2 + 186;
-    m.plate(0, H / 2 - 104, 500, 176, PAL.bar, 30);
-    m.text(0, H / 2 - 52, last ? w.end : town.steps === least ? w.perfect : w.done, 28, PAL.gold);
-    for (let i = 0; i < 3; i++) m.star(-172 + i * 58, H / 2 - 120, i === 1 ? 25 : 20, i < stars);
-    m.text(84, H / 2 - 104, `${w.steps} ${town.steps}`, 32);
-    m.text(84, H / 2 - 146, better && before && !this.helped ? w.newBest : `${w.fewest} ${least}${before ? `   ${w.best} ${before}` : ''}`, 20, PAL.dim);
-    if (!last) m.button(0, y, 380, 78, PAL.main, () => { this.tap(); ctx.goto('play', { level: level + 1 }); }, w.next, 30);
-    m.button(-100, y - 92, 180, 68, last ? PAL.main : PAL.side, () => this.again(), w.retry, 23);
-    m.button(100, y - 92, 180, 68, PAL.side, () => { this.tap(); ctx.goto('map'); }, w.home, 23);
+    m.board(0, H / 2 - 126, 516, 226);
+    m.title(0, H / 2 - 66, last ? w.end : town.steps === least ? w.perfect : w.done, 32);
+    for (let i = 0; i < 3; i++) {
+      const x = -168 + i * 62, sy = H / 2 - 138, a = m.star(x, sy, i === 1 ? 27 : 22, false);
+      if (i < stars) ctx.time.after(0.3 + i * 0.28, () => { if (!a.alive) return; a.alpha = 1; a.scaleX = a.scaleY = 1.7; void a.tween({ scaleX: 1, scaleY: 1 }, 0.25, 'out'); this.fire.burst(STAR, x, sy, { layer: 58 }); });
+    }
+    m.text(96, H / 2 - 122, `${w.steps} ${town.steps}`, 32);
+    m.text(96, H / 2 - 164, better && before && !this.helped ? w.newBest : `${w.fewest} ${least}${before ? `   ${w.best} ${before}` : ''}`, 20, PAL.dim);
+    if (!last) m.button(0, y, 390, 80, 'main', () => { this.tap(); ctx.goto('play', { level: level + 1 }); }, w.next, 30);
+    m.button(-100, y - 92, 190, 74, last ? 'main' : 'side', () => this.again(), w.retry, 23);
+    m.button(100, y - 92, 190, 74, 'side', () => { this.tap(); ctx.goto('map'); }, w.home, 23);
   }
 }

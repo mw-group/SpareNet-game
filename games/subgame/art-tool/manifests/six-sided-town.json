@@ -1,6 +1,160 @@
 {
   "style": "",
   "items": [
-    {"name":"cover","file":"cover.png","size":[1280,720],"prompt":"A small toy cube planet floating in a clear blue sky with soft white clouds, seen from one corner so that three sides show, each side a square grid of tiles: the top side meadow green, one side sandy yellow, one side pink. On the green side a tiny postman in a blue uniform and blue cap pushes a brown parcel with a red ribbon over the edge towards the yellow side; round trees stand up from the green side, cactuses stick out sideways from the yellow side, cherry trees stick out sideways from the pink side; a red balloon on a string marks a red doormat. Calm empty sky in the upper left for a title. Soft rounded toy-like 3D shapes, clear bright light, no text, no letters, no logo, no border. Original design.","transparent":false,"plain":true}
+    {
+      "name": "cover",
+      "file": "cover.png",
+      "size": [
+        1280,
+        720
+      ],
+      "prompt": "A small toy cube planet floating in a clear blue sky with soft white clouds, seen from one corner so that three sides show, each side a square grid of tiles: the top side meadow green, one side sandy yellow, one side pink. On the green side a tiny postman in a blue uniform and blue cap pushes a brown parcel with a red ribbon over the edge towards the yellow side; round trees stand up from the green side, cactuses stick out sideways from the yellow side, cherry trees stick out sideways from the pink side; a red balloon on a string marks a red doormat. Calm empty sky in the upper left for a title. Soft rounded toy-like 3D shapes, clear bright light, no text, no letters, no logo, no border. Original design.",
+      "transparent": false,
+      "plain": true
+    },
+    {
+      "name": "btn-main",
+      "file": "assets/img/btn-main.png",
+      "size": [
+        340,
+        76
+      ],
+      "plain": true,
+      "prompt": "A long low button plate of glossy red post box enamel (#d9443c, deeper below), gently domed, a rounded brass rim with one small round screw at each corner, a long soft reflection along the upper edge. Hand-painted storybook game interface art, real material with fine brush texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+      "skin": [
+        34,
+        26,
+        34,
+        26
+      ]
+    },
+    {
+      "name": "btn-side",
+      "file": "assets/img/btn-side.png",
+      "size": [
+        340,
+        76
+      ],
+      "plain": true,
+      "prompt": "A long low button plate of glossy violet enamel (#5a489e, deeper below), gently domed, a rounded brass rim with one small round screw at each corner, a long soft reflection along the upper edge. Hand-painted storybook game interface art, real material with fine brush texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+      "skin": [
+        34,
+        26,
+        34,
+        26
+      ]
+    },
+    {
+      "name": "tile",
+      "file": "assets/img/tile.png",
+      "size": [
+        108,
+        108
+      ],
+      "plain": true,
+      "prompt": "A square blank postage stamp of thick cream paper with small round perforations along all four edges, a thin plain violet line as a frame inside the edge, the middle plain and empty. Hand-painted storybook game interface art, real material with fine brush texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+      "skin": [
+        18,
+        18,
+        18,
+        18
+      ],
+      "density": 3
+    },
+    {
+      "name": "panel",
+      "file": "assets/img/panel.png",
+      "size": [
+        480,
+        480
+      ],
+      "plain": true,
+      "prompt": "A square panel of dark violet felt (#322a5e), very calm and plain in the middle, framed all round by a flat band of brown kraft paper with a red and blue slanted airmail stripe pattern, one brass paper fastener at each corner. Hand-painted storybook game interface art, real material with fine brush texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+      "skin": [
+        54,
+        54,
+        54,
+        54
+      ],
+      "density": 2
+    },
+    {
+      "name": "plaque",
+      "file": "assets/img/plaque.png",
+      "size": [
+        200,
+        64
+      ],
+      "plain": true,
+      "prompt": "A small long street sign plate of dark violet enamel (#2c2455), rounded corners, a thin brass rim, very calm and plain in the middle. Hand-painted storybook game interface art, real material with fine brush texture, soft light from above. Original design. Only this object, no text, no letters, no writing, no people, no animals, no scenery, no logo.",
+      "skin": [
+        22,
+        20,
+        22,
+        20
+      ]
+    },
+    {
+      "name": "star",
+      "file": "assets/img/star.png",
+      "size": [
+        56,
+        56
+      ],
+      "plain": true,
+      "prompt": "One golden seal of shining foil in the shape of a five-pointed star with rounded points, a small embossed ring in its middle. Hand-painted storybook game icon, rounded friendly shape, fine brush texture, clear at small size. Original design. Only this object on a transparent background, no text, no letters, no people, no scenery, no frame."
+    },
+    {
+      "name": "ic-undo",
+      "file": "assets/img/ic-undo.png",
+      "size": [
+        56,
+        56
+      ],
+      "plain": true,
+      "prompt": "One thick rounded arrow of cream enamel with a brass edge that bends back to the left in a half circle. Hand-painted storybook game icon, rounded friendly shape, fine brush texture, clear at small size. Original design. Only this object on a transparent background, no text, no letters, no people, no scenery, no frame."
+    },
+    {
+      "name": "ic-again",
+      "file": "assets/img/ic-again.png",
+      "size": [
+        56,
+        56
+      ],
+      "plain": true,
+      "prompt": "One thick rounded arrow of cream enamel with a brass edge that runs round in an almost closed circle. Hand-painted storybook game icon, rounded friendly shape, fine brush texture, clear at small size. Original design. Only this object on a transparent background, no text, no letters, no people, no scenery, no frame."
+    },
+    {
+      "name": "ic-look",
+      "file": "assets/img/ic-look.png",
+      "size": [
+        56,
+        56
+      ],
+      "plain": true,
+      "prompt": "One small brass telescope with cream bands, pointing to the upper right. Hand-painted storybook game icon, rounded friendly shape, fine brush texture, clear at small size. Original design. Only this object on a transparent background, no text, no letters, no people, no scenery, no frame."
+    },
+    {
+      "name": "ic-parcel",
+      "file": "assets/img/ic-parcel.png",
+      "size": [
+        56,
+        56
+      ],
+      "plain": true,
+      "prompt": "One small brown paper parcel tied with red string and a bow on top, seen a little from above. Hand-painted storybook game icon, rounded friendly shape, fine brush texture, clear at small size. Original design. Only this object on a transparent background, no text, no letters, no people, no scenery, no frame."
+    },
+    {
+      "name": "map-bg",
+      "file": "assets/img/map-bg.png",
+      "size": [
+        540,
+        960
+      ],
+      "transparent": false,
+      "plain": true,
+      "density": 2,
+      "prompt": "An open afternoon sky in a portrait picture: soft light blue above, warm peach near the bottom, big calm layered clouds along the left and right edges and at the bottom, a few very small floating islands far away. Hand-painted storybook game background, soft brushwork, calm and low in contrast so that buttons on top stay readable. Original design. No text, no letters, no people, no animals, no logo."
+    }
   ]
 }

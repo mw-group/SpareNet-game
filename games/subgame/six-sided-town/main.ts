@@ -5,12 +5,14 @@
 // look.ts every model, globe.ts the town on the screen, play.ts one level, panel.ts the buttons, text.ts the
 // words. make-levels.mjs draws towns, check-levels.mjs proves that each one can be solved.
 import { defineGame, type Ctx } from '../../../engine/api/core';
+import { AIR } from './effects';
 import { Globe } from './globe';
 import { LEVELS } from './levels';
-import { H, PAL, W } from './look';
-import { Panel } from './panel';
+import { H, MODELS, PAL, W } from './look';
+import { Panel, dress } from './panel';
 import { Play, loadSaved, openTowns } from './play';
 import { Town } from './rules';
+import { FONTS, IMAGES } from './skin';
 import { TEXT, langOf } from './text';
 
 let menu: Panel | null = null;
@@ -28,7 +30,7 @@ function menuStep(ctx: Ctx, dt: number): void {
 
 export default defineGame({
   screen: { width: W, height: H, orientation: 'portrait' },
-  assets: { sounds: Object.fromEntries(sfx.map((n) => [n, `sfx/${n}.wav`])), music: { town: 'sfx/town.wav' } },
+  assets: { images: IMAGES, models: MODELS, fonts: FONTS, sounds: Object.fromEntries(sfx.map((n) => [n, `sfx/${n}.wav`])), music: { town: 'sfx/town.wav' } },
   actions: {
     left: { kind: 'button', label: '←', keys: ['ArrowLeft', 'KeyA'] }, right: { kind: 'button', label: '→', keys: ['ArrowRight', 'KeyD'] },
     up: { kind: 'button', label: '↑', keys: ['ArrowUp', 'KeyW'] }, down: { kind: 'button', label: '↓', keys: ['ArrowDown', 'KeyS'] },
@@ -40,14 +42,15 @@ export default defineGame({
     title: {
       controls: 'none',
       enter(ctx: Ctx) {
-        const lang = langOf(ctx), w = TEXT[lang], size = lang === 'zh' ? 104 : lang === 'ja' ? 88 : 66, def = LEVELS[13];
+        const lang = langOf(ctx), w = TEXT[lang], size = lang === 'zh' ? 128 : lang === 'ja' ? 84 : 54, def = LEVELS[13], fire = dress(ctx, 20);
         ctx.audio.music('town', { volume: 0.4 });
-        globe = new Globe(ctx, new Town(def), def.size, 0);
+        globe = new Globe(ctx, new Town(def), def.size, 0, fire);
+        fire.emitter(AIR, { x: 0, y: 0, rate: 4, layer: 10 });
         const m = (menu = new Panel(ctx));
-        m.text(4, 351, w.title, size, PAL.ink); m.text(0, 355, w.title, size);
-        m.plate(0, 268, 460, 46, PAL.bar, 20); m.text(0, 268, w.subtitle, 23, PAL.gold);
-        m.button(0, -300, 330, 78, PAL.main, () => { ctx.audio.play('tap'); ctx.goto('map'); }, w.start, 34);
-        m.button(0, -394, 330, 68, PAL.side, () => { ctx.audio.play('tap'); ctx.platform.rank.show(); }, w.rank);
+        m.title(0, 362, w.title, size, { outline: { color: PAL.ink, width: 9 }, spacing: lang === 'zh' ? 5 : 0 });
+        m.board(0, 266, 450, 52, 'plaque'); m.text(0, 267, w.subtitle, 24, PAL.gold);
+        m.button(0, -304, 340, 80, 'main', () => { ctx.audio.play('tap'); ctx.goto('map'); }, w.start, 36);
+        m.button(0, -394, 340, 74, 'side', () => { ctx.audio.play('tap'); ctx.platform.rank.show(); }, w.rank);
       },
       update: menuStep,
       leave() { globe = null; menu = null; },
@@ -55,19 +58,25 @@ export default defineGame({
     map: {
       controls: 'none',
       enter(ctx: Ctx) {
-        const w = TEXT[langOf(ctx)], saved = loadSaved(ctx), open = openTowns(saved), colors = ['#5fae4a', '#c06ca0', '#3f8f96', '#6a55b5'];
+        const w = TEXT[langOf(ctx)], saved = loadSaved(ctx), open = openTowns(saved), fire = dress(ctx, 20), colors = ['#3f8f35', '#b0508c', '#22808a', '#5a45a5'];
         ctx.audio.music('town', { volume: 0.4 });
-        ctx.world.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: W * 4, height: H * 1.5, color: '#bfe3f7' }, layer: -5 });
+        ctx.world.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: W * 4, height: H * 1.5, color: '#bfe3f7' }, layer: -6 });
+        ctx.world.spawn({ x: 0, y: 0, image: 'map-bg', size: { width: W, height: H }, layer: -5 });
+        fire.emitter(AIR, { x: 0, y: 0, rate: 4 });
         const m = (menu = new Panel(ctx));
-        m.plate(40, H / 2 - 62, 396, 72, PAL.bar, 22); m.text(40, H / 2 - 62, w.map, 30);
-        m.button(-W / 2 + 60, H / 2 - 62, 84, 72, PAL.side, () => { ctx.audio.play('tap'); ctx.goto('title'); }, '←', 34);
+        m.board(42, H / 2 - 62, 396, 74, 'plaque'); m.title(42, H / 2 - 61, w.map, 33);
+        m.button(-W / 2 + 60, H / 2 - 62, 88, 74, 'side', () => { ctx.audio.play('tap'); ctx.goto('title'); }, '←', 34);
         LEVELS.forEach((_, i) => {
           const x = -186 + (i % 4) * 124, y = 318 - Math.floor(i / 4) * 124, on = i < open;
-          m.button(x, y, 112, 112, on ? colors[Math.floor(i / 6)] : '#93aec4', () => { ctx.audio.play('tap'); ctx.goto('play', { level: i }); }).on = on;
-          m.text(x, y + 14, String(i + 1), 42, on ? PAL.paper : '#c3d5e4');
-          if (on) for (let k = 0; k < 3; k++) m.star(x + (k - 1) * 30, y - 32, 9, (saved.stars[i] ?? 0) > k);
+          const b = m.button(x, y, 116, 116, 'tile', () => { ctx.audio.play('tap'); ctx.goto('play', { level: i }); });
+          b.on = on;
+          b.parts.push(m.text(x, y + 14, String(i + 1), 44, on ? colors[Math.floor(i / 6)] : '#8d86ae', 'center', undefined, { font: 'number', shadow: undefined }));
+          if (!on) b.parts[0].alpha = 0.55;
+          else for (let k = 0; k < 3; k++) m.star(x + (k - 1) * 28, y - 27, 11, (saved.stars[i] ?? 0) > k);
         });
-        m.plate(0, -H / 2 + 46, 300, 50, PAL.bar, 20);
+        // Keys begin at the newest open card; the first button is the way back.
+        m.first = m.buttons.filter((b) => b.on).length - 1;
+        m.board(0, -H / 2 + 46, 300, 56, 'plaque');
         m.text(0, -H / 2 + 46, `${w.total} ${saved.stars.reduce((a, b) => a + (b ?? 0), 0)} / ${LEVELS.length * 3}`, 24, PAL.gold);
       },
       update: menuStep,

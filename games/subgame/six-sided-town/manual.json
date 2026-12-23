@@ -1,0 +1,119 @@
+{
+  "en": {
+    "goal": "Push every parcel onto its doormat, on towns that go round all six sides of a cube.",
+    "steps": [
+      "Walk one field at a time. Walk against a parcel to push it.",
+      "Walk over an edge and the whole town turns with you: every side has its own up and down.",
+      "From the sixth town on, colour and shape of parcel and mat must match. Later there are water, crates that become bridges, ice, and fences that open while their button is pressed.",
+      "The town is done when all parcels lie on their mats. The fewer steps, the more stars."
+    ],
+    "controls": [
+      {
+        "input": "Swipe, hold to keep walking",
+        "does": "Walk"
+      },
+      {
+        "input": "Arrow keys or W A S D",
+        "does": "Walk"
+      },
+      {
+        "input": "Arrow button, Z or Backspace",
+        "does": "Take back one step"
+      },
+      {
+        "input": "Eye button, L or left Shift",
+        "does": "Look round by dragging; again to return"
+      },
+      {
+        "input": "R, or the start-over button",
+        "does": "Start over"
+      },
+      {
+        "input": "Esc or P",
+        "does": "Pause"
+      }
+    ],
+    "tips": [
+      "You can push but never pull, so keep parcels away from corners you cannot get behind.",
+      "Every mat has a balloon over it, so you can find it from the other side."
+    ]
+  },
+  "ja": {
+    "goal": "立方体の6つの面にひろがる町で、荷物を全部マットの上へ押してとどけます。",
+    "steps": [
+      "1マスずつ歩きます。荷物に向かって歩くと押せます。",
+      "ふちをこえると町がくるりと回ります。面ごとに上と下が変わります。",
+      "6つ目の町からは、荷物とマットの色と形を合わせます。先へ進むと、水、橋になる木箱、氷、ボタンをおしている間だけ開くさくが出てきます。",
+      "荷物が全部マットにのると完成です。歩数が少ないほど星がふえます。"
+    ],
+    "controls": [
+      {
+        "input": "スワイプ、おし続けると歩き続ける",
+        "does": "歩く"
+      },
+      {
+        "input": "矢印キーまたは W A S D",
+        "does": "歩く"
+      },
+      {
+        "input": "矢印ボタン、Z、Backspace",
+        "does": "1歩もどす"
+      },
+      {
+        "input": "目のボタン、L、左Shift",
+        "does": "ドラッグで見まわす。もう一度でもどる"
+      },
+      {
+        "input": "R、またはやり直しボタン",
+        "does": "はじめから"
+      },
+      {
+        "input": "Esc または P",
+        "does": "一時停止"
+      }
+    ],
+    "tips": [
+      "荷物は押すだけで引けません。後ろに回れない角へ押しこまないようにしましょう。",
+      "マットの上には風船があるので、裏側からでも場所がわかります。"
+    ]
+  },
+  "zh": {
+    "goal": "小镇长在方块的六个面上，把每个包裹都推到门垫上。",
+    "steps": [
+      "一次走一格，朝着包裹走就能推它。",
+      "走过边缘，整个小镇会跟着转过来，每个面的上下都不一样。",
+      "从第六个小镇起，包裹和门垫的颜色、图形要对上。后面还有水、能当桥的木箱、冰面，以及压住按钮才会打开的栅栏。",
+      "所有包裹都到门垫上就过关，步数越少星星越多。"
+    ],
+    "controls": [
+      {
+        "input": "滑动，按住不放就一直走",
+        "does": "走路"
+      },
+      {
+        "input": "方向键或 W A S D",
+        "does": "走路"
+      },
+      {
+        "input": "箭头按钮、Z 或退格键",
+        "does": "退回一步"
+      },
+      {
+        "input": "眼睛按钮、L 或左 Shift",
+        "does": "拖动环视，再按一次回来"
+      },
+      {
+        "input": "R，或重来按钮",
+        "does": "重新开始"
+      },
+      {
+        "input": "Esc 或 P",
+        "does": "暂停"
+      }
+    ],
+    "tips": [
+      "包裹只能推不能拉，别推进你绕不到后面的角落。",
+      "每个门垫上面都有气球，从背面也能看到位置。"
+    ]
+  }
+}

@@ -8,3 +8,20 @@ Only the cover for the site is still to be drawn. It does not go into the game.
 | cover.png | 1280×720 | no | A small toy cube planet floating in a clear blue sky with soft white clouds, seen from one corner so that three sides show, each side a square grid of tiles: the top side meadow green, one side sandy yellow, one side pink. On the green side a tiny postman in a blue uniform and blue cap pushes a brown parcel with a red ribbon over the edge towards the yellow side; round trees stand up from the green side, cactuses stick out sideways from the yellow side, cherry trees stick out sideways from the pink side; a red balloon on a string marks a red doormat. Calm empty sky in the upper left for a title. Soft rounded toy-like 3D shapes, clear bright light, no text, no letters, no logo, no border. Original design. |
 
 Card colours: `#5a4a9c` (violet) and `#8fd45f` (meadow green).
+
+## 打磨：整个游戏的样子
+
+- 邮局和信件。颜色：天空蓝、邮戳紫、信封米色、邮筒红。
+- 字：标题和大数字用 Mochiy Pop One（中文标题 站酷快乐体），按钮和说明用霞鹜文楷。文字改了以后运行 `node tools/fonts.mjs games/subgame/six-sided-town`。
+- 主按钮是邮筒红的珐琅牌，关卡卡片是邮票（四种票面颜色），成绩板是航空信封的红蓝边，下方三个按钮用图标：退一步、重来、看背面。
+- 特效：走路有小尘土，推箱子落地有灰，箱子落水溅水花并变成桥，包裹送到后光圈、彩纸和星点，门打开时有亮点，翻过棱边有星光。
+- 不震动画面，不快速闪烁，每个特效都短。
+- 样子写在 `skin.ts`，特效在 `effects.ts`，按钮和面板在 `panel.ts`。
+
+图片（提示词在 `../art-tool/manifests/six-sided-town.json`）：`btn-main`、`btn-side`、`tile`、`panel`、`plaque`、`star`、`ic-undo`、`ic-again`、`ic-look`、`ic-parcel`、`map-bg`。`w-splash`、`w-foam`、`w-glint`、`w-drop` 与《潮光》相同，是白色特效图，颜色由游戏上。
+
+## 模型（Blender）
+
+- 邮递员 `blender/man.py`（带骨骼，动作 stand / walk / push / cheer），地面、树、房子、包裹、箱子、按钮、栅栏、云 `blender/town.py`；共用的做法在 `../art-tool/blender/`。
+- 重做：`/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P games/subgame/six-sided-town/blender/town.py -- crate --look 预览图文件夹`，不写名字就全部重做；结果写进 `assets/*.glb`，再重新编译。
+- 每一面的地面在 `look.ts` 里用这些小模型拼成一个模型（吃舞台灯光）。

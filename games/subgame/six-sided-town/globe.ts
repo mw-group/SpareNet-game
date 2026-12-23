@@ -1,7 +1,9 @@
 // The town on the screen: builds it once, turns it, and moves the postman and the parcels over it.
 import type { Ctx } from '../../../engine/api/core';
+import type { Effect, Fx } from '../../../engine/api/fx';
 import { stage3d, type Stage3D, type Thing } from '../../../engine/api/stage3d';
-import { LIGHT, MOODS, RISE, coreModel, makeModels, sideModel } from './look';
+import { BUMP, DONE, EDGE, OPEN, SINK, STEP, home } from './effects';
+import { KINDS, LIGHT, MAN, MOODS, RISE, coreModel, makeModels, sideModel } from './look';
 import { NORMALS, Town, add, minus, type Move, type Trip, type V } from './rules';
 import { about, angles, back, between, cross, dot, frame, mix, moved, times, turnOf, type Frame, type Q } from './space';
 
@@ -11,7 +13,6 @@ const smooth = (t: number): number => t * t * (3 - 2 * t);
 const cap = (t: number): number => Math.max(0, Math.min(1, t));
 
 interface Pose { at: V; turn: Q }
-interface Bit { thing: Thing; at: V; v: V; up: V; life: number; model: string }
 
 /** Directions after a walk over an edge: "up" becomes the way that was ahead, ahead becomes the old "down". */
 export function carry(v: V, up: V, ahead: V): V { const k = dot(v, ahead), m = dot(v, up); return k ? add([0, 0, 0], up, -k) : m ? add([0, 0, 0], ahead, m) : v; }
@@ -25,6 +26,7 @@ export class Globe {
   private things: Thing[];
   private plates: { place: number; thing: Thing }[] = [];
   private gates: Thing[] = [];
+  private gateAt: number[] = [];
   private middle: V;
   private from: Q;
   private seen: Q;
@@ -33,19 +35,20 @@ export class Globe {
   private turnTime = 0.5;
   private move: { m: Move; t: number; length: number; manTime: number; sounds: number } | null = null;
   private manAhead: V;
-  private bits: Bit[] = [];
-  private spare: Record<string, Thing[]> = {};
   private clouds: Thing[] = [];
   private time = 0;
   private lean = 0;
   private open = false;
   private cheer = -1;
+  /** Seconds since the last step ended. */
+  private rest = 1;
+  private pushing = false;
   /** From the middle to the farthest corner, with what stands there. */
   private far: number;
   /** Free turning while the player looks around. */
   loose = false;
 
-  constructor(private ctx: Ctx, readonly town: Town, size: V, mood: number, up = 0) {
+  constructor(private ctx: Ctx, readonly town: Town, size: V, mood: number, private fire: Fx, up = 0) {
     const s = (this.stage = stage3d(ctx, { ...MOODS[mood], light: LIGHT }));
     makeModels(s);
     coreModel(s, size);
@@ -61,13 +64,13 @@ export class Globe {
     });
     ground.forEach((g, i) => {
       if (g !== 'p' && g !== 'g') return;
-      const n = surface.at[i].n, t = s.add(g === 'p' ? 'button' : 'gate', { parent: this.root });
+      const n = surface.at[i].n, t = s.add(g === 'p' ? '+button' : '+gate', { parent: this.root });
       this.pose(t, { at: this.spot(i), turn: turnOf(frame(n, n[1] ? [0, 0, 1] : [0, 1, 0])) });
-      if (g === 'p') this.plates.push({ place: i, thing: t }); else this.gates.push(t);
+      if (g === 'p') this.plates.push({ place: i, thing: t }); else { this.gates.push(t); this.gateAt.push(i); }
     });
-    this.things = town.things.map((t) => { const q = s.add(t.kind === 'o' ? 'crate' : 'parcel-' + t.kind, { parent: this.root }); s.add('shadow', { parent: q, scale: 1.35 }); return q; });
-    this.man = s.add('man', { parent: this.root });
-    s.add('shadow', { parent: this.man });
+    this.things = town.things.map((t) => { const q = s.add('+' + (t.kind === 'o' ? 'crate' : 'parcel-' + t.kind), { parent: this.root }); s.add('shadow', { parent: q, scale: 1.35 }); return q; });
+    this.man = s.add('man', { parent: this.root, scale: MAN });
+    s.add('shadow', { parent: this.man, scale: 1 / MAN });
     const n = surface.at[town.man].n, ahead: V = up ? NORMALS[up] : n[1] ? [0, 0, 1] : [0, 1, 0];
     this.face = frame(n, ahead);
     this.manAhead = minus(ahead);
@@ -99,10 +102,10 @@ export class Globe {
   /** Models that tell a state: parcels at home, bridges, buttons and gates. */
   private refresh(): void {
     const { town, ctx } = this;
-    town.things.forEach((t, i) => this.things[i].model(t.kind === 'o' ? (t.sunk ? 'bridge' : 'crate') : (town.home(t) ? 'home-' : 'parcel-') + t.kind));
-    for (const p of this.plates) p.thing.model(town.man === p.place || town.thingAt(p.place) >= 0 ? 'buttonOn' : 'button');
-    if (town.open !== this.open) { this.open = town.open; ctx.audio.play(this.open ? 'open' : 'shut', { volume: 0.6 }); }
-    for (const g of this.gates) g.model(this.open ? 'gateOpen' : 'gate');
+    town.things.forEach((t, i) => this.things[i].model('+' + (t.kind === 'o' ? (t.sunk ? 'bridge' : 'crate') : (town.home(t) ? 'home-' : 'parcel-') + t.kind)));
+    for (const p of this.plates) p.thing.model(town.man === p.place || town.thingAt(p.place) >= 0 ? '+buttonOn' : '+button');
+    if (town.open !== this.open) { this.open = town.open; ctx.audio.play(this.open ? 'open' : 'shut', { volume: 0.6 }); if (this.open) this.gateAt.forEach((i) => this.show(OPEN, i)); }
+    for (const g of this.gates) g.model(this.open ? '+gateOpen' : '+gate');
   }
 
   private look(to: Q, seconds: number): void { this.from = this.seen; this.to = to; this.turning = 0; this.turnTime = seconds; }
@@ -119,10 +122,11 @@ export class Globe {
     this.move = { m, t: 0, length: Math.max(manTime, m.pushed ? long(m.pushed) : 0), manTime, sounds: 0 };
     this.manAhead = d;
     if (over) { this.face = this.face.map((v) => carry(v, from.n, d)) as Frame; this.look(back(turnOf(this.face)), 0.55); }
+    this.show(over ? EDGE : STEP, m.from);
     this.ctx.audio.play(m.pushed ? (m.pushed.path.length > 2 ? 'slide' : 'push') : over ? 'over' : 'step' + (1 + (this.town.steps % 2)), { volume: m.pushed ? 0.55 : 0.4 });
   }
   /** The way is blocked. */
-  bump(way: number): void { this.manAhead = NORMALS[way]; this.settle(); this.lean = 0.2; this.ctx.audio.play('bump', { volume: 0.5 }); }
+  bump(way: number): void { this.manAhead = NORMALS[way]; this.settle(); this.lean = 0.2; this.show(BUMP, this.town.man); this.ctx.audio.play('bump', { volume: 0.5 }); }
   /** The rules have gone back; `face` is how it was looked at then. */
   rewind(face: Frame): void {
     this.move = null;
@@ -167,8 +171,8 @@ export class Globe {
         this.manAhead = town.surface.at[m.from].side !== town.surface.at[m.to].side ? minus(town.surface.at[m.from].n) : NORMALS[m.way];
         if (m.pushed) {
           const q = town.things[m.pushed.thing];
-          if (m.pushed.sank) { this.ctx.audio.play('splash', { volume: 0.7 }); this.burst('drop', q.at, 12); }
-          else if (town.home(q)) { this.ctx.audio.play('home', { volume: 0.8 }); this.burst('spark', q.at, 14); }
+          if (m.pushed.sank) { this.ctx.audio.play('splash', { volume: 0.7 }); this.show(SINK, q.at); }
+          else if (town.home(q)) { this.ctx.audio.play('home', { volume: 0.8 }); this.show(home(KINDS[q.kind as 'a']), q.at); }
         }
         this.settle(); this.refresh();
       }
@@ -188,30 +192,20 @@ export class Globe {
       if (this.cheer > 1) this.seen = times(about([0, 1, 0], dt * 0.5 * calm), this.seen);
     }
     if (this.turning < 1) { this.turning = Math.min(1, this.turning + dt / this.turnTime); this.seen = between(this.from, this.to, smooth(this.turning)); }
+    // Between two steps he keeps walking for a moment, so that a held key gives one even walk.
+    this.rest = this.move && this.move.t < this.move.manTime ? 0 : this.rest + dt;
+    if (this.move) this.pushing = !!this.move.m.pushed;
+    this.man.play(this.cheer >= 0 ? 'cheer' : this.lean > 0 ? 'push' : this.rest < 0.09 ? (this.pushing ? 'push' : 'walk') : 'stand', { fade: 0.12 });
     const e = angles(this.seen);
     this.root.rx = e.rx; this.root.ry = e.ry; this.root.rz = e.rz;
     // While cheering the town sinks a little, below the result.
     this.root.y = Math.sin(this.time * 1.1) * 0.05 - smooth(cap(this.cheer / 1.2)) * this.far * 0.28;
     this.clouds.forEach((c, i) => { c.x += dt * (0.12 + i * 0.03); const edge = 9; if (c.x > edge) c.x = -edge; });
-    this.bits = this.bits.filter((b) => {
-      b.life -= dt;
-      b.v = add(b.v, b.up, -7 * dt); b.at = add(b.at, b.v, dt);
-      [b.thing.x, b.thing.y, b.thing.z] = b.at;
-      if (b.life > 0) return true;
-      b.thing.visible = false; (this.spare[b.model] ??= []).push(b.thing);
-      return false;
-    });
   }
 
-  private burst(model: string, place: number, n: number): void {
-    const { random } = this.ctx, up = this.town.surface.at[place].n, at = add(this.spot(place), up, 0.3);
-    for (let i = 0; i < n; i++) {
-      const thing = this.spare[model]?.pop() ?? this.stage.add(model, { parent: this.root }), side: V = [random.range(-1.3, 1.3), random.range(-1.3, 1.3), random.range(-1.3, 1.3)];
-      thing.visible = true;
-      this.bits.push({ thing, at, v: add(add(side, up, -dot(side, up)), up, random.range(1.6, 3.4)), up, life: random.range(0.4, 0.75), model });
-    }
-  }
-  celebrate(): void { this.cheer = 0; if (this.loose) this.home(); }
+  /** Play an effect at a place, if that side is seen. */
+  private show(effect: Effect, place: number): void { const p = this.screen(place); if (p) this.fire.burst(effect, p.x, p.y); }
+  celebrate(): void { this.cheer = 0; if (this.loose) this.home(); this.fire.burst(DONE, 0, 0); }
   /** For the title: the town turns by itself. */
   spin(dt: number): void { this.seen = times(times(about([0, 1, 0], dt * 0.35), about([1, 0, 0], dt * 0.13)), this.seen); }
   /** Where a place is on the screen, null when it is on the far side. */
