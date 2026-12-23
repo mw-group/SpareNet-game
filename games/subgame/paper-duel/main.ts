@@ -16,7 +16,7 @@ import { fightScene } from './fight';
 import * as FX from './effects';
 import { BLUE, BROWN, clamp, CREAM, easeBack, easeOut, GOLD, GREEN, Group, H, INK, L, PLUM, RED, Stage, W } from './kit';
 import { IMAGES, look } from './look';
-import { battlesDone, deskTop, follow, progress, showHelp, startMusic } from './pieces';
+import { alive, battlesDone, deskTop, follow, progress, showHelp, startMusic } from './pieces';
 import { LEVELS, newRun, type Run } from './rules';
 
 function titleScene(ctx: Ctx): void {
@@ -29,12 +29,7 @@ function titleScene(ctx: Ctx): void {
   // A sheet of paper with the animals standing on it.
   s.pic('title-sheet', 0, 200, L.desk, 1.08);
   const cast: [string, number, number, number][] = [['dragon', 0, 150, 2.2], ['crane', -195, 150, 1.6], ['fox', 200, 120, 1.6], ['frog', -115, 5, 1.3], ['butterfly', 205, 255, 1], ['rabbit', 95, 0, 1.25]];
-  cast.forEach(([name, x, y, scale], i) => {
-    const g = new Group(ctx, look(name), x, y, L.beast);
-    g.scale = scale;
-    // They breathe, one after the other, slowly enough not to pull at the eye.
-    s.each(() => { g.at(x, y + 3 * Math.sin(ctx.time.now * 0.8 + i * 1.3)); });
-  });
+  cast.forEach(([name, x, y, scale], i) => alive(s, name, x, y, scale, L.beast, i));
   const size = s.lang === 'en' ? 96 : s.lang === 'ja' ? 86 : 122;
   const name = s.sign(0, 560, s.say('title'), size, CREAM, L.panel);
   void s.run(0.5, (k) => { name.scaleX = name.scaleY = Math.max(0.01, easeBack(k)); });
@@ -104,9 +99,8 @@ function overScene(ctx: Ctx, data?: unknown): void {
   const names = won ? ['dragon', 'crane', 'fox'] : ['soggy'];
   names.forEach((name, i) => {
     const x = (i - (names.length - 1) / 2) * 190;
-    const g = new Group(ctx, look(name), x, 340, L.beast);
-    g.scale = 1.7;
-    s.each(() => { g.at(x, 372 + (won ? 5 * Math.sin(ctx.time.now * 1.1 + i) : 0)); });
+    const a = alive(s, name, x, 372, 1.7, L.beast, i);
+    if (won) for (let n = 0; n < 3; n++) ctx.time.after(0.5 + i * 0.25 + n * 2.4, a.hop);
   });
   if (won) for (let i = 0; i < 6; i++) ctx.time.after(0.2 + i * 0.6, () => s.fx.burst(FX.confetti, ctx.random.range(-260, 260), 640));
   s.text(0, 200, s.say('level', run.level) + (won ? '' : '   ·   ' + s.say('reached', battlesDone(run.at) + 1)), 28, BROWN, L.hud);

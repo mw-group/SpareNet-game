@@ -5,7 +5,7 @@ import type { Actor, Ctx } from '../../../engine/api/core';
 import * as FX from './effects';
 import { BLUE, BROWN, clamp, CREAM, easeBack, easeOut, GOLD, GREEN, Group, H, INK, L, mix, PLUM, RED, Stage, W } from './kit';
 import { look } from './look';
-import { battlesDone, CARD_H, CARD_W, deskTop, draw, follow, guards, makeCard, Panel, road, showHelp, startMusic, stick } from './pieces';
+import { battlesDone, CARD_H, CARD_W, deskTop, draw, follow, guards, lookUp, makeCard, moveArt, Panel, road, showHelp, startMusic, stick } from './pieces';
 import { Battle, BREATH, cardOf, costOf, enemyOf, fightScore, FOLDS, HEART, offer, PLACES, ROAD, type Beast, type Card, type Happening, type Run, type Table } from './rules';
 import { cardName, cardText, ENEMY_WORDS, planText, wrap } from './words';
 
@@ -15,8 +15,10 @@ const HAND_Y = -415;
 const FOE = { x: -90, y: 466 };
 const STRIP_Y = -92;
 
-interface BeastView { card: Card; group: Group; str: Actor; might: Actor; creases: Group | null; count: number; tag: Actor }
-interface HandView { card: Card; group: Group; x: number; y: number; toX: number; toY: number; scale: number }
+interface BeastView { card: Card; group: Group; str: Actor; might: Actor; creases: Group | null; count: number; tag: Actor;
+  /** These run from 1 to 0: a leap at the enemy, a hop, a blow taken. */
+  leap: number; hop: number; hurt: number; fear: number }
+interface HandView { card: Card; group: Group; /** The drawing looks up when the card is chosen, 0 to 1. */ up: number; x: number; y: number; toX: number; toY: number; scale: number }
 
 export function fightScene(ctx: Ctx, data?: unknown): void {
   const s = new Stage(ctx);
@@ -39,14 +41,22 @@ export function fightScene(ctx: Ctx, data?: unknown): void {
   s.dot(FOE.x, 388, 92, '#00000048', L.desk).scaleY = 0.17;
   const foe = new Group(ctx, look(enemy.id), FOE.x, FOE.y, L.beast);
   foe.scale = foeScale;
-  let foeDx = 0, foeDy = 0, foeHurt = 0;
+  let foeDx = 0, foeDy = 0, foeHurt = 0, foeHard = 1, foeFrom = 0, foeHop = 0, foeLean = 0, foeBig = foeScale, beaten = false;
   s.each((dt) => {
     // A hit pushes it back once and it settles again.
     foeHurt = Math.max(0, foeHurt - dt * 3.5);
     const push = Math.sin(foeHurt * Math.PI);
-    foe.squash = 1 - 0.1 * push;
-    foe.angle = -4 * push;
-    foe.at(FOE.x + foeDx, FOE.y + foeDy + 6 * push + 3 * Math.sin(ctx.time.now * 0.9));
+    foeHop = Math.max(0, foeHop - dt / 0.6);
+    const hop = Math.sin(foeHop * Math.PI), weak = table.foe < table.foeMax * 0.3;
+    // It leans over the place it means to hit, hangs its head when it is nearly beaten, and swells with anger.
+    const at = table.plan ? table.plan.at : [];
+    const over = at.length ? at.reduce((sum, i) => sum + PLACE_X[i], 0) / at.length - FOE.x : 0;
+    foeLean += ((busy ? 0 : -over * 0.016) - foeLean) * Math.min(1, dt * 2.5);
+    foeBig += (foeScale * (1 + 0.025 * Math.min(6, table.power)) - foeBig) * Math.min(1, dt * 4);
+    if (!beaten) foe.scale = foeBig;
+    foe.squash = (weak ? 0.95 : 1) + (weak ? 0.012 : 0.022) * Math.sin(ctx.time.now * (weak ? 0.9 : 1.4)) - 0.1 * foeHard * push + 0.06 * hop;
+    foe.angle = foeLean + foeFrom * 5 * foeHard * push + 4 * Math.sin(foeHop * Math.PI * 2);
+    foe.at(FOE.x + foeDx + foeFrom * -16 * foeHard * push, FOE.y + foeDy + 8 * foeHard * push + 22 * hop + 50 * foe.scale * (foe.squash - 1));
   });
 
   const badge = (x: number, y: number, name: string): { set: (text: string) => void; bump: () => void } => {
@@ -77,13 +87,23 @@ export function fightScene(ctx: Ctx, data?: unknown): void {
   s.pic('ruler', 0, STRIP_Y, L.hud - 2);
   const setHeart = s.bar(-196, STRIP_Y, 212, 38, L.hud);
   const heartIcon = new Group(ctx, look('heart'), -314, STRIP_Y, L.hud + 3);
-  heartIcon.scale = 0.7;
-  heartIcon.refresh();
+  let heartHit = 0;
+  s.each((dt) => {
+    // A slow beat, a little stronger when little is left.
+    heartHit = Math.max(0, heartHit - dt / 0.6);
+    heartIcon.scale = 0.7 + (table.heart < HEART * 0.3 ? 0.05 : 0.02) * Math.sin(ctx.time.now * 2) - 0.16 * Math.sin(heartHit * Math.PI);
+    heartIcon.refresh();
+  });
   const heartText = s.sign(-190, STRIP_Y + 1, '', 25, CREAM, L.hud + 3);
   const guard = badge(-58, STRIP_Y, 'shield');
   s.box(55, STRIP_Y, 152, 56, '#4a2a16', L.hud - 1, 28).alpha = 0.75;
   const sheets = Array.from({ length: 6 }, () => s.pic('fold', 0, STRIP_Y, L.hud + 1));
+  let lastFolds = 0;
+  const nudgeFolds = (from: number, to: number, up = 0.3): void => { void s.run(0.35, (k) => sheets.forEach((a, i) => { if (i >= from && i < to) a.scaleX = a.scaleY = 1 + up * Math.sin(k * Math.PI); })); };
   const showFolds = (n: number): void => {
+    // Folds that are spent or won give a sign of themselves.
+    if (n !== lastFolds) nudgeFolds(Math.min(n, lastFolds), Math.max(n, lastFolds));
+    lastFolds = n;
     const total = clamp(n, FOLDS, sheets.length);
     sheets.forEach((a, i) => { a.visible = i < total; a.x = 55 + (i - (total - 1) / 2) * (total > 4 ? 26 : 44); a.alpha = i < n ? 1 : 0.3; });
   };
@@ -99,8 +119,16 @@ export function fightScene(ctx: Ctx, data?: unknown): void {
   s.icon('btn-pause', 306, -622, 1, L.hud, 'pause', () => pause());
 
   // ── the enemy's aim ──
-  let aims: Group[] = [];
+  let aims: Group[] = [], lastPlan = '';
+  /** The marks jump up once, so that one sees where it will hit. */
+  const stirAims = (from = 1): void => {
+    const now = aims;
+    void s.run(0.4, (k) => { for (const g of now) if (g.parts.length) { g.scale = from < 1 ? Math.max(0.01, mix(from, 1, easeBack(k))) : 1 + 0.25 * Math.sin(k * Math.PI); g.refresh(); } });
+  };
   const showPlan = (t: Table): void => {
+    const key = t.plan ? [t.plan.kind, t.plan.at.join(), t.plan.n, t.power, t.stuck].join() : '';
+    if (key === lastPlan) return;
+    lastPlan = key;
     for (const g of aims) g.kill();
     aims = [];
     const p = t.plan;
@@ -113,6 +141,7 @@ export function fightScene(ctx: Ctx, data?: unknown): void {
       g.refresh();
       aims.push(g);
     }
+    stirAims(0.4);
   };
 
   // ── animals ──
@@ -124,7 +153,7 @@ export function fightScene(ctx: Ctx, data?: unknown): void {
     g.add(new Group(ctx, [['i', 'tag-green', -40, -84, 78, 44], ['i', guards(b.card) ? 'tag-blue' : 'tag-red', 40, -84, 78, 44]], x, y, L.beast + 2));
     const str = stick(s, g, -40, -83, '', 29, CREAM, L.beast + 3);
     const might = stick(s, g, 40, -83, '', 29, CREAM, L.beast + 3);
-    return { card: b.card, group: g, str: str, might: might, creases: null, count: -1, tag: ctx.world.spawn({ x: x, y: y, tags: ['beast', 'b' + place, b.card.id] }) };
+    return { card: b.card, group: g, str: str, might: might, creases: null, count: -1, tag: ctx.world.spawn({ x: x, y: y, tags: ['beast', 'b' + place, b.card.id] }), leap: 0, hop: 0, hurt: 0, fear: 0 };
   };
   const dropBeast = (place: number): void => {
     const v = beasts[place];
@@ -149,10 +178,30 @@ export function fightScene(ctx: Ctx, data?: unknown): void {
       v.creases = shown ? new Group(ctx, Array.from({ length: shown }, (_, k) => ['i', 'gold', (k - (shown - 1) / 2) * 24, 0, 30, 30] as ['i', string, number, number, number, number]), PLACE_X[i], PLACE_Y - 54, L.beast + 3) : null;
     });
   };
-  s.each(() => { for (const v of beasts) if (v) v.group.refresh(); });
+  s.each((dt) => {
+    beasts.forEach((v, i) => {
+      if (!v) return;
+      const p = table.plan, b = table.desk[i];
+      // Will the next blow tear it? Then it ducks, which is also a hint to protect it.
+      const afraid = !busy && !!p && !!b && (p.kind === 'hit' || p.kind === 'cut') && p.at.indexOf(i) >= 0 && Math.max(0, p.n + table.power - table.stuck) >= (p.kind === 'cut' ? Math.floor(b.str / 2) : b.str);
+      v.fear += ((afraid ? 1 : 0) - v.fear) * Math.min(1, dt * 4);
+      v.leap = Math.max(0, v.leap - dt / 0.42);
+      v.hop = Math.max(0, v.hop - dt / 0.6);
+      v.hurt = Math.max(0, v.hurt - dt / 0.45);
+      const t = ctx.time.now * 1.3 + i * 1.7, leap = Math.sin(v.leap * Math.PI), hop = Math.sin(v.hop * Math.PI), hurt = Math.sin(v.hurt * Math.PI);
+      const breath = 1 + 0.02 * Math.sin(t);
+      moveArt(v.group, 22 + 2.5 * Math.sin(t) + 74 * leap + 18 * hop - 9 * v.fear, 1.42 * (breath + 0.24 * leap + 0.05 * hop - 0.09 * v.fear),
+        1.5 * Math.sin(t * 0.5) + ((PLACE_X[i] - FOE.x) * 0.045) * leap - 5 * Math.sin(v.hop * Math.PI * 2));
+      // A blow presses the whole sheet down.
+      v.group.angle = (i - 1 || 0.6) * -5 * hurt;
+      v.group.refresh();
+    });
+  });
 
   // ── the hand ──
   let hand: HandView[] = [];
+  /** The card that is being played and where it goes; every other card that leaves the hand goes to the used pile. */
+  let sent: { card: Card; x: number; y: number } | null = null;
   let chosen: HandView | null = null;
   let drag: { x: number; y: number; moved: boolean; before: HandView | null } | null = null;
   const layHand = (): void => {
@@ -166,8 +215,19 @@ export function fightScene(ctx: Ctx, data?: unknown): void {
     });
   };
   const showHand = (t: Table): void => {
-    const next = t.hand.map((c) => hand.filter((v) => v.card === c)[0] ?? { card: c, group: makeCard(s, c, -250, -640, L.card, ['card', c.id, c.up ? 'up' : 'plain']), x: -250, y: -640, toX: 0, toY: HAND_Y, scale: 0.3 });
-    for (const v of hand) if (next.indexOf(v) < 0) v.group.kill();
+    const next = t.hand.map((c) => hand.filter((v) => v.card === c)[0] ?? { card: c, group: makeCard(s, c, -250, -640, L.card, ['card', c.id, c.up ? 'up' : 'plain']), up: 1, x: -250, y: -640, toX: 0, toY: HAND_Y, scale: 0.3 });
+    let nth = 0;
+    for (const v of hand) if (next.indexOf(v) < 0) {
+      const own = sent && sent.card === v.card, x = own ? sent!.x : -108, y = own ? sent!.y : -622, x0 = v.x, y0 = v.y, size = v.scale;
+      v.group.layer = own ? L.fly : L.lifted;
+      void s.run(own ? 0.26 : 0.3, (k) => {
+        const e = easeOut(k);
+        v.group.scale = mix(size, own ? 0.7 : 0.32, e);
+        v.group.fade(Math.min(1, (1 - k) * 3));
+        v.group.at(mix(x0, x, e), mix(y0, y, e));
+      }, own ? 0 : nth++ * 0.05).then(() => v.group.kill());
+    }
+    sent = null;
     hand = next;
     if (chosen && hand.indexOf(chosen) < 0) chosen = null;
     layHand();
@@ -182,6 +242,8 @@ export function fightScene(ctx: Ctx, data?: unknown): void {
       v.scale += ((v === chosen ? (held ? 0.85 : 1.1) : 1) - v.scale) * k;
       const alpha = costOf(v.card) > table.folds ? 0.6 : 1;
       if (v.group.alpha !== alpha) v.group.fade(alpha);
+      v.up = Math.min(1, v.up + dt / 0.5);
+      lookUp(v.group, v.up);
       v.group.scale = v.scale;
       v.group.at(v.x, v.y);
     }
@@ -192,6 +254,7 @@ export function fightScene(ctx: Ctx, data?: unknown): void {
   });
 
   const choose = (v: HandView | null): void => {
+    if (v && v !== chosen) v.up = 0;
     chosen = v;
     layHand();
     if (!v) { tell(s.say('choose')); return; }
@@ -244,7 +307,8 @@ export function fightScene(ctx: Ctx, data?: unknown): void {
     const v = place >= 0 ? beasts[place] : null;
     if (h.what === 'act') {
       from = place;
-      if (v) await s.run(0.13, (k) => { v.group.y = PLACE_Y + 34 * Math.sin(k * Math.PI); });
+      // The animal leaps out of its sheet towards the enemy; the dart flies when it is highest.
+      if (v) { v.leap = 1; await wait(0.17); }
       return;
     }
     show(h.table);
@@ -265,7 +329,7 @@ export function fightScene(ctx: Ctx, data?: unknown): void {
         break;
       }
       case 'hitFoe':
-        foeHurt = 1;
+        foeHurt = 1; foeHard = clamp(0.7 + n / 16, 0.7, 1.6); foeFrom = from >= 0 ? Math.sign(PLACE_X[from] - FOE.x) * 0.8 : 0;
         sound('hit', clamp(0.5 + n / 14, 0.5, 1));
         s.fx.burst(FX.blow(clamp(0.9 + n / 14, 1, 2)), FOE.x, FOE.y);
         pop(FOE.x + ctx.random.range(-60, 60), FOE.y + ctx.random.range(10, 70), String(n), '#ffffff', clamp(40 + n * 1.6, 42, 84));
@@ -273,8 +337,8 @@ export function fightScene(ctx: Ctx, data?: unknown): void {
         break;
       case 'block': sound('block'); armour.bump(); s.fx.burst(FX.stopped, FOE.x, FOE.y); pop(FOE.x, FOE.y + 40, s.say('blocked'), SKY, 38); await wait(0.1); break;
       case 'guard': sound('guard'); guard.bump(); s.fx.burst(FX.guard, -58, STRIP_Y, { layer: L.hud + 1 }); pop(-62, -36, '+' + n, SKY, 38); await wait(0.14); break;
-      case 'mend': sound('mend'); s.fx.burst(FX.mend, px, PLACE_Y - 30); pop(px, PLACE_Y + 20, '+' + n, MINT, 40); await wait(0.14); break;
-      case 'crease': sound('crease'); s.fx.burst(FX.crease, px, PLACE_Y); pop(px, PLACE_Y + 70, s.say('crease') + ' +' + n, GOLD, 34); await wait(0.16); break;
+      case 'mend': if (beasts[place]) beasts[place]!.hop = 1; sound('mend'); s.fx.burst(FX.mend, px, PLACE_Y - 30); pop(px, PLACE_Y + 20, '+' + n, MINT, 40); await wait(0.14); break;
+      case 'crease': if (beasts[place]) beasts[place]!.hop = 1; sound('crease'); s.fx.burst(FX.crease, px, PLACE_Y); pop(px, PLACE_Y + 70, s.say('crease') + ' +' + n, GOLD, 34); await wait(0.16); break;
       case 'gone': sound('tear'); s.fx.burst(FX.torn, px, PLACE_Y); await wait(0.18); break;
       case 'folds': sound('mend'); pop(55, -36, '+' + n, GOLD, 40); await wait(0.14); break;
       case 'heal': sound('mend'); s.fx.burst(FX.mend, -196, STRIP_Y, { layer: L.hud + 2 }); pop(-202, -36, '+' + n, MINT); await wait(0.2); break;
@@ -285,12 +349,13 @@ export function fightScene(ctx: Ctx, data?: unknown): void {
         const b = beasts[place];
         s.fx.burst(FX.scraps(['#fffaf0', '#f1e6cf'], 9), px, PLACE_Y + 20);
         pop(px, PLACE_Y + 30, '-' + n, '#ffb3a8', 48);
-        await s.run(0.16, (k) => { if (b) b.group.y = PLACE_Y - 12 * Math.sin(k * Math.PI); });
+        if (b) b.hurt = 1;
+        await s.run(0.16, (k) => { if (b) b.group.y = PLACE_Y - 14 * Math.sin(k * Math.PI); });
         break;
       }
       case 'hitHeart':
         guard.bump();
-        if (n) { pop(px, -30, '-' + n, '#ff8a7a', 62); s.fx.burst(FX.hurt, -314, STRIP_Y, { layer: L.hud + 4 }); void redden(); }
+        if (n) { heartHit = 1; pop(px, -30, '-' + n, '#ff8a7a', 62); s.fx.burst(FX.hurt, -314, STRIP_Y, { layer: L.hud + 4 }); void redden(); }
         else pop(px, -30, s.say('blocked'), SKY, 40);
         await wait(0.22);
         break;
@@ -324,12 +389,15 @@ export function fightScene(ctx: Ctx, data?: unknown): void {
     const need = cardOf(v.card.id).need;
     if ((need !== 'none' && place < 0) || !battle.canPlay(index, place)) {
       sound('nope', 0.7);
-      if (costOf(v.card) > table.folds) tell(s.say('poor'));
-      else if (need === 'animal' && !table.desk.some((b) => b)) tell(s.say('noAnimal'));
+      // What is missing gives a sign: the folds, or the empty places.
+      if (costOf(v.card) > table.folds) { tell(s.say('poor')); nudgeFolds(0, sheets.length); }
+      else if (need === 'animal' && !table.desk.some((b) => b)) { tell(s.say('noAnimal')); void s.run(0.4, (k) => { for (const a of labels) a.scaleX = a.scaleY = 1 + 0.2 * Math.sin(k * Math.PI); }); }
       else if (v.card.id === 'carbon' && place >= 0 && table.desk[place]) tell(s.say('noRoom'));
       return;
     }
     chosen = null;
+    const def = cardOf(v.card.id), own = place >= 0 || /^(hat|unfold|letter|carbon|parade|press)$/.test(v.card.id);
+    sent = { card: v.card, x: place >= 0 ? PLACE_X[place] : own ? 0 : FOE.x, y: place >= 0 ? PLACE_Y : own ? (def.need === 'none' ? PLACE_Y - 60 : STRIP_Y) : FOE.y - 110 };
     void playOut(battle.play(index, place));
   };
   const endTurn = async (): Promise<void> => {
@@ -358,10 +426,15 @@ export function fightScene(ctx: Ctx, data?: unknown): void {
     const colon = s.lang === 'en' ? ': ' : '：';
     if (b) {
       choose(null);
+      const v = beasts[place];
+      if (v && !v.hop) { v.hop = 1; sound('fold', 0.4); }
       tell(cardName(b.card, s.lang) + colon + cardText(b.card, s.lang) + '\n' + s.say('strength') + ' ' + b.str + '   ' + s.say('crease') + ' ' + b.creases);
     } else if (y > 330 && y < 600) {
       const w = ENEMY_WORDS[enemy.id];
       choose(null);
+      if (!foeHop) foeHop = 1;
+      stirAims();
+      sound('pick', 0.5);
       tell(s.pick(w.name) + colon + s.pick(w.text));
     }
   };
@@ -400,6 +473,8 @@ export function fightScene(ctx: Ctx, data?: unknown): void {
 
   const won = async (): Promise<void> => {
     sound('win');
+    beaten = true;
+    beasts.forEach((v, i) => { if (v) ctx.time.after(0.2 + i * 0.15, () => { v.hop = 1; }); });
     s.fx.burst(FX.torn, FOE.x, FOE.y);
     for (let i = 0; i < 3; i++) ctx.time.after(0.15 + i * 0.35, () => s.fx.burst(FX.confetti, [-200, 200, 0][i], 330, { layer: L.fly }));
     void s.run(0.5, (k) => { foe.scale = Math.max(0.01, foeScale * (1 - k)); foeDy = -40 * k; });

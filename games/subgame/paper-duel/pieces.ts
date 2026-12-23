@@ -1,7 +1,7 @@
 // Paper Duel, pieces shared by the scenes: the desk, cards, panels, the road, the saved run.
 
 import type { Actor, Ctx } from '../../../engine/api/core';
-import { BLUE, BROWN, CREAM, Group, H, INK, RUST, L, PLUM, RED, Stage, W } from './kit';
+import { BLUE, BROWN, clamp, CREAM, Group, H, INK, RUST, L, PLUM, RED, Stage, W } from './kit';
 import * as FX from './effects';
 import { look } from './look';
 import { cardOf, costOf, ROAD, strengthOf, valueOf, type Card, type Run } from './rules';
@@ -37,6 +37,36 @@ export function draw(s: Stage, g: Group, name: string, dx: number, dy: number, k
   for (const p of art.parts) g.parts.push({ a: p.a, x: p.x * k + dx, y: p.y * k + dy, angle: p.angle, k: k });
 }
 
+/** A folded animal that stands by itself: it breathes, and hops when it is touched or glad. */
+export function alive(s: Stage, name: string, x: number, y: number, scale: number, layer: number, nth = 0): { hop: () => void } {
+  const g = new Group(s.ctx, look(name), x, y, layer);
+  let up = 1;
+  const hop = (): void => { if (up >= 1) up = 0; };
+  g.parts[0].a.onTap(() => { if (up >= 1) { hop(); s.ctx.audio.play('fold', { volume: 0.5 }); s.fx.burst(FX.scraps(['#fffaf0', '#f1e6cf'], 4), x, y - 40 * scale); } });
+  s.each((dt) => {
+    up = Math.min(1, up + dt / 0.6);
+    const t = s.ctx.time.now * 1.2 + nth * 1.3, high = Math.sin(up * Math.PI);
+    g.scale = scale;
+    g.squash = 1 + 0.022 * Math.sin(t) + 0.07 * high;
+    g.angle = 1.6 * Math.sin(t * 0.5) - 5 * Math.sin(up * Math.PI * 2);
+    // The feet stay where they are while the paper stretches.
+    g.at(x, y + 50 * scale * (g.squash - 1) + 26 * scale * high);
+  });
+  return { hop: hop };
+}
+
+/** The drawing on a card or a desk animal is always its third part. Moves it without the paper under it. */
+export function moveArt(g: Group, y: number, k: number, angle = 0): void {
+  const p = g.parts[2];
+  p.y = y;
+  p.k = k;
+  p.angle = Math.abs(angle) < 0.1 ? 0 : angle;
+}
+export const ART_Y = 30;
+export const ART_K = 1.06;
+/** The drawing of a card looks up when the card is chosen: `up` runs from 0 to 1. */
+export const lookUp = (g: Group, up: number): void => { const h = Math.sin(clamp(up, 0, 1) * Math.PI); moveArt(g, ART_Y + 12 * h, ART_K * (1 + 0.12 * h)); };
+
 export const CARD_W = 150;
 export const CARD_H = 224;
 export const guards = (c: Card): boolean => c.id === 'frog' || c.id === 'turtle' || c.id === 'penguin';
@@ -46,7 +76,7 @@ export function makeCard(s: Stage, c: Card, x: number, y: number, layer: number,
   const def = cardOf(c.id);
   const face = c.id === 'soggy' ? 'card-grey' : def.animal ? 'card-green' : def.rare === 2 ? 'card-plum' : 'card-blue';
   const g = new Group(s.ctx, [['r', 3, -6, CARD_W - 4, CARD_H - 4, '#00000048', 16], ['i', face]], x, y, layer, tags);
-  draw(s, g, c.id, 0, 30, 1.06, layer);
+  draw(s, g, c.id, 0, ART_Y, ART_K, layer);
   g.add(new Group(s.ctx, [['i', 'coin', -54, 90]], x, y, layer));
   stick(s, g, -54, 90, String(costOf(c)), 27, INK, layer);
   const name = cardName(c, s.lang);

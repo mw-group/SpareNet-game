@@ -31,7 +31,8 @@
       }
     ],
     "tips": [
-      "Tap an animal or the enemy to read what it does."
+      "Tap an animal or the enemy to read what it does.",
+      "An animal that ducks will be torn by the next blow. Mend it, or put glue on the enemy."
     ]
   },
   "ja": {
@@ -66,7 +67,8 @@
       }
     ],
     "tips": [
-      "動物や敵をタップすると説明が出ます。"
+      "動物や敵をタップすると説明が出ます。",
+      "身をすくめた動物は次の攻撃で破れます。直すか、敵にのりをつけましょう。"
     ]
   },
   "zh": {
@@ -101,7 +103,8 @@
       }
     ],
     "tips": [
-      "点一下动物或敌人，可以看它的说明。"
+      "点一下动物或敌人，可以看它的说明。",
+      "缩起身子的动物会被下一击撕坏，修补它，或者给敌人涂胶水。"
     ]
   }
 }
