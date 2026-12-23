@@ -43,7 +43,7 @@ y8('slope', ['Slope of a line', '直線の傾き', '直线的斜率'], ['How far
   return put(d, [s('slope', x, y, w, v)], m, [-m, fr(1, m), m * run, m + 1, m - 1], [`frac(${v}-${br(y)},${w}-${br(x)})=frac(${m * run},${run})`, `frac(${m * run},${run})=${m}`], { claim: { line: [x, y, w, v] } });
 });
 y8('polygon', ['Angles of a polygon', '多角形の内角', '多边形内角和'], ['Cut it into triangles from one corner: two fewer than corners.', '1つの頂点から三角形に分けると、頂点の数より2つ少ない。', '从一个顶点切成三角形，个数比顶点少 2。'], (d, l) => {
-  const n = d.int(5, 6 + 2 * l);
+  const n = d.int(5, 8 + 2 * l);
   return put(d, [s('polygon', n)], 180 * (n - 2), [180 * n, 180 * (n - 1), 180 * (n - 3), 360], [`${n}-2=${n - 2}`, `180*${n - 2}=${180 * (n - 2)}`], { claim: { polygon: n } });
 });
 y8('powers', ['Multiplying powers', '単項式のかけ算・わり算', '幂的乘除'], ['Times: add the small numbers. Divide: subtract them.', 'かけ算は指数をたす。わり算は指数をひく。', '相乘时指数相加，相除时指数相减。'], (d, l) => {

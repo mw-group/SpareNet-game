@@ -19,7 +19,7 @@ y10('special', ['Special angles', '三角比の値', '特殊角的三角函数']
   return put(d, [f(`${at}=_`)], r, a > 90 ? [below ? plain : '-' + r, ...d.shuffle(DOWN), ...UP] : d.shuffle(UP), why);
 });
 y10('identity', ['From sine to cosine', '三角比の相互関係', '同角三角函数关系'], ['The squares of sine and cosine together make 1.', 'sin と cos の2乗の和は 1。', '正弦平方加余弦平方等于 1。'], (d) => {
-  const [p, q, r] = d.pick([[3, 4, 5], [4, 3, 5], [5, 12, 13], [12, 5, 13], [8, 15, 17]]), cos = d.chance(0.6);
+  const [p, q, r] = d.pick([[3, 4, 5], [4, 3, 5], [5, 12, 13], [12, 5, 13], [8, 15, 17], [15, 8, 17], [7, 24, 25], [24, 7, 25], [20, 21, 29], [21, 20, 29]]), cos = d.chance(0.6);
   return put(d, [s('acute'), f(`sin(x)=frac(${p},${r})`), f(cos ? 'cos(x)=_' : 'tan(x)=_')], cos ? `frac(${q},${r})` : `frac(${p},${q})`, [cos ? `frac(${p},${q})` : `frac(${q},${r})`, `frac(${r},${q})`, `frac(${r - p},${r})`, `frac(${q},${p})`], [`(frac(${p},${r}))^2+(frac(${q},${r}))^2=1`, `cos(x)=frac(${q},${r})`, ...(cos ? [] : ['tan(x)=frac(sin(x),cos(x))'])], { env: { x: Math.asin(p / r) } });
 });
 y10('choose', ['Choosing and arranging', '順列と組合せ', '排列与组合'], ['Arranging: the order counts. Choosing: divide by the number of orders.', '順列は順番を区別。組合せは並べ方の数でわる。', '排列计较次序，组合要除以排列次序的个数。'], (d, l) => {
@@ -68,7 +68,7 @@ y11('sigma', ['Sums with Σ', 'シグマの和', '求和 Σ'], ['Pair the first 
   return put(d, [f(`sum(1,${n},${poly([a, b], 'k')})=_`)], r, [last, n * (first + last), r - last, r + n, a * n * n], [`frac(${n}*(${first}+${br(last)}),2)=${r}`]);
 });
 y11('radian', ['Radians', 'ラジアンの三角関数', '弧度制'], ['π is 180 degrees.', 'π は 180°。', 'π 就是 180 度。'], (d) => {
-  const [fn, p, q, r] = d.pick([['sin', 1, 6, HALF], ['cos', 1, 3, HALF], ['sin', 1, 3, S3], ['cos', 1, 6, S3], ['sin', 1, 4, S2], ['cos', 3, 4, '-' + S2], ['cos', 2, 3, '-' + HALF], ['sin', 7, 6, '-' + HALF], ['tan', 1, 3, 'root(3)'], ['tan', 1, 4, '1'], ['cos', 5, 6, '-' + S3]] as [string, number, number, string][]), arg = `frac(${p === 1 ? '' : p}pi,${q})`, deg = `deg(${(180 * p) / q})`, below = r[0] === '-';
+  const [fn, p, q, r] = d.pick([['sin', 1, 6, HALF], ['cos', 1, 3, HALF], ['sin', 1, 3, S3], ['cos', 1, 6, S3], ['sin', 1, 4, S2], ['cos', 3, 4, '-' + S2], ['cos', 2, 3, '-' + HALF], ['sin', 7, 6, '-' + HALF], ['tan', 1, 3, 'root(3)'], ['tan', 1, 4, '1'], ['cos', 5, 6, '-' + S3], ['sin', 2, 3, S3], ['sin', 3, 4, S2], ['sin', 5, 6, HALF], ['cos', 1, 4, S2], ['sin', 5, 4, '-' + S2], ['sin', 4, 3, '-' + S3]] as [string, number, number, string][]), arg = `frac(${p === 1 ? '' : p}pi,${q})`, deg = `deg(${(180 * p) / q})`, below = r[0] === '-';
   return put(d, [f(`${fn}(${arg})=_`)], r, [below ? r.slice(1) : '-' + r, ...d.shuffle(below ? DOWN : UP)], [`${arg}=${deg}`, `${fn}(${deg})=${r}`]);
 });
 y11('dot', ['Dot product', 'ベクトルの内積', '向量数量积'], ['First times first, second times second, then add.', '成分どうしをかけて、たそう。', '对应分量相乘，再相加。'], (d, l) => {
@@ -107,10 +107,10 @@ y12('chain', ['The chain rule', '合成関数の微分', '复合函数求导'], 
   return put(d, [f(`diff((${t}+1)^3)=_`)], `${3 * a}(${t}+1)^2`, [`3(${t}+1)^2`, `${a}(${t}+1)^2`, `${3 * a}(${t}+1)^3`, `${3 * a}x^2`], [`diff(${t}+1)=${a}`, `diff((${t}+1)^3)=3(${t}+1)^2*${a}`]);
 });
 y12('product', ['The product rule', '積の微分', '乘积求导'], ['First derived times second, plus first times second derived.', '前を微分 × 後ろ ＋ 前 × 後ろを微分。', '前导后不导，加上前不导后导。'], (d) => {
-  const two = d.chance(0.5), p = two ? 'x^2' : 'x^3', up = two ? '2x' : '3x^2', low = two ? 'x' : 'x^2', which = d.int(0, 2);
-  if (which === 0) return put(d, [f(`diff(${p}e^x)=_`)], `(${up}+${p})e^x`, [`${up}e^x`, `(${up}-${p})e^x`, `${p}e^x`, `(2+${p})e^x`], [`diff(${p})=${up}`, 'diff(e^x)=e^x']);
+  const k = d.int(2, 6), p = `x^${k}`, up = k === 2 ? '2x' : `${k}x^${k - 1}`, low = k === 2 ? 'x' : `x^${k - 1}`, which = d.int(0, 2);
+  if (which === 0) return put(d, [f(`diff(${p}e^x)=_`)], `(${up}+${p})e^x`, [`${up}e^x`, `(${up}-${p})e^x`, `${p}e^x`, `(${k}+${p})e^x`], [`diff(${p})=${up}`, 'diff(e^x)=e^x']);
   if (which === 1) return put(d, [f(`diff(${p}sin(x))=_`)], `${up}sin(x)+${p}cos(x)`, [`${up}cos(x)`, `${up}sin(x)-${p}cos(x)`, `${p}cos(x)`, `${up}sin(x)`], [`diff(${p})=${up}`, 'diff(sin(x))=cos(x)']);
-  return put(d, [f(`diff(${p}ln(x))=_`)], `${up}ln(x)+${low}`, [two ? '2' : '3x', `${up}ln(x)`, `${up}ln(x)-${low}`, low], [`diff(${p})=${up}`, 'diff(ln(x))=frac(1,x)']);
+  return put(d, [f(`diff(${p}ln(x))=_`)], `${up}ln(x)+${low}`, [k === 2 ? '2' : k === 3 ? '3x' : `${k}x^${k - 2}`, `${up}ln(x)`, `${up}ln(x)-${low}`, low], [`diff(${p})=${up}`, 'diff(ln(x))=frac(1,x)']);
 });
 y12('areas', ['Integrals of e, sine and 1/x', 'いろいろな定積分', '常见函数的定积分'], ['Go back to the function whose derivative this is.', '微分するとこの式になる関数を思い出そう。', '想想哪个函数的导数是它。'], (d) => {
   const k = d.int(2, 6), which = d.int(0, 3);

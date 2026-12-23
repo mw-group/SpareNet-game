@@ -172,7 +172,7 @@ y6('speed', ['Speed, way and time', '速さ・道のり・時間', '速度、路
     : put(d, [s('time', v * t, v)], t, [t + 1, t - 1, v * t - v], [`${v * t}:${v}=${t}`], { claim: { speed: [v * t, v], want: 'time' } });
 });
 y6('circle', ['Area of a circle', '円の面積', '圆面积'], ['Radius times radius times 3.14.', '半径 × 半径 × 3.14。', '半径乘半径，再乘 3.14。'], (d, l) => {
-  const r = d.pick(l < 2 ? [1, 2, 3, 10] : [3, 4, 5, 6, 10]), fig: Fig = { k: 'circle', r };
+  const r = d.pick(l < 2 ? [1, 2, 3, 10, 20] : [3, 4, 5, 6, 7, 8, 9, 30]), fig: Fig = { k: 'circle', r };
   return put(d, [s('areaPi')], num(3.14 * r * r), [num(3.14 * 2 * r), num(3.14 * r), num(3.14 * 4 * r * r), num(3.14 * (r + 1) * (r + 1)), num(3.14 * (r + 2)), num(3.14 * r * r + 1)], [`${r}*${r}=${r * r}`, `${r * r}*3.14=${num(3.14 * r * r)}`], { fig, claim: { fig } });
 });
 y6('findx', ['A number called x', '文字 x を使った式', '用 x 表示的数'], ['Undo the steps from the end with the opposite step.', '逆の計算でもどそう。', '用相反的运算倒推回去。'], (d, l) => {
