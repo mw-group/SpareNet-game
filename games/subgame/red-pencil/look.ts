@@ -22,12 +22,16 @@ export const SPOTS: Record<string, [alone: number, left: number, right: number]>
 
 /** How much of each edge stays as it is when a picture is stretched: left, top, right, bottom. */
 export const EDGES: Record<string, [number, number, number, number]> = {
-  paper: [40, 40, 40, 40], slip: [28, 28, 28, 28], 'btn-night': [44, 42, 44, 42], 'btn-red': [44, 42, 44, 42], 'btn-lit': [44, 42, 44, 42],
+  paper: [60, 60, 60, 60], slip: [28, 28, 28, 28], 'btn-night': [44, 42, 44, 42], 'btn-red': [44, 42, 44, 42], 'btn-lit': [44, 42, 44, 42],
 };
+
+/** Screen pixels per pixel of the file, where it is not one third. */
+export const FINE: Record<string, number> = { paper: 0.2 };
 
 /** Pictures that are drawn already. */
 const DRAWN: string[] = [
-  'bg-hall', 'btn-night', 'genji', 'stand', 'tomi', 'tomi-b',
+  'bg-hall', 'bg-hearth', 'bg-kitchen', 'btn-night', 'dobashi', 'genji', 'genji-b', 'ishimori', 'ishimori-b', 'minase',
+  'nao', 'nao-b', 'paper', 'rabbit', 'stand', 'taichi', 'tomi', 'tomi-b',
 ];
 
 export const IMAGES: Record<string, string> = {};

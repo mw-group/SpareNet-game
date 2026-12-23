@@ -309,7 +309,7 @@ export function nightScene(ctx: Ctx, data?: unknown): void {
       const y = middle[chosen.indexOf(result.strikes)];
       s.sheet = sheet;
       s.depth++;
-      s.box(0, -210, 690, 900, '#f6ecd6', L.sheet + 12);
+      s.box(0, -205, 664, 860, '#f9e6c1', L.sheet + 12);
       stroke(s, y, 600, 120, () => {
         chosen.length = 0;
         sheet.kill();

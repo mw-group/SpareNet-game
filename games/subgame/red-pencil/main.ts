@@ -28,16 +28,16 @@ function titleScene(ctx: Ctx): void {
   s.text(0, 398, s.say('subtitle'), 29, CREAM, L.top, { width: 600 });
 
   const done = progress(ctx);
-  const high = 208, first = 180 - (3 - CASES.length) * 60;
+  const high = 160, first = -235 - (3 - CASES.length) * 60;
   CASES.forEach((c, i) => {
-    const y = first - i * (high + 18), open = i === 0 || !!done[CASES[i - 1].id];
+    const y = first - i * (high + 12), open = i === 0 || !!done[CASES[i - 1].id];
     const saved = ctx.save.get<{ marks: string[] } | null>('night-' + c.id, null);
     const plate = s.plate('paper', 0, y, 660, high, L.paper);
     if (!open) plate.alpha = 0.7;
-    s.text(-175, y + 72, s.say('case', i + 1), 24, RED, L.text, { width: 250, align: 'left' });
-    s.print(0, y + 36, s.t(c.title), 36, INK, L.text, 590);
-    s.text(0, y - 42, open ? s.t(c.teaser) : s.say('shut', i), 25, GREY, L.text, { width: 580, max: 3 });
-    if (done[c.id]) for (let k = 0; k < done[c.id]; k++) s.line(180 + k * 44, y + 72, 34, L.text, 7);
+    s.text(-200, y + 40, s.say('case', i + 1), 24, RED, L.text, { width: 200, align: 'left' });
+    s.print(0, y + 38, s.t(c.title), 34, INK, L.text, 390);
+    s.text(0, y - 24, open ? s.t(c.teaser) : s.say('shut', i), 24, GREY, L.text, { width: 580, max: 2 });
+    if (done[c.id]) for (let k = 0; k < done[c.id]; k++) s.line(218 + k * 34, y + 40, 26, L.text, 6);
     const go = (): void => {
       if (!open) return;
       if (!done[c.id] || !saved) { ctx.goto('night', i); return; }
@@ -45,8 +45,7 @@ function titleScene(ctx: Ctx): void {
     };
     s.press([plate], 660, high, 'case-' + (i + 1), go, { first: open && !done[c.id] });
   });
-  const foot = first - CASES.length * (high + 18);
-  s.button(0, Math.max(foot + 30, -600), 300, 84, s.say('help'), L.paper, 'help', () => showHelp(s, () => undefined), { size: 30 });
+  s.button(292, 634, 110, 60, '?', L.paper, 'help', () => showHelp(s, () => undefined), { size: 30 });
 }
 
 /** The end of a case: how clean the page is. */

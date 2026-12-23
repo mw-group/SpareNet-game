@@ -2,7 +2,7 @@
 import type { Actor, Ctx } from '../../../engine/api/core';
 import { fx, type Fx } from '../../../engine/api/fx';
 import { skin, type Skin } from '../../../engine/api/skin';
-import { EDGES, HAVE, SIZES } from './look';
+import { EDGES, FINE, HAVE, SIZES } from './look';
 import { hear } from './sounds';
 import type { T } from './types';
 import { WORDS } from './words';
@@ -133,7 +133,8 @@ export class Stage {
   }
   /** A sheet of paper, a slip or a button plate in any size. */
   plate(name: string, x: number, y: number, w: number, h: number, layer: number): Actor {
-    if (HAVE.has(name)) return this.sheet.add(this.sk.panel({ x: x, y: y, width: w, height: h, layer: layer, style: { image: name, inset: EDGES[name].map((v) => v * 3) as [number, number, number, number], scale: 1 / 3 } }));
+    const fine = FINE[name] ?? 1 / 3;
+    if (HAVE.has(name)) return this.sheet.add(this.sk.panel({ x: x, y: y, width: w, height: h, layer: layer, style: { image: name, inset: EDGES[name].map((v) => v / fine) as [number, number, number, number], scale: fine } }));
     return this.sheet.add(this.sk.panel({ x: x, y: y, width: w, height: h, layer: layer, style: PLAIN[name] }));
   }
 
@@ -142,6 +143,14 @@ export class Stage {
     const width = o.width ?? 660;
     let s = size, lines = wrap(text, s, width);
     while (o.max && lines.length > o.max && s > 16) { s -= 1; lines = wrap(text, s, width); }
+    // Centred lines are made about equally long, so that no single word is left over at the end.
+    if (o.align !== 'left' && lines.length > 1) {
+      for (let w = width * 0.95; w > width * 0.5; w -= width * 0.05) {
+        const even = wrap(text, s, w);
+        if (even.length > lines.length) break;
+        lines = even;
+      }
+    }
     const height = lines.length * Math.round(s * 1.2);
     const light = color === CREAM || color === AMBER;
     const actor = this.sheet.add(this.ctx.world.spawn({ x: x, y: o.top ? y - height / 2 : y, layer: layer, text: {
