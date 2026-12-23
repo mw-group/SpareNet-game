@@ -13,14 +13,18 @@ const KEYS = ['ABCDEFGHJK', 'MNPQRSTUVW', 'XYZ2345678', '9'];
 const LENGTH = 5;
 
 export function lobbyScene(): SceneDef {
+  /** The table has to be drawn again; that waits while a finger is down, or its tap would be lost. */
+  let due: (() => void) | null = null;
   return {
+    update(ctx: Ctx): void { if (due && !ctx.input.pointer.down) due(); },
     enter(ctx: Ctx, data?: unknown): void {
       const s = new Screen(ctx), n = net(ctx);
       let p: Panel | null = null, free = true;
+      due = null;
       ctx.audio.music('title', { volume: 0.42, fade: 1 });
       s.pic('bg-title', 0, 0, 0);
       s.fx.emitter(E.motes, { x: 0, y: 0, rate: 4 });
-      const plate = (w: number, h: number, title: string): Panel => { p?.close(); return (p = new Panel(s, w, h, title)); };
+      const plate = (w: number, h: number, title: string): Panel => { due = null; p?.close(); return (p = new Panel(s, w, h, title)); };
       const home = (): void => { ctx.save.set('table', ''); n.room?.leave(); ctx.goto('title', 'home'); };
 
       const door = (bad = ''): void => {
@@ -60,14 +64,14 @@ export function lobbyScene(): SceneDef {
         const draw = (): void => {
           const q = plate(820, 620, s.say('code') + '  ' + room.code), host = room.me.host;
           room.peers.forEach((v) => { const x = v.seat ? 210 : -210; q.pic(v.seat ? 'face-guest' : 'face-you', x, 142, 0.86); q.sign(x, 68, v.me ? s.say('you') : s.say('guest'), 26, v.here ? CREAM : PALE); });
-          if (room.peers.length < 2) { q.text(210, 132, s.say('waiting'), 22, GOLD, 300); q.text(0, -180, s.say('share'), 19, PALE, 640); }
+          if (room.peers.length < 2) { q.text(room.me.seat ? -210 : 210, 132, s.say('waiting'), 22, GOLD, 300); q.text(0, -180, s.say('share'), 19, PALE, 640); }
           if (host) rules(s, q, 0, 12, now); else q.text(0, -60, s.say('hostPicks'), 24, PALE);
           q.button(-140, -244, 230, 70, s.say('back'), 'green', 'back', home);
           if (host && room.peers.length > 1) q.button(140, -244, 230, 70, s.say('start'), 'red', 'start', () => { ctx.save.set('choice', now); room.start(now); });
         };
         draw();
-        room.onPeers(() => { if (room.peers.length > there) hear(ctx, 'join', { volume: 0.8 }); there = room.peers.length; draw(); });
-        room.onHost(draw);
+        room.onPeers(() => { if (room.peers.length > there) hear(ctx, 'join', { volume: 0.8 }); there = room.peers.length; due = draw; });
+        room.onHost(() => { due = draw; });
         room.onStart(() => ctx.goto('play'));
         room.onLine((l) => { if (l === 'lost') door('offline'); });
       };
