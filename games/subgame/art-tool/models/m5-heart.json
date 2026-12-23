@@ -1,0 +1,22 @@
+{
+  "game": "bramblepost",
+  "what": "The heart of the Unopened: the letter itself, grown to a closed envelope as large as a cart, 3 metres wide and 2.1 high, hanging in the air, held by vines all round like a treasure in arms. Warm cream paper with thickness, soft dents, worn corners, folds at the flap, an old stamp and a postmark (no readable words) on the front side beside the wax, faint tear stains. In the middle of the front the wax seal, 1 metre across, bright gold, with a post horn pressed into it: round, thick, with a poured rim. The vines cross over the corners, four long ends hang down and move; two big roses at the upper corners. The whole has nearly a face without having one: the flap as a brow, the seal as a mouth that keeps silent.\nThe Unopened is the last foe of the story. It has grown out of one single letter that a mother never dared to open, and does not want to give it up. It is afraid, not wicked: it holds, it does not hunt. At the end it lets go. It must be grand, sad and beautiful, not horrible. It stands in the middle of a great post hall full of undelivered letters. Wine red and plum purple vines as thick as trunks, slick, with light on their backs, cream letters caught between them, blunt honey yellow thorns, dark small leaves, a few faded roses.\nIt lives in the same world as refs/concept.png and refs/sheet.png (the hero, already finished): the same hand made it. Match that style exactly: sculpted, rounded, hand-painted, clear colours, warm light from above left painted in. The brambles are the sorrow of letters that were never delivered: thick plum purple and wine red vines, dark at the root, with a few honey yellow thorns and small green leaves, and somewhere a piece of cream letter paper with a red wax seal. They are afraid and stubborn, not evil: no gore, no blood, no teeth, nothing disgusting. Children play this game. When struck they shake and give up; they are never cut open. The design is your own, no known creature of another game.",
+  "size": "Seen from 3 to 25 metres, from slightly above, it fills half of the picture; the player also stands right beside it. The outline has to tell what it is about to do. In the game the texture is made smaller, to 512 x 512: large calm shapes, clear broad colours. Texture as JPEG of at most 1024 x 1024 and 300 KB; the whole file under 700 KB.",
+  "thin": "3 cm",
+  "gap": "12 mm",
+  "triangles": 4000,
+  "keep": "- refs/m5-heart.glb holds the present figure with its skeleton and its motions: idle, wind-rain, rain, bow, open, hit, up, end. Import it, KEEP the armature, the names and rest pose of the bones and all motions exactly as they are, remove its old meshes, and bind your new ones to that skeleton (at most 4 weights per corner, smooth weights where limbs bend; nothing tears or collapses in any motion). Same outer size as the old figure within 5 percent, joints where the bones are. Meshes: 'letter' (envelope and vines) and four states of the seal, of which the game shows only one at a time: 'wax-0' whole, 'wax-1' with one deep crack, 'wax-2' broken in many pieces that still hold together, 'wax-3' open: only a few pieces at the rim are left and the flap's edge is seen. All with one material 'body' and the same texture; the seal at most 350 triangles in each state. Behind the wax the paper must look finished. The bones that lift the flap, squeeze the vines and spread the ends keep their work: in 'rain' the flap opens a hand's breadth, in 'end' the vines let go one after another. Export all motions as actions, sampled, so that none is lost or changes its length: at the end compare names and lengths with the reference by reading both files.\n- refs/*.py are the scripts with which the hero was made (keeping skeleton and motions, checking, baking, the sheet). Take over what helps; the shapes must be new.",
+  "sheet": ", and below it eight moments of the motions, each beside a grey figure 1.6 m high; also the four states of the seal",
+  "refs": [
+    "bramblepost/assets/m5-heart.glb",
+    "art-tool/models/courier/concept.png",
+    "art-tool/build/codex-model/courier/out/sheet.png",
+    "art-tool/models/courier/preserve.py",
+    "art-tool/models/courier/inspectglb.py",
+    "art-tool/models/courier/checks.py",
+    "art-tool/models/courier/bake.py",
+    "art-tool/models/courier/rig.py",
+    "art-tool/models/courier/packing.py",
+    "art-tool/models/courier/sheet.py"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "game": "bramblepost",
+  "what": "One arm of the Unopened; the game shows it twice, left and right. A mighty root of a thicket: one vine as thick as a trunk, two or three thinner ones wound round it in a long spiral, tapering to a curled tip with a heavy knot of thorns before it, with which it slams and sweeps. Standing it is an S 6 metres high; lying flat it is 8.3 metres long. Six or seven cream letters with red seals are clamped between the vines, as if it kept them safe. On the inner side of the knot it is tender: rose coloured with a bud; that is where one strikes it while it lies. It has no face, but its way of moving is a gesture of holding.\nThe Unopened is the last foe of the story. It has grown out of one single letter that a mother never dared to open, and does not want to give it up. It is afraid, not wicked: it holds, it does not hunt. At the end it lets go. It must be grand, sad and beautiful, not horrible. It stands in the middle of a great post hall full of undelivered letters. Wine red and plum purple vines as thick as trunks, slick, with light on their backs, cream letters caught between them, blunt honey yellow thorns, dark small leaves, a few faded roses.\nIt lives in the same world as refs/concept.png and refs/sheet.png (the hero, already finished): the same hand made it. Match that style exactly: sculpted, rounded, hand-painted, clear colours, warm light from above left painted in. The brambles are the sorrow of letters that were never delivered: thick plum purple and wine red vines, dark at the root, with a few honey yellow thorns and small green leaves, and somewhere a piece of cream letter paper with a red wax seal. They are afraid and stubborn, not evil: no gore, no blood, no teeth, nothing disgusting. Children play this game. When struck they shake and give up; they are never cut open. The design is your own, no known creature of another game.",
+  "size": "Seen from 3 to 25 metres, from slightly above, it fills half of the picture; the player also stands right beside it. The outline has to tell what it is about to do. In the game the texture is made smaller, to 512 x 512: large calm shapes, clear broad colours. Texture as JPEG of at most 1024 x 1024 and 300 KB; the whole file under 700 KB.",
+  "thin": "3 cm",
+  "gap": "12 mm",
+  "triangles": 3000,
+  "keep": "- refs/m5-arm.glb holds the present figure with its skeleton and its motions: idle, grow, wind-slam, slam, lie, rise, wind-sweep, sweep, hit, wilt. Import it, KEEP the armature, the names and rest pose of the bones and all motions exactly as they are, remove its old meshes, and bind your new ones to that skeleton (at most 4 weights per corner, smooth weights where limbs bend; nothing tears or collapses in any motion). Same outer size as the old figure within 5 percent, joints where the bones are. One mesh named 'arm' with one material 'body'. The vine is bent far by its 8 bones (standing in an S, lying straight): give it enough rings, spread the weights smoothly along its length, and check that nothing folds in or gets thin in grow, slam, lie, sweep and wilt. Export all motions as actions, sampled, so that none is lost or changes its length: at the end compare names and lengths with the reference by reading both files.\n- refs/*.py are the scripts with which the hero was made (keeping skeleton and motions, checking, baking, the sheet). Take over what helps; the shapes must be new.",
+  "sheet": ", and below it eight moments of the motions, each beside a grey figure 1.6 m high",
+  "refs": [
+    "bramblepost/assets/m5-arm.glb",
+    "art-tool/models/courier/concept.png",
+    "art-tool/build/codex-model/courier/out/sheet.png",
+    "art-tool/models/courier/preserve.py",
+    "art-tool/models/courier/inspectglb.py",
+    "art-tool/models/courier/checks.py",
+    "art-tool/models/courier/bake.py",
+    "art-tool/models/courier/rig.py",
+    "art-tool/models/courier/packing.py",
+    "art-tool/models/courier/sheet.py"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "game": "bramblepost",
+  "what": "Small things that the foes throw or raise, in an adventure about delivering lost letters. They are seen for one or two seconds at a time, in quick movement, from 2 to 12 metres: one glance has to be enough, so each has one strong form and strong light against dark.\nIt lives in the same world as refs/concept.png and refs/sheet.png (the hero, already finished): the same hand made it. Match that style exactly: sculpted, rounded, hand-painted, clear colours, warm light from above left painted in. The brambles are the sorrow of letters that were never delivered: thick plum purple and wine red vines, dark at the root, with a few honey yellow thorns and small green leaves, and somewhere a piece of cream letter paper with a red wax seal. They are afraid and stubborn, not evil: no gore, no blood, no teeth, nothing disgusting. Children play this game. When struck they shake and give up; they are never cut open. The design is your own, no known creature of another game.",
+  "size": "In the game the shared texture is made smaller, to 256 x 256: broad colours, no fine lines. Texture as JPEG of at most 512 x 512 and 80 KB.",
+  "thin": "12 mm",
+  "gap": "5 mm",
+  "keep": "- The reference .glb files show role, size, origin and direction of every model: keep origin, direction and outer size within 5 percent. Same names for the meshes as there. No skeletons. All files share the same texture bytes. No transparency.",
+  "models": [
+    {
+      "name": "m2-spark",
+      "triangles": 160,
+      "what": "The ball of light a bog lantern throws (0.17 m radius with a few small thorns and a short tail of flame behind, about 0.5 m long in all): a seed of honey yellow to white light in a loose twist of dark vine. Meshes as in the reference; two materials: 'eyes_shine' for the light, 'body' for the vine."
+    },
+    {
+      "name": "m4-page",
+      "triangles": 90,
+      "what": "A letter folded to a dart, 0.8 m long, flies along the same direction as in the reference: cream and lilac paper, airmail edge in teal and coral, a pink thorn at its tip, a red seal. The paper has thickness. Material 'body'."
+    },
+    {
+      "name": "m5-page",
+      "triangles": 60,
+      "what": "A folded letter that flies, 0.4 m: cream paper, wine red seal, a dark wine red back so that it is seen against the pale floor. Material 'body'."
+    },
+    {
+      "name": "m5-thorn",
+      "triangles": 250,
+      "what": "A ring of thorns that shoots out of the stone floor, 1.7 m radius, 1.5 m high, origin at the floor, its foot a little below: eight to ten strong curved thorn vines of different height leaning outward, wine red with honey yellow tips, two or three small torn letters speared low. Must read as 'do not stand here' in half a second and still be blunt enough for a children's book. Material 'body'."
+    }
+  ],
+  "refs": [
+    "bramblepost/assets/m2-spark.glb",
+    "bramblepost/assets/m4-page.glb",
+    "bramblepost/assets/m5-page.glb",
+    "bramblepost/assets/m5-thorn.glb",
+    "art-tool/models/courier/concept.png",
+    "art-tool/build/codex-model/courier/out/sheet.png",
+    "art-tool/models/courier/preserve.py",
+    "art-tool/models/courier/inspectglb.py",
+    "art-tool/models/courier/checks.py",
+    "art-tool/models/courier/bake.py"
+  ]
+}
