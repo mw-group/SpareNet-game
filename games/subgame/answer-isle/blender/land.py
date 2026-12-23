@@ -37,7 +37,7 @@ def smooth(a, b, v):
     return t * t * (3 - 2 * t)
 
 
-def noise(size, seed):
+def noise(size, seed, X, Z):
     net = np.random.default_rng(seed).uniform(-1, 1, (64, 64))
     u, v = X / size + 100, Z / size + 100
     i, j = np.floor(u).astype(int), np.floor(v).astype(int)
@@ -46,7 +46,7 @@ def noise(size, seed):
     return (g(i, j) * (1 - a) + g(i + 1, j) * a) * (1 - b) + (g(i, j + 1) * (1 - a) + g(i + 1, j + 1) * a) * b
 
 
-def to_paths():
+def to_paths(X, Z):
     far = np.full(X.shape, 9.0)
     for line in W['paths']:
         for (ax, az), (bx, bz) in zip(line, line[1:]):
@@ -56,21 +56,33 @@ def to_paths():
     return far
 
 
-def paint(k):
+def way_edge(X, Z):
+    """Distance to the edge of the paths, negative on a path. The edge is a little uneven."""
+    return to_paths(X, Z) - 0.12 * noise(1.7, 9, X, Z) - 0.8
+
+
+def grass_edge(X, Z):
+    return 0.86 + 0.1 * noise(1.7, 9, X, Z)
+
+
+def paint(k, X, Z, Y, gx, gz, onway, ongrass):
+    """Colours of points; `onway`, `ongrass`: which side of the edges their face lies on, 0 or 1."""
     c = {n: S.rgb(v) for n, v in SEASONS[k].items()}
     mix = lambda a, b, t: a * (1 - t[..., None]) + b * t[..., None]  # noqa: E731
-    gz, gx = np.gradient(Y, W['step'])
     slope = np.hypot(gx, gz)
-    wide, fine = noise(6, 3), noise(1.7, 9)
+    wide, fine = noise(6, 3, X, Z), noise(1.7, 9, X, Z)
     col = mix(c['grass'], c['high'], smooth(0.8, 5.5, Y) * 0.8 + 0.25 * smooth(0, 0.8, wide))
-    col = mix(col, c['spot'], smooth(0.25, 0.7, noise(3.2, 21)) * 0.6)
+    col = mix(col, c['spot'], smooth(0.25, 0.7, noise(3.2, 21, X, Z)) * 0.6)
     # Sand up to the edge of the grass; the edge is uneven.
-    e = 0.86 + 0.1 * fine
-    col = mix(np.broadcast_to(c['sand'], col.shape), col, smooth(e - 0.08, e + 0.07, Y))
-    col = mix(col, c['edge'], np.exp(-((Y - e) / 0.07) ** 2) * 0.6)
+    e = grass_edge(X, Z)
+    col = mix(np.broadcast_to(c['sand'], col.shape), col, ongrass)
+    col = mix(col, c['edge'], np.exp(-(np.maximum(Y - e, 0) / 0.06) ** 2) * 0.75 * ongrass)
+    col = mix(col, c['sand'] * 0.9, np.exp(-(np.minimum(Y - e, 0) / 0.035) ** 2) * 0.7 * (1 - ongrass))
     col = mix(col, c['rock'], smooth(0.75, 1.15, slope) * (Y > 1.0) * 0.85)
-    path = to_paths()
-    col = mix(col, c['path'], (1 - smooth(0.62 + 0.18 * fine, 1.0 + 0.18 * fine, path)) * (Y > 0.6))
+    # The path: darker earth along its edge, and the grass beside it a little darker too.
+    path = way_edge(X, Z)
+    col = mix(col, col * 0.84, np.exp(-(np.maximum(path, 0) / 0.16) ** 2) * (1 - onway) * ongrass * (Y > 0.6))
+    col = mix(col, mix(np.broadcast_to(c['path'], col.shape), c['path'] * 0.88, np.exp(-(np.minimum(path, 0) / 0.14) ** 2)), onway)
     # Wet sand, mud with ripples, then the sea floor: it turns into the colour of deep water.
     wet = 1 - smooth(-0.1, 0.32, Y)
     col = mix(col, S.rgb('#cdb384'), wet)
@@ -93,23 +105,64 @@ for k in [int(a) for a in args if a in '0123'] or range(4):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     S.MATERIALS.clear()
     keep = Y > -2.9
-    faces = []
+    gz, gx = np.gradient(Y, W['step'])
+    # Where the edge of a path or of the grass runs, the ground is cut finer, so that the edge is clean.
+    way, e = way_edge(X, Z), grass_edge(X, Z)
+    def crosses(v, lo, hi):
+        a = np.stack([v[:-1, :-1], v[:-1, 1:], v[1:, :-1], v[1:, 1:]])
+        return (a.min(0) < hi) & (a.max(0) > lo)
+    fine = (crosses(way, -0.2, 0.2) & (np.maximum(Y[:-1, :-1], Y[1:, 1:]) > 0.6)) | crosses(Y - e, -0.06, 0.06)
+    faces, more, CUT = [], [], 3
     for j in range(NZ - 1):
         for i in range(NX - 1):
             q = [(j, i), (j, i + 1), (j + 1, i + 1), (j + 1, i)]
             if any(keep[a] for a in q):
                 a, b, c, d = (p * NX + r for p, r in q)
                 # The shorter diagonal by height, so that edges of terraces stay smooth.
-                faces += [[a, b, c], [a, c, d]] if abs(Y[q[0]] - Y[q[2]]) < abs(Y[q[1]] - Y[q[3]]) else [[a, b, d], [b, c, d]]
+                first = abs(Y[q[0]] - Y[q[2]]) < abs(Y[q[1]] - Y[q[3]])
+                if not fine[j, i]:
+                    faces += [[a, b, c], [a, c, d]] if first else [[a, b, d], [b, c, d]]
+                    continue
+                # Points of the finer net lie on the two flat halves of the square: no gap to the coarse neighbours.
+                at = NX * NZ + len(more)
+                for s in range(CUT + 1):
+                    for t in range(CUT + 1):
+                        u, v = t / CUT, s / CUT
+                        w = ((1 - u, u - v, v, 0) if u > v else (1 - v, 0, u, v - u)) if first else ((1 - u - v, u, 0, v) if u + v < 1 else (0, 1 - v, u + v - 1, 1 - u))
+                        more.append([sum(g * m[p] for g, p in zip(w, q)) for m in (X, Z, Y, gx, gz)])
+                for s in range(CUT):
+                    for t in range(CUT):
+                        n = at + s * (CUT + 1) + t
+                        r = [n, n + 1, n + CUT + 2, n + CUT + 1]
+                        faces += [[r[0], r[1], r[2]], [r[0], r[2], r[3]]] if first else [[r[0], r[1], r[3]], [r[1], r[2], r[3]]]
     used, f = np.unique(np.array(faces), return_inverse=True)
     f = f.reshape(-1, 3)
-    p = np.stack([-X.ravel(), Y.ravel(), Z.ravel()], 1)[used]
+    every = np.concatenate([np.stack([m.ravel() for m in (X, Z, Y, gx, gz)], 1), np.array(more)])[used]
+    # Points near an edge are moved onto it, so that the edge runs along sides of faces.
+    near, h = used >= NX * NZ, W['step'] / CUT * 0.52
+    for f0, floor in ((lambda x, z, y: way_edge(x, z), 0.6), (lambda x, z, y: y - grass_edge(x, z), -9)):
+        x, z, y, sx, sz = every.T
+        d = 0.02
+        v = f0(x, z, y)
+        ax = (f0(x + d, z, y + sx * d) - f0(x - d, z, y - sx * d)) / (2 * d)
+        az = (f0(x, z + d, y + sz * d) - f0(x, z - d, y - sz * d)) / (2 * d)
+        q = np.maximum(ax ** 2 + az ** 2, 1e-4)
+        mx, mz = -v * ax / q, -v * az / q
+        go = near & (np.hypot(mx, mz) < h) & (y > floor)
+        every[go, 0] += mx[go]
+        every[go, 1] += mz[go]
+        every[go, 2] += (sx * mx + sz * mz)[go]
+    p = np.stack([-every[:, 0], every[:, 2], every[:, 1]], 1)
+    corner = every[f.ravel()]
+    middle = every[f].mean(1)
+    onway = np.repeat((way_edge(middle[:, 0], middle[:, 1]) < 0) & (middle[:, 2] > 0.6), 3).astype(float)
+    ongrass = np.repeat(middle[:, 2] > grass_edge(middle[:, 0], middle[:, 1]), 3).astype(float)
     mesh = bpy.data.meshes.new('land')
     # The changed sign of x has turned every face over once already.
     mesh.from_pydata(S.to_blender(p).tolist(), [], f.tolist())
     ob = bpy.data.objects.new('land', mesh)
     bpy.context.collection.objects.link(ob)
-    S.finish(ob, paint(k).reshape(-1, 3)[used], {}, 'ground')
+    S.finish(ob, paint(k, *corner.T[:, :, None], onway[:, None], ongrass[:, None]).reshape(-1, 3), {}, 'ground')
     path = os.path.join(here, '..', 'assets', f'land{k}.glb')
     S.save(path)
     print('MADE land', k, os.path.getsize(path) // 1024, 'KB', len(f), 'faces', 'up' if mesh.polygons[len(f) // 2].normal.z > 0 else 'DOWN')

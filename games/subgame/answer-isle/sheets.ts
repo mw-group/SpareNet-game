@@ -1,7 +1,8 @@
 // The panels that open over the island: seeds, a repair, trade, bag, notes, finds, pause. Each says what was chosen, play.ts does it.
 import type { Actor, Ctx } from '../../../engine/api/core';
-import { CROPS, CROP_IDS, CURIOS, FISH_IDS, STUFF, WORKS, isFood, type CropId, type Stuff, type Who, type WorkId } from './data';
+import { CROPS, CROP_IDS, CURIOS, DECOR_COST, DECOR_IDS, FISH_IDS, STUFF, WORKS, isFood, type CropId, type Stuff, type Who, type WorkId } from './data';
 import { H, PAL } from './look';
+import type { DecorId } from './map';
 import { Panel, icon } from './panel';
 import type { Isle } from './rules';
 import { ITEMS, NAMES, RULES, UI, WORK_WORDS, HELP, fill, type Lang } from './words';
@@ -107,6 +108,19 @@ export class Sheets {
     });
     const n = all.filter((i) => this.isle.s.book[i]).length;
     m.text(0, -350, `${n} / ${all.length}`, 24, PAL.soft);
+    return m;
+  }
+  /** What makes the island nicer: bought once, then set up or put away as one likes. */
+  decor(chosen: (id: DecorId) => void, close: () => void): Panel {
+    const { isle } = this, h = 846, m = this.open(h, this.tr(UI.decor), close);
+    this.coins(m, -206, h / 2 - 52, isle.s.coins);
+    DECOR_IDS.forEach((d, i) => {
+      const x = -152 + (i % 3) * 152, y = h / 2 - 174 - Math.floor(i / 3) * 172, own = isle.owns(d), up = isle.has('x-' + d), can = own || isle.s.coins >= DECOR_COST[d], parts = [m.board(x, y, 144, 160, 'cell', 2), m.icon(x, y + 26, 'x-' + d, 84), m.fit(x, y - 32, this.tr(ITEMS['x-' + d]), 20, 130)];
+      if (own) parts.push(m.fit(x, y - 58, this.tr(up ? UI.stands : UI.stored), 18, 130, up ? PAL.ok : PAL.soft)); else this.coins(m, x - 26, y - 58, DECOR_COST[d], !can);
+      m.area(x, y, 144, 160, () => chosen(d), parts).on = can;
+      if (!can) for (const a of parts) a.alpha = 0.45;
+    });
+    m.first = 1;
     return m;
   }
   pause(always: boolean, toggle: () => void, toTitle: () => void, close: () => void): Panel {

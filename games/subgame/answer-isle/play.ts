@@ -1,10 +1,10 @@
 // A visit to the island: fingers and keys on one side, the rules on the other, the view in between.
 import type { Actor, Ctx, Loop } from '../../../engine/api/core';
 import type { Fx } from '../../../engine/api/fx';
-import { CROPS, PEOPLE, STUFF, WORKS, type CropId, type Item, type Who, type WorkId } from './data';
+import { CROPS, DECOR_COST, DECOR_IDS, PEOPLE, STUFF, WORKS, type CropId, type Item, type Who, type WorkId } from './data';
 import { Angling } from './fish';
 import { H, PAL, W } from './look';
-import { BEDS, DRIFT, FRUITS, PLACES, SHELLS, WATERS, ground, inland, type Spot, type WaterId } from './map';
+import { BEDS, DECOR, DRIFT, FRUITS, PLACES, SHELLS, WATERS, ground, inland, type Spot, type WaterId } from './map';
 import { Panel, dress, icon, plate } from './panel';
 import { Isle, fresh, type Save } from './rules';
 import type { Line, Scene } from './scenes';
@@ -12,7 +12,7 @@ import { Sheets } from './sheets';
 import { LABEL } from './skin';
 import { hear } from './sounds';
 import { RIPPLE, TWINKLE, View } from './view';
-import { ANSWERS, CHAT, DO, FINALE, GOAL, HELP, ITEMS, NAMES, SEASONS, THANKS, UI, WEATHERS, WORK_WORDS, fill, langOf, type Deed, type Lang, type T3 } from './words';
+import { ADORN, ANSWERS, CHAT, DO, FINALE, GOAL, HELP, ITEMS, NAMES, SEASONS, THANKS, UI, WEATHERS, WORK_WORDS, fill, langOf, type Deed, type Lang, type T3 } from './words';
 
 export const loadIsle = (ctx: Ctx): Save | null => { const s = ctx.save.get<Save | null>('isle', null); return s && s.v === 1 ? s : null; };
 /** The clock on the wall as an hour, unless the player wants daylight always. */
@@ -21,12 +21,19 @@ export const hourOf = (ctx: Ctx): number => { if (ctx.save.get('always', false))
 /** Something the hero can do somewhere. `r` is how far around it a finger may land, `reach` how near the hero must be. */
 interface Target { key: string; at: Spot; y: number; use: Spot; reach: number; deed: Deed; run: () => void; r: number }
 
-/** An arrow made of two strokes, for the way to go. */
+/** A small sign at the edge of the screen: a picture of what the next aim is, with a corner that points there. */
 class Pointer {
-  private a: Actor[];
-  constructor(ctx: Ctx, layer: number) { this.a = ([['#ffffff', 13, 40], ['#e4614a', 7, 34]] as const).flatMap(([color, h, w], k) => [1, -1].map(() => ctx.world.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: w, height: h, radius: h / 2, color }, layer: layer + k }))); }
-  set(x: number, y: number, angle: number, on: boolean): void {
-    this.a.forEach((p, i) => { const s = i % 2 ? -1 : 1, t = ((angle + 180 + s * 42) * Math.PI) / 180; p.visible = on; p.x = x + Math.cos(t) * 12; p.y = y + Math.sin(t) * 12; p.angle = angle + s * 42; });
+  private tip: Actor; private plate: Actor; private pic: Actor | null = null;
+  private shown = '';
+  constructor(private ctx: Ctx, private layer: number) {
+    this.tip = ctx.world.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: 26, height: 26, radius: 4, color: '#fffaf0' }, layer });
+    this.plate = plate(0, 0, 68, 68, 'bubble', layer + 1);
+  }
+  set(x: number, y: number, angle: number, sign: string, on: boolean): void {
+    if (sign && sign !== this.shown) { this.pic?.kill(); this.pic = icon(this.ctx, 0, 0, sign, 52, this.layer + 2); this.shown = sign; }
+    for (const a of [this.tip, this.plate, this.pic]) if (a) { a.visible = on; a.x = x; a.y = y; }
+    const t = (angle * Math.PI) / 180;
+    this.tip.x += Math.cos(t) * 32; this.tip.y += Math.sin(t) * 32; this.tip.angle = angle + 45;
   }
 }
 
@@ -56,10 +63,13 @@ export class Play {
   private pointer: Pointer;
   private bubbles: { who: Who; parts: Actor[]; kind: string }[] = [];
   private goalAt: Spot | null = null;
+  private goalSign = 'heart';
   private helpLeft = 0;
   private repeat: CropId | null = null;
   private waves: Loop;
   private stride = 0;
+  /** Seconds since the ferry put the hero ashore, on the very first day. */
+  private arrival = -1;
   private evening = -1;
   private finale = -1;
   private chatted: Partial<Record<Who, number>> = {};
@@ -69,6 +79,7 @@ export class Play {
     this.fire = dress(ctx);
     const now = Date.now(), old = loadIsle(ctx), s = old ?? fresh(now, ctx.random.int(1, 2 ** 31 - 1));
     this.isle = new Isle(s);
+    if (!this.isle.told('oto1')) s.at = { x: 0.4, z: -18.4 };
     const news = this.isle.clock(now), next = !!old && this.isle.newDayDue(now);
     if (next) this.isle.newDay(now);
     if (this.bellNight()) s.weather = 'fog';
@@ -99,7 +110,17 @@ export class Play {
     if (news.done) lines.push(this.tr(UI.doneW, this.tr(WORK_WORDS[news.done][0])));
     if (next) this.say(this.tr(UI.day, s.day), [`${this.tr(SEASONS[this.isle.season])}  ${this.tr(WEATHERS[s.weather])}`, ...(lines.length ? lines : [this.tr(UI.calm)])]);
     else if (lines.length && home) this.say(this.tr(UI.away), lines);
+    if (!this.isle.told('oto1')) { this.arrival = 0; this.view.passing = true; this.view.hero.turn = 180; this.view.shoot('land', { x: 1.8, y: 0.4, z: -20.5 }); this.view.jump(); this.showHud(false); }
     this.save();
+  }
+  /** The ferry goes, and the old woman speaks first. */
+  private arrive(dt: number): void {
+    const { view } = this, was = this.arrival, t = (this.arrival += dt);
+    view.ferryOut = Math.max(0, t - 0.8) ** 1.7 * 0.9;
+    if (was < 0.9 && t >= 0.9) hear(this.ctx, 'ferry', { volume: 0.8 });
+    if (t < 4.4 && !(t > 1.5 && (this.ctx.input.pointer.pressed || this.ctx.input.pressed('act')))) return;
+    this.arrival = -1; view.passing = false; view.ferryOut = 0;
+    this.meet('oto');
   }
   private tr(k: T3, ...v: (string | number)[]): string { return fill(k[this.lang], ...v); }
   /** Everything is told but the last thing: tonight there is fog. */
@@ -115,6 +136,14 @@ export class Play {
   private openBag(trade: boolean): void {
     const again = (): void => this.openBag(trade);
     this.put(this.sheets.bag(trade ? (item, n) => { const got = this.isle.sell(item, n); hear(this.ctx, 'coin'); this.toast('coins', `+${got}`); again(); } : null, trade ? (s) => { if (this.isle.buy(s)) { hear(this.ctx, 'coin'); this.toast(s, '+1'); } again(); } : null, () => this.put(this.sheets.finds(this.close)), this.close));
+  }
+  private openDecor(): void {
+    this.put(this.sheets.decor((id) => {
+      const up = this.isle.adorn(id), at = DECOR[id]; this.shut(); hear(this.ctx, up ? 'build' : 'tap'); this.save();
+      // Look at the place while the thing appears there, then back to the hero.
+      this.view.shoot('fish', { x: at.x, y: ground(at.x, at.z) + 0.6, z: at.z }); this.busy = 2.6; this.after = () => { this.view.shoot('walk'); this.openDecor(); };
+      this.ctx.time.after(0.8, () => { this.view.refresh(); if (up) { hear(this.ctx, 'done'); const q = this.view.stage.toScreen(at.x, ground(at.x, at.z) + 0.8, at.z); if (q) this.fire.burst('leaves', q.x, q.y, { scale: 1.2 }); } });
+    }, this.close));
   }
   private openNotes(): void {
     this.put(this.sheets.notes((to) => {
@@ -148,7 +177,7 @@ export class Play {
     const { isle, view } = this, s = isle.s, { hero } = view, out: Target[] = [];
     const add = (key: string, at: Spot, use: Spot, deed: Deed, run: () => void, r = 46, up = 0.5, reach = 0.9): void => { out.push({ key, at, use, deed, run, r, reach, y: view.ways.height(at.x, at.z) + up }); };
     for (const w of PEOPLE) {
-      const f = view.folk.get(w); if (!f?.thing.visible) continue;
+      const f = view.folk.get(w); if (!f?.here) continue;
       const d = Math.hypot(hero.x - f.x, hero.z - f.z) || 1, k = Math.min(1, 1.25 / d);
       add(w, { x: f.x, z: f.z }, { x: f.x + (hero.x - f.x) * k, z: f.z + (hero.z - f.z) * k }, 'talk', () => this.meet(w), 54, 0.9, 1.7);
     }
@@ -166,14 +195,14 @@ export class Play {
       add('work-' + id, p, p.use, 'build', () => this.openWork(id), 60, 0.6, 1.1);
     }
     add('board', PLACES.board, PLACES.board.use, 'board', () => this.openBoard(), 48, 0.9, 1.1);
-    add('hut', PLACES.hut, PLACES.hut.use, 'shelf', () => this.put(this.sheets.finds(this.close)), 80, 1.4, 1);
+    add('hut', PLACES.hut, PLACES.hut.use, 'shelf', () => this.openDecor(), 80, 1.4, 1);
     if (isle.has('stall')) add('stall', PLACES.stall, PLACES.stall.use, 'sell', () => this.openBag(true), 64, 1.2, 1.2);
     for (const w of ['pier', 'rocks', 'islet'] as WaterId[]) if (w !== 'pier' || isle.has('pier')) add('fish-' + w, WATERS[w].float, WATERS[w].stand, 'fish', () => this.fish(w), 60, 0, 1.2);
     if (!isle.has('bridge')) add('boat', PLACES.boat, PLACES.boat.use, 'row', () => this.row(), 50, 0.4, 1.2);
     return out;
   }
   private openBoard(): void { const id = this.isle.open().find((w) => WORKS[w].place === 'board'); if (id && !this.isle.s.site) this.openWork(id); else this.openNotes(); }
-  private reach(t: Target): boolean { const { hero } = this.view, use = Math.hypot(hero.x - t.use.x, hero.z - t.use.z); return use < (t.deed === 'fish' ? 1.2 : 0.45) || Math.hypot(hero.x - t.at.x, hero.z - t.at.z) < t.reach; }
+  private reach(t: Target): boolean { const { hero } = this.view, use = Math.hypot(hero.x - t.use.x, hero.z - t.use.z); return use < (t.deed === 'fish' ? 1.2 : /^(pick|plant|water|reap|wait)$/.test(t.deed) ? 0.45 : 0.75) || Math.hypot(hero.x - t.at.x, hero.z - t.at.z) < t.reach; }
   private walk(t: Target): void {
     const { view } = this;
     this.todo = t;
@@ -276,7 +305,7 @@ export class Play {
       return;
     }
     const l = t.lines[t.at], by = l.by === undefined ? t.who : l.by, y = -H / 2 + 168, f = by ? this.view.folk.get(by) : undefined;
-    if (f?.thing.visible) f.clip = 'talk';
+    if (f?.here) f.clip = 'talk';
     hear(ctx, by ? 'talk' : 'page', { volume: 0.6 });
     const p = new Panel(ctx, 46, 0);
     p.board(0, y, 516, 226);
@@ -390,18 +419,19 @@ export class Play {
     });
   }
   /** The one thing that would be good to do next, and where. */
-  private goal(): { text: string; at: Spot | null } {
+  private goal(): { text: string; at: Spot | null; sign?: string } {
     const { isle } = this, s = isle.s, { hero, folk } = this.view, item = (i: string): string => this.tr(ITEMS[i]), work = (id: WorkId): string => this.tr(WORK_WORDS[id][0]);
-    const spot = (w: Who): Spot | null => { const f = folk.get(w); return f && f.thing.visible ? { x: f.x, z: f.z } : null; }, far = (p: Spot): number => Math.hypot(p.x - hero.x, p.z - hero.z), close = (l: Spot[]): Spot | null => l.slice().sort((a, b) => far(a) - far(b))[0] ?? null;
-    if (!isle.told('oto1')) return { text: this.tr(GOAL.oto), at: spot('oto') };
-    if (!isle.has('pier')) return isle.count('wood') < 5 ? { text: this.tr(GOAL.wood, isle.count('wood')), at: close(DRIFT.filter((_, i) => s.drift[i] === 'wood')) } : { text: this.tr(GOAL.pier), at: PLACES.pier.use };
-    if (this.bellNight()) return { text: this.tr(GOAL.bell), at: spot('oto') };
-    const ripe = BEDS.filter((_, i) => isle.ripe(i)); if (ripe.length) return { text: this.tr(GOAL.reap), at: close(ripe) };
-    for (const w of PEOPLE) if (spot(w) && isle.scene(w)) return { text: this.tr(GOAL.scene, this.tr(NAMES[w])), at: spot(w) };
-    const free = BEDS.filter((_, i) => isle.bedOpen(i) && !s.beds[i].crop); if (free.length && s.coins >= 2) return { text: this.tr(GOAL.plant), at: close(free) };
-    const g = s.wishes.find((_, i) => isle.canGive(i)); if (g) return { text: this.tr(GOAL.wish, this.tr(NAMES[g.who]), item(g.item)), at: spot(g.who) };
-    const can = isle.open().find((id) => isle.canBuild(id)); if (can) return { text: this.tr(GOAL.work, work(can)), at: PLACES[WORKS[can].place].use };
-    if (!s.taught.includes('fish')) return { text: this.tr(GOAL.fish), at: WATERS.pier.stand };
+    const spot = (w: Who): Spot | null => { const f = folk.get(w); return f && f.here ? { x: f.x, z: f.z } : null; }, far = (p: Spot): number => Math.hypot(p.x - hero.x, p.z - hero.z), close = (l: Spot[]): Spot | null => l.slice().sort((a, b) => far(a) - far(b))[0] ?? null;
+    if (!isle.told('oto1')) return { text: this.tr(GOAL.oto), at: spot('oto'), sign: 'oto' };
+    if (!isle.has('pier')) return isle.count('wood') < 5 ? { text: this.tr(GOAL.wood, isle.count('wood')), at: close(DRIFT.filter((_, i) => s.drift[i] === 'wood')), sign: 'wood' } : { text: this.tr(GOAL.pier), at: PLACES.pier.use, sign: 'mallet' };
+    if (this.bellNight()) return { text: this.tr(GOAL.bell), at: spot('oto'), sign: 'bell' };
+    const ripe = BEDS.filter((_, i) => isle.ripe(i)); if (ripe.length) return { text: this.tr(GOAL.reap), at: close(ripe), sign: s.beds.find((_, i) => isle.ripe(i))!.crop };
+    for (const w of PEOPLE) if (spot(w) && isle.scene(w)) return { text: this.tr(GOAL.scene, this.tr(NAMES[w])), at: spot(w), sign: w };
+    const free = BEDS.filter((_, i) => isle.bedOpen(i) && !s.beds[i].crop); if (free.length && s.coins >= 2) return { text: this.tr(GOAL.plant), at: close(free), sign: 'radish' };
+    const g = s.wishes.find((_, i) => isle.canGive(i)); if (g) return { text: this.tr(GOAL.wish, this.tr(NAMES[g.who]), item(g.item)), at: spot(g.who), sign: g.who };
+    const can = isle.open().find((id) => isle.canBuild(id)); if (can) return { text: this.tr(GOAL.work, work(can)), at: PLACES[WORKS[can].place].use, sign: 'mallet' };
+    if (!s.taught.includes('fish')) return { text: this.tr(GOAL.fish), at: WATERS.pier.stand, sign: 'sandgoby' };
+    if (s.coins >= 60 && DECOR_IDS.some((d) => !isle.owns(d) && DECOR_COST[d] <= s.coins * (isle.open().length ? 0.25 : 1))) return { text: this.tr(ADORN), at: PLACES.hut.use, sign: 'x-flowers' };
     if (s.whistled) return { text: this.tr(GOAL.day), at: null };
     const want = s.wishes.find((q) => !q.done); if (want) return { text: this.tr(GOAL.wish, this.tr(NAMES[want.who]), `${item(want.item)} ${isle.count(want.item)}/${want.n}`), at: null };
     const next = s.site ? undefined : isle.open()[0];
@@ -415,7 +445,7 @@ export class Play {
     const { isle, shown, view } = this, top = H / 2 - 48, low = -H / 2 + 64;
     if (shown.coins !== isle.s.coins) { shown.coins = isle.s.coins; this.coinText = this.swap(this.coinText, -W / 2 + 96, top, String(isle.s.coins), 26, 84); }
     const g = this.goal(), text = this.helpLeft > 0 ? this.tr(HELP[this.ctx.input.device]) : g.text;
-    this.goalAt = g.at;
+    this.goalAt = g.at; this.goalSign = g.sign ?? 'heart';
     if (shown.goal !== text) { shown.goal = text; this.goalText = this.swap(this.goalText, 0, top - 62, text, 21, 456); }
     const near = this.busy > 0 ? null : this.nearest(), word = near ? this.tr(DO[near.deed]) : '';
     if (shown.deed !== word) { shown.deed = word; this.deedText = this.swap(this.deedText, W / 2 - 94, low, word, 28, 128, PAL.paper, { ...LABEL, outline: { color: PAL.coralInk, width: 4 } }); }
@@ -424,7 +454,7 @@ export class Play {
     const k = Math.max(0.12, Math.min(1, (isle.sea + 0.55) / 0.67)); this.tide.scaleY = k; this.tide.y = top - 18 + 18 * k;
     // Bubbles over people who have something to say, or would like something that is in the bag.
     for (const w of PEOPLE) {
-      const f = view.folk.get(w), wish = isle.s.wishes.find((q, i) => q.who === w && isle.canGive(i)), kind = !f?.thing.visible ? '' : isle.scene(w) ? 'scene' : wish ? wish.item : '', b = this.bubbles.find((q) => q.who === w);
+      const f = view.folk.get(w), wish = isle.s.wishes.find((q, i) => q.who === w && isle.canGive(i)), kind = !f?.here ? '' : isle.scene(w) ? 'scene' : wish ? wish.item : '', b = this.bubbles.find((q) => q.who === w);
       if ((b?.kind ?? '') === kind) continue;
       if (b) { for (const a of b.parts) a.kill(); this.bubbles = this.bubbles.filter((q) => q !== b); }
       if (!kind) continue;
@@ -434,17 +464,20 @@ export class Play {
     }
   }
   private follow(): void {
-    const { view } = this, quiet = !!this.talk || !!this.angling || this.evening >= 0 || this.finale >= 0;
+    const { view } = this, quiet = !!this.talk || !!this.angling || this.arrival >= 0 || this.evening >= 0 || this.finale >= 0;
     for (const b of this.bubbles) {
       const f = view.folk.get(b.who)!, q = quiet ? null : view.stage.toScreen(f.x, f.y + (b.who === 'teo' ? 1.75 : 2.15), f.z);
       const on = !!q && q.y < H / 2 - 135 && this.busy <= 0;
       b.parts.forEach((a, i) => { a.visible = on; if (q) { a.x = q.x + (b.kind === 'scene' && i ? (i - 2) * 14 : 0); a.y = q.y; } });
     }
     const g = this.goalAt, q = g && !quiet && !this.menu ? view.stage.toScreen(g.x, view.ways.height(g.x, g.z) + 0.4, g.z) : null;
-    if (!q || !g) { this.pointer.set(0, 0, 0, false); return; }
-    const w = W / 2 - 34, up = H / 2 - 170, down = -H / 2 + 140, mid = (up + down) / 2;
-    if (Math.abs(q.x) < w && q.y < up && q.y > down) this.pointer.set(q.x, q.y + 96 + 7 * Math.sin(this.ctx.time.now * 2.4), -90, Math.hypot(g.x - view.hero.x, g.z - view.hero.z) > 2);
-    else { const k = Math.min(w / Math.max(1, Math.abs(q.x)), (up - mid) / Math.max(1, Math.abs(q.y - mid))); this.pointer.set(q.x * k, mid + (q.y - mid) * k, (Math.atan2(q.y - mid, q.x) * 180) / Math.PI, true); }
+    const near = !!g && Math.hypot(g.x - view.hero.x, g.z - view.hero.z) < 2;
+    view.aim = q && !near ? g : null;
+    if (!q || !g) { this.pointer.set(0, 0, 0, '', false); return; }
+    const w = W / 2 - 52, up = H / 2 - 190, down = -H / 2 + 140, mid = (up + down) / 2;
+    if (Math.abs(q.x) < w && q.y < up && q.y > down) { this.pointer.set(0, 0, 0, '', false); return; }
+    const k = Math.min(w / Math.max(1, Math.abs(q.x)), (up - mid) / Math.max(1, Math.abs(q.y - mid)));
+    this.pointer.set(q.x * k, mid + (q.y - mid) * k, (Math.atan2(q.y - mid, q.x) * 180) / Math.PI, this.goalSign, view.shot === 'walk');
   }
 
   // ───────── Every frame ─────────
@@ -457,6 +490,7 @@ export class Play {
     if ((this.second -= dt) < 0) { this.second = 1; const n = isle.clock(Date.now()); if (n.ripe) this.toast('radish', this.tr(GOAL.reap)); view.refresh(); if (n.done) this.finished(n.done); }
     if ((this.store -= dt) < 0) { this.store = 3; this.save(); view.light(3); }
     if (this.talk) { this.talk.age += dt; if (this.talk.age > 0.3 && (p.pressed || input.pressed('act'))) this.line(); view.update(dt, undefined, true); this.follow(); return; }
+    if (this.arrival >= 0) { view.update(dt, undefined, true); this.arrive(dt); this.follow(); return; }
     if (this.evening >= 0) { this.endDay(dt); view.update(dt); this.follow(); return; }
     if (this.finale >= 0) { this.finale += dt; this.menu?.update(dt); view.update(dt, undefined, true); this.follow(); return; }
     if (this.menu) { this.menu.update(dt); view.update(dt); this.follow(); return; }

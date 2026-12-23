@@ -26,6 +26,7 @@ export const UI = {
   bite: t('Now!', 'いま！', '就是现在！'), hold: t('Hold to reel in, let go when it pulls', '長おしで巻く。引いたらはなす', '按住收线，它一拉就松开'), waits: t('Wait until the float goes down', '浮きがしずむまで待つ', '等浮标沉下去'), slip: t('It slipped off', 'にげられた', '让它溜了'), first: t('The first one!', 'はじめて！', '第一次钓到！'),
   lowTide: t('The water is low. Look on the beach', '潮が引いた。浜になにかある', '退潮了，去沙滩看看'), needWell: t('The well has no water yet', '井戸にはまだ水がない', '井里还没有水'), tooHigh: t('The water is too high now', 'いまは潮が高い', '现在潮水太高'),
   end: t('Thank you for answering', 'こたえてくれて、ありがとう', '谢谢你的回应'), endText: t('The island is on the timetable again. Life goes on, as long as you like.', '島は時刻表にもどった。暮らしは、好きなだけつづく。', '小岛回到了时刻表上。日子还会继续，想过多久都行。'),
+  decor: t('Make it nicer', '島をかざる', '装饰小岛'), stands: t('set up', '出ている', '摆着'), stored: t('put away', 'しまってある', '收着'),
   ring: t('Pull the rope', '綱を引く', '拉绳'), next: t('Go on', 'つぎへ', '继续'),
 };
 export const ANSWERS: T3[] = [
@@ -46,6 +47,7 @@ export const GOAL = {
   work: t('You can mend {0}', '{0}をなおせる', '可以修{0}了'), save: t('To mend {0}: still {1}', '{0}まで、あと{1}', '修{0}还差{1}'), bell: t('Fog. Everyone is on the hill', '霧だ。みんな丘の上にいる', '起雾了，大家都在山上'), rest: t('Nothing more to do. Enjoy the sea', '今日はもう、のんびりと', '没别的事了，看看海吧'), day: t('A new day comes when you visit again', 'つぎに来た日が、新しい一日', '下次再来，就是新的一天'),
 };
 
+export const ADORN: T3 = t('Coins to spare? Your house has ideas', 'コインがたまった。家で島のかざりを選べる', '金币有富余，回家挑件装饰吧');
 export const HELP: Record<'touch' | 'keys' | 'pad', T3> = {
   touch: t('Tap a place to walk there, tap a thing to use it', '行きたいところや、ものをタップ', '点哪里就走到哪里，点东西就去动手'),
   keys: t('Arrow keys walk, Space uses what is near. Clicking works too', '矢印キーで歩き、スペースで使う。クリックでも', '方向键走路，空格动手，也可以点击'),
@@ -64,6 +66,8 @@ export const NAMES: Record<Who, T3> = {
   oto: t('Oto', 'オト', '阿音婆'), maro: t('Maro', 'マロ', '马洛'), bibi: t('Bibi', 'ビビ', '碧碧'), teo: t('Teo', 'テオ', '提欧'), ines: t('Ines', 'イネス', '伊内丝'), rui: t('Rui', 'ルイ', '瑞伊'), pell: t('Pell', 'ペル', '佩尔'), lune: t('Lune', 'ルネ', '露内'),
 };
 export const ITEMS: Record<string, T3> = {
+  'x-flowers': t('flower box', '花の箱', '花箱'), 'x-pond': t('little pond', '小さな池', '小池塘'), 'x-scarecrow': t('scarecrow', 'かかし', '稻草人'), 'x-swing': t('swing', 'ブランコ', '秋千'), 'x-parasol': t('beach chairs', 'パラソル', '遮阳伞'), 'x-hammock': t('hammock', 'ハンモック', '吊床'),
+  'x-garland': t('lanterns', 'ちょうちん', '灯笼串'), 'x-telescope': t('telescope', '望遠鏡', '望远镜'), 'x-birdbath': t('bird bath', '小鳥の水場', '小鸟水盆'), 'x-signpost': t('signpost', '道しるべ', '路标'), 'x-pinwheels': t('pinwheels', '風ぐるま', '风车'), 'x-castle': t('sand castle', '砂のお城', '沙堡'),
   wood: t('plank', '板', '木板'), stone: t('stone', '石', '石头'), rope: t('rope', '綱', '绳子'), glass: t('sea glass', 'シーグラス', '海玻璃'), coins: t('coins', 'コイン', '金币'),
   radish: t('radish', 'はつか大根', '小萝卜'), pea: t('peas', 'えんどう', '豌豆'), strawberry: t('strawberry', 'いちご', '草莓'), cucumber: t('cucumber', 'きゅうり', '黄瓜'), tomato: t('tomato', 'トマト', '番茄'), melon: t('melon', 'メロン', '甜瓜'),
   mushroom: t('mushroom', 'きのこ', '蘑菇'), sweetpotato: t('sweet potato', 'さつまいも', '红薯'), pumpkin: t('pumpkin', 'かぼちゃ', '南瓜'), leek: t('leek', 'ねぎ', '大葱'), spinach: t('spinach', 'ほうれん草', '菠菜'), snowcabbage: t('snow cabbage', '雪キャベツ', '雪下白菜'),

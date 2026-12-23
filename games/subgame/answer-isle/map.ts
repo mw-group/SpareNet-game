@@ -97,6 +97,14 @@ export const BEDS: Spot[] = [
 ];
 export const FRUITS: Spot[] = [{ x: -7.4, z: 12.6 }, { x: -5.2, z: 13.4 }, { x: -3, z: 12.6 }];
 
+/** Things that only make the island nicer: where each stands and how much room it takes. */
+export const DECOR = {
+  flowers: { x: 6, z: -6.6, w: 1.3, d: 0.45 }, signpost: { x: 1.5, z: -6.3, w: 0.2, d: 0.2 }, birdbath: { x: -2.4, z: -10.4, w: 0.45, d: 0.45 }, pinwheels: { x: -2.6, z: 5, w: 0.9, d: 0.2 },
+  scarecrow: { x: 13, z: -3.6, w: 0.3, d: 0.3 }, castle: { x: -9.4, z: -13.4, w: 0.9, d: 0.7 }, swing: { x: -7.4, z: -7.8, w: 1.2, d: 0.5 }, parasol: { x: 5.2, z: -15.9, w: 1.1, d: 0.8 },
+  pond: { x: -2.4, z: -1.6, w: 1.2, d: 0.9 }, hammock: { x: 4.6, z: -13, w: 1.6, d: 0.4 }, garland: { x: 0, z: -8.6, w: 0, d: 0 }, telescope: { x: 3.6, z: 17.6, w: 0.4, d: 0.4 },
+} satisfies Record<string, Spot & { w: number; d: number }>;
+export type DecorId = keyof typeof DECOR;
+
 /** Where a line can be cast: where one stands and where the float lies. */
 export const WATERS = {
   pier: { stand: { x: 0, z: -30.7 }, float: { x: 0.3, z: -34.4 } },
@@ -151,6 +159,7 @@ export class Ways {
     const always = ['hut', 'board', 'oto', 'shed'];
     for (const [id, p] of Object.entries(PLACES)) if (p.w && (always.includes(id) || built(id) || (id === 'bell' && built('frame')) || (id === 'boat' && true) || (id === 'mud' && !built('raised')))) block(p.x, p.z, p.w + 0.2, p.d + 0.2);
     BEDS.forEach((b, i) => { if (i < 4 || (i < 12 ? built('beds') : built('glass'))) block(b.x, b.z, i < 12 ? 0.62 : 0.4, i < 12 ? 0.62 : 0.7); });
+    for (const [id, p] of Object.entries(DECOR)) if (p.w && built('x-' + id)) block(p.x, p.z, p.w + 0.1, p.d + 0.1);
     if (built('orchard')) for (const f of FRUITS) block(f.x, f.z, 0.45, 0.45);
     for (const [kind, x, z, s] of GROWTH) if (kind !== 'reed') block(x, z, (kind === 'rock' ? 0.75 : kind === 'bush' ? 0.5 : 0.4) * s, (kind === 'rock' ? 0.65 : kind === 'bush' ? 0.5 : 0.4) * s);
   }
@@ -162,7 +171,7 @@ export class Ways {
   spot(c: number): Spot { return spotOf(c); }
   near(x: number, z: number, sea: number): number {
     let best = -1, far = 1e9;
-    for (let c = 0; c < this.y.length; c++) if (this.free(c, sea)) { const p = spotOf(c), d = (p.x - x) ** 2 + (p.z - z) ** 2; if (d < far) { far = d; best = c; } }
+    for (let c = 0; c < this.y.length; c++) if (this.free(c, sea)) { const dx = X0 + (c % NX) * CELL - x, dz = Z0 + Math.floor(c / NX) * CELL - z, d = dx * dx + dz * dz; if (d < far) { far = d; best = c; } }
     return best;
   }
   /** The way from one place to another as places to pass, [] when there is none. The goal may be shut: the way ends beside it. */

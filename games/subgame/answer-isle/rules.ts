@@ -7,8 +7,8 @@
 // - The tide follows the time played: low and high water both fall into one visit.
 // Setting the clock of the device back gives nothing and takes nothing; setting it forward gives at most one day of growth
 // and one new day. There is no ranking and nothing to buy, so more would only cost honest players.
-import { CROPS, CURIOS, FISH, FISH_IDS, LIKES, PEOPLE, PRICE, SEASON_DAYS, SHELL_IDS, STUFF, WORKS, WORK_IDS, isFood, type CropId, type Fish, type FishId, type Item, type Season, type Stuff, type Weather, type Who, type WorkId } from './data';
-import { BEDS, DRIFT, FRUITS, HIGH, LOW, SHELLS, type WaterId } from './map';
+import { CROPS, CURIOS, DECOR_COST, FISH, FISH_IDS, LIKES, PEOPLE, PRICE, SEASON_DAYS, SHELL_IDS, STUFF, WORKS, WORK_IDS, isFood, type CropId, type Fish, type FishId, type Item, type Season, type Stuff, type Weather, type Who, type WorkId } from './data';
+import { BEDS, DRIFT, FRUITS, HIGH, LOW, SHELLS, type DecorId, type WaterId } from './map';
 import { SCENES, type Scene } from './scenes';
 
 export interface Bed { crop: CropId | ''; grown: number; wet: boolean }
@@ -20,6 +20,8 @@ export interface Save {
   weather: Weather; whistled: boolean; deeds: number; taught: string[]; sold: Record<string, number>;
   /** Where the hero stood last. */
   at?: { x: number; z: number };
+  /** What was bought to make the island nicer, and whether it is set up. */
+  decor?: Partial<Record<DecorId, boolean>>;
 }
 export const DAY_MINUTES = 1440, TIDE_SECONDS = 480, MOST_AWAY = 1440;
 
@@ -150,7 +152,14 @@ export class Isle {
   caught(f: FishId): boolean { const first = !this.s.book[f]; this.gain(f); this.deed(); return first; }
 
   // ── repairs ──
-  has(id: string): boolean { return this.s.built.includes(id); }
+  has(id: string): boolean { return id.startsWith('x-') ? !!this.s.decor?.[id.slice(2) as DecorId] : this.s.built.includes(id); }
+  owns(id: DecorId): boolean { return this.s.decor?.[id] !== undefined; }
+  /** Buys it; what is there already is put away or set up again. Returns whether it stands now. */
+  adorn(id: DecorId): boolean {
+    const s = this.s, d = (s.decor ??= {});
+    if (!this.owns(id)) { if (s.coins < DECOR_COST[id]) return false; s.coins -= DECOR_COST[id]; d[id] = true; this.deed(); } else d[id] = !d[id];
+    return !!d[id];
+  }
   /** What can be ordered or worked for now. */
   open(): WorkId[] {
     const s = this.s;

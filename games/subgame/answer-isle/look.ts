@@ -5,9 +5,10 @@ import { CROP_IDS, CURIOS, FISH_IDS, PEOPLE, type Season, type Weather, type Who
 export const W = 540, H = 960;
 export const PAL = { ink: '#3b2f3a', soft: '#7d6a62', paper: '#fffaf0', coral: '#e4614a', coralInk: '#7e2a1d', sea: '#2f8aa8', seaInk: '#174a5e', gold: '#ffd766', ok: '#4f9a4a', bad: '#c2503f', light: '#fff3d8', pale: '#b9d3cf' };
 
+const DECOR_NAMES = ['flowers', 'pond', 'scarecrow', 'swing', 'parasol', 'hammock', 'garland', 'telescope', 'birdbath', 'signpost', 'pinwheels', 'castle'].map((n) => 'x-' + n);
 const each = (names: string): string[] => names.split(' ');
 export const PROPS = [
-  ...[0, 1, 2, 3].flatMap((s) => ['leaf' + s, 'bush' + s, 'tuft' + s]), ...CROP_IDS.map((c) => 'c-' + c), ...each('wood stone rope glass curio clam crab kelp').map((n) => 'd-' + n),
+  ...[0, 1, 2, 3].flatMap((s) => ['leaf' + s, 'bush' + s, 'tuft' + s]), ...CROP_IDS.map((c) => 'c-' + c), ...each('wood stone rope glass curio clam crab kelp').map((n) => 'd-' + n), ...DECOR_NAMES,
   ...each('pine0 pine3 rock reed hut oto shed guest stall glass pump vane bath board bench lamp well0 well1 bed0 bed1 sprout young fruit oranges pier0 pier1 bridge rowboat bibiboat ferry bell mud0 mud1 frame stump site shrine buoy rod can'),
 ];
 export const FIGURE: Record<Who | 'hero', string> = { ...(Object.fromEntries(PEOPLE.map((w) => [w, w])) as Record<Who, string>), oto: 'p-oto', hero: 'hero' };
@@ -18,7 +19,7 @@ export const LIGHT = { dir: [0.5, -1, 0.45] as [number, number, number], sun: 0.
 
 /** Pictures of things: which sheet and which place on it. */
 const GOODS = ['wood', 'stone', 'rope', 'glass', 'clam', 'crab', 'kelp', 'orange', 'coins', 'heart', 'can', 'bell'];
-export const SHEETS: Record<string, readonly string[]> = { 'ic-crops': CROP_IDS, 'ic-goods': GOODS, 'ic-fish': FISH_IDS, 'ic-curios': [...CURIOS, 'plaque', 'mallet'] };
+export const SHEETS: Record<string, readonly string[]> = { 'ic-crops': CROP_IDS, 'ic-goods': GOODS, 'ic-fish': FISH_IDS, 'ic-curios': [...CURIOS, 'plaque', 'mallet'], 'ic-decor': DECOR_NAMES, 'ic-faces': [...PEOPLE, 'hero', 'gull', 'cat', 'dog'] };
 export const iconOf = (item: string): string => Object.keys(SHEETS).find((s) => SHEETS[s].includes(item)) ?? 'ic-goods';
 
 // ───────── Light ─────────

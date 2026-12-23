@@ -2,9 +2,9 @@
 import type { Ctx, Vec2 } from '../../../engine/api/core';
 import type { Emitter, Fx, ParticleDef } from '../../../engine/api/fx';
 import { stage3d, type Part, type Stage3D, type Thing } from '../../../engine/api/stage3d';
-import { PEOPLE, STUFF, type Who } from './data';
+import { DECOR_IDS, PEOPLE, STUFF, type Who } from './data';
 import { FIGURE, H, LIGHT, W, isDark, moodOf } from './look';
-import { BEDS, BRIDGE, DRIFT, FRUITS, GROWTH, PIER, PLACES, SHELLS, Ways, ground, type PlaceId, type Spot } from './map';
+import { BEDS, BRIDGE, DECOR, DRIFT, FRUITS, GROWTH, PIER, PLACES, SHELLS, Ways, ground, type PlaceId, type Spot } from './map';
 import type { Isle } from './rules';
 
 const RAD = Math.PI / 180;
@@ -29,17 +29,22 @@ export class Walker {
   turn = 180;
   /** Direction to turn to while standing. */
   want: number | null = null;
+  /** Whether this one is on the island today; far outside of the picture nobody is drawn. */
+  here = true;
   /** A clip that runs once, or as long as it is asked for. */
   clip = '';
   private once = 0;
   moving = false;
+  wades = false;
   constructor(readonly thing: Thing, private ways: Ways, at: Spot, private speed: number, readonly shadow: Thing) { this.x = at.x; this.z = at.z; this.y = ways.height(at.x, at.z); }
   act(clip: string, seconds: number): void { this.once = seconds; this.thing.play(clip, { loop: false, restart: true, fade: 0.1 }); }
   face(at: Spot): void { this.want = turnTo(at.x - this.x, at.z - this.z); }
   /** `push` is the direction of a stick, in the world. */
   step(dt: number, sea: number, push?: Spot): void {
     const { ways } = this;
-    let left = this.speed * dt, dx = 0, dz = 0;
+    // Water up to the knees makes slow.
+    this.wades = this.y < sea - 0.05;
+    let left = this.speed * dt * (this.wades ? 0.58 : 1), dx = 0, dz = 0;
     this.moving = false;
     if (push && Math.hypot(push.x, push.z) > 0.15) {
       this.path = [];
@@ -63,7 +68,7 @@ export class Walker {
     const floor = Math.max(ways.height(this.x, this.z), sea - 0.34);
     this.y += (floor - this.y) * Math.min(1, dt * 14);
     this.once -= dt;
-    if (this.once <= 0) this.thing.play(this.moving ? 'walk' : this.clip || 'stand', { fade: 0.18, speed: this.moving ? this.speed / 2.5 : 1 });
+    if (this.once <= 0) this.thing.play(this.moving ? 'walk' : this.clip || 'stand', { fade: 0.18, speed: this.moving ? (this.speed / 2.5) * (this.wades ? 0.62 : 1) : 1 });
     const t = this.thing;
     t.x = this.x; t.y = this.y; t.z = this.z; t.ry = this.turn;
     this.shadow.x = this.x; this.shadow.z = this.z; this.shadow.y = this.y + 0.03;
@@ -71,7 +76,7 @@ export class Walker {
 }
 
 /** How the picture is taken: where the eye stands from the place it looks at, and how wide. */
-const SHOTS = { walk: [0, 14.6, -13.4, 42], far: [0, 74, -54, 48], talk: [0, 4.6, -8.2, 38], fish: [0, 8.2, -11.5, 42], bell: [0, 5.4, -13.5, 42], title: [-15, 15, -40, 40] } as const;
+const SHOTS = { walk: [0, 11.6, -14.2, 41], far: [0, 74, -54, 48], talk: [0, 4.6, -8.2, 38], fish: [0, 8.2, -11.5, 42], bell: [0, 5.4, -13.5, 42], title: [-15, 15, -40, 40], land: [-8.5, 8.5, -14, 46] } as const;
 export type Shot = keyof typeof SHOTS;
 
 export class View {
@@ -80,6 +85,7 @@ export class View {
   readonly hero: Walker;
   readonly folk = new Map<Who, Walker>();
   private things = new Map<string, Thing>();
+  private zones: { thing: Thing; x0: number; x1: number; z0: number; z1: number }[] = [];
   private crops: Crop[] = [];
   private drift: Thing[] = [];
   private shells: Thing[] = [];
@@ -89,6 +95,12 @@ export class View {
   private vane: Thing | null = null;
   private glow: Thing;
   private ring: Thing;
+  private wade: Thing;
+  private light0: Thing;
+  /** Where the next aim is, or null. */
+  aim: Spot | null = null;
+  /** The ferry shows itself although there is no pier yet. */
+  passing = false;
   readonly buoy: Thing;
   private line: Thing;
   private rod: Thing;
@@ -100,7 +112,7 @@ export class View {
   private twinkle = 0;
   private time = 0;
   private built = '';
-  private cam = { x: 0, y: 0, z: 0, ex: 0, ey: 14.6, ez: -13.4, fov: 42 };
+  private cam = { x: 0, y: 0, z: 0, ex: 0, ey: 11.6, ez: -14.2, fov: 41 };
   shot: Shot = 'walk';
   /** What a picture other than 'walk' looks at. */
   private target: { x: number; y: number; z: number } | null = null;
@@ -122,19 +134,26 @@ export class View {
     const model = (name: string): string => { st.model('+' + name, [{ kind: 'glb', name }]); return '+' + name; };
     st.model('+land', [{ kind: 'glb', name: 'land' + s }]);
     st.add('+land');
-    // Everything that grows, in one piece; shadows under it in another.
-    const green: Part[] = [], shade: Part[] = [];
-    const dark = (x: number, z: number, r: number): void => { shade.push({ kind: 'cylinder', radius: r, height: 0.004, at: [x, ground(x, z) + 0.05, z], color: '#24365022', sides: 14, bright: true }); };
+    // Everything that grows, in twelve pieces, so that what lies outside of the picture is not drawn; shadows under it in another.
+    const green = (x: number, z: number): Part[] => zones[(x < -5 ? 0 : x < 5 ? 1 : 2) + (z < -9 ? 0 : z < 0 ? 3 : z < 9 ? 6 : 9)];
+    const zones: Part[][] = Array.from({ length: 12 }, () => []), shade: Part[] = [];
+    // Three discs, each smaller than the one below: the edge is soft. The sun stands on the left, so it falls to the right.
+    const dark = (x: number, z: number, r: number): void => { const a = x + r * 0.34, b = z + r * 0.2; [1.12, 0.86, 0.58].forEach((k, i) => shade.push({ kind: 'cylinder', radius: r * k, height: 0.002, at: [a, ground(a, b) + 0.05 + i * 0.006, b], color: '#24365012', sides: 16, bright: true })); };
     for (const [kind, x, z, size] of GROWTH) {
       const name = kind === 'leaf' || kind === 'bush' ? kind + s : kind === 'pine' ? (s === 3 ? 'pine3' : 'pine0') : kind;
-      green.push({ kind: 'glb', name, at: [x, ground(x, z) - 0.02, z], turn: [0, (x * 73 + z * 41) % 360, 0], scale: size * (kind === 'leaf' ? 1.25 : kind === 'pine' ? 1.2 : 1) });
+      green(x, z).push({ kind: 'glb', name, at: [x, ground(x, z) - 0.02, z], turn: [0, (x * 73 + z * 41) % 360, 0], scale: size * (kind === 'leaf' ? 1.25 : kind === 'pine' ? 1.2 : 1) });
       if (kind !== 'reed') dark(x, z, (kind === 'leaf' ? 1.1 : kind === 'pine' ? 0.95 : 0.65) * size);
     }
-    for (let i = 0; i < 130; i++) {
+    for (let i = 0; i < 110; i++) {
       const x = -15 + ((i * 37.7) % 31), z = -14 + ((i * 53.3) % 37), y = ground(x, z);
-      if (y > 0.75 && !this.nearPath(x, z)) green.push({ kind: 'glb', name: 'tuft' + s, at: [x, y, z], turn: [0, i * 47, 0], scale: 0.8 + (i % 5) * 0.1 });
+      if (y > 0.75 && !this.nearPath(x, z)) green(x, z).push({ kind: 'glb', name: 'tuft' + s, at: [x, y, z], turn: [0, i * 47, 0], scale: 0.8 + (i % 5) * 0.1 });
     }
-    st.model('green', green); st.add('green');
+    zones.forEach((parts, i) => {
+      if (!parts.length) return;
+      const at = parts.map((p) => (p as unknown as { at: number[] }).at), side = (k: number, f: (...v: number[]) => number): number => f(...at.map((a) => a[k]));
+      st.model('green' + i, parts);
+      this.zones.push({ thing: st.add('green' + i), x0: side(0, Math.min), x1: side(0, Math.max), z0: side(2, Math.min), z1: side(2, Math.max) });
+    });
     for (const [id, r] of [['hut', 2.3], ['oto', 1.9], ['shed', 1.6]] as const) dark(PLACES[id].x, PLACES[id].z, r);
     st.model('shade', shade, 'clear'); st.add('shade');
     // Water: one clear sheet, a second a hand higher that only shows as a light line along the shore, and the deep below.
@@ -145,6 +164,11 @@ export class View {
     st.model('blob', [0.46, 0.36, 0.26].map((radius, i) => ({ kind: 'cylinder', radius, height: 0.002, at: [0, i * 0.004, 0], color: '#1c2c4820', sides: 18, bright: true }) as Part), 'clear');
     st.model('ring', [{ kind: 'ring', radius: 0.8, thick: 0.07, at: [0, 0.06, 0], color: '#fff2a8', bright: true, sides: 28 }], 'shine');
     st.model('glows', LAMPS.flatMap((p) => { const y = ground(p.x, p.z); return [{ kind: 'sphere', radius: 0.42, at: [p.x, y + 1.88, p.z], color: '#ffdf9070', bright: true } as Part, ...[1.9, 1.3, 0.7].map((radius, i) => ({ kind: 'cylinder', radius, height: 0.002, at: [p.x, y + 0.07 + i * 0.01, p.z], color: '#ffd07a2c', bright: true, sides: 20 }) as Part)]; }), 'clear');
+    // Rings on the water around the legs, and the calm light where the next aim is.
+    st.model('wade', [[0.34, 0.05, '#ffffff8c'], [0.56, 0.035, '#ffffff55'], [0.8, 0.025, '#ffffff2c']].map(([radius, thick, color]) => ({ kind: 'ring', radius, thick, color, sides: 20, bright: true }) as Part), 'clear');
+    this.wade = st.add('wade', { visible: false });
+    st.model('light', [[1.15, '#fff3b01e'], [0.86, '#fff3b030'], [0.52, '#fff8d048']].map(([radius, color], i) => ({ kind: 'cylinder', radius, height: 0.002, at: [0, 0.07 + i * 0.008, 0], color, sides: 22, bright: true }) as Part), 'clear');
+    this.light0 = st.add('light', { visible: false });
     this.glow = st.add('glows', { visible: false });
     this.ring = st.add('ring', { visible: false });
     this.buoy = st.add(model('buoy'), { visible: false, scale: 1.7 });
@@ -183,7 +207,7 @@ export class View {
   /** Chooses another picture; `target` is what it looks at, the hero if left out. */
   shoot(shot: Shot, target: { x: number; y: number; z: number } | null = null): void { this.shot = shot; this.target = target; this.light(0.6); }
   light(seconds = 0): void {
-    this.stage.mood(moodOf(this.hour(), this.isle.s.weather, this.isle.season, this.shot === 'far' ? (this.isle.s.weather === 'fog' ? 7 : 3) : this.shot === 'title' ? 2 : 1), seconds);
+    this.stage.mood(moodOf(this.hour(), this.isle.s.weather, this.isle.season, this.shot === 'far' ? (this.isle.s.weather === 'fog' ? 9 : 6) : this.shot === 'title' ? 2 : 1), seconds);
     this.glow.visible = this.isle.has('lamps') && isDark(this.hour());
   }
   /** Light and weather, when the weather has changed. */
@@ -209,7 +233,8 @@ export class View {
   /** Brings the island up to what the rules say: after a repair, a harvest, a new day. */
   refresh(): void {
     const { isle, stage } = this, s = isle.s, has = (id: string): boolean => isle.has(id);
-    const key = s.built.join() + '|' + (s.site?.id ?? '');
+    this.places.clear();
+    const key = s.built.join() + '|' + (s.site?.id ?? '') + '|' + DECOR_IDS.filter((d) => has('x-' + d)).join();
     if (key !== this.built) {
       this.ways.set(has);
       const pier = { x: PIER.x, y: 0, z: PIER.from, turn: 180 };
@@ -220,6 +245,7 @@ export class View {
       if (has('glass')) this.put('glass', '+glass', { ...PLACES.glass, z: 5.4 });
       if (has('pump') && !this.vane) { const p = this.put('pump', '+pump', PLACES.pump)!; this.vane = stage.add('+vane', { parent: p, y: 3.3, z: 0.38 }); }
       if (has('lamps')) this.put('lamps', 'lamps', { x: 0, y: 0, z: 0, turn: 0 });
+      for (const d of DECOR_IDS) { const at = DECOR[d]; if (has('x-' + d)) stage.model('+x-' + d, [{ kind: 'glb', name: 'x-' + d }]); this.put('x-' + d, has('x-' + d) ? '+x-' + d : null, { x: at.x, z: at.z }); }
       if (has('benches')) this.put('benches', 'benches', { x: 0, y: 0, z: 0, turn: 0 });
       this.put('mud', has('raised') ? null : '+mud0', PLACES.mud);
       this.put('up', has('raised') && !has('frame') ? '+mud1' : null, { x: 8.3, z: 16.6 });
@@ -255,24 +281,27 @@ export class View {
         if (w === 'teo') f.thing.scale(0.76); else if (w === 'oto') f.thing.scale(0.9);
         this.folk.set(w, f);
       }
-      if (f) { f.thing.visible = f.shadow.visible = here; }
+      if (f) { f.here = here; if (!here) f.thing.visible = f.shadow.visible = false; }
     }
     this.ferry.visible = has('pier') && this.ferryOut < 90;
   }
   /** Where somebody likes to be, by hour and tide. */
-  placeOf(w: Who): Spot & { turn?: number; clip?: string } {
+  placeOf(w: Who): Spot & { turn?: number; clip?: string } { let p = this.places.get(w); if (!p) this.places.set(w, (p = this.find(w))); return p; }
+  /** Found once a second at most: `refresh` forgets them. */
+  private places = new Map<Who, Spot & { turn?: number; clip?: string }>();
+  private find(w: Who): Spot & { turn?: number; clip?: string } {
     const h = this.hour(), late = h >= 16 || h < 5, low = this.isle.isLow, { isle } = this;
     let p: Spot & { turn?: number; clip?: string };
     if (isle.told('lune4') && !isle.told('bell') && isle.s.day >= 23) p = { oto: { x: 5, z: 15.4 }, maro: { x: 0.8, z: -28 }, bibi: { x: 2.9, z: 15.3 }, teo: { x: 3.9, z: 14.4 }, ines: { x: 8.3, z: 16.4 }, rui: { x: 8.6, z: 14.9 }, pell: { x: 7.4, z: 13.8 }, lune: { x: 6.9, z: 15 } }[w];
     else switch (w) {
-      case 'oto': p = late && isle.told('oto5') ? { x: 4.4, z: 15.6 } : late ? { x: 1.9, z: 4.6 } : { x: 1.7, z: 4.9 }; break;
+      case 'oto': p = !isle.told('oto1') ? { x: -1.4, z: -16.9 } : late && isle.told('oto5') ? { x: 4.4, z: 15.6 } : late ? { x: 1.9, z: 4.6 } : { x: 1.7, z: 4.9 }; break;
       case 'maro': p = { x: 0.8, z: -28 }; break;
       case 'bibi': p = { x: -0.8, z: -24.6 }; break;
-      case 'teo': p = low ? { x: -13.4, z: -1.6 } : late ? { x: 1.8, z: -7 } : { x: 3.6, z: -15.6 }; break;
+      case 'teo': p = !low && !late && isle.has('x-swing') ? { x: -7.4, z: -9.1 } : low ? { x: -13.4, z: -1.6 } : late ? { x: 1.8, z: -7 } : { x: 3.6, z: -15.6 }; break;
       case 'ines': p = isle.s.site ? { x: PLACES.shed.x + 1.9, z: -0.2, clip: 'work' } : { x: -9.6, z: 0.7 }; break;
       case 'rui': p = { x: 4, z: -10.4 }; break;
       case 'pell': p = low ? { x: -15.6, z: 0.4 } : { x: -11.6, z: -3.6 }; break;
-      case 'lune': p = late ? { x: 0.8, z: -21.8 } : { x: 4.8, z: 7.2 }; break;
+      case 'lune': p = late && isle.has('x-telescope') ? { x: 3.6, z: 16.4, turn: 0 } : late ? { x: 0.8, z: -21.8 } : { x: 4.8, z: 7.2 }; break;
     }
     const c = this.ways.near(p.x, p.z, this.isle.sea), q = this.ways.spot(c);
     return Math.hypot(q.x - p.x, q.z - p.z) < 0.6 ? p : { ...p, x: q.x, z: q.z };
@@ -287,10 +316,14 @@ export class View {
     const { isle, hero, cam } = this, sea = isle.sea;
     this.time += dt;
     this.sea.y = sea; this.foam.y = sea + 0.035 + 0.03 * Math.sin(this.time * 0.9);
+    const h0 = this.hero, wet = h0.y < sea - 0.05, a0 = this.aim;
+    this.wade.visible = wet; if (wet) { this.wade.x = h0.x; this.wade.z = h0.z; this.wade.y = sea + 0.04; this.wade.scale(1 + 0.14 * Math.sin(this.time * 2)); }
+    this.light0.visible = !!a0; if (a0) { this.light0.x = a0.x; this.light0.z = a0.z; this.light0.y = Math.max(this.ways.height(a0.x, a0.z), sea); this.light0.scale(1 + 0.09 * Math.sin(this.time * 1.7)); }
     if (this.vane) this.vane.rz = -(this.time * (isle.s.weather === 'wind' ? 70 : 32)) % 360;
     hero.step(dt, sea, push);
     for (const [w, f] of this.folk) {
-      if (!f.thing.visible) continue;
+      if (!f.here) continue;
+      f.thing.visible = f.shadow.visible = this.seen(f.x, f.z);
       if (!still) {
         const p = this.placeOf(w);
         if (!f.path.length && Math.hypot(p.x - f.x, p.z - f.z) > 0.9) f.path = this.ways.path(f, p, sea);
@@ -299,8 +332,9 @@ export class View {
       f.step(dt, sea);
     }
     this.ferry.x = 4.2; this.ferry.z = -27.5 - this.ferryOut; this.ferry.y = sea - 0.62;
-    this.ferry.visible = isle.has('pier') && this.ferryOut < 90;
+    this.ferry.visible = (isle.has('pier') || this.passing) && this.ferryOut < 90;
     const boat = this.things.get('bibiboat'); if (boat) boat.y = Math.max(sea - 0.18, ground(boat.x, boat.z) + 0.02);
+    for (const q of this.zones) q.thing.visible = this.seen(q.x0, q.z0, q.x1, q.z1);
     // New things rise out of the ground, softly and once.
     this.grow = this.grow.filter((g) => { g.age += dt; const t = Math.min(1, g.age / 0.5), k = 1 - (1 - t) ** 3, full = this.crops.some((c, i) => i >= 12 && c.plant === g.thing) ? 0.72 : 1; g.thing.scale(k * full); return t < 1; });
     // A twinkle now and then on what lies on the beach.
@@ -311,7 +345,7 @@ export class View {
       if (hero.moving && hero.y < sea - 0.02) { const q = this.stage.toScreen(hero.x, sea, hero.z); if (q) this.fire.burst(RIPPLE, q.x, q.y, { layer: 9 }); }
     }
     // The eye glides after the hero.
-    const [sx, oy, sz, fov] = SHOTS[this.shot], talk = this.shot === 'talk', ox = talk ? this.side.x : sx, oz = talk ? this.side.z : sz, to = this.shot !== 'walk' && this.target ? this.target : { x: hero.x, y: hero.y + 0.8, z: hero.z + 0.6 }, k = 1 - Math.exp(-dt * (this.shot === 'walk' ? 5 : 3.2));
+    const [sx, oy, sz, fov] = SHOTS[this.shot], talk = this.shot === 'talk', ox = talk ? this.side.x : sx, oz = talk ? this.side.z : sz, to = this.shot !== 'walk' && this.target ? this.target : { x: hero.x, y: hero.y + 0.8, z: hero.z + 1.7 }, k = 1 - Math.exp(-dt * (this.shot === 'walk' ? 5 : 3.2));
     cam.x += (to.x - cam.x) * k; cam.y += (to.y - cam.y) * k; cam.z += (to.z - cam.z) * k;
     cam.ex += (ox - cam.ex) * k; cam.ey += (oy - cam.ey) * k; cam.ez += (oz - cam.ez) * k; cam.fov += (fov - cam.fov) * k;
     this.stage.view.fov = cam.fov;
@@ -323,6 +357,15 @@ export class View {
       Object.assign(this.line, from);
       this.line.ry = turnTo(dx, dz); this.line.rx = Math.atan2(-dy, flat) / RAD; this.line.scale(1, 1, Math.hypot(flat, dy));
     }
+  }
+  /** Whether something there, or in a field from there to x1, z1, can be in the picture. Generous: trees are tall and throw shadows. */
+  private seen(x: number, z: number, x1 = x, z1 = z): boolean {
+    const { cam, shot } = this;
+    if (shot === 'far' || shot === 'title' || cam.ey > 24) return true;
+    if (shot === 'talk' || shot === 'land') return x1 > cam.x - 26 && x < cam.x + 26 && z1 > cam.z - 24 && z < cam.z + 30;
+    // The field in the picture widens with the distance.
+    const wide = 6.5 + 0.21 * Math.max(0, Math.min(z1 - cam.z, 28));
+    return x1 > cam.x - wide && x < cam.x + wide && z1 > cam.z - 9 && z < cam.z + 28;
   }
   /** Puts the eye where it belongs at once. */
   jump(): void { for (let i = 0; i < 4; i++) this.update(1); }

@@ -1,5 +1,5 @@
 // Answer Isle: what there is. Things one can carry, plants, fish, repairs, people. Numbers only; every word is in words.ts and story.ts.
-import type { PlaceId, WaterId } from './map';
+import type { DecorId, PlaceId, WaterId } from './map';
 
 export type Season = 0 | 1 | 2 | 3;
 export type Weather = 'sun' | 'cloud' | 'rain' | 'wind' | 'fog' | 'snow';
@@ -80,6 +80,10 @@ export const WORKS: Record<WorkId, Work> = {
   frame: { place: 'bell', cost: { wood: 14, stone: 10 }, coins: 1200, minutes: 240, day: 19, after: ['raised'], scene: 'ines4' },
 };
 export const WORK_IDS = Object.keys(WORKS) as WorkId[];
+
+/** Prices of what only makes the island nicer; one may put it away and set it up again for nothing. */
+export const DECOR_COST: Record<DecorId, number> = { flowers: 60, signpost: 90, birdbath: 120, pinwheels: 150, castle: 180, scarecrow: 220, swing: 320, parasol: 400, pond: 520, hammock: 650, garland: 800, telescope: 1000 };
+export const DECOR_IDS = Object.keys(DECOR_COST) as DecorId[];
 
 // ───────── People ─────────
 

@@ -132,6 +132,38 @@
     "baseline": 4
    },
    "density": 3
+  },
+  {
+   "name": "ic-decor",
+   "file": "assets/img/ic-decor.png",
+   "plain": true,
+   "prompt": "Twelve different pretty things for a garden and a beach, in reading order. Row 1: a long wooden flower box with red, yellow and white flowers; a small round garden pond with a ring of stones and one pink water lily; a friendly scarecrow in a blue shirt and a straw hat; a wooden garden swing with a red seat. Row 2: a red and cream striped beach parasol with one deck chair; a blue and cream striped hammock between two posts; a string of three round paper lanterns; a blue and brass telescope on three wooden legs. Row 3: a stone bird bath with a little blue bird; a wooden signpost with three coloured arrow boards that are blank; two colourful pinwheels on sticks; a sand castle with a red flag. Each cell holds a different object, all drawn at the same size in the same hand: hand-painted storybook game icons, rounded friendly shapes, warm clear colours, a thin darker outline, soft light from above, clear at small size. Original design. Only the objects on a transparent background, no text, no letters, no people, no scenery, no frames, no plates.",
+   "sheet": {
+    "cols": 4,
+    "rows": 3,
+    "cell": [
+     64,
+     64
+    ],
+    "baseline": 4
+   },
+   "density": 3
+  },
+  {
+   "name": "ic-faces",
+   "file": "assets/img/ic-faces.png",
+   "plain": true,
+   "prompt": "Twelve round portrait pictures of twelve different friendly storybook characters, only the head and collar of each, all looking a little to the front, large simple heads like dolls, pale cream skin unless said otherwise, small dark oval eyes, small smile, in reading order. Row 1: a small old woman with a teal headscarf and white hair at the front, purple collar; an old ferry captain with a grey beard and a dark blue captain's cap; a young woman trader with brown skin, two long dark braids, a purple turban with one blue stone, magenta collar; a cheerful boy with short tousled orange hair and a coral scarf, green collar. Row 2: a woman carpenter with red-brown hair in a ponytail and a coral neckerchief; a young cook with black hair, a tall white cook's hat and a red neckerchief; a young scholar with light brown skin, brown bob hair, round glasses and a yellow bucket hat, teal collar; a quiet tall lady with long pale lilac hair and a light blue collar. Row 3: a girl with brown hair and a straw hat with a brown ribbon, yellow collar; a white seagull; a grey cat; a small brown dog. All drawn at the same size in the same hand: hand-painted storybook game portraits, rounded friendly shapes, warm clear colours, a thin darker outline, soft light from above, clear at small size. Original design. Only the heads on a transparent background, no text, no letters, no scenery, no frames, no circles behind them.",
+   "sheet": {
+    "cols": 4,
+    "rows": 3,
+    "cell": [
+     64,
+     64
+    ],
+    "baseline": 4
+   },
+   "density": 3
   }
  ]
 }
