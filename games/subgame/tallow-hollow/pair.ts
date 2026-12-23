@@ -59,7 +59,7 @@ export function pairScene(): { enter(ctx: Ctx, data?: unknown): void; update(ctx
     if (mode === 'over' || mode === 'panel') return;
     close();
     hidden?.close(); hidden = null;
-    mode = 'panel';
+    mode = 'panel'; ctx.platform.mayLeave(true);
     ctx.input.capture(false);
     const p = (panel = new Panel(s, 560, 480, s.say('menu')));
     p.text(0, 108, s.say('goesOn'), 23, PALE, 460);
@@ -67,7 +67,7 @@ export function pairScene(): { enter(ctx: Ctx, data?: unknown): void; update(ctx
     p.button(0, -58, 360, 78, s.say('settings'), 'blue', 'settings', () => { close(); panel = settings(s, () => { hands.set = prefsOf(ctx); mode = 'run'; pause(ctx); }); });
     p.button(0, -148, 360, 78, s.say('leaveFriend'), 'blue', 'leave', () => leave(ctx));
   };
-  const resume = (ctx: Ctx): void => { mode = 'run'; hands.latch = true; wasCaught = false; ctx.input.capture(true); start(); };
+  const resume = (ctx: Ctx): void => { mode = 'run'; ctx.platform.mayLeave(false); hands.latch = true; wasCaught = false; ctx.input.capture(true); start(); };
   const start = (): void => {
     if (s.ctx.input.device !== 'keys') { mode = 'run'; return; }
     mode = 'wait'; pressedAt = -1;

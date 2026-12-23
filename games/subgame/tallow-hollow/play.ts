@@ -61,7 +61,7 @@ export function playScene(): SceneDef {
     if (mode === 'over' || mode === 'panel') return;
     close();
     hidden?.close(); hidden = null;
-    mode = 'panel';
+    mode = 'panel'; ctx.platform.mayLeave(true);
     ctx.input.capture(false);
     const p = (panel = new Panel(s, 520, 520, s.say('paused')));
     const back = (): void => { close(); resume(ctx); };
@@ -70,7 +70,7 @@ export function playScene(): SceneDef {
     p.button(0, -102, 360, 78, s.say('again'), 'blue', 'again', () => retry(ctx));
     p.button(0, -192, 360, 78, s.say('leave'), 'blue', 'leave', () => ctx.goto('title', 'home'));
   };
-  const resume = (ctx: Ctx): void => { mode = 'run'; hands.latch = true; wasCaught = false; ctx.input.capture(true); begin(); };
+  const resume = (ctx: Ctx): void => { mode = 'run'; ctx.platform.mayLeave(false); hands.latch = true; wasCaught = false; ctx.input.capture(true); begin(); };
   /** On a computer the mouse has to be caught by a click before one can look around. */
   const begin = (): void => {
     if (s.ctx.input.device !== 'keys') { mode = 'run'; return; }
