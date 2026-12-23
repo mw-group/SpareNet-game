@@ -1,11 +1,12 @@
 // The Last Night of Tallow Hollow, the game scene: buttons and mouse in, rules one step on, pictures and sounds out.
 
-import type { Ctx } from '../../../engine/api/core';
+import type { Ctx, SceneDef } from '../../../engine/api/core';
 import * as E from './effects';
 import { Hands } from './hands';
 import { Hud } from './hud';
 import { L, Panel, prefsOf, Screen } from './kit';
 import { CREAM, INK, PALE, W } from './look';
+import { LATER } from './models';
 import { AREAS, areaOf } from './maps';
 import { settings } from './menu';
 import { alive, fresh, World, type Event, type Level, type State } from './rules';
@@ -20,7 +21,8 @@ export interface Saved { state: State; tally: Tally }
 
 const STEP = 1 / 60;
 
-export function playScene(): { enter(ctx: Ctx, data?: unknown): void; update(ctx: Ctx, dt: number): void } {
+export function playScene(): SceneDef {
+  let entered = 0, ready = false;
   let world: World, ears: Ears, view: View, hud: Hud, hands: Hands, s: Screen, tally: Tally;
   /** wait: until the first touch or click. note: a paper is held up. panel: a menu lies over the picture. */
   let mode: 'wait' | 'run' | 'note' | 'panel' | 'over' = 'wait', panel: Panel | null = null;
@@ -110,7 +112,13 @@ export function playScene(): { enter(ctx: Ctx, data?: unknown): void; update(ctx
   };
 
   return {
-    enter(ctx, data) {
+    async enter(ctx, data) {
+      // Mostly everything is here already: the title fetches it.
+      const turn = ++entered;
+      ready = false;
+      await ctx.load(LATER);
+      if (turn !== entered) return;
+      ready = true;
       const d = (data ?? {}) as PlayData, area = areaOf(d.saved?.area ?? d.area ?? 'town');
       s = new Screen(ctx);
       const state = d.saved ?? fresh(area, d.level ?? 1, d.from);
@@ -133,7 +141,9 @@ export function playScene(): { enter(ctx: Ctx, data?: unknown): void; update(ctx
       begin();
       view.update(0, false, false);
     },
+    leave() { entered++; ready = false; },
     update(ctx, dt) {
+      if (!ready) return;
       const input = ctx.input;
       hands.touch = input.device === 'touch';
       if (input.captured && !wasCaught) hands.latch = true;

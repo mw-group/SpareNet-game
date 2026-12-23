@@ -3,6 +3,7 @@
 // A model stands on y 0 and faces z (north), in metres.
 
 import type { Part, Stage3D } from '../../../engine/api/stage3d';
+import { WALLS } from './look';
 
 type P3 = [number, number, number];
 
@@ -19,6 +20,9 @@ const FURNITURE = ['crate', 'barrel', 'counter', 'bench', 'table', 'shelf', 'pil
 /** The files, for the asset list. */
 export const FILES: Record<string, string> = Object.fromEntries(
   [...FIGURES, FRIEND, ...Object.keys(MUZZLE).flatMap((g) => ['gun-' + g, 'hold-' + g]), ...[...ITEMS, ...FURNITURE, ...DOORS.map((d) => 'door-' + d)].map((n) => 'p-' + n)].map((n) => [n, n + '.glb']));
+
+/** Everything of the town comes while one reads the title: the title itself is one picture. */
+export const LATER = [...Object.keys(FILES), ...WALLS];
 
 const WAX = '#d2ba86', WAX2 = '#a98550';
 

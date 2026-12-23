@@ -32,7 +32,7 @@ import { L, Panel, Screen } from './kit';
 import { CREAM, GOLD, H, IMAGES, PALE, W } from './look';
 import { lobbyScene } from './lobby';
 import { settings } from './menu';
-import { FILES } from './models';
+import { FILES, LATER } from './models';
 import { pairScene } from './pair';
 import { playScene, type PlayData, type Saved } from './play';
 import type { Level } from './rules';
@@ -45,6 +45,8 @@ function titleScene(ctx: Ctx, from?: unknown): void {
   const s = new Screen(ctx);
   ctx.audio.music('title', { volume: 0.4, fade: 1 });
   s.pic('bg-title', 0, 0, 0);
+  s.menus = true;
+  void ctx.load(LATER);
   s.fx.emitter(E.motes, { x: 0, y: 0, rate: 5 });
   const saved = ctx.save.get<Saved | null>('candle', null);
   const x = -330;
@@ -76,6 +78,7 @@ export default defineGame({
   assets: {
     images: IMAGES,
     models: FILES,
+    later: LATER,
     sounds: SOUNDS,
     music: MUSIC,
     fonts: { sign: 'sign.ttf', 'sign-zh': 'sign-zh.ttf', body: 'body.ttf' },
@@ -88,6 +91,9 @@ export default defineGame({
     swap: { kind: 'button', label: 'Gun', keys: ['KeyQ'] },
     run: { kind: 'button', label: 'Run', keys: ['ShiftLeft', 'ShiftRight'] },
     menu: { kind: 'button', label: 'Menu', keys: ['KeyP'] },
+    // For buttons and panels only.
+    ok: { kind: 'button', label: 'OK', keys: ['Enter', 'NumpadEnter', 'Space'] },
+    out: { kind: 'button', label: 'Back', keys: ['Escape'] },
     wheel: { kind: 'button', label: 'Next', keys: ['WheelDown'] },
     back: { kind: 'button', label: 'Previous', keys: ['WheelUp'] },
     gun1: { kind: 'button', label: '1', keys: ['Digit1'] },

@@ -21,6 +21,8 @@ export const SIZES: Record<string, [width: number, height: number]> = {
 const OTHER = ['panel', 'paper', 'bar', 'btn-red', 'btn-gold', 'btn-blue', 't-cobble', 't-planks', 't-stone', 't-tile', 't-dirt', 't-iron', 't-concrete', 't-roof', 'w-brick', 'w-plaster', 'w-stone', 'w-metal', 'w-timber', 'window-lit', 'window-dark', 'window-church', 'poster-candle', 'flame'];
 export const IMAGES: Record<string, string> = {};
 for (const name of [...Object.keys(SIZES), ...OTHER]) IMAGES[name] = name + '.png';
+/** Walls, floors and windows of the town: not needed for the title. */
+export const WALLS = OTHER.filter((n) => /^(t|w|window|poster)-|^flame$/.test(n));
 
 /** The files hold three pixels for every pixel on screen. */
 const cut = (l: number, t: number, r: number, b: number): [number, number, number, number] => [l * 3, t * 3, r * 3, b * 3];

@@ -22,10 +22,17 @@ export class Screen {
   private anims: { t: number; wait: number; span: number; fn: (k: number) => void; done: () => void }[] = [];
   private tickers: ((dt: number) => void)[] = [];
   /** The buttons on the screen, for a gamepad. */
-  private spots: { face: Actor; deep: number; ring: number; go: () => void }[] = [];
+  private spots: { face: Actor; tag: string; deep: number; ring: number; go: () => void }[] = [];
   private at: Actor | null = null;
   private ring: Actor;
   private held = true;
+  /** A scene of buttons alone: arrows and Enter walk over them from the start. In play they belong to an open panel only. */
+  menus = false;
+  /** Only the mouse was used lately, so the frame stays away. */
+  private mouse = false;
+  /** Seconds since these buttons came up: whoever is still hammering a key must not press one at once. */
+  private calm = 0;
+  private many = 0;
 
   constructor(ctx: Ctx) {
     this.ctx = ctx;
@@ -35,7 +42,7 @@ export class Screen {
     this.lang = l === 'ja' || l === 'zh' ? l : 'en';
     this.ring = this.box(0, 0, 100, 100, GOLD, 0, 20);
     this.ring.visible = false;
-    ctx.world.spawn({ x: 0, y: 0, update: (_self, dt) => { this.walk(); this.tick(dt); } });
+    ctx.world.spawn({ x: 0, y: 0, update: (_self, dt) => { this.walk(dt); this.tick(dt); } });
   }
 
   /** The key that opens and closes things, for whatever the player holds; a phone has a button with its name on it. */
@@ -45,16 +52,23 @@ export class Screen {
   each(fn: (dt: number) => void): void { this.tickers.push(fn); }
   /** Calls fn with 0 to 1 over `span` seconds. */
   run(span: number, fn: (k: number) => void, wait = 0): Promise<void> { return new Promise((done) => { this.anims.push({ t: 0, wait: wait, span: span, fn: fn, done: done }); }); }
-  /** With a gamepad: the stick walks from button to button, A presses. Only the topmost panel counts. */
-  private walk(): void {
+  /** The stick or the arrow keys walk from button to button, A or Enter presses. Only the topmost panel counts. */
+  private walk(dt: number): void {
     const input = this.ctx.input, st = input.stick('move');
-    const push = Math.hypot(st.x, st.y) > 0.6, press = input.pressed('fire');
+    const push = Math.hypot(st.x, st.y) > 0.6, pad = input.device === 'pad';
     this.spots = this.spots.filter((b) => b.face.alive);
     const top = Math.max(-99, ...this.spots.map((b) => b.deep)), open = this.spots.filter((b) => b.deep === top);
-    if (!open.some((b) => b.face === this.at)) this.at = null;
+    if (!open.some((b) => b.face === this.at)) { this.at = null; this.calm = 0; }
+    if (open.length !== this.many) { this.many = open.length; this.calm = 0; }
+    this.calm += dt;
+    const press = pad ? input.pressed('fire') : input.pressed('ok') && this.calm > 0.4;
     const fresh = push && !this.held;
     this.held = push;
-    if (!open.length || input.device !== 'pad') { this.ring.visible = false; return; }
+    if (input.pointer.pressed) this.mouse = true; else if (push || press) this.mouse = false;
+    if (this.menus && input.pressed('out')) { open.find((b) => b.tag === 'back')?.go(); return; }
+    const keys = input.device === 'keys' && !this.mouse && (this.menus || top >= L.panel);
+    if (!open.length || !(pad || keys)) { this.ring.visible = false; return; }
+    if (keys && !this.at) this.at = open[0].face;
     if ((fresh || press) && !this.at) { if (press) open[0].go(); else this.at = open[0].face; }
     else if (press) open.find((b) => b.face === this.at)?.go();
     else if (fresh && this.at) {
@@ -109,7 +123,7 @@ export class Screen {
   button(x: number, y: number, w: number, h: number, label: string, kind: 'red' | 'gold' | 'blue', tag: string, layer: number, fn: () => void): Actor[] {
     const color = kind === 'gold' ? INK : CREAM, base = kind === 'blue' ? STYLE.button! : { ...STYLE.button!, ...STYLE.buttons![kind] };
     const b = this.skin.button({ x: x, y: y, width: w, height: h, label: label, layer: layer, tags: ['button', tag], onTap: fn, style: { ...base, text: { ...base.text, color: color, ...(color === INK ? { outline: undefined } : {}), size: this.fit(label, h * 0.42, w - 60), font: this.font(label) } } });
-    this.spots.push({ face: b.actor, deep: layer, ring: layer - 0.5, go: fn });
+    this.spots.push({ face: b.actor, tag: tag, deep: layer, ring: layer - 0.5, go: fn });
     return [b.actor];
   }
 }

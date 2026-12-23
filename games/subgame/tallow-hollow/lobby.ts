@@ -5,6 +5,7 @@ import type { Actor, Ctx, SceneDef } from '../../../engine/api/core';
 import { net, type NetError, type Room } from '../../../engine/api/net';
 import { Panel, Screen } from './kit';
 import { CREAM, GOLD, PALE, RED } from './look';
+import { LATER } from './models';
 import { AREAS } from './maps';
 import type { Night } from './pair';
 import type { Level } from './rules';
@@ -23,6 +24,7 @@ export function lobbyScene(): SceneDef {
       const s = new Screen(ctx), n = net(ctx);
       ctx.audio.music('title', { volume: 0.4, fade: 1 });
       s.pic('bg-title', 0, 0, 0);
+      s.menus = true;
       due = null;
       let p: Panel | null = null, free = true;
       const plate = (w: number, h: number, title: string): Panel => { due = null; p?.close(); return (p = new Panel(s, w, h, title)); };
@@ -52,6 +54,7 @@ export function lobbyScene(): SceneDef {
         free = false;
         plate(620, 220, '').text(0, 0, s.say('connecting'), 28, CREAM);
         try {
+          await ctx.load(LATER);
           const room = n.room ?? (code === null ? await n.create({ name: '1', max: 2 }) : await n.join(code, { name: '2' }));
           ctx.save.set('room', room.code);
           if (room.round) { ctx.goto('pair'); return; }
