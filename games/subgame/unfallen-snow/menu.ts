@@ -37,8 +37,16 @@ async function sheet(s: Stage, title: string, draw: (heap: Heap, again: () => vo
   s.onUse = use;
 }
 
+/** The menu button of a fight or a trial, which can stop at any moment; gives back what the button does. */
+export function halt(s: Stage, heap: Heap, leave: () => void, layer = L.panel): () => void {
+  const ask = (): void => { void s.ctx.ui.dialog({ title: s.say('menu'), buttons: [s.say('goOn'), s.say('toTitle')], back: 0 }).then((n) => { if (n === 1) leave(); }); };
+  heap.add(s.button({ x: 556, y: 314, w: 138, h: 60, label: s.say('menu'), size: 25, layer, tag: 'menu', go: ask }));
+  return ask;
+}
+
 export async function openMenu(s: Stage, g: Game, talk: Talk, page: Page = 'party'): Promise<'title' | ''> {
   let out: 'title' | '' = '', who = 0, slot: '' | 'weapon' | 'coat' | 'charm' = '', from = 0;
+  s.ctx.platform.mayLeave(true);
   await sheet(s, '', (heap, again, close) => {
     const pages: Page[] = ['party', 'bag', 'log', 'options'];
     pages.forEach((p, i) => heap.add(s.button({ x: -462 + i * 196, y: 278, w: 184, h: 56, label: s.say(p), size: 25, red: p === page, layer: L.menu + 5, tag: 'page-' + p, go: () => { page = p; slot = ''; from = 0; again(); } })));
@@ -123,6 +131,7 @@ export async function openMenu(s: Stage, g: Game, talk: Talk, page: Page = 'part
     }
   });
   save(s.ctx, g);
+  s.ctx.platform.mayLeave(false);
   return out;
 }
 

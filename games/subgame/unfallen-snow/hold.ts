@@ -7,7 +7,7 @@ import * as FX from './effects';
 import { HELPERS, Hold, SAYS, TOP, type Helper } from './holdrules';
 import { CREAM, easeOut, Figure, GOLD, Heap, HUE, INK, L, lengthOf, THREAD, type Stage } from './kit';
 import { SIZES } from './look';
-import { explain } from './menu';
+import { explain, halt } from './menu';
 import { hear } from './sounds';
 import { has, type Game } from './state';
 import { VOWS_TEXT, type Line } from './words';
@@ -31,8 +31,9 @@ const came = (g: Game) => (when: string): boolean => holds(when, (f) => has(g, f
 /** Every picture the trial needs in this game. */
 export const holdPics = (g: Game): string[] => ['x-snow', ...HELPERS.filter((h) => came(g)(h.when)).map(found)];
 
-export async function hold(s: Stage, g: Game): Promise<void> {
-  for (let tries = 0; ; tries++) if (await new Trial(s, g, tries).play()) return;
+/** `leave` goes to the title; the trial then starts anew the next time. */
+export async function hold(s: Stage, g: Game, leave: () => void): Promise<void> {
+  for (let tries = 0; ; tries++) if (await new Trial(s, g, tries, leave).play()) return;
 }
 
 class Trial {
@@ -44,14 +45,15 @@ class Trial {
   private y = 0; private low = 0;
   private live = true;
 
-  constructor(s: Stage, g: Game, tries: number) { this.s = s; this.g = g; this.h = new Hold(came(g), tries); this.y = this.edge() + 260; }
+  constructor(s: Stage, g: Game, tries: number, private leave: () => void) { this.s = s; this.g = g; this.h = new Hold(came(g), tries); this.y = this.edge() + 260; }
   private edge(): number { return 46 + (this.h.height / TOP) * 150; }
 
   async play(): Promise<boolean> {
     const { s, h } = this, was = { steer: s.steer, use: s.onUse, back: s.onBack, ground: s.onGround };
     s.deep++;
     s.steer = true;
-    s.onUse = s.onBack = s.onGround = null;
+    s.onUse = s.onGround = null;
+    s.onBack = halt(s, this.all, this.leave);
     this.snow = this.all.add(s.pic('x-snow', 0, 700, L.fight, 1));
     for (let i = 0; i < 2; i++) this.rope.push(this.all.add(s.pic('cord', i ? 330 : -330, 0, L.fight + 2, 1.12)));
     this.all.add(s.box(0, -292, 1700, 156, '#1a242cf0', L.panel - 4));

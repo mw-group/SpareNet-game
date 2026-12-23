@@ -3,6 +3,7 @@
 
 import * as FX from './effects';
 import { CREAM, easeOut, Heap, L, lengthOf, THREAD, wrap, type Stage } from './kit';
+import { halt } from './menu';
 import { hear } from './sounds';
 import { NAMES, type Line } from './words';
 
@@ -26,11 +27,12 @@ const ASK: Line = ['What will you promise me?', 'ぼくに、なにを約束し�
 /** How the pieces lie on the table: five and up are the ones that do not fit. */
 const TABLE = [5, 3, 0, 7, 1, 8, 4, 6, 2];
 
-export async function newword(s: Stage): Promise<void> {
+export async function newword(s: Stage, leave: () => void): Promise<void> {
   const all = new Heap(), told = new Heap(), line = new Heap(), was = { steer: s.steer, use: s.onUse, back: s.onBack, ground: s.onGround };
   s.deep++;
   s.steer = true;
-  s.onUse = s.onBack = s.onGround = null;
+  s.onUse = s.onGround = null;
+  s.onBack = halt(s, all, leave, L.talk + 44);
   const veil = all.add(s.box(0, 0, 1700, 1000, '#141d26e0', L.talk + 40)), face = all.add(s.pic('p-winter', -440, 86, L.talk + 41, 0.74));
   await s.run(0.7, (k) => { veil.alpha = k; face.alpha = k; });
   const say = (l: Line): void => {

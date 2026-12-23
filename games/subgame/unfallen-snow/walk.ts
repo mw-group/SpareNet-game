@@ -381,8 +381,8 @@ export class Walk {
       await this.note(s.say('joins', s.line(NAMES[id])), 'join');
     } else if ('part' in x) { g.party = g.party.filter((id) => id !== x.part); this.company(this.me.x); }
     else if ('shop' in x) await openShop(s, g, x.shop);
-    else if ('hold' in x) { this.play('last'); this.hide(true); await hold(s, g); this.hide(false); this.play(null); }
-    else if ('newword' in x) await newword(s);
+    else if ('hold' in x) { this.play('last'); this.hide(true); await hold(s, g, () => this.leave()); this.hide(false); this.play(null); }
+    else if ('newword' in x) await newword(s, () => this.leave());
     else if ('chapter' in x) await this.title(x.chapter);
     else if ('thread' in x) await this.thread();
     else if ('fight' in x) {

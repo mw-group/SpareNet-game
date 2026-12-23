@@ -36,7 +36,7 @@ export const WORDS: Record<string, Line> = {
   sure: ['Start over?', '最初からはじめる？', '从头开始吗？'], sureText: ['The story so far will be lost.', 'ここまでの記録は消えます。', '现在的进度会消失。'],
   yes: ['Yes', 'はい', '是'], no: ['No', 'いいえ', '否'], ok: ['OK', 'OK', '好'], close: ['Close', 'とじる', '关闭'], back: ['Back', 'もどる', '返回'],
   chapter: ['Chapter #', '第#章', '第 # 章'],
-  menu: ['Menu', 'メニュー', '菜单'], party: ['Company', '仲間', '同伴'], bag: ['Bag', '持ち物', '行囊'], log: ['Read back', '会話ログ', '对话记录'], options: ['Settings', '設定', '设置'],
+  menu: ['Menu', 'メニュー', '菜单'], goOn: ['Go on', 'つづける', '继续'], party: ['Company', '仲間', '同伴'], bag: ['Bag', '持ち物', '行囊'], log: ['Read back', '会話ログ', '对话记录'], options: ['Settings', '設定', '设置'],
   saved: ['Saved', '記録した', '已保存'], toTitle: ['To the title', 'タイトルへ', '回到标题'],
   level: ['Level #', 'レベル #', '等级 #'], life: ['Life', '体力', '体力'], power: ['Power', '力', '力量'], cover: ['Cover', '守り', '防护'], coins: ['# coins', '#枚', '# 个铜板'],
   weapon: ['Tool', '道具', '工具'], coat: ['Coat', '外套', '外套'], charm: ['Charm', 'お守り', '护身物'], none: ['Nothing', 'なし', '没有'], worn: ['Worn by #', '#が使用中', '#正在用'], put: ['Wear', '身につける', '换上'], off: ['Take off', 'はずす', '取下'],

@@ -5,7 +5,7 @@ import * as FX from './effects';
 import type { Move } from './foes';
 import { GOODS } from './goods';
 import { clamp, CREAM, easeOut, Figure, GOLD, Heap, HUE, INK, L, lengthOf, MOSS, SOFT, THREAD, wrap, type Stage } from './kit';
-import { explain, forceOf } from './menu';
+import { explain, forceOf, halt } from './menu';
 import { actOf, amountOf, Battle, FOE, levelOf, MAX_KNOTS, vowOf, type Event, type Side } from './rules';
 import { hear } from './sounds';
 import { has, level, members, put, save, taste, things, type Game } from './state';
@@ -54,7 +54,8 @@ class Fight {
     s.steer = true;
     s.onUse = null;
     s.onGround = null;
-    s.onBack = () => { if (this.mode !== 'top' && this.mode !== 'busy') this.top(); };
+    const ask = halt(s, this.stage, () => this.done('title'));
+    s.onBack = () => { if (this.mode !== 'top' && this.mode !== 'busy') this.top(); else ask(); };
     s.pace = taste(s.ctx).fast;
     // The place stays where it is; a veil quietens it. The scene hides the figures of the walk.
     const veil = this.stage.add(s.box(0, 0, 1700, 1000, '#1b2a3470', L.fight));
