@@ -418,7 +418,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
       thrower.sad = true;
       if (y < GRASS + 40) sparks.burst(EFFECT.tumble, x, Math.max(y - 10, GRASS));
       say(0, 60, TEXT.lost[lang], PAL.gold);
-      ctx.platform.event('game_over', { level: data.level + 1, mochi: field.aims.length });
+      ctx.platform.event('missed', { level: data.level + 1, mochi: field.aims.length });
     }
   }
 
