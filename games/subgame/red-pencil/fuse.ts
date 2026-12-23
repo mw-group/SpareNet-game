@@ -18,6 +18,8 @@ export const fuse: Case = {
   ],
   people: { hall: ['tomi'], hearth: ['ishimori'], kitchen: ['genji', 'dobashi'], library: ['minase'], upstairs: ['nao', 'taichi'] },
   rooms: { hall: [], hearth: [], kitchen: [], library: [], upstairs: [], yard: [], store: ['steps'] },
+  // The bell hangs in its place again.
+  props: [['hall', 'stand', 45, -90, 150], ['hall', 'bell', 45, -42, 74]],
   cards,
   topics,
   clashes: [

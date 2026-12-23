@@ -2,7 +2,7 @@
 import type { Actor, Ctx } from '../../../engine/api/core';
 import { CASES } from './cases';
 import { AMBER, CREAM, GREY, H, INK, L, RED, Sheet, Stage, W } from './kit';
-import { PERSON, SIZES, SPOTS } from './look';
+import { LATER, PERSON, SIZES, SPOTS } from './look';
 import { choice, filled, Night, type Saved } from './rules';
 import { hear, MUSIC } from './sounds';
 import { lesson, stroke } from './stroke';
@@ -34,11 +34,15 @@ export function showHelp(s: Stage, done: () => void): void {
 
 export function nightScene(ctx: Ctx, data?: unknown): void {
   const s = new Stage(ctx);
+  s.pic('desk', 0, 0, L.back);
+  void ctx.load(LATER).then(() => night(ctx, s, data));
+}
+
+function night(ctx: Ctx, s: Stage, data?: unknown): void {
   const index = data as number, c = CASES[index];
   const n = new Night(c, ctx.save.get<Saved | null>('night-' + c.id, null));
   const keep = (): void => ctx.save.set('night-' + c.id, n.save());
   if (MUSIC.inn) ctx.audio.music('inn', { volume: 0.5, fade: 1 });
-  s.pic('desk', 0, 0, L.back);
 
   /** The room with its desk below, drawn anew whenever something has changed. */
   let ground = new Sheet();
@@ -56,11 +60,10 @@ export function nightScene(ctx: Ctx, data?: unknown): void {
 
   // ───────── A small slip that tells what was noted ─────────
 
-  const tell = (text: string, red = false): void => {
+  const tell = (text: string, red = false, y = 560): void => {
     toast.kill();
     toast = new Sheet();
     within(toast, () => {
-      const y = 560;
       const words = s.text(0, y, text, 29, red ? RED : INK, L.sheet + 31, { width: 580 });
       const plate = s.plate('slip', 0, y, 650, words.height + 44, L.sheet + 30);
       const all = [plate, words.actor], mine = toast;
@@ -74,7 +77,7 @@ export function nightScene(ctx: Ctx, data?: unknown): void {
   };
 
   /** While somebody speaks, the buttons below the picture are out of sight. */
-  const cover = (): void => { s.box(0, FLOOR - 400, W + 60, 800, '#131a2c', L.top - 1); };
+  const cover = (): void => { s.box(0, FLOOR - 400, W + 60, 800, '#1a100c', L.top - 1); };
 
   // ───────── Reading what is said ─────────
 
@@ -144,6 +147,7 @@ export function nightScene(ctx: Ctx, data?: unknown): void {
     s.print(-280, 654, n.clock, 32, AMBER, L.desk + 1, 130);
     s.button(292, 654, 110, 56, '?', L.desk + 1, 'help', () => showHelp(s, () => undefined), { size: 30 });
 
+    for (const [r, name, x, y, size] of c.props ?? []) if (r === room) s.pic(name, x, PIC.y + y, L.thing - 1, size / SIZES[name][0]);
     for (const card of n.things(room)) {
       const seen = n.has(card.id), icon = card.icon ?? card.id, [w, h] = SIZES[icon] ?? [130, 130], k = (card.size ?? w) / w;
       const a = s.pic(icon, card.x!, PIC.y + card.y!, L.thing, k);
@@ -303,8 +307,8 @@ export function nightScene(ctx: Ctx, data?: unknown): void {
       if (chosen.length < 2) return;
       const result = n.strike(chosen[0], chosen[1]);
       keep();
-      if (result === 'same' || result === 'done') { tell(s.say(result)); return; }
-      if (result === 'wrong') { hear(ctx, 'wrong', { volume: 0.8 }); again(); tell(s.say('wrong'), true); return; }
+      if (result === 'same' || result === 'done') { tell(s.say(result), false, -480); return; }
+      if (result === 'wrong') { hear(ctx, 'wrong', { volume: 0.8 }); again(); tell(s.say('wrong'), true, -480); return; }
       // The red line is drawn through the false sentence, then its speaker is faced with it.
       const y = middle[chosen.indexOf(result.strikes)];
       s.sheet = sheet;

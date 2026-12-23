@@ -18,6 +18,8 @@ export const page: Case = {
   ],
   people: { hall: ['tomi'], hearth: ['ishimori', 'dobashi'], kitchen: ['genji'], library: ['minase', 'nao'], upstairs: ['taichi'] },
   rooms: { hall: [], hearth: [], kitchen: [], library: [], upstairs: [] },
+  // The bell hangs in its place again.
+  props: [['hall', 'stand', 45, -90, 150], ['hall', 'bell', 45, -42, 74]],
   cards,
   topics,
   clashes: [

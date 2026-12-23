@@ -16,7 +16,7 @@ export const cards: Card[] = [
   { id: 'tag', kind: 'find', room: 'store', x: -170, y: -110, size: 130, name: ['A price tag', '値ぶみの札', '估价标签'],
     text: ['A new tag on an old chest: "Around 1890. Lovely. S.I." In violet ink, as Mr. Ishimori uses it. He has been in the storehouse.', '古い箪笥に新しい札。「明治中ごろ。佳品。石森」。石森さんの紫のインク。蔵に入ったことがあるのだ。', '旧柜子上挂着一张新标签：“一八九〇年前后，佳品。石森”。是石森先生那种紫墨水。他进过这间仓库。'],
     look: [['', 'A little tag hangs from the old chest, the string still white. Violet ink, a hand full of loops. You have seen it on a contract today.', '古い箪笥に小さな札。ひもはまだ白い。紫のインク、くるくると飾った字。きょう、証文で見た字だ。', '旧柜子上挂着一张小标签，绳子还是白的。紫色墨水，带花的字。今天你在一张字据上见过。']] },
-  { id: 'log', kind: 'find', room: 'kitchen', x: 55, y: -10, size: 120, name: ['The weather log', '天気の帳面', '天气记录本'],
+  { id: 'log', kind: 'find', room: 'kitchen', x: 55, y: -28, size: 120, name: ['The weather log', '天気の帳面', '天气记录本'],
     text: ['Genji\'s handwriting: "7:30, radio weather. Snow has just stopped. Clear sky, 41 cm. Not a flake since." The last three words were added at eleven.', '源治の字。「7時30分、ラジオの天気。いま雪がやんだ。晴れ、41センチ。その後ひとひらもなし」。最後のことばは11時に書き足してある。', '源治的字：“七点三十分，电台天气。雪刚停，天晴，积雪四十一厘米。此后一片也没下。”最后一句是十一点补上的。'],
     look: [['', 'Next to the radio lies a greasy little book. For every evening one line: the weather, in pencil. Tonight there are two.', 'ラジオの横に、油じみた小さな帳面。毎晩一行、えんぴつで天気が書いてある。今夜は二行だ。', '收音机旁放着一本油乎乎的小本子。每晚一行，用铅笔记天气。今晚有两行。']] },
   { id: 'busdoor', kind: 'find', room: 'hall', x: 205, y: 60, size: 170, name: ['The bus outside', '外のバス', '外面的巴士'],

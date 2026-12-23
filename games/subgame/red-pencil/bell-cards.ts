@@ -9,7 +9,7 @@ export const cards: Card[] = [
   { id: 'pot', kind: 'find', room: 'kitchen', x: -210, y: 22, size: 150, name: ['The burnt soup', 'こげた汁', '烧糊的汤'],
     text: ['The bottom of the soup pot is burnt black. Nobody stirred it for ten minutes at least.', '汁の鍋は底がまっ黒にこげている。少なくとも10分は、だれもかきまぜていない。', '汤锅底烧得漆黑，至少有十分钟没有人搅过。'],
     look: [['', 'A thick smell. You push the ladle down and feel a crust. Soup only does that when it is left alone for ten minutes or more.', 'きつい匂い。おたまを入れると、底に固いものが当たる。10分以上ほうっておかないと、こうはならない。', '一股糊味。勺子伸下去，碰到一层硬壳。要放着不管十分钟以上，汤才会变成这样。']] },
-  { id: 'pudding', kind: 'find', room: 'kitchen', x: 200, y: -22, size: 125, name: ['An empty custard cup', '空のプリンの器', '空了的布丁杯'],
+  { id: 'pudding', kind: 'find', room: 'kitchen', x: 200, y: -38, size: 125, name: ['An empty custard cup', '空のプリンの器', '空了的布丁杯'],
     text: ['Six custards were made for breakfast. One cup is licked clean, still cold from the shelf. Beside it lies a white driving glove.', '朝食用のプリンが六つ。一つだけ、きれいになめてある。器はまだ冷たい。横に白い運転手袋が片方。', '早餐用的布丁共六个，有一个被吃得干干净净，杯子还是凉的。旁边落着一只白色的驾驶手套。'],
     look: [['', 'Six cups in a row, one of them licked clean and still cold. Next to it somebody has left a white cotton glove, the kind worn at a steering wheel.', '器が六つならんでいる。一つはきれいに空で、まだ冷たい。となりに白い木綿の手袋。ハンドルを握る人のものだ。', '一排六个杯子，其中一个舔得干干净净，还凉着。旁边落了一只白棉手套，是握方向盘的人戴的那种。']] },
   { id: 'chest', kind: 'find', room: 'kitchen', x: 250, y: -260, size: 150, name: ['The rice chest', '米びつ', '米箱'],

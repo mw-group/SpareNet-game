@@ -75,6 +75,8 @@ export interface Case {
   people: Partial<Record<Room, Person[]>>;
   /** Rooms and the marks that open them (none: open from the start). */
   rooms: Partial<Record<Room, string[]>>;
+  /** Pictures that only stand there: room, name, place from the middle of the picture, width. */
+  props?: [room: Room, name: string, x: number, y: number, size: number][];
   cards: Card[];
   topics: Topic[];
   clashes: Clash[];

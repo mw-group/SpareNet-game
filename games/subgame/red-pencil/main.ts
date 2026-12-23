@@ -11,7 +11,7 @@
 import { defineGame, type Ctx } from '../../../engine/api/core';
 import { CASES } from './cases';
 import { CREAM, easeOut, GREY, H, INK, L, RED, Stage, W } from './kit';
-import { HAVE, IMAGES } from './look';
+import { HAVE, IMAGES, LATER } from './look';
 import { nightScene, showHelp } from './night';
 import { MUSIC, SOUNDS } from './sounds';
 
@@ -19,6 +19,7 @@ const progress = (ctx: Ctx): Record<string, number> => ctx.save.get<Record<strin
 
 function titleScene(ctx: Ctx): void {
   const s = new Stage(ctx);
+  void ctx.load(LATER);
   if (MUSIC.inn) ctx.audio.music('inn', { volume: 0.5, fade: 1 });
   if (HAVE.has('title')) s.pic('title', 0, 0, L.back);
   else s.box(0, 0, 760, H + 40, '#18233f', L.back);
@@ -34,7 +35,7 @@ function titleScene(ctx: Ctx): void {
     const saved = ctx.save.get<{ marks: string[] } | null>('night-' + c.id, null);
     const plate = s.plate('paper', 0, y, 660, high, L.paper);
     if (!open) plate.alpha = 0.7;
-    s.text(-200, y + 40, s.say('case', i + 1), 24, RED, L.text, { width: 200, align: 'left' });
+    s.text(-188, y + 40, s.say('case', i + 1), 24, RED, L.text, { width: 200, align: 'left' });
     s.print(0, y + 38, s.t(c.title), 34, INK, L.text, 390);
     s.text(0, y - 24, open ? s.t(c.teaser) : s.say('shut', i), 24, GREY, L.text, { width: 580, max: 2 });
     if (done[c.id]) for (let k = 0; k < done[c.id]; k++) s.line(218 + k * 34, y + 40, 26, L.text, 6);
@@ -83,7 +84,7 @@ const key = (label: string, ...keys: string[]): { kind: 'button'; label: string;
 export default defineGame({
   screen: { width: W, height: H, orientation: 'portrait' },
   assets: {
-    images: IMAGES, sounds: SOUNDS, music: MUSIC,
+    images: IMAGES, later: LATER, sounds: SOUNDS, music: MUSIC,
     fonts: { print: { ja: 'print-ja.ttf', en: 'print-ja.ttf', zh: 'print-zh.ttf' }, body: 'body.ttf' },
   },
   actions: {

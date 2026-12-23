@@ -3,7 +3,7 @@ import type { Card } from './types';
 
 export const cards: Card[] = [
   // ── findings ──
-  { id: 'edge', kind: 'find', room: 'library', x: -110, y: 18, size: 165, name: ['The cut edge', '切り口', '裁口'],
+  { id: 'edge', kind: 'find', room: 'library', x: -110, y: 0, size: 165, name: ['The cut edge', '切り口', '裁口'],
     text: ['The old guest book. One leaf is missing, cut out along a ruler with a very sharp blade. Then the book was sewn up again: new red thread, small double knots, very neat work.', '古い宿帳。一枚だけ、定規を当てて鋭い刃で切り取ってある。そのあと綴じ直してあり、赤い糸は新しい。小さな二重結びで、とても丁寧な仕事だ。', '旧登记簿。少了一页，是用尺子比着、拿很锋利的刀裁下来的。之后又重新装订过：新的红线，小小的双结，手艺非常精细。'],
     look: [['', 'The winter of twenty-nine years ago. January the ninth, January the tenth, and then the twelfth. Between them stands an edge as straight as a sunbeam.', '二十九年前の冬。一月九日、十日、その次は十二日。あいだに、光の筋のようにまっすぐな切り口がある。', '二十九年前的冬天。一月九日，一月十日，接着就是十二日。中间立着一道裁口，直得像一束光。'],
       ['', 'You have seen torn pages. Torn pages are angry. This one was taken out by somebody who was sorry.', '破られたページなら何度も見た。破れ目は怒っている。これは、すまないと思いながら切った跡だ。', '你见过被撕掉的书页，撕口总是气冲冲的。这一页，却是一个心怀歉意的人裁下来的。']] },
@@ -13,10 +13,10 @@ export const cards: Card[] = [
   { id: 'cold', kind: 'find', room: 'kitchen', x: -215, y: -125, size: 200, name: ['The cold stove', '冷えた竈', '冷掉的炉灶'],
     text: ['The kitchen stove has been cold since eleven. In it lies white wood ash under a skin of ice dust. No paper has burnt here tonight.', '台所の竈は11時から火が落ちている。中は白い薪の灰だけで、うっすら霜がついている。今夜、紙を燃やした跡はない。', '厨房的炉灶从十一点起就熄着。里面只有白色的木柴灰，蒙着一层薄霜。今晚没有烧过纸。'],
     look: [['', 'You put your hand in. Cold as a cellar. The ash is white and even, with a little frost on it. Burnt paper leaves black leaves. There are none.', '手を入れてみる。穴ぐらのように冷たい。灰は白く平らで、霜まで降りている。紙を燃やせば黒い薄片が残る。それがない。', '你把手伸进去，冷得像地窖。灰又白又平，还结了点霜。烧过纸会留下黑色的薄片，这里一片也没有。']] },
-  { id: 'ledger', kind: 'find', room: 'kitchen', x: 245, y: -18, size: 120, name: ['The kitchen ledger', '台所の帳簿', '厨房的账本'],
+  { id: 'ledger', kind: 'find', room: 'kitchen', x: 245, y: -32, size: 120, name: ['The kitchen ledger', '台所の帳簿', '厨房的账本'],
     text: ['Twenty-nine years old. "11 January, breakfast: rice, soup, eggs for TWELVE guests. Eggs now gone." In Tomi\'s handwriting.', '二十九年前のもの。「一月十一日、朝食。飯、汁、玉子、客十二人分。玉子なくなる」。とみの字だ。', '二十九年前的账本。“一月十一日，早饭：米饭、汤、鸡蛋，客人十二份。鸡蛋用完。”是阿富的字。'],
     look: [['', 'On the top shelf stand the kitchen ledgers, one for each year. She has counted everything in this house. Eggs too.', 'いちばん上の棚に、台所の帳簿が年ごとに並んでいる。この家のものは全部、数えてある。玉子まで。', '最上层的架子上，厨房账本一年一册排着。这屋里的一切她都数过，连鸡蛋也不例外。']] },
-  { id: 'wages', kind: 'find', room: 'kitchen', x: 115, y: -22, size: 105, need: ['ledger'], name: ['The first wage', '最初の給金', '第一笔工钱'],
+  { id: 'wages', kind: 'find', room: 'kitchen', x: 115, y: -36, size: 105, need: ['ledger'], name: ['The first wage', '最初の給金', '第一笔工钱'],
     text: ['In the wage book of the same winter: "Genji, cook. First day: 12 January." The day after the blizzard. No address, no former place.', '同じ冬の給金帳。「源治、料理。初日、一月十二日」。吹雪の明けた、次の日だ。住所も、前の勤め先も空白。', '同一个冬天的工钱簿：“源治，厨师。首日：一月十二日。”正是暴风雪停后的第二天。住址和从前的工作都空着。'],
     look: [['', 'Behind the ledger another book has slipped down. Wages. There is only one new name that winter.', '帳簿のうしろに、もう一冊落ちこんでいた。給金帳だ。その冬、新しい名前は一つしかない。', '账本后面还滑落着一本，是工钱簿。那年冬天只添了一个新名字。']] },
   { id: 'crew', kind: 'find', room: 'hearth', x: -235, y: 220, size: 120, name: ['The bus in the snow', '雪の中のバス', '雪中的巴士'],

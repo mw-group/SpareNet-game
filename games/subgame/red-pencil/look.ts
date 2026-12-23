@@ -30,10 +30,17 @@ export const FINE: Record<string, number> = { paper: 0.2 };
 
 /** Pictures that are drawn already. */
 const DRAWN: string[] = [
-  'bg-hall', 'bg-hearth', 'bg-kitchen', 'btn-night', 'dobashi', 'genji', 'genji-b', 'ishimori', 'ishimori-b', 'minase',
-  'nao', 'nao-b', 'paper', 'rabbit', 'stand', 'taichi', 'tomi', 'tomi-b',
+  'basket', 'bed', 'bell', 'bg-hall', 'bg-hearth', 'bg-kitchen', 'bg-library', 'bg-store', 'bg-upstairs', 'bg-yard',
+  'box', 'btn-lit', 'btn-night', 'btn-red', 'busdoor', 'chest', 'chores', 'cold', 'contract', 'crew',
+  'desk', 'dobashi', 'dobashi-b', 'edge', 'genji', 'genji-b', 'hollow', 'ishimori', 'ishimori-b', 'ledger',
+  'lock', 'log', 'minase', 'minase-b', 'mittens', 'nao', 'nao-b', 'newbook', 'oldphoto', 'paper',
+  'pencil', 'photo', 'pot', 'pudding', 'rabbit', 'rubbing', 'stand', 'steps', 'stool', 'study',
+  'tag', 'taichi', 'taichi-b', 'title', 'tomi', 'tomi-b', 'wages',
 ];
 
 export const IMAGES: Record<string, string> = {};
 for (const name of DRAWN) IMAGES[name] = name + '.png';
 export const HAVE = new Set(DRAWN);
+/** What the title needs; everything else is loaded while the player looks at it. */
+const FIRST = ['title', 'desk', 'paper', 'btn-night', 'btn-red', 'btn-lit', 'pencil'];
+export const LATER = DRAWN.filter((n) => !FIRST.includes(n));

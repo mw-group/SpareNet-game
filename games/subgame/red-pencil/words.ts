@@ -57,7 +57,7 @@ export const WORDS: Record<string, T> = {
   good: ['A clean page, with a few smudges.', '少しにじんだけれど、きれいな紙面。', '略有涂抹，但版面干净。'],
   fair: ['It holds. That is what counts.', 'すじは通った。それがいちばん。', '说得通了，这才是最要紧的。'],
   toTitle: ['Back to the cases', '話をえらぶ', '回到案件'],
-  soon: ['More cases follow', 'つづきの話は準備中', '后面的案件在准备中'],
+  soon: ['The red pencil has earned its rest.', '赤えんぴつも、ひと休み。', '红铅笔可以歇一歇了。'],
 };
 
 export const PEOPLE: Record<Person, { name: T; what: T }> = {
