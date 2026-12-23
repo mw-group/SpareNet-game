@@ -227,8 +227,23 @@ create table if not exists jobs (
   step       text,
   error      text,
   created_at text not null,
-  updated_at text not null
+  updated_at text not null,
+  -- 1 once a member of staff has started the job. The generation worker leaves every other job waiting.
+  go         integer not null default 0,
+  -- What the model calls of this job cost us so far, whether it ended well or not.
+  cost_micro integer not null default 0
 );
+
+-- What a job did, line by line, for the progress the studio shows. `code` is turned into words by the site.
+create table if not exists job_events (
+  id      integer primary key autoincrement,
+  job_id  integer not null references jobs(id),
+  step    text not null,
+  code    text not null,
+  data    text not null default '{}',
+  at      text not null
+);
+create index if not exists job_events_job on job_events(job_id, id);
 
 -- Request counters for rate limits: one row per caller, kind of request and time window.
 create table if not exists rate (

@@ -13,6 +13,9 @@ Turn the creator's sentence into a design that a programmer can build in one pas
 - Orientation and design size. Portrait suits one-thumb games; landscape suits games with movement and buttons.
 - Which engine modules are needed: {{MODULE_LIST}}. Choose none when the core API is enough.
 - Scenes: a title scene, the play scene(s), a result scene that offers another run.
+- The first minute teaches by doing, not by reading. The easy start is truly easy: a first-time player gets through the first run or level.
+- Every action of the player gets a response, and everything placed in the play field has a purpose; nothing is there as decoration only.
+- The three languages are each written as a native would say it, not translated sentence by sentence.
 - Scope: something that can be built in about {{MAX_LINES}} lines. Cut features until it fits, starting with the ones the creator did not ask for.
 
 ## Answer

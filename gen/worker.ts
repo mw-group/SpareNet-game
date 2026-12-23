@@ -1,0 +1,174 @@
+// The generation worker: takes the jobs the studio queued, runs the pipeline on them and keeps the books.
+//
+// Rules it enforces in code, not by anyone watching:
+// - A job runs only after a member of the company's staff has started it (jobs.go = 1). Queued jobs wait.
+// - Before every model call the most it can cost is reserved. The call is not made when the run would pass
+//   its limit, when all runs together would pass the total limit, or when the creator's credit would not cover it.
+// - What every call cost is written to the job at once, so the count survives a restart. Failed runs count too.
+// - A run that ends without a game charges the creator nothing and leaves the game as it was.
+
+import { spawn } from 'node:child_process';
+import { cpSync, existsSync, mkdirSync, rmSync } from 'node:fs';
+import { join } from 'node:path';
+import { logPrompt, SETTINGS } from '../server/app.ts';
+import type { Db } from '../server/db.ts';
+import type { Models } from './models.ts';
+import { edit, generate, Stop, type Io, type Note, type Outcome } from './pipeline.ts';
+
+export interface WorkerOptions {
+  db: Db;
+  /** The repository root. */
+  root: string;
+  models: Models;
+  /** Where the sources of studio games are kept: one folder per game. Default: <root>/.data/studio. */
+  studio?: string;
+  /** Builds a game folder into the place the site plays it from. Default: tools/build.mjs into <root>/dist/<id>. */
+  build?: (id: string, dir: string) => Promise<{ ok: boolean; log: string }>;
+  /** Minutes one job may take. */
+  maxMinutes?: number;
+  now?: () => Date;
+  log?: (line: string) => void;
+}
+
+const usdToMicro = (v: string) => Math.round(Number(v) * 1e6);
+
+/** Which of the three languages a sentence is written in, for the single title the game list shows. */
+const langOf = (text: string): 'en' | 'ja' | 'zh' => (/[\u3040-\u30ff]/.test(text) ? 'ja' : /[\u4e00-\u9fff]/.test(text) ? 'zh' : 'en');
+
+function cocosBuild(root: string) {
+  return (id: string, dir: string) => new Promise<{ ok: boolean; log: string }>((done) => {
+    const child = spawn(process.execPath, [join(root, 'tools', 'build.mjs'), join(dir, 'main.ts'), '--out', join(root, 'dist', id), '--work', join(root, '.work', id)], { cwd: root });
+    let log = '';
+    child.stdout.on('data', (d) => { log += d; });
+    child.stderr.on('data', (d) => { log += d; });
+    child.on('error', (e) => done({ ok: false, log: `the build tool did not start: ${e.message}` }));
+    child.on('close', (code) => done({ ok: code === 0, log }));
+  });
+}
+
+export function startWorker(o: WorkerOptions) {
+  const { db, root } = o;
+  const studio = o.studio ?? join(root, '.data', 'studio');
+  const build = o.build ?? cocosBuild(root);
+  const now = () => (o.now?.() ?? new Date()).toISOString();
+  const log = o.log ?? ((line: string) => console.log('[gen] ' + line));
+  const setting = async (key: string) => String((await db.get(`select value from settings where key = ?`, key))?.value ?? SETTINGS[key].value);
+
+  async function run(job: { id: number; user_id: string; game_id: string; kind: 'generate' | 'edit' }): Promise<void> {
+    const asked = await db.get(`select version, body from prompts where job_id = ? and source = 'creator' order by id limit 1`, job.id);
+    const game = await db.get(`select category, orientation from games where id = ?`, job.game_id);
+    const version = Number(asked?.version ?? 1), words = String(asked?.body ?? '');
+    const dir = join(studio, job.game_id), backup = join(studio, '.undo', `${job.game_id}-${job.id}`);
+
+    const markup = 1 + Number(await setting('markup_percent')) / 100;
+    const runLimit = usdToMicro(await setting('run_limit_usd')), totalLimit = usdToMicro(await setting('gen_total_limit_usd'));
+    const before = Number((await db.get(`select coalesce(sum(cost_micro), 0) as n from jobs where id != ?`, job.id))!.n);
+    const credit = Number((await db.get(`select coalesce(sum(delta_micro), 0) as n from credit_ledger where user_id = ?`, job.user_id))!.n);
+    const deadline = Date.now() + (o.maxMinutes ?? 30) * 60_000;
+    let spent = 0, reserved = 0;
+    // Writes to the database are queued one after the other, so that the pipeline never waits for the books.
+    let books: Promise<unknown> = Promise.resolve();
+    const later = (work: () => Promise<unknown>) => { books = books.then(work).catch((e) => log(`job ${job.id}: bookkeeping failed: ${(e as Error).message}`)); };
+
+    const io: Io = {
+      root, dir, models: o.models,
+      model: { plan: await setting('model_plan'), code: await setting('model_code'), review: await setting('model_review'), image: await setting('model_image') },
+      note(n: Note) {
+        const at = now();
+        later(async () => {
+          await db.run(`update jobs set step = ?, updated_at = ? where id = ?`, n.step, at, job.id);
+          await db.run(`insert into job_events(job_id, step, code, data, at) values (?, ?, ?, ?, ?)`, job.id, n.step, n.code, JSON.stringify(n.data ?? {}), at);
+        });
+      },
+      async prompt(step, model, body) {
+        // Kept before it is sent: this one is awaited.
+        await books;
+        await logPrompt(db, { gameId: job.game_id, userId: job.user_id, version, jobId: job.id, source: 'pipeline', step, model, body }, now());
+      },
+      reserve(micro) {
+        const would = spent + reserved + micro;
+        if (Date.now() > deadline) throw new Stop('time');
+        if (would > runLimit) throw new Stop('limit');
+        if (before + would > totalLimit) throw new Stop('total');
+        if (Math.ceil(would * markup) > credit) throw new Stop('credit');
+        reserved += micro;
+      },
+      spend(micro, held) {
+        reserved -= held;
+        spent += micro;
+        const sum = spent;
+        later(() => db.run(`update jobs set cost_micro = ? where id = ?`, sum, job.id));
+      },
+      build: () => build(job.game_id, dir),
+    };
+    if (!o.models.image || (await setting('gen_pictures')) !== 'on') io.models = { text: o.models.text };
+
+    // An edit that fails must leave the game exactly as it was.
+    if (job.kind === 'edit' && existsSync(dir)) { mkdirSync(join(studio, '.undo'), { recursive: true }); cpSync(dir, backup, { recursive: true }); }
+    let outcome: Outcome | null = null, failure: Stop | null = null;
+    try {
+      outcome = job.kind === 'edit' ? await edit(io, { ask: words })
+        : await generate(io, { idea: words, category: String(game?.category ?? 'casual'), orientation: game?.orientation === 'landscape' ? 'landscape' : 'portrait' });
+    } catch (e) {
+      failure = e instanceof Stop ? e : new Stop('service', (e as Error)?.message ?? String(e));
+      log(`job ${job.id} (${job.kind} ${job.game_id}) stopped: ${failure.code}: ${failure.message.slice(0, 300)}`);
+    }
+    await books;
+    const at = now();
+
+    if (failure || !outcome) {
+      if (job.kind === 'edit' && existsSync(backup)) { rmSync(dir, { recursive: true, force: true }); cpSync(backup, dir, { recursive: true }); }
+      await db.run(`insert into job_events(job_id, step, code, data, at) values (?, ?, 'failed', ?, ?)`, job.id, 'build', JSON.stringify({ why: failure?.code ?? 'service' }), at);
+      await db.run(`update jobs set status = 'failed', error = ?, cost_micro = ?, updated_at = ? where id = ?`, failure?.code ?? 'service', spent, at, job.id);
+    } else {
+      const charged = Math.ceil(spent * markup);
+      if (outcome.changed) {
+        // Each version that built is kept beside the game, so that an earlier one can be brought back later.
+        cpSync(dir, join(studio, '.versions', job.game_id, `v${version}`), { recursive: true });
+        if (job.kind === 'generate') {
+          const lang = langOf(words), [w, h] = [outcome.plan.design.width, outcome.plan.design.height];
+          const standard = (outcome.plan.orientation === 'portrait' && w === 540 && h === 960) || (outcome.plan.orientation === 'landscape' && w === 960 && h === 540);
+          await db.run(`update games set title = ?, blurb = ?, category = ?, screen_w = ?, screen_h = ? where id = ?`,
+            outcome.plan.title[lang].slice(0, 60), outcome.plan.blurb[lang].slice(0, 200), outcome.plan.category, standard ? 0 : w, standard ? 0 : h, job.game_id);
+        }
+        await db.run(`update games set playable = 1, updated_at = ? where id = ?`, at, job.game_id);
+        // The automatic reading of the game, for the staff member who decides about listing it.
+        if (outcome.review) {
+          const verdict = outcome.review.verdict === 'pass' ? 'approve' : outcome.review.verdict === 'reject' ? 'reject' : 'flag';
+          const found = outcome.review.findings.map((f) => { const x = f as Record<string, unknown>; return `[${x.rule}] ${x.where}: ${x.why}`; }).join(' / ');
+          await db.run(`insert into reviews(game_id, verdict, by_kind, note, at) values (?, ?, 'ai', ?, ?)`, job.game_id, verdict, [outcome.review.note.en, found].filter(Boolean).join(' / ').slice(0, 1000), at);
+        }
+      }
+      if (outcome.summary) await db.run(`insert into job_events(job_id, step, code, data, at) values (?, 'build', ?, ?, ?)`, job.id, outcome.changed ? 'summary' : 'unchanged', JSON.stringify(outcome.summary), at);
+      await db.run(`update versions set cost_micro = ?, model = ? where game_id = ? and n = ?`, charged, io.model.code, job.game_id, version);
+      if (charged > 0) await db.run(`insert into credit_ledger(user_id, delta_micro, reason, ref, at) values (?, ?, ?, ?, ?)`, job.user_id, -charged, job.kind, `job:${job.id}`, at);
+      await db.run(`update jobs set status = 'done', cost_micro = ?, updated_at = ? where id = ?`, spent, at, job.id);
+      log(`job ${job.id} (${job.kind} ${job.game_id}) done, cost $${(spent / 1e6).toFixed(4)}`);
+    }
+    rmSync(backup, { recursive: true, force: true });
+  }
+
+  /** Runs the oldest started job, if there is one. True when a job was run. */
+  async function once(): Promise<boolean> {
+    const job = await db.get(`select id, user_id, game_id, kind from jobs where status = 'queued' and go = 1 and kind in ('generate', 'edit') and game_id is not null order by id limit 1`);
+    if (!job) return false;
+    // Taken only if it is still waiting: a second worker on the same database gets nothing.
+    if ((await db.run(`update jobs set status = 'running', step = 'plan', updated_at = ? where id = ? and status = 'queued'`, now(), job.id)) !== 1) return false;
+    await run(job as never);
+    return true;
+  }
+
+  let timer: ReturnType<typeof setTimeout> | null = null, stopped = false, busy: Promise<unknown> = Promise.resolve();
+  const loop = () => {
+    if (stopped) return;
+    busy = once().catch((e) => { log(`worker fault: ${(e as Error).message}`); return false; }).then((ran) => { if (!stopped) timer = setTimeout(loop, ran ? 0 : 2000); });
+  };
+
+  return {
+    once,
+    /** Jobs a stopped program left half done can not be picked up again; they end as failed, uncharged. */
+    async recover() { await db.run(`update jobs set status = 'failed', error = 'interrupted', updated_at = ? where status = 'running'`, now()); },
+    start() { loop(); },
+    async stop() { stopped = true; if (timer) clearTimeout(timer); await busy; },
+  };
+}

@@ -7,6 +7,7 @@
 | `common.md` | 每一步开头都带上的共同规则（平台限制、原创、内容红线） | |
 | `planner.md` | 把创作者的一句话变成策划 | JSON |
 | `art-director.md` | 根据策划列出图片和声音，并写好每一张的生成要求 | JSON |
+| `sound-designer.md` | 把声音清单变成合成配方（声音由程序算出来，不用录音） | JSON |
 | `programmer.md` | 根据策划和素材清单写程序 | 源文件 |
 | `editor.md` | 创作者用一句话修改已有游戏 | JSON（改过的文件） |
 | `reviewer.md` | 上架前的审核，结论给公司的人做最后决定 | JSON |
@@ -14,4 +15,4 @@
 
 `{{...}}` 是服务在调用时填进去的内容，比如 `{{COMMON}}` 是 `common.md` 的正文，`{{ENGINE_API}}` 是 `engine/api/` 下的接口文件。
 
-状态：只写好了文字，还没有拿真实模型试过，也还没接进 `tools/generate.mjs`。试用要花 API 费用，等确认后再做。
+接法：`gen/prompts.ts` 读这些文件并填空，`gen/pipeline.ts` 按步骤调用。有空没填上时流程会直接报错，不会把 `{{...}}` 发给模型。

@@ -11,6 +11,21 @@ import { ACCOUNTS } from './config.ts';
 import { openLocal } from './local.ts';
 import { seed } from './seed.ts';
 
+/**
+ * The generation worker, inside the development server. It only ever runs jobs a member of staff has started
+ * in the admin console. GEN_MODELS=fake uses stand-in models that cost nothing; otherwise the real models are
+ * used when their key file is on this machine, and without one the worker is not started.
+ */
+async function generation(db: ReturnType<typeof openLocal>, root: string) {
+  const { startWorker } = await import('../gen/worker.ts');
+  const models = process.env.GEN_MODELS === 'fake' ? (await import('../gen/fake.ts')).fakeModels() : await (await import('../gen/models.ts')).realModels();
+  if (!models) { console.log('[gen] no key file on this machine: started jobs will wait'); return; }
+  const worker = startWorker({ db, root, models });
+  await worker.recover();
+  worker.start();
+  console.log(`[gen] worker running with ${process.env.GEN_MODELS === 'fake' ? 'stand-in models (no cost)' : 'the real models'}; it runs only jobs started in the admin console`);
+}
+
 export async function devApi(file?: string) {
   const here = dirname(fileURLToPath(import.meta.url));
   const path = file ?? resolve(here, '..', '.data', 'game.db');
@@ -33,6 +48,8 @@ export async function devApi(file?: string) {
       console.error('seed.ts could not be read again:', e);
     }
   };
+
+  await generation(db, resolve(here, '..'));
 
   return async (req: IncomingMessage, res: ServerResponse, url: string) => {
     await reseed();

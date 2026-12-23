@@ -20,6 +20,11 @@ Write the complete game from the design and the asset list. It must compile and 
 - Every action gets feedback within one frame: movement, a sound, a flash or a number.
 - Difficulty ramps by the numbers in the design's `tuning`; keep them together at the top of the file as named constants.
 - A run ends. The result scene shows the score and the best score, offers another run, and there calls the leaderboard submit, the `game_over` event and the ad break of the platform API, in that order.
+- The things that matter most (the player's figure, the ball, the goal) are seen at a glance: large, clearly apart from the ground in colour, on a plain ground.
+- Motion stays calm: no camera shake, no flashing, no fast swaying. A walking figure keeps one steady body and moves only its limbs.
+- A selected menu entry carries exactly one clear marker. Anything the player can use is never drawn grey.
+- Help texts are short and large, speak of what the player's device has (`ctx.input.device`), and disappear once the player has done the thing.
+- The three languages are each written as a native would say it, not translated sentence by sentence.
 - Nothing important sits under the touch pads or in the outer 5% of the screen.
 
 ## Comments

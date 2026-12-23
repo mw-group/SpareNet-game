@@ -1,11 +1,11 @@
-// Company admin, running the service: models and prices, usage of the last 30 days, the staff log.
+// Company admin, running the service: generation jobs, models and prices, usage of the last 30 days, the staff log.
 
-import { RotateCcw, Save } from 'lucide-react';
+import { Play, RotateCcw, Save, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { api, errorText, useApi } from '../api';
 import { usd } from '../data';
 import { useT, type T } from '../i18n';
-import { Button, Card, Empty, Field, PageHead, Pager, Pill, Stat, Table, inputClass, toast, usePaged } from '../ui';
+import { Button, Card, Empty, Field, Modal, PageHead, Pager, Pill, Stat, Table, inputClass, toast, usePaged } from '../ui';
 
 interface Setting { key: string; kind: 'text' | 'number'; value: string; standard: string; min: number | null; max: number | null }
 
@@ -20,6 +20,8 @@ function settingText(key: string, t: T): { group: 'models' | 'prices'; label: st
     case 'markup_percent': return { group: 'prices', label: t('adminOps.markupOnCost'), hint: t('adminOps.addedToWhatA') };
     case 'build_micro_per_second': return { group: 'prices', label: t('adminOps.buildCostPerSecond'), hint: t('adminOps.whatOneSecondOf') };
     case 'run_limit_usd': return { group: 'prices', label: t('adminOps.stopOneGenerationAt'), hint: t('adminOps.aSingleGenerationStops') };
+    case 'gen_total_limit_usd': return { group: 'prices', label: t('adminOps.stopAllGenerationsAt'), hint: t('adminOps.allGenerationsTogetherStop') };
+    case 'gen_pictures': return { group: 'models', label: t('adminOps.picturesByTheImage'), hint: t('adminOps.onOrOffOff') };
     case 'invite_credit_usd': return { group: 'prices', label: t('adminOps.creditForANew'), hint: t('adminOps.appliesToInvitationsMade') };
     default: return { group: 'prices', label: key, hint: '' };
   }
@@ -98,6 +100,85 @@ function jobName(kind: string, t: T): string {
 function jobStatus(status: string, t: T): { text: string; tone: 'neutral' | 'pri' | 'ok' | 'err' } {
   return status === 'queued' ? { text: t('adminOps.waiting'), tone: 'neutral' } : status === 'running' ? { text: t('adminOps.running'), tone: 'pri' }
     : status === 'done' ? { text: t('common.done'), tone: 'ok' } : { text: t('adminOps.failed'), tone: 'err' };
+}
+
+// ───────── Generation jobs ─────────
+
+interface GenJob {
+  id: number; kind: 'generate' | 'edit'; status: 'queued' | 'running' | 'done' | 'failed'; step: string | null; error: string | null; started: boolean;
+  cost_micro: number; created_at: string; game_id: string | null; title: string | null; creator: string; email: string; ask: string | null;
+}
+
+/** Every run costs the company money, so none begins by itself: a member of staff starts each one here. */
+export function JobsPage() {
+  const t = useT();
+  const data = useApi<{ jobs: GenJob[]; spentMicro: number; totalLimitMicro: number; runLimitMicro: number }>('/admin/jobs');
+  const [asking, setAsking] = useState<GenJob | null>(null);
+  const d = data.data;
+  const paged = usePaged(d?.jobs ?? []);
+  // Jobs under way change by themselves; the list follows them.
+  const live = (d?.jobs ?? []).some((j) => j.status === 'running' || (j.status === 'queued' && j.started));
+  useEffect(() => {
+    if (!live) return;
+    const id = setInterval(data.reload, 2000);
+    return () => clearInterval(id);
+  }, [live, data.reload]);
+  const act = async (job: GenJob, what: 'start' | 'cancel') => {
+    try { await api(`/admin/jobs/${job.id}/${what}`, {}); toast(t(what === 'start' ? 'adminJobs.started' : 'adminJobs.cancelled')); data.reload(); }
+    catch (e) { toast(errorText(e, t), true); }
+  };
+  const state = (j: GenJob): { text: string; tone?: 'ok' | 'err' | 'warn' } =>
+    j.status === 'done' ? { text: t('common.done'), tone: 'ok' } : j.status === 'failed' ? { text: `${t('adminOps.failed')}: ${j.error ?? ''}`, tone: 'err' }
+      : j.status === 'running' ? { text: t('adminJobs.running', { step: j.step ?? '' }), tone: 'warn' } : { text: t(j.started ? 'adminJobs.inLine' : 'adminJobs.waiting') };
+  if (!d) return <><PageHead title={t('common.generationJobs')} /><Empty>{data.error ? errorText(data.error, t) : t('common.loading')}</Empty></>;
+  return (
+    <>
+      <PageHead title={t('common.generationJobs')} sub={t('adminJobs.sub')} />
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <Stat label={t('adminJobs.spentOfTotal')} value={usd(d.spentMicro)} hint={t('adminJobs.ofLimit', { limit: usd(d.totalLimitMicro) })} />
+        <Stat label={t('adminJobs.perRun')} value={usd(d.runLimitMicro)} />
+      </div>
+      <Card className="mt-5">
+        {d.jobs.length ? (
+          <>
+            <Table head={<tr><th>#</th><th>{t('common.game')}</th><th>{t('adminJobs.ask')}</th><th>{t('common.status')}</th><th className="text-right">{t('adminJobs.cost')}</th><th /></tr>}>
+              {paged.rows.map((j) => {
+                const s = state(j);
+                return (
+                  <tr key={j.id} data-job={j.id}>
+                    <td className="num text-mute">{j.id}</td>
+                    <td>
+                      <div className="font-medium">{j.title ?? j.game_id}</div>
+                      <div className="text-[13px] text-dim">{t(j.kind === 'edit' ? 'adminJobs.change' : 'adminJobs.newGame')} · {j.creator || j.email}</div>
+                    </td>
+                    <td><div className="max-w-md break-words text-[14px]">{j.ask}</div></td>
+                    <td><Pill tone={s.tone}>{s.text}</Pill></td>
+                    <td className="num text-right">{usd(j.cost_micro)}</td>
+                    <td>
+                      {j.status === 'queued' && (
+                        <div className="flex justify-end gap-1">
+                          {!j.started && <Button size="sm" kind="primary" onClick={() => setAsking(j)}><Play size={15} />{t('adminJobs.start')}</Button>}
+                          <Button size="sm" kind="ghost" onClick={() => act(j, 'cancel')}><X size={15} />{t('common.cancel')}</Button>
+                        </div>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
+            </Table>
+            <Pager {...paged} />
+          </>
+        ) : <div className="p-4"><Empty>{t('adminJobs.none')}</Empty></div>}
+      </Card>
+      {asking && (
+        <Modal title={t('adminJobs.startThisRun')} onClose={() => setAsking(null)} onSubmit={() => { void act(asking, 'start'); setAsking(null); }}
+          footer={<><Button onClick={() => setAsking(null)}>{t('common.cancel')}</Button><Button kind="primary" type="submit">{t('adminJobs.start')}</Button></>}>
+          <p className="break-words">{asking.ask}</p>
+          <p className="mt-3 text-dim">{t('adminJobs.itMayCostUpTo', { limit: usd(d.runLimitMicro) })}</p>
+        </Modal>
+      )}
+    </>
+  );
 }
 
 export function UsagePage() {

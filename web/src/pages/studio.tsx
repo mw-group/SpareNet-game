@@ -8,11 +8,77 @@ import { useEffect, useMemo, useState } from 'react';
 import { useSession } from '../account';
 import { api, errorText, useApi } from '../api';
 import { CATEGORIES, STATUS_TONE, categoryName, day, statusName, usd, type Game, type GameStatus } from '../data';
-import { compact, useT, type Key, type T } from '../i18n';
+import { compact, useLang, useT, type Key, type T } from '../i18n';
 import { navigate } from '../router';
 import { Button, Card, Cover, Empty, Field, Modal, PageHead, Pager, Pill, Select, Stat, Table, cx, inputClass, toast, usePaged } from '../ui';
 
-interface Job { id: number; game_id: string; kind: string; status: 'queued' | 'running' | 'done' | 'failed'; step: string | null; error: string | null }
+interface Job { id: number; game_id: string; kind: string; status: 'queued' | 'running' | 'done' | 'failed'; step: string | null; error: string | null; started?: boolean }
+/** One line of what a job did. The server sends a code; the words are ours, in the reader's language. */
+interface JobEvent { id: number; step: string; code: string; data: Record<string, string | number>; at: string }
+
+const EVENT_TEXT: Record<string, Key> = {
+  'plan.start': 'job.planStart', 'plan.done': 'job.planDone', 'plan.read': 'job.planRead',
+  'art.start': 'job.artStart', 'art.listed': 'job.artListed', 'art.image': 'job.artImage', 'art.image_failed': 'job.artImageFailed',
+  'art.sounds': 'job.artSounds', 'art.sound_failed': 'job.artSoundFailed',
+  'code.start': 'job.codeStart', 'code.check': 'job.codeCheck', 'code.fix': 'job.codeFix',
+  'build.start': 'job.buildStart', 'build.rebuild': 'job.buildStart', 'build.repair': 'job.buildRepair', 'build.review': 'job.buildReview', 'build.unchanged': 'job.unchanged',
+};
+const ERROR_TEXT: Record<string, Key> = {
+  limit: 'job.errLimit', total: 'job.errTotal', credit: 'job.errCredit', time: 'job.errTime', declined: 'job.errDeclined', code: 'job.errCode',
+  build: 'job.errBuild', answer: 'job.errService', service: 'job.errService', cancelled: 'job.errCancelled', interrupted: 'job.errInterrupted',
+};
+
+/** The words for one line of progress, or nothing for a line that is not shown. */
+function eventText(e: JobEvent, t: T, lang: string): string | null {
+  if (e.code === 'reviewed') return t(e.data.verdict === 'pass' ? 'job.reviewedPass' : 'job.reviewedOther');
+  // What the model says it changed comes in all three languages.
+  if (e.code === 'summary') return String(e.data[lang] ?? e.data.en ?? '');
+  const key = EVENT_TEXT[`${e.step}.${e.code}`];
+  // A title comes in all three languages too; the reader gets their own.
+  return key ? t(key, { ...e.data, ...(e.data[lang] && e.code === 'done' ? { title: e.data[lang] } : {}) }) : null;
+}
+
+/** A job and what it did so far. Asks the server every moment while the job is under way, only for what is new. */
+function useJob(id: number | null) {
+  const [state, set] = useState<{ job: Job | null; events: JobEvent[] }>({ job: null, events: [] });
+  useEffect(() => {
+    set({ job: null, events: [] });
+    if (id === null) return;
+    let alive = true, last = 0, timer: ReturnType<typeof setTimeout> | undefined;
+    const ask = async () => {
+      let over = false;
+      try {
+        const r = await api<{ job: Job; events: JobEvent[] }>(`/studio/jobs/${id}?after=${last}`);
+        if (!alive) return;
+        if (r.events.length) last = r.events[r.events.length - 1].id;
+        set((s) => ({ job: r.job, events: [...s.events, ...r.events] }));
+        over = r.job.status === 'done' || r.job.status === 'failed';
+      } catch { /* The next round asks again. */ }
+      if (alive && !over) timer = setTimeout(ask, 1500);
+    };
+    void ask();
+    return () => { alive = false; clearTimeout(timer); };
+  }, [id]);
+  return state;
+}
+
+function JobLog({ events }: { events: JobEvent[] }) {
+  const t = useT();
+  const lang = useLang().lang;
+  const lines = events.map((e) => ({ id: e.id, text: eventText(e, t, lang) })).filter((l) => l.text);
+  if (lines.length === 0) return null;
+  return (
+    <Card className="mt-3 max-h-64 overflow-y-auto p-4">
+      <ol className="space-y-1.5 text-[14px]">
+        {lines.map((l, i) => (
+          <li key={l.id} className={cx('flex gap-3', i === lines.length - 1 ? 'text-ink' : 'text-dim')}>
+            <span className="num w-6 shrink-0 text-right text-mute">{i + 1}</span><span className="min-w-0 break-words">{l.text}</span>
+          </li>
+        ))}
+      </ol>
+    </Card>
+  );
+}
 
 // ───────── New game ─────────
 
@@ -39,28 +105,24 @@ export function CreatePage() {
   const [category, setCategory] = useState('casual');
   const [orientation, setOrientation] = useState('portrait');
   const [busy, setBusy] = useState(false);
-  const [job, setJob] = useState<Job | null>(null);
+  const [jobId, setJobId] = useState<number | null>(null);
+  const { job, events } = useJob(jobId);
   const list = steps(t);
-
-  // While a job is under way the page asks for its state every few seconds.
-  useEffect(() => {
-    if (!job || job.status === 'done' || job.status === 'failed') return;
-    const id = setTimeout(() => { api<{ job: Job }>(`/studio/jobs/${job.id}`).then((r) => setJob(r.job), () => setJob({ ...job })); }, 3000);
-    return () => clearTimeout(id);
-  }, [job]);
+  // The credit shown in the page frame follows once the job has been paid for.
+  useEffect(() => { if (job?.status === 'done') reload(); }, [job?.status, reload]);
 
   const start = async () => {
     if (idea.trim().length < 4) { toast(t('studio.describeYourGameFirst'), true); return; }
     setBusy(true);
     try {
       const made = await api<{ id: string; job: number }>('/studio/games', { idea: idea.trim(), category, orientation });
-      setJob((await api<{ job: Job }>(`/studio/jobs/${made.job}`)).job);
+      setJobId(made.job);
       reload();
     } catch (e) { toast(errorText(e, t), true); } finally { setBusy(false); }
   };
 
   const at = !job ? -1 : job.status === 'done' ? list.length - 1 : Math.max(0, list.findIndex((s) => s.id === job.step));
-  const locked = busy || (!!job && job.status !== 'failed' && job.status !== 'done');
+  const locked = busy || (jobId !== null && job?.status !== 'failed' && job?.status !== 'done');
 
   return (
     <>
@@ -96,10 +158,10 @@ export function CreatePage() {
           <div className="flex min-w-0 items-center gap-3">
             {job.status === 'done' ? <Check size={20} className="shrink-0 text-ok" /> : job.status === 'failed' ? <CircleDashed size={20} className="shrink-0 text-err" /> : <Loader size={20} className="shrink-0 animate-spin text-pri" />}
             <span>
-              {job.status === 'queued' && t('studio.yourGameIsSaved')}
+              {job.status === 'queued' && t(job.started ? 'job.waitingInLine' : 'job.waitingForStart')}
               {job.status === 'running' && t('studio.yourGameIsBeing')}
               {job.status === 'done' && t('studio.yourGameIsReady')}
-              {job.status === 'failed' && (job.error ?? t('studio.theGenerationFailedNothing'))}
+              {job.status === 'failed' && t(ERROR_TEXT[job.error ?? ''] ?? 'studio.theGenerationFailedNothing')}
             </span>
           </div>
           <div className="flex gap-2">
@@ -108,6 +170,8 @@ export function CreatePage() {
           </div>
         </Card>
       )}
+
+      <JobLog events={events} />
 
       <h2 className="mb-3 mt-8 text-lg font-semibold">{t('studio.howYourGameGets')}</h2>
       <div className="grid gap-3 md:grid-cols-5">

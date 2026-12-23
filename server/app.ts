@@ -41,14 +41,18 @@ export const SETTINGS: Record<string, { kind: 'text' | 'number'; value: string; 
   model_plan: { kind: 'text', value: 'claude-opus-5-5' },
   model_code: { kind: 'text', value: 'claude-opus-5-5' },
   model_review: { kind: 'text', value: 'claude-opus-5-5' },
-  model_image: { kind: 'text', value: 'gpt-image-2.6' },
+  model_image: { kind: 'text', value: 'gpt-image-2.6-flare' },
   model_sound: { kind: 'text', value: '' },
   // Charged to creators on top of what the model or the build costs us, in percent.
   markup_percent: { kind: 'number', value: '0', min: 0, max: 500 },
   // One second of the build container, in millionths of a US dollar.
   build_micro_per_second: { kind: 'number', value: '36', min: 0, max: 100000 },
   // A single generation stops when it has cost this much, in US dollars.
-  run_limit_usd: { kind: 'number', value: '10', min: 1, max: 1000 },
+  run_limit_usd: { kind: 'number', value: '2', min: 0.1, max: 1000 },
+  // All generations together stop when our model costs reach this much, in US dollars. Raised by hand when it is reached.
+  gen_total_limit_usd: { kind: 'number', value: '10', min: 0, max: 100000 },
+  // 'on': pictures are drawn by the image model. 'off': games are drawn with shapes in code, which costs far less.
+  gen_pictures: { kind: 'text', value: 'off' },
   invite_credit_usd: { kind: 'number', value: '50', min: 0, max: 10000 },
 };
 const CATEGORIES = ['action', 'puzzle', 'arcade', 'platformer', 'shooter', 'sports', 'casual', 'strategy', 'story'];
@@ -530,7 +534,8 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     await db.run(`insert into games(id, owner_id, title, blurb, category, orientation, cover_a, cover_b, created_at, updated_at) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       id, u.id, title, '', category, orientation, '#2a1f6b', '#0b0c10', now, now);
     await db.run(`insert into versions(game_id, n, prompt, created_at) values (?, 1, ?, ?)`, id, idea, now);
-    // The job is only queued here. A worker with model access picks it up; this server never calls a model itself.
+    // The job is only queued here. The generation worker (gen/worker.ts) runs it once a member of staff has started it;
+    // this server never calls a model itself.
     await db.run(`insert into jobs(user_id, game_id, kind, created_at, updated_at) values (?, ?, 'generate', ?, ?)`, u.id, id, now, now);
     const job = await db.get(`select id from jobs where game_id = ? order by id desc limit 1`, id);
     await logPrompt(db, { gameId: id, userId: u.id, version: 1, jobId: Number(job!.id), source: 'creator', step: 'idea', body: idea }, now);
@@ -538,9 +543,12 @@ async function route(req: Request, deps: Deps): Promise<Response> {
   }
   if ((m = match('GET', /^\/api\/studio\/jobs\/(\d+)$/))) {
     const u = creator();
-    const job = await db.get(`select id, game_id, kind, status, step, error, updated_at from jobs where id = ? and user_id = ?`, Number(m[1]), u.id);
+    const job = await db.get(`select id, game_id, kind, status, step, error, go, updated_at from jobs where id = ? and user_id = ?`, Number(m[1]), u.id);
     need(job, 404, 'no_job', 'This job does not exist.');
-    return json({ job });
+    // The page asks again every moment with the number of the last line it has, and gets only what is new.
+    const after = Number(url.searchParams.get('after')) || 0;
+    const events = await db.all(`select id, step, code, data, at from job_events where job_id = ? and id > ? order by id limit 200`, Number(job.id), after);
+    return json({ job: { ...job, started: Number(job.go) > 0, go: undefined }, events: events.map((e) => ({ ...e, data: JSON.parse(String(e.data)) })) });
   }
   if ((m = match('POST', /^\/api\/studio\/games\/([a-z0-9-]+)\/submit$/))) {
     const u = creator();
@@ -757,6 +765,25 @@ async function route(req: Request, deps: Deps): Promise<Response> {
       await db.run(`insert into settings(key, value, updated_by, updated_at) values (?, ?, ?, ?) on conflict(key) do update set value = excluded.value, updated_by = excluded.updated_by, updated_at = excluded.updated_at`, key, value, user!.id, now);
       await record('setting', key, value);
     }
+    return json({ ok: true });
+  }
+  if (is('GET', '/api/admin/jobs')) {
+    admin();
+    const jobs = await db.all(`select j.id, j.kind, j.status, j.step, j.error, j.go, j.cost_micro, j.created_at, j.updated_at, j.game_id, g.title, u.name as creator, u.email,
+      (select body from prompts p where p.job_id = j.id and p.source = 'creator' order by p.id limit 1) as ask
+      from jobs j join users u on u.id = j.user_id left join games g on g.id = j.game_id where j.kind in ('generate', 'edit') order by j.id desc limit 200`);
+    const spent = Number((await db.get(`select coalesce(sum(cost_micro), 0) as n from jobs`))!.n);
+    return json({ jobs: jobs.map((j) => ({ ...j, started: Number(j.go) > 0, go: undefined })), spentMicro: spent,
+      totalLimitMicro: Math.round(Number(await setting('gen_total_limit_usd')) * 1e6), runLimitMicro: Math.round(Number(await setting('run_limit_usd')) * 1e6) });
+  }
+  if ((m = match('POST', /^\/api\/admin\/jobs\/(\d+)\/(start|cancel)$/))) {
+    admin();
+    // Nothing is generated until someone of the company says so here: every run costs real money.
+    const hit = m[2] === 'start'
+      ? await db.run(`update jobs set go = 1, updated_at = ? where id = ? and status = 'queued' and go = 0`, now, Number(m[1]))
+      : await db.run(`update jobs set status = 'failed', error = 'cancelled', updated_at = ? where id = ? and status = 'queued'`, now, Number(m[1]));
+    need(hit === 1, 400, 'bad_status', 'Only a waiting job can be started or cancelled.');
+    await record(m[2] === 'start' ? 'job_start' : 'job_cancel', m[1]);
     return json({ ok: true });
   }
   if (is('GET', '/api/admin/usage')) {
