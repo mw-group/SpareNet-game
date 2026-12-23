@@ -24,7 +24,7 @@ export const TALK5: Record<string, Line[]> = {
   'jorun-2': [
     ['That is my writing. (She turns the letter over.) The wax is whole.', '私の字だ。（手紙を裏返す。）封蝋が、割れてない。', '这是我的字。（她把信翻过来。）封蜡还是完整的。'],
     ['She never opened it. (It is quiet for a long time.) Then she never said no.', '開けてないんだ。（長い沈黙。）……じゃあ、断られたわけじゃ、なかったんだ。', '她没拆。（很久没有声音。）那她也就没说过“不来”。'],
-    ['No, do not give it to me. A letter is opened by the one whose name is on it. It is the only rule I have left. Blow your horn. From this hall it is heard as far as the hill.', 'ううん、私には渡さないで。手紙は、宛名の人が開けるもの。私に残ってる決まりは、それだけ。ラッパを吹いて。ここからなら、あの丘まで聞こえるから。', '别，别给我。信要由收信人自己拆。我就剩这一条规矩了。吹号吧。在这座大厅里吹，山坡那边都听得见。'],
+    ['No, do not give it to me. A letter is opened by the one whose name is on it. I have no other rule left. Blow your horn. From here it is heard as far as the hill.', 'ううん、私に渡さないで。手紙は、宛名の人が開けるもの。残ってる決まりは、それだけ。ラッパを吹いて。ここからなら、丘まで聞こえるから。', '别，别给我。信要由收信人自己拆。我就剩这一条规矩了。吹号吧。在这座大厅里吹，山坡那边都听得见。'],
   ],
   'jorun-wait': [['Knock loudly, I wrote once. Well: blow loudly.', '「強くノックして」って、前に書いたっけ。じゃあ、強く吹いて。', '我以前写过：敲门用力点。那现在，吹响点。']],
   'jorun-after': [['She sorts by colour. By colour! (She says it the way other people hum.)', 'あの人、色で仕分けるの。色でよ！（鼻歌みたいな言い方だ。）', '她按颜色分信。按颜色！（她说这话的口气，像在哼歌。）']],

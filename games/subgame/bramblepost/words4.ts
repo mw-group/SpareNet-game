@@ -24,9 +24,9 @@ export const TALK4: Record<string, Line[]> = {
     ['The post is in cabin four, and cabin four hangs half way over. I stopped the cable in the storm. The rule says: no start without an answer from the far side.', '郵便は四号車の中、四号車は途中で宙づりです。嵐で索道を止めました。規則では、向こう側の返事なしに動かすことはできません。', '邮件在四号车厢里，四号车厢挂在半路上。暴风雪那天我停了索道。规定写着：对面没有回应，不得开动。'],
     ['By hand it is allowed. Each lever moves the cabins on by one stretch. Then from roof to roof. The rules advise being afraid of it.', '手動なら認められています。レバー一本で、車両が一区間ずつ進みます。あとは屋根から屋根へ。規則では、怖がることが推奨されています。', '手动可以。每根拉杆能让车厢往前挪一段。然后从车顶跳到车顶。规定建议您感到害怕。'],
   ],
-  'halvar-2': [['Three levers, one stretch each. If a cabin stands badly, pull again. Cabin four is the one with the snow on it. They all have snow on them. The one with the most.', 'レバーは三本、一本で一区間です。車両の位置が悪ければ、もう一度引いてください。四号車は雪の積もった車両です。どれも積もっていますね。いちばん積もった車両です。', '三根拉杆，一根管一段。车厢停得不好就再拉一次。四号车厢就是有雪的那节。都有雪。雪最多的那节。']],
+  'halvar-2': [['Three levers, one stretch each. If a cabin stands badly, pull again. Cabin four is the one with snow on it. They all have snow. The one with the most.', 'レバーは三本、一本で一区間。位置が悪ければ、もう一度。四号車は雪の積もった車両です。どれも積もっていますね。いちばん積もった車両です。', '三根拉杆，一根管一段。车厢停得不好就再拉一次。四号车厢就是有雪的那节。都有雪。雪最多的那节。']],
   'halvar-letter': [
-    ['From the far side. “Halvar, every evening at six I ring three times. That means: I am here. You do not ring back. If you have gone home, then ring once, so that I know. Birger.”', '向こう側からです。「ハルヴァル、毎晩六時に鐘を三つ鳴らしている。ここにいる、という意味だ。返事がない。家へ帰ったのなら、一つだけ鳴らしてくれ。ビルゲル」', '是对面寄来的。“哈尔瓦，我每晚六点敲三下铃，意思是：我在。你一直没回。你要是回家了，就敲一下，好让我知道。比格。”'],
+    ['From the far side. “Halvar, every evening at six I ring three times: I am here. You do not ring back. If you have gone home, ring once, so that I know. Birger.”', '向こう側からです。「ハルヴァル、毎晩六時に鐘を三つ鳴らしている。ここにいる、と。返事がない。帰ったのなら、一つだけ鳴らしてくれ。ビルゲル」', '是对面寄来的。“哈尔瓦，我每晚六点敲三下铃，意思是：我在。你一直没回。你要是回家了，就敲一下，好让我知道。比格。”'],
     ['Every evening. And I have entered him as delayed. (He takes out a book, looks at it, and puts it away again.)', '毎晩。それを私は、遅延として記録していました。（帳面を取り出し、眺めて、またしまう。）', '每天晚上。我却一直给他记着“晚点”。（他掏出本子看了看，又收了回去。）'],
     ['The bell line runs over the crooked mast on the ridge. Something has grown round it up there, and it beats. I had taken it for the wind.', '鐘の線は、尾根の傾いた支柱を通っています。上で何かが巻きついて、脈を打っている。風の音だと思っていました。', '铃线从山脊上那根歪柱子过。上面有东西缠住了它，还一跳一跳的。我一直当是风声。'],
   ],
@@ -63,7 +63,7 @@ export const TALK4: Record<string, Line[]> = {
   ],
   'tove-letter': [
     ['“To the first child to be born up here.” That is me. I am also the second and the third.', '「この峠で最初に生まれる子へ」。わたしだ。二番目も三番目も、わたし。', '“给第一个在山上出生的孩子。”是我。第二个和第三个也是我。'],
-    ['“Under the bench in the station there is a sledge. It pulls to the left. Departure: as soon as there is snow. From somebody who was also the only child up here.”', '「駅のベンチの下に、そりがあります。左へ曲がる癖があります。発車時刻：雪が積もりしだい。やはりここで、たった一人の子供だった者より」', '“车站的长椅底下有一架雪橇。它老往左偏。发车时间：一有雪就开。写信的人，当年也是山上唯一的孩子。”'],
+    ['“Under the bench in the station there is a sledge. It pulls to the left. Departure: as soon as there is snow. From somebody who was the only child here too.”', '「駅のベンチの下に、そりがあります。左へ曲がる癖があります。発車時刻：雪が積もりしだい。やはりここで、たった一人の子供だった者より」', '“车站的长椅底下有一架雪橇。它老往左偏。发车时间：一有雪就开。写信的人，当年也是山上唯一的孩子。”'],
     ['There is always snow! So it is leaving right now! Only there is a heart at the bottom of the slope, exactly on the left.', '雪ならいつもあるよ！じゃあ、もう発車だ！でも坂の下に心臓がいるの。ちょうど左側に。', '雪一直都有啊！那现在就发车！可是坡底下有颗心，正好在左边。'],
   ],
   'tove-ask': [['The long slope behind the houses. The ice boars sleep at the bottom. They do not like cheering. I have tried quiet cheering.', '家の裏の長い坂だよ。下で氷のイノシシが寝てるの。歓声がきらいなんだ。小さい歓声も試してみたけど、だめ。', '房子后面那道长坡。坡底睡着冰野猪。它们不喜欢欢呼。我试过小声欢呼，也不行。']],
@@ -76,7 +76,7 @@ export const TALK4: Record<string, Line[]> = {
   'postman-letter': [
     ['(A postman made of snow. Very upright, he holds out a letter: “To whoever carries the bag after me.” That is you.)', '（雪でできた郵便屋さんが、背筋を伸ばして手紙を差し出している。「私の次に、かばんを持つ人へ」。あなたのことだ。）', '（一个雪做的邮差，站得笔直，把一封信递过来：“给在我之后背起邮包的人。”就是你。）'],
     ['“Change shoulders now and then. Nobody tells one that. The rest you will find out by yourself.”', '「ときどき、肩を替えて。誰も教えてくれないことだから。あとは自分でわかります」', '“背一阵就换个肩。这事没人会告诉你。别的你自己都会明白。”'],
-    ['“For every letter I deliver, two new ones lie in the great hall. So I am going there to sort them, all of them. When that is done I will go home. It cannot take long.”', '「一通届けるたびに、大広間には二通増えます。だから行って、ぜんぶ仕分けてきます。終わったら家へ帰ります。長くはかからないはず」', '“我每送出一封，大厅里就多出两封。所以我去那儿，把它们全部分好。分完我就回家。用不了多久的。”'],
+    ['“For every letter I deliver, two new ones lie in the great hall. So I am going there to sort them, all of them. Then I will go home. It cannot take long.”', '「一通届けるたびに、大広間には二通増えます。だから行って、ぜんぶ仕分けてきます。終わったら家へ帰ります。長くはかからないはず」', '“我每送出一封，大厅里就多出两封。所以我去那儿，把它们全部分好。分完我就回家。用不了多久的。”'],
     ['“If you come past, knock loudly. I shall be busy. Jorun.”', '「近くまで来たら、強くノックしてください。忙しくしていると思うので。ヨルン」', '“你要是路过，敲门用力点。我大概正忙着。约伦。”'],
   ],
   'postman-after': [['(The postman holds out his empty hand. Somebody has put a mitten on it.)', '（郵便屋さんは、空になった手をまだ差し出している。誰かがミトンをはめてやったようだ。）', '（邮差还伸着那只空手。有人给它戴上了一只连指手套。）']],

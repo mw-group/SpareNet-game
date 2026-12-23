@@ -23,13 +23,13 @@ export const TALK3: Record<string, Line[]> = {
   'joost-1': [
     ['You want to get across? I am the ferryman. The ferry lies over there. And a bit of it over there.', '渡りたいのか。渡し守は俺だ。舟はあそこにある。それと、少しはあっちにも。', '要过海？摆渡的就是我。渡船在那边。那边也有一点。'],
     ['The post? In the toll house. Held back. One stamp was missing, and the keeper was a thorough man.', '郵便か。関所の中だ。差し押さえられた。切手が一枚足りなくてな。きっちりした番人だったんだ。', '邮件？在海关里扣着呢。差一张邮票，偏偏看守是个认真的人。'],
-    ['The doors in there go with the tide. The bell on the old sea-mark turns it. Or the tide rings the bell. Nobody ever wrote down which comes first.', 'あそこの扉は潮で開け閉めする。古い海標の鐘が潮を変えるんだ。それとも潮が鐘を鳴らすのか。どっちが先か、誰も書き残さなかった。', '里面的门跟着潮水开关。老航标上的钟一响，潮就变。也可能是潮一变，钟就响。哪个在先，从来没人记下来。'],
+    ['The doors in there go with the tide. The bell on the old sea-mark turns it. Or the tide rings the bell. Nobody ever wrote down which comes first.', 'あそこの扉は潮で開け閉めする。海標の鐘が潮を変える。いや、潮が鐘を鳴らすのか。どっちが先かは、誰も書いてない。', '里面的门跟着潮水开关。老航标上的钟一响，潮就变。也可能是潮一变，钟就响。哪个在先，从来没人记下来。'],
   ],
   'joost-2': [['Ring the bell and the water goes. Ring it again and it comes back. Some doors like it low, some like it high. It was the same with the keeper.', '鐘を鳴らすと水が引く。もう一度鳴らせば戻ってくる。低いのが好きな扉もあれば、高いのが好きな扉もある。番人もそうだったよ。', '敲一下钟，水就退；再敲一下，水又回来。有的门喜欢水低，有的喜欢水高。那个看守也是这脾气。']],
   'joost-letter': [
     ['“Dear ferryman, I am the one who always sat at the stern and never said a word. Now I would like to say something. Good morning.”', '「渡し守さま。いつも船尾に座って、一言も話さなかった者です。ひとつ、言いたいことがあります。おはようございます」', '“摆渡人您好：我就是那个总坐在船尾、从来不说话的人。现在我想说一句。早上好。”'],
     ['No name. (He turns the string over between his fingers.) A mesh knot. Good work, that. Tied from the left.', '名前がないな。（ひもを指先で裏返す。）網の結び目だ。いい仕事だな。左から結んである。', '没写名字。（他把系信的绳子翻过来看。）是渔网结，手艺不错。从左边打的。'],
-    ['One boat I still have, up on the slip. A heart has settled in front of it, and it does not get out of the way for anybody. If it were gone, I would sail again. Mornings.', '舟はまだ一そう、船台の上にある。その前に心臓が居座って、誰が来てもどこうとしない。あれがなくなれば、また舟を出す。朝にな。', '我还有一条船，搁在船台上。前面蹲着颗心，谁来都不让路。它要是没了，我就再开船。早上开。'],
+    ['One boat I still have, up on the slip. A heart has settled in front of it and makes way for nobody. If it were gone, I would sail again. Mornings.', '舟はまだ一そう、船台の上にある。その前に心臓が居座って、誰が来てもどこうとしない。あれがなくなれば、また舟を出す。朝にな。', '我还有一条船，搁在船台上。前面蹲着颗心，谁来都不让路。它要是没了，我就再开船。早上开。'],
   ],
   'joost-ask': [['The slip runs down into the water behind the net racks. When the tide is out, one can get round behind the thing.', '船台は、網干し場の裏から海へ下りてる。潮が引けば、あれの後ろへ回れる。', '船台在晒网架后面，一直伸到水里。退潮的时候，能绕到那东西背后去。']],
   'joost-thanks': [
@@ -64,8 +64,8 @@ export const TALK3: Record<string, Line[]> = {
   ],
   'mirre-letter': [
     ['“To whoever picks up our bottles.” That is me! Nobody else does!', '「瓶を拾ってくれる人へ」。わたしだ！ほかに誰も拾わないもん！', '“给捡到我们瓶子的人。”就是我！别人都不捡！'],
-    ['“The ink always runs, so this time by post. All well on board. The night we meant to land, there was no light. We will sail up and down until there is one. The Constance.”', '「いつも字がにじむので、今回は郵便で送ります。全員元気です。入港の夜、明かりがありませんでした。ともるまで、沖を行ったり来たりしています。コンスタンス号」', '“墨水老是化开，这次改用邮寄。船上人人平安。要进港的那晚，没有灯。我们就在外面来回开，等到有灯为止。康斯坦丝号。”'],
-    ['Up and down! Since before I was born! Somebody has to show them a light. I have bottles, and I have candle ends. But the outermost rocks have a heart on them.', '行ったり来たり！わたしが生まれる前からだよ！誰かが明かりを見せなきゃ。瓶ならあるし、ろうそくの残りもある。でも、いちばん沖の岩には心臓がいるの。', '来回开！从我还没出生就开始了！得有人给他们亮个灯。瓶子我有，蜡烛头我也有。可是最外面的礁石上有颗心。'],
+    ['“The ink always runs, so this time by post. All well on board. We meant to land, but there was no light. We sail up and down until there is one. The Constance.”', '「字がにじむので、今回は郵便で。全員元気です。入港の夜、明かりがなかったので、ともるまで沖を行ったり来たりしています。コンスタンス号」', '“墨水老是化开，这次改用邮寄。船上人人平安。要进港的那晚，没有灯。我们就在外面来回开，等到有灯为止。康斯坦丝号。”'],
+    ['Up and down! Since before I was born! Somebody has to show them a light. I have bottles, and I have candle ends. But the outermost rocks have a heart on them.', '行ったり来たり！わたしが生まれる前からだよ！誰かが明かりを見せなきゃ。瓶ならあるし、ろうそくもある。でも、いちばん沖の岩に心臓がいるの。', '来回开！从我还没出生就开始了！得有人给他们亮个灯。瓶子我有，蜡烛头我也有。可是最外面的礁石上有颗心。'],
   ],
   'mirre-ask': [['The rocks that stick out furthest. When the water goes, I count. At three hundred it is back. I have tried it with dry socks and with wet ones.', 'いちばん沖まで出てる岩だよ。水が引いたら数えるの。三百で戻ってくるから。乾いた靴下でも、ぬれた靴下でも試したよ。', '伸得最远的那些礁石。水一退我就开始数，数到三百它就回来了。干袜子试过，湿袜子也试过。']],
   'mirre-thanks': [
@@ -92,6 +92,16 @@ export const WORDS3: Record<string, Line> = {
   'goal3-stairs': ['At low tide, climb the stairs in the cliff and blow the horn', '潮が引いたら崖の階段を登り、ラッパを吹く', '退潮后登上悬崖石阶，吹响邮号'],
   post3Text: ['Four letters, one stamp short: for Femke, Joost, Mirre and “the occupant”.', '手紙が四通、切手が一枚足りない。フェムケ、ヨースト、ミレ、そして「お住まいの方」宛て。', '四封信，差一张邮票：给芬可、约斯特、米蕾，还有“住户”。'],
   tideLow: ['The sea draws back', '潮が引いていく', '潮水退了'], tideHigh: ['The sea comes in', '潮が満ちてくる', '潮水涨上来了'], tideSoon: ['The tide turns in # seconds', 'あと # 秒で潮が変わる', '还有 # 秒潮水就要变了'],
+  // The tide posts, the wheels of the toll house, the boat.
+  callLow: ['Send the sea away', '海を帰らせる', '让海退下'], callHigh: ['Call the sea', '海を呼ぶ', '叫海回来'],
+  tideDumb: ['It does not listen to you yet', 'まだ言うことを聞かない', '它还不听你的'],
+  tideFirst: ['The sea has heard the bell. From now on it listens to every tide post too', '海が鐘を聞きつけた。これからは、どの潮柱の言うことも聞く', '海听见了钟声。从现在起，每根潮柱它都听'],
+  wheel: ['Turn the wheel', '輪を回す', '转动轮子'],
+  wheelsLeft: ['One wheel has turned. The other room likes the sea the other way round', '輪がひとつ回った。もうひとつの部屋は、逆の潮がお好みだ', '转好一个轮子。另一间房喜欢相反的潮水'],
+  wheelsDone: ['The last door rolls open', '最後の扉が転がって開いた', '最后一扇门滚开了'],
+  'goal3-wheels': ['Turn both wheels: one room opens at low water, one at high', '輪を二つ回す：引き潮で開く部屋と、満ち潮で開く部屋', '转动两个轮子：一间退潮时开，一间涨潮时开'],
+  aground: ['The boat sits on sand', '舟が砂に乗り上げた', '船搁浅了'],
+  tryBoat: ['Row with @. Out again: #', '@で漕ぐ。降りる：#', '用@划船，按#下船'],
   bell3: ['Ring the bell', '鐘を鳴らす', '敲钟'], ferry: ['Get in', '舟に乗る', '上船'], read: ['Read', '読む', '看看'],
   'box3-stilts': ['Stilt houses', '高床の村', '高脚屋'], 'box3-jetty': ['Ferry landing', '渡し場', '渡口'], 'box3-mark': ['Sea-mark', '海標', '老航标'], 'box3-toll': ['Toll house', '関所', '海关'], 'box3-slip': ['Old slip', '古い船台', '旧船台'], 'box3-bottles': ['Bottle beach', '瓶の浜', '瓶子滩'], 'box3-stairs': ['Cliff stairs', '崖の階段', '悬崖石阶'], 'box3-tenant': ['The occupant', 'お住まいの方', '住户'],
   end3: ['One thousand two hundred and five steps', '千二百五段', '一千二百零五级'],
@@ -115,6 +125,10 @@ export const FINDS3: Record<string, Line> = {
   'read3-mark': ['“Slept up here, sitting. The bell is no bed. Only two more lands. J.”', '「ここで座って眠った。鐘は寝床に向かない。あと二つで終わり。J」', '“坐着在这儿睡了一觉。钟当不了床。还剩两个地方。J”'],
   // A bottle alone, on a beach far from Mirre's row.
   'read3-bottle': ['“...all well... no light... until...” The rest has run. In the corner there is a cat.', '「……元気……明かりが……まで……」。あとはにじんでいる。隅に猫が描いてある。', '“……平安……没有灯……为止……”剩下的都化开了。角落里画着一只猫。'],
+  // The reef in the deep water; only the boat gets there.
+  'read3-reef': ['In white paint, as tall as a man: CAREFUL, ROCK! It can only be read by somebody standing on the rock.', '人の背丈ほどもある白い字で「岩あり、注意！」。岩の上に立った人にしか読めない。', '一人高的白漆大字：“当心礁石！”只有站在礁石上才看得见。'],
+  // The small isle, in a tin.
+  'read3-isle': ['A visitors’ book in a tin. A single entry: “Nobody here either. Very pleasant. Ansgar.”', '缶に入った来客帳。書き込みはひとつだけ。「ここにも誰もいない。たいへん快適。アンスガー」', '铁罐里有本访客簿，只有一条留言：“这儿也没人。十分惬意。安斯加。”'],
   // The board at the foot of the cliff stairs, dry only at low tide.
   'read3-stairs': ['HIGH PASS. 1204 STEPS. Somebody has corrected it: 1205.', '「高い峠まで 1204 段」。誰かが直してある。1205 段。', '“高山隘口，1204 级台阶”。有人改过：1205 级。'],
   // Joost's jetty, by the boat; only after his heart is broken.
