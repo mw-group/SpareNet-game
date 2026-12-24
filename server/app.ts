@@ -691,9 +691,10 @@ async function route(req: Request, deps: Deps): Promise<Response> {
       plan: plan && { title: plan.title, blurb: plan.blurb, loop: plan.loop, end: plan.end, score: plan.score, difficulty: plan.difficulty,
         actions: rows(plan.actions).map((a) => ({ name: a.name, does: a.does })), scenes: rows(plan.scenes).map((s) => ({ name: s.name, what: s.what })) },
       art: art && { style: art.style, view: art.view, palette: rows(art.palette).map((c) => ({ hex: c.hex, role: c.role })),
-        images: rows(art.images).map((i) => ({ name: i.name, for: i.for, prompt: i.prompt })), sounds: rows(art.sounds).map((s) => ({ name: s.name, for: s.for, prompt: s.prompt })),
+        images: rows(art.images).map((i) => ({ class: i.class === 'ui' || i.class === 'fx' ? i.class : 'game', name: i.name, for: i.for, prompt: i.prompt })), sounds: rows(art.sounds).map((s) => ({ name: s.name, for: s.for, prompt: s.prompt })),
         music: music && { name: music.name, for: music.for, prompt: music.prompt } },
-      assets: rows(assets).map((a) => ({ kind: a.kind, name: a.name, file: a.file })),
+      // `placeholder`: the real one could not be made and a plain stand-in is in its place.
+      assets: rows(assets).map((a) => ({ kind: a.kind, name: a.name, file: a.file, placeholder: a.placeholder === true })),
       // Earlier takes of pictures and sounds that were made again, and what making one again is likely to cost.
       old: rows(old).map((o) => ({ kind: o.kind, name: o.name, k: o.k, prompt: o.prompt, file: o.file })),
       redo: { pictures: (await setting('gen_pictures')) === 'on', imageMicro: Math.ceil(REDO_COST.image * markup), soundLowMicro: Math.ceil(REDO_COST.soundLow * markup), soundHighMicro: Math.ceil(REDO_COST.soundHigh * markup) },
