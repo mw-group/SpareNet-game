@@ -1,0 +1,938 @@
+{
+ "style": "Sixties comic print: thick even ink outlines #1d1a2e, flat colours, rows of printing dots for shade growing to the lower right, hard offset shadows, no gradients. Palette: cream #fff3da, tomato #ee4a3a, mint #8edcc4, mustard #f8bb3d, navy #2b4a8c, pink #ff9db2. Loud, tidy, funny. No text, no numbers, no logo, no brand. Original design.",
+ "items": [
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1200,
+    675
+   ],
+   "prompt": "Front view of a huge round dryer door in a comic laundromat, colourful odd socks tumbling behind the glass. A long red-striped sock flies in from the left, a mustard one from the right, two bold arrows cross between them. The laundry woman with grey curls and red glasses laughs at the lower left, a clown with a tiny blue hat at the lower right. Middle calm enough for a title.",
+   "transparent": false
+  },
+  {
+   "name": "sock-0",
+   "file": "assets/sock-0.png",
+   "size": [
+    256,
+    84
+   ],
+   "prompt": "One sock lying on its side, cuff at the left, toe at the right, seen from the side: a long striped sock, tomato red and white stripes across. Fills the width; the pattern is coarse and still readable at 24 points wide.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "bud-0",
+   "file": "assets/bud-0.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "The same sock standing upright, small and sturdy, foot to the right: a long striped sock, tomato red and white stripes across. Same colours and pattern as sock-0.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "roll-0",
+   "file": "assets/roll-0.png",
+   "size": [
+    92,
+    84
+   ],
+   "prompt": "The same pair of socks rolled up into one plump ball with the cuff folded over it: a long striped sock, tomato red and white stripes across. Same colours and pattern as sock-0.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "sock-1",
+   "file": "assets/sock-1.png",
+   "size": [
+    256,
+    84
+   ],
+   "prompt": "One sock lying on its side, cuff at the left, toe at the right, seen from the side: a short sock, mustard, brown heel, cuff and toe. Fills the width; the pattern is coarse and still readable at 24 points wide.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "bud-1",
+   "file": "assets/bud-1.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "The same sock standing upright, small and sturdy, foot to the right: a short sock, mustard, brown heel, cuff and toe. Same colours and pattern as sock-1.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "roll-1",
+   "file": "assets/roll-1.png",
+   "size": [
+    92,
+    84
+   ],
+   "prompt": "The same pair of socks rolled up into one plump ball with the cuff folded over it: a short sock, mustard, brown heel, cuff and toe. Same colours and pattern as sock-1.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "sock-2",
+   "file": "assets/sock-2.png",
+   "size": [
+    256,
+    84
+   ],
+   "prompt": "One sock lying on its side, cuff at the left, toe at the right, seen from the side: a sock with two white pom-poms at the cuff, sky blue with white dots. Fills the width; the pattern is coarse and still readable at 24 points wide.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "bud-2",
+   "file": "assets/bud-2.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "The same sock standing upright, small and sturdy, foot to the right: a sock with two white pom-poms at the cuff, sky blue with white dots. Same colours and pattern as sock-2.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "roll-2",
+   "file": "assets/roll-2.png",
+   "size": [
+    92,
+    84
+   ],
+   "prompt": "The same pair of socks rolled up into one plump ball with the cuff folded over it: a sock with two white pom-poms at the cuff, sky blue with white dots. Same colours and pattern as sock-2.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "sock-3",
+   "file": "assets/sock-3.png",
+   "size": [
+    256,
+    84
+   ],
+   "prompt": "One sock lying on its side, cuff at the left, toe at the right, seen from the side: a five-toed sock, leaf green with darker bands, the five toes clearly seen. Fills the width; the pattern is coarse and still readable at 24 points wide.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "bud-3",
+   "file": "assets/bud-3.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "The same sock standing upright, small and sturdy, foot to the right: a five-toed sock, leaf green with darker bands, the five toes clearly seen. Same colours and pattern as sock-3.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "roll-3",
+   "file": "assets/roll-3.png",
+   "size": [
+    92,
+    84
+   ],
+   "prompt": "The same pair of socks rolled up into one plump ball with the cuff folded over it: a five-toed sock, leaf green with darker bands, the five toes clearly seen. Same colours and pattern as sock-3.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "sock-4",
+   "file": "assets/sock-4.png",
+   "size": [
+    256,
+    84
+   ],
+   "prompt": "One sock lying on its side, cuff at the left, toe at the right, seen from the side: a worn lavender sock with one black hole and one square yellow patch. Fills the width; the pattern is coarse and still readable at 24 points wide.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "bud-4",
+   "file": "assets/bud-4.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "The same sock standing upright, small and sturdy, foot to the right: a worn lavender sock with one black hole and one square yellow patch. Same colours and pattern as sock-4.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "roll-4",
+   "file": "assets/roll-4.png",
+   "size": [
+    92,
+    84
+   ],
+   "prompt": "The same pair of socks rolled up into one plump ball with the cuff folded over it: a worn lavender sock with one black hole and one square yellow patch. Same colours and pattern as sock-4.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "sock-5",
+   "file": "assets/sock-5.png",
+   "size": [
+    256,
+    84
+   ],
+   "prompt": "One sock lying on its side, cuff at the left, toe at the right, seen from the side: a baby sock, short, pink with crimson hearts and a small bow. Fills the width; the pattern is coarse and still readable at 24 points wide.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "bud-5",
+   "file": "assets/bud-5.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "The same sock standing upright, small and sturdy, foot to the right: a baby sock, short, pink with crimson hearts and a small bow. Same colours and pattern as sock-5.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "roll-5",
+   "file": "assets/roll-5.png",
+   "size": [
+    92,
+    84
+   ],
+   "prompt": "The same pair of socks rolled up into one plump ball with the cuff folded over it: a baby sock, short, pink with crimson hearts and a small bow. Same colours and pattern as sock-5.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "sock-6",
+   "file": "assets/sock-6.png",
+   "size": [
+    256,
+    84
+   ],
+   "prompt": "One sock lying on its side, cuff at the left, toe at the right, seen from the side: a football sock, navy with two broad white bands. Fills the width; the pattern is coarse and still readable at 24 points wide.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "bud-6",
+   "file": "assets/bud-6.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "The same sock standing upright, small and sturdy, foot to the right: a football sock, navy with two broad white bands. Same colours and pattern as sock-6.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "roll-6",
+   "file": "assets/roll-6.png",
+   "size": [
+    92,
+    84
+   ],
+   "prompt": "The same pair of socks rolled up into one plump ball with the cuff folded over it: a football sock, navy with two broad white bands. Same colours and pattern as sock-6.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "sock-7",
+   "file": "assets/sock-7.png",
+   "size": [
+    256,
+    84
+   ],
+   "prompt": "One sock lying on its side, cuff at the left, toe at the right, seen from the side: a cream sock with a lace edge of three scallops and a fine net pattern. Fills the width; the pattern is coarse and still readable at 24 points wide.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "bud-7",
+   "file": "assets/bud-7.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "The same sock standing upright, small and sturdy, foot to the right: a cream sock with a lace edge of three scallops and a fine net pattern. Same colours and pattern as sock-7.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "roll-7",
+   "file": "assets/roll-7.png",
+   "size": [
+    92,
+    84
+   ],
+   "prompt": "The same pair of socks rolled up into one plump ball with the cuff folded over it: a cream sock with a lace edge of three scallops and a fine net pattern. Same colours and pattern as sock-7.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "sock-8",
+   "file": "assets/sock-8.png",
+   "size": [
+    256,
+    84
+   ],
+   "prompt": "One sock lying on its side, cuff at the left, toe at the right, seen from the side: a firefighter's sock, bright orange with one broad yellow band. Fills the width; the pattern is coarse and still readable at 24 points wide.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "bud-8",
+   "file": "assets/bud-8.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "The same sock standing upright, small and sturdy, foot to the right: a firefighter's sock, bright orange with one broad yellow band. Same colours and pattern as sock-8.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "roll-8",
+   "file": "assets/roll-8.png",
+   "size": [
+    92,
+    84
+   ],
+   "prompt": "The same pair of socks rolled up into one plump ball with the cuff folded over it: a firefighter's sock, bright orange with one broad yellow band. Same colours and pattern as sock-8.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "sock-9",
+   "file": "assets/sock-9.png",
+   "size": [
+    256,
+    84
+   ],
+   "prompt": "One sock lying on its side, cuff at the left, toe at the right, seen from the side: a Christmas sock, dark green with a white zigzag and a red cuff. Fills the width; the pattern is coarse and still readable at 24 points wide.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "bud-9",
+   "file": "assets/bud-9.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "The same sock standing upright, small and sturdy, foot to the right: a Christmas sock, dark green with a white zigzag and a red cuff. Same colours and pattern as sock-9.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "roll-9",
+   "file": "assets/roll-9.png",
+   "size": [
+    92,
+    84
+   ],
+   "prompt": "The same pair of socks rolled up into one plump ball with the cuff folded over it: a Christmas sock, dark green with a white zigzag and a red cuff. Same colours and pattern as sock-9.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "sock-10",
+   "file": "assets/sock-10.png",
+   "size": [
+    256,
+    84
+   ],
+   "prompt": "One sock lying on its side, cuff at the left, toe at the right, seen from the side: a low boat sock, almost black with pink toe and pink edge. Fills the width; the pattern is coarse and still readable at 24 points wide.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "bud-10",
+   "file": "assets/bud-10.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "The same sock standing upright, small and sturdy, foot to the right: a low boat sock, almost black with pink toe and pink edge. Same colours and pattern as sock-10.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "roll-10",
+   "file": "assets/roll-10.png",
+   "size": [
+    92,
+    84
+   ],
+   "prompt": "The same pair of socks rolled up into one plump ball with the cuff folded over it: a low boat sock, almost black with pink toe and pink edge. Same colours and pattern as sock-10.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "sock-11",
+   "file": "assets/sock-11.png",
+   "size": [
+    256,
+    84
+   ],
+   "prompt": "One sock lying on its side, cuff at the left, toe at the right, seen from the side: a mystery sock, purple with yellow stars. Fills the width; the pattern is coarse and still readable at 24 points wide.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "bud-11",
+   "file": "assets/bud-11.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "The same sock standing upright, small and sturdy, foot to the right: a mystery sock, purple with yellow stars. Same colours and pattern as sock-11.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "roll-11",
+   "file": "assets/roll-11.png",
+   "size": [
+    92,
+    84
+   ],
+   "prompt": "The same pair of socks rolled up into one plump ball with the cuff folded over it: a mystery sock, purple with yellow stars. Same colours and pattern as sock-11.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "who-0",
+   "file": "assets/who-0.png",
+   "size": [
+    236,
+    290
+   ],
+   "prompt": "Head and shoulders from the front, large head: the woman who owns the laundry, about sixty, grey curls, red round glasses, red cardigan; looks at us, small friendly smile. Same person and same crop in every mood.",
+   "transparent": true
+  },
+  {
+   "name": "who-0-glad",
+   "file": "assets/who-0-glad.png",
+   "size": [
+    236,
+    290
+   ],
+   "prompt": "Head and shoulders from the front, large head: the woman who owns the laundry, about sixty, grey curls, red round glasses, red cardigan; laughs with closed eyes and open mouth. Same person and same crop in every mood.",
+   "transparent": true
+  },
+  {
+   "name": "who-0-sorry",
+   "file": "assets/who-0-sorry.png",
+   "size": [
+    236,
+    290
+   ],
+   "prompt": "Head and shoulders from the front, large head: the woman who owns the laundry, about sixty, grey curls, red round glasses, red cardigan; worried brows, mouth turned down. Same person and same crop in every mood.",
+   "transparent": true
+  },
+  {
+   "name": "who-1",
+   "file": "assets/who-1.png",
+   "size": [
+    236,
+    290
+   ],
+   "prompt": "Head and shoulders from the front, large head: a woman with long brown hair, sky blue pullover; looks at us, small friendly smile. Same person and same crop in every mood.",
+   "transparent": true
+  },
+  {
+   "name": "who-1-glad",
+   "file": "assets/who-1-glad.png",
+   "size": [
+    236,
+    290
+   ],
+   "prompt": "Head and shoulders from the front, large head: a woman with long brown hair, sky blue pullover; laughs with closed eyes and open mouth. Same person and same crop in every mood.",
+   "transparent": true
+  },
+  {
+   "name": "who-2",
+   "file": "assets/who-2.png",
+   "size": [
+    236,
+    290
+   ],
+   "prompt": "Head and shoulders from the front, large head: a big man with a black beard, mustard shirt; looks at us, small friendly smile. Same person and same crop in every mood.",
+   "transparent": true
+  },
+  {
+   "name": "who-2-glad",
+   "file": "assets/who-2-glad.png",
+   "size": [
+    236,
+    290
+   ],
+   "prompt": "Head and shoulders from the front, large head: a big man with a black beard, mustard shirt; laughs with closed eyes and open mouth. Same person and same crop in every mood.",
+   "transparent": true
+  },
+  {
+   "name": "who-3",
+   "file": "assets/who-3.png",
+   "size": [
+    236,
+    290
+   ],
+   "prompt": "Head and shoulders from the front, large head: a building worker with a yellow helmet and yellow jacket; looks at us, small friendly smile. Same person and same crop in every mood.",
+   "transparent": true
+  },
+  {
+   "name": "who-3-glad",
+   "file": "assets/who-3-glad.png",
+   "size": [
+    236,
+    290
+   ],
+   "prompt": "Head and shoulders from the front, large head: a building worker with a yellow helmet and yellow jacket; laughs with closed eyes and open mouth. Same person and same crop in every mood.",
+   "transparent": true
+  },
+  {
+   "name": "who-4",
+   "file": "assets/who-4.png",
+   "size": [
+    236,
+    290
+   ],
+   "prompt": "Head and shoulders from the front, large head: a boy with a red baseball cap, white shirt; looks at us, small friendly smile. Same person and same crop in every mood.",
+   "transparent": true
+  },
+  {
+   "name": "who-4-glad",
+   "file": "assets/who-4-glad.png",
+   "size": [
+    236,
+    290
+   ],
+   "prompt": "Head and shoulders from the front, large head: a boy with a red baseball cap, white shirt; laughs with closed eyes and open mouth. Same person and same crop in every mood.",
+   "transparent": true
+  },
+  {
+   "name": "who-5",
+   "file": "assets/who-5.png",
+   "size": [
+    236,
+    290
+   ],
+   "prompt": "Head and shoulders from the front, large head: the host of a hot spring inn, topknot and thin moustache, navy robe; looks at us, small friendly smile. Same person and same crop in every mood.",
+   "transparent": true
+  },
+  {
+   "name": "who-5-glad",
+   "file": "assets/who-5-glad.png",
+   "size": [
+    236,
+    290
+   ],
+   "prompt": "Head and shoulders from the front, large head: the host of a hot spring inn, topknot and thin moustache, navy robe; laughs with closed eyes and open mouth. Same person and same crop in every mood.",
+   "transparent": true
+  },
+  {
+   "name": "who-6",
+   "file": "assets/who-6.png",
+   "size": [
+    236,
+    290
+   ],
+   "prompt": "Head and shoulders from the front, large head: a kindergarten teacher with a black afro, yellow earrings, pink shirt; looks at us, small friendly smile. Same person and same crop in every mood.",
+   "transparent": true
+  },
+  {
+   "name": "who-6-glad",
+   "file": "assets/who-6-glad.png",
+   "size": [
+    236,
+    290
+   ],
+   "prompt": "Head and shoulders from the front, large head: a kindergarten teacher with a black afro, yellow earrings, pink shirt; laughs with closed eyes and open mouth. Same person and same crop in every mood.",
+   "transparent": true
+  },
+  {
+   "name": "who-7",
+   "file": "assets/who-7.png",
+   "size": [
+    236,
+    290
+   ],
+   "prompt": "Head and shoulders from the front, large head: an actor with a black top hat and purple hair, black cape; looks at us, small friendly smile. Same person and same crop in every mood.",
+   "transparent": true
+  },
+  {
+   "name": "who-7-glad",
+   "file": "assets/who-7-glad.png",
+   "size": [
+    236,
+    290
+   ],
+   "prompt": "Head and shoulders from the front, large head: an actor with a black top hat and purple hair, black cape; laughs with closed eyes and open mouth. Same person and same crop in every mood.",
+   "transparent": true
+  },
+  {
+   "name": "who-8",
+   "file": "assets/who-8.png",
+   "size": [
+    236,
+    290
+   ],
+   "prompt": "Head and shoulders from the front, large head: a blond woman with a red headband, brown pullover; looks at us, small friendly smile. Same person and same crop in every mood.",
+   "transparent": true
+  },
+  {
+   "name": "who-8-glad",
+   "file": "assets/who-8-glad.png",
+   "size": [
+    236,
+    290
+   ],
+   "prompt": "Head and shoulders from the front, large head: a blond woman with a red headband, brown pullover; laughs with closed eyes and open mouth. Same person and same crop in every mood.",
+   "transparent": true
+  },
+  {
+   "name": "who-9",
+   "file": "assets/who-9.png",
+   "size": [
+    236,
+    290
+   ],
+   "prompt": "Head and shoulders from the front, large head: a climber with a red bobble hat, green jacket; looks at us, small friendly smile. Same person and same crop in every mood.",
+   "transparent": true
+  },
+  {
+   "name": "who-9-glad",
+   "file": "assets/who-9-glad.png",
+   "size": [
+    236,
+    290
+   ],
+   "prompt": "Head and shoulders from the front, large head: a climber with a red bobble hat, green jacket; laughs with closed eyes and open mouth. Same person and same crop in every mood.",
+   "transparent": true
+  },
+  {
+   "name": "who-10",
+   "file": "assets/who-10.png",
+   "size": [
+    236,
+    290
+   ],
+   "prompt": "Head and shoulders from the front, large head: a girl with long blond hair, mint pullover; looks at us, small friendly smile. Same person and same crop in every mood.",
+   "transparent": true
+  },
+  {
+   "name": "who-10-glad",
+   "file": "assets/who-10-glad.png",
+   "size": [
+    236,
+    290
+   ],
+   "prompt": "Head and shoulders from the front, large head: a girl with long blond hair, mint pullover; laughs with closed eyes and open mouth. Same person and same crop in every mood.",
+   "transparent": true
+  },
+  {
+   "name": "who-11",
+   "file": "assets/who-11.png",
+   "size": [
+    236,
+    290
+   ],
+   "prompt": "Head and shoulders from the front, large head: a singer with black hair and a white bow tie, purple gown; looks at us, small friendly smile. Same person and same crop in every mood.",
+   "transparent": true
+  },
+  {
+   "name": "who-11-glad",
+   "file": "assets/who-11-glad.png",
+   "size": [
+    236,
+    290
+   ],
+   "prompt": "Head and shoulders from the front, large head: a singer with black hair and a white bow tie, purple gown; laughs with closed eyes and open mouth. Same person and same crop in every mood.",
+   "transparent": true
+  },
+  {
+   "name": "who-12",
+   "file": "assets/who-12.png",
+   "size": [
+    236,
+    290
+   ],
+   "prompt": "Head and shoulders from the front, large head: a grandmother with white curls and red glasses, white blouse; looks at us, small friendly smile. Same person and same crop in every mood.",
+   "transparent": true
+  },
+  {
+   "name": "who-12-glad",
+   "file": "assets/who-12-glad.png",
+   "size": [
+    236,
+    290
+   ],
+   "prompt": "Head and shoulders from the front, large head: a grandmother with white curls and red glasses, white blouse; laughs with closed eyes and open mouth. Same person and same crop in every mood.",
+   "transparent": true
+  },
+  {
+   "name": "who-13",
+   "file": "assets/who-13.png",
+   "size": [
+    236,
+    290
+   ],
+   "prompt": "Head and shoulders from the front, large head: a clown with red curls, a small blue party hat, a red nose, yellow shirt; looks at us, small friendly smile. Same person and same crop in every mood.",
+   "transparent": true
+  },
+  {
+   "name": "who-13-glad",
+   "file": "assets/who-13-glad.png",
+   "size": [
+    236,
+    290
+   ],
+   "prompt": "Head and shoulders from the front, large head: a clown with red curls, a small blue party hat, a red nose, yellow shirt; laughs with closed eyes and open mouth. Same person and same crop in every mood.",
+   "transparent": true
+  },
+  {
+   "name": "who-14",
+   "file": "assets/who-14.png",
+   "size": [
+    236,
+    290
+   ],
+   "prompt": "Head and shoulders from the front, large head: an old man, bald on top, white hair at the sides, white moustache, green jacket; looks at us, small friendly smile. Same person and same crop in every mood.",
+   "transparent": true
+  },
+  {
+   "name": "who-14-glad",
+   "file": "assets/who-14-glad.png",
+   "size": [
+    236,
+    290
+   ],
+   "prompt": "Head and shoulders from the front, large head: an old man, bald on top, white hair at the sides, white moustache, green jacket; laughs with closed eyes and open mouth. Same person and same crop in every mood.",
+   "transparent": true
+  },
+  {
+   "name": "bg-0",
+   "file": "assets/bg-0.png",
+   "size": [
+    740,
+    1420
+   ],
+   "prompt": "The front of a tall cream laundry machine on a autumn wall (orange and gold, a few falling leaves, printing dots growing to the lower right). From the top: empty cream panel at the left for a round door 356 wide at (275,315), at the right a dark-framed list of three cells 160 wide, the lowest one yellow; below a dark violet shaft in two halves; at the bottom two glass drawers 300 x 444 at x 205 and 535, each with eight shelf lines and one red line under the seventh, yellow handles. Exactly these places, see ref. Nothing in the drawers.",
+   "transparent": false
+  },
+  {
+   "name": "wall-0",
+   "file": "assets/wall-0.png",
+   "size": [
+    740,
+    1420
+   ],
+   "prompt": "Only the wall of autumn: orange and gold, a few falling leaves, printing dots growing to the lower right. No objects.",
+   "transparent": false,
+   "plain": true
+  },
+  {
+   "name": "bg-1",
+   "file": "assets/bg-1.png",
+   "size": [
+    740,
+    1420
+   ],
+   "prompt": "The front of a tall cream laundry machine on a winter wall (light blue, a few snowflakes, printing dots growing to the lower right). From the top: empty cream panel at the left for a round door 356 wide at (275,315), at the right a dark-framed list of three cells 160 wide, the lowest one yellow; below a dark violet shaft in two halves; at the bottom two glass drawers 300 x 444 at x 205 and 535, each with eight shelf lines and one red line under the seventh, yellow handles. Exactly these places, see ref. Nothing in the drawers.",
+   "transparent": false
+  },
+  {
+   "name": "wall-1",
+   "file": "assets/wall-1.png",
+   "size": [
+    740,
+    1420
+   ],
+   "prompt": "Only the wall of winter: light blue, a few snowflakes, printing dots growing to the lower right. No objects.",
+   "transparent": false,
+   "plain": true
+  },
+  {
+   "name": "bg-2",
+   "file": "assets/bg-2.png",
+   "size": [
+    740,
+    1420
+   ],
+   "prompt": "The front of a tall cream laundry machine on a spring wall (pink, a few blossoms, printing dots growing to the lower right). From the top: empty cream panel at the left for a round door 356 wide at (275,315), at the right a dark-framed list of three cells 160 wide, the lowest one yellow; below a dark violet shaft in two halves; at the bottom two glass drawers 300 x 444 at x 205 and 535, each with eight shelf lines and one red line under the seventh, yellow handles. Exactly these places, see ref. Nothing in the drawers.",
+   "transparent": false
+  },
+  {
+   "name": "wall-2",
+   "file": "assets/wall-2.png",
+   "size": [
+    740,
+    1420
+   ],
+   "prompt": "Only the wall of spring: pink, a few blossoms, printing dots growing to the lower right. No objects.",
+   "transparent": false,
+   "plain": true
+  },
+  {
+   "name": "drum",
+   "file": "assets/drum.png",
+   "size": [
+    400,
+    400
+   ],
+   "prompt": "A round dryer door seen from the front: steel ring, inside dark blue with six paddles, empty. The ring touches the edge of the picture.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "glass",
+   "file": "assets/glass.png",
+   "size": [
+    400,
+    400
+   ],
+   "prompt": "Only the glass of that door: one bold white highlight at the upper left, thin ink ring, a yellow handle at the right. Everything else transparent.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "shut",
+   "file": "assets/shut.png",
+   "size": [
+    336,
+    120
+   ],
+   "prompt": "Two yellow bars crossed flat like a closed gate.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "bang",
+   "file": "assets/bang.png",
+   "size": [
+    300,
+    240
+   ],
+   "prompt": "A comic burst with many points, yellow with orange dots, hard ink shadow. Empty in the middle.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "puff",
+   "file": "assets/puff.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "One small white comic cloud puff.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "swap",
+   "file": "assets/swap.png",
+   "size": [
+    130,
+    80
+   ],
+   "prompt": "Two bold arrows one above the other, mint to the right, red to the left.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "star",
+   "file": "assets/star.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "One yellow star with an ink outline.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "hand",
+   "file": "assets/hand.png",
+   "size": [
+    110,
+    90
+   ],
+   "prompt": "A white comic hand pointing to the right with one finger.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "eyes",
+   "file": "assets/eyes.png",
+   "size": [
+    90,
+    50
+   ],
+   "prompt": "Two round comic eyes that look to the right.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "i-pause",
+   "file": "assets/i-pause.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "Icon: two upright cream bars.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "i-back",
+   "file": "assets/i-back.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "Icon: a cream triangle to the left.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "i-next",
+   "file": "assets/i-next.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "Icon: a cream triangle to the right.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "i-dark",
+   "file": "assets/i-dark.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "Icon: a mustard triangle to the right with ink outline.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "i-clock",
+   "file": "assets/i-clock.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "Icon: a small round clock, white, ink outline.",
+   "transparent": true,
+   "plain": true
+  }
+ ]
+}

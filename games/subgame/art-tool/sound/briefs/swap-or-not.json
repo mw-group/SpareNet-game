@@ -1,0 +1,115 @@
+{
+ "title": "Swap or Not",
+ "game": "One button in a comic laundromat. Pairs of socks drop from a dryer, one press swaps left and right, equal socks roll up, the pace rises from 1.6 to 0.9 seconds a pair. A day lasts about 45 seconds and is played again and again.",
+ "player": "Decides once a second, looks at the list of what comes next, not at the drawers; has to hear how full they are.",
+ "mood": "A busy shop shortly before closing: warm, brisk, funny, never threatening.",
+ "music": [
+  {
+   "name": "drum",
+   "seconds": 60,
+   "what": "The day at the dryer. A steady, rolling pulse like a machine that does its work, with room above it for the notes of the runs, which are heard all the time (C major now). Must bear many repeats.",
+   "zh": "机器转着，忙而不慌，上面留出连着卷的音"
+  },
+  {
+   "name": "shop",
+   "seconds": 60,
+   "what": "Title, calendar and closing time. The same shop with the machine off; relaxed, a little cheeky.",
+   "zh": "机器停了的小店，轻松，有点俏皮"
+  }
+ ],
+ "effects": [
+  {
+   "name": "land",
+   "seconds": 0.15,
+   "often": "every second",
+   "what": "A soft sock lands on cloth; short and dry, it is the beat of the game.",
+   "zh": "袜子落在布上，短，是拍子",
+   "count": 3
+  },
+  {
+   "name": "roll",
+   "seconds": 0.2,
+   "often": "every second or two",
+   "what": "Two socks snap into a ball: a dry, satisfying slap.",
+   "zh": "卷成一双，啪"
+  },
+  {
+   "name": "note",
+   "seconds": 0.4,
+   "often": "with every roll",
+   "what": "One clear short note. The game tunes it: every pair of a run one step higher, ten are a whole phrase; a second roll of the same pair a third above.",
+   "zh": "连着卷，一下高一个音"
+  },
+  {
+   "name": "swap",
+   "seconds": 0.15,
+   "often": "up to once a second",
+   "what": "Two socks change places in the air, quick and light.",
+   "zh": "空中对换"
+  },
+  {
+   "name": "creak",
+   "seconds": 0.4,
+   "often": "when a drawer holds more than six",
+   "what": "Wood under load. Heard without looking, uneasy but not loud.",
+   "zh": "抽屉吱吱响"
+  },
+  {
+   "name": "crash",
+   "seconds": 0.8,
+   "often": "seldom",
+   "what": "A drawer gives way and everything slides out; clumsy and funny.",
+   "zh": "抽屉塌了，袜子滑一地"
+  },
+  {
+   "name": "open",
+   "seconds": 0.6,
+   "often": "once a day",
+   "what": "The shop opens, the machine is switched on.",
+   "zh": "开门开机"
+  },
+  {
+   "name": "win",
+   "seconds": 1.2,
+   "often": "once a day",
+   "what": "The order is folded.",
+   "zh": "都叠好了"
+  },
+  {
+   "name": "gold",
+   "seconds": 1.8,
+   "often": "seldom",
+   "what": "A day that did not need the shelf; also closing time. The proudest sound.",
+   "zh": "金格子"
+  },
+  {
+   "name": "sigh",
+   "seconds": 0.7,
+   "often": "now and then",
+   "what": "Not enough. Shrugs, does not scold.",
+   "zh": "差几件，耸耸肩"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.15,
+   "often": "seldom",
+   "what": "A swap that changes nothing: two equal socks look at each other.",
+   "zh": "两只一样，互相看一眼"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.08,
+   "often": "in menus",
+   "what": "A button.",
+   "zh": "按钮"
+  },
+  {
+   "name": "page",
+   "seconds": 0.2,
+   "often": "in menus",
+   "what": "A page of the calendar.",
+   "zh": "翻日历"
+  }
+ ],
+ "zh": "漫画洗衣店：机器的拍子、落下的拍子、越来越高的一串音"
+}

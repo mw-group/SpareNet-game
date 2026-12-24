@@ -1,0 +1,131 @@
+{
+ "en": {
+  "goal": "Pairs of socks drop from the dryer, one left, one right. Decide in time whether to swap them, fold enough for today's order, and think of tomorrow.",
+  "steps": [
+   "Each pair falls into the two drawers. One press swaps left and right, another press swaps back, until the socks land.",
+   "A sock that lands on its twin is rolled up and counts one. Then the sock that was underneath is on top again.",
+   "Roll something with every pair and it becomes a run. From the third pair on each roll counts two.",
+   "A drawer holds eight socks. One more and five fall out, and the next three pairs go by unused.",
+   "When the machine stops, the folds and the shelf together must reach the order. What is over goes on the shelf, single socks stay in the drawers until tomorrow."
+  ],
+  "controls": [
+   {
+    "input": "Tap anywhere",
+    "does": "Swap left and right"
+   },
+   {
+    "input": "Mouse click",
+    "does": "The same"
+   },
+   {
+    "input": "Space or Enter",
+    "does": "The same"
+   },
+   {
+    "input": "Esc",
+    "does": "Stop the machine"
+   },
+   {
+    "input": "Gamepad",
+    "does": "A: swap, Start: stop the machine"
+   },
+   {
+    "input": "Arrow keys or stick, in menus",
+    "does": "Choose a button"
+   }
+  ],
+  "tips": [
+   "The list on the right shows the next three pairs. Look at the second one, your hand already knows the first.",
+   "The load of a day is always the same. After a failed day you know what comes.",
+   "Above the red line forget the run and make the drawer lower.",
+   "The result shows the one choice that cost you most.",
+   "A day turns gold when its own folds are enough without the shelf. Any past day can be done again from the calendar."
+  ]
+ },
+ "ja": {
+  "goal": "乾燥機から、くつ下が左右に一つずつ落ちてくる。かえるか、かえないかを決めて、今日の数をたたもう。明日のことも考えて。",
+  "steps": [
+   "くつ下は左右の引き出しに落ちる。押すと左右がいれかわり、もう一度押すともどる。引き出しに入るまで、やりなおせる。",
+   "同じ柄の上に落ちると、くるっと一足。下にあったくつ下が、また一番上になる。",
+   "どの組でも何かを丸め続けると連続になる。三つ目の組からは、一足が二足分。",
+   "引き出しは八段まで。あふれると五つ落ちて、つぎの三組もむだになる。",
+   "機械が止まったとき、たたんだ数と棚の分を合わせて、注文の数に足りればよし。あまりは棚へ、片方だけのくつ下は明日まで引き出しに残る。"
+  ],
+  "controls": [
+   {
+    "input": "画面のどこかをタップ",
+    "does": "左右をいれかえる"
+   },
+   {
+    "input": "マウスのクリック",
+    "does": "同じ"
+   },
+   {
+    "input": "スペースかエンター",
+    "does": "同じ"
+   },
+   {
+    "input": "Esc",
+    "does": "機械を止める"
+   },
+   {
+    "input": "ゲームパッド",
+    "does": "A：いれかえ、スタート：止める"
+   },
+   {
+    "input": "メニューでは矢印キーかスティック",
+    "does": "ボタンをえらぶ"
+   }
+  ],
+  "tips": [
+   "右の表に、つぎの三組が見える。一つ目より、二つ目を見よう。",
+   "同じ日の荷は、いつも同じ順番。うまくいかなくても、つぎは何が来るかわかる。",
+   "赤い線をこえたら、連続はあきらめて、引き出しを低くする。",
+   "結果には、一番もったいなかった一手が出る。",
+   "棚の分なしで足りると、その日は金になる。終わった日は、カレンダーからやりなおせる。"
+  ]
+ },
+ "zh": {
+  "goal": "烘干机每次掉下一对袜子，左边一只，右边一只。落下之前决定换还是不换，叠够今天要交的数，也替明天想一想。",
+  "steps": [
+   "每一对落进左右两个抽屉。按一下左右对换，再按一下换回来，落进抽屉之前都能改。",
+   "落在一样的袜子上，就卷成一双，算一件。压在底下的那只又到了最上面。",
+   "接连每一对都卷到，就是连着卷。从第三对起，一双算两件。",
+   "一个抽屉放八只。再多就塌，掉出五只，后面三对也白白过去。",
+   "机器停下时，叠好的加上架子上的够了订单就过关。多的上架，单只的袜子留在抽屉里到明天。"
+  ],
+  "controls": [
+   {
+    "input": "点屏幕任何地方",
+    "does": "左右对换"
+   },
+   {
+    "input": "鼠标点击",
+    "does": "一样"
+   },
+   {
+    "input": "空格或回车",
+    "does": "一样"
+   },
+   {
+    "input": "Esc",
+    "does": "停下机器"
+   },
+   {
+    "input": "手柄",
+    "does": "A：对换，Start：停下机器"
+   },
+   {
+    "input": "菜单里用方向键或摇杆",
+    "does": "选按钮"
+   }
+  ],
+  "tips": [
+   "右边看得见后面三对。别光看第一对，看第二对。",
+   "同一天的货，次序永远一样。没成也不要紧，下次你就知道会来什么。",
+   "过了红线就别管连着卷了，先把抽屉降下来。",
+   "结果里会指出最可惜的那一下。",
+   "不靠架子就叠够的那天会变成金格子。做过的日子，可以在日历上再做一遍。"
+  ]
+ }
+}
