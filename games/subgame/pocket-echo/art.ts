@@ -54,7 +54,8 @@ function echo(mood: number): Pic {
   // The belly, dark and calm: here the lines are drawn.
   p.fill(oval(0, 66, 186, 158), (x, y) => { const q = Math.hypot(x / 186, (y - 66) / 158); return [24, 18, 62, Math.min(1, (1 - q) * 5) * 0.62]; });
   const ey = -118;
-  if (mood === 3 || mood === 4) for (const q of [-1, 1]) p.fill(line(arc(q * 58, ey + (mood === 4 ? 8 : -4), 21, 15, mood === 4 ? 200 : 20, mood === 4 ? 340 : 160), 4.6), PAL.cream);
+  if (mood === 5) for (const q of [-1, 1]) p.fill(line(arc(q * 58, ey - 2, 23, 9, 20, 160), 4.6), PAL.cream);
+  else if (mood === 3 || mood === 4) for (const q of [-1, 1]) p.fill(line(arc(q * 58, ey + (mood === 4 ? 8 : -4), 21, 15, mood === 4 ? 200 : 20, mood === 4 ? 340 : 160), 4.6), PAL.cream);
   else for (const q of [-1, 1]) { p.fill(oval(q * 58, ey, 25, 29), PAL.cream); p.fill(oval(q * 58 + (mood === 2 ? 8 : 0), ey + (mood === 1 ? -5 : 3), 14, 18), PAL.ink); p.fill(circle(q * 58 + 5 + (mood === 2 ? 8 : 0), ey - 6, 5.5), '#ffffff'); }
   for (const q of [-1, 1]) p.fill(oval(q * 98, ey + 30, 19, 11), '#ff8f90', 0.55);
   if (mood === 1) { p.fill(oval(0, ey + 36, 15, 18), '#ff8f90'); p.fill(oval(0, ey + 42, 9, 9), '#8a2f50'); } else if (mood === 2) p.fill(line(curve([[-13, ey + 36], [-4, ey + 30], [4, ey + 37], [13, ey + 31]], 6, false), 4), PAL.cream); else p.fill(line(arc(0, ey + 25, 14, 10, 20, 160), 4), PAL.cream);
@@ -125,10 +126,29 @@ const MAKE: Record<string, () => Pic> = {
   night: ico((p) => { p.fill(cut(circle(-2, 0, 20), circle(8, -6, 17)), PAL.gold); p.fill(sign(5, 5), C); }),
   tag: ico((p) => { p.fill(box(4, 2, 42, 26, 7), C); p.fill(circle(-10, 2, 4), PAL.ink); p.fill(line([[2, -3], [18, -3]], 2), PAL.ink); p.fill(line([[2, 6], [13, 6]], 2), PAL.ink); }),
   book: ico((p) => { p.fill(poly([[-25, -14], [0, -8], [25, -14], [25, 14], [0, 20], [-25, 14]], 2), C); p.fill(line([[0, -7], [0, 18]], 1.8), PAL.ink); }),
+  /** More to read: tap. */
+  more() { const p = new Pic(48, 40, 1.8); p.fill(poly([[-15, -9], [15, -9], [0, 11]], 4), '#c0562c'); return p; },
+  /** What grows on the echo: a tuft on its head, a tail. Both turn around the middle of the picture. */
+  tuft() {
+    const p = new Pic(140, 140, 1.6);
+    for (const [a, l, w] of [[-34, 50, 11], [30, 46, 11], [-4, 62, 13]] as [number, number, number][]) { const s = move(poly(curve([[-w, 6], [-w * 0.8, -l * 0.6], [0, -l], [w * 0.8, -l * 0.6], [w, 6]], 6), 2), 0, 0, a); flat(p, s, '#7a69d8', '#3f3388'); p.fill(cut(s, move(s, 0, 4)), '#c9bcff', 0.7); }
+    return p;
+  },
+  tail() { const p = new Pic(200, 200, 1.4), s = join([line(curve([[0, 0], [34, 6], [58, -18], [56, -52]], 8, false), 17), circle(50, -58, 25)], 12); halo(p, 40, -34, 60, PAL.rim, 0.35); flat(p, s, '#5a4ab0', '#2b2265'); p.fill(cut(s, move(s, 0, 5)), '#c9bcff', 0.7); p.fill(both(s, circle(48, -72, 30)), '#ff9f9a', 0.55); return p; },
+  // Things that were left in the valley.
+  'keep.umbrella'() { const p = new Pic(170, 190, 1.4), d = both(circle(0, 0, 74), box(0, -52, 180, 104)); p.fill(line([[0, -80], [0, 70]], 3.4), '#e8d2b0'); p.fill(line(arc(10, 70, 10, 11, 0, 180), 3.4), '#e8d2b0'); flat(p, d, '#ff9a86', '#c0567a'); for (const x of [-1, 0, 1]) p.fill(both(d, move(oval(0, 0, 11, 70), x * 38, -6, x * 22)), '#ffd24a', 0.75); p.fill(cut(d, move(d, 0, 5)), '#ffffff', 0.4); return p; },
+  'keep.letter'() { const p = new Pic(110, 84, 1.8), s = box(0, 0, 88, 60, 6); p.fill(move(s, 0, 5), '#0a0e30', 0.5); flat(p, s, '#fff6e0', '#ecd9b4'); p.fill(line([[-42, -27], [0, 6], [42, -27]], 2.2), '#b89a70'); p.fill(circle(0, 6, 9), '#e05a5a'); return p; },
+  'keep.honey'() { const p = new Pic(96, 110, 1.7), s = box(0, 12, 62, 66, 16); halo(p, 0, 12, 47, PAL.gold, 0.5); flat(p, s, '#ffd870', '#e0892a'); p.fill(box(-22, 10, 6, 40, 3), '#ffffff', 0.5); flat(p, box(0, -27, 54, 17, 6), '#fff1dc', '#d8bfa0'); p.fill(box(4, 16, 32, 24, 4), '#fff6e0'); p.fill(poly(Array.from({ length: 6 }, (_, i): P2 => [4 + 8 * Math.cos(i * 1.047), 16 + 8 * Math.sin(i * 1.047)])), '#e0892a'); return p; },
+  bee() { const p = new Pic(54, 44, 2); for (const x of [-5, 5]) p.fill(move(oval(0, 0, 7, 12), x, -10, x * 4), '#e6f0ff', 0.8); flat(p, oval(0, 4, 17, 12), '#ffd24a', '#f0a63a'); for (const x of [-3, 6]) p.fill(both(oval(0, 4, 17, 12), box(x, 4, 5, 30)), PAL.ink); p.fill(circle(-12, 2, 2), PAL.ink); return p; },
+  'keep.door'() { const p = new Pic(120, 200, 1.4); flat(p, box(0, 4, 92, 178, 8), '#7a4a32', '#4a2a30'); flat(p, box(0, 8, 74, 164, 5), '#e08a5a', '#b05a44'); for (const y of [-34, 50]) { p.fill(box(0, y, 50, 62, 4), '#8f4638'); p.fill(box(0, y + 3, 46, 56, 3), '#cf7850'); } p.fill(circle(29, 8, 5), PAL.gold); return p; },
+  'keep.feather'() { const p = new Pic(110, 90, 1.8), s = move(poly(curve([[-44, 0], [-20, -13], [18, -13], [44, 0], [18, 11], [-20, 10]], 6)), 0, 0, -28); flat(p, s, '#ffffff', '#c8d2f0'); p.fill(move(line([[-50, 0], [38, 0]], 1.8), 0, 0, -28), '#8f9fd0'); return p; },
+  'keep.persimmon'() { const p = new Pic(100, 96, 1.8), s = oval(0, 6, 39, 33); halo(p, 0, 6, 46, '#ff8f4a', 0.4); flat(p, s, '#ffa850', '#e8622a'); p.fill(oval(-16, 0, 9, 5), '#ffffff', 0.5); for (const a of [-60, -20, 20, 60]) p.fill(move(oval(0, 0, 15, 6), a * 0.27, Math.abs(a) * 0.06 - 23, a), '#5f9a5a'); p.fill(box(0, -30, 5, 10, 2), '#6a4a34'); return p; },
+  'keep.flower'() { const p = new Pic(90, 90, 1.8); halo(p, 0, 0, 44, '#ffd0dc', 0.5); for (let i = 0; i < 6; i++) flat(p, move(oval(0, 0, 17, 11), Math.cos(i * 1.047) * 17, Math.sin(i * 1.047) * 17, i * 60), '#ffffff', '#ffc4d4'); p.fill(circle(0, 0, 9), PAL.gold); return p; },
+  'keep.bell'() { const p = new Pic(120, 140, 1.7); p.fill(line([[0, -66], [0, -40]], 4), '#c9b48a'); halo(p, 0, 6, 58, PAL.gold, 0.35); const s = poly(curve([[-16, -36], [16, -36], [28, 6], [42, 32], [-42, 32], [-28, 6]], 6)); flat(p, s, '#ffe39a', '#c0812e'); p.fill(both(s, box(0, 24, 120, 6)), '#8f5a24', 0.6); p.fill(circle(0, 42, 9), '#8f5a24'); p.fill(cut(s, move(s, 5, 2)), '#ffffff', 0.45); return p; },
   shut: ico((p) => { p.fill(sign(5, 22), '#4a5594'); }),
 };
 for (let i = 0; i < 6; i++) MAKE['tone.' + i] = () => stone(i);
-for (let i = 0; i < 5; i++) MAKE['echo.' + i] = () => echo(i);
+for (let i = 0; i < 6; i++) MAKE['echo.' + i] = () => echo(i);
 export { MAKE };
 const maker = (name: string): (() => Pic) => MAKE[name] ?? (() => person(LOOKS[name.slice(2)] ?? ['#7f8ccc', '#4a5594', 'round']));
 export const lost = (l: Look): Pic => person(l);

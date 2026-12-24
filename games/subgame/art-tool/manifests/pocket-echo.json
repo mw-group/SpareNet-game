@@ -30,7 +30,7 @@
     1080,
     1080
    ],
-   "prompt": "The echo: one big round ball of violet fur with two long ears, pink inside, face in the upper third, no arms, no legs. Its belly is a large, smooth, very dark, empty round hollow (the game draws lights in it), as wide as two thirds of the body. awake and curious, a small smile. Body, ears and hollow lie at exactly the same place in all five pictures. Only this one thing, nothing behind it.",
+   "prompt": "The echo: one big round ball of violet fur with two long ears, pink inside, face in the upper third, no arms, no legs. Its belly is a large, smooth, very dark, empty round hollow (the game draws lights in it), as wide as two thirds of the body. awake and curious, a small smile. Body, ears and hollow lie at exactly the same place in all six pictures. Only this one thing, nothing behind it.",
    "transparent": true
   },
   {
@@ -40,7 +40,7 @@
     1080,
     1080
    ],
-   "prompt": "The echo: one big round ball of violet fur with two long ears, pink inside, face in the upper third, no arms, no legs. Its belly is a large, smooth, very dark, empty round hollow (the game draws lights in it), as wide as two thirds of the body. singing with a small open mouth, eyes looking up. Body, ears and hollow lie at exactly the same place in all five pictures. Only this one thing, nothing behind it.",
+   "prompt": "The echo: one big round ball of violet fur with two long ears, pink inside, face in the upper third, no arms, no legs. Its belly is a large, smooth, very dark, empty round hollow (the game draws lights in it), as wide as two thirds of the body. singing with a small open mouth, eyes looking up. Body, ears and hollow lie at exactly the same place in all six pictures. Only this one thing, nothing behind it.",
    "transparent": true,
    "ref": "echo.0",
    "refUse": "same"
@@ -52,7 +52,7 @@
     1080,
     1080
    ],
-   "prompt": "The echo: one big round ball of violet fur with two long ears, pink inside, face in the upper third, no arms, no legs. Its belly is a large, smooth, very dark, empty round hollow (the game draws lights in it), as wide as two thirds of the body. puzzled, one brow up, mouth a little crooked. Body, ears and hollow lie at exactly the same place in all five pictures. Only this one thing, nothing behind it.",
+   "prompt": "The echo: one big round ball of violet fur with two long ears, pink inside, face in the upper third, no arms, no legs. Its belly is a large, smooth, very dark, empty round hollow (the game draws lights in it), as wide as two thirds of the body. puzzled, one brow up, mouth a little crooked. Body, ears and hollow lie at exactly the same place in all six pictures. Only this one thing, nothing behind it.",
    "transparent": true,
    "ref": "echo.0",
    "refUse": "same"
@@ -64,7 +64,7 @@
     1080,
     1080
    ],
-   "prompt": "The echo: one big round ball of violet fur with two long ears, pink inside, face in the upper third, no arms, no legs. Its belly is a large, smooth, very dark, empty round hollow (the game draws lights in it), as wide as two thirds of the body. asleep, eyes closed. Body, ears and hollow lie at exactly the same place in all five pictures. Only this one thing, nothing behind it.",
+   "prompt": "The echo: one big round ball of violet fur with two long ears, pink inside, face in the upper third, no arms, no legs. Its belly is a large, smooth, very dark, empty round hollow (the game draws lights in it), as wide as two thirds of the body. asleep, eyes closed. Body, ears and hollow lie at exactly the same place in all six pictures. Only this one thing, nothing behind it.",
    "transparent": true,
    "ref": "echo.0",
    "refUse": "same"
@@ -76,10 +76,146 @@
     1080,
     1080
    ],
-   "prompt": "The echo: one big round ball of violet fur with two long ears, pink inside, face in the upper third, no arms, no legs. Its belly is a large, smooth, very dark, empty round hollow (the game draws lights in it), as wide as two thirds of the body. happy, eyes closed in two arcs, cheeks pink. Body, ears and hollow lie at exactly the same place in all five pictures. Only this one thing, nothing behind it.",
+   "prompt": "The echo: one big round ball of violet fur with two long ears, pink inside, face in the upper third, no arms, no legs. Its belly is a large, smooth, very dark, empty round hollow (the game draws lights in it), as wide as two thirds of the body. happy, eyes closed in two arcs, cheeks pink. Body, ears and hollow lie at exactly the same place in all six pictures. Only this one thing, nothing behind it.",
    "transparent": true,
    "ref": "echo.0",
    "refUse": "same"
+  },
+  {
+   "name": "echo.5",
+   "file": "assets/img/echo-5.png",
+   "size": [
+    1080,
+    1080
+   ],
+   "prompt": "The echo: one big round ball of violet fur with two long ears, pink inside, face in the upper third, no arms, no legs. Its belly is a large, smooth, very dark, empty round hollow (the game draws lights in it), as wide as two thirds of the body. awake with a small smile as in the first picture, but in the middle of a blink: both eyes shut, two short curved lines. Body, ears and hollow lie at exactly the same place in all six pictures. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "echo.0",
+   "refUse": "same"
+  },
+  {
+   "name": "tuft",
+   "file": "assets/img/tuft.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Three short soft tufts of violet fur growing out of one point, the middle one the longest, pointing up. Their root lies exactly in the middle of the picture; the lower half is empty. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "echo.0",
+   "refUse": "part"
+  },
+  {
+   "name": "tail",
+   "file": "assets/img/tail.png",
+   "size": [
+    600,
+    600
+   ],
+   "prompt": "A short violet furry tail with a round, thick, slightly pink tip. It grows out of the exact middle of the picture, a little to the right and then up; the left half is empty. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "echo.0",
+   "refUse": "part"
+  },
+  {
+   "name": "keep.umbrella",
+   "file": "assets/img/keep-umbrella.png",
+   "size": [
+    510,
+    570
+   ],
+   "prompt": "A small open umbrella, coral with three warm yellow stripes, thin pale handle with a hook at the bottom, standing upright. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "keep.letter",
+   "file": "assets/img/keep-letter.png",
+   "size": [
+    330,
+    252
+   ],
+   "prompt": "A closed cream envelope with a round red wax seal, seen straight from the front. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "keep.honey",
+   "file": "assets/img/keep-honey.png",
+   "size": [
+    288,
+    330
+   ],
+   "prompt": "A small round glass jar full of golden honey with a cream lid and an empty cream label that carries one honeycomb cell, glowing faintly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bee",
+   "file": "assets/img/bee.png",
+   "size": [
+    162,
+    132
+   ],
+   "prompt": "A tiny round bee flying to the left, yellow with two dark stripes, two pale wings. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "keep.door",
+   "file": "assets/img/keep-door.png",
+   "size": [
+    360,
+    600
+   ],
+   "prompt": "A single narrow wooden house door in its frame, warm orange brown, two panels, a yellow knob on the right, closed, standing alone, seen straight from the front. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "keep.feather",
+   "file": "assets/img/keep-feather.png",
+   "size": [
+    330,
+    270
+   ],
+   "prompt": "One white goose feather lying aslant, its tip up to the right, cool blue shade along the lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "keep.persimmon",
+   "file": "assets/img/keep-persimmon.png",
+   "size": [
+    300,
+    288
+   ],
+   "prompt": "One round, ripe, orange persimmon with four small green leaves on top. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "keep.flower",
+   "file": "assets/img/keep-flower.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "One white blossom with six round petals, pink towards the middle, yellow centre, seen from the front, a faint pink glow. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "keep.bell",
+   "file": "assets/img/keep-bell.png",
+   "size": [
+    360,
+    420
+   ],
+   "prompt": "A golden ship's bell hanging from a short piece of rope, clapper visible below, a dark band near the rim, a faint warm glow. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "more",
+   "file": "assets/img/more.png",
+   "size": [
+    144,
+    120
+   ],
+   "prompt": "A small triangle with round corners pointing down, terracotta red, flat. Only this one thing, nothing behind it.",
+   "transparent": true
   },
   {
    "name": "tone.0",

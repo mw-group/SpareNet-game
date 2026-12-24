@@ -3,7 +3,8 @@
   "from": "cherrybomb",
   "to": "fonts/title.ttf",
   "files": [
-   "words.ts"
+   "words.ts",
+   "stories.ts"
   ],
   "extra": "\u2026"
  },
@@ -11,7 +12,8 @@
   "from": "zcoolhuangyou",
   "to": "fonts/title-zh.ttf",
   "files": [
-   "words.ts"
+   "words.ts",
+   "stories.ts"
   ]
  },
  "text": {
@@ -33,7 +35,8 @@
   "from": "pottaone",
   "to": "fonts/title-ja.ttf",
   "files": [
-   "words.ts"
+   "words.ts",
+   "stories.ts"
   ]
  }
 }

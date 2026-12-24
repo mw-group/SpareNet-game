@@ -6,6 +6,7 @@ import { NIGHTS, Search, none, sing, type Lines } from './rules';
 import { Voices } from './sounds';
 import { has, load, nameOf, purse, store } from './state';
 import { Page, write } from './ui';
+import { things } from './visits';
 import { GUESTS, NAMES, SOUND, T, TOOLS, langOf, say } from './words';
 
 export type Go = (what: 'map' | 'tools' | 'book' | 'own' | 'title' | 'name', data?: number) => void;
@@ -107,7 +108,7 @@ export class Own {
 
 export class Ending {
   private t = 0; private step = -1; private echo: Echo; private text: Actor | null = null; private page: Page | null = null; private dawn: Actor;
-  constructor(private ctx: Ctx, private leave: () => void) { const k = load(ctx); sky(ctx); this.dawn = ctx.world.spawn({ x: 0, y: 0, layer: -50, shape: { kind: 'rect', width: 720, height: 1280, color: '#ff9f7a' } }); this.dawn.alpha = 0; this.echo = new Echo(ctx, 6); this.echo.body.y = 0; this.echo.show(k.habit[30] ?? none()); for (let i = 0; i < 24; i++) { const a = ctx.world.spawn({ x: -330 + ((i * 137) % 660), y: 250 + ((i * 71) % 150), image: pic(ctx, 'dot1'), layer: -30 }); a.alpha = 0; void ctx.time.wait(0.3 + i * 0.16).then(() => a.tween({ alpha: 1 }, 0.5)); } }
+  constructor(private ctx: Ctx, private leave: () => void) { const k = load(ctx); sky(ctx); this.dawn = ctx.world.spawn({ x: 0, y: 0, layer: -50, shape: { kind: 'rect', width: 720, height: 1280, color: '#ff9f7a' } }); this.dawn.alpha = 0; things(ctx, k.at); this.echo = new Echo(ctx, 6); this.echo.show(k.habit[30] ?? none()); for (let i = 0; i < 24; i++) { const a = ctx.world.spawn({ x: -330 + ((i * 137) % 660), y: 250 + ((i * 71) % 150), image: pic(ctx, 'dot1'), layer: -30 }); a.alpha = 0; void ctx.time.wait(0.3 + i * 0.16).then(() => a.tween({ alpha: 1 }, 0.5)); } }
   update(dt: number): void {
     this.t += dt; this.echo.update(dt); this.page?.update(dt); this.dawn.alpha = Math.min(0.34, this.t * 0.014); const { ctx } = this, lang = langOf(ctx), k = load(ctx); if (this.step < 3 && this.t > 1 && (ctx.input.pointer.pressed || ctx.input.pressed('ok') || ctx.input.pressed('shout'))) this.t = Math.max(this.t, [1, 6, 11, 17][Math.min(3, this.step + 1)]);
     const n = this.t < 1 ? -1 : this.t < 6 ? 0 : this.t < 11 ? 1 : this.t < 17 ? 2 : 3; if (n <= this.step) return; this.step = n; this.text?.kill();

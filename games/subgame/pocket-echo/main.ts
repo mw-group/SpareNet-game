@@ -4,12 +4,14 @@ import { PAL, PICTURES } from './art';
 import { Echo, NightPlay } from './night';
 import { Book, Ending, Own, map, naming, sky, tools, type Go } from './pages';
 import { NIGHTS } from './rules';
+import { VISITS } from './stories';
+import { Visit } from './visits';
 import { SOUNDS } from './sounds';
 import { load, store } from './state';
 import { Page, dress } from './ui';
 import { T, langOf, say, type Line } from './words';
 
-let page: Page | null = null, play: NightPlay | null = null, sheet: Page | null = null, corner: Page | null = null, book: Book | null = null, own: Own | null = null, ending: Ending | null = null, echo: Echo | null = null;
+let page: Page | null = null, play: NightPlay | null = null, sheet: Page | null = null, corner: Page | null = null, book: Book | null = null, own: Own | null = null, ending: Ending | null = null, echo: Echo | null = null, visit: Visit | null = null;
 
 function how(ctx: Ctx, back: () => void): Page {
   const p = new Page(ctx, 220), lang = langOf(ctx), d = ctx.input.device; p.shade(0.7); p.panel(0, 20, 680, 1000); p.text(0, 460, say(T.how, lang), 46, '#c0562c', { font: 'title' });
@@ -61,12 +63,17 @@ export default defineGame({
         play = new NightPlay(ctx, no, songs ?? null, (stars, habit) => {
           ctx.platform.event('level_end', { night: no + 1, stars }); if (no < 0) { ctx.goto('valley', { what: 'own' }); return; }
           const k = load(ctx), first = !k.stars[no]; k.stars[no] = Math.max(k.stars[no] ?? 0, stars); if (k.at === no || !k.habit[no + 1]) k.habit[no + 1] = habit; k.at = Math.max(k.at, no + 1); const end = no === 29 && !k.ended; if (end) k.ended = true; store(ctx, k);
-          const on = (): void => { if (end) ctx.goto('end'); else if (first && no + 1 < NIGHTS.length && (no + 1) % 3) ctx.goto('night', { no: no + 1 }); else ctx.goto('valley'); }; if ((no + 1) % 5 === 0) void ctx.platform.ads.break().then(on); else on();
+          const on = (): void => { if (first && VISITS[no]) ctx.goto('visit', { no }); else if (end) ctx.goto('end'); else if (first && no + 1 < NIGHTS.length && (no + 1) % 3) ctx.goto('night', { no: no + 1 }); else ctx.goto('valley'); }; if ((no + 1) % 5 === 0) void ctx.platform.ads.break().then(on); else on();
         });
         corner = new Page(ctx, 90).awake(); corner.button(314, 596, 72, 66, 'II', () => pause(ctx), 'side', 26);
       },
       update(ctx, dt) { if (sheet) { sheet.update(dt); return; } if (ctx.input.pressed('pause')) { pause(ctx); return; } play?.update(dt); },
       leave() { sheet?.kill(); sheet = null; play?.dispose(); play = null; corner?.kill(); corner = null; },
+    },
+    visit: {
+      controls: 'none',
+      enter(ctx, data) { dress(ctx); ctx.audio.loop('wind', { volume: 0.2 }); const { no } = data as { no: number }; visit = new Visit(ctx, no, () => { if ((no + 1) % 3) ctx.goto('night', { no: no + 1 }); else ctx.goto('valley'); }); },
+      update(_c, dt) { visit?.update(dt); }, leave() { visit?.kill(); visit = null; },
     },
     end: { controls: 'none', enter(ctx) { dress(ctx); ctx.audio.loop('wind', { volume: 0.2 }); ending = new Ending(ctx, () => ctx.goto('valley')); }, update(_c, dt) { ending?.update(dt); }, leave() { ending = null; } },
   },
