@@ -141,7 +141,7 @@ export interface Grave { x: number; z: number; face: number }
 export interface Drop { x: number; z: number; soil: number }
 
 export interface Happening {
-  what: 'hit' | 'guarded' | 'deflected' | 'parried' | 'dodged' | 'broken' | 'laid' | 'woke' | 'grabbed' | 'died' | 'rested' | 'healed' | 'picked' | 'closed' | 'won' | 'tired';
+  what: 'hit' | 'guarded' | 'deflected' | 'parried' | 'dodged' | 'broken' | 'laid' | 'woke' | 'grabbed' | 'died' | 'rested' | 'healed' | 'picked' | 'closed' | 'won' | 'tired' | 'staggered';
   by: Fighter; on: Fighter; damage?: number;
 }
 
@@ -151,6 +151,8 @@ export const ROLL_LENGTH = 0.55, ROLL_SAFE = 0.36, ROLL_SPEED = 9;
 export const COST = { cut: 16, roll: 20, parry: 14 };
 export const HEAL = 45, HEAL_LENGTH = 0.95, FLASKS = 3;
 export const BROKEN = 2.6, OPEN = 1.8, RIPOSTE = 75;
+/** The others have no resolve to wear down: a deflect throws them off balance only now and then. */
+export const OFF_BALANCE = 0.35;
 
 export interface Land {
   walls: Wall[]; graves: Grave[];
@@ -190,6 +192,8 @@ export class Fight {
   /** The hero stands behind the mist and the way back is shut. */
   shut = false;
   won = false;
+  /** Nothing harms the hero and one cut of his fells anything: for trying things out. */
+  immortal = false;
   now = 0;
   news: Happening[] = [];
   private ids = 0;
@@ -324,11 +328,13 @@ export class Fight {
       if (f.stance === 'dead' || !this.reaches(h, f, m)) continue;
       const s = SORTS[f.kind];
       f.alert = true;
+      // Trying things out: whatever the cut touches lies down for good.
+      if (this.immortal) { f.life = s.lives; f.hp = 0; f.move = null; f.open = false; this.begin(f, 'dead'); h.soil += s.soil; this.news.push({ what: 'laid', by: h, on: f }); continue; }
       if (m.name === 'rite') {
         if (f.stance !== 'broken') continue;
         if (f.open) {
           // The cut into an opening the shield made: heavy, but it ends nothing by itself.
-          f.open = false; f.hp -= RIPOSTE; f.resolve = s.resolve * 0.5; f.calm = 0;
+          f.open = false; f.hp -= RIPOSTE; f.calm = 0;
           this.news.push({ what: 'hit', by: h, on: f, damage: RIPOSTE });
           if (f.hp <= 0) this.breakFoe(f); else { f.move = { ...s.moves[s.opens[0][0]], recover: 0.9, next: undefined }; this.begin(f, 'recover'); }
           return;
@@ -342,15 +348,15 @@ export class Fight {
       }
       if (f.stance === 'broken') { f.hp = Math.max(1, f.hp - m.damage); this.news.push({ what: 'hit', by: h, on: f, damage: m.damage }); continue; }
       if (f.guarding > 0 || (f.stance === 'idle' && this.rnd() < s.guard)) {
-        f.guarding = 0.5; f.resolve += m.weight * 0.9; f.calm = 0;
+        f.guarding = 0.5; f.calm = 0;
         this.news.push({ what: 'guarded', by: f, on: h });
       } else {
-        f.hp -= m.damage; f.resolve += m.weight * (f.stance === 'windup' ? 0.5 : 1); f.calm = 0;
+        f.hp -= m.damage; f.calm = 0;
         this.news.push({ what: 'hit', by: h, on: f, damage: m.damage });
         // Light bodies flinch out of what they were doing; heavy ones go on.
         if (f.kind === 'husk') { f.move = null; this.begin(f, 'hurt'); }
       }
-      if (f.hp <= 0 || f.resolve >= s.resolve) this.breakFoe(f);
+      if (f.hp <= 0) this.breakFoe(f);
     }
   }
 
@@ -358,7 +364,7 @@ export class Fight {
     const s = SORTS[f.kind], h = this.hero;
     // Husks have nothing left to break: they simply lie down. The others kneel and wait for the last rite.
     if (f.kind === 'husk' && f.hp <= 0) { this.begin(f, 'dead'); h.soil += s.soil; this.news.push({ what: 'laid', by: h, on: f }); return; }
-    f.hp = Math.max(1, f.hp); f.resolve = s.resolve; f.move = null; f.open = false; this.begin(f, 'broken');
+    f.hp = Math.max(1, f.hp); f.move = null; f.open = false; this.begin(f, 'broken');
     this.news.push({ what: 'broken', by: h, on: f });
   }
 
@@ -401,12 +407,12 @@ export class Fight {
       else { this.begin(f, 'idle'); f.wait = s.pause[0] + this.rnd() * (s.pause[1] - s.pause[0]); }
     } else if (f.stance === 'hurt') { if (f.t >= 0.45) { this.begin(f, 'idle'); f.wait = 0.3; } }
     else if (f.stance === 'broken') {
-      if (f.t >= (f.open ? OPEN : BROKEN)) { if (!f.open) f.resolve = 0; f.open = false; f.hp = Math.max(f.hp, Math.round(s.hp * 0.25)); this.begin(f, 'idle'); f.wait = 0.6; }
+      if (f.t >= (f.open ? OPEN : BROKEN)) { f.open = false; f.hp = Math.max(f.hp, Math.round(s.hp * 0.25)); this.begin(f, 'idle'); f.wait = 0.6; }
     } else this.begin(f, 'idle');
   }
 
   private foeLands(f: Fighter, m: Move): void {
-    const h = this.hero, s = SORTS[f.kind];
+    const h = this.hero;
     if (h.stance === 'dead' || !this.reaches(f, h, m)) return;
     if (h.stance === 'roll' && h.t < ROLL_SAFE) { this.news.push({ what: 'dodged', by: h, on: f }); return; }
     const facing = Math.abs(angle(bearing(h, f) - h.face)) < 75;
@@ -421,12 +427,12 @@ export class Fight {
       h.calm = 0; f.calm = 0;
       if (h.guard <= GUARD_PERFECT) {
         // The blade turned aside in the last moment: nothing lost, and the other's resolve wears down.
-        f.resolve += m.weight * 1.15; h.resolve = Math.max(0, h.resolve - 4);
+        h.resolve = Math.max(0, h.resolve - 4);
         this.news.push({ what: 'deflected', by: h, on: f });
-        if (f.resolve >= s.resolve) this.breakFoe(f);
+        if (this.rnd() < OFF_BALANCE) { f.move = null; f.open = true; this.begin(f, 'broken'); this.news.push({ what: 'staggered', by: h, on: f }); }
         return;
       }
-      h.resolve += m.weight; h.stamina -= m.weight * 0.5; h.rest = 0;
+      if (!this.immortal) { h.resolve += m.weight; h.stamina -= m.weight * 0.5; h.rest = 0; }
       this.news.push({ what: 'guarded', by: h, on: f });
       this.harm(f, Math.round(m.damage * 0.15), false);
       if (h.resolve >= SORTS.hero.resolve && h.hp > 0) { h.resolve = SORTS.hero.resolve; h.guard = -1; this.begin(h, 'broken'); this.news.push({ what: 'broken', by: f, on: h }); }
@@ -437,6 +443,7 @@ export class Fight {
 
   private harm(by: Fighter, damage: number, flinch: boolean): void {
     const h = this.hero;
+    if (this.immortal) return;
     h.hp -= damage; h.calm = 0;
     if (flinch) this.news.push({ what: 'hit', by, on: h, damage });
     if (h.hp <= 0) { h.hp = 0; h.move = null; h.guard = -1; this.begin(h, 'dead'); this.news.push({ what: 'died', by, on: h }); }

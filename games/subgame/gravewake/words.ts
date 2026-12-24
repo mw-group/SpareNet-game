@@ -12,9 +12,9 @@ export const WORDS: Record<string, Line> = {
   note: { zh: '书名和画面都是暂定的，这一版只看手感。', ja: '題名も見た目も仮のものです。この版では手ごたえだけを見てください。', en: 'Title and looks are placeholders. This build is about how the fight feels.' },
 
   keys: {
-    zh: 'WASD 走 · J 斩 · K 防御，敌人打到的前一瞬按下就是弹刀 · L 盾反 · 空格 翻滚 · R 喝药 · 鼠标中键或 F 锁定敌人，再按一次松开 · E 互动 · 鼠标转镜头，左键斩，右键防御 · Esc 放开鼠标',
-    ja: 'WASD 移動 · J 斬る · K 防御、当たる直前に押すと弾き · L 盾パリィ · スペース 回避 · R 薬 · マウス中ボタンか F でロックオン、もう一度で解除 · E 調べる · マウスで視点、左クリック 斬る、右クリック 防御 · Esc でマウス解放',
-    en: 'WASD move · J cut · K guard, pressed just before a blow lands it deflects · L shield parry · Space roll · R flask · middle mouse button or F locks on, again lets go · E use · mouse turns the view, left button cuts, right button guards · Esc frees the mouse',
+    zh: 'WASD 走 · 鼠标右键或 K 弹刀：敌人打到的前一瞬按下，按住不放是普通防御 · 左键或 J 斩 · L 盾反 · 空格 翻滚 · R 喝药 · 鼠标中键或 F 锁定敌人，再按一次松开 · E 互动 · 鼠标转镜头 · Esc 放开鼠标',
+    ja: 'WASD 移動 · 右クリックか K で弾き：当たる直前に押す。押し続けると普通の防御 · 左クリックか J 斬る · L 盾パリィ · スペース 回避 · R 薬 · マウス中ボタンか F でロックオン、もう一度で解除 · E 調べる · マウスで視点 · Esc でマウス解放',
+    en: 'WASD move · right mouse button or K deflects: press just before a blow lands, held it is a plain guard · left button or J cuts · L shield parry · Space roll · R flask · middle mouse button or F locks on, again lets go · E use · mouse turns the view · Esc frees the mouse',
   },
   touch: {
     zh: '左手走。防御在敌人打到的前一瞬按下就是弹刀；盾反要更早一点举盾。',
@@ -22,7 +22,7 @@ export const WORDS: Record<string, Line> = {
     en: 'Left thumb moves. Guard pressed just before a blow lands deflects it; the shield parry wants to be raised a little earlier.',
   },
 
-  cut: { zh: '斩', ja: '斬る', en: 'Cut' }, guard: { zh: '防', ja: '防御', en: 'Guard' }, parry: { zh: '盾反', ja: 'パリィ', en: 'Parry' },
+  cut: { zh: '斩', ja: '斬る', en: 'Cut' }, guard: { zh: '弹刀', ja: '弾き', en: 'Deflect' }, parry: { zh: '盾反', ja: 'パリィ', en: 'Parry' },
   roll: { zh: '滚', ja: '回避', en: 'Roll' }, heal: { zh: '药', ja: '薬', en: 'Flask' }, use: { zh: '互动', ja: '調べる', en: 'Use' },
   lock: { zh: '盯住', ja: '注目', en: 'Lock' }, move: { zh: '走', ja: '移動', en: 'Move' }, cam: { zh: '镜头', ja: '視点', en: 'View' }, menu: { zh: '暂停', ja: '中断', en: 'Pause' },
 
@@ -34,9 +34,13 @@ export const WORDS: Record<string, Line> = {
   collector: { zh: '收账人', ja: '取り立て人', en: 'Collector' },
   scale: { zh: '讨债的秤', ja: '取り立ての秤', en: 'The Scales That Collect' },
 
+  staggered: { zh: '对方失去了平衡 — 斩进去', ja: '相手が体勢を崩した — 斬り込め', en: 'It lost its balance — cut in' },
+  immortal: { zh: '无敌', ja: '無敵', en: 'Invincible' },
+  immortalOn: { zh: '无敌模式：开', ja: '無敵モード：オン', en: 'Invincible: on' },
+  immortalOff: { zh: '无敌模式：关', ja: '無敵モード：オフ', en: 'Invincible: off' },
   deflected: { zh: '弹开', ja: '弾いた', en: 'Deflected' },
   parried: { zh: '盾反 — 斩进去', ja: '盾で崩した — 斬り込め', en: 'Parried — cut in' },
-  broken: { zh: '执念已断 — 斩，送他走', ja: '執念が折れた — 斬って、送れ', en: 'Its resolve is broken — cut, and lay it to rest' },
+  broken: { zh: '它跪下了 — 斩，送他走', ja: '膝をついた — 斬って、送れ', en: 'It kneels — cut, and lay it to rest' },
   heroBroken: { zh: '架势被打崩了', ja: '構えを崩された', en: 'Your guard is broken' },
   grabbed: { zh: '抓技挡不住，只能滚开', ja: '掴みは防げない。転がって避けろ', en: 'A grab cannot be guarded. Roll out of it' },
   tired: { zh: '气用尽了', ja: '息が切れた', en: 'Out of breath' },

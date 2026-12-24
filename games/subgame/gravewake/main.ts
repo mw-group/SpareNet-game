@@ -129,7 +129,7 @@ interface Play {
   cam: number; target: Fighter | null; auto: boolean;
   hp: UIBar; stamina: UIBar; resolve: UIBar; info: UIText; ask: UIText; help: UIText;
   banner: Actor; bannerFor: number;
-  foeBack: Actor; foeHp: Actor; foeRes: Actor; foeName: Actor;
+  foeBack: Actor; foeHp: Actor; foeName: Actor;
   mist: Thing; soil: Thing; tag: Thing | null; own: Thing[];
   talks: number; busy: boolean; helpFor: number;
   /** The mouse was caught in the last frame: when the player frees it with Esc, the game pauses. */
@@ -159,7 +159,7 @@ function enterPlay(ctx: Ctx): void {
     ask: ctx.ui.text({ anchor: 'bottom', dy: 200, text: '', size: 26, color: '#ffe7b0', outline: { color: '#000000', width: 4 } }),
     help: ctx.ui.text({ anchor: 'bottom', dy: 28, text: '', size: 19, color: '#d8d8d8', width: 1180, align: 'center', outline: { color: '#000000', width: 3 } }),
     banner: ctx.world.spawn({ x: 0, y: 150, text: { text: '', size: 32, color: '#ffe7b0', outline: { color: '#000000', width: 5 }, align: 'center', width: 1000 }, layer: 30 }), bannerFor: 0,
-    foeBack: rect(124, 18, '#000000a0', 20), foeHp: rect(120, 7, '#b9483d', 21), foeRes: rect(120, 5, '#e2a83a', 21),
+    foeBack: rect(124, 13, '#000000a0', 20), foeHp: rect(120, 8, '#b9483d', 21),
     foeName: ctx.world.spawn({ x: 0, y: 0, text: { text: '', size: 20, color: '#f0e8d8', outline: { color: '#000000', width: 3 }, align: 'center' }, layer: 22 }),
     mist: stage.add('mist', { z: ROAD.mist + 0.5 }), soil: stage.add('soil', { visible: false }),
     tag: stage.add('tag', { x: -11.5, z: 55.5 }), own: [],
@@ -186,9 +186,14 @@ function figures(p: Play): void {
 async function pause(p: Play): Promise<void> {
   if (p.busy) return;
   p.busy = true;
-  const pick = await p.ctx.ui.dialog({ title: say(p.lang, 'paused'), text: say(p.lang, p.ctx.input.device === 'touch' ? 'touch' : 'keys'), buttons: [say(p.lang, 'resume'), say(p.lang, 'toTitle')], back: 0 });
+  let pick = 1;
+  // The middle button switches and the sheet comes again, so that one sees what it is set to.
+  while (pick === 1) pick = await p.ctx.ui.dialog({
+    title: say(p.lang, 'paused'),
+    buttons: [say(p.lang, 'resume'), say(p.lang, p.fight.immortal ? 'immortalOn' : 'immortalOff'), say(p.lang, 'toTitle')], back: 0,
+  }).then((i) => { if (i === 1) p.fight.immortal = !p.fight.immortal; return i; });
   p.busy = false; p.held = false;
-  if (pick === 1) p.ctx.goto('title');
+  if (pick === 2) p.ctx.goto('title');
 }
 
 async function tell(p: Play, title: string, text: string): Promise<void> {
@@ -251,6 +256,7 @@ function updatePlay(ctx: Ctx, dt: number): void {
     const onHero = n.on === h;
     if (n.what === 'hit') spark(p, n.on, 1.2 * SIZE[n.on.kind], 0.8);
     else if (n.what === 'deflected') { spark(p, h, 1.3, 1.5); banner(p, 'deflected', 0.7); ctx.platform.event('deflect'); }
+    else if (n.what === 'staggered') banner(p, 'staggered', 1.6);
     else if (n.what === 'parried') { spark(p, h, 1.3, 2); banner(p, 'parried', 1.6); ctx.platform.event('parry'); }
     else if (n.what === 'guarded') spark(p, n.by, 1.2 * SIZE[n.by.kind], 0.5);
     else if (n.what === 'broken') banner(p, onHero ? 'heroBroken' : 'broken', 2.2);
@@ -299,17 +305,16 @@ function updatePlay(ctx: Ctx, dt: number): void {
   // Bars and words.
   p.hp.set(h.hp / SORTS.hero.hp); p.stamina.set(Math.max(0, h.stamina) / 100);
   p.resolve.set(h.resolve / SORTS.hero.resolve); p.resolve.visible = h.resolve > 1;
-  p.info.set(`${say(lang, 'flasks')} ${h.flasks}    ${say(lang, 'soil')} ${h.soil}    ${say(lang, 'deaths')} ${fight.deaths}`);
+  p.info.set(`${say(lang, 'flasks')} ${h.flasks}    ${say(lang, 'soil')} ${h.soil}    ${say(lang, 'deaths')} ${fight.deaths}${fight.immortal ? '    ' + say(lang, 'immortal') : ''}`);
   if (p.bannerFor > 0) { p.bannerFor -= dt; p.banner.alpha = Math.min(1, Math.max(0, p.bannerFor * 2)); }
   if (p.helpFor > 0) { p.helpFor -= dt; if (p.helpFor <= 0) p.help.set(''); }
   const t = p.target, at = t ? p.stage.toScreen(t.x, 2.1 * SIZE[t.kind] + 0.35, t.z) : null, seen = !!t && !!at;
-  for (const one of [p.foeBack, p.foeHp, p.foeRes, p.foeName]) one.visible = seen;
+  for (const one of [p.foeBack, p.foeHp, p.foeName]) one.visible = seen;
   if (t && at) {
-    const s = SORTS[t.kind], life = Math.max(0, t.hp / s.hp), res = Math.min(1, t.resolve / s.resolve);
+    const s = SORTS[t.kind], life = Math.max(0, t.hp / s.hp);
     p.foeBack.x = at.x; p.foeBack.y = at.y;
-    p.foeHp.scaleX = life; p.foeHp.x = at.x - 60 * (1 - life); p.foeHp.y = at.y + 3;
-    p.foeRes.scaleX = res; p.foeRes.x = at.x - 60 * (1 - res); p.foeRes.y = at.y - 5;
-    p.foeName.x = at.x; p.foeName.y = at.y + 24;
+    p.foeHp.scaleX = life; p.foeHp.x = at.x - 60 * (1 - life); p.foeHp.y = at.y;
+    p.foeName.x = at.x; p.foeName.y = at.y + 22;
     p.foeName.setText(say(lang, t.kind) + (s.lives > 1 ? '  ' + '◆'.repeat(s.lives - t.life) : ''));
   }
 }
@@ -334,7 +339,7 @@ export default defineGame({
     move: { kind: 'stick', label: 'Move', keys: 'wasd' },
     cam: { kind: 'stick', label: 'View', keys: 'arrows', axes: 'horizontal' },
     cut: { kind: 'button', label: 'Cut', keys: ['KeyJ', 'Mouse0'] },
-    guard: { kind: 'button', label: 'Guard', keys: ['KeyK', 'Mouse2'] },
+    guard: { kind: 'button', label: 'Deflect', keys: ['Mouse2', 'KeyK'] },
     parry: { kind: 'button', label: 'Parry', keys: ['KeyL', 'KeyQ'] },
     roll: { kind: 'button', label: 'Roll', keys: ['Space'] },
     heal: { kind: 'button', label: 'Flask', keys: ['KeyR'] },
