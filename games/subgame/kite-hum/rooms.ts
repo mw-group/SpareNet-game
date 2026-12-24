@@ -93,7 +93,7 @@ export function writeScene(ctx: Ctx): void {
     s.panel(-296, -14, 560, 410, Z.thing + 2, PAPER); for (let c = 0; c < 6; c++) for (let r = 0; r < 8; r++) s.box(X0 + c * CW, Y0 + r * CH, CW - 6, CH - 6, r > 5 ? '#f3e2d8' : r % 2 ? '#eef2ec' : '#e6ece8', Z.thing + 3, 5);
     s.panel(-296, 232, 560, 56, Z.thing + 2, SLATE); s.text(-296, 232, s.say('draw'), s.lang === 'en' ? 24 : 26, INK, Z.thing + 3);
     const keep = (): void => { const i = g.own.findIndex((v) => v.name === o.name); if (i >= 0) g.own.splice(i, 1); g.own.unshift(JSON.parse(JSON.stringify(o)) as Own); g.own.length = Math.min(16, g.own.length); save(ctx); };
-    const field = ctx.ui.input({ anchor: 'center', dx: 300, dy: 272, width: 540, height: 62, size: 24, max: 120, color: INK, background: '#fffdf8', placeholder: s.say('enter'), onEnter: (v) => { const q = fromCode(v); if (q) { keep(); draft = q; hear(ctx, 'buy'); ctx.goto('write'); } else { hear(ctx, 'nope'); s.float(300, -200, s.say('wrong'), 28, AMBER); } } });
+    const field = ctx.ui.input({ anchor: 'center', dx: 300, dy: -256, width: 540, height: 62, size: 24, max: 120, color: INK, background: '#fffdf8', placeholder: s.say('enter'), onEnter: (v) => { const q = fromCode(v); if (q) { keep(); draft = q; hear(ctx, 'buy'); ctx.goto('write'); } else { hear(ctx, 'nope'); s.float(300, -200, s.say('wrong'), 28, AMBER); } } });
     const cells = (): void => { low.clear(); const l = o.lines[at]; notesOf(l).reduce((c, v) => { const a = low.add(s.box(X0 + (c + (v.units - 1) / 2) * CW, Y0 + (v.from - 1) * CH, v.units * CW - 14, CH - 14, INKS[KITES[o.kite].id], Z.thing + 4, 14)); a.alpha = 0.92; return c + v.units; }, 0); };
     const draw = (): void => {
       h.clear(); const ok = flyable(o), enough = o.lines.length >= 4;
