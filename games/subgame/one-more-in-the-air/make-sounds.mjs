@@ -1,0 +1,36 @@
+// node make-sounds.mjs : computes every sound of One More in the Air into assets/sfx.
+import { mkdirSync, writeFileSync } from 'node:fs';
+const RATE = 22050, dir = new URL('./assets/sfx/', import.meta.url), TAU = Math.PI * 2, { sin, exp, abs, min, max, round } = Math;
+mkdirSync(dir, { recursive: true });
+let seed = 11; const rnd = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 2147483648 - 1; };
+function write(name, v, peak) {
+  let top = 0; for (const s of v) top = max(top, abs(s));
+  const n = v.length, b = Buffer.alloc(44 + n * 2);
+  b.write('RIFF', 0); b.writeUInt32LE(36 + n * 2, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(RATE, 24); b.writeUInt32LE(RATE * 2, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(n * 2, 40);
+  for (let i = 0; i < n; i++) b.writeInt16LE(round((v[i] / top) * peak * 32000), 44 + i * 2);
+  writeFileSync(new URL(name + '.wav', dir), b);
+}
+const save = (name, seconds, fn, peak = 0.6) => { const n = round(seconds * RATE), v = new Float32Array(n); for (let i = 0; i < n; i++) { const t = i / RATE; v[i] = fn(t) * min(1, t / 0.002) * min(1, (seconds - t) / 0.03); } write(name, v, peak); };
+const low = (k) => { let a = 0, b = 0; return () => { a += (rnd() - a) * k; b += (a - b) * k; return b; }; };
+const hz = (n) => 220 * 2 ** (n / 12);
+/** A plucked string: a burst of noise that runs round a loop and grows softer. */
+function pluck(f, seconds, soft = 0.5) { const n = round(seconds * RATE), d = RATE / f, L = Math.floor(d), b = new Float32Array(L + 1), v = new Float32Array(n); let p = 0; for (let i = 0; i <= L; i++) { p += (rnd() - p) * soft; b[i] = p; } let k = 0, last = 0; for (let i = 0; i < n; i++) { const a = b[k], c = b[(k + 1) % (L + 1)], x = a + (c - a) * (1 - (d - L)); const y = (x + last) * 0.4985; last = x; b[k] = y; v[i] = a; k = (k + 1) % (L + 1); } return v; }
+const string = (f, seconds, soft) => { const v = pluck(f, seconds, soft); return (t) => v[min(v.length - 1, round(t * RATE))] ?? 0; };
+// Every thing has its own sound; together they are the drums of the show. All pitches belong to one chord row.
+const ping = (f, t, k, o = [1, 0.5, 0.25]) => o.reduce((s, v, i) => s + v * sin(TAU * f * (i + 1) * t), 0) * exp(-t * k);
+save('tap', 0.08, (t) => ping(660, t, 50), 0.22); save('no', 0.1, (t) => ping(180, t, 40), 0.25); { const n = low(0.7); save('beat', 0.07, (t) => n() * exp(-t * 70), 0.22); } save('catch', 0.09, (t) => sin(TAU * (240 - 500 * t) * t) * exp(-t * 40), 0.4);
+save('bass', 0.42, (t) => ping(hz(-17), t, 7, [1, 0.6, 0.35, 0.2]), 0.5);
+save('apple', 0.16, (t) => sin(TAU * (hz(-5) - 260 * t) * t) * exp(-t * 22) + 0.3 * rnd() * exp(-t * 180), 0.5); save('pan', 0.6, (t) => [1, 2.76, 5.4, 8.9].reduce((s, m, i) => s + (sin(TAU * hz(7) * m * t) / (i + 1)) * exp(-t * (6 + i * 5)), 0), 0.42); { const n = low(0.35); save('umbrella', 0.34, (t) => n() * 2 * sin(Math.PI * min(1, t / 0.34)) + 0.4 * ping(hz(0) * (1 + t), t, 9), 0.34); } save('clock', 0.34, (t) => ping(hz(19), t, 12) + 0.7 * ping(hz(24), max(0, t - 0.07), 14), 0.32);
+{ const n = low(0.6); save('fish', 0.26, (t) => (sin(TAU * (hz(4) + 500 * t) * t) + n()) * exp(-t * 18) + 0.6 * (t > 0.09 ? n() * exp(-(t - 0.09) * 30) : 0), 0.4); } { const n = low(0.12); save('pillow', 0.24, (t) => n() * 5 * exp(-t * 16), 0.45); } save('melon', 0.4, (t) => sin(TAU * (hz(-12) - 90 * t) * t) * exp(-t * 11) + 0.4 * sin(TAU * hz(-5) * t) * exp(-t * 20), 0.6);
+for (const [n, l] of [['high4', [12]], ['high5', [12, 16]], ['high6', [12, 16, 19]]]) save(n, 0.7, (t) => l.reduce((s, x) => s + ping(hz(x), t, 6, [1, 0.3, 0.1]), 0), 0.3);
+/** A crowd: many soft voices around one vowel. */
+const voices = (a, b, secs, n = 9) => { const l = Array.from({ length: n }, () => [1 + rnd() * 0.06, 0.05 * abs(rnd()), rnd() * 3, rnd() > 0 ? 1 : 2]); return (t) => l.reduce((s, [d, at, ph, o]) => { const u = t - at; if (u < 0) return s; const f = (a + (b - a) * min(1, u / secs)) * d * o; return s + (sin(TAU * f * u + ph) + 0.5 * sin(TAU * 2 * f * u) + 0.3 * sin(TAU * 3 * f * u)) * sin(Math.PI * min(1, u / secs)); }, 0); };
+save('ooh', 0.9, voices(220, 330, 0.85), 0.34); save('aww', 0.8, voices(300, 200, 0.75), 0.32); { const n = low(0.5); save('wave', 0.3, (t) => n() * sin((Math.PI * t) / 0.3), 0.3); }
+{ const l = Array.from({ length: 90 }, () => [abs(rnd()) * 1.9, 0.5 + 0.5 * abs(rnd())]), n = low(0.8); save('clap', 2.2, (t) => { const q = n(); return l.reduce((s, [a, v]) => s + (t < a ? 0 : q * v * exp(-(t - a) * 70)), 0) * (1 - t / 2.4); }, 0.5); } save('drop', 0.4, (t) => sin(TAU * (160 - 200 * t) * t) * exp(-t * 14) + 0.5 * (t > 0.16 ? sin(TAU * 130 * (t - 0.16)) * exp(-(t - 0.16) * 22) : 0) + 0.4 * rnd() * exp(-t * 60), 0.6);
+{ const all = (l) => (t) => l.reduce((s, [a, n]) => s + (t < a ? 0 : ping(hz(n), t - a, 5, [1, 0.4, 0.2])), 0); save('won', 1.6, all([[0, 4], [0.12, 7], [0.24, 12], [0.42, 16], [0.42, 19], [0.42, 24]]), 0.42); save('end', 1.2, all([[0, 7], [0.16, 4], [0.32, 0]]), 0.36); }
+const loop = (name, L, notes, peak, bed) => { const N = round(L * RATE), v = new Float32Array(N); for (const [at, f, len, vol, fn] of notes) { const o = round(at * RATE), c = round(len * RATE); for (let i = 0; i < c; i++) v[(o + i) % N] += fn(f, i / RATE, len) * vol; } if (bed) { const n = low(0.03), M = N * 0.2; for (let i = 0; i < N + M; i++) { const x = n() * bed, j = i % N, f = i >= N ? 1 - (i - N) / M : 1; v[j] += i >= N ? 0 : x * min(1, i / M) ; if (i >= N) v[j] += x * f; } } write(name, v, peak); };
+const vib = (f, t, len) => { let s = 0; for (const [m, a] of [[1, 1], [4, 0.28]]) s += a * sin(TAU * f * m * t); return s * exp(-t * 2.6) * (1 + 0.25 * sin(TAU * 5 * t)) * min(1, (len - t) / 0.1); }, walk = (f, t, len) => (sin(TAU * f * t) + 0.5 * sin(TAU * 2 * f * t) + 0.2 * sin(TAU * 3 * f * t)) * exp(-t * 4) * min(1, (len - t) / 0.05), brush = (_f, t) => rnd() * exp(-t * 26);
+// The street at night: a vibraphone and a walking bass. 16 bars of 1.76 s.
+{ const B = 0.44, notes = [], ch = [[0, 4, 7, 11], [9, 12, 16, 19], [2, 5, 9, 12], [7, 11, 14, 17]], mel = [[0, 16, 1.5], [2, 14, 0.5], [2.5, 11, 1], [4, 12, 2], [6.5, 16, 0.5], [7, 19, 1], [8, 17, 1.5], [10, 14, 1], [11, 12, 1], [12, 11, 2.5], [15, 7, 1]]; for (let k = 0; k < 4; k++) { const base = k * 16; for (let c = 0; c < 4; c++) { const r = ch[c][0] - 24 + (ch[c][0] > 6 ? -0 : 0); [0, ch[c][1] - ch[c][0], ch[c][2] - ch[c][0], ch[c][1] - ch[c][0]].forEach((d, i) => notes.push([(base + c * 4 + i) * B, hz(r + d), 0.42, 0.5, walk])); for (const x of ch[c].slice(1)) { notes.push([(base + c * 4 + 1.66) * B, hz(x), 0.9, 0.12, vib]); } for (let i = 0; i < 4; i++) { notes.push([(base + c * 4 + i) * B, 0, 0.1, 0.05, brush]); if (i % 2) notes.push([(base + c * 4 + i + 0.66) * B, 0, 0.08, 0.04, brush]); } } for (const [b, n, l] of mel) if (k !== 2 || b % 3 !== 0) notes.push([(base + b) * B, hz(n + (k === 1 ? (b > 12 ? 5 : 0) : 0)), l * B + 0.7, k === 2 ? 0.26 : 0.36, vib]); } loop('street', 64 * B, notes, 0.4); }
+// During a show only the city: far cars, a hum. The things play the tune.
+loop('night', 12, [[0, 55, 12, 0.02, (f, t) => sin(TAU * f * t)]], 0.16, 3);

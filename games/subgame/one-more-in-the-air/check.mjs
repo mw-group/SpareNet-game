@@ -1,0 +1,20 @@
+// node --experimental-transform-types check.mjs [--full] : the rules by hand, every place played by three kinds of people,
+// and the whole way from the station to the big square. With --full it prints the scores that should count as ten tenths.
+import { registerHooks } from 'node:module';
+registerHooks({ resolve: (n, c, next) => next(/^\.\/\w+$/.test(n) ? n + '.ts' : n, c) });
+const { PLACES, PEOPLE, REACH, Show, waves, perform, tenths, stay, regulars, dice, BEATS, ROWS } = await import('./juggle.ts');
+const bad = []; const is = (what, a, b) => { if (JSON.stringify(a) !== JSON.stringify(b)) bad.push(`${what}: ${JSON.stringify(a)} instead of ${JSON.stringify(b)}`); };
+// By hand: thrown three high, it is back three beats later; a taken row, a hat and a wrong height make it fall.
+{ const s = new Show([0, 0, 1], [false, false, false, false, false, true]); s.next(); is('pick', s.pick(), true); is('three high', s.toss(3), true); is('one apple', s.score, 1); s.next(); s.pick(); is('row two is taken', s.can(2), false); is('beat five is a hat', s.can(4), false); is('two up', s.toss(5), true); is('two apples', s.score, 5); s.next(); s.pick(1); is('no pan above four', s.can(6), false); is('pan', s.toss(2), true); s.next(); is('back in the hand', s.hand, 0); is('dropped', s.toss(1), false); is('one drop', [s.drops, s.ground], [1, [0]]); }
+for (let i = 0; i < PLACES.length; i++) { const w = waves(i); let run = 0; w.forEach((x, t) => { run = x ? run + 1 : 0; if (run > 3 || (x && t < 9)) bad.push('hats at place ' + (i + 1)); }); for (const k of PLACES[i].bag) if (!REACH[k]) bad.push('thing'); }
+const N = 160, mid = (l, q = 0.5) => l.slice().sort((a, b) => a - b)[Math.min(l.length - 1, Math.floor(l.length * q))], table = {}, d = dice(5), full = [];
+for (const name of ['weak', 'usual', 'good']) table[name] = PLACES.map((p, i) => { let best = null; for (let n = 1; n <= p.bag.length; n++) { const l = Array.from({ length: N }, () => perform(i, PEOPLE[name], n, d)); const m = mid(l.map((s) => s.score)); if (!best || m > best.m) best = { m, n, l: l.map((s) => s.score), drops: l.reduce((a, s) => a + s.drops, 0) / N }; } return best; });
+// Ten tenths: a little less than the best of many shows by people who hardly ever slip.
+const top = PLACES.map((p, i) => { let m = 0; for (let n = 3; n <= p.bag.length; n++) for (const far of [0, 3, 5, 7]) for (let r = 0; r < 40; r++) m = Math.max(m, perform(i, { slip: 0.012, far, see: 7 }, n, d).score); return m; });
+for (const m of top) full.push(Math.floor((m * 0.95) / 10) * 10);
+if (process.argv.includes('--full')) console.log('full', full.join(', '));
+console.log('place   hats  full   good        usual       weak   (tenths, things in the air, drops)');
+PLACES.forEach((p, i) => { const f = (n) => { const b = table[n][i]; return `${String(tenths(i, b.m)).padStart(2)} (${b.n}) ${b.drops.toFixed(1)}`; }; console.log(String(i + 1).padStart(2), '    ', String(waves(i).filter(Boolean).length).padStart(3), String(p.full).padStart(6), '  ', f('good'), '  ', f('usual'), '  ', f('weak')); if (top[i] < p.full) bad.push(`place ${i + 1}: nobody reaches ten tenths, best ${top[i] | 0} of ${p.full}`); });
+{ const l = [1, 2, 3, 4, 5, 6].map((n) => mid(Array.from({ length: 200 }, () => perform(6, PEOPLE.good, n, d).score)) | 0); console.log('place 7, good, one to six in the air:', l.join(' ')); }
+for (const name of ['weak', 'usual', 'good']) { const T = 200, by = PLACES.map(() => 0); let all = 0; for (let r = 0; r < T; r++) { let have = 0; PLACES.forEach((p, i) => { let shows = 0; const need = i === 13 ? 0 : p.need; do { shows++; const b = table[name][i], sc = b.l[Math.floor(d() * N)]; have += Math.min(12, stay(tenths(i, sc))) + regulars(shows); } while (have < need && shows < 60); have -= need; by[i] += shows / T; all += shows / T; }); } console.log(name.padEnd(6), 'shows', all.toFixed(1), 'minutes', ((all * (BEATS * 0.55 + 14)) / 60).toFixed(0), ' ', by.map((x) => x.toFixed(1)).join(' ')); }
+is('rows', ROWS, 7); console.log(bad.length ? bad.join('\n') : 'the hand is right'); process.exitCode = bad.length ? 1 : 0;

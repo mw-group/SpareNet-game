@@ -1,0 +1,177 @@
+{
+ "title": "One More in the Air",
+ "zh": "再多一个也接得住",
+ "game": "A street performer juggles with one hand. Every 0.55 seconds one thing lands and is thrown again; a show takes 45 seconds.",
+ "player": "Someone with a free minute whose head is full of the next seven beats.",
+ "mood": "A warm evening in a street full of neon signs. Swing, not noise.",
+ "music": [
+  {
+   "name": "street",
+   "seconds": 28,
+   "what": "On the first page, in the street and never during a show: a small night band, slow swing. Closes without a seam.",
+   "zh": "夜里的街"
+  },
+  {
+   "name": "night",
+   "seconds": 12,
+   "what": "Not music: the city far away, very quiet. During a show the thrown things are the drums and the tune, so nothing here may have a beat or a pitch.",
+   "zh": "远处的城市"
+  }
+ ],
+ "effects": [
+  {
+   "name": "apple",
+   "seconds": 0.16,
+   "often": "nearly every beat",
+   "what": "An apple is thrown. Dull and round, the heart beat of the show. The game plays it a little higher for higher rows.",
+   "zh": "抛苹果"
+  },
+  {
+   "name": "pan",
+   "seconds": 0.6,
+   "often": "every few beats",
+   "what": "A pan is thrown: a clear ringing hit.",
+   "zh": "抛平底锅"
+  },
+  {
+   "name": "umbrella",
+   "seconds": 0.34,
+   "often": "every few beats",
+   "what": "An umbrella is thrown: a flap of cloth and air.",
+   "zh": "抛雨伞"
+  },
+  {
+   "name": "clock",
+   "seconds": 0.34,
+   "often": "every few beats",
+   "what": "An alarm clock is thrown: one short bright ring.",
+   "zh": "抛闹钟"
+  },
+  {
+   "name": "fish",
+   "seconds": 0.26,
+   "often": "every few beats",
+   "what": "A fish is thrown: wet, a flick of the tail.",
+   "zh": "抛鱼"
+  },
+  {
+   "name": "pillow",
+   "seconds": 0.24,
+   "often": "every few beats",
+   "what": "A pillow is thrown: soft, almost only air.",
+   "zh": "抛枕头"
+  },
+  {
+   "name": "melon",
+   "seconds": 0.4,
+   "often": "every few beats",
+   "what": "A watermelon is thrown: deep, hollow, full.",
+   "zh": "抛西瓜"
+  },
+  {
+   "name": "beat",
+   "seconds": 0.07,
+   "often": "every 0.55 seconds",
+   "what": "The beat, three of four: a brush on a drum, very quiet.",
+   "zh": "拍子"
+  },
+  {
+   "name": "bass",
+   "seconds": 0.42,
+   "often": "every 2.2 seconds",
+   "what": "The first beat of four: one low note.",
+   "zh": "四拍的头一拍"
+  },
+  {
+   "name": "catch",
+   "seconds": 0.09,
+   "often": "nearly every beat",
+   "what": "Something lands in the palm.",
+   "zh": "落进手里"
+  },
+  {
+   "name": "high4",
+   "seconds": 0.7,
+   "often": "with a throw while four things are in the air",
+   "what": "One soft high note over the throw. With high5 and high6 it grows into a chord.",
+   "zh": "空中四样"
+  },
+  {
+   "name": "high5",
+   "seconds": 0.7,
+   "often": "with a throw while five things are in the air",
+   "what": "Two notes.",
+   "zh": "空中五样"
+  },
+  {
+   "name": "high6",
+   "seconds": 0.7,
+   "often": "seldom",
+   "what": "Three notes, shining.",
+   "zh": "空中六样"
+  },
+  {
+   "name": "wave",
+   "seconds": 0.3,
+   "often": "a few times a show",
+   "what": "The hat is waved.",
+   "zh": "挥帽子"
+  },
+  {
+   "name": "drop",
+   "seconds": 0.4,
+   "often": "up to three times a show",
+   "what": "Something falls on the pavement and rolls a little.",
+   "zh": "掉了"
+  },
+  {
+   "name": "aww",
+   "seconds": 0.8,
+   "often": "with drop",
+   "what": "A small crowd is sorry with him, warm, never mocking.",
+   "zh": "哎呀"
+  },
+  {
+   "name": "ooh",
+   "seconds": 0.9,
+   "often": "one to three times a show",
+   "what": "The crowd draws in its breath: four, five, six in the air.",
+   "zh": "哇"
+  },
+  {
+   "name": "clap",
+   "seconds": 2.2,
+   "often": "once a show",
+   "what": "Clapping of about fifteen people in a street.",
+   "zh": "鼓掌"
+  },
+  {
+   "name": "won",
+   "seconds": 1.6,
+   "often": "once a show",
+   "what": "Many people stay.",
+   "zh": "演得好"
+  },
+  {
+   "name": "end",
+   "seconds": 1.2,
+   "often": "once a show",
+   "what": "A few people stay. Friendly, it was only an evening.",
+   "zh": "演得一般"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.08,
+   "often": "on every button",
+   "what": "A button.",
+   "zh": "按钮"
+  },
+  {
+   "name": "no",
+   "seconds": 0.1,
+   "often": "now and then",
+   "what": "This row does not take it. Dull, short, no scolding.",
+   "zh": "这格不行"
+  }
+ ]
+}

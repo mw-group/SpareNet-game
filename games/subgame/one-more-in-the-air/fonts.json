@@ -1,0 +1,50 @@
+{
+ "title": {
+  "from": "rampart",
+  "to": "fonts/title.ttf",
+  "files": [
+   "words.ts"
+  ]
+ },
+ "title-en": {
+  "from": "lilita",
+  "to": "fonts/title-en.ttf",
+  "files": [
+   "words.ts"
+  ]
+ },
+ "title-zh": {
+  "from": "mashanzheng",
+  "to": "fonts/title-zh.ttf",
+  "files": [
+   "words.ts"
+  ]
+ },
+ "text": {
+  "from": "rocknroll",
+  "to": "fonts/text.ttf",
+  "files": [
+   "words.ts",
+   "main.ts",
+   "play.ts"
+  ],
+  "extra": "×“”"
+ },
+ "text-zh": {
+  "from": "notosanssc",
+  "to": "fonts/text-zh.ttf",
+  "files": [
+   "words.ts",
+   "main.ts",
+   "play.ts"
+  ],
+  "weight": 700,
+  "extra": "×“”"
+ },
+ "num": {
+  "from": "lilita",
+  "to": "fonts/num.ttf",
+  "files": [],
+  "text": "0123456789+-/× of10"
+ }
+}

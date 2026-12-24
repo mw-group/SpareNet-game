@@ -1,0 +1,122 @@
+{
+ "en": {
+  "goal": "Juggle with one hand for three quarters of a minute. The more things are in the air, the more every throw is worth, and the more people stay to watch.",
+  "steps": [
+   "Once a beat one thing lands in your hand. Tap a lit row to throw it that high: from row 3 it comes back in 3 beats.",
+   "Two things never fit in one row. Where a hat comes down the hand is busy waving and cannot catch.",
+   "With an empty hand a tap on a row sends the next thing up from the ground. Pans, umbrellas, fish and melons only go to certain rows.",
+   "The show ends after 45 seconds or three drops. People stay and walk along; with enough of them you can move to the next of fourteen places."
+  ],
+  "controls": [
+   {
+    "input": "Tap or click a row",
+    "does": "Throw that high"
+   },
+   {
+    "input": "1 to 7",
+    "does": "Throw that high"
+   },
+   {
+    "input": "Up, down and Space",
+    "does": "Move the yellow mark, throw there"
+   },
+   {
+    "input": "Left, right, or tap the things at the bottom",
+    "does": "Choose what goes up next"
+   },
+   {
+    "input": "Gamepad",
+    "does": "Stick moves the mark, A throws, X chooses the next thing, Start pauses"
+   },
+   {
+    "input": "Esc or P",
+    "does": "Pause"
+   }
+  ],
+  "tips": [
+   "Without a tap a thing goes to the yellow mark. Put it on a good row and you have time to look ahead.",
+   "Keep the near rows free for the pan and the melon.",
+   "The hats come at the same moments every time you play a place."
+  ]
+ },
+ "ja": {
+  "goal": "片手だけのジャグリング、四十五秒。空中に多いほど一投の点が高くなり、見ている人も残ってくれる。",
+  "steps": [
+   "一拍に一つ、手に落ちてくる。光っている段をタップすると、その高さまで飛ぶ。3段目なら3拍あとに帰ってくる。",
+   "同じ段に二つは入らない。帽子が落ちてくる拍は、手をふるので取れない。",
+   "手が空いたときに段をタップすると、足もとの次の一つが飛ぶ。フライパン・かさ・さかな・すいかなどは、行ける段がきまっている。",
+   "四十五秒たつか、三つ落とすと、おしまい。残ってくれた人がついてくる。人がそろうと、十四か所の次の場所へ。"
+  ],
+  "controls": [
+   {
+    "input": "段をタップ・クリック",
+    "does": "その高さに投げる"
+   },
+   {
+    "input": "1〜7",
+    "does": "その高さに投げる"
+   },
+   {
+    "input": "↑ ↓ とスペース",
+    "does": "黄色い印を動かして、そこに投げる"
+   },
+   {
+    "input": "← →、または下の物をタップ",
+    "does": "次に投げる物をえらぶ"
+   },
+   {
+    "input": "ゲームパッド",
+    "does": "スティックで印、A で投げる、X で次の物、Start で一時停止"
+   },
+   {
+    "input": "Esc・P",
+    "does": "一時停止"
+   }
+  ],
+  "tips": [
+   "タップしなければ、黄色い印の段へ飛ぶ。いい段に置いておけば、先を見るひまができる。",
+   "近い段は、フライパンとすいかにあけておく。",
+   "帽子が来る拍は、場所ごとにいつも同じ。"
+  ]
+ },
+ "zh": {
+  "goal": "只用一只手抛接，一场四十五秒。空中的东西越多，每一抛越值钱，留下来看的人也越多。",
+  "steps": [
+   "每一拍有一样东西落进手里。点一格亮着的，就抛那么高：第 3 格，3 拍后回来。",
+   "一格只放得下一样。帽子落下来的那一拍，手在挥，接不了东西。",
+   "手空着时点一格，就把脚边的下一样抛上去。平底锅、雨伞、鱼、西瓜这些，各有各肯去的格子。",
+   "四十五秒到了，或者掉了三样，就收摊。留下来的人跟着你走，人够了就去下一处，一共十四处。"
+  ],
+  "controls": [
+   {
+    "input": "点一格",
+    "does": "抛那么高"
+   },
+   {
+    "input": "数字键 1 到 7",
+    "does": "抛那么高"
+   },
+   {
+    "input": "↑ ↓ 和空格",
+    "does": "移动黄色记号，抛到那一格"
+   },
+   {
+    "input": "← →，或者点最下面的东西",
+    "does": "挑下一样抛什么"
+   },
+   {
+    "input": "手柄",
+    "does": "摇杆移动记号，A 抛，X 换下一样，Start 暂停"
+   },
+   {
+    "input": "Esc 或 P",
+    "does": "暂停"
+   }
+  ],
+  "tips": [
+   "不点的话，东西会飞到黄色记号那一格。先把记号放好，就有工夫往前看。",
+   "近的几格留给锅和西瓜。",
+   "每个地方，帽子来的拍子每次都一样，可以记住。"
+  ]
+ }
+}
