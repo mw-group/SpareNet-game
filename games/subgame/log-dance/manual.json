@@ -1,0 +1,110 @@
+{
+ "en": {
+  "goal": "Two people stand on one floating log. Every beat both choose at the same time. Whoever loses all six steps of steadiness falls in; two rounds win the match.",
+  "steps": [
+   "Each beat choose Stomp, Ride or Dig. Stomp beats Ride, Ride beats Dig, Dig beats Stomp. Choosing nothing means Ride.",
+   "Stomping makes the log faster, riding slows it a little, digging slows it a lot. The faster it is, the more a wobble costs: the drops at the top show how much.",
+   "Every rival has a habit. The strip at the bottom shows what both of you did: the upper row is you.",
+   "A win hangs the rival's hat on your wall. Swap hats for sandals, spiked boots or a pole, and win the hats back whenever you like."
+  ],
+  "controls": [
+   {
+    "input": "The three big buttons",
+    "does": "Stomp, Ride, Dig"
+   },
+   {
+    "input": "W S X, or up, right, down",
+    "does": "Stomp, Ride, Dig"
+   },
+   {
+    "input": "Two players",
+    "does": "Left buttons or W S X against right buttons or the arrows, or a gamepad each"
+   },
+   {
+    "input": "Gamepad",
+    "does": "Y stomps, B rides, A digs; Start pauses"
+   },
+   {
+    "input": "Esc or P",
+    "does": "Pause; a slower beat can be switched on there"
+   }
+  ],
+  "tips": [
+   "You can change your mind until the beat comes.",
+   "Ahead? Slow the log down. Behind? Make it fast, one hit can turn it round.",
+   "After three lost matches the girl on the bank whispers the habit to you."
+  ]
+ },
+ "ja": {
+  "goal": "川にうかぶ一本の丸太に、ふたりで乗る。拍ごとに同時にえらび、ふんばり六つを先になくしたほうが水の中。二本とったら勝ち。",
+  "steps": [
+   "拍ごとに「ふむ」「のる」「とめる」から一つ。「ふむ」は「のる」に、「のる」は「とめる」に、「とめる」は「ふむ」に勝つ。えらばなければ「のる」。",
+   "ふむと丸太は速くなり、のるとすこし、とめるとぐっと遅くなる。速いほど、よろけたときに重い。上のしずくがその重さ。",
+   "相手にはそれぞれ、くせがある。下のならびが、ふたりの出した手。上の段が自分。",
+   "勝つと、相手のぼうしが壁にかかる。ぼうしは、ぞうり・スパイク靴・長い竿ととりかえられる。返したぼうしは、また勝てばもどる。"
+  ],
+  "controls": [
+   {
+    "input": "大きな三つのボタン",
+    "does": "ふむ・のる・とめる"
+   },
+   {
+    "input": "W・S・X、または ↑ → ↓",
+    "does": "ふむ・のる・とめる"
+   },
+   {
+    "input": "ふたりのとき",
+    "does": "左のボタンか W・S・X、右のボタンか矢印。ゲームパッドを一つずつでもよい"
+   },
+   {
+    "input": "ゲームパッド",
+    "does": "Y でふむ、B でのる、A でとめる、Start で一時停止"
+   },
+   {
+    "input": "Esc・P",
+    "does": "一時停止（ゆっくり拍子にもできる）"
+   }
+  ],
+  "tips": [
+   "拍が来るまでは、何度でも変えられる。",
+   "勝っているなら遅く。負けているなら速く。一発でひっくりかえる。",
+   "三試合つづけて負けると、岸の女の子がくせを教えてくれる。"
+  ]
+ },
+ "zh": {
+  "goal": "河上漂着一根木头，两个人站在上面。每一拍同时选一手，谁先把六格稳当丢光谁落水，先赢两局的人赢。",
+  "steps": [
+   "每拍从踩、稳、刹里选一样：踩赢稳，稳赢刹，刹赢踩。不选就是稳。",
+   "踩会让木头转快，稳会慢一点，刹会慢很多。转得越快，晃一次丢得越多，最上面的水滴就是现在要丢几格。",
+   "每个对手都有自己的习惯。最下面一条记着两个人出过什么，上面一排是你。",
+   "赢了，他的帽子挂到你墙上。帽子能换草鞋、铁钉靴和长竿；还出去的帽子，再赢他一次就回来。"
+  ],
+  "controls": [
+   {
+    "input": "三个大按钮",
+    "does": "踩、稳、刹"
+   },
+   {
+    "input": "W、S、X，或者 ↑ → ↓",
+    "does": "踩、稳、刹"
+   },
+   {
+    "input": "两个人时",
+    "does": "左边按钮或 W、S、X，对右边按钮或方向键；也可以一人一只手柄"
+   },
+   {
+    "input": "手柄",
+    "does": "Y 踩，B 稳，A 刹，Start 暂停"
+   },
+   {
+    "input": "Esc 或 P",
+    "does": "暂停，里面可以换成慢拍"
+   }
+  ],
+  "tips": [
+   "拍子没到以前，随时可以改主意。",
+   "占上风就让木头慢下来；落下风就让它快，一下能翻过来。",
+   "连输三场，岸上的小姑娘会悄悄告诉你他的习惯。"
+  ]
+ }
+}

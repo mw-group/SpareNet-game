@@ -1,0 +1,107 @@
+{
+ "title": "Last One Dry",
+ "zh": "谁先落水",
+ "game": "A duel on a floating log: once a second both choose one of three moves; whoever wobbles too often falls into the river. A round takes about a quarter of a minute.",
+ "player": "Alone against sixteen people with habits, or two at one screen, laughing.",
+ "mood": "A village fair at the river, from early morning into the night. Loud people, slow water.",
+ "music": [
+  {
+   "name": "mouth",
+   "seconds": 26,
+   "what": "On the first page and in the hut, never during a round: somebody on the bank plays a simple happy tune, a bit off. Closes without a seam.",
+   "zh": "岸上有人吹的小曲"
+  },
+  {
+   "name": "river",
+   "seconds": 12,
+   "what": "Not music: the river and the log turning in it, wood on water. During a round it must leave room for the beat.",
+   "zh": "河水和木头"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tick",
+   "seconds": 0.07,
+   "often": "twice a second during a round",
+   "what": "The beat. Quiet and dry; it must never tire and never cover the three moves.",
+   "zh": "拍子"
+  },
+  {
+   "name": "stomp",
+   "seconds": 0.26,
+   "often": "every few seconds",
+   "what": "A boot stamps on wet wood: low, short, strong.",
+   "zh": "踩"
+  },
+  {
+   "name": "ride",
+   "seconds": 0.3,
+   "often": "every few seconds",
+   "what": "Quick small steps along with the turning log: light, bright.",
+   "zh": "稳"
+  },
+  {
+   "name": "dig",
+   "seconds": 0.36,
+   "often": "every few seconds",
+   "what": "A heel scrapes and stops the log: a falling creak. The three moves must be told apart with closed eyes; the rival uses the same sounds a little lower.",
+   "zh": "刹"
+  },
+  {
+   "name": "wobble",
+   "seconds": 0.34,
+   "often": "every few seconds",
+   "what": "Someone nearly loses his balance. Funny, not alarming.",
+   "zh": "晃一下"
+  },
+  {
+   "name": "save",
+   "seconds": 0.42,
+   "often": "now and then",
+   "what": "Saved in the last moment by sandals, spikes, pole or by clinging to the log.",
+   "zh": "撑住了"
+  },
+  {
+   "name": "splash",
+   "seconds": 0.95,
+   "often": "once a round",
+   "what": "A grown person falls into the river. The best moment: big, round, funny.",
+   "zh": "落水"
+  },
+  {
+   "name": "plop",
+   "seconds": 0.2,
+   "often": "once a round",
+   "what": "The hat lands on the water, a moment after everything else.",
+   "zh": "帽子落在水上"
+  },
+  {
+   "name": "hop",
+   "seconds": 0.24,
+   "often": "once a round",
+   "what": "Both hop on to the log.",
+   "zh": "上木头"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.06,
+   "often": "on every button and every choice",
+   "what": "A button. The same for all three moves, so that a second player hears nothing from it.",
+   "zh": "按钮"
+  },
+  {
+   "name": "won",
+   "seconds": 1.5,
+   "often": "once a match",
+   "what": "You are dry and he is not. Short and cheeky.",
+   "zh": "赢了"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.4,
+   "often": "once a match",
+   "what": "You are wet. A sigh with a smile.",
+   "zh": "输了"
+  }
+ ]
+}

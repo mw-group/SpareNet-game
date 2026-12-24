@@ -1,0 +1,2804 @@
+{
+ "style": "Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+ "items": [
+  {
+   "name": "p0-full",
+   "file": "assets/img/p0-full.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, standing at ease, arms hanging; a very tall, broad young man, green cap, yellow plaid shirt with braces, blue trousers, big brown beard. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p0-arms",
+   "file": "assets/img/p0-arms.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, both arms stretched out to keep the balance; a very tall, broad young man, green cap, yellow plaid shirt with braces, blue trousers, big brown beard. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p0-one",
+   "file": "assets/img/p0-one.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, on one leg, arms out, mouth open; a very tall, broad young man, green cap, yellow plaid shirt with braces, blue trousers, big brown beard. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p0-mill-0",
+   "file": "assets/img/p0-mill-0.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, falling backwards on one leg, eyes wide, one arm high, first picture of the arms going round; a very tall, broad young man, green cap, yellow plaid shirt with braces, blue trousers, big brown beard. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p0-mill-1",
+   "file": "assets/img/p0-mill-1.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, the same with the other arm high; a very tall, broad young man, green cap, yellow plaid shirt with braces, blue trousers, big brown beard. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p0-stomp",
+   "file": "assets/img/p0-stomp.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, one knee lifted high, about to stamp down, grinning; a very tall, broad young man, green cap, yellow plaid shirt with braces, blue trousers, big brown beard. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p0-ride",
+   "file": "assets/img/p0-ride.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, knees bent, arms a little out, going along with the log; a very tall, broad young man, green cap, yellow plaid shirt with braces, blue trousers, big brown beard. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p0-dig",
+   "file": "assets/img/p0-dig.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, leaning far back, front leg stretched out, heel dug into the wood; a very tall, broad young man, green cap, yellow plaid shirt with braces, blue trousers, big brown beard. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p0-fall",
+   "file": "assets/img/p0-fall.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, in the air, lying backwards, legs up, without the hat; a very tall, broad young man, green cap, yellow plaid shirt with braces, blue trousers, big brown beard. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p0-cheer",
+   "file": "assets/img/p0-cheer.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, both arms up, laughing; a very tall, broad young man, green cap, yellow plaid shirt with braces, blue trousers, big brown beard. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "hat-0",
+   "file": "assets/img/hat-0.png",
+   "size": [
+    120,
+    88
+   ],
+   "prompt": "Only the hat of this person: broad young man, green cap, yellow plaid shirt with braces, blue trousers, big brown beard. Seen from the side, nothing else. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "wet-0",
+   "file": "assets/img/wet-0.png",
+   "size": [
+    160,
+    120
+   ],
+   "prompt": "Head and one lifted hand looking out of the water, wet hair standing up, no hat; a wave line below. The person is: a very tall, broad young man, green cap, yellow plaid shirt with braces, blue trousers, big brown beard. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p1-full",
+   "file": "assets/img/p1-full.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, standing at ease, arms hanging; a sleepy old man, blue night cap with a pompom, grey shirt, white beard. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p1-arms",
+   "file": "assets/img/p1-arms.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, both arms stretched out to keep the balance; a sleepy old man, blue night cap with a pompom, grey shirt, white beard. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p1-one",
+   "file": "assets/img/p1-one.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, on one leg, arms out, mouth open; a sleepy old man, blue night cap with a pompom, grey shirt, white beard. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p1-mill-0",
+   "file": "assets/img/p1-mill-0.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, falling backwards on one leg, eyes wide, one arm high, first picture of the arms going round; a sleepy old man, blue night cap with a pompom, grey shirt, white beard. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p1-mill-1",
+   "file": "assets/img/p1-mill-1.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, the same with the other arm high; a sleepy old man, blue night cap with a pompom, grey shirt, white beard. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p1-stomp",
+   "file": "assets/img/p1-stomp.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, one knee lifted high, about to stamp down, grinning; a sleepy old man, blue night cap with a pompom, grey shirt, white beard. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p1-ride",
+   "file": "assets/img/p1-ride.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, knees bent, arms a little out, going along with the log; a sleepy old man, blue night cap with a pompom, grey shirt, white beard. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p1-dig",
+   "file": "assets/img/p1-dig.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, leaning far back, front leg stretched out, heel dug into the wood; a sleepy old man, blue night cap with a pompom, grey shirt, white beard. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p1-fall",
+   "file": "assets/img/p1-fall.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, in the air, lying backwards, legs up, without the hat; a sleepy old man, blue night cap with a pompom, grey shirt, white beard. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p1-cheer",
+   "file": "assets/img/p1-cheer.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, both arms up, laughing; a sleepy old man, blue night cap with a pompom, grey shirt, white beard. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "hat-1",
+   "file": "assets/img/hat-1.png",
+   "size": [
+    120,
+    88
+   ],
+   "prompt": "Only the hat of this person: blue night cap with a pompom, grey shirt, white beard. Seen from the side, nothing else. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "wet-1",
+   "file": "assets/img/wet-1.png",
+   "size": [
+    160,
+    120
+   ],
+   "prompt": "Head and one lifted hand looking out of the water, wet hair standing up, no hat; a wave line below. The person is: a sleepy old man, blue night cap with a pompom, grey shirt, white beard. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p2-full",
+   "file": "assets/img/p2-full.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, standing at ease, arms hanging; a broad baker woman, white baker's hat, white apron over a wine red dress. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p2-arms",
+   "file": "assets/img/p2-arms.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, both arms stretched out to keep the balance; a broad baker woman, white baker's hat, white apron over a wine red dress. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p2-one",
+   "file": "assets/img/p2-one.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, on one leg, arms out, mouth open; a broad baker woman, white baker's hat, white apron over a wine red dress. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p2-mill-0",
+   "file": "assets/img/p2-mill-0.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, falling backwards on one leg, eyes wide, one arm high, first picture of the arms going round; a broad baker woman, white baker's hat, white apron over a wine red dress. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p2-mill-1",
+   "file": "assets/img/p2-mill-1.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, the same with the other arm high; a broad baker woman, white baker's hat, white apron over a wine red dress. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p2-stomp",
+   "file": "assets/img/p2-stomp.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, one knee lifted high, about to stamp down, grinning; a broad baker woman, white baker's hat, white apron over a wine red dress. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p2-ride",
+   "file": "assets/img/p2-ride.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, knees bent, arms a little out, going along with the log; a broad baker woman, white baker's hat, white apron over a wine red dress. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p2-dig",
+   "file": "assets/img/p2-dig.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, leaning far back, front leg stretched out, heel dug into the wood; a broad baker woman, white baker's hat, white apron over a wine red dress. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p2-fall",
+   "file": "assets/img/p2-fall.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, in the air, lying backwards, legs up, without the hat; a broad baker woman, white baker's hat, white apron over a wine red dress. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p2-cheer",
+   "file": "assets/img/p2-cheer.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, both arms up, laughing; a broad baker woman, white baker's hat, white apron over a wine red dress. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "hat-2",
+   "file": "assets/img/hat-2.png",
+   "size": [
+    120,
+    88
+   ],
+   "prompt": "Only the hat of this person: white baker's hat, white apron over a wine red dress. Seen from the side, nothing else. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "wet-2",
+   "file": "assets/img/wet-2.png",
+   "size": [
+    160,
+    120
+   ],
+   "prompt": "Head and one lifted hand looking out of the water, wet hair standing up, no hat; a wave line below. The person is: a broad baker woman, white baker's hat, white apron over a wine red dress. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p3-full",
+   "file": "assets/img/p3-full.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, standing at ease, arms hanging; a small timid girl with a green hood. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p3-arms",
+   "file": "assets/img/p3-arms.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, both arms stretched out to keep the balance; a small timid girl with a green hood. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p3-one",
+   "file": "assets/img/p3-one.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, on one leg, arms out, mouth open; a small timid girl with a green hood. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p3-mill-0",
+   "file": "assets/img/p3-mill-0.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, falling backwards on one leg, eyes wide, one arm high, first picture of the arms going round; a small timid girl with a green hood. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p3-mill-1",
+   "file": "assets/img/p3-mill-1.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, the same with the other arm high; a small timid girl with a green hood. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p3-stomp",
+   "file": "assets/img/p3-stomp.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, one knee lifted high, about to stamp down, grinning; a small timid girl with a green hood. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p3-ride",
+   "file": "assets/img/p3-ride.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, knees bent, arms a little out, going along with the log; a small timid girl with a green hood. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p3-dig",
+   "file": "assets/img/p3-dig.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, leaning far back, front leg stretched out, heel dug into the wood; a small timid girl with a green hood. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p3-fall",
+   "file": "assets/img/p3-fall.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, in the air, lying backwards, legs up, without the hat; a small timid girl with a green hood. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p3-cheer",
+   "file": "assets/img/p3-cheer.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, both arms up, laughing; a small timid girl with a green hood. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "hat-3",
+   "file": "assets/img/hat-3.png",
+   "size": [
+    120,
+    88
+   ],
+   "prompt": "Only the hat of this person: a small timid girl with a green hood. Seen from the side, nothing else. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "wet-3",
+   "file": "assets/img/wet-3.png",
+   "size": [
+    160,
+    120
+   ],
+   "prompt": "Head and one lifted hand looking out of the water, wet hair standing up, no hat; a wave line below. The person is: a small timid girl with a green hood. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p4-full",
+   "file": "assets/img/p4-full.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, standing at ease, arms hanging; a slim man, red beret, red and white striped shirt. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p4-arms",
+   "file": "assets/img/p4-arms.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, both arms stretched out to keep the balance; a slim man, red beret, red and white striped shirt. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p4-one",
+   "file": "assets/img/p4-one.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, on one leg, arms out, mouth open; a slim man, red beret, red and white striped shirt. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p4-mill-0",
+   "file": "assets/img/p4-mill-0.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, falling backwards on one leg, eyes wide, one arm high, first picture of the arms going round; a slim man, red beret, red and white striped shirt. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p4-mill-1",
+   "file": "assets/img/p4-mill-1.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, the same with the other arm high; a slim man, red beret, red and white striped shirt. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p4-stomp",
+   "file": "assets/img/p4-stomp.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, one knee lifted high, about to stamp down, grinning; a slim man, red beret, red and white striped shirt. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p4-ride",
+   "file": "assets/img/p4-ride.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, knees bent, arms a little out, going along with the log; a slim man, red beret, red and white striped shirt. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p4-dig",
+   "file": "assets/img/p4-dig.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, leaning far back, front leg stretched out, heel dug into the wood; a slim man, red beret, red and white striped shirt. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p4-fall",
+   "file": "assets/img/p4-fall.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, in the air, lying backwards, legs up, without the hat; a slim man, red beret, red and white striped shirt. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p4-cheer",
+   "file": "assets/img/p4-cheer.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, both arms up, laughing; a slim man, red beret, red and white striped shirt. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "hat-4",
+   "file": "assets/img/hat-4.png",
+   "size": [
+    120,
+    88
+   ],
+   "prompt": "Only the hat of this person: red beret, red and white striped shirt. Seen from the side, nothing else. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "wet-4",
+   "file": "assets/img/wet-4.png",
+   "size": [
+    160,
+    120
+   ],
+   "prompt": "Head and one lifted hand looking out of the water, wet hair standing up, no hat; a wave line below. The person is: a slim man, red beret, red and white striped shirt. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p5-full",
+   "file": "assets/img/p5-full.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, standing at ease, arms hanging; a stout boatman, white sailor's cap with a blue band, moustache. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p5-arms",
+   "file": "assets/img/p5-arms.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, both arms stretched out to keep the balance; a stout boatman, white sailor's cap with a blue band, moustache. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p5-one",
+   "file": "assets/img/p5-one.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, on one leg, arms out, mouth open; a stout boatman, white sailor's cap with a blue band, moustache. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p5-mill-0",
+   "file": "assets/img/p5-mill-0.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, falling backwards on one leg, eyes wide, one arm high, first picture of the arms going round; a stout boatman, white sailor's cap with a blue band, moustache. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p5-mill-1",
+   "file": "assets/img/p5-mill-1.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, the same with the other arm high; a stout boatman, white sailor's cap with a blue band, moustache. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p5-stomp",
+   "file": "assets/img/p5-stomp.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, one knee lifted high, about to stamp down, grinning; a stout boatman, white sailor's cap with a blue band, moustache. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p5-ride",
+   "file": "assets/img/p5-ride.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, knees bent, arms a little out, going along with the log; a stout boatman, white sailor's cap with a blue band, moustache. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p5-dig",
+   "file": "assets/img/p5-dig.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, leaning far back, front leg stretched out, heel dug into the wood; a stout boatman, white sailor's cap with a blue band, moustache. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p5-fall",
+   "file": "assets/img/p5-fall.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, in the air, lying backwards, legs up, without the hat; a stout boatman, white sailor's cap with a blue band, moustache. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p5-cheer",
+   "file": "assets/img/p5-cheer.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, both arms up, laughing; a stout boatman, white sailor's cap with a blue band, moustache. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "hat-5",
+   "file": "assets/img/hat-5.png",
+   "size": [
+    120,
+    88
+   ],
+   "prompt": "Only the hat of this person: white sailor's cap with a blue band, moustache. Seen from the side, nothing else. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "wet-5",
+   "file": "assets/img/wet-5.png",
+   "size": [
+    160,
+    120
+   ],
+   "prompt": "Head and one lifted hand looking out of the water, wet hair standing up, no hat; a wave line below. The person is: a stout boatman, white sailor's cap with a blue band, moustache. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p6-full",
+   "file": "assets/img/p6-full.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, standing at ease, arms hanging; a smith with a red head band, bare strong arms, leather apron. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p6-arms",
+   "file": "assets/img/p6-arms.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, both arms stretched out to keep the balance; a smith with a red head band, bare strong arms, leather apron. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p6-one",
+   "file": "assets/img/p6-one.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, on one leg, arms out, mouth open; a smith with a red head band, bare strong arms, leather apron. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p6-mill-0",
+   "file": "assets/img/p6-mill-0.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, falling backwards on one leg, eyes wide, one arm high, first picture of the arms going round; a smith with a red head band, bare strong arms, leather apron. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p6-mill-1",
+   "file": "assets/img/p6-mill-1.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, the same with the other arm high; a smith with a red head band, bare strong arms, leather apron. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p6-stomp",
+   "file": "assets/img/p6-stomp.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, one knee lifted high, about to stamp down, grinning; a smith with a red head band, bare strong arms, leather apron. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p6-ride",
+   "file": "assets/img/p6-ride.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, knees bent, arms a little out, going along with the log; a smith with a red head band, bare strong arms, leather apron. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p6-dig",
+   "file": "assets/img/p6-dig.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, leaning far back, front leg stretched out, heel dug into the wood; a smith with a red head band, bare strong arms, leather apron. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p6-fall",
+   "file": "assets/img/p6-fall.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, in the air, lying backwards, legs up, without the hat; a smith with a red head band, bare strong arms, leather apron. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p6-cheer",
+   "file": "assets/img/p6-cheer.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, both arms up, laughing; a smith with a red head band, bare strong arms, leather apron. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "hat-6",
+   "file": "assets/img/hat-6.png",
+   "size": [
+    120,
+    88
+   ],
+   "prompt": "Only the hat of this person: bare strong arms, leather apron. Seen from the side, nothing else. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "wet-6",
+   "file": "assets/img/wet-6.png",
+   "size": [
+    160,
+    120
+   ],
+   "prompt": "Head and one lifted hand looking out of the water, wet hair standing up, no hat; a wave line below. The person is: a smith with a red head band, bare strong arms, leather apron. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p7-full",
+   "file": "assets/img/p7-full.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, standing at ease, arms hanging; a tall young woman, yellow straw hat, plaid shirt, brown plait. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p7-arms",
+   "file": "assets/img/p7-arms.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, both arms stretched out to keep the balance; a tall young woman, yellow straw hat, plaid shirt, brown plait. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p7-one",
+   "file": "assets/img/p7-one.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, on one leg, arms out, mouth open; a tall young woman, yellow straw hat, plaid shirt, brown plait. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p7-mill-0",
+   "file": "assets/img/p7-mill-0.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, falling backwards on one leg, eyes wide, one arm high, first picture of the arms going round; a tall young woman, yellow straw hat, plaid shirt, brown plait. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p7-mill-1",
+   "file": "assets/img/p7-mill-1.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, the same with the other arm high; a tall young woman, yellow straw hat, plaid shirt, brown plait. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p7-stomp",
+   "file": "assets/img/p7-stomp.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, one knee lifted high, about to stamp down, grinning; a tall young woman, yellow straw hat, plaid shirt, brown plait. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p7-ride",
+   "file": "assets/img/p7-ride.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, knees bent, arms a little out, going along with the log; a tall young woman, yellow straw hat, plaid shirt, brown plait. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p7-dig",
+   "file": "assets/img/p7-dig.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, leaning far back, front leg stretched out, heel dug into the wood; a tall young woman, yellow straw hat, plaid shirt, brown plait. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p7-fall",
+   "file": "assets/img/p7-fall.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, in the air, lying backwards, legs up, without the hat; a tall young woman, yellow straw hat, plaid shirt, brown plait. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p7-cheer",
+   "file": "assets/img/p7-cheer.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, both arms up, laughing; a tall young woman, yellow straw hat, plaid shirt, brown plait. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "hat-7",
+   "file": "assets/img/hat-7.png",
+   "size": [
+    120,
+    88
+   ],
+   "prompt": "Only the hat of this person: yellow straw hat, plaid shirt, brown plait. Seen from the side, nothing else. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "wet-7",
+   "file": "assets/img/wet-7.png",
+   "size": [
+    160,
+    120
+   ],
+   "prompt": "Head and one lifted hand looking out of the water, wet hair standing up, no hat; a wave line below. The person is: a tall young woman, yellow straw hat, plaid shirt, brown plait. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p8-full",
+   "file": "assets/img/p8-full.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, standing at ease, arms hanging; a slim man, blue beret, blue and white striped shirt, twin of the one with the red beret. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p8-arms",
+   "file": "assets/img/p8-arms.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, both arms stretched out to keep the balance; a slim man, blue beret, blue and white striped shirt, twin of the one with the red beret. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p8-one",
+   "file": "assets/img/p8-one.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, on one leg, arms out, mouth open; a slim man, blue beret, blue and white striped shirt, twin of the one with the red beret. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p8-mill-0",
+   "file": "assets/img/p8-mill-0.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, falling backwards on one leg, eyes wide, one arm high, first picture of the arms going round; a slim man, blue beret, blue and white striped shirt, twin of the one with the red beret. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p8-mill-1",
+   "file": "assets/img/p8-mill-1.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, the same with the other arm high; a slim man, blue beret, blue and white striped shirt, twin of the one with the red beret. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p8-stomp",
+   "file": "assets/img/p8-stomp.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, one knee lifted high, about to stamp down, grinning; a slim man, blue beret, blue and white striped shirt, twin of the one with the red beret. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p8-ride",
+   "file": "assets/img/p8-ride.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, knees bent, arms a little out, going along with the log; a slim man, blue beret, blue and white striped shirt, twin of the one with the red beret. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p8-dig",
+   "file": "assets/img/p8-dig.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, leaning far back, front leg stretched out, heel dug into the wood; a slim man, blue beret, blue and white striped shirt, twin of the one with the red beret. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p8-fall",
+   "file": "assets/img/p8-fall.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, in the air, lying backwards, legs up, without the hat; a slim man, blue beret, blue and white striped shirt, twin of the one with the red beret. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p8-cheer",
+   "file": "assets/img/p8-cheer.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, both arms up, laughing; a slim man, blue beret, blue and white striped shirt, twin of the one with the red beret. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "hat-8",
+   "file": "assets/img/hat-8.png",
+   "size": [
+    120,
+    88
+   ],
+   "prompt": "Only the hat of this person: blue beret, blue and white striped shirt, twin of the one with the red beret. Seen from the side, nothing else. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "wet-8",
+   "file": "assets/img/wet-8.png",
+   "size": [
+    160,
+    120
+   ],
+   "prompt": "Head and one lifted hand looking out of the water, wet hair standing up, no hat; a wave line below. The person is: a slim man, blue beret, blue and white striped shirt, twin of the one with the red beret. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p9-full",
+   "file": "assets/img/p9-full.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, standing at ease, arms hanging; a round cook, white chef's hat, white jacket, grey trousers, moustache. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p9-arms",
+   "file": "assets/img/p9-arms.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, both arms stretched out to keep the balance; a round cook, white chef's hat, white jacket, grey trousers, moustache. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p9-one",
+   "file": "assets/img/p9-one.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, on one leg, arms out, mouth open; a round cook, white chef's hat, white jacket, grey trousers, moustache. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p9-mill-0",
+   "file": "assets/img/p9-mill-0.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, falling backwards on one leg, eyes wide, one arm high, first picture of the arms going round; a round cook, white chef's hat, white jacket, grey trousers, moustache. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p9-mill-1",
+   "file": "assets/img/p9-mill-1.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, the same with the other arm high; a round cook, white chef's hat, white jacket, grey trousers, moustache. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p9-stomp",
+   "file": "assets/img/p9-stomp.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, one knee lifted high, about to stamp down, grinning; a round cook, white chef's hat, white jacket, grey trousers, moustache. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p9-ride",
+   "file": "assets/img/p9-ride.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, knees bent, arms a little out, going along with the log; a round cook, white chef's hat, white jacket, grey trousers, moustache. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p9-dig",
+   "file": "assets/img/p9-dig.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, leaning far back, front leg stretched out, heel dug into the wood; a round cook, white chef's hat, white jacket, grey trousers, moustache. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p9-fall",
+   "file": "assets/img/p9-fall.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, in the air, lying backwards, legs up, without the hat; a round cook, white chef's hat, white jacket, grey trousers, moustache. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p9-cheer",
+   "file": "assets/img/p9-cheer.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, both arms up, laughing; a round cook, white chef's hat, white jacket, grey trousers, moustache. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "hat-9",
+   "file": "assets/img/hat-9.png",
+   "size": [
+    120,
+    88
+   ],
+   "prompt": "Only the hat of this person: white chef's hat, white jacket, grey trousers, moustache. Seen from the side, nothing else. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "wet-9",
+   "file": "assets/img/wet-9.png",
+   "size": [
+    160,
+    120
+   ],
+   "prompt": "Head and one lifted hand looking out of the water, wet hair standing up, no hat; a wave line below. The person is: a round cook, white chef's hat, white jacket, grey trousers, moustache. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p10-full",
+   "file": "assets/img/p10-full.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, standing at ease, arms hanging; a floury miller, soft sand coloured cap, pale clothes. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p10-arms",
+   "file": "assets/img/p10-arms.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, both arms stretched out to keep the balance; a floury miller, soft sand coloured cap, pale clothes. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p10-one",
+   "file": "assets/img/p10-one.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, on one leg, arms out, mouth open; a floury miller, soft sand coloured cap, pale clothes. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p10-mill-0",
+   "file": "assets/img/p10-mill-0.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, falling backwards on one leg, eyes wide, one arm high, first picture of the arms going round; a floury miller, soft sand coloured cap, pale clothes. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p10-mill-1",
+   "file": "assets/img/p10-mill-1.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, the same with the other arm high; a floury miller, soft sand coloured cap, pale clothes. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p10-stomp",
+   "file": "assets/img/p10-stomp.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, one knee lifted high, about to stamp down, grinning; a floury miller, soft sand coloured cap, pale clothes. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p10-ride",
+   "file": "assets/img/p10-ride.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, knees bent, arms a little out, going along with the log; a floury miller, soft sand coloured cap, pale clothes. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p10-dig",
+   "file": "assets/img/p10-dig.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, leaning far back, front leg stretched out, heel dug into the wood; a floury miller, soft sand coloured cap, pale clothes. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p10-fall",
+   "file": "assets/img/p10-fall.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, in the air, lying backwards, legs up, without the hat; a floury miller, soft sand coloured cap, pale clothes. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p10-cheer",
+   "file": "assets/img/p10-cheer.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, both arms up, laughing; a floury miller, soft sand coloured cap, pale clothes. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "hat-10",
+   "file": "assets/img/hat-10.png",
+   "size": [
+    120,
+    88
+   ],
+   "prompt": "Only the hat of this person: soft sand coloured cap, pale clothes. Seen from the side, nothing else. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "wet-10",
+   "file": "assets/img/wet-10.png",
+   "size": [
+    160,
+    120
+   ],
+   "prompt": "Head and one lifted hand looking out of the water, wet hair standing up, no hat; a wave line below. The person is: a floury miller, soft sand coloured cap, pale clothes. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p11-full",
+   "file": "assets/img/p11-full.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, standing at ease, arms hanging; an old master smith, black bowler hat with a red band, leather apron, grey beard. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p11-arms",
+   "file": "assets/img/p11-arms.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, both arms stretched out to keep the balance; an old master smith, black bowler hat with a red band, leather apron, grey beard. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p11-one",
+   "file": "assets/img/p11-one.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, on one leg, arms out, mouth open; an old master smith, black bowler hat with a red band, leather apron, grey beard. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p11-mill-0",
+   "file": "assets/img/p11-mill-0.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, falling backwards on one leg, eyes wide, one arm high, first picture of the arms going round; an old master smith, black bowler hat with a red band, leather apron, grey beard. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p11-mill-1",
+   "file": "assets/img/p11-mill-1.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, the same with the other arm high; an old master smith, black bowler hat with a red band, leather apron, grey beard. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p11-stomp",
+   "file": "assets/img/p11-stomp.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, one knee lifted high, about to stamp down, grinning; an old master smith, black bowler hat with a red band, leather apron, grey beard. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p11-ride",
+   "file": "assets/img/p11-ride.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, knees bent, arms a little out, going along with the log; an old master smith, black bowler hat with a red band, leather apron, grey beard. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p11-dig",
+   "file": "assets/img/p11-dig.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, leaning far back, front leg stretched out, heel dug into the wood; an old master smith, black bowler hat with a red band, leather apron, grey beard. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p11-fall",
+   "file": "assets/img/p11-fall.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, in the air, lying backwards, legs up, without the hat; an old master smith, black bowler hat with a red band, leather apron, grey beard. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p11-cheer",
+   "file": "assets/img/p11-cheer.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, both arms up, laughing; an old master smith, black bowler hat with a red band, leather apron, grey beard. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "hat-11",
+   "file": "assets/img/hat-11.png",
+   "size": [
+    120,
+    88
+   ],
+   "prompt": "Only the hat of this person: black bowler hat with a red band, leather apron, grey beard. Seen from the side, nothing else. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "wet-11",
+   "file": "assets/img/wet-11.png",
+   "size": [
+    160,
+    120
+   ],
+   "prompt": "Head and one lifted hand looking out of the water, wet hair standing up, no hat; a wave line below. The person is: an old master smith, black bowler hat with a red band, leather apron, grey beard. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p12-full",
+   "file": "assets/img/p12-full.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, standing at ease, arms hanging; a lean hunter, green hat with a red feather, dark green coat. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p12-arms",
+   "file": "assets/img/p12-arms.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, both arms stretched out to keep the balance; a lean hunter, green hat with a red feather, dark green coat. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p12-one",
+   "file": "assets/img/p12-one.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, on one leg, arms out, mouth open; a lean hunter, green hat with a red feather, dark green coat. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p12-mill-0",
+   "file": "assets/img/p12-mill-0.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, falling backwards on one leg, eyes wide, one arm high, first picture of the arms going round; a lean hunter, green hat with a red feather, dark green coat. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p12-mill-1",
+   "file": "assets/img/p12-mill-1.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, the same with the other arm high; a lean hunter, green hat with a red feather, dark green coat. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p12-stomp",
+   "file": "assets/img/p12-stomp.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, one knee lifted high, about to stamp down, grinning; a lean hunter, green hat with a red feather, dark green coat. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p12-ride",
+   "file": "assets/img/p12-ride.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, knees bent, arms a little out, going along with the log; a lean hunter, green hat with a red feather, dark green coat. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p12-dig",
+   "file": "assets/img/p12-dig.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, leaning far back, front leg stretched out, heel dug into the wood; a lean hunter, green hat with a red feather, dark green coat. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p12-fall",
+   "file": "assets/img/p12-fall.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, in the air, lying backwards, legs up, without the hat; a lean hunter, green hat with a red feather, dark green coat. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p12-cheer",
+   "file": "assets/img/p12-cheer.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, both arms up, laughing; a lean hunter, green hat with a red feather, dark green coat. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "hat-12",
+   "file": "assets/img/hat-12.png",
+   "size": [
+    120,
+    88
+   ],
+   "prompt": "Only the hat of this person: green hat with a red feather, dark green coat. Seen from the side, nothing else. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "wet-12",
+   "file": "assets/img/wet-12.png",
+   "size": [
+    160,
+    120
+   ],
+   "prompt": "Head and one lifted hand looking out of the water, wet hair standing up, no hat; a wave line below. The person is: a lean hunter, green hat with a red feather, dark green coat. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p13-full",
+   "file": "assets/img/p13-full.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, standing at ease, arms hanging; a professor with square glasses, black mortarboard with a yellow tassel, black gown. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p13-arms",
+   "file": "assets/img/p13-arms.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, both arms stretched out to keep the balance; a professor with square glasses, black mortarboard with a yellow tassel, black gown. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p13-one",
+   "file": "assets/img/p13-one.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, on one leg, arms out, mouth open; a professor with square glasses, black mortarboard with a yellow tassel, black gown. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p13-mill-0",
+   "file": "assets/img/p13-mill-0.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, falling backwards on one leg, eyes wide, one arm high, first picture of the arms going round; a professor with square glasses, black mortarboard with a yellow tassel, black gown. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p13-mill-1",
+   "file": "assets/img/p13-mill-1.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, the same with the other arm high; a professor with square glasses, black mortarboard with a yellow tassel, black gown. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p13-stomp",
+   "file": "assets/img/p13-stomp.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, one knee lifted high, about to stamp down, grinning; a professor with square glasses, black mortarboard with a yellow tassel, black gown. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p13-ride",
+   "file": "assets/img/p13-ride.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, knees bent, arms a little out, going along with the log; a professor with square glasses, black mortarboard with a yellow tassel, black gown. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p13-dig",
+   "file": "assets/img/p13-dig.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, leaning far back, front leg stretched out, heel dug into the wood; a professor with square glasses, black mortarboard with a yellow tassel, black gown. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p13-fall",
+   "file": "assets/img/p13-fall.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, in the air, lying backwards, legs up, without the hat; a professor with square glasses, black mortarboard with a yellow tassel, black gown. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p13-cheer",
+   "file": "assets/img/p13-cheer.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, both arms up, laughing; a professor with square glasses, black mortarboard with a yellow tassel, black gown. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "hat-13",
+   "file": "assets/img/hat-13.png",
+   "size": [
+    120,
+    88
+   ],
+   "prompt": "Only the hat of this person: black mortarboard with a yellow tassel, black gown. Seen from the side, nothing else. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "wet-13",
+   "file": "assets/img/wet-13.png",
+   "size": [
+    160,
+    120
+   ],
+   "prompt": "Head and one lifted hand looking out of the water, wet hair standing up, no hat; a wave line below. The person is: a professor with square glasses, black mortarboard with a yellow tassel, black gown. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p14-full",
+   "file": "assets/img/p14-full.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, standing at ease, arms hanging; a proud young man, teal knitted hat with a white pompom. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p14-arms",
+   "file": "assets/img/p14-arms.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, both arms stretched out to keep the balance; a proud young man, teal knitted hat with a white pompom. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p14-one",
+   "file": "assets/img/p14-one.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, on one leg, arms out, mouth open; a proud young man, teal knitted hat with a white pompom. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p14-mill-0",
+   "file": "assets/img/p14-mill-0.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, falling backwards on one leg, eyes wide, one arm high, first picture of the arms going round; a proud young man, teal knitted hat with a white pompom. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p14-mill-1",
+   "file": "assets/img/p14-mill-1.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, the same with the other arm high; a proud young man, teal knitted hat with a white pompom. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p14-stomp",
+   "file": "assets/img/p14-stomp.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, one knee lifted high, about to stamp down, grinning; a proud young man, teal knitted hat with a white pompom. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p14-ride",
+   "file": "assets/img/p14-ride.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, knees bent, arms a little out, going along with the log; a proud young man, teal knitted hat with a white pompom. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p14-dig",
+   "file": "assets/img/p14-dig.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, leaning far back, front leg stretched out, heel dug into the wood; a proud young man, teal knitted hat with a white pompom. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p14-fall",
+   "file": "assets/img/p14-fall.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, in the air, lying backwards, legs up, without the hat; a proud young man, teal knitted hat with a white pompom. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p14-cheer",
+   "file": "assets/img/p14-cheer.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, both arms up, laughing; a proud young man, teal knitted hat with a white pompom. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "hat-14",
+   "file": "assets/img/hat-14.png",
+   "size": [
+    120,
+    88
+   ],
+   "prompt": "Only the hat of this person: teal knitted hat with a white pompom. Seen from the side, nothing else. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "wet-14",
+   "file": "assets/img/wet-14.png",
+   "size": [
+    160,
+    120
+   ],
+   "prompt": "Head and one lifted hand looking out of the water, wet hair standing up, no hat; a wave line below. The person is: a proud young man, teal knitted hat with a white pompom. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p15-full",
+   "file": "assets/img/p15-full.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, standing at ease, arms hanging; a very old man of the river, brown fur hat, white beard, teal plaid shirt. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p15-arms",
+   "file": "assets/img/p15-arms.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, both arms stretched out to keep the balance; a very old man of the river, brown fur hat, white beard, teal plaid shirt. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p15-one",
+   "file": "assets/img/p15-one.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, on one leg, arms out, mouth open; a very old man of the river, brown fur hat, white beard, teal plaid shirt. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p15-mill-0",
+   "file": "assets/img/p15-mill-0.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, falling backwards on one leg, eyes wide, one arm high, first picture of the arms going round; a very old man of the river, brown fur hat, white beard, teal plaid shirt. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p15-mill-1",
+   "file": "assets/img/p15-mill-1.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, the same with the other arm high; a very old man of the river, brown fur hat, white beard, teal plaid shirt. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p15-stomp",
+   "file": "assets/img/p15-stomp.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, one knee lifted high, about to stamp down, grinning; a very old man of the river, brown fur hat, white beard, teal plaid shirt. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p15-ride",
+   "file": "assets/img/p15-ride.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, knees bent, arms a little out, going along with the log; a very old man of the river, brown fur hat, white beard, teal plaid shirt. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p15-dig",
+   "file": "assets/img/p15-dig.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, leaning far back, front leg stretched out, heel dug into the wood; a very old man of the river, brown fur hat, white beard, teal plaid shirt. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p15-fall",
+   "file": "assets/img/p15-fall.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, in the air, lying backwards, legs up, without the hat; a very old man of the river, brown fur hat, white beard, teal plaid shirt. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p15-cheer",
+   "file": "assets/img/p15-cheer.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, both arms up, laughing; a very old man of the river, brown fur hat, white beard, teal plaid shirt. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "hat-15",
+   "file": "assets/img/hat-15.png",
+   "size": [
+    120,
+    88
+   ],
+   "prompt": "Only the hat of this person: brown fur hat, white beard, teal plaid shirt. Seen from the side, nothing else. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "wet-15",
+   "file": "assets/img/wet-15.png",
+   "size": [
+    160,
+    120
+   ],
+   "prompt": "Head and one lifted hand looking out of the water, wet hair standing up, no hat; a wave line below. The person is: a very old man of the river, brown fur hat, white beard, teal plaid shirt. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p16-full",
+   "file": "assets/img/p16-full.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, standing at ease, arms hanging; the player: a young lumberjack, red cap, red plaid shirt, blue braces and trousers. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p16-arms",
+   "file": "assets/img/p16-arms.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, both arms stretched out to keep the balance; the player: a young lumberjack, red cap, red plaid shirt, blue braces and trousers. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p16-one",
+   "file": "assets/img/p16-one.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, on one leg, arms out, mouth open; the player: a young lumberjack, red cap, red plaid shirt, blue braces and trousers. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p16-mill-0",
+   "file": "assets/img/p16-mill-0.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, falling backwards on one leg, eyes wide, one arm high, first picture of the arms going round; the player: a young lumberjack, red cap, red plaid shirt, blue braces and trousers. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p16-mill-1",
+   "file": "assets/img/p16-mill-1.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, the same with the other arm high; the player: a young lumberjack, red cap, red plaid shirt, blue braces and trousers. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p16-stomp",
+   "file": "assets/img/p16-stomp.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, one knee lifted high, about to stamp down, grinning; the player: a young lumberjack, red cap, red plaid shirt, blue braces and trousers. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p16-ride",
+   "file": "assets/img/p16-ride.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, knees bent, arms a little out, going along with the log; the player: a young lumberjack, red cap, red plaid shirt, blue braces and trousers. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p16-dig",
+   "file": "assets/img/p16-dig.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, leaning far back, front leg stretched out, heel dug into the wood; the player: a young lumberjack, red cap, red plaid shirt, blue braces and trousers. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p16-fall",
+   "file": "assets/img/p16-fall.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, in the air, lying backwards, legs up, without the hat; the player: a young lumberjack, red cap, red plaid shirt, blue braces and trousers. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p16-cheer",
+   "file": "assets/img/p16-cheer.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, both arms up, laughing; the player: a young lumberjack, red cap, red plaid shirt, blue braces and trousers. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "hat-16",
+   "file": "assets/img/hat-16.png",
+   "size": [
+    120,
+    88
+   ],
+   "prompt": "Only the hat of this person: red cap, red plaid shirt, blue braces and trousers. Seen from the side, nothing else. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "wet-16",
+   "file": "assets/img/wet-16.png",
+   "size": [
+    160,
+    120
+   ],
+   "prompt": "Head and one lifted hand looking out of the water, wet hair standing up, no hat; a wave line below. The person is: the player: a young lumberjack, red cap, red plaid shirt, blue braces and trousers. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p17-full",
+   "file": "assets/img/p17-full.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, standing at ease, arms hanging; the second player: a young lumberjack, yellow cap, yellow plaid shirt, brown trousers. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p17-arms",
+   "file": "assets/img/p17-arms.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, both arms stretched out to keep the balance; the second player: a young lumberjack, yellow cap, yellow plaid shirt, brown trousers. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p17-one",
+   "file": "assets/img/p17-one.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, on one leg, arms out, mouth open; the second player: a young lumberjack, yellow cap, yellow plaid shirt, brown trousers. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p17-mill-0",
+   "file": "assets/img/p17-mill-0.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, falling backwards on one leg, eyes wide, one arm high, first picture of the arms going round; the second player: a young lumberjack, yellow cap, yellow plaid shirt, brown trousers. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p17-mill-1",
+   "file": "assets/img/p17-mill-1.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, the same with the other arm high; the second player: a young lumberjack, yellow cap, yellow plaid shirt, brown trousers. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p17-stomp",
+   "file": "assets/img/p17-stomp.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, one knee lifted high, about to stamp down, grinning; the second player: a young lumberjack, yellow cap, yellow plaid shirt, brown trousers. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p17-ride",
+   "file": "assets/img/p17-ride.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, knees bent, arms a little out, going along with the log; the second player: a young lumberjack, yellow cap, yellow plaid shirt, brown trousers. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p17-dig",
+   "file": "assets/img/p17-dig.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, leaning far back, front leg stretched out, heel dug into the wood; the second player: a young lumberjack, yellow cap, yellow plaid shirt, brown trousers. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p17-fall",
+   "file": "assets/img/p17-fall.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, in the air, lying backwards, legs up, without the hat; the second player: a young lumberjack, yellow cap, yellow plaid shirt, brown trousers. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p17-cheer",
+   "file": "assets/img/p17-cheer.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, both arms up, laughing; the second player: a young lumberjack, yellow cap, yellow plaid shirt, brown trousers. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "hat-17",
+   "file": "assets/img/hat-17.png",
+   "size": [
+    120,
+    88
+   ],
+   "prompt": "Only the hat of this person: yellow cap, yellow plaid shirt, brown trousers. Seen from the side, nothing else. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "wet-17",
+   "file": "assets/img/wet-17.png",
+   "size": [
+    160,
+    120
+   ],
+   "prompt": "Head and one lifted hand looking out of the water, wet hair standing up, no hat; a wave line below. The person is: the second player: a young lumberjack, yellow cap, yellow plaid shirt, brown trousers. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p18-full",
+   "file": "assets/img/p18-full.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, standing at ease, arms hanging; Old Hammer, the teacher: wide brown hat, white beard, dark green shirt, brown trousers. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p18-arms",
+   "file": "assets/img/p18-arms.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, both arms stretched out to keep the balance; Old Hammer, the teacher: wide brown hat, white beard, dark green shirt, brown trousers. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p18-one",
+   "file": "assets/img/p18-one.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, on one leg, arms out, mouth open; Old Hammer, the teacher: wide brown hat, white beard, dark green shirt, brown trousers. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p18-mill-0",
+   "file": "assets/img/p18-mill-0.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, falling backwards on one leg, eyes wide, one arm high, first picture of the arms going round; Old Hammer, the teacher: wide brown hat, white beard, dark green shirt, brown trousers. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p18-mill-1",
+   "file": "assets/img/p18-mill-1.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, the same with the other arm high; Old Hammer, the teacher: wide brown hat, white beard, dark green shirt, brown trousers. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p18-stomp",
+   "file": "assets/img/p18-stomp.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, one knee lifted high, about to stamp down, grinning; Old Hammer, the teacher: wide brown hat, white beard, dark green shirt, brown trousers. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p18-ride",
+   "file": "assets/img/p18-ride.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, knees bent, arms a little out, going along with the log; Old Hammer, the teacher: wide brown hat, white beard, dark green shirt, brown trousers. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p18-dig",
+   "file": "assets/img/p18-dig.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, leaning far back, front leg stretched out, heel dug into the wood; Old Hammer, the teacher: wide brown hat, white beard, dark green shirt, brown trousers. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p18-fall",
+   "file": "assets/img/p18-fall.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, in the air, lying backwards, legs up, without the hat; Old Hammer, the teacher: wide brown hat, white beard, dark green shirt, brown trousers. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p18-cheer",
+   "file": "assets/img/p18-cheer.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, both arms up, laughing; Old Hammer, the teacher: wide brown hat, white beard, dark green shirt, brown trousers. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p19-full",
+   "file": "assets/img/p19-full.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, standing at ease, arms hanging; Guoguo, a small girl: white straw hat with a red band, teal and white striped top, violet skirt. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "p19-cheer",
+   "file": "assets/img/p19-cheer.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "One person seen from the side, looking to the right, both arms up, laughing; Guoguo, a small girl: white straw hat with a red band, teal and white striped top, violet skirt. The soles stand two cells above the lower edge, the figure is in the middle of the picture and always the same size. Only this figure. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "log-0",
+   "file": "assets/img/log-0.png",
+   "size": [
+    624,
+    96
+   ],
+   "prompt": "A thick floating log lying across, seen from the side. Turn early morning, sand coloured sky, pale sun of twelve: the bark, one white painted line along the log and a row of red marks move down by a twelfth of the way round from picture to picture, so that the twelve in a row make it spin without a jump. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "log-1",
+   "file": "assets/img/log-1.png",
+   "size": [
+    624,
+    96
+   ],
+   "prompt": "A thick floating log lying across, seen from the side. Turn noon, pale blue sky with clouds of twelve: the bark, one white painted line along the log and a row of red marks move down by a twelfth of the way round from picture to picture, so that the twelve in a row make it spin without a jump. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "log-2",
+   "file": "assets/img/log-2.png",
+   "size": [
+    624,
+    96
+   ],
+   "prompt": "A thick floating log lying across, seen from the side. Turn evening, orange sky, wine red hills, people standing on the bank of twelve: the bark, one white painted line along the log and a row of red marks move down by a twelfth of the way round from picture to picture, so that the twelve in a row make it spin without a jump. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "log-3",
+   "file": "assets/img/log-3.png",
+   "size": [
+    624,
+    96
+   ],
+   "prompt": "A thick floating log lying across, seen from the side. Turn the night of the fair, dark blue sky, moon, strings of lanterns, many people on the bank of twelve: the bark, one white painted line along the log and a row of red marks move down by a twelfth of the way round from picture to picture, so that the twelve in a row make it spin without a jump. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "log-4",
+   "file": "assets/img/log-4.png",
+   "size": [
+    624,
+    96
+   ],
+   "prompt": "A thick floating log lying across, seen from the side. Turn 4 of twelve: the bark, one white painted line along the log and a row of red marks move down by a twelfth of the way round from picture to picture, so that the twelve in a row make it spin without a jump. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "log-5",
+   "file": "assets/img/log-5.png",
+   "size": [
+    624,
+    96
+   ],
+   "prompt": "A thick floating log lying across, seen from the side. Turn 5 of twelve: the bark, one white painted line along the log and a row of red marks move down by a twelfth of the way round from picture to picture, so that the twelve in a row make it spin without a jump. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "log-6",
+   "file": "assets/img/log-6.png",
+   "size": [
+    624,
+    96
+   ],
+   "prompt": "A thick floating log lying across, seen from the side. Turn 6 of twelve: the bark, one white painted line along the log and a row of red marks move down by a twelfth of the way round from picture to picture, so that the twelve in a row make it spin without a jump. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "log-7",
+   "file": "assets/img/log-7.png",
+   "size": [
+    624,
+    96
+   ],
+   "prompt": "A thick floating log lying across, seen from the side. Turn 7 of twelve: the bark, one white painted line along the log and a row of red marks move down by a twelfth of the way round from picture to picture, so that the twelve in a row make it spin without a jump. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "log-8",
+   "file": "assets/img/log-8.png",
+   "size": [
+    624,
+    96
+   ],
+   "prompt": "A thick floating log lying across, seen from the side. Turn 8 of twelve: the bark, one white painted line along the log and a row of red marks move down by a twelfth of the way round from picture to picture, so that the twelve in a row make it spin without a jump. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "log-9",
+   "file": "assets/img/log-9.png",
+   "size": [
+    624,
+    96
+   ],
+   "prompt": "A thick floating log lying across, seen from the side. Turn 9 of twelve: the bark, one white painted line along the log and a row of red marks move down by a twelfth of the way round from picture to picture, so that the twelve in a row make it spin without a jump. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "log-10",
+   "file": "assets/img/log-10.png",
+   "size": [
+    624,
+    96
+   ],
+   "prompt": "A thick floating log lying across, seen from the side. Turn 10 of twelve: the bark, one white painted line along the log and a row of red marks move down by a twelfth of the way round from picture to picture, so that the twelve in a row make it spin without a jump. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "log-11",
+   "file": "assets/img/log-11.png",
+   "size": [
+    624,
+    96
+   ],
+   "prompt": "A thick floating log lying across, seen from the side. Turn 11 of twelve: the bark, one white painted line along the log and a row of red marks move down by a twelfth of the way round from picture to picture, so that the twelve in a row make it spin without a jump. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "bank-0",
+   "file": "assets/img/bank-0.png",
+   "size": [
+    1008,
+    336
+   ],
+   "prompt": "The far bank of a river with hills and firs: early morning, sand coloured sky, pale sun. The middle of the picture must stay calm, two figures stand in front of it. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "fill": true
+  },
+  {
+   "name": "bank-1",
+   "file": "assets/img/bank-1.png",
+   "size": [
+    1008,
+    336
+   ],
+   "prompt": "The far bank of a river with hills and firs: noon, pale blue sky with clouds. The middle of the picture must stay calm, two figures stand in front of it. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "fill": true
+  },
+  {
+   "name": "bank-2",
+   "file": "assets/img/bank-2.png",
+   "size": [
+    1008,
+    336
+   ],
+   "prompt": "The far bank of a river with hills and firs: evening, orange sky, wine red hills, people standing on the bank. The middle of the picture must stay calm, two figures stand in front of it. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "fill": true
+  },
+  {
+   "name": "bank-3",
+   "file": "assets/img/bank-3.png",
+   "size": [
+    1008,
+    336
+   ],
+   "prompt": "The far bank of a river with hills and firs: the night of the fair, dark blue sky, moon, strings of lanterns, many people on the bank. The middle of the picture must stay calm, two figures stand in front of it. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "fill": true
+  },
+  {
+   "name": "water-0-0",
+   "file": "assets/img/water-0-0.png",
+   "size": [
+    1008,
+    256
+   ],
+   "prompt": "River water seen from slightly above, short bright wave lines, the light of: early morning, sand coloured sky, pale sun. Two pictures with the wave lines in other places. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "fill": true
+  },
+  {
+   "name": "water-0-1",
+   "file": "assets/img/water-0-1.png",
+   "size": [
+    1008,
+    256
+   ],
+   "prompt": "River water seen from slightly above, short bright wave lines, the light of: early morning, sand coloured sky, pale sun. Two pictures with the wave lines in other places. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "fill": true
+  },
+  {
+   "name": "water-1-0",
+   "file": "assets/img/water-1-0.png",
+   "size": [
+    1008,
+    256
+   ],
+   "prompt": "River water seen from slightly above, short bright wave lines, the light of: noon, pale blue sky with clouds. Two pictures with the wave lines in other places. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "fill": true
+  },
+  {
+   "name": "water-1-1",
+   "file": "assets/img/water-1-1.png",
+   "size": [
+    1008,
+    256
+   ],
+   "prompt": "River water seen from slightly above, short bright wave lines, the light of: noon, pale blue sky with clouds. Two pictures with the wave lines in other places. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "fill": true
+  },
+  {
+   "name": "water-2-0",
+   "file": "assets/img/water-2-0.png",
+   "size": [
+    1008,
+    256
+   ],
+   "prompt": "River water seen from slightly above, short bright wave lines, the light of: evening, orange sky, wine red hills, people standing on the bank. Two pictures with the wave lines in other places. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "fill": true
+  },
+  {
+   "name": "water-2-1",
+   "file": "assets/img/water-2-1.png",
+   "size": [
+    1008,
+    256
+   ],
+   "prompt": "River water seen from slightly above, short bright wave lines, the light of: evening, orange sky, wine red hills, people standing on the bank. Two pictures with the wave lines in other places. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "fill": true
+  },
+  {
+   "name": "water-3-0",
+   "file": "assets/img/water-3-0.png",
+   "size": [
+    1008,
+    256
+   ],
+   "prompt": "River water seen from slightly above, short bright wave lines, the light of: the night of the fair, dark blue sky, moon, strings of lanterns, many people on the bank. Two pictures with the wave lines in other places. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "fill": true
+  },
+  {
+   "name": "water-3-1",
+   "file": "assets/img/water-3-1.png",
+   "size": [
+    1008,
+    256
+   ],
+   "prompt": "River water seen from slightly above, short bright wave lines, the light of: the night of the fair, dark blue sky, moon, strings of lanterns, many people on the bank. Two pictures with the wave lines in other places. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "fill": true
+  },
+  {
+   "name": "wake",
+   "file": "assets/img/wake.png",
+   "size": [
+    680,
+    40
+   ],
+   "prompt": "A flat strip of foam under the log. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "splash-0",
+   "file": "assets/img/splash-0.png",
+   "size": [
+    280,
+    200
+   ],
+   "prompt": "Water jumping up where someone fell in, three pictures: rising, widest, falling back. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "splash-1",
+   "file": "assets/img/splash-1.png",
+   "size": [
+    280,
+    200
+   ],
+   "prompt": "Water jumping up where someone fell in, three pictures: rising, widest, falling back. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "splash-2",
+   "file": "assets/img/splash-2.png",
+   "size": [
+    280,
+    200
+   ],
+   "prompt": "Water jumping up where someone fell in, three pictures: rising, widest, falling back. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "drop",
+   "file": "assets/img/drop.png",
+   "size": [
+    36,
+    44
+   ],
+   "prompt": "One pale drop of water. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "m0",
+   "file": "assets/img/m0.png",
+   "size": [
+    112,
+    112
+   ],
+   "prompt": "Sign for Stomp: a white boot with an arrow down. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "tile-0",
+   "file": "assets/img/tile-0.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "The sign for Stomp on a red square tile. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "m1",
+   "file": "assets/img/m1.png",
+   "size": [
+    112,
+    112
+   ],
+   "prompt": "Sign for Ride: a pair of white boots above two waves. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "tile-1",
+   "file": "assets/img/tile-1.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "The sign for Ride on a yellow square tile. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "m2",
+   "file": "assets/img/m2.png",
+   "size": [
+    112,
+    112
+   ],
+   "prompt": "Sign for Dig: a white boot tilted back on its heel with an arrow to the left. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "tile-2",
+   "file": "assets/img/tile-2.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "The sign for Dig on a blue square tile. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "hidden",
+   "file": "assets/img/hidden.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A grey square tile with a question mark. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "beats",
+   "file": "assets/img/beats.png",
+   "size": [
+    40,
+    48
+   ],
+   "prompt": "A small wine red arrow head to the right. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "lamp-0",
+   "file": "assets/img/lamp-0.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A small round lamp, off, brown. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "lamp-1",
+   "file": "assets/img/lamp-1.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "The same lamp, lit yellow. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "lamp-2",
+   "file": "assets/img/lamp-2.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "The same lamp, lit red. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "g-sandals",
+   "file": "assets/img/g-sandals.png",
+   "size": [
+    120,
+    96
+   ],
+   "prompt": "A pair of straw sandals with red straps from above. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "g-spikes",
+   "file": "assets/img/g-spikes.png",
+   "size": [
+    120,
+    96
+   ],
+   "prompt": "A brown boot with iron spikes under the sole. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "g-pole",
+   "file": "assets/img/g-pole.png",
+   "size": [
+    120,
+    96
+   ],
+   "prompt": "A long wooden pole with an iron tip, lying slanted. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "peg",
+   "file": "assets/img/peg.png",
+   "size": [
+    48,
+    48
+   ],
+   "prompt": "A wooden peg on a wall. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "band",
+   "file": "assets/img/band.png",
+   "size": [
+    104,
+    36
+   ],
+   "prompt": "A dry hat band, yellow with a red stripe. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "tick",
+   "file": "assets/img/tick.png",
+   "size": [
+    56,
+    48
+   ],
+   "prompt": "A green tick. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "finger",
+   "file": "assets/img/finger.png",
+   "size": [
+    72,
+    88
+   ],
+   "prompt": "A white pointing hand, first finger up. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "b-pause",
+   "file": "assets/img/b-pause.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A white square button with two dark bars. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "b-back",
+   "file": "assets/img/b-back.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A white square button with a dark arrow to the left. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "hand",
+   "file": "assets/img/hand.png",
+   "size": [
+    32,
+    40
+   ],
+   "prompt": "A red pointing hand, first finger to the right. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "plain": true
+  },
+  {
+   "name": "hut",
+   "file": "assets/img/hut.png",
+   "size": [
+    1008,
+    560
+   ],
+   "prompt": "The inside of a wooden hut: brown boards from left to right, calm, so that hats on pegs stand out. No furniture. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters.",
+   "fill": true
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1672,
+    941
+   ],
+   "prompt": "A coarse pixel picture: a young lumberjack in a red cap digs his heels into a floating log, at the other end a tall man with a green cap flies backwards with whirling arms. Morning river, firs, pale orange sky, foam under the log. Wide picture. Style: coarse pixel art, every cell a hard square of the same size, no soft edges, no half transparent pixels, one dark contour of one cell. Few colours: sand, orange, fir green, river teal, brick red, yellow, blue, dark violet blue. Shades only as a raster of dots. No text, no letters."
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "title": {
+  "from": "dotgothic",
+  "to": "fonts/title.ttf",
+  "files": [
+   "words.ts"
+  ]
+ },
+ "title-en": {
+  "from": "pressstart",
+  "to": "fonts/title-en.ttf",
+  "files": [
+   "words.ts"
+  ]
+ },
+ "text": {
+  "from": "dotgothic",
+  "to": "fonts/text.ttf",
+  "files": [
+   "words.ts",
+   "main.ts",
+   "play.ts"
+  ],
+  "extra": "✓“”<>+-:"
+ },
+ "text-zh": {
+  "from": "notosanssc",
+  "to": "fonts/text-zh.ttf",
+  "weight": 900,
+  "files": [
+   "words.ts",
+   "main.ts",
+   "play.ts"
+  ],
+  "extra": "✓“”<>+-:"
+ },
+ "num": {
+  "from": "pressstart",
+  "to": "fonts/num.ttf",
+  "files": [],
+  "text": "0123456789+-/:"
+ }
+}
