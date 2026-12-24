@@ -1,0 +1,80 @@
+{
+  "en": {
+    "goal": "Four people hold a bed sheet by its corners. Socks, wool and the odd cat land on it. Everybody has one key: lift your own corner. Things always roll down, so your key only pushes them away. What you want has to be sent to you by somebody else. Bring the washing in before the rain.",
+    "steps": [
+      "Hold to lift your corner. Let go, and it sinks.",
+      "Look at the colour of the thing. The basket of that colour is where it belongs.",
+      "If it belongs to the corner opposite you, lift: it rolls over there.",
+      "If it is yours, let go and wait. The others lift, and it comes to you.",
+      "What comes near your corner but belongs to somebody else: a short lift sends it back to the middle.",
+      "The cloud on top moves to the sun. When it gets there, it rains and the day is over."
+    ],
+    "controls": [
+      { "input": "Hold anywhere on the screen, Space, pad A", "does": "Lift your corner" },
+      { "input": "Several on one screen: the quarter of the screen nearest to you", "does": "Lift that corner" },
+      { "input": "Several on one keyboard: Q, P, Z, M", "does": "Far left, far right, near left, near right" },
+      { "input": "Several with pads: A on each pad; two on one pad: LB and RB", "does": "Lift" },
+      { "input": "Esc, pad Start, the button at the top right", "does": "Pause" }
+    ],
+    "tips": [
+      "Two neighbours lifting together send a thing straight over to the other side.",
+      "Soap hardly stops. Lift a little on the far side to slow it down.",
+      "A cat that sits down only slides when the sheet is steep: two corners up.",
+      "In the wind, look where the leaves fly and lift against it.",
+      "Bring in two more than the day asks for and you get a golden peg.",
+      "Pegs buy bigger baskets, quicker hands and a patch for the hole. A lost day costs nothing: you keep the pegs you brought in."
+    ]
+  },
+  "ja": {
+    "goal": "四人でシーツの角を持つ。上にはくつ下や毛糸玉、たまにねこが落ちてくる。できることは一つ、自分の角を上げるだけ。ものは低いほうへころがるので、上げると自分から逃げていく。ほしいものは、だれかに送ってもらうしかない。雨が来る前に、洗たくものを取りこもう。",
+    "steps": [
+      "押しているあいだ、自分の角が上がる。はなすと下がる。",
+      "ものの色を見よう。同じ色のかごが、そのもののかご。",
+      "向かいの人の色なら、上げる。向かいへころがっていく。",
+      "自分の色なら、手をおろして待つ。ほかの人が上げて、こちらへ送ってくれる。",
+      "ほかの人のものが自分の近くに来たら、少しだけ上げてまん中へもどす。",
+      "上の雲が太陽にとどくと雨がふり、その日はおしまい。"
+    ],
+    "controls": [
+      { "input": "画面のどこでも押しつづける、スペース、パッドのA", "does": "自分の角を上げる" },
+      { "input": "一つの画面で何人か：自分に近い四分の一", "does": "その角を上げる" },
+      { "input": "一つのキーボードで何人か：Q・P・Z・M", "does": "左おく・右おく・左手前・右手前" },
+      { "input": "パッドで何人か：それぞれのA。一つを二人で使うならLBとRB", "does": "上げる" },
+      { "input": "Esc、パッドのStart、右上のボタン", "does": "ひとやすみ" }
+    ],
+    "tips": [
+      "となりの人と二人で上げると、まっすぐ向こうがわへ行く。",
+      "石けんは止まりにくい。行き先の角を少し上げて、ブレーキをかけよう。",
+      "すわったねこは、二つの角を上げた急な坂でないと動かない。",
+      "風の日は葉っぱを見て、反対がわを上げよう。",
+      "その日の数より二つ多く取りこむと、金のせんたくばさみがもらえる。",
+      "せんたくばさみで、大きなかご、すばやい手、つぎあてが買える。失敗しても、取りこんだ分はのこる。"
+    ]
+  },
+  "zh": {
+    "goal": "四个人各抓床单一角，上面不停掉下袜子、毛线球，偶尔还有猫。每人只有一个键：把自己这一角抬起来。东西总往低处滚，所以你一抬手，它就离你更远。想要的东西，只能靠别人给你送过来。赶在下雨前把衣服收完。",
+    "steps": [
+      "按住，自己这一角就抬起来；松手，它就放下。",
+      "看东西的颜色。同样颜色的篮子就是它该去的地方。",
+      "是对角那个人的颜色，就抬手，东西会滚过去。",
+      "是你自己的颜色，就放低，等别人抬手给你送来。",
+      "别人的东西滚到你跟前了，轻轻抬一下，送回中间。",
+      "上面的云走到太阳那里就下雨，这一天结束。"
+    ],
+    "controls": [
+      { "input": "按住画面任何地方、空格、手柄 A", "does": "抬起自己这一角" },
+      { "input": "几个人用一个屏幕：离自己最近的四分之一画面", "does": "抬起那一角" },
+      { "input": "几个人用一个键盘：Q、P、Z、M", "does": "左后、右后、左前、右前" },
+      { "input": "几个人用手柄：各按各的 A；两人合用一只时按 LB 和 RB", "does": "抬手" },
+      { "input": "Esc、手柄 Start、右上角的按钮", "does": "歇一下" }
+    ],
+    "tips": [
+      "和旁边的人一起抬，东西会笔直滚到对面。",
+      "肥皂停不住。在它要去的那一角稍微抬一下，给它刹车。",
+      "猫坐下以后，要两个角一起抬，坡陡了才肯动。",
+      "有风的日子看树叶，往反方向抬。",
+      "比当天要求多收两件，就能得一枚金夹子。",
+      "夹子能换大篮子、更快的手和补丁。没收够也不扣东西，收回来的夹子都留着。"
+    ]
+  }
+}

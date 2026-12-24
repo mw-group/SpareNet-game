@@ -1,0 +1,102 @@
+// Every picture of the game: one name, one function. A picture that stands in FILES comes from its file instead.
+// Look: a courtyard kneaded from clay, brick red floor and deep green grass, on it one white and blue checked sheet. Four strong colours belong to the four corners.
+import type { Ctx } from '../../../engine/api/core';
+import { paint } from '../../../engine/api/paint';
+import { box, circle, curve, cut, join, line, mix, move, oval, Pic, poly, rgb, type Shape, soft } from './brush';
+
+export const FILES: Record<string, string> = {};
+export const COLOR = ['#e2443a', '#f2b12c', '#3b7dd4', '#46a355'], INK = '#3a1f2b', CREAM = '#fff3dc', BRICK = '#c8664a';
+interface Pixels { width: number; height: number; data: Uint8ClampedArray }
+export interface Picture { w: number; h: number; make: (k?: number) => Pixels }
+const P: Record<string, Picture> = {}, add = (name: string, w: number, h: number, f: (p: Pic) => void, k = 1.5): void => { P[name] = { w, h, make: (z = 1) => { const p = new Pic(w, h, k * z); f(p); return p.done(); } }; };
+type Pt = [number, number];
+/** The sign of a corner: circle, triangle, square, star. One can tell the corners apart without the colours. */
+export const sign = (c: number, x: number, y: number, r: number): Shape => (c === 0 ? circle(x, y, r * 0.86) : c === 1 ? poly([[x, y - r], [x + r * 0.95, y + r * 0.72], [x - r * 0.95, y + r * 0.72]], r * 0.08) : c === 2 ? box(x, y, r * 1.6, r * 1.6, r * 0.2) : poly(Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + (i * Math.PI) / 5, q = i % 2 ? r * 0.5 : r * 1.12; return [x + Math.cos(a) * q, y + Math.sin(a) * q] as Pt; }), r * 0.06));
+const eyes = (p: Pic, x: number, y: number, gap: number, r = 4.6): void => { for (const s of [-1, 1]) { p.fill(circle(x + s * gap, y, r), INK); p.fill(circle(x + s * gap - 1.4, y - 1.6, r * 0.34), '#ffffff'); } };
+
+// ───────── The yard ─────────
+
+['', '#6f8fae', '#5b4a86'].forEach((tone, n) => add('yard' + n, 1280, 720, (p) => {
+  const t = (c: string): [number, number, number] => rgb(tone ? mix(c, tone, n === 1 ? 0.2 : 0.3) : c), a = t('#cf7150'), b = t('#bd5f43'), gap = t('#8f4433'), wall = t('#2f6f78'), lawn = t('#4d8a4a'), deep = t('#3a7140'), grass = oval(0, 34, 470, 296);
+  p.fill(box(0, 0, 1290, 730), (x, y) => {
+    if (y < -252) { const g = soft(x * 0.02, y * 0.02), k = 0.9 + g * 0.2 - (y < -258 ? 0 : 0.25); return [wall[0] * k, wall[1] * k, wall[2] * k]; }
+    // Bricks lie in rows that grow toward us.
+    const row = Math.floor(Math.pow((y + 252) / 612, 0.82) * 11), size = 104 + row * 7, u = x / size + (row % 2) * 0.5, col = Math.floor(u), fu = u - col, y0 = Math.pow(row / 11, 1 / 0.82) * 612 - 252, y1 = Math.pow((row + 1) / 11, 1 / 0.82) * 612 - 252, fv = (y - y0) / (y1 - y0), edge = Math.min(fu * size, (1 - fu) * size, fv * (y1 - y0), (1 - fv) * (y1 - y0)), c = (row * 7 + col * 13) % 3 ? a : b;
+    const g = soft(x * 0.03 + 9, y * 0.03), k = 0.86 + g * 0.24 + (edge < 9 ? (fv < 0.3 ? 0.08 : -0.06) : 0); return edge < 3.5 ? gap : [c[0] * k, c[1] * k, c[2] * k];
+  });
+  p.shadow(grass, 0, 8, 22, 0.45); p.fill(grass, (x, y, d) => { const g = soft(x * 0.035, y * 0.05), k = Math.min(1, -d / 60), q = 0.8 + g * 0.35; return [0, 1, 2].map((i) => (lawn[i] + (deep[i] - lawn[i]) * k) * q) as [number, number, number]; });
+  let s = 5; const rnd = (): number => { s = (s * 16807) % 2147483647; return s / 2147483647; }; for (let i = 0; i < 150; i++) { const w = rnd() * 6.283, r = 0.55 + rnd() * 0.45, x = Math.cos(w) * 470 * r, y = 34 + Math.sin(w) * 296 * r; for (const q of [-1, 0, 1]) p.fill(line([[x + q * 4, y], [x + q * 9, y - 13 - rnd() * 8]], 2.6, 0.8), tone ? mix('#6fae5a', tone, 0.25) : i % 4 ? '#6fae5a' : '#8cc468'); }
+  for (let i = 0; i < 9; i++) { const w = i * 0.7 + 0.3, x = Math.cos(w) * 440, y = 34 + Math.sin(w) * 274; p.clay(circle(x, y, 6), i % 2 ? '#fff3dc' : '#f7c9d2', { round: 4 }).fill(circle(x, y, 2.2), '#f2b12c'); }
+  // House wall with a door mat, two windows and the line for the golden pegs.
+  p.clay(box(0, -250, 1290, 16, 4), tone ? mix('#f0dcb8', tone, 0.2) : '#f0dcb8', { round: 7, shadow: 10 }); for (const x of [-250, 250]) { p.clay(box(x, -322, 124, 92, 10), '#f0dcb8', { round: 8, shadow: 8 }); p.fill(box(x, -324, 98, 68, 5), n ? '#ffd98a' : '#a9d8dc'); p.fill(box(x, -324, 6, 68), '#f0dcb8').fill(box(x, -324, 98, 6), '#f0dcb8'); }
+  if (n === 1) for (let i = 0; i < 6; i++) { const x = [-560, -520, 540, 575, -60, 470][i], y = [40, 250, -60, 180, 338, 330][i]; p.fill(oval(x, y, 46, 15), (_x, _y, d) => [150, 178, 196, Math.min(0.7, -d / 8)]); }
+}, 0.8));
+
+// ───────── The family ─────────
+
+type Look = { skin: string; hair: string; draw: (p: Pic, coat: string, glad: boolean) => void };
+const head = (p: Pic, skin: string, y = -48, r = 38): void => { p.clay(oval(0, y, r, r * 0.95), skin, { round: 24, shadow: 8, shine: 0.15 }); for (const s of [-1, 1]) p.clay(circle(s * r * 0.96, y + 4, 8), skin, { round: 6 }); };
+const face = (p: Pic, y: number, glad: boolean, skin: string): void => { eyes(p, 0, y - 2, 14); for (const s of [-1, 1]) p.fill(oval(s * 22, y + 11, 7, 4.6), mix(skin, '#e2443a', 0.32)); if (glad) p.fill(cut(oval(0, y + 13, 10, 10), box(0, y + 6, 30, 12)), '#8a2f35'); else p.fill(line([[-6, y + 15], [0, y + 18], [6, y + 15]], 1.9), INK); p.clay(oval(0, y + 6, 5.5, 4.4), mix(skin, '#e2443a', 0.16), { round: 4 }); };
+const body = (p: Pic, coat: string, wide: number, bottom: string, long = false): void => { for (const s of [-1, 1]) p.clay(box(s * wide * 0.42, 88, 24, 34, 9), bottom, { round: 9 }).clay(oval(s * wide * 0.45, 104, 18, 9), INK, { round: 8 }); p.clay(poly(curve([[-wide * 0.8, 4], [-wide * 0.2, -8], [wide * 0.2, -8], [wide * 0.8, 4], [wide * 1.02, long ? 84 : 66], [0, long ? 94 : 76], [-wide * 1.02, long ? 84 : 66]])), coat, { round: 22, shadow: 9, shine: 0.2 }); };
+const LOOK: Record<string, Look> = {
+  kid: { skin: '#ffd2a8', hair: '#5a2f28', draw: (p, c, g) => { p.clay(oval(0, -56, 46, 42), '#5a2f28', { round: 20, shadow: 8 }); for (const s of [-1, 1]) p.clay(oval(s * 48, -36, 15, 20), '#5a2f28', { round: 12 }).clay(circle(s * 42, -50, 7), CREAM, { round: 5 }); body(p, c, 38, '#4c5a7a'); head(p, '#ffd2a8', -46); p.clay(cut(oval(0, -62, 41, 34), oval(6, -36, 46, 30)), '#5a2f28', { round: 10 }); face(p, -42, g, '#ffd2a8'); p.clay(box(0, 34, 36, 30, 8), mix(c, '#ffffff', 0.25), { round: 7 }); } },
+  dad: { skin: '#f2bd92', hair: '#38272b', draw: (p, c, g) => { body(p, c, 48, '#5b4a3f'); head(p, '#f2bd92', -52, 38); p.clay(cut(oval(0, -70, 41, 30), oval(0, -48, 38, 26)), '#38272b', { round: 9 }); face(p, -50, g, '#f2bd92'); p.clay(join([oval(-10, -36, 13, 6), oval(10, -36, 13, 6)], 6), '#38272b', { round: 5 }); for (const s of [-1, 1]) p.clay(line([[s * 20, -4], [s * 22, 40]], 5), '#5b4a3f', { round: 4 }); } },
+  mate: { skin: '#e9ae80', hair: '#8a5a34', draw: (p, c, g) => { body(p, c, 40, '#6b6f86'); head(p, '#e9ae80', -52, 36); p.clay(poly(curve([[-38, -62], [-30, -92], [6, -98], [38, -84], [38, -62], [10, -76]])), '#8a5a34', { round: 10 }); face(p, -48, g, '#e9ae80'); for (const s of [-1, 1]) p.fill(cut(circle(s * 14, -50, 12), circle(s * 14, -50, 9.4)), INK); p.fill(line([[-3, -50], [3, -50]], 1.4), INK); p.clay(poly([[-7, -8], [7, -8], [10, 34], [0, 46], [-10, 34]], 2), CREAM, { round: 5 }); } },
+  gran: { skin: '#f6cba6', hair: '#e8e3ea', draw: (p, c, g) => { p.clay(circle(0, -98, 19), '#e8e3ea', { round: 14, shadow: 6 }); p.clay(oval(0, -58, 45, 40), '#e8e3ea', { round: 18 }); body(p, c, 44, '#8a6f86', true); head(p, '#f6cba6', -46, 35); p.clay(cut(oval(0, -62, 40, 30), oval(0, -40, 36, 27)), '#e8e3ea', { round: 9 }); face(p, -42, g, '#f6cba6'); p.clay(poly(curve([[-26, 14], [26, 14], [32, 78], [-32, 78]])), CREAM, { round: 8 }); for (const x of [-12, 4, 18]) p.fill(circle(x, 50 + (x % 5), 4), mix(c, '#ffffff', 0.35)); } },
+  boy: { skin: '#ffcf9f', hair: '#c9762f', draw: (p, c, g) => { body(p, c, 32, '#3f6f7a'); head(p, '#ffcf9f', -40, 36); for (const [x, y] of [[-26, -62], [-10, -70], [8, -70], [25, -62]]) p.clay(circle(x, y, 13), '#c9762f', { round: 9 }); face(p, -36, g, '#ffcf9f'); p.fill(line([[-6, 26], [6, 26]], 11), CREAM).fill(sign(3, 0, 26, 8), '#f2b12c'); } },
+};
+for (const k of Object.keys(LOOK)) for (let c = 0; c < 4; c++) for (const g of [0, 1]) add(`${k}_${c}${g ? '_glad' : ''}`, 150, 236, (p) => LOOK[k].draw(p, COLOR[c], !!g));
+for (let c = 0; c < 4; c++) add('arm_' + c, 120, 40, (p) => { p.clay(line([[-46, 0], [36, 0]], 13, 11), COLOR[c], { round: 11 }).clay(circle(46, 0, 13), '#ffd2a8', { round: 10 }); });
+
+// ───────── What comes down ─────────
+
+const things: Record<string, (p: Pic, c: string) => void> = {
+  sock: (p, c) => { const s = join([box(6, -12, 26, 40, 11), oval(-6, 16, 27, 14), box(4, 6, 27, 22, 10)], 8); p.clay(s, c, { round: 12, shadow: 5 }); p.clay(box(6, -29, 32, 11, 5), CREAM, { round: 5 }); p.fill(line([[-6, -8], [19, -8]], 2.6), CREAM).fill(line([[-7, 0], [18, 0]], 2.6), CREAM); },
+  yarn: (p, c) => { p.clay(circle(0, 0, 29), c, { round: 22, shadow: 5 }); for (const [a, r] of [[0.4, 20], [0.4, 8], [2, 14], [2, 24]]) p.fill(line(Array.from({ length: 9 }, (_, i) => { const t = -1.2 + i * 0.3, x = Math.cos(t) * 25 - 25 + r, y = Math.sin(t) * 25; return [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)] as Pt; }), 1.8), mix(c, INK, 0.32)); p.fill(line([[20, 20], [32, 26], [36, 18]], 2.6), c); },
+  cat: (p, c) => { p.clay(join([oval(0, 8, 30, 21), oval(24, 16, 10, 7)], 6), '#8d8796', { round: 14, shadow: 5 }); for (const s of [-1, 1]) p.clay(poly([[s * 7 - 8, -24], [s * 20 - 8, -34], [s * 20 - 6, -14]], 2), '#8d8796', { round: 5 }); p.clay(circle(-8, -10, 20), '#a29cac', { round: 14 }); eyes(p, -8, -12, 8, 3.4); p.fill(poly([[-11, -5], [-5, -5], [-8, -2]]), '#e98a92'); p.clay(box(-8, 9, 30, 8, 4), c, { round: 4 }).clay(circle(-8, 13, 4.5), '#f2b12c', { round: 3 }); },
+  pillow: (p, c) => { p.clay(poly(curve([[-32, -24], [0, -20], [32, -24], [28, 0], [32, 24], [0, 20], [-32, 24], [-28, 0]])), c, { round: 18, shadow: 5 }); for (let i = -2; i < 3; i++) p.fill(line([[i * 11 - 2, -13], [i * 11 + 2, 0], [i * 11 - 2, 13]], 2.4), mix(c, INK, 0.3)); },
+  soap: (p, c) => { p.clay(box(0, 2, 56, 36, 15), mix(c, '#ffffff', 0.42), { round: 14, shine: 1, shadow: 5, grain: 0.2 }); p.fill(cut(box(0, 2, 40, 21, 9), box(0, 2, 35, 16, 7)), mix(c, '#ffffff', 0.12)); for (const [x, y, r] of [[-22, -20, 8], [-9, -26, 5], [22, -22, 6]]) { p.fill(circle(x, y, r), '#ffffff', 0.75); p.fill(circle(x + 1, y + 1, r - 1.8), mix(c, '#ffffff', 0.75), 0.8); } },
+  pot: (p, c) => { for (const [x, y] of [[-14, -22], [0, -30], [14, -22]]) p.clay(circle(x, y, 10), '#fff3dc', { round: 6 }).fill(circle(x, y, 3.4), '#f2b12c'); p.clay(oval(0, -10, 21, 8), '#46774a', { round: 7 }); p.clay(poly(curve([[-24, -10], [24, -10], [28, 14], [0, 31], [-28, 14]])), c, { round: 15, shadow: 5 }); p.clay(box(0, -9, 52, 11, 5), mix(c, '#ffffff', 0.25), { round: 5 }); eyes(p, 0, 8, 8, 3); },
+};
+// Each thing has a rim of its colour and, on it, the sign of the corner it belongs to.
+for (const [k, f] of Object.entries(things)) for (let c = 0; c < 4; c++) add(`${k}_${c}`, 92, 92, (p) => { p.fill(circle(0, 0, 44), '#ffffff', 0.92).fill(cut(circle(0, 0, 44), circle(0, 0, 38.5)), COLOR[c]); f(p, COLOR[c]); }, 2);
+for (let c = 0; c < 4; c++) {
+  add('token_' + c, 76, 76, (p) => { p.clay(circle(0, 0, 32), COLOR[c], { round: 12, shadow: 6, shine: 0.4 }).fill(sign(c, 0, 0, 17), '#ffffff'); }, 2);
+  add('basket_back_' + c, 164, 130, (p) => { p.clay(cut(line(Array.from({ length: 13 }, (_, i) => [Math.cos(Math.PI + (i * Math.PI) / 12) * 58, -8 + Math.sin(Math.PI + (i * Math.PI) / 12) * 46] as Pt), 6), box(0, 90, 300, 150)), mix(COLOR[c], '#ffffff', 0.15), { round: 6 }); p.fill(oval(0, -6, 66, 22), '#5a3524').fill(oval(0, -2, 58, 16), '#3a2119'); });
+  add('basket_' + c, 164, 130, (p) => { const s = cut(poly(curve([[-68, -6], [68, -6], [56, 46], [0, 56], [-56, 46]], 5)), oval(0, -8, 62, 18)); p.clay(s, '#d79a55', { round: 13, shadow: 8 }); for (let j = 0; j < 3; j++) for (let i = -4; i < 5; i++) p.clay(box(i * 14 + (j % 2 ? 7 : 0), 17 + j * 13, 12, 9, 4), (i + j) % 2 ? '#c5843f' : '#e4ad68', { round: 4, grain: 0 }); p.clay(cut(cut(oval(0, -5, 72, 26), oval(0, -8, 60, 17)), box(0, -34, 200, 52)), COLOR[c], { round: 7 }); p.clay(circle(0, 32, 21), COLOR[c], { round: 9, shadow: 5 }).fill(sign(c, 0, 32, 11), '#ffffff'); });
+}
+add('shade', 700, 420, (p) => { p.shadow(oval(0, 0, 290, 160), 0, 0, 50, 0.6, '#12301c'); }, 0.4); add('spot', 90, 34, (p) => { p.shadow(oval(0, 0, 30, 8), 0, 0, 10, 0.55); });
+
+// ───────── Signs and buttons ─────────
+
+const button = (c: string, on: boolean) => (p: Pic): void => { const { w, h } = p, s = box(0, -2, w - 20, h - 22, 30); if (on) p.fill(box(0, -2, w - 6, h - 8, 36), CREAM); p.clay(box(0, 5, w - 20, h - 22, 30), mix(c, INK, 0.4), { round: 12, shadow: 7 }).clay(s, c, { round: 20, shine: 0.45 }); };
+for (const [k, c] of [['main', '#e2443a'], ['side', '#2f6f78'], ['good', '#46a355']] as const) { add('btn_' + k, 320, 104, button(c, false)); add(`btn_${k}_on`, 320, 104, button(mix(c, '#ffffff', 0.1), true)); }
+const slab = (c: string, r = 34) => (p: Pic): void => { p.clay(box(0, 0, p.w - 24, p.h - 24, r), c, { round: 16, shadow: 9, shine: 0.1 }); };
+add('slab', 640, 480, slab('#f0dcb8'), 1); add('slab_w', 880, 200, slab('#f0dcb8'), 1); add('slab_s', 260, 220, slab('#f0dcb8', 28), 1.2); add('slab_on', 260, 220, (p) => { p.fill(box(0, 0, p.w - 8, p.h - 8, 36), '#e2443a'); slab('#fff0d0', 28)(p); }, 1.2); add('slab_off', 260, 220, slab('#a8705c', 28), 1.2);
+const plate = (p: Pic): void => { p.fill(box(0, 0, p.w - 4, p.h - 4, (p.h - 4) / 2), INK, 0.88); }; add('plate', 700, 64, plate, 1); add('plate_s', 200, 64, plate); add('bubble', 460, 84, (p) => { p.shadow(box(0, -4, 440, 58, 26), 2, 5, 6, 0.35).fill(join([box(0, -6, 440, 58, 26), poly([[-14, 18], [14, 18], [0, 38]], 2)]), CREAM); }, 1.2);
+add('dark', 16, 16, (p) => p.fill(box(0, 0, 40, 40), INK)); add('pause', 56, 56, (p) => { for (const s of [-1, 1]) p.clay(box(s * 10, 0, 12, 38, 5), CREAM, { round: 5, shadow: 4 }); }, 2); add('lock', 60, 70, (p) => { p.clay(cut(cut(circle(0, -10, 20), circle(0, -10, 11)), box(0, 14, 80, 44)), CREAM, { round: 5 }).clay(box(0, 14, 46, 36, 9), '#f2b12c', { round: 9, shadow: 4 }).fill(circle(0, 11, 5), INK).fill(line([[0, 11], [0, 22]], 2.5), INK); }, 2);
+add('hand', 100, 120, (p) => { p.clay(join([line([[-12, -42], [-10, 10]], 11), box(6, 20, 52, 46, 18), line([[10, -4], [11, 12]], 10), line([[27, 2], [27, 16]], 9)], 5), CREAM, { round: 11, shadow: 8 }); p.clay(box(6, 48, 54, 18, 8), '#e2443a', { round: 7 }); }, 2);
+const peg = (c: string, x = 0): ((p: Pic) => void) => (p) => { p.clay(join([line([[x - 6, -26], [x - 9, 26]], 7, 8), line([[x + 6, -26], [x + 9, 26]], 7, 8)]), c, { round: 6, shadow: 5, shine: 0.5 }).fill(line([[x, -10], [x, 30]], 1.6), mix(c, INK, 0.5)).clay(box(x, -4, 34, 7, 3), '#9aa7b0', { round: 3 }); };
+add('clip', 52, 76, peg('#d9a366'), 2); add('gold', 52, 76, peg('#ffc62e'), 2); add('gold_off', 52, 76, (p) => { p.fill(join([line([[-6, -26], [-9, 26]], 7, 8), line([[6, -26], [9, 26]], 7, 8)]), INK, 0.28); }, 2); add('crown', 110, 80, (p) => { for (const [x, y, a] of [[-34, 4, -24], [-12, -8, -8], [12, -8, 8], [34, 4, 24]]) p.clay(move(join([line([[-4, -18], [-6, 18]], 5), line([[4, -18], [6, 18]], 5)]), x, y, a), '#ffc62e', { round: 5, shadow: 4, shine: 0.6 }); p.clay(line([[-40, 24], [0, 30], [40, 24]], 7), '#e2443a', { round: 6 }); }, 2);
+add('sun', 80, 80, (p) => { for (let i = 0; i < 8; i++) p.clay(move(box(0, -31, 9, 13, 4), 0, 0, i * 45), '#f2b12c', { round: 4 }); p.clay(circle(0, 0, 22), '#ffc62e', { round: 14, shadow: 4 }); }, 2); add('cloud', 120, 76, (p) => { p.clay(join([circle(-30, 6, 20), circle(-4, -8, 26), circle(28, 4, 21), box(0, 14, 96, 24, 12)], 8), '#8397ab', { round: 16, shadow: 5 }); }, 1.5);
+add('drop', 10, 34, (p) => p.fill(line([[0, -12], [0, 12]], 1.4, 3), '#cfe6f2', 0.75)); add('gustl', 180, 40, (p) => p.fill(line(curve([[-80, 6], [-20, -8], [40, 4], [78, -4]], 6, false), 3.4, 0.6), '#ffffff', 0.7)); add('leaf', 34, 24, (p) => { p.clay(poly(curve([[-14, 0], [0, -8], [14, 0], [0, 8]])), '#e8a33a', { round: 6 }); });
+add('tuft', 90, 60, (p) => { for (let i = -3; i < 4; i++) p.fill(line([[i * 6, 24], [i * 12, -14 + Math.abs(i) * 6]], 5, 1.4), i % 2 ? '#6fae5a' : '#4d8a4a'); });
+[['#e2443a', '#ffd9c9'], ['#f2b12c', '#fff3dc'], ['#7a4fa0', '#e6d2f2']].forEach(([a, b], n) => add('cloth' + n, 100, 100, (p) => { p.clay(box(0, 0, 84, 84, 12), a, { round: 7, shadow: 5 }); for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) p.fill(n === 0 ? circle(i * 24, j * 24, 7) : n === 1 ? box(i * 24, j * 24, 11, 11, 2) : sign(3, i * 24, j * 24, 8), b); }));
+add('icon_basket', 104, 96, (p) => { p.clay(cut(line(Array.from({ length: 9 }, (_, i) => [Math.cos(Math.PI + (i * Math.PI) / 8) * 34, -2 + Math.sin(Math.PI + (i * Math.PI) / 8) * 34] as Pt), 5), box(0, 60, 200, 110)), '#c5843f', { round: 5 }).clay(poly(curve([[-42, -4], [42, -4], [34, 34], [-34, 34]], 5)), '#d79a55', { round: 11, shadow: 5 }).clay(box(0, -4, 88, 12, 6), '#e2443a', { round: 6 }); for (const i of [-20, 0, 20]) p.fill(line([[i, 8], [i, 28]], 2), '#a86a30'); }, 2);
+add('icon_peg', 104, 96, (p) => { peg('#8cc468', -16)(p); peg('#5a9a4a', 18)(p); }, 2); add('icon_patch', 104, 96, (p) => { p.clay(move(box(0, 0, 66, 62, 9), 0, 0, -8), '#e2443a', { round: 7, shadow: 5 }); for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) p.fill(circle(i * 20 + j * 3, j * 19 - i * 3, 5.5), '#ffd9c9'); p.fill(line([[-38, 22], [-26, 30]], 2), INK).fill(line([[24, -34], [36, -24]], 2), INK); }, 2);
+add('sheet_i', 120, 96, (p) => { const s = poly(curve([[-50, -30], [0, -20], [50, -34], [46, 30], [0, 22], [-48, 34]], 6)); p.shadow(s, 2, 6, 7, 0.4).fill(s, (x, y) => { const a = Math.floor((x + 200) / 11) % 2, b = Math.floor((y + 200) / 11) % 2; return a && b ? [92, 142, 200] : a || b ? [176, 206, 234] : [250, 251, 252]; }); }, 1.5);
+
+/** The cover: the pulled sheet with a cat on it, four people at the corners, everything flies. */
+add('cover', 1280, 720, (p) => {
+  const lay = (name: string, x: number, y: number, z = 1, deg = 0): void => { const q = P[name].make(z * 0.85), c = Math.cos((deg * Math.PI) / 180), s = Math.sin((deg * Math.PI) / 180), W = P[name].w * z, H = P[name].h * z, r = Math.hypot(W, H) / 2, k = q.width / W; for (let j = Math.floor(-r * p.k); j < r * p.k; j++) for (let i = Math.floor(-r * p.k); i < r * p.k; i++) { const a = i / p.k, b = j / p.k, u = Math.floor((a * c + b * s + W / 2) * k), v = Math.floor((b * c - a * s + H / 2) * k), X = Math.round((x + a + p.w / 2) * p.k), Y = Math.round((y + b + p.h / 2) * p.k); if (u < 0 || v < 0 || u >= q.width || v >= q.height || X < 0 || Y < 0 || X >= p.width || Y >= p.height) continue; const n = (v * q.width + u) * 4; p.put((Y * p.width + X) * 4, q.data[n], q.data[n + 1], q.data[n + 2], q.data[n + 3] / 255); } };
+  lay('yard0', 0, 0, 1); lay('shade', 0, 60, 1.15); lay('gran_2_glad', 440, -196, 1.15); lay('dad_3', -440, -196, 1.15);
+  const h = [0.15, 1, 0.55, 0.05], at = (u: number, v: number): Pt => { const z = (h[0] * (1 - u) * (1 - v) + h[1] * (1 + u) * (1 - v) + h[2] * (1 + u) * (1 + v) + h[3] * (1 - u) * (1 + v)) / 4; return [u * 372 * (1 - 0.1 * v), 34 - v * 200 - z * 150]; };
+  const n = 60; for (let j = n - 1; j >= 0; j--) for (let i = 0; i < n; i++) { const u = (i / n) * 2 - 1, v = (j / n) * 2 - 1, d = 2 / n, a = Math.floor(i / 5) % 2, b = Math.floor(j / 5) % 2, z = at(u, v), f = 0.9 + ((at(u, v + d)[1] - z[1] + 7) * 0.02 + (at(u + d, v)[1] - z[1]) * -0.03), c: [number, number, number] = a && b ? [92, 142, 200] : a || b ? [176, 206, 234] : [250, 251, 252]; const q = poly([z, at(u + d, v), at(u + d, v + d), at(u, v + d)], 0.8); p.fill(q, () => [c[0] * f, c[1] * f, c[2] * f]); }
+  lay('kid_0_glad', -478, 172, 1.25); lay('boy_1_glad', 486, 160, 1.25); lay('basket_back_0', -350, 270, 1.2); lay('basket_0', -350, 270, 1.2);
+  lay('cat_3', 70, -92, 1.7, 8); lay('sock_0', -210, 20, 1.5, -20); lay('yarn_2', 250, 110, 1.35, 20); lay('soap_1', -60, 116, 1.25, -12);
+}, 1);
+
+export const PICTURES = P;
+const made = new Set<string>();
+/** Makes the pictures that are not there yet. */
+export function ready(ctx: Ctx, names: string[]): void { for (const n of names) if (!FILES[n] && P[n] && !made.has(n)) { made.add(n); paint(ctx).write(n, P[n].make(), { width: P[n].w, height: P[n].h }); } }

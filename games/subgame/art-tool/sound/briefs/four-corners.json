@@ -1,0 +1,170 @@
+{
+ "title": "Four Corners, One Sheet",
+ "game": "Four people hold a bed sheet by its corners. Each can only lift the own corner, and lifting pushes things away. Socks, wool and a cat roll about; everybody has to be sent what is theirs before the rain comes.",
+ "player": "Watches things that roll, often two at once, with others on the same sofa who shout. Must hear without looking: something new has come, something went home, something was lost.",
+ "mood": "A windy washing morning in a noisy family. Warm, clumsy, everybody laughs at everybody.",
+ "music": [
+  {
+   "name": "song",
+   "seconds": 90,
+   "what": "All the time, title, menus and rounds of one minute. A busy cheerful morning that never gets in the way of people shouting across the room; light on its feet, with a little sway like cloth in the wind. Must loop without a seam and stay pleasant after twenty rounds.",
+   "zh": "整个游戏"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "often": "on every button",
+   "what": "A thumb presses soft clay.",
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "Not enough pegs, not open yet. Friendly.",
+   "zh": "现在不行"
+  },
+  {
+   "name": "lift",
+   "seconds": 0.25,
+   "often": "every second",
+   "what": "Wet cloth is pulled up with a small flap. Heard hundreds of times, so soft and short.",
+   "count": 3,
+   "zh": "抬起一角"
+  },
+  {
+   "name": "down",
+   "seconds": 0.25,
+   "often": "every second",
+   "what": "The cloth sinks back, even softer than the lift.",
+   "count": 3,
+   "zh": "放下一角"
+  },
+  {
+   "name": "drop",
+   "seconds": 0.25,
+   "often": "every 4 s",
+   "what": "Something light lands on stretched cloth and bounces once: look, a new one!",
+   "count": 3,
+   "zh": "新东西掉下来"
+  },
+  {
+   "name": "in",
+   "seconds": 0.25,
+   "often": "every 4 s",
+   "what": "Something soft falls into a wicker basket.",
+   "count": 2,
+   "zh": "进篮子"
+  },
+  {
+   "name": "home",
+   "seconds": 0.4,
+   "often": "every 5 s",
+   "what": "The right thing in the right basket. A small bright joy; the game plays it a little higher each time several come home in a row.",
+   "zh": "收对了"
+  },
+  {
+   "name": "wrong",
+   "seconds": 0.35,
+   "often": "now and then",
+   "what": "The right thing in the wrong basket: a comical \"oh well\", no blame.",
+   "zh": "进错篮子"
+  },
+  {
+   "name": "grass",
+   "seconds": 0.3,
+   "often": "every 10 s",
+   "what": "A thing tumbles over the edge into grass.",
+   "count": 2,
+   "zh": "掉进草里"
+  },
+  {
+   "name": "hole",
+   "seconds": 0.35,
+   "often": "now and then",
+   "what": "Something slips through the hole in the middle: gone.",
+   "zh": "从洞里掉下去"
+  },
+  {
+   "name": "meow",
+   "seconds": 0.6,
+   "often": "now and then from day 8",
+   "what": "The cat has come aboard, or it sits down and will not move. Self-satisfied.",
+   "count": 2,
+   "zh": "猫"
+  },
+  {
+   "name": "soap",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "A wet slippery thing lands: careful, this one does not stop.",
+   "zh": "肥皂"
+  },
+  {
+   "name": "wind",
+   "seconds": 1.4,
+   "often": "every 4 s on windy days",
+   "what": "A gust goes over the yard, from one side to the other.",
+   "zh": "一阵风"
+  },
+  {
+   "name": "rain",
+   "seconds": 3,
+   "often": "once a round",
+   "what": "The first drops on brick and leaves: ten seconds left. Hurry, but nobody is frightened.",
+   "zh": "开始下雨"
+  },
+  {
+   "name": "bell",
+   "seconds": 0.7,
+   "often": "once a round",
+   "what": "Go! Like calling the family to the yard.",
+   "zh": "开始"
+  },
+  {
+   "name": "won",
+   "seconds": 1.6,
+   "often": "every two minutes",
+   "what": "All in before the rain. The family cheers with full arms.",
+   "zh": "收完了"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.4,
+   "often": "now and then",
+   "what": "Drenched. Everybody laughs; one presses Again at once.",
+   "zh": "淋湿了"
+  },
+  {
+   "name": "gold",
+   "seconds": 0.8,
+   "often": "twelve times in all",
+   "what": "A golden peg snaps shut on the card.",
+   "zh": "金夹子"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.4,
+   "often": "nine times in all",
+   "what": "Pegs rattle on the shelf, the thing is yours.",
+   "zh": "买东西"
+  },
+  {
+   "name": "talk",
+   "seconds": 0.4,
+   "often": "every 15 s",
+   "what": "Somebody in the family mumbles a few syllables without words, cross and kind at once. The game plays it higher for the little brother and lower for the father.",
+   "count": 3,
+   "zh": "家里人说话"
+  },
+  {
+   "name": "again",
+   "seconds": 0.2,
+   "often": "for 4 s after a round",
+   "what": "A soft tick while the maddest moment of the day is shown once more, slowly.",
+   "zh": "回放"
+  }
+ ]
+}

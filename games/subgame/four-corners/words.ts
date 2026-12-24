@@ -1,0 +1,37 @@
+// Every word of the game in three languages.
+import type { Ctx } from '../../../engine/api/core';
+import type { Gear, Who } from './rules';
+
+export type Lang = 'en' | 'ja' | 'zh';
+export type Words = Record<Lang, string>;
+export function langOf(ctx: Ctx): Lang { const l = ctx.platform.lang.slice(0, 2); return l === 'ja' || l === 'zh' ? l : 'en'; }
+const w = (en: string, ja: string, zh: string): Words => ({ en, ja, zh });
+export const fill = (t: Words, lang: Lang, ...values: (string | number)[]): string => t[lang].replace(/\{(\d)\}/g, (_, i: string) => String(values[Number(i)]));
+
+export const TEXT = {
+  tagline: w('You can only push things away. Get someone else to lift.', '持ち上げると逃げていく。ほしいときは、人にたのもう。', '你一抬手它就跑。想要，得求别人抬。'),
+  start: w('Grab a corner', '角を持つ', '抓住一个角'), days: w('Washing days', '洗たくの日', '洗衣日'), party: w('Play together', 'みんなで', '几个人一起玩'), shop: w('Shed', '物おき', '储物间'), rank: w('Ranking', '順位', '排行榜'), back: w('Back', 'もどる', '返回'),
+  day: w('Day {0}', '{0}日目', '第 {0} 天'), need: w('Bring in {0}', '{0}こ取りこむ', '要收 {0} 件'), gold: w('{0} for the golden peg', '{0}こで金のせんたくばさみ', '收 {0} 件得金夹子'), choose: w('Your corner', 'あなたの角', '你站哪个角'),
+  hold: w('Hold to lift', '押しているあいだ、上がる', '按住，抬起来'), holdTouch: w('Hold anywhere on the screen', '画面のどこでも、押しつづける', '按住画面任何地方'), holdKeys: w('Hold Space', 'スペースを押しつづける', '按住空格'), holdPad: w('Hold A', 'Aを押しつづける', '按住 A'),
+  yours: w('Yours. Let go!', 'あなたの！ 手をおろして', '你的！放低！'), home: w('Home and dry', '取りこんだ！', '收好了'), wrong: w('Finders keepers', 'もらっちゃった', '白捡一件'), grass: w('Into the grass', '草の上へ', '掉草里了'), hole: w('Down the hole', '穴に落ちた', '从洞里掉下去了'),
+  next: w('One moment', 'はじまるよ', '准备好'), rain: w('Rain is coming', '雨が来る', '雨要来了'), craziest: w('Moment of the day', '今日いちばんの見せ場', '今天最离谱的一次'),
+  won: w('All in before the rain', '雨のまえに、ぜんぶ', '赶在雨前收完了'), lost: w('Rain got it. Again?', '降られちゃった。もう一回？', '让雨淋了，再来？'), again: w('Again', 'もう一回', '再来一次'), go: w('Go', 'はじめる', '开始'), tomorrow: w('Next day', '次の日へ', '第二天'), on: w('Carry on', 'つづける', '继续'), leave: w('Go inside', '家に入る', '回屋里'), rest: w('A short rest', 'ひとやすみ', '歇一下'),
+  brought: w('Brought in', '取りこんだ', '收回来'), fell: w('Fell down', '落とした', '掉下去'), pegs: w('Pegs', 'せんたくばさみ', '夹子'), goldGot: w('A golden peg!', '金のせんたくばさみ！', '一枚金夹子！'), forDay: w('For the day', '一日のごほうび', '过了这天'),
+  buy: w('{0}', '{0}', '{0}'), full: w('Done', '買いきった', '买齐了'), pattern: w('Pattern', 'もよう', '花样'), later: w('More after day {0}', '{0}日目のあとに、ふえる', '过了第 {0} 天，会有新东西'),
+  together: w('All together', 'いっしょに', '一起收'), togetherTip: w('One goal for all. Any washing day you have reached.', 'みんなで目標をめざす。進んだ日までえらべる。', '全家一个目标，玩你走到的那一天。'), own: w('Each for himself', 'それぞれで', '各拿各的'), ownTip: w('Three rounds. Your basket, your points.', '三回勝負。自分のかごが、自分の点。', '三局。自己的篮子，自己的分。'), team: w('Two sides', 'ふた組で', '两边拉'), teamTip: w('You and the one across. Only your two baskets count.', '向かいの人と組。ふたりのかごだけが点になる。', '和对角的人一队，只算你们两只篮子。'),
+  shout: w('Backs turned', '背中むき', '蒙着喊'), shoutTip: w('One looks and calls. The others turn round and hold their keys.', 'ひとりだけ画面を見て声をかける。ほかの人は背中をむける。', '一个人看着喊，其他人背过身，只管按。'), line: w('The endless line', 'おわらない洗たく', '没完没了的晾衣绳'), lineTip: w('Faster and faster. Three things lost, and it is over.', 'だんだん速くなる。三つ落としたら、おしまい。', '越来越密，掉三样就结束。'), shut: w('After day 12', '12日目のあとで', '过了第 12 天开'),
+  lift: w('Who plays? Lift your corner', '遊ぶ人は、自分の角を一度上げて', '要玩的人，各自把自己的角抬一下'), liftTouch: w('Touch the part of the screen nearest to you', '自分に近い角の画面にさわる', '按离自己最近的那一角画面'), liftKeys: w('Keys Q, P, Z, M, or one gamepad each', 'キーはQ・P・Z・M、または一人一つのパッド', '键盘 Q、P、Z、M，或者一人一只手柄'), nobody: w('The family takes the other corners', 'ほかの角は、家族が持つ', '其余的角由家里人来'),
+  round: w('Round {0} of 3', '{0}回目／3', '第 {0} 局，共 3 局'), crown: w('The crown of pegs', 'せんたくばさみの王冠', '夹子做的王冠'), nextRound: w('Next round', '次の回', '下一局'), best: w('Longest {0} s', '最長 {0}秒', '最久 {0} 秒'), record: w('A new best!', '新記録！', '新纪录！'), seconds: w('{0} s', '{0}秒', '{0} 秒'), side: w('This side wins', 'こちらの組の勝ち', '这一边赢了'), draw: w('A draw', '引き分け', '平手'),
+  end1: w('The sky is empty, the line is empty, the baskets are full.', '空もひもも空っぽ、かごはいっぱい。', '天空了，绳子空了，篮子满了。'), end2: w('Gran: "Same time tomorrow."', 'おばあちゃん「あしたも、この時間にね。」', '奶奶：“明天还是这个时候。”'), end3: w('The endless line is open now.', '「おわらない洗たく」が開いた。', '“没完没了的晾衣绳”开了。'),
+  gust: w('Wind! Things drift by themselves', '風！ ひとりでに流れる', '起风了，东西会自己偏'), wet: w('Wet sheet: arms are slow', 'ぬれたシーツは、上がるのがおそい', '床单湿了，抬手慢一半'),
+};
+export const DAY_NAMES: Words[] = [w('The first line', 'はじめての洗たく', '第一根晾衣绳'), w('Four baskets', '四つのかご', '四只篮子'), w('Worn through', '穴があいた', '磨破了'), w('Still wet', 'しぼりわすれ', '没拧干'), w('Who brought soap?', '石けんはだれの', '谁带了肥皂'), w('Two brothers', '弟がふたり', '两个弟弟'), w('East wind', '東の風', '东风'), w('Kittens on board', '子ねこも乗った', '小猫上来了'), w('Before the rain', '雨のまえ', '要下雨了'), w('Two in the wind', '風の中にふたつ', '风里两样'), w('A new sheet', '新しいシーツ', '换了新床单'), w("The whole family's washing", '家じゅうの洗たくもの', '全家的衣服')];
+export const DAY_TIPS: Words[] = [w('Lift, and the sock rolls to the other side.', '上げると、くつ下は反対がわへころがる。', '抬手，袜子就往对面滚。'), w('Red things go into the red basket.', '赤いものは、赤いかごへ。', '红的进红篮子，看颜色和记号。'), w('A hole in the middle. Go round it.', 'まん中に穴。よけて通ろう。', '中间有个洞，要绕着走。'), w('Lift earlier: the wet sheet is slow.', 'ぬれて重い。早めに上げよう。', '湿床单慢，要早一点抬。'), w('Soap hardly stops. Somebody must brake.', '石けんは止まらない。だれかがブレーキ。', '肥皂停不住，要有人在对面刹一下。'), w('Your brothers mean well. Make up for them.', '弟たちは一生けんめい。まちがいは助けよう。', '弟弟们很努力，抬错了你来补。'), w('Look where the leaves fly.', '葉っぱのとぶ方を見よう。', '看树叶往哪边飞。'), w('A cat that sits needs a steep slope.', 'すわったねこは、急な坂で動く。', '猫坐下了，要坡陡才肯动。'), w('Nothing new, only quick.', '新しいことはなし。ただ、速い。', '没有新花样，就是快。'), w('Send the nearer one home first.', '近いほうから、先に。', '先送离篮子近的那样。'), w('A stiff sheet: it takes longer to lift.', 'かたい布で、上がるのに少しかかる。', '新床单硬，抬手稍慢。'), w('Wind, soap, cats and a hole. Good luck.', '風も石けんも、ねこも穴も。がんばって。', '风、肥皂、猫、洞，全来了。')];
+export const NAMES: Partial<Record<Who, Words>> = { dad: w('Dad', 'お父さん', '爸爸'), mate: w("Dad's friend", 'お父さんの同僚', '爸爸的同事'), gran: w('Gran', 'おばあちゃん', '奶奶'), boy: w('Little brother', '弟', '弟弟') };
+export const SAY: Partial<Record<Who, Words[]>> = {
+  dad: [w("Mine's up. Is mine up? It's up.", '上げてるよ。上がってる？ よし。', '我抬了啊。我抬了吗？抬了。'), w('Left. My left. No, your left.', '左、ぼくの左。いや、きみの左。', '往左，我的左，不对，你的左。'), w('Nobody saw that.', '今のは、なかったことに。', '刚才那个不算啊。')],
+  mate: [w('I only came for tea.', 'お茶をのみに来ただけなのに。', '我只是来喝杯茶的。'), w('Is it always like this?', 'いつもこうなんですか？', '你们家一直这样吗？'), w('Sorry! Sorry.', 'すみません！', '对不起，对不起。')],
+  gran: [w("I'm coming, I'm coming.", 'はいはい、いま上げますよ。', '来了来了，别催。'), w('In my day the sheet had no hole.', 'むかしは穴なんてなかったのにねえ。', '这床单以前可没洞。'), w("Leave the cat. She'll walk.", 'ねこはいいの。自分で歩くから。', '猫不用管，它自己会走。')],
+  boy: [w('I GOT IT. Which one?', 'まかせて！ ……どれ？', '看我的！……哪个来着？'), w('That sock looked at me.', 'あのくつ下、こっち見た。', '那只袜子看了我一眼。'), w('I was helping!', 'てつだってたの！', '我是在帮忙！')],
+};
+export const SHOP_TEXT: Record<keyof Gear, { name: Words; tip: Words }> = { basket: { name: w('Big baskets', '大きなかご', '大篮子'), tip: w('A wider mouth catches quicker things.', '口が広く、速くても受けとめる。', '篮口更大，东西快一点也收得住。') }, peg: { name: w('Bamboo pegs', '竹のせんたくばさみ', '竹夹'), tip: w('Your sheet goes up and down quicker.', 'シーツの上げ下げが速くなる。', '抬手放手都更快。') }, patch: { name: w('Patches', 'つぎあて', '补丁'), tip: w('Makes the hole in the sheet smaller.', 'シーツの穴が小さくなる。', '床单上的洞变小。') } };
