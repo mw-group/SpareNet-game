@@ -1,0 +1,123 @@
+{
+ "title": "Seven Times in Ten",
+ "zh": "七成会下雨",
+ "game": "Every evening a village asks whether it will rain. The player reads omens, hangs up a board from one to nine in ten and sleeps. Then three seconds of silence, and either rain on the roof or crickets.",
+ "player": "Someone who likes to think for half a minute and then to listen. Being unlucky must never sound like being wrong.",
+ "mood": "Dusk in a mountain village, wood, wind, a well; everyone seems to wait for one word.",
+ "music": [
+  {
+   "name": "evening",
+   "seconds": 80,
+   "what": "A very quiet evening piece with much air between the notes. It stops before the night, so that the silence is really silent.",
+   "zh": "傍晚的村子"
+  }
+ ],
+ "loops": [
+  {
+   "name": "crickets",
+   "seconds": 10,
+   "what": "Crickets of a dry night, a few, near and far. No beginning and no end to be heard.",
+   "zh": "虫声"
+  },
+  {
+   "name": "rain1",
+   "seconds": 8,
+   "what": "Rain on tiles: dull, full, even.",
+   "zh": "瓦上的雨"
+  },
+  {
+   "name": "rain2",
+   "seconds": 8,
+   "what": "Rain on tin, copper, glass: bright, single hits can be heard.",
+   "zh": "铁皮上的雨"
+  },
+  {
+   "name": "rain3",
+   "seconds": 8,
+   "what": "Rain on thatch, bamboo, cloth, paper: soft, close to nothing.",
+   "zh": "茅草上的雨"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "often",
+   "what": "A wooden button gives way.",
+   "count": 1,
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "Not possible now. Dull and friendly.",
+   "count": 1,
+   "zh": "不行"
+  },
+  {
+   "name": "knock1",
+   "seconds": 0.2,
+   "often": "very often: the board moves one notch, and once loud when it is hung",
+   "what": "A small wooden board touches a wooden pole. Must bear 0.7 to 1.2 of its pitch.",
+   "count": 3,
+   "zh": "木牌碰杆子"
+  },
+  {
+   "name": "bean0",
+   "seconds": 0.1,
+   "often": "three times each evening",
+   "what": "One dried bean falls into a bowl. The same sound on dry days and on rainy days: this is the heart of the game.",
+   "count": 2,
+   "zh": "豆子落碗"
+  },
+  {
+   "name": "sift",
+   "seconds": 0.7,
+   "often": "often",
+   "what": "Many beans are poured or pushed aside in a flat bowl.",
+   "count": 1,
+   "zh": "拨豆子"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.4,
+   "often": "now and then",
+   "what": "Beans change hands.",
+   "count": 1,
+   "zh": "换东西"
+  },
+  {
+   "name": "page",
+   "seconds": 0.4,
+   "often": "now and then",
+   "what": "A page of an old ledger is turned.",
+   "count": 1,
+   "zh": "翻账"
+  },
+  {
+   "name": "drip1",
+   "seconds": 0.2,
+   "often": "often in rain, very soft",
+   "what": "One heavy drop from the eaves.",
+   "count": 3,
+   "zh": "屋檐滴水"
+  },
+  {
+   "name": "bird",
+   "seconds": 1.0,
+   "often": "dry mornings",
+   "what": "One bird greets the day.",
+   "count": 1,
+   "zh": "早上的鸟"
+  },
+  {
+   "name": "win",
+   "seconds": 1.6,
+   "often": "rarely",
+   "what": "A year is over, or a riddle is solved: warm, short.",
+   "count": 1,
+   "zh": "过了一年"
+  }
+ ]
+}

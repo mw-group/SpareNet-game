@@ -1,0 +1,152 @@
+{
+  "en": {
+    "goal": "Say each evening how likely rain is tomorrow, from one to nine in ten, as honestly as the omens allow.",
+    "steps": [
+      "Look at the season first: it tells on how many days in ten it rains anyway.",
+      "Then the omens. The blue row shows how many of ten eves before rain looked like tonight, the yellow row how many of ten eves before a dry day.",
+      "Unsure? In the dish a hundred beans stand for a hundred evenings. Tap an omen and those that do not fit go away.",
+      "Hang the board. The old man hangs his beside it: the closer, the more beans. Whether it rains does not change your beans.",
+      "After seven days the ledger shows whether your sevens really were sevens."
+    ],
+    "controls": [
+      {
+        "input": "Drag along the pole",
+        "does": "Move the board"
+      },
+      {
+        "input": "Tap a card or the bowl",
+        "does": "Open the dish of beans"
+      },
+      {
+        "input": "Mouse wheel",
+        "does": "Move the board"
+      },
+      {
+        "input": "Left, right, or 1 to 9",
+        "does": "Move the board"
+      },
+      {
+        "input": "B",
+        "does": "Beans"
+      },
+      {
+        "input": "Space or Enter",
+        "does": "Hang the board"
+      },
+      {
+        "input": "Esc",
+        "does": "Menu"
+      },
+      {
+        "input": "Gamepad: stick, A, X, B",
+        "does": "Move, hang, beans, menu"
+      }
+    ],
+    "tips": [
+      "Dry after \"seven in ten\" is not a mistake. Three times in ten it has to be so.",
+      "What is not there also counts: a dry rope speaks against rain.",
+      "An omen whose two rows are equal says nothing.",
+      "From the fourth week on only the same notch earns three beans."
+    ]
+  },
+  "ja": {
+    "goal": "毎晩、明日の雨が何割くらいかを、しるしの言うとおり正直に、一割から九割のあいだで答えます。",
+    "steps": [
+      "まず季節を見ます。十日のうち何日降る季節かがわかります。",
+      "つぎに、しるし。青い列は雨の前の晩が十回あったら今夜と同じだった回数、黄色い列は晴れの前の晩の回数です。",
+      "迷ったら豆の皿へ。豆百つぶが、百日ぶんの晩です。しるしにふれると、合わない豆がなくなります。",
+      "札をかけると、爺さんもとなりに札をかけます。近いほど豆がもらえます。雨が降ったかどうかは関係ありません。",
+      "七日たつと帳面で、「七割」と言った日が本当に七割降ったかがわかります。"
+    ],
+    "controls": [
+      {
+        "input": "竿にそって指を動かす",
+        "does": "札を動かす"
+      },
+      {
+        "input": "カードか鉢にふれる",
+        "does": "豆の皿をひらく"
+      },
+      {
+        "input": "マウスのホイール",
+        "does": "札を動かす"
+      },
+      {
+        "input": "左右の矢印、1〜9",
+        "does": "札を動かす"
+      },
+      {
+        "input": "B",
+        "does": "豆で考える"
+      },
+      {
+        "input": "スペースかEnter",
+        "does": "札をかける"
+      },
+      {
+        "input": "Esc",
+        "does": "メニュー"
+      },
+      {
+        "input": "ゲームパッド：スティック、A、X、B",
+        "does": "動かす、かける、豆、メニュー"
+      }
+    ],
+    "tips": [
+      "七割と言って晴れても、まちがいではありません。十回に三回はそうなるはずです。",
+      "見えなかったしるしも数に入れます。縄が乾いていれば、雨から遠ざかります。",
+      "二つの列が同じしるしは、何も言っていません。",
+      "四週目からは、同じ目でないと豆三つはもらえません。"
+    ]
+  },
+  "zh": {
+    "goal": "每天傍晚说出明天下雨有几成把握，从一成到九成，兆头说几成就老实说几成。",
+    "steps": [
+      "先看季节：这时候十天里本来就有几天下雨。",
+      "再看兆头。蓝的一行是下雨前的十个晚上里，有几晚和今晚一样；黄的一行是不下雨前的十个晚上。",
+      "拿不准就拨豆子。一百颗豆就是一百个晚上，点一样兆头，对不上的就拿走。",
+      "挂上木牌，老看天人也在旁边挂出他的。离得越近，豆子越多；第二天下没下，都不影响得豆。",
+      "每七天翻一次账，看你说七成的日子里，是不是真有七成下了雨。"
+    ],
+    "controls": [
+      {
+        "input": "沿着杆子拖",
+        "does": "移动木牌"
+      },
+      {
+        "input": "点卡片或点碗",
+        "does": "拨豆子"
+      },
+      {
+        "input": "鼠标滚轮",
+        "does": "移动木牌"
+      },
+      {
+        "input": "左右方向键，或 1 到 9",
+        "does": "移动木牌"
+      },
+      {
+        "input": "B",
+        "does": "拨豆子"
+      },
+      {
+        "input": "空格或回车",
+        "does": "挂上木牌"
+      },
+      {
+        "input": "Esc",
+        "does": "菜单"
+      },
+      {
+        "input": "手柄：摇杆、A、X、B",
+        "does": "移动、挂牌、拨豆子、菜单"
+      }
+    ],
+    "tips": [
+      "说七成而没下，不算说错。十回里本来就该有三回这样。",
+      "没看见的也要算：井绳没潮，就是往不下那边推。",
+      "两行一样多的兆头，什么也没说。",
+      "从第四周起，挂在同一格才给三颗豆。"
+    ]
+  }
+}

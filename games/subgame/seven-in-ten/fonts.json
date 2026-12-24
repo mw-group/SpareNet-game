@@ -1,0 +1,6 @@
+{
+  "sign-ja": { "from": "dotgothic", "to": "sign-ja.ttf" },
+  "sign-zh": { "from": "zcoolhuangyou", "to": "sign-zh.ttf" },
+  "body-ja": { "from": "dotgothic", "to": "body-ja.ttf" },
+  "body-zh": { "from": "notosanssc", "weight": 700, "to": "body-zh.ttf" }
+}
