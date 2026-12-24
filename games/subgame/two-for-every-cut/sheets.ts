@@ -21,7 +21,7 @@ export function helpSheet(s: Stage): void {
   HOW.forEach((l, i) => {
     const y = 268 - i * 122;
     s.pic(ic[i], -248, y, 43, { w: [70, 66, 40, 78, 44][i] });
-    s.text(fold(l[s.lang], 25, 440), -186, y, 25, { align: 'left', layer: 43, fit: 460 });
+    s.text(fold(l[s.lang], 27, 470), -196, y, 27, { align: 'left', layer: 43 });
   });
   s.button({ x: 0, y: -354, w: 300, h: 88, label: s.say('close'), id: 'close', go: () => o.close() });
 }
@@ -68,8 +68,8 @@ export function street(s: Stage, data: unknown): void {
       const p = s.pic(!open ? 'shutter' : best ? 'pane-lit' : 'pane', x, y, 3, { w: 92 });
       if (saved.watered[i]) s.pic('head-' + i, x, y - 6, 4, { w: 62 });
       if (best) s.pic('flower-' + (i % 6), x - 26, y - 46, 5, { w: 40 });
-      s.text(String(i + 1), x + (best ? 14 : 0), y - 62, 25, { layer: 6, outline: { color: '#fff6e4', width: 5 } });
-      if (best) s.text('·' + best, x + 42, y - 62, 20, { layer: 6, outline: { color: '#fff6e4', width: 5 }, color: best <= WALLS[i].best + 1 ? '#4f7540' : '#8c746a' });
+      s.text(String(i + 1), x + (best ? 6 : 0), y - 62, 27, { layer: 6, outline: { color: '#fff6e4', width: 5 } });
+      if (best) s.text('·' + best, x + 40, y - 62, 24, { layer: 6, outline: { color: '#fff6e4', width: 5 }, color: best <= WALLS[i].best + 1 ? '#4f7540' : '#8c746a' });
       s.hot({ x, y: y - 14, w: 98, h: 122, id: 'wall-' + (i + 1), off: !open, press: (on) => { p.scaleX = p.scaleY = on ? 0.93 : 1; }, go: () => { hear(ctx, 'tap'); ctx.goto('play', { wall: i }); } });
       ctx.world.spawn({ x, y, tags: ['button', 'wall-' + (i + 1)] });
       if (i === at && open && !best) { const m = s.pic('i-cut', x, y + 4, 7, { w: 58 }); s.each(() => { m.y = y + 4 + Math.sin(s.now * 3) * 5; }); }
@@ -100,19 +100,19 @@ function shed(s: Stage): void {
   const again = (): void => { store(ctx, saved); o.close(); shed(s); };
   s.sign(s.say('shed'), -40, 428, 48, { layer: 43 });
   s.pic('petal', 206, 428, 43, { w: 46 }); s.sign(String(saved.petals), 262, 428, 36, { layer: 43 });
-  s.text(fold(s.say('oneTool'), 22, 560), 0, 366, 22, { layer: 43, fit: 580, color: '#8c746a' });
+  s.text(fold(s.say('oneTool'), 24, 590), 0, 366, 24, { layer: 43, color: '#8c746a' });
   TOOLS.forEach((t, i) => {
-    const y = 268 - i * 142, has = saved.tools.includes(t);
-    s.face('tile', 0, y, 590, 130, 2);
+    const y = 252 - i * 158, has = saved.tools.includes(t);
+    s.face('tile', 0, y, 600, 150, 2);
     s.pic('i-' + t, -238, y, 43, { w: 84 });
-    s.text(s.say(t), -180, y + 32, 30, { align: 'left', layer: 43 });
-    s.text(fold(s.say(t + 'Do'), 20, 280), -180, y - 16, 20, { align: 'left', layer: 43, fit: 300 });
+    s.text(s.say(t), -180, y + 44, 30, { align: 'left', layer: 43 });
+    s.text(fold(s.say(t + 'Do'), 24, 306), -180, y - 20, 24, { align: 'left', layer: 43 });
     if (has) s.button({ x: 208, y, w: 140, h: 76, label: s.say(saved.with === t ? 'brought' : 'bring'), kind: saved.with === t ? 'quiet' : 'main', id: t, size: 26, go: () => { saved.with = t; again(); } });
     else { s.button({ x: 208, y: y - 16, w: 140, h: 76, label: s.say('buy'), id: t, size: 28, off: saved.petals < PRICE[t], quiet: true, go: () => { saved.petals -= PRICE[t]; saved.tools.push(t); saved.with = t; hear(ctx, 'gift'); again(); } }); s.pic('petal', 186, y + 42, 43, { w: 30 }); s.text(String(PRICE[t]), 222, y + 42, 25, { layer: 43 }); }
   });
-  s.text(s.say('glaze'), 0, -164, 27, { layer: 43 });
+  s.text(s.say('glaze'), 0, -178, 27, { layer: 43 });
   for (let i = 0; i < 6; i++) {
-    const x = -240 + i * 96, y = -248, has = saved.glazes.includes(i), can = has || saved.petals >= 5;
+    const x = -240 + i * 96, y = -258, has = saved.glazes.includes(i), can = has || saved.petals >= 5;
     const p = s.pic('pot-' + i, x, y, 43, { w: 82, alpha: can ? 1 : 0.4 });
     if (saved.glaze === i) s.pic('pick', x, y, 42, { w: 108 });
     if (!has) { s.pic('petal', x - 12, y - 62, 43, { w: 24 }); s.text('5', x + 14, y - 62, 22, { layer: 43 }); }
@@ -130,11 +130,11 @@ export function ownStreet(s: Stage): void {
   for (let i = 0; i < 12; i++) {
     const x = -226 + (i % 3) * 226, y = 444 - Math.floor(i / 3) * 196, w = saved.own[i], l = w && fromCode(w.code);
     s.face('tile', x, y, 208, 182, 1);
-    if (!l) { s.text(s.say('empty'), x, y, 22, { layer: 3, color: '#b9a594' }); continue; }
+    if (!l) { s.text(s.say('empty'), x, y, 24, { layer: 3, color: '#b9a594' }); continue; }
     const c = Math.min(150 / l.w, 124 / l.h);
     const dot = (q: number, name: string, k: number): void => { s.pic(name, x + ((q % l.w) - (l.w - 1) / 2) * c, y + 18 + (Math.floor(q / l.w) - (l.h - 1) / 2) * c, 3, { w: c * k }); };
     for (const q of l.stones) dot(q, 'stone', 1.5); for (const q of l.windows) dot(q, 'pane', 1.6); for (const q of l.pots) dot(q, 'flower-' + (q % 6), 2);
-    s.text(`${i + 1}　${w.best ? w.best + ' / ' : ''}${l.best}`, x, y - 70, 21, { layer: 4 });
+    s.text(`${i + 1}　${w.best ? w.best + ' / ' : ''}${l.best}`, x, y - 68, 24, { layer: 4 });
     s.hot({ x, y, w: 208, h: 182, id: 'own-' + i, go: () => { hear(ctx, 'page'); wallSheet(i, l); } });
   }
   const wallSheet = (i: number, l: Wall): void => {

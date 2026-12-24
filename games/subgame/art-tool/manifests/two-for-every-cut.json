@@ -690,6 +690,15 @@
    "refUse": "same"
   },
   {
+   "name": "hand",
+   "file": "assets/hand.png",
+   "size": [
+    90,
+    110
+   ],
+   "prompt": "A small cartoon hand seen from above, the index finger stretched out and pointing up, red cuff at the bottom. It shows where to tap. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
    "name": "head-20",
    "file": "assets/head-20.png",
    "size": [

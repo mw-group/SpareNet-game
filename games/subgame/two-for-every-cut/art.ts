@@ -14,6 +14,8 @@ export const STYLE = {
   ink: C.ink, dim: '#4a3a3466', ring: '#e2674f',
   /** The sign font's digits are hard to read: signs with a number take the body font. */
   digits: true,
+  /** Smallest letters anywhere. */
+  least: 24,
   buttons: {
     main: { ink: '#fffaf0', font: 'body', outline: '#4f7540', lift: 3 },
     quiet: { ink: '#54403a', font: 'body', lift: 3 },
@@ -265,6 +267,7 @@ export const ART: Record<string, Art> = {
   day: { w: 40, h: 40, draw: (s) => { s.push(-13, -10, 0.86, 40); leaf(s, 40, 26, C.young, C.leaf); s.pop(); } },
   'day-gone': { w: 40, h: 40, draw: (s) => { s.push(-13, -10, 0.86, 40); s.put(leafForm(40, 26), C.ink, { alpha: 0.14 }); s.pop(); } },
   petal: { w: 44, h: 44, draw: (s) => { s.push(0, 0, 1, 14); brush(s, heart(17), wash(C.petal, { to: '#f7c4c8', size: 10 }), { line: 1.3 }); s.pop(); } },
+  hand: { w: 90, h: 110, draw: (s) => { const f = join(line([[-6, 44], [-4, 0]], 17), blob([[-20, 8], [-8, 14], [8, 12], [26, 6], [32, -10], [28, -36], [10, -50], [-10, -46], [-24, -24], [-36, -8], [-30, 2]])); shade(s, f, 4, -5, 0.35, 6); s.put(grow(f, 3), C.ink); s.put(f, wash('#fdeed8', { size: 18, blotch: 0.06, rim: 6 })); for (const x of [6, 17]) s.put(line([[x, 8], [x + 2, -8]], 2.2), C.ink, { alpha: 0.6 }); brush(s, box(8, -50, 44, 12, 4), '#e2674f', { line: 1.4 }); } },
   bubble: { w: 640, h: 128, k: 1.5, draw: (s) => { const f = join(box(26, 0, 560, 104, 26), poly([[-250, 14], [-290, -10], [-250, -18]], 2)); shade(s, f, 3, -5, 0.22, 7); brush(s, f, wash('#fffaf0', { size: 80, blotch: 0.04, rim: 8, edge: 0.06 }), { line: 1.8 }); } },
   'i-again': ico((s) => { s.put({ ...minus(circle(0, 0, 25), circle(0, 0, 18)), d: (x, y) => Math.max(Math.abs(Math.hypot(x, y) - 21) - 3.5, x > 0 && y > 0 && y > x * 0.35 ? 4 : -9) }, C.ink); s.push(18, 11, 1, 125); s.put(poly([[13, 0], [-8, 12], [-8, -12]], 2), C.ink); s.pop(); }),
   'i-before': ico((s) => { s.push(12, -2, 0.62, 0); scissors(s, 17); s.pop(); arrow(s, [[4, -26], [-14, -26], [-22, -26]], 180); s.put(line([[-28, 14], [-28, -10]], 5), C.ink); }),

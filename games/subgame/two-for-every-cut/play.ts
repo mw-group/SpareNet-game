@@ -37,8 +37,8 @@ export function play(s: Stage, data: unknown): void {
   let talk: Actor[] = [], talkT = 0;
   const tell = (who: number, text: string, seconds = 5): void => {
     for (const a of talk) a.kill();
-    const y = -386, t = fold(text, 25, 500);
-    talk = [s.pic('bubble', 22, y, 24, { w: 620 }), who === 2 ? s.pic('cat', -300, y + 4, 25, { w: 92 }) : s.pic('head-' + who, -300, y, 25, { w: 112 }), s.text(t, 48, y, 25, { layer: 26, fit: 520 })];
+    const y = -386, t = fold(text, 28, 510);
+    talk = [s.pic('bubble', 22, y, 24, { w: 620 }), who === 2 ? s.pic('cat', -300, y + 4, 25, { w: 92 }) : s.pic('head-' + who, -300, y, 25, { w: 112 }), s.text(t, 48, y, 28, { layer: 26 })];
     talkT = seconds;
     const all = talk;
     void s.run(0.25, (e) => { for (const a of all) if (a.alive) a.alpha = e; });
@@ -168,17 +168,17 @@ export function play(s: Stage, data: unknown): void {
     if (s.byKeys) { inRow = false; pick = tool === 'bud' ? oldCells()[0] : 0; way = tool === 'twine' ? -1 : [0, 1, 2, 3, 4, 5, 6, 7].find((e) => g.can({ bud: pick, d: e }))!; show(); }
   }
   function chooseTool(): void {
-    const o = s.open({ w: 600, h: 560, back: () => o.close() });
-    s.sign(s.say('oneTool'), 0, 224, 27, { fit: 540, font: 'body' });
+    const o = s.open({ w: 640, h: 760, back: () => o.close() });
+    s.text(s.say('oneTool'), 0, 316, 26, { fit: 560, layer: 43 });
     saved.tools.forEach((t, i) => {
-      const y = 130 - i * 116;
-      s.face('tile', 0, y, 540, 104, 2);
+      const y = 196 - i * 164;
+      s.face('tile', 0, y, 590, 150, 2);
       s.pic('i-' + t, -220, y, 43, { w: 66 });
-      s.text(s.say(t), -170, y + 24, 28, { align: 'left', layer: 43 });
-      s.text(fold(s.say(t + 'Do'), 19, 280), -170, y - 18, 19, { align: 'left', layer: 43 });
-      s.button({ x: 196, y, w: 130, h: 68, label: s.say(t === tool ? 'brought' : 'bring'), kind: t === tool ? 'quiet' : 'main', id: t, go: () => { tool = t; saved.with = t; store(ctx, saved); left2 = t === 'twine' ? 2 : 1; o.close(); ctx.goto('play', { ...d }); } });
+      s.text(s.say(t), -170, y + 42, 30, { align: 'left', layer: 43 });
+      s.text(fold(s.say(t + 'Do'), 24, 300), -170, y - 22, 24, { align: 'left', layer: 43 });
+      s.button({ x: 214, y, w: 130, h: 80, label: s.say(t === tool ? 'brought' : 'bring'), kind: t === tool ? 'quiet' : 'main', id: t, go: () => { tool = t; saved.with = t; store(ctx, saved); left2 = t === 'twine' ? 2 : 1; o.close(); ctx.goto('play', { ...d }); } });
     });
-    s.button({ x: 0, y: -226, w: 260, h: 78, label: s.say(tool ? 'go' : 'close'), kind: 'quiet', id: 'usenow', go: () => { o.close(); if (tool) startTool(); } });
+    s.button({ x: 0, y: -314, w: 280, h: 86, label: s.say(tool ? 'go' : 'close'), kind: 'quiet', id: 'usenow', go: () => { o.close(); if (tool) startTool(); } });
   }
 
   // ── A turn
@@ -307,7 +307,7 @@ export function play(s: Stage, data: unknown): void {
     const line: Line = own ? CHAT[3][1] : water ? NEIGHBOURS[index] : CHAT[index % 2 ? 1 + (index % 4 > 1 ? 1 : 0) : 0][1];
     s.text(fold(line[s.lang], 28, 540), 0, -8, 28, { fit: 560, layer: 43 });
     s.text(s.say('used', turns, l.best), 0, -84, 26, { layer: 43, fit: 540 });
-    if (!first) s.text(s.say('record', Math.min(was, turns)), 0, -120, 22, { layer: 43, color: '#8c746a' });
+    if (!first) s.text(s.say('record', Math.min(was, turns)), 0, -122, 24, { layer: 43, color: '#8c746a' });
     if (gain) { s.pic('petal', -46, -174, 43, { w: 52 }); s.sign('+' + gain, 26, -172, 46, { layer: 43, color: '#c95d70' }); s.fx.burst({ look: 'leaf', count: 14, life: [1, 1.8], speed: [60, 200], angle: 90, spread: 140, gravity: 120, size: [20, 14], color: ['#e98a9b', '#f7c4c8'], pickColor: true, spin: [60, 200] }, 0, -170, { layer: 122 }); }
     const more = !own && index < 23;
     if (finale) s.button({ x: 0, y: -262, w: 520, h: 96, label: s.say('street'), id: 'next', go: () => ctx.goto('street', { finale: true }) });
@@ -340,7 +340,11 @@ export function play(s: Stage, data: unknown): void {
     if ((saved.fails[index] ?? 0) >= 3) {
       const h = new Garden(l); let n = 0; for (const c of l.way) { const a = wayAct(c); if (a && 'cut' in a) { const t = h.tips[a.cut], [x, y] = v.xy(t.x, t.y); s.pic('cat', x + v.cell * 0.62, y + 10 * k, 20, { w: 62 * k }); break; } h.play(a); n++; }
       hear(ctx, 'meow', { volume: 0.6 }); tell(2, s.say('catTip') + (n ? ' ' + s.say('catWait', n) : ''), 9);
-    } else if (!d.past && index === 0) { tell(0, s.say('first'), 6); await s.wait(5.5); if (!acts.length) tell(1, s.say(s.ctx.input.device === 'touch' ? 'tapTip' : s.ctx.input.device === 'pad' ? 'padTip' : 'keyTip'), 9); }
+    } else if (!d.past && index === 0) {
+      // The very first wall: a hand shows the one thing to touch, until it is touched.
+      const [hx, hy] = tipAt(v, g, 0), hand = s.pic('hand', hx + 6, hy - 58, 32, { w: 96 });
+      s.each(() => { if (!hand.alive) return; const t = (s.now % 1.4) / 1.4, q = t < 0.3 ? t / 0.3 : t < 0.5 ? 1 : 1 - (t - 0.5) * 2; hand.x = hx + 26 - 20 * q; hand.y = hy - 84 + 26 * q; if (pick >= 0 || acts.length) hand.kill(); });
+      tell(0, s.say('first'), 6); await s.wait(5.5); if (acts.length < 2) tell(1, s.say(s.ctx.input.device === 'touch' ? 'tapTip' : s.ctx.input.device === 'pad' ? 'padTip' : 'keyTip'), 9); }
     else if (!d.past && LESSONS[index + 1]) tell(LESSONS[index + 1][0], LESSONS[index + 1][1][s.lang], 8);
   };
   void start();

@@ -36,14 +36,14 @@ export const wide = (t: string): number => {
   return most;
 };
 
-/** Lines that fit a width, broken by hand because a bubble has no room for more than two. */
+/** Breaks a text into rows that fit a width; Japanese and Chinese between any two signs, but no row begins with a comma. */
 export const fold = (t: string, size: number, room: number): string => {
-  if (wide(t) * size <= room) return t;
-  const words = /[\u3040-\u9fff]/.test(t) ? [...t] : t.split(/(?<= )/);
-  let a = '', b = '', full = false;
-  for (const w of words) { if (!full && wide(a + w) * size > room) full = true; if (full) b += w; else a += w; }
-  while (/^[。、，．！？!?,.」）]/.test(b)) { a += b[0]; b = b.slice(1); }
-  return a.trimEnd() + (b ? '\n' + b : '');
+  const words = /[\u3040-\u9fff]/.test(t) ? [...t] : t.split(/(?<= )/), rows: string[] = [''];
+  for (const w of words) {
+    const last = rows.length - 1;
+    if (rows[last] && wide(rows[last] + w.trimEnd()) * size > room && !/^[。、，．！？!?,.」）：…]/.test(w)) rows.push(w); else rows[last] += w;
+  }
+  return rows.map((r) => r.trimEnd()).join('\n');
 };
 
 export type Ease = (t: number) => number;
@@ -120,7 +120,9 @@ export class Stage {
   }
   text(t: string, x: number, y: number, size: number, o: TextOpts = {}): Actor {
     const { layer = 40, fit, ...d } = o;
-    if (fit) size = Math.min(size, fit / Math.max(0.1, wide(t)));
+    // On a phone 24 units are 13 points: nothing is written smaller, long texts are folded instead.
+    if (fit && wide(t) * size > fit) { size = Math.max(STYLE.least, fit / wide(t)); if (wide(t) * size > fit * 1.02) t = fold(t.replace(/\n/g, ''), size, fit); }
+    size = Math.max(size, STYLE.least);
     // The engine puts a text's middle at x: with align left or right, x is that edge here.
     if (!d.width && (d.align === 'left' || d.align === 'right')) { d.width = Math.ceil(wide(t) * size * 1.3 + size); x += d.align === 'left' ? d.width / 2 : -d.width / 2; }
     return this.keep(this.ctx.world.spawn({ x, y, layer: layer + this.scope.base, text: { text: t, size, font: 'body', color: STYLE.ink, ...d } }));
