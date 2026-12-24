@@ -5,7 +5,7 @@
   "id": "track-taken",
   "title": {"en": "Track Ahead Taken", "ja": "この先、単線", "zh": "这一段归我"},
   "category": "racing",
-  "tags": ["multi", "online", "solo", "pixel", "2d", "top-down", "min-3", "touch", "mouse", "keyboard", "thrilling", "brainy"],
+  "tags": ["multi", "online", "solo", "pixel", "top-down", "min-3", "touch", "mouse", "thrilling", "brainy"],
   "orientation": "landscape",
   "players": 4,
   "scope": "medium",
