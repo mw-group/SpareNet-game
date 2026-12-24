@@ -1,0 +1,698 @@
+{
+ "style": "Pencil line and flat colour, warm honey-coloured wood, yarn with soft fuzz, pale blue wall, light of ten in the morning. Clear, calm, tidy.",
+ "items": [
+  {
+   "name": "yarn0",
+   "file": "assets/img/yarn0.png",
+   "size": [
+    120,
+    120
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "ball of thick yarn, madder"
+  },
+  {
+   "name": "yarn1",
+   "file": "assets/img/yarn1.png",
+   "size": [
+    120,
+    120
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "ball of thick yarn, persimmon"
+  },
+  {
+   "name": "yarn2",
+   "file": "assets/img/yarn2.png",
+   "size": [
+    120,
+    120
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "ball of thick yarn, turmeric"
+  },
+  {
+   "name": "yarn3",
+   "file": "assets/img/yarn3.png",
+   "size": [
+    120,
+    120
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "ball of thick yarn, tea brown"
+  },
+  {
+   "name": "yarn4",
+   "file": "assets/img/yarn4.png",
+   "size": [
+    120,
+    120
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "ball of thick yarn, moss"
+  },
+  {
+   "name": "yarn5",
+   "file": "assets/img/yarn5.png",
+   "size": [
+    120,
+    120
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "ball of thick yarn, pine"
+  },
+  {
+   "name": "yarn6",
+   "file": "assets/img/yarn6.png",
+   "size": [
+    120,
+    120
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "ball of thick yarn, spring onion green"
+  },
+  {
+   "name": "yarn7",
+   "file": "assets/img/yarn7.png",
+   "size": [
+    120,
+    120
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "ball of thick yarn, aqua"
+  },
+  {
+   "name": "yarn8",
+   "file": "assets/img/yarn8.png",
+   "size": [
+    120,
+    120
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "ball of thick yarn, indigo"
+  },
+  {
+   "name": "yarn9",
+   "file": "assets/img/yarn9.png",
+   "size": [
+    120,
+    120
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "ball of thick yarn, deep indigo"
+  },
+  {
+   "name": "yarn10",
+   "file": "assets/img/yarn10.png",
+   "size": [
+    120,
+    120
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "ball of thick yarn, wisteria"
+  },
+  {
+   "name": "yarn11",
+   "file": "assets/img/yarn11.png",
+   "size": [
+    120,
+    120
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "ball of thick yarn, red bean"
+  },
+  {
+   "name": "yarn12",
+   "file": "assets/img/yarn12.png",
+   "size": [
+    120,
+    120
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "ball of thick yarn, ashen cherry"
+  },
+  {
+   "name": "yarn13",
+   "file": "assets/img/yarn13.png",
+   "size": [
+    120,
+    120
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "ball of thick yarn, ecru"
+  },
+  {
+   "name": "yarn14",
+   "file": "assets/img/yarn14.png",
+   "size": [
+    120,
+    120
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "ball of thick yarn, hemp"
+  },
+  {
+   "name": "yarn15",
+   "file": "assets/img/yarn15.png",
+   "size": [
+    120,
+    120
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "ball of thick yarn, smoke grey"
+  },
+  {
+   "name": "yarn16",
+   "file": "assets/img/yarn16.png",
+   "size": [
+    120,
+    120
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "ball of thick yarn, ink"
+  },
+  {
+   "name": "yarn17",
+   "file": "assets/img/yarn17.png",
+   "size": [
+    120,
+    120
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "ball of thick yarn, brick"
+  },
+  {
+   "name": "yarn18",
+   "file": "assets/img/yarn18.png",
+   "size": [
+    120,
+    120
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "ball of thick yarn, apricot"
+  },
+  {
+   "name": "yarn19",
+   "file": "assets/img/yarn19.png",
+   "size": [
+    120,
+    120
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "ball of thick yarn, silver mouse grey"
+  },
+  {
+   "name": "heald0",
+   "file": "assets/img/heald0.png",
+   "size": [
+    148,
+    168
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small square of a weaving draft: four thin horizontal lanes, a coloured bead with a ring on lane 1 from the top, on a small white wooden tile that wants to be pressed"
+  },
+  {
+   "name": "heald0-given",
+   "file": "assets/img/heald0-given.png",
+   "size": [
+    148,
+    168
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small square of a weaving draft: four thin horizontal lanes, a coloured bead with a ring on lane 1 from the top, pale and flat, clearly not a button"
+  },
+  {
+   "name": "heald1",
+   "file": "assets/img/heald1.png",
+   "size": [
+    148,
+    168
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small square of a weaving draft: four thin horizontal lanes, a coloured bead with a ring on lane 2 from the top, on a small white wooden tile that wants to be pressed"
+  },
+  {
+   "name": "heald1-given",
+   "file": "assets/img/heald1-given.png",
+   "size": [
+    148,
+    168
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small square of a weaving draft: four thin horizontal lanes, a coloured bead with a ring on lane 2 from the top, pale and flat, clearly not a button"
+  },
+  {
+   "name": "heald2",
+   "file": "assets/img/heald2.png",
+   "size": [
+    148,
+    168
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small square of a weaving draft: four thin horizontal lanes, a coloured bead with a ring on lane 3 from the top, on a small white wooden tile that wants to be pressed"
+  },
+  {
+   "name": "heald2-given",
+   "file": "assets/img/heald2-given.png",
+   "size": [
+    148,
+    168
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small square of a weaving draft: four thin horizontal lanes, a coloured bead with a ring on lane 3 from the top, pale and flat, clearly not a button"
+  },
+  {
+   "name": "heald3",
+   "file": "assets/img/heald3.png",
+   "size": [
+    148,
+    168
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small square of a weaving draft: four thin horizontal lanes, a coloured bead with a ring on lane 4 from the top, on a small white wooden tile that wants to be pressed"
+  },
+  {
+   "name": "heald3-given",
+   "file": "assets/img/heald3-given.png",
+   "size": [
+    148,
+    168
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small square of a weaving draft: four thin horizontal lanes, a coloured bead with a ring on lane 4 from the top, pale and flat, clearly not a button"
+  },
+  {
+   "name": "foot0",
+   "file": "assets/img/foot0.png",
+   "size": [
+    168,
+    112
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small square of a weaving draft: four little pins, two of them raised and coloured (pair 1 of 1+2, 2+3, 3+4, 4+1, 1+3, 2+4), on a small white wooden tile"
+  },
+  {
+   "name": "foot0-given",
+   "file": "assets/img/foot0-given.png",
+   "size": [
+    168,
+    112
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small square of a weaving draft: four little pins, two of them raised and coloured (pair 1 of 1+2, 2+3, 3+4, 4+1, 1+3, 2+4), pale and flat"
+  },
+  {
+   "name": "foot1",
+   "file": "assets/img/foot1.png",
+   "size": [
+    168,
+    112
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small square of a weaving draft: four little pins, two of them raised and coloured (pair 2 of 1+2, 2+3, 3+4, 4+1, 1+3, 2+4), on a small white wooden tile"
+  },
+  {
+   "name": "foot1-given",
+   "file": "assets/img/foot1-given.png",
+   "size": [
+    168,
+    112
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small square of a weaving draft: four little pins, two of them raised and coloured (pair 2 of 1+2, 2+3, 3+4, 4+1, 1+3, 2+4), pale and flat"
+  },
+  {
+   "name": "foot2",
+   "file": "assets/img/foot2.png",
+   "size": [
+    168,
+    112
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small square of a weaving draft: four little pins, two of them raised and coloured (pair 3 of 1+2, 2+3, 3+4, 4+1, 1+3, 2+4), on a small white wooden tile"
+  },
+  {
+   "name": "foot2-given",
+   "file": "assets/img/foot2-given.png",
+   "size": [
+    168,
+    112
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small square of a weaving draft: four little pins, two of them raised and coloured (pair 3 of 1+2, 2+3, 3+4, 4+1, 1+3, 2+4), pale and flat"
+  },
+  {
+   "name": "foot3",
+   "file": "assets/img/foot3.png",
+   "size": [
+    168,
+    112
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small square of a weaving draft: four little pins, two of them raised and coloured (pair 4 of 1+2, 2+3, 3+4, 4+1, 1+3, 2+4), on a small white wooden tile"
+  },
+  {
+   "name": "foot3-given",
+   "file": "assets/img/foot3-given.png",
+   "size": [
+    168,
+    112
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small square of a weaving draft: four little pins, two of them raised and coloured (pair 4 of 1+2, 2+3, 3+4, 4+1, 1+3, 2+4), pale and flat"
+  },
+  {
+   "name": "foot4",
+   "file": "assets/img/foot4.png",
+   "size": [
+    168,
+    112
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small square of a weaving draft: four little pins, two of them raised and coloured (pair 5 of 1+2, 2+3, 3+4, 4+1, 1+3, 2+4), on a small white wooden tile"
+  },
+  {
+   "name": "foot4-given",
+   "file": "assets/img/foot4-given.png",
+   "size": [
+    168,
+    112
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small square of a weaving draft: four little pins, two of them raised and coloured (pair 5 of 1+2, 2+3, 3+4, 4+1, 1+3, 2+4), pale and flat"
+  },
+  {
+   "name": "foot5",
+   "file": "assets/img/foot5.png",
+   "size": [
+    168,
+    112
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small square of a weaving draft: four little pins, two of them raised and coloured (pair 6 of 1+2, 2+3, 3+4, 4+1, 1+3, 2+4), on a small white wooden tile"
+  },
+  {
+   "name": "foot5-given",
+   "file": "assets/img/foot5-given.png",
+   "size": [
+    168,
+    112
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small square of a weaving draft: four little pins, two of them raised and coloured (pair 6 of 1+2, 2+3, 3+4, 4+1, 1+3, 2+4), pale and flat"
+  },
+  {
+   "name": "room",
+   "file": "assets/img/room.png",
+   "size": [
+    2560,
+    1440
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "front view of a small wooden loom at the right two thirds, a rod for two hanging cloths at the left, pale blue plaster wall, morning light through a window; the dark opening of the loom at exactly the same place as in the painted version"
+  },
+  {
+   "name": "rods",
+   "file": "assets/img/rods.png",
+   "size": [
+    2560,
+    1440
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "the same wall with three long wooden rods, one above the other, at exactly the same heights as in the painted version"
+  },
+  {
+   "name": "shop",
+   "file": "assets/img/shop.png",
+   "size": [
+    2560,
+    1440
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "the same wall as a tiny shop: three rods at the left, a counter at the lower right"
+  },
+  {
+   "name": "desk",
+   "file": "assets/img/desk.png",
+   "size": [
+    2560,
+    1440
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "the same wall with the edge of a wooden table at the bottom"
+  },
+  {
+   "name": "pick-t",
+   "file": "assets/img/pick-t.png",
+   "size": [
+    160,
+    180
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "soft orange frame for the chosen square, empty inside"
+  },
+  {
+   "name": "pick-p",
+   "file": "assets/img/pick-p.png",
+   "size": [
+    180,
+    124
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "soft orange frame, wide, empty inside"
+  },
+  {
+   "name": "wrong",
+   "file": "assets/img/wrong.png",
+   "size": [
+    148,
+    112
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "thin red and white frame around one crossing of threads, empty inside"
+  },
+  {
+   "name": "loop",
+   "file": "assets/img/loop.png",
+   "size": [
+    108,
+    72
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small loose loop of thread"
+  },
+  {
+   "name": "shuttle",
+   "file": "assets/img/shuttle.png",
+   "size": [
+    360,
+    92
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "boat shuttle of light wood with a bobbin of cream yarn, from above"
+  },
+  {
+   "name": "hand",
+   "file": "assets/img/hand.png",
+   "size": [
+    180,
+    216
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "white pointing hand, simple"
+  },
+  {
+   "name": "mei",
+   "file": "assets/img/mei.png",
+   "size": [
+    360,
+    400
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "old master weaver, silver bun, eyes closed, smiling, one hand feeling a cloth, bust"
+  },
+  {
+   "name": "roy",
+   "file": "assets/img/roy.png",
+   "size": [
+    360,
+    400
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "tailor with round glasses, moustache and a yellow measuring tape round the neck, bust"
+  },
+  {
+   "name": "moon",
+   "file": "assets/img/moon.png",
+   "size": [
+    360,
+    400
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small girl with two pigtails and a bottle of milk, not impressed, bust"
+  },
+  {
+   "name": "paper",
+   "file": "assets/img/paper.png",
+   "size": [
+    460,
+    800
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "old sheet of paper with tea stains, room for writing in the upper half"
+  },
+  {
+   "name": "peg",
+   "file": "assets/img/peg.png",
+   "size": [
+    80,
+    72
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small iron hook with a bit of string"
+  },
+  {
+   "name": "undo",
+   "file": "assets/img/undo.png",
+   "size": [
+    84,
+    84
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "plain dark icon: arrow turning back"
+  },
+  {
+   "name": "compare",
+   "file": "assets/img/compare.png",
+   "size": [
+    84,
+    84
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "plain dark icon: two cloths laid over each other"
+  },
+  {
+   "name": "pause",
+   "file": "assets/img/pause.png",
+   "size": [
+    84,
+    84
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "plain dark icon: pause"
+  },
+  {
+   "name": "cut",
+   "file": "assets/img/cut.png",
+   "size": [
+    84,
+    84
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "plain dark icon: scissors"
+  },
+  {
+   "name": "photo",
+   "file": "assets/img/photo.png",
+   "size": [
+    84,
+    84
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "plain dark icon: camera"
+  },
+  {
+   "name": "done",
+   "file": "assets/img/done.png",
+   "size": [
+    84,
+    84
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "plain dark icon: check mark"
+  },
+  {
+   "name": "half",
+   "file": "assets/img/half.png",
+   "size": [
+    84,
+    84
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "plain dark icon: square, left half filled"
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    1280
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "A small wooden loom in morning light, a houndstooth cloth in indigo and cream growing on it, rows of little coloured beads above, balls of yarn beside."
+  }
+ ]
+}

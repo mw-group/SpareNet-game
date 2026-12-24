@@ -1,0 +1,143 @@
+{
+ "title": "Six Treadles",
+ "zh": "六块踏板",
+ "game": "A small loom. Changing one little square changes the whole cloth; one finds out how a sample was woven.",
+ "player": "Looks closely, touches squares, compares.",
+ "mood": "Ten in the morning, warm wood, all the time in the world.",
+ "music": [],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.14,
+   "often": "now and then",
+   "what": "A light knock on wood.",
+   "zh": "按键"
+  },
+  {
+   "name": "shaft0",
+   "seconds": 0.4,
+   "often": "very often",
+   "what": "Shaft 1 of four: a small wooden note, each a little higher, a row of them sounds like humming.",
+   "zh": "穿线"
+  },
+  {
+   "name": "shaft1",
+   "seconds": 0.4,
+   "often": "very often",
+   "what": "Shaft 2 of four: a small wooden note, each a little higher, a row of them sounds like humming.",
+   "zh": "穿线"
+  },
+  {
+   "name": "shaft2",
+   "seconds": 0.4,
+   "often": "very often",
+   "what": "Shaft 3 of four: a small wooden note, each a little higher, a row of them sounds like humming.",
+   "zh": "穿线"
+  },
+  {
+   "name": "shaft3",
+   "seconds": 0.4,
+   "often": "very often",
+   "what": "Shaft 4 of four: a small wooden note, each a little higher, a row of them sounds like humming.",
+   "zh": "穿线"
+  },
+  {
+   "name": "foot0",
+   "seconds": 0.45,
+   "often": "often",
+   "what": "Treadle 1 of six goes down: low wood.",
+   "zh": "踏板"
+  },
+  {
+   "name": "foot1",
+   "seconds": 0.45,
+   "often": "often",
+   "what": "Treadle 2 of six goes down: low wood.",
+   "zh": "踏板"
+  },
+  {
+   "name": "foot2",
+   "seconds": 0.45,
+   "often": "often",
+   "what": "Treadle 3 of six goes down: low wood.",
+   "zh": "踏板"
+  },
+  {
+   "name": "foot3",
+   "seconds": 0.45,
+   "often": "often",
+   "what": "Treadle 4 of six goes down: low wood.",
+   "zh": "踏板"
+  },
+  {
+   "name": "foot4",
+   "seconds": 0.45,
+   "often": "often",
+   "what": "Treadle 5 of six goes down: low wood.",
+   "zh": "踏板"
+  },
+  {
+   "name": "foot5",
+   "seconds": 0.45,
+   "often": "often",
+   "what": "Treadle 6 of six goes down: low wood.",
+   "zh": "踏板"
+  },
+  {
+   "name": "dye",
+   "seconds": 0.25,
+   "often": "often",
+   "what": "Yarn is laid down.",
+   "zh": "换颜色"
+  },
+  {
+   "name": "shuttle",
+   "seconds": 0.42,
+   "often": "eight times when a cloth is done",
+   "what": "The shuttle slides through the threads.",
+   "zh": "梭子"
+  },
+  {
+   "name": "beat",
+   "seconds": 0.3,
+   "often": "eight times when a cloth is done",
+   "what": "The reed beats the thread home.",
+   "zh": "打纬"
+  },
+  {
+   "name": "done",
+   "seconds": 2.2,
+   "often": "after a cloth",
+   "what": "Two cloths have become one; quiet contentment.",
+   "zh": "织成"
+  },
+  {
+   "name": "snip",
+   "seconds": 0.4,
+   "often": "now and then",
+   "what": "Scissors through cloth.",
+   "zh": "剪下来"
+  },
+  {
+   "name": "page",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "A page.",
+   "zh": "翻页"
+  },
+  {
+   "name": "hum",
+   "seconds": 1.3,
+   "often": "now and then",
+   "what": "Mei hums before she speaks.",
+   "zh": "梅师傅"
+  },
+  {
+   "name": "morning",
+   "seconds": 12,
+   "often": "loop",
+   "what": "A quiet room, outside a few birds, far away.",
+   "zh": "早上"
+  }
+ ]
+}
