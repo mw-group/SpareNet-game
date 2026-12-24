@@ -22,6 +22,11 @@ export interface Deps {
    * `ok: false` hides the comment; throwing leaves it waiting.
    */
   reviewComment?: (c: { text: string; game: string }) => Promise<{ ok: boolean; note?: string }>;
+  /**
+   * Reads one file a generation kept for a studio game: `.gen/plan.json`, `.gen/art.json`, `.gen/assets.json` or a
+   * file under `assets/`. Null when there is none. Without it the workbench shows the steps but not their content.
+   */
+  studioFile?: (gameId: string, path: string) => Promise<Uint8Array | null>;
 }
 
 export const INVITE_CREDIT_MICRO = 50_000_000;
@@ -49,7 +54,8 @@ export const SETTINGS: Record<string, { kind: 'text' | 'number'; value: string; 
   // One second of the build container, in millionths of a US dollar.
   build_micro_per_second: { kind: 'number', value: '36', min: 0, max: 100000 },
   // A single generation stops when it has cost this much, in US dollars.
-  run_limit_usd: { kind: 'number', value: '2', min: 0.1, max: 1000 },
+  // Not a budget: creators are not limited per game (user, 12-24). It only stops a run that has gone wrong.
+  run_limit_usd: { kind: 'number', value: '30', min: 0.1, max: 1000 },
   // All generations together stop when our model costs reach this much, in US dollars. Raised by hand when it is reached.
   gen_total_limit_usd: { kind: 'number', value: '10', min: 0, max: 100000 },
   // 'on': pictures are drawn by the image model. 'off': games are drawn with shapes in code, which costs far less.
@@ -617,6 +623,59 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     const job = await db.get(`select id from jobs where game_id = ? order by id desc limit 1`, id);
     await logPrompt(db, { gameId: id, userId: u.id, version: 1, jobId: Number(job!.id), source: 'creator', step: 'idea', body: idea }, now);
     return json({ ok: true, id, job: job!.id }, 201);
+  }
+  // What making a game is likely to cost, shown before the creator starts. From what finished runs did cost once
+  // there are a few; until then a rough range that nothing was measured for.
+  if (is('GET', '/api/studio/estimate')) {
+    creator();
+    const markup = 1 + Number(await setting('markup_percent')) / 100;
+    const done = await db.all(`select cost_micro from jobs where kind = 'generate' and status = 'done' and cost_micro > 0 order by id desc limit 20`);
+    if (done.length < 3) return json({ lowMicro: 2_000_000, highMicro: 5_000_000, measured: done.length });
+    const costs = done.map((j) => Number(j.cost_micro) * markup).sort((a, b) => a - b);
+    return json({ lowMicro: Math.round(costs[0]), highMicro: Math.round(costs[costs.length - 1]), measured: done.length });
+  }
+  // The workbench of one game: every run that made or changed it, step by step, with what the steps produced.
+  if ((m = match('GET', /^\/api\/studio\/games\/([a-z0-9-]+)\/board$/))) {
+    const u = signedIn();
+    const id = m[1];
+    const g = await db.get(`select ${GAME_COLUMNS} from games g join users u on u.id = g.owner_id where g.id = ?`, id);
+    need(g && (g.owner_id === u.id || u.role === 'admin'), 404, 'no_game', 'This game does not exist.');
+    const markup = 1 + Number(await setting('markup_percent')) / 100;
+    const jobs = await db.all(`select j.id, j.kind, j.status, j.step, j.error, j.cost_micro, j.created_at, j.updated_at,
+      (select p.body from prompts p where p.job_id = j.id and p.source = 'creator' order by p.id limit 1) as ask
+      from jobs j where j.game_id = ? and j.kind in ('generate', 'edit') order by j.id`, id);
+    const events = await db.all(`select e.id, e.job_id, e.step, e.code, e.data, e.at from job_events e join jobs j on j.id = e.job_id where j.game_id = ? order by e.id`, id);
+    const read = async (path: string): Promise<Row | null> => {
+      const bytes = await deps.studioFile?.(id, path);
+      if (!bytes) return null;
+      try { const v = JSON.parse(new TextDecoder().decode(bytes)); return v && typeof v === 'object' ? v : null; } catch { return null; }
+    };
+    const plan = await read('.gen/plan.json'), art = await read('.gen/art.json'), assets = await read('.gen/assets.json');
+    const rows = (v: unknown) => (Array.isArray(v) ? (v.filter((x) => x && typeof x === 'object').slice(0, 40) as Row[]) : []);
+    const music = art?.music && typeof art.music === 'object' ? (art.music as Row) : null;
+    return json({
+      game: publicGame(g),
+      creditMicro: await balance(String(g.owner_id)),
+      jobs: jobs.map((j) => ({
+        id: j.id, kind: j.kind, status: j.status, step: j.step, error: j.error, ask: j.ask ?? '', costMicro: Math.ceil(Number(j.cost_micro) * markup), created: j.created_at, updated: j.updated_at,
+        events: events.filter((e) => e.job_id === j.id).map((e) => ({ id: e.id, step: e.step, code: e.code, data: JSON.parse(String(e.data)), at: e.at })),
+      })),
+      // Only what a creator reads: the design in short, the list of pictures and sounds. Never the program.
+      plan: plan && { title: plan.title, blurb: plan.blurb, loop: plan.loop, end: plan.end, score: plan.score, difficulty: plan.difficulty,
+        actions: rows(plan.actions).map((a) => ({ name: a.name, does: a.does })), scenes: rows(plan.scenes).map((s) => ({ name: s.name, what: s.what })) },
+      art: art && { style: art.style, view: art.view, palette: rows(art.palette).map((c) => ({ hex: c.hex, role: c.role })),
+        images: rows(art.images).map((i) => ({ name: i.name, for: i.for, prompt: i.prompt })), sounds: rows(art.sounds).map((s) => ({ name: s.name, for: s.for, prompt: s.prompt })),
+        music: music && { name: music.name, for: music.for, prompt: music.prompt } },
+      assets: rows(assets).map((a) => ({ kind: a.kind, name: a.name, file: a.file })),
+    });
+  }
+  if ((m = match('GET', /^\/api\/studio\/games\/([a-z0-9-]+)\/files\/(assets\/[a-z0-9_-]+(?:\/[a-z0-9_-]+)*\.(png|wav))$/))) {
+    const u = signedIn();
+    const g = await db.get(`select owner_id from games where id = ?`, m[1]);
+    need(g && (g.owner_id === u.id || u.role === 'admin'), 404, 'no_game', 'This game does not exist.');
+    const bytes = await deps.studioFile?.(m[1], m[2]);
+    need(bytes, 404, 'no_file', 'This file does not exist.');
+    return new Response(bytes as BodyInit, { headers: { 'content-type': m[3] === 'png' ? 'image/png' : 'audio/wav', 'cache-control': 'private, max-age=60' } });
   }
   if ((m = match('GET', /^\/api\/studio\/jobs\/(\d+)$/))) {
     const u = creator();
