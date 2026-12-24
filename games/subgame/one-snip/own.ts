@@ -46,7 +46,7 @@ export function ownScene(ctx: Ctx): void {
     if (w) parts.push(s.sheet.add(ctx.world.spawn({ x: x, y: y, image: sheetPicture(ctx, 'own' + i, 152, inField(unpack(w.bits)), w.look, true), layer: L.table + 1 })));
     s.press(parts, 182, 182, 'own-' + i, () => ctx.goto('blank', { slot: i }), { first: i === 0 });
   }
-  const keepPicture = async (): Promise<void> => { for (const a of bar) a.visible = false; await ctx.platform.photo({ rect: { x: -640, y: -250, width: 1280, height: 500 }, name: 'one-snip' }); for (const a of bar) if (a.alive) a.visible = true; };
+  const keepPicture = async (): Promise<void> => { for (const a of bar) a.visible = false; await ctx.platform.photo({ rect: { x: -640, y: -250, width: 1280, height: 610 }, name: 'one-snip' }); for (const a of bar) if (a.alive) a.visible = true; };
 }
 
 export function blankScene(ctx: Ctx, data: unknown): void {
