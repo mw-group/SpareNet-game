@@ -74,10 +74,12 @@ export function playScene(ctx: Ctx, data?: Visit): void {
   // ── Tools in the hand ──
   let spoons = has(0) ? 2 : 0, turns = has(4) ? 1 : 0, tool: Actor[] = [];
   const noTool = (): void => { for (const a of tool) if (a.alive) a.kill(); tool = []; };
+  /** The nearest free place on the cake, or none. */
+  const free1 = (c: Cake, x: number, y: number): [number, number] | null => { for (let r = 0; r < 130; r += 10) for (let a = 0; a < 6.28; a += r ? 0.4 : 7) { const u = x + Math.cos(a) * r, v = y + Math.sin(a) * r; if (inside(c.shape, u, v, 42) && c.bits.every((b) => Math.hypot(b.x - u, b.y - v) > (b.house ? 100 : 62))) return [u, v]; } return null; };
   const spoon = (c: Cake): void => {
     noTool(); if (!spoons) return; tool = [...s.button(272, -640, 124, 100, '', 'gold', L.hud, 'spoon', () => {
       board.rest = true; const q = new Panel(s, 640, 420, s.say('spoon'), -40), old = s.first; s.first = 'add-' + kinds[0]; const shut = (): void => { q.close(); s.first = old; };
-      kinds.forEach((k, i) => q.add(...s.tappable([s.sheet((i - (kinds.length - 1) / 2) * 116, -30, 106, 116, L.panel + 1, MILK), s.pic('bit-' + k, (i - (kinds.length - 1) / 2) * 116, -30, L.panel + 2, 0.94)], 'add-' + k, 106, 116, () => { shut(); noTool(); say('spoonAt'); void board.spot((x, y) => inside(c.shape, x, y, 42) && c.bits.every((b) => Math.hypot(b.x - x, b.y - y) > (b.house ? 100 : 62))).then(([x, y]) => { c.bits.push({ k: k, x: x, y: y }); spoons--; hear(ctx, 'spoon'); board.renew(); s.fx.burst({ look: 'star', color: '#f7b52e', count: 9, speed: [70, 200], life: [0.3, 0.6], size: [24, 6] }, x, y + CY); say('drag'); void s.wait(0.15).then(() => { board.rest = false; spoon(c); }); }); })));
+      kinds.forEach((k, i) => q.add(...s.tappable([s.sheet((i - (kinds.length - 1) / 2) * 116, -30, 106, 116, L.panel + 1, MILK), s.pic('bit-' + k, (i - (kinds.length - 1) / 2) * 116, -30, L.panel + 2, 0.94)], 'add-' + k, 106, 116, () => { shut(); noTool(); say('spoonAt'); void board.spot((x, y) => !!free1(c, x, y), (x, y) => free1(c, x, y) ?? [x, y]).then((at) => { const [x, y] = free1(c, ...at)!; c.bits.push({ k: k, x: x, y: y }); spoons--; hear(ctx, 'spoon'); board.renew(); s.fx.burst({ look: 'star', color: '#f7b52e', count: 9, speed: [70, 200], life: [0.3, 0.6], size: [24, 6] }, x, y + CY); say('drag'); void s.wait(0.15).then(() => { board.rest = false; spoon(c); }); }); })));
       q.button(0, -180, 300, 88, s.say('back'), 'dark', 'back', () => { shut(); void s.wait(0.2).then(() => { board.rest = false; }); });
     }, 'tool-0')];
   };
@@ -137,7 +139,7 @@ export function playScene(ctx: Ctx, data?: Visit): void {
     const v = (Math.round(sum * 10) / 10).toFixed(g.exact ? 0 : 1) + unit; q.add(s.sign(-120, 486, v, 92, CHERRY, on), s.text(150, 486, goalW, Math.min(36, 260 / s.wide(goalW)), PLUM, on));
     const some = log.some((o) => o.best), top = 330, k = rows > 2 ? 0.78 : rows > 1 ? 1 : 1.1, dy = rows > 2 ? 176 : 226, full = log.every((o) => !o.best || o.mine > o.keep - 1.5), w1 = s.say(full && some && ok ? 'perfect' : 'could'); if (some) q.text(0, 418, w1, Math.min(30, 620 / s.wide(w1)));
     log.forEach((o, i) => { const x = (i % cols - (cols - 1) / 2) * (cols === 2 ? 270 : 214), y = top - Math.floor(i / cols) * dy; const a = ctx.world.spawn({ x: x, y: y, image: sketchName(i, o), layer: on }); a.scaleX = a.scaleY = k * 0.9; q.add(a); const text = String(Math.round(o.mine)), more = o.best && o.keep - o.mine >= 1.5 ? String(Math.round(o.keep)) : '', ly = y - 98 * k - 6; q.add(s.sign(more ? x - 32 : x, ly, text, 38, PLUM, on)); if (more) q.add(s.sign(x + 34, ly, more, 32, '#c07a14', on)); });
-    let y = top - rows * dy + (rows > 2 ? 66 : 84);
+    let y = top - rows * dy + (rows > 2 ? 48 : 84);
     // The cards are turned once the guest has been understood.
     if (ok) { const n2 = g.w.length, h = n2 > 1 ? 62 : 84, head = s.say('reveal'); if (n2 < 3) { q.text(0, y, head, Math.min(32, 600 / s.wide(head)), 'center', CHERRY); y -= 58; } g.w.forEach((_, w) => { const t = taste(g, w, g.cakes - 1), wide = 540 / kinds.length; q.add(s.sheet(0, y, 630, h - 6, on, '#e9def2'), s.pic(`who-${who[w]}-yum`, -272, y + 2, on + 1, n2 > 1 ? 0.2 : 0.25)); kinds.forEach((z, j) => { const x = -220 + (j + 0.5) * wide; q.add(s.pic('bit-' + z, x - 24, y, on + 1, 0.52), s.sign(x + 24, y, String(t.w[z]), 40, PLUM, on + 1)); }); y -= h; }); }
     else { const w2 = s.say('notes'); q.text(0, y - 20, w2, Math.min(34, 620 / s.wide(w2))); y -= 100; }
