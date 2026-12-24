@@ -81,7 +81,7 @@ export class Kitchen {
     const place = p.jar!.place, same = all.filter((j) => j.place === place), i = same.indexOf(p.jar!);
     if (place === 'sill') return [same.length > 1 ? -262 + i * 176 : -262, SILL, 0.94];
     if (place === 'stove') return [m.room('stove') > 1 ? 122 + i * 150 : 190, SIDE, 0.98];
-    const n = Math.max(same.length, Math.min(4, all.length)), s = n <= 1 ? 1.7 : n === 2 ? 1.5 : n === 3 ? 1.3 : 1.12, g = n === 4 ? 172 : n === 3 ? 222 : 290;
+    const n = Math.max(same.length, Math.min(4, all.length)), s = n <= 1 ? 1.7 : n === 2 ? 1.5 : n === 3 ? 1.3 : 1.12, g = n >= 4 ? 172 : n === 3 ? 222 : 290;
     return [(i - (Math.max(1, same.length) - 1) / 2) * g, TABLE, all.length > 3 || this.k.chapter < 3 ? s : Math.min(s, 1.3)];
   }
   private jars(quick = false): void {
@@ -273,7 +273,7 @@ export class Kitchen {
     const { m, k, ctx } = this; this.done = true; this.point(null); this.dismiss(); this.unsay();
     const done = m.done() && k.chapter < 12, total = m.total(), gift = done ? m.chapter.gift : 0, earned = m.earned(), worst = [...m.loaves].sort((a, b) => Math.abs(b.miss) - Math.abs(a.miss))[0];
     const missing = done ? null : total < m.chapter.need ? 'points' : k.chapter === 11 && !m.loaves.some((l) => l.no === 6 && l.fire >= 40) ? 'seven' : 'taste';
-    k.jars = m.jars.map((j) => ({ no: j.no, mem: [...j.mem] })); k.woken = m.woken; k.coins = Math.max(0, k.coins + earned - m.spent + gift); k.record = Math.max(k.record, total); k.note = !done && worst && worst.miss !== 0 ? { no: worst.no, miss: Math.abs(worst.miss) } : null;
+    k.jars = m.jars.map((j) => ({ no: j.no, mem: [...j.mem], place: j.place })); k.woken = m.woken; k.coins = Math.max(0, k.coins + earned - m.spent + gift); k.record = Math.max(k.record, total); k.note = !done && worst && worst.miss !== 0 ? { no: worst.no, miss: Math.abs(worst.miss) } : null;
     ctx.platform.event('level_end', { chapter: k.chapter + 1, day: k.day, points: total, won: done }); if (k.chapter === 12) ctx.platform.rank.submit(total);
     const shown: Shown = { loaves: m.loaves, best: m.best(), total, chapter: k.chapter, done, earned, spent: m.spent, gift, fresh: this.fresh, missing: k.chapter === 12 ? null : missing, stamp: this.stamp };
     if (done) { k.chapter++; k.fails = 0; if (k.chapter === 10 && !k.woken) k.woken = []; } else k.fails++;

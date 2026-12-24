@@ -16,7 +16,7 @@ export function play(who) {
     const give = (j) => { let k = pick(j, jars.indexOf(j)); if (m.refuse(j, k) === 'white') k = 'g'; return m.feed(j, k); };
     const err = new Map(), roll = (j) => err.set(j.no, gauss() * who.err * 0.8);
     const wake = () => { if (woken && woken.length < 8) { const k = KINDS.find((q) => count(woken)[q] < { g: 4, r: 2, w: 1, c: 1 }[q]); m.wake(rnd() < who.wild ? KINDS[Math.floor(rnd() * 4)] : k); } };
-    for (const j of jars) if (j.no !== 6) j.place = 'table';
+    for (const j of jars) if (j.no !== 6) j.place = j.no === 4 ? 'stove' : j.no === 5 ? 'sill' : 'table';
     if (chapter >= 3) { const s = jars.filter((j) => j.no !== 6).sort((a, b) => peakOf(a) - peakOf(b)); if (s.length > 1) m.move(s[0], 'stove'); if (s.length > 2 && m.room('stove') > 1) m.move(s[1], 'stove'); if (s.length > 4) m.move(s[s.length - 1], 'sill'); }
     if (day > 1) for (const j of [...jars]) { give(j); roll(j); } else roll(jars[0]);
     wake(); m.open = true; let hold = 0;
