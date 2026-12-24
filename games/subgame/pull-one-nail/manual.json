@@ -1,0 +1,164 @@
+{
+  "en": {
+    "goal": "Wind the rope round the nails so that the picture falls exactly when the customer wants it to, and hangs in every other case.",
+    "steps": [
+      "Drag the bead. Every time it passes over the top of a nail the rope is wound once; passing underneath does nothing.",
+      "Going over the same nail there and back cancels out, unless something else lies in between.",
+      "Tap a nail to pull it. Its turns vanish, whatever then lies side by side slips off too, and you see whether the picture falls.",
+      "The small cards show every way of pulling and what must happen. When all fit, call the customer, who tries them all.",
+      "You keep up to three lengths of rope per picture. The three big jobs have to be hung with the rope you kept."
+    ],
+    "controls": [
+      {
+        "input": "Drag the bead",
+        "does": "Wind the rope, or unwind it by going back"
+      },
+      {
+        "input": "Tap a nail or a hole",
+        "does": "Pull the nail or put it back"
+      },
+      {
+        "input": "Left / Right",
+        "does": "Over the next nail; hold Down to go under it"
+      },
+      {
+        "input": "1 to 4, or X and the arrows",
+        "does": "Pull a nail"
+      },
+      {
+        "input": "Backspace or Z",
+        "does": "One step back"
+      },
+      {
+        "input": "Enter",
+        "does": "Call the customer; hold to hurry"
+      },
+      {
+        "input": "H",
+        "does": "Ask grandpa (one length)"
+      },
+      {
+        "input": "Esc",
+        "does": "Pause"
+      },
+      {
+        "input": "Gamepad",
+        "does": "Stick: move, A: customer, X: pull, B: back, Y: grandpa, Start: pause"
+      }
+    ],
+    "tips": [
+      "There, there again, back, back again: with two nails, that falls for either one.",
+      "Trying out costs nothing. Pull a nail and look at what is left of the rope.",
+      "Treat two nails you have solved as if they were one.",
+      "Any old picture can be hung again with less rope."
+    ]
+  },
+  "ja": {
+    "goal": "お客さんの注文どおりのときだけ絵が落ち、それ以外では落ちないように、ひもを釘に掛けます。",
+    "steps": [
+      "玉を持って動かします。釘の上を通るたびにひもが一回掛かります。下を通っても何も起きません。",
+      "同じ釘を行って帰ると打ち消しあいます。ただし、あいだに別の釘がはさまっていれば残ります。",
+      "釘をさわると抜けます。その釘の分が消え、となり合ったものもほどけて、絵が落ちるかどうか見えます。",
+      "小さな札は、抜き方ごとにどうなるべきかを示します。ぜんぶ合ったらお客さんを呼びます。お客さんはすべての抜き方を試します。",
+      "一枚につき三本までひもを自分のものにできます。三つの大仕事は、ためたひもで掛けます。"
+    ],
+    "controls": [
+      {
+        "input": "玉をドラッグ",
+        "does": "ひもを掛ける。もどせばほどける"
+      },
+      {
+        "input": "釘や穴をタップ",
+        "does": "釘を抜く、もどす"
+      },
+      {
+        "input": "左右キー",
+        "does": "となりの釘の上を通る。下を押しながらなら下を通る"
+      },
+      {
+        "input": "1〜4、またはXと矢印",
+        "does": "釘を抜く"
+      },
+      {
+        "input": "BackspaceかZ",
+        "does": "一歩もどる"
+      },
+      {
+        "input": "Enter",
+        "does": "お客さんを呼ぶ。押し続けると早い"
+      },
+      {
+        "input": "H",
+        "does": "じいじに聞く（ひも一本）"
+      },
+      {
+        "input": "Esc",
+        "does": "一時停止"
+      },
+      {
+        "input": "ゲームパッド",
+        "does": "スティック：移動、A：お客さん、X：抜く、B：もどる、Y：じいじ、Start：一時停止"
+      }
+    ],
+    "tips": [
+      "行って、行って、帰って、帰る。二本の釘なら、これでどちらを抜いても落ちます。",
+      "ためすのはただ。一本抜いて、残ったひもを見てみましょう。",
+      "解けた二本を、一本の釘だと思ってみましょう。",
+      "前の絵は、いつでももっと短く掛けなおせます。"
+    ]
+  },
+  "zh": {
+    "goal": "把绳子绕在钉子上，让画在客人要它掉的时候掉，其余时候都挂得住。",
+    "steps": [
+      "拖着珠子走。每从一颗钉子上面过一次，绳子就绕一下；从下面过不算。",
+      "同一颗钉子一来一回会互相抵消，中间夹着别的钉子才留得住。",
+      "点一颗钉子把它拔掉。它的那几下就没了，挨到一起的也跟着松开，看得见画掉不掉。",
+      "小卡片画着每种拔法和该有的结果。都对上了就请客人来，客人会把每种拔法试一遍。",
+      "每幅画最多省下三段绳子归自己。三件大活要用省下的绳子来挂。"
+    ],
+    "controls": [
+      {
+        "input": "拖珠子",
+        "does": "绕绳子，原路退回就松开"
+      },
+      {
+        "input": "点钉子或钉孔",
+        "does": "拔掉、放回"
+      },
+      {
+        "input": "左右方向键",
+        "does": "从下一颗钉子上面过；按住下就从下面过"
+      },
+      {
+        "input": "1 到 4，或 X 加方向键",
+        "does": "拔钉子"
+      },
+      {
+        "input": "退格键或 Z",
+        "does": "退一步"
+      },
+      {
+        "input": "回车",
+        "does": "请客人来，按住会快些"
+      },
+      {
+        "input": "H",
+        "does": "请教爷爷（一段绳子）"
+      },
+      {
+        "input": "Esc",
+        "does": "暂停"
+      },
+      {
+        "input": "手柄",
+        "does": "摇杆移动，A 请客人，X 拔，B 退，Y 请教爷爷，Start 暂停"
+      }
+    ],
+    "tips": [
+      "去一颗、去两颗、回一颗、回两颗：两颗钉子这样绕，拔哪颗都掉。",
+      "试拔不花绳子。拔一颗，看看还剩下什么。",
+      "把会了的两颗当成一颗钉子来用。",
+      "旧画随时可以重挂，挂得更短。"
+    ]
+  }
+}
