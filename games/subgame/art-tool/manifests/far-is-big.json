@@ -1,0 +1,944 @@
+{
+ "game": "far-is-big",
+ "style": "Pixel art with large square pixels (one pixel is four screen units), flat clear colours, a near-black outline (#0d1a1c) one pixel wide round every figure. An old granary at night: deep teal, straw yellow, tomato red, cream. Funny, a little grumpy, no blood. No text, no letters, no logo, no border. Original design.",
+ "items": [
+  {
+   "name": "hero-0",
+   "file": "assets/hero-0.png",
+   "size": [
+    96,
+    104
+   ],
+   "prompt": "A boy in a straw hat that is too big, red scarf, blue overalls, seen from the front; standing. Empty hands. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "hero-1",
+   "file": "assets/hero-1.png",
+   "size": [
+    96,
+    104
+   ],
+   "prompt": "A boy in a straw hat that is too big, red scarf, blue overalls, seen from the front; left foot up. Empty hands. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "hero-0",
+   "refUse": "same"
+  },
+  {
+   "name": "hero-2",
+   "file": "assets/hero-2.png",
+   "size": [
+    96,
+    104
+   ],
+   "prompt": "A boy in a straw hat that is too big, red scarf, blue overalls, seen from the front; right foot up. Empty hands. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "hero-0",
+   "refUse": "same"
+  },
+  {
+   "name": "hero-b0",
+   "file": "assets/hero-b0.png",
+   "size": [
+    96,
+    104
+   ],
+   "prompt": "A boy in a straw hat that is too big, red scarf, blue overalls, seen from behind; standing. Empty hands. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "hero-0",
+   "refUse": "same"
+  },
+  {
+   "name": "hero-b1",
+   "file": "assets/hero-b1.png",
+   "size": [
+    96,
+    104
+   ],
+   "prompt": "A boy in a straw hat that is too big, red scarf, blue overalls, seen from behind; left foot up. Empty hands. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "hero-0",
+   "refUse": "same"
+  },
+  {
+   "name": "hero-b2",
+   "file": "assets/hero-b2.png",
+   "size": [
+    96,
+    104
+   ],
+   "prompt": "A boy in a straw hat that is too big, red scarf, blue overalls, seen from behind; right foot up. Empty hands. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "hero-0",
+   "refUse": "same"
+  },
+  {
+   "name": "ma-0",
+   "file": "assets/ma-0.png",
+   "size": [
+    112,
+    136
+   ],
+   "prompt": "An old woman with grey hair in a bun, violet cardigan, cream apron, a wooden ladle in her hand, unimpressed. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "ma-1",
+   "file": "assets/ma-1.png",
+   "size": [
+    112,
+    136
+   ],
+   "prompt": "The same old woman, laughing. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "ma-0",
+   "refUse": "same"
+  },
+  {
+   "name": "sling",
+   "file": "assets/sling.png",
+   "size": [
+    52,
+    48
+   ],
+   "prompt": "A wooden slingshot lying on its side, fork to the right, red band. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "shot-0",
+   "file": "assets/shot-0.png",
+   "size": [
+    36,
+    36
+   ],
+   "prompt": "One grain of white rice. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "shot-1",
+   "file": "assets/shot-1.png",
+   "size": [
+    44,
+    44
+   ],
+   "prompt": "One walnut. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "shot-2",
+   "file": "assets/shot-2.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A red rubber ball with a cream stripe. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "shot-3",
+   "file": "assets/shot-3.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "A light blue enamel wash basin seen from above. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "shot-4",
+   "file": "assets/shot-4.png",
+   "size": [
+    108,
+    108
+   ],
+   "prompt": "An iron cooking pot with two wooden handles seen from above. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "corn",
+   "file": "assets/corn.png",
+   "size": [
+    44,
+    44
+   ],
+   "prompt": "One popped piece of popcorn. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "corn-2",
+   "file": "assets/corn-2.png",
+   "size": [
+    40,
+    40
+   ],
+   "prompt": "One smaller piece of popcorn. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "heart",
+   "file": "assets/heart.png",
+   "size": [
+    64,
+    52
+   ],
+   "prompt": "A red heart with a white glint. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "heart-0",
+   "file": "assets/heart-0.png",
+   "size": [
+    64,
+    52
+   ],
+   "prompt": "The same heart, empty and dark grey. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "grain",
+   "file": "assets/grain.png",
+   "size": [
+    40,
+    52
+   ],
+   "prompt": "One plump grain of rice, used as money. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "stamp",
+   "file": "assets/stamp.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "A round red stamp with a cream cross in it. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "stamp-0",
+   "file": "assets/stamp-0.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "An empty dashed circle. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bowl-0",
+   "file": "assets/bowl-0.png",
+   "size": [
+    120,
+    96
+   ],
+   "prompt": "A red bowl, empty. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bowl-1",
+   "file": "assets/bowl-1.png",
+   "size": [
+    120,
+    96
+   ],
+   "prompt": "A red bowl, a third full of popcorn. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "bowl-0",
+   "refUse": "same"
+  },
+  {
+   "name": "bowl-2",
+   "file": "assets/bowl-2.png",
+   "size": [
+    120,
+    96
+   ],
+   "prompt": "A red bowl, two thirds full of popcorn. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "bowl-0",
+   "refUse": "same"
+  },
+  {
+   "name": "bowl-3",
+   "file": "assets/bowl-3.png",
+   "size": [
+    120,
+    96
+   ],
+   "prompt": "A red bowl, heaped with popcorn. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "bowl-0",
+   "refUse": "same"
+  },
+  {
+   "name": "door-open",
+   "file": "assets/door-open.png",
+   "size": [
+    136,
+    180
+   ],
+   "prompt": "A wooden door, light brown. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "door-shut",
+   "file": "assets/door-shut.png",
+   "size": [
+    136,
+    180
+   ],
+   "prompt": "The same door, grey, with a bar across. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "door-open",
+   "refUse": "same"
+  },
+  {
+   "name": "door-stamp",
+   "file": "assets/door-stamp.png",
+   "size": [
+    136,
+    180
+   ],
+   "prompt": "The same door painted bright red. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "door-open",
+   "refUse": "same"
+  },
+  {
+   "name": "ring",
+   "file": "assets/ring.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "A dashed straw-yellow circle on the floor. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "shadow",
+   "file": "assets/shadow.png",
+   "size": [
+    80,
+    32
+   ],
+   "prompt": "A soft flat dark oval. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "swirl",
+   "file": "assets/swirl.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A small cream puff of air, a spiral. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tool-big",
+   "file": "assets/tool-big.png",
+   "size": [
+    96,
+    88
+   ],
+   "prompt": "A tiny and a big grain of rice with a yellow arrow between. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tool-shoes",
+   "file": "assets/tool-shoes.png",
+   "size": [
+    96,
+    88
+   ],
+   "prompt": "A red running shoe. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tool-bounce",
+   "file": "assets/tool-bounce.png",
+   "size": [
+    96,
+    88
+   ],
+   "prompt": "A yellow zigzag between two boards, a red ball at its end. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tool-fast",
+   "file": "assets/tool-fast.png",
+   "size": [
+    96,
+    88
+   ],
+   "prompt": "An orange ball with three blue speed lines. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "left",
+   "file": "assets/left.png",
+   "size": [
+    28,
+    28
+   ],
+   "prompt": "A dark arrow head to the left. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bars",
+   "file": "assets/bars.png",
+   "size": [
+    28,
+    32
+   ],
+   "prompt": "Two dark upright bars: pause. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "finger",
+   "file": "assets/finger.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A white pointing hand with a red cuff. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tick",
+   "file": "assets/tick.png",
+   "size": [
+    48,
+    32
+   ],
+   "prompt": "A green tick. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "cross",
+   "file": "assets/cross.png",
+   "size": [
+    36,
+    32
+   ],
+   "prompt": "A pale grey cross. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "rice-0",
+   "file": "assets/rice-0.png",
+   "size": [
+    76,
+    92
+   ],
+   "prompt": "A cross little grain of rice, cream white, on two short legs; standing. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "rice-1",
+   "file": "assets/rice-1.png",
+   "size": [
+    76,
+    92
+   ],
+   "prompt": "A cross little grain of rice, cream white, on two short legs; left foot up. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "rice-0",
+   "refUse": "same"
+  },
+  {
+   "name": "rice-2",
+   "file": "assets/rice-2.png",
+   "size": [
+    76,
+    92
+   ],
+   "prompt": "A cross little grain of rice, cream white, on two short legs; right foot up. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "rice-0",
+   "refUse": "same"
+  },
+  {
+   "name": "bean-0",
+   "file": "assets/bean-0.png",
+   "size": [
+    92,
+    96
+   ],
+   "prompt": "A glossy tomato-red kidney bean on two legs, frowning; standing. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bean-1",
+   "file": "assets/bean-1.png",
+   "size": [
+    92,
+    96
+   ],
+   "prompt": "A glossy tomato-red kidney bean on two legs, frowning; left foot up. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "bean-0",
+   "refUse": "same"
+  },
+  {
+   "name": "bean-2",
+   "file": "assets/bean-2.png",
+   "size": [
+    92,
+    96
+   ],
+   "prompt": "A glossy tomato-red kidney bean on two legs, frowning; right foot up. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "bean-0",
+   "refUse": "same"
+  },
+  {
+   "name": "dash-0",
+   "file": "assets/dash-0.png",
+   "size": [
+    92,
+    104
+   ],
+   "prompt": "An orange corn kernel with long thin legs and a blue headband, running; standing. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "dash-1",
+   "file": "assets/dash-1.png",
+   "size": [
+    92,
+    104
+   ],
+   "prompt": "An orange corn kernel with long thin legs and a blue headband, running; left foot up. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "dash-0",
+   "refUse": "same"
+  },
+  {
+   "name": "dash-2",
+   "file": "assets/dash-2.png",
+   "size": [
+    92,
+    104
+   ],
+   "prompt": "An orange corn kernel with long thin legs and a blue headband, running; right foot up. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "dash-0",
+   "refUse": "same"
+  },
+  {
+   "name": "spud-0",
+   "file": "assets/spud-0.png",
+   "size": [
+    120,
+    112
+   ],
+   "prompt": "A broad brown potato on short legs, sulky; standing. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "spud-1",
+   "file": "assets/spud-1.png",
+   "size": [
+    120,
+    112
+   ],
+   "prompt": "A broad brown potato on short legs, sulky; left foot up. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "spud-0",
+   "refUse": "same"
+  },
+  {
+   "name": "spud-2",
+   "file": "assets/spud-2.png",
+   "size": [
+    120,
+    112
+   ],
+   "prompt": "A broad brown potato on short legs, sulky; right foot up. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "spud-0",
+   "refUse": "same"
+  },
+  {
+   "name": "glass-0",
+   "file": "assets/glass-0.png",
+   "size": [
+    96,
+    108
+   ],
+   "prompt": "A round hand mirror on legs, silver rim, pale blue glass with a white glint, frowning; standing. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "glass-1",
+   "file": "assets/glass-1.png",
+   "size": [
+    96,
+    108
+   ],
+   "prompt": "A round hand mirror on legs, silver rim, pale blue glass with a white glint, frowning; left foot up. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "glass-0",
+   "refUse": "same"
+  },
+  {
+   "name": "glass-2",
+   "file": "assets/glass-2.png",
+   "size": [
+    96,
+    108
+   ],
+   "prompt": "A round hand mirror on legs, silver rim, pale blue glass with a white glint, frowning; right foot up. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "glass-0",
+   "refUse": "same"
+  },
+  {
+   "name": "oil-0",
+   "file": "assets/oil-0.png",
+   "size": [
+    96,
+    104
+   ],
+   "prompt": "A drop of violet oil on legs, glossy, dripping; standing. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "oil-1",
+   "file": "assets/oil-1.png",
+   "size": [
+    96,
+    104
+   ],
+   "prompt": "A drop of violet oil on legs, glossy, dripping; left foot up. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "oil-0",
+   "refUse": "same"
+  },
+  {
+   "name": "oil-2",
+   "file": "assets/oil-2.png",
+   "size": [
+    96,
+    104
+   ],
+   "prompt": "A drop of violet oil on legs, glossy, dripping; right foot up. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "oil-0",
+   "refUse": "same"
+  },
+  {
+   "name": "twin-0",
+   "file": "assets/twin-0.png",
+   "size": [
+    96,
+    120
+   ],
+   "prompt": "A peanut in its shell on legs, two faces above each other; standing. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "twin-1",
+   "file": "assets/twin-1.png",
+   "size": [
+    96,
+    120
+   ],
+   "prompt": "A peanut in its shell on legs, two faces above each other; left foot up. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "twin-0",
+   "refUse": "same"
+  },
+  {
+   "name": "twin-2",
+   "file": "assets/twin-2.png",
+   "size": [
+    96,
+    120
+   ],
+   "prompt": "A peanut in its shell on legs, two faces above each other; right foot up. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "twin-0",
+   "refUse": "same"
+  },
+  {
+   "name": "gourd-0",
+   "file": "assets/gourd-0.png",
+   "size": [
+    176,
+    160
+   ],
+   "prompt": "A huge orange pumpkin on two small legs, two teeth, grim; standing. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gourd-1",
+   "file": "assets/gourd-1.png",
+   "size": [
+    176,
+    160
+   ],
+   "prompt": "A huge orange pumpkin on two small legs, two teeth, grim; left foot up. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "gourd-0",
+   "refUse": "same"
+  },
+  {
+   "name": "gourd-2",
+   "file": "assets/gourd-2.png",
+   "size": [
+    176,
+    160
+   ],
+   "prompt": "A huge orange pumpkin on two small legs, two teeth, grim; right foot up. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "gourd-0",
+   "refUse": "same"
+  },
+  {
+   "name": "tail-none",
+   "file": "assets/tail-none.png",
+   "size": [
+    44,
+    44
+   ],
+   "prompt": "A small cream dot, very small. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tail-wheat",
+   "file": "assets/tail-wheat.png",
+   "size": [
+    44,
+    44
+   ],
+   "prompt": "An ear of wheat, very small. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tail-paper",
+   "file": "assets/tail-paper.png",
+   "size": [
+    44,
+    44
+   ],
+   "prompt": "A strip of pink paper, very small. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tail-bubble",
+   "file": "assets/tail-bubble.png",
+   "size": [
+    44,
+    44
+   ],
+   "prompt": "A soap bubble, very small. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tail-wool",
+   "file": "assets/tail-wool.png",
+   "size": [
+    44,
+    44
+   ],
+   "prompt": "A small ball of red wool, very small. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tail-rail",
+   "file": "assets/tail-rail.png",
+   "size": [
+    44,
+    44
+   ],
+   "prompt": "A short piece of railway track, very small. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tail-bone",
+   "file": "assets/tail-bone.png",
+   "size": [
+    44,
+    44
+   ],
+   "prompt": "A fishbone, very small. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "room-0-0",
+   "file": "assets/room-0-0.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The floor of an empty granary room straight from above, teal planks, two slanting bars of light from the upper right, a little straw in the corners, a dark wooden wall round it (112 units at the sides, 30 above and below).",
+   "transparent": false
+  },
+  {
+   "name": "room-0-1",
+   "file": "assets/room-0-1.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The floor of an empty granary room straight from above, teal planks, two slanting bars of light from the upper right, a little straw in the corners, a dark wooden wall round it (112 units at the sides, 30 above and below).",
+   "transparent": false,
+   "ref": "room-0-0",
+   "refUse": "same"
+  },
+  {
+   "name": "room-1-0",
+   "file": "assets/room-1-0.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The floor of an empty granary room straight from above, wine red planks, two slanting bars of light from the upper right, a little straw in the corners, a dark wooden wall round it (112 units at the sides, 30 above and below).",
+   "transparent": false,
+   "ref": "room-0-0",
+   "refUse": "same"
+  },
+  {
+   "name": "room-1-1",
+   "file": "assets/room-1-1.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The floor of an empty granary room straight from above, wine red planks, two slanting bars of light from the upper right, a little straw in the corners, a dark wooden wall round it (112 units at the sides, 30 above and below).",
+   "transparent": false,
+   "ref": "room-0-0",
+   "refUse": "same"
+  },
+  {
+   "name": "room-2-0",
+   "file": "assets/room-2-0.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The floor of an empty granary room straight from above, blue planks, two slanting bars of light from the upper right, a little straw in the corners, a dark wooden wall round it (112 units at the sides, 30 above and below).",
+   "transparent": false,
+   "ref": "room-0-0",
+   "refUse": "same"
+  },
+  {
+   "name": "room-2-1",
+   "file": "assets/room-2-1.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The floor of an empty granary room straight from above, blue planks, two slanting bars of light from the upper right, a little straw in the corners, a dark wooden wall round it (112 units at the sides, 30 above and below).",
+   "transparent": false,
+   "ref": "room-0-0",
+   "refUse": "same"
+  },
+  {
+   "name": "room-3-0",
+   "file": "assets/room-3-0.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The floor of an empty granary room straight from above, olive planks, two slanting bars of light from the upper right, a little straw in the corners, a dark wooden wall round it (112 units at the sides, 30 above and below).",
+   "transparent": false,
+   "ref": "room-0-0",
+   "refUse": "same"
+  },
+  {
+   "name": "room-3-1",
+   "file": "assets/room-3-1.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The floor of an empty granary room straight from above, olive planks, two slanting bars of light from the upper right, a little straw in the corners, a dark wooden wall round it (112 units at the sides, 30 above and below).",
+   "transparent": false,
+   "ref": "room-0-0",
+   "refUse": "same"
+  },
+  {
+   "name": "block-post-26-26",
+   "file": "assets/block-post-26-26.png",
+   "size": [
+    104,
+    104
+   ],
+   "prompt": "From above, filling the picture to its edges: full grain sacks.",
+   "transparent": false
+  },
+  {
+   "name": "block-two-17-17",
+   "file": "assets/block-two-17-17.png",
+   "size": [
+    68,
+    68
+   ],
+   "prompt": "From above, filling the picture to its edges: full grain sacks.",
+   "transparent": false
+  },
+  {
+   "name": "block-four-17-17",
+   "file": "assets/block-four-17-17.png",
+   "size": [
+    68,
+    68
+   ],
+   "prompt": "From above, filling the picture to its edges: full grain sacks.",
+   "transparent": false
+  },
+  {
+   "name": "block-gap-10-53",
+   "file": "assets/block-gap-10-53.png",
+   "size": [
+    40,
+    212
+   ],
+   "prompt": "From above, filling the picture to its edges: a long bale of straw.",
+   "transparent": false
+  },
+  {
+   "name": "block-bars-58-10",
+   "file": "assets/block-bars-58-10.png",
+   "size": [
+    232,
+    40
+   ],
+   "prompt": "From above, filling the picture to its edges: a stack of boards.",
+   "transparent": false
+  },
+  {
+   "name": "night",
+   "file": "assets/night.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "Night over fields: deep teal sky with stars, a very large pale yellow moon on the right, dark hills, a wheat field in front. Nothing in the foreground.",
+   "transparent": false
+  },
+  {
+   "name": "house",
+   "file": "assets/house.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "A tall wooden granary cut open from the front: a red roof and four empty floors one above the other, from the bottom teal, wine red, blue, olive.",
+   "transparent": false
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "prompt": "Pixel art in a dark teal granary: on the left a boy with a too large straw hat has shot his slingshot; the shot grows along its way from a grain of rice to a walnut, a ball, a basin and at last a huge iron pot that is about to hit a giant grim pumpkin on two small legs on the right. Popcorn lies about."
+  }
+ ]
+}

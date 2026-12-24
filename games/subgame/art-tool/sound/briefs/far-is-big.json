@@ -1,0 +1,225 @@
+{
+ "title": "Far Is Big",
+ "game": "A top-down shooter with a single bullet that leaves as small as a grain of rice and grows with every step it flies. One room lasts under a minute; twenty rooms in an old granary.",
+ "player": "Someone with a minute to spare who likes aiming and laughing.",
+ "mood": "Brisk, sly, warm. Funny weight. Never aggressive.",
+ "music": [
+  {
+   "name": "room",
+   "seconds": 90,
+   "what": "While a room is played. Light feet and a steady push that leaves holes, so that the bullet's own sound is heard. It should feel like a folk dance somebody plays while sweeping the floor.",
+   "zh": "屋里的曲子"
+  },
+  {
+   "name": "hall",
+   "seconds": 70,
+   "what": "Title, doors, the shop. The same people sitting down: slow, wide, evening outside.",
+   "zh": "走廊的曲子"
+  }
+ ],
+ "effects": [
+  {
+   "name": "shot1",
+   "seconds": 0.15,
+   "often": "every shot",
+   "what": "A tiny dry flick, almost nothing: a grain of rice leaves a rubber band.",
+   "zh": "打"
+  },
+  {
+   "name": "shot2",
+   "seconds": 0.15,
+   "often": "every other shot",
+   "what": "The same, a little different.",
+   "zh": "打 2"
+  },
+  {
+   "name": "grow",
+   "seconds": 0.2,
+   "often": "the bullet becomes the next larger thing",
+   "what": "A round 'poof' of something swelling; played lower for larger things.",
+   "zh": "变大"
+  },
+  {
+   "name": "wall1",
+   "seconds": 0.15,
+   "often": "the bullet bounces once",
+   "what": "A clean knock on old wood.",
+   "zh": "弹墙"
+  },
+  {
+   "name": "wall2",
+   "seconds": 0.15,
+   "often": "it bounces a second time",
+   "what": "The same knock, brighter.",
+   "zh": "弹第二次"
+  },
+  {
+   "name": "pop1",
+   "seconds": 0.25,
+   "often": "something becomes popcorn",
+   "what": "One fat pop of corn in a pan with the lid on.",
+   "zh": "爆米花 1"
+  },
+  {
+   "name": "pop2",
+   "seconds": 0.25,
+   "often": "as pop1",
+   "what": "Another pop.",
+   "zh": "爆米花 2"
+  },
+  {
+   "name": "pop3",
+   "seconds": 0.25,
+   "often": "as pop1",
+   "what": "Another pop, looser.",
+   "zh": "爆米花 3"
+  },
+  {
+   "name": "pop4",
+   "seconds": 0.25,
+   "often": "as pop1",
+   "what": "Another pop with a rattle.",
+   "zh": "爆米花 4"
+  },
+  {
+   "name": "thud1",
+   "seconds": 0.3,
+   "often": "on top of a pop when the number is 8 or more",
+   "what": "A ball's heavy bump.",
+   "zh": "重 1"
+  },
+  {
+   "name": "thud2",
+   "seconds": 0.4,
+   "often": "on top of a pop when the number is 15 or more",
+   "what": "A pot meets something soft: deep, round, satisfying.",
+   "zh": "重 2"
+  },
+  {
+   "name": "dent1",
+   "seconds": 0.2,
+   "often": "the bullet was too light",
+   "what": "A small dull pat and a slide on boards. Rather comic.",
+   "zh": "太轻"
+  },
+  {
+   "name": "dent2",
+   "seconds": 0.2,
+   "often": "as dent1",
+   "what": "Another.",
+   "zh": "太轻 2"
+  },
+  {
+   "name": "back",
+   "seconds": 0.15,
+   "often": "the bullet is called back",
+   "what": "A little breath inward.",
+   "zh": "收回"
+  },
+  {
+   "name": "row",
+   "seconds": 0.2,
+   "often": "several in one shot",
+   "what": "A short bright tick, played higher for each more.",
+   "zh": "一串"
+  },
+  {
+   "name": "ouch1",
+   "seconds": 0.2,
+   "often": "one heart less",
+   "what": "A bump and a short 'oh'. No pain.",
+   "zh": "被碰 1"
+  },
+  {
+   "name": "ouch2",
+   "seconds": 0.2,
+   "often": "as ouch1",
+   "what": "Another.",
+   "zh": "被碰 2"
+  },
+  {
+   "name": "ouch3",
+   "seconds": 0.2,
+   "often": "as ouch1",
+   "what": "Another.",
+   "zh": "被碰 3"
+  },
+  {
+   "name": "step1",
+   "seconds": 0.08,
+   "often": "walking",
+   "what": "A bare foot on planks.",
+   "zh": "脚步 1"
+  },
+  {
+   "name": "step2",
+   "seconds": 0.08,
+   "often": "walking",
+   "what": "Another.",
+   "zh": "脚步 2"
+  },
+  {
+   "name": "step3",
+   "seconds": 0.08,
+   "often": "walking",
+   "what": "Another.",
+   "zh": "脚步 3"
+  },
+  {
+   "name": "step4",
+   "seconds": 0.08,
+   "often": "walking",
+   "what": "Another.",
+   "zh": "脚步 4"
+  },
+  {
+   "name": "won",
+   "seconds": 2,
+   "often": "a room is clean",
+   "what": "Relief and pride, four seconds at most, like a lid put on.",
+   "zh": "过关"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.5,
+   "often": "knocked over",
+   "what": "A soft tumble, a shrug.",
+   "zh": "输了"
+  },
+  {
+   "name": "stamp",
+   "seconds": 0.4,
+   "often": "few shots: the stamp comes down",
+   "what": "A firm rubber stamp on wood.",
+   "zh": "盖章"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.4,
+   "often": "something is bought with rice",
+   "what": "Grains poured into a jar.",
+   "zh": "买"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.08,
+   "often": "every button",
+   "what": "A short wooden click.",
+   "zh": "按钮"
+  },
+  {
+   "name": "move",
+   "seconds": 0.06,
+   "often": "moving the choice",
+   "what": "One light tick.",
+   "zh": "移动"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.15,
+   "often": "something cannot be done",
+   "what": "A short friendly no.",
+   "zh": "不行"
+  }
+ ]
+}
