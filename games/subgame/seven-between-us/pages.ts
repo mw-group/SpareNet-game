@@ -100,7 +100,7 @@ export function enterResult(ctx: Ctx, raw?: unknown): void {
   text(ctx, 0, 300, e.fair ? TEXT.fair[lang] : e.odd ? ODDS[e.odd][lang] : TOWN_NAMES[e.town][lang], 60, 20, { font: 'sign', outline: { color: INK, width: 14 } }); pic(ctx, 'sheet', 0, 16, 5, { width: 1000, height: 480 });
   // All the hats of the town in a heap: one can see what one did.
   const heap: string[] = []; for (const [k, n] of Object.entries(e.sum ?? {})) for (let i = 0; i < (n ?? 0); i++) heap.push(k); heap.sort((a, b) => (a.charCodeAt(1) * 7 + a.length) % 5 - ((b.charCodeAt(1) * 7 + b.length) % 5)); const shown = heap.slice(0, 66); let i = 0; for (let row = 0; i < shown.length; row++) { const n = Math.max(1, 11 - row); for (let k = 0; k < n && i < shown.length; k++, i++) { const x = -270 + (k - (n - 1) / 2) * 36, y = -156 + row * 24, a = pic(ctx, 'hat_' + shown[i], x, y + 420, 6 + row * 0.1 + k * 0.01); void ctx.time.after(0.3 + i * 0.018, () => void a.tween({ y }, 0.28, 'in')); } }
-  if (e.fair || e.odd) doll(ctx, 'me', -270, 0, 7, hatsOf(inUse(s)), 2, 'd0', s.wear);
+  if (e.fair || e.odd) doll(ctx, 'me', -270, -70, 7, hatsOf(inUse(s)), 1.6, 'd0', s.wear);
   const row = (y: number, name: string, value: string): void => { text(ctx, 20, y, name, 30, 7, { ...small, width: 330 }); text(ctx, 440, y, value, 36, 7, { ...PAPER, font: 'num', align: 'right', width: 150 }); };
   if (end) [TEXT.end1, TEXT.end2, TEXT.end3].forEach((t, k) => text(ctx, 230, 170 - k * 92, t[lang], 28, 7, { ...PAPER, width: 470 }));
   else { row(178, TEXT.hats[lang], String(e.down)); if (!e.fair) row(120, special ? TEXT.town[lang] : TEXT.streets[lang], '+' + (special ? e.pay : e.pay + (e.town * 3 + 15) * 2)); }
