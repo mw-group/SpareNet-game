@@ -10,7 +10,8 @@
     1280,
     720
    ],
-   "prompt": "Night outside a mountain inn, 320 by 180 cells: deep blue sky with stars and a thin moon, two blue mountains, a line of black firs; the lower half is a porch of dark brown boards, calm; at the right the front of the inn with a small red roof and a tall open door full of warm light."
+   "prompt": "Night outside a mountain inn, 320 by 180 cells: deep blue sky with stars and a thin moon, two blue mountains, a line of black firs; the lower half is a porch of dark brown boards, calm; at the right the front of the inn with a small red roof and a tall open door full of warm light.",
+   "transparent": false
   },
   {
    "name": "front",
@@ -19,7 +20,10 @@
     1280,
     720
    ],
-   "prompt": "The same inn from the front at night, 320 by 180 cells: long red roof, sand-coloured walls with brown posts, two floors for ten windows (the windows come separately), blank wall below them; at the right only sky and a hill."
+   "prompt": "The inn that stands at the right of the reference, now seen from the front at night, 320 by 180 cells: long red roof, sand-coloured walls with brown posts, two floors for ten windows (the windows come separately), blank wall below them; at the right only sky and a hill.",
+   "ref": "hall",
+   "refUse": "cast",
+   "transparent": false
   },
   {
    "name": "g.0",
@@ -1178,7 +1182,8 @@
     136,
     112
    ],
-   "prompt": "Seen through a window, 34 by 28 cells: a room with a dripping tap and water on the floor."
+   "prompt": "Seen through a window, 34 by 28 cells: a room with a dripping tap and water on the floor.",
+   "transparent": false
   },
   {
    "name": "r.1",
@@ -1187,7 +1192,8 @@
     136,
     112
    ],
-   "prompt": "Seen through a window, 34 by 28 cells: a room that is a chimney with a small fire."
+   "prompt": "Seen through a window, 34 by 28 cells: a room that is a chimney with a small fire.",
+   "transparent": false
   },
   {
    "name": "r.2",
@@ -1196,7 +1202,8 @@
     136,
     112
    ],
-   "prompt": "Seen through a window, 34 by 28 cells: a room with a bed hanging from the ceiling."
+   "prompt": "Seen through a window, 34 by 28 cells: a room with a bed hanging from the ceiling.",
+   "transparent": false
   },
   {
    "name": "r.3",
@@ -1205,7 +1212,8 @@
     136,
     112
    ],
-   "prompt": "Seen through a window, 34 by 28 cells: a room one foot high with a tiny door."
+   "prompt": "Seen through a window, 34 by 28 cells: a room one foot high with a tiny door.",
+   "transparent": false
   },
   {
    "name": "r.4",
@@ -1214,7 +1222,8 @@
     136,
     112
    ],
-   "prompt": "Seen through a window, 34 by 28 cells: a room with nothing but bookshelves."
+   "prompt": "Seen through a window, 34 by 28 cells: a room with nothing but bookshelves.",
+   "transparent": false
   },
   {
    "name": "r.5",
@@ -1223,7 +1232,8 @@
     136,
     112
    ],
-   "prompt": "Seen through a window, 34 by 28 cells: a room of ice."
+   "prompt": "Seen through a window, 34 by 28 cells: a room of ice.",
+   "transparent": false
   },
   {
    "name": "r.6",
@@ -1232,7 +1242,8 @@
     136,
     112
    ],
-   "prompt": "Seen through a window, 34 by 28 cells: a room with grass and mushrooms."
+   "prompt": "Seen through a window, 34 by 28 cells: a room with grass and mushrooms.",
+   "transparent": false
   },
   {
    "name": "r.7",
@@ -1241,7 +1252,8 @@
     136,
     112
    ],
-   "prompt": "Seen through a window, 34 by 28 cells: a room with two mirrors."
+   "prompt": "Seen through a window, 34 by 28 cells: a room with two mirrors.",
+   "transparent": false
   },
   {
    "name": "r.8",
@@ -1250,7 +1262,8 @@
     136,
     112
    ],
-   "prompt": "Seen through a window, 34 by 28 cells: a room inside a bell tower."
+   "prompt": "Seen through a window, 34 by 28 cells: a room inside a bell tower.",
+   "transparent": false
   },
   {
    "name": "r.9",
@@ -1259,7 +1272,8 @@
     136,
     112
    ],
-   "prompt": "Seen through a window, 34 by 28 cells: a room with a window in the roof and the moon."
+   "prompt": "Seen through a window, 34 by 28 cells: a room with a window in the roof and the moon.",
+   "transparent": false
   },
   {
    "name": "cloth",
@@ -1289,7 +1303,9 @@
     80
    ],
    "prompt": "The same card in blue, asleep. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "plate",
+   "refUse": "same"
   },
   {
    "name": "ask",
@@ -1339,7 +1355,9 @@
     64
    ],
    "prompt": "The same face, blue, calm. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "frown",
+   "refUse": "same"
   },
   {
    "name": "coin",
@@ -1489,7 +1507,9 @@
     128
    ],
    "prompt": "The same window, lit, empty. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "win",
+   "refUse": "same"
   },
   {
    "name": "moon",
@@ -1500,6 +1520,16 @@
    ],
    "prompt": "A full yellow moon. Only this, nothing behind it.",
    "transparent": true
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "prompt": "Night in front of a mountain inn: on dark boards stand a potato guest, a large blue cat, a porter with three heads and a small orange kitten in one row; warm light falls from an open door at the right. In front of them lie three square cards, one open showing a furry animal, two covered by blue cloth with a yellow question mark; a white pointing hand is about to lift one cloth."
   }
  ]
 }
