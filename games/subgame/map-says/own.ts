@@ -2,7 +2,7 @@
 import type { Actor, Ctx } from '../../../engine/api/core';
 import { CREAM, forget, INK, W as WIDE } from './art';
 import { Stage } from './kit';
-import { cellAt, cellUnder, L, type Order } from './play';
+import { cellAt, carrying, cellUnder, L, type Order } from './play';
 import { decode, encode, solve, step, type Level, type Walker } from './rules';
 import { hear } from './sounds';
 import { say, W } from './words';
@@ -68,7 +68,10 @@ export function ownScene(ctx: Ctx): void {
     draw();
   };
   for (let c = 0; c < 25; c++) { const p = cellAt(c), a = s.box(p.x, p.y, 124, 124, '#ffffff', L.glow); a.alpha = 0; s.press([a], 120, 120, 'cell-' + c, () => touch(c), { keys: true, first: c === 12 }); ctx.world.spawn({ x: p.x, y: p.y, tags: ['cell', 'cell-' + c] }); }
-  ctx.world.spawn({ x: 0, y: 0, update: () => { const p = ctx.input.pointer; if (s.depth === 0 && p.pressed && s.calm <= 0) touch(cellUnder(p.x, p.y)); if (s.depth === 0 && ctx.input.pressed('go')) prove(); } });
+  let held = tool;
+  const carry = carrying(ctx, s, (x, y) => { const i = names.findIndex((_n, i) => { const up = i < 5, k = up ? i : i - 5, w = up ? 142 : 118; return Math.abs(y - (up ? -346 : -462)) < (up ? 56 : 50) && Math.abs(x - (k - ((up ? 5 : 6) - 1) / 2) * w) < w / 2; }); if (i < 0) return null; held = names[i]; return [held[0] === 'm' ? 'c' + held[1] : held, 0.9]; },
+    (x, y) => { const c = cellUnder(x, y); tool = held; dress(); if (c >= 0 && !(held[0] === 'm' && d.marks[c] === Number(held[1]))) touch(c); });
+  ctx.world.spawn({ x: 0, y: 0, update: () => { carry(); const p = ctx.input.pointer; if (s.depth === 0 && p.pressed && s.calm <= 0) touch(cellUnder(p.x, p.y)); if (s.depth === 0 && ctx.input.pressed('go')) prove(); } });
 
   const prove = (): void => {
     if (!d.walkers.length || d.walkers.some((w) => w.to < 0)) { hear(ctx, 'nope', { volume: 0.5 }); speak(t(d.walkers.length ? 'noHome' : 'noWho')); return; }

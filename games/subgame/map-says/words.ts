@@ -32,6 +32,7 @@ export const W: Record<string, T> = {
   dry: ['The pen is dry. Take something back first.', 'もう墨がない。どれかを消してから。', '笔干了，先收回一笔再说。'],
   tea: ['Tea was spilt here. The ink runs off.', 'お茶をこぼした所だ。墨がはじかれる。', '这儿洒过茶，墨写不上去。'],
   home: ['Somebody lives there. Leave the house alone.', 'そこには家がある。描いてはいけない。', '那儿有人住，别往人家房子上画。'],
+  onMap: ['Put it down on one of the squares.', '地図のますの上で、はなそう。', '放到地图的格子上再松手。'],
   same: ['Draw something first. The map is all they have.', 'まず何か描こう。みんなには地図しかない。', '先画点什么吧，他们只有这张地图。'],
   lost1: ['is having tea in the margin.', '余白でお茶を飲んでいる。', '在页边喝茶呢。'],
   lost2: ['are having tea in the margin.', '余白でお茶を飲んでいる。', '在页边喝茶呢。'],

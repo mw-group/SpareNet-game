@@ -14,6 +14,19 @@ export const cellUnder = (x: number, y: number): number => { const i = Math.roun
 
 export interface Order { id: string; map: number; level: Level; name: string; back: string }
 export const orderOf = (ctx: Ctx, i: number): Order => ({ id: 'm' + i, map: i, level: LEVELS[i], name: `${say(PLACES[Math.floor(i / 3)], langOf(ctx))}  ${i + 1}`, back: 'country' });
+/** A tool can also be dragged: `pick` says what lies under the finger, `drop` where it was let go. Returns the thing to call in every frame. */
+export function carrying(ctx: Ctx, s: Stage, pick: (x: number, y: number) => [string, number] | null, drop: (x: number, y: number) => void): () => void {
+  let what: [string, number] | null = null, ghost: Actor | null = null, x0 = 0, y0 = 0;
+  return () => {
+    const p = ctx.input.pointer;
+    if (s.depth > 0) { ghost?.kill(); ghost = null; what = null; return; }
+    if (p.pressed && s.calm <= 0) { what = pick(p.x, p.y); x0 = p.x; y0 = p.y; }
+    if (!what) return;
+    if (p.down && !ghost && Math.hypot(p.x - x0, p.y - y0) > 26) ghost = s.pic(what[0], p.x, p.y + 30, L.tag + 6, what[1]);
+    if (ghost && p.down) { ghost.x = p.x; ghost.y = p.y + 30; }
+    if (!p.down) { const held = ghost; ghost = null; what = null; if (held) { const x = held.x, y = held.y - 30; held.kill(); drop(x, y); } }
+  };
+}
 export const langOf = (ctx: Ctx): number => { const l = ctx.platform.lang.slice(0, 2); return l === 'ja' ? 1 : l === 'zh' ? 2 : 0; };
 export const best = (ctx: Ctx): Record<string, number> => ctx.save.get<Record<string, number>>('best', {});
 
@@ -50,6 +63,7 @@ class Play {
   private finger: Actor | null = null;
   private idle = 0;
   private shown = 0;
+  private carry: () => void;
 
   constructor(readonly ctx: Ctx, readonly order: Order) {
     const s = this.s = new Stage(ctx), l = this.level = order.level, n = l.walkers.length;
@@ -98,6 +112,9 @@ class Play {
     for (let c = 0; c < 25; c++) { const p = cellAt(c), a = s.box(p.x, p.y, 124, 124, '#ffffff', L.glow); a.alpha = 0; s.press([a], 120, 120, 'cell-' + c, () => this.touch(c), { keys: true, first: c === 12 }); ctx.world.spawn({ x: p.x, y: p.y, tags: ['cell', 'cell-' + c] }); }
     this.glove = s.pic('glove', 0, 0, L.who + 3, 0.8);
     l.walkers.forEach((p) => { this.people.push(s.pic('who' + p.who, 0, 0, L.who, 0.84)); this.looks.push(s.pic('look', 0, 0, L.who + 2, 0.9)); });
+    let held = 1;
+    this.carry = carrying(ctx, s, (x, y) => { const i = Math.abs(y + 352) < 58 && this.phase === 'plan' ? tools.findIndex((_m, k) => Math.abs(x - (k - (tools.length - 1) / 2) * (tw + 8)) < tw / 2) : -1; if (i < 0) return null; held = tools[i]; return held ? ['c' + held, 0.98] : ['knife', 1.4]; },
+      (x, y) => { this.brush = held; this.dress(); const c = cellUnder(x, y); if (c < 0) { if (y > -290) this.speak(-1, this.say('onMap')); } else if (this.marks[c] !== held) this.touch(c); });
     ctx.world.spawn({ x: 0, y: 0, update: (_a, dt) => this.tick(dt) });
     for (let c = 0; c < 25; c++) this.put(c, false);
     this.stand();
@@ -381,6 +398,7 @@ class Play {
     const { s, ctx } = this, { input } = ctx, p = input.pointer;
     if (s.depth > 0) return;
     if (input.pressed('go')) { this.go(); return; }
+    this.carry();
     if (this.phase !== 'plan') return;
     this.idle += dt;
     if (this.order.map === 0 && !this.finger && this.shown < 3 && !spent(this.level, this.marks) && this.idle > (this.shown ? 5 : 0.8)) { this.showOnce(); this.idle = 0; }
