@@ -901,7 +901,6 @@ export const zh: Texts = {
   'stats.hourMin': '{h} 小时 {m} 分',
 
   // board
-  'board.sub': '这款游戏的全部制作过程。拖动画布移动，按住 Ctrl 滚动缩放。',
   'board.open': '工作台',
   'board.idea': '你的想法',
   'board.change': '修改（第 {n} 版）',
@@ -928,10 +927,11 @@ export const zh: Texts = {
   'board.askForAChange': '写下想改的地方，例如：第一关再简单一点',
   'board.waitForThisRun': '等这一次做完……',
   'board.changeAfterFirstBuild': '游戏构建出来之后才能提修改。',
-  'board.zoomIn': '放大',
-  'board.zoomOut': '缩小',
-  'board.showAll': '显示全部',
   'studio.likelyCost': '这次大概会花 {low} 到 {high}。你的余额是 {credit}。',
   'studio.likelyCostRough': '目前还没有实测数据，这是粗略估计。',
   'studio.creditMayNotLast': '余额可能不够做完这款游戏。',
+  'board.assets': '图片和声音',
+  'board.tidy': '恢复自动排列',
+  'board.cannotOpen': '打不开这款游戏的工作台。它可能属于别的账号，或者已经不存在。',
+  'board.sub': '这款游戏的全部制作过程。拖动画布移动，滚轮缩放，按住卡片顶部可以自己摆放。',
 };

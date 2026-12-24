@@ -900,7 +900,6 @@ export const en = {
   'stats.hourMin': '{h} h {m} min',
 
   // board
-  'board.sub': 'Everything that made this game. Drag the canvas to move, hold Ctrl and scroll to zoom.',
   'board.open': 'Workbench',
   'board.idea': 'Your idea',
   'board.change': 'Change, version {n}',
@@ -927,12 +926,13 @@ export const en = {
   'board.askForAChange': 'Say what should change, for example: make the first level easier',
   'board.waitForThisRun': 'Wait for this run to finish…',
   'board.changeAfterFirstBuild': 'Changes can be asked for once the game has been built.',
-  'board.zoomIn': 'Zoom in',
-  'board.zoomOut': 'Zoom out',
-  'board.showAll': 'Show everything',
   'studio.likelyCost': 'This will probably cost {low} to {high}. You have {credit}.',
   'studio.likelyCostRough': 'A rough figure: no game has been measured yet.',
   'studio.creditMayNotLast': 'Your credit may run out before the game is finished.',
+  'board.assets': 'Pictures and sounds',
+  'board.tidy': 'Arrange neatly again',
+  'board.cannotOpen': 'This workbench could not be opened. The game may belong to another account, or it no longer exists.',
+  'board.sub': 'Everything that made this game. Drag the canvas to move, scroll to zoom, drag a card by its top to place it yourself.',
 };
 
 export type Key = keyof typeof en;

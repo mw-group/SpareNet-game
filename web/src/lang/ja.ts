@@ -901,7 +901,6 @@ export const ja: Texts = {
   'stats.hourMin': '{h} 時間 {m} 分',
 
   // board
-  'board.sub': 'このゲームができるまでの全工程です。ドラッグで移動、Ctrl を押しながらスクロールで拡大縮小。',
   'board.open': 'ワークベンチ',
   'board.idea': 'あなたのアイデア',
   'board.change': '変更（バージョン {n}）',
@@ -928,10 +927,11 @@ export const ja: Texts = {
   'board.askForAChange': '変えたい点を書いてください。例：最初のステージを易しく',
   'board.waitForThisRun': 'この回が終わるまでお待ちください…',
   'board.changeAfterFirstBuild': 'ゲームがビルドされると変更を頼めます。',
-  'board.zoomIn': '拡大',
-  'board.zoomOut': '縮小',
-  'board.showAll': '全体を表示',
   'studio.likelyCost': '費用の目安は {low}〜{high} です。残高は {credit}。',
   'studio.likelyCostRough': 'まだ実測がないため、おおよその数字です。',
   'studio.creditMayNotLast': 'ゲームが完成する前に残高がなくなる可能性があります。',
+  'board.assets': '画像とサウンド',
+  'board.tidy': '自動で並べ直す',
+  'board.cannotOpen': 'このワークベンチを開けませんでした。別のアカウントのゲームか、すでに存在しない可能性があります。',
+  'board.sub': 'このゲームができるまでの全工程です。ドラッグで移動、スクロールで拡大縮小、カードは上の部分をつかんで動かせます。',
 };

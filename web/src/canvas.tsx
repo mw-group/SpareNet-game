@@ -1,19 +1,30 @@
-// A large surface with boxes and lines between them that can be dragged around and zoomed: the workbench of a
-// game is drawn on it. It knows nothing about games; it gets boxes with a place and a size, and which are joined.
-// On a narrow screen the same boxes are shown one under the other instead, because a canvas is no use on a phone.
+// A large surface with cards and lines between them that can be moved around and zoomed: the workbench of a
+// game is drawn on it. It knows nothing about games; it gets cards with a place and a size, the titles that
+// stand above blocks of cards, and which cards are joined. The surface itself is React Flow.
+// On a narrow screen the same cards are shown one under the other instead, because a canvas is no use on a phone.
 
-import { Maximize, ZoomIn, ZoomOut } from 'lucide-react';
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { Background, Controls, Handle, MiniMap, Position, ReactFlow, type Edge, type Node as FlowNode, type NodeChangeset, type NodeProps, type ReactFlowInstance } from '@xyflow/react';
+import '@xyflow/react/dist/style.css';
+import { Wand2 } from 'lucide-react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useT } from './i18n';
-import { useBoards, type View } from './store/board';
-import { IconButton, cx } from './ui';
+import { useBoards, type Place } from './store/board';
+import { cx } from './ui';
 
-export interface CanvasNode { id: string; x: number; y: number; w: number; h: number; content: ReactNode; tone?: 'wait' | 'now' | 'done' | 'bad' }
+export type Tone = 'wait' | 'now' | 'done' | 'bad';
+export interface CanvasNode { id: string; x: number; y: number; w: number; h: number; content: ReactNode; tone?: Tone }
 export interface CanvasEdge { from: string; to: string; tone?: 'wait' | 'now' | 'done' }
+export interface CanvasTitle { id: string; x: number; y: number; text: string }
 
-const MIN = 0.25, MAX = 1.5;
-const BORDER = { wait: 'border-line', now: 'border-pri', done: 'border-ok/50', bad: 'border-err/60' };
+/** Put this class on the part of a card it can be dragged by; the rest of the card stays free for reading and pressing. */
+export const GRIP = 'canvas-grip';
+/** Put this class on a part of a card that scrolls by itself, so that the wheel does not zoom the canvas there. */
+export const OWN_WHEEL = 'nowheel';
+
+const BORDER: Record<Tone, string> = { wait: 'border-line', now: 'border-pri', done: 'border-ok/50', bad: 'border-err/60' };
 const LINE = { wait: 'var(--line)', now: 'var(--pri)', done: 'var(--ok)' };
+const MAP: Record<Tone, string> = { wait: 'var(--line)', now: 'var(--pri)', done: 'var(--ok)', bad: 'var(--err)' };
+const NO_PLACES: Record<string, Place> = {};
 
 function useNarrow(): boolean {
   const query = '(max-width: 639px)';
@@ -27,89 +38,88 @@ function useNarrow(): boolean {
   return narrow;
 }
 
-export function Canvas({ id, nodes, edges, className }: { id: string; nodes: CanvasNode[]; edges: CanvasEdge[]; className?: string }) {
+type CardData = { content: ReactNode; tone: Tone; w: number; h: number };
+const end = '!h-px !w-px !min-h-0 !min-w-0 !border-0 !bg-transparent';
+const Card = memo(function Card({ id, data }: NodeProps<FlowNode<CardData>>) {
+  return (
+    <div data-node={id} style={{ width: data.w, height: data.h }} className={cx('overflow-hidden rounded-xl border bg-card text-ink shadow-lg shadow-black/20 transition-colors duration-500', BORDER[data.tone])}>
+      <Handle id="l" type="target" position={Position.Left} isConnectable={false} className={end} />
+      {data.content}
+      <Handle id="r" type="source" position={Position.Right} isConnectable={false} className={end} />
+    </div>
+  );
+});
+/** The name of a block of cards, standing above it. */
+const Title = memo(function Title({ data }: NodeProps<FlowNode<{ text: string }>>) {
+  return <div className="pointer-events-none whitespace-nowrap text-2xl font-semibold text-dim">{data.text}</div>;
+});
+const TYPES = { card: Card, title: Title };
+
+export function Canvas({ id, nodes, edges, titles = [], className }: { id: string; nodes: CanvasNode[]; edges: CanvasEdge[]; titles?: CanvasTitle[]; className?: string }) {
   const t = useT();
   const narrow = useNarrow();
-  const box = useRef<HTMLDivElement>(null);
-  const view = useBoards((s) => s.views[id]);
-  const setView = useBoards((s) => s.setView);
-  const drag = useRef<{ x: number; y: number; view: View } | null>(null);
+  const saved = useBoards((s) => s.places[id]) ?? NO_PLACES;
+  const put = useBoards((s) => s.put);
+  const tidy = useBoards((s) => s.tidy);
+  const flow = useRef<ReactFlowInstance<FlowNode, Edge> | null>(null);
+  // While a card is being dragged its place lives here; it is written down for good when the drag ends.
+  const [moving, setMoving] = useState<Record<string, Place>>({});
+  // Once a card has a place of its own the block titles would stand over the wrong cards, so they belong to the automatic layout only.
+  const free = Object.keys(saved).some((k) => nodes.some((n) => n.id === k)) || Object.keys(moving).length > 0;
 
-  /** The view that shows every box, as large as fits. */
-  const whole = useCallback((): View => {
-    const el = box.current;
-    if (!el || nodes.length === 0) return { x: 40, y: 40, k: 1 };
-    const right = Math.max(...nodes.map((n) => n.x + n.w)), bottom = Math.max(...nodes.map((n) => n.y + n.h));
-    const left = Math.min(...nodes.map((n) => n.x)), top = Math.min(...nodes.map((n) => n.y));
-    const k = Math.max(MIN, Math.min(1, (el.clientWidth - 80) / (right - left), (el.clientHeight - 80) / (bottom - top)));
-    return { x: 40 - left * k, y: 40 - top * k, k };
-  }, [nodes]);
+  const flowNodes = useMemo((): FlowNode[] => [
+    ...(free ? [] : titles.map((x): FlowNode => ({ id: 'title:' + x.id, type: 'title', position: { x: x.x, y: x.y }, data: { text: x.text }, draggable: false, selectable: false, connectable: false, width: 300, height: 36 }))),
+    ...nodes.map((n): FlowNode => ({
+      id: n.id, type: 'card', position: moving[n.id] ?? saved[n.id] ?? { x: n.x, y: n.y }, width: n.w, height: n.h, measured: { width: n.w, height: n.h }, draggable: true, dragHandle: '.' + GRIP, connectable: false,
+      data: { content: n.content, tone: n.tone ?? 'wait', w: n.w, h: n.h } satisfies CardData,
+      // Size and line ends are given, not measured, so the canvas can draw at once and a card can be dragged at once.
+      handles: [
+        { id: 'l', type: 'target', position: Position.Left, x: 0, y: n.h / 2, width: 1, height: 1 },
+        { id: 'r', type: 'source', position: Position.Right, x: n.w, y: n.h / 2, width: 1, height: 1 },
+      ],
+    })),
+  ], [nodes, titles, saved, moving, free]);
 
-  const v = view ?? { x: 40, y: 40, k: 1 };
-  // The first look at a canvas starts at its left end at full size: that is where the work begins.
-  useEffect(() => { if (!view && !narrow) setView(id, { x: 40, y: 40, k: 1 }); }, [view, narrow, id, setView]);
+  const flowEdges = useMemo((): Edge[] => edges.map((e) => ({
+    id: e.from + '>' + e.to, source: e.from, target: e.to, sourceHandle: 'r', targetHandle: 'l', animated: e.tone === 'now', focusable: false, selectable: false,
+    style: { stroke: LINE[e.tone ?? 'wait'], strokeWidth: 1.5, opacity: e.tone === 'done' ? 0.55 : 1, strokeDasharray: e.tone === 'wait' || !e.tone ? '4 6' : undefined },
+  })), [edges]);
 
-  const zoom = useCallback((factor: number, cx0?: number, cy0?: number) => {
-    const el = box.current;
-    if (!el) return;
-    const now = useBoards.getState().views[id] ?? { x: 40, y: 40, k: 1 };
-    const k = Math.max(MIN, Math.min(MAX, now.k * factor));
-    const px = cx0 ?? el.clientWidth / 2, py = cy0 ?? el.clientHeight / 2;
-    // The point under the pointer stays where it is.
-    setView(id, { k, x: px - ((px - now.x) / now.k) * k, y: py - ((py - now.y) / now.k) * k });
-  }, [id, setView]);
-
-  useEffect(() => {
-    const el = box.current;
-    if (!el || narrow) return;
-    const wheel = (e: WheelEvent) => {
-      // Inside a box that scrolls (a long text, a game) the wheel belongs to that box.
-      if ((e.target as HTMLElement).closest('[data-canvas-own-wheel]')) return;
-      e.preventDefault();
-      const r = el.getBoundingClientRect();
-      if (e.ctrlKey || e.metaKey) zoom(Math.exp(-e.deltaY * 0.01), e.clientX - r.left, e.clientY - r.top);
-      else { const now = useBoards.getState().views[id] ?? { x: 40, y: 40, k: 1 }; setView(id, { ...now, x: now.x - e.deltaX, y: now.y - e.deltaY }); }
-    };
-    el.addEventListener('wheel', wheel, { passive: false });
-    return () => el.removeEventListener('wheel', wheel);
-  }, [id, narrow, zoom, setView]);
+  // The canvas reports a drag as a set of changes; applying it to the cards as they are now gives the new places.
+  const shown = useRef(flowNodes);
+  shown.current = flowNodes;
+  const onNodesChange = useCallback((changes: NodeChangeset<FlowNode>) => {
+    const before = new Map(shown.current.map((n) => [n.id, n.position]));
+    const next = changes.applyTo(shown.current).filter((n) => { const p = before.get(n.id); return n.type === 'card' && p && (p.x !== n.position.x || p.y !== n.position.y); });
+    if (next.length) setMoving((m) => ({ ...m, ...Object.fromEntries(next.map((n) => [n.id, n.position])) }));
+  }, []);
+  const keep = useCallback((_: unknown, node: FlowNode) => {
+    if (node.type !== 'card') return;
+    put(id, { [node.id]: { x: Math.round(node.position.x), y: Math.round(node.position.y) } });
+    setMoving({});
+  }, [id, put]);
+  const whole = useCallback(() => { void flow.current?.fitView({ padding: 0.08, maxZoom: 1, duration: 500 }); }, []);
+  const neat = useCallback(() => { setMoving({}); tidy(id); setTimeout(whole, 50); }, [id, tidy, whole]);
+  // A new row of cards (a change was asked for) is brought into view.
+  const count = nodes.length;
+  const last = useRef(count);
+  useEffect(() => { if (count > last.current && last.current > 0) setTimeout(whole, 50); last.current = count; }, [count, whole]);
 
   if (narrow) {
-    return <div className={cx('space-y-3', className)} data-canvas="list">{nodes.map((n) => <div key={n.id} data-node={n.id} className={cx('rounded-2xl border bg-card', BORDER[n.tone ?? 'wait'])}>{n.content}</div>)}</div>;
+    return <div className={cx('space-y-3', className)} data-canvas="list">{nodes.map((n) => <div key={n.id} data-node={n.id} className={cx('overflow-hidden rounded-xl border bg-card', BORDER[n.tone ?? 'wait'])}>{n.content}</div>)}</div>;
   }
-
-  const at = new Map(nodes.map((n) => [n.id, n]));
   return (
-    <div ref={box} data-canvas="free" className={cx('relative touch-none select-none overflow-hidden rounded-2xl border border-line bg-panel', className)}
-      style={{ backgroundImage: 'radial-gradient(var(--line) 1px, transparent 1px)', backgroundSize: `${24 * v.k}px ${24 * v.k}px`, backgroundPosition: `${v.x}px ${v.y}px`, cursor: drag.current ? 'grabbing' : 'grab' }}
-      onPointerDown={(e) => {
-        if ((e.target as HTMLElement).closest('[data-node]') || (e.target as HTMLElement).closest('[data-canvas-tools]')) return;
-        drag.current = { x: e.clientX, y: e.clientY, view: v };
-        e.currentTarget.setPointerCapture(e.pointerId);
-      }}
-      onPointerMove={(e) => { const d = drag.current; if (d) setView(id, { ...d.view, x: d.view.x + e.clientX - d.x, y: d.view.y + e.clientY - d.y }); }}
-      onPointerUp={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }}>
-      <div className="absolute left-0 top-0 origin-top-left" style={{ transform: `translate(${v.x}px, ${v.y}px) scale(${v.k})` }}>
-        <svg className="pointer-events-none absolute left-0 top-0 overflow-visible" width="1" height="1">
-          {edges.map((e) => {
-            const a = at.get(e.from), b = at.get(e.to);
-            if (!a || !b) return null;
-            const x1 = a.x + a.w, y1 = a.y + a.h / 2, x2 = b.x, y2 = b.y + b.h / 2, bend = Math.max(40, Math.abs(x2 - x1) / 2);
-            return <path key={e.from + '>' + e.to} d={`M ${x1} ${y1} C ${x1 + bend} ${y1}, ${x2 - bend} ${y2}, ${x2} ${y2}`} fill="none" stroke={LINE[e.tone ?? 'wait']} strokeWidth={2} strokeOpacity={e.tone === 'wait' || !e.tone ? 1 : 0.7} />;
-          })}
-        </svg>
-        {nodes.map((n) => (
-          <div key={n.id} data-node={n.id} className={cx('absolute cursor-default select-text overflow-hidden rounded-2xl border bg-card shadow-lg shadow-black/20 transition-colors duration-500', BORDER[n.tone ?? 'wait'])}
-            style={{ left: n.x, top: n.y, width: n.w, height: n.h }}>
-            {n.content}
-          </div>
-        ))}
-      </div>
-      <div data-canvas-tools className="absolute bottom-3 right-3 flex gap-1 rounded-xl border border-line bg-card p-1">
-        <IconButton label={t('board.zoomOut')} onClick={() => zoom(1 / 1.25)}><ZoomOut size={17} /></IconButton>
-        <IconButton label={t('board.zoomIn')} onClick={() => zoom(1.25)}><ZoomIn size={17} /></IconButton>
-        <IconButton label={t('board.showAll')} onClick={() => setView(id, whole())}><Maximize size={17} /></IconButton>
-      </div>
+    <div data-canvas="free" className={cx('overflow-hidden rounded-2xl border border-line', className)}>
+      <ReactFlow nodes={flowNodes} edges={flowEdges} nodeTypes={TYPES} onNodesChange={onNodesChange} onNodeDragStop={keep} onInit={(f) => { flow.current = f; }}
+        forceColorMode="dark" fitView fitViewOptions={{ padding: 0.08, maxZoom: 1 }} minZoom={0.08} maxZoom={2}
+        nodesConnectable={false} elementsSelectable={false} deleteKeyCode={null} proOptions={{ hideAttribution: true }} style={{ background: 'var(--panel)' }}>
+        <Background color="var(--line)" gap={24} size={1.3} />
+        <Controls showInteractive={false} position="bottom-left">
+          <button type="button" className="react-flow__controls-button" data-action="tidy" onClick={neat} title={t('board.tidy')} aria-label={t('board.tidy')}><Wand2 size={14} /></button>
+        </Controls>
+        <MiniMap pannable zoomable position="bottom-right" style={{ background: 'var(--card)' }} maskColor="rgba(0,0,0,0.5)"
+          nodeColor={(n) => (n.type === 'card' ? MAP[(n.data as CardData).tone] : 'transparent')} nodeStrokeWidth={0} />
+      </ReactFlow>
     </div>
   );
 }
