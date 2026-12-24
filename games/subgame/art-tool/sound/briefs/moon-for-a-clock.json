@@ -1,0 +1,93 @@
+{
+ "title": "The Moon for a Clock",
+ "zh": "拿月亮当钟",
+ "game": "A learning game for one: read the time and the direction from the shape and place of the moon, eighteen letters of about three minutes, no countdown.",
+ "player": "Someone curious who would like to be able to do this in the real world.",
+ "mood": "A quiet warm night by the sea, dry small jokes.",
+ "music": [
+  {
+   "name": "night",
+   "seconds": 64,
+   "what": "An island at night, on foot, nobody in a hurry. Few events, a little proud, never sad. Closes without a seam.",
+   "zh": "夜里的小岛"
+  },
+  {
+   "name": "sea",
+   "seconds": 30,
+   "what": "Not music: only the sea at night, far away, slow waves. It plays while the player looks up, so it must not ask for attention. Closes without a seam.",
+   "zh": "抬头看时的海"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tick",
+   "seconds": 0.09,
+   "often": "at every hour while the hand is turned",
+   "what": "The hand passes an hour. Tiny.",
+   "zh": "过一个钟点"
+  },
+  {
+   "name": "step",
+   "seconds": 0.14,
+   "often": "ten times on every way",
+   "what": "A foot on a sandy path.",
+   "zh": "脚步"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "often": "on every button",
+   "what": "A button.",
+   "zh": "按钮"
+  },
+  {
+   "name": "yes",
+   "seconds": 1.6,
+   "often": "twice a letter",
+   "what": "The answer was close enough: a ship's bell far out answers once.",
+   "zh": "船铃应一声"
+  },
+  {
+   "name": "spot",
+   "seconds": 2,
+   "often": "now and then",
+   "what": "Exactly right: the bell answers twice, glad.",
+   "zh": "一点不差"
+  },
+  {
+   "name": "no",
+   "seconds": 1.4,
+   "often": "once a letter",
+   "what": "Not right: the bell sounds from further away, with the sea. Kind.",
+   "zh": "船铃远了"
+  },
+  {
+   "name": "won",
+   "seconds": 2.8,
+   "often": "once a letter",
+   "what": "A door opens, the letter has arrived, warm light.",
+   "zh": "送到了"
+  },
+  {
+   "name": "lost",
+   "seconds": 2.4,
+   "often": "seldom",
+   "what": "The bell of the boat goes further and further away.",
+   "zh": "船走远了"
+  },
+  {
+   "name": "page",
+   "seconds": 0.4,
+   "often": "now and then",
+   "what": "A letter or a leaf of a notebook.",
+   "zh": "翻纸"
+  },
+  {
+   "name": "stamp",
+   "seconds": 0.4,
+   "often": "seldom",
+   "what": "A postmark is pressed on.",
+   "zh": "盖邮戳"
+  }
+ ]
+}

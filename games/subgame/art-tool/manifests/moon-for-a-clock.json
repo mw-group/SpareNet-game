@@ -1,0 +1,1284 @@
+{
+ "style": "Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+ "items": [
+  {
+   "name": "night",
+   "file": "assets/img/night.png",
+   "size": [
+    760,
+    1000
+   ],
+   "prompt": "A calm night sky in flat bands of blue, darker above, small stars, below the middle a dark sea with short cut waves. No moon. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "land",
+   "file": "assets/img/land.png",
+   "size": [
+    760,
+    130
+   ],
+   "prompt": "A long dark shore with two low hills and a few fir trees. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "tower",
+   "file": "assets/img/tower.png",
+   "size": [
+    70,
+    130
+   ],
+   "prompt": "A small lighthouse with coral stripes and a warm light. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "post",
+   "file": "assets/img/post.png",
+   "size": [
+    110,
+    170
+   ],
+   "prompt": "A signpost with an empty coral board, a point on top. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cloud",
+   "file": "assets/img/cloud.png",
+   "size": [
+    520,
+    230
+   ],
+   "prompt": "A long flat bank of dark blue cloud with cut lines. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-0",
+   "file": "assets/img/moon-0.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 0 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-5",
+   "file": "assets/img/moon-5.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 5 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-10",
+   "file": "assets/img/moon-10.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 10 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-15",
+   "file": "assets/img/moon-15.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 15 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-20",
+   "file": "assets/img/moon-20.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 20 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-25",
+   "file": "assets/img/moon-25.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 25 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-30",
+   "file": "assets/img/moon-30.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 30 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-35",
+   "file": "assets/img/moon-35.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 35 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-40",
+   "file": "assets/img/moon-40.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 40 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-45",
+   "file": "assets/img/moon-45.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 45 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-50",
+   "file": "assets/img/moon-50.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 50 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-55",
+   "file": "assets/img/moon-55.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 55 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-60",
+   "file": "assets/img/moon-60.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 60 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-65",
+   "file": "assets/img/moon-65.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 65 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-70",
+   "file": "assets/img/moon-70.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 70 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-75",
+   "file": "assets/img/moon-75.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 75 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-80",
+   "file": "assets/img/moon-80.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 80 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-85",
+   "file": "assets/img/moon-85.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 85 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-90",
+   "file": "assets/img/moon-90.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 90 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-95",
+   "file": "assets/img/moon-95.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 95 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-100",
+   "file": "assets/img/moon-100.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 100 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-105",
+   "file": "assets/img/moon-105.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 105 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-110",
+   "file": "assets/img/moon-110.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 110 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-115",
+   "file": "assets/img/moon-115.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 115 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-120",
+   "file": "assets/img/moon-120.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 120 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-125",
+   "file": "assets/img/moon-125.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 125 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-130",
+   "file": "assets/img/moon-130.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 130 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-135",
+   "file": "assets/img/moon-135.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 135 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-140",
+   "file": "assets/img/moon-140.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 140 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-145",
+   "file": "assets/img/moon-145.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 145 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-150",
+   "file": "assets/img/moon-150.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 150 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-155",
+   "file": "assets/img/moon-155.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 155 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-160",
+   "file": "assets/img/moon-160.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 160 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-165",
+   "file": "assets/img/moon-165.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 165 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-170",
+   "file": "assets/img/moon-170.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 170 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-175",
+   "file": "assets/img/moon-175.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 175 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-180",
+   "file": "assets/img/moon-180.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 180 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-185",
+   "file": "assets/img/moon-185.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 185 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-190",
+   "file": "assets/img/moon-190.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 190 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-195",
+   "file": "assets/img/moon-195.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 195 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-200",
+   "file": "assets/img/moon-200.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 200 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-205",
+   "file": "assets/img/moon-205.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 205 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-210",
+   "file": "assets/img/moon-210.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 210 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-215",
+   "file": "assets/img/moon-215.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 215 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-220",
+   "file": "assets/img/moon-220.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 220 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-225",
+   "file": "assets/img/moon-225.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 225 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-230",
+   "file": "assets/img/moon-230.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 230 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-235",
+   "file": "assets/img/moon-235.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 235 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-240",
+   "file": "assets/img/moon-240.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 240 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-245",
+   "file": "assets/img/moon-245.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 245 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-250",
+   "file": "assets/img/moon-250.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 250 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-255",
+   "file": "assets/img/moon-255.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 255 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-260",
+   "file": "assets/img/moon-260.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 260 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-265",
+   "file": "assets/img/moon-265.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 265 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-270",
+   "file": "assets/img/moon-270.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 270 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-275",
+   "file": "assets/img/moon-275.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 275 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-280",
+   "file": "assets/img/moon-280.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 280 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-285",
+   "file": "assets/img/moon-285.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 285 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-290",
+   "file": "assets/img/moon-290.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 290 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-295",
+   "file": "assets/img/moon-295.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 295 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-300",
+   "file": "assets/img/moon-300.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 300 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-305",
+   "file": "assets/img/moon-305.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 305 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-310",
+   "file": "assets/img/moon-310.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 310 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-315",
+   "file": "assets/img/moon-315.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 315 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-320",
+   "file": "assets/img/moon-320.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 320 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-325",
+   "file": "assets/img/moon-325.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 325 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-330",
+   "file": "assets/img/moon-330.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 330 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-335",
+   "file": "assets/img/moon-335.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 335 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-340",
+   "file": "assets/img/moon-340.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 340 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-345",
+   "file": "assets/img/moon-345.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 345 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-350",
+   "file": "assets/img/moon-350.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 350 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moon-355",
+   "file": "assets/img/moon-355.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "The moon, 355 degrees away from the sun. COMPUTED BY THE GAME, DO NOT REPLACE: the lit edge must be exact. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "ghost",
+   "file": "assets/img/ghost.png",
+   "size": [
+    130,
+    130
+   ],
+   "prompt": "A dashed coral ring. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "fist",
+   "file": "assets/img/fist.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A pale closed fist seen from the back. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "dot",
+   "file": "assets/img/dot.png",
+   "size": [
+    16,
+    16
+   ],
+   "prompt": "A small pale blue dot. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "tick",
+   "file": "assets/img/tick.png",
+   "size": [
+    20,
+    20
+   ],
+   "prompt": "A small pale diamond. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "dial",
+   "file": "assets/img/dial.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "The empty face of a clock, pale, dark marks for hours and minutes, no numbers, no hands. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "needle",
+   "file": "assets/img/needle.png",
+   "size": [
+    44,
+    280
+   ],
+   "prompt": "One coral hour hand of a clock pointing up, its axis in the middle of the picture. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "needle-true",
+   "file": "assets/img/needle-true.png",
+   "size": [
+    44,
+    280
+   ],
+   "prompt": "The same hand, thinner, pale yellow. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-xi",
+   "file": "assets/img/who-xi.png",
+   "size": [
+    130,
+    164
+   ],
+   "prompt": "a cheerful young postwoman with a coral cap and a coral strap across the chest, from the front, head and shoulders, calm. Only this figure. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-xi-glad",
+   "file": "assets/img/who-xi-glad.png",
+   "size": [
+    130,
+    164
+   ],
+   "prompt": "a cheerful young postwoman with a coral cap and a coral strap across the chest, the same figure, place and size as in the calm picture, now laughing with closed eyes. Head and shoulders, only this figure. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-sailor",
+   "file": "assets/img/who-sailor.png",
+   "size": [
+    130,
+    164
+   ],
+   "prompt": "a boatman with a dark knitted cap and a short dark beard, from the front, head and shoulders, calm. Only this figure. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-sailor-glad",
+   "file": "assets/img/who-sailor-glad.png",
+   "size": [
+    130,
+    164
+   ],
+   "prompt": "a boatman with a dark knitted cap and a short dark beard, the same figure, place and size as in the calm picture, now laughing with closed eyes. Head and shoulders, only this figure. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-keepers",
+   "file": "assets/img/who-keepers.png",
+   "size": [
+    130,
+    164
+   ],
+   "prompt": "two children side by side, a girl in coral and a smaller boy in blue, from the front, head and shoulders, calm. Only this figure. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-keepers-glad",
+   "file": "assets/img/who-keepers-glad.png",
+   "size": [
+    130,
+    164
+   ],
+   "prompt": "two children side by side, a girl in coral and a smaller boy in blue, the same figure, place and size as in the calm picture, now laughing with closed eyes. Head and shoulders, only this figure. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-baker",
+   "file": "assets/img/who-baker.png",
+   "size": [
+    130,
+    164
+   ],
+   "prompt": "a baker with a tall white hat and a curled moustache, from the front, head and shoulders, calm. Only this figure. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-baker-glad",
+   "file": "assets/img/who-baker-glad.png",
+   "size": [
+    130,
+    164
+   ],
+   "prompt": "a baker with a tall white hat and a curled moustache, the same figure, place and size as in the calm picture, now laughing with closed eyes. Head and shoulders, only this figure. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-fisher",
+   "file": "assets/img/who-fisher.png",
+   "size": [
+    130,
+    164
+   ],
+   "prompt": "a fisherwoman with a coral headscarf tied under the chin, from the front, head and shoulders, calm. Only this figure. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-fisher-glad",
+   "file": "assets/img/who-fisher-glad.png",
+   "size": [
+    130,
+    164
+   ],
+   "prompt": "a fisherwoman with a coral headscarf tied under the chin, the same figure, place and size as in the calm picture, now laughing with closed eyes. Head and shoulders, only this figure. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-painter",
+   "file": "assets/img/who-painter.png",
+   "size": [
+    130,
+    164
+   ],
+   "prompt": "a painter with a blue beret, a coral smock and a brush, from the front, head and shoulders, calm. Only this figure. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-painter-glad",
+   "file": "assets/img/who-painter-glad.png",
+   "size": [
+    130,
+    164
+   ],
+   "prompt": "a painter with a blue beret, a coral smock and a brush, the same figure, place and size as in the calm picture, now laughing with closed eyes. Head and shoulders, only this figure. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-teacher",
+   "file": "assets/img/who-teacher.png",
+   "size": [
+    130,
+    164
+   ],
+   "prompt": "a teacher with a bun and round glasses, from the front, head and shoulders, calm. Only this figure. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-teacher-glad",
+   "file": "assets/img/who-teacher-glad.png",
+   "size": [
+    130,
+    164
+   ],
+   "prompt": "a teacher with a bun and round glasses, the same figure, place and size as in the calm picture, now laughing with closed eyes. Head and shoulders, only this figure. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-bees",
+   "file": "assets/img/who-bees.png",
+   "size": [
+    130,
+    164
+   ],
+   "prompt": "a beekeeper with a wide yellow straw hat and a veil, from the front, head and shoulders, calm. Only this figure. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-bees-glad",
+   "file": "assets/img/who-bees-glad.png",
+   "size": [
+    130,
+    164
+   ],
+   "prompt": "a beekeeper with a wide yellow straw hat and a veil, the same figure, place and size as in the calm picture, now laughing with closed eyes. Head and shoulders, only this figure. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-maker",
+   "file": "assets/img/who-maker.png",
+   "size": [
+    130,
+    164
+   ],
+   "prompt": "an old clock maker, white hair at the sides, a coral eyeglass on a string, dark coat, from the front, head and shoulders, calm. Only this figure. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-maker-glad",
+   "file": "assets/img/who-maker-glad.png",
+   "size": [
+    130,
+    164
+   ],
+   "prompt": "an old clock maker, white hair at the sides, a coral eyeglass on a string, dark coat, the same figure, place and size as in the calm picture, now laughing with closed eyes. Head and shoulders, only this figure. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-old",
+   "file": "assets/img/who-old.png",
+   "size": [
+    130,
+    164
+   ],
+   "prompt": "an old postman with a blue cap and a long white beard, from the front, head and shoulders, calm. Only this figure. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-old-glad",
+   "file": "assets/img/who-old-glad.png",
+   "size": [
+    130,
+    164
+   ],
+   "prompt": "an old postman with a blue cap and a long white beard, the same figure, place and size as in the calm picture, now laughing with closed eyes. Head and shoulders, only this figure. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "walk-0",
+   "file": "assets/img/walk-0.png",
+   "size": [
+    70,
+    96
+   ],
+   "prompt": "The young postwoman walking to the right, seen from the side, legs together, small coral bag. Only this figure. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "walk-1",
+   "file": "assets/img/walk-1.png",
+   "size": [
+    70,
+    96
+   ],
+   "prompt": "The same, legs apart in the middle of a step. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "envelope",
+   "file": "assets/img/envelope.png",
+   "size": [
+    460,
+    290
+   ],
+   "prompt": "A big pale airmail envelope with coral and blue stripes at the edge, empty. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stamp",
+   "file": "assets/img/stamp.png",
+   "size": [
+    48,
+    56
+   ],
+   "prompt": "A small postage stamp showing a moon over a hill. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "mark",
+   "file": "assets/img/mark.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A round pale postmark with a tick. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "mark-gold",
+   "file": "assets/img/mark-gold.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The same in gold. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "mark-bare",
+   "file": "assets/img/mark-bare.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The same in coral with a small fist. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "house",
+   "file": "assets/img/house.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A small dark house at night. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "house-lit",
+   "file": "assets/img/house-lit.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "The same house with a coral roof and a lit window. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "here",
+   "file": "assets/img/here.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "A coral ring. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "foot",
+   "file": "assets/img/foot.png",
+   "size": [
+    40,
+    40
+   ],
+   "prompt": "One footprint, pale. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "island",
+   "file": "assets/img/island.png",
+   "size": [
+    760,
+    1000
+   ],
+   "prompt": "A map of a small island at night seen from above, a winding path from the bottom to the lighthouse at the top, a few fir trees, sea all around. The path must keep its course, houses stand on it. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "boat",
+   "file": "assets/img/boat.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "A small sailing boat, one pale and one coral sail. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "door",
+   "file": "assets/img/door.png",
+   "size": [
+    560,
+    300
+   ],
+   "prompt": "The front of a small house at night, a wide open door with golden light, one lit window on each side. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "away",
+   "file": "assets/img/away.png",
+   "size": [
+    560,
+    300
+   ],
+   "prompt": "A dark quay; a small postwoman stands on it and looks after a sailing boat. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "t-fists",
+   "file": "assets/img/t-fists.png",
+   "size": [
+    90,
+    90
+   ],
+   "prompt": "Three fists above a string with marks. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "t-card",
+   "file": "assets/img/t-card.png",
+   "size": [
+    90,
+    90
+   ],
+   "prompt": "A card with three pictures of the moon. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "t-fine",
+   "file": "assets/img/t-fine.png",
+   "size": [
+    90,
+    90
+   ],
+   "prompt": "A card with nine small pictures of the moon. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "t-book",
+   "file": "assets/img/t-book.png",
+   "size": [
+    90,
+    90
+   ],
+   "prompt": "A small coral notebook with a moon on it. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "news",
+   "file": "assets/img/news.png",
+   "size": [
+    80,
+    64
+   ],
+   "prompt": "A closed letter with a coral seal. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "b-pause",
+   "file": "assets/img/b-pause.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A round dark blue button with two pale bars. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "b-back",
+   "file": "assets/img/b-back.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A round dark blue button with a pale arrow to the left. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "finger",
+   "file": "assets/img/finger.png",
+   "size": [
+    84,
+    96
+   ],
+   "prompt": "A pale pointing hand, first finger up. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1672,
+    941
+   ],
+   "prompt": "A night by the sea as a woodcut in deep blue. A very big, softly shining moon, about four fifths lit from the right, stands over dark hills. In front a cheerful young postwoman with a coral cap looks up. Left a striped lighthouse, right a small sailing boat. Wide picture. Style: modern woodcut print, flat night blues, pale cut lines that run out at both ends, one coral colour, warm yellow only for the moon and for lit windows. No text, no letters, no logo."
+  }
+ ]
+}

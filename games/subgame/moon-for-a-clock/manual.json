@@ -1,0 +1,134 @@
+{
+ "en": {
+  "goal": "There is no clock on the island. Look at the moon, say what time it is or where south is, and bring eighteen letters to the right door.",
+  "steps": [
+   "Every letter has three looks at the sky. Two good answers and it is delivered.",
+   "How round is the moon? A full moon stands due south at midnight, a half moon lit on the right at six in the evening, lit on the left at six in the morning.",
+   "How far is it from south? One fist along its path is forty minutes: on the left it is not there yet, on the right it has gone past.",
+   "For stamps Old Ding, the clock maker, sends things that help. Everything you have learnt works outside too."
+  ],
+  "controls": [
+   {
+    "input": "Drag the hand, the sign or the moon",
+    "does": "Set your answer"
+   },
+   {
+    "input": "Pull along the moon's path",
+    "does": "Lay fists from south to the moon"
+   },
+   {
+    "input": "Arrows",
+    "does": "Turn; with Shift in small steps"
+   },
+   {
+    "input": "Space",
+    "does": "That's my answer, walk on"
+   },
+   {
+    "input": "L",
+    "does": "Moon card, once you have one"
+   },
+   {
+    "input": "Esc or P",
+    "does": "Pause"
+   },
+   {
+    "input": "Gamepad",
+    "does": "Stick turns, RB for small steps, A answers, X moon card, Start pauses"
+   }
+  ],
+  "tips": [
+   "The lit side always waves at the sun.",
+   "Halfway between half and full means halfway between six and twelve: nine.",
+   "In the real sky you may be up to an hour off: season, place and summer time."
+  ]
+ },
+ "ja": {
+  "goal": "島には時計がない。月を見て、いま何時か、南はどっちかを読みとって、十八通の手紙をとどけよう。",
+  "steps": [
+   "一通につき、三回、空を見る。二回あたれば、とどく。",
+   "どのくらい丸い？ 満月は夜の十二時に真南。右が光る半月は夕方六時、左が光る半月は朝六時に真南。",
+   "真南からどのくらい？ 月の通り道にそって、こぶしひとつが四十分。左ならまだこれから、右ならもうすぎた。",
+   "切手がたまったら、時計屋の丁さんに手紙を出そう。役に立つものがとどく。おぼえたことは、ほんとうの空でも使える。"
+  ],
+  "controls": [
+   {
+    "input": "針・立て札・月を指でうごかす",
+    "does": "答えをきめる"
+   },
+   {
+    "input": "月の通り道をなぞる",
+    "does": "真南から月まで、こぶしをならべる"
+   },
+   {
+    "input": "矢印",
+    "does": "まわす（Shiftで、こまかく）"
+   },
+   {
+    "input": "スペース",
+    "does": "これでよし・先へすすむ"
+   },
+   {
+    "input": "L",
+    "does": "月の早見（もらってから）"
+   },
+   {
+    "input": "Esc・P",
+    "does": "一時停止"
+   },
+   {
+    "input": "ゲームパッド",
+    "does": "スティックでまわす、RBでこまかく、Aで決定、Xで月の早見、Startで一時停止"
+   }
+  ],
+  "tips": [
+   "光っているほうは、いつもお日さまに手をふっている。",
+   "半月と満月のまんなかの丸さなら、六時と十二時のまんなかで九時。",
+   "ほんとうの空では、季節や場所、夏時間で一時間くらいずれる。"
+  ]
+ },
+ "zh": {
+  "goal": "岛上没有钟。抬头看月亮，说出现在几点、哪边是南，把十八封信送到人家门口。",
+  "steps": [
+   "一封信看三次天，看准两次就送到。",
+   "先看圆不圆：满月半夜十二点到正南，右边亮的半月傍晚六点，左边亮的半月早上六点。",
+   "再看离正南多远：顺着月亮走的路，一拳四十分钟。在左边是还没到，在右边是已经过了。",
+   "攒了邮票，就给钟匠丁老写信，他会寄来帮得上忙的东西。学会了，出门抬头也用得上。"
+  ],
+  "controls": [
+   {
+    "input": "拖钟针、路牌或者月亮",
+    "does": "定答案"
+   },
+   {
+    "input": "顺着月亮走的路拖",
+    "does": "从正南排拳头到月亮"
+   },
+   {
+    "input": "方向键",
+    "does": "转，按住 Shift 细调"
+   },
+   {
+    "input": "空格",
+    "does": "就这样、接着走"
+   },
+   {
+    "input": "L",
+    "does": "看月相卡（有了以后）"
+   },
+   {
+    "input": "Esc 或 P",
+    "does": "暂停"
+   },
+   {
+    "input": "手柄",
+    "does": "摇杆转，按住 RB 细调，A 定，X 看月相卡，Start 暂停"
+   }
+  ],
+  "tips": [
+   "亮的那边，总是在跟太阳招手。",
+   "圆到半月和满月中间，就是六点和十二点中间，九点。",
+   "真的天空会因为季节、地方和夏令时差上一小时左右。"
+  ]
+ }
+}

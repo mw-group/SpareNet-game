@@ -1,0 +1,44 @@
+{
+ "title": {
+  "from": "rampart",
+  "to": "fonts/title.ttf",
+  "files": [
+   "words.ts"
+  ]
+ },
+ "title-zh": {
+  "from": "zcoolhuangyou",
+  "to": "fonts/title-zh.ttf",
+  "files": [
+   "words.ts"
+  ]
+ },
+ "text": {
+  "from": "notosansjp",
+  "to": "fonts/text.ttf",
+  "weight": 700,
+  "files": [
+   "words.ts",
+   "main.ts",
+   "play.ts"
+  ],
+  "extra": "✓“”"
+ },
+ "text-zh": {
+  "from": "notosanssc",
+  "to": "fonts/text-zh.ttf",
+  "weight": 700,
+  "files": [
+   "words.ts",
+   "main.ts",
+   "play.ts"
+  ],
+  "extra": "✓"
+ },
+ "num": {
+  "from": "notosansjp",
+  "to": "fonts/num.ttf",
+  "weight": 900,
+  "text": "0123456789+-:/"
+ }
+}
