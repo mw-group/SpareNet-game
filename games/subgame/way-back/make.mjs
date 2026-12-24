@@ -10,7 +10,7 @@ const { PAINTINGS, ground, terrace } = await import('./art.ts'), { Pix } = await
 
 const W = 1280, H = 720, cover = new Pix(320, 180);
 const put = (name, x, y, k = 1) => { const [w, h, how] = PAINTINGS[name], p = new Pix(w, h); how(p); cover.lay(p, Math.round(x - w * k / 2), Math.round(y - h * k), k); };
-put('sky-2', 160, 180); { const g = new Pix(320, 180), way = 'chre'; ground(g, way, 0); cover.lay(g, 0, 24); const at = (i) => terrace(way, i); put('camp', at(0).x, at(0).y + 25); put('house-0', at(3).x, at(3).y + 25); for (let i = 0; i < 6; i++) put('sack', at(1).x - 12 + (i % 4) * 8, at(1).y + 24 + 25 - (i >> 2) * 9); put('walker-1', at(2).x - 14, at(2).y + 25, 3); for (let i = 0; i < 6; i++) put('sack', at(2).x - 44 - (i % 2) * 15, at(2).y + 14 - (i >> 1) * 17, 2); }
+put('sky-2', 160, 180); { const g = new Pix(320, 180), way = 'chre'; ground(g, way, 0); cover.lay(g, 0, 24); const at = (i) => terrace(way, i); put('camp', at(0).x, at(0).y + 25); put('house-0', at(3).x, at(3).y + 25); for (let i = 0; i < 6; i++) put('sack', at(1).x - 12 + (i % 4) * 8, at(1).y + 24 + 25 - (i >> 2) * 9); for (let i = 0; i < 6; i++) put('sack', at(2).x - 33 - (i % 2) * 13, at(2).y + 15 - (i >> 1) * 15, 2); put('walker-1', at(2).x - 8, at(2).y + 25, 3);  }
 const px = cover.pixels(4).data, out = new Float32Array(W * H * 3); for (let i = 0; i < W * H; i++) for (let k = 0; k < 3; k++) out[i * 3 + k] = px[i * 4 + k];
 function png(file) {
   const table = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ n >>> 1 : n >>> 1; return n >>> 0; }), crc = (b) => { let c = -1; for (const v of b) c = table[(c ^ v) & 255] ^ c >>> 8; return (c ^ -1) >>> 0; };

@@ -7,7 +7,7 @@ import { hear, MUSIC } from './sounds';
 import { clamp, Heap, lengthOf, Stage, type Lang } from './stage';
 import { ASKS, PLACES, say, WORDS, type Line, type Word } from './words';
 
-export const L = { sky: -60, ground: -40, light: -34, house: -30, sack: -24, sign: -20, walker: 0, air: 10, hud: 20, tip: 60, shade: 90, sheet: 100, top: 140 };
+export const L = { sky: -60, ground: -40, light: -23, house: -30, sack: -21, sign: -18, walker: 0, air: 10, hud: 20, tip: 60, shade: 90, sheet: 100, top: 140 };
 /** Pixels of the pictures to units of the screen: the middle is 0, up is more. */
 export const X = (x: number): number => x * 4 - 640, Y = (y: number): number => 360 - y * 4;
 

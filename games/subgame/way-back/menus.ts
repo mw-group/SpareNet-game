@@ -38,7 +38,8 @@ function sheet(s: Scene, n: number): void {
   // The way, one box a day.
   const len = o.way.length, step = Math.min(112, 960 / len); [...o.way].forEach((p, i) => { const x = (i - (len - 1) / 2) * step; h.add(s.box(x, 116, step - 6, 12, '#7ee081', L.sheet + 1)); const pic = p === 'c' ? 'camp' : p === 'e' ? late ? 'house-' + (kept.later!.n * 3 + 1) % 10 : 'house-' + n : ''; if (pic) h.add(s.pic(art.get(pic), x, 116 + 38, L.sheet + 2, { width: p === 'c' ? 100 : 94, height: p === 'c' ? 70 : 77 })); else if (p === 'h') h.add(s.plate('dark', x, 86, Math.min(80, step - 12), 48, L.sheet + 1)); else if (p === 'l') { h.add(s.plate('paper', x, 88, Math.min(80, step - 12), 40, L.sheet + 1)); h.add(s.pic(art.get('crow'), x, 100, L.sheet + 2, { width: 50, height: 40 })); } });
   if (o.start) o.start.forEach((v, i) => { if (v) h.add(s.text((i - (len - 1) / 2) * step, 86, String(v), 28, C.gold, L.sheet + 3)); });
-  h.add(s.text(0, 30, `${s.word('bagIs', o.cap)} · ${late ? s.word('sizeIs', o.size) : `${s.line(PLACES[n].thing)}${s.lang === 'en' ? ': ' : ' '}${s.word('sizeIs', o.size)}`}`, 27, C.cream, L.sheet + 1)); h.add(s.text(0, -10, `${o.wind.length ? s.word('windIs', o.wind.join(s.lang === 'en' ? ', ' : '、')) : s.word('calm')}   ${s.word('few', o.few)}`, 27, '#cfe9ff', L.sheet + 1));
+  const room = s.lang === 'en' && o.size === 1 ? '1 place' : s.word('sizeIs', o.size);
+  h.add(s.text(0, 30, `${s.word('bagIs', o.cap)} · ${late ? room : `${s.line(PLACES[n].thing)}${s.lang === 'en' ? ': ' : ' '}${room}`}`, 27, C.cream, L.sheet + 1)); h.add(s.text(0, -10, `${o.wind.length ? s.word('windIs', o.wind.join(s.lang === 'en' ? ', ' : '、')) : s.word('calm')}   ${s.word('few', o.few)}`, 27, '#cfe9ff', L.sheet + 1));
   const own = late ? [] : GOODS.filter((g) => kept.own.includes(g)); const show = (): void => {
     picks.clear(); if (!own.length) return; const all: (Good | null)[] = [null, ...own], wide = 170; all.forEach((g, i) => { const x = (i - (all.length - 1) / 2) * (wide + 14); picks.add(s.button({ x: x, y: -96, w: wide, h: 96, icon: g ? art.get('good-' + g) : undefined, iconSize: 72, label: g ? undefined : s.word('none'), size: 28, kind: good === g ? 'gold' : 'none', color: good === g ? C.ink : C.cream, layer: L.sheet + 1, tag: 'with-' + (g ?? 'none'), go: () => { good = g; kept.last = g; s.save(); show(); } })); });
     picks.add(s.text(0, -174, good ? s.wrapped(`${s.line(TOLD[good].name)} · ${s.line(TOLD[good].text)}`, 26, 960) : s.word('with'), 26, C.cream, L.sheet + 1));
@@ -83,7 +84,7 @@ export function later(ctx: Ctx): void {
 // ───────── the house ─────────
 
 /** Where the eight things of the house, the ten that are sent and the four for the road stand, in pixels of the room. */
-const DECOR: [number, number, number][] = [[214, 116, 1], [284, 92, 1], [160, 58, 4.2], [92, 62, 1.6], [160, 150, 4], [226, 134, 2.2], [92, 26, 1.7], [108, 122, 1.3]];
+const DECOR: [number, number, number][] = [[214, 116, 1], [284, 92, 1], [160, 58, 4.2], [92, 62, 1.6], [160, 137, 2.6], [226, 126, 2.2], [92, 26, 1.7], [108, 122, 1.3]];
 const GIFTS: [number, number][] = [[70, 46], [84, 46], [98, 46], [112, 46], [212, 46], [228, 46], [244, 46], [260, 46], [276, 46], [292, 46]], WITH: [number, number][] = [[66, 122], [82, 122], [250, 122], [308, 122]];
 export function house(ctx: Ctx): void {
   const s = new Scene(ctx, 'hut'), { art, kept } = s; s.pic(art.get('room'), 0, 0, L.sky); head(s, s.word('house'), 'roads'); s.box(0, Y(56), 4 * 256, 10, '#5a3a34', L.ground); const talk = new Heap(), far = kept.done.filter(Boolean).length;

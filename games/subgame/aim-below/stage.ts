@@ -31,7 +31,7 @@ export function wrap(text: string, size: number, width: number): string {
   const out: string[] = [];
   for (const part of text.split('\n')) {
     let line = '', used = 0;
-    for (const b of part.match(/[^\s\u2e80-\uffff“”‘’…]+\s*|[“‘「『（《]*[\s\S][”’」』）》。、，！？：；…ー]*\s*/g) ?? []) {
+    for (const b of part.match(/[^\s\u2e80-\uffff“”‘’…]+(?:’[a-z]+)*\s*|[“‘「『（《]*[\s\S][”’」』）》。、，！？：；…ー]*\s*/g) ?? []) {
       const n = lengthOf(b.replace(/\s+$/, ''), size);
       if (line && used + n > width) { out.push(line.replace(/\s+$/, '')); line = ''; used = 0; }
       line += b; used += lengthOf(b, size);

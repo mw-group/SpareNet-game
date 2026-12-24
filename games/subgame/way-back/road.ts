@@ -58,7 +58,7 @@ export class Road {
       if (need) { this.things.add(s.pic(art.get('stone'), p.x + 30, y, L.sign)); this.things.add(s.text(p.x + 30, y - 4, String(need), 30, n >= need ? '#2f7a48' : '#c8322a', L.sign + 1)); }
     }
     // Who comes when, under the place where he comes.
-    const seen: number[] = []; for (const [d, at, n] of this.o.comes ?? []) { if (d <= t.day + 1) continue; const p = this.spot(at), k = seen.filter((v) => v === at).length; if (k > 1) continue; seen.push(at); this.things.add(s.text(p.x, p.y - 168 - k * 30, `${this.dayWord(d)} ${n > 0 ? '+' : '−'}${Math.abs(n)}`, 25, n > 0 ? '#b9cdf5' : '#ffc79a', L.sign, { line: C.ink, width: 5 })); }
+    const seen: number[] = []; for (const [d, at, n] of this.o.comes ?? []) { if (d <= t.day + 1) continue; const p = this.spot(at), k = seen.filter((v) => v === at).length; if (k > 1) continue; seen.push(at); this.things.add(s.text(p.x, p.y + 128 - k * 32, `${this.dayWord(d)} ${n > 0 ? '+' : '−'}${Math.abs(n)}`, 27, n > 0 ? '#b9cdf5' : '#ffc79a', L.air, { line: C.ink, width: 6 })); }
     // The bag.
     const size = r.size, x0 = -(size - 1) * 28, item = t.item === 1 ? this.o.size : 0; for (let i = 0; i < size; i++) this.bar.add(s.pic(art.get('slot'), x0 + i * 56, -290, L.hud, { width: 52, height: 66 }));
     if (item) this.bar.add(s.pic(art.get('thing-' + this.thing()), x0 + (item - 1) * 28, -290, L.hud + 1, { width: 72, height: 68 })); for (let i = 0; i < t.pack; i++) this.bar.add(s.pic(art.get('sack'), x0 + (item + i) * 56, -290, L.hud + 1, { width: 48, height: 60 }));
@@ -89,7 +89,7 @@ export class Road {
     if (t.at === 1 && t.lies[1] < 3 && this.lit[this.r.last] !== 2) { if (t.pack > 1) { this.hint(s.word('far')); this.show2(-560, -270); } else { this.hint(s.word('back')); at(0); } } else if (t.at === 1 && t.day < 4) { this.hint(s.word('back')); at(0); } else this.hint('');
   }
   private tell(key: string, text: string): boolean { const { kept } = this.s; if (kept.told.includes(key)) return false; kept.told.push(key); this.s.save(); this.hint(text); return true; }
-  private starting(): void { const { s } = this; if (this.way.includes('l') && this.tell('crow', s.word('crow'))) return; if (this.o.wind.length && this.tell('wind', s.word('wind'))) return; }
+  private starting(): void { const { s } = this; if (this.way.includes('l') && this.tell('crow', s.word('crow'))) return; if (this.o.wind.length && this.tell('wind', s.word('wind', this.o.wind[0]))) return; }
 
   // ───────── doing ─────────
 
@@ -157,7 +157,7 @@ export class Road {
   /** Waits for a press anywhere. */
   private press(tag = 'talk'): Promise<void> { const { s } = this; s.deep++; let on = true; return new Promise((done) => { s.spot({ x: 0, y: 0, w: 1700, h: 1300, layer: L.top, tag: tag, alive: () => on, go: () => { on = false; s.deep--; hear(s.ctx, 'tap', { volume: 0.4 }); done(); } }); s.lead(tag); }); }
   private async speak(lines: string[], face: string, wide: number, name = ''): Promise<void> {
-    const { s } = this; this.hint(''); this.hide2(); for (const text of lines) { const h = new Heap(); h.add(s.plate('paper', 0, 150, 960, 170, L.sheet)); h.add(s.pic(s.art.get(face), -380, 150, L.sheet + 1, { width: wide * 5.4, height: 130 })); const x = -380 + wide * 2.7 + 24, room = 456 - x; h.add(s.text(x, name ? 130 : 150, s.wrapped(text, 32, room), 32, C.ink, L.sheet + 1, { align: 'left' })); if (name) h.add(s.text(x, 204, name, 24, '#a0623a', L.sheet + 1, { align: 'left' })); hear(s.ctx, 'page', { volume: 0.4 }); await this.press(); h.clear(); }
+    const { s } = this; this.hint(''); this.hide2(); for (const text of lines) { const h = new Heap(); h.add(s.plate('paper', 0, 150, 960, 170, L.sheet)); h.add(s.pic(s.art.get(face), -380, 150, L.sheet + 1, { width: wide * 5.4, height: face === 'sack' ? 60 : 130 })); const x = -380 + wide * 2.7 + 24, room = 456 - x; h.add(s.text(x, name ? 130 : 150, s.wrapped(text, 32, room), 32, C.ink, L.sheet + 1, { align: 'left' })); if (name) h.add(s.text(x, 204, name, 24, '#a0623a', L.sheet + 1, { align: 'left' })); hear(s.ctx, 'page', { volume: 0.4 }); await this.press(); h.clear(); }
   }
   private askNote(): string { const { s } = this, { kept } = s, k = kept.later!.n % 3; return (kept.said >= 0 ? s.line(LEFT[kept.said].answer) + '\n' : '') + s.line(ASKS[k].note); }
   private async note(text: string): Promise<void> { const { s } = this, h = new Heap(); this.hint(''); this.hide2(); hear(s.ctx, 'page', { volume: 0.6 }); const t = s.wrapped(text, 34, 640), rows = t.split('\n').length, high = 130 + rows * 50; h.add(s.plate('paper', 0, 60, 760, high, L.sheet)); h.add(s.text(0, 60 + high / 2 - 38, s.word('note'), 24, '#a0623a', L.sheet + 1)); h.add(s.text(0, 44, t, 34, C.ink, L.sheet + 1)); await this.press(); h.clear(); this.teach(); }
