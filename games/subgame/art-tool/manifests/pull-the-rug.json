@@ -1,0 +1,2018 @@
+{
+ "style": "Airbrushed poster from the days of the gramophone (art deco): plain geometric shapes, a soft spray of shade along the lower right of each, one thin dark edge round every figure, thin gold lines, fans and sunrays. Round friendly figures with dot eyes and pink cheeks, about three and a half heads tall. Palette: red #c42a31, deep wine #6e1422, gold #e3a83a, pale gold #f8dc96, cream #fff3da, sea green #1f7f7c, ink #1b1420. No text, no emoji, no real brands.",
+ "items": [
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1024,
+    1024
+   ],
+   "prompt": "Cover picture. On the left the butler in black and white leans back and jerks a red runner with pale gold arrows out from under four guests: a round man in violet, a lady in red with a feather, a gentleman with a top hat, a lady in green. All four fly to the right, arms up, astonished and delighted. Golden sunrays behind them, small paper stars. The upper quarter stays calm for the title. No text."
+  },
+  {
+   "name": "plain-0-a",
+   "file": "assets/plain-0-a.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "A young lady with a black bob, golden headband with a pale feather, pearls and a pleated red dance dress. Pose: walking to the right, both arms stretched forward to catch somebody, first step, a little unsteady. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "plain-0-b",
+   "file": "assets/plain-0-b.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "A young lady with a black bob, golden headband with a pale feather, pearls and a pleated red dance dress. Pose: the same walk, the other foot forward. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "plain-0-a",
+   "refUse": "same"
+  },
+  {
+   "name": "plain-0-k",
+   "file": "assets/plain-0-k.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "A young lady with a black bob, golden headband with a pale feather, pearls and a pleated red dance dress. Pose: seen from behind, walking away, both arms up. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "plain-0-a",
+   "refUse": "same"
+  },
+  {
+   "name": "plain-0-s",
+   "file": "assets/plain-0-s.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "A young lady with a black bob, golden headband with a pale feather, pearls and a pleated red dance dress. Pose: has lost the floor: flying to the right feet first, leaning far back, arms up, round open mouth, surprised, not hurt. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "plain-0-a",
+   "refUse": "same"
+  },
+  {
+   "name": "plain-0-d",
+   "file": "assets/plain-0-d.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "A young lady with a black bob, golden headband with a pale feather, pearls and a pleated red dance dress. Pose: sitting on the floor, legs apart, crosses for eyes, dizzy. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "plain-0-a",
+   "refUse": "same"
+  },
+  {
+   "name": "plain-0-h",
+   "file": "assets/plain-0-h.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "A young lady with a black bob, golden headband with a pale feather, pearls and a pleated red dance dress. Pose: standing, eyes closed, a hand before the mouth: a hiccup, very sleepy; a hat is held in the other hand. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "plain-0-a",
+   "refUse": "same"
+  },
+  {
+   "name": "plain-1-a",
+   "file": "assets/plain-1-a.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "A gentleman with a brown moustache, black top hat with a red band, blue suit and red bow tie. Pose: walking to the right, both arms stretched forward to catch somebody, first step, a little unsteady. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "plain-0-a",
+   "refUse": "style"
+  },
+  {
+   "name": "plain-1-b",
+   "file": "assets/plain-1-b.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "A gentleman with a brown moustache, black top hat with a red band, blue suit and red bow tie. Pose: the same walk, the other foot forward. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "plain-1-a",
+   "refUse": "same"
+  },
+  {
+   "name": "plain-1-k",
+   "file": "assets/plain-1-k.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "A gentleman with a brown moustache, black top hat with a red band, blue suit and red bow tie. Pose: seen from behind, walking away, both arms up. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "plain-1-a",
+   "refUse": "same"
+  },
+  {
+   "name": "plain-1-s",
+   "file": "assets/plain-1-s.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "A gentleman with a brown moustache, black top hat with a red band, blue suit and red bow tie. Pose: has lost the floor: flying to the right feet first, leaning far back, arms up, round open mouth, surprised, not hurt. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "plain-1-a",
+   "refUse": "same"
+  },
+  {
+   "name": "plain-1-d",
+   "file": "assets/plain-1-d.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "A gentleman with a brown moustache, black top hat with a red band, blue suit and red bow tie. Pose: sitting on the floor, legs apart, crosses for eyes, dizzy. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "plain-1-a",
+   "refUse": "same"
+  },
+  {
+   "name": "plain-1-h",
+   "file": "assets/plain-1-h.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "A gentleman with a brown moustache, black top hat with a red band, blue suit and red bow tie. Pose: standing, eyes closed, a hand before the mouth: a hiccup, very sleepy; a hat is held in the other hand. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "plain-1-a",
+   "refUse": "same"
+  },
+  {
+   "name": "plain-2-a",
+   "file": "assets/plain-2-a.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "A dark-skinned lady with her hair in a bun, a big golden bow, pearls and a pleated sea green dress. Pose: walking to the right, both arms stretched forward to catch somebody, first step, a little unsteady. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "plain-0-a",
+   "refUse": "style"
+  },
+  {
+   "name": "plain-2-b",
+   "file": "assets/plain-2-b.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "A dark-skinned lady with her hair in a bun, a big golden bow, pearls and a pleated sea green dress. Pose: the same walk, the other foot forward. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "plain-2-a",
+   "refUse": "same"
+  },
+  {
+   "name": "plain-2-k",
+   "file": "assets/plain-2-k.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "A dark-skinned lady with her hair in a bun, a big golden bow, pearls and a pleated sea green dress. Pose: seen from behind, walking away, both arms up. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "plain-2-a",
+   "refUse": "same"
+  },
+  {
+   "name": "plain-2-s",
+   "file": "assets/plain-2-s.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "A dark-skinned lady with her hair in a bun, a big golden bow, pearls and a pleated sea green dress. Pose: has lost the floor: flying to the right feet first, leaning far back, arms up, round open mouth, surprised, not hurt. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "plain-2-a",
+   "refUse": "same"
+  },
+  {
+   "name": "plain-2-d",
+   "file": "assets/plain-2-d.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "A dark-skinned lady with her hair in a bun, a big golden bow, pearls and a pleated sea green dress. Pose: sitting on the floor, legs apart, crosses for eyes, dizzy. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "plain-2-a",
+   "refUse": "same"
+  },
+  {
+   "name": "plain-2-h",
+   "file": "assets/plain-2-h.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "A dark-skinned lady with her hair in a bun, a big golden bow, pearls and a pleated sea green dress. Pose: standing, eyes closed, a hand before the mouth: a hiccup, very sleepy; a hat is held in the other hand. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "plain-2-a",
+   "refUse": "same"
+  },
+  {
+   "name": "plain-3-a",
+   "file": "assets/plain-3-a.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "A dark-haired gentleman with a golden eyeglass, cream dinner jacket and violet bow tie. Pose: walking to the right, both arms stretched forward to catch somebody, first step, a little unsteady. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "plain-0-a",
+   "refUse": "style"
+  },
+  {
+   "name": "plain-3-b",
+   "file": "assets/plain-3-b.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "A dark-haired gentleman with a golden eyeglass, cream dinner jacket and violet bow tie. Pose: the same walk, the other foot forward. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "plain-3-a",
+   "refUse": "same"
+  },
+  {
+   "name": "plain-3-k",
+   "file": "assets/plain-3-k.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "A dark-haired gentleman with a golden eyeglass, cream dinner jacket and violet bow tie. Pose: seen from behind, walking away, both arms up. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "plain-3-a",
+   "refUse": "same"
+  },
+  {
+   "name": "plain-3-s",
+   "file": "assets/plain-3-s.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "A dark-haired gentleman with a golden eyeglass, cream dinner jacket and violet bow tie. Pose: has lost the floor: flying to the right feet first, leaning far back, arms up, round open mouth, surprised, not hurt. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "plain-3-a",
+   "refUse": "same"
+  },
+  {
+   "name": "plain-3-d",
+   "file": "assets/plain-3-d.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "A dark-haired gentleman with a golden eyeglass, cream dinner jacket and violet bow tie. Pose: sitting on the floor, legs apart, crosses for eyes, dizzy. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "plain-3-a",
+   "refUse": "same"
+  },
+  {
+   "name": "plain-3-h",
+   "file": "assets/plain-3-h.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "A dark-haired gentleman with a golden eyeglass, cream dinner jacket and violet bow tie. Pose: standing, eyes closed, a hand before the mouth: a hiccup, very sleepy; a hat is held in the other hand. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "plain-3-a",
+   "refUse": "same"
+  },
+  {
+   "name": "large-a",
+   "file": "assets/large-a.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "A very round man with an orange moustache, brown bowler hat, violet suit and golden waistcoat. Pose: walking to the right, both arms stretched forward to catch somebody, first step, a little unsteady. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "plain-0-a",
+   "refUse": "style"
+  },
+  {
+   "name": "large-b",
+   "file": "assets/large-b.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "A very round man with an orange moustache, brown bowler hat, violet suit and golden waistcoat. Pose: the same walk, the other foot forward. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "large-a",
+   "refUse": "same"
+  },
+  {
+   "name": "large-k",
+   "file": "assets/large-k.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "A very round man with an orange moustache, brown bowler hat, violet suit and golden waistcoat. Pose: seen from behind, walking away, both arms up. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "large-a",
+   "refUse": "same"
+  },
+  {
+   "name": "large-s",
+   "file": "assets/large-s.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "A very round man with an orange moustache, brown bowler hat, violet suit and golden waistcoat. Pose: has lost the floor: flying to the right feet first, leaning far back, arms up, round open mouth, surprised, not hurt. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "large-a",
+   "refUse": "same"
+  },
+  {
+   "name": "large-d",
+   "file": "assets/large-d.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "A very round man with an orange moustache, brown bowler hat, violet suit and golden waistcoat. Pose: sitting on the floor, legs apart, crosses for eyes, dizzy. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "large-a",
+   "refUse": "same"
+  },
+  {
+   "name": "large-h",
+   "file": "assets/large-h.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "A very round man with an orange moustache, brown bowler hat, violet suit and golden waistcoat. Pose: standing, eyes closed, a hand before the mouth: a hiccup, very sleepy; a hat is held in the other hand. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "large-a",
+   "refUse": "same"
+  },
+  {
+   "name": "hasty-a",
+   "file": "assets/hasty-a.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "A thin young man with blond curls and an orange suit. Pose: walking to the right, both arms stretched forward to catch somebody, first step, a little unsteady. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "plain-0-a",
+   "refUse": "style"
+  },
+  {
+   "name": "hasty-b",
+   "file": "assets/hasty-b.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "A thin young man with blond curls and an orange suit. Pose: the same walk, the other foot forward. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "hasty-a",
+   "refUse": "same"
+  },
+  {
+   "name": "hasty-k",
+   "file": "assets/hasty-k.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "A thin young man with blond curls and an orange suit. Pose: seen from behind, walking away, both arms up. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "hasty-a",
+   "refUse": "same"
+  },
+  {
+   "name": "hasty-s",
+   "file": "assets/hasty-s.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "A thin young man with blond curls and an orange suit. Pose: has lost the floor: flying to the right feet first, leaning far back, arms up, round open mouth, surprised, not hurt. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "hasty-a",
+   "refUse": "same"
+  },
+  {
+   "name": "hasty-d",
+   "file": "assets/hasty-d.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "A thin young man with blond curls and an orange suit. Pose: sitting on the floor, legs apart, crosses for eyes, dizzy. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "hasty-a",
+   "refUse": "same"
+  },
+  {
+   "name": "hasty-h",
+   "file": "assets/hasty-h.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "A thin young man with blond curls and an orange suit. Pose: standing, eyes closed, a hand before the mouth: a hiccup, very sleepy; a hat is held in the other hand. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "hasty-a",
+   "refUse": "same"
+  },
+  {
+   "name": "pillow-a",
+   "file": "assets/pillow-a.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "An elderly lady with white curls, a cream bow and a pink dress, hugging a golden cushion with red tassels. Pose: walking to the right, both arms stretched forward to catch somebody, first step, a little unsteady. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "plain-0-a",
+   "refUse": "style"
+  },
+  {
+   "name": "pillow-b",
+   "file": "assets/pillow-b.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "An elderly lady with white curls, a cream bow and a pink dress, hugging a golden cushion with red tassels. Pose: the same walk, the other foot forward. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "pillow-a",
+   "refUse": "same"
+  },
+  {
+   "name": "pillow-k",
+   "file": "assets/pillow-k.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "An elderly lady with white curls, a cream bow and a pink dress, hugging a golden cushion with red tassels. Pose: seen from behind, walking away, both arms up. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "pillow-a",
+   "refUse": "same"
+  },
+  {
+   "name": "pillow-s",
+   "file": "assets/pillow-s.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "An elderly lady with white curls, a cream bow and a pink dress, hugging a golden cushion with red tassels. Pose: has lost the floor: flying to the right feet first, leaning far back, arms up, round open mouth, surprised, not hurt. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "pillow-a",
+   "refUse": "same"
+  },
+  {
+   "name": "pillow-d",
+   "file": "assets/pillow-d.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "An elderly lady with white curls, a cream bow and a pink dress, hugging a golden cushion with red tassels. Pose: sitting on the floor, legs apart, crosses for eyes, dizzy. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "pillow-a",
+   "refUse": "same"
+  },
+  {
+   "name": "pillow-h",
+   "file": "assets/pillow-h.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "An elderly lady with white curls, a cream bow and a pink dress, hugging a golden cushion with red tassels. Pose: standing, eyes closed, a hand before the mouth: a hiccup, very sleepy; a hat is held in the other hand. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "pillow-a",
+   "refUse": "same"
+  },
+  {
+   "name": "host-a",
+   "file": "assets/host-a.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "The old master of the house: white moustache, striped nightcap with a golden ball, wine red dressing gown with golden trim, golden slippers. Pose: walking to the right, both arms stretched forward to catch somebody, first step, a little unsteady. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "plain-0-a",
+   "refUse": "style"
+  },
+  {
+   "name": "host-b",
+   "file": "assets/host-b.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "The old master of the house: white moustache, striped nightcap with a golden ball, wine red dressing gown with golden trim, golden slippers. Pose: the same walk, the other foot forward. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "host-a",
+   "refUse": "same"
+  },
+  {
+   "name": "host-k",
+   "file": "assets/host-k.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "The old master of the house: white moustache, striped nightcap with a golden ball, wine red dressing gown with golden trim, golden slippers. Pose: seen from behind, walking away, both arms up. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "host-a",
+   "refUse": "same"
+  },
+  {
+   "name": "host-s",
+   "file": "assets/host-s.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "The old master of the house: white moustache, striped nightcap with a golden ball, wine red dressing gown with golden trim, golden slippers. Pose: has lost the floor: flying to the right feet first, leaning far back, arms up, round open mouth, surprised, not hurt. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "host-a",
+   "refUse": "same"
+  },
+  {
+   "name": "host-d",
+   "file": "assets/host-d.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "The old master of the house: white moustache, striped nightcap with a golden ball, wine red dressing gown with golden trim, golden slippers. Pose: sitting on the floor, legs apart, crosses for eyes, dizzy. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "host-a",
+   "refUse": "same"
+  },
+  {
+   "name": "host-h",
+   "file": "assets/host-h.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "The old master of the house: white moustache, striped nightcap with a golden ball, wine red dressing gown with golden trim, golden slippers. Pose: standing, eyes closed, a hand before the mouth: a hiccup, very sleepy; a hat is held in the other hand. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "host-a",
+   "refUse": "same"
+  },
+  {
+   "name": "butler-a",
+   "file": "assets/butler-a.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "The butler: smooth black hair, black tailcoat, white shirt and white gloves. Pose: walking to the right, both arms stretched forward to catch somebody, first step, a little unsteady. On the flat right hand a golden tray with three glasses. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "plain-0-a",
+   "refUse": "style"
+  },
+  {
+   "name": "butler-b",
+   "file": "assets/butler-b.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "The butler: smooth black hair, black tailcoat, white shirt and white gloves. Pose: the same walk, the other foot forward. On the flat right hand a golden tray with three glasses. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "butler-a",
+   "refUse": "same"
+  },
+  {
+   "name": "butler-k",
+   "file": "assets/butler-k.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "The butler: smooth black hair, black tailcoat, white shirt and white gloves. Pose: seen from behind, walking away, both arms up. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "butler-a",
+   "refUse": "same"
+  },
+  {
+   "name": "butler-lay",
+   "file": "assets/butler-lay.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "The butler: smooth black hair, black tailcoat, white shirt and white gloves. Pose: bending down to roll out a carpet, arms down. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "butler-a",
+   "refUse": "same"
+  },
+  {
+   "name": "butler-pull",
+   "file": "assets/butler-pull.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "The butler: smooth black hair, black tailcoat, white shirt and white gloves. Pose: leaning back with all his weight, both arms forward, pulling at something. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "butler-a",
+   "refUse": "same"
+  },
+  {
+   "name": "butler-s",
+   "file": "assets/butler-s.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "The butler: smooth black hair, black tailcoat, white shirt and white gloves. Pose: has lost the floor: flying to the right feet first, leaning far back, arms up, round open mouth, surprised, not hurt. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "butler-a",
+   "refUse": "same"
+  },
+  {
+   "name": "butler-h",
+   "file": "assets/butler-h.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "The butler: smooth black hair, black tailcoat, white shirt and white gloves. Pose: standing, eyes closed, a hand before the mouth: a hiccup, very sleepy; a hat is held in the other hand. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "butler-a",
+   "refUse": "same"
+  },
+  {
+   "name": "chair-a",
+   "file": "assets/chair-a.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "The old master of the house (white moustache, striped nightcap, wine red dressing gown) sits in a sea green armchair on golden wheels, rolling to the right, one arm stretched out. Only this one thing, transparent background, nothing else.",
+   "ref": "host-a",
+   "refUse": "same"
+  },
+  {
+   "name": "chair-s",
+   "file": "assets/chair-s.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "The old master of the house (white moustache, striped nightcap, wine red dressing gown) sits in a sea green armchair on golden wheels, tipping backwards while the chair shoots forward, arm up, mouth open. Only this one thing, transparent background, nothing else.",
+   "ref": "host-a",
+   "refUse": "same"
+  },
+  {
+   "name": "chair-d",
+   "file": "assets/chair-d.png",
+   "size": [
+    176,
+    156
+   ],
+   "prompt": "The old master of the house (white moustache, striped nightcap, wine red dressing gown) sits in a sea green armchair on golden wheels, slumped in it, crosses for eyes. Only this one thing, transparent background, nothing else.",
+   "ref": "host-a",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-mat",
+   "file": "assets/rug-mat.png",
+   "size": [
+    164,
+    128
+   ],
+   "prompt": "A carpet seen exactly from above, long side across: cream and black slanting stripes, a red ring in the middle; a border and pale fringes on the two short sides. Woven ribs, slight sheen. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "roll-mat",
+   "file": "assets/roll-mat.png",
+   "size": [
+    34,
+    120
+   ],
+   "prompt": "The same carpet rolled up, seen from above: a narrow upright roll. Only this one thing, transparent background, nothing else.",
+   "ref": "rug-mat",
+   "refUse": "same"
+  },
+  {
+   "name": "card-mat",
+   "file": "assets/card-mat.png",
+   "size": [
+    120,
+    76
+   ],
+   "prompt": "The same carpet as a small picture. Only this one thing, transparent background, nothing else.",
+   "ref": "rug-mat",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-mat-0",
+   "file": "assets/rug-mat-0.png",
+   "size": [
+    56,
+    128
+   ],
+   "prompt": "Strip 1 of 4 of the picture rug-mat, cut by a script, 36 wide with 10 empty on each side (fringe on the first and last): needed for rolling out and bunching up.",
+   "ref": "rug-mat",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-mat-1",
+   "file": "assets/rug-mat-1.png",
+   "size": [
+    56,
+    128
+   ],
+   "prompt": "Strip 2 of 4 of the picture rug-mat, cut by a script, 36 wide with 10 empty on each side (fringe on the first and last): needed for rolling out and bunching up.",
+   "ref": "rug-mat",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-mat-2",
+   "file": "assets/rug-mat-2.png",
+   "size": [
+    56,
+    128
+   ],
+   "prompt": "Strip 3 of 4 of the picture rug-mat, cut by a script, 36 wide with 10 empty on each side (fringe on the first and last): needed for rolling out and bunching up.",
+   "ref": "rug-mat",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-mat-3",
+   "file": "assets/rug-mat-3.png",
+   "size": [
+    56,
+    128
+   ],
+   "prompt": "Strip 4 of 4 of the picture rug-mat, cut by a script, 36 wide with 10 empty on each side (fringe on the first and last): needed for rolling out and bunching up.",
+   "ref": "rug-mat",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-runner",
+   "file": "assets/rug-runner.png",
+   "size": [
+    452,
+    106
+   ],
+   "prompt": "A carpet seen exactly from above, long side across: red with pale gold arrows, all pointing right, a black dot between them; a border and pale fringes on the two short sides. Woven ribs, slight sheen. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "roll-runner",
+   "file": "assets/roll-runner.png",
+   "size": [
+    34,
+    98
+   ],
+   "prompt": "The same carpet rolled up, seen from above: a narrow upright roll. Only this one thing, transparent background, nothing else.",
+   "ref": "rug-runner",
+   "refUse": "same"
+  },
+  {
+   "name": "card-runner",
+   "file": "assets/card-runner.png",
+   "size": [
+    120,
+    76
+   ],
+   "prompt": "The same carpet as a small picture. Only this one thing, transparent background, nothing else.",
+   "ref": "rug-runner",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-runner-0",
+   "file": "assets/rug-runner-0.png",
+   "size": [
+    56,
+    106
+   ],
+   "prompt": "Strip 1 of 12 of the picture rug-runner, cut by a script, 36 wide with 10 empty on each side (fringe on the first and last): needed for rolling out and bunching up.",
+   "ref": "rug-runner",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-runner-1",
+   "file": "assets/rug-runner-1.png",
+   "size": [
+    56,
+    106
+   ],
+   "prompt": "Strip 2 of 12 of the picture rug-runner, cut by a script, 36 wide with 10 empty on each side (fringe on the first and last): needed for rolling out and bunching up.",
+   "ref": "rug-runner",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-runner-2",
+   "file": "assets/rug-runner-2.png",
+   "size": [
+    56,
+    106
+   ],
+   "prompt": "Strip 3 of 12 of the picture rug-runner, cut by a script, 36 wide with 10 empty on each side (fringe on the first and last): needed for rolling out and bunching up.",
+   "ref": "rug-runner",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-runner-3",
+   "file": "assets/rug-runner-3.png",
+   "size": [
+    56,
+    106
+   ],
+   "prompt": "Strip 4 of 12 of the picture rug-runner, cut by a script, 36 wide with 10 empty on each side (fringe on the first and last): needed for rolling out and bunching up.",
+   "ref": "rug-runner",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-runner-4",
+   "file": "assets/rug-runner-4.png",
+   "size": [
+    56,
+    106
+   ],
+   "prompt": "Strip 5 of 12 of the picture rug-runner, cut by a script, 36 wide with 10 empty on each side (fringe on the first and last): needed for rolling out and bunching up.",
+   "ref": "rug-runner",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-runner-5",
+   "file": "assets/rug-runner-5.png",
+   "size": [
+    56,
+    106
+   ],
+   "prompt": "Strip 6 of 12 of the picture rug-runner, cut by a script, 36 wide with 10 empty on each side (fringe on the first and last): needed for rolling out and bunching up.",
+   "ref": "rug-runner",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-runner-6",
+   "file": "assets/rug-runner-6.png",
+   "size": [
+    56,
+    106
+   ],
+   "prompt": "Strip 7 of 12 of the picture rug-runner, cut by a script, 36 wide with 10 empty on each side (fringe on the first and last): needed for rolling out and bunching up.",
+   "ref": "rug-runner",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-runner-7",
+   "file": "assets/rug-runner-7.png",
+   "size": [
+    56,
+    106
+   ],
+   "prompt": "Strip 8 of 12 of the picture rug-runner, cut by a script, 36 wide with 10 empty on each side (fringe on the first and last): needed for rolling out and bunching up.",
+   "ref": "rug-runner",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-runner-8",
+   "file": "assets/rug-runner-8.png",
+   "size": [
+    56,
+    106
+   ],
+   "prompt": "Strip 9 of 12 of the picture rug-runner, cut by a script, 36 wide with 10 empty on each side (fringe on the first and last): needed for rolling out and bunching up.",
+   "ref": "rug-runner",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-runner-9",
+   "file": "assets/rug-runner-9.png",
+   "size": [
+    56,
+    106
+   ],
+   "prompt": "Strip 10 of 12 of the picture rug-runner, cut by a script, 36 wide with 10 empty on each side (fringe on the first and last): needed for rolling out and bunching up.",
+   "ref": "rug-runner",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-runner-10",
+   "file": "assets/rug-runner-10.png",
+   "size": [
+    56,
+    106
+   ],
+   "prompt": "Strip 11 of 12 of the picture rug-runner, cut by a script, 36 wide with 10 empty on each side (fringe on the first and last): needed for rolling out and bunching up.",
+   "ref": "rug-runner",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-runner-11",
+   "file": "assets/rug-runner-11.png",
+   "size": [
+    56,
+    106
+   ],
+   "prompt": "Strip 12 of 12 of the picture rug-runner, cut by a script, 36 wide with 10 empty on each side (fringe on the first and last): needed for rolling out and bunching up.",
+   "ref": "rug-runner",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-square",
+   "file": "assets/rug-square.png",
+   "size": [
+    236,
+    236
+   ],
+   "prompt": "A carpet seen exactly from above, long side across: sea green with pale gold sunrays round a red disc, quarter circles in the corners; a border and pale fringes on the two short sides. Woven ribs, slight sheen. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "roll-square",
+   "file": "assets/roll-square.png",
+   "size": [
+    34,
+    228
+   ],
+   "prompt": "The same carpet rolled up, seen from above: a narrow upright roll. Only this one thing, transparent background, nothing else.",
+   "ref": "rug-square",
+   "refUse": "same"
+  },
+  {
+   "name": "card-square",
+   "file": "assets/card-square.png",
+   "size": [
+    120,
+    76
+   ],
+   "prompt": "The same carpet as a small picture. Only this one thing, transparent background, nothing else.",
+   "ref": "rug-square",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-square-0",
+   "file": "assets/rug-square-0.png",
+   "size": [
+    56,
+    236
+   ],
+   "prompt": "Strip 1 of 6 of the picture rug-square, cut by a script, 36 wide with 10 empty on each side (fringe on the first and last): needed for rolling out and bunching up.",
+   "ref": "rug-square",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-square-1",
+   "file": "assets/rug-square-1.png",
+   "size": [
+    56,
+    236
+   ],
+   "prompt": "Strip 2 of 6 of the picture rug-square, cut by a script, 36 wide with 10 empty on each side (fringe on the first and last): needed for rolling out and bunching up.",
+   "ref": "rug-square",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-square-2",
+   "file": "assets/rug-square-2.png",
+   "size": [
+    56,
+    236
+   ],
+   "prompt": "Strip 3 of 6 of the picture rug-square, cut by a script, 36 wide with 10 empty on each side (fringe on the first and last): needed for rolling out and bunching up.",
+   "ref": "rug-square",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-square-3",
+   "file": "assets/rug-square-3.png",
+   "size": [
+    56,
+    236
+   ],
+   "prompt": "Strip 4 of 6 of the picture rug-square, cut by a script, 36 wide with 10 empty on each side (fringe on the first and last): needed for rolling out and bunching up.",
+   "ref": "rug-square",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-square-4",
+   "file": "assets/rug-square-4.png",
+   "size": [
+    56,
+    236
+   ],
+   "prompt": "Strip 5 of 6 of the picture rug-square, cut by a script, 36 wide with 10 empty on each side (fringe on the first and last): needed for rolling out and bunching up.",
+   "ref": "rug-square",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-square-5",
+   "file": "assets/rug-square-5.png",
+   "size": [
+    56,
+    236
+   ],
+   "prompt": "Strip 6 of 6 of the picture rug-square, cut by a script, 36 wide with 10 empty on each side (fringe on the first and last): needed for rolling out and bunching up.",
+   "ref": "rug-square",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-long",
+   "file": "assets/rug-long.png",
+   "size": [
+    344,
+    164
+   ],
+   "prompt": "A carpet seen exactly from above, long side across: cream with five lozenges in turn red and sea green; a border and pale fringes on the two short sides. Woven ribs, slight sheen. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "roll-long",
+   "file": "assets/roll-long.png",
+   "size": [
+    34,
+    156
+   ],
+   "prompt": "The same carpet rolled up, seen from above: a narrow upright roll. Only this one thing, transparent background, nothing else.",
+   "ref": "rug-long",
+   "refUse": "same"
+  },
+  {
+   "name": "card-long",
+   "file": "assets/card-long.png",
+   "size": [
+    120,
+    76
+   ],
+   "prompt": "The same carpet as a small picture. Only this one thing, transparent background, nothing else.",
+   "ref": "rug-long",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-long-0",
+   "file": "assets/rug-long-0.png",
+   "size": [
+    56,
+    164
+   ],
+   "prompt": "Strip 1 of 9 of the picture rug-long, cut by a script, 36 wide with 10 empty on each side (fringe on the first and last): needed for rolling out and bunching up.",
+   "ref": "rug-long",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-long-1",
+   "file": "assets/rug-long-1.png",
+   "size": [
+    56,
+    164
+   ],
+   "prompt": "Strip 2 of 9 of the picture rug-long, cut by a script, 36 wide with 10 empty on each side (fringe on the first and last): needed for rolling out and bunching up.",
+   "ref": "rug-long",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-long-2",
+   "file": "assets/rug-long-2.png",
+   "size": [
+    56,
+    164
+   ],
+   "prompt": "Strip 3 of 9 of the picture rug-long, cut by a script, 36 wide with 10 empty on each side (fringe on the first and last): needed for rolling out and bunching up.",
+   "ref": "rug-long",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-long-3",
+   "file": "assets/rug-long-3.png",
+   "size": [
+    56,
+    164
+   ],
+   "prompt": "Strip 4 of 9 of the picture rug-long, cut by a script, 36 wide with 10 empty on each side (fringe on the first and last): needed for rolling out and bunching up.",
+   "ref": "rug-long",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-long-4",
+   "file": "assets/rug-long-4.png",
+   "size": [
+    56,
+    164
+   ],
+   "prompt": "Strip 5 of 9 of the picture rug-long, cut by a script, 36 wide with 10 empty on each side (fringe on the first and last): needed for rolling out and bunching up.",
+   "ref": "rug-long",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-long-5",
+   "file": "assets/rug-long-5.png",
+   "size": [
+    56,
+    164
+   ],
+   "prompt": "Strip 6 of 9 of the picture rug-long, cut by a script, 36 wide with 10 empty on each side (fringe on the first and last): needed for rolling out and bunching up.",
+   "ref": "rug-long",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-long-6",
+   "file": "assets/rug-long-6.png",
+   "size": [
+    56,
+    164
+   ],
+   "prompt": "Strip 7 of 9 of the picture rug-long, cut by a script, 36 wide with 10 empty on each side (fringe on the first and last): needed for rolling out and bunching up.",
+   "ref": "rug-long",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-long-7",
+   "file": "assets/rug-long-7.png",
+   "size": [
+    56,
+    164
+   ],
+   "prompt": "Strip 8 of 9 of the picture rug-long, cut by a script, 36 wide with 10 empty on each side (fringe on the first and last): needed for rolling out and bunching up.",
+   "ref": "rug-long",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-long-8",
+   "file": "assets/rug-long-8.png",
+   "size": [
+    56,
+    164
+   ],
+   "prompt": "Strip 9 of 9 of the picture rug-long, cut by a script, 36 wide with 10 empty on each side (fringe on the first and last): needed for rolling out and bunching up.",
+   "ref": "rug-long",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-big",
+   "file": "assets/rug-big.png",
+   "size": [
+    380,
+    272
+   ],
+   "prompt": "A carpet seen exactly from above, long side across: black with rows of overlapping fans in pale gold and red; a border and pale fringes on the two short sides. Woven ribs, slight sheen. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "roll-big",
+   "file": "assets/roll-big.png",
+   "size": [
+    34,
+    264
+   ],
+   "prompt": "The same carpet rolled up, seen from above: a narrow upright roll. Only this one thing, transparent background, nothing else.",
+   "ref": "rug-big",
+   "refUse": "same"
+  },
+  {
+   "name": "card-big",
+   "file": "assets/card-big.png",
+   "size": [
+    120,
+    76
+   ],
+   "prompt": "The same carpet as a small picture. Only this one thing, transparent background, nothing else.",
+   "ref": "rug-big",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-big-0",
+   "file": "assets/rug-big-0.png",
+   "size": [
+    56,
+    272
+   ],
+   "prompt": "Strip 1 of 10 of the picture rug-big, cut by a script, 36 wide with 10 empty on each side (fringe on the first and last): needed for rolling out and bunching up.",
+   "ref": "rug-big",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-big-1",
+   "file": "assets/rug-big-1.png",
+   "size": [
+    56,
+    272
+   ],
+   "prompt": "Strip 2 of 10 of the picture rug-big, cut by a script, 36 wide with 10 empty on each side (fringe on the first and last): needed for rolling out and bunching up.",
+   "ref": "rug-big",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-big-2",
+   "file": "assets/rug-big-2.png",
+   "size": [
+    56,
+    272
+   ],
+   "prompt": "Strip 3 of 10 of the picture rug-big, cut by a script, 36 wide with 10 empty on each side (fringe on the first and last): needed for rolling out and bunching up.",
+   "ref": "rug-big",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-big-3",
+   "file": "assets/rug-big-3.png",
+   "size": [
+    56,
+    272
+   ],
+   "prompt": "Strip 4 of 10 of the picture rug-big, cut by a script, 36 wide with 10 empty on each side (fringe on the first and last): needed for rolling out and bunching up.",
+   "ref": "rug-big",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-big-4",
+   "file": "assets/rug-big-4.png",
+   "size": [
+    56,
+    272
+   ],
+   "prompt": "Strip 5 of 10 of the picture rug-big, cut by a script, 36 wide with 10 empty on each side (fringe on the first and last): needed for rolling out and bunching up.",
+   "ref": "rug-big",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-big-5",
+   "file": "assets/rug-big-5.png",
+   "size": [
+    56,
+    272
+   ],
+   "prompt": "Strip 6 of 10 of the picture rug-big, cut by a script, 36 wide with 10 empty on each side (fringe on the first and last): needed for rolling out and bunching up.",
+   "ref": "rug-big",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-big-6",
+   "file": "assets/rug-big-6.png",
+   "size": [
+    56,
+    272
+   ],
+   "prompt": "Strip 7 of 10 of the picture rug-big, cut by a script, 36 wide with 10 empty on each side (fringe on the first and last): needed for rolling out and bunching up.",
+   "ref": "rug-big",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-big-7",
+   "file": "assets/rug-big-7.png",
+   "size": [
+    56,
+    272
+   ],
+   "prompt": "Strip 8 of 10 of the picture rug-big, cut by a script, 36 wide with 10 empty on each side (fringe on the first and last): needed for rolling out and bunching up.",
+   "ref": "rug-big",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-big-8",
+   "file": "assets/rug-big-8.png",
+   "size": [
+    56,
+    272
+   ],
+   "prompt": "Strip 9 of 10 of the picture rug-big, cut by a script, 36 wide with 10 empty on each side (fringe on the first and last): needed for rolling out and bunching up.",
+   "ref": "rug-big",
+   "refUse": "same"
+  },
+  {
+   "name": "rug-big-9",
+   "file": "assets/rug-big-9.png",
+   "size": [
+    56,
+    272
+   ],
+   "prompt": "Strip 10 of 10 of the picture rug-big, cut by a script, 36 wide with 10 empty on each side (fringe on the first and last): needed for rolling out and bunching up.",
+   "ref": "rug-big",
+   "refUse": "same"
+  },
+  {
+   "name": "floor-0",
+   "file": "assets/floor-0.png",
+   "size": [
+    864,
+    648
+   ],
+   "prompt": "The floor of a room seen exactly from above: gold herringbone wood, quarter circles in brass in the corners. A thin double line of brass along the edge, a little darker toward the walls. Calm: carpets and people stand on it. Fills the whole picture."
+  },
+  {
+   "name": "wall-0",
+   "file": "assets/wall-0.png",
+   "size": [
+    864,
+    72
+   ],
+   "prompt": "The wall behind that room from the front, low and very wide: red wallpaper with small fans, golden rails, a dark skirting board, two framed pictures and two shell lamps left and right, the middle free for a door."
+  },
+  {
+   "name": "floor-1",
+   "file": "assets/floor-1.png",
+   "size": [
+    864,
+    648
+   ],
+   "prompt": "The floor of a room seen exactly from above: long honey coloured boards with two brass lines. A thin double line of brass along the edge, a little darker toward the walls. Calm: carpets and people stand on it. Fills the whole picture.",
+   "ref": "floor-0",
+   "refUse": "style"
+  },
+  {
+   "name": "wall-1",
+   "file": "assets/wall-1.png",
+   "size": [
+    864,
+    72
+   ],
+   "prompt": "The wall behind that room from the front, low and very wide: dark red wallpaper with small fans, golden rails, a dark skirting board, two framed pictures and two shell lamps left and right, the middle free for a door.",
+   "ref": "wall-0",
+   "refUse": "style"
+  },
+  {
+   "name": "floor-2",
+   "file": "assets/floor-2.png",
+   "size": [
+    864,
+    648
+   ],
+   "prompt": "The floor of a room seen exactly from above: gold and light gold squares with a brass sun in the middle. A thin double line of brass along the edge, a little darker toward the walls. Calm: carpets and people stand on it. Fills the whole picture.",
+   "ref": "floor-0",
+   "refUse": "style"
+  },
+  {
+   "name": "wall-2",
+   "file": "assets/wall-2.png",
+   "size": [
+    864,
+    72
+   ],
+   "prompt": "The wall behind that room from the front, low and very wide: raspberry wallpaper with small fans, golden rails, a dark skirting board, two framed pictures and two shell lamps left and right, the middle free for a door.",
+   "ref": "wall-0",
+   "refUse": "style"
+  },
+  {
+   "name": "floor-3",
+   "file": "assets/floor-3.png",
+   "size": [
+    864,
+    648
+   ],
+   "prompt": "The floor of a room seen exactly from above: cream kitchen tiles with a red line. A thin double line of brass along the edge, a little darker toward the walls. Calm: carpets and people stand on it. Fills the whole picture.",
+   "ref": "floor-0",
+   "refUse": "style"
+  },
+  {
+   "name": "wall-3",
+   "file": "assets/wall-3.png",
+   "size": [
+    864,
+    72
+   ],
+   "prompt": "The wall behind that room from the front, low and very wide: sea green wallpaper with small fans, golden rails, a dark skirting board, two framed pictures and two shell lamps left and right, the middle free for a door.",
+   "ref": "wall-0",
+   "refUse": "style"
+  },
+  {
+   "name": "floor-4",
+   "file": "assets/floor-4.png",
+   "size": [
+    864,
+    648
+   ],
+   "prompt": "The floor of a room seen exactly from above: gold lozenges, brass quarter circles. A thin double line of brass along the edge, a little darker toward the walls. Calm: carpets and people stand on it. Fills the whole picture.",
+   "ref": "floor-0",
+   "refUse": "style"
+  },
+  {
+   "name": "wall-4",
+   "file": "assets/wall-4.png",
+   "size": [
+    864,
+    72
+   ],
+   "prompt": "The wall behind that room from the front, low and very wide: brick red wallpaper with small fans, golden rails, a dark skirting board, two framed pictures and two shell lamps left and right, the middle free for a door.",
+   "ref": "wall-0",
+   "refUse": "style"
+  },
+  {
+   "name": "floor-5",
+   "file": "assets/floor-5.png",
+   "size": [
+    864,
+    648
+   ],
+   "prompt": "The floor of a room seen exactly from above: pink rings with a cream sun. A thin double line of brass along the edge, a little darker toward the walls. Calm: carpets and people stand on it. Fills the whole picture.",
+   "ref": "floor-0",
+   "refUse": "style"
+  },
+  {
+   "name": "wall-5",
+   "file": "assets/wall-5.png",
+   "size": [
+    864,
+    72
+   ],
+   "prompt": "The wall behind that room from the front, low and very wide: plum wallpaper with small fans, golden rails, a dark skirting board, two framed pictures and two shell lamps left and right, the middle free for a door.",
+   "ref": "wall-0",
+   "refUse": "style"
+  },
+  {
+   "name": "floor-6",
+   "file": "assets/floor-6.png",
+   "size": [
+    864,
+    648
+   ],
+   "prompt": "The floor of a room seen exactly from above: bright gold herringbone polished for dancing. A thin double line of brass along the edge, a little darker toward the walls. Calm: carpets and people stand on it. Fills the whole picture.",
+   "ref": "floor-0",
+   "refUse": "style"
+  },
+  {
+   "name": "wall-6",
+   "file": "assets/wall-6.png",
+   "size": [
+    864,
+    72
+   ],
+   "prompt": "The wall behind that room from the front, low and very wide: red wallpaper with small fans, golden rails, a dark skirting board, two framed pictures and two shell lamps left and right, the middle free for a door.",
+   "ref": "wall-0",
+   "refUse": "style"
+  },
+  {
+   "name": "floor-7",
+   "file": "assets/floor-7.png",
+   "size": [
+    864,
+    648
+   ],
+   "prompt": "The floor of a room seen exactly from above: long boards with brass lines. A thin double line of brass along the edge, a little darker toward the walls. Calm: carpets and people stand on it. Fills the whole picture.",
+   "ref": "floor-0",
+   "refUse": "style"
+  },
+  {
+   "name": "wall-7",
+   "file": "assets/wall-7.png",
+   "size": [
+    864,
+    72
+   ],
+   "prompt": "The wall behind that room from the front, low and very wide: wine wallpaper with small fans, golden rails, a dark skirting board, two framed pictures and two shell lamps left and right, the middle free for a door.",
+   "ref": "wall-0",
+   "refUse": "style"
+  },
+  {
+   "name": "floor-8",
+   "file": "assets/floor-8.png",
+   "size": [
+    864,
+    648
+   ],
+   "prompt": "The floor of a room seen exactly from above: cream and brown squares with a sea green sun. A thin double line of brass along the edge, a little darker toward the walls. Calm: carpets and people stand on it. Fills the whole picture.",
+   "ref": "floor-0",
+   "refUse": "style"
+  },
+  {
+   "name": "wall-8",
+   "file": "assets/wall-8.png",
+   "size": [
+    864,
+    72
+   ],
+   "prompt": "The wall behind that room from the front, low and very wide: blue wallpaper with small fans, golden rails, a dark skirting board, two framed pictures and two shell lamps left and right, the middle free for a door.",
+   "ref": "wall-0",
+   "refUse": "style"
+  },
+  {
+   "name": "floor-9",
+   "file": "assets/floor-9.png",
+   "size": [
+    864,
+    648
+   ],
+   "prompt": "The floor of a room seen exactly from above: rich gold tiles for the great hall. A thin double line of brass along the edge, a little darker toward the walls. Calm: carpets and people stand on it. Fills the whole picture.",
+   "ref": "floor-0",
+   "refUse": "style"
+  },
+  {
+   "name": "wall-9",
+   "file": "assets/wall-9.png",
+   "size": [
+    864,
+    72
+   ],
+   "prompt": "The wall behind that room from the front, low and very wide: deep red wallpaper with small fans, golden rails, a dark skirting board, two framed pictures and two shell lamps left and right, the middle free for a door.",
+   "ref": "wall-0",
+   "refUse": "style"
+  },
+  {
+   "name": "floor-10",
+   "file": "assets/floor-10.png",
+   "size": [
+    864,
+    648
+   ],
+   "prompt": "The floor of a room seen exactly from above: dark gold lozenges by night. A thin double line of brass along the edge, a little darker toward the walls. Calm: carpets and people stand on it. Fills the whole picture.",
+   "ref": "floor-0",
+   "refUse": "style"
+  },
+  {
+   "name": "wall-10",
+   "file": "assets/wall-10.png",
+   "size": [
+    864,
+    72
+   ],
+   "prompt": "The wall behind that room from the front, low and very wide: dark wine wallpaper with small fans, golden rails, a dark skirting board, two framed pictures and two shell lamps left and right, the middle free for a door.",
+   "ref": "wall-0",
+   "refUse": "style"
+  },
+  {
+   "name": "floor-11",
+   "file": "assets/floor-11.png",
+   "size": [
+    864,
+    648
+   ],
+   "prompt": "The floor of a room seen exactly from above: gold rings in morning light, a sun in the middle. A thin double line of brass along the edge, a little darker toward the walls. Calm: carpets and people stand on it. Fills the whole picture.",
+   "ref": "floor-0",
+   "refUse": "style"
+  },
+  {
+   "name": "wall-11",
+   "file": "assets/wall-11.png",
+   "size": [
+    864,
+    72
+   ],
+   "prompt": "The wall behind that room from the front, low and very wide: red wallpaper with small fans, golden rails, a dark skirting board, two framed pictures and two shell lamps left and right, the middle free for a door.",
+   "ref": "wall-0",
+   "refUse": "style"
+  },
+  {
+   "name": "door-T",
+   "file": "assets/door-T.png",
+   "size": [
+    110,
+    86
+   ],
+   "prompt": "An arched golden double door in the wall, seen from the front, open, dark behind it, sunrays in the arch. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "door-L",
+   "file": "assets/door-L.png",
+   "size": [
+    44,
+    132
+   ],
+   "prompt": "A golden door frame in the left wall seen from above, light falling out to the right. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "door-B",
+   "file": "assets/door-B.png",
+   "size": [
+    132,
+    40
+   ],
+   "prompt": "A golden door frame in the near wall seen from above, light falling upward. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "post",
+   "file": "assets/post.png",
+   "size": [
+    64,
+    128
+   ],
+   "prompt": "A short cream marble pillar with golden foot and top, seen from the front and slightly above. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "shade",
+   "file": "assets/shade.png",
+   "size": [
+    80,
+    36
+   ],
+   "prompt": "A soft flat oval shadow. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "halo",
+   "file": "assets/halo.png",
+   "size": [
+    110,
+    60
+   ],
+   "prompt": "A flat oval of pale light with a white rim: here stands the butler. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "grip",
+   "file": "assets/grip.png",
+   "size": [
+    110,
+    60
+   ],
+   "prompt": "A flat oval ring in warning red. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "way",
+   "file": "assets/way.png",
+   "size": [
+    72,
+    80
+   ],
+   "prompt": "A bold white arrow head pointing right with a dark edge. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "streak",
+   "file": "assets/streak.png",
+   "size": [
+    90,
+    34
+   ],
+   "prompt": "Two pale lines, fading to the left: somebody has slid here. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "bang",
+   "file": "assets/bang.png",
+   "size": [
+    90,
+    90
+   ],
+   "prompt": "A star burst, pale gold with red inside. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "star",
+   "file": "assets/star.png",
+   "size": [
+    26,
+    26
+   ],
+   "prompt": "A small pale gold five-pointed star. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "zzz",
+   "file": "assets/zzz.png",
+   "size": [
+    40,
+    40
+   ],
+   "prompt": "Two cream letters Z, small and smaller. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "hand",
+   "file": "assets/hand.png",
+   "size": [
+    90,
+    110
+   ],
+   "prompt": "A white glove pointing up with the index finger, black cuff with a golden button. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "bell",
+   "file": "assets/bell.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A silver bell. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "bell-off",
+   "file": "assets/bell-off.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "The dark outline shape of a bell. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "glass",
+   "file": "assets/glass.png",
+   "size": [
+    40,
+    52
+   ],
+   "prompt": "A wide glass on a stem with golden wine and bubbles. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "glass-off",
+   "file": "assets/glass-off.png",
+   "size": [
+    40,
+    52
+   ],
+   "prompt": "The pale ghost of that glass. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "clock",
+   "file": "assets/clock.png",
+   "size": [
+    156,
+    156
+   ],
+   "prompt": "A round clock face without hands, golden toothed rim, strokes only, the last hour before the top painted red. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "clock-hand",
+   "file": "assets/clock-hand.png",
+   "size": [
+    16,
+    120
+   ],
+   "prompt": "One dark clock hand pointing up, golden hub in the middle of the picture. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-lay",
+   "file": "assets/i-lay.png",
+   "size": [
+    110,
+    110
+   ],
+   "prompt": "A red carpet with pale arrows, half rolled out to the left. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-pull",
+   "file": "assets/i-pull.png",
+   "size": [
+    110,
+    110
+   ],
+   "prompt": "A white glove jerks at a bunched up red carpet, two lines of speed. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "sofa",
+   "file": "assets/sofa.png",
+   "size": [
+    190,
+    110
+   ],
+   "prompt": "A red sofa. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "piano",
+   "file": "assets/piano.png",
+   "size": [
+    220,
+    170
+   ],
+   "prompt": "A black grand piano. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "table",
+   "file": "assets/table.png",
+   "size": [
+    130,
+    110
+   ],
+   "prompt": "A small round table with three glasses. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "lamp",
+   "file": "assets/lamp.png",
+   "size": [
+    90,
+    180
+   ],
+   "prompt": "A golden standing lamp with a pale fringed shade. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "palm",
+   "file": "assets/palm.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A palm in a golden pot. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "gramophone",
+   "file": "assets/gramophone.png",
+   "size": [
+    130,
+    150
+   ],
+   "prompt": "A gramophone with a big golden horn. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-pause",
+   "file": "assets/i-pause.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "Two pale gold bars. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-turn",
+   "file": "assets/i-turn.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A curved pale gold arrow to the right. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-coin",
+   "file": "assets/i-coin.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A golden coin with a star. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-glass",
+   "file": "assets/i-glass.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A wide glass with golden wine. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-wax",
+   "file": "assets/i-wax.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A sea green tin of floor wax. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-cord",
+   "file": "assets/i-cord.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A golden leather cord with red ends in a loop. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-fringe",
+   "file": "assets/i-fringe.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A red tassel with a golden head. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-soles",
+   "file": "assets/i-soles.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "Two shoe soles in black and red. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-lock",
+   "file": "assets/i-lock.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A pale gold padlock. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-moon",
+   "file": "assets/i-moon.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A pale gold crescent moon and a star. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-back",
+   "file": "assets/i-back.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A pale gold angle pointing left. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-go",
+   "file": "assets/i-go.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A cream triangle pointing right. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "tea",
+   "file": "assets/tea.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A cream cup of steaming tea on a golden saucer. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "back",
+   "file": "assets/back.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "Background: wine red with faint golden sunrays rising from the middle of the lower edge, half circles there, thin golden lines at the left and right edge. Very calm."
+  },
+  {
+   "name": "side",
+   "file": "assets/side.png",
+   "size": [
+    216,
+    720
+   ],
+   "prompt": "The strip left of the room: dark wine red, very faint sunrays, two golden lines along the right edge."
+  },
+  {
+   "name": "plate-main",
+   "file": "assets/plate-main.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "An empty wide button with cut corners: red enamel, golden rim, a thin golden line inside, a dark lower edge. Nine-slice: corners 30 px. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "plate-quiet",
+   "file": "assets/plate-quiet.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same in dark wine. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-gold",
+   "file": "assets/plate-gold.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same in gold with a brown line. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-on",
+   "file": "assets/plate-on.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same in pale gold with a brown line: chosen. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-card",
+   "file": "assets/plate-card.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A flat cream card with cut corners and a golden rim. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-tag",
+   "file": "assets/plate-tag.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A flat dark plate with cut corners and a thin golden line, for light writing. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-sheet",
+   "file": "assets/plate-sheet.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A big dark wine sheet with golden rim, a thin line inside and quarter circles in the corners. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-round",
+   "file": "assets/plate-round.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "A round dark wine button with a golden rim. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-act",
+   "file": "assets/plate-act.png",
+   "size": [
+    196,
+    196
+   ],
+   "prompt": "A big round red button with a golden toothed rim like a clock. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-zone",
+   "file": "assets/plate-zone.png",
+   "size": [
+    176,
+    176
+   ],
+   "prompt": "A see-through dark disc with a thin pale rim and four small arrow heads: a place for the thumb. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "plate-spot",
+   "file": "assets/plate-spot.png",
+   "size": [
+    360,
+    216
+   ],
+   "prompt": "A see-through pale field with a dashed cream edge: here the carpet will lie. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "plate-ink",
+   "file": "assets/plate-ink.png",
+   "size": [
+    864,
+    720
+   ],
+   "prompt": "A plain dark field, laid over the room when the light goes out."
+  }
+ ]
+}

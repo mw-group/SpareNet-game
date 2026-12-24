@@ -1,0 +1,153 @@
+{
+ "title": "Pull the Rug",
+ "game": "A comedy for one thumb. A butler may not touch the guests who will not go home, so he rolls out carpets, waits until they stand on them, and pulls. They slide through the hall like bowling pins, sit down, hiccup, and remember that it is late.",
+ "player": "Waits half a second longer than is comfortable, then pulls. That one jerk, and the crowd rattling into a pillar after it, is what the game is played for; it is heard a hundred times and has to stay a pleasure.",
+ "music": [
+  {
+   "name": "waltz",
+   "seconds": 60,
+   "what": "A gramophone plays on although the ball is over: a crooked, elegant dance in three, a little tipsy, slightly worn. It is needed in four parts of exactly the same length that run together and can leave one by one: with every guest who goes home somebody stops playing, at the end one lonely player is left, and with the lamp the last tone goes. (In the game: waltz-band, waltz-reed, waltz-bells, waltz-fiddle.) Closes without a seam.",
+   "zh": "曲子"
+  }
+ ],
+ "effects": [
+  {
+   "name": "pull",
+   "seconds": 0.5,
+   "often": "a hundred times an evening",
+   "what": "A long piece of heavy cloth is jerked straight in one go: rush, crack, air. The most important sound of the game.",
+   "count": 2,
+   "zh": "抽地毯"
+  },
+  {
+   "name": "pull-low",
+   "seconds": 0.9,
+   "often": "when four or more go at once",
+   "what": "Laid under the jerk: the whole floor gives way.",
+   "zh": "一抽四个以上"
+  },
+  {
+   "name": "roll",
+   "seconds": 0.75,
+   "often": "very often",
+   "what": "A heavy carpet rolls out over wood and lies down.",
+   "zh": "铺地毯"
+  },
+  {
+   "name": "pin",
+   "seconds": 0.3,
+   "often": "very often",
+   "what": "Two people knock against each other, and it sounds like bowling pins. Dry, wooden, funny.",
+   "count": 3,
+   "zh": "人撞人"
+  },
+  {
+   "name": "post",
+   "seconds": 0.55,
+   "often": "often",
+   "what": "Somebody slides into a marble pillar, a little dust comes down. Heavy, not painful.",
+   "zh": "撞柱子"
+  },
+  {
+   "name": "wall",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "Somebody slides into a panelled wall.",
+   "zh": "撞墙"
+  },
+  {
+   "name": "soft",
+   "seconds": 0.3,
+   "often": "sometimes",
+   "what": "Somebody lands on his cushion: nothing happened at all.",
+   "zh": "靠垫垫住了"
+  },
+  {
+   "name": "oh",
+   "seconds": 0.4,
+   "often": "very often",
+   "what": "A guest loses the floor: oh! Different people, surprised, rather pleased.",
+   "count": 3,
+   "zh": "滑出去"
+  },
+  {
+   "name": "hic",
+   "seconds": 0.25,
+   "often": "very often",
+   "what": "A hiccup, then a moment in which somebody remembers his bed. Different people.",
+   "count": 4,
+   "zh": "打嗝"
+  },
+  {
+   "name": "smash",
+   "seconds": 0.9,
+   "often": "sometimes",
+   "what": "One glass falls from the tray.",
+   "zh": "少一只杯子"
+  },
+  {
+   "name": "strike",
+   "seconds": 2.2,
+   "often": "when time is up",
+   "what": "The big clock strikes midnight.",
+   "zh": "钟响"
+  },
+  {
+   "name": "great",
+   "seconds": 1.9,
+   "often": "once in the game",
+   "what": "The largest carpet of the house is pulled out from under all the furniture.",
+   "zh": "最大的地毯"
+  },
+  {
+   "name": "lamp",
+   "seconds": 0.3,
+   "often": "end of a room",
+   "what": "A lamp is switched off. Quiet at last.",
+   "zh": "关灯"
+  },
+  {
+   "name": "bell",
+   "seconds": 0.8,
+   "often": "end of a room",
+   "what": "A small silver bell.",
+   "zh": "银铃"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.3,
+   "often": "end of a room",
+   "what": "A tip on the tray.",
+   "zh": "小费"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.4,
+   "often": "fifteen times",
+   "what": "Something useful is taken from the shelf.",
+   "zh": "买东西"
+  },
+  {
+   "name": "step",
+   "seconds": 0.15,
+   "often": "all the time, very quiet",
+   "what": "Good shoes on a polished floor.",
+   "count": 4,
+   "zh": "脚步"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "on every button",
+   "what": "A white glove on a small button.",
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.2,
+   "often": "now and then",
+   "what": "That will not do, sir.",
+   "zh": "不行"
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "en": {
+  "goal": "Send every guest home before midnight without touching anybody: roll out rugs, let them step on, pull.",
+  "steps": [
+   "Roll out a rug. It unrolls from your feet toward the nearest guest.",
+   "Wait at its end until they stand on it. The number over your head tells how many.",
+   "Pull. They slide away from you. The more slide together, the harder each one falls; walls, pillars and other guests help.",
+   "Whoever falls hard enough sits down, hiccups and goes home. Big ones and cushions need more.",
+   "If someone holds you for more than half a second, you dance a round and lose a glass. No glasses or midnight: the evening starts again with a little more time.",
+   "Tips buy better things in the pantry. A room emptied quickly gives a silver bell."
+  ],
+  "controls": [
+   {
+    "input": "Drag anywhere / arrow keys or WASD / left stick",
+    "does": "Walk"
+   },
+   {
+    "input": "Tap, or the big round button / Space / A",
+    "does": "Roll out a rug, or pull it when you stand at one of its ends"
+   },
+   {
+    "input": "Tap a rug on the right / 1, 2, 3 or X / X",
+    "does": "Choose the next rug"
+   },
+   {
+    "input": "Pause button / Esc / B",
+    "does": "Pause"
+   }
+  ],
+  "tips": [
+   "One more guest on the rug is worth more than a pillar in the right place.",
+   "With several doors walk in a circle first: they follow you and end up on one side.",
+   "A cushion guest hardly notices a soft fall. Send the whole queue with the runner."
+  ]
+ },
+ "ja": {
+  "goal": "零時までに、だれにも触れずに全員を帰す。敷物を敷き、乗ってもらい、引く。",
+  "steps": [
+   "敷物を敷く。足もとから、いちばん近いお客へ向かって広がる。",
+   "端に立って、乗るのを待つ。頭の上の数字が、乗っている人数。",
+   "引く。お客はあなたと反対へ滑る。一緒に滑る人が多いほどよく効き、壁や柱、ほかのお客も手伝ってくれる。",
+   "強く転んだお客は座りこみ、しゃっくりをして帰る。大きな方やクッション持ちは一度では足りない。",
+   "半秒あまりつかまると一曲踊らされ、グラスを一つ失う。グラスがなくなるか零時になると、少し長い時計でやり直し。",
+   "心づけで配膳室の道具がよくなる。早く空にした部屋には銀の鈴がつく。"
+  ],
+  "controls": [
+   {
+    "input": "画面をなぞる／矢印キーかWASD／左スティック",
+    "does": "歩く"
+   },
+   {
+    "input": "軽く押す、または右下の丸いボタン／スペース／Ａ",
+    "does": "敷物を敷く。端に立っていれば引く"
+   },
+   {
+    "input": "右の敷物を押す／1、2、3かＸ／Ｘ",
+    "does": "次に敷くものを選ぶ"
+   },
+   {
+    "input": "一時停止のボタン／Esc／Ｂ",
+    "does": "一時停止"
+   }
+  ],
+  "tips": [
+   "柱をねらうより、もう一人乗るのを待つほうが効く。",
+   "扉がいくつもある部屋では、まずぐるりと歩く。みんな後をついて来て、片側に集まる。",
+   "クッション持ちは軽く転んでも平気。廊下用で列ごと滑らせよう。"
+  ]
+ },
+ "zh": {
+  "goal": "钟敲十二点以前，不碰任何人，把客人全部送走：铺地毯，等他们踩上来，抽。",
+  "steps": [
+   "铺一卷地毯。它从你脚前朝最近的客人展开。",
+   "站在一头等人踩上来。头顶的数字是毯子上站了几位。",
+   "抽。人往你的反方向滑。一起滑的人越多，每个人摔得越重；墙、柱子和别的客人也帮忙。",
+   "摔得够重的客人坐下，打个嗝，回家去。大块头和抱靠垫的一次不够。",
+   "被搂住半秒多，就得陪跳一圈，少一只杯子。杯子没了或钟响了，这一晚重来，时间多给一点。",
+   "小费在储物间换好东西。清得快的屋子挂一只银铃。"
+  ],
+  "controls": [
+   {
+    "input": "在屏幕上拖动／方向键或 WASD／左摇杆",
+    "does": "走路"
+   },
+   {
+    "input": "轻点，或右下的圆按钮／空格／A",
+    "does": "铺地毯；站在毯子一头时是抽"
+   },
+   {
+    "input": "点右边的地毯／1、2、3 或 X／X",
+    "does": "换下一卷"
+   },
+   {
+    "input": "暂停键／Esc／B",
+    "does": "暂停"
+   }
+  ],
+  "tips": [
+   "多等一个人踩上来，比找准柱子管用。",
+   "门多的屋子先绕圈走，人都跟着你，就聚到一边了。",
+   "抱靠垫的轻轻摔一下不算数，用走廊毯把一整队送出去。"
+  ]
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "sign": {
+  "from": "lilita",
+  "to": "sign.ttf"
+ },
+ "sign-ja": {
+  "from": "rocknroll",
+  "to": "sign-ja.ttf",
+  "extra": "\u00d7+\uff0b"
+ },
+ "sign-zh": {
+  "from": "zcoolhuangyou",
+  "to": "sign-zh.ttf",
+  "extra": "\u00d7+"
+ },
+ "body": {
+  "from": "notosanssc",
+  "to": "body.ttf",
+  "weight": 600,
+  "extra": "\u00d7"
+ },
+ "body-ja": {
+  "from": "notosansjp",
+  "to": "body-ja.ttf",
+  "weight": 600,
+  "extra": "\u00d7"
+ }
+}
