@@ -20,7 +20,7 @@ function titleScene(ctx: Ctx): void {
   clear(ctx, 'title'); ctx.audio.music(null, { fade: 1 });
   s.pic('title', 0, 0, 0); alive(s, s.pic('granny', -262, -326, 3, 0.68), 1); alive(s, s.pic(hatOf(ctx) < 0 ? 'hero0' : heroPic(ctx), -30, -230, 3, 0.98)); alive(s, s.pic('kid', 232, -330, 3, 0.62), 2.4);
   const lines = t(W.title).split('\n'), size = [104, 104, 142][L];
-  lines.forEach((x, i) => { const a = s.print(0, 366 + ((lines.length - 1) / 2 - i) * size * 1.14, x, size, i ? '#c2412a' : INK, 5, 540); a.alpha = 0; void s.run(0.35, (k) => { a.alpha = k; a.scaleX = a.scaleY = 0.9 + 0.1 * easeOut(k); }, 0.2 + i * 0.4); });
+  lines.forEach((x, i) => { const a = s.print(0, 366 + ((lines.length - 1) / 2 - i) * size * 1.14, x, size, i ? '#c2412a' : INK, 5, 540); void s.run(0.3, (k) => { a.scaleX = a.scaleY = 0.94 + 0.06 * easeOut(k); }, i * 0.12); });
   s.text(0, 188, t(W.intro), 25, '#5e4456', 5, { width: 440, max: 3 });
   s.button(0, any ? -470 : -520, 460, 116, t(going ? W.goOn : any ? W.again : W.start), 6, 'start', () => { if (!going) keepWalk(ctx, newWalk()); ctx.goto('town'); }, { look: 'primary', size: 52, first: true });
   if (any) ([['book', 'book'], ['stall', 'ticket'], ['road', 'road']] as const).forEach(([k, icon], i) => s.button((i - 1) * 226, -584, 212, 88, t(W[k]), 6, k, () => ctx.goto(k), { icon: icon, stack: true, size: 25 }));
