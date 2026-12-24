@@ -201,7 +201,7 @@ export class Stage {
 
   // The stick or the arrow keys carry a frame from one thing to the next; one button presses it, one goes back.
   private walk(): void {
-    const { input } = this.ctx, st = input.stick('walk'), push = Math.hypot(st.x, st.y) > 0.6, fresh = push && !this.pushed, ok = input.pressed('use') || (input.pressed('try') && (this.menu || this.depth > 0));
+    const { input } = this.ctx, st = input.stick('walk'), push = Math.hypot(st.x, st.y) > 0.6, fresh = push && !this.pushed, ok = input.pressed('use') || (input.pressed('go') && (this.menu || this.depth > 0));
     this.pushed = push;
     this.spots = this.spots.filter((v) => v.face.alive);
     const open = this.spots.filter((v) => v.deep === this.depth && v.face.visible);
