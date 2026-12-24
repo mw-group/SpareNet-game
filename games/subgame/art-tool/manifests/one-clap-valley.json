@@ -1,0 +1,718 @@
+{
+  "style": "Style: an old travel notebook, soft graphite pencil lines and light watercolour washes on cream paper, visible paper grain, pigment gathering at the edges of a wash. Few quiet colours: cream paper, grass green, pale blue for everything that is sound, brick red, brass yellow, stone grey, warm grey-brown pencil. Friendly, calm, a little dry humour. No text, no letters, no numbers, no logo, no signature.",
+  "items": [
+    {
+      "name": "cover",
+      "file": "cover.png",
+      "size": [
+        1280,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "A small green valley between soft pencilled hills, seen from above at a slant, on a page of an old travel notebook. In the middle a round pale stone with the print of two clapping hands; four thin pale blue sound waves run away from it over the grass. In their way stand a round clay jar, a cut bamboo stem and a small brass bell on a wooden frame, each just struck, with a light ripple around it. At the edge a small shepherd in a straw hat and a wide cloak holds a hand behind the ear and smiles. Warm evening light."
+    },
+    {
+      "name": "valley",
+      "file": "assets/img/valley.png",
+      "size": [
+        1440,
+        2560
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "The play field of a portrait game, seen from straight above: one calm meadow in watercolour that fills the whole middle, very even and low in contrast because small things will stand on it, with faint tiny pencil crosses in a grid of 9 columns and 12 rows (the crosses are the corners of the cells; the field reaches from 2 to 98 percent of the width and from 13 to 84 percent of the height counted from the top). Above it a narrow strip of pale far hills and sky; below it, from 84 percent down, a strip of torn sand-coloured paper as a shelf. No objects."
+    },
+    {
+      "name": "opening",
+      "file": "assets/img/opening.png",
+      "size": [
+        1440,
+        2560
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "The first picture of a portrait game: a quiet valley, layer behind layer of pencilled hills washed in pale blue, blue-green and grass green, a pale sun behind the first hill in the upper right, small round trees, a pale path that winds from the lower edge up to the middle. The upper third is empty sky for a title, the middle is an open meadow. Very calm."
+    },
+    {
+      "name": "brook",
+      "file": "assets/img/brook.png",
+      "size": [
+        1480,
+        168
+      ],
+      "transparent": true,
+      "prompt": "A straight brook seen from straight above, running from the left edge to the right edge, clear blue watercolour with a few pencilled lines of current and grass at both banks. It must continue without a seam at both ends."
+    },
+    {
+      "name": "surf",
+      "file": "assets/img/surf.png",
+      "size": [
+        1440,
+        1880
+      ],
+      "transparent": true,
+      "prompt": "A frame of surf for a portrait play field seen from above: only along the four edges a narrow band of pale blue shallow water and white foam lines, the whole middle is empty and fully transparent."
+    },
+    {
+      "name": "jar",
+      "file": "assets/img/jar.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Single object, seen slightly from above, centred, fully inside the picture with a little room around it, soft watercolour shadow under it. A round-bellied clay jar with a narrow neck, brick red, one pale painted band around it."
+    },
+    {
+      "name": "bamboo",
+      "file": "assets/img/bamboo.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Single object, seen slightly from above, centred, fully inside the picture with a little room around it, soft watercolour shadow under it. An upright cut piece of green bamboo, open at the top, two rings and one small leaf at its side."
+    },
+    {
+      "name": "bell",
+      "file": "assets/img/bell.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Single object, seen slightly from above, centred, fully inside the picture with a little room around it, soft watercolour shadow under it. A small brass bell hanging in a little wooden frame."
+    },
+    {
+      "name": "back",
+      "file": "assets/img/back.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Single object, seen slightly from above, centred, fully inside the picture with a little room around it, soft watercolour shadow under it. A flat rounded grey stone with a dark carved arrow that turns back on itself (a U-turn arrow pointing to the left)."
+    },
+    {
+      "name": "slant",
+      "file": "assets/img/slant.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Single object, seen slightly from above, centred, fully inside the picture with a little room around it, soft watercolour shadow under it. A long flat grey stone slab lying diagonally from the lower left corner to the upper right corner, smooth, like a mirror for sound."
+    },
+    {
+      "name": "oldslant",
+      "file": "assets/img/oldslant.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Single object, seen slightly from above, centred, fully inside the picture with a little room around it, soft watercolour shadow under it. A long rough old rock lying diagonally from the lower left corner to the upper right corner, half sunk in the ground, with lichen, clearly older and heavier than a smooth slab."
+    },
+    {
+      "name": "fork",
+      "file": "assets/img/fork.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Single object, seen slightly from above, centred, fully inside the picture with a little room around it, soft watercolour shadow under it. A flat rounded grey stone with a dark carved line that goes straight up and a second one that branches off to the right."
+    },
+    {
+      "name": "puddle",
+      "file": "assets/img/puddle.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Single object, seen slightly from above, centred, fully inside the picture with a little room around it, soft watercolour shadow under it. A shallow oval puddle on grass seen from above, clear pale blue, two thin rings on the water."
+    },
+    {
+      "name": "frog",
+      "file": "assets/img/frog.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Single object, seen slightly from above, centred, fully inside the picture with a little room around it, soft watercolour shadow under it. A friendly round green frog sitting and looking at the viewer, mouth closed, asleep-calm."
+    },
+    {
+      "name": "frogsings",
+      "file": "assets/img/frogsings.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Single object, seen slightly from above, centred, fully inside the picture with a little room around it, soft watercolour shadow under it. The same friendly round green frog at the same place and size, mouth wide open, its throat blown up like a pale balloon."
+    },
+    {
+      "name": "moss",
+      "file": "assets/img/moss.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Single object, seen slightly from above, centred, fully inside the picture with a little room around it, soft watercolour shadow under it. A soft low cushion of dark green moss with a few tiny stalks."
+    },
+    {
+      "name": "stone",
+      "file": "assets/img/stone.png",
+      "size": [
+        336,
+        336
+      ],
+      "transparent": true,
+      "prompt": "Single object, seen slightly from above, centred, fully inside the picture with a little room around it, soft watercolour shadow under it. A round pale smooth stone with the soft print of two hands about to clap in its middle, skin-coloured."
+    },
+    {
+      "name": "wave",
+      "file": "assets/img/wave.png",
+      "size": [
+        216,
+        264
+      ],
+      "transparent": true,
+      "prompt": "One short curved front of a sound wave, moving to the upper edge: two thin parallel arcs in soft blue watercolour, the front one strong, the one behind fainter. Nothing else."
+    },
+    {
+      "name": "ripple",
+      "file": "assets/img/ripple.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "One thin soft blue watercolour ring, uneven like drawn with a wet brush, empty inside. Nothing else."
+    },
+    {
+      "name": "halo",
+      "file": "assets/img/halo.png",
+      "size": [
+        384,
+        384
+      ],
+      "transparent": true,
+      "prompt": "A soft round glow of pale warm yellow that fades to nothing at the edge. Nothing else."
+    },
+    {
+      "name": "aim",
+      "file": "assets/img/aim.png",
+      "size": [
+        304,
+        304
+      ],
+      "transparent": true,
+      "prompt": "Four small pencilled corner marks that frame an empty square. Nothing else."
+    },
+    {
+      "name": "foot",
+      "file": "assets/img/foot.png",
+      "size": [
+        88,
+        104
+      ],
+      "transparent": true,
+      "prompt": "One small brown footprint of a straw sandal, pointing up."
+    },
+    {
+      "name": "pebble",
+      "file": "assets/img/pebble.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "A small icon for a button, drawn with pencil and watercolour, clear at 40 pixels. One small smooth grey river pebble with a light spot, the money of the game."
+    },
+    {
+      "name": "clap",
+      "file": "assets/img/clap.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "A small icon for a button, drawn with pencil and watercolour, clear at 40 pixels. Two hands clapping, three short lines of sound above them."
+    },
+    {
+      "name": "ear",
+      "file": "assets/img/ear.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "A small icon for a button, drawn with pencil and watercolour, clear at 40 pixels. An ear, listening."
+    },
+    {
+      "name": "sack",
+      "file": "assets/img/sack.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "A small icon for a button, drawn with pencil and watercolour, clear at 40 pixels. A small tied cloth sack."
+    },
+    {
+      "name": "sign",
+      "file": "assets/img/sign.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "A small icon for a button, drawn with pencil and watercolour, clear at 40 pixels. A wooden signpost with one arrow board."
+    },
+    {
+      "name": "gate",
+      "file": "assets/img/gate.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "A small icon for a button, drawn with pencil and watercolour, clear at 40 pixels. A simple red wooden gate with two posts and two beams."
+    },
+    {
+      "name": "rest",
+      "file": "assets/img/rest.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "A small icon for a button, drawn with pencil and watercolour, clear at 40 pixels. Two short upright wooden pegs side by side, like a pause sign."
+    },
+    {
+      "name": "tag",
+      "file": "assets/img/tag.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "A small icon for a button, drawn with pencil and watercolour, clear at 40 pixels. A paper name tag with a string and two pencil lines."
+    },
+    {
+      "name": "clock",
+      "file": "assets/img/clock.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "A small icon for a button, drawn with pencil and watercolour, clear at 40 pixels. A round clock face with two hands and four marks, no numbers."
+    },
+    {
+      "name": "tick",
+      "file": "assets/img/tick.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "A small icon for a button, drawn with pencil and watercolour, clear at 40 pixels. A green pencilled check mark."
+    },
+    {
+      "name": "bin",
+      "file": "assets/img/bin.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "A small icon for a button, drawn with pencil and watercolour, clear at 40 pixels. A small wicker waste basket."
+    },
+    {
+      "name": "shoe",
+      "file": "assets/img/shoe.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "A small icon for a button, drawn with pencil and watercolour, clear at 40 pixels. A pair of brown footprints, walking."
+    },
+    {
+      "name": "dotD",
+      "file": "assets/img/dotD.png",
+      "size": [
+        108,
+        108
+      ],
+      "transparent": true,
+      "prompt": "One filled round watercolour dot in brick red with a thin pencil outline."
+    },
+    {
+      "name": "ringD",
+      "file": "assets/img/ringD.png",
+      "size": [
+        108,
+        108
+      ],
+      "transparent": true,
+      "prompt": "One empty round pencil ring, dashed, with a very faint brick red tint inside."
+    },
+    {
+      "name": "dotB",
+      "file": "assets/img/dotB.png",
+      "size": [
+        108,
+        108
+      ],
+      "transparent": true,
+      "prompt": "One filled round watercolour dot in bamboo green with a thin pencil outline."
+    },
+    {
+      "name": "ringB",
+      "file": "assets/img/ringB.png",
+      "size": [
+        108,
+        108
+      ],
+      "transparent": true,
+      "prompt": "One empty round pencil ring, dashed, with a very faint bamboo green tint inside."
+    },
+    {
+      "name": "dotL",
+      "file": "assets/img/dotL.png",
+      "size": [
+        108,
+        108
+      ],
+      "transparent": true,
+      "prompt": "One filled round watercolour dot in brass yellow with a thin pencil outline."
+    },
+    {
+      "name": "ringL",
+      "file": "assets/img/ringL.png",
+      "size": [
+        108,
+        108
+      ],
+      "transparent": true,
+      "prompt": "One empty round pencil ring, dashed, with a very faint brass yellow tint inside."
+    },
+    {
+      "name": "who-hob",
+      "file": "assets/img/who-hob.png",
+      "size": [
+        480,
+        576
+      ],
+      "transparent": true,
+      "prompt": "One small figure from the front, whole body, standing: a shepherd: beige cloak with a green hem, straw hat, long crook. The cloak hangs down to the ground like a bell, round simple face with small dot eyes, pink cheeks and a small smile. All figures of this set have the same scale, the same height of the ground line at the lower edge and the same way of drawing."
+    },
+    {
+      "name": "who-steps",
+      "file": "assets/img/who-steps.png",
+      "size": [
+        480,
+        576
+      ],
+      "transparent": true,
+      "prompt": "One small figure from the front, whole body, standing: a small old woman: mauve cloak, grey bun, walking stick. The cloak hangs down to the ground like a bell, round simple face with small dot eyes, pink cheeks and a small smile. All figures of this set have the same scale, the same height of the ground line at the lower edge and the same way of drawing."
+    },
+    {
+      "name": "who-grinder",
+      "file": "assets/img/who-grinder.png",
+      "size": [
+        480,
+        576
+      ],
+      "transparent": true,
+      "prompt": "One small figure from the front, whole body, standing: a knife grinder: slate blue cloak, dark cloth cap, short dark beard, a small knife in the hand. The cloak hangs down to the ground like a bell, round simple face with small dot eyes, pink cheeks and a small smile. All figures of this set have the same scale, the same height of the ground line at the lower edge and the same way of drawing."
+    },
+    {
+      "name": "who-ferry",
+      "file": "assets/img/who-ferry.png",
+      "size": [
+        480,
+        576
+      ],
+      "transparent": true,
+      "prompt": "One small figure from the front, whole body, standing: a ferryman: teal cloak, wide straw hat, long pole. The cloak hangs down to the ground like a bell, round simple face with small dot eyes, pink cheeks and a small smile. All figures of this set have the same scale, the same height of the ground line at the lower edge and the same way of drawing."
+    },
+    {
+      "name": "who-tofu",
+      "file": "assets/img/who-tofu.png",
+      "size": [
+        480,
+        576
+      ],
+      "transparent": true,
+      "prompt": "One small figure from the front, whole body, standing: a tofu seller: cream cloak with a blue hem, blue headband, a wooden box. The cloak hangs down to the ground like a bell, round simple face with small dot eyes, pink cheeks and a small smile. All figures of this set have the same scale, the same height of the ground line at the lower edge and the same way of drawing."
+    },
+    {
+      "name": "who-pupil",
+      "file": "assets/img/who-pupil.png",
+      "size": [
+        480,
+        576
+      ],
+      "transparent": true,
+      "prompt": "One small figure from the front, whole body, standing: a schoolboy: blue cloak, yellow cap, a small schoolbag. The cloak hangs down to the ground like a bell, round simple face with small dot eyes, pink cheeks and a small smile. All figures of this set have the same scale, the same height of the ground line at the lower edge and the same way of drawing."
+    },
+    {
+      "name": "who-bride",
+      "file": "assets/img/who-bride.png",
+      "size": [
+        480,
+        576
+      ],
+      "transparent": true,
+      "prompt": "One small figure from the front, whole body, standing: a bride on her way to the wedding: red cloak with a golden hem, white flowers in the hair, a folding fan. The cloak hangs down to the ground like a bell, round simple face with small dot eyes, pink cheeks and a small smile. All figures of this set have the same scale, the same height of the ground line at the lower edge and the same way of drawing."
+    },
+    {
+      "name": "who-limp",
+      "file": "assets/img/who-limp.png",
+      "size": [
+        480,
+        576
+      ],
+      "transparent": true,
+      "prompt": "One small figure from the front, whole body, standing: an old man with a stiff knee: brown cloak, cap, white beard, stick. The cloak hangs down to the ground like a bell, round simple face with small dot eyes, pink cheeks and a small smile. All figures of this set have the same scale, the same height of the ground line at the lower edge and the same way of drawing."
+    },
+    {
+      "name": "who-twins",
+      "file": "assets/img/who-twins.png",
+      "size": [
+        480,
+        576
+      ],
+      "transparent": true,
+      "prompt": "One small figure from the front, whole body, standing: two small children side by side, one in orange, one in green, hair in buns, holding hands. The cloak hangs down to the ground like a bell, round simple face with small dot eyes, pink cheeks and a small smile. All figures of this set have the same scale, the same height of the ground line at the lower edge and the same way of drawing."
+    },
+    {
+      "name": "who-rain",
+      "file": "assets/img/who-rain.png",
+      "size": [
+        480,
+        576
+      ],
+      "transparent": true,
+      "prompt": "One small figure from the front, whole body, standing: someone who hurries before the rain: straw cape and straw hat, a few drops around. The cloak hangs down to the ground like a bell, round simple face with small dot eyes, pink cheeks and a small smile. All figures of this set have the same scale, the same height of the ground line at the lower edge and the same way of drawing."
+    },
+    {
+      "name": "who-watch",
+      "file": "assets/img/who-watch.png",
+      "size": [
+        480,
+        576
+      ],
+      "transparent": true,
+      "prompt": "One small figure from the front, whole body, standing: a night watchman: dark blue cloak, cap, grey beard, a lit paper lantern. The cloak hangs down to the ground like a bell, round simple face with small dot eyes, pink cheeks and a small smile. All figures of this set have the same scale, the same height of the ground line at the lower edge and the same way of drawing."
+    },
+    {
+      "name": "who-doctor",
+      "file": "assets/img/who-doctor.png",
+      "size": [
+        480,
+        576
+      ],
+      "transparent": true,
+      "prompt": "One small figure from the front, whole body, standing: a slow country doctor: grey-green cloak, small glasses, a medicine box. The cloak hangs down to the ground like a bell, round simple face with small dot eyes, pink cheeks and a small smile. All figures of this set have the same scale, the same height of the ground line at the lower edge and the same way of drawing."
+    },
+    {
+      "name": "who-pond",
+      "file": "assets/img/who-pond.png",
+      "size": [
+        480,
+        576
+      ],
+      "transparent": true,
+      "prompt": "One small figure from the front, whole body, standing: the owner of a pond: sea-green cloak, straw hat, a lotus leaf as a parasol. The cloak hangs down to the ground like a bell, round simple face with small dot eyes, pink cheeks and a small smile. All figures of this set have the same scale, the same height of the ground line at the lower edge and the same way of drawing."
+    },
+    {
+      "name": "who-boat",
+      "file": "assets/img/who-boat.png",
+      "size": [
+        480,
+        576
+      ],
+      "transparent": true,
+      "prompt": "One small figure from the front, whole body, standing: a dragon-boat rower: orange-red cloak, headband, a paddle. The cloak hangs down to the ground like a bell, round simple face with small dot eyes, pink cheeks and a small smile. All figures of this set have the same scale, the same height of the ground line at the lower edge and the same way of drawing."
+    },
+    {
+      "name": "who-smith",
+      "file": "assets/img/who-smith.png",
+      "size": [
+        480,
+        576
+      ],
+      "transparent": true,
+      "prompt": "One small figure from the front, whole body, standing: a blacksmith: brown cloak, red headband, black beard, a hammer. The cloak hangs down to the ground like a bell, round simple face with small dot eyes, pink cheeks and a small smile. All figures of this set have the same scale, the same height of the ground line at the lower edge and the same way of drawing."
+    },
+    {
+      "name": "who-frogs",
+      "file": "assets/img/who-frogs.png",
+      "size": [
+        480,
+        576
+      ],
+      "transparent": true,
+      "prompt": "One small figure from the front, whole body, standing: a small child in a green frog hood, a little frog on the hand. The cloak hangs down to the ground like a bell, round simple face with small dot eyes, pink cheeks and a small smile. All figures of this set have the same scale, the same height of the ground line at the lower edge and the same way of drawing."
+    },
+    {
+      "name": "who-night",
+      "file": "assets/img/who-night.png",
+      "size": [
+        480,
+        576
+      ],
+      "transparent": true,
+      "prompt": "One small figure from the front, whole body, standing: a night guard: violet-grey cloak, simple old iron helmet, a ring of keys. The cloak hangs down to the ground like a bell, round simple face with small dot eyes, pink cheeks and a small smile. All figures of this set have the same scale, the same height of the ground line at the lower edge and the same way of drawing."
+    },
+    {
+      "name": "who-sheep",
+      "file": "assets/img/who-sheep.png",
+      "size": [
+        480,
+        576
+      ],
+      "transparent": true,
+      "prompt": "One small figure from the front, whole body, standing: a sleepless person: cream cloak, pale blue nightcap, a small toy sheep in the arm, half closed eyes. The cloak hangs down to the ground like a bell, round simple face with small dot eyes, pink cheeks and a small smile. All figures of this set have the same scale, the same height of the ground line at the lower edge and the same way of drawing."
+    },
+    {
+      "name": "who-dancer",
+      "file": "assets/img/who-dancer.png",
+      "size": [
+        480,
+        576
+      ],
+      "transparent": true,
+      "prompt": "One small figure from the front, whole body, standing: a dancer: rose cloak, flowers in the dark hair, a long ribbon. The cloak hangs down to the ground like a bell, round simple face with small dot eyes, pink cheeks and a small smile. All figures of this set have the same scale, the same height of the ground line at the lower edge and the same way of drawing."
+    },
+    {
+      "name": "who-teller",
+      "file": "assets/img/who-teller.png",
+      "size": [
+        480,
+        576
+      ],
+      "transparent": true,
+      "prompt": "One small figure from the front, whole body, standing: an old storyteller: wine-red cloak, dark cap, long white beard, a scroll. The cloak hangs down to the ground like a bell, round simple face with small dot eyes, pink cheeks and a small smile. All figures of this set have the same scale, the same height of the ground line at the lower edge and the same way of drawing."
+    },
+    {
+      "name": "who-passer",
+      "file": "assets/img/who-passer.png",
+      "size": [
+        480,
+        576
+      ],
+      "transparent": true,
+      "prompt": "One small figure from the front, whole body, standing: a wanderer: olive cloak, hat, a bundle on the back. The cloak hangs down to the ground like a bell, round simple face with small dot eyes, pink cheeks and a small smile. All figures of this set have the same scale, the same height of the ground line at the lower edge and the same way of drawing."
+    },
+    {
+      "name": "who-friend",
+      "file": "assets/img/who-friend.png",
+      "size": [
+        480,
+        576
+      ],
+      "transparent": true,
+      "prompt": "One small figure from the front, whole body, standing: a friend: blue cloak, scarf, a letter in the hand. The cloak hangs down to the ground like a bell, round simple face with small dot eyes, pink cheeks and a small smile. All figures of this set have the same scale, the same height of the ground line at the lower edge and the same way of drawing."
+    },
+    {
+      "name": "plate-main",
+      "file": "assets/img/plate-main.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "A wide button of terracotta red painted paper with slightly torn edges and one thin lighter line along the inside. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-side",
+      "file": "assets/img/plate-side.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "A wide button of cream paper with slightly torn edges and a thin pencil outline. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-slot",
+      "file": "assets/img/plate-slot.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "A small upright card of cream paper with rounded corners and a thin pencil outline. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-lit",
+      "file": "assets/img/plate-lit.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "The same small card of paper, in warm light yellow, as if light fell on it. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-paper",
+      "file": "assets/img/plate-paper.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "A large sheet of cream notebook paper with torn edges and a thin pencil outline. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-strip",
+      "file": "assets/img/plate-strip.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "A long narrow strip of almost white paper with torn ends, empty. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-bubble",
+      "file": "assets/img/plate-bubble.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "A wide speech bubble of almost white paper, hand-drawn outline, its small tip at the left edge. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-focus",
+      "file": "assets/img/plate-focus.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Only a frame: a golden watercolour line around an empty transparent middle, rounded corners. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-dark",
+      "file": "assets/img/plate-dark.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "A sheet of dark brown paper, plain. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    }
+  ]
+}

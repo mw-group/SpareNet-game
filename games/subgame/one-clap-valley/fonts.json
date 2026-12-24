@@ -1,0 +1,6 @@
+{
+  "title-ja": { "from": "yujiboku", "to": "fonts/title-ja.ttf", "files": ["words.ts", "main.ts", "play.ts"] },
+  "title-zh": { "from": "zhimangxing", "to": "fonts/title-zh.ttf", "files": ["words.ts", "main.ts", "play.ts"] },
+  "text": { "from": "lxgwwenkai", "to": "fonts/text.ttf" },
+  "number": { "from": "kaiseitokumin", "to": "fonts/number.ttf", "files": [], "extra": "×" }
+}

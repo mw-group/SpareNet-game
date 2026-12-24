@@ -1,0 +1,101 @@
+{
+  "title": "One Clap Valley",
+  "zh": "一声谷",
+  "game": "A quiet sandbox puzzle drawn in pencil and watercolour. In the middle of a valley lies a stone; one tap on it is one clap, and the sound of the clap walks off in four directions, one cell every eighth of a second. Clay jars, bamboo and bells in its way answer when it passes, stones turn it back or aside, a puddle slows it down, a frog calls it out again. Guests come and hum a rhythm; the player sets things out until one single clap plays it. Twenty guests, no clock, nobody can lose.",
+  "player": "Anybody from eight to eighty, with headphones or without. The ears do the work: after each clap one hears whether the second beat was too early. It must be a pleasure to hear the same small sounds many hundred times.",
+  "mood": "A still morning in a valley where somebody is always about to laugh.",
+  "music": [
+    {
+      "name": "wind",
+      "seconds": 60,
+      "what": "Not music: a very light wind over grass, far away, that runs behind everything and never asks for attention. It must leave all room for the clap, the jar, the bamboo and the bell, and have no beat and no notes, because the player listens for time.",
+      "zh": "背景的轻风"
+    }
+  ],
+  "effects": [
+    {
+      "name": "clap",
+      "seconds": 0.4,
+      "often": "about six times a minute",
+      "what": "One single clap of two dry hands, outdoors, short and clear, with just a breath of the valley behind it. The beginning of everything.",
+      "zh": "拍手"
+    },
+    {
+      "name": "D",
+      "seconds": 0.7,
+      "often": "up to eight times a second for a moment",
+      "what": "The sound passes a clay jar: low and round. It must begin at once (the first strong moment within 5 thousandths of a second), stay clear when three of them follow quickly, and not blur with the other two voices.",
+      "zh": "陶罐：咚"
+    },
+    {
+      "name": "B",
+      "seconds": 0.3,
+      "often": "up to eight times a second for a moment",
+      "what": "The sound passes a piece of bamboo: high, dry and short. Begins at once.",
+      "zh": "竹筒：嗒"
+    },
+    {
+      "name": "L",
+      "seconds": 1.7,
+      "often": "every few seconds",
+      "what": "The sound passes a small brass bell: thin, high and long, fading by itself. Begins at once, never sharp.",
+      "zh": "铜铃：叮"
+    },
+    {
+      "name": "pick",
+      "seconds": 0.12,
+      "often": "every few seconds",
+      "what": "A small thing is lifted from the grass or the shelf.",
+      "zh": "拿起"
+    },
+    {
+      "name": "drop",
+      "seconds": 0.18,
+      "often": "every few seconds",
+      "what": "It is set down on soft ground.",
+      "zh": "放下"
+    },
+    {
+      "name": "back",
+      "seconds": 0.2,
+      "often": "now and then",
+      "what": "It goes back into a cloth sack.",
+      "zh": "收回"
+    },
+    {
+      "name": "turn",
+      "seconds": 0.22,
+      "often": "now and then",
+      "what": "A flat stone is turned to the other side.",
+      "zh": "转斜石"
+    },
+    {
+      "name": "coin",
+      "seconds": 0.4,
+      "often": "every few minutes",
+      "what": "A few small pebbles change hands.",
+      "zh": "石子"
+    },
+    {
+      "name": "tap",
+      "seconds": 0.07,
+      "often": "on every button",
+      "what": "You touch a paper button.",
+      "zh": "按钮"
+    },
+    {
+      "name": "move",
+      "seconds": 0.05,
+      "often": "many times in a row with keys",
+      "what": "The frame moves on by one place. Hardly there.",
+      "zh": "选框移动"
+    },
+    {
+      "name": "no",
+      "seconds": 0.2,
+      "often": "seldom",
+      "what": "That does not go here. Kind, not a buzzer.",
+      "zh": "放不了"
+    }
+  ]
+}

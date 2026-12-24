@@ -1,0 +1,143 @@
+{
+  "en": {
+    "goal": "Set things out in the valley so that one single clap plays the rhythm a guest has hummed.",
+    "steps": [
+      "Tap the stone: the clap walks off in four directions, one cell per beat. A jar, a piece of bamboo or a bell in its way rings as it passes.",
+      "Farther away means later. Drag a thing one cell out and it rings one beat later.",
+      "The guest hums the rhythm he wants; it stands as empty rings on the strip of paper. Every ring that is hit fills with colour.",
+      "Any way of doing it is right. Only the rhythm counts, and nothing may ring too much.",
+      "For pebbles you get new things: stones that turn the sound back, aside or in two, a puddle that slows it, a frog that calls again, moss that swallows it.",
+      "After the first guests you can fill the twelve hours of the clock with valleys of your own; each one claps by itself on its hour."
+    ],
+    "controls": [
+      {
+        "input": "Drag",
+        "does": "Set a thing down, move it, put it back on the shelf"
+      },
+      {
+        "input": "Tap the stone, or Clap",
+        "does": "Clap"
+      },
+      {
+        "input": "Tap a slanted stone",
+        "does": "Turn it"
+      },
+      {
+        "input": "Hold a cell",
+        "does": "Hear only what sounds there"
+      },
+      {
+        "input": "Arrows, Space, X, Z",
+        "does": "Move, take and set down, turn, put back"
+      },
+      {
+        "input": "C, H, Esc",
+        "does": "Clap, hear the guest again, pause"
+      },
+      {
+        "input": "Gamepad: stick, A, X, Y, B, RB, Start",
+        "does": "Move, take, clap, turn, put back, hear again, pause"
+      }
+    ],
+    "tips": [
+      "A sound that is sent back rings the same jar twice.",
+      "Sound gets weaker with every four cells and with everything it touches; a frog gives it full breath again.",
+      "Stuck? For ten pebbles the guest tells you which beat is wrong, and nothing more.",
+      "Three guests wait at a time. Leave one and try another."
+    ]
+  },
+  "ja": {
+    "goal": "客が口ずさむ節を、手をひとつ打つだけで鳴らせるように、谷にものをならべましょう。",
+    "steps": [
+      "まん中の石をたたくと、音が四方へ歩きだします。一拍に一マス。通り道の壺、竹、鈴が、音の通ったときに鳴ります。",
+      "遠くに置くほど、おそく鳴ります。一マス外へずらせば一拍おそくなります。",
+      "客の節は、紙の上の空っぽの丸です。合った音の丸には色がつきます。",
+      "置きかたに決まりはありません。節が合い、よけいな音がなければ正解です。",
+      "小石で新しいものが買えます。音を返す石、曲げる石、分ける石、ゆっくりにする水たまり、もう一度さけぶ蛙、音をのみこむ苔。",
+      "最初の客を送りだすと、時計の十二の時刻に自分の谷を置けます。その時刻になると、谷がひとりで手を打ちます。"
+    ],
+    "controls": [
+      {
+        "input": "ドラッグ",
+        "does": "置く、動かす、棚にもどす"
+      },
+      {
+        "input": "石をタップ、または「打つ」",
+        "does": "手を打つ"
+      },
+      {
+        "input": "ななめの石をタップ",
+        "does": "向きを変える"
+      },
+      {
+        "input": "マスを長押し",
+        "does": "そこで鳴る音だけをきく"
+      },
+      {
+        "input": "矢印、スペース、X、Z",
+        "does": "移動、持つと置く、回す、しまう"
+      },
+      {
+        "input": "C、H、Esc",
+        "does": "打つ、もう一度きく、ひと休み"
+      },
+      {
+        "input": "ゲームパッド：スティック、A、X、Y、B、RB、Start",
+        "does": "移動、持つ、打つ、回す、しまう、もう一度きく、ひと休み"
+      }
+    ],
+    "tips": [
+      "返ってきた音は、同じ壺をもう一度鳴らします。",
+      "音は四マス進むごと、ものに触れるごとに弱くなります。蛙がいれば、また元気になります。",
+      "行きづまったら小石十個で道をきけます。教えてくれるのは、どの音がちがうかだけです。",
+      "客はいつも三人まで待っています。先にほかの人を手伝ってもかまいません。"
+    ]
+  },
+  "zh": {
+    "goal": "在山谷里摆东西，让你只拍一下手，就响出来客哼的那段节奏。",
+    "steps": [
+      "点中间的石头：声音往四个方向走，一拍走一格，路过陶罐、竹筒、铜铃，它们就响。",
+      "放得越远，响得越晚。往外挪一格，就晚一拍。",
+      "来客要的节奏，是纸条上那几个空圈。对上的那一声，圈里会涂上颜色。",
+      "怎么摆都行，只看节奏对不对，也不能多出一声。",
+      "石子可以换新东西：让声音掉头、拐弯、分成两路的石头，让它慢下来的水洼，替它再喊一遍的青蛙，把它吞掉的苔藓。",
+      "送走头几位来客，就能给钟面上的十二个整点摆自己的谷。到了那个钟点，它会自己拍一下。"
+    ],
+    "controls": [
+      {
+        "input": "拖动",
+        "does": "放下、挪动、拖回架子上收起来"
+      },
+      {
+        "input": "点石头，或点“拍手”",
+        "does": "拍手"
+      },
+      {
+        "input": "点斜石",
+        "does": "换个方向"
+      },
+      {
+        "input": "按住一格",
+        "does": "只听从那里响出来的声音"
+      },
+      {
+        "input": "方向键、空格、X、Z",
+        "does": "移动、拿起和放下、转向、收回"
+      },
+      {
+        "input": "C、H、Esc",
+        "does": "拍手、再听一遍、歇一会儿"
+      },
+      {
+        "input": "手柄：摇杆、A、X、Y、B、RB、Start",
+        "does": "移动、拿放、拍手、转向、收回、再听一遍、歇一会儿"
+      }
+    ],
+    "tips": [
+      "掉头回来的声音，会把同一只罐子再敲一遍。",
+      "声音每走四格、每碰一样东西，都会轻一点。青蛙能让它重新响亮。",
+      "想不出来，花十颗石子问路：来客只说哪一声不对，不说答案。",
+      "总有三位来客在等。先放下这一位，去帮别人也行。"
+    ]
+  }
+}
