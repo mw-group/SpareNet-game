@@ -1,0 +1,746 @@
+{
+ "style": "Night tea house in lacquer and gold: clean dark outlines (#2a1420, even, 4 px at 200 px size), smooth soft gradients, fine gold trim like maki-e. Palette: night blue #141a33, lacquer red #4a1626, gold #dcae52, cream #f7ecd0, celadon #8fb9a6, ember orange #ea6a37, ice blue #6fbbe6. Light comes from lanterns and the moon. No text, no numbers, no logo, no border. Original design.",
+ "items": [
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1200,
+    675
+   ],
+   "prompt": "Seen across a lacquer table at night: a hedgehog, a happy penguin in an orange scarf and a sleepy grey cat wait behind four round celadon cups seen from above, whose water runs from ember orange over amber and pale green to ice blue. Each cup has a ring of colour around it. Two paper lanterns, a round window with moon and pine branch. The table fills the lower half; the upper left is calm enough for a title.",
+   "transparent": false
+  },
+  {
+   "name": "bg-room",
+   "file": "assets/bg-room.png",
+   "size": [
+    760,
+    1440
+   ],
+   "prompt": "The quiet wall of a tea house at night, almost empty: deep blue above, dark plum below, a large round window at the upper right with moon and hills. Low contrast, since cups and words stand on it.",
+   "transparent": false
+  },
+  {
+   "name": "bg-title",
+   "file": "assets/bg-title.png",
+   "size": [
+    760,
+    1440
+   ],
+   "prompt": "The same wall with the round window in the middle of the upper half, moon, hills, a pine branch reaching in. The lower half is empty and dark.",
+   "transparent": false,
+   "ref": "assets/bg-room.png",
+   "refUse": "same room, same light"
+  },
+  {
+   "name": "bg-wood",
+   "file": "assets/bg-wood.png",
+   "size": [
+    760,
+    1440
+   ],
+   "prompt": "A night hillside in soft terraces with a full moon at the upper right, room for four columns and six rows of small trees. Very low contrast.",
+   "transparent": false,
+   "ref": "assets/bg-room.png",
+   "refUse": "same colours"
+  },
+  {
+   "name": "mat",
+   "file": "assets/mat.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "An empty place on a lacquer table: a faint round of fine gold spokes, seen from above.",
+   "transparent": true
+  },
+  {
+   "name": "mat-stove",
+   "file": "assets/mat-stove.png",
+   "size": [
+    212,
+    212
+   ],
+   "prompt": "A square charcoal stove let into the table, seen from above: dark iron, glowing coals round the edge.",
+   "transparent": true
+  },
+  {
+   "name": "mat-ice",
+   "file": "assets/mat-ice.png",
+   "size": [
+    212,
+    212
+   ],
+   "prompt": "A square slab of clear blue ice, seen from above, with fine cracks.",
+   "transparent": true
+  },
+  {
+   "name": "cup",
+   "file": "assets/cup.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "An empty celadon tea cup seen exactly from above, a thin gold line inside the rim; the inside, 132 px wide, stays plain because water is painted there.",
+   "transparent": true
+  },
+  {
+   "name": "cup-thick",
+   "file": "assets/cup-thick.png",
+   "size": [
+    210,
+    210
+   ],
+   "prompt": "The same cup in heavy black iron with small studs, seen exactly from above.",
+   "transparent": true,
+   "ref": "assets/cup.png",
+   "refUse": "same size and same inner circle"
+  },
+  {
+   "name": "swirl",
+   "file": "assets/swirl.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "Three pale curved streaks of water turning round a middle, seen from above.",
+   "transparent": true
+  },
+  {
+   "name": "steam",
+   "file": "assets/steam.png",
+   "size": [
+    44,
+    90
+   ],
+   "prompt": "One soft wisp of white steam.",
+   "transparent": true
+  },
+  {
+   "name": "aim",
+   "file": "assets/aim.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A thin glowing ring of pale gold, 180 px wide.",
+   "transparent": true
+  },
+  {
+   "name": "drop",
+   "file": "assets/drop.png",
+   "size": [
+    22,
+    30
+   ],
+   "prompt": "One drop of water.",
+   "transparent": true
+  },
+  {
+   "name": "lantern",
+   "file": "assets/lantern.png",
+   "size": [
+    124,
+    140
+   ],
+   "prompt": "A round paper lantern with black and gold caps, glowing; its middle is even and light because a number stands on it.",
+   "transparent": true
+  },
+  {
+   "name": "pot",
+   "file": "assets/pot.png",
+   "size": [
+    110,
+    90
+   ],
+   "prompt": "A small blue flower pot with a gold wave line.",
+   "transparent": true
+  },
+  {
+   "name": "flower-0",
+   "file": "assets/flower-0.png",
+   "size": [
+    60,
+    110
+   ],
+   "prompt": "One small salmon pink flower on a stem with two leaves, growing from the lower edge.",
+   "transparent": true
+  },
+  {
+   "name": "flower-1",
+   "file": "assets/flower-1.png",
+   "size": [
+    60,
+    110
+   ],
+   "prompt": "One small cream flower on a stem with two leaves, growing from the lower edge.",
+   "transparent": true
+  },
+  {
+   "name": "flower-2",
+   "file": "assets/flower-2.png",
+   "size": [
+    60,
+    110
+   ],
+   "prompt": "One small orange flower on a stem with two leaves, growing from the lower edge.",
+   "transparent": true
+  },
+  {
+   "name": "coin",
+   "file": "assets/coin.png",
+   "size": [
+    44,
+    44
+   ],
+   "prompt": "A small gold coin with a square hole, no signs on it.",
+   "transparent": true
+  },
+  {
+   "name": "i-pause",
+   "file": "assets/i-pause.png",
+   "size": [
+    44,
+    44
+   ],
+   "prompt": "Two thick upright cream bars.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "i-back",
+   "file": "assets/i-back.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A thick cream angle pointing left.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "i-next",
+   "file": "assets/i-next.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A thick cream angle pointing right.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "i-undo",
+   "file": "assets/i-undo.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A thick cream arrow bending back to the left.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "ladle",
+   "file": "assets/ladle.png",
+   "size": [
+    90,
+    90
+   ],
+   "prompt": "A bamboo ladle holding blue water.",
+   "transparent": true
+  },
+  {
+   "name": "slate",
+   "file": "assets/slate.png",
+   "size": [
+    90,
+    90
+   ],
+   "prompt": "A small slate in a wooden frame with a few chalk strokes, no readable signs.",
+   "transparent": true
+  },
+  {
+   "name": "tray",
+   "file": "assets/tray.png",
+   "size": [
+    90,
+    90
+   ],
+   "prompt": "Two small red lacquer trays, one behind the other.",
+   "transparent": true
+  },
+  {
+   "name": "ruler",
+   "file": "assets/ruler.png",
+   "size": [
+    90,
+    90
+   ],
+   "prompt": "A short bamboo ruler with tick marks, no digits.",
+   "transparent": true
+  },
+  {
+   "name": "shadow",
+   "file": "assets/shadow.png",
+   "size": [
+    90,
+    90
+   ],
+   "prompt": "Three round soft blue shadows of cups.",
+   "transparent": true
+  },
+  {
+   "name": "lock",
+   "file": "assets/lock.png",
+   "size": [
+    50,
+    56
+   ],
+   "prompt": "A small gold padlock.",
+   "transparent": true
+  },
+  {
+   "name": "glow",
+   "file": "assets/glow.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A soft round glow of warm light fading to nothing.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "hand",
+   "file": "assets/hand.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A simple cream hand with a pointing finger, dark outline.",
+   "transparent": true
+  },
+  {
+   "name": "guest-hedgehog",
+   "file": "assets/guest-hedgehog.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "Bust of a hedgehog with brown quills and a cream face, seen from the front, waiting calmly; cut off straight at the lower edge, where the table begins.",
+   "transparent": true
+  },
+  {
+   "name": "guest-hedgehog-glad",
+   "file": "assets/guest-hedgehog-glad.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "The same animal, delighted, eyes closed in arcs, mouth open.",
+   "transparent": true,
+   "ref": "assets/guest-hedgehog.png",
+   "refUse": "same animal, same outline, same place; only the face changes"
+  },
+  {
+   "name": "guest-hedgehog-hmm",
+   "file": "assets/guest-hedgehog-hmm.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "The same animal, not content yet: brows drawn together, small crooked mouth, friendly all the same.",
+   "transparent": true,
+   "ref": "assets/guest-hedgehog.png",
+   "refUse": "same animal, same outline, same place; only the face changes"
+  },
+  {
+   "name": "guest-lizard",
+   "file": "assets/guest-lizard.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "Bust of a green gecko with golden eyes and a very long orange tongue, seen from the front, waiting calmly; cut off straight at the lower edge, where the table begins.",
+   "transparent": true
+  },
+  {
+   "name": "guest-lizard-glad",
+   "file": "assets/guest-lizard-glad.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "The same animal, delighted, eyes closed in arcs, mouth open.",
+   "transparent": true,
+   "ref": "assets/guest-lizard.png",
+   "refUse": "same animal, same outline, same place; only the face changes"
+  },
+  {
+   "name": "guest-lizard-hmm",
+   "file": "assets/guest-lizard-hmm.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "The same animal, not content yet: brows drawn together, small crooked mouth, friendly all the same.",
+   "transparent": true,
+   "ref": "assets/guest-lizard.png",
+   "refUse": "same animal, same outline, same place; only the face changes"
+  },
+  {
+   "name": "guest-bear",
+   "file": "assets/guest-bear.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "Bust of a sleepy brown bear in a blue nightcap, seen from the front, waiting calmly; cut off straight at the lower edge, where the table begins.",
+   "transparent": true
+  },
+  {
+   "name": "guest-bear-glad",
+   "file": "assets/guest-bear-glad.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "The same animal, delighted, eyes closed in arcs, mouth open.",
+   "transparent": true,
+   "ref": "assets/guest-bear.png",
+   "refUse": "same animal, same outline, same place; only the face changes"
+  },
+  {
+   "name": "guest-bear-hmm",
+   "file": "assets/guest-bear-hmm.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "The same animal, not content yet: brows drawn together, small crooked mouth, friendly all the same.",
+   "transparent": true,
+   "ref": "assets/guest-bear.png",
+   "refUse": "same animal, same outline, same place; only the face changes"
+  },
+  {
+   "name": "guest-penguin",
+   "file": "assets/guest-penguin.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "Bust of a night-blue penguin in an orange scarf, seen from the front, waiting calmly; cut off straight at the lower edge, where the table begins.",
+   "transparent": true
+  },
+  {
+   "name": "guest-penguin-glad",
+   "file": "assets/guest-penguin-glad.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "The same animal, delighted, eyes closed in arcs, mouth open.",
+   "transparent": true,
+   "ref": "assets/guest-penguin.png",
+   "refUse": "same animal, same outline, same place; only the face changes"
+  },
+  {
+   "name": "guest-penguin-hmm",
+   "file": "assets/guest-penguin-hmm.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "The same animal, not content yet: brows drawn together, small crooked mouth, friendly all the same.",
+   "transparent": true,
+   "ref": "assets/guest-penguin.png",
+   "refUse": "same animal, same outline, same place; only the face changes"
+  },
+  {
+   "name": "guest-duck",
+   "file": "assets/guest-duck.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "Bust of a yellow duck with a small curl on her head, seen from the front, waiting calmly; cut off straight at the lower edge, where the table begins.",
+   "transparent": true
+  },
+  {
+   "name": "guest-duck-glad",
+   "file": "assets/guest-duck-glad.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "The same animal, delighted, eyes closed in arcs, mouth open.",
+   "transparent": true,
+   "ref": "assets/guest-duck.png",
+   "refUse": "same animal, same outline, same place; only the face changes"
+  },
+  {
+   "name": "guest-duck-hmm",
+   "file": "assets/guest-duck-hmm.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "The same animal, not content yet: brows drawn together, small crooked mouth, friendly all the same.",
+   "transparent": true,
+   "ref": "assets/guest-duck.png",
+   "refUse": "same animal, same outline, same place; only the face changes"
+  },
+  {
+   "name": "guest-drake",
+   "file": "assets/guest-drake.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "Bust of a teal drake in a small dark hat, seen from the front, waiting calmly; cut off straight at the lower edge, where the table begins.",
+   "transparent": true
+  },
+  {
+   "name": "guest-drake-glad",
+   "file": "assets/guest-drake-glad.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "The same animal, delighted, eyes closed in arcs, mouth open.",
+   "transparent": true,
+   "ref": "assets/guest-drake.png",
+   "refUse": "same animal, same outline, same place; only the face changes"
+  },
+  {
+   "name": "guest-drake-hmm",
+   "file": "assets/guest-drake-hmm.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "The same animal, not content yet: brows drawn together, small crooked mouth, friendly all the same.",
+   "transparent": true,
+   "ref": "assets/guest-drake.png",
+   "refUse": "same animal, same outline, same place; only the face changes"
+  },
+  {
+   "name": "guest-cat",
+   "file": "assets/guest-cat.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "Bust of a grey cat with closed eyes, seen from the front, waiting calmly; cut off straight at the lower edge, where the table begins.",
+   "transparent": true
+  },
+  {
+   "name": "guest-cat-glad",
+   "file": "assets/guest-cat-glad.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "The same animal, delighted, eyes closed in arcs, mouth open.",
+   "transparent": true,
+   "ref": "assets/guest-cat.png",
+   "refUse": "same animal, same outline, same place; only the face changes"
+  },
+  {
+   "name": "guest-cat-hmm",
+   "file": "assets/guest-cat-hmm.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "The same animal, not content yet: brows drawn together, small crooked mouth, friendly all the same.",
+   "transparent": true,
+   "ref": "assets/guest-cat.png",
+   "refUse": "same animal, same outline, same place; only the face changes"
+  },
+  {
+   "name": "guest-snail",
+   "file": "assets/guest-snail.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "Bust of a snail with a large spiral shell, seen from the front, waiting calmly; cut off straight at the lower edge, where the table begins.",
+   "transparent": true
+  },
+  {
+   "name": "guest-snail-glad",
+   "file": "assets/guest-snail-glad.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "The same animal, delighted, eyes closed in arcs, mouth open.",
+   "transparent": true,
+   "ref": "assets/guest-snail.png",
+   "refUse": "same animal, same outline, same place; only the face changes"
+  },
+  {
+   "name": "guest-snail-hmm",
+   "file": "assets/guest-snail-hmm.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "The same animal, not content yet: brows drawn together, small crooked mouth, friendly all the same.",
+   "transparent": true,
+   "ref": "assets/guest-snail.png",
+   "refUse": "same animal, same outline, same place; only the face changes"
+  },
+  {
+   "name": "guest-whale",
+   "file": "assets/guest-whale.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "Bust of a baby whale with a little spout of water, seen from the front, waiting calmly; cut off straight at the lower edge, where the table begins.",
+   "transparent": true
+  },
+  {
+   "name": "guest-whale-glad",
+   "file": "assets/guest-whale-glad.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "The same animal, delighted, eyes closed in arcs, mouth open.",
+   "transparent": true,
+   "ref": "assets/guest-whale.png",
+   "refUse": "same animal, same outline, same place; only the face changes"
+  },
+  {
+   "name": "guest-whale-hmm",
+   "file": "assets/guest-whale-hmm.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "The same animal, not content yet: brows drawn together, small crooked mouth, friendly all the same.",
+   "transparent": true,
+   "ref": "assets/guest-whale.png",
+   "refUse": "same animal, same outline, same place; only the face changes"
+  },
+  {
+   "name": "guest-otter",
+   "file": "assets/guest-otter.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "Bust of a brown otter with a folded cloth on the head, the host of the tea house, seen from the front, waiting calmly; cut off straight at the lower edge, where the table begins.",
+   "transparent": true
+  },
+  {
+   "name": "guest-otter-glad",
+   "file": "assets/guest-otter-glad.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "The same animal, delighted, eyes closed in arcs, mouth open.",
+   "transparent": true,
+   "ref": "assets/guest-otter.png",
+   "refUse": "same animal, same outline, same place; only the face changes"
+  },
+  {
+   "name": "guest-otter-hmm",
+   "file": "assets/guest-otter-hmm.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "The same animal, not content yet: brows drawn together, small crooked mouth, friendly all the same.",
+   "transparent": true,
+   "ref": "assets/guest-otter.png",
+   "refUse": "same animal, same outline, same place; only the face changes"
+  },
+  {
+   "name": "own-hedgehog",
+   "file": "assets/own-hedgehog.png",
+   "size": [
+    110,
+    110
+   ],
+   "prompt": "A handmade tea cup seen from the side, brown, with a band of small dots; it belongs to a regular guest.",
+   "transparent": true
+  },
+  {
+   "name": "own-lizard",
+   "file": "assets/own-lizard.png",
+   "size": [
+    110,
+    110
+   ],
+   "prompt": "A handmade tea cup seen from the side, green with orange dots, with a band of small dots; it belongs to a regular guest.",
+   "transparent": true
+  },
+  {
+   "name": "own-bear",
+   "file": "assets/own-bear.png",
+   "size": [
+    110,
+    110
+   ],
+   "prompt": "A handmade tea cup seen from the side, blue, with a band of small dots; it belongs to a regular guest.",
+   "transparent": true
+  },
+  {
+   "name": "own-penguin",
+   "file": "assets/own-penguin.png",
+   "size": [
+    110,
+    110
+   ],
+   "prompt": "A handmade tea cup seen from the side, orange, with a band of small dots; it belongs to a regular guest.",
+   "transparent": true
+  },
+  {
+   "name": "own-duck",
+   "file": "assets/own-duck.png",
+   "size": [
+    110,
+    110
+   ],
+   "prompt": "A handmade tea cup seen from the side, yellow with orange dots, with a band of small dots; it belongs to a regular guest.",
+   "transparent": true
+  },
+  {
+   "name": "own-cat",
+   "file": "assets/own-cat.png",
+   "size": [
+    110,
+    110
+   ],
+   "prompt": "A handmade tea cup seen from the side, lilac, with a band of small dots; it belongs to a regular guest.",
+   "transparent": true
+  },
+  {
+   "name": "own-snail",
+   "file": "assets/own-snail.png",
+   "size": [
+    110,
+    110
+   ],
+   "prompt": "A handmade tea cup seen from the side, terracotta, with a band of small dots; it belongs to a regular guest.",
+   "transparent": true
+  },
+  {
+   "name": "own-whale",
+   "file": "assets/own-whale.png",
+   "size": [
+    110,
+    110
+   ],
+   "prompt": "A handmade tea cup seen from the side, sea blue, with a band of small dots; it belongs to a regular guest.",
+   "transparent": true
+  }
+ ]
+}

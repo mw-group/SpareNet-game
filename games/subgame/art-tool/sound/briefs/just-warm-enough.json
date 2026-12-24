@@ -1,0 +1,124 @@
+{
+ "title": "Just Warm Enough",
+ "game": "A quiet puzzle in a small tea house at night. Pouring one cup into the next makes both their average; the order of pouring has to give exactly the degree a guest wants.",
+ "player": "Someone who looks at a table for a minute, pours once, thinks again, and takes it back without any loss.",
+ "mood": "Late evening, no hurry, a room where water is the loudest thing. Kind, a little dry.",
+ "music": [
+  {
+   "name": "night",
+   "seconds": 90,
+   "what": "The whole game. Company for long thinking at night in a tea house that is nearly empty: moon in the window, lanterns, somebody far away. Leaves much silence between its thoughts and never asks to hurry.",
+   "zh": "夜里的茶馆"
+  },
+  {
+   "name": "dawn",
+   "seconds": 50,
+   "what": "The ending. The last pot is empty, all guests sit together, it grows light outside, and one cup is left for the player.",
+   "zh": "天快亮了，这杯是你的"
+  }
+ ],
+ "effects": [
+  {
+   "name": "pour",
+   "seconds": 0.6,
+   "often": "every few seconds",
+   "what": "A small cup of water is poured into another. The most frequent sound, so round and never sharp; the game plays it higher for cold water and lower for hot, so that one can nearly hear the degree.",
+   "count": 2,
+   "zh": "倒水"
+  },
+  {
+   "name": "lift",
+   "seconds": 0.15,
+   "often": "often",
+   "what": "A cup leaves the lacquer table.",
+   "zh": "端起"
+  },
+  {
+   "name": "put",
+   "seconds": 0.15,
+   "often": "often",
+   "what": "A cup is set down.",
+   "count": 2,
+   "zh": "放下"
+  },
+  {
+   "name": "stove",
+   "seconds": 0.6,
+   "often": "now and then",
+   "what": "Water comes over hot coals: a short breath of heat.",
+   "zh": "炉上再热一点"
+  },
+  {
+   "name": "ice",
+   "seconds": 0.4,
+   "often": "now and then",
+   "what": "Warm water meets ice: small cracks.",
+   "zh": "冰上再凉一点"
+  },
+  {
+   "name": "gulp",
+   "seconds": 0.5,
+   "often": "when served",
+   "what": "A guest drinks it all, content.",
+   "count": 2,
+   "zh": "咕咚喝完"
+  },
+  {
+   "name": "push",
+   "seconds": 0.3,
+   "often": "when wrong",
+   "what": "The cup is gently pushed back across the table. Not a punishment.",
+   "zh": "杯子轻轻推回来"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.2,
+   "often": "now and then",
+   "what": "That does not go: too heavy or too far. Small and soft.",
+   "zh": "不行"
+  },
+  {
+   "name": "win",
+   "seconds": 1.4,
+   "often": "after a table",
+   "what": "Every guest has the right cup.",
+   "zh": "这桌都满意了"
+  },
+  {
+   "name": "grow",
+   "seconds": 1.0,
+   "often": "after a table",
+   "what": "The way of the water grows up as a little tree.",
+   "zh": "长成一棵小树"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.3,
+   "often": "after a table",
+   "what": "Tips are laid on the tray.",
+   "zh": "小费"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.9,
+   "often": "five times in the game",
+   "what": "Something new stands on the shelf.",
+   "zh": "茶架上多了一样"
+  },
+  {
+   "name": "page",
+   "seconds": 0.12,
+   "often": "often",
+   "what": "The choice moves on by one place.",
+   "zh": "换一格"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "on every button",
+   "what": "A small lacquer button.",
+   "zh": "按钮"
+  }
+ ],
+ "zh": "夜里的小茶馆：水声最响，别的都轻。"
+}
