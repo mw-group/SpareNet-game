@@ -23,7 +23,7 @@ export function playScene(ctx: Ctx, job?: Job): void {
   s.pic('bg-play', 0, 0, L.back); s.pic('street-' + look, 0, 320, L.back + 1);
 
   // ── Who stands where in the square ──
-  const cols = Math.ceil(n / 2), gap = Math.min(250, 1240 / cols), size = clamp(gap / 150, 0.8, 1.16), homes = p.men.map((_m, i): [number, number] => { const row = i % 2, k = i >> 1; return [(k - (cols - 1) / 2) * gap + (row ? 0.25 : -0.25) * gap, row ? -372 : -222]; });
+  const cols = Math.ceil(n / 2), gap = Math.min(250, 1240 / cols), size = clamp(gap / 122, 1, 1.42), homes = p.men.map((_m, i): [number, number] => { const row = i % 2, k = i >> 1; return [(k - (cols - 1) / 2) * gap + (row ? 0.25 : -0.25) * gap, row ? -376 : -232]; });
   const men = p.men.map((m, i) => new Figure(s, m, homes[i][0], homes[i][1], size, i));
   let chains: Chain[] = [], past: string[] = [], state: 'play' | 'sheet' | 'march' = 'play', asked = 0;
   if (p.first >= 0) chains.push([p.first]);
@@ -54,10 +54,10 @@ export function playScene(ctx: Ctx, job?: Job): void {
     const list = chains.filter((c) => c !== skip).sort((a, b) => Number(b[0] === p.first && p.first >= 0) - Number(a[0] === p.first && p.first >= 0) || Number(a[a.length - 1] === p.last && p.last >= 0) - Number(b[b.length - 1] === p.last && p.last >= 0)), all = list.reduce((k, c) => k + c.length, 0);
     /** Fills one or two rows; null when a pitch is too wide. */
     const fill = (pitch: number, rows: number): Chain[][] | null => { const out: Chain[][] = [[]]; let used = 0; for (const c of list) { const w = c.length * pitch + pitch * 0.55; if (used + w > WIDE + pitch * 0.55 && used) { if (out.length === rows) return null; out.push([]); used = 0; } if (w > WIDE + pitch * 0.55) return null; out[out.length - 1].push(c); used += w; } return out; };
-    let pitch = 112, rows: Chain[][] | null = null;
+    let pitch = Math.floor(clamp(1240 / n, 112, 150) / 2) * 2, rows: Chain[][] | null = null;
     for (; pitch > 60 && !(rows = fill(pitch, pitch > 84 ? 1 : 2)); pitch -= 2);
     rows ??= fill(60, 3) ?? [list];
-    const k = clamp(pitch / 92, 0.76, 1.02), two = rows.length > 1;
+    const k = clamp(pitch / 92, 0.8, 1.42), two = rows.length > 1;
     row = [];
     rows.forEach((r, j) => {
       const w = r.reduce((q, c) => q + c.length * pitch, 0) + (r.length - 1) * pitch * 0.55, y = two ? 104 - j * 134 : 38;
@@ -71,12 +71,12 @@ export function playScene(ctx: Ctx, job?: Job): void {
     signs = []; cuts.clear();
     for (const c of list) c.forEach((m, i) => {
       if (!i) return;
-      const a = row.find((q) => q.m === c[i - 1])!, b = row.find((q) => q.m === m)!, sign = s.pic('link-' + differ(p.men[c[i - 1]], p.men[m])[0], (a.x + b.x) / 2, a.y - 10, L.link, Math.min(0.92, pitch / 84));
+      const a = row.find((q) => q.m === c[i - 1])!, b = row.find((q) => q.m === m)!, sign = s.pic('link-' + differ(p.men[c[i - 1]], p.men[m])[0], (a.x + b.x) / 2, a.y - 10, L.link, Math.min(1.2, pitch / 90));
       sign.alpha = 0; void s.run(0.2, (q) => { if (sign.alive) sign.alpha = q; }, 0.22);
       signs.push(sign); cuts.set(sign, m);
     });
     // In a ring the two ends look for each other.
-    if (p.ring && list.length === 1 && list[0].length === n) for (const [m, d] of [[list[0][0], -1], [list[0][n - 1], 1]]) { const q = row.find((z) => z.m === m)!, a = s.pic(whole() ? 'link-' + differ(p.men[list[0][n - 1]], p.men[list[0][0]])[0] : 'gap', q.x + d * pitch * 0.5, q.y - 10, L.link, Math.min(0.92, pitch / 84)); signs.push(a); }
+    if (p.ring && list.length === 1 && list[0].length === n) for (const [m, d] of [[list[0][0], -1], [list[0][n - 1], 1]]) { const q = row.find((z) => z.m === m)!, a = s.pic(whole() ? 'link-' + differ(p.men[list[0][n - 1]], p.men[list[0][0]])[0] : 'gap', q.x + d * pitch * 0.5, q.y - 10, L.link, Math.min(1.2, pitch / 90)); signs.push(a); }
   };
   if (p.first >= 0) flags.push(s.pic('flag-first', 0, 0, L.men));
   if (p.last >= 0) flags.push(s.pic('flag-last', 0, 0, L.men));
