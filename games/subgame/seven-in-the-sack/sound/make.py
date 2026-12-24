@@ -11,7 +11,7 @@ def noise(n): return rng.standard_normal(n)
 def write(path, x, rate=SR):
     with wave.open(str(path), 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate); w.writeframes((x * 32767).astype('<i2').tobytes())
 def save(name, x, peak=0.6):
-    x = x.copy(); x[:20] *= np.linspace(0, 1, 20); k = min(len(x), int(0.02 * SR)); x[-k:] *= np.linspace(1, 0, k); x = band(x, 40, 9500)[::2]; write(OUT / f'{name}.wav', x / np.abs(x).max() * peak, SR // 2)
+    x = x.copy(); x[:20] *= np.linspace(0, 1, 20); k = min(len(x), int(0.02 * SR)); x[-k:] *= np.linspace(1, 0, k); x = band(np.concatenate([x, np.zeros(SR // 4)]), 40, 9500)[:len(x)]; x[-k:] *= np.linspace(1, 0, k); x = x[::2]; write(OUT / f'{name}.wav', x / np.abs(x).max() * peak, SR // 2)
 def N(m): return 440 * 2 ** ((m - 69) / 12)
 def put(x, at, y): k = int(at * SR); n = min(len(y), len(x) - k); x[k:k + n] += y[:n]
 def seq(sec, *notes): x = np.zeros(int(sec * SR)); [put(x, a, y) for a, y in notes]; return x
@@ -42,7 +42,7 @@ save('win', seq(1.9, *[(a, chip(m, d, 0.5)) for a, m, d in ((0, 67, .1), (.13, 7
 save('end', seq(5.2, *[(a, chip(m, d, 0.45, 0.5)) for a, m, d in ((0, 72, .3), (.4, 74, .3), (.8, 79, .6), (1.6, 76, .3), (2, 74, .3), (2.4, 72, .6), (3.2, 69, .3), (3.6, 74, .3), (4, 72, .9))], *[(a, tri(m, d, 0.7)) for a, m, d in ((0, 48, .7), (.8, 43, .7), (1.6, 45, .7), (2.4, 40, .7), (3.2, 41, .7), (4, 48, .9))], *[(a, pluck(m, 1.2, 0.4)) for a, m in ((0, 64), (.8, 67), (1.6, 64), (2.4, 60), (3.2, 65), (4, 64), (4.05, 67))]), 0.45)
 
 def finish(name, x, n, rate='72k', peak=0.6):
-    k = len(x) - n; x[:k] += x[n:]; x = band(x[:n], 40, 9000); tmp = f'/tmp/p10-{name}.wav'; write(tmp, x / np.abs(x).max() * peak); subprocess.run(['/opt/homebrew/bin/ffmpeg', '-y', '-loglevel', 'error', '-i', tmp, '-b:a', rate, str(OUT / f'{name}.mp3')], check=True)
+    k = len(x) - n; x[:k] += x[n:]; x = np.roll(band(x[:n], 40, 9000), int(0.06 * SR)); tmp = f'/tmp/p10-{name}.wav'; write(tmp, x / np.abs(x).max() * peak); subprocess.run(['/opt/homebrew/bin/ffmpeg', '-y', '-loglevel', 'error', '-i', tmp, '-b:a', rate, str(OUT / f'{name}.mp3')], check=True)
 def road():
     # A walking song in the scale of the mountains (no fourth, no seventh): a pulse lead, a triangle for the feet, a plucked string.
     B = 60 / 112; bars = 16; n = int(bars * 4 * B * SR); x = np.zeros(n + 2 * SR); root = [48, 48, 45, 45, 41, 41, 43, 43, 48, 48, 45, 45, 41, 43, 48, 48]

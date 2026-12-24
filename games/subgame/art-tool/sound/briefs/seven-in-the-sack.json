@@ -1,0 +1,184 @@
+{
+  "title": "Seven in the Sack",
+  "zh": "口袋里的七招",
+  "game": "A pedlar and the creatures of a mountain each carry a sack with seven moves. Both sacks lie open, both sides turn over one move at a time, and the player counts what is left.",
+  "player": "Anybody from eight up, on a phone or a computer, one fight takes half a minute, a road seven minutes.",
+  "mood": "A light walking song on a mountain, a little sly. Counting should feel calm; a big pounce that is over should feel like a breath out.",
+  "music": [
+    {
+      "name": "road",
+      "seconds": 34,
+      "what": "Walking on, curious, a small tune that keeps turning back to its beginning. Never tense. No seam.",
+      "zh": "边走边数的小曲"
+    },
+    {
+      "name": "camp",
+      "seconds": 26,
+      "what": "A quiet place where roads meet: wind, a pot of water, a few slow notes. No seam.",
+      "zh": "路口的风和锅里的水"
+    }
+  ],
+  "effects": [
+    {
+      "name": "tap",
+      "seconds": 0.05,
+      "often": "on every button",
+      "what": "A tiny dry tick.",
+      "zh": "按钮"
+    },
+    {
+      "name": "move",
+      "seconds": 0.04,
+      "often": "many times in a row",
+      "what": "The mark moves on.",
+      "zh": "换一样"
+    },
+    {
+      "name": "no",
+      "seconds": 0.3,
+      "often": "now and then",
+      "what": "Not possible. Kind.",
+      "zh": "不行"
+    },
+    {
+      "name": "lift",
+      "seconds": 0.2,
+      "often": "very often",
+      "what": "A patch of cloth is raised.",
+      "zh": "抬起一张"
+    },
+    {
+      "name": "flip",
+      "seconds": 0.2,
+      "often": "every turn",
+      "what": "A patch of cloth is turned over.",
+      "zh": "翻牌"
+    },
+    {
+      "name": "hit",
+      "seconds": 0.4,
+      "often": "every turn",
+      "what": "The blow goes through: crisp.",
+      "zh": "打中"
+    },
+    {
+      "name": "heavy",
+      "seconds": 0.7,
+      "often": "often",
+      "what": "A big blow goes through: crisp and deep.",
+      "zh": "重重打中"
+    },
+    {
+      "name": "block",
+      "seconds": 0.4,
+      "often": "often",
+      "what": "The blow is stopped: dull.",
+      "zh": "挡住"
+    },
+    {
+      "name": "snore",
+      "seconds": 1,
+      "often": "often",
+      "what": "It drew a nap: a small snore. One hears at once that the way was free.",
+      "zh": "呼噜"
+    },
+    {
+      "name": "ouch",
+      "seconds": 0.45,
+      "often": "every turn",
+      "what": "A small blow on the pedlar.",
+      "zh": "挨了一下"
+    },
+    {
+      "name": "big",
+      "seconds": 0.9,
+      "often": "now and then",
+      "what": "A pounce on the pedlar. Heavy, but round.",
+      "zh": "挨了一扑"
+    },
+    {
+      "name": "heal",
+      "seconds": 0.5,
+      "often": "often",
+      "what": "Life comes back.",
+      "zh": "回了命"
+    },
+    {
+      "name": "sting",
+      "seconds": 0.35,
+      "often": "now and then",
+      "what": "Thorns prick.",
+      "zh": "扎手"
+    },
+    {
+      "name": "miss",
+      "seconds": 0.4,
+      "often": "now and then",
+      "what": "Both miss.",
+      "zh": "谁也没碰着谁"
+    },
+    {
+      "name": "shuffle",
+      "seconds": 0.9,
+      "often": "three times a fight",
+      "what": "Moves tumble back into the sack and are laid out.",
+      "zh": "哗啦啦装袋"
+    },
+    {
+      "name": "swap",
+      "seconds": 0.5,
+      "often": "after every fight",
+      "what": "One goes in, one goes out.",
+      "zh": "换一张"
+    },
+    {
+      "name": "sit",
+      "seconds": 0.8,
+      "often": "after every fight",
+      "what": "It sits down and looks into its sack.",
+      "zh": "坐下了"
+    },
+    {
+      "name": "coins",
+      "seconds": 0.6,
+      "often": "after every fight",
+      "what": "A few coins.",
+      "zh": "几枚钱"
+    },
+    {
+      "name": "buy",
+      "seconds": 0.7,
+      "often": "now and then",
+      "what": "Something new is packed.",
+      "zh": "买下"
+    },
+    {
+      "name": "stamp",
+      "seconds": 0.5,
+      "often": "fourteen times in all",
+      "what": "A stamp comes down and glows a little.",
+      "zh": "盖章"
+    },
+    {
+      "name": "win",
+      "seconds": 1.9,
+      "often": "at the end of a road",
+      "what": "Through! Light feet.",
+      "zh": "走通了"
+    },
+    {
+      "name": "lose",
+      "seconds": 1.6,
+      "often": "now and then",
+      "what": "The sack is hung back over the shoulder. Not sad.",
+      "zh": "坐在路边"
+    },
+    {
+      "name": "end",
+      "seconds": 5.2,
+      "often": "once",
+      "what": "The whole song, slowly, for two.",
+      "zh": "结尾"
+    }
+  ]
+}

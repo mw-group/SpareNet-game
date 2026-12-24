@@ -1,0 +1,1129 @@
+{
+  "style": "Style: pixel art, every pixel a square of 4 by 4 units of the screen, no blur, no half pixels. Round chubby figures in three tones with a checkered edge between the tones, one dark line of one pixel (#1b2430) around each. Interface of indigo cloth and coloured patches with running stitches. Colours: indigo #2b4270, night blue #1f3054, thread #e9e4cf, rust #c04a30, straw #e8c265, bamboo #7fa650, teal #2f8579, plum #6b4a80. Warm and funny, nobody looks dangerous, no blood. No text, no letters, no numbers, no logo, no signature.",
+  "items": [
+    {
+      "name": "cover",
+      "file": "cover.png",
+      "size": [
+        1280,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "A small pedlar with a wide bamboo hat and a big blue dotted sack stands on a mountain path at noon, seven patches of cloth with little pictures (axe, shield, hammer, sword, sunrise, sand, two arrows) floating in an arc in front of him. Opposite him a big round tiger with a green sack looks at the patches and hides one paw behind its back. Between them, further back, a green frog and a small rat, each with a sack of its own, look on. Thatched huts on the left and on the right."
+    },
+    {
+      "name": "tuck-0",
+      "file": "assets/img/tuck-0.png",
+      "size": [
+        248,
+        232
+      ],
+      "transparent": true,
+      "prompt": "Full figure of a small pedlar, turned a little to the right: wide bamboo hat whose left corner is bent up, black hair, red scarf, orange coat, brown belt, dark trousers, no face (it is laid over by the game). On the back a big tied sack of cloth, blue with white dots. Feet two pixels above the lower edge."
+    },
+    {
+      "name": "bag-0",
+      "file": "assets/img/bag-0.png",
+      "size": [
+        88,
+        80
+      ],
+      "transparent": true,
+      "prompt": "A small tied sack of cloth, blue with white dots."
+    },
+    {
+      "name": "tuck-1",
+      "file": "assets/img/tuck-1.png",
+      "size": [
+        248,
+        232
+      ],
+      "transparent": true,
+      "prompt": "Full figure of a small pedlar, turned a little to the right: wide bamboo hat whose left corner is bent up, black hair, red scarf, orange coat, brown belt, dark trousers, no face (it is laid over by the game). On the back a big tied sack of cloth, red and cream squares. Feet two pixels above the lower edge."
+    },
+    {
+      "name": "bag-1",
+      "file": "assets/img/bag-1.png",
+      "size": [
+        88,
+        80
+      ],
+      "transparent": true,
+      "prompt": "A small tied sack of cloth, red and cream squares."
+    },
+    {
+      "name": "tuck-2",
+      "file": "assets/img/tuck-2.png",
+      "size": [
+        248,
+        232
+      ],
+      "transparent": true,
+      "prompt": "Full figure of a small pedlar, turned a little to the right: wide bamboo hat whose left corner is bent up, black hair, red scarf, orange coat, brown belt, dark trousers, no face (it is laid over by the game). On the back a big tied sack of cloth, green with cream waves. Feet two pixels above the lower edge."
+    },
+    {
+      "name": "bag-2",
+      "file": "assets/img/bag-2.png",
+      "size": [
+        88,
+        80
+      ],
+      "transparent": true,
+      "prompt": "A small tied sack of cloth, green with cream waves."
+    },
+    {
+      "name": "tuck-3",
+      "file": "assets/img/tuck-3.png",
+      "size": [
+        248,
+        232
+      ],
+      "transparent": true,
+      "prompt": "Full figure of a small pedlar, turned a little to the right: wide bamboo hat whose left corner is bent up, black hair, red scarf, orange coat, brown belt, dark trousers, no face (it is laid over by the game). On the back a big tied sack of cloth, violet with pink zigzag. Feet two pixels above the lower edge."
+    },
+    {
+      "name": "bag-3",
+      "file": "assets/img/bag-3.png",
+      "size": [
+        88,
+        80
+      ],
+      "transparent": true,
+      "prompt": "A small tied sack of cloth, violet with pink zigzag."
+    },
+    {
+      "name": "tuck-4",
+      "file": "assets/img/tuck-4.png",
+      "size": [
+        248,
+        232
+      ],
+      "transparent": true,
+      "prompt": "Full figure of a small pedlar, turned a little to the right: wide bamboo hat whose left corner is bent up, black hair, red scarf, orange coat, brown belt, dark trousers, no face (it is laid over by the game). On the back a big tied sack of cloth, straw yellow with brown stripes. Feet two pixels above the lower edge."
+    },
+    {
+      "name": "bag-4",
+      "file": "assets/img/bag-4.png",
+      "size": [
+        88,
+        80
+      ],
+      "transparent": true,
+      "prompt": "A small tied sack of cloth, straw yellow with brown stripes."
+    },
+    {
+      "name": "tuck-5",
+      "file": "assets/img/tuck-5.png",
+      "size": [
+        248,
+        232
+      ],
+      "transparent": true,
+      "prompt": "Full figure of a small pedlar, turned a little to the right: wide bamboo hat whose left corner is bent up, black hair, red scarf, orange coat, brown belt, dark trousers, no face (it is laid over by the game). On the back a big tied sack of cloth, night blue with yellow crosses. Feet two pixels above the lower edge."
+    },
+    {
+      "name": "bag-5",
+      "file": "assets/img/bag-5.png",
+      "size": [
+        88,
+        80
+      ],
+      "transparent": true,
+      "prompt": "A small tied sack of cloth, night blue with yellow crosses."
+    },
+    {
+      "name": "foe-0",
+      "file": "assets/img/foe-0.png",
+      "size": [
+        256,
+        232
+      ],
+      "transparent": true,
+      "prompt": "A sand-brown rat with big round ears, straw-yellow striped sack. Sitting or standing upright, seen from the front, chubby and friendly, WITHOUT eyes: they are laid over it by the game. The sack is behind it on the right."
+    },
+    {
+      "name": "foe-1",
+      "file": "assets/img/foe-1.png",
+      "size": [
+        256,
+        232
+      ],
+      "transparent": true,
+      "prompt": "A green turtle on all fours, head on the left, orange checked sack on the shell. Sitting or standing upright, seen from the front, chubby and friendly, WITHOUT eyes: they are laid over it by the game. The sack is behind it on the right."
+    },
+    {
+      "name": "foe-2",
+      "file": "assets/img/foe-2.png",
+      "size": [
+        256,
+        232
+      ],
+      "transparent": true,
+      "prompt": "A brown bear, dull green sack. Sitting or standing upright, seen from the front, chubby and friendly, WITHOUT eyes: they are laid over it by the game. The sack is behind it on the right."
+    },
+    {
+      "name": "foe-3",
+      "file": "assets/img/foe-3.png",
+      "size": [
+        256,
+        232
+      ],
+      "transparent": true,
+      "prompt": "An orange cat with long claws, blue sack. Sitting or standing upright, seen from the front, chubby and friendly, WITHOUT eyes: they are laid over it by the game. The sack is behind it on the right."
+    },
+    {
+      "name": "foe-4",
+      "file": "assets/img/foe-4.png",
+      "size": [
+        256,
+        232
+      ],
+      "transparent": true,
+      "prompt": "A light green frog with its tongue out, red sack. Sitting or standing upright, seen from the front, chubby and friendly, WITHOUT eyes: they are laid over it by the game. The sack is behind it on the right."
+    },
+    {
+      "name": "foe-5",
+      "file": "assets/img/foe-5.png",
+      "size": [
+        256,
+        232
+      ],
+      "transparent": true,
+      "prompt": "A chestnut in its green prickly shell, green sack. Sitting or standing upright, seen from the front, chubby and friendly, WITHOUT eyes: they are laid over it by the game. The sack is behind it on the right."
+    },
+    {
+      "name": "foe-6",
+      "file": "assets/img/foe-6.png",
+      "size": [
+        256,
+        232
+      ],
+      "transparent": true,
+      "prompt": "A grey wolf with a long snout, brown sack. Sitting or standing upright, seen from the front, chubby and friendly, WITHOUT eyes: they are laid over it by the game. The sack is behind it on the right."
+    },
+    {
+      "name": "foe-7",
+      "file": "assets/img/foe-7.png",
+      "size": [
+        256,
+        232
+      ],
+      "transparent": true,
+      "prompt": "A round orange tiger, dark green sack. Sitting or standing upright, seen from the front, chubby and friendly, WITHOUT eyes: they are laid over it by the game. The sack is behind it on the right."
+    },
+    {
+      "name": "foe-8",
+      "file": "assets/img/foe-8.png",
+      "size": [
+        256,
+        232
+      ],
+      "transparent": true,
+      "prompt": "A dark badger with a white stripe and long claws, orange sack. Sitting or standing upright, seen from the front, chubby and friendly, WITHOUT eyes: they are laid over it by the game. The sack is behind it on the right."
+    },
+    {
+      "name": "foe-9",
+      "file": "assets/img/foe-9.png",
+      "size": [
+        256,
+        232
+      ],
+      "transparent": true,
+      "prompt": "A turtle with two heads, violet sack. Sitting or standing upright, seen from the front, chubby and friendly, WITHOUT eyes: they are laid over it by the game. The sack is behind it on the right."
+    },
+    {
+      "name": "foe-10",
+      "file": "assets/img/foe-10.png",
+      "size": [
+        256,
+        232
+      ],
+      "transparent": true,
+      "prompt": "A night-blue cat, yellow sack. Sitting or standing upright, seen from the front, chubby and friendly, WITHOUT eyes: they are laid over it by the game. The sack is behind it on the right."
+    },
+    {
+      "name": "foe-11",
+      "file": "assets/img/foe-11.png",
+      "size": [
+        256,
+        232
+      ],
+      "transparent": true,
+      "prompt": "A bear sitting in a blue quilt, red sack. Sitting or standing upright, seen from the front, chubby and friendly, WITHOUT eyes: they are laid over it by the game. The sack is behind it on the right."
+    },
+    {
+      "name": "foe-12",
+      "file": "assets/img/foe-12.png",
+      "size": [
+        256,
+        232
+      ],
+      "transparent": true,
+      "prompt": "A yellow frog with its tongue out, teal sack. Sitting or standing upright, seen from the front, chubby and friendly, WITHOUT eyes: they are laid over it by the game. The sack is behind it on the right."
+    },
+    {
+      "name": "foe-13",
+      "file": "assets/img/foe-13.png",
+      "size": [
+        256,
+        232
+      ],
+      "transparent": true,
+      "prompt": "A chestnut with a shell of iron and rivets, brown sack. Sitting or standing upright, seen from the front, chubby and friendly, WITHOUT eyes: they are laid over it by the game. The sack is behind it on the right."
+    },
+    {
+      "name": "foe-14",
+      "file": "assets/img/foe-14.png",
+      "size": [
+        256,
+        232
+      ],
+      "transparent": true,
+      "prompt": "A brown wolf holding a wooden door knocker board, blue sack. Sitting or standing upright, seen from the front, chubby and friendly, WITHOUT eyes: they are laid over it by the game. The sack is behind it on the right."
+    },
+    {
+      "name": "foe-15",
+      "file": "assets/img/foe-15.png",
+      "size": [
+        256,
+        232
+      ],
+      "transparent": true,
+      "prompt": "A raccoon dog as a shopkeeper with straw hat and blue apron, red sack. Sitting or standing upright, seen from the front, chubby and friendly, WITHOUT eyes: they are laid over it by the game. The sack is behind it on the right."
+    },
+    {
+      "name": "foe-16",
+      "file": "assets/img/foe-16.png",
+      "size": [
+        256,
+        232
+      ],
+      "transparent": true,
+      "prompt": "A tanuki with a big white drum in front of its belly and one stick, violet sack. Sitting or standing upright, seen from the front, chubby and friendly, WITHOUT eyes: they are laid over it by the game. The sack is behind it on the right."
+    },
+    {
+      "name": "foe-17",
+      "file": "assets/img/foe-17.png",
+      "size": [
+        256,
+        232
+      ],
+      "transparent": true,
+      "prompt": "A blue-grey bear with a night cap, yellow sack. Sitting or standing upright, seen from the front, chubby and friendly, WITHOUT eyes: they are laid over it by the game. The sack is behind it on the right."
+    },
+    {
+      "name": "foe-18",
+      "file": "assets/img/foe-18.png",
+      "size": [
+        256,
+        232
+      ],
+      "transparent": true,
+      "prompt": "A white cat with four front paws, red checked sack. Sitting or standing upright, seen from the front, chubby and friendly, WITHOUT eyes: they are laid over it by the game. The sack is behind it on the right."
+    },
+    {
+      "name": "foe-19",
+      "file": "assets/img/foe-19.png",
+      "size": [
+        256,
+        232
+      ],
+      "transparent": true,
+      "prompt": "A teal frog sitting in a stone well, violet sack. Sitting or standing upright, seen from the front, chubby and friendly, WITHOUT eyes: they are laid over it by the game. The sack is behind it on the right."
+    },
+    {
+      "name": "foe-20",
+      "file": "assets/img/foe-20.png",
+      "size": [
+        256,
+        232
+      ],
+      "transparent": true,
+      "prompt": "A reddish chestnut leaving a trail of dust, night-blue sack. Sitting or standing upright, seen from the front, chubby and friendly, WITHOUT eyes: they are laid over it by the game. The sack is behind it on the right."
+    },
+    {
+      "name": "foe-21",
+      "file": "assets/img/foe-21.png",
+      "size": [
+        256,
+        232
+      ],
+      "transparent": true,
+      "prompt": "A dark wolf with a scar over one eye and a white collar, red sack. Sitting or standing upright, seen from the front, chubby and friendly, WITHOUT eyes: they are laid over it by the game. The sack is behind it on the right."
+    },
+    {
+      "name": "foe-22",
+      "file": "assets/img/foe-22.png",
+      "size": [
+        256,
+        232
+      ],
+      "transparent": true,
+      "prompt": "Two yellow tigers side by side in one body, blue checked sack. Sitting or standing upright, seen from the front, chubby and friendly, WITHOUT eyes: they are laid over it by the game. The sack is behind it on the right."
+    },
+    {
+      "name": "foe-23",
+      "file": "assets/img/foe-23.png",
+      "size": [
+        256,
+        232
+      ],
+      "transparent": true,
+      "prompt": "A king who is himself a huge sack sewn from seven different cloths, a cream coloured oval as face, a golden crown over the knot. Sitting or standing upright, seen from the front, chubby and friendly, WITHOUT eyes: they are laid over it by the game. The sack is behind it on the right."
+    },
+    {
+      "name": "look-ok",
+      "file": "assets/img/look-ok.png",
+      "size": [
+        96,
+        48
+      ],
+      "transparent": true,
+      "prompt": "Only eyes, nothing else: two black eyes with a white glint."
+    },
+    {
+      "name": "look-ok-s",
+      "file": "assets/img/look-ok-s.png",
+      "size": [
+        96,
+        48
+      ],
+      "transparent": true,
+      "prompt": "Only eyes, smaller and closer together, for a creature with two heads: two black eyes with a white glint."
+    },
+    {
+      "name": "look-act",
+      "file": "assets/img/look-act.png",
+      "size": [
+        96,
+        48
+      ],
+      "transparent": true,
+      "prompt": "Only eyes, nothing else: the same eyes with slanted brows."
+    },
+    {
+      "name": "look-act-s",
+      "file": "assets/img/look-act-s.png",
+      "size": [
+        96,
+        48
+      ],
+      "transparent": true,
+      "prompt": "Only eyes, smaller and closer together, for a creature with two heads: the same eyes with slanted brows."
+    },
+    {
+      "name": "look-ouch",
+      "file": "assets/img/look-ouch.png",
+      "size": [
+        96,
+        48
+      ],
+      "transparent": true,
+      "prompt": "Only eyes, nothing else: two pressed-together eyes like > <."
+    },
+    {
+      "name": "look-ouch-s",
+      "file": "assets/img/look-ouch-s.png",
+      "size": [
+        96,
+        48
+      ],
+      "transparent": true,
+      "prompt": "Only eyes, smaller and closer together, for a creature with two heads: two pressed-together eyes like > <."
+    },
+    {
+      "name": "look-nap",
+      "file": "assets/img/look-nap.png",
+      "size": [
+        96,
+        48
+      ],
+      "transparent": true,
+      "prompt": "Only eyes, nothing else: two closed eyes, short lines."
+    },
+    {
+      "name": "look-nap-s",
+      "file": "assets/img/look-nap-s.png",
+      "size": [
+        96,
+        48
+      ],
+      "transparent": true,
+      "prompt": "Only eyes, smaller and closer together, for a creature with two heads: two closed eyes, short lines."
+    },
+    {
+      "name": "mien-ok",
+      "file": "assets/img/mien-ok.png",
+      "size": [
+        96,
+        56
+      ],
+      "transparent": true,
+      "prompt": "Only a face, no head: two black eyes, pink cheeks, a small mouth."
+    },
+    {
+      "name": "mien-glad",
+      "file": "assets/img/mien-glad.png",
+      "size": [
+        96,
+        56
+      ],
+      "transparent": true,
+      "prompt": "Only a face, no head: eyes closed upwards, open laughing mouth."
+    },
+    {
+      "name": "mien-ouch",
+      "file": "assets/img/mien-ouch.png",
+      "size": [
+        96,
+        56
+      ],
+      "transparent": true,
+      "prompt": "Only a face, no head: eyes like > <, small open mouth."
+    },
+    {
+      "name": "mien-tired",
+      "file": "assets/img/mien-tired.png",
+      "size": [
+        96,
+        56
+      ],
+      "transparent": true,
+      "prompt": "Only a face, no head: heavy eyelids, a drop of sweat."
+    },
+    {
+      "name": "m-bare",
+      "file": "assets/img/m-bare.png",
+      "size": [
+        80,
+        80
+      ],
+      "transparent": true,
+      "prompt": "Icon of a move, clear at 26 pixels on a coloured cloth: an open hand."
+    },
+    {
+      "name": "m-chop",
+      "file": "assets/img/m-chop.png",
+      "size": [
+        80,
+        80
+      ],
+      "transparent": true,
+      "prompt": "Icon of a move, clear at 26 pixels on a coloured cloth: a wood axe."
+    },
+    {
+      "name": "m-shield",
+      "file": "assets/img/m-shield.png",
+      "size": [
+        80,
+        80
+      ],
+      "transparent": true,
+      "prompt": "Icon of a move, clear at 26 pixels on a coloured cloth: a round wooden shield."
+    },
+    {
+      "name": "m-heavy",
+      "file": "assets/img/m-heavy.png",
+      "size": [
+        80,
+        80
+      ],
+      "transparent": true,
+      "prompt": "Icon of a move, clear at 26 pixels on a coloured cloth: a smith hammer."
+    },
+    {
+      "name": "m-stab",
+      "file": "assets/img/m-stab.png",
+      "size": [
+        80,
+        80
+      ],
+      "transparent": true,
+      "prompt": "Icon of a move, clear at 26 pixels on a coloured cloth: a short sword pointing up right."
+    },
+    {
+      "name": "m-bash",
+      "file": "assets/img/m-bash.png",
+      "size": [
+        80,
+        80
+      ],
+      "transparent": true,
+      "prompt": "Icon of a move, clear at 26 pixels on a coloured cloth: a round shield pushing to the right with three speed lines."
+    },
+    {
+      "name": "m-breath",
+      "file": "assets/img/m-breath.png",
+      "size": [
+        80,
+        80
+      ],
+      "transparent": true,
+      "prompt": "Icon of a move, clear at 26 pixels on a coloured cloth: three curls of wind and a green plus."
+    },
+    {
+      "name": "m-guard",
+      "file": "assets/img/m-guard.png",
+      "size": [
+        80,
+        80
+      ],
+      "transparent": true,
+      "prompt": "Icon of a move, clear at 26 pixels on a coloured cloth: a teal paper charm with a white cross."
+    },
+    {
+      "name": "m-sand",
+      "file": "assets/img/m-sand.png",
+      "size": [
+        80,
+        80
+      ],
+      "transparent": true,
+      "prompt": "Icon of a move, clear at 26 pixels on a coloured cloth: a heap of sand with grains flying up."
+    },
+    {
+      "name": "m-double",
+      "file": "assets/img/m-double.png",
+      "size": [
+        80,
+        80
+      ],
+      "transparent": true,
+      "prompt": "Icon of a move, clear at 26 pixels on a coloured cloth: two crossed blades side by side."
+    },
+    {
+      "name": "m-dodge",
+      "file": "assets/img/m-dodge.png",
+      "size": [
+        80,
+        80
+      ],
+      "transparent": true,
+      "prompt": "Icon of a move, clear at 26 pixels on a coloured cloth: a small figure leaning away with speed lines."
+    },
+    {
+      "name": "m-counter",
+      "file": "assets/img/m-counter.png",
+      "size": [
+        80,
+        80
+      ],
+      "transparent": true,
+      "prompt": "Icon of a move, clear at 26 pixels on a coloured cloth: a red arrow to the right over a green arrow to the left."
+    },
+    {
+      "name": "m-gap",
+      "file": "assets/img/m-gap.png",
+      "size": [
+        80,
+        80
+      ],
+      "transparent": true,
+      "prompt": "Icon of a move, clear at 26 pixels on a coloured cloth: a dark gap with a thin blade in it."
+    },
+    {
+      "name": "m-first",
+      "file": "assets/img/m-first.png",
+      "size": [
+        80,
+        80
+      ],
+      "transparent": true,
+      "prompt": "Icon of a move, clear at 26 pixels on a coloured cloth: a sun rising over a green hill."
+    },
+    {
+      "name": "m-last",
+      "file": "assets/img/m-last.png",
+      "size": [
+        80,
+        80
+      ],
+      "transparent": true,
+      "prompt": "Icon of a move, clear at 26 pixels on a coloured cloth: five flat stones on top of each other."
+    },
+    {
+      "name": "m-reckless",
+      "file": "assets/img/m-reckless.png",
+      "size": [
+        80,
+        80
+      ],
+      "transparent": true,
+      "prompt": "Icon of a move, clear at 26 pixels on a coloured cloth: a flame."
+    },
+    {
+      "name": "m-grab",
+      "file": "assets/img/m-grab.png",
+      "size": [
+        80,
+        80
+      ],
+      "transparent": true,
+      "prompt": "Icon of a move, clear at 26 pixels on a coloured cloth: three claw marks."
+    },
+    {
+      "name": "m-bite",
+      "file": "assets/img/m-bite.png",
+      "size": [
+        80,
+        80
+      ],
+      "transparent": true,
+      "prompt": "Icon of a move, clear at 26 pixels on a coloured cloth: an open mouth full of teeth."
+    },
+    {
+      "name": "m-pounce",
+      "file": "assets/img/m-pounce.png",
+      "size": [
+        80,
+        80
+      ],
+      "transparent": true,
+      "prompt": "Icon of a move, clear at 26 pixels on a coloured cloth: a big paw from below."
+    },
+    {
+      "name": "m-claws",
+      "file": "assets/img/m-claws.png",
+      "size": [
+        80,
+        80
+      ],
+      "transparent": true,
+      "prompt": "Icon of a move, clear at 26 pixels on a coloured cloth: three double scratches in a row."
+    },
+    {
+      "name": "m-roar",
+      "file": "assets/img/m-roar.png",
+      "size": [
+        80,
+        80
+      ],
+      "transparent": true,
+      "prompt": "Icon of a move, clear at 26 pixels on a coloured cloth: a horn with sound waves."
+    },
+    {
+      "name": "m-curl",
+      "file": "assets/img/m-curl.png",
+      "size": [
+        80,
+        80
+      ],
+      "transparent": true,
+      "prompt": "Icon of a move, clear at 26 pixels on a coloured cloth: a rolled-up green shell."
+    },
+    {
+      "name": "m-lick",
+      "file": "assets/img/m-lick.png",
+      "size": [
+        80,
+        80
+      ],
+      "transparent": true,
+      "prompt": "Icon of a move, clear at 26 pixels on a coloured cloth: a tongue and a green plus."
+    },
+    {
+      "name": "m-thorns",
+      "file": "assets/img/m-thorns.png",
+      "size": [
+        80,
+        80
+      ],
+      "transparent": true,
+      "prompt": "Icon of a move, clear at 26 pixels on a coloured cloth: a prickly chestnut."
+    },
+    {
+      "name": "m-nap",
+      "file": "assets/img/m-nap.png",
+      "size": [
+        80,
+        80
+      ],
+      "transparent": true,
+      "prompt": "Icon of a move, clear at 26 pixels on a coloured cloth: three letters z, dark blue."
+    },
+    {
+      "name": "heart",
+      "file": "assets/img/heart.png",
+      "size": [
+        52,
+        48
+      ],
+      "transparent": true,
+      "prompt": "A red heart."
+    },
+    {
+      "name": "coin",
+      "file": "assets/img/coin.png",
+      "size": [
+        52,
+        52
+      ],
+      "transparent": true,
+      "prompt": "A gold coin with a square hole."
+    },
+    {
+      "name": "pause",
+      "file": "assets/img/pause.png",
+      "size": [
+        44,
+        44
+      ],
+      "transparent": true,
+      "prompt": "Two upright cream bars."
+    },
+    {
+      "name": "back",
+      "file": "assets/img/back.png",
+      "size": [
+        48,
+        44
+      ],
+      "transparent": true,
+      "prompt": "A cream arrow to the left."
+    },
+    {
+      "name": "lock",
+      "file": "assets/img/lock.png",
+      "size": [
+        48,
+        56
+      ],
+      "transparent": true,
+      "prompt": "A closed padlock, pale blue."
+    },
+    {
+      "name": "hand",
+      "file": "assets/img/hand.png",
+      "size": [
+        80,
+        88
+      ],
+      "transparent": true,
+      "prompt": "An open white hand with one pointing finger and a red cuff."
+    },
+    {
+      "name": "gone",
+      "file": "assets/img/gone.png",
+      "size": [
+        80,
+        80
+      ],
+      "transparent": true,
+      "prompt": "Five small dark blue dots in a row."
+    },
+    {
+      "name": "bowl",
+      "file": "assets/img/bowl.png",
+      "size": [
+        80,
+        72
+      ],
+      "transparent": true,
+      "prompt": "A red bowl with a heap of rice."
+    },
+    {
+      "name": "rack",
+      "file": "assets/img/rack.png",
+      "size": [
+        80,
+        72
+      ],
+      "transparent": true,
+      "prompt": "A wooden shelf with four small coloured boxes."
+    },
+    {
+      "name": "sacks",
+      "file": "assets/img/sacks.png",
+      "size": [
+        88,
+        80
+      ],
+      "transparent": true,
+      "prompt": "A blue sack."
+    },
+    {
+      "name": "arrow",
+      "file": "assets/img/arrow.png",
+      "size": [
+        56,
+        44
+      ],
+      "transparent": true,
+      "prompt": "A red arrow to the right."
+    },
+    {
+      "name": "stamp",
+      "file": "assets/img/stamp.png",
+      "size": [
+        104,
+        104
+      ],
+      "transparent": true,
+      "prompt": "A square red stamp frame, cream inside."
+    },
+    {
+      "name": "nostamp",
+      "file": "assets/img/nostamp.png",
+      "size": [
+        104,
+        104
+      ],
+      "transparent": true,
+      "prompt": "A dashed pale blue square, empty."
+    },
+    {
+      "name": "hit",
+      "file": "assets/img/hit.png",
+      "size": [
+        120,
+        120
+      ],
+      "transparent": true,
+      "prompt": "A yellow star of a blow."
+    },
+    {
+      "name": "wall",
+      "file": "assets/img/wall.png",
+      "size": [
+        120,
+        120
+      ],
+      "transparent": true,
+      "prompt": "Three broken pale rings: a blow that was stopped."
+    },
+    {
+      "name": "zz",
+      "file": "assets/img/zz.png",
+      "size": [
+        80,
+        72
+      ],
+      "transparent": true,
+      "prompt": "Three letters z."
+    },
+    {
+      "name": "shade",
+      "file": "assets/img/shade.png",
+      "size": [
+        160,
+        32
+      ],
+      "transparent": true,
+      "prompt": "A soft flat dark oval, only a shadow."
+    },
+    {
+      "name": "leaf",
+      "file": "assets/img/leaf.png",
+      "size": [
+        20,
+        12
+      ],
+      "transparent": true,
+      "prompt": "One bamboo leaf."
+    },
+    {
+      "name": "dust",
+      "file": "assets/img/dust.png",
+      "size": [
+        48,
+        36
+      ],
+      "transparent": true,
+      "prompt": "A small puff of dust."
+    },
+    {
+      "name": "land-0",
+      "file": "assets/img/land-0.png",
+      "size": [
+        720,
+        1280
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Upright scene on a mountain road: morning, blue-green sky, bamboo stems left and right, soft green mountains. A level strip of road from y 456 to y 540 of 1280 on which two figures stand (feet at y 488), below it the road winds down between grass. The lower half is often covered, keep it calm."
+    },
+    {
+      "name": "land-1",
+      "file": "assets/img/land-1.png",
+      "size": [
+        720,
+        1280
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Upright scene on a mountain road: late afternoon, orange sky with a big pale sun, two thatched huts, a field of grain. A level strip of road from y 456 to y 540 of 1280 on which two figures stand (feet at y 488), below it the road winds down between grass. The lower half is often covered, keep it calm."
+    },
+    {
+      "name": "land-2",
+      "file": "assets/img/land-2.png",
+      "size": [
+        720,
+        1280
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Upright scene on a mountain road: dusk, violet sky with stars and a crescent moon, dark pines. A level strip of road from y 456 to y 540 of 1280 on which two figures stand (feet at y 488), below it the road winds down between grass. The lower half is often covered, keep it calm."
+    },
+    {
+      "name": "plate-main",
+      "file": "assets/img/plate-main.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Rust red patch of cloth with a running stitch of light thread along the edge and a dark hard shadow below. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-side",
+      "file": "assets/img/plate-side.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Middle blue patch of cloth with a running stitch of light thread along the edge and a dark hard shadow below. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-paper",
+      "file": "assets/img/plate-paper.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Cream patch of cloth with a running stitch of light thread along the edge and a dark hard shadow below. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-strip",
+      "file": "assets/img/plate-strip.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Night blue patch of cloth with a running stitch of light thread along the edge and a dark hard shadow below. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-dark",
+      "file": "assets/img/plate-dark.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Dull dark blue patch of cloth with a running stitch of light thread along the edge and a dark hard shadow below. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-lit",
+      "file": "assets/img/plate-lit.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Straw yellow patch of cloth with a running stitch of light thread along the edge and a dark hard shadow below. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-strike",
+      "file": "assets/img/plate-strike.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Dark red patch of cloth with a running stitch of light thread along the edge and a dark hard shadow below. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-block",
+      "file": "assets/img/plate-block.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Olive green patch of cloth with a running stitch of light thread along the edge and a dark hard shadow below. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-nap",
+      "file": "assets/img/plate-nap.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pale moonlight blue patch of cloth with a running stitch of light thread along the edge and a dark hard shadow below. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-used",
+      "file": "assets/img/plate-used.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Very dark blue, hardly visible stitches patch of cloth with a running stitch of light thread along the edge and a dark hard shadow below. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-cut",
+      "file": "assets/img/plate-cut.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Rust red, a little darker patch of cloth with a running stitch of light thread along the edge and a dark hard shadow below. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-ward",
+      "file": "assets/img/plate-ward.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Teal patch of cloth with a running stitch of light thread along the edge and a dark hard shadow below. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-heal",
+      "file": "assets/img/plate-heal.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Leaf green patch of cloth with a running stitch of light thread along the edge and a dark hard shadow below. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-trick",
+      "file": "assets/img/plate-trick.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Violet patch of cloth with a running stitch of light thread along the edge and a dark hard shadow below. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-ground",
+      "file": "assets/img/plate-ground.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Indigo with white sashiko stitching all over patch of cloth with a running stitch of light thread along the edge and a dark hard shadow below. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-focus",
+      "file": "assets/img/plate-focus.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Only a yellow frame with a dark edge, empty and transparent inside. It will be cut in nine parts and stretched."
+    }
+  ]
+}

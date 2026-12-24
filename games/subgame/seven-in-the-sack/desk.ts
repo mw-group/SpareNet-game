@@ -39,7 +39,7 @@ export class Sheet {
   put(a: Actor): Actor { this.parts.push(a); return a; }
   pic(image: string, x: number, y: number, w: number, h = w, up = 1): Actor { return this.put(this.desk.ctx.world.spawn({ x, y, image, size: { width: w, height: h }, layer: this.layer + up })); }
   text(x: number, y: number, text: string, size: number, o: Letters & { up?: number; at?: 'left' | 'right' } = {}): Actor {
-    const { up, at, ...rest } = o; if (rest.width) { text = halve(text, size, rest.width); rest.width = even(text, size, rest.width); } const a = this.put(this.desk.ctx.world.spawn({ x, y, text: { text, size, font: this.desk.theme.font, color: this.desk.theme.ink, align: at ?? 'center', ...rest }, layer: this.layer + (up ?? 4) }));
+    const { up, at, ...rest } = o; if (rest.font === 'number') y -= Math.round(size * 0.15); /* its letters stand high */ if (rest.width) { text = halve(text, size, rest.width); rest.width = even(text, size, rest.width); } const a = this.put(this.desk.ctx.world.spawn({ x, y, text: { text, size, font: this.desk.theme.font, color: this.desk.theme.ink, align: at ?? 'center', ...rest }, layer: this.layer + (up ?? 4) }));
     // The engine measures a text once, when it is made; after a change the width is reckoned from its letters.
     const rough = (t: string): number => size * Math.max(...t.split('\n').map((l) => [...l].reduce((n, c) => n + (c > '\u2e80' ? 1 : c === ' ' ? 0.27 : /[.,:'/il]/.test(c) ? 0.34 : 0.59), 0)));
     let w = a.width || rough(text); const own = rough(text) ? w / rough(text) : 1, place = (): void => { a.x = at === 'left' ? x + w / 2 : at === 'right' ? x - w / 2 : x; };

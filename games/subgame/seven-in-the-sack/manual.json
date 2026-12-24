@@ -1,1 +1,152 @@
-{}
+{
+  "en": {
+    "goal": "Everybody on this mountain carries a sack with seven moves. You see all of theirs. Only the order is a secret.",
+    "steps": [
+      "Tap one of your seven moves: it rises, and under each move of the other side you read what you would lose and what it would lose.",
+      "Tap it again to play. The other side draws one of its own by chance.",
+      "Used moves are gone until all seven are used. Then both sacks are filled again, three rounds at most.",
+      "After a win you get some life back and may put one new move into the sack for an old one.",
+      "If you fall, you start again from the crossroads. The coins stay and buy more life, a better start and new moves."
+    ],
+    "controls": [
+      {
+        "input": "Tap a move, tap again",
+        "does": "Look at it, play it"
+      },
+      {
+        "input": "Push a move upwards",
+        "does": "Play it at once"
+      },
+      {
+        "input": "Mouse over a move, click",
+        "does": "Look at it, play it"
+      },
+      {
+        "input": "Arrow keys or W, A, S, D",
+        "does": "Choose a move"
+      },
+      {
+        "input": "Z, Enter or Space",
+        "does": "Play it"
+      },
+      {
+        "input": "X or Backspace",
+        "does": "Close a page"
+      },
+      {
+        "input": "Esc or P",
+        "does": "A short break"
+      },
+      {
+        "input": "Gamepad stick, A, B, Start",
+        "does": "The same with a gamepad"
+      }
+    ],
+    "tips": [
+      "When only naps are left, bring out the heaviest you have.",
+      "Keep Dodge for the last Pounce.",
+      "Every move you did not need gives one life back after the fight.",
+      "Before you change a move, look at the sack of the next one below."
+    ]
+  },
+  "ja": {
+    "goal": "この山では、みんな袋に七つの手を入れている。相手の手はぜんぶ見える。わからないのは、順番だけ。",
+    "steps": [
+      "自分の手をひとつ押すと持ちあがり、相手の手の下に、自分がへる分と相手がへる分が出ます。",
+      "もう一度押すと出します。相手は、袋からひとつ引きます。",
+      "使った手はもどりません。七つ使いきると、両方の袋がまたいっぱいに。三巡までです。",
+      "勝つと命がすこしもどり、新しい手をひとつ、古い手と替えられます。",
+      "倒れたら分かれ道から。お金はのこるので、命や出だしの手、新しい手を買えます。"
+    ],
+    "controls": [
+      {
+        "input": "手を押す、もう一度押す",
+        "does": "見る、出す"
+      },
+      {
+        "input": "手を上へはじく",
+        "does": "すぐ出す"
+      },
+      {
+        "input": "マウスをのせる、押す",
+        "does": "見る、出す"
+      },
+      {
+        "input": "矢印キー、W・A・S・D",
+        "does": "手を選ぶ"
+      },
+      {
+        "input": "Z、Enter、スペース",
+        "does": "出す"
+      },
+      {
+        "input": "X、Backspace",
+        "does": "ページを閉じる"
+      },
+      {
+        "input": "Esc、P",
+        "does": "ひと休み"
+      },
+      {
+        "input": "ゲームパッドのスティック、A・B・Start",
+        "does": "同じことができます"
+      }
+    ],
+    "tips": [
+      "残りが昼寝だけになったら、いちばん重い手を。",
+      "「かわす」は、さいごの「とびつく」まで取っておく。",
+      "使わずにすんだ手の数だけ、あとで命がもどる。",
+      "手を替える前に、下に出ている次の相手の袋を見よう。"
+    ]
+  },
+  "zh": {
+    "goal": "这座山上人人背着一只袋子，袋里七招。它的七招你全看得见，不知道的只有先后。",
+    "steps": [
+      "点一张自己的招，牌会抬起来，它的每张招底下写着你掉几点、它掉几点。",
+      "再点一下就出。它从自己袋里随便摸一张。",
+      "用掉的就没有了，七张用完两边一起装满，最多三轮。",
+      "打赢了回一点命，还能拿一张新招换掉一张旧的。",
+      "倒下就从路口再来，钱都留着，可以多吃一碗、换起手、买新招。"
+    ],
+    "controls": [
+      {
+        "input": "点一张招，再点一下",
+        "does": "看，出"
+      },
+      {
+        "input": "把招往上推",
+        "does": "直接出"
+      },
+      {
+        "input": "鼠标移上去，点",
+        "does": "看，出"
+      },
+      {
+        "input": "方向键或 W、A、S、D",
+        "does": "选招"
+      },
+      {
+        "input": "Z、回车、空格",
+        "does": "出"
+      },
+      {
+        "input": "X、退格",
+        "does": "关掉这一页"
+      },
+      {
+        "input": "Esc、P",
+        "does": "歇一会儿"
+      },
+      {
+        "input": "手柄摇杆、A、B、Start",
+        "does": "手柄上一样"
+      }
+    ],
+    "tips": [
+      "它袋里只剩睡觉时，把最重的拿出来。",
+      "“闪”留给它最后一扑。",
+      "没用掉的招，一张折一点命。",
+      "换招以前，看一眼下面那只的袋子。"
+    ]
+  }
+}
