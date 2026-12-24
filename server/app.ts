@@ -142,7 +142,7 @@ const GAME_COLUMNS = `g.*, u.name as creator, u.email as owner_email, (select co
 // What making one picture or sound again is likely to cost us, in millionths of a dollar: the most a picture can
 // cost, and a rough range for the one model call that writes a sound. Nothing here was measured yet.
 /** The steps of a first generation, as gen/pipeline.ts names them. */
-const FLOW_PARTS = ['plan', 'art', 'assets', 'code', 'build'];
+const FLOW_PARTS = ['plan', 'art', 'sound', 'code', 'build'];
 const REDO_COST = { image: 200_000, soundLow: 100_000, soundHigh: 400_000 };
 /** What a request asked to make again, read from the step it was written down with. */
 function redoOf(step: unknown): { kind: string; name: string; use: number | null } | null {
@@ -674,23 +674,29 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     const waits = main?.status === 'queued' && /^wait:/.test(String(main.step ?? '')) ? String(main.step).slice(5) : null;
     const soon = main?.status === 'running' && lastNote?.code === 'soon' && !mine.some((e) => e.step === 'flow' && e.code === 'go' && Number(e.id) > Number(lastNote.id)) ? JSON.parse(String(lastNote.data)) : null;
     // A step whose result is on the machine but which is not in the list of finished steps is out of date.
-    const has: Record<string, unknown> = { plan, art, assets, code: checked };
-    const stale = Array.isArray(finished) ? FLOW_PARTS.filter((p) => has[p] && !(finished as unknown[]).includes(p)) : [];
+    const has: Record<string, unknown> = { plan, art: art && (art.style || (Array.isArray(art.images) && art.images.length)), sound: art && Array.isArray(art.sounds) && art.sounds.length, code: checked };
+    // Games from before art and sound were steps of their own kept both under "assets".
+    const stands = Array.isArray(finished) ? [...(finished as unknown[]), ...((finished as unknown[]).includes('assets') ? ['art', 'sound'] : [])] : null;
+    const stale = stands ? FLOW_PARTS.filter((p) => has[p] && !stands.includes(p)) : [];
     const rows = (v: unknown) => (Array.isArray(v) ? (v.filter((x) => x && typeof x === 'object').slice(0, 40) as Row[]) : []);
     const music = art?.music && typeof art.music === 'object' ? (art.music as Row) : null;
+    const look = plan?.look && typeof plan.look === 'object' ? (plan.look as Row) : {};
     return json({
       game: publicGame(g),
       creditMicro: await balance(String(g.owner_id)),
       flow: { job: main?.id ?? null, auto: said('auto') ? JSON.parse(String(said('auto')!.data)).on !== false : true, wait: waits, soon: soon && { part: String(soon.part), leftMs: Math.max(0, Date.parse(String(soon.until)) - Date.parse(now)) }, stale,
-        notes: { plan: str(notes.plan, 2000), art: str(notes.art, 2000), code: str(notes.code, 2000) } },
+        notes: { plan: str(notes.plan, 2000), art: str(notes.art, 2000), sound: str(notes.sound, 2000), code: str(notes.code, 2000) } },
       jobs: jobs.map((j) => ({
         id: j.id, kind: j.kind, status: j.status, step: j.step, error: j.error, ask: j.ask ?? '', redo: redoOf(j.ask_step), costMicro: Math.ceil(Number(j.cost_micro) * markup), created: j.created_at, updated: j.updated_at,
         events: events.filter((e) => e.job_id === j.id && e.step !== 'flow').map((e) => ({ id: e.id, step: e.step, code: e.code, data: JSON.parse(String(e.data)), at: e.at })),
       })),
       // Only what a creator reads: the design in short, the list of pictures and sounds. Never the program.
       plan: plan && { title: plan.title, blurb: plan.blurb, loop: plan.loop, end: plan.end, score: plan.score, difficulty: plan.difficulty,
-        actions: rows(plan.actions).map((a) => ({ name: a.name, does: a.does })), scenes: rows(plan.scenes).map((s) => ({ name: s.name, what: s.what })) },
-      art: art && { style: art.style, view: art.view, palette: rows(art.palette).map((c) => ({ hex: c.hex, role: c.role })),
+        actions: rows(plan.actions).map((a) => ({ name: a.name, does: a.does })), scenes: rows(plan.scenes).map((s) => ({ name: s.name, what: s.what })),
+        // What the design asks to be made: the art, the sound and the program all start from this list.
+        pictures: rows(plan.pictures).map((i) => ({ class: i.class === 'ui' || i.class === 'fx' ? i.class : 'game', name: i.name, for: i.for })),
+        sounds: [...rows(plan.sounds), ...(plan.music && typeof plan.music === 'object' ? [plan.music as Row] : [])].map((x) => ({ name: x.name, for: x.for })) },
+      art: art && { style: art.style, view: art.view || look.view, palette: rows(rows(art.palette).length ? art.palette : look.palette).map((c) => ({ hex: c.hex, role: c.role })),
         images: rows(art.images).map((i) => ({ class: i.class === 'ui' || i.class === 'fx' ? i.class : 'game', name: i.name, for: i.for, prompt: i.prompt })), sounds: rows(art.sounds).map((s) => ({ name: s.name, for: s.for, prompt: s.prompt })),
         music: music && { name: music.name, for: music.for, prompt: music.prompt } },
       // `placeholder`: the real one could not be made and a plain stand-in is in its place.
@@ -784,11 +790,10 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     return json({ ok: true, job: job.id });
   }
   // How the first generation moves from step to step. "auto" switches going on by itself on or off; "pause" stops
-  // before the step that was just announced; "go" starts the step it waits before, or, with `from`, a later one:
-  // the steps before that one are then taken as they are.
+  // before the step that was just announced; "go" starts what it waits before.
   if ((m = match('POST', /^\/api\/studio\/games\/([a-z0-9-]+)\/flow$/))) {
     const u = creator();
-    const id = m[1], b = await body(req), what = str(b.do, 10), from = str(b.from, 10);
+    const id = m[1], b = await body(req), what = str(b.do, 10);
     need(await db.get(`select 1 as x from games where id = ? and owner_id = ?`, id, u.id), 404, 'no_game', 'This game does not exist.');
     const job = await db.get(`select id, status, step from jobs where game_id = ? and kind = 'generate' order by id limit 1`, id);
     need(job, 404, 'no_job', 'This game has no generation.');
@@ -798,19 +803,18 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     else if (what === 'pause') { need(job.status === 'running', 409, 'not_running', 'Nothing is running that could be stopped.'); await note('pause', {}); }
     else if (what === 'go') {
       need(waiting || job.status === 'running', 409, 'not_waiting', 'This generation is not waiting.');
-      need(!from || (waiting && FLOW_PARTS.includes(from) && from !== 'plan'), 400, 'bad_part', 'This step cannot be started from.');
       need(await balance(u.id) > 0, 402, 'no_credit', 'Your creation credit is used up.');
-      await note('go', from ? { from } : {});
+      await note('go', {});
       if (waiting) await db.run(`update jobs set step = null, updated_at = ? where id = ? and status = 'queued'`, now, job.id);
     } else need(false, 400, 'bad_request', 'Unknown request.');
     return json({ ok: true });
   }
   // One step of the first generation made again, with words the creator adds to it. Only that step is made;
-  // the steps after it are out of date from then on, and the generation waits for the creator before them.
+  // what is made from it is out of date from then on, and the generation waits for the creator before that.
   if ((m = match('POST', /^\/api\/studio\/games\/([a-z0-9-]+)\/rerun$/))) {
     const u = creator();
     const id = m[1], b = await body(req), part = str(b.part, 10), words = str(b.note, 2000);
-    need(['plan', 'art', 'code', 'build'].includes(part), 400, 'bad_part', 'This step cannot be made again.');
+    need(FLOW_PARTS.includes(part), 400, 'bad_part', 'This step cannot be made again.');
     need(await db.get(`select 1 as x from games where id = ? and owner_id = ?`, id, u.id), 404, 'no_game', 'This game does not exist.');
     const job = await db.get(`select id, status, step from jobs where game_id = ? and kind = 'generate' order by id limit 1`, id);
     need(job, 404, 'no_job', 'This game has no generation.');
