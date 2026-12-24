@@ -57,6 +57,8 @@ export function fit(street: Street, hit: number, noise: number, f: number, n = 2
 }
 
 // ───────── the twenty streets ─────────
+/** From the tenth street on a few knocks more than the sum says: real hands waste some between two windows. */
+const SPARE = 3;
 /** rows x columns, bell, arms, few enough for the whistle, windows from the top. */
 const ROWS: [number, number, number, number, string][] = [
   [2, 9, 24, 23, '6 6 4 4/6 4 5 4'], [2, 13, 40, 35, '8 5 8 6 5/8 5 8 8 7'], [2, 15, 46, 43, '5 7 7 7 6 L7/8 8 8 5 5 6'], [3, 18, 55, 52, '6 D27 7 5 8/6 7 9 5 8/6 8 7 8 6'],
@@ -66,7 +68,7 @@ const ROWS: [number, number, number, number, string][] = [
   [4, 31, 102, 97, '16 L13 15 10 14 11 17/13 12 17 14 13 17 17/12 L15 15 11 16 17 11/D51 17 15 13 D51 D51 10'], [4, 22, 67, 63, 'B12 18 14 13 18 18 14/13 14 14 16 L16 18 14/13 18 12 L18 16 17 14/B12 10 12 14 12 16 B12'], [4, 30, 93, 90, 'L10 13 13 15 11 15 D54 13/-- 18 16 L10 18 11 13 11/L17 16 -- 17 -- 15 12 17/15 12 18 18 -- 12 D54 12'], [4, 27, 88, 84, '12 19 12 19 15 -- -- B12/D57 14 18 14 L19 17 15 15/13 15 D57 18 L12 L12 15 --/16 14 12 13 13 11 -- B12'],
 ];
 export function read(text: string): Street { const rows = text.split('/').map((q) => q.split(' ')), all = rows.flat(); return { r: rows.length, c: rows[0].length, k: all.map((q) => (q === '--' ? 1e9 : Number(q.replace(/\D/g, '')))), t: all.map((q) => (q === '--' ? '_' : /^[DLB]/.test(q) ? (q[0] as Kind) : '.')) }; }
-export const LEVELS: Level[] = ROWS.map(([, bell, arm, gold, text], i) => ({ street: read(text), bell: bell, arm: arm, gold: gold, hit: HITS[i >> 2], noise: NOISES[i >> 2] }));
+export const LEVELS: Level[] = ROWS.map(([, bell, arm, gold, text], i) => ({ street: read(text), bell: bell, arm: arm + (i > 8 ? SPARE : 0), gold: gold, hit: HITS[i >> 2], noise: NOISES[i >> 2] }));
 
 // ───────── streets by number ─────────
 export interface Plan { r: number; c: number; lo: number; hi: number; deep?: number; loud?: number; baby?: number; empty?: number }
