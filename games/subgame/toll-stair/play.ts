@@ -25,7 +25,7 @@ export class Climb {
     s.steer = false;
     this.wall = s.pic(art.get('wall-0'), 0, 0, L.back);
     s.plate('note', 0, -104, 672, 50, L.hud); this.bar = [s.box(0, -104, 654, 32, C.red, L.hud + 2, 3)]; this.ghost = s.box(0, -104, 10, 32, C.ink, L.hud + 3, 2); this.ghost.visible = false; this.ghost.alpha = 0.45;
-    this.barNum = s.sign(0, -103, '', 32, C.paper, L.hud + 4, { line: C.ink, width: 6 });
+    s.box(0, -104, 654, 32, C.ink, L.hud + 1, 3); this.barNum = s.text(0, -103, '', 30, C.paper, L.hud + 4);
     this.lamp = s.pic(art.get('spot'), 0, 0, L.card - 1); this.lamp.visible = false; this.finger = s.pic(art.get('finger'), 0, 0, L.talk + 6); this.finger.visible = false;
     s.button({ x: 312, y: 590, w: 72, h: 70, icon: art.get('pause'), iconSize: 38, layer: L.hud, tag: 'pause', go: () => this.pause() });
     s.onGround = (x, y) => this.press(x, y);
@@ -54,11 +54,11 @@ export class Climb {
   private async floor(): Promise<void> {
     const { s, trip } = this, { art } = s; this.state = 'busy'; if (!trip.fight) trip.from = trip.hp; this.keep(); this.scenery(); s.ctx.audio.music(this.depth > 4 ? 'deep' : 'stairs', { volume: 0.38, fade: 3 });
     for (const b of this.bodies) this.drop(b); this.bodies = [];
-    this.f = trip.fight ? copy(trip.fight) : begin(this.kind, trip.cards, trip.hp, trip.max); trip.hp = this.f.hp; this.row(this.f.cards, true);
+    this.f = trip.fight ? copy(trip.fight) : begin(this.kind, this.lesson && !trip.floor ? this.few(trip.cards) : trip.cards, trip.hp, trip.max); trip.hp = this.f.hp; this.row(this.f.cards, true);
     const n = this.f.foes.length, k = [1.02, 0.78, 0.6, 0.5][n - 1], gap = [0, 300, 220, 166][n - 1];
     for (const a of s.tag(0, 510, s.line(FOES[this.kind]), 32, L.hud, 'note', 520)) this.head.add(a);
     this.f.foes.forEach((o, i) => {
-      const x = (i - (n - 1) / 2) * gap, w = Math.min(200, 186 * k + 40), y = FEET - 30, b: Body = { img: s.pic(art.get(faceOf(this.kind)), x, FEET + 150 * k, L.foe + i), bubble: s.pic(art.get('beat'), 0, 0, L.foe + 6), num: s.sign(0, 0, '', 46, C.ink, L.foe + 7), bar: [s.box(x, y, w, 34, C.paper, L.foe + 3, 5), s.box(x, y, w - 6, 28, C.ink, L.foe + 4, 3), s.box(x, y, w - 6, 28, C.red, L.foe + 5, 3)], hp: s.sign(x, y + 1, '', 32, C.paper, L.foe + 6, { line: C.ink, width: 7 }), beats: s.text(x, y - 38, '', 28, C.paper, L.foe + 6), fire: s.pic(art.get('g-burn'), x - w / 2, y + 38, L.foe + 6), x: x, k: k, hop: 0, hurt: 0, gone: 0, shown: -1 };
+      const x = (i - (n - 1) / 2) * gap, w = Math.min(200, 186 * k + 40), y = FEET - 30, b: Body = { img: s.pic(art.get(faceOf(this.kind)), x, FEET + 150 * k, L.foe + i), bubble: s.pic(art.get('beat'), 0, 0, L.foe + 6), num: s.sign(0, 0, '', 46, C.ink, L.foe + 7), bar: [s.box(x, y, w, 34, C.paper, L.foe + 3, 5), s.box(x, y, w - 6, 28, C.ink, L.foe + 4, 3), s.box(x, y, w - 6, 28, C.red, L.foe + 5, 3)], hp: s.text(x, y + 1, '', 30, C.paper, L.foe + 6), beats: s.text(x, y - 38, '', 28, C.paper, L.foe + 6), fire: s.pic(art.get('g-burn'), x - w / 2, y + 38, L.foe + 6), x: x, k: k, hop: 0, hurt: 0, gone: 0, shown: -1 };
       if (o.shell) b.shell = s.pic(art.get('shell'), x + w / 2 - 4, y + 38, L.foe + 6);
       if (this.kind === 'you' && !trip.up) { const v = this.trip.cards[0], p = s.pic(art.get(s.kept.last || v.id), x + 118, FEET + 104, L.foe + 1, { width: 92, height: 92 }); this.head.add(p); }
       this.bodies.push(b);
@@ -72,6 +72,8 @@ export class Climb {
     else if (this.kind === 'you' && trip.cards.length === 1 && QUIET.includes(trip.cards[0].id)) this.hint(s.word('hintQuiet'), 6);
     else if (this.f.foes[0].shell && !s.kept.told.includes('shell')) { s.kept.told.push('shell'); s.save(); this.hint(s.word('hintShell'), 6); }
   }
+  /** The very first fight is learnt with four things; all ten are there at the door. */
+  private few(cards: Card[]): Card[] { const is = (c: Card, k: 'hit' | 'guard'): boolean => skill(c.id).kind === k, out: Card[] = [], add = (c?: Card): void => { if (c && !out.includes(c) && out.length < 4) out.push(c); }; add(cards.find((c) => c.id === 'punch') ?? cards.find((c) => is(c, 'hit'))); add(cards.find((c) => c.id === 'arms') ?? cards.find((c) => is(c, 'guard'))); for (const c of cards.filter((v) => is(v, 'hit'))) if (out.length < 3) add(c); cards.forEach(add); return cards.filter((c) => out.includes(c)); }
   private drop(b: Body): void { for (const a of [b.img, b.bubble, b.num, ...b.bar, b.hp, b.beats, b.fire]) a.kill(); b.shell?.kill(); }
   private again(): void { const { trip, s } = this; if (trip.shuffled || this.f.turn || this.state !== 'fight') return; trip.shuffled = true; trip.cards = deal(s.kept.steps, () => s.ctx.random.range(0, 1)); this.shuffle?.kill(); this.shuffle = null; hear(s.ctx, 'page', { volume: 0.6 }); this.f = begin(this.kind, trip.cards, trip.hp, trip.max); this.row(this.f.cards, true); this.keep(); this.marked = ''; }
 
@@ -115,7 +117,7 @@ export class Climb {
     if (e === 'won') { await s.wait(0.5); await this.won(); return; }
     if (e === 'lost') { await s.wait(0.4); this.fell(); return; }
     this.state = 'fight'; this.marked = '';
-    if (this.lesson && this.trip.floor === 0) { const heavyNow = Math.max(...this.f.foes.map(beat)) >= 5, arms = this.f.cards.findIndex((v) => v.id === 'arms' && !v.down); if (heavyNow && arms >= 0) { this.hint(s.word('hintGuard'), 30); this.leaves[arms].lift = 14; } else if (this.f.turn === 1) this.hint(s.word('hintTurn'), 6); }
+    if (this.lesson && this.trip.floor === 0) { const now = this.f.turn; await s.wait(0.9); if (this.state !== 'fight' || this.f.turn !== now) return; const heavyNow = Math.max(...this.f.foes.map(beat)) >= 5, arms = this.f.cards.findIndex((v) => v.id === 'arms' && !v.down); if (heavyNow && arms >= 0) { this.hint(s.word('hintGuard'), 30); this.leaves[arms].lift = 14; } else if (this.f.turn === 1) this.hint(s.word('hintTurn'), 6); }
   }
   private setBar(v: number): void { this.trip.hp = v; }
   private burst(b: Body, text: string, size: number): void { const { s } = this, y0 = FEET + 170 * b.k, st = s.pic(s.art.get('star'), b.x, y0, L.mark), t = s.sign(b.x, y0, text, size, C.paper, L.mark + 1, { line: C.ink, width: 9 }); void s.run(0.7, (k) => { st.scaleX = st.scaleY = (0.6 + 0.5 * easeOut(Math.min(1, k * 3))) * (size / 46); st.alpha = k < 0.35 ? 1 : Math.max(0, 1 - (k - 0.35) * 4); t.y = y0 + 40 * easeOut(k); t.alpha = k < 0.7 ? 1 : (1 - k) / 0.3; }).then(() => { st.kill(); t.kill(); }); }

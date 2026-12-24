@@ -15,7 +15,8 @@
    "words.ts",
    "play.ts",
    "menus.ts"
-  ]
+  ],
+  "weight": 700
  },
  "body-zh": {
   "from": "notosanssc",
@@ -24,7 +25,8 @@
    "words.ts",
    "play.ts",
    "menus.ts"
-  ]
+  ],
+  "weight": 700
  },
  "sign": {
   "from": "delagothic",

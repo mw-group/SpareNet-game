@@ -1,8 +1,58 @@
 {
-  "body": { "from": "fredoka", "to": "body.ttf", "files": ["words.ts", "play.ts", "menus.ts"] },
-  "body-ja": { "from": "notosansjp", "to": "body-ja.ttf", "files": ["words.ts", "play.ts", "menus.ts"] },
-  "body-zh": { "from": "notosanssc", "to": "body-zh.ttf", "files": ["words.ts", "play.ts", "menus.ts"] },
-  "sign": { "from": "lilita", "to": "sign.ttf", "files": ["words.ts", "play.ts", "menus.ts"] },
-  "sign-ja": { "from": "mochiypop", "to": "sign-ja.ttf", "files": ["words.ts", "play.ts", "menus.ts"] },
-  "sign-zh": { "from": "zcoolkuaile", "to": "sign-zh.ttf", "files": ["words.ts", "play.ts", "menus.ts"] }
+ "body": {
+  "from": "fredoka",
+  "to": "body.ttf",
+  "files": [
+   "words.ts",
+   "play.ts",
+   "menus.ts"
+  ]
+ },
+ "body-ja": {
+  "from": "notosansjp",
+  "to": "body-ja.ttf",
+  "files": [
+   "words.ts",
+   "play.ts",
+   "menus.ts"
+  ],
+  "weight": 700
+ },
+ "body-zh": {
+  "from": "notosanssc",
+  "to": "body-zh.ttf",
+  "files": [
+   "words.ts",
+   "play.ts",
+   "menus.ts"
+  ],
+  "weight": 700
+ },
+ "sign": {
+  "from": "lilita",
+  "to": "sign.ttf",
+  "files": [
+   "words.ts",
+   "play.ts",
+   "menus.ts"
+  ]
+ },
+ "sign-ja": {
+  "from": "mochiypop",
+  "to": "sign-ja.ttf",
+  "files": [
+   "words.ts",
+   "play.ts",
+   "menus.ts"
+  ]
+ },
+ "sign-zh": {
+  "from": "zcoolkuaile",
+  "to": "sign-zh.ttf",
+  "files": [
+   "words.ts",
+   "play.ts",
+   "menus.ts"
+  ]
+ }
 }

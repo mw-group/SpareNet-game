@@ -24,8 +24,6 @@ export class Scene extends Stage {
       hear: (name) => hear(ctx, name, { volume: name === 'move' ? 0.35 : 0.6 }) });
     this.art = art; this.kept = Object.assign(new Kept(), ctx.save.get<Partial<Kept>>('kept', {})); ctx.audio.music(MUSIC[song], { volume: 0.38, fade: 1.5 });
   }
-  /** The Chinese letters are thin: a line of their own colour gives them body. */
-  override text(x: number, y: number, text: string, size: number, color: string, layer: number, o: { align?: 'left' | 'center' | 'right'; line?: string; width?: number } = {}): Actor { return super.text(x, y, text, size, color, layer, o.line || this.lang !== 'zh' ? o : { ...o, line: color, width: size / 18 }); }
   word(w: Word, n: string | number = '', m: string | number = ''): string { return say(WORDS[w], this.lang, n, m); }
   line(l: Line): string { return say(l, this.lang); }
   /** Words on a plate of their own, by their middle, or by their left edge. */

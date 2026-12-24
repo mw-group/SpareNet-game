@@ -15,7 +15,7 @@ const CARRY: Thing[] = ['shoes', 'snack', 'glass', 'boat'];
 export function title(ctx: Ctx): void {
   const s = new Scene(ctx, 'quay'), { art, kept } = s, been = kept.done.length > 0 || !!kept.trip;
   const h = s.pic(art.get('title'), 0, -20, L.land); s.each(() => { h.angle = Math.sin(ctx.time.now * 0.5) * 0.7; });
-  const name = s.word('title'), rows = s.wrapped(name, s.lang === 'en' ? 78 : 92, 700).split('\n'), size2 = s.lang === 'en' ? 78 : Math.min(100, 640 / name.length); s.sign(0, 480, s.lang === 'en' ? rows.join('\n') : name, size2, C.cream, L.hud, { line: '#0d1233', width: 18 }); s.sign(0, 480, s.lang === 'en' ? rows.join('\n') : name, size2, C.cream, L.hud + 1, { line: C.cream, width: s.lang === 'zh' ? 5 : 1 });
+  const name = s.word('title'), rows = s.wrapped(name, s.lang === 'en' ? 78 : 92, 700).split('\n'), size2 = s.lang === 'en' ? 78 : Math.min(100, 640 / name.length); s.sign(0, 480, s.lang === 'en' ? rows.join('\n') : name, size2, C.cream, L.hud, { line: '#0d1233', width: 14 }); s.sign(0, 480, s.lang === 'en' ? rows.join('\n') : name, size2, C.cream, L.hud + 1, { line: C.cream, width: 1 });
   const needle = s.pic(art.get('needle'), 210, 396, L.hud); needle.angle = -14;
   s.tag(0, -398, s.word('sub'), 27, L.hud, 'dark', 640);
   if (kept.trip) { s.button({ x: 0, y: -506, w: 460, h: 112, label: s.word('on'), kind: 'main', size: 42, layer: L.hud, tag: 'start', go: () => ctx.goto('isle') }); s.button({ x: 0, y: -598, w: 300, h: 68, label: s.word('atlas'), size: 27, layer: L.hud, tag: 'atlas', go: () => ctx.goto('atlas') }); }

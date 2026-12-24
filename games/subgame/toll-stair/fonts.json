@@ -1,6 +1,39 @@
 {
-  "sign": { "from": "delagothic", "to": "sign.ttf", "files": ["words.ts", "play.ts", "common.ts"] },
-  "sign-zh": { "from": "zcoolhuangyou", "to": "sign-zh.ttf", "files": ["words.ts", "play.ts", "common.ts"] },
-  "body": { "from": "rocknroll", "to": "body.ttf", "files": ["words.ts", "play.ts", "menus.ts"] },
-  "body-zh": { "from": "notosanssc", "to": "body-zh.ttf", "files": ["words.ts", "play.ts", "menus.ts"] }
+ "sign": {
+  "from": "delagothic",
+  "to": "sign.ttf",
+  "files": [
+   "words.ts",
+   "play.ts",
+   "common.ts"
+  ]
+ },
+ "sign-zh": {
+  "from": "zcoolhuangyou",
+  "to": "sign-zh.ttf",
+  "files": [
+   "words.ts",
+   "play.ts",
+   "common.ts"
+  ]
+ },
+ "body": {
+  "from": "rocknroll",
+  "to": "body.ttf",
+  "files": [
+   "words.ts",
+   "play.ts",
+   "menus.ts"
+  ]
+ },
+ "body-zh": {
+  "from": "notosanssc",
+  "to": "body-zh.ttf",
+  "files": [
+   "words.ts",
+   "play.ts",
+   "menus.ts"
+  ],
+  "weight": 700
+ }
 }

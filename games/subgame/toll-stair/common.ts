@@ -24,8 +24,6 @@ export class Scene extends Stage {
     this.art = art; this.kept = load(ctx);
     if (MUSIC[song]) ctx.audio.music(song, { volume: 0.38, fade: 2 });
   }
-  /** The Chinese text font is thin: a line of the same colour gives it the weight of cut lino. */
-  override text(x: number, y: number, text: string, size: number, color: string, layer: number, o: { align?: 'left' | 'center' | 'right'; line?: string; width?: number } = {}): Actor { return super.text(x, y, text, size, color, layer, this.lang === 'zh' && !o.line ? { ...o, line: color, width: size / 17 } : o); }
   word(w: Word, n: string | number = ''): string { return say(WORDS[w], this.lang, n); }
   line(l: Line): string { return say(l, this.lang); }
   tag(x: number, y: number, text: string, size: number, layer = L.hud, kind = 'note', wide = 660): Actor[] {
@@ -68,11 +66,11 @@ export class Leaf {
     const { s } = this, { w, h } = box, put = (a: Actor, x: number, y: number): Actor => { this.heap.push({ a: a, x: x, y: y }); return a; }, name = s.line(NAMES[this.id]);
     put(s.plate(card.down ? 'back' : kind, 0, 0, w, h, L.card), 0, 0);
     const small = h < 300, f = s.look.sign(s.lang)[1], long = lengthOf(name, f), size = Math.min(small ? 30 : 46, (w - 34) / long);
-    put(s.sign(0, 0, name, Math.max(20, size), card.down ? '#a3a5b8' : C.ink, L.card + 2), 0, h / 2 - (small ? 32 : 46));
+    put(s.text(0, 0, name, Math.max(24, size), card.down ? '#a3a5b8' : C.ink, L.card + 2), 0, h / 2 - (small ? 32 : 46));
     if (card.down) { if (turned) this.flip = -1; return; }
     const pic = Math.min(w * 0.72, h * (small ? 0.42 : 0.46), 260); put(s.pic(s.art.get(this.id), 0, 0, L.card + 1, { width: pic, height: pic }), 0, small ? h * 0.07 : h * 0.08);
     const two = all.length === 2, side = two && w > 220, big = Math.min(small ? 34 : 56, (w - 34) / (1 + Math.max(0, ...all.map(([, v]) => lengthOf(v, 1.15)))) / (side ? 1.7 : 1));
-    all.forEach(([g, v], i) => { const y = -h / 2 + (small ? 28 : 46) + (two && !side ? (1 - i) * big * 1.05 : 0), x = side ? (i ? w * 0.22 : -w * 0.22) : 0, wide = lengthOf(v, big); put(s.pic(s.art.get(g), 0, 0, L.card + 2, { width: big, height: big }), x - wide / 2 - 4, y); put(s.sign(0, 0, v, big, C.ink, L.card + 2), x + big / 2 + 2, y); });
+    all.forEach(([g, v], i) => { const y = -h / 2 + (small ? 28 : 46) + (two && !side ? (1 - i) * big * 1.05 : 0), x = side ? (i ? w * 0.22 : -w * 0.22) : 0, wide = lengthOf(v, big); put(s.pic(s.art.get(g), 0, 0, L.card + 2, { width: big, height: big }), x - wide / 2 - 4, y); put(s.text(0, 0, v, big, C.ink, L.card + 2), x + big / 2 + 2, y); });
     if (two && !side) for (const o of this.heap.slice(2, 3)) o.y += h * 0.035;
     if (turned) this.flip = -1;
   }

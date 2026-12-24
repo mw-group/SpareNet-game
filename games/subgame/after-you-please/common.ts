@@ -22,8 +22,6 @@ export class Scene extends Stage {
       hear: (name) => hear(ctx, name, { volume: name === 'move' ? 0.35 : 0.6 }) });
     this.art = art; this.kept = Object.assign(new Kept(), ctx.save.get<Partial<Kept>>('kept', {})); ctx.audio.music(MUSIC[song], { volume: 0.34, fade: 1.5 });
   }
-  /** Thin letters get body from a line of their own colour. */
-  override text(x: number, y: number, text: string, size: number, color: string, layer: number, o: { align?: 'left' | 'center' | 'right'; line?: string; width?: number } = {}): Actor { return super.text(x, y, text, size, color, layer, o.line ? o : { ...o, line: color, width: size / 20 }); }
   override sign(x: number, y: number, text: string, size: number, color: string, layer: number, o: { align?: 'left' | 'center' | 'right'; line?: string; width?: number } = {}): Actor { const [, f] = this.look.sign(this.lang), long = Math.max(...text.split('\n').map((t) => lengthOf(t, f))) * (this.lang === 'en' ? 1.2 : 1); size = Math.min(size, (o.align === 'left' ? 440 : 680) / long); return super.sign(x, y, text, size, color, layer, o.line || this.lang !== 'ja' ? o : { ...o, line: color, width: size / 24 }); }
   word(w: Word, n: string | number = '', m: string | number = ''): string { return say(WORDS[w], this.lang, n, m); }
   line(l: Line): string { return say(l, this.lang); }

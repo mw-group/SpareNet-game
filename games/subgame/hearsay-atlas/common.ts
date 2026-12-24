@@ -24,9 +24,6 @@ export class Scene extends Stage {
     this.art = art; this.kept = load(ctx); this.pic(art.get('cloth-' + this.kept.dye), 0, 0, L.cloth);
     if (MUSIC[song]) ctx.audio.music(song, { volume: 0.4, fade: 2 });
   }
-  /** The fonts for running words are light; a line of the same colour gives them body. */
-  override text(x: number, y: number, text: string, size: number, color: string, layer: number, o: { align?: 'left' | 'center' | 'right'; line?: string; width?: number } = {}): Actor { return super.text(x, y, text, size, color, layer, o.line ? o : { ...o, line: color, width: size / 18 }); }
-  override sign(x: number, y: number, text: string, size: number, color: string, layer: number, o: { align?: 'left' | 'center' | 'right'; line?: string; width?: number } = {}): Actor { return super.sign(x, y, text, size, color, layer, o.line ? o : { ...o, line: color, width: size / 20 }); }
   word(w: Word, n: string | number = '', m: string | number = ''): string { return say(WORDS[w], this.lang, n, m); }
   line(l: Line): string { return say(l, this.lang); }
   tag(x: number, y: number, text: string, size: number, layer = L.hud, kind = 'dark', wide = 690): Actor[] {
