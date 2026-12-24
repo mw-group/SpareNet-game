@@ -10,7 +10,8 @@
     1440,
     2560
    ],
-   "prompt": "A quiet mountain valley at night, upright format, seen from the front: deep blue sky with small stars, a large full pale yellow moon in the upper right quarter, two soft ranges of blue hills in the upper middle, a row of dark fir trees, an almost empty dark blue meadow from the middle to the bottom. No people, no houses, no lights."
+   "prompt": "A quiet mountain valley at night, upright format, seen from the front: deep blue sky with small stars, a large full pale yellow moon in the upper right quarter, two soft ranges of blue hills in the upper middle, a row of dark fir trees, an almost empty dark blue meadow from the middle to the bottom. No people, no houses, no lights.",
+   "transparent": false
   },
   {
    "name": "fog",
@@ -40,7 +41,9 @@
     1080
    ],
    "prompt": "The echo: one big round ball of violet fur with two long ears, pink inside, face in the upper third, no arms, no legs. Its belly is a large, smooth, very dark, empty round hollow (the game draws lights in it), as wide as two thirds of the body. singing with a small open mouth, eyes looking up. Body, ears and hollow lie at exactly the same place in all five pictures. Only this one thing, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "echo.0",
+   "refUse": "same"
   },
   {
    "name": "echo.2",
@@ -50,7 +53,9 @@
     1080
    ],
    "prompt": "The echo: one big round ball of violet fur with two long ears, pink inside, face in the upper third, no arms, no legs. Its belly is a large, smooth, very dark, empty round hollow (the game draws lights in it), as wide as two thirds of the body. puzzled, one brow up, mouth a little crooked. Body, ears and hollow lie at exactly the same place in all five pictures. Only this one thing, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "echo.0",
+   "refUse": "same"
   },
   {
    "name": "echo.3",
@@ -60,7 +65,9 @@
     1080
    ],
    "prompt": "The echo: one big round ball of violet fur with two long ears, pink inside, face in the upper third, no arms, no legs. Its belly is a large, smooth, very dark, empty round hollow (the game draws lights in it), as wide as two thirds of the body. asleep, eyes closed. Body, ears and hollow lie at exactly the same place in all five pictures. Only this one thing, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "echo.0",
+   "refUse": "same"
   },
   {
    "name": "echo.4",
@@ -70,7 +77,9 @@
     1080
    ],
    "prompt": "The echo: one big round ball of violet fur with two long ears, pink inside, face in the upper third, no arms, no legs. Its belly is a large, smooth, very dark, empty round hollow (the game draws lights in it), as wide as two thirds of the body. happy, eyes closed in two arcs, cheeks pink. Body, ears and hollow lie at exactly the same place in all five pictures. Only this one thing, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "echo.0",
+   "refUse": "same"
   },
   {
    "name": "tone.0",
@@ -690,7 +699,9 @@
     280
    ],
    "prompt": "The same lantern, same outline and place, lit: a small warm flame, golden glass. Only this one thing, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "lamp0",
+   "refUse": "same"
   },
   {
    "name": "mouth",
@@ -730,7 +741,9 @@
     160
    ],
    "prompt": "The same star, empty, dark blue. Only this one thing, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "star",
+   "refUse": "same"
   },
   {
    "name": "ear",
@@ -851,6 +864,16 @@
    ],
    "prompt": "An open book, empty pages. Pale cream drawing, one colour, thick simple shapes, readable at 40 pixels. Only this one thing, nothing behind it.",
    "transparent": true
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "prompt": "A night valley with blue hills and fir trees. In the middle the echo, one big round ball of violet fur with two long ears, eyes closed with pleasure, a small glowing light held to its mouth; in its dark round belly two small shapes glow, a yellow triangle and a blue square. Around it hang four warm lanterns, and large glowing shapes come flying: green half circle, violet diamond, yellow triangle, white star."
   }
  ]
 }
