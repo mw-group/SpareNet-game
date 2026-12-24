@@ -130,7 +130,7 @@ export function townScene(ctx: Ctx, data: unknown): void {
   };
   const work = (): void => { const focus = s.where(); show(() => {
     const mid = deed < 0 ? null : plus(name, here.deeds[deed]), heard = mid && teller >= 0 ? tell(here.tellers[teller], mid) : null, learn = town === 0 && doorsSeen(ctx).length === 0;
-    fingerOn.kill(); bar(); signFor(heard);
+    fingerOn.kill(); bar(); if (!learn || teller >= 0) signFor(heard);
     const me = s.pic(heroPic(ctx), teller < 0 ? 0 : -52, FLOOR + FACE * 0.6 - 4, Z.folk, 0.6); alive(s, me);
     if (teller >= 0) alive(s, s.pic(here.tellers[teller], 64, FLOOR + FACE * 0.52 - 12, Z.folk + 1, 0.52), 1.4);
     new Pillars(s, t(mid ? W.before : W.now), mid ?? name, -250, 88, 8, 1, 'card', true);
@@ -146,7 +146,8 @@ export function townScene(ctx: Ctx, data: unknown): void {
     // What to do, or how the chosen one tells it.
     const text = hint || (town === 1 && deed < 0 && walk.picks.length === 1 && !have(ctx).length ? t(W.firstSign) : learn && deed < 0 ? t(W.firstDeed) : teller >= 0 ? (learn ? t(W.firstTeller) : cap(t(TELLERS[here.tellers[teller]].name)) + t(': |：|：') + t(TELLERS[here.tellers[teller]].rule)) : t(deed < 0 ? W.pickDeed : W.pickTeller));
     s.plate('dark', 0, -426, 704, 66, Z.hud); s.text(0, -426, text, 26, CREAM, Z.text, { width: 670, max: 2 });
-    here.tellers.forEach((k, i) => {
+    // The very first time one thing comes after the other: the deed, the teller, the sign.
+    if (!learn || deed >= 0) here.tellers.forEach((k, i) => {
       const w = 226, x = (i - (here.tellers.length - 1) / 2) * 236, face = s.plate(i === teller ? 'pick' : 'card', x, -512, w, 94, Z.hud);
       s.pic(k, x - 74, -512, Z.text, 0.2); s.text(x + 38, -487, t(TELLERS[k].name).replace(/^the /, ''), 26, INK, Z.text, { width: 140, max: 1 }); s.pic('rule-' + k, x + 38, -528, Z.text, 0.94);
       s.press([face], w, 94, 'teller-' + (i + 1), () => { teller = i; hint = ''; hear(ctx, 'pop', { volume: 0.4, rate: 0.9 }); work(); }, { quiet: true, first: deed >= 0 && teller < 0 && !i });
@@ -154,7 +155,7 @@ export function townScene(ctx: Ctx, data: unknown): void {
     const ok = deed >= 0 && teller >= 0, plan = have(ctx).includes('pencil') && town < LAST - 1, back = walk.back && town > 0, x0 = -352 + (back ? 96 : 0) + (plan ? 152 : 0), w = 352 - x0;
     if (back) s.button(-308, -601, 86, 74, '', Z.hud, 'undo', () => goBack(), { icon: 'undo' });
     if (plan) s.button(x0 - 80, -601, 142, 74, t(W.plan), Z.hud, 'plan', () => planSheet(heard), { icon: 'pencil', size: 25 });
-    s.button(x0 + w / 2, -601, w - 6, 76, t(ok ? W.send : deed < 0 ? W.chooseDeed : W.chooseTeller), Z.hud, 'send', () => { if (ok) void send(); else { hear(ctx, 'nope', { volume: 0.3 }); } }, { look: ok ? 'primary' : 'dull', size: 34, first: ok });
+    if (!learn || ok) s.button(x0 + w / 2, -601, w - 6, 76, t(ok ? W.send : deed < 0 ? W.chooseDeed : W.chooseTeller), Z.hud, 'send', () => { if (ok) void send(); else { hear(ctx, 'nope', { volume: 0.3 }); } }, { look: ok ? 'primary' : 'dull', size: 34, first: ok });
     if (learn) { if (deed < 0) finger(-40, -190); else if (teller < 0) finger(20, -530); else finger(90, -610); }
   }); if (focus) s.focus(focus); };
   const goBack = (): void => { walk.picks.pop(); walk.back = false; keepWalk(ctx, walk); ctx.goto('town', { work: true }); };
