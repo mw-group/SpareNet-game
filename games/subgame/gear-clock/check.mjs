@@ -1,0 +1,6 @@
+// The Gear and Clock Shop: tries every way to fill every tray and prints how many fit and how many are right.
+//   node --experimental-strip-types --no-warnings check.mjs
+import { CLOCKS, solve, TASKS, ALL, ROOM, gcd, weekly } from './rules.ts';
+CLOCKS.forEach((c, i) => { const f = solve(c, true).length, r = solve(c); console.log(String(i + 1).padStart(2), c.id.padEnd(8), 'fit', String(f).padStart(3), 'right', r.length, JSON.stringify(r)); });
+TASKS.forEach((t, i) => { let n = 0, one = null; const two = (fn) => { for (const a of ALL) for (const b of ALL) if (a !== b && a + b <= ROOM) fn(a, b); }; if (t.pairs === 1) two((a, b) => { if (a * t.main === b * t.hand) { n++; one ??= [a, b]; } }); else { const by = new Map(); two((a, b) => { const k = gcd(a, b), q = a / k + '/' + b / k; if (!by.has(q)) by.set(q, []); by.get(q).push([a, b]); }); two((a, b) => { let u = b * t.hand, v = a * t.main; const k = gcd(u, v); for (const [x, y] of by.get(u / k + '/' + v / k) ?? []) if (new Set([a, b, x, y]).size === 4) { n++; one ??= [a, b, x, y]; } }); } console.log('task', i + 1, n, one); });
+const t = Date.now(); let bad = 0; for (let w = 2900; w < 3000; w++) if (solve(weekly(w)).length !== 2) bad++; console.log('weeks', bad, 'faults', Date.now() - t, 'ms for 100', JSON.stringify(weekly(2966)));

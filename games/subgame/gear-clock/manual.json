@@ -1,0 +1,149 @@
+{
+ "en": {
+  "goal": "Repair a wall of clocks. Choose gears so that the hand turns exactly as often as the customer wishes.",
+  "steps": [
+   "The card shows how many turns of the key make one turn of the hand.",
+   "The number between two pins is their distance: the teeth of both gears together must be exactly that many.",
+   "Set the gears, turn the key and watch the other end go round.",
+   "Wind it up. The cloth comes off, and beside a red ring you see whether the hand keeps pace.",
+   "A repaired clock goes to the wall and shows the real time. Wages buy tools."
+  ],
+  "controls": [
+   {
+    "input": "Drag a gear",
+    "does": "Set it on a pin, or take it off again"
+   },
+   {
+    "input": "Tap a gear",
+    "does": "Set it on the pin that glows; tap a pin to choose it"
+   },
+   {
+    "input": "Draw circles on the key, or hold it",
+    "does": "Turn the key and try"
+   },
+   {
+    "input": "Mouse",
+    "does": "The same with the button held"
+   },
+   {
+    "input": "Arrow keys, Enter",
+    "does": "Choose pin and gear, set the gear"
+   },
+   {
+    "input": "E, R",
+    "does": "Turn the key, wind it up"
+   },
+   {
+    "input": "Gamepad stick, A",
+    "does": "Choose pin and gear, set the gear"
+   },
+   {
+    "input": "Esc or P",
+    "does": "Cup of tea"
+   }
+  ],
+  "tips": [
+   "Gears share numbers: 18 and 54 is one third, whatever the clock is called.",
+   "With two pairs, split the wish first: a twelfth is a third of a quarter.",
+   "After sixteen clocks there is an empty board with every gear, and a new guest every week."
+  ]
+ },
+ "ja": {
+  "goal": "かべの時計をなおします。お客さんの望む回数だけ針が回るように、歯車をえらびましょう。",
+  "steps": [
+   "札には、ねじ何回で針が一回まわるかが書いてあります。",
+   "軸のあいだの数は、はなれぐあい。ふたつの歯車の歯をたして、ちょうどその数にします。",
+   "歯車をはめたら、ねじを回して、先の軸の回り方を見ます。",
+   "ねじを巻くと布が取れます。赤い輪といっしょに針が回れば、正解です。",
+   "なおった時計はかべにかかり、ほんとうの時間をしめします。お代で道具が買えます。"
+  ],
+  "controls": [
+   {
+    "input": "歯車をドラッグ",
+    "does": "軸にはめる、はずす"
+   },
+   {
+    "input": "歯車をタップ",
+    "does": "光っている軸にはめる。軸をタップするとえらべる"
+   },
+   {
+    "input": "ねじの上で円をえがく、またはおし続ける",
+    "does": "ねじを回して試す"
+   },
+   {
+    "input": "マウス",
+    "does": "ボタンをおしたまま同じ動き"
+   },
+   {
+    "input": "矢印キー、Enter",
+    "does": "軸と歯車をえらんで、はめる"
+   },
+   {
+    "input": "E、R",
+    "does": "ねじを回す、ねじを巻く"
+   },
+   {
+    "input": "ゲームパッドのスティック、A",
+    "does": "軸と歯車をえらんで、はめる"
+   },
+   {
+    "input": "Esc か P",
+    "does": "お茶にする"
+   }
+  ],
+  "tips": [
+   "18と54は、どの時計でも三分の一です。",
+   "二組あるときは、先に分けて考えます。十二分の一は、四分の一の三分の一。",
+   "十六の時計がそろうと、すべての歯車が使えるからの地板と、毎週かわるお客さんが待っています。"
+  ]
+ },
+ "zh": {
+  "goal": "修好一整面墙的钟。挑对齿轮，让指针转的圈数正好是客人要的。",
+  "steps": [
+   "单子上写着：钥匙转几圈，指针才转一圈。",
+   "两根轴中间的数是它们隔多远，两只齿轮的牙加起来要正好是这个数。",
+   "装好以后拨一拨钥匙，看另一头转得怎么样。",
+   "上弦，布会掀开。指针跟得上红圈，就走准了。",
+   "修好的钟挂上墙，走的是真的时间。工钱可以买工具。"
+  ],
+  "controls": [
+   {
+    "input": "拖动齿轮",
+    "does": "装到轴上，也可以拿下来"
+   },
+   {
+    "input": "点一下齿轮",
+    "does": "装到发亮的那根轴；点轴可以换"
+   },
+   {
+    "input": "在钥匙上画圈，或者按住",
+    "does": "拨动钥匙，试着转转看"
+   },
+   {
+    "input": "鼠标",
+    "does": "按住拖动，一样的"
+   },
+   {
+    "input": "方向键、回车",
+    "does": "选轴、选齿轮，装上去"
+   },
+   {
+    "input": "E、R",
+    "does": "拨动钥匙，上弦"
+   },
+   {
+    "input": "手柄摇杆、A",
+    "does": "选轴、选齿轮，装上去"
+   },
+   {
+    "input": "Esc 或 P",
+    "does": "歇口气"
+   }
+  ],
+  "tips": [
+   "18 和 54，不管在哪只钟里，都是三分之一。",
+   "有两对齿轮的时候，先把要求拆开：十二分之一，就是四分之一的三分之一。",
+   "十六只都修好以后，有一块空钟板随你用所有的齿轮，每周还会来一位新客人。"
+  ]
+ }
+}

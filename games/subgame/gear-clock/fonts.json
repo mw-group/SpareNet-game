@@ -1,0 +1,7 @@
+{
+  "sign": { "from": "notoserifsc", "to": "sign.ttf", "weight": 700 },
+  "sign-ja": { "from": "yujiboku", "to": "sign-ja.ttf" },
+  "sign-zh": { "from": "zhimangxing", "to": "sign-zh.ttf" },
+  "body": { "from": "kaiseitokumin", "to": "body.ttf" },
+  "body-zh": { "from": "notoserifsc", "to": "body-zh.ttf", "weight": 600 }
+}

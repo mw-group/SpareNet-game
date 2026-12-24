@@ -1,0 +1,956 @@
+{
+ "style": "An old clock shop by lamp light: walnut wood, brushed brass, nickel, blued steel, ruby, ivory paper; painted tin figures with simple friendly faces. Fine grain, crisp edges, light from the upper left, soft dark brown shadow to the lower right. Colours: walnut #3a2214, brass #c9962f, ivory #f3e8cf, red #b0382f, blue #2f5f86, green #3f6b4a. Gears are drawn by the program because every tooth must be in its place. No text, no numbers, no brands.",
+ "items": [
+  {
+   "name": "bench",
+   "file": "assets/bench.png",
+   "size": [
+    1480,
+    860
+   ],
+   "prompt": "Watchmaker's bench seen from above: dark walnut planks, warm lamp light from the upper left, corners darker, nothing on it.",
+   "plain": true
+  },
+  {
+   "name": "plate",
+   "file": "assets/plate.png",
+   "size": [
+    1600,
+    1320
+   ],
+   "prompt": "Rectangular metal clock plate from above, brushed nickel with rows of fine round polishing marks, a blued screw in every corner, empty middle.",
+   "transparent": true
+  },
+  {
+   "name": "felt",
+   "file": "assets/felt.png",
+   "size": [
+    560,
+    1400
+   ],
+   "prompt": "Long narrow tray with a wooden rim, lined with dark green felt, empty.",
+   "transparent": true
+  },
+  {
+   "name": "ticket",
+   "file": "assets/ticket.png",
+   "size": [
+    660,
+    920
+   ],
+   "prompt": "Paper tag with cut upper corners, a brass eyelet with string, one thin red line under the head; no words.",
+   "transparent": true
+  },
+  {
+   "name": "dial",
+   "file": "assets/dial.png",
+   "size": [
+    660,
+    660
+   ],
+   "prompt": "Round ivory clock face in a brass ring, sixty fine marks, twelve bold ones, no numbers.",
+   "transparent": true
+  },
+  {
+   "name": "hand",
+   "file": "assets/hand.png",
+   "size": [
+    120,
+    600
+   ],
+   "prompt": "One blued steel clock hand pointing up, brass boss at the turning point.",
+   "transparent": true
+  },
+  {
+   "name": "cloth",
+   "file": "assets/cloth.png",
+   "size": [
+    720,
+    700
+   ],
+   "prompt": "Soft blue checked cloth lying in folds, almost square, from above.",
+   "transparent": true
+  },
+  {
+   "name": "strip",
+   "file": "assets/strip.png",
+   "size": [
+    660,
+    300
+   ],
+   "prompt": "Long strip of ivory paper, empty.",
+   "transparent": true
+  },
+  {
+   "name": "shaft",
+   "file": "assets/shaft.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "Pin end from above: red ruby set in a brass ring.",
+   "transparent": true
+  },
+  {
+   "name": "key",
+   "file": "assets/key.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Brass winding key of a clock, two rings and a shaft, lying sideways.",
+   "transparent": true
+  },
+  {
+   "name": "seat",
+   "file": "assets/seat.png",
+   "size": [
+    400,
+    400
+   ],
+   "prompt": "Glowing dashed ring, warm yellow.",
+   "transparent": true
+  },
+  {
+   "name": "spot",
+   "file": "assets/spot.png",
+   "size": [
+    400,
+    400
+   ],
+   "prompt": "Thin dashed ring, dark, engraved in metal.",
+   "transparent": true
+  },
+  {
+   "name": "under",
+   "file": "assets/under.png",
+   "size": [
+    440,
+    440
+   ],
+   "prompt": "Soft round dark shadow.",
+   "transparent": true
+  },
+  {
+   "name": "gleam",
+   "file": "assets/gleam.png",
+   "size": [
+    440,
+    440
+   ],
+   "prompt": "Soft light on a round metal disc, upper left bright, only the light.",
+   "transparent": true
+  },
+  {
+   "name": "bridge-in",
+   "file": "assets/bridge-in.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Small brass lever with a tiny wheel, closed.",
+   "transparent": true
+  },
+  {
+   "name": "bridge-out",
+   "file": "assets/bridge-out.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "The same lever swung open.",
+   "transparent": true,
+   "ref": "assets/bridge-in.png",
+   "refUse": "the same lever, same metal, only swung open"
+  },
+  {
+   "name": "guide",
+   "file": "assets/guide.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Small red ring.",
+   "transparent": true
+  },
+  {
+   "name": "chalk",
+   "file": "assets/chalk.png",
+   "size": [
+    80,
+    120
+   ],
+   "prompt": "Short chalk stroke.",
+   "transparent": true
+  },
+  {
+   "name": "coin",
+   "file": "assets/coin.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "Small golden coin with a star, no words.",
+   "transparent": true
+  },
+  {
+   "name": "spark",
+   "file": "assets/spark.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "Small warm spark.",
+   "transparent": true
+  },
+  {
+   "name": "pointer",
+   "file": "assets/pointer.png",
+   "size": [
+    220,
+    240
+   ],
+   "prompt": "Pointing hand with one finger out.",
+   "transparent": true
+  },
+  {
+   "name": "i-pause",
+   "file": "assets/i-pause.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "Sign for pause, two bars.",
+   "transparent": true
+  },
+  {
+   "name": "i-back",
+   "file": "assets/i-back.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "Triangle pointing left.",
+   "transparent": true
+  },
+  {
+   "name": "i-next",
+   "file": "assets/i-next.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "Triangle pointing right.",
+   "transparent": true
+  },
+  {
+   "name": "i-lock",
+   "file": "assets/i-lock.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "Padlock.",
+   "transparent": true
+  },
+  {
+   "name": "i-wind",
+   "file": "assets/i-wind.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "Spiral spring.",
+   "transparent": true
+  },
+  {
+   "name": "tick",
+   "file": "assets/tick.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "Green tick on a round brass badge.",
+   "transparent": true
+  },
+  {
+   "name": "tool-0",
+   "file": "assets/tool-0.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Loupe with a wooden handle.",
+   "transparent": true
+  },
+  {
+   "name": "tool-1",
+   "file": "assets/tool-1.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Green felt tray with a brass scale and two small gears.",
+   "transparent": true
+  },
+  {
+   "name": "tool-2",
+   "file": "assets/tool-2.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Piece of white chalk with a short line drawn.",
+   "transparent": true
+  },
+  {
+   "name": "tool-3",
+   "file": "assets/tool-3.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Small red cushion with a button.",
+   "transparent": true
+  },
+  {
+   "name": "fig-frog-ok",
+   "file": "assets/fig-frog-ok.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Painted tin figure for a clock hand: green frog sitting, big eyes. Glad, bright open eyes, small smile. Seen flat from the front.",
+   "transparent": true
+  },
+  {
+   "name": "fig-frog-sad",
+   "file": "assets/fig-frog-sad.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Painted tin figure for a clock hand: green frog sitting, big eyes. Tired and puzzled, half closed eyes, corners of the mouth down. Seen flat from the front.",
+   "transparent": true,
+   "ref": "assets/fig-frog-ok.png",
+   "refUse": "the same figure, same size, same place; only the face changes"
+  },
+  {
+   "name": "fig-snail-ok",
+   "file": "assets/fig-snail-ok.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Painted tin figure for a clock hand: snail with a rust red spiral shell. Glad, bright open eyes, small smile. Seen flat from the front.",
+   "transparent": true
+  },
+  {
+   "name": "fig-snail-sad",
+   "file": "assets/fig-snail-sad.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Painted tin figure for a clock hand: snail with a rust red spiral shell. Tired and puzzled, half closed eyes, corners of the mouth down. Seen flat from the front.",
+   "transparent": true,
+   "ref": "assets/fig-snail-ok.png",
+   "refUse": "the same figure, same size, same place; only the face changes"
+  },
+  {
+   "name": "fig-mill-ok",
+   "file": "assets/fig-mill-ok.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Painted tin figure for a clock hand: small white windmill with four sails and a face. Glad, bright open eyes, small smile. Seen flat from the front.",
+   "transparent": true
+  },
+  {
+   "name": "fig-mill-sad",
+   "file": "assets/fig-mill-sad.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Painted tin figure for a clock hand: small white windmill with four sails and a face. Tired and puzzled, half closed eyes, corners of the mouth down. Seen flat from the front.",
+   "transparent": true,
+   "ref": "assets/fig-mill-ok.png",
+   "refUse": "the same figure, same size, same place; only the face changes"
+  },
+  {
+   "name": "fig-record-ok",
+   "file": "assets/fig-record-ok.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Painted tin figure for a clock hand: black record with a red label and a face. Glad, bright open eyes, small smile. Seen flat from the front.",
+   "transparent": true
+  },
+  {
+   "name": "fig-record-sad",
+   "file": "assets/fig-record-sad.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Painted tin figure for a clock hand: black record with a red label and a face. Tired and puzzled, half closed eyes, corners of the mouth down. Seen flat from the front.",
+   "transparent": true,
+   "ref": "assets/fig-record-ok.png",
+   "refUse": "the same figure, same size, same place; only the face changes"
+  },
+  {
+   "name": "fig-shift-ok",
+   "file": "assets/fig-shift-ok.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Painted tin figure for a clock hand: square enamel sign with a face and a blue workman's cap. Glad, bright open eyes, small smile. Seen flat from the front.",
+   "transparent": true
+  },
+  {
+   "name": "fig-shift-sad",
+   "file": "assets/fig-shift-sad.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Painted tin figure for a clock hand: square enamel sign with a face and a blue workman's cap. Tired and puzzled, half closed eyes, corners of the mouth down. Seen flat from the front.",
+   "transparent": true,
+   "ref": "assets/fig-shift-ok.png",
+   "refUse": "the same figure, same size, same place; only the face changes"
+  },
+  {
+   "name": "fig-station-ok",
+   "file": "assets/fig-station-ok.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Painted tin figure for a clock hand: red steam engine seen from the side with a face. Glad, bright open eyes, small smile. Seen flat from the front.",
+   "transparent": true
+  },
+  {
+   "name": "fig-station-sad",
+   "file": "assets/fig-station-sad.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Painted tin figure for a clock hand: red steam engine seen from the side with a face. Tired and puzzled, half closed eyes, corners of the mouth down. Seen flat from the front.",
+   "transparent": true,
+   "ref": "assets/fig-station-ok.png",
+   "refUse": "the same figure, same size, same place; only the face changes"
+  },
+  {
+   "name": "fig-cricket-ok",
+   "file": "assets/fig-cricket-ok.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Painted tin figure for a clock hand: bright green cricket with long feelers. Glad, bright open eyes, small smile. Seen flat from the front.",
+   "transparent": true
+  },
+  {
+   "name": "fig-cricket-sad",
+   "file": "assets/fig-cricket-sad.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Painted tin figure for a clock hand: bright green cricket with long feelers. Tired and puzzled, half closed eyes, corners of the mouth down. Seen flat from the front.",
+   "transparent": true,
+   "ref": "assets/fig-cricket-ok.png",
+   "refUse": "the same figure, same size, same place; only the face changes"
+  },
+  {
+   "name": "fig-ferry-ok",
+   "file": "assets/fig-ferry-ok.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Painted tin figure for a clock hand: small blue and white ferry boat with a face. Glad, bright open eyes, small smile. Seen flat from the front.",
+   "transparent": true
+  },
+  {
+   "name": "fig-ferry-sad",
+   "file": "assets/fig-ferry-sad.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Painted tin figure for a clock hand: small blue and white ferry boat with a face. Tired and puzzled, half closed eyes, corners of the mouth down. Seen flat from the front.",
+   "transparent": true,
+   "ref": "assets/fig-ferry-ok.png",
+   "refUse": "the same figure, same size, same place; only the face changes"
+  },
+  {
+   "name": "fig-moon-ok",
+   "file": "assets/fig-moon-ok.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Painted tin figure for a clock hand: pale yellow full moon with a sleepy face. Glad, bright open eyes, small smile. Seen flat from the front.",
+   "transparent": true
+  },
+  {
+   "name": "fig-moon-sad",
+   "file": "assets/fig-moon-sad.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Painted tin figure for a clock hand: pale yellow full moon with a sleepy face. Tired and puzzled, half closed eyes, corners of the mouth down. Seen flat from the front.",
+   "transparent": true,
+   "ref": "assets/fig-moon-ok.png",
+   "refUse": "the same figure, same size, same place; only the face changes"
+  },
+  {
+   "name": "fig-week-ok",
+   "file": "assets/fig-week-ok.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Painted tin figure for a clock hand: calendar page with a red band and a face. Glad, bright open eyes, small smile. Seen flat from the front.",
+   "transparent": true
+  },
+  {
+   "name": "fig-week-sad",
+   "file": "assets/fig-week-sad.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Painted tin figure for a clock hand: calendar page with a red band and a face. Tired and puzzled, half closed eyes, corners of the mouth down. Seen flat from the front.",
+   "transparent": true,
+   "ref": "assets/fig-week-ok.png",
+   "refUse": "the same figure, same size, same place; only the face changes"
+  },
+  {
+   "name": "fig-mail-ok",
+   "file": "assets/fig-mail-ok.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Painted tin figure for a clock hand: yellow mail van seen from the side with a face. Glad, bright open eyes, small smile. Seen flat from the front.",
+   "transparent": true
+  },
+  {
+   "name": "fig-mail-sad",
+   "file": "assets/fig-mail-sad.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Painted tin figure for a clock hand: yellow mail van seen from the side with a face. Tired and puzzled, half closed eyes, corners of the mouth down. Seen flat from the front.",
+   "transparent": true,
+   "ref": "assets/fig-mail-ok.png",
+   "refUse": "the same figure, same size, same place; only the face changes"
+  },
+  {
+   "name": "fig-tea-ok",
+   "file": "assets/fig-tea-ok.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Painted tin figure for a clock hand: round teapot with a face. Glad, bright open eyes, small smile. Seen flat from the front.",
+   "transparent": true
+  },
+  {
+   "name": "fig-tea-sad",
+   "file": "assets/fig-tea-sad.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Painted tin figure for a clock hand: round teapot with a face. Tired and puzzled, half closed eyes, corners of the mouth down. Seen flat from the front.",
+   "transparent": true,
+   "ref": "assets/fig-tea-ok.png",
+   "refUse": "the same figure, same size, same place; only the face changes"
+  },
+  {
+   "name": "fig-sun-ok",
+   "file": "assets/fig-sun-ok.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Painted tin figure for a clock hand: golden sun with pointed rays and a face. Glad, bright open eyes, small smile. Seen flat from the front.",
+   "transparent": true
+  },
+  {
+   "name": "fig-sun-sad",
+   "file": "assets/fig-sun-sad.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Painted tin figure for a clock hand: golden sun with pointed rays and a face. Tired and puzzled, half closed eyes, corners of the mouth down. Seen flat from the front.",
+   "transparent": true,
+   "ref": "assets/fig-sun-ok.png",
+   "refUse": "the same figure, same size, same place; only the face changes"
+  },
+  {
+   "name": "fig-horse-ok",
+   "file": "assets/fig-horse-ok.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Painted tin figure for a clock hand: merry-go-round horse on a brass pole. Glad, bright open eyes, small smile. Seen flat from the front.",
+   "transparent": true
+  },
+  {
+   "name": "fig-horse-sad",
+   "file": "assets/fig-horse-sad.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Painted tin figure for a clock hand: merry-go-round horse on a brass pole. Tired and puzzled, half closed eyes, corners of the mouth down. Seen flat from the front.",
+   "transparent": true,
+   "ref": "assets/fig-horse-ok.png",
+   "refUse": "the same figure, same size, same place; only the face changes"
+  },
+  {
+   "name": "fig-bird-ok",
+   "file": "assets/fig-bird-ok.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Painted tin figure for a clock hand: blue bird seen from the side. Glad, bright open eyes, small smile. Seen flat from the front.",
+   "transparent": true
+  },
+  {
+   "name": "fig-bird-sad",
+   "file": "assets/fig-bird-sad.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Painted tin figure for a clock hand: blue bird seen from the side. Tired and puzzled, half closed eyes, corners of the mouth down. Seen flat from the front.",
+   "transparent": true,
+   "ref": "assets/fig-bird-ok.png",
+   "refUse": "the same figure, same size, same place; only the face changes"
+  },
+  {
+   "name": "fig-bear-ok",
+   "file": "assets/fig-bear-ok.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Painted tin figure for a clock hand: head of a brown bear. Glad, bright open eyes, small smile. Seen flat from the front.",
+   "transparent": true
+  },
+  {
+   "name": "fig-bear-sad",
+   "file": "assets/fig-bear-sad.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Painted tin figure for a clock hand: head of a brown bear. Tired and puzzled, half closed eyes, corners of the mouth down. Seen flat from the front.",
+   "transparent": true,
+   "ref": "assets/fig-bear-ok.png",
+   "refUse": "the same figure, same size, same place; only the face changes"
+  },
+  {
+   "name": "fig-sheep-ok",
+   "file": "assets/fig-sheep-ok.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Painted tin figure for a clock hand: head of a sheep with cream wool. Glad, bright open eyes, small smile. Seen flat from the front.",
+   "transparent": true
+  },
+  {
+   "name": "fig-sheep-sad",
+   "file": "assets/fig-sheep-sad.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Painted tin figure for a clock hand: head of a sheep with cream wool. Tired and puzzled, half closed eyes, corners of the mouth down. Seen flat from the front.",
+   "transparent": true,
+   "ref": "assets/fig-sheep-ok.png",
+   "refUse": "the same figure, same size, same place; only the face changes"
+  },
+  {
+   "name": "fig-smith0-ok",
+   "file": "assets/fig-smith0-ok.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Painted tin figure for a clock hand: blacksmith with red cap, full beard, hammer on the shoulder. Glad, bright open eyes, small smile. Seen flat from the front.",
+   "transparent": true
+  },
+  {
+   "name": "fig-smith0-sad",
+   "file": "assets/fig-smith0-sad.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Painted tin figure for a clock hand: blacksmith with red cap, full beard, hammer on the shoulder. Tired and puzzled, half closed eyes, corners of the mouth down. Seen flat from the front.",
+   "transparent": true,
+   "ref": "assets/fig-smith0-ok.png",
+   "refUse": "the same figure, same size, same place; only the face changes"
+  },
+  {
+   "name": "fig-smith1-ok",
+   "file": "assets/fig-smith1-ok.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Painted tin figure for a clock hand: blacksmith with blue cap, moustache, hammer on the shoulder. Glad, bright open eyes, small smile. Seen flat from the front.",
+   "transparent": true
+  },
+  {
+   "name": "fig-smith1-sad",
+   "file": "assets/fig-smith1-sad.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Painted tin figure for a clock hand: blacksmith with blue cap, moustache, hammer on the shoulder. Tired and puzzled, half closed eyes, corners of the mouth down. Seen flat from the front.",
+   "transparent": true,
+   "ref": "assets/fig-smith1-ok.png",
+   "refUse": "the same figure, same size, same place; only the face changes"
+  },
+  {
+   "name": "fig-smith2-ok",
+   "file": "assets/fig-smith2-ok.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Painted tin figure for a clock hand: young blacksmith with green cap, hammer on the shoulder. Glad, bright open eyes, small smile. Seen flat from the front.",
+   "transparent": true
+  },
+  {
+   "name": "fig-smith2-sad",
+   "file": "assets/fig-smith2-sad.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Painted tin figure for a clock hand: young blacksmith with green cap, hammer on the shoulder. Tired and puzzled, half closed eyes, corners of the mouth down. Seen flat from the front.",
+   "transparent": true,
+   "ref": "assets/fig-smith2-ok.png",
+   "refUse": "the same figure, same size, same place; only the face changes"
+  },
+  {
+   "name": "wall",
+   "file": "assets/wall.png",
+   "size": [
+    1480,
+    860
+   ],
+   "prompt": "Wall of an old clock shop: dark green paper with a small leaf pattern, wooden counter edge along the bottom, lamp light from the upper left; empty, no clocks.",
+   "plain": true
+  },
+  {
+   "name": "case-0",
+   "file": "assets/case-0.png",
+   "size": [
+    360,
+    400
+   ],
+   "prompt": "Wall clock without hands: round walnut case, variation 1 in the shade of the wood; ivory face with plain marks, no numbers, brass ring. The middle of the face lies a little above the middle of the picture.",
+   "transparent": true
+  },
+  {
+   "name": "case-1",
+   "file": "assets/case-1.png",
+   "size": [
+    360,
+    400
+   ],
+   "prompt": "Wall clock without hands: small house with a pointed roof, dark red, variation 1 in the shade of the wood; ivory face with plain marks, no numbers, brass ring. The middle of the face lies a little above the middle of the picture.",
+   "transparent": true
+  },
+  {
+   "name": "case-2",
+   "file": "assets/case-2.png",
+   "size": [
+    360,
+    400
+   ],
+   "prompt": "Wall clock without hands: eight-sided oak case, variation 1 in the shade of the wood; ivory face with plain marks, no numbers, brass ring. The middle of the face lies a little above the middle of the picture.",
+   "transparent": true
+  },
+  {
+   "name": "case-3",
+   "file": "assets/case-3.png",
+   "size": [
+    360,
+    400
+   ],
+   "prompt": "Wall clock without hands: case with rounded shoulders, dark walnut, variation 1 in the shade of the wood; ivory face with plain marks, no numbers, brass ring. The middle of the face lies a little above the middle of the picture.",
+   "transparent": true
+  },
+  {
+   "name": "case-4",
+   "file": "assets/case-4.png",
+   "size": [
+    360,
+    400
+   ],
+   "prompt": "Wall clock without hands: round walnut case, variation 2 in the shade of the wood; ivory face with plain marks, no numbers, brass ring. The middle of the face lies a little above the middle of the picture.",
+   "transparent": true
+  },
+  {
+   "name": "case-5",
+   "file": "assets/case-5.png",
+   "size": [
+    360,
+    400
+   ],
+   "prompt": "Wall clock without hands: small house with a pointed roof, dark red, variation 2 in the shade of the wood; ivory face with plain marks, no numbers, brass ring. The middle of the face lies a little above the middle of the picture.",
+   "transparent": true
+  },
+  {
+   "name": "case-6",
+   "file": "assets/case-6.png",
+   "size": [
+    360,
+    400
+   ],
+   "prompt": "Wall clock without hands: eight-sided oak case, variation 2 in the shade of the wood; ivory face with plain marks, no numbers, brass ring. The middle of the face lies a little above the middle of the picture.",
+   "transparent": true
+  },
+  {
+   "name": "case-7",
+   "file": "assets/case-7.png",
+   "size": [
+    360,
+    400
+   ],
+   "prompt": "Wall clock without hands: case with rounded shoulders, dark walnut, variation 2 in the shade of the wood; ivory face with plain marks, no numbers, brass ring. The middle of the face lies a little above the middle of the picture.",
+   "transparent": true
+  },
+  {
+   "name": "case-8",
+   "file": "assets/case-8.png",
+   "size": [
+    360,
+    400
+   ],
+   "prompt": "Wall clock without hands: round walnut case, variation 3 in the shade of the wood; ivory face with plain marks, no numbers, brass ring. The middle of the face lies a little above the middle of the picture.",
+   "transparent": true
+  },
+  {
+   "name": "case-9",
+   "file": "assets/case-9.png",
+   "size": [
+    360,
+    400
+   ],
+   "prompt": "Wall clock without hands: small house with a pointed roof, dark red, variation 3 in the shade of the wood; ivory face with plain marks, no numbers, brass ring. The middle of the face lies a little above the middle of the picture.",
+   "transparent": true
+  },
+  {
+   "name": "case-10",
+   "file": "assets/case-10.png",
+   "size": [
+    360,
+    400
+   ],
+   "prompt": "Wall clock without hands: eight-sided oak case, variation 3 in the shade of the wood; ivory face with plain marks, no numbers, brass ring. The middle of the face lies a little above the middle of the picture.",
+   "transparent": true
+  },
+  {
+   "name": "case-11",
+   "file": "assets/case-11.png",
+   "size": [
+    360,
+    400
+   ],
+   "prompt": "Wall clock without hands: case with rounded shoulders, dark walnut, variation 3 in the shade of the wood; ivory face with plain marks, no numbers, brass ring. The middle of the face lies a little above the middle of the picture.",
+   "transparent": true
+  },
+  {
+   "name": "case-12",
+   "file": "assets/case-12.png",
+   "size": [
+    360,
+    400
+   ],
+   "prompt": "Wall clock without hands: round walnut case, variation 4 in the shade of the wood; ivory face with plain marks, no numbers, brass ring. The middle of the face lies a little above the middle of the picture.",
+   "transparent": true
+  },
+  {
+   "name": "case-13",
+   "file": "assets/case-13.png",
+   "size": [
+    360,
+    400
+   ],
+   "prompt": "Wall clock without hands: small house with a pointed roof, dark red, variation 4 in the shade of the wood; ivory face with plain marks, no numbers, brass ring. The middle of the face lies a little above the middle of the picture.",
+   "transparent": true
+  },
+  {
+   "name": "case-14",
+   "file": "assets/case-14.png",
+   "size": [
+    360,
+    400
+   ],
+   "prompt": "Wall clock without hands: eight-sided oak case, variation 4 in the shade of the wood; ivory face with plain marks, no numbers, brass ring. The middle of the face lies a little above the middle of the picture.",
+   "transparent": true
+  },
+  {
+   "name": "case-15",
+   "file": "assets/case-15.png",
+   "size": [
+    360,
+    400
+   ],
+   "prompt": "Wall clock without hands: case with rounded shoulders, dark walnut, variation 4 in the shade of the wood; ivory face with plain marks, no numbers, brass ring. The middle of the face lies a little above the middle of the picture.",
+   "transparent": true
+  },
+  {
+   "name": "hook",
+   "file": "assets/hook.png",
+   "size": [
+    360,
+    400
+   ],
+   "prompt": "Empty place on a wall: faint round mark and a small brass hook above it.",
+   "transparent": true
+  },
+  {
+   "name": "small",
+   "file": "assets/small.png",
+   "size": [
+    48,
+    220
+   ],
+   "prompt": "Short blued clock hand pointing up, turning point near the lower end.",
+   "transparent": true
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1200,
+    675
+   ],
+   "prompt": "Watchmaker's bench from above: four brass and steel gears with ruby bearings that really mesh, from the upper left to the middle; at the right a large ivory clock face, a green tin frog riding on its hand. Below a tin snail, a bear's head and a winding key. Warm lamp light. No words."
+  }
+ ]
+}

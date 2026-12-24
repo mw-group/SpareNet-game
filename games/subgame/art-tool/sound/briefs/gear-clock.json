@@ -1,0 +1,161 @@
+{
+ "title": "The Gear and Clock Shop",
+ "game": "A wall of clocks that run wrong. The player counts teeth, sets gears on pins, turns a key by hand to try, then winds the clock up and watches whether its little tin figure keeps pace.",
+ "player": "Thinks for a minute in silence, sets a gear with one finger, then watches for five seconds with held breath.",
+ "mood": "Evening in a small workshop, one lamp, patience, dry humour; precise little things that fit.",
+ "music": [
+  {
+   "name": "shop",
+   "seconds": 60,
+   "what": "Everywhere in the game. Calm, regular like a slow clock without being a metronome, warm, a little curious; much air for thinking. Loops without a seam.",
+   "zh": "晚上的小铺子，安静，有条理"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "every button",
+   "what": "A finger on a small wooden button.",
+   "count": 1,
+   "zh": "按钮"
+  },
+  {
+   "name": "tick",
+   "seconds": 0.1,
+   "often": "several a second while turning",
+   "what": "One tooth passes, very light and dry; must stay pleasant a thousand times.",
+   "count": 3,
+   "zh": "走一个牙"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.4,
+   "often": "once a clock",
+   "what": "A coin laid on wood.",
+   "count": 1,
+   "zh": "工钱"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.3,
+   "often": "sometimes",
+   "what": "This does not work, friendly.",
+   "count": 1,
+   "zh": "不行"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.7,
+   "often": "eight times in all",
+   "what": "A new tool is put on the bench.",
+   "count": 1,
+   "zh": "买工具"
+  },
+  {
+   "name": "seat",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "A brass gear drops onto its pin and sits: small, exact, satisfying.",
+   "count": 1,
+   "zh": "齿轮落座"
+  },
+  {
+   "name": "lift",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "A brass gear is lifted from felt or pin.",
+   "count": 1,
+   "zh": "拿起齿轮"
+  },
+  {
+   "name": "gap",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "A gear sits but touches nothing, or does not go down: dull, a little empty.",
+   "count": 1,
+   "zh": "合不上"
+  },
+  {
+   "name": "ding",
+   "seconds": 0.6,
+   "often": "every round of the last pin",
+   "what": "One small clear stroke of a table clock.",
+   "count": 1,
+   "zh": "转满一圈"
+  },
+  {
+   "name": "chime",
+   "seconds": 1.5,
+   "often": "once a clock",
+   "what": "All three animals meet, or a clock is hung on the wall.",
+   "count": 1,
+   "zh": "见面、挂上墙"
+  },
+  {
+   "name": "grand",
+   "seconds": 2,
+   "often": "once a clock",
+   "what": "A deep warm stroke under the success.",
+   "count": 1,
+   "zh": "修好时的低音"
+  },
+  {
+   "name": "all",
+   "seconds": 4,
+   "often": "once at the end",
+   "what": "Sixteen clocks strike together, not quite at the same moment.",
+   "count": 1,
+   "zh": "十六只一起响"
+  },
+  {
+   "name": "stop",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "A clockwork loses its way and stands still, comical, not sad.",
+   "count": 1,
+   "zh": "走不准，停下"
+  },
+  {
+   "name": "wind",
+   "seconds": 0.6,
+   "often": "spare",
+   "what": "A spring is wound.",
+   "count": 1,
+   "zh": "上弦（备用）"
+  },
+  {
+   "name": "page",
+   "seconds": 0.4,
+   "often": "once a clock",
+   "what": "A page of a thick old ledger.",
+   "count": 1,
+   "zh": "翻账本"
+  },
+  {
+   "name": "cloth",
+   "seconds": 0.5,
+   "often": "every winding",
+   "what": "A soft cloth is pulled away.",
+   "count": 1,
+   "zh": "掀布"
+  },
+  {
+   "name": "win",
+   "seconds": 1.2,
+   "often": "once a clock",
+   "what": "It keeps time: short, bright, modest.",
+   "count": 1,
+   "zh": "走准了"
+  },
+  {
+   "name": "key",
+   "seconds": 0.7,
+   "often": "every winding",
+   "what": "A key turns three times in a clockwork.",
+   "count": 1,
+   "zh": "上弦的钥匙"
+  }
+ ],
+ "zh": "钟表铺的小声音：干、准、轻"
+}
