@@ -1,0 +1,258 @@
+{
+ "style": "Clean modern storybook illustration, soft vector-like shading with fine material detail, muted palette of pale grey wood (#d6d7d2), slate blue (#1f2d38), porcelain white, brass (#dca548) and one coral red accent (#e8694a). Calm afternoon light from the upper right. No text, no letters, no logo, no border. ",
+ "items": [
+  {
+   "name": "desk",
+   "file": "assets/img/desk.png",
+   "size": [
+    1720,
+    968
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "A pale grey washed oak table top seen from straight above, edge to edge, long boards from left to right, very low contrast, a slanting band of soft window light. Nothing lies on it."
+  },
+  {
+   "name": "board",
+   "file": "assets/img/board.png",
+   "size": [
+    1372,
+    1108
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A flat rectangular board of dark slate blue cloth between two thick panes of clear glass with greenish edges, four brass screws in the corners, and an exact grid of 17 by 13 tiny dark round holes, evenly spaced (70 pixels apart, first hole 126 pixels from the left edge and 134 from the top). Seen from the front, two faint slanting reflections."
+  },
+  {
+   "name": "peg-nailed",
+   "file": "assets/img/peg-nailed.png",
+   "size": [
+    132,
+    144
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "One small round peg of grey lacquered metal seen from the front and a little from below, its stem going back; only this object."
+  },
+  {
+   "name": "peg-own",
+   "file": "assets/img/peg-own.png",
+   "size": [
+    132,
+    144
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "One small round wooden peg lacquered coral red seen from the front and a little from below, its stem going back; only this object."
+  },
+  {
+   "name": "bell",
+   "file": "assets/img/bell.png",
+   "size": [
+    162,
+    156
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "One tiny old brass bell, unlit and dull, front view; only this object."
+  },
+  {
+   "name": "bell-lit",
+   "file": "assets/img/bell-lit.png",
+   "size": [
+    162,
+    156
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same tiny brass bell, shining with a warm glow; only this object."
+  },
+  {
+   "name": "basin",
+   "file": "assets/img/basin.png",
+   "size": [
+    320,
+    260
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A white enamel wash basin with a blue rim, half full of soapy water with a cluster of iridescent bubbles, seen from slightly above; only this object."
+  },
+  {
+   "name": "tray",
+   "file": "assets/img/tray.png",
+   "size": [
+    300,
+    168
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small oblong block of cork with rounded corners, seen from slightly above; only this object."
+  },
+  {
+   "name": "pane-open",
+   "file": "assets/img/pane-open.png",
+   "size": [
+    128,
+    168
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "One upright pane of clouded white glass, empty, with a soft slanting reflection."
+  },
+  {
+   "name": "pane-shut",
+   "file": "assets/img/pane-shut.png",
+   "size": [
+    128,
+    168
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "One upright window opening closed by small horizontal wooden slats."
+  },
+  {
+   "name": "room0",
+   "file": "assets/img/room0.png",
+   "size": [
+    1720,
+    968
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "An old workshop room seen from the front: a wide white wooden window of 4 by 2 sashes with three upright panes each (24 panes, exactly even, the whole window 932 by 248 pixels with its middle 108 pixels above the picture's middle), a plain plaster wall and a floor of long brown boards running away from us. early morning, pale peach sky; the light of the window lies on the floor. No people, no furniture."
+  },
+  {
+   "name": "room1",
+   "file": "assets/img/room1.png",
+   "size": [
+    1720,
+    968
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "An old workshop room seen from the front: a wide white wooden window of 4 by 2 sashes with three upright panes each (24 panes, exactly even, the whole window 932 by 248 pixels with its middle 108 pixels above the picture's middle), a plain plaster wall and a floor of long brown boards running away from us. noon, clear light blue sky; the light of the window lies on the floor. No people, no furniture."
+  },
+  {
+   "name": "room2",
+   "file": "assets/img/room2.png",
+   "size": [
+    1720,
+    968
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "An old workshop room seen from the front: a wide white wooden window of 4 by 2 sashes with three upright panes each (24 panes, exactly even, the whole window 932 by 248 pixels with its middle 108 pixels above the picture's middle), a plain plaster wall and a floor of long brown boards running away from us. dusk, orange and rose sky; the light of the window lies on the floor. No people, no furniture."
+  },
+  {
+   "name": "room3",
+   "file": "assets/img/room3.png",
+   "size": [
+    1720,
+    968
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "An old workshop room seen from the front: a wide white wooden window of 4 by 2 sashes with three upright panes each (24 panes, exactly even, the whole window 932 by 248 pixels with its middle 108 pixels above the picture's middle), a plain plaster wall and a floor of long brown boards running away from us. a rainy day, soft grey sky; the light of the window lies on the floor. No people, no furniture."
+  },
+  {
+   "name": "room4",
+   "file": "assets/img/room4.png",
+   "size": [
+    1720,
+    968
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "An old workshop room seen from the front: a wide white wooden window of 4 by 2 sashes with three upright panes each (24 panes, exactly even, the whole window 932 by 248 pixels with its middle 108 pixels above the picture's middle), a plain plaster wall and a floor of long brown boards running away from us. night with warm lamplight from the right; the light of the window lies on the floor. No people, no furniture."
+  },
+  {
+   "name": "room5",
+   "file": "assets/img/room5.png",
+   "size": [
+    1720,
+    968
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "An old workshop room seen from the front: a wide white wooden window of 4 by 2 sashes with three upright panes each (24 panes, exactly even, the whole window 932 by 248 pixels with its middle 108 pixels above the picture's middle), a plain plaster wall and a floor of long brown boards running away from us. moonlit night, deep blue; the light of the window lies on the floor. No people, no furniture."
+  },
+  {
+   "name": "granny-calm",
+   "file": "assets/img/granny-calm.png",
+   "size": [
+    336,
+    400
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A friendly old woman, bust, round face, silver hair in a bun with a coral red peg through it, round glasses, plum cardigan over a cream blouse; a calm small smile. Cut off straight at the lower edge."
+  },
+  {
+   "name": "granny-glad",
+   "file": "assets/img/granny-glad.png",
+   "size": [
+    336,
+    400
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same old woman laughing with closed eyes. Cut off straight at the lower edge."
+  },
+  {
+   "name": "kid-calm",
+   "file": "assets/img/kid-calm.png",
+   "size": [
+    304,
+    352
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small boy of six, bust, dark hair with one strand standing up, yellow and white striped shirt; curious. Cut off straight at the lower edge."
+  },
+  {
+   "name": "kid-glad",
+   "file": "assets/img/kid-glad.png",
+   "size": [
+    304,
+    352
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same boy laughing, holding up a soap bubble with one hand. Cut off straight at the lower edge."
+  },
+  {
+   "name": "gecko",
+   "file": "assets/img/gecko.png",
+   "size": [
+    192,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A pale yellow gecko seen from below through glass, head up, all four feet with round toes spread, tail curved, looking at us; only the animal."
+  },
+  {
+   "name": "gecko-asleep",
+   "file": "assets/img/gecko-asleep.png",
+   "size": [
+    192,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same gecko in the same pose with closed eyes; only the animal."
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "A pane of glass on a dark slate board: iridescent soap films, pink, blue and gold, stretch between a few coral red wooden pegs and meet in threes at perfectly equal angles; at one of the meeting points hangs a tiny shining brass bell. Behind it, out of focus, an old woman with silver hair and glasses and a small boy look on in delight, afternoon window light. Calm dark space in the upper left for a title."
+  }
+ ]
+}

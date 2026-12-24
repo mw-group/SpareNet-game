@@ -1,0 +1,21 @@
+{
+ "title": "Soap Knows the Way",
+ "zh": "泡膜抄近路",
+ "game": "A quiet puzzle on a workshop table. Two panes of glass hold a few pegs; dipped into soapy water, thin films stretch between them and always find the shortest way. The player only moves the pegs, and the spot where three films meet slides over to small bells. Finished films become panes of a great window.",
+ "player": "People who want something beautiful and calm for a few minutes, children too. They move a peg slowly, watch, move it again. Nothing hurries, nothing can be lost.",
+ "mood": "An afternoon by a large window in an old workshop. Far voices outside, soap and wood, a grandmother who has time.",
+ "music": [
+  { "name": "afternoon", "seconds": 120, "what": "The whole game, for an hour and more. Light through a window that wanders over the floor. So quiet that a small bell stands out clearly.", "zh": "午后，整个游戏" }
+ ],
+ "effects": [
+  { "name": "tap", "seconds": 0.1, "often": "every button", "what": "You touch a button of porcelain.", "zh": "按钮" },
+  { "name": "dip", "seconds": 0.8, "often": "every minute", "what": "The glass is dipped and lifted out of the soapy water. Wet, light, a small expectation.", "zh": "蘸一下提起来" },
+  { "name": "lift", "seconds": 0.15, "often": "all the time", "what": "A small wooden peg is drawn out of its hole.", "zh": "拿起柱子" },
+  { "name": "peg", "seconds": 0.15, "often": "all the time", "what": "The peg sits down in a hole. Neat, round, never tiring.", "count": 2, "zh": "柱子落孔" },
+  { "name": "bell", "seconds": 1.2, "often": "several times a minute", "what": "A tiny bell far away answers because the films have come to it. The game plays it at different heights; two together should sound like talking.", "zh": "小铃" },
+  { "name": "pop", "seconds": 0.2, "often": "now and then", "what": "One film bursts under your finger. You want to do it again at once.", "count": 3, "zh": "戳破" },
+  { "name": "blow", "seconds": 0.8, "often": "on the bare board", "what": "A bubble grows at the end of a straw.", "zh": "吹泡" },
+  { "name": "near", "seconds": 0.5, "often": "seldom", "what": "Something is hung on the easel and looks good there.", "zh": "挂上画架" },
+  { "name": "done", "seconds": 2.6, "often": "every few minutes", "what": "All bells have rung and a light runs through the whole film. Quiet joy, a held breath let go.", "zh": "都响了" }
+ ]
+}

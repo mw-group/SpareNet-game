@@ -1,0 +1,125 @@
+{
+ "en": {
+  "goal": "Place your pegs so that the spots where three soap films meet come to rest by the bells.",
+  "steps": [
+   "Drag a red peg from the cork into the glass. The film joins all the pegs and finds the shortest way by itself.",
+   "Drag slowly and watch where the meeting point slides. When it stops beside a bell, the bell rings.",
+   "Ring every bell and the film becomes a pane of the great window. Two films out of three open the next window.",
+   "If the pegs look right but nothing rings, dip again: the film may settle another way.",
+   "On the bare board you can pop films, blow bubbles, keep boards on the easel and make puzzles for friends."
+  ],
+  "controls": [
+   {
+    "input": "Drag a peg",
+    "does": "Move it; off the glass takes it back"
+   },
+   {
+    "input": "Tap the basin",
+    "does": "Dip again"
+   },
+   {
+    "input": "Tap a film",
+    "does": "Pop it"
+   },
+   {
+    "input": "Arrows, Space",
+    "does": "Move, pick up and put down a peg"
+   },
+   {
+    "input": "E, R, F, Q, Esc",
+    "does": "Next peg, dip, pop, blow or pop on the bare board, set aside"
+   },
+   {
+    "input": "Gamepad: stick, A, RB, X, Y, B, Start",
+    "does": "Move, pick up, next peg, dip, pop, take back, set aside"
+   }
+  ],
+  "tips": [
+   "Three corners are always equal, so a peg belongs on the line that makes them equal.",
+   "After thirty moves a gecko lies down where a peg belongs.",
+   "There is no clock and no way to lose."
+  ]
+ },
+ "ja": {
+  "goal": "三枚の膜が出会うところが鈴のそばで止まるように、棒を立てます。",
+  "steps": [
+   "コルクから赤い棒をガラスの中へ。膜はすべての棒をつなぎ、いちばん短い道を自分で見つけます。",
+   "ゆっくり動かして、出会うところのゆくえを見ます。鈴のそばで止まると、鈴が鳴ります。",
+   "ぜんぶ鳴ると、その一枚が大窓にはまります。三枚のうち二枚で、次の窓がひらきます。",
+   "棒は合っていそうなのに鳴らないときは、もう一度ひたすと形が変わることがあります。",
+   "「まっさらな板」では、膜を割る、吹く、イーゼルにかける、友だちへの問題を作ることができます。"
+  ],
+  "controls": [
+   {
+    "input": "棒をドラッグ",
+    "does": "動かす。ガラスの外へ出すと手元にもどる"
+   },
+   {
+    "input": "たらいにふれる",
+    "does": "もう一度ひたす"
+   },
+   {
+    "input": "膜にふれる",
+    "does": "その一枚を割る"
+   },
+   {
+    "input": "矢印、スペース",
+    "does": "移動、棒を持つ・置く"
+   },
+   {
+    "input": "E、R、F、Q、Esc",
+    "does": "次の棒、ひたす、割る、吹くと割るの切りかえ、ひとやすみ"
+   },
+   {
+    "input": "ゲームパッド：スティック、A、RB、X、Y、B、Start",
+    "does": "移動、持つ・置く、次の棒、ひたす、割る、しまう、ひとやすみ"
+   }
+  ],
+  "tips": [
+   "三つの角はいつも同じ大きさ。それを手がかりに棒の場所を考えます。",
+   "30回動かすと、棒の置き場所のあたりにヤモリが来ます。",
+   "時間制限も負けもありません。"
+  ]
+ },
+ "zh": {
+  "goal": "摆好柱子，让三片膜碰头的地方停在铃铛旁边。",
+  "steps": [
+   "把红柱子从软木上拖进玻璃里。膜会连着所有柱子，自己找最短的路。",
+   "慢慢拖，看碰头的地方往哪滑。停在铃旁边，铃就响。",
+   "铃全响，这一张就嵌进大窗。三张里做成两张，下一扇窗就开。",
+   "柱子看着没错却不响，就重新蘸一次，膜可能换个样子。",
+   "空板子上可以戳破、吹泡、挂上画架，还能给朋友出题。"
+  ],
+  "controls": [
+   {
+    "input": "拖动柱子",
+    "does": "移动；拖出玻璃就收回来"
+   },
+   {
+    "input": "点水盆",
+    "does": "重新蘸"
+   },
+   {
+    "input": "点膜",
+    "does": "戳破那一片"
+   },
+   {
+    "input": "方向键、空格",
+    "does": "移动，拿起放下柱子"
+   },
+   {
+    "input": "E、R、F、Q、Esc",
+    "does": "换一根柱子、重蘸、戳破、切换吹泡、先放着"
+   },
+   {
+    "input": "手柄：摇杆、A、RB、X、Y、B、Start",
+    "does": "移动、拿起放下、换一根、重蘸、戳破、收回、先放着"
+   }
+  ],
+  "tips": [
+   "三个角总是一样大，照这个去想柱子该在哪条线上。",
+   "拖了三十次还没成，壁虎会趴到柱子该在的那一片。",
+   "没有时间限制，也不会输。"
+  ]
+ }
+}
