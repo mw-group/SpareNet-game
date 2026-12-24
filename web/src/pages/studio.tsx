@@ -4,6 +4,7 @@ import {
   ChartColumn, Check, CircleDashed, Code2, Eye, EyeOff, FileAudio, FileImage, FileJson, Film, Hammer, ImagePlus, Lightbulb, Loader, Music, Palette, Pencil,
   Play, Search, Send, Sparkles, Upload, Wand2, Workflow, type LucideIcon,
 } from 'lucide-react';
+import { useBoards } from '../store/board';
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { useSession } from '../account';
 import { api, errorText, useApi } from '../api';
@@ -72,7 +73,7 @@ export function CreatePage() {
     if (idea.trim().length < 4) { toast(t('studio.describeYourGameFirst'), true); return; }
     setBusy(true);
     try {
-      const made = await api<{ id: string; job: number }>('/studio/games', { idea: idea.trim(), category, tags, orientation });
+      const made = await api<{ id: string; job: number }>('/studio/games', { idea: idea.trim(), category, tags, orientation, auto: useBoards.getState().auto });
       reload();
       // Straight to the game's workbench, where every step can be watched.
       navigate('/studio/games/' + made.id);

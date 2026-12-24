@@ -61,6 +61,18 @@ export function Pill({ tone = 'neutral', children }: { tone?: Tone; children: Re
   return <span className={cx('inline-flex h-6 items-center gap-1 rounded-full px-2.5 text-xs font-medium whitespace-nowrap', TONE[tone])}>{children}</span>;
 }
 
+/** An on/off switch with its name beside it. */
+export function Switch({ on, onChange, label, disabled, title }: { on: boolean; onChange: (on: boolean) => void; label: string; disabled?: boolean; title?: string }) {
+  return (
+    <button type="button" role="switch" aria-checked={on} disabled={disabled} title={title} onClick={() => onChange(!on)} className="inline-flex items-center gap-2 text-[13px] text-dim disabled:opacity-50">
+      <span className={cx('relative h-5 w-9 shrink-0 rounded-full transition-colors duration-300', on ? 'bg-pri' : 'bg-line')}>
+        <span className={cx('absolute top-0.5 h-4 w-4 rounded-full bg-white transition-all duration-300', on ? 'left-[18px]' : 'left-0.5')} />
+      </span>
+      {label}
+    </button>
+  );
+}
+
 export function Card({ className, children }: { className?: string; children: ReactNode }) {
   return <div className={cx('rounded-2xl border border-line bg-card', className)}>{children}</div>;
 }

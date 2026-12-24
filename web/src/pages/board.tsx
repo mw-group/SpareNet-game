@@ -4,7 +4,7 @@
 // the game itself and its review. Every later change is one short row below. Lines with arrow heads show the
 // order. The program itself is never shown, only what was done to it.
 
-import { Check, CircleAlert, CircleDashed, Code2, Hammer, Lightbulb, Loader, MessageSquareText, Music, Palette, Pencil, Play, RefreshCw, Send, ShieldCheck, Undo2, Volume2, type LucideIcon } from 'lucide-react';
+import { Check, CircleAlert, CircleDashed, Code2, Hammer, Lightbulb, Loader, MessageSquareText, Music, Palette, Pause, Pencil, Play, RefreshCw, Send, ShieldCheck, StepForward, Undo2, Volume2, type LucideIcon } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useSession } from '../account';
 import { ApiError, api, errorText } from '../api';
@@ -12,7 +12,8 @@ import { Canvas, GRIP, OWN_WHEEL, type CanvasEdge, type CanvasNode, type CanvasT
 import { STATUS_TONE, statusName, usd, type Game } from '../data';
 import { useLang, useT, type T } from '../i18n';
 import { navigate } from '../router';
-import { Button, Empty, Modal, Pill, cx, inputClass, playUrl, toast } from '../ui';
+import { useBoards } from '../store/board';
+import { Button, Empty, Modal, Pill, Switch, cx, inputClass, playUrl, toast } from '../ui';
 import { ERROR_TEXT, eventText, type JobEvent } from './studio';
 
 type Texts = Partial<Record<string, string>>;
@@ -27,7 +28,14 @@ interface Board {
   assets: { kind: string; name: string; file: string }[];
   old: Old[];
   redo: { pictures: boolean; imageMicro: number; soundLowMicro: number; soundHighMicro: number };
+  /** How the first generation stands between its steps. */
+  flow: { job: number | null; auto: boolean; wait: Part | null; soon: { part: Part; leftMs: number } | null; stale: Part[]; notes: { plan: string; art: string; code: string } };
 }
+type Part = 'plan' | 'art' | 'assets' | 'code' | 'build';
+/** The steps a creator can open, read and have made again. */
+type Open = 'plan' | 'art' | 'code' | 'build';
+const PARTS: Part[] = ['plan', 'art', 'assets', 'code', 'build'];
+const PART_NAME: Record<Part, Parameters<T>[0]> = { plan: 'studio.plan', art: 'board.partArt', assets: 'board.assets', code: 'common.program', build: 'studio.build' };
 interface Item { name: string; for?: string; prompt?: string }
 type Tone = NonNullable<CanvasNode['tone']>;
 
@@ -65,7 +73,11 @@ function Head({ icon: Icon, title, tone, right }: { icon: LucideIcon; title: str
     </div>
   );
 }
-const Body = ({ children, className }: { children: ReactNode; className?: string }) => <div className={cx(OWN_WHEEL, 'h-[calc(100%-49px)] cursor-auto select-text overflow-y-auto p-3 text-[13px] leading-relaxed', className)}>{children}</div>;
+const Body = ({ children, className, onOpen }: { children: ReactNode; className?: string; onOpen?: () => void }) => (
+  // A card that can be opened is opened by a press anywhere on it but on its buttons.
+  <div onClick={onOpen && ((e) => { if (!(e.target as HTMLElement).closest('button, a, textarea')) onOpen(); })}
+    className={cx(OWN_WHEEL, 'h-[calc(100%-49px)] select-text overflow-y-auto p-3 text-[13px] leading-relaxed', onOpen ? 'cursor-pointer' : 'cursor-auto', className)}>{children}</div>
+);
 const Waiting = ({ text }: { text: string }) => <div className="text-mute">{text}</div>;
 function Fact({ label, children }: { label: string; children: ReactNode }) {
   if (!children) return null;
@@ -92,24 +104,40 @@ export function BoardPage({ id }: { id: string }) {
   const [shown, setShown] = useState<{ kind: Kind; item: Item } | null>(null);
   const [words, setWords] = useState('');
   const askBox = useRef<HTMLTextAreaElement>(null);
+  // The step that is open in the window where it can be read and made again, with the words added to it.
+  const [detail, setDetail] = useState<Open | null>(null);
+  const [note, setNote] = useState('');
+  const auto = useBoards((s) => s.auto), setAuto = useBoards((s) => s.setAuto);
+  // When the step that was announced starts by itself, by this device's clock.
+  const [startsAt, setStartsAt] = useState(0);
+  const [, tick] = useState(0);
   const open = useCallback((kind: Kind, item: Item) => { setShown({ kind, item }); setWords(item.prompt ?? ''); }, []);
 
   // Asked again every moment while something is being made, and once more whenever something was sent.
   useEffect(() => {
     let alive = true, timer: ReturnType<typeof setTimeout> | undefined;
     const load = async () => {
-      let again = false;
+      let again = false, every = 1500;
       try {
         const b = await api<Board>(`/studio/games/${id}/board`);
         if (!alive) return;
         setBoard(b); setError(null);
+        setStartsAt(b.flow.soon ? Date.now() + b.flow.soon.leftMs : 0);
         again = b.jobs.some(active);
+        // A run that waits for the creator changes only when they act, so it is asked about less often.
+        every = b.flow.wait ? 4000 : 1500;
       } catch (e) { if (alive) { setError(e as ApiError); again = (e as ApiError).status === 0; } }
-      if (alive && again) timer = setTimeout(load, 1500);
+      if (alive && again) timer = setTimeout(load, every);
     };
     void load();
     return () => { alive = false; clearTimeout(timer); };
   }, [id, turn]);
+  // The seconds of the countdown.
+  useEffect(() => {
+    if (!startsAt) return;
+    const timer = setInterval(() => tick((n) => n + 1), 250);
+    return () => clearInterval(timer);
+  }, [startsAt]);
 
   const working = !!board?.jobs.some(active);
   const lastStatus = board?.jobs[board.jobs.length - 1]?.status;
@@ -126,6 +154,18 @@ export function BoardPage({ id }: { id: string }) {
     if (what.use === undefined && (what.prompt ?? '').trim().length < 4) { toast(t('board.sayHowItShouldBe'), true); return; }
     setBusy(true);
     try { await api(`/studio/games/${id}/redo`, what); setShown(null); setTurn((n) => n + 1); }
+    catch (e) { toast(errorText(e, t), true); } finally { setBusy(false); }
+  }, [id, t]);
+  const flowDo = useCallback(async (what: Record<string, unknown>) => {
+    setBusy(true);
+    try { await api(`/studio/games/${id}/flow`, what); setDetail(null); setTurn((n) => n + 1); }
+    catch (e) { toast(errorText(e, t), true); } finally { setBusy(false); }
+  }, [id, t]);
+  const switchAuto = useCallback((on: boolean) => { setAuto(on); void flowDo({ do: 'auto', on }); }, [setAuto, flowDo]);
+  const rerun = useCallback(async (part: Open, words: string) => {
+    if (part === 'plan' && words.trim().length < 4) { toast(t('studio.describeYourGameFirst'), true); return; }
+    setBusy(true);
+    try { await api(`/studio/games/${id}/rerun`, { part, note: words.trim() }); setDetail(null); setTurn((n) => n + 1); }
     catch (e) { toast(errorText(e, t), true); } finally { setBusy(false); }
   }, [id, t]);
   const retry = useCallback(async () => {
@@ -145,7 +185,10 @@ export function BoardPage({ id }: { id: string }) {
   const { nodes, edges, titles } = useMemo(() => {
     const nodes: CanvasNode[] = [], edges: CanvasEdge[] = [], titles: CanvasTitle[] = [];
     if (!board || board.jobs.length === 0) return { nodes, edges, titles };
-    const { game, plan, art } = board;
+    const { game, plan, art, flow } = board;
+    const stale = (part: Part) => flow.stale.includes(part);
+    const old = (part: Part) => (stale(part) ? <Pill tone="warn">{t('board.stale')}</Pill> : null);
+    const see = (part: Open, first: boolean) => (first ? () => { setDetail(part); setNote(part === 'plan' ? flow.notes.plan || board.jobs[0].ask : part === 'build' ? '' : flow.notes[part]); } : undefined);
     const say = (v?: Texts) => v?.[lang] ?? v?.en ?? '';
     const made = (kind: string, name: string) => board.assets.find((a) => a.name === name && (kind === 'image' ? a.kind === 'image' : a.kind !== 'image'));
 
@@ -157,10 +200,11 @@ export function BoardPage({ id }: { id: string }) {
       const failed = new Set(run.events.filter((e) => e.step === 'art' && e.code === 'image_failed').map((e) => String(e.data.name)));
       const listed = run.events.find((e) => e.step === 'art' && e.code === 'listed');
       const again = run.redo;
-      const wanted = first && Number(listed?.data.images ?? 0) > 0 ? art?.images ?? [] : (art?.images ?? []).filter((i) => drawn.has(i.name) || failed.has(i.name) || (again?.kind === 'image' && again.name === i.name));
+      const keptPictures = first && !listed && stale('art') && board.assets.some((a) => a.kind === 'image');
+      const wanted = (first && Number(listed?.data.images ?? 0) > 0) || keptPictures ? art?.images ?? [] : (art?.images ?? []).filter((i) => drawn.has(i.name) || failed.has(i.name) || (again?.kind === 'image' && again.name === i.name));
       const all = [...(art?.sounds ?? []), ...(art?.music ? [art.music] : [])];
       // A run that made one sound again shows that sound.
-      const sounds = first && tone.art !== 'wait' && listed ? all : again && again.kind !== 'image' ? all.filter((x) => x.name === again.name) : [];
+      const sounds = first && (listed || stale('art')) ? all : again && again.kind !== 'image' ? all.filter((x) => x.name === again.name) : [];
       return { run, index, tone, first, failed, listed, wanted, sounds };
     });
 
@@ -186,7 +230,7 @@ export function BoardPage({ id }: { id: string }) {
       X.build = X.code + step(CARD.code.w);
       X.play = X.build + step(CARD.build.w);
       X.review = X.play + step(playW);
-      const canRetry = first && run.id === lastRun.id && run.status === 'failed' && !working;
+      const canRetry = first && run.status === 'failed' && !working;
       // What went wrong, on the card of the step it went wrong in, with the way to go on from there.
       const fault = (stage: (typeof STAGES)[number]) => tone[stage] === 'bad' && (
         <div className="mt-3">
@@ -210,7 +254,7 @@ export function BoardPage({ id }: { id: string }) {
       nodes.push({ id: k + 'plan', x: X.plan, y, w: CARD.plan.w, h: small ? CARD.ask.h : CARD.plan.h, tone: tone.plan, content: (
         <>
           <Head icon={MessageSquareText} title={t('studio.plan')} tone={tone.plan} />
-          <Body>
+          <Body onOpen={plan ? see('plan', first) : undefined}>
             {!first ? <Lines run={run} steps={['plan']} /> : tone.plan !== 'done' || !plan ? <Waiting text={tone.plan === 'now' ? t('job.planStart') : t('board.notYet')} /> : (
               <>
                 <div className="text-base font-semibold text-ink">{say(plan.title)}</div>
@@ -229,9 +273,9 @@ export function BoardPage({ id }: { id: string }) {
 
       nodes.push({ id: k + 'art', x: X.art, y, w: CARD.art.w, h: small ? CARD.ask.h : CARD.art.h, tone: tone.art, content: (
         <>
-          <Head icon={Palette} title={t('studio.artAndSound')} tone={tone.art} />
-          <Body>
-            {!first ? <Lines run={run} steps={['art']} /> : !listed || !art ? <Waiting text={tone.art === 'now' ? t('job.artStart') : t('board.notYet')} /> : (
+          <Head icon={Palette} title={t('studio.artAndSound')} tone={tone.art} right={first ? old('art') : null} />
+          <Body onOpen={art ? see('art', first) : undefined}>
+            {!first ? <Lines run={run} steps={['art']} /> : (!listed && !stale('art')) || !art ? <Waiting text={tone.art === 'now' ? t('job.artStart') : t('board.notYet')} /> : (
               <>
                 <Fact label={t('board.style')}>{art.style}</Fact>
                 <Fact label={t('board.view')}>{art.view}</Fact>
@@ -248,8 +292,8 @@ export function BoardPage({ id }: { id: string }) {
 
       // The first run: the pictures in a frame, the sounds in a frame beside it. A change: its few pictures and sounds in the row.
       const tileTone: Tone = tone.code !== 'wait' ? 'done' : tone.art === 'bad' ? 'bad' : listed && tone.art === 'now' ? 'now' : 'wait';
-      if (frames && wanted.length) nodes.push({ id: k + 'pictures', x: 0, y: bandY, w: picturesWide, h: picturesTall, tone: tileTone, back: true, fixed: true, content: <div className="px-4 pt-3 text-[15px] font-medium text-dim">{t('board.pictures', { n: wanted.length })}</div> });
-      if (frames && sounds.length) nodes.push({ id: k + 'sounds', x: soundsX, y: bandY, w: soundsWide, h: soundsTall, tone: tileTone, back: true, fixed: true, content: <div className="px-4 pt-3 text-[15px] font-medium text-dim">{t('board.sounds', { n: sounds.length })}</div> });
+      if (frames && wanted.length) nodes.push({ id: k + 'pictures', x: 0, y: bandY, w: picturesWide, h: picturesTall, tone: tileTone, back: true, fixed: true, content: <div className="flex items-center gap-2 px-4 pt-3 text-[15px] font-medium text-dim">{t('board.pictures', { n: wanted.length })}{old('assets')}</div> });
+      if (frames && sounds.length) nodes.push({ id: k + 'sounds', x: soundsX, y: bandY, w: soundsWide, h: soundsTall, tone: tileTone, back: true, fixed: true, content: <div className="flex items-center gap-2 px-4 pt-3 text-[15px] font-medium text-dim">{t('board.sounds', { n: sounds.length })}{old('assets')}</div> });
       const wide = first ? PICTURES_WIDE : 3;
       wanted.forEach((item, i) => {
         const ready = !!made('image', item.name), bad = failed.has(item.name);
@@ -281,8 +325,8 @@ export function BoardPage({ id }: { id: string }) {
 
       nodes.push({ id: k + 'code', x: X.code, y: lowY, ...CARD.code, tone: tone.code, content: (
         <>
-          <Head icon={Code2} title={t('common.program')} tone={tone.code} />
-          <Body>
+          <Head icon={Code2} title={t('common.program')} tone={tone.code} right={first ? old('code') : null} />
+          <Body onOpen={plan ? see('code', first) : undefined}>
             {tone.code === 'wait' ? <Waiting text={t('board.notYet')} /> : <Lines run={run} steps={['code']} />}
             {run.id === lastRun.id && game.playable && !working && <Button size="sm" className="mt-3" data-action="change-program" onClick={() => askBox.current?.focus()}><Pencil size={15} />{t('board.changeProgram')}</Button>}
             {fault('code')}
@@ -292,7 +336,7 @@ export function BoardPage({ id }: { id: string }) {
       nodes.push({ id: k + 'build', x: X.build, y: lowY, ...CARD.build, tone: tone.build, content: (
         <>
           <Head icon={Hammer} title={t('studio.build')} tone={tone.build} />
-          <Body>
+          <Body onOpen={plan ? see('build', first) : undefined}>
             {tone.build === 'now' && <div className="mb-3 h-1.5 overflow-hidden rounded-full bg-line"><div className="calm-bar h-full w-2/5 rounded-full bg-pri" /></div>}
             {tone.build === 'wait' ? <Waiting text={t('board.notYet')} /> : <Lines run={run} steps={['build']} />}
             {fault('build')}
@@ -360,6 +404,8 @@ export function BoardPage({ id }: { id: string }) {
     );
   }
   const total = board.jobs.reduce((n, r) => n + r.costMicro, 0);
+  const left = startsAt ? Math.max(0, Math.ceil((startsAt - Date.now()) / 1000)) : 0;
+  const main = board.jobs[0];
   return (
     <div className="flex h-[calc(100dvh-7.5rem)] min-h-[520px] flex-col gap-3 max-sm:h-auto" data-board>
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -368,11 +414,27 @@ export function BoardPage({ id }: { id: string }) {
           <p className="text-[13px] text-dim">{t('board.sub')}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2 text-[13px]">
+          {/* The switch of a run that is under way belongs to that run; between runs it is the creator's own setting. */}
+          <span data-board-auto><Switch on={board.flow.job && board.jobs.some(active) ? board.flow.auto : auto} onChange={switchAuto} label={t('board.auto')} title={t('board.autoHint')} disabled={busy} /></span>
           <Pill tone={STATUS_TONE[board.game.status]}>{statusName(board.game.status, t)}</Pill>
           <span className="num rounded-full bg-soft px-3 py-1 text-dim" data-board-total>{t('board.spentInAll', { cost: usd(total) })}</span>
           <Button size="sm" onClick={() => navigate('/studio/games')}>{t('common.myGames')}</Button>
         </div>
       </div>
+      {(board.flow.wait || (board.flow.soon && left > 0)) && (
+        <div className="flex flex-wrap items-center gap-3 rounded-xl border border-pri/50 bg-pri-s px-4 py-2.5 text-[14px]" data-board-next>
+          <StepForward size={17} className="shrink-0 text-pri" />
+          <span className="min-w-0 flex-1" data-next-text>
+            {board.flow.wait ? t('board.nextWaits', { step: t(PART_NAME[board.flow.wait]) }) : t('board.nextSoon', { step: t(PART_NAME[board.flow.soon!.part]), n: left })}
+          </span>
+          {board.flow.wait
+            ? <Button kind="primary" size="sm" data-action="go" disabled={busy} onClick={() => void flowDo({ do: 'go' })}><Play size={15} />{t('board.start')}</Button>
+            : <>
+              <Button size="sm" data-action="pause" disabled={busy} onClick={() => void flowDo({ do: 'pause' })}><Pause size={15} />{t('board.pause')}</Button>
+              <Button kind="primary" size="sm" data-action="go" disabled={busy} onClick={() => void flowDo({ do: 'go' })}><Play size={15} />{t('board.startNow')}</Button>
+            </>}
+        </div>
+      )}
       <Canvas id={'game2:' + id} nodes={nodes} edges={edges} titles={titles} className="min-h-0 flex-1" />
       <form className="flex items-end gap-2" onSubmit={(e) => { e.preventDefault(); void send(); }}>
         <textarea ref={askBox} value={ask} onChange={(e) => setAsk(e.target.value)} rows={1} maxLength={2000} disabled={working || busy || !board.game.playable} data-board-ask
@@ -380,6 +442,59 @@ export function BoardPage({ id }: { id: string }) {
           placeholder={working ? t('board.waitForThisRun') : board.game.playable ? t('board.askForAChange') : t('board.changeAfterFirstBuild')} className={cx(inputClass, 'h-11 min-h-11 flex-1 resize-none py-2.5')} />
         <Button kind="primary" type="submit" disabled={working || busy || !board.game.playable}><Send size={16} />{t('studio.sendToTheAi')}</Button>
       </form>
+      {detail && (() => {
+        const { plan, art, flow } = board;
+        const waiting = !!flow.wait, free = !working || waiting;
+        // Going on from here takes the steps before this one as they are.
+        const canGoFrom = waiting && detail !== 'plan' && PARTS.indexOf(detail) > PARTS.indexOf(flow.wait!);
+        const say = (v?: Texts) => v?.[lang] ?? v?.en ?? '';
+        return (
+          <Modal title={t(PART_NAME[detail])} onClose={() => setDetail(null)} wide footer={<Button onClick={() => setDetail(null)}>{t('common.close')}</Button>}>
+            <div data-detail={detail}>
+              {flow.stale.includes(detail) && <p className="mb-3"><Pill tone="warn">{t('board.stale')}</Pill> <span className="text-[13px] text-dim">{t('board.staleHint')}</span></p>}
+              {detail === 'plan' && plan && (
+                <div className="text-[14px]">
+                  <div className="text-lg font-semibold">{say(plan.title)}</div>
+                  <div className="text-dim">{say(plan.blurb)}</div>
+                  <Fact label={t('board.howToPlay')}>{plan.loop}</Fact>
+                  <Fact label={t('board.howItEnds')}>{plan.end}</Fact>
+                  <Fact label={t('board.scoring')}>{plan.score}</Fact>
+                  <Fact label={t('board.difficulty')}>{plan.difficulty}</Fact>
+                  <Fact label={t('board.controls')}>{plan.actions.length ? <ul className="list-disc pl-5">{plan.actions.map((a, i) => <li key={i}>{a.does}</li>)}</ul> : null}</Fact>
+                  <Fact label={t('board.scenes')}>{plan.scenes.length ? <ul className="list-disc pl-5">{plan.scenes.map((s, i) => <li key={i}><span className="text-ink">{s.name}</span> {s.what}</li>)}</ul> : null}</Fact>
+                </div>
+              )}
+              {detail === 'art' && art && (
+                <div className="text-[14px]">
+                  <Fact label={t('board.style')}>{art.style}</Fact>
+                  <Fact label={t('board.view')}>{art.view}</Fact>
+                  {art.palette.length > 0 && <div className="mt-2 flex flex-wrap gap-1.5">{art.palette.map((c, i) => <span key={i} title={c.role} className="h-6 w-6 rounded-md border border-line" style={{ background: /^#[0-9a-f]{3,8}$/i.test(c.hex ?? '') ? c.hex : 'transparent' }} />)}</div>}
+                  {[...art.images, ...art.sounds, ...(art.music ? [art.music] : [])].length > 0 && (
+                    <ul className="mt-3 max-h-[30vh] space-y-2 overflow-y-auto rounded-xl border border-line p-3 text-[13px]">
+                      {[...art.images, ...art.sounds, ...(art.music ? [art.music] : [])].map((x) => <li key={x.name}><span className="font-medium text-ink">{x.name}</span> <span className="text-mute">{x.for}</span><div className="text-dim">{x.prompt}</div></li>)}
+                    </ul>
+                  )}
+                </div>
+              )}
+              {(detail === 'code' || detail === 'build') && main && <div className="rounded-xl border border-line p-3 text-[13px]"><Lines run={main} steps={[detail]} /></div>}
+
+              {detail !== 'build' && (
+                <>
+                  <label className="mt-4 block text-[13px] font-medium" htmlFor="step-words">{t(detail === 'plan' ? 'board.wordsForPlan' : detail === 'art' ? 'board.wordsForArt' : 'board.wordsForCode')}</label>
+                  <textarea id="step-words" data-step-words value={note} onChange={(e) => setNote(e.target.value)} rows={detail === 'plan' ? 4 : 3} maxLength={2000} className={cx(inputClass, 'mt-1.5 h-auto w-full resize-y py-2')} />
+                </>
+              )}
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <Button kind="primary" size="sm" data-action="rerun" disabled={busy || !free} onClick={() => void rerun(detail, note)}><RefreshCw size={15} />{t(detail === 'build' ? 'board.buildAgain' : 'board.makeStepAgain')}</Button>
+                {canGoFrom && <Button size="sm" data-action="go-from" disabled={busy} onClick={() => void flowDo({ do: 'go', from: detail })}><StepForward size={15} />{t('board.goFromHere')}</Button>}
+              </div>
+              <p className="mt-1.5 text-xs text-mute">{t(!free ? 'board.waitForThisRun' : detail === 'build' ? 'board.buildAgainHint' : 'board.makeStepAgainHint')}</p>
+              {canGoFrom && <p className="mt-1 text-xs text-mute">{t('board.goFromHereHint')}</p>}
+              {detail === 'code' && <p className="mt-1 text-xs text-mute">{t('board.smallChangesBelow')}</p>}
+            </div>
+          </Modal>
+        );
+      })()}
       {shown && (() => {
         const { kind, item } = shown;
         const now = board.assets.find((a) => a.name === item.name && (kind === 'image' ? a.kind === 'image' : a.kind !== 'image'));
