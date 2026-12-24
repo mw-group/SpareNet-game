@@ -73,21 +73,27 @@ const T: Record<string, (p: Pic) => void> = {
 for (const id of Object.keys(T)) add('it-' + id, 100, 100, T[id]);
 
 // ───────── Forty-eight fronts: no two are alike, and they never change ─────────
-export const CELL = { w: 74, h: 76 };
+export const CELL = { w: 74, h: 72 };
 const HANDLE: ((p: Pic) => void)[] = [
-  (p) => { L(p, oval(0, 13, 10), 6); L(p, oval(0, 13, 10), 2.8, '#d9b56a'); I(p, oval(0, 3, 4.5), '#d9b56a', 2); }, (p) => I(p, oval(0, 8, 9), '#4b2a18', 2.6), (p) => { L(p, 'M-15 4Q-15 16 0 16Q15 16 15 4', 6.5); L(p, 'M-15 4Q-15 16 0 16Q15 16 15 4', 3, '#8d9196'); dots(p, [[-15, 3], [15, 3]], 3.6); },
-  (p) => I(p, 'M-16 2Q0 -4 16 2Q15 17 0 18Q-15 17 -16 2Z', '#b98a3c', 2.6), (p) => { I(p, 'M-7 0L7 0L6 22L0 26L-6 22Z', '#a9603f', 2.6); dots(p, [[0, 5]], 2.2); }, (p) => I(p, oval(0, 8, 10), '#e9dfca', 2.6), (p) => I(p, box(0, 8, 30, 8, 4), '#6f7579', 2.6), (p) => { L(p, 'M-10 2C-14 20 14 20 10 2', 5.5); L(p, 'M-10 2C-14 20 14 20 10 2', 2.6, '#e6d3a8'); },
+  (p) => { L(p, oval(0, 13, 10), 6); L(p, oval(0, 13, 10), 2.8, '#d9b56a'); I(p, oval(0, 3, 4.5), '#d9b56a', 2); }, (p) => I(p, oval(0, 8, 10), '#5b86a8', 2.6), (p) => { L(p, 'M-15 4Q-15 16 0 16Q15 16 15 4', 6.5); L(p, 'M-15 4Q-15 16 0 16Q15 16 15 4', 3, '#c6cccd'); dots(p, [[-15, 3], [15, 3]], 3.6); },
+  (p) => I(p, 'M-16 2Q0 -4 16 2Q15 17 0 18Q-15 17 -16 2Z', '#b98a3c', 2.6), (p) => { I(p, 'M-7 0L7 0L6 22L0 26L-6 22Z', '#a9603f', 2.6); dots(p, [[0, 5]], 2.2); }, (p) => I(p, oval(0, 8, 10), '#e9dfca', 2.6), (p) => I(p, box(0, 8, 32, 10, 4), '#b9c0c2', 2.6), (p) => { L(p, 'M-10 2C-14 20 14 20 10 2', 5.5); L(p, 'M-10 2C-14 20 14 20 10 2', 2.6, '#e6d3a8'); },
 ];
+/** The painted sign over the handle: large and bright, because the player remembers a drawer by it. */
+const PAINT = { cream: '#fff3d0', red: '#e2452f', blue: '#4f9ed0', green: '#8cc152', gold: '#ffc93c', pink: '#f59ab0' };
+const S = (p: Pic, d: string, c: string): void => { p.line(d, C.ink, 5); p.fill(d, c); };
+const M = (p: Pic, d: string, c: string, w = 5): void => { p.line(d, C.ink, w + 4); p.line(d, c, w); };
 const MARK: ((p: Pic) => void)[] = [
-  () => { /* plain */ }, (p) => { p.line(oval(17, -18, 10), '#1c100a', 3, { a: 0.5 }); }, (p) => { p.fill(blob([[-28, -30], [-10, -32], [-6, -20], [-20, -12], [-30, -18]]), '#23406a', { a: 0.6 }); }, (p) => { L(p, 'M-28 24L-12 6M-24 28L-14 17', 1.8, '#1c100a'); }, (p) => { L(p, 'M12 -26Q22 -34 30 -26Q22 -18 12 -26L7 -31M12 -26L7 -21', 2.2, '#1c100a'); }, (p) => { p.fill('M16 38L37 38L37 16Z', '#d3a26a'); L(p, 'M16 38L37 16', 2.2); dots(p, [[29, 32]], 2); },
-  (p) => { p.fill(oval(-20, -20, 9, 6), '#2a160c', { a: 0.75 }); L(p, oval(-20, -20, 13, 9), 1.4, '#2a160c'); }, (p) => { L(p, 'M-37 -10L-20 -14L-8 -8L10 -13', 2, '#1c100a'); }, (p) => { p.fill(oval(22, -22, 8), '#c63f29', { a: 0.75 }); }, (p) => { L(p, 'M-30 -20L-23 -31L-16 -20Z', 2.4, '#1c100a'); }, (p) => { p.fill(blob([[8, -36], [36, -36], [36, -24], [22, -28]]), '#5b7a4c', { a: 0.75 }); }, (p) => { for (const x of [-26, -20, -14]) L(p, `M${x} -30L${x} -18`, 2, '#1c100a'); L(p, 'M-30 -20L-10 -28', 2, '#1c100a'); },
+  (p) => S(p, oval(0, -16, 13), PAINT.cream), (p) => M(p, oval(0, -16, 11), PAINT.gold), (p) => S(p, blob([[-18, -20], [-6, -30], [6, -27], [19, -18], [8, -5], [-8, -4]]), PAINT.blue), (p) => { for (const x of [-10, 0, 10]) M(p, `M${x + 5} -28L${x - 5} -6`, PAINT.cream, 4); },
+  (p) => { S(p, 'M-22 -16Q-6 -34 12 -16L24 -27L24 -5L12 -16Q-6 2 -22 -16Z', PAINT.cream); p.fill(oval(-10, -18, 2.4), C.ink); }, (p) => S(p, 'M0 -31L20 -5L-20 -5Z', PAINT.red),
+  (p) => { S(p, oval(0, -16, 19, 13), PAINT.cream); p.fill(oval(0, -16, 7.5), PAINT.blue); p.fill(oval(0, -16, 3.2), C.ink); }, (p) => M(p, 'M-24 -10L-14 -23L-3 -10L8 -23L22 -9', PAINT.blue), (p) => S(p, oval(0, -16, 13), PAINT.red), (p) => S(p, 'M0 -33L5 -22L17 -21L8 -13L11 -2L0 -8L-11 -2L-8 -13L-17 -21L-5 -22Z', PAINT.gold),
+  (p) => { S(p, 'M-22 -4C-22 -28 0 -34 22 -28C18 -8 0 0 -22 -4Z', PAINT.green); p.line('M-18 -7Q0 -14 14 -24', C.ink, 2); }, (p) => { for (let i = 0; i < 5; i++) { const t = i * 1.2566 + 0.3; S(p, oval(Math.cos(t) * 9, -16 + Math.sin(t) * 9, 6), PAINT.pink); } p.fill(oval(0, -16, 5.5), PAINT.cream); },
 ];
 const TONE = ['#a4683a', '#8f5530', '#b67c48', '#7d482a', '#9c6e3e', '#ad6a42', '#86603a'];
 /** Colour, handle and mark of drawer i. */
-export const looks = (i: number): [number, number, number] => { const r = Math.floor(i / 8), c = i % 8; return [(i * 5 + r * 3) % 7, (c * 3 + r * 5) % 8, (c * 5 + r * 7 + (c * r) % 3) % 12]; };
+export const looks = (i: number): [number, number, number] => { const r = Math.floor(i / 8), c = i % 8; return [(i * 5 + r * 3) % 7, (c * 3 + r * 5) % 8, ((r < 3 ? c : 7 - c) * 5 + r * 8) % 12]; };
 function face(p: Pic, i: number): void {
   const [t, h, m] = looks(i), c = TONE[t], w = CELL.w - 4, H = CELL.h - 6, d = box(0, 0, w, H, 4); p.fill(d, '#180c06', { a: 0.6, blur: 3, dy: 4 });
-  p.fill(d, { from: [0, -H / 2], to: [0, H / 2], stops: [[0, mix(c, '#ffe0a8', 0.24)], [0.5, c], [1, mix(c, C.ink, 0.36)]] }); p.within(d, () => { for (let k = 0; k < 9; k++) { const y = -36 + k * 9, a = noise(i * 7.7, k) * 8 - 4; p.line(curve([[-40, y + a], [-12, y - a * 0.6], [14, y + a * 0.8], [40, y - a]]), C.ink, 1.3, { a: 0.24 }); } MARK[m](p); }); p.line(box(0, 0, w - 9, H - 9, 2), '#f0c88c', 1.4, { a: 0.4 }); p.line(d, C.ink, 2.8); HANDLE[h](p);
+  p.fill(d, { from: [0, -H / 2], to: [0, H / 2], stops: [[0, mix(c, '#ffe0a8', 0.24)], [0.5, c], [1, mix(c, C.ink, 0.36)]] }); p.within(d, () => { for (let k = 0; k < 9; k++) { const y = -36 + k * 9, a = noise(i * 7.7, k) * 8 - 4; p.line(curve([[-40, y + a], [-12, y - a * 0.6], [14, y + a * 0.8], [40, y - a]]), C.ink, 1.3, { a: 0.24 }); } MARK[m](p); }); p.line(box(0, 0, w - 9, H - 9, 2), '#f0c88c', 1.4, { a: 0.4 }); p.line(d, C.ink, 2.8); p.at(0, 9, 0, 0.86, 0.86, () => HANDLE[h](p));
 }
 for (let i = 0; i < 48; i++) add('face-' + i, CELL.w + 4, CELL.h + 4, (p) => face(p, i));
 add('hole', CELL.w + 4, CELL.h + 4, (p) => { const d = box(0, 0, CELL.w - 4, CELL.h - 6, 4); p.fill(d, { from: [0, -38], to: [0, 38], stops: [[0, '#0d0603'], [0.4, '#3a2415'], [1, '#6b4527']] }); p.line(d, C.ink, 2.8); p.line(`M${-34} 26L34 26`, '#8a5c36', 3); });

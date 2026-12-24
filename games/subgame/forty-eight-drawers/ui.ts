@@ -5,7 +5,7 @@ import { C, need } from './art';
 import type { Who } from './goods';
 import type { Tool } from './shop';
 
-export const W = 960, H = 540, NOTE = -244;
+export const W = 960, H = 540, NOTE = -236;
 export const LAYER = { back: -60, wall: 0, card: 20, hud: 30, fly: 40, note: 50, shade: 100, sheet: 102, text: 106 };
 
 // ───────── Saved state ─────────
@@ -116,9 +116,9 @@ export class Notes {
     if (later && this.now.length) { this.wait.push([text, seconds]); return; }
     this.clear();
     let t = write(this.ctx, 158, NOTE, text, 24, '#fff3d8', LAYER.note + 2);
-    if (t.width > 450) { t.kill(); t = write(this.ctx, 158, NOTE, text, 23, '#fff3d8', LAYER.note + 2, { width: 450 }); }
-    t.y = Math.max(NOTE, (t.height + 24) / 2 - 264);
-    const p = sk.panel({ x: 158, y: t.y, width: Math.min(506, t.width + 50), height: t.height + 24, style: 'strip', layer: LAYER.note });
+    if (t.width > 590) { t.kill(); t = write(this.ctx, 158, NOTE, text, 22, '#fff3d8', LAYER.note + 2, { width: 590 }); }
+    t.y = Math.max(NOTE, (t.height + 16) / 2 - 266);
+    const p = sk.panel({ x: 158, y: t.y, width: Math.min(640, t.width + 50), height: t.height + 16, style: 'strip', layer: LAYER.note });
     this.now = [p, t]; this.left = seconds;
     for (const a of this.now) { a.alpha = 0; void a.tween({ alpha: 1 }, 0.25); }
   }

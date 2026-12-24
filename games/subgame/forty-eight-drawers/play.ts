@@ -8,7 +8,7 @@ import { LAYER, Notes, sk, store, write, type Store } from './ui';
 
 export type Mode = { kind: 'day'; n: number } | { kind: 'old'; n: number } | { kind: 'friend' } | { kind: 'night' };
 export interface End { got: number; goal: number; ok: boolean; clean: boolean; once: number; all: number; opened: number }
-const X0 = -112, Y0 = 208, GX = 78, GY = 79.5, PX = -282, LX = -328;
+const X0 = -112, Y0 = 213, GX = 78, GY = 75, PX = -282, LX = -328;
 const cx = (i: number): number => X0 + (i % COLS) * GX, cy = (i: number): number => Y0 - Math.floor(i / COLS) * GY;
 const cellAt = (x: number, y: number): number => { const c = Math.round((x - X0) / GX), r = Math.round((Y0 - y) / GY); return c >= 0 && c < COLS && r >= 0 && r < ROWS && Math.abs(x - X0 - c * GX) < GX / 2 && Math.abs(y - Y0 + r * GY) < GY / 2 ? r * COLS + c : -1; };
 
@@ -25,7 +25,7 @@ class Wall {
   private put(image: string, x: number, y: number, w: number, h: number, layer: number): Actor { need(this.ctx, [image]); return this.ctx.world.spawn({ x, y, image, size: { width: w, height: h }, layer }); }
   tag(i: number, item: number): void { for (const a of this.tags[i] ?? []) a.kill(); this.tags[i] = item < 0 ? null : [this.put('label', cx(i) - 13, cy(i) + 14, 46, 46, LAYER.wall + 1), this.put('it-' + GOODS[item].id, cx(i) - 13, cy(i) + 14, 38, 38, LAYER.wall + 2)]; }
   /** Pulls a drawer out for a while; `t` 0 keeps it open. */
-  pull(i: number, item: number, t: number, right = false): void { this.shut(i); const a = [this.put('hole', cx(i), cy(i), CELL.w + 4, CELL.h + 4, LAYER.wall + 3), this.put('lip', cx(i), cy(i) - 36, CELL.w + 6, 27, LAYER.wall + 6)]; if (right) { const g = this.put('glow', cx(i), cy(i), 110, 110, LAYER.wall + 4); a.push(g); } if (item >= 0) { const v = this.put('it-' + GOODS[item].id, cx(i), cy(i) - 6, 66, 66, LAYER.wall + 5); void v.tween({ y: cy(i) + 6 }, 0.16, 'out'); a.push(v); } this.open[i] = { a, t }; }
+  pull(i: number, item: number, t: number, right = false): void { this.shut(i); const a = [this.put('hole', cx(i), cy(i), CELL.w + 4, CELL.h + 4, LAYER.wall + 3), this.put('lip', cx(i), cy(i) - 34, CELL.w + 6, 26, LAYER.wall + 6)]; if (right) { const g = this.put('glow', cx(i), cy(i), 110, 110, LAYER.wall + 4); a.push(g); } if (item >= 0) { const v = this.put('it-' + GOODS[item].id, cx(i), cy(i) - 6, 66, 66, LAYER.wall + 5); void v.tween({ y: cy(i) + 6 }, 0.16, 'out'); a.push(v); } this.open[i] = { a, t }; }
   /** In the morning the empty ones stand half open: the front stays in sight, a thing lies above it. */
   half(i: number, item: number): void { this.shut(i); const a = [this.put('hole', cx(i), cy(i), CELL.w + 4, CELL.h + 4, LAYER.wall + 3), this.put('face-' + i, cx(i), cy(i) - 19, CELL.w + 6, 44, LAYER.wall + 5)]; if (item >= 0) a.push(this.put('it-' + GOODS[item].id, cx(i), cy(i) + 17, 52, 52, LAYER.wall + 6)); this.open[i] = { a, t: 0 }; }
   shut(i: number): void { const o = this.open[i]; if (!o) return; for (const a of o.a) a.kill(); this.open[i] = null; }
@@ -163,7 +163,7 @@ export class Play {
     if (this.phase === 'night') { if (input.pressed('undo')) this.on.done(); if (input.pressed('next') && this.sel >= 0 && this.s.slots[this.sel] >= 0) { const on = this.s.tags.includes(this.sel), n = labels(this.s.own); if (on || this.s.tags.length < n) { this.s.tags = on ? this.s.tags.filter((k) => k !== this.sel) : [...this.s.tags, this.sel]; this.wall.tag(this.sel, on ? -1 : this.s.slots[this.sel]); store(this.ctx, this.s); this.nightCard(); } } if (input.pressed('swap') && this.sel >= 0 && this.s.day >= 8 && this.s.swaps > 0 && this.s.slots[this.sel] >= 0) { this.swapping = this.sel; this.nightCard(); } }
     if (this.phase === 'count' && input.pressed('undo')) { this.s.count = []; store(this.ctx, this.s); this.wall.all(); this.morning(); }
   }
-  private aim(): void { this.mark?.kill(); this.mark = sk.panel({ x: cx(this.cur), y: cy(this.cur), width: 82, height: 84, style: 'pick', layer: LAYER.wall + 8 }); }
+  private aim(): void { this.mark?.kill(); this.mark = sk.panel({ x: cx(this.cur), y: cy(this.cur), width: 82, height: 80, style: 'pick', layer: LAYER.wall + 8 }); }
 
   update(dt: number, open: boolean): void {
     this.open = open; if (!open) return; this.t += dt; this.notes.update(dt); if (this.phase !== 'over' || this.mode.kind !== 'night') this.wall.update(dt); this.fingers(); this.keys(); if (this.ctx.input.device === 'touch' && this.mark) { this.mark.kill(); this.mark = null; }
