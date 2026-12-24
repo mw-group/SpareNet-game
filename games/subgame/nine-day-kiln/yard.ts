@@ -1,10 +1,10 @@
 // The yard: one page where a firing is planned, burns, is opened and sold.
 import type { Actor } from '../../../engine/api/core';
 import { back, fold, wide, type Btn, type Stage } from './kit';
-import { colOf, covered, FIRES, fits, glazesOf, kilnOf, payOf, places, rowOf, shapesOf, TONE, TRIAL, type Baked, type Fire, type Glaze, type Kiln, type Load, type Shape } from './rules';
+import { colOf, covered, fits, glazesOf, payOf, places, rowOf, shapesOf, TONE, TRIAL, type Baked, type Fire, type Glaze, type Kiln, type Load, type Shape } from './rules';
 import { bookSheet, helpSheet, menuSheet, orderSheet, potSheet, pupilSheet, settleSheet, shopSheet, showSheet, trialSheet } from './sheets';
 import { hear, music } from './sounds';
-import { giftDue, hasGift, load, priceNow, sealUp, store, takeOut, type Saved } from './state';
+import { firesNow, giftDue, hasGift, kilnNow, load, priceNow, sealUp, store, takeOut, type Saved } from './state';
 import { NAMES, TALK, TONES } from './words';
 
 export const KY = 176;
@@ -34,7 +34,7 @@ export function yard(s: Stage): void {
   }
   // ── The slips of paper
   const wide3 = saved.orders.length > 2, OW = wide3 ? 226 : 330;
-  saved.orders.forEach((o, i) => {
+  if (!first || saved.out) saved.orders.forEach((o, i) => {
     const x = (i - (saved.orders.length - 1) / 2) * (OW + 12), y = 476, w0 = o.want[0];
     s.button({ x, y, w: OW, h: 138, kind: 'slip', id: 'order' + i, go: () => orderSheet(s, i, again) });
     if (o.together) { o.want.forEach((w, k) => s.pic(`${w.shape}-${w.tone}`, x - 66 + k * 66, y + 20, 44, { w: 82 })); s.pic('i-coin', x - 34, y - 42, 44, { w: 34 }); s.text(String(payOf(o, saved.own)), x - 12, y - 42, 28, { align: 'left', layer: 44 }); return; }
@@ -45,7 +45,7 @@ export function yard(s: Stage): void {
 
   // ───────── Planning ─────────
   function plan(): void {
-    const k = kilnOf(saved.own), cs = cells(k), glazes = glazesOf(saved.own), gift = giftDue(saved), shapes: Shape[] = [...shapesOf(saved.own), ...(gift ? ['gift' as const] : [])];
+    const FIRES = firesNow(saved), k = kilnNow(saved), cs = cells(k), glazes = glazesOf(saved.own), gift = giftDue(saved), shapes: Shape[] = [...shapesOf(saved.own), ...(gift ? ['gift' as const] : [])];
     s.pic('chimney', 262, KY + 236, -2, { w: 92 }); s.pic('inside', 0, KY, 0);
     for (const c of cs) { if (rowOf(c.place) > 0) s.pic('shelf', c.x, c.foot - 10, 1, { w: c.w * 1.03, h: 20 }); if (saved.heat[c.place]) s.pic('spot-' + warm(saved.heat[c.place]), c.x, c.y - 6, 2, { w: c.w * 0.98, h: c.h * 0.95 }); }
     let glaze: Glaze = glazes[glazes.length - 1], shape: Shape = first ? 'cup' : 'bowl', brush: Fire = first ? 'pine' : 'hard'; const pots = new Map<number, Actor>(), holes = new Map<number, Actor>();
@@ -56,7 +56,7 @@ export function yard(s: Stage): void {
     };
     for (const p in saved.load) if (!cs.some((c) => c.place === +p) || !fits(k, saved.load, +p, saved.load[p].shape) || !glazes.includes(saved.load[p].glaze)) delete saved.load[p];
     cs.forEach((c) => show(c.place));
-    const refresh = (): void => { const n = Object.keys(saved.load).length, days = saved.days.every(Boolean); why.setText(!n ? s.say('noPots') : !days ? s.say('dayLeft') : `${s.say('wood', priceNow(saved))}`); sealB.enable(!!n && days); store(ctx, saved); guide(); };
+    const refresh = (): void => { const n = Object.keys(saved.load).length, days = saved.days.every(Boolean); why.visible = whyP.visible = !first; why.setText(!n ? s.say('noPots') : !days ? s.say('dayLeft') : `${s.say('wood', priceNow(saved))}`); sealB.enable(!!n && days); store(ctx, saved); guide(); };
     const put = (p: number, drag = false): boolean => {
       const had = saved.load[p], same = had && had.shape === shape && had.glaze === glaze; if (covered(saved.load, p)) { hear(ctx, 'nope'); return false; }
       if (same) { if (drag) return false; delete saved.load[p]; show(p); hear(ctx, 'lift'); refresh(); return false; }
@@ -68,42 +68,44 @@ export function yard(s: Stage): void {
     const items: [string, () => boolean, () => void, string][] = [...(glazes.length > 1 ? glazes.map((g): [string, () => boolean, () => void, string] => ['cup-wet-' + g, () => glaze === g, () => { glaze = g; }, 'g-' + g]) : []), ...shapes.map((h): [string, () => boolean, () => void, string] => [h + '-wet-bare', () => shape === h, () => { shape = h; }, 's-' + h])];
     const BW = Math.min(104, 690 / items.length - 6), gap = items.length > glazes.length && glazes.length > 1 ? 14 : 0, total = items.length * (BW + 6) + gap; let bench: Btn[] = [];
     const benchUp = (): void => {
+      if (first) return;
       for (const b of bench) b.remove(); bench = items.map(([pic, on, go, id], i) => { const x = -total / 2 + (BW + 6) * (i + 0.5) + (glazes.length > 1 && i >= glazes.length ? gap : 0); return s.button({ x, y: -92, w: BW, h: 92, icon: pic, kind: on() ? 'on' : 'quiet', id, size: Math.min(BW, 92) * (id === 's-jar' ? 0.66 : 1), go: () => { go(); benchUp(); s.focus(id); } }); });
       label.setText(`${s.say(glazeWord[glaze])}　${s.say(shape)}`);
     };
-    s.face('tag', 0, -162, 520, 40, 5); const label = s.text('　　　　　　　　　　', 0, -162, 25, { layer: 6, color: '#fbeed7' });
+    if (!first) s.face('tag', 0, -162, 520, 40, 5); const label = s.text('　　　　　　　　　　', 0, -162, 25, { layer: 6, color: '#fbeed7' });
     // The nine days
-    const DX = (i: number): number => (i - 4) * 78, tiles: Actor[] = [], fires: (Actor | null)[] = Array(9).fill(null) as null[];
-    for (let i = 0; i < 9; i++) { tiles.push(s.face(i < 4 ? 'slot' : 'card', DX(i), -238, 72, 88, 5)); }
-    const dayUp = (i: number, pop = false): void => { fires[i]?.kill(); fires[i] = null; const d = saved.days[i]; if (!d) return; const a = s.pic('fire-' + d, DX(i), -236, 7, { w: 66 }); fires[i] = a; if (pop) void s.run(0.2, (q) => { if (a.alive) a.scaleX = a.scaleY = 0.6 + 0.4 * q; }, back); };
+    const DX = (i: number): number => (first ? (i - 7) * 166 : (i - 4) * 78), DY = first ? -190 : -238, DW = first ? 146 : 72, DH = first ? 156 : 88, open = first ? [6, 7, 8] : [0, 1, 2, 3, 4, 5, 6, 7, 8], fires: (Actor | null)[] = Array(9).fill(null) as null[];
+    for (const i of open) s.face(i < 4 ? 'slot' : 'card', DX(i), DY, DW, DH, 5);
+    const dayUp = (i: number, pop = false): void => { fires[i]?.kill(); fires[i] = null; const d = saved.days[i]; if (!d || !open.includes(i)) return; const a = s.pic('fire-' + d, DX(i), DY + 2, 7, { w: first ? 128 : 66 }); fires[i] = a; if (pop) void s.run(0.2, (q) => { if (a.alive) a.scaleX = a.scaleY = 0.6 + 0.4 * q; }, back); };
     for (let i = 0; i < 9; i++) dayUp(i);
-    const setDay = (i: number, cycle: boolean): void => { const was = saved.days[i]; if (was === brush) { if (!cycle) return; brush = FIRES[(FIRES.indexOf(brush) + 1) % 4]; fireUp(); } saved.days[i] = brush; dayUp(i, true); hear(ctx, brush === 'rest' ? 'rest' : brush === 'shut' ? 'shut' : 'log'); refresh(); };
+    const setDay = (i: number, cycle: boolean): void => { const was = saved.days[i]; if (was === brush) { if (!cycle) return; brush = FIRES[(FIRES.indexOf(brush) + 1) % FIRES.length]; fireUp(); } saved.days[i] = brush; dayUp(i, true); hear(ctx, brush === 'rest' ? 'rest' : brush === 'shut' ? 'shut' : 'log'); refresh(); };
     // The four fires
     let fireB: { b: Btn; more: Actor[] }[] = [];
     const PIPS: Record<Fire, string[]> = { pine: ['p-heat', 'p-ash', 'p-ash', 'p-ash'], hard: ['p-heat', 'p-heat', 'p-ash'], shut: ['p-shut'], rest: ['p-cool'] };
     const fireUp = (): void => {
       for (const f of fireB) { f.b.remove(); f.more.forEach((a) => a.kill()); }
-      fireB = FIRES.map((f, i) => { const x = (i - 1.5) * 176, y = -362, b = s.button({ x, y, w: 168, h: 126, kind: brush === f ? 'on' : 'quiet', id: 'f-' + f, go: () => { brush = f; hear(ctx, 'tap'); fireUp(); s.focus('f-' + f); const e = saved.days.indexOf(null); if (e >= 0) setDay(e, false); } }); const pips = PIPS[f]; return { b, more: [s.pic('fire-' + f, x - 42, y + 20, 44, { w: 72 }), ...pips.map((p, q) => s.pic(p, x + 24 + (q % 2) * 32, y + 34 - Math.floor(q / 2) * 32, 44, { w: p === 'p-shut' ? 48 : 30 })), s.text(s.say(f), x, y - 38, 27, { layer: 44, font: 'sign', fit: 156 })] }; });
+      if (first) { does.visible = false; return; }
+      fireB = FIRES.map((f, i) => { const x = (i - (FIRES.length - 1) / 2) * 176, y = -356, b = s.button({ x, y, w: 168, h: 126, kind: brush === f ? 'on' : 'quiet', id: 'f-' + f, go: () => { brush = f; hear(ctx, 'tap'); fireUp(); s.focus('f-' + f); const e = saved.days.indexOf(null); if (e >= 0) setDay(e, false); } }); const pips = PIPS[f]; return { b, more: [s.pic('fire-' + f, x - 42, y + 20, 44, { w: 72 }), ...pips.map((p, q) => s.pic(p, x + 24 + (q % 2) * 32, y + 34 - Math.floor(q / 2) * 32, 44, { w: p === 'p-shut' ? 48 : 30 })), s.text(s.say(f), x, y - 38, 27, { layer: 44, font: 'sign', fit: 156 })] }; });
       does.setText(s.say(brush + 'Do'));
     };
-    s.face('tag', 0, -452, 700, 44, 5); const does = s.text(' '.repeat(60), 0, -452, 24, { layer: 6, color: '#fbeed7', width: 690, align: 'center' });
-    const sealB = s.button({ x: 0, y: -540, w: 400, h: 108, label: s.say('seal'), id: 'seal', size: 46, quiet: true, go: () => seal() });
-    s.face('tag', 0, -618, 300, 38, 5); const why = s.text('　　　　　　　　', 0, -618, 25, { layer: 6, color: '#ffd98a', width: 420, align: 'center' });
-    if (!first) s.button({ x: -286, y: -540, w: 128, h: 108, icon: 'i-trial', kind: 'quiet', id: 'trial', size: 78, go: () => trialSheet(s, saved, again) });
-    if (saved.own.includes('pupil')) s.button({ x: 286, y: -540, w: 128, h: 108, icon: 'i-pupil', kind: 'quiet', id: 'pupil', size: 78, go: () => pupilSheet(s, saved, again) });
+    if (!first) s.face('tag', 0, -446, 700, 44, 5); const does = s.text(' '.repeat(60), 0, -446, 24, { layer: 6, color: '#fbeed7', width: 690, align: 'center' });
+    const sealB = s.button({ x: 0, y: -521, w: 400, h: 92, label: s.say('seal'), id: 'seal', size: 46, quiet: true, go: () => seal() });
+    const whyP = s.face('tag', 0, -594, 320, 40, 5), why = s.text('　　　　　　　　', 0, -594, 25, { layer: 6, color: '#ffd98a', width: 420, align: 'center' });
+    if (!first) s.button({ x: -286, y: -521, w: 128, h: 92, icon: 'i-trial', kind: 'quiet', id: 'trial', size: 78, go: () => trialSheet(s, saved, again) });
+    if (saved.own.includes('pupil')) s.button({ x: 286, y: -521, w: 128, h: 92, icon: 'i-pupil', kind: 'quiet', id: 'pupil', size: 78, go: () => pupilSheet(s, saved, again) });
     benchUp(); fireUp();
     // Keys walk over places and days like over buttons
     cs.forEach((c) => s.hot({ x: c.x, y: c.y, w: c.w - 6, h: c.h - 6, id: 'c' + c.place, go: () => put(c.place) }));
-    for (let i = 0; i < 9; i++) s.hot({ x: DX(i), y: -238, w: 74, h: 92, id: 'd' + i, go: () => setDay(i, true) });
+    for (const i of open) s.hot({ x: DX(i), y: DY, w: DW + 2, h: DH + 4, id: 'd' + i, go: () => setDay(i, true) });
     // A finger may also wipe over several places or days at once.
-    let from = ''; const over = (x: number, y: number): string => { const c = cs.find((q) => Math.abs(x - q.x) < q.w / 2 && Math.abs(y - q.y) < q.h / 2); if (c) return 'c' + c.place; const i = Math.round(x / 78 + 4); return Math.abs(y + 238) < 50 && i >= 0 && i < 9 ? 'd' + i : ''; };
+    let from = ''; const over = (x: number, y: number): string => { const c = cs.find((q) => Math.abs(x - q.x) < q.w / 2 && Math.abs(y - q.y) < q.h / 2); if (c) return 'c' + c.place; const i = open.find((q) => Math.abs(x - DX(q)) <= DW / 2 + 3); return Math.abs(y - DY) < DH / 2 + 6 && i !== undefined ? 'd' + i : ''; };
     const did = new Set<string>();
     s.each(() => {
       const p = ctx.input.pointer; if (s.layers > 1) return;
       if (p.pressed) { const h = [...s.scope.hots].reverse().find((q) => !q.dead && Math.abs(p.x - q.x) < q.w / 2 && Math.abs(p.y - q.y) < q.h / 2); from = over(p.x, p.y) || (h?.id?.startsWith('s-') || h?.id?.startsWith('g-') ? 'bench' : h?.id?.startsWith('f-') ? h.id : ''); did.clear(); did.add(from); if (from.startsWith('s-') || from === 'bench') h?.go(); if (h?.id?.startsWith('f-') && brush !== h.id.slice(2)) { brush = h.id.slice(2) as Fire; } }
       else if (p.down && from) { const o = over(p.x, p.y); if (o && !did.has(o)) { if (from[0] === 'c' || from[0] === 'd') { const f = from; if (f.length && !did.has('x')) { did.add('x'); if (f[0] === 'c' && o[0] === 'c' && !same(+f.slice(1))) put(+f.slice(1), true); if (f[0] === 'd' && o[0] === 'd') setDay(+f.slice(1), false); } } did.add(o); if (o[0] === 'c' && from[0] !== 'd' && from[0] !== 'f' && !same(+o.slice(1))) put(+o.slice(1), true); if (o[0] === 'd' && (from[0] === 'd' || from[0] === 'f')) setDay(+o.slice(1), false); } }
       else if (!p.down) from = '';
-      for (let i = 0; i < 4; i++) if (ctx.input.pressed('n' + (i + 1))) { brush = FIRES[i]; fireUp(); const at = s.scope.at?.id; if (at?.[0] === 'd') setDay(+at.slice(1), false); }
+      for (let i = 0; i < FIRES.length; i++) if (ctx.input.pressed('n' + (i + 1))) { brush = FIRES[i]; fireUp(); const at = s.scope.at?.id; if (at?.[0] === 'd') setDay(+at.slice(1), false); }
       if (hand) { hand.x = aim[0] + 26; hand.y = aim[1] - 58 + Math.sin(s.now * 5) * 9; } if (halo) { halo.x = aim[0]; halo.y = aim[1]; halo.alpha = 0.55 + 0.3 * Math.sin(s.now * 5); }
     });
     const same = (p: number): boolean => { const q = saved.load[p]; return !!q && q.shape === shape && q.glaze === glaze; };
@@ -111,9 +113,10 @@ export function yard(s: Stage): void {
     let hand: Actor | null = null, halo: Actor | null = null, aim: [number, number] = [0, 0], said = '';
     const guide = (): void => {
       if (!first) return; const free = cs.find((c) => !saved.load[c.place]), day0 = saved.days.indexOf(null), key = free ? 'firstPut' : day0 >= 0 ? 'firstDay' : 'firstSeal';
-      aim = free ? [free.x, free.y] : day0 >= 0 ? [DX(day0), -238] : [0, -540]; if (!hand) { halo = s.pic('shine', 0, 0, 4, { w: 210 }); hand = s.pic('hand', 0, 0, 58, { w: 92 }); } halo!.layer = free ? 3.5 : 6; if (said !== key) { said = key; note(s.say(key), 99); }
+      aim = free ? [free.x, free.y] : day0 >= 0 ? [DX(day0), DY] : [0, -521]; if (!hand) { halo = s.pic('shine', 0, 0, 4, { w: 210 }); hand = s.pic('hand', 0, 0, 58, { w: 92 }); } halo!.layer = free ? 3.5 : 6; if (said !== key) { said = key; note(s.say(key), 99); }
     };
     if (!first && saved.n === 1 && !saved.told.includes('hot')) { saved.told.push('hot'); note(s.say('hotCool'), 6); }
+    if (!first && saved.n === 2 && !saved.told.includes('shut')) { saved.told.push('shut'); note(s.say('shutNew'), 6); }
     if (gift && !hasGift(saved.load) && !saved.told.includes('mo' + saved.gifts.length)) { saved.told.push('mo' + saved.gifts.length); note(s.say('moComes'), 8); shape = 'gift'; benchUp(); }
     refresh(); s.focus(first ? '' : 'seal');
     function seal(): void {

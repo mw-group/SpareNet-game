@@ -13,9 +13,9 @@ export interface Saved {
   orders: Order[]; oid: number; swapped: boolean; slots: (Slot | null)[]; shown: Record<string, Baked[]>;
   gifts: string[]; seal: number; trial: { start: number; end: number; tone: string; glaze: Glaze; place: number; hint: Baked['hint']; air: Baked['air'] } | null; told: string[];
 }
-/** The first nine days are laid but for the last one, four pots stand in the kiln already. */
+/** The first kiln is only two rows deep: six days burn by themselves, three are left, three pots stand in it already. */
 const NEW: Saved = {
-  own: [], coins: 45, n: 0, days: ['pine', 'pine', 'hard', 'hard', 'pine', 'hard', 'shut', 'shut', null], load: { 0: { shape: 'cup', glaze: 'bare' }, 1: { shape: 'bowl', glaze: 'bare' }, 3: { shape: 'bowl', glaze: 'bare' }, 7: { shape: 'cup', glaze: 'bare' } },
+  own: [], coins: 45, n: 0, days: ['rest', 'rest', 'hard', 'hard', 'hard', 'hard', null, null, null], load: { 0: { shape: 'cup', glaze: 'bare' }, 1: { shape: 'bowl', glaze: 'bare' }, 3: { shape: 'bowl', glaze: 'bare' } },
   burn: null, out: null, last: {}, seen: [], dex: [], notes: {}, heat: {}, orders: [], oid: 0, swapped: false, slots: [null, null, null, null, null], shown: {}, gifts: [], seal: 6, trial: null, told: [],
 };
 export function load(ctx: Ctx): Saved {
@@ -28,11 +28,14 @@ export function load(ctx: Ctx): Saved {
 export const store = (ctx: Ctx, s: Saved): void => ctx.save.set('kiln', s);
 export function fill(s: Saved): void { while (s.orders.length < (s.n < 5 ? 2 : 3)) s.orders.push(orderFor(++s.oid, s.own, s.n)); }
 export const giftDue = (s: Saved): boolean => s.gifts.length < 6 && s.n >= 20 + s.gifts.length * 6;
+export const kilnNow = (s: Saved): Kiln => (s.n ? kilnOf(s.own) : { cols: 2, rows: 2, brick: false });
+/** One thing after the other: pine alone, then hard wood and rest, then less air. */
+export const firesNow = (s: Saved): Fire[] => (s.n < 1 ? ['pine'] : s.n < 2 ? ['pine', 'hard', 'rest'] : ['pine', 'hard', 'shut', 'rest']);
 export const hasGift = (l: Load): boolean => Object.values(l).some((p) => p.shape === 'gift');
 export const priceNow = (s: Saved): number => cost(s.days.filter((d): d is Fire => !!d), s.load);
 export function sealUp(s: Saved): void {
   const days = s.days as Fire[], now = Date.now(); s.coins = Math.max(0, s.coins - priceNow(s));
-  s.burn = { start: now, end: now + longOf(s.n, s.own) * 1000, days: [...days], load: JSON.parse(JSON.stringify(s.load)) as Load, kiln: kilnOf(s.own) };
+  s.burn = { start: now, end: now + longOf(s.n, s.own) * 1000, days: [...days], load: JSON.parse(JSON.stringify(s.load)) as Load, kiln: kilnNow(s) };
 }
 export function takeOut(s: Saved): void {
   const b = s.burn!; s.out = { baked: fire(b.kiln, b.days, b.load), days: b.days, kiln: b.kiln, cleared: 0 }; s.burn = null; s.n++;
