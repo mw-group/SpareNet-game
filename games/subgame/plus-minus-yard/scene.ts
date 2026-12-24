@@ -9,7 +9,9 @@ export const GROUND = -206;
 /** The picture a kind starts with. */
 const LOOKS: Record<R.Kind, string> = { barrel: 'barrel', engine: 'engine', car: 'car', pipe: 'pipe', cube: 'cube', dog: 'dog0', drum: 'drum0', dozer: 'dozer0', rubber: 'rubber0', plusbot: 'plusbot0', rat: 'rat0', tower: 'tower', truck: 'truck_full', press: 'press_shut', crane: 'crane', coil: 'coil_plus', furnace: 'furnace_shut' };
 const WALKERS: R.Kind[] = ['dog', 'drum', 'dozer', 'rubber', 'plusbot', 'rat'];
-export const tall = (k: R.Kind): number => PICTURES[LOOKS[k]].h;
+/** Small things are drawn larger than they push, so that a finger finds them on a phone. */
+export const grown = (k: R.Kind): number => (k === 'barrel' ? 1.4 : k === 'rat' ? 1.35 : R.SPEC[k].r < 35 && !R.fixed(k) ? 1.26 : k === 'car' || k === 'dozer' || k === 'cube' ? 1.12 : 1);
+export const tall = (k: R.Kind): number => PICTURES[LOOKS[k]].h * grown(k);
 /** Height of the middle of a thing on the screen. */
 export const yOf = (t: R.Thing): number => GROUND + tall(t.kind) / 2 + t.h;
 
@@ -31,7 +33,7 @@ export class View {
   constructor(private ctx: Ctx, readonly t: R.Thing) {
     this.image = LOOKS[t.kind]; this.lastX = t.x;
     this.body = pic(ctx, this.image, t.x, yOf(t), 10);
-    this.shadow = pic(ctx, 'shadow', t.x, GROUND - 2, 5, { width: R.SPEC[t.kind].r * 2.7, height: 24 });
+    this.shadow = pic(ctx, 'shadow', t.x, GROUND - 2, 5, { width: R.SPEC[t.kind].r * 2.7 * grown(t.kind), height: 24 });
     if (t.hang) { this.cable = pic(ctx, 'cable', t.x, 262, 9, { width: 10, height: 210 }); this.claw = pic(ctx, 'claw', t.x, yOf(t) + 44, 11); }
     if (t.kind === 'crane') this.hook = pic(ctx, 'hook', t.x + (t.x < 0 ? 78 : -78), GROUND + 190, 9);
   }
@@ -57,7 +59,7 @@ export class View {
     const went = Math.abs(t.x - this.lastX); this.lastX = t.x; if (went < 8) this.walked += went;
     const image = this.face(y); if (image !== this.image) { body.setImage(image); this.image = image; }
     const float = t.mark && !t.hang && t.h < 5 && !still ? 10 + Math.sin(clock * 7 + t.id) * 2 : 0;
-    const q = this.hit < 0.5 ? Math.exp(-7 * this.hit) * Math.cos(this.hit * 24) * (still ? 0.08 : 0.32) : 0, grow = Math.min(1, 0.4 + this.age * 5);
+    const q = this.hit < 0.5 ? Math.exp(-7 * this.hit) * Math.cos(this.hit * 24) * (still ? 0.08 : 0.32) : 0, grow = Math.min(1, 0.4 + this.age * 5) * grown(t.kind);
     this.lean += ((still ? 0 : clamp(-t.v / 26, -24, 24)) - this.lean) * Math.min(1, dt * 12);
     body.x = t.x + sway; body.y = yOf(t) + float - q * 10;
     body.angle = t.kind === 'pipe' ? body.angle - (t.v * dt * 180) / Math.PI / 32 : this.lean + sway * 0.5;
@@ -80,7 +82,7 @@ export class View {
     if (want !== this.badgeIs) {
       this.badgeIs = want; for (const a of [this.badge, this.aura, this.ring]) a?.kill(); this.badge = this.aura = this.ring = null; this.ringIs = '';
       if (want) {
-        const s = own ? 50 : c.weak ? 24 : 36, wide = 90 + R.SPEC[t.kind].r * 2;
+        const s = own ? 58 : c.weak ? 30 : 42, wide = 90 + R.SPEC[t.kind].r * 2;
         this.badge = pic(ctx, name, t.x, this.top, 27, { width: s, height: s });
         if (own) { this.aura = pic(ctx, `aura_${name}`, t.x, this.body.y, 6, { width: wide, height: wide }); this.badge.scaleX = this.badge.scaleY = 1.9; void this.badge.tween({ scaleX: 1, scaleY: 1 }, 0.22, 'back'); }
       }
@@ -90,7 +92,7 @@ export class View {
     if (this.aura) { this.aura.x = this.body.x; this.aura.y = this.body.y; this.aura.alpha = 0.7 + Math.sin(clock * 6 + t.id) * 0.2; }
     if (!own) return;
     const r = `ring_${name}${clamp(Math.ceil((t.left / R.holdTime(y.gear)) * 12), 1, 12)}`;
-    if (r !== this.ringIs) { this.ringIs = r; if (this.ring) this.ring.setImage(r); else this.ring = pic(ctx, r, b.x, b.y, 26); }
+    if (r !== this.ringIs) { this.ringIs = r; if (this.ring) this.ring.setImage(r); else this.ring = pic(ctx, r, b.x, b.y, 26, { width: 72, height: 72 }); }
     if (this.ring) { this.ring.x = b.x; this.ring.y = b.y; }
   }
 
