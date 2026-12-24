@@ -1,0 +1,74 @@
+{
+  "en": {
+    "goal": "Lay dominoes all the way down the street so that the last one rings the bell, and stay ahead of them.",
+    "steps": [
+      "Pim runs by herself, four steps a second. Each tap stands one domino at her feet.",
+      "After four seconds her brother topples the first one. From then on they fall after her.",
+      "Far apart, they are slow and weak and you save dominoes. More than 3.2 steps apart, one no longer reaches the next. The pink arc shows how far.",
+      "Close together, they are strong and fast. Strength builds up over several dominoes; the white dots on each show it.",
+      "A crate needs one dot, a door two, a tub three, an iron gate four.",
+      "Stand one at the edge of a ditch, then jump. Leave room beside the cat."
+    ],
+    "controls": [
+      { "input": "Tap the right half / Space / A on a gamepad", "does": "Stand a domino" },
+      { "input": "Tap the left half / Up or W / B on a gamepad", "does": "Jump a ditch" },
+      { "input": "Button at the top left / R / X on a gamepad", "does": "Throw one back into a gap, once you own it" },
+      { "input": "Round arrow", "does": "Start the street again" },
+      { "input": "Esc / Y on a gamepad", "does": "Pause; the two halves can be swapped there" }
+    ],
+    "tips": [
+      "Two steps apart, they run exactly as fast as Pim.",
+      "Each street has three stamps. Being nearly caught and saving dominoes rarely go together: take one stamp per run.",
+      "A failed run still pays a little, and the shop makes every mistake cheaper.",
+      "After the twelfth bell the way home opens."
+    ]
+  },
+  "ja": {
+    "goal": "通りのはしまでドミノをならべ、最後の一枚で鐘を鳴らします。追いつかれないように。",
+    "steps": [
+      "ピムは一秒に四歩、ひとりで走ります。タップするたび、足もとにドミノが一枚立ちます。",
+      "四秒たつと、兄が最初の一枚を倒します。そこからドミノがうしろを追ってきます。",
+      "間を広くすると、枚数は少なく、ゆっくりで、弱くなります。3.2歩をこえると次にとどきません。うすい赤の弧が、とどく所です。",
+      "間をせまくすると、強く、速くなります。力は何枚もかけてたまります。ドミノの白い点が、その強さです。",
+      "木箱は点一つ、ドアは二つ、おけは三つ、鉄の門は四つで倒れます。",
+      "みぞの前では、ふちに一枚立ててからジャンプ。ネコのそばには立てないこと。"
+    ],
+    "controls": [
+      { "input": "画面の右半分 / スペース / ゲームパッドのA", "does": "ドミノを立てる" },
+      { "input": "画面の左半分 / 上かW / ゲームパッドのB", "does": "みぞを跳ぶ" },
+      { "input": "左上のボタン / R / ゲームパッドのX", "does": "切れ目に一枚投げてもどす（買ったあと）" },
+      { "input": "丸い矢印", "does": "同じ通りをはじめから" },
+      { "input": "Esc / ゲームパッドのY", "does": "ひと休み。左右の入れかえもここで" }
+    ],
+    "tips": [
+      "二歩おきだと、ドミノとピムは同じ速さです。",
+      "通りごとに印は三つ。「ぎりぎり」と「あまった」は、いっしょには取りにくいもの。一回に一つで十分です。",
+      "失敗しても鈴は少しもらえます。お店の品があると、失敗が軽くすみます。",
+      "十二番目の鐘を鳴らすと、帰り道が開きます。"
+    ]
+  },
+  "zh": {
+    "goal": "把骨牌一直铺到街尾，让最后一块去敲钟，自己别被追上。",
+    "steps": [
+      "皮姆自己往前跑，每秒四步。点一下，就在脚边立一块骨牌。",
+      "四秒以后，哥哥推倒第一块，骨牌就一块接一块地追过来。",
+      "放得疏：省牌，倒得慢，力气小。超过 3.2 步就够不着下一块，浅红色的弧标出最远能到哪里。",
+      "放得密：力气大，也倒得快。力气要连着好几块才攒得出来，骨牌上的白点就是力气。",
+      "纸箱要一个点，木门两个，水桶三个，铁闸四个。",
+      "过水沟先在沟边放一块再跳。猫旁边别放。"
+    ],
+    "controls": [
+      { "input": "点右半边 / 空格 / 手柄 A", "does": "立一块骨牌" },
+      { "input": "点左半边 / 上箭头或 W / 手柄 B", "does": "跳过水沟" },
+      { "input": "左上角的小手 / R / 手柄 X", "does": "往回扔一块补断口（买了以后）" },
+      { "input": "圆箭头", "does": "这条街从头来" },
+      { "input": "Esc / 手柄 Y", "does": "暂停，也可以在那里对调左右" }
+    ],
+    "tips": [
+      "隔两步放一块，骨牌和皮姆正好一样快。",
+      "每条街三枚印章。“好险”和“有剩”很难同时拿到，一趟只求一枚就好。",
+      "没跑成也有一点铃币，铺子里的东西能让失误便宜些。",
+      "敲响第十二口钟以后，回家的路就开了。"
+    ]
+  }
+}

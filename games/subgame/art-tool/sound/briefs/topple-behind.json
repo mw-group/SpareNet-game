@@ -1,0 +1,140 @@
+{
+ "title": "Topple Behind Me",
+ "game": "A side-on running game, half a minute a run. A girl runs down a street by herself; every tap stands a domino at her feet. After four seconds her brother topples the first, and the row falls after her until its last one rings a bell. Close together the dominoes are strong and fast, far apart weak and slow.",
+ "player": "Taps about twice a second, like counting steps, eyes ten steps ahead. Tries the same street again at once after a mistake. Often on a phone, on the way somewhere.",
+ "mood": "The afternoon of a small town festival, light and cheeky; behind it something that keeps coming closer.",
+ "music": [
+  {
+   "name": "festival",
+   "seconds": 90,
+   "what": "The street on the day of the domino festival: people hang out flags, somebody is showing off. Keeps the feet moving. Leaves room for the clicking of the dominoes, which is the real rhythm. Later streets take place in the evening; it still has to fit.",
+   "zh": "曲子"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "on every button",
+   "what": "You press a printed wooden button.",
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.2,
+   "often": "now and then",
+   "what": "Not now. Short and kind.",
+   "zh": "不行"
+  },
+  {
+   "name": "stand",
+   "seconds": 0.12,
+   "often": "twice a second",
+   "what": "THE beat of the game: one domino is set down on stone, dry, short, exact. The player hears by it whether the distances are even.",
+   "count": 2,
+   "zh": "立一块"
+  },
+  {
+   "name": "fall",
+   "seconds": 0.16,
+   "often": "twice a second, the whole run",
+   "what": "A domino knocks over the next one. Far away it is a small tick, close by a warning. Many of them make the chase that the player hears at his back.",
+   "count": 3,
+   "zh": "倒一块"
+  },
+  {
+   "name": "jump",
+   "seconds": 0.2,
+   "often": "once a street",
+   "what": "A nine-year-old hops over a ditch.",
+   "count": 2,
+   "zh": "跳"
+  },
+  {
+   "name": "land",
+   "seconds": 0.15,
+   "often": "once a street",
+   "what": "She lands on paving stones with a heavy bag.",
+   "count": 2,
+   "zh": "落地"
+  },
+  {
+   "name": "crash",
+   "seconds": 0.5,
+   "often": "once a street",
+   "what": "A cardboard box is knocked over by dominoes.",
+   "zh": "纸箱倒了"
+  },
+  {
+   "name": "door",
+   "seconds": 0.6,
+   "often": "once a street",
+   "what": "A wooden door falls flat onto the street. You are proud of the push.",
+   "zh": "木门倒了"
+  },
+  {
+   "name": "tub",
+   "seconds": 0.7,
+   "often": "once a street",
+   "what": "A big wooden tub tips over, heavier than the door.",
+   "zh": "水桶倒了"
+  },
+  {
+   "name": "water",
+   "seconds": 0.7,
+   "often": "with the tub, and when she falls into the ditch",
+   "what": "Water runs out over the stones.",
+   "zh": "水"
+  },
+  {
+   "name": "gate",
+   "seconds": 0.9,
+   "often": "once in the later streets",
+   "what": "An iron gate goes down: the heaviest thing in the game.",
+   "zh": "铁闸倒了"
+  },
+  {
+   "name": "meow",
+   "seconds": 0.4,
+   "often": "when it goes wrong",
+   "what": "The cat has knocked a domino over before its time and does not care.",
+   "zh": "猫拨倒了"
+  },
+  {
+   "name": "stop",
+   "seconds": 0.9,
+   "often": "after a lost run",
+   "what": "The row stops. Suddenly it is quiet; the last domino rocks and stands still. You want to try again at once.",
+   "zh": "断了"
+  },
+  {
+   "name": "bell",
+   "seconds": 3.5,
+   "often": "at the end of a won run",
+   "what": "The reward: the last domino strikes the bell at the end of the street, and the whole town hears it. Long, warm, you stop to listen until it is gone.",
+   "zh": "钟响"
+  },
+  {
+   "name": "stamp",
+   "seconds": 0.25,
+   "often": "up to three in a row",
+   "what": "A rubber stamp comes down on paper, firm and satisfied.",
+   "count": 2,
+   "zh": "盖章"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.5,
+   "often": "now and then",
+   "what": "Something new from the shop is paid for with small bells.",
+   "zh": "买东西"
+  },
+  {
+   "name": "bag",
+   "seconds": 0.4,
+   "often": "on the long street",
+   "what": "She snatches a bag full of dominoes while running.",
+   "zh": "捡牌袋"
+  }
+ ]
+}

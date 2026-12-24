@@ -1,0 +1,975 @@
+{
+ "style": "A festival poster printed in a few flat inks: clean flat shapes without outlines, shade made of small round halftone dots, tiny holes in the ink, warm paper grain. Palette: paper #f6ecd6, sand #e6d3ae, mist #bccfd4, slate #6d8fa1, navy #22395a, lamp yellow #f4bd45, and vermilion #ea4a2b for dominoes only: nothing else is ever vermilion. Seen exactly from the side, light from the upper left. Funny, tidy, original. No text, no letters, no logo, no frame.",
+ "items": [
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1024,
+    1024
+   ],
+   "prompt": "Cover picture. A long row of tall vermilion dominoes falls from the left, one onto the next, and the last one nearly touches a girl who runs to the right as fast as she can: nine years old, short navy hair with a tuft standing up, blue coat, yellow stockings, a big sand-coloured bag on her back with dominoes looking out of it; she looks back over her shoulder, mouth open, half afraid, half laughing. Behind her a cream and blue-grey street in the evening with paper flags. The falling row is the biggest thing."
+  },
+  {
+   "name": "sky-0",
+   "file": "assets/sky-0.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "Wide sky behind the street, golden afternoon, a big round sun or moon at the upper right, a few flat clouds, halftone dots getting denser upward. Calm lower half, nothing else."
+  },
+  {
+   "name": "sky-1",
+   "file": "assets/sky-1.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "Wide sky behind the street, orange-pink evening, a big round sun or moon at the upper right, a few flat clouds, halftone dots getting denser upward. Calm lower half, nothing else."
+  },
+  {
+   "name": "sky-2",
+   "file": "assets/sky-2.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "Wide sky behind the street, dusk, slate blue above and dusty pink below, a big round sun or moon at the upper right, a few flat clouds, halftone dots getting denser upward. Calm lower half, nothing else."
+  },
+  {
+   "name": "sky-3",
+   "file": "assets/sky-3.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "Wide sky behind the street, night, navy with small stars and a pale moon, a big round sun or moon at the upper right, a few flat clouds, halftone dots getting denser upward. Calm lower half, nothing else."
+  },
+  {
+   "name": "far",
+   "file": "assets/far.png",
+   "size": [
+    1280,
+    320
+   ],
+   "prompt": "A row of far roofs as flat silhouettes in two tones of mist blue, a few small lit windows. Left and right edge fit together without a seam. Transparent above the roofs."
+  },
+  {
+   "name": "road",
+   "file": "assets/road.png",
+   "size": [
+    324,
+    380
+   ],
+   "prompt": "A piece of street seen from the side: a strip of pale paving stones on top, below it a tall wall of slate-blue stone blocks. Left and right edge fit together without a seam. The paving begins 40 units below the upper edge."
+  },
+  {
+   "name": "tower",
+   "file": "assets/tower.png",
+   "size": [
+    220,
+    680
+   ],
+   "prompt": "A narrow clock tower of sand-coloured stone, navy pointed roof, an open arch with a yellow bell in it, a round clock, one lit window, a door at the foot. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "bunting",
+   "file": "assets/bunting.png",
+   "size": [
+    360,
+    74
+   ],
+   "prompt": "A hanging string with ten small three-cornered paper flags in yellow, cream and slate. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "domino-1",
+   "file": "assets/domino-1.png",
+   "size": [
+    28,
+    136
+   ],
+   "prompt": "One tall vermilion domino standing upright, seen from the side and a little from the front, darker left edge, one white dot near the top. Fills the whole height. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "domino-0",
+   "file": "assets/domino-0.png",
+   "size": [
+    28,
+    136
+   ],
+   "prompt": "The same domino with no dot. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "domino-1",
+   "refUse": "same"
+  },
+  {
+   "name": "domino-2",
+   "file": "assets/domino-2.png",
+   "size": [
+    28,
+    136
+   ],
+   "prompt": "The same domino with two white dots below each other. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "domino-1",
+   "refUse": "same"
+  },
+  {
+   "name": "domino-3",
+   "file": "assets/domino-3.png",
+   "size": [
+    28,
+    136
+   ],
+   "prompt": "The same domino with three white dots below each other. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "domino-1",
+   "refUse": "same"
+  },
+  {
+   "name": "domino-4",
+   "file": "assets/domino-4.png",
+   "size": [
+    28,
+    136
+   ],
+   "prompt": "The same domino with four white dots below each other. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "domino-1",
+   "refUse": "same"
+  },
+  {
+   "name": "domino-bad",
+   "file": "assets/domino-bad.png",
+   "size": [
+    28,
+    136
+   ],
+   "prompt": "The same domino, but lamp yellow and without dots. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "domino-1",
+   "refUse": "same"
+  },
+  {
+   "name": "pim-body",
+   "file": "assets/pim-body.png",
+   "size": [
+    84,
+    128
+   ],
+   "prompt": "Pim without arms and legs, looking to the right: head, blue coat with yellow buttons, big sand-coloured bag on the back with four vermilion dominoes looking out of it, short navy hair with a tuft standing up. Mouth closed, eager. The arms and legs are pictures of their own. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "pim-hurry",
+   "file": "assets/pim-hurry.png",
+   "size": [
+    84,
+    128
+   ],
+   "prompt": "The same, but frightened: wide eyes, open mouth. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "pim-body",
+   "refUse": "same"
+  },
+  {
+   "name": "pim-glad",
+   "file": "assets/pim-glad.png",
+   "size": [
+    84,
+    128
+   ],
+   "prompt": "The same, laughing with closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "pim-body",
+   "refUse": "same"
+  },
+  {
+   "name": "pim-arm",
+   "file": "assets/pim-arm.png",
+   "size": [
+    12,
+    36
+   ],
+   "prompt": "One hanging arm of Pim: blue sleeve, small hand at the lower end. Shoulder at the upper edge. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "pim-body",
+   "refUse": "style"
+  },
+  {
+   "name": "pim-thigh",
+   "file": "assets/pim-thigh.png",
+   "size": [
+    16,
+    32
+   ],
+   "prompt": "One upper leg of Pim in slate-blue shorts, hanging straight down. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "pim-body",
+   "refUse": "style"
+  },
+  {
+   "name": "pim-shin",
+   "file": "assets/pim-shin.png",
+   "size": [
+    26,
+    34
+   ],
+   "prompt": "One lower leg of Pim in a yellow stocking with a brown shoe that points to the right. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "pim-body",
+   "refUse": "style"
+  },
+  {
+   "name": "pim-flat",
+   "file": "assets/pim-flat.png",
+   "size": [
+    150,
+    60
+   ],
+   "prompt": "Pim lying flat on her belly, one arm raised and waving, wide eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "pim-body",
+   "refUse": "style"
+  },
+  {
+   "name": "ode-stand",
+   "file": "assets/ode-stand.png",
+   "size": [
+    90,
+    140
+   ],
+   "prompt": "Ode, her older brother, about twelve: brown hair, yellow jacket, navy trousers, standing, looking to the right, smiling. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "pim-body",
+   "refUse": "style"
+  },
+  {
+   "name": "ode-push",
+   "file": "assets/ode-push.png",
+   "size": [
+    130,
+    150
+   ],
+   "prompt": "Ode leaning forward and pushing with both hands to the right, mouth open. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "ode-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "cat",
+   "file": "assets/cat.png",
+   "size": [
+    72,
+    68
+   ],
+   "prompt": "A slate-blue cat with a white belly sitting upright, facing us, yellow eyes, unimpressed. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "cat-swat",
+   "file": "assets/cat-swat.png",
+   "size": [
+    72,
+    68
+   ],
+   "prompt": "The same cat striking out to the right with one paw. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "cat",
+   "refUse": "same"
+  },
+  {
+   "name": "box",
+   "file": "assets/box.png",
+   "size": [
+    92,
+    90
+   ],
+   "prompt": "A cardboard box with one white dot on its front. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "door",
+   "file": "assets/door.png",
+   "size": [
+    74,
+    176
+   ],
+   "prompt": "A wooden door standing by itself, two white dots side by side in the upper panel, yellow knob. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "tub",
+   "file": "assets/tub.png",
+   "size": [
+    100,
+    118
+   ],
+   "prompt": "A big wooden tub full of water with two slate hoops, three white dots side by side. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "gate",
+   "file": "assets/gate.png",
+   "size": [
+    74,
+    194
+   ],
+   "prompt": "A narrow iron gate with four points, a dark plate in the middle with four white dots below each other. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "ditch",
+   "file": "assets/ditch.png",
+   "size": [
+    130,
+    340
+   ],
+   "prompt": "A deep ditch across the street seen from the side: dark inside, stone edges left and right, light water at the bottom. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "stair",
+   "file": "assets/stair.png",
+   "size": [
+    44,
+    38
+   ],
+   "prompt": "Two stone steps that go up to the right. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "puddle",
+   "file": "assets/puddle.png",
+   "size": [
+    150,
+    22
+   ],
+   "prompt": "A flat puddle of water. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "post",
+   "file": "assets/post.png",
+   "size": [
+    120,
+    300
+   ],
+   "prompt": "A wooden post with an arm at the top that reaches to the left; below, a lever with a string that goes up to the arm. The bell is a picture of its own. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "bell",
+   "file": "assets/bell.png",
+   "size": [
+    74,
+    80
+   ],
+   "prompt": "A yellow brass bell. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "bag",
+   "file": "assets/bag.png",
+   "size": [
+    60,
+    62
+   ],
+   "prompt": "A round sand-coloured bag with four vermilion dominoes looking out of it. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "sack",
+   "file": "assets/sack.png",
+   "size": [
+    46,
+    46
+   ],
+   "prompt": "The same bag, small and simple. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "bag",
+   "refUse": "same"
+  },
+  {
+   "name": "foot",
+   "file": "assets/foot.png",
+   "size": [
+    34,
+    16
+   ],
+   "prompt": "One footprint on the ground, slate blue, pointing to the right. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "hand",
+   "file": "assets/hand.png",
+   "size": [
+    90,
+    110
+   ],
+   "prompt": "A cartoon hand, index finger stretched upward, yellow cuff, thin navy edge. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "arc",
+   "file": "assets/arc.png",
+   "size": [
+    136,
+    136
+   ],
+   "prompt": "A quarter circle of dashes in pale red, from the upper left to the lower right. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "limit",
+   "file": "assets/limit.png",
+   "size": [
+    22,
+    30
+   ],
+   "prompt": "A small pale red triangle pointing up. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "dot-pim",
+   "file": "assets/dot-pim.png",
+   "size": [
+    44,
+    44
+   ],
+   "prompt": "A small round badge with Pim's face looking right. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "pim-body",
+   "refUse": "style"
+  },
+  {
+   "name": "dot-red",
+   "file": "assets/dot-red.png",
+   "size": [
+    30,
+    44
+   ],
+   "prompt": "A tiny vermilion domino leaning to the right, two white dots. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "leaf-shut",
+   "file": "assets/leaf-shut.png",
+   "size": [
+    156,
+    400
+   ],
+   "prompt": "One fold of a paper fan, a narrow wedge that gets wider upward, plain slate-blue paper, not yet open. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "leaf-open",
+   "file": "assets/leaf-open.png",
+   "size": [
+    156,
+    400
+   ],
+   "prompt": "The same fold in cream paper with a navy upper edge. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "leaf-shut",
+   "refUse": "same"
+  },
+  {
+   "name": "leaf-full",
+   "file": "assets/leaf-full.png",
+   "size": [
+    156,
+    400
+   ],
+   "prompt": "The same fold in golden yellow with fine curved gold lines: finished. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "leaf-shut",
+   "refUse": "same"
+  },
+  {
+   "name": "fan-ribs",
+   "file": "assets/fan-ribs.png",
+   "size": [
+    460,
+    260
+   ],
+   "prompt": "The lower part of an open paper fan: thirteen wooden ribs that meet in one navy pin at the bottom. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "stamp-none",
+   "file": "assets/stamp-none.png",
+   "size": [
+    66,
+    66
+   ],
+   "prompt": "An empty circle of slate-blue dashes. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "stamp-0",
+   "file": "assets/stamp-0.png",
+   "size": [
+    66,
+    66
+   ],
+   "prompt": "A round vermilion ink stamp with a white bell in it, a little worn. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "stamp-1",
+   "file": "assets/stamp-1.png",
+   "size": [
+    66,
+    66
+   ],
+   "prompt": "The same stamp with a leaning domino and a running figure very close to it. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "stamp-0",
+   "refUse": "same"
+  },
+  {
+   "name": "stamp-2",
+   "file": "assets/stamp-2.png",
+   "size": [
+    66,
+    66
+   ],
+   "prompt": "The same stamp with a full bag. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "stamp-0",
+   "refUse": "same"
+  },
+  {
+   "name": "blue-0",
+   "file": "assets/blue-0.png",
+   "size": [
+    66,
+    66
+   ],
+   "prompt": "The same stamp in blue with a dark wooden box with an iron lid. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "stamp-0",
+   "refUse": "same"
+  },
+  {
+   "name": "blue-1",
+   "file": "assets/blue-1.png",
+   "size": [
+    66,
+    66
+   ],
+   "prompt": "The same blue stamp with a pale wooden box with two arrows up. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "stamp-0",
+   "refUse": "same"
+  },
+  {
+   "name": "blue-2",
+   "file": "assets/blue-2.png",
+   "size": [
+    66,
+    66
+   ],
+   "prompt": "The same blue stamp with a blue box with a clock. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "stamp-0",
+   "refUse": "same"
+  },
+  {
+   "name": "case-sunk",
+   "file": "assets/case-sunk.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A dark wooden box with an iron lid. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "case-light",
+   "file": "assets/case-light.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A pale thin wooden box with two arrows pointing up. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "case-slow",
+   "file": "assets/case-slow.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A blue-grey box with a small clock. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "house-0",
+   "file": "assets/house-0.png",
+   "size": [
+    360,
+    450
+   ],
+   "prompt": "One house of the street seen exactly from the front: a bakery, mist-blue walls, hipped navy roof; upper windows, some lit yellow; below a shop window under a striped awning, a door, a round sign with a picture, a chimney. The foot of the house is at the lower edge. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "house-1",
+   "file": "assets/house-1.png",
+   "size": [
+    330,
+    510
+   ],
+   "prompt": "One house of the street seen exactly from the front: a tailor shop, paper-coloured walls, pointed slate roof; upper windows, some lit yellow; below a shop window under a striped awning, a door, a round sign with a picture, a chimney. The foot of the house is at the lower edge. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "house-0",
+   "refUse": "style"
+  },
+  {
+   "name": "house-2",
+   "file": "assets/house-2.png",
+   "size": [
+    380,
+    420
+   ],
+   "prompt": "One house of the street seen exactly from the front: a shop by the bridge, grey-blue walls, steep navy roof; upper windows, some lit yellow; below a shop window under a striped awning, a door, a round sign with a picture, a chimney. The foot of the house is at the lower edge. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "house-0",
+   "refUse": "style"
+  },
+  {
+   "name": "house-3",
+   "file": "assets/house-3.png",
+   "size": [
+    350,
+    480
+   ],
+   "prompt": "One house of the street seen exactly from the front: a fish shop, sand walls, hipped blue roof; upper windows, some lit yellow; below a shop window under a striped awning, a door, a round sign with a picture, a chimney. The foot of the house is at the lower edge. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "house-0",
+   "refUse": "style"
+  },
+  {
+   "name": "house-4",
+   "file": "assets/house-4.png",
+   "size": [
+    400,
+    460
+   ],
+   "prompt": "One house of the street seen exactly from the front: a bath house, pale green-grey walls, pointed navy roof, wide; upper windows, some lit yellow; below a shop window under a striped awning, a door, a round sign with a picture, a chimney. The foot of the house is at the lower edge. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "house-0",
+   "refUse": "style"
+  },
+  {
+   "name": "house-5",
+   "file": "assets/house-5.png",
+   "size": [
+    370,
+    430
+   ],
+   "prompt": "One house of the street seen exactly from the front: a forge, dark grey-blue walls, steep navy roof; upper windows, some lit yellow; below a shop window under a striped awning, a door, a round sign with a picture, a chimney. The foot of the house is at the lower edge. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "house-0",
+   "refUse": "style"
+  },
+  {
+   "name": "house-6",
+   "file": "assets/house-6.png",
+   "size": [
+    350,
+    500
+   ],
+   "prompt": "One house of the street seen exactly from the front: a dyer, cream walls, hipped slate roof; upper windows, some lit yellow; below a shop window under a striped awning, a door, a round sign with a picture, a chimney. The foot of the house is at the lower edge. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "house-0",
+   "refUse": "style"
+  },
+  {
+   "name": "house-7",
+   "file": "assets/house-7.png",
+   "size": [
+    360,
+    520
+   ],
+   "prompt": "One house of the street seen exactly from the front: a miller, mist-blue walls, pointed blue roof, tall; upper windows, some lit yellow; below a shop window under a striped awning, a door, a round sign with a picture, a chimney. The foot of the house is at the lower edge. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "house-0",
+   "refUse": "style"
+  },
+  {
+   "name": "emblem-0",
+   "file": "assets/emblem-0.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A small simple sign: a loaf of bread. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "emblem-1",
+   "file": "assets/emblem-1.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A small simple sign: open scissors. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "emblem-2",
+   "file": "assets/emblem-2.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A small simple sign: a small arched bridge over water. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "emblem-3",
+   "file": "assets/emblem-3.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A small simple sign: a stair of three steps. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "emblem-4",
+   "file": "assets/emblem-4.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A small simple sign: a fish. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "emblem-5",
+   "file": "assets/emblem-5.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A small simple sign: a wooden tub with three curls of steam. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "emblem-6",
+   "file": "assets/emblem-6.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A small simple sign: a sitting cat. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "emblem-7",
+   "file": "assets/emblem-7.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A small simple sign: a windmill wheel. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "emblem-8",
+   "file": "assets/emblem-8.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A small simple sign: an anvil. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "emblem-9",
+   "file": "assets/emblem-9.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A small simple sign: two cloths drying on a line. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "emblem-10",
+   "file": "assets/emblem-10.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A small simple sign: a slope with two leaning dominoes. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "emblem-11",
+   "file": "assets/emblem-11.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A small simple sign: a bell. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "i-coin",
+   "file": "assets/i-coin.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A round yellow coin with a bell on it. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "i-pause",
+   "file": "assets/i-pause.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "Two navy bars. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "i-again",
+   "file": "assets/i-again.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A navy round arrow. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "i-hand",
+   "file": "assets/i-hand.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A navy hand throwing a small vermilion domino. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "i-back",
+   "file": "assets/i-back.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A navy arrow head pointing left. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "i-shop",
+   "file": "assets/i-shop.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A small shop with a striped awning. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "i-home",
+   "file": "assets/i-home.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A navy house with a yellow door. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "i-road",
+   "file": "assets/i-road.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A navy road running into the distance. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "i-lock",
+   "file": "assets/i-lock.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A navy padlock. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "i-play",
+   "file": "assets/i-play.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A navy triangle pointing right. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "i-bag1",
+   "file": "assets/i-bag1.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "The sand-coloured bag with dominoes. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "i-bag2",
+   "file": "assets/i-bag2.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "The bag with a plus sign. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "i-heavy",
+   "file": "assets/i-heavy.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A domino on an iron foot. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "i-tall",
+   "file": "assets/i-tall.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A short domino beside a tall one. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "i-wedge",
+   "file": "assets/i-wedge.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A wooden wedge. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "i-lead",
+   "file": "assets/i-lead.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A domino in a heavy lead foot. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "plate-main",
+   "file": "assets/plate-main.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "An empty wide button in navy blue with a darker lower edge and halftone dots toward the bottom, rounded corners. Nine-slice: corners 30 px. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "plate-quiet",
+   "file": "assets/plate-quiet.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same button in paper colour with a mist-blue lower edge. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-gold",
+   "file": "assets/plate-gold.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same button in lamp yellow with a brown-yellow lower edge. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-round",
+   "file": "assets/plate-round.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A round button in paper colour with a mist-blue lower edge. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-card",
+   "file": "assets/plate-card.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A flat card in pale paper with a sand-coloured lower edge. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-tag",
+   "file": "assets/plate-tag.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A flat navy plate with rounded corners. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-sheet",
+   "file": "assets/plate-sheet.png",
+   "size": [
+    900,
+    560
+   ],
+   "prompt": "A big sheet of cream paper with rounded corners, a thin slate line inside the edge and a navy lower edge, empty. Only this one thing, transparent background, no ground shadow, nothing else."
+  }
+ ]
+}
