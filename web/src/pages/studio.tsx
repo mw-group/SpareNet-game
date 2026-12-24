@@ -1,7 +1,7 @@
 // Creator studio: make a game from one sentence, manage games and assets, see credit and earnings.
 
 import {
-  ChartColumn, Eye, EyeOff, FileAudio, FileImage, FileJson, Film, ImagePlus, Music, Search, Send, Sparkles, Upload, Wand2, Workflow, type LucideIcon,
+  ChartColumn, CreditCard, Eye, EyeOff, FileAudio, FileImage, FileJson, Film, ImagePlus, Music, Search, Send, Sparkles, Upload, Wand2, Workflow, type LucideIcon,
 } from 'lucide-react';
 import { useBoards } from '../store/board';
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
@@ -296,7 +296,7 @@ function reasonName(reason: string, t: T, ref?: string | null): string {
 
 export function EarningsPage() {
   const t = useT();
-  const credit = useApi<{ balanceMicro: number; ledger: { delta_micro: number; reason: string; ref: string | null; at: string }[] }>('/studio/credit');
+  const credit = useApi<{ balanceMicro: number; ledger: { delta_micro: number; reason: string; ref: string | null; at: string }[]; rateOfStandard: number; topup: { open: boolean; amounts: number[]; minUsd: number; maxUsd: number } }>('/studio/credit');
   const earned = useApi<{ unpaidMicro: number; ledger: { title: string; source: string; share_micro: number; at: string }[] }>('/studio/earnings');
   const rows = useMemo(() => [
     ...(credit.data?.ledger ?? []).map((r) => ({ at: r.at, what: reasonName(r.reason, t, r.ref), kind: t('common.credit'), amount: r.delta_micro })),
@@ -317,6 +317,38 @@ export function EarningsPage() {
       toast(t('studio.voucherAdded', { amount: usd(r.addedMicro) }));
     } catch (err) { toast(errorText(err, t), true); } finally { setBusy(false); }
   };
+  // Top-up by card. The amount is one of the offered ones, or one the creator types.
+  const shop = credit.data?.topup;
+  const [pick, setPick] = useState<number | 'other'>(10);
+  const [other, setOther] = useState('');
+  const [paying, setPaying] = useState(false);
+  const amount = pick === 'other' ? Number(other) : pick;
+  const amountOk = !!shop && Number.isFinite(amount) && amount >= shop.minUsd && amount <= shop.maxUsd && Math.abs(amount * 100 - Math.round(amount * 100)) < 1e-6;
+  const pay = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!amountOk) return;
+    setPaying(true);
+    try {
+      const r = await api<{ url: string }>('/studio/topup', { usd: amount });
+      // The payment page belongs to the payment service: a full page change, and the creator comes back here.
+      location.assign(r.url);
+    } catch (err) { toast(errorText(err, t), true); setPaying(false); }
+  };
+  // Back from the payment page: the address names the payment. Ask the server once, then tidy the address.
+  useEffect(() => {
+    const session = new URLSearchParams(location.search).get('paid');
+    if (!session) return;
+    history.replaceState(null, '', location.pathname);
+    (async () => {
+      try {
+        const r = await api<{ paid: boolean; amountMicro: number }>('/studio/topup/confirm', { session });
+        if (r.paid) { credit.reload(); await reload(); toast(t('studio.topUpAdded', { amount: usd(r.amountMicro) })); }
+        else toast(t('studio.topUpNotPaid'), true);
+      } catch (err) { toast(errorText(err, t), true); }
+    })();
+    // Once per visit: the address is tidied before the answer comes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   return (
     <>
       <PageHead title={t('common.creditAndPayouts')} sub={t('studio.creationCreditPaysFor')} />
@@ -325,6 +357,28 @@ export function EarningsPage() {
         <Stat label={t('studio.earningsNotYetPaid')} value={earned.data ? usd(earned.data.unpaidMicro) : '—'} hint={t('studio.yourShareIs85')} />
         <Stat label={t('studio.nextPayout')} value="—" hint={t('studio.payoutsStartOncePayment')} />
       </div>
+      {credit.data && credit.data.rateOfStandard < 100 && <p className="mt-3 text-[14px] text-ok" data-own-rate>{t('studio.yourRate', { percent: credit.data.rateOfStandard })}</p>}
+      <Card className="mt-5 p-4">
+        <div className="font-semibold" data-topup>{t('studio.topUp')}</div>
+        {shop?.open ? (
+          <form onSubmit={pay}>
+            <div className="mt-1 text-[14px] text-dim">{t('studio.topUpHint')}</div>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {shop.amounts.map((a) => (
+                <Button key={a} kind={pick === a ? 'primary' : undefined} onClick={() => setPick(a)} data-topup-amount={a}><span className="num">${a}</span></Button>
+              ))}
+              <Button kind={pick === 'other' ? 'primary' : undefined} onClick={() => setPick('other')} data-topup-amount="other">{t('studio.topUpOther')}</Button>
+            </div>
+            {pick === 'other' && (
+              <div className="mt-3 max-w-[220px]">
+                <input value={other} onChange={(e) => setOther(e.target.value)} inputMode="decimal" autoComplete="off" autoFocus placeholder={String(shop.minUsd)} className={cx(inputClass, 'num')} data-topup-other />
+                <div className="mt-1.5 text-xs text-mute">{t('studio.topUpRange', { min: shop.minUsd, max: shop.maxUsd })}</div>
+              </div>
+            )}
+            <div className="mt-4"><Button kind="primary" type="submit" disabled={paying || !amountOk} data-action="topup"><CreditCard size={17} />{t('studio.topUpPay', { amount: amountOk ? usd(amount * 1_000_000) : '—' })}</Button></div>
+          </form>
+        ) : <div className="mt-1 text-[14px] text-dim" data-topup-closed>{credit.data ? t('studio.topUpClosed') : t('common.loading')}</div>}
+      </Card>
       <Card className="mt-5 p-4">
         <div className="font-semibold">{t('studio.useAVoucher')}</div>
         <div className="mt-1 text-[14px] text-dim">{t('studio.voucherHint')}</div>

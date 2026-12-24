@@ -7,7 +7,7 @@ import { CATEGORIES, STATUS_TONE, categoryName, day, statusName, usd, RATINGS, r
 import { MAX_TAGS, TagPicker, type Tag } from '../tags';
 import { compact, useT, type T } from '../i18n';
 import { navigate } from '../router';
-import { Button, Card, Cover, Empty, Field, IconButton, Modal, PageHead, Pager, Pill, Select, Stat, Table, copyText, cx, inputClass, toast, usePaged } from '../ui';
+import { Button, Card, Cover, Empty, Field, IconButton, Modal, PageHead, Pager, Pill, Select, Stat, Switch, Table, copyText, cx, inputClass, toast, usePaged } from '../ui';
 
 type GameList = { games: Game[] };
 interface Overview { review: number; listed: number; creators: number; players: number; plays: number }
@@ -244,12 +244,12 @@ export function FeaturedPage() {
 
 // ───────── Creators ─────────
 
-interface Creator { id: string; email: string; name: string; created_at: string; banned_at: string | null; games: number; credit_micro: number; earned_micro: number }
+interface Creator { id: string; email: string; name: string; created_at: string; banned_at: string | null; games: number; credit_micro: number; earned_micro: number; markup_percent: number | null }
 interface Invite { code: string; email: string | null; credit_micro: number; created_at: string; used_at: string | null }
 
 export function CreatorsPage() {
   const t = useT();
-  const data = useApi<{ creators: Creator[]; invites: Invite[] }>('/admin/creators');
+  const data = useApi<{ creators: Creator[]; invites: Invite[]; markupPercent: number }>('/admin/creators');
   const [inviting, setInviting] = useState(false);
   const [email, setEmail] = useState('');
   const [made, setMade] = useState<string | null>(null);
@@ -262,6 +262,20 @@ export function CreatorsPage() {
     try {
       const r = await api<{ code: string }>('/admin/invites', { email: email.trim() });
       setMade(r.code); setEmail(''); setInviting(false); data.reload();
+    } catch (e) { toast(errorText(e, t), true); }
+  };
+  // One creator's own markup. An empty box with "use the site figure" on goes back to the site's.
+  const site = data.data?.markupPercent ?? 0;
+  const [rating, setRating] = useState<Creator | null>(null);
+  const [percent, setPercent] = useState('');
+  const [useSite, setUseSite] = useState(true);
+  const rate = (p: Creator) => { setRating(p); setUseSite(p.markup_percent === null); setPercent(p.markup_percent === null ? '' : String(p.markup_percent)); };
+  const saveRate = async () => {
+    if (!rating) return;
+    if (!useSite && !/^\d{1,3}$/.test(percent.trim())) { toast(t('admin.markupBad'), true); return; }
+    try {
+      await api(`/admin/creators/${rating.id}/markup`, { percent: useSite ? null : Number(percent) });
+      toast(t('admin.markupSaved')); setRating(null); data.reload();
     } catch (e) { toast(errorText(e, t), true); }
   };
   const suspend = async (p: Creator, on: boolean) => {
@@ -280,13 +294,18 @@ export function CreatorsPage() {
       <Card className="mt-5">
         {people.length ? (
           <>
-            <Table head={<tr><th>{t('common.creator')}</th><th>{t('common.status')}</th><th className="text-right">{t('admin.games')}</th><th className="text-right">{t('admin.creditLeft')}</th><th className="text-right">{t('common.earned')}</th><th>{t('admin.since')}</th><th /></tr>}>
+            <Table head={<tr><th>{t('common.creator')}</th><th>{t('common.status')}</th><th className="text-right">{t('admin.games')}</th><th className="text-right">{t('admin.creditLeft')}</th><th className="text-right">{t('admin.markup')}</th><th className="text-right">{t('common.earned')}</th><th>{t('admin.since')}</th><th /></tr>}>
               {paged.rows.map((p) => (
                 <tr key={p.id}>
                   <td><div className="font-medium">{p.name}</div><div className="text-[13px] text-dim">{p.email}</div></td>
                   <td><Pill tone={p.banned_at ? 'err' : 'ok'}>{p.banned_at ? t('admin.suspended2') : t('admin.active')}</Pill></td>
                   <td className="num text-right">{p.games}</td>
                   <td className="num text-right">{usd(p.credit_micro)}</td>
+                  <td className="text-right" data-markup={p.id}>
+                    <button type="button" onClick={() => rate(p)} title={t('admin.markupSet')} className={cx('num rounded-md px-1.5 py-0.5 hover:bg-soft', p.markup_percent === null ? 'text-dim' : 'font-medium text-ok')}>
+                      {p.markup_percent === null ? t('admin.markupSite', { percent: site }) : `${p.markup_percent}%`}
+                    </button>
+                  </td>
                   <td className="num text-right">{usd(p.earned_micro)}</td>
                   <td className="num text-dim">{day(p.created_at)}</td>
                   <td>
@@ -328,6 +347,17 @@ export function CreatorsPage() {
             <input value={email} onChange={(e) => setEmail(e.target.value)} autoFocus type="email" placeholder="name@example.com" className={inputClass} />
           </Field>
           <Field label={t('admin.startingCredit')}><div className="num flex h-10 items-center">$50.00</div></Field>
+        </Modal>
+      )}
+      {rating && (
+        <Modal title={t('admin.markupFor', { name: rating.name })} onClose={() => setRating(null)} onSubmit={saveRate}
+          footer={<><Button onClick={() => setRating(null)}>{t('common.cancel')}</Button><Button kind="primary" type="submit">{t('common.save')}</Button></>}>
+          <div className="mb-4"><Switch on={useSite} onChange={setUseSite} label={t('admin.markupUseSite')} /></div>
+          {!useSite && (
+            <Field label={t('admin.markupPercent')} hint={t('admin.markupHint', { percent: site })}>
+              <input value={percent} onChange={(e) => setPercent(e.target.value)} autoFocus inputMode="numeric" className={cx(inputClass, 'num')} data-markup-input />
+            </Field>
+          )}
         </Modal>
       )}
       {made && (

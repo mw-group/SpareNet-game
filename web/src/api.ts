@@ -61,6 +61,10 @@ export function errorText(e: unknown, t: T): string {
     case 'friends_full': return t('api.yourFriendsListIs');
     case 'no_request': return t('api.thisRequestIsNo');
     case 'busy': return t('board.waitForThisRun');
+    case 'bad_amount': return t('api.chooseAnAmount');
+    case 'pay_closed': return t('api.payIsClosed');
+    case 'pay_failed': return t('api.payFailed');
+    case 'bad_percent': return t('admin.markupBad');
     case 'internal': return t('api.somethingWentWrongOn');
     default: return e.message;
   }
