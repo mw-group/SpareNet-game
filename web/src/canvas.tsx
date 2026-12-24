@@ -44,7 +44,7 @@ type CardData = { content: ReactNode; tone: Tone; w: number; h: number; back: bo
 const end = '!h-px !w-px !min-h-0 !min-w-0 !border-0 !bg-transparent';
 const Card = memo(function Card({ id, data }: NodeProps<FlowNode<CardData>>) {
   return (
-    <div data-node={id} style={{ width: data.w, height: data.h }} className={cx('overflow-hidden rounded-xl border text-ink transition-colors duration-500', data.back ? 'border-dashed bg-card/40' : 'bg-card shadow-lg shadow-black/20', BORDER[data.tone])}>
+    <div data-node={id} style={{ width: data.w, height: data.h }} className={cx('pointer-events-auto overflow-hidden rounded-xl border text-ink transition-colors duration-500', data.back ? 'border-dashed bg-card/40' : 'bg-card shadow-lg shadow-black/20', BORDER[data.tone])}>
       <Handle id="l" type="target" position={Position.Left} isConnectable={false} className={end} />
       <Handle id="t" type="target" position={Position.Top} isConnectable={false} className={end} />
       {data.content}

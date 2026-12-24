@@ -1,9 +1,9 @@
 // The workbench of one game: everything that was done to make it, laid out on a canvas the creator can move
-// around. The first generation takes three rows: the words, the design and the art list; under them what is made
-// from the art list at the same time, side by side: the game's pictures, the interface pictures, the effect
-// textures, the sounds, each group in its own frame, and the program; under those the build, the game itself and
-// its review. Every later change is one short row below. Curved lines with arrow heads show the order. The program
-// itself is never shown, only what was done to it.
+// around. The first generation: the words and the design on top; under the design the three things that are made
+// from it at the same time, side by side: the art, the sound and the program; under the art its pictures, each
+// class in a frame of its own; at the bottom the build, the game itself and its review. Every later change is one
+// short row below. Curved lines with arrow heads show the order. The program itself is never shown, only what was
+// done to it.
 
 import { Check, CircleAlert, CircleDashed, Code2, Hammer, Lightbulb, Loader, MessageSquareText, Music, Palette, Pause, Pencil, Play, RefreshCw, Send, ShieldCheck, StepForward, Undo2, Volume2, type LucideIcon } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
@@ -24,24 +24,25 @@ type Kind = 'image' | 'sound' | 'music';
 interface Old { kind: Kind; name: string; k: number; prompt: string; file: string }
 interface Board {
   game: Game; creditMicro: number; jobs: Run[];
-  plan: { title?: Texts; blurb?: Texts; loop?: string; end?: string; score?: string; difficulty?: string; actions: { name?: string; does?: string }[]; scenes: { name?: string; what?: string }[] } | null;
+  plan: { title?: Texts; blurb?: Texts; loop?: string; end?: string; score?: string; difficulty?: string; actions: { name?: string; does?: string }[]; scenes: { name?: string; what?: string }[]; pictures?: Item[]; sounds?: Item[] } | null;
   art: { style?: string; view?: string; palette: { hex?: string; role?: string }[]; images: Item[]; sounds: Item[]; music: Item | null } | null;
   assets: { kind: string; name: string; file: string; placeholder?: boolean }[];
   old: Old[];
   redo: { pictures: boolean; imageMicro: number; soundLowMicro: number; soundHighMicro: number };
   /** How the first generation stands between its steps. */
-  flow: { job: number | null; auto: boolean; wait: Part | null; soon: { part: Part; leftMs: number } | null; stale: Part[]; notes: { plan: string; art: string; code: string } };
+  flow: { job: number | null; auto: boolean; wait: Gate | null; soon: { part: Gate; leftMs: number } | null; stale: Part[]; notes: { plan: string; art: string; sound: string; code: string } };
 }
-type Part = 'plan' | 'art' | 'assets' | 'code' | 'build';
+type Part = 'plan' | 'art' | 'sound' | 'code' | 'build';
+/** Where a generation waits for the creator: before art, sound and program, which start together, and before the build. */
+type Gate = 'lines' | 'build';
 /** The steps a creator can open, read and have made again. */
-type Open = 'plan' | 'art' | 'code' | 'build';
-const PARTS: Part[] = ['plan', 'art', 'assets', 'code', 'build'];
-const PART_NAME: Record<Part, Parameters<T>[0]> = { plan: 'studio.plan', art: 'board.partArt', assets: 'board.assets', code: 'common.program', build: 'studio.build' };
+type Open = Part;
+const PART_NAME: Record<Part | Gate, Parameters<T>[0]> = { plan: 'studio.plan', art: 'board.partArt', sound: 'common.sound', code: 'common.program', build: 'studio.build', lines: 'board.assets' };
 interface Item { name: string; for?: string; prompt?: string; class?: 'game' | 'ui' | 'fx' }
 type Tone = NonNullable<CanvasNode['tone']>;
 
 
-const STAGES = ['plan', 'art', 'assets', 'code', 'build'] as const;
+const STAGES = ['plan', 'art', 'sound', 'code', 'build'] as const;
 type Stage = (typeof STAGES)[number];
 // One set of sizes and gaps for the whole canvas: cards of a kind are all the same size, cards in a block stand GAP apart, blocks BLOCK apart.
 const GAP = 40, BLOCK = 140, TITLE = 60;
@@ -67,22 +68,25 @@ function tones(r: Run): Record<Stage, Tone> {
     if (r.status === 'done') done.fill(true);
     const at = done.indexOf(false);
     order.forEach((s, i) => { out[s] = done[i] ? 'done' : i === at && r.status === 'failed' ? 'bad' : i === at && r.status === 'running' ? 'now' : 'wait'; });
-    out.assets = out.art;
+    out.sound = out.art;
     return out;
   }
-  // The first generation: after the art list the pictures and sounds on one side and the program on the other are
-  // made at the same time, and the build waits for both.
+  // The first generation: after the design the art, the sound and the program are made at the same time, and the
+  // build waits for all three.
   const all = r.status === 'done';
+  // A run from before art and sound were steps of their own noted both under the art step, and one from before
+  // they were made beside the program started its program only when they were there.
+  const together = all || has('art', 'made') || has('build', 'start') || (has('code', 'start') && !has('art', 'making'));
+  const split = r.events.some((e) => e.step === 'sound');
   const done = {
-    plan: all || has('plan', 'done'), art: all || has('art', 'listed'),
-    // A run from before the two sides were made together started its program only when the pictures and sounds were there.
-    assets: all || has('art', 'made') || has('build', 'start') || (has('code', 'start') && !has('art', 'making')),
+    plan: all || has('plan', 'done'), art: split ? all || has('art', 'made') || has('build', 'start') : together,
+    sound: split ? all || has('sound', 'made') || has('build', 'start') : together,
     code: all || has('code', 'done') || has('build', 'start'), build: all,
   };
   const tone = (ok: boolean, ready: boolean): Tone => (ok ? 'done' : !ready ? 'wait' : r.status === 'failed' ? 'bad' : r.status === 'running' ? 'now' : 'wait');
-  out.plan = tone(done.plan, true); out.art = tone(done.art, done.plan);
-  out.assets = tone(done.assets, done.art); out.code = tone(done.code, done.art);
-  out.build = tone(done.build, done.assets && done.code);
+  out.plan = tone(done.plan, true);
+  out.art = tone(done.art, done.plan); out.sound = tone(done.sound, done.plan); out.code = tone(done.code, done.plan);
+  out.build = tone(done.build, done.art && done.sound && done.code);
   return out;
 }
 
@@ -225,11 +229,12 @@ export function BoardPage({ id }: { id: string }) {
       const failed = new Set(run.events.filter((e) => e.step === 'art' && e.code === 'image_failed').map((e) => String(e.data.name)));
       const listed = run.events.find((e) => e.step === 'art' && e.code === 'listed');
       const again = run.redo;
-      const keptPictures = first && !listed && stale('art') && board.assets.some((a) => a.kind === 'image');
-      const wanted = (first && Number(listed?.data.images ?? 0) > 0) || keptPictures ? art?.images ?? [] : (art?.images ?? []).filter((i) => drawn.has(i.name) || failed.has(i.name) || (again?.kind === 'image' && again.name === i.name));
-      const all = [...(art?.sounds ?? []), ...(art?.music ? [art.music] : [])];
+      // The first run shows everything the design asks for from the moment the design is there; a change only what it added.
+      const pictures = art?.images.length ? art.images : plan?.pictures ?? [];
+      const wanted = first ? pictures : pictures.filter((i) => drawn.has(i.name) || failed.has(i.name) || (again?.kind === 'image' && again.name === i.name));
+      const all = art?.sounds.length || art?.music ? [...(art?.sounds ?? []), ...(art?.music ? [art.music] : [])] : plan?.sounds ?? [];
       // A run that made one sound again shows that sound.
-      const sounds = first && (listed || stale('art')) ? all : again && again.kind !== 'image' ? all.filter((x) => x.name === again.name) : [];
+      const sounds = first ? all : again && again.kind !== 'image' ? all.filter((x) => x.name === again.name) : [];
       return { run, index, tone, first, failed, listed, wanted, sounds };
     });
 
@@ -243,30 +248,31 @@ export function BoardPage({ id }: { id: string }) {
       const line = (from: string, to: string) => { const target = nodes.find((n) => n.id === k + to); edges.push({ from: k + from, to: k + to, tone: target?.tone === 'done' ? 'done' : target?.tone === 'now' ? 'now' : 'wait' }); };
       const small = first ? 0 : 1;
       const edge = (v: Tone): CanvasEdge['tone'] => (v === 'done' ? 'done' : v === 'now' ? 'now' : 'wait');
-      // Where the cards of this run stand. The first run: three rows, each in the middle of the widest. A change: one row.
+      // Where the cards of this run stand. The first run: four rows, each in the middle of the widest. A change: one row.
       const groups = first ? GROUPS.map((g) => ({ ...g, items: wanted.filter((i) => (i.class ?? 'game') === g.id) })).filter((g) => g.items.length > 0)
         // A frame is no wider than what stands in it, but wide enough for its name.
         .map((g) => ({ ...g, cols: Math.max(2, Math.min(g.cols, g.items.length)) })) : [];
       const soundsTall = HEAD + Math.ceil(sounds.length / SOUNDS_WIDE) * (SOUND.h + GAP / 2) - GAP / 2 + 2 * PAD, soundsWide = SOUNDS_WIDE * (SOUND.w + GAP) - GAP + 2 * PAD;
-      // The second row of the first run, from the left: a frame for each class of pictures, one for the sounds, then the program.
-      const band: { id: string; x: number; w: number; h: number }[] = [];
-      const stand = (id: string, w: number, h: number) => { const last = band[band.length - 1]; band.push({ id, x: last ? last.x + last.w + 2 * GAP : 0, w, h }); };
-      for (const g of groups) stand(g.id, g.cols * (TILE.w + GAP) - GAP + 2 * PAD, HEAD + Math.ceil(g.items.length / g.cols) * (TILE.h + GAP) - GAP + 2 * PAD);
-      if (first && sounds.length) stand('sounds', soundsWide, soundsTall);
-      if (first) stand('code', CARD.code.w, CARD.code.h);
-      const end = band[band.length - 1];
-      const bandWide = end ? end.x + end.w : 0, bandTall = Math.max(0, ...band.map((b) => b.h));
-      const topWide = CARD.ask.w + CARD.plan.w + CARD.art.w + 2 * BLOCK, lowWide = CARD.build.w + playW + CARD.review.w + 2 * BLOCK;
+      // The frames of the picture classes stand in one line under the art card.
+      const frames: { id: string; x: number; w: number; h: number }[] = [];
+      for (const g of groups) { const last = frames[frames.length - 1]; frames.push({ id: g.id, x: last ? last.x + last.w + 2 * GAP : 0, w: g.cols * (TILE.w + GAP) - GAP + 2 * PAD, h: HEAD + Math.ceil(g.items.length / g.cols) * (TILE.h + GAP) - GAP + 2 * PAD }); }
+      const lastFrame = frames[frames.length - 1];
+      const framesWide = lastFrame ? lastFrame.x + lastFrame.w : 0, framesTall = Math.max(0, ...frames.map((f) => f.h));
+      // The second row: the art over its frames, then the sound, then the program.
+      const artWide = Math.max(framesWide, CARD.code.w), soundOn = first && sounds.length > 0;
+      const soundX = artWide + BLOCK, codeX = soundX + (soundOn ? soundsWide + BLOCK : 0);
+      const bandWide = codeX + CARD.code.w, bandTall = Math.max(CARD.code.h, soundOn ? soundsTall : 0);
+      const topWide = CARD.ask.w + CARD.plan.w + BLOCK, lowWide = CARD.build.w + playW + CARD.review.w + 2 * BLOCK;
       const middle = (w: number) => (first ? Math.round((Math.max(bandWide, topWide, lowWide) - w) / 2) : 0);
-      const inBand = (id: string) => middle(bandWide) + (band.find((b) => b.id === id)?.x ?? 0);
-      const frames = band.filter((b) => b.id !== 'code');
-      const bandY = y + CARD.plan.h + BLOCK;
-      const lowY = first ? bandY + bandTall + BLOCK : y;
+      const bandX = middle(bandWide), bandY = y + CARD.plan.h + BLOCK;
+      const framesX = bandX + Math.round((artWide - framesWide) / 2), framesY = bandY + bandTall + BLOCK;
+      const inFrame = (id: string) => framesX + (frames.find((f) => f.id === id)?.x ?? 0);
+      const lowY = first ? (frames.length ? framesY + framesTall : bandY + bandTall) + BLOCK : y;
       const X = { ask: middle(topWide), plan: 0, art: 0, tiles: 0, code: 0, build: 0, play: 0, review: 0 };
       X.plan = X.ask + step(CARD.ask.w);
-      X.art = X.plan + step(CARD.plan.w);
+      X.art = first ? bandX + Math.round((artWide - CARD.code.w) / 2) : X.plan + step(CARD.plan.w);
       X.tiles = X.art + step(CARD.art.w);
-      X.code = first ? inBand('code') : wanted.length + sounds.length > 0 ? X.tiles + step(TILES_WIDE) : X.tiles;
+      X.code = first ? bandX + codeX : wanted.length + sounds.length > 0 ? X.tiles + step(TILES_WIDE) : X.tiles;
       X.build = first ? middle(lowWide) : X.code + step(CARD.code.w);
       X.play = X.build + step(CARD.build.w);
       X.review = X.play + step(playW);
@@ -303,6 +309,7 @@ export function BoardPage({ id }: { id: string }) {
                 <Fact label={t('board.howItEnds')}>{plan.end}</Fact>
                 <Fact label={t('board.difficulty')}>{plan.difficulty}</Fact>
                 <Fact label={t('board.controls')}>{plan.actions.length ? plan.actions.map((a) => a.does).filter(Boolean).join(' / ') : null}</Fact>
+                <Fact label={t('board.needed')}>{t('board.listCounts', { images: wanted.length, sounds: sounds.length })}</Fact>
               </>
             )}
             {fault('plan')}
@@ -311,32 +318,32 @@ export function BoardPage({ id }: { id: string }) {
       ) });
       line('ask', 'plan');
 
-      nodes.push({ id: k + 'art', x: X.art, y, w: CARD.art.w, h: small ? CARD.ask.h : CARD.art.h, tone: tone.art, content: (
+      nodes.push({ id: k + 'art', x: X.art, y: first ? bandY : y, w: first ? CARD.code.w : CARD.art.w, h: first ? CARD.code.h : CARD.ask.h, tone: tone.art, content: (
         <>
-          <Head icon={Palette} title={t('studio.artAndSound')} tone={tone.art} right={first ? old('art') : null} />
+          <Head icon={Palette} title={t(first ? 'board.partArt' : 'studio.artAndSound')} tone={tone.art} right={first ? old('art') : null} />
           <Body onOpen={art ? see('art', first) : undefined}>
-            {!first ? <Lines run={run} steps={['art']} /> : (!listed && !stale('art')) || !art ? <Waiting text={tone.art === 'now' ? t('job.artStart') : t('board.notYet')} /> : (
+            {!first ? <Lines run={run} steps={['art']} /> : !art || (!listed && !stale('art') && tone.art !== 'done') ? <Waiting text={tone.art === 'now' ? t('job.artStart') : t('board.notYet')} /> : (
               <>
                 <Fact label={t('board.style')}>{art.style}</Fact>
                 <Fact label={t('board.view')}>{art.view}</Fact>
                 {art.palette.length > 0 && <div className="mt-2 flex flex-wrap gap-1.5">{art.palette.map((c, i) => <span key={i} title={c.role} className="h-6 w-6 rounded-md border border-line" style={{ background: /^#[0-9a-f]{3,8}$/i.test(c.hex ?? '') ? c.hex : 'transparent' }} />)}</div>}
-                <div className="mt-2 text-dim">{t('board.listCounts', { images: wanted.length, sounds: sounds.length })}</div>
-                {wanted.length === 0 && <div className="mt-1 text-mute">{t('board.drawnWithShapes')}</div>}
+                {wanted.length === 0 && <div className="mt-2 text-mute">{t('board.drawnWithShapes')}</div>}
               </>
             )}
             {fault('art')}
           </Body>
         </>
       ) });
-      line('plan', 'art');
+      if (first) edges.push({ from: k + 'plan', to: k + 'art', tone: edge(tone.art), down: true }); else line('plan', 'art');
 
-      // The first run: each class of pictures in a frame, the sounds in a frame beside them. A change: its few pictures and sounds in the row.
-      const making: Tone = first ? tone.assets : tone.code !== 'wait' ? 'done' : tone.art;
-      // What went wrong while the pictures and sounds were made is said on the first of their frames, with the way to go on.
-      const frameHead = (id: string, title: string) => (
+      // The first run: each class of pictures in a frame under the art, the sounds in a frame beside the art. A change: its few pictures and sounds in the row.
+      const making: Tone = first ? tone.art : tone.code !== 'wait' ? 'done' : tone.art;
+      const sounding: Tone = first ? tone.sound : making;
+      // What went wrong while the sounds were made is said on their frame, with the way to go on.
+      const frameHead = (part: 'art' | 'sound', title: string) => (
         <div className="flex items-center gap-2 px-4 pt-3 text-[15px] font-medium text-dim">
-          <span className="truncate">{title}</span>{old('assets')}
-          {tone.assets === 'bad' && frames[0]?.id === id && (
+          <span className="truncate">{title}</span>{old(part)}
+          {part === 'sound' && tone.sound === 'bad' && (
             <>
               <span className="min-w-0 flex-1 truncate text-right text-[13px] font-normal text-err" data-run-error>{t(ERROR_TEXT[run.error ?? ''] ?? 'studio.theGenerationFailedNothing')}</span>
               {canRetry && <Button kind="primary" size="sm" data-action="retry" disabled={busy} onClick={() => void retry()}><RefreshCw size={15} />{t('board.retryFromHere')}</Button>}
@@ -345,14 +352,17 @@ export function BoardPage({ id }: { id: string }) {
         </div>
       );
       for (const f of frames) {
-        const g = groups.find((x) => x.id === f.id);
-        nodes.push({ id: k + f.id, x: inBand(f.id), y: bandY, w: f.w, h: f.h, tone: making, back: true, fixed: true, content: frameHead(f.id, g ? t(g.name, { n: g.items.length }) : t('board.sounds', { n: sounds.length })) });
+        const g = groups.find((x) => x.id === f.id)!;
+        nodes.push({ id: k + f.id, x: inFrame(f.id), y: framesY, w: f.w, h: f.h, tone: making, back: true, fixed: true, content: frameHead('art', t(g.name, { n: g.items.length })) });
       }
+      if (soundOn) nodes.push({ id: k + 'sounds', x: bandX + soundX, y: bandY, w: soundsWide, h: soundsTall, tone: sounding, back: true, fixed: true,
+        content: <div className={cx(OWN_WHEEL, 'h-full cursor-pointer')} data-open="sound" onClick={(e) => { if (!(e.target as HTMLElement).closest('button')) see('sound', true)?.(); }}>{frameHead('sound', t('board.sounds', { n: sounds.length }))}</div> });
+      if (soundOn) edges.push({ from: k + 'plan', to: k + 'sounds', tone: edge(tone.sound), down: true });
       wanted.forEach((item, i) => {
         const file0 = made('image', item.name), ready = !!file0, bad = failed.has(item.name) && !ready || !!file0?.placeholder;
         // In its class's frame for the first run; three in a line beside the art card for a change.
         const g = groups.find((x) => x.items.includes(item)), j = g ? g.items.indexOf(item) : i, cols = g ? g.cols : 3;
-        nodes.push({ id: `${k}img-${item.name}`, x: (g ? inBand(g.id) + PAD : X.tiles) + (j % cols) * (TILE.w + GAP), y: (g ? bandY + HEAD + PAD : y) + Math.floor(j / cols) * (TILE.h + GAP), ...TILE, tone: bad ? 'bad' : ready ? 'done' : making === 'now' ? 'now' : 'wait', content: (
+        nodes.push({ id: `${k}img-${item.name}`, x: (g ? inFrame(g.id) + PAD : X.tiles) + (j % cols) * (TILE.w + GAP), y: (g ? framesY + HEAD + PAD : y) + Math.floor(j / cols) * (TILE.h + GAP), ...TILE, tone: bad ? 'bad' : ready ? 'done' : making === 'now' ? 'now' : 'wait', content: (
           <button type="button" data-tile="image" data-class={item.class ?? 'game'} data-stand-in={file0?.placeholder ? '' : undefined} disabled={!ready} title={file0?.placeholder ? t('board.standIn') : undefined} onClick={() => open('image', item)} className={cx(GRIP, 'flex h-full w-full flex-col text-left')}>
             <span className="flex min-h-0 flex-1 items-center justify-center bg-soft">
               {file0?.placeholder ? <CircleAlert size={22} className="text-err" /> : ready ? <img src={file(`img/${item.name}.png`)} alt={item.name} className="fade-in max-h-full max-w-full object-contain" /> : bad ? <CircleAlert size={22} className="text-err" /> : <CircleDashed size={22} className="text-mute" />}
@@ -364,7 +374,7 @@ export function BoardPage({ id }: { id: string }) {
       const imagesTall = Math.ceil(wanted.length / 3) * (TILE.h + GAP);
       sounds.forEach((item, i) => {
         const a = made('sound', item.name);
-        nodes.push({ id: `${k}snd-${item.name}`, x: (first ? inBand('sounds') + PAD : X.tiles) + (i % 2) * (SOUND.w + GAP), y: (first ? bandY + HEAD + PAD : y + imagesTall) + Math.floor(i / 2) * (SOUND.h + GAP / 2), ...SOUND, tone: a?.placeholder ? 'bad' : a ? 'done' : making === 'now' ? 'now' : 'wait', content: (
+        nodes.push({ id: `${k}snd-${item.name}`, x: (first ? bandX + soundX + PAD : X.tiles) + (i % 2) * (SOUND.w + GAP), y: (first ? bandY + HEAD + PAD : y + imagesTall) + Math.floor(i / 2) * (SOUND.h + GAP / 2), ...SOUND, tone: a?.placeholder ? 'bad' : a ? 'done' : sounding === 'now' ? 'now' : 'wait', content: (
           <div className={cx(GRIP, 'flex h-full items-center gap-2 px-2')} data-tile="sound">
             <button type="button" aria-label={t('board.listen')} title={item.prompt} disabled={!a} onClick={() => a && listen(a.file)}
               className={cx('inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full', a ? 'bg-pri-s text-pri hover:bg-pri hover:text-pri-ink' : 'bg-soft text-mute')}>{a?.kind === 'music' ? <Music size={15} /> : <Volume2 size={15} />}</button>
@@ -399,11 +409,13 @@ export function BoardPage({ id }: { id: string }) {
         </>
       ) });
       if (first) {
-        // Every frame and the program start from the art list, and all of them lead into the build.
-        for (const b of band) {
-          edges.push({ from: k + 'art', to: k + b.id, tone: edge(b.id === 'code' ? tone.code : tone.assets), down: true });
-          edges.push({ from: k + b.id, to: k + 'build', tone: edge(tone.build), down: true });
+        // The program starts from the design like the art and the sound; all three lead into the build, the art through its pictures.
+        edges.push({ from: k + 'plan', to: k + 'code', tone: edge(tone.code), down: true });
+        for (const f of frames) {
+          edges.push({ from: k + 'art', to: k + f.id, tone: edge(tone.art), down: true });
+          edges.push({ from: k + f.id, to: k + 'build', tone: edge(tone.build), down: true });
         }
+        for (const id of [frames.length ? '' : 'art', soundOn ? 'sounds' : '', 'code'].filter(Boolean)) edges.push({ from: k + id, to: k + 'build', tone: edge(tone.build), down: true });
       } else {
         const after: CanvasEdge['tone'] = tone.code === 'wait' ? 'wait' : 'done';
         for (const tile of tiles) { line('art', tile); edges.push({ from: k + tile, to: k + 'code', tone: after }); }
@@ -489,7 +501,7 @@ export function BoardPage({ id }: { id: string }) {
             </>}
         </div>
       )}
-      <Canvas id={'game3:' + id} nodes={nodes} edges={edges} titles={titles} className="min-h-0 flex-1" />
+      <Canvas id={'game4:' + id} nodes={nodes} edges={edges} titles={titles} className="min-h-0 flex-1" />
       <form className="flex items-end gap-2" onSubmit={(e) => { e.preventDefault(); void send(); }}>
         <textarea ref={askBox} value={ask} onChange={(e) => setAsk(e.target.value)} rows={1} maxLength={2000} disabled={working || busy || !board.game.playable} data-board-ask
           onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); void send(); } }}
@@ -499,8 +511,6 @@ export function BoardPage({ id }: { id: string }) {
       {detail && (() => {
         const { plan, art, flow } = board;
         const waiting = !!flow.wait, free = !working || waiting;
-        // Going on from here takes the steps before this one as they are.
-        const canGoFrom = waiting && detail !== 'plan' && PARTS.indexOf(detail) > PARTS.indexOf(flow.wait!);
         const say = (v?: Texts) => v?.[lang] ?? v?.en ?? '';
         return (
           <Modal title={t(PART_NAME[detail])} onClose={() => setDetail(null)} wide footer={<Button onClick={() => setDetail(null)}>{t('common.close')}</Button>}>
@@ -516,6 +526,7 @@ export function BoardPage({ id }: { id: string }) {
                   <Fact label={t('board.difficulty')}>{plan.difficulty}</Fact>
                   <Fact label={t('board.controls')}>{plan.actions.length ? <ul className="list-disc pl-5">{plan.actions.map((a, i) => <li key={i}>{a.does}</li>)}</ul> : null}</Fact>
                   <Fact label={t('board.scenes')}>{plan.scenes.length ? <ul className="list-disc pl-5">{plan.scenes.map((s, i) => <li key={i}><span className="text-ink">{s.name}</span> {s.what}</li>)}</ul> : null}</Fact>
+                  <Fact label={t('board.needed')}>{(plan.pictures?.length ?? 0) + (plan.sounds?.length ?? 0) > 0 ? <ul className="list-disc pl-5" data-needed>{[...(plan.pictures ?? []), ...(plan.sounds ?? [])].map((x) => <li key={x.name}><span className="text-ink">{x.name}</span> {x.for}</li>)}</ul> : null}</Fact>
                 </div>
               )}
               {detail === 'art' && art && (
@@ -523,27 +534,30 @@ export function BoardPage({ id }: { id: string }) {
                   <Fact label={t('board.style')}>{art.style}</Fact>
                   <Fact label={t('board.view')}>{art.view}</Fact>
                   {art.palette.length > 0 && <div className="mt-2 flex flex-wrap gap-1.5">{art.palette.map((c, i) => <span key={i} title={c.role} className="h-6 w-6 rounded-md border border-line" style={{ background: /^#[0-9a-f]{3,8}$/i.test(c.hex ?? '') ? c.hex : 'transparent' }} />)}</div>}
-                  {[...art.images, ...art.sounds, ...(art.music ? [art.music] : [])].length > 0 && (
+                  {art.images.length > 0 && (
                     <ul className="mt-3 max-h-[30vh] space-y-2 overflow-y-auto rounded-xl border border-line p-3 text-[13px]">
-                      {[...art.images, ...art.sounds, ...(art.music ? [art.music] : [])].map((x) => <li key={x.name}><span className="font-medium text-ink">{x.name}</span> <span className="text-mute">{x.for}</span><div className="text-dim">{x.prompt}</div></li>)}
+                      {art.images.map((x) => <li key={x.name}><span className="font-medium text-ink">{x.name}</span> <span className="text-mute">{x.for}</span><div className="text-dim">{x.prompt}</div></li>)}
                     </ul>
                   )}
                 </div>
+              )}
+              {detail === 'sound' && art && (
+                <ul className="max-h-[36vh] space-y-2 overflow-y-auto rounded-xl border border-line p-3 text-[13px]">
+                  {[...art.sounds, ...(art.music ? [art.music] : [])].map((x) => <li key={x.name}><span className="font-medium text-ink">{x.name}</span> <span className="text-mute">{x.for}</span><div className="text-dim">{x.prompt}</div></li>)}
+                </ul>
               )}
               {(detail === 'code' || detail === 'build') && main && <div className="rounded-xl border border-line p-3 text-[13px]"><Lines run={main} steps={[detail]} /></div>}
 
               {detail !== 'build' && (
                 <>
-                  <label className="mt-4 block text-[13px] font-medium" htmlFor="step-words">{t(detail === 'plan' ? 'board.wordsForPlan' : detail === 'art' ? 'board.wordsForArt' : 'board.wordsForCode')}</label>
+                  <label className="mt-4 block text-[13px] font-medium" htmlFor="step-words">{t(detail === 'plan' ? 'board.wordsForPlan' : detail === 'art' ? 'board.wordsForArt' : detail === 'sound' ? 'board.wordsForSounds' : 'board.wordsForCode')}</label>
                   <textarea id="step-words" data-step-words value={note} onChange={(e) => setNote(e.target.value)} rows={detail === 'plan' ? 4 : 3} maxLength={2000} className={cx(inputClass, 'mt-1.5 h-auto w-full resize-y py-2')} />
                 </>
               )}
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 <Button kind="primary" size="sm" data-action="rerun" disabled={busy || !free} onClick={() => void rerun(detail, note)}><RefreshCw size={15} />{t(detail === 'build' ? 'board.buildAgain' : 'board.makeStepAgain')}</Button>
-                {canGoFrom && <Button size="sm" data-action="go-from" disabled={busy} onClick={() => void flowDo({ do: 'go', from: detail })}><StepForward size={15} />{t('board.goFromHere')}</Button>}
               </div>
               <p className="mt-1.5 text-xs text-mute">{t(!free ? 'board.waitForThisRun' : detail === 'build' ? 'board.buildAgainHint' : 'board.makeStepAgainHint')}</p>
-              {canGoFrom && <p className="mt-1 text-xs text-mute">{t('board.goFromHereHint')}</p>}
               {detail === 'code' && <p className="mt-1 text-xs text-mute">{t('board.smallChangesBelow')}</p>}
             </div>
           </Modal>

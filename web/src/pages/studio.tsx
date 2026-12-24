@@ -22,6 +22,7 @@ const EVENT_TEXT: Record<string, Key> = {
   'plan.start': 'job.planStart', 'plan.done': 'job.planDone', 'plan.read': 'job.planRead',
   'art.start': 'job.artStart', 'art.listed': 'job.artListed', 'art.image': 'job.artImage', 'art.image_failed': 'job.artImageFailed',
   'art.sounds': 'job.artSounds', 'art.sound_failed': 'job.artSoundFailed',
+  'sound.start': 'job.soundStart', 'sound.sounds': 'job.artSounds', 'sound.sound_failed': 'job.artSoundFailed',
   'code.start': 'job.codeStart', 'code.check': 'job.codeCheck', 'code.fix': 'job.codeFix',
   'build.start': 'job.buildStart', 'build.rebuild': 'job.buildStart', 'build.repair': 'job.buildRepair', 'build.review': 'job.buildReview', 'build.unchanged': 'job.unchanged',
 };
