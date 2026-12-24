@@ -168,7 +168,8 @@ function main() {
     let result;
     try { result = JSON.parse(execFileSync('python3', ['-c', PY, source, out, charsFile, entry.weight ? String(entry.weight) : '-'], { encoding: 'utf8', maxBuffer: 1 << 26 }).trim().split('\n').pop()); }
     catch (e) { fail(`cutting ${entry.from} failed\n${e.stderr ?? e.message}`); }
-    rmSync(charsFile, { force: true });
+    // Some shells may write here but not delete; a list left behind does no harm.
+    try { rmSync(charsFile, { force: true }); } catch { /* left behind */ }
     // The licence travels with the font, into the built game too.
     writeFileSync(out.replace(/\.ttf$/i, '') + '.OFL.txt', readFileSync(licence));
     lock[name] = { from: entry.from, to: entry.to, ...(entry.weight ? { weight: entry.weight } : {}), bytes: statSync(out).size, has: result.has, missing: result.missing };
