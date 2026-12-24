@@ -60,7 +60,8 @@
     1320,
     920
    ],
-   "prompt": "Night sky, deep blue, many small stars, no moon."
+   "prompt": "Night sky, deep blue, many small stars, no moon.",
+   "transparent": false
   },
   {
    "name": "sky.1",
@@ -69,7 +70,10 @@
     1320,
     920
    ],
-   "prompt": "The same sky just before sunrise: grey blue above, first gold below, a few long thin clouds."
+   "prompt": "The same sky just before sunrise: grey blue above, first gold below, a few long thin clouds.",
+   "ref": "sky.0",
+   "refUse": "same",
+   "transparent": false
   },
   {
    "name": "land.0",
@@ -119,7 +123,9 @@
     620
    ],
    "prompt": "Head of a baby of one year lying on its cheek, seen from above, round, few strands of brown hair and one that never lies down, red cheeks; eyes closed, awake, content, small smile. Same head at the same place in all four pictures. Only this one thing, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "head.0",
+   "refUse": "same"
   },
   {
    "name": "head.2",
@@ -129,7 +135,9 @@
     620
    ],
    "prompt": "Head of a baby of one year lying on its cheek, seen from above, round, few strands of brown hair and one that never lies down, red cheeks; eyes closed, uneasy, brows drawn together, wavy mouth. Same head at the same place in all four pictures. Only this one thing, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "head.0",
+   "refUse": "same"
   },
   {
    "name": "head.3",
@@ -139,7 +147,9 @@
     620
    ],
    "prompt": "Head of a baby of one year lying on its cheek, seen from above, round, few strands of brown hair and one that never lies down, red cheeks; one eye open and very awake, small grin. Same head at the same place in all four pictures. Only this one thing, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "head.0",
+   "refUse": "same"
   },
   {
    "name": "fist.0",
@@ -159,7 +169,9 @@
     480
    ],
    "prompt": "A baby's hand from the front, yellow knitted cuff at the bottom, one finger open, the others closed. The number of open fingers must be counted at a glance at 60 pixels; same size and place in all six. Only this one thing, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "fist.0",
+   "refUse": "same"
   },
   {
    "name": "fist.2",
@@ -169,7 +181,9 @@
     480
    ],
    "prompt": "A baby's hand from the front, yellow knitted cuff at the bottom, two fingers open, three closed. The number of open fingers must be counted at a glance at 60 pixels; same size and place in all six. Only this one thing, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "fist.0",
+   "refUse": "same"
   },
   {
    "name": "fist.3",
@@ -179,7 +193,9 @@
     480
    ],
    "prompt": "A baby's hand from the front, yellow knitted cuff at the bottom, three fingers open, two closed. The number of open fingers must be counted at a glance at 60 pixels; same size and place in all six. Only this one thing, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "fist.0",
+   "refUse": "same"
   },
   {
    "name": "fist.4",
@@ -189,7 +205,9 @@
     480
    ],
    "prompt": "A baby's hand from the front, yellow knitted cuff at the bottom, four fingers open, the thumb folded in. The number of open fingers must be counted at a glance at 60 pixels; same size and place in all six. Only this one thing, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "fist.0",
+   "refUse": "same"
   },
   {
    "name": "fist.5",
@@ -199,7 +217,9 @@
     480
    ],
    "prompt": "A baby's hand from the front, yellow knitted cuff at the bottom, all five fingers wide open. The number of open fingers must be counted at a glance at 60 pixels; same size and place in all six. Only this one thing, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "fist.0",
+   "refUse": "same"
   },
   {
    "name": "body.0",
@@ -789,7 +809,9 @@
     1040
    ],
    "prompt": "The same baby sitting upright in yellow pyjamas, both arms up, eyes wide open, delighted, one tooth. Only this one thing, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "head.0",
+   "refUse": "cast"
   },
   {
    "name": "moon",
@@ -819,7 +841,9 @@
     380
    ],
    "prompt": "The same strap, ring in bright warm yellow. Only this one thing, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "strap",
+   "refUse": "same"
   },
   {
    "name": "z",
@@ -880,6 +904,16 @@
    ],
    "prompt": "Two upright bars, cream. Only this one thing, nothing behind it.",
    "transparent": true
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "prompt": "A baby asleep on a cream pillow, seen from above, one curl standing up, mouth a little open; a large warm hand with a red sleeve lies on the patchwork quilt, about to pat. In front the baby's small fist, half open, three fingers up. Night blue bed around it."
   }
  ]
 }
