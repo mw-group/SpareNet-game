@@ -3,13 +3,13 @@
   "zh": "一锅汤的队伍",
   "game": "Three heroes own nothing but a pot of soup. The soup is their life, their strength and their money, and every turn they decide who drinks.",
   "player": "Anybody from eight up, on a phone or a computer, three minutes at a time.",
-  "mood": "A walking song on kitchen things. Warm, hungry, a little silly.",
+  "mood": "Walking with an empty stomach and a full pot. Warm, hungry, a little silly.",
   "music": [
     {
       "name": "road",
       "seconds": 26,
-      "what": "A walking tune on plucked strings with a wooden spoon on a pot for the beat, D major. No seam.",
-      "zh": "一边走一边敲锅的小曲"
+      "what": "Three friends walk along with their pot, in good spirits and hungry. It invites one to nod along. No seam.",
+      "zh": "饿着肚子、心情不错地走路"
     }
   ],
   "effects": [
@@ -164,14 +164,14 @@
       "name": "win",
       "seconds": 2,
       "often": "once every three minutes",
-      "what": "The spoon band is proud.",
+      "what": "The kitchen is proud.",
       "zh": "走通了"
     },
     {
       "name": "lose",
       "seconds": 1.7,
       "often": "now and then",
-      "what": "Three falling notes and everybody sits down.",
+      "what": "A small sigh downwards and everybody sits down.",
       "zh": "锅空了"
     },
     {
@@ -185,7 +185,7 @@
       "name": "end",
       "seconds": 5,
       "often": "once",
-      "what": "The walking tune comes home.",
+      "what": "The walk comes home, warm and full.",
       "zh": "结尾"
     }
   ]
