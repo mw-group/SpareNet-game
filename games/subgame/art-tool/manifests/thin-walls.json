@@ -1,0 +1,1609 @@
+{
+ "style": "Cut coloured paper set up in layers like a pop-up book, photographed straight from the front: flat colours, thin white cut edges, fine paper fibre, a soft shadow of every sheet on the one below, simple rounded shapes, small friendly faces with dot eyes and pink cheeks. Palette: ink blue #22305a, cream #fbf1de, coral #ee6a56, mustard #f2b43a, sea green #3d9a8b, sky #8cc6dc, lilac #b7a0d6. No outline, no text, no emoji.",
+ "items": [
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1024,
+    1024
+   ],
+   "prompt": "Cover picture. A house cut open like a doll's house, three floors by three rooms, coral tiled roof, evening sky of violet and orange paper. In the middle a small girl plays the piano with all her heart; sound goes out from her as golden paper arcs through the walls: on the left an old porter listens with closed eyes and a pink paper flower above him, above her a baker in bed has shot upright, hair on end, a red zigzag at his ear. Funny and warm, seen at once even as a thumbnail. The upper fifth stays calm sky for the title. No text."
+  },
+  {
+   "name": "sky-0",
+   "file": "assets/sky-0.png",
+   "size": [
+    760,
+    1300
+   ],
+   "prompt": "Portrait background: a street of paper roofs in three layers, early morning, peach sky, low pale sun. The upper two thirds calm.",
+   "ref": "sky-1",
+   "refUse": "same"
+  },
+  {
+   "name": "sky-1",
+   "file": "assets/sky-1.png",
+   "size": [
+    760,
+    1300
+   ],
+   "prompt": "Portrait background: a street of paper roofs in three layers, bright day, sky blue, white clouds, high sun. The upper two thirds calm."
+  },
+  {
+   "name": "sky-2",
+   "file": "assets/sky-2.png",
+   "size": [
+    760,
+    1300
+   ],
+   "prompt": "Portrait background: a street of paper roofs in three layers, evening, violet to orange sky, low orange sun, first lit windows. The upper two thirds calm.",
+   "ref": "sky-1",
+   "refUse": "same"
+  },
+  {
+   "name": "sky-3",
+   "file": "assets/sky-3.png",
+   "size": [
+    760,
+    1300
+   ],
+   "prompt": "Portrait background: a street of paper roofs in three layers, night, deep blue, paper moon and stars, lit windows. The upper two thirds calm.",
+   "ref": "sky-1",
+   "refUse": "same"
+  },
+  {
+   "name": "ground",
+   "file": "assets/ground.png",
+   "size": [
+    760,
+    420
+   ],
+   "prompt": "The foot of the picture: a light pavement of paper slabs along the top edge, below it a calm wide sheet of dark blue, a round green bush left and right. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "roof",
+   "file": "assets/roof.png",
+   "size": [
+    760,
+    130
+   ],
+   "prompt": "A wide low roof of coral paper tiles with one brick chimney on the right, seen from the front. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "win-0",
+   "file": "assets/win-0.png",
+   "size": [
+    46,
+    52
+   ],
+   "prompt": "A small white window with four panes, behind it early morning, peach sky, low pale sun. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "win-1",
+   "file": "assets/win-1.png",
+   "size": [
+    46,
+    52
+   ],
+   "prompt": "A small white window with four panes, behind it bright day, sky blue, white clouds, high sun. Only this one thing, transparent background, nothing else.",
+   "ref": "win-0",
+   "refUse": "same"
+  },
+  {
+   "name": "win-2",
+   "file": "assets/win-2.png",
+   "size": [
+    46,
+    52
+   ],
+   "prompt": "A small white window with four panes, behind it evening, violet to orange sky, low orange sun, first lit windows. Only this one thing, transparent background, nothing else.",
+   "ref": "win-0",
+   "refUse": "same"
+  },
+  {
+   "name": "win-3",
+   "file": "assets/win-3.png",
+   "size": [
+    46,
+    52
+   ],
+   "prompt": "A small white window with four panes, behind it night, deep blue, paper moon and stars, lit windows. Only this one thing, transparent background, nothing else.",
+   "ref": "win-0",
+   "refUse": "same"
+  },
+  {
+   "name": "rug",
+   "file": "assets/rug.png",
+   "size": [
+    150,
+    26
+   ],
+   "prompt": "A coral rug with mustard stripes and fringes, seen flat from the front as it lies on the floor. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "shelf",
+   "file": "assets/shelf.png",
+   "size": [
+    46,
+    120
+   ],
+   "prompt": "A tall narrow bookcase full of coloured books. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "frame",
+   "file": "assets/frame.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "An empty golden picture frame with a white ground. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "arc-like",
+   "file": "assets/arc-like.png",
+   "size": [
+    34,
+    54
+   ],
+   "prompt": "One curved arc of golden paper, its bulge to the right: a sound travelling right. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "arc-fine",
+   "file": "assets/arc-fine.png",
+   "size": [
+    34,
+    54
+   ],
+   "prompt": "The same arc in white. Only this one thing, transparent background, nothing else.",
+   "ref": "arc-like",
+   "refUse": "same"
+  },
+  {
+   "name": "arc-bad",
+   "file": "assets/arc-bad.png",
+   "size": [
+    34,
+    54
+   ],
+   "prompt": "A strong red upright zigzag with a white edge: a sound that hurts. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "flower",
+   "file": "assets/flower.png",
+   "size": [
+    40,
+    40
+   ],
+   "prompt": "A pink paper flower with a mustard middle. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "spike",
+   "file": "assets/spike.png",
+   "size": [
+    48,
+    48
+   ],
+   "prompt": "A red paper star burst with a white exclamation mark. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "zz",
+   "file": "assets/zz.png",
+   "size": [
+    30,
+    30
+   ],
+   "prompt": "One white letter Z with a dark blue edge. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "bean",
+   "file": "assets/bean.png",
+   "size": [
+    34,
+    40
+   ],
+   "prompt": "One black bean with a small highlight. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "bean-bad",
+   "file": "assets/bean-bad.png",
+   "size": [
+    34,
+    40
+   ],
+   "prompt": "The same bean in red. Only this one thing, transparent background, nothing else.",
+   "ref": "bean",
+   "refUse": "same"
+  },
+  {
+   "name": "bean-none",
+   "file": "assets/bean-none.png",
+   "size": [
+    34,
+    40
+   ],
+   "prompt": "An empty thin dark blue ring. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "hand",
+   "file": "assets/hand.png",
+   "size": [
+    90,
+    110
+   ],
+   "prompt": "A paper hand, index finger stretched upward, green cuff. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "sun",
+   "file": "assets/sun.png",
+   "size": [
+    90,
+    90
+   ],
+   "prompt": "A mustard paper sun with twelve rays. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "moon",
+   "file": "assets/moon.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A round dark blue seal with a yellow crescent moon. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-h0",
+   "file": "assets/i-h0.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "Half a mustard sun rising over a coral strip. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-h1",
+   "file": "assets/i-h1.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A small whole sun with rays. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-h2",
+   "file": "assets/i-h2.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A coral half sun setting behind violet houses with lit windows. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-h3",
+   "file": "assets/i-h3.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A yellow crescent moon with two stars. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-moon",
+   "file": "assets/i-moon.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A yellow crescent moon. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-menu",
+   "file": "assets/i-menu.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "Three short strips, coral, mustard and green, under each other. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-coin",
+   "file": "assets/i-coin.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A mustard coin with a yen sign. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-rug",
+   "file": "assets/i-rug.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A small coral rug with mustard stripes, slightly turned. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-shelf",
+   "file": "assets/i-shelf.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A small bookcase. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-tip",
+   "file": "assets/i-tip.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "Head of the old porter with cap and white beard, friendly. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-left",
+   "file": "assets/i-left.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A coral triangle pointing left. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-right",
+   "file": "assets/i-right.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A coral triangle pointing right. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "t-porter",
+   "file": "assets/t-porter.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "An old man with a white beard, dark teal cap and uniform, in a green armchair; beside: a red radio on a small table. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "z-porter",
+   "file": "assets/z-porter.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "The same tenant (an old man with a white beard) asleep in a wooden bed under a striped blanket in the colour of the clothes, head on a white pillow on the left, eyes closed, no hat. Only this one thing, transparent background, nothing else.",
+   "ref": "t-porter",
+   "refUse": "same"
+  },
+  {
+   "name": "w-porter",
+   "file": "assets/w-porter.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "The same bed, but the sleeper has just been woken: sits upright, eyes round and wide, hair on end. Funny, not sad. Only this one thing, transparent background, nothing else.",
+   "ref": "z-porter",
+   "refUse": "same"
+  },
+  {
+   "name": "h-porter",
+   "file": "assets/h-porter.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "Only the head of the same tenant, from the front. Only this one thing, transparent background, nothing else.",
+   "ref": "t-porter",
+   "refUse": "same"
+  },
+  {
+   "name": "t-girl",
+   "file": "assets/t-girl.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "A small girl with brown bunches and a coral dress on a stool; beside: a dark upright piano, she plays with her mouth open in song. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else.",
+   "ref": "t-porter",
+   "refUse": "style"
+  },
+  {
+   "name": "z-girl",
+   "file": "assets/z-girl.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "The same tenant (a small girl with brown bunches and a coral dress on a stool) asleep in a wooden bed under a striped blanket in the colour of the clothes, head on a white pillow on the left, eyes closed, no hat. Only this one thing, transparent background, nothing else.",
+   "ref": "t-girl",
+   "refUse": "same"
+  },
+  {
+   "name": "w-girl",
+   "file": "assets/w-girl.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "The same bed, but the sleeper has just been woken: sits upright, eyes round and wide, hair on end. Funny, not sad. Only this one thing, transparent background, nothing else.",
+   "ref": "z-girl",
+   "refUse": "same"
+  },
+  {
+   "name": "h-girl",
+   "file": "assets/h-girl.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "Only the head of the same tenant, from the front. Only this one thing, transparent background, nothing else.",
+   "ref": "t-girl",
+   "refUse": "same"
+  },
+  {
+   "name": "t-nurse",
+   "file": "assets/t-nurse.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "A dark-skinned woman with a white cap with a heart, light blue uniform; beside: a pale wardrobe and a coral bag. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else.",
+   "ref": "t-porter",
+   "refUse": "style"
+  },
+  {
+   "name": "z-nurse",
+   "file": "assets/z-nurse.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "The same tenant (a dark-skinned woman with a white cap with a heart) asleep in a wooden bed under a striped blanket in the colour of the clothes, head on a white pillow on the left, eyes closed, no hat. Only this one thing, transparent background, nothing else.",
+   "ref": "t-nurse",
+   "refUse": "same"
+  },
+  {
+   "name": "w-nurse",
+   "file": "assets/w-nurse.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "The same bed, but the sleeper has just been woken: sits upright, eyes round and wide, hair on end. Funny, not sad. Only this one thing, transparent background, nothing else.",
+   "ref": "z-nurse",
+   "refUse": "same"
+  },
+  {
+   "name": "h-nurse",
+   "file": "assets/h-nurse.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "Only the head of the same tenant, from the front. Only this one thing, transparent background, nothing else.",
+   "ref": "t-nurse",
+   "refUse": "same"
+  },
+  {
+   "name": "t-baker",
+   "file": "assets/t-baker.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "A man in white with a tall baker's hat and a brown beard; beside: a table with a lump of dough and two loaves. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else.",
+   "ref": "t-porter",
+   "refUse": "style"
+  },
+  {
+   "name": "z-baker",
+   "file": "assets/z-baker.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "The same tenant (a man in white with a tall baker's hat and a brown beard) asleep in a wooden bed under a striped blanket in the colour of the clothes, head on a white pillow on the left, eyes closed, no hat. Only this one thing, transparent background, nothing else.",
+   "ref": "t-baker",
+   "refUse": "same"
+  },
+  {
+   "name": "w-baker",
+   "file": "assets/w-baker.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "The same bed, but the sleeper has just been woken: sits upright, eyes round and wide, hair on end. Funny, not sad. Only this one thing, transparent background, nothing else.",
+   "ref": "z-baker",
+   "refUse": "same"
+  },
+  {
+   "name": "h-baker",
+   "file": "assets/h-baker.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "Only the head of the same tenant, from the front. Only this one thing, transparent background, nothing else.",
+   "ref": "t-baker",
+   "refUse": "same"
+  },
+  {
+   "name": "t-parrot",
+   "file": "assets/t-parrot.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "A lady with curly orange hair and a purple dress; beside: a golden cage on a stand with a green parrot. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else.",
+   "ref": "t-porter",
+   "refUse": "style"
+  },
+  {
+   "name": "z-parrot",
+   "file": "assets/z-parrot.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "The same tenant (a lady with curly orange hair and a purple dress) asleep in a wooden bed under a striped blanket in the colour of the clothes, head on a white pillow on the left, eyes closed, no hat. Only this one thing, transparent background, nothing else.",
+   "ref": "t-parrot",
+   "refUse": "same"
+  },
+  {
+   "name": "w-parrot",
+   "file": "assets/w-parrot.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "The same bed, but the sleeper has just been woken: sits upright, eyes round and wide, hair on end. Funny, not sad. Only this one thing, transparent background, nothing else.",
+   "ref": "z-parrot",
+   "refUse": "same"
+  },
+  {
+   "name": "h-parrot",
+   "file": "assets/h-parrot.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "Only the head of the same tenant, from the front. Only this one thing, transparent background, nothing else.",
+   "ref": "t-parrot",
+   "refUse": "same"
+  },
+  {
+   "name": "t-brush",
+   "file": "assets/t-brush.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "An old man with a grey topknot, long beard and dark blue robe, eyes closed; beside: a low table with paper and a hanging scroll with one brushed branch. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else.",
+   "ref": "t-porter",
+   "refUse": "style"
+  },
+  {
+   "name": "z-brush",
+   "file": "assets/z-brush.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "The same tenant (an old man with a grey topknot) asleep in a wooden bed under a striped blanket in the colour of the clothes, head on a white pillow on the left, eyes closed, no hat. Only this one thing, transparent background, nothing else.",
+   "ref": "t-brush",
+   "refUse": "same"
+  },
+  {
+   "name": "w-brush",
+   "file": "assets/w-brush.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "The same bed, but the sleeper has just been woken: sits upright, eyes round and wide, hair on end. Funny, not sad. Only this one thing, transparent background, nothing else.",
+   "ref": "z-brush",
+   "refUse": "same"
+  },
+  {
+   "name": "h-brush",
+   "file": "assets/h-brush.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "Only the head of the same tenant, from the front. Only this one thing, transparent background, nothing else.",
+   "ref": "t-brush",
+   "refUse": "same"
+  },
+  {
+   "name": "t-twins",
+   "file": "assets/t-twins.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "Two small children, a boy in blue and a girl in orange with bunches, arms up, laughing; beside: a red and white ball. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else.",
+   "ref": "t-porter",
+   "refUse": "style"
+  },
+  {
+   "name": "z-twins",
+   "file": "assets/z-twins.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "The same tenant (two small children) asleep in a wooden bed under a striped blanket in the colour of the clothes, head on a white pillow on the left, eyes closed, no hat. Only this one thing, transparent background, nothing else.",
+   "ref": "t-twins",
+   "refUse": "same"
+  },
+  {
+   "name": "w-twins",
+   "file": "assets/w-twins.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "The same bed, but the sleeper has just been woken: sits upright, eyes round and wide, hair on end. Funny, not sad. Only this one thing, transparent background, nothing else.",
+   "ref": "z-twins",
+   "refUse": "same"
+  },
+  {
+   "name": "h-twins",
+   "file": "assets/h-twins.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "Only the head of the same tenants, both of them, from the front. Only this one thing, transparent background, nothing else.",
+   "ref": "t-twins",
+   "refUse": "same"
+  },
+  {
+   "name": "t-fixer",
+   "file": "assets/t-fixer.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "A man with glasses, balding, green jumper; beside: a workbench with an open radio, its aerial up, and a lamp. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else.",
+   "ref": "t-porter",
+   "refUse": "style"
+  },
+  {
+   "name": "z-fixer",
+   "file": "assets/z-fixer.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "The same tenant (a man with glasses) asleep in a wooden bed under a striped blanket in the colour of the clothes, head on a white pillow on the left, eyes closed, no hat. Only this one thing, transparent background, nothing else.",
+   "ref": "t-fixer",
+   "refUse": "same"
+  },
+  {
+   "name": "w-fixer",
+   "file": "assets/w-fixer.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "The same bed, but the sleeper has just been woken: sits upright, eyes round and wide, hair on end. Funny, not sad. Only this one thing, transparent background, nothing else.",
+   "ref": "z-fixer",
+   "refUse": "same"
+  },
+  {
+   "name": "h-fixer",
+   "file": "assets/h-fixer.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "Only the head of the same tenant, from the front. Only this one thing, transparent background, nothing else.",
+   "ref": "t-fixer",
+   "refUse": "same"
+  },
+  {
+   "name": "t-sailor",
+   "file": "assets/t-sailor.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "A bald old man with a white beard and a blue striped shirt; beside: a ship's wheel on the wall and a blue sea chest. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else.",
+   "ref": "t-porter",
+   "refUse": "style"
+  },
+  {
+   "name": "z-sailor",
+   "file": "assets/z-sailor.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "The same tenant (a bald old man with a white beard and a blue striped shirt) asleep in a wooden bed under a striped blanket in the colour of the clothes, head on a white pillow on the left, eyes closed, no hat. Only this one thing, transparent background, nothing else.",
+   "ref": "t-sailor",
+   "refUse": "same"
+  },
+  {
+   "name": "w-sailor",
+   "file": "assets/w-sailor.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "The same bed, but the sleeper has just been woken: sits upright, eyes round and wide, hair on end. Funny, not sad. Only this one thing, transparent background, nothing else.",
+   "ref": "z-sailor",
+   "refUse": "same"
+  },
+  {
+   "name": "h-sailor",
+   "file": "assets/h-sailor.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "Only the head of the same tenant, from the front. Only this one thing, transparent background, nothing else.",
+   "ref": "t-sailor",
+   "refUse": "same"
+  },
+  {
+   "name": "t-tapper",
+   "file": "assets/t-tapper.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "A dark-skinned man in a dark suit and top hat with a stick, one arm up; beside: a wooden board under his feet and a tall mirror. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else.",
+   "ref": "t-porter",
+   "refUse": "style"
+  },
+  {
+   "name": "z-tapper",
+   "file": "assets/z-tapper.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "The same tenant (a dark-skinned man in a dark suit and top hat with a stick) asleep in a wooden bed under a striped blanket in the colour of the clothes, head on a white pillow on the left, eyes closed, no hat. Only this one thing, transparent background, nothing else.",
+   "ref": "t-tapper",
+   "refUse": "same"
+  },
+  {
+   "name": "w-tapper",
+   "file": "assets/w-tapper.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "The same bed, but the sleeper has just been woken: sits upright, eyes round and wide, hair on end. Funny, not sad. Only this one thing, transparent background, nothing else.",
+   "ref": "z-tapper",
+   "refUse": "same"
+  },
+  {
+   "name": "h-tapper",
+   "file": "assets/h-tapper.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "Only the head of the same tenant, from the front. Only this one thing, transparent background, nothing else.",
+   "ref": "t-tapper",
+   "refUse": "same"
+  },
+  {
+   "name": "t-couple",
+   "file": "assets/t-couple.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "A young man in blue and a young woman with long dark hair in pink, side by side on a pink sofa; beside: a small coral heart above them. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else.",
+   "ref": "t-porter",
+   "refUse": "style"
+  },
+  {
+   "name": "z-couple",
+   "file": "assets/z-couple.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "The same tenant (a young man in blue and a young woman with long dark hair in pink) asleep in a wooden bed under a striped blanket in the colour of the clothes, head on a white pillow on the left, eyes closed, no hat. Only this one thing, transparent background, nothing else.",
+   "ref": "t-couple",
+   "refUse": "same"
+  },
+  {
+   "name": "w-couple",
+   "file": "assets/w-couple.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "The same bed, but the sleeper has just been woken: sits upright, eyes round and wide, hair on end. Funny, not sad. Only this one thing, transparent background, nothing else.",
+   "ref": "z-couple",
+   "refUse": "same"
+  },
+  {
+   "name": "h-couple",
+   "file": "assets/h-couple.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "Only the head of the same tenants, both of them, from the front. Only this one thing, transparent background, nothing else.",
+   "ref": "t-couple",
+   "refUse": "same"
+  },
+  {
+   "name": "t-student",
+   "file": "assets/t-student.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "A young person with dark hair and glasses, yellow jumper; beside: a desk with an open book, a lamp and a tall pile of books. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else.",
+   "ref": "t-porter",
+   "refUse": "style"
+  },
+  {
+   "name": "z-student",
+   "file": "assets/z-student.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "The same tenant (a young person with dark hair and glasses) asleep in a wooden bed under a striped blanket in the colour of the clothes, head on a white pillow on the left, eyes closed, no hat. Only this one thing, transparent background, nothing else.",
+   "ref": "t-student",
+   "refUse": "same"
+  },
+  {
+   "name": "w-student",
+   "file": "assets/w-student.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "The same bed, but the sleeper has just been woken: sits upright, eyes round and wide, hair on end. Funny, not sad. Only this one thing, transparent background, nothing else.",
+   "ref": "z-student",
+   "refUse": "same"
+  },
+  {
+   "name": "h-student",
+   "file": "assets/h-student.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "Only the head of the same tenant, from the front. Only this one thing, transparent background, nothing else.",
+   "ref": "t-student",
+   "refUse": "same"
+  },
+  {
+   "name": "t-joiner",
+   "file": "assets/t-joiner.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "A man with a red-brown beard and red shirt, hammer raised; beside: a half finished wooden chair. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else.",
+   "ref": "t-porter",
+   "refUse": "style"
+  },
+  {
+   "name": "z-joiner",
+   "file": "assets/z-joiner.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "The same tenant (a man with a red-brown beard and red shirt) asleep in a wooden bed under a striped blanket in the colour of the clothes, head on a white pillow on the left, eyes closed, no hat. Only this one thing, transparent background, nothing else.",
+   "ref": "t-joiner",
+   "refUse": "same"
+  },
+  {
+   "name": "w-joiner",
+   "file": "assets/w-joiner.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "The same bed, but the sleeper has just been woken: sits upright, eyes round and wide, hair on end. Funny, not sad. Only this one thing, transparent background, nothing else.",
+   "ref": "z-joiner",
+   "refUse": "same"
+  },
+  {
+   "name": "h-joiner",
+   "file": "assets/h-joiner.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "Only the head of the same tenant, from the front. Only this one thing, transparent background, nothing else.",
+   "ref": "t-joiner",
+   "refUse": "same"
+  },
+  {
+   "name": "t-baby",
+   "file": "assets/t-baby.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "A mother with a bun and green dress; beside: a blue cradle with a baby crying cheerfully. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else.",
+   "ref": "t-porter",
+   "refUse": "style"
+  },
+  {
+   "name": "z-baby",
+   "file": "assets/z-baby.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "The same tenant (a mother with a bun and green dress) asleep in a wooden bed under a striped blanket in the colour of the clothes, head on a white pillow on the left, eyes closed, no hat. Only this one thing, transparent background, nothing else.",
+   "ref": "t-baby",
+   "refUse": "same"
+  },
+  {
+   "name": "w-baby",
+   "file": "assets/w-baby.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "The same bed, but the sleeper has just been woken: sits upright, eyes round and wide, hair on end. Funny, not sad. Only this one thing, transparent background, nothing else.",
+   "ref": "z-baby",
+   "refUse": "same"
+  },
+  {
+   "name": "h-baby",
+   "file": "assets/h-baby.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "Only the head of the same tenant, of the baby, from the front. Only this one thing, transparent background, nothing else.",
+   "ref": "t-baby",
+   "refUse": "same"
+  },
+  {
+   "name": "t-voice",
+   "file": "assets/t-voice.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "A dark-skinned woman with long hair and a mustard dress, a script in her hand, mouth open; beside: a big microphone on a stand. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else.",
+   "ref": "t-porter",
+   "refUse": "style"
+  },
+  {
+   "name": "z-voice",
+   "file": "assets/z-voice.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "The same tenant (a dark-skinned woman with long hair and a mustard dress) asleep in a wooden bed under a striped blanket in the colour of the clothes, head on a white pillow on the left, eyes closed, no hat. Only this one thing, transparent background, nothing else.",
+   "ref": "t-voice",
+   "refUse": "same"
+  },
+  {
+   "name": "w-voice",
+   "file": "assets/w-voice.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "The same bed, but the sleeper has just been woken: sits upright, eyes round and wide, hair on end. Funny, not sad. Only this one thing, transparent background, nothing else.",
+   "ref": "z-voice",
+   "refUse": "same"
+  },
+  {
+   "name": "h-voice",
+   "file": "assets/h-voice.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "Only the head of the same tenant, from the front. Only this one thing, transparent background, nothing else.",
+   "ref": "t-voice",
+   "refUse": "same"
+  },
+  {
+   "name": "t-cricket",
+   "file": "assets/t-cricket.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "An old man with glasses and a green waistcoat; beside: a bamboo cage with three green crickets on a table. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else.",
+   "ref": "t-porter",
+   "refUse": "style"
+  },
+  {
+   "name": "z-cricket",
+   "file": "assets/z-cricket.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "The same tenant (an old man with glasses and a green waistcoat) asleep in a wooden bed under a striped blanket in the colour of the clothes, head on a white pillow on the left, eyes closed, no hat. Only this one thing, transparent background, nothing else.",
+   "ref": "t-cricket",
+   "refUse": "same"
+  },
+  {
+   "name": "w-cricket",
+   "file": "assets/w-cricket.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "The same bed, but the sleeper has just been woken: sits upright, eyes round and wide, hair on end. Funny, not sad. Only this one thing, transparent background, nothing else.",
+   "ref": "z-cricket",
+   "refUse": "same"
+  },
+  {
+   "name": "h-cricket",
+   "file": "assets/h-cricket.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "Only the head of the same tenant, from the front. Only this one thing, transparent background, nothing else.",
+   "ref": "t-cricket",
+   "refUse": "same"
+  },
+  {
+   "name": "t-cello",
+   "file": "assets/t-cello.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "A woman with long orange hair in dark blue, eyes closed, bow in her hand; beside: a big reddish cello. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else.",
+   "ref": "t-porter",
+   "refUse": "style"
+  },
+  {
+   "name": "z-cello",
+   "file": "assets/z-cello.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "The same tenant (a woman with long orange hair in dark blue) asleep in a wooden bed under a striped blanket in the colour of the clothes, head on a white pillow on the left, eyes closed, no hat. Only this one thing, transparent background, nothing else.",
+   "ref": "t-cello",
+   "refUse": "same"
+  },
+  {
+   "name": "w-cello",
+   "file": "assets/w-cello.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "The same bed, but the sleeper has just been woken: sits upright, eyes round and wide, hair on end. Funny, not sad. Only this one thing, transparent background, nothing else.",
+   "ref": "z-cello",
+   "refUse": "same"
+  },
+  {
+   "name": "h-cello",
+   "file": "assets/h-cello.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "Only the head of the same tenant, from the front. Only this one thing, transparent background, nothing else.",
+   "ref": "t-cello",
+   "refUse": "same"
+  },
+  {
+   "name": "t-runner",
+   "file": "assets/t-runner.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "A man with a white headband, orange shirt and green shorts; beside: a chart on the wall, three medals, coral shoes. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else.",
+   "ref": "t-porter",
+   "refUse": "style"
+  },
+  {
+   "name": "z-runner",
+   "file": "assets/z-runner.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "The same tenant (a man with a white headband) asleep in a wooden bed under a striped blanket in the colour of the clothes, head on a white pillow on the left, eyes closed, no hat. Only this one thing, transparent background, nothing else.",
+   "ref": "t-runner",
+   "refUse": "same"
+  },
+  {
+   "name": "w-runner",
+   "file": "assets/w-runner.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "The same bed, but the sleeper has just been woken: sits upright, eyes round and wide, hair on end. Funny, not sad. Only this one thing, transparent background, nothing else.",
+   "ref": "z-runner",
+   "refUse": "same"
+  },
+  {
+   "name": "h-runner",
+   "file": "assets/h-runner.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "Only the head of the same tenant, from the front. Only this one thing, transparent background, nothing else.",
+   "ref": "t-runner",
+   "refUse": "same"
+  },
+  {
+   "name": "t-lady",
+   "file": "assets/t-lady.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "An old lady with white curls, glasses and a bright pink dress in a rocking chair; beside: a grandfather clock. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else.",
+   "ref": "t-porter",
+   "refUse": "style"
+  },
+  {
+   "name": "z-lady",
+   "file": "assets/z-lady.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "The same tenant (an old lady with white curls) asleep in a wooden bed under a striped blanket in the colour of the clothes, head on a white pillow on the left, eyes closed, no hat. Only this one thing, transparent background, nothing else.",
+   "ref": "t-lady",
+   "refUse": "same"
+  },
+  {
+   "name": "w-lady",
+   "file": "assets/w-lady.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "The same bed, but the sleeper has just been woken: sits upright, eyes round and wide, hair on end. Funny, not sad. Only this one thing, transparent background, nothing else.",
+   "ref": "z-lady",
+   "refUse": "same"
+  },
+  {
+   "name": "h-lady",
+   "file": "assets/h-lady.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "Only the head of the same tenant, from the front. Only this one thing, transparent background, nothing else.",
+   "ref": "t-lady",
+   "refUse": "same"
+  },
+  {
+   "name": "t-silent",
+   "file": "assets/t-silent.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "A person wrapped in a grey-violet hooded coat, face in the shade, eyes closed; beside: a brown suitcase and one lilac flower in a pot. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else.",
+   "ref": "t-porter",
+   "refUse": "style"
+  },
+  {
+   "name": "z-silent",
+   "file": "assets/z-silent.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "The same tenant (a person wrapped in a grey-violet hooded coat) asleep in a wooden bed under a striped blanket in the colour of the clothes, head on a white pillow on the left, eyes closed, no hat. Only this one thing, transparent background, nothing else.",
+   "ref": "t-silent",
+   "refUse": "same"
+  },
+  {
+   "name": "w-silent",
+   "file": "assets/w-silent.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "The same bed, but the sleeper has just been woken: sits upright, eyes round and wide, hair on end. Funny, not sad. Only this one thing, transparent background, nothing else.",
+   "ref": "z-silent",
+   "refUse": "same"
+  },
+  {
+   "name": "h-silent",
+   "file": "assets/h-silent.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "Only the head of the same tenant, from the front. Only this one thing, transparent background, nothing else.",
+   "ref": "t-silent",
+   "refUse": "same"
+  },
+  {
+   "name": "k-radio",
+   "file": "assets/k-radio.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A red radio, a clear little sign. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "k-piano",
+   "file": "assets/k-piano.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "Three piano keys, a clear little sign. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "k-steps",
+   "file": "assets/k-steps.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "Two brown footprints, a clear little sign. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "k-knead",
+   "file": "assets/k-knead.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "Dough with a rolling pin, a clear little sign. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "k-bird",
+   "file": "assets/k-bird.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A green bird, a clear little sign. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "k-laugh",
+   "file": "assets/k-laugh.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A round laughing face, a clear little sign. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "k-page",
+   "file": "assets/k-page.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "An open book, a clear little sign. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "k-snore",
+   "file": "assets/k-snore.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "Three blue letters Z, small to big, a clear little sign. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "k-hammer",
+   "file": "assets/k-hammer.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A hammer, a clear little sign. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "k-cry",
+   "file": "assets/k-cry.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A crying baby face, a clear little sign. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "k-talk",
+   "file": "assets/k-talk.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A speech bubble with three dots, a clear little sign. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "k-cricket",
+   "file": "assets/k-cricket.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A green cricket, a clear little sign. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "plate-room0",
+   "file": "assets/plate-room0.png",
+   "size": [
+    300,
+    210
+   ],
+   "prompt": "An empty room seen from the front: wallpaper in apricot with stripes, a narrow wooden floor strip at the bottom, soft shadow along the top and left edge as if the room were a box. Nine-slice: the middle is stretched."
+  },
+  {
+   "name": "plate-room1",
+   "file": "assets/plate-room1.png",
+   "size": [
+    300,
+    210
+   ],
+   "prompt": "An empty room seen from the front: wallpaper in pale green with dots, a narrow wooden floor strip at the bottom, soft shadow along the top and left edge as if the room were a box. Nine-slice: the middle is stretched.",
+   "ref": "plate-room0",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-room2",
+   "file": "assets/plate-room2.png",
+   "size": [
+    300,
+    210
+   ],
+   "prompt": "An empty room seen from the front: wallpaper in coral pink with zigzags, a narrow wooden floor strip at the bottom, soft shadow along the top and left edge as if the room were a box. Nine-slice: the middle is stretched.",
+   "ref": "plate-room0",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-room3",
+   "file": "assets/plate-room3.png",
+   "size": [
+    300,
+    210
+   ],
+   "prompt": "An empty room seen from the front: wallpaper in lilac with a grid, a narrow wooden floor strip at the bottom, soft shadow along the top and left edge as if the room were a box. Nine-slice: the middle is stretched.",
+   "ref": "plate-room0",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-room4",
+   "file": "assets/plate-room4.png",
+   "size": [
+    300,
+    210
+   ],
+   "prompt": "An empty room seen from the front: wallpaper in light yellow with diamonds, a narrow wooden floor strip at the bottom, soft shadow along the top and left edge as if the room were a box. Nine-slice: the middle is stretched.",
+   "ref": "plate-room0",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-room5",
+   "file": "assets/plate-room5.png",
+   "size": [
+    300,
+    210
+   ],
+   "prompt": "An empty room seen from the front: wallpaper in light blue with scales, a narrow wooden floor strip at the bottom, soft shadow along the top and left edge as if the room were a box. Nine-slice: the middle is stretched.",
+   "ref": "plate-room0",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-room6",
+   "file": "assets/plate-room6.png",
+   "size": [
+    300,
+    210
+   ],
+   "prompt": "An empty room seen from the front: wallpaper in spring green with leaves, a narrow wooden floor strip at the bottom, soft shadow along the top and left edge as if the room were a box. Nine-slice: the middle is stretched.",
+   "ref": "plate-room0",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-room7",
+   "file": "assets/plate-room7.png",
+   "size": [
+    300,
+    210
+   ],
+   "prompt": "An empty room seen from the front: wallpaper in pink with slanting stripes, a narrow wooden floor strip at the bottom, soft shadow along the top and left edge as if the room were a box. Nine-slice: the middle is stretched.",
+   "ref": "plate-room0",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-main",
+   "file": "assets/plate-main.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "An empty wide button of coral paper, two sheets glued together, the lower one showing as a darker edge at the bottom. Nine-slice: corners 30 px. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "plate-sea",
+   "file": "assets/plate-sea.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same button in sea green. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-quiet",
+   "file": "assets/plate-quiet.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same button in pale mustard. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-on",
+   "file": "assets/plate-on.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same button in full mustard. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-round",
+   "file": "assets/plate-round.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A round button of cream paper with a darker lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-sheet",
+   "file": "assets/plate-sheet.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A big sheet of cream paper with a thin mustard line inside the edge and a small coral diamond in each corner. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-card",
+   "file": "assets/plate-card.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A flat strip of light brown paper. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-note",
+   "file": "assets/plate-note.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A white slip of paper, cut by hand, a little crooked. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-tag",
+   "file": "assets/plate-tag.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A dark blue strip for light writing. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-house",
+   "file": "assets/plate-house.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The bare cream card of the house wall behind the rooms. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-dark",
+   "file": "assets/plate-dark.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A sheet of see-through night blue laid over a room whose light is out. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-glow",
+   "file": "assets/plate-glow.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A sheet of see-through pale yellow, brighter at its edge: this room is meant. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-empty",
+   "file": "assets/plate-empty.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A dashed dark blue line round a pale see-through field: nobody lives here. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-good",
+   "file": "assets/plate-good.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A small sea green label. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-bad",
+   "file": "assets/plate-bad.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A small coral label. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-even",
+   "file": "assets/plate-even.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A small grey-blue label. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  }
+ ]
+}

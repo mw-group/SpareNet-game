@@ -1,0 +1,119 @@
+{
+ "en": {
+  "goal": "Decide who lives in which room of a house with thin walls, so that nobody minds what he hears, and somebody enjoys it.",
+  "steps": [
+   "Drag the people at the door into rooms. Drop someone on someone and they swap.",
+   "A day has four parts. Everybody makes noise in some, sleeps in others. The four small buttons show and play each part.",
+   "Sound goes through walls: strongest to the room below, less to the sides and up, hardly to the corners. Sleepers mind every sound; awake, everybody bears a little.",
+   "Tap the sun to live a month. If the grudges stay within the beans in the ledger, the next person arrives and the house grows.",
+   "Each person likes certain sounds. Two of them a day make him happy and pay more rent. Rent buys rugs and shelves, and builds new floors."
+  ],
+  "controls": [
+   {
+    "input": "Drag / mouse drag / arrow keys, Enter to pick up and to put down / stick and A",
+    "does": "Move people"
+   },
+   {
+    "input": "Tap a person",
+    "does": "See when he is loud, when he sleeps, what he likes and what bothers him now"
+   },
+   {
+    "input": "1, 2, 3, 4",
+    "does": "Morning, day, evening, night"
+   },
+   {
+    "input": "Tap the sun / X or R / X on a gamepad",
+    "does": "Live a month"
+   },
+   {
+    "input": "Menu button / Esc / B",
+    "does": "Menu; there you can also go back to last month"
+   }
+  ],
+  "tips": [
+   "While you hold someone, every room shows how many grudges the whole house would gain or lose.",
+   "Loud people low, quiet people high, and those who can bear a lot between the two.",
+   "Two people who sleep at opposite times can share a wall.",
+   "After a month that went wrong, the porter at the top right knows one good change.",
+   "When all twenty have moved in, a second house and the empty houses open."
+  ]
+ },
+ "ja": {
+  "goal": "壁のうすい家で、だれをどの部屋に住まわせるかを決めます。だれも困らず、できれば聞いていたい音が届くように。",
+  "steps": [
+   "玄関の人を部屋へ引っぱって入れます。人の上に置くと入れかわります。",
+   "一日は四つに分かれ、音を出す時間も眠る時間も人それぞれ。下の四つのボタンで、その時間の音が見えて聞こえます。",
+   "音は壁を通ります。真下にいちばん、横と上はすこし、ななめはほとんど届きません。眠っていればどんな音でも起き、起きていれば少しは平気です。",
+   "おひさまを押すと一か月。苦情が帳面の豆の数におさまれば、次の人が来て、家も大きくなります。",
+   "だれにも好きな音があります。一日に二種類聞こえるとごきげんで、家賃が上がります。家賃でじゅうたんや本棚を買い、上の階を建てます。"
+  ],
+  "controls": [
+   {
+    "input": "引っぱる / マウスで引っぱる / 矢印キーとEnterで持つ・置く / スティックとA",
+    "does": "部屋をかえる"
+   },
+   {
+    "input": "人を押す",
+    "does": "いつ音を出し、いつ眠り、何が好きで、何に困っているかを見る"
+   },
+   {
+    "input": "1、2、3、4",
+    "does": "あさ、ひる、ばん、よなか"
+   },
+   {
+    "input": "おひさま / X か R / ゲームパッドのX",
+    "does": "一か月すごす"
+   },
+   {
+    "input": "メニュー / Esc / ゲームパッドのB",
+    "does": "メニュー。先月にもどすこともできます"
+   }
+  ],
+  "tips": [
+   "人を持っているあいだ、どの部屋にも、家じゅうの苦情がいくつ増えるか減るかが出ます。",
+   "音の大きい人は下、静かな人は上。あいだには平気な人を。",
+   "眠る時間が逆の二人は、となりどうしでも大丈夫。",
+   "うまくいかなかった次の月は、右上の門番さんがいい手をひとつ教えてくれます。",
+   "二十人そろうと、中庭のある家と空き家の問題が開きます。"
+  ]
+ },
+ "zh": {
+  "goal": "楼里的墙很薄，谁住哪一间由你定：别让人嫌吵，最好还能让人听见爱听的。",
+  "steps": [
+   "把门口的人拖进房间，放到别人身上就互换。",
+   "一天分早、日、晚、夜四段，各人响的时候、睡的时候都不同。下面四个小按钮能看到、听到那一段。",
+   "声音会穿墙：正楼下最响，隔壁和楼上轻一些，斜对角几乎听不见。睡着的人什么都嫌吵，醒着的人能忍一点。",
+   "点太阳过一个月。怨气不超过账本上的豆子数，就会来新房客，楼也会加大。",
+   "每个人都有爱听的声音，一天听到两种就高兴，房租也多。房租可以买地毯、书架，也用来往上盖楼。"
+  ],
+  "controls": [
+   {
+    "input": "拖 / 鼠标拖 / 方向键走，回车拿起和放下 / 摇杆和 A",
+    "does": "搬人"
+   },
+   {
+    "input": "点一个人",
+    "does": "看他什么时候响、什么时候睡、爱听什么、现在嫌什么"
+   },
+   {
+    "input": "1、2、3、4",
+    "does": "早、日、晚、夜"
+   },
+   {
+    "input": "点太阳 / X 或 R / 手柄 X",
+    "does": "过一个月"
+   },
+   {
+    "input": "菜单按钮 / Esc / 手柄 B",
+    "does": "菜单，里面还能退回上个月"
+   }
+  ],
+  "tips": [
+   "拿着一个人的时候，每间房都会写着：放到那里，全楼多几点或少几点怨气。",
+   "响的住下面，静的住上面，中间放能忍的。",
+   "作息相反的两个人可以共用一面墙。",
+   "一个月没过好，右上角的看门人会说一个最管用的办法。",
+   "二十个人住齐以后，天井楼和空楼题就开门了。"
+  ]
+ }
+}

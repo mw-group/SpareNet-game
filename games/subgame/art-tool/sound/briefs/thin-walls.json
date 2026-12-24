@@ -1,0 +1,226 @@
+{
+ "title": "Thin Walls",
+ "game": "A puzzle about an old house. You decide who lives in which room; everybody hears his neighbours through the walls, morning, day, evening and night. Some are woken, some listen with pleasure.",
+ "player": "Thinks, tries, listens. The noises of the tenants are the heart of the game: one should hear with closed eyes who lives where, and when the house is filled well it should sound as if they were playing together.",
+ "music": [
+  {
+   "name": "lobby",
+   "seconds": 90,
+   "what": "On the front page and while people are being moved: an old staircase in the evening, somebody has time, it smells of supper. Very quiet, it has to leave room for the house itself and stops as soon as the house is heard.",
+   "zh": "曲子"
+  }
+ ],
+ "effects": [
+  {
+   "name": "v-radio",
+   "seconds": 2.5,
+   "often": "every evening",
+   "what": "Heard through a wall, one bar of 2.5 seconds that repeats, all tenants on one beat (96 a minute) and fitting together: an old radio with a small dance tune",
+   "zh": "收音机"
+  },
+  {
+   "name": "v-radio2",
+   "seconds": 2.5,
+   "often": "late at night",
+   "what": "Heard through a wall, one bar of 2.5 seconds that repeats, all tenants on one beat (96 a minute) and fitting together: a far station, low and warm",
+   "zh": "夜里的收音机"
+  },
+  {
+   "name": "v-radio3",
+   "seconds": 2.5,
+   "often": "all day",
+   "what": "Heard through a wall, one bar of 2.5 seconds that repeats, all tenants on one beat (96 a minute) and fitting together: a talkative kitchen radio",
+   "zh": "老太太的收音机"
+  },
+  {
+   "name": "v-piano",
+   "seconds": 2.5,
+   "often": "day and evening",
+   "what": "Heard through a wall, one bar of 2.5 seconds that repeats, all tenants on one beat (96 a minute) and fitting together: a child practises scales, one of them wrong, with joy",
+   "zh": "练琴"
+  },
+  {
+   "name": "v-cello",
+   "seconds": 2.5,
+   "often": "evening",
+   "what": "Heard through a wall, one bar of 2.5 seconds that repeats, all tenants on one beat (96 a minute) and fitting together: somebody plays low so as not to trouble anybody",
+   "zh": "大提琴"
+  },
+  {
+   "name": "v-steps",
+   "seconds": 2.5,
+   "often": "often",
+   "what": "Heard through a wall, one bar of 2.5 seconds that repeats, all tenants on one beat (96 a minute) and fitting together: slippers on a wooden floor above",
+   "zh": "脚步"
+  },
+  {
+   "name": "v-tap",
+   "seconds": 2.5,
+   "often": "evening",
+   "what": "Heard through a wall, one bar of 2.5 seconds that repeats, all tenants on one beat (96 a minute) and fitting together: tap shoes on a board, seven steps, four of them learnt",
+   "zh": "踢踏舞"
+  },
+  {
+   "name": "v-run",
+   "seconds": 2.5,
+   "often": "early",
+   "what": "Heard through a wall, one bar of 2.5 seconds that repeats, all tenants on one beat (96 a minute) and fitting together: somebody comes back from running, up the stairs",
+   "zh": "跑步"
+  },
+  {
+   "name": "v-knead",
+   "seconds": 2.5,
+   "often": "before dawn",
+   "what": "Heard through a wall, one bar of 2.5 seconds that repeats, all tenants on one beat (96 a minute) and fitting together: dough is thrown on a table",
+   "zh": "揉面"
+  },
+  {
+   "name": "v-bird",
+   "seconds": 2.5,
+   "often": "morning",
+   "what": "Heard through a wall, one bar of 2.5 seconds that repeats, all tenants on one beat (96 a minute) and fitting together: a parrot says good morning, loudly",
+   "zh": "鹦鹉"
+  },
+  {
+   "name": "v-laugh",
+   "seconds": 2.5,
+   "often": "often",
+   "what": "Heard through a wall, one bar of 2.5 seconds that repeats, all tenants on one beat (96 a minute) and fitting together: two children or two newlyweds laughing next door",
+   "zh": "笑声"
+  },
+  {
+   "name": "v-page",
+   "seconds": 2.5,
+   "often": "night",
+   "what": "Heard through a wall, one bar of 2.5 seconds that repeats, all tenants on one beat (96 a minute) and fitting together: a page is turned, and another",
+   "zh": "翻书"
+  },
+  {
+   "name": "v-snore",
+   "seconds": 2.5,
+   "often": "night",
+   "what": "Heard through a wall, one bar of 2.5 seconds that repeats, all tenants on one beat (96 a minute) and fitting together: an old sailor snores like a calm sea",
+   "zh": "打鼾"
+  },
+  {
+   "name": "v-hammer",
+   "seconds": 2.5,
+   "often": "day",
+   "what": "Heard through a wall, one bar of 2.5 seconds that repeats, all tenants on one beat (96 a minute) and fitting together: a joiner knocks a chair together",
+   "zh": "敲打"
+  },
+  {
+   "name": "v-cry",
+   "seconds": 2.5,
+   "often": "any time",
+   "what": "Heard through a wall, one bar of 2.5 seconds that repeats, all tenants on one beat (96 a minute) and fitting together: a baby with a lovely voice, funny rather than sad",
+   "zh": "宝宝哭"
+  },
+  {
+   "name": "v-talk",
+   "seconds": 2.5,
+   "often": "day and evening",
+   "what": "Heard through a wall, one bar of 2.5 seconds that repeats, all tenants on one beat (96 a minute) and fitting together: somebody rehearses a dragon and a teapot; no word can be made out",
+   "zh": "配音"
+  },
+  {
+   "name": "v-cricket",
+   "seconds": 2.5,
+   "often": "night",
+   "what": "Heard through a wall, one bar of 2.5 seconds that repeats, all tenants on one beat (96 a minute) and fitting together: a cage of crickets that take turns",
+   "zh": "蟋蟀"
+  },
+  {
+   "name": "hm",
+   "seconds": 0.4,
+   "often": "whenever somebody is woken",
+   "what": "A sleeper sits up: hm? Funny.",
+   "zh": "被吵醒"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "on every button",
+   "what": "A finger on thick paper.",
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.2,
+   "often": "now and then",
+   "what": "That does not go. Kindly.",
+   "zh": "不行"
+  },
+  {
+   "name": "lift",
+   "seconds": 0.15,
+   "often": "very often",
+   "what": "Somebody is lifted out of a room, light as paper.",
+   "zh": "拿起"
+  },
+  {
+   "name": "put",
+   "seconds": 0.2,
+   "often": "very often",
+   "what": "Two feet arrive on a wooden floor.",
+   "count": 2,
+   "zh": "放下"
+  },
+  {
+   "name": "rug",
+   "seconds": 0.4,
+   "often": "ten times in the game",
+   "what": "A rug is rolled out.",
+   "zh": "铺地毯"
+  },
+  {
+   "name": "shelf",
+   "seconds": 0.4,
+   "often": "ten times in the game",
+   "what": "A bookcase is set against a wall.",
+   "zh": "立书架"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.3,
+   "often": "once a month",
+   "what": "Rent comes through the letter slot.",
+   "zh": "房租"
+  },
+  {
+   "name": "moon",
+   "seconds": 1.2,
+   "often": "when a month was without a grudge",
+   "what": "A stamp with a moon in the ledger: the whole house slept.",
+   "zh": "月亮印"
+  },
+  {
+   "name": "build",
+   "seconds": 1.2,
+   "often": "twelve times",
+   "what": "A new floor goes on.",
+   "zh": "盖楼"
+  },
+  {
+   "name": "pass",
+   "seconds": 0.8,
+   "often": "end of a month",
+   "what": "The door closes softly, all is well enough.",
+   "zh": "过了"
+  },
+  {
+   "name": "fail",
+   "seconds": 0.8,
+   "often": "end of a month",
+   "what": "Paper slides under the door, one slip, two, three.",
+   "zh": "没过"
+  },
+  {
+   "name": "note",
+   "seconds": 0.25,
+   "often": "often",
+   "what": "A slip of paper is turned over.",
+   "zh": "翻字条"
+  }
+ ]
+}

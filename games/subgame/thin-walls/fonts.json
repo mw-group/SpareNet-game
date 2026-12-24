@@ -1,0 +1,26 @@
+{
+  "sign": {
+    "from": "titan",
+    "to": "sign.ttf"
+  },
+  "sign-ja": {
+    "from": "pottaone",
+    "to": "sign-ja.ttf"
+  },
+  "sign-zh": {
+    "from": "zcoolkuaile",
+    "to": "sign-zh.ttf"
+  },
+  "body": {
+    "from": "notosanssc",
+    "to": "body.ttf",
+    "weight": 700,
+    "extra": "\u00d7\u2212"
+  },
+  "body-ja": {
+    "from": "notosansjp",
+    "to": "body-ja.ttf",
+    "weight": 700,
+    "extra": "\u00d7\u2212"
+  }
+}
