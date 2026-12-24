@@ -1,0 +1,173 @@
+{
+ "game": "not-next-to-each-other",
+ "about": "A small old theatre on its last season. Guests are seated one by one; relatives must be kept apart. Kind, dry, slightly shabby, proud.",
+ "zh": "坐开一点：一间老戏院的一季",
+ "music": [
+  {
+   "name": "hall",
+   "seconds": 18,
+   "mood": "LOOP. In the hallway with the old posters: a small theatre band that has played this a thousand times and still likes it.",
+   "zh": "走廊"
+  },
+  {
+   "name": "play0",
+   "seconds": 8,
+   "mood": "Under a ten second comedy: brisk, a little pompous.",
+   "zh": "小戏一"
+  },
+  {
+   "name": "play1",
+   "seconds": 9,
+   "mood": "Under a ten second play that thinks it is sad.",
+   "zh": "小戏二"
+  },
+  {
+   "name": "play2",
+   "seconds": 8,
+   "mood": "Under a ten second dance scene.",
+   "zh": "小戏三"
+  }
+ ],
+ "effects": [
+  {
+   "name": "crowd",
+   "seconds": 6,
+   "when": "always, LOOP",
+   "does": "A hall filling up, no words to be understood. The game makes it louder with every guest and stops it all at once when the house is full: the silence is the reward.",
+   "zh": "观众的嗡嗡声"
+  },
+  {
+   "name": "tuning",
+   "seconds": 5,
+   "when": "always at the start, LOOP",
+   "does": "The band behind the curtain is not quite ready.",
+   "zh": "调音"
+  },
+  {
+   "name": "step",
+   "seconds": 0.12,
+   "when": "very often",
+   "does": "Somebody goes to their seat on carpet.",
+   "zh": "脚步"
+  },
+  {
+   "name": "sit",
+   "seconds": 0.3,
+   "when": "very often",
+   "does": "A velvet seat takes a person. Soft, satisfying, never tiring.",
+   "zh": "坐下"
+  },
+  {
+   "name": "chat",
+   "seconds": 1.5,
+   "when": "sometimes",
+   "does": "Three relatives have found each other.",
+   "zh": "聊起来"
+  },
+  {
+   "name": "leave",
+   "seconds": 1.6,
+   "when": "sometimes",
+   "does": "They are shown out, laughing. Nobody is cross.",
+   "zh": "笑着出去"
+  },
+  {
+   "name": "bench",
+   "seconds": 0.3,
+   "when": "often",
+   "does": "Somebody sits down on a wooden bench.",
+   "zh": "长凳"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.4,
+   "when": "sometimes",
+   "does": "Not there. Polite.",
+   "zh": "不行"
+  },
+  {
+   "name": "gong",
+   "seconds": 2.4,
+   "when": "once an evening",
+   "does": "The play begins.",
+   "zh": "开场锣"
+  },
+  {
+   "name": "curtain",
+   "seconds": 1.5,
+   "when": "twice an evening",
+   "does": "A heavy curtain runs.",
+   "zh": "拉幕"
+  },
+  {
+   "name": "say",
+   "seconds": 0.35,
+   "when": "twice an evening",
+   "does": "A player speaks, no words.",
+   "zh": "说台词"
+  },
+  {
+   "name": "applause",
+   "seconds": 2.6,
+   "when": "once an evening",
+   "does": "A pleased half-full hall.",
+   "zh": "鼓掌"
+  },
+  {
+   "name": "cheer",
+   "seconds": 3.4,
+   "when": "sometimes",
+   "does": "A full house on its feet.",
+   "zh": "满堂彩"
+  },
+  {
+   "name": "sigh",
+   "seconds": 1.3,
+   "when": "sometimes",
+   "does": "The owner looks at empty chairs.",
+   "zh": "叹气"
+  },
+  {
+   "name": "star",
+   "seconds": 0.9,
+   "when": "often",
+   "does": "A star.",
+   "zh": "星"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.5,
+   "when": "often",
+   "does": "Ticket money.",
+   "zh": "票钱"
+  },
+  {
+   "name": "fix",
+   "seconds": 1.2,
+   "when": "rarely",
+   "does": "Something in the old house works again.",
+   "zh": "修好"
+  },
+  {
+   "name": "chalk",
+   "seconds": 0.22,
+   "when": "sometimes",
+   "does": "A mark in chalk.",
+   "zh": "粉笔"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "when": "very often",
+   "does": "A button of stiff card.",
+   "zh": "按钮"
+  },
+  {
+   "name": "move",
+   "seconds": 0.09,
+   "when": "very often",
+   "does": "The mark moves on, for keys and gamepad.",
+   "zh": "移动"
+  }
+ ]
+}

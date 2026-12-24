@@ -1,0 +1,1202 @@
+{
+ "style": "An old printed theatre poster: flat strong colours, one dark plum outline of even weight, shading made only of printed dots, round friendly shapes. Colours: curtain red, plum, cream, amber, deep teal, sky blue. No text, no numbers, no logo, no border.",
+ "items": [
+  {
+   "name": "b-R0",
+   "file": "assets/b-R0.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "Head and shoulders of a theatre guest seen from BEHIND, sitting: short dark hair and round glasses, red coat, cream scarf with a red check. The scarf must be plainly visible. Only this object, no people, no scenery."
+  },
+  {
+   "name": "f-R0",
+   "file": "assets/f-R0.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "The same guest from the FRONT, waiting politely: short dark hair and round glasses, red coat, cream scarf with a red check. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b-R1",
+   "file": "assets/b-R1.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "Head and shoulders of a theatre guest seen from BEHIND, sitting: long dark straight hair, brown skin, red coat, cream scarf with a red check. The scarf must be plainly visible. Only this object, no people, no scenery."
+  },
+  {
+   "name": "f-R1",
+   "file": "assets/f-R1.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "The same guest from the FRONT, waiting politely: long dark straight hair, brown skin, red coat, cream scarf with a red check. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b-R2",
+   "file": "assets/b-R2.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "Head and shoulders of a theatre guest seen from BEHIND, sitting: ginger hair in a high bun, red coat, cream scarf with a red check. The scarf must be plainly visible. Only this object, no people, no scenery."
+  },
+  {
+   "name": "f-R2",
+   "file": "assets/f-R2.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "The same guest from the FRONT, waiting politely: ginger hair in a high bun, red coat, cream scarf with a red check. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b-R3",
+   "file": "assets/b-R3.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "Head and shoulders of a theatre guest seen from BEHIND, sitting: bald with grey hair at the sides, red coat, cream scarf with a red check. The scarf must be plainly visible. Only this object, no people, no scenery."
+  },
+  {
+   "name": "f-R3",
+   "file": "assets/f-R3.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "The same guest from the FRONT, waiting politely: bald with grey hair at the sides, red coat, cream scarf with a red check. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b-R4",
+   "file": "assets/b-R4.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "Head and shoulders of a theatre guest seen from BEHIND, sitting: curly red-brown hair, red coat, cream scarf with a red check. The scarf must be plainly visible. Only this object, no people, no scenery."
+  },
+  {
+   "name": "f-R4",
+   "file": "assets/f-R4.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "The same guest from the FRONT, waiting politely: curly red-brown hair, red coat, cream scarf with a red check. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b-R5",
+   "file": "assets/b-R5.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "Head and shoulders of a theatre guest seen from BEHIND, sitting: wavy black hair in a knot, red coat, cream scarf with a red check. The scarf must be plainly visible. Only this object, no people, no scenery."
+  },
+  {
+   "name": "f-R5",
+   "file": "assets/f-R5.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "The same guest from the FRONT, waiting politely: wavy black hair in a knot, red coat, cream scarf with a red check. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b-R6",
+   "file": "assets/b-R6.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "Head and shoulders of a theatre guest seen from BEHIND, sitting: a very tall top hat with a band in the pattern of the scarf, red coat, cream scarf with a red check. The scarf must be plainly visible. Only this object, no people, no scenery."
+  },
+  {
+   "name": "f-R6",
+   "file": "assets/f-R6.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "The same guest from the FRONT, waiting politely: a very tall top hat with a band in the pattern of the scarf, red coat, cream scarf with a red check. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b-R7",
+   "file": "assets/b-R7.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "Head and shoulders of a theatre guest seen from BEHIND, sitting: a small child with two bunches of hair or a bobble cap, red coat, cream scarf with a red check. The scarf must be plainly visible. Only this object, no people, no scenery."
+  },
+  {
+   "name": "f-R7",
+   "file": "assets/f-R7.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "The same guest from the FRONT, waiting politely: a small child with two bunches of hair or a bobble cap, red coat, cream scarf with a red check. Only this object, no people, no scenery."
+  },
+  {
+   "name": "knot-R",
+   "file": "assets/knot-R.png",
+   "size": [
+    180,
+    80
+   ],
+   "prompt": "One long scarf hanging in a soft bow between two people, red coat, cream scarf with a red check, no people. Only this object, no people, no scenery."
+  },
+  {
+   "name": "tag-R",
+   "file": "assets/tag-R.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A round cloth badge in the pattern of the scarf: red coat, cream scarf with a red check. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b-B0",
+   "file": "assets/b-B0.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "Head and shoulders of a theatre guest seen from BEHIND, sitting: short dark hair and round glasses, blue coat, white scarf with blue slanting stripes. The scarf must be plainly visible. Only this object, no people, no scenery."
+  },
+  {
+   "name": "f-B0",
+   "file": "assets/f-B0.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "The same guest from the FRONT, waiting politely: short dark hair and round glasses, blue coat, white scarf with blue slanting stripes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b-B1",
+   "file": "assets/b-B1.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "Head and shoulders of a theatre guest seen from BEHIND, sitting: long dark straight hair, brown skin, blue coat, white scarf with blue slanting stripes. The scarf must be plainly visible. Only this object, no people, no scenery."
+  },
+  {
+   "name": "f-B1",
+   "file": "assets/f-B1.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "The same guest from the FRONT, waiting politely: long dark straight hair, brown skin, blue coat, white scarf with blue slanting stripes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b-B2",
+   "file": "assets/b-B2.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "Head and shoulders of a theatre guest seen from BEHIND, sitting: ginger hair in a high bun, blue coat, white scarf with blue slanting stripes. The scarf must be plainly visible. Only this object, no people, no scenery."
+  },
+  {
+   "name": "f-B2",
+   "file": "assets/f-B2.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "The same guest from the FRONT, waiting politely: ginger hair in a high bun, blue coat, white scarf with blue slanting stripes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b-B3",
+   "file": "assets/b-B3.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "Head and shoulders of a theatre guest seen from BEHIND, sitting: bald with grey hair at the sides, blue coat, white scarf with blue slanting stripes. The scarf must be plainly visible. Only this object, no people, no scenery."
+  },
+  {
+   "name": "f-B3",
+   "file": "assets/f-B3.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "The same guest from the FRONT, waiting politely: bald with grey hair at the sides, blue coat, white scarf with blue slanting stripes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b-B4",
+   "file": "assets/b-B4.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "Head and shoulders of a theatre guest seen from BEHIND, sitting: curly red-brown hair, blue coat, white scarf with blue slanting stripes. The scarf must be plainly visible. Only this object, no people, no scenery."
+  },
+  {
+   "name": "f-B4",
+   "file": "assets/f-B4.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "The same guest from the FRONT, waiting politely: curly red-brown hair, blue coat, white scarf with blue slanting stripes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b-B5",
+   "file": "assets/b-B5.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "Head and shoulders of a theatre guest seen from BEHIND, sitting: wavy black hair in a knot, blue coat, white scarf with blue slanting stripes. The scarf must be plainly visible. Only this object, no people, no scenery."
+  },
+  {
+   "name": "f-B5",
+   "file": "assets/f-B5.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "The same guest from the FRONT, waiting politely: wavy black hair in a knot, blue coat, white scarf with blue slanting stripes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b-B6",
+   "file": "assets/b-B6.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "Head and shoulders of a theatre guest seen from BEHIND, sitting: a very tall top hat with a band in the pattern of the scarf, blue coat, white scarf with blue slanting stripes. The scarf must be plainly visible. Only this object, no people, no scenery."
+  },
+  {
+   "name": "f-B6",
+   "file": "assets/f-B6.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "The same guest from the FRONT, waiting politely: a very tall top hat with a band in the pattern of the scarf, blue coat, white scarf with blue slanting stripes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b-B7",
+   "file": "assets/b-B7.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "Head and shoulders of a theatre guest seen from BEHIND, sitting: a small child with two bunches of hair or a bobble cap, blue coat, white scarf with blue slanting stripes. The scarf must be plainly visible. Only this object, no people, no scenery."
+  },
+  {
+   "name": "f-B7",
+   "file": "assets/f-B7.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "The same guest from the FRONT, waiting politely: a small child with two bunches of hair or a bobble cap, blue coat, white scarf with blue slanting stripes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "knot-B",
+   "file": "assets/knot-B.png",
+   "size": [
+    180,
+    80
+   ],
+   "prompt": "One long scarf hanging in a soft bow between two people, blue coat, white scarf with blue slanting stripes, no people. Only this object, no people, no scenery."
+  },
+  {
+   "name": "tag-B",
+   "file": "assets/tag-B.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A round cloth badge in the pattern of the scarf: blue coat, white scarf with blue slanting stripes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b-Y0",
+   "file": "assets/b-Y0.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "Head and shoulders of a theatre guest seen from BEHIND, sitting: short dark hair and round glasses, mustard coat, yellow scarf with brown dots. The scarf must be plainly visible. Only this object, no people, no scenery."
+  },
+  {
+   "name": "f-Y0",
+   "file": "assets/f-Y0.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "The same guest from the FRONT, waiting politely: short dark hair and round glasses, mustard coat, yellow scarf with brown dots. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b-Y1",
+   "file": "assets/b-Y1.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "Head and shoulders of a theatre guest seen from BEHIND, sitting: long dark straight hair, brown skin, mustard coat, yellow scarf with brown dots. The scarf must be plainly visible. Only this object, no people, no scenery."
+  },
+  {
+   "name": "f-Y1",
+   "file": "assets/f-Y1.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "The same guest from the FRONT, waiting politely: long dark straight hair, brown skin, mustard coat, yellow scarf with brown dots. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b-Y2",
+   "file": "assets/b-Y2.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "Head and shoulders of a theatre guest seen from BEHIND, sitting: ginger hair in a high bun, mustard coat, yellow scarf with brown dots. The scarf must be plainly visible. Only this object, no people, no scenery."
+  },
+  {
+   "name": "f-Y2",
+   "file": "assets/f-Y2.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "The same guest from the FRONT, waiting politely: ginger hair in a high bun, mustard coat, yellow scarf with brown dots. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b-Y3",
+   "file": "assets/b-Y3.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "Head and shoulders of a theatre guest seen from BEHIND, sitting: bald with grey hair at the sides, mustard coat, yellow scarf with brown dots. The scarf must be plainly visible. Only this object, no people, no scenery."
+  },
+  {
+   "name": "f-Y3",
+   "file": "assets/f-Y3.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "The same guest from the FRONT, waiting politely: bald with grey hair at the sides, mustard coat, yellow scarf with brown dots. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b-Y4",
+   "file": "assets/b-Y4.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "Head and shoulders of a theatre guest seen from BEHIND, sitting: curly red-brown hair, mustard coat, yellow scarf with brown dots. The scarf must be plainly visible. Only this object, no people, no scenery."
+  },
+  {
+   "name": "f-Y4",
+   "file": "assets/f-Y4.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "The same guest from the FRONT, waiting politely: curly red-brown hair, mustard coat, yellow scarf with brown dots. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b-Y5",
+   "file": "assets/b-Y5.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "Head and shoulders of a theatre guest seen from BEHIND, sitting: wavy black hair in a knot, mustard coat, yellow scarf with brown dots. The scarf must be plainly visible. Only this object, no people, no scenery."
+  },
+  {
+   "name": "f-Y5",
+   "file": "assets/f-Y5.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "The same guest from the FRONT, waiting politely: wavy black hair in a knot, mustard coat, yellow scarf with brown dots. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b-Y6",
+   "file": "assets/b-Y6.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "Head and shoulders of a theatre guest seen from BEHIND, sitting: a very tall top hat with a band in the pattern of the scarf, mustard coat, yellow scarf with brown dots. The scarf must be plainly visible. Only this object, no people, no scenery."
+  },
+  {
+   "name": "f-Y6",
+   "file": "assets/f-Y6.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "The same guest from the FRONT, waiting politely: a very tall top hat with a band in the pattern of the scarf, mustard coat, yellow scarf with brown dots. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b-Y7",
+   "file": "assets/b-Y7.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "Head and shoulders of a theatre guest seen from BEHIND, sitting: a small child with two bunches of hair or a bobble cap, mustard coat, yellow scarf with brown dots. The scarf must be plainly visible. Only this object, no people, no scenery."
+  },
+  {
+   "name": "f-Y7",
+   "file": "assets/f-Y7.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "The same guest from the FRONT, waiting politely: a small child with two bunches of hair or a bobble cap, mustard coat, yellow scarf with brown dots. Only this object, no people, no scenery."
+  },
+  {
+   "name": "knot-Y",
+   "file": "assets/knot-Y.png",
+   "size": [
+    180,
+    80
+   ],
+   "prompt": "One long scarf hanging in a soft bow between two people, mustard coat, yellow scarf with brown dots, no people. Only this object, no people, no scenery."
+  },
+  {
+   "name": "tag-Y",
+   "file": "assets/tag-Y.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A round cloth badge in the pattern of the scarf: mustard coat, yellow scarf with brown dots. Only this object, no people, no scenery."
+  },
+  {
+   "name": "owner",
+   "file": "assets/owner.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "The owner of the theatre, old, bald with grey hair at the sides, plum suit, amber bow tie, head and shoulders. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bean",
+   "file": "assets/bean.png",
+   "size": [
+    280,
+    460
+   ],
+   "prompt": "The usher, young, round glasses, teal uniform with golden buttons, red round cap. Only this object, no people, no scenery."
+  },
+  {
+   "name": "seat",
+   "file": "assets/seat.png",
+   "size": [
+    268,
+    184
+   ],
+   "prompt": "The back of one theatre seat seen from behind, dull plum velvet, brass arm rests. All seats have the same outline. Only this object, no people, no scenery."
+  },
+  {
+   "name": "seat-on",
+   "file": "assets/seat-on.png",
+   "size": [
+    268,
+    184
+   ],
+   "prompt": "The same seat in bright violet with a pale edge: free for you. Only this object, no people, no scenery."
+  },
+  {
+   "name": "seat-R",
+   "file": "assets/seat-R.png",
+   "size": [
+    268,
+    184
+   ],
+   "prompt": "The same seat with a cover: red coat, cream scarf with a red check. Only this object, no people, no scenery."
+  },
+  {
+   "name": "seat-B",
+   "file": "assets/seat-B.png",
+   "size": [
+    268,
+    184
+   ],
+   "prompt": "The same seat with a cover: blue coat, white scarf with blue slanting stripes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "seat-Y",
+   "file": "assets/seat-Y.png",
+   "size": [
+    268,
+    184
+   ],
+   "prompt": "The same seat with a cover: mustard coat, yellow scarf with brown dots. Only this object, no people, no scenery."
+  },
+  {
+   "name": "seat-no",
+   "file": "assets/seat-no.png",
+   "size": [
+    268,
+    184
+   ],
+   "prompt": "The same seat, very dark, with a crossed ribbon. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bubble",
+   "file": "assets/bubble.png",
+   "size": [
+    148,
+    124
+   ],
+   "prompt": "A small white speech bubble with three dots. Only this object, no people, no scenery."
+  },
+  {
+   "name": "talk0",
+   "file": "assets/talk0.png",
+   "size": [
+    300,
+    260
+   ],
+   "prompt": "A white speech bubble with a radish. Only this object, no people, no scenery."
+  },
+  {
+   "name": "talk1",
+   "file": "assets/talk1.png",
+   "size": [
+    300,
+    260
+   ],
+   "prompt": "A white speech bubble with a baby. Only this object, no people, no scenery."
+  },
+  {
+   "name": "talk2",
+   "file": "assets/talk2.png",
+   "size": [
+    300,
+    260
+   ],
+   "prompt": "A white speech bubble with a small boat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "floor",
+   "file": "assets/floor.png",
+   "size": [
+    980,
+    720
+   ],
+   "prompt": "The dark plum floor of a theatre hall seen from the balcony, a faint cone of light. Calm: a hundred seats stand on it. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "wall",
+   "file": "assets/wall.png",
+   "size": [
+    340,
+    760
+   ],
+   "prompt": "Teal wallpaper with small diamonds and one golden pipe at the left edge, tiles sideways. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "valance0",
+   "file": "assets/valance0.png",
+   "size": [
+    1800,
+    240
+   ],
+   "prompt": "The short upper curtain of a stage with scallops, red with gold edge, full width. Only this object, no people, no scenery."
+  },
+  {
+   "name": "drape0",
+   "file": "assets/drape0.png",
+   "size": [
+    660,
+    760
+   ],
+   "prompt": "One half of a closed stage curtain in deep folds, red with gold edge. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "sample0",
+   "file": "assets/sample0.png",
+   "size": [
+    220,
+    192
+   ],
+   "prompt": "A small folded sample of curtain cloth, red with gold edge. Only this object, no people, no scenery."
+  },
+  {
+   "name": "valance1",
+   "file": "assets/valance1.png",
+   "size": [
+    1800,
+    240
+   ],
+   "prompt": "The short upper curtain of a stage with scallops, teal with cream edge, full width. Only this object, no people, no scenery."
+  },
+  {
+   "name": "drape1",
+   "file": "assets/drape1.png",
+   "size": [
+    660,
+    760
+   ],
+   "prompt": "One half of a closed stage curtain in deep folds, teal with cream edge. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "sample1",
+   "file": "assets/sample1.png",
+   "size": [
+    220,
+    192
+   ],
+   "prompt": "A small folded sample of curtain cloth, teal with cream edge. Only this object, no people, no scenery."
+  },
+  {
+   "name": "valance2",
+   "file": "assets/valance2.png",
+   "size": [
+    1800,
+    240
+   ],
+   "prompt": "The short upper curtain of a stage with scallops, royal blue with gold edge, full width. Only this object, no people, no scenery."
+  },
+  {
+   "name": "drape2",
+   "file": "assets/drape2.png",
+   "size": [
+    660,
+    760
+   ],
+   "prompt": "One half of a closed stage curtain in deep folds, royal blue with gold edge. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "sample2",
+   "file": "assets/sample2.png",
+   "size": [
+    220,
+    192
+   ],
+   "prompt": "A small folded sample of curtain cloth, royal blue with gold edge. Only this object, no people, no scenery."
+  },
+  {
+   "name": "valance3",
+   "file": "assets/valance3.png",
+   "size": [
+    1800,
+    240
+   ],
+   "prompt": "The short upper curtain of a stage with scallops, orange with cream edge, full width. Only this object, no people, no scenery."
+  },
+  {
+   "name": "drape3",
+   "file": "assets/drape3.png",
+   "size": [
+    660,
+    760
+   ],
+   "prompt": "One half of a closed stage curtain in deep folds, orange with cream edge. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "sample3",
+   "file": "assets/sample3.png",
+   "size": [
+    220,
+    192
+   ],
+   "prompt": "A small folded sample of curtain cloth, orange with cream edge. Only this object, no people, no scenery."
+  },
+  {
+   "name": "valance4",
+   "file": "assets/valance4.png",
+   "size": [
+    1800,
+    240
+   ],
+   "prompt": "The short upper curtain of a stage with scallops, violet with gold edge, full width. Only this object, no people, no scenery."
+  },
+  {
+   "name": "drape4",
+   "file": "assets/drape4.png",
+   "size": [
+    660,
+    760
+   ],
+   "prompt": "One half of a closed stage curtain in deep folds, violet with gold edge. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "sample4",
+   "file": "assets/sample4.png",
+   "size": [
+    220,
+    192
+   ],
+   "prompt": "A small folded sample of curtain cloth, violet with gold edge. Only this object, no people, no scenery."
+  },
+  {
+   "name": "valance5",
+   "file": "assets/valance5.png",
+   "size": [
+    1800,
+    240
+   ],
+   "prompt": "The short upper curtain of a stage with scallops, gold with red edge, full width. Only this object, no people, no scenery."
+  },
+  {
+   "name": "drape5",
+   "file": "assets/drape5.png",
+   "size": [
+    660,
+    760
+   ],
+   "prompt": "One half of a closed stage curtain in deep folds, gold with red edge. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "sample5",
+   "file": "assets/sample5.png",
+   "size": [
+    220,
+    192
+   ],
+   "prompt": "A small folded sample of curtain cloth, gold with red edge. Only this object, no people, no scenery."
+  },
+  {
+   "name": "valance6",
+   "file": "assets/valance6.png",
+   "size": [
+    1800,
+    240
+   ],
+   "prompt": "The short upper curtain of a stage with scallops, night blue with silver edge, full width. Only this object, no people, no scenery."
+  },
+  {
+   "name": "drape6",
+   "file": "assets/drape6.png",
+   "size": [
+    660,
+    760
+   ],
+   "prompt": "One half of a closed stage curtain in deep folds, night blue with silver edge. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "sample6",
+   "file": "assets/sample6.png",
+   "size": [
+    220,
+    192
+   ],
+   "prompt": "A small folded sample of curtain cloth, night blue with silver edge. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bench",
+   "file": "assets/bench.png",
+   "size": [
+    240,
+    120
+   ],
+   "prompt": "A small red bench from the front. Only this object, no people, no scenery."
+  },
+  {
+   "name": "ticket",
+   "file": "assets/ticket.png",
+   "size": [
+    128,
+    96
+   ],
+   "prompt": "An amber admission ticket, notched. Only this object, no people, no scenery."
+  },
+  {
+   "name": "star",
+   "file": "assets/star.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "An amber star. Only this object, no people, no scenery."
+  },
+  {
+   "name": "house",
+   "file": "assets/house.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "A small red-roofed theatre. Only this object, no people, no scenery."
+  },
+  {
+   "name": "frame",
+   "file": "assets/frame.png",
+   "size": [
+    340,
+    380
+   ],
+   "prompt": "A golden picture frame around an empty teal ground. Only this object, no people, no scenery."
+  },
+  {
+   "name": "frame-off",
+   "file": "assets/frame-off.png",
+   "size": [
+    340,
+    380
+   ],
+   "prompt": "A dark frame, empty, the light is off. Only this object, no people, no scenery."
+  },
+  {
+   "name": "frame-new",
+   "file": "assets/frame-new.png",
+   "size": [
+    340,
+    380
+   ],
+   "prompt": "A brown wooden frame around an empty cream ground. Only this object, no people, no scenery."
+  },
+  {
+   "name": "hand",
+   "file": "assets/hand.png",
+   "size": [
+    160,
+    200
+   ],
+   "prompt": "A white pointing hand, plum outline. Only this object, no people, no scenery."
+  },
+  {
+   "name": "beam",
+   "file": "assets/beam.png",
+   "size": [
+    300,
+    760
+   ],
+   "prompt": "A soft cone of stage light from above, half transparent. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "g-redo",
+   "file": "assets/g-redo.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A sign for a button: a round arrow. Readable at 40 pixels. Only this object, no people, no scenery."
+  },
+  {
+   "name": "g-lamp",
+   "file": "assets/g-lamp.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A sign for a button: a red hanging lamp, lit. Readable at 40 pixels. Only this object, no people, no scenery."
+  },
+  {
+   "name": "g-chalk",
+   "file": "assets/g-chalk.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A sign for a button: a stick of white chalk drawing a line. Readable at 40 pixels. Only this object, no people, no scenery."
+  },
+  {
+   "name": "g-chairs",
+   "file": "assets/g-chairs.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A sign for a button: a theatre seat. Readable at 40 pixels. Only this object, no people, no scenery."
+  },
+  {
+   "name": "g-sheet",
+   "file": "assets/g-sheet.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A sign for a button: an old programme sheet with coloured dots. Readable at 40 pixels. Only this object, no people, no scenery."
+  },
+  {
+   "name": "g-book",
+   "file": "assets/g-book.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A sign for a button: an open book. Readable at 40 pixels. Only this object, no people, no scenery."
+  },
+  {
+   "name": "g-curtain",
+   "file": "assets/g-curtain.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A sign for a button: a small stage with the curtain half up. Readable at 40 pixels. Only this object, no people, no scenery."
+  },
+  {
+   "name": "g-out",
+   "file": "assets/g-out.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A sign for a button: an open door with an arrow leading out. Readable at 40 pixels. Only this object, no people, no scenery."
+  },
+  {
+   "name": "actA",
+   "file": "assets/actA.png",
+   "size": [
+    300,
+    500
+   ],
+   "prompt": "A travelling player from the front, whole figure, long green dress, brown hair, arms a little open. Only this object, no people, no scenery."
+  },
+  {
+   "name": "actB",
+   "file": "assets/actB.png",
+   "size": [
+    300,
+    500
+   ],
+   "prompt": "A second player, smaller, orange tunic with a belt, black hair. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p1",
+   "file": "assets/p1.png",
+   "size": [
+    400,
+    400
+   ],
+   "prompt": "A stage prop, alone: an aubergine with a calm face. A little too large and a little too cheerful, like painted wood. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p2",
+   "file": "assets/p2.png",
+   "size": [
+    400,
+    400
+   ],
+   "prompt": "A stage prop, alone: a large pair of scissors and a comb. A little too large and a little too cheerful, like painted wood. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p3",
+   "file": "assets/p3.png",
+   "size": [
+    400,
+    400
+   ],
+   "prompt": "A stage prop, alone: a mountain with a sulky face. A little too large and a little too cheerful, like painted wood. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p4",
+   "file": "assets/p4.png",
+   "size": [
+    400,
+    400
+   ],
+   "prompt": "A stage prop, alone: two cooking pots boiling, one red, one blue. A little too large and a little too cheerful, like painted wood. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p5",
+   "file": "assets/p5.png",
+   "size": [
+    400,
+    400
+   ],
+   "prompt": "A stage prop, alone: a rowing boat with an oar on waves. A little too large and a little too cheerful, like painted wood. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p6",
+   "file": "assets/p6.png",
+   "size": [
+    400,
+    400
+   ],
+   "prompt": "A stage prop, alone: one very large ear. A little too large and a little too cheerful, like painted wood. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p7",
+   "file": "assets/p7.png",
+   "size": [
+    400,
+    400
+   ],
+   "prompt": "A stage prop, alone: a red umbrella. A little too large and a little too cheerful, like painted wood. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p8",
+   "file": "assets/p8.png",
+   "size": [
+    400,
+    400
+   ],
+   "prompt": "A stage prop, alone: a boat with a heart as its sail. A little too large and a little too cheerful, like painted wood. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p9",
+   "file": "assets/p9.png",
+   "size": [
+    400,
+    400
+   ],
+   "prompt": "A stage prop, alone: a rabbit looking out of a top hat. A little too large and a little too cheerful, like painted wood. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p10",
+   "file": "assets/p10.png",
+   "size": [
+    400,
+    400
+   ],
+   "prompt": "A stage prop, alone: an enormously long pair of blue trousers. A little too large and a little too cheerful, like painted wood. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p11",
+   "file": "assets/p11.png",
+   "size": [
+    400,
+    400
+   ],
+   "prompt": "A stage prop, alone: two socks that do not match, one red, one green. A little too large and a little too cheerful, like painted wood. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p12",
+   "file": "assets/p12.png",
+   "size": [
+    400,
+    400
+   ],
+   "prompt": "A stage prop, alone: a melting snowman under the sun. A little too large and a little too cheerful, like painted wood. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p13",
+   "file": "assets/p13.png",
+   "size": [
+    400,
+    400
+   ],
+   "prompt": "A stage prop, alone: a small bear with a school bag. A little too large and a little too cheerful, like painted wood. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p14",
+   "file": "assets/p14.png",
+   "size": [
+    400,
+    400
+   ],
+   "prompt": "A stage prop, alone: a wrapped sweet with a judge's wig. A little too large and a little too cheerful, like painted wood. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p15",
+   "file": "assets/p15.png",
+   "size": [
+    400,
+    400
+   ],
+   "prompt": "A stage prop, alone: a general's helmet and a map. A little too large and a little too cheerful, like painted wood. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p16",
+   "file": "assets/p16.png",
+   "size": [
+    400,
+    400
+   ],
+   "prompt": "A stage prop, alone: a white hen. A little too large and a little too cheerful, like painted wood. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p17",
+   "file": "assets/p17.png",
+   "size": [
+    400,
+    400
+   ],
+   "prompt": "A stage prop, alone: a stone well with a bucket and the moon. A little too large and a little too cheerful, like painted wood. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p18",
+   "file": "assets/p18.png",
+   "size": [
+    400,
+    400
+   ],
+   "prompt": "A stage prop, alone: a grey cloud with a face, three drops. A little too large and a little too cheerful, like painted wood. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p19",
+   "file": "assets/p19.png",
+   "size": [
+    400,
+    400
+   ],
+   "prompt": "A stage prop, alone: a loaf of bread, steaming. A little too large and a little too cheerful, like painted wood. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p20",
+   "file": "assets/p20.png",
+   "size": [
+    400,
+    400
+   ],
+   "prompt": "A stage prop, alone: a man asleep in a blue night cap. A little too large and a little too cheerful, like painted wood. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p21",
+   "file": "assets/p21.png",
+   "size": [
+    400,
+    400
+   ],
+   "prompt": "A stage prop, alone: two shops side by side, red and blue awning. A little too large and a little too cheerful, like painted wood. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p22",
+   "file": "assets/p22.png",
+   "size": [
+    400,
+    400
+   ],
+   "prompt": "A stage prop, alone: two joined rings. A little too large and a little too cheerful, like painted wood. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p23",
+   "file": "assets/p23.png",
+   "size": [
+    400,
+    400
+   ],
+   "prompt": "A stage prop, alone: a high pile of many hats. A little too large and a little too cheerful, like painted wood. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p24",
+   "file": "assets/p24.png",
+   "size": [
+    400,
+    400
+   ],
+   "prompt": "A stage prop, alone: an alarm clock a moment before twelve. A little too large and a little too cheerful, like painted wood. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1200,
+    900
+   ],
+   "prompt": "A dark theatre hall from the balcony: three rows of round heads from behind with checked, striped and dotted scarves; in the middle an empty bright violet seat, and a woman with a red checked scarf about to sit beside two relatives who already turn to her. Red curtain with golden scallops above. Free dark ground at the top for a title. No text."
+  }
+ ]
+}
