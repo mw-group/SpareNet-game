@@ -173,7 +173,9 @@
         470
       ],
       "transparent": true,
-      "prompt": "The same body, both arms lifted to strike."
+      "prompt": "The same body, both arms lifted to strike.",
+      "ref": "me",
+      "refUse": "same"
     },
     {
       "name": "ox",
@@ -193,7 +195,9 @@
         360
       ],
       "transparent": true,
-      "prompt": "The same ox person, both arms lifted, about to strike, mouth open."
+      "prompt": "The same ox person, both arms lifted, about to strike, mouth open.",
+      "ref": "ox",
+      "refUse": "same"
     },
     {
       "name": "elder-ox",
@@ -213,7 +217,9 @@
         480
       ],
       "transparent": true,
-      "prompt": "The same old ox, both arms lifted."
+      "prompt": "The same old ox, both arms lifted.",
+      "ref": "elder-ox",
+      "refUse": "same"
     },
     {
       "name": "folk-ox",
@@ -253,7 +259,9 @@
         360
       ],
       "transparent": true,
-      "prompt": "The same crow person, both arms lifted, about to strike, mouth open."
+      "prompt": "The same crow person, both arms lifted, about to strike, mouth open.",
+      "ref": "crow",
+      "refUse": "same"
     },
     {
       "name": "elder-crow",
@@ -273,7 +281,9 @@
         480
       ],
       "transparent": true,
-      "prompt": "The same old crow, both arms lifted."
+      "prompt": "The same old crow, both arms lifted.",
+      "ref": "elder-crow",
+      "refUse": "same"
     },
     {
       "name": "folk-crow",
@@ -313,7 +323,9 @@
         360
       ],
       "transparent": true,
-      "prompt": "The same monkey person, both arms lifted, about to strike, mouth open."
+      "prompt": "The same monkey person, both arms lifted, about to strike, mouth open.",
+      "ref": "ape",
+      "refUse": "same"
     },
     {
       "name": "elder-ape",
@@ -333,7 +345,9 @@
         480
       ],
       "transparent": true,
-      "prompt": "The same old monkey, both arms lifted."
+      "prompt": "The same old monkey, both arms lifted.",
+      "ref": "elder-ape",
+      "refUse": "same"
     },
     {
       "name": "folk-ape",
@@ -373,7 +387,9 @@
         360
       ],
       "transparent": true,
-      "prompt": "The same otter person, both arms lifted, about to strike, mouth open."
+      "prompt": "The same otter person, both arms lifted, about to strike, mouth open.",
+      "ref": "otter",
+      "refUse": "same"
     },
     {
       "name": "elder-otter",
@@ -393,7 +409,9 @@
         480
       ],
       "transparent": true,
-      "prompt": "The same old otter, both arms lifted."
+      "prompt": "The same old otter, both arms lifted.",
+      "ref": "elder-otter",
+      "refUse": "same"
     },
     {
       "name": "folk-otter",
@@ -473,7 +491,9 @@
         810
       ],
       "transparent": true,
-      "prompt": "The same huge ox, head lowered, about to run."
+      "prompt": "The same huge ox, head lowered, about to run.",
+      "ref": "bull",
+      "refUse": "same"
     },
     {
       "name": "two-ape",
@@ -493,7 +513,9 @@
         780
       ],
       "transparent": true,
-      "prompt": "The same theatre lady turned round: now a large teal otter mask is in front."
+      "prompt": "The same theatre lady turned round: now a large teal otter mask is in front.",
+      "ref": "two-ape",
+      "refUse": "same"
     },
     {
       "name": "nobody",
@@ -513,7 +535,9 @@
         660
       ],
       "transparent": true,
-      "prompt": "The same robe, both sleeves lifted."
+      "prompt": "The same robe, both sleeves lifted.",
+      "ref": "nobody",
+      "refUse": "same"
     },
     {
       "name": "stick",
@@ -573,7 +597,9 @@
         390
       ],
       "transparent": true,
-      "prompt": "The same gate, both wings open, the way is free."
+      "prompt": "The same gate, both wings open, the way is free.",
+      "ref": "gate",
+      "refUse": "same"
     },
     {
       "name": "lump-rock",
@@ -653,7 +679,9 @@
         360
       ],
       "transparent": true,
-      "prompt": "The same post, broken off low, splinters beside it."
+      "prompt": "The same post, broken off low, splinters beside it.",
+      "ref": "pillar",
+      "refUse": "same"
     },
     {
       "name": "sluice",
@@ -1003,7 +1031,9 @@
         288
       ],
       "transparent": true,
-      "prompt": "The same button in cream. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+      "prompt": "The same button in cream. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle.",
+      "ref": "plate-main",
+      "refUse": "same"
     },
     {
       "name": "plate-wood",
@@ -1043,7 +1073,9 @@
         288
       ],
       "transparent": true,
-      "prompt": "The same card in warm yellow. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+      "prompt": "The same card in warm yellow. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle.",
+      "ref": "plate-slot",
+      "refUse": "same"
     },
     {
       "name": "plate-shut",
@@ -1053,7 +1085,9 @@
         288
       ],
       "transparent": true,
-      "prompt": "The same card in greyish violet. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+      "prompt": "The same card in greyish violet. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle.",
+      "ref": "plate-slot",
+      "refUse": "same"
     },
     {
       "name": "plate-bar",
@@ -1093,7 +1127,9 @@
         288
       ],
       "transparent": true,
-      "prompt": "The same round button in yellow with a thicker outline. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+      "prompt": "The same round button in yellow with a thicker outline. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle.",
+      "ref": "plate-round",
+      "refUse": "same"
     },
     {
       "name": "plate-round-act",
@@ -1103,7 +1139,9 @@
         288
       ],
       "transparent": true,
-      "prompt": "The same round button in orange. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+      "prompt": "The same round button in orange. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle.",
+      "ref": "plate-round",
+      "refUse": "same"
     },
     {
       "name": "plate-focus",

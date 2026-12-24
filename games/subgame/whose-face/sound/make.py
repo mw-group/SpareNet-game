@@ -11,7 +11,7 @@ def noise(n): return rng.standard_normal(n)
 def write(path, x, rate=SR):
     with wave.open(str(path), 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate); w.writeframes((x * 32767).astype('<i2').tobytes())
 def save(name, x, peak=0.7):
-    x = x.copy(); x[:40] *= np.linspace(0, 1, 40); k = min(len(x), int(0.02 * SR)); x[-k:] *= np.linspace(1, 0, k); x = band(x, 20, 9500)[::2]; write(OUT / f'{name}.wav', x / np.abs(x).max() * peak, SR // 2)
+    x = x.copy(); x[:40] *= np.linspace(0, 1, 40); k = min(len(x), int(0.02 * SR)); x[-k:] *= np.linspace(1, 0, k); x = band(x, 20, 9500)[::2]; write(OUT / f'{name}.wav', x / np.abs(x).max() * peak * 0.6, SR // 2)
 def tone(s, f, d, a=1.0, bend=0.0): return a * np.sin(TAU * np.cumsum(f * (1 + bend * np.exp(-s * 40))) / SR) * np.exp(-s / d)
 def glide(s, f0, f1, shape=1.0): return TAU * np.cumsum(f0 + (f1 - f0) * (s / s[-1]) ** shape) / SR
 def put(x, at, y): k = int(at * SR); n = min(len(y), len(x) - k); x[k:k + n] += y[:n]
@@ -38,7 +38,7 @@ save('on-otter', on(np.concatenate([voice(0.1, 900, 1500, 0, ((1300, 1), (2600, 
 def bell(f, d=0.35, a=1): s = t(d * 4); return a * (tone(s, f, d) + tone(s, f * 3.0, d * 0.3, 0.25) + tone(s, f * 5.9, d * 0.08, 0.12))
 x = np.zeros(int(1.6 * SR)); [put(x, a, bell(f)) for a, f in ((0, 523), (0.11, 659), (0.22, 784), (0.36, 1047))]; save('got', x, 0.65)
 s = t(0.5); save('miss', np.sin(glide(s, 520, 230)) * np.exp(-s / 0.22) + 0.3 * np.sin(glide(s, 530, 226)) * np.exp(-s / 0.2), 0.5)
-s = t(0.5); save('stuck', np.sin(glide(s, 150, 420, 2) + 3 * np.sin(TAU * 21 * s)) * np.sin(np.pi * s / 0.5) ** 0.5, 0.55)
+s = t(0.5); save('stuck', np.sin(glide(s, 150, 420, 2) + 3 * np.sin(TAU * 21 * s)) * np.sin(np.pi * s / 0.5) ** 0.5, 0.32)
 x = np.zeros(int(0.6 * SR)); put(x, 0, hush(0.25, 300, 2200)); put(x, 0.16, knock(392, 0.05, 2)); put(x, 0.28, knock(523, 0.05, 2)); save('come', x, 0.55)
 s = t(0.8); save('act-ox', tone(s, 62, 0.22, 1, 1.2) + 0.7 * band(noise(len(s)) * np.exp(-s / 0.13), 60, 700), 0.9)
 save('act-crow', hush(0.34, 600, 3800, 0.6) * (1 + 0.8 * np.sin(TAU * 13 * t(0.34))), 0.6)
