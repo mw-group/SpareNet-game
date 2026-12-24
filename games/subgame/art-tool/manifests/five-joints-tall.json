@@ -1,0 +1,1192 @@
+{
+ "style": "Screen print in few inks: flat colours, dark blue outlines of one width, shade made only of printed dots, a little paper grain. An evening on a wide shallow river: petrol blue, warm orange, pale gold, cream, bamboo green. Everything seen straight from the side.",
+ "items": [
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1024,
+    1024
+   ],
+   "prompt": "Cover picture. A wide river at sunset. A small girl with a dotted headscarf and a box on her back stands on very tall bamboo stilts of five joints each, arms out for balance, mouth open. A frog leaps at the stilts, a heron watches from the right, a turtle swims by. Big dotted sun, dark houses on posts far behind. No text."
+  },
+  {
+   "name": "sky-0",
+   "file": "assets/sky-0.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "Sky only, late afternoon, pale teal above, sand coloured below, soft bands made of printed dots, a few long flat clouds. No sun, no land. Fills the whole picture."
+  },
+  {
+   "name": "sky-1",
+   "file": "assets/sky-1.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "Sky only, sunset, blue grey above, strong orange below, soft bands made of printed dots, a few long flat clouds. No sun, no land. Fills the whole picture.",
+   "ref": "sky-0",
+   "refUse": "same"
+  },
+  {
+   "name": "sky-2",
+   "file": "assets/sky-2.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "Sky only, dusk, dark violet above, dull red below, soft bands made of printed dots, a few long flat clouds. No sun, no land. Fills the whole picture.",
+   "ref": "sky-0",
+   "refUse": "same"
+  },
+  {
+   "name": "sky-3",
+   "file": "assets/sky-3.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "Sky only, night, deep blue with small stars, soft bands made of printed dots, a few long flat clouds. No sun, no land. Fills the whole picture.",
+   "ref": "sky-0",
+   "refUse": "same"
+  },
+  {
+   "name": "shore-0",
+   "file": "assets/shore-0.png",
+   "size": [
+    1400,
+    260
+   ],
+   "prompt": "A strip of river bank as a dark silhouette: far low hills, a dotted paler row in front, joins left to right. Lower edge is the water line. Only this one thing, transparent background, nothing else.",
+   "ref": "style",
+   "refUse": "same"
+  },
+  {
+   "name": "shore-1",
+   "file": "assets/shore-1.png",
+   "size": [
+    1400,
+    260
+   ],
+   "prompt": "A strip of river bank as a dark silhouette: houses on posts with small lit windows, round trees, joins left to right. Lower edge is the water line. Only this one thing, transparent background, nothing else.",
+   "ref": "style",
+   "refUse": "same"
+  },
+  {
+   "name": "shore-2",
+   "file": "assets/shore-2.png",
+   "size": [
+    1400,
+    260
+   ],
+   "prompt": "A strip of river bank as a dark silhouette: reeds and cattails close by, joins left to right. Lower edge is the water line. Only this one thing, transparent background, nothing else.",
+   "ref": "style",
+   "refUse": "same"
+  },
+  {
+   "name": "water-1",
+   "file": "assets/water-1.png",
+   "size": [
+    740,
+    220
+   ],
+   "prompt": "River water from the side, ankle deep, sand shining through, pale gold green. A cream line along the upper edge, a few short cream strokes, darker towards the bottom in dotted steps. Joins left to right."
+  },
+  {
+   "name": "edge-1",
+   "file": "assets/edge-1.png",
+   "size": [
+    240,
+    220
+   ],
+   "prompt": "The same water, ankle deep, sand shining through, pale gold green, beginning: at the left edge nothing, more and more printed dots, solid at the right edge. Only this one thing, transparent background, nothing else.",
+   "ref": "water-1",
+   "refUse": "same"
+  },
+  {
+   "name": "water-2",
+   "file": "assets/water-2.png",
+   "size": [
+    740,
+    220
+   ],
+   "prompt": "River water from the side, knee deep, light green. A cream line along the upper edge, a few short cream strokes, darker towards the bottom in dotted steps. Joins left to right.",
+   "ref": "water-1",
+   "refUse": "same"
+  },
+  {
+   "name": "edge-2",
+   "file": "assets/edge-2.png",
+   "size": [
+    240,
+    220
+   ],
+   "prompt": "The same water, knee deep, light green, beginning: at the left edge nothing, more and more printed dots, solid at the right edge. Only this one thing, transparent background, nothing else.",
+   "ref": "water-2",
+   "refUse": "same"
+  },
+  {
+   "name": "water-3",
+   "file": "assets/water-3.png",
+   "size": [
+    740,
+    220
+   ],
+   "prompt": "River water from the side, light teal. A cream line along the upper edge, a few short cream strokes, darker towards the bottom in dotted steps. Joins left to right.",
+   "ref": "water-1",
+   "refUse": "same"
+  },
+  {
+   "name": "edge-3",
+   "file": "assets/edge-3.png",
+   "size": [
+    240,
+    220
+   ],
+   "prompt": "The same water, light teal, beginning: at the left edge nothing, more and more printed dots, solid at the right edge. Only this one thing, transparent background, nothing else.",
+   "ref": "water-3",
+   "refUse": "same"
+  },
+  {
+   "name": "water-4",
+   "file": "assets/water-4.png",
+   "size": [
+    740,
+    220
+   ],
+   "prompt": "River water from the side, teal. A cream line along the upper edge, a few short cream strokes, darker towards the bottom in dotted steps. Joins left to right.",
+   "ref": "water-1",
+   "refUse": "same"
+  },
+  {
+   "name": "edge-4",
+   "file": "assets/edge-4.png",
+   "size": [
+    240,
+    220
+   ],
+   "prompt": "The same water, teal, beginning: at the left edge nothing, more and more printed dots, solid at the right edge. Only this one thing, transparent background, nothing else.",
+   "ref": "water-4",
+   "refUse": "same"
+  },
+  {
+   "name": "water-5",
+   "file": "assets/water-5.png",
+   "size": [
+    740,
+    220
+   ],
+   "prompt": "River water from the side, petrol. A cream line along the upper edge, a few short cream strokes, darker towards the bottom in dotted steps. Joins left to right.",
+   "ref": "water-1",
+   "refUse": "same"
+  },
+  {
+   "name": "edge-5",
+   "file": "assets/edge-5.png",
+   "size": [
+    240,
+    220
+   ],
+   "prompt": "The same water, petrol, beginning: at the left edge nothing, more and more printed dots, solid at the right edge. Only this one thing, transparent background, nothing else.",
+   "ref": "water-5",
+   "refUse": "same"
+  },
+  {
+   "name": "water-6",
+   "file": "assets/water-6.png",
+   "size": [
+    740,
+    220
+   ],
+   "prompt": "River water from the side, very deep, dark blue. A cream line along the upper edge, a few short cream strokes, darker towards the bottom in dotted steps. Joins left to right.",
+   "ref": "water-1",
+   "refUse": "same"
+  },
+  {
+   "name": "edge-6",
+   "file": "assets/edge-6.png",
+   "size": [
+    240,
+    220
+   ],
+   "prompt": "The same water, very deep, dark blue, beginning: at the left edge nothing, more and more printed dots, solid at the right edge. Only this one thing, transparent background, nothing else.",
+   "ref": "water-6",
+   "refUse": "same"
+  },
+  {
+   "name": "roof-willow",
+   "file": "assets/roof-willow.png",
+   "size": [
+    700,
+    460
+   ],
+   "prompt": "Something low over the water: willow branches hanging in a dense curtain from a bough. It ends below in one straight line with an orange edge: nobody taller fits under. Joins left to right. Only this one thing, transparent background, nothing else.",
+   "ref": "style",
+   "refUse": "same"
+  },
+  {
+   "name": "roof-bridge",
+   "file": "assets/roof-bridge.png",
+   "size": [
+    700,
+    460
+   ],
+   "prompt": "Something low over the water: the underside and railing of a red wooden bridge with two lanterns. It ends below in one straight line with an orange edge: nobody taller fits under. Joins left to right. Only this one thing, transparent background, nothing else.",
+   "ref": "style",
+   "refUse": "same"
+  },
+  {
+   "name": "roof-vine",
+   "file": "assets/roof-vine.png",
+   "size": [
+    700,
+    460
+   ],
+   "prompt": "Something low over the water: thick grey violet vines with heart shaped leaves and small pink flowers. It ends below in one straight line with an orange edge: nobody taller fits under. Joins left to right. Only this one thing, transparent background, nothing else.",
+   "ref": "style",
+   "refUse": "same"
+  },
+  {
+   "name": "girl-a",
+   "file": "assets/girl-a.png",
+   "size": [
+    200,
+    230
+   ],
+   "prompt": "A girl of about ten from the side, facing right: white headscarf with orange dots, orange jacket, blue skirt, red sandals with straps, a wooden medicine box on her back. Standing upright, looking ahead, calm. No stilts: the straps under her feet at 205 px from the top. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "girl-b",
+   "file": "assets/girl-b.png",
+   "size": [
+    200,
+    230
+   ],
+   "prompt": "A girl of about ten from the side, facing right: white headscarf with orange dots, orange jacket, blue skirt, red sandals with straps, a wooden medicine box on her back. The same, leaning a little: the other foot forward. No stilts: the straps under her feet at 205 px from the top. Only this one thing, transparent background, nothing else.",
+   "ref": "girl-a",
+   "refUse": "same"
+  },
+  {
+   "name": "girl-kick",
+   "file": "assets/girl-kick.png",
+   "size": [
+    200,
+    230
+   ],
+   "prompt": "A girl of about ten from the side, facing right: white headscarf with orange dots, orange jacket, blue skirt, red sandals with straps, a wooden medicine box on her back. Kicking: leaning back, arms out, determined. No stilts: the straps under her feet at 205 px from the top. Only this one thing, transparent background, nothing else.",
+   "ref": "girl-a",
+   "refUse": "same"
+  },
+  {
+   "name": "girl-step",
+   "file": "assets/girl-step.png",
+   "size": [
+    200,
+    230
+   ],
+   "prompt": "A girl of about ten from the side, facing right: white headscarf with orange dots, orange jacket, blue skirt, red sandals with straps, a wooden medicine box on her back. Swinging aside, one arm up. No stilts: the straps under her feet at 205 px from the top. Only this one thing, transparent background, nothing else.",
+   "ref": "girl-a",
+   "refUse": "same"
+  },
+  {
+   "name": "girl-hurt",
+   "file": "assets/girl-hurt.png",
+   "size": [
+    200,
+    230
+   ],
+   "prompt": "A girl of about ten from the side, facing right: white headscarf with orange dots, orange jacket, blue skirt, red sandals with straps, a wooden medicine box on her back. Just lost a joint: arms flung up, mouth open. No stilts: the straps under her feet at 205 px from the top. Only this one thing, transparent background, nothing else.",
+   "ref": "girl-a",
+   "refUse": "same"
+  },
+  {
+   "name": "girl-fix",
+   "file": "assets/girl-fix.png",
+   "size": [
+    200,
+    230
+   ],
+   "prompt": "A girl of about ten from the side, facing right: white headscarf with orange dots, orange jacket, blue skirt, red sandals with straps, a wooden medicine box on her back. Bent down, tying a joint with both hands. No stilts: the straps under her feet at 205 px from the top. Only this one thing, transparent background, nothing else.",
+   "ref": "girl-a",
+   "refUse": "same"
+  },
+  {
+   "name": "girl-glad",
+   "file": "assets/girl-glad.png",
+   "size": [
+    200,
+    230
+   ],
+   "prompt": "A girl of about ten from the side, facing right: white headscarf with orange dots, orange jacket, blue skirt, red sandals with straps, a wooden medicine box on her back. One arm high, eyes closed, laughing. No stilts: the straps under her feet at 205 px from the top. Only this one thing, transparent background, nothing else.",
+   "ref": "girl-a",
+   "refUse": "same"
+  },
+  {
+   "name": "girl-sit",
+   "file": "assets/girl-sit.png",
+   "size": [
+    200,
+    230
+   ],
+   "prompt": "A girl of about ten from the side, facing right: white headscarf with orange dots, orange jacket, blue skirt, red sandals with straps, a wooden medicine box on her back. Sitting in the water up to the belly, breathing out. No stilts: the straps under her feet at 205 px from the top. Only this one thing, transparent background, nothing else.",
+   "ref": "girl-a",
+   "refUse": "same"
+  },
+  {
+   "name": "joint-0",
+   "file": "assets/joint-0.png",
+   "size": [
+    34,
+    82
+   ],
+   "prompt": "One joint of green bamboo, upright, a ring at both ends; joints are put on top of each other. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "joint-1",
+   "file": "assets/joint-1.png",
+   "size": [
+    34,
+    82
+   ],
+   "prompt": "The same joint, a slightly different green and grain. Only this one thing, transparent background, nothing else.",
+   "ref": "joint-0",
+   "refUse": "same"
+  },
+  {
+   "name": "frog-a",
+   "file": "assets/frog-a.png",
+   "size": [
+    180,
+    140
+   ],
+   "prompt": "A fat green frog with big eyes, from the side, facing left: sitting, waiting. Only this one thing, transparent background, nothing else.",
+   "ref": "style",
+   "refUse": "same"
+  },
+  {
+   "name": "frog-tell",
+   "file": "assets/frog-tell.png",
+   "size": [
+    180,
+    140
+   ],
+   "prompt": "A fat green frog with big eyes, from the side, facing left: cheeks blown up, crouched: it will leap in a moment. Only this one thing, transparent background, nothing else.",
+   "ref": "frog-a",
+   "refUse": "same"
+  },
+  {
+   "name": "frog-go",
+   "file": "assets/frog-go.png",
+   "size": [
+    180,
+    140
+   ],
+   "prompt": "A fat green frog with big eyes, from the side, facing left: leaping, stretched, mouth open. Only this one thing, transparent background, nothing else.",
+   "ref": "frog-a",
+   "refUse": "same"
+  },
+  {
+   "name": "frog-sit",
+   "file": "assets/frog-sit.png",
+   "size": [
+    180,
+    140
+   ],
+   "prompt": "A fat green frog with big eyes, from the side, facing left: has had enough: half under water, eyes closed. Only this one thing, transparent background, nothing else.",
+   "ref": "frog-a",
+   "refUse": "same"
+  },
+  {
+   "name": "heron-a",
+   "file": "assets/heron-a.png",
+   "size": [
+    260,
+    270
+   ],
+   "prompt": "A tall grey white heron with an orange bill and a black feather on its head, from the side, facing left: standing on one leg, looking. Only this one thing, transparent background, nothing else.",
+   "ref": "style",
+   "refUse": "same"
+  },
+  {
+   "name": "heron-tell",
+   "file": "assets/heron-tell.png",
+   "size": [
+    260,
+    270
+   ],
+   "prompt": "A tall grey white heron with an orange bill and a black feather on its head, from the side, facing left: neck drawn back like a spring. Only this one thing, transparent background, nothing else.",
+   "ref": "heron-a",
+   "refUse": "same"
+  },
+  {
+   "name": "heron-go",
+   "file": "assets/heron-go.png",
+   "size": [
+    260,
+    270
+   ],
+   "prompt": "A tall grey white heron with an orange bill and a black feather on its head, from the side, facing left: stabbing down with the bill. Only this one thing, transparent background, nothing else.",
+   "ref": "heron-a",
+   "refUse": "same"
+  },
+  {
+   "name": "heron-sit",
+   "file": "assets/heron-sit.png",
+   "size": [
+    260,
+    270
+   ],
+   "prompt": "A tall grey white heron with an orange bill and a black feather on its head, from the side, facing left: has had enough: swimming away, feathers ruffled, looking insulted. Only this one thing, transparent background, nothing else.",
+   "ref": "heron-a",
+   "refUse": "same"
+  },
+  {
+   "name": "turtle-a",
+   "file": "assets/turtle-a.png",
+   "size": [
+    210,
+    130
+   ],
+   "prompt": "A brown river turtle with a high shell, from the side, facing left: swimming slowly. Only this one thing, transparent background, nothing else.",
+   "ref": "style",
+   "refUse": "same"
+  },
+  {
+   "name": "turtle-tell",
+   "file": "assets/turtle-tell.png",
+   "size": [
+    210,
+    130
+   ],
+   "prompt": "A brown river turtle with a high shell, from the side, facing left: head and feet pulled in. Only this one thing, transparent background, nothing else.",
+   "ref": "turtle-a",
+   "refUse": "same"
+  },
+  {
+   "name": "turtle-go",
+   "file": "assets/turtle-go.png",
+   "size": [
+    210,
+    130
+   ],
+   "prompt": "A brown river turtle with a high shell, from the side, facing left: sliding fast, shell first, a wave in front. Only this one thing, transparent background, nothing else.",
+   "ref": "turtle-a",
+   "refUse": "same"
+  },
+  {
+   "name": "turtle-sit",
+   "file": "assets/turtle-sit.png",
+   "size": [
+    210,
+    130
+   ],
+   "prompt": "A brown river turtle with a high shell, from the side, facing left: on its back, rocking. Only this one thing, transparent background, nothing else.",
+   "ref": "turtle-a",
+   "refUse": "same"
+  },
+  {
+   "name": "gnat-a",
+   "file": "assets/gnat-a.png",
+   "size": [
+    160,
+    140
+   ],
+   "prompt": "A violet gnat as big as a hat, light blue wings, not frightening, from the side, facing left: hovering, wings up. Only this one thing, transparent background, nothing else.",
+   "ref": "style",
+   "refUse": "same"
+  },
+  {
+   "name": "gnat-b",
+   "file": "assets/gnat-b.png",
+   "size": [
+    160,
+    140
+   ],
+   "prompt": "A violet gnat as big as a hat, light blue wings, not frightening, from the side, facing left: hovering, wings down. Only this one thing, transparent background, nothing else.",
+   "ref": "gnat-a",
+   "refUse": "same"
+  },
+  {
+   "name": "gnat-tell",
+   "file": "assets/gnat-tell.png",
+   "size": [
+    160,
+    140
+   ],
+   "prompt": "A violet gnat as big as a hat, light blue wings, not frightening, from the side, facing left: drawn back, sting forward. Only this one thing, transparent background, nothing else.",
+   "ref": "gnat-a",
+   "refUse": "same"
+  },
+  {
+   "name": "gnat-go",
+   "file": "assets/gnat-go.png",
+   "size": [
+    160,
+    140
+   ],
+   "prompt": "A violet gnat as big as a hat, light blue wings, not frightening, from the side, facing left: darting forward. Only this one thing, transparent background, nothing else.",
+   "ref": "gnat-a",
+   "refUse": "same"
+  },
+  {
+   "name": "gnat-sit",
+   "file": "assets/gnat-sit.png",
+   "size": [
+    160,
+    140
+   ],
+   "prompt": "A violet gnat as big as a hat, light blue wings, not frightening, from the side, facing left: floating on the water, dizzy. Only this one thing, transparent background, nothing else.",
+   "ref": "gnat-a",
+   "refUse": "same"
+  },
+  {
+   "name": "croc-a",
+   "file": "assets/croc-a.png",
+   "size": [
+    420,
+    170
+   ],
+   "prompt": "A very old crocodile with moss on its back and small spectacles of wrinkles round the eyes, from the side, facing left: lying low in the water. Only this one thing, transparent background, nothing else.",
+   "ref": "style",
+   "refUse": "same"
+  },
+  {
+   "name": "croc-tell",
+   "file": "assets/croc-tell.png",
+   "size": [
+    420,
+    170
+   ],
+   "prompt": "A very old crocodile with moss on its back and small spectacles of wrinkles round the eyes, from the side, facing left: mouth slowly opening wide. Only this one thing, transparent background, nothing else.",
+   "ref": "croc-a",
+   "refUse": "same"
+  },
+  {
+   "name": "croc-go",
+   "file": "assets/croc-go.png",
+   "size": [
+    420,
+    170
+   ],
+   "prompt": "A very old crocodile with moss on its back and small spectacles of wrinkles round the eyes, from the side, facing left: snapping shut, lunging. Only this one thing, transparent background, nothing else.",
+   "ref": "croc-a",
+   "refUse": "same"
+  },
+  {
+   "name": "croc-sit",
+   "file": "assets/croc-sit.png",
+   "size": [
+    420,
+    170
+   ],
+   "prompt": "A very old crocodile with moss on its back and small spectacles of wrinkles round the eyes, from the side, facing left: chin on the water, asleep. Only this one thing, transparent background, nothing else.",
+   "ref": "croc-a",
+   "refUse": "same"
+  },
+  {
+   "name": "sun",
+   "file": "assets/sun.png",
+   "size": [
+    210,
+    210
+   ],
+   "prompt": "A big low sun, pale gold, its lower right side in orange printed dots, a faint glow. Only this one thing, transparent background, nothing else.",
+   "ref": "style",
+   "refUse": "same"
+  },
+  {
+   "name": "moon",
+   "file": "assets/moon.png",
+   "size": [
+    210,
+    210
+   ],
+   "prompt": "A full moon, cream, dotted shade, three pale spots, faint glow. Only this one thing, transparent background, nothing else.",
+   "ref": "style",
+   "refUse": "same"
+  },
+  {
+   "name": "stone",
+   "file": "assets/stone.png",
+   "size": [
+    440,
+    170
+   ],
+   "prompt": "A flat wide stone in a river, sandy top with a little moss, dark dotted lower part. Only this one thing, transparent background, nothing else.",
+   "ref": "style",
+   "refUse": "same"
+  },
+  {
+   "name": "lantern",
+   "file": "assets/lantern.png",
+   "size": [
+    70,
+    130
+   ],
+   "prompt": "A small wooden post with a lit lantern. Only this one thing, transparent background, nothing else.",
+   "ref": "style",
+   "refUse": "same"
+  },
+  {
+   "name": "board",
+   "file": "assets/board.png",
+   "size": [
+    100,
+    130
+   ],
+   "prompt": "A small wooden notice board on a post, three lines instead of writing. Only this one thing, transparent background, nothing else.",
+   "ref": "style",
+   "refUse": "same"
+  },
+  {
+   "name": "cane",
+   "file": "assets/cane.png",
+   "size": [
+    90,
+    270
+   ],
+   "prompt": "A stalk of young bamboo with leaves growing out of the water. Only this one thing, transparent background, nothing else.",
+   "ref": "style",
+   "refUse": "same"
+  },
+  {
+   "name": "stub",
+   "file": "assets/stub.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "What is left of a cut bamboo stalk, just above the water. Only this one thing, transparent background, nothing else.",
+   "ref": "style",
+   "refUse": "same"
+  },
+  {
+   "name": "spare",
+   "file": "assets/spare.png",
+   "size": [
+    34,
+    60
+   ],
+   "prompt": "A short bamboo joint as carried on a back. Only this one thing, transparent background, nothing else.",
+   "ref": "style",
+   "refUse": "same"
+  },
+  {
+   "name": "ripple",
+   "file": "assets/ripple.png",
+   "size": [
+    180,
+    50
+   ],
+   "prompt": "A flat ring of ripples, cream strokes. Only this one thing, transparent background, nothing else.",
+   "ref": "style",
+   "refUse": "same"
+  },
+  {
+   "name": "mark",
+   "file": "assets/mark.png",
+   "size": [
+    180,
+    44
+   ],
+   "prompt": "A flat orange oval on the water: here it will land. Only this one thing, transparent background, nothing else.",
+   "ref": "style",
+   "refUse": "same"
+  },
+  {
+   "name": "lane",
+   "file": "assets/lane.png",
+   "size": [
+    300,
+    44
+   ],
+   "prompt": "A long flat orange band with small cream arrows pointing left: it will slide along here. Only this one thing, transparent background, nothing else.",
+   "ref": "style",
+   "refUse": "same"
+  },
+  {
+   "name": "bang",
+   "file": "assets/bang.png",
+   "size": [
+    50,
+    96
+   ],
+   "prompt": "A bold orange exclamation mark with dark outline. Only this one thing, transparent background, nothing else.",
+   "ref": "style",
+   "refUse": "same"
+  },
+  {
+   "name": "pow",
+   "file": "assets/pow.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "A burst of a blow: gold and orange star with many points. Only this one thing, transparent background, nothing else.",
+   "ref": "style",
+   "refUse": "same"
+  },
+  {
+   "name": "drop",
+   "file": "assets/drop.png",
+   "size": [
+    30,
+    40
+   ],
+   "prompt": "One drop of water, cream. Only this one thing, transparent background, nothing else.",
+   "ref": "style",
+   "refUse": "same"
+  },
+  {
+   "name": "chip",
+   "file": "assets/chip.png",
+   "size": [
+    30,
+    30
+   ],
+   "prompt": "A chip of bamboo. Only this one thing, transparent background, nothing else.",
+   "ref": "style",
+   "refUse": "same"
+  },
+  {
+   "name": "swoosh",
+   "file": "assets/swoosh.png",
+   "size": [
+    200,
+    120
+   ],
+   "prompt": "A curved cream stroke of a fast movement. Only this one thing, transparent background, nothing else.",
+   "ref": "style",
+   "refUse": "same"
+  },
+  {
+   "name": "shroom",
+   "file": "assets/shroom.png",
+   "size": [
+    90,
+    90
+   ],
+   "prompt": "Three mushrooms that glow pale teal in the dark. Only this one thing, transparent background, nothing else.",
+   "ref": "style",
+   "refUse": "same"
+  },
+  {
+   "name": "hand",
+   "file": "assets/hand.png",
+   "size": [
+    90,
+    120
+   ],
+   "prompt": "A pointing hand in a cream glove with dark outline, finger up. Only this one thing, transparent background, nothing else.",
+   "ref": "style",
+   "refUse": "same"
+  },
+  {
+   "name": "flag",
+   "file": "assets/flag.png",
+   "size": [
+    80,
+    100
+   ],
+   "prompt": "A small orange pennant on a bamboo stick with a star. Only this one thing, transparent background, nothing else.",
+   "ref": "style",
+   "refUse": "same"
+  },
+  {
+   "name": "flag-off",
+   "file": "assets/flag-off.png",
+   "size": [
+    80,
+    100
+   ],
+   "prompt": "Only the outline of the same pennant. Only this one thing, transparent background, nothing else.",
+   "ref": "style",
+   "refUse": "same"
+  },
+  {
+   "name": "heronfly",
+   "file": "assets/heronfly.png",
+   "size": [
+    360,
+    200
+   ],
+   "prompt": "A heron flying to the left, wings wide, seen from the side. Only this one thing, transparent background, nothing else.",
+   "ref": "style",
+   "refUse": "same"
+  },
+  {
+   "name": "tower",
+   "file": "assets/tower.png",
+   "size": [
+    260,
+    560
+   ],
+   "prompt": "A round lighthouse with cream and orange bands on a small rock, door below, lamp room above. Only this one thing, transparent background, nothing else.",
+   "ref": "style",
+   "refUse": "same"
+  },
+  {
+   "name": "beam",
+   "file": "assets/beam.png",
+   "size": [
+    900,
+    260
+   ],
+   "prompt": "A wide pale gold beam of light getting wider to the left, soft. Only this one thing, transparent background, nothing else.",
+   "ref": "style",
+   "refUse": "same"
+  },
+  {
+   "name": "lit",
+   "file": "assets/lit.png",
+   "size": [
+    30,
+    40
+   ],
+   "prompt": "One small window with warm light. Only this one thing, transparent background, nothing else.",
+   "ref": "style",
+   "refUse": "same"
+  },
+  {
+   "name": "unlit",
+   "file": "assets/unlit.png",
+   "size": [
+    30,
+    40
+   ],
+   "prompt": "The same window, dark. Only this one thing, transparent background, nothing else.",
+   "ref": "style",
+   "refUse": "same"
+  },
+  {
+   "name": "houses",
+   "file": "assets/houses.png",
+   "size": [
+    340,
+    240
+   ],
+   "prompt": "Three wooden houses on posts with teal roofs and lit windows. Only this one thing, transparent background, nothing else.",
+   "ref": "style",
+   "refUse": "same"
+  },
+  {
+   "name": "chart",
+   "file": "assets/chart.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "A river map on warm paper seen from above: a broad teal river winds from the lower left, up, down, up again to the upper right in two big loops, sandy banks, tufts of reed, small bushes. No writing, no numbers; same course as the picture it replaces."
+  },
+  {
+   "name": "i-pause",
+   "file": "assets/i-pause.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "Two cream bars. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-back",
+   "file": "assets/i-back.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A cream angle pointing left. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-next",
+   "file": "assets/i-next.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A cream angle pointing right. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-lock",
+   "file": "assets/i-lock.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A gold padlock. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-joint",
+   "file": "assets/i-joint.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "One bamboo joint, slanting. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-kick",
+   "file": "assets/i-kick.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A leg kicking to the right, three strokes. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-step",
+   "file": "assets/i-step.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A cream arrow that hops back in an arc. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-add",
+   "file": "assets/i-add.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A cream arrow up with a green joint. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-take",
+   "file": "assets/i-take.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A cream arrow down with a green joint. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-deep",
+   "file": "assets/i-deep.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A stilt standing in water. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-roof",
+   "file": "assets/i-roof.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "An orange bar with an arrow from below against it. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-night",
+   "file": "assets/i-night.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A crescent and a star. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-soles",
+   "file": "assets/i-soles.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A pair of soft orange soles. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-light",
+   "file": "assets/i-light.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "Three thin bamboos tied with an orange band. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-rings",
+   "file": "assets/i-rings.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A bamboo with three copper rings. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-basket",
+   "file": "assets/i-basket.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A back basket with bamboo in it. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-flag",
+   "file": "assets/i-flag.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A tiny pennant. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-dot",
+   "file": "assets/i-dot.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A cream dot. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-here",
+   "file": "assets/i-here.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "An orange ring with a cream centre. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-done",
+   "file": "assets/i-done.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "An orange dot. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-spot",
+   "file": "assets/i-spot.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "An empty ring. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "plate-main",
+   "file": "assets/plate-main.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "An empty wide button: orange, dark blue outline, darker lower edge, dots in the lower right corner, a thin cream line of light above. Nine-slice: corners 30 px. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "plate-quiet",
+   "file": "assets/plate-quiet.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same in petrol blue. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-gold",
+   "file": "assets/plate-gold.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same in gold. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-round",
+   "file": "assets/plate-round.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A round petrol button. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-act",
+   "file": "assets/plate-act.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A round orange button, larger rim. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-act2",
+   "file": "assets/plate-act2.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A round teal button, larger rim. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-card",
+   "file": "assets/plate-card.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A cream card with dark outline. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-on",
+   "file": "assets/plate-on.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A cream card with an orange outline. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-tag",
+   "file": "assets/plate-tag.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A dark blue strip for light text, no outline. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-sheet",
+   "file": "assets/plate-sheet.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A big sheet of cream paper with faint dots in one corner. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-bar",
+   "file": "assets/plate-bar.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A slim dark bar. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  }
+ ]
+}

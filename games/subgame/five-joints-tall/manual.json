@@ -1,0 +1,119 @@
+{
+ "en": {
+  "goal": "Cross twelve waters on bamboo stilts before the sun goes down, and bring the box to the lighthouse.",
+  "steps": [
+   "How many joints you stand on is how much you can take. A bite breaks the lowest one; with none left you sit in the water, breathe, and build again from the joints on your back. With none there either, the crossing is over.",
+   "Tall legs kick harder and frogs leave you alone, but you are slow, and from four joints up a heron takes two at a time. Short legs are quick, but frogs keep coming.",
+   "Every animal shows it first: a blown-up cheek, a drawn-back neck, a mark on the water. Step aside, then kick.",
+   "Kick off the bamboo that grows on the way and carry it. On a stone nobody bites: add joints for deep water, take some off for a low bridge or willow. The cards above show the next two stretches.",
+   "Too short for deep water means the long way round a shoal, and the sun sinks meanwhile.",
+   "The joints left on the far shore are yours. The bamboo shop sells better soles, rings, lighter bamboo and a basket for them.",
+   "If a crossing fails, the next try starts with a spare joint and more sun."
+  ],
+  "controls": [
+   {
+    "input": "Drag on the left / A D, arrow keys / left stick",
+    "does": "Walk"
+   },
+   {
+    "input": "Orange button / J, Space / X",
+    "does": "Kick; on bamboo, take it along"
+   },
+   {
+    "input": "Teal button / K / A",
+    "does": "Step aside"
+   },
+   {
+    "input": "On a stone: Add, Take off / W S, up and down / stick up and down",
+    "does": "Grow or shrink by one joint"
+   },
+   {
+    "input": "Round button above / Esc / Y",
+    "does": "Pause"
+   }
+  ],
+  "tips": [
+   "Before herons go down to three joints, before turtles go up.",
+   "A gnat is out of reach for anybody under three joints.",
+   "Right after you step aside the animal rests. That is the time to kick."
+  ]
+ },
+ "ja": {
+  "goal": "日が沈む前に、竹馬で十二の水をわたり、灯台まで薬箱をとどける。",
+  "steps": [
+   "足の下の節の数が、そのまま残りの力。かまれると、いちばん下の一節が折れる。なくなると水にすわりこみ、背中の竹でつなぎ直す。背中にもなければ、そこまで。",
+   "高いと、けりが重く、蛙も寄ってこない。でものろく、四節から上はサギに二節いっぺんにつつかれる。低いとすばやいが、蛙が次々に来る。",
+   "動物はかならず先にしぐさを見せる。ほおがふくらむ、首をひく、水に印が出る。よけて、それからける。",
+   "道の竹はけって折り、背負っていく。石の上ではだれもかまない。深い水の前ではつなぎ、低い橋や柳の前でははずす。上の札に、次とその次が出る。",
+   "深い水に背がたりないと、浅瀬を遠まわり。そのあいだに日が沈んでいく。",
+   "向こう岸で残った竹は自分のもの。竹屋で、底や輪、軽い竹、かごに換えられる。",
+   "わたりきれなかったら、次は竹が一節多く、日も少し長い。"
+  ],
+  "controls": [
+   {
+    "input": "左側をドラッグ／A D・矢印キー／左スティック",
+    "does": "歩く"
+   },
+   {
+    "input": "だいだい色のボタン／J・スペース／X",
+    "does": "ける。竹なら折って持っていく"
+   },
+   {
+    "input": "青緑のボタン／K／A",
+    "does": "よける"
+   },
+   {
+    "input": "石の上で「つなぐ」「はずす」／W S・上下キー／スティック上下",
+    "does": "一節ずつ高く、低く"
+   },
+   {
+    "input": "上の丸いボタン／Esc／Y",
+    "does": "ひと休み"
+   }
+  ],
+  "tips": [
+   "サギの前では三節まで下げ、亀の前では高く。",
+   "大蚊は、三節ないととどきにくい。",
+   "よけた直後、相手は休む。けるならその時。"
+  ]
+ },
+ "zh": {
+  "goal": "太阳落山以前，踩着竹高跷走过十二片水，把药箱送到灯塔。",
+  "steps": [
+   "脚下有几节，就能挨几下。被咬一口，最下面一节断掉。一节都不剩就坐进水里，用背上的竹节重新接起来；背上也没有，这一趟就到这儿了。",
+   "高了踢得重，青蛙不来，可是走得慢，四节以上白鹭一口啄掉两节。矮了灵活，青蛙却一只接一只。",
+   "动物扑过来以前都有动作：鼓腮、缩脖子、水面出现记号。先跨开，再踢。",
+   "路上长的竹子踢下来背着走。石头上谁也不咬你：前面水深就接，桥矮、柳条低就拆。上面两张牌写着后面两段是什么。",
+   "水深人矮，只能绕浅滩，太阳趁这时候往下落。",
+   "到了对岸，剩下的竹节都归你，可以去竹器铺换鞋底、铜箍、轻竹和背篓。",
+   "没走到的话，下次多带一节竹子，太阳也多等一会儿。"
+  ],
+  "controls": [
+   {
+    "input": "在左边拖动／A D、方向键／左摇杆",
+    "does": "走"
+   },
+   {
+    "input": "橙色按钮／J、空格／X",
+    "does": "踢；对着竹子就是踢下来背走"
+   },
+   {
+    "input": "青色按钮／K／A",
+    "does": "跨开"
+   },
+   {
+    "input": "石头上的“接一节”“拆一节”／W S、上下键／摇杆推上推下",
+    "does": "长高或变矮一节"
+   },
+   {
+    "input": "右上圆按钮／Esc／Y",
+    "does": "歇一下"
+   }
+  ],
+  "tips": [
+   "前面是白鹭，先拆到三节；前面是乌龟，站高些。",
+   "不到三节，大蚊子很难踢着。",
+   "刚跨开的那一下，它在喘气，正好踢。"
+  ]
+ }
+}

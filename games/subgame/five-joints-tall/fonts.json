@@ -1,0 +1,29 @@
+{
+ "sign": {
+  "from": "bangers",
+  "to": "sign.ttf",
+  "extra": "\u00d7+\u2212"
+ },
+ "sign-ja": {
+  "from": "pottaone",
+  "to": "sign-ja.ttf",
+  "extra": "\u00d7+\u2212"
+ },
+ "sign-zh": {
+  "from": "zhimangxing",
+  "to": "sign-zh.ttf",
+  "extra": "\u00d7+\u2212"
+ },
+ "body": {
+  "from": "notosanssc",
+  "to": "body.ttf",
+  "extra": "\u00d7+\u2212",
+  "weight": 600
+ },
+ "body-ja": {
+  "from": "notosansjp",
+  "to": "body-ja.ttf",
+  "extra": "\u00d7+\u2212",
+  "weight": 600
+ }
+}

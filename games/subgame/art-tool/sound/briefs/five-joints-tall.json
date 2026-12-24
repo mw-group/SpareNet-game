@@ -1,0 +1,212 @@
+{
+ "title": "Five Joints Tall",
+ "game": "A girl carries medicine to a lighthouse on bamboo stilts across a wide shallow river at sunset. How tall she stands is how much she can still take. Every bite breaks a joint, she gets shorter, and shorter people are left alone by herons and hunted by frogs.",
+ "player": "Quiet concentration, evening air, and now and then a good laugh when something snaps. Falling is never cruel.",
+ "music": [
+  {
+   "name": "river",
+   "seconds": 75,
+   "what": "Walking through warm shallow water while the sun goes down. Steady steps, wide view, a little adventurous. Must leave room for footsteps and calls of animals, and close without a seam.",
+   "zh": "曲子"
+  },
+  {
+   "name": "night",
+   "seconds": 70,
+   "what": "The same way in the dark, with glowing mushrooms and a moon. Very still, a little strange, friendly. For water ten and the long night.",
+   "zh": "曲子"
+  },
+  {
+   "name": "lamp",
+   "seconds": 40,
+   "what": "The lighthouse is lit, and the whole town and all the animals walk on stilts. The happiest minute of the game.",
+   "zh": "曲子"
+  }
+ ],
+ "effects": [
+  {
+   "name": "snap",
+   "seconds": 0.4,
+   "often": "very often",
+   "what": "A joint of bamboo breaks under her: dry, bright, with a splash after it. Bad news, but funny. The most important sound of the game.",
+   "count": 2,
+   "zh": "断一节"
+  },
+  {
+   "name": "hit",
+   "seconds": 0.25,
+   "often": "very often",
+   "what": "A bamboo foot hits something soft and wet.",
+   "count": 3,
+   "zh": "踢中"
+  },
+  {
+   "name": "heavy",
+   "seconds": 0.35,
+   "often": "often",
+   "what": "The same from high up, much heavier.",
+   "count": 2,
+   "zh": "高处踢中"
+  },
+  {
+   "name": "swing",
+   "seconds": 0.25,
+   "often": "very often",
+   "what": "A long bamboo leg swings through the air.",
+   "count": 3,
+   "zh": "抬脚"
+  },
+  {
+   "name": "step",
+   "seconds": 0.3,
+   "often": "very often",
+   "what": "A quick hop aside through the water.",
+   "count": 2,
+   "zh": "跨开"
+  },
+  {
+   "name": "wade",
+   "seconds": 0.25,
+   "often": "very often",
+   "what": "One step through shallow water, legs wet. Different every time, never annoying.",
+   "count": 4,
+   "zh": "矮的时候走"
+  },
+  {
+   "name": "tok",
+   "seconds": 0.12,
+   "often": "very often",
+   "what": "One step on tall bamboo: a hollow small knock, hardly any water.",
+   "count": 3,
+   "zh": "高的时候走"
+  },
+  {
+   "name": "join",
+   "seconds": 0.35,
+   "often": "often",
+   "what": "A joint is pushed on and locks. Firm, satisfying.",
+   "zh": "接上一节"
+  },
+  {
+   "name": "part",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "A joint is pulled off.",
+   "zh": "拆下一节"
+  },
+  {
+   "name": "chop",
+   "seconds": 0.35,
+   "often": "often",
+   "what": "A growing bamboo is kicked off cleanly and caught.",
+   "zh": "踢下竹子"
+  },
+  {
+   "name": "croak",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "A frog fills its cheeks: it is going to leap. A warning one learns.",
+   "count": 2,
+   "zh": "青蛙要扑"
+  },
+  {
+   "name": "cry",
+   "seconds": 0.6,
+   "often": "sometimes",
+   "what": "A heron calls from far away: it will fly over in a second. A warning.",
+   "zh": "白鹭叫"
+  },
+  {
+   "name": "whine",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "A big gnat draws back before it stings. Not shrill.",
+   "zh": "蚊子要叮"
+  },
+  {
+   "name": "grunt",
+   "seconds": 0.7,
+   "often": "sometimes",
+   "what": "A very old crocodile opens its mouth. Deep, tired, grumpy.",
+   "zh": "老鳄张嘴"
+  },
+  {
+   "name": "shell",
+   "seconds": 0.35,
+   "often": "often",
+   "what": "A turtle pulls in its head and scrapes off.",
+   "zh": "乌龟缩头"
+  },
+  {
+   "name": "sat",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "An animal has had enough and plops into the water. Comical.",
+   "count": 3,
+   "zh": "服气了"
+  },
+  {
+   "name": "splash",
+   "seconds": 0.7,
+   "often": "sometimes",
+   "what": "She falls into the river with everything she has.",
+   "count": 2,
+   "zh": "掉进水里"
+  },
+  {
+   "name": "drum",
+   "seconds": 8,
+   "often": "loop",
+   "what": "A pulse that comes in only while she stands at one or two joints: careful now. Plays over the music and closes without a seam.",
+   "zh": "很矮时的紧张"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.08,
+   "often": "often",
+   "what": "A finger on a printed button.",
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.2,
+   "often": "sometimes",
+   "what": "Not possible. Polite.",
+   "zh": "不行"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.5,
+   "often": "rarely",
+   "what": "Bamboo joints are counted onto a shop table.",
+   "zh": "买下"
+  },
+  {
+   "name": "flag",
+   "seconds": 0.8,
+   "often": "rarely",
+   "what": "A small pennant is put up on the map.",
+   "zh": "插上竹旗"
+  },
+  {
+   "name": "won",
+   "seconds": 1.6,
+   "often": "rarely",
+   "what": "The other shore. She steps down and breathes.",
+   "zh": "到岸"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.4,
+   "often": "rarely",
+   "what": "Sitting in the water, or the sun is gone. Try again tomorrow, not a punishment.",
+   "zh": "没走到"
+  },
+  {
+   "name": "lamp",
+   "seconds": 2.2,
+   "often": "once",
+   "what": "The big lamp of the lighthouse catches fire and grows bright.",
+   "zh": "点亮灯塔"
+  }
+ ]
+}
