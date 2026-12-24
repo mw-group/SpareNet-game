@@ -1,0 +1,167 @@
+{
+  "en": {
+    "goal": "You keep the box of a village where every house puts in a little and whoever has bad luck takes some out. Keep every promise for seven years.",
+    "steps": [
+      "Set what each share pays this season, from 7 to 13. A blue pocket marks a house that has to dig deep; if it goes on, that house may move away. Spring is tight, autumn is rich.",
+      "Three houses wait at the door. Take one in, or none. The coins show its shares, the sign shows where it would live.",
+      "The old man reads the sky over the river, the slope and the sea. For a few coins the neighbours carry two thirds of eight shares there.",
+      "A lost cow is one house. A flood is every house on the river on the same day.",
+      "In winter the spare money can become a dyke, a well, a dispensary, a bridge or a school.",
+      "If the box runs empty, some of those who waited move away. Nobody goes bankrupt, the village goes on."
+    ],
+    "controls": [
+      {
+        "input": "Tap − and +",
+        "does": "Set the fee"
+      },
+      {
+        "input": "Tap or drag a guest",
+        "does": "Take them in"
+      },
+      {
+        "input": "Tap a place",
+        "does": "Ask the neighbours"
+      },
+      {
+        "input": "Arrow keys and Enter",
+        "does": "Choose and press"
+      },
+      {
+        "input": "- and =",
+        "does": "Fee down and up"
+      },
+      {
+        "input": "1, 2, 3",
+        "does": "Guest at the door"
+      },
+      {
+        "input": "Q, W, E",
+        "does": "Ask for river, slope, sea"
+      },
+      {
+        "input": "Escape",
+        "does": "Menu"
+      },
+      {
+        "input": "Gamepad: stick, A, X, Y, B",
+        "does": "Choose, press, fee down, fee up, menu"
+      }
+    ],
+    "tips": [
+      "The red line in the box is what the worst day would cost, together with an ordinary season.",
+      "Two coins less in spring and two more in autumn keep the poorest houses with you.",
+      "Do not let everybody live on one river.",
+      "A mountain of coins makes people ask who it is for."
+    ]
+  },
+  "ja": {
+    "goal": "村のみんなが少しずつお金を入れ、困った家が受け取る。その箱を、七年のあいだ預かります。約束を守りつづけましょう。",
+    "steps": [
+      "季節ごとに、一口いくら集めるかを7から13までで決めます。青いポケットは、むりをして払う家のしるし。つづくと引っ越してしまうことがあります。春は苦しく、秋はゆたかです。",
+      "門の前に三軒が待っています。迎えるのは一軒、または見送り。コインの数が口数、しるしが住む場所です。",
+      "空を見るおじいさんが、川、山、海のようすを教えてくれます。すこし払えば、となり村が八口ぶんの三分の二を持ってくれます。",
+      "牛がいなくなるのは一軒だけ。大水は、川ぞいの家が同じ日にぜんぶです。",
+      "冬の寄り合いで、余ったお金を堤、井戸、薬屋、橋、学校にできます。",
+      "箱が空になると、待っていた家の何軒かが去ります。それでも村はつづきます。"
+    ],
+    "controls": [
+      {
+        "input": "− と + にふれる",
+        "does": "集める額をかえる"
+      },
+      {
+        "input": "門の家にふれる、または村へ引く",
+        "does": "迎える"
+      },
+      {
+        "input": "場所にふれる",
+        "does": "となり村にたのむ"
+      },
+      {
+        "input": "矢印キーとEnter",
+        "does": "えらぶ、押す"
+      },
+      {
+        "input": "- と =",
+        "does": "額を下げる、上げる"
+      },
+      {
+        "input": "1、2、3",
+        "does": "門の家をえらぶ"
+      },
+      {
+        "input": "Q、W、E",
+        "does": "川、山、海をたのむ"
+      },
+      {
+        "input": "Escape",
+        "does": "メニュー"
+      },
+      {
+        "input": "ゲームパッド：スティック、A、X、Y、B",
+        "does": "えらぶ、押す、下げる、上げる、メニュー"
+      }
+    ],
+    "tips": [
+      "箱の赤い線は、いちばん悪い日にふだんの季節を足した額です。",
+      "春に二枚へらし、秋に二枚ふやすと、苦しい家も残れます。",
+      "みんなを一本の川に住まわせないこと。",
+      "ためこみすぎると、だれのためのお金かと聞かれます。"
+    ]
+  },
+  "zh": {
+    "goal": "全村每家放一点钱，谁倒霉谁拿。这只箱子归你管七年，尽量每一次都赔得出。",
+    "steps": [
+      "每一季定每份收几枚，7 到 13。冒出蓝口袋的那家是在翻老底，次数多了会搬走。春天紧，秋天宽。",
+      "门口有三户想入会，收一户，也可以不收。铜钱是他要几份，图标是他住哪儿。",
+      "看天的老人会说河边、坡上、海边怎么样。花几枚钱托邻村，那儿有八份由邻村担三分之二。",
+      "丢牛是一家的事，发大水是整条河边同一天的事。",
+      "冬天开会，余钱可以变成堤、井、药铺、桥、学堂。",
+      "箱子空了，等着的人里会有几户搬走。没有破产，日子接着过。"
+    ],
+    "controls": [
+      {
+        "input": "点 − 和 +",
+        "does": "定每份收多少"
+      },
+      {
+        "input": "点门口的人，或拖进村里",
+        "does": "收他入会"
+      },
+      {
+        "input": "点一处地方",
+        "does": "托邻村"
+      },
+      {
+        "input": "方向键和回车",
+        "does": "挑、按"
+      },
+      {
+        "input": "- 和 =",
+        "does": "少收、多收"
+      },
+      {
+        "input": "1、2、3",
+        "does": "挑门口的人"
+      },
+      {
+        "input": "Q、W、E",
+        "does": "托河边、坡上、海边"
+      },
+      {
+        "input": "Escape",
+        "does": "菜单"
+      },
+      {
+        "input": "手柄：摇杆、A、X、Y、B",
+        "does": "挑、按、少收、多收、菜单"
+      }
+    ],
+    "tips": [
+      "箱子里的红线，是最坏那天加上平常一季要的钱。",
+      "春天少收两枚，秋天多收两枚，手紧的人家也留得住。",
+      "别让大家都住在一条河边。",
+      "钱堆得太高，也会有人问是给谁攒的。"
+    ]
+  }
+}

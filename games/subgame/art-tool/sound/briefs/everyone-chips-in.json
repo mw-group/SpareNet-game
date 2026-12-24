@@ -1,0 +1,125 @@
+{
+ "title": "Everyone Chips In",
+ "zh": "全村互助会",
+ "game": "A village insurance box: fee, new members, neighbours, seven years. The heart is the difference between one lost cow and a flood that hits every house at once.",
+ "player": "Someone who likes small villages and thinking.",
+ "mood": "Warm, homemade, a little humorous. During a flood no music at all, only water; the music returns when the last house has been paid.",
+ "music": [
+  {
+   "name": "home",
+   "seconds": 60,
+   "what": "Title and end: a few plucked strings, evening.",
+   "zh": "标题"
+  },
+  {
+   "name": "town",
+   "seconds": 90,
+   "what": "The village by day: light walking tune, leaves room, can be heard for 45 minutes.",
+   "zh": "村里"
+  }
+ ],
+ "loops": [
+  {
+   "name": "water",
+   "seconds": 10,
+   "what": "A river that has quietly come up. Broad, calm, seamless.",
+   "zh": "大水"
+  },
+  {
+   "name": "wind",
+   "seconds": 10,
+   "what": "Steady wind over a slope, seamless, no howling.",
+   "zh": "霜和风"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "often",
+   "what": "A finger on thick felt.",
+   "count": 1,
+   "zh": "按钮"
+  },
+  {
+   "name": "pop",
+   "seconds": 0.12,
+   "often": "often",
+   "what": "A small button comes undone.",
+   "count": 2,
+   "zh": "取消"
+  },
+  {
+   "name": "bead",
+   "seconds": 0.12,
+   "often": "often",
+   "what": "A wooden bead slides on a wire and stops.",
+   "count": 3,
+   "zh": "拨算盘"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.15,
+   "often": "very often",
+   "what": "One coin falls into a wooden box. Three kinds: empty box (hollow), half, full (dull). The game now only lowers the pitch.",
+   "count": 6,
+   "zh": "放钱"
+  },
+  {
+   "name": "coins",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "A handful of coins is counted out into a palm.",
+   "count": 3,
+   "zh": "数钱"
+  },
+  {
+   "name": "door",
+   "seconds": 0.4,
+   "often": "28 times a game",
+   "what": "A wooden door opens, friendly.",
+   "count": 2,
+   "zh": "来人"
+  },
+  {
+   "name": "bell",
+   "seconds": 0.8,
+   "often": "now and then",
+   "what": "A small boat bell over water.",
+   "count": 2,
+   "zh": "托邻村"
+  },
+  {
+   "name": "sigh",
+   "seconds": 0.7,
+   "often": "seldom",
+   "what": "A soft breath out; sad, not reproachful.",
+   "count": 2,
+   "zh": "搬走"
+  },
+  {
+   "name": "build",
+   "seconds": 1.2,
+   "often": "eight times",
+   "what": "Three hammer blows and a short glad tone.",
+   "count": 1,
+   "zh": "盖好"
+  },
+  {
+   "name": "chime",
+   "seconds": 1.0,
+   "often": "each evening",
+   "what": "One lamp after another comes on: a quiet rising tone.",
+   "count": 3,
+   "zh": "亮灯"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "Something does not give.",
+   "count": 2,
+   "zh": "不行"
+  }
+ ]
+}
