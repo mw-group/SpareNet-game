@@ -62,6 +62,22 @@ export class Controls {
     this.refresh();
   }
 
+  /**
+   * How far the usable picture reaches beyond the design screen on each side (below zero where a notch takes some
+   * of it). A pad keeps its distance to the nearer side edge and to the nearer of top and bottom, so on a longer
+   * screen the pads stay in the corners under the thumbs. Saved places are kept as places on the design screen.
+   */
+  private room = { left: 0, right: 0, bottom: 0, top: 0 };
+  fit(room: { left: number; right: number; bottom: number; top: number }): void {
+    const r = this.room;
+    if (r.left === room.left && r.right === room.right && r.bottom === room.bottom && r.top === room.top) return;
+    const at = this.pads.map((p) => this.designed(p.x, p.y));
+    this.room = { ...room };
+    this.pads.forEach((p, i) => { const s = this.shown(at[i].x, at[i].y); p.x = s.x; p.y = s.y; p.node.setPosition(s.x, s.y, 0); });
+  }
+  private shown(x: number, y: number): Vec2 { return { x: x < 0 ? x - this.room.left : x + this.room.right, y: y < 0 ? y - this.room.bottom : y + this.room.top }; }
+  private designed(x: number, y: number): Vec2 { return { x: x < 0 ? Math.min(-0.001, x + this.room.left) : Math.max(0, x - this.room.right), y: y < 0 ? Math.min(-0.001, y + this.room.bottom) : Math.max(0, y - this.room.top) }; }
+
   private build(name: string, kind: 'stick' | 'button', x: number, y: number, r: number, label: string, home: Vec2): Pad {
     const node = new Node('pad-' + name);
     node.layer = this.root.layer;
@@ -224,14 +240,14 @@ export class Controls {
 
   /** Put a pad somewhere inside the screen. */
   private move(pad: Pad, x: number, y: number) {
-    const hw = this.screen.width / 2 - pad.r, hh = this.screen.height / 2 - pad.r;
-    pad.x = Math.max(-hw, Math.min(hw, x)); pad.y = Math.max(-hh, Math.min(hh, y));
+    const hw = this.screen.width / 2 - pad.r, hh = this.screen.height / 2 - pad.r, m = this.room;
+    pad.x = Math.max(-hw - m.left, Math.min(hw + m.right, x)); pad.y = Math.max(-hh - m.bottom, Math.min(hh + m.top, y));
     pad.node.setPosition(pad.x, pad.y, 0);
   }
 
   private store() {
     const saved: Record<string, { x: number; y: number }> = {};
-    for (const p of this.pads) saved[p.name] = { x: Math.round(p.x), y: Math.round(p.y) };
+    for (const p of this.pads) { const at = this.designed(p.x, p.y); saved[p.name] = { x: Math.round(at.x), y: Math.round(at.y) }; }
     sys.localStorage.setItem(LAYOUT_KEY, JSON.stringify(saved));
   }
 
@@ -262,7 +278,7 @@ export class Controls {
 
   /** Put every control back where it was made, and forget the saved layout. */
   reset(): void {
-    for (const p of this.pads) this.move(p, p.home.x, p.home.y);
+    for (const p of this.pads) { const s = this.shown(p.home.x, p.home.y); this.move(p, s.x, s.y); }
     sys.localStorage.removeItem(LAYOUT_KEY);
   }
 }

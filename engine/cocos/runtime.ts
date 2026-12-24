@@ -4,7 +4,7 @@
 import {
   AudioClip, AudioSource, BufferAsset, Color, Component, Graphics, HorizontalTextAlignment, Input, JsonAsset, KeyCode, Label, Node,
   Rect as CcRect, ResolutionPolicy, Size, screen, settings, ImageAsset, Sprite, SpriteFrame, TTFFont, Texture2D, UIOpacity, UITransform, Vec2 as CcVec2, game, input, resources, sys, view,
-  type EventKeyboard, type EventTouch, EffectAsset, director, Director,
+  type EventKeyboard, type EventTouch, EffectAsset, director, Director, isValid,
 } from 'cc';
 import type {
   ActionDef, Actor, ActorDef, Anchor, Camera, Ctx, Ease, Finger, GameDef, HitShape, InputDef, Off, Rect, SceneDef, TextDef,
@@ -48,8 +48,14 @@ const MAX_DT = 1 / 30;
  * game's frame is given that size through the base engine (padding around it would only squeeze what is shown and
  * leave every press beside its place). That is only possible in a build whose frame is not tied to the window
  * (tools/build.mjs sets that); in any other build nothing is done and the game fills the window as before.
+ *
+ * A game that fills the screen (`screen.fill`) is not fitted into the free part: its picture reaches under the
+ * notch as a native game's does, and the edges are kept here, in CSS pixels, for the runtime to keep the UI and the
+ * controls out of them.
  */
 let safeProbe: HTMLElement | null = null;
+let fillsScreen = false;
+const safeEdges = { top: 0, right: 0, bottom: 0, left: 0 };
 function keepInSafeArea(): void {
   if (typeof document === 'undefined' || settings.querySettings('screen', 'exactFitScreen') !== false) return;
   const frame = document.getElementById('GameDiv');
@@ -65,8 +71,9 @@ function keepInSafeArea(): void {
   }
   const at = getComputedStyle(safeProbe);
   const edge = (name: string): number => Math.max(0, parseFloat(at.getPropertyValue('padding-' + name)) || 0);
-  const left = edge('left'), top = edge('top');
-  const width = Math.max(1, window.innerWidth - left - edge('right')), height = Math.max(1, window.innerHeight - top - edge('bottom'));
+  safeEdges.top = edge('top'); safeEdges.right = edge('right'); safeEdges.bottom = edge('bottom'); safeEdges.left = edge('left');
+  const left = fillsScreen ? 0 : edge('left'), top = fillsScreen ? 0 : edge('top');
+  const width = Math.max(1, window.innerWidth - (fillsScreen ? 0 : left + edge('right'))), height = Math.max(1, window.innerHeight - (fillsScreen ? 0 : top + edge('bottom')));
   frame.style.position = 'fixed';
   frame.style.left = left + 'px';
   frame.style.top = top + 'px';
@@ -603,6 +610,8 @@ export class Runtime {
   private keysReleased = new Set<number>();
 
   constructor(readonly root: Node, readonly def: GameDef) {
+    fillsScreen = !!def.screen.fill;
+    this.full = { width: def.screen.width, height: def.screen.height };
     keepInSafeArea();
     view.setDesignResolutionSize(def.screen.width, def.screen.height, ResolutionPolicy.SHOW_ALL);
     this.world = this.child(root, 'world');
@@ -614,7 +623,8 @@ export class Runtime {
     this.controlsNode = this.child(root, 'controls');
     this.controls = new Controls(this.controlsNode, def, def.screen);
     if (this.controls.enabled) this.device = 'touch';
-    this.frameBars();
+    this.bars = this.child(this.root, 'bars').addComponent(Graphics);
+    this.measure(true);
     this.bindInput();
     this.bindHost();
     this.ctx = this.makeCtx();
@@ -796,14 +806,68 @@ export class Runtime {
    * Black bars on top of everything hide that extra area, so nothing outside the design screen is ever seen.
    */
   private frameBars() {
-    const g = this.child(this.root, 'bars').addComponent(Graphics);
-    const w = this.def.screen.width / 2, h = this.def.screen.height / 2, far = 8000;
+    const g = this.bars;
+    const w = this.full.width / 2, h = this.full.height / 2, far = 8000;
+    g.clear();
     g.fillColor = parseColor('#000000');
     g.rect(-far, -far, far - w, far * 2);
     g.rect(w, -far, far - w, far * 2);
     g.rect(-w, h, w * 2, far - h);
     g.rect(-w, -far, w * 2, far - h);
     g.fill();
+  }
+
+  private bars!: Graphics;
+  /** What the player sees, in design pixels round the same middle: the design screen, or more of it in a game that fills the screen. */
+  full: { width: number; height: number };
+  /** The part of each edge of `full` that a notch or a home bar takes, in design pixels. Only a game that fills the screen has any. */
+  safe = { top: 0, right: 0, bottom: 0, left: 0 };
+  private measured = '';
+
+  /**
+   * Work out how much is seen. The design screen is fitted into the window whole, as always; a game that fills the
+   * screen is then shown more in the direction the window has left over, up to a shape between 4:3 and 21:9, so a
+   * very odd window still gets bars instead of a picture nobody planned for. Everything that hangs on the edges
+   * (bars, screen-fixed UI, controls) is placed again when the result changes.
+   */
+  private measure(force = false): void {
+    const { width: W, height: H } = this.def.screen;
+    const frame = view.getFrameSize();
+    let fw = W, fh = H;
+    const edges = { top: 0, right: 0, bottom: 0, left: 0 };
+    if (this.def.screen.fill && frame.width > 0 && frame.height > 0) {
+      const k = Math.min(frame.width / W, frame.height / H);
+      const long = Math.max(W, H), short = Math.min(W, H);
+      const most = (side: number) => (side === long ? Math.max(long, (short * 21) / 9) : Math.max(short, (long * 3) / 4));
+      const seenW = frame.width / k, seenH = frame.height / k;
+      fw = Math.min(seenW, most(W)); fh = Math.min(seenH, most(H));
+      // The edges are known in CSS pixels of the window; the part of them that lies beside the picture takes nothing away.
+      const css = typeof window !== 'undefined' && window.innerWidth > 0 ? Math.min(window.innerWidth / W, window.innerHeight / H) : 0;
+      if (css > 0) {
+        const sideGap = (seenW - fw) / 2, endGap = (seenH - fh) / 2;
+        edges.left = Math.max(0, safeEdges.left / css - sideGap); edges.right = Math.max(0, safeEdges.right / css - sideGap);
+        edges.top = Math.max(0, safeEdges.top / css - endGap); edges.bottom = Math.max(0, safeEdges.bottom / css - endGap);
+      }
+    }
+    const key = [fw, fh, edges.top, edges.right, edges.bottom, edges.left].map((v) => Math.round(v * 10)).join(',');
+    if (!force && key === this.measured) return;
+    this.measured = key;
+    this.full = { width: fw, height: fh };
+    this.safe = edges;
+    this.frameBars();
+    this.controls.fit({ left: (fw - W) / 2 - edges.left, right: (fw - W) / 2 - edges.right, bottom: (fh - H) / 2 - edges.bottom, top: (fh - H) / 2 - edges.top });
+    for (const p of this.placed) if (isValid(p.node, true)) { const at = this.anchored(p.ax, p.ay); p.node.setPosition(at.x + p.dx, at.y + p.dy, 0); }
+    for (const f of this.fields) { const at = this.anchored(f.ax, f.ay); f.x = at.x + f.dx - (f.ax * f.w) / 2; f.y = at.y + f.dy - (f.ay * f.h) / 2; }
+    for (const again of this.onMeasure) again();
+  }
+  /** Things of the current scene that are drawn again when the seen size changes (the shade of a dialog). */
+  private onMeasure: (() => void)[] = [];
+  /** Screen-fixed items of the current scene and the edge each hangs on. */
+  private placed: { node: Node; ax: number; ay: number; dx: number; dy: number }[] = [];
+  /** Where an anchor lies: on the edge of what is seen, inside the notch and the home bar. */
+  private anchored(ax: number, ay: number): Vec2 {
+    const w = this.full.width / 2, h = this.full.height / 2, s = this.safe;
+    return { x: ax < 0 ? -w + s.left : ax > 0 ? w - s.right : (s.left - s.right) / 2, y: ay < 0 ? -h + s.bottom : ay > 0 ? h - s.top : (s.bottom - s.top) / 2 };
   }
 
   /** Requests from the page around the game: arranging the on-screen controls. */
@@ -1045,7 +1109,7 @@ export class Runtime {
       shake(strength, seconds) { rt.cam.shake = strength; rt.cam.shakeLeft = seconds; },
     };
     return {
-      screen: { width: def.screen.width, height: def.screen.height },
+      screen: { width: def.screen.width, height: def.screen.height, get full() { return rt.full; }, get safe() { return rt.safe; } },
       world: {
         spawn: (d) => rt.spawn(d),
         find: (tag) => rt.actors.filter((a) => a.alive && a.has(tag)),
@@ -1166,13 +1230,14 @@ export class Runtime {
   // ───── UI ─────
 
   /** Text fields of the current scene: real fields of the page, laid over the canvas and kept in place every frame. */
-  private fields: { el: HTMLInputElement; x: number; y: number; w: number; h: number; size: number }[] = [];
+  private fields: { el: HTMLInputElement; x: number; y: number; w: number; h: number; size: number; ax: number; ay: number; dx: number; dy: number }[] = [];
 
   private uiInput(d: InputDef): UIInput {
     const [ax, ay] = ANCHORS[d.anchor];
     const w = d.width, h = d.height ?? 44;
     // The same rule as for other items: the field grows away from the screen edge it is anchored to.
-    const x = (ax * this.def.screen.width) / 2 + (d.dx ?? 0) - (ax * w) / 2, y = (ay * this.def.screen.height) / 2 + (d.dy ?? 0) - (ay * h) / 2;
+    const edge = this.anchored(ax, ay), dx = d.dx ?? 0, dy = d.dy ?? 0;
+    const x = edge.x + dx - (ax * w) / 2, y = edge.y + dy - (ay * h) / 2;
     const el = document.createElement('input');
     el.type = 'text';
     el.maxLength = d.max ?? 60;
@@ -1194,7 +1259,7 @@ export class Runtime {
     for (const type of ['keyup', 'keypress', 'mousedown', 'mouseup', 'touchstart', 'touchend', 'pointerdown', 'pointerup']) el.addEventListener(type, own);
     el.addEventListener('input', () => d.onChange?.(el.value));
     document.body.appendChild(el);
-    const field = { el, x, y, w, h, size: d.size ?? 22 };
+    const field = { el, x, y, w, h, size: d.size ?? 22, ax, ay, dx, dy };
     this.fields.push(field);
     this.placeFields();
     const rt = this;
@@ -1251,7 +1316,9 @@ export class Runtime {
   private uiNode(anchor: Anchor, dx = 0, dy = 0): Node {
     const n = this.child(this.hud, 'ui');
     const [ax, ay] = ANCHORS[anchor];
-    n.setPosition((ax * this.def.screen.width) / 2 + dx, (ay * this.def.screen.height) / 2 + dy, 0);
+    const edge = this.anchored(ax, ay);
+    n.setPosition(edge.x + dx, edge.y + dy, 0);
+    this.placed.push({ node: n, ax, ay, dx, dy });
     // The item grows away from the screen edge it is anchored to.
     n.getComponent(UITransform)!.setAnchorPoint((ax + 1) / 2, (ay + 1) / 2);
     return n;
@@ -1326,8 +1393,10 @@ export class Runtime {
       this.paused = true;
       const shade = this.child(this.hud, 'dialog');
       const g = shade.addComponent(Graphics);
-      g.fillColor = parseColor('#000000b0');
-      g.rect(-width / 2, -height / 2, width, height); g.fill();
+      // The shade covers all that is seen, also when that changes while the dialog is open.
+      const dim = () => { if (!isValid(shade, true)) return; g.clear(); g.fillColor = parseColor('#000000b0'); g.rect(-this.full.width / 2, -this.full.height / 2, this.full.width, this.full.height); g.fill(); };
+      dim();
+      this.onMeasure.push(dim);
       const w = Math.min(width - 48, 440), h = 150 + (d.text ? 44 : 0) + d.buttons.length * 76;
       const font = this.look?.font;
       if (this.look) this.look.panel(this.child(shade, 'panel'), w, h);
@@ -1415,7 +1484,7 @@ export class Runtime {
     this.loops.stopAll();
     for (const m of this.modules) m.end?.();
     for (const a of this.actors) a.kill();
-    this.actors = []; this.tweens = []; this.timers = []; this.hits = []; this.modules = []; this.hudTaps = []; this.look = null; this.dialogText = null; this.setCapture(false); this.controls.dress(null);
+    this.actors = []; this.tweens = []; this.timers = []; this.hits = []; this.modules = []; this.hudTaps = []; this.placed = []; this.onMeasure = []; this.look = null; this.dialogText = null; this.setCapture(false); this.controls.dress(null);
     this.hud.destroyAllChildren();
     for (const f of this.fields) f.el.remove();
     this.fields = [];
@@ -1528,9 +1597,10 @@ export class Runtime {
       c.x += (c.target.x - c.x) * k; c.y += (c.target.y - c.y) * k;
     }
     if (c.bounds) {
-      const hw = this.def.screen.width / 2 / c.zoom, hh = this.def.screen.height / 2 / c.zoom;
-      c.x = Math.max(c.bounds.x + hw, Math.min(c.bounds.x + c.bounds.width - hw, c.x));
-      c.y = Math.max(c.bounds.y + hh, Math.min(c.bounds.y + c.bounds.height - hh, c.y));
+      // All that is seen stays inside the bounds; a world narrower than that is held in the middle.
+      const hw = this.full.width / 2 / c.zoom, hh = this.full.height / 2 / c.zoom, b = c.bounds;
+      c.x = b.width < hw * 2 ? b.x + b.width / 2 : Math.max(b.x + hw, Math.min(b.x + b.width - hw, c.x));
+      c.y = b.height < hh * 2 ? b.y + b.height / 2 : Math.max(b.y + hh, Math.min(b.y + b.height - hh, c.y));
     }
     let sx = 0, sy = 0;
     if (c.shakeLeft > 0) { c.shakeLeft -= rawDt; sx = (Math.random() * 2 - 1) * c.shake; sy = (Math.random() * 2 - 1) * c.shake; }
@@ -1544,6 +1614,7 @@ export class Runtime {
     this.dialogKeys();
     this.tellLeave();
     this.analytics.frame(rawDt, this.sceneName, this.loaded, this.paused);
+    this.measure();
     this.placeFields();
     this.placeTurnHint();
     this.controls.endFrame();

@@ -144,7 +144,7 @@ function create(rt: Runtime, opts: ShooterOpts | undefined) {
       }
 
       // Where bullets may live. Computed each frame because the camera moves.
-      const cam = rt.ctx.camera, hw = rt.def.screen.width / 2 / cam.zoom + MARGIN, hh = rt.def.screen.height / 2 / cam.zoom + MARGIN;
+      const cam = rt.ctx.camera, hw = rt.full.width / 2 / cam.zoom + MARGIN, hh = rt.full.height / 2 / cam.zoom + MARGIN;
       const box = opts?.bounds
         ? { l: opts.bounds.x, r: opts.bounds.x + opts.bounds.width, b: opts.bounds.y, t: opts.bounds.y + opts.bounds.height }
         : { l: cam.x - hw, r: cam.x + hw, b: cam.y - hh, t: cam.y + hh };

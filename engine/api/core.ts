@@ -16,8 +16,19 @@
 
 /** A game is one GameDef. A game file writes `export default defineGame({...})`. */
 export interface GameDef {
-  /** Design resolution and orientation. The engine scales and letterboxes on desktop, tablet and phone. */
-  screen: { width: number; height: number; orientation: 'landscape' | 'portrait' | 'any' };
+  /**
+   * Design resolution and orientation. The engine scales and letterboxes on desktop, tablet and phone.
+   *
+   * `fill: true` lets the picture reach the edges of a screen of another shape instead of leaving black bars:
+   * nothing is stretched, the player simply sees more around the design screen. A phone is longer than 16:9, so a
+   * 540×960 game sees up to 540×1260 there, and up to 720×960 on a tablet (the picture grows to between 4:3 and
+   * 21:9; beyond that the bars come back). The design screen stays in the middle and is always seen whole, so the
+   * game itself is laid out for it as before. What a game with `fill` has to do: draw its background over the whole
+   * of `ctx.screen.full`, and keep everything a player must see or press inside the design screen. Screen-fixed UI
+   * (`ctx.ui`), the on-screen controls and the camera's bounds follow the real edges by themselves and keep out of
+   * notches and home bars. The 3D stage keeps the design screen for now.
+   */
+  screen: { width: number; height: number; orientation: 'landscape' | 'portrait' | 'any'; fill?: boolean };
   /** Assets used by the game, referenced by name. The engine loads them and shows progress. */
   assets: AssetList;
   /** Actions used by the game. A game knows action names only, never physical keys. */
@@ -102,7 +113,17 @@ export interface Ctx {
   readonly camera: Camera;
   readonly time: Time;
   readonly random: Random;
-  readonly screen: { readonly width: number; readonly height: number };
+  readonly screen: {
+    readonly width: number; readonly height: number;
+    /**
+     * What the player sees just now, in the same pixels as the design screen and round the same middle: the
+     * design size, or more in one direction in a game with `screen.fill` on a screen of another shape. It changes
+     * when the window does, so read it when you place things, not once at the start.
+     */
+    readonly full: { readonly width: number; readonly height: number };
+    /** How much of each edge of `full` a notch, rounded corners or a home bar take, in the same pixels. All 0 without `screen.fill`: the picture then already keeps out of them. */
+    readonly safe: { readonly top: number; readonly right: number; readonly bottom: number; readonly left: number };
+  };
   /** Switch to another scene. */
   goto(scene: string, data?: unknown): void;
   /** Read a JSON entry of assets.data. */
