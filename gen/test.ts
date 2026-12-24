@@ -521,3 +521,83 @@ test('a creator with an own markup pays by it; without one the site markup appli
   await w.make('Stack boxes as high as you can');
   assert.equal(before - (await w.balance()), 80_000);
 });
+
+test('online: the worker reaches the database and the game folders over HTTP, and a fresh container goes on where the last one stopped', async () => {
+  const { createServer } = await import('node:http');
+  const { genApi, studioFrom } = await import('./api.ts');
+  const { folders, remoteBuilds, remoteDb, remoteStore } = await import('./remote.ts');
+  const db = openLocal(':memory:');
+  await seed(db, { demo: true });
+  // What a bucket is online: keys and bytes.
+  const kept = new Map<string, Uint8Array>(), built = new Map<string, number>(), live = new Map<string, string>();
+  const files = {
+    get: async (key: string) => kept.get(key) ?? null,
+    put: async (key: string, bytes: Uint8Array) => { kept.set(key, bytes); },
+    delete: async (key: string) => { kept.delete(key); },
+    list: async (prefix: string) => [...kept].filter(([k]) => k.startsWith(prefix)).map(([k, v]) => ({ path: k, bytes: v.length })),
+  };
+  const builds = { put: async (game: string, version: string, path: string, bytes: Uint8Array) => { built.set(`${game}/${version}/${path}`, bytes.length); }, publish: async (game: string, version: string) => { live.set(game, version); } };
+  const secret = 'a-secret-of-enough-length-0123';
+  const server = createServer(async (req, res) => {
+    const chunks: Buffer[] = [];
+    for await (const c of req) chunks.push(c as Buffer);
+    const body = req.method === 'GET' || req.method === 'HEAD' ? undefined : Buffer.concat(chunks);
+    const headers = new Headers();
+    for (const [k, v] of Object.entries(req.headers)) if (typeof v === 'string') headers.set(k, v);
+    const out = await genApi(new Request('http://gen.test' + req.url, { method: req.method, headers, body }), req.url!.split('?')[0], { db, files, builds, secret });
+    res.writeHead(out.status, Object.fromEntries(out.headers)).end(Buffer.from(await out.arrayBuffer()));
+  });
+  await new Promise<void>((done) => server.listen(0, '127.0.0.1', done));
+  after(() => server.close());
+  const base = `http://127.0.0.1:${(server.address() as { port: number }).port}`;
+
+  // Without the secret nothing is given.
+  assert.equal((await fetch(base + '/sql', { method: 'POST', body: JSON.stringify({ mode: 'all', sql: 'select 1', params: [] }) })).status, 401);
+  await assert.rejects(remoteDb(base, 'a-wrong-secret-of-enough-length').all('select 1'));
+
+  // The site reads the game folders from the bucket and wakes the worker when a job may be waiting.
+  let wakes = 0;
+  const deps: Deps = { db, devLogin: true, ...studioFrom(files), wake: () => { wakes++; } };
+  const call = async (method: string, path: string, body?: unknown, cookie?: string) => {
+    const res = await handle(new Request('http://site.test' + path, { method, body: body === undefined ? undefined : JSON.stringify(body),
+      headers: { ...(body === undefined ? {} : { 'content-type': 'application/json' }), ...(cookie ? { cookie } : {}) } }), deps);
+    return { status: res.status, body: (await res.json()) as any };
+  };
+  const creator = (await handle(new Request('http://site.test/api/auth/dev-login', { method: 'POST', body: JSON.stringify({ email: 'nova@dev.local' }), headers: { 'content-type': 'application/json' } }), deps)).headers.get('set-cookie')!.split(';')[0];
+
+  // One container: its own disk, everything else over HTTP.
+  const container = () => {
+    mkdirSync(join(root, '.data'), { recursive: true });
+    const studio = mkdtempSync(join(root, '.data', 'gen-test-'));
+    after(() => rmSync(studio, { recursive: true, force: true }));
+    const far = folders(remoteStore(base, secret), studio), out = remoteBuilds(base, secret);
+    const worker = startWorker({ db: remoteDb(base, secret), root, models: { text: fakeModels().text }, studio, countdownMs: 0, log: () => {}, open: far.open, keep: far.keep,
+      build: async (id) => { const v = 'b' + built.size; await out.put(id, v, 'index.html', new Uint8Array([1, 2, 3])); await out.publish(id, v); return { ok: true, log: 'built' }; } });
+    return { worker, studio };
+  };
+
+  const made = await call('POST', '/api/studio/games', { idea: 'Catch falling stars with a basket', category: 'arcade', orientation: 'portrait' }, creator);
+  assert.equal(made.status, 201);
+  assert.equal(wakes, 1);
+  const one = container();
+  assert.equal(await one.worker.once(), true);
+  const id = made.body.id as string;
+  assert.equal((await call('GET', `/api/studio/jobs/${made.body.job}`, undefined, creator)).body.job.status, 'done');
+  assert.ok(kept.has(`studio/${id}/main.ts`));
+  assert.ok(kept.has(`studio/${id}/.gen/plan.json`));
+  assert.equal(built.get(`${id}/${live.get(id)}/index.html`), 3);
+  // The site shows the folder from the bucket.
+  const tree = (await call('GET', `/api/studio/games/${id}/tree`, undefined, creator)).body.files as { path: string }[];
+  assert.ok(tree.some((f) => f.path === 'main.ts'));
+
+  // A change request is carried out by another container, which starts with an empty disk.
+  const before = live.get(id);
+  assert.equal((await call('POST', `/api/studio/games/${id}/edit`, { ask: 'Make the basket twice as wide' }, creator)).body.version, 2);
+  assert.equal(wakes, 2);
+  const two = container();
+  assert.equal(existsSync(join(two.studio, id)), false);
+  assert.equal(await two.worker.once(), true);
+  assert.ok(existsSync(join(two.studio, id, 'main.ts')));
+  assert.notEqual(live.get(id), before);
+  assert.equal((await db.get(`select count(*) as n from versions where game_id = ?`, id))!.n, 2);
+});

@@ -13,6 +13,11 @@ export interface Deps {
   accounts?: { url: string; key: string };
   /** E-mail addresses that are super admins from their first sign-in on. Defaults to the list in config.ts. */
   superAdmins?: string[];
+  /**
+   * Called after a request that may have left a job for the generation worker. Online the worker sleeps while
+   * there is nothing to do; this wakes it. It must return quickly and may be called when there is no job.
+   */
+  wake?: () => Promise<void> | void;
   /** Development only: sign in by e-mail alone, without the account system. Never set in production. */
   devLogin?: boolean;
   /** Two-letter country of the caller, when the platform knows it. */
@@ -262,7 +267,11 @@ function redoOf(step: unknown): { kind: string; name: string; use: number | null
 
 export async function handle(req: Request, deps: Deps): Promise<Response> {
   try {
-    return await route(req, deps);
+    const res = await route(req, deps);
+    if (deps.wake && req.method === 'POST' && res.ok && /^\/api\/(studio|admin\/jobs)(\/|$)/.test(new URL(req.url).pathname)) {
+      try { await deps.wake(); } catch (e) { console.error('[gen] wake failed:', e instanceof Error ? e.message : e); }
+    }
+    return res;
   } catch (e) {
     if (e instanceof Fail) return json({ error: e.code, message: e.message }, e.status);
     console.error('[api]', e);

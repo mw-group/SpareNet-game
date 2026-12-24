@@ -34,7 +34,14 @@ export const KEY_FILES = {
   openai: process.env.GAME_OPENAI_KEY_FILE ?? join(homedir(), 'keys', 'game-openai.key'),
 };
 
+/**
+ * The hosted worker holds no keys: it is given the addresses of a relay (ANTHROPIC_BASE_URL, OPENAI_BASE_URL)
+ * that adds the real key on the way out. With such an address set the key file is not read.
+ */
+const RELAY: Record<string, string | undefined> = { [KEY_FILES.anthropic]: process.env.ANTHROPIC_BASE_URL, [KEY_FILES.openai]: process.env.OPENAI_BASE_URL };
+const hasKey = (file: string) => !!RELAY[file] || existsSync(file);
 const keyOf = (file: string): string => {
+  if (RELAY[file]) return 'set-by-the-relay';
   const key = existsSync(file) ? readFileSync(file, 'utf8').trim() : '';
   if (!key) throw new Error(`the key file is missing or empty: ${file}`);
   return key;
@@ -44,7 +51,7 @@ const keyOf = (file: string): string => {
 export async function anthropicText(keyFile = KEY_FILES.anthropic): Promise<Models['text']> {
   const { default: Anthropic } = await import('@anthropic-ai/sdk');
   const workspace = process.env.ANTHROPIC_WORKSPACE_ID;
-  const client = new Anthropic({ apiKey: keyOf(keyFile), ...(workspace ? { defaultHeaders: { 'anthropic-workspace-id': workspace } } : {}) });
+  const client = new Anthropic({ apiKey: keyOf(keyFile), ...(RELAY[keyFile] ? { baseURL: RELAY[keyFile] } : {}), ...(workspace ? { defaultHeaders: { 'anthropic-workspace-id': workspace } } : {}) });
   return async (req) => {
     const message = await client.beta.messages.stream({
       model: req.model,
@@ -80,7 +87,7 @@ export function imageSize(width: number, height: number): string {
 export function openaiImage(keyFile = KEY_FILES.openai): NonNullable<Models['image']> {
   const key = keyOf(keyFile);
   return async (req) => {
-    const res = await fetch('https://api.openai.com/v1/images/generations', {
+    const res = await fetch(`${(RELAY[keyFile] ?? 'https://api.openai.com/v1').replace(/\/+$/, '')}/images/generations`, {
       method: 'POST',
       headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
       body: JSON.stringify({
@@ -113,6 +120,6 @@ export function openaiImage(keyFile = KEY_FILES.openai): NonNullable<Models['ima
 
 /** The real providers, as far as their key files exist. Null when not even the text key is there. */
 export async function realModels(): Promise<Models | null> {
-  if (!existsSync(KEY_FILES.anthropic)) return null;
-  return { text: await anthropicText(), ...(existsSync(KEY_FILES.openai) ? { image: openaiImage() } : {}) };
+  if (!hasKey(KEY_FILES.anthropic)) return null;
+  return { text: await anthropicText(), ...(hasKey(KEY_FILES.openai) ? { image: openaiImage() } : {}) };
 }

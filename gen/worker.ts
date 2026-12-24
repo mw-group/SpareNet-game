@@ -24,6 +24,12 @@ export interface WorkerOptions {
   studio?: string;
   /** Builds a game folder into the place the site plays it from. Default: tools/build.mjs into <root>/dist/<id>. */
   build?: (id: string, dir: string) => Promise<{ ok: boolean; log: string }>;
+  /** Called before a job touches a game's folder: where the folders are kept elsewhere, this fetches the game's. */
+  open?: (gameId: string) => Promise<void>;
+  /** Called whenever a job wrote into a game's folder and when it ends: where the folders are kept elsewhere, this stores the changes. */
+  keep?: (gameId: string) => Promise<void>;
+  /** True once the program was told to end: the job that runs stops at its next model call and ends as interrupted. */
+  halted?: () => boolean;
   /** Minutes one job may take. */
   maxMinutes?: number;
   /** How long the next part of a generation is announced before it starts by itself, in milliseconds. Default 5000. */
@@ -67,6 +73,9 @@ export function startWorker(o: WorkerOptions) {
     const game = await db.get(`select category, orientation from games where id = ?`, job.game_id);
     const version = Number(newest?.version ?? 1), words = String(asked?.body ?? '');
     const dir = join(studio, job.game_id), backup = join(studio, '.undo', `${job.game_id}-${job.id}`);
+    await o.open?.(job.game_id);
+    // Storing must never stop a run: a fault is logged and the next call stores what this one missed.
+    const keep = () => o.keep?.(job.game_id).catch((e) => log(`job ${job.id}: storing the game folder failed: ${(e as Error).message}`));
     const file = <T,>(name: string, or: T): T => { try { return existsSync(join(dir, '.gen', name)) ? (JSON.parse(readFileSync(join(dir, '.gen', name), 'utf8')) as T) : or; } catch { return or; } };
     const put = (name: string, value: unknown) => { mkdirSync(join(dir, '.gen'), { recursive: true }); writeFileSync(join(dir, '.gen', name), JSON.stringify(value) + '\n'); };
 
@@ -120,6 +129,8 @@ export function startWorker(o: WorkerOptions) {
         const at = now();
         later(async () => {
           await db.run(`update jobs set step = ?, updated_at = ? where id = ?`, n.step, at, job.id);
+          // The files a step wrote are stored before its note, so that the board finds what the note speaks of.
+          await keep();
           await db.run(`insert into job_events(job_id, step, code, data, at) values (?, ?, ?, ?, ?)`, job.id, n.step, n.code, JSON.stringify(n.data ?? {}), at);
         });
       },
@@ -130,6 +141,7 @@ export function startWorker(o: WorkerOptions) {
       },
       reserve(micro) {
         const would = spent + reserved + micro;
+        if (o.halted?.()) throw new Stop('service', 'interrupted: the worker was told to end');
         if (Date.now() > deadline) throw new Stop('time');
         if (would > runLimit) throw new Stop('limit');
         if (before + would > totalLimit) throw new Stop('total');
@@ -233,6 +245,7 @@ export function startWorker(o: WorkerOptions) {
       log(`job ${job.id} (${job.kind} ${job.game_id}) done, cost $${(spent / 1e6).toFixed(4)}`);
     }
     rmSync(backup, { recursive: true, force: true });
+    await keep();
   }
 
   /**
