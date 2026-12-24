@@ -1,0 +1,134 @@
+{
+ "en": {
+  "goal": "An old shop, forty-eight drawers, not one label. You decide where things go. Then find them again when somebody asks.",
+  "steps": [
+   "In the morning put each new thing into any empty drawer. Drag it, or tap the drawer.",
+   "Open the shop. A customer says a name, a use, how it looks or whose it always was. Open the right drawer.",
+   "First try 15 coins, second 12, after that 6. Every wrong drawer makes the incense stick shorter; when it is burnt down the customer leaves.",
+   "Make the sum of the day and tomorrow brings new things. If not, you still get half your wages, and the same day comes again."
+  ],
+  "controls": [
+   {
+    "input": "Tap a drawer",
+    "does": "Open it, or put the thing away"
+   },
+   {
+    "input": "Drag a thing",
+    "does": "Into an empty drawer"
+   },
+   {
+    "input": "Tap a new thing again in the morning",
+    "does": "Take it back out"
+   },
+   {
+    "input": "Arrows and Space",
+    "does": "Choose a drawer, open it"
+   },
+   {
+    "input": "Tab",
+    "does": "Next thing in your hand"
+   },
+   {
+    "input": "Esc or P",
+    "does": "Pause"
+   },
+   {
+    "input": "Gamepad",
+    "does": "Stick chooses, A opens, X next thing, Start pauses"
+   }
+  ],
+  "tips": [
+   "Every drawer front is different, and each row sounds different. Use both.",
+   "Read the two lines on the card before you close the drawer. Customers will say just that.",
+   "From the ninth day on you can swap three pairs of drawers each night."
+  ]
+ },
+ "ja": {
+  "goal": "古い店に、ひきだしが四十八。札は一枚もない。どこにしまうかは、あなたしだい。お客が来たら、そこから見つけだそう。",
+  "steps": [
+   "朝、とどいた品を、あいているひきだしへ。ひっぱっても、ひきだしを押してもいい。",
+   "店をあけると、お客が名前・使いみち・見ため・だれのものだったかでたずねる。ここだと思うひきだしをあける。",
+   "一回目で15、二回目で12、あとは6。まちがえるたびに線香が短くなり、燃えつきるとお客は帰ってしまう。",
+   "その日のめやすに届けば、つぎの日に新しい品が来る。届かなくてもお給金は半分もらえて、おなじ日をもう一度。"
+  ],
+  "controls": [
+   {
+    "input": "ひきだしを押す",
+    "does": "あける・しまう"
+   },
+   {
+    "input": "品をひっぱる",
+    "does": "あいているひきだしへ"
+   },
+   {
+    "input": "朝、しまった品をもう一度押す",
+    "does": "取りだす"
+   },
+   {
+    "input": "矢印・スペース",
+    "does": "えらぶ・あける"
+   },
+   {
+    "input": "Tab",
+    "does": "つぎの品"
+   },
+   {
+    "input": "Esc・P",
+    "does": "一時停止"
+   },
+   {
+    "input": "ゲームパッド",
+    "does": "スティックでえらぶ、Aであける、Xでつぎの品、Startで一時停止"
+   }
+  ],
+  "tips": [
+   "ひきだしの顔は、ひとつずつちがう。音も段ごとにちがう。",
+   "しまう前に、カードの二行を読んでおこう。お客はそのとおりに言う。",
+   "九日目からは、夜に三回まで場所をとりかえられる。"
+  ]
+ },
+ "zh": {
+  "goal": "一家老铺子，四十八个抽屉，一张标签都没有。东西放哪儿你说了算，客人来要的时候，你得找得着。",
+  "steps": [
+   "早上来了新货，拖进随便哪个空抽屉，或者直接点抽屉。",
+   "开门后，客人会说名字、用处、样子，或者从前是谁用的。你觉得在哪格，就开哪格。",
+   "一次开对 15 个铜板，第二次 12，再多 6。开错一次香就短一截，烧完了客人就走。",
+   "收够当天的数，明天来新货。不够也有一半工钱，这一天再开一次。"
+  ],
+  "controls": [
+   {
+    "input": "点抽屉",
+    "does": "打开，或者放进去"
+   },
+   {
+    "input": "拖东西",
+    "does": "放进空抽屉"
+   },
+   {
+    "input": "早上再点一下刚放的",
+    "does": "拿出来"
+   },
+   {
+    "input": "方向键、空格",
+    "does": "选格子、打开"
+   },
+   {
+    "input": "Tab",
+    "does": "换手上的东西"
+   },
+   {
+    "input": "Esc 或 P",
+    "does": "暂停"
+   },
+   {
+    "input": "手柄",
+    "does": "摇杆选，A 开，X 换东西，Start 暂停"
+   }
+  ],
+  "tips": [
+   "每个抽屉的脸都不一样，每一排的声音也不一样，都能帮你记。",
+   "关上以前看看卡片上那两句，客人就会那么说。",
+   "第九天起，每晚能换三次位置。"
+  ]
+ }
+}

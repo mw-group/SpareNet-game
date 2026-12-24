@@ -1,0 +1,47 @@
+{
+ "title": {
+  "from": "kaiseitokumin",
+  "to": "fonts/title.ttf",
+  "weight": 800,
+  "files": [
+   "words.ts",
+   "goods.ts"
+  ]
+ },
+ "title-zh": {
+  "from": "mashanzheng",
+  "to": "fonts/title-zh.ttf",
+  "files": [
+   "words.ts",
+   "goods.ts"
+  ]
+ },
+ "text": {
+  "from": "kaiseitokumin",
+  "to": "fonts/text.ttf",
+  "weight": 700,
+  "files": [
+   "words.ts",
+   "goods.ts",
+   "main.ts",
+   "play.ts"
+  ]
+ },
+ "text-zh": {
+  "from": "notoserifsc",
+  "to": "fonts/text-zh.ttf",
+  "weight": 800,
+  "files": [
+   "words.ts",
+   "goods.ts",
+   "main.ts",
+   "play.ts"
+  ]
+ },
+ "num": {
+  "from": "kaiseitokumin",
+  "to": "fonts/num.ttf",
+  "weight": 800,
+  "text": "0123456789+-/\u00b7"
+ }
+}

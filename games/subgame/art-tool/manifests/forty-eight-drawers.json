@@ -1,0 +1,1544 @@
+{
+ "style": "Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+ "items": [
+  {
+   "name": "it-scissors",
+   "file": "assets/img/it-scissors.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "scissors (two blades, two rings). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-thread",
+   "file": "assets/img/it-thread.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "cotton thread (white, wound on a wooden reel). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-candle",
+   "file": "assets/img/it-candle.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "candles (white wax with a little tail on top). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-thimble",
+   "file": "assets/img/it-thimble.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "thimble (a tiny hat, full of dimples). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-twine",
+   "file": "assets/img/it-twine.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "hemp twine (brown, rough, smells of grass). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-soap",
+   "file": "assets/img/it-soap.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "soap (a slippery yellow block). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-pencil",
+   "file": "assets/img/it-pencil.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "pencils (green sticks with a black heart). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-tongs",
+   "file": "assets/img/it-tongs.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "fire tongs (two long iron legs). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-sugar",
+   "file": "assets/img/it-sugar.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "sugar jar (a glass with a lid, white inside). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-button",
+   "file": "assets/img/it-button.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "buttons (round, flat, four holes). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-hook",
+   "file": "assets/img/it-hook.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "fish hooks (small, bent, and it bites). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-torch",
+   "file": "assets/img/it-torch.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "flashlight (a silver tube with a glass eye). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-kite",
+   "file": "assets/img/it-kite.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "kite line (red, thin, wound on a cross). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-plaster",
+   "file": "assets/img/it-plaster.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "plasters (a brown square with a strong smell). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-elastic",
+   "file": "assets/img/it-elastic.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "elastic (a white band, longer when you pull). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-lock",
+   "file": "assets/img/it-lock.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "padlock (iron, heavy, with a bow on top). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-bell",
+   "file": "assets/img/it-bell.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "little bell (gold, round, with a slit). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-brush",
+   "file": "assets/img/it-brush.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "writing brush (bamboo with a soft black tip). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-coarse",
+   "file": "assets/img/it-coarse.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "coarse salt (white, in lumps like gravel). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-fine",
+   "file": "assets/img/it-fine.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "fine salt (white as snow, runs through your fingers). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-polish",
+   "file": "assets/img/it-polish.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "shoe polish (a flat tin, black inside). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-lens",
+   "file": "assets/img/it-lens.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "magnifying glass (round glass on a handle). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-strainer",
+   "file": "assets/img/it-strainer.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "tea strainer (a tiny net on a hoop). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-letter",
+   "file": "assets/img/it-letter.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "envelopes (thin, folded, with a flap). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-needles",
+   "file": "assets/img/it-needles.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "knitting needles (two long sticks with round heads). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-cotton",
+   "file": "assets/img/it-cotton.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "cotton wool (a cloud in a paper bag). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-tape",
+   "file": "assets/img/it-tape.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "tape measure (a yellow tongue in a round case). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-glue",
+   "file": "assets/img/it-glue.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "glue (a small bottle with a sticky neck). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-seeds",
+   "file": "assets/img/it-seeds.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "flower seeds (a paper bag that rattles, a daisy on it). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-key",
+   "file": "assets/img/it-key.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "brass key (yellow metal with teeth). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-ribbon",
+   "file": "assets/img/it-ribbon.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "red hair cord (red, soft, tied in a bow). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-harp",
+   "file": "assets/img/it-harp.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "harmonica (silver, with a row of little windows). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-cork",
+   "file": "assets/img/it-cork.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "corks (light brown, floats on water). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-sand",
+   "file": "assets/img/it-sand.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "sandpaper (paper that scratches). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-wick",
+   "file": "assets/img/it-wick.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "lamp wick (a flat woven band, black at one end). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-fan",
+   "file": "assets/img/it-fan.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "folding fan (opens like a tail, blue waves on it). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-sachet",
+   "file": "assets/img/it-sachet.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "scented bag (a tiny pillow, violet, smells of june). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-screw",
+   "file": "assets/img/it-screw.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "screws (metal, pointed, with a winding path). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-whistle",
+   "file": "assets/img/it-whistle.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "whistle (a snail with a mouthpiece, on a cord). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-inkpad",
+   "file": "assets/img/it-inkpad.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "ink pad (a small pot of bright red). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-pins",
+   "file": "assets/img/it-pins.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "safety pins (a bent wire that shuts its own mouth). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-marble",
+   "file": "assets/img/it-marble.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "marbles (glass balls with a swirl inside). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-oilpaper",
+   "file": "assets/img/it-oilpaper.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "oiled paper (yellow sheets the light shines through). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-comb",
+   "file": "assets/img/it-comb.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "comb (a half moon with many teeth). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-ring",
+   "file": "assets/img/it-ring.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "curtain hooks (little brass question marks). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-cushion",
+   "file": "assets/img/it-cushion.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "pincushion (a red tomato full of stings). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-frame",
+   "file": "assets/img/it-frame.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "picture frame (dark wood around nothing). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "it-box",
+   "file": "assets/img/it-box.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "an empty box (a lid, a blue band, and air). One single object, easy to know at the size of a thumb nail, no hands, no box. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "face-0",
+   "file": "assets/img/face-0.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 0 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-1",
+   "file": "assets/img/face-1.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 1 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-2",
+   "file": "assets/img/face-2.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 2 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-3",
+   "file": "assets/img/face-3.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 3 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-4",
+   "file": "assets/img/face-4.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 4 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-5",
+   "file": "assets/img/face-5.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 5 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-6",
+   "file": "assets/img/face-6.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 6 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-7",
+   "file": "assets/img/face-7.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 7 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-8",
+   "file": "assets/img/face-8.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 8 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-9",
+   "file": "assets/img/face-9.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 9 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-10",
+   "file": "assets/img/face-10.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 10 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-11",
+   "file": "assets/img/face-11.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 11 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-12",
+   "file": "assets/img/face-12.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 12 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-13",
+   "file": "assets/img/face-13.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 13 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-14",
+   "file": "assets/img/face-14.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 14 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-15",
+   "file": "assets/img/face-15.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 15 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-16",
+   "file": "assets/img/face-16.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 16 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-17",
+   "file": "assets/img/face-17.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 17 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-18",
+   "file": "assets/img/face-18.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 18 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-19",
+   "file": "assets/img/face-19.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 19 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-20",
+   "file": "assets/img/face-20.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 20 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-21",
+   "file": "assets/img/face-21.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 21 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-22",
+   "file": "assets/img/face-22.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 22 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-23",
+   "file": "assets/img/face-23.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 23 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-24",
+   "file": "assets/img/face-24.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 24 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-25",
+   "file": "assets/img/face-25.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 25 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-26",
+   "file": "assets/img/face-26.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 26 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-27",
+   "file": "assets/img/face-27.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 27 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-28",
+   "file": "assets/img/face-28.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 28 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-29",
+   "file": "assets/img/face-29.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 29 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-30",
+   "file": "assets/img/face-30.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 30 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-31",
+   "file": "assets/img/face-31.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 31 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-32",
+   "file": "assets/img/face-32.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 32 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-33",
+   "file": "assets/img/face-33.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 33 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-34",
+   "file": "assets/img/face-34.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 34 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-35",
+   "file": "assets/img/face-35.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 35 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-36",
+   "file": "assets/img/face-36.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 36 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-37",
+   "file": "assets/img/face-37.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 37 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-38",
+   "file": "assets/img/face-38.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 38 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-39",
+   "file": "assets/img/face-39.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 39 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-40",
+   "file": "assets/img/face-40.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 40 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-41",
+   "file": "assets/img/face-41.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 41 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-42",
+   "file": "assets/img/face-42.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 42 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-43",
+   "file": "assets/img/face-43.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 43 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-44",
+   "file": "assets/img/face-44.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 44 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-45",
+   "file": "assets/img/face-45.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 45 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-46",
+   "file": "assets/img/face-46.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 46 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "face-47",
+   "file": "assets/img/face-47.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "Front of one small old wooden drawer, number 47 of 48. All have the same size and shape, but each has its own handle, its own tone of wood and one small mark (a scratch, a burn, a stain of ink, a carved sign), so that people can remember it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "hole",
+   "file": "assets/img/hole.png",
+   "size": [
+    78,
+    80
+   ],
+   "prompt": "The dark inside of an open drawer seen from above. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "lip",
+   "file": "assets/img/lip.png",
+   "size": [
+    78,
+    26
+   ],
+   "prompt": "The lower front edge of an opened drawer with a small dark pull. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "label",
+   "file": "assets/img/label.png",
+   "size": [
+    44,
+    44
+   ],
+   "prompt": "A small white paper label with a red border, empty. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "glow",
+   "file": "assets/img/glow.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A soft round golden light. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-dock",
+   "file": "assets/img/who-dock.png",
+   "size": [
+    130,
+    164
+   ],
+   "prompt": "an old dock worker with a straw hat and a grey beard, blue shirt, from the front, head and shoulders down to the counter, calm, waiting. Only this figure. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-dock-glad",
+   "file": "assets/img/who-dock-glad.png",
+   "size": [
+    130,
+    164
+   ],
+   "prompt": "an old dock worker with a straw hat and a grey beard, blue shirt, the same figure, place and size as in the calm picture, now laughing with closed eyes. Head and shoulders, only this figure. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-tailor",
+   "file": "assets/img/who-tailor.png",
+   "size": [
+    130,
+    164
+   ],
+   "prompt": "a tailor, hair in a bun with a needle through it, dark red dress, measuring tape round the neck, from the front, head and shoulders down to the counter, calm, waiting. Only this figure. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-tailor-glad",
+   "file": "assets/img/who-tailor-glad.png",
+   "size": [
+    130,
+    164
+   ],
+   "prompt": "a tailor, hair in a bun with a needle through it, dark red dress, measuring tape round the neck, the same figure, place and size as in the calm picture, now laughing with closed eyes. Head and shoulders, only this figure. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-twins",
+   "file": "assets/img/who-twins.png",
+   "size": [
+    130,
+    164
+   ],
+   "prompt": "twin children side by side, one in green, one in orange, from the front, head and shoulders down to the counter, calm, waiting. Only this figure. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-twins-glad",
+   "file": "assets/img/who-twins-glad.png",
+   "size": [
+    130,
+    164
+   ],
+   "prompt": "twin children side by side, one in green, one in orange, the same figure, place and size as in the calm picture, now laughing with closed eyes. Head and shoulders, only this figure. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-teacher",
+   "file": "assets/img/who-teacher.png",
+   "size": [
+    130,
+    164
+   ],
+   "prompt": "an old thin teacher, round glasses, grey hair at the sides, a green pencil behind the ear, from the front, head and shoulders down to the counter, calm, waiting. Only this figure. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-teacher-glad",
+   "file": "assets/img/who-teacher-glad.png",
+   "size": [
+    130,
+    164
+   ],
+   "prompt": "an old thin teacher, round glasses, grey hair at the sides, a green pencil behind the ear, the same figure, place and size as in the calm picture, now laughing with closed eyes. Head and shoulders, only this figure. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-landlord",
+   "file": "assets/img/who-landlord.png",
+   "size": [
+    130,
+    164
+   ],
+   "prompt": "a landlord with a flat grey cap of hair, thick moustache, violet jacket, from the front, head and shoulders down to the counter, calm, waiting. Only this figure. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-landlord-glad",
+   "file": "assets/img/who-landlord-glad.png",
+   "size": [
+    130,
+    164
+   ],
+   "prompt": "a landlord with a flat grey cap of hair, thick moustache, violet jacket, the same figure, place and size as in the calm picture, now laughing with closed eyes. Head and shoulders, only this figure. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-flower",
+   "file": "assets/img/who-flower.png",
+   "size": [
+    130,
+    164
+   ],
+   "prompt": "a flower girl with two plaits and a white daisy in her hair, ochre dress, from the front, head and shoulders down to the counter, calm, waiting. Only this figure. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-flower-glad",
+   "file": "assets/img/who-flower-glad.png",
+   "size": [
+    130,
+    164
+   ],
+   "prompt": "a flower girl with two plaits and a white daisy in her hair, ochre dress, the same figure, place and size as in the calm picture, now laughing with closed eyes. Head and shoulders, only this figure. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-cobbler",
+   "file": "assets/img/who-cobbler.png",
+   "size": [
+    130,
+    164
+   ],
+   "prompt": "a cobbler with a grey cap, a black beard and a brown leather apron, from the front, head and shoulders down to the counter, calm, waiting. Only this figure. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-cobbler-glad",
+   "file": "assets/img/who-cobbler-glad.png",
+   "size": [
+    130,
+    164
+   ],
+   "prompt": "a cobbler with a grey cap, a black beard and a brown leather apron, the same figure, place and size as in the calm picture, now laughing with closed eyes. Head and shoulders, only this figure. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-post",
+   "file": "assets/img/who-post.png",
+   "size": [
+    130,
+    164
+   ],
+   "prompt": "a young postman, green cap with a brass badge, green uniform, brown strap across the chest, from the front, head and shoulders down to the counter, calm, waiting. Only this figure. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-post-glad",
+   "file": "assets/img/who-post-glad.png",
+   "size": [
+    130,
+    164
+   ],
+   "prompt": "a young postman, green cap with a brass badge, green uniform, brown strap across the chest, the same figure, place and size as in the calm picture, now laughing with closed eyes. Head and shoulders, only this figure. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-cook",
+   "file": "assets/img/who-cook.png",
+   "size": [
+    130,
+    164
+   ],
+   "prompt": "a cheerful man with a red headband and a white shirt, from the front, head and shoulders down to the counter, calm, waiting. Only this figure. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-cook-glad",
+   "file": "assets/img/who-cook-glad.png",
+   "size": [
+    130,
+    164
+   ],
+   "prompt": "a cheerful man with a red headband and a white shirt, the same figure, place and size as in the calm picture, now laughing with closed eyes. Head and shoulders, only this figure. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-keeper",
+   "file": "assets/img/who-keeper.png",
+   "size": [
+    130,
+    164
+   ],
+   "prompt": "a very old shopkeeper, bald, long white beard, dark brown robe, from the front, head and shoulders down to the counter, calm, waiting. Only this figure. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-keeper-glad",
+   "file": "assets/img/who-keeper-glad.png",
+   "size": [
+    130,
+    164
+   ],
+   "prompt": "a very old shopkeeper, bald, long white beard, dark brown robe, the same figure, place and size as in the calm picture, now laughing with closed eyes. Head and shoulders, only this figure. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "shop",
+   "file": "assets/img/shop.png",
+   "size": [
+    1280,
+    600
+   ],
+   "prompt": "Inside of an old general store seen from the front, warm lamp light. Left third: a plain plastered wall above a wooden counter. Right two thirds: a big dark wooden cabinet, empty, with room for eight times six drawers. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "window",
+   "file": "assets/img/window.png",
+   "size": [
+    150,
+    118
+   ],
+   "prompt": "A wooden window frame with four panes, the panes see-through. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "sky-0",
+   "file": "assets/img/sky-0.png",
+   "size": [
+    136,
+    104
+   ],
+   "prompt": "The sky over low roofs in the morning. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "sky-1",
+   "file": "assets/img/sky-1.png",
+   "size": [
+    136,
+    104
+   ],
+   "prompt": "The same sky at noon. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "sky-2",
+   "file": "assets/img/sky-2.png",
+   "size": [
+    136,
+    104
+   ],
+   "prompt": "The same sky in the afternoon. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "sky-3",
+   "file": "assets/img/sky-3.png",
+   "size": [
+    136,
+    104
+   ],
+   "prompt": "The same sky at sunset. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "sky-4",
+   "file": "assets/img/sky-4.png",
+   "size": [
+    136,
+    104
+   ],
+   "prompt": "The same sky at dusk. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "sky-5",
+   "file": "assets/img/sky-5.png",
+   "size": [
+    136,
+    104
+   ],
+   "prompt": "The same sky at night with a moon. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "rain",
+   "file": "assets/img/rain.png",
+   "size": [
+    136,
+    104
+   ],
+   "prompt": "Thin slanted lines of rain, see-through. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "street",
+   "file": "assets/img/street.png",
+   "size": [
+    1280,
+    600
+   ],
+   "prompt": "The front of the shop in the evening from the street: a wide open door, behind it the wall of drawers in golden light, windows with paper panes left and right, tiled roof, violet sky. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "noren",
+   "file": "assets/img/noren.png",
+   "size": [
+    112,
+    176
+   ],
+   "prompt": "One hanging cloth of a shop curtain, indigo blue, a little faded, nothing on it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "pole",
+   "file": "assets/img/pole.png",
+   "size": [
+    700,
+    16
+   ],
+   "prompt": "A thin horizontal bamboo pole. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "lantern",
+   "file": "assets/img/lantern.png",
+   "size": [
+    80,
+    120
+   ],
+   "prompt": "A round cream coloured paper lantern, lit, nothing on it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "page",
+   "file": "assets/img/page.png",
+   "size": [
+    900,
+    500
+   ],
+   "prompt": "An open old account book seen from above, cream pages with thin red lines, dark leather edge, empty. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "sheet",
+   "file": "assets/img/sheet.png",
+   "size": [
+    78,
+    76
+   ],
+   "prompt": "A leaf of a tear-off calendar, red strip on top, empty. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "sheet-now",
+   "file": "assets/img/sheet-now.png",
+   "size": [
+    78,
+    76
+   ],
+   "prompt": "The same leaf in golden light. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "sheet-off",
+   "file": "assets/img/sheet-off.png",
+   "size": [
+    78,
+    76
+   ],
+   "prompt": "The same leaf, faded. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "seal",
+   "file": "assets/img/seal.png",
+   "size": [
+    52,
+    52
+   ],
+   "prompt": "A small red square stamp with a tick. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "coin",
+   "file": "assets/img/coin.png",
+   "size": [
+    48,
+    48
+   ],
+   "prompt": "An old copper coin with a square hole. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "talk",
+   "file": "assets/img/talk.png",
+   "size": [
+    330,
+    124
+   ],
+   "prompt": "A white speech bubble with an ink border, tail at the bottom, empty. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stick",
+   "file": "assets/img/stick.png",
+   "size": [
+    260,
+    14
+   ],
+   "prompt": "A thin incense stick, lying. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "burn",
+   "file": "assets/img/burn.png",
+   "size": [
+    24,
+    24
+   ],
+   "prompt": "The glowing tip of an incense stick with soft light around it. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "b-pause",
+   "file": "assets/img/b-pause.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A round cream button with two dark bars. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "b-back",
+   "file": "assets/img/b-back.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A round cream button with a dark arrow to the left. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "hand",
+   "file": "assets/img/hand.png",
+   "size": [
+    84,
+    96
+   ],
+   "prompt": "A pointing hand, first finger up. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "wax",
+   "file": "assets/img/wax.png",
+   "size": [
+    92,
+    80
+   ],
+   "prompt": "A yellow block of wax. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "tea",
+   "file": "assets/img/tea.png",
+   "size": [
+    92,
+    80
+   ],
+   "prompt": "A green iron tea pot. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "doorbell",
+   "file": "assets/img/doorbell.png",
+   "size": [
+    92,
+    80
+   ],
+   "prompt": "A brass bell on a curved iron spring. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "label3",
+   "file": "assets/img/label3.png",
+   "size": [
+    92,
+    80
+   ],
+   "prompt": "Three small white paper labels with red borders, fanned out. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "label4",
+   "file": "assets/img/label4.png",
+   "size": [
+    92,
+    80
+   ],
+   "prompt": "Four small wooden tags on a string. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "decor-0",
+   "file": "assets/img/decor-0.png",
+   "size": [
+    300,
+    60
+   ],
+   "prompt": "A short striped awning, red and cream, with a waved lower edge. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "decor-1",
+   "file": "assets/img/decor-1.png",
+   "size": [
+    90,
+    110
+   ],
+   "prompt": "A hanging lamp with a green glass shade. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "decor-2",
+   "file": "assets/img/decor-2.png",
+   "size": [
+    190,
+    60
+   ],
+   "prompt": "A long wooden sign with small carved drawers. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1672,
+    941
+   ],
+   "prompt": "An old wooden shop in warm lamplight. A wall of small wooden drawers, every front a little different; four stand open and show scissors, a candle, a purple scented bag, a brass key. In front a young postman in green scratches his cheek and tries to remember, an old shopkeeper with a long white beard smiles beside him. Wide picture. Style: old picture book, brown ink lines with a thin wash of colour, visible paper grain, warm lamplight from the upper right, colours dark wood brown, honey, cream, indigo and vermilion. No text, no letters, no logo."
+  }
+ ]
+}

@@ -1,0 +1,149 @@
+{
+ "title": "Forty-Eight Drawers",
+ "zh": "四十八个抽屉",
+ "game": "A memory game for one: the player decides where things are kept in a wall of 48 drawers and must find them again when customers describe them. Days of two to four minutes.",
+ "player": "Someone who likes to put things in order in their own way.",
+ "mood": "Warm old wooden shop in lamplight, dry small jokes, nobody is ever angry.",
+ "music": [
+  {
+   "name": "afternoon",
+   "seconds": 60,
+   "what": "An old street in the afternoon, unhurried, a little proud. Must leave room for drawers and short words. Closes without a seam.",
+   "zh": "老街的下午"
+  },
+  {
+   "name": "rain",
+   "seconds": 60,
+   "what": "The same street on a day of rain, heard from inside: drops under the eaves, fewer notes, cosy. Closes without a seam.",
+   "zh": "下雨天，屋檐下"
+  }
+ ],
+ "effects": [
+  {
+   "name": "open0",
+   "seconds": 0.34,
+   "often": "thirty times a day",
+   "what": "A small wooden drawer in row 1 from the top slides out and stops. The six rows go down in pitch like steps, so that the ear helps to remember the place.",
+   "zh": "第 1 排的抽屉拉开"
+  },
+  {
+   "name": "open1",
+   "seconds": 0.34,
+   "often": "thirty times a day",
+   "what": "A small wooden drawer in row 2 from the top slides out and stops. The six rows go down in pitch like steps, so that the ear helps to remember the place.",
+   "zh": "第 2 排的抽屉拉开"
+  },
+  {
+   "name": "open2",
+   "seconds": 0.34,
+   "often": "thirty times a day",
+   "what": "A small wooden drawer in row 3 from the top slides out and stops. The six rows go down in pitch like steps, so that the ear helps to remember the place.",
+   "zh": "第 3 排的抽屉拉开"
+  },
+  {
+   "name": "open3",
+   "seconds": 0.34,
+   "often": "thirty times a day",
+   "what": "A small wooden drawer in row 4 from the top slides out and stops. The six rows go down in pitch like steps, so that the ear helps to remember the place.",
+   "zh": "第 4 排的抽屉拉开"
+  },
+  {
+   "name": "open4",
+   "seconds": 0.34,
+   "often": "thirty times a day",
+   "what": "A small wooden drawer in row 5 from the top slides out and stops. The six rows go down in pitch like steps, so that the ear helps to remember the place.",
+   "zh": "第 5 排的抽屉拉开"
+  },
+  {
+   "name": "open5",
+   "seconds": 0.34,
+   "often": "thirty times a day",
+   "what": "A small wooden drawer in row 6 from the top slides out and stops. The six rows go down in pitch like steps, so that the ear helps to remember the place.",
+   "zh": "第 6 排的抽屉拉开"
+  },
+  {
+   "name": "shut",
+   "seconds": 0.3,
+   "often": "thirty times a day",
+   "what": "A drawer slides back in. Soft, nobody is blamed.",
+   "zh": "抽屉关上"
+  },
+  {
+   "name": "put",
+   "seconds": 0.26,
+   "often": "three times each morning",
+   "what": "A thing is laid into a wooden drawer.",
+   "zh": "放进去"
+  },
+  {
+   "name": "yes",
+   "seconds": 0.8,
+   "often": "fifteen times a day",
+   "what": "That is the one. Firm and glad, the best moment of the game.",
+   "zh": "有了"
+  },
+  {
+   "name": "no",
+   "seconds": 0.2,
+   "often": "seldom",
+   "what": "This drawer is taken. Dull and short.",
+   "zh": "有东西了"
+  },
+  {
+   "name": "door",
+   "seconds": 1,
+   "often": "fifteen times a day",
+   "what": "The shop door opens, a tiny bell over it.",
+   "zh": "有人进门"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.36,
+   "often": "fifteen times a day",
+   "what": "Old copper coins on wood, light.",
+   "zh": "铜板"
+  },
+  {
+   "name": "heel",
+   "seconds": 0.12,
+   "often": "now and then",
+   "what": "A heel taps on the floor once: the customer is about to go. No alarm.",
+   "zh": "鞋跟点地"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "on every button",
+   "what": "A button.",
+   "zh": "按钮"
+  },
+  {
+   "name": "won",
+   "seconds": 2,
+   "often": "once a day",
+   "what": "The day went well, lamps are lit.",
+   "zh": "收够了"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.3,
+   "often": "seldom",
+   "what": "Not enough today. Kind, tomorrow is another day.",
+   "zh": "不够"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.7,
+   "often": "seldom",
+   "what": "Something new for the shop.",
+   "zh": "买下"
+  },
+  {
+   "name": "stamp",
+   "seconds": 0.4,
+   "often": "seldom",
+   "what": "A stamp on paper: not one wrong drawer.",
+   "zh": "盖章"
+  }
+ ]
+}
