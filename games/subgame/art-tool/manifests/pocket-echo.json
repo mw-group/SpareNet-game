@@ -1,0 +1,856 @@
+{
+ "game": "pocket-echo",
+ "style": "Flat modern cartoon at night: large round shapes, soft gradients from dark violet to blue, warm yellow light, no outlines, a fine glow around everything that shines. Deep night blue, violet, coral red, sky blue, warm yellow, leaf green, cream. No text, no letters, no logo, no border. Original design, not resembling any existing character or brand.",
+ "note": "Lines between the sounds, arrows, rings, the running light, glow and small lamps on the hills stay painted by the program: they change every moment.",
+ "items": [
+  {
+   "name": "valley",
+   "file": "assets/img/valley.png",
+   "size": [
+    1440,
+    2560
+   ],
+   "prompt": "A quiet mountain valley at night, upright format, seen from the front: deep blue sky with small stars, a large full pale yellow moon in the upper right quarter, two soft ranges of blue hills in the upper middle, a row of dark fir trees, an almost empty dark blue meadow from the middle to the bottom. No people, no houses, no lights."
+  },
+  {
+   "name": "fog",
+   "file": "assets/img/fog.png",
+   "size": [
+    1440,
+    1400
+   ],
+   "prompt": "Long soft banks of pale blue night fog lying over each other, fading out at every edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "echo.0",
+   "file": "assets/img/echo-0.png",
+   "size": [
+    1080,
+    1080
+   ],
+   "prompt": "The echo: one big round ball of violet fur with two long ears, pink inside, face in the upper third, no arms, no legs. Its belly is a large, smooth, very dark, empty round hollow (the game draws lights in it), as wide as two thirds of the body. awake and curious, a small smile. Body, ears and hollow lie at exactly the same place in all five pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "echo.1",
+   "file": "assets/img/echo-1.png",
+   "size": [
+    1080,
+    1080
+   ],
+   "prompt": "The echo: one big round ball of violet fur with two long ears, pink inside, face in the upper third, no arms, no legs. Its belly is a large, smooth, very dark, empty round hollow (the game draws lights in it), as wide as two thirds of the body. singing with a small open mouth, eyes looking up. Body, ears and hollow lie at exactly the same place in all five pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "echo.2",
+   "file": "assets/img/echo-2.png",
+   "size": [
+    1080,
+    1080
+   ],
+   "prompt": "The echo: one big round ball of violet fur with two long ears, pink inside, face in the upper third, no arms, no legs. Its belly is a large, smooth, very dark, empty round hollow (the game draws lights in it), as wide as two thirds of the body. puzzled, one brow up, mouth a little crooked. Body, ears and hollow lie at exactly the same place in all five pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "echo.3",
+   "file": "assets/img/echo-3.png",
+   "size": [
+    1080,
+    1080
+   ],
+   "prompt": "The echo: one big round ball of violet fur with two long ears, pink inside, face in the upper third, no arms, no legs. Its belly is a large, smooth, very dark, empty round hollow (the game draws lights in it), as wide as two thirds of the body. asleep, eyes closed. Body, ears and hollow lie at exactly the same place in all five pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "echo.4",
+   "file": "assets/img/echo-4.png",
+   "size": [
+    1080,
+    1080
+   ],
+   "prompt": "The echo: one big round ball of violet fur with two long ears, pink inside, face in the upper third, no arms, no legs. Its belly is a large, smooth, very dark, empty round hollow (the game draws lights in it), as wide as two thirds of the body. happy, eyes closed in two arcs, cheeks pink. Body, ears and hollow lie at exactly the same place in all five pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tone.0",
+   "file": "assets/img/tone-0.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "One smooth stone to be pressed like a big button, round, coral red, a slightly darker rim below, one soft shine at the top. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tone.1",
+   "file": "assets/img/tone-1.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "One smooth stone to be pressed like a big button, square with round corners, sky blue, a slightly darker rim below, one soft shine at the top. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tone.2",
+   "file": "assets/img/tone-2.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "One smooth stone to be pressed like a big button, triangle standing on its base, warm yellow, a slightly darker rim below, one soft shine at the top. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tone.3",
+   "file": "assets/img/tone-3.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "One smooth stone to be pressed like a big button, half circle lying on its flat side, leaf green, a slightly darker rim below, one soft shine at the top. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tone.4",
+   "file": "assets/img/tone-4.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "One smooth stone to be pressed like a big button, diamond, violet, a slightly darker rim below, one soft shine at the top. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tone.5",
+   "file": "assets/img/tone-5.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "One smooth stone to be pressed like a big button, five-pointed star, cream white, a slightly darker rim below, one soft shine at the top. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.0.0",
+   "file": "assets/img/p-0-0.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "Carpenter: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, knitted cap, white beard; clothes #e07a4a, hat or hair #3f8fd0. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.1.0",
+   "file": "assets/img/p-1-0.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "Shepherd child: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, curly hair, no hat, a child; clothes #5fb0c0, hat or hair #c06a3a. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.2.0",
+   "file": "assets/img/p-2-0.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "Umbrella seller: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, pointed cap; clothes #c0567a, hat or hair #ffd24a. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.3.0",
+   "file": "assets/img/p-3-0.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "Surveyor: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, tall hat, round glasses; clothes #4fa88a, hat or hair #ffc75a. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.4.0",
+   "file": "assets/img/p-4-0.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "Older twin: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, curly hair, no hat, a child; clothes #5a7fd0, hat or hair #3a3560. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.5.0",
+   "file": "assets/img/p-5-0.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "Younger twin: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, curly hair, no hat, a child; clothes #5fd0a0, hat or hair #3a3560. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.6.0",
+   "file": "assets/img/p-6-0.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "Herb woman: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, hooded cloak; clothes #7a9a4a, hat or hair #5fd0c0. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.6.1",
+   "file": "assets/img/p-6-1.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "A small grey donkey, whole body from the side, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.7.0",
+   "file": "assets/img/p-7-0.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "Postman: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, knitted cap, dark moustache; clothes #3f8fd0, hat or hair #e05a5a. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.7.1",
+   "file": "assets/img/p-7-1.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "A friendly dog with #c08a5a fur, whole body from the side, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.8.0",
+   "file": "assets/img/p-8-0.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "Flute player: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, wide straw-shaped hat; clothes #d0a04a, hat or hair #5a3a7a. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.8.1",
+   "file": "assets/img/p-8-1.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "Listener: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, hair in a bun; clothes #8a6ad0, hat or hair #c06a3a. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.9.0",
+   "file": "assets/img/p-9-0.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "Stone counter: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, knitted cap; clothes #8f9fc0, hat or hair #e07a4a. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.9.1",
+   "file": "assets/img/p-9-1.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "His brother: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, knitted cap, a child; clothes #c08f9f, hat or hair #4fa88a. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.10.0",
+   "file": "assets/img/p-10-0.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "Beekeeper: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, long veil; clothes #ffc75a, hat or hair #fff1cf. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.10.1",
+   "file": "assets/img/p-10-1.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "Apprentice: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, curly hair, no hat, a child; clothes #e08a3a, hat or hair #3a3560. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.11.0",
+   "file": "assets/img/p-11-0.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "Painter: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, wide straw-shaped hat, scarf; clothes #e05a5a, hat or hair #3a3560. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.11.1",
+   "file": "assets/img/p-11-1.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "Model: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, hair in a bun, a flower in the hair; clothes #5fd0c0, hat or hair #ffd24a. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.12.0",
+   "file": "assets/img/p-12-0.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "New teacher: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, hair in a bun, round glasses; clothes #6f8fc0, hat or hair #5a3a5a. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.12.1",
+   "file": "assets/img/p-12-1.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "Pupil: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, pointed cap, a child; clothes #ff9f7a, hat or hair #ffd24a. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.13.0",
+   "file": "assets/img/p-13-0.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "Man with a door: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, knitted cap, sun-browned skin; clothes #a8643a, hat or hair #5fb0c0. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.13.1",
+   "file": "assets/img/p-13-1.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "Landlord: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, tall hat, dark moustache; clothes #7a5ab0, hat or hair #2f2a50. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.14.0",
+   "file": "assets/img/p-14-0.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "Blacksmith: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, knitted cap, white beard, sun-browned skin; clothes #5a5a80, hat or hair #e07a4a. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.14.1",
+   "file": "assets/img/p-14-1.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "Coal boy: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, knitted cap, a child, dark skin; clothes #4a4470, hat or hair #8f9fc0. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.15.0",
+   "file": "assets/img/p-15-0.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "One at the fork: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, wide straw-shaped hat; clothes #4fb4a0, hat or hair #ffd24a. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.15.1",
+   "file": "assets/img/p-15-1.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "The other: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, wide straw-shaped hat; clothes #ffb04a, hat or hair #4f6ad0. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.16.0",
+   "file": "assets/img/p-16-0.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "A white goose, whole body from the side, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.16.1",
+   "file": "assets/img/p-16-1.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "Goose owner: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, hooded cloak; clothes #c0567a, hat or hair #5fd0c0. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.17.0",
+   "file": "assets/img/p-17-0.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "Night railwayman: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, knitted cap, dark moustache; clothes #3a5a9a, hat or hair #2a3560. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.17.1",
+   "file": "assets/img/p-17-1.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "Passenger: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, tall hat; clothes #e08aa0, hat or hair #8a4a3a. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.18.0",
+   "file": "assets/img/p-18-0.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "Bridge mender: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, knitted cap, sun-browned skin; clothes #e0a04a, hat or hair #5a7fd0. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.18.1",
+   "file": "assets/img/p-18-1.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "Bridge walker: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, pointed cap; clothes #8fd06a, hat or hair #e05a5a. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.19.0",
+   "file": "assets/img/p-19-0.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "Mother: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, hair in a bun; clothes #ff8f4a, hat or hair #5a3a5a. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.19.1",
+   "file": "assets/img/p-19-1.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "Daughter: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, hair in a bun, a child; clothes #ffc08a, hat or hair #5a3a5a. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.20.0",
+   "file": "assets/img/p-20-0.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "Man with toothache: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, hooded cloak, one swollen cheek, eyes pressed shut; clothes #6fa0c0, hat or hair #fff1cf. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.20.1",
+   "file": "assets/img/p-20-1.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "Dentist: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, knitted cap, round glasses; clothes #fff1e6, hat or hair #5fd0c0. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.21.0",
+   "file": "assets/img/p-21-0.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "Bride: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, long veil, a flower in the hair; clothes #ffffff, hat or hair #fff1f6. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.21.1",
+   "file": "assets/img/p-21-1.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "Bridesmaid: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, hair in a bun, a flower in the hair; clothes #ff9fb0, hat or hair #8a4a3a. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.22.0",
+   "file": "assets/img/p-22-0.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "Wind measurer: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, tall hat, round glasses; clothes #8fb0d0, hat or hair #4a5594. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.22.1",
+   "file": "assets/img/p-22-1.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "Kite flyer: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, pointed cap, a child; clothes #ff6f61, hat or hair #ffd24a. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.23.0",
+   "file": "assets/img/p-23-0.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "Street singer: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, wide straw-shaped hat, scarf; clothes #a85ad0, hat or hair #ffc75a. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.23.1",
+   "file": "assets/img/p-23-1.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "His wife: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, hair in a bun, scarf; clothes #5ad0b0, hat or hair #e05a5a. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.24.0",
+   "file": "assets/img/p-24-0.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "The silent one: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, hooded cloak; clothes #4a5a7a, hat or hair #2f3a60. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.24.1",
+   "file": "assets/img/p-24-1.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "His brother: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, curly hair, no hat, a child; clothes #7a9ad0, hat or hair #c06a3a. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.25.0",
+   "file": "assets/img/p-25-0.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "Old captain: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, knitted cap, white beard, sun-browned skin; clothes #2f5a8a, hat or hair #fff1cf. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.25.1",
+   "file": "assets/img/p-25-1.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "First mate: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, knitted cap, dark moustache, sun-browned skin; clothes #5a7fa0, hat or hair #e05a5a. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.26.0",
+   "file": "assets/img/p-26-0.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "Key seeker: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, curly hair, no hat, round glasses; clothes #d06a9a, hat or hair #3a3560. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.26.1",
+   "file": "assets/img/p-26-1.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "Locksmith: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, knitted cap, white beard; clothes #8a8a5a, hat or hair #c08a4a. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.27.0",
+   "file": "assets/img/p-27-0.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "Dog walker: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, pointed cap; clothes #5fc07a, hat or hair #ff9f7a. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.27.1",
+   "file": "assets/img/p-27-1.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "A friendly dog with #fff1dc fur, whole body from the side, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.28.0",
+   "file": "assets/img/p-28-0.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "Star gazer: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, pointed cap, white beard; clothes #4a4a9a, hat or hair #8f9fe0. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.28.1",
+   "file": "assets/img/p-28-1.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "Grandchild: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, hair in a bun, a child; clothes #ffb0c0, hat or hair #5a3a7a. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.29.0",
+   "file": "assets/img/p-29-0.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "You, long ago: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, curly hair, no hat, a child, scarf; clothes #ffc75a, hat or hair #e05a5a. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.29.1",
+   "file": "assets/img/p-29-1.png",
+   "size": [
+    440,
+    560
+   ],
+   "prompt": "The one looking for you: one person from the front, whole figure without visible feet, like a small wooden figure, friendly, hair in a bun, scarf; clothes #8a6ad0, hat or hair #5a3a5a. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lamp0",
+   "file": "assets/img/lamp0.png",
+   "size": [
+    220,
+    280
+   ],
+   "prompt": "A hanging iron lantern, not lit, blue-grey glass. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lamp1",
+   "file": "assets/img/lamp1.png",
+   "size": [
+    220,
+    280
+   ],
+   "prompt": "The same lantern, same outline and place, lit: a small warm flame, golden glass. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "mouth",
+   "file": "assets/img/mouth.png",
+   "size": [
+    380,
+    240
+   ],
+   "prompt": "The opening of a small cave in the shape of a half circle, warm orange stone, dark inside, three soft arcs of light coming out: here one shouts. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "hand",
+   "file": "assets/img/hand.png",
+   "size": [
+    180,
+    220
+   ],
+   "prompt": "A white hand pointing up with one finger, simple. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "star",
+   "file": "assets/img/star.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "One round-cornered golden star. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "star0",
+   "file": "assets/img/star0.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "The same star, empty, dark blue. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "ear",
+   "file": "assets/img/ear.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "An ear. Pale cream drawing, one colour, thick simple shapes, readable at 40 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "draft",
+   "file": "assets/img/draft.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "A flat stone with a pale line scratched into it. Pale cream drawing, one colour, thick simple shapes, readable at 40 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "whisper",
+   "file": "assets/img/whisper.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "Two small arcs of sound. Pale cream drawing, one colour, thick simple shapes, readable at 40 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "pebble",
+   "file": "assets/img/pebble.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "A round grey pebble. Pale cream drawing, one colour, thick simple shapes, readable at 40 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "twice",
+   "file": "assets/img/twice.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "Two linked rings. Pale cream drawing, one colour, thick simple shapes, readable at 40 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "clap",
+   "file": "assets/img/clap.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "Two hands clapping. Pale cream drawing, one colour, thick simple shapes, readable at 40 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tea",
+   "file": "assets/img/tea.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "A cup of tea with steam. Pale cream drawing, one colour, thick simple shapes, readable at 40 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "mirror",
+   "file": "assets/img/mirror.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "Two arrows, there and back. Pale cream drawing, one colour, thick simple shapes, readable at 40 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "far",
+   "file": "assets/img/far.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "Two mountain tops. Pale cream drawing, one colour, thick simple shapes, readable at 40 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "night",
+   "file": "assets/img/night.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "A small oil lamp. Pale cream drawing, one colour, thick simple shapes, readable at 40 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tag",
+   "file": "assets/img/tag.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "A name tag on a string, empty. Pale cream drawing, one colour, thick simple shapes, readable at 40 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "book",
+   "file": "assets/img/book.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "An open book, empty pages. Pale cream drawing, one colour, thick simple shapes, readable at 40 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  }
+ ]
+}

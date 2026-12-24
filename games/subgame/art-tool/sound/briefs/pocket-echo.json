@@ -1,0 +1,201 @@
+{
+ "title": "Pocket Echo",
+ "zh": "养一只回声",
+ "game": "A small echo lives in a valley. It repeats what you shouted lately. You shout short rows of sounds so that it learns the songs which lead lost people home, thirty nights.",
+ "player": "Somebody who likes a quiet riddle at the end of the day.",
+ "mood": "Night, clear air, friendly, a little lonely in the beginning and less so with every lamp.",
+ "music": [
+  {
+   "name": "night",
+   "seconds": 90,
+   "what": "Almost only air: a night valley in which the six shouts stay the most important thing. Must not have a melody that gets in the way of the songs. Goes round.",
+   "zh": "山谷的夜"
+  }
+ ],
+ "effects": [
+  {
+   "name": "v0",
+   "seconds": 0.45,
+   "often": "every press",
+   "what": "A person shouts one syllable across a valley, \"Yo\": short and open, thrown over to the other side. A human voice, no words. Six of these must be told apart at once, also on a phone loudspeaker.",
+   "zh": "人喊“哟”"
+  },
+  {
+   "name": "v1",
+   "seconds": 0.45,
+   "often": "every press",
+   "what": "A person shouts one syllable across a valley, \"Hey\": bright, going up at the end. A human voice, no words. Six of these must be told apart at once, also on a phone loudspeaker.",
+   "zh": "人喊“嘿”"
+  },
+  {
+   "name": "v2",
+   "seconds": 0.45,
+   "often": "every press",
+   "what": "A person shouts one syllable across a valley, \"Woo\": long, round, like through two hands. A human voice, no words. Six of these must be told apart at once, also on a phone loudspeaker.",
+   "zh": "人喊“呜”"
+  },
+  {
+   "name": "v3",
+   "seconds": 0.45,
+   "often": "every press",
+   "what": "A person shouts one syllable across a valley, \"Roo\": rolling start, falling. A human voice, no words. Six of these must be told apart at once, also on a phone loudspeaker.",
+   "zh": "人喊“噜”"
+  },
+  {
+   "name": "v4",
+   "seconds": 0.45,
+   "often": "every press",
+   "what": "A person shouts one syllable across a valley, \"Kok\": very short, hard, from the throat. A human voice, no words. Six of these must be told apart at once, also on a phone loudspeaker.",
+   "zh": "人喊“咯”"
+  },
+  {
+   "name": "v5",
+   "seconds": 0.45,
+   "often": "every press",
+   "what": "A person shouts one syllable across a valley, \"Mee\": thin and high. A human voice, no words. Six of these must be told apart at once, also on a phone loudspeaker.",
+   "zh": "人喊“咪”"
+  },
+  {
+   "name": "e0",
+   "seconds": 1.2,
+   "often": "in every song",
+   "what": "The small echo gives back \"Yo\": a childlike, furry little voice, higher and softer, blurred at the end by the hills. Six of these are sung in a row, 0.44 seconds apart, and must sound like one creature.",
+   "zh": "回声唱“哟”"
+  },
+  {
+   "name": "e1",
+   "seconds": 1.2,
+   "often": "in every song",
+   "what": "The small echo gives back \"Hey\": a childlike, furry little voice, higher and softer, blurred at the end by the hills. Six of these are sung in a row, 0.44 seconds apart, and must sound like one creature.",
+   "zh": "回声唱“嘿”"
+  },
+  {
+   "name": "e2",
+   "seconds": 1.2,
+   "often": "in every song",
+   "what": "The small echo gives back \"Woo\": a childlike, furry little voice, higher and softer, blurred at the end by the hills. Six of these are sung in a row, 0.44 seconds apart, and must sound like one creature.",
+   "zh": "回声唱“呜”"
+  },
+  {
+   "name": "e3",
+   "seconds": 1.2,
+   "often": "in every song",
+   "what": "The small echo gives back \"Roo\": a childlike, furry little voice, higher and softer, blurred at the end by the hills. Six of these are sung in a row, 0.44 seconds apart, and must sound like one creature.",
+   "zh": "回声唱“噜”"
+  },
+  {
+   "name": "e4",
+   "seconds": 1.2,
+   "often": "in every song",
+   "what": "The small echo gives back \"Kok\": a childlike, furry little voice, higher and softer, blurred at the end by the hills. Six of these are sung in a row, 0.44 seconds apart, and must sound like one creature.",
+   "zh": "回声唱“咯”"
+  },
+  {
+   "name": "e5",
+   "seconds": 1.2,
+   "often": "in every song",
+   "what": "The small echo gives back \"Mee\": a childlike, furry little voice, higher and softer, blurred at the end by the hills. Six of these are sung in a row, 0.44 seconds apart, and must sound like one creature.",
+   "zh": "回声唱“咪”"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.07,
+   "often": "very often",
+   "what": "A small wooden tap for buttons.",
+   "zh": "按钮"
+  },
+  {
+   "name": "dull",
+   "seconds": 0.16,
+   "often": "now and then",
+   "what": "A press that does nothing: soft, low.",
+   "zh": "按了没用"
+  },
+  {
+   "name": "undo",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "One step back.",
+   "zh": "退一步"
+  },
+  {
+   "name": "sleep",
+   "seconds": 2.2,
+   "often": "now and then",
+   "what": "The creature falls asleep, its habits fade: a long soft breath.",
+   "zh": "睡一觉"
+  },
+  {
+   "name": "right",
+   "seconds": 0.7,
+   "often": "every song",
+   "what": "A song was right.",
+   "zh": "唱对一首"
+  },
+  {
+   "name": "odd",
+   "seconds": 0.7,
+   "often": "every wrong song",
+   "what": "It went the wrong way and finds that odd itself. Never harsh, a little funny.",
+   "zh": "唱错了"
+  },
+  {
+   "name": "home",
+   "seconds": 3.4,
+   "often": "every night",
+   "what": "The lantern lights up, somebody lost finds the way home.",
+   "zh": "点亮一盏灯"
+  },
+  {
+   "name": "star1",
+   "seconds": 0.8,
+   "often": "every night",
+   "what": "First star.",
+   "zh": "第一颗星"
+  },
+  {
+   "name": "star2",
+   "seconds": 0.8,
+   "often": "every night",
+   "what": "Second star.",
+   "zh": "第二颗星"
+  },
+  {
+   "name": "star3",
+   "seconds": 0.8,
+   "often": "every night",
+   "what": "Third star, best.",
+   "zh": "第三颗星"
+  },
+  {
+   "name": "clap",
+   "seconds": 0.35,
+   "often": "now and then",
+   "what": "One clap in the hands.",
+   "zh": "拍手"
+  },
+  {
+   "name": "take",
+   "seconds": 0.9,
+   "often": "ten times",
+   "what": "A helper is taken from the box.",
+   "zh": "换到帮手"
+  },
+  {
+   "name": "page",
+   "seconds": 0.3,
+   "often": "now and then",
+   "what": "A page is turned.",
+   "zh": "翻页"
+  },
+  {
+   "name": "wind",
+   "seconds": 6,
+   "often": "loop",
+   "loop": true,
+   "what": "Night wind over grass, very quiet, far away now and then one bell of a sheep.",
+   "zh": "山谷的风"
+  }
+ ],
+ "note": "All sounds are computed now by sound/make.py. There is no music yet."
+}

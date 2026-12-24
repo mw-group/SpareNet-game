@@ -1,0 +1,134 @@
+{
+ "en": {
+  "goal": "An echo knows only what you shouted lately. Teach it short songs, light the lamp, and it sings the lost home.",
+  "steps": [
+   "Press the stones in an order and shout. Between two sounds that follow each other a line grows, 3 thicker. Lines you left out thin by 1.",
+   "When it sings it starts at the first sound and always takes the thickest line. A line it has walked is 3 thinner until the song is over.",
+   "If two lines are equally thick it cannot choose and stops.",
+   "From night 7 two guests come at once. One habit has to sing both songs.",
+   "Fewer shouts, more stars. Stars buy helpers from the box at the pass. Every night can be done without them."
+  ],
+  "controls": [
+   {
+    "input": "Stones; keys 1 to 6 (left stick and A)",
+    "does": "Choose sounds"
+   },
+   {
+    "input": "The cave; Enter (X)",
+    "does": "Shout"
+   },
+   {
+    "input": "A guest; Space (B)",
+    "does": "Hear a song tried"
+   },
+   {
+    "input": "Light the lamp; L (Y)",
+    "does": "Sing for real"
+   },
+   {
+    "input": "The row of sounds; Backspace (LB)",
+    "does": "Take back the last sound"
+   },
+   {
+    "input": "Undo; Z (RB)",
+    "does": "Go back one shout"
+   },
+   {
+    "input": "Esc, P or Start",
+    "does": "Pause"
+   }
+  ],
+  "tips": [
+   "Look for the sound both songs leave from. Decide which way it takes first and which second.",
+   "Sleep clears every line. Tonight then gives two stars at most."
+  ]
+ },
+ "ja": {
+  "goal": "こだまが覚えているのは、最近きみが呼んだ声だけ。短い歌を教えて灯をともすと、迷った人を歌で帰します。",
+  "steps": [
+   "石を順におして呼びます。続いたふたつの声のあいだに線がのび、3つ太くなります。呼ばなかった線は1つ細くなります。",
+   "うたうときは、最初の声から、いつもいちばん太い線へ。通った線は、その歌が終わるまで3つ細くなります。",
+   "同じ太さの線がふたつあると、迷って止まります。",
+   "7夜めからは、お客がふたり。ひとつのくせで、両方の歌をうたわせます。",
+   "少ない声ほど星がふえます。星は、峠の箱の道具と交換。道具がなくても、どの夜も解けます。"
+  ],
+  "controls": [
+   {
+    "input": "石。1から6（左スティックと A）",
+    "does": "声をえらぶ"
+   },
+   {
+    "input": "岩の口。Enter（X）",
+    "does": "呼ぶ"
+   },
+   {
+    "input": "お客。スペース（B）",
+    "does": "ためしにうたわせる"
+   },
+   {
+    "input": "灯をともす。L（Y）",
+    "does": "本番"
+   },
+   {
+    "input": "ならんだ声。Backspace（LB）",
+    "does": "最後の声を消す"
+   },
+   {
+    "input": "ひとつ前。Z（RB）",
+    "does": "呼ぶ前にもどす"
+   },
+   {
+    "input": "Esc、P、Start ボタン",
+    "does": "一時停止"
+   }
+  ],
+  "tips": [
+   "どちらの歌にも出てくる「出口」の声をさがして、先に行く道とあとの道を決めます。",
+   "ねかせると、線がぜんぶ消えます。その夜の星は、ふたつまで。"
+  ]
+ },
+ "zh": {
+  "goal": "回声只记得你最近喊过的。教它唱短歌，点上灯，它就把迷路的人唱回家。",
+  "steps": [
+   "按次序点石头，喊出去。挨着的两声之间长出一条线，粗 3 点；没喊到的线细 1 点。",
+   "唱歌时它从第一声出发，总走最粗的线。走过的线在这首歌里细 3 点。",
+   "两条线一样粗，它选不出来，就停住。",
+   "第 7 夜起一次来两位客人，同一身习惯要把两首歌都唱对。",
+   "喊得少星星多。星星能在山口的木箱里换帮手，不换也每夜都解得开。"
+  ],
+  "controls": [
+   {
+    "input": "点石头；1 到 6（左摇杆和 A）",
+    "does": "选声音"
+   },
+   {
+    "input": "点山口；回车（X）",
+    "does": "喊出去"
+   },
+   {
+    "input": "点客人；空格（B）",
+    "does": "先听它唱一遍"
+   },
+   {
+    "input": "点灯；L（Y）",
+    "does": "正式唱"
+   },
+   {
+    "input": "点排好的声音；退格（LB）",
+    "does": "去掉最后一声"
+   },
+   {
+    "input": "退一步；Z（RB）",
+    "does": "退回上一句"
+   },
+   {
+    "input": "Esc、P 或 Start",
+    "does": "暂停"
+   }
+  ],
+  "tips": [
+   "先找两首歌都要从它出去的那一声，想好它先去哪儿、再去哪儿。",
+   "睡一觉，线全没了，这一夜最多两颗星。"
+  ]
+ }
+}

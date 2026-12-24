@@ -1,0 +1,39 @@
+{
+ "title": {
+  "from": "cherrybomb",
+  "to": "fonts/title.ttf",
+  "files": [
+   "words.ts"
+  ],
+  "extra": "\u2026"
+ },
+ "title-zh": {
+  "from": "zcoolhuangyou",
+  "to": "fonts/title-zh.ttf",
+  "files": [
+   "words.ts"
+  ]
+ },
+ "text": {
+  "from": "mochiypop",
+  "to": "fonts/text.ttf"
+ },
+ "text-zh": {
+  "from": "notosanssc",
+  "weight": 700,
+  "to": "fonts/text-zh.ttf"
+ },
+ "text-en": {
+  "from": "fredoka",
+  "weight": 600,
+  "to": "fonts/text-en.ttf",
+  "extra": "\u2713\u00d7"
+ },
+ "title-ja": {
+  "from": "pottaone",
+  "to": "fonts/title-ja.ttf",
+  "files": [
+   "words.ts"
+  ]
+ }
+}
