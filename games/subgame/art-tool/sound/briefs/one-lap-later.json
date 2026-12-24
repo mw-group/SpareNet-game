@@ -1,0 +1,210 @@
+{
+ "title": "One Lap Later",
+ "game": "A girl defends little planets of fruit against bugs that gnaw at the peel. Her beans fly all the way round the planet: what misses comes back from behind, hotter with every half lap, and hurts bugs more, and her too.",
+ "player": "Shoots, turns and jumps for one to two minutes per planet, always counting how many beans are on their way and when they will be back. The ear must help with that: how hot a bean is, that one is close behind.",
+ "mood": "A picture book at night: tender, cheeky, a little daring. Bugs are rascals, not monsters. Being hit by one's own bean is funny.",
+ "music": [
+  {
+   "name": "song",
+   "seconds": 90,
+   "what": "Title, map, workshop and the first waves. Light feet on a small round world; goes round itself like the beans and never seems to begin or end. Can run for an hour, leaves room for the sounds.",
+   "zh": "小星球上转圈圈"
+  },
+  {
+   "name": "boss",
+   "seconds": 80,
+   "what": "The last wave of a planet and the three great bugs. The same little world, now it counts: tighter, quicker, more under the feet, still with a grin.",
+   "zh": "最后一波和大虫"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "often": "on every button",
+   "what": "A finger on thick paper.",
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "Not now: all beans are out, or the part costs too much. Friendly.",
+   "zh": "现在不行"
+  },
+  {
+   "name": "shoot",
+   "seconds": 0.15,
+   "often": "every 0.6 s",
+   "what": "A bean leaves a tin blower. Light and crisp, one must like it after a thousand times.",
+   "count": 3,
+   "zh": "开枪"
+  },
+  {
+   "name": "hot",
+   "seconds": 0.25,
+   "often": "often",
+   "what": "A bean has flown half a lap and turns yellow: it warms up. Quiet, a clue for counting.",
+   "zh": "豆子变黄"
+  },
+  {
+   "name": "red",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "A whole lap: the bean is red hot. One step above the yellow one, so that the ear knows the difference.",
+   "zh": "豆子变红"
+  },
+  {
+   "name": "near",
+   "seconds": 0.5,
+   "often": "three times in a life",
+   "what": "Something races up from behind and is almost there: jump!",
+   "zh": "身后来了"
+  },
+  {
+   "name": "hit",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "A bean hits a bug. Played higher and louder for hotter beans.",
+   "count": 3,
+   "zh": "打中"
+  },
+  {
+   "name": "pop",
+   "seconds": 0.35,
+   "often": "often",
+   "what": "A small bug bursts into scraps of paper. The little reward of the game.",
+   "count": 4,
+   "zh": "虫子散成纸片"
+  },
+  {
+   "name": "clang",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "The bean bounces off a shield: useless, try the other side.",
+   "zh": "打在盾上"
+  },
+  {
+   "name": "gulp",
+   "seconds": 0.35,
+   "often": "now and then",
+   "what": "The Gulper swallows a white bean and enjoys it.",
+   "zh": "吞掉豆子"
+  },
+  {
+   "name": "crack",
+   "seconds": 0.6,
+   "often": "rarely",
+   "what": "The mirrors of the great beetle break at last. A big moment, now everything counts.",
+   "zh": "镜子碎了"
+  },
+  {
+   "name": "split",
+   "seconds": 0.2,
+   "often": "often, later",
+   "what": "One bean becomes two.",
+   "zh": "豆子分成两颗"
+  },
+  {
+   "name": "plop",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "A tired bean falls to the ground. Hardly there.",
+   "zh": "豆子落地"
+  },
+  {
+   "name": "jump",
+   "seconds": 0.2,
+   "often": "every 2 s",
+   "what": "A girl in boots too big hops.",
+   "count": 2,
+   "zh": "跳"
+  },
+  {
+   "name": "thump",
+   "seconds": 0.25,
+   "often": "often",
+   "what": "A bug lands on the fruit. One should hear that something has come, without looking.",
+   "zh": "虫子落地"
+  },
+  {
+   "name": "catch",
+   "seconds": 0.3,
+   "often": "often, later",
+   "what": "The hot bean smacks into the glove: that sat!",
+   "count": 2,
+   "zh": "接住豆子"
+  },
+  {
+   "name": "ouch",
+   "seconds": 0.35,
+   "often": "now and then",
+   "what": "She is hit. Startled and funny, no pain.",
+   "count": 3,
+   "zh": "小满被打中"
+  },
+  {
+   "name": "eaten",
+   "seconds": 0.7,
+   "often": "rarely",
+   "what": "A piece of peel is gone. The heart sinks a little.",
+   "zh": "被啃掉一块"
+  },
+  {
+   "name": "heal",
+   "seconds": 0.5,
+   "often": "five times a planet",
+   "what": "Between waves a heart or a piece of peel grows back.",
+   "zh": "补回一点"
+  },
+  {
+   "name": "wave",
+   "seconds": 0.6,
+   "often": "five times a planet",
+   "what": "The next lot is on its way down.",
+   "zh": "下一波"
+  },
+  {
+   "name": "change",
+   "seconds": 0.8,
+   "often": "every 3 min",
+   "what": "On the star that never stops the rule changes: everybody look up.",
+   "zh": "规则变了"
+  },
+  {
+   "name": "bigdead",
+   "seconds": 1.4,
+   "often": "three times in the game",
+   "what": "A great bug falls apart into a hundred scraps.",
+   "zh": "大虫散架"
+  },
+  {
+   "name": "win",
+   "seconds": 2,
+   "often": "every round",
+   "what": "This star is safe. Short and glad, she wants on to the next one.",
+   "zh": "保住了"
+  },
+  {
+   "name": "lose",
+   "seconds": 1.6,
+   "often": "now and then",
+   "what": "Gnawed down to the core. Droll, not sad; one presses Again at once.",
+   "zh": "没保住"
+  },
+  {
+   "name": "badge",
+   "seconds": 0.5,
+   "often": "up to three in a row",
+   "what": "A badge is stamped on the sheet. Played higher from one to the next.",
+   "zh": "盖徽章"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.5,
+   "often": "once per round",
+   "what": "Old Scale takes the seeds and fits the part.",
+   "zh": "装上零件"
+  }
+ ]
+}
