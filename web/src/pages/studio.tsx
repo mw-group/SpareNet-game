@@ -48,11 +48,11 @@ const IDEAS: Key[] = ['studio.ideaFox', 'studio.ideaCafe', 'studio.ideaMeteors',
 export function CreatePage() {
   const t = useT();
   const { reload, me } = useSession();
-  const estimate = useApi<{ lowMicro: number; highMicro: number; measured: number; choices?: { pictures: boolean; sound: boolean; picturesLowMicro: number; picturesHighMicro: number } }>('/studio/estimate').data;
-  const { pictures, setChoice } = useBoards();
-  // A choice counts only while its service is open.
-  const withPictures = pictures && !!estimate?.choices?.pictures;
-  const cost = estimate && { low: estimate.lowMicro + (withPictures ? estimate.choices!.picturesLowMicro : 0), high: estimate.highMicro + (withPictures ? estimate.choices!.picturesHighMicro : 0) };
+  const estimate = useApi<{ lowMicro: number; highMicro: number; measured: number; choices?: { soundService: boolean; picturesLowMicro: number; picturesHighMicro: number } }>('/studio/estimate').data;
+  const { pictures: withPictures, sound: withSound, setChoice } = useBoards();
+  // No professional sound model may be connected yet; the choice is kept and the page says what happens meanwhile.
+  const soundService = estimate?.choices?.soundService === true;
+  const cost = estimate && { low: estimate.lowMicro + (withPictures ? estimate.choices?.picturesLowMicro ?? 0 : 0), high: estimate.highMicro + (withPictures ? estimate.choices?.picturesHighMicro ?? 0 : 0) };
   const [asking, setAsking] = useState(false);
   // A sentence typed on the home page waits here, once.
   const [idea, setIdea] = useState(() => { try { const kept = sessionStorage.getItem('mw.idea') ?? ''; sessionStorage.removeItem('mw.idea'); return kept; } catch { return ''; } });
@@ -69,7 +69,7 @@ export function CreatePage() {
   const start = async () => {
     setBusy(true);
     try {
-      const made = await api<{ id: string; job: number }>('/studio/games', { idea: idea.trim(), category, tags, orientation, auto: useBoards.getState().auto, pictures: withPictures, sound: false });
+      const made = await api<{ id: string; job: number }>('/studio/games', { idea: idea.trim(), category, tags, orientation, auto: useBoards.getState().auto, pictures: withPictures, sound: withSound });
       setAsking(false);
       reload();
       // Straight to the game's workbench, where every step can be watched.
@@ -98,12 +98,13 @@ export function CreatePage() {
         </div>
         <div className="mt-4 grid gap-3 sm:grid-cols-2" data-choices>
           <div className="rounded-xl border border-line p-3 sm:p-4" data-choice="pictures">
-            <Switch on={withPictures} onChange={(on) => setChoice({ pictures: on })} disabled={locked || !estimate?.choices?.pictures} label={t('studio.usePictureModel')} />
-            <p className="mt-2 text-[13px] text-dim">{t(estimate && !estimate.choices?.pictures ? 'studio.picturesClosed' : withPictures ? 'studio.usePictureModelOn' : 'studio.usePictureModelOff')}</p>
+            <Switch on={withPictures} onChange={(on) => setChoice({ pictures: on })} disabled={locked} label={t('studio.usePictureModel')} />
+            <p className="mt-2 text-[13px] text-dim">{t(withPictures ? 'studio.usePictureModelOn' : 'studio.usePictureModelOff')}</p>
           </div>
           <div className="rounded-xl border border-line p-3 sm:p-4" data-choice="sound">
-            <div className="flex flex-wrap items-center gap-2"><Switch on={false} onChange={(on) => setChoice({ sound: on })} disabled label={t('studio.useSoundModel')} /><Pill>{t('studio.comingSoon')}</Pill></div>
-            <p className="mt-2 text-[13px] text-dim">{t('studio.useSoundModelHint')}</p>
+            <Switch on={withSound} onChange={(on) => setChoice({ sound: on })} disabled={locked} label={t('studio.useSoundModel')} />
+            <p className="mt-2 text-[13px] text-dim">{t(withSound ? 'studio.useSoundModelOn' : 'studio.useSoundModelOff')}</p>
+            {withSound && estimate && !soundService && <p className="mt-1 text-[13px] text-mute" data-sound-note>{t('studio.soundNotConnected')}</p>}
           </div>
         </div>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
@@ -135,7 +136,7 @@ export function CreatePage() {
               [t('studio.type'), categoryName(CATEGORIES.find((c) => c === category) ?? 'casual', t)],
               [t('studio.screen'), t(orientation === 'landscape' ? 'common.landscape' : 'common.portrait')],
               [t('studio.confirmPictures'), t(withPictures ? 'studio.modelPro' : 'studio.modelCode')],
-              [t('studio.confirmSound'), t('studio.modelSynth')],
+              [t('studio.confirmSound'), t(!withSound ? 'studio.modelSynth' : soundService ? 'studio.modelPro' : 'studio.modelProSoon')],
               [t('studio.confirmCost'), cost ? t('studio.confirmCostRange', { low: usd(cost.low), high: usd(cost.high) }) : t('studio.theCostIsTaken')],
               [t('studio.confirmCredit'), usd(me?.creditMicro ?? 0)],
             ] as [string, ReactNode][]).map(([name, value]) => (
@@ -229,7 +230,7 @@ export function MyGamesPage() {
 
 // ───────── Assets ─────────
 
-interface Asset { id: number; name: string; kind: 'image' | 'sheet' | 'sound' | 'music' | 'data'; bytes: number; created_at: string; used: number }
+interface Asset { id: number; name: string; kind: 'image' | 'sheet' | 'sound' | 'music' | 'data'; bytes: number; created_at: string; used: number; game: string; preview: boolean }
 
 const KIND_ICON: Record<Asset['kind'], LucideIcon> = { image: FileImage, sheet: Film, sound: FileAudio, music: Music, data: FileJson };
 
@@ -270,9 +271,12 @@ export function AssetsPage() {
             const Icon = KIND_ICON[a.kind];
             return (
               <div key={a.id} className="overflow-hidden rounded-2xl border border-line bg-card">
-                <div className="flex aspect-[4/3] items-center justify-center bg-soft"><Icon size={34} className="text-dim" /></div>
+                <div className="flex aspect-[4/3] items-center justify-center bg-soft">
+                  {a.preview && a.kind === 'image' ? <img src={`/api/studio/assets/${a.id}/file`} alt="" loading="lazy" draggable={false} data-asset-picture className="h-full w-full object-contain p-2" /> : <Icon size={34} className="text-dim" />}
+                </div>
                 <div className="p-3">
                   <div className="truncate font-medium">{a.name}</div>
+                  {a.game && <div className="truncate text-[13px] text-mute">{t('studio.assetFrom', { game: a.game })}</div>}
                   <div className="mt-1 flex items-center justify-between gap-2 text-[13px] text-dim"><span>{kindName(a.kind, t)} · {size(a.bytes)}</span>
                     <Pill tone={a.used ? 'pri' : 'neutral'}>{t('studio.games', { used: a.used })}</Pill></div>
                 </div>

@@ -24,6 +24,8 @@ type Kind = 'image' | 'sound' | 'music';
 interface Old { kind: Kind; name: string; k: number; prompt: string; file: string }
 interface Board {
   game: Game; cover?: boolean; creditMicro: number; jobs: Run[];
+  /** Whether the professional models make this game's pictures and sounds, and whether a sound model is connected at all. */
+  choice?: { pictures: boolean; sound: boolean }; soundService?: boolean;
   plan: { title?: Texts; blurb?: Texts; loop?: string; end?: string; score?: string; difficulty?: string; actions: { name?: string; does?: string }[]; scenes: { name?: string; what?: string }[]; pictures?: Item[]; sounds?: Item[] } | null;
   art: { style?: string; view?: string; palette: { hex?: string; role?: string }[]; images: Item[]; sounds: Item[]; music: Item | null } | null;
   assets: { kind: string; name: string; file: string; placeholder?: boolean }[];
@@ -186,9 +188,9 @@ export function BoardPage({ id }: { id: string }) {
     try { await api(`/studio/games/${id}/redo`, what); setShown(null); setTurn((n) => n + 1); }
     catch (e) { toast(errorText(e, t), true); } finally { setBusy(false); }
   }, [id, t]);
-  const flowDo = useCallback(async (what: Record<string, unknown>) => {
+  const flowDo = useCallback(async (what: Record<string, unknown>, stay = false) => {
     setBusy(true);
-    try { await api(`/studio/games/${id}/flow`, what); setDetail(null); setTurn((n) => n + 1); }
+    try { await api(`/studio/games/${id}/flow`, what); if (!stay) setDetail(null); setTurn((n) => n + 1); }
     catch (e) { toast(errorText(e, t), true); } finally { setBusy(false); }
   }, [id, t]);
   const switchAuto = useCallback((on: boolean) => { setAuto(on); void flowDo({ do: 'auto', on }); }, [setAuto, flowDo]);
@@ -358,6 +360,7 @@ export function BoardPage({ id }: { id: string }) {
               <>
                 <Fact label={t('board.style')}>{art.style}</Fact>
                 <Fact label={t('board.view')}>{art.view}</Fact>
+                <Fact label={t('board.model')}><span data-model="pictures">{t(board?.choice?.pictures === false ? 'studio.modelCode' : 'studio.modelPro')}</span></Fact>
                 {art.palette.length > 0 && <div className="mt-2 flex flex-wrap gap-1.5">{art.palette.map((c, i) => <span key={i} title={c.role} className="h-6 w-6 rounded-md border border-line" style={{ background: /^#[0-9a-f]{3,8}$/i.test(c.hex ?? '') ? c.hex : 'transparent' }} />)}</div>}
                 {wanted.length === 0 && <div className="mt-2 text-mute">{t('board.drawnWithShapes')}</div>}
                 {board?.cover && <Fact label={t('board.cover')}><img src={`/api/studio/games/${id}/files/cover.png?v=${stamp}`} alt="" data-cover draggable={false} className="mt-1 aspect-[3/2] h-16 rounded-md border border-line object-cover" /></Fact>}
@@ -535,6 +538,19 @@ export function BoardPage({ id }: { id: string }) {
                   <Fact label={t('board.needed')}>{(plan.pictures?.length ?? 0) + (plan.sounds?.length ?? 0) > 0 ? <ul className="list-disc pl-5" data-needed>{[...(plan.pictures ?? []), ...(plan.sounds ?? [])].map((x) => <li key={x.name}><span className="text-ink">{x.name}</span> {x.for}</li>)}</ul> : null}</Fact>
                 </div>
               )}
+              {(detail === 'art' || detail === 'sound') && (() => {
+                // The professional model of this line, switched on or off again after the start.
+                const which = detail === 'art' ? 'pictures' : 'sound';
+                const on = board.choice?.[which] !== false;
+                return (
+                  <div className="mb-4 rounded-xl border border-line p-3" data-choice={which}>
+                    <Switch on={on} disabled={busy} onChange={(next) => void flowDo({ do: 'opts', [which]: next }, true)} label={t(which === 'pictures' ? 'studio.usePictureModel' : 'studio.useSoundModel')} />
+                    <p className="mt-2 text-[13px] text-dim">{t(which === 'pictures' ? (on ? 'studio.usePictureModelOn' : 'studio.usePictureModelOff') : on ? 'studio.useSoundModelOn' : 'studio.useSoundModelOff')}</p>
+                    {which === 'sound' && on && !board.soundService && <p className="mt-1 text-[13px] text-mute">{t('studio.soundNotConnected')}</p>}
+                    <p className="mt-1 text-xs text-mute">{t('board.switchHint')}{which === 'pictures' && on ? ' ' + t('board.switchHintPlan') : ''}</p>
+                  </div>
+                );
+              })()}
               {detail === 'art' && art && (
                 <div className="text-[14px]">
                   <Fact label={t('board.style')}>{art.style}</Fact>

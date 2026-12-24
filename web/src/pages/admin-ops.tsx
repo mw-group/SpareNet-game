@@ -21,7 +21,6 @@ function settingText(key: string, t: T): { group: 'models' | 'prices'; label: st
     case 'build_micro_per_second': return { group: 'prices', label: t('adminOps.buildCostPerSecond'), hint: t('adminOps.whatOneSecondOf') };
     case 'run_limit_usd': return { group: 'prices', label: t('adminOps.stopOneGenerationAt'), hint: t('adminOps.aSingleGenerationStops') };
     case 'gen_total_limit_usd': return { group: 'prices', label: t('adminOps.stopAllGenerationsAt'), hint: t('adminOps.allGenerationsTogetherStop') };
-    case 'gen_pictures': return { group: 'models', label: t('adminOps.picturesByTheImage'), hint: t('adminOps.onOrOffOff') };
     case 'invite_credit_usd': return { group: 'prices', label: t('adminOps.creditForANew'), hint: t('adminOps.appliesToInvitationsMade') };
     default: return { group: 'prices', label: key, hint: '' };
   }
