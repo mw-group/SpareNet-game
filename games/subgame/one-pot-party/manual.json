@@ -1,0 +1,164 @@
+{
+  "en": {
+    "goal": "Three heroes, one pot of soup. The soup is life and strength at once: get to the end of the road before it is empty.",
+    "steps": [
+      "Tap a face to give that hero a ladle, twice for two. A third tap pours it back.",
+      "The sword hits the first monster, the mage burns all of them, the shield saves soup from being spilled.",
+      "The drop over a monster says how many ladles it will spill now, the small number what comes next.",
+      "Once a turn, stir for a stronger turn, or add water: three ladles more, but thinner.",
+      "Press Serve. After each fight one thing from the roadside goes into the pot."
+    ],
+    "controls": [
+      {
+        "input": "Tap a face",
+        "does": "One ladle, two, none"
+      },
+      {
+        "input": "Tap the spoon or the dipper",
+        "does": "Stir, or add water"
+      },
+      {
+        "input": "Serve button or the pot",
+        "does": "Play the turn"
+      },
+      {
+        "input": "Arrow keys or W, A, S, D, then Z or Enter",
+        "does": "Choose and press"
+      },
+      {
+        "input": "Space",
+        "does": "Serve"
+      },
+      {
+        "input": "C, V",
+        "does": "Stir, add water"
+      },
+      {
+        "input": "X or Backspace",
+        "does": "Pour all back"
+      },
+      {
+        "input": "Esc or P",
+        "does": "A short break"
+      },
+      {
+        "input": "Gamepad stick, A, X, B, Y, RB, Start",
+        "does": "The same with a gamepad"
+      }
+    ],
+    "tips": [
+      "The pale part of a bar shows what this turn will do. Change it as often as you like.",
+      "When a monster rests, the shield drinks for nothing.",
+      "Thick soup hits harder. Water helps only when the pot is nearly empty.",
+      "An empty pot costs nothing: the coins stay, and a mended pot goes further."
+    ]
+  },
+  "ja": {
+    "goal": "勇者三人に、鍋がひとつ。汁は命でもあり、力でもあります。空になる前に、道の終わりへ。",
+    "steps": [
+      "顔を押すと一杯、もう一度で二杯。三度目で鍋にもどります。",
+      "剣は先頭の一匹、火は全員、盾はこぼれる汁を止めます。",
+      "敵の上のしずくは、いまこぼされる杯数。小さい数字は、その次です。",
+      "一手に一度だけ、まぜて強くするか、水をたすか。水は三杯ふえて、うすくなります。",
+      "「めしあがれ」で進みます。勝つたびに、道ばたの食べものをひとつ鍋へ。"
+    ],
+    "controls": [
+      {
+        "input": "顔を押す",
+        "does": "一杯、二杯、なし"
+      },
+      {
+        "input": "へら、ひしゃくを押す",
+        "does": "まぜる、水をたす"
+      },
+      {
+        "input": "「めしあがれ」か鍋",
+        "does": "この手を進める"
+      },
+      {
+        "input": "矢印キー、W・A・S・D、Zか Enter",
+        "does": "選んで押す"
+      },
+      {
+        "input": "スペース",
+        "does": "めしあがれ"
+      },
+      {
+        "input": "C、V",
+        "does": "まぜる、水をたす"
+      },
+      {
+        "input": "X、Backspace",
+        "does": "ぜんぶ鍋にもどす"
+      },
+      {
+        "input": "Esc、P",
+        "does": "ひと休み"
+      },
+      {
+        "input": "ゲームパッドのスティック、A・X・B・Y・RB・Start",
+        "does": "同じことができます"
+      }
+    ],
+    "tips": [
+      "うすい色のところが、この手で減る分。押す前なら何度でも変えられます。",
+      "相手が休む手に、盾の一杯はいりません。",
+      "濃い汁ほど強い。水は、鍋が空きそうなときだけ。",
+      "空になってもお金は残ります。鍋を直せば、もっと先へ。"
+    ]
+  },
+  "zh": {
+    "goal": "三个勇者，一口锅。汤是命，也是力气：趁锅还没空，把这条路走完。",
+    "steps": [
+      "点一下头像舀一勺，再点两勺，第三下倒回锅里。",
+      "剑打最前面一个，火烧所有的，盾挡住要洒的汤。",
+      "怪头上的汤滴写着这一手洒几勺，旁边的小字是下一手。",
+      "每一手能搅一搅，更有劲；或者掺水，多三勺，可是淡了。",
+      "按“开饭”。每打赢一场，路边挑一样东西下锅。"
+    ],
+    "controls": [
+      {
+        "input": "点头像",
+        "does": "一勺、两勺、不给"
+      },
+      {
+        "input": "点锅铲、水瓢",
+        "does": "搅一搅、掺水"
+      },
+      {
+        "input": "“开饭”或者点锅",
+        "does": "开始这一手"
+      },
+      {
+        "input": "方向键或 W、A、S、D，再按 Z 或回车",
+        "does": "选好，按下"
+      },
+      {
+        "input": "空格",
+        "does": "开饭"
+      },
+      {
+        "input": "C、V",
+        "does": "搅一搅、掺水"
+      },
+      {
+        "input": "X、退格",
+        "does": "全倒回锅里"
+      },
+      {
+        "input": "Esc、P",
+        "does": "歇一会儿"
+      },
+      {
+        "input": "手柄摇杆、A、X、B、Y、RB、Start",
+        "does": "手柄上一样"
+      }
+    ],
+    "tips": [
+      "条上发白的一截就是这一手的结果，没按之前随便改。",
+      "怪歇着的那一手，盾喝了也是白喝。",
+      "汤越浓越有劲。水留到锅快空时再掺。",
+      "锅空了钱还在。锅修大一点，就能走得更远。"
+    ]
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "title": "One Pot Party",
+  "zh": "一锅汤的队伍",
+  "game": "Three heroes own nothing but a pot of soup. The soup is their life, their strength and their money, and every turn they decide who drinks.",
+  "player": "Anybody from eight up, on a phone or a computer, three minutes at a time.",
+  "mood": "A walking song on kitchen things. Warm, hungry, a little silly.",
+  "music": [
+    {
+      "name": "road",
+      "seconds": 26,
+      "what": "A walking tune on plucked strings with a wooden spoon on a pot for the beat, D major. No seam.",
+      "zh": "一边走一边敲锅的小曲"
+    }
+  ],
+  "effects": [
+    {
+      "name": "tap",
+      "seconds": 0.1,
+      "often": "on every button",
+      "what": "A finger on enamel.",
+      "zh": "按钮"
+    },
+    {
+      "name": "move",
+      "seconds": 0.06,
+      "often": "many times in a row",
+      "what": "The mark moves on.",
+      "zh": "换一样"
+    },
+    {
+      "name": "no",
+      "seconds": 0.3,
+      "often": "now and then",
+      "what": "Not possible. Kind.",
+      "zh": "不行"
+    },
+    {
+      "name": "scoop0",
+      "seconds": 0.6,
+      "often": "very often",
+      "what": "A ladle goes into the soup and comes out; number 1 of three heights, the pot sounds emptier.",
+      "zh": "舀一勺"
+    },
+    {
+      "name": "scoop1",
+      "seconds": 0.6,
+      "often": "very often",
+      "what": "A ladle goes into the soup and comes out; number 2 of three heights, the pot sounds emptier.",
+      "zh": "舀一勺"
+    },
+    {
+      "name": "scoop2",
+      "seconds": 0.6,
+      "often": "very often",
+      "what": "A ladle goes into the soup and comes out; number 3 of three heights, the pot sounds emptier.",
+      "zh": "舀一勺"
+    },
+    {
+      "name": "scrape",
+      "seconds": 0.7,
+      "often": "now and then",
+      "what": "The ladle scrapes the empty bottom.",
+      "zh": "刮锅底"
+    },
+    {
+      "name": "drink0",
+      "seconds": 0.7,
+      "often": "every turn",
+      "what": "The sword fighter drinks in three gulps.",
+      "zh": "剑士喝汤"
+    },
+    {
+      "name": "drink1",
+      "seconds": 0.7,
+      "often": "every turn",
+      "what": "The shield bearer drinks slowly, lower.",
+      "zh": "盾娘喝汤"
+    },
+    {
+      "name": "drink2",
+      "seconds": 0.7,
+      "often": "every turn",
+      "what": "The little mage slurps.",
+      "zh": "法师吸溜"
+    },
+    {
+      "name": "slash",
+      "seconds": 0.7,
+      "often": "every turn",
+      "what": "A swing, a ring, a soft thud in clay.",
+      "zh": "砍"
+    },
+    {
+      "name": "blaze",
+      "seconds": 0.9,
+      "often": "every turn",
+      "what": "A small breath of fire.",
+      "zh": "喷火"
+    },
+    {
+      "name": "clank",
+      "seconds": 0.8,
+      "often": "often",
+      "what": "The shield stops a push.",
+      "zh": "当，挡住"
+    },
+    {
+      "name": "bump",
+      "seconds": 0.7,
+      "often": "every turn",
+      "what": "Something soft runs into the pot.",
+      "zh": "撞锅"
+    },
+    {
+      "name": "splash",
+      "seconds": 0.8,
+      "often": "every turn",
+      "what": "Soup lands on the road.",
+      "zh": "洒了"
+    },
+    {
+      "name": "water",
+      "seconds": 0.9,
+      "often": "now and then",
+      "what": "A dipper of water is poured in.",
+      "zh": "掺水"
+    },
+    {
+      "name": "stir",
+      "seconds": 0.8,
+      "often": "often",
+      "what": "A wooden spoon turns round twice.",
+      "zh": "搅一搅"
+    },
+    {
+      "name": "down",
+      "seconds": 0.8,
+      "often": "often",
+      "what": "A monster gives up and sits down. Not sad.",
+      "zh": "坐下了"
+    },
+    {
+      "name": "food",
+      "seconds": 0.8,
+      "often": "after every fight",
+      "what": "Something falls into the soup.",
+      "zh": "下锅"
+    },
+    {
+      "name": "coins",
+      "seconds": 0.9,
+      "often": "after every road",
+      "what": "A few coins fall into a cup.",
+      "zh": "几枚钱"
+    },
+    {
+      "name": "mend",
+      "seconds": 1.2,
+      "often": "sixteen times in all",
+      "what": "A small hammer and a shine.",
+      "zh": "修好了"
+    },
+    {
+      "name": "win",
+      "seconds": 2,
+      "often": "once every three minutes",
+      "what": "The spoon band is proud.",
+      "zh": "走通了"
+    },
+    {
+      "name": "lose",
+      "seconds": 1.7,
+      "often": "now and then",
+      "what": "Three falling notes and everybody sits down.",
+      "zh": "锅空了"
+    },
+    {
+      "name": "table",
+      "seconds": 1.4,
+      "often": "twelve times in all",
+      "what": "Bowls are put on a table and somebody says ah.",
+      "zh": "摆一桌"
+    },
+    {
+      "name": "end",
+      "seconds": 5,
+      "often": "once",
+      "what": "The walking tune comes home.",
+      "zh": "结尾"
+    }
+  ]
+}

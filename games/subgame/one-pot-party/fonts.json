@@ -1,0 +1,36 @@
+{
+  "title-ja": {
+    "from": "delagothic",
+    "to": "fonts/title-ja.ttf"
+  },
+  "title-zh": {
+    "from": "zcoolhuangyou",
+    "to": "fonts/title-zh.ttf"
+  },
+  "title-en": {
+    "from": "lilita",
+    "to": "fonts/title-en.ttf"
+  },
+  "text-ja": {
+    "from": "rocknroll",
+    "to": "fonts/text-ja.ttf",
+    "extra": "\u00bd\u2212\u00d7"
+  },
+  "text-zh": {
+    "from": "notosanssc",
+    "to": "fonts/text-zh.ttf",
+    "weight": 700,
+    "extra": "\u00bd\u2212\u00d7"
+  },
+  "text-en": {
+    "from": "fredoka",
+    "weight": 600,
+    "to": "fonts/text-en.ttf",
+    "extra": "\u00bd\u2212\u00d7"
+  },
+  "number": {
+    "from": "lilita",
+    "to": "fonts/number.ttf",
+    "extra": "\u00bd\u2212+\u00d7/.0123456789"
+  }
+}

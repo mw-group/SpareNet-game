@@ -1,0 +1,1031 @@
+{
+  "style": "Style: small figures of modelling clay in bright daylight, next to real kitchen things of blue speckled enamel. Round soft shapes, fingerprints, one sun from the upper left, short soft shadows. No outlines. Colours: enamel blue #2b4a8f, white #fbfaf4, tomato #d9472b, butter #f6c445, leaf #6f9f4a, sky #bfe3de, blush #f3a79a. Cheerful, hungry, no blood, nobody looks dangerous. No text, no letters, no numbers, no logo, no signature.",
+  "items": [
+    {
+      "name": "cover",
+      "file": "cover.png",
+      "size": [
+        1280,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "A huge blue enamel pot full of golden soup steams in the middle of a country road. A small sword fighter in a yellow coat lifts a spoon with pride, a shield bearer with a round teal shield and a little fire mage in a red pointed hat hold on to the rim. From the right a big round white dumpling king with a golden crown leans in and wants to taste. Green hills, small houses with coloured roofs, bright day."
+    },
+    {
+      "name": "hero-0",
+      "file": "assets/img/hero-0.png",
+      "size": [
+        200,
+        240
+      ],
+      "transparent": true,
+      "prompt": "Full figure from the front, short legs, round head without a face, arms a little away from the body, empty hands: a small sword fighter in a yellow coat with a brown belt and a white quilted cap, like flour on the head."
+    },
+    {
+      "name": "mug-0",
+      "file": "assets/img/mug-0.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "prompt": "Round portrait on a coloured disc, friendly face: a small sword fighter in a yellow coat with a brown belt and a white quilted cap, like flour on the head."
+    },
+    {
+      "name": "hero-1",
+      "file": "assets/img/hero-1.png",
+      "size": [
+        200,
+        240
+      ],
+      "transparent": true,
+      "prompt": "Full figure from the front, short legs, round head without a face, arms a little away from the body, empty hands: a sturdy shield bearer with dark skin, black hair and a blue coat."
+    },
+    {
+      "name": "mug-1",
+      "file": "assets/img/mug-1.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "prompt": "Round portrait on a coloured disc, friendly face: a sturdy shield bearer with dark skin, black hair and a blue coat."
+    },
+    {
+      "name": "hero-2",
+      "file": "assets/img/hero-2.png",
+      "size": [
+        200,
+        240
+      ],
+      "transparent": true,
+      "prompt": "Full figure from the front, short legs, round head without a face, arms a little away from the body, empty hands: a very small fire mage in a red dress with buttons, blond hair and a big red pointed hat with a green leaf."
+    },
+    {
+      "name": "mug-2",
+      "file": "assets/img/mug-2.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "prompt": "Round portrait on a coloured disc, friendly face: a very small fire mage in a red dress with buttons, blond hair and a big red pointed hat with a green leaf."
+    },
+    {
+      "name": "mien-ok",
+      "file": "assets/img/mien-ok.png",
+      "size": [
+        100,
+        70
+      ],
+      "transparent": true,
+      "prompt": "Only a face, no head: two black eyes, small smile, pink cheeks."
+    },
+    {
+      "name": "mien-happy",
+      "file": "assets/img/mien-happy.png",
+      "size": [
+        100,
+        70
+      ],
+      "transparent": true,
+      "prompt": "Only a face, no head: eyes closed upwards in joy, open mouth."
+    },
+    {
+      "name": "mien-gulp",
+      "file": "assets/img/mien-gulp.png",
+      "size": [
+        100,
+        70
+      ],
+      "transparent": true,
+      "prompt": "Only a face, no head: eyes closed, cheeks full of soup, a tiny mouth."
+    },
+    {
+      "name": "mien-tired",
+      "file": "assets/img/mien-tired.png",
+      "size": [
+        100,
+        70
+      ],
+      "transparent": true,
+      "prompt": "Only a face, no head: heavy eyelids, a small wavy mouth."
+    },
+    {
+      "name": "sword",
+      "file": "assets/img/sword.png",
+      "size": [
+        80,
+        200
+      ],
+      "transparent": true,
+      "prompt": "A broad short sword, upright, golden guard."
+    },
+    {
+      "name": "shield",
+      "file": "assets/img/shield.png",
+      "size": [
+        180,
+        200
+      ],
+      "transparent": true,
+      "prompt": "A round teal shield with a white bowl of soup painted on it."
+    },
+    {
+      "name": "pot-back",
+      "file": "assets/img/pot-back.png",
+      "size": [
+        480,
+        360
+      ],
+      "transparent": true,
+      "prompt": "Only the inside and the far rim of a big round enamel pot, dark blue with white speckles, white inside, two handles."
+    },
+    {
+      "name": "pot-front",
+      "file": "assets/img/pot-front.png",
+      "size": [
+        480,
+        360
+      ],
+      "transparent": true,
+      "prompt": "The front half of the same pot, dark blue with white speckles, a white rim, an empty white field in the middle for a number."
+    },
+    {
+      "name": "ladle",
+      "file": "assets/img/ladle.png",
+      "size": [
+        90,
+        220
+      ],
+      "transparent": true,
+      "prompt": "A steel ladle with a long handle, full of soup."
+    },
+    {
+      "name": "shade",
+      "file": "assets/img/shade.png",
+      "size": [
+        260,
+        60
+      ],
+      "transparent": true,
+      "prompt": "A soft flat dark oval, only a shadow."
+    },
+    {
+      "name": "steam",
+      "file": "assets/img/steam.png",
+      "size": [
+        120,
+        120
+      ],
+      "transparent": true,
+      "prompt": "One soft white curl of steam."
+    },
+    {
+      "name": "puddle",
+      "file": "assets/img/puddle.png",
+      "size": [
+        120,
+        44
+      ],
+      "transparent": true,
+      "prompt": "A flat puddle of orange soup on the ground."
+    },
+    {
+      "name": "soup-0",
+      "file": "assets/img/soup-0.png",
+      "size": [
+        380,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Only the surface of a soup seen at a flat angle, a wide oval: very pale and thin, nearly water. Same oval in all five."
+    },
+    {
+      "name": "soup-1",
+      "file": "assets/img/soup-1.png",
+      "size": [
+        380,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Only the surface of a soup seen at a flat angle, a wide oval: light yellow. Same oval in all five."
+    },
+    {
+      "name": "soup-2",
+      "file": "assets/img/soup-2.png",
+      "size": [
+        380,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Only the surface of a soup seen at a flat angle, a wide oval: golden orange with carrots and herbs. Same oval in all five."
+    },
+    {
+      "name": "soup-3",
+      "file": "assets/img/soup-3.png",
+      "size": [
+        380,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Only the surface of a soup seen at a flat angle, a wide oval: dark orange, rich. Same oval in all five."
+    },
+    {
+      "name": "soup-4",
+      "file": "assets/img/soup-4.png",
+      "size": [
+        380,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Only the surface of a soup seen at a flat angle, a wide oval: deep red brown, very thick. Same oval in all five."
+    },
+    {
+      "name": "foe-0",
+      "file": "assets/img/foe-0.png",
+      "size": [
+        260,
+        260
+      ],
+      "transparent": true,
+      "prompt": "A lump of brown mud with two small arms, from the front, stubborn and funny, WITHOUT eyes and mouth: the face is laid over it by the game. Feet at the lower edge."
+    },
+    {
+      "name": "foe-1",
+      "file": "assets/img/foe-1.png",
+      "size": [
+        260,
+        260
+      ],
+      "transparent": true,
+      "prompt": "A red mushroom with white dots on one leg, from the front, stubborn and funny, WITHOUT eyes and mouth: the face is laid over it by the game. Feet at the lower edge."
+    },
+    {
+      "name": "foe-2",
+      "file": "assets/img/foe-2.png",
+      "size": [
+        260,
+        260
+      ],
+      "transparent": true,
+      "prompt": "A grey rat with a stolen wooden spoon, from the front, stubborn and funny, WITHOUT eyes and mouth: the face is laid over it by the game. Feet at the lower edge."
+    },
+    {
+      "name": "foe-3",
+      "file": "assets/img/foe-3.png",
+      "size": [
+        260,
+        260
+      ],
+      "transparent": true,
+      "prompt": "A ram of grey stone with curled horns, from the front, stubborn and funny, WITHOUT eyes and mouth: the face is laid over it by the game. Feet at the lower edge."
+    },
+    {
+      "name": "foe-4",
+      "file": "assets/img/foe-4.png",
+      "size": [
+        260,
+        260
+      ],
+      "transparent": true,
+      "prompt": "A flame, from the front, stubborn and funny, WITHOUT eyes and mouth: the face is laid over it by the game. Feet at the lower edge."
+    },
+    {
+      "name": "foe-5",
+      "file": "assets/img/foe-5.png",
+      "size": [
+        260,
+        260
+      ],
+      "transparent": true,
+      "prompt": "An old tree stump with roots as feet, from the front, stubborn and funny, WITHOUT eyes and mouth: the face is laid over it by the game. Feet at the lower edge."
+    },
+    {
+      "name": "foe-6",
+      "file": "assets/img/foe-6.png",
+      "size": [
+        260,
+        260
+      ],
+      "transparent": true,
+      "prompt": "A blue fish with an enormous mouth, standing on its tail, from the front, stubborn and funny, WITHOUT eyes and mouth: the face is laid over it by the game. Feet at the lower edge."
+    },
+    {
+      "name": "foe-7",
+      "file": "assets/img/foe-7.png",
+      "size": [
+        260,
+        260
+      ],
+      "transparent": true,
+      "prompt": "A pile of two snowballs with a scarf, from the front, stubborn and funny, WITHOUT eyes and mouth: the face is laid over it by the game. Feet at the lower edge."
+    },
+    {
+      "name": "foe-8",
+      "file": "assets/img/foe-8.png",
+      "size": [
+        260,
+        260
+      ],
+      "transparent": true,
+      "prompt": "A crab whose shell is an iron wok, from the front, stubborn and funny, WITHOUT eyes and mouth: the face is laid over it by the game. Feet at the lower edge."
+    },
+    {
+      "name": "foe-9",
+      "file": "assets/img/foe-9.png",
+      "size": [
+        260,
+        260
+      ],
+      "transparent": true,
+      "prompt": "A round grey cloud woman with blown-up cheeks and flying hair, from the front, stubborn and funny, WITHOUT eyes and mouth: the face is laid over it by the game. Feet at the lower edge."
+    },
+    {
+      "name": "foe-10",
+      "file": "assets/img/foe-10.png",
+      "size": [
+        260,
+        260
+      ],
+      "transparent": true,
+      "prompt": "A big brown bear in a blue sleeping cap, from the front, stubborn and funny, WITHOUT eyes and mouth: the face is laid over it by the game. Feet at the lower edge."
+    },
+    {
+      "name": "foe-11",
+      "file": "assets/img/foe-11.png",
+      "size": [
+        260,
+        260
+      ],
+      "transparent": true,
+      "prompt": "A green snake with three heads, from the front, stubborn and funny, WITHOUT eyes and mouth: the face is laid over it by the game. Feet at the lower edge."
+    },
+    {
+      "name": "foe-12",
+      "file": "assets/img/foe-12.png",
+      "size": [
+        260,
+        260
+      ],
+      "transparent": true,
+      "prompt": "A block of ice with icicles, pointed at the bottom, from the front, stubborn and funny, WITHOUT eyes and mouth: the face is laid over it by the game. Feet at the lower edge."
+    },
+    {
+      "name": "foe-13",
+      "file": "assets/img/foe-13.png",
+      "size": [
+        260,
+        260
+      ],
+      "transparent": true,
+      "prompt": "A spring of blue water standing up from a ring of stones, from the front, stubborn and funny, WITHOUT eyes and mouth: the face is laid over it by the game. Feet at the lower edge."
+    },
+    {
+      "name": "foe-14",
+      "file": "assets/img/foe-14.png",
+      "size": [
+        260,
+        260
+      ],
+      "transparent": true,
+      "prompt": "A huge round white dumpling with a golden crown, sitting on a blue plate, from the front, stubborn and funny, WITHOUT eyes and mouth: the face is laid over it by the game. Feet at the lower edge."
+    },
+    {
+      "name": "look-ok",
+      "file": "assets/img/look-ok.png",
+      "size": [
+        150,
+        100
+      ],
+      "transparent": true,
+      "prompt": "Only a face, no head: two round eyes looking left, a small mouth."
+    },
+    {
+      "name": "look-mad",
+      "file": "assets/img/look-mad.png",
+      "size": [
+        150,
+        100
+      ],
+      "transparent": true,
+      "prompt": "Only a face, no head: the same eyes under slanted brows, a mouth with two teeth."
+    },
+    {
+      "name": "look-ouch",
+      "file": "assets/img/look-ouch.png",
+      "size": [
+        150,
+        100
+      ],
+      "transparent": true,
+      "prompt": "Only a face, no head: eyes pressed together, open mouth."
+    },
+    {
+      "name": "look-shy",
+      "file": "assets/img/look-shy.png",
+      "size": [
+        150,
+        100
+      ],
+      "transparent": true,
+      "prompt": "Only a face, no head: eyes looking aside, red cheeks, a small wavy mouth."
+    },
+    {
+      "name": "land-0",
+      "file": "assets/img/land-0.png",
+      "size": [
+        1280,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Wide scene of clay, seen from the side: green hills with three small houses with coloured roofs, a pale blue sky with clouds. A light sandy road runs level through the lower third, from y 430 to y 610 of 720. Nothing important in front of it, calm upper fifth."
+    },
+    {
+      "name": "land-1",
+      "file": "assets/img/land-1.png",
+      "size": [
+        1280,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Wide scene of clay, seen from the side: a bamboo wood, light green, bamboo stems in the background. A light sandy road runs level through the lower third, from y 430 to y 610 of 720. Nothing important in front of it, calm upper fifth."
+    },
+    {
+      "name": "land-2",
+      "file": "assets/img/land-2.png",
+      "size": [
+        1280,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Wide scene of clay, seen from the side: pink and brown rocks at evening. A light sandy road runs level through the lower third, from y 430 to y 610 of 720. Nothing important in front of it, calm upper fifth."
+    },
+    {
+      "name": "land-3",
+      "file": "assets/img/land-3.png",
+      "size": [
+        1280,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Wide scene of clay, seen from the side: snowy mountains and an icy blue sky. A light sandy road runs level through the lower third, from y 430 to y 610 of 720. Nothing important in front of it, calm upper fifth."
+    },
+    {
+      "name": "land-4",
+      "file": "assets/img/land-4.png",
+      "size": [
+        1280,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Wide scene of clay, seen from the side: a red brick kitchen like a cave, ladles hanging from the ceiling, warm orange light. A light sandy road runs level through the lower third, from y 430 to y 610 of 720. Nothing important in front of it, calm upper fifth."
+    },
+    {
+      "name": "radish",
+      "file": "assets/img/radish.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 30 pixels: a white and pink radish."
+    },
+    {
+      "name": "mushroom",
+      "file": "assets/img/mushroom.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 30 pixels: a brown mushroom."
+    },
+    {
+      "name": "ham",
+      "file": "assets/img/ham.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 30 pixels: a ham with a bone."
+    },
+    {
+      "name": "rice",
+      "file": "assets/img/rice.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 30 pixels: a blue bowl of rice."
+    },
+    {
+      "name": "tofu",
+      "file": "assets/img/tofu.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 30 pixels: a cube of tofu."
+    },
+    {
+      "name": "kelp",
+      "file": "assets/img/kelp.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 30 pixels: a green strip of kelp."
+    },
+    {
+      "name": "chili",
+      "file": "assets/img/chili.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 30 pixels: a red chili."
+    },
+    {
+      "name": "pepper",
+      "file": "assets/img/pepper.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 30 pixels: a pepper mill."
+    },
+    {
+      "name": "bone",
+      "file": "assets/img/bone.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 30 pixels: a big white bone."
+    },
+    {
+      "name": "tool-pot",
+      "file": "assets/img/tool-pot.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 30 pixels: a small blue enamel pot."
+    },
+    {
+      "name": "tool-sword",
+      "file": "assets/img/tool-sword.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 30 pixels: a sword on a whetstone."
+    },
+    {
+      "name": "tool-shield",
+      "file": "assets/img/tool-shield.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 30 pixels: a teal shield with a plus."
+    },
+    {
+      "name": "tool-fire",
+      "file": "assets/img/tool-fire.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 30 pixels: three logs with a flame."
+    },
+    {
+      "name": "drop",
+      "file": "assets/img/drop.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 30 pixels: one orange drop of soup."
+    },
+    {
+      "name": "spoon",
+      "file": "assets/img/spoon.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 30 pixels: a steel spoon."
+    },
+    {
+      "name": "stir",
+      "file": "assets/img/stir.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 30 pixels: a wooden spoon turning."
+    },
+    {
+      "name": "water",
+      "file": "assets/img/water.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 30 pixels: a wooden dipper full of water."
+    },
+    {
+      "name": "coin",
+      "file": "assets/img/coin.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 30 pixels: a gold coin."
+    },
+    {
+      "name": "bowl",
+      "file": "assets/img/bowl.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 30 pixels: a red bowl of steaming soup."
+    },
+    {
+      "name": "nobowl",
+      "file": "assets/img/nobowl.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 30 pixels: only the grey outline of a bowl."
+    },
+    {
+      "name": "pause",
+      "file": "assets/img/pause.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 30 pixels: two upright bars."
+    },
+    {
+      "name": "back",
+      "file": "assets/img/back.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 30 pixels: an arrow to the left."
+    },
+    {
+      "name": "lock",
+      "file": "assets/img/lock.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 30 pixels: a closed padlock."
+    },
+    {
+      "name": "hand",
+      "file": "assets/img/hand.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 30 pixels: an open white hand with one pointing finger."
+    },
+    {
+      "name": "puff",
+      "file": "assets/img/puff.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 30 pixels: a small cloud of dust."
+    },
+    {
+      "name": "clank",
+      "file": "assets/img/clank.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 30 pixels: a pale spiky flash."
+    },
+    {
+      "name": "note",
+      "file": "assets/img/note.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 30 pixels: a small sheet of paper."
+    },
+    {
+      "name": "blaze",
+      "file": "assets/img/blaze.png",
+      "size": [
+        220,
+        240
+      ],
+      "transparent": true,
+      "prompt": "A tongue of fire, wide at the bottom, orange and yellow."
+    },
+    {
+      "name": "table",
+      "file": "assets/img/table.png",
+      "size": [
+        170,
+        110
+      ],
+      "transparent": true,
+      "prompt": "A small round wooden table seen from slightly above."
+    },
+    {
+      "name": "folk-0",
+      "file": "assets/img/folk-0.png",
+      "size": [
+        110,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Half figure from the waist up, as if sitting at a table, friendly face: an old man with white hair, red coat."
+    },
+    {
+      "name": "folk-1",
+      "file": "assets/img/folk-1.png",
+      "size": [
+        110,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Half figure from the waist up, as if sitting at a table, friendly face: a woman with dark curls, green coat."
+    },
+    {
+      "name": "folk-2",
+      "file": "assets/img/folk-2.png",
+      "size": [
+        110,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Half figure from the waist up, as if sitting at a table, friendly face: a farmer with a straw hat, blue coat."
+    },
+    {
+      "name": "folk-3",
+      "file": "assets/img/folk-3.png",
+      "size": [
+        110,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Half figure from the waist up, as if sitting at a table, friendly face: a boy with short black hair, yellow coat."
+    },
+    {
+      "name": "folk-4",
+      "file": "assets/img/folk-4.png",
+      "size": [
+        110,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Half figure from the waist up, as if sitting at a table, friendly face: a grandmother with a bun, violet coat."
+    },
+    {
+      "name": "folk-5",
+      "file": "assets/img/folk-5.png",
+      "size": [
+        110,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Half figure from the waist up, as if sitting at a table, friendly face: a red-haired girl with plaits."
+    },
+    {
+      "name": "folk-6",
+      "file": "assets/img/folk-6.png",
+      "size": [
+        110,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Half figure from the waist up, as if sitting at a table, friendly face: a miller with a cap."
+    },
+    {
+      "name": "folk-7",
+      "file": "assets/img/folk-7.png",
+      "size": [
+        110,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Half figure from the waist up, as if sitting at a table, friendly face: a fisherman with a beard."
+    },
+    {
+      "name": "folk-8",
+      "file": "assets/img/folk-8.png",
+      "size": [
+        110,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Half figure from the waist up, as if sitting at a table, friendly face: a mother with a headscarf."
+    },
+    {
+      "name": "folk-9",
+      "file": "assets/img/folk-9.png",
+      "size": [
+        110,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Half figure from the waist up, as if sitting at a table, friendly face: a bald smith."
+    },
+    {
+      "name": "folk-10",
+      "file": "assets/img/folk-10.png",
+      "size": [
+        110,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Half figure from the waist up, as if sitting at a table, friendly face: two small twins."
+    },
+    {
+      "name": "folk-11",
+      "file": "assets/img/folk-11.png",
+      "size": [
+        110,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Half figure from the waist up, as if sitting at a table, friendly face: the bear in its sleeping cap."
+    },
+    {
+      "name": "plate-main",
+      "file": "assets/img/plate-main.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Tomato red enamel: a flat sign like an old kitchen sign, rounded corners, a soft shine. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-side",
+      "file": "assets/img/plate-side.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "White enamel with a blue rim: a flat sign like an old kitchen sign, rounded corners, a soft shine. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-paper",
+      "file": "assets/img/plate-paper.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "White enamel with a blue rim, large: a flat sign like an old kitchen sign, rounded corners, a soft shine. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-lit",
+      "file": "assets/img/plate-lit.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Butter yellow enamel with a blue rim: a flat sign like an old kitchen sign, rounded corners, a soft shine. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-slot",
+      "file": "assets/img/plate-slot.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pale blue grey enamel: a flat sign like an old kitchen sign, rounded corners, a soft shine. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-grey",
+      "file": "assets/img/plate-grey.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pale grey, half see-through: a flat sign like an old kitchen sign, rounded corners, a soft shine. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-strip",
+      "file": "assets/img/plate-strip.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Dark blue enamel: a flat sign like an old kitchen sign, rounded corners, a soft shine. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-dark",
+      "file": "assets/img/plate-dark.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Dull blue grey enamel: a flat sign like an old kitchen sign, rounded corners, a soft shine. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-sip0",
+      "file": "assets/img/plate-sip0.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pale yellow enamel with an amber rim: a flat sign like an old kitchen sign, rounded corners, a soft shine. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-sip1",
+      "file": "assets/img/plate-sip1.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pale teal enamel with a teal rim: a flat sign like an old kitchen sign, rounded corners, a soft shine. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-sip2",
+      "file": "assets/img/plate-sip2.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pale rose enamel with a red rim: a flat sign like an old kitchen sign, rounded corners, a soft shine. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-on",
+      "file": "assets/img/plate-on.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Butter yellow, a thicker amber rim: a flat sign like an old kitchen sign, rounded corners, a soft shine. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-focus",
+      "file": "assets/img/plate-focus.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Only an amber frame, empty and transparent inside: a flat sign like an old kitchen sign, rounded corners, a soft shine. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    }
+  ]
+}
