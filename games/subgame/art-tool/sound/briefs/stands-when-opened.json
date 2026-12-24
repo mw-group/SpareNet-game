@@ -8,7 +8,7 @@
     {
       "name": "room",
       "seconds": 60,
-      "what": "A quiet room in the evening with a soft clock; at most a few single low piano notes far apart. Loops without a seam.",
+      "what": "A quiet room in the evening with a soft clock far off; now and then a single warm, low sound, far apart. Loops without a seam.",
       "zh": "傍晚安静的屋子，远处有钟"
     }
   ],
@@ -94,7 +94,7 @@
       "name": "done",
       "seconds": 2.4,
       "often": "rarely",
-      "what": "Four soft notes going up, music box and felt",
+      "what": "A small, soft rise, like something fragile standing up and staying up",
       "zh": "四个往上的软音"
     },
     {
