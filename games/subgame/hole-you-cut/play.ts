@@ -12,6 +12,8 @@ export type Kind = 'night' | 'door' | 'long';
 const DEPTH = [198, 222, 246, 270], BAR = 285, C = { glow: rgb(PAL.glow), lamp: rgb(PAL.lamp), red: rgb(PAL.red), snow: rgb(PAL.snow), ice: rgb(PAL.ice), void: rgb(PAL.void), deep: rgb(PAL.deep), wood0: rgb(PAL.wood0), wood1: rgb(PAL.wood1), wood2: rgb(PAL.wood2), wood3: rgb(PAL.wood3), night: rgb(PAL.night) };
 interface Bit { x: number; y: number; vx: number; vy: number; g: number; left: number; col: number; shine: boolean }
 interface Swim { fish: number; x: number; y: number; v: number }
+/** How wide the very first hole has to be sawn, in centimetres; two dashed lines show it on the ice. */
+const FIRST = 13;
 type Act = 'saw' | 'fill' | 'shovel' | 'extra';
 
 export class Play {
@@ -36,7 +38,7 @@ export class Play {
   }
   private water(layer: number): void {
     const { n, ctx } = this; if (n.line) { const ph = n.line.phase; if (ph === 'up' || ph === 'down') return; if (n.pull()) { ctx.audio.play('reel', { volume: 0.7 }); if (this.teach === 2) { this.teach = 3; this.hush(); } } return; }
-    if (layer < 0 || layer >= n.layers) return; if (n.cast(layer)) { this.pick = layer; if (this.teach === 1) { this.teach = 2; this.tell(say(T.t2, this.lang), 99, 'pull'); } } else ctx.audio.play('dull', { volume: 0.5 });
+    if (this.teach === 0 || layer < 0 || layer >= n.layers) return; if (n.cast(layer)) { this.pick = layer; if (this.teach === 1) { this.teach = 2; this.tell(say(T.t2, this.lang), 99, 'pull'); } } else ctx.audio.play('dull', { volume: 0.5 });
   }
   private hands(): void {
     const { ctx, n } = this, { input } = ctx, q = input.pointer; if (q.pressed) {
@@ -51,7 +53,7 @@ export class Play {
   update(dt: number): void {
     this.age += dt; const { n, ctx, lang } = this; if (this.over > 0) { this.over -= dt; this.move(dt); if (this.over <= 0) { this.over = -1; this.done({ caught: n.caught, over: n.ended === 'over', lamp: n.lamp, total: n.total }); } return; } if (this.over < 0) return;
     this.hands(); const before = n.w; if (this.teach < 2) { const t = n.t; n.step(dt); n.t = t; } else n.step(dt); for (const e of n.events) this.on(e.kind, e.value ?? 0); n.events = [];
-    if (this.teach === 0 && n.w >= 13) { this.teach = 1; this.tell(say(T.t1, lang), 99, 'cast'); } if (n.sawing && n.w > before) { for (const d of [-1, 1]) if (ctx.random.next() < dt * 40) this.bit(MID + d * this.half, TOP - 2, d * ctx.random.range(4, 34), -ctx.random.range(20, 50), 130, 0.5, ctx.random.next() < 0.5 ? C.snow : C.ice); }
+    if (this.teach === 0 && n.w >= FIRST) { this.teach = 1; this.tell(say(T.t1, lang), 99, 'cast'); } if (n.sawing && n.w > before) { for (const d of [-1, 1]) if (ctx.random.next() < dt * 40) this.bit(MID + d * this.half, TOP - 2, d * ctx.random.range(4, 34), -ctx.random.range(20, 50), 130, 0.5, ctx.random.next() < 0.5 ? C.snow : C.ice); }
     this.loops.saw.volume = n.sawing ? 0.6 : 0; this.half += (n.w * CM / 2 - this.half) * Math.min(1, dt * 14); const g = n.guest, p = g?.phase === 'sign' ? 1 - g.t / GUESTS[g.id].warn : 0; this.calm += ((g && g.phase !== 'soon' ? 0 : 1) - this.calm) * Math.min(1, dt * 3); this.loops.lake.volume = 0.1 + 0.42 * this.calm;
     if (g?.phase === 'sign') { if (g.id === FINGER && ctx.random.next() < dt * (8 + 26 * p)) this.bit(MID + (ctx.random.next() < 0.5 ? -1 : 1) * (this.half - 1.5), UNDER + ctx.random.range(4, 60), 0, -ctx.random.range(26, 40), -8, 1.6, 0xbfe6ea, true); if (g.id === SHOULDER && ctx.random.next() < dt * 5 * p) this.bit(ctx.random.range(20, 160), TOP + 2, 0, -8, 60, 0.5, C.snow); } const want = g?.id === PALM ? (g.phase === 'sign' ? 3 + 11 * p : g.phase === 'look' ? 12 : 0) : 0; this.sink += (want - this.sink) * Math.min(1, dt * 2.5);
     const reach = !g ? 0 : g.phase === 'in' ? 1 : g.phase === 'look' ? 0.42 : g.phase === 'sign' && g.t < 2.4 ? 0.3 * (1 - g.t / 2.4) : 0; this.rise += ((g?.phase === 'in' && g.t < 1.4 ? 0 : reach) - this.rise) * Math.min(1, dt * (g?.phase === 'in' ? 5 : 2.6)); this.crack = g?.id === SHOULDER && g.phase !== 'quiet' ? Math.min(1, this.crack + dt * 0.12) : Math.max(0, this.crack - dt * 0.05); this.move(dt);
@@ -117,6 +119,7 @@ export class Play {
     if (n.def.saw !== false) cell(0, 'item.0', n.canSaw, n.sawing); cell(1, n.snow ? 'pail' : 'pail0', n.canFill, !!this.down.fill || n.busy?.kind === 'fill'); for (let i = 0; i < BUCKETS; i++) s.rect(50 + i * 5, BAR + 3, 4, 4, i < n.snow ? C.snow : 0x2a1a14, true); cell(2, 'shovel', n.canShovel, !!this.down.shovel || n.busy?.kind === 'shovel'); if (xe) cell(3, xe === 'cut' ? 'scissors' : 'tub1', true, !!this.down.extra);
     const b = n.busy; if (b) { const total = b.kind === 'fill' ? 2 : b.kind === 'shovel' ? 4 : TIE, q = 1 - b.left / total, i = b.kind === 'fill' ? 1 : b.kind === 'shovel' ? 2 : 3; if (b.kind !== 'tie') s.rect(5 + i * 44, BAR + 30, Math.round(38 * q), 2, C.lamp, true); }
     if (this.hint) { const h = this.hint, hw = Math.min(172, (h.width * h.scaleX) / 4 + 10), hh = h.height / 4 + 5, cy = 160 - h.y / 4; s.plate(Math.round(90 - hw / 2), Math.round(cy - hh / 2 - 1), Math.round(hw), Math.round(hh + 3), 0x0c1626, 0x8fc3cf, 0x0c1626); }
+    if (this.teach === 0) { const r = Math.round(FIRST * CM / 2); for (const x of [MID - r - 1, MID + r]) { for (let y = TOP - 12; y < UNDER + 4; y += 5) s.rect(x, y, 1, 3, C.lamp, true); s.rect(x - 1, TOP - 14, 3, 2, C.lamp, true); } }
     if (this.teach < 9) { const k = this.teach, bob = Math.sin(this.age * 4) * 2, up = n.line?.phase === 'under'; if (k === 0) s.put(P('hand'), 32, BAR + 9 + bob); else if (k === 1) s.put(P('hand'), 108, DEPTH[0] + 4 + bob); else if (k === 2 && up) s.put(P('hand'), 120, DEPTH[0] + 4 + bob); }
   }
   private hintCovers(i: number): boolean { if (!this.hint) return false; const top = 160 - this.hint.y / 4 - this.hint.height / 8 - 6; return DEPTH[i] > top - 4; }
