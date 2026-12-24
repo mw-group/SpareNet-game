@@ -229,7 +229,7 @@
 - “Who turned off the fan? WHO TURNED OFF THE FAN?” / 「だれ、扇風機とめたの。だれ！」/ “谁关的电扇？谁！”
 - “Next time we sit a flat. On the ground. With neighbours.” / 「次はマンションにしよう。となりがうるさいとこ。」/ “下回看公寓的房子，要隔壁很吵的那种。”
 
-小满（妹妹，八岁，已经和两位熟了）：
+小米（妹妹，八岁，已经和两位熟了）：
 - “He wiped his shoes. That's nice of him.” / 「くつ、ふいてたよ。えらいね。」/ “他擦鞋了，真懂事。”
 - “The big one snores in two notes.” / 「大きいほうの、いびき、二つの音なの。」/ “大的那个打呼噜有两个音。”
 - “Can he have the shed?” / 「物置、あの人にあげたら？」/ “把小棚子给他住行吗？”
