@@ -1,8 +1,9 @@
 // The workbench of one game: everything that was done to make it, laid out on a canvas the creator can move
-// around. The first generation takes three rows: the words, the design and the art list; under them the pictures
-// and the sounds, which are made side by side, each group in its own frame; under those the program, the build,
-// the game itself and its review. Every later change is one short row below. Lines with arrow heads show the
-// order. The program itself is never shown, only what was done to it.
+// around. The first generation takes three rows: the words, the design and the art list; under them what is made
+// from the art list at the same time, side by side: the game's pictures, the interface pictures, the effect
+// textures, the sounds, each group in its own frame, and the program; under those the build, the game itself and
+// its review. Every later change is one short row below. Curved lines with arrow heads show the order. The program
+// itself is never shown, only what was done to it.
 
 import { Check, CircleAlert, CircleDashed, Code2, Hammer, Lightbulb, Loader, MessageSquareText, Music, Palette, Pause, Pencil, Play, RefreshCw, Send, ShieldCheck, StepForward, Undo2, Volume2, type LucideIcon } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
@@ -25,7 +26,7 @@ interface Board {
   game: Game; creditMicro: number; jobs: Run[];
   plan: { title?: Texts; blurb?: Texts; loop?: string; end?: string; score?: string; difficulty?: string; actions: { name?: string; does?: string }[]; scenes: { name?: string; what?: string }[] } | null;
   art: { style?: string; view?: string; palette: { hex?: string; role?: string }[]; images: Item[]; sounds: Item[]; music: Item | null } | null;
-  assets: { kind: string; name: string; file: string }[];
+  assets: { kind: string; name: string; file: string; placeholder?: boolean }[];
   old: Old[];
   redo: { pictures: boolean; imageMicro: number; soundLowMicro: number; soundHighMicro: number };
   /** How the first generation stands between its steps. */
@@ -36,28 +37,52 @@ type Part = 'plan' | 'art' | 'assets' | 'code' | 'build';
 type Open = 'plan' | 'art' | 'code' | 'build';
 const PARTS: Part[] = ['plan', 'art', 'assets', 'code', 'build'];
 const PART_NAME: Record<Part, Parameters<T>[0]> = { plan: 'studio.plan', art: 'board.partArt', assets: 'board.assets', code: 'common.program', build: 'studio.build' };
-interface Item { name: string; for?: string; prompt?: string }
+interface Item { name: string; for?: string; prompt?: string; class?: 'game' | 'ui' | 'fx' }
 type Tone = NonNullable<CanvasNode['tone']>;
 
 
-const STAGES = ['plan', 'art', 'code', 'build'] as const;
+const STAGES = ['plan', 'art', 'assets', 'code', 'build'] as const;
+type Stage = (typeof STAGES)[number];
 // One set of sizes and gaps for the whole canvas: cards of a kind are all the same size, cards in a block stand GAP apart, blocks BLOCK apart.
 const GAP = 40, BLOCK = 140, TITLE = 60;
 const CARD = { ask: { w: 300, h: 220 }, plan: { w: 360, h: 420 }, art: { w: 340, h: 420 }, code: { w: 340, h: 300 }, build: { w: 340, h: 300 }, review: { w: 300, h: 240 } };
 const TILE = { w: 160, h: 170 }, SOUND = { w: 260, h: 56 };
 const TILES_WIDE = 3 * TILE.w + 2 * GAP;
 // A frame stands around the pictures, another around the sounds: PAD inside its border, HEAD for its name.
-const PAD = 24, HEAD = 44, PICTURES_WIDE = 4, SOUNDS_WIDE = 2;
+const PAD = 24, HEAD = 44, SOUNDS_WIDE = 2;
+// The classes of pictures, each with a frame of its own: its name and how many tiles stand in one line of it.
+const GROUPS: { id: 'game' | 'ui' | 'fx'; name: Parameters<T>[0]; cols: number }[] = [
+  { id: 'game', name: 'board.gameArt', cols: 4 }, { id: 'ui', name: 'board.uiArt', cols: 3 }, { id: 'fx', name: 'board.effects', cols: 2 },
+];
 const active = (r: Run) => r.status === 'queued' || r.status === 'running';
 
-/** How far a run is: the tone of each of its four stages. */
-function tones(r: Run): Record<(typeof STAGES)[number], Tone> {
+/** How far a run is: the tone of each of its stages. */
+function tones(r: Run): Record<Stage, Tone> {
   const has = (step: string, code: string) => r.events.some((e) => e.step === step && e.code === code);
-  const done = [has('plan', 'done') || has('plan', 'read'), has('code', 'start') || has('code', 'kept'), has('build', 'start'), r.status === 'done'];
-  if (r.status === 'done') done.fill(true);
-  const at = done.indexOf(false);
-  const out = {} as Record<(typeof STAGES)[number], Tone>;
-  STAGES.forEach((s, i) => { out[s] = done[i] ? 'done' : i === at && r.status === 'failed' ? 'bad' : i === at && r.status === 'running' ? 'now' : 'wait'; });
+  const out = {} as Record<Stage, Tone>;
+  if (r.kind !== 'generate') {
+    // A change goes through its steps one after the other.
+    const order = ['plan', 'art', 'code', 'build'] as const;
+    const done = [has('plan', 'done') || has('plan', 'read'), has('code', 'start') || has('code', 'kept'), has('build', 'start'), r.status === 'done'];
+    if (r.status === 'done') done.fill(true);
+    const at = done.indexOf(false);
+    order.forEach((s, i) => { out[s] = done[i] ? 'done' : i === at && r.status === 'failed' ? 'bad' : i === at && r.status === 'running' ? 'now' : 'wait'; });
+    out.assets = out.art;
+    return out;
+  }
+  // The first generation: after the art list the pictures and sounds on one side and the program on the other are
+  // made at the same time, and the build waits for both.
+  const all = r.status === 'done';
+  const done = {
+    plan: all || has('plan', 'done'), art: all || has('art', 'listed'),
+    // A run from before the two sides were made together started its program only when the pictures and sounds were there.
+    assets: all || has('art', 'made') || has('build', 'start') || (has('code', 'start') && !has('art', 'making')),
+    code: all || has('code', 'done') || has('build', 'start'), build: all,
+  };
+  const tone = (ok: boolean, ready: boolean): Tone => (ok ? 'done' : !ready ? 'wait' : r.status === 'failed' ? 'bad' : r.status === 'running' ? 'now' : 'wait');
+  out.plan = tone(done.plan, true); out.art = tone(done.art, done.plan);
+  out.assets = tone(done.assets, done.art); out.code = tone(done.code, done.art);
+  out.build = tone(done.build, done.assets && done.code);
   return out;
 }
 
@@ -217,22 +242,37 @@ export function BoardPage({ id }: { id: string }) {
       const k = `r${run.id}-`;
       const line = (from: string, to: string) => { const target = nodes.find((n) => n.id === k + to); edges.push({ from: k + from, to: k + to, tone: target?.tone === 'done' ? 'done' : target?.tone === 'now' ? 'now' : 'wait' }); };
       const small = first ? 0 : 1;
-      // Where the cards of this run stand. The first run: three rows. A change: one row.
-      const frames = first && wanted.length + sounds.length > 0;
-      const picturesTall = HEAD + Math.ceil(wanted.length / PICTURES_WIDE) * (TILE.h + GAP) - GAP + 2 * PAD, picturesWide = PICTURES_WIDE * (TILE.w + GAP) - GAP + 2 * PAD;
+      const edge = (v: Tone): CanvasEdge['tone'] => (v === 'done' ? 'done' : v === 'now' ? 'now' : 'wait');
+      // Where the cards of this run stand. The first run: three rows, each in the middle of the widest. A change: one row.
+      const groups = first ? GROUPS.map((g) => ({ ...g, items: wanted.filter((i) => (i.class ?? 'game') === g.id) })).filter((g) => g.items.length > 0)
+        // A frame is no wider than what stands in it, but wide enough for its name.
+        .map((g) => ({ ...g, cols: Math.max(2, Math.min(g.cols, g.items.length)) })) : [];
       const soundsTall = HEAD + Math.ceil(sounds.length / SOUNDS_WIDE) * (SOUND.h + GAP / 2) - GAP / 2 + 2 * PAD, soundsWide = SOUNDS_WIDE * (SOUND.w + GAP) - GAP + 2 * PAD;
-      const bandY = y + CARD.plan.h + BLOCK, bandTall = frames ? Math.max(wanted.length ? picturesTall : 0, sounds.length ? soundsTall : 0) : 0;
-      const soundsX = wanted.length ? step(picturesWide) : 0;
-      const lowY = first ? bandY + (frames ? bandTall + BLOCK : 0) : y;
-      const X = { ask: 0, plan: step(CARD.ask.w), art: step(CARD.ask.w) + step(CARD.plan.w), tiles: 0, code: 0, build: 0, play: 0, review: 0 };
+      // The second row of the first run, from the left: a frame for each class of pictures, one for the sounds, then the program.
+      const band: { id: string; x: number; w: number; h: number }[] = [];
+      const stand = (id: string, w: number, h: number) => { const last = band[band.length - 1]; band.push({ id, x: last ? last.x + last.w + 2 * GAP : 0, w, h }); };
+      for (const g of groups) stand(g.id, g.cols * (TILE.w + GAP) - GAP + 2 * PAD, HEAD + Math.ceil(g.items.length / g.cols) * (TILE.h + GAP) - GAP + 2 * PAD);
+      if (first && sounds.length) stand('sounds', soundsWide, soundsTall);
+      if (first) stand('code', CARD.code.w, CARD.code.h);
+      const end = band[band.length - 1];
+      const bandWide = end ? end.x + end.w : 0, bandTall = Math.max(0, ...band.map((b) => b.h));
+      const topWide = CARD.ask.w + CARD.plan.w + CARD.art.w + 2 * BLOCK, lowWide = CARD.build.w + playW + CARD.review.w + 2 * BLOCK;
+      const middle = (w: number) => (first ? Math.round((Math.max(bandWide, topWide, lowWide) - w) / 2) : 0);
+      const inBand = (id: string) => middle(bandWide) + (band.find((b) => b.id === id)?.x ?? 0);
+      const frames = band.filter((b) => b.id !== 'code');
+      const bandY = y + CARD.plan.h + BLOCK;
+      const lowY = first ? bandY + bandTall + BLOCK : y;
+      const X = { ask: middle(topWide), plan: 0, art: 0, tiles: 0, code: 0, build: 0, play: 0, review: 0 };
+      X.plan = X.ask + step(CARD.ask.w);
+      X.art = X.plan + step(CARD.plan.w);
       X.tiles = X.art + step(CARD.art.w);
-      X.code = first ? 0 : wanted.length + sounds.length > 0 ? X.tiles + step(TILES_WIDE) : X.tiles;
-      X.build = X.code + step(CARD.code.w);
+      X.code = first ? inBand('code') : wanted.length + sounds.length > 0 ? X.tiles + step(TILES_WIDE) : X.tiles;
+      X.build = first ? middle(lowWide) : X.code + step(CARD.code.w);
       X.play = X.build + step(CARD.build.w);
       X.review = X.play + step(playW);
       const canRetry = first && run.status === 'failed' && !working;
       // What went wrong, on the card of the step it went wrong in, with the way to go on from there.
-      const fault = (stage: (typeof STAGES)[number]) => tone[stage] === 'bad' && (
+      const fault = (stage: Stage) => tone[stage] === 'bad' && (
         <div className="mt-3">
           <div className="text-err" data-run-error>{t(ERROR_TEXT[run.error ?? ''] ?? 'studio.theGenerationFailedNothing')}</div>
           {canRetry && <Button kind="primary" size="sm" className="mt-2" data-action="retry" disabled={busy} onClick={() => void retry()}><RefreshCw size={15} />{t('board.retryFromHere')}</Button>}
@@ -290,17 +330,32 @@ export function BoardPage({ id }: { id: string }) {
       ) });
       line('plan', 'art');
 
-      // The first run: the pictures in a frame, the sounds in a frame beside it. A change: its few pictures and sounds in the row.
-      const tileTone: Tone = tone.code !== 'wait' ? 'done' : tone.art === 'bad' ? 'bad' : listed && tone.art === 'now' ? 'now' : 'wait';
-      if (frames && wanted.length) nodes.push({ id: k + 'pictures', x: 0, y: bandY, w: picturesWide, h: picturesTall, tone: tileTone, back: true, fixed: true, content: <div className="flex items-center gap-2 px-4 pt-3 text-[15px] font-medium text-dim">{t('board.pictures', { n: wanted.length })}{old('assets')}</div> });
-      if (frames && sounds.length) nodes.push({ id: k + 'sounds', x: soundsX, y: bandY, w: soundsWide, h: soundsTall, tone: tileTone, back: true, fixed: true, content: <div className="flex items-center gap-2 px-4 pt-3 text-[15px] font-medium text-dim">{t('board.sounds', { n: sounds.length })}{old('assets')}</div> });
-      const wide = first ? PICTURES_WIDE : 3;
+      // The first run: each class of pictures in a frame, the sounds in a frame beside them. A change: its few pictures and sounds in the row.
+      const making: Tone = first ? tone.assets : tone.code !== 'wait' ? 'done' : tone.art;
+      // What went wrong while the pictures and sounds were made is said on the first of their frames, with the way to go on.
+      const frameHead = (id: string, title: string) => (
+        <div className="flex items-center gap-2 px-4 pt-3 text-[15px] font-medium text-dim">
+          <span className="truncate">{title}</span>{old('assets')}
+          {tone.assets === 'bad' && frames[0]?.id === id && (
+            <>
+              <span className="min-w-0 flex-1 truncate text-right text-[13px] font-normal text-err" data-run-error>{t(ERROR_TEXT[run.error ?? ''] ?? 'studio.theGenerationFailedNothing')}</span>
+              {canRetry && <Button kind="primary" size="sm" data-action="retry" disabled={busy} onClick={() => void retry()}><RefreshCw size={15} />{t('board.retryFromHere')}</Button>}
+            </>
+          )}
+        </div>
+      );
+      for (const f of frames) {
+        const g = groups.find((x) => x.id === f.id);
+        nodes.push({ id: k + f.id, x: inBand(f.id), y: bandY, w: f.w, h: f.h, tone: making, back: true, fixed: true, content: frameHead(f.id, g ? t(g.name, { n: g.items.length }) : t('board.sounds', { n: sounds.length })) });
+      }
       wanted.forEach((item, i) => {
-        const ready = !!made('image', item.name), bad = failed.has(item.name);
-        nodes.push({ id: `${k}img-${item.name}`, x: (first ? PAD : X.tiles) + (i % wide) * (TILE.w + GAP), y: (first ? bandY + HEAD + PAD : y) + Math.floor(i / wide) * (TILE.h + GAP), ...TILE, tone: ready ? 'done' : bad ? 'bad' : tone.art === 'now' ? 'now' : 'wait', content: (
-          <button type="button" data-tile="image" disabled={!ready} onClick={() => open('image', item)} className={cx(GRIP, 'flex h-full w-full flex-col text-left')}>
+        const file0 = made('image', item.name), ready = !!file0, bad = failed.has(item.name) && !ready || !!file0?.placeholder;
+        // In its class's frame for the first run; three in a line beside the art card for a change.
+        const g = groups.find((x) => x.items.includes(item)), j = g ? g.items.indexOf(item) : i, cols = g ? g.cols : 3;
+        nodes.push({ id: `${k}img-${item.name}`, x: (g ? inBand(g.id) + PAD : X.tiles) + (j % cols) * (TILE.w + GAP), y: (g ? bandY + HEAD + PAD : y) + Math.floor(j / cols) * (TILE.h + GAP), ...TILE, tone: bad ? 'bad' : ready ? 'done' : making === 'now' ? 'now' : 'wait', content: (
+          <button type="button" data-tile="image" data-class={item.class ?? 'game'} data-stand-in={file0?.placeholder ? '' : undefined} disabled={!ready} title={file0?.placeholder ? t('board.standIn') : undefined} onClick={() => open('image', item)} className={cx(GRIP, 'flex h-full w-full flex-col text-left')}>
             <span className="flex min-h-0 flex-1 items-center justify-center bg-soft">
-              {ready ? <img src={file(`img/${item.name}.png`)} alt={item.name} className="fade-in max-h-full max-w-full object-contain" /> : bad ? <CircleAlert size={22} className="text-err" /> : <CircleDashed size={22} className="text-mute" />}
+              {file0?.placeholder ? <CircleAlert size={22} className="text-err" /> : ready ? <img src={file(`img/${item.name}.png`)} alt={item.name} className="fade-in max-h-full max-w-full object-contain" /> : bad ? <CircleAlert size={22} className="text-err" /> : <CircleDashed size={22} className="text-mute" />}
             </span>
             <span className="truncate px-2 py-1.5 text-xs text-dim">{item.name}</span>
           </button>
@@ -309,7 +364,7 @@ export function BoardPage({ id }: { id: string }) {
       const imagesTall = Math.ceil(wanted.length / 3) * (TILE.h + GAP);
       sounds.forEach((item, i) => {
         const a = made('sound', item.name);
-        nodes.push({ id: `${k}snd-${item.name}`, x: (first ? soundsX + PAD : X.tiles) + (i % 2) * (SOUND.w + GAP), y: (first ? bandY + HEAD + PAD : y + imagesTall) + Math.floor(i / 2) * (SOUND.h + GAP / 2), ...SOUND, tone: a ? 'done' : tone.art === 'now' ? 'now' : 'wait', content: (
+        nodes.push({ id: `${k}snd-${item.name}`, x: (first ? inBand('sounds') + PAD : X.tiles) + (i % 2) * (SOUND.w + GAP), y: (first ? bandY + HEAD + PAD : y + imagesTall) + Math.floor(i / 2) * (SOUND.h + GAP / 2), ...SOUND, tone: a?.placeholder ? 'bad' : a ? 'done' : making === 'now' ? 'now' : 'wait', content: (
           <div className={cx(GRIP, 'flex h-full items-center gap-2 px-2')} data-tile="sound">
             <button type="button" aria-label={t('board.listen')} title={item.prompt} disabled={!a} onClick={() => a && listen(a.file)}
               className={cx('inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full', a ? 'bg-pri-s text-pri hover:bg-pri hover:text-pri-ink' : 'bg-soft text-mute')}>{a?.kind === 'music' ? <Music size={15} /> : <Volume2 size={15} />}</button>
@@ -323,7 +378,7 @@ export function BoardPage({ id }: { id: string }) {
       const tilesTall = Math.max(0, imagesTall + Math.ceil(sounds.length / 2) * (SOUND.h + GAP / 2) - (sounds.length ? GAP / 2 : GAP));
       const tiles = nodes.filter((n) => n.id.startsWith(k + 'img-') || n.id.startsWith(k + 'snd-')).map((n) => n.id.slice(k.length));
 
-      nodes.push({ id: k + 'code', x: X.code, y: lowY, ...CARD.code, tone: tone.code, content: (
+      nodes.push({ id: k + 'code', x: X.code, y: first ? bandY : y, ...CARD.code, tone: tone.code, content: (
         <>
           <Head icon={Code2} title={t('common.program')} tone={tone.code} right={first ? old('code') : null} />
           <Body onOpen={plan ? see('code', first) : undefined}>
@@ -343,21 +398,20 @@ export function BoardPage({ id }: { id: string }) {
           </Body>
         </>
       ) });
-      const after: CanvasEdge['tone'] = tone.code === 'wait' ? 'wait' : 'done';
-      if (frames) {
-        // Both groups start from the art list and both lead into the program: they are made at the same time.
-        for (const group of [wanted.length ? 'pictures' : '', sounds.length ? 'sounds' : ''].filter(Boolean)) {
-          edges.push({ from: k + 'art', to: k + group, tone: tileTone === 'bad' ? 'wait' : tileTone, down: true });
-          edges.push({ from: k + group, to: k + 'code', tone: after, down: true });
+      if (first) {
+        // Every frame and the program start from the art list, and all of them lead into the build.
+        for (const b of band) {
+          edges.push({ from: k + 'art', to: k + b.id, tone: edge(b.id === 'code' ? tone.code : tone.assets), down: true });
+          edges.push({ from: k + b.id, to: k + 'build', tone: edge(tone.build), down: true });
         }
-      } else if (first) edges.push({ from: k + 'art', to: k + 'code', tone: after, down: true });
-      else {
+      } else {
+        const after: CanvasEdge['tone'] = tone.code === 'wait' ? 'wait' : 'done';
         for (const tile of tiles) { line('art', tile); edges.push({ from: k + tile, to: k + 'code', tone: after }); }
         if (tiles.length === 0) line('art', 'code');
+        line('code', 'build');
       }
-      line('code', 'build');
 
-      let tall = first ? lowY - y + CARD.code.h : Math.max(CARD.ask.h, CARD.code.h, tilesTall);
+      let tall = first ? lowY - y + CARD.build.h : Math.max(CARD.ask.h, CARD.code.h, tilesTall);
       if (index === 0) {
         // The game and its review belong to the whole board, so they stand at the end of the first row; the newest build leads to them.
         const ready = game.playable && lastRun.status !== 'running';
@@ -435,7 +489,7 @@ export function BoardPage({ id }: { id: string }) {
             </>}
         </div>
       )}
-      <Canvas id={'game2:' + id} nodes={nodes} edges={edges} titles={titles} className="min-h-0 flex-1" />
+      <Canvas id={'game3:' + id} nodes={nodes} edges={edges} titles={titles} className="min-h-0 flex-1" />
       <form className="flex items-end gap-2" onSubmit={(e) => { e.preventDefault(); void send(); }}>
         <textarea ref={askBox} value={ask} onChange={(e) => setAsk(e.target.value)} rows={1} maxLength={2000} disabled={working || busy || !board.game.playable} data-board-ask
           onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); void send(); } }}
@@ -505,6 +559,7 @@ export function BoardPage({ id }: { id: string }) {
             {kind === 'image'
               ? <div className="flex justify-center rounded-xl bg-soft p-4"><img src={file(`img/${item.name}.png`)} alt={item.name} className="max-h-[36vh] max-w-full object-contain" /></div>
               : now && <Button size="sm" onClick={() => listen(now.file)}><Volume2 size={15} />{t('board.listen')}</Button>}
+            {now?.placeholder && <p className="mt-3 text-[13px] text-err" data-stand-in-note>{t('board.standIn')}</p>}
             {item.for && <p className="mt-3 text-dim">{item.for}</p>}
 
             <label className="mt-4 block text-[13px] font-medium" htmlFor="redo-words">{t(kind === 'image' ? 'board.wordsForPicture' : 'board.wordsForSound')}</label>

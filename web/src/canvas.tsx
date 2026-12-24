@@ -14,7 +14,7 @@ import { cx } from './ui';
 export type Tone = 'wait' | 'now' | 'done' | 'bad';
 /** `back` puts a card behind the others (a frame around a group of cards); `fixed` keeps it where the layout put it. */
 export interface CanvasNode { id: string; x: number; y: number; w: number; h: number; content: ReactNode; tone?: Tone; back?: boolean; fixed?: boolean }
-/** A line runs from the right side of a card to the left side of the next; with `down` from its bottom to the top of the next. */
+/** A line runs from the right side of a card to the left side of the next; with `down` from its bottom to the top of the next. Every line is a soft curve. */
 export interface CanvasEdge { from: string; to: string; tone?: 'wait' | 'now' | 'done'; down?: boolean }
 export interface CanvasTitle { id: string; x: number; y: number; text: string }
 
@@ -87,7 +87,7 @@ export function Canvas({ id, nodes, edges, titles = [], className }: { id: strin
   ], [nodes, titles, saved, moving, free]);
 
   const flowEdges = useMemo((): Edge[] => edges.map((e) => ({
-    id: e.from + '>' + e.to, source: e.from, target: e.to, sourceHandle: e.down ? 'b' : 'r', targetHandle: e.down ? 't' : 'l', type: e.down ? 'smoothstep' : 'default', animated: e.tone === 'now', focusable: false, selectable: false,
+    id: e.from + '>' + e.to, source: e.from, target: e.to, sourceHandle: e.down ? 'b' : 'r', targetHandle: e.down ? 't' : 'l', type: 'default', animated: e.tone === 'now', focusable: false, selectable: false,
     // The arrow head says which way the work goes.
     markerEnd: { type: MarkerType.ArrowClosed, color: LINE[e.tone ?? 'wait'], width: 18, height: 18 },
     style: { stroke: LINE[e.tone ?? 'wait'], strokeWidth: 1.5, opacity: e.tone === 'done' ? 0.55 : 1, strokeDasharray: e.tone === 'wait' || !e.tone ? '4 6' : undefined },
