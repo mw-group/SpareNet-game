@@ -1,0 +1,1094 @@
+{
+ "game": "hearsay-atlas",
+ "style": "Needlework photographed from straight above: bright cotton threads in satin and running stitch and soft wool felt with a small shadow, on dark blue linen. Colours coral, golden yellow, mint, sky blue, violet, cream. No text, no letters except question marks where named, no logo, no border. Original design.",
+ "items": [
+  {
+   "name": "title",
+   "file": "assets/title.png",
+   "size": [
+    924,
+    924
+   ],
+   "prompt": "A wooden embroidery hoop; in it a round green island with a river, orange hills and round trees in a blue sea, all in satin stitch, and one line of red running stitches that crosses the island. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bay",
+   "file": "assets/bay.png",
+   "size": [
+    896,
+    717
+   ],
+   "prompt": "A wide embroidered sea bay seen from above: four coasts in the four corners (green, orange, teal, violet) and one round island with a small red house in the middle, a few tiny sailing boats.",
+   "transparent": false
+  },
+  {
+   "name": "knot",
+   "file": "assets/knot.png",
+   "size": [
+    202,
+    202
+   ],
+   "prompt": "A small tied grey-blue cloth bundle with a question mark sewn on. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "none",
+   "file": "assets/none.png",
+   "size": [
+    106,
+    106
+   ],
+   "prompt": "One small cream cross stitch. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "walker",
+   "file": "assets/walker.png",
+   "size": [
+    182,
+    221
+   ],
+   "prompt": "A small felt person in a coral coat and a yellow straw hat, seen from the front. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "thread",
+   "file": "assets/thread.png",
+   "size": [
+    106,
+    34
+   ],
+   "prompt": "One single coral stitch. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "glint",
+   "file": "assets/glint.png",
+   "size": [
+    288,
+    288
+   ],
+   "prompt": "A golden rounded square outline. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "aim",
+   "file": "assets/aim.png",
+   "size": [
+    278,
+    278
+   ],
+   "prompt": "A rounded square made of golden stitches. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "coast",
+   "file": "assets/coast.png",
+   "size": [
+    250,
+    38
+   ],
+   "prompt": "One straight row of tight cream back stitches from edge to edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "edge",
+   "file": "assets/edge.png",
+   "size": [
+    250,
+    19
+   ],
+   "prompt": "One straight row of tiny faint grey-blue stitches. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "torn",
+   "file": "assets/torn.png",
+   "size": [
+    125,
+    125
+   ],
+   "prompt": "A dark red round badge with a snapped thread. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "right",
+   "file": "assets/right.png",
+   "size": [
+    125,
+    125
+   ],
+   "prompt": "A green round badge with a tick. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "proven",
+   "file": "assets/proven.png",
+   "size": [
+    125,
+    125
+   ],
+   "prompt": "A red round badge with a cross. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "doubt",
+   "file": "assets/doubt.png",
+   "size": [
+    125,
+    125
+   ],
+   "prompt": "A yellow round badge with a question mark. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sure",
+   "file": "assets/sure.png",
+   "size": [
+    125,
+    125
+   ],
+   "prompt": "A yellow round badge with a star. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "spool",
+   "file": "assets/spool.png",
+   "size": [
+    154,
+    154
+   ],
+   "prompt": "A wooden spool of coral thread. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bead",
+   "file": "assets/bead.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A shiny yellow bead. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bead-off",
+   "file": "assets/bead-off.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A thin empty ring. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "seal-quick",
+   "file": "assets/seal-quick.png",
+   "size": [
+    202,
+    202
+   ],
+   "prompt": "A golden round felt badge with a sun. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "seal-guess",
+   "file": "assets/seal-guess.png",
+   "size": [
+    202,
+    202
+   ],
+   "prompt": "A violet round felt badge with an open eye. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "seal-whole",
+   "file": "assets/seal-whole.png",
+   "size": [
+    202,
+    202
+   ],
+   "prompt": "A mint round felt badge with a tick. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "seal-none",
+   "file": "assets/seal-none.png",
+   "size": [
+    202,
+    202
+   ],
+   "prompt": "A dashed empty circle. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "hoop",
+   "file": "assets/hoop.png",
+   "size": [
+    528,
+    538
+   ],
+   "prompt": "An empty wooden embroidery hoop with dark blue cloth in it. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "hoop-shut",
+   "file": "assets/hoop-shut.png",
+   "size": [
+    528,
+    538
+   ],
+   "prompt": "The pale stitched outline of a hoop. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "scrap",
+   "file": "assets/scrap.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "A square blue felt scrap with a running stitch along the rim. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "pause",
+   "file": "assets/pause.png",
+   "size": [
+    106,
+    106
+   ],
+   "prompt": "Two upright dark bars. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "left",
+   "file": "assets/left.png",
+   "size": [
+    106,
+    106
+   ],
+   "prompt": "A dark chevron pointing left. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "right2",
+   "file": "assets/right2.png",
+   "size": [
+    106,
+    106
+   ],
+   "prompt": "A dark chevron pointing right. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "needle",
+   "file": "assets/needle.png",
+   "size": [
+    360,
+    72
+   ],
+   "prompt": "A long sewing needle, point to the left. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "finger",
+   "file": "assets/finger.png",
+   "size": [
+    168,
+    192
+   ],
+   "prompt": "A small cream felt hand with the index finger pointing up. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "land-p-0",
+   "file": "assets/land-p-0.png",
+   "size": [
+    250,
+    250
+   ],
+   "prompt": "The same square, not filled: only five pale tufts of grass in thin muted thread, nothing behind. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "land-p-1",
+   "file": "assets/land-p-1.png",
+   "size": [
+    250,
+    250
+   ],
+   "prompt": "A square piece of map seen from above, filled from edge to edge with satin stitch: a meadow. Must continue on all sides.",
+   "transparent": false
+  },
+  {
+   "name": "land-h-0",
+   "file": "assets/land-h-0.png",
+   "size": [
+    250,
+    250
+   ],
+   "prompt": "The same square, not filled: only the outline of three hills in thin muted thread, nothing behind. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "land-h-1",
+   "file": "assets/land-h-1.png",
+   "size": [
+    250,
+    250
+   ],
+   "prompt": "A square piece of map seen from above, filled from edge to edge with satin stitch: three orange hills. Must continue on all sides.",
+   "transparent": false
+  },
+  {
+   "name": "land-w-0",
+   "file": "assets/land-w-0.png",
+   "size": [
+    250,
+    250
+   ],
+   "prompt": "The same square, not filled: only the outline of three round trees in thin muted thread, nothing behind. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "land-w-1",
+   "file": "assets/land-w-1.png",
+   "size": [
+    250,
+    250
+   ],
+   "prompt": "A square piece of map seen from above, filled from edge to edge with satin stitch: three round trees. Must continue on all sides.",
+   "transparent": false
+  },
+  {
+   "name": "land-s-0",
+   "file": "assets/land-s-0.png",
+   "size": [
+    250,
+    250
+   ],
+   "prompt": "The same square, not filled: only four pale wavy lines in thin muted thread, nothing behind. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "land-s-1",
+   "file": "assets/land-s-1.png",
+   "size": [
+    250,
+    250
+   ],
+   "prompt": "A square piece of map seen from above, filled from edge to edge with satin stitch: rows of waves. Must continue on all sides.",
+   "transparent": false
+  },
+  {
+   "name": "river-0-0",
+   "file": "assets/river-0-0.png",
+   "size": [
+    250,
+    250
+   ],
+   "prompt": "The same river as a dark blue band with pale stitches, no meadow, nothing behind. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "river-5-1",
+   "refUse": "style"
+  },
+  {
+   "name": "river-0-1",
+   "file": "assets/river-0-1.png",
+   "size": [
+    250,
+    250
+   ],
+   "prompt": "A square piece of map from above in satin stitch: meadow with a blue river, half as wide as the square, that leaves it in the middle of: no side (a small pond).",
+   "transparent": false,
+   "ref": "river-5-1",
+   "refUse": "style"
+  },
+  {
+   "name": "river-1-0",
+   "file": "assets/river-1-0.png",
+   "size": [
+    250,
+    250
+   ],
+   "prompt": "The same river as a dark blue band with pale stitches, no meadow, nothing behind. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "river-5-1",
+   "refUse": "style"
+  },
+  {
+   "name": "river-1-1",
+   "file": "assets/river-1-1.png",
+   "size": [
+    250,
+    250
+   ],
+   "prompt": "A square piece of map from above in satin stitch: meadow with a blue river, half as wide as the square, that leaves it in the middle of: north.",
+   "transparent": false,
+   "ref": "river-5-1",
+   "refUse": "style"
+  },
+  {
+   "name": "river-2-0",
+   "file": "assets/river-2-0.png",
+   "size": [
+    250,
+    250
+   ],
+   "prompt": "The same river as a dark blue band with pale stitches, no meadow, nothing behind. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "river-5-1",
+   "refUse": "style"
+  },
+  {
+   "name": "river-2-1",
+   "file": "assets/river-2-1.png",
+   "size": [
+    250,
+    250
+   ],
+   "prompt": "A square piece of map from above in satin stitch: meadow with a blue river, half as wide as the square, that leaves it in the middle of: east.",
+   "transparent": false,
+   "ref": "river-5-1",
+   "refUse": "style"
+  },
+  {
+   "name": "river-3-0",
+   "file": "assets/river-3-0.png",
+   "size": [
+    250,
+    250
+   ],
+   "prompt": "The same river as a dark blue band with pale stitches, no meadow, nothing behind. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "river-5-1",
+   "refUse": "style"
+  },
+  {
+   "name": "river-3-1",
+   "file": "assets/river-3-1.png",
+   "size": [
+    250,
+    250
+   ],
+   "prompt": "A square piece of map from above in satin stitch: meadow with a blue river, half as wide as the square, that leaves it in the middle of: north, east.",
+   "transparent": false,
+   "ref": "river-5-1",
+   "refUse": "style"
+  },
+  {
+   "name": "river-4-0",
+   "file": "assets/river-4-0.png",
+   "size": [
+    250,
+    250
+   ],
+   "prompt": "The same river as a dark blue band with pale stitches, no meadow, nothing behind. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "river-5-1",
+   "refUse": "style"
+  },
+  {
+   "name": "river-4-1",
+   "file": "assets/river-4-1.png",
+   "size": [
+    250,
+    250
+   ],
+   "prompt": "A square piece of map from above in satin stitch: meadow with a blue river, half as wide as the square, that leaves it in the middle of: south.",
+   "transparent": false,
+   "ref": "river-5-1",
+   "refUse": "style"
+  },
+  {
+   "name": "river-5-0",
+   "file": "assets/river-5-0.png",
+   "size": [
+    250,
+    250
+   ],
+   "prompt": "The same river as a dark blue band with pale stitches, no meadow, nothing behind. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "river-5-1",
+   "refUse": "style"
+  },
+  {
+   "name": "river-5-1",
+   "file": "assets/river-5-1.png",
+   "size": [
+    250,
+    250
+   ],
+   "prompt": "A square piece of map from above in satin stitch: meadow with a blue river, half as wide as the square, that leaves it in the middle of: north, south.",
+   "transparent": false
+  },
+  {
+   "name": "river-6-0",
+   "file": "assets/river-6-0.png",
+   "size": [
+    250,
+    250
+   ],
+   "prompt": "The same river as a dark blue band with pale stitches, no meadow, nothing behind. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "river-5-1",
+   "refUse": "style"
+  },
+  {
+   "name": "river-6-1",
+   "file": "assets/river-6-1.png",
+   "size": [
+    250,
+    250
+   ],
+   "prompt": "A square piece of map from above in satin stitch: meadow with a blue river, half as wide as the square, that leaves it in the middle of: east, south.",
+   "transparent": false,
+   "ref": "river-5-1",
+   "refUse": "style"
+  },
+  {
+   "name": "river-7-0",
+   "file": "assets/river-7-0.png",
+   "size": [
+    250,
+    250
+   ],
+   "prompt": "The same river as a dark blue band with pale stitches, no meadow, nothing behind. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "river-5-1",
+   "refUse": "style"
+  },
+  {
+   "name": "river-7-1",
+   "file": "assets/river-7-1.png",
+   "size": [
+    250,
+    250
+   ],
+   "prompt": "A square piece of map from above in satin stitch: meadow with a blue river, half as wide as the square, that leaves it in the middle of: north, east, south.",
+   "transparent": false,
+   "ref": "river-5-1",
+   "refUse": "style"
+  },
+  {
+   "name": "river-8-0",
+   "file": "assets/river-8-0.png",
+   "size": [
+    250,
+    250
+   ],
+   "prompt": "The same river as a dark blue band with pale stitches, no meadow, nothing behind. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "river-5-1",
+   "refUse": "style"
+  },
+  {
+   "name": "river-8-1",
+   "file": "assets/river-8-1.png",
+   "size": [
+    250,
+    250
+   ],
+   "prompt": "A square piece of map from above in satin stitch: meadow with a blue river, half as wide as the square, that leaves it in the middle of: west.",
+   "transparent": false,
+   "ref": "river-5-1",
+   "refUse": "style"
+  },
+  {
+   "name": "river-9-0",
+   "file": "assets/river-9-0.png",
+   "size": [
+    250,
+    250
+   ],
+   "prompt": "The same river as a dark blue band with pale stitches, no meadow, nothing behind. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "river-5-1",
+   "refUse": "style"
+  },
+  {
+   "name": "river-9-1",
+   "file": "assets/river-9-1.png",
+   "size": [
+    250,
+    250
+   ],
+   "prompt": "A square piece of map from above in satin stitch: meadow with a blue river, half as wide as the square, that leaves it in the middle of: north, west.",
+   "transparent": false,
+   "ref": "river-5-1",
+   "refUse": "style"
+  },
+  {
+   "name": "river-10-0",
+   "file": "assets/river-10-0.png",
+   "size": [
+    250,
+    250
+   ],
+   "prompt": "The same river as a dark blue band with pale stitches, no meadow, nothing behind. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "river-5-1",
+   "refUse": "style"
+  },
+  {
+   "name": "river-10-1",
+   "file": "assets/river-10-1.png",
+   "size": [
+    250,
+    250
+   ],
+   "prompt": "A square piece of map from above in satin stitch: meadow with a blue river, half as wide as the square, that leaves it in the middle of: east, west.",
+   "transparent": false,
+   "ref": "river-5-1",
+   "refUse": "style"
+  },
+  {
+   "name": "river-11-0",
+   "file": "assets/river-11-0.png",
+   "size": [
+    250,
+    250
+   ],
+   "prompt": "The same river as a dark blue band with pale stitches, no meadow, nothing behind. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "river-5-1",
+   "refUse": "style"
+  },
+  {
+   "name": "river-11-1",
+   "file": "assets/river-11-1.png",
+   "size": [
+    250,
+    250
+   ],
+   "prompt": "A square piece of map from above in satin stitch: meadow with a blue river, half as wide as the square, that leaves it in the middle of: north, east, west.",
+   "transparent": false,
+   "ref": "river-5-1",
+   "refUse": "style"
+  },
+  {
+   "name": "river-12-0",
+   "file": "assets/river-12-0.png",
+   "size": [
+    250,
+    250
+   ],
+   "prompt": "The same river as a dark blue band with pale stitches, no meadow, nothing behind. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "river-5-1",
+   "refUse": "style"
+  },
+  {
+   "name": "river-12-1",
+   "file": "assets/river-12-1.png",
+   "size": [
+    250,
+    250
+   ],
+   "prompt": "A square piece of map from above in satin stitch: meadow with a blue river, half as wide as the square, that leaves it in the middle of: south, west.",
+   "transparent": false,
+   "ref": "river-5-1",
+   "refUse": "style"
+  },
+  {
+   "name": "river-13-0",
+   "file": "assets/river-13-0.png",
+   "size": [
+    250,
+    250
+   ],
+   "prompt": "The same river as a dark blue band with pale stitches, no meadow, nothing behind. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "river-5-1",
+   "refUse": "style"
+  },
+  {
+   "name": "river-13-1",
+   "file": "assets/river-13-1.png",
+   "size": [
+    250,
+    250
+   ],
+   "prompt": "A square piece of map from above in satin stitch: meadow with a blue river, half as wide as the square, that leaves it in the middle of: north, south, west.",
+   "transparent": false,
+   "ref": "river-5-1",
+   "refUse": "style"
+  },
+  {
+   "name": "river-14-0",
+   "file": "assets/river-14-0.png",
+   "size": [
+    250,
+    250
+   ],
+   "prompt": "The same river as a dark blue band with pale stitches, no meadow, nothing behind. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "river-5-1",
+   "refUse": "style"
+  },
+  {
+   "name": "river-14-1",
+   "file": "assets/river-14-1.png",
+   "size": [
+    250,
+    250
+   ],
+   "prompt": "A square piece of map from above in satin stitch: meadow with a blue river, half as wide as the square, that leaves it in the middle of: east, south, west.",
+   "transparent": false,
+   "ref": "river-5-1",
+   "refUse": "style"
+  },
+  {
+   "name": "river-15-0",
+   "file": "assets/river-15-0.png",
+   "size": [
+    250,
+    250
+   ],
+   "prompt": "The same river as a dark blue band with pale stitches, no meadow, nothing behind. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "river-5-1",
+   "refUse": "style"
+  },
+  {
+   "name": "river-15-1",
+   "file": "assets/river-15-1.png",
+   "size": [
+    250,
+    250
+   ],
+   "prompt": "A square piece of map from above in satin stitch: meadow with a blue river, half as wide as the square, that leaves it in the middle of: north, east, south, west.",
+   "transparent": false,
+   "ref": "river-5-1",
+   "refUse": "style"
+  },
+  {
+   "name": "cloth-0",
+   "file": "assets/cloth-0.png",
+   "size": [
+    1008,
+    1792
+   ],
+   "prompt": "Plain dark blue linen cloth filling the whole picture, fine weave, a little darker towards the corners, nothing on it.",
+   "transparent": false
+  },
+  {
+   "name": "cloth-1",
+   "file": "assets/cloth-1.png",
+   "size": [
+    1008,
+    1792
+   ],
+   "prompt": "Plain plum linen cloth filling the whole picture, fine weave, a little darker towards the corners, nothing on it.",
+   "transparent": false,
+   "ref": "cloth-0",
+   "refUse": "same"
+  },
+  {
+   "name": "cloth-2",
+   "file": "assets/cloth-2.png",
+   "size": [
+    1008,
+    1792
+   ],
+   "prompt": "Plain pine green linen cloth filling the whole picture, fine weave, a little darker towards the corners, nothing on it.",
+   "transparent": false,
+   "ref": "cloth-0",
+   "refUse": "same"
+  },
+  {
+   "name": "cloth-3",
+   "file": "assets/cloth-3.png",
+   "size": [
+    1008,
+    1792
+   ],
+   "prompt": "Plain dark grey violet linen cloth filling the whole picture, fine weave, a little darker towards the corners, nothing on it.",
+   "transparent": false,
+   "ref": "cloth-0",
+   "refUse": "same"
+  },
+  {
+   "name": "mark-pier",
+   "file": "assets/mark-pier.png",
+   "size": [
+    230,
+    230
+   ],
+   "prompt": "A rounded square felt patch with a wooden pier on posts over blue water, cream patch, cut out of felt and sewn on. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "mark-ferry",
+   "file": "assets/mark-ferry.png",
+   "size": [
+    230,
+    230
+   ],
+   "prompt": "A rounded square felt patch with a small red sailing ferry, light blue patch, cut out of felt and sewn on. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "mark-mill",
+   "file": "assets/mark-mill.png",
+   "size": [
+    230,
+    230
+   ],
+   "prompt": "A rounded square felt patch with a cream windmill with violet sails, yellow patch, cut out of felt and sewn on. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "mark-orchard",
+   "file": "assets/mark-orchard.png",
+   "size": [
+    230,
+    230
+   ],
+   "prompt": "A rounded square felt patch with one round green fruit tree with coral fruit, light green patch, cut out of felt and sewn on. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "mark-well",
+   "file": "assets/mark-well.png",
+   "size": [
+    230,
+    230
+   ],
+   "prompt": "A rounded square felt patch with a stone well with a violet roof and a golden bucket, salmon patch, cut out of felt and sewn on. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "mark-kiln",
+   "file": "assets/mark-kiln.png",
+   "size": [
+    230,
+    230
+   ],
+   "prompt": "A rounded square felt patch with a grey dome-shaped charcoal kiln with a glowing mouth and two puffs of smoke, lilac patch, cut out of felt and sewn on. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "mark-bridge",
+   "file": "assets/mark-bridge.png",
+   "size": [
+    230,
+    230
+   ],
+   "prompt": "A rounded square felt patch with an old round arched stone bridge over water, peach patch, cut out of felt and sewn on. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "mark-light",
+   "file": "assets/mark-light.png",
+   "size": [
+    230,
+    230
+   ],
+   "prompt": "A rounded square felt patch with a red and white lighthouse with yellow rays, cream patch, cut out of felt and sewn on. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "mark-bell",
+   "file": "assets/mark-bell.png",
+   "size": [
+    230,
+    230
+   ],
+   "prompt": "A rounded square felt patch with a violet bell tower gate with a bronze bell, golden patch, cut out of felt and sewn on. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "mark-inn",
+   "file": "assets/mark-inn.png",
+   "size": [
+    230,
+    230
+   ],
+   "prompt": "A rounded square felt patch with a small white inn with a blue roof and a red lantern, mint patch, cut out of felt and sewn on. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "mark-tea",
+   "file": "assets/mark-tea.png",
+   "size": [
+    230,
+    230
+   ],
+   "prompt": "A rounded square felt patch with a white cup of tea with coral steam, pink patch, cut out of felt and sewn on. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "mark-statue",
+   "file": "assets/mark-statue.png",
+   "size": [
+    230,
+    230
+   ],
+   "prompt": "A rounded square felt patch with a mossy stone figure with closed eyes, pale blue patch, cut out of felt and sewn on. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who-boatman",
+   "file": "assets/who-boatman.png",
+   "size": [
+    259,
+    259
+   ],
+   "prompt": "Only the head of an old ferryman, white beard, blue cap, mouth open, made of felt. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who-tea",
+   "file": "assets/who-tea.png",
+   "size": [
+    259,
+    259
+   ],
+   "prompt": "Only the head of a friendly tea seller, brown bun with a coral pin, made of felt. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who-shepherd",
+   "file": "assets/who-shepherd.png",
+   "size": [
+    259,
+    259
+   ],
+   "prompt": "Only the head of a shepherd with curly cream woolly hair, bushy brows, made of felt. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who-post",
+   "file": "assets/who-post.png",
+   "size": [
+    259,
+    259
+   ],
+   "prompt": "Only the head of a postwoman with a coral cap and black bob, made of felt. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who-mender",
+   "file": "assets/who-mender.png",
+   "size": [
+    259,
+    259
+   ],
+   "prompt": "Only the head of a bridge mender, dark beard, yellow cap, a measuring stick behind the ear, made of felt. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who-school",
+   "file": "assets/who-school.png",
+   "size": [
+    259,
+    259
+   ],
+   "prompt": "Only the head of a schoolboy with black hair and a small yellow cap, mouth open, made of felt. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who-keeper",
+   "file": "assets/who-keeper.png",
+   "size": [
+    259,
+    259
+   ],
+   "prompt": "Only the head of a lighthouse keeper with round golden glasses, grey beard, green knitted cap, made of felt. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who-watch",
+   "file": "assets/who-watch.png",
+   "size": [
+    259,
+    259
+   ],
+   "prompt": "Only the head of a sleepy night watchman in a wide straw hat, one eye closed, made of felt. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who-master",
+   "file": "assets/who-master.png",
+   "size": [
+    259,
+    259
+   ],
+   "prompt": "Only the head of a very old map maker, long white hair and beard, violet headband, kind smile, made of felt. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "thing-shoes",
+   "file": "assets/thing-shoes.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "A pair of coral shoes with very thick cream soles, made of felt. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "thing-snack",
+   "file": "assets/thing-snack.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "An open brown paper bag with three steamed buns, made of felt. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "thing-glass",
+   "file": "assets/thing-glass.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "A violet and golden spyglass, made of felt. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "thing-boat",
+   "file": "assets/thing-boat.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "A tiny brown rowing boat with a yellow oar, made of felt. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "thing-pocket",
+   "file": "assets/thing-pocket.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "A blue sewn-on pocket with a coral button, made of felt. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "thing-dyes",
+   "file": "assets/thing-dyes.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "Three small bowls with coral, mint and violet dye, made of felt. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "prompt": "On dark blue linen: on the left a big embroidery hoop with a stitched island, felt patches (mill, lighthouse, well, tea cup) and a small felt traveller on it; on the right six felt heads of islanders, all looking sure of themselves, one with a yellow question mark."
+  }
+ ]
+}

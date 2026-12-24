@@ -1,0 +1,134 @@
+{
+  "en": {
+    "goal": "Find out where everything on the isle stands, though some people misremember.",
+    "steps": [
+      "Everybody says how two places lie to each other. You are told how many of them are wrong, not who.",
+      "Lay the felt patches where you think the places are. Each only fits its own ground: a mill on hills, a bridge on a river.",
+      "Set out from the pier, ten steps a day; water costs two. Where a patch lies you see clearly, elsewhere only that something is there.",
+      "When every place is found, the isle is drawn. You can’t lose; it only takes more days."
+    ],
+    "controls": [
+      {
+        "input": "Drag a patch onto the map",
+        "does": "Lay it"
+      },
+      {
+        "input": "Tap a patch, or a face",
+        "does": "See only what is said about it, or by them"
+      },
+      {
+        "input": "The question mark beside a person",
+        "does": "Doubt them; right guesses before the first walk earn a seal"
+      },
+      {
+        "input": "Set out, then drag from the pier or tap a place",
+        "does": "Walk"
+      },
+      {
+        "input": "Arrows, Space, E / stick, A, RB",
+        "does": "Move, take or lay, next patch"
+      },
+      {
+        "input": "F, Q / Y, LB",
+        "does": "Next person, doubt"
+      },
+      {
+        "input": "G / X, Backspace / B, Esc / Start",
+        "does": "Set out or go back, take off, rest"
+      }
+    ],
+    "tips": [
+      "Start with the place that has the fewest fitting grounds.",
+      "If the people who clash are exactly as many as are wrong, that could be it.",
+      "Sometimes a short walk shows who is wrong faster than thinking."
+    ]
+  },
+  "ja": {
+    "goal": "島のどこに何があるかを、たしかめて描く。ただし何人かは思いちがいをしている。",
+    "steps": [
+      "島の人が、ふたつの場所の位置を話してくれる。まちがえている人数はわかるが、だれかはわからない。",
+      "フェルトの布を、あると思うところに置く。置ける地面は決まっている。粉ひき小屋は丘、橋は川。",
+      "桟橋から出かける。一日十歩、水の上は二歩ぶん。布を置いた場所だけはっきり見え、ほかは「何かある」としかわからない。",
+      "全部見つかれば、島が描ける。負けはない。日数がふえるだけ。"
+    ],
+    "controls": [
+      {
+        "input": "布を地図へ引っぱる",
+        "does": "置く"
+      },
+      {
+        "input": "布か、顔を押す",
+        "does": "その話だけを見る"
+      },
+      {
+        "input": "人の横の「？」",
+        "does": "あやしいと印をつける。最初に出かける前に当てると印がもらえる"
+      },
+      {
+        "input": "出かけたら、桟橋からなぞるか、場所を押す",
+        "does": "歩く"
+      },
+      {
+        "input": "矢印・スペース・E／スティック・A・RB",
+        "does": "動かす・取る、置く・次の布"
+      },
+      {
+        "input": "F・Q／Y・LB",
+        "does": "次の人・あやしい"
+      },
+      {
+        "input": "G／X、Backspace／B、Esc／Start",
+        "does": "出かける・もどる、はずす、休む"
+      }
+    ],
+    "tips": [
+      "置ける場所がいちばん少ないものから考える。",
+      "食いちがう人数が、思いちがいの人数とちょうど同じなら、それが答えかもしれない。",
+      "少し歩いてみるほうが、早くわかることもある。"
+    ]
+  },
+  "zh": {
+    "goal": "弄清岛上每样东西在哪儿，把它画下来。只是有几个人记错了。",
+    "steps": [
+      "岛上的人各说几句，讲两处地方怎么挨着。有几个人记错会告诉你，是谁不告诉你。",
+      "把毛毡布片放到你觉得对的地方。每样只能放在合适的地上：磨坊在坡上，桥在河上。",
+      "从码头出门，一天十步，水上一格算两步。放了布片的地方看得清，没放的只知道“有个东西”。",
+      "全找到，岛就画完了。不会输，只是多花几天。"
+    ],
+    "controls": [
+      {
+        "input": "把布片拖到地图上",
+        "does": "放下"
+      },
+      {
+        "input": "点布片，或点头像",
+        "does": "只看提到它的话，或那个人说的话"
+      },
+      {
+        "input": "人旁边的问号",
+        "does": "记上“我不信”。头一次出门前猜中，得一枚印"
+      },
+      {
+        "input": "出门后，从码头拖着走，或点一个地方",
+        "does": "走路"
+      },
+      {
+        "input": "方向键、空格、E / 摇杆、A、RB",
+        "does": "移动、拿起放下、下一块布片"
+      },
+      {
+        "input": "F、Q / Y、LB",
+        "does": "下一个人、不信"
+      },
+      {
+        "input": "G / X，退格 / B，Esc / Start",
+        "does": "出门或回来，拿下来，歇一会儿"
+      }
+    ],
+    "tips": [
+      "先想能放的地方最少的那一样。",
+      "对不上的人数正好等于记错的人数，说不定就是答案。",
+      "有时候出去走几步，比坐着想更快。"
+    ]
+  }
+}

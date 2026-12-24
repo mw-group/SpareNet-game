@@ -1,0 +1,190 @@
+{
+ "title": "The Hearsay Atlas",
+ "game": "People on small isles tell where things stand, some misremember. One lays felt patches on an embroidered map and walks there to see. Quiet logic, no clock.",
+ "player": "Someone who likes to think with a cup of tea next to them.",
+ "mood": "Early morning in a small harbour; warm, dry humour, no hurry.",
+ "music": [
+  {
+   "name": "quay",
+   "seconds": 80,
+   "what": "Title, atlas and sewing box. A harbour early in the morning, many people talking at once and none to be understood; friendly.",
+   "zh": "码头的曲子"
+  },
+  {
+   "name": "isle",
+   "seconds": 100,
+   "what": "On the isle, for up to a quarter of an hour of thinking. Very sparse, wide air, never pushing.",
+   "zh": "岛上的曲子"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "often": "on every button",
+   "what": "A soft felt button is pressed.",
+   "zh": "按钮"
+  },
+  {
+   "name": "move",
+   "seconds": 0.1,
+   "often": "moving the choice",
+   "what": "One small soft step.",
+   "zh": "移动"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.2,
+   "often": "something cannot be done",
+   "what": "A short, friendly no.",
+   "zh": "不行"
+  },
+  {
+   "name": "lift",
+   "seconds": 0.15,
+   "often": "a patch is picked up",
+   "what": "Felt is lifted off cloth.",
+   "zh": "拿起布片"
+  },
+  {
+   "name": "lay",
+   "seconds": 0.2,
+   "often": "a patch is laid",
+   "what": "Felt is put down and pressed on.",
+   "zh": "放下布片"
+  },
+  {
+   "name": "back",
+   "seconds": 0.25,
+   "often": "a patch goes back to the row",
+   "what": "Felt slides back.",
+   "zh": "拿下来"
+  },
+  {
+   "name": "step1",
+   "seconds": 0.15,
+   "often": "walking, four kinds",
+   "what": "One light step on earth.",
+   "zh": "走路一"
+  },
+  {
+   "name": "step2",
+   "seconds": 0.15,
+   "often": "walking",
+   "what": "As before, another foot.",
+   "zh": "走路二"
+  },
+  {
+   "name": "step3",
+   "seconds": 0.15,
+   "often": "walking",
+   "what": "As before.",
+   "zh": "走路三"
+  },
+  {
+   "name": "step4",
+   "seconds": 0.15,
+   "often": "walking",
+   "what": "As before.",
+   "zh": "走路四"
+  },
+  {
+   "name": "wade",
+   "seconds": 0.4,
+   "often": "a step in water",
+   "what": "One slow step through shallow water.",
+   "zh": "蹚水"
+  },
+  {
+   "name": "empty",
+   "seconds": 0.15,
+   "often": "nothing is there",
+   "what": "Barely anything: a place is looked at and it is empty.",
+   "zh": "空的"
+  },
+  {
+   "name": "vague",
+   "seconds": 0.4,
+   "often": "something is there in the fog",
+   "what": "A question without an answer yet.",
+   "zh": "有个东西"
+  },
+  {
+   "name": "stamp",
+   "seconds": 0.6,
+   "often": "a patch was right",
+   "what": "A word one had on the tongue comes back.",
+   "zh": "对了"
+  },
+  {
+   "name": "wrong",
+   "seconds": 0.4,
+   "often": "a patch was wrong",
+   "what": "A small surprise, a little funny, not a punishment.",
+   "zh": "不是这儿"
+  },
+  {
+   "name": "caught",
+   "seconds": 0.7,
+   "often": "it is proven who was wrong",
+   "what": "Somebody scratches his head: ah. Funny, never catching a criminal.",
+   "zh": "原来是他记错"
+  },
+  {
+   "name": "doubt",
+   "seconds": 0.2,
+   "often": "a mark of doubt",
+   "what": "A small mark is made.",
+   "zh": "记上不信"
+  },
+  {
+   "name": "talk1",
+   "seconds": 0.4,
+   "often": "somebody says something, three kinds",
+   "what": "A few syllables without words, sure of themselves.",
+   "zh": "说话一"
+  },
+  {
+   "name": "talk2",
+   "seconds": 0.4,
+   "often": "as before",
+   "what": "Older, slower.",
+   "zh": "说话二"
+  },
+  {
+   "name": "talk3",
+   "seconds": 0.4,
+   "often": "as before",
+   "what": "Lighter, quicker.",
+   "zh": "说话三"
+  },
+  {
+   "name": "out",
+   "seconds": 0.8,
+   "often": "setting out",
+   "what": "The door of the harbour office opens to a clear morning.",
+   "zh": "出门"
+  },
+  {
+   "name": "dark",
+   "seconds": 1.2,
+   "often": "night falls",
+   "what": "The light goes; one walks home.",
+   "zh": "天黑"
+  },
+  {
+   "name": "whole",
+   "seconds": 2.5,
+   "often": "the isle is drawn",
+   "what": "Everything fills with colour at once; like looking once more at a page before closing the book.",
+   "zh": "画完了"
+  },
+  {
+   "name": "thread",
+   "seconds": 0.6,
+   "often": "red thread is won or spent",
+   "what": "A thread runs off its spool.",
+   "zh": "红线"
+  }
+ ]
+}

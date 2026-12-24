@@ -1,0 +1,6 @@
+{
+  "sign": { "from": "kaiseitokumin", "to": "sign.ttf", "files": ["words.ts", "isle.ts", "menus.ts"] },
+  "sign-zh": { "from": "notoserifsc", "to": "sign-zh.ttf", "files": ["words.ts", "isle.ts", "menus.ts"] },
+  "body": { "from": "notosansjp", "to": "body.ttf", "files": ["words.ts", "isle.ts", "menus.ts"] },
+  "body-zh": { "from": "notosanssc", "to": "body-zh.ttf", "files": ["words.ts", "isle.ts", "menus.ts"] }
+}
