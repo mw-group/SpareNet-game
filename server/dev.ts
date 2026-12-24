@@ -3,6 +3,7 @@
 
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, type Dirent } from 'node:fs';
+import { homedir } from 'node:os';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { handle, type Deps } from './app.ts';
@@ -10,6 +11,7 @@ import { supabaseAccounts } from './accounts.ts';
 import { ACCOUNTS } from './config.ts';
 import { openLocal } from './local.ts';
 import { seed } from './seed.ts';
+import { fakePay, stripePay } from './stripe.ts';
 
 /**
  * The generation worker, inside the development server. It only ever runs jobs a member of staff has started
@@ -24,6 +26,21 @@ async function generation(db: ReturnType<typeof openLocal>, root: string) {
   await worker.recover();
   worker.start();
   console.log(`[gen] worker running with ${process.env.GEN_MODELS === 'fake' ? 'stand-in models (no cost)' : 'the real models'}; it runs only jobs started in the admin console`);
+}
+
+/**
+ * Card payments on this machine. PAY=fake uses a stand-in that charges nothing. Otherwise Stripe is used when its
+ * key file is here (a test-mode key while developing); the file is read at each call and never printed. Without
+ * the file the top-up card says that paying by card is not open yet.
+ */
+function payments(): Deps['pay'] {
+  if (process.env.PAY === 'fake') { console.log('[pay] stand-in payments (nothing is charged)'); return fakePay(); }
+  const keyFile = process.env.GAME_STRIPE_KEY_FILE ?? join(homedir(), 'keys', 'game-stripe.key');
+  const noticeFile = process.env.GAME_STRIPE_NOTICE_KEY_FILE ?? join(homedir(), 'keys', 'game-stripe-webhook.key');
+  if (!existsSync(keyFile)) { console.log('[pay] no key file on this machine: paying by card is closed'); return undefined; }
+  const read = (file: string) => () => readFileSync(file, 'utf8').trim();
+  console.log(`[pay] Stripe payments are open${existsSync(noticeFile) ? ', with notices' : ''}`);
+  return stripePay(read(keyFile), existsSync(noticeFile) ? read(noticeFile) : undefined);
 }
 
 export async function devApi(file?: string) {
@@ -44,7 +61,7 @@ export async function devApi(file?: string) {
     return (readdirSync(root, { recursive: true, withFileTypes: true }) as Dirent[]).filter((e) => e.isFile())
       .map((e) => { const at = join(e.parentPath, e.name); return { path: relative(root, at).split(sep).join('/'), bytes: statSync(at).size }; });
   };
-  const deps: Deps = { db, devLogin: true, accounts: ACCOUNTS, verifyAccount: supabaseAccounts(ACCOUNTS.url, ACCOUNTS.key), studioFile, studioTree };
+  const deps: Deps = { db, devLogin: true, accounts: ACCOUNTS, verifyAccount: supabaseAccounts(ACCOUNTS.url, ACCOUNTS.key), studioFile, studioTree, pay: payments() };
 
   // A game added to seed.ts shows up at the next request, without starting the development server again.
   const seedFile = resolve(here, 'seed.ts');

@@ -5,6 +5,7 @@ import { handle, INVITE_CREDIT_MICRO, logPrompt, type Deps } from './app.ts';
 import { supabaseAccounts } from './accounts.ts';
 import { openLocal } from './local.ts';
 import { seed } from './seed.ts';
+import { fakePay, noticeSignature, stripePay } from './stripe.ts';
 
 async function world(extra: Partial<Deps> = {}) {
   const db = openLocal(':memory:');
@@ -611,4 +612,101 @@ test('statistics of play: notes are kept without an account, the creator reads t
   assert.deepEqual(r.body.byDevice, [{ device: 'phone', visits: 1 }]);
   assert.deepEqual(r.body.scenes.map((x: any) => x.scene).sort(), ['play', 'title']);
   assert.deepEqual(r.body.events.map((x: any) => x.name).sort(), ['error', 'level_start']);
+});
+
+test('markup: the site figure is 100 percent, a creator can have an own one, creators see only a share of the standard price', async () => {
+  const { call, login } = await world();
+  const admin = await login('admin@dev.local'), nova = await login('nova@dev.local');
+  let r = await call('GET', '/api/admin/settings', undefined, admin);
+  assert.equal(r.body.settings.find((s: any) => s.key === 'markup_percent').value, '100');
+  assert.equal((await call('GET', '/api/studio/credit', undefined, nova)).body.rateOfStandard, 100);
+  assert.equal((await call('POST', '/api/admin/creators/dev-nova/markup', { percent: 50 }, nova)).status, 403);
+  assert.equal((await call('POST', '/api/admin/creators/dev-nova/markup', { percent: 501 }, admin)).status, 400);
+  assert.equal((await call('POST', '/api/admin/creators/dev-nova/markup', { percent: 12.5 }, admin)).status, 400);
+  assert.equal((await call('POST', '/api/admin/creators/nobody/markup', { percent: 50 }, admin)).status, 404);
+  assert.equal((await call('POST', '/api/admin/creators/dev-nova/markup', { percent: 50 }, admin)).status, 200);
+  r = await call('GET', '/api/admin/creators', undefined, admin);
+  assert.equal(r.body.markupPercent, 100);
+  assert.equal(r.body.creators.find((c: any) => c.id === 'dev-nova').markup_percent, 50);
+  // 1.5 times the cost against the standard 2 times: three quarters. The markup itself is not sent.
+  const mine = (await call('GET', '/api/studio/credit', undefined, nova)).body;
+  assert.equal(mine.rateOfStandard, 75);
+  assert.equal(JSON.stringify(mine).includes('markup'), false);
+  assert.equal((await call('GET', '/api/admin/log', undefined, admin)).body.log[0].action, 'markup');
+  assert.equal((await call('POST', '/api/admin/creators/dev-nova/markup', { percent: null }, admin)).status, 200);
+  assert.equal((await call('GET', '/api/studio/credit', undefined, nova)).body.rateOfStandard, 100);
+});
+
+test('top-up: closed without a payment service; with one the credit arrives once, only when paid', async () => {
+  const closed = await world();
+  const nova0 = await closed.login('nova@dev.local');
+  assert.equal((await closed.call('GET', '/api/studio/credit', undefined, nova0)).body.topup.open, false);
+  assert.equal((await closed.call('POST', '/api/studio/topup', { usd: 10 }, nova0)).status, 503);
+  assert.equal((await closed.call('POST', '/api/pay/notice', {}, undefined)).status, 404);
+
+  const pay = fakePay();
+  const { call, login, db } = await world({ pay });
+  const nova = await login('nova@dev.local'), player = await login('player@dev.local');
+  const credit = async () => (await call('GET', '/api/studio/credit', undefined, nova)).body;
+  const start = (await credit()).balanceMicro;
+  assert.deepEqual((await credit()).topup, { open: true, amounts: [5, 10, 20, 50], minUsd: 5, maxUsd: 500 });
+  for (const usd of [4.99, 500.01, 10.001, 'ten', null]) assert.equal((await call('POST', '/api/studio/topup', { usd }, nova)).status, 400);
+  assert.equal((await call('POST', '/api/studio/topup', { usd: 10 }, player)).status, 403);
+  let r = await call('POST', '/api/studio/topup', { usd: 12.5 }, nova);
+  assert.equal(r.status, 201);
+  const session = new URL(r.body.url).searchParams.get('paid')!;
+  assert.match(r.body.url, /^http:\/\/site\.test\/studio\/earnings\?paid=cs_fake_/);
+  // Nothing is added before the payment service says it was paid.
+  pay.refuse = true;
+  r = await call('POST', '/api/studio/topup/confirm', { session }, nova);
+  assert.deepEqual([r.body.paid, r.body.addedMicro], [false, 0]);
+  assert.equal((await credit()).balanceMicro, start);
+  pay.refuse = false;
+  // Someone else's payment, or an invented one, is not known.
+  assert.equal((await call('POST', '/api/studio/topup/confirm', { session }, await login('admin@dev.local'))).status, 404);
+  assert.equal((await call('POST', '/api/studio/topup/confirm', { session: 'cs_made_up' }, nova)).status, 404);
+  r = await call('POST', '/api/studio/topup/confirm', { session }, nova);
+  assert.deepEqual([r.body.paid, r.body.addedMicro, r.body.balanceMicro], [true, 12_500_000, start + 12_500_000]);
+  // Coming back twice, or the notice arriving as well, adds nothing more.
+  r = await call('POST', '/api/studio/topup/confirm', { session }, nova);
+  assert.deepEqual([r.body.paid, r.body.addedMicro], [true, 0]);
+  const notice = (payload: string, signature: string) => handle(new Request('http://site.test/api/pay/notice', { method: 'POST', body: payload, headers: { 'x-pay-signature': signature } }), { db, pay });
+  assert.equal((await notice(session, 'fake')).status, 200);
+  assert.equal((await notice(session, 'wrong')).status, 400);
+  const last = (await credit()).ledger[0];
+  assert.deepEqual([last.delta_micro, last.reason, last.ref], [12_500_000, 'topup', `pay:${session}`]);
+  assert.equal((await credit()).balanceMicro, start + 12_500_000);
+  // A notice alone is enough when the creator never comes back to the site.
+  r = await call('POST', '/api/studio/topup', { usd: 5 }, nova);
+  const second = new URL(r.body.url).searchParams.get('paid')!;
+  assert.equal((await notice(second, 'fake')).status, 200);
+  assert.equal((await credit()).balanceMicro, start + 17_500_000);
+});
+
+test('Stripe: the payment page is asked for in US cents, a paid page is read, a notice needs the right signature', async () => {
+  const sent: { url: string; auth: string; body: string }[] = [];
+  const send = (async (url: string, init: RequestInit) => {
+    sent.push({ url, auth: String((init.headers as Record<string, string>).authorization), body: String(init.body ?? '') });
+    if (url.endsWith('/checkout/sessions')) return new Response(JSON.stringify({ id: 'cs_test_1', url: 'https://checkout.stripe.test/c/pay/cs_test_1' }));
+    if (url.endsWith('/checkout/sessions/cs_test_1')) return new Response(JSON.stringify({ id: 'cs_test_1', payment_status: 'paid', amount_total: 1250, currency: 'usd' }));
+    return new Response(JSON.stringify({ error: { code: 'resource_missing' } }), { status: 404 });
+  }) as typeof fetch;
+  const pay = stripePay(() => 'sk_test_x', () => 'whsec_x', send);
+  const page = await pay.checkout({ ref: 'dev-nova', amountCents: 1250, email: 'nova@dev.local', label: 'Nendory creation credit', done: 'http://site.test/studio/earnings', back: 'http://site.test/studio/earnings' });
+  assert.deepEqual(page, { id: 'cs_test_1', url: 'https://checkout.stripe.test/c/pay/cs_test_1' });
+  const form = new URLSearchParams(sent[0].body);
+  assert.equal(sent[0].auth, 'Bearer sk_test_x');
+  assert.deepEqual([form.get('mode'), form.get('line_items[0][price_data][currency]'), form.get('line_items[0][price_data][unit_amount]'), form.get('client_reference_id')], ['payment', 'usd', '1250', 'dev-nova']);
+  assert.equal(form.get('success_url'), 'http://site.test/studio/earnings?paid={CHECKOUT_SESSION_ID}');
+  assert.deepEqual(await pay.session('cs_test_1'), { id: 'cs_test_1', paid: true, amountCents: 1250, currency: 'usd' });
+  assert.equal(await pay.session('cs_gone'), null);
+  const now = new Date('2026-12-25T00:00:00Z'), t = Math.floor(now.getTime() / 1000);
+  const payload = JSON.stringify({ type: 'checkout.session.completed', data: { object: { id: 'cs_test_1' } } });
+  const good = `t=${t},v1=${await noticeSignature('whsec_x', t, payload)}`;
+  assert.deepEqual(await pay.notice!(payload, good, now), { session: 'cs_test_1' });
+  assert.equal(await pay.notice!(payload, `t=${t},v1=${await noticeSignature('whsec_other', t, payload)}`, now), null);
+  assert.equal(await pay.notice!(payload + ' ', good, now), null);
+  assert.equal(await pay.notice!(payload, good, new Date(now.getTime() + 301_000)), null);
+  const other = JSON.stringify({ type: 'charge.refunded', data: { object: { id: 'ch_1' } } });
+  assert.equal(await pay.notice!(other, `t=${t},v1=${await noticeSignature('whsec_x', t, other)}`, now), null);
 });

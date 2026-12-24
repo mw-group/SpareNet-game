@@ -12,6 +12,8 @@ create table if not exists users (
   birth       text,
   -- A few words a player says about themselves on their profile.
   bio         text not null default '',
+  -- A creator's own markup in percent, set by the company. Null means the site's markup applies.
+  markup_percent integer,
   created_at  text not null
 );
 
@@ -53,6 +55,17 @@ create table if not exists vouchers (
   used_at      text,
   void_at      text
 );
+
+-- Credit bought by card. One row per payment page opened; the credit is added once, when the payment service says it was paid.
+create table if not exists topups (
+  session      text primary key,
+  user_id      text not null references users(id),
+  amount_micro integer not null,
+  status       text not null default 'open' check (status in ('open', 'paid')),
+  created_at   text not null,
+  paid_at      text
+);
+create index if not exists topups_user on topups(user_id, created_at);
 
 create table if not exists games (
   id           text primary key,

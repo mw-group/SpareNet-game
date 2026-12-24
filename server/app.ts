@@ -29,6 +29,50 @@ export interface Deps {
   studioFile?: (gameId: string, path: string) => Promise<Uint8Array | null>;
   /** Every file of a studio game with its size in bytes, paths with forward slashes. For the list a creator sees; never the contents. */
   studioTree?: (gameId: string) => Promise<{ path: string; bytes: number }[]>;
+  /** Card payments for creation credit. Without it the top-up entry says that it is not open yet. */
+  pay?: Pay;
+}
+
+/** A payment service that sells creation credit on its own payment page. Amounts are whole US cents. */
+export interface Pay {
+  /** Opens a payment page for one top-up. `done` is where a creator who paid comes back to (the service adds which payment), `back` where one who gave up does. */
+  checkout(o: { ref: string; amountCents: number; email: string; label: string; done: string; back: string }): Promise<{ id: string; url: string }>;
+  /** What the service knows about one payment page; null when it does not know the id. */
+  session(id: string): Promise<{ id: string; paid: boolean; amountCents: number; currency: string } | null>;
+  /** Checks that a notice really comes from the service and names the payment it is about; null for anything else. */
+  notice?(payload: string, signature: string, now: Date): Promise<{ session: string } | null>;
+}
+
+/** The amounts offered on the top-up card, and the least and most one payment may be, in US dollars. */
+export const TOPUP = { amounts: [5, 10, 20, 50], min: 5, max: 500 };
+
+/**
+ * What a creator pays on top of our cost, in percent: the creator's own figure when the company set one,
+ * otherwise the site's. `own` says which of the two it is.
+ */
+export async function markupOf(db: Db, userId: string): Promise<{ percent: number; own: boolean; times: number }> {
+  const mine = (await db.get(`select markup_percent from users where id = ?`, userId))?.markup_percent;
+  const own = mine !== null && mine !== undefined;
+  const percent = own ? Number(mine) : Number((await db.get(`select value from settings where key = 'markup_percent'`))?.value ?? SETTINGS.markup_percent.value);
+  return { percent, own, times: 1 + percent / 100 };
+}
+
+/**
+ * Adds the credit of one top-up when the payment service says it was paid, once however often this is asked
+ * (the creator coming back and the service's notice can both arrive). Gives the micro-dollars added now.
+ */
+export async function settleTopup(db: Db, pay: Pay, session: string, at: string): Promise<{ known: boolean; paid: boolean; addedMicro: number }> {
+  const row = await db.get(`select user_id, amount_micro, status from topups where session = ?`, session);
+  if (!row) return { known: false, paid: false, addedMicro: 0 };
+  if (row.status === 'paid') return { known: true, paid: true, addedMicro: 0 };
+  const seen = await pay.session(session);
+  // The amount and the currency must be the ones this top-up was opened with.
+  if (!seen || !seen.paid || seen.currency !== 'usd' || seen.amountCents * 10_000 !== Number(row.amount_micro)) return { known: true, paid: false, addedMicro: 0 };
+  const won = await db.run(`update topups set status = 'paid', paid_at = ? where session = ? and status = 'open'`, at, session);
+  if (won !== 1) return { known: true, paid: true, addedMicro: 0 };
+  await db.run(`insert into credit_ledger(user_id, delta_micro, reason, ref, at) values (?, ?, 'topup', ?, ?)`, row.user_id, Number(row.amount_micro), `pay:${session}`, at);
+  await db.run(`insert into audit(at, user_id, action, target, detail) values (?, ?, 'topup', ?, ?)`, at, row.user_id, String(row.user_id), `${Number(row.amount_micro) / 1_000_000} USD`);
+  return { known: true, paid: true, addedMicro: Number(row.amount_micro) };
 }
 
 export const INVITE_CREDIT_MICRO = 50_000_000;
@@ -51,8 +95,9 @@ export const SETTINGS: Record<string, { kind: 'text' | 'number'; value: string; 
   model_review: { kind: 'text', value: 'claude-opus-5-5' },
   model_image: { kind: 'text', value: 'gpt-image-2.6-flare' },
   model_sound: { kind: 'text', value: '' },
-  // Charged to creators on top of what the model or the build costs us, in percent.
-  markup_percent: { kind: 'number', value: '0', min: 0, max: 500 },
+  // Charged to creators on top of what the model or the build costs us, in percent: 100 means twice our cost
+  // (user, 12-25). A creator can be given an own figure on the creators page.
+  markup_percent: { kind: 'number', value: '100', min: 0, max: 500 },
   // One second of the build container, in millionths of a US dollar.
   build_micro_per_second: { kind: 'number', value: '36', min: 0, max: 100000 },
   // A single generation stops when it has cost this much, in US dollars.
@@ -232,6 +277,17 @@ async function route(req: Request, deps: Deps): Promise<Response> {
   // Statistics of play come from games, which may run on another address than the site's (the play domain, the
   // app), so this one route is answered before the check of the sender below. It reads no cookie and knows no account.
   if (is('POST', '/api/track')) return track(req, deps, now);
+  // Notices of the payment service come from its servers, not from our pages: answered before the checks of
+  // sender and session. A notice is believed only with the service's signature, and the payment is looked up again.
+  if (is('POST', '/api/pay/notice')) {
+    need(deps.pay?.notice, 404, 'not_found', 'Not found.');
+    const payload = await req.text();
+    need(payload.length <= 256_000, 413, 'too_large', 'The request is too large.');
+    const about = await deps.pay.notice(payload, req.headers.get('stripe-signature') ?? req.headers.get('x-pay-signature') ?? '', new Date(now));
+    need(about, 400, 'bad_notice', 'This notice could not be checked.');
+    await settleTopup(db, deps.pay, about.session, now);
+    return json({ ok: true });
+  }
 
   // Writes must come from our own pages: a cookie alone is not enough.
   if (method !== 'GET' && method !== 'HEAD') {
@@ -645,8 +701,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
   // What making a game is likely to cost, shown before the creator starts. From what finished runs did cost once
   // there are a few; until then a rough range that nothing was measured for.
   if (is('GET', '/api/studio/estimate')) {
-    creator();
-    const markup = 1 + Number(await setting('markup_percent')) / 100;
+    const markup = (await markupOf(db, creator().id)).times;
     // Every game gets its pictures and its cover from the image model. Until a few runs were measured, the range
     // is a rough one: the text models, and between a handful of pictures and the most a game may have.
     const rough = { low: 2_000_000 + Math.ceil(5 * REDO_COST.image * markup), high: 5_000_000 + Math.ceil(19 * REDO_COST.image * markup) };
@@ -661,7 +716,8 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     const id = m[1];
     const g = await db.get(`select ${GAME_COLUMNS} from games g join users u on u.id = g.owner_id where g.id = ?`, id);
     need(g && (g.owner_id === u.id || u.role === 'admin'), 404, 'no_game', 'This game does not exist.');
-    const markup = 1 + Number(await setting('markup_percent')) / 100;
+    // The figures on the workbench are the owner's prices, also when a member of staff looks.
+    const markup = (await markupOf(db, String(g.owner_id))).times;
     const jobs = await db.all(`select j.id, j.kind, j.status, j.step, j.error, j.cost_micro, j.created_at, j.updated_at,
       (select p.body from prompts p where p.job_id = j.id and p.source = 'creator' order by p.id limit 1) as ask,
       (select p.step from prompts p where p.job_id = j.id and p.source = 'creator' order by p.id limit 1) as ask_step
@@ -889,7 +945,39 @@ async function route(req: Request, deps: Deps): Promise<Response> {
   if (is('GET', '/api/studio/credit')) {
     const u = creator();
     const rows = await db.all(`select delta_micro, reason, ref, at from credit_ledger where user_id = ? order by id desc limit 200`, u.id);
-    return json({ balanceMicro: await balance(u.id), ledger: rows });
+    // A creator is told about an own price only as a share of the standard one, never the markup itself.
+    const rate = await markupOf(db, u.id), standard = 1 + Number(await setting('markup_percent')) / 100;
+    return json({
+      balanceMicro: await balance(u.id), ledger: rows,
+      rateOfStandard: rate.own ? Math.round((rate.times / standard) * 100) : 100,
+      topup: { open: !!deps.pay, amounts: TOPUP.amounts, minUsd: TOPUP.min, maxUsd: TOPUP.max },
+    });
+  }
+  // Buying credit by card: the server opens a payment page of the payment service and sends the creator there.
+  if (is('POST', '/api/studio/topup')) {
+    const u = creator();
+    need(deps.pay, 503, 'pay_closed', 'Paying by card is not open yet.');
+    await limit('topup', 10, 3600);
+    const usd = Number((await body(req)).usd);
+    const cents = Math.round(usd * 100);
+    need(Number.isFinite(usd) && Math.abs(usd * 100 - cents) < 1e-6 && usd >= TOPUP.min && usd <= TOPUP.max, 400, 'bad_amount', `Choose an amount between ${TOPUP.min} and ${TOPUP.max} US dollars.`);
+    let page: { id: string; url: string };
+    try { page = await deps.pay.checkout({ ref: u.id, amountCents: cents, email: u.email, label: 'Nendory creation credit', done: `${url.origin}/studio/earnings`, back: `${url.origin}/studio/earnings` }); }
+    catch (e) { console.error('[pay]', e instanceof Error ? e.message : e); throw new Fail(502, 'pay_failed', 'The payment page could not be opened. Please try again later.'); }
+    await db.run(`insert into topups(session, user_id, amount_micro, status, created_at) values (?, ?, ?, 'open', ?)`, page.id, u.id, cents * 10_000, now);
+    return json({ ok: true, url: page.url }, 201);
+  }
+  // The creator is back from the payment page: ask the payment service whether it was paid, and add the credit.
+  if (is('POST', '/api/studio/topup/confirm')) {
+    const u = creator();
+    need(deps.pay, 503, 'pay_closed', 'Paying by card is not open yet.');
+    const session = str((await body(req)).session, 200);
+    const mine = await db.get(`select amount_micro from topups where session = ? and user_id = ?`, session, u.id);
+    need(mine, 404, 'no_topup', 'This payment is not known.');
+    let done: Awaited<ReturnType<typeof settleTopup>>;
+    try { done = await settleTopup(db, deps.pay, session, now); }
+    catch (e) { console.error('[pay]', e instanceof Error ? e.message : e); throw new Fail(502, 'pay_failed', 'The payment could not be checked. Please try again in a moment.'); }
+    return json({ paid: done.paid, addedMicro: done.addedMicro, amountMicro: Number(mine.amount_micro), balanceMicro: await balance(u.id) });
   }
   if (is('GET', '/api/studio/earnings')) {
     const u = creator();
@@ -1047,13 +1135,25 @@ async function route(req: Request, deps: Deps): Promise<Response> {
   }
   if (is('GET', '/api/admin/creators')) {
     admin();
-    const creators = await db.all(`select u.id, u.email, u.name, u.created_at, u.banned_at,
+    const creators = await db.all(`select u.id, u.email, u.name, u.created_at, u.banned_at, u.markup_percent,
       (select count(*) from games g where g.owner_id = u.id) as games,
       (select coalesce(sum(delta_micro), 0) from credit_ledger c where c.user_id = u.id) as credit_micro,
       (select coalesce(sum(share_micro), 0) from earnings_ledger e where e.user_id = u.id and e.source != 'payout') as earned_micro
       from users u where u.role = 'creator' order by u.created_at desc`);
     const invites = await db.all(`select code, email, credit_micro, created_at, used_at from invites order by created_at desc limit 200`);
-    return json({ creators, invites });
+    return json({ creators, invites, markupPercent: Number(await setting('markup_percent')) });
+  }
+  // A creator's own markup: a number of percent, or null to go back to the site's.
+  if ((m = match('POST', /^\/api\/admin\/creators\/([\w-]{1,64})\/markup$/))) {
+    admin();
+    const raw = (await body(req)).percent;
+    const percent = raw === null || raw === undefined || raw === '' ? null : Number(raw);
+    const d = SETTINGS.markup_percent;
+    need(percent === null || Number.isInteger(percent) && percent >= d.min! && percent <= d.max!, 400, 'bad_percent', `The markup is a whole number between ${d.min} and ${d.max} percent.`);
+    const hit = await db.run(`update users set markup_percent = ? where id = ? and role != 'player'`, percent, m[1]);
+    need(hit === 1, 404, 'no_user', 'This creator does not exist.');
+    await record('markup', m[1], percent === null ? 'site' : `${percent}%`);
+    return json({ ok: true });
   }
   if (is('POST', '/api/admin/invites')) {
     const a = admin();
