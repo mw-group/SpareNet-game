@@ -60,7 +60,7 @@ export function enterPlay(ctx: Ctx, raw?: unknown): void {
       if (f.pressed && Math.hypot(f.x - 604, f.y - 326) < 60) { halt(); return { dx: 0, dy: 0, aim: null }; }
       if (!touch) { if (f.pressed && input.device === 'keys') { mouse = true; mx = f.x; my = f.y; shot = Math.atan2(sy(w.me.y) - f.y, f.x - sx(w.me.x)); } continue; }
       if (f.pressed && f.y < 280) {
-        if (f.x < 0) { walkId = f.id; wx = clamp(f.x, -540, -80); wy = clamp(f.y, -264, 180); }
+        if (f.x < 0) { walkId = f.id; wx = clamp(f.x, -540, -80); wy = clamp(f.y, -264, 120); }
         // The right half belongs to two buttons; the thumb takes the nearer one.
         else if (Math.hypot(f.x - ROLL.x, f.y - ROLL.y) < 76) { rollId = f.id; roll = true; } else if (Math.hypot(f.x - POP.x, f.y - POP.y) < 118 || f.x > 300) { popId = f.id; popT = 0; px = f.x; py = f.y; }
       }
