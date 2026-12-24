@@ -19,7 +19,7 @@
 // neither this tool nor the network. This tool needs Python with fonttools (pip install fonttools).
 
 import { execFileSync, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -160,13 +160,15 @@ function main() {
     const { source, licence } = ensure(entry.from, name, true);
 
     const chars = neededChars(gameDir, entry);
-    const charsFile = join(cache, 'chars.txt');
+    // One list per run: two games cut at the same moment must not read each other's characters.
+    const charsFile = join(cache, `chars-${process.pid}.txt`);
     writeFileSync(charsFile, chars.join(''));
     const out = join(gameDir, 'assets', entry.to);
     mkdirSync(dirname(out), { recursive: true });
     let result;
     try { result = JSON.parse(execFileSync('python3', ['-c', PY, source, out, charsFile, entry.weight ? String(entry.weight) : '-'], { encoding: 'utf8', maxBuffer: 1 << 26 }).trim().split('\n').pop()); }
     catch (e) { fail(`cutting ${entry.from} failed\n${e.stderr ?? e.message}`); }
+    rmSync(charsFile, { force: true });
     // The licence travels with the font, into the built game too.
     writeFileSync(out.replace(/\.ttf$/i, '') + '.OFL.txt', readFileSync(licence));
     lock[name] = { from: entry.from, to: entry.to, ...(entry.weight ? { weight: entry.weight } : {}), bytes: statSync(out).size, has: result.has, missing: result.missing };
