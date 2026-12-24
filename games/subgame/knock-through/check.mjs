@@ -1,0 +1,20 @@
+// node --no-warnings --experimental-transform-types check.mjs   runs years at the inn: do the goals fit, are the rules kept, can everybody get through
+import * as R from './rules.ts';
+let bad = 0; const say = (ok, t) => { if (!ok) { bad++; console.log('FAULT', t); } }, avg = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+// the cards of a month
+for (let m = 0; m < 12; m++) { const key = (seed) => R.deal(R.MONTHS[m], seed, m).flat().map((g) => g.n + '/').sort().join(''); say(key(1) === key(2) && key(1) === key(77), 'month ' + m + ' always the same sizes'); const d = R.deal(R.MONTHS[m], 5, m); say(d.length === 20 && d.every((x) => x.length === R.MONTHS[m].per), 'days'); for (const [who, q] of R.REGULARS.entries()) { const want = who === R.LADY ? (m === 11 ? 1 : 0) : q.months.find((x) => x[0] === m)?.[1] ?? 0; say(d.flat().filter((g) => g.who === who).length === want, `month ${m} regular ${who}`); } }
+// walls
+{ const h = R.HOUSES[0], s = R.empty(h); say(!R.canKnock(h, s, 0, 1) && R.canKnock(h, s, 5, 6) === 'none', 'walls'); R.knock(s, 0, 1); R.knock(s, 1, 7); say(R.suite(s, 7).join() === '0,1,7' && R.canKnock(h, s, 0, 6) === '' && R.wallCost(s, 0, 1, false) === -2, 'suite'); R.morning(s); say(R.wallCost(s, 0, 1, false) === 16 && R.wallCost(s, 0, 1, true) === 8, 'cost'); const t = R.copy(s); R.putBack(t, 0, 1, true); say(R.suite(t, 1).join() === '1,7' && R.suite(t, 0).length === 1, 'one wall'); R.putBack(s, 0, 1, false); say(R.suites(h, s).length === 24 && s.busy[7] === 1, 'all walls'); say(R.canKnock(R.HOUSES[1], R.empty(R.HOUSES[1]), 3, 4) === 'none', 'stairs'); }
+const month = (h, s, m, seed, p) => R.runMonth(h, s, R.MONTHS[m], R.deal(R.MONTHS[m], seed, m), p, R.dice(seed + 9));
+const t0 = Date.now(), N = +(process.argv[2] ?? 16);
+for (const [hi, h] of R.HOUSES.entries()) for (const [name, p] of [['good', R.GOOD], ['good, mason', { ...R.GOOD, mason: true }], ['plain', R.PLAIN], ['new', R.NEW], ['up to three', { ...R.PLAIN, most: 3 }], ['up to two', { ...R.PLAIN, most: 2 }]]) {
+  const sum = Array.from({ length: N }, (_, i) => { const s = R.empty(h); let got = 0, w = 0, b = 0, gone = 0; const at = [], kept = Array(8).fill(0); for (let m = 0; m < 12; m++) { const r = month(h, s, m, i * 100 + m + 1, p); got += r.got; w += r.walls; b += r.built; gone += r.gone; r.kept.forEach((k) => kept[k]++); at.push(got); } return { got, w, b, gone, at, kept }; });
+  console.log(`house ${hi} ${name}: year ${Math.round(avg(sum.map((x) => x.got)))} walls ${avg(sum.map((x) => x.w)).toFixed(0)} built ${avg(sum.map((x) => x.b)).toFixed(0)} | over goal ${h.goals.map((g, m) => (avg(sum.map((x) => x.at[m])) / g).toFixed(2)).join(' ')} | kept ${Array.from({ length: 8 }, (_, k) => avg(sum.map((x) => x.kept[k])).toFixed(1)).join(' ')}`);
+}
+// again until it is enough: one that fails learns to put walls back
+for (const [hi, h] of R.HOUSES.entries()) for (const [name, p] of [['good', R.GOOD], ['plain', R.PLAIN], ['new', R.NEW]]) {
+  let total = 0, stuck = 0; const first = Array(12).fill(0); for (let i = 0; i < N; i++) { const keep = [{ s: R.empty(h), got: 0 }]; let tries = 0; const miss = Array(12).fill(0); for (let m = 0; m < 12;) { const s = R.copy(keep[m].s), r = month(h, s, m, i * 1000 + ++tries * 13, miss[m] ? { ...p, plan: true } : p), got = keep[m].got + r.got; if (got >= h.goals[m]) { if (!miss[m]) first[m]++; keep[++m] = { s, got }; } else { miss[m]++; if (miss[m] % 3 === 0 && m) { miss[m] = 1; m--; miss[m] = 1; } } if (tries > 80) { stuck++; break; } } total += tries; }
+  console.log(`house ${hi} ${name}: months played ${(total / N).toFixed(1)}, stuck ${stuck}, first time ${first.map((x) => (x / N).toFixed(2)).join(' ')}`); say(!stuck, 'somebody is stuck');
+}
+{ const t = Date.now(), g = R.goalsFor(R.HOUSES[0], [11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0], 3); console.log('own year', g.join(' '), Date.now() - t, 'ms'); say(g.every((x, i) => !i || x > g[i - 1]), 'own goals rise'); }
+console.log(Date.now() - t0, 'ms', bad ? `${bad} faults` : 'all well'); process.exit(bad ? 1 : 0);

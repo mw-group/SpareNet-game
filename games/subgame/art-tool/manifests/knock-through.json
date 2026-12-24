@@ -1,0 +1,860 @@
+{
+ "style": "Stiff paper folded and cut into flat facets, like a low-poly model photographed straight from the front: every facet one even colour, lit from the upper left, crisp edges, no outlines, no gradients, no texture. Colours: coral, brick red, sand, warm lamp yellow, sea teal, night blue, plaster cream. No text, no numbers, no logo, no border.",
+ "items": [
+  {
+   "name": "sky0",
+   "file": "assets/sky0.png",
+   "size": [
+    1700,
+    760
+   ],
+   "prompt": "A bay seen from a hill, winter: snow on the hill, pale sun. Sea on the right, hill on the left. Calm: an inn stands before it. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "sky1",
+   "file": "assets/sky1.png",
+   "size": [
+    1700,
+    760
+   ],
+   "prompt": "A bay seen from a hill, spring: green hill, pink trees, soft morning. Sea on the right, hill on the left. Calm: an inn stands before it. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "sky2",
+   "file": "assets/sky2.png",
+   "size": [
+    1700,
+    760
+   ],
+   "prompt": "A bay seen from a hill, summer: deep green, clear water. Sea on the right, hill on the left. Calm: an inn stands before it. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "sky3",
+   "file": "assets/sky3.png",
+   "size": [
+    1700,
+    760
+   ],
+   "prompt": "A bay seen from a hill, autumn: orange sky, red trees. Sea on the right, hill on the left. Calm: an inn stands before it. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "roof",
+   "file": "assets/roof.png",
+   "size": [
+    1840,
+    300
+   ],
+   "prompt": "A wide brick-red roof from the front with a chimney at the right. Only this object, no people, no scenery."
+  },
+  {
+   "name": "rock",
+   "file": "assets/rock.png",
+   "size": [
+    1920,
+    300
+   ],
+   "prompt": "The grey rock the inn stands on, wide, flat top. Only this object, no people, no scenery."
+  },
+  {
+   "name": "room0",
+   "file": "assets/room0.png",
+   "size": [
+    280,
+    260
+   ],
+   "prompt": "An empty small room seen straight into, back wall and a strip of wooden floor, wallpaper coral with diamonds. No furniture, no side walls. Only this object, no people, no scenery."
+  },
+  {
+   "name": "room1",
+   "file": "assets/room1.png",
+   "size": [
+    280,
+    260
+   ],
+   "prompt": "An empty small room seen straight into, back wall and a strip of wooden floor, wallpaper sand with stripes. No furniture, no side walls. Only this object, no people, no scenery."
+  },
+  {
+   "name": "room2",
+   "file": "assets/room2.png",
+   "size": [
+    280,
+    260
+   ],
+   "prompt": "An empty small room seen straight into, back wall and a strip of wooden floor, wallpaper sea green with small triangles. No furniture, no side walls. Only this object, no people, no scenery."
+  },
+  {
+   "name": "room3",
+   "file": "assets/room3.png",
+   "size": [
+    280,
+    260
+   ],
+   "prompt": "An empty small room seen straight into, back wall and a strip of wooden floor, wallpaper moss green with diamonds. No furniture, no side walls. Only this object, no people, no scenery."
+  },
+  {
+   "name": "room4",
+   "file": "assets/room4.png",
+   "size": [
+    280,
+    260
+   ],
+   "prompt": "An empty small room seen straight into, back wall and a strip of wooden floor, wallpaper dusky plum with stripes. No furniture, no side walls. Only this object, no people, no scenery."
+  },
+  {
+   "name": "room5",
+   "file": "assets/room5.png",
+   "size": [
+    280,
+    260
+   ],
+   "prompt": "An empty small room seen straight into, back wall and a strip of wooden floor, wallpaper grey blue with small triangles. No furniture, no side walls. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sea",
+   "file": "assets/sea.png",
+   "size": [
+    180,
+    160
+   ],
+   "prompt": "A wooden window with two panes, the sea and a small sail outside. Only this object, no people, no scenery."
+  },
+  {
+   "name": "stove",
+   "file": "assets/stove.png",
+   "size": [
+    140,
+    192
+   ],
+   "prompt": "A black iron stove with a glowing door and a pipe going up. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bath",
+   "file": "assets/bath.png",
+   "size": [
+    200,
+    160
+   ],
+   "prompt": "A wooden bath tub, full, three wisps of steam. Only this object, no people, no scenery."
+  },
+  {
+   "name": "shelf",
+   "file": "assets/shelf.png",
+   "size": [
+    140,
+    120
+   ],
+   "prompt": "A small wall shelf with a vase and two books. Only this object, no people, no scenery."
+  },
+  {
+   "name": "futon",
+   "file": "assets/futon.png",
+   "size": [
+    200,
+    68
+   ],
+   "prompt": "A made bed on the floor, blue blanket, white pillow. Only this object, no people, no scenery."
+  },
+  {
+   "name": "wall",
+   "file": "assets/wall.png",
+   "size": [
+    44,
+    264
+   ],
+   "prompt": "A thin upright wall of cream plaster seen from its narrow side, wooden beam at the top and the bottom. Only this object, no people, no scenery."
+  },
+  {
+   "name": "stub",
+   "file": "assets/stub.png",
+   "size": [
+    68,
+    264
+   ],
+   "prompt": "What stays of that wall when it was knocked out: a broken piece at the top with bricks showing, a little rubble at the bottom, nothing between. Only this object, no people, no scenery."
+  },
+  {
+   "name": "floor",
+   "file": "assets/floor.png",
+   "size": [
+    300,
+    40
+   ],
+   "prompt": "A wooden floor beam, long and thin. Only this object, no people, no scenery."
+  },
+  {
+   "name": "hole",
+   "file": "assets/hole.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "The same beam with a broken hole in the middle and a ladder leading down through it. Only this object, no people, no scenery."
+  },
+  {
+   "name": "chunk0",
+   "file": "assets/chunk0.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "A broken lump of plaster or brick. Only this object, no people, no scenery."
+  },
+  {
+   "name": "chunk1",
+   "file": "assets/chunk1.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "A broken lump of plaster or brick. Only this object, no people, no scenery."
+  },
+  {
+   "name": "chunk2",
+   "file": "assets/chunk2.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "A broken lump of plaster or brick. Only this object, no people, no scenery."
+  },
+  {
+   "name": "chunk3",
+   "file": "assets/chunk3.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "A broken lump of plaster or brick. Only this object, no people, no scenery."
+  },
+  {
+   "name": "dust",
+   "file": "assets/dust.png",
+   "size": [
+    160,
+    120
+   ],
+   "prompt": "A small cloud of plaster dust. Only this object, no people, no scenery."
+  },
+  {
+   "name": "shut",
+   "file": "assets/shut.png",
+   "size": [
+    180,
+    160
+   ],
+   "prompt": "Two crossed planks and a bucket of mortar. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k0-0",
+   "file": "assets/k0-0.png",
+   "size": [
+    168,
+    248
+   ],
+   "prompt": "a winter traveller, broad straw hat, green neckerchief, blue cape; whole small figure from the front, big head, no hands needed, two short feet, eyes like small dark diamonds. Variant 1 of 3: other skin, hair and coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k0-1",
+   "file": "assets/k0-1.png",
+   "size": [
+    168,
+    248
+   ],
+   "prompt": "a winter traveller, broad straw hat, green neckerchief, blue cape; whole small figure from the front, big head, no hands needed, two short feet, eyes like small dark diamonds. Variant 2 of 3: other skin, hair and coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k0-2",
+   "file": "assets/k0-2.png",
+   "size": [
+    168,
+    248
+   ],
+   "prompt": "a winter traveller, broad straw hat, green neckerchief, blue cape; whole small figure from the front, big head, no hands needed, two short feet, eyes like small dark diamonds. Variant 3 of 3: other skin, hair and coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k1-0",
+   "file": "assets/k1-0.png",
+   "size": [
+    168,
+    248
+   ],
+   "prompt": "a scholar with round glasses and hair tied up, reading an open book; whole small figure from the front, big head, no hands needed, two short feet, eyes like small dark diamonds. Variant 1 of 3: other skin, hair and coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k1-1",
+   "file": "assets/k1-1.png",
+   "size": [
+    168,
+    248
+   ],
+   "prompt": "a scholar with round glasses and hair tied up, reading an open book; whole small figure from the front, big head, no hands needed, two short feet, eyes like small dark diamonds. Variant 2 of 3: other skin, hair and coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k1-2",
+   "file": "assets/k1-2.png",
+   "size": [
+    168,
+    248
+   ],
+   "prompt": "a scholar with round glasses and hair tied up, reading an open book; whole small figure from the front, big head, no hands needed, two short feet, eyes like small dark diamonds. Variant 3 of 3: other skin, hair and coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k2-0",
+   "file": "assets/k2-0.png",
+   "size": [
+    168,
+    248
+   ],
+   "prompt": "a tea trader with a head band, carrying a green chest of tea; whole small figure from the front, big head, no hands needed, two short feet, eyes like small dark diamonds. Variant 1 of 3: other skin, hair and coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k2-1",
+   "file": "assets/k2-1.png",
+   "size": [
+    168,
+    248
+   ],
+   "prompt": "a tea trader with a head band, carrying a green chest of tea; whole small figure from the front, big head, no hands needed, two short feet, eyes like small dark diamonds. Variant 2 of 3: other skin, hair and coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k2-2",
+   "file": "assets/k2-2.png",
+   "size": [
+    168,
+    248
+   ],
+   "prompt": "a tea trader with a head band, carrying a green chest of tea; whole small figure from the front, big head, no hands needed, two short feet, eyes like small dark diamonds. Variant 3 of 3: other skin, hair and coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k3-0",
+   "file": "assets/k3-0.png",
+   "size": [
+    168,
+    248
+   ],
+   "prompt": "a blossom viewer with pink flowers in the hair and a sash; whole small figure from the front, big head, no hands needed, two short feet, eyes like small dark diamonds. Variant 1 of 3: other skin, hair and coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k3-1",
+   "file": "assets/k3-1.png",
+   "size": [
+    168,
+    248
+   ],
+   "prompt": "a blossom viewer with pink flowers in the hair and a sash; whole small figure from the front, big head, no hands needed, two short feet, eyes like small dark diamonds. Variant 2 of 3: other skin, hair and coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k3-2",
+   "file": "assets/k3-2.png",
+   "size": [
+    168,
+    248
+   ],
+   "prompt": "a blossom viewer with pink flowers in the hair and a sash; whole small figure from the front, big head, no hands needed, two short feet, eyes like small dark diamonds. Variant 3 of 3: other skin, hair and coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k4-0",
+   "file": "assets/k4-0.png",
+   "size": [
+    168,
+    248
+   ],
+   "prompt": "a wedding guest in a formal white hat, a golden tie; whole small figure from the front, big head, no hands needed, two short feet, eyes like small dark diamonds. Variant 1 of 3: other skin, hair and coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k4-1",
+   "file": "assets/k4-1.png",
+   "size": [
+    168,
+    248
+   ],
+   "prompt": "a wedding guest in a formal white hat, a golden tie; whole small figure from the front, big head, no hands needed, two short feet, eyes like small dark diamonds. Variant 2 of 3: other skin, hair and coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k4-2",
+   "file": "assets/k4-2.png",
+   "size": [
+    168,
+    248
+   ],
+   "prompt": "a wedding guest in a formal white hat, a golden tie; whole small figure from the front, big head, no hands needed, two short feet, eyes like small dark diamonds. Variant 3 of 3: other skin, hair and coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k5-0",
+   "file": "assets/k5-0.png",
+   "size": [
+    168,
+    248
+   ],
+   "prompt": "somebody in a hooded rain coat, wet; whole small figure from the front, big head, no hands needed, two short feet, eyes like small dark diamonds. Variant 1 of 3: other skin, hair and coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k5-1",
+   "file": "assets/k5-1.png",
+   "size": [
+    168,
+    248
+   ],
+   "prompt": "somebody in a hooded rain coat, wet; whole small figure from the front, big head, no hands needed, two short feet, eyes like small dark diamonds. Variant 2 of 3: other skin, hair and coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k5-2",
+   "file": "assets/k5-2.png",
+   "size": [
+    168,
+    248
+   ],
+   "prompt": "somebody in a hooded rain coat, wet; whole small figure from the front, big head, no hands needed, two short feet, eyes like small dark diamonds. Variant 3 of 3: other skin, hair and coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k6-0",
+   "file": "assets/k6-0.png",
+   "size": [
+    168,
+    248
+   ],
+   "prompt": "a bather with a red and white swimming ring; whole small figure from the front, big head, no hands needed, two short feet, eyes like small dark diamonds. Variant 1 of 3: other skin, hair and coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k6-1",
+   "file": "assets/k6-1.png",
+   "size": [
+    168,
+    248
+   ],
+   "prompt": "a bather with a red and white swimming ring; whole small figure from the front, big head, no hands needed, two short feet, eyes like small dark diamonds. Variant 2 of 3: other skin, hair and coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k6-2",
+   "file": "assets/k6-2.png",
+   "size": [
+    168,
+    248
+   ],
+   "prompt": "a bather with a red and white swimming ring; whole small figure from the front, big head, no hands needed, two short feet, eyes like small dark diamonds. Variant 3 of 3: other skin, hair and coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k7-0",
+   "file": "assets/k7-0.png",
+   "size": [
+    168,
+    248
+   ],
+   "prompt": "a festival bearer with a white head band and an open short coat; whole small figure from the front, big head, no hands needed, two short feet, eyes like small dark diamonds. Variant 1 of 3: other skin, hair and coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k7-1",
+   "file": "assets/k7-1.png",
+   "size": [
+    168,
+    248
+   ],
+   "prompt": "a festival bearer with a white head band and an open short coat; whole small figure from the front, big head, no hands needed, two short feet, eyes like small dark diamonds. Variant 2 of 3: other skin, hair and coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k7-2",
+   "file": "assets/k7-2.png",
+   "size": [
+    168,
+    248
+   ],
+   "prompt": "a festival bearer with a white head band and an open short coat; whole small figure from the front, big head, no hands needed, two short feet, eyes like small dark diamonds. Variant 3 of 3: other skin, hair and coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k8-0",
+   "file": "assets/k8-0.png",
+   "size": [
+    168,
+    248
+   ],
+   "prompt": "a stranded traveller in a grey hat with a leather suitcase; whole small figure from the front, big head, no hands needed, two short feet, eyes like small dark diamonds. Variant 1 of 3: other skin, hair and coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k8-1",
+   "file": "assets/k8-1.png",
+   "size": [
+    168,
+    248
+   ],
+   "prompt": "a stranded traveller in a grey hat with a leather suitcase; whole small figure from the front, big head, no hands needed, two short feet, eyes like small dark diamonds. Variant 2 of 3: other skin, hair and coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k8-2",
+   "file": "assets/k8-2.png",
+   "size": [
+    168,
+    248
+   ],
+   "prompt": "a stranded traveller in a grey hat with a leather suitcase; whole small figure from the front, big head, no hands needed, two short feet, eyes like small dark diamonds. Variant 3 of 3: other skin, hair and coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k9-0",
+   "file": "assets/k9-0.png",
+   "size": [
+    168,
+    248
+   ],
+   "prompt": "a painter with a beret and a long brush; whole small figure from the front, big head, no hands needed, two short feet, eyes like small dark diamonds. Variant 1 of 3: other skin, hair and coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k9-1",
+   "file": "assets/k9-1.png",
+   "size": [
+    168,
+    248
+   ],
+   "prompt": "a painter with a beret and a long brush; whole small figure from the front, big head, no hands needed, two short feet, eyes like small dark diamonds. Variant 2 of 3: other skin, hair and coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k9-2",
+   "file": "assets/k9-2.png",
+   "size": [
+    168,
+    248
+   ],
+   "prompt": "a painter with a beret and a long brush; whole small figure from the front, big head, no hands needed, two short feet, eyes like small dark diamonds. Variant 3 of 3: other skin, hair and coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k10-0",
+   "file": "assets/k10-0.png",
+   "size": [
+    168,
+    248
+   ],
+   "prompt": "a travelling player with a paper crown and painted eyebrows; whole small figure from the front, big head, no hands needed, two short feet, eyes like small dark diamonds. Variant 1 of 3: other skin, hair and coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k10-1",
+   "file": "assets/k10-1.png",
+   "size": [
+    168,
+    248
+   ],
+   "prompt": "a travelling player with a paper crown and painted eyebrows; whole small figure from the front, big head, no hands needed, two short feet, eyes like small dark diamonds. Variant 2 of 3: other skin, hair and coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k10-2",
+   "file": "assets/k10-2.png",
+   "size": [
+    168,
+    248
+   ],
+   "prompt": "a travelling player with a paper crown and painted eyebrows; whole small figure from the front, big head, no hands needed, two short feet, eyes like small dark diamonds. Variant 3 of 3: other skin, hair and coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k11-0",
+   "file": "assets/k11-0.png",
+   "size": [
+    168,
+    248
+   ],
+   "prompt": "somebody in a woollen hat with a pompom and a long red scarf; whole small figure from the front, big head, no hands needed, two short feet, eyes like small dark diamonds. Variant 1 of 3: other skin, hair and coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k11-1",
+   "file": "assets/k11-1.png",
+   "size": [
+    168,
+    248
+   ],
+   "prompt": "somebody in a woollen hat with a pompom and a long red scarf; whole small figure from the front, big head, no hands needed, two short feet, eyes like small dark diamonds. Variant 2 of 3: other skin, hair and coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k11-2",
+   "file": "assets/k11-2.png",
+   "size": [
+    168,
+    248
+   ],
+   "prompt": "somebody in a woollen hat with a pompom and a long red scarf; whole small figure from the front, big head, no hands needed, two short feet, eyes like small dark diamonds. Variant 3 of 3: other skin, hair and coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "r0",
+   "file": "assets/r0.png",
+   "size": [
+    168,
+    248
+   ],
+   "prompt": "an old shipwright with moustache and green cap; whole small figure from the front, big head, two short feet, eyes like small dark diamonds. Only this object, no people, no scenery."
+  },
+  {
+   "name": "r1",
+   "file": "assets/r1.png",
+   "size": [
+    168,
+    248
+   ],
+   "prompt": "a tea trader in green, a chest with a white leaf before the belly; whole small figure from the front, big head, two short feet, eyes like small dark diamonds. Only this object, no people, no scenery."
+  },
+  {
+   "name": "r2",
+   "file": "assets/r2.png",
+   "size": [
+    168,
+    248
+   ],
+   "prompt": "a painter with crimson beret, long black hair, yellow coat; whole small figure from the front, big head, two short feet, eyes like small dark diamonds. Only this object, no people, no scenery."
+  },
+  {
+   "name": "r3",
+   "file": "assets/r3.png",
+   "size": [
+    168,
+    248
+   ],
+   "prompt": "a bridegroom in night blue with a golden tie; whole small figure from the front, big head, two short feet, eyes like small dark diamonds. Only this object, no people, no scenery."
+  },
+  {
+   "name": "r4",
+   "file": "assets/r4.png",
+   "size": [
+    168,
+    248
+   ],
+   "prompt": "a drummer with a big drum and two sticks; whole small figure from the front, big head, two short feet, eyes like small dark diamonds. Only this object, no people, no scenery."
+  },
+  {
+   "name": "r5",
+   "file": "assets/r5.png",
+   "size": [
+    168,
+    248
+   ],
+   "prompt": "the head of the players, old, moustache, paper crown, violet robe; whole small figure from the front, big head, two short feet, eyes like small dark diamonds. Only this object, no people, no scenery."
+  },
+  {
+   "name": "r6",
+   "file": "assets/r6.png",
+   "size": [
+    168,
+    248
+   ],
+   "prompt": "a ship's captain all in white who looks uneasy; whole small figure from the front, big head, two short feet, eyes like small dark diamonds. Only this object, no people, no scenery."
+  },
+  {
+   "name": "r7",
+   "file": "assets/r7.png",
+   "size": [
+    168,
+    248
+   ],
+   "prompt": "an old lady with a grey bun and a violet dress, kind; whole small figure from the front, big head, two short feet, eyes like small dark diamonds. Only this object, no people, no scenery."
+  },
+  {
+   "name": "keeper",
+   "file": "assets/keeper.png",
+   "size": [
+    240,
+    260
+   ],
+   "prompt": "The innkeeper: teal coat, cream apron, yellow cap, a long hammer in the hand, small patient smile. Only this object, no people, no scenery."
+  },
+  {
+   "name": "hammer",
+   "file": "assets/hammer.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A sign for a button: a hammer. Readable at 40 pixels. Only this object, no people, no scenery."
+  },
+  {
+   "name": "v-sea",
+   "file": "assets/v-sea.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A sign for a button: sea waves with a sail. Readable at 40 pixels. Only this object, no people, no scenery."
+  },
+  {
+   "name": "v-stove",
+   "file": "assets/v-stove.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A sign for a button: a flame. Readable at 40 pixels. Only this object, no people, no scenery."
+  },
+  {
+   "name": "v-bath",
+   "file": "assets/v-bath.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A sign for a button: a wooden tub with three drops of steam. Readable at 40 pixels. Only this object, no people, no scenery."
+  },
+  {
+   "name": "night",
+   "file": "assets/night.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A sign for a button: a crescent moon. Readable at 40 pixels. Only this object, no people, no scenery."
+  },
+  {
+   "name": "coin",
+   "file": "assets/coin.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A sign for a button: an old coin with a square hole. Readable at 40 pixels. Only this object, no people, no scenery."
+  },
+  {
+   "name": "rooms",
+   "file": "assets/rooms.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A sign for a button: one small house. Readable at 40 pixels. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lantern",
+   "file": "assets/lantern.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A sign for a button: a red paper lantern. Readable at 40 pixels. Only this object, no people, no scenery."
+  },
+  {
+   "name": "calendar",
+   "file": "assets/calendar.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A sign for a button: a wall calendar, one day marked. Readable at 40 pixels. Only this object, no people, no scenery."
+  },
+  {
+   "name": "mason",
+   "file": "assets/mason.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A sign for a button: a trowel and two bricks. Readable at 40 pixels. Only this object, no people, no scenery."
+  },
+  {
+   "name": "board",
+   "file": "assets/board.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A sign for a button: a yellow notice board on two posts. Readable at 40 pixels. Only this object, no people, no scenery."
+  },
+  {
+   "name": "second",
+   "file": "assets/second.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A sign for a button: a small inn on top of a green hill. Readable at 40 pixels. Only this object, no people, no scenery."
+  },
+  {
+   "name": "full",
+   "file": "assets/full.png",
+   "size": [
+    240,
+    160
+   ],
+   "prompt": "A wooden board hanging from two hooks with one big coral disc in the middle. Only this object, no people, no scenery."
+  },
+  {
+   "name": "gift0",
+   "file": "assets/gift0.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "a small wooden boat with a white sail. A keepsake on a shelf. Only this object, no people, no scenery."
+  },
+  {
+   "name": "gift1",
+   "file": "assets/gift1.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "a green tea pot. A keepsake on a shelf. Only this object, no people, no scenery."
+  },
+  {
+   "name": "gift2",
+   "file": "assets/gift2.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "a framed picture of the sea. A keepsake on a shelf. Only this object, no people, no scenery."
+  },
+  {
+   "name": "gift3",
+   "file": "assets/gift3.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "two folded coats, one red, one blue, joined by a golden clasp. A keepsake on a shelf. Only this object, no people, no scenery."
+  },
+  {
+   "name": "gift4",
+   "file": "assets/gift4.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "a small drum with sticks. A keepsake on a shelf. Only this object, no people, no scenery."
+  },
+  {
+   "name": "gift5",
+   "file": "assets/gift5.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "a white ghost mask with a golden crown. A keepsake on a shelf. Only this object, no people, no scenery."
+  },
+  {
+   "name": "gift6",
+   "file": "assets/gift6.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "a compass. A keepsake on a shelf. Only this object, no people, no scenery."
+  },
+  {
+   "name": "gift7",
+   "file": "assets/gift7.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "a violet letter with a red seal. A keepsake on a shelf. Only this object, no people, no scenery."
+  },
+  {
+   "name": "hand",
+   "file": "assets/hand.png",
+   "size": [
+    160,
+    200
+   ],
+   "prompt": "A white pointing hand. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1200,
+    900
+   ],
+   "prompt": "An old inn by the sea cut open like a doll's house: small rooms with different wallpapers, a scholar reading in one, a player in a paper crown turning a somersault in another; in the middle the innkeeper with yellow cap has just knocked a hole into a wall, plaster lumps fly, and two guests on both sides look at each other through it. Sea and pink spring hills behind. Free sky at the top for a title. No text."
+  }
+ ]
+}
