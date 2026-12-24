@@ -1,0 +1,129 @@
+{
+ "title": "Four Weights to Market",
+ "game": "In the morning two to four iron weights are chosen, at the market rice is weighed for everybody with just those. A calm puzzle about adding and taking away.",
+ "player": "Looks at the shelf for a long time, puts one back, takes another. At the scales: sets a weight down, listens to the rice, waits until everything stands still, then dares to say: weighed.",
+ "mood": "A country market early in the morning, warm and dry, people far away. A smith of few words.",
+ "music": [
+  {
+   "name": "song",
+   "seconds": 80,
+   "what": "Light company for thinking, sunny, unhurried, with much air in it: the clang of the iron and the running rice belong to the same music.",
+   "zh": "全部地方"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "often": "on every button",
+   "what": "A finger on a wooden block.",
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "That does not go. Friendly.",
+   "zh": "不行"
+  },
+  {
+   "name": "iron",
+   "seconds": 0.5,
+   "often": "every 3 s",
+   "what": "An iron weight is set down. The game plays it higher for light and lower for heavy ones, over an octave and a half, so choosing weights sounds like trying notes: it needs one clear pitch.",
+   "zh": "砝码落下"
+  },
+  {
+   "name": "drop",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "A weight goes back to its place, softly.",
+   "zh": "放回去"
+  },
+  {
+   "name": "rice",
+   "seconds": 1.2,
+   "often": "every 8 s",
+   "what": "Dry rice runs from a scoop into a sack. Can be cut off at any moment.",
+   "zh": "米流下来"
+  },
+  {
+   "name": "still",
+   "seconds": 0.3,
+   "often": "after every run of rice",
+   "what": "The last grain; the pans hang level. The quietest and dearest moment of the game.",
+   "zh": "停住"
+  },
+  {
+   "name": "glad",
+   "seconds": 0.5,
+   "often": "every 15 s",
+   "what": "Exactly right, the guest is content.",
+   "zh": "称对"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.3,
+   "often": "every 15 s",
+   "what": "A coin on the counter.",
+   "zh": "收钱"
+  },
+  {
+   "name": "say",
+   "seconds": 0.3,
+   "often": "every 15 s",
+   "what": "Somebody says a word or two, without real words.",
+   "count": 3,
+   "zh": "说话"
+  },
+  {
+   "name": "step",
+   "seconds": 0.25,
+   "often": "every 15 s",
+   "what": "Somebody steps up to the stall on dry ground.",
+   "zh": "客人走来"
+  },
+  {
+   "name": "gate",
+   "seconds": 0.8,
+   "often": "every 4 minutes",
+   "what": "Out of the door and off to market, the weights knock together in the bag.",
+   "zh": "出门"
+  },
+  {
+   "name": "page",
+   "seconds": 0.2,
+   "often": "now and then",
+   "what": "A leaf of paper.",
+   "zh": "草稿纸"
+  },
+  {
+   "name": "tick",
+   "seconds": 0.15,
+   "often": "a few times in a row",
+   "what": "A mark is stamped on paper.",
+   "zh": "盖印"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.4,
+   "often": "eight times in all",
+   "what": "Coins across the table, the thing is yours.",
+   "zh": "买东西"
+  },
+  {
+   "name": "won",
+   "seconds": 1.4,
+   "often": "every 4 minutes",
+   "what": "Sold out, the stall closes.",
+   "zh": "收摊"
+  },
+  {
+   "name": "lost",
+   "seconds": 1,
+   "often": "now and then",
+   "what": "Not enough today. The same faces tomorrow.",
+   "zh": "没过"
+  }
+ ]
+}

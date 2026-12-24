@@ -1,0 +1,89 @@
+{
+  "en": {
+    "goal": "Sell rice at the market with a pair of scales and just two, three or four weights. In the morning you see what people want; choose the weights with which you can serve them all.",
+    "steps": [
+      "Look at the list, then take weights from the shelf into your bag. Rent is cheaper for light ones, and every empty place in the bag is worth 5 points.",
+      "At the market put weights on the right pan. Rice runs into the sack on the left until both pans hang level.",
+      "Weights may also stand beside the rice. Three on the right and one on the left weigh two.",
+      "Is it as much as the guest wants? Press the button. Right is worth 10 points, each wrong try costs 2, at most 4.",
+      "A basket stands on the pan and weighs too. Guests with two small bags can be served in two goes, and the first bag may then help as a weight.",
+      "Reach the goal to go on to the next day. If you miss it, the same people come again."
+    ],
+    "controls": [
+      { "input": "Touch or drag a weight on the shelf", "does": "Put it into the bag, or back" },
+      { "input": "Drag a weight to a pan; touch it for the right pan", "does": "Weigh; touch it again to take it off" },
+      { "input": "Arrow keys and Space, pad stick and A", "does": "Choose a weight, put it on the right pan" },
+      { "input": "X, pad X", "does": "Put it on the left pan, beside the rice" },
+      { "input": "Enter, pad Y", "does": "Off to market; weighed" },
+      { "input": "C, pad right shoulder", "does": "Say that you cannot weigh it" },
+      { "input": "The scrap paper, E, pad left shoulder", "does": "Show what is on the pans as a sum" },
+      { "input": "Backspace, pad B", "does": "Take everything off the pans" },
+      { "input": "Esc, pad Start, the button at the top right", "does": "Pause" }
+    ],
+    "tips": [
+      "Two weights can make four amounts: each one, both together, and the gap between them.",
+      "Do not only add. Look at how far apart your weights are.",
+      "The set that worked yesterday may be lent out today.",
+      "If you cannot see what somebody wants, take weights that leave no holes.",
+      "The notebook keeps every amount you have weighed, and how."
+    ]
+  },
+  "ja": {
+    "goal": "てんびんと、おもり二つか三つか四つだけで、市場で米を売ろう。朝、お客さんのほしい重さを見て、ぜんぶはかれるおもりをえらぶ。",
+    "steps": [
+      "お客さんの札を見て、棚のおもりを袋に入れる。軽いほど借り賃が安く、袋のあき一つにつき5点。",
+      "市場では、右の皿におもりをのせる。左の袋へ米が流れて、つりあったら止まる。",
+      "おもりは米の側にものせられる。右に三、左に一で、二斤。",
+      "ほしい重さになったら、ボタンをおす。合えば10点、まちがい一回で2点、多くて4点へる。",
+      "かごも皿にのって、重さに入る。袋二つのしるしの人は二回に分けてよく、はじめの袋をおもりに使える。",
+      "目標をこえると、つぎの日へ。とどかなければ、同じお客さんがまた来る。"
+    ],
+    "controls": [
+      { "input": "棚のおもりにふれる、または引っぱる", "does": "袋に入れる、もどす" },
+      { "input": "おもりを皿へ引っぱる。ふれるだけなら右の皿へ", "does": "はかる。もう一度ふれると、おろす" },
+      { "input": "矢印キーとスペース、パッドのスティックとA", "does": "おもりをえらんで、右の皿へ" },
+      { "input": "X、パッドのX", "does": "左の皿へ、米といっしょに" },
+      { "input": "Enter、パッドのY", "does": "市場へ、はかれた" },
+      { "input": "C、パッドのRB", "does": "はかれない、とことわる" },
+      { "input": "計算の紙、E、パッドのLB", "does": "皿の上を式で見る" },
+      { "input": "Backspace、パッドのB", "does": "皿のものをぜんぶおろす" },
+      { "input": "Esc、パッドのStart、右上のボタン", "does": "ひとやすみ" }
+    ],
+    "tips": [
+      "おもり二つで四通り。片方ずつ、両方、そして二つの差。",
+      "足すだけでなく、おもりどうしの差を見よう。",
+      "きのう使えた組が、きょうは貸し出し中かもしれない。",
+      "ほしい重さがわからない人がいたら、すきまのない組を。",
+      "帳面には、はかれた重さと、そのはかり方がのこる。"
+    ]
+  },
+  "zh": {
+    "goal": "带一杆天平和两三个、最多四个砝码去集上卖米。早上先看客人各要几斤，挑出能把他们都称出来的那几个。",
+    "steps": [
+      "看好单子，把架子上的砝码放进背篓。轻的租钱少，背篓里每空一个位置加 5 分。",
+      "到了集上，砝码放右边盘子，米会流进左边的袋子，两边平了自己停。",
+      "砝码也能放到米那一边。右边三、左边一，称出来就是两斤。",
+      "是客人要的分量了，就按“称好了”。对了 10 分，错一次扣 2 分，最多扣 4 分。",
+      "篮子站在盘子上，也有分量。带两只小袋记号的客人不急，可以分两次称，头一包还能当砝码。",
+      "分数到了就过到下一天。没到，明天还是这几位。"
+    ],
+    "controls": [
+      { "input": "点或者拖架子上的砝码", "does": "放进背篓，或者放回去" },
+      { "input": "把砝码拖到盘子上；点一下就放右边", "does": "称；再点一下拿下来" },
+      { "input": "方向键和空格；手柄摇杆和 A", "does": "选砝码，放到右边" },
+      { "input": "X、手柄 X", "does": "放到左边，跟米一起" },
+      { "input": "回车、手柄 Y", "does": "赶集去；称好了" },
+      { "input": "C、手柄右肩键", "does": "说称不出" },
+      { "input": "草稿纸、E、手柄左肩键", "does": "把盘子上的东西写成算式" },
+      { "input": "退格、手柄 B", "does": "盘子上全拿下来" },
+      { "input": "Esc、手柄 Start、右上角的按钮", "does": "暂停" }
+    ],
+    "tips": [
+      "两个砝码能称四种：各一种，加起来一种，相差一种。",
+      "别光会加，看看砝码和砝码之间差多少。",
+      "昨天好用的那一套，今天可能被人借走了。",
+      "有客人看不清要几斤，就挑一套中间不留空的。",
+      "小本子记着称出过的每一种分量，还有是怎么称的。"
+    ]
+  }
+}

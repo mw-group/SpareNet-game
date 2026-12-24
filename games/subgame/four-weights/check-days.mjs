@@ -1,0 +1,8 @@
+// Proof: node check-days.mjs. Every day can be served completely, its named set is the cheapest there is, every question of the smith has an answer, the lists of thirty mornings hold.
+import { registerHooks } from 'node:module';
+registerHooks({ resolve: (s, c, n) => n(s.startsWith('./') && !/\.\w+$/.test(s) ? s + '.ts' : s, c) });
+const R = await import('./rules.ts'); let bad = 0;
+R.DAYS.forEach((d, i) => { const all = R.serves(d.cheap, d); let least = 1e9, sets = 0, passing = 0, by = null; R.each(d.max, d.gone, (set) => { const n = R.serves(set, d); if (n === d.guests.length) { sets++; if (R.rent(set) < least) { least = R.rent(set); by = set; } } if (R.points(n, [], d.max - set.length) >= d.pass) passing++; });
+  const ok = all === d.guests.length && least === R.rent(d.cheap); if (!ok) bad++; console.log(i + 1, ok ? 'ok' : 'WRONG', 'set', d.cheap.join(' '), 'rent', R.rent(d.cheap), 'least', least, by?.join(' '), '| full sets', sets, 'passing', passing, 'full', R.fullOf(d), 'pass', d.pass); });
+R.ASKS.forEach((a, i) => { let n = 0, one = null; R.each(a.max, a.gone, (set) => { if (R.answers(set, a).length === a.need.length) { n++; one ??= set; } }); if (!n) bad++; console.log('question', i + 1, n ? 'ok' : 'NO ANSWER', n, one?.join(' ')); });
+let t = Date.now(), slow = 0; for (let k = 0; k < 30; k++) { const s = Date.now(), d = R.morning(20260101 + k); slow = Math.max(slow, Date.now() - s); if (R.serves(d.cheap, d) !== d.guests.length) bad++; if (k < 3) console.log(JSON.stringify(d)); } console.log('mornings', ((Date.now() - t) / 30).toFixed(0), 'ms each, slowest', slow); console.log(bad ? bad + ' FAULTS' : 'all good');
