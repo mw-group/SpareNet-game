@@ -17,13 +17,11 @@ export function showHelp(s: Stage, done: () => void): void {
   let page = 0;
   const open = (): void => {
     const p = new Panel(s, 660, 600, s.say('help'));
-    p.text(0, 110, s.say('help' + (page + 1)), 32);
+    p.text(0, 90, s.fold(s.say('help' + (page + 1)), 32, 560), 32);
     // A little drawing for every page, made of the pieces of the game.
     const y = -70, on = L.panel + 2;
     const chips = [['step-0r', 'step-1r'], ['step-0r', 'step-0l'], ['step-0r', 'step-1r', 'step-0l', 'step-1l'], ['spool']][page];
-    if (page === 2) p.add(s.pic('cross', 0, y + 62, on));
     chips.forEach((c, i) => { const a = s.pic(c, (i - (chips.length - 1) / 2) * 74, y, on, 1.5); if (page === 2 && (c === 'step-0r' || c === 'step-0l')) a.alpha = 0.35; p.add(a); });
-    if (page === 2) p.parts[p.parts.length - 5].visible = false;
     p.add(s.text(0, -152, `${page + 1} / 4`, 24, '#7a675a', on));
     p.button(-150, -225, 270, 86, page ? s.say('back') : s.say('ok'), 'wood', 'prev', () => { p.close(); if (page) { page--; open(); } else done(); });
     p.button(150, -225, 270, 86, page < 3 ? `${page + 2} ›` : s.say('ok'), 'teal', page < 3 ? 'next' : 'ok', () => { p.close(); if (page < 3) { page++; open(); } else done(); });

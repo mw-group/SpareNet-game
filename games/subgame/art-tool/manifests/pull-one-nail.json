@@ -1,0 +1,605 @@
+{
+ "style": "Hand-drawn picture-book illustration of an old apartment house: ink line in dark brown (#3a2a26) of slightly uneven width, flat gouache colours with a fine paper grain, soft light from the upper left. Palette: cream #f8ecd2, tomato #cf4f38, mustard #e3a834, teal #2f7a78, plum #84507a, sage #8ea886. No text, no logo, no border. Original design.",
+ "items": [
+  {
+   "name": "pic-key",
+   "file": "assets/pic-key.png",
+   "size": [
+    206,
+    146
+   ],
+   "prompt": "An old brass key lying on teal cloth. The picture fills the whole rectangle to its edges, no frame, no people beyond those named, no text.",
+   "transparent": false
+  },
+  {
+   "name": "pic-leaf",
+   "file": "assets/pic-leaf.png",
+   "size": [
+    206,
+    146
+   ],
+   "prompt": "A single green leaf with fine veins on cream paper. The picture fills the whole rectangle to its edges, no frame, no people beyond those named, no text.",
+   "transparent": false
+  },
+  {
+   "name": "pic-stamp",
+   "file": "assets/pic-stamp.png",
+   "size": [
+    206,
+    146
+   ],
+   "prompt": "A postage stamp with a red goldfish on it. The picture fills the whole rectangle to its edges, no frame, no people beyond those named, no text.",
+   "transparent": false
+  },
+  {
+   "name": "pic-bowls",
+   "file": "assets/pic-bowls.png",
+   "size": [
+    206,
+    146
+   ],
+   "prompt": "Three bowls of steaming soup on a wooden shelf. The picture fills the whole rectangle to its edges, no frame, no people beyond those named, no text.",
+   "transparent": false
+  },
+  {
+   "name": "pic-sweets",
+   "file": "assets/pic-sweets.png",
+   "size": [
+    206,
+    146
+   ],
+   "prompt": "Four wrapped sweets in a row on pale blue. The picture fills the whole rectangle to its edges, no frame, no people beyond those named, no text.",
+   "transparent": false
+  },
+  {
+   "name": "pic-frog",
+   "file": "assets/pic-frog.png",
+   "size": [
+    206,
+    146
+   ],
+   "prompt": "A green frog in mid-leap over two lily pads. The picture fills the whole rectangle to its edges, no frame, no people beyond those named, no text.",
+   "transparent": false
+  },
+  {
+   "name": "pic-cat",
+   "file": "assets/pic-cat.png",
+   "size": [
+    206,
+    146
+   ],
+   "prompt": "The back of a black cat looking out over a teal sill. The picture fills the whole rectangle to its edges, no frame, no people beyond those named, no text.",
+   "transparent": false
+  },
+  {
+   "name": "pic-trees",
+   "file": "assets/pic-trees.png",
+   "size": [
+    206,
+    146
+   ],
+   "prompt": "Two trees, one green and one orange, on a meadow. The picture fills the whole rectangle to its edges, no frame, no people beyond those named, no text.",
+   "transparent": false
+  },
+  {
+   "name": "pic-umbrella",
+   "file": "assets/pic-umbrella.png",
+   "size": [
+    206,
+    146
+   ],
+   "prompt": "An open red umbrella in the rain. The picture fills the whole rectangle to its edges, no frame, no people beyond those named, no text.",
+   "transparent": false
+  },
+  {
+   "name": "pic-lighthouse",
+   "file": "assets/pic-lighthouse.png",
+   "size": [
+    206,
+    146
+   ],
+   "prompt": "A red and white lighthouse at sunset. The picture fills the whole rectangle to its edges, no frame, no people beyond those named, no text.",
+   "transparent": false
+  },
+  {
+   "name": "pic-chairs",
+   "file": "assets/pic-chairs.png",
+   "size": [
+    206,
+    146
+   ],
+   "prompt": "Three chairs, red, yellow and teal, in a row. The picture fills the whole rectangle to its edges, no frame, no people beyond those named, no text.",
+   "transparent": false
+  },
+  {
+   "name": "pic-boat",
+   "file": "assets/pic-boat.png",
+   "size": [
+    206,
+    146
+   ],
+   "prompt": "A small sailing boat with a red and a white sail. The picture fills the whole rectangle to its edges, no frame, no people beyond those named, no text.",
+   "transparent": false
+  },
+  {
+   "name": "pic-kite",
+   "file": "assets/pic-kite.png",
+   "size": [
+    206,
+    146
+   ],
+   "prompt": "A red and yellow kite with a long tail in a blue sky. The picture fills the whole rectangle to its edges, no frame, no people beyond those named, no text.",
+   "transparent": false
+  },
+  {
+   "name": "pic-table",
+   "file": "assets/pic-table.png",
+   "size": [
+    206,
+    146
+   ],
+   "prompt": "Four people seen from the front round an oval table. The picture fills the whole rectangle to its edges, no frame, no people beyond those named, no text.",
+   "transparent": false
+  },
+  {
+   "name": "pic-fishbowl",
+   "file": "assets/pic-fishbowl.png",
+   "size": [
+    206,
+    146
+   ],
+   "prompt": "A goldfish in a round bowl on violet. The picture fills the whole rectangle to its edges, no frame, no people beyond those named, no text.",
+   "transparent": false
+  },
+  {
+   "name": "pic-stairs",
+   "file": "assets/pic-stairs.png",
+   "size": [
+    206,
+    146
+   ],
+   "prompt": "A wooden staircase climbing to the right on violet. The picture fills the whole rectangle to its edges, no frame, no people beyond those named, no text.",
+   "transparent": false
+  },
+  {
+   "name": "pic-mittens",
+   "file": "assets/pic-mittens.png",
+   "size": [
+    206,
+    146
+   ],
+   "prompt": "Two pairs of mittens on a line, red and teal. The picture fills the whole rectangle to its edges, no frame, no people beyond those named, no text.",
+   "transparent": false
+  },
+  {
+   "name": "pic-train",
+   "file": "assets/pic-train.png",
+   "size": [
+    206,
+    146
+   ],
+   "prompt": "A toy train with red engine and three waggons. The picture fills the whole rectangle to its edges, no frame, no people beyond those named, no text.",
+   "transparent": false
+  },
+  {
+   "name": "pic-dinner",
+   "file": "assets/pic-dinner.png",
+   "size": [
+    206,
+    146
+   ],
+   "prompt": "A round table from above with four different plates. The picture fills the whole rectangle to its edges, no frame, no people beyond those named, no text.",
+   "transparent": false
+  },
+  {
+   "name": "pic-crossroads",
+   "file": "assets/pic-crossroads.png",
+   "size": [
+    206,
+    146
+   ],
+   "prompt": "A crossroads from above with small houses and trees. The picture fills the whole rectangle to its edges, no frame, no people beyond those named, no text.",
+   "transparent": false
+  },
+  {
+   "name": "pic-washing",
+   "file": "assets/pic-washing.png",
+   "size": [
+    206,
+    146
+   ],
+   "prompt": "A clothes line with a red shirt, teal trousers and socks. The picture fills the whole rectangle to its edges, no frame, no people beyond those named, no text.",
+   "transparent": false
+  },
+  {
+   "name": "pic-door",
+   "file": "assets/pic-door.png",
+   "size": [
+    206,
+    146
+   ],
+   "prompt": "Grandmother's teal front door with a round top and flower pots. The picture fills the whole rectangle to its edges, no frame, no people beyond those named, no text.",
+   "transparent": false
+  },
+  {
+   "name": "pic-family",
+   "file": "assets/pic-family.png",
+   "size": [
+    206,
+    146
+   ],
+   "prompt": "Four people side by side, grandfather, mother, father, child, warm background. The picture fills the whole rectangle to its edges, no frame, no people beyond those named, no text.",
+   "transparent": false
+  },
+  {
+   "name": "pic-blank",
+   "file": "assets/pic-blank.png",
+   "size": [
+    206,
+    146
+   ],
+   "prompt": "Empty cream drawing paper with a fine grain, nothing on it, filling the whole rectangle.",
+   "transparent": false
+  },
+  {
+   "name": "guest-landlady",
+   "file": "assets/guest-landlady.png",
+   "size": [
+    160,
+    184
+   ],
+   "prompt": "Portrait of the landlady, about fifty, brown bun, pearl necklace, violet blouse, worried about earthquakes, head and shoulders, seen from the front, calm face, on a rounded card with one pale colour behind."
+  },
+  {
+   "name": "guest-landlady-glad",
+   "file": "assets/guest-landlady-glad.png",
+   "size": [
+    160,
+    184
+   ],
+   "prompt": "The same person on the same card, laughing with closed eyes.",
+   "ref": "guest-landlady",
+   "refUse": "same"
+  },
+  {
+   "name": "guest-grandma",
+   "file": "assets/guest-grandma.png",
+   "size": [
+    160,
+    184
+   ],
+   "prompt": "Portrait of grandmother, white bun, round glasses, green collar, kind, head and shoulders, seen from the front, calm face, on a rounded card with one pale colour behind."
+  },
+  {
+   "name": "guest-grandma-glad",
+   "file": "assets/guest-grandma-glad.png",
+   "size": [
+    160,
+    184
+   ],
+   "prompt": "The same person on the same card, laughing with closed eyes.",
+   "ref": "guest-grandma",
+   "refUse": "same"
+  },
+  {
+   "name": "guest-girl",
+   "file": "assets/guest-girl.png",
+   "size": [
+    160,
+    184
+   ],
+   "prompt": "Portrait of a girl of nine with two dark plaits and red ribbons, up to a prank, head and shoulders, seen from the front, calm face, on a rounded card with one pale colour behind."
+  },
+  {
+   "name": "guest-girl-glad",
+   "file": "assets/guest-girl-glad.png",
+   "size": [
+    160,
+    184
+   ],
+   "prompt": "The same person on the same card, laughing with closed eyes.",
+   "ref": "guest-girl",
+   "refUse": "same"
+  },
+  {
+   "name": "guest-grandpa",
+   "file": "assets/guest-grandpa.png",
+   "size": [
+    160,
+    184
+   ],
+   "prompt": "Portrait of grandfather, a retired stage magician, white moustache, black top hat with a red band, bow tie, head and shoulders, seen from the front, calm face, on a rounded card with one pale colour behind."
+  },
+  {
+   "name": "guest-grandpa-glad",
+   "file": "assets/guest-grandpa-glad.png",
+   "size": [
+    160,
+    184
+   ],
+   "prompt": "The same person on the same card, laughing with closed eyes.",
+   "ref": "guest-grandpa",
+   "refUse": "same"
+  },
+  {
+   "name": "guest-neighbour",
+   "file": "assets/guest-neighbour.png",
+   "size": [
+    160,
+    184
+   ],
+   "prompt": "Portrait of the neighbour, ginger curls, a small white cat looking over the shoulder, head and shoulders, seen from the front, calm face, on a rounded card with one pale colour behind."
+  },
+  {
+   "name": "guest-neighbour-glad",
+   "file": "assets/guest-neighbour-glad.png",
+   "size": [
+    160,
+    184
+   ],
+   "prompt": "The same person on the same card, laughing with closed eyes.",
+   "ref": "guest-neighbour",
+   "refUse": "same"
+  },
+  {
+   "name": "guest-carpenter",
+   "file": "assets/guest-carpenter.png",
+   "size": [
+    160,
+    184
+   ],
+   "prompt": "Portrait of the carpenter, blue cap, full brown beard, pencil behind the ear, head and shoulders, seen from the front, calm face, on a rounded card with one pale colour behind."
+  },
+  {
+   "name": "guest-carpenter-glad",
+   "file": "assets/guest-carpenter-glad.png",
+   "size": [
+    160,
+    184
+   ],
+   "prompt": "The same person on the same card, laughing with closed eyes.",
+   "ref": "guest-carpenter",
+   "refUse": "same"
+  },
+  {
+   "name": "guest-pianist",
+   "file": "assets/guest-pianist.png",
+   "size": [
+    160,
+    184
+   ],
+   "prompt": "Portrait of the piano teacher, black bob, round glasses, red scarf, a little absent-minded, head and shoulders, seen from the front, calm face, on a rounded card with one pale colour behind."
+  },
+  {
+   "name": "guest-pianist-glad",
+   "file": "assets/guest-pianist-glad.png",
+   "size": [
+    160,
+    184
+   ],
+   "prompt": "The same person on the same card, laughing with closed eyes.",
+   "ref": "guest-pianist",
+   "refUse": "same"
+  },
+  {
+   "name": "wall-0",
+   "file": "assets/wall-0.png",
+   "size": [
+    760,
+    1440
+   ],
+   "prompt": "Wall of an old flat seen straight from the front: wallpaper sage green with small leaf sprigs, gently faded where pictures used to hang; from 62 percent of the height down a wooden panelling, at the very bottom floorboards. Quiet and low in contrast, nothing hangs or stands there.",
+   "transparent": false
+  },
+  {
+   "name": "wall-1",
+   "file": "assets/wall-1.png",
+   "size": [
+    760,
+    1440
+   ],
+   "prompt": "Wall of an old flat seen straight from the front: wallpaper warm sand with small flowers, gently faded where pictures used to hang; from 62 percent of the height down a wooden panelling, at the very bottom floorboards. Quiet and low in contrast, nothing hangs or stands there.",
+   "transparent": false,
+   "ref": "wall-0",
+   "refUse": "same"
+  },
+  {
+   "name": "wall-2",
+   "file": "assets/wall-2.png",
+   "size": [
+    760,
+    1440
+   ],
+   "prompt": "Wall of an old flat seen straight from the front: wallpaper dusty blue with short waves, gently faded where pictures used to hang; from 62 percent of the height down a wooden panelling, at the very bottom floorboards. Quiet and low in contrast, nothing hangs or stands there.",
+   "transparent": false,
+   "ref": "wall-0",
+   "refUse": "same"
+  },
+  {
+   "name": "wall-3",
+   "file": "assets/wall-3.png",
+   "size": [
+    760,
+    1440
+   ],
+   "prompt": "Wall of an old flat seen straight from the front: wallpaper old rose with grass tufts, gently faded where pictures used to hang; from 62 percent of the height down a wooden panelling, at the very bottom floorboards. Quiet and low in contrast, nothing hangs or stands there.",
+   "transparent": false,
+   "ref": "wall-0",
+   "refUse": "same"
+  },
+  {
+   "name": "wall-4",
+   "file": "assets/wall-4.png",
+   "size": [
+    760,
+    1440
+   ],
+   "prompt": "Wall of an old flat seen straight from the front: wallpaper lilac with rings, gently faded where pictures used to hang; from 62 percent of the height down a wooden panelling, at the very bottom floorboards. Quiet and low in contrast, nothing hangs or stands there.",
+   "transparent": false,
+   "ref": "wall-0",
+   "refUse": "same"
+  },
+  {
+   "name": "wall-5",
+   "file": "assets/wall-5.png",
+   "size": [
+    760,
+    1440
+   ],
+   "prompt": "Wall of an old flat seen straight from the front: wallpaper olive yellow with diamonds, gently faded where pictures used to hang; from 62 percent of the height down a wooden panelling, at the very bottom floorboards. Quiet and low in contrast, nothing hangs or stands there.",
+   "transparent": false,
+   "ref": "wall-0",
+   "refUse": "same"
+  },
+  {
+   "name": "frame",
+   "file": "assets/frame.png",
+   "size": [
+    280,
+    226
+   ],
+   "prompt": "A simple hand-made wooden picture frame, seen straight from the front, its opening filled with plain cream paper; the opening measures 206 by 146 in the middle."
+  },
+  {
+   "name": "frame-gold",
+   "file": "assets/frame-gold.png",
+   "size": [
+    280,
+    226
+   ],
+   "prompt": "The same frame gilded, with a round knob on every corner.",
+   "ref": "frame",
+   "refUse": "same"
+  },
+  {
+   "name": "pillows-back",
+   "file": "assets/pillows-back.png",
+   "size": [
+    620,
+    190
+   ],
+   "prompt": "Three big soft cushions side by side: teal, mustard, plum, each with one button and a few folds."
+  },
+  {
+   "name": "pillows-front",
+   "file": "assets/pillows-front.png",
+   "size": [
+    680,
+    170
+   ],
+   "prompt": "Three soft cushions side by side: faded red, cream, sage green, each with one button.",
+   "ref": "pillows-back",
+   "refUse": "same"
+  },
+  {
+   "name": "nail-0",
+   "file": "assets/nail-0.png",
+   "size": [
+    50,
+    50
+   ],
+   "prompt": "The round enamelled head of a nail seen from the front, tomato red (#cf4f38), figure 1 in cream on it, one highlight upper left."
+  },
+  {
+   "name": "nail-1",
+   "file": "assets/nail-1.png",
+   "size": [
+    50,
+    50
+   ],
+   "prompt": "The round enamelled head of a nail seen from the front, mustard (#e3a834), figure 2 in cream on it, one highlight upper left."
+  },
+  {
+   "name": "nail-2",
+   "file": "assets/nail-2.png",
+   "size": [
+    50,
+    50
+   ],
+   "prompt": "The round enamelled head of a nail seen from the front, teal (#2f7a78), figure 3 in cream on it, one highlight upper left."
+  },
+  {
+   "name": "nail-3",
+   "file": "assets/nail-3.png",
+   "size": [
+    50,
+    50
+   ],
+   "prompt": "The round enamelled head of a nail seen from the front, plum (#84507a), figure 4 in cream on it, one highlight upper left."
+  },
+  {
+   "name": "hole",
+   "file": "assets/hole.png",
+   "size": [
+    36,
+    36
+   ],
+   "prompt": "A small nail hole in plaster with two hair cracks."
+  },
+  {
+   "name": "bead",
+   "file": "assets/bead.png",
+   "size": [
+    58,
+    58
+   ],
+   "prompt": "A round orange wooden bead with a dark hole, polished by hands."
+  },
+  {
+   "name": "feather",
+   "file": "assets/feather.png",
+   "size": [
+    34,
+    16
+   ],
+   "prompt": "One small white down feather lying level."
+  },
+  {
+   "name": "hand",
+   "file": "assets/hand.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A cream paper cut-out of a hand pointing up."
+  },
+  {
+   "name": "spool",
+   "file": "assets/spool.png",
+   "size": [
+    54,
+    60
+   ],
+   "prompt": "A wooden spool wound with cream string, upright."
+  },
+  {
+   "name": "hat",
+   "file": "assets/hat.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A black top hat with a red band."
+  },
+  {
+   "name": "lock",
+   "file": "assets/lock.png",
+   "size": [
+    50,
+    56
+   ],
+   "prompt": "A small mustard yellow padlock, closed."
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1200,
+    675
+   ],
+   "prompt": "An old wall with leaf wallpaper. A rope runs in puzzling loops round two enamelled nails and holds a framed picture of a black cat; one nail is just popping out. Below a heap of colourful cushions, feathers in the air. At the left grandfather in a top hat, at the right a laughing girl. No text.",
+   "transparent": false,
+   "plain": true
+  }
+ ]
+}

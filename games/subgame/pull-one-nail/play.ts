@@ -1,7 +1,7 @@
 // Pull One Nail, a picture being hung: wind, try, and let the customer pull every nail.
 
 import type { Actor, Ctx } from '../../../engine/api/core';
-import { CREAM, INK, TOMATO } from './art';
+import { CREAM, INK } from './art';
 import { Board } from './board';
 import { clamp, easeBack, easeInOut, easeOut, L, Panel, Stage } from './kit';
 import { LEVELS, SPARE, type Level } from './levels';
@@ -13,7 +13,7 @@ import { hear } from './sounds';
 import { WAYS } from './ways';
 import { THANKS, WISHES } from './words';
 
-const NAILS = 196, CHIPS = -468, BUTTONS = -606;
+const NAILS = 196, CHIPS = -468, BUTTONS = -624;
 /** What grandfather shows when somebody is stuck: a relation of the picture, never the picture itself. */
 const LIKE: Record<string, string> = {
   key: 'a', leaf: 'a', stamp: 'ab', bowls: 'ab', sweets: 'abc', frog: 'abc', cat: 'abcABC', trees: 'abAB', umbrella: 'abcBC', lighthouse: 'abcBC',
@@ -30,7 +30,7 @@ export function playScene(ctx: Ctx, job?: Job): void {
   let style = Math.min(save.rope, ropes(save) - 1);
   const make = (): Board => new Board(s, { y: NAILS, nails: n, image: level ? 'pic-' + level.id : 'pic-blank', rope: style, begun: begun.length });
   let b = make();
-  let losses = 0, wrong = 0, state: 'play' | 'test' | 'sheet' | 'end' = 'play', grab: { x: number; y: number; touch: boolean } | null = null, choose = false, idle = 0;
+  let losses = 0, wrong = 0, state: 'play' | 'test' | 'sheet' | 'end' = 'play', grab: { x: number; y: number; touch: boolean } | null = null, choose = false;
 
   // ── Above: pause, title, rope, the customer and the wish ──
   s.button(-306, 640, 84, 84, '', 'wood', L.hud, 'pause', () => pause(), 'i-pause');
@@ -41,9 +41,9 @@ export function playScene(ctx: Ctx, job?: Job): void {
   const leftText = s.text(292, 640, '', 38, INK, L.hud + 1);
   const guest = level ? level.guest : 'girl', face = s.pic('guest-' + guest, -280, 538, L.hud, 0.86);
   s.sheet(74, 548, 520, 104, L.hud);
-  const speech = s.text(74, 548, '', 29, INK, L.hud + 1, 'center', 476);
-  const talk = (text: string): void => { speech.setText(text); speech.scaleX = speech.scaleY = 1; void s.run(0.16, (k) => { if (speech.alive) speech.alpha = 0.3 + 0.7 * k; }); };
-  const wish = level ? s.pick(WISHES[level.id]) : s.say('friend');
+  const speech = s.text(74, 548, '', 29, INK, L.hud + 1);
+  const talk = (text: string): void => { const t = s.fold(text, 29, 480), k = Math.min(1, 484 / (29 * Math.max(...t.split('\n').map((l) => s.wide(l))))); speech.setText(t); speech.scaleX = speech.scaleY = k; void s.run(0.16, (v) => { if (speech.alive) speech.alpha = 0.3 + 0.7 * v; }); };
+  const wish = level ? s.pick(WISHES[level.id]) : s.say('friendWon', friend?.length);
   talk(wish);
 
   // ── The cards ──
@@ -90,7 +90,7 @@ export function playScene(ctx: Ctx, job?: Job): void {
     for (const a of foot) if (a.alive) a.kill();
     foot = [];
     if (now === 'test') return;
-    if (now === 'pulled') foot.push(...s.button(0, BUTTONS, 420, 104, s.say('hangBack'), 'gold', L.hud, 'hang', () => void toggle(0)));
+    if (now === 'pulled') foot.push(...s.button(-120, BUTTONS, 440, 104, s.say('call'), 'red', L.hud, 'call', () => void deliver()), ...s.button(232, BUTTONS, 212, 104, s.say('hangBack'), 'gold', L.hud, 'hang', () => void toggle(0)));
     else {
       foot.push(...s.button(-120, BUTTONS, 440, 104, s.say('call'), 'red', L.hud, 'call', () => void deliver()));
       foot.push(...s.button(232, BUTTONS, 212, 104, level ? s.say('ask') : s.say('clear'), level ? 'teal' : 'wood', L.hud, level ? 'hint' : 'clear', () => { if (level) void hint(); else void clear(); }, level ? 'hat' : undefined));
@@ -101,13 +101,13 @@ export function playScene(ctx: Ctx, job?: Job): void {
   const note = (text: string, span = 1.7): void => {
     for (const a of slip) if (a.alive) a.kill();
     const mine = ++slipTurn, w = Math.min(660, Math.ceil((s.wide(text) * 30 + 80) / 20) * 20);
-    slip = [s.sheet(0, -536 + 142, w, 66, L.nail + 6, '#fff6dc'), s.text(0, -394, text, 30, INK, L.nail + 7)];
+    slip = [s.sheet(0, -530, w, 60, L.nail + 6, '#fff6dc'), s.text(0, -530, text, 29, INK, L.nail + 7)];
     void s.wait(span).then(() => { if (mine === slipTurn) for (const a of slip) if (a.alive) a.kill(); });
   };
 
   const listen = (): void => {
     b.limit = limit;
-    b.onStep = () => { b.lit = -1; forget(); row(); idle = 0; if (index === 0 && level && b.word.length === 1 && !isHung(save, level)) note(s.say('firstPull'), 4); };
+    b.onStep = () => { b.lit = -1; forget(); row(); if (index === 0 && level && b.word.length === 1 && !isHung(save, level)) note(s.say('firstPull'), 4); };
     b.onStop = (why) => { if (slipTurn && slip[0]?.alive) return; hear(ctx, 'nope'); note(s.say(why === 'begun' ? 'begunStop' : 'noMore')); };
   };
   listen();
@@ -181,6 +181,7 @@ export function playScene(ctx: Ctx, job?: Job): void {
       better = first || (level.own ? v < old : v > old);
       if (better) save.hung[level.id] = v;
       if (first || used < save.used[level.id]) save.used[level.id] = used;
+      if (ropes(save) > before) save.rope = ropes(save) - 1;
       store(ctx, save);
       ctx.platform.event('level_end', { level: index + 1, won: true, steps: used, mistakes: wrong, saved: level.own ? 0 : v });
     }
@@ -194,10 +195,10 @@ export function playScene(ctx: Ctx, job?: Job): void {
   const result = (used: number, newRope: boolean): void => {
     const p = new Panel(s, 670, 490, '', -440), y = -440, best = level ? used <= level.short : false;
     s.first = 'next';
-    p.add(s.sign(0, y + 196, s.say('won'), Math.min(44, 590 / s.wide(s.say('won'))), TOMATO, L.panel + 1));
+    p.add(s.sign(0, y + 196, s.say('won'), Math.min(44, 590 / s.wide(s.say('won'))), '#e3a834', L.panel + 1));
     p.text(-150, y + 116, s.say('used', used), 34);
     if (level) {
-      const v = level.own ? Math.min(limit, used + losses) : saved(), spool = s.pic('spool', 74, y + 118, L.panel + 1, 1.05), t = s.text(212, y + 116, s.say(level.own ? 'paid' : 'saved', v), 34, INK, L.panel + 1);
+      const v = level.own ? Math.min(limit, used + losses) : saved(), spool = s.pic('spool', 74, y + 118, L.panel + 1, 1.05), t = s.text(170, y + 116, (level.own ? '−' : '+') + v, 44, level.own ? '#a8402c' : '#3f7a4c', L.panel + 1);
       p.add(spool, t);
       void s.run(0.9, (k) => { if (spool.alive) spool.angle = 360 * easeOut(k); });
       p.text(0, y + 52, newRope ? s.say('newRope') : best ? s.say('gold') : '', 28, 'center', '#8a5a1c');
@@ -286,10 +287,11 @@ export function playScene(ctx: Ctx, job?: Job): void {
   const keysNote = !teach && ctx.input.device === 'keys' && index === 1;
   if (teach) note(s.say('first'), 6);
   if (keysNote) { const t = s.text(0, -694 + 26, s.say('keys').split('\n')[0], 20, CREAM, L.hud); void s.wait(14).then(() => { if (t.alive) t.kill(); }); }
-  let hand: Actor | null = null;
+  let hand: Actor | null = null, lesson = 25;
   s.each((dt) => {
     const { input } = ctx, p = input.pointer;
-    idle += dt;
+    // Next door somebody practises and never gets past the same bar.
+    if ((lesson -= dt) < 0) { lesson = 55 + 40 * Math.random(); hear(ctx, 'piano', { volume: 0.22 }); }
     if (teach) {
       const want = state === 'play' && !b.word.length && !b.held && !b.busy;
       if (want && !hand) hand = s.pic('hand', 0, 0, L.nail + 8);

@@ -29,6 +29,7 @@ export function titleScene(ctx: Ctx): void {
   });
   s.text(0, 462, s.say('subtitle'), Math.min(32, 640 / s.wide(s.say('subtitle'))), INK, L.hud);
   const b = new Board(s, { y: 330, nails: 2, image: 'pic-' + (done >= LEVELS.length ? 'family' : done ? LEVELS[Math.min(next(p), LEVELS.length - 1)].id : 'cat'), rope: Math.min(p.rope, ropes(p) - 1), gold: done >= LEVELS.length, pillows: -262 });
+  b.bare = true;
   b.set(toWord('abAB'));
   // It invites by itself now and then.
   let quiet = 0;
@@ -66,7 +67,7 @@ export function wallScene(ctx: Ctx, data?: { look?: number }): void {
       a.angle = d * -36; a.scaleX = 5.8; a.scaleY = 0.55; a.visible = have;
     }
     const nail = s.pic('nail-' + (i % 4), x, y + 82, L.wall + 2, 0.44); nail.visible = have;
-    const frame = s.pic(gold ? 'frame-gold' : 'frame', x, y, L.wall + 4, 0.55), pic = s.pic(have || can ? 'pic-' + l.id : 'pic-blank', x, y, L.wall + 3, 0.55);
+    const frame = s.pic(gold ? 'frame-gold' : 'frame', x, y, L.wall + 3, 0.55), pic = s.pic(have || can ? 'pic-' + l.id : 'pic-blank', x, y, L.wall + 4, 0.55);
     const all: Actor[] = [frame, pic];
     if (!have) {
       pic.alpha = can ? 0.45 : 0.8; frame.alpha = can ? 1 : 0.55;
@@ -84,7 +85,7 @@ export function wallScene(ctx: Ctx, data?: { look?: number }): void {
   const tell = (title: string, text: string): void => {
     hear(ctx, 'nope'); s.first = 'ok';
     const q = new Panel(s, 640, 400, title);
-    q.text(0, 10, text, 30).button(0, -120, 300, 92, s.say('ok'), 'red', 'ok', () => q.close());
+    q.text(0, 10, s.fold(text, 30, 560), 30).button(0, -120, 300, 92, s.say('ok'), 'red', 'ok', () => q.close());
   };
   const choose = (i: number): void => {
     const l = LEVELS[i];
@@ -112,6 +113,7 @@ export function endScene(ctx: Ctx): void {
   dusk.alpha = 0;
   void s.run(4, (k) => { dusk.alpha = 0.26 * k; });
   const b = new Board(s, { y: 400, nails: 4, image: 'pic-family', gold: true, rope: ropes(p) - 1, pillows: -160 });
+  b.bare = true;
   b.set(toWord(LEVELS[22].way));
   const people = ['landlady', 'grandma', 'girl', 'grandpa', 'pianist', 'carpenter', 'neighbour'];
   people.forEach((g, i) => {
@@ -180,7 +182,7 @@ export function ownScene(ctx: Ctx): void {
     busy = true; s.first = 'play';
     const q = new Panel(s, 640, 470, s.say('enter'), 120), say = s.text(0, 40 + 28, '', 28, TOMATO, L.panel + 2);
     q.add(say);
-    const field = ctx.ui.input({ anchor: 'center', dy: -170, width: 400, height: 84, size: 44, max: 8, placeholder: s.say('enterNote'), color: INK, background: '#fffaf0', onEnter: () => take() });
+    const field = ctx.ui.input({ anchor: 'center', dy: 150, width: 400, height: 84, size: 44, max: 8, placeholder: s.say('enterNote'), color: INK, background: '#fffaf0', onEnter: () => take() });
     const take = (): void => { const f = fromCode(field.value); if (!f) { hear(ctx, 'nope'); say.setText(s.say('badCode')); return; } field.remove(); ctx.goto('play', { friend: f }); };
     q.button(-145, -30, 270, 92, s.say('back'), 'wood', 'ok', () => { field.remove(); back(q)(); }).button(145, -30, 270, 92, s.say('play'), 'red', 'play', take);
   };

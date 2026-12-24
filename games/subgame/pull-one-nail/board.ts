@@ -48,7 +48,10 @@ export class Board {
   private dip = 0;
   private open = true;
   private stale = true;
+  private away = false;
   private readonly soft: number;
+  /** Without a bead there is nothing to wind: the picture on the title. */
+  bare = false;
 
   constructor(s: Stage, o: BoardOptions) {
     this.s = s; this.y = o.y; this.nails = o.nails; this.begun = o.begun ?? 0;
@@ -57,7 +60,7 @@ export class Board {
     this.head = [gapX(0, o.nails), REST];
     const back = o.pillows ?? o.y - 560;
     this.rest.push(s.pic('pillows-back', 0, back + 4, L.wall + 2));
-    this.picture = [s.pic(o.image, 0, 0, L.wall + 4), s.pic(o.gold ? 'frame-gold' : 'frame', 0, 0, L.wall + 5), s.pic('ring', -104, 0, L.wall + 6), s.pic('ring', 104, 0, L.wall + 6)];
+    this.picture = [s.pic(o.image, 0, 0, L.wall + 5), s.pic(o.gold ? 'frame-gold' : 'frame', 0, 0, L.wall + 4), s.pic('ring', -104, 0, L.wall + 6), s.pic('ring', 104, 0, L.wall + 6)];
     this.rest.push(s.pic('pillows-front', 0, back - 76, L.wall + 8));
     for (let i = 0; i < o.nails; i++) {
       const x = nailX(i, o.nails);
@@ -75,14 +78,14 @@ export class Board {
   mark = -1;
 
   private tick(dt: number): void {
-    if (!this.alive) return;
+    if (!this.alive || this.away) return;
     this.halos.forEach((h, i) => {
       this.glow[i] = Math.max(0, this.glow[i] - dt * 2.6);
       h.alpha = Math.max(this.glow[i], this.mark === i ? 0.9 : 0);
       h.scaleX = h.scaleY = 1 + 0.25 * (1 - this.glow[i]) * (this.mark === i ? 0 : 1);
     });
     const [x, y] = this.head;
-    this.bead.visible = this.open; this.bead.x = x; this.bead.y = this.y + y + this.dip;
+    this.bead.visible = this.open && !this.bare; this.bead.x = x; this.bead.y = this.y + y + this.dip;
     const k = this.held ? 1.12 : 1;
     this.bead.scaleX = this.bead.scaleY = mix(this.bead.scaleX, k, Math.min(1, dt * 14));
     if (this.stale) { this.stale = false; this.draw(this.now()); }
@@ -91,6 +94,7 @@ export class Board {
   kill(): void { for (const a of [...this.pool, this.bead, ...this.picture, ...this.heads, ...this.holes, ...this.halos, ...this.rest]) if (a.alive) a.kill(); }
   /** Out of sight while another board is shown in its place. */
   set hidden(on: boolean) {
+    this.away = on; this.bead.visible = !on;
     for (const a of [...this.picture, ...this.heads, ...this.rest]) a.visible = !on;
     this.pool.forEach((a, i) => { a.visible = !on && i < this.shown; });
     this.open = !on; this.holes.forEach((h, i) => { h.visible = !on && !!(this.gone >> i & 1); });
@@ -111,7 +115,7 @@ export class Board {
   }
   /** The course as it hangs now: down to the picture, or up to the hand. */
   private now(): Course {
-    if (!this.open) return smooth(course(this.word, this.nails));
+    if (!this.open || this.bare) return smooth(course(this.word, this.nails));
     const c = smooth(course(this.word, this.nails, this.head)), n = this.word.length, [x, y] = this.head;
     const tail = smooth({ pts: [[x, y], [x + (104 - x) * 0.25, Math.min(y, -150) - 26], [x + (104 - x) * 0.7, -186], [104, -196]], step: [n, n, n, n] });
     return { pts: [...c.pts, ...tail.pts.slice(1)], step: [...c.step, ...tail.step.slice(1)] };

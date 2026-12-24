@@ -123,11 +123,30 @@ export class Stage {
   }
   /** About how wide a text comes out, in letters of size 1. */
   wide(text: string): number { let w = 0; for (const c of text) w += c < '\u2000' ? 0.56 : 1; return w; }
+  /** Breaks a text into lines of nearly the same length, each at most `room` wide at the given size, at a space or after a sign. */
+  fold(text: string, size: number, room: number): string {
+    const en = this.lang === 'en', stop = '、。，；！？”’';
+    text = text.replace(/\n/g, en ? ' ' : '');
+    const all = this.wide(text) * size, n = Math.ceil(all / room), out: string[] = [];
+    if (n < 2) return text;
+    let line = '', done = 0;
+    for (let i = 0; i < text.length; i++) {
+      line += text[i];
+      if (out.length >= n - 1) continue;
+      const here = this.wide(line) * size, want = (all - done) / (n - out.length), sign = !en && stop.includes(text[i]);
+      if (en ? text[i] !== ' ' : stop.includes(text[i + 1] ?? '-')) continue;
+      // A sign a little after the even length is the better place.
+      let near = false;
+      if (!en && !sign) for (let j = 1; j < 5; j++) near ||= stop.includes(text[i + j] ?? '-') && here + j * size <= room * 1.12;
+      if (sign ? here > want * 0.7 : here + (en ? size * 1.4 : 0) >= want && !near) { out.push(line.trim()); done += here; line = ''; }
+    }
+    return [...out, line.trim()].join('\n');
+  }
   button(x: number, y: number, w: number, h: number, label: string, kind: string, layer: number, tag: string, fn: () => void, icon?: string): Actor[] {
-    const face = this.ctx.world.spawn({ x: x, y: y, image: this.art.button(w, h, kind), layer: layer }), room = w - 56 - (icon ? 40 : 0);
+    const face = this.ctx.world.spawn({ x: x, y: y, image: this.art.button(w, h, kind), layer: layer }), side = icon ? h * 0.5 : 0, room = w - 48 - (label ? side : 0);
     const size = Math.min(40, h * 0.42, room / Math.max(1, this.wide(label))), all = [face];
-    if (icon) all.push(this.pic(icon, label ? x - Math.min(room, this.wide(label) * size) / 2 - 12 : x, y + 3, layer, h / 96));
-    if (label) all.push(this.sign(x + (icon ? 24 : 0), y + 4, label, size, CREAM, layer));
+    if (icon) all.push(this.pic(icon, label ? x - Math.min(room, this.wide(label) * size) / 2 - 4 : x, y + 4, layer, label ? h / 124 : h / 96));
+    if (label) all.push(this.sign(x + side / 2, y + 4, label, size, CREAM, layer));
     return this.tappable(all, tag, w, h, fn);
   }
   /** The first actor takes the tap; all give way a little. */

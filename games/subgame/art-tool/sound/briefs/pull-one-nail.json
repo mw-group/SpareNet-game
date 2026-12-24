@@ -1,0 +1,161 @@
+{
+ "title": "Pull One Nail",
+ "game": "A quiet puzzle in the stairwell of an old apartment house. You wind a rope round one to four nails so that a picture falls into a heap of cushions exactly when certain nails are pulled, and hangs in every other case. Customers then try every way of pulling.",
+ "player": "Someone who sits with one knot for five minutes, tries, smiles at the picture falling, and tries again.",
+ "mood": "Afternoon in an old house: dust in the sun, thick walls, neighbours heard from afar. Dry humour, never hurried, never scolding.",
+ "music": [
+  {
+   "name": "stairwell",
+   "seconds": 90,
+   "what": "The whole game. Company for thinking, minutes on end: an afternoon in the stairwell; a thought goes there, there again, back, back again, like the rope. Much quiet between.",
+   "zh": "楼道里的下午"
+  },
+  {
+   "name": "evening",
+   "seconds": 45,
+   "what": "The ending. The family picture hangs, evening light on the wall, and the tune of the neighbour, which always broke off, comes out right for the first time.",
+   "zh": "隔壁终于弹对了"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "often": "on every button",
+   "what": "You touch a button of painted wood.",
+   "zh": "按钮"
+  },
+  {
+   "name": "page",
+   "seconds": 0.2,
+   "often": "now and then",
+   "what": "A bead or a slip of paper is picked up.",
+   "zh": "拿起"
+  },
+  {
+   "name": "wind",
+   "seconds": 0.2,
+   "often": "every 2 s",
+   "what": "The rope is laid over a nail once more. The most frequent sound, small and exact; the game raises it a little with every further turn.",
+   "count": 3,
+   "zh": "绕上一下"
+  },
+  {
+   "name": "unwind",
+   "seconds": 0.25,
+   "often": "often",
+   "what": "The same turn comes off again.",
+   "zh": "退回一下"
+  },
+  {
+   "name": "slip",
+   "seconds": 0.35,
+   "often": "often",
+   "what": "A turn that nothing holds any more slips off by itself. One hears that it had to happen.",
+   "count": 3,
+   "zh": "自己松掉"
+  },
+  {
+   "name": "pull",
+   "seconds": 0.15,
+   "often": "often",
+   "what": "A nail pops out of the plaster.",
+   "zh": "拔钉子"
+  },
+  {
+   "name": "nail",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "The nail is back in with one tap.",
+   "count": 2,
+   "zh": "钉回去"
+  },
+  {
+   "name": "creak",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "The picture sinks a finger's width and holds.",
+   "count": 2,
+   "zh": "挂住了"
+  },
+  {
+   "name": "fall",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "The picture drops. A short breath of air.",
+   "zh": "掉下来"
+  },
+  {
+   "name": "land",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "It lands in a heap of cushions, feathers fly. Soft, comfortable, funny.",
+   "zh": "落进枕头"
+  },
+  {
+   "name": "rise",
+   "seconds": 0.35,
+   "often": "often",
+   "what": "The picture rises back to its place by itself.",
+   "zh": "升回去"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "That is not possible now. A kind no.",
+   "zh": "不行"
+  },
+  {
+   "name": "wrong",
+   "seconds": 0.6,
+   "often": "now and then",
+   "what": "The customer found the case that does not fit. Dry, no scolding.",
+   "zh": "客人摇头"
+  },
+  {
+   "name": "tick",
+   "seconds": 0.2,
+   "often": "in a row of up to 14",
+   "what": "One more way of pulling is as ordered.",
+   "zh": "打勾"
+  },
+  {
+   "name": "piano",
+   "seconds": 1.5,
+   "often": "rarely",
+   "what": "Behind the wall somebody practises the same few notes and breaks off.",
+   "count": 2,
+   "zh": "隔壁练琴"
+  },
+  {
+   "name": "win",
+   "seconds": 2,
+   "often": "every few minutes",
+   "what": "All cases right. The customer is delighted.",
+   "zh": "交活"
+  },
+  {
+   "name": "gift",
+   "seconds": 1,
+   "often": "rarely",
+   "what": "A new kind of rope, or help for nothing.",
+   "zh": "新绳子"
+  },
+  {
+   "name": "hint",
+   "seconds": 0.6,
+   "often": "rarely",
+   "what": "Grandfather lifts his hat and shows one step.",
+   "zh": "爷爷指一步"
+  },
+  {
+   "name": "end",
+   "seconds": 2.5,
+   "often": "once",
+   "what": "The end of the story, warm and long.",
+   "zh": "结尾"
+  }
+ ],
+ "zh": "拔一颗就掉"
+}
