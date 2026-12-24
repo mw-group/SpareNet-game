@@ -1,0 +1,30 @@
+{
+ "title": {
+  "from": "cherrybomb",
+  "to": "fonts/title.ttf",
+  "files": [
+   "words.ts"
+  ]
+ },
+ "title-zh": {
+  "from": "zcoolkuaile",
+  "to": "fonts/title-zh.ttf"
+ },
+ "text": {
+  "from": "mochiypop",
+  "to": "fonts/text.ttf"
+ },
+ "text-en": {
+  "from": "fredoka",
+  "to": "fonts/text-en.ttf"
+ },
+ "text-zh": {
+  "from": "lxgwwenkai",
+  "to": "fonts/text-zh.ttf"
+ },
+ "num": {
+  "from": "cherrybomb",
+  "to": "fonts/num.ttf",
+  "text": "0123456789+-\u2212%/=?\u2013. "
+ }
+}

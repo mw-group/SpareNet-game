@@ -1,0 +1,134 @@
+{
+ "en": {
+  "goal": "Your sheet of ice drifts to land. Families of animals come along, and each wants a piece of its own. Bring them all across before the ice is used up.",
+  "steps": [
+   "The number over their heads is the room they need. One small penguin takes up 1.",
+   "Swipe a line across the ice. The bright part goes to the guests; tap the other part to swap.",
+   "Within 5% of what they asked for is just right and earns a fish. Too small, and the piece crumbles: cut again.",
+   "The ice melts along its edge before every guest. A round piece lasts longer than a pointed one."
+  ],
+  "controls": [
+   {
+    "input": "Swipe across the ice, let go",
+    "does": "Cut"
+   },
+   {
+    "input": "Tap the other piece",
+    "does": "Give that one instead"
+   },
+   {
+    "input": "Arrows, Q and E",
+    "does": "Move and turn the line"
+   },
+   {
+    "input": "Space",
+    "does": "Cut"
+   },
+   {
+    "input": "X",
+    "does": "Swap the pieces"
+   },
+   {
+    "input": "Esc or P",
+    "does": "Pause"
+   },
+   {
+    "input": "Gamepad",
+    "does": "Stick moves, LB and RB turn, A cuts, X swaps, Start pauses"
+   }
+  ],
+  "tips": [
+   "Your own penguin always stands on exactly 1. Count in penguins.",
+   "Cutting off a corner leaves you round ice, even if you give a little more.",
+   "When the ice gets small, give the big half away and keep the small one."
+  ]
+ },
+ "ja": {
+  "goal": "ひとつの氷で、岸をめざす。とちゅうで会う動物たちに、ひとかけらずつ分けて、みんなを送りとどけよう。",
+  "steps": [
+   "頭の上の数が、いる広さ。ちいさなペンギン一羽で「1」。",
+   "氷の上に線を引くと、光ったほうがお客のぶん。もう片方をタップすれば交代。",
+   "5%いないなら「ぴったり」で、魚がもらえる。小さすぎるとくだけて、もう一度切ることに。",
+   "お客が来るたび、氷はふちからとける。とがった形より、まるい形のほうが長もち。"
+  ],
+  "controls": [
+   {
+    "input": "氷の上をスワイプして、はなす",
+    "does": "切る"
+   },
+   {
+    "input": "もう片方をタップ",
+    "does": "あげるほうを交代"
+   },
+   {
+    "input": "矢印、Q・E",
+    "does": "線を動かす・回す"
+   },
+   {
+    "input": "スペース",
+    "does": "切る"
+   },
+   {
+    "input": "X",
+    "does": "交代"
+   },
+   {
+    "input": "Esc・P",
+    "does": "一時停止"
+   },
+   {
+    "input": "ゲームパッド",
+    "does": "スティックで線、LB・RBで回す、Aで切る、Xで交代、Startで一時停止"
+   }
+  ],
+  "tips": [
+   "自分のペンギンの足もとが、いつでも「1」。ペンギンで数えよう。",
+   "すこし多めでも角を切りおとすと、のこりがまるくなって得をする。",
+   "氷が小さくなったら、大きいほうをあげて、小さいほうをのこそう。"
+  ]
+ },
+ "zh": {
+  "goal": "踩着一块冰漂向岸边，路上一家一家的动物来搭伴，每家分一块。冰用完以前，把大家都送到。",
+  "steps": [
+   "头上的数是要多大的地方，一只小企鹅占 1。",
+   "在冰上划一条线，亮的那块归客人，点另一块就换。",
+   "和他们要的差不到 5% 是刚刚好，得一条鱼。太小就碎了，再切一刀。",
+   "每来一家，冰就从边上化掉一圈。圆的比尖的撑得久。"
+  ],
+  "controls": [
+   {
+    "input": "在冰上划一下，松手",
+    "does": "切"
+   },
+   {
+    "input": "点另一块",
+    "does": "换成给这一块"
+   },
+   {
+    "input": "方向键、Q、E",
+    "does": "移线、转线"
+   },
+   {
+    "input": "空格",
+    "does": "切"
+   },
+   {
+    "input": "X",
+    "does": "换一块"
+   },
+   {
+    "input": "Esc 或 P",
+    "does": "暂停"
+   },
+   {
+    "input": "手柄",
+    "does": "摇杆移线，LB、RB 转，A 切，X 换，Start 暂停"
+   }
+  ],
+  "tips": [
+   "自己的小企鹅脚下永远正好是 1，用它来数。",
+   "宁可多给一点，把尖角切掉，剩下的更圆。",
+   "冰小了以后，把大的给客人，小的留给自己。"
+  ]
+ }
+}

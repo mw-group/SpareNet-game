@@ -1,0 +1,534 @@
+{
+ "style": "Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+ "items": [
+  {
+   "name": "hero",
+   "file": "assets/img/hero.png",
+   "size": [
+    124,
+    132
+   ],
+   "prompt": "a small round blue penguin with a white face and a coral red scarf, standing or sitting, seen from the front, calm. Feet at the same height in all pictures. Only this figure. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "hero-glad",
+   "file": "assets/img/hero-glad.png",
+   "size": [
+    124,
+    132
+   ],
+   "prompt": "a small round blue penguin with a white face and a coral red scarf, the same figure, place and size as in the calm picture, now laughing with closed eyes, wings or flippers up. Only this figure. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "emperor",
+   "file": "assets/img/emperor.png",
+   "size": [
+    124,
+    132
+   ],
+   "prompt": "a tall dark blue penguin with yellow patches at the neck, standing or sitting, seen from the front, calm. Feet at the same height in all pictures. Only this figure. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "emperor-glad",
+   "file": "assets/img/emperor-glad.png",
+   "size": [
+    124,
+    132
+   ],
+   "prompt": "a tall dark blue penguin with yellow patches at the neck, the same figure, place and size as in the calm picture, now laughing with closed eyes, wings or flippers up. Only this figure. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "rock",
+   "file": "assets/img/rock.png",
+   "size": [
+    124,
+    132
+   ],
+   "prompt": "a small dark penguin with long yellow feathered eyebrows and a red beak, standing or sitting, seen from the front, calm. Feet at the same height in all pictures. Only this figure. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "rock-glad",
+   "file": "assets/img/rock-glad.png",
+   "size": [
+    124,
+    132
+   ],
+   "prompt": "a small dark penguin with long yellow feathered eyebrows and a red beak, the same figure, place and size as in the calm picture, now laughing with closed eyes, wings or flippers up. Only this figure. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "blue",
+   "file": "assets/img/blue.png",
+   "size": [
+    124,
+    132
+   ],
+   "prompt": "a very small light blue penguin with a white belly, standing or sitting, seen from the front, calm. Feet at the same height in all pictures. Only this figure. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "blue-glad",
+   "file": "assets/img/blue-glad.png",
+   "size": [
+    124,
+    132
+   ],
+   "prompt": "a very small light blue penguin with a white belly, the same figure, place and size as in the calm picture, now laughing with closed eyes, wings or flippers up. Only this figure. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "choir",
+   "file": "assets/img/choir.png",
+   "size": [
+    124,
+    132
+   ],
+   "prompt": "a violet penguin with a coral red bow tie, standing or sitting, seen from the front, calm. Feet at the same height in all pictures. Only this figure. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "choir-glad",
+   "file": "assets/img/choir-glad.png",
+   "size": [
+    124,
+    132
+   ],
+   "prompt": "a violet penguin with a coral red bow tie, the same figure, place and size as in the calm picture, now laughing with closed eyes, wings or flippers up. Only this figure. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "egg",
+   "file": "assets/img/egg.png",
+   "size": [
+    60,
+    66
+   ],
+   "prompt": "A big cream coloured egg with a coral zigzag band. Only this object. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "seal",
+   "file": "assets/img/seal.png",
+   "size": [
+    150,
+    132
+   ],
+   "prompt": "a grey spotted seal lying down, head to the left, standing or sitting, seen from the front, calm. Feet at the same height in all pictures. Only this figure. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "pup",
+   "file": "assets/img/pup.png",
+   "size": [
+    124,
+    132
+   ],
+   "prompt": "a small white seal pup lying down, head to the left, standing or sitting, seen from the front, calm. Feet at the same height in all pictures. Only this figure. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "walrus",
+   "file": "assets/img/walrus.png",
+   "size": [
+    150,
+    132
+   ],
+   "prompt": "a big brown walrus sitting, two long tusks, standing or sitting, seen from the front, calm. Feet at the same height in all pictures. Only this figure. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "bear",
+   "file": "assets/img/bear.png",
+   "size": [
+    150,
+    132
+   ],
+   "prompt": "a white polar bear sitting and holding an old map with a red line, standing or sitting, seen from the front, calm. Feet at the same height in all pictures. Only this figure. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "seal-glad",
+   "file": "assets/img/seal-glad.png",
+   "size": [
+    150,
+    132
+   ],
+   "prompt": "a grey spotted seal lying down, head to the left, the same figure, place and size as in the calm picture, now laughing with closed eyes, wings or flippers up. Only this figure. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "pup-glad",
+   "file": "assets/img/pup-glad.png",
+   "size": [
+    124,
+    132
+   ],
+   "prompt": "a small white seal pup lying down, head to the left, the same figure, place and size as in the calm picture, now laughing with closed eyes, wings or flippers up. Only this figure. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "walrus-glad",
+   "file": "assets/img/walrus-glad.png",
+   "size": [
+    150,
+    132
+   ],
+   "prompt": "a big brown walrus sitting, two long tusks, the same figure, place and size as in the calm picture, now laughing with closed eyes, wings or flippers up. Only this figure. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "bear-glad",
+   "file": "assets/img/bear-glad.png",
+   "size": [
+    150,
+    132
+   ],
+   "prompt": "a white polar bear sitting and holding an old map with a red line, the same figure, place and size as in the calm picture, now laughing with closed eyes, wings or flippers up. Only this figure. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "whale",
+   "file": "assets/img/whale.png",
+   "size": [
+    420,
+    250
+   ],
+   "prompt": "A friendly blue whale seen from the side, head to the left, broad flat back on which others can sit, white belly with grooves. Only this figure. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "sea",
+   "file": "assets/img/sea.png",
+   "size": [
+    600,
+    1000
+   ],
+   "prompt": "Dark blue green sea at night seen from above, very calm, faint reflections of northern light, few small waves. The middle must stay calm, because ice lies there. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "fog",
+   "file": "assets/img/fog.png",
+   "size": [
+    600,
+    420
+   ],
+   "prompt": "Banks of pale fog, soft on all sides, half see-through. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "warm",
+   "file": "assets/img/warm.png",
+   "size": [
+    600,
+    1000
+   ],
+   "prompt": "Broad soft orange currents under the water, half see-through. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "night",
+   "file": "assets/img/night.png",
+   "size": [
+    600,
+    1000
+   ],
+   "prompt": "Night sky with green and violet northern light and small stars above, a row of snowy mountains in the middle, dark sea below. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "shore",
+   "file": "assets/img/shore.png",
+   "size": [
+    600,
+    260
+   ],
+   "prompt": "A snowy beach seen from above, wavy edge at the bottom, three snow huts with warm light in the doors. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "b-pause",
+   "file": "assets/img/b-pause.png",
+   "size": [
+    74,
+    74
+   ],
+   "prompt": "A round button of ice with two dark bars. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "b-back",
+   "file": "assets/img/b-back.png",
+   "size": [
+    74,
+    74
+   ],
+   "prompt": "A round button of ice with a dark arrow to the left. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "bubble",
+   "file": "assets/img/bubble.png",
+   "size": [
+    190,
+    96
+   ],
+   "prompt": "A white speech bubble, empty, tail at the bottom. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "raft",
+   "file": "assets/img/raft.png",
+   "size": [
+    280,
+    90
+   ],
+   "prompt": "A flat wide floe of ice seen a little from above. Only this object. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "bag",
+   "file": "assets/img/bag.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A brown travel case with two cream straps. Only this object. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "print",
+   "file": "assets/img/print.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "Two footprints of a penguin, blue. Only these. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "shadow",
+   "file": "assets/img/shadow.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "The dark blue silhouette of a small penguin inside a thin square. Only this. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cut",
+   "file": "assets/img/cut.png",
+   "size": [
+    520,
+    18
+   ],
+   "prompt": "A thin glowing golden line from edge to edge. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "shard",
+   "file": "assets/img/shard.png",
+   "size": [
+    44,
+    44
+   ],
+   "prompt": "A small splinter of ice. Only this object. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "spot",
+   "file": "assets/img/spot.png",
+   "size": [
+    100,
+    80
+   ],
+   "prompt": "A flat oval blue shadow. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "dot",
+   "file": "assets/img/dot.png",
+   "size": [
+    40,
+    32
+   ],
+   "prompt": "A small dark blue oval stepping stone, seen a little from above. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "dot-on",
+   "file": "assets/img/dot-on.png",
+   "size": [
+    40,
+    32
+   ],
+   "prompt": "The same small stone, white ice. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "plate",
+   "file": "assets/img/plate.png",
+   "size": [
+    520,
+    50
+   ],
+   "prompt": "A long dark blue bar with round ends and a thin line in the middle. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "ring",
+   "file": "assets/img/ring.png",
+   "size": [
+    160,
+    80
+   ],
+   "prompt": "A thin pale ring, seen a little from above. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "hand",
+   "file": "assets/img/hand.png",
+   "size": [
+    84,
+    96
+   ],
+   "prompt": "A pointing hand, first finger up. Only this object. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "fish",
+   "file": "assets/img/fish.png",
+   "size": [
+    86,
+    50
+   ],
+   "prompt": "A light blue fish, head to the left. Only this object. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "coin",
+   "file": "assets/img/coin.png",
+   "size": [
+    86,
+    50
+   ],
+   "prompt": "A dried golden brown fish, head to the left. Only this object. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "star",
+   "file": "assets/img/star.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A golden star with a soft glow. Only this object. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "floe",
+   "file": "assets/img/floe.png",
+   "size": [
+    104,
+    84
+   ],
+   "prompt": "A small round floe of ice, empty. Only this object. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "floe-off",
+   "file": "assets/img/floe-off.png",
+   "size": [
+    104,
+    84
+   ],
+   "prompt": "The same small floe, only a pale outline, half see-through. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "floe-now",
+   "file": "assets/img/floe-now.png",
+   "size": [
+    124,
+    104
+   ],
+   "prompt": "The same small floe in golden light. Only this object. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "mat",
+   "file": "assets/img/mat.png",
+   "size": [
+    92,
+    80
+   ],
+   "prompt": "One woven straw mat with two coral stripes. Only this object. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "mat2",
+   "file": "assets/img/mat2.png",
+   "size": [
+    92,
+    80
+   ],
+   "prompt": "Three woven straw mats on top of each other. Only this object. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "step",
+   "file": "assets/img/step.png",
+   "size": [
+    92,
+    80
+   ],
+   "prompt": "A round piece of ice with one penguin silhouette on it. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "steps",
+   "file": "assets/img/steps.png",
+   "size": [
+    92,
+    80
+   ],
+   "prompt": "A round piece of ice with four small penguin silhouettes on it, two by two. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "squeeze",
+   "file": "assets/img/squeeze.png",
+   "size": [
+    92,
+    80
+   ],
+   "prompt": "Two penguins pressed side by side, laughing. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "squeeze2",
+   "file": "assets/img/squeeze2.png",
+   "size": [
+    92,
+    80
+   ],
+   "prompt": "Three penguins pressed side by side, laughing. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1672,
+    941
+   ],
+   "prompt": "A polar night, green and violet northern light over a dark blue sea. In the middle one big sheet of pale blue ice, cut in two by a clean straight line. On the left part a small round blue penguin with a red scarf, on the right part, which glows golden, four small penguins with yellow eyebrows squeeze together, laughing, one almost slips. Far left a polar bear with a map, far right a walrus. Wide picture. Style: smooth hand-made clay figures with big bellies and small feet, soft light from the upper left and a thin green rim light from the right, polar night, colours deep blue, teal, pale ice blue, coral and gold. No text, no letters, no logo."
+  }
+ ]
+}

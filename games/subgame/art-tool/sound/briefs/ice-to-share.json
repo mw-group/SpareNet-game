@@ -1,0 +1,150 @@
+{
+ "title": "Ice to Share",
+ "zh": "分你一块冰",
+ "game": "A game of eye measure for one: a sheet of ice is cut with straight lines, and each family of animals must get a piece of the size it asks for. Trips of two to three minutes, no clock.",
+ "player": "Someone relaxing with the phone who wants to know how good their eye is.",
+ "mood": "A quiet polar night with northern light. Cold outside, warm between the animals, now and then very funny.",
+ "music": [
+  {
+   "name": "night",
+   "seconds": 70,
+   "what": "A wide still night on calm water, far lights in the sky, nobody is alone. Very few events, long breath, never sad. Must leave room for the crack of the ice. Closes without a seam.",
+   "zh": "极夜里安静的海"
+  }
+ ],
+ "effects": [
+  {
+   "name": "crack",
+   "seconds": 0.5,
+   "often": "ten times a trip",
+   "what": "The ice parts along the whole line. One clean crack, with a little cold air after it. The best moment of the game.",
+   "zh": "冰裂开"
+  },
+  {
+   "name": "snap",
+   "seconds": 0.14,
+   "often": "ten times a trip in old ice",
+   "what": "While drawing, the line slips into an old crack. Tiny.",
+   "zh": "线贴上旧裂缝"
+  },
+  {
+   "name": "hop0",
+   "seconds": 0.2,
+   "often": "fifty times a trip",
+   "what": "Animal 1 of the family lands on its piece. One can count them; the six go up like steps.",
+   "zh": "第 1 只跳上冰"
+  },
+  {
+   "name": "hop1",
+   "seconds": 0.2,
+   "often": "fifty times a trip",
+   "what": "Animal 2 of the family lands on its piece. One can count them; the six go up like steps.",
+   "zh": "第 2 只跳上冰"
+  },
+  {
+   "name": "hop2",
+   "seconds": 0.2,
+   "often": "fifty times a trip",
+   "what": "Animal 3 of the family lands on its piece. One can count them; the six go up like steps.",
+   "zh": "第 3 只跳上冰"
+  },
+  {
+   "name": "hop3",
+   "seconds": 0.2,
+   "often": "fifty times a trip",
+   "what": "Animal 4 of the family lands on its piece. One can count them; the six go up like steps.",
+   "zh": "第 4 只跳上冰"
+  },
+  {
+   "name": "hop4",
+   "seconds": 0.2,
+   "often": "fifty times a trip",
+   "what": "Animal 5 of the family lands on its piece. One can count them; the six go up like steps.",
+   "zh": "第 5 只跳上冰"
+  },
+  {
+   "name": "hop5",
+   "seconds": 0.2,
+   "often": "fifty times a trip",
+   "what": "Animal 6 of the family lands on its piece. One can count them; the six go up like steps.",
+   "zh": "第 6 只跳上冰"
+  },
+  {
+   "name": "just",
+   "seconds": 1.4,
+   "often": "five times a trip",
+   "what": "The size was exactly right: everybody breathes out at once, happy.",
+   "zh": "刚刚好"
+  },
+  {
+   "name": "land",
+   "seconds": 0.7,
+   "often": "five times a trip",
+   "what": "They stand, all is well, no more than that.",
+   "zh": "站稳了"
+  },
+  {
+   "name": "crumble",
+   "seconds": 0.8,
+   "often": "twice a trip",
+   "what": "The piece was too small and falls to bits. Light and funny, nobody is hurt or sad.",
+   "zh": "碎了"
+  },
+  {
+   "name": "drip",
+   "seconds": 0.5,
+   "often": "ten times a trip",
+   "what": "The rim of the ice melts a little, two drops.",
+   "zh": "化了一圈"
+  },
+  {
+   "name": "float",
+   "seconds": 1.1,
+   "often": "ten times a trip",
+   "what": "A family drifts away on its piece. Water, very soft.",
+   "zh": "漂走"
+  },
+  {
+   "name": "freeze",
+   "seconds": 1.3,
+   "often": "in the endless mode, five times a round",
+   "what": "The ice grows back all around.",
+   "zh": "结回来一圈"
+  },
+  {
+   "name": "choir",
+   "seconds": 1.6,
+   "often": "once a trip",
+   "what": "Six penguins sing one note together.",
+   "zh": "合唱队唱一声"
+  },
+  {
+   "name": "whale",
+   "seconds": 2.4,
+   "often": "seldom",
+   "what": "A friendly whale comes up to carry those who are left. Deep, kind, not large.",
+   "zh": "鲸鱼来了"
+  },
+  {
+   "name": "shore",
+   "seconds": 2.4,
+   "often": "once a trip",
+   "what": "Land. Arrived together.",
+   "zh": "靠岸"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "often": "on every button",
+   "what": "A button.",
+   "zh": "按钮"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.5,
+   "often": "thirty times in the game",
+   "what": "A thing for the sled is bought, or a story for six fish.",
+   "zh": "买东西、听故事"
+  }
+ ]
+}
