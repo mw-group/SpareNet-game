@@ -83,10 +83,10 @@ export function flyScene(ctx: Ctx, data?: unknown): void {
       kind = 'listen'; t = -0.25; const p = learning && lesson < 2 ? list[learning[lesson]] : list[n], how = p.how;
       if (how === 'known' && !(learning && lesson < 2)) { gap(); return; }
       tell(s.say('listen')); if (how === 'half') hint(s.say('half'), 3.4); if (how === 'up') hint(s.say('up'), 3.4); if (how === 'back') { hint(s.say('backward'), 3.4); }
-      trace = new Trace(s, '#8f99a8', 5.5, Z.water, 1); if (how !== 'back') marks(p);
+      trace = new Trace(s, '#4c5a78', 8, Z.water, 1); if (how !== 'back') marks(p);
     }
     function gap(): void { kind = 'gap'; t = -gapTime; tell(s.say('turn'), true); begin(); }
-    function begin(): void { const p = list[n]; marks(p); judge = flights.map((_, k) => new Judge(p.options, speed, k * 2)); samples = []; mine = flights.map((_, k) => new Trace(s, k ? color2 : color, 6, hidden ? Z.back - 5 : Z.tree - 2)); geese = []; if (id === 'geese' && n % 2) for (let k = 0; k < 5; k++) geese.push({ a: pic(ctx, k % 2 ? 'goose' : 'goose2', -900, 0, Z.tree + 2, 0.8), x: -760 - k * 84, dy: -Math.abs(k - 2) * 22 }); lastRing = -1; }
+    function begin(): void { const p = list[n]; marks(p); judge = flights.map((_, k) => new Judge(p.options, speed, k * 2)); samples = []; mine = flights.map((_, k) => new Trace(s, k ? color2 : color, 9, hidden ? Z.back - 5 : Z.tree - 2)); geese = []; if (id === 'geese' && n % 2) for (let k = 0; k < 5; k++) geese.push({ a: pic(ctx, k % 2 ? 'goose' : 'goose2', -900, 0, Z.tree + 2, 0.8), x: -760 - k * 84, dy: -Math.abs(k - 2) * 22 }); lastRing = -1; }
     function finishLine(): void {
       const good = judge.length > 1 ? judge.every((j) => j.share >= 0.6) && judge.reduce((a, j) => a + j.share, 0) / 2 >= 0.7 : judge[0].closed, k = n; fits[k] = good; lines[k] = pack(samples); run = good ? run + 1 : 0;
       if (good) { hear(ctx, 'closed', { volume: 0.55 }); if (g.tail === 'rings') hear(ctx, 'chime', { rate: [1, 1.1225, 1.2599, 1.4983, 1.6818, 2][Math.min(5, run - 1)], volume: 0.6 }); s.float(80, Y(8) + 26, s.say('closed'), 34, AMBER, 0.5); aman.setImage(ready(ctx, 'aman-glad' + season)); if (g.kite === 'centipede' && list[k].options[0].some((v) => v.from !== v.to)) slides += 2; } else { hear(ctx, 'open', { volume: 0.5 }); s.float(80, Y(8) + 26, s.say('open'), 30, SOFT, 0.5); }
@@ -109,7 +109,7 @@ export function flyScene(ctx: Ctx, data?: unknown): void {
             wind.volume = 0; kites[0].learn = null; hums.push(trace!); trace = null; clearMarks();
             if (lead) { lesson++; for (const q of hums) q.fade(0, 1.2); hums = []; if (lesson < 2) listen(); else { hint(s.say('known'), 5); gap(); } }
             else if (group > 1 && inGroup < group - 1 && n + 1 < list.length) { hums.forEach((q) => q.fade(0, 0.6)); hums = []; n++; inGroup++; listen(); }
-            else { if (group > 1) { n = start; inGroup = 0; } if (!(i === 0 && n < 2 && !g.stars[0])) { hums.forEach((q) => q.fade(0, 0.7)); hums = []; } else hums.forEach((q) => q.fade(0.3, 0.7)); gap(); }
+            else { if (group > 1) { n = start; inGroup = 0; } if (!(i === 0 && n < 2 && !g.stars[0])) { hums.forEach((q) => q.fade(0, 0.7)); hums = []; } else hums.forEach((q) => q.fade(0.55, 0.7)); gap(); }
           }
         }
         flights.forEach((f) => f.rest(dt));
@@ -125,7 +125,7 @@ export function flyScene(ctx: Ctx, data?: unknown): void {
         if (t >= len) { kind = 'after'; t = 0; onLong = -1; if (far) far.volume = 0; finishLine(); }
       } else if (kind === 'after') { t += dt; flights.forEach((f) => f.rest(dt)); if (t > 1.15) { aman.setImage(ready(ctx, 'aman-wait' + season)); follow(); } }
       else if (kind === 'end') { t += dt; if (h) { sung = true; idle = 0; } else idle += dt; if (!ended && ((sung && idle > 1.1) || idle > 5.5)) result(); }
-      else if (kind === 'evening') { if (far && Math.sin(now * 0.21) > 0.55) { const v = 4 + 3 * Math.sin(now * 0.7); far.volume = 0.1; far.rate = rateOf(Math.round(v)); } else if (far) far.volume = 0; if (h) { mine[0] ??= new Trace(s, color, 5, Z.tree - 2, 0.9); mine[0].to(kites[0].x, Y(flights[0].h), 8); for (const b of mine[0].bits) { b.x0 -= dt * 70; b.x1 -= dt * 70; b.a.x -= dt * 70; b.a.alpha = clamp((b.a.x + 520) / 200, 0, 0.9); } while (mine[0].bits.length && mine[0].bits[0].a.x < -540) mine[0].bits.shift()!.a.kill(); } else mine[0]?.lift(); }
+      else if (kind === 'evening') { if (far && Math.sin(now * 0.21) > 0.55) { const v = 4 + 3 * Math.sin(now * 0.7); far.volume = 0.1; far.rate = rateOf(Math.round(v)); } else if (far) far.volume = 0; if (h) { mine[0] ??= new Trace(s, color, 7, Z.tree - 2, 0.95); mine[0].to(kites[0].x, Y(flights[0].h), 8); for (const b of mine[0].bits) { b.x0 -= dt * 70; b.x1 -= dt * 70; b.a.x -= dt * 70; b.a.alpha = clamp((b.a.x + 520) / 200, 0, 0.9); } while (mine[0].bits.length && mine[0].bits[0].a.x < -540) mine[0].bits.shift()!.a.kill(); } else mine[0]?.lift(); }
 
       // ───────── the kite ─────────
       const free = kind !== 'fly', high = kind === 'end' || kind === 'evening';

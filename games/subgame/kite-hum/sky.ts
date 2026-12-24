@@ -8,7 +8,7 @@ import { unpack, type Drawn } from './state';
 
 export const STEP = 52, LEFT = -300, WIDE = 770;
 export const Y = (h: number): number => -118 + (h - 1) * STEP;
-export const INKS: Record<KiteId, string> = { paper: '#d9583f', swallow: '#35608e', carp: '#e05a44', dragonfly: '#c4405a', lantern: '#e07a2c', centipede: '#7a4fa0', eagle: '#7a5340', moon: '#d9a524' };
+export const INKS: Record<KiteId, string> = { paper: '#d2381c', swallow: '#1f4d86', carp: '#d8391f', dragonfly: '#b81f43', lantern: '#cf5a08', centipede: '#65309a', eagle: '#63361f', moon: '#b87b00' };
 
 /** A drawn line made of short strokes. */
 export class Trace {
@@ -17,7 +17,7 @@ export class Trace {
   to(x: number, y: number, least = 9): void {
     if (Number.isNaN(this.lx)) { this.lx = x; this.ly = y; return; }
     if (Math.hypot(x - this.lx, y - this.ly) < least) return;
-    const a = this.s.ctx.world.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: 20, height: this.thick, color: this.color, radius: 1.5 }, layer: this.layer }), b = { a: a, x0: this.lx, y0: this.ly, x1: x, y1: y };
+    const a = this.s.ctx.world.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: 20, height: this.thick, color: this.color, radius: this.thick / 2 }, layer: this.layer }), b = { a: a, x0: this.lx, y0: this.ly, x1: x, y1: y };
     a.alpha = this.alpha; this.bits.push(b); this.put(b); this.lx = x; this.ly = y;
   }
   lift(): void { this.lx = NaN; }
@@ -38,7 +38,7 @@ export class Picture {
   constructor(readonly s: Stage, readonly song: number, layer: number, alpha: number) { PICTURES[song].forEach((p, n) => { const [x, y] = place(p.x, p.y), a = pic(s.ctx, `p-${SONGS[song].id}-${n}`, x, y, layer + n * 0.02, K); a.alpha = alpha; this.parts.push(a); }); }
   show(n: number, alpha: number, span = 1): void { const a = this.parts[n], was = a.alpha; void this.s.run(span, (k) => { if (a.alive) a.alpha = was + (alpha - was) * k; }); }
   /** The lines of an earlier flight, already in their places. */
-  remember(d: Drawn, color: string, layer: number): void { d.lines.forEach((l, n) => { const h = unpack(l), t = new Trace(this.s, d.fits[n] ? color : '#8b8592', 3.2, layer, d.fits[n] ? 0.95 : 0.6), mid = h.reduce((a, v) => a + Y(v), 0) / h.length, f = homeOf(this.song, n, mid); h.forEach((v, i) => { const [x, y] = f(LEFT + (i / 23) * WIDE, Y(v)); t.to(x, y, 2); }); if (!d.fits[n]) t.dashed(); this.traces.push(t); }); }
+  remember(d: Drawn, color: string, layer: number): void { d.lines.forEach((l, n) => { const h = unpack(l), t = new Trace(this.s, d.fits[n] ? color : '#5f5a6b', 4.6, layer, d.fits[n] ? 0.95 : 0.6), mid = h.reduce((a, v) => a + Y(v), 0) / h.length, f = homeOf(this.song, n, mid); h.forEach((v, i) => { const [x, y] = f(LEFT + (i / 23) * WIDE, Y(v)); t.to(x, y, 2); }); if (!d.fits[n]) t.dashed(); this.traces.push(t); }); }
   kill(): void { for (const a of this.parts) a.kill(); for (const t of this.traces) t.kill(); }
 }
 
@@ -48,7 +48,7 @@ export class Aloft {
   /** Where the feather goes while the wind hums. */
   learn: number | null = null;
   constructor(readonly s: Stage, readonly id: KiteId, readonly kind: TailId | null, readonly hand: () => { x: number; y: number }, scale = 0.9) {
-    const c = s.ctx; for (let i = 0; i < 16; i++) this.cord.push(c.world.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: 20, height: 2.4, color: '#5a5560' }, layer: Z.tree - 1 }));
+    const c = s.ctx; for (let i = 0; i < 16; i++) this.cord.push(c.world.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: 20, height: 4, color: '#3d3844' }, layer: Z.tree - 1 }));
     if (kind) for (let i = 0; i < 9; i++) { this.tail.push(pic(c, 't-' + kind, 0, 0, Z.tree + 0.1, kind === 'bell' ? 0.95 : 1)); this.at.push({ x: LEFT - i * 20, y: 0 }); }
     this.body = pic(c, 'k-' + id, LEFT, 0, Z.tree + 1, scale);
   }
