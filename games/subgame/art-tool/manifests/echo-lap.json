@@ -1,0 +1,983 @@
+{
+ "style": "Children's road atlas: everything exactly from above, flat clean colours with one hard shadow to the lower right, no outlines except where a white rim lifts a thing off the ground, landscapes in two or three tones with contour lines. Palette: signal red #e8262c, road-sign blue #1a6fc4, sun yellow #ffc21a, cream road #fff3d8, valley green #2f957d, navy #1b2440, orange #ff7414. Cheerful, tidy. No text, no numbers, no logo, no brand. Original design.",
+ "items": [
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1200,
+    675
+   ],
+   "prompt": "A small bright red toy car with a white outline and a star on the roof chases a yellow and a blue car of the same model along a pale road, all seen exactly from above, white lines of wind between them. Flat map landscape in greens with contour lines, two round trees, a little orange house, one round orange road sign. Middle of the picture calm enough for a title.",
+   "transparent": false
+  },
+  {
+   "name": "car-0",
+   "file": "assets/car-0.png",
+   "size": [
+    168,
+    264
+   ],
+   "prompt": "Small toy racing car exactly from above, nose up: bright red, a white outline all around, a white disc with a red star on the roof.",
+   "transparent": true
+  },
+  {
+   "name": "car-1",
+   "file": "assets/car-1.png",
+   "size": [
+    168,
+    264
+   ],
+   "prompt": "Small toy racing car exactly from above, nose up: blue. The roof disc is white and empty, the game writes the number of the lap on it.",
+   "transparent": true
+  },
+  {
+   "name": "car-2",
+   "file": "assets/car-2.png",
+   "size": [
+    168,
+    264
+   ],
+   "prompt": "Small toy racing car exactly from above, nose up: sunny yellow. The roof disc is white and empty, the game writes the number of the lap on it.",
+   "transparent": true
+  },
+  {
+   "name": "car-3",
+   "file": "assets/car-3.png",
+   "size": [
+    168,
+    264
+   ],
+   "prompt": "Small toy racing car exactly from above, nose up: leaf green. The roof disc is white and empty, the game writes the number of the lap on it.",
+   "transparent": true
+  },
+  {
+   "name": "car-4",
+   "file": "assets/car-4.png",
+   "size": [
+    168,
+    264
+   ],
+   "prompt": "Small toy racing car exactly from above, nose up: purple. The roof disc is white and empty, the game writes the number of the lap on it.",
+   "transparent": true
+  },
+  {
+   "name": "car-5",
+   "file": "assets/car-5.png",
+   "size": [
+    168,
+    264
+   ],
+   "prompt": "Small toy racing car exactly from above, nose up: pink. The roof disc is white and empty, the game writes the number of the lap on it.",
+   "transparent": true
+  },
+  {
+   "name": "car-6",
+   "file": "assets/car-6.png",
+   "size": [
+    168,
+    264
+   ],
+   "prompt": "Small toy racing car exactly from above, nose up: turquoise. The roof disc is white and empty, the game writes the number of the lap on it.",
+   "transparent": true
+  },
+  {
+   "name": "car-7",
+   "file": "assets/car-7.png",
+   "size": [
+    168,
+    264
+   ],
+   "prompt": "Small toy racing car exactly from above, nose up: brown. The roof disc is white and empty, the game writes the number of the lap on it.",
+   "transparent": true
+  },
+  {
+   "name": "car-8",
+   "file": "assets/car-8.png",
+   "size": [
+    168,
+    264
+   ],
+   "prompt": "Small toy racing car exactly from above, nose up: old grey. The roof disc is white and empty, the game writes the number of the lap on it.",
+   "transparent": true
+  },
+  {
+   "name": "plate-0",
+   "file": "assets/plate-0.png",
+   "size": [
+    264,
+    184
+   ],
+   "prompt": "Pressure plate at a roadside from above, raised, with white edge, sign on it: a ring (orange #ff7414).",
+   "transparent": true
+  },
+  {
+   "name": "down-0",
+   "file": "assets/down-0.png",
+   "size": [
+    264,
+    184
+   ],
+   "prompt": "The same pressure plate pushed down, darker, no shadow: a ring (orange #ff7414).",
+   "transparent": true
+  },
+  {
+   "name": "bar-0",
+   "file": "assets/bar-0.png",
+   "size": [
+    300,
+    112
+   ],
+   "prompt": "Barrier bar from above, white with slanted stripes, sign in the middle: a ring (orange #ff7414).",
+   "transparent": true
+  },
+  {
+   "name": "post-0",
+   "file": "assets/post-0.png",
+   "size": [
+    88,
+    200
+   ],
+   "prompt": "Short round gate post from above, white with coloured bands: a ring (orange #ff7414).",
+   "transparent": true
+  },
+  {
+   "name": "sign-0",
+   "file": "assets/sign-0.png",
+   "size": [
+    140,
+    156
+   ],
+   "prompt": "Small round road sign on a post: a ring (orange #ff7414).",
+   "transparent": true
+  },
+  {
+   "name": "dot-0",
+   "file": "assets/dot-0.png",
+   "size": [
+    48,
+    48
+   ],
+   "prompt": "Tiny dot with a white rim in the colour of a ring (orange #ff7414).",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "plate-1",
+   "file": "assets/plate-1.png",
+   "size": [
+    264,
+    184
+   ],
+   "prompt": "Pressure plate at a roadside from above, raised, with white edge, sign on it: a triangle pointing down (petrol #0fa3c7).",
+   "transparent": true
+  },
+  {
+   "name": "down-1",
+   "file": "assets/down-1.png",
+   "size": [
+    264,
+    184
+   ],
+   "prompt": "The same pressure plate pushed down, darker, no shadow: a triangle pointing down (petrol #0fa3c7).",
+   "transparent": true
+  },
+  {
+   "name": "bar-1",
+   "file": "assets/bar-1.png",
+   "size": [
+    300,
+    112
+   ],
+   "prompt": "Barrier bar from above, white with slanted stripes, sign in the middle: a triangle pointing down (petrol #0fa3c7).",
+   "transparent": true
+  },
+  {
+   "name": "post-1",
+   "file": "assets/post-1.png",
+   "size": [
+    88,
+    200
+   ],
+   "prompt": "Short round gate post from above, white with coloured bands: a triangle pointing down (petrol #0fa3c7).",
+   "transparent": true
+  },
+  {
+   "name": "sign-1",
+   "file": "assets/sign-1.png",
+   "size": [
+    140,
+    156
+   ],
+   "prompt": "Small round road sign on a post: a triangle pointing down (petrol #0fa3c7).",
+   "transparent": true
+  },
+  {
+   "name": "dot-1",
+   "file": "assets/dot-1.png",
+   "size": [
+    48,
+    48
+   ],
+   "prompt": "Tiny dot with a white rim in the colour of a triangle pointing down (petrol #0fa3c7).",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "plate-2",
+   "file": "assets/plate-2.png",
+   "size": [
+    264,
+    184
+   ],
+   "prompt": "Pressure plate at a roadside from above, raised, with white edge, sign on it: a square (violet #c13fd6).",
+   "transparent": true
+  },
+  {
+   "name": "down-2",
+   "file": "assets/down-2.png",
+   "size": [
+    264,
+    184
+   ],
+   "prompt": "The same pressure plate pushed down, darker, no shadow: a square (violet #c13fd6).",
+   "transparent": true
+  },
+  {
+   "name": "bar-2",
+   "file": "assets/bar-2.png",
+   "size": [
+    300,
+    112
+   ],
+   "prompt": "Barrier bar from above, white with slanted stripes, sign in the middle: a square (violet #c13fd6).",
+   "transparent": true
+  },
+  {
+   "name": "post-2",
+   "file": "assets/post-2.png",
+   "size": [
+    88,
+    200
+   ],
+   "prompt": "Short round gate post from above, white with coloured bands: a square (violet #c13fd6).",
+   "transparent": true
+  },
+  {
+   "name": "sign-2",
+   "file": "assets/sign-2.png",
+   "size": [
+    140,
+    156
+   ],
+   "prompt": "Small round road sign on a post: a square (violet #c13fd6).",
+   "transparent": true
+  },
+  {
+   "name": "dot-2",
+   "file": "assets/dot-2.png",
+   "size": [
+    48,
+    48
+   ],
+   "prompt": "Tiny dot with a white rim in the colour of a square (violet #c13fd6).",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "plate-3",
+   "file": "assets/plate-3.png",
+   "size": [
+    264,
+    184
+   ],
+   "prompt": "Pressure plate at a roadside from above, raised, with white edge, sign on it: a star (green #27a552).",
+   "transparent": true
+  },
+  {
+   "name": "down-3",
+   "file": "assets/down-3.png",
+   "size": [
+    264,
+    184
+   ],
+   "prompt": "The same pressure plate pushed down, darker, no shadow: a star (green #27a552).",
+   "transparent": true
+  },
+  {
+   "name": "bar-3",
+   "file": "assets/bar-3.png",
+   "size": [
+    300,
+    112
+   ],
+   "prompt": "Barrier bar from above, white with slanted stripes, sign in the middle: a star (green #27a552).",
+   "transparent": true
+  },
+  {
+   "name": "post-3",
+   "file": "assets/post-3.png",
+   "size": [
+    88,
+    200
+   ],
+   "prompt": "Short round gate post from above, white with coloured bands: a star (green #27a552).",
+   "transparent": true
+  },
+  {
+   "name": "sign-3",
+   "file": "assets/sign-3.png",
+   "size": [
+    140,
+    156
+   ],
+   "prompt": "Small round road sign on a post: a star (green #27a552).",
+   "transparent": true
+  },
+  {
+   "name": "dot-3",
+   "file": "assets/dot-3.png",
+   "size": [
+    48,
+    48
+   ],
+   "prompt": "Tiny dot with a white rim in the colour of a star (green #27a552).",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "bridge",
+   "file": "assets/bridge.png",
+   "size": [
+    340,
+    840
+   ],
+   "prompt": "Wooden drawbridge from above, planks across, two chains at the sides, stands upright.",
+   "transparent": true
+  },
+  {
+   "name": "sails",
+   "file": "assets/sails.png",
+   "size": [
+    840,
+    840
+   ],
+   "prompt": "Four windmill sails from above, white canvas on wood, crossing in the middle, turned slowly by the game.",
+   "transparent": true
+  },
+  {
+   "name": "table",
+   "file": "assets/table.png",
+   "size": [
+    660,
+    660
+   ],
+   "prompt": "Round railway turntable from above with one straight road across it, dark rim.",
+   "transparent": true
+  },
+  {
+   "name": "crate",
+   "file": "assets/crate.png",
+   "size": [
+    208,
+    208
+   ],
+   "prompt": "Wooden crate from above.",
+   "transparent": true
+  },
+  {
+   "name": "pool",
+   "file": "assets/pool.png",
+   "size": [
+    340,
+    240
+   ],
+   "prompt": "Rain puddle on a pale road, light blue with one white glint.",
+   "transparent": true
+  },
+  {
+   "name": "wet",
+   "file": "assets/wet.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Loose splashes of water on a pale road, no outline.",
+   "transparent": true
+  },
+  {
+   "name": "line",
+   "file": "assets/line.png",
+   "size": [
+    960,
+    128
+   ],
+   "prompt": "Finish line, three rows of black and white squares, lies across the road.",
+   "transparent": true
+  },
+  {
+   "name": "portal",
+   "file": "assets/portal.png",
+   "size": [
+    840,
+    260
+   ],
+   "prompt": "Mouth of a tunnel from above, stone arch, dark opening towards the bottom.",
+   "transparent": true
+  },
+  {
+   "name": "streak",
+   "file": "assets/streak.png",
+   "size": [
+    32,
+    168
+   ],
+   "prompt": "One thin white line of wind, pointed at both ends, upright.",
+   "transparent": true
+  },
+  {
+   "name": "puff",
+   "file": "assets/puff.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Small round white cloud of dust with thin dark edge.",
+   "transparent": true
+  },
+  {
+   "name": "spark",
+   "file": "assets/spark.png",
+   "size": [
+    68,
+    68
+   ],
+   "prompt": "Small yellow star.",
+   "transparent": true
+  },
+  {
+   "name": "water",
+   "file": "assets/water.png",
+   "size": [
+    52,
+    52
+   ],
+   "prompt": "One light blue drop.",
+   "transparent": true
+  },
+  {
+   "name": "side-0-0",
+   "file": "assets/side-0-0.png",
+   "size": [
+    288,
+    272
+   ],
+   "prompt": "Beside the road, green river valley, seen from above with one flat shadow to the lower right: round tree seen from above.",
+   "transparent": true
+  },
+  {
+   "name": "side-0-1",
+   "file": "assets/side-0-1.png",
+   "size": [
+    288,
+    272
+   ],
+   "prompt": "Beside the road, green river valley, seen from above with one flat shadow to the lower right: small orange-roofed house from above.",
+   "transparent": true
+  },
+  {
+   "name": "side-0-2",
+   "file": "assets/side-0-2.png",
+   "size": [
+    288,
+    272
+   ],
+   "prompt": "Beside the road, green river valley, seen from above with one flat shadow to the lower right: small pond.",
+   "transparent": true
+  },
+  {
+   "name": "side-1-0",
+   "file": "assets/side-1-0.png",
+   "size": [
+    288,
+    272
+   ],
+   "prompt": "Beside the road, red brickworks, seen from above with one flat shadow to the lower right: brick shed.",
+   "transparent": true
+  },
+  {
+   "name": "side-1-1",
+   "file": "assets/side-1-1.png",
+   "size": [
+    288,
+    272
+   ],
+   "prompt": "Beside the road, red brickworks, seen from above with one flat shadow to the lower right: chimney of the kiln from above.",
+   "transparent": true
+  },
+  {
+   "name": "side-1-2",
+   "file": "assets/side-1-2.png",
+   "size": [
+    288,
+    272
+   ],
+   "prompt": "Beside the road, red brickworks, seen from above with one flat shadow to the lower right: stack of bricks.",
+   "transparent": true
+  },
+  {
+   "name": "side-2-0",
+   "file": "assets/side-2-0.png",
+   "size": [
+    288,
+    272
+   ],
+   "prompt": "Beside the road, orchard, seen from above with one flat shadow to the lower right: apple tree with red apples from above.",
+   "transparent": true
+  },
+  {
+   "name": "side-2-1",
+   "file": "assets/side-2-1.png",
+   "size": [
+    288,
+    272
+   ],
+   "prompt": "Beside the road, orchard, seen from above with one flat shadow to the lower right: fruit crates.",
+   "transparent": true
+  },
+  {
+   "name": "side-2-2",
+   "file": "assets/side-2-2.png",
+   "size": [
+    288,
+    272
+   ],
+   "prompt": "Beside the road, orchard, seen from above with one flat shadow to the lower right: hay bale.",
+   "transparent": true
+  },
+  {
+   "name": "side-3-0",
+   "file": "assets/side-3-0.png",
+   "size": [
+    288,
+    272
+   ],
+   "prompt": "Beside the road, blue harbour, seen from above with one flat shadow to the lower right: moored rowing boat from above.",
+   "transparent": true
+  },
+  {
+   "name": "side-3-1",
+   "file": "assets/side-3-1.png",
+   "size": [
+    288,
+    272
+   ],
+   "prompt": "Beside the road, blue harbour, seen from above with one flat shadow to the lower right: harbour shed.",
+   "transparent": true
+  },
+  {
+   "name": "side-3-2",
+   "file": "assets/side-3-2.png",
+   "size": [
+    288,
+    272
+   ],
+   "prompt": "Beside the road, blue harbour, seen from above with one flat shadow to the lower right: buoy.",
+   "transparent": true
+  },
+  {
+   "name": "side-4-0",
+   "file": "assets/side-4-0.png",
+   "size": [
+    288,
+    272
+   ],
+   "prompt": "Beside the road, night town, seen from above with one flat shadow to the lower right: house with two lit skylights.",
+   "transparent": true
+  },
+  {
+   "name": "side-4-1",
+   "file": "assets/side-4-1.png",
+   "size": [
+    288,
+    272
+   ],
+   "prompt": "Beside the road, night town, seen from above with one flat shadow to the lower right: street lamp from above with a warm pool of light.",
+   "transparent": true
+  },
+  {
+   "name": "side-4-2",
+   "file": "assets/side-4-2.png",
+   "size": [
+    288,
+    272
+   ],
+   "prompt": "Beside the road, night town, seen from above with one flat shadow to the lower right: dark tree.",
+   "transparent": true
+  },
+  {
+   "name": "side-5-0",
+   "file": "assets/side-5-0.png",
+   "size": [
+    288,
+    272
+   ],
+   "prompt": "Beside the road, pink salt flats, seen from above with one flat shadow to the lower right: white heap of salt.",
+   "transparent": true
+  },
+  {
+   "name": "side-5-1",
+   "file": "assets/side-5-1.png",
+   "size": [
+    288,
+    272
+   ],
+   "prompt": "Beside the road, pink salt flats, seen from above with one flat shadow to the lower right: salt worker's hut.",
+   "transparent": true
+  },
+  {
+   "name": "side-5-2",
+   "file": "assets/side-5-2.png",
+   "size": [
+    288,
+    272
+   ],
+   "prompt": "Beside the road, pink salt flats, seen from above with one flat shadow to the lower right: wooden cart.",
+   "transparent": true
+  },
+  {
+   "name": "side-6-0",
+   "file": "assets/side-6-0.png",
+   "size": [
+    288,
+    272
+   ],
+   "prompt": "Beside the road, grass under clouds, seen from above with one flat shadow to the lower right: small cloud with its shadow on the ground.",
+   "transparent": true
+  },
+  {
+   "name": "side-6-1",
+   "file": "assets/side-6-1.png",
+   "size": [
+    288,
+    272
+   ],
+   "prompt": "Beside the road, grass under clouds, seen from above with one flat shadow to the lower right: flock of three sheep.",
+   "transparent": true
+  },
+  {
+   "name": "side-6-2",
+   "file": "assets/side-6-2.png",
+   "size": [
+    288,
+    272
+   ],
+   "prompt": "Beside the road, grass under clouds, seen from above with one flat shadow to the lower right: hay stack.",
+   "transparent": true
+  },
+  {
+   "name": "part-0",
+   "file": "assets/part-0.png",
+   "size": [
+    248,
+    248
+   ],
+   "prompt": "Round badge with white rim, on it: engine block.",
+   "transparent": true
+  },
+  {
+   "name": "part-1",
+   "file": "assets/part-1.png",
+   "size": [
+    248,
+    248
+   ],
+   "prompt": "Round badge with white rim, on it: tyre with hub.",
+   "transparent": true
+  },
+  {
+   "name": "part-2",
+   "file": "assets/part-2.png",
+   "size": [
+    248,
+    248
+   ],
+   "prompt": "Round badge with white rim, on it: car body from the side.",
+   "transparent": true
+  },
+  {
+   "name": "part-3",
+   "file": "assets/part-3.png",
+   "size": [
+    248,
+    248
+   ],
+   "prompt": "Round badge with white rim, on it: two gear wheels.",
+   "transparent": true
+  },
+  {
+   "name": "gear-0",
+   "file": "assets/gear-0.png",
+   "size": [
+    248,
+    248
+   ],
+   "prompt": "Round violet badge with white rim, on it: light spoked wheel.",
+   "transparent": true
+  },
+  {
+   "name": "gear-1",
+   "file": "assets/gear-1.png",
+   "size": [
+    248,
+    248
+   ],
+   "prompt": "Round violet badge with white rim, on it: door hinge.",
+   "transparent": true
+  },
+  {
+   "name": "gear-2",
+   "file": "assets/gear-2.png",
+   "size": [
+    248,
+    248
+   ],
+   "prompt": "Round violet badge with white rim, on it: piece of chalk drawing a line.",
+   "transparent": true
+  },
+  {
+   "name": "gear-3",
+   "file": "assets/gear-3.png",
+   "size": [
+    248,
+    248
+   ],
+   "prompt": "Round violet badge with white rim, on it: brass bell.",
+   "transparent": true
+  },
+  {
+   "name": "star",
+   "file": "assets/star.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "Yellow star with thick navy edge.",
+   "transparent": true
+  },
+  {
+   "name": "nostar",
+   "file": "assets/nostar.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "The same star as a flat pale grey shape.",
+   "transparent": true
+  },
+  {
+   "name": "ticket",
+   "file": "assets/ticket.png",
+   "size": [
+    148,
+    108
+   ],
+   "prompt": "Orange paper ticket with a white star and notched ends.",
+   "transparent": true
+  },
+  {
+   "name": "hand",
+   "file": "assets/hand.png",
+   "size": [
+    200,
+    220
+   ],
+   "prompt": "White pointing hand with navy outline, index finger up.",
+   "transparent": true
+  },
+  {
+   "name": "pin",
+   "file": "assets/pin.png",
+   "size": [
+    140,
+    184
+   ],
+   "prompt": "Red map pin.",
+   "transparent": true
+  },
+  {
+   "name": "cup",
+   "file": "assets/cup.png",
+   "size": [
+    380,
+    380
+   ],
+   "prompt": "Golden trophy with a white star.",
+   "transparent": true
+  },
+  {
+   "name": "i-pause",
+   "file": "assets/i-pause.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Small flat white sign without background: two bars.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "i-back",
+   "file": "assets/i-back.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Small flat white sign without background: triangle pointing left.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "i-next",
+   "file": "assets/i-next.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Small flat white sign without background: triangle pointing right.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "i-lock",
+   "file": "assets/i-lock.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Small flat white sign without background: padlock.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "hang-0",
+   "file": "assets/hang-0.png",
+   "size": [
+    220,
+    272
+   ],
+   "prompt": "Trinket on a short string, round badge with white rim, on it: plain white ring.",
+   "transparent": true
+  },
+  {
+   "name": "hang-1",
+   "file": "assets/hang-1.png",
+   "size": [
+    220,
+    272
+   ],
+   "prompt": "Trinket on a short string, round badge with white rim, on it: two waves of wind.",
+   "transparent": true
+  },
+  {
+   "name": "hang-2",
+   "file": "assets/hang-2.png",
+   "size": [
+    220,
+    272
+   ],
+   "prompt": "Trinket on a short string, round badge with white rim, on it: road that splits in three.",
+   "transparent": true
+  },
+  {
+   "name": "hang-3",
+   "file": "assets/hang-3.png",
+   "size": [
+    220,
+    272
+   ],
+   "prompt": "Trinket on a short string, round badge with white rim, on it: lightning flash.",
+   "transparent": true
+  },
+  {
+   "name": "hang-4",
+   "file": "assets/hang-4.png",
+   "size": [
+    220,
+    272
+   ],
+   "prompt": "Trinket on a short string, round badge with white rim, on it: two circles side by side.",
+   "transparent": true
+  },
+  {
+   "name": "hang-5",
+   "file": "assets/hang-5.png",
+   "size": [
+    220,
+    272
+   ],
+   "prompt": "Trinket on a short string, round badge with white rim, on it: sleeping moon-shaped bean.",
+   "transparent": true
+  },
+  {
+   "name": "hang-6",
+   "file": "assets/hang-6.png",
+   "size": [
+    220,
+    272
+   ],
+   "prompt": "Trinket on a short string, round badge with white rim, on it: four gate bars.",
+   "transparent": true
+  },
+  {
+   "name": "hang-7",
+   "file": "assets/hang-7.png",
+   "size": [
+    220,
+    272
+   ],
+   "prompt": "Trinket on a short string, round badge with white rim, on it: crowd of dots.",
+   "transparent": true
+  },
+  {
+   "name": "hang-8",
+   "file": "assets/hang-8.png",
+   "size": [
+    220,
+    272
+   ],
+   "prompt": "Trinket on a short string, round badge with white rim, on it: empty circle with a line.",
+   "transparent": true
+  },
+  {
+   "name": "hang-9",
+   "file": "assets/hang-9.png",
+   "size": [
+    220,
+    272
+   ],
+   "prompt": "Trinket on a short string, round badge with white rim, on it: bell.",
+   "transparent": true
+  },
+  {
+   "name": "hang-10",
+   "file": "assets/hang-10.png",
+   "size": [
+    220,
+    272
+   ],
+   "prompt": "Trinket on a short string, round badge with white rim, on it: three arrows.",
+   "transparent": true
+  },
+  {
+   "name": "hang-11",
+   "file": "assets/hang-11.png",
+   "size": [
+    220,
+    272
+   ],
+   "prompt": "Trinket on a short string, round badge with white rim, on it: star.",
+   "transparent": true
+  }
+ ]
+}

@@ -1,0 +1,131 @@
+{
+ "en": {
+  "goal": "Drive the laps of a race faster than the time on the card. Every lap you finish drives again beside you, exactly as you drove it.",
+  "steps": [
+   "The car goes by itself. You only choose the side: the inside of a bend is shorter, the green verge is slow.",
+   "From the second lap on your last lap drives ahead of you. Stay behind it: its wind makes you faster.",
+   "Do not run into it. Step aside, pass, and the swing carries you on for a moment.",
+   "A plate beside the road costs about a second and does nothing at once. One lap later your echo presses it for you, and the gate of the same colour opens for 8 seconds.",
+   "Reach the time and the next track opens. You get tickets either way; tickets buy eight parts for the car."
+  ],
+  "controls": [
+   {
+    "input": "Drag left and right anywhere",
+    "does": "Steer"
+   },
+   {
+    "input": "Mouse, button held",
+    "does": "Steer"
+   },
+   {
+    "input": "Left and right arrows, A and D",
+    "does": "Steer"
+   },
+   {
+    "input": "Space, or a double tap",
+    "does": "Ring the bell, if you have it"
+   },
+   {
+    "input": "Esc or P",
+    "does": "Pause"
+   },
+   {
+    "input": "Gamepad",
+    "does": "Stick: steer, A: bell, Start: pause"
+   }
+  ],
+  "tips": [
+   "A press on the last lap never pays: there is no later lap.",
+   "The first lap decides the third. Drive it as you would like to follow it.",
+   "The result shows one press that would have helped.",
+   "Gates show how many seconds they stay open, above the strip at the top.",
+   "On the last track your best lap waits for you in the next try."
+  ]
+ },
+ "ja": {
+  "goal": "カードの時間より速く、周回を走りきろう。走り終えた一周は、そのままもう一度、となりを走りだす。",
+  "steps": [
+   "車は勝手に進む。決めるのは左右だけ。カーブは内側が近道、草の上は遅い。",
+   "二周目からは、さっきの自分が前を走る。後ろにつくと、追い風で速くなる。",
+   "ぶつかると遅くなる。横へ出て抜けば、しばらくいきおいがつく。",
+   "道ばたの踏み板は、踏むと一秒ほど損をする。そのかわり次の周、もう一人の自分が踏んでくれて、同じ色の門が8秒ひらく。",
+   "時間に間に合えば、つぎのコースへ。間に合わなくても切符はもらえる。切符で部品を八つまで買える。"
+  ],
+  "controls": [
+   {
+    "input": "画面のどこかを左右にすべらせる",
+    "does": "ハンドル"
+   },
+   {
+    "input": "マウスを押したまま左右",
+    "does": "ハンドル"
+   },
+   {
+    "input": "← → キー、A と D",
+    "does": "ハンドル"
+   },
+   {
+    "input": "スペース、または二回タップ",
+    "does": "ベルを鳴らす（持っているとき）"
+   },
+   {
+    "input": "Esc か P",
+    "does": "ひと休み"
+   },
+   {
+    "input": "ゲームパッド",
+    "does": "スティック：ハンドル、A：ベル、スタート：ひと休み"
+   }
+  ],
+  "tips": [
+   "最後の周に踏んでも、もう次はない。",
+   "三周目は一周目で決まる。あとをついて行きたくなる走りを。",
+   "結果には、踏むとよかった板が一つだけ出る。",
+   "門があと何秒ひらいているかは、上の帯の下に出る。",
+   "最後のコースでは、前回の一番いい一周が待っていてくれる。"
+  ]
+ },
+ "zh": {
+  "goal": "在规定时间里跑完几圈。每跑完一圈，那一圈的你会照原样再跑一遍，就在你旁边。",
+  "steps": [
+   "车自己往前开，你只管左右。弯道靠里面近，压到草就慢。",
+   "从第二圈起，刚才的你跑在前面。跟在后面有顺风，车会变快。",
+   "别撞上去，会慢下来。往旁边让，超过去，还能再甩出一段。",
+   "路边的踏板，压一次要慢一秒左右，当时没有用处。下一圈，刚才的你会再压一次，同样颜色的门就开 8 秒。",
+   "跑进规定时间，下一条赛道就开了。没跑进也有票。票能买八级零件。"
+  ],
+  "controls": [
+   {
+    "input": "在屏幕任何地方左右拖",
+    "does": "转向"
+   },
+   {
+    "input": "按住鼠标左右拖",
+    "does": "转向"
+   },
+   {
+    "input": "← → 键，A 和 D",
+    "does": "转向"
+   },
+   {
+    "input": "空格，或者点两下",
+    "does": "按铃（有铃的时候）"
+   },
+   {
+    "input": "Esc 或 P",
+    "does": "歇一下"
+   },
+   {
+    "input": "手柄",
+    "does": "摇杆：转向，A：按铃，Start：歇一下"
+   }
+  ],
+  "tips": [
+   "最后一圈再压踏板就白费了，没有下一圈了。",
+   "第三圈好不好，第一圈就定了。跑成自己愿意跟的样子。",
+   "结果里会指出一块该压的踏板。",
+   "门还开几秒，写在上面那条线的下面。",
+   "最后一条赛道上，上一场最好的那一圈会在场上等你。"
+  ]
+ }
+}

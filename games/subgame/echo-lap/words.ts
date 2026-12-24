@@ -1,0 +1,87 @@
+// Echo Lap, every word in English, Japanese and Chinese.
+export type Lang = 'en' | 'ja' | 'zh';
+export type Line = [string, string, string];
+export const pick = (l: Line, lang: Lang): string => l[lang === 'ja' ? 1 : lang === 'zh' ? 2 : 0];
+
+export const WORDS: Record<string, Line> = {
+  title: ['Echo\nLap', 'さっきの私と\n三周勝負', '跟刚才的我\n赛跑'],
+  subtitle: ['Your last lap never left the track.', '一周前の自分が、まだ走ってる。', '刚才那一圈的你，还在路上。'],
+  start: ['Race', '走る', '出发'], goOn: ['Next track', 'つぎのコースへ', '下一条赛道'], map: ['Atlas', 'コース地図', '赛道图'], garage: ['Garage', 'ガレージ', '修车铺'], help: ['How it works', 'あそびかた', '怎么玩'], charms: ['Trinkets', 'お守り', '车尾挂件'], endless: ['The yard', '終わらない校庭', '没完的操场'],
+  back: ['Back', 'もどる', '返回'], ok: ['OK', 'わかった', '知道了'], again: ['Again', 'もう一回', '再来一次'], next: ['Next track', 'つぎのコースへ', '下一条'],
+  pause: ['Pit stop', 'ひと休み', '歇一下'], resume: ['Go on', 'つづける', '继续'], restart: ['From the start', 'はじめから', '从头再跑'], leave: ['To the atlas', '地図へもどる', '回赛道图'],
+  steer: ['Drag left and right', '指を左右にすべらせる', '手指左右拖'], steerKeys: ['Left and right arrows steer', '← → でハンドル', '← → 键左右开'],
+  first: ['Drive a clean lap. You will meet it again.', 'まず一周。この走りに、また会うよ。', '先好好跑一圈，等下你会再遇见它'],
+  wind: ['Stay behind yourself: free wind', '自分の後ろは、追い風', '跟在自己后面，有顺风'],
+  aside: ['Now step aside and pass', 'ぶつかる前に、横へ出て抜く', '快撞上时往旁边让，超过去'],
+  plate: ['Press it now, use it next lap', 'いま踏めば、次の周にひらく', '这圈压下去，下一圈门会开'],
+  opened: ['You opened that a lap ago', 'さっきの自分が、あけてくれた', '是刚才的你替你开的'],
+  shut: ['Shut. No echo has pressed yet', 'まだ閉まってる。前の周に踏んでいない', '门还关着，上一圈没人压过'],
+  passed: ['You beat all of you', '全員の自分に勝った！', '几个你里，现在的你最快'],
+  failed: ['Lap one could have helped more', '一周目に、もうひと働きしてもらおう', '第一圈的你还能多帮一点'],
+  saved: ['Past you saved # s', 'さっきの自分が#秒かせいだ', '刚才的你替你省了 # 秒'],
+  rode: ['# s in your own wind', '自分の風に#秒のった', '借了自己 # 秒的风'],
+  lovely: ['Lovely time', 'いい走り！', '跑得漂亮'],
+  limit: ['Goal: #', '合格 #', '要跑进 #'], fine: ['Lovely: #', 'いい走り #', '漂亮时间 #'], best: ['Best: #', '自己最高 #', '最好 #'], late: ['# s too slow', 'あと#秒', '还差 # 秒'], early: ['# s to spare', '#秒の余裕', '快了 # 秒'],
+  lap: ['Lap #', '#周目', '第 # 圈'],
+  hint: ['Try this: press it on lap #', '#周目に、これを踏んでみて', '试试第 # 圈压这个'],
+  hintNone: ['Try it without pressing anything', '踏まずに走ってみて', '试试一块都不压'],
+  parts: ['Parts #', '部品 #', '零件 #'], buy: ['Fit it', '取りつける', '装上'], full: ['Fitted', '取りつけずみ', '都装好了'], poor: ['# short', 'あと#枚', '还差 # 张'],
+  gear: ['What rides along', 'のせていくもの', '随身带什么'], gearNew: ['New: #', '手に入れた：#', '得到：#'], slots: ['Room for #', '#つまで', '能带 # 件'],
+  faster: ['Every part: 2% faster', '部品ひとつで、2%速い', '每装一样，快 2%'],
+  bell: ['Bell', 'ベル', '铃'],
+  kept: ['Your best lap waits on the track', '前回の一番いい一周が、もう走ってる', '上一场最好的一圈，已经在场上等你'],
+  old: ['The grey one presses the left plate, twice', '灰色は左を踏む。二周目まで', '灰车替你压左边，只来两圈'],
+  yardHow: ['Every lap must be quicker than the red number. Every lap adds one more of you.', '一周ごとに、赤い数字より速く。そのたびに自分が一台ふえる。', '每一圈都要比红色的数字快。每跑一圈，场上就多一个你。'],
+  yardDone: ['# laps against yourself', '自分を相手に#周', '跟自己跑了 # 圈'], yardBest: ['Most laps: #', '最高#周', '最多 # 圈'],
+  help1: ['The car drives itself. You choose the side. The inside of a bend is shorter, the green verge is slow.', '車は勝手に進む。決めるのは左右だけ。カーブは内側が近道。草の上は遅い。', '车自己往前开，你只管左右。弯道靠里面近，压到草就慢。'],
+  help2: ['After each lap that lap drives again, exactly as you drove it. Behind it there is wind: you get faster.', '一周走ると、その走りがそのまま、もう一度走りだす。後ろにつくと追い風で速い。', '每跑完一圈，那一圈会照原样再跑一遍。跟在后面有风，车会变快。'],
+  help3: ['Do not hit it. Step aside, pass, and the swing carries you on.', 'ぶつかると遅くなる。横へ出て抜けば、いきおいがつく。', '别撞上去。往旁边让，超过去，还能再甩出一段。'],
+  help4: ['A plate costs you a second now. A lap later your echo presses it, and the short way opens for 8 seconds.', '踏み板は、いまは一秒の損。次の周、もう一人の自分が踏むと、近道が8秒ひらく。', '压踏板，这一圈会慢一秒。下一圈，刚才的你再压一次，近路就开 8 秒。'],
+  help5: ['Tickets buy parts. What rides along changes the best way to drive.', '切符で部品を買う。のせるものしだいで、いい走り方も変わる。', '票能换零件。带的东西不同，最好的跑法也不同。'],
+  close: ['Drive home', 'うちへ帰る', '开回家'],
+};
+export const TRACK: Record<string, [Line, Line]> = {
+  river: [['Riverbank', '川べり', '河堤一圈'], ['Two wide bends and nobody but you.', '大きなカーブが二つ。いるのは自分だけ。', '两个大弯，场上只有你自己。']],
+  brick: [['Old brickworks', 'れんが工場あと', '旧砖窑'], ['One plate, one gate. Work for the next lap.', '踏み板ひとつ、門ひとつ。次の周のために踏む。', '一块踏板，一扇门。为下一圈铺路。']],
+  market: [['Two-gate market', '門ふたつの市場', '双门菜场'], ['Left or right plate, not both in one lap.', '左か右か。一周に踏めるのは片方だけ。', '左边右边，一圈只压得到一块。']],
+  dam: [['Tailwind dam', '追い風の堤', '顺风大坝'], ['Long and straight. Catch one, then the other.', '長い直線。一台つかまえて、もう一台。', '长长的直路，追上一个，再追一个。']],
+  orchard: [['Orchard after rain', '雨あがりの果樹園', '雨后果园'], ['What you splash now is slippery next lap.', 'いま水をはねると、次の周にすべる。', '这圈溅出来的水，下一圈会滑。']],
+  yard: [['Three-way depot', '三つまたの貨物場', '三岔货场'], ['Three ways, all the same length. One is taken.', '三本とも同じ長さ。一本は先客がいる。', '三条路一样长，有一条已经有人了。']],
+  tunnel: [['Echo tunnel', 'こだまトンネル', '回声隧道'], ['No passing inside. Pass before.', '中では抜けない。抜くなら手前で。', '里面超不了车，要超就在洞口前。']],
+  bridge: [['Drawbridge', 'はね橋', '吊桥两岸'], ['Both plates within three seconds.', '左右の板を、三秒のうちに両方。', '左右两块，三秒里都要压到。']],
+  lamps: [['Night lamps', '夜の街灯', '夜灯街'], ['A plate lights the road ahead at once.', '踏むと、すぐ先の道が明るくなる。', '压一下，前面的路马上亮起来。']],
+  salt: [['Salt flats', '塩の原', '盐田直道'], ['Where you have driven the salt is firm and fast.', '走ったあとは塩がかたまり、速くなる。', '走过的地方，盐压实了，更快。']],
+  mill: [['Windmill hill', '風車の丘', '风车坡'], ['The sails sweep the short way. A plate stops them.', '羽根が近道をふさぐ。踏めば止まる。', '风车叶扫过近路，压踏板它就停。']],
+  dock: [['Turning pier', 'まわる桟橋', '旋转码头'], ['Every press turns the table a quarter.', '踏むたび、四分の一まわる。', '每压一次，转盘转四分之一圈。']],
+  doors: [['Four gates', '四つの門', '四扇门'], ['Four plates. Pressing all of them is too slow.', '踏み板は四つ。ぜんぶ踏むと遅すぎる。', '四块踏板，每次都压就太慢了。']],
+  clouds: [['Dyke under the clouds', '雲の下の堤', '云下长堤'], ['Headwind. Alone you crawl.', '向かい風。一人では進まない。', '一路顶风，一个人跑不动。']],
+  home: [['The yard at home', 'ふるさとの校庭', '老家的操场'], ['Five laps, four of you.', '五周。自分が四人。', '五圈，四个你。']],
+  yard7: [['The yard', '終わらない校庭', '没完的操场'], ['One more of you every lap.', '一周ごとに、自分がふえる。', '每一圈，多一个你。']],
+};
+export const PART: [Line, Line, Line][] = [
+  [['Engine', 'エンジン', '发动机'], ['2% faster', '2%速い', '快 2%'], ['and the swing comes sooner', 'しかも、いきおいがつきやすい', '而且借一点风就能甩出去']],
+  [['Tyres', 'タイヤ', '轮胎'], ['2% faster', '2%速い', '快 2%'], ['and the verge no longer slows', 'しかも、草の上でも遅くならない', '而且压到草也不慢']],
+  [['Body', 'ボディ', '车壳'], ['2% faster', '2%速い', '快 2%'], ['and once a lap it shoves an echo aside', 'しかも、一周に一度だけ押しのける', '而且每圈能顶开一次回声']],
+  [['Gearbox', 'ギア', '变速箱'], ['2% faster', '2%速い', '快 2%'], ['and a plate costs only half', 'しかも、踏み板の損が半分', '而且压踏板只慢一半']],
+];
+export const GEAR: [string, Line, Line][] = [
+  ['wheels', ['Light wheels', '軽い車輪', '轻轮子'], ['Back up to speed sooner', '遅くなっても、すぐもどる', '慢下来以后，很快追回来']],
+  ['hinge', ['Slow hinge', 'ゆっくり蝶番', '慢合页'], ['Gates stay open 3 s longer', '門が3秒長くひらく', '门多开 3 秒']],
+  ['chalk', ['Chalk', 'チョーク', '粉笔'], ['Lap 3: your first line is 4% faster', '三周目、一周目の線の上は4%速い', '第三圈踩着第一圈的线，快 4%']],
+  ['bell', ['Bell', 'どいてベル', '让路铃'], ['Once a race the car ahead steps aside', '一回だけ、前の車がよけてくれる', '每场一次，前面的你会让开']],
+];
+export const CHARM: [Line, Line][] = [
+  [['Clean', 'むきず', '一尘不染'], ['Pass a track without a bump', '一度もぶつからずに合格', '一次不撞就过关']],
+  [['Windfall', '風まかせ', '借风的人'], ['20 seconds in your own wind in one race', '一回の勝負で20秒、自分の風にのる', '一场里借自己 20 秒的风']],
+  [['Three ways', '三本とも', '三条都走'], ['Three laps, three ways at the depot', '貨物場で、三周とも同じ分かれ道をちがう道へ', '货场里三圈走三条不同的岔路']],
+  [['Last spurt', 'ラストスパート', '越跑越快'], ['Last lap 4 seconds quicker than the first', '最後の一周が、最初より4秒速い', '最后一圈比第一圈快 4 秒']],
+  [['Good company', 'なかよし', '一路做伴'], ['Pass a track without overtaking yourself', '自分を一度も抜かずに合格', '一次都不超自己，也过关']],
+  [['Late riser', 'ねぼう', '睡过头'], ['Pass with the second lap the slowest', '二周目が一番遅いのに合格', '第二圈最慢，还是过关']],
+  [['All doors', 'ぜんぶの門', '四门大开'], ['Drive through all four gates in one race', '一回の勝負で四つの門を通る', '一场里四扇门都走过']],
+  [['Crowd', '人ごみ', '人山人海'], ['Overtake yourself 8 times in one race', '一回の勝負で自分を8回抜く', '一场里超过自己 8 次']],
+  [['Empty boot', 'からっぽの荷台', '空着后备箱'], ['Pass Salt flats or later with nothing on board', '塩の原より先で、何ものせずに合格', '盐田或更后面，什么都不带也过关']],
+  [['Ding', 'ちりん', '叮'], ['Ring the bell and pass', 'ベルを鳴らして合格', '用了让路铃，过关']],
+  [['Three in a row', '三連勝', '连过三条'], ['Three new tracks, each at the first try', '新しいコースを三つ続けて一回で合格', '连着三条新赛道，都一次过']],
+  [['Lovely all round', 'ぜんぶ、いい走り', '条条漂亮'], ['A lovely time on all fifteen tracks', '十五コースすべてで、いい走り', '十五条全都跑进漂亮时间']],
+];
+export const ENDING: Line[] = [['The yard is empty now.', '校庭は、もうだれもいない。', '操场上空了。'], ['All of you got home before dark.', 'どの自分も、暗くなる前に帰った。', '每一个你，都在天黑前到了家。'], ['Tomorrow you will all be quicker.', '明日は、みんなもっと速い。', '明天的你们，都会更快。']];

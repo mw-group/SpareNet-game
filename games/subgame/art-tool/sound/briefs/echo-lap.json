@@ -1,0 +1,150 @@
+{
+ "title": "Echo Lap",
+ "game": "A one-finger race seen from above. Three laps of about 23 seconds; every lap that was driven comes back as a car of its own, so the third lap has three cars. Plates pressed in one lap open gates in the next.",
+ "player": "Steers all the time and looks far ahead; hears without looking that a gate has opened, that the wind carries, that a lap is over.",
+ "mood": "Sunny, light, a little proud: like racing your own shadow down a hill.",
+ "music": [
+  {
+   "name": "band0-4",
+   "seconds": 16,
+   "what": "Five loops of exactly the same length and key that run together. The first alone is a light, forward pulse for lap one; each further one joins when one more echo is on the track, until the last lap sounds like a whole group running. Must stay pleasant for hours and leave room for the effects.",
+   "zh": "五层一样长的循环，多一个自己多一层"
+  },
+  {
+   "name": "atlas",
+   "seconds": 60,
+   "what": "Title, atlas and garage: the same world standing still, relaxed, open, looking forward to the drive.",
+   "zh": "看地图、修车时，轻松，有点期待"
+  }
+ ],
+ "effects": [
+  {
+   "name": "motor",
+   "seconds": 1,
+   "often": "always, very soft",
+   "what": "Small toy engine as a seamless loop; the game raises the pitch with the speed.",
+   "zh": "小车的马达，循环"
+  },
+  {
+   "name": "swing",
+   "seconds": 0.35,
+   "often": "every few seconds",
+   "what": "Air rushing past when the car slips into the wind or passes; soft, lifting.",
+   "zh": "进入顺风或超过去，被托了一下"
+  },
+  {
+   "name": "bump",
+   "seconds": 0.2,
+   "often": "now and then",
+   "what": "Rubber against tin, blunt and funny, never painful.",
+   "zh": "撞上自己，闷闷的一下",
+   "count": 2
+  },
+  {
+   "name": "plate",
+   "seconds": 0.15,
+   "often": "several times a lap",
+   "what": "A plate goes down: dry double click. The question.",
+   "zh": "踏板压下去，是问"
+  },
+  {
+   "name": "gate",
+   "seconds": 0.5,
+   "often": "once or twice a lap",
+   "what": "The answer to the plate: two clear rising notes, the gate is open.",
+   "zh": "门开了，是答"
+  },
+  {
+   "name": "shut",
+   "seconds": 0.4,
+   "often": "rarely",
+   "what": "Hitting a closed bar: wood and chain.",
+   "zh": "撞上关着的门"
+  },
+  {
+   "name": "splash",
+   "seconds": 0.4,
+   "often": "on wet tracks",
+   "what": "Wheels through a puddle.",
+   "zh": "压过水洼"
+  },
+  {
+   "name": "bell",
+   "seconds": 0.8,
+   "often": "once a race at most",
+   "what": "Friendly bicycle bell: please make way.",
+   "zh": "让路铃"
+  },
+  {
+   "name": "count",
+   "seconds": 0.12,
+   "often": "three times before a race",
+   "what": "Counting down, short and neutral.",
+   "zh": "倒数"
+  },
+  {
+   "name": "go",
+   "seconds": 0.5,
+   "often": "once a race",
+   "what": "Off! Bright, short.",
+   "zh": "出发"
+  },
+  {
+   "name": "lap",
+   "seconds": 0.5,
+   "often": "every lap",
+   "what": "Crossing the line, a small lift.",
+   "zh": "过线"
+  },
+  {
+   "name": "fine",
+   "seconds": 0.7,
+   "often": "when a way opens or a time is lovely",
+   "what": "Small sparkle of success.",
+   "zh": "走进近路、跑得漂亮"
+  },
+  {
+   "name": "win",
+   "seconds": 1.6,
+   "often": "end of a race",
+   "what": "Faster than all of yourself: warm, short fanfare.",
+   "zh": "过关"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.2,
+   "often": "end of a race",
+   "what": "Not quite: friendly, makes one want to press again.",
+   "zh": "没过，想再来"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.8,
+   "often": "rarely",
+   "what": "A part clicks into the car, a quick turn of a spanner.",
+   "zh": "装上零件"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.06,
+   "often": "buttons",
+   "what": "Soft tick.",
+   "zh": "按钮"
+  },
+  {
+   "name": "page",
+   "seconds": 0.2,
+   "often": "sheets",
+   "what": "A folded map turns.",
+   "zh": "翻地图"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.15,
+   "often": "rarely",
+   "what": "Not now, soft.",
+   "zh": "现在不行"
+  }
+ ],
+ "zh": "跟刚才的自己赛跑：第一圈安静，每多一个自己多一层音乐；踏板是问，门开是答。"
+}
