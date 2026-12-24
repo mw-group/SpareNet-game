@@ -58,7 +58,10 @@ export class Figure {
     if (this.back > 0 && (this.back -= dt) <= 0) this.feel('');
     const now = this.s.ctx.time.now, up = this.lift + (far > 6 && !this.held ? 9 * Math.abs(Math.sin(this.walk)) : 0) + 26 * Math.sin(Math.min(1, this.hop / 0.28) * Math.PI), breath = 1 + 0.012 * Math.sin(now * 2.2 + this.seed), lean = this.held ? 5 * Math.sin(now * 6) : 0;
     const deep = (this.held ? L.held : L.men) + (this.held ? 0 : Math.round((400 - this.y) / 30)), base = this.layer >= 0 ? this.layer : deep, y = this.y + (FEET + up) * this.k;
+    // In a crowd everybody is small: the pet, which counts as much as the hat, shrinks less.
+    const pet = Math.min(1.35, Math.max(1, 1.15 / this.k));
     [this.body, this.tool, this.hat, this.pet].forEach((a, i) => { a.x = this.x; a.y = i === 3 ? this.y + FEET * this.k + up * this.k * 0.5 : y + (i === 2 ? (breath - 1) * 120 * this.k : 0); a.scaleX = this.k; a.scaleY = this.k * (i === 0 ? breath : 1); a.angle = lean; a.layer = base; });
+    this.pet.x += 30 * (1 - pet) * this.k; this.pet.y += 87 * (pet - 1) * this.k; this.pet.scaleX = this.pet.scaleY = this.k * pet;
     if (this.spare) { this.spare.x = this.x - 40 * this.k; this.spare.y = this.y + (up + 40) * this.k; this.spare.scaleX = this.spare.scaleY = this.k * 0.9; this.spare.layer = base; this.spare.angle = lean; }
     this.halo.x = this.x; this.halo.y = this.y - 2 * this.k; this.halo.scaleX = this.halo.scaleY = this.k; this.halo.layer = base;
   }

@@ -10,7 +10,7 @@ import { showHelp } from './pieces';
 import { coins, load, next, store } from './progress';
 import { complete, differ, follows, friends, insert, join, tuneOf, type Chain, type Parade } from './rules';
 import { hear, music } from './sounds';
-import { STREETS, TALK } from './words';
+import { AFTER, STREETS, TALK } from './words';
 
 /** What the play scene is given: a parade of the town, one of a friend, or a tune of the book to be heard. */
 export interface Job { parade?: number; friend?: Parade; listen?: Chain }
@@ -294,7 +294,7 @@ export function playScene(ctx: Ctx, job?: Job): void {
     const q = new Panel(s, 900, 520, s.say('won'));
     if (friend) { q.button(0, -150, 420, 100, s.say('town'), 'red', 'next', () => ctx.goto('town')); q.text(0, 20, s.fold(s.pick(TALK[6][2]), 34, 760), 34); return; }
     q.add(s.pic('keeper-' + street, -310, 30, L.panel + 1, 1.12));
-    q.text(110, 104, s.fold(s.pick(TALK[street][2]), 34, 560), 34);
+    q.text(110, 104, s.fold(s.pick(AFTER[street][index % 4] ?? TALK[street][2]), 34, 560), 34);
     q.add(s.pic('coin', 20, 14, L.panel + 1, 1.2), s.sign(96, 14, '+' + earned, 52, CORAL, L.panel + 1)); if (earned) hear(ctx, 'coin');
     const found = save.tunes[index].length, more = PARADES[index].tunes > found;
     q.text(110, -58, s.fold(fresh ? s.say('newTune') : more ? s.say('more') : s.say('known'), 28, 560), 28, 'center', '#4a5590');

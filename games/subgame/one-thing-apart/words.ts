@@ -88,3 +88,13 @@ export const TALK: [Line, Line, Line][] = [
   [['One bridge. You cross it once.', '橋は一つ。渡るのは一度きり。', '桥就一座，过去了就不回头。'], ['Two crowds, one friend between them. Find that one first.', '二つの群れを、一人がつないでいる。まずその人だ。', '两群人，中间只靠一个熟人，先把他找出来。'], ['I forgot to take the toll.', '通行料を取り忘れた。', '我忘了收过桥费。']],
   [['Twenty people, one line. I have seen it once.', '二十人で一列。見たのは一度きりだ。', '二十个人一条队，我这辈子见过一次。'], ['Do not start with the easy ones.', 'らくな人から並べちゃいけない。', '别从好排的人开始排。'], ['Once more from the top, for my mother.', '母のために、頭からもう一度。', '从头再走一遍，我母亲在窗口看。']],
 ];
+/** After the first three parades of a street; after the fourth the keeper says the last line of TALK. */
+export const AFTER: Line[][] = [
+  [['They stepped over my flour sack. All of them.', '粉袋を、みんなちゃんとまたいでくれた。', '地上那袋面粉，他们个个都跨过去了。'], ['The dough rose a little higher today.', 'きょうは生地が、いつもよりふくらんだ。', '今天的面，发得比平时高。'], ['Take a roll. Take two, you did the walking.', '一つどうぞ。歩いたんだから、二つでも。', '拿个面包吧，走了一路，拿两个。']],
+  [['She clapped first. No, she did.', '先に拍手したのはこっち。いや、こっち。', '是她先鼓的掌。不对，是她。'], ['The bucket is full. We forgot to stop.', '桶があふれた。止めるのを忘れてた。', '桶都满出来了，光顾着听，忘了停。'], ['We hummed it. One low, one high.', '二人で口ずさんだ。低いのと、高いの。', '我们俩跟着哼，一个低，一个高。']],
+  [['Not a drop. I am almost disappointed.', '一滴も降らない。ちょっと残念。', '一滴雨都没下，还有点失望呢。'], ['Sold three umbrellas. In the sun.', '日傘じゃないのに、三本売れた。', '大太阳底下，卖掉三把雨伞。'], ['They turned the corner and I ran after them.', '角を曲がったから、追いかけたよ。', '他们一拐弯，我就追出去了。']],
+  [['Four minutes and nobody out of step.', '四分間、足なみはそろったまま。', '走了四分钟，没有一个踩错步子。'], ['I rang a little early. They will not notice.', '少し早めに鳴らした。気づかんだろう。', '我钟敲早了一点点，没人会发现。'], ['The clock is right again. So are they.', '時計も合った。行列も合った。', '钟准了，队伍也齐了。']],
+  [['The water kept time.', '川が拍子をとっていた。', '河水在打拍子。'], ['Something bit. I let it listen.', 'かかった。いっしょに聴かせてやった。', '有鱼上钩了，我让它也听完。'], ['My line is in knots. Yours was straight.', '糸はもつれたが、列はまっすぐだった。', '我的线缠成一团，你的队倒是直的。']],
+  [['The bridge shook. It likes that.', '橋がゆれた。うれしいんだ。', '桥晃了几下，它高兴。'], ['Both banks waved. That is rare.', '両岸が手をふった。めずらしい。', '两岸的人都在招手，这可少见。'], ['The boats waited. Nobody whistled.', '船が待っていた。笛も鳴らさずに。', '船都停下来等，一声汽笛也没拉。']],
+  [['The windows are all open. Even hers.', '窓が全部あいた。あの人のも。', '窗户全开了，连她家的也开了。'], ['Somebody is dancing on the roof. Let them.', '屋根でだれか踊っている。いいさ。', '有人在屋顶上跳舞，随他吧。'], ['The end is still at the well. The head is at the bridge.', '先頭は橋、しんがりはまだ井戸だ。', '排头到了桥边，排尾还在井边。']],
+];
