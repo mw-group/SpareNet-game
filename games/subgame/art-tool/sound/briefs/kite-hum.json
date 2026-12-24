@@ -1,0 +1,171 @@
+{
+ "title": "A Tune for a Kite",
+ "game": "The wind hums a line of six to ten notes and draws it into the sky. The player pulls a kite up and down on its string; the height of the kite is the pitch of a humming child. What was flown stays as a line and slowly makes a picture.",
+ "player": "Someone who has to remember a melody by ear and then hum it with the hand. The own voice must be heard clearly and follow the hand at once, gliding.",
+ "mood": "Outdoors, unhurried, a little wind. Sung with a closed mouth, never a performance.",
+ "music": [],
+ "note": "No finished music: the melodies are played from the two humming loops by changing their speed, so both loops must be exactly on G without vibrato at the seam. A quiet plucked tone carries the beat below.",
+ "effects": [
+  {
+   "name": "voice",
+   "seconds": 2,
+   "often": "half of all time",
+   "what": "LOOP. A child hums G with closed mouth, warm, close. Its speed is changed all the time, from C to the high c.",
+   "zh": "我的哼声"
+  },
+  {
+   "name": "wind",
+   "seconds": 2,
+   "often": "half of all time",
+   "what": "LOOP. The wind hums the same G: airy, breath more than voice, from further away.",
+   "zh": "风的哼声"
+  },
+  {
+   "name": "far",
+   "seconds": 2,
+   "often": "in three songs",
+   "what": "LOOP. Somebody else hums on the next hill, soft, with the air between.",
+   "zh": "远处的人"
+  },
+  {
+   "name": "pluck",
+   "seconds": 0.8,
+   "often": "on every beat",
+   "what": "One plucked low tone, G. Quiet; it only says where the beat is.",
+   "zh": "节拍"
+  },
+  {
+   "name": "closed",
+   "seconds": 1.4,
+   "often": "every ten seconds",
+   "what": "The line fits: two or three soft tones that settle.",
+   "zh": "合上"
+  },
+  {
+   "name": "open",
+   "seconds": 0.9,
+   "often": "now and then",
+   "what": "The line does not fit: a breath of wind, no blame.",
+   "zh": "没合上"
+  },
+  {
+   "name": "ring",
+   "seconds": 0.7,
+   "often": "now and then",
+   "what": "The kite turns once in the air.",
+   "zh": "画圈"
+  },
+  {
+   "name": "breath",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "The string goes slack, a small breath.",
+   "zh": "松手"
+  },
+  {
+   "name": "whistle",
+   "seconds": 0.8,
+   "often": "with one tail",
+   "what": "The breath through a bamboo whistle.",
+   "zh": "竹哨"
+  },
+  {
+   "name": "chime",
+   "seconds": 1,
+   "often": "with one tail",
+   "what": "Paper rings touch, higher with every line that fits.",
+   "zh": "纸环"
+  },
+  {
+   "name": "bell",
+   "seconds": 0.8,
+   "often": "with one tail",
+   "what": "A small bell a little beside the tone.",
+   "zh": "铃"
+  },
+  {
+   "name": "geese",
+   "seconds": 1.6,
+   "often": "in one song",
+   "what": "A few geese far above.",
+   "zh": "雁"
+  },
+  {
+   "name": "end",
+   "seconds": 4,
+   "often": "after each song",
+   "what": "The picture is complete, the wind takes over again.",
+   "zh": "收线"
+  },
+  {
+   "name": "write",
+   "seconds": 0.4,
+   "often": "rarely",
+   "what": "A pencil makes a mark on paper.",
+   "zh": "写"
+  },
+  {
+   "name": "air0",
+   "seconds": 8,
+   "often": "always, very quiet",
+   "what": "LOOP. Spring: light wind in new grass, one bird far away.",
+   "zh": "四季的风"
+  },
+  {
+   "name": "air1",
+   "seconds": 8,
+   "often": "always, very quiet",
+   "what": "LOOP. Summer: warm air, insects at a distance.",
+   "zh": "四季的风"
+  },
+  {
+   "name": "air2",
+   "seconds": 8,
+   "often": "always, very quiet",
+   "what": "LOOP. Autumn: dry grass, a slower wind.",
+   "zh": "四季的风"
+  },
+  {
+   "name": "air3",
+   "seconds": 8,
+   "often": "always, very quiet",
+   "what": "LOOP. Winter: almost silence, snow air.",
+   "zh": "四季的风"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "often": "on every button",
+   "what": "A finger on paper.",
+   "zh": "按钮"
+  },
+  {
+   "name": "move",
+   "seconds": 0.08,
+   "often": "with keys",
+   "what": "The choice moves on.",
+   "zh": "移动"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.4,
+   "often": "rarely",
+   "what": "Not yet, said kindly.",
+   "zh": "还不行"
+  },
+  {
+   "name": "back",
+   "seconds": 0.3,
+   "often": "now and then",
+   "what": "A page turns back.",
+   "zh": "返回"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.9,
+   "often": "now and then",
+   "what": "Paper is folded into a new kite.",
+   "zh": "折好"
+  }
+ ]
+}

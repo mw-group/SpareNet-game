@@ -1,0 +1,1535 @@
+{
+ "style": "Watercolour with a thin loose pencil line, visible paper grain, soft washes that bleed a little beyond the line. Light, airy, much empty paper. No text, no numbers, no logo, no border.",
+ "items": [
+  {
+   "name": "t-ribbon",
+   "file": "assets/t-ribbon.png",
+   "size": [
+    68,
+    36
+   ],
+   "prompt": "One link of a kite tail, to be put nine times in a row, straight, lying: a piece of dark red ribbon. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-rings",
+   "file": "assets/t-rings.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "One link of a kite tail, to be put nine times in a row, straight, lying: one ring of straw coloured paper. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-whistle",
+   "file": "assets/t-whistle.png",
+   "size": [
+    72,
+    36
+   ],
+   "prompt": "One link of a kite tail, to be put nine times in a row, straight, lying: a short green bamboo whistle. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-feather",
+   "file": "assets/t-feather.png",
+   "size": [
+    72,
+    40
+   ],
+   "prompt": "One link of a kite tail, to be put nine times in a row, straight, lying: a grey white feather. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-bell",
+   "file": "assets/t-bell.png",
+   "size": [
+    52,
+    56
+   ],
+   "prompt": "One link of a kite tail, to be put nine times in a row, straight, lying: a small bronze bell hanging down. Only this object, no people, no scenery."
+  },
+  {
+   "name": "leaf",
+   "file": "assets/leaf.png",
+   "size": [
+    80,
+    52
+   ],
+   "prompt": "One small green leaf that the wind carries. Only this object, no people, no scenery."
+  },
+  {
+   "name": "star",
+   "file": "assets/star.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A star, gold wash. Only this object, no people, no scenery."
+  },
+  {
+   "name": "star-off",
+   "file": "assets/star-off.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "The same star, only its pencil line. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sheet",
+   "file": "assets/sheet.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "A small sheet of folding paper. Only this object, no people, no scenery."
+  },
+  {
+   "name": "goose",
+   "file": "assets/goose.png",
+   "size": [
+    220,
+    160
+   ],
+   "prompt": "A wild goose flying to the right, wings up. Only this object, no people, no scenery."
+  },
+  {
+   "name": "goose2",
+   "file": "assets/goose2.png",
+   "size": [
+    220,
+    160
+   ],
+   "prompt": "The same goose, wings down. Only this object, no people, no scenery."
+  },
+  {
+   "name": "finger",
+   "file": "assets/finger.png",
+   "size": [
+    140,
+    180
+   ],
+   "prompt": "A pointing hand, simple, light, seen from the back. Only this object, no people, no scenery."
+  },
+  {
+   "name": "shade",
+   "file": "assets/shade.png",
+   "size": [
+    320,
+    120
+   ],
+   "prompt": "The soft blue grey shadow of a diamond kite on snow. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sky0",
+   "file": "assets/sky0.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "The whole sky of spring: pale green, pink. Very calm wash, light in the middle, so that lines and pictures can stand in front of it. No sun, no ground. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "land0",
+   "file": "assets/land0.png",
+   "size": [
+    1600,
+    330
+   ],
+   "prompt": "The hill at the lower edge of the picture, spring: pale green, pink: high at the left, where a child stands, dropping to a low valley, a second hill behind. Transparent above. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "aman-wait0",
+   "file": "assets/aman-wait0.png",
+   "size": [
+    300,
+    500
+   ],
+   "prompt": "Aman, a child of about eight with short dark hair, seen from the right side, clothes of spring: pale green, pink. Holds the string loosely in both hands and listens, looking up. Whole figure, feet at the lower edge, hand always at the same place. Only this object, no people, no scenery."
+  },
+  {
+   "name": "aman-pull0",
+   "file": "assets/aman-pull0.png",
+   "size": [
+    300,
+    500
+   ],
+   "prompt": "Aman, a child of about eight with short dark hair, seen from the right side, clothes of spring: pale green, pink. Leans back and pulls the string with the right arm, humming with a small round mouth. Whole figure, feet at the lower edge, hand always at the same place. Only this object, no people, no scenery."
+  },
+  {
+   "name": "aman-glad0",
+   "file": "assets/aman-glad0.png",
+   "size": [
+    300,
+    500
+   ],
+   "prompt": "Aman, a child of about eight with short dark hair, seen from the right side, clothes of spring: pale green, pink. Laughs with closed eyes, one arm up. Whole figure, feet at the lower edge, hand always at the same place. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sky1",
+   "file": "assets/sky1.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "The whole sky of summer: bright blue, deep green. Very calm wash, light in the middle, so that lines and pictures can stand in front of it. No sun, no ground. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "land1",
+   "file": "assets/land1.png",
+   "size": [
+    1600,
+    330
+   ],
+   "prompt": "The hill at the lower edge of the picture, summer: bright blue, deep green: high at the left, where a child stands, dropping to a low valley, a second hill behind. Transparent above. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "aman-wait1",
+   "file": "assets/aman-wait1.png",
+   "size": [
+    300,
+    500
+   ],
+   "prompt": "Aman, a child of about eight with short dark hair, seen from the right side, clothes of summer: bright blue, deep green. Holds the string loosely in both hands and listens, looking up. Whole figure, feet at the lower edge, hand always at the same place. Only this object, no people, no scenery."
+  },
+  {
+   "name": "aman-pull1",
+   "file": "assets/aman-pull1.png",
+   "size": [
+    300,
+    500
+   ],
+   "prompt": "Aman, a child of about eight with short dark hair, seen from the right side, clothes of summer: bright blue, deep green. Leans back and pulls the string with the right arm, humming with a small round mouth. Whole figure, feet at the lower edge, hand always at the same place. Only this object, no people, no scenery."
+  },
+  {
+   "name": "aman-glad1",
+   "file": "assets/aman-glad1.png",
+   "size": [
+    300,
+    500
+   ],
+   "prompt": "Aman, a child of about eight with short dark hair, seen from the right side, clothes of summer: bright blue, deep green. Laughs with closed eyes, one arm up. Whole figure, feet at the lower edge, hand always at the same place. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sky2",
+   "file": "assets/sky2.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "The whole sky of autumn: orange grey, straw. Very calm wash, light in the middle, so that lines and pictures can stand in front of it. No sun, no ground. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "land2",
+   "file": "assets/land2.png",
+   "size": [
+    1600,
+    330
+   ],
+   "prompt": "The hill at the lower edge of the picture, autumn: orange grey, straw: high at the left, where a child stands, dropping to a low valley, a second hill behind. Transparent above. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "aman-wait2",
+   "file": "assets/aman-wait2.png",
+   "size": [
+    300,
+    500
+   ],
+   "prompt": "Aman, a child of about eight with short dark hair, seen from the right side, clothes of autumn: orange grey, straw. Holds the string loosely in both hands and listens, looking up. Whole figure, feet at the lower edge, hand always at the same place. Only this object, no people, no scenery."
+  },
+  {
+   "name": "aman-pull2",
+   "file": "assets/aman-pull2.png",
+   "size": [
+    300,
+    500
+   ],
+   "prompt": "Aman, a child of about eight with short dark hair, seen from the right side, clothes of autumn: orange grey, straw. Leans back and pulls the string with the right arm, humming with a small round mouth. Whole figure, feet at the lower edge, hand always at the same place. Only this object, no people, no scenery."
+  },
+  {
+   "name": "aman-glad2",
+   "file": "assets/aman-glad2.png",
+   "size": [
+    300,
+    500
+   ],
+   "prompt": "Aman, a child of about eight with short dark hair, seen from the right side, clothes of autumn: orange grey, straw. Laughs with closed eyes, one arm up. Whole figure, feet at the lower edge, hand always at the same place. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sky3",
+   "file": "assets/sky3.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "The whole sky of winter: white, blue grey, pale rose. Very calm wash, light in the middle, so that lines and pictures can stand in front of it. No sun, no ground. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "land3",
+   "file": "assets/land3.png",
+   "size": [
+    1600,
+    330
+   ],
+   "prompt": "The hill at the lower edge of the picture, winter: white, blue grey, pale rose: high at the left, where a child stands, dropping to a low valley, a second hill behind. Transparent above. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "aman-wait3",
+   "file": "assets/aman-wait3.png",
+   "size": [
+    300,
+    500
+   ],
+   "prompt": "Aman, a child of about eight with short dark hair, seen from the right side, clothes of winter: white, blue grey, pale rose. Holds the string loosely in both hands and listens, looking up. Whole figure, feet at the lower edge, hand always at the same place. Only this object, no people, no scenery."
+  },
+  {
+   "name": "aman-pull3",
+   "file": "assets/aman-pull3.png",
+   "size": [
+    300,
+    500
+   ],
+   "prompt": "Aman, a child of about eight with short dark hair, seen from the right side, clothes of winter: white, blue grey, pale rose. Leans back and pulls the string with the right arm, humming with a small round mouth. Whole figure, feet at the lower edge, hand always at the same place. Only this object, no people, no scenery."
+  },
+  {
+   "name": "aman-glad3",
+   "file": "assets/aman-glad3.png",
+   "size": [
+    300,
+    500
+   ],
+   "prompt": "Aman, a child of about eight with short dark hair, seen from the right side, clothes of winter: white, blue grey, pale rose. Laughs with closed eyes, one arm up. Whole figure, feet at the lower edge, hand always at the same place. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k-paper",
+   "file": "assets/k-paper.png",
+   "size": [
+    380,
+    300
+   ],
+   "prompt": "Kite: a plain diamond folded from an old newspaper, one corner red (grey strokes instead of letters). Seen from the front, colours that no season has, so that it is always the most visible thing. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k-swallow",
+   "file": "assets/k-swallow.png",
+   "size": [
+    380,
+    300
+   ],
+   "prompt": "Kite: a dark blue paper swallow with wide wings. Seen from the front, colours that no season has, so that it is always the most visible thing. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k-carp",
+   "file": "assets/k-carp.png",
+   "size": [
+    380,
+    300
+   ],
+   "prompt": "Kite: a red paper carp with big scales and a round eye. Seen from the front, colours that no season has, so that it is always the most visible thing. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k-dragonfly",
+   "file": "assets/k-dragonfly.png",
+   "size": [
+    380,
+    300
+   ],
+   "prompt": "Kite: a thin rose dragonfly with four clear wings. Seen from the front, colours that no season has, so that it is always the most visible thing. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k-lantern",
+   "file": "assets/k-lantern.png",
+   "size": [
+    380,
+    300
+   ],
+   "prompt": "Kite: a round orange paper lantern, lit from inside. Seen from the front, colours that no season has, so that it is always the most visible thing. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k-centipede",
+   "file": "assets/k-centipede.png",
+   "size": [
+    380,
+    300
+   ],
+   "prompt": "Kite: a row of seven small round discs in seven colours. Seen from the front, colours that no season has, so that it is always the most visible thing. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k-eagle",
+   "file": "assets/k-eagle.png",
+   "size": [
+    380,
+    300
+   ],
+   "prompt": "Kite: a brown eagle with spread wings and a white head. Seen from the front, colours that no season has, so that it is always the most visible thing. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k-moon",
+   "file": "assets/k-moon.png",
+   "size": [
+    380,
+    300
+   ],
+   "prompt": "Kite: a yellow crescent moon with a sleeping face and a little blue bell. Seen from the front, colours that no season has, so that it is always the most visible thing. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-slope-0",
+   "file": "assets/p-slope-0.png",
+   "size": [
+    840,
+    380
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"slope\", part 1); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-slope-1",
+   "file": "assets/p-slope-1.png",
+   "size": [
+    880,
+    340
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"slope\", part 2); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-slope-2",
+   "file": "assets/p-slope-2.png",
+   "size": [
+    760,
+    300
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"slope\", part 3); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "p-slope-3",
+   "file": "assets/p-slope-3.png",
+   "size": [
+    340,
+    340
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"slope\", part 4); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-slope-4",
+   "file": "assets/p-slope-4.png",
+   "size": [
+    260,
+    340
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"slope\", part 5); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-slope-5",
+   "file": "assets/p-slope-5.png",
+   "size": [
+    480,
+    220
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"slope\", part 6); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-quilt-0",
+   "file": "assets/p-quilt-0.png",
+   "size": [
+    360,
+    460
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"quilt\", part 1); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-quilt-1",
+   "file": "assets/p-quilt-1.png",
+   "size": [
+    360,
+    420
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"quilt\", part 2); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-quilt-2",
+   "file": "assets/p-quilt-2.png",
+   "size": [
+    360,
+    480
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"quilt\", part 3); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-quilt-3",
+   "file": "assets/p-quilt-3.png",
+   "size": [
+    360,
+    400
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"quilt\", part 4); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-quilt-4",
+   "file": "assets/p-quilt-4.png",
+   "size": [
+    340,
+    460
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"quilt\", part 5); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-quilt-5",
+   "file": "assets/p-quilt-5.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"quilt\", part 6); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-brook-0",
+   "file": "assets/p-brook-0.png",
+   "size": [
+    840,
+    220
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"brook\", part 1); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-brook-1",
+   "file": "assets/p-brook-1.png",
+   "size": [
+    960,
+    240
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"brook\", part 2); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-brook-2",
+   "file": "assets/p-brook-2.png",
+   "size": [
+    1120,
+    260
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"brook\", part 3); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-brook-3",
+   "file": "assets/p-brook-3.png",
+   "size": [
+    1120,
+    260
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"brook\", part 4); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-brook-4",
+   "file": "assets/p-brook-4.png",
+   "size": [
+    1360,
+    300
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"brook\", part 5); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-brook-5",
+   "file": "assets/p-brook-5.png",
+   "size": [
+    300,
+    380
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"brook\", part 6); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-school-0",
+   "file": "assets/p-school-0.png",
+   "size": [
+    360,
+    380
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"school\", part 1); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-school-1",
+   "file": "assets/p-school-1.png",
+   "size": [
+    360,
+    380
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"school\", part 2); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-school-2",
+   "file": "assets/p-school-2.png",
+   "size": [
+    360,
+    380
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"school\", part 3); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-school-3",
+   "file": "assets/p-school-3.png",
+   "size": [
+    360,
+    380
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"school\", part 4); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-school-4",
+   "file": "assets/p-school-4.png",
+   "size": [
+    360,
+    380
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"school\", part 5); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-school-5",
+   "file": "assets/p-school-5.png",
+   "size": [
+    360,
+    380
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"school\", part 6); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-school-6",
+   "file": "assets/p-school-6.png",
+   "size": [
+    360,
+    380
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"school\", part 7); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-school-7",
+   "file": "assets/p-school-7.png",
+   "size": [
+    360,
+    380
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"school\", part 8); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-paddy-0",
+   "file": "assets/p-paddy-0.png",
+   "size": [
+    920,
+    184
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"paddy\", part 1); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-paddy-1",
+   "file": "assets/p-paddy-1.png",
+   "size": [
+    1048,
+    184
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"paddy\", part 2); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-paddy-2",
+   "file": "assets/p-paddy-2.png",
+   "size": [
+    1176,
+    184
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"paddy\", part 3); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-paddy-3",
+   "file": "assets/p-paddy-3.png",
+   "size": [
+    1304,
+    184
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"paddy\", part 4); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-paddy-4",
+   "file": "assets/p-paddy-4.png",
+   "size": [
+    1432,
+    184
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"paddy\", part 5); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-paddy-5",
+   "file": "assets/p-paddy-5.png",
+   "size": [
+    1560,
+    184
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"paddy\", part 6); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-paddy-6",
+   "file": "assets/p-paddy-6.png",
+   "size": [
+    1688,
+    184
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"paddy\", part 7); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-paddy-7",
+   "file": "assets/p-paddy-7.png",
+   "size": [
+    1816,
+    184
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"paddy\", part 8); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-frogs-0",
+   "file": "assets/p-frogs-0.png",
+   "size": [
+    420,
+    320
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"frogs\", part 1); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-frogs-1",
+   "file": "assets/p-frogs-1.png",
+   "size": [
+    420,
+    320
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"frogs\", part 2); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-frogs-2",
+   "file": "assets/p-frogs-2.png",
+   "size": [
+    420,
+    320
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"frogs\", part 3); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-frogs-3",
+   "file": "assets/p-frogs-3.png",
+   "size": [
+    420,
+    320
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"frogs\", part 4); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-frogs-4",
+   "file": "assets/p-frogs-4.png",
+   "size": [
+    420,
+    320
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"frogs\", part 5); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-frogs-5",
+   "file": "assets/p-frogs-5.png",
+   "size": [
+    420,
+    320
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"frogs\", part 6); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-frogs-6",
+   "file": "assets/p-frogs-6.png",
+   "size": [
+    420,
+    320
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"frogs\", part 7); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-frogs-7",
+   "file": "assets/p-frogs-7.png",
+   "size": [
+    420,
+    320
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"frogs\", part 8); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-well-0",
+   "file": "assets/p-well-0.png",
+   "size": [
+    600,
+    600
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"well\", part 1); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-well-1",
+   "file": "assets/p-well-1.png",
+   "size": [
+    300,
+    360
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"well\", part 2); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-well-2",
+   "file": "assets/p-well-2.png",
+   "size": [
+    300,
+    360
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"well\", part 3); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-well-3",
+   "file": "assets/p-well-3.png",
+   "size": [
+    560,
+    400
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"well\", part 4); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-well-4",
+   "file": "assets/p-well-4.png",
+   "size": [
+    500,
+    260
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"well\", part 5); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-well-5",
+   "file": "assets/p-well-5.png",
+   "size": [
+    1280,
+    200
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"well\", part 6); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-well-6",
+   "file": "assets/p-well-6.png",
+   "size": [
+    380,
+    420
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"well\", part 7); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-well-7",
+   "file": "assets/p-well-7.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"well\", part 8); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-peaks-0",
+   "file": "assets/p-peaks-0.png",
+   "size": [
+    920,
+    720
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"peaks\", part 1); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-peaks-1",
+   "file": "assets/p-peaks-1.png",
+   "size": [
+    960,
+    680
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"peaks\", part 2); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-peaks-2",
+   "file": "assets/p-peaks-2.png",
+   "size": [
+    600,
+    180
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"peaks\", part 3); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-peaks-3",
+   "file": "assets/p-peaks-3.png",
+   "size": [
+    640,
+    180
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"peaks\", part 4); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-peaks-4",
+   "file": "assets/p-peaks-4.png",
+   "size": [
+    240,
+    300
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"peaks\", part 5); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-peaks-5",
+   "file": "assets/p-peaks-5.png",
+   "size": [
+    300,
+    220
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"peaks\", part 6); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-peaks-6",
+   "file": "assets/p-peaks-6.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"peaks\", part 7); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-peaks-7",
+   "file": "assets/p-peaks-7.png",
+   "size": [
+    1520,
+    220
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"peaks\", part 8); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-persimmon-0",
+   "file": "assets/p-persimmon-0.png",
+   "size": [
+    300,
+    840
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"persimmon\", part 1); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-persimmon-1",
+   "file": "assets/p-persimmon-1.png",
+   "size": [
+    660,
+    360
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"persimmon\", part 2); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-persimmon-2",
+   "file": "assets/p-persimmon-2.png",
+   "size": [
+    680,
+    380
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"persimmon\", part 3); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-persimmon-3",
+   "file": "assets/p-persimmon-3.png",
+   "size": [
+    400,
+    300
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"persimmon\", part 4); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-persimmon-4",
+   "file": "assets/p-persimmon-4.png",
+   "size": [
+    400,
+    300
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"persimmon\", part 5); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-persimmon-5",
+   "file": "assets/p-persimmon-5.png",
+   "size": [
+    400,
+    300
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"persimmon\", part 6); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-persimmon-6",
+   "file": "assets/p-persimmon-6.png",
+   "size": [
+    400,
+    300
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"persimmon\", part 7); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-persimmon-7",
+   "file": "assets/p-persimmon-7.png",
+   "size": [
+    1600,
+    300
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"persimmon\", part 8); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-reel-0",
+   "file": "assets/p-reel-0.png",
+   "size": [
+    920,
+    340
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"reel\", part 1); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-reel-1",
+   "file": "assets/p-reel-1.png",
+   "size": [
+    660,
+    180
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"reel\", part 2); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-reel-2",
+   "file": "assets/p-reel-2.png",
+   "size": [
+    700,
+    180
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"reel\", part 3); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-reel-3",
+   "file": "assets/p-reel-3.png",
+   "size": [
+    680,
+    180
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"reel\", part 4); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-reel-4",
+   "file": "assets/p-reel-4.png",
+   "size": [
+    700,
+    180
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"reel\", part 5); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-reel-5",
+   "file": "assets/p-reel-5.png",
+   "size": [
+    960,
+    360
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"reel\", part 6); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-reel-6",
+   "file": "assets/p-reel-6.png",
+   "size": [
+    340,
+    380
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"reel\", part 7); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-reel-7",
+   "file": "assets/p-reel-7.png",
+   "size": [
+    520,
+    220
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"reel\", part 8); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-geese-0",
+   "file": "assets/p-geese-0.png",
+   "size": [
+    340,
+    260
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"geese\", part 1); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-geese-1",
+   "file": "assets/p-geese-1.png",
+   "size": [
+    340,
+    260
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"geese\", part 2); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-geese-2",
+   "file": "assets/p-geese-2.png",
+   "size": [
+    340,
+    260
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"geese\", part 3); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-geese-3",
+   "file": "assets/p-geese-3.png",
+   "size": [
+    340,
+    260
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"geese\", part 4); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-geese-4",
+   "file": "assets/p-geese-4.png",
+   "size": [
+    340,
+    260
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"geese\", part 5); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-geese-5",
+   "file": "assets/p-geese-5.png",
+   "size": [
+    340,
+    260
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"geese\", part 6); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-geese-6",
+   "file": "assets/p-geese-6.png",
+   "size": [
+    340,
+    260
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"geese\", part 7); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-geese-7",
+   "file": "assets/p-geese-7.png",
+   "size": [
+    340,
+    260
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"geese\", part 8); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-steps-0",
+   "file": "assets/p-steps-0.png",
+   "size": [
+    460,
+    180
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"steps\", part 1); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-steps-1",
+   "file": "assets/p-steps-1.png",
+   "size": [
+    460,
+    180
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"steps\", part 2); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-steps-2",
+   "file": "assets/p-steps-2.png",
+   "size": [
+    460,
+    180
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"steps\", part 3); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-steps-3",
+   "file": "assets/p-steps-3.png",
+   "size": [
+    460,
+    180
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"steps\", part 4); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-steps-4",
+   "file": "assets/p-steps-4.png",
+   "size": [
+    460,
+    180
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"steps\", part 5); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-steps-5",
+   "file": "assets/p-steps-5.png",
+   "size": [
+    460,
+    180
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"steps\", part 6); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-steps-6",
+   "file": "assets/p-steps-6.png",
+   "size": [
+    460,
+    180
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"steps\", part 7); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-steps-7",
+   "file": "assets/p-steps-7.png",
+   "size": [
+    440,
+    380
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"steps\", part 8); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-snow-0",
+   "file": "assets/p-snow-0.png",
+   "size": [
+    480,
+    400
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"snow\", part 1); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-snow-1",
+   "file": "assets/p-snow-1.png",
+   "size": [
+    460,
+    380
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"snow\", part 2); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-snow-2",
+   "file": "assets/p-snow-2.png",
+   "size": [
+    500,
+    420
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"snow\", part 3); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-snow-3",
+   "file": "assets/p-snow-3.png",
+   "size": [
+    460,
+    380
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"snow\", part 4); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-snow-4",
+   "file": "assets/p-snow-4.png",
+   "size": [
+    460,
+    380
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"snow\", part 5); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-snow-5",
+   "file": "assets/p-snow-5.png",
+   "size": [
+    340,
+    400
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"snow\", part 6); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-snow-6",
+   "file": "assets/p-snow-6.png",
+   "size": [
+    320,
+    380
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"snow\", part 7); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-snow-7",
+   "file": "assets/p-snow-7.png",
+   "size": [
+    600,
+    240
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"snow\", part 8); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-pair-0",
+   "file": "assets/p-pair-0.png",
+   "size": [
+    1720,
+    320
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"pair\", part 1); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-pair-1",
+   "file": "assets/p-pair-1.png",
+   "size": [
+    420,
+    540
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"pair\", part 2); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-pair-2",
+   "file": "assets/p-pair-2.png",
+   "size": [
+    420,
+    540
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"pair\", part 3); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-pair-3",
+   "file": "assets/p-pair-3.png",
+   "size": [
+    400,
+    180
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"pair\", part 4); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-pair-4",
+   "file": "assets/p-pair-4.png",
+   "size": [
+    400,
+    180
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"pair\", part 5); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-pair-5",
+   "file": "assets/p-pair-5.png",
+   "size": [
+    360,
+    400
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"pair\", part 6); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-pair-6",
+   "file": "assets/p-pair-6.png",
+   "size": [
+    360,
+    400
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"pair\", part 7); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-pair-7",
+   "file": "assets/p-pair-7.png",
+   "size": [
+    300,
+    380
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"pair\", part 8); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-pair-8",
+   "file": "assets/p-pair-8.png",
+   "size": [
+    300,
+    380
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"pair\", part 9); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-pair-9",
+   "file": "assets/p-pair-9.png",
+   "size": [
+    600,
+    240
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"pair\", part 10); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-villages-0",
+   "file": "assets/p-villages-0.png",
+   "size": [
+    1800,
+    300
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"villages\", part 1); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-villages-1",
+   "file": "assets/p-villages-1.png",
+   "size": [
+    420,
+    660
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"villages\", part 2); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-villages-2",
+   "file": "assets/p-villages-2.png",
+   "size": [
+    420,
+    680
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"villages\", part 3); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-villages-3",
+   "file": "assets/p-villages-3.png",
+   "size": [
+    420,
+    660
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"villages\", part 4); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-villages-4",
+   "file": "assets/p-villages-4.png",
+   "size": [
+    440,
+    680
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"villages\", part 5); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-villages-5",
+   "file": "assets/p-villages-5.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"villages\", part 6); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-villages-6",
+   "file": "assets/p-villages-6.png",
+   "size": [
+    600,
+    160
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"villages\", part 7); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-villages-7",
+   "file": "assets/p-villages-7.png",
+   "size": [
+    600,
+    160
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"villages\", part 8); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-villages-8",
+   "file": "assets/p-villages-8.png",
+   "size": [
+    480,
+    200
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"villages\", part 9); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-villages-9",
+   "file": "assets/p-villages-9.png",
+   "size": [
+    300,
+    220
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"villages\", part 10); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-thaw-0",
+   "file": "assets/p-thaw-0.png",
+   "size": [
+    800,
+    560
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"thaw\", part 1); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-thaw-1",
+   "file": "assets/p-thaw-1.png",
+   "size": [
+    840,
+    540
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"thaw\", part 2); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-thaw-2",
+   "file": "assets/p-thaw-2.png",
+   "size": [
+    1040,
+    400
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"thaw\", part 3); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-thaw-3",
+   "file": "assets/p-thaw-3.png",
+   "size": [
+    1080,
+    400
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"thaw\", part 4); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-thaw-4",
+   "file": "assets/p-thaw-4.png",
+   "size": [
+    1280,
+    220
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"thaw\", part 5); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-thaw-5",
+   "file": "assets/p-thaw-5.png",
+   "size": [
+    340,
+    280
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"thaw\", part 6); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-thaw-6",
+   "file": "assets/p-thaw-6.png",
+   "size": [
+    320,
+    380
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"thaw\", part 7); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-thaw-7",
+   "file": "assets/p-thaw-7.png",
+   "size": [
+    1600,
+    180
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"thaw\", part 8); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-thaw-8",
+   "file": "assets/p-thaw-8.png",
+   "size": [
+    280,
+    440
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"thaw\", part 9); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-thaw-9",
+   "file": "assets/p-thaw-9.png",
+   "size": [
+    340,
+    340
+   ],
+   "prompt": "A part of the picture that a song paints into the sky (song \"thaw\", part 10); same motif, size and place as the painted placeholder in art.ts, see PICTURES there. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1200,
+    900
+   ],
+   "prompt": "A child stands small on a green hill at the lower left and holds a string that rises across the whole picture to a red and paper white diamond kite. The red line that the kite has flown goes up and down through the sky like a melody and turns into the outline of hills, a tree and a sun. Watercolour and pencil, pale spring colours, much air. No text."
+  }
+ ]
+}

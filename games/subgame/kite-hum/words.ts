@@ -1,0 +1,41 @@
+// Everything that is said, in three languages, each written on its own.
+import type { KiteId, TailId } from './rules';
+
+export type Lang = 'en' | 'ja' | 'zh';
+export type Line = Record<Lang, string>;
+const l = (en: string, ja: string, zh: string): Line => ({ en: en, ja: ja, zh: zh });
+
+export const WORDS: Record<string, Line> = {
+  title: l('A Tune for a Kite', '凧のハミング', '风筝会哼歌'), tagline: l('The wind hums a line. Pull the string and hum it back.', '風がひとふし。糸を引いて、返してあげて。', '风哼一句，你用线拉回去一句。'),
+  start: l('Let it up', '揚げる', '放上去'), songs: l('Sixteen songs', '十六の歌', '十六首歌'), kites: l('Kites and tails', '凧としっぽ', '风筝和尾巴'), write: l('Write a song', '歌をかく', '写一首'), evening: l('Evening wind', '夕方の風', '傍晚的风'),
+  listen: l('Listen', '聞いて', '先听'), turn: l('Your turn', 'どうぞ', '该你了'), hold: l('Hold and move up or down', '押したまま、上へ下へ', '按住，上下拖'),
+  breath: l('Let go. The string needs a breath', '指をはなして、糸もひと息', '松松手，线也要喘口气'), ring: l('Draw a small ring on long notes', '長い音で小さくくるり', '长音上可以画个小圈'), slide: l('Slide all the way without a step', '段をつけずに、すうっと', '一路滑过去，别停'),
+  heavy: l('The summer kite is heavy. Start a little early', '夏の凧は重い。すこし早めに', '夏天的风筝重，早一点动手'), leap: l('Big leaps. Let the hand jump', '大きくとぶ。手もとんで', '一下跳得很远，手也要跳'), two: l('Two lines, then two of yours', 'ふたふし聞いて、ふたふし返す', '听两句，再飞两句'), other: l('Someone sings along. Stay with yours', '向こうの声につられないで', '那边有人唱别的，别被带跑'),
+  half: l('The rest is yours', 'つづきは、おまかせ', '后半句你来接'), backward: l('The same line, backwards', '今のふしを、逆から', '把刚才那句倒着飞'), up: l('The same, one higher', '同じふしを、ひとつ高く', '同一句，高一格'), geese: l('Geese up high. Stay below them', '雁が通る。高く上がらないで', '雁群过来了，别飞太高'), shadow: l('Only its shadow shows. Listen', '見えるのは影だけ。耳で', '只看得见影子，用耳朵飞'), pair: l('Two kites. Left hand, right hand', '凧がふたつ。左手と右手で', '两只风筝，左手一只右手一只'), pairOne: l('Move sideways to spread the second kite', '左右に動かすと、二つ目が離れる', '左右移动，第二只会离远离近'), known: l('No wind now. You know this one', 'もう風は歌わない。おぼえているね', '风不哼了，这首你会的'), mixed: l('Bits of everything you know', '知っているふしが、まざっている', '以前的句子都混在里面'),
+  end: l('Hum as long as you like', 'すきなだけ、どうぞ', '想哼多久就哼多久'), closed: l('It fits', 'ぴったり', '合上了'), open: l('A line of your own', '自分のふし', '自己的飞法'),
+  again: l('Fly it again', 'もう一度揚げる', '再放一次'), next: l('Next song', '次の歌', '下一首'), back: l('Back', '戻る', '回去'), go: l('Go on', 'つづける', '接着飞'), pause: l('The string is tied to a stone', '糸を石に結んだ', '线先拴在石头上'), leave: l('Take it down', 'おろす', '收下来'),
+  hear: l('Only listen', '聞くだけ', '只听'), fly: l('Fly', '飛ばす', '飞'), stars: l('# stars', '星 #', '# 颗星'), need: l('Opens with # stars', '星 # でひらく', '# 颗星打开'), lines: l('# of @ lines fit', '@ふしのうち # がぴったり', '@ 句合上了 # 句'), paper: l('# sheets', '紙 #枚', '# 张纸'), steps: l('Show the steps', '段を見せる', '标出音高'), hide: l('Hide the steps', '段をかくす', '不标音高'),
+  fold: l('Make it for #', '#枚でつくる', '# 张纸糊一只'), use: l('Take this one', 'これにする', '用这只'), used: l('In hand', '手もと', '正用着'), off: l('Without a tail', 'しっぽなし', '不要尾巴'), tails: l('Tails', 'しっぽ', '尾巴'),
+  draw: l('Draw across the squares, one line at a time', 'ます目をなぞって、ひとふしずつ', '在格子上划过去，一次一句'), line: l('Line #', '#ふし目', '第 # 句'), add: l('One more line', 'ふしを足す', '加一句'), drop: l('Take this line out', 'このふしを消す', '去掉这句'), try: l('Hear it', '聞いてみる', '听一听'), send: l('Song letters', '歌の文字', '短码'), speed: l('Pace', 'はやさ', '快慢'), season: l('Season', '季節', '季节'), enter: l('A friend\'s letters', '友だちの文字', '朋友的短码'), wrong: l('These letters are no song', '歌になっていない', '这不是一首歌'), top: l('Too long at the very top. Nobody could fly it', '高いところが長すぎる。だれも飛べない', '最高处停太久了，没人飞得动'), few: l('Four lines at least', '四ふしは、ほしい', '至少要四句'), pass: l('Add your lines and send it on', 'つづきを足して、また送る', '接着写几句，再寄回去'), fast: l('# notes a second', '一秒に#音', '最快每秒 # 个音'), first: l('Fly to spring once more to write your own', '春までたどりついたら、歌がかける', '飞到开春，就能自己写'),
+  evenNote: l('Nothing to follow. Just hum', 'なにもまねしなくていい', '什么也不用照着，随便哼'), done: l('From one spring to the next, and every song still up there', '春から春まで。歌はぜんぶ、空に残っている', '从春到春，歌都还留在天上'),
+};
+export const SEASON: Line[] = [l('Spring', '春', '春'), l('Summer', '夏', '夏'), l('Autumn', '秋', '秋'), l('Winter', '冬', '冬')];
+export const SONG: Line[] = [
+  l('Grass slope', '草の坂', '草坡'), l('Airing the quilts', 'ふとん日和', '晒被子'), l('The brook is up', '小川が増えた', '小河涨水'), l('Home from school', '学校の帰り', '放学路'), l('Young rice', '早苗', '稻苗'), l('Frogs in council', '蛙の寄り合い', '青蛙开会'), l('Fetching water', '水くみ', '打水'), l('The hill across', '向かいの山', '对山'),
+  l('Persimmons turn', '柿の色', '柿子红'), l('Winding in', '糸をまく', '收线'), l('Geese go over', '雁わたる', '雁过'), l('Climbing', '石段', '登高'), l('First snow', '初雪', '第一场雪'), l('Two kites', 'ふたつの凧', '两只风筝'), l('Four villages sing', '四つの村の歌', '四村合唱'), l('Wind of the thaw', '雪どけの風', '开春的风'),
+];
+export const KITE: Record<KiteId, { name: Line; text: Line }> = {
+  paper: { name: l('Old newspaper', '古新聞', '旧报纸'), text: l('In the middle of everything.', 'なんでも、ほどほど。', '样样居中。') }, swallow: { name: l('Swallow', 'つばめ', '燕子'), text: l('Quick to follow, quick to go too far.', 'すぐついてくる。行きすぎもする。', '跟手快，也容易过头。') }, carp: { name: l('Carp', '鯉', '鲤鱼'), text: l('Slow to come, steady once there.', 'ゆっくり来て、ぴたりと止まる。', '来得慢，停得稳，适合长音。') }, dragonfly: { name: l('Dragonfly', 'とんぼ', '蜻蜓'), text: l('Leans to the right note from further away.', '正しい音へ、遠くからでも寄っていく。', '离得远一点，也会自己靠过去。') },
+  lantern: { name: l('Lantern', '灯籠', '灯笼'), text: l('Heights cost the string less.', '高いところでも、糸が楽。', '在高处不那么费线。') }, centipede: { name: l('Centipede', 'むかで', '蜈蚣'), text: l('All its joints hum on a slide. Two more sheets for each.', 'すべる音で、ふしぶしが鳴る。紙が2枚増える。', '滑音时节节都哼，多得 2 张纸。') }, eagle: { name: l('Eagle', '鷲', '老鹰'), text: l('Great leaps in one go. Restless on slow songs.', '大きくひととび。遅い歌では落ちつかない。', '大跳一步到位，慢歌里会晃。') }, moon: { name: l('Moon', '月', '月亮'), text: l('Its rings may be larger.', '輪を大きくかいていい。', '圈可以画得大一点。') },
+};
+export const TAIL: Record<TailId, { name: Line; text: Line }> = {
+  ribbon: { name: l('Red ribbon', '赤い布', '红布条'), text: l('Bends the way you have just flown.', 'いま飛んだとおりに、しなる。', '弯成你刚才飞过的样子。') }, rings: { name: l('Paper rings', '紙の輪', '纸环'), text: l('Chimes when a line fits, higher each time in a row.', 'ぴったりで鳴る。つづくと高くなる。', '合上就响，连着合上越响越高。') }, whistle: { name: l('Bamboo whistle', '竹笛', '竹哨'), text: l('Whistles at a breath, and the string rests faster.', 'ひと息で鳴って、糸が早く休まる。', '换气时吹一声，线歇得快。') }, feather: { name: l('Feather', '羽', '羽毛'), text: l('Learns the line while the wind hums.', '風が歌うあいだに、先におぼえる。', '听的时候，它先学一遍。') }, bell: { name: l('Copper bell', '銅の鈴', '铜铃'), text: l('Silent on a long note, rings when you leave it.', '長い音にいれば静か。外れると鳴る。', '贴住长音就不响，偏了才响。') },
+};
+/** Aman, who holds the string, talks only between the songs. */
+export const AMAN: Line[] = [
+  l('I don\'t know the words. I don\'t think it has any.', '歌詞は知らない。たぶん、ないんだと思う。', '歌词我不知道，可能本来就没有。'), l('You went up where it goes down. I liked that one too.', '下がるところで上がったね。それもすき。', '该往下的地方你往上了，也挺好听。'), l('Somebody over there is humming ours.', '向こうの山で、だれかがうちの歌を歌ってる。', '那边有人在哼咱们的歌。'),
+  l('The string was warm just now. Did you feel it?', 'いま、糸があったかかった。わかった？', '刚才线是热的，你觉出来没有？'), l('Grandma says I hummed this before I could talk.', 'しゃべる前から、これを歌ってたんだって。', '奶奶说，我还不会说话就会哼这个。'), l('Leave it up there. The sky has room.', 'そのまま置いておこう。空は広いから。', '就留在上面吧，天那么大。'),
+];
+/** Names of songs of one's own are put together from two short lists, so that nobody has to watch over them. */
+export const NAME_A: Line[] = [l('Slow', 'ゆっくり', '慢慢的'), l('Blue', '青い', '蓝蓝的'), l('Early', '早起きの', '早起的'), l('Lost', 'まいごの', '迷路的'), l('Round', 'まるい', '圆圆的'), l('Salty', 'しおからい', '咸咸的'), l('Sleepy', 'ねむたい', '打盹的'), l('Crooked', 'まがった', '歪歪的'), l('Seven', '七つの', '七个'), l('Quiet', 'しずかな', '静静的'), l('Barefoot', 'はだしの', '光脚的'), l('Rainy', '雨の', '下雨的'), l('Golden', 'きんいろの', '金黄的'), l('Borrowed', '借りた', '借来的'), l('Second', '二度目の', '第二回的'), l('Far', '遠い', '远远的')];
+export const NAME_B: Line[] = [l('River', '川', '河'), l('Button', 'ボタン', '纽扣'), l('Window', '窓', '窗'), l('Pear', '梨', '梨'), l('Ladder', 'はしご', '梯子'), l('Cat', 'ねこ', '猫'), l('Letter', '手紙', '信'), l('Hat', '帽子', '帽子'), l('Train', '汽車', '火车'), l('Moon', '月', '月亮'), l('Kettle', 'やかん', '水壶'), l('Bridge', '橋', '桥'), l('Whale', 'くじら', '鲸鱼'), l('Pocket', 'ポケット', '口袋'), l('Snail', 'かたつむり', '蜗牛'), l('Sunday', '日曜日', '星期天')];
