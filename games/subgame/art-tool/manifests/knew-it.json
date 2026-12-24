@@ -1,0 +1,2392 @@
+{
+ "game": "knew-it",
+ "style": "A cheap two-drum print (risograph): three inks only, cobalt (#2a48c8), coral (#ff5d52) and yellow (#ffd12e) on cool white paper (#f3f6f2), pale tints made of round halftone dots, colours a little beside the dark blue pen outline (#1f2f8f), slightly uneven hand-drawn lines. No gradients, no soft shadows, no text, no letters, no logo, no border. Original design.",
+ "items": [
+  {
+   "name": "room",
+   "file": "assets/room.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A tea house room, tall picture: the upper 31 percent is a yellow wall with a fine coral dot screen and five small paper notes on the left, below it a plain coral table top seen from above, hardly any wood grain. Nobody there.",
+   "transparent": false
+  },
+  {
+   "name": "hall",
+   "file": "assets/hall.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "The same room with a pale blue wall and a window with a coral sun on the left.",
+   "transparent": false,
+   "ref": "room",
+   "refUse": "same"
+  },
+  {
+   "name": "page",
+   "file": "assets/page.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A sheet of squared school paper, a yellow band across the top, coral halftone dots at the bottom.",
+   "transparent": false
+  },
+  {
+   "name": "cloth",
+   "file": "assets/cloth.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A cobalt tablecloth with small white and yellow dots, filling the whole tall picture.",
+   "transparent": false
+  },
+  {
+   "name": "you",
+   "file": "assets/you.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "A round biscuit with three holes, yellow with coral dots, blue outline. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "they",
+   "file": "assets/they.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "A square cobalt biscuit with round corners and four white holes. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "cell",
+   "file": "assets/cell.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "A white square of a game board, thin blue pen outline. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "cell-b",
+   "file": "assets/cell-b.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "The same square with a fine blue dot screen. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "cell",
+   "refUse": "same"
+  },
+  {
+   "name": "gone",
+   "file": "assets/gone.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "A square rubbed out: only blue halftone dots. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "pick",
+   "file": "assets/pick.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "A thick coral square ring with round corners, empty inside. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "slip",
+   "file": "assets/slip.png",
+   "size": [
+    240,
+    192
+   ],
+   "prompt": "A small yellow slip of paper face down, one corner folded. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "mine",
+   "file": "assets/mine.png",
+   "size": [
+    240,
+    192
+   ],
+   "prompt": "The same slip face up in pink with a coral tick. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "slip",
+   "refUse": "same"
+  },
+  {
+   "name": "cross",
+   "file": "assets/cross.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "A coral pen cross. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "boom",
+   "file": "assets/boom.png",
+   "size": [
+    384,
+    384
+   ],
+   "prompt": "A yellow twelve-pointed burst with a coral dot screen in the middle. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "more",
+   "file": "assets/more.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "Three small paper slips, yellow and pink. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "rubber",
+   "file": "assets/rubber.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "A coral and pale blue rubber with crumbs. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "ask",
+   "file": "assets/ask.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "A yellow speech bubble with a question mark. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bun",
+   "file": "assets/bun.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "A white steamed tea cake with a coral spot. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "book",
+   "file": "assets/book.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "A cobalt ring notebook with a yellow label. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "left",
+   "file": "assets/left.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "A blue arrowhead to the left. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bars",
+   "file": "assets/bars.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "Two upright blue strokes, a pause sign. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lock",
+   "file": "assets/lock.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "A pale blue padlock. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tick",
+   "file": "assets/tick.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "A coral tick. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "dot",
+   "file": "assets/dot.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "A blue dot. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "pip-you",
+   "file": "assets/pip-you.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "An empty round token, white with blue outline. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "pip-they",
+   "file": "assets/pip-they.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "An empty square token, white with blue outline. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "finger",
+   "file": "assets/finger.png",
+   "size": [
+    216,
+    264
+   ],
+   "prompt": "A white hand with one finger up, coral cuff. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "pencil",
+   "file": "assets/pencil.png",
+   "size": [
+    144,
+    384
+   ],
+   "prompt": "A yellow pencil, point down. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "set-0",
+   "file": "assets/set-0.png",
+   "size": [
+    288,
+    336
+   ],
+   "prompt": "A round cobalt vase with coral and yellow flowers. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "set-1",
+   "file": "assets/set-1.png",
+   "size": [
+    288,
+    336
+   ],
+   "prompt": "A small table lamp with a coral shade and yellow dotted light. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "set-2",
+   "file": "assets/set-2.png",
+   "size": [
+    288,
+    336
+   ],
+   "prompt": "A yellow biscuit tin with coral dots and a blue lid. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "set-3",
+   "file": "assets/set-3.png",
+   "size": [
+    288,
+    336
+   ],
+   "prompt": "A small coral clay cat, lying, a tea ornament. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "f0-calm",
+   "file": "assets/f0-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a round-faced boy with a blue bowl cut, yellow shirt, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "f0-glad",
+   "file": "assets/f0-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f0-sour",
+   "file": "assets/f0-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f1-calm",
+   "file": "assets/f1-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of an old man, bald, big nose, a thin pointed pale blue beard, coral shirt, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f1-glad",
+   "file": "assets/f1-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f1-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f1-sour",
+   "file": "assets/f1-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f1-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f2-calm",
+   "file": "assets/f2-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a young apprentice with a small coral topknot, blue shirt with yellow dots, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f2-glad",
+   "file": "assets/f2-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f2-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f2-sour",
+   "file": "assets/f2-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f2-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f3-calm",
+   "file": "assets/f3-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a woman with a blue hair bun and round coral glasses, coral shirt, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f3-glad",
+   "file": "assets/f3-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f3-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f3-sour",
+   "file": "assets/f3-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f3-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f4-calm",
+   "file": "assets/f4-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a slim tailor with side-parted blue hair and a curled moustache, pale blue shirt, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f4-glad",
+   "file": "assets/f4-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f4-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f4-sour",
+   "file": "assets/f4-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f4-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f5-calm",
+   "file": "assets/f5-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a ferryman with a wide yellow straw hat and a full pale beard, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f5-glad",
+   "file": "assets/f5-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f5-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f5-sour",
+   "file": "assets/f5-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f5-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f6-calm",
+   "file": "assets/f6-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a girl with two coral pigtails, yellow shirt with blue dots, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f6-glad",
+   "file": "assets/f6-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f6-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f6-sour",
+   "file": "assets/f6-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f6-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f7-calm",
+   "file": "assets/f7-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a long-faced old storyteller with blue hair and a pointed beard, blue robe, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f7-glad",
+   "file": "assets/f7-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f7-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f7-sour",
+   "file": "assets/f7-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f7-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f8-calm",
+   "file": "assets/f8-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a broad young man with spiky blue hair, coral shirt, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f8-glad",
+   "file": "assets/f8-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f8-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f8-sour",
+   "file": "assets/f8-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f8-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f9-calm",
+   "file": "assets/f9-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a night watchman with a blue peaked cap and a moustache, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f9-glad",
+   "file": "assets/f9-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f9-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f9-sour",
+   "file": "assets/f9-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f9-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f10-calm",
+   "file": "assets/f10-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a stout cook with a high white hat and a white coat, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f10-glad",
+   "file": "assets/f10-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f10-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f10-sour",
+   "file": "assets/f10-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f10-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f11-calm",
+   "file": "assets/f11-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a puppeteer with very long blue hair and stern brows, coral shirt with blue dots, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f11-glad",
+   "file": "assets/f11-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f11-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f11-sour",
+   "file": "assets/f11-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f11-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f12-calm",
+   "file": "assets/f12-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of the same twin girl with pigtails in a coral shirt with blue dots, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f12-glad",
+   "file": "assets/f12-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f12-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f12-sour",
+   "file": "assets/f12-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f12-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f13-calm",
+   "file": "assets/f13-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a conjurer with a blue top hat, coral hair and a curled moustache, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f13-glad",
+   "file": "assets/f13-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f13-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f13-sour",
+   "file": "assets/f13-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f13-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f14-calm",
+   "file": "assets/f14-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of the lady of the house with wavy blue hair in a low bun, yellow earrings, blue dress with coral dots, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f14-glad",
+   "file": "assets/f14-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f14-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f14-sour",
+   "file": "assets/f14-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f14-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f100-calm",
+   "file": "assets/f100-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a stranger with a narrow face, bowl cut in cobalt, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f100-glad",
+   "file": "assets/f100-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f100-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f100-sour",
+   "file": "assets/f100-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f100-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f101-calm",
+   "file": "assets/f101-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a stranger with a broad face, spikes in cobalt, round glasses, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f101-glad",
+   "file": "assets/f101-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f101-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f101-sour",
+   "file": "assets/f101-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f101-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f102-calm",
+   "file": "assets/f102-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a stranger with a broad face, bowl cut in coral, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f102-glad",
+   "file": "assets/f102-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f102-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f102-sour",
+   "file": "assets/f102-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f102-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f103-calm",
+   "file": "assets/f103-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a stranger with a narrow face, hair bun in yellow, a straw hat, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f103-glad",
+   "file": "assets/f103-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f103-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f103-sour",
+   "file": "assets/f103-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f103-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f104-calm",
+   "file": "assets/f104-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a stranger with a broad face, curls in coral, a straw hat, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f104-glad",
+   "file": "assets/f104-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f104-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f104-sour",
+   "file": "assets/f104-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f104-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f105-calm",
+   "file": "assets/f105-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a stranger with a narrow face, pigtails in cobalt, a dotted headscarf, a curled moustache, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f105-glad",
+   "file": "assets/f105-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f105-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f105-sour",
+   "file": "assets/f105-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f105-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f106-calm",
+   "file": "assets/f106-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a stranger with a narrow face, bald with side hair in cobalt, a peaked cap, round glasses, earrings, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f106-glad",
+   "file": "assets/f106-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f106-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f106-sour",
+   "file": "assets/f106-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f106-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f107-calm",
+   "file": "assets/f107-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a stranger with a narrow face, side parting in cobalt, a top hat, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f107-glad",
+   "file": "assets/f107-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f107-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f107-sour",
+   "file": "assets/f107-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f107-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f108-calm",
+   "file": "assets/f108-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a stranger with a narrow face, hair bun in coral, a pointed beard, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f108-glad",
+   "file": "assets/f108-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f108-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f108-sour",
+   "file": "assets/f108-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f108-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f109-calm",
+   "file": "assets/f109-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a stranger with a narrow face, hair bun in pale blue, a straw hat, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f109-glad",
+   "file": "assets/f109-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f109-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f109-sour",
+   "file": "assets/f109-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f109-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f110-calm",
+   "file": "assets/f110-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a stranger with a broad face, bald with side hair in coral, a dotted headscarf, round glasses, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f110-glad",
+   "file": "assets/f110-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f110-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f110-sour",
+   "file": "assets/f110-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f110-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f111-calm",
+   "file": "assets/f111-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a stranger with a broad face, pigtails in cobalt, a top hat, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f111-glad",
+   "file": "assets/f111-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f111-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f111-sour",
+   "file": "assets/f111-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f111-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f112-calm",
+   "file": "assets/f112-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a stranger with a broad face, bowl cut in yellow, round glasses, earrings, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f112-glad",
+   "file": "assets/f112-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f112-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f112-sour",
+   "file": "assets/f112-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f112-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f113-calm",
+   "file": "assets/f113-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a stranger with a broad face, hair bun in yellow, a full beard, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f113-glad",
+   "file": "assets/f113-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f113-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f113-sour",
+   "file": "assets/f113-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f113-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f114-calm",
+   "file": "assets/f114-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a stranger with a narrow face, hair bun in coral, a top hat, round glasses, earrings, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f114-glad",
+   "file": "assets/f114-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f114-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f114-sour",
+   "file": "assets/f114-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f114-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f115-calm",
+   "file": "assets/f115-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a stranger with a broad face, hair bun in yellow, a peaked cap, a full beard, round glasses, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f115-glad",
+   "file": "assets/f115-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f115-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f115-sour",
+   "file": "assets/f115-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f115-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f116-calm",
+   "file": "assets/f116-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a stranger with a narrow face, curls in cobalt, a pointed beard, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f116-glad",
+   "file": "assets/f116-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f116-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f116-sour",
+   "file": "assets/f116-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f116-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f117-calm",
+   "file": "assets/f117-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a stranger with a narrow face, bald with side hair in cobalt, a pointed beard, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f117-glad",
+   "file": "assets/f117-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f117-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f117-sour",
+   "file": "assets/f117-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f117-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f118-calm",
+   "file": "assets/f118-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a stranger with a broad face, curls in cobalt, a peaked cap, a curled moustache, round glasses, earrings, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f118-glad",
+   "file": "assets/f118-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f118-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f118-sour",
+   "file": "assets/f118-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f118-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f119-calm",
+   "file": "assets/f119-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a stranger with a broad face, side parting in cobalt, a peaked cap, round glasses, earrings, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f119-glad",
+   "file": "assets/f119-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f119-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f119-sour",
+   "file": "assets/f119-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f119-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f120-calm",
+   "file": "assets/f120-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a stranger with a broad face, curls in coral, a pointed beard, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f120-glad",
+   "file": "assets/f120-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f120-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f120-sour",
+   "file": "assets/f120-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f120-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f121-calm",
+   "file": "assets/f121-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a stranger with a narrow face, long straight hair in pale blue, round glasses, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f121-glad",
+   "file": "assets/f121-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f121-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f121-sour",
+   "file": "assets/f121-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f121-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f122-calm",
+   "file": "assets/f122-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a stranger with a narrow face, pigtails in cobalt, a peaked cap, round glasses, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f122-glad",
+   "file": "assets/f122-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f122-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f122-sour",
+   "file": "assets/f122-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f122-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f123-calm",
+   "file": "assets/f123-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a stranger with a broad face, hair bun in yellow, round glasses, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f123-glad",
+   "file": "assets/f123-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f123-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f123-sour",
+   "file": "assets/f123-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f123-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f124-calm",
+   "file": "assets/f124-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a stranger with a broad face, side parting in cobalt, a curled moustache, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f124-glad",
+   "file": "assets/f124-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f124-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f124-sour",
+   "file": "assets/f124-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f124-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f125-calm",
+   "file": "assets/f125-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a stranger with a narrow face, topknot in cobalt, a curled moustache, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f125-glad",
+   "file": "assets/f125-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f125-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f125-sour",
+   "file": "assets/f125-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f125-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f126-calm",
+   "file": "assets/f126-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a stranger with a broad face, spikes in pale blue, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f126-glad",
+   "file": "assets/f126-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f126-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f126-sour",
+   "file": "assets/f126-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f126-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f127-calm",
+   "file": "assets/f127-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a stranger with a broad face, pigtails in pale blue, a cook hat, round glasses, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f127-glad",
+   "file": "assets/f127-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f127-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f127-sour",
+   "file": "assets/f127-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f127-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f128-calm",
+   "file": "assets/f128-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a stranger with a broad face, side parting in pale blue, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f128-glad",
+   "file": "assets/f128-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f128-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f128-sour",
+   "file": "assets/f128-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f128-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f129-calm",
+   "file": "assets/f129-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a stranger with a narrow face, bald with side hair in cobalt, a peaked cap, earrings, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f129-glad",
+   "file": "assets/f129-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f129-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f129-sour",
+   "file": "assets/f129-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f129-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f130-calm",
+   "file": "assets/f130-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a stranger with a narrow face, curls in cobalt, a dotted headscarf, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f130-glad",
+   "file": "assets/f130-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f130-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f130-sour",
+   "file": "assets/f130-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f130-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f131-calm",
+   "file": "assets/f131-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a stranger with a narrow face, bowl cut in cobalt, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f131-glad",
+   "file": "assets/f131-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f131-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f131-sour",
+   "file": "assets/f131-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f131-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f132-calm",
+   "file": "assets/f132-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a stranger with a narrow face, pigtails in pale blue, round glasses, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f132-glad",
+   "file": "assets/f132-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f132-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f132-sour",
+   "file": "assets/f132-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f132-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f133-calm",
+   "file": "assets/f133-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a stranger with a narrow face, wavy hair and low bun in pale blue, a curled moustache, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f133-glad",
+   "file": "assets/f133-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f133-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f133-sour",
+   "file": "assets/f133-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f133-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f134-calm",
+   "file": "assets/f134-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a stranger with a broad face, pigtails in cobalt, a top hat, a curled moustache, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f134-glad",
+   "file": "assets/f134-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f134-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f134-sour",
+   "file": "assets/f134-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f134-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f135-calm",
+   "file": "assets/f135-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a stranger with a narrow face, topknot in yellow, a pointed beard, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f135-glad",
+   "file": "assets/f135-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f135-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f135-sour",
+   "file": "assets/f135-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f135-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f136-calm",
+   "file": "assets/f136-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a stranger with a narrow face, pigtails in yellow, a cook hat, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f136-glad",
+   "file": "assets/f136-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f136-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f136-sour",
+   "file": "assets/f136-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f136-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f137-calm",
+   "file": "assets/f137-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a stranger with a narrow face, bald with side hair in pale blue, round glasses, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f137-glad",
+   "file": "assets/f137-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f137-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f137-sour",
+   "file": "assets/f137-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f137-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f138-calm",
+   "file": "assets/f138-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a stranger with a broad face, bowl cut in cobalt, round glasses, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f138-glad",
+   "file": "assets/f138-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f138-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f138-sour",
+   "file": "assets/f138-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f138-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f139-calm",
+   "file": "assets/f139-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a stranger with a narrow face, bald with side hair in cobalt, a peaked cap, a full beard, earrings, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f139-glad",
+   "file": "assets/f139-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f139-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f139-sour",
+   "file": "assets/f139-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f139-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f140-calm",
+   "file": "assets/f140-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a stranger with a broad face, long straight hair in coral, a peaked cap, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f140-glad",
+   "file": "assets/f140-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f140-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f140-sour",
+   "file": "assets/f140-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f140-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f141-calm",
+   "file": "assets/f141-calm.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "Head and shoulders of a stranger with a broad face, curls in coral, a curled moustache, earrings, from the front, friendly and unreadable. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f141-glad",
+   "file": "assets/f141-glad.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person laughing with delight, eyes shut. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f141-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "f141-sour",
+   "file": "assets/f141-sour.png",
+   "size": [
+    720,
+    816
+   ],
+   "prompt": "The same person caught out, eyes squeezed shut, one drop of sweat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f141-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "prompt": "Print in cobalt, coral and yellow: five tea house people behind a coral table, the boy in the middle laughs out loud with delight; on the white board in front of him a round biscuit has just turned into a square blue one inside a yellow burst, a pink slip of paper with a tick beside it."
+  }
+ ]
+}

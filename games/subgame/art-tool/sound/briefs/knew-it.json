@@ -1,0 +1,29 @@
+{
+ "title": "Knew You'd Go There",
+ "game": "A small board game in a tea house. Four in a row, but before every stone the other one writes down where it will go; guessed right, the stone changes sides. A sitting lasts two to six minutes.",
+ "player": "Someone with a cup of tea, alone or with one other person at the same phone, who enjoys being caught almost as much as catching.",
+ "mood": "A quiet afternoon with a grin in it. Everybody is polite and nobody can keep a straight face.",
+ "music": [
+  { "name": "evening", "seconds": 90, "what": "While playing. An afternoon in a tea house where nobody hurries: sparse, a little sly, with pauses in it, so that the breath before a slip is turned can be heard. Must bear an hour of thinking.", "zh": "下棋时" },
+  { "name": "lobby", "seconds": 60, "what": "Title, regulars, counter, portraits. The same room when it is full: livelier, friendly, people coming in.", "zh": "茶馆里" }
+ ],
+ "effects": [
+  { "name": "tap", "seconds": 0.08, "often": "every button, choosing a place", "what": "A finger on thick paper.", "zh": "按" },
+  { "name": "move", "seconds": 0.06, "often": "keys going from one to the next", "what": "The faintest tick of paper.", "zh": "换" },
+  { "name": "nope", "seconds": 0.15, "often": "too few cakes", "what": "A short friendly no.", "zh": "不行" },
+  { "name": "put", "seconds": 0.12, "often": "every stone", "what": "A hard biscuit set down on a wooden table.", "zh": "放饼干" },
+  { "name": "write", "seconds": 0.4, "often": "every slip", "what": "Three quick strokes of a pencil on paper.", "zh": "写纸条" },
+  { "name": "page", "seconds": 0.25, "often": "a slip turned over, the notebook", "what": "A small paper turned over in the air.", "zh": "翻开" },
+  { "name": "miss", "seconds": 0.35, "often": "a wrong slip", "what": "A shrug: so it was not there. Neither good nor bad.", "zh": "没猜中" },
+  { "name": "knew", "seconds": 0.6, "often": "the player guessed right", "what": "The small triumph of having seen through somebody. Bright, short, a little cheeky.", "zh": "猜中" },
+  { "name": "caught", "seconds": 0.5, "often": "the player was guessed", "what": "Caught in the act, and one has to laugh about it oneself. Never a punishment.", "zh": "被猜中" },
+  { "name": "laugh", "seconds": 0.5, "often": "the one across the table guessed right", "what": "A laugh that could not be held back, warm, not mocking.", "zh": "忍不住笑" },
+  { "name": "talk", "seconds": 0.3, "often": "an answer to a question", "what": "A murmured short answer without words.", "zh": "答一句" },
+  { "name": "rub", "seconds": 0.5, "often": "the rubber", "what": "A rubber going to and fro on paper, three times.", "zh": "橡皮" },
+  { "name": "buy", "seconds": 0.4, "often": "something from the counter", "what": "Small cakes pushed over a wooden counter.", "zh": "换东西" },
+  { "name": "row", "seconds": 1, "often": "a game won", "what": "One, two, three, four in a line, each a step higher.", "zh": "连成一排" },
+  { "name": "lostrow", "seconds": 1, "often": "a game lost", "what": "The same four steps from the other side of the table, a bit rueful.", "zh": "对面连成" },
+  { "name": "won", "seconds": 2, "often": "a sitting won, a portrait", "what": "The whole room nods. Content rather than loud.", "zh": "这一场赢了" },
+  { "name": "lost", "seconds": 1.6, "often": "a sitting lost", "what": "Fair enough, once more. Ends on an open note.", "zh": "这一场输了" }
+ ]
+}
