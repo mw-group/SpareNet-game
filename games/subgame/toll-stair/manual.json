@@ -1,0 +1,134 @@
+{
+  "en": {
+    "goal": "Go down ten landings and find what you left at the bottom. Every door takes one thing you know.",
+    "steps": [
+      "You carry up to ten things you know. Each can be used once; when all are used, all come back.",
+      "The number beside a figure is its next blow. Choose what to use against it.",
+      "After a fight the door takes one thing for good. Its weight goes to the neighbour you choose, so the few you keep grow heavy.",
+      "Bells pay for steps at the top. Each step gives strength, and most teach you something new."
+    ],
+    "controls": [
+      {
+        "input": "Press a thing and let go on it",
+        "does": "Use it (slide off to cancel)"
+      },
+      {
+        "input": "Hold it, or point at it",
+        "does": "See what it would do"
+      },
+      {
+        "input": "At a door: drag a thing in, then tap a neighbour",
+        "does": "Leave it, and say who takes its weight"
+      },
+      {
+        "input": "Arrows and Space, stick and A",
+        "does": "Choose and use"
+      },
+      {
+        "input": "Backspace / B",
+        "does": "Take it back out of the door"
+      },
+      {
+        "input": "R / Y",
+        "does": "Shuffle once, before the first move"
+      },
+      {
+        "input": "Esc / Start",
+        "does": "Rest; the trip waits for you"
+      }
+    ],
+    "tips": [
+      "Keep the guards for the big blows.",
+      "Think early about which one you want to keep at the very bottom.",
+      "A lost fight can be tried again once in every trip."
+    ]
+  },
+  "ja": {
+    "goal": "踊り場を十、降りる。扉ごとに、覚えたことをひとつ置いていく。底には、置いてきたものがある。",
+    "steps": [
+      "持っていける「できること」は十まで。一度使うと裏返り、全部使うと全部もどる。",
+      "相手の横の数は、次に来る一撃。それを見て、何を使うか選ぶ。",
+      "勝つと扉がひとつ受け取る。その重みは、となりのどちらかへ。残ったものほど重くなる。",
+      "鈴を集めて、上で段を敷く。段が増えると体力がつき、新しいことも覚える。"
+    ],
+    "controls": [
+      {
+        "input": "札を押して、その上で離す",
+        "does": "使う（外へずらすと取り消し）"
+      },
+      {
+        "input": "押したまま、またはマウスを重ねる",
+        "does": "どうなるか先に見える"
+      },
+      {
+        "input": "扉では札を引き入れ、となりを選ぶ",
+        "does": "置いていき、重みをゆずる"
+      },
+      {
+        "input": "矢印とスペース、スティックと A",
+        "does": "選ぶ、使う"
+      },
+      {
+        "input": "Backspace / B",
+        "does": "扉から取りもどす"
+      },
+      {
+        "input": "R / Y",
+        "does": "最初の一手の前に一度だけ並べ直す"
+      },
+      {
+        "input": "Esc / Start",
+        "does": "ひと休み。途中から続けられる"
+      }
+    ],
+    "tips": [
+      "守りは、大きな一撃のために取っておく。",
+      "底まで連れていくひとつを、早めに決めておく。",
+      "負けた踊り場は、一回の旅で一度だけやり直せる。"
+    ]
+  },
+  "zh": {
+    "goal": "往下走十层平台。每道门都要留下一样你会的本事。你丢下的东西，就在最底下。",
+    "steps": [
+      "最多带十样本事，每样用一次就翻过去，全用完了又全部回来。",
+      "对手旁边的数字，就是它下一下有多重。看着它，挑该用哪一样。",
+      "打赢以后，门要收走一样。它的分量归旁边那一样，剩得越少，每一样越重。",
+      "攒铃铛，回到上面铺台阶。多一级，就多些力气，也常常多学会一样。"
+    ],
+    "controls": [
+      {
+        "input": "按住一样，在它上面松手",
+        "does": "用它（滑开就不用）"
+      },
+      {
+        "input": "按着不放，或把鼠标移上去",
+        "does": "先看看会怎样"
+      },
+      {
+        "input": "到门前：把一样拖进去，再点旁边的",
+        "does": "留下它，分量给谁由你定"
+      },
+      {
+        "input": "方向键和空格，摇杆和 A",
+        "does": "挑选，使用"
+      },
+      {
+        "input": "退格 / B",
+        "does": "从门里拿回来"
+      },
+      {
+        "input": "R / Y",
+        "does": "动手以前可以重排一次"
+      },
+      {
+        "input": "Esc / Start",
+        "does": "歇一会儿，下次接着走"
+      }
+    ],
+    "tips": [
+      "挡的本事，留给最重的那一下。",
+      "早点想好，要带哪一样走到底。",
+      "每一趟里，输掉的那一层可以重来一次。"
+    ]
+  }
+}
