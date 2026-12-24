@@ -65,7 +65,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same tiny brass bell, shining with a warm glow; only this object."
+   "prompt": "The same tiny brass bell, shining with a warm glow; only this object.",
+   "ref": "bell",
+   "refUse": "same"
   },
   {
    "name": "basin",
@@ -197,7 +199,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same old woman laughing with closed eyes. Cut off straight at the lower edge."
+   "prompt": "The same old woman laughing with closed eyes. Cut off straight at the lower edge.",
+   "ref": "granny-calm",
+   "refUse": "same"
   },
   {
    "name": "kid-calm",
@@ -219,7 +223,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same boy laughing, holding up a soap bubble with one hand. Cut off straight at the lower edge."
+   "prompt": "The same boy laughing, holding up a soap bubble with one hand. Cut off straight at the lower edge.",
+   "ref": "kid-calm",
+   "refUse": "same"
   },
   {
    "name": "gecko",
@@ -241,7 +247,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same gecko in the same pose with closed eyes; only the animal."
+   "prompt": "The same gecko in the same pose with closed eyes; only the animal.",
+   "ref": "gecko",
+   "refUse": "same"
   },
   {
    "name": "cover",
