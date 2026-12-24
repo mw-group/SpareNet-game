@@ -32,8 +32,10 @@ export const nightPay = (house: number): number => 12 + 4 * house;
 export const PARTY: Record<number, Chore[]> = { 2: [p, b, f, w, t, p, o, b], 3: [p, b, f, w, t, q, s, p, o, b], 4: [b, f, w, t, p, d, q, b, s, o, p, f], 5: [b, f, w, t, p, d, q, b, s, o, p, f, t], 6: [b, f, w, t, p, d, q, b, s, o, p, f, t, q] };
 
 export const CAP = 15, TICK = 0.5, FINE = 2, START = 10;
+/** Whoever of several people does not press for so many seconds sits this chore out, so that one empty chair does not stop the game. */
+export const PATIENCE = 8;
 export type Phase = 'card' | 'ready' | 'count' | 'after' | 'end';
-export type Event = { what: 'card' } | { what: 'go' } | { what: 'candy'; n: number } | { what: 'tell'; who: number } | { what: 'gone'; who: number; price: number; gain: number; close: number; second: number } | { what: 'nobody'; folk: number[] } | { what: 'back'; folk: number[] } | { what: 'end' };
+export type Event = { what: 'card' } | { what: 'go' } | { what: 'candy'; n: number } | { what: 'tell'; who: number } | { what: 'gone'; who: number; price: number; gain: number; close: number; second: number } | { what: 'nobody'; folk: number[] } | { what: 'back'; folk: number[] } | { what: 'skip'; folk: number[] } | { what: 'end' };
 export interface Log { chore: number; who: number; price: number; gain: number }
 export interface Night {
   n: number; human: boolean[]; bot: (Bot | null)[]; list: Chore[]; cost: number[][]; long: number[][]; score: number[]; candy: number[]; away: number[]; done: number[]; j: number; phase: Phase; t: number; count: number; bid: number[]; tellAt: number[]; hand: boolean[]; log: Log[]; seed: number; events: Event[]; cardTime: number; quickest: number[];
@@ -66,7 +68,7 @@ export function step(y: Night, dt: number, down: boolean[]): void {
   y.t += dt; const here = at(y);
   if (y.phase === 'after') { if (y.t >= 1.5) deal(y); return; }
   if (y.phase === 'card') { if (y.t >= y.cardTime) { y.phase = 'ready'; y.t = 0; } return; }
-  if (y.phase === 'ready') { for (const i of here) y.hand[i] = y.human[i] ? down[i] : y.t > 0.15 + i * 0.12; if (y.t > 0.6 && here.every((i) => y.hand[i])) { y.phase = 'count'; y.t = 0; y.events.push({ what: 'go' }); } return; }
+  if (y.phase === 'ready') { for (const i of here) y.hand[i] = y.human[i] ? down[i] : y.t > 0.15 + i * 0.12; if (y.t > PATIENCE && here.some((i) => y.human[i] && down[i])) { const gone = here.filter((i) => y.human[i] && !down[i]); if (gone.length) { for (const i of gone) y.away[i] = 1; y.events.push({ what: 'skip', folk: gone }); } } if (y.t > 0.6 && at(y).every((i) => y.hand[i])) { y.phase = 'count'; y.t = 0; y.events.push({ what: 'go' }); } return; }
   if (y.phase !== 'count') return;
   const n = Math.min(CAP, Math.floor(y.t / TICK)); if (n > y.count) { y.count = n; y.events.push({ what: 'candy', n }); for (const i of here) if (y.tellAt[i] === n) y.events.push({ what: 'tell', who: i }); }
   // The moment of letting go, as a number of candies with a fraction, tells who was first.

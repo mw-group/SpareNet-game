@@ -18,7 +18,7 @@ export default defineGame({
   screen: { width: W, height: H, orientation: 'landscape' },
   assets: {
     images: FILES, sounds: SOUNDS, music: MUSIC,
-    fonts: { num: 'fonts/num.ttf', sign: { ja: 'fonts/sign-ja.ttf', en: 'fonts/num.ttf', zh: 'fonts/sign-zh.ttf' }, body: { ja: 'fonts/body-ja.ttf', en: 'fonts/body-en.ttf', zh: 'fonts/body-zh.ttf' } },
+    fonts: { num: 'fonts/num.ttf', sign: { ja: 'fonts/sign-ja.ttf', en: 'fonts/sign-en.ttf', zh: 'fonts/sign-zh.ttf' }, body: { ja: 'fonts/body-ja.ttf', en: 'fonts/body-en.ttf', zh: 'fonts/body-zh.ttf' } },
   },
   // The order gives the pad: A, X, B, Y, RB, LB. Two people can share one pad with its shoulder buttons.
   actions: {
