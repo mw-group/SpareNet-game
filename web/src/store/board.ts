@@ -16,6 +16,10 @@ interface Boards {
   /** Whether the list of requests stands open beside the canvas. */
   chat: boolean;
   setChat: (chat: boolean) => void;
+  /** The screen the game is tried on in the workbench (an id of DEVICES), and whether it is turned from the game's own way up. */
+  device: string;
+  turned: boolean;
+  setDevice: (device: string, turned?: boolean) => void;
 }
 
 export const useBoards = create<Boards>()(
@@ -26,6 +30,9 @@ export const useBoards = create<Boards>()(
       setAuto: (auto) => set({ auto }),
       chat: true,
       setChat: (chat) => set({ chat }),
+      device: 'own',
+      turned: false,
+      setDevice: (device, turned = false) => set({ device, turned }),
       put: (canvas, moved) => set((s) => ({ places: { ...s.places, [canvas]: { ...s.places[canvas], ...moved } } })),
       tidy: (canvas) => set((s) => { const { [canvas]: _gone, ...rest } = s.places; return { places: rest }; }),
     }),

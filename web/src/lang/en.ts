@@ -993,6 +993,11 @@ export const en = {
   'board.chatRunning': 'Working on it',
   'board.chatWaiting': 'Waiting',
   'board.chatShowOnBoard': 'Show on the board',
+  'board.device': 'Try it on',
+  'board.deviceOwn': 'The game\'s own size ({ratio})',
+  'board.deviceTurn': 'Turn the screen',
+  'board.deviceRough': 'The edges of this screen are a rough guess, not a measurement.',
+  'board.deviceSafe': 'The dashed line is the safe area: nothing to read or press should lie outside it.',
 };
 
 export type Key = keyof typeof en;

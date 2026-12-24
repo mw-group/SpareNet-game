@@ -5,16 +5,17 @@
 // short row below. Curved lines with arrow heads show the order. The program itself is never shown, only what was
 // done to it.
 
-import { Check, CircleAlert, CircleDashed, Code2, Hammer, Lightbulb, Loader, MessageSquareText, Music, Palette, PanelRightClose, PanelRightOpen, Pause, Pencil, Play, RefreshCw, Send, ShieldCheck, StepForward, Undo2, Volume2, type LucideIcon } from 'lucide-react';
+import { Check, CircleAlert, CircleDashed, Code2, Hammer, Lightbulb, Loader, MessageSquareText, Music, Palette, PanelRightClose, PanelRightOpen, Pause, Pencil, Play, RefreshCw, RotateCw, Send, ShieldCheck, StepForward, Undo2, Volume2, type LucideIcon } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useSession } from '../account';
 import { ApiError, api, errorText } from '../api';
 import { Canvas, GRIP, OWN_WHEEL, type CanvasEdge, type CanvasNode, type CanvasTitle } from '../canvas';
 import { STATUS_TONE, statusName, usd, type Game } from '../data';
+import { DEVICES, screenOf } from '../devices';
 import { useLang, useT, type T } from '../i18n';
 import { navigate } from '../router';
 import { useBoards } from '../store/board';
-import { Button, Empty, Modal, Pill, Switch, cx, inputClass, playUrl, toast } from '../ui';
+import { Button, Empty, Modal, Pill, Select, Switch, cx, inputClass, playUrl, toast } from '../ui';
 import { ERROR_TEXT, eventText, type JobEvent } from './studio';
 
 type Texts = Partial<Record<string, string>>;
@@ -70,7 +71,14 @@ const rowsOf = (text: string | undefined, width: number, size = 13) => (text ?? 
 const factTall = (text: string | undefined, width: number) => (text ? 8 + 18 + rowsOf(text, width) * LINE_TALL : 0);
 const clamp = (v: number, low: number, high: number) => Math.max(low, Math.min(high, v));
 /** A screen size as its ratio, 540 by 960 as "9:16". */
-const ratioOf = (w: number, h: number) => { const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a); const g = gcd(w, h) || 1; return `${w / g}:${h / g}`; };
+/** A size as a ratio people know: 9:16, 4:3; a size that has no short form is counted against a short side of 9 (9:19.6). */
+const ratioOf = (w: number, h: number) => {
+  const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
+  const g = gcd(w, h) || 1;
+  if (Math.max(w, h) / g <= 21) return `${w / g}:${h / g}`;
+  const long = Math.round((Math.max(w, h) / Math.min(w, h)) * 90) / 10;
+  return w <= h ? `9:${long}` : `${long}:9`;
+};
 const active = (r: Run) => r.status === 'queued' || r.status === 'running';
 
 /** How far a run is: the tone of each of its stages. */
@@ -154,6 +162,11 @@ export function BoardPage({ id }: { id: string }) {
   const [note, setNote] = useState('');
   const auto = useBoards((s) => s.auto), setAuto = useBoards((s) => s.setAuto);
   const chat = useBoards((s) => s.chat), setChat = useBoards((s) => s.setChat);
+  // The screen the game is tried on: its own size, or a phone, tablet or monitor with its edges.
+  const deviceId = useBoards((s) => s.device), turned = useBoards((s) => s.turned), setDevice = useBoards((s) => s.setDevice);
+  const device = DEVICES.find((d) => d.id === deviceId) ?? DEVICES[0];
+  const gameFrame = useRef<HTMLIFrameElement>(null);
+  const [frameTurn, setFrameTurn] = useState(0);
   // The card the canvas is asked to bring into view, from a press on a line of the requests.
   const [look, setLook] = useState<{ id: string; n: number } | null>(null);
   const see = useCallback((card: string) => setLook((l) => ({ id: card, n: (l?.n ?? 0) + 1 })), []);
@@ -190,6 +203,18 @@ export function BoardPage({ id }: { id: string }) {
   }, [startsAt]);
 
   const working = !!board?.jobs.some(active);
+  // The game is told how much of each edge the chosen screen takes, in the points of its own frame. It listens only
+  // once it has started, so it is told a few times after the frame loaded or the screen changed.
+  const screenNow = board ? screenOf(device, (board.game.screen[0] >= board.game.screen[1]) !== turned) : null;
+  const frameScale = screenNow ? (screenNow.w >= screenNow.h ? 560 : 320) / screenNow.w : 1;
+  const told = screenNow ? [screenNow.edges.top, screenNow.edges.right, screenNow.edges.bottom, screenNow.edges.left].map((v) => Math.round(v * frameScale * 10) / 10).join(',') : '0,0,0,0';
+  useEffect(() => {
+    const [top, right, bottom, left] = told.split(',').map(Number);
+    const say = () => gameFrame.current?.contentWindow?.postMessage({ mw: 'safe_area', top, right, bottom, left }, '*');
+    say();
+    const timers = [300, 1000, 2500, 5000].map((ms) => setTimeout(say, ms));
+    return () => timers.forEach(clearTimeout);
+  }, [told, frameTurn]);
   // The newest request is kept in view.
   const asked = board?.jobs.length ?? 0;
   useEffect(() => { if (chat && talk.current) talk.current.scrollTop = talk.current.scrollHeight; }, [asked, chat]);
@@ -262,7 +287,15 @@ export function BoardPage({ id }: { id: string }) {
       return { run, index, tone, first, failed, listed, wanted, sounds };
     });
 
-    const [gw, gh] = game.screen, playW = gw >= gh ? 560 : 320, playH = Math.round((playW * gh) / gw) + 49;
+    // The game is shown on the chosen screen, held the way the game is made for unless it was turned. The card is as
+    // wide as before; the edges of the screen are scaled with it.
+    const [gw, gh] = game.screen;
+    const sideways = (gw >= gh) !== turned;
+    const on = screenOf(device, sideways);
+    const playW = (on ? on.w >= on.h : gw >= gh) ? 560 : 320, shownH = Math.round(on ? (playW * on.h) / on.w : (playW * gh) / gw), playH = shownH + HEAD_TALL;
+    const scale = on ? playW / on.w : 1;
+    const inset = on ? { top: on.edges.top * scale, right: on.edges.right * scale, bottom: on.edges.bottom * scale, left: on.edges.left * scale } : null;
+    const hasEdges = !!inset && inset.top + inset.right + inset.bottom + inset.left > 0;
     const step = (w: number) => w + BLOCK;
 
     const lastRun = board.jobs[board.jobs.length - 1];
@@ -468,10 +501,17 @@ export function BoardPage({ id }: { id: string }) {
         const ready = game.playable && lastRun.status !== 'running';
         nodes.push({ id: 'play', x: X.play, y: Y.play, w: playW, h: playH, tone: ready ? 'done' : 'wait', content: (
           <>
-            <Head icon={Play} title={t('studio.tryIt')} tone={ready ? 'done' : 'wait'} right={<><span className="num rounded-full bg-soft px-2 py-0.5 text-xs text-dim" data-ratio>{ratioOf(gw, gh)}</span>{ready ? <button type="button" className="text-xs text-pri hover:underline" onClick={() => navigate('/g/' + game.id)}>{t('board.openGamePage')}</button> : null}</>} />
-            <div className={cx(OWN_WHEEL, 'nodrag h-[calc(100%-49px)] bg-black')}>
-              {ready ? <iframe key={lastRun.id + lastRun.status} data-board-game src={playUrl(game.id, 'index.html') + '?v=' + lastRun.id} title={game.title} allow="fullscreen; gamepad; autoplay" sandbox="allow-scripts allow-same-origin allow-pointer-lock" className="h-full w-full border-0" />
+            <Head icon={Play} title={t('studio.tryIt')} tone={ready ? 'done' : 'wait'} right={<><span className="num rounded-full bg-soft px-2 py-0.5 text-xs text-dim" data-ratio>{on ? ratioOf(on.w, on.h) : ratioOf(gw, gh)}</span>{ready ? <button type="button" className="text-xs text-pri hover:underline" onClick={() => navigate('/g/' + game.id)}>{t('board.openGamePage')}</button> : null}</>} />
+            <div className={cx(OWN_WHEEL, 'nodrag relative h-[calc(100%-49px)] overflow-hidden bg-black')} data-device={device.id} style={{ borderRadius: device.look === 'phone' ? playW * (sideways ? 0.06 : 0.11) : device.look === 'tablet' ? 18 : undefined }}>
+              {ready ? <iframe ref={gameFrame} onLoad={() => setFrameTurn((n) => n + 1)} key={lastRun.id + lastRun.status} data-board-game src={playUrl(game.id, 'index.html') + '?v=' + lastRun.id} title={game.title} allow="fullscreen; gamepad; autoplay" sandbox="allow-scripts allow-same-origin allow-pointer-lock" className="h-full w-full border-0" />
                 : <div className="flex h-full items-center justify-center p-4 text-center text-[13px] text-mute">{working ? t('board.playWhenBuilt') : t('studio.notBuiltYet')}</div>}
+              {/* What the screen itself takes away, drawn over the game: the camera island and the home bar of a phone, and the line of the safe area. Presses go through to the game. */}
+              {hasEdges && inset && <div className="pointer-events-none absolute border border-dashed border-white/50" data-safe-line style={{ top: inset.top, right: inset.right, bottom: inset.bottom, left: inset.left }} />}
+              {device.look === 'phone' && (sideways
+                ? <><div className="pointer-events-none absolute rounded-full bg-black ring-1 ring-white/15" data-island style={{ left: 14 * scale, top: '50%', width: 37 * scale, height: 126 * scale, marginTop: -63 * scale }} />
+                  <div className="pointer-events-none absolute rounded-full bg-white/70" style={{ bottom: 6 * scale, left: '50%', width: 220 * scale, height: 5 * scale, marginLeft: -110 * scale }} /></>
+                : <><div className="pointer-events-none absolute rounded-full bg-black ring-1 ring-white/15" data-island style={{ top: 14 * scale, left: '50%', width: 126 * scale, height: 37 * scale, marginLeft: -63 * scale }} />
+                  <div className="pointer-events-none absolute rounded-full bg-white/70" style={{ bottom: 8 * scale, left: '50%', width: 140 * scale, height: 5 * scale, marginLeft: -70 * scale }} /></>)}
             </div>
           </>
         ) });
@@ -497,7 +537,7 @@ export function BoardPage({ id }: { id: string }) {
     }
 
     return { nodes, edges, titles };
-  }, [board, lang, t, file, listen, submit, working, open, busy, retry, setChat]);
+  }, [board, lang, t, file, listen, submit, working, open, busy, retry, setChat, device, turned]);
 
   if (!board) {
     if (!error) return <Empty>{t('common.loading')}</Empty>;
@@ -522,11 +562,16 @@ export function BoardPage({ id }: { id: string }) {
         <div className="flex flex-wrap items-center gap-2 text-[13px]">
           {/* The switch of a run that is under way belongs to that run; between runs it is the creator's own setting. */}
           <span data-board-auto><Switch on={board.flow.job && board.jobs.some(active) ? board.flow.auto : auto} onChange={switchAuto} label={t('board.auto')} title={t('board.autoHint')} disabled={busy} /></span>
+          <span className="flex items-center gap-1" data-board-device>
+            <Select value={device.id} onChange={(v) => setDevice(v)} label={t('board.device')} className="w-80" options={DEVICES.map((d) => ({ value: d.id, label: d.name || t('board.deviceOwn', { ratio: ratioOf(board.game.screen[0], board.game.screen[1]) }) }))} />
+            <button type="button" aria-label={t('board.deviceTurn')} title={t('board.deviceTurn')} disabled={!device.size} onClick={() => setDevice(device.id, !turned)} data-action="turn" className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] border border-line text-dim hover:text-ink disabled:opacity-40"><RotateCw size={16} /></button>
+          </span>
           <Pill tone={STATUS_TONE[board.game.status]}>{statusName(board.game.status, t)}</Pill>
           <span className="num rounded-full bg-soft px-3 py-1 text-dim" data-board-total>{t('board.spentInAll', { cost: usd(total) })}</span>
           <Button size="sm" onClick={() => navigate('/studio/games')}>{t('common.myGames')}</Button>
         </div>
       </div>
+      {screenNow && told !== '0,0,0,0' && <p className="-mt-1 text-xs text-mute" data-device-note>{t('board.deviceSafe')}{device.rough ? ' ' + t('board.deviceRough') : ''}</p>}
       {(board.flow.wait || (board.flow.soon && left > 0)) && (
         <div className="flex flex-wrap items-center gap-3 rounded-xl border border-pri/50 bg-pri-s px-4 py-2.5 text-[14px]" data-board-next>
           <StepForward size={17} className="shrink-0 text-pri" />

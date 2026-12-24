@@ -994,4 +994,9 @@ export const ja: Texts = {
   'board.chatRunning': '作業中',
   'board.chatWaiting': '待機中',
   'board.chatShowOnBoard': 'ボードで見る',
+  'board.device': '試す画面',
+  'board.deviceOwn': 'ゲーム本来の比率（{ratio}）',
+  'board.deviceTurn': '画面を回す',
+  'board.deviceRough': 'この画面のセーフエリアはおおよその値で、実測ではありません。',
+  'board.deviceSafe': '点線の内側がセーフエリアです。読むものや押すものは外に置きません。',
 };

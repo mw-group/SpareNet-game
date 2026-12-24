@@ -994,4 +994,9 @@ export const zh: Texts = {
   'board.chatRunning': '进行中',
   'board.chatWaiting': '等待中',
   'board.chatShowOnBoard': '在画布上查看',
+  'board.device': '试玩设备',
+  'board.deviceOwn': '游戏原始比例（{ratio}）',
+  'board.deviceTurn': '旋转屏幕',
+  'board.deviceRough': '这块屏幕的安全区域是近似值，不是实测数据。',
+  'board.deviceSafe': '虚线以内是安全区域，文字和按钮不应放在外面。',
 };
