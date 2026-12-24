@@ -27,7 +27,7 @@ export const REGIONS: Region[] = [
   { key: 'manor', x0: -101, z0: -25, x1: -15.5, z1: 23, y0: -2, y1: 9 },
   { key: 'temple', x0: -73, z0: -67, x1: 1, z1: -15.5, y0: -2, y1: 48 },
   { key: 'garden', x0: 15.5, z0: -31, x1: 132, z1: 31, y0: -9, y1: 9 },
-  { key: 'market', x0: -49, z0: 11, x1: 41, z1: 135, y0: -2, y1: 14 },
+  { key: 'market', x0: -49, z0: 15.5, x1: 41, z1: 135, y0: -2, y1: 14 },
   { key: 'yard', x0: -999, z0: -999, x1: 999, z1: 999, y0: -99, y1: 999 },
 ];
 export const regionAt = (x: number, y: number, z: number): number => REGIONS.findIndex((r) => x >= r.x0 && x <= r.x1 && z >= r.z0 && z <= r.z1 && y >= r.y0 && y <= r.y1);

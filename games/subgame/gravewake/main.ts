@@ -322,7 +322,8 @@ function updatePlay(ctx: Ctx, dt: number): void {
   const stick = input.stick('move'), going = Math.hypot(stick.x, stick.y) > 0.2;
   if (p.target) p.cam = turn(p.cam, bearing(h, p.target), (Math.abs(angle(bearing(h, p.target) - p.cam)) * 3 + 20) * dt);
   else if (turnBy !== 0) p.cam += turnBy;
-  else if (going) p.cam = turn(p.cam, h.face, Math.abs(Math.sin(angle(h.face - p.cam) / DEG)) * 26 * dt);
+  // Walking towards the viewer must not swing the view round, or 'back' would never stay back.
+  else if (going && stick.y > -0.3) p.cam = turn(p.cam, h.face, Math.abs(Math.sin(angle(h.face - p.cam) / DEG)) * 26 * dt);
   const a = p.cam / DEG, sin = Math.sin(a), cos = Math.cos(a);
 
   const wish: Wish = {

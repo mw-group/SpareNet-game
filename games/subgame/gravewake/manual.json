@@ -1,0 +1,92 @@
+{
+  "en": {
+    "goal": "Take the core of each of the six houses, bury them by your own grave, and go through the gate that opens.",
+    "steps": [
+      "Nobody tells you where to go. Talk to the people you meet and read what you pick up: together they point the way.",
+      "Press guard just before a blow lands to deflect it. Now and then the other loses its balance: cut in then.",
+      "The shield parry is slower to raise, but it always opens the attacker for one heavy cut.",
+      "A purple weapon means a grab. It cannot be guarded: roll out of it.",
+      "Heads kneel when their life is gone. Cut once more to lay them to rest; some get up again.",
+      "Sit by a grave to fill your flasks, level up with grave soil, change what you carry, or go to another grave. Everything that fell stands again.",
+      "When you die you wake at the last grave. The soil you carried lies where you fell."
+    ],
+    "controls": [
+      { "input": "WASD / left thumb", "does": "Move" },
+      { "input": "Right mouse button / K", "does": "Deflect (held: guard)" },
+      { "input": "Left mouse button / J", "does": "Cut" },
+      { "input": "L / Q", "does": "Shield parry" },
+      { "input": "Space", "does": "Roll" },
+      { "input": "R", "does": "Flask" },
+      { "input": "Middle mouse button / F", "does": "Lock on, again to let go" },
+      { "input": "E / Enter", "does": "Use, talk, pick up, sit" },
+      { "input": "Mouse / arrow keys", "does": "Turn the view" },
+      { "input": "Esc / P", "does": "Free the mouse and pause" }
+    ],
+    "tips": [
+      "The world is one place. Doors that open from one side only, ladders and lifts become short cuts once you reach their other end.",
+      "A fall of more than a few metres hurts; a deep one ends you.",
+      "The sleepers in the ice do not notice you unless you roll or swing beside them.",
+      "Invincible mode can be switched on in the pause sheet. In it one cut fells anything."
+    ]
+  },
+  "ja": {
+    "goal": "六つの家の核をそれぞれ手に入れ、自分の墓の前に埋め、開いた門をくぐります。",
+    "steps": [
+      "行き先は誰も教えてくれません。出会った人と話し、拾ったものを読むと、道が見えてきます。",
+      "攻撃が当たる直前に防御を押すと弾きになります。ときどき相手が体勢を崩すので、そこへ斬り込みます。",
+      "盾パリィは構えるのに時間がかかりますが、決まれば必ず重い一太刀を入れられます。",
+      "武器が紫に光ったら掴みです。防げません。転がって避けます。",
+      "頭目は命が尽きると膝をつきます。もう一度斬って送ります。また立ち上がるものもいます。",
+      "墓のそばに座ると薬が満ち、墓の土でレベルを上げ、装備を替え、別の墓へ移れます。倒したものはすべて立ち上がります。",
+      "死ぬと最後に座った墓で目覚めます。持っていた土は倒れた場所に残ります。"
+    ],
+    "controls": [
+      { "input": "WASD／左の親指", "does": "移動" },
+      { "input": "右クリック／K", "does": "弾き（押し続けると防御）" },
+      { "input": "左クリック／J", "does": "斬る" },
+      { "input": "L／Q", "does": "盾パリィ" },
+      { "input": "スペース", "does": "回避" },
+      { "input": "R", "does": "薬" },
+      { "input": "マウス中ボタン／F", "does": "ロックオン、もう一度で解除" },
+      { "input": "E／Enter", "does": "調べる、話す、拾う、座る" },
+      { "input": "マウス／矢印キー", "does": "視点を回す" },
+      { "input": "Esc／P", "does": "マウスを放して中断" }
+    ],
+    "tips": [
+      "世界はひとつながりです。片側からしか開かない戸、梯子、昇降台は、向こう側に着けば近道になります。",
+      "数メートル落ちると傷を負い、深く落ちると命がありません。",
+      "氷の中で眠る者は、そばで転がったり刃を振ったりしなければ気づきません。",
+      "中断の画面で無敵モードに切り替えられます。そのあいだは一太刀で何でも倒れます。"
+    ]
+  },
+  "zh": {
+    "goal": "拿到六个家族各自的核心，埋在自己的坟前，穿过打开的那道门。",
+    "steps": [
+      "没有人告诉你该去哪里。和遇到的人说话，读一读捡到的东西，路就在里面。",
+      "在敌人打到的前一瞬按下防御就是弹刀。对方有时会失去平衡，这时斩进去。",
+      "盾反举盾更慢，但成功了一定能换来重重的一刀。",
+      "武器发紫是抓技，挡不住，只能滚开。",
+      "头目的命打空以后会跪下，再斩一刀送它走。有的还会再站起来。",
+      "在坟边坐下可以补满药、用墓土升级、换装备、去另一座坟。倒下的敌人也都会站起来。",
+      "死了会在最后坐过的坟醒来，身上的墓土留在倒下的地方。"
+    ],
+    "controls": [
+      { "input": "WASD／左手拇指", "does": "走" },
+      { "input": "鼠标右键／K", "does": "弹刀（按住是防御）" },
+      { "input": "鼠标左键／J", "does": "斩" },
+      { "input": "L／Q", "does": "盾反" },
+      { "input": "空格", "does": "翻滚" },
+      { "input": "R", "does": "喝药" },
+      { "input": "鼠标中键／F", "does": "锁定，再按松开" },
+      { "input": "E／回车", "does": "互动、说话、捡、坐下" },
+      { "input": "鼠标／方向键", "does": "转镜头" },
+      { "input": "Esc／P", "does": "放开鼠标并暂停" }
+    ],
+    "tips": [
+      "整个世界是连在一起的。只能从一侧打开的门、梯子和升降台，走到另一头以后就成了近道。",
+      "从几米高处掉下去会受伤，太高会直接死。",
+      "冰里睡着的人，不在旁边翻滚或挥刀就不会醒。",
+      "暂停里可以打开无敌模式，打开以后一刀就能放倒任何敌人。"
+    ]
+  }
+}
