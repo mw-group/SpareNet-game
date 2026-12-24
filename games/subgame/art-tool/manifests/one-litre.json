@@ -1,0 +1,2535 @@
+{
+ "style": "Quiet realistic airbrush painting of the countryside, seen from the side: soft gradients, clean simple forms, light mist that makes far things pale, real materials (old paint, glass, wood), low contrast in the land and strong contrast only on the lorry. Colours: ink #16262e, enamel blue #1f62a6, amber #f0a030, sign red #c93a2c, bottle green #3f7a5c, cream #f6f4ec. No outlines, no text, no numbers, no logo. ",
+ "items": [
+  {
+   "name": "sky-dawn",
+   "file": "assets/img/sky-dawn.png",
+   "size": [
+    2560,
+    1440
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "Only sky, early morning, warm low light, peach haze, a small soft sun, long thin clouds. No land. Calm."
+  },
+  {
+   "name": "far-field-dawn",
+   "file": "assets/img/far-field-dawn.png",
+   "size": [
+    3200,
+    660
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "flat farm country: pale blue-grey far hills, very pale, early morning, warm low light, peach haze. Wide strip that repeats without a seam from left to right; above the ridge transparent; the lower half one even colour."
+  },
+  {
+   "name": "mid-field-dawn",
+   "file": "assets/img/mid-field-dawn.png",
+   "size": [
+    3200,
+    640
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "flat farm country: a low hill of striped fields with small farmhouses and round trees along its ridge, half pale with distance, early morning, warm low light, peach haze. Wide strip that repeats without a seam from left to right; above transparent."
+  },
+  {
+   "name": "ground-field-dawn",
+   "file": "assets/img/ground-field-dawn.png",
+   "size": [
+    124,
+    1240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A narrow upright slice of road and bank seen from the side, repeats without a seam to left and right: at the top a thin verge, then dark asphalt (lighter where there is snow) with two thin pale edge lines at 17 and 45 points from the top, below it dry yellow-green grass going slowly darker to the bottom. early morning, warm low light, peach haze."
+  },
+  {
+   "name": "tuft0-field-dawn",
+   "file": "assets/img/tuft0-field-dawn.png",
+   "size": [
+    220,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small loose tuft: dry yellow-green grass, roots at the lower edge. early morning, warm low light, peach haze."
+  },
+  {
+   "name": "tuft1-field-dawn",
+   "file": "assets/img/tuft1-field-dawn.png",
+   "size": [
+    220,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small tuft with a few tiny flowers: dry yellow-green grass, roots at the lower edge. early morning, warm low light, peach haze."
+  },
+  {
+   "name": "far-dam-dawn",
+   "file": "assets/img/far-dam-dawn.png",
+   "size": [
+    3200,
+    660
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a wide reservoir: far low hills over a band of water with thin light strokes, very pale, early morning, warm low light, peach haze. Wide strip that repeats without a seam from left to right; above the ridge transparent; the lower half one even colour."
+  },
+  {
+   "name": "mid-dam-dawn",
+   "file": "assets/img/mid-dam-dawn.png",
+   "size": [
+    3200,
+    640
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a wide reservoir: a green dyke with round trees, half pale with distance, early morning, warm low light, peach haze. Wide strip that repeats without a seam from left to right; above transparent."
+  },
+  {
+   "name": "ground-dam-dawn",
+   "file": "assets/img/ground-dam-dawn.png",
+   "size": [
+    124,
+    1240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A narrow upright slice of road and bank seen from the side, repeats without a seam to left and right: at the top a thin verge, then dark asphalt (lighter where there is snow) with two thin pale edge lines at 17 and 45 points from the top, below it fresh green grass going slowly darker to the bottom. early morning, warm low light, peach haze."
+  },
+  {
+   "name": "tuft0-dam-dawn",
+   "file": "assets/img/tuft0-dam-dawn.png",
+   "size": [
+    220,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small loose tuft: fresh green grass, roots at the lower edge. early morning, warm low light, peach haze."
+  },
+  {
+   "name": "tuft1-dam-dawn",
+   "file": "assets/img/tuft1-dam-dawn.png",
+   "size": [
+    220,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small tuft with a few tiny flowers: fresh green grass, roots at the lower edge. early morning, warm low light, peach haze."
+  },
+  {
+   "name": "far-town-dawn",
+   "file": "assets/img/far-town-dawn.png",
+   "size": [
+    3200,
+    660
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a country town: far blue-grey hills, very pale, early morning, warm low light, peach haze. Wide strip that repeats without a seam from left to right; above the ridge transparent; the lower half one even colour."
+  },
+  {
+   "name": "mid-town-dawn",
+   "file": "assets/img/mid-town-dawn.png",
+   "size": [
+    3200,
+    640
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a country town: a hill with fields and many small houses with red roofs, half pale with distance, early morning, warm low light, peach haze. Wide strip that repeats without a seam from left to right; above transparent."
+  },
+  {
+   "name": "ground-town-dawn",
+   "file": "assets/img/ground-town-dawn.png",
+   "size": [
+    124,
+    1240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A narrow upright slice of road and bank seen from the side, repeats without a seam to left and right: at the top a thin verge, then dark asphalt (lighter where there is snow) with two thin pale edge lines at 17 and 45 points from the top, below it green grass with dust going slowly darker to the bottom. early morning, warm low light, peach haze."
+  },
+  {
+   "name": "tuft0-town-dawn",
+   "file": "assets/img/tuft0-town-dawn.png",
+   "size": [
+    220,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small loose tuft: green grass with dust, roots at the lower edge. early morning, warm low light, peach haze."
+  },
+  {
+   "name": "tuft1-town-dawn",
+   "file": "assets/img/tuft1-town-dawn.png",
+   "size": [
+    220,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small tuft with a few tiny flowers: green grass with dust, roots at the lower edge. early morning, warm low light, peach haze."
+  },
+  {
+   "name": "far-hill-dawn",
+   "file": "assets/img/far-hill-dawn.png",
+   "size": [
+    3200,
+    660
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "steep wooded hills: sharp far mountain ridges, very pale, early morning, warm low light, peach haze. Wide strip that repeats without a seam from left to right; above the ridge transparent; the lower half one even colour."
+  },
+  {
+   "name": "mid-hill-dawn",
+   "file": "assets/img/mid-hill-dawn.png",
+   "size": [
+    3200,
+    640
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "steep wooded hills: a dark green slope with fir trees on its ridge, half pale with distance, early morning, warm low light, peach haze. Wide strip that repeats without a seam from left to right; above transparent."
+  },
+  {
+   "name": "ground-hill-dawn",
+   "file": "assets/img/ground-hill-dawn.png",
+   "size": [
+    124,
+    1240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A narrow upright slice of road and bank seen from the side, repeats without a seam to left and right: at the top a thin verge, then dark asphalt (lighter where there is snow) with two thin pale edge lines at 17 and 45 points from the top, below it deep green grass going slowly darker to the bottom. early morning, warm low light, peach haze."
+  },
+  {
+   "name": "tuft0-hill-dawn",
+   "file": "assets/img/tuft0-hill-dawn.png",
+   "size": [
+    220,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small loose tuft: deep green grass, roots at the lower edge. early morning, warm low light, peach haze."
+  },
+  {
+   "name": "tuft1-hill-dawn",
+   "file": "assets/img/tuft1-hill-dawn.png",
+   "size": [
+    220,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small tuft with a few tiny flowers: deep green grass, roots at the lower edge. early morning, warm low light, peach haze."
+  },
+  {
+   "name": "far-tea-dawn",
+   "file": "assets/img/far-tea-dawn.png",
+   "size": [
+    3200,
+    660
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "tea hills: soft far mountains, very pale, early morning, warm low light, peach haze. Wide strip that repeats without a seam from left to right; above the ridge transparent; the lower half one even colour."
+  },
+  {
+   "name": "mid-tea-dawn",
+   "file": "assets/img/mid-tea-dawn.png",
+   "size": [
+    3200,
+    640
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "tea hills: a hill covered with even rows of round tea bushes, half pale with distance, early morning, warm low light, peach haze. Wide strip that repeats without a seam from left to right; above transparent."
+  },
+  {
+   "name": "ground-tea-dawn",
+   "file": "assets/img/ground-tea-dawn.png",
+   "size": [
+    124,
+    1240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A narrow upright slice of road and bank seen from the side, repeats without a seam to left and right: at the top a thin verge, then dark asphalt (lighter where there is snow) with two thin pale edge lines at 17 and 45 points from the top, below it rich green grass going slowly darker to the bottom. early morning, warm low light, peach haze."
+  },
+  {
+   "name": "tuft0-tea-dawn",
+   "file": "assets/img/tuft0-tea-dawn.png",
+   "size": [
+    220,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small loose tuft: rich green grass, roots at the lower edge. early morning, warm low light, peach haze."
+  },
+  {
+   "name": "tuft1-tea-dawn",
+   "file": "assets/img/tuft1-tea-dawn.png",
+   "size": [
+    220,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small tuft with a few tiny flowers: rich green grass, roots at the lower edge. early morning, warm low light, peach haze."
+  },
+  {
+   "name": "far-snow-dawn",
+   "file": "assets/img/far-snow-dawn.png",
+   "size": [
+    3200,
+    660
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "winter hills after snowfall: sharp white-blue mountains, very pale, early morning, warm low light, peach haze. Wide strip that repeats without a seam from left to right; above the ridge transparent; the lower half one even colour."
+  },
+  {
+   "name": "mid-snow-dawn",
+   "file": "assets/img/mid-snow-dawn.png",
+   "size": [
+    3200,
+    640
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "winter hills after snowfall: a white slope with dark firs on its ridge, blue shadows, half pale with distance, early morning, warm low light, peach haze. Wide strip that repeats without a seam from left to right; above transparent."
+  },
+  {
+   "name": "ground-snow-dawn",
+   "file": "assets/img/ground-snow-dawn.png",
+   "size": [
+    124,
+    1240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A narrow upright slice of road and bank seen from the side, repeats without a seam to left and right: at the top a thin verge, then dark asphalt (lighter where there is snow) with two thin pale edge lines at 17 and 45 points from the top, below it snow with a few dry stalks going slowly darker to the bottom. early morning, warm low light, peach haze."
+  },
+  {
+   "name": "tuft0-snow-dawn",
+   "file": "assets/img/tuft0-snow-dawn.png",
+   "size": [
+    220,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small loose tuft: snow with a few dry stalks, roots at the lower edge. early morning, warm low light, peach haze."
+  },
+  {
+   "name": "tuft1-snow-dawn",
+   "file": "assets/img/tuft1-snow-dawn.png",
+   "size": [
+    220,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small tuft with a few tiny flowers: snow with a few dry stalks, roots at the lower edge. early morning, warm low light, peach haze."
+  },
+  {
+   "name": "far-city-dawn",
+   "file": "assets/img/far-city-dawn.png",
+   "size": [
+    3200,
+    660
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "the edge of a city: a far skyline of plain towers before hills, very pale, early morning, warm low light, peach haze. Wide strip that repeats without a seam from left to right; above the ridge transparent; the lower half one even colour."
+  },
+  {
+   "name": "mid-city-dawn",
+   "file": "assets/img/mid-city-dawn.png",
+   "size": [
+    3200,
+    640
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "the edge of a city: a brown-green slope with small houses, half pale with distance, early morning, warm low light, peach haze. Wide strip that repeats without a seam from left to right; above transparent."
+  },
+  {
+   "name": "ground-city-dawn",
+   "file": "assets/img/ground-city-dawn.png",
+   "size": [
+    124,
+    1240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A narrow upright slice of road and bank seen from the side, repeats without a seam to left and right: at the top a thin verge, then dark asphalt (lighter where there is snow) with two thin pale edge lines at 17 and 45 points from the top, below it worn grass going slowly darker to the bottom. early morning, warm low light, peach haze."
+  },
+  {
+   "name": "tuft0-city-dawn",
+   "file": "assets/img/tuft0-city-dawn.png",
+   "size": [
+    220,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small loose tuft: worn grass, roots at the lower edge. early morning, warm low light, peach haze."
+  },
+  {
+   "name": "tuft1-city-dawn",
+   "file": "assets/img/tuft1-city-dawn.png",
+   "size": [
+    220,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small tuft with a few tiny flowers: worn grass, roots at the lower edge. early morning, warm low light, peach haze."
+  },
+  {
+   "name": "poplar-dawn",
+   "file": "assets/img/poplar-dawn.png",
+   "size": [
+    140,
+    400
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A slender tall poplar, seen straight from the side, stands on the lower edge. early morning, warm low light, peach haze."
+  },
+  {
+   "name": "tree-dawn",
+   "file": "assets/img/tree-dawn.png",
+   "size": [
+    300,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A broad round tree with a short trunk, seen straight from the side, stands on the lower edge. early morning, warm low light, peach haze."
+  },
+  {
+   "name": "pine-dawn",
+   "file": "assets/img/pine-dawn.png",
+   "size": [
+    220,
+    340
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A dark fir, seen straight from the side, stands on the lower edge. early morning, warm low light, peach haze."
+  },
+  {
+   "name": "pine-snow-dawn",
+   "file": "assets/img/pine-snow-dawn.png",
+   "size": [
+    220,
+    340
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A fir with thick snow on its branches, seen straight from the side, stands on the lower edge. early morning, warm low light, peach haze."
+  },
+  {
+   "name": "pole-dawn",
+   "file": "assets/img/pole-dawn.png",
+   "size": [
+    128,
+    380
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "An old wooden telegraph pole with two crossbars and white insulators, no wires, seen straight from the side, stands on the lower edge. early morning, warm low light, peach haze."
+  },
+  {
+   "name": "house-dawn",
+   "file": "assets/img/house-dawn.png",
+   "size": [
+    300,
+    260
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small plastered house with a red tiled roof, a door and two windows, seen straight from the side, stands on the lower edge. early morning, warm low light, peach haze."
+  },
+  {
+   "name": "school-dawn",
+   "file": "assets/img/school-dawn.png",
+   "size": [
+    460,
+    252
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A long two-storey country school, cream walls, blue door, small red flag, seen straight from the side, stands on the lower edge. early morning, warm low light, peach haze."
+  },
+  {
+   "name": "stall-dawn",
+   "file": "assets/img/stall-dawn.png",
+   "size": [
+    236,
+    184
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A market stall with a striped awning and fruit, seen straight from the side, stands on the lower edge. early morning, warm low light, peach haze."
+  },
+  {
+   "name": "rail-dawn",
+   "file": "assets/img/rail-dawn.png",
+   "size": [
+    360,
+    84
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A white bridge railing, repeats left and right, seen straight from the side, stands on the lower edge. early morning, warm low light, peach haze."
+  },
+  {
+   "name": "lamp-dawn",
+   "file": "assets/img/lamp-dawn.png",
+   "size": [
+    140,
+    320
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A slim street lamp with a curved arm to the right, seen straight from the side, stands on the lower edge. early morning, warm low light, peach haze."
+  },
+  {
+   "name": "hay-dawn",
+   "file": "assets/img/hay-dawn.png",
+   "size": [
+    168,
+    120
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "One round straw bale, seen straight from the side, stands on the lower edge. early morning, warm low light, peach haze."
+  },
+  {
+   "name": "reeds-dawn",
+   "file": "assets/img/reeds-dawn.png",
+   "size": [
+    220,
+    184
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "Reeds with brown heads, seen straight from the side, stands on the lower edge. early morning, warm low light, peach haze."
+  },
+  {
+   "name": "tea-dawn",
+   "file": "assets/img/tea-dawn.png",
+   "size": [
+    300,
+    92
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A low row of tea bushes, seen straight from the side, stands on the lower edge. early morning, warm low light, peach haze."
+  },
+  {
+   "name": "tower-dawn",
+   "file": "assets/img/tower-dawn.png",
+   "size": [
+    200,
+    460
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A plain block of flats, seen straight from the side, stands on the lower edge. early morning, warm low light, peach haze."
+  },
+  {
+   "name": "sky-day",
+   "file": "assets/img/sky-day.png",
+   "size": [
+    2560,
+    1440
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "Only sky, clear day, cool light, pale blue haze, a small soft sun, long thin clouds. No land. Calm."
+  },
+  {
+   "name": "far-field-day",
+   "file": "assets/img/far-field-day.png",
+   "size": [
+    3200,
+    660
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "flat farm country: pale blue-grey far hills, very pale, clear day, cool light, pale blue haze. Wide strip that repeats without a seam from left to right; above the ridge transparent; the lower half one even colour."
+  },
+  {
+   "name": "mid-field-day",
+   "file": "assets/img/mid-field-day.png",
+   "size": [
+    3200,
+    640
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "flat farm country: a low hill of striped fields with small farmhouses and round trees along its ridge, half pale with distance, clear day, cool light, pale blue haze. Wide strip that repeats without a seam from left to right; above transparent."
+  },
+  {
+   "name": "ground-field-day",
+   "file": "assets/img/ground-field-day.png",
+   "size": [
+    124,
+    1240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A narrow upright slice of road and bank seen from the side, repeats without a seam to left and right: at the top a thin verge, then dark asphalt (lighter where there is snow) with two thin pale edge lines at 17 and 45 points from the top, below it dry yellow-green grass going slowly darker to the bottom. clear day, cool light, pale blue haze."
+  },
+  {
+   "name": "tuft0-field-day",
+   "file": "assets/img/tuft0-field-day.png",
+   "size": [
+    220,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small loose tuft: dry yellow-green grass, roots at the lower edge. clear day, cool light, pale blue haze."
+  },
+  {
+   "name": "tuft1-field-day",
+   "file": "assets/img/tuft1-field-day.png",
+   "size": [
+    220,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small tuft with a few tiny flowers: dry yellow-green grass, roots at the lower edge. clear day, cool light, pale blue haze."
+  },
+  {
+   "name": "far-dam-day",
+   "file": "assets/img/far-dam-day.png",
+   "size": [
+    3200,
+    660
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a wide reservoir: far low hills over a band of water with thin light strokes, very pale, clear day, cool light, pale blue haze. Wide strip that repeats without a seam from left to right; above the ridge transparent; the lower half one even colour."
+  },
+  {
+   "name": "mid-dam-day",
+   "file": "assets/img/mid-dam-day.png",
+   "size": [
+    3200,
+    640
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a wide reservoir: a green dyke with round trees, half pale with distance, clear day, cool light, pale blue haze. Wide strip that repeats without a seam from left to right; above transparent."
+  },
+  {
+   "name": "ground-dam-day",
+   "file": "assets/img/ground-dam-day.png",
+   "size": [
+    124,
+    1240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A narrow upright slice of road and bank seen from the side, repeats without a seam to left and right: at the top a thin verge, then dark asphalt (lighter where there is snow) with two thin pale edge lines at 17 and 45 points from the top, below it fresh green grass going slowly darker to the bottom. clear day, cool light, pale blue haze."
+  },
+  {
+   "name": "tuft0-dam-day",
+   "file": "assets/img/tuft0-dam-day.png",
+   "size": [
+    220,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small loose tuft: fresh green grass, roots at the lower edge. clear day, cool light, pale blue haze."
+  },
+  {
+   "name": "tuft1-dam-day",
+   "file": "assets/img/tuft1-dam-day.png",
+   "size": [
+    220,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small tuft with a few tiny flowers: fresh green grass, roots at the lower edge. clear day, cool light, pale blue haze."
+  },
+  {
+   "name": "far-town-day",
+   "file": "assets/img/far-town-day.png",
+   "size": [
+    3200,
+    660
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a country town: far blue-grey hills, very pale, clear day, cool light, pale blue haze. Wide strip that repeats without a seam from left to right; above the ridge transparent; the lower half one even colour."
+  },
+  {
+   "name": "mid-town-day",
+   "file": "assets/img/mid-town-day.png",
+   "size": [
+    3200,
+    640
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a country town: a hill with fields and many small houses with red roofs, half pale with distance, clear day, cool light, pale blue haze. Wide strip that repeats without a seam from left to right; above transparent."
+  },
+  {
+   "name": "ground-town-day",
+   "file": "assets/img/ground-town-day.png",
+   "size": [
+    124,
+    1240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A narrow upright slice of road and bank seen from the side, repeats without a seam to left and right: at the top a thin verge, then dark asphalt (lighter where there is snow) with two thin pale edge lines at 17 and 45 points from the top, below it green grass with dust going slowly darker to the bottom. clear day, cool light, pale blue haze."
+  },
+  {
+   "name": "tuft0-town-day",
+   "file": "assets/img/tuft0-town-day.png",
+   "size": [
+    220,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small loose tuft: green grass with dust, roots at the lower edge. clear day, cool light, pale blue haze."
+  },
+  {
+   "name": "tuft1-town-day",
+   "file": "assets/img/tuft1-town-day.png",
+   "size": [
+    220,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small tuft with a few tiny flowers: green grass with dust, roots at the lower edge. clear day, cool light, pale blue haze."
+  },
+  {
+   "name": "far-hill-day",
+   "file": "assets/img/far-hill-day.png",
+   "size": [
+    3200,
+    660
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "steep wooded hills: sharp far mountain ridges, very pale, clear day, cool light, pale blue haze. Wide strip that repeats without a seam from left to right; above the ridge transparent; the lower half one even colour."
+  },
+  {
+   "name": "mid-hill-day",
+   "file": "assets/img/mid-hill-day.png",
+   "size": [
+    3200,
+    640
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "steep wooded hills: a dark green slope with fir trees on its ridge, half pale with distance, clear day, cool light, pale blue haze. Wide strip that repeats without a seam from left to right; above transparent."
+  },
+  {
+   "name": "ground-hill-day",
+   "file": "assets/img/ground-hill-day.png",
+   "size": [
+    124,
+    1240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A narrow upright slice of road and bank seen from the side, repeats without a seam to left and right: at the top a thin verge, then dark asphalt (lighter where there is snow) with two thin pale edge lines at 17 and 45 points from the top, below it deep green grass going slowly darker to the bottom. clear day, cool light, pale blue haze."
+  },
+  {
+   "name": "tuft0-hill-day",
+   "file": "assets/img/tuft0-hill-day.png",
+   "size": [
+    220,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small loose tuft: deep green grass, roots at the lower edge. clear day, cool light, pale blue haze."
+  },
+  {
+   "name": "tuft1-hill-day",
+   "file": "assets/img/tuft1-hill-day.png",
+   "size": [
+    220,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small tuft with a few tiny flowers: deep green grass, roots at the lower edge. clear day, cool light, pale blue haze."
+  },
+  {
+   "name": "far-tea-day",
+   "file": "assets/img/far-tea-day.png",
+   "size": [
+    3200,
+    660
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "tea hills: soft far mountains, very pale, clear day, cool light, pale blue haze. Wide strip that repeats without a seam from left to right; above the ridge transparent; the lower half one even colour."
+  },
+  {
+   "name": "mid-tea-day",
+   "file": "assets/img/mid-tea-day.png",
+   "size": [
+    3200,
+    640
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "tea hills: a hill covered with even rows of round tea bushes, half pale with distance, clear day, cool light, pale blue haze. Wide strip that repeats without a seam from left to right; above transparent."
+  },
+  {
+   "name": "ground-tea-day",
+   "file": "assets/img/ground-tea-day.png",
+   "size": [
+    124,
+    1240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A narrow upright slice of road and bank seen from the side, repeats without a seam to left and right: at the top a thin verge, then dark asphalt (lighter where there is snow) with two thin pale edge lines at 17 and 45 points from the top, below it rich green grass going slowly darker to the bottom. clear day, cool light, pale blue haze."
+  },
+  {
+   "name": "tuft0-tea-day",
+   "file": "assets/img/tuft0-tea-day.png",
+   "size": [
+    220,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small loose tuft: rich green grass, roots at the lower edge. clear day, cool light, pale blue haze."
+  },
+  {
+   "name": "tuft1-tea-day",
+   "file": "assets/img/tuft1-tea-day.png",
+   "size": [
+    220,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small tuft with a few tiny flowers: rich green grass, roots at the lower edge. clear day, cool light, pale blue haze."
+  },
+  {
+   "name": "far-snow-day",
+   "file": "assets/img/far-snow-day.png",
+   "size": [
+    3200,
+    660
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "winter hills after snowfall: sharp white-blue mountains, very pale, clear day, cool light, pale blue haze. Wide strip that repeats without a seam from left to right; above the ridge transparent; the lower half one even colour."
+  },
+  {
+   "name": "mid-snow-day",
+   "file": "assets/img/mid-snow-day.png",
+   "size": [
+    3200,
+    640
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "winter hills after snowfall: a white slope with dark firs on its ridge, blue shadows, half pale with distance, clear day, cool light, pale blue haze. Wide strip that repeats without a seam from left to right; above transparent."
+  },
+  {
+   "name": "ground-snow-day",
+   "file": "assets/img/ground-snow-day.png",
+   "size": [
+    124,
+    1240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A narrow upright slice of road and bank seen from the side, repeats without a seam to left and right: at the top a thin verge, then dark asphalt (lighter where there is snow) with two thin pale edge lines at 17 and 45 points from the top, below it snow with a few dry stalks going slowly darker to the bottom. clear day, cool light, pale blue haze."
+  },
+  {
+   "name": "tuft0-snow-day",
+   "file": "assets/img/tuft0-snow-day.png",
+   "size": [
+    220,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small loose tuft: snow with a few dry stalks, roots at the lower edge. clear day, cool light, pale blue haze."
+  },
+  {
+   "name": "tuft1-snow-day",
+   "file": "assets/img/tuft1-snow-day.png",
+   "size": [
+    220,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small tuft with a few tiny flowers: snow with a few dry stalks, roots at the lower edge. clear day, cool light, pale blue haze."
+  },
+  {
+   "name": "far-city-day",
+   "file": "assets/img/far-city-day.png",
+   "size": [
+    3200,
+    660
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "the edge of a city: a far skyline of plain towers before hills, very pale, clear day, cool light, pale blue haze. Wide strip that repeats without a seam from left to right; above the ridge transparent; the lower half one even colour."
+  },
+  {
+   "name": "mid-city-day",
+   "file": "assets/img/mid-city-day.png",
+   "size": [
+    3200,
+    640
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "the edge of a city: a brown-green slope with small houses, half pale with distance, clear day, cool light, pale blue haze. Wide strip that repeats without a seam from left to right; above transparent."
+  },
+  {
+   "name": "ground-city-day",
+   "file": "assets/img/ground-city-day.png",
+   "size": [
+    124,
+    1240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A narrow upright slice of road and bank seen from the side, repeats without a seam to left and right: at the top a thin verge, then dark asphalt (lighter where there is snow) with two thin pale edge lines at 17 and 45 points from the top, below it worn grass going slowly darker to the bottom. clear day, cool light, pale blue haze."
+  },
+  {
+   "name": "tuft0-city-day",
+   "file": "assets/img/tuft0-city-day.png",
+   "size": [
+    220,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small loose tuft: worn grass, roots at the lower edge. clear day, cool light, pale blue haze."
+  },
+  {
+   "name": "tuft1-city-day",
+   "file": "assets/img/tuft1-city-day.png",
+   "size": [
+    220,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small tuft with a few tiny flowers: worn grass, roots at the lower edge. clear day, cool light, pale blue haze."
+  },
+  {
+   "name": "poplar-day",
+   "file": "assets/img/poplar-day.png",
+   "size": [
+    140,
+    400
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A slender tall poplar, seen straight from the side, stands on the lower edge. clear day, cool light, pale blue haze."
+  },
+  {
+   "name": "tree-day",
+   "file": "assets/img/tree-day.png",
+   "size": [
+    300,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A broad round tree with a short trunk, seen straight from the side, stands on the lower edge. clear day, cool light, pale blue haze."
+  },
+  {
+   "name": "pine-day",
+   "file": "assets/img/pine-day.png",
+   "size": [
+    220,
+    340
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A dark fir, seen straight from the side, stands on the lower edge. clear day, cool light, pale blue haze."
+  },
+  {
+   "name": "pine-snow-day",
+   "file": "assets/img/pine-snow-day.png",
+   "size": [
+    220,
+    340
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A fir with thick snow on its branches, seen straight from the side, stands on the lower edge. clear day, cool light, pale blue haze."
+  },
+  {
+   "name": "pole-day",
+   "file": "assets/img/pole-day.png",
+   "size": [
+    128,
+    380
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "An old wooden telegraph pole with two crossbars and white insulators, no wires, seen straight from the side, stands on the lower edge. clear day, cool light, pale blue haze."
+  },
+  {
+   "name": "house-day",
+   "file": "assets/img/house-day.png",
+   "size": [
+    300,
+    260
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small plastered house with a red tiled roof, a door and two windows, seen straight from the side, stands on the lower edge. clear day, cool light, pale blue haze."
+  },
+  {
+   "name": "school-day",
+   "file": "assets/img/school-day.png",
+   "size": [
+    460,
+    252
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A long two-storey country school, cream walls, blue door, small red flag, seen straight from the side, stands on the lower edge. clear day, cool light, pale blue haze."
+  },
+  {
+   "name": "stall-day",
+   "file": "assets/img/stall-day.png",
+   "size": [
+    236,
+    184
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A market stall with a striped awning and fruit, seen straight from the side, stands on the lower edge. clear day, cool light, pale blue haze."
+  },
+  {
+   "name": "rail-day",
+   "file": "assets/img/rail-day.png",
+   "size": [
+    360,
+    84
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A white bridge railing, repeats left and right, seen straight from the side, stands on the lower edge. clear day, cool light, pale blue haze."
+  },
+  {
+   "name": "lamp-day",
+   "file": "assets/img/lamp-day.png",
+   "size": [
+    140,
+    320
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A slim street lamp with a curved arm to the right, seen straight from the side, stands on the lower edge. clear day, cool light, pale blue haze."
+  },
+  {
+   "name": "hay-day",
+   "file": "assets/img/hay-day.png",
+   "size": [
+    168,
+    120
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "One round straw bale, seen straight from the side, stands on the lower edge. clear day, cool light, pale blue haze."
+  },
+  {
+   "name": "reeds-day",
+   "file": "assets/img/reeds-day.png",
+   "size": [
+    220,
+    184
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "Reeds with brown heads, seen straight from the side, stands on the lower edge. clear day, cool light, pale blue haze."
+  },
+  {
+   "name": "tea-day",
+   "file": "assets/img/tea-day.png",
+   "size": [
+    300,
+    92
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A low row of tea bushes, seen straight from the side, stands on the lower edge. clear day, cool light, pale blue haze."
+  },
+  {
+   "name": "tower-day",
+   "file": "assets/img/tower-day.png",
+   "size": [
+    200,
+    460
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A plain block of flats, seen straight from the side, stands on the lower edge. clear day, cool light, pale blue haze."
+  },
+  {
+   "name": "sky-dusk",
+   "file": "assets/img/sky-dusk.png",
+   "size": [
+    2560,
+    1440
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "Only sky, after sunset, violet and orange light, windows lit, a small soft sun, long thin clouds. No land. Calm."
+  },
+  {
+   "name": "far-field-dusk",
+   "file": "assets/img/far-field-dusk.png",
+   "size": [
+    3200,
+    660
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "flat farm country: pale blue-grey far hills, very pale, after sunset, violet and orange light, windows lit. Wide strip that repeats without a seam from left to right; above the ridge transparent; the lower half one even colour."
+  },
+  {
+   "name": "mid-field-dusk",
+   "file": "assets/img/mid-field-dusk.png",
+   "size": [
+    3200,
+    640
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "flat farm country: a low hill of striped fields with small farmhouses and round trees along its ridge, half pale with distance, after sunset, violet and orange light, windows lit. Wide strip that repeats without a seam from left to right; above transparent."
+  },
+  {
+   "name": "ground-field-dusk",
+   "file": "assets/img/ground-field-dusk.png",
+   "size": [
+    124,
+    1240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A narrow upright slice of road and bank seen from the side, repeats without a seam to left and right: at the top a thin verge, then dark asphalt (lighter where there is snow) with two thin pale edge lines at 17 and 45 points from the top, below it dry yellow-green grass going slowly darker to the bottom. after sunset, violet and orange light, windows lit."
+  },
+  {
+   "name": "tuft0-field-dusk",
+   "file": "assets/img/tuft0-field-dusk.png",
+   "size": [
+    220,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small loose tuft: dry yellow-green grass, roots at the lower edge. after sunset, violet and orange light, windows lit."
+  },
+  {
+   "name": "tuft1-field-dusk",
+   "file": "assets/img/tuft1-field-dusk.png",
+   "size": [
+    220,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small tuft with a few tiny flowers: dry yellow-green grass, roots at the lower edge. after sunset, violet and orange light, windows lit."
+  },
+  {
+   "name": "far-dam-dusk",
+   "file": "assets/img/far-dam-dusk.png",
+   "size": [
+    3200,
+    660
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a wide reservoir: far low hills over a band of water with thin light strokes, very pale, after sunset, violet and orange light, windows lit. Wide strip that repeats without a seam from left to right; above the ridge transparent; the lower half one even colour."
+  },
+  {
+   "name": "mid-dam-dusk",
+   "file": "assets/img/mid-dam-dusk.png",
+   "size": [
+    3200,
+    640
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a wide reservoir: a green dyke with round trees, half pale with distance, after sunset, violet and orange light, windows lit. Wide strip that repeats without a seam from left to right; above transparent."
+  },
+  {
+   "name": "ground-dam-dusk",
+   "file": "assets/img/ground-dam-dusk.png",
+   "size": [
+    124,
+    1240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A narrow upright slice of road and bank seen from the side, repeats without a seam to left and right: at the top a thin verge, then dark asphalt (lighter where there is snow) with two thin pale edge lines at 17 and 45 points from the top, below it fresh green grass going slowly darker to the bottom. after sunset, violet and orange light, windows lit."
+  },
+  {
+   "name": "tuft0-dam-dusk",
+   "file": "assets/img/tuft0-dam-dusk.png",
+   "size": [
+    220,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small loose tuft: fresh green grass, roots at the lower edge. after sunset, violet and orange light, windows lit."
+  },
+  {
+   "name": "tuft1-dam-dusk",
+   "file": "assets/img/tuft1-dam-dusk.png",
+   "size": [
+    220,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small tuft with a few tiny flowers: fresh green grass, roots at the lower edge. after sunset, violet and orange light, windows lit."
+  },
+  {
+   "name": "far-town-dusk",
+   "file": "assets/img/far-town-dusk.png",
+   "size": [
+    3200,
+    660
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a country town: far blue-grey hills, very pale, after sunset, violet and orange light, windows lit. Wide strip that repeats without a seam from left to right; above the ridge transparent; the lower half one even colour."
+  },
+  {
+   "name": "mid-town-dusk",
+   "file": "assets/img/mid-town-dusk.png",
+   "size": [
+    3200,
+    640
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a country town: a hill with fields and many small houses with red roofs, half pale with distance, after sunset, violet and orange light, windows lit. Wide strip that repeats without a seam from left to right; above transparent."
+  },
+  {
+   "name": "ground-town-dusk",
+   "file": "assets/img/ground-town-dusk.png",
+   "size": [
+    124,
+    1240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A narrow upright slice of road and bank seen from the side, repeats without a seam to left and right: at the top a thin verge, then dark asphalt (lighter where there is snow) with two thin pale edge lines at 17 and 45 points from the top, below it green grass with dust going slowly darker to the bottom. after sunset, violet and orange light, windows lit."
+  },
+  {
+   "name": "tuft0-town-dusk",
+   "file": "assets/img/tuft0-town-dusk.png",
+   "size": [
+    220,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small loose tuft: green grass with dust, roots at the lower edge. after sunset, violet and orange light, windows lit."
+  },
+  {
+   "name": "tuft1-town-dusk",
+   "file": "assets/img/tuft1-town-dusk.png",
+   "size": [
+    220,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small tuft with a few tiny flowers: green grass with dust, roots at the lower edge. after sunset, violet and orange light, windows lit."
+  },
+  {
+   "name": "far-hill-dusk",
+   "file": "assets/img/far-hill-dusk.png",
+   "size": [
+    3200,
+    660
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "steep wooded hills: sharp far mountain ridges, very pale, after sunset, violet and orange light, windows lit. Wide strip that repeats without a seam from left to right; above the ridge transparent; the lower half one even colour."
+  },
+  {
+   "name": "mid-hill-dusk",
+   "file": "assets/img/mid-hill-dusk.png",
+   "size": [
+    3200,
+    640
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "steep wooded hills: a dark green slope with fir trees on its ridge, half pale with distance, after sunset, violet and orange light, windows lit. Wide strip that repeats without a seam from left to right; above transparent."
+  },
+  {
+   "name": "ground-hill-dusk",
+   "file": "assets/img/ground-hill-dusk.png",
+   "size": [
+    124,
+    1240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A narrow upright slice of road and bank seen from the side, repeats without a seam to left and right: at the top a thin verge, then dark asphalt (lighter where there is snow) with two thin pale edge lines at 17 and 45 points from the top, below it deep green grass going slowly darker to the bottom. after sunset, violet and orange light, windows lit."
+  },
+  {
+   "name": "tuft0-hill-dusk",
+   "file": "assets/img/tuft0-hill-dusk.png",
+   "size": [
+    220,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small loose tuft: deep green grass, roots at the lower edge. after sunset, violet and orange light, windows lit."
+  },
+  {
+   "name": "tuft1-hill-dusk",
+   "file": "assets/img/tuft1-hill-dusk.png",
+   "size": [
+    220,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small tuft with a few tiny flowers: deep green grass, roots at the lower edge. after sunset, violet and orange light, windows lit."
+  },
+  {
+   "name": "far-tea-dusk",
+   "file": "assets/img/far-tea-dusk.png",
+   "size": [
+    3200,
+    660
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "tea hills: soft far mountains, very pale, after sunset, violet and orange light, windows lit. Wide strip that repeats without a seam from left to right; above the ridge transparent; the lower half one even colour."
+  },
+  {
+   "name": "mid-tea-dusk",
+   "file": "assets/img/mid-tea-dusk.png",
+   "size": [
+    3200,
+    640
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "tea hills: a hill covered with even rows of round tea bushes, half pale with distance, after sunset, violet and orange light, windows lit. Wide strip that repeats without a seam from left to right; above transparent."
+  },
+  {
+   "name": "ground-tea-dusk",
+   "file": "assets/img/ground-tea-dusk.png",
+   "size": [
+    124,
+    1240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A narrow upright slice of road and bank seen from the side, repeats without a seam to left and right: at the top a thin verge, then dark asphalt (lighter where there is snow) with two thin pale edge lines at 17 and 45 points from the top, below it rich green grass going slowly darker to the bottom. after sunset, violet and orange light, windows lit."
+  },
+  {
+   "name": "tuft0-tea-dusk",
+   "file": "assets/img/tuft0-tea-dusk.png",
+   "size": [
+    220,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small loose tuft: rich green grass, roots at the lower edge. after sunset, violet and orange light, windows lit."
+  },
+  {
+   "name": "tuft1-tea-dusk",
+   "file": "assets/img/tuft1-tea-dusk.png",
+   "size": [
+    220,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small tuft with a few tiny flowers: rich green grass, roots at the lower edge. after sunset, violet and orange light, windows lit."
+  },
+  {
+   "name": "far-snow-dusk",
+   "file": "assets/img/far-snow-dusk.png",
+   "size": [
+    3200,
+    660
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "winter hills after snowfall: sharp white-blue mountains, very pale, after sunset, violet and orange light, windows lit. Wide strip that repeats without a seam from left to right; above the ridge transparent; the lower half one even colour."
+  },
+  {
+   "name": "mid-snow-dusk",
+   "file": "assets/img/mid-snow-dusk.png",
+   "size": [
+    3200,
+    640
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "winter hills after snowfall: a white slope with dark firs on its ridge, blue shadows, half pale with distance, after sunset, violet and orange light, windows lit. Wide strip that repeats without a seam from left to right; above transparent."
+  },
+  {
+   "name": "ground-snow-dusk",
+   "file": "assets/img/ground-snow-dusk.png",
+   "size": [
+    124,
+    1240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A narrow upright slice of road and bank seen from the side, repeats without a seam to left and right: at the top a thin verge, then dark asphalt (lighter where there is snow) with two thin pale edge lines at 17 and 45 points from the top, below it snow with a few dry stalks going slowly darker to the bottom. after sunset, violet and orange light, windows lit."
+  },
+  {
+   "name": "tuft0-snow-dusk",
+   "file": "assets/img/tuft0-snow-dusk.png",
+   "size": [
+    220,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small loose tuft: snow with a few dry stalks, roots at the lower edge. after sunset, violet and orange light, windows lit."
+  },
+  {
+   "name": "tuft1-snow-dusk",
+   "file": "assets/img/tuft1-snow-dusk.png",
+   "size": [
+    220,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small tuft with a few tiny flowers: snow with a few dry stalks, roots at the lower edge. after sunset, violet and orange light, windows lit."
+  },
+  {
+   "name": "far-city-dusk",
+   "file": "assets/img/far-city-dusk.png",
+   "size": [
+    3200,
+    660
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "the edge of a city: a far skyline of plain towers before hills, very pale, after sunset, violet and orange light, windows lit. Wide strip that repeats without a seam from left to right; above the ridge transparent; the lower half one even colour."
+  },
+  {
+   "name": "mid-city-dusk",
+   "file": "assets/img/mid-city-dusk.png",
+   "size": [
+    3200,
+    640
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "the edge of a city: a brown-green slope with small houses, half pale with distance, after sunset, violet and orange light, windows lit. Wide strip that repeats without a seam from left to right; above transparent."
+  },
+  {
+   "name": "ground-city-dusk",
+   "file": "assets/img/ground-city-dusk.png",
+   "size": [
+    124,
+    1240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A narrow upright slice of road and bank seen from the side, repeats without a seam to left and right: at the top a thin verge, then dark asphalt (lighter where there is snow) with two thin pale edge lines at 17 and 45 points from the top, below it worn grass going slowly darker to the bottom. after sunset, violet and orange light, windows lit."
+  },
+  {
+   "name": "tuft0-city-dusk",
+   "file": "assets/img/tuft0-city-dusk.png",
+   "size": [
+    220,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small loose tuft: worn grass, roots at the lower edge. after sunset, violet and orange light, windows lit."
+  },
+  {
+   "name": "tuft1-city-dusk",
+   "file": "assets/img/tuft1-city-dusk.png",
+   "size": [
+    220,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small tuft with a few tiny flowers: worn grass, roots at the lower edge. after sunset, violet and orange light, windows lit."
+  },
+  {
+   "name": "poplar-dusk",
+   "file": "assets/img/poplar-dusk.png",
+   "size": [
+    140,
+    400
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A slender tall poplar, seen straight from the side, stands on the lower edge. after sunset, violet and orange light, windows lit."
+  },
+  {
+   "name": "tree-dusk",
+   "file": "assets/img/tree-dusk.png",
+   "size": [
+    300,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A broad round tree with a short trunk, seen straight from the side, stands on the lower edge. after sunset, violet and orange light, windows lit."
+  },
+  {
+   "name": "pine-dusk",
+   "file": "assets/img/pine-dusk.png",
+   "size": [
+    220,
+    340
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A dark fir, seen straight from the side, stands on the lower edge. after sunset, violet and orange light, windows lit."
+  },
+  {
+   "name": "pine-snow-dusk",
+   "file": "assets/img/pine-snow-dusk.png",
+   "size": [
+    220,
+    340
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A fir with thick snow on its branches, seen straight from the side, stands on the lower edge. after sunset, violet and orange light, windows lit."
+  },
+  {
+   "name": "pole-dusk",
+   "file": "assets/img/pole-dusk.png",
+   "size": [
+    128,
+    380
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "An old wooden telegraph pole with two crossbars and white insulators, no wires, seen straight from the side, stands on the lower edge. after sunset, violet and orange light, windows lit."
+  },
+  {
+   "name": "house-dusk",
+   "file": "assets/img/house-dusk.png",
+   "size": [
+    300,
+    260
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small plastered house with a red tiled roof, a door and two windows, seen straight from the side, stands on the lower edge. after sunset, violet and orange light, windows lit."
+  },
+  {
+   "name": "school-dusk",
+   "file": "assets/img/school-dusk.png",
+   "size": [
+    460,
+    252
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A long two-storey country school, cream walls, blue door, small red flag, seen straight from the side, stands on the lower edge. after sunset, violet and orange light, windows lit."
+  },
+  {
+   "name": "stall-dusk",
+   "file": "assets/img/stall-dusk.png",
+   "size": [
+    236,
+    184
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A market stall with a striped awning and fruit, seen straight from the side, stands on the lower edge. after sunset, violet and orange light, windows lit."
+  },
+  {
+   "name": "rail-dusk",
+   "file": "assets/img/rail-dusk.png",
+   "size": [
+    360,
+    84
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A white bridge railing, repeats left and right, seen straight from the side, stands on the lower edge. after sunset, violet and orange light, windows lit."
+  },
+  {
+   "name": "lamp-dusk",
+   "file": "assets/img/lamp-dusk.png",
+   "size": [
+    140,
+    320
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A slim street lamp with a curved arm to the right, seen straight from the side, stands on the lower edge. after sunset, violet and orange light, windows lit."
+  },
+  {
+   "name": "hay-dusk",
+   "file": "assets/img/hay-dusk.png",
+   "size": [
+    168,
+    120
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "One round straw bale, seen straight from the side, stands on the lower edge. after sunset, violet and orange light, windows lit."
+  },
+  {
+   "name": "reeds-dusk",
+   "file": "assets/img/reeds-dusk.png",
+   "size": [
+    220,
+    184
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "Reeds with brown heads, seen straight from the side, stands on the lower edge. after sunset, violet and orange light, windows lit."
+  },
+  {
+   "name": "tea-dusk",
+   "file": "assets/img/tea-dusk.png",
+   "size": [
+    300,
+    92
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A low row of tea bushes, seen straight from the side, stands on the lower edge. after sunset, violet and orange light, windows lit."
+  },
+  {
+   "name": "tower-dusk",
+   "file": "assets/img/tower-dusk.png",
+   "size": [
+    200,
+    460
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A plain block of flats, seen straight from the side, stands on the lower edge. after sunset, violet and orange light, windows lit."
+  },
+  {
+   "name": "truck-00",
+   "file": "assets/img/truck-00.png",
+   "size": [
+    480,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small old lorry of the nineteen-fifties from the side, driving to the right, round cab and nose, open bed of boards behind. WITHOUT wheels (empty arches at 46 and 192 of 240 points). Bottle green with a cream stripe; a young driver, beside them an old man with a cap. Bed of dark wooden boards."
+  },
+  {
+   "name": "truck-00-load",
+   "file": "assets/img/truck-00-load.png",
+   "size": [
+    480,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small old lorry of the nineteen-fifties from the side, driving to the right, round cab and nose, open bed of boards behind. WITHOUT wheels (empty arches at 46 and 192 of 240 points). Bottle green with a cream stripe; a young driver, beside them an old man with a cap. Bed of dark wooden boards. Piled with green water melons."
+  },
+  {
+   "name": "truck-01",
+   "file": "assets/img/truck-01.png",
+   "size": [
+    480,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small old lorry of the nineteen-fifties from the side, driving to the right, round cab and nose, open bed of boards behind. WITHOUT wheels (empty arches at 46 and 192 of 240 points). Bottle green with a cream stripe; a young driver, beside them an old man with a cap. Bed of lighter boards, lower."
+  },
+  {
+   "name": "truck-01-load",
+   "file": "assets/img/truck-01-load.png",
+   "size": [
+    480,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small old lorry of the nineteen-fifties from the side, driving to the right, round cab and nose, open bed of boards behind. WITHOUT wheels (empty arches at 46 and 192 of 240 points). Bottle green with a cream stripe; a young driver, beside them an old man with a cap. Bed of lighter boards, lower. Piled with green water melons."
+  },
+  {
+   "name": "truck-02",
+   "file": "assets/img/truck-02.png",
+   "size": [
+    480,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small old lorry of the nineteen-fifties from the side, driving to the right, round cab and nose, open bed of boards behind. WITHOUT wheels (empty arches at 46 and 192 of 240 points). Bottle green with a cream stripe; a young driver, beside them an old man with a cap. Bed of light grey metal."
+  },
+  {
+   "name": "truck-02-load",
+   "file": "assets/img/truck-02-load.png",
+   "size": [
+    480,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small old lorry of the nineteen-fifties from the side, driving to the right, round cab and nose, open bed of boards behind. WITHOUT wheels (empty arches at 46 and 192 of 240 points). Bottle green with a cream stripe; a young driver, beside them an old man with a cap. Bed of light grey metal. Piled with green water melons."
+  },
+  {
+   "name": "truck-03",
+   "file": "assets/img/truck-03.png",
+   "size": [
+    480,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small old lorry of the nineteen-fifties from the side, driving to the right, round cab and nose, open bed of boards behind. WITHOUT wheels (empty arches at 46 and 192 of 240 points). Bottle green with a cream stripe; a young driver, beside them an old man with a cap. Bed of thin bright aluminium, low."
+  },
+  {
+   "name": "truck-03-load",
+   "file": "assets/img/truck-03-load.png",
+   "size": [
+    480,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small old lorry of the nineteen-fifties from the side, driving to the right, round cab and nose, open bed of boards behind. WITHOUT wheels (empty arches at 46 and 192 of 240 points). Bottle green with a cream stripe; a young driver, beside them an old man with a cap. Bed of thin bright aluminium, low. Piled with green water melons."
+  },
+  {
+   "name": "truck-10",
+   "file": "assets/img/truck-10.png",
+   "size": [
+    480,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small old lorry of the nineteen-fifties from the side, driving to the right, round cab and nose, open bed of boards behind. WITHOUT wheels (empty arches at 46 and 192 of 240 points). Bottle green with a cream stripe; a young driver, beside them an old man with a cap. A small wind shield on the cab. Bed of dark wooden boards."
+  },
+  {
+   "name": "truck-10-load",
+   "file": "assets/img/truck-10-load.png",
+   "size": [
+    480,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small old lorry of the nineteen-fifties from the side, driving to the right, round cab and nose, open bed of boards behind. WITHOUT wheels (empty arches at 46 and 192 of 240 points). Bottle green with a cream stripe; a young driver, beside them an old man with a cap. A small wind shield on the cab. Bed of dark wooden boards. Piled with green water melons."
+  },
+  {
+   "name": "truck-11",
+   "file": "assets/img/truck-11.png",
+   "size": [
+    480,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small old lorry of the nineteen-fifties from the side, driving to the right, round cab and nose, open bed of boards behind. WITHOUT wheels (empty arches at 46 and 192 of 240 points). Bottle green with a cream stripe; a young driver, beside them an old man with a cap. A small wind shield on the cab. Bed of lighter boards, lower."
+  },
+  {
+   "name": "truck-11-load",
+   "file": "assets/img/truck-11-load.png",
+   "size": [
+    480,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small old lorry of the nineteen-fifties from the side, driving to the right, round cab and nose, open bed of boards behind. WITHOUT wheels (empty arches at 46 and 192 of 240 points). Bottle green with a cream stripe; a young driver, beside them an old man with a cap. A small wind shield on the cab. Bed of lighter boards, lower. Piled with green water melons."
+  },
+  {
+   "name": "truck-12",
+   "file": "assets/img/truck-12.png",
+   "size": [
+    480,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small old lorry of the nineteen-fifties from the side, driving to the right, round cab and nose, open bed of boards behind. WITHOUT wheels (empty arches at 46 and 192 of 240 points). Bottle green with a cream stripe; a young driver, beside them an old man with a cap. A small wind shield on the cab. Bed of light grey metal."
+  },
+  {
+   "name": "truck-12-load",
+   "file": "assets/img/truck-12-load.png",
+   "size": [
+    480,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small old lorry of the nineteen-fifties from the side, driving to the right, round cab and nose, open bed of boards behind. WITHOUT wheels (empty arches at 46 and 192 of 240 points). Bottle green with a cream stripe; a young driver, beside them an old man with a cap. A small wind shield on the cab. Bed of light grey metal. Piled with green water melons."
+  },
+  {
+   "name": "truck-13",
+   "file": "assets/img/truck-13.png",
+   "size": [
+    480,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small old lorry of the nineteen-fifties from the side, driving to the right, round cab and nose, open bed of boards behind. WITHOUT wheels (empty arches at 46 and 192 of 240 points). Bottle green with a cream stripe; a young driver, beside them an old man with a cap. A small wind shield on the cab. Bed of thin bright aluminium, low."
+  },
+  {
+   "name": "truck-13-load",
+   "file": "assets/img/truck-13-load.png",
+   "size": [
+    480,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small old lorry of the nineteen-fifties from the side, driving to the right, round cab and nose, open bed of boards behind. WITHOUT wheels (empty arches at 46 and 192 of 240 points). Bottle green with a cream stripe; a young driver, beside them an old man with a cap. A small wind shield on the cab. Bed of thin bright aluminium, low. Piled with green water melons."
+  },
+  {
+   "name": "truck-20",
+   "file": "assets/img/truck-20.png",
+   "size": [
+    480,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small old lorry of the nineteen-fifties from the side, driving to the right, round cab and nose, open bed of boards behind. WITHOUT wheels (empty arches at 46 and 192 of 240 points). Bottle green with a cream stripe; a young driver, beside them an old man with a cap. A larger rounded wind shield on the cab. Bed of dark wooden boards."
+  },
+  {
+   "name": "truck-20-load",
+   "file": "assets/img/truck-20-load.png",
+   "size": [
+    480,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small old lorry of the nineteen-fifties from the side, driving to the right, round cab and nose, open bed of boards behind. WITHOUT wheels (empty arches at 46 and 192 of 240 points). Bottle green with a cream stripe; a young driver, beside them an old man with a cap. A larger rounded wind shield on the cab. Bed of dark wooden boards. Piled with green water melons."
+  },
+  {
+   "name": "truck-21",
+   "file": "assets/img/truck-21.png",
+   "size": [
+    480,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small old lorry of the nineteen-fifties from the side, driving to the right, round cab and nose, open bed of boards behind. WITHOUT wheels (empty arches at 46 and 192 of 240 points). Bottle green with a cream stripe; a young driver, beside them an old man with a cap. A larger rounded wind shield on the cab. Bed of lighter boards, lower."
+  },
+  {
+   "name": "truck-21-load",
+   "file": "assets/img/truck-21-load.png",
+   "size": [
+    480,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small old lorry of the nineteen-fifties from the side, driving to the right, round cab and nose, open bed of boards behind. WITHOUT wheels (empty arches at 46 and 192 of 240 points). Bottle green with a cream stripe; a young driver, beside them an old man with a cap. A larger rounded wind shield on the cab. Bed of lighter boards, lower. Piled with green water melons."
+  },
+  {
+   "name": "truck-22",
+   "file": "assets/img/truck-22.png",
+   "size": [
+    480,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small old lorry of the nineteen-fifties from the side, driving to the right, round cab and nose, open bed of boards behind. WITHOUT wheels (empty arches at 46 and 192 of 240 points). Bottle green with a cream stripe; a young driver, beside them an old man with a cap. A larger rounded wind shield on the cab. Bed of light grey metal."
+  },
+  {
+   "name": "truck-22-load",
+   "file": "assets/img/truck-22-load.png",
+   "size": [
+    480,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small old lorry of the nineteen-fifties from the side, driving to the right, round cab and nose, open bed of boards behind. WITHOUT wheels (empty arches at 46 and 192 of 240 points). Bottle green with a cream stripe; a young driver, beside them an old man with a cap. A larger rounded wind shield on the cab. Bed of light grey metal. Piled with green water melons."
+  },
+  {
+   "name": "truck-23",
+   "file": "assets/img/truck-23.png",
+   "size": [
+    480,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small old lorry of the nineteen-fifties from the side, driving to the right, round cab and nose, open bed of boards behind. WITHOUT wheels (empty arches at 46 and 192 of 240 points). Bottle green with a cream stripe; a young driver, beside them an old man with a cap. A larger rounded wind shield on the cab. Bed of thin bright aluminium, low."
+  },
+  {
+   "name": "truck-23-load",
+   "file": "assets/img/truck-23-load.png",
+   "size": [
+    480,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small old lorry of the nineteen-fifties from the side, driving to the right, round cab and nose, open bed of boards behind. WITHOUT wheels (empty arches at 46 and 192 of 240 points). Bottle green with a cream stripe; a young driver, beside them an old man with a cap. A larger rounded wind shield on the cab. Bed of thin bright aluminium, low. Piled with green water melons."
+  },
+  {
+   "name": "truck-30",
+   "file": "assets/img/truck-30.png",
+   "size": [
+    480,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small old lorry of the nineteen-fifties from the side, driving to the right, round cab and nose, open bed of boards behind. WITHOUT wheels (empty arches at 46 and 192 of 240 points). Bottle green with a cream stripe; a young driver, beside them an old man with a cap. Wind shield and a smooth lower front. Bed of dark wooden boards."
+  },
+  {
+   "name": "truck-30-load",
+   "file": "assets/img/truck-30-load.png",
+   "size": [
+    480,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small old lorry of the nineteen-fifties from the side, driving to the right, round cab and nose, open bed of boards behind. WITHOUT wheels (empty arches at 46 and 192 of 240 points). Bottle green with a cream stripe; a young driver, beside them an old man with a cap. Wind shield and a smooth lower front. Bed of dark wooden boards. Piled with green water melons."
+  },
+  {
+   "name": "truck-31",
+   "file": "assets/img/truck-31.png",
+   "size": [
+    480,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small old lorry of the nineteen-fifties from the side, driving to the right, round cab and nose, open bed of boards behind. WITHOUT wheels (empty arches at 46 and 192 of 240 points). Bottle green with a cream stripe; a young driver, beside them an old man with a cap. Wind shield and a smooth lower front. Bed of lighter boards, lower."
+  },
+  {
+   "name": "truck-31-load",
+   "file": "assets/img/truck-31-load.png",
+   "size": [
+    480,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small old lorry of the nineteen-fifties from the side, driving to the right, round cab and nose, open bed of boards behind. WITHOUT wheels (empty arches at 46 and 192 of 240 points). Bottle green with a cream stripe; a young driver, beside them an old man with a cap. Wind shield and a smooth lower front. Bed of lighter boards, lower. Piled with green water melons."
+  },
+  {
+   "name": "truck-32",
+   "file": "assets/img/truck-32.png",
+   "size": [
+    480,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small old lorry of the nineteen-fifties from the side, driving to the right, round cab and nose, open bed of boards behind. WITHOUT wheels (empty arches at 46 and 192 of 240 points). Bottle green with a cream stripe; a young driver, beside them an old man with a cap. Wind shield and a smooth lower front. Bed of light grey metal."
+  },
+  {
+   "name": "truck-32-load",
+   "file": "assets/img/truck-32-load.png",
+   "size": [
+    480,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small old lorry of the nineteen-fifties from the side, driving to the right, round cab and nose, open bed of boards behind. WITHOUT wheels (empty arches at 46 and 192 of 240 points). Bottle green with a cream stripe; a young driver, beside them an old man with a cap. Wind shield and a smooth lower front. Bed of light grey metal. Piled with green water melons."
+  },
+  {
+   "name": "truck-33",
+   "file": "assets/img/truck-33.png",
+   "size": [
+    480,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small old lorry of the nineteen-fifties from the side, driving to the right, round cab and nose, open bed of boards behind. WITHOUT wheels (empty arches at 46 and 192 of 240 points). Bottle green with a cream stripe; a young driver, beside them an old man with a cap. Wind shield and a smooth lower front. Bed of thin bright aluminium, low."
+  },
+  {
+   "name": "truck-33-load",
+   "file": "assets/img/truck-33-load.png",
+   "size": [
+    480,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small old lorry of the nineteen-fifties from the side, driving to the right, round cab and nose, open bed of boards behind. WITHOUT wheels (empty arches at 46 and 192 of 240 points). Bottle green with a cream stripe; a young driver, beside them an old man with a cap. Wind shield and a smooth lower front. Bed of thin bright aluminium, low. Piled with green water melons."
+  },
+  {
+   "name": "truck-40",
+   "file": "assets/img/truck-40.png",
+   "size": [
+    480,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small old lorry of the nineteen-fifties from the side, driving to the right, round cab and nose, open bed of boards behind. WITHOUT wheels (empty arches at 46 and 192 of 240 points). Bottle green with a cream stripe; a young driver, beside them an old man with a cap. Large wind shield, smooth lower front. Bed of dark wooden boards."
+  },
+  {
+   "name": "truck-40-load",
+   "file": "assets/img/truck-40-load.png",
+   "size": [
+    480,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small old lorry of the nineteen-fifties from the side, driving to the right, round cab and nose, open bed of boards behind. WITHOUT wheels (empty arches at 46 and 192 of 240 points). Bottle green with a cream stripe; a young driver, beside them an old man with a cap. Large wind shield, smooth lower front. Bed of dark wooden boards. Piled with green water melons."
+  },
+  {
+   "name": "truck-41",
+   "file": "assets/img/truck-41.png",
+   "size": [
+    480,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small old lorry of the nineteen-fifties from the side, driving to the right, round cab and nose, open bed of boards behind. WITHOUT wheels (empty arches at 46 and 192 of 240 points). Bottle green with a cream stripe; a young driver, beside them an old man with a cap. Large wind shield, smooth lower front. Bed of lighter boards, lower."
+  },
+  {
+   "name": "truck-41-load",
+   "file": "assets/img/truck-41-load.png",
+   "size": [
+    480,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small old lorry of the nineteen-fifties from the side, driving to the right, round cab and nose, open bed of boards behind. WITHOUT wheels (empty arches at 46 and 192 of 240 points). Bottle green with a cream stripe; a young driver, beside them an old man with a cap. Large wind shield, smooth lower front. Bed of lighter boards, lower. Piled with green water melons."
+  },
+  {
+   "name": "truck-42",
+   "file": "assets/img/truck-42.png",
+   "size": [
+    480,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small old lorry of the nineteen-fifties from the side, driving to the right, round cab and nose, open bed of boards behind. WITHOUT wheels (empty arches at 46 and 192 of 240 points). Bottle green with a cream stripe; a young driver, beside them an old man with a cap. Large wind shield, smooth lower front. Bed of light grey metal."
+  },
+  {
+   "name": "truck-42-load",
+   "file": "assets/img/truck-42-load.png",
+   "size": [
+    480,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small old lorry of the nineteen-fifties from the side, driving to the right, round cab and nose, open bed of boards behind. WITHOUT wheels (empty arches at 46 and 192 of 240 points). Bottle green with a cream stripe; a young driver, beside them an old man with a cap. Large wind shield, smooth lower front. Bed of light grey metal. Piled with green water melons."
+  },
+  {
+   "name": "truck-43",
+   "file": "assets/img/truck-43.png",
+   "size": [
+    480,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small old lorry of the nineteen-fifties from the side, driving to the right, round cab and nose, open bed of boards behind. WITHOUT wheels (empty arches at 46 and 192 of 240 points). Bottle green with a cream stripe; a young driver, beside them an old man with a cap. Large wind shield, smooth lower front. Bed of thin bright aluminium, low."
+  },
+  {
+   "name": "truck-43-load",
+   "file": "assets/img/truck-43-load.png",
+   "size": [
+    480,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small old lorry of the nineteen-fifties from the side, driving to the right, round cab and nose, open bed of boards behind. WITHOUT wheels (empty arches at 46 and 192 of 240 points). Bottle green with a cream stripe; a young driver, beside them an old man with a cap. Large wind shield, smooth lower front. Bed of thin bright aluminium, low. Piled with green water melons."
+  },
+  {
+   "name": "truck-qin",
+   "file": "assets/img/truck-qin.png",
+   "size": [
+    480,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small old lorry of the nineteen-fifties from the side, driving to the right, round cab and nose, open bed of boards behind. WITHOUT wheels (empty arches at 46 and 192 of 240 points). Dark blue, light stripe; a very old driver with white hair."
+  },
+  {
+   "name": "truck-hui",
+   "file": "assets/img/truck-hui.png",
+   "size": [
+    480,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small old lorry of the nineteen-fifties from the side, driving to the right, round cab and nose, open bed of boards behind. WITHOUT wheels (empty arches at 46 and 192 of 240 points). Warm yellow, cream stripe; a calm woman of fifty."
+  },
+  {
+   "name": "truck-feng",
+   "file": "assets/img/truck-feng.png",
+   "size": [
+    480,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small old lorry of the nineteen-fifties from the side, driving to the right, round cab and nose, open bed of boards behind. WITHOUT wheels (empty arches at 46 and 192 of 240 points). Bright red; a young man with black hair, leaning forward."
+  },
+  {
+   "name": "wheel",
+   "file": "assets/img/wheel.png",
+   "size": [
+    132,
+    132
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "One lorry wheel from the side: black tyre, cream steel disc with five round holes. Fills the picture."
+  },
+  {
+   "name": "limit",
+   "file": "assets/img/limit.png",
+   "size": [
+    148,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A round road sign, white with a red rim, EMPTY inside, on a thin grey pole."
+  },
+  {
+   "name": "limit-end",
+   "file": "assets/img/limit-end.png",
+   "size": [
+    148,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A round white road sign with one grey diagonal line, on a thin grey pole."
+  },
+  {
+   "name": "badge",
+   "file": "assets/img/badge.png",
+   "size": [
+    184,
+    184
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same round sign without its pole: white, red rim, empty inside."
+  },
+  {
+   "name": "sock",
+   "file": "assets/img/sock.png",
+   "size": [
+    140,
+    260
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A red and white striped wind sock blown to the right, on a pole."
+  },
+  {
+   "name": "flag",
+   "file": "assets/img/flag.png",
+   "size": [
+    260,
+    380
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A large black and white checked flag on a pole at the left."
+  },
+  {
+   "name": "mark-qin",
+   "file": "assets/img/mark-qin.png",
+   "size": [
+    92,
+    148
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A tiny blue pennant on a white stick."
+  },
+  {
+   "name": "mark-hui",
+   "file": "assets/img/mark-hui.png",
+   "size": [
+    92,
+    148
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A tiny yellow pennant on a white stick."
+  },
+  {
+   "name": "mark-feng",
+   "file": "assets/img/mark-feng.png",
+   "size": [
+    92,
+    148
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A tiny red pennant on a white stick."
+  },
+  {
+   "name": "stone",
+   "file": "assets/img/stone.png",
+   "size": [
+    148,
+    132
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A rough grey milestone with a flat empty face."
+  },
+  {
+   "name": "glass",
+   "file": "assets/img/glass.png",
+   "size": [
+    208,
+    536
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "An old clear glass litre bottle with a cork, thick rim lights, fine white marks on its right side. The glass see-through, the inside EMPTY."
+  },
+  {
+   "name": "glass-back",
+   "file": "assets/img/glass-back.png",
+   "size": [
+    208,
+    536
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The dark see-through back of the same bottle, same outline."
+  },
+  {
+   "name": "petrol",
+   "file": "assets/img/petrol.png",
+   "size": [
+    168,
+    360
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "Amber petrol as an upright rounded block, lit from inside, a thin bright line at its top."
+  },
+  {
+   "name": "puff",
+   "file": "assets/img/puff.png",
+   "size": [
+    120,
+    120
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "One soft round puff of grey smoke."
+  },
+  {
+   "name": "flake",
+   "file": "assets/img/flake.png",
+   "size": [
+    24,
+    24
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "One soft snow flake, a white dot."
+  },
+  {
+   "name": "pedal",
+   "file": "assets/img/pedal.png",
+   "size": [
+    380,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A worn dark steel foot pedal with four grooves, seen from the front."
+  },
+  {
+   "name": "pedal-on",
+   "file": "assets/img/pedal-on.png",
+   "size": [
+    380,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same pedal pressed down and glowing amber."
+  },
+  {
+   "name": "brake",
+   "file": "assets/img/brake.png",
+   "size": [
+    256,
+    256
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A round dark steel button with a thin white ring."
+  },
+  {
+   "name": "brake-on",
+   "file": "assets/img/brake-on.png",
+   "size": [
+    256,
+    256
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same button pressed, red."
+  },
+  {
+   "name": "drop",
+   "file": "assets/img/drop.png",
+   "size": [
+    80,
+    84
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "One amber drop of petrol."
+  },
+  {
+   "name": "tick",
+   "file": "assets/img/tick.png",
+   "size": [
+    80,
+    80
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A white tick."
+  },
+  {
+   "name": "pause",
+   "file": "assets/img/pause.png",
+   "size": [
+    80,
+    80
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "Two white upright bars."
+  },
+  {
+   "name": "clock",
+   "file": "assets/img/clock.png",
+   "size": [
+    80,
+    80
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A plain white clock face with two dark hands."
+  },
+  {
+   "name": "tyres",
+   "file": "assets/img/tyres.png",
+   "size": [
+    252,
+    224
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "One new lorry tyre with its disc, three-quarter light."
+  },
+  {
+   "name": "nose",
+   "file": "assets/img/nose.png",
+   "size": [
+    252,
+    224
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A rounded green wind shield for a lorry cab."
+  },
+  {
+   "name": "body",
+   "file": "assets/img/body.png",
+   "size": [
+    252,
+    224
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A light aluminium lorry bed from the side."
+  },
+  {
+   "name": "light-on",
+   "file": "assets/img/light-on.png",
+   "size": [
+    140,
+    140
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A warm glowing light bulb hanging from above, soft halo."
+  },
+  {
+   "name": "light-off",
+   "file": "assets/img/light-off.png",
+   "size": [
+    140,
+    140
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same bulb, dark grey glass."
+  },
+  {
+   "name": "yard",
+   "file": "assets/img/yard.png",
+   "size": [
+    2560,
+    1440
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "A yard behind a house at nightfall: at the left a wooden shed with an open lit door and shelves of tins, at the right an empty yard under a violet sky with first stars; flat dark ground in the lower third. The right half and the ground stay empty."
+  },
+  {
+   "name": "barrel",
+   "file": "assets/img/barrel.png",
+   "size": [
+    340,
+    420
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A blue-grey steel drum with three hoops, open at the top, seen slightly from above."
+  },
+  {
+   "name": "hillside",
+   "file": "assets/img/hillside.png",
+   "size": [
+    2560,
+    1440
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "An evening hillside from afar: wooded green slope with ONE white road that winds from the lower left to the right and back to the upper left, violet sky above. The road passes the twelve places listed as STOPS in art.ts. No signs, no houses."
+  },
+  {
+   "name": "board-open",
+   "file": "assets/img/board-open.png",
+   "size": [
+    356,
+    208
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A blue enamel road sign with a white line around, EMPTY, on a pole."
+  },
+  {
+   "name": "board-won",
+   "file": "assets/img/board-won.png",
+   "size": [
+    356,
+    208
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same sign in green."
+  },
+  {
+   "name": "board-shut",
+   "file": "assets/img/board-shut.png",
+   "size": [
+    356,
+    208
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same sign, faded grey."
+  },
+  {
+   "name": "hand",
+   "file": "assets/img/hand.png",
+   "size": [
+    180,
+    216
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A white hand pointing with one finger, soft shadow."
+  },
+  {
+   "name": "kang",
+   "file": "assets/img/kang.png",
+   "size": [
+    248,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "Portrait of an old mate: olive cap, white moustache, laughing eyes, dark blue ground, thin cream frame."
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    1280
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "An old green lorry with a wooden bed rolls over the crest of a small country road at dawn, no smoke; behind it misty hills and poplars. In front, large, a clear glass bottle with a little amber petrol left. The upper third is calm sky for the title."
+  }
+ ]
+}

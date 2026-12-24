@@ -1,0 +1,115 @@
+{
+ "title": "The Whole Litre",
+ "zh": "一升油跑到头",
+ "game": "An old lorry, one litre of petrol, a country road. Hold to burn, let go to roll with the engine off.",
+ "player": "Watches the hill and the speed, holds still, enjoys not doing anything.",
+ "mood": "Early morning on an empty road. The silence after letting go is the reward.",
+ "music": [],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.08,
+   "often": "now and then",
+   "what": "A key on a page.",
+   "zh": "按键"
+  },
+  {
+   "name": "ignite",
+   "seconds": 0.7,
+   "often": "every few seconds",
+   "what": "The old engine catches; solid, a little worn.",
+   "zh": "点火"
+  },
+  {
+   "name": "cut",
+   "seconds": 0.6,
+   "often": "every few seconds",
+   "what": "The engine goes out and the world becomes quiet.",
+   "zh": "熄火"
+  },
+  {
+   "name": "brake",
+   "seconds": 0.7,
+   "often": "now and then",
+   "what": "Speed is thrown away; one feels a little sorry. Never shrill.",
+   "zh": "刹车"
+  },
+  {
+   "name": "crest",
+   "seconds": 1.2,
+   "often": "now and then",
+   "what": "Over the top: relief, very soft.",
+   "zh": "翻过坡顶"
+  },
+  {
+   "name": "pour",
+   "seconds": 1.6,
+   "often": "after each road",
+   "what": "What is left runs into the steel drum.",
+   "zh": "倒进大桶"
+  },
+  {
+   "name": "done",
+   "seconds": 2.4,
+   "often": "after each road",
+   "what": "Arrived with enough.",
+   "zh": "到了，够数"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.7,
+   "often": "now and then",
+   "what": "Out of petrol or not enough; kind, not mocking.",
+   "zh": "没够"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.6,
+   "often": "now and then",
+   "what": "A new part is fitted.",
+   "zh": "换零件"
+  },
+  {
+   "name": "lamp",
+   "seconds": 1.1,
+   "often": "now and then",
+   "what": "A light goes on in the yard.",
+   "zh": "点灯"
+  },
+  {
+   "name": "page",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "A sheet opens.",
+   "zh": "翻页"
+  },
+  {
+   "name": "engine",
+   "seconds": 3.5,
+   "often": "while burning, loops without a seam",
+   "what": "The old engine at work; its pitch follows the speed.",
+   "zh": "发动机"
+  },
+  {
+   "name": "wind",
+   "seconds": 7,
+   "often": "while rolling, loops without a seam",
+   "what": "Air along the cab; grows with the speed.",
+   "zh": "风"
+  },
+  {
+   "name": "tyre",
+   "seconds": 4.4,
+   "often": "while rolling, loops without a seam",
+   "what": "Tyres on old asphalt, low.",
+   "zh": "轮子"
+  },
+  {
+   "name": "morning",
+   "seconds": 13,
+   "often": "on the pages, loops without a seam",
+   "what": "Still air, a few birds far away.",
+   "zh": "清早"
+  }
+ ]
+}
