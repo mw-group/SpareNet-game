@@ -14,7 +14,7 @@ import { behind, CLOCKS, FINAL, GOOD, GRANDPA, STREETS, YU, type Line } from './
 function settle(s: Stage, then: () => void): void { const cloth = s.box(0, 0, 2400, 2400, '#17392f', Z.top + 5); void s.wait(0.05).then(() => { then(); void s.run(0.45, (k) => { cloth.alpha = 1 - k; }).then(() => cloth.kill()); }); }
 /** A steady tick from the shop, so that silence is never quite empty. */
 function steps(s: Stage, bpm: number): void { let t = 0, n = 0; s.each((dt) => { t += (dt * bpm) / 60; if (t >= 1) { t--; n++; hear(s.ctx, n % 2 ? 'step1' : 'step2', { volume: 0.12 }); } }); }
-const head = (s: Stage, text: string, to = 'street'): void => { s.sign(20, 596, text, 46, CREAM, Z.hud); s.button({ x: -298, y: 596, w: 92, h: 70, label: '<', size: 36, layer: Z.hud, tag: 'back', go: () => s.ctx.goto(to) }); s.onBack = () => s.ctx.goto(to); };
+const head = (s: Stage, text: string, to = 'street'): void => { s.sign(-24, 596, text, 46, CREAM, Z.hud); s.button({ x: -298, y: 596, w: 92, h: 70, label: '<', size: 36, layer: Z.hud, tag: 'back', go: () => s.ctx.goto(to) }); s.onBack = () => s.ctx.goto(to); };
 /** Somebody says something: the girl at the left, or Grandpa behind his door without a picture. */
 function speak(s: Stage, h: Heap, l: Line, x: number, y: number, w: number, layer: number, size = 28): number { const t = wrap(s.line(l), size, w - 64), n = t.split('\n').length, tall = 40 + n * size * 1.36; h.add(s.panel(x, y, w, tall, layer, PAPER)); h.add(s.text(x, y, t, size, INK, layer + 1)); return tall; }
 
@@ -94,8 +94,8 @@ export function resultScene(ctx: Ctx, data?: unknown): void {
     // Three numbers, counted up, and what the shop gets.
     const y = -352; s.panel(0, y, 690, 92, Z.hud, SLATE); pic(ctx, 'coin', -300, y, Z.hud + 1, 1.3); const c = s.text(-268, y, '0', 40, CREAM, Z.hud + 1, { align: 'left', room: 150, font: 'title' });
     let shown = -1; void s.run(0.9, (k) => { const v = Math.round(r.coins * easeOut(k)); if (v !== shown) { shown = v; c.setText(String(v)); } }, 0.4);
-    s.text(20, y, r.best > 1 ? s.say('most', r.best) : '', 26, PALE, Z.hud + 1); s.text(236, y, s.say('toShop', r.add), 27, AMBER, Z.hud + 1);
-    if (r.medal) { const a = pic(ctx, 'medal' + r.medal, 278, 450, Z.hud + 4, 1.7); a.visible = false; void s.wait(1.2).then(() => { a.visible = true; hear(ctx, 'buy'); s.fx.burst({ look: 'soft', count: 22, life: [0.5, 1.1], speed: [90, 260], drag: 2, size: [14, 3], color: ['#ffe08a', '#fff'], pickColor: true, alpha: [1, 0], glow: true }, 278, 450); void s.run(0.35, (k) => { a.scaleX = a.scaleY = 1 + 0.6 * (1 - easeOut(k)); }); }); }
+    s.text(-20, y, r.best > 1 ? s.say('most', r.best) : '', 25, PALE, Z.hud + 1); s.text(218, y, s.say('toShop', r.add), 25, AMBER, Z.hud + 1);
+    if (r.medal) { const a = pic(ctx, 'medal' + r.medal, 290, 548, Z.hud + 4, 1.5); a.visible = false; void s.wait(1.2).then(() => { a.visible = true; hear(ctx, 'buy'); s.fx.burst({ look: 'soft', count: 22, life: [0.5, 1.1], speed: [90, 260], drag: 2, size: [14, 3], color: ['#ffe08a', '#fff'], pickColor: true, alpha: [1, 0], glow: true }, 290, 548); void s.run(0.35, (k) => { a.scaleX = a.scaleY = 1 + 0.6 * (1 - easeOut(k)); }); }); }
     pic(ctx, good ? 'yu-glad' : 'yu-oh', -252, 352, Z.thing - 1, 0.74); const said = new Heap(), word = good ? YU[(r.coins + i + 4) % YU.length] : GRANDPA[(r.coins + i + 5) % GRANDPA.length]; speak(s, said, good ? word : behind(word), 70, 386, 470, Z.thing, 27);
     const last = i === 29 && r.ok && !g.ended, next = r.ok && i < 29;
     s.button({ x: next || last ? -230 : 170, y: -540, w: next || last ? 210 : 330, h: 96, label: s.say('again'), main: !next && !last, size: 29, layer: Z.hud, tag: 'again', go: () => ctx.goto('night', r.what) });
