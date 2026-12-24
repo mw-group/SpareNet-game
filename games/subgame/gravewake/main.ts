@@ -1,186 +1,125 @@
-// Gravewake (working title), a prototype of the fight: guard, deflect, shield parry, roll, resolve and the last rite,
-// on one road from the graveyard to the gate of the market that never sleeps. Everything seen is built from plain
-// blocks on purpose: this build is for the feel of the fight only. The story is in docs/souls-story/STORY.md.
+// Gravewake (working title): a test subject wakes in a graveyard, again and again, and takes from six houses the
+// thing each of them built its deathlessness on. Guard, deflect, shield parry, roll; one world of nine regions that
+// hang together like a maze in three storeys. Everything seen is built from plain blocks on purpose.
+// The story is in docs/souls-story/STORY.md.
 //
-// rules.ts   the fight itself, without pictures; check-fight.mjs plays it
-// words.ts   every word, in Chinese, Japanese and English
-// main.ts    title, the road as it is seen, figures, view, bars and messages
+// rules.ts   the fight and the ground, without pictures      check-fight.mjs, check-world.mjs play them
+// sorts.ts   everybody one meets                              world.ts   the one world, its doors, lifts and things
+// gear.ts    levels, weapons, what is kept between sittings   view.ts    how all of it is seen
+// words.ts   the words of the interface                       lore.ts    names, things, people and what they say
+// main.ts    title, the scene, bars, menus, endings
 
 import { defineGame, type Actor, type Color, type Ctx, type UIBar, type UIText } from '../../../engine/api/core';
-import { stage3d, type Part, type Stage3D, type Thing } from '../../../engine/api/stage3d';
-import { DEG, Fight, PARRY_TO, ROAD, SORTS, angle, bearing, dist, turn, type Fighter, type Kind, type Wish } from './rules';
+import { stage3d, type Mood, type Stage3D, type Thing } from '../../../engine/api/stage3d';
+import { story, type Story } from '../../../engine/api/story';
+import { DEG, Fight, STRAIN, angle, bearing, dist, near, turn, type Fighter, type Spot, type Wish } from './rules';
+import { LOOK, SORTS } from './sorts';
+import { DOORS, ITEMS, LINKS, NPCS, REGIONS, WORLD, regionAt, type Link } from './world';
+import { CORES, DROPS, MAX_UP, STATS, TAGS, build, fresh, kindOf, level, levelCost, load, upCost, type State } from './gear';
+import { Figure, across, buildWorld, newStage } from './view';
 import { langOf, say, type Lang } from './words';
+import { ending, lines, text } from './lore';
 
-const W = 1280, H = 720;
-const SIZE: Record<Kind, number> = { hero: 1, husk: 0.95, collector: 1.3, scale: 2.4 };
-const SKIN: Record<Kind, { body: Color; head: Color; arm: Color; blade: Color; length: number }> = {
-  hero: { body: '#cfc8b2', head: '#ead9c2', arm: '#b9b29c', blade: '#e8ecef', length: 1.15 },
-  husk: { body: '#6f6657', head: '#938877', arm: '#6f6657', blade: '#4d463c', length: 0.45 },
-  collector: { body: '#2c4a4d', head: '#8c9a92', arm: '#24393b', blade: '#b9953f', length: 1.7 },
-  scale: { body: '#5c2e2a', head: '#a08a78', arm: '#4a2522', blade: '#c7a24a', length: 1.35 },
+const W = 1280, H = 720, SAVE = 'gravewake-1';
+
+const sky = (top: Color, horizon: Color, fog: Color, near: number, far: number, tint: Color = '#ffffff'): Mood => ({ sky: { top, horizon, bottom: fog }, fog: { color: fog, near, far }, tint });
+const MOODS: Record<string, Mood> = {
+  yard: sky('#161b26', '#4a4f5e', '#3a3f4b', 30, 150),
+  market: sky('#1a1420', '#6a4630', '#3a2c28', 28, 130, '#ffe8d0'),
+  manor: sky('#1c1a26', '#4a4458', '#34303e', 26, 120, '#e8e0f0'),
+  garden: sky('#16241c', '#4a6a4c', '#2e4434', 24, 110, '#e0f4d8'),
+  ice: sky('#0c1620', '#1c3444', '#14242e', 16, 80, '#d0e8ff'),
+  temple: sky('#8aa0b8', '#e8dcc0', '#cfc8b4', 40, 180),
+  tower: sky('#1a2a30', '#5a8088', '#38525a', 30, 140, '#d8f4f0'),
+  bridge: sky('#5a7088', '#c8c4b4', '#a8a8a0', 40, 170),
+  hall: sky('#d8d4c8', '#f4f0e4', '#e8e4d8', 30, 120),
 };
-const WARN = '#ff9a3c', GRAB = '#b78cff';
-
-// ───────── What stands on the road ─────────
-
-function figure(stage: Stage3D, kind: Kind): void {
-  const k = SIZE[kind], c = SKIN[kind];
-  const parts: Part[] = [
-    { kind: 'box', size: [0.2 * k, 0.8 * k, 0.24 * k], at: [-0.16 * k, 0.4 * k, 0], color: c.arm },
-    { kind: 'box', size: [0.2 * k, 0.8 * k, 0.24 * k], at: [0.16 * k, 0.4 * k, 0], color: c.arm },
-    { kind: 'box', size: [0.64 * k, 0.72 * k, 0.36 * k], at: [0, 1.16 * k, 0], color: c.body, bevel: 0.05 * k },
-    { kind: 'sphere', radius: 0.2 * k, at: [0, 1.72 * k, 0], color: c.head },
-    // The face: all that is left of a person looks ahead.
-    { kind: 'box', size: [0.2 * k, 0.07 * k, 0.08 * k], at: [0, 1.75 * k, 0.17 * k], color: '#1c1c1c' },
-  ];
-  if (kind === 'collector') parts.push({ kind: 'box', size: [0.7 * k, 0.08 * k, 0.08 * k], at: [0, 1.5 * k, -0.26 * k], color: '#b9953f' }, { kind: 'cylinder', radius: 0.16 * k, height: 0.05 * k, at: [-0.33 * k, 1.25 * k, -0.26 * k], color: '#b9953f' }, { kind: 'cylinder', radius: 0.16 * k, height: 0.05 * k, at: [0.33 * k, 1.25 * k, -0.26 * k], color: '#b9953f' });
-  if (kind === 'scale') parts.push({ kind: 'box', size: [1.5 * k, 0.1 * k, 0.1 * k], at: [0, 1.52 * k, 0], color: '#c7a24a' }, { kind: 'cylinder', radius: 0.3 * k, height: 0.06 * k, at: [-0.72 * k, 1.0 * k, 0], color: '#c7a24a' }, { kind: 'cylinder', radius: 0.3 * k, height: 0.06 * k, at: [0.72 * k, 1.0 * k, 0], color: '#c7a24a' });
-  stage.model('body-' + kind, parts);
-  const arm = (name: string, blade: Color, bright: boolean): void => stage.model(name, [
-    { kind: 'box', size: [0.15 * k, 0.15 * k, 0.6 * k], at: [0, 0, 0.3 * k], color: c.arm },
-    { kind: 'box', size: [0.09 * k, 0.09 * k, c.length * k], at: [0, 0, (0.6 + c.length / 2) * k], color: blade, bright },
-  ], bright ? 'shine' : 'solid');
-  arm('arm-' + kind, c.blade, false); arm('arm-' + kind + '-warn', WARN, true); arm('arm-' + kind + '-grab', GRAB, true);
-}
-
-function build(stage: Stage3D): void {
-  stage.model('ground', [{ kind: 'box', size: [32, 0.4, 20.2], at: [0, -0.2, 0], color: '#3e443f' }]);
-  stage.model('path', [{ kind: 'box', size: [5, 0.06, 20.2], at: [0, 0.03, 0], color: '#56564e' }]);
-  for (let z = 0; z <= 120; z += 20) { stage.add('ground', { z }); stage.add('path', { z }); }
-  ROAD.walls.forEach((w, i) => {
-    const high = i < 8, h = high ? 3.4 : 1.25;
-    stage.model('wall' + i, [{ kind: 'box', size: [w.x1 - w.x0, h, w.z1 - w.z0], at: [0, h / 2, 0], color: high ? '#2e3235' : '#737773', bevel: high ? 0 : 0.08 }]);
-    stage.add('wall' + i, { x: (w.x0 + w.x1) / 2, z: (w.z0 + w.z1) / 2 });
-  });
-  stage.model('stone', [{ kind: 'box', size: [0.7, 1.0, 0.18], at: [0, 0.5, 0], color: '#7d817c', bevel: 0.06 }]);
-  stage.model('own', [{ kind: 'box', size: [0.42, 0.55, 0.12], at: [0, 0.27, 0], color: '#a9ada6', bevel: 0.04 }]);
-  for (let i = 0; i < 18; i++) stage.add('stone', { x: (i % 2 ? 1 : -1) * (10.5 + (i * 7 % 5) * 0.8), z: -5 + i * 2.4, ry: (i * 37 % 30) - 15 });
-  stage.model('grave', [
-    { kind: 'sphere', radius: 1, scale: [0.9, 0.22, 1.5], at: [0, 0.05, 0], color: '#5b4d3d' },
-    { kind: 'box', size: [0.9, 1.0, 0.2], at: [0, 0.5, -1.4], color: '#9a9e98', bevel: 0.08 },
-    { kind: 'box', size: [0.18, 0.18, 0.18], at: [0.55, 0.3, -1.2], color: '#ffe0a8', bright: true },
-  ], { lamps: [{ at: [0.55, 0.5, -1.0], color: '#ffd9a0', radius: 5, power: 1.1 }] });
-  stage.model('keeper', [
-    { kind: 'box', size: [0.7, 1.3, 0.5], at: [0, 0.65, 0], color: '#4a463f', bevel: 0.08 },
-    { kind: 'sphere', radius: 0.2, at: [0, 1.5, 0], color: '#c9b9a2' },
-    { kind: 'cylinder', radius: 0.36, top: 0.1, height: 0.3, at: [0, 1.78, 0], color: '#2b2925' },
-    { kind: 'box', size: [0.07, 1.7, 0.07], at: [0.5, 0.85, 0.1], color: '#6b5a44' },
-    { kind: 'box', size: [0.3, 0.36, 0.05], at: [0.5, 1.72, 0.1], color: '#8f9396' },
-  ]);
-  stage.model('tag', [{ kind: 'box', size: [0.26, 0.04, 0.16], at: [0, 0.1, 0], color: '#d9dde0', bright: true }, { kind: 'sphere', radius: 0.5, scale: [1, 0.15, 1], at: [0, 0.03, 0], color: '#6a5a48' }]);
-  stage.model('lamp', [{ kind: 'cylinder', radius: 0.07, height: 2.6, at: [0, 1.3, 0], color: '#2a2a2a' }, { kind: 'box', size: [0.34, 0.4, 0.34], at: [0, 2.75, 0], color: '#ffcf7a', bright: true }], 'shine');
-  for (const z of [44, 58, 72, 86, 100]) for (const x of [-4.2, 4.2]) stage.add('lamp', { x, z });
-  // The market behind the last wall: the only warm light there is. "Walk towards the lamps."
-  stage.model('market', [-9, -5.5, -2, 2, 5.5, 9].map((x, i): Part => ({ kind: 'box', size: [1.4, 1.1 + (i % 3) * 0.5, 0.3], at: [x, 4.4 + (i % 2) * 1.2, 0], color: i % 2 ? '#ffb85a' : '#ffd98a', bright: true })), 'shine');
-  stage.add('market', { z: 113 });
-  stage.model('mist', [{ kind: 'box', size: [7.2, 3.4, 0.5], at: [0, 1.7, 0], color: '#cdd6e8a0' }], 'clear');
-  stage.model('soil', [{ kind: 'sphere', radius: 0.28, at: [0, 0.55, 0], color: '#9be0b4', bright: true }], 'shine');
-  stage.model('spark', [{ kind: 'sphere', radius: 0.3, color: '#ffe7b0' }], 'glow');
-  stage.model('mark', [{ kind: 'sphere', radius: 0.16, scale: [1, 1.5, 1], color: '#ff5a48', bright: true }], 'shine');
-  stage.model('shield', [{ kind: 'box', size: [0.52, 0.74, 0.08], at: [0, 0, 0], color: '#8d9194', bevel: 0.05 }]);
-  (Object.keys(SIZE) as Kind[]).forEach((k) => figure(stage, k));
-}
-
-/** One body on the stage, posed from what its fighter does. */
-class Figure {
-  root: Thing; arm: Thing; shield: Thing | null = null; mark: Thing;
-  private shown = '';
-  constructor(private stage: Stage3D, public f: Fighter) {
-    const k = SIZE[f.kind];
-    this.root = stage.add('body-' + f.kind, { x: f.x, z: f.z, ry: f.face });
-    this.arm = stage.add('arm-' + f.kind, { parent: this.root, x: 0.42 * k, y: 1.36 * k, z: 0.05 * k });
-    if (f.kind === 'hero') this.shield = stage.add('shield', { parent: this.root, x: -0.46, y: 1.15, z: 0.12 });
-    this.mark = stage.add('mark', { parent: this.root, y: 2.25 * k, visible: false });
-  }
-
-  pose(guard: number): void {
-    const f = this.f, k = SIZE[f.kind], m = f.move, root = this.root;
-    root.x = f.x; root.z = f.z; root.ry = f.face;
-    // Standing, crouched in a roll, kneeling with broken resolve, lying.
-    const tall = f.stance === 'dead' ? Math.max(0.14, 1 - f.t * 4) : f.stance === 'broken' ? 0.62 : f.stance === 'roll' ? 0.5 : f.stance === 'heal' ? 0.85 : 1;
-    root.scale(1, tall, 1);
-    this.mark.visible = f.stance === 'broken' && f.kind !== 'hero';
-    let swing = 28, lift = -38, reach = 0.05 * k, look = 'arm-' + f.kind;
-    if (m && f.stance === 'windup') {
-      const p = Math.min(1, f.t / m.windup), e = p * p * (3 - 2 * p);
-      if (m.arc < 45 || m.grab) { reach -= 0.55 * k * e; lift = -38 + 30 * e; } else { swing = 28 + 95 * e; lift = -38 - 30 * e; }
-      if (f.kind !== 'hero') look += m.grab ? '-grab' : '-warn';
-    } else if (m && (f.stance === 'strike' || f.stance === 'recover')) {
-      const t = f.stance === 'strike' ? 0 : f.t, cut = Math.min(1, t / 0.1), back = Math.min(1, Math.max(0, (t - 0.1) / Math.max(0.1, m.recover - 0.1)));
-      if (m.arc < 45 || m.grab) { reach += (-0.55 + 1.25 * cut - 0.7 * back) * k; lift = -8 - 30 * back; } else { swing = 123 - 205 * cut + 110 * back; lift = -68 + 63 * cut - 33 * back; }
-    }
-    if (f.stance === 'broken' || f.stance === 'dead') { swing = 80; lift = 20; }
-    this.arm.ry = swing; this.arm.rx = lift; this.arm.z = reach;
-    if (look !== this.shown) { this.arm.model(look); this.shown = look; }
-    if (this.shield) {
-      const up = f.stance === 'parry' ? (f.t < PARRY_TO ? 2 : 1) : guard >= 0 ? 1 : 0;
-      this.shield.x = up ? -0.12 : -0.46; this.shield.z = up === 2 ? 0.8 : up ? 0.5 : 0.12; this.shield.y = up === 2 ? 1.3 : 1.15;
-      this.shield.scale(up === 2 ? 1.3 : 1);
-    }
-  }
-  remove(): void { this.root.remove(); }
-}
-
-// ───────── The game scene ─────────
 
 interface Play {
-  ctx: Ctx; lang: Lang; stage: Stage3D; fight: Fight;
-  hero: Figure; foes: Figure[]; sparks: { thing: Thing; t: number; big: number }[];
-  cam: number; target: Fighter | null; auto: boolean;
-  hp: UIBar; stamina: UIBar; resolve: UIBar; info: UIText; ask: UIText; help: UIText;
+  ctx: Ctx; lang: Lang; stage: Stage3D; story: Story; fight: Fight; state: State;
+  hero: Figure; bodies: Map<Fighter, Figure>; sparks: { thing: Thing; t: number; big: number }[]; bolts: Thing[];
+  cam: number; eyeY: number; heroY: number; target: Fighter | null;
+  hp: UIBar; stamina: UIBar; strain: UIBar; info: UIText; ask: UIText; help: UIText;
   banner: Actor; bannerFor: number;
-  foeBack: Actor; foeHp: Actor; foeName: Actor;
-  mist: Thing; soil: Thing; tag: Thing | null; own: Thing[];
-  talks: number; busy: boolean; helpFor: number;
+  foeBack: Actor; foeHp: Actor; foeName: Actor; aim: Thing;
+  bossBack: Actor; bossHp: Actor; bossName: Actor;
+  soil: Thing; own: Thing[]; doors: Map<string, Thing>; things: Map<string, Thing>; mists: { yard: number; thing: Thing }[]; veil: Thing;
+  region: number; busy: boolean; helpFor: number; saveIn: number;
   /** The mouse was caught in the last frame: when the player frees it with Esc, the game pauses. */
   held: boolean;
 }
 let play: Play | null = null;
 
+const saved = (ctx: Ctx): State | null => { const s = ctx.save.get<State | null>(SAVE, null); return s ? { ...fresh(), ...s } : null; };
+
+function keep(p: Play): void {
+  const { fight, state } = p;
+  state.laid = [...fight.laid]; state.doors = [...fight.doors]; state.soil = fight.hero.soil; state.deaths = fight.deaths;
+  state.drop = fight.drop; state.grave = fight.grave; state.immortal = fight.immortal;
+  p.ctx.save.set(SAVE, state);
+}
+
 function enterPlay(ctx: Ctx): void {
-  const lang = langOf(ctx.platform.lang);
-  const stage = stage3d(ctx, {
-    sky: { top: '#161b26', horizon: '#4a4f5e', bottom: '#2a2d33' }, fog: { color: '#3a3f4b', near: 35, far: 170 },
-    light: { dir: [-0.4, -1, 0.5], sun: 0.75, ambient: 0.5 },
-  });
-  build(stage);
-  let seed = 20261224;
-  const fight = new Fight(ROAD, () => (seed = (seed * 48271) % 2147483647) / 2147483647);
-  ROAD.graves.forEach((g) => stage.add('grave', { x: g.x, z: g.z, ry: g.face }));
-  stage.add('keeper', { x: 3.4, z: 3.2, ry: 215 });
+  const lang = langOf(ctx.platform.lang), state = saved(ctx) ?? fresh();
+  const stage = stage3d(ctx, { ...MOODS.yard, light: { dir: [-0.4, -1, 0.5], sun: 0.75, ambient: 0.5 } });
+  newStage();
+  buildWorld(stage);
+  let seed = 20261224 + state.deaths * 7919;
+  const fight = new Fight(WORLD, SORTS, build(state), () => (seed = (seed * 48271) % 2147483647) / 2147483647, new Set(state.laid), new Set(state.doors), state.grave);
+  fight.hero.soil = state.soil; fight.drop = state.drop; fight.deaths = state.deaths; fight.immortal = state.immortal;
   const bar = (dy: number, width: number, color: Color): UIBar => ctx.ui.bar({ anchor: 'top-left', dx: 24, dy, width, height: 14, color, value: 1 });
   const rect = (w: number, h: number, color: Color, layer: number): Actor => ctx.world.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: w, height: h, color }, layer });
+  const label = (size: number, layer: number): Actor => ctx.world.spawn({ x: 0, y: 0, text: { text: '', size, color: '#f0e8d8', outline: { color: '#000000', width: 3 }, align: 'center' }, layer });
+  const gate = LINKS.find((l) => l.kind === 'gate') as Link;
   const p: Play = {
-    ctx, lang, stage, fight, hero: new Figure(stage, fight.hero), foes: [], sparks: [],
-    cam: 0, target: null, auto: false,
+    ctx, lang, stage, story: story(ctx, { speed: 60 }), fight, state,
+    hero: new Figure(stage, fight.hero), bodies: new Map(), sparks: [], bolts: [],
+    cam: fight.hero.face, eyeY: fight.hero.y + 4.5, heroY: fight.hero.y, target: null,
     hp: bar(-24, 330, '#b9483d'), stamina: bar(-46, 260, '#5fa36a'),
-    resolve: ctx.ui.bar({ anchor: 'bottom', dy: 150, width: 300, height: 10, color: '#e2a83a', value: 0 }),
+    strain: ctx.ui.bar({ anchor: 'bottom', dy: 150, width: 300, height: 10, color: '#e2a83a', value: 0 }),
     info: ctx.ui.text({ anchor: 'top-left', dx: 24, dy: -84, text: '', size: 22, color: '#e8e2d2', align: 'left', outline: { color: '#000000', width: 3 } }),
     ask: ctx.ui.text({ anchor: 'bottom', dy: 200, text: '', size: 26, color: '#ffe7b0', outline: { color: '#000000', width: 4 } }),
     help: ctx.ui.text({ anchor: 'bottom', dy: 28, text: '', size: 19, color: '#d8d8d8', width: 1180, align: 'center', outline: { color: '#000000', width: 3 } }),
     banner: ctx.world.spawn({ x: 0, y: 150, text: { text: '', size: 32, color: '#ffe7b0', outline: { color: '#000000', width: 5 }, align: 'center', width: 1000 }, layer: 30 }), bannerFor: 0,
-    foeBack: rect(124, 13, '#000000a0', 20), foeHp: rect(120, 8, '#b9483d', 21),
-    foeName: ctx.world.spawn({ x: 0, y: 0, text: { text: '', size: 20, color: '#f0e8d8', outline: { color: '#000000', width: 3 }, align: 'center' }, layer: 22 }),
-    mist: stage.add('mist', { z: ROAD.mist + 0.5 }), soil: stage.add('soil', { visible: false }),
-    tag: stage.add('tag', { x: -11.5, z: 55.5 }), own: [],
-    talks: 0, busy: false, helpFor: 18, held: false,
+    foeBack: rect(124, 13, '#000000a0', 20), foeHp: rect(120, 8, '#b9483d', 21), foeName: label(20, 22), aim: stage.add('aim', { visible: false }),
+    bossBack: rect(708, 18, '#000000a0', 20), bossHp: rect(700, 10, '#b9483d', 21), bossName: label(24, 22),
+    soil: stage.add('soil', { visible: false }), own: [], doors: new Map(), things: new Map(), mists: [],
+    veil: stage.add('veil', { x: gate.a.x, y: gate.a.y, z: gate.a.z, visible: false }),
+    region: -1, busy: false, helpFor: state.deaths === 0 && state.laid.length === 0 ? 18 : 0, saveIn: 10, held: false,
   };
   for (let i = 0; i < 6; i++) p.sparks.push({ thing: stage.add('spark', { visible: false }), t: 9, big: 1 });
+  for (let i = 0; i < 8; i++) p.bolts.push(stage.add('bolt', { visible: false }));
+  for (const d of DOORS) if (!fight.doors.has(d.key)) p.doors.set(d.key, across(stage, 'door', d.at, d.along, d.wide));
+  for (const i of ITEMS) if (!state.have.includes(i.what)) p.things.set(i.key, stage.add('thing', { x: i.x, y: i.y, z: i.z }));
+  WORLD.yards.forEach((y, i) => y.gates.forEach((g) => {
+    const along = g.x1 - g.x0 > g.z1 - g.z0 ? 'x' : 'z';
+    p.mists.push({ yard: i, thing: across(stage, 'mist', { x: (g.x0 + g.x1) / 2, y: g.y0, z: (g.z0 + g.z1) / 2 }, along, along === 'x' ? g.x1 - g.x0 : g.z1 - g.z0) });
+  }));
+  for (const n of NPCS) stage.add(n.key === 'keeper' || n.key === 'mason' ? 'npc-' + n.key : 'npc', { x: n.x, y: n.y, z: n.z, ry: n.face });
+  for (let i = 0; i < Math.min(40, state.deaths); i++) stone(p);
   ctx.ui.button({ anchor: 'top-right', dx: -20, dy: -20, label: 'II', onTap: () => void pause(p) });
-  p.help.set(say(lang, ctx.input.device === 'touch' ? 'touch' : 'keys'));
+  if (p.helpFor > 0) p.help.set(say(lang, ctx.input.device === 'touch' ? 'touch' : 'keys'));
   // The mouse turns the view: it is caught at the first click and freed with Esc.
   ctx.input.capture(true);
   play = p;
-  figures(p);
-  ctx.platform.event('level_start', { road: 1 });
+  ctx.platform.event('level_start', { deaths: state.deaths, laid: state.laid.length });
 }
 
-/** The fight makes new fighters when the road fills again: give each a body. */
-function figures(p: Play): void {
-  if (p.foes.length === p.fight.foes.length && p.foes.every((g, i) => g.f === p.fight.foes[i])) return;
-  p.foes.forEach((g) => g.remove());
-  p.foes = p.fight.foes.map((f) => new Figure(p.stage, f));
-  p.target = null;
+/** One more small stone with the same number, for every time he came back. */
+function stone(p: Play): void {
+  const i = p.own.length;
+  if (i < 40) p.own.push(p.stage.add('own', { x: -3.4 - (i % 8) * 0.8, z: -3 - Math.floor(i / 8) * 1.1, ry: (i * 53 % 20) - 10 }));
+}
+
+// ───────── Sheets: everything that stops the game and asks ─────────
+
+/** Run something that asks the player, with the game held still and the mouse free. */
+async function hold(p: Play, what: () => Promise<void>): Promise<void> {
+  if (p.busy) return;
+  p.busy = true; p.ctx.input.capture(false);
+  try { await what(); } finally {
+    if (play === p) { keep(p); p.busy = false; p.held = false; p.ctx.input.capture(true); }
+  }
 }
 
 async function pause(p: Play): Promise<void> {
@@ -192,46 +131,190 @@ async function pause(p: Play): Promise<void> {
     title: say(p.lang, 'paused'),
     buttons: [say(p.lang, 'resume'), say(p.lang, p.fight.immortal ? 'immortalOn' : 'immortalOff'), say(p.lang, 'toTitle')], back: 0,
   }).then((i) => { if (i === 1) p.fight.immortal = !p.fight.immortal; return i; });
+  keep(p);
   p.busy = false; p.held = false;
   if (pick === 2) p.ctx.goto('title');
 }
 
-async function tell(p: Play, title: string, text: string): Promise<void> {
-  p.busy = true;
-  await p.ctx.ui.dialog({ title: say(p.lang, title), text: say(p.lang, text), buttons: [say(p.lang, 'ok')] });
-  p.busy = false; p.held = false;
+/** A list of any length, five rows a page. Resolves to the index, or -1. */
+async function list(p: Play, title: string, rows: string[], dead: boolean[] = []): Promise<number> {
+  for (let from = 0; ;) {
+    const page = rows.slice(from, from + 5), more = rows.length > 5, off = page.map((_, i) => !!dead[from + i]);
+    const got = await p.story.pick(more ? [...page, say(p.lang, 'more')] : page, { title, back: say(p.lang, 'back'), dead: more ? [...off, false] : off });
+    if (got < 0) return -1;
+    if (more && got === page.length) { from = from + 5 >= rows.length ? 0 : from + 5; continue; }
+    return from + got;
+  }
 }
 
-function banner(p: Play, key: string, seconds = 1.4): void {
-  p.banner.setText(say(p.lang, key)); p.banner.alpha = 1; p.bannerFor = seconds;
+const name = (p: Play, id: string): string => text(p.lang, id).name + (kindOf(id) === 'weapon' && p.state.up[id] ? ' +' + p.state.up[id] : '');
+const show = (p: Play, id: string): Promise<void> => p.story.read(text(p.lang, id).text, { title: name(p, id) });
+
+/** Take something up: it is his from now on, and he looks at it once. */
+async function take(p: Play, ids: string[]): Promise<void> {
+  for (const id of ids) { if (!p.state.have.includes(id)) p.state.have.push(id); await show(p, id); }
+  p.fight.build = build(p.state);
 }
 
-function spark(p: Play, at: { x: number; z: number }, height: number, big: number): void {
+async function levels(p: Play): Promise<void> {
+  const { state, fight, lang } = p;
+  for (;;) {
+    const cost = levelCost(state);
+    const got = await p.story.pick(STATS.map((k) => `${say(lang, k)}  ${state.stats[k]}`), { title: `${say(lang, 'level')} ${level(state)} · ${say(lang, 'soil')} ${fight.hero.soil} · ${say(lang, 'cost')} ${cost}`, back: say(lang, 'back'), dead: STATS.map(() => fight.hero.soil < cost) });
+    if (got < 0) return;
+    fight.hero.soil -= cost; state.stats[STATS[got]]++;
+    fight.build = build(state); fight.hero.hp = fight.build.hp; fight.hero.stamina = fight.build.stamina;
+    keep(p);
+  }
+}
+
+async function wear(p: Play): Promise<void> {
+  const { state, lang } = p;
+  for (;;) {
+    const heavy = load(state);
+    const slot = await p.story.pick([
+      `${say(lang, 'weapon')}: ${name(p, state.weapon)}`, `${say(lang, 'armour')}: ${name(p, state.armour)}`,
+      `${say(lang, 'ring')} 1: ${state.rings[0] ? name(p, state.rings[0]) : '-'}`, `${say(lang, 'ring')} 2: ${state.rings[1] ? name(p, state.rings[1]) : '-'}`,
+    ], { title: `${say(lang, 'load')} ${Math.round(heavy * 100)}% · ${say(lang, heavy > 0.7 ? 'heavy' : heavy < 0.3 ? 'light' : 'middle')}`, back: say(lang, 'back') });
+    if (slot < 0) return;
+    const kind = slot === 0 ? 'weapon' : slot === 1 ? 'armour' : 'ring';
+    const own = state.have.filter((id) => kindOf(id) === kind && (kind !== 'ring' || state.rings[3 - slot] !== id));
+    const rows = kind === 'ring' ? ['-', ...own.map((id) => name(p, id))] : own.map((id) => name(p, id));
+    const got = await list(p, say(lang, kind), rows);
+    if (got < 0) continue;
+    if (slot === 0) state.weapon = own[got]; else if (slot === 1) state.armour = own[got]; else state.rings[slot - 2] = got === 0 ? '' : own[got - 1];
+    p.fight.build = build(state); p.fight.hero.hp = Math.min(p.fight.hero.hp, p.fight.build.hp);
+  }
+}
+
+async function things(p: Play): Promise<void> {
+  for (;;) {
+    const got = await list(p, say(p.lang, 'things'), p.state.have.map((id) => name(p, id)));
+    if (got < 0) return;
+    await show(p, p.state.have[got]);
+  }
+}
+
+/** Sitting at a grave: the world fills again, and there is time for everything else. */
+async function sit(p: Play, grave: number): Promise<void> {
+  const { fight, state, lang } = p;
+  fight.rest(grave);
+  if (!state.sat.includes(grave)) state.sat.push(grave);
+  keep(p);
+  for (;;) {
+    const cores = fight.grave === 0 ? CORES.filter((c) => state.have.includes(c) && !state.burnt.includes(c)) : [];
+    const rows = [say(lang, 'levelUp'), say(lang, 'wear'), say(lang, 'things'), say(lang, 'travel')];
+    if (cores.length) rows.push(say(lang, 'bury'));
+    const got = await p.story.pick(rows, { title: `${say(lang, 'grave' + fight.grave)} · ${say(lang, 'soil')} ${fight.hero.soil}`, back: say(lang, 'rise'), dead: [false, false, false, state.sat.length < 2] });
+    if (got < 0) return;
+    if (got === 0) await levels(p);
+    else if (got === 1) await wear(p);
+    else if (got === 2) await things(p);
+    else if (got === 3) {
+      const to = await list(p, say(lang, 'travel'), state.sat.map((g) => say(lang, 'grave' + g)));
+      if (to >= 0 && state.sat[to] !== fight.grave) {
+        const g = WORLD.graves[state.sat[to]];
+        fight.rest(state.sat[to]); fight.place(g.x + Math.sin(g.face / DEG) * 1.3, g.y, g.z + Math.cos(g.face / DEG) * 1.3, g.face);
+        p.heroY = g.y; p.eyeY = g.y + 4.5; p.cam = g.face;
+      }
+    } else {
+      // Give the cores to the earth. Each one is something a house could not let go of.
+      for (const c of cores) { state.burnt.push(c); await p.story.read(text(lang, c).end ?? '', { title: text(lang, c).name }); }
+      if (state.burnt.length === CORES.length) await p.story.say(lines(lang, 'gateOpen', state));
+      p.ctx.platform.event('core', { count: state.burnt.length });
+    }
+  }
+}
+
+async function mason(p: Play): Promise<void> {
+  const { state, fight, lang } = p;
+  await p.story.say(lines(lang, 'mason', state).map((t) => ({ name: say(lang, 'mason'), text: t })));
+  state.talk.mason = (state.talk.mason ?? 0) + 1;
+  for (;;) {
+    const up = state.up[state.weapon] ?? 0, cost = upCost(state, state.weapon), full = up >= MAX_UP;
+    const got = await p.story.pick([full ? `${name(p, state.weapon)} · ${say(lang, 'full')}` : `${say(lang, 'work')}: ${name(p, state.weapon)} → +${up + 1} · ${say(lang, 'soil')} ${cost}`], { title: `${say(lang, 'mason')} · ${say(lang, 'soil')} ${fight.hero.soil}`, back: say(lang, 'back'), dead: [full || fight.hero.soil < cost] });
+    if (got < 0) return;
+    fight.hero.soil -= cost; state.up[state.weapon] = up + 1; fight.build = build(state);
+  }
+}
+
+async function speak(p: Play, key: string): Promise<void> {
+  if (key === 'mason') return mason(p);
+  await p.story.say(lines(p.lang, key, p.state).map((t) => ({ name: say(p.lang, key), text: t })));
+  p.state.talk[key] = (p.state.talk[key] ?? 0) + 1;
+}
+
+/** The king lies. What the test subject does with what is left is the only thing he was ever asked. */
+async function end(p: Play): Promise<void> {
+  const { lang, state } = p;
+  await p.story.say(lines(lang, 'kingLast', state).map((t) => ({ name: say(lang, 'king'), text: t })));
+  const all = TAGS.every((t) => state.have.includes(t));
+  const got = await p.story.pick([say(lang, 'endGive'), say(lang, 'endTake'), say(lang, 'endLie')], { title: say(lang, 'endAsk'), dead: [false, false, !all] });
+  const which = ['give', 'take', 'lie'][Math.max(0, got)];
+  state.ending = which;
+  await p.story.read(ending(lang, which), { title: say(lang, 'end-' + which) });
+  p.ctx.platform.event('level_end', { ending: which, deaths: p.fight.deaths });
+  keep(p);
+  p.ctx.goto('title');
+}
+
+function banner(p: Play, words: string, seconds = 1.4): void {
+  p.banner.setText(words); p.banner.alpha = 1; p.bannerFor = seconds;
+}
+
+function spark(p: Play, at: Spot, height: number, big: number): void {
   const s = p.sparks.reduce((a, b) => (b.t > a.t ? b : a));
-  s.thing.x = at.x; s.thing.y = height; s.thing.z = at.z; s.thing.visible = true; s.t = 0; s.big = big;
+  s.thing.x = at.x; s.thing.y = at.y + height; s.thing.z = at.z; s.thing.visible = true; s.t = 0; s.big = big;
+}
+
+/** What is at hand: the nearest thing one can do something with. */
+function atHand(p: Play): { ask: string; act?: () => void } | null {
+  const { fight, state, lang } = p, h = fight.hero;
+  const grave = WORLD.graves.findIndex((g) => near(h, g, 2.6));
+  if (grave >= 0) return { ask: say(lang, 'askGrave'), act: () => void hold(p, () => sit(p, grave)) };
+  const person = NPCS.find((n) => near(h, n, 2.6));
+  if (person) return { ask: `${say(lang, 'askTalk')} · ${say(lang, person.key)}`, act: () => void hold(p, () => speak(p, person.key)) };
+  const thing = ITEMS.find((i) => p.things.has(i.key) && near(h, i, 1.9));
+  if (thing) return { ask: say(lang, 'askTake'), act: () => { p.things.get(thing.key)?.remove(); p.things.delete(thing.key); void hold(p, () => take(p, [thing.what])); } };
+  const door = DOORS.find((d) => !fight.doors.has(d.key) && near(h, d.at, 2.6));
+  if (door) return dist(h, door.side) < dist(h, { x: 2 * door.at.x - door.side.x, z: 2 * door.at.z - door.side.z })
+    ? { ask: say(lang, 'askDoor'), act: () => { fight.doors.add(door.key); p.doors.get(door.key)?.remove(); p.doors.delete(door.key); banner(p, say(lang, 'doorOpen'), 2.5); keep(p); } }
+    : { ask: say(lang, 'doorShut') };
+  for (const l of LINKS) {
+    const atA = near(h, l.a, 1.9), atB = near(h, l.b, 1.9);
+    if (!atA && !atB) continue;
+    if (l.kind === 'gate' && state.burnt.length < CORES.length) return { ask: say(lang, 'gateShut') };
+    const going = l.from === 'both' || state.links.includes(l.key) || (l.from === 'a' ? atA : atB);
+    if (!going) return { ask: say(lang, l.kind === 'lift' ? 'liftAway' : l.from === 'b' ? 'ladderDown' : 'ladderUp') };
+    const to = atA ? l.b : l.a;
+    return { ask: say(lang, l.kind === 'lift' ? 'askLift' : l.kind === 'ladder' ? 'askLadder' : 'askGate'), act: () => {
+      if (!state.links.includes(l.key)) state.links.push(l.key);
+      fight.place(to.x, to.y, to.z + (l.kind === 'gate' ? 2.2 : -1.2), l.kind === 'gate' ? 0 : fight.hero.face);
+      p.heroY = to.y; p.eyeY = to.y + 4.5; keep(p);
+    } };
+  }
+  return null;
 }
 
 function updatePlay(ctx: Ctx, dt: number): void {
   const p = play;
   if (!p || p.busy) return;
-  const { fight, lang } = p, h = fight.hero, input = ctx.input;
+  const { fight, lang, state } = p, h = fight.hero, input = ctx.input;
   if (input.pressed('menu') || (p.held && !input.captured)) { p.held = false; void pause(p); return; }
   p.held = input.captured;
 
-  // Whom the hero keeps in view: the nearest one that has noticed him, unless the player let go.
-  // With mouse and keys he chooses himself (middle button or F: the one nearest to where the view looks, again to
-  // let go). With thumbs there is no room for that: the nearest one that has noticed him is watched by itself.
-  p.auto = input.device === 'touch';
-  if (p.target && (p.target.stance === 'dead' || dist(h, p.target) > 20)) p.target = null;
+  // Whom the hero keeps in view. With mouse and keys he chooses himself (middle button or F: the one nearest to
+  // where the view looks, again to let go). With thumbs the nearest one that has noticed him is watched by itself.
+  const seen = (f: Fighter): boolean => f.stance !== 'dead' && f.stance !== 'down' && Math.abs(f.y - h.y) < 5;
+  if (p.target && (!seen(p.target) || dist(h, p.target) > 22 || !fight.foes.includes(p.target))) p.target = null;
   if (input.pressed('lock')) {
     if (p.target) p.target = null;
     else if (h.stance !== 'dead') {
       const off = (f: Fighter): number => dist(h, f) + Math.abs(angle(bearing(h, f) - p.cam)) * 0.12;
-      p.target = fight.foes.filter((f) => f.stance !== 'dead' && dist(h, f) < 18 && Math.abs(angle(bearing(h, f) - p.cam)) < 75).sort((a, b) => off(a) - off(b))[0] ?? null;
+      p.target = fight.foes.filter((f) => seen(f) && dist(h, f) < 18 && Math.abs(angle(bearing(h, f) - p.cam)) < 75).sort((a, b) => off(a) - off(b))[0] ?? null;
     }
-  } else if (p.auto && !p.target && h.stance !== 'dead') {
-    const near = fight.foes.filter((f) => f.stance !== 'dead' && f.alert && dist(h, f) < 13).sort((a, b) => dist(a, h) - dist(b, h))[0];
-    if (near) p.target = near;
+  } else if (input.device === 'touch' && !p.target && h.stance !== 'dead') {
+    p.target = fight.foes.filter((f) => seen(f) && f.alert && dist(h, f) < 13).sort((a, b) => dist(a, h) - dist(b, h))[0] ?? null;
   }
 
   // The view: behind the hero, turned towards the one he watches, or by hand.
@@ -250,66 +333,86 @@ function updatePlay(ctx: Ctx, dt: number): void {
   const length = Math.hypot(wish.x, wish.z);
   if (length > 1) { wish.x /= length; wish.z /= length; }
   fight.step(dt, wish);
-  figures(p);
 
+  let over = false;
   for (const n of fight.news) {
-    const onHero = n.on === h;
-    if (n.what === 'hit') spark(p, n.on, 1.2 * SIZE[n.on.kind], 0.8);
-    else if (n.what === 'deflected') { spark(p, h, 1.3, 1.5); banner(p, 'deflected', 0.7); ctx.platform.event('deflect'); }
-    else if (n.what === 'staggered') banner(p, 'staggered', 1.6);
-    else if (n.what === 'parried') { spark(p, h, 1.3, 2); banner(p, 'parried', 1.6); ctx.platform.event('parry'); }
-    else if (n.what === 'guarded') spark(p, n.by, 1.2 * SIZE[n.by.kind], 0.5);
-    else if (n.what === 'broken') banner(p, onHero ? 'heroBroken' : 'broken', 2.2);
-    else if (n.what === 'grabbed') banner(p, 'grabbed', 2.4);
-    else if (n.what === 'tired') banner(p, 'tired', 1);
-    else if (n.what === 'laid' && n.on.kind !== 'husk') banner(p, n.on.stance === 'dead' ? 'laid' : 'again', 2);
-    else if (n.what === 'died') { banner(p, 'died', 3); ctx.platform.event('game_over', { by: n.by.kind, deaths: fight.deaths + 1 }); }
-    else if (n.what === 'woke') {
-      banner(p, fight.drop ? 'dropped' : 'woke', 3.5);
-      // One more small stone with the same number, for every time he came back.
-      if (p.own.length < 40) { const i = p.own.length; p.own.push(p.stage.add('own', { x: -3.2 - (i % 8) * 0.8, z: -2 - Math.floor(i / 8) * 1.1, ry: (i * 53 % 20) - 10 })); }
+    const onHero = n.on === h, size = LOOK[n.on.kind].size;
+    if (n.what === 'hit') spark(p, n.on, 1.2 * size, 0.8);
+    else if (n.what === 'deflected') { spark(p, h, 1.3, 1.5); banner(p, say(lang, 'deflected'), 0.7); }
+    else if (n.what === 'staggered') banner(p, say(lang, 'staggered'), 1.6);
+    else if (n.what === 'parried') { spark(p, h, 1.3, 2); banner(p, say(lang, 'parried'), 1.6); }
+    else if (n.what === 'guarded') spark(p, n.by, 1.2 * LOOK[n.by.kind].size, 0.5);
+    else if (n.what === 'broken') banner(p, say(lang, onHero ? 'heroBroken' : 'broken'), 2.2);
+    else if (n.what === 'grabbed') banner(p, say(lang, 'grabbed'), 2.4);
+    else if (n.what === 'tired') banner(p, say(lang, 'tired'), 1);
+    else if (n.what === 'rose' && SORTS[n.on.kind].tier !== 'soldier') banner(p, say(lang, 'again'), 2);
+    else if (n.what === 'laid' && n.on.key) {
+      banner(p, `${say(lang, n.on.kind)} · ${say(lang, 'laid')}`, 4);
+      ctx.platform.event('boss', { kind: n.on.kind, deaths: fight.deaths });
+      const drops = (DROPS[n.on.key] ?? []).filter((id) => !state.have.includes(id));
+      if (n.on.kind === 'king') over = true;
+      else if (drops.length) void hold(p, () => take(p, drops));
+      keep(p);
     }
-    else if (n.what === 'picked') banner(p, 'picked', 2);
-    else if (n.what === 'rested') banner(p, 'rested', 3.5);
-    else if (n.what === 'closed') banner(p, 'closed', 2.5);
-    else if (n.what === 'won') { ctx.platform.event('level_end', { deaths: fight.deaths }); void tell(p, 'won', 'wonText'); }
+    else if (n.what === 'died') { banner(p, say(lang, 'died'), 3); ctx.platform.event('game_over', { by: n.by.kind, deaths: fight.deaths + 1 }); }
+    else if (n.what === 'woke') { banner(p, say(lang, fight.drop ? 'dropped' : 'woke'), 3.5); stone(p); p.heroY = h.y; p.eyeY = h.y + 4.5; p.cam = h.face; keep(p); }
+    else if (n.what === 'picked') banner(p, say(lang, 'picked'), 2);
+    else if (n.what === 'rested') banner(p, say(lang, 'rested'), 3.5);
+    else if (n.what === 'closed') banner(p, say(lang, n.on.kind), 3);
   }
   fight.news.length = 0;
+  if (over) { void hold(p, () => end(p)); return; }
 
-  // Things at hand: a grave, the keeper, the tag.
-  const grave = ROAD.graves.findIndex((g) => dist(h, g) < 2.6);
-  const keeper = dist(h, { x: 3.4, z: 3.2 }) < 2.8, tag = !!p.tag && dist(h, { x: -11.5, z: 55.5 }) < 2;
-  const calm = h.stance === 'idle' && !fight.foes.some((f) => f.alert && f.stance !== 'dead');
-  const what = !calm ? '' : keeper ? 'askKeeper' : tag ? 'askTag' : grave >= 0 ? 'askGrave' : '';
-  p.ask.set(what ? say(lang, what) : '');
-  if (what && input.pressed('use')) {
-    if (what === 'askGrave') fight.rest(grave);
-    else if (what === 'askTag') { p.tag?.remove(); p.tag = null; void tell(p, 'tag', 'tagText'); }
-    else { const line = fight.won ? 'keeper4' : fight.deaths > 0 && p.talks > 0 ? 'keeper3' : p.talks === 0 ? 'keeper1' : 'keeper2'; p.talks++; void tell(p, 'keeper', line); }
+  // Things at hand.
+  const calm = h.stance === 'idle' && fight.shut < 0 && !fight.foes.some((f) => f.alert && f.stance !== 'dead' && near(f, h, 14));
+  const hand = calm && !p.busy ? atHand(p) : null;
+  p.ask.set(hand ? hand.ask : '');
+  if (hand?.act && input.pressed('use')) { hand.act(); return; }
+
+  // Where he is: the name of the region once, and its air.
+  const region = regionAt(h.x, h.y, h.z);
+  if (region !== p.region && h.stance !== 'dead') {
+    if (p.region >= 0) banner(p, say(lang, REGIONS[region].key), 3);
+    p.stage.mood(MOODS[REGIONS[region].key], p.region < 0 ? 0 : 2.5);
+    p.region = region;
   }
 
-  // Pictures.
-  p.hero.pose(h.guard);
-  for (const g of p.foes) g.pose(-1);
+  // Bodies: only those near enough to be seen have one.
+  p.heroY += Math.max(-30 * dt, Math.min(30 * dt, h.y - p.heroY));
+  p.hero.pose(h.guard, p.heroY);
+  const now = new Set(fight.foes);
+  for (const [f, body] of p.bodies) if (!now.has(f) || Math.abs(f.x - h.x) > 62 || Math.abs(f.z - h.z) > 62 || Math.abs(f.y - h.y) > 24) { body.remove(); p.bodies.delete(f); }
+  for (const f of fight.foes) {
+    if (Math.abs(f.x - h.x) > 55 || Math.abs(f.z - h.z) > 55 || Math.abs(f.y - h.y) > 20) continue;
+    let body = p.bodies.get(f);
+    if (!body) { body = new Figure(p.stage, f); p.bodies.set(f, body); }
+    body.pose(-1, f.y);
+  }
   for (const s of p.sparks) {
     if (s.t > 0.25) { s.thing.visible = false; continue; }
     s.t += dt; s.thing.scale(s.big * (0.4 + s.t * 5));
   }
-  p.mist.visible = !fight.won;
+  p.bolts.forEach((b, i) => { const s = fight.bolts[i]; b.visible = !!s; if (s) { b.x = s.x; b.y = s.y + 1.2; b.z = s.z; } });
+  for (const m of p.mists) m.thing.visible = fight.foes.some((f) => f.yard === m.yard && f.stance !== 'dead');
+  p.veil.visible = state.burnt.length === CORES.length;
   p.soil.visible = !!fight.drop;
-  if (fight.drop) { p.soil.x = fight.drop.x; p.soil.z = fight.drop.z; }
+  if (fight.drop) { p.soil.x = fight.drop.x; p.soil.y = fight.drop.y; p.soil.z = fight.drop.z; }
   // A little above and to the right of him, so that whoever he watches is seen past his shoulder.
-  const eye = { x: h.x - sin * 6.6 + cos * 2.1, y: 4.5, z: h.z - cos * 6.6 - sin * 2.1 };
-  p.stage.view.look(eye, { x: h.x + sin * 4.5, y: 1.0, z: h.z + cos * 4.5 });
+  p.eyeY += (p.heroY + 4.5 - p.eyeY) * Math.min(1, dt * 6);
+  p.stage.view.look({ x: h.x - sin * 6.6 + cos * 2.1, y: p.eyeY, z: h.z - cos * 6.6 - sin * 2.1 }, { x: h.x + sin * 4.5, y: p.eyeY - 3.5, z: h.z + cos * 4.5 });
 
   // Bars and words.
-  p.hp.set(h.hp / SORTS.hero.hp); p.stamina.set(Math.max(0, h.stamina) / 100);
-  p.resolve.set(h.resolve / SORTS.hero.resolve); p.resolve.visible = h.resolve > 1;
-  p.info.set(`${say(lang, 'flasks')} ${h.flasks}    ${say(lang, 'soil')} ${h.soil}    ${say(lang, 'deaths')} ${fight.deaths}${fight.immortal ? '    ' + say(lang, 'immortal') : ''}`);
+  p.hp.set(h.hp / fight.build.hp); p.stamina.set(Math.max(0, h.stamina) / fight.build.stamina);
+  p.strain.set(h.strain / STRAIN); p.strain.visible = h.strain > 1;
+  p.info.set(`${say(lang, 'flasks')} ${h.flasks}    ${say(lang, 'soil')} ${h.soil}    ${say(lang, 'level')} ${level(state)}${fight.immortal ? '    ' + say(lang, 'immortal') : ''}`);
   if (p.bannerFor > 0) { p.bannerFor -= dt; p.banner.alpha = Math.min(1, Math.max(0, p.bannerFor * 2)); }
   if (p.helpFor > 0) { p.helpFor -= dt; if (p.helpFor <= 0) p.help.set(''); }
-  const t = p.target, at = t ? p.stage.toScreen(t.x, 2.1 * SIZE[t.kind] + 0.35, t.z) : null, seen = !!t && !!at;
-  for (const one of [p.foeBack, p.foeHp, p.foeName]) one.visible = seen;
+  p.saveIn -= dt;
+  if (p.saveIn <= 0) { p.saveIn = 10; keep(p); }
+  const boss = fight.shut >= 0 ? fight.foes.find((f) => f.yard === fight.shut && f.stance !== 'dead') ?? null : null;
+  const t = p.target && p.target !== boss ? p.target : null, size = t ? LOOK[t.kind].size : 1;
+  const at = t ? p.stage.toScreen(t.x, t.y + 2.1 * size + 0.35, t.z) : null;
+  for (const one of [p.foeBack, p.foeHp, p.foeName]) one.visible = !!at;
   if (t && at) {
     const s = SORTS[t.kind], life = Math.max(0, t.hp / s.hp);
     p.foeBack.x = at.x; p.foeBack.y = at.y;
@@ -317,19 +420,33 @@ function updatePlay(ctx: Ctx, dt: number): void {
     p.foeName.x = at.x; p.foeName.y = at.y + 22;
     p.foeName.setText(say(lang, t.kind) + (s.lives > 1 ? '  ' + '◆'.repeat(s.lives - t.life) : ''));
   }
+  p.aim.visible = !!p.target;
+  if (p.target) { p.aim.x = p.target.x; p.aim.y = p.target.y + 1.25 * LOOK[p.target.kind].size; p.aim.z = p.target.z; }
+  for (const one of [p.bossBack, p.bossHp, p.bossName]) one.visible = !!boss;
+  if (boss) {
+    const s = SORTS[boss.kind], life = Math.max(0, boss.hp / s.hp);
+    p.bossBack.y = p.bossHp.y = -262; p.bossHp.scaleX = life; p.bossHp.x = -350 * (1 - life);
+    p.bossName.y = -236; p.bossName.setText(say(lang, boss.kind) + (s.lives > 1 ? '  ' + '◆'.repeat(s.lives - boss.life) : ''));
+  }
 }
 
 // ───────── Title ─────────
 
 function enterTitle(ctx: Ctx): void {
-  const lang = langOf(ctx.platform.lang);
+  const lang = langOf(ctx.platform.lang), old = saved(ctx);
   play = null;
   ctx.world.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: W * 2, height: H * 2, color: '#15181d' }, layer: -5 });
-  ctx.ui.text({ anchor: 'center', dy: 170, text: say(lang, 'title'), size: 96, color: '#e8e2d2', bold: true, spacing: 12 });
-  ctx.ui.text({ anchor: 'center', dy: 86, text: say(lang, 'sub'), size: 26, color: '#b7a77a' });
-  ctx.ui.button({ anchor: 'center', dy: -20, label: say(lang, 'start'), onTap: () => ctx.goto('play') });
-  ctx.ui.text({ anchor: 'center', dy: -150, text: say(lang, ctx.input.device === 'touch' ? 'touch' : 'keys'), size: 21, color: '#c8c8c8', width: 1060, align: 'center' });
-  ctx.ui.text({ anchor: 'bottom', dy: 40, text: say(lang, 'note'), size: 18, color: '#8a8a8a' });
+  ctx.ui.text({ anchor: 'center', dy: 190, text: say(lang, 'title'), size: 96, color: '#e8e2d2', bold: true, spacing: 12 });
+  ctx.ui.text({ anchor: 'center', dy: 106, text: say(lang, 'sub'), size: 26, color: '#b7a77a' });
+  if (old) {
+    ctx.ui.button({ anchor: 'center', dy: 20, label: say(lang, 'go'), onTap: () => ctx.goto('play') });
+    ctx.ui.button({ anchor: 'center', dy: -60, label: say(lang, 'anew'), onTap: () => {
+      void ctx.ui.dialog({ title: say(lang, 'anew'), text: say(lang, 'anewAsk'), buttons: [say(lang, 'back'), say(lang, 'anew')], back: 0 }).then((i) => { if (i === 1) { ctx.save.set(SAVE, null); ctx.goto('play'); } });
+    } });
+    if (old.ending) ctx.ui.text({ anchor: 'center', dy: -120, text: say(lang, 'end-' + old.ending), size: 22, color: '#b7a77a' });
+  } else ctx.ui.button({ anchor: 'center', dy: -10, label: say(lang, 'start'), onTap: () => ctx.goto('play') });
+  ctx.ui.text({ anchor: 'center', dy: -200, text: say(lang, ctx.input.device === 'touch' ? 'touch' : 'keys'), size: 20, color: '#c8c8c8', width: 1100, align: 'center' });
+  ctx.ui.text({ anchor: 'bottom', dy: 30, text: say(lang, 'note'), size: 18, color: '#8a8a8a' });
 }
 
 export default defineGame({
@@ -349,7 +466,7 @@ export default defineGame({
   },
   start: 'title',
   scenes: {
-    title: { controls: 'none', enter: enterTitle, update: (ctx) => { if (ctx.input.pressed('use')) ctx.goto('play'); } },
-    play: { controls: ['move', 'cut', 'guard', 'parry', 'roll', 'heal', 'use'], enter: enterPlay, update: updatePlay, leave: () => { play = null; } },
+    title: { controls: 'none', enter: enterTitle },
+    play: { controls: ['move', 'cut', 'guard', 'parry', 'roll', 'heal', 'use'], enter: enterPlay, update: updatePlay, leave: () => { if (play) keep(play); play = null; } },
   },
 });

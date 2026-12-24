@@ -1,67 +1,58 @@
-// Plays the road without a screen: node check-fight.mjs [runs]
-// 1. A careful fighter who deflects, rolls out of grabs and strikes into openings reaches the end of the road.
-// 2. One who uses the shield parry instead of the deflect gets there too.
-// 3. One who only strikes and never defends does not: the road must not be won by hammering one button.
+// Fights every sort without a screen, one against one on a bare floor: node check-fight.mjs [runs]
+// A careful fighter (deflects, rolls out of grabs, cuts into openings; reads 9 blows of 10) with the bare starting
+// build, and the same with a grown build (level 31, weapon +3), and one who only hammers the cut button.
+// Wanted: the careful one beats every soldier and elite; the grown one beats every head more often than not;
+// the hammering one beats no head.
 import { registerHooks } from 'node:module';
-registerHooks({ resolve: (name, from, next) => next(/^\.\.?\/(.*\/)?\w+$/.test(name) ? name + '.ts' : name, from) });
-const { Fight, ROAD, SORTS, dist, bearing, PARRY_FROM } = await import('./rules.ts');
-const runs = +(process.argv[2] ?? 20), DT = 1 / 60;
+registerHooks({ resolve: (name, from, next) => next(/^\.\.?\/(.*\/)?[\w-]+$/.test(name) ? name + '.ts' : name, from) });
+const { Fight, HERO, PARRY_FROM, dist, bearing } = await import('./rules.ts');
+const { SORTS } = await import('./sorts.ts');
+const { build, fresh } = await import('./gear.ts');
+const runs = +(process.argv[2] ?? 10), DT = 1 / 60;
 const rnd = (seed) => () => (seed = (seed * 48271) % 2147483647) / 2147483647;
+const bare = fresh(), grown = { ...fresh(), stats: { vigor: 10, breath: 6, might: 8, skill: 6 }, up: { spade: 3 }, have: ['spade', 'shroud', 'shard-1'] };
 
-/** How the fighter answers: 'deflect', 'parry' or 'none'. `slip` is the share of blows it reads wrongly. */
-function play(seed, answer, slip) {
-  const r = rnd(seed), fight = new Fight(ROAD, rnd(seed + 7));
-  const h = fight.hero, seen = new Map();
-  const tally = { deflected: 0, parried: 0, dodged: 0, hit: 0, laid: 0, rests: 0 };
-  let guardUntil = 0, rested = false;
-  for (let t = 0; t < 60 * 60 * 12 && !fight.won && fight.deaths < 40; t++) {
-    const live = fight.foes.filter((f) => f.stance !== 'dead');
-    const target = live.filter((f) => f.alert || dist(f, h) < 9).sort((a, b) => dist(a, h) - dist(b, h))[0] ?? null;
-    const w = { x: 0, z: 0, cut: false, guard: fight.now < guardUntil, parry: false, roll: false, heal: false, target };
-    // Rest at the second grave once, on the way.
-    if (!rested && !target && dist(h, ROAD.graves[1]) < 2) { fight.rest(1); rested = true; tally.rests++; }
-    const goal = target ?? (!rested ? ROAD.graves[1] : { x: 0, z: h.z + 5 });
-    const a = bearing(h, goal) / 180 * Math.PI, d = dist(h, goal);
-    const reach = target ? SORTS[target.kind].radius + 1.9 : 0.5;
+function duel(kind, seed, answer, slip, state) {
+  const land = { floors: [{ x0: -20, z0: -20, x1: 20, z1: 20, y: 0 }], walls: [], graves: [{ x: 0, y: 0, z: -12, face: 0 }], foes: [{ kind, x: 0, y: 0, z: 2, face: 180 }], yards: [] };
+  const r = rnd(seed), fight = new Fight(land, SORTS, build(state), rnd(seed + 7));
+  const h = fight.hero, foe = fight.foes[0], sort = SORTS[kind], seen = new Map();
+  let guardUntil = 0;
+  for (let t = 0; t < 60 * 240; t++) {
+    if (foe.stance === 'dead') return { won: true, seconds: fight.now };
+    if (h.stance === 'dead') return { won: false, seconds: fight.now };
+    const w = { x: 0, z: 0, cut: false, guard: fight.now < guardUntil, parry: false, roll: false, heal: false, target: foe };
+    const a = bearing(h, foe) / 180 * Math.PI, d = dist(h, foe), reach = sort.radius + 1.9;
     if (d > reach) { w.x = Math.sin(a); w.z = Math.cos(a); }
-    // Walk round the stones.
-    if (!target && Math.abs(h.x) > 0.3 && (Math.abs(h.z - 40) < 3 || Math.abs(h.z - 76) < 3)) { w.x = -Math.sign(h.x); w.z = 0.2; }
-    if (target) {
-      const m = target.move, left = target.stance === 'windup' && m ? m.windup - target.t : 9;
-      const inReach = m ? dist(h, target) - SORTS.hero.radius <= m.reach + 0.4 : false;
-      if (target.stance === 'windup' && m && inReach && !seen.has(target.id + m.name + Math.floor(fight.now - target.t + 0.001))) {
-        // Decide once per blow whether it is read rightly.
-        seen.set(target.id + m.name + Math.floor(fight.now - target.t + 0.001), r() >= slip);
-      }
-      const read = target.stance === 'windup' && m ? seen.get(target.id + m.name + Math.floor(fight.now - target.t + 0.001)) : false;
-      if (read && inReach && answer !== 'none') {
-        if (m.grab) { if (left < 0.2 && h.stance === 'idle') { w.roll = true; w.x = Math.sin(a + 2.6); w.z = Math.cos(a + 2.6); } }
-        else if (answer === 'parry') { if (left < PARRY_FROM + 0.1 && left > PARRY_FROM + 0.05) w.parry = true; }
-        else if (left < 0.12) { guardUntil = fight.now + 0.25; w.guard = true; }
-      }
-      const open = target.stance === 'recover' || target.stance === 'broken' || target.stance === 'hurt' || (target.stance === 'idle' && target.wait > 0.5) || answer === 'none';
-      if (open && d < reach + 0.4 && left > 0.5 && h.stamina > 25) w.cut = true;
-      if (target.stance === 'broken' && d < reach + 0.8) w.cut = true;
-      if (h.hp < 45 && h.flasks > 0 && left > 1.2 && d > 3) w.heal = true;
-      if (h.hp < 45 && h.flasks > 0 && target.stance === 'recover' && d > 2.5) w.heal = true;
-    } else if (h.hp < 60 && h.flasks > 0) w.heal = true;
+    const m = foe.move, left = foe.stance === 'windup' && m ? m.windup - foe.t : 9;
+    const inReach = m && !m.shot ? d - HERO.radius <= m.reach + 0.4 : false;
+    const id = m ? m.name + Math.floor((fight.now - foe.t) * 20) : '';
+    if (foe.stance === 'windup' && m && !seen.has(id)) seen.set(id, r() >= slip);
+    const read = foe.stance === 'windup' && m ? seen.get(id) : false;
+    if (read && inReach && answer !== 'none') {
+      if (m.grab) { if (left < 0.2 && h.stance === 'idle') { w.roll = true; w.x = Math.sin(a + 2.6); w.z = Math.cos(a + 2.6); } }
+      else if (answer === 'parry') { if (left < PARRY_FROM + 0.1 && left > PARRY_FROM + 0.05) w.parry = true; }
+      else if (left < 0.12) { guardUntil = fight.now + 0.25; w.guard = true; }
+    }
+    // Things thrown: turn them aside in the last moment as well.
+    if (answer !== 'none') for (const b of fight.bolts) if (dist(b, h) < b.speed * 0.1 + 0.75 && r() >= slip * 0.5) { guardUntil = fight.now + 0.22; w.guard = true; }
+    const open = foe.stance === 'recover' || foe.stance === 'broken' || foe.stance === 'hurt' || foe.stance === 'down' || (foe.stance === 'idle' && foe.wait > 0.5) || answer === 'none';
+    if (open && d < reach + 0.4 && left > 0.5 && h.stamina > 25) w.cut = true;
+    if ((foe.stance === 'broken' || foe.stance === 'down') && d < reach + 0.8) w.cut = true;
+    if (h.hp < fight.build.hp * 0.45 && h.flasks > 0 && (left > 1.2 && d > 3 || foe.stance === 'recover' && d > 2.5)) w.heal = true;
     fight.step(DT, w);
-    for (const n of fight.news) if (n.what in tally && (n.what !== 'hit' || n.on === h)) tally[n.what]++;
     fight.news.length = 0;
   }
-  return { won: fight.won, deaths: fight.deaths, minutes: fight.now / 60, ...tally };
+  return { won: false, seconds: fight.now };
 }
 
 let bad = 0;
-const say = (name, list, want) => {
-  const won = list.filter((x) => x.won), mean = (k) => (list.reduce((s, x) => s + x[k], 0) / list.length).toFixed(1);
-  const ok = want(won.length / list.length);
+const rate = (kind, answer, slip, state) => { const list = Array.from({ length: runs }, (_, i) => duel(kind, 1000 + i * 37, answer, slip, state)); return { p: list.filter((x) => x.won).length / runs, s: list.reduce((n, x) => n + x.seconds, 0) / runs }; };
+for (const [kind, sort] of Object.entries(SORTS)) {
+  const low = sort.tier === 'soldier' || sort.tier === 'elite';
+  const a = rate(kind, 'deflect', 0.1, bare), b = rate(kind, 'deflect', 0.1, grown), c = rate(kind, 'none', 1, bare);
+  const ok = low ? a.p >= 0.7 : b.p >= 0.5 && c.p <= 0.2;
   if (!ok) bad++;
-  console.log(`${ok ? 'ok  ' : 'BAD '} ${name}: reached the end ${won.length}/${list.length}, deaths ${mean('deaths')}, minutes ${mean('minutes')}, hit ${mean('hit')}, deflected ${mean('deflected')}, parried ${mean('parried')}, dodged ${mean('dodged')}`);
-};
-const many = (answer, slip) => Array.from({ length: runs }, (_, i) => play(1000 + i * 37, answer, slip));
-say('careful, deflects (reads 9 of 10)', many('deflect', 0.1), (p) => p >= 0.9);
-say('careful, shield parry (reads 9 of 10)', many('parry', 0.1), (p) => p >= 0.9);
-say('average, deflects (reads 6 of 10)', many('deflect', 0.4), (p) => p >= 0.6);
-say('never defends', many('none', 1), (p) => p <= 0.2);
+  console.log(`${ok ? 'ok  ' : 'BAD '} ${kind.padEnd(12)} ${sort.tier.padEnd(8)} careful bare ${(a.p * 100).toFixed(0).padStart(3)}% ${a.s.toFixed(0).padStart(3)}s   careful grown ${(b.p * 100).toFixed(0).padStart(3)}% ${b.s.toFixed(0).padStart(3)}s   hammering ${(c.p * 100).toFixed(0).padStart(3)}%`);
+}
+console.log(bad ? `BAD  ${bad} sorts out of bounds` : 'ok   all sorts within bounds');
 process.exit(bad ? 1 : 0);
