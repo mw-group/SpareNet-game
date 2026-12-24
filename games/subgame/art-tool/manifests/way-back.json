@@ -1,0 +1,968 @@
+{
+ "game": "way-back",
+ "style": "Pixel art with large square pixels (one pixel is four screen units), clear flat colours, dithered skies, a dark violet outline (#1d1836) one pixel wide round every figure. High lonely plateau, warm and dry. No text, no letters, no logo, no border. Original design.",
+ "items": [
+  {
+   "name": "sky-0",
+   "file": "assets/sky-0.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "A wide high-plateau sky at dawn, pale blue and rose; two rows of far snowy mountains in the lower half. Nothing in the foreground.",
+   "transparent": false
+  },
+  {
+   "name": "sky-1",
+   "file": "assets/sky-1.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "A wide high-plateau sky at noon, bright blue with white clouds and a pale sun; two rows of far snowy mountains in the lower half. Nothing in the foreground.",
+   "transparent": false,
+   "ref": "sky-0",
+   "refUse": "same"
+  },
+  {
+   "name": "sky-2",
+   "file": "assets/sky-2.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "A wide high-plateau sky at dusk, violet to orange with a low sun; two rows of far snowy mountains in the lower half. Nothing in the foreground.",
+   "transparent": false,
+   "ref": "sky-0",
+   "refUse": "same"
+  },
+  {
+   "name": "sky-3",
+   "file": "assets/sky-3.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "A wide high-plateau sky at night, deep violet with stars and a thin moon; two rows of far snowy mountains in the lower half. Nothing in the foreground.",
+   "transparent": false,
+   "ref": "sky-0",
+   "refUse": "same"
+  },
+  {
+   "name": "room",
+   "file": "assets/room.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "A cosy empty room at the foot of a mountain: plum brick wall, plank floor, a door on the left, a window with snowy mountains in the middle, a stone fireplace with a fire on the right.",
+   "transparent": false
+  },
+  {
+   "name": "hill",
+   "file": "assets/hill.png",
+   "size": [
+    1280,
+    400
+   ],
+   "prompt": "A grassy slope cut open, rising gently to the right, brown earth below. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "walker-0",
+   "file": "assets/walker-0.png",
+   "size": [
+    72,
+    96
+   ],
+   "prompt": "A small walker from the side, going right: yellow cap, red coat, dark trousers; standing. No bag. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "walker-1",
+   "file": "assets/walker-1.png",
+   "size": [
+    72,
+    96
+   ],
+   "prompt": "A small walker from the side, going right: yellow cap, red coat, dark trousers; left foot up. No bag. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "walker-0",
+   "refUse": "same"
+  },
+  {
+   "name": "walker-2",
+   "file": "assets/walker-2.png",
+   "size": [
+    72,
+    96
+   ],
+   "prompt": "A small walker from the side, going right: yellow cap, red coat, dark trousers; right foot up. No bag. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "walker-0",
+   "refUse": "same"
+  },
+  {
+   "name": "walker-sit",
+   "file": "assets/walker-sit.png",
+   "size": [
+    80,
+    96
+   ],
+   "prompt": "The walker sitting on the ground, legs stretched out. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "walker-0",
+   "refUse": "same"
+  },
+  {
+   "name": "camp",
+   "file": "assets/camp.png",
+   "size": [
+    192,
+    136
+   ],
+   "prompt": "An orange tent with a red pennant and three small food sacks beside it. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sack",
+   "file": "assets/sack.png",
+   "size": [
+    32,
+    40
+   ],
+   "prompt": "One small round food sack tied with a red string. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "slot",
+   "file": "assets/slot.png",
+   "size": [
+    32,
+    40
+   ],
+   "prompt": "An empty dark slot. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "crow",
+   "file": "assets/crow.png",
+   "size": [
+    56,
+    44
+   ],
+   "prompt": "A sitting black crow with an orange beak. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "crow-fly",
+   "file": "assets/crow-fly.png",
+   "size": [
+    72,
+    44
+   ],
+   "prompt": "The crow flying, wings spread. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "crow-day",
+   "file": "assets/crow-day.png",
+   "size": [
+    56,
+    44
+   ],
+   "prompt": "The same crow in violet with a cream rim. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "nest",
+   "file": "assets/nest.png",
+   "size": [
+    56,
+    24
+   ],
+   "prompt": "A flat nest of twigs. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "mule",
+   "file": "assets/mule.png",
+   "size": [
+    136,
+    104
+   ],
+   "prompt": "A friendly grey mule with a red saddle cloth, from the side. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "mule-man",
+   "file": "assets/mule-man.png",
+   "size": [
+    80,
+    96
+   ],
+   "prompt": "An old mule driver, green coat, wide hat, grey beard. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "chest",
+   "file": "assets/chest.png",
+   "size": [
+    144,
+    96
+   ],
+   "prompt": "An open stone chest with a golden lock, dark inside. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sheet",
+   "file": "assets/sheet.png",
+   "size": [
+    144,
+    96
+   ],
+   "prompt": "A low orange canvas shelter, open in front. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "stone",
+   "file": "assets/stone.png",
+   "size": [
+    64,
+    56
+   ],
+   "prompt": "A small pale standing stone, blank. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gust",
+   "file": "assets/gust.png",
+   "size": [
+    104,
+    44
+   ],
+   "prompt": "A white gust of wind, three curls. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "wind",
+   "file": "assets/wind.png",
+   "size": [
+    64,
+    48
+   ],
+   "prompt": "A small sign for wind. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "in",
+   "file": "assets/in.png",
+   "size": [
+    44,
+    40
+   ],
+   "prompt": "An arrow down onto a line, blue. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "out",
+   "file": "assets/out.png",
+   "size": [
+    44,
+    40
+   ],
+   "prompt": "An arrow up from a line, orange. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "pin-copper",
+   "file": "assets/pin-copper.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A round copper button with a cross. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "pin-gold",
+   "file": "assets/pin-gold.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A round gold button with a cross. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "pin-silver",
+   "file": "assets/pin-silver.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A round silver button with a cross. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "pin-none",
+   "file": "assets/pin-none.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "An empty dark round place. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "thanks",
+   "file": "assets/thanks.png",
+   "size": [
+    56,
+    48
+   ],
+   "prompt": "A pink heart. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "paper",
+   "file": "assets/paper.png",
+   "size": [
+    96,
+    104
+   ],
+   "prompt": "A folded note with scribbled lines. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "left",
+   "file": "assets/left.png",
+   "size": [
+    36,
+    52
+   ],
+   "prompt": "A dark arrow to the left. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bars",
+   "file": "assets/bars.png",
+   "size": [
+    44,
+    48
+   ],
+   "prompt": "Two dark bars. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tick",
+   "file": "assets/tick.png",
+   "size": [
+    52,
+    44
+   ],
+   "prompt": "A green tick. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lock",
+   "file": "assets/lock.png",
+   "size": [
+    48,
+    52
+   ],
+   "prompt": "A lilac padlock. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "finger",
+   "file": "assets/finger.png",
+   "size": [
+    56,
+    60
+   ],
+   "prompt": "A white glove, the index finger pointing up, red cuff. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i-put",
+   "file": "assets/i-put.png",
+   "size": [
+    64,
+    56
+   ],
+   "prompt": "A dark arrow down onto a line. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i-take",
+   "file": "assets/i-take.png",
+   "size": [
+    64,
+    56
+   ],
+   "prompt": "A dark arrow up from a line. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i-rest",
+   "file": "assets/i-rest.png",
+   "size": [
+    64,
+    56
+   ],
+   "prompt": "Two dark letters z over a line. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i-undo",
+   "file": "assets/i-undo.png",
+   "size": [
+    64,
+    56
+   ],
+   "prompt": "A dark arrow bending back to the left. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i-again",
+   "file": "assets/i-again.png",
+   "size": [
+    64,
+    56
+   ],
+   "prompt": "Two dark arrows in a ring. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "thing-0",
+   "file": "assets/thing-0.png",
+   "size": [
+    76,
+    72
+   ],
+   "prompt": "A sealed letter. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "thing-1",
+   "file": "assets/thing-1.png",
+   "size": [
+    76,
+    72
+   ],
+   "prompt": "A pump handle with a red knob. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "thing-2",
+   "file": "assets/thing-2.png",
+   "size": [
+    76,
+    72
+   ],
+   "prompt": "A pair of round glasses. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "thing-3",
+   "file": "assets/thing-3.png",
+   "size": [
+    76,
+    72
+   ],
+   "prompt": "A coil of fiddle string. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "thing-4",
+   "file": "assets/thing-4.png",
+   "size": [
+    76,
+    72
+   ],
+   "prompt": "A small black iron stove with fire. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "thing-5",
+   "file": "assets/thing-5.png",
+   "size": [
+    76,
+    72
+   ],
+   "prompt": "A framed pane of glass. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "thing-6",
+   "file": "assets/thing-6.png",
+   "size": [
+    76,
+    72
+   ],
+   "prompt": "A basket of seed potatoes. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "thing-7",
+   "file": "assets/thing-7.png",
+   "size": [
+    76,
+    72
+   ],
+   "prompt": "A copper winch. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "thing-8",
+   "file": "assets/thing-8.png",
+   "size": [
+    76,
+    72
+   ],
+   "prompt": "A dark cat with three white paws. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "thing-9",
+   "file": "assets/thing-9.png",
+   "size": [
+    76,
+    72
+   ],
+   "prompt": "A round copper clock. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift-0",
+   "file": "assets/gift-0.png",
+   "size": [
+    76,
+    72
+   ],
+   "prompt": "A small sack of flour with two scribbled lines. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift-1",
+   "file": "assets/gift-1.png",
+   "size": [
+    76,
+    72
+   ],
+   "prompt": "A bent spoon. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift-2",
+   "file": "assets/gift-2.png",
+   "size": [
+    76,
+    72
+   ],
+   "prompt": "A wall calendar with a goat. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift-3",
+   "file": "assets/gift-3.png",
+   "size": [
+    76,
+    72
+   ],
+   "prompt": "A curl of old wire on a nail. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift-4",
+   "file": "assets/gift-4.png",
+   "size": [
+    76,
+    72
+   ],
+   "prompt": "A lump of ore. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift-5",
+   "file": "assets/gift-5.png",
+   "size": [
+    76,
+    72
+   ],
+   "prompt": "A small painting of a window view. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift-6",
+   "file": "assets/gift-6.png",
+   "size": [
+    76,
+    72
+   ],
+   "prompt": "A heaped basket of potatoes. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift-7",
+   "file": "assets/gift-7.png",
+   "size": [
+    76,
+    72
+   ],
+   "prompt": "A big bolt. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift-8",
+   "file": "assets/gift-8.png",
+   "size": [
+    76,
+    72
+   ],
+   "prompt": "A child's drawing of a cat with four blue-white paws. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift-9",
+   "file": "assets/gift-9.png",
+   "size": [
+    76,
+    72
+   ],
+   "prompt": "An old wooden wall clock. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "decor-0",
+   "file": "assets/decor-0.png",
+   "size": [
+    76,
+    72
+   ],
+   "prompt": "A lit oil lamp. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "decor-1",
+   "file": "assets/decor-1.png",
+   "size": [
+    76,
+    72
+   ],
+   "prompt": "A blue kettle. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "decor-2",
+   "file": "assets/decor-2.png",
+   "size": [
+    76,
+    72
+   ],
+   "prompt": "A blue curtain, one half paler. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "decor-3",
+   "file": "assets/decor-3.png",
+   "size": [
+    76,
+    72
+   ],
+   "prompt": "A small shelf with coloured jars. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "decor-4",
+   "file": "assets/decor-4.png",
+   "size": [
+    76,
+    72
+   ],
+   "prompt": "An oval striped rug. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "decor-5",
+   "file": "assets/decor-5.png",
+   "size": [
+    76,
+    72
+   ],
+   "prompt": "A wooden bench. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "decor-6",
+   "file": "assets/decor-6.png",
+   "size": [
+    76,
+    72
+   ],
+   "prompt": "A hand-drawn map with a red route. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "decor-7",
+   "file": "assets/decor-7.png",
+   "size": [
+    76,
+    72
+   ],
+   "prompt": "A pot with a pink flower. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "good-whistle",
+   "file": "assets/good-whistle.png",
+   "size": [
+    76,
+    72
+   ],
+   "prompt": "A golden whistle on a red cord. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "good-box",
+   "file": "assets/good-box.png",
+   "size": [
+    76,
+    72
+   ],
+   "prompt": "A closed stone chest. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "good-tent",
+   "file": "assets/good-tent.png",
+   "size": [
+    76,
+    72
+   ],
+   "prompt": "A small orange tent. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "good-bag",
+   "file": "assets/good-bag.png",
+   "size": [
+    76,
+    72
+   ],
+   "prompt": "A big green backpack. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "host-0",
+   "file": "assets/host-0.png",
+   "size": [
+    136,
+    96
+   ],
+   "prompt": "A sister and her little brother in white miller's shirts, standing, turned to the right. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "host-1",
+   "file": "assets/host-1.png",
+   "size": [
+    80,
+    96
+   ],
+   "prompt": "An old man with a white beard and a staff, standing, turned to the right. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "host-2",
+   "file": "assets/host-2.png",
+   "size": [
+    80,
+    96
+   ],
+   "prompt": "A weather watcher with big round glasses and a yellow cap, standing, turned to the right. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "host-3",
+   "file": "assets/host-3.png",
+   "size": [
+    80,
+    96
+   ],
+   "prompt": "A shepherd with a wide brown hat, standing, turned to the right. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "host-4",
+   "file": "assets/host-4.png",
+   "size": [
+    136,
+    96
+   ],
+   "prompt": "An old couple, violet dress and miner's cap, standing, turned to the right. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "host-5",
+   "file": "assets/host-5.png",
+   "size": [
+    80,
+    96
+   ],
+   "prompt": "A red-haired painter in a teal shirt with a red cap, standing, turned to the right. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "host-6",
+   "file": "assets/host-6.png",
+   "size": [
+    80,
+    96
+   ],
+   "prompt": "A stout old cook in white, standing, turned to the right. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "host-7",
+   "file": "assets/host-7.png",
+   "size": [
+    136,
+    96
+   ],
+   "prompt": "A mother and daughter with yellow caps, standing, turned to the right. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "host-8",
+   "file": "assets/host-8.png",
+   "size": [
+    80,
+    96
+   ],
+   "prompt": "A child in a pink coat and a blue hood, standing, turned to the right. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "host-9",
+   "file": "assets/host-9.png",
+   "size": [
+    80,
+    96
+   ],
+   "prompt": "An old station keeper, white beard, dark blue uniform and cap, standing, turned to the right. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "house-0",
+   "file": "assets/house-0.png",
+   "size": [
+    200,
+    164
+   ],
+   "prompt": "A white miller's hut with a red roof and a small windmill beside it, seen from the front, standing on the lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "house-1",
+   "file": "assets/house-1.png",
+   "size": [
+    200,
+    164
+   ],
+   "prompt": "A grey hut with a teal roof and a hand pump with a basin, seen from the front, standing on the lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "house-2",
+   "file": "assets/house-2.png",
+   "size": [
+    200,
+    164
+   ],
+   "prompt": "A yellow hut with a blue roof and a tall weather vane, seen from the front, standing on the lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "house-3",
+   "file": "assets/house-3.png",
+   "size": [
+    200,
+    164
+   ],
+   "prompt": "A stone hut with a green roof and two sheep, seen from the front, standing on the lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "house-4",
+   "file": "assets/house-4.png",
+   "size": [
+    200,
+    164
+   ],
+   "prompt": "The wooden entrance of an old mine in a rust-red rock, a lamp inside, a small cart, seen from the front, standing on the lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "house-5",
+   "file": "assets/house-5.png",
+   "size": [
+    200,
+    164
+   ],
+   "prompt": "A pale lilac hut with a violet roof, a framed painted landscape leaning on its wall, seen from the front, standing on the lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "house-6",
+   "file": "assets/house-6.png",
+   "size": [
+    200,
+    164
+   ],
+   "prompt": "A sand-coloured hut with a grey roof and three pots of potato plants, seen from the front, standing on the lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "house-7",
+   "file": "assets/house-7.png",
+   "size": [
+    200,
+    164
+   ],
+   "prompt": "An orange hut with a dark red roof beside a broken wooden bridge head, seen from the front, standing on the lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "house-8",
+   "file": "assets/house-8.png",
+   "size": [
+    200,
+    164
+   ],
+   "prompt": "A white hut with a pink roof by a frozen pool of salt, seen from the front, standing on the lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "house-9",
+   "file": "assets/house-9.png",
+   "size": [
+    200,
+    164
+   ],
+   "prompt": "A small white mountain station with a clock tower and dark blue roofs, seen from the front, standing on the lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "prompt": "Pixel art at sunset on a high plateau: a walker with a yellow cap and a red coat carries a tower of small food sacks up a terraced road; below the road, cut open, a dark cave with six sacks; an orange tent on the left, a hut with a windmill on the right."
+  }
+ ]
+}

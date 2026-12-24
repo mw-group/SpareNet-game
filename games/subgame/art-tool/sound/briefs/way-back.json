@@ -1,0 +1,155 @@
+{
+ "title": "Leave Some for the Way Back",
+ "game": "Carrying food up a long lonely mountain road in several rounds, laying it down in caves, until one can go all the way and come home. Quiet counting, no clock.",
+ "player": "Someone who likes to think ahead and does not mind walking.",
+ "mood": "Wide, calm, dry humour. High air. Never sad, never pressing.",
+ "music": [
+  {
+   "name": "road",
+   "seconds": 120,
+   "what": "On the road, up to twenty minutes long. Almost nothing: wide air, single thoughts, room for the steps to be heard. Coming upon a cave with food in it should feel like a small room.",
+   "zh": "路上的曲子"
+  },
+  {
+   "name": "hut",
+   "seconds": 80,
+   "what": "Title, choosing a road, the house at the foot of the mountain. Evening, warm, shoes by the door.",
+   "zh": "小屋的曲子"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "on every button",
+   "what": "A dry little click, wood on wood.",
+   "zh": "按钮"
+  },
+  {
+   "name": "move",
+   "seconds": 0.08,
+   "often": "moving the choice",
+   "what": "One soft step.",
+   "zh": "移动"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.2,
+   "often": "something cannot be done",
+   "what": "A short friendly no.",
+   "zh": "不行"
+  },
+  {
+   "name": "put",
+   "seconds": 0.25,
+   "often": "a sack is put down",
+   "what": "A small full sack is set on stone.",
+   "zh": "放粮"
+  },
+  {
+   "name": "take",
+   "seconds": 0.25,
+   "often": "a sack is picked up",
+   "what": "The sack is swung onto the back.",
+   "zh": "拿粮"
+  },
+  {
+   "name": "undo",
+   "seconds": 0.4,
+   "often": "a day is taken back",
+   "what": "A day runs backwards, light as a breath.",
+   "zh": "退回一天"
+  },
+  {
+   "name": "page",
+   "seconds": 0.3,
+   "often": "a note is unfolded, somebody speaks",
+   "what": "Paper is unfolded.",
+   "zh": "展开字条"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.5,
+   "often": "something for the house",
+   "what": "Something finds its place on the shelf.",
+   "zh": "添东西"
+  },
+  {
+   "name": "step1",
+   "seconds": 0.15,
+   "often": "walking, four kinds",
+   "what": "One step on dry earth.",
+   "zh": "走路一"
+  },
+  {
+   "name": "step2",
+   "seconds": 0.15,
+   "often": "walking",
+   "what": "The other foot.",
+   "zh": "走路二"
+  },
+  {
+   "name": "step3",
+   "seconds": 0.15,
+   "often": "walking",
+   "what": "As before.",
+   "zh": "走路三"
+  },
+  {
+   "name": "step4",
+   "seconds": 0.15,
+   "often": "walking",
+   "what": "As before.",
+   "zh": "走路四"
+  },
+  {
+   "name": "crow",
+   "seconds": 1.2,
+   "often": "every seventh day",
+   "what": "A crow comes, takes one, says so.",
+   "zh": "乌鸦"
+  },
+  {
+   "name": "wind",
+   "seconds": 1.5,
+   "often": "a day of wind",
+   "what": "Wind goes over a stone behind which one sits safe.",
+   "zh": "大风"
+  },
+  {
+   "name": "mule",
+   "seconds": 1,
+   "often": "somebody comes to fetch",
+   "what": "A small bell on a mule, far off, then near.",
+   "zh": "赶骡人来了"
+  },
+  {
+   "name": "door",
+   "seconds": 1.2,
+   "often": "the door opens",
+   "what": "Warm and near all of a sudden.",
+   "zh": "开门"
+  },
+  {
+   "name": "home",
+   "seconds": 2.5,
+   "often": "back in the camp",
+   "what": "One sits down and takes the shoes off.",
+   "zh": "回到山脚"
+  },
+  {
+   "name": "pin",
+   "seconds": 0.6,
+   "often": "a pin",
+   "what": "A small thing of metal is laid into the hand.",
+   "zh": "铜扣"
+  },
+  {
+   "name": "thanks",
+   "seconds": 0.6,
+   "often": "thanks",
+   "what": "A thank-you that is meant.",
+   "zh": "谢礼"
+  }
+ ]
+}

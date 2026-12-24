@@ -1,0 +1,122 @@
+{
+  "en": {
+    "goal": "Bring something to a house that is too far for one bag of food, and come home again.",
+    "steps": [
+      "Every day costs one meal. The bag holds only a few.",
+      "Leave food in the caves on the way, go home, fill up, and come again.",
+      "Green ground: there and back. Yellow: there, but not back. Dark: not even there.",
+      "When enough lies on the way, take the thing on your back, hand it over, and walk home on what you left."
+    ],
+    "controls": [
+      {
+        "input": "Tap a place",
+        "does": "Walk there, taking and leaving what is needed on the way"
+      },
+      {
+        "input": "Put one down, Take one",
+        "does": "Move food between the bag and the place where you stand"
+      },
+      {
+        "input": "Rest a day, Back a day",
+        "does": "Stay, or undo a day; as often as you like"
+      },
+      {
+        "input": "Arrows / stick",
+        "does": "Walk a day; down rests. With Shift / RB to the next cave"
+      },
+      {
+        "input": "E, Space / X, A",
+        "does": "Put one down, take one"
+      },
+      {
+        "input": "R, F, Backspace / Y, LB, B",
+        "does": "Same trip again, take the thing along, back a day"
+      }
+    ],
+    "tips": [
+      "Think backwards: what must lie in the far cave for the last trip, and what does it cost to bring that there?",
+      "Fill caves early, ledges late: crows come on every seventh day.",
+      "If you run out, somebody fetches you. That costs days, nothing else."
+    ]
+  },
+  "ja": {
+    "goal": "一袋の食べものでは行けない遠い家へ、荷物をとどけて、帰ってくる。",
+    "steps": [
+      "一日ごとに一食へる。袋には少ししか入らない。",
+      "途中の洞に食べものを置き、ふもとへもどって詰めなおし、また行く。",
+      "緑の道は、行って帰れる。黄色は、行けるが帰れない。暗い道は、とどかない。",
+      "じゅうぶん置けたら荷物を背負って出発。とどけたら、置いておいたぶんで帰る。"
+    ],
+    "controls": [
+      {
+        "input": "場所を押す",
+        "does": "そこまで歩く。途中で必要なぶんを取り、置いていく"
+      },
+      {
+        "input": "「ひとつ置く」「ひとつ取る」",
+        "does": "袋と、いまいる場所のあいだで移す"
+      },
+      {
+        "input": "「一日休む」「一日もどす」",
+        "does": "その場にいる、一日もどす（何度でも）"
+      },
+      {
+        "input": "矢印／スティック",
+        "does": "一日歩く。下で休む。Shift／RB といっしょで次の洞まで"
+      },
+      {
+        "input": "E・スペース／X・A",
+        "does": "ひとつ置く・ひとつ取る"
+      },
+      {
+        "input": "R・F・Backspace／Y・LB・B",
+        "does": "同じ往復・荷物を持つ・一日もどす"
+      }
+    ],
+    "tips": [
+      "うしろから考える。最後の旅で、遠い洞にいくつ要るか。それを運ぶのに、いくつ要るか。",
+      "洞には早めに、岩棚にはあとで。烏は七日ごとにくる。",
+      "食べものがなくなっても、迎えがくる。日数がふえるだけ。"
+    ]
+  },
+  "zh": {
+    "goal": "把东西送到一袋粮走不到的远处，再走回来。",
+    "steps": [
+      "走一天吃一份粮，背包只装得下几份。",
+      "把粮放在半路的山洞里，回山脚装满，再来。",
+      "绿的路去得了也回得来；黄的走得到、回不来；暗的走不到。",
+      "路上存够了，背上东西出发。送到以后，靠自己留下的粮走回来。"
+    ],
+    "controls": [
+      {
+        "input": "点一个地方",
+        "does": "走过去，路上要拿的、要留的会自己拿放"
+      },
+      {
+        "input": "放一份、拿一份",
+        "does": "在背包和脚下这处之间搬粮"
+      },
+      {
+        "input": "停一天、退回一天",
+        "does": "原地停一天；退回一天，次数不限"
+      },
+      {
+        "input": "方向键 / 摇杆",
+        "does": "走一天，往下是停一天；按住 Shift / RB 走到下一处山洞"
+      },
+      {
+        "input": "E、空格 / X、A",
+        "does": "放一份、拿一份"
+      },
+      {
+        "input": "R、F、退格 / Y、LB、B",
+        "does": "照上一趟再走、背上东西、退回一天"
+      }
+    ],
+    "tips": [
+      "倒着想：最后一趟，远处的洞里要有几份？搬过去又要几份？",
+      "山洞早点存，石台晚点存，乌鸦每七天来一次。",
+      "粮吃完了有人来接，只是多花几天。"
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "body": { "from": "dotgothic", "to": "body.ttf", "files": ["words.ts", "road.ts", "menus.ts"] },
+  "body-zh": { "from": "notosanssc", "to": "body-zh.ttf", "files": ["words.ts", "road.ts", "menus.ts"] },
+  "sign-zh": { "from": "zcoolhuangyou", "to": "sign-zh.ttf", "files": ["words.ts", "road.ts", "menus.ts"] }
+}
