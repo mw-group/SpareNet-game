@@ -52,7 +52,7 @@ export function playScene(ctx: Ctx, job?: Job): void {
   const status = (): void => { const to = sample.need - desk.placed.length; talk(!desk.placed.length && !tries ? HINTS[n] ? s.say(HINTS[n]) : (extra ? s.say('spare') : said ? s.pick(said[1]) : s.say('whole')) : s.say('left', to)); };
   desk.locked = true; card.scaleX = card.scaleY = 1.72;
   talk(extra ? s.say('spare') : s.say(HINTS[n] ?? 'whole'));
-  void s.run(0.55, (k) => { const e = easeInOut(k); card.x = SX * e; card.y = MIDDLE + (SY - MIDDLE) * e; card.scaleX = card.scaleY = 1.72 - 0.72 * e; }, 1.1).then(() => { card.layer = L.desk + 2; tape.visible = true; hear(ctx, 'page'); desk.locked = false; status(); if (n === 0 && !load(ctx).done[0]) desk.teach(sample.way[0]); });
+  void s.run(0.55, (k) => { const e = easeInOut(k); card.x = SX * e; card.y = MIDDLE + (SY - MIDDLE) * e; card.scaleX = card.scaleY = 1.72 - 0.72 * easeInOut(clamp(k * 1.9, 0, 1)); }, 1.1).then(() => { card.layer = L.desk + 2; tape.visible = true; hear(ctx, 'page'); desk.locked = false; status(); if (n === 0 && !load(ctx).done[0]) desk.teach(sample.way[0]); });
 
   // ── The corner of the sample ──
   const cost = (): number => LIFTS[load(ctx).lifts.length] ?? 0, mine = (): number => load(ctx).lifts.find((l) => l[0] === n)?.[1] ?? -1;
