@@ -1,0 +1,143 @@
+{
+ "title": "Brake Only",
+ "zh": "只有刹车的电梯",
+ "game": "An old lift without a motor: two cars on one cable, the heavier one sinks. The player lets go of the brake, pours water, opens doors. A day lasts one to two minutes.",
+ "player": "Adds up weights in the head and watches one needle.",
+ "mood": "A sunny Sunday morning in an old house, funny neighbours, like a game on an old handheld.",
+ "music": [
+  {
+   "name": "house",
+   "seconds": 80,
+   "what": "Under all days. Light, old game machine, leaves room for the sound of the cable.",
+   "zh": "整个游戏"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "every few seconds",
+   "what": "A machine key.",
+   "zh": "按键"
+  },
+  {
+   "name": "lever",
+   "seconds": 0.12,
+   "often": "every few seconds",
+   "what": "The brake lever snaps over. Heard every few seconds.",
+   "zh": "刹车杆"
+  },
+  {
+   "name": "slide",
+   "seconds": 0.16,
+   "often": "every few seconds",
+   "what": "A cable runs over the wheel; the game plays it again and again, higher the faster the lift goes, so that one can hear when to brake.",
+   "zh": "绳子滑动"
+  },
+  {
+   "name": "stop",
+   "seconds": 0.3,
+   "often": "every few seconds",
+   "what": "The lift stands exactly level: the most satisfying sound of the game.",
+   "zh": "停得正好"
+  },
+  {
+   "name": "off",
+   "seconds": 0.3,
+   "often": "every few seconds",
+   "what": "It stands a little too high or low, dull.",
+   "zh": "停偏"
+  },
+  {
+   "name": "water",
+   "seconds": 0.26,
+   "often": "every few seconds",
+   "what": "Water runs into the tank, repeated while the button is held.",
+   "zh": "加水"
+  },
+  {
+   "name": "open",
+   "seconds": 0.4,
+   "often": "every few seconds",
+   "what": "Doors open, a small bell.",
+   "zh": "开门"
+  },
+  {
+   "name": "close",
+   "seconds": 0.2,
+   "often": "every few seconds",
+   "what": "Doors close.",
+   "zh": "关门"
+  },
+  {
+   "name": "in",
+   "seconds": 0.15,
+   "often": "every few seconds",
+   "what": "Somebody steps in.",
+   "zh": "上客"
+  },
+  {
+   "name": "out",
+   "seconds": 0.3,
+   "often": "every few seconds",
+   "what": "Somebody has arrived; raised a little when several get out.",
+   "zh": "到了"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.3,
+   "often": "every few seconds",
+   "what": "A badge lights up.",
+   "zh": "铜扣亮"
+  },
+  {
+   "name": "walk",
+   "seconds": 0.4,
+   "often": "every few seconds",
+   "what": "Impatient heels: somebody takes the stairs.",
+   "zh": "去走楼梯"
+  },
+  {
+   "name": "spill",
+   "seconds": 0.3,
+   "often": "every few seconds",
+   "what": "Milk goes over.",
+   "zh": "牛奶洒了"
+  },
+  {
+   "name": "still",
+   "seconds": 0.25,
+   "often": "every few seconds",
+   "what": "Both sides weigh the same, nothing moves.",
+   "zh": "动不了"
+  },
+  {
+   "name": "come",
+   "seconds": 0.1,
+   "often": "every few seconds",
+   "what": "Somebody new waits.",
+   "zh": "来人"
+  },
+  {
+   "name": "done",
+   "seconds": 1.2,
+   "often": "every few seconds",
+   "what": "Everybody is home.",
+   "zh": "过了一天"
+  },
+  {
+   "name": "lost",
+   "seconds": 1,
+   "often": "every few seconds",
+   "what": "The rest took the stairs; a shrug, not a scolding.",
+   "zh": "没送够"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.4,
+   "often": "every few seconds",
+   "what": "Something new for the lift.",
+   "zh": "买东西"
+  }
+ ]
+}

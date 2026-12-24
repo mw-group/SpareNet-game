@@ -1,0 +1,1402 @@
+{
+ "style": "Crisp pixel art on a coarse grid, every square exactly the same size, no blur, no half squares; dark violet outline (#2b1c3a), sunny flat colours: coral (#f28f79), honey (#ffc93c), teal (#22b8a6), light turquoise (#8fe0ea), cream (#fff3dc). No text, no letters, no logo. ",
+ "items": [
+  {
+   "name": "sky",
+   "file": "assets/img/sky.png",
+   "size": [
+    720,
+    1280
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "A light turquoise summer sky with a few square clouds, far below a low town in one flat colour and a green meadow along the bottom. The middle is empty."
+  },
+  {
+   "name": "metal",
+   "file": "assets/img/metal.png",
+   "size": [
+    720,
+    1280
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "A violet lift panel of brushed metal with a thin light frame and a screw in each corner. Empty."
+  },
+  {
+   "name": "roof",
+   "file": "assets/img/roof.png",
+   "size": [
+    720,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A pink-red tiled roof seen from the front, flat on top, a cream gutter along its lower edge."
+  },
+  {
+   "name": "works",
+   "file": "assets/img/works.png",
+   "size": [
+    560,
+    200
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "Three round pixel fireworks side by side: yellow, pink, white."
+  },
+  {
+   "name": "floor0-50",
+   "file": "assets/img/floor0-50.png",
+   "size": [
+    720,
+    200
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "One storey of a house cut open, seen exactly from the front, high ceiling: coral wallpaper with small dots, one cream window on the far left and one on the far right, two dark violet lift shafts with rails in the middle, a thick dark floor slab below. No people. It continues without a seam above and below."
+  },
+  {
+   "name": "floor1-50",
+   "file": "assets/img/floor1-50.png",
+   "size": [
+    720,
+    200
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "One storey of a house cut open, seen exactly from the front, high ceiling: apricot wallpaper with small dots, one cream window on the far left and one on the far right, two dark violet lift shafts with rails in the middle, a thick dark floor slab below. No people. It continues without a seam above and below."
+  },
+  {
+   "name": "floor2-50",
+   "file": "assets/img/floor2-50.png",
+   "size": [
+    720,
+    200
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "One storey of a house cut open, seen exactly from the front, high ceiling: rose wallpaper with small dots, one cream window on the far left and one on the far right, two dark violet lift shafts with rails in the middle, a thick dark floor slab below. No people. It continues without a seam above and below."
+  },
+  {
+   "name": "floor3-50",
+   "file": "assets/img/floor3-50.png",
+   "size": [
+    720,
+    200
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "One storey of a house cut open, seen exactly from the front, high ceiling: orange wallpaper with small dots, one cream window on the far left and one on the far right, two dark violet lift shafts with rails in the middle, a thick dark floor slab below. No people. It continues without a seam above and below."
+  },
+  {
+   "name": "floor4-50",
+   "file": "assets/img/floor4-50.png",
+   "size": [
+    720,
+    200
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "One storey of a house cut open, seen exactly from the front, high ceiling: salmon wallpaper with small dots, one cream window on the far left and one on the far right, two dark violet lift shafts with rails in the middle, a thick dark floor slab below. No people. It continues without a seam above and below."
+  },
+  {
+   "name": "floor0-34",
+   "file": "assets/img/floor0-34.png",
+   "size": [
+    720,
+    136
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "One storey of a house cut open, seen exactly from the front, middling ceiling: coral wallpaper with small dots, one cream window on the far left and one on the far right, two dark violet lift shafts with rails in the middle, a thick dark floor slab below. No people. It continues without a seam above and below."
+  },
+  {
+   "name": "floor1-34",
+   "file": "assets/img/floor1-34.png",
+   "size": [
+    720,
+    136
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "One storey of a house cut open, seen exactly from the front, middling ceiling: apricot wallpaper with small dots, one cream window on the far left and one on the far right, two dark violet lift shafts with rails in the middle, a thick dark floor slab below. No people. It continues without a seam above and below."
+  },
+  {
+   "name": "floor2-34",
+   "file": "assets/img/floor2-34.png",
+   "size": [
+    720,
+    136
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "One storey of a house cut open, seen exactly from the front, middling ceiling: rose wallpaper with small dots, one cream window on the far left and one on the far right, two dark violet lift shafts with rails in the middle, a thick dark floor slab below. No people. It continues without a seam above and below."
+  },
+  {
+   "name": "floor3-34",
+   "file": "assets/img/floor3-34.png",
+   "size": [
+    720,
+    136
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "One storey of a house cut open, seen exactly from the front, middling ceiling: orange wallpaper with small dots, one cream window on the far left and one on the far right, two dark violet lift shafts with rails in the middle, a thick dark floor slab below. No people. It continues without a seam above and below."
+  },
+  {
+   "name": "floor4-34",
+   "file": "assets/img/floor4-34.png",
+   "size": [
+    720,
+    136
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "One storey of a house cut open, seen exactly from the front, middling ceiling: salmon wallpaper with small dots, one cream window on the far left and one on the far right, two dark violet lift shafts with rails in the middle, a thick dark floor slab below. No people. It continues without a seam above and below."
+  },
+  {
+   "name": "floor0-25",
+   "file": "assets/img/floor0-25.png",
+   "size": [
+    720,
+    100
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "One storey of a house cut open, seen exactly from the front, low ceiling: coral wallpaper with small dots, one cream window on the far left and one on the far right, two dark violet lift shafts with rails in the middle, a thick dark floor slab below. No people. It continues without a seam above and below."
+  },
+  {
+   "name": "floor1-25",
+   "file": "assets/img/floor1-25.png",
+   "size": [
+    720,
+    100
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "One storey of a house cut open, seen exactly from the front, low ceiling: apricot wallpaper with small dots, one cream window on the far left and one on the far right, two dark violet lift shafts with rails in the middle, a thick dark floor slab below. No people. It continues without a seam above and below."
+  },
+  {
+   "name": "floor2-25",
+   "file": "assets/img/floor2-25.png",
+   "size": [
+    720,
+    100
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "One storey of a house cut open, seen exactly from the front, low ceiling: rose wallpaper with small dots, one cream window on the far left and one on the far right, two dark violet lift shafts with rails in the middle, a thick dark floor slab below. No people. It continues without a seam above and below."
+  },
+  {
+   "name": "floor3-25",
+   "file": "assets/img/floor3-25.png",
+   "size": [
+    720,
+    100
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "One storey of a house cut open, seen exactly from the front, low ceiling: orange wallpaper with small dots, one cream window on the far left and one on the far right, two dark violet lift shafts with rails in the middle, a thick dark floor slab below. No people. It continues without a seam above and below."
+  },
+  {
+   "name": "floor4-25",
+   "file": "assets/img/floor4-25.png",
+   "size": [
+    720,
+    100
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "One storey of a house cut open, seen exactly from the front, low ceiling: salmon wallpaper with small dots, one cream window on the far left and one on the far right, two dark violet lift shafts with rails in the middle, a thick dark floor slab below. No people. It continues without a seam above and below."
+  },
+  {
+   "name": "floor0-20",
+   "file": "assets/img/floor0-20.png",
+   "size": [
+    720,
+    80
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "One storey of a house cut open, seen exactly from the front, very low ceiling: coral wallpaper with small dots, one cream window on the far left and one on the far right, two dark violet lift shafts with rails in the middle, a thick dark floor slab below. No people. It continues without a seam above and below."
+  },
+  {
+   "name": "floor1-20",
+   "file": "assets/img/floor1-20.png",
+   "size": [
+    720,
+    80
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "One storey of a house cut open, seen exactly from the front, very low ceiling: apricot wallpaper with small dots, one cream window on the far left and one on the far right, two dark violet lift shafts with rails in the middle, a thick dark floor slab below. No people. It continues without a seam above and below."
+  },
+  {
+   "name": "floor2-20",
+   "file": "assets/img/floor2-20.png",
+   "size": [
+    720,
+    80
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "One storey of a house cut open, seen exactly from the front, very low ceiling: rose wallpaper with small dots, one cream window on the far left and one on the far right, two dark violet lift shafts with rails in the middle, a thick dark floor slab below. No people. It continues without a seam above and below."
+  },
+  {
+   "name": "floor3-20",
+   "file": "assets/img/floor3-20.png",
+   "size": [
+    720,
+    80
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "One storey of a house cut open, seen exactly from the front, very low ceiling: orange wallpaper with small dots, one cream window on the far left and one on the far right, two dark violet lift shafts with rails in the middle, a thick dark floor slab below. No people. It continues without a seam above and below."
+  },
+  {
+   "name": "floor4-20",
+   "file": "assets/img/floor4-20.png",
+   "size": [
+    720,
+    80
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "One storey of a house cut open, seen exactly from the front, very low ceiling: salmon wallpaper with small dots, one cream window on the far left and one on the far right, two dark violet lift shafts with rails in the middle, a thick dark floor slab below. No people. It continues without a seam above and below."
+  },
+  {
+   "name": "car-a-36",
+   "file": "assets/img/car-a-36.png",
+   "size": [
+    76,
+    72
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "An open lift car from the front, honey yellow frame, pale back wall with thin stripes, empty."
+  },
+  {
+   "name": "base-a-36",
+   "file": "assets/img/base-a-36.png",
+   "size": [
+    76,
+    72
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The dark floor strip of the honey yellow lift car with a thin honey yellow frame, empty; all above it is transparent."
+  },
+  {
+   "name": "car-b-36",
+   "file": "assets/img/car-b-36.png",
+   "size": [
+    76,
+    72
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "An open lift car from the front, teal frame, pale back wall with thin stripes, empty."
+  },
+  {
+   "name": "base-b-36",
+   "file": "assets/img/base-b-36.png",
+   "size": [
+    76,
+    72
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The dark floor strip of the teal lift car with a thin teal frame, empty; all above it is transparent."
+  },
+  {
+   "name": "car-a-32",
+   "file": "assets/img/car-a-32.png",
+   "size": [
+    76,
+    64
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "An open lift car from the front, honey yellow frame, pale back wall with thin stripes, empty."
+  },
+  {
+   "name": "base-a-32",
+   "file": "assets/img/base-a-32.png",
+   "size": [
+    76,
+    64
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The dark floor strip of the honey yellow lift car with a thin honey yellow frame, empty; all above it is transparent."
+  },
+  {
+   "name": "car-b-32",
+   "file": "assets/img/car-b-32.png",
+   "size": [
+    76,
+    64
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "An open lift car from the front, teal frame, pale back wall with thin stripes, empty."
+  },
+  {
+   "name": "base-b-32",
+   "file": "assets/img/base-b-32.png",
+   "size": [
+    76,
+    64
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The dark floor strip of the teal lift car with a thin teal frame, empty; all above it is transparent."
+  },
+  {
+   "name": "car-a-30",
+   "file": "assets/img/car-a-30.png",
+   "size": [
+    76,
+    60
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "An open lift car from the front, honey yellow frame, pale back wall with thin stripes, empty."
+  },
+  {
+   "name": "base-a-30",
+   "file": "assets/img/base-a-30.png",
+   "size": [
+    76,
+    60
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The dark floor strip of the honey yellow lift car with a thin honey yellow frame, empty; all above it is transparent."
+  },
+  {
+   "name": "car-b-30",
+   "file": "assets/img/car-b-30.png",
+   "size": [
+    76,
+    60
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "An open lift car from the front, teal frame, pale back wall with thin stripes, empty."
+  },
+  {
+   "name": "base-b-30",
+   "file": "assets/img/base-b-30.png",
+   "size": [
+    76,
+    60
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The dark floor strip of the teal lift car with a thin teal frame, empty; all above it is transparent."
+  },
+  {
+   "name": "car-a-26",
+   "file": "assets/img/car-a-26.png",
+   "size": [
+    76,
+    52
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "An open lift car from the front, honey yellow frame, pale back wall with thin stripes, empty."
+  },
+  {
+   "name": "base-a-26",
+   "file": "assets/img/base-a-26.png",
+   "size": [
+    76,
+    52
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The dark floor strip of the honey yellow lift car with a thin honey yellow frame, empty; all above it is transparent."
+  },
+  {
+   "name": "car-b-26",
+   "file": "assets/img/car-b-26.png",
+   "size": [
+    76,
+    52
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "An open lift car from the front, teal frame, pale back wall with thin stripes, empty."
+  },
+  {
+   "name": "base-b-26",
+   "file": "assets/img/base-b-26.png",
+   "size": [
+    76,
+    52
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The dark floor strip of the teal lift car with a thin teal frame, empty; all above it is transparent."
+  },
+  {
+   "name": "student-calm",
+   "file": "assets/img/student-calm.png",
+   "size": [
+    32,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A student with a blue jacket and a red bag, whole figure from the front, standing, waiting calmly."
+  },
+  {
+   "name": "student-step",
+   "file": "assets/img/student-step.png",
+   "size": [
+    32,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A student with a blue jacket and a red bag, whole figure from the front, the same, in the middle of a step."
+  },
+  {
+   "name": "student-glad",
+   "file": "assets/img/student-glad.png",
+   "size": [
+    32,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A student with a blue jacket and a red bag, whole figure from the front, the same, arms up, laughing."
+  },
+  {
+   "name": "student-cross",
+   "file": "assets/img/student-cross.png",
+   "size": [
+    32,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A student with a blue jacket and a red bag, whole figure from the front, the same, brows drawn together, annoyed."
+  },
+  {
+   "name": "lady-calm",
+   "file": "assets/img/lady-calm.png",
+   "size": [
+    32,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A woman with long red-brown hair and a pink dress, whole figure from the front, standing, waiting calmly."
+  },
+  {
+   "name": "lady-step",
+   "file": "assets/img/lady-step.png",
+   "size": [
+    32,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A woman with long red-brown hair and a pink dress, whole figure from the front, the same, in the middle of a step."
+  },
+  {
+   "name": "lady-glad",
+   "file": "assets/img/lady-glad.png",
+   "size": [
+    32,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A woman with long red-brown hair and a pink dress, whole figure from the front, the same, arms up, laughing."
+  },
+  {
+   "name": "lady-cross",
+   "file": "assets/img/lady-cross.png",
+   "size": [
+    32,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A woman with long red-brown hair and a pink dress, whole figure from the front, the same, brows drawn together, annoyed."
+  },
+  {
+   "name": "man-calm",
+   "file": "assets/img/man-calm.png",
+   "size": [
+    32,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A man with a green jacket and a red tie, whole figure from the front, standing, waiting calmly."
+  },
+  {
+   "name": "man-step",
+   "file": "assets/img/man-step.png",
+   "size": [
+    32,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A man with a green jacket and a red tie, whole figure from the front, the same, in the middle of a step."
+  },
+  {
+   "name": "man-glad",
+   "file": "assets/img/man-glad.png",
+   "size": [
+    32,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A man with a green jacket and a red tie, whole figure from the front, the same, arms up, laughing."
+  },
+  {
+   "name": "man-cross",
+   "file": "assets/img/man-cross.png",
+   "size": [
+    32,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A man with a green jacket and a red tie, whole figure from the front, the same, brows drawn together, annoyed."
+  },
+  {
+   "name": "baker-calm",
+   "file": "assets/img/baker-calm.png",
+   "size": [
+    32,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A baker with a moustache and a tall white hat, whole figure from the front, standing, waiting calmly."
+  },
+  {
+   "name": "baker-step",
+   "file": "assets/img/baker-step.png",
+   "size": [
+    32,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A baker with a moustache and a tall white hat, whole figure from the front, the same, in the middle of a step."
+  },
+  {
+   "name": "baker-glad",
+   "file": "assets/img/baker-glad.png",
+   "size": [
+    32,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A baker with a moustache and a tall white hat, whole figure from the front, the same, arms up, laughing."
+  },
+  {
+   "name": "baker-cross",
+   "file": "assets/img/baker-cross.png",
+   "size": [
+    32,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A baker with a moustache and a tall white hat, whole figure from the front, the same, brows drawn together, annoyed."
+  },
+  {
+   "name": "grandpa-calm",
+   "file": "assets/img/grandpa-calm.png",
+   "size": [
+    32,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "An old man with a white beard, violet coat and a walking stick, whole figure from the front, standing, waiting calmly."
+  },
+  {
+   "name": "grandpa-step",
+   "file": "assets/img/grandpa-step.png",
+   "size": [
+    32,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "An old man with a white beard, violet coat and a walking stick, whole figure from the front, the same, in the middle of a step."
+  },
+  {
+   "name": "grandpa-glad",
+   "file": "assets/img/grandpa-glad.png",
+   "size": [
+    32,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "An old man with a white beard, violet coat and a walking stick, whole figure from the front, the same, arms up, laughing."
+  },
+  {
+   "name": "grandpa-cross",
+   "file": "assets/img/grandpa-cross.png",
+   "size": [
+    32,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "An old man with a white beard, violet coat and a walking stick, whole figure from the front, the same, brows drawn together, annoyed."
+  },
+  {
+   "name": "piano-calm",
+   "file": "assets/img/piano-calm.png",
+   "size": [
+    60,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A piano teacher with long dark hair and a red dress, playing a dark violet upright piano on brass wheels; twice as wide as the others, whole figure from the front, standing, waiting calmly."
+  },
+  {
+   "name": "piano-step",
+   "file": "assets/img/piano-step.png",
+   "size": [
+    60,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A piano teacher with long dark hair and a red dress, playing a dark violet upright piano on brass wheels; twice as wide as the others, whole figure from the front, the same, in the middle of a step."
+  },
+  {
+   "name": "piano-glad",
+   "file": "assets/img/piano-glad.png",
+   "size": [
+    60,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A piano teacher with long dark hair and a red dress, playing a dark violet upright piano on brass wheels; twice as wide as the others, whole figure from the front, the same, arms up, laughing."
+  },
+  {
+   "name": "piano-cross",
+   "file": "assets/img/piano-cross.png",
+   "size": [
+    60,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A piano teacher with long dark hair and a red dress, playing a dark violet upright piano on brass wheels; twice as wide as the others, whole figure from the front, the same, brows drawn together, annoyed."
+  },
+  {
+   "name": "milk-calm",
+   "file": "assets/img/milk-calm.png",
+   "size": [
+    32,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A milkman with a white and blue cap and two milk cans, whole figure from the front, standing, waiting calmly."
+  },
+  {
+   "name": "milk-step",
+   "file": "assets/img/milk-step.png",
+   "size": [
+    32,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A milkman with a white and blue cap and two milk cans, whole figure from the front, the same, in the middle of a step."
+  },
+  {
+   "name": "milk-glad",
+   "file": "assets/img/milk-glad.png",
+   "size": [
+    32,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A milkman with a white and blue cap and two milk cans, whole figure from the front, the same, arms up, laughing."
+  },
+  {
+   "name": "milk-cross",
+   "file": "assets/img/milk-cross.png",
+   "size": [
+    32,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A milkman with a white and blue cap and two milk cans, whole figure from the front, the same, brows drawn together, annoyed."
+  },
+  {
+   "name": "balloon-calm",
+   "file": "assets/img/balloon-calm.png",
+   "size": [
+    32,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A balloon seller with red hair, a yellow shirt, one red and one blue balloon, whole figure from the front, standing, waiting calmly."
+  },
+  {
+   "name": "balloon-step",
+   "file": "assets/img/balloon-step.png",
+   "size": [
+    32,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A balloon seller with red hair, a yellow shirt, one red and one blue balloon, whole figure from the front, the same, in the middle of a step."
+  },
+  {
+   "name": "balloon-glad",
+   "file": "assets/img/balloon-glad.png",
+   "size": [
+    32,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A balloon seller with red hair, a yellow shirt, one red and one blue balloon, whole figure from the front, the same, arms up, laughing."
+  },
+  {
+   "name": "balloon-cross",
+   "file": "assets/img/balloon-cross.png",
+   "size": [
+    32,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A balloon seller with red hair, a yellow shirt, one red and one blue balloon, whole figure from the front, the same, brows drawn together, annoyed."
+  },
+  {
+   "name": "traveler-calm",
+   "file": "assets/img/traveler-calm.png",
+   "size": [
+    32,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A traveller with a brown hat, brown coat and a dark red suitcase, whole figure from the front, standing, waiting calmly."
+  },
+  {
+   "name": "traveler-step",
+   "file": "assets/img/traveler-step.png",
+   "size": [
+    32,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A traveller with a brown hat, brown coat and a dark red suitcase, whole figure from the front, the same, in the middle of a step."
+  },
+  {
+   "name": "traveler-glad",
+   "file": "assets/img/traveler-glad.png",
+   "size": [
+    32,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A traveller with a brown hat, brown coat and a dark red suitcase, whole figure from the front, the same, arms up, laughing."
+  },
+  {
+   "name": "traveler-cross",
+   "file": "assets/img/traveler-cross.png",
+   "size": [
+    32,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A traveller with a brown hat, brown coat and a dark red suitcase, whole figure from the front, the same, brows drawn together, annoyed."
+  },
+  {
+   "name": "cat-calm",
+   "file": "assets/img/cat-calm.png",
+   "size": [
+    32,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "An orange cat with a cream belly, whole figure from the front, standing, waiting calmly."
+  },
+  {
+   "name": "cat-step",
+   "file": "assets/img/cat-step.png",
+   "size": [
+    32,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "An orange cat with a cream belly, whole figure from the front, the same, in the middle of a step."
+  },
+  {
+   "name": "cat-glad",
+   "file": "assets/img/cat-glad.png",
+   "size": [
+    32,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "An orange cat with a cream belly, whole figure from the front, the same, arms up, laughing."
+  },
+  {
+   "name": "cat-cross",
+   "file": "assets/img/cat-cross.png",
+   "size": [
+    32,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "An orange cat with a cream belly, whole figure from the front, the same, brows drawn together, annoyed."
+  },
+  {
+   "name": "dog-calm",
+   "file": "assets/img/dog-calm.png",
+   "size": [
+    32,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small brown dog with long ears and a red collar, whole figure from the front, standing, waiting calmly."
+  },
+  {
+   "name": "dog-step",
+   "file": "assets/img/dog-step.png",
+   "size": [
+    32,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small brown dog with long ears and a red collar, whole figure from the front, the same, in the middle of a step."
+  },
+  {
+   "name": "dog-glad",
+   "file": "assets/img/dog-glad.png",
+   "size": [
+    32,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small brown dog with long ears and a red collar, whole figure from the front, the same, arms up, laughing."
+  },
+  {
+   "name": "dog-cross",
+   "file": "assets/img/dog-cross.png",
+   "size": [
+    32,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small brown dog with long ears and a red collar, whole figure from the front, the same, brows drawn together, annoyed."
+  },
+  {
+   "name": "landlady-calm",
+   "file": "assets/img/landlady-calm.png",
+   "size": [
+    32,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A landlady with violet hair in a bun, golden glasses, pearls, a magenta dress and a yellow handbag, whole figure from the front, standing, waiting calmly."
+  },
+  {
+   "name": "landlady-step",
+   "file": "assets/img/landlady-step.png",
+   "size": [
+    32,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A landlady with violet hair in a bun, golden glasses, pearls, a magenta dress and a yellow handbag, whole figure from the front, the same, in the middle of a step."
+  },
+  {
+   "name": "landlady-glad",
+   "file": "assets/img/landlady-glad.png",
+   "size": [
+    32,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A landlady with violet hair in a bun, golden glasses, pearls, a magenta dress and a yellow handbag, whole figure from the front, the same, arms up, laughing."
+  },
+  {
+   "name": "landlady-cross",
+   "file": "assets/img/landlady-cross.png",
+   "size": [
+    32,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A landlady with violet hair in a bun, golden glasses, pearls, a magenta dress and a yellow handbag, whole figure from the front, the same, brows drawn together, annoyed."
+  },
+  {
+   "name": "plate0",
+   "file": "assets/img/plate0.png",
+   "size": [
+    20,
+    20
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small square red plate with a dark outline, empty."
+  },
+  {
+   "name": "plate1",
+   "file": "assets/img/plate1.png",
+   "size": [
+    20,
+    20
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small square orange plate with a dark outline, empty."
+  },
+  {
+   "name": "plate2",
+   "file": "assets/img/plate2.png",
+   "size": [
+    20,
+    20
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small square golden plate with a dark outline, empty."
+  },
+  {
+   "name": "plate3",
+   "file": "assets/img/plate3.png",
+   "size": [
+    20,
+    20
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small square green plate with a dark outline, empty."
+  },
+  {
+   "name": "plate4",
+   "file": "assets/img/plate4.png",
+   "size": [
+    20,
+    20
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small square dark green plate with a dark outline, empty."
+  },
+  {
+   "name": "plate5",
+   "file": "assets/img/plate5.png",
+   "size": [
+    20,
+    20
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small square light blue plate with a dark outline, empty."
+  },
+  {
+   "name": "plate6",
+   "file": "assets/img/plate6.png",
+   "size": [
+    20,
+    20
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small square blue plate with a dark outline, empty."
+  },
+  {
+   "name": "plate7",
+   "file": "assets/img/plate7.png",
+   "size": [
+    20,
+    20
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small square violet plate with a dark outline, empty."
+  },
+  {
+   "name": "plate8",
+   "file": "assets/img/plate8.png",
+   "size": [
+    20,
+    20
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small square magenta plate with a dark outline, empty."
+  },
+  {
+   "name": "plate9",
+   "file": "assets/img/plate9.png",
+   "size": [
+    20,
+    20
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small square brown plate with a dark outline, empty."
+  },
+  {
+   "name": "wheel",
+   "file": "assets/img/wheel.png",
+   "size": [
+    66,
+    66
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A large cable wheel in grey metal with a cream dial in it, small marks along the upper half, the middle one red. No needle."
+  },
+  {
+   "name": "needle",
+   "file": "assets/img/needle.png",
+   "size": [
+    14,
+    34
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A red needle pointing up, a dark round hub with a yellow centre at its lower end."
+  },
+  {
+   "name": "go",
+   "file": "assets/img/go.png",
+   "size": [
+    148,
+    104
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A large yellow machine button, on it a brake lever with a red knob leaning left. Empty room below the lever."
+  },
+  {
+   "name": "go-on",
+   "file": "assets/img/go-on.png",
+   "size": [
+    148,
+    104
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same button pressed down, lever leaning right."
+  },
+  {
+   "name": "water",
+   "file": "assets/img/water.png",
+   "size": [
+    84,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A light blue machine button with a metal bucket full of water. Empty room below."
+  },
+  {
+   "name": "water-on",
+   "file": "assets/img/water-on.png",
+   "size": [
+    84,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same button pressed down."
+  },
+  {
+   "name": "door",
+   "file": "assets/img/door.png",
+   "size": [
+    84,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A pink machine button with closed lift doors. Empty room below."
+  },
+  {
+   "name": "door-on",
+   "file": "assets/img/door-on.png",
+   "size": [
+    84,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same button pressed down, the doors open, a person inside."
+  },
+  {
+   "name": "key",
+   "file": "assets/img/key.png",
+   "size": [
+    74,
+    76
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A round cream lift key, empty."
+  },
+  {
+   "name": "key-lit",
+   "file": "assets/img/key-lit.png",
+   "size": [
+    74,
+    76
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same key glowing yellow."
+  },
+  {
+   "name": "key-shut",
+   "file": "assets/img/key-shut.png",
+   "size": [
+    74,
+    76
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same key in dull violet."
+  },
+  {
+   "name": "lamp",
+   "file": "assets/img/lamp.png",
+   "size": [
+    18,
+    18
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A tiny round lamp, off."
+  },
+  {
+   "name": "lamp-on",
+   "file": "assets/img/lamp-on.png",
+   "size": [
+    18,
+    18
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same lamp, green."
+  },
+  {
+   "name": "coin",
+   "file": "assets/img/coin.png",
+   "size": [
+    22,
+    22
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small gold coin."
+  },
+  {
+   "name": "drop",
+   "file": "assets/img/drop.png",
+   "size": [
+    18,
+    18
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small water drop."
+  },
+  {
+   "name": "clock",
+   "file": "assets/img/clock.png",
+   "size": [
+    34,
+    34
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small round clock."
+  },
+  {
+   "name": "pause",
+   "file": "assets/img/pause.png",
+   "size": [
+    22,
+    24
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "Two dark upright bars."
+  },
+  {
+   "name": "home",
+   "file": "assets/img/home.png",
+   "size": [
+    26,
+    24
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A tiny house with a pink roof."
+  },
+  {
+   "name": "item-pipe",
+   "file": "assets/img/item-pipe.png",
+   "size": [
+    52,
+    48
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A blue water pipe with a red tap."
+  },
+  {
+   "name": "item-seat",
+   "file": "assets/img/item-seat.png",
+   "size": [
+    52,
+    48
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A magenta lift seat."
+  },
+  {
+   "name": "item-brake",
+   "file": "assets/img/item-brake.png",
+   "size": [
+    52,
+    48
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A metal brake disc between two red pads."
+  },
+  {
+   "name": "item-door",
+   "file": "assets/img/item-door.png",
+   "size": [
+    52,
+    48
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "Open lift doors with warm light."
+  },
+  {
+   "name": "badge0-on",
+   "file": "assets/img/badge0-on.png",
+   "size": [
+    50,
+    50
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A round golden badge with a check mark."
+  },
+  {
+   "name": "badge0",
+   "file": "assets/img/badge0.png",
+   "size": [
+    50,
+    50
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same badge in dull beige."
+  },
+  {
+   "name": "badge1-on",
+   "file": "assets/img/badge1-on.png",
+   "size": [
+    50,
+    50
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A round golden badge with a standing person."
+  },
+  {
+   "name": "badge1",
+   "file": "assets/img/badge1.png",
+   "size": [
+    50,
+    50
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same badge in dull beige."
+  },
+  {
+   "name": "badge2-on",
+   "file": "assets/img/badge2-on.png",
+   "size": [
+    50,
+    50
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A round golden badge with a crossed-out water drop."
+  },
+  {
+   "name": "badge2",
+   "file": "assets/img/badge2.png",
+   "size": [
+    50,
+    50
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same badge in dull beige."
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    1280
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "A sunny coral house cut open from the front: a yellow and a teal lift car hang on one cable over a big wheel; in the lower one a piano teacher with her piano, in the higher one three laughing students, a cat on the roof. The upper third stays calm for the title."
+  }
+ ]
+}

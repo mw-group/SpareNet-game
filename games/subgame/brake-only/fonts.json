@@ -1,0 +1,6 @@
+{
+  "title-en": { "from": "pressstart", "to": "fonts/title-en.ttf" },
+  "title-ja": { "from": "dotgothic", "to": "fonts/title-ja.ttf" },
+  "title-zh": { "from": "notosanssc", "weight": 900, "to": "fonts/title-zh.ttf" },
+  "text-zh": { "from": "notosanssc", "weight": 700, "to": "fonts/text-zh.ttf" }
+}
