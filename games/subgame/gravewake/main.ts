@@ -132,6 +132,8 @@ interface Play {
   foeBack: Actor; foeHp: Actor; foeRes: Actor; foeName: Actor;
   mist: Thing; soil: Thing; tag: Thing | null; own: Thing[];
   talks: number; busy: boolean; helpFor: number;
+  /** The mouse was caught in the last frame: when the player frees it with Esc, the game pauses. */
+  held: boolean;
 }
 let play: Play | null = null;
 
@@ -161,11 +163,13 @@ function enterPlay(ctx: Ctx): void {
     foeName: ctx.world.spawn({ x: 0, y: 0, text: { text: '', size: 20, color: '#f0e8d8', outline: { color: '#000000', width: 3 }, align: 'center' }, layer: 22 }),
     mist: stage.add('mist', { z: ROAD.mist + 0.5 }), soil: stage.add('soil', { visible: false }),
     tag: stage.add('tag', { x: -11.5, z: 55.5 }), own: [],
-    talks: 0, busy: false, helpFor: 18,
+    talks: 0, busy: false, helpFor: 18, held: false,
   };
   for (let i = 0; i < 6; i++) p.sparks.push({ thing: stage.add('spark', { visible: false }), t: 9, big: 1 });
   ctx.ui.button({ anchor: 'top-right', dx: -20, dy: -20, label: 'II', onTap: () => void pause(p) });
   p.help.set(say(lang, ctx.input.device === 'touch' ? 'touch' : 'keys'));
+  // The mouse turns the view: it is caught at the first click and freed with Esc.
+  ctx.input.capture(true);
   play = p;
   figures(p);
   ctx.platform.event('level_start', { road: 1 });
@@ -183,14 +187,14 @@ async function pause(p: Play): Promise<void> {
   if (p.busy) return;
   p.busy = true;
   const pick = await p.ctx.ui.dialog({ title: say(p.lang, 'paused'), text: say(p.lang, p.ctx.input.device === 'touch' ? 'touch' : 'keys'), buttons: [say(p.lang, 'resume'), say(p.lang, 'toTitle')], back: 0 });
-  p.busy = false;
+  p.busy = false; p.held = false;
   if (pick === 1) p.ctx.goto('title');
 }
 
 async function tell(p: Play, title: string, text: string): Promise<void> {
   p.busy = true;
   await p.ctx.ui.dialog({ title: say(p.lang, title), text: say(p.lang, text), buttons: [say(p.lang, 'ok')] });
-  p.busy = false;
+  p.busy = false; p.held = false;
 }
 
 function banner(p: Play, key: string, seconds = 1.4): void {
@@ -206,7 +210,8 @@ function updatePlay(ctx: Ctx, dt: number): void {
   const p = play;
   if (!p || p.busy) return;
   const { fight, lang } = p, h = fight.hero, input = ctx.input;
-  if (input.pressed('menu')) { void pause(p); return; }
+  if (input.pressed('menu') || (p.held && !input.captured)) { p.held = false; void pause(p); return; }
+  p.held = input.captured;
 
   // Whom the hero keeps in view: the nearest one that has noticed him, unless the player let go.
   if (input.pressed('lock')) { p.auto = !p.auto; p.target = null; }
@@ -327,7 +332,7 @@ export default defineGame({
     heal: { kind: 'button', label: 'Flask', keys: ['KeyR'] },
     use: { kind: 'button', label: 'Use', keys: ['KeyE', 'Enter'] },
     lock: { kind: 'button', label: 'Lock', keys: ['KeyF'] },
-    menu: { kind: 'button', label: 'Pause', keys: ['Escape', 'KeyP'] },
+    menu: { kind: 'button', label: 'Pause', keys: ['KeyP'] },
   },
   start: 'title',
   scenes: {

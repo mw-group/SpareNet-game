@@ -12,9 +12,9 @@ export const WORDS: Record<string, Line> = {
   note: { zh: '书名和画面都是暂定的，这一版只看手感。', ja: '題名も見た目も仮のものです。この版では手ごたえだけを見てください。', en: 'Title and looks are placeholders. This build is about how the fight feels.' },
 
   keys: {
-    zh: 'WASD 走 · J 斩 · K 防御，敌人打到的前一瞬按下就是弹刀 · L 盾反 · 空格 翻滚 · R 喝药 · F 盯住 · E 互动 · ← → 转镜头',
-    ja: 'WASD 移動 · J 斬る · K 防御、当たる直前に押すと弾き · L 盾パリィ · スペース 回避 · R 薬 · F 注目 · E 調べる · ← → 視点',
-    en: 'WASD move · J cut · K guard, pressed just before a blow lands it deflects · L shield parry · Space roll · R flask · F lock · E use · ← → turn view',
+    zh: 'WASD 走 · J 斩 · K 防御，敌人打到的前一瞬按下就是弹刀 · L 盾反 · 空格 翻滚 · R 喝药 · F 盯住 · E 互动 · 鼠标转镜头，左键斩，右键防御 · Esc 放开鼠标',
+    ja: 'WASD 移動 · J 斬る · K 防御、当たる直前に押すと弾き · L 盾パリィ · スペース 回避 · R 薬 · F 注目 · E 調べる · マウスで視点、左クリック 斬る、右クリック 防御 · Esc でマウス解放',
+    en: 'WASD move · J cut · K guard, pressed just before a blow lands it deflects · L shield parry · Space roll · R flask · F lock · E use · mouse turns the view, left button cuts, right button guards · Esc frees the mouse',
   },
   touch: {
     zh: '左手走。防御在敌人打到的前一瞬按下就是弹刀；盾反要更早一点举盾。',
