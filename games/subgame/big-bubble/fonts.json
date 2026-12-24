@@ -1,0 +1,7 @@
+{
+  "sign": { "from": "cherrybomb", "to": "sign.ttf" },
+  "sign-ja": { "from": "cherrybomb", "to": "sign-ja.ttf" },
+  "sign-zh": { "from": "zcoolkuaile", "to": "sign-zh.ttf" },
+  "body": { "from": "rocknroll", "to": "body.ttf" },
+  "body-zh": { "from": "notosanssc", "to": "body-zh.ttf", "weight": 700 }
+}

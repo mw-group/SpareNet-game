@@ -1,0 +1,114 @@
+{
+ "title": "Big Bubble, Little Bubble",
+ "game": "A small arcade game under water. A frog at the bottom blows bubbles, big ones rise faster and swallow the small ones, and guests on leaves at the surface wait for a bubble of exactly their size. Sizes one to eight are the eight notes of a scale, so every catch is heard as a step up.",
+ "player": "Presses, counts four notes, lets go, and then can only watch for two or three seconds.",
+ "mood": "A pond on a summer evening: slow, wet, far away another frog. Cheerful without hurry, even when three guests wait at once.",
+ "music": [
+  {
+   "name": "lake",
+   "seconds": 80,
+   "what": "Title, map and most waters. Light and rounded, floats; stays out of the way of the eight notes, which are heard all the time (they are C major now, any key can be agreed on).",
+   "zh": "夏天的池塘，轻、圆、不着急"
+  },
+  {
+   "name": "moon",
+   "seconds": 90,
+   "what": "The deep, the moon, the long night and the end. Wider and stiller, still kind.",
+   "zh": "月亮底下的海面，更静更宽"
+  }
+ ],
+ "effects": [
+  {
+   "name": "note",
+   "seconds": 0.4,
+   "often": "several times a second",
+   "what": "One rounded water note, clear pitch, short tail. The game tunes it to eight notes: a breath climbs one by one, a catch sounds the new sum.",
+   "zh": "一格一个音"
+  },
+  {
+   "name": "bubble",
+   "seconds": 0.4,
+   "often": "about once a second",
+   "what": "A bubble leaves the mouth of the frog and wobbles. The game lowers it for large ones.",
+   "zh": "泡泡离开嘴巴"
+  },
+  {
+   "name": "pop",
+   "seconds": 0.25,
+   "often": "often",
+   "what": "The wrong size breaks at the surface. Light, no scolding.",
+   "zh": "泡泡破了"
+  },
+  {
+   "name": "splash",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "The guest is lifted out of the water: a satisfied, soft rush.",
+   "zh": "客人被托起来"
+  },
+  {
+   "name": "drop",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "A leaf with a guest arrives.",
+   "zh": "叶子漂来"
+  },
+  {
+   "name": "drift",
+   "seconds": 0.6,
+   "often": "now and then",
+   "what": "A leaf drifts away with a sad guest.",
+   "zh": "漂走了"
+  },
+  {
+   "name": "frog",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "The frog hops to another column; very quiet.",
+   "zh": "青蛙跳一下"
+  },
+  {
+   "name": "win",
+   "seconds": 1.6,
+   "often": "once a water",
+   "what": "Enough guests are in the air.",
+   "zh": "这一处过了"
+  },
+  {
+   "name": "sigh",
+   "seconds": 0.8,
+   "often": "when a water is not passed",
+   "what": "A friendly breath out.",
+   "zh": "没过，松口气"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.8,
+   "often": "four times in all",
+   "what": "Pearls on a counter.",
+   "zh": "买东西"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.08,
+   "often": "often",
+   "what": "A button.",
+   "zh": "按钮"
+  },
+  {
+   "name": "page",
+   "seconds": 0.3,
+   "often": "seldom",
+   "what": "A photograph is taken in the hand.",
+   "zh": "拿起一张合影"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.3,
+   "often": "seldom",
+   "what": "That does not work.",
+   "zh": "不行"
+  }
+ ],
+ "zh": "声音像夏天傍晚的池塘，慢、湿、圆。一到八格正好一个音阶，合成时听得见往上走。"
+}

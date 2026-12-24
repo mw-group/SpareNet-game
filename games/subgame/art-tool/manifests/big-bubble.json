@@ -1,0 +1,908 @@
+{
+ "style": "Bright glossy cartoon: round vinyl toys and boiled-sweet bubbles, soft light from the upper left, smooth shading, no outlines on figures, clear water in luminous gradients. Palette: water turquoise #46cfe6 to deep blue #123f82, white #f7fdff, navy #123056, pink #ff6f91, sun #ffd055, mint #3fcf9b. Friendly, fresh, uncluttered. No text, no numbers, no logo. Original design.",
+ "items": [
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1200,
+    675
+   ],
+   "prompt": "Bright water cut open under a pond: a round green frog at the bottom left, cheeks full, has just blown a big violet bubble; in the middle a large bubble is about to swallow a small one; around them a duckling, two hugging raccoons, a cat, an otter and a baby whale ride upwards in clear bubbles. Light falls from above. Middle third calm for a title.",
+   "transparent": false
+  },
+  {
+   "name": "bub-1",
+   "file": "assets/bub-1.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "One soap bubble, aqua at the rim and almost clear in the middle, thin white edge, one curved highlight at the upper left, a rosy reflection below. No number. Fills the picture.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "bub-2",
+   "file": "assets/bub-2.png",
+   "size": [
+    94,
+    94
+   ],
+   "prompt": "One soap bubble, sky blue at the rim and almost clear in the middle, thin white edge, one curved highlight at the upper left, a rosy reflection below. No number. Fills the picture.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "bub-3",
+   "file": "assets/bub-3.png",
+   "size": [
+    110,
+    110
+   ],
+   "prompt": "One soap bubble, blue at the rim and almost clear in the middle, thin white edge, one curved highlight at the upper left, a rosy reflection below. No number. Fills the picture.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "bub-4",
+   "file": "assets/bub-4.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "One soap bubble, violet at the rim and almost clear in the middle, thin white edge, one curved highlight at the upper left, a rosy reflection below. No number. Fills the picture.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "bub-5",
+   "file": "assets/bub-5.png",
+   "size": [
+    136,
+    136
+   ],
+   "prompt": "One soap bubble, pink at the rim and almost clear in the middle, thin white edge, one curved highlight at the upper left, a rosy reflection below. No number. Fills the picture.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "bub-6",
+   "file": "assets/bub-6.png",
+   "size": [
+    147,
+    147
+   ],
+   "prompt": "One soap bubble, apricot at the rim and almost clear in the middle, thin white edge, one curved highlight at the upper left, a rosy reflection below. No number. Fills the picture.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "bub-7",
+   "file": "assets/bub-7.png",
+   "size": [
+    158,
+    158
+   ],
+   "prompt": "One soap bubble, honey yellow at the rim and almost clear in the middle, thin white edge, one curved highlight at the upper left, a rosy reflection below. No number. Fills the picture.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "bub-8",
+   "file": "assets/bub-8.png",
+   "size": [
+    167,
+    167
+   ],
+   "prompt": "One soap bubble, spring green at the rim and almost clear in the middle, thin white edge, one curved highlight at the upper left, a rosy reflection below. No number. Fills the picture.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "bub-ride",
+   "file": "assets/bub-ride.png",
+   "size": [
+    236,
+    236
+   ],
+   "prompt": "One large clear white soap bubble in which somebody can sit; middle nearly invisible.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "guest-0",
+   "file": "assets/guest-0.png",
+   "size": [
+    150,
+    140
+   ],
+   "prompt": "One dragonfly, teal, four pale wings, big white eyes. Round vinyl toy, front view, waiting politely, eyes open. Bottom of the figure at the lower edge.",
+   "transparent": true
+  },
+  {
+   "name": "guest-0-glad",
+   "file": "assets/guest-0-glad.png",
+   "size": [
+    150,
+    140
+   ],
+   "prompt": "The same figure delighted: eyes closed in arcs, mouth open.",
+   "transparent": true,
+   "ref": "assets/guest-0.png",
+   "refUse": "same figure, same size and place"
+  },
+  {
+   "name": "guest-1",
+   "file": "assets/guest-1.png",
+   "size": [
+    150,
+    140
+   ],
+   "prompt": "One snail with a coral shell with a spiral, eyes on stalks. Round vinyl toy, front view, waiting politely, eyes open. Bottom of the figure at the lower edge.",
+   "transparent": true
+  },
+  {
+   "name": "guest-1-glad",
+   "file": "assets/guest-1-glad.png",
+   "size": [
+    150,
+    140
+   ],
+   "prompt": "The same figure delighted: eyes closed in arcs, mouth open.",
+   "transparent": true,
+   "ref": "assets/guest-1.png",
+   "refUse": "same figure, same size and place"
+  },
+  {
+   "name": "guest-2",
+   "file": "assets/guest-2.png",
+   "size": [
+    150,
+    140
+   ],
+   "prompt": "One yellow duckling, sitting. Round vinyl toy, front view, waiting politely, eyes open. Bottom of the figure at the lower edge.",
+   "transparent": true
+  },
+  {
+   "name": "guest-2-glad",
+   "file": "assets/guest-2-glad.png",
+   "size": [
+    150,
+    140
+   ],
+   "prompt": "The same figure delighted: eyes closed in arcs, mouth open.",
+   "transparent": true,
+   "ref": "assets/guest-2.png",
+   "refUse": "same figure, same size and place"
+  },
+  {
+   "name": "guest-3",
+   "file": "assets/guest-3.png",
+   "size": [
+    150,
+    140
+   ],
+   "prompt": "One brown hedgehog with a cream face. Round vinyl toy, front view, waiting politely, eyes open. Bottom of the figure at the lower edge.",
+   "transparent": true
+  },
+  {
+   "name": "guest-3-glad",
+   "file": "assets/guest-3-glad.png",
+   "size": [
+    150,
+    140
+   ],
+   "prompt": "The same figure delighted: eyes closed in arcs, mouth open.",
+   "transparent": true,
+   "ref": "assets/guest-3.png",
+   "refUse": "same figure, same size and place"
+  },
+  {
+   "name": "guest-4",
+   "file": "assets/guest-4.png",
+   "size": [
+    150,
+    140
+   ],
+   "prompt": "One orange cat, sitting, white muzzle and paws. Round vinyl toy, front view, waiting politely, eyes open. Bottom of the figure at the lower edge.",
+   "transparent": true
+  },
+  {
+   "name": "guest-4-glad",
+   "file": "assets/guest-4-glad.png",
+   "size": [
+    150,
+    140
+   ],
+   "prompt": "The same figure delighted: eyes closed in arcs, mouth open.",
+   "transparent": true,
+   "ref": "assets/guest-4.png",
+   "refUse": "same figure, same size and place"
+  },
+  {
+   "name": "guest-5",
+   "file": "assets/guest-5.png",
+   "size": [
+    150,
+    140
+   ],
+   "prompt": "One brown otter holding a pearl on its belly. Round vinyl toy, front view, waiting politely, eyes open. Bottom of the figure at the lower edge.",
+   "transparent": true
+  },
+  {
+   "name": "guest-5-glad",
+   "file": "assets/guest-5-glad.png",
+   "size": [
+    150,
+    140
+   ],
+   "prompt": "The same figure delighted: eyes closed in arcs, mouth open.",
+   "transparent": true,
+   "ref": "assets/guest-5.png",
+   "refUse": "same figure, same size and place"
+  },
+  {
+   "name": "guest-6",
+   "file": "assets/guest-6.png",
+   "size": [
+    150,
+    140
+   ],
+   "prompt": "One small round penguin, dark blue and white. Round vinyl toy, front view, waiting politely, eyes open. Bottom of the figure at the lower edge.",
+   "transparent": true
+  },
+  {
+   "name": "guest-6-glad",
+   "file": "assets/guest-6-glad.png",
+   "size": [
+    150,
+    140
+   ],
+   "prompt": "The same figure delighted: eyes closed in arcs, mouth open.",
+   "transparent": true,
+   "ref": "assets/guest-6.png",
+   "refUse": "same figure, same size and place"
+  },
+  {
+   "name": "guest-7",
+   "file": "assets/guest-7.png",
+   "size": [
+    150,
+    140
+   ],
+   "prompt": "One pair of raccoons hugging, a small heart above them. Round vinyl toy, front view, waiting politely, eyes open. Bottom of the figure at the lower edge.",
+   "transparent": true
+  },
+  {
+   "name": "guest-7-glad",
+   "file": "assets/guest-7-glad.png",
+   "size": [
+    150,
+    140
+   ],
+   "prompt": "The same figure delighted: eyes closed in arcs, mouth open.",
+   "transparent": true,
+   "ref": "assets/guest-7.png",
+   "refUse": "same figure, same size and place"
+  },
+  {
+   "name": "guest-8",
+   "file": "assets/guest-8.png",
+   "size": [
+    150,
+    140
+   ],
+   "prompt": "One baby whale, blue, with a small fountain. Round vinyl toy, front view, waiting politely, eyes open. Bottom of the figure at the lower edge.",
+   "transparent": true
+  },
+  {
+   "name": "guest-8-glad",
+   "file": "assets/guest-8-glad.png",
+   "size": [
+    150,
+    140
+   ],
+   "prompt": "The same figure delighted: eyes closed in arcs, mouth open.",
+   "transparent": true,
+   "ref": "assets/guest-8.png",
+   "refUse": "same figure, same size and place"
+  },
+  {
+   "name": "raft-0",
+   "file": "assets/raft-0.png",
+   "size": [
+    190,
+    62
+   ],
+   "prompt": "A round floating leaf seen from slightly above, fresh green, thick edge.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "raft-1",
+   "file": "assets/raft-1.png",
+   "size": [
+    190,
+    62
+   ],
+   "prompt": "A round floating leaf seen from slightly above, yellow green, thick edge.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "raft-2",
+   "file": "assets/raft-2.png",
+   "size": [
+    190,
+    62
+   ],
+   "prompt": "A round floating leaf seen from slightly above, yellow with two brown spots, thick edge.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "raft-3",
+   "file": "assets/raft-3.png",
+   "size": [
+    190,
+    62
+   ],
+   "prompt": "A round floating leaf seen from slightly above, brown and dry, thick edge.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "frog",
+   "file": "assets/frog.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "One round green frog sitting, front view, big eyes on top of the head, pale belly, smiling.",
+   "transparent": true
+  },
+  {
+   "name": "frog-jump",
+   "file": "assets/frog-jump.png",
+   "size": [
+    150,
+    160
+   ],
+   "prompt": "The same frog in the air, legs hanging.",
+   "transparent": true,
+   "ref": "assets/frog.png",
+   "refUse": "same frog"
+  },
+  {
+   "name": "frog-1",
+   "file": "assets/frog-1.png",
+   "size": [
+    170,
+    150
+   ],
+   "prompt": "The same frog blowing, mouth a small o, cheeks blown up to stage 1 of 5, looking up.",
+   "transparent": true,
+   "ref": "assets/frog.png",
+   "refUse": "same frog, same size and place"
+  },
+  {
+   "name": "frog-2",
+   "file": "assets/frog-2.png",
+   "size": [
+    170,
+    150
+   ],
+   "prompt": "The same frog blowing, mouth a small o, cheeks blown up to stage 2 of 5, looking up.",
+   "transparent": true,
+   "ref": "assets/frog.png",
+   "refUse": "same frog, same size and place"
+  },
+  {
+   "name": "frog-3",
+   "file": "assets/frog-3.png",
+   "size": [
+    170,
+    150
+   ],
+   "prompt": "The same frog blowing, mouth a small o, cheeks blown up to stage 3 of 5, looking up.",
+   "transparent": true,
+   "ref": "assets/frog.png",
+   "refUse": "same frog, same size and place"
+  },
+  {
+   "name": "frog-4",
+   "file": "assets/frog-4.png",
+   "size": [
+    170,
+    150
+   ],
+   "prompt": "The same frog blowing, mouth a small o, cheeks blown up to stage 4 of 5, eyes pressed shut.",
+   "transparent": true,
+   "ref": "assets/frog.png",
+   "refUse": "same frog, same size and place"
+  },
+  {
+   "name": "frog-5",
+   "file": "assets/frog-5.png",
+   "size": [
+    170,
+    150
+   ],
+   "prompt": "The same frog blowing, mouth a small o, cheeks blown up to stage 5 of 5, eyes pressed shut.",
+   "transparent": true,
+   "ref": "assets/frog.png",
+   "refUse": "same frog, same size and place"
+  },
+  {
+   "name": "fins",
+   "file": "assets/fins.png",
+   "size": [
+    150,
+    60
+   ],
+   "prompt": "Two orange flippers seen from the front, lying left and right with a gap for the frog.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "turtle",
+   "file": "assets/turtle.png",
+   "size": [
+    130,
+    110
+   ],
+   "prompt": "An old turtle with a white beard, eyes closed in arcs, facing right.",
+   "transparent": true
+  },
+  {
+   "name": "thing-0",
+   "file": "assets/thing-0.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "A glass tube with four marks and four small coloured bubbles in it.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "thing-1",
+   "file": "assets/thing-1.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "A pair of orange flippers standing.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "thing-2",
+   "file": "assets/thing-2.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "A water lily leaf on a stem on which one blue bubble rests.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "thing-3",
+   "file": "assets/thing-3.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "The big pale belly of the green frog with a pink bubble in it.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "pearl",
+   "file": "assets/pearl.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "One pearl, white with rose and blue sheen.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "gone",
+   "file": "assets/gone.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "One dry yellow leaf, tilted.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "crown",
+   "file": "assets/crown.png",
+   "size": [
+    70,
+    56
+   ],
+   "prompt": "A small golden crown with three pearls.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "hand",
+   "file": "assets/hand.png",
+   "size": [
+    90,
+    100
+   ],
+   "prompt": "A white hand pointing up with one finger, dark blue line.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "dot",
+   "file": "assets/dot.png",
+   "size": [
+    30,
+    30
+   ],
+   "prompt": "One tiny bubble.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "drop",
+   "file": "assets/drop.png",
+   "size": [
+    22,
+    22
+   ],
+   "prompt": "One white water drop, round.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "spark",
+   "file": "assets/spark.png",
+   "size": [
+    44,
+    44
+   ],
+   "prompt": "One pale yellow four-pointed sparkle.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "bg-0",
+   "file": "assets/bg-0.png",
+   "size": [
+    740,
+    1420
+   ],
+   "prompt": "Water cut open, seen from the side: a pond with bulrushes. The surface lies 370 pixels below the upper edge, sky above it. The middle of the water is calm and empty, things only at the left and right edge near the ground, light rays from above, sand ground at the bottom 110 pixels.",
+   "transparent": false
+  },
+  {
+   "name": "spot-0",
+   "file": "assets/spot-0.png",
+   "size": [
+    190,
+    190
+   ],
+   "prompt": "The same water seen in a round glass with a white rim: a pond with bulrushes. Round, nothing outside.",
+   "transparent": true,
+   "ref": "assets/bg-0.png",
+   "refUse": "same place, same colours"
+  },
+  {
+   "name": "bg-1",
+   "file": "assets/bg-1.png",
+   "size": [
+    740,
+    1420
+   ],
+   "prompt": "Water cut open, seen from the side: under lotus leaves, green water, pink lotus. The surface lies 370 pixels below the upper edge, sky above it. The middle of the water is calm and empty, things only at the left and right edge near the ground, light rays from above, sand ground at the bottom 110 pixels.",
+   "transparent": false
+  },
+  {
+   "name": "spot-1",
+   "file": "assets/spot-1.png",
+   "size": [
+    190,
+    190
+   ],
+   "prompt": "The same water seen in a round glass with a white rim: under lotus leaves, green water, pink lotus. Round, nothing outside.",
+   "transparent": true,
+   "ref": "assets/bg-1.png",
+   "refUse": "same place, same colours"
+  },
+  {
+   "name": "bg-2",
+   "file": "assets/bg-2.png",
+   "size": [
+    740,
+    1420
+   ],
+   "prompt": "Water cut open, seen from the side: waterweed, clear blue water. The surface lies 370 pixels below the upper edge, sky above it. The middle of the water is calm and empty, things only at the left and right edge near the ground, light rays from above, sand ground at the bottom 110 pixels.",
+   "transparent": false
+  },
+  {
+   "name": "spot-2",
+   "file": "assets/spot-2.png",
+   "size": [
+    190,
+    190
+   ],
+   "prompt": "The same water seen in a round glass with a white rim: waterweed, clear blue water. Round, nothing outside.",
+   "transparent": true,
+   "ref": "assets/bg-2.png",
+   "refUse": "same place, same colours"
+  },
+  {
+   "name": "bg-3",
+   "file": "assets/bg-3.png",
+   "size": [
+    740,
+    1420
+   ],
+   "prompt": "Water cut open, seen from the side: an old well, brick walls left and right, dark green water, a wooden bucket. The surface lies 370 pixels below the upper edge, sky above it. The middle of the water is calm and empty, things only at the left and right edge near the ground, light rays from above, sand ground at the bottom 110 pixels.",
+   "transparent": false
+  },
+  {
+   "name": "spot-3",
+   "file": "assets/spot-3.png",
+   "size": [
+    190,
+    190
+   ],
+   "prompt": "The same water seen in a round glass with a white rim: an old well, brick walls left and right, dark green water, a wooden bucket. Round, nothing outside.",
+   "transparent": true,
+   "ref": "assets/bg-3.png",
+   "refUse": "same place, same colours"
+  },
+  {
+   "name": "bg-4",
+   "file": "assets/bg-4.png",
+   "size": [
+    740,
+    1420
+   ],
+   "prompt": "Water cut open, seen from the side: the basin of a stone fountain with coins, peach sky. The surface lies 370 pixels below the upper edge, sky above it. The middle of the water is calm and empty, things only at the left and right edge near the ground, light rays from above, sand ground at the bottom 110 pixels.",
+   "transparent": false
+  },
+  {
+   "name": "spot-4",
+   "file": "assets/spot-4.png",
+   "size": [
+    190,
+    190
+   ],
+   "prompt": "The same water seen in a round glass with a white rim: the basin of a stone fountain with coins, peach sky. Round, nothing outside.",
+   "transparent": true,
+   "ref": "assets/bg-4.png",
+   "refUse": "same place, same colours"
+  },
+  {
+   "name": "bg-5",
+   "file": "assets/bg-5.png",
+   "size": [
+    740,
+    1420
+   ],
+   "prompt": "Water cut open, seen from the side: a river bend with driftwood and pebbles. The surface lies 370 pixels below the upper edge, sky above it. The middle of the water is calm and empty, things only at the left and right edge near the ground, light rays from above, sand ground at the bottom 110 pixels.",
+   "transparent": false
+  },
+  {
+   "name": "spot-5",
+   "file": "assets/spot-5.png",
+   "size": [
+    190,
+    190
+   ],
+   "prompt": "The same water seen in a round glass with a white rim: a river bend with driftwood and pebbles. Round, nothing outside.",
+   "transparent": true,
+   "ref": "assets/bg-5.png",
+   "refUse": "same place, same colours"
+  },
+  {
+   "name": "bg-6",
+   "file": "assets/bg-6.png",
+   "size": [
+    740,
+    1420
+   ],
+   "prompt": "Water cut open, seen from the side: a sunken wooden ship with lit portholes, sunset sky. The surface lies 370 pixels below the upper edge, sky above it. The middle of the water is calm and empty, things only at the left and right edge near the ground, light rays from above, sand ground at the bottom 110 pixels.",
+   "transparent": false
+  },
+  {
+   "name": "spot-6",
+   "file": "assets/spot-6.png",
+   "size": [
+    190,
+    190
+   ],
+   "prompt": "The same water seen in a round glass with a white rim: a sunken wooden ship with lit portholes, sunset sky. Round, nothing outside.",
+   "transparent": true,
+   "ref": "assets/bg-6.png",
+   "refUse": "same place, same colours"
+  },
+  {
+   "name": "bg-7",
+   "file": "assets/bg-7.png",
+   "size": [
+    740,
+    1420
+   ],
+   "prompt": "Water cut open, seen from the side: behind the fish market in the evening, crates, a paper lantern under water. The surface lies 370 pixels below the upper edge, sky above it. The middle of the water is calm and empty, things only at the left and right edge near the ground, light rays from above, sand ground at the bottom 110 pixels.",
+   "transparent": false
+  },
+  {
+   "name": "spot-7",
+   "file": "assets/spot-7.png",
+   "size": [
+    190,
+    190
+   ],
+   "prompt": "The same water seen in a round glass with a white rim: behind the fish market in the evening, crates, a paper lantern under water. Round, nothing outside.",
+   "transparent": true,
+   "ref": "assets/bg-7.png",
+   "refUse": "same place, same colours"
+  },
+  {
+   "name": "bg-8",
+   "file": "assets/bg-8.png",
+   "size": [
+    740,
+    1420
+   ],
+   "prompt": "Water cut open, seen from the side: the foot of a waterfall, white streaks left and right, mossy rocks. The surface lies 370 pixels below the upper edge, sky above it. The middle of the water is calm and empty, things only at the left and right edge near the ground, light rays from above, sand ground at the bottom 110 pixels.",
+   "transparent": false
+  },
+  {
+   "name": "spot-8",
+   "file": "assets/spot-8.png",
+   "size": [
+    190,
+    190
+   ],
+   "prompt": "The same water seen in a round glass with a white rim: the foot of a waterfall, white streaks left and right, mossy rocks. Round, nothing outside.",
+   "transparent": true,
+   "ref": "assets/bg-8.png",
+   "refUse": "same place, same colours"
+  },
+  {
+   "name": "bg-9",
+   "file": "assets/bg-9.png",
+   "size": [
+    740,
+    1420
+   ],
+   "prompt": "Water cut open, seen from the side: an ice cave, pale blue, ice crystals. The surface lies 370 pixels below the upper edge, sky above it. The middle of the water is calm and empty, things only at the left and right edge near the ground, light rays from above, sand ground at the bottom 110 pixels.",
+   "transparent": false
+  },
+  {
+   "name": "spot-9",
+   "file": "assets/spot-9.png",
+   "size": [
+    190,
+    190
+   ],
+   "prompt": "The same water seen in a round glass with a white rim: an ice cave, pale blue, ice crystals. Round, nothing outside.",
+   "transparent": true,
+   "ref": "assets/bg-9.png",
+   "refUse": "same place, same colours"
+  },
+  {
+   "name": "bg-10",
+   "file": "assets/bg-10.png",
+   "size": [
+    740,
+    1420
+   ],
+   "prompt": "Water cut open, seen from the side: a coral reef, coral pink and orange. The surface lies 370 pixels below the upper edge, sky above it. The middle of the water is calm and empty, things only at the left and right edge near the ground, light rays from above, sand ground at the bottom 110 pixels.",
+   "transparent": false
+  },
+  {
+   "name": "spot-10",
+   "file": "assets/spot-10.png",
+   "size": [
+    190,
+    190
+   ],
+   "prompt": "The same water seen in a round glass with a white rim: a coral reef, coral pink and orange. Round, nothing outside.",
+   "transparent": true,
+   "ref": "assets/bg-10.png",
+   "refUse": "same place, same colours"
+  },
+  {
+   "name": "bg-11",
+   "file": "assets/bg-11.png",
+   "size": [
+    740,
+    1420
+   ],
+   "prompt": "Water cut open, seen from the side: the edge of the deep, dark cliffs left and right, glowing jellyfish. The surface lies 370 pixels below the upper edge, sky above it. The middle of the water is calm and empty, things only at the left and right edge near the ground, light rays from above, sand ground at the bottom 110 pixels.",
+   "transparent": false
+  },
+  {
+   "name": "spot-11",
+   "file": "assets/spot-11.png",
+   "size": [
+    190,
+    190
+   ],
+   "prompt": "The same water seen in a round glass with a white rim: the edge of the deep, dark cliffs left and right, glowing jellyfish. Round, nothing outside.",
+   "transparent": true,
+   "ref": "assets/bg-11.png",
+   "refUse": "same place, same colours"
+  },
+  {
+   "name": "bg-12",
+   "file": "assets/bg-12.png",
+   "size": [
+    740,
+    1420
+   ],
+   "prompt": "Water cut open, seen from the side: the back of a huge friendly whale as the ground. The surface lies 370 pixels below the upper edge, sky above it. The middle of the water is calm and empty, things only at the left and right edge near the ground, light rays from above, sand ground at the bottom 110 pixels.",
+   "transparent": false
+  },
+  {
+   "name": "spot-12",
+   "file": "assets/spot-12.png",
+   "size": [
+    190,
+    190
+   ],
+   "prompt": "The same water seen in a round glass with a white rim: the back of a huge friendly whale as the ground. Round, nothing outside.",
+   "transparent": true,
+   "ref": "assets/bg-12.png",
+   "refUse": "same place, same colours"
+  },
+  {
+   "name": "bg-13",
+   "file": "assets/bg-13.png",
+   "size": [
+    740,
+    1420
+   ],
+   "prompt": "Water cut open, seen from the side: under a huge moon at night, moonlight on the water, a starfish. The surface lies 370 pixels below the upper edge, sky above it. The middle of the water is calm and empty, things only at the left and right edge near the ground, light rays from above, sand ground at the bottom 110 pixels.",
+   "transparent": false
+  },
+  {
+   "name": "spot-13",
+   "file": "assets/spot-13.png",
+   "size": [
+    190,
+    190
+   ],
+   "prompt": "The same water seen in a round glass with a white rim: under a huge moon at night, moonlight on the water, a starfish. Round, nothing outside.",
+   "transparent": true,
+   "ref": "assets/bg-13.png",
+   "refUse": "same place, same colours"
+  },
+  {
+   "name": "spot-shut",
+   "file": "assets/spot-shut.png",
+   "size": [
+    190,
+    190
+   ],
+   "prompt": "A pale bubble with a white padlock in it.",
+   "transparent": true
+  },
+  {
+   "name": "bg-map",
+   "file": "assets/bg-map.png",
+   "size": [
+    740,
+    1420
+   ],
+   "prompt": "Clear water from bright turquoise above to deep blue below, light rays, a few small bubbles, nothing else.",
+   "transparent": false
+  }
+ ]
+}

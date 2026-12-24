@@ -1,0 +1,143 @@
+{
+ "en": {
+  "goal": "Guests float on leaves and want a bubble of exactly their size. Blow it, send it up and lift them into the air before the leaf turns brown.",
+  "steps": [
+   "Hold to blow. The longer you hold, the bigger the bubble, up to four at one breath. Let go and it rises.",
+   "Big bubbles rise faster than small ones. A big one that catches a small one in the same column swallows it, and the sizes add up.",
+   "Five and more need several bubbles: small ones first, the big one last, so that they meet on the way.",
+   "Exactly right lifts the guest. Too big or too small only pops, and you can try again while the leaf lasts.",
+   "Lift enough guests to reach the next water. Fourteen waters lead to the moon."
+  ],
+  "controls": [
+   {
+    "input": "Touch and hold a column",
+    "does": "The frog goes there and blows"
+   },
+   {
+    "input": "Let go",
+    "does": "Send the bubble"
+   },
+   {
+    "input": "Mouse: press and hold a column",
+    "does": "The same"
+   },
+   {
+    "input": "Left and right arrows",
+    "does": "Change the column"
+   },
+   {
+    "input": "Space or Enter, held",
+    "does": "Blow"
+   },
+   {
+    "input": "Esc",
+    "does": "Pause"
+   },
+   {
+    "input": "Gamepad",
+    "does": "Stick: change the column, A held: blow, Start: pause"
+   }
+  ],
+  "tips": [
+   "Two bubbles of the same size never meet, and a small one never catches a big one.",
+   "Ones and the largest breath cannot go wrong: for seven send 1, 1, 1 and then 4.",
+   "Send the small ones in one column and use the wait for another guest.",
+   "Pearls buy four things. The resting leaf and the big belly give you new ways to make a size.",
+   "After three tries that were not enough the old turtle draws the way in the sand."
+  ]
+ },
+ "ja": {
+  "goal": "葉っぱに乗ったお客は、ぴったりの大きさの泡を待っている。葉が茶色くなる前にふくらませて、空へ送ろう。",
+  "steps": [
+   "押しているあいだ、ふくらむ。長く押すほど大きく、一息で四つまで。はなすと上がっていく。",
+   "大きい泡ほど速い。同じ列で小さい泡に追いつくと飲みこんで、大きさが足される。",
+   "五つから上は、いくつかに分けて。小さいのを先に、大きいのを最後に出して、途中で会わせる。",
+   "ぴったりなら、お客は空へ。大きすぎても小さすぎても割れるだけ。葉っぱがあるうちは、やりなおせる。",
+   "決まった数を送ると、つぎの水へ。十四の水をめぐって、月の下まで。"
+  ],
+  "controls": [
+   {
+    "input": "列を押したままにする",
+    "does": "カエルがそこへ行って、ふくらませる"
+   },
+   {
+    "input": "はなす",
+    "does": "泡を放す"
+   },
+   {
+    "input": "マウスで列を押したまま",
+    "does": "同じ"
+   },
+   {
+    "input": "左右の矢印キー",
+    "does": "列を変える"
+   },
+   {
+    "input": "スペースかEnterを押したまま",
+    "does": "ふくらませる"
+   },
+   {
+    "input": "Esc",
+    "does": "一時停止"
+   },
+   {
+    "input": "ゲームパッド",
+    "does": "スティック：列を変える、A長押し：ふくらませる、Start：一時停止"
+   }
+  ],
+  "tips": [
+   "同じ大きさの泡は会えない。小さい泡は大きい泡に追いつけない。",
+   "一つと、一息のいちばん大きいのは失敗しない。七つなら1、1、1、そのあと4。",
+   "小さいのを放したら、待つあいだにほかのお客へ。",
+   "真珠で四つのものが買える。ひと休みの葉と大きなおなかで、作りかたが増える。",
+   "三回とどかないと、カメのおじいさんが砂に作りかたをかいてくれる。"
+  ]
+ },
+ "zh": {
+  "goal": "客人坐在叶子上，等一个大小正好的泡泡。赶在叶子变棕以前吹出来，把他们送上天。",
+  "steps": [
+   "按住就吹，按得越久泡泡越大，一口气最多四格，松手就升上去。",
+   "大泡泡比小泡泡升得快。同一条水柱里，大的追上小的就把它吞下去，大小加在一起。",
+   "五格以上要分几个吹：先放小的，最后放大的，让它们在半路会合。",
+   "大小正好，客人就飞走。大了小了都只是破掉，叶子还在就能重来。",
+   "送走规定的人数就去下一处。一共十四处水，一直到月亮底下。"
+  ],
+  "controls": [
+   {
+    "input": "按住一条水柱",
+    "does": "青蛙跳过去吹泡泡"
+   },
+   {
+    "input": "松手",
+    "does": "放出泡泡"
+   },
+   {
+    "input": "鼠标按住一条水柱",
+    "does": "同上"
+   },
+   {
+    "input": "左右方向键",
+    "does": "换水柱"
+   },
+   {
+    "input": "按住空格或回车",
+    "does": "吹"
+   },
+   {
+    "input": "Esc",
+    "does": "暂停"
+   },
+   {
+    "input": "手柄",
+    "does": "摇杆换水柱，按住 A 吹，Start 暂停"
+   }
+  ],
+  "tips": [
+   "一样大的两个永远碰不上，小的也追不上大的。",
+   "一格和一口气最大的那格不会吹错：要七格就放 1、1、1，再放 4。",
+   "小的放出去以后，趁这工夫去照顾别的水柱。",
+   "珍珠能买四样东西，歇脚叶和大肚子会多出新的配法。",
+   "连着三次没过，老龟会把配法画在沙子上。"
+  ]
+ }
+}
