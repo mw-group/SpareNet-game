@@ -39,10 +39,10 @@ async function world(fake: FakeOptions & { countdownMs?: number } = {}, build?: 
   const builds: string[] = [];
   const worker = startWorker({ db, root, models, studio, countdownMs: fake.countdownMs ?? 0, log: (l) => { if (process.env.GEN_TEST_LOG) console.log(l); }, build: build ?? (async (id) => { builds.push(id); return { ok: true, log: 'built' }; }) });
   const creator = await login('nova@dev.local'), admin = await login('admin@dev.local');
-  // These tests start with the picture service closed, and open it where pictures are what they are about.
-  await call('POST', '/api/admin/settings', { values: { gen_pictures: 'off' } }, admin);
+  // These tests make games without the image model, except where pictures are what they are about.
+  const choice = { pictures: false };
   /** Queues a new game and, unless told otherwise, has the worker run it. */
-  const make = async (idea = 'Catch falling stars with a basket', run = true, pictures = true) => {
+  const make = async (idea = 'Catch falling stars with a basket', run = true, pictures = choice.pictures) => {
     const made = await call('POST', '/api/studio/games', { idea, category: 'arcade', orientation: 'portrait', pictures }, creator);
     assert.equal(made.status, 201);
     if (run) assert.equal(await worker.once(), true);
@@ -50,7 +50,7 @@ async function world(fake: FakeOptions & { countdownMs?: number } = {}, build?: 
   };
   const job = async (id: number) => (await call('GET', `/api/studio/jobs/${id}`, undefined, creator)).body as { job: any; events: any[] };
   const balance = async () => (await call('GET', '/api/studio/credit', undefined, creator)).body.balanceMicro as number;
-  return { db, call, creator, admin, studio, models, builds, worker, make, job, balance };
+  return { db, call, creator, admin, studio, models, builds, worker, make, job, balance, choice };
 }
 
 test('a queued job runs without anyone starting it and becomes a playable draft', async () => {
@@ -91,7 +91,7 @@ test('a queued job runs without anyone starting it and becomes a playable draft'
 
 test('a Japanese sentence gives the game its Japanese title; pictures are drawn when turned on', async () => {
   const w = await world();
-  await w.call('POST', '/api/admin/settings', { values: { gen_pictures: 'on' } }, w.admin);
+  w.choice.pictures = true;
   const made = await w.make('かごで星をあつめるゲーム');
   assert.equal((await w.job(made.job)).job.status, 'done');
   // Four pictures for the game, and the cover the site's lists show.
@@ -102,6 +102,12 @@ test('a Japanese sentence gives the game its Japanese title; pictures are drawn 
   assert.equal((await w.job(plain.job)).job.status, 'done');
   assert.equal(w.models.calls.filter((c) => c.step === 'image').length, 5);
   assert.equal(existsSync(join(w.studio, plain.id, 'cover.png')), false);
+  // What the image model made is in the creator's asset library, each with the game it was made for; the game
+  // without the image model added nothing. Nobody else gets the file of one.
+  const mine = ((await w.call('GET', '/api/studio/assets', undefined, w.creator)).body.assets as any[]).filter((x) => x.preview);
+  assert.deepEqual(mine.map((x) => x.name).sort(), ['basket', 'cover', 'heart', 'spark', 'star']);
+  assert.ok(mine.every((x) => x.kind === 'image' && x.used === 1 && x.bytes > 0 && x.game === 'ほしあつめ（テスト）'));
+  assert.equal((await w.call('GET', `/api/studio/assets/${mine[0].id}/file`, undefined, w.admin)).status, 404);
   assert.deepEqual([...readFileSync(join(w.studio, made.id, 'assets', 'img', 'star.png')).subarray(0, 4)], [137, 80, 78, 71]);
   assert.equal((await w.db.get(`select title from games where id = ?`, made.id))!.title, 'ほしあつめ（テスト）');
 });
@@ -284,17 +290,18 @@ test('one sound is made again from changed words, the old take is kept and can b
 
 test('a picture that cannot be made again leaves the game as it was', async () => {
   const w = await world();
-  await w.call('POST', '/api/admin/settings', { values: { gen_pictures: 'on' } }, w.admin);
+  w.choice.pictures = true;
   const made = await w.make();
   const file = join(w.studio, made.id, 'assets', 'img', 'star.png');
   const before = readFileSync(file);
   // Pictures switched off again: the request is refused before anything is queued.
-  await w.call('POST', '/api/admin/settings', { values: { gen_pictures: 'off' } }, w.admin);
+  const pictures = (on: boolean) => w.call('POST', `/api/studio/games/${made.id}/flow`, { do: 'opts', pictures: on }, w.creator);
+  await pictures(false);
   assert.equal((await w.call('POST', `/api/studio/games/${made.id}/redo`, { kind: 'image', name: 'star', prompt: 'a blue star' }, w.creator)).body.error, 'no_pictures');
-  await w.call('POST', '/api/admin/settings', { values: { gen_pictures: 'on' } }, w.admin);
+  await pictures(true);
   assert.equal((await w.call('POST', `/api/studio/games/${made.id}/redo`, { kind: 'image', name: 'star', prompt: 'a blue star' }, w.creator)).status, 201);
   // Switched off between the request and the run: the picture cannot be made, the run fails, nothing changed.
-  await w.call('POST', '/api/admin/settings', { values: { gen_pictures: 'off' } }, w.admin);
+  await pictures(false);
   assert.equal(await w.worker.once(), true);
   const b = (await w.call('GET', `/api/studio/games/${made.id}/board`, undefined, w.creator)).body;
   assert.equal(b.jobs[b.jobs.length - 1].status, 'failed');
@@ -342,7 +349,7 @@ test('a failed generation is tried again from the part that failed; the parts be
 
 test('with "all by itself" off every step waits for the creator; a step that was announced can be stopped', async () => {
   let w = await world();
-  const made = await w.call('POST', '/api/studio/games', { idea: 'Catch falling stars with a basket', category: 'arcade', orientation: 'portrait', auto: false, pictures: true }, w.creator);
+  const made = await w.call('POST', '/api/studio/games', { idea: 'Catch falling stars with a basket', category: 'arcade', orientation: 'portrait', auto: false, pictures: false }, w.creator);
   const board = async () => (await w.call('GET', `/api/studio/games/${made.body.id}/board`, undefined, w.creator)).body;
   // Two stops: before the art, the sound and the program, which start together, and before the build.
   for (const part of ['lines', 'build']) {
@@ -381,7 +388,7 @@ test('with "all by itself" off every step waits for the creator; a step that was
 
 test('one of the three lines is made again with the creator\'s words: only that one, then the build; a new design makes all three again', async () => {
   const w = await world();
-  await w.call('POST', '/api/admin/settings', { values: { gen_pictures: 'on' } }, w.admin);
+  w.choice.pictures = true;
   const made = await w.make();
   const board = async () => (await w.call('GET', `/api/studio/games/${made.id}/board`, undefined, w.creator)).body;
   const afterFirst = await w.balance();
@@ -438,7 +445,7 @@ test('one of the three lines is made again with the creator\'s words: only that 
 test('pictures, sounds and the program are made side by side; a picture that fails gets a stand-in and the game still builds', async () => {
   const seen: string[] = [];
   const w = await world({ noPicture: (prompt) => prompt.includes('star'), answer: (step, _round, user) => { if (step === 'programmer') seen.push(user); return undefined; } });
-  await w.call('POST', '/api/admin/settings', { values: { gen_pictures: 'on' } }, w.admin);
+  w.choice.pictures = true;
   const made = await w.make();
   const r = await w.job(made.job);
   assert.equal(r.job.status, 'done');

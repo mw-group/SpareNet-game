@@ -8,12 +8,12 @@
 // - A run that ends without a game charges the creator nothing and leaves the game as it was.
 
 import { spawn } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { logPrompt, SETTINGS } from '../server/app.ts';
 import type { Db } from '../server/db.ts';
 import type { Models } from './models.ts';
-import { edit, finishedParts, generate, Pause, redo, resumeAt, Stop, type Gate, type Io, type Note, type Notes, type Outcome, type Part } from './pipeline.ts';
+import { edit, finishedParts, generate, Pause, redo, resumeAt, Stop, type Asset, type Gate, type Io, type Note, type Notes, type Outcome, type Part } from './pipeline.ts';
 
 export interface WorkerOptions {
   db: Db;
@@ -167,11 +167,11 @@ export function startWorker(o: WorkerOptions) {
         }
       },
     };
-    // The creator chose at the start whether pictures come from the image model; a game from before that choice
-    // existed follows the staff setting alone, which stays the switch for the whole service.
+    // The creator chooses whether pictures come from the image model, at the start and later on the workbench.
+    // A game from before that choice existed has it on.
     const chose = await db.get(`select e.data from job_events e join jobs j on j.id = e.job_id where j.game_id = ? and e.step = 'flow' and e.code = 'opts' order by e.id desc limit 1`, job.game_id);
-    const wanted = chose ? JSON.parse(String(chose.data)).pictures === true : true;
-    if (!o.models.image || !wanted || (await setting('gen_pictures')) !== 'on') io.models = { text: o.models.text };
+    const wanted = chose ? JSON.parse(String(chose.data)).pictures !== false : true;
+    if (!o.models.image || !wanted) io.models = { text: o.models.text };
 
     // An edit that fails must leave the game exactly as it was.
     if (job.kind === 'edit' && existsSync(dir)) { mkdirSync(join(studio, '.undo'), { recursive: true }); cpSync(dir, backup, { recursive: true }); }
@@ -218,6 +218,7 @@ export function startWorker(o: WorkerOptions) {
             outcome.plan.title[lang].slice(0, 60), outcome.plan.blurb[lang].slice(0, 200), outcome.plan.category, standard ? 0 : w, standard ? 0 : h, job.game_id);
         }
         await db.run(`update games set playable = 1, updated_at = ? where id = ?`, at, job.game_id);
+        await shelve(job.user_id, job.game_id, dir, at);
         // The automatic reading of the game, for the staff member who decides about listing it.
         if (outcome.review) {
           const verdict = outcome.review.verdict === 'pass' ? 'approve' : outcome.review.verdict === 'reject' ? 'reject' : 'flag';
@@ -232,6 +233,27 @@ export function startWorker(o: WorkerOptions) {
       log(`job ${job.id} (${job.kind} ${job.game_id}) done, cost $${(spent / 1e6).toFixed(4)}`);
     }
     rmSync(backup, { recursive: true, force: true });
+  }
+
+  /**
+   * Puts what the professional models made for a game into its creator's asset library, where it can be used for
+   * other games too. Only that: shapes drawn in code and synthesised sounds stay with their game. Every picture
+   * file of a game comes from the image model, as does its cover; a stand-in for a picture that failed is left out.
+   */
+  async function shelve(owner: string, gameId: string, dir: string, at: string): Promise<void> {
+    let made: Asset[] = [];
+    try { made = JSON.parse(readFileSync(join(dir, '.gen', 'assets.json'), 'utf8')) as Asset[]; } catch { /* a game without a list has nothing to put there */ }
+    const files = made.filter((a) => a.kind === 'image' && !a.placeholder).map((a) => ({ name: a.name, file: `assets/${a.file}` }));
+    if (existsSync(join(dir, 'cover.png'))) files.push({ name: 'cover', file: 'cover.png' });
+    for (const f of files) {
+      if (!existsSync(join(dir, f.file))) continue;
+      const path = `studio/${gameId}/${f.file}`, bytes = statSync(join(dir, f.file)).size;
+      const had = await db.get(`select id from assets where owner_id = ? and path = ?`, owner, path);
+      if (had) await db.run(`update assets set bytes = ? where id = ?`, bytes, had.id);
+      else await db.run(`insert into assets(owner_id, name, kind, path, bytes, created_at) values (?, ?, 'image', ?, ?, ?)`, owner, f.name, path, bytes, at);
+      const id = had?.id ?? (await db.get(`select id from assets where owner_id = ? and path = ?`, owner, path))!.id;
+      await db.run(`insert or ignore into game_assets(game_id, asset_id) values (?, ?)`, gameId, id);
+    }
   }
 
   /** Runs the oldest waiting job, if there is one. True when a job was run. */
