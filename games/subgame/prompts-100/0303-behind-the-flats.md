@@ -242,7 +242,7 @@
 
 老幕：
 - They clapped. We eat. ／ 拍手があった。飯が食える。 ／ 有掌声，就有饭吃。
-- That door was painted in 1931. Mind the corner. ／ その扉は昭和六年の絵だ。角に気をつけろ。 ／ 那扇门是我爷爷画的，小心角。
+- My grandfather painted that door. Mind the corner. ／ その扉はじいさんの絵だ。角に気をつけろ。 ／ 那扇门是我爷爷画的，小心角。
 - Next town, one more night. ／ 次の町も、もう一晩。 ／ 下一个镇，再演一晚。
 
 ### 做的顺序
