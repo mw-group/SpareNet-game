@@ -1,0 +1,107 @@
+{
+  "title": "Borrowed Wind",
+  "zh": "借风而行",
+  "game": "A balloon race: you only go up or down, every layer of the sky has its own wind.",
+  "player": "Anybody with two quiet minutes; phone held sideways, or a computer.",
+  "mood": "Early morning in a wide open place, calm with a little anticipation; in a fast layer everything opens up.",
+  "music": [
+    {
+      "name": "open",
+      "seconds": 9,
+      "what": "Bed for slow layers: open air, a few very quiet long notes. Seamless loop, crossfades with \"wide\".",
+      "zh": "慢风里的底：空旷、安静"
+    },
+    {
+      "name": "wide",
+      "seconds": 9,
+      "what": "Bed for fast layers: the same key, wider and fuller, rushing air, as if carried off. Seamless loop.",
+      "zh": "快风里的底：同一个调，更宽，像被带走"
+    }
+  ],
+  "effects": [
+    {
+      "name": "tap",
+      "seconds": 0.1,
+      "often": "often",
+      "what": "Fingertip on stretched canvas",
+      "zh": "指尖点在绷紧的布上"
+    },
+    {
+      "name": "burn",
+      "seconds": 3,
+      "often": "very often",
+      "what": "Gas burner of a balloon, steady soft roar, loops",
+      "zh": "炉头烧着的呼呼声，循环"
+    },
+    {
+      "name": "vent",
+      "seconds": 2.4,
+      "often": "often",
+      "what": "Warm air leaving through a flap, loops, not used at full volume",
+      "zh": "热气从顶上放出来，循环"
+    },
+    {
+      "name": "ribbon",
+      "seconds": 0.8,
+      "often": "sometimes",
+      "what": "Paper streamer unrolling in the wind",
+      "zh": "纸带在风里散开"
+    },
+    {
+      "name": "bag",
+      "seconds": 0.6,
+      "often": "sometimes",
+      "what": "Sandbag let go, a dull thud far below",
+      "zh": "沙袋掉下去，远远一声闷响"
+    },
+    {
+      "name": "rope",
+      "seconds": 1,
+      "often": "rarely",
+      "what": "Rope running out over wicker",
+      "zh": "绳子从藤篮边滑出去"
+    },
+    {
+      "name": "bell",
+      "seconds": 3.4,
+      "often": "rarely",
+      "what": "Church bell in a valley, one stroke",
+      "zh": "山谷里一声钟"
+    },
+    {
+      "name": "can",
+      "seconds": 0.4,
+      "often": "sometimes",
+      "what": "Gentle two-note hint that one gas can is left; never alarming",
+      "zh": "只剩一罐时轻轻两声，不吓人"
+    },
+    {
+      "name": "done",
+      "seconds": 2.8,
+      "often": "once a race",
+      "what": "Landing in time: warm, settled chord, not a fanfare",
+      "zh": "落地的踏实感，不是欢呼"
+    },
+    {
+      "name": "late",
+      "seconds": 1.8,
+      "often": "sometimes",
+      "what": "Landed late: three calm falling notes, no blame",
+      "zh": "晚到了，三个往下的音，不责怪"
+    },
+    {
+      "name": "coin",
+      "seconds": 0.4,
+      "often": "sometimes",
+      "what": "Small coins on wood",
+      "zh": "几枚钱放在木桌上"
+    },
+    {
+      "name": "say",
+      "seconds": 0.3,
+      "often": "often",
+      "what": "One short wordless murmur, pitched by speaker",
+      "zh": "随口嘟囔一声，按人变高低"
+    }
+  ]
+}

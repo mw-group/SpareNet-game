@@ -1,0 +1,951 @@
+{
+ "style": "Poster-like illustration of a clear windy day: large flat washes of sky, dark navy ink lines (#1f2a4a) of one weight, balloons in full bright colours, warm cream, red, gold and teal accents. No text.",
+ "items": [
+  {
+   "name": "sky-lake",
+   "file": "assets/img/sky-lake.png",
+   "size": [
+    2560,
+    1440
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "an empty sky morning over lakes, pale turquoise to cream, a few very soft flat clouds near the horizon, no ground"
+  },
+  {
+   "name": "sky-field",
+   "file": "assets/img/sky-field.png",
+   "size": [
+    2560,
+    1440
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "an empty sky wide farm country, warm light blue to straw yellow, a few very soft flat clouds near the horizon, no ground"
+  },
+  {
+   "name": "sky-valley",
+   "file": "assets/img/sky-valley.png",
+   "size": [
+    2560,
+    1440
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "an empty sky between mountains, cool blue to soft green, a few very soft flat clouds near the horizon, no ground"
+  },
+  {
+   "name": "sky-sea",
+   "file": "assets/img/sky-sea.png",
+   "size": [
+    2560,
+    1440
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "an empty sky by the sea, strong blue to pale sand, a few very soft flat clouds near the horizon, no ground"
+  },
+  {
+   "name": "sky-dusk",
+   "file": "assets/img/sky-dusk.png",
+   "size": [
+    2560,
+    1440
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "an empty sky evening, deep violet over orange, a few very soft flat clouds near the horizon, no ground"
+  },
+  {
+   "name": "far-lake",
+   "file": "assets/img/far-lake.png",
+   "size": [
+    2800,
+    440
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a pale strip of far low hills with a lake, both ends meet without a seam, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "far-field",
+   "file": "assets/img/far-field.png",
+   "size": [
+    2800,
+    440
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a pale strip of far flat fields with a far row of poplars, both ends meet without a seam, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "far-valley",
+   "file": "assets/img/far-valley.png",
+   "size": [
+    2800,
+    440
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a pale strip of far blue mountains, both ends meet without a seam, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "far-sea",
+   "file": "assets/img/far-sea.png",
+   "size": [
+    2800,
+    440
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a pale strip of far headland, islands and a lighthouse, both ends meet without a seam, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "ground-meadow",
+   "file": "assets/img/ground-meadow.png",
+   "size": [
+    2400,
+    500
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a long strip of ground: green meadow with flowers and a fence, flat top edge at one height, can be stretched a little sideways, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "ground-village",
+   "file": "assets/img/ground-village.png",
+   "size": [
+    2400,
+    500
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a long strip of ground: village with red roofs, flat top edge at one height, can be stretched a little sideways, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "ground-lake",
+   "file": "assets/img/ground-lake.png",
+   "size": [
+    2400,
+    500
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a long strip of ground: lake with reeds and a rowing boat, flat top edge at one height, can be stretched a little sideways, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "ground-field",
+   "file": "assets/img/ground-field.png",
+   "size": [
+    2400,
+    500
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a long strip of ground: yellow field with sheaves, flat top edge at one height, can be stretched a little sideways, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "ground-soil",
+   "file": "assets/img/ground-soil.png",
+   "size": [
+    2400,
+    500
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a long strip of ground: dark ploughed soil, flat top edge at one height, can be stretched a little sideways, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "ground-pond",
+   "file": "assets/img/ground-pond.png",
+   "size": [
+    2400,
+    500
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a long strip of ground: pond with ducks and willows, flat top edge at one height, can be stretched a little sideways, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "ground-valley",
+   "file": "assets/img/ground-valley.png",
+   "size": [
+    2400,
+    500
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a long strip of ground: valley floor with a path, flat top edge at one height, can be stretched a little sideways, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "ground-pines",
+   "file": "assets/img/ground-pines.png",
+   "size": [
+    2400,
+    500
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a long strip of ground: pine wood, flat top edge at one height, can be stretched a little sideways, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "ground-ridge",
+   "file": "assets/img/ground-ridge.png",
+   "size": [
+    2400,
+    500
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a long strip of ground: rocky ridge, flat top edge at one height, can be stretched a little sideways, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "ground-lee",
+   "file": "assets/img/ground-lee.png",
+   "size": [
+    2400,
+    500
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a long strip of ground: quiet hollow behind the ridge, flat top edge at one height, can be stretched a little sideways, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "ground-beach",
+   "file": "assets/img/ground-beach.png",
+   "size": [
+    2400,
+    500
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a long strip of ground: beach with huts, flat top edge at one height, can be stretched a little sideways, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "ground-sea",
+   "file": "assets/img/ground-sea.png",
+   "size": [
+    2400,
+    500
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a long strip of ground: sea with small waves, flat top edge at one height, can be stretched a little sideways, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "ground-cape",
+   "file": "assets/img/ground-cape.png",
+   "size": [
+    2400,
+    500
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a long strip of ground: rocky cape with a lighthouse, flat top edge at one height, can be stretched a little sideways, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "smoke0",
+   "file": "assets/img/smoke0.png",
+   "size": [
+    260,
+    280
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "chimney smoke, starts at the lower left, almost no wind: short and upright, blowing to the right, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "smoke1",
+   "file": "assets/img/smoke1.png",
+   "size": [
+    360,
+    280
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "chimney smoke, starts at the lower left, light wind: a little drawn out, blowing to the right, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "smoke2",
+   "file": "assets/img/smoke2.png",
+   "size": [
+    500,
+    280
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "chimney smoke, starts at the lower left, good wind: long, blowing to the right, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "smoke3",
+   "file": "assets/img/smoke3.png",
+   "size": [
+    620,
+    280
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "chimney smoke, starts at the lower left, very strong wind: very long and flat, blowing to the right, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "sock0",
+   "file": "assets/img/sock0.png",
+   "size": [
+    220,
+    320
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "red and white wind sock, mast end at the left, almost no wind: short and upright, blowing to the right, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "sock1",
+   "file": "assets/img/sock1.png",
+   "size": [
+    280,
+    320
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "red and white wind sock, mast end at the left, light wind: a little drawn out, blowing to the right, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "sock2",
+   "file": "assets/img/sock2.png",
+   "size": [
+    420,
+    320
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "red and white wind sock, mast end at the left, good wind: long, blowing to the right, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "sock3",
+   "file": "assets/img/sock3.png",
+   "size": [
+    520,
+    320
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "red and white wind sock, mast end at the left, very strong wind: very long and flat, blowing to the right, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "birds0",
+   "file": "assets/img/birds0.png",
+   "size": [
+    220,
+    168
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "three gliding birds, wings the wider the stronger the wind, almost no wind: short and upright, blowing to the right, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "birds1",
+   "file": "assets/img/birds1.png",
+   "size": [
+    340,
+    168
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "three gliding birds, wings the wider the stronger the wind, light wind: a little drawn out, blowing to the right, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "birds2",
+   "file": "assets/img/birds2.png",
+   "size": [
+    440,
+    168
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "three gliding birds, wings the wider the stronger the wind, good wind: long, blowing to the right, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "birds3",
+   "file": "assets/img/birds3.png",
+   "size": [
+    520,
+    168
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "three gliding birds, wings the wider the stronger the wind, very strong wind: very long and flat, blowing to the right, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "puff0",
+   "file": "assets/img/puff0.png",
+   "size": [
+    208,
+    168
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "one small white cloud, almost no wind: short and upright, blowing to the right, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "puff1",
+   "file": "assets/img/puff1.png",
+   "size": [
+    320,
+    168
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "one small white cloud, light wind: a little drawn out, blowing to the right, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "puff2",
+   "file": "assets/img/puff2.png",
+   "size": [
+    480,
+    168
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "one small white cloud, good wind: long, blowing to the right, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "puff3",
+   "file": "assets/img/puff3.png",
+   "size": [
+    620,
+    168
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "one small white cloud, very strong wind: very long and flat, blowing to the right, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "curl0",
+   "file": "assets/img/curl0.png",
+   "size": [
+    160,
+    144
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "one thin feather cloud, almost no wind: short and upright, blowing to the right, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "curl1",
+   "file": "assets/img/curl1.png",
+   "size": [
+    300,
+    144
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "one thin feather cloud, light wind: a little drawn out, blowing to the right, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "curl2",
+   "file": "assets/img/curl2.png",
+   "size": [
+    480,
+    144
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "one thin feather cloud, good wind: long, blowing to the right, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "curl3",
+   "file": "assets/img/curl3.png",
+   "size": [
+    620,
+    144
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "one thin feather cloud, very strong wind: very long and flat, blowing to the right, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "balloon-me0",
+   "file": "assets/img/balloon-me0.png",
+   "size": [
+    232,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "hot-air balloon with basket, plain red with a gold band, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "balloon-me1",
+   "file": "assets/img/balloon-me1.png",
+   "size": [
+    232,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "hot-air balloon with basket, red and cream stripes, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "balloon-me2",
+   "file": "assets/img/balloon-me2.png",
+   "size": [
+    232,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "hot-air balloon with basket, red with gold stars, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "balloon-me3",
+   "file": "assets/img/balloon-me3.png",
+   "size": [
+    232,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "hot-air balloon with basket, red and teal zigzag, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "balloon-me4",
+   "file": "assets/img/balloon-me4.png",
+   "size": [
+    232,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "hot-air balloon with basket, red with white waves, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "balloon-me5",
+   "file": "assets/img/balloon-me5.png",
+   "size": [
+    232,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "hot-air balloon with basket, red with a large gold sun, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "balloon-mona",
+   "file": "assets/img/balloon-mona.png",
+   "size": [
+    232,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "hot-air balloon with basket, pink, patched like a quilt, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "balloon-toby",
+   "file": "assets/img/balloon-toby.png",
+   "size": [
+    232,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "hot-air balloon with basket, sky blue with an envelope mark, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "balloon-yu",
+   "file": "assets/img/balloon-yu.png",
+   "size": [
+    232,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "hot-air balloon with basket, bright yellow, round, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "balloon-shin",
+   "file": "assets/img/balloon-shin.png",
+   "size": [
+    232,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "hot-air balloon with basket, orange, round, twin of the yellow one, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "balloon-fen",
+   "file": "assets/img/balloon-fen.png",
+   "size": [
+    232,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "hot-air balloon with basket, silver grey with thin measuring lines, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "balloon-otto",
+   "file": "assets/img/balloon-otto.png",
+   "size": [
+    232,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "hot-air balloon with basket, brown and cream like bread, seen exactly from the side, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "mona",
+   "file": "assets/img/mona.png",
+   "size": [
+    240,
+    260
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "head and shoulders of a woman of seventy, grey bun, flying goggles on her brow, dry smile, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "toby",
+   "file": "assets/img/toby.png",
+   "size": [
+    240,
+    260
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "head and shoulders of a young postman, cap, open mouth, in a hurry, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "yu",
+   "file": "assets/img/yu.png",
+   "size": [
+    240,
+    260
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "head and shoulders of a girl of twelve, short plaits, daring look, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "fen",
+   "file": "assets/img/fen.png",
+   "size": [
+    240,
+    260
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "head and shoulders of a professor with round glasses, ruffled hair, holding a clock, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "otto",
+   "file": "assets/img/otto.png",
+   "size": [
+    240,
+    260
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "head and shoulders of a large baker, white cap, moustache, calm, dark navy ink outline, transparent background"
+  },
+  {
+   "name": "arrow0",
+   "file": "assets/img/arrow0.png",
+   "size": [
+    120,
+    72
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "cream arrow with navy outline pointing right, length step 1 of 4, same thickness in all"
+  },
+  {
+   "name": "arrow1",
+   "file": "assets/img/arrow1.png",
+   "size": [
+    200,
+    72
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "cream arrow with navy outline pointing right, length step 2 of 4, same thickness in all"
+  },
+  {
+   "name": "arrow2",
+   "file": "assets/img/arrow2.png",
+   "size": [
+    320,
+    72
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "cream arrow with navy outline pointing right, length step 3 of 4, same thickness in all"
+  },
+  {
+   "name": "arrow3",
+   "file": "assets/img/arrow3.png",
+   "size": [
+    400,
+    72
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "cream arrow with navy outline pointing right, length step 4 of 4, same thickness in all"
+  },
+  {
+   "name": "pause",
+   "file": "assets/img/pause.png",
+   "size": [
+    96,
+    96
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "clear small icon: two bars, navy outline, transparent background"
+  },
+  {
+   "name": "done",
+   "file": "assets/img/done.png",
+   "size": [
+    96,
+    96
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "clear small icon: tick, navy outline, transparent background"
+  },
+  {
+   "name": "ribbon",
+   "file": "assets/img/ribbon.png",
+   "size": [
+    96,
+    96
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "clear small icon: roll of paper streamer unwinding, navy outline, transparent background"
+  },
+  {
+   "name": "bag",
+   "file": "assets/img/bag.png",
+   "size": [
+    96,
+    96
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "clear small icon: tied sandbag, navy outline, transparent background"
+  },
+  {
+   "name": "rope",
+   "file": "assets/img/rope.png",
+   "size": [
+    96,
+    96
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "clear small icon: coil of rope, navy outline, transparent background"
+  },
+  {
+   "name": "glass",
+   "file": "assets/img/glass.png",
+   "size": [
+    96,
+    96
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "clear small icon: brass telescope, navy outline, transparent background"
+  },
+  {
+   "name": "can",
+   "file": "assets/img/can.png",
+   "size": [
+    96,
+    96
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "clear small icon: small red gas can, navy outline, transparent background"
+  },
+  {
+   "name": "canoff",
+   "file": "assets/img/canoff.png",
+   "size": [
+    96,
+    96
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "clear small icon: empty outline of a small gas can, navy outline, transparent background"
+  },
+  {
+   "name": "medal",
+   "file": "assets/img/medal.png",
+   "size": [
+    96,
+    96
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "clear small icon: gold medal with a wind curl, navy outline, transparent background"
+  },
+  {
+   "name": "coin",
+   "file": "assets/img/coin.png",
+   "size": [
+    96,
+    96
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "clear small icon: gold coin with a wind curl, navy outline, transparent background"
+  },
+  {
+   "name": "hand",
+   "file": "assets/img/hand.png",
+   "size": [
+    96,
+    96
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "clear small icon: pointing hand, navy outline, transparent background"
+  },
+  {
+   "name": "land",
+   "file": "assets/img/land.png",
+   "size": [
+    96,
+    96
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "clear small icon: yellow landing flag, navy outline, transparent background"
+  },
+  {
+   "name": "bell",
+   "file": "assets/img/bell.png",
+   "size": [
+    96,
+    96
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "clear small icon: bronze bell, navy outline, transparent background"
+  },
+  {
+   "name": "part0",
+   "file": "assets/img/part0.png",
+   "size": [
+    240,
+    216
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "workshop part: folded balloon cloth, navy outline, transparent background"
+  },
+  {
+   "name": "part1",
+   "file": "assets/img/part1.png",
+   "size": [
+    240,
+    216
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "workshop part: brass burner, navy outline, transparent background"
+  },
+  {
+   "name": "part2",
+   "file": "assets/img/part2.png",
+   "size": [
+    240,
+    216
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "workshop part: round vent flap with a cord, navy outline, transparent background"
+  },
+  {
+   "name": "part3",
+   "file": "assets/img/part3.png",
+   "size": [
+    240,
+    216
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "workshop part: wicker basket, navy outline, transparent background"
+  },
+  {
+   "name": "flame",
+   "file": "assets/img/flame.png",
+   "size": [
+    60,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small burner flame, yellow to orange, transparent background"
+  },
+  {
+   "name": "gate",
+   "file": "assets/img/gate.png",
+   "size": [
+    240,
+    720
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "tall finish mast with a chequered pennant and a wind sock, transparent background"
+  },
+  {
+   "name": "map",
+   "file": "assets/img/map.png",
+   "size": [
+    2560,
+    1440
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "illustrated map from above with four separate pale islands side by side: lakes, dark fields, a mountain valley, a coast; calm teal sea; room for text on each island, no text"
+  },
+  {
+   "name": "shed",
+   "file": "assets/img/shed.png",
+   "size": [
+    2560,
+    1440
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "inside of a bright wooden balloon shed, hanging cloth in bright colours at the edges, calm empty middle, no text"
+  },
+  {
+   "name": "streak",
+   "file": "assets/img/streak.png",
+   "size": [
+    180,
+    16
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "one thin white streak of wind, soft ends, transparent background"
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    1280
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "A bright red hot-air balloon in the left third of a huge clear sky, chimney smoke, birds and long clouds all drawn to the right at different heights, a pink and a yellow balloon further on, village and lake far below; empty space for a title above."
+  }
+ ]
+}
