@@ -45,7 +45,8 @@ for _ in range(60): put(x, float(rng.random() * 7.7), sweep(0.05, rng.uniform(50
 u = np.linspace(0, 1, k); x[:k] = x[:k] * np.sqrt(u) + x[n:n + k] * np.sqrt(1 - u); x = x[:n]; x = band(x, 60, 8000)[::2]; write(OUT / 'rain.wav', x / np.abs(x).max() * 0.7, SR // 2)
 
 def finish(name, x, n, rate='72k', peak=0.6):
-    k = len(x) - n; x[:k] += x[n:]; x = band(x[:n], 40, 9000); tmp = f'/tmp/p10-{name}.wav'; write(tmp, x / np.abs(x).max() * peak); subprocess.run(['/opt/homebrew/bin/ffmpeg', '-y', '-loglevel', 'error', '-i', tmp, '-b:a', rate, str(OUT / f'{name}.mp3')], check=True)
+    k = len(x) - n; x[:k] += x[n:]; x = np.roll(band(x[:n], 40, 9000), int(0.06 * SR));  # The loop point lies in the fading of the last note, not on the first stroke.
+    tmp = f'/tmp/p10-{name}.wav'; write(tmp, x / np.abs(x).max() * peak); subprocess.run(['/opt/homebrew/bin/ffmpeg', '-y', '-loglevel', 'error', '-i', tmp, '-b:a', rate, str(OUT / f'{name}.mp3')], check=True)
 def song():
     B = 60 / 66; bars = 16; n = int(bars * 3 * B * SR); x = np.zeros(n + 4 * SR); ch = [(45, 57, 60, 64), (41, 57, 60, 65), (48, 55, 60, 64), (43, 55, 59, 62), (45, 57, 60, 64), (38, 57, 62, 65), (40, 56, 59, 64), (40, 56, 59, 62)]
     top = [(76, 0, 2), (72, 1.5, 1), (77, 0, 2), (76, 0, 1), (74, 1, 1), (72, 2, 1), (71, 0, 3), (69, 0, 1), (72, 1, 2), (74, 0, 2), (72, 2, 1), (71, 0, 3), (68, 1, 2)]; at = [0, 0, 1, 2, 2, 2, 3, 4, 4, 5, 5, 6, 7]

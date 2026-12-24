@@ -30,7 +30,9 @@
         104
       ],
       "transparent": true,
-      "prompt": "The same picture, same place and outline, burnt nearly black: a crumpled ball of printed paper without letters."
+      "prompt": "The same picture, same place and outline, burnt nearly black: a crumpled ball of printed paper without letters.",
+      "ref": "it-paper",
+      "refUse": "same"
     },
     {
       "name": "it-match",
@@ -50,7 +52,9 @@
         104
       ],
       "transparent": true,
-      "prompt": "The same picture, same place and outline, burnt nearly black: three matches with red heads."
+      "prompt": "The same picture, same place and outline, burnt nearly black: three matches with red heads.",
+      "ref": "it-match",
+      "refUse": "same"
     },
     {
       "name": "it-hay",
@@ -70,7 +74,9 @@
         104
       ],
       "transparent": true,
-      "prompt": "The same picture, same place and outline, burnt nearly black: a small bunch of golden hay."
+      "prompt": "The same picture, same place and outline, burnt nearly black: a small bunch of golden hay.",
+      "ref": "it-hay",
+      "refUse": "same"
     },
     {
       "name": "it-chips",
@@ -90,7 +96,9 @@
         104
       ],
       "transparent": true,
-      "prompt": "The same picture, same place and outline, burnt nearly black: curly wood shavings."
+      "prompt": "The same picture, same place and outline, burnt nearly black: curly wood shavings.",
+      "ref": "it-chips",
+      "refUse": "same"
     },
     {
       "name": "it-cloth",
@@ -110,7 +118,9 @@
         104
       ],
       "transparent": true,
-      "prompt": "The same picture, same place and outline, burnt nearly black: a folded red and cream checked rag."
+      "prompt": "The same picture, same place and outline, burnt nearly black: a folded red and cream checked rag.",
+      "ref": "it-cloth",
+      "refUse": "same"
     },
     {
       "name": "it-cone",
@@ -130,7 +140,9 @@
         104
       ],
       "transparent": true,
-      "prompt": "The same picture, same place and outline, burnt nearly black: a brown pine cone with clear scales."
+      "prompt": "The same picture, same place and outline, burnt nearly black: a brown pine cone with clear scales.",
+      "ref": "it-cone",
+      "refUse": "same"
     },
     {
       "name": "it-damp",
@@ -150,7 +162,9 @@
         104
       ],
       "transparent": true,
-      "prompt": "The same picture, same place and outline, burnt nearly black: a bluish wet log with drops of water."
+      "prompt": "The same picture, same place and outline, burnt nearly black: a bluish wet log with drops of water.",
+      "ref": "it-damp",
+      "refUse": "same"
     },
     {
       "name": "it-resin",
@@ -170,7 +184,9 @@
         104
       ],
       "transparent": true,
-      "prompt": "The same picture, same place and outline, burnt nearly black: a lump of golden resin on a piece of bark."
+      "prompt": "The same picture, same place and outline, burnt nearly black: a lump of golden resin on a piece of bark.",
+      "ref": "it-resin",
+      "refUse": "same"
     },
     {
       "name": "it-candle",
@@ -190,7 +206,9 @@
         104
       ],
       "transparent": true,
-      "prompt": "The same picture, same place and outline, burnt nearly black: a short candle end with a wick."
+      "prompt": "The same picture, same place and outline, burnt nearly black: a short candle end with a wick.",
+      "ref": "it-candle",
+      "refUse": "same"
     },
     {
       "name": "it-coal",
@@ -210,7 +228,9 @@
         104
       ],
       "transparent": true,
-      "prompt": "The same picture, same place and outline, burnt nearly black: three pieces of black charcoal with a dull red glow."
+      "prompt": "The same picture, same place and outline, burnt nearly black: three pieces of black charcoal with a dull red glow.",
+      "ref": "it-coal",
+      "refUse": "same"
     },
     {
       "name": "ash",
@@ -260,7 +280,9 @@
         230
       ],
       "transparent": true,
-      "prompt": "The same lamp, lit, golden."
+      "prompt": "The same lamp, lit, golden.",
+      "ref": "lamp-off",
+      "refUse": "same"
     },
     {
       "name": "home-off",
@@ -280,7 +302,9 @@
         640
       ],
       "transparent": true,
-      "prompt": "The same wall, the window lit warmly."
+      "prompt": "The same wall, the window lit warmly.",
+      "ref": "home-off",
+      "refUse": "same"
     },
     {
       "name": "drop",
@@ -380,7 +404,9 @@
         130
       ],
       "transparent": true,
-      "prompt": "The same flame, orange, a little tired."
+      "prompt": "The same flame, orange, a little tired.",
+      "ref": "flame-0",
+      "refUse": "same"
     },
     {
       "name": "flame-2",
@@ -390,7 +416,9 @@
         130
       ],
       "transparent": true,
-      "prompt": "The same flame, dark red, nearly cold."
+      "prompt": "The same flame, dark red, nearly cold.",
+      "ref": "flame-0",
+      "refUse": "same"
     },
     {
       "name": "ship",
@@ -574,7 +602,9 @@
         212
       ],
       "transparent": true,
-      "prompt": "A small old house, from the front, home of: a kitchen house. The same house, lit windows, warm colours."
+      "prompt": "A small old house, from the front, home of: a kitchen house. The same house, lit windows, warm colours.",
+      "ref": "house-0-off",
+      "refUse": "same"
     },
     {
       "name": "house-1-off",
@@ -594,7 +624,9 @@
         212
       ],
       "transparent": true,
-      "prompt": "A small old house, from the front, home of: the woodcutter. The same house, lit windows, warm colours."
+      "prompt": "A small old house, from the front, home of: the woodcutter. The same house, lit windows, warm colours.",
+      "ref": "house-1-off",
+      "refUse": "same"
     },
     {
       "name": "house-2-off",
@@ -614,7 +646,9 @@
         212
       ],
       "transparent": true,
-      "prompt": "A small old house, from the front, home of: the washerwoman. The same house, lit windows, warm colours."
+      "prompt": "A small old house, from the front, home of: the washerwoman. The same house, lit windows, warm colours.",
+      "ref": "house-2-off",
+      "refUse": "same"
     },
     {
       "name": "house-3-off",
@@ -634,7 +668,9 @@
         212
       ],
       "transparent": true,
-      "prompt": "A small old house, from the front, home of: the boy next door. The same house, lit windows, warm colours."
+      "prompt": "A small old house, from the front, home of: the boy next door. The same house, lit windows, warm colours.",
+      "ref": "house-3-off",
+      "refUse": "same"
     },
     {
       "name": "house-4-off",
@@ -654,7 +690,9 @@
         212
       ],
       "transparent": true,
-      "prompt": "A small old house, from the front, home of: the mill. The same house, lit windows, warm colours."
+      "prompt": "A small old house, from the front, home of: the mill. The same house, lit windows, warm colours.",
+      "ref": "house-4-off",
+      "refUse": "same"
     },
     {
       "name": "house-5-off",
@@ -674,7 +712,9 @@
         212
       ],
       "transparent": true,
-      "prompt": "A small old house, from the front, home of: the bookshop. The same house, lit windows, warm colours."
+      "prompt": "A small old house, from the front, home of: the bookshop. The same house, lit windows, warm colours.",
+      "ref": "house-5-off",
+      "refUse": "same"
     },
     {
       "name": "house-6-off",
@@ -694,7 +734,9 @@
         212
       ],
       "transparent": true,
-      "prompt": "A small old house, from the front, home of: the temple house. The same house, lit windows, warm colours."
+      "prompt": "A small old house, from the front, home of: the temple house. The same house, lit windows, warm colours.",
+      "ref": "house-6-off",
+      "refUse": "same"
     },
     {
       "name": "house-7-off",
@@ -714,7 +756,9 @@
         212
       ],
       "transparent": true,
-      "prompt": "A small old house, from the front, home of: the carpenter. The same house, lit windows, warm colours."
+      "prompt": "A small old house, from the front, home of: the carpenter. The same house, lit windows, warm colours.",
+      "ref": "house-7-off",
+      "refUse": "same"
     },
     {
       "name": "house-8-off",
@@ -734,7 +778,9 @@
         212
       ],
       "transparent": true,
-      "prompt": "A small old house, from the front, home of: the herb woman. The same house, lit windows, warm colours."
+      "prompt": "A small old house, from the front, home of: the herb woman. The same house, lit windows, warm colours.",
+      "ref": "house-8-off",
+      "refUse": "same"
     },
     {
       "name": "house-9-off",
@@ -754,7 +800,9 @@
         212
       ],
       "transparent": true,
-      "prompt": "A small old house, from the front, home of: the bridge keeper. The same house, lit windows, warm colours."
+      "prompt": "A small old house, from the front, home of: the bridge keeper. The same house, lit windows, warm colours.",
+      "ref": "house-9-off",
+      "refUse": "same"
     },
     {
       "name": "house-10-off",
@@ -774,7 +822,9 @@
         212
       ],
       "transparent": true,
-      "prompt": "A small old house, from the front, home of: the ferryman. The same house, lit windows, warm colours."
+      "prompt": "A small old house, from the front, home of: the ferryman. The same house, lit windows, warm colours.",
+      "ref": "house-10-off",
+      "refUse": "same"
     },
     {
       "name": "house-11-off",
@@ -794,7 +844,9 @@
         212
       ],
       "transparent": true,
-      "prompt": "A small old house, from the front, home of: the smithy. The same house, lit windows, warm colours."
+      "prompt": "A small old house, from the front, home of: the smithy. The same house, lit windows, warm colours.",
+      "ref": "house-11-off",
+      "refUse": "same"
     },
     {
       "name": "house-12-off",
@@ -814,7 +866,9 @@
         212
       ],
       "transparent": true,
-      "prompt": "A small old house, from the front, home of: the charcoal burner. The same house, lit windows, warm colours."
+      "prompt": "A small old house, from the front, home of: the charcoal burner. The same house, lit windows, warm colours.",
+      "ref": "house-12-off",
+      "refUse": "same"
     },
     {
       "name": "house-13-off",
@@ -834,7 +888,9 @@
         212
       ],
       "transparent": true,
-      "prompt": "A small old house, from the front, home of: the farmer. The same house, lit windows, warm colours."
+      "prompt": "A small old house, from the front, home of: the farmer. The same house, lit windows, warm colours.",
+      "ref": "house-13-off",
+      "refUse": "same"
     },
     {
       "name": "house-14-off",
@@ -854,7 +910,9 @@
         212
       ],
       "transparent": true,
-      "prompt": "A small old house, from the front, home of: the kite maker. The same house, lit windows, warm colours."
+      "prompt": "A small old house, from the front, home of: the kite maker. The same house, lit windows, warm colours.",
+      "ref": "house-14-off",
+      "refUse": "same"
     },
     {
       "name": "house-15-off",
@@ -874,7 +932,9 @@
         212
       ],
       "transparent": true,
-      "prompt": "A small old house, from the front, home of: the theatre. The same house, lit windows, warm colours."
+      "prompt": "A small old house, from the front, home of: the theatre. The same house, lit windows, warm colours.",
+      "ref": "house-15-off",
+      "refUse": "same"
     },
     {
       "name": "house-16-off",
@@ -894,7 +954,9 @@
         212
       ],
       "transparent": true,
-      "prompt": "A small old house, from the front, home of: the old teacher. The same house, lit windows, warm colours."
+      "prompt": "A small old house, from the front, home of: the old teacher. The same house, lit windows, warm colours.",
+      "ref": "house-16-off",
+      "refUse": "same"
     },
     {
       "name": "house-17-off",
@@ -914,7 +976,9 @@
         212
       ],
       "transparent": true,
-      "prompt": "A small old house, from the front, home of: the bell ringer. The same house, lit windows, warm colours."
+      "prompt": "A small old house, from the front, home of: the bell ringer. The same house, lit windows, warm colours.",
+      "ref": "house-17-off",
+      "refUse": "same"
     },
     {
       "name": "house-18-off",
@@ -934,7 +998,9 @@
         212
       ],
       "transparent": true,
-      "prompt": "A small old house, from the front, home of: the post house. The same house, lit windows, warm colours."
+      "prompt": "A small old house, from the front, home of: the post house. The same house, lit windows, warm colours.",
+      "ref": "house-18-off",
+      "refUse": "same"
     },
     {
       "name": "house-19-off",
@@ -954,7 +1020,9 @@
         212
       ],
       "transparent": true,
-      "prompt": "A small old house, from the front, home of: the harbour house. The same house, lit windows, warm colours."
+      "prompt": "A small old house, from the front, home of: the harbour house. The same house, lit windows, warm colours.",
+      "ref": "house-19-off",
+      "refUse": "same"
     },
     {
       "name": "who-0",
@@ -1214,7 +1282,9 @@
         90
       ],
       "transparent": true,
-      "prompt": "Icon, clear at 24 pixels: the empty outline of the same seal."
+      "prompt": "Icon, clear at 24 pixels: the empty outline of the same seal.",
+      "ref": "seal",
+      "refUse": "same"
     },
     {
       "name": "heart",
