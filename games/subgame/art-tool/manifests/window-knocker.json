@@ -1,0 +1,779 @@
+{
+ "style": "An old cartoon film of the early sound years, printed in two colours: thick round ink lines of even weight (deep violet black), flat fills, rubber-hose arms, white gloves, eyes like cut pies. Everything asleep is night violet, indigo and lilac; only what is awake is lamp yellow, with a little coral red. One flat shadow at most, no gradients, no texture. No text, no numbers, no logo, no border.",
+ "items": [
+  {
+   "name": "sleep0",
+   "file": "assets/sleep0.png",
+   "size": [
+    300,
+    248
+   ],
+   "prompt": "Asleep on a big pillow under a striped blanket, eyes shut, mouth a little open: a baker brushing teeth, pointed night cap. Seen from the front, cut off below by the blanket. Only this object, no people, no scenery."
+  },
+  {
+   "name": "stir0",
+   "file": "assets/stir0.png",
+   "size": [
+    300,
+    248
+   ],
+   "prompt": "The same sleeper as sleep0, eyes half open now, mouth a flat line. Only this object, no people, no scenery."
+  },
+  {
+   "name": "up0",
+   "file": "assets/up0.png",
+   "size": [
+    300,
+    248
+   ],
+   "prompt": "Awake and leaning out of the window, bust from the front: a baker brushing teeth, foam round the mouth, red tooth brush. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sleep1",
+   "file": "assets/sleep1.png",
+   "size": [
+    300,
+    248
+   ],
+   "prompt": "Asleep on a big pillow under a striped blanket, eyes shut, mouth a little open: a trumpeter with a violet beret, pointed night cap. Seen from the front, cut off below by the blanket. Only this object, no people, no scenery."
+  },
+  {
+   "name": "stir1",
+   "file": "assets/stir1.png",
+   "size": [
+    300,
+    248
+   ],
+   "prompt": "The same sleeper as sleep1, eyes half open now, mouth a flat line. Only this object, no people, no scenery."
+  },
+  {
+   "name": "up1",
+   "file": "assets/up1.png",
+   "size": [
+    300,
+    248
+   ],
+   "prompt": "Awake and leaning out of the window, bust from the front: a trumpeter with a violet beret, puffed cheeks, yellow trumpet to the left. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sleep2",
+   "file": "assets/sleep2.png",
+   "size": [
+    300,
+    248
+   ],
+   "prompt": "Asleep on a big pillow under a striped blanket, eyes shut, mouth a little open: a cook with a tall white hat, pointed night cap. Seen from the front, cut off below by the blanket. Only this object, no people, no scenery."
+  },
+  {
+   "name": "stir2",
+   "file": "assets/stir2.png",
+   "size": [
+    300,
+    248
+   ],
+   "prompt": "The same sleeper as sleep2, eyes half open now, mouth a flat line. Only this object, no people, no scenery."
+  },
+  {
+   "name": "up2",
+   "file": "assets/up2.png",
+   "size": [
+    300,
+    248
+   ],
+   "prompt": "Awake and leaning out of the window, bust from the front: a cook with a tall white hat, a pan in one hand, the fish flying out of it. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sleep3",
+   "file": "assets/sleep3.png",
+   "size": [
+    300,
+    248
+   ],
+   "prompt": "Asleep on a big pillow under a striped blanket, eyes shut, mouth a little open: a goose girl with plaits and a violet scarf, pointed night cap. Seen from the front, cut off below by the blanket. Only this object, no people, no scenery."
+  },
+  {
+   "name": "stir3",
+   "file": "assets/stir3.png",
+   "size": [
+    300,
+    248
+   ],
+   "prompt": "The same sleeper as sleep3, eyes half open now, mouth a flat line. Only this object, no people, no scenery."
+  },
+  {
+   "name": "up3",
+   "file": "assets/up3.png",
+   "size": [
+    300,
+    248
+   ],
+   "prompt": "Awake and leaning out of the window, bust from the front: a goose girl with plaits and a violet scarf, shouting at a white goose that shouts back. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sleep4",
+   "file": "assets/sleep4.png",
+   "size": [
+    300,
+    248
+   ],
+   "prompt": "Asleep on a big pillow under a striped blanket, eyes shut, mouth a little open: a thin clerk with three hairs, pointed night cap. Seen from the front, cut off below by the blanket. Only this object, no people, no scenery."
+  },
+  {
+   "name": "stir4",
+   "file": "assets/stir4.png",
+   "size": [
+    300,
+    248
+   ],
+   "prompt": "The same sleeper as sleep4, eyes half open now, mouth a flat line. Only this object, no people, no scenery."
+  },
+  {
+   "name": "up4",
+   "file": "assets/up4.png",
+   "size": [
+    300,
+    248
+   ],
+   "prompt": "Awake and leaning out of the window, bust from the front: a thin clerk with three hairs, looking doubtfully at one striped sock. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sleep5",
+   "file": "assets/sleep5.png",
+   "size": [
+    300,
+    248
+   ],
+   "prompt": "Asleep on a big pillow under a striped blanket, eyes shut, mouth a little open: a grumbling gentleman with bowler and moustache, pointed night cap. Seen from the front, cut off below by the blanket. Only this object, no people, no scenery."
+  },
+  {
+   "name": "stir5",
+   "file": "assets/stir5.png",
+   "size": [
+    300,
+    248
+   ],
+   "prompt": "The same sleeper as sleep5, eyes half open now, mouth a flat line. Only this object, no people, no scenery."
+  },
+  {
+   "name": "up5",
+   "file": "assets/up5.png",
+   "size": [
+    300,
+    248
+   ],
+   "prompt": "Awake and leaning out of the window, bust from the front: a grumbling gentleman with bowler and moustache, shaking a fist. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sleep6",
+   "file": "assets/sleep6.png",
+   "size": [
+    300,
+    248
+   ],
+   "prompt": "Asleep on a big pillow under a striped blanket, eyes shut, mouth a little open: a lady with a high knot of hair, pointed night cap. Seen from the front, cut off below by the blanket. Only this object, no people, no scenery."
+  },
+  {
+   "name": "stir6",
+   "file": "assets/stir6.png",
+   "size": [
+    300,
+    248
+   ],
+   "prompt": "The same sleeper as sleep6, eyes half open now, mouth a flat line. Only this object, no people, no scenery."
+  },
+  {
+   "name": "up6",
+   "file": "assets/up6.png",
+   "size": [
+    300,
+    248
+   ],
+   "prompt": "Awake and leaning out of the window, bust from the front: a lady with a high knot of hair, dancing, the yellow horn of a gramophone behind. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sleep7",
+   "file": "assets/sleep7.png",
+   "size": [
+    300,
+    248
+   ],
+   "prompt": "Asleep on a big pillow under a striped blanket, eyes shut, mouth a little open: a barber with red curls, pointed night cap. Seen from the front, cut off below by the blanket. Only this object, no people, no scenery."
+  },
+  {
+   "name": "stir7",
+   "file": "assets/stir7.png",
+   "size": [
+    300,
+    248
+   ],
+   "prompt": "The same sleeper as sleep7, eyes half open now, mouth a flat line. Only this object, no people, no scenery."
+  },
+  {
+   "name": "up7",
+   "file": "assets/up7.png",
+   "size": [
+    300,
+    248
+   ],
+   "prompt": "Awake and leaning out of the window, bust from the front: a barber with red curls, half the face full of foam, razor in hand. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sleep8",
+   "file": "assets/sleep8.png",
+   "size": [
+    300,
+    248
+   ],
+   "prompt": "Asleep on a big pillow under a striped blanket, eyes shut, mouth a little open: an old man with long white beard and sleepy eyes, pointed night cap. Seen from the front, cut off below by the blanket. Only this object, no people, no scenery."
+  },
+  {
+   "name": "stir8",
+   "file": "assets/stir8.png",
+   "size": [
+    300,
+    248
+   ],
+   "prompt": "The same sleeper as sleep8, eyes half open now, mouth a flat line. Only this object, no people, no scenery."
+  },
+  {
+   "name": "up8",
+   "file": "assets/up8.png",
+   "size": [
+    300,
+    248
+   ],
+   "prompt": "Awake and leaning out of the window, bust from the front: an old man with long white beard and sleepy eyes, candle in hand. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sleep9",
+   "file": "assets/sleep9.png",
+   "size": [
+    300,
+    248
+   ],
+   "prompt": "Asleep on a big pillow under a striped blanket, eyes shut, mouth a little open: a big loud woman with yellow curlers and red dress, curlers in the hair. Seen from the front, cut off below by the blanket. Only this object, no people, no scenery."
+  },
+  {
+   "name": "stir9",
+   "file": "assets/stir9.png",
+   "size": [
+    300,
+    248
+   ],
+   "prompt": "The same sleeper as sleep9, eyes half open now, mouth a flat line. Only this object, no people, no scenery."
+  },
+  {
+   "name": "up9",
+   "file": "assets/up9.png",
+   "size": [
+    300,
+    248
+   ],
+   "prompt": "Awake and leaning out of the window, bust from the front: a big loud woman with yellow curlers and red dress, pan in one hand, ladle in the other, mouth wide open. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sleep10",
+   "file": "assets/sleep10.png",
+   "size": [
+    300,
+    248
+   ],
+   "prompt": "The baby asleep in its cradle with a dummy. Only this object, no people, no scenery."
+  },
+  {
+   "name": "stir10",
+   "file": "assets/stir10.png",
+   "size": [
+    300,
+    248
+   ],
+   "prompt": "The baby, one moment before crying, eyes half open. Only this object, no people, no scenery."
+  },
+  {
+   "name": "up10",
+   "file": "assets/up10.png",
+   "size": [
+    300,
+    248
+   ],
+   "prompt": "Awake and leaning out of the window, bust from the front: a baby in a striped cradle, crying, tears to both sides. Only this object, no people, no scenery."
+  },
+  {
+   "name": "win-n",
+   "file": "assets/win-n.png",
+   "size": [
+    280,
+    280
+   ],
+   "prompt": "A window with lilac frame and a pale sill, dark blue glass with two slanting shines. Only this object, no people, no scenery."
+  },
+  {
+   "name": "win-d",
+   "file": "assets/win-d.png",
+   "size": [
+    280,
+    280
+   ],
+   "prompt": "The same window, lit warm yellow from inside, a soft glow around the frame. Only this object, no people, no scenery."
+  },
+  {
+   "name": "win-x",
+   "file": "assets/win-x.png",
+   "size": [
+    280,
+    280
+   ],
+   "prompt": "The same window, black, three crooked boards nailed across. Only this object, no people, no scenery."
+  },
+  {
+   "name": "drape",
+   "file": "assets/drape.png",
+   "size": [
+    280,
+    280
+   ],
+   "prompt": "Two heavy red curtains with yellow ties and a yellow rod, to lie over the same window; free between them. Only this object, no people, no scenery."
+  },
+  {
+   "name": "flowers",
+   "file": "assets/flowers.png",
+   "size": [
+    300,
+    140
+   ],
+   "prompt": "A lilac flower box with five red trumpet flowers, yellow inside. Only this object, no people, no scenery."
+  },
+  {
+   "name": "chime",
+   "file": "assets/chime.png",
+   "size": [
+    140,
+    156
+   ],
+   "prompt": "A small wind chime: yellow bar, three white tubes, red drop. Only this object, no people, no scenery."
+  },
+  {
+   "name": "tag",
+   "file": "assets/tag.png",
+   "size": [
+    132,
+    88
+   ],
+   "prompt": "A small empty white label, rounded. Only this object, no people, no scenery."
+  },
+  {
+   "name": "tag-big",
+   "file": "assets/tag-big.png",
+   "size": [
+    148,
+    88
+   ],
+   "prompt": "The same label in lamp yellow, a little wider. Only this object, no people, no scenery."
+  },
+  {
+   "name": "wave",
+   "file": "assets/wave.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Three arcs of sound going to the right, white. Only this object, no people, no scenery."
+  },
+  {
+   "name": "wave-l",
+   "file": "assets/wave-l.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "Three thick arcs of sound going to the right, yellow. Only this object, no people, no scenery."
+  },
+  {
+   "name": "wall0",
+   "file": "assets/wall0.png",
+   "size": [
+    1080,
+    560
+   ],
+   "prompt": "A brick house wall from the front with pale corner stones, few bricks shown, violet blue. No windows, no door. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "roof0",
+   "file": "assets/roof0.png",
+   "size": [
+    2320,
+    180
+   ],
+   "prompt": "A long low roof of dark round tiles with two chimneys and a coloured gutter below. Only this object, no people, no scenery."
+  },
+  {
+   "name": "wall1",
+   "file": "assets/wall1.png",
+   "size": [
+    1080,
+    560
+   ],
+   "prompt": "A brick house wall from the front with pale corner stones, few bricks shown, plum. No windows, no door. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "roof1",
+   "file": "assets/roof1.png",
+   "size": [
+    2320,
+    180
+   ],
+   "prompt": "A long low roof of dark round tiles with two chimneys and a coloured gutter below. Only this object, no people, no scenery."
+  },
+  {
+   "name": "wall2",
+   "file": "assets/wall2.png",
+   "size": [
+    1080,
+    560
+   ],
+   "prompt": "A brick house wall from the front with pale corner stones, few bricks shown, slate blue. No windows, no door. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "roof2",
+   "file": "assets/roof2.png",
+   "size": [
+    2320,
+    180
+   ],
+   "prompt": "A long low roof of dark round tiles with two chimneys and a coloured gutter below. Only this object, no people, no scenery."
+  },
+  {
+   "name": "wall3",
+   "file": "assets/wall3.png",
+   "size": [
+    1080,
+    560
+   ],
+   "prompt": "A brick house wall from the front with pale corner stones, few bricks shown, red violet. No windows, no door. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "roof3",
+   "file": "assets/roof3.png",
+   "size": [
+    2320,
+    180
+   ],
+   "prompt": "A long low roof of dark round tiles with two chimneys and a coloured gutter below. Only this object, no people, no scenery."
+  },
+  {
+   "name": "wall4",
+   "file": "assets/wall4.png",
+   "size": [
+    1080,
+    560
+   ],
+   "prompt": "A brick house wall from the front with pale corner stones, few bricks shown, indigo. No windows, no door. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "roof4",
+   "file": "assets/roof4.png",
+   "size": [
+    2320,
+    180
+   ],
+   "prompt": "A long low roof of dark round tiles with two chimneys and a coloured gutter below. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sky",
+   "file": "assets/sky.png",
+   "size": [
+    1700,
+    760
+   ],
+   "prompt": "Night over a town: four wide bands of violet, a white sickle moon at the left, few stars, two rows of roofs as shapes. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "sky-d",
+   "file": "assets/sky-d.png",
+   "size": [
+    1700,
+    760
+   ],
+   "prompt": "The same town at sunrise: bands from violet to pink to pale yellow, three round clouds, the same two rows of roofs. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "street",
+   "file": "assets/street.png",
+   "size": [
+    1700,
+    160
+   ],
+   "prompt": "Pavement edge and cobbles, seen from the front, night violet, a long strip. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "tower",
+   "file": "assets/tower.png",
+   "size": [
+    420,
+    1400
+   ],
+   "prompt": "A clock tower with a pointed red roof and a big white clock face with marks and no hands. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lamp",
+   "file": "assets/lamp.png",
+   "size": [
+    160,
+    460
+   ],
+   "prompt": "A street lamp, not lit. Only this object, no people, no scenery."
+  },
+  {
+   "name": "knocker",
+   "file": "assets/knocker.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "The window knocker: small, red flat cap, yellow scarf over the mouth, long violet coat, one white glove held out to the right as if holding a pole. No pole. Only this object, no people, no scenery."
+  },
+  {
+   "name": "late",
+   "file": "assets/late.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Somebody running to work much too late: bowler, bag, tie flying, only one shoe on. Only this object, no people, no scenery."
+  },
+  {
+   "name": "coin",
+   "file": "assets/coin.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "A brass coin with a small hole. Only this object, no people, no scenery."
+  },
+  {
+   "name": "whistle",
+   "file": "assets/whistle.png",
+   "size": [
+    128,
+    112
+   ],
+   "prompt": "A silver whistle. Only this object, no people, no scenery."
+  },
+  {
+   "name": "whistle-x",
+   "file": "assets/whistle-x.png",
+   "size": [
+    128,
+    112
+   ],
+   "prompt": "The same whistle as a dark shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "fist",
+   "file": "assets/fist.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A white glove as a fist, a sign for strength. Readable at 40 pixels. Only this object, no people, no scenery."
+  },
+  {
+   "name": "pointer",
+   "file": "assets/pointer.png",
+   "size": [
+    160,
+    200
+   ],
+   "prompt": "A white glove pointing up. Only this object, no people, no scenery."
+  },
+  {
+   "name": "tip0",
+   "file": "assets/tip0.png",
+   "size": [
+    112,
+    112
+   ],
+   "prompt": "the bare end of a bamboo pole. Pole end pointing up. Only this object, no people, no scenery."
+  },
+  {
+   "name": "tip1",
+   "file": "assets/tip1.png",
+   "size": [
+    112,
+    112
+   ],
+   "prompt": "a pole end wrapped in a pale rag, tied with red. Pole end pointing up. Only this object, no people, no scenery."
+  },
+  {
+   "name": "tip2",
+   "file": "assets/tip2.png",
+   "size": [
+    112,
+    112
+   ],
+   "prompt": "a cork on a pole end. Pole end pointing up. Only this object, no people, no scenery."
+  },
+  {
+   "name": "tip3",
+   "file": "assets/tip3.png",
+   "size": [
+    112,
+    112
+   ],
+   "prompt": "a round brass knob on a pole end. Pole end pointing up. Only this object, no people, no scenery."
+  },
+  {
+   "name": "tip4",
+   "file": "assets/tip4.png",
+   "size": [
+    112,
+    112
+   ],
+   "prompt": "a small brass bell on a pole end, a red bead on top. Pole end pointing up. Only this object, no people, no scenery."
+  },
+  {
+   "name": "ribbon0",
+   "file": "assets/ribbon0.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A tied bow, red. Only this object, no people, no scenery."
+  },
+  {
+   "name": "ribbon1",
+   "file": "assets/ribbon1.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A tied bow, yellow. Only this object, no people, no scenery."
+  },
+  {
+   "name": "ribbon2",
+   "file": "assets/ribbon2.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A tied bow, white. Only this object, no people, no scenery."
+  },
+  {
+   "name": "ribbon3",
+   "file": "assets/ribbon3.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A tied bow, lilac. Only this object, no people, no scenery."
+  },
+  {
+   "name": "ribbon4",
+   "file": "assets/ribbon4.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A tied bow, violet. Only this object, no people, no scenery."
+  },
+  {
+   "name": "ribbon5",
+   "file": "assets/ribbon5.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A tied bow, pale lilac. Only this object, no people, no scenery."
+  },
+  {
+   "name": "hat0",
+   "file": "assets/hat0.png",
+   "size": [
+    140,
+    168
+   ],
+   "prompt": "a tall violet hat with red band; brim in the middle of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "hat1",
+   "file": "assets/hat1.png",
+   "size": [
+    140,
+    168
+   ],
+   "prompt": "a lilac beret; brim in the middle of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "hat2",
+   "file": "assets/hat2.png",
+   "size": [
+    140,
+    168
+   ],
+   "prompt": "a white woollen hat with a red pompom and rim; brim in the middle of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "hat3",
+   "file": "assets/hat3.png",
+   "size": [
+    140,
+    168
+   ],
+   "prompt": "a small yellow crown; brim in the middle of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "home",
+   "file": "assets/home.png",
+   "size": [
+    220,
+    180
+   ],
+   "prompt": "A tiny house, all windows dark. Only this object, no people, no scenery."
+  },
+  {
+   "name": "home-d",
+   "file": "assets/home-d.png",
+   "size": [
+    220,
+    180
+   ],
+   "prompt": "The same tiny house with a red roof, all windows lit. Only this object, no people, no scenery."
+  },
+  {
+   "name": "crowd",
+   "file": "assets/crowd.png",
+   "size": [
+    900,
+    230
+   ],
+   "prompt": "Seven of the same people standing side by side, each holding up something long: broom, mop, fishing rod, ladle on a stick. All look up and smile. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "me-sleep",
+   "file": "assets/me-sleep.png",
+   "size": [
+    300,
+    248
+   ],
+   "prompt": "The window knocker asleep in bed with the red cap on. Only this object, no people, no scenery."
+  },
+  {
+   "name": "me-up",
+   "file": "assets/me-up.png",
+   "size": [
+    300,
+    248
+   ],
+   "prompt": "The window knocker in a night shirt and red cap, both hands up, very surprised. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1200,
+    900
+   ],
+   "prompt": "A house front at night in thick ink lines, violet, twelve windows: five lit bright yellow, in them a trumpeter, a cook with a flying fish, a woman with curlers and a pan, a lady dancing, a girl quarrelling with a goose; in the dark ones people sleep with pointed caps. Below, the small window knocker with red cap and yellow scarf reaches up to one dark window with a very long bamboo pole. Free sky at the top for a title. No text."
+  }
+ ]
+}

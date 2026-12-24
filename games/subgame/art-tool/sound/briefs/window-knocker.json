@@ -1,0 +1,185 @@
+{
+ "game": "window-knocker",
+ "about": "A street before dawn, long before alarm clocks. It begins with nothing but snoring; every window that lights up adds its own noise, and when all are awake the street happens to play a tune. Funny, warm, never shrill, because the same half minute is heard many times.",
+ "zh": "敲窗人：一条街一扇窗一扇窗地醒来，声音自己凑成曲子",
+ "music": [
+  {
+   "name": "p-brush",
+   "seconds": 8.89,
+   "mood": "LOOP, exactly 8.89 seconds (16 beats at 108), fits all other parts; heard only while somebody of this kind is awake. Brushing teeth, busy.",
+   "zh": "刷牙"
+  },
+  {
+   "name": "p-pan",
+   "seconds": 8.89,
+   "mood": "LOOP, exactly 8.89 seconds (16 beats at 108), fits all other parts; heard only while somebody of this kind is awake. Breakfast pans.",
+   "zh": "锅"
+  },
+  {
+   "name": "p-foot",
+   "seconds": 8.89,
+   "mood": "LOOP, exactly 8.89 seconds (16 beats at 108), fits all other parts; heard only while somebody of this kind is awake. Stamping about upstairs looking for a sock; carries the others.",
+   "zh": "跺脚"
+  },
+  {
+   "name": "p-horn",
+   "seconds": 8.89,
+   "mood": "LOOP, exactly 8.89 seconds (16 beats at 108), fits all other parts; heard only while somebody of this kind is awake. Somebody practises the one cheerful song he knows.",
+   "zh": "小号"
+  },
+  {
+   "name": "p-goose",
+   "seconds": 8.89,
+   "mood": "LOOP, exactly 8.89 seconds (16 beats at 108), fits all other parts; heard only while somebody of this kind is awake. A goose has opinions, never on the beat one expects.",
+   "zh": "鹅"
+  },
+  {
+   "name": "p-disc",
+   "seconds": 8.89,
+   "mood": "LOOP, exactly 8.89 seconds (16 beats at 108), fits all other parts; heard only while somebody of this kind is awake. An old dance record two walls away.",
+   "zh": "留声机"
+  }
+ ],
+ "effects": [
+  {
+   "name": "snore",
+   "seconds": 2.2,
+   "when": "before the first knock, LOOP",
+   "does": "A street asleep. Gets quieter the more are up.",
+   "zh": "打呼噜"
+  },
+  {
+   "name": "knock0",
+   "seconds": 0.2,
+   "when": "four a second",
+   "does": "A bamboo pole on window glass: small, dry, pleasant a hundred times.",
+   "zh": "竹竿敲窗"
+  },
+  {
+   "name": "knock1",
+   "seconds": 0.2,
+   "when": "four a second",
+   "does": "The same with a rag around it.",
+   "zh": "布头"
+  },
+  {
+   "name": "knock2",
+   "seconds": 0.2,
+   "when": "four a second",
+   "does": "The same with cork.",
+   "zh": "软木"
+  },
+  {
+   "name": "knock3",
+   "seconds": 0.2,
+   "when": "four a second",
+   "does": "The same with brass.",
+   "zh": "黄铜"
+  },
+  {
+   "name": "knock4",
+   "seconds": 0.2,
+   "when": "four a second",
+   "does": "The same with a tiny bell.",
+   "zh": "小铃"
+  },
+  {
+   "name": "wake",
+   "seconds": 0.45,
+   "when": "very often",
+   "does": "A lamp goes on, somebody is up. The reward of the game.",
+   "zh": "醒了"
+  },
+  {
+   "name": "wake-l",
+   "seconds": 0.7,
+   "when": "sometimes",
+   "does": "The loud one is up, the whole street knows it.",
+   "zh": "大嗓门醒了"
+  },
+  {
+   "name": "chime",
+   "seconds": 0.9,
+   "when": "sometimes",
+   "does": "A wind chime: careful, the baby stirs; also five seconds before the bell.",
+   "zh": "风铃"
+  },
+  {
+   "name": "cry",
+   "seconds": 1.7,
+   "when": "sometimes",
+   "does": "The baby cries. Funny, not painful.",
+   "zh": "娃娃哭"
+  },
+  {
+   "name": "bell",
+   "seconds": 2.6,
+   "when": "sometimes",
+   "does": "The work bell, and somebody still snores.",
+   "zh": "上工钟"
+  },
+  {
+   "name": "win",
+   "seconds": 3.6,
+   "when": "very often",
+   "does": "Everybody plays the same tune for once.",
+   "zh": "全醒了"
+  },
+  {
+   "name": "run",
+   "seconds": 1,
+   "when": "sometimes",
+   "does": "One shoe and one sock run over cobbles.",
+   "zh": "迟到的人"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.5,
+   "when": "very often",
+   "does": "Coins thrown from windows.",
+   "zh": "铜板"
+  },
+  {
+   "name": "whistle",
+   "seconds": 0.7,
+   "when": "sometimes",
+   "does": "The silver whistle, proud and short.",
+   "zh": "哨子"
+  },
+  {
+   "name": "tip",
+   "seconds": 1.4,
+   "when": "rarely",
+   "does": "A new pole head.",
+   "zh": "换竿头"
+  },
+  {
+   "name": "dawn",
+   "seconds": 2.4,
+   "when": "rarely",
+   "does": "First light.",
+   "zh": "天亮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.4,
+   "when": "sometimes",
+   "does": "Not there. Friendly.",
+   "zh": "不行"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "when": "very often",
+   "does": "A button.",
+   "zh": "按钮"
+  },
+  {
+   "name": "move",
+   "seconds": 0.07,
+   "when": "very often",
+   "does": "The mark moves on, for keys and gamepad.",
+   "zh": "移动"
+  }
+ ]
+}
