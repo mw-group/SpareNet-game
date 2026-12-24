@@ -1,0 +1,705 @@
+{
+ "game": "chop-a-tune",
+ "style": "Everything modelled in soft matt clay and photographed: rounded edges, faint fingermarks, warm lamplight from the upper left, soft shadows running to plum instead of grey. Palette of dark plum, warm wood, pale honey, cream, carrot orange, tomato red, leaf green. No text, no letters, no logo, no border. Original design, not resembling any existing character or brand.",
+ "note": "Pieces of food are not listed: art.ts food() must cut them to any length while playing, so they stay painted by the program. Names not listed (glow, onion0, ear, swap, plate) stay painted too.",
+ "items": [
+  {
+   "name": "bg",
+   "file": "assets/img/bg.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "prompt": "The dark wooden counter of a night food stall seen exactly from above, long level planks, warm lamplight in the middle, darker toward the corners; along the upper edge a narrow strip of dark street with a few soft coloured lights out of focus. Calm and empty."
+  },
+  {
+   "name": "board",
+   "file": "assets/img/board.png",
+   "size": [
+    1888,
+    428
+   ],
+   "prompt": "A long pale chopping board of clay seen exactly from above, rounded corners, fingermarks, a few old knife marks, a small hole for hanging at the upper right. The middle is quiet and even. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "pan",
+   "file": "assets/img/pan.png",
+   "size": [
+    1888,
+    328
+   ],
+   "prompt": "A long shallow iron pan seen exactly from above, dark, a thin shine of oil, rounded corners, empty. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "knife",
+   "file": "assets/img/knife.png",
+   "size": [
+    120,
+    500
+   ],
+   "prompt": "A kitchen knife seen exactly from above, standing upright: narrow straight blade up, red-brown handle with three brass rivets down. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "knob",
+   "file": "assets/img/knob.png",
+   "size": [
+    208,
+    208
+   ],
+   "prompt": "A round red stove knob with a grey metal ring and one cream mark pointing straight up, seen from the front. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "flame",
+   "file": "assets/img/flame.png",
+   "size": [
+    120,
+    140
+   ],
+   "prompt": "One small orange flame with a yellow heart, made of clay, pointed top, round bottom. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "shoe",
+   "file": "assets/img/shoe.png",
+   "size": [
+    128,
+    80
+   ],
+   "prompt": "One brown worn shoe of clay seen from the side, toe to the right, sole flat. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "spoon",
+   "file": "assets/img/spoon.png",
+   "size": [
+    112,
+    260
+   ],
+   "prompt": "A wooden cooking spoon, upright, bowl of the spoon up. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "onion",
+   "file": "assets/img/onion.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "One fresh green ring of spring onion of clay, seen from above, hollow in the middle. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "coin",
+   "file": "assets/img/coin.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "One thick golden coin of clay with a ring pressed into it, no letters or numbers. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "root",
+   "file": "assets/img/root.png",
+   "size": [
+    252,
+    128
+   ],
+   "prompt": "One whole white radish lying level, green at its left end, short and plump. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "jar",
+   "file": "assets/img/jar.png",
+   "size": [
+    140,
+    168
+   ],
+   "prompt": "A small glass jar with a red lid. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sign",
+   "file": "assets/img/sign.png",
+   "size": [
+    1120,
+    340
+   ],
+   "prompt": "A wide wooden shop sign hanging on two short poles, red-brown frame, empty cream-coloured board in the middle for a title, no letters. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bowl0",
+   "file": "assets/img/bowl0.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A round soup bowl glazed in cream, seen exactly from above, brown broth in it. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bowl1",
+   "file": "assets/img/bowl1.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A round soup bowl glazed in blue, seen exactly from above, brown broth in it. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bowl2",
+   "file": "assets/img/bowl2.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A round soup bowl glazed in leaf green, seen exactly from above, brown broth in it. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bowl3",
+   "file": "assets/img/bowl3.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A round soup bowl glazed in honey yellow, seen exactly from above, brown broth in it. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bowl4",
+   "file": "assets/img/bowl4.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A round soup bowl glazed in rose, seen exactly from above, brown broth in it. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bowl5",
+   "file": "assets/img/bowl5.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A round soup bowl glazed in violet, seen exactly from above, brown broth in it. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bowl6",
+   "file": "assets/img/bowl6.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A round soup bowl glazed in near black, seen exactly from above, brown broth in it. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.ding",
+   "file": "assets/img/p-ding.png",
+   "size": [
+    340,
+    300
+   ],
+   "prompt": "Head and shoulders of a broad porter of forty with brown skin, stubble, a white towel tied around his head, blue work shirt; big round clay head seen from the front, small dark eyes, WITHOUT mouth, WITHOUT eyebrows, WITHOUT hands (those are pictures of their own); shoulders end in a straight lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.pupil",
+   "file": "assets/img/p-pupil.png",
+   "size": [
+    340,
+    300
+   ],
+   "prompt": "Head and shoulders of his apprentice, a boy of sixteen, pale blue towel around his head, light blue shirt; big round clay head seen from the front, small dark eyes, WITHOUT mouth, WITHOUT eyebrows, WITHOUT hands (those are pictures of their own); shoulders end in a straight lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.cat",
+   "file": "assets/img/p-cat.png",
+   "size": [
+    340,
+    300
+   ],
+   "prompt": "Head and shoulders of a very round ginger cat with three dark stripes on its forehead and a cream muzzle; big round clay head seen from the front, small dark eyes, WITHOUT mouth, WITHOUT eyebrows, WITHOUT hands (those are pictures of their own); shoulders end in a straight lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.post",
+   "file": "assets/img/p-post.png",
+   "size": [
+    340,
+    300
+   ],
+   "prompt": "Head and shoulders of a postman with round glasses, green cap with a brass button, green jacket; big round clay head seen from the front, small dark eyes, WITHOUT mouth, WITHOUT eyebrows, WITHOUT hands (those are pictures of their own); shoulders end in a straight lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.twins",
+   "file": "assets/img/p-twins.png",
+   "size": [
+    340,
+    300
+   ],
+   "prompt": "Head and shoulders of a girl of seven with two red-brown hair buns, pink dress; big round clay head seen from the front, small dark eyes, WITHOUT mouth, WITHOUT eyebrows, WITHOUT hands (those are pictures of their own); shoulders end in a straight lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.mother",
+   "file": "assets/img/p-mother.png",
+   "size": [
+    340,
+    300
+   ],
+   "prompt": "Head and shoulders of a tired friendly mother with red-brown hair in a high bun, plum-coloured blouse; big round clay head seen from the front, small dark eyes, WITHOUT mouth, WITHOUT eyebrows, WITHOUT hands (those are pictures of their own); shoulders end in a straight lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.runner",
+   "file": "assets/img/p-runner.png",
+   "size": [
+    340,
+    300
+   ],
+   "prompt": "Head and shoulders of a runner with dark brown skin, very short black hair, cream headband, orange shirt; big round clay head seen from the front, small dark eyes, WITHOUT mouth, WITHOUT eyebrows, WITHOUT hands (those are pictures of their own); shoulders end in a straight lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.cobbler",
+   "file": "assets/img/p-cobbler.png",
+   "size": [
+    340,
+    300
+   ],
+   "prompt": "Head and shoulders of an old cobbler, bald on top, round glasses, white beard, brown apron; big round clay head seen from the front, small dark eyes, WITHOUT mouth, WITHOUT eyebrows, WITHOUT hands (those are pictures of their own); shoulders end in a straight lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.choir",
+   "file": "assets/img/p-choir.png",
+   "size": [
+    340,
+    300
+   ],
+   "prompt": "Head and shoulders of a dignified choir leader with long grey hair, red bow, violet robe; big round clay head seen from the front, small dark eyes, WITHOUT mouth, WITHOUT eyebrows, WITHOUT hands (those are pictures of their own); shoulders end in a straight lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.hiccup",
+   "file": "assets/img/p-hiccup.png",
+   "size": [
+    340,
+    300
+   ],
+   "prompt": "Head and shoulders of a man with brown curls and a yellow sweater, a little embarrassed; big round clay head seen from the front, small dark eyes, WITHOUT mouth, WITHOUT eyebrows, WITHOUT hands (those are pictures of their own); shoulders end in a straight lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.watch",
+   "file": "assets/img/p-watch.png",
+   "size": [
+    340,
+    300
+   ],
+   "prompt": "Head and shoulders of a night watchman with a grey moustache, dark blue cap with a brass button, dark blue coat; big round clay head seen from the front, small dark eyes, WITHOUT mouth, WITHOUT eyebrows, WITHOUT hands (those are pictures of their own); shoulders end in a straight lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.brother",
+   "file": "assets/img/p-brother.png",
+   "size": [
+    340,
+    300
+   ],
+   "prompt": "Head and shoulders of a small boy with short black hair and a teal shirt, up to something; big round clay head seen from the front, small dark eyes, WITHOUT mouth, WITHOUT eyebrows, WITHOUT hands (those are pictures of their own); shoulders end in a straight lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.uncle",
+   "file": "assets/img/p-uncle.png",
+   "size": [
+    340,
+    300
+   ],
+   "prompt": "Head and shoulders of a slow kind uncle, bald on top, grey moustache, moss green cardigan; big round clay head seen from the front, small dark eyes, WITHOUT mouth, WITHOUT eyebrows, WITHOUT hands (those are pictures of their own); shoulders end in a straight lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.umbrella",
+   "file": "assets/img/p-umbrella.png",
+   "size": [
+    340,
+    300
+   ],
+   "prompt": "Head and shoulders of a woman with long black hair, a red hat with a cream ribbon, red coat; big round clay head seen from the front, small dark eyes, WITHOUT mouth, WITHOUT eyebrows, WITHOUT hands (those are pictures of their own); shoulders end in a straight lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.chess",
+   "file": "assets/img/p-chess.png",
+   "size": [
+    340,
+    300
+   ],
+   "prompt": "Head and shoulders of an old chess player with short white hair, glasses, a short grey beard, grey jacket; big round clay head seen from the front, small dark eyes, WITHOUT mouth, WITHOUT eyebrows, WITHOUT hands (those are pictures of their own); shoulders end in a straight lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.rope",
+   "file": "assets/img/p-rope.png",
+   "size": [
+    340,
+    300
+   ],
+   "prompt": "Head and shoulders of a girl of eight with two dark hair buns, yellow shirt; big round clay head seen from the front, small dark eyes, WITHOUT mouth, WITHOUT eyebrows, WITHOUT hands (those are pictures of their own); shoulders end in a straight lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.mate",
+   "file": "assets/img/p-mate.png",
+   "size": [
+    340,
+    300
+   ],
+   "prompt": "Head and shoulders of a boy of eight with brown curls and a sky-blue shirt; big round clay head seen from the front, small dark eyes, WITHOUT mouth, WITHOUT eyebrows, WITHOUT hands (those are pictures of their own); shoulders end in a straight lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.coach",
+   "file": "assets/img/p-coach.png",
+   "size": [
+    340,
+    300
+   ],
+   "prompt": "Head and shoulders of a gym teacher with stubble, cream headband, red track jacket; big round clay head seen from the front, small dark eyes, WITHOUT mouth, WITHOUT eyebrows, WITHOUT hands (those are pictures of their own); shoulders end in a straight lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.farmer",
+   "file": "assets/img/p-farmer.png",
+   "size": [
+    340,
+    300
+   ],
+   "prompt": "Head and shoulders of a greengrocer with brown skin, straw hat with a red ribbon, green shirt; big round clay head seen from the front, small dark eyes, WITHOUT mouth, WITHOUT eyebrows, WITHOUT hands (those are pictures of their own); shoulders end in a straight lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.driver",
+   "file": "assets/img/p-driver.png",
+   "size": [
+    340,
+    300
+   ],
+   "prompt": "Head and shoulders of a donkey driver with a brown moustache, straw hat, orange-brown shirt; big round clay head seen from the front, small dark eyes, WITHOUT mouth, WITHOUT eyebrows, WITHOUT hands (those are pictures of their own); shoulders end in a straight lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.donkey",
+   "file": "assets/img/p-donkey.png",
+   "size": [
+    340,
+    300
+   ],
+   "prompt": "Head and shoulders of a grey donkey with long ears, dark mane and a pale muzzle; big round clay head seen from the front, small dark eyes, WITHOUT mouth, WITHOUT eyebrows, WITHOUT hands (those are pictures of their own); shoulders end in a straight lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.boat",
+   "file": "assets/img/p-boat.png",
+   "size": [
+    340,
+    300
+   ],
+   "prompt": "Head and shoulders of an old boatman with dark skin, white beard, cream headband, sea-blue shirt; big round clay head seen from the front, small dark eyes, WITHOUT mouth, WITHOUT eyebrows, WITHOUT hands (those are pictures of their own); shoulders end in a straight lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.pianist",
+   "file": "assets/img/p-pianist.png",
+   "size": [
+    340,
+    300
+   ],
+   "prompt": "Head and shoulders of a pianist with long black hair, black dress, small red bow; big round clay head seen from the front, small dark eyes, WITHOUT mouth, WITHOUT eyebrows, WITHOUT hands (those are pictures of their own); shoulders end in a straight lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.tuner",
+   "file": "assets/img/p-tuner.png",
+   "size": [
+    340,
+    300
+   ],
+   "prompt": "Head and shoulders of a red-haired piano tuner with glasses, sea-green jacket; big round clay head seen from the front, small dark eyes, WITHOUT mouth, WITHOUT eyebrows, WITHOUT hands (those are pictures of their own); shoulders end in a straight lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.troupe",
+   "file": "assets/img/p-troupe.png",
+   "size": [
+    340,
+    300
+   ],
+   "prompt": "Head and shoulders of an actress with wine-red hair in a bun, tall violet hat; big round clay head seen from the front, small dark eyes, WITHOUT mouth, WITHOUT eyebrows, WITHOUT hands (those are pictures of their own); shoulders end in a straight lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.clown",
+   "file": "assets/img/p-clown.png",
+   "size": [
+    340,
+    300
+   ],
+   "prompt": "Head and shoulders of a clown with a white face, red curls, a big red nose, yellow costume; big round clay head seen from the front, small dark eyes, WITHOUT mouth, WITHOUT eyebrows, WITHOUT hands (those are pictures of their own); shoulders end in a straight lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.drum",
+   "file": "assets/img/p-drum.png",
+   "size": [
+    340,
+    300
+   ],
+   "prompt": "Head and shoulders of a drummer with dark skin, black curls, cream headband, orange shirt; big round clay head seen from the front, small dark eyes, WITHOUT mouth, WITHOUT eyebrows, WITHOUT hands (those are pictures of their own); shoulders end in a straight lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.typist",
+   "file": "assets/img/p-typist.png",
+   "size": [
+    340,
+    300
+   ],
+   "prompt": "Head and shoulders of a typist with brown hair in a bun, glasses, blue-violet blouse; big round clay head seen from the front, small dark eyes, WITHOUT mouth, WITHOUT eyebrows, WITHOUT hands (those are pictures of their own); shoulders end in a straight lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.cashier",
+   "file": "assets/img/p-cashier.png",
+   "size": [
+    340,
+    300
+   ],
+   "prompt": "Head and shoulders of a cashier with long black hair, pink cap, pink uniform; big round clay head seen from the front, small dark eyes, WITHOUT mouth, WITHOUT eyebrows, WITHOUT hands (those are pictures of their own); shoulders end in a straight lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.lotus",
+   "file": "assets/img/p-lotus.png",
+   "size": [
+    340,
+    300
+   ],
+   "prompt": "Head and shoulders of a lotus farmer with brown skin, straw hat, green jacket; big round clay head seen from the front, small dark eyes, WITHOUT mouth, WITHOUT eyebrows, WITHOUT hands (those are pictures of their own); shoulders end in a straight lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.rain",
+   "file": "assets/img/p-rain.png",
+   "size": [
+    340,
+    300
+   ],
+   "prompt": "Head and shoulders of a quiet pale person in a yellow raincoat with the hood up; big round clay head seen from the front, small dark eyes, WITHOUT mouth, WITHOUT eyebrows, WITHOUT hands (those are pictures of their own); shoulders end in a straight lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.dancer",
+   "file": "assets/img/p-dancer.png",
+   "size": [
+    340,
+    300
+   ],
+   "prompt": "Head and shoulders of a dancer with dark red hair in a bun, red dress, red bow; big round clay head seen from the front, small dark eyes, WITHOUT mouth, WITHOUT eyebrows, WITHOUT hands (those are pictures of their own); shoulders end in a straight lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.partner",
+   "file": "assets/img/p-partner.png",
+   "size": [
+    340,
+    300
+   ],
+   "prompt": "Head and shoulders of her dance partner, dark hair, moustache, navy jacket, red bow tie; big round clay head seen from the front, small dark eyes, WITHOUT mouth, WITHOUT eyebrows, WITHOUT hands (those are pictures of their own); shoulders end in a straight lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.carpenter",
+   "file": "assets/img/p-carpenter.png",
+   "size": [
+    340,
+    300
+   ],
+   "prompt": "Head and shoulders of a carpenter with short brown hair and beard, a pencil behind the ear; big round clay head seen from the front, small dark eyes, WITHOUT mouth, WITHOUT eyebrows, WITHOUT hands (those are pictures of their own); shoulders end in a straight lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.tofu",
+   "file": "assets/img/p-tofu.png",
+   "size": [
+    340,
+    300
+   ],
+   "prompt": "Head and shoulders of an old tofu maker with a white towel around the head, white work coat; big round clay head seen from the front, small dark eyes, WITHOUT mouth, WITHOUT eyebrows, WITHOUT hands (those are pictures of their own); shoulders end in a straight lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.host",
+   "file": "assets/img/p-host.png",
+   "size": [
+    340,
+    300
+   ],
+   "prompt": "Head and shoulders of a wedding host with black hair, wine-red jacket, red bow tie; big round clay head seen from the front, small dark eyes, WITHOUT mouth, WITHOUT eyebrows, WITHOUT hands (those are pictures of their own); shoulders end in a straight lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.tower",
+   "file": "assets/img/p-tower.png",
+   "size": [
+    340,
+    300
+   ],
+   "prompt": "Head and shoulders of a bell ringer with a grey-violet cap and a brown moustache; big round clay head seen from the front, small dark eyes, WITHOUT mouth, WITHOUT eyebrows, WITHOUT hands (those are pictures of their own); shoulders end in a straight lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.quarrel",
+   "file": "assets/img/p-quarrel.png",
+   "size": [
+    340,
+    300
+   ],
+   "prompt": "Head and shoulders of a woman with dark hair in a bun, orange-brown blouse, one eyebrow ready to rise; big round clay head seen from the front, small dark eyes, WITHOUT mouth, WITHOUT eyebrows, WITHOUT hands (those are pictures of their own); shoulders end in a straight lower edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "h.ding",
+   "file": "assets/img/h-ding.png",
+   "size": [
+    100,
+    88
+   ],
+   "prompt": "One small plump clay hand laid over an edge, seen from the front, four short fingers up, medium brown skin. All people with this skin use the same picture. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "h.pupil",
+   "file": "assets/img/h-pupil.png",
+   "size": [
+    100,
+    88
+   ],
+   "prompt": "One small plump clay hand laid over an edge, seen from the front, four short fingers up, light brown skin. All people with this skin use the same picture. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "h.post",
+   "file": "assets/img/h-post.png",
+   "size": [
+    100,
+    88
+   ],
+   "prompt": "One small plump clay hand laid over an edge, seen from the front, four short fingers up, light skin. All people with this skin use the same picture. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "h.twins",
+   "file": "assets/img/h-twins.png",
+   "size": [
+    100,
+    88
+   ],
+   "prompt": "One small plump clay hand laid over an edge, seen from the front, four short fingers up, very pale skin. All people with this skin use the same picture. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "h.runner",
+   "file": "assets/img/h-runner.png",
+   "size": [
+    100,
+    88
+   ],
+   "prompt": "One small plump clay hand laid over an edge, seen from the front, four short fingers up, dark brown skin. All people with this skin use the same picture. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "h.cat",
+   "file": "assets/img/h-cat.png",
+   "size": [
+    100,
+    88
+   ],
+   "prompt": "One small plump clay hand laid over an edge, seen from the front, four short fingers up, ginger cat paw instead of a skin. All people with this skin use the same picture. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "h.donkey",
+   "file": "assets/img/h-donkey.png",
+   "size": [
+    100,
+    88
+   ],
+   "prompt": "One small plump clay hand laid over an edge, seen from the front, four short fingers up, grey hoof instead of a skin. All people with this skin use the same picture. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "mouth",
+   "file": "assets/img/mouth.png",
+   "size": [
+    60,
+    52
+   ],
+   "prompt": "A small open singing mouth, dark red, tongue showing, of clay. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "smile",
+   "file": "assets/img/smile.png",
+   "size": [
+    60,
+    52
+   ],
+   "prompt": "A small closed smile, one dark red line, of clay. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "wry",
+   "file": "assets/img/wry.png",
+   "size": [
+    60,
+    52
+   ],
+   "prompt": "A small crooked doubtful mouth, one dark red line, of clay. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "brow",
+   "file": "assets/img/brow.png",
+   "size": [
+    48,
+    28
+   ],
+   "prompt": "One short dark eyebrow, thicker at the left end, of clay. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1672,
+    940
+   ],
+   "prompt": "Seen from slightly above: three guests lean on the counter of a night food stall and sing with open mouths, a red-haired girl with two buns, a very round ginger cat, an old boatman with a white beard. In front of them on a pale chopping board one white radish cut into four pieces, one long, two short, one long, a knife standing in the last cut, three rings of spring onion. Warm lamplight, dark street with soft coloured lights behind."
+  }
+ ]
+}

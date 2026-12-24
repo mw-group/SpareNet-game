@@ -1,0 +1,14 @@
+{
+ "en": { "goal": "A guest hums a tune. Cut a root into pieces as long as the notes, and the pan sings it back.",
+  "steps": ["Listen: some notes are long, some short. You may hear it again as often as you like.", "Cut the root on the board. A note twice as long wants a piece twice as long. There is no clock.", "Set the fire to the pace of the guest's foot and push everything into the pan. The fire runs from left to right and every piece hops when it gets there.", "Seven right pieces out of ten will do. Your tune and the guest's stand under each other, so you see where it went wrong.", "Later there is tofu for silence, carrots with a thick end that cooks slowly, lotus root that hops twice, and a second pan."],
+  "controls": [{ "input": "Drag on the board and lift the finger, or click", "does": "Cut there" }, { "input": "Tap or click right on a cut", "does": "Shave a slice off" }, { "input": "Tap the guest, or H (gamepad: Y)", "does": "Hear the tune again" }, { "input": "Turn the knob, mouse wheel, Q and E (LB, RB)", "does": "Fire" }, { "input": "Arrow keys and Space (left stick and A)", "does": "Move the knife and cut" }, { "input": "X, C, Enter (X, LT, RT)", "does": "Shave, swap the piece, into the pan" }, { "input": "Esc, P or Start", "does": "Pause" }],
+  "tips": ["Cut the root in the middle first, then each half. Mistakes then do not add up.", "A root cut a little large all over is still the same tune. Only the proportions count."] },
+ "ja": { "goal": "お客さんの歌を耳でおぼえて、音の長さのとおりに野菜を切ります。鍋に入れると、野菜がその歌をうたいます。",
+  "steps": ["まず聞きます。長い音と短い音があります。何度でも聞きなおせます。", "まな板の野菜を切ります。二倍長い音は、二倍長く。時間制限はありません。", "火をお客さんの足の拍子にあわせて、鍋へ。火は左から右へ走り、とどいたところから順にはねます。", "十のうち七つ合えば、できあがり。お客さんの歌と自分の歌が上下にならぶので、どこがずれたか分かります。", "先へすすむと、鳴らないとうふ、太いほうの火のとおりがおそいにんじん、一切れで二回はねるれんこん、ふたつめの鍋が出てきます。"],
+  "controls": [{ "input": "まな板の上で指をうごかして、はなす。またはクリック", "does": "そこを切る" }, { "input": "切り口をタップ、クリック", "does": "うすくけずる" }, { "input": "お客さんをタップ、H（ゲームパッドは Y）", "does": "もう一度きく" }, { "input": "つまみ、マウスホイール、Q と E（LB、RB）", "does": "火かげん" }, { "input": "矢印キーとスペース（左スティックと A）", "does": "包丁をうごかして切る" }, { "input": "X、C、Enter（X、LT、RT）", "does": "けずる、とりかえる、鍋へ" }, { "input": "Esc、P、Start ボタン", "does": "一時停止" }],
+  "tips": ["はじめに真ん中で切り、それから半分ずつ分けると、ずれがたまりません。", "ぜんぶ少し大きめでも、同じ歌です。大事なのは割合です。"] },
+ "zh": { "goal": "客人哼一句调子，你凭耳朵记住长短，把菜切成一样长的一段一段，下锅以后，整锅菜会把这句唱回来。",
+  "steps": ["先听：有的音长，有的音短。可以随便再听。", "在砧板上切。音长一倍，就切长一倍。没有时间限制。", "拧火，跟上客人的脚，然后下锅。火从左往右烧，烧到哪块，哪块就跳一下。", "十块里对七块就算做成。客人那句和你切的那句上下对着，哪里歪了一眼看得见。", "往后会有不出声的豆腐、粗头熟得慢的胡萝卜、一片响两下的莲藕，还有第二口锅。"],
+  "controls": [{ "input": "在砧板上拖动后抬手，或点击", "does": "在那里切一刀" }, { "input": "点在切口上", "does": "削掉一片" }, { "input": "点客人，或 H（手柄 Y）", "does": "再听一遍" }, { "input": "旋钮、滚轮、Q 和 E（LB、RB）", "does": "拧火" }, { "input": "方向键和空格（左摇杆和 A）", "does": "挪刀，切" }, { "input": "X、C、回车（X、LT、RT）", "does": "削一片、换一样菜、下锅" }, { "input": "Esc、P 或 Start", "does": "暂停" }],
+  "tips": ["先从中间切一刀，再各自分，错不会越堆越多。", "整根都切大一点，还是同一首歌，要紧的是比例。"] }
+}

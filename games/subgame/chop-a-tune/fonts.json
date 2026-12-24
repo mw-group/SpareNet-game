@@ -1,0 +1,5 @@
+{
+ "title": { "from": "mochiypop", "to": "fonts/title.ttf", "files": ["words.ts"] },
+ "title-zh": { "from": "zcoolkuaile", "to": "fonts/title-zh.ttf", "files": ["words.ts"] },
+ "text": { "from": "lxgwwenkai", "to": "fonts/text.ttf" }
+}

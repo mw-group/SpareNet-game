@@ -1,0 +1,187 @@
+{
+ "title": "Chop a Tune",
+ "zh": "切成一首歌",
+ "game": "You run a night food stall. A guest hums a short tune; you cut a radish into pieces as long as the notes, and when the pieces lie in the hot pan they hop one after the other and sing the tune back, right or crooked.",
+ "player": "Somebody without musical training, often on a phone in the evening. They have to remember how long the tones were, so nothing may lay another rhythm over them.",
+ "mood": "Warm, funny, quiet night street, clay.",
+ "music": [],
+ "effects": [
+  {
+   "name": "chop",
+   "seconds": 0.14,
+   "often": "every cut",
+   "what": "The knife goes through a crisp root and lands on a wooden board. Short, dry, satisfying; heard hundreds of times.",
+   "zh": "切一刀"
+  },
+  {
+   "name": "chop2",
+   "seconds": 0.14,
+   "often": "every second cut",
+   "what": "The same cut, a shade lower, so that two in a row do not sound copied.",
+   "zh": "切一刀，另一种"
+  },
+  {
+   "name": "peel",
+   "seconds": 0.12,
+   "often": "often",
+   "what": "A thin slice is shaved off.",
+   "zh": "削掉一片"
+  },
+  {
+   "name": "pop-r",
+   "seconds": 0.16,
+   "often": "every note",
+   "what": "A thick slice of radish hops in the hot pan: round and soft. No pitch of its own; a sung tone sounds with it.",
+   "zh": "萝卜跳一下"
+  },
+  {
+   "name": "pop-c",
+   "seconds": 0.12,
+   "often": "every note",
+   "what": "A slice of carrot hops: brighter, small.",
+   "zh": "胡萝卜跳一下"
+  },
+  {
+   "name": "pop-l",
+   "seconds": 0.1,
+   "often": "every note",
+   "what": "A slice of lotus root hops: dry, like small wood.",
+   "zh": "藕跳一下"
+  },
+  {
+   "name": "pop-t",
+   "seconds": 0.15,
+   "often": "often",
+   "what": "Tofu is swapped in: very soft, almost nothing.",
+   "zh": "豆腐"
+  },
+  {
+   "name": "foot",
+   "seconds": 0.09,
+   "often": "every beat",
+   "what": "The guest taps a foot under the counter. Quiet, it must not lead.",
+   "zh": "客人的脚"
+  },
+  {
+   "name": "spoon",
+   "seconds": 0.08,
+   "often": "often",
+   "what": "A wooden spoon knocks the beat on the edge of the board.",
+   "zh": "木勺敲拍子"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.07,
+   "often": "every press",
+   "what": "A button of soft clay is pressed.",
+   "zh": "按钮"
+  },
+  {
+   "name": "pour",
+   "seconds": 0.5,
+   "often": "every dish",
+   "what": "All pieces slide into the hot oil.",
+   "zh": "下锅"
+  },
+  {
+   "name": "good",
+   "seconds": 0.9,
+   "often": "often",
+   "what": "The guest nods: that was the tune. Pleased, not loud.",
+   "zh": "做成了"
+  },
+  {
+   "name": "best",
+   "seconds": 1.3,
+   "often": "sometimes",
+   "what": "Every note right. The same feeling, going on a little higher.",
+   "zh": "全对"
+  },
+  {
+   "name": "soso",
+   "seconds": 0.6,
+   "often": "sometimes",
+   "what": "Tasty, but another song. Kind and a little funny, never a punishment.",
+   "zh": "不是那首"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.35,
+   "often": "every dish",
+   "what": "A coin or two put on the counter.",
+   "zh": "收钱"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.6,
+   "often": "rarely",
+   "what": "A new tool is taken home.",
+   "zh": "买工具"
+  },
+  {
+   "name": "oil",
+   "seconds": 2,
+   "often": "loop",
+   "loop": true,
+   "what": "The quiet hiss of oil in a pan while it cooks. Must go round without a seam.",
+   "zh": "油声"
+  },
+  {
+   "name": "v-low",
+   "seconds": 1,
+   "often": "loop",
+   "loop": true,
+   "what": "One held hummed tone of a low friendly voice, exactly 220 Hz, even, without swell, without a seam. The game changes its pitch by speed.",
+   "zh": "低嗓子哼一个音"
+  },
+  {
+   "name": "v-mid",
+   "seconds": 1,
+   "often": "loop",
+   "loop": true,
+   "what": "The same from a middle voice, exactly 220 Hz.",
+   "zh": "中嗓子"
+  },
+  {
+   "name": "v-high",
+   "seconds": 1,
+   "often": "loop",
+   "loop": true,
+   "what": "The same from a high young voice, exactly 220 Hz.",
+   "zh": "高嗓子"
+  },
+  {
+   "name": "v-cat",
+   "seconds": 1,
+   "often": "loop",
+   "loop": true,
+   "what": "The same from a cat that sings, exactly 220 Hz, a little nasal.",
+   "zh": "猫"
+  },
+  {
+   "name": "s-r",
+   "seconds": 1,
+   "often": "loop",
+   "loop": true,
+   "what": "What a slice of radish sings in the pan: a soft round held tone with a trace of sizzle, exactly 220 Hz, no seam.",
+   "zh": "萝卜唱"
+  },
+  {
+   "name": "s-c",
+   "seconds": 1,
+   "often": "loop",
+   "loop": true,
+   "what": "What a slice of carrot sings: brighter, exactly 220 Hz, no seam.",
+   "zh": "胡萝卜唱"
+  },
+  {
+   "name": "s-l",
+   "seconds": 1,
+   "often": "loop",
+   "loop": true,
+   "what": "What a slice of lotus root sings: hollow like wood, exactly 220 Hz, no seam.",
+   "zh": "藕唱"
+  }
+ ],
+ "note": "No music on purpose. The held tones are computed now (sound/make.py); replacements must keep 220 Hz exactly and go round without a click, or every tune is out of tune."
+}
