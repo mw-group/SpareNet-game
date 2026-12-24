@@ -1,0 +1,145 @@
+{
+ "title": "Fewer Roads, Please",
+ "zh": "越修越堵",
+ "game": "A calm puzzle about a town whose mayor keeps opening new roads, after which everybody gets home later. The player closes one or two roads with a barrier and watches for eight seconds how the cars spread anew. 24 maps, dry humour.",
+ "player": "Someone who likes to think for a few minutes at a time. Nothing hurries.",
+ "mood": "A small town at going-home time, sunny, a little silly, never hectic. The jam is heard as horns; the reward is that they fall silent.",
+ "music": [
+  {
+   "name": "town",
+   "seconds": 90,
+   "what": "Everything, again and again: a small town at five in the afternoon, strolling pace, light and humorous, room for the horns on top. After an hour it must still not annoy.",
+   "zh": "回家路上"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "very often",
+   "what": "A button on a wooden desk is pressed.",
+   "count": 1,
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.3,
+   "often": "now and then",
+   "what": "It does not work: no more signs, or a crowd would be stranded. Friendly, not a buzzer.",
+   "count": 1,
+   "zh": "不行"
+  },
+  {
+   "name": "sign",
+   "seconds": 0.4,
+   "often": "very often",
+   "what": "A wooden barrier is set down on the road.",
+   "count": 2,
+   "zh": "立牌子"
+  },
+  {
+   "name": "unsign",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "The barrier is picked up again, or a bit of chalk on paper.",
+   "count": 1,
+   "zh": "拿走牌子"
+  },
+  {
+   "name": "snip",
+   "seconds": 0.5,
+   "often": "once a day",
+   "what": "Big scissors cut a satin ribbon; also: a new day begins.",
+   "count": 1,
+   "zh": "剪彩"
+  },
+  {
+   "name": "page",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "A newspaper page is turned.",
+   "count": 2,
+   "zh": "翻报纸"
+  },
+  {
+   "name": "star",
+   "seconds": 0.8,
+   "often": "once a map",
+   "what": "The player found it without help.",
+   "count": 1,
+   "zh": "得星"
+  },
+  {
+   "name": "win",
+   "seconds": 2.5,
+   "often": "once a map",
+   "what": "The whole town is home in time. The jam dissolves, relief.",
+   "count": 1,
+   "zh": "过关"
+  },
+  {
+   "name": "horn",
+   "seconds": 0.4,
+   "often": "very often, softly",
+   "what": "A small friendly car horn, tired rather than angry. Quarters 1 and 2.",
+   "count": 2,
+   "zh": "小车喇叭"
+  },
+  {
+   "name": "quack",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "A horn like a duck, for the market.",
+   "count": 2,
+   "zh": "鸭子喇叭"
+  },
+  {
+   "name": "signal",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "A short railway signal, for the station quarter.",
+   "count": 2,
+   "zh": "铁路信号"
+  },
+  {
+   "name": "bell",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "A school or bicycle bell, for the school quarter.",
+   "count": 2,
+   "zh": "铃"
+  },
+  {
+   "name": "squeak",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "A rubber toy horn, for the hot springs.",
+   "count": 2,
+   "zh": "橡皮喇叭"
+  },
+  {
+   "name": "ferry",
+   "seconds": 0.9,
+   "often": "now and then",
+   "what": "The deep horn of a small ferry, for the harbour.",
+   "count": 1,
+   "zh": "渡轮"
+  },
+  {
+   "name": "whistle",
+   "seconds": 0.5,
+   "often": "now and then",
+   "what": "A traffic policeman's whistle far away.",
+   "count": 1,
+   "zh": "哨子"
+  },
+  {
+   "name": "boing",
+   "seconds": 0.4,
+   "often": "seldom",
+   "what": "A worn-out horn with a spring, for the new town.",
+   "count": 1,
+   "zh": "弹簧喇叭"
+  }
+ ]
+}

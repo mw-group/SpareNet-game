@@ -1,0 +1,71 @@
+{
+  "en": {
+    "goal": "Close one or two roads so that everybody gets home as quickly as last year.",
+    "steps": [
+      "Every car takes the road that is quickest for itself, until nobody gains by changing.",
+      "Thin roads slow down with every car, broad ones never do. Red means slow.",
+      "Tap a road to put up a sign, tap it again to take the sign back. Then try it for a day.",
+      "When the average reaches the green part of the scale, the horns fall silent and the map is done."
+    ],
+    "controls": [
+      { "input": "Tap or click a road", "does": "Put up or take back a sign" },
+      { "input": "Hold a road, or rest the mouse on it", "does": "Cars and minutes on it" },
+      { "input": "Arrow keys, Space", "does": "Choose a road, close or open it" },
+      { "input": "Enter", "does": "Try it for a day; again: hurry" },
+      { "input": "Tab or V", "does": "Show who drives where" },
+      { "input": "Gamepad: stick, A, X, Y, B", "does": "Choose, sign, try, look, menu" }
+    ],
+    "tips": [
+      "The fullest road is not always the one to close. Ask who has no business being there.",
+      "Two shortcuts can stand in for each other. Then one sign changes nothing and two change everything.",
+      "A wrong try costs only a day. On the fourth morning an old driver says what he thinks.",
+      "A star means that you found it before he spoke."
+    ]
+  },
+  "ja": {
+    "goal": "道を一本か二本閉めて、みんなが去年と同じくらい早く帰れるようにします。",
+    "steps": [
+      "どの車も、自分に一番速い道をえらびます。だれも変えても得をしなくなるまで動きます。",
+      "細い道は車がふえると遅くなり、広い道はいつでも同じ。赤い道ほど遅い道です。",
+      "道にふれると通行止めの札が立ち、もう一度ふれると取りもどせます。それから一日ためします。",
+      "平均の時間が目盛りの緑に入ると、クラクションがやんで、その地図は解決です。"
+    ],
+    "controls": [
+      { "input": "道をタップ、クリック", "does": "札を立てる、取りもどす" },
+      { "input": "道を長押し、マウスを重ねる", "does": "車の数と分数を見る" },
+      { "input": "矢印キー、スペース", "does": "道をえらんで、閉める・開ける" },
+      { "input": "Enter", "does": "一日ためす。もう一度で早送り" },
+      { "input": "Tab または V", "does": "だれがどこを通るか見る" },
+      { "input": "ゲームパッド：スティック、A、X、Y、B", "does": "えらぶ、札、ためす、見る、メニュー" }
+    ],
+    "tips": [
+      "一番こんでいる道が、閉めるべき道とはかぎりません。そこにいなくていい車はどれでしょう。",
+      "近道が二本あって、たがいの代わりをしていることも。札一枚では変わらず、二枚で大きく変わります。",
+      "まちがえても一日すぎるだけ。四日目の朝、古株の運転手がひとこと教えてくれます。",
+      "その前に見つけると、星がつきます。"
+    ]
+  },
+  "zh": {
+    "goal": "封掉一两条路，让大家回家跟去年一样快。",
+    "steps": [
+      "每辆车都挑对自己最快的路，直到谁换路都占不到便宜。",
+      "细的路，车越多越慢；宽的路，再多车也一样。越红越慢。",
+      "点一条路，立上封路牌；再点一下，拿回来。然后试一天。",
+      "平均时间落进标尺的绿色里，喇叭就停了，这张图就过了。"
+    ],
+    "controls": [
+      { "input": "点一条路", "does": "立牌子，或者拿回来" },
+      { "input": "按住一条路，或者把鼠标停在上面", "does": "看有几份车、走几分钟" },
+      { "input": "方向键、空格", "does": "选一条路，封上或打开" },
+      { "input": "回车", "does": "试一天；再按一下快一点" },
+      { "input": "Tab 或 V", "does": "看哪拨车走哪儿" },
+      { "input": "手柄：摇杆、A、X、Y、B", "does": "选、立牌、试、看、菜单" }
+    ],
+    "tips": [
+      "最挤的那条，不一定是该封的那条。想想谁不该在那条路上。",
+      "有时两条近路互相顶替：封一条没变化，两条一起封就不一样了。",
+      "试错了只是过了一天。第四天早上，老司机会说一句。",
+      "在他开口以前找到，就有一颗星。"
+    ]
+  }
+}

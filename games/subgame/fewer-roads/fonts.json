@@ -1,0 +1,14 @@
+{
+  "sign-ja": {
+    "from": "rocknroll",
+    "to": "sign-ja.ttf"
+  },
+  "sign-zh": {
+    "from": "zcoolkuaile",
+    "to": "sign-zh.ttf"
+  },
+  "body": {
+    "from": "lxgwwenkai",
+    "to": "body.ttf"
+  }
+}
