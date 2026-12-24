@@ -1,0 +1,8 @@
+{
+  "sign-ja": { "from": "mochiypop", "to": "fonts/sign-ja.ttf", "files": ["words.ts", "pages.ts"] },
+  "body-ja": { "from": "rocknroll", "to": "fonts/body-ja.ttf", "files": ["words.ts", "pages.ts"] },
+  "body-en": { "from": "fredoka", "to": "fonts/body-en.ttf", "files": [], "weight": 600, "extra": "·×…" },
+  "sign-zh": { "from": "zcoolkuaile", "to": "fonts/sign-zh.ttf", "files": ["words.ts", "pages.ts"] },
+  "body-zh": { "from": "notosanssc", "to": "fonts/body-zh.ttf", "files": ["words.ts", "pages.ts"], "weight": 700 },
+  "num": { "from": "bangers", "to": "fonts/num.ttf", "files": [], "extra": "×+/;" }
+}

@@ -1,0 +1,1107 @@
+{
+ "style": "A loud old printed comic: flat inks without gradients, one thick even dark blue outline (#1d2150) round every shape, a corner of printed dots as the only shade, small white highlights. Colours: bubblegum pink (#ff8fb0), mint (#6fd3bd), lemon (#ffd52e), tomato (#ee3f34), sky blue (#4aa8f0), leaf green (#4fb457), grape (#8a5bd1), cream (#fffbe8). Simple round shapes, funny faces, front view. A shared kitchen at night. Original design, no logos, no writing.",
+ "items": [
+  {
+   "name": "room0",
+   "file": "assets/art/room0.png",
+   "size": "1280x720",
+   "prompt": "The kitchen, straight from the front: pink wall, a row of tiles, a window with night sky, a shelf with jars, in the lower two fifths a long table with a mint striped oilcloth and a cream front edge exactly at 58 % of the height. The middle stays empty for the jar."
+  },
+  {
+   "name": "room1",
+   "file": "assets/art/room1.png",
+   "size": "1280x720",
+   "prompt": "The same kitchen, orange wall, blue oilcloth.",
+   "ref": "room0",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "room2",
+   "file": "assets/art/room2.png",
+   "size": "1280x720",
+   "prompt": "The same kitchen, violet wall, orange oilcloth.",
+   "ref": "room0",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "tim",
+   "file": "assets/art/tim.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): a timid thin young man with ginger hair and round glasses, sky blue jumper. Calm, waits, looks at the jar.",
+   "align": "bottom"
+  },
+  {
+   "name": "tim_tell",
+   "file": "assets/art/tim_tell.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): a timid thin young man with ginger hair and round glasses, sky blue jumper. sweats, wobbly mouth, drops fly off.",
+   "ref": "tim",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "bottom"
+  },
+  {
+   "name": "tim_sigh",
+   "file": "assets/art/tim_sigh.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): a timid thin young man with ginger hair and round glasses, sky blue jumper. Sighs, eyes nearly shut, a little cloud of breath.",
+   "ref": "tim",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "bottom"
+  },
+  {
+   "name": "tim_glad",
+   "file": "assets/art/tim_glad.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): a timid thin young man with ginger hair and round glasses, sky blue jumper. Laughs with closed eyes.",
+   "ref": "tim",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "bottom"
+  },
+  {
+   "name": "arm_tim",
+   "file": "assets/art/arm_tim.png",
+   "size": "200x300",
+   "prompt": "An arm that comes from above over the edge of the table, cream cuff, the closed hand presses down at the bottom. It belongs to a timid thin young man with ginger hair and round glasses, sky blue jumper: same skin, same sleeve.",
+   "align": "top"
+  },
+  {
+   "name": "bro",
+   "file": "assets/art/bro.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): his small brother with a lemon yellow bobble-less cap with red band, green jumper. Calm, waits, looks at the jar.",
+   "align": "bottom"
+  },
+  {
+   "name": "bro_tell",
+   "file": "assets/art/bro_tell.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): his small brother with a lemon yellow bobble-less cap with red band, green jumper. sweats, wobbly mouth.",
+   "ref": "bro",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "bottom"
+  },
+  {
+   "name": "bro_sigh",
+   "file": "assets/art/bro_sigh.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): his small brother with a lemon yellow bobble-less cap with red band, green jumper. Sighs, eyes nearly shut, a little cloud of breath.",
+   "ref": "bro",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "bottom"
+  },
+  {
+   "name": "bro_glad",
+   "file": "assets/art/bro_glad.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): his small brother with a lemon yellow bobble-less cap with red band, green jumper. Laughs with closed eyes.",
+   "ref": "bro",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "bottom"
+  },
+  {
+   "name": "arm_bro",
+   "file": "assets/art/arm_bro.png",
+   "size": "200x300",
+   "prompt": "An arm that comes from above over the edge of the table, cream cuff, the closed hand presses down at the bottom. It belongs to his small brother with a lemon yellow bobble-less cap with red band, green jumper: same skin, same sleeve.",
+   "ref": "arm_tim",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "top"
+  },
+  {
+   "name": "zhou",
+   "file": "assets/art/zhou.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): an elderly bald man with a big grey moustache, orange jumper. Calm, waits, looks at the jar.",
+   "align": "bottom"
+  },
+  {
+   "name": "zhou_tell",
+   "file": "assets/art/zhou_tell.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): an elderly bald man with a big grey moustache, orange jumper. strokes his moustache with one hand, looks aside.",
+   "ref": "zhou",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "bottom"
+  },
+  {
+   "name": "zhou_sigh",
+   "file": "assets/art/zhou_sigh.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): an elderly bald man with a big grey moustache, orange jumper. Sighs, eyes nearly shut, a little cloud of breath.",
+   "ref": "zhou",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "bottom"
+  },
+  {
+   "name": "zhou_glad",
+   "file": "assets/art/zhou_glad.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): an elderly bald man with a big grey moustache, orange jumper. Laughs with closed eyes.",
+   "ref": "zhou",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "bottom"
+  },
+  {
+   "name": "arm_zhou",
+   "file": "assets/art/arm_zhou.png",
+   "size": "200x300",
+   "prompt": "An arm that comes from above over the edge of the table, cream cuff, the closed hand presses down at the bottom. It belongs to an elderly bald man with a big grey moustache, orange jumper: same skin, same sleeve.",
+   "ref": "arm_tim",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "top"
+  },
+  {
+   "name": "min",
+   "file": "assets/art/min.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): a dreamy young woman with long straight dark hair, violet top. Calm, waits, looks at the jar.",
+   "align": "bottom"
+  },
+  {
+   "name": "min_tell",
+   "file": "assets/art/min_tell.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): a dreamy young woman with long straight dark hair, violet top. looks up at the ceiling, small round mouth.",
+   "ref": "min",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "bottom"
+  },
+  {
+   "name": "min_sigh",
+   "file": "assets/art/min_sigh.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): a dreamy young woman with long straight dark hair, violet top. Sighs, eyes nearly shut, a little cloud of breath.",
+   "ref": "min",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "bottom"
+  },
+  {
+   "name": "min_glad",
+   "file": "assets/art/min_glad.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): a dreamy young woman with long straight dark hair, violet top. Laughs with closed eyes.",
+   "ref": "min",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "bottom"
+  },
+  {
+   "name": "arm_min",
+   "file": "assets/art/arm_min.png",
+   "size": "200x300",
+   "prompt": "An arm that comes from above over the edge of the table, cream cuff, the closed hand presses down at the bottom. It belongs to a dreamy young woman with long straight dark hair, violet top: same skin, same sleeve.",
+   "ref": "arm_tim",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "top"
+  },
+  {
+   "name": "yue",
+   "file": "assets/art/yue.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): a cheerful girl with two raspberry red buns, mint top. Calm, waits, looks at the jar.",
+   "align": "bottom"
+  },
+  {
+   "name": "yue_tell",
+   "file": "assets/art/yue_tell.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): a cheerful girl with two raspberry red buns, mint top. eyes shut, sniffs something delicious.",
+   "ref": "yue",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "bottom"
+  },
+  {
+   "name": "yue_sigh",
+   "file": "assets/art/yue_sigh.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): a cheerful girl with two raspberry red buns, mint top. Sighs, eyes nearly shut, a little cloud of breath.",
+   "ref": "yue",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "bottom"
+  },
+  {
+   "name": "yue_glad",
+   "file": "assets/art/yue_glad.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): a cheerful girl with two raspberry red buns, mint top. Laughs with closed eyes.",
+   "ref": "yue",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "bottom"
+  },
+  {
+   "name": "arm_yue",
+   "file": "assets/art/arm_yue.png",
+   "size": "200x300",
+   "prompt": "An arm that comes from above over the edge of the table, cream cuff, the closed hand presses down at the bottom. It belongs to a cheerful girl with two raspberry red buns, mint top: same skin, same sleeve.",
+   "ref": "arm_tim",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "top"
+  },
+  {
+   "name": "qiao",
+   "file": "assets/art/qiao.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): a clever woman with a dark bun and glasses, red top. Calm, waits, looks at the jar.",
+   "align": "bottom"
+  },
+  {
+   "name": "qiao_tell",
+   "file": "assets/art/qiao_tell.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): a clever woman with a dark bun and glasses, red top. counts on three raised fingers, looks aside.",
+   "ref": "qiao",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "bottom"
+  },
+  {
+   "name": "qiao_sigh",
+   "file": "assets/art/qiao_sigh.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): a clever woman with a dark bun and glasses, red top. Sighs, eyes nearly shut, a little cloud of breath.",
+   "ref": "qiao",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "bottom"
+  },
+  {
+   "name": "qiao_glad",
+   "file": "assets/art/qiao_glad.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): a clever woman with a dark bun and glasses, red top. Laughs with closed eyes.",
+   "ref": "qiao",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "bottom"
+  },
+  {
+   "name": "arm_qiao",
+   "file": "assets/art/arm_qiao.png",
+   "size": "200x300",
+   "prompt": "An arm that comes from above over the edge of the table, cream cuff, the closed hand presses down at the bottom. It belongs to a clever woman with a dark bun and glasses, red top: same skin, same sleeve.",
+   "ref": "arm_tim",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "top"
+  },
+  {
+   "name": "sis",
+   "file": "assets/art/sis.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): her younger sister with a dark side ponytail, yellow top. Calm, waits, looks at the jar.",
+   "align": "bottom"
+  },
+  {
+   "name": "sis_tell",
+   "file": "assets/art/sis_tell.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): her younger sister with a dark side ponytail, yellow top. counts on three raised fingers.",
+   "ref": "sis",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "bottom"
+  },
+  {
+   "name": "sis_sigh",
+   "file": "assets/art/sis_sigh.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): her younger sister with a dark side ponytail, yellow top. Sighs, eyes nearly shut, a little cloud of breath.",
+   "ref": "sis",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "bottom"
+  },
+  {
+   "name": "sis_glad",
+   "file": "assets/art/sis_glad.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): her younger sister with a dark side ponytail, yellow top. Laughs with closed eyes.",
+   "ref": "sis",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "bottom"
+  },
+  {
+   "name": "arm_sis",
+   "file": "assets/art/arm_sis.png",
+   "size": "200x300",
+   "prompt": "An arm that comes from above over the edge of the table, cream cuff, the closed hand presses down at the bottom. It belongs to her younger sister with a dark side ponytail, yellow top: same skin, same sleeve.",
+   "ref": "arm_tim",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "top"
+  },
+  {
+   "name": "stone",
+   "file": "assets/art/stone.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): a broad man with grey crew cut and heavy eyebrows, closed eyes, grey top, moves as little as a rock. Calm, waits, looks at the jar.",
+   "align": "bottom"
+  },
+  {
+   "name": "stone_sigh",
+   "file": "assets/art/stone_sigh.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): a broad man with grey crew cut and heavy eyebrows, closed eyes, grey top, moves as little as a rock. Sighs, eyes nearly shut, a little cloud of breath.",
+   "ref": "stone",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "bottom"
+  },
+  {
+   "name": "stone_glad",
+   "file": "assets/art/stone_glad.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): a broad man with grey crew cut and heavy eyebrows, closed eyes, grey top, moves as little as a rock. Laughs with closed eyes.",
+   "ref": "stone",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "bottom"
+  },
+  {
+   "name": "arm_stone",
+   "file": "assets/art/arm_stone.png",
+   "size": "200x300",
+   "prompt": "An arm that comes from above over the edge of the table, cream cuff, the closed hand presses down at the bottom. It belongs to a broad man with grey crew cut and heavy eyebrows, closed eyes, grey top, moves as little as a rock: same skin, same sleeve.",
+   "ref": "arm_tim",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "top"
+  },
+  {
+   "name": "lord",
+   "file": "assets/art/lord.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): the landlord with top hat, monocle and white moustache, dark blue coat. Calm, waits, looks at the jar.",
+   "align": "bottom"
+  },
+  {
+   "name": "lord_tell",
+   "file": "assets/art/lord_tell.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): the landlord with top hat, monocle and white moustache, dark blue coat. looks aside through the monocle.",
+   "ref": "lord",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "bottom"
+  },
+  {
+   "name": "lord_sigh",
+   "file": "assets/art/lord_sigh.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): the landlord with top hat, monocle and white moustache, dark blue coat. Sighs, eyes nearly shut, a little cloud of breath.",
+   "ref": "lord",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "bottom"
+  },
+  {
+   "name": "lord_glad",
+   "file": "assets/art/lord_glad.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): the landlord with top hat, monocle and white moustache, dark blue coat. Laughs with closed eyes.",
+   "ref": "lord",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "bottom"
+  },
+  {
+   "name": "arm_lord",
+   "file": "assets/art/arm_lord.png",
+   "size": "200x300",
+   "prompt": "An arm that comes from above over the edge of the table, cream cuff, the closed hand presses down at the bottom. It belongs to the landlord with top hat, monocle and white moustache, dark blue coat: same skin, same sleeve.",
+   "ref": "arm_tim",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "top"
+  },
+  {
+   "name": "p0",
+   "file": "assets/art/p0.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): player one, a child with a brown side bun, red top. Calm, waits, looks at the jar.",
+   "align": "bottom"
+  },
+  {
+   "name": "p0_sigh",
+   "file": "assets/art/p0_sigh.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): player one, a child with a brown side bun, red top. Sighs, eyes nearly shut, a little cloud of breath.",
+   "ref": "p0",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "bottom"
+  },
+  {
+   "name": "p0_glad",
+   "file": "assets/art/p0_glad.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): player one, a child with a brown side bun, red top. Laughs with closed eyes.",
+   "ref": "p0",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "bottom"
+  },
+  {
+   "name": "arm_p0",
+   "file": "assets/art/arm_p0.png",
+   "size": "200x300",
+   "prompt": "An arm that comes from above over the edge of the table, cream cuff, the closed hand presses down at the bottom. It belongs to player one, a child with a brown side bun, red top: same skin, same sleeve.",
+   "ref": "arm_tim",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "top"
+  },
+  {
+   "name": "p1",
+   "file": "assets/art/p1.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): player two, a child with black curly hair, blue top. Calm, waits, looks at the jar.",
+   "align": "bottom"
+  },
+  {
+   "name": "p1_sigh",
+   "file": "assets/art/p1_sigh.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): player two, a child with black curly hair, blue top. Sighs, eyes nearly shut, a little cloud of breath.",
+   "ref": "p1",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "bottom"
+  },
+  {
+   "name": "p1_glad",
+   "file": "assets/art/p1_glad.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): player two, a child with black curly hair, blue top. Laughs with closed eyes.",
+   "ref": "p1",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "bottom"
+  },
+  {
+   "name": "arm_p1",
+   "file": "assets/art/arm_p1.png",
+   "size": "200x300",
+   "prompt": "An arm that comes from above over the edge of the table, cream cuff, the closed hand presses down at the bottom. It belongs to player two, a child with black curly hair, blue top: same skin, same sleeve.",
+   "ref": "arm_tim",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "top"
+  },
+  {
+   "name": "p2",
+   "file": "assets/art/p2.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): player three, a child with blond pigtails, yellow top. Calm, waits, looks at the jar.",
+   "align": "bottom"
+  },
+  {
+   "name": "p2_sigh",
+   "file": "assets/art/p2_sigh.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): player three, a child with blond pigtails, yellow top. Sighs, eyes nearly shut, a little cloud of breath.",
+   "ref": "p2",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "bottom"
+  },
+  {
+   "name": "p2_glad",
+   "file": "assets/art/p2_glad.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): player three, a child with blond pigtails, yellow top. Laughs with closed eyes.",
+   "ref": "p2",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "bottom"
+  },
+  {
+   "name": "arm_p2",
+   "file": "assets/art/arm_p2.png",
+   "size": "200x300",
+   "prompt": "An arm that comes from above over the edge of the table, cream cuff, the closed hand presses down at the bottom. It belongs to player three, a child with blond pigtails, yellow top: same skin, same sleeve.",
+   "ref": "arm_tim",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "top"
+  },
+  {
+   "name": "p3",
+   "file": "assets/art/p3.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): player four, a child with a green cap, green top. Calm, waits, looks at the jar.",
+   "align": "bottom"
+  },
+  {
+   "name": "p3_sigh",
+   "file": "assets/art/p3_sigh.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): player four, a child with a green cap, green top. Sighs, eyes nearly shut, a little cloud of breath.",
+   "ref": "p3",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "bottom"
+  },
+  {
+   "name": "p3_glad",
+   "file": "assets/art/p3_glad.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): player four, a child with a green cap, green top. Laughs with closed eyes.",
+   "ref": "p3",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "bottom"
+  },
+  {
+   "name": "arm_p3",
+   "file": "assets/art/arm_p3.png",
+   "size": "200x300",
+   "prompt": "An arm that comes from above over the edge of the table, cream cuff, the closed hand presses down at the bottom. It belongs to player four, a child with a green cap, green top: same skin, same sleeve.",
+   "ref": "arm_tim",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "top"
+  },
+  {
+   "name": "p4",
+   "file": "assets/art/p4.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): player five, a child with a dark top knot and orange headband, violet top. Calm, waits, looks at the jar.",
+   "align": "bottom"
+  },
+  {
+   "name": "p4_sigh",
+   "file": "assets/art/p4_sigh.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): player five, a child with a dark top knot and orange headband, violet top. Sighs, eyes nearly shut, a little cloud of breath.",
+   "ref": "p4",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "bottom"
+  },
+  {
+   "name": "p4_glad",
+   "file": "assets/art/p4_glad.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): player five, a child with a dark top knot and orange headband, violet top. Laughs with closed eyes.",
+   "ref": "p4",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "bottom"
+  },
+  {
+   "name": "arm_p4",
+   "file": "assets/art/arm_p4.png",
+   "size": "200x300",
+   "prompt": "An arm that comes from above over the edge of the table, cream cuff, the closed hand presses down at the bottom. It belongs to player five, a child with a dark top knot and orange headband, violet top: same skin, same sleeve.",
+   "ref": "arm_tim",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "top"
+  },
+  {
+   "name": "p5",
+   "file": "assets/art/p5.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): player six, a child with wild pale hair, orange top. Calm, waits, looks at the jar.",
+   "align": "bottom"
+  },
+  {
+   "name": "p5_sigh",
+   "file": "assets/art/p5_sigh.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): player six, a child with wild pale hair, orange top. Sighs, eyes nearly shut, a little cloud of breath.",
+   "ref": "p5",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "bottom"
+  },
+  {
+   "name": "p5_glad",
+   "file": "assets/art/p5_glad.png",
+   "size": "440x520",
+   "prompt": "Head and shoulders from the front, no arms, cut straight at the lower edge (the table hides the rest): player six, a child with wild pale hair, orange top. Laughs with closed eyes.",
+   "ref": "p5",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "bottom"
+  },
+  {
+   "name": "arm_p5",
+   "file": "assets/art/arm_p5.png",
+   "size": "200x300",
+   "prompt": "An arm that comes from above over the edge of the table, cream cuff, the closed hand presses down at the bottom. It belongs to player six, a child with wild pale hair, orange top: same skin, same sleeve.",
+   "ref": "arm_tim",
+   "refUse": "same thing, same size and place in the picture, only the named change",
+   "align": "top"
+  },
+  {
+   "name": "mine",
+   "file": "assets/art/mine.png",
+   "size": "520x640",
+   "prompt": "The own arm seen from above and behind: red sleeve, cream cuff, open hand with spread fingers pressing down."
+  },
+  {
+   "name": "pad0",
+   "file": "assets/art/pad0.png",
+   "size": "300x168",
+   "prompt": "A flat round tomato red push button on the table, up."
+  },
+  {
+   "name": "pad0_on",
+   "file": "assets/art/pad0_on.png",
+   "size": "300x168",
+   "prompt": "A flat round tomato red push button on the table, pressed down.",
+   "ref": "pad0",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "pad1",
+   "file": "assets/art/pad1.png",
+   "size": "300x168",
+   "prompt": "A flat round sky blue push button on the table, up.",
+   "ref": "pad0",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "pad1_on",
+   "file": "assets/art/pad1_on.png",
+   "size": "300x168",
+   "prompt": "A flat round sky blue push button on the table, pressed down.",
+   "ref": "pad1",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "pad2",
+   "file": "assets/art/pad2.png",
+   "size": "300x168",
+   "prompt": "A flat round lemon yellow push button on the table, up.",
+   "ref": "pad0",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "pad2_on",
+   "file": "assets/art/pad2_on.png",
+   "size": "300x168",
+   "prompt": "A flat round lemon yellow push button on the table, pressed down.",
+   "ref": "pad2",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "pad3",
+   "file": "assets/art/pad3.png",
+   "size": "300x168",
+   "prompt": "A flat round leaf green push button on the table, up.",
+   "ref": "pad0",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "pad3_on",
+   "file": "assets/art/pad3_on.png",
+   "size": "300x168",
+   "prompt": "A flat round leaf green push button on the table, pressed down.",
+   "ref": "pad3",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "pad4",
+   "file": "assets/art/pad4.png",
+   "size": "300x168",
+   "prompt": "A flat round grape violet push button on the table, up.",
+   "ref": "pad0",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "pad4_on",
+   "file": "assets/art/pad4_on.png",
+   "size": "300x168",
+   "prompt": "A flat round grape violet push button on the table, pressed down.",
+   "ref": "pad4",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "pad5",
+   "file": "assets/art/pad5.png",
+   "size": "300x168",
+   "prompt": "A flat round orange push button on the table, up.",
+   "ref": "pad0",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "pad5_on",
+   "file": "assets/art/pad5_on.png",
+   "size": "300x168",
+   "prompt": "A flat round orange push button on the table, pressed down.",
+   "ref": "pad5",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "jar_back",
+   "file": "assets/art/jar_back.png",
+   "size": "620x720",
+   "prompt": "The inside of a big glass jar, pale blue, half see-through, with a soft shadow below. Candies lie before it."
+  },
+  {
+   "name": "jar",
+   "file": "assets/art/jar.png",
+   "size": "620x720",
+   "prompt": "The outline and the highlights of the same jar with a pale blue screw rim, empty and see-through inside: lies over the candies.",
+   "ref": "jar_back",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "candy0",
+   "file": "assets/art/candy0.png",
+   "size": "160x108",
+   "prompt": "A round striped candy in twisted wrapping, red and cream."
+  },
+  {
+   "name": "candy1",
+   "file": "assets/art/candy1.png",
+   "size": "160x108",
+   "prompt": "A round striped candy in twisted wrapping, yellow and cream.",
+   "ref": "candy0",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "candy2",
+   "file": "assets/art/candy2.png",
+   "size": "160x108",
+   "prompt": "A round striped candy in twisted wrapping, blue and cream.",
+   "ref": "candy0",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "candy3",
+   "file": "assets/art/candy3.png",
+   "size": "160x108",
+   "prompt": "A round striped candy in twisted wrapping, green and cream.",
+   "ref": "candy0",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "candy4",
+   "file": "assets/art/candy4.png",
+   "size": "160x108",
+   "prompt": "A round striped candy in twisted wrapping, orange and cream.",
+   "ref": "candy0",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "do_fish",
+   "file": "assets/art/do_fish.png",
+   "size": "240x220",
+   "prompt": "The sign for a chore: a goldfish in a round bowl. Must be told apart at 40 pixels."
+  },
+  {
+   "name": "do_plant",
+   "file": "assets/art/do_plant.png",
+   "size": "240x220",
+   "prompt": "The sign for a chore: a mint watering can with drops. Must be told apart at 40 pixels."
+  },
+  {
+   "name": "do_parcel",
+   "file": "assets/art/do_parcel.png",
+   "size": "240x220",
+   "prompt": "The sign for a chore: a parcel with red tape. Must be told apart at 40 pixels."
+  },
+  {
+   "name": "do_bed",
+   "file": "assets/art/do_bed.png",
+   "size": "240x220",
+   "prompt": "The sign for a chore: three folded blankets. Must be told apart at 40 pixels."
+  },
+  {
+   "name": "do_trash",
+   "file": "assets/art/do_trash.png",
+   "size": "240x220",
+   "prompt": "The sign for a chore: a full tied rubbish bag that smells a little. Must be told apart at 40 pixels."
+  },
+  {
+   "name": "do_shoes",
+   "file": "assets/art/do_shoes.png",
+   "size": "240x220",
+   "prompt": "The sign for a chore: two sports shoes. Must be told apart at 40 pixels."
+  },
+  {
+   "name": "do_mop",
+   "file": "assets/art/do_mop.png",
+   "size": "240x220",
+   "prompt": "The sign for a chore: a mop and a small puddle. Must be told apart at 40 pixels."
+  },
+  {
+   "name": "do_window",
+   "file": "assets/art/do_window.png",
+   "size": "240x220",
+   "prompt": "The sign for a chore: a window with a yellow cloth. Must be told apart at 40 pixels."
+  },
+  {
+   "name": "do_drain",
+   "file": "assets/art/do_drain.png",
+   "size": "240x220",
+   "prompt": "The sign for a chore: a bent drain pipe with a green grinning blob. Must be told apart at 40 pixels."
+  },
+  {
+   "name": "do_curtain",
+   "file": "assets/art/do_curtain.png",
+   "size": "240x220",
+   "prompt": "The sign for a chore: two pink curtains and soap bubbles. Must be told apart at 40 pixels."
+  },
+  {
+   "name": "do_pan",
+   "file": "assets/art/do_pan.png",
+   "size": "240x220",
+   "prompt": "The sign for a chore: a greasy frying pan that steams. Must be told apart at 40 pixels."
+  },
+  {
+   "name": "do_cat",
+   "file": "assets/art/do_cat.png",
+   "size": "240x220",
+   "prompt": "The sign for a chore: an orange cat with a very bad temper, a pill in front of it. Must be told apart at 40 pixels."
+  },
+  {
+   "name": "btn_main",
+   "file": "assets/art/btn_main.png",
+   "size": "660x216",
+   "prompt": "A wide thick comic button in tomato red, darker side below, dots in the lower right. Empty: words go on it."
+  },
+  {
+   "name": "btn_main_on",
+   "file": "assets/art/btn_main_on.png",
+   "size": "660x216",
+   "prompt": "A wide thick comic button in tomato red, darker side below, dots in the lower right, now with a white rim: it is chosen. Empty: words go on it.",
+   "ref": "btn_main",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "btn_side",
+   "file": "assets/art/btn_side.png",
+   "size": "660x216",
+   "prompt": "A wide thick comic button in sky blue, darker side below, dots in the lower right. Empty: words go on it.",
+   "ref": "btn_main",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "btn_side_on",
+   "file": "assets/art/btn_side_on.png",
+   "size": "660x216",
+   "prompt": "A wide thick comic button in sky blue, darker side below, dots in the lower right, now with a white rim: it is chosen. Empty: words go on it.",
+   "ref": "btn_side",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "btn_good",
+   "file": "assets/art/btn_good.png",
+   "size": "660x216",
+   "prompt": "A wide thick comic button in leaf green, darker side below, dots in the lower right. Empty: words go on it.",
+   "ref": "btn_main",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "btn_good_on",
+   "file": "assets/art/btn_good_on.png",
+   "size": "660x216",
+   "prompt": "A wide thick comic button in leaf green, darker side below, dots in the lower right, now with a white rim: it is chosen. Empty: words go on it.",
+   "ref": "btn_good",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "note",
+   "file": "assets/art/note.png",
+   "size": "216x236",
+   "prompt": "A small cream paper with a red pin."
+  },
+  {
+   "name": "note_now",
+   "file": "assets/art/note_now.png",
+   "size": "216x236",
+   "prompt": "The same paper in lemon yellow.",
+   "ref": "note",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "card",
+   "file": "assets/art/card.png",
+   "size": "920x260",
+   "prompt": "A wide cream card. Empty."
+  },
+  {
+   "name": "sheet",
+   "file": "assets/art/sheet.png",
+   "size": "1280x940",
+   "prompt": "A big cream card. Empty."
+  },
+  {
+   "name": "sheet_w",
+   "file": "assets/art/sheet_w.png",
+   "size": "2200x320",
+   "prompt": "A very wide cream card. Empty."
+  },
+  {
+   "name": "tile",
+   "file": "assets/art/tile.png",
+   "size": "452x400",
+   "prompt": "A cream tile card. Empty."
+  },
+  {
+   "name": "tile_off",
+   "file": "assets/art/tile_off.png",
+   "size": "452x400",
+   "prompt": "The same card in dull mauve: closed.",
+   "ref": "tile",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "tile_on",
+   "file": "assets/art/tile_on.png",
+   "size": "492x440",
+   "prompt": "Only a thick red frame that lies round the tile card; see-through inside."
+  },
+  {
+   "name": "mini",
+   "file": "assets/art/mini.png",
+   "size": "460x148",
+   "prompt": "A small cream slip of paper. Empty."
+  },
+  {
+   "name": "plate",
+   "file": "assets/art/plate.png",
+   "size": "1400x124",
+   "prompt": "A dark blue bar with round corners, a little see-through. Empty."
+  },
+  {
+   "name": "plate_s",
+   "file": "assets/art/plate_s.png",
+   "size": "380x124",
+   "prompt": "The same bar, short."
+  },
+  {
+   "name": "bubble",
+   "file": "assets/art/bubble.png",
+   "size": "920x192",
+   "prompt": "A white speech bubble with a point at the bottom middle. Empty."
+  },
+  {
+   "name": "tag",
+   "file": "assets/art/tag.png",
+   "size": "400x300",
+   "prompt": "A lemon yellow card. Empty."
+  },
+  {
+   "name": "pip",
+   "file": "assets/art/pip.png",
+   "size": "52x60",
+   "prompt": "A red dot."
+  },
+  {
+   "name": "sweat",
+   "file": "assets/art/sweat.png",
+   "size": "52x68",
+   "prompt": "A drop of sweat, sky blue."
+  },
+  {
+   "name": "sweat_off",
+   "file": "assets/art/sweat_off.png",
+   "size": "52x68",
+   "prompt": "The same drop, pale beige: not counted.",
+   "ref": "sweat",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "spoon",
+   "file": "assets/art/spoon.png",
+   "size": "120x232",
+   "prompt": "A golden wooden spoon, upright."
+  },
+  {
+   "name": "spoon_off",
+   "file": "assets/art/spoon_off.png",
+   "size": "120x232",
+   "prompt": "The same spoon in pale mauve: not won yet.",
+   "ref": "spoon",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "proud",
+   "file": "assets/art/proud.png",
+   "size": "160x80",
+   "prompt": "Only a pair of very cool dark sunglasses, to be laid over a chore."
+  },
+  {
+   "name": "pause",
+   "file": "assets/art/pause.png",
+   "size": "120x120",
+   "prompt": "A yellow round button with two bars: pause."
+  },
+  {
+   "name": "lock",
+   "file": "assets/art/lock.png",
+   "size": "120x140",
+   "prompt": "A yellow padlock."
+  },
+  {
+   "name": "hand",
+   "file": "assets/art/hand.png",
+   "size": "200x240",
+   "prompt": "A cream hand that points up with one finger, red cuff."
+  },
+  {
+   "name": "crown",
+   "file": "assets/art/crown.png",
+   "size": "220x148",
+   "prompt": "A golden crown with three red stones."
+  },
+  {
+   "name": "icon_apron",
+   "file": "assets/art/icon_apron.png",
+   "size": "220x220",
+   "prompt": "A red kitchen apron."
+  },
+  {
+   "name": "icon_book",
+   "file": "assets/art/icon_book.png",
+   "size": "220x220",
+   "prompt": "A blue spiral notebook and a pencil."
+  },
+  {
+   "name": "icon_cart",
+   "file": "assets/art/icon_cart.png",
+   "size": "220x220",
+   "prompt": "A small shopping cart with a box in it."
+  },
+  {
+   "name": "house0",
+   "file": "assets/art/house0.png",
+   "size": "320x312",
+   "prompt": "A small house from the front, pink with a mint roof, some windows lit."
+  },
+  {
+   "name": "house1",
+   "file": "assets/art/house1.png",
+   "size": "320x312",
+   "prompt": "A small house from the front, blue with a red roof, some windows lit."
+  },
+  {
+   "name": "house2",
+   "file": "assets/art/house2.png",
+   "size": "320x312",
+   "prompt": "A small house from the front, yellow and flat, some windows lit."
+  },
+  {
+   "name": "house3",
+   "file": "assets/art/house3.png",
+   "size": "320x312",
+   "prompt": "A small house from the front, grey with a dark roof, by the railway, some windows lit."
+  },
+  {
+   "name": "house4",
+   "file": "assets/art/house4.png",
+   "size": "320x312",
+   "prompt": "A small house from the front, mint, some windows lit."
+  },
+  {
+   "name": "house5",
+   "file": "assets/art/house5.png",
+   "size": "320x312",
+   "prompt": "A small house from the front, orange, a fried bread shop, some windows lit."
+  },
+  {
+   "name": "house6",
+   "file": "assets/art/house6.png",
+   "size": "320x312",
+   "prompt": "A small house from the front, violet, a tailor, some windows lit."
+  },
+  {
+   "name": "house7",
+   "file": "assets/art/house7.png",
+   "size": "320x312",
+   "prompt": "A small house from the front, green, two floors, some windows lit."
+  },
+  {
+   "name": "house8",
+   "file": "assets/art/house8.png",
+   "size": "320x312",
+   "prompt": "A small house from the front, dark blue, tall, some windows lit."
+  },
+  {
+   "name": "house9",
+   "file": "assets/art/house9.png",
+   "size": "320x312",
+   "prompt": "A small house from the front, red, the tallest, some windows lit."
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": "1280x720",
+   "prompt": "Four people of a shared flat behind a kitchen table, each with one hand pressed on a coloured button, a huge jar full of candy in the middle. The old man strokes his moustache, the timid one sweats, the clever one smiles, the broad one does not move. In front the own hand reaches in from below. Nobody wants to be the first. Pink kitchen, room at the top for the title."
+  }
+ ]
+}

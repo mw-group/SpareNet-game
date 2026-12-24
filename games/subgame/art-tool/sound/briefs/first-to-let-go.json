@@ -1,0 +1,144 @@
+{
+ "title": "First to Let Go",
+ "game": "People who share a kitchen hold down their buttons while candy falls into a jar. Whoever lets go first gets the candy and has to do a chore nobody wants.",
+ "player": "Counts candies by ear, watches faces, holds the breath. The fun is in the seconds in which nobody says anything.",
+ "mood": "A small kitchen late at night, cosy and mean at once. Everybody is friendly and nobody wants to do the dishes.",
+ "music": [
+  {
+   "name": "song",
+   "seconds": 70,
+   "what": "The kitchen radio: something light and harmless that has been running all evening, with a sly grin. The game turns it down step by step while the jar fills, until only the candies are heard, and brings it back at once when somebody lets go. It must work very softly and start anywhere. Title, menus and rounds.",
+   "zh": "厨房里的收音机，全部地方"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "often": "on every button",
+   "what": "A finger on paper.",
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "Not enough candy, not open yet. Friendly.",
+   "zh": "现在不行"
+  },
+  {
+   "name": "press",
+   "seconds": 0.12,
+   "often": "every 8 s, up to six at once",
+   "what": "A hand comes down flat on a big soft button.",
+   "zh": "按住"
+  },
+  {
+   "name": "candy",
+   "seconds": 0.15,
+   "often": "twice a second",
+   "what": "The most important sound: one candy falls on other candies in a glass jar. The game plays it a little higher with each one, up to fifteen. Clear enough to be counted with closed eyes, never sharp.",
+   "count": 3,
+   "zh": "一颗糖落下"
+  },
+  {
+   "name": "let",
+   "seconds": 0.2,
+   "often": "every 8 s",
+   "what": "A hand is taken away, the button comes up: it is decided!",
+   "zh": "松手"
+  },
+  {
+   "name": "good",
+   "seconds": 0.4,
+   "often": "every 15 s",
+   "what": "More candy than the chore is worth. A small sly joy.",
+   "zh": "赚了"
+  },
+  {
+   "name": "bad",
+   "seconds": 0.4,
+   "often": "now and then",
+   "what": "Let go too early: oh no, for that little? Comical.",
+   "zh": "亏了"
+  },
+  {
+   "name": "theirs",
+   "seconds": 0.3,
+   "often": "every 10 s",
+   "what": "Somebody else was quicker. A shrug, neither good nor bad.",
+   "zh": "别人去了"
+  },
+  {
+   "name": "nobody",
+   "seconds": 0.8,
+   "often": "rarely",
+   "what": "Fifteen candies and nobody went: the landlord has seen it. A dry little warning.",
+   "zh": "没人去"
+  },
+  {
+   "name": "card",
+   "seconds": 0.25,
+   "often": "every 10 s",
+   "what": "A paper with the next chore is slapped on the fridge.",
+   "zh": "亮出家务"
+  },
+  {
+   "name": "door",
+   "seconds": 0.5,
+   "often": "every 20 s",
+   "what": "Somebody goes out grumbling, the flat door shuts. Quiet.",
+   "zh": "出门"
+  },
+  {
+   "name": "back",
+   "seconds": 0.4,
+   "often": "every 20 s",
+   "what": "The same person is back.",
+   "zh": "回来"
+  },
+  {
+   "name": "won",
+   "seconds": 1.6,
+   "often": "every 2 minutes",
+   "what": "You sleep in tomorrow.",
+   "zh": "过了这晚"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.4,
+   "often": "now and then",
+   "what": "All that work for nothing. Droll, one presses Again.",
+   "zh": "没过"
+  },
+  {
+   "name": "spoon",
+   "seconds": 0.7,
+   "often": "ten times in all, and for proud faces",
+   "what": "A golden spoon is hung on the wall.",
+   "zh": "金勺"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.4,
+   "often": "seven times in all",
+   "what": "Candy on the counter, the thing is yours.",
+   "zh": "买东西"
+  },
+  {
+   "name": "talk",
+   "seconds": 0.4,
+   "often": "every 20 s",
+   "what": "Somebody mumbles a few syllables without words, pretending not to be nervous. The game plays it higher or lower for each person.",
+   "count": 3,
+   "zh": "同屋的人说话"
+  },
+  {
+   "name": "meow",
+   "seconds": 0.5,
+   "often": "rarely",
+   "what": "The cat from upstairs has heard the word medicine.",
+   "zh": "楼上的猫"
+  }
+ ]
+}

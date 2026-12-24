@@ -1,0 +1,80 @@
+{
+  "en": {
+    "goal": "A shared kitchen, and a chore nobody wants. Everybody holds down their button while candy falls into the jar. Whoever lets go first gets all the candy, and has to do the chore. How long do you dare to wait?",
+    "steps": [
+      "A chore appears. Your card shows how much you dread it.",
+      "Everybody holds. Every half second one more candy falls into the jar.",
+      "Let go when the candy is worth more than your dread. The difference is your profit.",
+      "If somebody else lets go before you, they go and you get nothing.",
+      "Red dots on a chore: whoever does it misses that many of the next ones.",
+      "Fifteen candies and nobody went? The landlord takes them away and everybody loses 2."
+    ],
+    "controls": [
+      { "input": "Hold anywhere on the screen, Space, pad A", "does": "Hold on; let go to take the chore" },
+      { "input": "Several on one screen: your own column", "does": "Hold on" },
+      { "input": "Several on one keyboard: A, F, J, ;, Space, Enter", "does": "Players 1 to 6" },
+      { "input": "Several with pads: A on each pad, or LB and RB for two on one pad", "does": "Hold on" },
+      { "input": "Esc, pad Start, the button at the top right", "does": "Pause" }
+    ],
+    "tips": [
+      "Watch the faces. Zhou strokes his beard and Tim starts to sweat shortly before they let go.",
+      "The fewer people at the table, the longer you can wait.",
+      "A long chore should pay more: you miss cheap ones while you are away.",
+      "Stone hardly ever lets go in time. If only he is left, take the candy.",
+      "Candy buys an apron, a notebook and a cart. A lost night still leaves you the candy.",
+      "In a party the apron and the other things are put away: everybody is equal."
+    ]
+  },
+  "ja": {
+    "goal": "みんなで住む家の台所に、だれもやりたくない家事が一つ。全員がボタンを押さえていると、びんにあめがたまっていく。最初に手を放した人が、あめをぜんぶもらって家事に行く。どこまで待てるかな。",
+    "steps": [
+      "家事が出る。自分のカードに、どれくらいいやかが書いてある。",
+      "全員が押さえると、半秒に一つずつ、あめがびんに落ちる。",
+      "あめの数がいやな度をこえたら放そう。その差がもうけになる。",
+      "先にだれかが放すと、その人が行き、自分には何もない。",
+      "赤い点のある家事に行くと、点の数だけ次の家事に出られない。",
+      "十五こになってもだれも行かないと、あめは消えて全員が2点へる。"
+    ],
+    "controls": [
+      { "input": "画面のどこでも押しつづける、スペース、パッドのA", "does": "待つ。放すと家事に行く" },
+      { "input": "一つの画面で何人か：自分の列", "does": "待つ" },
+      { "input": "一つのキーボードで何人か：A・F・J・;・スペース・Enter", "does": "1番から6番" },
+      { "input": "パッドで何人か：それぞれのA。一つを二人で使うならLBとRB", "does": "待つ" },
+      { "input": "Esc、パッドのStart、右上のボタン", "does": "ひとやすみ" }
+    ],
+    "tips": [
+      "顔をよく見よう。放す少し前に、周さんはひげをなで、小心くんは汗をかく。",
+      "残っている人が少ないほど、長く待てる。",
+      "長い家事は、その間の楽な家事をのがす分、高くないと割に合わない。",
+      "石さんはめったに間に合わない。ふたりきりなら、もらってしまおう。",
+      "あめで、エプロン・手帳・カートが買える。負けた夜のあめものこる。",
+      "みんなで遊ぶときは道具なし。全員が同じ条件になる。"
+    ]
+  },
+  "zh": {
+    "goal": "合租的厨房里，总有一件没人想干的活。大家一起按住自己的键，糖一颗颗落进罐子。谁第一个松手，糖全归他，活也归他干。你敢等到第几颗？",
+    "steps": [
+      "亮出一件家务，你的牌子上写着你怕它几分。",
+      "大家都按住以后，每半秒落下一颗糖。",
+      "糖比你怕的分数多了就可以松手，多出来的就是赚的。",
+      "别人先松了手，就是他去，你什么也没有。",
+      "家务下面的红点，表示去干的人要错过后面几件。",
+      "到了十五颗还没人去，糖就撤走，大家各扣 2 分。"
+    ],
+    "controls": [
+      { "input": "按住画面任何地方、空格、手柄 A", "does": "等着；松开就去干活" },
+      { "input": "几个人用一个屏幕：按自己那一列", "does": "等着" },
+      { "input": "几个人用一个键盘：A、F、J、分号、空格、回车", "does": "1 号到 6 号" },
+      { "input": "几个人用手柄：各按各的 A；两人合用一只时按 LB 和 RB", "does": "等着" },
+      { "input": "Esc、手柄 Start、右上角的按钮", "does": "歇一下" }
+    ],
+    "tips": [
+      "看他们的脸：老周快松手时会摸胡子，小胆会冒汗。",
+      "桌上人越少，越等得起。",
+      "要出门的活得多要几颗糖，因为你会错过后面的便宜活。",
+      "石头几乎总是等过头，只剩他一个对手时，糖就是你的。",
+      "糖能换围裙、小本子和推车。没过的那一晚，糖也留着。",
+      "几个人一起玩时这些东西都收起来，人人一样。"
+    ]
+  }
+}
