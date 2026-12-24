@@ -185,15 +185,15 @@ export function tuneScene(ctx: Ctx): void {
 export function finalScene(ctx: Ctx): void {
   const s = new Stage(ctx); ctx.platform.mayLeave(true);
   settle(s, () => {
-    s.box(0, 0, 1600, 2200, '#141d43', Z.back - 9); const night = pic(ctx, 'sky-night', 0, 90, Z.back, 1.9), day = pic(ctx, 'sky-dawn', 0, 90, Z.back + 1, 1.9), up = s.box(0, 1120, 1600, 1500, '#8fc3e2', Z.back - 8); s.box(0, -800, 1600, 1160, '#17213f', Z.back + 2); day.alpha = 0; up.alpha = 0; void night;
+    s.box(0, 0, 1600, 2200, '#141d43', Z.back - 9); const night = pic(ctx, 'sky-night', -190, 90, Z.back, 1.9), day = pic(ctx, 'sky-dawn', -190, 90, Z.back + 1, 1.9), up = s.box(0, 1120, 1600, 1500, '#8fc3e2', Z.back - 8); s.box(0, -800, 1600, 1160, '#17213f', Z.back + 2); day.alpha = 0; up.alpha = 0; void night;
     const h = new Heap(); let done = false; speak(s, h, STREETS[4].tale, 0, 440, 660, Z.hud, 30);
-    for (const y of [-250, -60]) pic(ctx, 'rope', 0, y - 150, Z.thing - 1); const grip = pic(ctx, 'grip', 0, -400, Z.thing, 1.7), glow = pic(ctx, 'pulse', 0, -400, Z.thing - 1, 2.4); s.each(() => { glow.alpha = done ? 0 : 0.5 + 0.35 * Math.sin(ctx.time.now * 2); });
+    const cord = [-250, -60].map((y) => pic(ctx, 'rope', 0, y - 150, Z.thing - 1)); const grip = pic(ctx, 'grip', 0, -400, Z.thing, 1.7), glow = pic(ctx, 'pulse', 0, -400, Z.thing - 1, 2.4); s.each(() => { glow.alpha = done ? 0 : 0.5 + 0.35 * Math.sin(ctx.time.now * 2); });
     s.spot({ x: 0, y: -400, w: 260, h: 320, layer: Z.thing, tag: 'pull', alive: () => !done, go: () => {
       done = true; hear(ctx, 'hang'); void s.run(0.6, (k) => { grip.y = -400 - 70 * Math.sin(Math.PI * k); });
       void s.wait(1.1).then(async () => {
         h.clear(); void s.run(5, (k) => { day.alpha = k; up.alpha = k; });
-        for (let i = 0; i < 6; i++) { hear(ctx, 'tower', { volume: 0.8 }); if (i > 1) hear(ctx, 'choir', { volume: 0.2 }); const a = pic(ctx, 'pulse', 372, 208, Z.thing, 1); void s.run(1.8, (k) => { a.scaleX = a.scaleY = 0.6 + 5 * easeOut(k); a.alpha = 0.8 * (1 - k); }).then(() => a.kill()); if (i === 1) speak(s, h, FINAL, 0, 440, 660, Z.hud, 30); await s.wait(1.5); }
-        pic(ctx, 'yu-glad', -196, -420, Z.thing + 2, 1); s.panel(0, -170, 660, 100, Z.hud, PAPER); s.sign(0, -168, s.say('end'), 40, INK, Z.hud + 1); s.text(120, -300, s.say('long'), 34, AMBER, Z.hud); s.text(120, -350, wrap(s.say('longNote'), 26, 380), 26, CREAM, Z.hud); s.button({ x: 130, y: -520, w: 360, h: 104, label: s.say('street'), main: true, size: 33, layer: Z.hud, tag: 'street', go: () => ctx.goto('street') }); s.lead('street');
+        for (let i = 0; i < 6; i++) { hear(ctx, 'tower', { volume: 0.8 }); if (i > 1) hear(ctx, 'choir', { volume: 0.2 }); const a = pic(ctx, 'pulse', 182, 208, Z.thing, 1); void s.run(1.8, (k) => { a.scaleX = a.scaleY = 0.6 + 5 * easeOut(k); a.alpha = 0.8 * (1 - k); }).then(() => a.kill()); if (i === 1) speak(s, h, FINAL, 0, 440, 660, Z.hud, 30); await s.wait(1.5); }
+        void s.run(0.4, (k) => { for (const a of [...cord, grip]) a.alpha = 1 - k; }); pic(ctx, 'yu-glad', -196, -420, Z.thing + 2, 1); s.panel(0, -170, 660, 100, Z.hud, PAPER); s.sign(0, -168, s.say('end'), 40, INK, Z.hud + 1); s.text(120, -300, s.say('long'), 34, AMBER, Z.hud); s.text(120, -350, wrap(s.say('longNote'), 26, 380), 26, CREAM, Z.hud); s.button({ x: 130, y: -520, w: 360, h: 104, label: s.say('street'), main: true, size: 33, layer: Z.hud, tag: 'street', go: () => ctx.goto('street') }); s.lead('street');
       });
     } }); s.lead('pull'); ready(ctx, 'yu-glad');
   });
