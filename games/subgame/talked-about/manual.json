@@ -1,0 +1,155 @@
+{
+  "en": {
+    "goal": "Walk through ten towns to see the great play. Your reputation gets to each town first; the right one opens doors, and behind every door people take you for somebody else.",
+    "steps": [
+      "In each town pick one deed. It changes your strength, kindness and skill, each from -3 to 3.",
+      "Then pick who walks ahead and tells. Everyone tells it differently: the little pillars on the card show how.",
+      "The sign above shows the three doors of the next town and what name each wants. Doors that would open turn green.",
+      "Send word. On the road the talk is kneaded into something new, and that is who you are in the next town.",
+      "Tap the open doors and play along. The first visit gives one, two or three tickets.",
+      "Tickets buy a pencil, a telescope, a return ticket, hats, and seats for the play. No name is wrong; other doors open on another walk."
+    ],
+    "controls": [
+      {
+        "input": "Tap a deed, then a teller",
+        "does": "See what the next town will hear"
+      },
+      {
+        "input": "Tap a door on the sign",
+        "does": "One step of thinking backwards"
+      },
+      {
+        "input": "Arrow keys and Enter",
+        "does": "Choose and press"
+      },
+      {
+        "input": "Tab",
+        "does": "Look at the next doors one by one"
+      },
+      {
+        "input": "Backspace",
+        "does": "Back to the town before"
+      },
+      {
+        "input": "Escape",
+        "does": "Rest: stall, notebook, road"
+      },
+      {
+        "input": "Gamepad: stick and A",
+        "does": "Choose and press"
+      },
+      {
+        "input": "Gamepad: X, Y, B",
+        "does": "Town before, next doors, menu"
+      }
+    ],
+    "tips": [
+      "The kid turns your loudest part round. A bad deed can arrive as a good name.",
+      "The part that stands out most is marked in yellow. Many tellers only touch that one.",
+      "Goosemarket wants somebody weak and unkind. Think of that two towns earlier.",
+      "No walk opens every door: some want opposite names."
+    ]
+  },
+  "ja": {
+    "goal": "十の町を歩いて、大芝居を見にいきます。うわさのほうが先に町に着いて、合う名なら戸が開きます。戸のむこうでは、だれかとまちがえられています。",
+    "steps": [
+      "町ごとに、することをひとつ。力・情け・腕が変わります。どれも−3から3まで。",
+      "次に、先に行って話してくれる人をえらびます。話し方は人それぞれ。札の小さな柱が、変わり方です。",
+      "上の看板は、次の町の三つの戸と、ほしがっている名。開く戸は緑になります。",
+      "頼んで出発。話は道でこねられて、次の町ではそれがあなたです。",
+      "開いた戸にふれて、調子を合わせましょう。はじめての戸で、券が一枚から三枚。",
+      "券は、鉛筆、遠めがね、もどりの切符、帽子、芝居の席に。まちがった名はありません。別の道では別の戸が開きます。"
+    ],
+    "controls": [
+      {
+        "input": "すること、話す人にふれる",
+        "does": "次の町で聞かれる名が見える"
+      },
+      {
+        "input": "看板の戸にふれる",
+        "does": "ひとつもどって考える"
+      },
+      {
+        "input": "矢印キーとEnter",
+        "does": "えらぶ、押す"
+      },
+      {
+        "input": "Tab",
+        "does": "次の戸をひとつずつ見る"
+      },
+      {
+        "input": "Backspace",
+        "does": "前の町へもどる"
+      },
+      {
+        "input": "Escape",
+        "does": "ひと休み：店、手帳、道の図"
+      },
+      {
+        "input": "ゲームパッド：スティックとA",
+        "does": "えらぶ、押す"
+      },
+      {
+        "input": "ゲームパッド：X、Y、B",
+        "does": "前の町、次の戸、メニュー"
+      }
+    ],
+    "tips": [
+      "子どもは、いちばん目立つものを逆に言います。悪いことが、いい名で着くこともあります。",
+      "いちばん目立つものには黄色い印。そこだけを変える人が多いのです。",
+      "がちょう市は、弱くて情けのない人を待っています。二つ前の町から考えましょう。",
+      "全部の戸が一度に開く道はありません。反対の名をほしがる戸があるからです。"
+    ]
+  },
+  "zh": {
+    "goal": "走过十座镇，去看大戏。人还没到，名声先到了：合得上名声的门自己会开，门后面的人都把你当成了别人。",
+    "steps": [
+      "每座镇挑一件事做。力、善、巧会跟着变，各从负三到正三。",
+      "再挑一个人先走，替你传话。每个人传法不一样，牌子上的小柱子画着怎么变。",
+      "上面的路牌画着下一镇的三扇门，各要什么名声。会开的门变成绿色。",
+      "托他先走。话在路上越捏越歪，到了下一镇，那就是你。",
+      "点开着的门，陪他们演下去。第一次进，得一到三枚入场券。",
+      "入场券能换铅笔、远望筒、回头车票、帽子和大戏的座位。没有错的名声，换一条路，开的是别的门。"
+    ],
+    "controls": [
+      {
+        "input": "点一件事，再点传话的人",
+        "does": "看下一镇会听见什么"
+      },
+      {
+        "input": "点路牌上的门",
+        "does": "倒着想一步"
+      },
+      {
+        "input": "方向键和回车",
+        "does": "挑、按"
+      },
+      {
+        "input": "Tab",
+        "does": "一扇一扇看下一镇的门"
+      },
+      {
+        "input": "Backspace",
+        "does": "退回上一座镇"
+      },
+      {
+        "input": "Escape",
+        "does": "歇一歇：换票摊、本子、路图"
+      },
+      {
+        "input": "手柄：摇杆和 A",
+        "does": "挑、按"
+      },
+      {
+        "input": "手柄：X、Y、B",
+        "does": "上一镇、下一镇的门、菜单"
+      }
+    ],
+    "tips": [
+      "小孩专把你最突出的那样说反。做件坏事托他去传，到了那边就是好名声。",
+      "最突出的那样有黄色的底。好几个人传话，只动那一样。",
+      "鹅市在等一个没力气又不好心的人。早两座镇就得想。",
+      "一趟开不全所有的门：有些门要的名声正好相反。"
+    ]
+  }
+}

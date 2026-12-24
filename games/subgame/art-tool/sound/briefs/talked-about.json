@@ -1,0 +1,130 @@
+{
+ "title": "They Heard About You",
+ "zh": "名声先到",
+ "game": "A funny walk through ten towns of clay. What one does is told on by others and changes on the way; the changed name opens doors with small comic scenes.",
+ "player": "Someone who likes to read, smile, and plan two towns ahead.",
+ "mood": "Sunny, dry humour, small-town brass band without the band: a tuba, a whistle, two spoons.",
+ "music": [
+  {
+   "name": "play",
+   "seconds": 60,
+   "what": "For the great play only: tuba, whistle and spoons together, a crooked little march.",
+   "zh": "大戏"
+  }
+ ],
+ "loops": [],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "often",
+   "what": "A finger pats clay.",
+   "count": 1,
+   "zh": "按钮"
+  },
+  {
+   "name": "pop",
+   "seconds": 0.15,
+   "often": "often",
+   "what": "A small lump comes off: somebody begins to speak, something is chosen.",
+   "count": 2,
+   "zh": "冒话、选中"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "A door stays shut: one short soft \"pff\".",
+   "count": 3,
+   "zh": "门不开"
+  },
+  {
+   "name": "door",
+   "seconds": 0.5,
+   "often": "three times a town",
+   "what": "A wooden door swings open.",
+   "count": 3,
+   "zh": "门开"
+  },
+  {
+   "name": "knead",
+   "seconds": 0.35,
+   "often": "six times a road",
+   "what": "Clay is squeezed between two hands.",
+   "count": 3,
+   "zh": "话泡被捏"
+  },
+  {
+   "name": "disc",
+   "seconds": 0.12,
+   "often": "often",
+   "what": "A disc of clay is put on a stack; the game changes the pitch with the height.",
+   "count": 1,
+   "zh": "柱子加一片"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "A paper ticket is torn off, bright.",
+   "count": 1,
+   "zh": "得票"
+  },
+  {
+   "name": "step",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "A clay foot sets down.",
+   "count": 2,
+   "zh": "走进门"
+  },
+  {
+   "name": "page",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "A page is turned.",
+   "count": 1,
+   "zh": "翻本子"
+  },
+  {
+   "name": "clap",
+   "seconds": 0.4,
+   "often": "now and then",
+   "what": "One pair of hands claps, pleased.",
+   "count": 2,
+   "zh": "做完一件事"
+  },
+  {
+   "name": "crowd",
+   "seconds": 1.6,
+   "often": "rarely",
+   "what": "A small theatre murmurs and laughs.",
+   "count": 1,
+   "zh": "戏园子"
+  },
+  {
+   "name": "tuba",
+   "seconds": 0.5,
+   "often": "nine tunes a walk",
+   "what": "One tuba note, C, warm and round: strength. The game plays the tunes in half tones.",
+   "count": 1,
+   "zh": "力的欢迎曲"
+  },
+  {
+   "name": "whistle",
+   "seconds": 0.4,
+   "often": "nine tunes a walk",
+   "what": "One whistled note, C, by mouth: kindness.",
+   "count": 1,
+   "zh": "善的欢迎曲"
+  },
+  {
+   "name": "spoon",
+   "seconds": 0.15,
+   "often": "nine tunes a walk",
+   "what": "Two wooden spoons, pitched, C: skill.",
+   "count": 1,
+   "zh": "巧的欢迎曲"
+  }
+ ]
+}
