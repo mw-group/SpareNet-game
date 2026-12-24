@@ -89,7 +89,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
   const side = new Heap(), SX = -558; function list(): void {
     side.clear(); const n = v.bag.length, many = Math.min(4, n - 1), tall = 124 + many * 66; if (!n) return; side.add(s.panel(SX, 344 - tall / 2, 124, tall, Z.hud, SLATE));
     [...v.bag].reverse()
-      .slice(0, 5).forEach((i, m) => { const y = m ? 250 - m * 64 : 288, a = side.add(pic(ctx, 'i-' + i.what, m ? SX - 14 : SX, y + (m ? 0 : 10), Z.hud + 2, m ? 0.84 : 1.15)); if (m === 0) side.add(s.text(SX + 36, y - 38, String(i.kg), 23, AMBER, Z.hud + 2, { font: 'title' })); else side.add(s.text(SX + 33, y, String(i.kg), 22, CREAM, Z.hud + 2)); s.spot({ x: SX, y: y, w: 124, h: m ? 64 : 100, layer: Z.hud + 1, tag: m ? 'thing' : 'top', alive: () => a.alive, go: () => { if (m) { v.swap(i.key); follow(); } } }); });
+      .slice(0, 5).forEach((i, m) => { const y = m ? 250 - m * 64 : 288, a = side.add(pic(ctx, 'i-' + i.what, m ? SX - 14 : SX, y + (m ? 0 : 10), Z.hud + 2, m ? 0.84 : 1.15)); if (m === 0) side.add(s.text(SX + 36, y - 38, String(i.kg), 29, AMBER, Z.hud + 2, { font: 'title' })); else side.add(s.text(SX + 33, y, String(i.kg), 27, CREAM, Z.hud + 2)); s.spot({ x: SX, y: y, w: 124, h: m ? 64 : 100, layer: Z.hud + 1, tag: m ? 'thing' : 'top', alive: () => a.alive, go: () => { if (m) { v.swap(i.key); follow(); } } }); });
     if (n > 5) side.add(s.text(SX, 344 - tall - 20, `+${n - 5}`, 24, CREAM, Z.hud + 2));
   } list();
 
