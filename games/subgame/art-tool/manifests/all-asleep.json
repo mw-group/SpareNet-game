@@ -1,0 +1,1040 @@
+{
+ "game": "all-asleep",
+ "style": "A light box of cut paper: every thing is a few smooth sheets of matt coloured paper lying on each other, each with a soft shadow below and a thin light upper edge. Moonlit night in indigo (#11163a, #2f4289), moon yellow (#ffe9a8), cream, amber, rose, moss green. Round, calm, friendly. No outlines, no text, no letters, no logo, no border. Original design.",
+ "items": [
+  {
+   "name": "moss-0",
+   "file": "assets/moss-0.png",
+   "size": [
+    312,
+    384
+   ],
+   "prompt": "A child with a wide green mushroom-like hat, red coat and a basket with two mushrooms on the back, seen from behind, holds a bamboo pipe straight up. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "moss-1",
+   "file": "assets/moss-1.png",
+   "size": [
+    312,
+    384
+   ],
+   "prompt": "A child with a wide green mushroom-like hat, red coat and a basket with two mushrooms on the back, seen from behind, holds a bamboo pipe to the upper right. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "moss-0",
+   "refUse": "same"
+  },
+  {
+   "name": "moss-2",
+   "file": "assets/moss-2.png",
+   "size": [
+    312,
+    384
+   ],
+   "prompt": "A child with a wide green mushroom-like hat, red coat and a basket with two mushrooms on the back, seen from behind, holds a bamboo pipe to the upper left. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "moss-0",
+   "refUse": "same"
+  },
+  {
+   "name": "walk-1",
+   "file": "assets/walk-1.png",
+   "size": [
+    312,
+    384
+   ],
+   "prompt": "The same child from behind on tiptoe, left foot up, no pipe. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "moss-0",
+   "refUse": "same"
+  },
+  {
+   "name": "walk-2",
+   "file": "assets/walk-2.png",
+   "size": [
+    312,
+    384
+   ],
+   "prompt": "The same child from behind on tiptoe, right foot up, no pipe. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "moss-0",
+   "refUse": "same"
+  },
+  {
+   "name": "reed",
+   "file": "assets/reed.png",
+   "size": [
+    230,
+    264
+   ],
+   "prompt": "A small green cricket with a rose scarf, arms at its sides, one eyebrow up. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bed",
+   "file": "assets/bed.png",
+   "size": [
+    1008,
+    528
+   ],
+   "prompt": "From above: a child with dark hair asleep on a large cream pillow, only the head. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "quilt",
+   "file": "assets/quilt.png",
+   "size": [
+    860,
+    460
+   ],
+   "prompt": "The upper part of a green quilt with small stars and a cream hem. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "fire",
+   "file": "assets/fire.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "A clay fire bowl with one calm flame. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "flame",
+   "file": "assets/flame.png",
+   "size": [
+    624,
+    624
+   ],
+   "prompt": "A soft round amber glow that fades to nothing. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "dart",
+   "file": "assets/dart.png",
+   "size": [
+    106,
+    192
+   ],
+   "prompt": "A tiny dart, point up: a green ball of herbs in front, a cream shaft, two rose feathers. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "cake",
+   "file": "assets/cake.png",
+   "size": [
+    154,
+    154
+   ],
+   "prompt": "A round biscuit with three raisins. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "cake-0",
+   "file": "assets/cake-0.png",
+   "size": [
+    154,
+    154
+   ],
+   "prompt": "The empty outline of the same biscuit, pale blue. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "cake",
+   "refUse": "same"
+  },
+  {
+   "name": "flute",
+   "file": "assets/flute.png",
+   "size": [
+    173,
+    173
+   ],
+   "prompt": "A short reed whistle with three holes. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sweet",
+   "file": "assets/sweet.png",
+   "size": [
+    154,
+    154
+   ],
+   "prompt": "A sugar sweet in the shape of a crescent moon. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "stamp",
+   "file": "assets/stamp.png",
+   "size": [
+    230,
+    230
+   ],
+   "prompt": "A round moon-yellow seal with a blue crescent and a star. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "stamp-0",
+   "file": "assets/stamp-0.png",
+   "size": [
+    230,
+    230
+   ],
+   "prompt": "An empty dashed circle, pale blue. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "moon",
+   "file": "assets/moon.png",
+   "size": [
+    720,
+    720
+   ],
+   "prompt": "A full moon with three faint spots and a soft halo. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "badge",
+   "file": "assets/badge.png",
+   "size": [
+    154,
+    154
+   ],
+   "prompt": "A plain moon-yellow paper disc. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "badge-low",
+   "file": "assets/badge-low.png",
+   "size": [
+    154,
+    154
+   ],
+   "prompt": "A plain amber paper disc. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "cell",
+   "file": "assets/cell.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "A plain white square with round corners. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "ring",
+   "file": "assets/ring.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "A thin glowing moon-yellow circle. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bead",
+   "file": "assets/bead.png",
+   "size": [
+    67,
+    67
+   ],
+   "prompt": "A small moon-yellow dot. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "puff",
+   "file": "assets/puff.png",
+   "size": [
+    216,
+    216
+   ],
+   "prompt": "A small pale green puff of breath. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "yawn",
+   "file": "assets/yawn.png",
+   "size": [
+    216,
+    144
+   ],
+   "prompt": "Three white round clouds growing to the upper right. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "crack",
+   "file": "assets/crack.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "Six short amber strokes round an empty middle. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "left",
+   "file": "assets/left.png",
+   "size": [
+    115,
+    115
+   ],
+   "prompt": "A dark chevron to the left. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bars",
+   "file": "assets/bars.png",
+   "size": [
+    115,
+    115
+   ],
+   "prompt": "Two dark upright bars. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lock",
+   "file": "assets/lock.png",
+   "size": [
+    115,
+    115
+   ],
+   "prompt": "A pale blue padlock. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "aim-0",
+   "file": "assets/aim-0.png",
+   "size": [
+    173,
+    173
+   ],
+   "prompt": "A dark arrow straight up. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "aim-1",
+   "file": "assets/aim-1.png",
+   "size": [
+    173,
+    173
+   ],
+   "prompt": "A dark arrow to the upper right. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "aim-2",
+   "file": "assets/aim-2.png",
+   "size": [
+    173,
+    173
+   ],
+   "prompt": "A dark arrow to the upper left. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "finger",
+   "file": "assets/finger.png",
+   "size": [
+    216,
+    264
+   ],
+   "prompt": "A cream hand, index finger up, rose cuff. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "dawn",
+   "file": "assets/dawn.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "Sunrise behind violet fir trees, a wide empty violet hill below.",
+   "transparent": false
+  },
+  {
+   "name": "room",
+   "file": "assets/room.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A small room at dawn: violet wall, a wide window with a wooden sill, fir trees and morning light outside, a wooden bed frame below, empty.",
+   "transparent": false
+  },
+  {
+   "name": "hare",
+   "file": "assets/hare.png",
+   "size": [
+    298,
+    298
+   ],
+   "prompt": "A cream hare with long ears, sitting, wide awake, large eyes, seen from the front, warm paper colours. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "hare-yawn",
+   "file": "assets/hare-yawn.png",
+   "size": [
+    298,
+    298
+   ],
+   "prompt": "A cream hare with long ears, sitting, eyes shut, yawning widely, colours slightly bluish. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "hare",
+   "refUse": "same"
+  },
+  {
+   "name": "hare-sleep",
+   "file": "assets/hare-sleep.png",
+   "size": [
+    298,
+    298
+   ],
+   "prompt": "A cream hare with long ears, asleep, curled up and lying low (never higher than half the picture), eyes shut, all its colours turned to moonlit blue. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "hare",
+   "refUse": "same"
+  },
+  {
+   "name": "tanuki",
+   "file": "assets/tanuki.png",
+   "size": [
+    298,
+    298
+   ],
+   "prompt": "A round brown raccoon dog with dark eye patches and a striped tail, sitting, wide awake, large eyes, seen from the front, warm paper colours. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tanuki-yawn",
+   "file": "assets/tanuki-yawn.png",
+   "size": [
+    298,
+    298
+   ],
+   "prompt": "A round brown raccoon dog with dark eye patches and a striped tail, sitting, eyes shut, yawning widely, colours slightly bluish. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "tanuki",
+   "refUse": "same"
+  },
+  {
+   "name": "tanuki-sleep",
+   "file": "assets/tanuki-sleep.png",
+   "size": [
+    298,
+    298
+   ],
+   "prompt": "A round brown raccoon dog with dark eye patches and a striped tail, asleep, curled up and lying low (never higher than half the picture), eyes shut, all its colours turned to moonlit blue. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "tanuki",
+   "refUse": "same"
+  },
+  {
+   "name": "deer",
+   "file": "assets/deer.png",
+   "size": [
+    298,
+    298
+   ],
+   "prompt": "A small rust-red deer with thin antlers and pale spots, sitting, wide awake, large eyes, seen from the front, warm paper colours. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "deer-yawn",
+   "file": "assets/deer-yawn.png",
+   "size": [
+    298,
+    298
+   ],
+   "prompt": "A small rust-red deer with thin antlers and pale spots, sitting, eyes shut, yawning widely, colours slightly bluish. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "deer",
+   "refUse": "same"
+  },
+  {
+   "name": "deer-sleep",
+   "file": "assets/deer-sleep.png",
+   "size": [
+    298,
+    298
+   ],
+   "prompt": "A small rust-red deer with thin antlers and pale spots, asleep, curled up and lying low (never higher than half the picture), eyes shut, all its colours turned to moonlit blue. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "deer",
+   "refUse": "same"
+  },
+  {
+   "name": "owl",
+   "file": "assets/owl.png",
+   "size": [
+    298,
+    298
+   ],
+   "prompt": "A violet owl with big round eye discs and an amber beak, sitting, wide awake, large eyes, seen from the front, warm paper colours. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "owl-yawn",
+   "file": "assets/owl-yawn.png",
+   "size": [
+    298,
+    298
+   ],
+   "prompt": "A violet owl with big round eye discs and an amber beak, sitting, eyes shut, yawning widely, colours slightly bluish. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "owl",
+   "refUse": "same"
+  },
+  {
+   "name": "owl-sleep",
+   "file": "assets/owl-sleep.png",
+   "size": [
+    298,
+    298
+   ],
+   "prompt": "A violet owl with big round eye discs and an amber beak, asleep, curled up and lying low (never higher than half the picture), eyes shut, all its colours turned to moonlit blue. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "owl",
+   "refUse": "same"
+  },
+  {
+   "name": "hog",
+   "file": "assets/hog.png",
+   "size": [
+    298,
+    298
+   ],
+   "prompt": "A hedgehog, face like cream paper, a fan of violet spikes behind it, sitting, wide awake, large eyes, seen from the front, warm paper colours. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "hog-yawn",
+   "file": "assets/hog-yawn.png",
+   "size": [
+    298,
+    298
+   ],
+   "prompt": "A hedgehog, face like cream paper, a fan of violet spikes behind it, sitting, eyes shut, yawning widely, colours slightly bluish. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "hog",
+   "refUse": "same"
+  },
+  {
+   "name": "hog-sleep",
+   "file": "assets/hog-sleep.png",
+   "size": [
+    298,
+    298
+   ],
+   "prompt": "A hedgehog, face like cream paper, a fan of violet spikes behind it, asleep, curled up and lying low (never higher than half the picture), eyes shut, all its colours turned to moonlit blue. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "hog",
+   "refUse": "same"
+  },
+  {
+   "name": "sheep",
+   "file": "assets/sheep.png",
+   "size": [
+    298,
+    298
+   ],
+   "prompt": "A sheep, a cloud of white wool with a dark violet face, sitting, wide awake, large eyes, seen from the front, warm paper colours. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sheep-yawn",
+   "file": "assets/sheep-yawn.png",
+   "size": [
+    298,
+    298
+   ],
+   "prompt": "A sheep, a cloud of white wool with a dark violet face, sitting, eyes shut, yawning widely, colours slightly bluish. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "sheep",
+   "refUse": "same"
+  },
+  {
+   "name": "sheep-sleep",
+   "file": "assets/sheep-sleep.png",
+   "size": [
+    298,
+    298
+   ],
+   "prompt": "A sheep, a cloud of white wool with a dark violet face, asleep, curled up and lying low (never higher than half the picture), eyes shut, all its colours turned to moonlit blue. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "sheep",
+   "refUse": "same"
+  },
+  {
+   "name": "bear",
+   "file": "assets/bear.png",
+   "size": [
+    298,
+    298
+   ],
+   "prompt": "A large brown bear with a pale snout, sitting, wide awake, large eyes, seen from the front, warm paper colours. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bear-yawn",
+   "file": "assets/bear-yawn.png",
+   "size": [
+    298,
+    298
+   ],
+   "prompt": "A large brown bear with a pale snout, sitting, eyes shut, yawning widely, colours slightly bluish. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "bear",
+   "refUse": "same"
+  },
+  {
+   "name": "bear-sleep",
+   "file": "assets/bear-sleep.png",
+   "size": [
+    298,
+    298
+   ],
+   "prompt": "A large brown bear with a pale snout, asleep, curled up and lying low (never higher than half the picture), eyes shut, all its colours turned to moonlit blue. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "bear",
+   "refUse": "same"
+  },
+  {
+   "name": "charm-herb",
+   "file": "assets/charm-herb.png",
+   "size": [
+    221,
+    221
+   ],
+   "prompt": "A bunch of three green leaves. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "charm-soft",
+   "file": "assets/charm-soft.png",
+   "size": [
+    221,
+    221
+   ],
+   "prompt": "A stick with a soft pink ball of wool. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "charm-long",
+   "file": "assets/charm-long.png",
+   "size": [
+    221,
+    221
+   ],
+   "prompt": "A long green bamboo pipe. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "charm-strong",
+   "file": "assets/charm-strong.png",
+   "size": [
+    221,
+    221
+   ],
+   "prompt": "A round flask with violet brew. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "charm-shoes",
+   "file": "assets/charm-shoes.png",
+   "size": [
+    221,
+    221
+   ],
+   "prompt": "A pair of soft rose felt shoes. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "charm-spare",
+   "file": "assets/charm-spare.png",
+   "size": [
+    221,
+    221
+   ],
+   "prompt": "Three small darts side by side. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "charm-song",
+   "file": "assets/charm-song.png",
+   "size": [
+    221,
+    221
+   ],
+   "prompt": "Two joined music notes in moon yellow. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "pillow-0",
+   "file": "assets/pillow-0.png",
+   "size": [
+    254,
+    125
+   ],
+   "prompt": "A flat pillow seen from the side, rose with pale dots. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "pillow-1",
+   "file": "assets/pillow-1.png",
+   "size": [
+    254,
+    125
+   ],
+   "prompt": "A flat pillow seen from the side, orange with green stripes. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "pillow-0",
+   "refUse": "same"
+  },
+  {
+   "name": "pillow-2",
+   "file": "assets/pillow-2.png",
+   "size": [
+    254,
+    125
+   ],
+   "prompt": "A flat pillow seen from the side, green with a cream leaf. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "pillow-0",
+   "refUse": "same"
+  },
+  {
+   "name": "pillow-3",
+   "file": "assets/pillow-3.png",
+   "size": [
+    254,
+    125
+   ],
+   "prompt": "A flat pillow seen from the side, red with a yellow star. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "pillow-0",
+   "refUse": "same"
+  },
+  {
+   "name": "pillow-4",
+   "file": "assets/pillow-4.png",
+   "size": [
+    254,
+    125
+   ],
+   "prompt": "A flat pillow seen from the side, ochre with brown stripes. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "pillow-0",
+   "refUse": "same"
+  },
+  {
+   "name": "pillow-5",
+   "file": "assets/pillow-5.png",
+   "size": [
+    254,
+    125
+   ],
+   "prompt": "A flat pillow seen from the side, green with cream dots. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "pillow-0",
+   "refUse": "same"
+  },
+  {
+   "name": "pillow-6",
+   "file": "assets/pillow-6.png",
+   "size": [
+    254,
+    125
+   ],
+   "prompt": "A flat pillow seen from the side, pale yellow with a violet star. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "pillow-0",
+   "refUse": "same"
+  },
+  {
+   "name": "pillow-7",
+   "file": "assets/pillow-7.png",
+   "size": [
+    254,
+    125
+   ],
+   "prompt": "A flat pillow seen from the side, light blue with dark ovals. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "pillow-0",
+   "refUse": "same"
+  },
+  {
+   "name": "pillow-8",
+   "file": "assets/pillow-8.png",
+   "size": [
+    254,
+    125
+   ],
+   "prompt": "A flat pillow seen from the side, lilac with dark dots. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "pillow-0",
+   "refUse": "same"
+  },
+  {
+   "name": "pillow-9",
+   "file": "assets/pillow-9.png",
+   "size": [
+    254,
+    125
+   ],
+   "prompt": "A flat pillow seen from the side, lime with a leaf. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "pillow-0",
+   "refUse": "same"
+  },
+  {
+   "name": "pillow-10",
+   "file": "assets/pillow-10.png",
+   "size": [
+    254,
+    125
+   ],
+   "prompt": "A flat pillow seen from the side, light blue with cream ovals. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "pillow-0",
+   "refUse": "same"
+  },
+  {
+   "name": "pillow-11",
+   "file": "assets/pillow-11.png",
+   "size": [
+    254,
+    125
+   ],
+   "prompt": "A flat pillow seen from the side, dark violet with a yellow star. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "pillow-0",
+   "refUse": "same"
+  },
+  {
+   "name": "pillow-12",
+   "file": "assets/pillow-12.png",
+   "size": [
+    254,
+    125
+   ],
+   "prompt": "A flat pillow seen from the side, red with cream stripes. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "pillow-0",
+   "refUse": "same"
+  },
+  {
+   "name": "pillow-13",
+   "file": "assets/pillow-13.png",
+   "size": [
+    254,
+    125
+   ],
+   "prompt": "A flat pillow seen from the side, pale yellow with orange dots. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "pillow-0",
+   "refUse": "same"
+  },
+  {
+   "name": "wood-0",
+   "file": "assets/wood-0.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A clearing in a fir wood at night, tall picture: sky with a full moon and dark firs in the top sixth, below it one large empty rounded clearing (from 16 to 66 percent of the height, nearly full width), a dark empty hill in the lowest third. Rims: a slope with orange and rose mushrooms, blue-green floor. Nobody there.",
+   "transparent": false
+  },
+  {
+   "name": "wood-1",
+   "file": "assets/wood-1.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A clearing in a fir wood at night, tall picture: sky with a full moon and dark firs in the top sixth, below it one large empty rounded clearing (from 16 to 66 percent of the height, nearly full width), a dark empty hill in the lowest third. Rims: autumn leaves in heaps, blue floor. Nobody there.",
+   "transparent": false,
+   "ref": "wood-0",
+   "refUse": "same"
+  },
+  {
+   "name": "wood-2",
+   "file": "assets/wood-2.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A clearing in a fir wood at night, tall picture: sky with a full moon and dark firs in the top sixth, below it one large empty rounded clearing (from 16 to 66 percent of the height, nearly full width), a dark empty hill in the lowest third. Rims: ferns, green-blue floor. Nobody there.",
+   "transparent": false,
+   "ref": "wood-0",
+   "refUse": "same"
+  },
+  {
+   "name": "wood-3",
+   "file": "assets/wood-3.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A clearing in a fir wood at night, tall picture: sky with a full moon and dark firs in the top sixth, below it one large empty rounded clearing (from 16 to 66 percent of the height, nearly full width), a dark empty hill in the lowest third. Rims: a low wooden fence and tufts of wool, light violet-blue floor. Nobody there.",
+   "transparent": false,
+   "ref": "wood-0",
+   "refUse": "same"
+  },
+  {
+   "name": "wood-4",
+   "file": "assets/wood-4.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A clearing in a fir wood at night, tall picture: sky with a full moon and dark firs in the top sixth, below it one large empty rounded clearing (from 16 to 66 percent of the height, nearly full width), a dark empty hill in the lowest third. Rims: thorny rose brambles, violet floor. Nobody there.",
+   "transparent": false,
+   "ref": "wood-0",
+   "refUse": "same"
+  },
+  {
+   "name": "wood-5",
+   "file": "assets/wood-5.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A clearing in a fir wood at night, tall picture: sky with a full moon and dark firs in the top sixth, below it one large empty rounded clearing (from 16 to 66 percent of the height, nearly full width), a dark empty hill in the lowest third. Rims: big boughs hanging in from both sides, deep blue floor. Nobody there.",
+   "transparent": false,
+   "ref": "wood-0",
+   "refUse": "same"
+  },
+  {
+   "name": "wood-6",
+   "file": "assets/wood-6.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A clearing in a fir wood at night, tall picture: sky with a full moon and dark firs in the top sixth, below it one large empty rounded clearing (from 16 to 66 percent of the height, nearly full width), a dark empty hill in the lowest third. Rims: mossy boulders, steel-blue floor. Nobody there.",
+   "transparent": false,
+   "ref": "wood-0",
+   "refUse": "same"
+  },
+  {
+   "name": "wood-7",
+   "file": "assets/wood-7.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A clearing in a fir wood at night, tall picture: sky with a full moon and dark firs in the top sixth, below it one large empty rounded clearing (from 16 to 66 percent of the height, nearly full width), a dark empty hill in the lowest third. Rims: a little house with lit windows and a red roof at the upper left, lilac floor. Nobody there.",
+   "transparent": false,
+   "ref": "wood-0",
+   "refUse": "same"
+  },
+  {
+   "name": "wood-8",
+   "file": "assets/wood-8.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A clearing in a fir wood at night, tall picture: sky with a full moon and dark firs in the top sixth, below it one large empty rounded clearing (from 16 to 66 percent of the height, nearly full width), a dark empty hill in the lowest third. Rims: a slope with orange and rose mushrooms, blue-green floor. Colder: frost patches and a few snowflakes. Nobody there.",
+   "transparent": false,
+   "ref": "wood-0",
+   "refUse": "same"
+  },
+  {
+   "name": "wood-9",
+   "file": "assets/wood-9.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A clearing in a fir wood at night, tall picture: sky with a full moon and dark firs in the top sixth, below it one large empty rounded clearing (from 16 to 66 percent of the height, nearly full width), a dark empty hill in the lowest third. Rims: autumn leaves in heaps, blue floor. Colder: frost patches and a few snowflakes. Nobody there.",
+   "transparent": false,
+   "ref": "wood-0",
+   "refUse": "same"
+  },
+  {
+   "name": "wood-10",
+   "file": "assets/wood-10.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A clearing in a fir wood at night, tall picture: sky with a full moon and dark firs in the top sixth, below it one large empty rounded clearing (from 16 to 66 percent of the height, nearly full width), a dark empty hill in the lowest third. Rims: ferns, green-blue floor. Colder: frost patches and a few snowflakes. Nobody there.",
+   "transparent": false,
+   "ref": "wood-0",
+   "refUse": "same"
+  },
+  {
+   "name": "wood-11",
+   "file": "assets/wood-11.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A clearing in a fir wood at night, tall picture: sky with a full moon and dark firs in the top sixth, below it one large empty rounded clearing (from 16 to 66 percent of the height, nearly full width), a dark empty hill in the lowest third. Rims: a low wooden fence and tufts of wool, light violet-blue floor. Colder: frost patches and a few snowflakes. Nobody there.",
+   "transparent": false,
+   "ref": "wood-0",
+   "refUse": "same"
+  },
+  {
+   "name": "wood-12",
+   "file": "assets/wood-12.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A clearing in a fir wood at night, tall picture: sky with a full moon and dark firs in the top sixth, below it one large empty rounded clearing (from 16 to 66 percent of the height, nearly full width), a dark empty hill in the lowest third. Rims: thorny rose brambles, violet floor. Colder: frost patches and a few snowflakes. Nobody there.",
+   "transparent": false,
+   "ref": "wood-0",
+   "refUse": "same"
+  },
+  {
+   "name": "wood-13",
+   "file": "assets/wood-13.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A clearing in a fir wood at night, tall picture: sky with a full moon and dark firs in the top sixth, below it one large empty rounded clearing (from 16 to 66 percent of the height, nearly full width), a dark empty hill in the lowest third. Rims: big boughs hanging in from both sides, deep blue floor. Colder: frost patches and a few snowflakes. Nobody there.",
+   "transparent": false,
+   "ref": "wood-0",
+   "refUse": "same"
+  },
+  {
+   "name": "wood-14",
+   "file": "assets/wood-14.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A clearing in a fir wood at night, tall picture: sky with a full moon and dark firs in the top sixth, below it one large empty rounded clearing (from 16 to 66 percent of the height, nearly full width), a dark empty hill in the lowest third. Rims: mossy boulders, steel-blue floor. Colder: frost patches and a few snowflakes. Nobody there.",
+   "transparent": false,
+   "ref": "wood-0",
+   "refUse": "same"
+  },
+  {
+   "name": "wood-15",
+   "file": "assets/wood-15.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A clearing in a fir wood at night, tall picture: sky with a full moon and dark firs in the top sixth, below it one large empty rounded clearing (from 16 to 66 percent of the height, nearly full width), a dark empty hill in the lowest third. Rims: a little house with lit windows and a red roof at the upper left, lilac floor. Colder: frost patches and a few snowflakes. Nobody there.",
+   "transparent": false,
+   "ref": "wood-0",
+   "refUse": "same"
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "prompt": "Cut-paper light box, night wood with a full moon: a child in a mushroom hat, seen from behind, blows a bamboo pipe; round the clearing a deer, a bear and a raccoon dog wide awake, a sheep, an owl and a hedgehog already asleep in moonlit blue, a hare in the middle just yawning."
+  }
+ ]
+}

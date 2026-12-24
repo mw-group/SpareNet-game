@@ -1,0 +1,204 @@
+{
+ "title": "All Asleep at Once",
+ "game": "A quiet puzzle with a blowpipe. Animals in a night clearing must all be asleep at the same moment; every dart is one beat. A night lasts about five minutes.",
+ "player": "Someone in bed or on a train who likes to think a little before pressing.",
+ "mood": "Hushed, warm, a little funny, everybody whispering. Never tense, never loud.",
+ "music": [
+  {
+   "name": "wood",
+   "seconds": 90,
+   "what": "In the clearings. Night air with a slow even pulse that can be counted along, wide gaps in which the sleepers are heard. It must bear being heard for an hour.",
+   "zh": "林子里的曲子"
+  },
+  {
+   "name": "home",
+   "seconds": 60,
+   "what": "Title, the nights, the pillows, the morning. A lamp in a window: the same tune, nearer and warmer, as if hummed by someone tidying up.",
+   "zh": "家里的曲子"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.08,
+   "often": "every button",
+   "what": "A soft fingertip on thick paper.",
+   "zh": "按"
+  },
+  {
+   "name": "move",
+   "seconds": 0.06,
+   "often": "changing the aim",
+   "what": "The lightest slide of paper on paper.",
+   "zh": "换瞄准"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.15,
+   "often": "something cannot be done",
+   "what": "A small dull no, friendly.",
+   "zh": "不行"
+  },
+  {
+   "name": "puff",
+   "seconds": 0.2,
+   "often": "every dart",
+   "what": "A short round breath through a hollow pipe.",
+   "zh": "吹"
+  },
+  {
+   "name": "yawn",
+   "seconds": 0.6,
+   "often": "an animal is hit",
+   "what": "One long comfortable yawn; played higher for small animals, lower for the bear.",
+   "zh": "哈欠"
+  },
+  {
+   "name": "thud",
+   "seconds": 0.2,
+   "often": "an animal lies down",
+   "what": "Something soft and heavy drops into grass.",
+   "zh": "倒下"
+  },
+  {
+   "name": "sleep1",
+   "seconds": 0.8,
+   "often": "after the thud",
+   "what": "One slow breath in and out.",
+   "zh": "睡 1"
+  },
+  {
+   "name": "sleep2",
+   "seconds": 0.8,
+   "often": "after the thud",
+   "what": "The same, a little different.",
+   "zh": "睡 2"
+  },
+  {
+   "name": "wake1",
+   "seconds": 0.3,
+   "often": "an animal wakes",
+   "what": "A sleepy questioning 'hm?'.",
+   "zh": "醒 1"
+  },
+  {
+   "name": "wake2",
+   "seconds": 0.3,
+   "often": "an animal wakes",
+   "what": "Another one, shorter.",
+   "zh": "醒 2"
+  },
+  {
+   "name": "wake3",
+   "seconds": 0.3,
+   "often": "an animal wakes",
+   "what": "Another one, a bit grumpy.",
+   "zh": "醒 3"
+  },
+  {
+   "name": "hoot",
+   "seconds": 0.9,
+   "often": "the owl wakes",
+   "what": "One clear hoot that carries through the wood.",
+   "zh": "猫头鹰叫"
+  },
+  {
+   "name": "never",
+   "seconds": 0.4,
+   "often": "dart on spikes, or too cold to sleep",
+   "what": "A dry little tick, then a shiver.",
+   "zh": "没用"
+  },
+  {
+   "name": "cake",
+   "seconds": 0.4,
+   "often": "a biscuit is taken",
+   "what": "One crisp bite and a trot away.",
+   "zh": "叼饼干"
+  },
+  {
+   "name": "land",
+   "seconds": 0.2,
+   "often": "the fire is set down; visitors hop on the sill",
+   "what": "A small thing set on wood or earth.",
+   "zh": "放下"
+  },
+  {
+   "name": "step1",
+   "seconds": 0.1,
+   "often": "Moss walks",
+   "what": "A tiptoe on leaves.",
+   "zh": "脚步 1"
+  },
+  {
+   "name": "step2",
+   "seconds": 0.1,
+   "often": "Moss walks",
+   "what": "The other foot.",
+   "zh": "脚步 2"
+  },
+  {
+   "name": "page",
+   "seconds": 0.2,
+   "often": "three charms are shown",
+   "what": "A sheet unfolds.",
+   "zh": "翻开"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.3,
+   "often": "a charm or pillow is taken",
+   "what": "Something nice goes into a pocket.",
+   "zh": "拿到"
+  },
+  {
+   "name": "flute",
+   "seconds": 0.9,
+   "often": "the reed whistle",
+   "what": "A thin reed call; everybody goes back to where they were.",
+   "zh": "竹哨"
+  },
+  {
+   "name": "song",
+   "seconds": 1.6,
+   "often": "the lullaby",
+   "what": "Three or four notes everybody knows without knowing from where.",
+   "zh": "摇篮曲"
+  },
+  {
+   "name": "all",
+   "seconds": 2.2,
+   "often": "the last one falls asleep",
+   "what": "Everything stops, one long warm note stays.",
+   "zh": "全睡着"
+  },
+  {
+   "name": "won",
+   "seconds": 1.6,
+   "often": "a night is over",
+   "what": "First light: rising, still quiet.",
+   "zh": "天亮"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.2,
+   "often": "a clearing is lost",
+   "what": "A small sigh, no reproach.",
+   "zh": "没过"
+  },
+  {
+   "name": "sweet",
+   "seconds": 0.6,
+   "often": "a moon sweet",
+   "what": "A tiny sugar star.",
+   "zh": "月亮糖"
+  },
+  {
+   "name": "stamp",
+   "seconds": 0.6,
+   "often": "the seal of a quiet night",
+   "what": "A soft press of wax.",
+   "zh": "盖章"
+  }
+ ]
+}
