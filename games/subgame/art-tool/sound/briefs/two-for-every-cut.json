@@ -1,0 +1,134 @@
+{
+ "title": "Two for Every Cut",
+ "game": "A quiet puzzle on an old brick wall. A vine grows by itself, straight on. The player only has scissors: cut a shoot and two come out, one to the left, one to the right. Every pot on the wall has to be reached before the cold, no window may be covered. Later a kudzu creeps in from the corner and wants the same pots.",
+ "player": "Someone who thinks for half a minute, cuts once, watches what grows, and often tries the same wall again. Late in the evening, headphones or phone on low.",
+ "mood": "A sunny morning in a small street, neighbours at their windows. Tidy, kind, a little funny. Nobody is in a hurry.",
+ "music": [
+  {
+   "name": "street",
+   "seconds": 90,
+   "what": "The whole game: a street in the morning while somebody prunes a vine. Stays behind the thinking, never asks for attention, can go round for an hour.",
+   "zh": "曲子"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "often": "on every button",
+   "what": "You touch a button of paper and wood.",
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "That is not possible now. A kind no.",
+   "zh": "不行"
+  },
+  {
+   "name": "snip",
+   "seconds": 0.3,
+   "often": "every 6 s",
+   "what": "THE sound of the game. Good scissors go through a green stem, clean and clear like pruning on a bright morning. Satisfying, never harsh.",
+   "zh": "剪下去"
+  },
+  {
+   "name": "rustle",
+   "seconds": 0.22,
+   "often": "twice a turn",
+   "what": "The vine grows one brick further: a very soft rustle of leaves.",
+   "count": 4,
+   "zh": "藤长一格"
+  },
+  {
+   "name": "kudzu",
+   "seconds": 0.25,
+   "often": "twice a turn in later walls",
+   "what": "The kudzu creeps one brick further: heavier, drier, a little sneaky.",
+   "count": 2,
+   "zh": "葛长一格"
+  },
+  {
+   "name": "bloom",
+   "seconds": 0.7,
+   "often": "two to six times a wall",
+   "what": "A pot opens its flower, and behind that window something wakes up: cups, a radio, a laugh. Different every time.",
+   "count": 4,
+   "zh": "一盆花开"
+  },
+  {
+   "name": "window",
+   "seconds": 0.6,
+   "often": "when it goes wrong",
+   "what": "A branch has covered a window: somebody knocks on the glass from inside.",
+   "zh": "盖住了窗"
+  },
+  {
+   "name": "water",
+   "seconds": 0.6,
+   "often": "after a good wall",
+   "what": "A neighbour waters the vine from a small can.",
+   "count": 2,
+   "zh": "浇水"
+  },
+  {
+   "name": "meow",
+   "seconds": 0.5,
+   "often": "when help comes",
+   "what": "The cat shows where to cut. Bored, sure of itself.",
+   "zh": "猫来帮忙"
+  },
+  {
+   "name": "page",
+   "seconds": 0.3,
+   "often": "now and then",
+   "what": "A sheet of paper is turned.",
+   "count": 2,
+   "zh": "翻开一页"
+  },
+  {
+   "name": "tool",
+   "seconds": 0.35,
+   "often": "once a wall",
+   "what": "A tool is used: string is pulled tight, a bowl is poured out.",
+   "zh": "用工具"
+  },
+  {
+   "name": "petal",
+   "seconds": 0.3,
+   "often": "several in a row",
+   "what": "One petal more, for a turn left over. Comes in a row, each higher than the last.",
+   "zh": "得到花瓣"
+  },
+  {
+   "name": "gift",
+   "seconds": 0.8,
+   "often": "now and then",
+   "what": "Something new from the shed.",
+   "zh": "换到新东西"
+  },
+  {
+   "name": "place",
+   "seconds": 0.15,
+   "often": "while building",
+   "what": "A pot, window or stone is set into the wall.",
+   "count": 3,
+   "zh": "摆一样东西"
+  },
+  {
+   "name": "win",
+   "seconds": 2.2,
+   "often": "after a wall",
+   "what": "The whole wall is in bloom, the street has woken up.",
+   "zh": "一面墙都开了"
+  },
+  {
+   "name": "lose",
+   "seconds": 1.6,
+   "often": "when it goes wrong",
+   "what": "It has become too cold: one breath of wind, dry leaves. Not sad, you want to try again.",
+   "zh": "天冷了"
+  }
+ ]
+}

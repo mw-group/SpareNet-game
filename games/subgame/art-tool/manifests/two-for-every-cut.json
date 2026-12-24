@@ -1,0 +1,791 @@
+{
+ "style": "Watercolour on slightly rough paper with a thin uneven brown pencil line (#54403a), soft pigment clouds, a darker rim where the paint dried, light from the upper left. Palette: old brick #d99a7c and #c97f63, plaster #f6ead8, leaf #7fa650, young leaf #b5cf62, grey kudzu #8b9a90, pale sky #cfe3e4, petal pink #e98a9b, lamp yellow #f9dc8e. Gentle, tidy, a little funny. No text, no letters, no logo, no frame. Original design.",
+ "items": [
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1024,
+    1024
+   ],
+   "prompt": "Cover picture of the game. An old brick wall in morning sun, seen straight on. One vine grows from the ground in the middle and has just been cut: from the cut two fresh shoots part to the left and the right. A pair of red-handled scissors still open near the cut, one leaf falling. A terracotta pot in bloom on the left, one still empty on the right, one lit window with an old woman with a grey bun and round glasses leaning out, a ginger cat on top of the wall. The two parting shoots are the biggest and clearest thing."
+  },
+  {
+   "name": "bg-title",
+   "file": "assets/bg-title.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "Tall background for the title page: pale blue morning sky with soft clouds in the upper third, faint roofs behind, below it a big old brick wall filling the lower two thirds with a strip of soil at the foot. Calm, no windows, no plants, no people; the middle stays quiet because buttons lie on it."
+  },
+  {
+   "name": "bg-day",
+   "file": "assets/bg-day.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "Tall background for play: pale sky with two soft clouds at the top, very faint house roofs in the middle, a sandy path at the bottom quarter. Everything pale and quiet, a wall is drawn on top. No people, no plants."
+  },
+  {
+   "name": "house-0",
+   "file": "assets/house-0.png",
+   "size": [
+    330,
+    252
+   ],
+   "prompt": "One small old town house front seen straight on, plaster in apricot, roof of red-brown tiles. The wall under the roof is empty: three windows are added later, so no windows, no door. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "house-1",
+   "file": "assets/house-1.png",
+   "size": [
+    330,
+    252
+   ],
+   "prompt": "One small old town house front seen straight on, plaster in straw yellow, roof of grey slate. The wall under the roof is empty: three windows are added later, so no windows, no door. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "house-2",
+   "file": "assets/house-2.png",
+   "size": [
+    330,
+    252
+   ],
+   "prompt": "One small old town house front seen straight on, plaster in pale moss green, roof of brown tiles. The wall under the roof is empty: three windows are added later, so no windows, no door. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "house-3",
+   "file": "assets/house-3.png",
+   "size": [
+    330,
+    252
+   ],
+   "prompt": "One small old town house front seen straight on, plaster in old rose, roof of blue-grey slate. The wall under the roof is empty: three windows are added later, so no windows, no door. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "house-4",
+   "file": "assets/house-4.png",
+   "size": [
+    330,
+    252
+   ],
+   "prompt": "One small old town house front seen straight on, plaster in pale blue-grey, roof of light brown tiles. The wall under the roof is empty: three windows are added later, so no windows, no door. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "house-5",
+   "file": "assets/house-5.png",
+   "size": [
+    330,
+    252
+   ],
+   "prompt": "One small old town house front seen straight on, plaster in sand, roof of violet-grey slate. The wall under the roof is empty: three windows are added later, so no windows, no door. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "house-6",
+   "file": "assets/house-6.png",
+   "size": [
+    330,
+    252
+   ],
+   "prompt": "One small old town house front seen straight on, plaster in dusty pink, roof of steel blue slate. The wall under the roof is empty: three windows are added later, so no windows, no door. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "house-7",
+   "file": "assets/house-7.png",
+   "size": [
+    330,
+    252
+   ],
+   "prompt": "One small old town house front seen straight on, plaster in grey-olive, roof of brick red tiles. The wall under the roof is empty: three windows are added later, so no windows, no door. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "pane",
+   "file": "assets/pane.png",
+   "size": [
+    104,
+    104
+   ],
+   "prompt": "One old house window seen straight on, plaster frame with a sill, four panes, dark blue-grey glass, half-drawn white curtains, nobody at home. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "pane-lit",
+   "file": "assets/pane-lit.png",
+   "size": [
+    104,
+    104
+   ],
+   "prompt": "The same window with warm lamp light behind it and white curtains, empty. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "pane",
+   "refUse": "same"
+  },
+  {
+   "name": "shutter",
+   "file": "assets/shutter.png",
+   "size": [
+    104,
+    104
+   ],
+   "prompt": "The same window with its two sage green slatted shutters closed. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "pane",
+   "refUse": "same"
+  },
+  {
+   "name": "stone",
+   "file": "assets/stone.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "One big rounded grey field stone built into a wall, a little moss at its foot. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "root",
+   "file": "assets/root.png",
+   "size": [
+    130,
+    70
+   ],
+   "prompt": "The foot of a vine: a short thick green-brown stem coming out of a low mound of soil, four roots, a few small leaves at both sides. The stem ends at the top edge in the middle. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "leaf",
+   "file": "assets/leaf.png",
+   "size": [
+    52,
+    34
+   ],
+   "prompt": "One simple vine leaf lying to the right, stalk end at the left edge, fresh green. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "leaf-young",
+   "file": "assets/leaf-young.png",
+   "size": [
+    52,
+    34
+   ],
+   "prompt": "The same leaf, younger, light yellow-green. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "leaf",
+   "refUse": "same"
+  },
+  {
+   "name": "leaf-cold",
+   "file": "assets/leaf-cold.png",
+   "size": [
+    52,
+    34
+   ],
+   "prompt": "The same leaf in autumn, ochre and orange. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "leaf",
+   "refUse": "same"
+  },
+  {
+   "name": "leaf-kudzu",
+   "file": "assets/leaf-kudzu.png",
+   "size": [
+    70,
+    60
+   ],
+   "prompt": "One kudzu leaf of three broad leaflets lying to the right, dull grey-green with pale veins. Clearly another shape than a simple vine leaf. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "tip",
+   "file": "assets/tip.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The growing tip of a vine pointing to the right: one long bud and two tiny leaves, light yellow-green, a soft cream glow behind it. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "tip-shut",
+   "file": "assets/tip-shut.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The tip of a vine that has stopped growing, pointing to the right: a short closed dark green bud. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "tip",
+   "refUse": "same"
+  },
+  {
+   "name": "tip-kudzu",
+   "file": "assets/tip-kudzu.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The curling tip of a kudzu pointing to the right, grey-green, one small leaf. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "drop",
+   "file": "assets/drop.png",
+   "size": [
+    30,
+    38
+   ],
+   "prompt": "One drop of water, pointed at the top, blue, with a highlight. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "scissors",
+   "file": "assets/scissors.png",
+   "size": [
+    90,
+    100
+   ],
+   "prompt": "A pair of garden scissors, blades up and open, short steel blades, red round handles. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "scissors-shut",
+   "file": "assets/scissors-shut.png",
+   "size": [
+    90,
+    100
+   ],
+   "prompt": "The same scissors closed. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "scissors",
+   "refUse": "same"
+  },
+  {
+   "name": "can",
+   "file": "assets/can.png",
+   "size": [
+    100,
+    80
+   ],
+   "prompt": "A small grey-blue watering can, the spout to the upper left. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "cat",
+   "file": "assets/cat.png",
+   "size": [
+    100,
+    110
+   ],
+   "prompt": "A ginger cat sitting upright facing us, eyes closed, white chest, tail curled at the right. It knows everything. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "petal",
+   "file": "assets/petal.png",
+   "size": [
+    44,
+    44
+   ],
+   "prompt": "One pink flower petal shaped like a small heart, a little tilted. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "bubble",
+   "file": "assets/bubble.png",
+   "size": [
+    640,
+    128
+   ],
+   "prompt": "A wide speech bubble of cream paper with a brown pencil line, the point at the left edge, empty. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "plate-main",
+   "file": "assets/plate-main.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "An empty wide button, green watercolour (#8fb458 to #6f9a4a) with rounded corners, a darker green lower edge, a pencil line and one pale brush stroke of light along the top. Used as a nine-slice: corners 30 px, middle even. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "plate-quiet",
+   "file": "assets/plate-quiet.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same button in cream paper with a sand-coloured lower edge. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-red",
+   "file": "assets/plate-red.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same button in soft red. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-bare",
+   "file": "assets/plate-bare.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same button, flat, cream, without a lower edge. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-sheet",
+   "file": "assets/plate-sheet.png",
+   "size": [
+    640,
+    860
+   ],
+   "prompt": "A sheet of cream watercolour paper with rounded corners, a brown pencil line at the edge and a second thin line inside it, empty. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "plate-tile",
+   "file": "assets/plate-tile.png",
+   "size": [
+    590,
+    130
+   ],
+   "prompt": "A small card of cream paper with rounded corners and a brown pencil line, empty. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "pot-0",
+   "file": "assets/pot-0.png",
+   "size": [
+    92,
+    100
+   ],
+   "prompt": "One hanging flower pot, terracotta, on a thin wire from a nail, soil and one tiny green sprout in it, no flower yet. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "pot-1",
+   "file": "assets/pot-1.png",
+   "size": [
+    92,
+    100
+   ],
+   "prompt": "One hanging flower pot, grey-blue, on a thin wire from a nail, soil and one tiny green sprout in it, no flower yet. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "pot-0",
+   "refUse": "same"
+  },
+  {
+   "name": "pot-2",
+   "file": "assets/pot-2.png",
+   "size": [
+    92,
+    100
+   ],
+   "prompt": "One hanging flower pot, ochre yellow with a soft shine, on a thin wire from a nail, soil and one tiny green sprout in it, no flower yet. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "pot-0",
+   "refUse": "same"
+  },
+  {
+   "name": "pot-3",
+   "file": "assets/pot-3.png",
+   "size": [
+    92,
+    100
+   ],
+   "prompt": "One hanging flower pot, mauve with four small white dots, on a thin wire from a nail, soil and one tiny green sprout in it, no flower yet. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "pot-0",
+   "refUse": "same"
+  },
+  {
+   "name": "pot-4",
+   "file": "assets/pot-4.png",
+   "size": [
+    92,
+    100
+   ],
+   "prompt": "One hanging flower pot, moss green, on a thin wire from a nail, soil and one tiny green sprout in it, no flower yet. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "pot-0",
+   "refUse": "same"
+  },
+  {
+   "name": "pot-5",
+   "file": "assets/pot-5.png",
+   "size": [
+    92,
+    100
+   ],
+   "prompt": "One hanging flower pot, cream with four small blue dots, on a thin wire from a nail, soil and one tiny green sprout in it, no flower yet. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "pot-0",
+   "refUse": "same"
+  },
+  {
+   "name": "flower-0",
+   "file": "assets/flower-0.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "One open flower seen from the front, pink, five petals, yellow heart. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "flower-1",
+   "file": "assets/flower-1.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "One open flower seen from the front, orange with a pale yellow heart, seven petals, yellow heart. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "flower-0",
+   "refUse": "same"
+  },
+  {
+   "name": "flower-2",
+   "file": "assets/flower-2.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "One open flower seen from the front, violet, nine petals, yellow heart. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "flower-0",
+   "refUse": "same"
+  },
+  {
+   "name": "flower-3",
+   "file": "assets/flower-3.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "One open flower seen from the front, cream white, five petals, yellow heart. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "flower-0",
+   "refUse": "same"
+  },
+  {
+   "name": "flower-4",
+   "file": "assets/flower-4.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "One open flower seen from the front, brick red, seven petals, yellow heart. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "flower-0",
+   "refUse": "same"
+  },
+  {
+   "name": "flower-5",
+   "file": "assets/flower-5.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "One open flower seen from the front, sky blue, nine petals, yellow heart. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "flower-0",
+   "refUse": "same"
+  },
+  {
+   "name": "head-0",
+   "file": "assets/head-0.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Head and shoulders of an old woman with a grey bun and round glasses, delighted, mauve cardigan, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "head-1",
+   "file": "assets/head-1.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Head and shoulders of a student with short dark hair and red headphones, calm, blue shirt, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "head-0",
+   "refUse": "same"
+  },
+  {
+   "name": "head-2",
+   "file": "assets/head-2.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Head and shoulders of a child with dark curls, wide eyes, amazed, orange shirt, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "head-0",
+   "refUse": "same"
+  },
+  {
+   "name": "head-3",
+   "file": "assets/head-3.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Head and shoulders of a woman with auburn hair in a side ponytail, happy, green shirt, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "head-0",
+   "refUse": "same"
+  },
+  {
+   "name": "head-4",
+   "file": "assets/head-4.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Head and shoulders of an old bald man with a white beard, happy, brick red shirt, a retired barber, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "head-0",
+   "refUse": "same"
+  },
+  {
+   "name": "head-5",
+   "file": "assets/head-5.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Head and shoulders of a woman with very long black hair, calm, pale yellow dress, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "head-0",
+   "refUse": "same"
+  },
+  {
+   "name": "head-6",
+   "file": "assets/head-6.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Head and shoulders of a boy in a green cap, amazed, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "head-0",
+   "refUse": "same"
+  },
+  {
+   "name": "head-7",
+   "file": "assets/head-7.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Head and shoulders of a woman with a blond bob and glasses, calm, pink blouse, a shy neighbour, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "head-0",
+   "refUse": "same"
+  },
+  {
+   "name": "head-8",
+   "file": "assets/head-8.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Head and shoulders of a young father with short dark hair and beard, tired and calm, cream shirt, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "head-0",
+   "refUse": "same"
+  },
+  {
+   "name": "head-9",
+   "file": "assets/head-9.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Head and shoulders of a girl with red curls, happy, blue pullover, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "head-0",
+   "refUse": "same"
+  },
+  {
+   "name": "head-10",
+   "file": "assets/head-10.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Head and shoulders of a schoolgirl with a black bob and a red bow, amazed, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "head-0",
+   "refUse": "same"
+  },
+  {
+   "name": "head-11",
+   "file": "assets/head-11.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Head and shoulders of an old man with white short hair and glasses, strict and calm, moss green waistcoat, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "head-0",
+   "refUse": "same"
+  },
+  {
+   "name": "head-12",
+   "file": "assets/head-12.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Head and shoulders of a dark-skinned woman with a bun and a cream scarf, happy, ochre dress, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "head-0",
+   "refUse": "same"
+  },
+  {
+   "name": "head-13",
+   "file": "assets/head-13.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Head and shoulders of a young woman with long brown hair and a flower in it, happy, pale blue dress, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "head-0",
+   "refUse": "same"
+  },
+  {
+   "name": "head-14",
+   "file": "assets/head-14.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Head and shoulders of a man in a red cap with a brown beard, calm, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "head-0",
+   "refUse": "same"
+  },
+  {
+   "name": "head-15",
+   "file": "assets/head-15.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Head and shoulders of a young woman with a dark ponytail and glasses, calm, lilac shirt, a reader, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "head-0",
+   "refUse": "same"
+  },
+  {
+   "name": "head-16",
+   "file": "assets/head-16.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Head and shoulders of an old lady with white curls, happy, blue-grey dress, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "head-0",
+   "refUse": "same"
+  },
+  {
+   "name": "head-17",
+   "file": "assets/head-17.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Head and shoulders of a small boy with short black hair, amazed, yellow shirt, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "head-0",
+   "refUse": "same"
+  },
+  {
+   "name": "head-18",
+   "file": "assets/head-18.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Head and shoulders of a violinist with long light brown hair, calm, red-brown jacket, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "head-0",
+   "refUse": "same"
+  },
+  {
+   "name": "head-19",
+   "file": "assets/head-19.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Head and shoulders of an old dark-skinned bald man with glasses, happy, green shirt, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "head-0",
+   "refUse": "same"
+  },
+  {
+   "name": "head-20",
+   "file": "assets/head-20.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Head and shoulders of a woman with a red-brown bob and a cream scarf, happy, navy blue dress, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "head-0",
+   "refUse": "same"
+  },
+  {
+   "name": "head-21",
+   "file": "assets/head-21.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Head and shoulders of an old woman with a white bun, calm, orange-brown shawl, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "head-0",
+   "refUse": "same"
+  },
+  {
+   "name": "head-22",
+   "file": "assets/head-22.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Head and shoulders of a man in an olive cap, happy, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "head-0",
+   "refUse": "same"
+  },
+  {
+   "name": "head-23",
+   "file": "assets/head-23.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Head and shoulders of a woman with dark curls and a flower in them, amazed, pink dress, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "ref": "head-0",
+   "refUse": "same"
+  },
+  {
+   "name": "i-rice",
+   "file": "assets/i-rice.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A blue-grey bowl of cloudy rice water with three grains in it. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "i-twine",
+   "file": "assets/i-twine.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A ball of straw-coloured twine with a loose end. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "i-bud",
+   "file": "assets/i-bud.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A piece of old vine lying flat with one fresh shoot of two leaves growing up from it. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "i-again",
+   "file": "assets/i-again.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A round arrow, dark brown, one bold brush stroke. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "i-before",
+   "file": "assets/i-before.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A small pair of scissors with an arrow below it that points left to a bar: back to before the cut. Dark brown arrow. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "i-lock",
+   "file": "assets/i-lock.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A small brass padlock. Only this one thing, transparent background, no ground shadow, nothing else."
+  }
+ ]
+}

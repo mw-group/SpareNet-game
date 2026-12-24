@@ -1,0 +1,74 @@
+{
+  "en": {
+    "goal": "Lead the vine to every empty pot on the wall before the cold comes, and leave the windows free.",
+    "steps": [
+      "The vine grows by itself, straight on. You cannot stop it or turn it. You only have scissors.",
+      "Cut a shoot and two come out of it, one turned a little left, one a little right. One cut a turn, or none.",
+      "The vine has a fixed strength each turn. The more shoots, the slower each of them grows.",
+      "A shoot that runs into a stone, an edge or another branch stops and eats nothing. The others grow faster. It can still be cut.",
+      "A shoot that touches a pot makes it bloom. Covering a window, or the kudzu reaching a pot first, ends the try."
+    ],
+    "controls": [
+      { "input": "Tap a shoot, tap it again", "does": "Look three turns ahead, then cut" },
+      { "input": "Big button / Enter / X on a gamepad", "does": "Let it grow; keep it pressed to look ahead" },
+      { "input": "Left, right / stick", "does": "Choose a shoot" },
+      { "input": "Space / A on a gamepad", "does": "Cut" },
+      { "input": "C / Y on a gamepad", "does": "Use the tool" },
+      { "input": "Down", "does": "Go to the buttons" }
+    ],
+    "tips": [
+      "The drop hangs on the shoot that grows next.",
+      "Diagonal shoots slip between two stones.",
+      "Petals buy tools and glazes in the shed. Finish within one turn of the fewest and the neighbour comes out to water.",
+      "After the third house you can build walls of your own and send their code to friends."
+    ]
+  },
+  "ja": {
+    "goal": "寒くなる前に、壁の空き鉢ぜんぶへ枝をとどけます。窓はふさがないこと。",
+    "steps": [
+      "枝はひとりでに、まっすぐ伸びます。止めることも曲げることもできません。使えるのは、はさみだけです。",
+      "枝先を切ると、すこし左とすこし右に一本ずつ、合わせて二本出ます。切れるのは一回に一度。切らなくてもかまいません。",
+      "一回に伸びる力は決まっています。枝がふえるほど、一本ずつは遅くなります。",
+      "石や壁のはし、ほかの枝にあたると、その枝は止まって力を使いません。のこりの枝が速くなります。止まった枝も切れます。",
+      "鉢に枝がとどくと花が咲きます。窓をふさいだり、葛に先を越されたりしたら、やり直しです。"
+    ],
+    "controls": [
+      { "input": "枝先にふれて、もう一度ふれる", "does": "三回先を見てから切る" },
+      { "input": "大きいボタン／エンター／ゲームパッドのX", "does": "伸ばしておく。押したままで先が見える" },
+      { "input": "左右キー／スティック", "does": "枝をえらぶ" },
+      { "input": "スペース／ゲームパッドのA", "does": "切る" },
+      { "input": "C／ゲームパッドのY", "does": "道具を使う" },
+      { "input": "下キー", "does": "ボタンの列へ" }
+    ],
+    "tips": [
+      "しずくの付いた枝が、次に伸びます。",
+      "ななめの枝は、石と石のあいだを抜けられます。",
+      "花びらは、小屋で道具や鉢の色と取りかえられます。いちばん早い回数の一回おくれまでなら、ご近所さんが水をやりに出てきます。",
+      "三軒目が済むと、自分で壁をつくって、コードを友だちに送れます。"
+    ]
+  },
+  "zh": {
+    "goal": "天冷以前，让藤碰到墙上所有的空花盆，窗不能盖住。",
+    "steps": [
+      "藤自己会一直往前长，停不下来，也不会拐弯。你手里只有剪刀。",
+      "剪掉一个枝头，断口上冒出两枝，一枝偏左，一枝偏右。一轮剪一刀，也可以不剪。",
+      "每一轮的力气是固定的。枝头越多，每一枝长得越慢。",
+      "撞上石头、墙边或别的枝，这一枝就停住，不再费力气，别的枝会长得更快。停住的枝也能剪。",
+      "枝头碰到花盆，花就开。盖住一扇窗，或者葛先碰到花盆，这一次就不成。"
+    ],
+    "controls": [
+      { "input": "点枝头，再点一次", "does": "先看三轮以后，再剪" },
+      { "input": "大按钮／回车／手柄 X", "does": "由它长；按住可以先看看以后" },
+      { "input": "左右键／摇杆", "does": "挑枝头" },
+      { "input": "空格／手柄 A", "does": "剪" },
+      { "input": "C 键／手柄 Y", "does": "用工具" },
+      { "input": "下键", "does": "到那排按钮" }
+    ],
+    "tips": [
+      "挂着水滴的那枝，下一个长。",
+      "斜着长的枝，能从两块石头中间穿过去。",
+      "花瓣可以在工具棚换工具和花盆的釉色。比最快只多一轮以内，邻居会探出头来浇水。",
+      "过了第三栋楼，就能自己砌墙，把短码发给朋友。"
+    ]
+  }
+}
