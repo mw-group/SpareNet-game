@@ -1100,4 +1100,8 @@ export const zh: Texts = {
   'staff.logAdded': '添加公司账号',
   'staff.logLevel': '修改公司等级',
   'staff.logRemoved': '移除公司账号',
+  'staff.chartAccounts': '账号',
+  'staff.chartPlays': '游玩',
+  'staff.chartRuns': '生成',
+  'staff.chartMoney': '资金',
 };

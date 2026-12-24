@@ -3,6 +3,7 @@
 import { Ban, ShieldPlus, Trash2, TrendingDown, TrendingUp } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { api, errorText, useApi } from '../api';
+import { CHART, DayChart } from '../charts';
 import { day, usd, type Game } from '../data';
 import { compact, useT, type T } from '../i18n';
 import { SearchBox, SortTh, useList, type Sort } from '../list';
@@ -65,6 +66,13 @@ export function OverviewPage() {
   const p = d?.people, m = d?.money;
   // The newest day first: that is the one looked at most.
   const rows = d ? d.names.map((name, i) => ({ name, i })).reverse() : [];
+  // The charts read oldest to newest, left to right.
+  const perDay = d ? d.names.map((day, i) => ({
+    day,
+    ...(p ? { fresh: p.newUsers.perDay[i], soFar: p.usersSoFar[i], plays: p.plays.perDay[i], players: p.players.perDay[i], made: p.gamesMade.perDay[i], done: p.jobsDone.perDay[i], failed: p.jobsFailed.perDay[i] } : {}),
+    ...(m ? { income: m.income.perDay[i] / 1e6, usage: m.usage.perDay[i] / 1e6, cost: m.cost.perDay[i] / 1e6 } : {}),
+  })) : [];
+  const dollars = (n: number) => '$' + (Math.abs(n) >= 100 ? Math.round(n).toLocaleString() : n.toFixed(2));
   return (
     <>
       <PageHead title={t('staff.overview')} sub={t('staff.overviewSub')}>
@@ -88,6 +96,26 @@ export function OverviewPage() {
               <Figure t={t} label={t('staff.cost')} value={usd(m.cost.sum)} series={m.cost} calm />
             </div>
           )}
+          <div className="mt-5 grid gap-3 xl:grid-cols-2" data-charts>
+            {p && <DayChart title={t('staff.chartAccounts')} rows={perDay} series={[
+              { key: 'fresh', label: t('staff.newUsers'), color: CHART.blue, as: 'bar' },
+              { key: 'soFar', label: t('staff.allUsers'), color: CHART.green, as: 'line', right: true },
+            ]} />}
+            {p && <DayChart title={t('staff.chartPlays')} rows={perDay} series={[
+              { key: 'plays', label: t('common.plays'), color: CHART.blue, as: 'area' },
+              { key: 'players', label: t('staff.players'), color: CHART.orange, as: 'line' },
+            ]} />}
+            {p && <DayChart title={t('staff.chartRuns')} rows={perDay} series={[
+              { key: 'done', label: t('staff.runsDone'), color: CHART.green, as: 'bar', stack: 'runs' },
+              { key: 'failed', label: t('staff.runsFailed'), color: CHART.bad, as: 'bar', stack: 'runs' },
+              { key: 'made', label: t('staff.gamesMade'), color: CHART.amber, as: 'line' },
+            ]} />}
+            {m && <DayChart title={t('staff.chartMoney')} rows={perDay} format={dollars} series={[
+              { key: 'income', label: t('staff.income'), color: CHART.green, as: 'bar' },
+              { key: 'usage', label: t('staff.usage'), color: CHART.blue, as: 'line' },
+              { key: 'cost', label: t('staff.cost'), color: CHART.orange, as: 'line' },
+            ]} />}
+          </div>
           <h2 className="mb-3 mt-8 text-lg font-semibold">{t('staff.byDay')}</h2>
           <Card>
             <Table head={<tr><th>{t('common.date')}</th>

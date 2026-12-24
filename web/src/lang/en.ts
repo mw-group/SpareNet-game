@@ -1099,6 +1099,10 @@ export const en = {
   'staff.logAdded': 'Company account added',
   'staff.logLevel': 'Company level changed',
   'staff.logRemoved': 'Company account removed',
+  'staff.chartAccounts': 'Accounts',
+  'staff.chartPlays': 'Plays',
+  'staff.chartRuns': 'Generation',
+  'staff.chartMoney': 'Money',
 };
 
 export type Key = keyof typeof en;

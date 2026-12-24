@@ -1100,4 +1100,8 @@ export const ja: Texts = {
   'staff.logAdded': '会社アカウント追加',
   'staff.logLevel': '会社レベル変更',
   'staff.logRemoved': '会社アカウント削除',
+  'staff.chartAccounts': 'アカウント',
+  'staff.chartPlays': 'プレイ',
+  'staff.chartRuns': '生成',
+  'staff.chartMoney': 'お金',
 };
