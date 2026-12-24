@@ -668,7 +668,8 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     const byDay = await db.all(`select substr(started_at, 1, 10) as day, count(*) as visits, coalesce(sum(seconds), 0) as seconds from game_sessions where game_id = ? and started_at >= ? group by day order by day`, m[1], since);
     const byDevice = await db.all(`select device, count(*) as visits from game_sessions where game_id = ? and started_at >= ? group by device order by visits desc`, m[1], since);
     const byCountry = await db.all(`select coalesce(country, '') as country, count(*) as visits from game_sessions where game_id = ? and started_at >= ? group by country order by visits desc limit 20`, m[1], since);
-    const scenes = await db.all(`select scene, count(distinct session) as visits from game_events where game_id = ? and name = 'scene' and at >= ? group by scene order by visits desc limit 50`, m[1], since);
+    // In the order a visit comes by them: the earliest moment any visit reached the scene.
+    const scenes = await db.all(`select scene, count(distinct session) as visits from game_events where game_id = ? and name = 'scene' and at >= ? group by scene order by min(t), visits desc limit 50`, m[1], since);
     const events = await db.all(`select name, count(*) as times, count(distinct session) as visits from game_events where game_id = ? and name != 'scene' and at >= ? group by name order by times desc limit 50`, m[1], since);
     return json({ days, total, byDay, byDevice, byCountry, scenes, events });
   }

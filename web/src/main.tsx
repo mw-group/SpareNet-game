@@ -12,6 +12,7 @@ import { SearchPage } from './pages/discover';
 import { CommentsAdminPage, FriendsPage } from './pages/social';
 import { FavoritesPage, GamePage, HistoryPage, HomePage, RankPage } from './pages/player';
 import { AssetsPage, CreatePage, EarningsPage, MyGamesPage } from './pages/studio';
+import { StatsPage } from './pages/stats';
 import { PlayerPage, ProfilePage } from './pages/profile';
 import { Link, Router, match, useLocationKey, usePath } from './router';
 import { Empty, ToastHost } from './ui';
@@ -28,7 +29,8 @@ function Routes() {
   const path = usePath();
   const key = useLocationKey();
   if (path.startsWith('/studio')) {
-    const page = path === '/studio' ? <CreatePage /> : path === '/studio/games' ? <MyGamesPage /> : path === '/studio/assets' ? <AssetsPage /> : path === '/studio/earnings' ? <EarningsPage /> : <NotFound />;
+    const stats = match('/studio/games/:id/stats', path);
+    const page = stats ? <StatsPage id={stats.id} key={stats.id} /> : path === '/studio' ? <CreatePage /> : path === '/studio/games' ? <MyGamesPage /> : path === '/studio/assets' ? <AssetsPage /> : path === '/studio/earnings' ? <EarningsPage /> : <NotFound />;
     return <StudioShell>{page}</StudioShell>;
   }
   if (path.startsWith('/admin')) {

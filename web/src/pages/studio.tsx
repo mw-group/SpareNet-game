@@ -1,7 +1,7 @@
 // Creator studio: make a game from one sentence, manage games and assets, see credit and earnings.
 
 import {
-  Check, CircleDashed, Code2, Eye, EyeOff, FileAudio, FileImage, FileJson, Film, Hammer, ImagePlus, Lightbulb, Loader, Music, Palette, Pencil,
+  ChartColumn, Check, CircleDashed, Code2, Eye, EyeOff, FileAudio, FileImage, FileJson, Film, Hammer, ImagePlus, Lightbulb, Loader, Music, Palette, Pencil,
   Play, Search, Send, Sparkles, Upload, Wand2, type LucideIcon,
 } from 'lucide-react';
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
@@ -249,6 +249,7 @@ export function MyGamesPage() {
                   <td>
                     <div className="flex justify-end gap-1">
                       <Button size="sm" kind="ghost" onClick={() => navigate('/g/' + x.id)}><Eye size={15} />{t('common.open')}</Button>
+                      <Button size="sm" kind="ghost" data-action="stats" onClick={() => navigate(`/studio/games/${x.id}/stats`)}><ChartColumn size={15} />{t('studio.data')}</Button>
                       <Button size="sm" onClick={() => setEditing(x)}><Pencil size={15} />{t('studio.edit')}</Button>
                       {x.playable && (x.status === 'draft' || x.status === 'rejected' || x.status === 'unlisted') && (
                         <Button size="sm" kind="primary" onClick={() => act(`/studio/games/${x.id}/submit`, t('studio.sentForReview'))}><Send size={15} />{t('studio.submit')}</Button>
