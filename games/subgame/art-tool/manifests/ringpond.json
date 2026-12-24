@@ -1,0 +1,1141 @@
+{
+ "style": "Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+ "items": [
+  {
+   "name": "frog-bean-sit",
+   "file": "assets/img/frog-bean-sit.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "a tiny light green frog with big round eyes, a little surprised, on a round floating lily leaf, seen from the front and slightly from above, sitting calmly, eyes open. The same figure, size and place in every pose. Only this figure, no scenery. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "frog-bean-knock",
+   "file": "assets/img/frog-bean-knock.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "a tiny light green frog with big round eyes, a little surprised, on a round floating lily leaf, seen from the front and slightly from above, bending forward with closed eyes and touching the water beside the leaf with its right hand, mouth open in a small o. The same figure, size and place in every pose. Only this figure, no scenery. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "frog-bean-sleep",
+   "file": "assets/img/frog-bean-sleep.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "a tiny light green frog with big round eyes, a little surprised, on a round floating lily leaf, seen from the front and slightly from above, asleep, eyes closed, a little lower. The same figure, size and place in every pose. Only this figure, no scenery. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "frog-ripple-sit",
+   "file": "assets/img/frog-ripple-sit.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "a slim sea-green frog with pale curved lines on its forehead, on a round floating lily leaf, seen from the front and slightly from above, sitting calmly, eyes open. The same figure, size and place in every pose. Only this figure, no scenery. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "frog-ripple-knock",
+   "file": "assets/img/frog-ripple-knock.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "a slim sea-green frog with pale curved lines on its forehead, on a round floating lily leaf, seen from the front and slightly from above, bending forward with closed eyes and touching the water beside the leaf with its right hand, mouth open in a small o. The same figure, size and place in every pose. Only this figure, no scenery. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "frog-ripple-sleep",
+   "file": "assets/img/frog-ripple-sleep.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "a slim sea-green frog with pale curved lines on its forehead, on a round floating lily leaf, seen from the front and slightly from above, asleep, eyes closed, a little lower. The same figure, size and place in every pose. Only this figure, no scenery. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "frog-hush-sit",
+   "file": "assets/img/frog-hush-sit.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "a grey-blue frog in a cream scarf, quiet and listening, on a round floating lily leaf, seen from the front and slightly from above, sitting calmly, eyes open. The same figure, size and place in every pose. Only this figure, no scenery. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "frog-hush-knock",
+   "file": "assets/img/frog-hush-knock.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "a grey-blue frog in a cream scarf, quiet and listening, on a round floating lily leaf, seen from the front and slightly from above, bending forward with closed eyes and touching the water beside the leaf with its right hand, mouth open in a small o. The same figure, size and place in every pose. Only this figure, no scenery. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "frog-hush-sleep",
+   "file": "assets/img/frog-hush-sleep.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "a grey-blue frog in a cream scarf, quiet and listening, on a round floating lily leaf, seen from the front and slightly from above, asleep, eyes closed, a little lower. The same figure, size and place in every pose. Only this figure, no scenery. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "frog-plump-sit",
+   "file": "assets/img/frog-plump-sit.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "a very round olive frog with a wide mouth, on a round floating lily leaf, seen from the front and slightly from above, sitting calmly, eyes open. The same figure, size and place in every pose. Only this figure, no scenery. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "frog-plump-knock",
+   "file": "assets/img/frog-plump-knock.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "a very round olive frog with a wide mouth, on a round floating lily leaf, seen from the front and slightly from above, bending forward with closed eyes and touching the water beside the leaf with its right hand, mouth open in a small o. The same figure, size and place in every pose. Only this figure, no scenery. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "frog-plump-sleep",
+   "file": "assets/img/frog-plump-sleep.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "a very round olive frog with a wide mouth, on a round floating lily leaf, seen from the front and slightly from above, asleep, eyes closed, a little lower. The same figure, size and place in every pose. Only this figure, no scenery. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "frog-twice-sit",
+   "file": "assets/img/frog-twice-sit.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "an orange frog with three brown dots on its forehead, eager, on a round floating lily leaf, seen from the front and slightly from above, sitting calmly, eyes open. The same figure, size and place in every pose. Only this figure, no scenery. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "frog-twice-knock",
+   "file": "assets/img/frog-twice-knock.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "an orange frog with three brown dots on its forehead, eager, on a round floating lily leaf, seen from the front and slightly from above, bending forward with closed eyes and touching the water beside the leaf with its right hand, mouth open in a small o. The same figure, size and place in every pose. Only this figure, no scenery. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "frog-twice-sleep",
+   "file": "assets/img/frog-twice-sleep.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "an orange frog with three brown dots on its forehead, eager, on a round floating lily leaf, seen from the front and slightly from above, asleep, eyes closed, a little lower. The same figure, size and place in every pose. Only this figure, no scenery. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "frog-dew-sit",
+   "file": "assets/img/frog-dew-sit.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "a small pale mint frog with one drop of water on its head, on a round floating lily leaf, seen from the front and slightly from above, sitting calmly, eyes open. The same figure, size and place in every pose. Only this figure, no scenery. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "frog-dew-knock",
+   "file": "assets/img/frog-dew-knock.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "a small pale mint frog with one drop of water on its head, on a round floating lily leaf, seen from the front and slightly from above, bending forward with closed eyes and touching the water beside the leaf with its right hand, mouth open in a small o. The same figure, size and place in every pose. Only this figure, no scenery. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "frog-dew-sleep",
+   "file": "assets/img/frog-dew-sleep.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "a small pale mint frog with one drop of water on its head, on a round floating lily leaf, seen from the front and slightly from above, asleep, eyes closed, a little lower. The same figure, size and place in every pose. Only this figure, no scenery. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "frog-moss-sit",
+   "file": "assets/img/frog-moss-sit.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "a dark green frog with a cushion of moss and one small flower on its back, on a round floating lily leaf, seen from the front and slightly from above, sitting calmly, eyes open. The same figure, size and place in every pose. Only this figure, no scenery. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "frog-moss-knock",
+   "file": "assets/img/frog-moss-knock.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "a dark green frog with a cushion of moss and one small flower on its back, on a round floating lily leaf, seen from the front and slightly from above, bending forward with closed eyes and touching the water beside the leaf with its right hand, mouth open in a small o. The same figure, size and place in every pose. Only this figure, no scenery. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "frog-moss-sleep",
+   "file": "assets/img/frog-moss-sleep.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "a dark green frog with a cushion of moss and one small flower on its back, on a round floating lily leaf, seen from the front and slightly from above, asleep, eyes closed, a little lower. The same figure, size and place in every pose. Only this figure, no scenery. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "frog-late-sit",
+   "file": "assets/img/frog-late-sit.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "a mauve frog with heavy half closed eyelids, dreamy, on a round floating lily leaf, seen from the front and slightly from above, sitting calmly, eyes open. The same figure, size and place in every pose. Only this figure, no scenery. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "frog-late-knock",
+   "file": "assets/img/frog-late-knock.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "a mauve frog with heavy half closed eyelids, dreamy, on a round floating lily leaf, seen from the front and slightly from above, bending forward with closed eyes and touching the water beside the leaf with its right hand, mouth open in a small o. The same figure, size and place in every pose. Only this figure, no scenery. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "frog-late-sleep",
+   "file": "assets/img/frog-late-sleep.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "a mauve frog with heavy half closed eyelids, dreamy, on a round floating lily leaf, seen from the front and slightly from above, asleep, eyes closed, a little lower. The same figure, size and place in every pose. Only this figure, no scenery. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "frog-bell-sit",
+   "file": "assets/img/frog-bell-sit.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "a golden yellow frog with a small round bell on a red cord, on a round floating lily leaf, seen from the front and slightly from above, sitting calmly, eyes open. The same figure, size and place in every pose. Only this figure, no scenery. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "frog-bell-knock",
+   "file": "assets/img/frog-bell-knock.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "a golden yellow frog with a small round bell on a red cord, on a round floating lily leaf, seen from the front and slightly from above, bending forward with closed eyes and touching the water beside the leaf with its right hand, mouth open in a small o. The same figure, size and place in every pose. Only this figure, no scenery. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "frog-bell-sleep",
+   "file": "assets/img/frog-bell-sleep.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "a golden yellow frog with a small round bell on a red cord, on a round floating lily leaf, seen from the front and slightly from above, asleep, eyes closed, a little lower. The same figure, size and place in every pose. Only this figure, no scenery. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "frog-hill-sit",
+   "file": "assets/img/frog-hill-sit.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "a slate-blue frog with a snowy mountain shape on its forehead, on a round floating lily leaf, seen from the front and slightly from above, sitting calmly, eyes open. The same figure, size and place in every pose. Only this figure, no scenery. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "frog-hill-knock",
+   "file": "assets/img/frog-hill-knock.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "a slate-blue frog with a snowy mountain shape on its forehead, on a round floating lily leaf, seen from the front and slightly from above, bending forward with closed eyes and touching the water beside the leaf with its right hand, mouth open in a small o. The same figure, size and place in every pose. Only this figure, no scenery. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "frog-hill-sleep",
+   "file": "assets/img/frog-hill-sleep.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "a slate-blue frog with a snowy mountain shape on its forehead, on a round floating lily leaf, seen from the front and slightly from above, asleep, eyes closed, a little lower. The same figure, size and place in every pose. Only this figure, no scenery. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "frog-parasol-sit",
+   "file": "assets/img/frog-parasol-sit.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "a fresh green frog under a red paper umbrella, on a round floating lily leaf, seen from the front and slightly from above, sitting calmly, eyes open. The same figure, size and place in every pose. Only this figure, no scenery. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "frog-parasol-knock",
+   "file": "assets/img/frog-parasol-knock.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "a fresh green frog under a red paper umbrella, on a round floating lily leaf, seen from the front and slightly from above, bending forward with closed eyes and touching the water beside the leaf with its right hand, mouth open in a small o. The same figure, size and place in every pose. Only this figure, no scenery. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "frog-parasol-sleep",
+   "file": "assets/img/frog-parasol-sleep.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "a fresh green frog under a red paper umbrella, on a round floating lily leaf, seen from the front and slightly from above, asleep, eyes closed, a little lower. The same figure, size and place in every pose. Only this figure, no scenery. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "frog-monk-sit",
+   "file": "assets/img/frog-monk-sit.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "a sand-coloured frog in a brown robe with a yellow sash, dignified, on a round floating lily leaf, seen from the front and slightly from above, sitting calmly, eyes open. The same figure, size and place in every pose. Only this figure, no scenery. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "frog-monk-knock",
+   "file": "assets/img/frog-monk-knock.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "a sand-coloured frog in a brown robe with a yellow sash, dignified, on a round floating lily leaf, seen from the front and slightly from above, bending forward with closed eyes and touching the water beside the leaf with its right hand, mouth open in a small o. The same figure, size and place in every pose. Only this figure, no scenery. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "frog-monk-sleep",
+   "file": "assets/img/frog-monk-sleep.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "a sand-coloured frog in a brown robe with a yellow sash, dignified, on a round floating lily leaf, seen from the front and slightly from above, asleep, eyes closed, a little lower. The same figure, size and place in every pose. Only this figure, no scenery. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "frog-drum-sit",
+   "file": "assets/img/frog-drum-sit.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "a huge old brown bullfrog, slow and kind, on a round floating lily leaf, seen from the front and slightly from above, sitting calmly, eyes open. The same figure, size and place in every pose. Only this figure, no scenery. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "frog-drum-knock",
+   "file": "assets/img/frog-drum-knock.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "a huge old brown bullfrog, slow and kind, on a round floating lily leaf, seen from the front and slightly from above, bending forward with closed eyes and touching the water beside the leaf with its right hand, mouth open in a small o. The same figure, size and place in every pose. Only this figure, no scenery. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "frog-drum-sleep",
+   "file": "assets/img/frog-drum-sleep.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "a huge old brown bullfrog, slow and kind, on a round floating lily leaf, seen from the front and slightly from above, asleep, eyes closed, a little lower. The same figure, size and place in every pose. Only this figure, no scenery. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "frog-moon-sit",
+   "file": "assets/img/frog-moon-sit.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "a huge pale bullfrog with a golden crescent on its forehead, on a round floating lily leaf, seen from the front and slightly from above, sitting calmly, eyes open. The same figure, size and place in every pose. Only this figure, no scenery. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "frog-moon-knock",
+   "file": "assets/img/frog-moon-knock.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "a huge pale bullfrog with a golden crescent on its forehead, on a round floating lily leaf, seen from the front and slightly from above, bending forward with closed eyes and touching the water beside the leaf with its right hand, mouth open in a small o. The same figure, size and place in every pose. Only this figure, no scenery. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "frog-moon-sleep",
+   "file": "assets/img/frog-moon-sleep.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "a huge pale bullfrog with a golden crescent on its forehead, on a round floating lily leaf, seen from the front and slightly from above, asleep, eyes closed, a little lower. The same figure, size and place in every pose. Only this figure, no scenery. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "lotus-0",
+   "file": "assets/img/lotus-0.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a pale pink lotus with a golden heart seen straight from above, stage 0 of opening, where 0 is a closed bud and 7 is wide open with all petals spread. Same centre and same size of the plant in all eight stages. Only this object. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "rich-0",
+   "file": "assets/img/rich-0.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a lotus glowing from rose at the heart to warm apricot at the tips seen straight from above, stage 0 of opening, where 0 is a closed bud and 7 is wide open with all petals spread. Same centre and same size of the plant in all eight stages. Only this object. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "lily-0",
+   "file": "assets/img/lily-0.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a white water lily with a golden heart seen straight from above, stage 0 of opening, where 0 is a closed bud and 7 is wide open with all petals spread. Same centre and same size of the plant in all eight stages. Only this object. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "lotus-1",
+   "file": "assets/img/lotus-1.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a pale pink lotus with a golden heart seen straight from above, stage 1 of opening, where 0 is a closed bud and 7 is wide open with all petals spread. Same centre and same size of the plant in all eight stages. Only this object. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "rich-1",
+   "file": "assets/img/rich-1.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a lotus glowing from rose at the heart to warm apricot at the tips seen straight from above, stage 1 of opening, where 0 is a closed bud and 7 is wide open with all petals spread. Same centre and same size of the plant in all eight stages. Only this object. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "lily-1",
+   "file": "assets/img/lily-1.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a white water lily with a golden heart seen straight from above, stage 1 of opening, where 0 is a closed bud and 7 is wide open with all petals spread. Same centre and same size of the plant in all eight stages. Only this object. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "lotus-2",
+   "file": "assets/img/lotus-2.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a pale pink lotus with a golden heart seen straight from above, stage 2 of opening, where 0 is a closed bud and 7 is wide open with all petals spread. Same centre and same size of the plant in all eight stages. Only this object. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "rich-2",
+   "file": "assets/img/rich-2.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a lotus glowing from rose at the heart to warm apricot at the tips seen straight from above, stage 2 of opening, where 0 is a closed bud and 7 is wide open with all petals spread. Same centre and same size of the plant in all eight stages. Only this object. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "lily-2",
+   "file": "assets/img/lily-2.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a white water lily with a golden heart seen straight from above, stage 2 of opening, where 0 is a closed bud and 7 is wide open with all petals spread. Same centre and same size of the plant in all eight stages. Only this object. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "lotus-3",
+   "file": "assets/img/lotus-3.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a pale pink lotus with a golden heart seen straight from above, stage 3 of opening, where 0 is a closed bud and 7 is wide open with all petals spread. Same centre and same size of the plant in all eight stages. Only this object. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "rich-3",
+   "file": "assets/img/rich-3.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a lotus glowing from rose at the heart to warm apricot at the tips seen straight from above, stage 3 of opening, where 0 is a closed bud and 7 is wide open with all petals spread. Same centre and same size of the plant in all eight stages. Only this object. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "lily-3",
+   "file": "assets/img/lily-3.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a white water lily with a golden heart seen straight from above, stage 3 of opening, where 0 is a closed bud and 7 is wide open with all petals spread. Same centre and same size of the plant in all eight stages. Only this object. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "lotus-4",
+   "file": "assets/img/lotus-4.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a pale pink lotus with a golden heart seen straight from above, stage 4 of opening, where 0 is a closed bud and 7 is wide open with all petals spread. Same centre and same size of the plant in all eight stages. Only this object. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "rich-4",
+   "file": "assets/img/rich-4.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a lotus glowing from rose at the heart to warm apricot at the tips seen straight from above, stage 4 of opening, where 0 is a closed bud and 7 is wide open with all petals spread. Same centre and same size of the plant in all eight stages. Only this object. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "lily-4",
+   "file": "assets/img/lily-4.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a white water lily with a golden heart seen straight from above, stage 4 of opening, where 0 is a closed bud and 7 is wide open with all petals spread. Same centre and same size of the plant in all eight stages. Only this object. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "lotus-5",
+   "file": "assets/img/lotus-5.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a pale pink lotus with a golden heart seen straight from above, stage 5 of opening, where 0 is a closed bud and 7 is wide open with all petals spread. Same centre and same size of the plant in all eight stages. Only this object. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "rich-5",
+   "file": "assets/img/rich-5.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a lotus glowing from rose at the heart to warm apricot at the tips seen straight from above, stage 5 of opening, where 0 is a closed bud and 7 is wide open with all petals spread. Same centre and same size of the plant in all eight stages. Only this object. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "lily-5",
+   "file": "assets/img/lily-5.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a white water lily with a golden heart seen straight from above, stage 5 of opening, where 0 is a closed bud and 7 is wide open with all petals spread. Same centre and same size of the plant in all eight stages. Only this object. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "lotus-6",
+   "file": "assets/img/lotus-6.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a pale pink lotus with a golden heart seen straight from above, stage 6 of opening, where 0 is a closed bud and 7 is wide open with all petals spread. Same centre and same size of the plant in all eight stages. Only this object. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "rich-6",
+   "file": "assets/img/rich-6.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a lotus glowing from rose at the heart to warm apricot at the tips seen straight from above, stage 6 of opening, where 0 is a closed bud and 7 is wide open with all petals spread. Same centre and same size of the plant in all eight stages. Only this object. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "lily-6",
+   "file": "assets/img/lily-6.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a white water lily with a golden heart seen straight from above, stage 6 of opening, where 0 is a closed bud and 7 is wide open with all petals spread. Same centre and same size of the plant in all eight stages. Only this object. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "lotus-7",
+   "file": "assets/img/lotus-7.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a pale pink lotus with a golden heart seen straight from above, stage 7 of opening, where 0 is a closed bud and 7 is wide open with all petals spread. Same centre and same size of the plant in all eight stages. Only this object. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "rich-7",
+   "file": "assets/img/rich-7.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a lotus glowing from rose at the heart to warm apricot at the tips seen straight from above, stage 7 of opening, where 0 is a closed bud and 7 is wide open with all petals spread. Same centre and same size of the plant in all eight stages. Only this object. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "lily-7",
+   "file": "assets/img/lily-7.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a white water lily with a golden heart seen straight from above, stage 7 of opening, where 0 is a closed bud and 7 is wide open with all petals spread. Same centre and same size of the plant in all eight stages. Only this object. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "bud",
+   "file": "assets/img/bud.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A closed lotus bud, greyish pink, with two small green leaves at its foot. Only this object. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "bud-warm",
+   "file": "assets/img/bud-warm.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The same closed lotus bud in warm rose, with a very soft glow round it: it is about to open. Only this object. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "bud-lily",
+   "file": "assets/img/bud-lily.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A closed water lily bud, greyish green-white, with two small green leaves at its foot. Only this object. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "bud-lily-warm",
+   "file": "assets/img/bud-lily-warm.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The same closed water lily bud in warm cream white with a very soft glow round it. Only this object. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "pond-0",
+   "file": "assets/img/pond-0.png",
+   "size": [
+    600,
+    1200
+   ],
+   "prompt": "A small pond behind a house, seen straight from above, tall picture: irregular water of even deep teal, lighter toward the shore, a bright wet line where it meets the grass; reeds at the upper left, three stepping stones and a wooden bucket below. The water itself empty and calm. No people, no animals. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "fill": true
+  },
+  {
+   "name": "pond-1",
+   "file": "assets/img/pond-1.png",
+   "size": [
+    600,
+    1200
+   ],
+   "prompt": "A mill pond seen straight from above, tall picture: even blue-teal water, dry straw-coloured ground, a wooden race in the middle of the left and of the right edge, a row of wooden planks below. The water empty and calm. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "fill": true
+  },
+  {
+   "name": "pond-2",
+   "file": "assets/img/pond-2.png",
+   "size": [
+    600,
+    1200
+   ],
+   "prompt": "The lotus pond of a temple seen straight from above, tall picture: even dark green water, a few red maple leaves near the shore, three stone steps at the top and a small stone lantern with warm light at the upper right. The water empty and calm. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "fill": true
+  },
+  {
+   "name": "pond-3",
+   "file": "assets/img/pond-3.png",
+   "size": [
+    600,
+    1200
+   ],
+   "prompt": "A mountain lake seen from above, tall picture: clear blue water in which dark mountains with snowy tops lie upside down in the upper part, grey stones along the shore. The middle and lower water empty and calm. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "fill": true
+  },
+  {
+   "name": "pond-4",
+   "file": "assets/img/pond-4.png",
+   "size": [
+    600,
+    1200
+   ],
+   "prompt": "A pond at night seen from above, tall picture: dark blue water with a few reflected stars and the round pale moon lying in its middle, dark green banks with some fireflies, reeds at the upper right. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "fill": true
+  },
+  {
+   "name": "pond-5",
+   "file": "assets/img/pond-5.png",
+   "size": [
+    600,
+    1200
+   ],
+   "prompt": "The same kind of pond almost white: very pale green-grey water on cream paper, thin grey plants along the shore, like a drawing that is not finished yet. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "fill": true
+  },
+  {
+   "name": "badge-hand",
+   "file": "assets/img/badge-hand.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A round small picture: a finger touches teal water, a ring runs from it, a lotus opens. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "badge-two",
+   "file": "assets/img/badge-two.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A round small picture: two open lotus flowers side by side on teal water. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "badge-nohand",
+   "file": "assets/img/badge-nohand.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A round small picture: three lotus flowers and three tiny frogs on teal water. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "badge-three",
+   "file": "assets/img/badge-three.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A round small picture: three pale rings cross in one point on teal water, there a lotus opens. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "badge-wheel",
+   "file": "assets/img/badge-wheel.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A round small picture: a water wheel on the left, two straight waves, a lotus on the right. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "badge-beat3",
+   "file": "assets/img/badge-beat3.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A round small picture: three open lotus flowers in a triangle on teal water. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "badge-pair",
+   "file": "assets/img/badge-pair.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A round small picture: three lotus flowers in a line between two tiny frogs. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "badge-trio",
+   "file": "assets/img/badge-trio.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A round small picture: three tiny frogs in the middle, five lotus flowers round them. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "badge-round",
+   "file": "assets/img/badge-round.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A round small picture: seven lotus flowers in a circle round a curved pale arrow. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "badge-neat",
+   "file": "assets/img/badge-neat.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A round small picture: a lotus inside one golden ring, a tiny frog on each of four sides. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "badge-slowmeets",
+   "file": "assets/img/badge-slowmeets.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A round small picture: narrow rings from the left and one wide ring from the right meet at a lotus. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "badge-four",
+   "file": "assets/img/badge-four.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A round small picture: four pale rings cross in one point on teal water, there a lotus opens. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "badge-beat5",
+   "file": "assets/img/badge-beat5.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A round small picture: five open lotus flowers in a circle on teal water. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "badge-cloud",
+   "file": "assets/img/badge-cloud.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A round small picture: a lotus under a dark cloud on teal water. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "badge-lilies",
+   "file": "assets/img/badge-lilies.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A round small picture: three white water lilies on teal water. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "badge-mirror",
+   "file": "assets/img/badge-mirror.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A round small picture: three lotus flowers on each side of a thin golden middle line, like in a mirror. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "badge-five",
+   "file": "assets/img/badge-five.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A round small picture: five pale rings cross in one point on teal water, there an apricot lotus opens. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "badge-shore",
+   "file": "assets/img/badge-shore.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A round small picture: a brown bullfrog at the lower left, wide rings run to a lotus at the upper right. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "badge-beat10",
+   "file": "assets/img/badge-beat10.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A round small picture: ten open lotus flowers on teal water. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "badge-fullbeat",
+   "file": "assets/img/badge-fullbeat.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A round small picture: twelve open lotus flowers fill teal water. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "sign",
+   "file": "assets/img/sign.png",
+   "size": [
+    82,
+    78
+   ],
+   "prompt": "A small square wooden board with rounded corners, light brown, blank. Only this object. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "sign-done",
+   "file": "assets/img/sign-done.png",
+   "size": [
+    82,
+    78
+   ],
+   "prompt": "The same small wooden board in warm gold with a soft glow round it, blank. Only this object. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "dewleaf",
+   "file": "assets/img/dewleaf.png",
+   "size": [
+    132,
+    62
+   ],
+   "prompt": "A long oval lily leaf seen flat from the side of the pond, dark enough in the middle for white numbers. Only this object. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "drop",
+   "file": "assets/img/drop.png",
+   "size": [
+    26,
+    30
+   ],
+   "prompt": "One clear drop of dew, pointed at the top. Only this object. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "leaf",
+   "file": "assets/img/leaf.png",
+   "size": [
+    104,
+    88
+   ],
+   "prompt": "One large drifting lily leaf with a notch and a drop of water on it, seen from above. Only this object. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stepleaf",
+   "file": "assets/img/stepleaf.png",
+   "size": [
+    84,
+    72
+   ],
+   "prompt": "One round fresh green lily leaf with a notch, seen from above, room for a number in the middle. Only this object. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stepleaf-shut",
+   "file": "assets/img/stepleaf-shut.png",
+   "size": [
+    84,
+    72
+   ],
+   "prompt": "The same round lily leaf in dull grey-green, still under water. Only this object. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "shade",
+   "file": "assets/img/shade.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "The soft shadow of a cloud on water: one dark blue shape with very blurred edges, half see-through. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "wheel",
+   "file": "assets/img/wheel.png",
+   "size": [
+    74,
+    210
+   ],
+   "prompt": "A wooden water wheel seen straight from above, narrow and tall: two dark rims and eight paddles across. Only this object. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "fly",
+   "file": "assets/img/fly.png",
+   "size": [
+    64,
+    44
+   ],
+   "prompt": "A small red dragonfly seen from above with four pale see-through wings, head up. Only this object. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "hand",
+   "file": "assets/img/hand.png",
+   "size": [
+    60,
+    70
+   ],
+   "prompt": "A friendly hand in light paper colour with one stretched finger pointing up. Only this object. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "spot",
+   "file": "assets/img/spot.png",
+   "size": [
+    40,
+    40
+   ],
+   "prompt": "A plain mark of light: a thin cream ring or a small round button in cream and gold, as in the drawn version. Only this object. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "pick",
+   "file": "assets/img/pick.png",
+   "size": [
+    110,
+    110
+   ],
+   "prompt": "A plain mark of light: a thin cream ring or a small round button in cream and gold, as in the drawn version. Only this object. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "dot",
+   "file": "assets/img/dot.png",
+   "size": [
+    30,
+    30
+   ],
+   "prompt": "A plain mark of light: a thin cream ring or a small round button in cream and gold, as in the drawn version. Only this object. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "dot-on",
+   "file": "assets/img/dot-on.png",
+   "size": [
+    34,
+    34
+   ],
+   "prompt": "A plain mark of light: a thin cream ring or a small round button in cream and gold, as in the drawn version. Only this object. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cursor",
+   "file": "assets/img/cursor.png",
+   "size": [
+    44,
+    44
+   ],
+   "prompt": "A plain mark of light: a thin cream ring or a small round button in cream and gold, as in the drawn version. Only this object. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "grass",
+   "file": "assets/img/grass.png",
+   "size": [
+    260,
+    90
+   ],
+   "prompt": "A low dense tuft of grass blades in several greens, wide and short, straight lower edge. Only this object. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "b-pause",
+   "file": "assets/img/b-pause.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A round cream paper button with two dark upright bars. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "b-album",
+   "file": "assets/img/b-album.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A round cream paper button with an open book in which a lotus is painted. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "b-slow",
+   "file": "assets/img/b-slow.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A round cream paper button with a small snail. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "b-note",
+   "file": "assets/img/b-note.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A round cream paper button with a small sheet on which four green dots are placed. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "b-fly",
+   "file": "assets/img/b-fly.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A round cream paper button with a red dragonfly. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "b-bud",
+   "file": "assets/img/b-bud.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A round cream paper button with a pink lotus bud. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1672,
+    941
+   ],
+   "prompt": "A quiet pond seen from above in the evening light: two frogs sit on lily leaves on the left and on the right, from each runs a set of thin pale rings over the deep teal water, and exactly where the rings of both meet in the middle a large pink lotus opens and glows softly. Two closed buds wait further back. Wide picture, the lotus large in the centre. Style: hand-painted watercolour on rough paper, deep teal water, thin pale rings, grey-pink buds, soft greens, warm paper light from the upper left, visible pigment edges, calm and friendly. No text, no letters, no numbers, no logo."
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "title": "Ringpond",
+ "zh": "一圈一圈",
+ "game": "A pond seen from above. The player taps the water or seats small frogs that tap it by themselves, each once in four seconds on a beat of its own. Rings run out; where two reach a bud at the same moment a flower opens. What the player arranges is a picture and a piece of music at once.",
+ "player": "Someone who sits by the pond for five minutes in the evening, moves one frog, listens, moves it back. Leaves it running while doing something else.",
+ "mood": "Still water, a mild evening, nobody in a hurry. Every sound belongs outdoors, close to the water. Whatever sounds together must be pleasant together.",
+ "music": [
+  { "name": "air", "seconds": 60, "what": "No music. Only the air over the pond: a light wind in the reeds and a few insects far away, very soft, closing without a seam. The frogs of the player make the music, so nothing here may have a pitch or a beat that gets in their way.", "zh": "池塘上的风和虫" }
+ ],
+ "effects": [
+  { "name": "drop1", "seconds": 0.28, "often": "every second", "what": "A finger touches the water and a ring runs out. Almost only water, small and round. Three slightly different ones: drop1, drop2, drop3.", "zh": "点水一" },
+  { "name": "drop2", "seconds": 0.28, "often": "every second", "what": "As drop1, another drop.", "zh": "点水二" },
+  { "name": "drop3", "seconds": 0.28, "often": "every second", "what": "As drop1, a third drop.", "zh": "点水三" },
+  { "name": "frog-bean", "seconds": 0.9, "often": "every 4 s", "what": "The small first frog taps the water. All fourteen frogs belong to one family of five notes (no two that rub against each other); each has its own height, given in half notes above G below middle C: here 12. Starts at once, without any delay, because the timing is the play. Bright and a little clumsy.", "zh": "豆" },
+  { "name": "frog-ripple", "seconds": 0.9, "often": "every 4 s", "what": "Height 16. Round and flowing.", "zh": "小满" },
+  { "name": "frog-hush", "seconds": 0.9, "often": "every 4 s", "what": "Height 19. The softest of all, nearly a breath.", "zh": "阿静" },
+  { "name": "frog-plump", "seconds": 0.9, "often": "every 4 s", "what": "Height 7. Full and comfortable.", "zh": "胖墩" },
+  { "name": "frog-dew", "seconds": 0.9, "often": "every 4 s", "what": "Height 24. A clear cold drop.", "zh": "露" },
+  { "name": "frog-moss", "seconds": 0.9, "often": "every 4 s", "what": "Height 9. Dry and woody, old.", "zh": "苔" },
+  { "name": "frog-twice", "seconds": 0.9, "often": "twice every 4 s", "what": "Height 21. Quick and cheerful; it always comes in pairs.", "zh": "两声" },
+  { "name": "frog-late", "seconds": 1.3, "often": "every 4 s", "what": "Height 4. Sleepy, with a slow end.", "zh": "慢半拍" },
+  { "name": "frog-bell", "seconds": 0.9, "often": "every 4 s", "what": "Height 28. Like the small bell it wears, never sharp.", "zh": "铃铛" },
+  { "name": "frog-hill", "seconds": 0.9, "often": "every 4 s", "what": "Height 14. As if it came from far away.", "zh": "远山" },
+  { "name": "frog-parasol", "seconds": 0.9, "often": "every 4 s", "what": "Height 26. Light, like rain on paper.", "zh": "纸伞" },
+  { "name": "frog-monk", "seconds": 1.3, "often": "every 8 s", "what": "Height 2. One calm knock with weight.", "zh": "和尚" },
+  { "name": "frog-drum", "seconds": 1.3, "often": "every 4 s", "what": "Height minus 8. The old big frog: very low, warm, felt more than heard.", "zh": "老鼓" },
+  { "name": "frog-moon", "seconds": 1.3, "often": "every 4 s", "what": "Height minus 5. Low and round, with a little light above it.", "zh": "月" },
+  { "name": "nod", "seconds": 0.16, "often": "every second", "what": "One ring alone reached a bud. Hardly audible, never a reproach.", "zh": "花苞点头" },
+  { "name": "open2", "seconds": 1.3, "often": "every 2 s", "what": "Two rings met and a flower opens. Warmer than the water, rising softly.", "zh": "花开，两圈" },
+  { "name": "open3", "seconds": 1.6, "often": "every 5 s", "what": "Three rings: the same, fuller.", "zh": "花开，三圈" },
+  { "name": "open4", "seconds": 2, "often": "every 10 s", "what": "Four rings or more: the whole pond seems to answer.", "zh": "花开，四圈" },
+  { "name": "dew", "seconds": 0.2, "often": "every 2 s", "what": "A drop of dew lands on the leaf where the dew is counted. Tiny.", "zh": "露水" },
+  { "name": "sign", "seconds": 1.8, "often": "15 times in the game", "what": "The pond has bloomed like the picture on a wooden sign and the sign turns over. Quiet joy.", "zh": "木牌翻面" },
+  { "name": "steps", "seconds": 2.2, "often": "5 times in the game", "what": "Lily leaves rise one after the other and make a path to the next pond.", "zh": "荷叶铺路" },
+  { "name": "page", "seconds": 0.3, "often": "20 times in the game", "what": "A new page in the album.", "zh": "图册翻页" },
+  { "name": "tap", "seconds": 0.09, "often": "on every button", "what": "A button of paper is pressed.", "zh": "按钮" },
+  { "name": "take", "seconds": 0.18, "often": "every 20 s", "what": "A frog on its leaf is lifted from the water.", "zh": "拿起青蛙" },
+  { "name": "place", "seconds": 0.3, "often": "every 20 s", "what": "A frog on its leaf is put down on the water.", "zh": "放下青蛙" },
+  { "name": "wave", "seconds": 1.4, "often": "every 8 s", "what": "The water wheel pushes one long wave into the pond. Soft, from the side.", "zh": "水车推波" }
+ ]
+}

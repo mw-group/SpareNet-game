@@ -1,0 +1,74 @@
+{
+ "en": {
+  "goal": "Let two rings reach a flower bud at the same moment and it opens. Fill five ponds with flowers and frogs.",
+  "steps": [
+   "Tap the water: a ring runs out. One ring makes a bud nod, two together open it, three give more dew.",
+   "Dew invites frogs. Each taps the water by itself every four beats; drag it wherever its rings should meet others.",
+   "Three wooden signs at the top show pictures. When the pond has bloomed like each of them, the way to the next pond opens.",
+   "From the third pond on, tap a frog to choose its beat."
+  ],
+  "controls": [
+   { "input": "Tap or click the water", "does": "Send out a ring" },
+   { "input": "Drag a frog", "does": "Seat it elsewhere; on the bank it rests" },
+   { "input": "Tap a frog", "does": "Hear it, choose its beat" },
+   { "input": "Hold the water, or S", "does": "Slow look, from the third pond on" },
+   { "input": "Arrow keys and Space", "does": "Move the mark, touch or pick up" },
+   { "input": "Tab, 1 to 8", "does": "Next frog, its beat" },
+   { "input": "Esc or P", "does": "Pause" },
+   { "input": "Gamepad", "does": "Stick and A, X next frog, shoulders beat, B slow look, Start pause" }
+  ],
+  "tips": [
+   "A bud that glows softly is going to open by itself.",
+   "Only the difference of the ways counts, not how long they are.",
+   "Nothing is lost while you are away, and nothing hurries you."
+  ]
+ },
+ "ja": {
+  "goal": "ふたつのわっかが同時に届くと、つぼみがひらく。五つの池を、花とかえるでいっぱいにしよう。",
+  "steps": [
+   "水にさわると、わっかがひろがる。ひとつならうなずくだけ、ふたつでひらき、三つならしずくが増える。",
+   "しずくでかえるをまねく。四拍ごとにひとりで水をたたくので、わっかが出会う場所へ動かそう。",
+   "上の三つの木札は、咲き方の絵。絵のとおりに咲くと札がひらき、三つそろうと次の池へ行ける。",
+   "三つめの池からは、かえるにさわって拍を選べる。"
+  ],
+  "controls": [
+   { "input": "水をタップ・クリック", "does": "わっかを出す" },
+   { "input": "かえるをドラッグ", "does": "すわる場所を変える。岸に置くとやすむ" },
+   { "input": "かえるをタップ", "does": "話を聞く、拍を選ぶ" },
+   { "input": "水を長おし、または S", "does": "ゆっくり見る（三つめの池から）" },
+   { "input": "矢印キーとスペース", "does": "しるしを動かす、さわる・持つ" },
+   { "input": "Tab、1〜8", "does": "つぎのかえる、その拍" },
+   { "input": "Esc・P", "does": "一時停止" },
+   { "input": "ゲームパッド", "does": "スティックと A、X つぎのかえる、LR 拍、B ゆっくり、Start 一時停止" }
+  ],
+  "tips": [
+   "ほんのり色づいたつぼみは、ほうっておいてもひらく。",
+   "だいじなのは距離の長さではなく、差。",
+   "留守のあいだに減るものはなく、急がされることもない。"
+  ]
+ },
+ "zh": {
+  "goal": "让两圈水波同时碰到花苞，花就开。把五个池塘坐满青蛙、开满花。",
+  "steps": [
+   "点水面，圈会荡开。一圈花苞只点头，两圈一起到就开花，三圈一起到露水更多。",
+   "露水可以请青蛙。青蛙每四拍自己敲一次水，把它拖到圈和圈会碰上的地方。",
+   "上面三块木牌画着开花的样子。池塘照样子开过，木牌就翻面，三块都翻了，通到下一个池塘。",
+   "从第三个池塘起，点青蛙可以改它的拍子。"
+  ],
+  "controls": [
+   { "input": "点水面", "does": "荡出一圈" },
+   { "input": "拖青蛙", "does": "换位置，拖到岸上就歇着" },
+   { "input": "点青蛙", "does": "听它说话，改拍子" },
+   { "input": "按住水面，或 S", "does": "慢看，第三个池塘起" },
+   { "input": "方向键和空格", "does": "移动记号，点水或拿起青蛙" },
+   { "input": "Tab、1 到 8", "does": "换一只青蛙，改它的拍子" },
+   { "input": "Esc 或 P", "does": "暂停" },
+   { "input": "手柄", "does": "摇杆和 A，X 换青蛙，肩键改拍子，B 慢看，Start 暂停" }
+  ],
+  "tips": [
+   "透着颜色的花苞，不用管它也会开。",
+   "只看两边差多少，不看有多远。",
+   "离开时什么都不会少，也没有东西催你。"
+  ]
+ }
+}
