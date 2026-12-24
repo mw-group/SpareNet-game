@@ -1,0 +1,560 @@
+{
+ "style": "Flat paper-cut silhouettes at dusk, few big shapes, no outlines except a dark rim round the cats, no gradients inside things. Palette: ink #1f1626, plum #42304d, lamp yellow #ffc24d, cream #fff3da, coral #dd4a3c, orange #e8712f, green #2f9a78, blue only in curtains #2f6f94. Warm, dry, a little sly. No text, no logo. Original design.",
+ "items": [
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1200,
+    675
+   ],
+   "prompt": "At dusk a house cut open like a doll house, fifteen rooms; in every lit room one cat tail rises from behind the things, each of another cat, four rooms are dark. In one room the old black cat sits, eyes wide, caught. Two big cat heads look in from the lower corners. Middle third calm for a title.",
+   "transparent": false
+  },
+  {
+   "name": "ic-0",
+   "file": "assets/ic-0.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "One thing, seen from the front: a small window with orange evening light, four panes. Readable at 40 pixels.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "ic-1",
+   "file": "assets/ic-1.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "One thing, seen from the front: a rug in red and white stripes, seen flat from the front. Readable at 40 pixels.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "ic-2",
+   "file": "assets/ic-2.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "One thing, seen from the front: a dried fish hanging on a string. Readable at 40 pixels.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "ic-3",
+   "file": "assets/ic-3.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "One thing, seen from the front: a small black iron stove with a fire behind its door. Readable at 40 pixels.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "ic-4",
+   "file": "assets/ic-4.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "One thing, seen from the front: a short blue door curtain with white dots on a rod. Readable at 40 pixels.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "ic-5",
+   "file": "assets/ic-5.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "One thing, seen from the front: a creaking floor board with three short sound strokes. Readable at 40 pixels.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "ic-6",
+   "file": "assets/ic-6.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "One thing, seen from the front: an open cardboard box. Readable at 40 pixels.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "tail-0",
+   "file": "assets/tail-0.png",
+   "size": [
+    76,
+    150
+   ],
+   "prompt": "One cat tail rising in a lazy S from the bottom middle of the picture, belonging to a old black cat with yellow eyes. Only the tail.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "tail-1",
+   "file": "assets/tail-1.png",
+   "size": [
+    76,
+    150
+   ],
+   "prompt": "Two crossing cat tails rising in a lazy S from the bottom middle of the picture, belonging to a orange striped cat with green eyes. Only the tail.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "tail-2",
+   "file": "assets/tail-2.png",
+   "size": [
+    76,
+    150
+   ],
+   "prompt": "One cat tail rising in a lazy S from the bottom middle of the picture, belonging to a fat white cat with blue eyes. Only the tail.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "tail-3",
+   "file": "assets/tail-3.png",
+   "size": [
+    76,
+    150
+   ],
+   "prompt": "One cat tail rising in a lazy S from the bottom middle of the picture, belonging to a grey striped cat with yellow eyes. Only the tail.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "tail-4",
+   "file": "assets/tail-4.png",
+   "size": [
+    76,
+    150
+   ],
+   "prompt": "One cat tail rising in a lazy S from the bottom middle of the picture, belonging to a calico cat: white with an orange and a black patch, green eyes. Only the tail.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "cat-0",
+   "file": "assets/cat-0.png",
+   "size": [
+    156,
+    140
+   ],
+   "prompt": "Head of the old black cat with yellow eyes, front view, ears up, half-lidded eyes, listening, hard to impress.",
+   "transparent": true
+  },
+  {
+   "name": "cat-0-smug",
+   "file": "assets/cat-0-smug.png",
+   "size": [
+    156,
+    140
+   ],
+   "prompt": "The same head, eyes closed in arcs, a small satisfied mouth.",
+   "transparent": true,
+   "ref": "assets/cat-0.png",
+   "refUse": "same head, same size and place"
+  },
+  {
+   "name": "cat-0-caught",
+   "file": "assets/cat-0-caught.png",
+   "size": [
+    156,
+    140
+   ],
+   "prompt": "The same head, eyes round and wide, mouth a small o: it has been found.",
+   "transparent": true,
+   "ref": "assets/cat-0.png",
+   "refUse": "same head, same size and place"
+  },
+  {
+   "name": "sit-0",
+   "file": "assets/sit-0.png",
+   "size": [
+    120,
+    136
+   ],
+   "prompt": "The whole old black cat with yellow eyes sitting, front view, tail to the right, eyes round, caught.",
+   "transparent": true,
+   "ref": "assets/cat-0.png",
+   "refUse": "same cat"
+  },
+  {
+   "name": "cat-1",
+   "file": "assets/cat-1.png",
+   "size": [
+    156,
+    140
+   ],
+   "prompt": "Head of the orange striped cat with green eyes, front view, ears up, half-lidded eyes, listening, hard to impress.",
+   "transparent": true
+  },
+  {
+   "name": "cat-1-smug",
+   "file": "assets/cat-1-smug.png",
+   "size": [
+    156,
+    140
+   ],
+   "prompt": "The same head, eyes closed in arcs, a small satisfied mouth.",
+   "transparent": true,
+   "ref": "assets/cat-1.png",
+   "refUse": "same head, same size and place"
+  },
+  {
+   "name": "cat-1-caught",
+   "file": "assets/cat-1-caught.png",
+   "size": [
+    156,
+    140
+   ],
+   "prompt": "The same head, eyes round and wide, mouth a small o: it has been found.",
+   "transparent": true,
+   "ref": "assets/cat-1.png",
+   "refUse": "same head, same size and place"
+  },
+  {
+   "name": "sit-1",
+   "file": "assets/sit-1.png",
+   "size": [
+    120,
+    136
+   ],
+   "prompt": "The whole orange striped cat with green eyes sitting, front view, tail to the right, eyes round, caught.",
+   "transparent": true,
+   "ref": "assets/cat-1.png",
+   "refUse": "same cat"
+  },
+  {
+   "name": "cat-2",
+   "file": "assets/cat-2.png",
+   "size": [
+    156,
+    140
+   ],
+   "prompt": "Head of the fat white cat with blue eyes, front view, ears up, half-lidded eyes, listening, hard to impress.",
+   "transparent": true
+  },
+  {
+   "name": "cat-2-smug",
+   "file": "assets/cat-2-smug.png",
+   "size": [
+    156,
+    140
+   ],
+   "prompt": "The same head, eyes closed in arcs, a small satisfied mouth.",
+   "transparent": true,
+   "ref": "assets/cat-2.png",
+   "refUse": "same head, same size and place"
+  },
+  {
+   "name": "cat-2-caught",
+   "file": "assets/cat-2-caught.png",
+   "size": [
+    156,
+    140
+   ],
+   "prompt": "The same head, eyes round and wide, mouth a small o: it has been found.",
+   "transparent": true,
+   "ref": "assets/cat-2.png",
+   "refUse": "same head, same size and place"
+  },
+  {
+   "name": "sit-2",
+   "file": "assets/sit-2.png",
+   "size": [
+    120,
+    136
+   ],
+   "prompt": "The whole fat white cat with blue eyes sitting, front view, tail to the right, eyes round, caught.",
+   "transparent": true,
+   "ref": "assets/cat-2.png",
+   "refUse": "same cat"
+  },
+  {
+   "name": "cat-3",
+   "file": "assets/cat-3.png",
+   "size": [
+    156,
+    140
+   ],
+   "prompt": "Head of the grey striped cat with yellow eyes, front view, ears up, half-lidded eyes, listening, hard to impress.",
+   "transparent": true
+  },
+  {
+   "name": "cat-3-smug",
+   "file": "assets/cat-3-smug.png",
+   "size": [
+    156,
+    140
+   ],
+   "prompt": "The same head, eyes closed in arcs, a small satisfied mouth.",
+   "transparent": true,
+   "ref": "assets/cat-3.png",
+   "refUse": "same head, same size and place"
+  },
+  {
+   "name": "cat-3-caught",
+   "file": "assets/cat-3-caught.png",
+   "size": [
+    156,
+    140
+   ],
+   "prompt": "The same head, eyes round and wide, mouth a small o: it has been found.",
+   "transparent": true,
+   "ref": "assets/cat-3.png",
+   "refUse": "same head, same size and place"
+  },
+  {
+   "name": "sit-3",
+   "file": "assets/sit-3.png",
+   "size": [
+    120,
+    136
+   ],
+   "prompt": "The whole grey striped cat with yellow eyes sitting, front view, tail to the right, eyes round, caught.",
+   "transparent": true,
+   "ref": "assets/cat-3.png",
+   "refUse": "same cat"
+  },
+  {
+   "name": "cat-4",
+   "file": "assets/cat-4.png",
+   "size": [
+    156,
+    140
+   ],
+   "prompt": "Head of the calico cat: white with an orange and a black patch, green eyes, front view, ears up, half-lidded eyes, listening, hard to impress.",
+   "transparent": true
+  },
+  {
+   "name": "cat-4-smug",
+   "file": "assets/cat-4-smug.png",
+   "size": [
+    156,
+    140
+   ],
+   "prompt": "The same head, eyes closed in arcs, a small satisfied mouth.",
+   "transparent": true,
+   "ref": "assets/cat-4.png",
+   "refUse": "same head, same size and place"
+  },
+  {
+   "name": "cat-4-caught",
+   "file": "assets/cat-4-caught.png",
+   "size": [
+    156,
+    140
+   ],
+   "prompt": "The same head, eyes round and wide, mouth a small o: it has been found.",
+   "transparent": true,
+   "ref": "assets/cat-4.png",
+   "refUse": "same head, same size and place"
+  },
+  {
+   "name": "sit-4",
+   "file": "assets/sit-4.png",
+   "size": [
+    120,
+    136
+   ],
+   "prompt": "The whole calico cat: white with an orange and a black patch, green eyes sitting, front view, tail to the right, eyes round, caught.",
+   "transparent": true,
+   "ref": "assets/cat-4.png",
+   "refUse": "same cat"
+  },
+  {
+   "name": "paw",
+   "file": "assets/paw.png",
+   "size": [
+    30,
+    30
+   ],
+   "prompt": "One dark paw print.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "paw-light",
+   "file": "assets/paw-light.png",
+   "size": [
+    30,
+    30
+   ],
+   "prompt": "One cream paw print.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "flap-h",
+   "file": "assets/flap-h.png",
+   "size": [
+    40,
+    56
+   ],
+   "prompt": "A cat flap in a side wall: cream arch with an orange paw print.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "flap-v",
+   "file": "assets/flap-v.png",
+   "size": [
+    60,
+    40
+   ],
+   "prompt": "A cat hatch in a floor: cream lying plate with an orange paw print.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "dried",
+   "file": "assets/dried.png",
+   "size": [
+    72,
+    34
+   ],
+   "prompt": "One small dried fish, silver blue, lying.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "ask-1",
+   "file": "assets/ask-1.png",
+   "size": [
+    34,
+    46
+   ],
+   "prompt": "A tiny lamp-yellow cat tail, the sign for one question.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "ask-0",
+   "file": "assets/ask-0.png",
+   "size": [
+    34,
+    46
+   ],
+   "prompt": "The same tiny tail in dull plum, used up.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "yes",
+   "file": "assets/yes.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A round green mark with a cream tick.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "no",
+   "file": "assets/no.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A round coral mark with a cream cross.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "bless",
+   "file": "assets/bless.png",
+   "size": [
+    80,
+    60
+   ],
+   "prompt": "Four short lamp-yellow strokes bursting upwards from a dot: a sneeze.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "hand",
+   "file": "assets/hand.png",
+   "size": [
+    76,
+    84
+   ],
+   "prompt": "A cream hand pointing up with one finger, dark line round it.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "star",
+   "file": "assets/star.png",
+   "size": [
+    44,
+    44
+   ],
+   "prompt": "One lamp-yellow star with rounded points.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "fluff",
+   "file": "assets/fluff.png",
+   "size": [
+    20,
+    20
+   ],
+   "prompt": "One cream round of fluff.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "bg-play",
+   "file": "assets/bg-play.png",
+   "size": [
+    740,
+    1420
+   ],
+   "prompt": "Dusk over roofs: bands of plum, wine, coral and orange sky in long soft waves, a big pale sun low on the right, dark red roofs. The lowest 40 percent is plain dark #1f1626 for the cards. Middle calm.",
+   "transparent": false
+  },
+  {
+   "name": "bg-title",
+   "file": "assets/bg-title.png",
+   "size": [
+    740,
+    1420
+   ],
+   "prompt": "The same dusk with the sun on the left behind where a house will stand, lowest quarter plain dark #1f1626.",
+   "transparent": false
+  },
+  {
+   "name": "bg-street",
+   "file": "assets/bg-street.png",
+   "size": [
+    740,
+    1420
+   ],
+   "prompt": "Four terraces of a hill street, one above the other, wine red, each a dark strip to stand houses on; sky and sun only above.",
+   "transparent": false
+  },
+  {
+   "name": "bg-night",
+   "file": "assets/bg-night.png",
+   "size": [
+    740,
+    1420
+   ],
+   "prompt": "The same town at night: deep blue bands, a full pale moon upper right, small stars, dark roofs, lowest part plain dark #1f1626.",
+   "transparent": false
+  }
+ ]
+}

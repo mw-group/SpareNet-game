@@ -1,0 +1,146 @@
+{
+ "en": {
+  "goal": "The cat hides in one of the lit rooms. Ask with your cards until only one tail is left, before your questions run out.",
+  "steps": [
+   "Touch a card. Every room shows whether the answer there would be yes or no.",
+   "Under the house you read what each answer would leave: how many rooms, and how many cards can still part them.",
+   "Touch the card again, or Ask. Rooms that do not fit go dark. Every card works once.",
+   "The cat has not chosen a room beforehand. It always says what makes it hardest for you, but never contradicts itself.",
+   "Some cats slip next door through a flap after the second and fourth question. Then dark rooms can light up again.",
+   "If you run out, look back: every question shows what the other answer would have cost, and you can ask again from any of them."
+  ],
+  "controls": [
+   {
+    "input": "Touch a card, then again",
+    "does": "See both sides, then ask"
+   },
+   {
+    "input": "Touch a room",
+    "does": "See which cards fit it"
+   },
+   {
+    "input": "Mouse over a card, click",
+    "does": "See both sides, ask"
+   },
+   {
+    "input": "Arrow keys, Enter",
+    "does": "Choose a card, ask"
+   },
+   {
+    "input": "F",
+    "does": "Give a dried fish for one more question"
+   },
+   {
+    "input": "Esc",
+    "does": "Pause"
+   },
+   {
+    "input": "Gamepad",
+    "does": "Stick: choose, A: ask, B: put back, X: fish, Start: pause"
+   }
+  ],
+  "tips": [
+   "A red number is a side that can no longer be solved in time.",
+   "The best card is not always the one that halves the rooms: what is left must still be partable.",
+   "With a cat that slips, think first where it could go.",
+   "Three houses are open at any time. If one is too stubborn, try its neighbour.",
+   "After four misses the old cat sneezes on a card that is right."
+  ]
+ },
+ "ja": {
+  "goal": "ねこは、明かりのついた部屋のどこかにいる。質問がなくなる前に、しっぽが一本になるまで聞こう。",
+  "steps": [
+   "カードにさわると、どの部屋が「はい」で、どの部屋が「いいえ」かがわかる。",
+   "家の下に、それぞれの答えで何部屋のこるか、まだ分けられるカードが何まいあるかが出る。",
+   "もう一度さわるか「聞く」で質問。合わない部屋は暗くなる。カードは一回きり。",
+   "ねこは前もって部屋を決めていない。いつもあなたが困るほうを答える。でも、前の答えと食いちがうことは言わない。",
+   "二つ目と四つ目の質問のあと、ねこ穴からとなりへ抜けるねこもいる。消えた部屋がまた明るくなる。",
+   "見つからなかったら、ふりかえろう。もう一方の答えならどうだったかがわかり、どの質問からでも聞きなおせる。"
+  ],
+  "controls": [
+   {
+    "input": "カードにさわる、もう一度さわる",
+    "does": "両方の結果を見る、聞く"
+   },
+   {
+    "input": "部屋にさわる",
+    "does": "合うカードを見る"
+   },
+   {
+    "input": "マウスを重ねる、クリック",
+    "does": "両方の結果を見る、聞く"
+   },
+   {
+    "input": "矢印キー、Enter",
+    "does": "カードを選ぶ、聞く"
+   },
+   {
+    "input": "F",
+    "does": "にぼしをあげて、もう一回聞く"
+   },
+   {
+    "input": "Esc",
+    "does": "一時停止"
+   },
+   {
+    "input": "ゲームパッド",
+    "does": "スティック：選ぶ、A：聞く、B：もどす、X：にぼし、Start：一時停止"
+   }
+  ],
+  "tips": [
+   "赤い数字の側は、もう間に合わない。",
+   "半分に分けるカードが、いつも正しいとはかぎらない。のこりも分けられるかを見よう。",
+   "抜けるねこには、行き先を先に考える。",
+   "いつも三軒があいている。手ごわい家は、あとまわしでいい。",
+   "四回見つからないと、年よりのねこが当たりのカードにくしゃみをする。"
+  ]
+ },
+ "zh": {
+  "goal": "猫躲在亮着灯的某一间。在问题用完之前，用卡片一直问到只剩一条尾巴。",
+  "steps": [
+   "点一张卡，每间房都会标出：如果在这间，答案是“是”还是“不是”。",
+   "房子下面写着两种回答各会剩几间，手里还有几张卡能把它们分开。",
+   "再点一次那张卡，或者点“问它”。不合答案的房间关灯，每张卡只能用一次。",
+   "猫事先并没有选好房间。它总挑最让你为难的那句回答，但不会和前面说过的话矛盾。",
+   "有的猫在第二句、第四句之后会从猫洞溜到隔壁，关了灯的房间就又亮了。",
+   "没找到就倒着看：每一句都写着它要是答另一边会怎样，可以从任何一句重新问。"
+  ],
+  "controls": [
+   {
+    "input": "点一张卡，再点一次",
+    "does": "先看两边，再问"
+   },
+   {
+    "input": "点房间",
+    "does": "看它合得上哪几张卡"
+   },
+   {
+    "input": "鼠标指着卡，点一下",
+    "does": "看两边，问"
+   },
+   {
+    "input": "方向键、回车",
+    "does": "选卡、问"
+   },
+   {
+    "input": "F",
+    "does": "给小鱼干，多问一句"
+   },
+   {
+    "input": "Esc",
+    "does": "暂停"
+   },
+   {
+    "input": "手柄",
+    "does": "摇杆选卡，A 问，B 放回，X 给鱼干，Start 暂停"
+   }
+  ],
+  "tips": [
+   "数字变红的那边，剩下的句数已经不够了。",
+   "对半分的卡不一定对，要看剩下的房间还分不分得开。",
+   "碰上会溜的猫，先想它能去哪儿，再想问什么。",
+   "街上总有三栋开着，这栋太难就先去隔壁。",
+   "连着四次没找到，老猫会对着一张对的卡打喷嚏。"
+  ]
+ }
+}

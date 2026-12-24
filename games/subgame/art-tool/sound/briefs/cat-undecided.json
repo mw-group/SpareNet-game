@@ -1,0 +1,115 @@
+{
+ "title": "The Cat Hasn't Decided",
+ "game": "A logic game at dusk: a house cut open, a tail in every room where the cat could still be. The player asks with cards, the cat answers yes or no with a meow, and the rooms that do not fit go dark one after another until one tail is left.",
+ "player": "Someone who thinks quietly before every question and gets a dry answer from a cat behind a wall.",
+ "mood": "An apartment house in the evening, heard through walls: warm, slow, sly. The cat is slightly annoyed and never sorry.",
+ "music": [
+  {
+   "name": "lobby",
+   "seconds": 100,
+   "what": "Title, street and thinking. Sly and patient, plenty of room, never pushing: there is no clock in this game.",
+   "zh": "傍晚的公寓，不慌不忙，带点狡猾"
+  },
+  {
+   "name": "evening",
+   "seconds": 80,
+   "what": "Night: being the cat, building a house, the end where five cats sit together. Softer and warmer than the first.",
+   "zh": "夜里，五只猫都在家"
+  }
+ ],
+ "effects": [
+  {
+   "name": "meow",
+   "seconds": 0.6,
+   "often": "every question",
+   "what": "One short meow through a wall, neutral, a little bored. The game raises it for yes and lowers it for no and gives each of five cats its own pitch, so it must bear being shifted.",
+   "zh": "隔墙的一声喵"
+  },
+  {
+   "name": "off",
+   "seconds": 0.12,
+   "often": "very often",
+   "what": "A light goes out: up to eleven in a row, a tenth of a second apart, so small and dry.",
+   "zh": "关灯"
+  },
+  {
+   "name": "tail",
+   "seconds": 0.25,
+   "often": "very often",
+   "what": "A tail slips back into the dark: soft cloth, quick.",
+   "count": 3,
+   "zh": "尾巴缩回去"
+  },
+  {
+   "name": "card",
+   "seconds": 0.12,
+   "often": "very often",
+   "what": "A card is picked up from a table.",
+   "zh": "拿起一张卡"
+  },
+  {
+   "name": "slip",
+   "seconds": 0.5,
+   "often": "now and then",
+   "what": "Something soft goes through a cat flap; the flap swings once.",
+   "zh": "钻过猫洞"
+  },
+  {
+   "name": "door",
+   "seconds": 0.8,
+   "often": "once a house",
+   "what": "The last door opens.",
+   "zh": "门开了"
+  },
+  {
+   "name": "find",
+   "seconds": 1.5,
+   "often": "once a house",
+   "what": "Found. Satisfaction, no fanfare: the cat has nowhere left to choose.",
+   "zh": "找到了"
+  },
+  {
+   "name": "sigh",
+   "seconds": 0.9,
+   "often": "when a house is lost",
+   "what": "The cat walks out by itself and yawns.",
+   "zh": "猫打哈欠走出来"
+  },
+  {
+   "name": "purr",
+   "seconds": 2,
+   "often": "once a house",
+   "what": "Purring, close.",
+   "zh": "呼噜"
+  },
+  {
+   "name": "fish",
+   "seconds": 0.5,
+   "often": "six times in all",
+   "what": "A dried fish is taken from the hand.",
+   "zh": "叼走小鱼干"
+  },
+  {
+   "name": "page",
+   "seconds": 0.3,
+   "often": "now and then",
+   "what": "A page back in the look back; the size of an own house changes.",
+   "zh": "翻一页"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.08,
+   "often": "often",
+   "what": "A button, a thing set into a room.",
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.3,
+   "often": "seldom",
+   "what": "That does not work.",
+   "zh": "不行"
+  }
+ ],
+ "zh": "声音像傍晚的公寓，隔着墙听。猫有点不耐烦，但从不心虚。"
+}
