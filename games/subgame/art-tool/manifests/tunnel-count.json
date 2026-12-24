@@ -1,0 +1,2056 @@
+{
+ "game": "tunnel-count",
+ "style": "A printed travel poster from the thirties: large plain shapes without outlines, colours running into each other through sprayed grain, soft shadows. Six colours: night blue, blue, honey, cream, brick red, dark brown, a little teal. Warm inside, indigo outside. Quiet, friendly, dry humour. No text, no logo, no real place. Original design, not resembling any existing character or brand.",
+ "note": "Nothing in the tunnel may look as if it moved evenly. Panels, gauges and words stay with the program.",
+ "items": [
+  {
+   "name": "poster",
+   "file": "assets/img/poster.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "Travel poster, portrait: a night train, brick red with one gold stripe and a round headlamp, comes out of a round tunnel in a blue mountain straight at us; crescent moon, few stars, firs, rails running to the lower edge. The top third is calm sky for the title, the lowest third calm for two buttons."
+  },
+  {
+   "name": "table",
+   "file": "assets/img/table.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "Portrait backdrop for maps and lists: night blue with very faint rays from below and a few stars. Calm everywhere."
+  },
+  {
+   "name": "cabin",
+   "file": "assets/img/cabin.png",
+   "size": [
+    720,
+    700
+   ],
+   "prompt": "Upper two thirds of the screen: inside of a night-train compartment seen from the side. Honey-coloured boards, brick-red curved ceiling, two small luggage racks, a long green buttoned bench at the bottom, brick-red curtains. The large window in the middle is a hole (transparent, 470 by 226, corners 44).",
+   "transparent": true
+  },
+  {
+   "name": "desk",
+   "file": "assets/img/desk.png",
+   "size": [
+    720,
+    640
+   ],
+   "prompt": "Lower half of the screen: dark wooden panelling under the bench, a brass rail along its upper edge. Calm, the middle carries a brass plate."
+  },
+  {
+   "name": "roomback",
+   "file": "assets/img/roomback.png",
+   "size": [
+    720,
+    560
+   ],
+   "prompt": "The conductor's duty room: honey boards, one window with night hills, a long table, dark floor. Empty, all furniture comes separately."
+  },
+  {
+   "name": "land.0",
+   "file": "assets/img/land-0.png",
+   "size": [
+    900,
+    270
+   ],
+   "prompt": "Strip of landscape at night passing behind the window, left and right edge meet without a seam, sky transparent: a night sea with a red and white lighthouse and two sailing boats.",
+   "transparent": true
+  },
+  {
+   "name": "sky.0",
+   "file": "assets/img/sky-0.png",
+   "size": [
+    520,
+    270
+   ],
+   "prompt": "Night sky behind that landscape (a night sea with a red and white lighthouse and two sailing boats), one moon, colours of this line only."
+  },
+  {
+   "name": "blanket.0",
+   "file": "assets/img/blanket-0.png",
+   "size": [
+    500,
+    230
+   ],
+   "prompt": "A thick checked blanket lying over a sleeper, seen from the side, its left edge turned over. Colours fit a night sea with a red and white lighthouse and two sailing boats. It slides to the right when the sleep gets light.",
+   "transparent": true
+  },
+  {
+   "name": "land.1",
+   "file": "assets/img/land-1.png",
+   "size": [
+    900,
+    270
+   ],
+   "prompt": "Strip of landscape at night passing behind the window, left and right edge meet without a seam, sky transparent: tea hills with rows like combed hair, one small house.",
+   "transparent": true
+  },
+  {
+   "name": "sky.1",
+   "file": "assets/img/sky-1.png",
+   "size": [
+    520,
+    270
+   ],
+   "prompt": "Night sky behind that landscape (tea hills with rows like combed hair, one small house), one moon, colours of this line only."
+  },
+  {
+   "name": "blanket.1",
+   "file": "assets/img/blanket-1.png",
+   "size": [
+    500,
+    230
+   ],
+   "prompt": "A thick checked blanket lying over a sleeper, seen from the side, its left edge turned over. Colours fit tea hills with rows like combed hair, one small house. It slides to the right when the sleep gets light.",
+   "transparent": true
+  },
+  {
+   "name": "land.2",
+   "file": "assets/img/land-2.png",
+   "size": [
+    900,
+    270
+   ],
+   "prompt": "Strip of landscape at night passing behind the window, left and right edge meet without a seam, sky transparent: a rain valley: rice fields, two huts, a mill wheel.",
+   "transparent": true
+  },
+  {
+   "name": "sky.2",
+   "file": "assets/img/sky-2.png",
+   "size": [
+    520,
+    270
+   ],
+   "prompt": "Night sky behind that landscape (a rain valley: rice fields, two huts, a mill wheel), one moon, colours of this line only."
+  },
+  {
+   "name": "blanket.2",
+   "file": "assets/img/blanket-2.png",
+   "size": [
+    500,
+    230
+   ],
+   "prompt": "A thick checked blanket lying over a sleeper, seen from the side, its left edge turned over. Colours fit a rain valley: rice fields, two huts, a mill wheel. It slides to the right when the sleep gets light.",
+   "transparent": true
+  },
+  {
+   "name": "land.3",
+   "file": "assets/img/land-3.png",
+   "size": [
+    900,
+    270
+   ],
+   "prompt": "Strip of landscape at night passing behind the window, left and right edge meet without a seam, sky transparent: roofs of an old town with lit windows and a clock tower.",
+   "transparent": true
+  },
+  {
+   "name": "sky.3",
+   "file": "assets/img/sky-3.png",
+   "size": [
+    520,
+    270
+   ],
+   "prompt": "Night sky behind that landscape (roofs of an old town with lit windows and a clock tower), one moon, colours of this line only."
+  },
+  {
+   "name": "blanket.3",
+   "file": "assets/img/blanket-3.png",
+   "size": [
+    500,
+    230
+   ],
+   "prompt": "A thick checked blanket lying over a sleeper, seen from the side, its left edge turned over. Colours fit roofs of an old town with lit windows and a clock tower. It slides to the right when the sleep gets light.",
+   "transparent": true
+  },
+  {
+   "name": "land.4",
+   "file": "assets/img/land-4.png",
+   "size": [
+    900,
+    270
+   ],
+   "prompt": "Strip of landscape at night passing behind the window, left and right edge meet without a seam, sky transparent: snow peaks with firs.",
+   "transparent": true
+  },
+  {
+   "name": "sky.4",
+   "file": "assets/img/sky-4.png",
+   "size": [
+    520,
+    270
+   ],
+   "prompt": "Night sky behind that landscape (snow peaks with firs), one moon, colours of this line only."
+  },
+  {
+   "name": "blanket.4",
+   "file": "assets/img/blanket-4.png",
+   "size": [
+    500,
+    230
+   ],
+   "prompt": "A thick checked blanket lying over a sleeper, seen from the side, its left edge turned over. Colours fit snow peaks with firs. It slides to the right when the sleep gets light.",
+   "transparent": true
+  },
+  {
+   "name": "land.5",
+   "file": "assets/img/land-5.png",
+   "size": [
+    900,
+    270
+   ],
+   "prompt": "Strip of landscape at night passing behind the window, left and right edge meet without a seam, sky transparent: a long bridge with three pylons over clouds.",
+   "transparent": true
+  },
+  {
+   "name": "sky.5",
+   "file": "assets/img/sky-5.png",
+   "size": [
+    520,
+    270
+   ],
+   "prompt": "Night sky behind that landscape (a long bridge with three pylons over clouds), one moon, colours of this line only."
+  },
+  {
+   "name": "blanket.5",
+   "file": "assets/img/blanket-5.png",
+   "size": [
+    500,
+    230
+   ],
+   "prompt": "A thick checked blanket lying over a sleeper, seen from the side, its left edge turned over. Colours fit a long bridge with three pylons over clouds. It slides to the right when the sleep gets light.",
+   "transparent": true
+  },
+  {
+   "name": "rock",
+   "file": "assets/img/rock.png",
+   "size": [
+    900,
+    270
+   ],
+   "prompt": "The wall of a tunnel passing the window: dark brown, uneven patches, nothing that repeats evenly, no lamps."
+  },
+  {
+   "name": "who.0.0",
+   "file": "assets/img/who-0-0.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The salt seller: head on a cream pillow, from the front, fast asleep, content. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.0.1",
+   "file": "assets/img/who-0-1.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The salt seller: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.0.2",
+   "file": "assets/img/who-0-2.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The salt seller: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.0",
+   "file": "assets/img/gift-0.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "A shell whistle, left behind by the salt seller; clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.1.0",
+   "file": "assets/img/who-1-0.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The twins: head on a cream pillow, from the front, fast asleep, content. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.1.1",
+   "file": "assets/img/who-1-1.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The twins: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.1.2",
+   "file": "assets/img/who-1-2.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The twins: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.1",
+   "file": "assets/img/gift-1.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "Half a boat ticket, left behind by the twins; clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.2.0",
+   "file": "assets/img/who-2-0.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The lighthouse keeper: head on a cream pillow, from the front, fast asleep, content. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.2.1",
+   "file": "assets/img/who-2-1.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The lighthouse keeper: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.2.2",
+   "file": "assets/img/who-2-2.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The lighthouse keeper: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.2",
+   "file": "assets/img/gift-2.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "An old wick, left behind by the lighthouse keeper; clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.3.0",
+   "file": "assets/img/who-3-0.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The net mender: head on a cream pillow, from the front, fast asleep, content. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.3.1",
+   "file": "assets/img/who-3-1.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The net mender: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.3.2",
+   "file": "assets/img/who-3-2.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The net mender: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.3",
+   "file": "assets/img/gift-3.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "A cork float, left behind by the net mender; clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.4.0",
+   "file": "assets/img/who-4-0.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The diver: head on a cream pillow, from the front, fast asleep, content. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.4.1",
+   "file": "assets/img/who-4-1.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The diver: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.4.2",
+   "file": "assets/img/who-4-2.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The diver: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.4",
+   "file": "assets/img/gift-4.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "Sea glass, left behind by the diver; clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.5.0",
+   "file": "assets/img/who-5-0.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The tea picker: head on a cream pillow, from the front, fast asleep, content. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.5.1",
+   "file": "assets/img/who-5-1.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The tea picker: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.5.2",
+   "file": "assets/img/who-5-2.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The tea picker: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.5",
+   "file": "assets/img/gift-5.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "Tea seeds, left behind by the tea picker; clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.6.0",
+   "file": "assets/img/who-6-0.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The porter: head on a cream pillow, from the front, fast asleep, content. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.6.1",
+   "file": "assets/img/who-6-1.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The porter: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.6.2",
+   "file": "assets/img/who-6-2.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The porter: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.6",
+   "file": "assets/img/gift-6.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "A sandal strap, left behind by the porter; clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.7.0",
+   "file": "assets/img/who-7-0.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The tea roaster: head on a cream pillow, from the front, fast asleep, content. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.7.1",
+   "file": "assets/img/who-7-1.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The tea roaster: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.7.2",
+   "file": "assets/img/who-7-2.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The tea roaster: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.7",
+   "file": "assets/img/gift-7.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "A bamboo brush, left behind by the tea roaster; clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.8.0",
+   "file": "assets/img/who-8-0.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The mist painter: head on a cream pillow, from the front, fast asleep, content. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.8.1",
+   "file": "assets/img/who-8-1.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The mist painter: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.8.2",
+   "file": "assets/img/who-8-2.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The mist painter: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.8",
+   "file": "assets/img/gift-8.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "A grey pencil, left behind by the mist painter; clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.9.0",
+   "file": "assets/img/who-9-0.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The gatekeeper: head on a cream pillow, from the front, fast asleep, content. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.9.1",
+   "file": "assets/img/who-9-1.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The gatekeeper: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.9.2",
+   "file": "assets/img/who-9-2.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The gatekeeper: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.9",
+   "file": "assets/img/gift-9.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "A brass button, left behind by the gatekeeper; clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.10.0",
+   "file": "assets/img/who-10-0.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The umbrella mender: head on a cream pillow, from the front, fast asleep, content. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.10.1",
+   "file": "assets/img/who-10-1.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The umbrella mender: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.10.2",
+   "file": "assets/img/who-10-2.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The umbrella mender: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.10",
+   "file": "assets/img/gift-10.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "A rib, left behind by the umbrella mender; clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.11.0",
+   "file": "assets/img/who-11-0.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The miller: head on a cream pillow, from the front, fast asleep, content. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.11.1",
+   "file": "assets/img/who-11-1.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The miller: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.11.2",
+   "file": "assets/img/who-11-2.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The miller: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.11",
+   "file": "assets/img/gift-11.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "A grain bag, left behind by the miller; clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.12.0",
+   "file": "assets/img/who-12-0.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The pupil: head on a cream pillow, from the front, fast asleep, content. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.12.1",
+   "file": "assets/img/who-12-1.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The pupil: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.12.2",
+   "file": "assets/img/who-12-2.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The pupil: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.12",
+   "file": "assets/img/gift-12.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "A wet schoolbook, left behind by the pupil; clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.13.0",
+   "file": "assets/img/who-13-0.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The frog listener: head on a cream pillow, from the front, fast asleep, content. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.13.1",
+   "file": "assets/img/who-13-1.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The frog listener: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.13.2",
+   "file": "assets/img/who-13-2.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The frog listener: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.13",
+   "file": "assets/img/gift-13.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "Copied notes, left behind by the frog listener; clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.14.0",
+   "file": "assets/img/who-14-0.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The lodger: head on a cream pillow, from the front, fast asleep, content. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.14.1",
+   "file": "assets/img/who-14-1.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The lodger: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.14.2",
+   "file": "assets/img/who-14-2.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The lodger: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.14",
+   "file": "assets/img/gift-14.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "An eaves bell, left behind by the lodger; clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.15.0",
+   "file": "assets/img/who-15-0.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The brickmaker: head on a cream pillow, from the front, fast asleep, content. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.15.1",
+   "file": "assets/img/who-15-1.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The brickmaker: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.15.2",
+   "file": "assets/img/who-15-2.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The brickmaker: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.15",
+   "file": "assets/img/gift-15.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "A small brick, left behind by the brickmaker; clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.16.0",
+   "file": "assets/img/who-16-0.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The watchmaker: head on a cream pillow, from the front, fast asleep, content. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.16.1",
+   "file": "assets/img/who-16-1.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The watchmaker: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.16.2",
+   "file": "assets/img/who-16-2.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The watchmaker: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.16",
+   "file": "assets/img/gift-16.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "A hairspring, left behind by the watchmaker; clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.17.0",
+   "file": "assets/img/who-17-0.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The bookseller: head on a cream pillow, from the front, fast asleep, content. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.17.1",
+   "file": "assets/img/who-17-1.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The bookseller: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.17.2",
+   "file": "assets/img/who-17-2.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The bookseller: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.17",
+   "file": "assets/img/gift-17.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "A bookplate, left behind by the bookseller; clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.18.0",
+   "file": "assets/img/who-18-0.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The mason: head on a cream pillow, from the front, fast asleep, content. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.18.1",
+   "file": "assets/img/who-18-1.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The mason: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.18.2",
+   "file": "assets/img/who-18-2.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The mason: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.18",
+   "file": "assets/img/gift-18.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "A chalk line, left behind by the mason; clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.19.0",
+   "file": "assets/img/who-19-0.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The night watchman: head on a cream pillow, from the front, fast asleep, content. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.19.1",
+   "file": "assets/img/who-19-1.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The night watchman: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.19.2",
+   "file": "assets/img/who-19-2.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The night watchman: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.19",
+   "file": "assets/img/gift-19.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "A wooden clapper, left behind by the night watchman; clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.20.0",
+   "file": "assets/img/who-20-0.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The charcoal burner: head on a cream pillow, from the front, fast asleep, content. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.20.1",
+   "file": "assets/img/who-20-1.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The charcoal burner: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.20.2",
+   "file": "assets/img/who-20-2.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The charcoal burner: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.20",
+   "file": "assets/img/gift-20.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "Fire tongs, left behind by the charcoal burner; clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.21.0",
+   "file": "assets/img/who-21-0.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The wind reader: head on a cream pillow, from the front, fast asleep, content. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.21.1",
+   "file": "assets/img/who-21-1.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The wind reader: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.21.2",
+   "file": "assets/img/who-21-2.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The wind reader: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.21",
+   "file": "assets/img/gift-21.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "A strip of cloth, left behind by the wind reader; clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.22.0",
+   "file": "assets/img/who-22-0.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The hunter: head on a cream pillow, from the front, fast asleep, content. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.22.1",
+   "file": "assets/img/who-22-1.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The hunter: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.22.2",
+   "file": "assets/img/who-22-2.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The hunter: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.22",
+   "file": "assets/img/gift-22.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "An antler button, left behind by the hunter; clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.23.0",
+   "file": "assets/img/who-23-0.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The ice cutter: head on a cream pillow, from the front, fast asleep, content. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.23.1",
+   "file": "assets/img/who-23-1.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The ice cutter: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.23.2",
+   "file": "assets/img/who-23-2.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The ice cutter: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.23",
+   "file": "assets/img/gift-23.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "A chisel, left behind by the ice cutter; clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.24.0",
+   "file": "assets/img/who-24-0.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The pass postman: head on a cream pillow, from the front, fast asleep, content. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.24.1",
+   "file": "assets/img/who-24-1.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The pass postman: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.24.2",
+   "file": "assets/img/who-24-2.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The pass postman: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.24",
+   "file": "assets/img/gift-24.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "A postmark, left behind by the pass postman; clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.25.0",
+   "file": "assets/img/who-25-0.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The stargazer: head on a cream pillow, from the front, fast asleep, content. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.25.1",
+   "file": "assets/img/who-25-1.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The stargazer: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.25.2",
+   "file": "assets/img/who-25-2.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The stargazer: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.25",
+   "file": "assets/img/gift-25.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "A corner of a chart, left behind by the stargazer; clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.26.0",
+   "file": "assets/img/who-26-0.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The bridge worker: head on a cream pillow, from the front, fast asleep, content. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.26.1",
+   "file": "assets/img/who-26-1.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The bridge worker: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.26.2",
+   "file": "assets/img/who-26-2.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The bridge worker: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.26",
+   "file": "assets/img/gift-26.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "A rivet, left behind by the bridge worker; clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.27.0",
+   "file": "assets/img/who-27-0.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The tea stall above the clouds: head on a cream pillow, from the front, fast asleep, content. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.27.1",
+   "file": "assets/img/who-27-1.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The tea stall above the clouds: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.27.2",
+   "file": "assets/img/who-27-2.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The tea stall above the clouds: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.27",
+   "file": "assets/img/gift-27.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "A cup mat, left behind by the tea stall above the clouds; clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.28.0",
+   "file": "assets/img/who-28-0.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The master of Still Station: head on a cream pillow, from the front, fast asleep, content. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.28.1",
+   "file": "assets/img/who-28-1.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The master of Still Station: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.28.2",
+   "file": "assets/img/who-28-2.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The master of Still Station: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.28",
+   "file": "assets/img/gift-28.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "A pendulum, left behind by the master of still station; clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.29.0",
+   "file": "assets/img/who-29-0.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The last passenger: head on a cream pillow, from the front, fast asleep, content. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.29.1",
+   "file": "assets/img/who-29-1.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The last passenger: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.29.2",
+   "file": "assets/img/who-29-2.png",
+   "size": [
+    280,
+    250
+   ],
+   "prompt": "The last passenger: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.29",
+   "file": "assets/img/gift-29.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "A blank ticket, left behind by the last passenger; clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "body.0",
+   "file": "assets/img/body-0.png",
+   "size": [
+    430,
+    170
+   ],
+   "prompt": "A sleeper's body from the side, lying, one arm on the belly, head outside the picture on the left. Coat in one colour: green.",
+   "transparent": true
+  },
+  {
+   "name": "body.1",
+   "file": "assets/img/body-1.png",
+   "size": [
+    430,
+    170
+   ],
+   "prompt": "A sleeper's body from the side, lying, one arm on the belly, head outside the picture on the left. Coat in one colour: brick red.",
+   "transparent": true
+  },
+  {
+   "name": "body.2",
+   "file": "assets/img/body-2.png",
+   "size": [
+    430,
+    170
+   ],
+   "prompt": "A sleeper's body from the side, lying, one arm on the belly, head outside the picture on the left. Coat in one colour: blue.",
+   "transparent": true
+  },
+  {
+   "name": "body.3",
+   "file": "assets/img/body-3.png",
+   "size": [
+    430,
+    170
+   ],
+   "prompt": "A sleeper's body from the side, lying, one arm on the belly, head outside the picture on the left. Coat in one colour: violet.",
+   "transparent": true
+  },
+  {
+   "name": "body.4",
+   "file": "assets/img/body-4.png",
+   "size": [
+    430,
+    170
+   ],
+   "prompt": "A sleeper's body from the side, lying, one arm on the belly, head outside the picture on the left. Coat in one colour: leaf green.",
+   "transparent": true
+  },
+  {
+   "name": "body.5",
+   "file": "assets/img/body-5.png",
+   "size": [
+    430,
+    170
+   ],
+   "prompt": "A sleeper's body from the side, lying, one arm on the belly, head outside the picture on the left. Coat in one colour: honey.",
+   "transparent": true
+  },
+  {
+   "name": "body.6",
+   "file": "assets/img/body-6.png",
+   "size": [
+    430,
+    170
+   ],
+   "prompt": "A sleeper's body from the side, lying, one arm on the belly, head outside the picture on the left. Coat in one colour: plum.",
+   "transparent": true
+  },
+  {
+   "name": "dark",
+   "file": "assets/img/dark.png",
+   "size": [
+    1440,
+    2560
+   ],
+   "prompt": "Soft darkness, dark brown, with one round clear place in the middle. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "light",
+   "file": "assets/img/light.png",
+   "size": [
+    900,
+    620
+   ],
+   "prompt": "Warm glow of a ceiling lamp. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "halo",
+   "file": "assets/img/halo.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Small warm glow. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "white",
+   "file": "assets/img/white.png",
+   "size": [
+    300,
+    60
+   ],
+   "prompt": "A narrow white glow. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "plate",
+   "file": "assets/img/plate.png",
+   "size": [
+    330,
+    330
+   ],
+   "prompt": "A round brass plate on wood, sun-like engraving, the middle bright: the thing to knock on. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "beat",
+   "file": "assets/img/beat.png",
+   "size": [
+    340,
+    340
+   ],
+   "prompt": "A thin cream ring. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "beatg",
+   "file": "assets/img/beatg.png",
+   "size": [
+    340,
+    340
+   ],
+   "prompt": "A thin golden ring with a glow. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "knock",
+   "file": "assets/img/knock.png",
+   "size": [
+    280,
+    280
+   ],
+   "prompt": "A thinner cream ring. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lamp",
+   "file": "assets/img/lamp.png",
+   "size": [
+    150,
+    200
+   ],
+   "prompt": "A small brass oil lamp, burning. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "dropon",
+   "file": "assets/img/dropon.png",
+   "size": [
+    52,
+    52
+   ],
+   "prompt": "A golden drop of oil. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "dropoff",
+   "file": "assets/img/dropoff.png",
+   "size": [
+    52,
+    52
+   ],
+   "prompt": "The same drop, only its outline. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "finger",
+   "file": "assets/img/finger.png",
+   "size": [
+    130,
+    150
+   ],
+   "prompt": "A pointing hand from below, white rim. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "himeno0",
+   "file": "assets/img/himeno0.png",
+   "size": [
+    300,
+    330
+   ],
+   "prompt": "Conductor Himeno, old, white moustache, blue uniform cap: bust, dozing on his feet. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "himeno1",
+   "file": "assets/img/himeno1.png",
+   "size": [
+    300,
+    330
+   ],
+   "prompt": "The same, eyes open, friendly. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "cat0",
+   "file": "assets/img/cat0.png",
+   "size": [
+    200,
+    130
+   ],
+   "prompt": "Coal, a black cat, lying, asleep; without tail. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "cat1",
+   "file": "assets/img/cat1.png",
+   "size": [
+    200,
+    130
+   ],
+   "prompt": "The same, yawning. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tail",
+   "file": "assets/img/tail.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "The tail of that cat, standing up, foot in the middle of the picture. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "star",
+   "file": "assets/img/star.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A golden star. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "staroff",
+   "file": "assets/img/staroff.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "An empty star. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "ticket",
+   "file": "assets/img/ticket.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A small paper ticket. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "pause",
+   "file": "assets/img/pause.png",
+   "size": [
+    48,
+    48
+   ],
+   "prompt": "Two upright bars. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lock",
+   "file": "assets/img/lock.png",
+   "size": [
+    60,
+    64
+   ],
+   "prompt": "A closed lock. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "moon",
+   "file": "assets/img/moon.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A crescent. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "stamp",
+   "file": "assets/img/stamp.png",
+   "size": [
+    70,
+    70
+   ],
+   "prompt": "A round red stamp: a sleeping face. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "mouth",
+   "file": "assets/img/mouth.png",
+   "size": [
+    120,
+    100
+   ],
+   "prompt": "A blue mountain with a tunnel mouth, icon. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lamps",
+   "file": "assets/img/lamps.png",
+   "size": [
+    110,
+    60
+   ],
+   "prompt": "Two round lamps side by side, lit. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "dial",
+   "file": "assets/img/dial.png",
+   "size": [
+    110,
+    110
+   ],
+   "prompt": "Face of a pocket watch, dark, glowing dots only in the upper part, no hand. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "pivot",
+   "file": "assets/img/pivot.png",
+   "size": [
+    40,
+    90
+   ],
+   "prompt": "The glowing hand of that watch, foot in the middle of the picture. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "cup",
+   "file": "assets/img/cup.png",
+   "size": [
+    120,
+    90
+   ],
+   "prompt": "A white cup without tea, from slightly above. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "brew",
+   "file": "assets/img/brew.png",
+   "size": [
+    84,
+    26
+   ],
+   "prompt": "The surface of the tea in that cup, an ellipse. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bottle.2",
+   "file": "assets/img/bottle-2.png",
+   "size": [
+    150,
+    270
+   ],
+   "prompt": "A glass oil bottle with a cork, almost clear, room for 2 drops in two columns; the larger the number the taller. The drops are drawn by the program. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bottle.3",
+   "file": "assets/img/bottle-3.png",
+   "size": [
+    150,
+    270
+   ],
+   "prompt": "A glass oil bottle with a cork, almost clear, room for 3 drops in two columns; the larger the number the taller. The drops are drawn by the program. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bottle.4",
+   "file": "assets/img/bottle-4.png",
+   "size": [
+    150,
+    270
+   ],
+   "prompt": "A glass oil bottle with a cork, almost clear, room for 4 drops in two columns; the larger the number the taller. The drops are drawn by the program. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bottle.5",
+   "file": "assets/img/bottle-5.png",
+   "size": [
+    150,
+    270
+   ],
+   "prompt": "A glass oil bottle with a cork, almost clear, room for 5 drops in two columns; the larger the number the taller. The drops are drawn by the program. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bottle.6",
+   "file": "assets/img/bottle-6.png",
+   "size": [
+    150,
+    270
+   ],
+   "prompt": "A glass oil bottle with a cork, almost clear, room for 6 drops in two columns; the larger the number the taller. The drops are drawn by the program. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bottle.7",
+   "file": "assets/img/bottle-7.png",
+   "size": [
+    150,
+    270
+   ],
+   "prompt": "A glass oil bottle with a cork, almost clear, room for 7 drops in two columns; the larger the number the taller. The drops are drawn by the program. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bottle.8",
+   "file": "assets/img/bottle-8.png",
+   "size": [
+    150,
+    270
+   ],
+   "prompt": "A glass oil bottle with a cork, almost clear, room for 8 drops in two columns; the larger the number the taller. The drops are drawn by the program. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "item.watch",
+   "file": "assets/img/item-watch.png",
+   "size": [
+    116,
+    124
+   ],
+   "prompt": "A pocket watch with glowing figures, clear at 45 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "item.cane",
+   "file": "assets/img/item-cane.png",
+   "size": [
+    116,
+    124
+   ],
+   "prompt": "A walking cane with a brass tip, clear at 45 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "item.cat",
+   "file": "assets/img/item-cat.png",
+   "size": [
+    116,
+    124
+   ],
+   "prompt": "The head of a black cat, clear at 45 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "item.tea",
+   "file": "assets/img/item-tea.png",
+   "size": [
+    116,
+    124
+   ],
+   "prompt": "A full cup of black tea, clear at 45 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "item.scope",
+   "file": "assets/img/item-scope.png",
+   "size": [
+    116,
+    124
+   ],
+   "prompt": "A stethoscope, clear at 45 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "item.shoes",
+   "file": "assets/img/item-shoes.png",
+   "size": [
+    116,
+    124
+   ],
+   "prompt": "A pair of soft green shoes, clear at 45 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "decor.0",
+   "file": "assets/img/decor-0.png",
+   "size": [
+    120,
+    130
+   ],
+   "prompt": "For the duty room: a hanging lamp with a blue shade. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "decor.1",
+   "file": "assets/img/decor-1.png",
+   "size": [
+    120,
+    130
+   ],
+   "prompt": "For the duty room: the same with a green shade. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "decor.2",
+   "file": "assets/img/decor-2.png",
+   "size": [
+    250,
+    170
+   ],
+   "prompt": "For the duty room: checked red curtains for a small window. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "decor.3",
+   "file": "assets/img/decor-3.png",
+   "size": [
+    250,
+    170
+   ],
+   "prompt": "For the duty room: a bamboo blind. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "decor.4",
+   "file": "assets/img/decor-4.png",
+   "size": [
+    170,
+    60
+   ],
+   "prompt": "For the duty room: a long red cushion. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "decor.5",
+   "file": "assets/img/decor-5.png",
+   "size": [
+    70,
+    60
+   ],
+   "prompt": "For the duty room: a second green cup. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "decor.6",
+   "file": "assets/img/decor-6.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "For the duty room: a cloth with a map of four railway lines. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "decor.7",
+   "file": "assets/img/decor-7.png",
+   "size": [
+    80,
+    60
+   ],
+   "prompt": "For the duty room: an old brass whistle. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "decor.8",
+   "file": "assets/img/decor-8.png",
+   "size": [
+    110,
+    90
+   ],
+   "prompt": "For the duty room: a framed photo of passengers. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "decor.9",
+   "file": "assets/img/decor-9.png",
+   "size": [
+    130,
+    200
+   ],
+   "prompt": "For the duty room: a small iron stove with fire and pipe. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "decor.10",
+   "file": "assets/img/decor-10.png",
+   "size": [
+    170,
+    80
+   ],
+   "prompt": "For the duty room: a roof window with stars. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "decor.11",
+   "file": "assets/img/decor-11.png",
+   "size": [
+    150,
+    90
+   ],
+   "prompt": "For the duty room: a wooden stand with a model of a cable bridge. Only this, nothing behind it.",
+   "transparent": true
+  }
+ ]
+}

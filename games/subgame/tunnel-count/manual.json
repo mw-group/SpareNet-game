@@ -1,0 +1,89 @@
+{
+ "en": {
+  "goal": "Tap the beat of the song, and keep it when a tunnel takes the song away.",
+  "steps": [
+   "Tap once on every beat. The passengers sleep better for it.",
+   "In a tunnel the song is gone. Keep tapping at the same speed until it comes back.",
+   "Not sure? Hold to hear one true beat, for one drop of oil.",
+   "Outside, two lines show how far you were off."
+  ],
+  "controls": [
+   {
+    "input": "Tap anywhere; click; Space; A",
+    "does": "Tap the beat"
+   },
+   {
+    "input": "Hold for a third of a second",
+    "does": "Listen (one drop)"
+   },
+   {
+    "input": "Esc, P or Start",
+    "does": "Stop the train"
+   }
+  ],
+  "tips": [
+   "Two lamps at the mouth: tap every other beat.",
+   "Nearly everybody gets faster in the dark.",
+   "One bottle has to last for three tunnels. The third is the longest.",
+   "Wireless headphones: set the sound under “How to ride”."
+  ]
+ },
+ "ja": {
+  "goal": "曲の拍をたたき、トンネルで音が消えても、そのまま続けます。",
+  "steps": [
+   "一拍に一回たたきます。お客さんがよく眠れます。",
+   "トンネルでは曲が消えます。もどってくるまで、同じ速さで。",
+   "まよったら長押し。油を一滴つかって、ほんとうの拍がひとつ聞こえます。",
+   "出口で、二本の光が、ずれを見せます。"
+  ],
+  "controls": [
+   {
+    "input": "どこでもタップ。クリック。スペース。A",
+    "does": "たたく"
+   },
+   {
+    "input": "長押し（0.35秒）",
+    "does": "耳をすます（油一滴）"
+   },
+   {
+    "input": "Esc、P、Start",
+    "does": "停車"
+   }
+  ],
+  "tips": [
+   "入口にランプがふたつなら、一拍おきに。",
+   "暗いと、たいていの人は急ぎます。",
+   "油は、三つのトンネルでひとびん。三つ目がいちばん長い。",
+   "無線イヤホンのときは、「あそびかた」の音あわせを。"
+  ]
+ },
+ "zh": {
+  "goal": "跟着曲子敲拍子，进了隧道没有音乐，也照样敲下去。",
+  "steps": [
+   "一拍敲一下，乘客睡得安稳。",
+   "隧道里音乐没了，照原来的速度敲到它回来。",
+   "没底就按住：用一滴油，听见真正的一拍。",
+   "出洞时，两条光线画出你差了多少。"
+  ],
+  "controls": [
+   {
+    "input": "点哪里都行；鼠标左键；空格；A",
+    "does": "敲"
+   },
+   {
+    "input": "按住三分之一秒",
+    "does": "听一拍（一滴油）"
+   },
+   {
+    "input": "Esc、P 或 Start",
+    "does": "停车"
+   }
+  ],
+  "tips": [
+   "洞口挂两盏灯，就隔一拍敲一下。",
+   "一黑，差不多谁都会越敲越快。",
+   "一瓶油管三个洞，第三个最长。",
+   "用无线耳机，先到“怎么玩”里做声音校准。"
+  ]
+ }
+}
