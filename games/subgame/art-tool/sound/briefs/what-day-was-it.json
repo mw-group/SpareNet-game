@@ -1,0 +1,216 @@
+{
+ "title": "What Day Was It?",
+ "zh": "那天星期几",
+ "game": "what-day-was-it",
+ "files": [
+  {
+   "name": "day0",
+   "file": "assets/sfx/day0.wav",
+   "seconds": 1.1,
+   "heard": "all the time",
+   "prompt": "Monday: one soft wooden tone, step 1 of seven upwards. The seven together sound well in any order.",
+   "zh": "星期一的音"
+  },
+  {
+   "name": "day1",
+   "file": "assets/sfx/day1.wav",
+   "seconds": 1.1,
+   "heard": "all the time",
+   "prompt": "Tuesday: one soft wooden tone, step 2 of seven upwards. The seven together sound well in any order.",
+   "zh": "星期二的音"
+  },
+  {
+   "name": "day2",
+   "file": "assets/sfx/day2.wav",
+   "seconds": 1.1,
+   "heard": "all the time",
+   "prompt": "Wednesday: one soft wooden tone, step 3 of seven upwards. The seven together sound well in any order.",
+   "zh": "星期三的音"
+  },
+  {
+   "name": "day3",
+   "file": "assets/sfx/day3.wav",
+   "seconds": 1.1,
+   "heard": "all the time",
+   "prompt": "Thursday: one soft wooden tone, step 4 of seven upwards. The seven together sound well in any order.",
+   "zh": "星期四的音"
+  },
+  {
+   "name": "day4",
+   "file": "assets/sfx/day4.wav",
+   "seconds": 1.1,
+   "heard": "all the time",
+   "prompt": "Friday: one soft wooden tone, step 5 of seven upwards. The seven together sound well in any order.",
+   "zh": "星期五的音"
+  },
+  {
+   "name": "day5",
+   "file": "assets/sfx/day5.wav",
+   "seconds": 1.1,
+   "heard": "all the time",
+   "prompt": "Saturday: one soft wooden tone, step 6 of seven upwards. The seven together sound well in any order.",
+   "zh": "星期六的音"
+  },
+  {
+   "name": "day6",
+   "file": "assets/sfx/day6.wav",
+   "seconds": 1.1,
+   "heard": "all the time",
+   "prompt": "Sunday: one soft wooden tone, step 7 of seven upwards. The seven together sound well in any order.",
+   "zh": "星期日的音"
+  },
+  {
+   "name": "flip",
+   "file": "assets/sfx/flip.wav",
+   "seconds": 0.5,
+   "heard": "very often",
+   "prompt": "A sheet of old paper is turned over.",
+   "zh": "翻纸"
+  },
+  {
+   "name": "tear",
+   "file": "assets/sfx/tear.wav",
+   "seconds": 0.55,
+   "heard": "seldom",
+   "prompt": "A calendar page is torn off.",
+   "zh": "撕一张"
+  },
+  {
+   "name": "drop",
+   "file": "assets/sfx/drop.wav",
+   "seconds": 0.7,
+   "heard": "once a lesson",
+   "prompt": "The papers fall from the wall.",
+   "zh": "墙上的纸落下"
+  },
+  {
+   "name": "step",
+   "file": "assets/sfx/step.wav",
+   "seconds": 0.12,
+   "heard": "now and then",
+   "prompt": "One small step.",
+   "zh": "一小步"
+  },
+  {
+   "name": "week",
+   "file": "assets/sfx/week.wav",
+   "seconds": 0.5,
+   "heard": "often",
+   "prompt": "One big step over a whole week, a round “tock”.",
+   "zh": "一大步，嗒"
+  },
+  {
+   "name": "yes",
+   "file": "assets/sfx/yes.wav",
+   "seconds": 1.8,
+   "heard": "after every right answer",
+   "prompt": "One low warm tone. No fanfare.",
+   "zh": "答对的低音"
+  },
+  {
+   "name": "hm",
+   "file": "assets/sfx/hm.wav",
+   "seconds": 0.8,
+   "heard": "after a wrong answer",
+   "prompt": "Two soft tones down, kind.",
+   "zh": "不太对"
+  },
+  {
+   "name": "tap",
+   "file": "assets/sfx/tap.wav",
+   "seconds": 0.06,
+   "heard": "menus",
+   "prompt": "A light tick.",
+   "zh": "按键"
+  },
+  {
+   "name": "come",
+   "file": "assets/sfx/come.wav",
+   "seconds": 1,
+   "heard": "when a guest comes",
+   "prompt": "Four footsteps on stone, coming nearer.",
+   "zh": "客人走来"
+  },
+  {
+   "name": "thanks",
+   "file": "assets/sfx/thanks.wav",
+   "seconds": 1.6,
+   "heard": "after a guest",
+   "prompt": "Three tones up, content.",
+   "zh": "谢谢"
+  },
+  {
+   "name": "paste",
+   "file": "assets/sfx/paste.wav",
+   "seconds": 0.8,
+   "heard": "now and then",
+   "prompt": "Paper is pasted into a book.",
+   "zh": "贴上"
+  },
+  {
+   "name": "ring",
+   "file": "assets/sfx/ring.wav",
+   "seconds": 1.8,
+   "heard": "seldom",
+   "prompt": "Four quick clear tones.",
+   "zh": "蓝圈"
+  },
+  {
+   "name": "learn",
+   "file": "assets/sfx/learn.wav",
+   "seconds": 3,
+   "heard": "after a lesson",
+   "prompt": "Five tones up, then a low one.",
+   "zh": "学会一课"
+  },
+  {
+   "name": "sign",
+   "file": "assets/sfx/sign.wav",
+   "seconds": 1.2,
+   "heard": "once",
+   "prompt": "A wooden board is turned over.",
+   "zh": "牌子翻过来"
+  },
+  {
+   "name": "end",
+   "file": "assets/sfx/end.wav",
+   "seconds": 5,
+   "heard": "once",
+   "prompt": "The seven weekdays one after the other, then all together.",
+   "zh": "结尾"
+  }
+ ],
+ "music": [
+  {
+   "name": "square",
+   "file": "assets/bgm/square.mp3",
+   "seconds": 62.6,
+   "bpm": 92,
+   "prompt": "A town square with a small table on it: an easy waltz, friendly, a little old. Comes back to its beginning without a gap.",
+   "zh": "广场"
+  },
+  {
+   "name": "room",
+   "file": "assets/bgm/room.mp3",
+   "seconds": 53.3,
+   "bpm": 72,
+   "prompt": "For thinking: few tones, much room between them, never pushing. Comes back to its beginning without a gap.",
+   "zh": "想的时候"
+  }
+ ],
+ "voices": {
+  "wanted": "Not in the game yet: a calm voice, an old man, that reads the dates and the weekdays aloud, so that one can play while walking.",
+  "languages": [
+   "en",
+   "ja",
+   "zh"
+  ],
+  "lines": [
+   "the 7 weekdays",
+   "the 12 months",
+   "the days 1 to 31 (Japanese: with their own readings)",
+   "the years 1900 to 2099 in parts"
+  ]
+ },
+ "note": "All computed now by sound/make.py."
+}

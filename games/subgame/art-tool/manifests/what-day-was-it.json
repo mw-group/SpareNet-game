@@ -1,0 +1,1089 @@
+{
+ "game": "what-day-was-it",
+ "style": "Wax crayon on old calendar paper: strokes run one way, the tooth of the paper shows through, outlines wobble, faces large and friendly. Colours: red, blue, green, gold, wood brown, cream paper, dark brown lines. The seven weekdays keep their seven colours everywhere. No text, no figures, no logo. Original design, not resembling any existing character or brand.",
+ "note": "All figures and words are set by the program.",
+ "items": [
+  {
+   "name": "poster",
+   "file": "assets/img/poster.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "Portrait: a small town square by day, coloured houses, a clock tower. In front hangs a very large torn calendar page with a red band and two metal rings, its upper half empty for the title; below it old Li, laughing, bald, round glasses, white moustache, green cardigan. The lowest quarter is plain ground for buttons."
+  },
+  {
+   "name": "room",
+   "file": "assets/img/room.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "Portrait: above a pale blue plastered wall, below (from 55 % down) a wooden table top. Calm everywhere, papers and keys lie on it."
+  },
+  {
+   "name": "square.0",
+   "file": "assets/img/square-0.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "Portrait: the same square with houses, clock tower, a tree and bunting: early morning, low sun. The same drawing four times, only light and colours change. Lower half open ground."
+  },
+  {
+   "name": "square.1",
+   "file": "assets/img/square-1.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "Portrait: the same square with houses, clock tower, a tree and bunting: bright noon. The same drawing four times, only light and colours change. Lower half open ground."
+  },
+  {
+   "name": "square.2",
+   "file": "assets/img/square-2.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "Portrait: the same square with houses, clock tower, a tree and bunting: evening, red sky, first windows lit. The same drawing four times, only light and colours change. Lower half open ground."
+  },
+  {
+   "name": "square.3",
+   "file": "assets/img/square-3.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "Portrait: the same square with houses, clock tower, a tree and bunting: night, moon, chain of lamps, warm windows. The same drawing four times, only light and colours change. Lower half open ground."
+  },
+  {
+   "name": "table",
+   "file": "assets/img/table.png",
+   "size": [
+    720,
+    330
+   ],
+   "prompt": "A long wooden table with a red striped cloth, from the front. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sign0",
+   "file": "assets/img/sign0.png",
+   "size": [
+    300,
+    210
+   ],
+   "prompt": "A wooden board on two posts, light wood, empty: the words are set by the program. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sign1",
+   "file": "assets/img/sign1.png",
+   "size": [
+    300,
+    210
+   ],
+   "prompt": "A wooden board on two posts, green, painted, empty: the words are set by the program. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "leaf",
+   "file": "assets/img/leaf.png",
+   "size": [
+    300,
+    350
+   ],
+   "prompt": "A large page of a tear-off calendar: red band on top, two metal rings, ragged lower edge, empty. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "back",
+   "file": "assets/img/back.png",
+   "size": [
+    300,
+    350
+   ],
+   "prompt": "The back of that page: a thin brown frame for a small picture, room for one word below. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "slip",
+   "file": "assets/img/slip.png",
+   "size": [
+    96,
+    74
+   ],
+   "prompt": "A small torn piece of calendar paper, empty. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "pin",
+   "file": "assets/img/pin.png",
+   "size": [
+    96,
+    74
+   ],
+   "prompt": "The same, golden, with a red band and a pin. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "goal",
+   "file": "assets/img/goal.png",
+   "size": [
+    96,
+    74
+   ],
+   "prompt": "The same with a red crayon circle. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "year",
+   "file": "assets/img/year.png",
+   "size": [
+    96,
+    74
+   ],
+   "prompt": "The same with a blue band. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "yleap",
+   "file": "assets/img/yleap.png",
+   "size": [
+    96,
+    74
+   ],
+   "prompt": "The same, pale red, with a red band. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "ghost",
+   "file": "assets/img/ghost.png",
+   "size": [
+    96,
+    74
+   ],
+   "prompt": "The dashed outline of such a paper. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "here",
+   "file": "assets/img/here.png",
+   "size": [
+    100,
+    78
+   ],
+   "prompt": "A blue crayon frame that fits round it. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "foot",
+   "file": "assets/img/foot.png",
+   "size": [
+    56,
+    64
+   ],
+   "prompt": "A small blue footprint with a pale edge. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "note",
+   "file": "assets/img/note.png",
+   "size": [
+    330,
+    86
+   ],
+   "prompt": "A long note with a pin, empty. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "noteback",
+   "file": "assets/img/noteback.png",
+   "size": [
+    330,
+    86
+   ],
+   "prompt": "The same from behind, darker, three dots. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "card0",
+   "file": "assets/img/card0.png",
+   "size": [
+    170,
+    200
+   ],
+   "prompt": "A calendar page, blank side out, brown. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "card1",
+   "file": "assets/img/card1.png",
+   "size": [
+    170,
+    200
+   ],
+   "prompt": "The same turned over: red band, empty. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "mark",
+   "file": "assets/img/mark.png",
+   "size": [
+    162,
+    162
+   ],
+   "prompt": "A thin pale ring that fits round a key. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "right",
+   "file": "assets/img/right.png",
+   "size": [
+    162,
+    162
+   ],
+   "prompt": "A golden ring that fits round a key. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "blue",
+   "file": "assets/img/blue.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A blue crayon ring: a prize. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "blueoff",
+   "file": "assets/img/blueoff.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "The same, not yet won: a thin brown line. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "dot0",
+   "file": "assets/img/dot0.png",
+   "size": [
+    40,
+    40
+   ],
+   "prompt": "A small empty circle. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "dot1",
+   "file": "assets/img/dot1.png",
+   "size": [
+    40,
+    40
+   ],
+   "prompt": "A small green dot. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "dot2",
+   "file": "assets/img/dot2.png",
+   "size": [
+    40,
+    40
+   ],
+   "prompt": "A small grey-brown dot. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "paper",
+   "file": "assets/img/paper.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "Two small old calendar pages: the money of the game. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tick",
+   "file": "assets/img/tick.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A green tick. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "miss",
+   "file": "assets/img/miss.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A short brown stroke; not a cross. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lock",
+   "file": "assets/img/lock.png",
+   "size": [
+    56,
+    60
+   ],
+   "prompt": "A small lock. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "pause",
+   "file": "assets/img/pause.png",
+   "size": [
+    48,
+    48
+   ],
+   "prompt": "Two upright bars. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "finger",
+   "file": "assets/img/finger.png",
+   "size": [
+    110,
+    130
+   ],
+   "prompt": "A pointing hand from below, white rim. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "book",
+   "file": "assets/img/book.png",
+   "size": [
+    76,
+    76
+   ],
+   "prompt": "A small blue book. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gleam",
+   "file": "assets/img/gleam.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "A warm soft light. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "shade",
+   "file": "assets/img/shade.png",
+   "size": [
+    420,
+    90
+   ],
+   "prompt": "A soft shadow, flat. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "key.0",
+   "file": "assets/img/key-0.png",
+   "size": [
+    136,
+    136
+   ],
+   "prompt": "A round disc of wood seen from above, rim in violet (moon), middle cream and empty: the key of one weekday. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "key.1",
+   "file": "assets/img/key-1.png",
+   "size": [
+    136,
+    136
+   ],
+   "prompt": "A round disc of wood seen from above, rim in red (fire), middle cream and empty: the key of one weekday. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "key.2",
+   "file": "assets/img/key-2.png",
+   "size": [
+    136,
+    136
+   ],
+   "prompt": "A round disc of wood seen from above, rim in blue (water), middle cream and empty: the key of one weekday. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "key.3",
+   "file": "assets/img/key-3.png",
+   "size": [
+    136,
+    136
+   ],
+   "prompt": "A round disc of wood seen from above, rim in green (tree), middle cream and empty: the key of one weekday. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "key.4",
+   "file": "assets/img/key-4.png",
+   "size": [
+    136,
+    136
+   ],
+   "prompt": "A round disc of wood seen from above, rim in golden (metal), middle cream and empty: the key of one weekday. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "key.5",
+   "file": "assets/img/key-5.png",
+   "size": [
+    136,
+    136
+   ],
+   "prompt": "A round disc of wood seen from above, rim in brown (earth), middle cream and empty: the key of one weekday. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "key.6",
+   "file": "assets/img/key-6.png",
+   "size": [
+    136,
+    136
+   ],
+   "prompt": "A round disc of wood seen from above, rim in orange (sun), middle cream and empty: the key of one weekday. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "li.0",
+   "file": "assets/img/li-0.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Old Li, bust from the front: bald, white tufts, round glasses, white moustache, green cardigan, listening. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "li.1",
+   "file": "assets/img/li-1.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Old Li, bust from the front: bald, white tufts, round glasses, white moustache, green cardigan, laughing. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "li.2",
+   "file": "assets/img/li-2.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Old Li, bust from the front: bald, white tufts, round glasses, white moustache, green cardigan, eyes closed. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.0.0",
+   "file": "assets/img/guest-0-0.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, a milkman with a blue cap and a bottle, asking. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.0.1",
+   "file": "assets/img/guest-0-1.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, a milkman with a blue cap and a bottle, delighted. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.1.0",
+   "file": "assets/img/guest-1-0.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, a night watchman with a woollen cap and a lantern, asking. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.1.1",
+   "file": "assets/img/guest-1-1.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, a night watchman with a woollen cap and a lantern, delighted. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.2.0",
+   "file": "assets/img/guest-2-0.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, a girl with pigtails and a piece of piano keyboard, asking. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.2.1",
+   "file": "assets/img/guest-2-1.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, a girl with pigtails and a piece of piano keyboard, delighted. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.3.0",
+   "file": "assets/img/guest-3-0.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, an old doll maker with a bun and glasses, a small doll, asking. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.3.1",
+   "file": "assets/img/guest-3-1.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, an old doll maker with a bun and glasses, a small doll, delighted. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.4.0",
+   "file": "assets/img/guest-4-0.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, a curly-haired young person with a crayon heart, asking. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.4.1",
+   "file": "assets/img/guest-4-1.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, a curly-haired young person with a crayon heart, delighted. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.5.0",
+   "file": "assets/img/guest-5-0.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, a gardener with a straw hat and a seedling, asking. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.5.1",
+   "file": "assets/img/guest-5-1.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, a gardener with a straw hat and a seedling, delighted. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.6.0",
+   "file": "assets/img/guest-6-0.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, a calligrapher with a grey beard and a brush, asking. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.6.1",
+   "file": "assets/img/guest-6-1.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, a calligrapher with a grey beard and a brush, delighted. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.7.0",
+   "file": "assets/img/guest-7-0.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, an air conditioner repairman with a cap and a fan, asking. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.7.1",
+   "file": "assets/img/guest-7-1.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, an air conditioner repairman with a cap and a fan, delighted. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.8.0",
+   "file": "assets/img/guest-8-0.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, a young driver with glasses and a steering wheel, asking. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.8.1",
+   "file": "assets/img/guest-8-1.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, a young driver with glasses and a steering wheel, delighted. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.9.0",
+   "file": "assets/img/guest-9-0.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, a man with a moustache and a removal box, asking. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.9.1",
+   "file": "assets/img/guest-9-1.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, a man with a moustache and a removal box, delighted. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.10.0",
+   "file": "assets/img/guest-10-0.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, a runner with a number on the shirt, asking. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.10.1",
+   "file": "assets/img/guest-10-1.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, a runner with a number on the shirt, delighted. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.11.0",
+   "file": "assets/img/guest-11-0.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, a schoolboy with a cap and a satchel, asking. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.11.1",
+   "file": "assets/img/guest-11-1.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, a schoolboy with a cap and a satchel, delighted. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.12.0",
+   "file": "assets/img/guest-12-0.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, a woman with a wedding ring, asking. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.12.1",
+   "file": "assets/img/guest-12-1.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, a woman with a wedding ring, delighted. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.13.0",
+   "file": "assets/img/guest-13-0.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, a noodle cook with a bowl, asking. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.13.1",
+   "file": "assets/img/guest-13-1.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, a noodle cook with a bowl, delighted. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.14.0",
+   "file": "assets/img/guest-14-0.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, old twin sisters side by side, one laughing, one not, asking. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.14.1",
+   "file": "assets/img/guest-14-1.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, old twin sisters side by side, one laughing, one not, delighted. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.15.0",
+   "file": "assets/img/guest-15-0.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, a retired teacher with a book, asking. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.15.1",
+   "file": "assets/img/guest-15-1.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, a retired teacher with a book, delighted. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.16.0",
+   "file": "assets/img/guest-16-0.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, an old lady with curls and a birthday cake, asking. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.16.1",
+   "file": "assets/img/guest-16-1.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, an old lady with curls and a birthday cake, delighted. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.17.0",
+   "file": "assets/img/guest-17-0.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, a clock mender with a round clock, asking. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.17.1",
+   "file": "assets/img/guest-17-1.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, a clock mender with a round clock, delighted. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.18.0",
+   "file": "assets/img/guest-18-0.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, a bookseller with a beard and a book with a ticket in it, asking. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.18.1",
+   "file": "assets/img/guest-18-1.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, a bookseller with a beard and a book with a ticket in it, delighted. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.19.0",
+   "file": "assets/img/guest-19-0.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, a grandmother with a red headscarf and a letter, asking. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.19.1",
+   "file": "assets/img/guest-19-1.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, a grandmother with a red headscarf and a letter, delighted. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.20.0",
+   "file": "assets/img/guest-20-0.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, a person with an old photograph, asking. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.20.1",
+   "file": "assets/img/guest-20-1.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, a person with an old photograph, delighted. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.21.0",
+   "file": "assets/img/guest-21-0.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, the oldest guest, white beard, straw hat, stick, asking. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.21.1",
+   "file": "assets/img/guest-21-1.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, the oldest guest, white beard, straw hat, stick, delighted. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.22.0",
+   "file": "assets/img/guest-22-0.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, a child with a satchel, asking. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.22.1",
+   "file": "assets/img/guest-22-1.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "Bust from the front, a child with a satchel, delighted. The same person in both pictures. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "month.0",
+   "file": "assets/img/month-0.png",
+   "size": [
+    230,
+    230
+   ],
+   "prompt": "Small square picture for one month: a hut in the snow. Clear at 80 pixels."
+  },
+  {
+   "name": "month.1",
+   "file": "assets/img/month-1.png",
+   "size": [
+    230,
+    230
+   ],
+   "prompt": "Small square picture for one month: plum blossom. Clear at 80 pixels."
+  },
+  {
+   "name": "month.2",
+   "file": "assets/img/month-2.png",
+   "size": [
+    230,
+    230
+   ],
+   "prompt": "Small square picture for one month: a kite. Clear at 80 pixels."
+  },
+  {
+   "name": "month.3",
+   "file": "assets/img/month-3.png",
+   "size": [
+    230,
+    230
+   ],
+   "prompt": "Small square picture for one month: a cherry tree. Clear at 80 pixels."
+  },
+  {
+   "name": "month.4",
+   "file": "assets/img/month-4.png",
+   "size": [
+    230,
+    230
+   ],
+   "prompt": "Small square picture for one month: seedlings. Clear at 80 pixels."
+  },
+  {
+   "name": "month.5",
+   "file": "assets/img/month-5.png",
+   "size": [
+    230,
+    230
+   ],
+   "prompt": "Small square picture for one month: a red umbrella in the rain. Clear at 80 pixels."
+  },
+  {
+   "name": "month.6",
+   "file": "assets/img/month-6.png",
+   "size": [
+    230,
+    230
+   ],
+   "prompt": "Small square picture for one month: a slice of watermelon. Clear at 80 pixels."
+  },
+  {
+   "name": "month.7",
+   "file": "assets/img/month-7.png",
+   "size": [
+    230,
+    230
+   ],
+   "prompt": "Small square picture for one month: a sailing boat. Clear at 80 pixels."
+  },
+  {
+   "name": "month.8",
+   "file": "assets/img/month-8.png",
+   "size": [
+    230,
+    230
+   ],
+   "prompt": "Small square picture for one month: full moon and pampas grass. Clear at 80 pixels."
+  },
+  {
+   "name": "month.9",
+   "file": "assets/img/month-9.png",
+   "size": [
+    230,
+    230
+   ],
+   "prompt": "Small square picture for one month: maple leaves. Clear at 80 pixels."
+  },
+  {
+   "name": "month.10",
+   "file": "assets/img/month-10.png",
+   "size": [
+    230,
+    230
+   ],
+   "prompt": "Small square picture for one month: persimmons on a branch. Clear at 80 pixels."
+  },
+  {
+   "name": "month.11",
+   "file": "assets/img/month-11.png",
+   "size": [
+    230,
+    230
+   ],
+   "prompt": "Small square picture for one month: a candle at night. Clear at 80 pixels."
+  },
+  {
+   "name": "cover.0",
+   "file": "assets/img/cover-0.png",
+   "size": [
+    300,
+    380
+   ],
+   "prompt": "A home-made calendar book, red, an empty label, seven small coloured dots. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "cover.1",
+   "file": "assets/img/cover-1.png",
+   "size": [
+    300,
+    380
+   ],
+   "prompt": "A home-made calendar book, blue, an empty label, seven small coloured dots. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "cover.2",
+   "file": "assets/img/cover-2.png",
+   "size": [
+    300,
+    380
+   ],
+   "prompt": "A home-made calendar book, green, an empty label, seven small coloured dots. Only this, nothing behind it.",
+   "transparent": true
+  }
+ ]
+}

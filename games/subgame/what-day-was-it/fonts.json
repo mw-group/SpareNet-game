@@ -1,0 +1,7 @@
+{
+ "title": { "from": "pottaone", "to": "fonts/title.ttf", "files": ["words.ts"] },
+ "title-zh": { "from": "mashanzheng", "to": "fonts/title-zh.ttf", "files": ["words.ts"] },
+ "num": { "from": "notoserifsc", "weight": 900, "to": "fonts/num.ttf", "files": ["words.ts"] },
+ "text": { "from": "kaiseitokumin", "to": "fonts/text.ttf" },
+ "text-zh": { "from": "lxgwwenkai", "to": "fonts/text-zh.ttf" }
+}

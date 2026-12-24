@@ -1,0 +1,113 @@
+{
+ "en": {
+  "goal": "Learn to say the weekday of any date from 1900 to 2099, in your head.",
+  "steps": [
+   "Twelve days of the year always share one weekday. Learn those.",
+   "Walk from the nearest one to the date you are asked: whole weeks count nothing, then at most three days.",
+   "Press the weekday. If it is wrong, the footprint walks the way with you.",
+   "Five of six without the wall opens the next lesson."
+  ],
+  "controls": [
+   {
+    "input": "Tap a weekday; keys 1 to 7 (Monday to Sunday); lean the stick and press A",
+    "does": "Answer"
+   },
+   {
+    "input": "Footprint button, Space, X",
+    "does": "See the way (does not count as right)"
+   },
+   {
+    "input": "Slide a finger or the mouse over the papers",
+    "does": "Walk on the wall"
+   },
+   {
+    "input": "Enter",
+    "does": "Go on"
+   },
+   {
+    "input": "Esc, P or Start",
+    "does": "Rest"
+   }
+  ],
+  "tips": [
+   "4/4, 6/6, 8/8, 10/10, 12/12.",
+   "Being slow costs nothing. The blue ring is only for those who like to be quick.",
+   "Lesson 7 is enough for everyday life.",
+   "The papers buy pictures for your calendar book."
+  ]
+ },
+ "ja": {
+  "goal": "一九〇〇年から二〇九九年まで、どの日の曜日も、頭の中で出せるようになります。",
+  "steps": [
+   "一年のうち十二の日は、いつも同じ曜日。まず、それを覚えます。",
+   "聞かれた日まで、近くのその日から歩きます。まるまる何週間かは数えず、のこりは三日まで。",
+   "曜日を押します。ちがっていたら、足あとが、いっしょに歩いてくれます。",
+   "壁を見ないで、六問のうち五問できたら、つぎの課へ。"
+  ],
+  "controls": [
+   {
+    "input": "曜日をタップ。1〜7（月〜日）。スティックをたおして A",
+    "does": "答える"
+   },
+   {
+    "input": "足あとボタン、スペース、X",
+    "does": "道すじを見る（正解には数えません）"
+   },
+   {
+    "input": "壁の紙を、指かマウスでなぞる",
+    "does": "歩く"
+   },
+   {
+    "input": "Enter",
+    "does": "つぎへ"
+   },
+   {
+    "input": "Esc、P、Start",
+    "does": "ひとやすみ"
+   }
+  ],
+  "tips": [
+   "4/4、6/6、8/8、10/10、12/12。",
+   "おそくても、損はありません。青い輪は、急ぎたい人のためのもの。",
+   "ふだんの暮らしなら、七課めまでで十分。",
+   "紙をためると、暦の本に絵がはれます。"
+  ]
+ },
+ "zh": {
+  "goal": "学会在心里算出 1900 到 2099 年任何一天是星期几。",
+  "steps": [
+   "一年里有十二天永远是同一个星期几，先记住它们。",
+   "从最近的那一天走到问你的日子：整星期不算，剩下最多三天。",
+   "按下星期几。错了，小脚印陪你走一遍。",
+   "不看墙，六题对五题，就开下一课。"
+  ],
+  "controls": [
+   {
+    "input": "点星期几；数字键 1 到 7（星期一到星期日）；摇杆推过去按 A",
+    "does": "作答"
+   },
+   {
+    "input": "脚印按钮、空格、X",
+    "does": "看走法（这一题不算对）"
+   },
+   {
+    "input": "手指或鼠标在墙上的纸上划",
+    "does": "自己走"
+   },
+   {
+    "input": "回车",
+    "does": "继续"
+   },
+   {
+    "input": "Esc、P 或 Start",
+    "does": "歇一会儿"
+   }
+  ],
+  "tips": [
+   "四四、六六、八八、十十、十二十二。",
+   "慢不吃亏，蓝圈只是给想快的人的。",
+   "平常过日子，学到第 7 课就够用。",
+   "攒下的旧日历纸，可以给日历本贴画。"
+  ]
+ }
+}
