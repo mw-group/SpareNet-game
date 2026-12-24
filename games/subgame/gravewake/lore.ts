@@ -33,11 +33,16 @@ export const NAMES: Record<string, Line> = {
   yard: L('墓园', '墓地', 'The Graveyard'), market: L('不夜集', '不夜の市', 'The Market That Never Sleeps'), manor: L('同面庄', '同じ顔の館', 'The Manor of One Face'),
   garden: L('疯长园', '伸びすぎた園', 'The Overgrown Garden'), ice: L('冰眠城', '氷に眠る都', 'The City Asleep in Ice'), temple: L('云上寺', '雲上の寺', 'The Temple Above the Clouds'),
   tower: L('云端塔', '雲の塔', 'The Tower in the Clouds'), bridge: L('断桥', '断たれた橋', 'The Broken Bridge'), hall: L('门后', '門の向こう', 'Behind the Gate'),
-  grave0: L('墓园 · 自己的坟', '墓地 · 自分の墓', 'Graveyard · your own grave'), grave1: L('不夜集 · 内宅', '不夜の市 · 奥の家', 'Market · the inner house'),
-  grave2: L('不夜集 · 当铺后院', '不夜の市 · 質屋の裏庭', 'Market · the pawn yard'), grave3: L('云端塔 · 第五层', '雲の塔 · 五階', 'Tower · fifth floor'),
-  grave4: L('同面庄 · 前院', '同じ顔の館 · 前庭', 'Manor · the court'), grave5: L('同面庄 · 画廊', '同じ顔の館 · 画廊', 'Manor · the gallery'),
-  grave6: L('疯长园 · 花房', '伸びすぎた園 · 花の家', 'Garden · the flower house'), grave7: L('冰眠城 · 钟庭', '氷に眠る都 · 鐘の庭', 'Ice city · the bell court'),
-  grave8: L('冰眠城 · 眠舱间', '氷に眠る都 · 寝棺の間', 'Ice city · the pod room'), grave9: L('云上寺 · 前庭', '雲上の寺 · 前庭', 'Temple · the forecourt'),
+  catacombs: L('地下墓穴', '地下の墓所', 'The Catacombs'), sewer: L('下水道', '下水道', 'The Drains'), forest: L('嫁接林', '接ぎ木の森', 'The Grafted Wood'), archive: L('档案库', '書庫', 'The Archive'),
+  grave0: L('墓园 · 自己的坟', '墓地 · 自分の墓', 'Graveyard · your own grave'), grave1: L('不夜集 · 秤院旁', '不夜の市 · 秤の庭の脇', 'Market · beside the yard of the scales'),
+  grave2: L('不夜集 · 上宅', '不夜の市 · 上の家', 'Market · the upper houses'), grave3: L('不夜集 · 沟口', '不夜の市 · 溝の口', 'Market · the drain mouth'),
+  grave4: L('不夜集 · 当铺后院', '不夜の市 · 質屋の裏庭', 'Market · the pawn yard'), grave5: L('地下墓穴 · 入口', '地下の墓所 · 入口', 'Catacombs · the way in'),
+  grave6: L('冰眠城 · 井底', '氷に眠る都 · 井戸の底', 'Ice city · the foot of the well'), grave7: L('冰眠城 · 湖边', '氷に眠る都 · 湖のほとり', 'Ice city · by the lake'),
+  grave8: L('同面庄 · 前院', '同じ顔の館 · 前庭', 'Manor · the court'), grave9: L('同面庄 · 少主房', '同じ顔の館 · 若君の間', 'Manor · the heir\'s room'),
+  grave10: L('同面庄 · 正厅前', '同じ顔の館 · 広間の前', 'Manor · before the hall'), grave11: L('嫁接林 · 林东', '接ぎ木の森 · 東の端', 'Grafted wood · the east edge'),
+  grave12: L('疯长园 · 花房', '伸びすぎた園 · 花の家', 'Garden · the flower house'), grave13: L('疯长园 · 根坑上', '伸びすぎた園 · 根の穴の上', 'Garden · above the root pit'),
+  grave14: L('云上寺 · 山门', '雲上の寺 · 山門', 'Temple · the mountain gate'), grave15: L('云上寺 · 回廊', '雲上の寺 · 回廊', 'Temple · the cloister'),
+  grave16: L('云端塔 · 顶层', '雲の塔 · 最上階', 'Tower · the top floor'), grave17: L('档案库 · 入口', '書庫 · 入口', 'Archive · the way in'),
 };
 
 interface Thing { name: Line; text: Line; end?: Line }

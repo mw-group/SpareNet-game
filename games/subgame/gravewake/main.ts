@@ -1,5 +1,5 @@
 // Gravewake (working title): a test subject wakes in a graveyard, again and again, and takes from six houses the
-// thing each of them built its deathlessness on. Guard, deflect, shield parry, roll; one world of nine regions that
+// thing each of them built its deathlessness on. Guard, deflect, shield parry, roll; one world of thirteen regions that
 // hang together like a maze in three storeys. Everything seen is built from plain blocks on purpose.
 // The story is in docs/souls-story/STORY.md.
 //
@@ -33,6 +33,10 @@ const MOODS: Record<string, Mood> = {
   tower: sky('#1a2a30', '#5a8088', '#38525a', 30, 140, '#d8f4f0'),
   bridge: sky('#5a7088', '#c8c4b4', '#a8a8a0', 40, 170),
   hall: sky('#d8d4c8', '#f4f0e4', '#e8e4d8', 30, 120),
+  catacombs: sky('#0e0d0c', '#2e2a24', '#1c1a17', 14, 70, '#f0e4d0'),
+  sewer: sky('#0c120e', '#2a3a2c', '#18221a', 14, 70, '#dcecd8'),
+  forest: sky('#121c16', '#3c5a40', '#243828', 20, 95, '#e0f4d8'),
+  archive: sky('#14100c', '#4a3a28', '#2a2018', 16, 80, '#ffe8c8'),
 };
 
 interface Play {

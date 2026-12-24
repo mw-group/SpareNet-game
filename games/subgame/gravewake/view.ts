@@ -1,5 +1,5 @@
 // Gravewake, how the world and the bodies in it are seen. Everything is built from plain blocks on purpose.
-// The world is one model per region (floors, walls, standing things), so the whole of it costs nine drawings;
+// The world is one model per region (floors, walls, standing things), so the whole of it costs one drawing per region;
 // only what moves or can vanish (bodies, doors, mist, things to pick up) is placed by itself.
 
 import type { Color } from '../../../engine/api/core';
@@ -13,7 +13,7 @@ const FLOOR: Record<string, Color> = {
   moss: '#34503a', ice: '#8fb4c4', lake: '#5a8aa4', rock: '#55504a', stone: '#8a8474', marble: '#c8c4b8',
 };
 const WALL: Record<string, Color> = {
-  wall: '#3a3d42', low: '#6c706c', dark: '#23252a', frame: '#2c3a3c', glass: '#4a6a5c', icewall: '#6f98ac', pale: '#a8a08a', rock: '#5a554c', metal: '#3a4648',
+  wall: '#3a3d42', low: '#6c706c', dark: '#23252a', frame: '#2c3a3c', glass: '#4a6a5c', icewall: '#6f98ac', pale: '#a8a08a', hedge: '#2c4630', door: '#6b4a2a', rock: '#5a554c', metal: '#3a4648',
 };
 const WARN = '#ff9a3c', GRAB = '#b78cff';
 
@@ -44,10 +44,10 @@ function stand(parts: Part[], x: number, y: number, z: number, ry: number): Part
 }
 
 /** How thick a slab is drawn: raised ground of the ground regions stands on its own mass, the rest hangs. */
-function deep(y: number, region: string, ramp: boolean): number {
+function deep(y: number, region: string, ramp: boolean, look = ''): number {
   if (ramp) return 0.4;
-  if ((region === 'market' || region === 'manor') && y > 0) return y + 0.6;
-  return region === 'temple' ? 3 : region === 'bridge' ? 0.9 : 0.6;
+  // Storeys lie over one another, so slabs are thin; only the mountain path stands on rock.
+  return look === 'rock' ? 3 : region === 'bridge' ? 0.9 : 0.5;
 }
 
 export function buildWorld(stage: Stage3D): void {
@@ -55,7 +55,7 @@ export function buildWorld(stage: Stage3D): void {
   for (const f of FLOORS) {
     const color = FLOOR[f.look] ?? '#555555', w = f.x1 - f.x0, l = f.z1 - f.z0, cx = (f.x0 + f.x1) / 2, cz = (f.z0 + f.z1) / 2;
     const region = REGIONS[f.region].key, into = parts[f.region];
-    if (f.to === undefined) { const d = deep(f.y, region, false); into.push({ kind: 'box', size: [w, d, l], at: [cx, f.y - d / 2, cz], color }); continue; }
+    if (f.to === undefined) { const d = deep(f.y, region, false, f.look); into.push({ kind: 'box', size: [w, d, l], at: [cx, f.y - d / 2, cz], color }); continue; }
     const rise = f.to - f.y, run = f.along === 'x' ? w : l, long = Math.hypot(run, rise), angle = Math.atan2(rise, run) * 180 / Math.PI, cy = (f.y + f.to) / 2 - 0.2;
     // rz lifts the end towards +x, a negative rx the end towards +z.
     const turn: [number, number, number] = f.along === 'x' ? [0, 0, angle] : [-angle, 0, 0];

@@ -149,6 +149,7 @@ export const STEP = 0.6, HEAD = 2.5;
 export const SOFT = 4, DEEP = 9.5;
 /** Only what is this near to the hero moves at all. */
 export const AWAKE = 70;
+const SQUARE = 16;
 
 export interface Land {
   floors: Floor[]; walls: Wall[]; graves: Grave[];
@@ -198,9 +199,21 @@ export class Fight {
   private sorts: Record<Kind, Sort>;
   private rnd: () => number;
   private ids = 0;
+  /** Floors and walls by the square of ground they touch, so that a step only asks about what is near it. */
+  private near = new Map<number, { floors: Floor[]; walls: Wall[] }>();
 
   constructor(land: Land, sorts: Record<Kind, Sort>, build: Build, rnd: () => number, laid: Set<string> = new Set(), doors: Set<string> = new Set(), grave = 0) {
     this.land = land; this.sorts = sorts; this.build = build; this.rnd = rnd; this.laid = laid; this.doors = doors; this.grave = grave;
+    const put = (x0: number, z0: number, x1: number, z1: number, into: (b: { floors: Floor[]; walls: Wall[] }) => void): void => {
+      for (let i = Math.floor(x0 / SQUARE); i <= Math.floor(x1 / SQUARE); i++) for (let j = Math.floor(z0 / SQUARE); j <= Math.floor(z1 / SQUARE); j++) {
+        const k = (i + 2048) * 4096 + j + 2048;
+        let b = this.near.get(k);
+        if (!b) { b = { floors: [], walls: [] }; this.near.set(k, b); }
+        into(b);
+      }
+    };
+    for (const f of land.floors) put(f.x0, f.z0, f.x1, f.z1, (b) => b.floors.push(f));
+    for (const w of land.walls) put(w.x0 - 2.5, w.z0 - 2.5, w.x1 + 2.5, w.z1 + 2.5, (b) => b.walls.push(w));
     this.hero = { ...this.fighter('hero', 0, 0, 0, 0), hp: build.hp, stamina: build.stamina, strain: 0, calm: 9, guard: -1, flasks: build.flasks, soil: 0, combo: 0, queued: '', queuedFor: 0, rest: 9 };
     this.toGrave();
     this.raise();
@@ -270,7 +283,9 @@ export class Fight {
   /** The slab under a body whose feet are at y: the highest top it can step onto, or null over nothing. */
   ground(x: number, z: number, y: number): number | null {
     let best: number | null = null;
-    for (const f of this.land.floors) {
+    const here = this.near.get((Math.floor(x / SQUARE) + 2048) * 4096 + Math.floor(z / SQUARE) + 2048);
+    if (!here) return null;
+    for (const f of here.floors) {
       if (x < f.x0 || x > f.x1 || z < f.z0 || z > f.z1) continue;
       const h = top(f, x, z);
       if (h <= y + STEP && (best === null || h > best)) best = h;
@@ -280,12 +295,13 @@ export class Fight {
 
   /** Whether a ledge or a wall stands where a body with its feet at y would be. */
   solid(x: number, z: number, y: number, r: number): boolean {
-    for (const f of this.land.floors) {
+    const here = this.near.get((Math.floor(x / SQUARE) + 2048) * 4096 + Math.floor(z / SQUARE) + 2048);
+    for (const f of here?.floors ?? []) {
       if (x < f.x0 || x > f.x1 || z < f.z0 || z > f.z1) continue;
       const h = top(f, x, z);
       if (h > y + STEP && h < y + HEAD) return true;
     }
-    for (const w of this.land.walls) {
+    for (const w of here?.walls ?? []) {
       if (w.y1 <= y + 0.1 || w.y0 >= y + 1.8 || (w.door && this.doors.has(w.door))) continue;
       if (x > w.x0 - r && x < w.x1 + r && z > w.z0 - r && z < w.z1 + r) return true;
     }
