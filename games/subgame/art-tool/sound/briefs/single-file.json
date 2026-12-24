@@ -1,0 +1,141 @@
+{
+ "title": "Single File",
+ "game": "A turn-based comedy seen from the side. People and monsters climb a mountain in one queue. Whoever is in front acts on whoever stands at certain places behind, friend or not, and then walks to the back. The player only swaps two neighbours.",
+ "player": "Someone who counts places, grins, and lets a stone hit another stone.",
+ "mood": "Bright, round, a little grumpy, like people waiting too long together. Never cruel: the beaten ones lose patience and go home.",
+ "music": [
+  {
+   "name": "road",
+   "seconds": 80,
+   "what": "Most climbs, the map and the menus. Many different feet walking uphill in one line, patient and slightly out of step; it must leave room for thinking and for the small bumps.",
+   "zh": "赶路的曲子"
+  },
+  {
+   "name": "big",
+   "seconds": 80,
+   "what": "The three climbs with somebody huge in the queue, and the road over the clouds. The same walk, but slower and heavier because everybody behind is wary. Still funny.",
+   "zh": "大个子来了的曲子"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "often": "on every button",
+   "what": "A round, soft button is pressed.",
+   "zh": "按钮"
+  },
+  {
+   "name": "move",
+   "seconds": 0.08,
+   "often": "when the choice moves or somebody is touched",
+   "what": "A light touch on a shoulder.",
+   "zh": "换选"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "Those two just moved and do not want to again. Kind, a little sulky.",
+   "zh": "不肯换"
+  },
+  {
+   "name": "swap",
+   "seconds": 0.35,
+   "often": "almost every turn",
+   "what": "Two people squeeze past each other on a narrow path, belly to belly, excuse me.",
+   "zh": "两人换位"
+  },
+  {
+   "name": "bonk1, bonk2, bonk3",
+   "seconds": 0.25,
+   "often": "every turn, up to four in a row",
+   "what": "A monster gets hit: round, hollow, funny, no pain. Three that differ a little.",
+   "zh": "打中妖怪"
+  },
+  {
+   "name": "ouch1, ouch2, ouch3",
+   "seconds": 0.25,
+   "often": "often",
+   "what": "One of our own gets hit: softer, slightly embarrassing.",
+   "zh": "打中自己人"
+  },
+  {
+   "name": "heal",
+   "seconds": 0.5,
+   "often": "often in some climbs",
+   "what": "Somebody drinks medicine and feels better, whoever it is.",
+   "zh": "吃药"
+  },
+  {
+   "name": "twice",
+   "seconds": 0.6,
+   "often": "often from climb 9 on",
+   "what": "The next one is drummed up to go twice.",
+   "zh": "下一位做两回"
+  },
+  {
+   "name": "send",
+   "seconds": 0.4,
+   "often": "often from climb 7 on",
+   "what": "Somebody is politely asked to the back and trots off.",
+   "zh": "请到队尾"
+  },
+  {
+   "name": "leave1, leave2, leave3",
+   "seconds": 0.6,
+   "often": "five times a climb",
+   "what": "A monster has had enough, grumbles and goes home. Three that differ.",
+   "zh": "妖怪不排了"
+  },
+  {
+   "name": "sit",
+   "seconds": 0.7,
+   "often": "seldom",
+   "what": "One of ours sits down at the roadside, out of breath.",
+   "zh": "坐下歇"
+  },
+  {
+   "name": "undo",
+   "seconds": 0.4,
+   "often": "now and then",
+   "what": "One step is taken back, time runs backward for a moment.",
+   "zh": "退一步"
+  },
+  {
+   "name": "flag",
+   "seconds": 0.3,
+   "often": "three times after a climb",
+   "what": "A small flag is stuck into the ground.",
+   "zh": "插旗"
+  },
+  {
+   "name": "learn",
+   "seconds": 0.8,
+   "often": "seldom",
+   "what": "A new way of acting has been learned.",
+   "zh": "学会手法"
+  },
+  {
+   "name": "won",
+   "seconds": 2.0,
+   "often": "after every climb",
+   "what": "Everybody breathes out and walks on together.",
+   "zh": "过关"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.6,
+   "often": "now and then",
+   "what": "Everybody is sitting. Never mind, line up again.",
+   "zh": "全坐下了"
+  },
+  {
+   "name": "lamp",
+   "seconds": 2.0,
+   "often": "once per ending",
+   "what": "The great lamp at the top is lit at last.",
+   "zh": "点灯"
+  }
+ ]
+}

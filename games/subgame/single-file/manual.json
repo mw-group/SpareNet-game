@@ -1,0 +1,137 @@
+{
+  "en": {
+    "goal": "Swap neighbours so that the monsters hit each other, until all of them give up and go home.",
+    "steps": [
+      "Everybody stands in one line. Whoever is in front acts, then walks to the back.",
+      "An act only counts places: “1st behind” is whoever stands there, friend or monster.",
+      "Each turn you may swap two neighbours, or just press Go. Those two will not swap again next turn.",
+      "The numbers over the heads show exactly what will happen. Nothing is left to chance."
+    ],
+    "controls": [
+      {
+        "input": "Drag someone one place left or right",
+        "does": "Swap, and the front acts"
+      },
+      {
+        "input": "Go / Enter / X",
+        "does": "Act without swapping"
+      },
+      {
+        "input": "Hold or tap someone",
+        "does": "See whom they will hit when in front"
+      },
+      {
+        "input": "Left / right, then Space twice (A twice)",
+        "does": "Swap with the one behind"
+      },
+      {
+        "input": "Step back / U / B",
+        "does": "Take a turn back, as often as you like"
+      },
+      {
+        "input": "Z / Y",
+        "does": "Look at whoever is in front"
+      },
+      {
+        "input": "Esc / Start",
+        "does": "Rest"
+      }
+    ],
+    "tips": [
+      "If a monster is about to act, put another monster behind it.",
+      "Medicine heals whoever is next. Monsters too.",
+      "A golden pole needs few turns and no step back.",
+      "Before a climb you choose who comes along and where they stand. New moves reach other places."
+    ]
+  },
+  "ja": {
+    "goal": "となり同士を入れかえて、妖怪に妖怪を打たせます。妖怪がみんな帰れば、その坂は通れます。",
+    "steps": [
+      "みんな一列に並んでいます。先頭が動いて、いちばんうしろへ回ります。",
+      "手がとどくのは「場所」です。「うしろ1番目」なら、味方でも妖怪でも、そこにいる人に当たります。",
+      "一回に、となり同士をひと組だけ入れかえられます。そのまま「進む」でもかまいません。入れかえた二人は、次の回は動けません。",
+      "頭の上の数字が、これから起きることです。運まかせはありません。"
+    ],
+    "controls": [
+      {
+        "input": "人を左右へひとつ引っぱる",
+        "does": "入れかえて、先頭が動く"
+      },
+      {
+        "input": "進む／Enter／X",
+        "does": "入れかえずに動く"
+      },
+      {
+        "input": "人を押さえる・タップ",
+        "does": "その人が先頭に来たら、だれに当たるか見る"
+      },
+      {
+        "input": "左右で選び、Spaceを2回（Aを2回）",
+        "does": "うしろの人と入れかえる"
+      },
+      {
+        "input": "一手もどす／U／B",
+        "does": "何回でももどせる"
+      },
+      {
+        "input": "Z／Y",
+        "does": "先頭の人を見る"
+      },
+      {
+        "input": "Esc／Start",
+        "does": "ひと休み"
+      }
+    ],
+    "tips": [
+      "妖怪が先頭に来そうなら、そのうしろに別の妖怪を立たせます。",
+      "薬は次の人へ。妖怪も元気になります。",
+      "金の旗ざおは、少ない回数で、もどさずに通ったしるしです。",
+      "坂の前に、だれをどこに立たせるか決められます。新しい手は、とどく場所が変わります。"
+    ]
+  },
+  "zh": {
+    "goal": "换一换相邻两个人的位置，让妖怪打妖怪，直到它们都不耐烦，下山回家。",
+    "steps": [
+      "大家排成一列。队头的人动手，然后走到队尾。",
+      "动作只认位置：“后面第 1 位”就是站在那里的人，不管是同伴还是妖怪。",
+      "每回合可以换一对相邻的人，也可以直接按“走”。刚换过的两个人，下一回合不肯再换。",
+      "头顶的数就是马上要发生的事，没有碰运气的地方。"
+    ],
+    "controls": [
+      {
+        "input": "把一个人往左或往右拖一格",
+        "does": "换位置，队头动手"
+      },
+      {
+        "input": "走／回车／X",
+        "does": "不换，直接动手"
+      },
+      {
+        "input": "按住或点一个人",
+        "does": "看他到队头时会打到谁"
+      },
+      {
+        "input": "左右选人，空格按两下（A 两下）",
+        "does": "和后面那位换"
+      },
+      {
+        "input": "退一步／U／B",
+        "does": "想退几步都行"
+      },
+      {
+        "input": "Z／Y",
+        "does": "看队头会打到谁"
+      },
+      {
+        "input": "Esc／Start",
+        "does": "歇一下"
+      }
+    ],
+    "tips": [
+      "妖怪快到队头时，让另一个妖怪站到它后面。",
+      "药给后面那一位，妖怪也照给。",
+      "金旗杆要回合少，而且没退过步。",
+      "每段坡开始前，自己决定带谁、站哪儿。新手法改的是打的位置。"
+    ]
+  }
+}

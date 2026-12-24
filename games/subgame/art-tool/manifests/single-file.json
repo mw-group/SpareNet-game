@@ -1,0 +1,644 @@
+{
+ "game": "single-file",
+ "style": "Flat cartoon sticker: one thick even dark plum outline (#33263a), flat colours with one darker cel shade at the lower right, no texture, big round heads and short legs, palette of cream, warm yellow, persimmon, grey-blue, leaf green and plum. No text, no letters, no logo, no border. Original design, not resembling any existing character or brand.",
+ "items": [
+  {
+   "name": "map",
+   "file": "assets/map.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "One high mountain seen from the front at dawn, green at the foot, violet stone above, snow on top with a small red shrine gate, one pale zigzag path from the lower left to below the snow, fifteen even stretches, no numbers.",
+   "transparent": false
+  },
+  {
+   "name": "shadow",
+   "file": "assets/shadow.png",
+   "size": [
+    360,
+    82
+   ],
+   "prompt": "One soft flat oval shadow. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "ours",
+   "file": "assets/ours.png",
+   "size": [
+    384,
+    106
+   ],
+   "prompt": "One flat warm yellow oval of light on the ground with an orange ring. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "theirs",
+   "file": "assets/theirs.png",
+   "size": [
+    384,
+    106
+   ],
+   "prompt": "One flat blue-grey oval on the ground with a dark blue ring. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "place",
+   "file": "assets/place.png",
+   "size": [
+    384,
+    144
+   ],
+   "prompt": "One dashed cream oval ring lying on the ground. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "front",
+   "file": "assets/front.png",
+   "size": [
+    154,
+    154
+   ],
+   "prompt": "One tiny glowing paper lantern. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bad",
+   "file": "assets/bad.png",
+   "size": [
+    187,
+    139
+   ],
+   "prompt": "One empty persimmon speech bubble with a point below. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "good",
+   "file": "assets/good.png",
+   "size": [
+    187,
+    139
+   ],
+   "prompt": "One empty green speech bubble with a point below. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "none",
+   "file": "assets/none.png",
+   "size": [
+    187,
+    139
+   ],
+   "prompt": "One empty grey speech bubble with a point below. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "hp",
+   "file": "assets/hp.png",
+   "size": [
+    149,
+    96
+   ],
+   "prompt": "One small empty cream pill-shaped badge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "hp-cool",
+   "file": "assets/hp-cool.png",
+   "size": [
+    149,
+    96
+   ],
+   "prompt": "One small empty pale blue pill-shaped badge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "twice",
+   "file": "assets/twice.png",
+   "size": [
+    130,
+    130
+   ],
+   "prompt": "One small red drum seen from above with two sticks. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tired",
+   "file": "assets/tired.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "One round pale lilac badge with a letter-like zigzag that means sleep. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "away",
+   "file": "assets/away.png",
+   "size": [
+    130,
+    120
+   ],
+   "prompt": "One bent yellow arrow turning back to the left. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "arc",
+   "file": "assets/arc.png",
+   "size": [
+    38,
+    38
+   ],
+   "prompt": "One small cream dot. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "poof",
+   "file": "assets/poof.png",
+   "size": [
+    288,
+    216
+   ],
+   "prompt": "One small cream cloud of dust. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bump",
+   "file": "assets/bump.png",
+   "size": [
+    216,
+    216
+   ],
+   "prompt": "One pale yellow eight-pointed star. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "coin",
+   "file": "assets/coin.png",
+   "size": [
+    106,
+    106
+   ],
+   "prompt": "One round golden coin with a square hole. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "pole",
+   "file": "assets/pole.png",
+   "size": [
+    96,
+    206
+   ],
+   "prompt": "One plain upright wooden flagpole. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "pole-gold",
+   "file": "assets/pole-gold.png",
+   "size": [
+    96,
+    206
+   ],
+   "prompt": "One upright golden flagpole with a ball on top. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lock",
+   "file": "assets/lock.png",
+   "size": [
+    106,
+    106
+   ],
+   "prompt": "One small closed grey padlock. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "stop",
+   "file": "assets/stop.png",
+   "size": [
+    178,
+    149
+   ],
+   "prompt": "One flat round pale yellow stepping stone. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "stop-shut",
+   "file": "assets/stop-shut.png",
+   "size": [
+    178,
+    149
+   ],
+   "prompt": "One flat round grey stepping stone. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "stop-big",
+   "file": "assets/stop-big.png",
+   "size": [
+    216,
+    178
+   ],
+   "prompt": "One larger flat round orange stepping stone. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "pause",
+   "file": "assets/pause.png",
+   "size": [
+    106,
+    106
+   ],
+   "prompt": "Two upright dark bars. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "undo",
+   "file": "assets/undo.png",
+   "size": [
+    115,
+    115
+   ],
+   "prompt": "One dark arrow bent back to the left. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "left",
+   "file": "assets/left.png",
+   "size": [
+    106,
+    106
+   ],
+   "prompt": "One dark chevron pointing left. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "finger",
+   "file": "assets/finger.png",
+   "size": [
+    144,
+    168
+   ],
+   "prompt": "One small hand with the index finger pointing up. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "torii",
+   "file": "assets/torii.png",
+   "size": [
+    1056,
+    1008
+   ],
+   "prompt": "One big red shrine gate with a dark curved top beam and a small golden plate. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lantern",
+   "file": "assets/lantern.png",
+   "size": [
+    432,
+    552
+   ],
+   "prompt": "One big stone lantern, dark inside. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lantern-lit",
+   "file": "assets/lantern-lit.png",
+   "size": [
+    432,
+    552
+   ],
+   "prompt": "Exactly the same stone lantern with a warm flame burning inside. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "lantern",
+   "refUse": "same"
+  },
+  {
+   "name": "land-foot",
+   "file": "assets/land-foot.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "A mountain landscape seen from the side, green hills on a bright morning, mint sky turning to cream: far mountains, near hills, a row of small round and pointed trees, in front ONE narrow bare path running straight across the whole picture and rising gently from the left (at 72 percent of the height) to the right (at 54 percent of the height), one tenth of a slope, below it plain layered earth. Nobody on the path.",
+   "transparent": false
+  },
+  {
+   "name": "land-mist",
+   "file": "assets/land-mist.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "A mountain landscape seen from the side, grey-blue hills with bands of morning mist: far mountains, near hills, a row of small round and pointed trees, in front ONE narrow bare path running straight across the whole picture and rising gently from the left (at 72 percent of the height) to the right (at 54 percent of the height), one tenth of a slope, below it plain layered earth. Nobody on the path.",
+   "transparent": false,
+   "ref": "land-foot",
+   "refUse": "same"
+  },
+  {
+   "name": "land-high",
+   "file": "assets/land-high.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "A mountain landscape seen from the side, violet mountains with snow caps at sunset, orange sun: far mountains, near hills, a row of small round and pointed trees, in front ONE narrow bare path running straight across the whole picture and rising gently from the left (at 72 percent of the height) to the right (at 54 percent of the height), one tenth of a slope, below it plain layered earth. Nobody on the path.",
+   "transparent": false,
+   "ref": "land-foot",
+   "refUse": "same"
+  },
+  {
+   "name": "land-night",
+   "file": "assets/land-night.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "A mountain landscape seen from the side, deep blue night with stars and snowy tops: far mountains, near hills, a row of small round and pointed trees, in front ONE narrow bare path running straight across the whole picture and rising gently from the left (at 72 percent of the height) to the right (at 54 percent of the height), one tenth of a slope, below it plain layered earth. Nobody on the path.",
+   "transparent": false,
+   "ref": "land-foot",
+   "refUse": "same"
+  },
+  {
+   "name": "carrier",
+   "file": "assets/carrier.png",
+   "size": [
+    408,
+    456
+   ],
+   "prompt": "A cheerful porter in a persimmon orange tunic with a cream sash, black hair, cream headband, a wooden carrying pole level across both shoulders with a small basket hanging at each end. Whole figure, standing, turned three quarters to the right, feet on the lower fifth of the picture. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lamp",
+   "file": "assets/lamp.png",
+   "size": [
+    408,
+    456
+   ],
+   "prompt": "A small girl in a warm yellow dress, dark brown hair in two buns tied with orange pompoms, holding a stick with a small glowing paper lantern in front of her, a sage green bundle on her back. Whole figure, standing, turned three quarters to the right, feet on the lower fifth of the picture. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "herb",
+   "file": "assets/herb.png",
+   "size": [
+    408,
+    456
+   ],
+   "prompt": "A small smiling old woman, grey hair in a big bun with an orange hairpin, plum robe, lilac shawl, holding an ochre medicine gourd, a bundle on her back. Whole figure, standing, turned three quarters to the right, feet on the lower fifth of the picture. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "archer",
+   "file": "assets/archer.png",
+   "size": [
+    408,
+    456
+   ],
+   "prompt": "A stern small archer in a pointed green hood and green tunic, a strand of blond hair, a wooden bow behind the shoulder, a quiver on the back. Whole figure, standing, turned three quarters to the right, feet on the lower fifth of the picture. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "umbrella",
+   "file": "assets/umbrella.png",
+   "size": [
+    408,
+    456
+   ],
+   "prompt": "A polite man in a long blue-grey robe with a yellow sash, half-closed eyes, a sly smile, holding a big red oil-paper umbrella over himself, a brown bundle on his back. Whole figure, standing, turned three quarters to the right, feet on the lower fifth of the picture. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "drum",
+   "file": "assets/drum.png",
+   "size": [
+    408,
+    456
+   ],
+   "prompt": "A boy with a topknot and a blue jacket, mouth open in a shout, a red drum in front of his belly and two sticks, a yellow bundle on his back. Whole figure, standing, turned three quarters to the right, feet on the lower fifth of the picture. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "monkey",
+   "file": "assets/monkey.png",
+   "size": [
+    408,
+    456
+   ],
+   "prompt": "A cheeky brown monkey standing upright with a red scarf, one arm raised, a long curled tail, a small blue bundle on the back. Whole figure, standing, turned three quarters to the right, feet on the lower fifth of the picture. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "wall",
+   "file": "assets/wall.png",
+   "size": [
+    408,
+    456
+   ],
+   "prompt": "A very broad calm man with a dark beard and folded arms, wearing a grey vest that looks like a brick wall. Whole figure, standing, turned three quarters to the right, feet on the lower fifth of the picture. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "stone",
+   "file": "assets/stone.png",
+   "size": [
+    408,
+    456
+   ],
+   "prompt": "A grumpy round grey boulder with moss on top and a small unhappy face. Whole figure, standing, turned three quarters to the right, feet on the lower fifth of the picture. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tit",
+   "file": "assets/tit.png",
+   "size": [
+    408,
+    456
+   ],
+   "prompt": "A round blue-grey bird with a cream belly, dark tuft and cream cheek, one beady eye, looking to the right. Whole figure, standing, turned three quarters to the right, feet on the lower fifth of the picture. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "vine",
+   "file": "assets/vine.png",
+   "size": [
+    408,
+    456
+   ],
+   "prompt": "A cross old spirit whose hair and feet are green vines with small leaves, pale green face, moss dress. Whole figure, standing, turned three quarters to the right, feet on the lower fifth of the picture. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "mist",
+   "file": "assets/mist.png",
+   "size": [
+    408,
+    456
+   ],
+   "prompt": "A pale blue-white ghost child made of mist with a curl on top, small round open mouth. Whole figure, standing, turned three quarters to the right, feet on the lower fifth of the picture. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "mud",
+   "file": "assets/mud.png",
+   "size": [
+    408,
+    456
+   ],
+   "prompt": "A heavy brown ox half covered in mud, cream horns, angry brows, looking to the right. Whole figure, standing, turned three quarters to the right, feet on the lower fifth of the picture. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "fish",
+   "file": "assets/fish.png",
+   "size": [
+    408,
+    456
+   ],
+   "prompt": "A round red-brown wooden temple-block creature with fish scales cut into it, a wide slit of a mouth, a stubby ochre handle for a tail, two short legs. Whole figure, standing, turned three quarters to the right, feet on the lower fifth of the picture. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "shade",
+   "file": "assets/shade.png",
+   "size": [
+    408,
+    456
+   ],
+   "prompt": "A dark violet shadow in a wide straw hat, only two pale eyes to be seen. Whole figure, standing, turned three quarters to the right, feet on the lower fifth of the picture. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "snow",
+   "file": "assets/snow.png",
+   "size": [
+    408,
+    456
+   ],
+   "prompt": "A calm lady with long ice-blue hair, white robe with snowflakes, a small crown of ice, eyes closed. Whole figure, standing, turned three quarters to the right, feet on the lower fifth of the picture. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "snake",
+   "file": "assets/snake.png",
+   "size": [
+    408,
+    456
+   ],
+   "prompt": "A teal snake with two heads looking in opposite directions, coiled below, small yellow diamonds on the coil. Whole figure, standing, turned three quarters to the right, feet on the lower fifth of the picture. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "echo",
+   "file": "assets/echo.png",
+   "size": [
+    408,
+    456
+   ],
+   "prompt": "A turquoise chime stone with an angry shouting face hanging in a wooden frame. Whole figure, standing, turned three quarters to the right, feet on the lower fifth of the picture. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gate",
+   "file": "assets/gate.png",
+   "size": [
+    408,
+    456
+   ],
+   "prompt": "A strict pale gatekeeper child in a grey-blue robe and black cap standing between two small red gate doors with golden studs. Whole figure, standing, turned three quarters to the right, feet on the lower fifth of the picture. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "pine",
+   "file": "assets/pine.png",
+   "size": [
+    552,
+    600
+   ],
+   "prompt": "A huge old pine spirit: thick brown trunk with an angry face, roots for feet, flat green cushions of needles for a crown. Whole figure, standing, turned three quarters to the right, feet on the lower fifth of the picture. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "badger",
+   "file": "assets/badger.png",
+   "size": [
+    552,
+    600
+   ],
+   "prompt": "A very big raccoon dog sitting upright in a straw hat, three eyes (the third in the forehead), big cream belly, a sake flask in the paw. Whole figure, standing, turned three quarters to the right, feet on the lower fifth of the picture. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lord",
+   "file": "assets/lord.png",
+   "size": [
+    552,
+    600
+   ],
+   "prompt": "A huge mountain that is a person: grey-blue mountain body with a snow cap for hair, long white beard, bushy white brows, small fir trees on the shoulders, tired kind eyes. Whole figure, standing, turned three quarters to the right, feet on the lower fifth of the picture. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "f-pass",
+   "file": "assets/f-pass.png",
+   "size": [
+    125,
+    106
+   ],
+   "prompt": "One small persimmon flag blowing to the right. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "f-whole",
+   "file": "assets/f-whole.png",
+   "size": [
+    125,
+    106
+   ],
+   "prompt": "One small green flag blowing to the right. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "f-others",
+   "file": "assets/f-others.png",
+   "size": [
+    125,
+    106
+   ],
+   "prompt": "One small blue flag blowing to the right. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "f-fewer",
+   "file": "assets/f-fewer.png",
+   "size": [
+    125,
+    106
+   ],
+   "prompt": "One small copper brown flag blowing to the right. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "f-none",
+   "file": "assets/f-none.png",
+   "size": [
+    125,
+    106
+   ],
+   "prompt": "One small colourless grey flag. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "prompt": "One narrow mountain path rising to the right on a bright morning, and on it people and monsters waiting in one single line: in front a porter with a carrying pole in orange, behind him a grumpy mud ox, a girl in yellow with a lantern, a sulking boulder, an old woman with a gourd, a small mist ghost. Everybody looks a little annoyed at whoever stands behind."
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+{
+  "sign": { "from": "pottaone", "to": "sign.ttf", "files": ["words.ts", "play.ts"] },
+  "sign-zh": { "from": "zcoolkuaile", "to": "sign-zh.ttf", "files": ["words.ts", "play.ts"] },
+  "body": { "from": "mochiypop", "to": "body.ttf", "files": ["words.ts", "play.ts", "menus.ts"] },
+  "body-zh": { "from": "zcoolkuaile", "to": "body-zh.ttf", "files": ["words.ts", "play.ts", "menus.ts"] }
+}
