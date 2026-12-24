@@ -1,0 +1,185 @@
+{
+  "title": "The Village on One Nail",
+  "zh": "一颗钉子上的村",
+  "game": "A quiet balancing game. A whole village hangs from one nail under a bridge like a mobile. The player drags houses from hook to hook; the heavier side sinks. The people walk to work, to the teahouse and home, so the balance changes four times a day.",
+  "player": "Anybody from eight up, on a phone, for five minutes before sleeping or in the train.",
+  "mood": "Calm, handmade, a smile in the corner of the mouth. When the village hangs level, everything goes quiet.",
+  "music": [
+    {
+      "name": "sway",
+      "seconds": 53,
+      "what": "One loop that sways gently to and fro like a hanging beam, in three. It may run for an hour without tiring, leaves room for small knocks and ropes, has no drama, and loops without a seam.",
+      "zh": "轻轻摇着的村子"
+    }
+  ],
+  "effects": [
+    {
+      "name": "tap",
+      "seconds": 0.1,
+      "often": "on every button",
+      "what": "You touch a clay button.",
+      "zh": "按钮"
+    },
+    {
+      "name": "move",
+      "seconds": 0.06,
+      "often": "many times in a row",
+      "what": "The outline jumps to the next hook while a house is dragged. Hardly there.",
+      "zh": "换到下一个钩子"
+    },
+    {
+      "name": "no",
+      "seconds": 0.3,
+      "often": "seldom",
+      "what": "The nail will not hold that, or not enough coppers. Kind.",
+      "zh": "不行"
+    },
+    {
+      "name": "pick",
+      "seconds": 0.24,
+      "often": "several times a minute",
+      "what": "A house is lifted off its hook.",
+      "zh": "拿起"
+    },
+    {
+      "name": "hang1",
+      "seconds": 0.5,
+      "often": "several times a minute",
+      "what": "Something light is hung up: bright, short.",
+      "zh": "挂上轻的"
+    },
+    {
+      "name": "hang2",
+      "seconds": 0.6,
+      "often": "several times a minute",
+      "what": "Something of middle weight is hung up, the rope tightens.",
+      "zh": "挂上中等的"
+    },
+    {
+      "name": "hang3",
+      "seconds": 0.8,
+      "often": "now and then",
+      "what": "Something heavy is hung up: dull, the rope groans.",
+      "zh": "挂上重的"
+    },
+    {
+      "name": "back",
+      "seconds": 0.35,
+      "often": "now and then",
+      "what": "A house goes back into the basket.",
+      "zh": "放回篮子"
+    },
+    {
+      "name": "charm",
+      "seconds": 1.1,
+      "often": "twenty-one times in the game",
+      "what": "A small charm is hung up and tinkles.",
+      "zh": "挂饰"
+    },
+    {
+      "name": "step",
+      "seconds": 0.2,
+      "often": "now and then",
+      "what": "Another time of day is looked at; tiny feet.",
+      "zh": "换时候看"
+    },
+    {
+      "name": "hello",
+      "seconds": 0.9,
+      "often": "eighteen times in the game",
+      "what": "Somebody new moves in.",
+      "zh": "新邻居"
+    },
+    {
+      "name": "creak",
+      "seconds": 0.7,
+      "often": "often while beams move",
+      "what": "An old wooden beam leans and creaks softly.",
+      "zh": "木头吱呀"
+    },
+    {
+      "name": "time0",
+      "seconds": 1.5,
+      "often": "once a day",
+      "what": "Morning: doors open.",
+      "zh": "早上"
+    },
+    {
+      "name": "time1",
+      "seconds": 1.5,
+      "often": "once a day",
+      "what": "Noon, bright.",
+      "zh": "中午"
+    },
+    {
+      "name": "time2",
+      "seconds": 1.5,
+      "often": "once a day",
+      "what": "Evening: everybody goes for tea.",
+      "zh": "傍晚"
+    },
+    {
+      "name": "time3",
+      "seconds": 1.5,
+      "often": "once a day",
+      "what": "Night: only ropes are left.",
+      "zh": "夜里"
+    },
+    {
+      "name": "net",
+      "seconds": 1.1,
+      "often": "seldom",
+      "what": "A house slides off and lands softly in the net. Funny, never frightening.",
+      "zh": "掉进网里"
+    },
+    {
+      "name": "cups",
+      "seconds": 0.9,
+      "often": "now and then",
+      "what": "Too crooked: tea cups slide along a shelf.",
+      "zh": "碗在滑"
+    },
+    {
+      "name": "calm",
+      "seconds": 0.8,
+      "often": "often",
+      "what": "This time of day is level: all noises step back.",
+      "zh": "平了"
+    },
+    {
+      "name": "bell",
+      "seconds": 2.6,
+      "often": "at most once a day",
+      "what": "The village bell: everybody stands still.",
+      "zh": "敲钟"
+    },
+    {
+      "name": "good",
+      "seconds": 2.2,
+      "often": "after a day",
+      "what": "The whole day was level.",
+      "zh": "一天都平"
+    },
+    {
+      "name": "coins",
+      "seconds": 0.7,
+      "often": "after a day and when buying",
+      "what": "Copper coins.",
+      "zh": "铜板"
+    },
+    {
+      "name": "nail",
+      "seconds": 1.5,
+      "often": "nine times in the game",
+      "what": "A stronger nail is driven in: four blows on iron.",
+      "zh": "换钉子"
+    },
+    {
+      "name": "lit",
+      "seconds": 4.2,
+      "often": "once in the game",
+      "what": "The lighthouse is lit, and across the bridge another light answers.",
+      "zh": "灯塔亮"
+    }
+  ]
+}

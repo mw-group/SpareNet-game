@@ -1,0 +1,1271 @@
+{
+  "style": "Style: everything modelled from soft matt clay by hand and photographed: rounded edges, faint fingerprints, a soft light from the upper left, a small soft shadow. No outlines. Heavy things are thick and broad, light things thin. Colours: brick red, golden yellow, teal, plum violet, cream, warm wood brown, grey-violet stone. Friendly and calm, a little funny. No text, no letters, no numbers, no logo, no signature.",
+  "items": [
+    {
+      "name": "cover",
+      "file": "cover.png",
+      "size": [
+        1280,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Under the arch of a big old stone bridge one single iron nail holds a wooden beam, and from the beam hangs a whole small village like a mobile: a red-roofed hut, a round bread oven house with loaves on top, a teahouse with a teal roof and red lanterns, a garden box with cabbages, a red and white striped lighthouse. The beam leans a little to one side. Tiny round villagers sit in the doors and hold on, amused. Evening sky from violet to peach, far soft hills, a big orange sun."
+    },
+    {
+      "name": "title",
+      "file": "assets/img/title.png",
+      "size": [
+        1440,
+        2560
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "The first picture of a portrait game: evening sky from violet to peach, a big orange clay sun in the lower left, soft violet hills and a peach river at the lower edge. The upper two thirds are calm sky, because a village hangs in front of it."
+    },
+    {
+      "name": "sky0",
+      "file": "assets/img/sky0.png",
+      "size": [
+        1520,
+        3000
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Far background of a portrait game, early morning, pale mint and cream, a pale sun low on the right; soft hills and a river only at the lower edge, low contrast, nothing in the middle."
+    },
+    {
+      "name": "sky1",
+      "file": "assets/img/sky1.png",
+      "size": [
+        1520,
+        3000
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Far background of a portrait game, noon, clear light blue with a few small clay clouds; soft hills and a river only at the lower edge, low contrast, nothing in the middle."
+    },
+    {
+      "name": "sky2",
+      "file": "assets/img/sky2.png",
+      "size": [
+        1520,
+        3000
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Far background of a portrait game, evening, violet to peach, a big orange sun low on the left; soft hills and a river only at the lower edge, low contrast, nothing in the middle."
+    },
+    {
+      "name": "sky3",
+      "file": "assets/img/sky3.png",
+      "size": [
+        1520,
+        3000
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Far background of a portrait game, night, deep blue with a few still stars and a thin moon; soft hills and a river only at the lower edge, low contrast, nothing in the middle."
+    },
+    {
+      "name": "bridge",
+      "file": "assets/img/bridge.png",
+      "size": [
+        2400,
+        660
+      ],
+      "transparent": true,
+      "prompt": "The underside of the arch of an old stone bridge seen from the front, big rounded blocks in grey violet with a little moss; everything below the arch is empty and transparent."
+    },
+    {
+      "name": "hut1",
+      "file": "assets/img/hut1.png",
+      "size": [
+        348,
+        336
+      ],
+      "transparent": true,
+      "prompt": "A tiny hut with a red roof, cream walls, one door and one warm window. Light and thin, it weighs little. A small ring at the top in the middle, by which it hangs; a wooden floor board at the bottom. Seen straight from the front, roof slightly from above. The door is dark, because tiny people stand in front of it."
+    },
+    {
+      "name": "hut2",
+      "file": "assets/img/hut2.png",
+      "size": [
+        348,
+        336
+      ],
+      "transparent": true,
+      "prompt": "A tiny hut with a teal roof, cream walls, one door and one warm window. Light and thin, it weighs little. A small ring at the top in the middle, by which it hangs; a wooden floor board at the bottom. Seen straight from the front, roof slightly from above. The door is dark, because tiny people stand in front of it."
+    },
+    {
+      "name": "hut3",
+      "file": "assets/img/hut3.png",
+      "size": [
+        348,
+        336
+      ],
+      "transparent": true,
+      "prompt": "A tiny hut with a golden yellow roof, cream walls, one door and one warm window. Light and thin, it weighs little. A small ring at the top in the middle, by which it hangs; a wooden floor board at the bottom. Seen straight from the front, roof slightly from above. The door is dark, because tiny people stand in front of it."
+    },
+    {
+      "name": "hut4",
+      "file": "assets/img/hut4.png",
+      "size": [
+        348,
+        336
+      ],
+      "transparent": true,
+      "prompt": "A tiny hut with a blue roof, cream walls, one door and one warm window. Light and thin, it weighs little. A small ring at the top in the middle, by which it hangs; a wooden floor board at the bottom. Seen straight from the front, roof slightly from above. The door is dark, because tiny people stand in front of it."
+    },
+    {
+      "name": "hut5",
+      "file": "assets/img/hut5.png",
+      "size": [
+        348,
+        336
+      ],
+      "transparent": true,
+      "prompt": "A tiny hut with a violet roof, cream walls, one door and one warm window. Light and thin, it weighs little. A small ring at the top in the middle, by which it hangs; a wooden floor board at the bottom. Seen straight from the front, roof slightly from above. The door is dark, because tiny people stand in front of it."
+    },
+    {
+      "name": "hut6",
+      "file": "assets/img/hut6.png",
+      "size": [
+        348,
+        336
+      ],
+      "transparent": true,
+      "prompt": "A tiny hut with a green roof, cream walls, one door and one warm window. Light and thin, it weighs little. A small ring at the top in the middle, by which it hangs; a wooden floor board at the bottom. Seen straight from the front, roof slightly from above. The door is dark, because tiny people stand in front of it."
+    },
+    {
+      "name": "hut7",
+      "file": "assets/img/hut7.png",
+      "size": [
+        348,
+        336
+      ],
+      "transparent": true,
+      "prompt": "A tiny hut with a brown roof, cream walls, one door and one warm window. Light and thin, it weighs little. A small ring at the top in the middle, by which it hangs; a wooden floor board at the bottom. Seen straight from the front, roof slightly from above. The door is dark, because tiny people stand in front of it."
+    },
+    {
+      "name": "bread",
+      "file": "assets/img/bread.png",
+      "size": [
+        348,
+        336
+      ],
+      "transparent": true,
+      "prompt": "A bakery in the shape of a round clay oven, brown, two loaves lie on its top, a small chimney. A small ring at the top in the middle, by which it hangs; a wooden floor board at the bottom. Seen straight from the front, roof slightly from above. The door is dark, because tiny people stand in front of it."
+    },
+    {
+      "name": "water",
+      "file": "assets/img/water.png",
+      "size": [
+        348,
+        336
+      ],
+      "transparent": true,
+      "prompt": "An open wooden rack with two blue water buckets. A small ring at the top in the middle, by which it hangs; a wooden floor board at the bottom. Seen straight from the front, roof slightly from above. The door is dark, because tiny people stand in front of it."
+    },
+    {
+      "name": "garden",
+      "file": "assets/img/garden.png",
+      "size": [
+        348,
+        336
+      ],
+      "transparent": true,
+      "prompt": "A wooden garden box on two ropes with green cabbages and small red fruits, open to the sky. A small ring at the top in the middle, by which it hangs; a wooden floor board at the bottom. Seen straight from the front, roof slightly from above. The door is dark, because tiny people stand in front of it."
+    },
+    {
+      "name": "garden2",
+      "file": "assets/img/garden2.png",
+      "size": [
+        348,
+        336
+      ],
+      "transparent": true,
+      "prompt": "The same garden box with blue-green plants. A small ring at the top in the middle, by which it hangs; a wooden floor board at the bottom. Seen straight from the front, roof slightly from above. The door is dark, because tiny people stand in front of it."
+    },
+    {
+      "name": "hen",
+      "file": "assets/img/hen.png",
+      "size": [
+        348,
+        336
+      ],
+      "transparent": true,
+      "prompt": "A small straw-brown henhouse with a white hen on its roof. A small ring at the top in the middle, by which it hangs; a wooden floor board at the bottom. Seen straight from the front, roof slightly from above. The door is dark, because tiny people stand in front of it."
+    },
+    {
+      "name": "hen2",
+      "file": "assets/img/hen2.png",
+      "size": [
+        348,
+        336
+      ],
+      "transparent": true,
+      "prompt": "The same henhouse with a golden hen on its roof. A small ring at the top in the middle, by which it hangs; a wooden floor board at the bottom. Seen straight from the front, roof slightly from above. The door is dark, because tiny people stand in front of it."
+    },
+    {
+      "name": "tailor",
+      "file": "assets/img/tailor.png",
+      "size": [
+        348,
+        336
+      ],
+      "transparent": true,
+      "prompt": "A tailor shop with a violet striped roof and a big button beside the door. A small ring at the top in the middle, by which it hangs; a wooden floor board at the bottom. Seen straight from the front, roof slightly from above. The door is dark, because tiny people stand in front of it."
+    },
+    {
+      "name": "tea",
+      "file": "assets/img/tea.png",
+      "size": [
+        348,
+        336
+      ],
+      "transparent": true,
+      "prompt": "A broad teahouse with a teal curved roof and two red lanterns. Heavier than a hut. A small ring at the top in the middle, by which it hangs; a wooden floor board at the bottom. Seen straight from the front, roof slightly from above. The door is dark, because tiny people stand in front of it."
+    },
+    {
+      "name": "school",
+      "file": "assets/img/school.png",
+      "size": [
+        348,
+        336
+      ],
+      "transparent": true,
+      "prompt": "A school with an orange roof and a small bell tower, broad and solid. A small ring at the top in the middle, by which it hangs; a wooden floor board at the bottom. Seen straight from the front, roof slightly from above. The door is dark, because tiny people stand in front of it."
+    },
+    {
+      "name": "post",
+      "file": "assets/img/post.png",
+      "size": [
+        348,
+        336
+      ],
+      "transparent": true,
+      "prompt": "A post office with a blue roof, a big envelope on the wall, a white pigeon on top. A small ring at the top in the middle, by which it hangs; a wooden floor board at the bottom. Seen straight from the front, roof slightly from above. The door is dark, because tiny people stand in front of it."
+    },
+    {
+      "name": "bell",
+      "file": "assets/img/bell.png",
+      "size": [
+        348,
+        336
+      ],
+      "transparent": true,
+      "prompt": "A strong red wooden frame with a big golden bell. A small ring at the top in the middle, by which it hangs; a wooden floor board at the bottom. Seen straight from the front, roof slightly from above. The door is dark, because tiny people stand in front of it."
+    },
+    {
+      "name": "mill",
+      "file": "assets/img/mill.png",
+      "size": [
+        348,
+        336
+      ],
+      "transparent": true,
+      "prompt": "A round white windmill tower with a dark violet cap, without its sails. Heavy. A small ring at the top in the middle, by which it hangs; a wooden floor board at the bottom. Seen straight from the front, roof slightly from above. The door is dark, because tiny people stand in front of it."
+    },
+    {
+      "name": "bath",
+      "file": "assets/img/bath.png",
+      "size": [
+        348,
+        336
+      ],
+      "transparent": true,
+      "prompt": "A bathhouse with a blue wall curtain with three lines of steam, a chimney. Heavy. A small ring at the top in the middle, by which it hangs; a wooden floor board at the bottom. Seen straight from the front, roof slightly from above. The door is dark, because tiny people stand in front of it."
+    },
+    {
+      "name": "stage",
+      "file": "assets/img/stage.png",
+      "size": [
+        348,
+        336
+      ],
+      "transparent": true,
+      "prompt": "A small theatre stage with a dark roof and red curtains drawn to the sides. Very heavy. A small ring at the top in the middle, by which it hangs; a wooden floor board at the bottom. Seen straight from the front, roof slightly from above. The door is dark, because tiny people stand in front of it."
+    },
+    {
+      "name": "light",
+      "file": "assets/img/light.png",
+      "size": [
+        348,
+        336
+      ],
+      "transparent": true,
+      "prompt": "A red and white striped lighthouse with a yellow lamp room. The heaviest of all. A small ring at the top in the middle, by which it hangs; a wooden floor board at the bottom. Seen straight from the front, roof slightly from above. The door is dark, because tiny people stand in front of it."
+    },
+    {
+      "name": "sails",
+      "file": "assets/img/sails.png",
+      "size": [
+        312,
+        312
+      ],
+      "transparent": true,
+      "prompt": "Only the four sails of a windmill, seen from the front, cream cloth on brown wood, centred, because they turn."
+    },
+    {
+      "name": "guest",
+      "file": "assets/img/guest.png",
+      "size": [
+        348,
+        336
+      ],
+      "transparent": true,
+      "prompt": "A big woven hanging basket on two ropes with three laughing visitors in it."
+    },
+    {
+      "name": "p-bun",
+      "file": "assets/img/p-bun.png",
+      "size": [
+        230,
+        260
+      ],
+      "transparent": true,
+      "prompt": "A tiny round clay figure without arms, like a skittle: a baker, white cap, round. From the front, small dot eyes, a small smile. Clear at 30 pixels."
+    },
+    {
+      "name": "p-jing",
+      "file": "assets/img/p-jing.png",
+      "size": [
+        230,
+        260
+      ],
+      "transparent": true,
+      "prompt": "A tiny round clay figure without arms, like a skittle: a water carrier, red headband. From the front, small dot eyes, a small smile. Clear at 30 pixels."
+    },
+    {
+      "name": "p-qing",
+      "file": "assets/img/p-qing.png",
+      "size": [
+        230,
+        260
+      ],
+      "transparent": true,
+      "prompt": "A tiny round clay figure without arms, like a skittle: an old woman with a green headscarf. From the front, small dot eyes, a small smile. Clear at 30 pixels."
+    },
+    {
+      "name": "p-gugu",
+      "file": "assets/img/p-gugu.png",
+      "size": [
+        230,
+        260
+      ],
+      "transparent": true,
+      "prompt": "A tiny round clay figure without arms, like a skittle: a girl with curly brown hair, orange dress. From the front, small dot eyes, a small smile. Clear at 30 pixels."
+    },
+    {
+      "name": "p-xian",
+      "file": "assets/img/p-xian.png",
+      "size": [
+        230,
+        260
+      ],
+      "transparent": true,
+      "prompt": "A tiny round clay figure without arms, like a skittle: a tailor, black hair in a bun, violet dress. From the front, small dot eyes, a small smile. Clear at 30 pixels."
+    },
+    {
+      "name": "p-re",
+      "file": "assets/img/p-re.png",
+      "size": [
+        230,
+        260
+      ],
+      "transparent": true,
+      "prompt": "A tiny round clay figure without arms, like a skittle: an older man with a white headband, teal jacket. From the front, small dot eyes, a small smile. Clear at 30 pixels."
+    },
+    {
+      "name": "p-si",
+      "file": "assets/img/p-si.png",
+      "size": [
+        230,
+        260
+      ],
+      "transparent": true,
+      "prompt": "A tiny round clay figure without arms, like a skittle: an idler with a grey cap, one eye half shut. From the front, small dot eyes, a small smile. Clear at 30 pixels."
+    },
+    {
+      "name": "p-sir",
+      "file": "assets/img/p-sir.png",
+      "size": [
+        230,
+        260
+      ],
+      "transparent": true,
+      "prompt": "A tiny round clay figure without arms, like a skittle: a teacher with round glasses, grey hair. From the front, small dot eyes, a small smile. Clear at 30 pixels."
+    },
+    {
+      "name": "p-bean",
+      "file": "assets/img/p-bean.png",
+      "size": [
+        230,
+        260
+      ],
+      "transparent": true,
+      "prompt": "A tiny round clay figure without arms, like a skittle: a small child with brown hair, red shirt. From the front, small dot eyes, a small smile. Clear at 30 pixels."
+    },
+    {
+      "name": "p-xin",
+      "file": "assets/img/p-xin.png",
+      "size": [
+        230,
+        260
+      ],
+      "transparent": true,
+      "prompt": "A tiny round clay figure without arms, like a skittle: a postman with a blue cap. From the front, small dot eyes, a small smile. Clear at 30 pixels."
+    },
+    {
+      "name": "p-zhong",
+      "file": "assets/img/p-zhong.png",
+      "size": [
+        230,
+        260
+      ],
+      "transparent": true,
+      "prompt": "A tiny round clay figure without arms, like a skittle: an old man with white hair and beard. From the front, small dot eyes, a small smile. Clear at 30 pixels."
+    },
+    {
+      "name": "p-feng",
+      "file": "assets/img/p-feng.png",
+      "size": [
+        230,
+        260
+      ],
+      "transparent": true,
+      "prompt": "A tiny round clay figure without arms, like a skittle: a big miller, a cloth full of flour on his head. From the front, small dot eyes, a small smile. Clear at 30 pixels."
+    },
+    {
+      "name": "p-wu",
+      "file": "assets/img/p-wu.png",
+      "size": [
+        230,
+        260
+      ],
+      "transparent": true,
+      "prompt": "A tiny round clay figure without arms, like a skittle: a woman with hair tied up, light blue bath robe. From the front, small dot eyes, a small smile. Clear at 30 pixels."
+    },
+    {
+      "name": "p-xiao",
+      "file": "assets/img/p-xiao.png",
+      "size": [
+        230,
+        260
+      ],
+      "transparent": true,
+      "prompt": "A tiny round clay figure without arms, like a skittle: an actress with a red flower in her hair. From the front, small dot eyes, a small smile. Clear at 30 pixels."
+    },
+    {
+      "name": "p-cai",
+      "file": "assets/img/p-cai.png",
+      "size": [
+        230,
+        260
+      ],
+      "transparent": true,
+      "prompt": "A tiny round clay figure without arms, like a skittle: a painter with a blue beret and spots of colour. From the front, small dot eyes, a small smile. Clear at 30 pixels."
+    },
+    {
+      "name": "p-lan",
+      "file": "assets/img/p-lan.png",
+      "size": [
+        230,
+        260
+      ],
+      "transparent": true,
+      "prompt": "A tiny round clay figure without arms, like a skittle: an old woman with a blue-green headscarf. From the front, small dot eyes, a small smile. Clear at 30 pixels."
+    },
+    {
+      "name": "p-keeper",
+      "file": "assets/img/p-keeper.png",
+      "size": [
+        230,
+        260
+      ],
+      "transparent": true,
+      "prompt": "A tiny round clay figure without arms, like a skittle: a lighthouse keeper, dark blue cap, white beard. From the front, small dot eyes, a small smile. Clear at 30 pixels."
+    },
+    {
+      "name": "p-wei",
+      "file": "assets/img/p-wei.png",
+      "size": [
+        230,
+        260
+      ],
+      "transparent": true,
+      "prompt": "A tiny round clay figure without arms, like a skittle: a young runner with a yellow hood. From the front, small dot eyes, a small smile. Clear at 30 pixels."
+    },
+    {
+      "name": "c01",
+      "file": "assets/img/c01.png",
+      "size": [
+        192,
+        208
+      ],
+      "transparent": true,
+      "prompt": "A small hanging charm on a short string: a red star."
+    },
+    {
+      "name": "c02",
+      "file": "assets/img/c02.png",
+      "size": [
+        192,
+        208
+      ],
+      "transparent": true,
+      "prompt": "A small hanging charm on a short string: a red fish."
+    },
+    {
+      "name": "c03",
+      "file": "assets/img/c03.png",
+      "size": [
+        192,
+        208
+      ],
+      "transparent": true,
+      "prompt": "A small hanging charm on a short string: a red leaf."
+    },
+    {
+      "name": "c04",
+      "file": "assets/img/c04.png",
+      "size": [
+        192,
+        208
+      ],
+      "transparent": true,
+      "prompt": "A small hanging charm on a short string: a red moon."
+    },
+    {
+      "name": "c05",
+      "file": "assets/img/c05.png",
+      "size": [
+        192,
+        208
+      ],
+      "transparent": true,
+      "prompt": "A small hanging charm on a short string: a red bell."
+    },
+    {
+      "name": "c06",
+      "file": "assets/img/c06.png",
+      "size": [
+        192,
+        208
+      ],
+      "transparent": true,
+      "prompt": "A small hanging charm on a short string: a red heart."
+    },
+    {
+      "name": "c07",
+      "file": "assets/img/c07.png",
+      "size": [
+        192,
+        208
+      ],
+      "transparent": true,
+      "prompt": "A small hanging charm on a short string: a red drop."
+    },
+    {
+      "name": "c08",
+      "file": "assets/img/c08.png",
+      "size": [
+        192,
+        208
+      ],
+      "transparent": true,
+      "prompt": "A small hanging charm on a short string: a teal star."
+    },
+    {
+      "name": "c09",
+      "file": "assets/img/c09.png",
+      "size": [
+        192,
+        208
+      ],
+      "transparent": true,
+      "prompt": "A small hanging charm on a short string: a teal fish."
+    },
+    {
+      "name": "c10",
+      "file": "assets/img/c10.png",
+      "size": [
+        192,
+        208
+      ],
+      "transparent": true,
+      "prompt": "A small hanging charm on a short string: a teal leaf."
+    },
+    {
+      "name": "c11",
+      "file": "assets/img/c11.png",
+      "size": [
+        192,
+        208
+      ],
+      "transparent": true,
+      "prompt": "A small hanging charm on a short string: a teal moon."
+    },
+    {
+      "name": "c12",
+      "file": "assets/img/c12.png",
+      "size": [
+        192,
+        208
+      ],
+      "transparent": true,
+      "prompt": "A small hanging charm on a short string: a teal bell."
+    },
+    {
+      "name": "c13",
+      "file": "assets/img/c13.png",
+      "size": [
+        192,
+        208
+      ],
+      "transparent": true,
+      "prompt": "A small hanging charm on a short string: a teal heart."
+    },
+    {
+      "name": "c14",
+      "file": "assets/img/c14.png",
+      "size": [
+        192,
+        208
+      ],
+      "transparent": true,
+      "prompt": "A small hanging charm on a short string: a teal drop."
+    },
+    {
+      "name": "c15",
+      "file": "assets/img/c15.png",
+      "size": [
+        192,
+        208
+      ],
+      "transparent": true,
+      "prompt": "A small hanging charm on a short string: a golden star."
+    },
+    {
+      "name": "c16",
+      "file": "assets/img/c16.png",
+      "size": [
+        192,
+        208
+      ],
+      "transparent": true,
+      "prompt": "A small hanging charm on a short string: a golden fish."
+    },
+    {
+      "name": "c17",
+      "file": "assets/img/c17.png",
+      "size": [
+        192,
+        208
+      ],
+      "transparent": true,
+      "prompt": "A small hanging charm on a short string: a golden leaf."
+    },
+    {
+      "name": "c18",
+      "file": "assets/img/c18.png",
+      "size": [
+        192,
+        208
+      ],
+      "transparent": true,
+      "prompt": "A small hanging charm on a short string: a golden moon."
+    },
+    {
+      "name": "c19",
+      "file": "assets/img/c19.png",
+      "size": [
+        192,
+        208
+      ],
+      "transparent": true,
+      "prompt": "A small hanging charm on a short string: a golden bell."
+    },
+    {
+      "name": "c20",
+      "file": "assets/img/c20.png",
+      "size": [
+        192,
+        208
+      ],
+      "transparent": true,
+      "prompt": "A small hanging charm on a short string: a golden heart."
+    },
+    {
+      "name": "c21",
+      "file": "assets/img/c21.png",
+      "size": [
+        192,
+        208
+      ],
+      "transparent": true,
+      "prompt": "A small hanging charm on a short string: a golden drop."
+    },
+    {
+      "name": "beam0",
+      "file": "assets/img/beam0.png",
+      "size": [
+        1470,
+        138
+      ],
+      "transparent": true,
+      "prompt": "A long straight wooden beam, warm brown, seen from the side, with five darker rope wraps at even distances: exactly in the middle and at 312 and 624 pixels to both sides, a small ring below each wrap."
+    },
+    {
+      "name": "beam1",
+      "file": "assets/img/beam1.png",
+      "size": [
+        1470,
+        138
+      ],
+      "transparent": true,
+      "prompt": "A long straight wooden beam, honey yellow, seen from the side, with five darker rope wraps at even distances: exactly in the middle and at 312 and 624 pixels to both sides, a small ring below each wrap."
+    },
+    {
+      "name": "beam2",
+      "file": "assets/img/beam2.png",
+      "size": [
+        1470,
+        138
+      ],
+      "transparent": true,
+      "prompt": "A long straight wooden beam, red-brown, seen from the side, with five darker rope wraps at even distances: exactly in the middle and at 312 and 624 pixels to both sides, a small ring below each wrap."
+    },
+    {
+      "name": "beam3",
+      "file": "assets/img/beam3.png",
+      "size": [
+        1470,
+        138
+      ],
+      "transparent": true,
+      "prompt": "A long straight wooden beam, pale brown, seen from the side, with five darker rope wraps at even distances: exactly in the middle and at 312 and 624 pixels to both sides, a small ring below each wrap."
+    },
+    {
+      "name": "beam4",
+      "file": "assets/img/beam4.png",
+      "size": [
+        1470,
+        138
+      ],
+      "transparent": true,
+      "prompt": "A long straight wooden beam, olive brown, seen from the side, with five darker rope wraps at even distances: exactly in the middle and at 312 and 624 pixels to both sides, a small ring below each wrap."
+    },
+    {
+      "name": "beam5",
+      "file": "assets/img/beam5.png",
+      "size": [
+        1470,
+        138
+      ],
+      "transparent": true,
+      "prompt": "A long straight wooden beam, orange brown, seen from the side, with five darker rope wraps at even distances: exactly in the middle and at 312 and 624 pixels to both sides, a small ring below each wrap."
+    },
+    {
+      "name": "knot",
+      "file": "assets/img/knot.png",
+      "size": [
+        180,
+        180
+      ],
+      "transparent": true,
+      "prompt": "A thick knot of straw-coloured rope."
+    },
+    {
+      "name": "rope",
+      "file": "assets/img/rope.png",
+      "size": [
+        30,
+        360
+      ],
+      "transparent": true,
+      "prompt": "A straight piece of twisted straw-coloured rope, upright, can be stretched."
+    },
+    {
+      "name": "nail",
+      "file": "assets/img/nail.png",
+      "size": [
+        270,
+        450
+      ],
+      "transparent": true,
+      "prompt": "One big old iron nail with a broad head, seen from the side, pointing down, a ring at its lower end."
+    },
+    {
+      "name": "net",
+      "file": "assets/img/net.png",
+      "size": [
+        1440,
+        148
+      ],
+      "transparent": true,
+      "prompt": "A long straw-coloured safety net that sags in the middle, from edge to edge."
+    },
+    {
+      "name": "ghost",
+      "file": "assets/img/ghost.png",
+      "size": [
+        1470,
+        78
+      ],
+      "transparent": true,
+      "prompt": "A dashed cream-coloured line, centred, as long as the beam."
+    },
+    {
+      "name": "spot",
+      "file": "assets/img/spot.png",
+      "size": [
+        336,
+        312
+      ],
+      "transparent": true,
+      "prompt": "A dashed cream-coloured rounded frame, empty inside: here it can hang."
+    },
+    {
+      "name": "glow",
+      "file": "assets/img/glow.png",
+      "size": [
+        480,
+        450
+      ],
+      "transparent": true,
+      "prompt": "A soft warm yellow glow of a window at night, fading to nothing, no shape."
+    },
+    {
+      "name": "puff",
+      "file": "assets/img/puff.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "A small pale cloud of dust."
+    },
+    {
+      "name": "drop",
+      "file": "assets/img/drop.png",
+      "size": [
+        36,
+        102
+      ],
+      "transparent": true,
+      "prompt": "One falling raindrop, light blue."
+    },
+    {
+      "name": "flake",
+      "file": "assets/img/flake.png",
+      "size": [
+        42,
+        42
+      ],
+      "transparent": true,
+      "prompt": "One small round snowflake."
+    },
+    {
+      "name": "spark",
+      "file": "assets/img/spark.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "A small yellow star of light."
+    },
+    {
+      "name": "stone1",
+      "file": "assets/img/stone1.png",
+      "size": [
+        348,
+        336
+      ],
+      "transparent": true,
+      "prompt": "A small smooth grey river stone with 1 carved dot, hanging on a rope with a ring at the top."
+    },
+    {
+      "name": "stone2",
+      "file": "assets/img/stone2.png",
+      "size": [
+        348,
+        336
+      ],
+      "transparent": true,
+      "prompt": "A middle-sized smooth grey river stone with 2 carved dots, hanging on a rope with a ring at the top."
+    },
+    {
+      "name": "stone3",
+      "file": "assets/img/stone3.png",
+      "size": [
+        348,
+        336
+      ],
+      "transparent": true,
+      "prompt": "A big smooth grey river stone with 3 carved dots, hanging on a rope with a ring at the top."
+    },
+    {
+      "name": "coin",
+      "file": "assets/img/coin.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "A small clay icon, clear at 40 pixels: a round copper coin with a square hole."
+    },
+    {
+      "name": "t0",
+      "file": "assets/img/t0.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "A small clay icon, clear at 40 pixels: a sun half risen."
+    },
+    {
+      "name": "t1",
+      "file": "assets/img/t1.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "A small clay icon, clear at 40 pixels: a full sun."
+    },
+    {
+      "name": "t2",
+      "file": "assets/img/t2.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "A small clay icon, clear at 40 pixels: a red lantern."
+    },
+    {
+      "name": "t3",
+      "file": "assets/img/t3.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "A small clay icon, clear at 40 pixels: a moon."
+    },
+    {
+      "name": "rain",
+      "file": "assets/img/rain.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "A small clay icon, clear at 40 pixels: a cloud with three drops."
+    },
+    {
+      "name": "wind",
+      "file": "assets/img/wind.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "A small clay icon, clear at 40 pixels: three curved lines of wind."
+    },
+    {
+      "name": "snow",
+      "file": "assets/img/snow.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "A small clay icon, clear at 40 pixels: a snow crystal."
+    },
+    {
+      "name": "sun",
+      "file": "assets/img/sun.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "A small clay icon, clear at 40 pixels: a sun."
+    },
+    {
+      "name": "show",
+      "file": "assets/img/show.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "A small clay icon, clear at 40 pixels: a white theatre mask."
+    },
+    {
+      "name": "heart",
+      "file": "assets/img/heart.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "A small clay icon, clear at 40 pixels: a red heart."
+    },
+    {
+      "name": "pause",
+      "file": "assets/img/pause.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "A small clay icon, clear at 40 pixels: two upright bars."
+    },
+    {
+      "name": "back",
+      "file": "assets/img/back.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "A small clay icon, clear at 40 pixels: an arrow to the left."
+    },
+    {
+      "name": "go",
+      "file": "assets/img/go.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "A small clay icon, clear at 40 pixels: a triangle to the right."
+    },
+    {
+      "name": "fast",
+      "file": "assets/img/fast.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "A small clay icon, clear at 40 pixels: two triangles to the right."
+    },
+    {
+      "name": "lens",
+      "file": "assets/img/lens.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "A small clay icon, clear at 40 pixels: a magnifying glass."
+    },
+    {
+      "name": "bag",
+      "file": "assets/img/bag.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "A small clay icon, clear at 40 pixels: a woven basket."
+    },
+    {
+      "name": "tick",
+      "file": "assets/img/tick.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "A small clay icon, clear at 40 pixels: a green tick."
+    },
+    {
+      "name": "lock",
+      "file": "assets/img/lock.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "A small clay icon, clear at 40 pixels: a closed padlock."
+    },
+    {
+      "name": "nailicon",
+      "file": "assets/img/nailicon.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "A small clay icon, clear at 40 pixels: an iron nail."
+    },
+    {
+      "name": "beamicon",
+      "file": "assets/img/beamicon.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "A small clay icon, clear at 40 pixels: a beam with five hooks."
+    },
+    {
+      "name": "note",
+      "file": "assets/img/note.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "A small clay icon, clear at 40 pixels: a letter."
+    },
+    {
+      "name": "hand",
+      "file": "assets/img/hand.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "A small clay icon, clear at 40 pixels: a pointing hand, finger up left."
+    },
+    {
+      "name": "plate-main",
+      "file": "assets/img/plate-main.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "A wide red clay button. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-side",
+      "file": "assets/img/plate-side.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "A wide cream clay button. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-paper",
+      "file": "assets/img/plate-paper.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "A large cream clay sheet with rounded corners, even middle. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-slot",
+      "file": "assets/img/plate-slot.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "A small cream clay card. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-lit",
+      "file": "assets/img/plate-lit.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "The same card in warm yellow. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-grey",
+      "file": "assets/img/plate-grey.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "The same card in grey violet. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-green",
+      "file": "assets/img/plate-green.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "A small leaf-green clay plate. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-orange",
+      "file": "assets/img/plate-orange.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "A small orange clay plate. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-dusk",
+      "file": "assets/img/plate-dusk.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "A flat dark violet plate for light letters. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-tag",
+      "file": "assets/img/plate-tag.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "A very small cream pill. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-hot",
+      "file": "assets/img/plate-hot.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "The same pill in orange. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-tray",
+      "file": "assets/img/plate-tray.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "A shallow wooden tray with a woven straw rim, dark brown inside. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-focus",
+      "file": "assets/img/plate-focus.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Only a frame: a thick golden rope around an empty transparent middle. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    }
+  ]
+}

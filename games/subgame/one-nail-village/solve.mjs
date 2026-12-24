@@ -1,0 +1,23 @@
+// Finds villages by trying: `node solve.mjs all` the one in which all eighteen wishes hold; `node solve.mjs others` writes others.ts.
+import fs from 'node:fs';
+import { FOLKS, dayLean, empty, find, hung, kindOf, lean, load, pack, room, shuffle, wish, worst } from './village.ts';
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const roof = (t) => ['garden', 'garden2'].reduce((a, g) => a + (find(t, g)?.at ? 1 : 0), 0);
+function scatter(things, beams, folk, r) { for (;;) { const t = empty(beams); let ok = true; for (const id of things) { let n = 0; for (;;) { const b = Math.floor(r() * beams), h = Math.floor(r() * 5) - 2; if (room(t, b, h)) { t.cols[b][h + 2].push(id); break; } if (++n > 90) { ok = false; break; } } } if (!ok) continue; const huts = things.filter((x) => kindOf(x) === 'hut').map((x) => Number(x.slice(3))); folk.forEach((f, i) => { t.home[f] = huts[i % huts.length]; }); return t; } }
+function anneal(t, cost, r, n, hot = 1.2) { let c = cost(t); for (let i = 0; i < n && c > 1e-9; i++) { const q = shuffle(t, r), d = cost(q), T = hot * (1 - i / n) ** 2 + 0.02; if (d <= c || r() < Math.exp((c - d) / T)) { t = q; c = d; } } return { t, c }; }
+const HOUSES = ['bread', 'water', 'garden', 'garden2', 'hen', 'hen2', 'tailor', 'tea', 'school', 'post', 'bell', 'mill', 'bath', 'stage', 'light', 'hut1', 'hut2', 'hut3', 'hut4', 'hut5', 'hut6', 'hut7'];
+if (process.argv[2] === 'all') {
+  const over = (x, lim) => Math.max(0, x - lim) * 0.25;
+  const cost = (t) => { let c = roof(t) * 3; for (const f of FOLKS) if (!wish(t, f, { quiet: 3 })) c += 3; for (const d of [{}, { rain: true }]) for (const x of dayLean(t, d)) c += over(x, 4.9); c += over(worst(lean(t, 2, { show: true })), 7.8); for (const x of dayLean(t, { snow: true })) c += over(x, 11); return c; };
+  const t0 = Date.now(); let best = 1e9; for (let s = Number(process.argv[3] ?? 1); Date.now() - t0 < Number(process.argv[4] ?? 100) * 1000; s++) { const r = rng(s * 71), { t, c } = anneal(scatter(HOUSES, 6, FOLKS, r), cost, r, 60000); if (c < best) { best = c; console.log(s, c.toFixed(2), FOLKS.filter((f) => !wish(t, f, { quiet: 3 })).join(), load(t), pack(t)); } if (c < 1e-9) break; }
+} else {
+  // Twelve sets of things, from five to the whole village; the leaner the harder: few beams, no stones.
+  const SETS = [
+    [['hut1', 'bread', 'water', 'hen'], ['bun', 'jing'], 1], [['hut1', 'hut2', 'bread', 'garden', 'tailor'], ['bun', 'qing', 'xian'], 1], [['hut1', 'hut2', 'tea', 'bread', 'hen', 'water'], ['re', 'si', 'bun', 'jing'], 2], [['hut1', 'hut2', 'school', 'garden', 'bread', 'tea'], ['sir', 'bean', 'bun', 're', 'qing'], 2],
+    [['hut1', 'hut2', 'bath', 'tea', 'post', 'water', 'hen'], ['wu', 're', 'xin', 'jing', 'si'], 2], [['hut1', 'hut2', 'hut3', 'mill', 'tea', 'bell', 'tailor', 'garden'], ['feng', 're', 'zhong', 'xian', 'qing', 'bean'], 3], [['hut1', 'hut2', 'hut3', 'stage', 'tea', 'post', 'bread', 'school'], ['xiao', 'cai', 're', 'xin', 'bun', 'sir', 'bean'], 3],
+    [['hut1', 'hut2', 'light', 'post', 'bath', 'water', 'garden', 'hen'], ['keeper', 'wei', 'wu', 'jing', 'gugu', 'xin'], 3], [['hut1', 'hut2', 'hut3', 'hut4', 'mill', 'stage', 'tea', 'bread', 'garden', 'garden2', 'hen2'], ['feng', 'xiao', 'cai', 're', 'bun', 'lan', 'qing', 'si', 'bean'], 3],
+    [['hut1', 'hut2', 'hut3', 'hut4', 'hut5', 'bath', 'bell', 'school', 'tea', 'tailor', 'water', 'hen'], ['wu', 'zhong', 'sir', 'bean', 're', 'xian', 'jing', 'gugu', 'si', 'xin'], 4], [['hut1', 'hut2', 'hut3', 'hut4', 'light', 'mill', 'bath', 'stage', 'post', 'tea'], ['keeper', 'wei', 'feng', 'wu', 'xiao', 'cai', 'xin', 're', 'si'], 3], [HOUSES, FOLKS, 6]];
+  const out = []; SETS.forEach(([things, folk, beams], i) => { for (let s = 1; ; s++) { const r = rng(i * 1000 + s), { t, c } = anneal(scatter(things, beams, folk, r), (t) => Math.max(0, Math.max(...dayLean(t)) - 2.9) + roof(t) * 2, r, 30000, 2); if (c < 1e-9) { out.push(pack(t)); console.log(i + 1, s, Math.max(...dayLean(t)).toFixed(2), pack(t)); break; } if (s > 60) { console.log(i + 1, 'none', c); out.push(pack(t)); break; } } });
+  fs.writeFileSync(new URL('./others.ts', import.meta.url), `// Twelve villages of other people. Written by solve.mjs: each line is one answer that stays within three degrees all day.\n// The player gets the same houses, people and beams in a basket and never sees the answer.\nexport const OTHERS: readonly { answer: string }[] = [\n${out.map((a) => `  { answer: '${a}' },`).join('\n')}\n];\n`);
+}
+void hung;

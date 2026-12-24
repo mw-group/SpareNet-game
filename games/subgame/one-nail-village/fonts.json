@@ -1,0 +1,8 @@
+{
+  "title-ja": { "from": "pottaone", "to": "fonts/title-ja.ttf" },
+  "title-zh": { "from": "zcoolhuangyou", "to": "fonts/title-zh.ttf" },
+  "title-en": { "from": "titan", "to": "fonts/title-en.ttf", "extra": "°/+,.:" },
+  "text-ja": { "from": "rocknroll", "to": "fonts/text-ja.ttf" },
+  "text-zh": { "from": "notosanssc", "to": "fonts/text-zh.ttf", "weight": 700 },
+  "text-en": { "from": "fredoka", "weight": 600, "to": "fonts/text-en.ttf", "extra": "°/+" }
+}

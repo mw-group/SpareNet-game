@@ -1,0 +1,143 @@
+{
+  "en": {
+    "goal": "Hang a whole village from one nail and keep it level from morning to night, until the lighthouse is lit.",
+    "steps": [
+      "Drag a house from the basket to a hook. The heavier side goes down.",
+      "A hook further out counts more: the pull is weight times hooks from the middle. The two numbers on a beam show it.",
+      "People walk to work, to the teahouse and home. The four plates at the top show how crooked each time of day will be.",
+      "Watch a day. Up to 5° you get everything, up to 12° most of it, beyond that half. Over 20° the outermost house slides into the net until morning.",
+      "Buy the next houses, small beams and stronger nails on the bridge.",
+      "When all new houses hang and the day stays within 12°, the next step begins."
+    ],
+    "controls": [
+      {
+        "input": "Drag a house",
+        "does": "Hang it on another hook, or back into the basket"
+      },
+      {
+        "input": "Drag a knot",
+        "does": "Move a whole small beam"
+      },
+      {
+        "input": "Tap a house",
+        "does": "See who is there; let people move"
+      },
+      {
+        "input": "Tap a plate at the top",
+        "does": "Look at that time of day"
+      },
+      {
+        "input": "Pinch, wheel or the lens",
+        "does": "Closer or further"
+      },
+      {
+        "input": "Arrows, Space, Enter, 1–4, Esc",
+        "does": "Choose, take and hang, watch a day, times of day, pause"
+      },
+      {
+        "input": "Gamepad: stick, A, X, B, Y, Start",
+        "does": "Choose, take and hang, watch a day, back, lens, pause"
+      }
+    ],
+    "tips": [
+      "Who lives and works on the same small beam does not lean the big one when walking.",
+      "When guests are announced, lean a little to the left the evening before.",
+      "A stone helps at once, but the nail has to carry it.",
+      "You never need all wishes at once to go on."
+    ]
+  },
+  "ja": {
+    "goal": "村をまるごと釘一本につるし、朝から晩までまっすぐに保って、灯台に火をともそう。",
+    "steps": [
+      "かごから家を引っぱって、かぎにつるします。重いほうが下がります。",
+      "外のかぎほど強くききます。力は「重さ × まんなかからのかぎの数」。梁の両はしの数字がそれです。",
+      "人は、仕事へ、茶店へ、家へと歩きます。上の四つの札が、その時の傾きです。",
+      "一日を見ます。5°までなら全額、12°までなら八割、それより傾くと半分。20°をこえると、はしの家が朝まで網に落ちます。",
+      "橋の上で、つぎの家、小さな梁、丈夫な釘を買います。",
+      "新しい家をぜんぶつるし、12°以内で一日が終われば、つぎへ進みます。"
+    ],
+    "controls": [
+      {
+        "input": "家を引っぱる",
+        "does": "別のかぎへ、またはかごへ"
+      },
+      {
+        "input": "結び目を引っぱる",
+        "does": "小さな梁ごと動かす"
+      },
+      {
+        "input": "家を押す",
+        "does": "誰がいるか見る。引っこし"
+      },
+      {
+        "input": "上の札を押す",
+        "does": "その時のようすを見る"
+      },
+      {
+        "input": "二本指、ホイール、虫めがね",
+        "does": "近づく、はなれる"
+      },
+      {
+        "input": "矢印、スペース、Enter、1〜4、Esc",
+        "does": "えらぶ、持つ・つるす、一日を見る、時、ひと休み"
+      },
+      {
+        "input": "ゲームパッド：スティック、A、X、B、Y、Start",
+        "does": "えらぶ、持つ・つるす、一日を見る、もどる、虫めがね、ひと休み"
+      }
+    ],
+    "tips": [
+      "家と仕事場が同じ小さな梁にあれば、人が歩いても大きな梁は傾きません。",
+      "お客が来る前の晩は、少し左へ傾けておきましょう。",
+      "重しはすぐ効きますが、釘がそのぶん重くなります。",
+      "ねがいを一度にぜんぶかなえなくても、先へ進めます。"
+    ]
+  },
+  "zh": {
+    "goal": "把整个村子吊在一颗钉子上，从早到晚都摆平，一直到点亮灯塔。",
+    "steps": [
+      "把房子从篮子里拖到钩子上，重的那头往下沉。",
+      "越靠外越厉害：力气 = 份量 × 离中间几个钩子。梁两头的数字就是它。",
+      "人会走：去干活，去茶馆，回家。上面四块牌子写着那个时候会歪多少。",
+      "看一天。5° 以内收全数，12° 以内收八成，再歪收一半。过了 20°，最外头那间滑进网里，第二天早上才还。",
+      "到桥上买新房子、小梁和更结实的钉子。",
+      "新房子都挂上，一天不超过 12°，就到下一步。"
+    ],
+    "controls": [
+      {
+        "input": "拖房子",
+        "does": "换个钩子，或者放回篮子"
+      },
+      {
+        "input": "拖绳结",
+        "does": "整根小梁一起搬"
+      },
+      {
+        "input": "点房子",
+        "does": "看谁在里面，也能让人搬家"
+      },
+      {
+        "input": "点上面的牌子",
+        "does": "看那个时候的样子"
+      },
+      {
+        "input": "两指、滚轮、放大镜",
+        "does": "拉近拉远"
+      },
+      {
+        "input": "方向键、空格、回车、1–4、Esc",
+        "does": "选、拿起放下、看一天、换时候、歇一会儿"
+      },
+      {
+        "input": "手柄：摇杆、A、X、B、Y、Start",
+        "does": "选、拿起放下、看一天、返回、放大镜、歇一会儿"
+      }
+    ],
+    "tips": [
+      "住处和干活的地方挂在同一根小梁上，人走来走去，大梁也不歪。",
+      "说有客人要来，前一晚先往左边歪一点。",
+      "压重石立刻见效，可是钉子也得背着它。",
+      "心愿不用一次全做到，也能往前走。"
+    ]
+  }
+}
