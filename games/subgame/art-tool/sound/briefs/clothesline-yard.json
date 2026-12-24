@@ -1,0 +1,220 @@
+{
+ "title": "Clothesline Yard",
+ "zh": "晾衣巷",
+ "game": "A matching game for one: whole clotheslines are pulled round like rings, and the same socks above one another fall into the basket as a pair. Rounds of about three minutes without a clock.",
+ "player": "Someone relaxing, often in bed with the phone, who likes to wait for the one big pull.",
+ "mood": "A sunny morning in an old lane, nothing has to be done. Far voices, no hurry.",
+ "music": [
+  {
+   "name": "morning",
+   "seconds": 60,
+   "what": "A morning with nothing to do, washing in the sun, somebody hums on the third floor. Light on its feet, never pushing, room for the clicks of the pulley. Closes without a seam.",
+   "zh": "没有事的上午"
+  }
+ ],
+ "effects": [
+  {
+   "name": "click1",
+   "seconds": 0.12,
+   "often": "three times a pull",
+   "what": "The pulley turns on by one peg, the line now stands 1 of 5 pegs from its place. One can count the pegs with closed eyes.",
+   "zh": "滑轮第 1 格"
+  },
+  {
+   "name": "click2",
+   "seconds": 0.12,
+   "often": "three times a pull",
+   "what": "The pulley turns on by one peg, the line now stands 2 of 5 pegs from its place. One can count the pegs with closed eyes.",
+   "zh": "滑轮第 2 格"
+  },
+  {
+   "name": "click3",
+   "seconds": 0.12,
+   "often": "three times a pull",
+   "what": "The pulley turns on by one peg, the line now stands 3 of 5 pegs from its place. One can count the pegs with closed eyes.",
+   "zh": "滑轮第 3 格"
+  },
+  {
+   "name": "click4",
+   "seconds": 0.12,
+   "often": "three times a pull",
+   "what": "The pulley turns on by one peg, the line now stands 4 of 5 pegs from its place. One can count the pegs with closed eyes.",
+   "zh": "滑轮第 4 格"
+  },
+  {
+   "name": "click5",
+   "seconds": 0.12,
+   "often": "three times a pull",
+   "what": "The pulley turns on by one peg, the line now stands 5 of 5 pegs from its place. One can count the pegs with closed eyes.",
+   "zh": "滑轮第 5 格"
+  },
+  {
+   "name": "clap",
+   "seconds": 0.16,
+   "often": "100 times a round",
+   "what": "Two socks are patted together. Very soft, it is heard a hundred times.",
+   "zh": "两只拍在一起"
+  },
+  {
+   "name": "pair0",
+   "seconds": 0.7,
+   "often": "up to 100 times a round",
+   "what": "Pair 1 of the same pull falls into the basket, like counting; each a little higher, all twelve belong together.",
+   "zh": "同一拉的第 1 双"
+  },
+  {
+   "name": "pair1",
+   "seconds": 0.7,
+   "often": "up to 100 times a round",
+   "what": "Pair 2 of the same pull falls into the basket, like counting; each a little higher, all twelve belong together.",
+   "zh": "同一拉的第 2 双"
+  },
+  {
+   "name": "pair2",
+   "seconds": 0.7,
+   "often": "up to 100 times a round",
+   "what": "Pair 3 of the same pull falls into the basket, like counting; each a little higher, all twelve belong together.",
+   "zh": "同一拉的第 3 双"
+  },
+  {
+   "name": "pair3",
+   "seconds": 0.7,
+   "often": "up to 100 times a round",
+   "what": "Pair 4 of the same pull falls into the basket, like counting; each a little higher, all twelve belong together.",
+   "zh": "同一拉的第 4 双"
+  },
+  {
+   "name": "pair4",
+   "seconds": 0.7,
+   "often": "up to 100 times a round",
+   "what": "Pair 5 of the same pull falls into the basket, like counting; each a little higher, all twelve belong together.",
+   "zh": "同一拉的第 5 双"
+  },
+  {
+   "name": "pair5",
+   "seconds": 0.7,
+   "often": "up to 100 times a round",
+   "what": "Pair 6 of the same pull falls into the basket, like counting; each a little higher, all twelve belong together.",
+   "zh": "同一拉的第 6 双"
+  },
+  {
+   "name": "pair6",
+   "seconds": 0.7,
+   "often": "up to 100 times a round",
+   "what": "Pair 7 of the same pull falls into the basket, like counting; each a little higher, all twelve belong together.",
+   "zh": "同一拉的第 7 双"
+  },
+  {
+   "name": "pair7",
+   "seconds": 0.7,
+   "often": "up to 100 times a round",
+   "what": "Pair 8 of the same pull falls into the basket, like counting; each a little higher, all twelve belong together.",
+   "zh": "同一拉的第 8 双"
+  },
+  {
+   "name": "pair8",
+   "seconds": 0.7,
+   "often": "up to 100 times a round",
+   "what": "Pair 9 of the same pull falls into the basket, like counting; each a little higher, all twelve belong together.",
+   "zh": "同一拉的第 9 双"
+  },
+  {
+   "name": "pair9",
+   "seconds": 0.7,
+   "often": "up to 100 times a round",
+   "what": "Pair 10 of the same pull falls into the basket, like counting; each a little higher, all twelve belong together.",
+   "zh": "同一拉的第 10 双"
+  },
+  {
+   "name": "pair10",
+   "seconds": 0.7,
+   "often": "up to 100 times a round",
+   "what": "Pair 11 of the same pull falls into the basket, like counting; each a little higher, all twelve belong together.",
+   "zh": "同一拉的第 11 双"
+  },
+  {
+   "name": "pair11",
+   "seconds": 0.7,
+   "often": "up to 100 times a round",
+   "what": "Pair 12 of the same pull falls into the basket, like counting; each a little higher, all twelve belong together.",
+   "zh": "同一拉的第 12 双"
+  },
+  {
+   "name": "air",
+   "seconds": 0.45,
+   "often": "three times a round",
+   "what": "A pull that brings nothing: only air in the washing. No reproach.",
+   "zh": "空拉"
+  },
+  {
+   "name": "gust",
+   "seconds": 1.1,
+   "often": "five times a round in windy lanes",
+   "what": "The wind takes a line one peg further.",
+   "zh": "风"
+  },
+  {
+   "name": "drip",
+   "seconds": 0.3,
+   "often": "ten times a round in dewy lanes",
+   "what": "A wet peg lets its drop fall.",
+   "zh": "滴水"
+  },
+  {
+   "name": "clip",
+   "seconds": 0.18,
+   "often": "three times a round",
+   "what": "A big wooden clip bites on the rope.",
+   "zh": "木夹锁"
+  },
+  {
+   "name": "flip",
+   "seconds": 0.26,
+   "often": "three times a round",
+   "what": "A sock changes places with the one behind.",
+   "zh": "对调"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.09,
+   "often": "on every button",
+   "what": "A button.",
+   "zh": "按钮"
+  },
+  {
+   "name": "won",
+   "seconds": 2.2,
+   "often": "once a round",
+   "what": "All dry, all in pairs. Sunny, short.",
+   "zh": "收够"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.2,
+   "often": "seldom",
+   "what": "A few socks stay alone. A shrug.",
+   "zh": "不够"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.4,
+   "often": "five times in the game",
+   "what": "Something is bought.",
+   "zh": "买东西"
+  },
+  {
+   "name": "gift",
+   "seconds": 1.2,
+   "often": "ten times in the game",
+   "what": "A neighbour hands something out of the window.",
+   "zh": "递来一样东西"
+  },
+  {
+   "name": "flower",
+   "seconds": 1,
+   "often": "twenty times in the game",
+   "what": "The flower for a beautiful washing day.",
+   "zh": "漂亮花"
+  }
+ ]
+}

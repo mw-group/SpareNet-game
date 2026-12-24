@@ -1,0 +1,1164 @@
+{
+ "style": "Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+ "items": [
+  {
+   "name": "sock-0",
+   "file": "assets/img/sock-0.png",
+   "size": [
+    92,
+    112
+   ],
+   "prompt": "A white handkerchief with red stripes at the sides and a small red star, hanging straight down, foot to the right, drawn so that the kind is clear without colour. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "sock-0-down",
+   "file": "assets/img/sock-0-down.png",
+   "size": [
+    92,
+    112
+   ],
+   "prompt": "The same as sock-0, with two round white eyes near the top looking down. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "sock-0-up",
+   "file": "assets/img/sock-0-up.png",
+   "size": [
+    92,
+    112
+   ],
+   "prompt": "The same as sock-0, with two round white eyes near the top looking up. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "sock-1",
+   "file": "assets/img/sock-1.png",
+   "size": [
+    92,
+    112
+   ],
+   "prompt": "Long sock, red with cream stripes, hanging straight down, foot to the right, drawn so that the kind is clear without colour. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "sock-1-down",
+   "file": "assets/img/sock-1-down.png",
+   "size": [
+    92,
+    112
+   ],
+   "prompt": "The same as sock-1, with two round white eyes near the top looking down. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "sock-1-up",
+   "file": "assets/img/sock-1-up.png",
+   "size": [
+    92,
+    112
+   ],
+   "prompt": "The same as sock-1, with two round white eyes near the top looking up. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "sock-2",
+   "file": "assets/img/sock-2.png",
+   "size": [
+    92,
+    112
+   ],
+   "prompt": "Short sock, blue with white dots, hanging straight down, foot to the right, drawn so that the kind is clear without colour. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "sock-2-down",
+   "file": "assets/img/sock-2-down.png",
+   "size": [
+    92,
+    112
+   ],
+   "prompt": "The same as sock-2, with two round white eyes near the top looking down. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "sock-2-up",
+   "file": "assets/img/sock-2-up.png",
+   "size": [
+    92,
+    112
+   ],
+   "prompt": "The same as sock-2, with two round white eyes near the top looking up. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "sock-3",
+   "file": "assets/img/sock-3.png",
+   "size": [
+    92,
+    112
+   ],
+   "prompt": "Sock, pale green with green leaves, hanging straight down, foot to the right, drawn so that the kind is clear without colour. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "sock-3-down",
+   "file": "assets/img/sock-3-down.png",
+   "size": [
+    92,
+    112
+   ],
+   "prompt": "The same as sock-3, with two round white eyes near the top looking down. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "sock-3-up",
+   "file": "assets/img/sock-3-up.png",
+   "size": [
+    92,
+    112
+   ],
+   "prompt": "The same as sock-3, with two round white eyes near the top looking up. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "sock-4",
+   "file": "assets/img/sock-4.png",
+   "size": [
+    92,
+    112
+   ],
+   "prompt": "Long sock, yellow with an orange check, hanging straight down, foot to the right, drawn so that the kind is clear without colour. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "sock-4-down",
+   "file": "assets/img/sock-4-down.png",
+   "size": [
+    92,
+    112
+   ],
+   "prompt": "The same as sock-4, with two round white eyes near the top looking down. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "sock-4-up",
+   "file": "assets/img/sock-4-up.png",
+   "size": [
+    92,
+    112
+   ],
+   "prompt": "The same as sock-4, with two round white eyes near the top looking up. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "sock-5",
+   "file": "assets/img/sock-5.png",
+   "size": [
+    92,
+    112
+   ],
+   "prompt": "Sock, purple with yellow stars, hanging straight down, foot to the right, drawn so that the kind is clear without colour. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "sock-5-down",
+   "file": "assets/img/sock-5-down.png",
+   "size": [
+    92,
+    112
+   ],
+   "prompt": "The same as sock-5, with two round white eyes near the top looking down. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "sock-5-up",
+   "file": "assets/img/sock-5-up.png",
+   "size": [
+    92,
+    112
+   ],
+   "prompt": "The same as sock-5, with two round white eyes near the top looking up. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "sock-6",
+   "file": "assets/img/sock-6.png",
+   "size": [
+    92,
+    112
+   ],
+   "prompt": "Short grey sock like a cat, two ears at the top, whiskers, closed eyes, hanging straight down, foot to the right, drawn so that the kind is clear without colour. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "sock-6-down",
+   "file": "assets/img/sock-6-down.png",
+   "size": [
+    92,
+    112
+   ],
+   "prompt": "The same as sock-6, with two round white eyes near the top looking down. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "sock-6-up",
+   "file": "assets/img/sock-6-up.png",
+   "size": [
+    92,
+    112
+   ],
+   "prompt": "The same as sock-6, with two round white eyes near the top looking up. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "sock-7",
+   "file": "assets/img/sock-7.png",
+   "size": [
+    92,
+    112
+   ],
+   "prompt": "Pink sock with red cherries, hanging straight down, foot to the right, drawn so that the kind is clear without colour. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "sock-7-down",
+   "file": "assets/img/sock-7-down.png",
+   "size": [
+    92,
+    112
+   ],
+   "prompt": "The same as sock-7, with two round white eyes near the top looking down. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "sock-7-up",
+   "file": "assets/img/sock-7-up.png",
+   "size": [
+    92,
+    112
+   ],
+   "prompt": "The same as sock-7, with two round white eyes near the top looking up. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "sock-8",
+   "file": "assets/img/sock-8.png",
+   "size": [
+    92,
+    112
+   ],
+   "prompt": "Long sock, black and white squares with a red cuff, hanging straight down, foot to the right, drawn so that the kind is clear without colour. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "sock-8-down",
+   "file": "assets/img/sock-8-down.png",
+   "size": [
+    92,
+    112
+   ],
+   "prompt": "The same as sock-8, with two round white eyes near the top looking down. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "sock-8-up",
+   "file": "assets/img/sock-8-up.png",
+   "size": [
+    92,
+    112
+   ],
+   "prompt": "The same as sock-8, with two round white eyes near the top looking up. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "peg",
+   "file": "assets/img/peg.png",
+   "size": [
+    20,
+    34
+   ],
+   "prompt": "A yellow wooden clothes peg. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "peg-wet",
+   "file": "assets/img/peg-wet.png",
+   "size": [
+    44,
+    58
+   ],
+   "prompt": "The same clothes peg in light blue with a water drop at its side. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "drop",
+   "file": "assets/img/drop.png",
+   "size": [
+    26,
+    34
+   ],
+   "prompt": "One blue water drop. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "pulley",
+   "file": "assets/img/pulley.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A red pulley wheel with white spokes, seen straight from the side. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "rope",
+   "file": "assets/img/rope.png",
+   "size": [
+    520,
+    14
+   ],
+   "prompt": "A cream coloured twisted rope, stretched straight from edge to edge. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "rope-back",
+   "file": "assets/img/rope-back.png",
+   "size": [
+    520,
+    10
+   ],
+   "prompt": "A thin pale rope, stretched straight from edge to edge. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "band",
+   "file": "assets/img/band.png",
+   "size": [
+    540,
+    120
+   ],
+   "prompt": "A pale see-through plate with round corners and a thin dark edge. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "gust",
+   "file": "assets/img/gust.png",
+   "size": [
+    74,
+    44
+   ],
+   "prompt": "A light blue arrow to the right. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "clip",
+   "file": "assets/img/clip.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A big brown wooden clip. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "hand",
+   "file": "assets/img/hand.png",
+   "size": [
+    84,
+    96
+   ],
+   "prompt": "A white pointing hand, the first finger up. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "basket",
+   "file": "assets/img/basket.png",
+   "size": [
+    210,
+    120
+   ],
+   "prompt": "A wide wicker basket seen from the front, without its opening. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "basket-in",
+   "file": "assets/img/basket-in.png",
+   "size": [
+    210,
+    60
+   ],
+   "prompt": "The dark oval opening of the same basket, seen from above. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "pop",
+   "file": "assets/img/pop.png",
+   "size": [
+    130,
+    130
+   ],
+   "prompt": "A yellow star with twelve blunt points, empty. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "spark",
+   "file": "assets/img/spark.png",
+   "size": [
+    40,
+    40
+   ],
+   "prompt": "A white four-pointed spark. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "flower",
+   "file": "assets/img/flower.png",
+   "size": [
+    70,
+    70
+   ],
+   "prompt": "A red flower with six petals and a yellow middle. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "flower-none",
+   "file": "assets/img/flower-none.png",
+   "size": [
+    70,
+    70
+   ],
+   "prompt": "The outline of the same flower, pale. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "coin",
+   "file": "assets/img/coin.png",
+   "size": [
+    50,
+    50
+   ],
+   "prompt": "A small yellow clothes peg, leaning. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "b-pause",
+   "file": "assets/img/b-pause.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A white square button with two dark bars. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "b-back",
+   "file": "assets/img/b-back.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A white square button with a dark arrow to the left. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "wear-0-0",
+   "file": "assets/img/wear-0-0.png",
+   "size": [
+    104,
+    100
+   ],
+   "prompt": "A plain T-shirt hanging, dye a white handkerchief with red stripes at the sides and a small red star of 0 red, 1 blue, 2 yellow, 3 green, 4 pink. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "wear-0-1",
+   "file": "assets/img/wear-0-1.png",
+   "size": [
+    104,
+    100
+   ],
+   "prompt": "A plain T-shirt hanging, dye long sock, red with cream stripes of 0 red, 1 blue, 2 yellow, 3 green, 4 pink. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "wear-0-2",
+   "file": "assets/img/wear-0-2.png",
+   "size": [
+    104,
+    100
+   ],
+   "prompt": "A plain T-shirt hanging, dye short sock, blue with white dots of 0 red, 1 blue, 2 yellow, 3 green, 4 pink. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "wear-0-3",
+   "file": "assets/img/wear-0-3.png",
+   "size": [
+    104,
+    100
+   ],
+   "prompt": "A plain T-shirt hanging, dye sock, pale green with green leaves of 0 red, 1 blue, 2 yellow, 3 green, 4 pink. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "wear-0-4",
+   "file": "assets/img/wear-0-4.png",
+   "size": [
+    104,
+    100
+   ],
+   "prompt": "A plain T-shirt hanging, dye long sock, yellow with an orange check of 0 red, 1 blue, 2 yellow, 3 green, 4 pink. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "wear-0-off",
+   "file": "assets/img/wear-0-off.png",
+   "size": [
+    104,
+    100
+   ],
+   "prompt": "The same garment as wear-a white handkerchief with red stripes at the sides and a small red star, only pale outlines, half see-through. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "wear-1-0",
+   "file": "assets/img/wear-1-0.png",
+   "size": [
+    104,
+    100
+   ],
+   "prompt": "Plain trousers hanging, dye a white handkerchief with red stripes at the sides and a small red star of 0 red, 1 blue, 2 yellow, 3 green, 4 pink. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "wear-1-1",
+   "file": "assets/img/wear-1-1.png",
+   "size": [
+    104,
+    100
+   ],
+   "prompt": "Plain trousers hanging, dye long sock, red with cream stripes of 0 red, 1 blue, 2 yellow, 3 green, 4 pink. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "wear-1-2",
+   "file": "assets/img/wear-1-2.png",
+   "size": [
+    104,
+    100
+   ],
+   "prompt": "Plain trousers hanging, dye short sock, blue with white dots of 0 red, 1 blue, 2 yellow, 3 green, 4 pink. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "wear-1-3",
+   "file": "assets/img/wear-1-3.png",
+   "size": [
+    104,
+    100
+   ],
+   "prompt": "Plain trousers hanging, dye sock, pale green with green leaves of 0 red, 1 blue, 2 yellow, 3 green, 4 pink. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "wear-1-4",
+   "file": "assets/img/wear-1-4.png",
+   "size": [
+    104,
+    100
+   ],
+   "prompt": "Plain trousers hanging, dye long sock, yellow with an orange check of 0 red, 1 blue, 2 yellow, 3 green, 4 pink. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "wear-1-off",
+   "file": "assets/img/wear-1-off.png",
+   "size": [
+    104,
+    100
+   ],
+   "prompt": "The same garment as wear-long sock, red with cream stripes, only pale outlines, half see-through. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "wear-2-0",
+   "file": "assets/img/wear-2-0.png",
+   "size": [
+    104,
+    100
+   ],
+   "prompt": "A plain dress with a white belt, dye a white handkerchief with red stripes at the sides and a small red star of 0 red, 1 blue, 2 yellow, 3 green, 4 pink. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "wear-2-1",
+   "file": "assets/img/wear-2-1.png",
+   "size": [
+    104,
+    100
+   ],
+   "prompt": "A plain dress with a white belt, dye long sock, red with cream stripes of 0 red, 1 blue, 2 yellow, 3 green, 4 pink. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "wear-2-2",
+   "file": "assets/img/wear-2-2.png",
+   "size": [
+    104,
+    100
+   ],
+   "prompt": "A plain dress with a white belt, dye short sock, blue with white dots of 0 red, 1 blue, 2 yellow, 3 green, 4 pink. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "wear-2-3",
+   "file": "assets/img/wear-2-3.png",
+   "size": [
+    104,
+    100
+   ],
+   "prompt": "A plain dress with a white belt, dye sock, pale green with green leaves of 0 red, 1 blue, 2 yellow, 3 green, 4 pink. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "wear-2-4",
+   "file": "assets/img/wear-2-4.png",
+   "size": [
+    104,
+    100
+   ],
+   "prompt": "A plain dress with a white belt, dye long sock, yellow with an orange check of 0 red, 1 blue, 2 yellow, 3 green, 4 pink. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "wear-2-off",
+   "file": "assets/img/wear-2-off.png",
+   "size": [
+    104,
+    100
+   ],
+   "prompt": "The same garment as wear-short sock, blue with white dots, only pale outlines, half see-through. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "wear-3-0",
+   "file": "assets/img/wear-3-0.png",
+   "size": [
+    104,
+    100
+   ],
+   "prompt": "A plain square towel with a white edge, dye a white handkerchief with red stripes at the sides and a small red star of 0 red, 1 blue, 2 yellow, 3 green, 4 pink. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "wear-3-1",
+   "file": "assets/img/wear-3-1.png",
+   "size": [
+    104,
+    100
+   ],
+   "prompt": "A plain square towel with a white edge, dye long sock, red with cream stripes of 0 red, 1 blue, 2 yellow, 3 green, 4 pink. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "wear-3-2",
+   "file": "assets/img/wear-3-2.png",
+   "size": [
+    104,
+    100
+   ],
+   "prompt": "A plain square towel with a white edge, dye short sock, blue with white dots of 0 red, 1 blue, 2 yellow, 3 green, 4 pink. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "wear-3-3",
+   "file": "assets/img/wear-3-3.png",
+   "size": [
+    104,
+    100
+   ],
+   "prompt": "A plain square towel with a white edge, dye sock, pale green with green leaves of 0 red, 1 blue, 2 yellow, 3 green, 4 pink. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "wear-3-4",
+   "file": "assets/img/wear-3-4.png",
+   "size": [
+    104,
+    100
+   ],
+   "prompt": "A plain square towel with a white edge, dye long sock, yellow with an orange check of 0 red, 1 blue, 2 yellow, 3 green, 4 pink. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "wear-3-off",
+   "file": "assets/img/wear-3-off.png",
+   "size": [
+    104,
+    100
+   ],
+   "prompt": "The same garment as wear-sock, pale green with green leaves, only pale outlines, half see-through. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cloth-0",
+   "file": "assets/img/cloth-0.png",
+   "size": [
+    112,
+    132
+   ],
+   "prompt": "A plain cloth with a wavy lower edge for one big letter, nothing on it, dye a white handkerchief with red stripes at the sides and a small red star of 0 red, 1 blue, 2 yellow, 3 green, 4 pink. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cloth-1",
+   "file": "assets/img/cloth-1.png",
+   "size": [
+    112,
+    132
+   ],
+   "prompt": "A plain cloth with a wavy lower edge for one big letter, nothing on it, dye long sock, red with cream stripes of 0 red, 1 blue, 2 yellow, 3 green, 4 pink. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cloth-2",
+   "file": "assets/img/cloth-2.png",
+   "size": [
+    112,
+    132
+   ],
+   "prompt": "A plain cloth with a wavy lower edge for one big letter, nothing on it, dye short sock, blue with white dots of 0 red, 1 blue, 2 yellow, 3 green, 4 pink. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cloth-3",
+   "file": "assets/img/cloth-3.png",
+   "size": [
+    112,
+    132
+   ],
+   "prompt": "A plain cloth with a wavy lower edge for one big letter, nothing on it, dye sock, pale green with green leaves of 0 red, 1 blue, 2 yellow, 3 green, 4 pink. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cloth-4",
+   "file": "assets/img/cloth-4.png",
+   "size": [
+    112,
+    132
+   ],
+   "prompt": "A plain cloth with a wavy lower edge for one big letter, nothing on it, dye long sock, yellow with an orange check of 0 red, 1 blue, 2 yellow, 3 green, 4 pink. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "gift-tofu",
+   "file": "assets/img/gift-tofu.png",
+   "size": [
+    84,
+    92
+   ],
+   "prompt": "A red pot of green onions, standing. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "gift-umbrella",
+   "file": "assets/img/gift-umbrella.png",
+   "size": [
+    84,
+    92
+   ],
+   "prompt": "An open pink and white umbrella standing on its handle, standing. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "gift-bath",
+   "file": "assets/img/gift-bath.png",
+   "size": [
+    84,
+    92
+   ],
+   "prompt": "A small yellow radio with an aerial, standing. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "gift-noodle",
+   "file": "assets/img/gift-noodle.png",
+   "size": [
+    84,
+    92
+   ],
+   "prompt": "A blue noodle bowl with chopsticks, standing. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "gift-dyer",
+   "file": "assets/img/gift-dyer.png",
+   "size": [
+    84,
+    92
+   ],
+   "prompt": "A paper windmill in four colours, standing. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "gift-clock",
+   "file": "assets/img/gift-clock.png",
+   "size": [
+    84,
+    92
+   ],
+   "prompt": "A yellow pocket watch, standing. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "gift-pigeon",
+   "file": "assets/img/gift-pigeon.png",
+   "size": [
+    84,
+    92
+   ],
+   "prompt": "A grey pigeon feather, standing. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "gift-painter",
+   "file": "assets/img/gift-painter.png",
+   "size": [
+    84,
+    92
+   ],
+   "prompt": "An embroidery hoop with a red flower, standing. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "gift-post",
+   "file": "assets/img/gift-post.png",
+   "size": [
+    84,
+    92
+   ],
+   "prompt": "A green and white folding fan, standing. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "gift-grandma",
+   "file": "assets/img/gift-grandma.png",
+   "size": [
+    84,
+    92
+   ],
+   "prompt": "A family photograph in a wooden frame, standing. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "hanky",
+   "file": "assets/img/hanky.png",
+   "size": [
+    90,
+    90
+   ],
+   "prompt": "The white handkerchief of sock-0. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "soap",
+   "file": "assets/img/soap.png",
+   "size": [
+    90,
+    90
+   ],
+   "prompt": "A pink piece of soap with a white star and three bubbles. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "lock",
+   "file": "assets/img/lock.png",
+   "size": [
+    90,
+    90
+   ],
+   "prompt": "The same big brown wooden clip, leaning. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "twoway",
+   "file": "assets/img/twoway.png",
+   "size": [
+    90,
+    90
+   ],
+   "prompt": "Two round arrows, one red, one green, chasing each other. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "bright",
+   "file": "assets/img/bright.png",
+   "size": [
+    90,
+    90
+   ],
+   "prompt": "The same basket, small, with five yellow rays above. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-tofu",
+   "file": "assets/img/who-tofu.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "Portrait of a tofu seller with a red dotted head scarf, calm and friendly, looking at the viewer, pale blue ground with pale dots, dark frame with round corners. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo."
+  },
+  {
+   "name": "who-tofu-glad",
+   "file": "assets/img/who-tofu-glad.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "Portrait of a tofu seller with a red dotted head scarf, laughing with closed eyes, same person, place and size as in the calm picture, yellow ground with pale dots, dark frame with round corners. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo."
+  },
+  {
+   "name": "who-umbrella",
+   "file": "assets/img/who-umbrella.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "Portrait of an umbrella mender with grey hair and a grey beard, green shirt, calm and friendly, looking at the viewer, pale blue ground with pale dots, dark frame with round corners. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo."
+  },
+  {
+   "name": "who-umbrella-glad",
+   "file": "assets/img/who-umbrella-glad.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "Portrait of an umbrella mender with grey hair and a grey beard, green shirt, laughing with closed eyes, same person, place and size as in the calm picture, yellow ground with pale dots, dark frame with round corners. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo."
+  },
+  {
+   "name": "who-bath",
+   "file": "assets/img/who-bath.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "Portrait of a round bald bath keeper with a folded white towel on the head, calm and friendly, looking at the viewer, pale blue ground with pale dots, dark frame with round corners. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo."
+  },
+  {
+   "name": "who-bath-glad",
+   "file": "assets/img/who-bath-glad.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "Portrait of a round bald bath keeper with a folded white towel on the head, laughing with closed eyes, same person, place and size as in the calm picture, yellow ground with pale dots, dark frame with round corners. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo."
+  },
+  {
+   "name": "who-noodle",
+   "file": "assets/img/who-noodle.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "Portrait of a noodle cook with black curls and a black beard, red shirt, calm and friendly, looking at the viewer, pale blue ground with pale dots, dark frame with round corners. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo."
+  },
+  {
+   "name": "who-noodle-glad",
+   "file": "assets/img/who-noodle-glad.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "Portrait of a noodle cook with black curls and a black beard, red shirt, laughing with closed eyes, same person, place and size as in the calm picture, yellow ground with pale dots, dark frame with round corners. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo."
+  },
+  {
+   "name": "who-dyer",
+   "file": "assets/img/who-dyer.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "Portrait of a girl with purple hair in a side tail, yellow shirt, calm and friendly, looking at the viewer, pale blue ground with pale dots, dark frame with round corners. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo."
+  },
+  {
+   "name": "who-dyer-glad",
+   "file": "assets/img/who-dyer-glad.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "Portrait of a girl with purple hair in a side tail, yellow shirt, laughing with closed eyes, same person, place and size as in the calm picture, yellow ground with pale dots, dark frame with round corners. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo."
+  },
+  {
+   "name": "who-clock",
+   "file": "assets/img/who-clock.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "Portrait of an old clockmaker with white hair and round glasses, dark blue shirt, calm and friendly, looking at the viewer, pale blue ground with pale dots, dark frame with round corners. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo."
+  },
+  {
+   "name": "who-clock-glad",
+   "file": "assets/img/who-clock-glad.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "Portrait of an old clockmaker with white hair and round glasses, dark blue shirt, laughing with closed eyes, same person, place and size as in the calm picture, yellow ground with pale dots, dark frame with round corners. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo."
+  },
+  {
+   "name": "who-pigeon",
+   "file": "assets/img/who-pigeon.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "Portrait of a man with a brown cap and a grey beard, calm and friendly, looking at the viewer, pale blue ground with pale dots, dark frame with round corners. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo."
+  },
+  {
+   "name": "who-pigeon-glad",
+   "file": "assets/img/who-pigeon-glad.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "Portrait of a man with a brown cap and a grey beard, laughing with closed eyes, same person, place and size as in the calm picture, yellow ground with pale dots, dark frame with round corners. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo."
+  },
+  {
+   "name": "who-painter",
+   "file": "assets/img/who-painter.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "Portrait of a painter with dark skin, long black hair and a blue beret, calm and friendly, looking at the viewer, pale blue ground with pale dots, dark frame with round corners. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo."
+  },
+  {
+   "name": "who-painter-glad",
+   "file": "assets/img/who-painter-glad.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "Portrait of a painter with dark skin, long black hair and a blue beret, laughing with closed eyes, same person, place and size as in the calm picture, yellow ground with pale dots, dark frame with round corners. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo."
+  },
+  {
+   "name": "who-post",
+   "file": "assets/img/who-post.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "Portrait of a letter carrier with a green cap and a yellow badge, calm and friendly, looking at the viewer, pale blue ground with pale dots, dark frame with round corners. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo."
+  },
+  {
+   "name": "who-post-glad",
+   "file": "assets/img/who-post-glad.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "Portrait of a letter carrier with a green cap and a yellow badge, laughing with closed eyes, same person, place and size as in the calm picture, yellow ground with pale dots, dark frame with round corners. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo."
+  },
+  {
+   "name": "who-grandma",
+   "file": "assets/img/who-grandma.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "Portrait of an old lady with a white bun and round glasses, purple shirt, calm and friendly, looking at the viewer, pale blue ground with pale dots, dark frame with round corners. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo."
+  },
+  {
+   "name": "who-grandma-glad",
+   "file": "assets/img/who-grandma-glad.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "Portrait of an old lady with a white bun and round glasses, purple shirt, laughing with closed eyes, same person, place and size as in the calm picture, yellow ground with pale dots, dark frame with round corners. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo."
+  },
+  {
+   "name": "yard-0",
+   "file": "assets/img/yard-0.png",
+   "size": [
+    600,
+    1000
+   ],
+   "prompt": "A narrow lane seen from below between two house walls leaning in, early morning, pale yellow sky, apricot and sand walls, many small windows, some with flowers. The middle is calm and pale, because washing hangs in front of it. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "yard-1",
+   "file": "assets/img/yard-1.png",
+   "size": [
+    600,
+    1000
+   ],
+   "prompt": "The same lane in the morning, pale blue sky, yellow wall left, salmon wall right. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "yard-2",
+   "file": "assets/img/yard-2.png",
+   "size": [
+    600,
+    1000
+   ],
+   "prompt": "The same lane at noon, clear blue sky, coral wall left, yellow wall right. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "yard-3",
+   "file": "assets/img/yard-3.png",
+   "size": [
+    600,
+    1000
+   ],
+   "prompt": "The same lane in the afternoon, sea green sky, orange wall left, blue grey wall right, warm windows. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "yard-4",
+   "file": "assets/img/yard-4.png",
+   "size": [
+    600,
+    1000
+   ],
+   "prompt": "The same lane at sunset, orange sky, purple wall left, red wall right, lit windows. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "sill",
+   "file": "assets/img/sill.png",
+   "size": [
+    560,
+    74
+   ],
+   "prompt": "A long wooden window sill from edge to edge, seen from the front. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cat",
+   "file": "assets/img/cat.png",
+   "size": [
+    130,
+    80
+   ],
+   "prompt": "A sleeping orange striped cat, curled. Only this object. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1672,
+    941
+   ],
+   "prompt": "A narrow old lane on a bright day, two clotheslines across the whole picture with colourful socks, two of them, a grey cat sock and a leaf sock, look at each other from line to line with big eyes. In the middle below a wicker basket with three socks, left an old lady laughing at her window, right a sleeping orange cat. Wide picture. Style: flat screen print in few colours, dark blue outlines of even width, shade only as printed dots, colours red, yellow, blue, green, pink and cream, printed slightly beside the line, cheerful. No gradients, no text, no letters, no logo."
+  }
+ ]
+}

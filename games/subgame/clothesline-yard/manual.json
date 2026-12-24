@@ -1,0 +1,134 @@
+{
+ "en": {
+  "goal": "Pull the clotheslines so that the same socks hang one above the other. They fall into the basket as a pair, and new ones are hung up.",
+  "steps": [
+   "Each line is a ring of ten pegs: five in front, five coming back behind.",
+   "Drag a line to either side and let go. That is one pull, up to five pegs far.",
+   "Same socks above and below in front are a pair. One pair pays 10, two at once 40, three 90.",
+   "Reach the number of pairs before the pulls run out. Pegs earned buy helpers at the corner stall."
+  ],
+  "controls": [
+   {
+    "input": "Drag a line, let go",
+    "does": "Pull it"
+   },
+   {
+    "input": "Bring it back before letting go",
+    "does": "Take it back, costs nothing"
+   },
+   {
+    "input": "Up and down, left and right, Space",
+    "does": "Line, pull, let go"
+   },
+   {
+    "input": "Backspace",
+    "does": "Back to where it hung"
+   },
+   {
+    "input": "1, 2",
+    "does": "Wooden clip, two-way peg"
+   },
+   {
+    "input": "Esc or P",
+    "does": "Pause"
+   },
+   {
+    "input": "Gamepad",
+    "does": "Stick, A let go, B back, X and Y helpers, Start pause"
+   }
+  ],
+  "tips": [
+   "The socks behind are the ones that come next. Three pegs further is no luck, you can see it.",
+   "The middle lines fit both ways, so move the outer ones first.",
+   "A wet peg only drips the first time. Leave the pair hanging and it falls after the next pull."
+  ]
+ },
+ "ja": {
+  "goal": "ひもを引いて、同じくつ下を上と下にならべる。そろえば一足、かごへぽとん。あいたところには、すぐ次が干される。",
+  "steps": [
+   "ひもは十この洗濯ばさみの輪。前に五つ、うしろを通って五つ。",
+   "横に引いて、はなすと一回。いちどに五つまで動かせる。",
+   "前がわの上と下でおそろいなら一足。1足10点、2足いっぺんで40点、3足で90点。",
+   "決まった回数のうちに、足りる数だけそろえよう。もらった洗濯ばさみで、角の店の道具が買える。"
+  ],
+  "controls": [
+   {
+    "input": "ひもを横にドラッグして、はなす",
+    "does": "引く"
+   },
+   {
+    "input": "はなす前にもどす",
+    "does": "やめる（回数はへらない）"
+   },
+   {
+    "input": "上下・左右・スペース",
+    "does": "ひもをえらぶ・引く・きめる"
+   },
+   {
+    "input": "Backspace",
+    "does": "もとの場所へ"
+   },
+   {
+    "input": "1・2",
+    "does": "木のクリップ・両面ばさみ"
+   },
+   {
+    "input": "Esc・P",
+    "does": "一時停止"
+   },
+   {
+    "input": "ゲームパッド",
+    "does": "スティック、A きめる、B もどす、X・Y 道具、Start 一時停止"
+   }
+  ],
+  "tips": [
+   "うしろに見えているのが、次に出てくる子。運まかせじゃない。",
+   "まん中のひもは上とも下ともそろう。先に外がわを動かしてみよう。",
+   "ぬれた洗濯ばさみは、はじめは水が落ちるだけ。そのままにしておけば、次の回でとれる。"
+  ]
+ },
+ "zh": {
+  "goal": "拉晾衣绳，让上下两条绳上一样的袜子对齐，它们就成一双掉进篮子，空夹子马上晾上新的。",
+  "steps": [
+   "每条绳是十个夹子的圈，前面五个，后面五个。",
+   "按住绳子左右拖，松手算一拉，一次最多拉五格。",
+   "前排上下花色一样就是一双。一次收一双 10 分，两双 40，三双 90。",
+   "在拉数用完以前收够双数。赚来的衣夹钱能在杂货摊换五样东西。"
+  ],
+  "controls": [
+   {
+    "input": "左右拖绳子，松手",
+    "does": "拉一次"
+   },
+   {
+    "input": "松手前拖回原处",
+    "does": "不算"
+   },
+   {
+    "input": "上下、左右、空格",
+    "does": "选绳、拉、松手"
+   },
+   {
+    "input": "退格",
+    "does": "还原"
+   },
+   {
+    "input": "1、2",
+    "does": "木夹锁、双面夹"
+   },
+   {
+    "input": "Esc 或 P",
+    "does": "暂停"
+   },
+   {
+    "input": "手柄",
+    "does": "摇杆，A 松手，B 还原，X、Y 用东西，Start 暂停"
+   }
+  ],
+  "tips": [
+   "后排看得见，接下来转出来什么是可以算的。",
+   "中间的绳上下都能配，先动外面的，再动中间。",
+   "湿夹子头一次只滴水，别动它，下一拉就收了。"
+  ]
+ }
+}

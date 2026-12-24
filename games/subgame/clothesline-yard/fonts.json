@@ -1,0 +1,21 @@
+{
+ "title": {
+  "from": "delagothic",
+  "to": "fonts/title.ttf",
+  "files": [
+   "words.ts"
+  ]
+ },
+ "title-zh": {
+  "from": "zcoolkuaile",
+  "to": "fonts/title-zh.ttf"
+ },
+ "text": {
+  "from": "mochiypop",
+  "to": "fonts/text.ttf"
+ },
+ "text-zh": {
+  "from": "lxgwwenkai",
+  "to": "fonts/text-zh.ttf"
+ }
+}
