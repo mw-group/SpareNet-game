@@ -141,6 +141,9 @@ function sources(dir: string): Map<string, string> {
 }
 const shown = (files: Map<string, string>) => [...files].map(([path, body]) => `${path}\n${FENCE}ts\n${body.trimEnd()}\n${FENCE}`).join('\n\n');
 
+/** How much program text a step wrote: shown to the creator instead of the code itself. */
+const sizeOf = (files: { path: string; content: string }[]) => ({ files: files.length, lines: files.reduce((n, f) => n + f.content.split('\n').length, 0) });
+
 function write(io: Io, files: { path: string; content: string }[]): void {
   for (const f of files) {
     if (!/^[a-z0-9_-]+(\/[a-z0-9_-]+)*\.ts$/i.test(f.path)) throw new Stop('answer', `a file was named "${f.path}"`);
@@ -376,7 +379,9 @@ export async function generate(io: Io, input: { idea: string; category: string; 
   const system = p.programmer(plan.modules);
   const first = await ask(io, 'programmer', io.model.code, system, turns);
   turns.push({ role: 'assistant', content: first.raw });
-  write(io, filesIn(first.text));
+  const firstFiles = filesIn(first.text);
+  write(io, firstFiles);
+  await io.note({ step: 'code', code: 'files', data: sizeOf(firstFiles) });
   await checked(io, async (problem, round) => {
     await io.note({ step: 'code', code: 'fix', data: { round } });
     turns.push({ role: 'user', content: `The game does not pass the checks. Fix it and answer with every file that changes, whole, in the same format.\n\n${problem}` });
@@ -422,6 +427,7 @@ export async function edit(io: Io, input: { ask: string }): Promise<Outcome> {
   }
 
   write(io, fileList(answer.value.files));
+  await io.note({ step: 'code', code: 'files', data: sizeOf(fileList(answer.value.files)) });
   await checked(io, async (problem, round) => {
     await io.note({ step: 'code', code: 'fix', data: { round } });
     answer = await askJson(io, 'editor:fix', io.model.code, system, [...answer.turns,
