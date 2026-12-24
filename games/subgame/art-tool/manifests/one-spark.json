@@ -1,0 +1,1380 @@
+{
+  "style": "Style: a scratchboard. A dark blue ground, shapes in deep warm colours, the light scratched out of them with a fine needle: many short parallel strokes that follow the form, a pale scratched edge on the lit side, no black outlines, no smooth gradients. Colours: night blue #0c1230, slate #2a3a6b, mist #8fa6d6, cream #f7e6bd, gold #ffc04a, ember #f2762e, dark red #c23b2a. Only what is near the fire is warm. Quiet, friendly, never frightening. No text, no letters, no numbers, no logo, no signature.",
+  "items": [
+    {
+      "name": "cover",
+      "file": "cover.png",
+      "size": [
+        1280,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "A rainy night in a small old town, dark blue scratchboard. In front a little living flame with two round eyes stands on a lump of glowing resin on wet paving, a circle of warm light around it; a pine cone, a candle end and a checked rag wait further on. Behind it a row of small houses, three on the left lit in warm colours, the others dark. Thin slanted rain."
+    },
+    {
+      "name": "it-paper",
+      "file": "assets/img/it-paper.png",
+      "size": [
+        112,
+        104
+      ],
+      "transparent": true,
+      "prompt": "Seen obliquely from above: a crumpled ball of printed paper without letters. Clear at 45 pixels."
+    },
+    {
+      "name": "char-paper",
+      "file": "assets/img/char-paper.png",
+      "size": [
+        112,
+        104
+      ],
+      "transparent": true,
+      "prompt": "The same picture, same place and outline, burnt nearly black: a crumpled ball of printed paper without letters."
+    },
+    {
+      "name": "it-match",
+      "file": "assets/img/it-match.png",
+      "size": [
+        112,
+        104
+      ],
+      "transparent": true,
+      "prompt": "Seen obliquely from above: three matches with red heads. Clear at 45 pixels."
+    },
+    {
+      "name": "char-match",
+      "file": "assets/img/char-match.png",
+      "size": [
+        112,
+        104
+      ],
+      "transparent": true,
+      "prompt": "The same picture, same place and outline, burnt nearly black: three matches with red heads."
+    },
+    {
+      "name": "it-hay",
+      "file": "assets/img/it-hay.png",
+      "size": [
+        112,
+        104
+      ],
+      "transparent": true,
+      "prompt": "Seen obliquely from above: a small bunch of golden hay. Clear at 45 pixels."
+    },
+    {
+      "name": "char-hay",
+      "file": "assets/img/char-hay.png",
+      "size": [
+        112,
+        104
+      ],
+      "transparent": true,
+      "prompt": "The same picture, same place and outline, burnt nearly black: a small bunch of golden hay."
+    },
+    {
+      "name": "it-chips",
+      "file": "assets/img/it-chips.png",
+      "size": [
+        112,
+        104
+      ],
+      "transparent": true,
+      "prompt": "Seen obliquely from above: curly wood shavings. Clear at 45 pixels."
+    },
+    {
+      "name": "char-chips",
+      "file": "assets/img/char-chips.png",
+      "size": [
+        112,
+        104
+      ],
+      "transparent": true,
+      "prompt": "The same picture, same place and outline, burnt nearly black: curly wood shavings."
+    },
+    {
+      "name": "it-cloth",
+      "file": "assets/img/it-cloth.png",
+      "size": [
+        112,
+        104
+      ],
+      "transparent": true,
+      "prompt": "Seen obliquely from above: a folded red and cream checked rag. Clear at 45 pixels."
+    },
+    {
+      "name": "char-cloth",
+      "file": "assets/img/char-cloth.png",
+      "size": [
+        112,
+        104
+      ],
+      "transparent": true,
+      "prompt": "The same picture, same place and outline, burnt nearly black: a folded red and cream checked rag."
+    },
+    {
+      "name": "it-cone",
+      "file": "assets/img/it-cone.png",
+      "size": [
+        112,
+        104
+      ],
+      "transparent": true,
+      "prompt": "Seen obliquely from above: a brown pine cone with clear scales. Clear at 45 pixels."
+    },
+    {
+      "name": "char-cone",
+      "file": "assets/img/char-cone.png",
+      "size": [
+        112,
+        104
+      ],
+      "transparent": true,
+      "prompt": "The same picture, same place and outline, burnt nearly black: a brown pine cone with clear scales."
+    },
+    {
+      "name": "it-damp",
+      "file": "assets/img/it-damp.png",
+      "size": [
+        112,
+        104
+      ],
+      "transparent": true,
+      "prompt": "Seen obliquely from above: a bluish wet log with drops of water. Clear at 45 pixels."
+    },
+    {
+      "name": "char-damp",
+      "file": "assets/img/char-damp.png",
+      "size": [
+        112,
+        104
+      ],
+      "transparent": true,
+      "prompt": "The same picture, same place and outline, burnt nearly black: a bluish wet log with drops of water."
+    },
+    {
+      "name": "it-resin",
+      "file": "assets/img/it-resin.png",
+      "size": [
+        112,
+        104
+      ],
+      "transparent": true,
+      "prompt": "Seen obliquely from above: a lump of golden resin on a piece of bark. Clear at 45 pixels."
+    },
+    {
+      "name": "char-resin",
+      "file": "assets/img/char-resin.png",
+      "size": [
+        112,
+        104
+      ],
+      "transparent": true,
+      "prompt": "The same picture, same place and outline, burnt nearly black: a lump of golden resin on a piece of bark."
+    },
+    {
+      "name": "it-candle",
+      "file": "assets/img/it-candle.png",
+      "size": [
+        112,
+        104
+      ],
+      "transparent": true,
+      "prompt": "Seen obliquely from above: a short candle end with a wick. Clear at 45 pixels."
+    },
+    {
+      "name": "char-candle",
+      "file": "assets/img/char-candle.png",
+      "size": [
+        112,
+        104
+      ],
+      "transparent": true,
+      "prompt": "The same picture, same place and outline, burnt nearly black: a short candle end with a wick."
+    },
+    {
+      "name": "it-coal",
+      "file": "assets/img/it-coal.png",
+      "size": [
+        112,
+        104
+      ],
+      "transparent": true,
+      "prompt": "Seen obliquely from above: three pieces of black charcoal with a dull red glow. Clear at 45 pixels."
+    },
+    {
+      "name": "char-coal",
+      "file": "assets/img/char-coal.png",
+      "size": [
+        112,
+        104
+      ],
+      "transparent": true,
+      "prompt": "The same picture, same place and outline, burnt nearly black: three pieces of black charcoal with a dull red glow."
+    },
+    {
+      "name": "ash",
+      "file": "assets/img/ash.png",
+      "size": [
+        100,
+        80
+      ],
+      "transparent": true,
+      "prompt": "A flat heap of grey-blue ash."
+    },
+    {
+      "name": "oven",
+      "file": "assets/img/oven.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "prompt": "A square stone hearth with embers, seen from above."
+    },
+    {
+      "name": "dry",
+      "file": "assets/img/dry.png",
+      "size": [
+        230,
+        200
+      ],
+      "transparent": true,
+      "prompt": "Two wide light boards with nails: here the rain does not reach."
+    },
+    {
+      "name": "lamp-off",
+      "file": "assets/img/lamp-off.png",
+      "size": [
+        170,
+        230
+      ],
+      "transparent": true,
+      "prompt": "An old oil lamp with a glass body, dark."
+    },
+    {
+      "name": "lamp-on",
+      "file": "assets/img/lamp-on.png",
+      "size": [
+        170,
+        230
+      ],
+      "transparent": true,
+      "prompt": "The same lamp, lit, golden."
+    },
+    {
+      "name": "home-off",
+      "file": "assets/img/home-off.png",
+      "size": [
+        330,
+        640
+      ],
+      "transparent": true,
+      "prompt": "The outer wall of a wooden house with a dark window and a long sill on its left edge."
+    },
+    {
+      "name": "home-on",
+      "file": "assets/img/home-on.png",
+      "size": [
+        330,
+        640
+      ],
+      "transparent": true,
+      "prompt": "The same wall, the window lit warmly."
+    },
+    {
+      "name": "drop",
+      "file": "assets/img/drop.png",
+      "size": [
+        40,
+        60
+      ],
+      "transparent": true,
+      "prompt": "One drop of water."
+    },
+    {
+      "name": "ripple",
+      "file": "assets/img/ripple.png",
+      "size": [
+        140,
+        110
+      ],
+      "transparent": true,
+      "prompt": "A thin pale ring on a wet surface."
+    },
+    {
+      "name": "splash",
+      "file": "assets/img/splash.png",
+      "size": [
+        60,
+        40
+      ],
+      "transparent": true,
+      "prompt": "A small flat splash ring."
+    },
+    {
+      "name": "rain",
+      "file": "assets/img/rain.png",
+      "size": [
+        30,
+        96
+      ],
+      "transparent": true,
+      "prompt": "One thin slanted streak of rain."
+    },
+    {
+      "name": "puff",
+      "file": "assets/img/puff.png",
+      "size": [
+        120,
+        120
+      ],
+      "transparent": true,
+      "prompt": "A soft cloud of grey-blue smoke."
+    },
+    {
+      "name": "spit",
+      "file": "assets/img/spit.png",
+      "size": [
+        26,
+        26
+      ],
+      "transparent": true,
+      "prompt": "One golden spark."
+    },
+    {
+      "name": "rim",
+      "file": "assets/img/rim.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "prompt": "A dashed pale golden ring, empty inside."
+    },
+    {
+      "name": "aim",
+      "file": "assets/img/aim.png",
+      "size": [
+        170,
+        170
+      ],
+      "transparent": true,
+      "prompt": "A golden aiming ring with four short ticks, empty inside."
+    },
+    {
+      "name": "flame-0",
+      "file": "assets/img/flame-0.png",
+      "size": [
+        90,
+        130
+      ],
+      "transparent": true,
+      "prompt": "A small living flame with two round dark eyes, golden and bright."
+    },
+    {
+      "name": "flame-1",
+      "file": "assets/img/flame-1.png",
+      "size": [
+        90,
+        130
+      ],
+      "transparent": true,
+      "prompt": "The same flame, orange, a little tired."
+    },
+    {
+      "name": "flame-2",
+      "file": "assets/img/flame-2.png",
+      "size": [
+        90,
+        130
+      ],
+      "transparent": true,
+      "prompt": "The same flame, dark red, nearly cold."
+    },
+    {
+      "name": "ship",
+      "file": "assets/img/ship.png",
+      "size": [
+        260,
+        230
+      ],
+      "transparent": true,
+      "prompt": "A wooden boat with two cream sails and a lantern at its bow."
+    },
+    {
+      "name": "land-floor-0",
+      "file": "assets/img/land-floor-0.png",
+      "size": [
+        642,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Seen from above: the planks of a kitchen or a barn. Calm, no single thing stands out. The left edge continues the right edge. Variant 1 of 2, both fit together."
+    },
+    {
+      "name": "land-floor-1",
+      "file": "assets/img/land-floor-1.png",
+      "size": [
+        642,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Seen from above: the planks of a kitchen or a barn. Calm, no single thing stands out. The left edge continues the right edge. Variant 2 of 2, both fit together."
+    },
+    {
+      "name": "land-yard-0",
+      "file": "assets/img/land-yard-0.png",
+      "size": [
+        642,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Seen from above: the earth of a back yard with grass and pebbles. Calm, no single thing stands out. The left edge continues the right edge. Variant 1 of 2, both fit together."
+    },
+    {
+      "name": "land-yard-1",
+      "file": "assets/img/land-yard-1.png",
+      "size": [
+        642,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Seen from above: the earth of a back yard with grass and pebbles. Calm, no single thing stands out. The left edge continues the right edge. Variant 2 of 2, both fit together."
+    },
+    {
+      "name": "land-paving-0",
+      "file": "assets/img/land-paving-0.png",
+      "size": [
+        642,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Seen from above: violet-grey paving stones, tiled eaves at the upper and lower edge. Calm, no single thing stands out. The left edge continues the right edge. Variant 1 of 2, both fit together."
+    },
+    {
+      "name": "land-paving-1",
+      "file": "assets/img/land-paving-1.png",
+      "size": [
+        642,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Seen from above: violet-grey paving stones, tiled eaves at the upper and lower edge. Calm, no single thing stands out. The left edge continues the right edge. Variant 2 of 2, both fit together."
+    },
+    {
+      "name": "land-wood-0",
+      "file": "assets/img/land-wood-0.png",
+      "size": [
+        642,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Seen from above: the ground of a pine wood with moss and roots. Calm, no single thing stands out. The left edge continues the right edge. Variant 1 of 2, both fit together."
+    },
+    {
+      "name": "land-wood-1",
+      "file": "assets/img/land-wood-1.png",
+      "size": [
+        642,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Seen from above: the ground of a pine wood with moss and roots. Calm, no single thing stands out. The left edge continues the right edge. Variant 2 of 2, both fit together."
+    },
+    {
+      "name": "land-bridge-0",
+      "file": "assets/img/land-bridge-0.png",
+      "size": [
+        642,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Seen from above: the planks of a bridge, dark blue water at the upper and lower edge. Calm, no single thing stands out. The left edge continues the right edge. Variant 1 of 2, both fit together."
+    },
+    {
+      "name": "land-bridge-1",
+      "file": "assets/img/land-bridge-1.png",
+      "size": [
+        642,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Seen from above: the planks of a bridge, dark blue water at the upper and lower edge. Calm, no single thing stands out. The left edge continues the right edge. Variant 2 of 2, both fit together."
+    },
+    {
+      "name": "land-slope-0",
+      "file": "assets/img/land-slope-0.png",
+      "size": [
+        642,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Seen from above: a windy meadow slope. Calm, no single thing stands out. The left edge continues the right edge. Variant 1 of 2, both fit together."
+    },
+    {
+      "name": "land-slope-1",
+      "file": "assets/img/land-slope-1.png",
+      "size": [
+        642,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Seen from above: a windy meadow slope. Calm, no single thing stands out. The left edge continues the right edge. Variant 2 of 2, both fit together."
+    },
+    {
+      "name": "land-steps-0",
+      "file": "assets/img/land-steps-0.png",
+      "size": [
+        642,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Seen from above: wide old stone steps. Calm, no single thing stands out. The left edge continues the right edge. Variant 1 of 2, both fit together."
+    },
+    {
+      "name": "land-steps-1",
+      "file": "assets/img/land-steps-1.png",
+      "size": [
+        642,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Seen from above: wide old stone steps. Calm, no single thing stands out. The left edge continues the right edge. Variant 2 of 2, both fit together."
+    },
+    {
+      "name": "house-0-off",
+      "file": "assets/img/house-0-off.png",
+      "size": [
+        132,
+        212
+      ],
+      "transparent": true,
+      "prompt": "A small old house, from the front, home of: a kitchen house. Night, blue and dark, no light."
+    },
+    {
+      "name": "house-0-on",
+      "file": "assets/img/house-0-on.png",
+      "size": [
+        132,
+        212
+      ],
+      "transparent": true,
+      "prompt": "A small old house, from the front, home of: a kitchen house. The same house, lit windows, warm colours."
+    },
+    {
+      "name": "house-1-off",
+      "file": "assets/img/house-1-off.png",
+      "size": [
+        132,
+        212
+      ],
+      "transparent": true,
+      "prompt": "A small old house, from the front, home of: the woodcutter. Night, blue and dark, no light."
+    },
+    {
+      "name": "house-1-on",
+      "file": "assets/img/house-1-on.png",
+      "size": [
+        132,
+        212
+      ],
+      "transparent": true,
+      "prompt": "A small old house, from the front, home of: the woodcutter. The same house, lit windows, warm colours."
+    },
+    {
+      "name": "house-2-off",
+      "file": "assets/img/house-2-off.png",
+      "size": [
+        132,
+        212
+      ],
+      "transparent": true,
+      "prompt": "A small old house, from the front, home of: the washerwoman. Night, blue and dark, no light."
+    },
+    {
+      "name": "house-2-on",
+      "file": "assets/img/house-2-on.png",
+      "size": [
+        132,
+        212
+      ],
+      "transparent": true,
+      "prompt": "A small old house, from the front, home of: the washerwoman. The same house, lit windows, warm colours."
+    },
+    {
+      "name": "house-3-off",
+      "file": "assets/img/house-3-off.png",
+      "size": [
+        132,
+        212
+      ],
+      "transparent": true,
+      "prompt": "A small old house, from the front, home of: the boy next door. Night, blue and dark, no light."
+    },
+    {
+      "name": "house-3-on",
+      "file": "assets/img/house-3-on.png",
+      "size": [
+        132,
+        212
+      ],
+      "transparent": true,
+      "prompt": "A small old house, from the front, home of: the boy next door. The same house, lit windows, warm colours."
+    },
+    {
+      "name": "house-4-off",
+      "file": "assets/img/house-4-off.png",
+      "size": [
+        132,
+        212
+      ],
+      "transparent": true,
+      "prompt": "A small old house, from the front, home of: the mill. Night, blue and dark, no light."
+    },
+    {
+      "name": "house-4-on",
+      "file": "assets/img/house-4-on.png",
+      "size": [
+        132,
+        212
+      ],
+      "transparent": true,
+      "prompt": "A small old house, from the front, home of: the mill. The same house, lit windows, warm colours."
+    },
+    {
+      "name": "house-5-off",
+      "file": "assets/img/house-5-off.png",
+      "size": [
+        132,
+        212
+      ],
+      "transparent": true,
+      "prompt": "A small old house, from the front, home of: the bookshop. Night, blue and dark, no light."
+    },
+    {
+      "name": "house-5-on",
+      "file": "assets/img/house-5-on.png",
+      "size": [
+        132,
+        212
+      ],
+      "transparent": true,
+      "prompt": "A small old house, from the front, home of: the bookshop. The same house, lit windows, warm colours."
+    },
+    {
+      "name": "house-6-off",
+      "file": "assets/img/house-6-off.png",
+      "size": [
+        132,
+        212
+      ],
+      "transparent": true,
+      "prompt": "A small old house, from the front, home of: the temple house. Night, blue and dark, no light."
+    },
+    {
+      "name": "house-6-on",
+      "file": "assets/img/house-6-on.png",
+      "size": [
+        132,
+        212
+      ],
+      "transparent": true,
+      "prompt": "A small old house, from the front, home of: the temple house. The same house, lit windows, warm colours."
+    },
+    {
+      "name": "house-7-off",
+      "file": "assets/img/house-7-off.png",
+      "size": [
+        132,
+        212
+      ],
+      "transparent": true,
+      "prompt": "A small old house, from the front, home of: the carpenter. Night, blue and dark, no light."
+    },
+    {
+      "name": "house-7-on",
+      "file": "assets/img/house-7-on.png",
+      "size": [
+        132,
+        212
+      ],
+      "transparent": true,
+      "prompt": "A small old house, from the front, home of: the carpenter. The same house, lit windows, warm colours."
+    },
+    {
+      "name": "house-8-off",
+      "file": "assets/img/house-8-off.png",
+      "size": [
+        132,
+        212
+      ],
+      "transparent": true,
+      "prompt": "A small old house, from the front, home of: the herb woman. Night, blue and dark, no light."
+    },
+    {
+      "name": "house-8-on",
+      "file": "assets/img/house-8-on.png",
+      "size": [
+        132,
+        212
+      ],
+      "transparent": true,
+      "prompt": "A small old house, from the front, home of: the herb woman. The same house, lit windows, warm colours."
+    },
+    {
+      "name": "house-9-off",
+      "file": "assets/img/house-9-off.png",
+      "size": [
+        132,
+        212
+      ],
+      "transparent": true,
+      "prompt": "A small old house, from the front, home of: the bridge keeper. Night, blue and dark, no light."
+    },
+    {
+      "name": "house-9-on",
+      "file": "assets/img/house-9-on.png",
+      "size": [
+        132,
+        212
+      ],
+      "transparent": true,
+      "prompt": "A small old house, from the front, home of: the bridge keeper. The same house, lit windows, warm colours."
+    },
+    {
+      "name": "house-10-off",
+      "file": "assets/img/house-10-off.png",
+      "size": [
+        132,
+        212
+      ],
+      "transparent": true,
+      "prompt": "A small old house, from the front, home of: the ferryman. Night, blue and dark, no light."
+    },
+    {
+      "name": "house-10-on",
+      "file": "assets/img/house-10-on.png",
+      "size": [
+        132,
+        212
+      ],
+      "transparent": true,
+      "prompt": "A small old house, from the front, home of: the ferryman. The same house, lit windows, warm colours."
+    },
+    {
+      "name": "house-11-off",
+      "file": "assets/img/house-11-off.png",
+      "size": [
+        132,
+        212
+      ],
+      "transparent": true,
+      "prompt": "A small old house, from the front, home of: the smithy. Night, blue and dark, no light."
+    },
+    {
+      "name": "house-11-on",
+      "file": "assets/img/house-11-on.png",
+      "size": [
+        132,
+        212
+      ],
+      "transparent": true,
+      "prompt": "A small old house, from the front, home of: the smithy. The same house, lit windows, warm colours."
+    },
+    {
+      "name": "house-12-off",
+      "file": "assets/img/house-12-off.png",
+      "size": [
+        132,
+        212
+      ],
+      "transparent": true,
+      "prompt": "A small old house, from the front, home of: the charcoal burner. Night, blue and dark, no light."
+    },
+    {
+      "name": "house-12-on",
+      "file": "assets/img/house-12-on.png",
+      "size": [
+        132,
+        212
+      ],
+      "transparent": true,
+      "prompt": "A small old house, from the front, home of: the charcoal burner. The same house, lit windows, warm colours."
+    },
+    {
+      "name": "house-13-off",
+      "file": "assets/img/house-13-off.png",
+      "size": [
+        132,
+        212
+      ],
+      "transparent": true,
+      "prompt": "A small old house, from the front, home of: the farmer. Night, blue and dark, no light."
+    },
+    {
+      "name": "house-13-on",
+      "file": "assets/img/house-13-on.png",
+      "size": [
+        132,
+        212
+      ],
+      "transparent": true,
+      "prompt": "A small old house, from the front, home of: the farmer. The same house, lit windows, warm colours."
+    },
+    {
+      "name": "house-14-off",
+      "file": "assets/img/house-14-off.png",
+      "size": [
+        132,
+        212
+      ],
+      "transparent": true,
+      "prompt": "A small old house, from the front, home of: the kite maker. Night, blue and dark, no light."
+    },
+    {
+      "name": "house-14-on",
+      "file": "assets/img/house-14-on.png",
+      "size": [
+        132,
+        212
+      ],
+      "transparent": true,
+      "prompt": "A small old house, from the front, home of: the kite maker. The same house, lit windows, warm colours."
+    },
+    {
+      "name": "house-15-off",
+      "file": "assets/img/house-15-off.png",
+      "size": [
+        132,
+        212
+      ],
+      "transparent": true,
+      "prompt": "A small old house, from the front, home of: the theatre. Night, blue and dark, no light."
+    },
+    {
+      "name": "house-15-on",
+      "file": "assets/img/house-15-on.png",
+      "size": [
+        132,
+        212
+      ],
+      "transparent": true,
+      "prompt": "A small old house, from the front, home of: the theatre. The same house, lit windows, warm colours."
+    },
+    {
+      "name": "house-16-off",
+      "file": "assets/img/house-16-off.png",
+      "size": [
+        132,
+        212
+      ],
+      "transparent": true,
+      "prompt": "A small old house, from the front, home of: the old teacher. Night, blue and dark, no light."
+    },
+    {
+      "name": "house-16-on",
+      "file": "assets/img/house-16-on.png",
+      "size": [
+        132,
+        212
+      ],
+      "transparent": true,
+      "prompt": "A small old house, from the front, home of: the old teacher. The same house, lit windows, warm colours."
+    },
+    {
+      "name": "house-17-off",
+      "file": "assets/img/house-17-off.png",
+      "size": [
+        132,
+        212
+      ],
+      "transparent": true,
+      "prompt": "A small old house, from the front, home of: the bell ringer. Night, blue and dark, no light."
+    },
+    {
+      "name": "house-17-on",
+      "file": "assets/img/house-17-on.png",
+      "size": [
+        132,
+        212
+      ],
+      "transparent": true,
+      "prompt": "A small old house, from the front, home of: the bell ringer. The same house, lit windows, warm colours."
+    },
+    {
+      "name": "house-18-off",
+      "file": "assets/img/house-18-off.png",
+      "size": [
+        132,
+        212
+      ],
+      "transparent": true,
+      "prompt": "A small old house, from the front, home of: the post house. Night, blue and dark, no light."
+    },
+    {
+      "name": "house-18-on",
+      "file": "assets/img/house-18-on.png",
+      "size": [
+        132,
+        212
+      ],
+      "transparent": true,
+      "prompt": "A small old house, from the front, home of: the post house. The same house, lit windows, warm colours."
+    },
+    {
+      "name": "house-19-off",
+      "file": "assets/img/house-19-off.png",
+      "size": [
+        132,
+        212
+      ],
+      "transparent": true,
+      "prompt": "A small old house, from the front, home of: the harbour house. Night, blue and dark, no light."
+    },
+    {
+      "name": "house-19-on",
+      "file": "assets/img/house-19-on.png",
+      "size": [
+        132,
+        212
+      ],
+      "transparent": true,
+      "prompt": "A small old house, from the front, home of: the harbour house. The same house, lit windows, warm colours."
+    },
+    {
+      "name": "who-0",
+      "file": "assets/img/who-0.png",
+      "size": [
+        140,
+        190
+      ],
+      "transparent": true,
+      "prompt": "Portrait, head and shoulders, friendly, looking at us: a grandmother with a white bun."
+    },
+    {
+      "name": "who-1",
+      "file": "assets/img/who-1.png",
+      "size": [
+        140,
+        190
+      ],
+      "transparent": true,
+      "prompt": "Portrait, head and shoulders, friendly, looking at us: a woodcutter with headband and beard."
+    },
+    {
+      "name": "who-2",
+      "file": "assets/img/who-2.png",
+      "size": [
+        140,
+        190
+      ],
+      "transparent": true,
+      "prompt": "Portrait, head and shoulders, friendly, looking at us: a washerwoman with a red dotted headscarf."
+    },
+    {
+      "name": "who-3",
+      "file": "assets/img/who-3.png",
+      "size": [
+        140,
+        190
+      ],
+      "transparent": true,
+      "prompt": "Portrait, head and shoulders, friendly, looking at us: a boy in a yellow shirt."
+    },
+    {
+      "name": "who-4",
+      "file": "assets/img/who-4.png",
+      "size": [
+        140,
+        190
+      ],
+      "transparent": true,
+      "prompt": "Portrait, head and shoulders, friendly, looking at us: a miller with a white cap."
+    },
+    {
+      "name": "who-5",
+      "file": "assets/img/who-5.png",
+      "size": [
+        140,
+        190
+      ],
+      "transparent": true,
+      "prompt": "Portrait, head and shoulders, friendly, looking at us: an old bookseller with glasses."
+    },
+    {
+      "name": "who-6",
+      "file": "assets/img/who-6.png",
+      "size": [
+        140,
+        190
+      ],
+      "transparent": true,
+      "prompt": "Portrait, head and shoulders, friendly, looking at us: a monk in orange."
+    },
+    {
+      "name": "who-7",
+      "file": "assets/img/who-7.png",
+      "size": [
+        140,
+        190
+      ],
+      "transparent": true,
+      "prompt": "Portrait, head and shoulders, friendly, looking at us: a carpenter with a leather cap."
+    },
+    {
+      "name": "who-8",
+      "file": "assets/img/who-8.png",
+      "size": [
+        140,
+        190
+      ],
+      "transparent": true,
+      "prompt": "Portrait, head and shoulders, friendly, looking at us: a very old herb woman in a green hood."
+    },
+    {
+      "name": "who-9",
+      "file": "assets/img/who-9.png",
+      "size": [
+        140,
+        190
+      ],
+      "transparent": true,
+      "prompt": "Portrait, head and shoulders, friendly, looking at us: a bridge keeper with a straw hat."
+    },
+    {
+      "name": "who-10",
+      "file": "assets/img/who-10.png",
+      "size": [
+        140,
+        190
+      ],
+      "transparent": true,
+      "prompt": "Portrait, head and shoulders, friendly, looking at us: an old ferryman with a cap."
+    },
+    {
+      "name": "who-11",
+      "file": "assets/img/who-11.png",
+      "size": [
+        140,
+        190
+      ],
+      "transparent": true,
+      "prompt": "Portrait, head and shoulders, friendly, looking at us: a red-haired smith with a headband."
+    },
+    {
+      "name": "who-12",
+      "file": "assets/img/who-12.png",
+      "size": [
+        140,
+        190
+      ],
+      "transparent": true,
+      "prompt": "Portrait, head and shoulders, friendly, looking at us: a charcoal burner in a grey headscarf."
+    },
+    {
+      "name": "who-13",
+      "file": "assets/img/who-13.png",
+      "size": [
+        140,
+        190
+      ],
+      "transparent": true,
+      "prompt": "Portrait, head and shoulders, friendly, looking at us: a farmer with a straw hat."
+    },
+    {
+      "name": "who-14",
+      "file": "assets/img/who-14.png",
+      "size": [
+        140,
+        190
+      ],
+      "transparent": true,
+      "prompt": "Portrait, head and shoulders, friendly, looking at us: a young kite maker with long hair."
+    },
+    {
+      "name": "who-15",
+      "file": "assets/img/who-15.png",
+      "size": [
+        140,
+        190
+      ],
+      "transparent": true,
+      "prompt": "Portrait, head and shoulders, friendly, looking at us: an actress with dark curls."
+    },
+    {
+      "name": "who-16",
+      "file": "assets/img/who-16.png",
+      "size": [
+        140,
+        190
+      ],
+      "transparent": true,
+      "prompt": "Portrait, head and shoulders, friendly, looking at us: an old teacher with glasses."
+    },
+    {
+      "name": "who-17",
+      "file": "assets/img/who-17.png",
+      "size": [
+        140,
+        190
+      ],
+      "transparent": true,
+      "prompt": "Portrait, head and shoulders, friendly, looking at us: a bell ringer with beard and glasses."
+    },
+    {
+      "name": "who-18",
+      "file": "assets/img/who-18.png",
+      "size": [
+        140,
+        190
+      ],
+      "transparent": true,
+      "prompt": "Portrait, head and shoulders, friendly, looking at us: a young letter carrier."
+    },
+    {
+      "name": "who-19",
+      "file": "assets/img/who-19.png",
+      "size": [
+        140,
+        190
+      ],
+      "transparent": true,
+      "prompt": "Portrait, head and shoulders, friendly, looking at us: an old boatman with a white beard."
+    },
+    {
+      "name": "pause",
+      "file": "assets/img/pause.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 24 pixels: two upright bars."
+    },
+    {
+      "name": "back",
+      "file": "assets/img/back.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 24 pixels: an arrow to the left."
+    },
+    {
+      "name": "oilcan",
+      "file": "assets/img/oilcan.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 24 pixels: a small oil jar with a golden body."
+    },
+    {
+      "name": "lock",
+      "file": "assets/img/lock.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 24 pixels: a closed padlock."
+    },
+    {
+      "name": "seal",
+      "file": "assets/img/seal.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 24 pixels: a round red seal with a flame."
+    },
+    {
+      "name": "noseal",
+      "file": "assets/img/noseal.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 24 pixels: the empty outline of the same seal."
+    },
+    {
+      "name": "heart",
+      "file": "assets/img/heart.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 24 pixels: a small flame."
+    },
+    {
+      "name": "wick",
+      "file": "assets/img/wick.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 24 pixels: a burning wick of three strands."
+    },
+    {
+      "name": "warm",
+      "file": "assets/img/warm.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 24 pixels: three waves of rising warmth."
+    },
+    {
+      "name": "oil",
+      "file": "assets/img/oil.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 24 pixels: an umbrella of oiled paper with two drops."
+    },
+    {
+      "name": "clock",
+      "file": "assets/img/clock.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 24 pixels: a round clock."
+    },
+    {
+      "name": "moon",
+      "file": "assets/img/moon.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 24 pixels: a crescent moon."
+    },
+    {
+      "name": "hand",
+      "file": "assets/img/hand.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 24 pixels: an open hand with one pointing finger."
+    },
+    {
+      "name": "plate-main",
+      "file": "assets/img/plate-main.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Burnt orange plate, a fine scratched light line along the edge, some hatching in the corners. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-side",
+      "file": "assets/img/plate-side.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Blue plate, a fine scratched light line along the edge, some hatching in the corners. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-paper",
+      "file": "assets/img/plate-paper.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Very dark blue plate, a fine scratched light line along the edge, some hatching in the corners. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-lit",
+      "file": "assets/img/plate-lit.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Golden brown plate, a fine scratched light line along the edge, some hatching in the corners. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-slot",
+      "file": "assets/img/plate-slot.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Dark blue plate, a fine scratched light line along the edge, some hatching in the corners. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-grey",
+      "file": "assets/img/plate-grey.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Dull dark blue plate, a fine scratched light line along the edge, some hatching in the corners. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-strip",
+      "file": "assets/img/plate-strip.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Nearly black blue plate, a fine scratched light line along the edge, some hatching in the corners. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-light",
+      "file": "assets/img/plate-light.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Cream plate, a fine scratched light line along the edge, some hatching in the corners. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-focus",
+      "file": "assets/img/plate-focus.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Only a golden frame, empty and transparent inside plate, a fine scratched light line along the edge, some hatching in the corners. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    }
+  ]
+}

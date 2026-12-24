@@ -1,0 +1,192 @@
+{
+  "title": "One Spark, Wet Night",
+  "zh": "一粒火星过雨夜",
+  "game": "A living spark crosses a wet town by night. Whatever it sits on burns away; it waits to grow warm and bright, leaps to the next thing, and lights twenty lamps.",
+  "player": "Anybody from eight up, on a phone or a computer, two minutes at a time.",
+  "mood": "Rain that never stops, and one small warm thing in it. Calm with a little haste. Never frightening.",
+  "music": [
+    {
+      "name": "night",
+      "seconds": 44,
+      "what": "One loop: a few plucked notes, three in a bar, with long gaps through which the rain is heard. On the way it stands far back. No seam.",
+      "zh": "雨夜里几下拨弦，留很多空"
+    }
+  ],
+  "effects": [
+    {
+      "name": "rain",
+      "seconds": 7,
+      "often": "always",
+      "what": "Steady rain without a seam, must loop exactly. The game makes it quieter and duller under a roof.",
+      "zh": "一直下的雨"
+    },
+    {
+      "name": "tap",
+      "seconds": 0.1,
+      "often": "on every button",
+      "what": "A small wooden tick.",
+      "zh": "按钮"
+    },
+    {
+      "name": "move",
+      "seconds": 0.06,
+      "often": "many times in a row",
+      "what": "The mark moves to another thing.",
+      "zh": "换一样"
+    },
+    {
+      "name": "no",
+      "seconds": 0.3,
+      "often": "now and then",
+      "what": "Not possible. Kind.",
+      "zh": "不行"
+    },
+    {
+      "name": "leap",
+      "seconds": 0.28,
+      "often": "every three seconds",
+      "what": "The spark lets go and flies.",
+      "zh": "跳"
+    },
+    {
+      "name": "roll",
+      "seconds": 0.5,
+      "often": "now and then",
+      "what": "It landed beside the thing and rolls to it.",
+      "zh": "落偏了，滚过去"
+    },
+    {
+      "name": "drip",
+      "seconds": 0.4,
+      "often": "often",
+      "what": "A drop from the eaves hits something.",
+      "zh": "屋檐滴水"
+    },
+    {
+      "name": "hiss",
+      "seconds": 1,
+      "often": "seldom",
+      "what": "A drop hits the spark. It hurts a little.",
+      "zh": "嗤，被水滴打到"
+    },
+    {
+      "name": "cold",
+      "seconds": 0.8,
+      "often": "now and then",
+      "what": "Nearly cold, a low small warning.",
+      "zh": "快凉了"
+    },
+    {
+      "name": "out",
+      "seconds": 1.6,
+      "often": "now and then",
+      "what": "Out. Just smoke. Not sad.",
+      "zh": "只剩一缕烟"
+    },
+    {
+      "name": "lit",
+      "seconds": 2.6,
+      "often": "once every two minutes",
+      "what": "A lamp catches and the whole place gets its colours.",
+      "zh": "灯亮了"
+    },
+    {
+      "name": "chair",
+      "seconds": 0.7,
+      "often": "once every two minutes",
+      "what": "Behind the window somebody moves a chair.",
+      "zh": "屋里有人挪椅子"
+    },
+    {
+      "name": "oil",
+      "seconds": 0.7,
+      "often": "once every two minutes",
+      "what": "Lamp oil is poured.",
+      "zh": "倒灯油"
+    },
+    {
+      "name": "seal",
+      "seconds": 0.7,
+      "often": "seldom",
+      "what": "The seal for a warm arrival.",
+      "zh": "盖章"
+    },
+    {
+      "name": "end",
+      "seconds": 5,
+      "often": "once in the whole game",
+      "what": "The last lamp, the ship finds the harbour.",
+      "zh": "最后一盏灯"
+    },
+    {
+      "name": "on-paper",
+      "seconds": 0.5,
+      "often": "very often",
+      "what": "The ten must be told apart with closed eyes. Paper: gone in one breath.",
+      "zh": "呼，纸团"
+    },
+    {
+      "name": "on-match",
+      "seconds": 0.6,
+      "often": "often",
+      "what": "A match is struck.",
+      "zh": "嚓，火柴"
+    },
+    {
+      "name": "on-hay",
+      "seconds": 0.55,
+      "often": "very often",
+      "what": "Hay, a dry rush.",
+      "zh": "干草"
+    },
+    {
+      "name": "on-chips",
+      "seconds": 0.5,
+      "often": "very often",
+      "what": "Wood shavings, light crackling.",
+      "zh": "木屑"
+    },
+    {
+      "name": "on-cloth",
+      "seconds": 0.6,
+      "often": "very often",
+      "what": "A rag, dull and soft.",
+      "zh": "旧布"
+    },
+    {
+      "name": "on-cone",
+      "seconds": 0.6,
+      "often": "very often",
+      "what": "A pine cone, two scales snap.",
+      "zh": "松果"
+    },
+    {
+      "name": "on-damp",
+      "seconds": 0.7,
+      "often": "often",
+      "what": "A wet log hisses and does not want to.",
+      "zh": "湿柴"
+    },
+    {
+      "name": "on-resin",
+      "seconds": 0.8,
+      "often": "often",
+      "what": "Resin crackles loudly and gladly.",
+      "zh": "噼啪，松脂"
+    },
+    {
+      "name": "on-candle",
+      "seconds": 0.4,
+      "often": "often",
+      "what": "A candle end, one small soft puff.",
+      "zh": "蜡烛头"
+    },
+    {
+      "name": "on-coal",
+      "seconds": 0.7,
+      "often": "often",
+      "what": "Charcoal: almost nothing. The world becomes quiet.",
+      "zh": "炭，几乎没有声音"
+    }
+  ]
+}

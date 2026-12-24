@@ -1,0 +1,143 @@
+{
+  "en": {
+    "goal": "Leap from thing to thing through the rain and light the lamp at the end of the way.",
+    "steps": [
+      "Whatever you sit on burns away. The ring around you shows how much is left.",
+      "While you sit you grow warm and bright. The brighter you are, the further you leap; everything with a dashed ring is within reach.",
+      "Every metre through the rain costs warmth. From board to board it costs only a third.",
+      "When the warmth is gone, or the thing under you, you go out. There is one more spark in the stove, and the things lie differently the next time.",
+      "Lamp oil buys a better wick, warmer hands and oiled paper in the tinder box."
+    ],
+    "controls": [
+      {
+        "input": "Hold a finger or the mouse on the next thing",
+        "does": "Aim"
+      },
+      {
+        "input": "Let go",
+        "does": "Leap"
+      },
+      {
+        "input": "Let go on the spark itself",
+        "does": "Do not leap"
+      },
+      {
+        "input": "Arrow keys or W, A, S, D",
+        "does": "Choose the next thing"
+      },
+      {
+        "input": "Space, Z or Enter",
+        "does": "Leap"
+      },
+      {
+        "input": "Esc or P",
+        "does": "A short break"
+      },
+      {
+        "input": "Gamepad stick, A, B, Start",
+        "does": "The same with a gamepad"
+      }
+    ],
+    "tips": [
+      "Rings before drops: a pale ring appears on a thing just before a drop falls on it.",
+      "Resin is bright, charcoal lasts. Warm up on charcoal, leap from resin.",
+      "Leaping off at the very last moment still counts.",
+      "The seal is for those whose warmth never fell below the notch. It gets easier with a better wick.",
+      "A side way under the boards is often cheaper than the straight one."
+    ]
+  },
+  "ja": {
+    "goal": "ものからものへ跳びうつり、雨の中をぬけて、道の終わりの灯りをともします。",
+    "steps": [
+      "乗ったものは燃えていきます。まわりの輪が、残りの量です。",
+      "座っているあいだに、暖まって明るくなります。明るいほど遠くへ跳べます。点線の輪がついたものには、もう届きます。",
+      "雨の中を跳ぶと、距離のぶんだけ熱が減ります。板から板へなら、三割ですみます。",
+      "熱がなくなるか、足もとが燃えつきると、消えます。かまどには、もうひとつぶ。次は、ものの置き場所も変わります。",
+      "灯りの油は、火口箱で、灯芯、ぬくもり、油紙にかえられます。"
+    ],
+    "controls": [
+      {
+        "input": "次のものを指やマウスで押さえる",
+        "does": "ねらう"
+      },
+      {
+        "input": "はなす",
+        "does": "跳ぶ"
+      },
+      {
+        "input": "自分の上ではなす",
+        "does": "やめる"
+      },
+      {
+        "input": "矢印キー、W・A・S・D",
+        "does": "次のものを選ぶ"
+      },
+      {
+        "input": "スペース、Z、Enter",
+        "does": "跳ぶ"
+      },
+      {
+        "input": "Esc、P",
+        "does": "軒の下で休む"
+      },
+      {
+        "input": "ゲームパッドのスティック、A、B、Start",
+        "does": "ゲームパッドでも同じ"
+      }
+    ],
+    "tips": [
+      "しずくが落ちるすこし前に、淡い輪が見えます。",
+      "松やには明るく、炭は長もち。炭で暖まって、松やにから跳びましょう。",
+      "燃えつきるぎりぎりに跳んでも、間に合います。",
+      "印は、熱が線より下がらなかった人に。灯芯をよくすると楽になります。",
+      "まっすぐより、板づたいの回り道のほうが、得なことも。"
+    ]
+  },
+  "zh": {
+    "goal": "从一样东西跳到另一样，穿过雨，把路尽头那盏灯点亮。",
+    "steps": [
+      "站在哪儿，哪儿就在烧。身边那一圈，是脚下还剩多少。",
+      "待着会变暖、变亮，越亮跳得越远。有虚线圈的东西，现在就够得着。",
+      "在雨里跳，跳多远就掉多少热。从木板跳到木板，只掉三成。",
+      "热没了，或者脚下烧完了，就灭了。灶里还有一粒，下一回东西摆的地方会不一样。",
+      "灯油可以在火绒盒里换火芯、暖身和油纸。"
+    ],
+    "controls": [
+      {
+        "input": "手指或鼠标按住下一样东西",
+        "does": "瞄准"
+      },
+      {
+        "input": "松手",
+        "does": "跳"
+      },
+      {
+        "input": "在自己身上松手",
+        "does": "不跳了"
+      },
+      {
+        "input": "方向键，W、A、S、D",
+        "does": "挑下一样东西"
+      },
+      {
+        "input": "空格、Z、回车",
+        "does": "跳"
+      },
+      {
+        "input": "Esc、P",
+        "does": "屋檐下歇歇"
+      },
+      {
+        "input": "手柄摇杆、A、B、Start",
+        "does": "手柄上一样"
+      }
+    ],
+    "tips": [
+      "水滴落下之前，那样东西上会先出现一个淡淡的圈。",
+      "松脂亮，炭耐烧。在炭上暖够了，从松脂上跳。",
+      "烧到最后一下才跳，也来得及。",
+      "章给热一直没低过刻痕的人。火芯换好了，会容易些。",
+      "沿着木板绕一点路，常常比直走划算。"
+    ]
+  }
+}
