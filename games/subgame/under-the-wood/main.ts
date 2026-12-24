@@ -14,8 +14,8 @@ function titleScene(ctx: Ctx): void {
   const { s, L, t } = maker(ctx), k = kept(ctx);
   clear(ctx, 'title'); ctx.audio.music(null, { fade: 1 }); s.pic('title', 0, 0, 0);
   const lines = t(W.title).split('\n'), size = [88, 118, 128][L];
-  // The name lies in the earth between grass and net, and is scratched out letter by letter.
-  lines.forEach((x, i) => { const a = s.print(0, 216 - i * size * 1.12, x, size, i ? GOLD : CREAM, 5, 680, '#1c110e'); a.alpha = 0; void s.run(0.7, (q) => { a.alpha = easeOut(q); }, 0.1 + i * 0.35); });
+  // The name lies in the earth between grass and net, and is there at once, and only brightens.
+  lines.forEach((x, i) => { const a = s.print(0, 216 - i * size * 1.12, x, size, i ? GOLD : CREAM, 5, 680, '#1c110e'); a.alpha = 0.6; void s.run(0.4, (q) => { a.alpha = 0.6 + 0.4 * easeOut(q); }, i * 0.12); });
   s.plate('name', 0, -458, 640, 108, 5); s.text(0, -458, t(W.intro), 28, CREAM, 6, { width: 600, max: 3 });
   s.button(0, -572, 440, 104, t(k?.ended ? W.listen : k ? W.goOn : W.start), 6, 'start', () => { if (!kept(ctx)) keep(ctx, fresh(1 + Math.floor(ctx.random.next() * 1e6))); ctx.goto('wood'); }, { look: 'primary', size: 46, first: true });
   if (k && k.letters > 0) s.button(288, -572, 96, 104, '', 6, 'letters', () => ctx.goto('letters'), { icon: 'letter' });
