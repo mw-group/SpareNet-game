@@ -98,11 +98,13 @@ export function startWorker(o: WorkerOptions) {
     }
     if (earlier) {
       // The notes of the part that is done again, and of all after it, are taken away: the board shows them anew.
-      const start = from === 'assets'
-        ? await db.get(`select id + 1 as id from job_events where job_id = ? and step = 'art' and code = 'listed' order by id limit 1`, job.id)
-        : await db.get(`select id from job_events where job_id = ? and step = ? order by id limit 1`, job.id, from);
-      if (from === 'plan') await db.run(`delete from job_events where job_id = ? and step != 'flow'`, job.id);
-      else if (start) await db.run(`delete from job_events where job_id = ? and step != 'flow' and id >= ?`, job.id, Number(start.id));
+      // The pictures and sounds are noted under the art step, after the note that lists them. They and the program
+      // are made side by side, so each side's notes go by its own step and not by their order.
+      const listed = Number((await db.get(`select id from job_events where job_id = ? and step = 'art' and code = 'listed' order by id limit 1`, job.id))?.id ?? 0);
+      const codeStands = from === 'assets' && file<string[]>('done.json', []).includes('code');
+      const gone = from === 'plan' ? `step != 'flow'` : from === 'art' ? `step in ('art', 'code', 'build')`
+        : from === 'assets' ? `((step = 'art' and id > ${listed}) or step in (${codeStands ? `'build'` : `'code', 'build'`}))` : from === 'code' ? `step in ('code', 'build')` : `step = 'build'`;
+      await db.run(`delete from job_events where job_id = ? and step != 'flow' and ${gone}`, job.id);
       await db.run(`delete from job_events where job_id = ? and code in ('failed', 'wait', 'summary')`, job.id);
       log(`job ${job.id} (generate ${job.game_id}) goes on at: ${from}`);
     }

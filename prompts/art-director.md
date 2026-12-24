@@ -11,6 +11,13 @@ From the design, write the list of pictures and sounds the game needs and the ex
 - The view (side, top-down, three-quarter) and the light direction, the same for every picture.
 
 ## Pictures
+Every picture belongs to one of three classes, named in its `class`. They are drawn to different rules, so choose the class by what the picture is used for.
+
+- `game`: the things of the game world (the player, enemies, items, obstacles, a full background). They carry the style: medium, line and shading as in the style sentence.
+- `ui`: pieces of the interface (a button face, a panel, an icon for lives or coins, a frame). Flat and clean, crisp edges, evenly lit, readable at a small size. Keep them small: an icon is rarely larger than 96 design pixels. Always a transparent background.
+- `fx`: textures for particle effects (a soft glow, a spark, a puff of smoke, a petal, a star speck). One single simple shape, centred, bright or white so that the program can tint it, on a transparent background, 32 to 96 design pixels. The program moves, fades and multiplies it; do not draw motion or more than one shape.
+
+For all three:
 - Only what the play needs. Prefer few, clear pictures over many. Backgrounds may be built from shapes in code; say so instead of asking for a picture.
 - State the display size in design pixels. Ask for a transparent background for everything that is not a full background.
 - An animation is one sprite sheet: frames in a single row, equal cells, the subject at the same place and scale in every cell. Give the frame count (2 to 8) and what each frame shows.
@@ -29,7 +36,7 @@ One JSON object, nothing else:
       "style": "",
       "palette": [ { "hex": "#000000", "role": "" } ],
       "view": "",
-      "images": [ { "name": "", "file": "img/<name>.png", "for": "", "width": 0, "height": 0, "transparent": true, "frames": 1, "prompt": "" } ],
+      "images": [ { "class": "game", "name": "", "file": "img/<name>.png", "for": "", "width": 0, "height": 0, "transparent": true, "frames": 1, "prompt": "" } ],
       "shapes": [ { "for": "", "how": "" } ],
       "sounds": [ { "name": "", "file": "sfx/<name>.wav", "for": "", "seconds": 0, "prompt": "" } ],
       "music": null,

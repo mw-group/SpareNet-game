@@ -92,7 +92,7 @@ test('a Japanese sentence gives the game its Japanese title; pictures are drawn 
   await w.call('POST', '/api/admin/settings', { values: { gen_pictures: 'on' } }, w.admin);
   const made = await w.make('かごで星をあつめるゲーム');
   assert.equal((await w.job(made.job)).job.status, 'done');
-  assert.equal(w.models.calls.filter((c) => c.step === 'image').length, 2);
+  assert.equal(w.models.calls.filter((c) => c.step === 'image').length, 4);
   assert.deepEqual([...readFileSync(join(w.studio, made.id, 'assets', 'img', 'star.png')).subarray(0, 4)], [137, 80, 78, 71]);
   assert.equal((await w.db.get(`select title from games where id = ?`, made.id))!.title, 'ほしあつめ（テスト）');
 });
@@ -335,7 +335,8 @@ test('with "all by itself" off every step waits for the creator; a step that was
   let w = await world();
   const made = await w.call('POST', '/api/studio/games', { idea: 'Catch falling stars with a basket', category: 'arcade', orientation: 'portrait', auto: false }, w.creator);
   const board = async () => (await w.call('GET', `/api/studio/games/${made.body.id}/board`, undefined, w.creator)).body;
-  for (const part of ['art', 'assets', 'code', 'build']) {
+  // Three stops: the pictures, the sounds and the program are made side by side and start together.
+  for (const part of ['art', 'assets', 'build']) {
     assert.equal(await w.worker.once(), true);
     const b = await board();
     assert.equal(b.flow.wait, part);
@@ -404,4 +405,51 @@ test('one step is made again with the creator\'s words; the steps after it are o
   assert.ok(added > 0);
   assert.equal(existsSync(join(w.studio, '.versions', made.id, 'v2', 'main.ts')), true);
   assert.equal((await w.db.all(`select 1 as x from credit_ledger where ref = ?`, `job:${made.job}`)).length, 2);
+});
+
+test('pictures, sounds and the program are made side by side; a picture that fails gets a stand-in and the game still builds', async () => {
+  const seen: string[] = [];
+  const w = await world({ noPicture: (prompt) => prompt.includes('star'), answer: (step, _round, user) => { if (step === 'programmer') seen.push(user); return undefined; } });
+  await w.call('POST', '/api/admin/settings', { values: { gen_pictures: 'on' } }, w.admin);
+  const made = await w.make();
+  const r = await w.job(made.job);
+  assert.equal(r.job.status, 'done');
+  // The program was asked for before the pictures were there: it is told of the files by the art list.
+  const order = w.models.calls.map((c) => c.step);
+  assert.ok(order.indexOf('programmer') < order.lastIndexOf('image'), order.join(' '));
+  assert.match(seen[0], /"file": "img\/star\.png"/);
+  assert.match(seen[0], /"class": "fx"/);
+  assert.equal(/placeholder/.test(seen[0]), false);
+  // The three classes, each drawn to its own rule.
+  const asked = (await w.db.all(`select body from prompts where job_id = ? and step = 'image' order by id`, made.job)).map((p) => String(p.body));
+  assert.equal(asked.filter((b) => /Interface element/.test(b)).length, 1);
+  assert.equal(asked.filter((b) => /Particle texture/.test(b)).length, 1);
+  // The star could not be drawn: a stand-in is in its place and marked.
+  const b = (await w.call('GET', `/api/studio/games/${made.id}/board`, undefined, w.creator)).body;
+  assert.deepEqual(b.assets.filter((a: any) => a.placeholder).map((a: any) => a.name), ['star']);
+  assert.deepEqual(b.art.images.map((i: any) => i.class), ['game', 'game', 'ui', 'fx']);
+  assert.deepEqual([...readFileSync(join(w.studio, made.id, 'assets', 'img', 'star.png')).subarray(0, 4)], [137, 80, 78, 71]);
+  assert.equal(r.events.some((e) => e.step === 'art' && e.code === 'image_failed'), true);
+  assert.equal(r.events.filter((e) => (e.step === 'art' && e.code === 'made') || (e.step === 'code' && e.code === 'done')).length, 2);
+});
+
+test('when the sounds fail and the program was finished, the next try makes the pictures and sounds only', async () => {
+  let bad = true;
+  const w = await world({ answer: (step) => (bad && step === 'sound' ? 'not an answer' : undefined) });
+  const made = await w.make();
+  assert.equal((await w.job(made.job)).job.status, 'failed');
+  assert.equal(w.models.calls.filter((c) => c.step === 'programmer').length, 1);
+  let b = (await w.call('GET', `/api/studio/games/${made.id}/board`, undefined, w.creator)).body;
+  assert.equal(b.jobs[0].events.some((e: any) => e.step === 'code' && e.code === 'done'), true);
+  bad = false;
+  const calls = w.models.calls.length;
+  assert.equal((await w.call('POST', `/api/studio/games/${made.id}/retry`, {}, w.creator)).status, 200);
+  assert.equal(await w.worker.once(), true);
+  b = (await w.call('GET', `/api/studio/games/${made.id}/board`, undefined, w.creator)).body;
+  assert.equal(b.jobs[0].status, 'done');
+  const later = w.models.calls.slice(calls).map((c) => c.step);
+  assert.equal(later.includes('sound'), true);
+  assert.equal(later.some((s) => s === 'programmer' || s === 'planner' || s === 'art'), false);
+  // The program's notes of the first try are still on the board.
+  assert.equal(b.jobs[0].events.filter((e: any) => e.step === 'code' && e.code === 'done').length, 1);
 });

@@ -2,30 +2,16 @@
 // The whole path from a sentence to a built game can be tried with them without spending anything.
 // Used by gen/test.ts and by the worker when GEN_MODELS=fake.
 
-import { deflateSync } from 'node:zlib';
 import type { Models } from './models.ts';
+import { png } from './png.ts';
 
 const FENCE = '`'.repeat(3);
 
 /** A plain PNG of one colour with a darker border. */
-export function flatPng(width: number, height: number, rgba: [number, number, number, number]): Uint8Array {
-  const row = 1 + width * 4, raw = Buffer.alloc(row * height);
-  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
-    const edge = x < 4 || y < 4 || x >= width - 4 || y >= height - 4, at = y * row + 1 + x * 4;
-    for (let c = 0; c < 3; c++) raw[at + c] = edge ? rgba[c] >> 1 : rgba[c];
-    raw[at + 3] = rgba[3];
-  }
-  const table = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
-  const crc = (b: Buffer) => { let c = 0xffffffff; for (const v of b) c = table[(c ^ v) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
-  const chunk = (type: string, data: Buffer) => {
-    const head = Buffer.alloc(8), body = Buffer.concat([Buffer.from(type, 'latin1'), data]), tail = Buffer.alloc(4);
-    head.writeUInt32BE(data.length, 0); head.write(type, 4, 'latin1'); tail.writeUInt32BE(crc(body), 0);
-    return Buffer.concat([head.subarray(0, 4), body, tail]);
-  };
-  const ihdr = Buffer.alloc(13);
-  ihdr.writeUInt32BE(width, 0); ihdr.writeUInt32BE(height, 4); ihdr[8] = 8; ihdr[9] = 6;
-  return new Uint8Array(Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ihdr), chunk('IDAT', deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]));
-}
+export const flatPng = (width: number, height: number, rgba: [number, number, number, number]): Uint8Array => png(width, height, (x, y) => {
+  const edge = x < 4 || y < 4 || x >= width - 4 || y >= height - 4;
+  return [edge ? rgba[0] >> 1 : rgba[0], edge ? rgba[1] >> 1 : rgba[1], edge ? rgba[2] >> 1 : rgba[2], rgba[3]];
+});
 
 const plan = (orientation: string) => ({
   title: { en: 'Star Catcher (test)', ja: 'ほしあつめ（テスト）', zh: '接星星（测试）' },
@@ -40,7 +26,9 @@ const art = (pictures: boolean) => ({
   style: 'Soft clay figures, flat light.', palette: [{ hex: '#1b2540', role: 'background' }, { hex: '#ffd24a', role: 'reward' }], view: 'side',
   images: pictures ? [
     { name: 'basket', file: 'img/basket.png', for: 'the player', width: 120, height: 80, transparent: true, frames: 1, prompt: 'A woven basket. Soft clay figures, flat light. Only this object, no people, no scenery, no text.' },
-    { name: 'star', file: 'img/star.png', for: 'the reward', width: 48, height: 48, transparent: true, frames: 1, prompt: 'A five-point star. Soft clay figures, flat light. Only this object, no people, no scenery, no text.' },
+    { class: 'game', name: 'star', file: 'img/star.png', for: 'the reward', width: 48, height: 48, transparent: true, frames: 1, prompt: 'A five-point star. Soft clay figures, flat light. Only this object, no people, no scenery, no text.' },
+    { class: 'ui', name: 'heart', file: 'img/heart.png', for: 'one life in the corner', width: 40, height: 40, transparent: true, frames: 1, prompt: 'A small heart icon. Soft clay figures, flat light. Only this object, no people, no scenery, no text.' },
+    { class: 'fx', name: 'spark', file: 'img/spark.png', for: 'particles when a star is caught', width: 32, height: 32, transparent: true, frames: 1, prompt: 'A soft round glow. Soft clay figures, flat light. Only this object, no people, no scenery, no text.' },
   ] : [],
   shapes: [{ for: 'background', how: 'one dark blue rectangle' }],
   sounds: [{ name: 'catch', file: 'sfx/catch.wav', for: 'a star lands in the basket', seconds: 0.3, prompt: 'A small bright reward, heard every second or two.' }],
@@ -76,6 +64,8 @@ export interface FakeOptions {
   textMicro?: number;
   imageMicro?: number;
   pictures?: boolean;
+  /** Pictures whose request this says yes to cannot be drawn. */
+  noPicture?: (prompt: string) => boolean;
 }
 
 export function fakeModels(o: FakeOptions = {}): Models & { calls: { step: string; model: string }[] } {
@@ -108,6 +98,7 @@ export function fakeModels(o: FakeOptions = {}): Models & { calls: { step: strin
     ...(o.pictures === false ? {} : {
       async image(req) {
         calls.push({ step: 'image', model: req.model });
+        if (o.noPicture?.(req.prompt)) throw new Error('the picture service gave nothing');
         return { png: flatPng(64, 64, req.prompt.includes('star') ? [255, 210, 74, 255] : [200, 140, 80, 255]), costMicro: o.imageMicro ?? 40_000 };
       },
     }),

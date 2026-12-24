@@ -7,6 +7,7 @@ import { spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { Declined, type Models, type Turn } from './models.ts';
+import { png } from './png.ts';
 import { IMAGE_CEILING_MICRO, textCeilingMicro } from './prices.ts';
 import { CATEGORIES, prompts } from './prompts.ts';
 import { effectWav, tuneWav, type Effect, type Tune } from './synth.ts';
@@ -51,19 +52,34 @@ export interface Plan {
   title: Texts; blurb: Texts; category: string; orientation: 'landscape' | 'portrait';
   design: { width: number; height: number }; modules: string[]; notes?: string; [more: string]: unknown;
 }
-interface ImageAsk { name: string; file: string; for: string; width: number; height: number; transparent: boolean; frames: number; prompt: string }
+/** What a picture is for: a thing of the game world, a piece of the interface, or a texture for particle effects. */
+export type ImageClass = 'game' | 'ui' | 'fx';
+interface ImageAsk { class: ImageClass; name: string; file: string; for: string; width: number; height: number; transparent: boolean; frames: number; prompt: string }
 interface SoundAsk { name: string; file: string; for: string; seconds: number; prompt: string }
 interface Art { style: string; palette: unknown[]; view: string; images: ImageAsk[]; shapes: unknown[]; sounds: SoundAsk[]; music: (SoundAsk & { tempo?: unknown }) | null; notes?: string }
 /** A file that exists in the game's assets folder, as the programmer is told about it. */
-export interface Asset { kind: 'image' | 'sound' | 'music'; name: string; file: string; for: string; width?: number; height?: number; seconds?: number }
+export interface Asset {
+  kind: 'image' | 'sound' | 'music'; name: string; file: string; for: string; width?: number; height?: number; seconds?: number;
+  class?: ImageClass;
+  /** The real one could not be made: a plain stand-in is in its place so that the game still builds. */
+  placeholder?: boolean;
+}
 export interface Review { verdict: 'pass' | 'reject' | 'unsure'; findings: unknown[]; note: Texts }
 /** An earlier take of a picture or sound, set aside when it was made again: `file` is its place under the game's old/ folder. */
 export interface Old { kind: Asset['kind']; name: string; k: number; prompt: string; file: string }
 export interface Outcome { plan: Plan; assets: Asset[]; review: Review | null; changed: boolean; summary: Texts | null }
 
 const FENCE = '`'.repeat(3);
-const MAX_PICTURES = 8, MAX_SOUNDS = 8, FIX_ROUNDS = 2, REPAIR_ROUNDS = 2;
+const MAX_SOUNDS = 8, FIX_ROUNDS = 2, REPAIR_ROUNDS = 2;
 const NAME = /^[a-z0-9][a-z0-9-]{0,39}$/;
+/** The most pictures of each class one game gets. */
+export const MAX_OF_CLASS: Record<ImageClass, number> = { game: 8, ui: 6, fx: 4 };
+/** What every request of a class ends with, whatever the art director wrote: the classes are drawn to different rules. */
+const CLASS_RULE: Record<ImageClass, string> = {
+  game: '',
+  ui: ' Interface element: flat and clean, crisp edges, readable at a small size, evenly lit, no scenery, no text.',
+  fx: ' Particle texture: one single soft shape, centred, bright, on a fully transparent background, no outline, no scenery, no text.',
+};
 /** The longest answer each step may give, in tokens (thinking included). It bounds what one call can cost. */
 // The upper length of one answer. The model's thinking counts into it, so it is far above what the answer itself
 // needs: at 8000 the art list of the first real runs was cut off before its JSON was complete.
@@ -176,8 +192,11 @@ const fileList = (v: unknown) => list<{ path: string; content: string }>(v).filt
 /** How a game in this folder writes the path to the engine API. */
 const apiPath = (io: Io) => relative(io.dir, join(io.root, 'engine', 'api')).replace(/\\/g, '/');
 
-/** Faults a build would reject, as text a model can act on. Empty when the game is fine. */
-export function check(io: Io): string {
+/**
+ * Faults a build would reject, as text a model can act on. Empty when the game is fine. `expected` names the asset
+ * files that count as there: the ones of the art list, while they are still being made beside the program.
+ */
+export function check(io: Io, expected?: string[]): string {
   const files = sources(io.dir), faults: string[] = [];
   for (const [path, code] of files) {
     for (const m of code.matchAll(/(?:from|import)\s+['"]([^'"]+)['"]/g)) {
@@ -190,7 +209,7 @@ export function check(io: Io): string {
     const used = BANNED.filter((w) => new RegExp('(?<![.\\w\'"])' + w.replace('.', '\\.') + '\\b(?!\\s*[:?])').test(code.replace(/\/\/.*|\/\*[\s\S]*?\*\//g, '')));
     if (used.length) faults.push(`${path}: forbidden globals used: ${used.join(', ')}. Time, randomness and storage come from ctx.`);
     for (const m of code.matchAll(/['"]((?:img|sfx|music)\/[\w./-]+\.(?:png|wav))['"]/g)) {
-      if (!existsSync(join(io.dir, 'assets', m[1]))) faults.push(`${path}: the asset file "${m[1]}" does not exist. Use only files of the asset list, or draw with shapes.`);
+      if (expected ? !expected.includes(m[1]) : !existsSync(join(io.dir, 'assets', m[1]))) faults.push(`${path}: the asset file "${m[1]}" does not exist. Use only files of the asset list, or draw with shapes.`);
     }
   }
   if (faults.length) return faults.join('\n');
@@ -207,30 +226,44 @@ export function check(io: Io): string {
 
 // ───── pictures and sounds ─────
 
+/** What stands in for a picture that could not be made: one flat, half see-through grey. */
+const standIn = (width: number, height: number) => png(width, height, () => [138, 143, 152, 150]);
+/** A short silent sound: what stands in for a sound that could not be made. */
+function silentWav(seconds = 0.2): Uint8Array {
+  const n = Math.round(44100 * seconds), out = Buffer.alloc(44 + n * 2);
+  out.write('RIFF', 0); out.writeUInt32LE(36 + n * 2, 4); out.write('WAVEfmt ', 8); out.writeUInt32LE(16, 16); out.writeUInt16LE(1, 20); out.writeUInt16LE(1, 22);
+  out.writeUInt32LE(44100, 24); out.writeUInt32LE(88200, 28); out.writeUInt16LE(2, 32); out.writeUInt16LE(16, 34); out.write('data', 36); out.writeUInt32LE(n * 2, 40);
+  return new Uint8Array(out);
+}
+
 async function pictures(io: Io, asks: ImageAsk[], step: StepId): Promise<Asset[]> {
   const made: Asset[] = [];
   const image = io.models.image;
   if (!image || asks.length === 0) return made;
   let next = 0, done = 0;
+  const place = (a: ImageAsk) => { mkdirSync(join(io.dir, 'assets', 'img'), { recursive: true }); return join(io.dir, 'assets', 'img', `${a.name}.png`); };
+  const planned = (a: ImageAsk): Asset => ({ kind: 'image', class: a.class ?? 'game', name: a.name, file: `img/${a.name}.png`, for: a.for, width: a.width, height: a.height });
   // Three at a time: quick enough, and gentle on the provider's rate limits.
   const worker = async () => {
     while (next < asks.length) {
       const a = asks[next++];
       try {
-        await io.prompt('image', io.model.image, a.prompt);
+        const prompt = a.prompt + CLASS_RULE[a.class ?? 'game'];
+        await io.prompt('image', io.model.image, prompt);
         io.reserve(IMAGE_CEILING_MICRO);
         let answer;
-        try { answer = await image({ model: io.model.image, prompt: a.prompt, width: a.width, height: a.height, transparent: a.transparent }); }
+        try { answer = await image({ model: io.model.image, prompt, width: a.width, height: a.height, transparent: a.transparent }); }
         catch (e) { io.spend(IMAGE_CEILING_MICRO, IMAGE_CEILING_MICRO, true); throw e; }
         io.spend(answer.costMicro, IMAGE_CEILING_MICRO);
-        const file = `img/${a.name}.png`;
-        mkdirSync(join(io.dir, 'assets', 'img'), { recursive: true });
-        writeFileSync(join(io.dir, 'assets', file), answer.png);
-        made.push({ kind: 'image', name: a.name, file, for: a.for, width: a.width, height: a.height });
+        writeFileSync(place(a), answer.png);
+        made.push(planned(a));
         await io.note({ step, code: 'image', data: { name: a.name, i: ++done, n: asks.length } });
       } catch (e) {
         if (e instanceof Stop) throw e;
-        // A picture that could not be made is left out; the program draws that thing with shapes.
+        // A picture that could not be made gets a plain stand-in, so that the program that counts on it still
+        // builds; the creator sees which one it is and can have it made again.
+        writeFileSync(place(a), standIn(a.width, a.height));
+        made.push({ ...planned(a), placeholder: true });
         await io.note({ step, code: 'image_failed', data: { name: a.name, i: ++done, n: asks.length } });
       }
     }
@@ -253,15 +286,24 @@ async function sounds(io: Io, plan: Plan, asks: SoundAsk[], music: Art['music'],
       mkdirSync(join(io.dir, 'assets', 'sfx'), { recursive: true });
       writeFileSync(join(io.dir, 'assets', file), bytes);
       made.push({ kind: 'sound', name: a.name, file, for: a.for, seconds: Number(((bytes.length - 44) / 44100).toFixed(2)) });
-    } catch { await io.note({ step, code: 'sound_failed', data: { name: a.name } }); }
+    } catch {
+      mkdirSync(join(io.dir, 'assets', 'sfx'), { recursive: true });
+      writeFileSync(join(io.dir, 'assets', 'sfx', `${a.name}.wav`), silentWav());
+      made.push({ kind: 'sound', name: a.name, file: `sfx/${a.name}.wav`, for: a.for, seconds: 0.2, placeholder: true });
+      await io.note({ step, code: 'sound_failed', data: { name: a.name } });
+    }
   }
-  if (music && value.music) {
+  if (music) {
     try {
-      const bytes = tuneWav(value.music as Tune);
       mkdirSync(join(io.dir, 'assets', 'music'), { recursive: true });
+      const bytes = tuneWav(value.music as Tune);
       writeFileSync(join(io.dir, 'assets', 'music', `${music.name}.wav`), bytes);
       made.push({ kind: 'music', name: music.name, file: `music/${music.name}.wav`, for: music.for, seconds: Number(((bytes.length - 44) / 44100).toFixed(2)) });
-    } catch { await io.note({ step, code: 'sound_failed', data: { name: music.name } }); }
+    } catch {
+      writeFileSync(join(io.dir, 'assets', 'music', `${music.name}.wav`), silentWav(1));
+      made.push({ kind: 'music', name: music.name, file: `music/${music.name}.wav`, for: music.for, seconds: 1, placeholder: true });
+      await io.note({ step, code: 'sound_failed', data: { name: music.name } });
+    }
   }
   await io.note({ step, code: 'sounds', data: { n: made.length } });
   return made;
@@ -269,8 +311,11 @@ async function sounds(io: Io, plan: Plan, asks: SoundAsk[], music: Art['music'],
 
 const imageAsks = (v: unknown, taken: Set<string>): ImageAsk[] => list<ImageAsk>(v)
   .filter((a) => NAME.test(a.name) && typeof a.prompt === 'string' && a.prompt.trim() && !taken.has('image:' + a.name))
-  .slice(0, MAX_PICTURES)
-  .map((a) => ({ ...a, for: String(a.for ?? ''), width: Math.round(Number(a.width)) || 256, height: Math.round(Number(a.height)) || 256, transparent: a.transparent !== false, frames: 1 }));
+  .map((a) => ({ ...a, class: classOf(a.class) }))
+  // No more of a class than it may have; the list keeps its order.
+  .filter((a, i, all) => all.slice(0, i).filter((b) => b.class === a.class).length < MAX_OF_CLASS[a.class])
+  .map((a) => ({ ...a, for: String(a.for ?? ''), width: Math.round(Number(a.width)) || 256, height: Math.round(Number(a.height)) || 256, transparent: a.class === 'fx' || a.transparent !== false, frames: 1 }));
+const classOf = (v: unknown): ImageClass => (v === 'ui' || v === 'fx' ? v : 'game');
 const soundAsks = (v: unknown, taken: Set<string>): SoundAsk[] => list<SoundAsk>(v)
   .filter((a) => NAME.test(a.name) && typeof a.prompt === 'string' && a.prompt.trim() && !taken.has('sound:' + a.name))
   .slice(0, MAX_SOUNDS).map((a) => ({ ...a, for: String(a.for ?? '') }));
@@ -278,10 +323,10 @@ const soundAsks = (v: unknown, taken: Set<string>): SoundAsk[] => list<SoundAsk>
 // ───── build, repair, review ─────
 
 /** Type check, then build. Faults go back to the model that wrote the code, as often as `fix` allows. */
-async function checked(io: Io, fix: (problem: string, round: number) => Promise<boolean>): Promise<void> {
+async function checked(io: Io, fix: (problem: string, round: number) => Promise<boolean>, expected?: string[]): Promise<void> {
   for (let round = 0; ; round++) {
     await io.note({ step: 'code', code: 'check' });
-    const problem = check(io);
+    const problem = check(io, expected);
     if (!problem) return;
     if (round >= FIX_ROUNDS || !(await fix(problem, round + 1))) throw new Stop('code', problem.slice(0, 600));
   }
@@ -347,6 +392,8 @@ export function resumeAt(dir: string): Part {
   return !ready('plan', 'plan.json') ? 'plan' : !ready('art', 'art.json') ? 'art' : !ready('assets', 'assets.json') ? 'assets' : !ready('code', 'code.json') || !existsSync(join(dir, 'main.ts')) ? 'code' : 'build';
 }
 /** Thrown between two parts when the generation stops there to wait for the creator. Nothing is lost by it. */
+/** What is made from each part: when a part is made again, these are out of date. */
+const AFTER: Record<Part, Part[]> = { plan: ['art', 'assets', 'code', 'build'], art: ['assets', 'code', 'build'], assets: ['build'], code: ['build'], build: [] };
 export class Pause extends Error {
   part: Part;
   constructor(part: Part) { super(`waiting before ${part}`); this.part = part; }
@@ -361,15 +408,19 @@ export type Notes = Partial<Record<Part, string>>;
 export async function generate(io: Io, input: { idea: string; category: string; orientation: 'landscape' | 'portrait' }, from: Part = 'plan'): Promise<Outcome> {
   const p = prompts(io.root);
   mkdirSync(io.dir, { recursive: true });
-  const done = (part: Part) => PARTS.indexOf(part) < PARTS.indexOf(from);
-  let plan = done('plan') ? kept<Plan>(io, 'plan.json') : null, art = done('art') ? kept<Art>(io, 'art.json') : null;
-  let assets = done('assets') ? kept<Asset[]>(io, 'assets.json') : null;
+  // The parts whose results stand. The part to start with and all that is made from it are not among them.
+  // Starting at the pictures and sounds keeps a program that was finished beside them; every other start takes
+  // what stands before it as it is.
+  let finished: Part[] = [...PARTS.slice(0, PARTS.indexOf(from)), ...(from === 'assets' && (kept<Part[]>(io, 'done.json') ?? []).includes('code') ? ['code' as Part] : [])];
+  keep(io, 'done.json', finished);
+  const done = (part: Part) => finished.includes(part);
+  let plan = done('plan') ? kept<Plan>(io, 'plan.json') : null, art = plan && done('art') ? kept<Art>(io, 'art.json') : null;
+  let assets = art && done('assets') ? kept<Asset[]>(io, 'assets.json') : null;
   const notes = kept<Notes>(io, 'notes.json') ?? {};
   const wish = (part: Part, about: string) => (notes[part]?.trim() ? `\n\n## What the creator asks of the ${about}\n${notes[part]!.trim()}` : '');
-  // A part is finished when its result is kept; what stood after it in the list is out of date from then on.
-  const finish = (part: Part) => { keep(io, 'done.json', PARTS.slice(0, PARTS.indexOf(part) + 1)); io.partDone?.(); };
+  // A part is finished when its result is kept; what is made from it is out of date from then on.
+  const finish = (part: Part) => { finished = PARTS.filter((x) => x === part || (finished.includes(x) && !AFTER[part].includes(x))); keep(io, 'done.json', finished); io.partDone?.(); };
   const gate = async (part: Part) => { if (part !== from) await io.gate?.(part); };
-  keep(io, 'done.json', PARTS.slice(0, PARTS.indexOf(from)));
 
   if (!plan) {
   await io.note({ step: 'plan', code: 'start' });
@@ -395,7 +446,7 @@ export async function generate(io: Io, input: { idea: string; category: string; 
   await gate('art');
   await io.note({ step: 'art', code: 'start' });
   const limits = ['## Limits of this version', `- Every picture is a single frame: "frames" is 1, no sprite sheets. Movement is shown by the program (moving, turning, squashing).`,
-    `- At most ${MAX_PICTURES} pictures and ${MAX_SOUNDS} sounds.`, '- Sounds are synthesised from simple tones, so describe sounds that tones and noise can make; no voices, no real instruments.',
+    `- At most ${MAX_OF_CLASS.game} game pictures, ${MAX_OF_CLASS.ui} interface pictures, ${MAX_OF_CLASS.fx} effect textures and ${MAX_SOUNDS} sounds.`, '- Sounds are synthesised from simple tones, so describe sounds that tones and noise can make; no voices, no real instruments.',
     ...(io.models.image ? [] : ['- No picture service is connected: answer with an empty "images" list and describe every visual under "shapes".'])].join('\n');
   const directed = await askJson(io, 'art-director', io.model.plan, p.art(), [{ role: 'user', content: `## Design\n${JSON.stringify(plan, null, 2)}\n\n${limits}${wish('art', 'pictures and sounds')}` }]);
   const none = new Set<string>();
@@ -409,27 +460,36 @@ export async function generate(io: Io, input: { idea: string; category: string; 
   finish('art');
   await io.note({ step: 'art', code: 'listed', data: { images: io.models.image ? art.images.length : 0, sounds: art.sounds.length + (art.music ? 1 : 0) } });
   }
-  if (!assets) {
-  await gate('assets');
-  const [images, audio] = await Promise.all([pictures(io, art.images, 'art'), sounds(io, plan, art.sounds, art.music, 'art')]);
-  assets = [...images, ...audio];
-  keep(io, 'assets.json', assets);
-  finish('assets');
-  }
-
-  if (!done('code')) {
-  await gate('code');
-  const images = assets.filter((a) => a.kind === 'image');
+  // The pictures and sounds on one side, the program on the other: both are made from the art list alone, so they
+  // are made at the same time. The program is told which files there will be, not shown them.
+  const coded = !!art && done('code') && !!kept(io, 'code.json') && existsSync(join(io.dir, 'main.ts'));
+  if (!assets || !coded) await gate(assets ? 'code' : 'assets');
+  const expected: Asset[] = assets ?? [
+    ...(io.models.image ? art.images.map((i): Asset => ({ kind: 'image', class: i.class ?? 'game', name: i.name, file: `img/${i.name}.png`, for: i.for, width: i.width, height: i.height })) : []),
+    ...art.sounds.map((x): Asset => ({ kind: 'sound', name: x.name, file: `sfx/${x.name}.wav`, for: x.for, seconds: Number(x.seconds) || 1 })),
+    ...(art.music ? [{ kind: 'music', name: art.music.name, file: `music/${art.music.name}.wav`, for: art.music.for, seconds: Number(art.music.seconds) || 8 } as Asset] : []),
+  ];
+  const theArt = art, thePlan = plan;
+  const makeAssets = async () => {
+    const [images, audio] = await Promise.all([pictures(io, theArt.images, 'art'), sounds(io, thePlan, theArt.sounds, theArt.music, 'art')]);
+    assets = [...images, ...audio];
+    keep(io, 'assets.json', assets);
+    finish('assets');
+    await io.note({ step: 'art', code: 'made', data: { n: assets.length } });
+  };
+  const makeCode = async () => {
+  const images = expected.filter((a) => a.kind === 'image');
   await io.note({ step: 'code', code: 'start' });
-  const missing = art.images.filter((i) => !images.some((a) => a.name === i.name)).map((i) => ({ for: i.for, how: `no picture exists; draw it with shapes, about ${i.width}x${i.height}` }));
+  const missing = theArt.images.filter((i) => !images.some((a) => a.name === i.name)).map((i) => ({ for: i.for, how: `no picture exists; draw it with shapes, about ${i.width}x${i.height}` }));
   const turns: Turn[] = [{ role: 'user', content: [
-    '## Design', JSON.stringify(plan, null, 2),
-    '', '## Asset list (these files exist under the game\'s assets folder; nothing else does)', JSON.stringify(assets, null, 2),
-    '', '## Drawn with shapes in code', JSON.stringify([...art.shapes, ...missing], null, 2),
-    '', '## Palette and style', JSON.stringify({ style: art.style, view: art.view, palette: art.palette }, null, 2),
+    '## Design', JSON.stringify(thePlan, null, 2),
+    '', '## Asset list (these files exist under the game\'s assets folder; nothing else does)', JSON.stringify(expected.map(({ placeholder, ...a }) => a), null, 2),
+    '', 'Pictures of the class "ui" are pieces of the interface (buttons, panels, icons). Pictures of the class "fx" are textures for particle effects: use them as the `image` of a particle kind, not as actors.',
+    '', '## Drawn with shapes in code', JSON.stringify([...theArt.shapes, ...missing], null, 2),
+    '', '## Palette and style', JSON.stringify({ style: theArt.style, view: theArt.view, palette: theArt.palette }, null, 2),
     '', '## Where the game lives', `Import the engine API as \`from '${apiPath(io)}/core'\` (and \`${apiPath(io)}/<module>\` for a module). Asset paths in \`assets\` are written as in the asset list, for example \`img/name.png\`.`,
   ].join('\n') + wish('code', 'program') }];
-  const system = p.programmer(plan.modules);
+  const system = p.programmer(thePlan.modules);
   const first = await ask(io, 'programmer', io.model.code, system, turns);
   turns.push({ role: 'assistant', content: first.raw });
   const firstFiles = filesIn(first.text);
@@ -442,14 +502,19 @@ export async function generate(io: Io, input: { idea: string; category: string; 
     turns.push({ role: 'assistant', content: again.raw });
     write(io, filesIn(again.text).filter((f) => f.content.trim()));
     return true;
-  });
+  }, assets ? undefined : expected.map((a) => a.file));
   keep(io, 'code.json', { checked: true });
   finish('code');
-  }
+  await io.note({ step: 'code', code: 'done' });
+  };
+  // Each side is taken to its end even when the other fails: what one of them finished is kept for the next try.
+  const sides = await Promise.allSettled([assets ? null : makeAssets(), coded ? null : makeCode()]);
+  const faults = sides.filter((x): x is PromiseRejectedResult => x.status === 'rejected').map((x) => x.reason);
+  if (faults.length) throw faults.find((e) => e instanceof Stop) ?? faults[0];
 
   await gate('build');
   await built(io, plan);
-  return { plan, assets, review: await review(io, plan, assets), changed: true, summary: null };
+  return { plan, assets: assets ?? expected, review: await review(io, plan, assets ?? expected), changed: true, summary: null };
 }
 
 /** A change to an existing game, asked for in one sentence. */
@@ -532,7 +597,12 @@ export async function redo(io: Io, input: { kind: Asset['kind']; name: string; p
     ask.prompt = input.prompt;
     const made = input.kind === 'image' ? await pictures(io, [ask as ImageAsk], 'art')
       : input.kind === 'sound' ? await sounds(io, plan, [ask as SoundAsk], null, 'art') : await sounds(io, plan, [], ask as Art['music'], 'art');
-    if (made.length === 0) throw new Stop('service', `the ${input.kind} "${input.name}" could not be made again`);
+    if (made.length === 0 || made[0].placeholder) {
+      // What was there before comes back: a stand-in must not take the place of a take that worked.
+      writeFileSync(at, before);
+      throw new Stop('service', `the ${input.kind} "${input.name}" could not be made again`);
+    }
+    asset.placeholder = false;
   }
   if (input.kind !== 'image') asset.seconds = seconds();
   keep(io, 'art.json', art);
