@@ -239,7 +239,7 @@ async function track(req: Request, deps: Deps, now: string): Promise<Response> {
     if (!e || typeof e !== 'object') continue;
     const name = str((e as Row).n, 40), scene = str((e as Row).s, 40);
     if (!/^[a-z0-9_]+$/.test(name)) continue;
-    const d = (e as Row).d && typeof (e as Row).d === 'object' ? ((e as Row).d as Record<string, unknown>) : {};
+    const d = (e as Row).d && typeof (e as Row).d === 'object' ? ((e as Row).d as unknown as Record<string, unknown>) : {};
     const t = Math.max(0, Math.min(86_400_000, Math.floor(Number((e as Row).t)) || 0));
     const num = (v: unknown, max: number) => Math.max(0, Math.min(max, Math.floor(Number(v)) || 0));
     kept++;
@@ -770,7 +770,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
         images: rows(art.images).map((i) => ({ class: i.class === 'ui' || i.class === 'fx' ? i.class : 'game', name: i.name, for: i.for, prompt: i.prompt })), sounds: rows(art.sounds).map((s) => ({ name: s.name, for: s.for, prompt: s.prompt })),
         music: music && { name: music.name, for: music.for, prompt: music.prompt } },
       // `placeholder`: the real one could not be made and a plain stand-in is in its place.
-      assets: rows(assets).map((a) => ({ kind: a.kind, name: a.name, file: a.file, placeholder: a.placeholder === true })),
+      assets: rows(assets).map((a) => ({ kind: a.kind, name: a.name, file: a.file, placeholder: Boolean(a.placeholder) })),
       // Earlier takes of pictures and sounds that were made again, and what making one again is likely to cost.
       old: rows(old).map((o) => ({ kind: o.kind, name: o.name, k: o.k, prompt: o.prompt, file: o.file })),
       redo: { imageMicro: Math.ceil(REDO_COST.image * markup), soundLowMicro: Math.ceil(REDO_COST.soundLow * markup), soundHighMicro: Math.ceil(REDO_COST.soundHigh * markup) },
